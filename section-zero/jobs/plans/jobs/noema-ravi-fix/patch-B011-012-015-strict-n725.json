@@ -1,0 +1,171 @@
+{
+  "id": "N-725",
+  "kind": "CODE",
+  "beat": "B011-B015",
+  "applied": false,
+  "target": "integrated/section-zero/b011-015.json",
+  "rule": "Ravi-only strict: asset==voices.ravi AND voices.hadi null; one non-Ravi clip = hard FAIL",
+  "excluded": {
+    "B013": "N-714",
+    "B014": "N-715"
+  },
+  "audit": [
+    {
+      "id": "voice-11",
+      "asset": "voice-11-revised",
+      "voices": {
+        "hadi": "voice-11-revised",
+        "ravi": "ravi-b011",
+        "previous": null
+      },
+      "time": [
+        50.986667,
+        53.266667
+      ],
+      "gain": 0.7021,
+      "strict_pass": false
+    },
+    {
+      "id": "voice-12",
+      "asset": "voice-12",
+      "voices": {
+        "hadi": "voice-12",
+        "ravi": "ravi-b012",
+        "previous": null
+      },
+      "time": [
+        54.178333,
+        59.218333
+      ],
+      "gain": 0.8785,
+      "strict_pass": false
+    },
+    {
+      "id": "voice-15",
+      "asset": "ravi-b015",
+      "voices": {
+        "hadi": null,
+        "ravi": "ravi-b015",
+        "previous": null
+      },
+      "time": [
+        74.911667,
+        83.031667
+      ],
+      "gain": 0.8759,
+      "strict_pass": true
+    }
+  ],
+  "changes": [
+    {
+      "beat": "B011",
+      "clip": "voice-11",
+      "path": "audio_runs.audio-3[0]",
+      "before": {
+        "asset": "voice-11-revised",
+        "voices": {
+          "hadi": "voice-11-revised",
+          "ravi": "ravi-b011",
+          "previous": null
+        }
+      },
+      "after": {
+        "asset": "ravi-b011",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b011",
+          "previous": null
+        }
+      },
+      "unchanged": {
+        "time": [
+          50.986667,
+          53.266667
+        ],
+        "gain": 0.7021
+      }
+    },
+    {
+      "beat": "B012",
+      "clip": "voice-12",
+      "path": "audio_runs.audio-3[1]",
+      "before": {
+        "asset": "voice-12",
+        "voices": {
+          "hadi": "voice-12",
+          "ravi": "ravi-b012",
+          "previous": null
+        }
+      },
+      "after": {
+        "asset": "ravi-b012",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b012",
+          "previous": null
+        }
+      },
+      "unchanged": {
+        "time": [
+          54.178333,
+          59.218333
+        ],
+        "gain": 0.8785
+      }
+    },
+    {
+      "beat": "B015",
+      "clip": "voice-15",
+      "path": "audio_runs.audio-3[4]",
+      "before": {
+        "asset": "ravi-b015",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b015",
+          "previous": null
+        }
+      },
+      "after": null,
+      "note": "already strict PASS, no change"
+    }
+  ],
+  "ravi_assets": {
+    "ravi-b011": {
+      "src": "assets/audio/voice/placeholder-ravi/B011_ravi.wav",
+      "sha256": "87fbdc832a4e16f1b39528018000e25f59d500e72d70da21b04d614cef71eb69"
+    },
+    "ravi-b012": {
+      "src": "assets/audio/voice/placeholder-ravi/B012_ravi.wav",
+      "sha256": "44777aa65cb0a601ee16bd9f850d8ed7a92163dafd72277663d941d7ec00b0f2"
+    },
+    "ravi-b015": {
+      "src": "assets/audio/voice/placeholder-ravi/B015_ravi.wav",
+      "sha256": "faa340860a24d1b4f363fdfa2b71cd20d38000bd98713b9e3b9e54ab5dbee754"
+    }
+  },
+  "b015_twice_token": {
+    "narration_has_twice": true,
+    "caption_has_twice": true,
+    "on_screen_text": [
+      "galleon",
+      "yacht",
+      "anything",
+      "2",
+      "4",
+      "8"
+    ],
+    "picture_token_twice_visible": false,
+    "note": "'twice' in B015 narration/caption but absent from on_screen_text; picture-token gap flagged, not patched here (node unknown)"
+  },
+  "counts": {
+    "audited": 3,
+    "strict_pass": 1,
+    "trap_fail": 2,
+    "verified": 0,
+    "wrong": 0,
+    "duplicates": 0,
+    "gaps_closed": 0,
+    "plan_ready": "no"
+  },
+  "blocker": "Ravi review/apply patch to live file + player voice-identity/timing check; B015 twice picture token needs separate fix"
+}

@@ -1,0 +1,423 @@
+{
+  "job_id": "N-722",
+  "beat": "B031-B035",
+  "kind": "CODE",
+  "target_file": "integrated/section-zero/b031-035.json",
+  "rule": "Ravi-only = zero non-Ravi; one clip hard FAIL. Strict: asset(default)=ravi, voices.hadi=null, voices.ravi non-null.",
+  "counts": {
+    "audio_clips_total": 11,
+    "voice_entries": 10,
+    "sfx_no_voices": 1,
+    "strict": 1,
+    "trap_default_hadi_and_hadi_fallback": 9,
+    "strict_ids": [
+      "voice-b033-01"
+    ],
+    "trap_ids": [
+      "voice-b032-01",
+      "voice-b032-02",
+      "voice-b032-03",
+      "voice-b032-04",
+      "voice-b032-05",
+      "voice-b033-02",
+      "voice-033b",
+      "voice-034",
+      "voice-035"
+    ],
+    "referenced_but_undefined_in_file": [
+      "voice-031 (beats[0].audio.clips; no audio_runs entry, no line-b031/ravi-b031 asset in this file)"
+    ]
+  },
+  "patches": [
+    {
+      "target_path": "audio_runs.audio-7[id=voice-b032-01]",
+      "before": {
+        "id": "voice-b032-01",
+        "asset": "line-b032-01",
+        "voices": {
+          "hadi": "line-b032-01",
+          "ravi": "ravi-b032-01",
+          "previous": null
+        }
+      },
+      "after": {
+        "id": "voice-b032-01",
+        "asset": "ravi-b032-01",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b032-01",
+          "previous": null
+        }
+      },
+      "changes": [
+        {
+          "field": "asset",
+          "from": "line-b032-01",
+          "to": "ravi-b032-01",
+          "reason": "default asset is Hadi take; unset/failed selection plays Hadi"
+        },
+        {
+          "field": "voices.hadi",
+          "from": "line-b032-01",
+          "to": null,
+          "reason": "remove Hadi fallback, match strict voice-b033-01 pattern"
+        }
+      ],
+      "unchanged": [
+        "id",
+        "time",
+        "gain",
+        "why",
+        "voices.ravi",
+        "voices.previous"
+      ]
+    },
+    {
+      "target_path": "audio_runs.audio-7[id=voice-b032-02]",
+      "before": {
+        "id": "voice-b032-02",
+        "asset": "line-b032-02",
+        "voices": {
+          "hadi": "line-b032-02",
+          "ravi": "ravi-b032-02",
+          "previous": null
+        }
+      },
+      "after": {
+        "id": "voice-b032-02",
+        "asset": "ravi-b032-02",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b032-02",
+          "previous": null
+        }
+      },
+      "changes": [
+        {
+          "field": "asset",
+          "from": "line-b032-02",
+          "to": "ravi-b032-02",
+          "reason": "default asset is Hadi take; unset/failed selection plays Hadi"
+        },
+        {
+          "field": "voices.hadi",
+          "from": "line-b032-02",
+          "to": null,
+          "reason": "remove Hadi fallback, match strict voice-b033-01 pattern"
+        }
+      ],
+      "unchanged": [
+        "id",
+        "time",
+        "gain",
+        "why",
+        "voices.ravi",
+        "voices.previous"
+      ]
+    },
+    {
+      "target_path": "audio_runs.audio-7[id=voice-b032-03]",
+      "before": {
+        "id": "voice-b032-03",
+        "asset": "line-b032-03",
+        "voices": {
+          "hadi": "line-b032-03",
+          "ravi": "ravi-b032-03",
+          "previous": null
+        }
+      },
+      "after": {
+        "id": "voice-b032-03",
+        "asset": "ravi-b032-03",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b032-03",
+          "previous": null
+        }
+      },
+      "changes": [
+        {
+          "field": "asset",
+          "from": "line-b032-03",
+          "to": "ravi-b032-03",
+          "reason": "default asset is Hadi take; unset/failed selection plays Hadi"
+        },
+        {
+          "field": "voices.hadi",
+          "from": "line-b032-03",
+          "to": null,
+          "reason": "remove Hadi fallback, match strict voice-b033-01 pattern"
+        }
+      ],
+      "unchanged": [
+        "id",
+        "time",
+        "gain",
+        "why",
+        "voices.ravi",
+        "voices.previous"
+      ]
+    },
+    {
+      "target_path": "audio_runs.audio-7[id=voice-b032-04]",
+      "before": {
+        "id": "voice-b032-04",
+        "asset": "line-b032-04",
+        "voices": {
+          "hadi": "line-b032-04",
+          "ravi": "ravi-b032-04",
+          "previous": null
+        }
+      },
+      "after": {
+        "id": "voice-b032-04",
+        "asset": "ravi-b032-04",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b032-04",
+          "previous": null
+        }
+      },
+      "changes": [
+        {
+          "field": "asset",
+          "from": "line-b032-04",
+          "to": "ravi-b032-04",
+          "reason": "default asset is Hadi take; unset/failed selection plays Hadi"
+        },
+        {
+          "field": "voices.hadi",
+          "from": "line-b032-04",
+          "to": null,
+          "reason": "remove Hadi fallback, match strict voice-b033-01 pattern"
+        }
+      ],
+      "unchanged": [
+        "id",
+        "time",
+        "gain",
+        "why",
+        "voices.ravi",
+        "voices.previous"
+      ]
+    },
+    {
+      "target_path": "audio_runs.audio-7[id=voice-b032-05]",
+      "before": {
+        "id": "voice-b032-05",
+        "asset": "line-b032-05",
+        "voices": {
+          "hadi": "line-b032-05",
+          "ravi": "ravi-b032-05",
+          "previous": null
+        }
+      },
+      "after": {
+        "id": "voice-b032-05",
+        "asset": "ravi-b032-05",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b032-05",
+          "previous": null
+        }
+      },
+      "changes": [
+        {
+          "field": "asset",
+          "from": "line-b032-05",
+          "to": "ravi-b032-05",
+          "reason": "default asset is Hadi take; unset/failed selection plays Hadi"
+        },
+        {
+          "field": "voices.hadi",
+          "from": "line-b032-05",
+          "to": null,
+          "reason": "remove Hadi fallback, match strict voice-b033-01 pattern"
+        }
+      ],
+      "unchanged": [
+        "id",
+        "time",
+        "gain",
+        "why",
+        "voices.ravi",
+        "voices.previous"
+      ]
+    },
+    {
+      "target_path": "audio_runs.audio-7[id=voice-b033-02]",
+      "before": {
+        "id": "voice-b033-02",
+        "asset": "line-b033-02",
+        "voices": {
+          "hadi": "line-b033-02",
+          "ravi": "ravi-b033-02",
+          "previous": null
+        }
+      },
+      "after": {
+        "id": "voice-b033-02",
+        "asset": "ravi-b033-02",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b033-02",
+          "previous": null
+        }
+      },
+      "changes": [
+        {
+          "field": "asset",
+          "from": "line-b033-02",
+          "to": "ravi-b033-02",
+          "reason": "default asset is Hadi take; unset/failed selection plays Hadi"
+        },
+        {
+          "field": "voices.hadi",
+          "from": "line-b033-02",
+          "to": null,
+          "reason": "remove Hadi fallback, match strict voice-b033-01 pattern"
+        }
+      ],
+      "unchanged": [
+        "id",
+        "time",
+        "gain",
+        "why",
+        "voices.ravi",
+        "voices.previous"
+      ]
+    },
+    {
+      "target_path": "audio_runs.audio-7[id=voice-033b]",
+      "before": {
+        "id": "voice-033b",
+        "asset": "line-b033b",
+        "voices": {
+          "hadi": "line-b033b",
+          "ravi": "ravi-b033b",
+          "previous": null
+        }
+      },
+      "after": {
+        "id": "voice-033b",
+        "asset": "ravi-b033b",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b033b",
+          "previous": null
+        }
+      },
+      "changes": [
+        {
+          "field": "asset",
+          "from": "line-b033b",
+          "to": "ravi-b033b",
+          "reason": "default asset is Hadi take; unset/failed selection plays Hadi"
+        },
+        {
+          "field": "voices.hadi",
+          "from": "line-b033b",
+          "to": null,
+          "reason": "remove Hadi fallback, match strict voice-b033-01 pattern"
+        }
+      ],
+      "unchanged": [
+        "id",
+        "time",
+        "gain",
+        "why",
+        "voices.ravi",
+        "voices.previous"
+      ]
+    },
+    {
+      "target_path": "audio_runs.audio-7[id=voice-034]",
+      "before": {
+        "id": "voice-034",
+        "asset": "line-b034",
+        "voices": {
+          "hadi": "line-b034",
+          "ravi": "ravi-b034",
+          "previous": null
+        }
+      },
+      "after": {
+        "id": "voice-034",
+        "asset": "ravi-b034",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b034",
+          "previous": null
+        }
+      },
+      "changes": [
+        {
+          "field": "asset",
+          "from": "line-b034",
+          "to": "ravi-b034",
+          "reason": "default asset is Hadi take; unset/failed selection plays Hadi"
+        },
+        {
+          "field": "voices.hadi",
+          "from": "line-b034",
+          "to": null,
+          "reason": "remove Hadi fallback, match strict voice-b033-01 pattern"
+        }
+      ],
+      "unchanged": [
+        "id",
+        "time",
+        "gain",
+        "why",
+        "voices.ravi",
+        "voices.previous"
+      ]
+    },
+    {
+      "target_path": "audio_runs.audio-7[id=voice-035]",
+      "before": {
+        "id": "voice-035",
+        "asset": "line-b035",
+        "voices": {
+          "hadi": "line-b035",
+          "ravi": "ravi-b035",
+          "previous": null
+        }
+      },
+      "after": {
+        "id": "voice-035",
+        "asset": "ravi-b035",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b035",
+          "previous": null
+        }
+      },
+      "changes": [
+        {
+          "field": "asset",
+          "from": "line-b035",
+          "to": "ravi-b035",
+          "reason": "default asset is Hadi take; unset/failed selection plays Hadi"
+        },
+        {
+          "field": "voices.hadi",
+          "from": "line-b035",
+          "to": null,
+          "reason": "remove Hadi fallback, match strict voice-b033-01 pattern"
+        }
+      ],
+      "unchanged": [
+        "id",
+        "time",
+        "gain",
+        "why",
+        "voices.ravi",
+        "voices.previous"
+      ]
+    }
+  ],
+  "unpatchable_in_file": "voice-031/B031: no ravi asset/entry in b031-035.json to point to; needs Ravi asset/entry or proof it is defined in another fragment before Ravi-only PASS.",
+  "applied": false,
+  "note": "Patch proposal only. Integrated NOT edited; Ravi reviews/integrates. json_writes:1 (this patch file)"
+}

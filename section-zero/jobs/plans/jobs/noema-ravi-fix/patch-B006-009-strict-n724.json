@@ -1,0 +1,93 @@
+{
+  "job_id": "N-724",
+  "beat": "B006-B009",
+  "kind": "CODE",
+  "source": "integrated/section-zero/b006-010.json (+B006 entry lives in integrated/section-zero/b001-005.json audio-1[5], cross-file)",
+  "excluded": "B010 (N-716)",
+  "rule": "Ravi-only strict: asset==voices.ravi AND voices.hadi==null; one non-Ravi clip = hard FAIL",
+  "counts": {
+    "scoped_voice_entries": 4,
+    "strict": 1,
+    "fallback_trap": 3,
+    "other": 0,
+    "in_source_file_entries": 3,
+    "in_source_strict": 1,
+    "in_source_trap": 2
+  },
+  "json_writes": 3,
+  "apply": "NOT applied; Ravi to apply/review + player-verify",
+  "patches": [
+    {
+      "source": "integrated/section-zero/b001-005.json",
+      "path": "audio_runs.audio-1[5]",
+      "beat": "B006",
+      "classification": "fallback-trap",
+      "before": {
+        "id": "voice-006",
+        "asset": "line-b006",
+        "voices": {
+          "hadi": "line-b006",
+          "ravi": "ravi-b006",
+          "previous": null
+        }
+      },
+      "after": {
+        "id": "voice-006",
+        "asset": "ravi-b006",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b006",
+          "previous": null
+        }
+      }
+    },
+    {
+      "source": "integrated/section-zero/b006-010.json",
+      "path": "audio_runs.audio-2[1]",
+      "beat": "B008",
+      "classification": "fallback-trap",
+      "before": {
+        "id": "voice-08",
+        "asset": "voice-08",
+        "voices": {
+          "hadi": "voice-08",
+          "ravi": "ravi-b008",
+          "previous": null
+        }
+      },
+      "after": {
+        "id": "voice-08",
+        "asset": "ravi-b008",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b008",
+          "previous": null
+        }
+      }
+    },
+    {
+      "source": "integrated/section-zero/b006-010.json",
+      "path": "audio_runs.audio-2[2]",
+      "beat": "B009",
+      "classification": "fallback-trap",
+      "before": {
+        "id": "voice-09",
+        "asset": "voice-09",
+        "voices": {
+          "hadi": "voice-09",
+          "ravi": "ravi-b009",
+          "previous": null
+        }
+      },
+      "after": {
+        "id": "voice-09",
+        "asset": "ravi-b009",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b009",
+          "previous": null
+        }
+      }
+    }
+  ]
+}

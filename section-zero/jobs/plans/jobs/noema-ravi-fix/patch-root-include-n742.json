@@ -1,0 +1,47 @@
+{
+  "id": "N-742",
+  "kind": "CODE",
+  "beat": "ALL",
+  "target": "integrated/section-zero-b001-035.final.json",
+  "based_on": "JOB-code-root-include-n739.md",
+  "status": "proposal-none-needed",
+  "reviewer": "ravi",
+  "operations": [],
+  "missing_includes": [],
+  "dangling_includes": [],
+  "explicit_none_needed": true,
+  "reason": "All 7 chunk files on disk are already included in the root JSON in every section (beats/assets/cues/signals/tracks/audio), plus root node includes; no chunk is missing and no include dangles, so no patch operation is required.",
+  "evidence": {
+    "chunks_on_disk": [
+      "b001-005.json",
+      "b006-010.json",
+      "b011-015.json",
+      "b016-020.json",
+      "b021-025.json",
+      "b026-030.json",
+      "b031-035.json"
+    ],
+    "include_count": 56,
+    "per_chunk": {
+      "b001-005.json": 8,
+      "b006-010.json": 9,
+      "b011-015.json": 7,
+      "b016-020.json": 7,
+      "b021-025.json": 10,
+      "b026-030.json": 8,
+      "b031-035.json": 7
+    },
+    "per_section": {
+      "beats": 7,
+      "assets": 7,
+      "cues": 7,
+      "signals": 7,
+      "tracks": 7,
+      "audio": 7,
+      "root": 14
+    },
+    "missing_from_root": [],
+    "dangling": []
+  },
+  "integrated_edited": false
+}

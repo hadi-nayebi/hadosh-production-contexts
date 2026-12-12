@@ -1,0 +1,143 @@
+{
+ "job_id": "N-721",
+ "beat": "B026-B030",
+ "kind": "CODE",
+ "source": "integrated/section-zero/b026-030.json",
+ "audio_run": "audio-6",
+ "rule": "Ravi-only zero non-Ravi; one clip = hard FAIL. Strict = voices.hadi:null AND voices.default:'ravi' AND asset=ravi-*.",
+ "counts": {
+  "in_scope_entries": 5,
+  "strict": 0,
+  "trap": 5,
+  "file_total_entries": 6,
+  "file_strict": 0,
+  "file_trap": 6
+ },
+ "root_default_note": "integrated/section-zero-b001-035.final.json voice_modes.default='mixed' (not ravi) - fallback/default playback is non-Ravi; not edited here.",
+ "json_writes": 1,
+ "integrated_edited": false,
+ "patches": [
+  {
+   "id": "voice-026",
+   "before": {
+    "id": "voice-026",
+    "asset": "line-b026",
+    "voices": {
+     "hadi": "line-b026",
+     "ravi": "ravi-b026",
+     "previous": null
+    }
+   },
+   "after": {
+    "id": "voice-026",
+    "asset": "ravi-b026",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b026",
+     "previous": null,
+     "default": "ravi"
+    }
+   }
+  },
+  {
+   "id": "voice-027",
+   "before": {
+    "id": "voice-027",
+    "asset": "line-b027",
+    "voices": {
+     "hadi": "line-b027",
+     "ravi": "ravi-b027",
+     "previous": null
+    }
+   },
+   "after": {
+    "id": "voice-027",
+    "asset": "ravi-b027",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b027",
+     "previous": null,
+     "default": "ravi"
+    }
+   }
+  },
+  {
+   "id": "voice-028",
+   "before": {
+    "id": "voice-028",
+    "asset": "line-b028",
+    "voices": {
+     "hadi": "line-b028",
+     "ravi": "ravi-b028",
+     "previous": null
+    }
+   },
+   "after": {
+    "id": "voice-028",
+    "asset": "ravi-b028",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b028",
+     "previous": null,
+     "default": "ravi"
+    }
+   }
+  },
+  {
+   "id": "voice-029",
+   "before": {
+    "id": "voice-029",
+    "asset": "line-b029",
+    "voices": {
+     "hadi": "line-b029",
+     "ravi": "ravi-b029",
+     "previous": null
+    }
+   },
+   "after": {
+    "id": "voice-029",
+    "asset": "ravi-b029",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b029",
+     "previous": null,
+     "default": "ravi"
+    }
+   }
+  },
+  {
+   "id": "take-30",
+   "before": {
+    "id": "take-30",
+    "asset": "take-30",
+    "voices": {
+     "hadi": "take-30",
+     "ravi": "ravi-b030",
+     "previous": null
+    }
+   },
+   "after": {
+    "id": "take-30",
+    "asset": "ravi-b030",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b030",
+     "previous": null,
+     "default": "ravi"
+    }
+   }
+  }
+ ],
+ "out_of_scope_spill": [
+  {
+   "id": "voice-031",
+   "asset": "line-b031",
+   "voices": {
+    "hadi": "line-b031",
+    "ravi": "ravi-b031",
+    "previous": null
+   },
+   "note": "B031 entry in b026-030.json, also trap; not patched in N-721 scope"
+  }
+ ]
+}

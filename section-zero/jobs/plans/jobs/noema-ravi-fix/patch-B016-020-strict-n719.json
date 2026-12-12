@@ -1,0 +1,133 @@
+{
+ "id": "N-719",
+ "fragment": "integrated/section-zero/b016-020.json",
+ "mode": "ravi-only-strict",
+ "rule": "zero non-Ravi; one clip = hard FAIL; hadi:null, default ravi, asset defaults to ravi clip; no fallback",
+ "counts": {
+  "voice_entries": 5,
+  "ravi_present": 5,
+  "hadi_non_null": 5,
+  "default_key_present": 0,
+  "asset_is_hadi_default": 5,
+  "strict_pass": 0,
+  "trap": 5
+ },
+ "clips": [
+  {
+   "id": "voice-16",
+   "beat": "B016",
+   "before": {
+    "asset": "size-voice",
+    "default": null,
+    "voices": {
+     "hadi": "size-voice",
+     "ravi": "ravi-b016",
+     "previous": null
+    }
+   },
+   "after": {
+    "asset": "ravi-b016",
+    "default": "ravi",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b016",
+     "previous": null
+    }
+   },
+   "trap": true
+  },
+  {
+   "id": "voice-17",
+   "beat": "B017",
+   "before": {
+    "asset": "era-voice-17",
+    "default": null,
+    "voices": {
+     "hadi": "era-voice-17",
+     "ravi": "ravi-b017",
+     "previous": null
+    }
+   },
+   "after": {
+    "asset": "ravi-b017",
+    "default": "ravi",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b017",
+     "previous": null
+    }
+   },
+   "trap": true
+  },
+  {
+   "id": "voice-18",
+   "beat": "B018",
+   "before": {
+    "asset": "voice-18-revised",
+    "default": null,
+    "voices": {
+     "hadi": "voice-18-revised",
+     "ravi": "ravi-b018",
+     "previous": null
+    }
+   },
+   "after": {
+    "asset": "ravi-b018",
+    "default": "ravi",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b018",
+     "previous": null
+    }
+   },
+   "trap": true
+  },
+  {
+   "id": "voice-19",
+   "beat": "B019",
+   "before": {
+    "asset": "recap-voice-19",
+    "default": null,
+    "voices": {
+     "hadi": "recap-voice-19",
+     "ravi": "ravi-b019",
+     "previous": null
+    }
+   },
+   "after": {
+    "asset": "ravi-b019",
+    "default": "ravi",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b019",
+     "previous": null
+    }
+   },
+   "trap": true
+  },
+  {
+   "id": "voice-20",
+   "beat": "B020",
+   "before": {
+    "asset": "closing-voice-20",
+    "default": null,
+    "voices": {
+     "hadi": "closing-voice-20",
+     "ravi": "ravi-b020",
+     "previous": null
+    }
+   },
+   "after": {
+    "asset": "ravi-b020",
+    "default": "ravi",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b020",
+     "previous": null
+    }
+   },
+   "trap": true
+  }
+ ],
+ "note": "Proposal only; integrated/ not edited. Apply by Ravi/integrator; reviewer ravi, no self-review."
+}

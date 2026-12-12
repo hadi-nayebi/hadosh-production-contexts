@@ -1,0 +1,130 @@
+{
+  "job_id": "N-720",
+  "fragment": "integrated/section-zero/b021-025.json",
+  "mode": "RAVI ONLY strict: zero non-Ravi, one clip = hard FAIL",
+  "counts": {
+    "voice_entries": 5,
+    "strict_pass": 0,
+    "trap": 5,
+    "ravi_present": 5,
+    "hadi_non_null": 5,
+    "default_is_hadi": 5,
+    "default_is_ravi": 0
+  },
+  "verdict": "HARD FAIL",
+  "note": "No explicit 'default' key in fragment; clip 'asset' is the default/fallback asset. It equals voices.hadi (line-b02x) on all 5, so default playback is Hadi despite voices.ravi present. Do NOT edit integrated here; Ravi applies.",
+  "changes": [
+    {
+      "id": "voice-021",
+      "beat": "B021",
+      "before": {
+        "asset": "line-b021",
+        "voices": {
+          "hadi": "line-b021",
+          "ravi": "voice-b021-ravi",
+          "previous": null
+        }
+      },
+      "after": {
+        "asset": "voice-b021-ravi",
+        "voices": {
+          "hadi": null,
+          "ravi": "voice-b021-ravi",
+          "previous": null
+        }
+      },
+      "default_before": "hadi",
+      "default_after": "ravi"
+    },
+    {
+      "id": "voice-022",
+      "beat": "B022",
+      "before": {
+        "asset": "line-b022",
+        "voices": {
+          "hadi": "line-b022",
+          "ravi": "voice-b022-ravi",
+          "previous": null
+        }
+      },
+      "after": {
+        "asset": "voice-b022-ravi",
+        "voices": {
+          "hadi": null,
+          "ravi": "voice-b022-ravi",
+          "previous": null
+        }
+      },
+      "default_before": "hadi",
+      "default_after": "ravi"
+    },
+    {
+      "id": "voice-023",
+      "beat": "B023",
+      "before": {
+        "asset": "line-b023",
+        "voices": {
+          "hadi": "line-b023",
+          "ravi": "voice-b023-ravi",
+          "previous": null
+        }
+      },
+      "after": {
+        "asset": "voice-b023-ravi",
+        "voices": {
+          "hadi": null,
+          "ravi": "voice-b023-ravi",
+          "previous": null
+        }
+      },
+      "default_before": "hadi",
+      "default_after": "ravi"
+    },
+    {
+      "id": "voice-024",
+      "beat": "B024",
+      "before": {
+        "asset": "line-b024",
+        "voices": {
+          "hadi": "line-b024",
+          "ravi": "voice-b024-ravi",
+          "previous": null
+        }
+      },
+      "after": {
+        "asset": "voice-b024-ravi",
+        "voices": {
+          "hadi": null,
+          "ravi": "voice-b024-ravi",
+          "previous": null
+        }
+      },
+      "default_before": "hadi",
+      "default_after": "ravi"
+    },
+    {
+      "id": "voice-025",
+      "beat": "B025",
+      "before": {
+        "asset": "line-b025",
+        "voices": {
+          "hadi": "line-b025",
+          "ravi": "voice-b025-ravi",
+          "previous": null
+        }
+      },
+      "after": {
+        "asset": "voice-b025-ravi",
+        "voices": {
+          "hadi": null,
+          "ravi": "voice-b025-ravi",
+          "previous": null
+        }
+      },
+      "default_before": "hadi",
+      "default_after": "ravi"
+    }
+  ],
+  "json_writes_to_integrated": 0,
+  "source_sha256": "841a256d643cfb8ae467ed819ec41230f671f733160b5f1b01ea87a6f8240d47"
+}

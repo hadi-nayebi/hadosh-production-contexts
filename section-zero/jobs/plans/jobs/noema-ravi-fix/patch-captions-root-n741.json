@@ -1,0 +1,368 @@
+{
+ "_proposal": {
+  "id": "N-741",
+  "status": "proposal-only-do-not-apply-without-ravi",
+  "target": "integrated/section-zero-b001-035.final.json",
+  "operation": "add ONE top-level key `captions` to root; no other root key changed; no chunk edited",
+  "decoupled_from": [
+   "strict=true",
+   "voice_modes.order",
+   "audio.js"
+  ],
+  "based_on": [
+   "JOB-code-captions-audit-n740.md",
+   "JOB-doc-captions-seq-n712.md"
+  ]
+ },
+ "captions": {
+  "enabled": false,
+  "enabled_note": "flip to true ONLY after Ravi decisions below + 4 gates pass (N-712 claim 3); applying verbatim renders nothing",
+  "source_field": "beats[].written.caption",
+  "fallback": null,
+  "range": {
+   "first": "B001",
+   "last": "B035",
+   "b036_plus": "explicitly out of scope - no caption text/timing source; must not inherit silently"
+  },
+  "timing": {
+   "unit": "seconds",
+   "from": "beats[].start",
+   "to": "beats[].end",
+   "split_rule": "UNDECIDED - Ravi must name per-clip split for multi-clip beats (e.g. B032 5 clips, B033 3 clips, one beat-level caption each) before enabled=true"
+  },
+  "style": {
+   "position": "bottom-center",
+   "max_lines": 2,
+   "note": "proposal only; player support undocumented - Ravi/player gate decides"
+  },
+  "entries": [
+   {
+    "beat": "B001",
+    "start": 0,
+    "end": 5.267,
+    "source": "section-zero/b001-005.json#/beats/0/written/caption",
+    "caption_sha256": "9c42df224021057a",
+    "caption_equals_narration": true,
+    "chars": 98
+   },
+   {
+    "beat": "B002",
+    "start": 5.267,
+    "end": 9.367,
+    "source": "section-zero/b001-005.json#/beats/1/written/caption",
+    "caption_sha256": "d91ebec2a84946ba",
+    "caption_equals_narration": true,
+    "chars": 72
+   },
+   {
+    "beat": "B003",
+    "start": 9.367,
+    "end": 14.1,
+    "source": "section-zero/b001-005.json#/beats/2/written/caption",
+    "caption_sha256": "6d66bdb2f58813f5",
+    "caption_equals_narration": true,
+    "chars": 90
+   },
+   {
+    "beat": "B004",
+    "start": 14.1,
+    "end": 16.267,
+    "source": "section-zero/b001-005.json#/beats/3/written/caption",
+    "caption_sha256": "6362e94cf7346032",
+    "caption_equals_narration": true,
+    "chars": 22
+   },
+   {
+    "beat": "B005",
+    "start": 16.267,
+    "end": 20.3,
+    "source": "section-zero/b001-005.json#/beats/4/written/caption",
+    "caption_sha256": "cd432db13533ad3b",
+    "caption_equals_narration": true,
+    "chars": 69
+   },
+   {
+    "beat": "B006",
+    "start": 20.3,
+    "end": 23.9,
+    "source": "section-zero/b006-010.json#/beats/0/written/caption",
+    "caption_sha256": "0687aa43411cb413",
+    "caption_equals_narration": true,
+    "chars": 53
+   },
+   {
+    "beat": "B007",
+    "start": 23.9,
+    "end": 33.478,
+    "source": "section-zero/b006-010.json#/beats/1/written/caption",
+    "caption_sha256": "a14f0ca8e64e3bb8",
+    "caption_equals_narration": true,
+    "chars": 159
+   },
+   {
+    "beat": "B008",
+    "start": 33.478,
+    "end": 38.578,
+    "source": "section-zero/b006-010.json#/beats/2/written/caption",
+    "caption_sha256": "e3ef1ac7f1d51c3b",
+    "caption_equals_narration": true,
+    "chars": 92
+   },
+   {
+    "beat": "B009",
+    "start": 38.578,
+    "end": 46.112,
+    "source": "section-zero/b006-010.json#/beats/3/written/caption",
+    "caption_sha256": "2b69009a64aefe40",
+    "caption_equals_narration": true,
+    "chars": 111
+   },
+   {
+    "beat": "B010",
+    "start": 46.112,
+    "end": 50.812,
+    "source": "section-zero/b006-010.json#/beats/4/written/caption",
+    "caption_sha256": "58d5bb4da7273d91",
+    "caption_equals_narration": true,
+    "chars": 74
+   },
+   {
+    "beat": "B011",
+    "start": 50.812,
+    "end": 54.278,
+    "source": "section-zero/b011-015.json#/beats/0/written/caption",
+    "caption_sha256": "6eb63ecd9d0afa44",
+    "caption_equals_narration": true,
+    "chars": 38
+   },
+   {
+    "beat": "B012",
+    "start": 54.278,
+    "end": 59.512,
+    "source": "section-zero/b011-015.json#/beats/1/written/caption",
+    "caption_sha256": "5b4c084e9de6ce1c",
+    "caption_equals_narration": true,
+    "chars": 95
+   },
+   {
+    "beat": "B013",
+    "start": 59.512,
+    "end": 66.812,
+    "source": "section-zero/b011-015.json#/beats/2/written/caption",
+    "caption_sha256": "a62b9d800729072e",
+    "caption_equals_narration": true,
+    "chars": 109
+   },
+   {
+    "beat": "B014",
+    "start": 66.812,
+    "end": 74.945,
+    "source": "section-zero/b011-015.json#/beats/3/written/caption",
+    "caption_sha256": "6b4f1690852acb26",
+    "caption_equals_narration": true,
+    "chars": 117
+   },
+   {
+    "beat": "B015",
+    "start": 74.945,
+    "end": 83.412,
+    "source": "section-zero/b011-015.json#/beats/4/written/caption",
+    "caption_sha256": "24ace8a79ca22aca",
+    "caption_equals_narration": true,
+    "chars": 130
+   },
+   {
+    "beat": "B016",
+    "start": 83.412,
+    "end": 91.778,
+    "source": "section-zero/b016-020.json#/beats/0/written/caption",
+    "caption_sha256": "27baa13fa9aead91",
+    "caption_equals_narration": true,
+    "chars": 134
+   },
+   {
+    "beat": "B017",
+    "start": 91.778,
+    "end": 98.878,
+    "source": "section-zero/b016-020.json#/beats/1/written/caption",
+    "caption_sha256": "ac185b838fc9676d",
+    "caption_equals_narration": true,
+    "chars": 105
+   },
+   {
+    "beat": "B018",
+    "start": 98.878,
+    "end": 106.845,
+    "source": "section-zero/b016-020.json#/beats/2/written/caption",
+    "caption_sha256": "5d32460d614c6863",
+    "caption_equals_narration": true,
+    "chars": 128
+   },
+   {
+    "beat": "B019",
+    "start": 106.845,
+    "end": 114.612,
+    "source": "section-zero/b016-020.json#/beats/3/written/caption",
+    "caption_sha256": "ec670e8cdee2e3d4",
+    "caption_equals_narration": true,
+    "chars": 119
+   },
+   {
+    "beat": "B020",
+    "start": 114.612,
+    "end": 123.578,
+    "source": "section-zero/b016-020.json#/beats/4/written/caption",
+    "caption_sha256": "6cc6e1266e1a2228",
+    "caption_equals_narration": true,
+    "chars": 121
+   },
+   {
+    "beat": "B021",
+    "start": 123.578,
+    "end": 131.512,
+    "source": "section-zero/b021-025.json#/beats/0/written/caption",
+    "caption_sha256": "aa7098355075f559",
+    "caption_equals_narration": true,
+    "chars": 133
+   },
+   {
+    "beat": "B022",
+    "start": 131.512,
+    "end": 139.245,
+    "source": "section-zero/b021-025.json#/beats/1/written/caption",
+    "caption_sha256": "90f4b9d6654829bd",
+    "caption_equals_narration": true,
+    "chars": 127
+   },
+   {
+    "beat": "B023",
+    "start": 139.245,
+    "end": 146.745,
+    "source": "section-zero/b021-025.json#/beats/2/written/caption",
+    "caption_sha256": "1cdc2f779eae3bc1",
+    "caption_equals_narration": true,
+    "chars": 123
+   },
+   {
+    "beat": "B024",
+    "start": 146.745,
+    "end": 152.645,
+    "source": "section-zero/b021-025.json#/beats/3/written/caption",
+    "caption_sha256": "fe1165e8d4b23fb6",
+    "caption_equals_narration": true,
+    "chars": 101
+   },
+   {
+    "beat": "B025",
+    "start": 152.645,
+    "end": 160.112,
+    "source": "section-zero/b021-025.json#/beats/4/written/caption",
+    "caption_sha256": "6104996065d5347d",
+    "caption_equals_narration": true,
+    "chars": 139
+   },
+   {
+    "beat": "B026",
+    "start": 160.112,
+    "end": 167.212,
+    "source": "section-zero/b026-030.json#/beats/0/written/caption",
+    "caption_sha256": "741e415b1ef0f435",
+    "caption_equals_narration": true,
+    "chars": 115
+   },
+   {
+    "beat": "B027",
+    "start": 167.212,
+    "end": 171.845,
+    "source": "section-zero/b026-030.json#/beats/1/written/caption",
+    "caption_sha256": "189f7840217fd33e",
+    "caption_equals_narration": true,
+    "chars": 47
+   },
+   {
+    "beat": "B028",
+    "start": 171.845,
+    "end": 178.912,
+    "source": "section-zero/b026-030.json#/beats/2/written/caption",
+    "caption_sha256": "b45f1d3d1df9242d",
+    "caption_equals_narration": true,
+    "chars": 110
+   },
+   {
+    "beat": "B029",
+    "start": 178.912,
+    "end": 188.245,
+    "source": "section-zero/b026-030.json#/beats/3/written/caption",
+    "caption_sha256": "0a98af4d3ebeebb6",
+    "caption_equals_narration": true,
+    "chars": 132
+   },
+   {
+    "beat": "B030",
+    "start": 188.245,
+    "end": 195.878,
+    "source": "section-zero/b026-030.json#/beats/4/written/caption",
+    "caption_sha256": "80c3058d9c596763",
+    "caption_equals_narration": true,
+    "chars": 108
+   },
+   {
+    "beat": "B031",
+    "start": 195.878,
+    "end": 198.645,
+    "source": "section-zero/b031-035.json#/beats/0/written/caption",
+    "caption_sha256": "4ea4daf04ac1a701",
+    "caption_equals_narration": true,
+    "chars": 34
+   },
+   {
+    "beat": "B032",
+    "start": 198.645,
+    "end": 209.878,
+    "source": "section-zero/b031-035.json#/beats/1/written/caption",
+    "caption_sha256": "39feed037c47cfbb",
+    "caption_equals_narration": true,
+    "chars": 200
+   },
+   {
+    "beat": "B033",
+    "start": 209.878,
+    "end": 219.745,
+    "source": "section-zero/b031-035.json#/beats/2/written/caption",
+    "caption_sha256": "938d72c5a0e7bd17",
+    "caption_equals_narration": true,
+    "chars": 125
+   },
+   {
+    "beat": "B034",
+    "start": 219.745,
+    "end": 227.045,
+    "source": "section-zero/b031-035.json#/beats/3/written/caption",
+    "caption_sha256": "228d3126763eca0e",
+    "caption_equals_narration": true,
+    "chars": 115
+   },
+   {
+    "beat": "B035",
+    "start": 227.045,
+    "end": 240.145,
+    "source": "section-zero/b031-035.json#/beats/4/written/caption",
+    "caption_sha256": "209e67e7ff642fd4",
+    "caption_equals_narration": true,
+    "chars": 184
+   }
+  ]
+ },
+ "decisions_required_from_ravi": [
+  "render source written.caption vs derived written.narration (identical 35/35 today, still his call)",
+  "per-clip timing/split rule",
+  "player reads root `captions` at all? if not, player change is Ravi's",
+  "style/legibility + default on/off"
+ ],
+ "verification_gates_fail_closed": [
+  "root: validator fails if any B001-B035 beat lacks non-null caption under this declaration",
+  "text: caption == placed take text == locked script per voice mode (not count)",
+  "coverage: ear/ASR B001-B010/B032-B035, recheck B027/B030 expanded takes, per-clip split",
+  "player: one in-player render, visible+timed+phone-legible; Hadi listen final"
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "N-746",
+ "beat": "B015",
+ "kind": "CODE",
+ "status": "proposal-unreviewed",
+ "reviewer": "ravi",
+ "target": "integrated/section-zero/b011-015.json (DO NOT APPLY without Ravi; proposal only)",
+ "finding": {
+  "beat_window_s": [
+   74.945,
+   83.412
+  ],
+  "narration": "We could give anything twice yacht's number by putting its name over eight. That \"twice\" belongs to the numbers, not to the words.",
+  "picture_token_twice": "MISSING: beats[4].written.on_screen_text=[galleon,yacht,anything,2,4,8] (no 'twice'); 103 nodes = 74 image/28 group/1 cord, zero text nodes, zero node ids/assets containing 'twice'; nearest visual is matching-brass-span-1/2 (swap-ruler-reflection, [arithmetic-arithmetic+0.1, arithmetic-relation+0.47]) showing equal spans without naming 'twice', and arbitrary-name (anything-word-glazed, from arithmetic-anything).",
+  "timed": "NO: no 'twice' node/cue/track to time; cues={} tracks={} in fragment; only B015 signal is pulse-8-b012-15 at 78.762 for 'over EIGHT', not 'twice'.",
+  "captioned": "PARTIAL/metadata-only: beats[4].written.caption contains both 'twice' mentions verbatim, but fragment has cues={} and no caption node/track, so no timed caption for the word in this file (root caption wiring out of scope/unchecked)."
+ },
+ "proposed_patch": [
+  {
+   "op": "add",
+   "path": "beats[4].written.on_screen_text",
+   "value": "twice"
+  },
+  {
+   "op": "add-node",
+   "parent": "nodes.in-teaching-surface-1 (beside matching-brass-span-1/2)",
+   "node": {
+    "id": "twice-word-token",
+    "type": "image",
+    "asset": "arithmetic-twice-word-glazed (NEW asset to create, style-matched to anything-word-glazed)",
+    "time": [
+     "arithmetic-arithmetic",
+     [
+      "arithmetic-relation",
+      0.47
+     ]
+    ],
+    "why": "picture token naming the relation the brass spans show; appears on spoken That 'twice' sentence, clears with spans. Anchor cues reused from matching-brass-span timing; Ravi to confirm cue=onset of 2nd 'twice' on Ravi take and nudge to measured onset-20ms convention if not."
+   }
+  },
+  {
+   "op": "add-caption-cue",
+   "value": {
+    "beat": "B015",
+    "text": "That \"twice\" belongs to the numbers, not to the words.",
+    "anchor": "arithmetic-arithmetic",
+    "note": "split from full-beat caption so 'twice' is timed, not only in beat metadata; exact onset to measure on ravi-b015 take"
+   }
+  }
+ ],
+ "verify_for_reviewer": [
+  "render B015 frames at arithmetic-arithmetic..arithmetic-relation: 'twice' legible, tied to 4/8 spans not word cards",
+  "caption cue onset vs spoken 2nd 'twice'",
+  "no collision with arbitrary-name/setting-tool/receipt-eight"
+ ],
+ "claims": 3,
+ "verified": 0,
+ "wrong": 0,
+ "duplicates": 0,
+ "gaps_closed": 0,
+ "plan_ready": "no"
+}

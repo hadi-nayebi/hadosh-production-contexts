@@ -1,0 +1,135 @@
+{
+  "job_id": "N-718",
+  "beat": "B001-B005",
+  "kind": "CODE",
+  "source": "integrated/section-zero/b001-005.json",
+  "rule": "Ravi-only strict: default asset == voices.ravi AND voices.hadi == null; one non-Ravi clip = hard FAIL",
+  "counts": {
+    "scoped_voice_entries": 5,
+    "strict": 0,
+    "fallback_trap": 5,
+    "file_total_voice_entries": 6,
+    "file_strict": 0,
+    "file_fallback_trap": 6,
+    "note": "6th entry voice-006/ravi-b006 is B006 spillover in this file, also fallback-trap, excluded from B001-B005 patch scope"
+  },
+  "json_writes": 5,
+  "apply": "NOT applied to integrated file; Ravi to apply/review",
+  "patches": [
+    {
+      "path": "audio_runs.audio-1[0]",
+      "beat": "B001",
+      "classification": "fallback-trap",
+      "before": {
+        "id": "voice-01",
+        "asset": "voice-01",
+        "voices": {
+          "hadi": "voice-01",
+          "ravi": "ravi-b001",
+          "previous": null
+        }
+      },
+      "after": {
+        "id": "voice-01",
+        "asset": "ravi-b001",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b001",
+          "previous": null
+        }
+      }
+    },
+    {
+      "path": "audio_runs.audio-1[1]",
+      "beat": "B002",
+      "classification": "fallback-trap",
+      "before": {
+        "id": "voice-02",
+        "asset": "voice-02",
+        "voices": {
+          "hadi": "voice-02",
+          "ravi": "ravi-b002",
+          "previous": null
+        }
+      },
+      "after": {
+        "id": "voice-02",
+        "asset": "ravi-b002",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b002",
+          "previous": null
+        }
+      }
+    },
+    {
+      "path": "audio_runs.audio-1[2]",
+      "beat": "B003",
+      "classification": "fallback-trap",
+      "before": {
+        "id": "voice-03",
+        "asset": "voice-03",
+        "voices": {
+          "hadi": "voice-03",
+          "ravi": "ravi-b003",
+          "previous": null
+        }
+      },
+      "after": {
+        "id": "voice-03",
+        "asset": "ravi-b003",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b003",
+          "previous": null
+        }
+      }
+    },
+    {
+      "path": "audio_runs.audio-1[3]",
+      "beat": "B004",
+      "classification": "fallback-trap",
+      "before": {
+        "id": "voice-04",
+        "asset": "voice-04",
+        "voices": {
+          "hadi": "voice-04",
+          "ravi": "ravi-b004",
+          "previous": null
+        }
+      },
+      "after": {
+        "id": "voice-04",
+        "asset": "ravi-b004",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b004",
+          "previous": null
+        }
+      }
+    },
+    {
+      "path": "audio_runs.audio-1[4]",
+      "beat": "B005",
+      "classification": "fallback-trap",
+      "before": {
+        "id": "voice-05",
+        "asset": "voice-05",
+        "voices": {
+          "hadi": "voice-05",
+          "ravi": "ravi-b005",
+          "previous": null
+        }
+      },
+      "after": {
+        "id": "voice-05",
+        "asset": "ravi-b005",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b005",
+          "previous": null
+        }
+      }
+    }
+  ]
+}

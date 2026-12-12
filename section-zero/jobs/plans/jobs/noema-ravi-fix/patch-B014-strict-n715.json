@@ -1,0 +1,54 @@
+{
+ "id": "N-715",
+ "beat": "B014",
+ "kind": "CODE",
+ "file": "integrated/section-zero/b011-015.json",
+ "path": "audio_runs.audio-3[id=voice-14]",
+ "rule": "Ravi-only = zero non-Ravi voice; one clip hard FAIL",
+ "before": {
+  "id": "voice-14",
+  "asset": "swap-voice-14",
+  "time": [
+   66.945,
+   74.075
+  ],
+  "gain": 0.8705,
+  "voices": {
+   "hadi": "swap-voice-14",
+   "ravi": "ravi-b014",
+   "previous": null
+  }
+ },
+ "after": {
+  "id": "voice-14",
+  "asset": "ravi-b014",
+  "time": [
+   66.945,
+   74.075
+  ],
+  "gain": 0.8705,
+  "voices": {
+   "hadi": null,
+   "ravi": "ravi-b014",
+   "previous": null
+  }
+ },
+ "strict_pattern_reference": {
+  "beat": "B015",
+  "id": "voice-15",
+  "asset": "ravi-b015",
+  "voices": {
+   "hadi": null,
+   "ravi": "ravi-b015",
+   "previous": null
+  }
+ },
+ "ravi_asset": {
+  "ravi-b014": {
+   "src": "assets/audio/voice/placeholder-ravi/B014_ravi.wav",
+   "sha256": "c4461ff11e77569556328e7d909ba2fac86ba4123552c2660c1c0b87df52cf3d"
+  }
+ },
+ "applied": false,
+ "note": "Patch snippet only; integrated file NOT edited. Ravi to apply/review."
+}

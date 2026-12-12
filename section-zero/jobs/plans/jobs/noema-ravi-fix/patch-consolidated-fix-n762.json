@@ -1,0 +1,126 @@
+{
+  "job_id": "N-762",
+  "beat": "B001-B035",
+  "kind": "CODE",
+  "owner": "noema",
+  "reviewer": "ravi",
+  "applied": false,
+  "apply": "PROPOSAL ONLY - Ravi review/apply; do not apply to integrated/ from this job. Apply on top of patch-B001-035-consolidated-n743.json, replacing its B010 op.",
+  "base_patch": "patch-B001-035-consolidated-n743.json",
+  "source_sim": "JOB-code-consolidated-sim-n750.md",
+  "strict_rule": "asset == voices.ravi AND voices.hadi is null (previous-null variant also satisfied if op3 approved)",
+  "ops": [
+    {
+      "op": "replace_consolidated_op",
+      "beat": "B010",
+      "id": "voice-10",
+      "file": "integrated/section-zero/b006-010.json",
+      "path": "audio_runs.audio-2[3]",
+      "fixes": [
+        "before.voices.ravi null->ravi-b010 (actual integrated; removes N-750 blocking conflict)",
+        "after.asset voice-10-revised->ravi-b010 (removes default-asset trap)"
+      ],
+      "before": {
+        "id": "voice-10",
+        "asset": "voice-10-revised",
+        "voices": {
+          "hadi": "voice-10-revised",
+          "ravi": "ravi-b010",
+          "previous": null
+        }
+      },
+      "after": {
+        "id": "voice-10",
+        "asset": "ravi-b010",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b010",
+          "previous": null
+        }
+      },
+      "also_ensure_present_in_target_assets": {
+        "ravi-b010": {
+          "src": "assets/audio/voice/placeholder-ravi/B010_ravi.wav",
+          "sha256": "f6562f96d4e9b739ec6ad9c7e5ef8459e9c630e4ff859394b1be6f15578c6370"
+        }
+      },
+      "flags_for_reviewer_ravi": [
+        "hadi:null + asset=ravi-b010 breaks dual/Hadi mode for B010 unless selector overrides; confirm Ravi-only intent (same flag class as N-716).",
+        "Duration/timing: ravi-b010 take 4.880s vs slot 46.0567-50.8117 (4.755s) - check overlap/retime in player."
+      ]
+    },
+    {
+      "op": "add_missing_op",
+      "beat": "B031",
+      "id": "voice-031",
+      "file": "integrated/section-zero/b026-030.json",
+      "path": "audio_runs.audio-6[5]",
+      "fixes": [
+        "no consolidated op existed (known_gap); trap spill lives in b026-030.json not b031-035.json"
+      ],
+      "before": {
+        "id": "voice-031",
+        "asset": "line-b031",
+        "voices": {
+          "hadi": "line-b031",
+          "ravi": "ravi-b031",
+          "previous": null
+        }
+      },
+      "after": {
+        "id": "voice-031",
+        "asset": "ravi-b031",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b031",
+          "previous": null
+        }
+      },
+      "flags_for_reviewer_ravi": [
+        "Verify ravi-b031 asset exists in target assets/manifest and duration fits slot 195.713342-197.865842 (2.1525s); not verified here.",
+        "Ruling still needed on file placement (B031 entry in b026-030 chunk) - op fixes voice trap in place, does not move entry."
+      ]
+    },
+    {
+      "op": "add_missing_op_conditional",
+      "beat": "B007",
+      "id": "voice-07",
+      "file": "integrated/section-zero/b006-010.json",
+      "path": "audio_runs.audio-2[0]",
+      "requires_ruling": "only if previous-null variant adopted; under base strict rule B007 already PASS",
+      "before": {
+        "id": "voice-07",
+        "asset": "ravi-b007",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b007",
+          "previous": "voice-07-take"
+        }
+      },
+      "after": {
+        "id": "voice-07",
+        "asset": "ravi-b007",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b007",
+          "previous": null
+        }
+      },
+      "flags_for_reviewer_ravi": [
+        "previous may be intentional provenance/fallback; nulling loses that pointer - Ravi rule."
+      ]
+    }
+  ],
+  "metadata_corrections": [
+    {
+      "beats": "B021-B025",
+      "issue": "consolidated ops declare default_before='hadi' but integrated entries have no 'default' key (N-750)",
+      "correction": "drop default_before or treat as informational; do not fail apply on it; default_after='ravi' only if schema gains default key"
+    }
+  ],
+  "projected_after": {
+    "strict": "41/41 if ops1+2 applied on top of 36 clean consolidated ops (+B015 already strict)",
+    "previous_null_variant": "41/41 only if op3 also approved; else 40/41",
+    "note": "projection, not player verification; voice identity + timing still require player check"
+  }
+}

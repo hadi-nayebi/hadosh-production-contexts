@@ -1,0 +1,33 @@
+{
+  "job_id": "N-714",
+  "beat": "B013",
+  "kind": "CODE",
+  "target_file": "integrated/section-zero/b011-015.json",
+  "target_path": "audio_runs.audio-3[id=voice-13]",
+  "rule": "Ravi-only mode = zero non-Ravi voice; one non-Ravi clip = hard FAIL. Selector must be strict: no fallback to Hadi.",
+  "before": {
+    "id": "voice-13",
+    "asset": "fold-voice-13",
+    "voices": {
+      "hadi": "fold-voice-13",
+      "ravi": "ravi-b013",
+      "previous": null
+    }
+  },
+  "after": {
+    "id": "voice-13",
+    "asset": "ravi-b013",
+    "voices": {
+      "hadi": null,
+      "ravi": "ravi-b013",
+      "previous": null
+    }
+  },
+  "changes": [
+    {"field": "asset", "from": "fold-voice-13", "to": "ravi-b013", "reason": "default asset is the Hadi take; if voice selection is unset/fails it plays Hadi (default-asset trap, N-703 rank1)"},
+    {"field": "voices.hadi", "from": "fold-voice-13", "to": null, "reason": "remove Hadi fallback entirely, matching strict B015 pattern (hadi:null, asset ravi-b015)"}
+  ],
+  "unchanged": ["id", "time [60.078333, 66.308333]", "gain 0.8741", "why", "fadeIn 0.01", "fadeCurve linear", "voices.ravi ravi-b013", "voices.previous null"],
+  "applied": false,
+  "note": "Patch proposal only. Integrated file NOT edited by N-714; Ravi integrates/reviews."
+}

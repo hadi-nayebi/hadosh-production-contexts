@@ -1,0 +1,66 @@
+{
+ "assets": {
+  "ravi-b026": {
+   "src": "assets/audio/voice/placeholder-ravi/B026_ravi.wav",
+   "sha256": "a15e27c099beb42a21275fb65254ddd88edc3d68a93d8cdbfbe1075df911ec1f",
+   "note": "Ravi TTS, not Hadi"
+  },
+  "ravi-b027": {
+   "src": "assets/audio/voice/placeholder-ravi/B027_ravi.wav",
+   "sha256": "05f6ce3c4f587e741ff41c9ccfcf3109f1d378f424b1782a15d0d16aff565963",
+   "note": "Ravi TTS, not Hadi"
+  },
+  "ravi-b028": {
+   "src": "assets/audio/voice/placeholder-ravi/B028_ravi.wav",
+   "sha256": "c84d62d50873156c44f22a065686302f429aa9f139b9fb98df55d7636bfe2d3c",
+   "note": "Ravi TTS, not Hadi"
+  },
+  "ravi-b029": {
+   "src": "assets/audio/voice/placeholder-ravi/B029_ravi.wav",
+   "sha256": "1d16b511d8473bc9c15a1cf55f34b555392b0acded76c6faf08807e27e21b968",
+   "note": "Ravi TTS, not Hadi"
+  },
+  "ravi-b030": {
+   "src": "assets/audio/voice/placeholder-ravi/B030_ravi.wav",
+   "sha256": "7bfbe341720a3df9b6e27688ebb9090f7abae90c03734f5830c4f72f7440ae85",
+   "note": "Ravi TTS, not Hadi"
+  },
+  "ravi-b031": {
+   "src": "assets/audio/voice/placeholder-ravi/B031_ravi.wav",
+   "sha256": "f4580679ca29e2db4141d61fdd51d55b093be57f9b88eccb2bffe8a9d90015f9",
+   "note": "Ravi TTS, not Hadi"
+  }
+ },
+ "clip_voices": {
+  "voice-026": {
+   "hadi": "line-b026",
+   "ravi": "ravi-b026",
+   "previous": null
+  },
+  "voice-027": {
+   "hadi": "line-b027",
+   "ravi": "ravi-b027",
+   "previous": null
+  },
+  "voice-028": {
+   "hadi": "line-b028",
+   "ravi": "ravi-b028",
+   "previous": null
+  },
+  "voice-029": {
+   "hadi": "line-b029",
+   "ravi": "ravi-b029",
+   "previous": null
+  },
+  "take-30": {
+   "hadi": "take-30",
+   "ravi": "ravi-b030",
+   "previous": null
+  },
+  "voice-031": {
+   "hadi": "line-b031",
+   "ravi": "ravi-b031",
+   "previous": null
+  }
+ }
+}

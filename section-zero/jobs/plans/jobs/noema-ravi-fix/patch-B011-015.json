@@ -1,0 +1,63 @@
+{
+ "fragment": "b011-015.json",
+ "assets": {
+  "ravi-b011": {
+   "src": "assets/audio/voice/placeholder-ravi/B011_ravi.wav",
+   "sha256": "87fbdc832a4e16f1b39528018000e25f59d500e72d70da21b04d614cef71eb69"
+  },
+  "ravi-b012": {
+   "src": "assets/audio/voice/placeholder-ravi/B012_ravi.wav",
+   "sha256": "44777aa65cb0a601ee16bd9f850d8ed7a92163dafd72277663d941d7ec00b0f2"
+  },
+  "ravi-b013": {
+   "src": "assets/audio/voice/placeholder-ravi/B013_ravi.wav",
+   "sha256": "2b10a2a4e7370bd703428b7d421a905c97bd4d063775b34a331b86855869732c"
+  },
+  "ravi-b014": {
+   "src": "assets/audio/voice/placeholder-ravi/B014_ravi.wav",
+   "sha256": "c4461ff11e77569556328e7d909ba2fac86ba4123552c2660c1c0b87df52cf3d"
+  },
+  "ravi-b015": {
+   "src": "assets/audio/voice/placeholder-ravi/B015_ravi.wav",
+   "sha256": "faa340860a24d1b4f363fdfa2b71cd20d38000bd98713b9e3b9e54ab5dbee754"
+  }
+ },
+ "clip_voices_patch": {
+  "voice-11": {
+   "voices": {
+    "hadi": "voice-11-revised",
+    "ravi": "ravi-b011",
+    "previous": null
+   }
+  },
+  "voice-12": {
+   "voices": {
+    "hadi": "voice-12",
+    "ravi": "ravi-b012",
+    "previous": null
+   }
+  },
+  "voice-13": {
+   "voices": {
+    "hadi": "fold-voice-13",
+    "ravi": "ravi-b013",
+    "previous": null
+   }
+  },
+  "voice-14": {
+   "voices": {
+    "hadi": "swap-voice-14",
+    "ravi": "ravi-b014",
+    "previous": null
+   }
+  },
+  "voice-15": {
+   "voices": {
+    "hadi": "arithmetic-voice-15",
+    "ravi": "ravi-b015",
+    "previous": null
+   }
+  }
+ },
+ "note": "Register assets in fragment/root asset table wherever ravi-b001..b010 are registered; set each clip voices exactly as shown. RAVI ONLY order must be [ravi] only, no fallback."
+}

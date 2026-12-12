@@ -1,0 +1,846 @@
+{
+ "id": "N-765",
+ "beat": "B001-B035",
+ "kind": "CODE",
+ "owner": "noema",
+ "reviewer": "ravi",
+ "status": "done-unreviewed",
+ "source": "JOB-code-voice-timing-gaps-n755.md",
+ "integrated_untouched": true,
+ "apply": false,
+ "note": "Proposal only. No edit to integrated/. Trim entries gated on Ravi/player listen at 23.2-23.9s and 198.6-210.8s per N-755 residual risk. B032 voice-b032-05 window ends 210.79, 0.912s past B032 beat end 209.878 (trailing-silence spill); its outgoing gap to voice-b033-01 is 0.22s = none, spill trim not proposed until listen confirms silence.",
+ "summary": {
+  "voice_clips": 41,
+  "transitions": 40,
+  "gaps": 35,
+  "overlaps": 5,
+  "hold": 3,
+  "trim": 5,
+  "none": 32,
+  "gaps_over_2s": 0,
+  "largest_gap_s": 1.95,
+  "largest_overlap_s": 0.64
+ },
+ "entries": [
+  {
+   "prev": "voice-01",
+   "prev_time": [
+    0,
+    4.895
+   ],
+   "next": "voice-02",
+   "next_time": [
+    5.3,
+    9.06
+   ],
+   "delta_s": 0.405,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.405
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-02",
+   "prev_time": [
+    5.3,
+    9.06
+   ],
+   "next": "voice-03",
+   "next_time": [
+    9.3666,
+    14.1566
+   ],
+   "delta_s": 0.3066,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.3066
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-03",
+   "prev_time": [
+    9.3666,
+    14.1566
+   ],
+   "next": "voice-04",
+   "next_time": [
+    14.5666,
+    15.6066
+   ],
+   "delta_s": 0.41,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.41
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-04",
+   "prev_time": [
+    14.5666,
+    15.6066
+   ],
+   "next": "voice-05",
+   "next_time": [
+    16.6666,
+    19.8166
+   ],
+   "delta_s": 1.06,
+   "type": "gap",
+   "disposition": "hold",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 1.06
+   },
+   "reason": "Gap >=1.0s but <2.0s; intentional pause per N-755 (largest 1.95s B020 question -> B021 guessing beat). Hold exactly as placed."
+  },
+  {
+   "prev": "voice-05",
+   "prev_time": [
+    16.6666,
+    19.8166
+   ],
+   "next": "voice-006",
+   "next_time": [
+    20.17,
+    23.85
+   ],
+   "delta_s": 0.3534,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.3534
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-006",
+   "prev_time": [
+    20.17,
+    23.85
+   ],
+   "next": "voice-07",
+   "next_time": [
+    23.565,
+    33.325
+   ],
+   "delta_s": -0.285,
+   "type": "overlap",
+   "disposition": "trim",
+   "action": {
+    "op": "set_clip_end",
+    "clip": "voice-006",
+    "from": 23.85,
+    "to": 23.565,
+    "trim_s": 0.285,
+    "gate": "Apply only after Ravi/player listen confirms prev speech tail ends before next start (N-755 why-field padding claim); if tail audible, do NOT trim - hold and shift next start instead."
+   },
+   "reason": "Overlap is clip-window silence padding per N-755 why evidence, not proven double speech; trimming trailing window to next start removes double room-tone without moving any speech."
+  },
+  {
+   "prev": "voice-07",
+   "prev_time": [
+    23.565,
+    33.325
+   ],
+   "next": "voice-08",
+   "next_time": [
+    33.5783,
+    38.0033
+   ],
+   "delta_s": 0.2533,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.2533
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-08",
+   "prev_time": [
+    33.5783,
+    38.0033
+   ],
+   "next": "voice-09",
+   "next_time": [
+    38.2117,
+    45.605
+   ],
+   "delta_s": 0.2084,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.2084
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-09",
+   "prev_time": [
+    38.2117,
+    45.605
+   ],
+   "next": "voice-10",
+   "next_time": [
+    46.0567,
+    50.8117
+   ],
+   "delta_s": 0.4517,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.4517
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-10",
+   "prev_time": [
+    46.0567,
+    50.8117
+   ],
+   "next": "voice-11",
+   "next_time": [
+    50.986667,
+    53.266667
+   ],
+   "delta_s": 0.174967,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.174967
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-11",
+   "prev_time": [
+    50.986667,
+    53.266667
+   ],
+   "next": "voice-12",
+   "next_time": [
+    54.178333,
+    59.218333
+   ],
+   "delta_s": 0.911666,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.911666
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-12",
+   "prev_time": [
+    54.178333,
+    59.218333
+   ],
+   "next": "voice-13",
+   "next_time": [
+    60.078333,
+    66.308333
+   ],
+   "delta_s": 0.86,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.86
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-13",
+   "prev_time": [
+    60.078333,
+    66.308333
+   ],
+   "next": "voice-14",
+   "next_time": [
+    66.945,
+    74.075
+   ],
+   "delta_s": 0.636667,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.636667
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-14",
+   "prev_time": [
+    66.945,
+    74.075
+   ],
+   "next": "voice-15",
+   "next_time": [
+    74.911667,
+    83.031667
+   ],
+   "delta_s": 0.836667,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.836667
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-15",
+   "prev_time": [
+    74.911667,
+    83.031667
+   ],
+   "next": "voice-16",
+   "next_time": [
+    83.611667,
+    91.011667
+   ],
+   "delta_s": 0.58,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.58
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-16",
+   "prev_time": [
+    83.611667,
+    91.011667
+   ],
+   "next": "voice-17",
+   "next_time": [
+    91.811667,
+    97.931667
+   ],
+   "delta_s": 0.8,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.8
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-17",
+   "prev_time": [
+    91.811667,
+    97.931667
+   ],
+   "next": "voice-18",
+   "next_time": [
+    99.078333,
+    106.313333
+   ],
+   "delta_s": 1.146666,
+   "type": "gap",
+   "disposition": "hold",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 1.146666
+   },
+   "reason": "Gap >=1.0s but <2.0s; intentional pause per N-755 (largest 1.95s B020 question -> B021 guessing beat). Hold exactly as placed."
+  },
+  {
+   "prev": "voice-18",
+   "prev_time": [
+    99.078333,
+    106.313333
+   ],
+   "next": "voice-19",
+   "next_time": [
+    106.811667,
+    114.311667
+   ],
+   "delta_s": 0.498334,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.498334
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-19",
+   "prev_time": [
+    106.811667,
+    114.311667
+   ],
+   "next": "voice-20",
+   "next_time": [
+    114.745,
+    121.825
+   ],
+   "delta_s": 0.433333,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.433333
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-20",
+   "prev_time": [
+    114.745,
+    121.825
+   ],
+   "next": "voice-021",
+   "next_time": [
+    123.775,
+    131.365
+   ],
+   "delta_s": 1.95,
+   "type": "gap",
+   "disposition": "hold",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 1.95
+   },
+   "reason": "Gap >=1.0s but <2.0s; intentional pause per N-755 (largest 1.95s B020 question -> B021 guessing beat). Hold exactly as placed."
+  },
+  {
+   "prev": "voice-021",
+   "prev_time": [
+    123.775,
+    131.365
+   ],
+   "next": "voice-022",
+   "next_time": [
+    131.48,
+    138.58
+   ],
+   "delta_s": 0.115,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.115
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-022",
+   "prev_time": [
+    131.48,
+    138.58
+   ],
+   "next": "voice-023",
+   "next_time": [
+    139.18,
+    146.475
+   ],
+   "delta_s": 0.6,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.6
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-023",
+   "prev_time": [
+    139.18,
+    146.475
+   ],
+   "next": "voice-024",
+   "next_time": [
+    146.83,
+    152.44
+   ],
+   "delta_s": 0.355,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.355
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-024",
+   "prev_time": [
+    146.83,
+    152.44
+   ],
+   "next": "voice-025",
+   "next_time": [
+    152.74,
+    160.715
+   ],
+   "delta_s": 0.3,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.3
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-025",
+   "prev_time": [
+    152.74,
+    160.715
+   ],
+   "next": "voice-026",
+   "next_time": [
+    160.825,
+    167.79
+   ],
+   "delta_s": 0.11,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.11
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-026",
+   "prev_time": [
+    160.825,
+    167.79
+   ],
+   "next": "voice-027",
+   "next_time": [
+    167.95,
+    171.215
+   ],
+   "delta_s": 0.16,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.16
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-027",
+   "prev_time": [
+    167.95,
+    171.215
+   ],
+   "next": "voice-028",
+   "next_time": [
+    171.985,
+    178.565
+   ],
+   "delta_s": 0.77,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.77
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-028",
+   "prev_time": [
+    171.985,
+    178.565
+   ],
+   "next": "voice-029",
+   "next_time": [
+    178.9925,
+    187.8225
+   ],
+   "delta_s": 0.4275,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.4275
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-029",
+   "prev_time": [
+    178.9925,
+    187.8225
+   ],
+   "next": "take-30",
+   "next_time": [
+    188.515,
+    194.835
+   ],
+   "delta_s": 0.6925,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.6925
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "take-30",
+   "prev_time": [
+    188.515,
+    194.835
+   ],
+   "next": "voice-031",
+   "next_time": [
+    195.713342,
+    197.865842
+   ],
+   "delta_s": 0.878342,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.878342
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-031",
+   "prev_time": [
+    195.713342,
+    197.865842
+   ],
+   "next": "voice-b032-01",
+   "next_time": [
+    198.665,
+    201.625
+   ],
+   "delta_s": 0.799158,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.799158
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-b032-01",
+   "prev_time": [
+    198.665,
+    201.625
+   ],
+   "next": "voice-b032-02",
+   "next_time": [
+    201.155,
+    203.915
+   ],
+   "delta_s": -0.47,
+   "type": "overlap",
+   "disposition": "trim",
+   "action": {
+    "op": "set_clip_end",
+    "clip": "voice-b032-01",
+    "from": 201.625,
+    "to": 201.155,
+    "trim_s": 0.47,
+    "gate": "Apply only after Ravi/player listen confirms prev speech tail ends before next start (N-755 why-field padding claim); if tail audible, do NOT trim - hold and shift next start instead."
+   },
+   "reason": "Overlap is clip-window silence padding per N-755 why evidence, not proven double speech; trimming trailing window to next start removes double room-tone without moving any speech."
+  },
+  {
+   "prev": "voice-b032-02",
+   "prev_time": [
+    201.155,
+    203.915
+   ],
+   "next": "voice-b032-03",
+   "next_time": [
+    203.75,
+    206.75
+   ],
+   "delta_s": -0.165,
+   "type": "overlap",
+   "disposition": "trim",
+   "action": {
+    "op": "set_clip_end",
+    "clip": "voice-b032-02",
+    "from": 203.915,
+    "to": 203.75,
+    "trim_s": 0.165,
+    "gate": "Apply only after Ravi/player listen confirms prev speech tail ends before next start (N-755 why-field padding claim); if tail audible, do NOT trim - hold and shift next start instead."
+   },
+   "reason": "Overlap is clip-window silence padding per N-755 why evidence, not proven double speech; trimming trailing window to next start removes double room-tone without moving any speech."
+  },
+  {
+   "prev": "voice-b032-03",
+   "prev_time": [
+    203.75,
+    206.75
+   ],
+   "next": "voice-b032-04",
+   "next_time": [
+    206.27,
+    209.43
+   ],
+   "delta_s": -0.48,
+   "type": "overlap",
+   "disposition": "trim",
+   "action": {
+    "op": "set_clip_end",
+    "clip": "voice-b032-03",
+    "from": 206.75,
+    "to": 206.27,
+    "trim_s": 0.48,
+    "gate": "Apply only after Ravi/player listen confirms prev speech tail ends before next start (N-755 why-field padding claim); if tail audible, do NOT trim - hold and shift next start instead."
+   },
+   "reason": "Overlap is clip-window silence padding per N-755 why evidence, not proven double speech; trimming trailing window to next start removes double room-tone without moving any speech."
+  },
+  {
+   "prev": "voice-b032-04",
+   "prev_time": [
+    206.27,
+    209.43
+   ],
+   "next": "voice-b032-05",
+   "next_time": [
+    208.79,
+    210.79
+   ],
+   "delta_s": -0.64,
+   "type": "overlap",
+   "disposition": "trim",
+   "action": {
+    "op": "set_clip_end",
+    "clip": "voice-b032-04",
+    "from": 209.43,
+    "to": 208.79,
+    "trim_s": 0.64,
+    "gate": "Apply only after Ravi/player listen confirms prev speech tail ends before next start (N-755 why-field padding claim); if tail audible, do NOT trim - hold and shift next start instead."
+   },
+   "reason": "Overlap is clip-window silence padding per N-755 why evidence, not proven double speech; trimming trailing window to next start removes double room-tone without moving any speech."
+  },
+  {
+   "prev": "voice-b032-05",
+   "prev_time": [
+    208.79,
+    210.79
+   ],
+   "next": "voice-b033-01",
+   "next_time": [
+    211.01,
+    212.765
+   ],
+   "delta_s": 0.22,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.22
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-b033-01",
+   "prev_time": [
+    211.01,
+    212.765
+   ],
+   "next": "voice-b033-02",
+   "next_time": [
+    212.982,
+    214.892
+   ],
+   "delta_s": 0.217,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.217
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-b033-02",
+   "prev_time": [
+    212.982,
+    214.892
+   ],
+   "next": "voice-033b",
+   "next_time": [
+    214.965842,
+    219.150842
+   ],
+   "delta_s": 0.073842,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.073842
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-033b",
+   "prev_time": [
+    214.965842,
+    219.150842
+   ],
+   "next": "voice-034",
+   "next_time": [
+    219.883342,
+    226.933342
+   ],
+   "delta_s": 0.7325,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.7325
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  },
+  {
+   "prev": "voice-034",
+   "prev_time": [
+    219.883342,
+    226.933342
+   ],
+   "next": "voice-035",
+   "next_time": [
+    227.328342,
+    239.793342
+   ],
+   "delta_s": 0.395,
+   "type": "gap",
+   "disposition": "none",
+   "action": {
+    "op": "none",
+    "keep_gap_s": 0.395
+   },
+   "reason": "Normal inter-line spacing <1.0s; no defect, no edit."
+  }
+ ]
+}

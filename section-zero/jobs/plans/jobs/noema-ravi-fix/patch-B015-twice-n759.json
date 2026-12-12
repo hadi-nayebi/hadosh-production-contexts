@@ -1,0 +1,107 @@
+{
+ "id": "N-759",
+ "beat": "B015",
+ "kind": "CODE",
+ "status": "proposal-unreviewed",
+ "reviewer": "ravi",
+ "supersedes": "patch-B015-twice-n746.json",
+ "fixes_verify": "JOB-code-b015-twice-verify-n752.md FAIL",
+ "target": "integrated/section-zero/b011-015.json + root cues (DO NOT APPLY without Ravi; proposal only; integrated/ untouched)",
+ "apply_blockers": [
+  "asset arithmetic-twice-word-glazed must be created+registered first (does not exist; spec below)",
+  "cue b015-twice-second onset must be measured on ravi-b015 waveform first (provisional bound only below)"
+ ],
+ "proposed_patch": [
+  {
+   "op": "add",
+   "path": "beats[4].written.on_screen_text",
+   "value": "twice"
+  },
+  {
+   "op": "add-cue",
+   "where": "root final cues (fragment cues={} resolves only via root, per N-752)",
+   "cue": {
+    "b015-twice-second": "TO-MEASURE: onset of 2nd spoken 'twice' in \"That 'twice' belongs...\" on ravi-b015; provisional lower bound 78.912s = pulse-8-b012-15 at 78.762+0.15 peak='over EIGHT' onset, sentence follows it. Do NOT reuse arithmetic-arithmetic (75.813s, brass/first-mention window) as N-746 did."
+   }
+  },
+  {
+   "op": "add-node",
+   "parent_exact_path": "nodes.in-teaching-surface-1[3] station-yacht > children[4] folding-rule > children[] (append after matching-brass-span-2; brass spans are nested here, NOT direct children of in-teaching-surface-1)",
+   "node": {
+    "id": "twice-word-token",
+    "type": "image",
+    "asset": "arithmetic-twice-word-glazed",
+    "box": [
+     -91,
+     -110,
+     182,
+     77
+    ],
+    "origin": [
+     0.5,
+     0.5
+    ],
+    "box_why": "same size as arbitrary-name box [-91,-32,182,77]; centred over folding-rule, above brass spans box [-339,-16,350,32]; Ravi player-check collisions/legibility",
+    "time": [
+     "b015-twice-second",
+     80.9533333333
+    ],
+    "time_why": "starts at measured 2nd-'twice' onset; ends as parent folding-rule opacity fades 80.953->81.203 (inherited). If measured onset >=80.953, STOP: reparent/re-time with Ravi, do not apply.",
+    "tracks": {
+     "opacity": [
+      [
+       [
+        "b015-twice-second",
+        -0.02
+       ],
+       0
+      ],
+      [
+       [
+        "b015-twice-second",
+        0.14
+       ],
+       1
+      ],
+      [
+       80.9533333333,
+       1
+      ],
+      [
+       81.2033333333,
+       0
+      ]
+     ],
+     "scale": 1
+    },
+    "children": []
+   }
+  },
+  {
+   "op": "create+register-asset",
+   "asset": "arithmetic-twice-word-glazed",
+   "spec": "NEW glazed word 'twice', style/lettering matched to anything-word-glazed (arbitrary-name), transparent PNG/WebP sized for 182x77 box; register in root assets {src,sha256} after creation. Until then patch is NOT apply-ready (N-752 blocker kept explicit, not hidden)."
+  },
+  {
+   "op": "add-caption-cue",
+   "where": "root caption wiring (not fragment)",
+   "value": {
+    "beat": "B015",
+    "text": "That \"twice\" belongs to the numbers, not to the words.",
+    "anchor": "b015-twice-second",
+    "note": "same measured 2nd-'twice' anchor as picture token; fixes N-746/N-752 first-mention anchor mismatch"
+   }
+  }
+ ],
+ "verify_for_reviewer": [
+  "measure b015-twice-second on ravi-b015; confirm >78.912 and <80.953",
+  "create asset, render frames at onset..81.2: 'twice' legible over rule, no collision with arbitrary-name/setting-tool/receipt-eight",
+  "exactly 1x twice-word-token + 1x on_screen 'twice' after apply (N-752 sim)"
+ ],
+ "claims": 3,
+ "verified": 0,
+ "wrong": 0,
+ "duplicates": 0,
+ "gaps_closed": 0,
+ "plan_ready": "no"
+}

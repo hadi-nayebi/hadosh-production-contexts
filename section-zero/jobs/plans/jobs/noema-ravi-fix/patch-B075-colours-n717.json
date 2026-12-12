@@ -1,0 +1,110 @@
+{
+ "job": "N-717",
+ "beat": "B075",
+ "kind": "CODE",
+ "target_file": "hidden_files/p076-exec/stage/section-zero/muse-polish/system/scenes/section-zero/b073-077.json",
+ "apply": "colour-only global replace within listed B075 node ids only; do not edit other fields",
+ "before": {
+  "sport": "#D679A8",
+  "transport": "#73D3A7"
+ },
+ "after": {
+  "sport": "#A879D6",
+  "transport": "#A7D373"
+ },
+ "source": "N-703 rank3: primary computer palette sport #A879D6 / transport #A7D373; staged values are channel-permuted",
+ "nodes": [
+  {
+   "id": "sport-carry-dashed",
+   "field": "path.strokes[0].color",
+   "before": "#D679A8",
+   "after": "#A879D6"
+  },
+  {
+   "id": "sport-direction-ray",
+   "field": "path.strokes[0].color",
+   "before": "#D679A8",
+   "after": "#A879D6"
+  },
+  {
+   "id": "step-canoe-b075",
+   "field": "path.strokes[0].color",
+   "before": "#D679A8",
+   "after": "#A879D6"
+  },
+  {
+   "id": "step-kayak-b075",
+   "field": "path.strokes[0].color",
+   "before": "#D679A8",
+   "after": "#A879D6"
+  },
+  {
+   "id": "step-runabout-b075",
+   "field": "path.strokes[0].color",
+   "before": "#D679A8",
+   "after": "#A879D6"
+  },
+  {
+   "id": "step-speedboat-b075",
+   "field": "path.strokes[0].color",
+   "before": "#D679A8",
+   "after": "#A879D6"
+  },
+  {
+   "id": "label-sport-b075-leader",
+   "field": "path.strokes[0].color",
+   "before": "#D679A8",
+   "after": "#A879D6"
+  },
+  {
+   "id": "transport-carry-dashed",
+   "field": "path.strokes[0].color",
+   "before": "#73D3A7",
+   "after": "#A7D373"
+  },
+  {
+   "id": "transport-direction-ray",
+   "field": "path.strokes[0].color",
+   "before": "#73D3A7",
+   "after": "#A7D373"
+  },
+  {
+   "id": "step-galleon-b075",
+   "field": "path.strokes[0].color",
+   "before": "#73D3A7",
+   "after": "#A7D373"
+  },
+  {
+   "id": "step-coracle-b075",
+   "field": "path.strokes[0].color",
+   "before": "#73D3A7",
+   "after": "#A7D373"
+  },
+  {
+   "id": "step-carrack-b075",
+   "field": "path.strokes[0].color",
+   "before": "#73D3A7",
+   "after": "#A7D373"
+  },
+  {
+   "id": "step-hovercraft-b075",
+   "field": "path.strokes[0].color",
+   "before": "#73D3A7",
+   "after": "#A7D373"
+  },
+  {
+   "id": "label-transport-b075-leader",
+   "field": "path.strokes[0].color",
+   "before": "#73D3A7",
+   "after": "#A7D373"
+  }
+ ],
+ "counts": {
+  "sport_nodes": 7,
+  "transport_nodes": 7,
+  "total": 14
+ },
+ "excluded_out_of_scope": "16 same-permutation occurrences on ray-*-b073 nodes (indices 0-23) left untouched per B075-only scope; Ravi to decide same replace there",
+ "reviewer": "ravi",
+ "status": "done-unreviewed"
+}
