@@ -2180,7 +2180,7 @@
      373.417979,
      380.490854
     ],
-    "why": "LAYER-B058-2 main assets: B057's held 13-arrow fan + size/age/speed axes + houseboat/cutter chips continued unchanged across B057>B058 seam film 375.551312 (no re-entry, B058.md HANDOFF; 13-arrow rule hadi 2026-12-11 16:47), plus sequential home then patrol wire cues (cut 377.133-384.600 EVENTS; ARC-8 home vs patrol has no place on three axes), cues out before question, fan/axes/chips held static through question to B058>B059 seam film 382.624187 handing the same pose to B059 and on to B060 regroup start. Node time = film - 2.133333. No pulses (row 3226), camera locked (row 3225), no wording change.",
+    "why": "LAYER-B058-2 main assets: B057's held 13-arrow fan + size/age/speed axes + houseboat/cutter chips continued unchanged across B057>B058 seam film 375.551312 (no re-entry, B058.md HANDOFF; 13-arrow rule hadi 2026-12-11 16:47), plus sequential home then patrol wire cues (cut 377.133-384.600 EVENTS; ARC-8 home vs patrol has no place on three axes), cues out before question, fan/axes/chips held static through question to B058>B059 seam film 382.624187 handing the same pose to B059 and on to B060 regroup start. Node time = film - 2.133333. Pulses row 3226: home wire+label peak film 377.231 and patrol wire+label peak film 379.051 (20ms before measured onsets, 1.82s apart, SYNC.md rules 1/9); no axis/difference pulse in question (GAPCLOSE-B058-1045 static hold, no axis pulse), camera locked (row 3225), no wording change.",
     "children": [
      {
       "id": "b058-ray-canoe",
@@ -2968,7 +2968,7 @@
        420,
        210
       ],
-      "why": "home cue: grey-teal wire houseboat bottom-left (B058.md EVENTS home cue CONFIRMED; fleet.py:6 houseboat kind 'home', cabin box), regenerated from intake fleet.py drawing at native 630x315 instead of cut's soft 210x105 shown 140x60 (D8 defect not copied; MATERIAL_PROGRESSION stage 4 wireframe inside computer). In film 376.85-377.15, full before spoken 'home' ~377.25 (syllable-proportional, silencedetect -35dB sentence 375.801-377.454), out 378.30-378.55 before patrol cue; sequential, never together (GAPCLOSE-B058-1010).",
+      "why": "home cue: grey-teal wire houseboat bottom-left (B058.md EVENTS home cue CONFIRMED; fleet.py:6 houseboat kind 'home', cabin box), regenerated from intake fleet.py drawing at native 630x315 instead of cut's soft 210x105 shown 140x60 (D8 defect not copied; MATERIAL_PROGRESSION stage 4 wireframe inside computer). In film 376.85-377.15, full before spoken 'home' ~377.25 (syllable-proportional, silencedetect -35dB sentence 375.801-377.454), out 378.30-378.55 before patrol cue; sequential, never together (GAPCLOSE-B058-1010). LAYER-B058-4 pulse on spoken 'home' (/h/ onset clip 1.450, film 377.251, waveform 10ms RMS+5ms refinement on placed B058_ravi.wav; peak node 375.097979 = film 377.231, 20ms before onset, SYNC.md rule 1; scale 1->1.10->1 attack 0.15 release 0.20 no colour change, SYNC shape; cue fully in film 377.15, B058.md EVENTS home cue).",
       "tracks": {
        "opacity": [
         [
@@ -2993,6 +2993,22 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         374.947979,
+         1
+        ],
+        [
+         375.097979,
+         1.1,
+         "smooth"
+        ],
+        [
+         375.297979,
+         1,
+         "smooth"
+        ]
        ]
       }
      },
@@ -3006,7 +3022,7 @@
        136,
        47
       ],
-      "why": "'home' purpose label, 42px NotoSans-Bold in identity colour past cut 17px defect D8 / legibility 34px target (B058.md picture_defects; b056-060.style.md wireframes); enters with its wire cue >=0.2s before the spoken word, sequential never with the other cue (cut f_0092 patrol alone).",
+      "why": "'home' purpose label, 42px NotoSans-Bold in identity colour past cut 17px defect D8 / legibility 34px target (B058.md picture_defects; b056-060.style.md wireframes); enters with its wire cue >=0.2s before the spoken word, sequential never with the other cue (cut f_0092 patrol alone). LAYER-B058-4 pulse with wire houseboat on spoken 'home' (peak node 375.097979 = film 377.231, 20ms before /h/ onset film 377.251; SYNC.md rules 1/9, 1.10x, 0.15 up/0.20 down, no colour change).",
       "tracks": {
        "opacity": [
         [
@@ -3029,6 +3045,22 @@
         [
          376.416667,
          0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         374.947979,
+         1
+        ],
+        [
+         375.097979,
+         1.1,
+         "smooth"
+        ],
+        [
+         375.297979,
+         1,
          "smooth"
         ]
        ]
@@ -3091,7 +3123,7 @@
        420,
        210
       ],
-      "why": "patrol cue: wire cutter bottom-right with mast wire (B058.md EVENTS patrol cue CONFIRMED f_0092; fleet.py:6 cutter kind 'patrol', extra mast fleet.py:31-34), regenerated from intake fleet.py drawing at native 630x315 instead of cut's soft 210x105 (D8 not copied; MATERIAL_PROGRESSION stage 4). In film 378.55-378.85, full before spoken 'patrol' ~378.91 (syllable-proportional, silencedetect sentence 377.604-379.351), out 379.40-379.65 so cues are gone before the question hold (GAPCLOSE-B058-1045 static fan through question).",
+      "why": "patrol cue: wire cutter bottom-right with mast wire (B058.md EVENTS patrol cue CONFIRMED f_0092; fleet.py:6 cutter kind 'patrol', extra mast fleet.py:31-34), regenerated from intake fleet.py drawing at native 630x315 instead of cut's soft 210x105 (D8 not copied; MATERIAL_PROGRESSION stage 4). In film 378.55-378.85, full before spoken 'patrol' ~378.91 (syllable-proportional, silencedetect sentence 377.604-379.351), out 379.40-379.65 so cues are gone before the question hold (GAPCLOSE-B058-1045 static fan through question). LAYER-B058-4 pulse on spoken 'patrol' stressed syllable TROL (/t/ burst clip 3.270, film 379.071, waveform 10ms RMS+5ms refinement on placed B058_ravi.wav; peak node 376.917979 = film 379.051, 20ms before onset, SYNC.md rule 1; scale 1->1.10->1 attack 0.15 release 0.20 no colour change; cue full film 378.85-379.40, release ends before cue-out, B058.md EVENTS patrol cue f_0092).",
       "tracks": {
        "opacity": [
         [
@@ -3116,6 +3148,22 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         376.767979,
+         1
+        ],
+        [
+         376.917979,
+         1.1,
+         "smooth"
+        ],
+        [
+         377.117979,
+         1,
+         "smooth"
+        ]
        ]
       }
      },
@@ -3129,7 +3177,7 @@
        143,
        57
       ],
-      "why": "'patrol' purpose label, 42px NotoSans-Bold in identity colour past cut 17px defect D8 / legibility 34px target (B058.md picture_defects; b056-060.style.md wireframes); enters with its wire cue >=0.2s before the spoken word, sequential never with the other cue (cut f_0092 patrol alone).",
+      "why": "'patrol' purpose label, 42px NotoSans-Bold in identity colour past cut 17px defect D8 / legibility 34px target (B058.md picture_defects; b056-060.style.md wireframes); enters with its wire cue >=0.2s before the spoken word, sequential never with the other cue (cut f_0092 patrol alone). LAYER-B058-4 pulse with wire cutter on spoken 'patrol' TROL (peak node 376.917979 = film 379.051, 20ms before /t/ burst film 379.071; SYNC.md rules 1/9, 1.10x, 0.15 up/0.20 down, no colour change).",
       "tracks": {
        "opacity": [
         [
@@ -3152,6 +3200,22 @@
         [
          377.516667,
          0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         376.767979,
+         1
+        ],
+        [
+         376.917979,
+         1.1,
+         "smooth"
+        ],
+        [
+         377.117979,
+         1,
          "smooth"
         ]
        ]

@@ -1040,7 +1040,115 @@
      345.601354,
      352.529812
     ],
-    "why": "LAYER-B054-2 main assets: origin halo at full retreat, radius 124*(1-0.8*1)=24.8 px (reveal.py glow + render.py:208), reusing the b052 halo asset scaled to a 50 px box centred on the bundle origin [209.7,411]; the small bright core seen at the origin in cut 352.5. ARC-6 fan then halo (B054.md GAPCLOSE-0345). node clock = film - 2.133333."
+    "why": "LAYER-B054-2 main assets: origin halo at full retreat, radius 124*(1-0.8*1)=24.8 px (reveal.py glow + render.py:208), reusing the b052 halo asset scaled to a 50 px box centred on the bundle origin [209.7,411]; the small bright core seen at the origin in cut 352.5. ARC-6 fan then halo (B054.md GAPCLOSE-0345). node clock = film - 2.133333. LAYER-B054-3: halo rides the bundle origin through the camera settle (tracks x +57.7->0, y -7.3->0, same spline keys as spaces.b054.camera).",
+    "tracks": {
+     "x": {
+      "interp": "spline",
+      "keys": [
+       [
+        345.601354,
+        57.7
+       ],
+       [
+        345.934667,
+        45.0
+       ],
+       [
+        346.434667,
+        33.0
+       ],
+       [
+        346.934667,
+        23.0
+       ],
+       [
+        347.434667,
+        13.0
+       ],
+       [
+        347.934667,
+        8.0
+       ],
+       [
+        348.434667,
+        4.0
+       ],
+       [
+        348.934667,
+        2.0
+       ],
+       [
+        349.434667,
+        1.0
+       ],
+       [
+        349.934667,
+        0.0
+       ],
+       [
+        350.134667,
+        0.0
+       ],
+       [
+        352.529812,
+        0.0
+       ]
+      ]
+     },
+     "y": {
+      "interp": "spline",
+      "keys": [
+       [
+        345.601354,
+        -7.3
+       ],
+       [
+        345.934667,
+        -6.0
+       ],
+       [
+        346.434667,
+        -4.0
+       ],
+       [
+        346.934667,
+        -3.0
+       ],
+       [
+        347.434667,
+        -2.0
+       ],
+       [
+        347.934667,
+        -1.0
+       ],
+       [
+        348.434667,
+        -1.0
+       ],
+       [
+        348.934667,
+        0.0
+       ],
+       [
+        349.434667,
+        0.0
+       ],
+       [
+        349.934667,
+        0.0
+       ],
+       [
+        350.134667,
+        0.0
+       ],
+       [
+        352.529812,
+        0.0
+       ]
+      ]
+     }
+    }
    },
    {
     "id": "b054-bundle",
@@ -2444,13 +2552,150 @@
       0,
       1
      ],
-     "f": 1000,
-     "center": [
-      640,
-      360
-     ]
+     "f": {
+      "interp": "spline",
+      "keys": [
+       [
+        347.734687,
+        892.3
+       ],
+       [
+        348.068,
+        915.8
+       ],
+       [
+        348.568,
+        939.7
+       ],
+       [
+        349.068,
+        957.9
+       ],
+       [
+        349.568,
+        973.8
+       ],
+       [
+        350.068,
+        982.9
+       ],
+       [
+        350.568,
+        989.8
+       ],
+       [
+        351.068,
+        994.3
+       ],
+       [
+        351.568,
+        996.6
+       ],
+       [
+        352.068,
+        998.9
+       ],
+       [
+        352.268,
+        1000
+       ],
+       [
+        354.663145,
+        1000
+       ]
+      ]
+     },
+     "center": {
+      "interp": "spline",
+      "keys": [
+       [
+        347.734687,
+        [
+         651.3,
+         360
+        ]
+       ],
+       [
+        348.068,
+        [
+         648.8,
+         360
+        ]
+       ],
+       [
+        348.568,
+        [
+         647.1,
+         360
+        ]
+       ],
+       [
+        349.068,
+        [
+         644.9,
+         360
+        ]
+       ],
+       [
+        349.568,
+        [
+         641.8,
+         360
+        ]
+       ],
+       [
+        350.068,
+        [
+         640.7,
+         360
+        ]
+       ],
+       [
+        350.568,
+        [
+         639.6,
+         360
+        ]
+       ],
+       [
+        351.068,
+        [
+         639.6,
+         360
+        ]
+       ],
+       [
+        351.568,
+        [
+         639.6,
+         360
+        ]
+       ],
+       [
+        352.068,
+        [
+         639.6,
+         360
+        ]
+       ],
+       [
+        352.268,
+        [
+         640,
+         360
+        ]
+       ],
+       [
+        354.663145,
+        [
+         640,
+         360
+        ]
+       ]
+      ]
+     }
     },
-    "why": "LAYER-B054-2: settled side view held (no camera move in this row; the cut's slow settle into this pose is LAYER-B054-3 camera, row 3201). Screen-plane space like b052: f=eye distance so 1 unit = 1 px around frame centre."
+    "why": "LAYER-B054-3 (row 3201): the cut's B053 orbit does not land at the B054 boundary; it decelerates through B054's first sentence and settles ~cut 352.2 (B054.md EVENTS; measured this job on review-cut-2e35928.mp4, bright bbox y250-560: origin x270->206, tips x1048->1088, span 778->882 @1280, cut 347.5->352.0, static 352.0-355.0). One continuous settle, never broken into parts: spline keys on f (892->1000) and center x (651->640, cy 360 const) fit origin+tips x and origin y at 0.5 s samples (camera keys in FILM time, cut+0.068: player samples space camera at scene.now, unlike node tracks at root time; halo node tracks keep root keys cut-2.065333); exact settled pose f=1000 center [640,360] from film 352.268 (cut 352.2) held to beat end = the pose B055 must inherit unchanged (B055.md hand-in-state). Start state (origin ~[267,404], tips ~1052) is B053's orbit tail: B053's camera/assets rows must land the bundle at this same start state at the seam, not the settled pose. Caveat: flattened screen-plane points cannot reproduce the cut's anisotropic tip y-spread (band 76->68 px while x-span grows); f/center fit x exactly, tip y-spread reads ~8 px tight at beat start decaying to 0 at settle."
    },
    "points": {
     "o054": [
