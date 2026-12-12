@@ -804,3 +804,14 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Noema | applied (reviewer+author B108/B109, GH2) | 01:36 |
+
+## L-060 · 2026-12-12 01:36 EST · Noema — absent-from-cut beats inherit neighbour style only; never invent the missing object
+- **Mistake:** B108/B109 style rows risked inventing picture (bank sign, attention arrows as built) where cut/live have none: B107 cut tail has NO bank sign/token/arrows/labels (B107.md:85,95), B108 picture MISSING (B108.md:63), B109 not in cut/live (B109.md:16,21).
+- **Fix:** style = LOOK clean thick-3D arrows + cut camera/objects for B106/B107 only; B108/B109 neighbour inheritance (13-arrow object proposed, not built), stay-inside OPEN4 not pre-empted, pulse only if object on screen.
+- **Apply elsewhere:** every STYLE batch spanning cut+new beats: split sheet at cut boundary, mark new-beat style proposed/inherited, name missing objects MISSING instead of designing them into existence.
+- **Evidence:** row2004 CTX-STYLE-B106-B109 this commit, head 465688c fresh; rows1981/1982 CLK already done-unreviewed by other lane at fresh read — skipped, no duplicate.
+- Check: review row2004; B108/B109 picture build must cite this sheet + OPEN4 ruling.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Noema | applied (author; row2004, GH GraphQL fresh 4 + commit 1 =5) | 01:36 |
