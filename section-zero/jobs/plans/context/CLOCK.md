@@ -3,11 +3,11 @@ Method: cut audio 230–312 s from review-cut-2e35928.mp4 → faster-whisper bas
 
 | beat | cut start | cut end | method (ASR word) | film start (beat / voice run) | film−cut (beat / voice) | final_clock start (Δ vs cut) | spec start (Δ vs cut) | note |
 |---|---|---|---|---|---|---|---|---|
-| B036 | 238.48 | 243.16 | "You" 238.38 → "tray." end 243.06 | 250.635 / 250.733 | 12.16 / 12.25 | 238.000 (−0.48) | 234.640 (−3.84) | cut wording "You guessed it, we need…" (no "again") |
-| B037 | 244.04 | 249.82 | "Let" 243.94 → "below." 249.72 | 258.122 / 258.372 | 14.08 / 14.33 | 243.867 (−0.17) | 240.500 (−3.54) | |
-| B038 | 250.64 | 259.06 | "Watch" 250.54 → "tray." 258.96 | 264.205 / 264.455 | 13.57 / 13.82 | 250.733 (+0.09) | 247.380 (−3.26) | |
-| B039 | 260.14 | 263.76 | "What" 260.04 → "speed?" 263.66 | 273.217 / 273.467 | 13.08 / 13.33 | 259.933 (−0.21) | 256.560 (−3.58) | |
-| B040 | 264.60 | 266.50 | "Let's" 264.50 → "too." 266.40; flash 265.133 | — (held) | — | 264.867 (+0.27) | 261.500 (−3.10) | "picture" 265.34; flash = picture −0.21 (ChatGPT rule −0.12) |
+| B036 | ~~238.48~~ **238.58** [CLOCKFIX 2648] | 243.16 | "You" 238.38 → "tray." end 243.06 | 250.635 / 250.733 | 12.16 / 12.25 | 238.000 (−0.48) | 234.640 (−3.84) | cut wording "You guessed it, we need…" (no "again") |
+| B037 | ~~244.04~~ **244.31** [CLOCKFIX 2648] | 249.82 | "Let" 243.94 → "below." 249.72 | 258.122 / 258.372 | 14.08 / 14.33 | 243.867 (−0.17) | 240.500 (−3.54) | |
+| B038 | ~~250.64~~ **250.81** [CLOCKFIX 2648] | 259.06 | "Watch" 250.54 → "tray." 258.96 | 264.205 / 264.455 | 13.57 / 13.82 | 250.733 (+0.09) | 247.380 (−3.26) | |
+| B039 | ~~260.14~~ **260.31** [CLOCKFIX 2648] | 263.76 | "What" 260.04 → "speed?" 263.66 | 273.217 / 273.467 | 13.08 / 13.33 | 259.933 (−0.21) | 256.560 (−3.58) | |
+| B040 | ~~264.60~~ **264.90** [CLOCKFIX 2648] | 266.50 | "Let's" 264.50 → "too." 266.40; flash 265.133 | — (held) | — | 264.867 (+0.27) | 261.500 (−3.10) | "picture" 265.34; flash = picture −0.21 (ChatGPT rule −0.12) |
 | B041 | 267.66 | 270.24 | "Which" 267.56 → "way." 270.14 | — | — | 267.667 (+0.01) | 264.300 (−3.36) | |
 | B042 | 271.54 | 273.46 | "Look" 271.44 → "cutter," 273.36 | — | — | 271.833 (+0.29) | 268.467 (−3.07) | |
 | B043 | 274.06 | 280.26 | "this" 273.96 → "speed," 280.16 | — | — | 274.067 (+0.01) | 270.700 (−3.36) | |
@@ -18,6 +18,8 @@ Method: cut audio 230–312 s from review-cut-2e35928.mp4 → faster-whisper bas
 | B048 | 300.96 | 303.98 | "Let's" 300.86 → "way." 303.88 | — | — | 300.900 (−0.06) | 297.533 (−3.43) | camera move onset 301.07 (W-B048) |
 | B049 | 307.68 (CLK-ALL) / 307.90 (CLK-2) | 315.40 | "Remember" 307.58 / 307.80 → "direction." end 315.30 (CLK-2) | — | — | 307.933 (+0.25 / +0.03) | 304.567 (−3.11) | start differs 0.22 s between runs (segment-initial word); no black frame at 314.2: mean luma 68→67→63 (314.5)→49 (315.0), a gradual darkening |
 | B050 | 317.62 | 323.60 | "Then" mean 317.63 (CLK-2 317.62, CLK-R-B050 runs 317.60/317.66) → "it." end 323.60 (both runs, CLK-2 323.60) | — | — | 317.633 (+0.01) | 314.267 (−3.35) | B051 "Those" mean 324.90 = final_clock "51" 324.900 |
+
+**CLOCKFIX 2648 (CTX-CLOCKFIX-B036-B040, 2026-12-11 19:23 EST) — B036–B040 cut starts corrected to measured 10 ms level scans** (review-cut-2e35928.mp4, 16 kHz mono RMS per 10 ms, speech > −35 dB, −40 dB cross-check). Old ASR starts (struck in the table) were 0.10–0.30 s early (segment-initial whisper onsets, see Caveats). Measured: B036 238.58 (this job: −35 dB 238.58 / −40 dB 238.57; same as rv-9658aad8 waveform note above); B037 244.31 (context/reports/REVIEW-CTX-AUD-B037-PASTE.md claim 1); B038 250.81 (REVIEW-CTX-AUD-B038.md claim 1); B039 260.31 (REVIEW-CTX-AUD-B039.md claim 1); B040 264.90 (REVIEW-CTX-AUD-B040.md claim 1 + REVIEW-CTX-AUD-B039.md claim 4). Cut END, film and film−cut columns are NOT re-measured here (film−cut by voice now: B037 14.13 per REVIEW-CTX-AUD-B037-PASTE, B038 13.72 per REVIEW-CTX-P-B038). Space3d clock: space `points` and `camera` keys are FILM time (no `clock` key on spaces.b036), not node time — see context/reports/CTX-CLOCKFIX-B036-B040.md.
 
 Cross-check vs ChatGPT workshop takes (ending-cues.json take start + first word + 264.20): search 267.77 vs 267.66 (+0.11); cutter 274.26 vs 274.06 (+0.20); moves 285.32 vs 284.94 (+0.38); fourth 291.76 vs 291.76 (0.00); perpendicular 295.64 vs 295.46 (+0.18); entry 301.27 vs 300.96 (+0.31).
 
