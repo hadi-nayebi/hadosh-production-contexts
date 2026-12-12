@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 26
+VERSION = 27
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
 # "no data" panels. A quota failure must never blank the page: GitHub panels
@@ -215,15 +215,24 @@ def jobfiles():
     # 99/106/118 s of the 120 s budget on 2026-12-11 evening). Cache reused
     # past 4 min is flagged stale_since so the page shows its true age.
     # Live cap 60->40 s so a doomed run cannot eat the whole budget.
+    # v27: attempt throttle. Once the cache ages past 7 min, every collect
+    # retried the live run; under load jobstats misses the 40 s cap, the
+    # cache never refreshes, and every run burns 40 s + rest (21:22 collect
+    # timed out at 120 s, retry 93 s). A failed live attempt now suppresses
+    # the next one for 10 min: reuse the cache flagged stale meanwhile.
     cache = OUTDIR + '/jobstats_cache.json'; stale_from = None
+    attempt_f = OUTDIR + '/jobstats_attempt.json'
     try:
         age = NOW.timestamp() - os.path.getmtime(cache)
-        if age < 420:
+        try: last_try = json.load(open(attempt_f))['ts']
+        except Exception: last_try = 0
+        if age < 420 or (NOW.timestamp() - last_try) < 600:
             d = json.load(open(cache)); r = None
             stale_from = hm(mtime(cache)) if age > 240 else None
         else: raise FileNotFoundError
     except Exception:
         try:
+            json.dump({'ts': NOW.timestamp()}, open(attempt_f, 'w'))
             r = subprocess.run([sys.executable, C + '/jobstats.py', '--json'], capture_output=True, text=True, timeout=40)
             if r.returncode != 0: raise RuntimeError('jobstats.py rc=%d: %s' % (r.returncode, r.stderr[-200:]))
             d = json.loads(r.stdout); open(cache, 'w').write(r.stdout)

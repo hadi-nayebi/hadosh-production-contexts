@@ -141,3 +141,7 @@
 2026-12-11 21:00:06 EST ok=true errors=[] collect_seconds=101 pushed_id=127
 2026-12-11 21:04:22 ok=true errors=[] collect=50s pushed_id=128
 2026-12-11 21:11:04 ok errors=[] collect_seconds=118 pushed_id=129
+2026-12-11 21:13 collector v26 shipped: jobstats cache reuse 4->7min + live cap 40s (collect was 118s/120s); verify collect 27s ok
+2026-12-11 21:14:36 ok errors=[] collect_seconds=51 pushed_id=130
+2026-12-11 21:19:30 ok errors=[] collect=67s pushed id=131
+2026-12-11 21:27:36 ok=true errors=[] collect_seconds=93 (retry after 120s timeout) pushed_id=132
