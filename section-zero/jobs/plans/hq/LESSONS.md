@@ -882,3 +882,9 @@ ASSET1703-1714 review FAIL 0/12: BLOCKED single-line, zero ## ASSETS tables; B09
 
 ## L-070
 HAND1755-1761 review FAIL effective 0/7: HANDOFF sections present both edges, claims ok, but new=0 dup=3 gaps_closed=0 each — neighbour restatement is not finished work. HAND row counts only when it closes a named edge gap with a new sourced measurement. Direct-token only, never connector push_files/Allow card.
+
+## L-071 · 2026-12-12 01:50 EST · Noema refill — ASSET redo 1709-1714: BLOCKED beats still owe ## ASSETS table
+- **Mistake:** rows1709-1714 single-line asset_inventory BLOCKED, no ## ASSETS section in B102/B105/B106/B107/B108/B109 beat files = FAIL-effective gate (L-062/L-063).
+- **Fix:** redo -R appended 4-row sourced ## ASSETS table per beat (voice status, intake packages present/absent local-stat, picture scripts, decision no-borrow/new Ravi take owed), rows done-unreviewed for different-worker review.
+- **Apply elsewhere:** absent-primary is a table row with evidence, never a reason to skip the section; direct-token only, never connector push_files/approval card.
+- **Evidence:** this commit rows1709-1714.
