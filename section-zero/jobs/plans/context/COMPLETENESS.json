@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-12 07:18 EST",
+ "generated": "2026-12-12 07:28 EST",
  "beats": 125,
- "overall": 70.6,
+ "overall": 71.2,
  "schema": "v2-11rows",
  "req_keys": [
   "clock",
@@ -23,7 +23,7 @@
   "cut": 66.4,
   "frames": 42.5,
   "live": 10.3,
-  "chatgpt": 68.0,
+  "chatgpt": 72.8,
   "hadi": 95.2,
   "style": 71.2,
   "concepts": 99.2,
@@ -53,8 +53,8 @@
    "na": 86
   },
   "chatgpt": {
-   "met": 85,
-   "not_met": 40,
+   "met": 91,
+   "not_met": 34,
    "na": 0
   },
   "hadi": {
@@ -93,7 +93,7 @@
   "handoff",
   "frames"
  ],
- "gaps_open": 562,
+ "gaps_open": 547,
  "checked_rows": 2220,
  "units": [
   {
@@ -231,7 +231,7 @@
    "score": 75.0,
    "live_beats": 0,
    "status": "not built",
-   "gaps_open": 89,
+   "gaps_open": 86,
    "checked": 252,
    "collections": [
     "b076-080",
@@ -258,10 +258,10 @@
    "first": "B087",
    "last": "B109",
    "beats": 30,
-   "score": 63.6,
+   "score": 66.1,
    "live_beats": 0,
    "status": "not built",
-   "gaps_open": 195,
+   "gaps_open": 183,
    "checked": 323,
    "collections": [
     "b086-090",
@@ -275,7 +275,7 @@
     "cut": 57,
     "frames": null,
     "live": null,
-    "chatgpt": 60,
+    "chatgpt": 80,
     "hadi": 93,
     "style": 97,
     "concepts": 97,
@@ -493,8 +493,8 @@
     "B109",
     "B110"
    ],
-   "score": 0.636,
-   "score_pct": 63.6,
+   "score": 0.661,
+   "score_pct": 66.1,
    "status": "not built"
   }
  ],
@@ -2511,13 +2511,13 @@
     "assets": false,
     "handoff": true
    },
-   "gaps_open": 1,
+   "gaps_open": 2,
    "plan_ready": false,
    "needed_missing": [
     "audio",
     "assets"
    ],
-   "needed_gaps": 1,
+   "needed_gaps": 2,
    "ceremony_missing": [],
    "checked": 9,
    "clock_note": "CLOCK.md measured row",
@@ -2543,14 +2543,14 @@
     "assets": false,
     "handoff": true
    },
-   "gaps_open": 3,
+   "gaps_open": 2,
    "plan_ready": false,
    "needed_missing": [
     "cut",
     "audio",
     "assets"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 2,
    "ceremony_missing": [],
    "checked": 3,
    "clock_note": "CLOCK.md measured row",
@@ -3058,14 +3058,14 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 12,
+   "gaps_open": 11,
    "plan_ready": false,
    "needed_missing": [
     "cut",
     "assets",
     "handoff"
    ],
-   "needed_gaps": 12,
+   "needed_gaps": 11,
    "ceremony_missing": [],
    "checked": 13,
    "clock_note": "CLOCK.md measured row",
@@ -3220,14 +3220,14 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 9,
+   "gaps_open": 8,
    "plan_ready": false,
    "needed_missing": [
     "chatgpt",
     "assets",
     "handoff"
    ],
-   "needed_gaps": 9,
+   "needed_gaps": 8,
    "ceremony_missing": [],
    "checked": 12,
    "clock_note": "not in cut (CLOCK.md) - clock n/a",
@@ -3601,14 +3601,14 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 5,
+   "gaps_open": 4,
    "plan_ready": false,
    "needed_missing": [
     "cut",
     "assets",
     "handoff"
    ],
-   "needed_gaps": 5,
+   "needed_gaps": 4,
    "ceremony_missing": [],
    "checked": 7,
    "clock_note": "not in cut (CLOCK.md) - clock n/a",
@@ -3634,14 +3634,14 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 19,
+   "gaps_open": 18,
    "plan_ready": false,
    "needed_missing": [
     "audio",
     "assets",
     "handoff"
    ],
-   "needed_gaps": 19,
+   "needed_gaps": 18,
    "ceremony_missing": [],
    "checked": 24,
    "clock_note": "CLOCK.md measured row",
@@ -3700,14 +3700,14 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 13,
+   "gaps_open": 12,
    "plan_ready": false,
    "needed_missing": [
     "audio",
     "assets",
     "handoff"
    ],
-   "needed_gaps": 13,
+   "needed_gaps": 12,
    "ceremony_missing": [],
    "checked": 20,
    "clock_note": "CLOCK.md measured row",
@@ -3733,14 +3733,14 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 7,
+   "gaps_open": 6,
    "plan_ready": false,
    "needed_missing": [
     "audio",
     "assets",
     "handoff"
    ],
-   "needed_gaps": 7,
+   "needed_gaps": 6,
    "ceremony_missing": [],
    "checked": 3,
    "clock_note": "CLOCK.md measured row",
@@ -3766,14 +3766,14 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 4,
+   "gaps_open": 3,
    "plan_ready": false,
    "needed_missing": [
     "cut",
     "assets",
     "handoff"
    ],
-   "needed_gaps": 4,
+   "needed_gaps": 3,
    "ceremony_missing": [],
    "checked": 15,
    "clock_note": "not in cut (CLOCK.md) - clock n/a",
@@ -3784,14 +3784,14 @@
    "beat": "B092b",
    "n": 92,
    "collection": "b091-095",
-   "score": 62.5,
-   "score01": 0.625,
+   "score": 75.0,
+   "score01": 0.75,
    "met": {
     "clock": null,
     "cut": true,
     "frames": null,
     "live": null,
-    "chatgpt": false,
+    "chatgpt": true,
     "hadi": true,
     "style": true,
     "concepts": true,
@@ -3799,14 +3799,13 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 9,
+   "gaps_open": 8,
    "plan_ready": false,
    "needed_missing": [
-    "chatgpt",
     "assets",
     "handoff"
    ],
-   "needed_gaps": 9,
+   "needed_gaps": 8,
    "ceremony_missing": [],
    "checked": 7,
    "clock_note": "not in cut (CLOCK.md) - clock n/a",
@@ -3846,14 +3845,14 @@
    "beat": "B094",
    "n": 94,
    "collection": "b091-095",
-   "score": 55.6,
-   "score01": 0.556,
+   "score": 66.7,
+   "score01": 0.667,
    "met": {
     "clock": true,
     "cut": true,
     "frames": null,
     "live": null,
-    "chatgpt": false,
+    "chatgpt": true,
     "hadi": true,
     "style": true,
     "concepts": true,
@@ -3861,15 +3860,14 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 8,
+   "gaps_open": 6,
    "plan_ready": false,
    "needed_missing": [
-    "chatgpt",
     "audio",
     "assets",
     "handoff"
    ],
-   "needed_gaps": 8,
+   "needed_gaps": 6,
    "ceremony_missing": [],
    "checked": 11,
    "clock_note": "CLOCK.md measured row",
@@ -3971,14 +3969,14 @@
    "beat": "B094d",
    "n": 94,
    "collection": "b091-095",
-   "score": 62.5,
-   "score01": 0.625,
+   "score": 75.0,
+   "score01": 0.75,
    "met": {
     "clock": null,
     "cut": true,
     "frames": null,
     "live": null,
-    "chatgpt": false,
+    "chatgpt": true,
     "hadi": true,
     "style": true,
     "concepts": true,
@@ -3986,14 +3984,13 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 9,
+   "gaps_open": 8,
    "plan_ready": false,
    "needed_missing": [
-    "chatgpt",
     "assets",
     "handoff"
    ],
-   "needed_gaps": 9,
+   "needed_gaps": 8,
    "ceremony_missing": [],
    "checked": 2,
    "clock_note": "not in cut (CLOCK.md) - clock n/a",
@@ -4037,14 +4034,14 @@
    "beat": "B094f",
    "n": 94,
    "collection": "b091-095",
-   "score": 50.0,
-   "score01": 0.5,
+   "score": 62.5,
+   "score01": 0.625,
    "met": {
     "clock": null,
     "cut": false,
     "frames": null,
     "live": null,
-    "chatgpt": false,
+    "chatgpt": true,
     "hadi": true,
     "style": true,
     "concepts": true,
@@ -4052,15 +4049,14 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 5,
+   "gaps_open": 4,
    "plan_ready": false,
    "needed_missing": [
     "cut",
-    "chatgpt",
     "assets",
     "handoff"
    ],
-   "needed_gaps": 5,
+   "needed_gaps": 4,
    "ceremony_missing": [],
    "checked": 2,
    "clock_note": "not in cut (CLOCK.md) - clock n/a",
@@ -4086,7 +4082,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 4,
+   "gaps_open": 3,
    "plan_ready": false,
    "needed_missing": [
     "cut",
@@ -4094,7 +4090,7 @@
     "assets",
     "handoff"
    ],
-   "needed_gaps": 4,
+   "needed_gaps": 3,
    "ceremony_missing": [],
    "checked": 16,
    "clock_note": "not in cut (CLOCK.md) - clock n/a",
@@ -4105,14 +4101,14 @@
    "beat": "B094h",
    "n": 94,
    "collection": "b091-095",
-   "score": 62.5,
-   "score01": 0.625,
+   "score": 75.0,
+   "score01": 0.75,
    "met": {
     "clock": null,
     "cut": true,
     "frames": null,
     "live": null,
-    "chatgpt": false,
+    "chatgpt": true,
     "hadi": true,
     "style": true,
     "concepts": true,
@@ -4120,14 +4116,13 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 2,
    "plan_ready": false,
    "needed_missing": [
-    "chatgpt",
     "assets",
     "handoff"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 2,
    "ceremony_missing": [],
    "checked": 6,
    "clock_note": "not in cut (CLOCK.md) - clock n/a",
@@ -4171,14 +4166,14 @@
    "beat": "B094j",
    "n": 94,
    "collection": "b091-095",
-   "score": 62.5,
-   "score01": 0.625,
+   "score": 75.0,
+   "score01": 0.75,
    "met": {
     "clock": null,
     "cut": true,
     "frames": null,
     "live": null,
-    "chatgpt": false,
+    "chatgpt": true,
     "hadi": true,
     "style": true,
     "concepts": true,
@@ -4186,14 +4181,13 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 6,
+   "gaps_open": 5,
    "plan_ready": false,
    "needed_missing": [
-    "chatgpt",
     "assets",
     "handoff"
    ],
-   "needed_gaps": 6,
+   "needed_gaps": 5,
    "ceremony_missing": [],
    "checked": 2,
    "clock_note": "not in cut (CLOCK.md) - clock n/a",

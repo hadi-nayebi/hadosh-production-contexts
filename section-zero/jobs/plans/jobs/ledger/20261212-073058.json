@@ -1,0 +1,180 @@
+[
+ {
+  "job_id": "CONVERGE-0635",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B057.md",
+   "context/B082a.md",
+   "context/B082b.md",
+   "jobs/ctx/6224.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 27,
+  "beat_bytes": {
+   "B057.md": [
+    52012,
+    54684
+   ],
+   "B082a.md": [
+    43237,
+    43237
+   ],
+   "B082b.md": [
+    27454,
+    27454
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "18 Noema rows folded n-346..n-355 (corrections only), B082a/B082b NOEMA sections created, hub 115, lessons L-180..L-187",
+  "enqueued_at": 1797075476.915695
+ },
+ {
+  "job_id": "ATOM-B049-RAY-WIDTH",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6228.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "blocked",
+  "what": "blocked: B049 is skeleton on staging, opaque skel-black covers inherited rays, 0 rays on screen; width 10 belongs in B049 picture build",
+  "enqueued_at": 1797078493.070718
+ },
+ {
+  "job_id": "CTX-W-B094f",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0109.md",
+   "jobs/ctx/0111.md",
+   "jobs/ctx/0113.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review 0109/0111/0113",
+  "enqueued_at": 1797078560.447319
+ },
+ {
+  "job_id": "FIX-B092b-L181-REOPEN",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6412.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 26,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-6412",
+  "enqueued_at": 1797078563.1419418
+ },
+ {
+  "job_id": "CTX-W-B097a",
+  "author": "ravi",
+  "files": [
+   "context/B097a.md",
+   "jobs/ctx/0117.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 21,
+  "beat_bytes": {
+   "B097a.md": [
+    19313,
+    24148
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "W pass B097a: 8 intake rows (absence proof, cut-B098 slot, B097 exit frame, article view, tips, BGR->RGB), gaps 6->5",
+  "enqueued_at": 1797078604.830509
+ },
+ {
+  "job_id": "CTX-W-B108",
+  "author": "ravi",
+  "files": [
+   "context/B108.md",
+   "jobs/ctx/0123.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B108.md": [
+    27066,
+    33079
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "W intake B108: ChatGPT has no B108 (spec/clock/takes end at 107, file:line); 10 PROPOSED rows ARC-18; gaps[0] closed sourced, 1 opened; open gaps 6->6",
+  "enqueued_at": 1797078632.99139
+ },
+ {
+  "job_id": "3372",
+  "author": "ravi",
+  "files": [
+   "context/B082a.md",
+   "jobs/ctx/3372.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797078638.5470967
+ },
+ {
+  "job_id": "SYNC-MERGE-0730",
+  "author": "ravi",
+  "files": [
+   "context/B060.md",
+   "context/B094c.md",
+   "jobs/ctx/3378.md",
+   "jobs/ctx/6199.md",
+   "jobs/ctx/6413.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 71,
+  "beat_bytes": {
+   "B060.md": [
+    52670,
+    53128
+   ],
+   "B094c.md": [
+    44687,
+    45087
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0730",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 127,
+  "lines_removed": 133,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
