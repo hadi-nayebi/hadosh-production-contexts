@@ -953,3 +953,4 @@ HAND1818 redo B094a>B094b: burst state carries into nesting, no re-burst, cut707
 
 ## L-089
 HAND1827 PASS ok4/wrong1 (gold unsourced) + HAND1833 mediated edge via cut beats, fan held, insets/labels to carriers, OPEN kept OPEN. Direct-token only, never connector/Allow card.
+- L-090 HAND edge: follow-one-tip continuity closes neighbour transition; empty done-unreviewed attempts0 = FAIL, redo owed. Direct-token only, never connector/approval card.
