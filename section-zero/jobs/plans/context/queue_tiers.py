@@ -10,7 +10,7 @@ import os, re, sys, glob, collections, datetime
 from zoneinfo import ZoneInfo
 P = os.path.expanduser('~/workspace/section-zero/polish/plans/')
 J = P + 'jobs/ctx/'
-OPEN = {'pending', 'claimed', 'running'}
+OPEN = {'pending', 'claimed', 'running', 'waiting-context'}
 
 
 def fm(t, k):
@@ -58,10 +58,11 @@ def main():
              'T2': 'RECIPE — rows closing plan-ready', 'T3': 'vertical PLAN/EXECUTE/VERIFY', 'T4': 'breadth OBSERVE'}
     out = [f'# QUEUE_TIERS — generated {now} EST by context/queue_tiers.py (do not hand-edit; regenerate each run)', '',
            'Slots shared (Hadi 20:07): vertical B036–B040 ≥2 · T0/T1 build ≥2 · T2 recipe ≥1 · T4 OBSERVE fills the rest. Claim the oldest row in a tier first.', '',
-           '| tier | what | open | pending | claimed/running | ravi | noema |', '|---|---|---|---|---|---|---|']
+           '| tier | what | open | pending | waiting-context | claimed/running | ravi | noema |', '|---|---|---|---|---|---|---|---|']
     for k in ['T0', 'T1', 'T2', 'T3', 'T4']:
-        out.append(f"| {k} | {names[k]} | {c[k]} | {byst[(k,'pending')]} | {byst[(k,'claimed')]+byst[(k,'running')]} | {byown[(k,'ravi')]} | {byown[(k,'noema')]} |")
-    out.append(f'| all | | {len(rows)} | | | | |')
+        out.append(f"| {k} | {names[k]} | {c[k]} | {byst[(k,'pending')]} | {byst[(k,'waiting-context')]} | {byst[(k,'claimed')]+byst[(k,'running')]} | {byown[(k,'ravi')]} | {byown[(k,'noema')]} |")
+    out.append(f'| all | | {len(rows)} | | | | | |')
+    out += ['', 'waiting-context = PLAN-ATOM/LAYER rows short of context (waiting_for: names the row/gap); context/rail_scan.py resumes them each cycle when it lands.']
     for k in ['T0', 'T1', 'T2', 'T3']:
         sel = [r for r in rows if r[0] == k]
         if not sel:
