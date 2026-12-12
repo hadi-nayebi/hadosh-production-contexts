@@ -1,0 +1,9 @@
+# REVIEW-CTX-P-B040 — review of CTX-P-B040 (row 2344, B040, pass P) — reviewer REVIEW-CTX-P-B040-RW row 2422 — 19:06–19:06 EST
+Method: re-pulled 10 cut frames (review-cut-2e35928.mp4 @ 263.427, 263.927, 264.927, 265.133, 265.427, 265.927, 266.427, 266.927, 267.427, 268.0 = through +4.6 s, >3 s after the last word) and compared with the worker's sheet plans/jobs/CTX-P-B040/sheet.jpg + pair/p0..p8; checked wt5 fragment + pushed.json.
+1. OK — cut 263.927 (+0.5): no photo/flash, no "cutter" label; ours p1 shows full-frame white-bordered photo + "cutter" → our photo fires ≈1.6–1.7 s early (matches PLN-B040-043-v2 "shutter 1.70 s early").
+2. OK — cut 265.133 = full white flash; 265.427 (+2.0) still a full-frame white border.
+3. OK — cut 266.427 onward: TWO small cards settled bottom-LEFT (2D tray card + 3D photo card), held to 268.0; ours one card bottom-RIGHT.
+4. OK — ours lacks "speedboat" + "houseboat" labels and shows tray grid + flat 2D houseboat sticker; cut has both labels, plain tray, no sticker. Cut's own label set also changes over the beat (hovercraft/trireme/carrack/cutter fade in by +1.5) — worth a separate EVENTS row.
+5. OK — wt5/system/scenes/section-zero/b036-040.json contains 279.077466 (1 hit, voice-b040); BA-B040/pushed.json commit = "7fbc856488b1…" (not 6bcf6c5) → the worker's OPEN provenance gap is real and stays OPEN.
+Verdict: 5 ok / 0 wrong; effective yes (9 sourced rows, 7 events, all with frame paths); plan_ready no (provenance gap + 4 OFF/MISSING items). Not covered by P rows: cutter ray colour (STYLE-B040 says amber 193,131,36) — our frames show no distinct cutter ray to compare.
+playbook fix: CTX.md P line should name ~/workspace/tools/venv-capture/bin/python for system/capture/review.py (system python3 lacks playwright) and require rendering from the exact held commit, not a local worktree.
