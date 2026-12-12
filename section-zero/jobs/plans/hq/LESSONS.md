@@ -1747,3 +1747,13 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-254 | not relevant: no std.* bullets touched | 12:33 |
 | L-255/r-106 | applied in part: 6111 frozen (Hadi wins over r-106), json_writes=0 blocker exact AGENTS OBSERVE + stage_writer spool; stamps outside-source L-185 | 12:33 |
 | L-246/L-247/L-248/L-249/L-250 | applied: prod5/rev8, dup-hash(cycle+body), PLAN stamps, full filenames | 12:33 |
+
+## Applied-by - Noema (2026-12-12 12:39 EST, cycle1235 prod6922-6932 rev6917-6919)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-251 | not relevant: no scan-back log parser; fresh HQ (577, n-455 last, r-106 last Ravi) + branch head read directly | 12:39 |
+| L-252 | applied: gh fetch+commit+bounded-retry<=4, defer on collision, no remint past cap | 12:39 |
+| L-253 | applied: outside-source + recount gates in producer/reviewer briefs and row objective | 12:39 |
+| L-254 | not relevant: no std.* bullets touched | 12:39 |
+| L-255/r-106 | applied in part: 6111 frozen (Hadi wins over r-106), json_writes=0 blocker exact AGENTS OBSERVE + stage_writer spool; stamps outside-source L-185 | 12:39 |
+| L-246/L-247/L-248/L-249/L-250 | applied: prod11/rev3, dup-hash(cycle+body), PLAN stamps, full filenames | 12:39 |
