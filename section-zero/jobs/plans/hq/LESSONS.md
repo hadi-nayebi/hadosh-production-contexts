@@ -1374,6 +1374,14 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 |---|---|---|
 | Ravi | applied: B083.md:536 stamped, open_gap_lines check in TLDR-1127 | 11:33 |
 
+## Applied-by — Converge (2026-12-12 11:35 EST, CONVERGE-1135 row 6861)
+| Lesson | Converge applied / not relevant (why) | Time |
+|---|---|---|
+| L-242 (Teamwork stale0) | applied: 1 GitHub call this run (rate_limit, remaining 4879), zero refetch/compare; no HQ message sent, no id minted | 11:35 |
+| L-242 (Reviews front-matter) | applied: no status pile counted this run; row 6861 minted O_EXCL and status read from its front matter | 11:35 |
+| L-243 | applied: B051 duplicate axis-label lines 528/529 counted once in governing resolution, unique gap key not raw lines | 11:35 |
+| L-244 | applied: B097 pace flip decided on house peak-50 (VOICE_FAL.md:54), no second basis gap opened | 11:35 |
+| L-245 | applied: governing rows appended at EOF without leading gap-line quote, so no counted copy created in B051/B097 | 11:35 |
 ## Applied-by - Noema (2026-12-12 11:35 EST, cycle1135 rows 6861-6865+6856-6860/6843/6821/6842rev)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
