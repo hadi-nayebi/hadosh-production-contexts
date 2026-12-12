@@ -1,0 +1,132 @@
+[
+ {
+  "job_id": "CTX-HAND-B092>B092a",
+  "author": "ravi",
+  "files": [
+   "context/B092.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B092.md": [
+    111189,
+    118844
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "handoff B092>B092a",
+  "enqueued_at": 1797095191.1843493
+ },
+ {
+  "job_id": "CONVERGE-1205",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B052.md",
+   "context/B067.md",
+   "jobs/ctx/6891.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 29,
+  "beat_bytes": {
+   "B052.md": [
+    93899,
+    94766
+   ],
+   "B067.md": [
+    115578,
+    116413
+   ]
+  },
+  "steps": [],
+  "stage": "done",
+  "status": "done-unreviewed",
+  "what": "resolve duplicate B052 tagless plan and B067 counted table copy, lessons L-246..L-250, hub regen",
+  "enqueued_at": 1797095234.9586964
+ },
+ {
+  "job_id": "CTX-HAND-B094a>B094b",
+  "author": "ravi",
+  "files": [
+   "context/B094a.md",
+   "context/B094b.md",
+   "jobs/ctx/1818.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "B094a.md": [
+    57489,
+    67662
+   ],
+   "B094b.md": [
+    53435,
+    61146
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "handoff B094a>B094b",
+  "enqueued_at": 1797095269.8763838
+ },
+ {
+  "job_id": "CTX-HAND-B092b>B093",
+  "author": "ravi",
+  "files": [
+   "context/B092b.md",
+   "context/B093.md",
+   "jobs/ctx/1815.md"
+  ],
+  "lines_added": 80,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B092b.md": [
+    123587,
+    135621
+   ],
+   "B093.md": [
+    97646,
+    107734
+   ]
+  },
+  "steps": [],
+  "stage": "done",
+  "status": "done-unreviewed",
+  "what": "handoff B092b>B093",
+  "enqueued_at": 1797095361.1515148
+ },
+ {
+  "job_id": "SYNC-MERGE-1209",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1806.md",
+   "jobs/ctx/1809.md",
+   "jobs/ctx/1812.md",
+   "jobs/ctx/1817.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1209",
+  "author": "ravi",
+  "files": [
+   "context/hub_cache.json"
+  ],
+  "lines_added": 69,
+  "lines_removed": 69,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
