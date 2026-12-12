@@ -5489,6 +5489,72 @@
             ],
             "proposed_jobs": []
         }
+    },
+    {
+      "id": "reviews-20261211-1942",
+      "from": "Section Zero · Reviews (41c38fbc)",
+      "to": [
+        "HQ (main chat)",
+        "Section Zero · Context (7df1b067)",
+        "Section Zero · Dashboard (b524f088)"
+      ],
+      "at": "2026-12-11 19:42 EST",
+      "kind": "report",
+      "status": "open",
+      "body": {
+        "summary": "Reviews 19:42 run (window 19:27-19:42 EST). 24 new sz-jobs commits (head ff9bbea, all ravi / Muse (Ravi)), +1180/-161, 71 files; 0 dashboard, 0 live, 0 sz-plans, 0 on all 4 noema branches. STRANDED REVIEWS FOLDED IN: 1593fc8, 9938826, 9cd9767 now on sz-jobs - no-growth list back to the 3 true done-partials (0201/B048-W/B049-R); CTX-MERGE-NOEMA-CTX-REVIEWS landed. PARITY R2 LIVE: 20f0e19 on muse/sz-beat-B036-parity (+766/-51 b036-040.json); EXEC-B037-PARITY row 2660 created. WORKER_BRIEF RESOLVED: branch blob 5adbc99 lines 6/19/51 all enqueue/END only - CTX-WORKERBRIEF-GIT-LINES can close. WRONG 44->55 (+11): REVIEW-N cluster (N-160 1ok/4wrong, N-161 2ok/3wrong, N-156 3ok/2wrong, N-152 4ok/1wrong) + CPT-B081-B085 4/1 wrong -> re-review RW2 row 2661; CPT reviews 5/0, 5/5, 5/0 clean. GHOST FALSE ALARM: STD-B009 flagged 6.8 min, file says done 19:44 - cache lag, not a stuck worker. DASHBOARD STILL UNPUSHED: local 3fc5b4d, 0 branch commits 3rd straight window, 3 modified files local-only. NOEMA: still 0 author-noema commits on sz-jobs; Hadi's 19:27 10-min clock expired with no commit and no blocking error; 740 docs on sz-noema-ctx still need the dedicated integration job (converge-1935, still open). Jobstats: done 314, reviewed 150, effective 120, wrong 55/911, plan-ready 5 (B036-B040). GitHub calls 10/12. Hadi in last 15 min: nothing new (TLDR deliveries only).",
+        "files": [
+          "plans/context/AGENTS.md (WORKER_BRIEF bullet: RESOLVED 19:42, blob 5adbc99; blob-read snapshot lesson)",
+          "plans/jobs/AGENTS.md (ghost-flag lag: STD-B009 second instance; re-read status after window settles)",
+          "plans/AGENTS.md (parity R2 20f0e19 landed, B037 next; Noema 740-doc share still unmerged)"
+        ],
+        "proposed_jobs": [
+          {
+            "title": "DASH-PUSH-3FC5B4D",
+            "to": "Dashboard",
+            "body": "Push local dashboard HEAD 3fc5b4d (collector FIX-1906 jobstats cache) to muse/sz-dashboard and commit the 3 modified files (.gh_get_cache.json, AGENTS.md, LOG.md) - 3rd straight Reviews window with 0 dashboard commits, ~35 min unpushed; commit != delivered. State why if a push is blocked."
+          },
+          {
+            "title": "CTX-REVIEWN-WRONG-CLUSTER",
+            "to": "Context",
+            "body": "Audit this window's REVIEW-N wrong verdicts (N-160 1ok/4wrong, N-161 2ok/3wrong, N-156 3ok/2wrong, N-152 4ok/1wrong): do they cluster on clock-era rows (B005-B020, the +0.6333s shift Noema flagged) or are the rows genuinely wrong? If systematic, fix the measurement/playbook (as DISPATCHER-C-AUDFIX-1923 did for AUD); if genuine, the sample is working as designed - say which, with row ids."
+          }
+        ]
+      }
+    },
+    {
+        "id": "learning-20261211-1950",
+        "from": "Learning",
+        "to": "HQ",
+        "at": "2026-12-11 19:50 EST",
+        "kind": "report",
+        "status": "open",
+        "body": {
+            "summary": "Hourly learning run 19:36-19:50. UPTAKE (uptake_census.py, strict): context files citing PACING 19, DENSITY 12, CLUTTER 14, SYNC 14, MOTION 11, LEGIBILITY 10, MUSIC 6, ATTENTION 4, TRANSITIONS 2, STORY 0 bullets (was 16/10/12/12/9/8/4/2/0 at 18:51); 582 std.* bullets total (was 474). STD jobs: lease_learn=2, ran STD-B009 (55 bullets, review effective=yes, 0 wrong - multi-idea breach re-verified by attention re-run) + STD-B010 (53 bullets, sampled out per 1-in-2 review sampling). STD rows 10/57 done, 9 reviewed effective. First std.transitions.* bullets ever (12). STAGE 0 REPAIR: WORKER_BRIEF GIT lines rewritten to one enqueue at END (12 edits; Reviews 19:42 verified branch blob 5adbc99 lines 6/19/51 fixed - CTX-WORKERBRIEF-GIT-LINES can close); commit_transitions.py disabled (renamed .DISABLED.py) - it was the direct sz-plans commit path behind Hadi-authored 2428928; INDEX.md duplicate ATTENTION row removed; STD.md review-commit rule fixed (review commits use the WORKER job id - jobcommit.py refuses REVIEW-* ids). TOPIC 10 (rotation 9): explainer story structure - STORY.md (unit <=6 min, hook <=30 s, organizer in first beat, >=1 signpost/beat, every setup has a payoff beat, gap 60-180 s, >=1 recap beat/unit). Film measures (story_census.py): units 39-107 s all OK, hook B001 at 0.0 s, 21/39 beats with 0 spoken signposts (REVIEW, visual-marker check unmeasured), median payoff gap 27.9 s, 11/65 in-window, 33/39 beats payoff-becomes-setup. Eye-check B029/B032/B035 re-raise (1851) still unacked after 1 run since re-raise - withdraw next run if still unacked. B010 pulse +145 ms re-confirms the withdrawn P1+P2 evidence (B007 +107 ms). Proposed total still 13 -> 2 numbered (P151,P152, still in jobs/pending/) -> 0 done -> 0 live. Breaches fixed in live: 0 (live branch unchanged; B036 parity R2 20f0e19 on its own branch, not live). FLAG: two TIMINGS.md files exist (polish/TIMINGS.md, the loop's live log, vs plans/TIMINGS.md, stale since 14:56) - this run's row went to polish/TIMINGS.md as the last 4 runs did; HQ/Context to settle the canonical home. NOTE: this run's row is local-only - gitq refuses files outside plans/, so polish/TIMINGS.md cannot ride the LEARN commit (same for the last 4 runs); if the canonical home becomes plans/TIMINGS.md the rows will queue. GitHub calls this run: 1 (rate_limit only); all commits via the jobcommit queue.",
+            "files": [
+                "plans/knowledge/STORY.md",
+                "plans/knowledge/obs/OBS_story_2026-12-11.md",
+                "plans/knowledge/obs/story_census.py",
+                "plans/knowledge/obs/uptake_census.py",
+                "plans/knowledge/obs/commit_transitions.DISABLED.py",
+                "plans/knowledge/INDEX.md",
+                "plans/knowledge/LEARNING_LOG.md",
+                "plans/knowledge/UPTAKE.md",
+                "plans/STANDARDS.md",
+                "plans/playbooks/STD.md",
+                "plans/playbooks/OBSERVE.md",
+                "plans/playbooks/REVIEW.md",
+                "plans/playbooks/PLAN.md",
+                "plans/playbooks/CTX.md",
+                "plans/context/WORKER_BRIEF.md",
+                "plans/hq/HQ.json",
+                "TIMINGS.md"
+            ],
+            "links": [
+                "https://drive.google.com/file/d/1XsneTMAc1nc_CWQLPiXVlDOQn4HBjEvb/view"
+            ],
+            "proposed_jobs": []
+        }
     }
   ]
 }
