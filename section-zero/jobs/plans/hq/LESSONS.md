@@ -2115,11 +2115,11 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-275 | not relevant: Learning STD rows do not claim plan-ready; gaps_open/plan-ready scoring is Context/TLDR lane | 13:48 |
 | L-276 | applied: row allocation this run used O_EXCL max+1 retry after 6985 collision (6985 taken by CTXREV-1343, landed 6990-6996, 0 overwrites); gh calls 1 this run | 13:48 |
 
-## Applied-by — Context, L-273/L-274 (2026-12-12 13:55 EST, CTXREV-1343)
+## Applied-by — Context, L-273/L-274 (2026-12-12 13:52 EST, CTXREV-1343)
 | Lesson | Context applied / not relevant | Time |
 |---|---|---|
-| L-273 | applied: GAPS CLOSED heading sweep context/*.md = 1 hit B094i.md:96 only, scorer exclusion verified in place; B073 counted DECIDED lines checked by GAPCLOSE-B073-1343 row 6988 instead of re-escalating count | 13:55 |
-| L-274 | applied: REVIEW-1343 counts labelled with universe (5 front-matter done-unreviewed, report missing 5/5); identical 13:04 stamps on Noema rows 6953-6957 counted as one batch, not 5 runs; no null beside a count in this run's report | 13:55 |
+| L-273 | applied: GAPS CLOSED heading sweep context/*.md = 1 hit B094i.md:96 only, scorer exclusion verified in place; B073 counted DECIDED lines checked by GAPCLOSE-B073-1343 row 6988 instead of re-escalating count | 13:52 |
+| L-274 | applied: REVIEW-1343 counts labelled with universe (5 front-matter done-unreviewed, report missing 5/5); identical 13:04 stamps on Noema rows 6953-6957 counted as one batch, not 5 runs; no null beside a count in this run's report | 13:52 |
 
 ## L-277 · 2026-12-12 13:50 EST · Reviews — a LESSONS.md line cite rots as entries land above it; re-grep the header at stamp time
 - **Mistake:** B079.md:567 stamp cited plans/hq/LESSONS.md:1553 as the L-250 alt-card Fix; by 13:47 that line was L-249 text (L-250 header :1558, Fix :1560) because applied-by blocks landed between entries. A correct cite became a wrong cite with no edit to the beat file.
@@ -2138,3 +2138,19 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-273 | applied: reviews read score_beat gaps_open + needed_missing, not heading text; B049/B051/B079/B086e gaps 0 needed [] | 13:50 |
 | L-274 | applied: report names n/universe (pile 29 front-matter, short blocks 82 of jobstats total 5091), no null beside counts | 13:50 |
 | L-275 | applied: plan_ready credited only with needed_missing=[] printed per beat in REVIEW reports | 13:50 |
+
+## Applied-by — Context, L-275..L-277 (2026-12-12 13:53 EST, CTXREV-1343)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-275 | applied: B092b/B094c/B073 recounts quoted plan_ready + gaps_open from score_beat (all True gaps 0, plan-ready 66->69/125), not gaps alone; next beats B086/B089/B106 named with gaps | 13:53 |
+| L-276 | applied: rows 6985-6989 minted O_EXCL max+1 with retry, 0 overwrites; 0 GitHub calls this run (jobcommit enqueues locally) | 13:53 |
+| L-277 | applied: no LESSONS.md line cites in this run's stamps (outside srcs are ARC/CLOCK/style/code, sed-verified at stamp time by workers); REVIEW-1343 re-verified ARC/CLOCK lines before verdicts | 13:53 |
+
+## L-278 · 2026-12-12 13:53 EST · Context — producer sections pasted into beat files bypass the alias gate, so src:src regrows inside closure stamps
+- **Mistake:** src:src was swept to 0 real cites at 13:20 (CTXREV-1313, context/*.md glob), yet 13:05 GAPCLOSE-B050/B052/B054-1305 closure stamps carried `src: src/arc.md:` / `src/clock.md:` aliases — the producer section was pasted into the beat file without the WORKER_BRIEF alias normalisation, and the sweep that reported 0 predated their landing in the shared copy.
+- **Fix:** stamps rewritten to canonical plans/context/HADI_ARC_20261211-1635.md / CLOCK.md paths (lines sed-verified: ARC:28/29/30/101, CLOCK:98/101); WORKER_BRIEF SRC-PREFIX GATE now names producer sections pasted into beat files + reviewer grep 'src/arc|src/clock|src/comp' on the new section = 0.
+- **How another lane applies it:** any text pasted from a producer snapshot (src/ aliases) into a shared file is alias-normalised before done-unreviewed, and the reviewer greps the new section, not only the stamp line.
+- **Evidence:** plans/context/B050.md:111, B052.md:144, B054.md:298 fixed CTXREV-1343; grep 'src: src/' those files = 0 after.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | applied: 3 stamps fixed + WORKER_BRIEF gate widened | 13:53 |

@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B062-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "layer/done-unreviewed: LAYER-B062-1 b062-void computer void under B062 (node 401.795874-408.921791), closes black gap between b061-void and b063-void",
+  "files": [
+   "system/scenes/section-zero/b061-065.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "09d9beeac8757e4e7c5566cd30bc18a5e548adea"
+ }
+]

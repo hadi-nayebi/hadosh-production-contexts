@@ -1,0 +1,178 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-135401.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 09d9bee ledger (1 jobs)",
+  "enqueued_at": 1797101641.9176357
+ },
+ {
+  "job_id": "UPDF-FRAMES-U02",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6997.md",
+   "jobs/ctx/6998.md",
+   "jobs/ctx/6999.md",
+   "jobs/ctx/7000.md",
+   "jobs/ctx/7001.md",
+   "jobs/ctx/7002.md",
+   "jobs/ctx/7003.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "waiting-hadi",
+  "what": "Hadi 13:53: hold Unit 2 + U01-ALT rows (6997-7003) until Unit 1 final and unit boundaries agreed with Hadi",
+  "enqueued_at": 1797101655.532272
+ },
+ {
+  "job_id": "CTXREV-1343",
+  "author": "ravi",
+  "files": [
+   "context/B050.md",
+   "context/B052.md",
+   "context/B054.md",
+   "context/B073.md",
+   "context/B092b.md",
+   "context/B094c.md",
+   "context/reports/GAPCLOSE-B073-1343.md",
+   "context/reports/GAPCLOSE-B092b-1343.md",
+   "context/reports/GAPCLOSE-B094c-1343.md",
+   "context/reports/REVIEW-1343.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6985.md",
+   "jobs/ctx/6986.md",
+   "jobs/ctx/6987.md",
+   "jobs/ctx/6988.md",
+   "jobs/ctx/6989.md"
+  ],
+  "lines_added": 308,
+  "lines_removed": 76,
+  "beat_bytes": {
+   "B050.md": [
+    91590,
+    91629
+   ],
+   "B052.md": [
+    99783,
+    100272
+   ],
+   "B054.md": [
+    76388,
+    76427
+   ],
+   "B073.md": [
+    136502,
+    142970
+   ],
+   "B092b.md": [
+    136343,
+    141150
+   ],
+   "B094c.md": [
+    92582,
+    108426
+   ],
+   "GAPCLOSE-B073-1343.md": [
+    0,
+    2223
+   ],
+   "GAPCLOSE-B092b-1343.md": [
+    0,
+    4086
+   ],
+   "GAPCLOSE-B094c-1343.md": [
+    0,
+    1145
+   ],
+   "REVIEW-1343.md": [
+    0,
+    1213
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B092b/B094c/B073 64 gaps closed plan-ready 66->69, REVIEW 5 yes, src:src fix L-278",
+  "enqueued_at": 1797101658.1463346
+ },
+ {
+  "job_id": "TLDR-1355",
+  "author": "ravi",
+  "files": [
+   "context/B059.md",
+   "context/B095.md",
+   "context/B109.md",
+   "jobs/ctx/7007.md",
+   "jobs/ctx/7008.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B059.md": [
+    113246,
+    114223
+   ],
+   "B095.md": [
+    94897,
+    96141
+   ],
+   "B109.md": [
+    61877,
+    63115
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done-unreviewed: B095+B059+B109 plan-ready requirement rows",
+  "enqueued_at": 1797101720.346397
+ },
+ {
+  "job_id": "SYNC-MERGE-1356",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3259.md",
+   "jobs/ctx/3271.md",
+   "jobs/ctx/6869.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1356",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/units/unit-01/comic_test/v4g/media-generation-c10-v4g-1797101499.json",
+   "context/units/unit-01/comic_test/v4g/media-generation-c11-v4g-1797101500.json",
+   "context/units/unit-01/comic_test/v4g/media-generation-c12-v4g-1797101501.json",
+   "context/units/unit-01/comic_test/v4g/media-generation-c13-v4g-1797101498.json",
+   "context/units/unit-01/comic_test/v4g/media-generation-c14-v4g-1797101530.json",
+   "context/units/unit-01/comic_test/v4g/media-generation-last-upload-handles.json"
+  ],
+  "lines_added": 55,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
