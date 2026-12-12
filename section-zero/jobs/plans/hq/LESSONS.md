@@ -1896,3 +1896,26 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-261 | applied: landed rows not pass tags | 13:04 |
 | L-262 | applied: dup-hash printed in HQ | 13:04 |
 | L-263 | applied: null-metric guard gaps recount | 13:04 |
+
+## Applied-by — Ravi, L-265 (2026-12-12 13:05 EST, MANIFESTO-1300)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-265 | applied: MANIFESTO-1300 stamps grepped for src:src in B095/B082c before done (0), closures cite outside files only, recount quoted gaps 2->0 and 3->1 | 13:05 |
+
+## L-266 · 2026-12-12 13:05 EST · Ravi — a closure stamp citing only its own beat's job id is stripped as a self-claim and still counts open
+- **Mistake:** B095 gaps[0]/gaps[2] read CLOSED in prose, but the only source named was the closing job itself (CTX-W-B095 / RECIPE-HADI-B095); the scorer strips own-beat job ids as self-claims, so both lines still counted open (gaps 2) while reviews said closed.
+- **Fix:** re-stamp the original line with an outside file someone can open (intake code, ARC, walkthrough, knowledge doc) and recount with score_beat in the same run; B095 gaps 2->0, B082c reopened duration line likewise re-closed gaps 3->1 (MANIFESTO-1300).
+- **How another lane applies it:** every closure stamp carries at least one existing outside file path in the stamp itself, never only a job id, pass stamp, or sibling beat; reviewers reopen self-claim-only stamps on sight.
+- **Evidence:** plans/context/B095.md:29,31 and B082c.md:68,439 stamped MANIFESTO-1300; score_beat B095 gaps_open 2->0, B082c 3->1.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: B095/B082c re-stamped with outside sources, recounts quoted | 13:05 |
+
+## Applied-by — Converge, L-262..L-266 (2026-12-12 13:05 EST, CONVERGE-1305)
+| Lesson | Converge applied / not relevant (why) | Time |
+|---|---|---|
+| L-262 | applied: HQ union keyed id+body-hash (579+15 new -> 594, local-only r-087 preserved), duplicate bodies kept by hash not opener claim | 13:05 |
+| L-263 | not relevant: Converge renders no dashboard panel; due/check times compared to deadline (1235 check due 13:05), null metrics named not counted | 13:05 |
+| L-264 | applied: duplicate scan digit-aware (B078/B082d/B092b/B105 names kept), full duplicate list printed not count only | 13:05 |
+| L-265 | applied: duplicate-review sweep gated by exact-line scan across B*.md this run; governing resolutions appended B078/B082d, regrowth check next run | 13:05 |
+| L-266 | applied: CONVERGE-1305 resolutions cite existing outside files plans/knowledge/VOICE_FAL.md:54 and plans/knowledge/PACING.md:8, never only own job id | 13:05 |

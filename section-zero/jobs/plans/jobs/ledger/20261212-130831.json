@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "LAYER-B060-1",
+  "author": "ravi",
+  "files": [
+   "context/B060.md",
+   "jobs/ctx/3235.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B060.md": [
+    90103,
+    91907
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "layer: B060 space",
+  "enqueued_at": 1797098766.8441508
+ },
+ {
+  "job_id": "MANIFESTO-1300",
+  "author": "ravi",
+  "files": [
+   "context/B082c.md",
+   "context/B095.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6958.md",
+   "manifesto/20261212-13.md"
+  ],
+  "lines_added": 110,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B082c.md": [
+    83331,
+    84206
+   ],
+   "B095.md": [
+    94473,
+    94897
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done-unreviewed: hourly manifesto",
+  "enqueued_at": 1797098852.0140114
+ },
+ {
+  "job_id": "SWEEP-1308",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/groundtruth/captions.json"
+  ],
+  "lines_added": 818,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

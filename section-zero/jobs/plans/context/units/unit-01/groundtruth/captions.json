@@ -1,0 +1,819 @@
+{
+ "source": "narration from resolved local scene (see events.json source_note); word times = faster-whisper small.en on each voice asset, offset by the clip start in /audio; no caption keys exist in the JSON for B001-B009",
+ "lines": [
+  {
+   "beat": "B001",
+   "beat_window": [
+    0,
+    5.267
+   ],
+   "text": "Have you ever wondered how a language model turns words into numbers without losing their meaning?",
+   "asr_text": "Have you ever wondered how a language model turns words into numbers without losing their meaning?",
+   "speech_t0": 0.0,
+   "speech_t1": 4.62,
+   "speech_mid": 2.31,
+   "clip": "voice-01",
+   "asset_src": "assets/opening/assets/voice-01.wav",
+   "clip_scene_start": 0,
+   "voice": "Hadi take",
+   "words": [
+    {
+     "w": "Have",
+     "t0": 0.0,
+     "t1": 0.16
+    },
+    {
+     "w": "you",
+     "t0": 0.16,
+     "t1": 0.26
+    },
+    {
+     "w": "ever",
+     "t0": 0.26,
+     "t1": 0.42
+    },
+    {
+     "w": "wondered",
+     "t0": 0.42,
+     "t1": 0.8
+    },
+    {
+     "w": "how",
+     "t0": 0.8,
+     "t1": 1.1
+    },
+    {
+     "w": "a",
+     "t0": 1.1,
+     "t1": 1.28
+    },
+    {
+     "w": "language",
+     "t0": 1.28,
+     "t1": 1.5
+    },
+    {
+     "w": "model",
+     "t0": 1.5,
+     "t1": 1.9
+    },
+    {
+     "w": "turns",
+     "t0": 1.9,
+     "t1": 2.22
+    },
+    {
+     "w": "words",
+     "t0": 2.22,
+     "t1": 2.56
+    },
+    {
+     "w": "into",
+     "t0": 2.56,
+     "t1": 2.86
+    },
+    {
+     "w": "numbers",
+     "t0": 2.86,
+     "t1": 3.28
+    },
+    {
+     "w": "without",
+     "t0": 3.28,
+     "t1": 3.82
+    },
+    {
+     "w": "losing",
+     "t0": 3.82,
+     "t1": 4.16
+    },
+    {
+     "w": "their",
+     "t0": 4.16,
+     "t1": 4.38
+    },
+    {
+     "w": "meaning?",
+     "t0": 4.38,
+     "t1": 4.62
+    }
+   ],
+   "note": "",
+   "json_path": "/beats/0/written/narration",
+   "asr_matches_text": true
+  },
+  {
+   "beat": "B002",
+   "beat_window": [
+    5.267,
+    9.367
+   ],
+   "text": "Suppose I gave you every word in English, and asked you to do one thing.",
+   "asr_text": "Suppose I gave you every word in English and asked you to do one thing.",
+   "speech_t0": 5.3,
+   "speech_t1": 8.88,
+   "speech_mid": 7.09,
+   "clip": "voice-02",
+   "asset_src": "assets/opening/assets/voice-02.wav",
+   "clip_scene_start": 5.3,
+   "voice": "Hadi take",
+   "words": [
+    {
+     "w": "Suppose",
+     "t0": 5.3,
+     "t1": 5.6
+    },
+    {
+     "w": "I",
+     "t0": 5.6,
+     "t1": 5.84
+    },
+    {
+     "w": "gave",
+     "t0": 5.84,
+     "t1": 5.98
+    },
+    {
+     "w": "you",
+     "t0": 5.98,
+     "t1": 6.14
+    },
+    {
+     "w": "every",
+     "t0": 6.14,
+     "t1": 6.44
+    },
+    {
+     "w": "word",
+     "t0": 6.44,
+     "t1": 6.7
+    },
+    {
+     "w": "in",
+     "t0": 6.7,
+     "t1": 6.88
+    },
+    {
+     "w": "English",
+     "t0": 6.88,
+     "t1": 7.16
+    },
+    {
+     "w": "and",
+     "t0": 7.16,
+     "t1": 7.74
+    },
+    {
+     "w": "asked",
+     "t0": 7.74,
+     "t1": 7.94
+    },
+    {
+     "w": "you",
+     "t0": 7.94,
+     "t1": 8.12
+    },
+    {
+     "w": "to",
+     "t0": 8.12,
+     "t1": 8.22
+    },
+    {
+     "w": "do",
+     "t0": 8.22,
+     "t1": 8.36
+    },
+    {
+     "w": "one",
+     "t0": 8.36,
+     "t1": 8.6
+    },
+    {
+     "w": "thing.",
+     "t0": 8.6,
+     "t1": 8.88
+    }
+   ],
+   "note": "",
+   "json_path": "/beats/1/written/narration",
+   "asr_matches_text": true
+  },
+  {
+   "beat": "B003",
+   "beat_window": [
+    9.367,
+    14.1
+   ],
+   "text": "Turn each word into numbers in such a way that a computer could understand what they mean.",
+   "asr_text": "turn each word into numbers in such a way that a computer could understand what they mean.",
+   "speech_t0": 9.367,
+   "speech_t1": 13.987,
+   "speech_mid": 11.677,
+   "clip": "voice-03",
+   "asset_src": "assets/opening/assets/voice-03.wav",
+   "clip_scene_start": 9.3666,
+   "voice": "Hadi take",
+   "words": [
+    {
+     "w": "turn",
+     "t0": 9.367,
+     "t1": 9.567
+    },
+    {
+     "w": "each",
+     "t0": 9.567,
+     "t1": 9.827
+    },
+    {
+     "w": "word",
+     "t0": 9.827,
+     "t1": 10.087
+    },
+    {
+     "w": "into",
+     "t0": 10.087,
+     "t1": 10.327
+    },
+    {
+     "w": "numbers",
+     "t0": 10.327,
+     "t1": 10.647
+    },
+    {
+     "w": "in",
+     "t0": 10.647,
+     "t1": 11.007
+    },
+    {
+     "w": "such",
+     "t0": 11.007,
+     "t1": 11.207
+    },
+    {
+     "w": "a",
+     "t0": 11.207,
+     "t1": 11.387
+    },
+    {
+     "w": "way",
+     "t0": 11.387,
+     "t1": 11.607
+    },
+    {
+     "w": "that",
+     "t0": 11.607,
+     "t1": 12.047
+    },
+    {
+     "w": "a",
+     "t0": 12.047,
+     "t1": 12.147
+    },
+    {
+     "w": "computer",
+     "t0": 12.147,
+     "t1": 12.467
+    },
+    {
+     "w": "could",
+     "t0": 12.467,
+     "t1": 12.727
+    },
+    {
+     "w": "understand",
+     "t0": 12.727,
+     "t1": 13.247
+    },
+    {
+     "w": "what",
+     "t0": 13.247,
+     "t1": 13.607
+    },
+    {
+     "w": "they",
+     "t0": 13.607,
+     "t1": 13.747
+    },
+    {
+     "w": "mean.",
+     "t0": 13.747,
+     "t1": 13.987
+    }
+   ],
+   "note": "",
+   "json_path": "/beats/2/written/narration",
+   "asr_matches_text": true
+  },
+  {
+   "beat": "B004",
+   "beat_window": [
+    14.1,
+    16.267
+   ],
+   "text": "Where would you begin?",
+   "asr_text": "Where would you begin?",
+   "speech_t0": 14.567,
+   "speech_t1": 15.387,
+   "speech_mid": 14.977,
+   "clip": "voice-04",
+   "asset_src": "assets/opening/assets/voice-04.wav",
+   "clip_scene_start": 14.5666,
+   "voice": "Hadi take",
+   "words": [
+    {
+     "w": "Where",
+     "t0": 14.567,
+     "t1": 14.827
+    },
+    {
+     "w": "would",
+     "t0": 14.827,
+     "t1": 14.987
+    },
+    {
+     "w": "you",
+     "t0": 14.987,
+     "t1": 15.087
+    },
+    {
+     "w": "begin?",
+     "t0": 15.087,
+     "t1": 15.387
+    }
+   ],
+   "note": "",
+   "json_path": "/beats/3/written/narration",
+   "asr_matches_text": true
+  },
+  {
+   "beat": "B005",
+   "beat_window": [
+    16.267,
+    20.3
+   ],
+   "text": "At a few points, we will stop just where that idea runs into trouble.",
+   "asr_text": "At a few points, we will stop just where that idea runs into trouble.",
+   "speech_t0": 16.667,
+   "speech_t1": 19.667,
+   "speech_mid": 18.167,
+   "clip": "voice-05",
+   "asset_src": "assets/opening/assets/voice-05.wav",
+   "clip_scene_start": 16.6666,
+   "voice": "Hadi take",
+   "words": [
+    {
+     "w": "At",
+     "t0": 16.667,
+     "t1": 16.807
+    },
+    {
+     "w": "a",
+     "t0": 16.807,
+     "t1": 16.927
+    },
+    {
+     "w": "few",
+     "t0": 16.927,
+     "t1": 17.067
+    },
+    {
+     "w": "points,",
+     "t0": 17.067,
+     "t1": 17.367
+    },
+    {
+     "w": "we",
+     "t0": 17.507,
+     "t1": 17.587
+    },
+    {
+     "w": "will",
+     "t0": 17.587,
+     "t1": 17.707
+    },
+    {
+     "w": "stop",
+     "t0": 17.707,
+     "t1": 17.987
+    },
+    {
+     "w": "just",
+     "t0": 17.987,
+     "t1": 18.227
+    },
+    {
+     "w": "where",
+     "t0": 18.227,
+     "t1": 18.467
+    },
+    {
+     "w": "that",
+     "t0": 18.467,
+     "t1": 18.627
+    },
+    {
+     "w": "idea",
+     "t0": 18.627,
+     "t1": 18.887
+    },
+    {
+     "w": "runs",
+     "t0": 18.887,
+     "t1": 19.167
+    },
+    {
+     "w": "into",
+     "t0": 19.167,
+     "t1": 19.387
+    },
+    {
+     "w": "trouble.",
+     "t0": 19.387,
+     "t1": 19.667
+    }
+   ],
+   "note": "",
+   "json_path": "/beats/4/written/narration",
+   "asr_matches_text": true
+  },
+  {
+   "beat": "B006",
+   "beat_window": [
+    20.3,
+    23.9
+   ],
+   "text": "Before the answer appears, try to find the next move.",
+   "asr_text": "Before the answer appears, try to find the next move.",
+   "speech_t0": 20.17,
+   "speech_t1": 23.43,
+   "speech_mid": 21.8,
+   "clip": "voice-006",
+   "asset_src": "assets/voice/lines/B006_find-the-next-move.wav",
+   "clip_scene_start": 20.17,
+   "voice": "Hadi take",
+   "words": [
+    {
+     "w": "Before",
+     "t0": 20.17,
+     "t1": 20.67
+    },
+    {
+     "w": "the",
+     "t0": 20.67,
+     "t1": 20.85
+    },
+    {
+     "w": "answer",
+     "t0": 20.85,
+     "t1": 21.11
+    },
+    {
+     "w": "appears,",
+     "t0": 21.11,
+     "t1": 21.65
+    },
+    {
+     "w": "try",
+     "t0": 22.11,
+     "t1": 22.35
+    },
+    {
+     "w": "to",
+     "t0": 22.35,
+     "t1": 22.49
+    },
+    {
+     "w": "find",
+     "t0": 22.49,
+     "t1": 22.71
+    },
+    {
+     "w": "the",
+     "t0": 22.71,
+     "t1": 22.87
+    },
+    {
+     "w": "next",
+     "t0": 22.87,
+     "t1": 23.07
+    },
+    {
+     "w": "move.",
+     "t0": 23.07,
+     "t1": 23.43
+    }
+   ],
+   "note": "",
+   "json_path": "/beats/5/written/narration",
+   "asr_matches_text": true
+  },
+  {
+   "beat": "B007",
+   "beat_window": [
+    23.9,
+    33.478
+   ],
+   "text": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.",
+   "asr_text": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.",
+   "speech_t0": 23.565,
+   "speech_t1": 31.505,
+   "speech_mid": 27.535,
+   "clip": "voice-07",
+   "asset_src": "assets/audio/voice/placeholder-ravi/B007_ravi.wav",
+   "clip_scene_start": 23.565,
+   "voice": "Ravi TTS placeholder",
+   "words": [
+    {
+     "w": "Starting",
+     "t0": 23.565,
+     "t1": 23.985
+    },
+    {
+     "w": "with",
+     "t0": 23.985,
+     "t1": 24.225
+    },
+    {
+     "w": "what",
+     "t0": 24.225,
+     "t1": 24.465
+    },
+    {
+     "w": "you",
+     "t0": 24.465,
+     "t1": 24.625
+    },
+    {
+     "w": "already",
+     "t0": 24.625,
+     "t1": 24.985
+    },
+    {
+     "w": "know",
+     "t0": 24.985,
+     "t1": 25.305
+    },
+    {
+     "w": "about",
+     "t0": 25.305,
+     "t1": 25.585
+    },
+    {
+     "w": "words",
+     "t0": 25.585,
+     "t1": 25.985
+    },
+    {
+     "w": "and",
+     "t0": 25.985,
+     "t1": 26.225
+    },
+    {
+     "w": "numbers,",
+     "t0": 26.225,
+     "t1": 26.545
+    },
+    {
+     "w": "you",
+     "t0": 26.885,
+     "t1": 27.025
+    },
+    {
+     "w": "can",
+     "t0": 27.025,
+     "t1": 27.165
+    },
+    {
+     "w": "discover",
+     "t0": 27.165,
+     "t1": 27.465
+    },
+    {
+     "w": "some",
+     "t0": 27.465,
+     "t1": 27.785
+    },
+    {
+     "w": "of",
+     "t0": 27.785,
+     "t1": 27.865
+    },
+    {
+     "w": "the",
+     "t0": 27.865,
+     "t1": 28.025
+    },
+    {
+     "w": "reasoning",
+     "t0": 28.025,
+     "t1": 28.465
+    },
+    {
+     "w": "behind",
+     "t0": 28.465,
+     "t1": 28.945
+    },
+    {
+     "w": "the",
+     "t0": 28.945,
+     "t1": 29.185
+    },
+    {
+     "w": "language",
+     "t0": 29.185,
+     "t1": 29.565
+    },
+    {
+     "w": "model",
+     "t0": 29.565,
+     "t1": 29.945
+    },
+    {
+     "w": "that",
+     "t0": 29.945,
+     "t1": 30.245
+    },
+    {
+     "w": "researchers",
+     "t0": 30.245,
+     "t1": 30.665
+    },
+    {
+     "w": "at",
+     "t0": 30.665,
+     "t1": 30.965
+    },
+    {
+     "w": "Google",
+     "t0": 30.965,
+     "t1": 31.145
+    },
+    {
+     "w": "built.",
+     "t0": 31.145,
+     "t1": 31.505
+    }
+   ],
+   "note": "",
+   "json_path": "/beats/6/written/narration",
+   "asr_matches_text": true
+  },
+  {
+   "beat": "B008",
+   "beat_window": [
+    33.478,
+    38.578
+   ],
+   "text": "And the picture you develop here will be one of our tools throughout the rest of the series.",
+   "asr_text": "And the picture you develop here will be one of our tools throughout the rest of the series.",
+   "speech_t0": 33.578,
+   "speech_t1": 37.718,
+   "speech_mid": 35.648,
+   "clip": "voice-08",
+   "asset_src": "assets/opening/assets/voice-08.wav",
+   "clip_scene_start": 33.5783,
+   "voice": "Hadi take",
+   "words": [
+    {
+     "w": "And",
+     "t0": 33.578,
+     "t1": 33.898
+    },
+    {
+     "w": "the",
+     "t0": 33.898,
+     "t1": 34.258
+    },
+    {
+     "w": "picture",
+     "t0": 34.258,
+     "t1": 34.518
+    },
+    {
+     "w": "you",
+     "t0": 34.518,
+     "t1": 34.678
+    },
+    {
+     "w": "develop",
+     "t0": 34.678,
+     "t1": 34.958
+    },
+    {
+     "w": "here",
+     "t0": 34.958,
+     "t1": 35.318
+    },
+    {
+     "w": "will",
+     "t0": 35.318,
+     "t1": 35.658
+    },
+    {
+     "w": "be",
+     "t0": 35.658,
+     "t1": 35.798
+    },
+    {
+     "w": "one",
+     "t0": 35.798,
+     "t1": 35.998
+    },
+    {
+     "w": "of",
+     "t0": 35.998,
+     "t1": 36.118
+    },
+    {
+     "w": "our",
+     "t0": 36.118,
+     "t1": 36.238
+    },
+    {
+     "w": "tools",
+     "t0": 36.238,
+     "t1": 36.538
+    },
+    {
+     "w": "throughout",
+     "t0": 36.538,
+     "t1": 36.878
+    },
+    {
+     "w": "the",
+     "t0": 36.878,
+     "t1": 37.058
+    },
+    {
+     "w": "rest",
+     "t0": 37.058,
+     "t1": 37.218
+    },
+    {
+     "w": "of",
+     "t0": 37.218,
+     "t1": 37.398
+    },
+    {
+     "w": "the",
+     "t0": 37.398,
+     "t1": 37.498
+    },
+    {
+     "w": "series.",
+     "t0": 37.498,
+     "t1": 37.718
+    }
+   ],
+   "note": "",
+   "json_path": "/beats/7/written/narration",
+   "asr_matches_text": true
+  },
+  {
+   "beat": "B009",
+   "beat_window": [
+    38.578,
+    46.112
+   ],
+   "text": "Let\u2019s try the simplest thing.",
+   "asr_text": "Let's try the simplest thing.",
+   "speech_t0": 38.212,
+   "speech_t1": 40.092,
+   "speech_mid": 39.152,
+   "clip": "voice-09",
+   "asset_src": "assets/opening/assets/one-number/voice-09.wav",
+   "clip_scene_start": 38.2117,
+   "voice": "Hadi take",
+   "words": [
+    {
+     "w": "Let's",
+     "t0": 38.212,
+     "t1": 39.052
+    },
+    {
+     "w": "try",
+     "t0": 39.052,
+     "t1": 39.212
+    },
+    {
+     "w": "the",
+     "t0": 39.212,
+     "t1": 39.372
+    },
+    {
+     "w": "simplest",
+     "t0": 39.372,
+     "t1": 39.732
+    },
+    {
+     "w": "thing.",
+     "t0": 39.732,
+     "t1": 40.092
+    }
+   ],
+   "note": "unit end line; first sentence of B009 narration; rest of B009 belongs to Unit 2",
+   "json_path": "/beats/8/written/narration",
+   "asr_matches_text": true
+  }
+ ]
+}
