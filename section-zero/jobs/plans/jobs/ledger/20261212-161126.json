@@ -1,0 +1,112 @@
+[
+ {
+  "job_id": "TLDR-1607",
+  "author": "ravi",
+  "files": [
+   "context/B006.md",
+   "context/B007.md",
+   "context/B008.md",
+   "context/B009.md",
+   "context/B010.md",
+   "context/B016.md",
+   "context/B017.md",
+   "context/B018.md",
+   "context/B019.md",
+   "context/B020.md",
+   "context/B102.md",
+   "context/b006-010.style.md",
+   "context/b016-020.style.md",
+   "jobs/ctx/7610.md",
+   "jobs/ctx/7657.md"
+  ],
+  "lines_added": 88,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B006.md": [
+    22084,
+    22274
+   ],
+   "B007.md": [
+    19932,
+    20122
+   ],
+   "B008.md": [
+    21683,
+    21873
+   ],
+   "B009.md": [
+    23992,
+    24182
+   ],
+   "B010.md": [
+    19313,
+    19503
+   ],
+   "B016.md": [
+    20423,
+    20606
+   ],
+   "B017.md": [
+    19187,
+    19370
+   ],
+   "B018.md": [
+    24118,
+    24301
+   ],
+   "B019.md": [
+    22639,
+    22822
+   ],
+   "B020.md": [
+    25084,
+    25267
+   ],
+   "B102.md": [
+    69511,
+    71007
+   ],
+   "b006-010.style.md": [
+    0,
+    1362
+   ],
+   "b016-020.style.md": [
+    0,
+    1509
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B102 plan-ready + early style sheets b006-010/b016-020 cited x10",
+  "enqueued_at": 1797109713.7913096
+ },
+ {
+  "job_id": "CONVERGE-1605",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B052.md",
+   "context/B062.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/7667.md"
+  ],
+  "lines_added": 63,
+  "lines_removed": 30,
+  "beat_bytes": {
+   "B052.md": [
+    101948,
+    102655
+   ],
+   "B062.md": [
+    85144,
+    85679
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "resolve B052 tagless + B062 downstream-labels duplicates, hub regen, lessons L-301..L-306",
+  "enqueued_at": 1797109774.971693
+ }
+]

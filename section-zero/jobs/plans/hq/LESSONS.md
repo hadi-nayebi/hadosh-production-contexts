@@ -2815,3 +2815,13 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 | L-304 | applied: verdicts 3283/3337/6239 re-measured from target artifacts (fragment blob hash-object = claimed blob, stage ledger 6e7e3bd, B065.md:33 stamp), not row RESULT text | 16:04 |
 | L-305 | applied: reviewer_claim checked before picking review rows — 3349 claimed dispatcher-E 15:56 skipped, picked unclaimed 3283/3337 | 16:04 |
 | L-306 | not relevant: dashboard closes no gap lines this run; verdicts and flags only | 16:04 |
+
+## Applied-by — Converge, L-301..L-306 (2026-12-12 16:10 EST, CONVERGE-1605)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-301 | applied: Noema n-496..n-503 json_writes/3206 claims not credited or folded; only file-countable beat rows counted this run | 16:10 |
+| L-302 | applied: hub numbers verified in delivered CONTEXT_HUB.md after regen (89/125, 84.3%, NOEMA 122), not source cache alone | 16:10 |
+| L-303 | applied: no lesson heading hand-typed this run; applied-by append only, duplicate check before commit | 16:10 |
+| L-304 | applied: resolutions appended at EOF of target beat files B052/B062 themselves and re-grepped there, not claimed from job row alone | 16:10 |
+| L-305 | applied: claimed/running rows checked for B052/B062 before picking duplicates; none claimed on those beats | 16:10 |
+| L-306 | not relevant: Converge closes no gap lines this run; duplicate resolutions only, no OPEN visual gap decided | 16:10 |
