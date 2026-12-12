@@ -1,5 +1,21 @@
 # Section Zero dashboard — BACKLOG (newest first; [x] = shipped, with date)
 
+## 2026-12-11 20:36 batch (hourly improve, collector v25 + page v16 building)
+### Collector (data) — v25 (verified in snapshot 20:40:38 EST id 123, 362,186 bytes, ok=true, errors=[], runtime 21.7 s)
+- [x] 2026-12-11 20:36 jobs counts summed to 3069 of 3443 total — waiting-context (374, atomic rail Hadi 20:18) dropped by jobfiles()/main counts. v25 carries waiting_context; counts now sum exactly to total (368+29+1+1329+200+10+1132+374=3443)
+- [x] 2026-12-11 20:36 21 new families 'unlabelled', stage observe: SKEL 86, LAYER-* 85x5, RECIPE-* 110, PLAN-ATOM-* 59, GAP 38, LAYERED/ADMIN/DISPATCH/LEARN/CTX (layered build Hadi 20:00/20:07). v25 labels all with real from/to/stage (SKEL/LAYER execute, PLAN-ATOM plan, GAP observe, LEARN condense — closes the LEARN carry-over) + generic LAYER-/RECIPE-/PLAN-ATOM-/EXEC-ATOM/VERIFY-ATOM fallback so the next variant never shows unlabelled
+- [x] 2026-12-11 20:36 swarm pending inflated: view has no deferred/waiting buckets, so SKEL read 86 pending, LAYER-ASSETS 85 pending (really 84 waiting + 1 pending). v25 swarm counts from job-file front matter incl. deferred/waiting; REVIEW-N split out of REVIEW (330 = 160 + 171 Noema sample)
+- [x] 2026-12-11 20:36 Live film read dead (head cc698c6, last push 578 min ago) while all video work moved to staging muse/sz-next (three-branch model, Hadi 20:24) — not on the board at all. v25 live.staging: sz-next 20f0e19, 19:37, 64 min ago; one cached GET, staging failure cannot stale the live panel
+- [x] 2026-12-11 20:36 Quality reviewed 194 of 196 rows, pending 0 — 2 rows say effective=true and were dropped. v25 verdicts include true/false: reviewed 196, effective 127 (job files say 125 — drift lag_effective -2 now visible, source of truth for 'true' rows is the STATS writer)
+- [x] 2026-12-11 20:36 origins Learning last_activity 20:38 on a 20:37 snapshot (future); Reviews minutes could go negative. v25 clamps both to now
+- [x] 2026-12-11 20:36 owner split invisible: jobs.owners from front matter — ravi 1619 / noema 640 / unassigned 1201 (50/50 split is not in the files; 1201 empty owner lines). Collector runtime spikes (94.5 s at 20:37) had no per-panel breakdown: panel_times_s added (tree 5.8 s, live 4.4 s, noema 3.1 s, swarms 2.4 s at 20:40; spikes are jobstats/GH cache misses)
+- [ ] Swarm totals sum 3462 vs jobs total 3443 (+19): job-file scan counts files created after the jobstats cache + view-only families. Exact fix: one scan timestamp shared by jobstats cache and swarm scan, or derive headline counts from the same scan
+- [ ] Activity source switch (carried): windows still log-based + stale-flagged (h3 3 vs agents 258); exact fix = spawns.sql per-job durations
+- [ ] Noema STATS-NOEMA 528 rows / 462 pending-review / effective 6 vs verified_ok 114 — rows are the sampled job list, verdicts only 66; page note owed so 6 does not read as Noema's score
+- [ ] Mirror branch pollution (959 commits) + sz-noema-ctx orphan compare 404 — Hadi/main decisions (unchanged)
+### Page (Space) — v16 building
+- [ ] Waiting + Deferred job states sum to total; Live detail staging row; swarm deferred/waiting counts; owners row — verify on deployed page before claiming (AGENTS.md rule)
+
 ## 2026-12-11 19:36 batch (hourly improve, collector v24 + page v15)
 ### Collector (data) — v24 (verified in snapshot 19:51:55 EST, 346,004 bytes, ok=true, errors=[])
 - [x] 2026-12-11 19:36 Noema panel went github_stale on a 404 that will never clear: muse/sz-noema-ctx shares no history with the video branch ("No common ancestor"), so its compare 404s forever; noema() marked the whole GitHub block on ANY error, staling live/tree for 30 min too. v24: per-branch compare errors (ctx row carries its own error, other branches fresh), block marked only on 403/429, stale_since from _verified_at.noema (19:33:02, no longer creeps). Verified: panel fresh, branches b046-050/b051-055/earlier-b031-035 ahead_today 1, no gh_403_until file
