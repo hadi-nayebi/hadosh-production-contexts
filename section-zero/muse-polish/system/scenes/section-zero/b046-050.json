@@ -57,7 +57,7 @@
    "id": "B048",
    "unit": "U04",
    "start": 310.460979,
-   "end": 319.228,
+   "end": 314.500104,
    "arc": "ARC-4",
    "written": {
     "narration": "Let’s step inside the computer and look at our map another way."
@@ -81,7 +81,7 @@
   {
    "id": "B049",
    "unit": "U05",
-   "start": 319.228,
+   "start": 314.500104,
    "end": 327.797,
    "arc": "ARC-5",
    "written": {
@@ -191,7 +191,7 @@
     ],
     "time": [
      308.327646,
-     317.094667
+     312.366771
     ],
     "why": "SKEL-B048: caption card = the approved words, on black, until picture layers land."
    },
@@ -206,7 +206,7 @@
      720
     ],
     "time": [
-     317.094667,
+     312.366771,
      325.663667
     ],
     "why": "SKEL-B049: caption card = the approved words, on black, until picture layers land."
@@ -262,8 +262,8 @@
   },
   "ravi-b049": {
    "src": "assets/audio/voice/placeholder-ravi/B049_ravi.wav",
-   "sha256": "efbc0afd756627f1ad0addbdd764091b08435a6caca6d9251abbdf6610663659",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B049 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "291bd4d05c6e3ab40040438ac04011b6ff78a7a4512d6a96620abe1688286495",
+   "note": "Ravi TTS placeholder (SKEL-FIX-B049 2026-12-11: new take speed 110, words == final_script B049 exactly, not time-stretched; pace 5.26 syl/s manual 35 syl speech-only pauses excluded at -35dB governing, 4.97 at -40dB, -20.6 LUFS). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b049": {
    "src": "assets/skeleton/captions/B049.png",
@@ -332,11 +332,11 @@
     "id": "voice-b049",
     "asset": "ravi-b049",
     "time": [
-     319.478,
-     327.597417
+     314.750104,
+     322.433542
     ],
     "gain": 0.891,
-    "why": "B049 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B049 line, Ravi placeholder, SKEL-FIX-B049: new Ravi TTS take (speed 110, same final_script words, not time-stretched), clip shifted earlier so onset (clip start, lead 0) = 314.750104, gap after B048 speech = 0.65 s. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b049",

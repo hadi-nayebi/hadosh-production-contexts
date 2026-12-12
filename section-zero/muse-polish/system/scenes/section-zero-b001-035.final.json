@@ -15162,33 +15162,33 @@
    },
    {
     "bars": [
-     45,
-     66
+     25,
+     45
     ],
     "at": 240.0523,
     "xfade_beats": 1,
-    "seam": 0.497,
-    "why": "fill: loop seam 0.50 (bar 68 -> 45)"
+    "seam": 0.648,
+    "why": "fill: loop seam 0.65 (bar 68 -> 25)"
    },
    {
     "bars": [
      9,
-     60
+     59
     ],
-    "at": 317.7065,
+    "at": 314.1768,
     "xfade_beats": 2,
-    "seam": 0.017,
-    "why": "anchor: bar 9 on B049 (319.228 s, downbeat -1.522 s) - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset)"
+    "seam": 0.166,
+    "why": "anchor: bar 9 on B049 (314.500 s, downbeat -0.323 s) - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset)"
    },
    {
     "bars": [
-     45,
+     43,
      68
     ],
-    "at": 501.2529,
-    "xfade_beats": 2,
-    "seam": 0.594,
-    "why": "anchor: bar 45 on B078 (501.246 s, downbeat +0.007 s) - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
+    "at": 494.1935,
+    "xfade_beats": 1,
+    "seam": 0.631,
+    "why": "fill: loop seam 0.63 (bar 59 -> 43)"
    },
    {
     "bars": [
