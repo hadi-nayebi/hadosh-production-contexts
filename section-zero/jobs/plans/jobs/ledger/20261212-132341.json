@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "6974",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6974.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "pending",
+  "what": "create BUILD-SHARE-1322 terminal row for flag 1246-2",
+  "enqueued_at": 1797099697.9532683
+ },
+ {
+  "job_id": "SYNC-MERGE-1323",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6288.md",
+   "jobs/ctx/6290.md",
+   "jobs/ctx/6292.md",
+   "jobs/ctx/6294.md",
+   "jobs/ctx/6295.md"
+  ],
+  "lines_added": 110,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1323",
+  "author": "ravi",
+  "files": [
+   "context/WORKER_BRIEF.md",
+   "context/completeness.py",
+   "context/rev.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "WORKER_BRIEF.md": [
+    18714,
+    19494
+   ],
+   "rev.md": [
+    47280,
+    48048
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

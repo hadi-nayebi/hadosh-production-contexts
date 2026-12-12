@@ -404,7 +404,7 @@ def open_gap_lines(text):
     for l in text.splitlines():
         if l.startswith('## '):
             h = l[3:].split('(')[0].upper()
-            in_gaps = h.strip().startswith('GAPS') or 'OPEN QUESTION' in h  # CTXREV-0237: 'GAP' substring counted ## GAPCLOSE/## STATE (GAP-1848) rows as gaps (B050 7->2, B047 9->5 false gaps)
+            in_gaps = (h.strip().startswith('GAPS') and 'CLOSED' not in h) or 'OPEN QUESTION' in h  # TLDR-1313: ## GAPS CLOSED facts are not open gaps (B094i 3 false gaps)  # CTXREV-0237: 'GAP' substring counted ## GAPCLOSE/## STATE (GAP-1848) rows as gaps (B050 7->2, B047 9->5 false gaps)
             in_audio = h.strip().startswith('AUDIO')
             continue
         t = l.strip()
