@@ -1,0 +1,46 @@
+[
+ {
+  "job_id": "B041-B042-RULING-DEFAULTS",
+  "stage": "observe",
+  "status": "shared-awaiting-review",
+  "what": "rulings7 defaults A2/B5/DEFER0 meas4 dup3",
+  "files": [
+   "section-zero/jobs/plans/context/noema-2340/B041-B042-ruling-defaults.md"
+  ],
+  "lines_added": 21,
+  "author": "noema"
+ },
+ {
+  "job_id": "B043-B044-RULING-DEFAULTS",
+  "stage": "observe",
+  "status": "shared-awaiting-review",
+  "what": "rulings6 defaults A6/B0/DEFER0 meas10 dup1",
+  "files": [
+   "section-zero/jobs/plans/context/noema-2340/B043-B044-ruling-defaults.md"
+  ],
+  "lines_added": 21,
+  "author": "noema"
+ },
+ {
+  "job_id": "B045-B046-RULING-DEFAULTS",
+  "stage": "observe",
+  "status": "shared-awaiting-review",
+  "what": "rulings3 defaults A1/B2/DEFER0 meas20 dup0",
+  "files": [
+   "section-zero/jobs/plans/context/noema-2340/B045-B046-ruling-defaults.md"
+  ],
+  "lines_added": 17,
+  "author": "noema"
+ },
+ {
+  "job_id": "B047-B048-RULING-DEFAULTS",
+  "stage": "observe",
+  "status": "shared-awaiting-review",
+  "what": "rulings4 defaults A2/B1/DEFER1 meas4 dup2",
+  "files": [
+   "section-zero/jobs/plans/context/noema-2340/B047-B048-ruling-defaults.md"
+  ],
+  "lines_added": 17,
+  "author": "noema"
+ }
+]
