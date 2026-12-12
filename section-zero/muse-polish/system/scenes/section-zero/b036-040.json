@@ -7499,75 +7499,111 @@
   "signals": {
     "pulse-speed-b038": {
       "type": "pulse",
-      "at": "say-speed-b038",
-      "amount": 0.2,
-      "attack": 0.08,
-      "release": 0.35,
-      "mention": "B038 \"Speed\" (live onset 267.82): pulse peak onset-20ms (plan J6)"
+      "at": [
+        "say-speed-b038",
+        -0.15
+      ],
+      "amount": 0.1,
+      "attack": 0.15,
+      "release": 0.2,
+      "mention": "B038 \"Speed\" (SPEED /s/) stressed onset film 267.6177 (clip 3.1625s, 5 ms waveform scan of placed B038_ravi.wav, rows 6166/6169; ASR word ID only)",
+      "sync": "peak = at+attack = 267.5977 = onset -20 ms (row 6169, retimed); house shape 0.10/0.15/0.20, one pulse per mention, peaks >=0.5 s apart"
     },
     "pulse-axis-b038": {
       "type": "pulse",
-      "at": "say-axis-b038",
-      "amount": 0.2,
-      "attack": 0.08,
-      "release": 0.35,
-      "mention": "B038 \"axis\" (live onset 269.96): pulse peak onset-20ms (plan J6)"
+      "at": [
+        "say-axis-b038",
+        -0.15
+      ],
+      "amount": 0.1,
+      "attack": 0.15,
+      "release": 0.2,
+      "mention": "B038 \"axis\" (AX-is vowel) stressed onset film 269.9627 (clip 5.5075s, 5 ms waveform scan of placed B038_ravi.wav, rows 6166/6169; ASR word ID only)",
+      "sync": "peak = at+attack = 269.9427 = onset -20 ms (row 6169, retimed); house shape 0.10/0.15/0.20, one pulse per mention, peaks >=0.5 s apart"
     },
     "pulse-directions-b038": {
       "type": "pulse",
-      "at": "say-directions-b038",
-      "amount": 0.2,
-      "attack": 0.08,
-      "release": 0.35,
-      "mention": "B038 \"directions\" (live onset 271.68): pulse peak onset-20ms (plan J6)"
+      "at": [
+        "say-directions-b038",
+        -0.15
+      ],
+      "amount": 0.1,
+      "attack": 0.15,
+      "release": 0.2,
+      "mention": "B038 \"directions\" (di-REC /r/ F3 dip (+-10 ms)) stressed onset film 271.9752 (clip 7.5200s, 5 ms waveform scan of placed B038_ravi.wav, rows 6166/6169; ASR word ID only)",
+      "sync": "peak = at+attack = 271.9552 = onset -20 ms (row 6169, retimed); house shape 0.10/0.15/0.20, one pulse per mention, peaks >=0.5 s apart"
     },
     "pulse-speedboat-b037": {
       "type": "pulse",
-      "at": "say-speedboat-b037",
-      "amount": 0.2,
-      "attack": 0.08,
-      "release": 0.35,
-      "mention": "B037 \"speedboat\" (live onset 260.70): pulse peak onset-20ms (plan J6)"
+      "at": [
+        "say-speedboat-b037",
+        -0.15
+      ],
+      "amount": 0.1,
+      "attack": 0.15,
+      "release": 0.2,
+      "mention": "B037 \"speedboat\" (SPEED-boat /s/) stressed onset film 260.7399 (clip 2.3675s, 5 ms waveform scan of placed B037_ravi.wav, rows 6166/6169; ASR word ID only)",
+      "sync": "peak = at+attack = 260.7199 = onset -20 ms (row 6169, retimed); house shape 0.10/0.15/0.20, one pulse per mention, peaks >=0.5 s apart"
     },
     "pulse-houseboat-b037": {
       "type": "pulse",
-      "at": "say-houseboat-b037",
-      "amount": 0.2,
-      "attack": 0.08,
-      "release": 0.35,
-      "mention": "B037 \"houseboat\" (live onset 262.66): pulse peak onset-20ms (plan J6)"
+      "at": [
+        "say-houseboat-b037",
+        -0.15
+      ],
+      "amount": 0.1,
+      "attack": 0.15,
+      "release": 0.2,
+      "mention": "B037 \"houseboat\" (HOUSE-boat /h/) stressed onset film 262.7249 (clip 4.3525s, 5 ms waveform scan of placed B037_ravi.wav, rows 6166/6169; ASR word ID only)",
+      "sync": "peak = at+attack = 262.7200 = onset -5 ms (row 6169, peak kept); house shape 0.10/0.15/0.20, one pulse per mention, peaks >=0.5 s apart"
     },
     "pulse-speedboat-b038": {
       "type": "pulse",
-      "at": "say-speedboat-b038",
-      "amount": 0.2,
-      "attack": 0.08,
-      "release": 0.35,
-      "mention": "B038 \"speedboat\" (live onset 264.88): pulse peak onset-20ms (plan J6)"
+      "at": [
+        "say-speedboat-b038",
+        -0.15
+      ],
+      "amount": 0.1,
+      "attack": 0.15,
+      "release": 0.2,
+      "mention": "B038 \"speedboat\" (SPEED-boat /s/) stressed onset film 264.9052 (clip 0.4500s, 5 ms waveform scan of placed B038_ravi.wav, rows 6166/6169; ASR word ID only)",
+      "sync": "peak = at+attack = 264.8852 = onset -20 ms (row 6169, retimed); house shape 0.10/0.15/0.20, one pulse per mention, peaks >=0.5 s apart"
     },
     "pulse-mark-b038": {
       "type": "pulse",
-      "at": "say-mark-b038",
-      "amount": 0.2,
-      "attack": 0.08,
-      "release": 0.35,
-      "mention": "B038 \"mark\" (live onset 266.12): pulse peak onset-20ms (plan J6)"
+      "at": [
+        "say-mark-b038",
+        -0.15
+      ],
+      "amount": 0.1,
+      "attack": 0.15,
+      "release": 0.2,
+      "mention": "B038 \"mark\" (MARK /m/) stressed onset film 266.2177 (clip 1.7625s, 5 ms waveform scan of placed B038_ravi.wav, rows 6166/6169; ASR word ID only)",
+      "sync": "peak = at+attack = 266.1977 = onset -20 ms (row 6169, retimed); house shape 0.10/0.15/0.20, one pulse per mention, peaks >=0.5 s apart"
     },
     "pulse-perpendicular-b038": {
       "type": "pulse",
-      "at": "say-perpendicular-b038",
-      "amount": 0.2,
-      "attack": 0.08,
-      "release": 0.35,
-      "mention": "B038 \"perpendicular\" (live onset 270.74): pulse peak onset-20ms (plan J6)"
+      "at": [
+        "say-perpendicular-b038",
+        -0.15
+      ],
+      "amount": 0.1,
+      "attack": 0.15,
+      "release": 0.2,
+      "mention": "B038 \"perpendicular\" (perpen-DIC /d/ burst) stressed onset film 271.0277 (clip 6.5725s, 5 ms waveform scan of placed B038_ravi.wav, rows 6166/6169; ASR word ID only)",
+      "sync": "peak = at+attack = 271.0077 = onset -20 ms (row 6169, retimed); house shape 0.10/0.15/0.20, one pulse per mention, peaks >=0.5 s apart"
     },
     "pulse-map-b039": {
       "type": "pulse",
-      "at": "say-map-b039",
-      "amount": 0.2,
-      "attack": 0.08,
-      "release": 0.35,
-      "mention": "B039 \"map\" (live onset 274.17): pulse peak onset-20ms (plan J6)"
+      "at": [
+        "say-map-b039",
+        -0.15
+      ],
+      "amount": 0.1,
+      "attack": 0.15,
+      "release": 0.2,
+      "mention": "B039 \"map\" (MAP /m/) stressed onset film 274.2596 (clip 0.7925s, 5 ms waveform scan of placed B039_ravi.wav, rows 6166/6169; ASR word ID only)",
+      "sync": "peak = at+attack = 274.2300 = onset -30 ms (row 6169, peak kept); house shape 0.10/0.15/0.20, one pulse per mention, peaks >=0.5 s apart"
     },
     "pulse-arrows-b041": {
       "type": "pulse",
@@ -7607,15 +7643,15 @@
     }
   },
   "cues": {
-    "say-speed-b038": 267.8,
-    "say-axis-b038": 269.94,
-    "say-directions-b038": 271.66,
-    "say-speedboat-b037": 260.68,
-    "say-houseboat-b037": 262.64,
-    "say-speedboat-b038": 264.86,
-    "say-mark-b038": 266.1,
-    "say-perpendicular-b038": 270.72,
-    "say-map-b039": 274.15,
+    "say-speed-b038": 267.5977,
+    "say-axis-b038": 269.9427,
+    "say-directions-b038": 271.9552,
+    "say-speedboat-b037": 260.7199,
+    "say-houseboat-b037": 262.72,
+    "say-speedboat-b038": 264.8852,
+    "say-mark-b038": 266.1977,
+    "say-perpendicular-b038": 271.0077,
+    "say-map-b039": 274.23,
     "say-arrows-b041": 281.453,
     "say-houseboat-b042": 284.44,
     "say-cutter-b042": 285.62
