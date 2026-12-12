@@ -1,0 +1,155 @@
+[
+ {
+  "job_id": "UPDF-APPLY-PREP-U01",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/APPLY_WAVE.md",
+   "jobs/ctx/7004.md",
+   "jobs/ctx/7167.md",
+   "jobs/ctx/7168.md",
+   "jobs/ctx/7169.md",
+   "jobs/ctx/7170.md",
+   "jobs/ctx/7171.md",
+   "jobs/ctx/7172.md",
+   "jobs/ctx/7173.md",
+   "jobs/ctx/7174.md",
+   "jobs/ctx/7175.md",
+   "jobs/ctx/7176.md",
+   "jobs/ctx/7177.md",
+   "jobs/ctx/7178.md",
+   "jobs/ctx/7179.md",
+   "jobs/ctx/7180.md",
+   "jobs/ctx/7181.md",
+   "jobs/ctx/7182.md",
+   "jobs/ctx/7183.md",
+   "jobs/ctx/7184.md",
+   "jobs/ctx/7185.md",
+   "jobs/ctx/7186.md",
+   "jobs/ctx/7187.md",
+   "jobs/ctx/7188.md",
+   "jobs/ctx/7189.md",
+   "jobs/ctx/7190.md",
+   "jobs/ctx/7191.md",
+   "jobs/ctx/7192.md",
+   "jobs/ctx/7193.md",
+   "jobs/ctx/7194.md",
+   "jobs/ctx/7195.md",
+   "jobs/ctx/7196.md",
+   "jobs/ctx/7197.md",
+   "jobs/ctx/7198.md",
+   "jobs/ctx/7199.md",
+   "jobs/ctx/7200.md",
+   "jobs/ctx/7201.md",
+   "jobs/ctx/7202.md",
+   "jobs/ctx/7203.md",
+   "jobs/ctx/7204.md",
+   "jobs/ctx/7205.md",
+   "jobs/ctx/7206.md",
+   "jobs/ctx/7207.md",
+   "jobs/ctx/7208.md"
+  ],
+  "lines_added": 1464,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "APPLY_WAVE.md": [
+    0,
+    12077
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done-unreviewed: Unit 1 apply wave: 24 APPLY + 17 VERIFY rows waiting-approval (7168-7208), APPLY_WAVE.md, 7004 list",
+  "enqueued_at": 1797106652.8827536
+ },
+ {
+  "job_id": "TLDR-1512",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TLDR-1512.md",
+   "jobs/ctx/7155.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-TLDR-1512.md": [
+    0,
+    526
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review TLDR-1512 (REV-1513)",
+  "enqueued_at": 1797106664.7032542
+ },
+ {
+  "job_id": "LEARN-VERIFY-6223",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6223.md",
+   "jobs/ctx/7210.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "verify 6223 std.sync.entry B023 Longer history lead 0.337s fixed no-change",
+  "enqueued_at": 1797106668.0624201
+ },
+ {
+  "job_id": "GAPCLOSE-B063-1425-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-GAPCLOSE-B063-1425-R.md",
+   "jobs/ctx/7084.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-GAPCLOSE-B063-1425-R.md": [
+    0,
+    534
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done: review GAPCLOSE-B063-1425-R (REV-1513)",
+  "enqueued_at": 1797106693.7848878
+ },
+ {
+  "job_id": "SYNC-MERGE-1519",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3397.md",
+   "jobs/ctx/6028.md",
+   "jobs/ctx/7012.md",
+   "jobs/ctx/7078.md"
+  ],
+  "lines_added": 72,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1519",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 78,
+  "lines_removed": 84,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
