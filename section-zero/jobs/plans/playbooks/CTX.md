@@ -62,3 +62,6 @@ Plan-ready = zero open blocking gap lines in the beat file, computed by complete
 - 2026-12-12 SWEEP-0135-B: removed: fixed ~9-worker / dispatcher-6 budget (SLOTS autoscaled) → kept the one-dispatcher rule
 - 2026-12-12 SWEEP-0135-B: removed: 'never more than 6 running' + 'no PLAN/EXECUTE here — propose to HQ' contradict SLOTS and build tiers; 'report the count' → deleted; RES rule kept with target file
 - 2026-12-12 SWEEP-0135-B: removed: CPT told workers to call gh.py (BRIEF: no gh.py in workers) → local read
+
+## CONDENSED RULE — producer flip gate (Learning 2026-12-12 03:59 EST, from L-144/L-145 verified cycles)
+Flip a producer row to done-unreviewed ONLY IF, counted in the beat file at fresh head before the flip: (a) ≥1 pre-existing OPEN gap line closed in place with src, OR (b) ≥3 new sourced bullets with `pass: <job-id>` pasted. Otherwise status stays pending, report `gaps_closed=0 pending-redo=[row]`, never done-unreviewed. Check: `grep -c 'pass: <job-id>' plans/context/<BEAT>.md` and the closed gap line, both quoted in the job file; a flip failing this count is reverted to pending by the reviewer, no debate.
