@@ -1,0 +1,134 @@
+[
+ {
+  "job_id": "NOEMA-U6-B041A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B041 handover clock closed superseded",
+  "files": [
+   "section-zero/jobs/plans/context/B041.md",
+   "section-zero/jobs/plans/context/noema-0015/job-NOEMA-U6-B041A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U6-B041B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B041 exec.partial BLOCKED skel-fix/A2/render",
+  "files": [
+   "section-zero/jobs/plans/context/B041.md",
+   "section-zero/jobs/plans/context/noema-0015/job-NOEMA-U6-B041B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U6-B042A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B042 ring visibility BLOCKED C-pass",
+  "files": [
+   "section-zero/jobs/plans/context/B042.md",
+   "section-zero/jobs/plans/context/noema-0015/job-NOEMA-U6-B042A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U6-B042B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B042 gaps[2] closed H pass",
+  "files": [
+   "section-zero/jobs/plans/context/B042.md",
+   "section-zero/jobs/plans/context/noema-0015/job-NOEMA-U6-B042B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U6-B043A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B043 gaps[2] closed measured",
+  "files": [
+   "section-zero/jobs/plans/context/B043.md",
+   "section-zero/jobs/plans/context/noema-0015/job-NOEMA-U6-B043A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U6-B043B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B043 gap_picture closed JSON prims",
+  "files": [
+   "section-zero/jobs/plans/context/B043.md",
+   "section-zero/jobs/plans/context/noema-0015/job-NOEMA-U6-B043B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U6-B044A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B044 OPEN-1 closed follow cut",
+  "files": [
+   "section-zero/jobs/plans/context/B044.md",
+   "section-zero/jobs/plans/context/noema-0015/job-NOEMA-U6-B044A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U6-B044B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B044 OPEN-3 closed re-anchored",
+  "files": [
+   "section-zero/jobs/plans/context/B044.md",
+   "section-zero/jobs/plans/context/noema-0015/job-NOEMA-U6-B044B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U6-B045A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B045 gaps[0] closed film_range",
+  "files": [
+   "section-zero/jobs/plans/context/B045.md",
+   "section-zero/jobs/plans/context/noema-0015/job-NOEMA-U6-B045A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U6-B046",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B046 missing BLOCKED bracket/voice/pdf",
+  "files": [
+   "section-zero/jobs/plans/context/B046.md",
+   "section-zero/jobs/plans/context/noema-0015/job-NOEMA-U6-B046.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U6-B047",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B047 not-in-staging BLOCKED voice/plate",
+  "files": [
+   "section-zero/jobs/plans/context/B047.md",
+   "section-zero/jobs/plans/context/noema-0015/job-NOEMA-U6-B047.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U6-B048",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B048 mesh layer closed spec",
+  "files": [
+   "section-zero/jobs/plans/context/B048.md",
+   "section-zero/jobs/plans/context/noema-0015/job-NOEMA-U6-B048.md"
+  ],
+  "author": "noema"
+ }
+]
