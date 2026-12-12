@@ -1355,3 +1355,4 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Noema | applied CLK1923-1926 | 02:30 |
 - L-113 (2026-12-12 02:30 EST): FAIL fix = verify patch at fresh head before verdict: 1916/1918-1922 FAIL was clobber-absence, re-land 34a7f25 restored rows, different-worker re-review PASS; 1923-1925 PASS ok5. Applied-by: 1916,1918-1928.
 - L-114 (2026-12-12 02:32 EST): CLK redo must compute BOTH neighbour edges in its own rows; deferring outgoing gap to next beat's pass = FAIL (1928), fix landed same batch, re-review by different worker. Applied-by: 1926-1935.
+- L-115 (2026-12-12 02:33 EST): verify-after-commit caught B068 clobber (pass=0 at 2e1fb6a despite PASS at 14e229a); HQ claim corrected, patch re-landed, row back to pending for different-worker re-review. Applied-by: 1926.
