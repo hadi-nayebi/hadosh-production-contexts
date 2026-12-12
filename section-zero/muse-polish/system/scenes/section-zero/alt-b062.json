@@ -1,7 +1,8 @@
 {
  "_readme": [
   "A/B variants for B062 (ALT-ADD-B062 row 5264, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, OLD, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage queue 2026-12-11: fork/rejoin re-pinned to current staging skeleton clock (B062 start 408.789 in b061-065.json, blob-matched to staging rem; B063 start 415.319; prep clock 406.333/414.233 stale). Option b length 7.13 s vs 6.53 s fork-rejoin window (+0.60 s only if selected/sequenced; default a runtime +0).",
-  "SKEL-FIX-B062 2026-12-11 23:57: fork re-pinned 408.789 -> 403.61454 = new B062 start in b061-065.json (B061->B062 gap closed to 0.650 s); rejoin 415.319 (B063 start) unchanged, so fork-rejoin window is now 11.70 s (B062 beat incl. its picture tail); option b 7.13 s."
+  "SKEL-FIX-B062 2026-12-11 23:57: fork re-pinned 408.789 -> 403.61454 = new B062 start in b061-065.json (B061->B062 gap closed to 0.650 s); rejoin 415.319 (B063 start) unchanged, so fork-rejoin window is now 11.70 s (B062 beat incl. its picture tail); option b 7.13 s.",
+  "SKEL-FIX-B063 2026-12-12 00:00: rejoin re-pinned 415.319 -> 410.740457 = new B063 start in b061-065.json (B062->B063 gap closed to 0.650 s); fork 403.61454 unchanged, fork-rejoin window now 7.13 s; option b 7.13 s."
  ],
  "variants": {
   "alt-b062": {
@@ -10,7 +11,7 @@
    "fork_beat": "B062",
    "rejoin_beat": "B063",
    "fork": 403.61454,
-   "rejoin": 415.319,
+   "rejoin": 410.740457,
    "default": "a",
    "decided": null,
    "options": [

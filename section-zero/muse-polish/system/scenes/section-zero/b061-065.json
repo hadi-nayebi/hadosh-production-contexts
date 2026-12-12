@@ -32,7 +32,7 @@
    "id": "B062",
    "unit": "U05",
    "start": 403.61454,
-   "end": 415.319,
+   "end": 410.740457,
    "arc": "ARC-8",
    "written": {
     "narration": "Look at the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?"
@@ -56,7 +56,7 @@
   {
    "id": "B063",
    "unit": "U05",
-   "start": 415.319,
+   "start": 410.740457,
    "end": 422.199,
    "arc": "ARC-8",
    "written": {
@@ -175,7 +175,7 @@
     ],
     "time": [
      401.481207,
-     413.185667
+     408.607124
     ],
     "why": "SKEL-B062: caption card = the approved words, on black, until picture layers land."
    },
@@ -190,7 +190,7 @@
      720
     ],
     "time": [
-     413.185667,
+     408.607124,
      420.065667
     ],
     "why": "SKEL-B063: caption card = the approved words, on black, until picture layers land."
@@ -252,8 +252,8 @@
   },
   "ravi-b063": {
    "src": "assets/audio/voice/placeholder-ravi/B063_ravi.wav",
-   "sha256": "a60680ebdb11451bef05108c1ce12e5d54d9ec50015ce429413a46b0ddba5735",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B063 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "ff0679ef3afda559dbbec520acb77bd1717562157ddb3f10b30f061aa8ff6479",
+   "note": "Ravi TTS placeholder (SKEL-FIX-B063 new take: tts speak --speed 100, words == final_script B063 exactly, trimmed -50 dB, two-pass loudnorm I=-20.6 TP=-1.5, 48 kHz s24 mono, 7.028104 s, never time-stretched; pace 5.18 syl/s at -35 dB / 5.01 at -40 dB, 29 syl). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b063": {
    "src": "assets/skeleton/captions/B063.png",
@@ -317,11 +317,11 @@
     "id": "voice-b063",
     "asset": "ravi-b063",
     "time": [
-     415.569,
-     421.999375
+     410.990457,
+     418.018561
     ],
     "gain": 0.891,
-    "why": "B063 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B063 line, Ravi placeholder SKEL-FIX-B063: onset = B062 speech end 410.340457 + 0.650 gap (new take lead 0 at -35dB, d=0.05; pace 5.18 syl/s speech-only in band, old take 5.53 failed). Clip start = beat start + 0.25. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b063",
