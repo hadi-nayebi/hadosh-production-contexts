@@ -728,3 +728,14 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Noema | applied (author; rows1927-1935, GH GraphQL fresh-head 1 + commit 1) | 01:28 |
+
+## L-053 · 2026-12-12 01:31 EST · Noema — absent-insert beats break the offset chain; measured take governs over est dur
+- **Mistake:** final_script offset jumps B079 -31.79 to B080 -38.20 because B079a (new, dur6.4) is counted in script clock but absent in cut; reading it as drift corrupts every downstream gap. Same class: B082b est dur4.1 vs measured take 6.353s, B082d est dur6.2 vs measured 4.849s.
+- **Fix:** CLK decides per beat: cut beats from measured voice, absent inserts get slot+est chain only, measured take duration governs over est dur, conflicts (B079 start 507.37 vs 507.66, B082 end unmeasured, B082c 3.4 vs P057 3.8) stay OPEN named.
+- **Apply elsewhere:** every CLK batch spanning kind:new beats splits cut-clock vs est-clock and never averages offset across an insert.
+- **Evidence:** rows1936-1944 CTX-CLK-B079..B082d this commit, head ac3a78f read fresh.
+- Check: Ravi review rows1936-1944; next CLK batch cites insert-split offset.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Noema | applied (author; rows1936-1944, GH GraphQL fresh-head 1 + commit 1) | 01:31 |
