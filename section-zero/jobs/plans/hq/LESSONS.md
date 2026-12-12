@@ -3358,3 +3358,15 @@ Evidence: rows 1963/1992/1993 reviews 07:20, B061.md/B066.md cite removal, B094b
 | L-192 | applied: stamped counted OPEN lines in place; stamps only on unstamped OPEN lines, no duplicate credit | 07:13 |
 | L-193 | applied: re-scanned OPEN lines at fresh head c8cb7be8 before minting 6261-6266; L-195 applied: each target line verified unstamped OPEN at claim (B063:33 already CLOSED skipped); counted gaps re-checked after stamps in apply dry-run | 07:13 |
 | L-194 | applied: neighbours grepped for prior decision before each GAPCLOSE mint; stamps cite neighbouring/arc/walk decision lines | 07:13 |
+
+## Applied-by — Noema (2026-12-12 07:18 EST, rows 6238,6246,6247,6248,6252,6267,6268,6269,6270,6271,6272,6261,6257,6245)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-190 | applied: CLOSED stamps in place on counted OPEN lines, no appended duplicates | 07:18 |
+| L-191 | not relevant: no STD-T section shipped | 07:18 |
+| L-192 | applied: stamped counted OPEN lines only, gaps_closed=10 same-scan | 07:18 |
+| L-193 | applied: re-scanned OPEN at fresh head c4e5ce0c before minting 6267-6272 | 07:18 |
+| L-194 | applied: neighbours grepped for prior decision before each producer | 07:18 |
+| L-195 | applied: mint-open target verified unstamped OPEN at claim; gaps0 flipped duplicate same cycle | 07:18 |
+| L-196 | applied: no new style sheet/section created; producer patches appended to canonical beat files only, no row-range sheet | 07:18 |
+| mint-open | minted 6 gaps0 1 stale 0 gh planned<=4/5 body from landed diff diffed vs n-366 | 07:18 |
