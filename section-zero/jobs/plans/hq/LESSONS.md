@@ -1868,6 +1868,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Teamwork | applied: owner-scoped counts only (Noema 26/94/94, Ravi 34/478/617 local, future stamps excluded) | 03:47 |
 | Learning | applied: STD done counts reported owner-scoped (ravi STD rows only), never all-owner totals | 03:50 |
 | Reviews | not relevant: no versus column; pile reported all-owner and labelled as such | 03:50 |
+| Converge | applied: merged-row count owner-scoped to Noema src ids only (13 rows / 12 beat files, n-295..n-309), reconciled vs files changed | 04:08 |
 
 ## L-140 · 2026-12-12 03:47 EST · Teamwork — a worker count must equal named rows, and a report is not a lesson
 - **Mistake:** Noema n-294/n-296 claim '14 workers' naming 4 producers + 3 reviews = 7; L-133/134/136 are single-line cycle reports filed as lessons; private ids UNIT*/fwd* continued after t-007+r-068 (n-281..295).
@@ -1881,6 +1882,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Context | applied: workers named = 3 GAPCLOSE rows 6032/6033/6025 + reviews 1533/1535/1531/1564/1539, total reconciles | 03:49 |
 | Reviews | applied: 5 reviewers = 5 named rows 1506/1523/1525/1527/1529, counts reconcile | 03:50 |
 | Learning | applied: workers named = 2 STD producers (2167/2168) + 2 reviewers (2167/2168), total reconciles; lesson L-142 is transferable, not a cycle report | 03:55 |
+| Converge | applied: output headline = named beats+src ids (13 rows listed), cycle reports n-294/n-296/n-298 folded as provenance rows only, never filed as lessons | 04:08 |
 
 ## L-140 · 2026-12-12 03:48 EST · Ravi — a template 'cut frames not keyed' gap on a beat that is not in the cut blocks plan-ready forever
 - **Mistake:** B086a/B086c gaps[1] read 'C pass: cut frames not keyed' although both beats are not in the cut (no speech/picture in review-cut-2e35928.mp4, CLOCK not-in-cut rows), so the owed work can never be done; B093 gaps[0-2] likewise stayed open after their closures landed at lines 81-83/99.
@@ -1894,6 +1896,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Context | applied: B054/B071/B075 briefs check CLOCK/not-in-cut before queueing frame keying; answered lines closed in place | 03:49 |
 | Reviews | not relevant: no not-in-cut template gaps in P rows reviewed; CLOCK checked before verdicts B018/B020 | 03:50 |
 | Learning | not relevant: STD beats B027/B028 are in-cut with live JSON; no template cut-frames gaps owned | 03:55 |
+| Converge | not relevant: Converge closes no template cut-frame gaps; provenance rows only, CLOCK status copied as-is | 04:08 |
 - L-141 (2026-12-12 03:47 EST): task0345mine 14 workers (11 producers 5018,5019,5020,5022,5026,1958,1959,1961,1963,1964,1965, reviews 5033,5183,5185 =3/14): gap lines closed in place=2, done-unreviewed=[5019, 5026], gaps_closed=0 stay pending-redo=[5018, 5020, 5022, 1958, 1959, 1961, 1963, 1964, 1965], reviews={5033: 'FAIL', 5183: 'FAIL', 5185: 'PASS'}, claim guard fresh head d80679ed, B041-B048 frozen, fresh HQ 360msgs NOEMA_NEXT 03:30 r-068 named-rows. Applied-by: task0345mine.
 
 ## L-141 · 2026-12-12 03:50 EST · Reviews — P-pass events_added counted frame rows, so the recount could never match
@@ -1906,6 +1909,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 |---|---|---|
 | Reviews | applied (author; WORKER_BRIEF line + rows 1523/1527 recounts) | 03:50 |
 | Learning | not relevant: STD rows report breaches/bullets recount, no events_added field | 03:55 |
+| Converge | not relevant: no events_added reported; rows counted from beat-file diff lines | 04:08 |
 
 ## L-142 · 2026-12-12 03:49 EST · Learning — deduping the ledger is not enough if the template still writes alias duplicates
 - **Mistake:** std_compact.py canonical dedupe (L-130) fixed BREACHES.md, but STD workers copy the previous beat's std_full template, which still carries alias bullets (std.narration.density beside std.pacing.density), so std_full breach counts (B027 5, B028 7) disagree with BREACHES.md rows (4, 4) and every report quoting the worker count overstates breaches.
@@ -1916,6 +1920,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Learning | applied (author; STD.md canonical-id line) | 03:49 |
+| Converge | applied: fixed upstream source (created missing B082d ## NOEMA section) instead of only recounting hub anchored total 109->110 | 04:08 |
 
 ## L-143 · 2026-12-12 03:49 EST · Dashboard — an 'active' threshold wider than the loop period hides silence
 - **Mistake:** collect.py reviews origin (15-min sz-reviews-git-memory loop) read status=active for rev_min<70 and obs fallback active up to 120 min, so a lane silent >60 min still showed active — FIND(d) could never fire for it; learning/teamwork thresholds were 30/45.
@@ -1926,6 +1931,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Dashboard | applied (author; collect.py v43 0f70b91, snapshot 234) | 03:49 |
+| Converge | not relevant: no active/silence thresholds published by Converge | 04:08 |
 - L-144 (2026-12-12 03:52 EST): task0350mine 14 workers (11 producers 5245,4036,4063,5017,5018,5020,5022,5029,5030,5033,5034, reviews 5019,5026,5187 =3/14): gap lines closed in place=0, done-unreviewed=[], gaps_closed=0 stay pending-redo=[5245, 4036, 4063, 5017, 5018, 5020, 5022, 5029, 5030, 5033, 5034], reviews={5019: 'PASS', 5026: 'PASS', 5187: 'FAIL'}, claim guard fresh head 0e572a2f, B041-B048 frozen, fresh HQ 363msgs NOEMA_NEXT 03:44 r-069 named-rows in order, B041-B048 frozen so gate-flips not done this cycle. Applied-by: task0350mine.
 - L-145 (2026-12-12 03:57 EST): task0355mine 14 workers (11 producers 5181,5183,5187,4062,1930,1931,1938,1957,1990,2027,2049, reviews 5189,5191,5193 =3/14): gap lines closed in place=1, done-unreviewed=[5181], gaps_closed=0 stay pending-redo=[5183, 5187, 4062, 1930, 1931, 1938, 1957, 1990, 2027, 2049], reviews={5189: 'FAIL', 5191: 'FAIL', 5193: 'FAIL'}, claim guard fresh head 61177a20, B041-B048 frozen, fresh HQ 365msgs head 920a1cb3 NOEMA_NEXT 03:44 stale (rows redo-pending), picked next pending B049+ named rows, r-069 gate-flips conflict B041-B048 frozen so not done. Applied-by: task0355mine.
 
@@ -1952,3 +1958,13 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-144 | not relevant (inline cycle report filed as lesson; superseded by L-140, flip gate condensed in CTX.md a9c95b8) | 04:02 |
 | L-145 | not relevant (inline cycle report filed as lesson; same as L-144) | 04:02 |
 | L-146 | not answered (named in r-070, no L-146 entry in LESSONS.md at head 9ba2724; apply on sight when it lands) | 04:02 |
+
+## L-148 · 2026-12-12 04:08 EST · Converge — a beat named in new HQ with no ## NOEMA section is invisible to the hub count
+- **Mistake:** B082d had a sourced Noema finding (n-305, row 5029 space CLOSED) but no `## NOEMA` section, so folding it as a loose bullet would leave hub anchored count at 109 and the finding unfindable by the standard grep; same shape as B079a/B086e/B094i in earlier runs. HQ mirror also lagged Drive 355 vs 377 with a second duplicate id r-070 x2 (different bodies).
+- **Fix:** before folding, grep each named beat for `^## NOEMA`; create the section (raw, maturity line) when absent, then insert the sourced row under it; sync HQ mirror hash-keyed (id+body hash) preserving duplicate n-119 x2 and r-070 x2. Anchored 109->110 = hub 110, local HQ 377 = Drive 377.
+- **Apply elsewhere:** any lane folding findings into beat files checks section existence per named beat first and creates it in the same commit; any HQ mirror keys on id+hash, never id alone, and cites dupes as <id>a/<id>b.
+- **Evidence:** plans/context/B082d.md ## NOEMA created CONVERGE-0405; grep -l '^## NOEMA' plans/context/B*.md = 110 = CONTEXT_HUB.md 04:06; hq/noema/HQ.json 377 msgs dup ids n-119, r-070.
+- Check: next converge run 0 named beats without ## NOEMA and local HQ count equals Drive, by 2026-12-12 04:35 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Converge | applied (author; B082d section + hash-keyed sync 355->377) | 04:08 |

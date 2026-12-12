@@ -1,0 +1,244 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-040450.json"
+  ],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 00db55d ledger (1 jobs)",
+  "enqueued_at": 1797066290.4159644
+ },
+ {
+  "job_id": "GAPCLOSE-B043-0313-R",
+  "author": "ravi",
+  "files": [
+   "context/B043.md",
+   "jobs/ctx/6026.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B043.md": [
+    63836,
+    65588
+   ]
+  },
+  "steps": [
+   "?/done: REVIEW 6026 yes 2/3: L59+L60 new verified; L26 reopened blocked-on-asset (B044 wav 710fe6a3 not local, owned by 6027); gaps_open 0->1",
+   "?/done: REVIEW 6026 timestamps corrected to 04:05"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW 6026 status stamp 04:05",
+  "enqueued_at": 1797066297.0187418
+ },
+ {
+  "job_id": "ATOM-B045-RETIRE-SKEL-CAP",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6041.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: retired skel-cap-b045 (node+layer ref+asset entry) per EXEC-B042 J1 precedent; stills no caption/no black; validator 0 err; spool 1797066356520"
+  ],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "fix RESULT timestamp 04:06",
+  "enqueued_at": 1797066367.6516879
+ },
+ {
+  "job_id": "GAPCLOSE-B044-0313-R",
+  "author": "ravi",
+  "files": [
+   "context/B044.md",
+   "jobs/ctx/6027.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B044.md": [
+    56389,
+    62663
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: B044 reopened lines: range/t0 from staged b040-045 (292.16-296.205167), names ruling from 0.5s cut census (all 13 labels hidden during hull 280.93-285.00), clock blocked-on-asset blob 710fe6a3; gaps 4->1"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "timestamp fix 04:06 (was written 04:20/04:22)",
+  "enqueued_at": 1797066371.614948
+ },
+ {
+  "job_id": "SKEL-FIX-B086c-B087-GAPS",
+  "author": "ravi",
+  "files": [
+   "context/RUNTIME_BUDGET.md",
+   "jobs/ctx/6040.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "RUNTIME_BUDGET.md": [
+    3538,
+    4073
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: gaps B086b->c/c->d/d->e 0.645/0.592/0.590 -> 0.650 by chain shift (+0.123231 B087+), spool 1797066396422"
+  ],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "timestamp fix 04:07 (RESULT + budget row)",
+  "enqueued_at": 1797066419.3385408
+ },
+ {
+  "job_id": "GAPCLOSE-B046-0313-R",
+  "author": "ravi",
+  "files": [
+   "context/B046.md",
+   "jobs/ctx/6039.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B046.md": [
+    50462,
+    50904
+   ]
+  },
+  "steps": [
+   "done/done: REVIEW 6039 YES: gaps[0]/[2] verified on staging f6e3d425/1087c50a + cut frames; fourth onset corrected 2.60; stray line removed"
+  ],
+  "stage": "done",
+  "status": "done",
+  "what": "REVIEW 6039 timestamp fix 04:07",
+  "enqueued_at": 1797066431.0381877
+ },
+ {
+  "job_id": "MANIFESTO-0400",
+  "author": "ravi",
+  "files": [
+   "context/B065.md",
+   "jobs/ctx/6044.md",
+   "jobs/ctx/6107.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B065.md": [
+    24779,
+    25216
+   ]
+  },
+  "steps": [
+   "end/pending-redo: REVIEW no: 4 stamps = 2 wrong (B046, superseded by 6039) + 2 dup (B065, src repointed to real files); redo 6107"
+  ],
+  "stage": "end",
+  "status": "pending-redo",
+  "what": "REVIEW timestamp fix 04:07",
+  "enqueued_at": 1797066438.4475777
+ },
+ {
+  "job_id": "CONVERGE-0405",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B001.md",
+   "context/B049.md",
+   "context/B050.md",
+   "context/B052.md",
+   "context/B055.md",
+   "context/B057.md",
+   "context/B074.md",
+   "context/B077.md",
+   "context/B082d.md",
+   "context/B089.md",
+   "context/B092.md",
+   "context/B107.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6107.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 36,
+  "beat_bytes": {
+   "B001.md": [
+    26347,
+    26762
+   ],
+   "B049.md": [
+    64082,
+    64413
+   ],
+   "B050.md": [
+    47251,
+    47396
+   ],
+   "B052.md": [
+    27701,
+    27846
+   ],
+   "B055.md": [
+    29642,
+    29787
+   ],
+   "B057.md": [
+    27478,
+    27651
+   ],
+   "B074.md": [
+    31637,
+    31742
+   ],
+   "B077.md": [
+    42126,
+    42299
+   ],
+   "B082d.md": [
+    24769,
+    25048
+   ],
+   "B089.md": [
+    32599,
+    32732
+   ],
+   "B092.md": [
+    28748,
+    28855
+   ],
+   "B107.md": [
+    29466,
+    29575
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "merge 13 Noema rows n-295..n-309 into 12 beat files, B082d NOEMA section, HQ sync 377, hub 110, L-148",
+  "enqueued_at": 1797066443.9177976
+ },
+ {
+  "job_id": "SYNC-MERGE-0408",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5950.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
