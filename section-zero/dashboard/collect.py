@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 61
+VERSION = 62
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
@@ -1952,8 +1952,15 @@ def main():
         # '| L-### | applied/not relevant |' rows) are how lanes answer many
         # lessons at once; segment-only parse read all of them missing.
         for _bm in re.finditer(r'^## Applied-by — Dashboard[^\n]*\n((?:\|[^\n]*\n?)+)', _lt, re.M):
-            for _lid in re.findall(r'^\| (L-\d+) \|', _bm.group(1), re.M):
+            # v62: rows may carry a suffix ('| L-247 (Teamwork stale0) |');
+            # requiring '| L-### |' read L-247 missing beside its row.
+            for _lid in re.findall(r'^\| (L-\d+)[ |]', _bm.group(1), re.M):
                 _applied_ids.add(_lid)
+        # v62: '| Dashboard | L-249 applied: ...' rows inside a later
+        # lesson's segment answer L-249, not the segment's own id;
+        # segment-only parse read L-249/L-250 missing beside their rows.
+        for _lid in re.findall(r'^\| Dashboard \| (L-\d+)\b', _lt, re.M):
+            _applied_ids.add(_lid)
         _uniq_ids = list(dict.fromkeys(_ids))
         _missing = sorted((i for i in _uniq_ids if i not in _applied_ids), key=lambda i: int(i[2:]))
         _dup_ids = sorted({i for i in _ids if _ids.count(i) > 1})
