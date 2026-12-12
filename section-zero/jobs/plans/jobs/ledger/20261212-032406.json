@@ -1,0 +1,192 @@
+[
+ {
+  "job_id": "LEARN-0320",
+  "author": "ravi",
+  "files": [
+   "context/B025.md",
+   "hq/HQ.json",
+   "jobs/ctx/6010.md",
+   "jobs/ctx/6011.md",
+   "jobs/ctx/6012.md",
+   "jobs/ctx/6013.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 86,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B025.md": [
+    14257,
+    18046
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "STD-B025/B026 compact, BREACHES dedupe L-130, uptake, vision rows",
+  "enqueued_at": 1797063638.4100862
+ },
+ {
+  "job_id": "CTXREV-0313",
+  "author": "ravi",
+  "files": [
+   "context/B043.md",
+   "context/B044.md",
+   "context/WORKER_BRIEF.md",
+   "context/reports/REVIEW-CTX-AUD-B001.md",
+   "context/reports/REVIEW-CTX-AUD-B017.md",
+   "context/reports/REVIEW-CTX-AUD-B018.md",
+   "context/reports/REVIEW-CTX-P-B017.md",
+   "context/reports/REVIEW-CTX-P-B019.md",
+   "jobs/ctx/6005.md",
+   "jobs/ctx/6006.md",
+   "jobs/ctx/6007.md",
+   "jobs/ctx/6008.md"
+  ],
+  "lines_added": 104,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "B043.md": [
+    52124,
+    57002
+   ],
+   "B044.md": [
+    52187,
+    56180
+   ],
+   "WORKER_BRIEF.md": [
+    13102,
+    13311
+   ],
+   "REVIEW-CTX-AUD-B001.md": [
+    0,
+    433
+   ],
+   "REVIEW-CTX-AUD-B017.md": [
+    0,
+    443
+   ],
+   "REVIEW-CTX-AUD-B018.md": [
+    0,
+    430
+   ],
+   "REVIEW-CTX-P-B017.md": [
+    0,
+    454
+   ],
+   "REVIEW-CTX-P-B019.md": [
+    0,
+    541
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "GAPCLOSE B043/B044/B046 21 gaps closed plan-ready 17->20, 5 reviews, lessons L-118..L-132",
+  "enqueued_at": 1797063667.1273448
+ },
+ {
+  "job_id": "TLDR-0227",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "jobs/ctx/5953-R.md",
+   "jobs/ctx/5953.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B041.md": [
+    55258,
+    55789
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "reviewed-ineffective",
+  "what": "review: not effective \u2014 4/6 hold, handover+offset closures wrong, reopened, redo 5953-R",
+  "enqueued_at": 1797063757.4441092
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-032256.json"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 3cd2668 ledger (1 jobs)",
+  "enqueued_at": 1797063776.2009459
+ },
+ {
+  "job_id": "SKEL-CLOCK-B043-B045",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5982.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "row 5982: B043-B045 caption/black/coords nodes on node clock (film-2.133333), spool 1797063105816, validator 0/38, film stills",
+  "enqueued_at": 1797063795.8163414
+ },
+ {
+  "job_id": "SKEL-FIX-B045-BLACKHOLE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5954.md",
+   "jobs/ctx/6014.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes (no-change proven; clock confirmed; music -1.103 s \u2192 row 6014)",
+  "enqueued_at": 1797063803.9225373
+ },
+ {
+  "job_id": "TLDR-0257",
+  "author": "ravi",
+  "files": [
+   "context/B047.md",
+   "jobs/ctx/5979.md",
+   "jobs/ctx/6014.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B047.md": [
+    37924,
+    38222
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "review: FAIL ineffective (0 new, 4 dup, 1 wrong C-pass waiver reopened; B047 gaps 0->1, plan_ready False; redo 6014)",
+  "enqueued_at": 1797063810.7238235
+ },
+ {
+  "job_id": "SWEEP-0324",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 111,
+  "lines_removed": 111,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

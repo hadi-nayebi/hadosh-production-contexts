@@ -1,0 +1,29 @@
+[
+ {
+  "job_id": "SKEL-CAP-CLOCK-B046-PLUS",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "skel-fix/done-unreviewed: SKEL-CAP-CLOCK-B046-PLUS: 79 skel-cap-b046..b109 caption node times -2.133333 (root clock node=film-2.133333 past 33.47) so each caption starts at its own voice start in film",
+  "files": [
+   "system/scenes/section-zero/b046-050.json",
+   "system/scenes/section-zero/b051-055.json",
+   "system/scenes/section-zero/b056-060.json",
+   "system/scenes/section-zero/b061-065.json",
+   "system/scenes/section-zero/b066-071.json",
+   "system/scenes/section-zero/b072-075a.json",
+   "system/scenes/section-zero/b076-080.json",
+   "system/scenes/section-zero/b081-082d.json",
+   "system/scenes/section-zero/b083-086a.json",
+   "system/scenes/section-zero/b086b-087.json",
+   "system/scenes/section-zero/b088-092b.json",
+   "system/scenes/section-zero/b093-094d.json",
+   "system/scenes/section-zero/b094e-094j.json",
+   "system/scenes/section-zero/b095-099.json",
+   "system/scenes/section-zero/b102-109.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "3cd2668ea7b1184c1fa76d931272109ec4320d4f"
+ }
+]
