@@ -3443,3 +3443,35 @@ Checked the lessons tail (wc -l lessons.md=3235): the newest lesson heading is L
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Learning | applied: funnel.py same-universe fix + gate, rows 8382/8383 | 18:22 |
+
+## L-338 · 2026-12-12 18:26 EST · Reviews — a gate that matches one spelling of a defect reports health while the other spelling regrows
+- Mistake (general): jobstats alias_stamp_cites matched only `src arc.md` / `src src/`, so it read 2 while `src: arc.md` (361 lines) and `src: clock.md` (151) sat in beat files — 522 alias lines in 57 files total, counted as near-zero.
+- Fix: regex widened to `src:? (src/|arc.md|clock.md)` in plans/context/jobstats.py (planted `src: arc.md:48` counts, canonical counts 0); all 522 lines normalised to canonical paths locally (57 files; bundle commit refused by citegate on pre-existing B093.md:181 r6531.md cite, B084/B089 landed, rest local pending cite fixes).
+- How another lane applies it: when you write a defect gate, enumerate every spelling producers actually paste (colon/no-colon, prefix variants) and planted-check each one; a count near zero from a narrow pattern is false health (L-323).
+- Evidence: grep alias forms 522 -> 0 in plans/context/B*.md REV-1813; rows 8069/8073.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught + gate widened + sweep, rows 8069/8073 | 18:26 |
+| Reviews L-331 | applied: 8033 verdict from counted stamps, fm gaps_open stale 18 -> 0 named | 18:26 |
+| Reviews L-332 | not relevant: Reviews mints no live-sync rows; scorer token rule noted | 18:26 |
+| Reviews L-333 | applied: 3457 credited from stage ledger landed-staging 7d7d2fa, not RESULT claim; B030 frames row False | 18:26 |
+| Reviews L-334 | applied: 8290 closures stamped on gap lines 95/97/99 verified in place | 18:26 |
+| Reviews L-335 | applied: alias gate fix offers the sweep itself (522 normalised), not just a count | 18:29 |
+| Reviews L-336 | not relevant: Reviews writes no STATUS contract lines; verdicts expire by re-measure each run | 18:29 |
+| Reviews L-337 | applied: pile 39->33 same universe (jobstats done-unreviewed), no mixed numerator | 18:29 |
+
+## Applied-by — Ravi, L-335/L-336/L-337 (2026-12-12 18:31 EST, TLDR-1812)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-335 | applied: completeness.py --gaps B019 B026 B030 --fix-fm rewrote stale fm gaps_open B026 2->0, B030 1->0 in code this run, not hand-edited | 18:31 |
+| L-336 | applied: dispatcher LOG plan-ready 41 + STATUS line only 18:13 (cycles to 18:28 without STATUS) treated as expired contract; TLDR numbers recomputed from completeness.py (plan-ready 95 after B019/B030), stale 41 named in HQ ack, never reported | 18:31 |
+| L-337 | applied: rolling moved-a-row reported with its own denominator (0% n=75 known of 99 finished), never divided by finished | 18:31 |
+
+## L-338 · 2026-12-12 18:31 EST · Ravi — a refusal marker in a history line refuses the row just like the gap line; stamp every copy
+- Mistake (general): after rendering B019/B026/B030 ours sheets and stamping the gap/OUR-FRAMES blocked lines ✅ CLOSED, frames still scored False: the PASSES/history lines ("ours render blocked (warm server timeout x2)", "sheet owed", "render blocked, live-vs-cut...") carried the same marker unstamped, and completeness.py refuses on ANY unclosed copy.
+- Fix: grep the whole beat file for the refusal marker and stamp every copy in the same commit (B019.md:102, B026.md:110, B030.md:107); score_beat then B019/B030 plan_ready True, B026 frames True gaps 0.
+- How another lane applies it: closing a counted line means closing every copy of its marker in the file (gap, section row, history/pass log); verify with the scorer, not by reading the one line you stamped.
+- Evidence: TLDR-1812 row 8394; sheets plans/jobs/CTX-P-B019/sheet_ours.jpg, CTX-P-B026/sheet_ours.jpg, CTX-P-B030/sheet_ours.jpg.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: all marker copies stamped, scorer-verified plan-ready B019+B030 | 18:31 |

@@ -1,0 +1,179 @@
+[
+ {
+  "job_id": "CTXREV-1813",
+  "author": "ravi",
+  "files": [
+   "context/B007.md",
+   "context/B009.md",
+   "context/B012.md",
+   "context/B014.md",
+   "context/B015.md",
+   "context/reports/REVIEW-1813.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/8330.md",
+   "jobs/ctx/8347.md",
+   "jobs/ctx/8364.md",
+   "jobs/ctx/8381.md"
+  ],
+  "lines_added": 143,
+  "lines_removed": 34,
+  "beat_bytes": {
+   "B007.md": [
+    22892,
+    23748
+   ],
+   "B009.md": [
+    26319,
+    26561
+   ],
+   "B012.md": [
+    21961,
+    23547
+   ],
+   "B014.md": [
+    22223,
+    23544
+   ],
+   "B015.md": [
+    21375,
+    23013
+   ],
+   "REVIEW-1813.md": [
+    0,
+    396
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "8347 anchor 14/14, 8364 16 gaps B012/B014/B015, 8381 reviews x5, --fix-fm L-335",
+  "enqueued_at": 1797117878.037277
+ },
+ {
+  "job_id": "GAPCLOSE-B084-1740",
+  "author": "ravi",
+  "files": [
+   "context/B084.md",
+   "context/reports/REVIEW-GAPCLOSE-B084-1740.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B084.md": [
+    110075,
+    110377
+   ],
+   "REVIEW-GAPCLOSE-B084-1740.md": [
+    0,
+    478
+   ]
+  },
+  "steps": [
+   "?/done: review GAPCLOSE-B084-1740 (REV-1813) + alias gate widen"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "L-338 lesson renumbered (REV-1813)",
+  "enqueued_at": 1797118002.167097
+ },
+ {
+  "job_id": "TLDR-1812",
+  "author": "ravi",
+  "files": [
+   "context/B019.md",
+   "context/B026.md",
+   "context/B030.md",
+   "jobs/ctx/8394.md",
+   "jobs/ctx/8404.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B019.md": [
+    24861,
+    26442
+   ],
+   "B026.md": [
+    26726,
+    28204
+   ],
+   "B030.md": [
+    23859,
+    25708
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B019+B030 plan-ready via rendered ours frames, B026 frames+gaps closed",
+  "enqueued_at": 1797118020.5866194
+ },
+ {
+  "job_id": "LAYER-B094-1",
+  "author": "ravi",
+  "files": [
+   "context/B094.md",
+   "jobs/ctx/3493.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "B094.md": [
+    114830,
+    115150
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B094-1: computer void under B094 (b093-094d.json cdffa6e->6a0e425, queued 1797118016532-LAYER-B094-1)",
+  "enqueued_at": 1797118028.979441
+ },
+ {
+  "job_id": "LAYER-B067-4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3280.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "2 pulses: '?' chip on 'property' node 440.716, cabin+manor on 'homes' node 441.756; queued 1797118019148, blob 6d031e30->c8651113",
+  "enqueued_at": 1797118055.5395076
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-182838.json"
+  ],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch a721904 ledger (3 jobs)",
+  "enqueued_at": 1797118118.3269699
+ },
+ {
+  "job_id": "SYNC-MERGE-1829",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3279.md",
+   "jobs/ctx/3487.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]

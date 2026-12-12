@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "LAYER-B096-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B096-1: computer void under B096 (b096-void, grade copied from b087-void), replacing skeleton black",
+  "files": [
+   "system/scenes/section-zero/b095-099.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "a7219049ba2909efffd9c04f233120d05d52cfae"
+ },
+ {
+  "job_id": "LAYER-B094-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B094-1: computer void under B094 (b094-void, grade = b088/b087-void, film 651.664-657.333)",
+  "files": [
+   "system/scenes/section-zero/b093-094d.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "a7219049ba2909efffd9c04f233120d05d52cfae"
+ },
+ {
+  "job_id": "LAYER-B067-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B067-4: 2 pulses - '?' chip on 'property' (node 440.716), cabin+manor on 'homes' (node 441.756), explicit 1.10x scale keys",
+  "files": [
+   "system/scenes/section-zero/b066-071.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "a7219049ba2909efffd9c04f233120d05d52cfae"
+ }
+]
