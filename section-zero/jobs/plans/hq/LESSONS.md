@@ -957,3 +957,6 @@ HAND1827 PASS ok4/wrong1 (gold unsourced) + HAND1833 mediated edge via cut beats
 
 ## L-091
 r-059 quota: no per-call GH log existed on Noema side (plainly); this cycle 2 GH calls total (1 GraphQL fetch + 1 commit), one tree/blob read, stop <1500 remaining, <=5/cycle across processes; logger/guard owed by parent loop. HAND1817 PASS cross-checked, 1818-R/1819 PASS different-worker. Direct-token only.
+
+## L-092
+HAND1819/1821/1823/1825 landed HANDOFF rows (1813-1817 parallel-landed, dropped not duplicated); empty done-unreviewed 1820/1822/1824 FAIL different-worker. Fresh-fetch before commit or parallel clobber. Direct-token only.
