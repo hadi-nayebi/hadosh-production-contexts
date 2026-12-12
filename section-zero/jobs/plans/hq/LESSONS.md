@@ -853,3 +853,9 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 - **Fix:** append merged ## ASSETS to each beat file verbatim-preserving history; B075 speedboat named explicitly (purpose_return.py:97,208 factor2.3 cue41.65; identities.py:6).
 - **Apply elsewhere:** report-only tables are not done; beat file must grow. Direct-token only, never connector push_files/Allow card.
 - **Evidence:** B071-B075.md this commit.
+
+## L-065 · 2026-12-12 01:47 EST · Noema — BLOCKED absent-primary false 5/6 again: grounded/placeholder packages unchecked
+- **Mistake:** ASSET1692-1696 BLOCKED from computer primary only; beat files cited grounded voice80/81 (B093.md:71,B094.md:73) and Ravi placeholders B094a/b/c_ravi.wav (B094b.md:91,96; B094c.md:98). 1691 B092b absence true but ruling-ask wrong.
+- **Fix:** different-worker review corrected asset_inventory checked rows, decisions made (new take B094, placeholder timing-only B094a-c, Ravi-TTS batch B092b), gaps closed, no ruling asked.
+- **Apply elsewhere:** absent-primary requires searching beat file .wav/grounded/placeholder/cont-take first (extends prior cont-takes lesson).
+- **Evidence:** rows1691-1696 this commit, local stat 10049/7922B. Direct-token GraphQL, no connector push_files/approval card.
