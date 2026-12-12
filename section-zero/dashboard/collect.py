@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 22.1
+VERSION = 23
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
 # "no data" panels. A quota failure must never blank the page: GitHub panels
@@ -40,7 +40,9 @@ def stale_panel(name):
     if not isinstance(p, dict) or 'error' in p: return None
     p = dict(p)
     p['stale'] = True
-    p['stale_since'] = lg.get('generated_at')
+    # v23: a panel's stale_since is when THAT panel was last verified fresh,
+    # not the cache's last write (any fresh panel used to re-stamp all of them).
+    p['stale_since'] = lg.get('_verified_at', {}).get(name) or lg.get('generated_at')
     p['stale_reason'] = 'GitHub 403 (rate limit) — last good values'
     return p
 HOME = os.path.expanduser('~')
@@ -197,7 +199,9 @@ def jobfiles():
     # CTX_JOBLIST.md is a generated view that lags while the ctx loop times out
     # (15:53: files 2205 vs view 2199, a 6-row lag). Show both so the drift is
     # visible instead of hidden; the page shows it as a deepest-level footnote.
-    r = subprocess.run([sys.executable, C + '/jobstats.py', '--json'], capture_output=True, text=True, timeout=60)
+    # v23: jobstats.py scans 2,420+ job files and now takes >60 s under load
+    # (19:01 collect timed out here and fell back to the 56-min-old view).
+    r = subprocess.run([sys.executable, C + '/jobstats.py', '--json'], capture_output=True, text=True, timeout=180)
     if r.returncode != 0: raise RuntimeError('jobstats.py rc=%d: %s' % (r.returncode, r.stderr[-200:]))
     d = json.loads(r.stdout)
     st = d.get('status', {})
@@ -1003,7 +1007,11 @@ def main():
             if isinstance(_p, dict) and 'error' not in _p and not _p.get('stale') and not _p.get('github_stale'):
                 fresh[_nm] = _p
         if fresh:
-            lg.update(fresh); lg['generated_at'] = snap['generated_at']
+            lg.update(fresh)
+            # v23: record per-panel verified time; stale_since reads this.
+            _va = lg.setdefault('_verified_at', {})
+            for _nm in fresh: _va[_nm] = snap['generated_at']
+            lg['generated_at'] = snap['generated_at']
             json.dump(lg, open(LAST_GOOD, 'w'), indent=1)
     except Exception as e:
         errors.append(f'last_good save: {e}')
