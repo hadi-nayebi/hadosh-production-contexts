@@ -37,7 +37,7 @@ REGISTRY = [
     ('muse/sz-next', 'STAGING', 'ALL video work in progress: parity, skeletons, atoms, assets, player. EXECUTE jobs write here, serialized.', 'n/a (video, not context)'),
     ('muse/sz-jobs', 'JOBS = HUB', 'ALL context: beat files, job files, playbooks, HQ, knowledge. Write context HERE only.', 'this is the hub'),
     ('muse/sz-dashboard', 'DASHBOARD', 'Dashboard Space code + collector. Reads sz-jobs.', 'reads hub; no context of its own'),
-    ('muse/sz-noema-ctx', 'HELD', 'Noema 740 shared job docs + patches (N-SHARE 19:29, n-099).', 'OPEN: integrate jobs/noema-ravi-fix/ (740 files) into sz-jobs via job 2662, then archive'),
+    ('muse/sz-noema-ctx', 'HELD', 'Noema shared job docs + patches (N-SHARE 19:29, n-099; grew to 8c45088 21:14).', 'OPEN: integrate jobs/noema-ravi-fix/ into sz-jobs via job 2662, then archive'),
     ('muse/sz-beat-B040', 'HELD', 'B040 build diverged from live.', 'OPEN: merge into sz-next, then archive'),
     ('muse/sz-beat-B036-parity', 'HELD', 'same commit as sz-next (B036 R2).', 'delete once B037 lands on sz-next (tag archive/muse-sz-beat-B036-parity exists)'),
     ('archive/', 'ARCHIVE TAG', 'retired branches kept as tags (BRANCHES-2025, 117 deleted).', 'read-only history'),
@@ -219,7 +219,8 @@ def build():
     w(f'- Jobs: **{len(J)}** files — done {st.get("done", 0)} · to review {st.get("done-unreviewed", 0)} · running {st.get("running", 0) + st.get("claimed", 0)} · pending {st.get("pending", 0)} · deferred {st.get("deferred", 0)}')
     w(f'- Ready to plan: **{plan_ready} / {len(main_files)}** beats · average completeness {avg}%')
     w(f'- Noema findings folded in: {noema_beats} beat files have a `## NOEMA` section (raw, unreviewed)')
-    w(f'- Still open: Noema job docs shared on `muse/sz-noema-ctx` (740 files, N-SHARE 19:29) \u2014 OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`' + (f'; text files only on {", ".join(not_merged)}' if not_merged else ''))
+    noema_only = merge.get('muse/sz-noema-ctx', {}).get('only_here', '?')
+    w(f'- Still open: Noema job docs shared on `muse/sz-noema-ctx` ({noema_only} text files only there, N-SHARE 19:29, head 8c45088 21:14) \u2014 OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`' + (f'; text files only on {", ".join(not_merged)}' if not_merged else ''))
     w('- Video edits never happen here: EXECUTE jobs work on `muse/sz-next`; only Ravi fast-forwards `muse/section-zero-polish` (live).')
     w('')
     w('## Branch model')

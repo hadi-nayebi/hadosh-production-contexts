@@ -1,5 +1,5 @@
 {
- "refreshed": "2026-12-11 21:05 EST",
+ "refreshed": "2026-12-11 21:35 EST",
  "branches": [
   "archer-stage3d",
   "archer-video-study",
@@ -107,14 +107,14 @@
    "msg": "FIX-6R: revert Noema FIX-6 closing-atlas x shift so B020 booklet sits beside the"
   },
   "muse/sz-jobs": {
-   "sha": "0fa7fe5",
-   "date": "2026-12-12T02:05:55Z",
-   "msg": "CTX-C-B030 observe/done-unreviewed: C B030 cut events 186.6-192.3 ellipse 189.0 "
+   "sha": "8573a28",
+   "date": "2026-12-12T02:35:57Z",
+   "msg": "CTX-W-B065 done-unreviewed primary computer/ plan_ready=no verified=0"
   },
   "muse/sz-dashboard": {
-   "sha": "4e6f5fa",
-   "date": "2026-12-12T01:49:21Z",
-   "msg": "page: v16 \u2014 Waiting/Deferred states, staging sz-next row, swarm waiting counts, "
+   "sha": "6e83e46",
+   "date": "2026-12-12T02:29:21Z",
+   "msg": "collector: v27 jobstats attempt throttle (failed live run suppresses retry 10 mi"
   },
   "muse/sz-plans": {
    "sha": "2428928",
@@ -162,9 +162,9 @@
    "msg": "Record full Direction r1 release and measured verification"
   },
   "muse/sz-noema-ctx": {
-   "sha": "4be13cd",
-   "date": "2026-12-12T00:29:10Z",
-   "msg": "N-SHARE observe/done-unreviewed: all 740 Noema job docs+patches shared (Hadi 19:"
+   "sha": "8c45088",
+   "date": "2026-12-12T02:14:41Z",
+   "msg": "N-905-N-913 BLOCKED verified0 plan_ready0 shared"
   },
   "muse/sz-beat-B036-parity": {
    "sha": "20f0e19",
@@ -172,131 +172,131 @@
    "msg": "EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; boat hulls on cut g"
   },
   "muse/sz-next": {
-   "sha": "1810eb1",
-   "date": "2026-12-12T01:56:08Z",
-   "msg": "EXEC-B037-PARITY: B037 grid lift to cut parity (J1, J2a, J2b, J3, J4a, J4b, J6-B"
+   "sha": "fa19b6f",
+   "date": "2026-12-12T02:17:18Z",
+   "msg": "SKEL-B102..B109 (batch b102-109, 6 beats): skeleton beat units \u2014 narration, Ravi"
   }
  },
  "recent_jobs": [
   {
-   "sha": "0fa7fe5",
-   "date": "2026-12-12T02:05:55Z",
+   "sha": "4ae2486",
+   "date": "2026-12-12T02:35:56Z",
    "who": "ravi",
-   "msg": "CTX-C-B030 observe/done-unreviewed: C B030 cut events 186.6-192.3 ellipse 189.0 purple gui"
+   "msg": "CTX-ASSET-B005 observe/done-unreviewed: ASSET B005 inventory 9 rows no-missing PROPOSED AR"
   },
   {
-   "sha": "304a726",
-   "date": "2026-12-12T02:05:52Z",
+   "sha": "77a4a41",
+   "date": "2026-12-12T02:35:54Z",
    "who": "ravi",
-   "msg": "CTX-C-B028 observe/done-unreviewed: B028 cut frames: EVENTS 170.0-176.5 canoe+kayak fade-i"
+   "msg": "CTX-ASSET-B010 observe/done-unreviewed: ASSET B010 inventory: lookup counter/trace/selecte"
   },
   {
-   "sha": "922317b",
-   "date": "2026-12-12T02:05:49Z",
+   "sha": "97e2fbd",
+   "date": "2026-12-12T02:35:51Z",
    "who": "ravi",
-   "msg": "CTX-C-B033 observe/done-unreviewed: C B033 cut frames: flash/inset/search-pause EVENTS (+4"
+   "msg": "CTX-ASSET-B006 observe/done-unreviewed: ASSET B006: 8 asset rows voice/score/crt-fork-choi"
   },
   {
-   "sha": "0d4bfda",
-   "date": "2026-12-12T02:05:46Z",
+   "sha": "9c7eb7c",
+   "date": "2026-12-12T02:35:49Z",
    "who": "ravi",
-   "msg": "CTX-C-B032 observe/done-unreviewed: cut frames B032 alike/opposite confirmed boundary 208."
+   "msg": "CTX-ASSET-B003 observe/done-unreviewed: ASSET B003 asset inventory count/arrow/english/crt"
   },
   {
-   "sha": "edc8178",
-   "date": "2026-12-12T02:04:47Z",
+   "sha": "c66914a",
+   "date": "2026-12-12T02:35:46Z",
    "who": "ravi",
-   "msg": "CTX-C-B024 observe/done-unreviewed: C B024 cut frames: clock 144.99-149.78, events, neighb"
+   "msg": "CTX-ASSET-B004 observe/done-unreviewed: ASSET B004 inventory: voice/card/pencil atlases/sh"
   },
   {
-   "sha": "a53095a",
-   "date": "2026-12-12T02:04:45Z",
+   "sha": "6977a82",
+   "date": "2026-12-12T02:35:43Z",
    "who": "ravi",
-   "msg": "CTX-C-B026 observe/done-unreviewed: C B026: cut events 8 rows, arrows in pause, PROPOSED A"
+   "msg": "CTX-ASSET-B038 observe/done-unreviewed: ASSET B038: 14-row inventory cut->glaze/live/MISSI"
   },
   {
-   "sha": "6f093d2",
-   "date": "2026-12-12T02:03:54Z",
-   "who": "Muse (Ravi)",
-   "msg": "SWEEP-2103 sync/done: push 2 drifted text files (+233 -0 lines rolling.py scale.py)"
-  },
-  {
-   "sha": "9e9baea",
-   "date": "2026-12-12T02:03:51Z",
+   "sha": "c638c48",
+   "date": "2026-12-12T02:35:41Z",
    "who": "ravi",
-   "msg": "CTX-C-B022 observe/done-unreviewed: C B022 cut frames 133.5-143: 8 events, sign conflict c"
+   "msg": "CTX-ASSET-B002 observe/done-unreviewed: ASSET B002 inventory: 10 sourced rows, open_q0+2 c"
   },
   {
-   "sha": "e826b11",
-   "date": "2026-12-12T02:03:48Z",
+   "sha": "5056fc4",
+   "date": "2026-12-12T02:35:39Z",
    "who": "ravi",
-   "msg": "CTX-C-B016 observe/done-unreviewed: C cut frames B016: #37-39 confirmed 81.5-88.0, EVENTS "
+   "msg": "CTX-AUD-B035 observe/done-unreviewed: AUD B035 cut voice 225.48-237.07 5 segments gaps inc"
   },
   {
-   "sha": "02ff413",
-   "date": "2026-12-12T02:02:46Z",
-   "who": "Muse (Ravi)",
-   "msg": "SWEEP-2102 sync/done: push 1 drifted text files (+2 -1 lines HQ.json)"
-  },
-  {
-   "sha": "464228e",
-   "date": "2026-12-12T02:01:59Z",
-   "who": "Muse (Ravi)",
-   "msg": "SWEEP-2101 sync/done: push 2 drifted text files (+2 -0 lines AGENTS.md AGENTS.md)"
-  },
-  {
-   "sha": "269859e",
-   "date": "2026-12-12T02:01:56Z",
+   "sha": "7bdb0a8",
+   "date": "2026-12-12T02:35:36Z",
    "who": "ravi",
-   "msg": "CTX-C-B015 observe/done-unreviewed: C B015: cut frames 68-85.5 EVENTS+PICTURE, ruler-fold "
+   "msg": "CTX-ASSET-B039 observe/done-unreviewed: ASSET B039 inventory: 11 chips present, carried sp"
   },
   {
-   "sha": "0d268b1",
-   "date": "2026-12-12T02:01:54Z",
+   "sha": "81fe7c3",
+   "date": "2026-12-12T02:35:34Z",
    "who": "ravi",
-   "msg": "CTX-C-B013 observe/done-unreviewed: C B013 cut frames: rule 0-4->0-8 before boats, canoe p"
+   "msg": "CTX-P-B022 observe/done-unreviewed: P B022 our frames 131.5-139.0 vs cut: ends at question"
   },
   {
-   "sha": "dd62900",
-   "date": "2026-12-12T02:01:51Z",
+   "sha": "ea327e8",
+   "date": "2026-12-12T02:35:32Z",
    "who": "ravi",
-   "msg": "CTX-C-B014 observe/done-unreviewed: cut frames B014: EVENTS 9 + PICTURE 5 + PROPOSED ghost"
+   "msg": "CTX-AUD-B025 observe/done-unreviewed: AUD B025 cut speech 150.89-158.08 measured -35/-40dB"
   },
   {
-   "sha": "8ad0027",
-   "date": "2026-12-12T02:01:48Z",
+   "sha": "4c56b50",
+   "date": "2026-12-12T02:35:30Z",
    "who": "ravi",
-   "msg": "MANIFESTO-2100 execute/done-unreviewed: hourly manifesto (+57 -0 lines 20261211-21.md 5123"
+   "msg": "CTX-ASSET-B040 observe/done-unreviewed: ASSET B040 inventory: 6 measured rows, duplicates "
   },
   {
-   "sha": "bc5ed0e",
-   "date": "2026-12-12T02:01:46Z",
+   "sha": "70010a4",
+   "date": "2026-12-12T02:35:27Z",
    "who": "ravi",
-   "msg": "CTX-C-B009 observe/done-unreviewed: C cut frames B009: 10 events confirmed +0.9s offset, r"
+   "msg": "CTX-AUD-B031 observe/done-unreviewed: AUD B031 voice 193.87-195.46 gaps 1.54/1.48 (+43 -16"
   },
   {
-   "sha": "15f609e",
-   "date": "2026-12-12T02:00:46Z",
+   "sha": "c03b5fc",
+   "date": "2026-12-12T02:35:25Z",
    "who": "ravi",
-   "msg": "CTX-C-B012 observe/done-unreviewed: C B012 cut frames: EVENTS/CLOCK, pulse missing, silent"
+   "msg": "CTX-AUD-B049 observe/done-unreviewed: AUD B049 audio table: take voice/49.wav @307.94 onse"
   },
   {
-   "sha": "ee4fbe3",
-   "date": "2026-12-12T01:59:57Z",
-   "who": "Muse (Ravi)",
-   "msg": "SWEEP-2059 sync/done: push 1 drifted text files (+348 -382 lines COMPLETENESS.json)"
-  },
-  {
-   "sha": "7e13a80",
-   "date": "2026-12-12T01:59:54Z",
+   "sha": "cd53d0f",
+   "date": "2026-12-12T02:35:23Z",
    "who": "ravi",
-   "msg": "CTX-C-B011 observe/done-unreviewed: C cut frames B011: EVENTS 6 rows, OBS25 confirmed, clo"
+   "msg": "CTX-AUD-B050 observe/done-unreviewed: AUD B050 audio/pulse table: speech 317.91-323.49 pau"
   },
   {
-   "sha": "602f4bf",
-   "date": "2026-12-12T01:59:52Z",
+   "sha": "e50e797",
+   "date": "2026-12-12T02:35:21Z",
    "who": "ravi",
-   "msg": "CTX-C-B010 observe/done-unreviewed: C B010 cut frames: lookup circled-4+yacht select confi"
+   "msg": "CTX-AUD-B027 observe/done-unreviewed: AUD B027 cut speech 172.12-174.03 gaps 0.48/0.44 6.3"
+  },
+  {
+   "sha": "c804e6c",
+   "date": "2026-12-12T02:35:19Z",
+   "who": "ravi",
+   "msg": "CTX-AUD-B029 observe/done-unreviewed: AUD B029 cut voice 177.17-185.21 segments pace pacin"
+  },
+  {
+   "sha": "1118293",
+   "date": "2026-12-12T02:35:17Z",
+   "who": "ravi",
+   "msg": "CTX-P-B035 observe/done-unreviewed: P B035 render blocked, cut sheet + live JSON rows (+79"
+  },
+  {
+   "sha": "2d79405",
+   "date": "2026-12-12T02:35:15Z",
+   "who": "ravi",
+   "msg": "CTX-AUD-B023 observe/done-unreviewed: AUD B023 cut scan -35dB speech 137.33-143.78 gaps 1."
+  },
+  {
+   "sha": "0bc9178",
+   "date": "2026-12-12T02:35:13Z",
+   "who": "ravi",
+   "msg": "CTX-AUD-B020 observe/done-unreviewed: AUD B020: voice 112.78-119.38 pause 0.76 gaps 0.94/2"
   }
  ],
  "merge": {
@@ -336,8 +336,8 @@
    "truncated": false
   },
   "muse/sz-noema-ctx": {
-   "only_here": 740,
-   "other_version": 30,
+   "only_here": 836,
+   "other_version": 349,
    "examples": [
     "section-zero/jobs/plans/jobs/noema-ravi-fix/JOB-B011-015.md",
     "section-zero/jobs/plans/jobs/noema-ravi-fix/JOB-B016-020.md",
@@ -364,10 +364,10 @@
   "muse/section-zero-polish": "cc698c665ce9fb0e890782b1ad72985abbbe4615",
   "muse/sz-beat-B036-parity": "20f0e19eeae61a182104c28c09d9818be578359a",
   "muse/sz-beat-B040": "6bcf6c53821f6d8b33548829302d1c60496d7f54",
-  "muse/sz-dashboard": "4e6f5fa18c1d69ce78290a862f93fb6ae348cb40",
-  "muse/sz-jobs": "0fa7fe5f99229d832a5abc4881e574bc1a4a0015",
-  "muse/sz-next": "1810eb1c7a008e677ad77d30e6c85818ab5db173",
-  "muse/sz-noema-ctx": "4be13cd9b19571125300b64c82a743a33ef3d102",
+  "muse/sz-dashboard": "6e83e462c38b1cc27ea9a1eb5febe8a68666fef5",
+  "muse/sz-jobs": "8573a28e64287879e1495d855cd20fe9ddb47f9d",
+  "muse/sz-next": "fa19b6f831b8ad049585bb9f6d91e8c2a007d4fe",
+  "muse/sz-noema-ctx": "8c45088e6d3adb586cbafd8ec97533e49eb9f344",
   "quadrillion/november-2026": "fcb30c5dfc950e0d566187737e9d0c7ba79f42b3",
   "quadrillion/rack-replay-dialogue": "011d63afe41f7a08af8a3e47cf94846c3034843f",
   "quadrillion/rebuild-2026-11-19": "497c3a255d5247cb02ca81f7e7c9710305ef0006",
@@ -451,5 +451,5 @@
   "wordanim/eo-trailer-v2": "d53f790b5edb25d3ed157dfa03221c7b322a8b4d",
   "wordanim/intro-v3": "b6d8eb34f6a77f0aeaf9dac368192517fbe29861"
  },
- "calls": 4
+ "calls": 9
 }
