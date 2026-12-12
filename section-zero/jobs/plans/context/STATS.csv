@@ -285,6 +285,11 @@ CTX-DOC-B061-065,B061-065,DOC,07:44,07:50,6,5,5,2,3,0,1,no,REVIEW-CTX-DOC-B061-0
 CTX-STYLE-B094h-B096,B094h-B096,STYLE,07:44,07:50,6,8,8,3,2,1,1,no,REVIEW-CTX-STYLE-B094h-B096,0,0,0,no,y
 CTX-STYLE-B097-B105,B097-B105,STYLE,07:44,07:50,6,8,8,3,2,1,1,no,REVIEW-CTX-STYLE-B097-B105,0,0,0,no,y
 CTX-STYLE-B106-B109,B106-B109,STYLE,07:44,07:50,6,11,11,4,1,0,1,yes,REVIEW-CTX-STYLE-B106-B109,0,0,0,no,y
+CTX-DOC-B066-070,B066-070,DOC,07:46,07:48,9,8,7,1,5,0,1,no,REVIEW-0745,0,0,0,no,y
+STD-T-b051-055,b051-055,STD-T,07:46,07:48,9,75,75,5,5,56,1,yes,REVIEW-0745,0,0,0,no,y
+STD-T-b056-060,b056-060,STD-T,07:46,07:48,9,75,75,7,3,24,1,yes,REVIEW-0745,0,0,0,no,y
+STD-T-b061-065,b061-065,STD-T,07:46,07:48,9,75,75,5,5,44,1,yes,REVIEW-0745,0,0,0,no,y
+STD-T-b066-070,b066-070,STD-T,07:46,07:48,9,27,27,6,2,0,1,yes,REVIEW-0745,0,0,0,no,y
 CTX-W-B040,B040,W,11:56:57,11:58:32,1.6,9,9,5,0,0,3,yes,rv-a71618af,1,?,?,no,?
 CTX-W-B039,B039,W,11:56:58,11:58:20,1.4,21,21,5,0,0,2,yes,reviewer-b5e883b3,1,?,?,no,?
 CTX-W-B041,B041,W,11:56:59,11:58:18,1.3,17,17,5,0,0,2,yes,rv-156cae9e (cutter chip at 264.5 is a faint ghost fading in; 'no chip yet' ok as fully-formed),1,?,?,no,?
@@ -791,7 +796,11 @@ SKEL-B081,B081,execute,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 SKEL-B082,B082,execute,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 SKEL-B082a,B082a,execute,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 SKEL-B082b,B082b,execute,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
+SKEL-B082c,B082c,execute,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
+SKEL-B082d,B082d,execute,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
+SKEL-B083,B083,execute,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 STD-B003,B003,STD,,,,55,55,53,2,,,yes,,,,,,
 STD-B004,B004,STD,,,,56,56,56,0,,,yes,,,,,,
 STD-B025,B025,STD,,,,77,77,74,3,,,yes,,,,,,
 TX-B082d,B082d,TX-B082d,,,,2,5,5,0,2,,yes,REVIEW-TX-B082d,0,,,,
+TX-B096,B096,plan,,,,,,1,3,,,no,sz-dash-refresh,,,,,

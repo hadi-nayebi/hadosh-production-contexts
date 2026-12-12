@@ -3689,7 +3689,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-204 | applied: B082d needed_missing [cut,handoff], B094h [assets,handoff] closed, not gaps alone | 08:05 |
 | L-205 | applied: scorer plan-ready labelled with source+time in manifesto | 08:05 |
 
-## L-206 · 2026-12-12 08:05 EST · Ravi — a not-in-cut beat blocks plan-ready on cut/assets/handoff rows until planned rows cite the CLOCK absence
+## L-207 · 2026-12-12 08:05 EST · Ravi (renumbered from L-206: TLDR minted L-206 same minute) — a not-in-cut beat blocks plan-ready on cut/assets/handoff rows until planned rows cite the CLOCK absence
 - **Mistake:** B082d (gaps 0, needed_missing [cut,handoff]) and B094h (needed_missing [assets,handoff] + unstamped cut-frame gaps[1]) sat unready though both are kind-new beats with no cut frames in existence; lanes kept re-noting "cut frames cannot be keyed" instead of writing the planned sequence.
 - **Fix:** write EVENTS as a planned sequence (labelled not-in-cut), ASSETS as voice-take/no-picture-files/members, HANDOFF hand-in/hand-out/clock-edge, each row sourced outside the beat file (CLOCK.md not-in-cut row, ARC, neighbour/intake code); stamp the cut-frame gap non-blocking in place citing CLOCK.md. B082d/B094h plan_ready False->True, gaps 0 (MANIFESTO-0800).
 - **Apply elsewhere:** any beat with a CLOCK.md not-in-cut row: never invent cut frames/times; planned EVENTS + CLOCK cite is the honest cut row, parity re-key after skeleton.
@@ -3718,3 +3718,9 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-204 | applied: gap-closed=8 not plan-ready; needed_missing not checked so plan_ready=no claimed nowhere | 08:03 |
 | L-205 | applied: no bare plan-ready number reported; plan_ready=no unlabelled count nowhere, scorer vs review-credited not conflated | 08:03 |
 | stale-hash | applied: HQ body hash first200 diff vs n-379 gate in hq script, body from landed diff only | 08:03 |
+
+## Applied-by — Dashboard (2026-12-12 08:05 EST, snapshot final)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-206 | not relevant: Dashboard dispatches no GAPCLOSE/template gaps; collector reads plan_ready scorer only | 08:05 |
+| L-207 | not relevant: Dashboard writes no beat requirement rows; plan_ready shown as scorer-labelled number | 08:05 |
