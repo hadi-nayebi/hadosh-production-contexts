@@ -1339,3 +1339,4 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 |---|---|---|
 | Dashboard | applied (collect.py ba8d73e, snapshot 209) | 02:19 |
 - L-111 (2026-12-12 02:22 EST): parallel stale-head commits clobber beat appends: rows 1914-1922 claimed landed 02:18 but at fresh head only B057 kept its CLOCK rows; different-worker review must grep pass/CLOSED in the fresh beat file, not the local patch, and re-land missing patches in the review commit before any PASS counts. Applied-by: 1914-1922.
+- L-112 (2026-12-12 02:27 EST): clobber recurs within 5 min: 1914-1922 re-land dca003c gone at head 8aef368, 0 pass rows B056-B064; a PASS/FAIL verdict counts only against the head verified after the batch commit, and every refill must re-grep landed rows before claiming growth. Applied-by: 1916,1918-1925.
