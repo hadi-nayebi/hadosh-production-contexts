@@ -1,0 +1,172 @@
+[
+ {
+  "job_id": "LAYERED-A-RECIPE",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B002.md",
+   "context/B003.md",
+   "context/B004.md",
+   "context/B007.md",
+   "context/B009.md",
+   "context/B011.md",
+   "context/B013.md",
+   "context/B017.md",
+   "context/B019.md",
+   "context/B023.md",
+   "context/B025.md",
+   "context/B027.md",
+   "context/B064.md",
+   "context/B067.md",
+   "context/B071.md",
+   "context/B082a.md",
+   "context/B082c.md",
+   "context/B092a.md",
+   "context/B093.md",
+   "context/B094a.md",
+   "context/B094c.md",
+   "context/B094e.md",
+   "context/B094g.md",
+   "context/B094i.md",
+   "context/B099.md",
+   "jobs/ctx/3000.md"
+  ],
+  "lines_added": 151,
+  "lines_removed": 131,
+  "beat_bytes": {
+   "B001.md": [
+    0,
+    32598
+   ],
+   "B002.md": [
+    35716,
+    35732
+   ],
+   "B003.md": [
+    0,
+    34701
+   ],
+   "B004.md": [
+    24273,
+    24293
+   ],
+   "B007.md": [
+    0,
+    29578
+   ],
+   "B009.md": [
+    32943,
+    32979
+   ],
+   "B011.md": [
+    0,
+    31070
+   ],
+   "B013.md": [
+    0,
+    28519
+   ],
+   "B017.md": [
+    0,
+    15505
+   ],
+   "B019.md": [
+    0,
+    17925
+   ],
+   "B023.md": [
+    0,
+    14162
+   ],
+   "B025.md": [
+    0,
+    14000
+   ],
+   "B027.md": [
+    0,
+    14474
+   ],
+   "B064.md": [
+    15832,
+    15892
+   ],
+   "B067.md": [
+    13775,
+    13817
+   ],
+   "B071.md": [
+    15442,
+    15458
+   ],
+   "B082a.md": [
+    17198,
+    17350
+   ],
+   "B082c.md": [
+    14448,
+    14508
+   ],
+   "B092a.md": [
+    10374,
+    10653
+   ],
+   "B093.md": [
+    12829,
+    12971
+   ],
+   "B094a.md": [
+    12413,
+    12931
+   ],
+   "B094c.md": [
+    11263,
+    11511
+   ],
+   "B094e.md": [
+    13572,
+    13747
+   ],
+   "B094g.md": [
+    10379,
+    10754
+   ],
+   "B094i.md": [
+    12259,
+    12259
+   ],
+   "B099.md": [
+    13475,
+    13571
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review LAYERED-A-RECIPE",
+  "enqueued_at": 1797049583.733926
+ },
+ {
+  "job_id": "SWEEP-2331",
+  "author": "ravi",
+  "files": [
+   "AGENTS.md",
+   "context/AGENTS.md",
+   "context/reviews_heads.py",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "plan/PLN-B052-055-v2.md"
+  ],
+  "lines_added": 265,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "AGENTS.md": [
+    27394,
+    28410
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
