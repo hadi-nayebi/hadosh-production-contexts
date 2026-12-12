@@ -85,7 +85,7 @@ d.text((mar + 40, y + 30), 'Change log', font=fnt(48, True), fill=INK)
 cl = ["v1 vs v0: frames now from OUR player, not ChatGPT's cut; sign corrected to LANGUAGE MODELS; camera drop moved into the last line; unit end 40.09 s.",
       "v2 vs v1: B007 balloons corrected to the wording that actually plays (Hadi's revert, '...language model that researchers at Google built.'); every panel time is the real spoken time; every line re-described from the JSON timeline; balloons moved off props and on-screen words; linked balloons read with '...'; empty half page filled with a unit timeline; bigger panel captions; score added.",
       "v3 vs v2: all 14 panels restyled as comic panels from our own frames (96% of details kept, 135/140 checklist points; drift only in effects: lamp reads as a bulb in P10/P11, flash glow spreads in P5, enlarged numbers turn yellow in P9, tray paler in P14 - being fixed).",
-      ] + [open(os.path.join(H, f'changelog_v{n}.txt')).read().strip() for n in range(4, int(ver.lstrip('v')) + 1) if os.path.exists(os.path.join(H, f'changelog_v{n}.txt'))]
+      ][:0] + ["v0-v4: see earlier PDFs (unit-01-storyboard-v0...v4.pdf) for their change notes."] + [open(os.path.join(H, f'changelog_v{n}.txt')).read().strip() for n in range(max(4, int(ver.lstrip('v')) - 2), int(ver.lstrip('v')) + 1) if os.path.exists(os.path.join(H, f'changelog_v{n}.txt'))]
 yy = y + 100
 for c in cl:
     for i, l in enumerate(textwrap.wrap(c, 88)): d.text((mar + 40, yy), ('• ' if i == 0 else '   ') + l, font=fnt(26), fill=(50, 50, 50)); yy += 33
@@ -108,7 +108,7 @@ def panel_at(pg, d, p, x, y):
            font=fnt(44), fill=GREY)
 
 def draw_timeline(d, ty):
-    d.text((mar, ty), 'Unit 1 timeline (scene seconds): beats, spoken lines, what moves, panel moments', font=fnt(48, True), fill=INK)
+    d.text((mar, ty), 'Unit 1 timeline (screen seconds): beats, spoken lines, what moves, panel moments', font=fnt(48, True), fill=INK)
     x0, x1, T = mar + 230, W - mar - 20, 41.5
     X = lambda t: x0 + (x1 - x0) * t / T
     rows = {'beats': ty + 110, 'speech': ty + 230, 'moves': ty + 350, 'panels': ty + 700}

@@ -1,0 +1,78 @@
+[
+ {
+  "job_id": "CTXREV-1543",
+  "author": "ravi",
+  "files": [
+   "context/B007.md",
+   "context/B087.md",
+   "context/B102.md",
+   "context/B105.md",
+   "context/reports/REVIEW-1543.md",
+   "hq/HQ.json",
+   "jobs/ctx/7421.md",
+   "jobs/ctx/7431.md",
+   "jobs/ctx/7441.md",
+   "jobs/ctx/7451.md"
+  ],
+  "lines_added": 112,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "B007.md": [
+    19194,
+    19932
+   ],
+   "B087.md": [
+    126101,
+    129950
+   ],
+   "B102.md": [
+    62081,
+    69511
+   ],
+   "B105.md": [
+    54878,
+    54878
+   ],
+   "REVIEW-1543.md": [
+    0,
+    1557
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "7431 fresh_check_v7 canonical+verified, 7441 16 gaps B087/B102, 7451 reviews x5, consolidation_check.py, plan-ready 88/125",
+  "enqueued_at": 1797109114.7559114
+ },
+ {
+  "job_id": "SYNC-MERGE-1559",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3283.md",
+   "jobs/ctx/3337.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1559",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/appendix_apply_v7.json",
+   "context/units/unit-01/build_pdf_ravi.py",
+   "context/units/unit-01/collage_v6.py"
+  ],
+  "lines_added": 146,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
