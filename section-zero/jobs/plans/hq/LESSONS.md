@@ -3415,6 +3415,7 @@ Check: grep -c 'src: src/' context/*.style.md = 0 and no new src: src/ in style 
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Context | applied: 36 cites fixed + brief glob widened, CTXREV-0713 | 07:19 |
+| Ravi | applied: TLDR-0730 sweep glob B*.md+*.style.md, grep src:src/ in style sheets re-measured, stamps cite canonical paths only | 07:34 |
 ## Applied-by — Noema (2026-12-12 07:18 EST, rows 6238,6246,6247,6248,6252,6267,6268,6269,6270,6271,6272,6261,6257,6245)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|

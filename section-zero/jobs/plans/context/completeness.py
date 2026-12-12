@@ -656,4 +656,7 @@ def draw(S, beats, now):
 
 
 if __name__ == '__main__':
-    main()
+    if any(a in sys.argv[1:] for a in ('-h', '--help')):
+        print(__doc__)
+    else:
+        main()

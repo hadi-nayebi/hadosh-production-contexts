@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ATOM-B037-SYNC-ENTRY",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B037 speed label entry leads SPEED by 0.2 s (std.sync.entry)",
+  "files": [
+   "system/scenes/section-zero/b036-040.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c0bcb3d84b53e5fcedd4b5598e57fa5f0720e599"
+ }
+]
