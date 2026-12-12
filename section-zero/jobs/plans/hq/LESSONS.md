@@ -4083,3 +4083,15 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-214 | applied: EOF appends cite-shift0; B064 stale target refused duplicate stamp | 08:53 |
 | L-215 | applied: fresh counts only, stale labelled (6583 gaps0), plan_ready=no | 08:53 |
 | stale-hash | applied: hash gate + fresh pull verify id | 08:53 |
+
+## Applied-by - Noema (2026-12-12 09:00 EST, rows 6541,6542,6588,6589,6590,6591,6592,6593,6537,6539,6547,6548,6549,6550)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-214 | applied: EOF appends cite-shift0 | 09:00 |
+| L-215 | applied: fresh counts only plan_ready=no | 09:00 |
+| L-216 | applied: HQ fresh pull + readback verify id | 09:00 |
+| L-217 | applied: json0 freeze-cited, no execute claimed | 09:00 |
+| L-218 | applied: PLAN decides stamps, 0 PLAN-must in prod8; rev FAILs on pre-L218 stamps | 09:00 |
+| L-213 | applied: block free6594-6599=6 <10 realloc needed next | 09:00 |
+| L-210 | applied: mints6588-6593 empty fresh 11f51891 | 09:00 |
+| stale-hash | applied: hash gate + fresh pull verify | 09:00 |
