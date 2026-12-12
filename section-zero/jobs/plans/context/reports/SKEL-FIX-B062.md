@@ -24,3 +24,11 @@ Open after landing: B062 beat now 403.61454-415.319 with speech ending 410.34045
 
 STATS gap_before=6.097918 gap_after=0.650 pace_old=6.18 pace_new=5.02 (-40: 4.89) syl=27 new_take=yes validator_errors=0 warnings=38 enqueue=1797051455415-SKEL-FIX-B062 github_calls=0
 ✅ Fixed: B061→B062 6.1 s dead gap + B062 take 6.18 syl/s out of band + B061 trail 0.519 s → JSON re-time, new same-words Ravi take, B061 clip end trimmed (measured 0.650 s / 5.02 syl/s / 0.500 s, validator 0 errors).
+
+## RECHECK 2026-12-12 01:42 EST (re-dispatch of row 5319; job file had reverted to pending)
+Job already done and landed: staging B062_ravi.wav blob 299cd43a0e84173589a66ce61cde23518e813daf = this report's take (batch 600f805), REVIEW-SKEL-FIX-B062 row 5606 effective yes. Supersedes REALCHECK lines 89-90/170 (gap 1.242 / pace 5.61, measured on fa19b6f before SKEL-FIX-B061 + this job).
+Re-measured on CURRENT staging (state.json head 6e1b5cb): b061-065.json blob 27794f45 (local copy work/skelfix-b066/b061-065-new.json), B061_ravi.wav blob 2f1e7ac7 (work/alt-wt), B062 blob 299cd43a (work/skelfix-b062/B062_new.wav). ffmpeg silencedetect -35 dB d=0.05:
+- gap B061→B062: B061 speech end 395.992853+7.221687 = 403.214540; B062 onset 403.86454 (lead 0) -> 0.650000 s PASS (≤0.8, target 0.650).
+- B062 pace: 6.527417 s, trail 0.0515, 7 internal pauses 1.094210 s, net 5.381707 s, 27 hand syl -> 5.02 syl/s PASS (4.8–5.4).
+- downstream: B062 speech end 410.340457, voice-b063 clip 410.990457 (B063 owned by SKEL-FIX-B063), no re-pin owed by this job.
+No new TTS take, no enqueue: a re-take would duplicate a reviewed, landed asset and produce no needed diff. Zero GitHub calls; never live.

@@ -1,0 +1,573 @@
+[
+ {
+  "job_id": "R17-GATE-0132",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/5881.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "EXECUTE/done-unreviewed: CORE R17 empty-job gate + output/cost, L-054, parity R16/R17 (Hadi 01:26)",
+   "EXECUTE/done-unreviewed: CORE R17 empty-job gate + output/cost, L-054, parity R16/R17 (Hadi 01:26)",
+   "EXECUTE/done-unreviewed: CORE R17 empty-job gate + output/cost, L-054, parity R16/R17 (Hadi 01:26)"
+  ],
+  "stage": "?",
+  "status": "?",
+  "what": "EXECUTE/done-unreviewed: CORE R17 empty-job gate + output/cost, L-054, parity R16/R17 (Hadi 01:26)",
+  "enqueued_at": 1797057186.1352956
+ },
+ {
+  "job_id": "CTX-HAND-B074>B075",
+  "author": "ravi",
+  "files": [
+   "context/B074.md",
+   "context/B075.md",
+   "jobs/ctx/1786.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B074.md": [
+    0,
+    21081
+   ],
+   "B075.md": [
+    0,
+    26649
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: takeover row 1786 done-unreviewed: B075 HANDOFF handoff_in_patrol_persist_CLOSED",
+   "observe/done-unreviewed: takeover row 1786 done-unreviewed: B075 HANDOFF handoff_in_patrol_persist_CLOSED",
+   "observe/done-unreviewed: takeover row 1786 done-unreviewed: B075 HANDOFF handoff_in_patrol_persist_CLOSED"
+  ],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "takeover row 1786 done-unreviewed: B075 HANDOFF handoff_in_patrol_persist_CLOSED",
+  "enqueued_at": 1797057252.1656833
+ },
+ {
+  "job_id": "REVIEW-CTX-HAND-B044-B045",
+  "author": "ravi",
+  "files": [
+   "context/B044.md",
+   "context/B045.md",
+   "jobs/ctx/5882.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B044.md": [
+    0,
+    47416
+   ],
+   "B045.md": [
+    0,
+    56240
+   ]
+  },
+  "steps": [
+   "review/done: review 1758 effective yes new=5 sourced=6 ok=6 wrong=0 gaps_closed=1 revert restored",
+   "review/done: review 1758 effective yes new=5 sourced=6 ok=6 wrong=0 gaps_closed=1 revert restored",
+   "review/done: review 1758 effective yes new=5 sourced=6 ok=6 wrong=0 gaps_closed=1 revert restored"
+  ],
+  "stage": "review",
+  "status": "done",
+  "what": "review 1758 effective yes new=5 sourced=6 ok=6 wrong=0 gaps_closed=1 revert restored",
+  "enqueued_at": 1797057266.7042356
+ },
+ {
+  "job_id": "REVIEW-CTX-HAND-B043-B044",
+  "author": "ravi",
+  "files": [
+   "context/B043.md",
+   "context/B044.md",
+   "jobs/ctx/5885.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B043.md": [
+    0,
+    49350
+   ]
+  },
+  "steps": [
+   "review/done: review CTX-HAND-B043>B044 row 1757 effective yes 3ok/0wrong gaps_closed=1; status reverted pending restored done",
+   "review/done: review CTX-HAND-B043>B044 row 1757 effective yes 3ok/0wrong gaps_closed=1; status reverted pending restored done",
+   "review/done: review CTX-HAND-B043>B044 row 1757 effective yes 3ok/0wrong gaps_closed=1; status reverted pending restored done"
+  ],
+  "stage": "review",
+  "status": "done",
+  "what": "review CTX-HAND-B043>B044 row 1757 effective yes 3ok/0wrong gaps_closed=1; status reverted pending restored done",
+  "enqueued_at": 1797057296.322493
+ },
+ {
+  "job_id": "REVIEW-CTX-HAND-B072-B073",
+  "author": "ravi",
+  "files": [
+   "context/B072.md",
+   "context/B073.md",
+   "jobs/ctx/1784.md",
+   "jobs/ctx/5884.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B072.md": [
+    0,
+    25560
+   ],
+   "B073.md": [
+    0,
+    18599
+   ]
+  },
+  "steps": [
+   "review/done: review CTX-HAND-B072>B073 row 1784 effective yes 2ok/0wrong gaps_closed=1",
+   "review/done: review CTX-HAND-B072>B073 row 1784 effective yes 2ok/0wrong gaps_closed=1",
+   "review/done: review CTX-HAND-B072>B073 row 1784 effective yes 2ok/0wrong gaps_closed=1"
+  ],
+  "stage": "review",
+  "status": "done",
+  "what": "review CTX-HAND-B072>B073 row 1784 effective yes 2ok/0wrong gaps_closed=1",
+  "enqueued_at": 1797057296.7361863
+ },
+ {
+  "job_id": "NOEMA-SELFREVIEW-0133",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/5886.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: Noema self-review kit + CORE R18 + L-056 (Hadi 01:32)",
+   "execute/done-unreviewed: Noema self-review kit + CORE R18 + L-056 (Hadi 01:32)",
+   "execute/done-unreviewed: Noema self-review kit + CORE R18 + L-056 (Hadi 01:32)"
+  ],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "Noema self-review kit + CORE R18 + L-056 (Hadi 01:32)",
+  "enqueued_at": 1797057334.4651845
+ },
+ {
+  "job_id": "CTX-HAND-B075>B075a",
+  "author": "ravi",
+  "files": [
+   "context/B075.md",
+   "context/B075a.md",
+   "jobs/ctx/1787.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B075a.md": [
+    0,
+    26121
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: takeover done-unreviewed: settled-hold insert + measured slot, gaps[1]/beat-length closed",
+   "observe/done-unreviewed: takeover done-unreviewed: settled-hold insert + measured slot, gaps[1]/beat-length closed",
+   "observe/done-unreviewed: takeover done-unreviewed: settled-hold insert + measured slot, gaps[1]/beat-length closed"
+  ],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "takeover done-unreviewed: settled-hold insert + measured slot, gaps[1]/beat-length closed",
+  "enqueued_at": 1797057377.051035
+ },
+ {
+  "job_id": "REVIEW-CTX-HAND-B074-B075",
+  "author": "ravi",
+  "files": [
+   "context/B074.md",
+   "context/B075.md",
+   "jobs/ctx/1786.md",
+   "jobs/ctx/5887.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "review/done: review row 1786 CTX-HAND-B074>B075 effective yes new=1 dup=3 gaps_closed=1",
+   "review/done: review row 1786 CTX-HAND-B074>B075 effective yes new=1 dup=3 gaps_closed=1",
+   "review/done: review row 1786 CTX-HAND-B074>B075 effective yes new=1 dup=3 gaps_closed=1"
+  ],
+  "stage": "review",
+  "status": "done",
+  "what": "review row 1786 CTX-HAND-B074>B075 effective yes new=1 dup=3 gaps_closed=1",
+  "enqueued_at": 1797057394.2669594
+ },
+ {
+  "job_id": "CTX-HAND-B075a>B076",
+  "author": "ravi",
+  "files": [
+   "context/B075a.md",
+   "context/B076.md",
+   "jobs/ctx/1788.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B076.md": [
+    0,
+    27159
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: takeover row 1788 HANDOFF uncollapsed fold closes style mismatch gap",
+   "observe/done-unreviewed: takeover row 1788 HANDOFF uncollapsed fold closes style mismatch gap",
+   "observe/done-unreviewed: takeover row 1788 HANDOFF uncollapsed fold closes style mismatch gap"
+  ],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "takeover row 1788 HANDOFF uncollapsed fold closes style mismatch gap",
+  "enqueued_at": 1797057404.2197583
+ },
+ {
+  "job_id": "CTX-HAND-B076>B077",
+  "author": "ravi",
+  "files": [
+   "context/B076.md",
+   "context/B077.md",
+   "jobs/ctx/1789.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B077.md": [
+    0,
+    27141
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: takeover row 1789: HANDOFF out B076 + in B077, props-continuity gap closed",
+   "observe/done-unreviewed: takeover row 1789: HANDOFF out B076 + in B077, props-continuity gap closed",
+   "observe/done-unreviewed: takeover row 1789: HANDOFF out B076 + in B077, props-continuity gap closed"
+  ],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "takeover row 1789: HANDOFF out B076 + in B077, props-continuity gap closed",
+  "enqueued_at": 1797057480.9691966
+ },
+ {
+  "job_id": "CTX-HAND-B077>B078",
+  "author": "ravi",
+  "files": [
+   "context/B077.md",
+   "context/B078.md",
+   "jobs/ctx/1790.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B078.md": [
+    0,
+    17235
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: takeover row 1790 HANDOFF B077>B078 label-order gap closed",
+   "observe/done-unreviewed: takeover row 1790 HANDOFF B077>B078 label-order gap closed",
+   "observe/done-unreviewed: takeover row 1790 HANDOFF B077>B078 label-order gap closed"
+  ],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "takeover row 1790 HANDOFF B077>B078 label-order gap closed",
+  "enqueued_at": 1797057493.8145623
+ },
+ {
+  "job_id": "RES-2220",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2220.md",
+   "jobs/ctx/2242.md",
+   "jobs/ctx/2276.md",
+   "jobs/ctx/2309.md",
+   "jobs/ctx/2324.md",
+   "jobs/ctx/2333.md",
+   "jobs/ctx/2334.md",
+   "jobs/ctx/2406.md",
+   "jobs/ctx/2531.md",
+   "jobs/ctx/2532.md",
+   "jobs/ctx/2533.md",
+   "jobs/ctx/2534.md",
+   "jobs/ctx/2535.md",
+   "jobs/ctx/2536.md",
+   "jobs/ctx/2537.md",
+   "jobs/ctx/2538.md",
+   "jobs/ctx/2539.md",
+   "jobs/ctx/2540.md",
+   "jobs/ctx/2541.md",
+   "jobs/ctx/2542.md"
+  ],
+  "lines_added": 178,
+  "lines_removed": 31,
+  "beat_bytes": {},
+  "steps": [
+   "observe/pending: GATE batch first-20 beat=ALL no-target rows: 8 objectives rewritten with TARGET FILE + measurable change (2220,2242,2276,2309,2324,2333,2334,2406), 12 REVIEW-N to needs-target (2531-2542, no beat file cites their N-claims), 0 duplicate",
+   "observe/pending: GATE batch first-20 beat=ALL no-target rows: 8 objectives rewritten with TARGET FILE + measurable change (2220,2242,2276,2309,2324,2333,2334,2406), 12 REVIEW-N to needs-target (2531-2542, no beat file cites their N-claims), 0 duplicate",
+   "observe/pending: GATE batch first-20 beat=ALL no-target rows: 8 objectives rewritten with TARGET FILE + measurable change (2220,2242,2276,2309,2324,2333,2334,2406), 12 REVIEW-N to needs-target (2531-2542, no beat file cites their N-claims), 0 duplicate"
+  ],
+  "stage": "observe",
+  "status": "pending",
+  "what": "GATE batch first-20 beat=ALL no-target rows: 8 objectives rewritten with TARGET FILE + measurable change (2220,2242,2276,2309,2324,2333,2334,2406), 12 REVIEW-N to needs-target (2531-2542, no beat file cites their N-claims), 0 duplicate",
+  "enqueued_at": 1797057494.659772
+ },
+ {
+  "job_id": "SKEL-FIX-B042-PACE",
+  "author": "ravi",
+  "files": [
+   "context/B042.md",
+   "context/reports/SKEL-FIX-B042-PACE.md",
+   "jobs/ctx/5853.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B042.md": [
+    0,
+    49396
+   ],
+   "SKEL-FIX-B042-PACE.md": [
+    0,
+    2242
+   ]
+  },
+  "steps": [
+   "plan/done-unreviewed: pace 5.05 gaps 0.650/0.650 enqueue 1797057505604",
+   "plan/done-unreviewed: pace 5.05 gaps 0.650/0.650 enqueue 1797057505604",
+   "plan/done-unreviewed: pace 5.05 gaps 0.650/0.650 enqueue 1797057505604"
+  ],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "pace 5.05 gaps 0.650/0.650 enqueue 1797057505604",
+  "enqueued_at": 1797057524.8453045
+ },
+ {
+  "job_id": "STD-B021",
+  "author": "ravi",
+  "files": [
+   "context/B021.md",
+   "jobs/ctx/2161.md",
+   "jobs/ctx/5893.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B021.md": [
+    16414,
+    20879
+   ]
+  },
+  "steps": [
+   "observe/done: done: 77 std bullets B021, 10 hard BREACH, ATOM-GAP-B021 row 5893",
+   "observe/done: done: 77 std bullets B021, 10 hard BREACH, ATOM-GAP-B021 row 5893",
+   "observe/done: done: 77 std bullets B021, 10 hard BREACH, ATOM-GAP-B021 row 5893"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: 77 std bullets B021, 10 hard BREACH, ATOM-GAP-B021 row 5893",
+  "enqueued_at": 1797057572.1397908
+ },
+ {
+  "job_id": "STD-B022",
+  "author": "ravi",
+  "files": [
+   "context/B022.md",
+   "jobs/ctx/2162.md",
+   "jobs/ctx/5894.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B022.md": [
+    18370,
+    22712
+   ]
+  },
+  "steps": [
+   "observe/done: done: 77 std bullets B022, 9 hard BREACH, ATOM-DENSITY-B022 row 5894",
+   "observe/done: done: 77 std bullets B022, 9 hard BREACH, ATOM-DENSITY-B022 row 5894",
+   "observe/done: done: 77 std bullets B022, 9 hard BREACH, ATOM-DENSITY-B022 row 5894"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: 77 std bullets B022, 9 hard BREACH, ATOM-DENSITY-B022 row 5894",
+  "enqueued_at": 1797057573.8243346
+ },
+ {
+  "job_id": "SKEL-FIX-B045-PACE",
+  "author": "ravi",
+  "files": [
+   "context/B045.md",
+   "context/reports/SKEL-FIX-B045-PACE.md",
+   "jobs/ctx/5856.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "SKEL-FIX-B045-PACE.md": [
+    0,
+    2249
+   ]
+  },
+  "steps": [
+   "plan/done-unreviewed: done-unreviewed: pace 5.93->5.08 syl/s speed134 take, gaps balanced 0.260/0.260, stage-enqueued 1797057623731",
+   "plan/done-unreviewed: done-unreviewed: pace 5.93->5.08 syl/s speed134 take, gaps balanced 0.260/0.260, stage-enqueued 1797057623731",
+   "plan/done-unreviewed: done-unreviewed: pace 5.93->5.08 syl/s speed134 take, gaps balanced 0.260/0.260, stage-enqueued 1797057623731"
+  ],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: pace 5.93->5.08 syl/s speed134 take, gaps balanced 0.260/0.260, stage-enqueued 1797057623731",
+  "enqueued_at": 1797057651.5285642
+ },
+ {
+  "job_id": "ATOM-B040-1",
+  "author": "ravi",
+  "files": [
+   "context/B040.md",
+   "jobs/ctx/3624.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 24,
+  "beat_bytes": {
+   "B040.md": [
+    56846,
+    60825
+   ]
+  },
+  "steps": [
+   "plan/duplicate: PLAN-ATOM B040 pulse: duplicate (flash is the picture cue, r2-D2); atom file, no EXEC row",
+   "plan/duplicate: PLAN-ATOM B040 pulse: duplicate (flash is the picture cue, r2-D2); atom file, no EXEC row",
+   "plan/duplicate: PLAN-ATOM B040 pulse: duplicate (flash is the picture cue, r2-D2); atom file, no EXEC row"
+  ],
+  "stage": "plan",
+  "status": "duplicate",
+  "what": "PLAN-ATOM B040 pulse: duplicate (flash is the picture cue, r2-D2); atom file, no EXEC row",
+  "enqueued_at": 1797057718.7468972
+ },
+ {
+  "job_id": "SKEL-FIX-B062",
+  "author": "ravi",
+  "files": [
+   "context/B062.md",
+   "context/reports/SKEL-FIX-B062.md",
+   "jobs/ctx/5319.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 49,
+  "beat_bytes": {
+   "B062.md": [
+    0,
+    19965
+   ],
+   "SKEL-FIX-B062.md": [
+    4207,
+    5401
+   ]
+  },
+  "steps": [
+   "verify/done: SKEL-FIX-B062 recheck: already landed (299cd43a, 600f805), gap 0.650 pace 5.02 on current staging; job file restored to done",
+   "verify/done: SKEL-FIX-B062 recheck: already landed (299cd43a, 600f805), gap 0.650 pace 5.02 on current staging; job file restored to done",
+   "verify/done: SKEL-FIX-B062 recheck: already landed (299cd43a, 600f805), gap 0.650 pace 5.02 on current staging; job file restored to done"
+  ],
+  "stage": "verify",
+  "status": "done",
+  "what": "SKEL-FIX-B062 recheck: already landed (299cd43a, 600f805), gap 0.650 pace 5.02 on current staging; job file restored to done",
+  "enqueued_at": 1797057768.2078073
+ },
+ {
+  "job_id": "REVIEW-N-N-409",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2543.md",
+   "jobs/ctx/2544.md",
+   "jobs/ctx/2545.md",
+   "jobs/ctx/2546.md",
+   "jobs/ctx/2547.md",
+   "jobs/ctx/2548.md",
+   "jobs/ctx/2572.md",
+   "jobs/ctx/2577.md"
+  ],
+  "lines_added": 75,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [
+   "verify/needs-target: GATE-BATCH-0144 flip: 8 REVIEW-N rows (2543-2548,2572,2577) -> needs-target, no file holds their N claims",
+   "verify/needs-target: GATE-BATCH-0144 flip: 8 REVIEW-N rows (2543-2548,2572,2577) -> needs-target, no file holds their N claims",
+   "verify/needs-target: GATE-BATCH-0144 flip: 8 REVIEW-N rows (2543-2548,2572,2577) -> needs-target, no file holds their N claims"
+  ],
+  "stage": "verify",
+  "status": "needs-target",
+  "what": "GATE-BATCH-0144 flip: 8 REVIEW-N rows (2543-2548,2572,2577) -> needs-target, no file holds their N claims",
+  "enqueued_at": 1797057889.0290575
+ },
+ {
+  "job_id": "REVIEW-RECIPE-HADI-B080",
+  "author": "ravi",
+  "files": [
+   "context/B080.md",
+   "jobs/ctx/3049.md",
+   "jobs/ctx/5907.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B080.md": [
+    0,
+    18404
+   ]
+  },
+  "steps": [
+   "review/done: review RECIPE-HADI-B080: effective yes, 3 new/1 dup, 5 ok/0 wrong, gaps_closed 2, hadi=True; 3049 done",
+   "review/done: review RECIPE-HADI-B080: effective yes, 3 new/1 dup, 5 ok/0 wrong, gaps_closed 2, hadi=True; 3049 done",
+   "review/done: review RECIPE-HADI-B080: effective yes, 3 new/1 dup, 5 ok/0 wrong, gaps_closed 2, hadi=True; 3049 done"
+  ],
+  "stage": "review",
+  "status": "done",
+  "what": "review RECIPE-HADI-B080: effective yes, 3 new/1 dup, 5 ok/0 wrong, gaps_closed 2, hadi=True; 3049 done",
+  "enqueued_at": 1797057952.14129
+ },
+ {
+  "job_id": "SWEEP-0202",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/CLOCK.md",
+   "context/STATS.csv",
+   "context/completeness.py",
+   "context/gitq.py",
+   "context/jobguard.py",
+   "context/jobs_repair.py",
+   "context/jobviews.py",
+   "context/push_jobs.py",
+   "context/pusher.py",
+   "hq/NOEMA_NEXT.md",
+   "plan/atoms/ATOM-B045-2.md",
+   "plan/atoms/ATOM-B045-3.md",
+   "plan/atoms/ATOM-B050-1.md",
+   "plan/atoms/ATOM-B050-2.md"
+  ],
+  "lines_added": 486,
+  "lines_removed": 110,
+  "beat_bytes": {
+   "CLOCK.md": [
+    7372,
+    37821
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 15 drifted text files"
+ }
+]

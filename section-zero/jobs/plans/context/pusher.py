@@ -27,6 +27,7 @@ Each cycle:
   report a separate remaining pool in CALLERS.log.
 Log: hidden_files/gitq/LOG.md (commits, calls, remaining, queue depth).
 """
+import sys as _s0, os as _o0; _s0.path.insert(0, _o0.path.dirname(_o0.path.realpath(__file__)))
 import sys, os, re, json, time, glob, hashlib, difflib, subprocess, tempfile, datetime, base64
 HERE = os.path.dirname(os.path.realpath(__file__))
 sys.path.insert(0, HERE)
@@ -246,7 +247,11 @@ def merge_moved(api, old_head, new_head, groups, rem):
         if rel.startswith('jobs/ctx/'):
             rt, lt = theirs.decode(errors='replace'), local.decode(errors='replace')
             if fmval(rt, 'owner') and fmval(rt, 'owner') != fmval(lt, 'owner') and fmval(rt, 'status') in ('claimed', 'running', 'done', 'done-unreviewed'):
-                open(p, 'wb').write(theirs); log_line(f'LOST {rel}: {fmval(rt, "owner")} committed first, kept theirs')
+                import jobguard  # FIX-OVERWRITE-0151: newest wins by full `updated`, body never stripped
+                if jobguard.guarded_write(p, rt, 'pusher.merge_moved'):
+                    log_line(f'LOST {rel}: {fmval(rt, "owner")} committed first and newer, kept theirs')
+                else:
+                    log_line(f'KEPT {rel}: theirs ({fmval(rt, "owner")}) older/undated than local, local stands')
             continue
         base = cache_get(api, rem.get(rp)) or b''
         with tempfile.TemporaryDirectory() as d:

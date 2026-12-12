@@ -116,6 +116,11 @@ def main():
           f'orphan STATS files {len(orphans)} {orphans} · duplicates marked {len(dups)} {dups}')
 
 def from_list():
+    """RETIRED by FIX-OVERWRITE-0151 (2026-12-12 01:55 EST): this bridge compared only HH:MM
+    (no date), so yesterday's list lines beat today's files and reset 3093 (01:12:56) and 2161
+    (01:43:54) to pending with the body replaced by one list line. CTX_JOBLIST.md is a generated
+    VIEW of the job files; it is never newer than a file. Kept only for the record."""
+    print('from-list: RETIRED (FIX-OVERWRITE-0151) — the list is a view of the job files, never a source'); return
     """BRIDGE (until every writer uses job files): copy state changes made in CTX_JOBLIST.md
     since migration into the job files. Never removes a review block; a reviewed job stays done."""
     changed = []
@@ -145,6 +150,9 @@ def from_list():
     print(f'from-list: {len(changed)} job files updated {changed[:30]}')
 
 def import_stats():
+    """RETIRED by FIX-OVERWRITE-0151: re-attached placeholder STATS rows (SKEL-B097a -> 3576, 3x)
+    after reviewers/TLDR removed them. Review blocks are written by reviewers into job files only."""
+    print('import-stats: RETIRED (FIX-OVERWRITE-0151) — STATS.csv is a view, never a source'); return
     """BRIDGE: a STATS.csv row written the old way (by a worker briefed before 15:26) whose job
     has no review block in any job file gets attached. Never strips or overwrites a review block."""
     global STATS_COLS
@@ -169,4 +177,7 @@ def import_stats():
 if __name__ == '__main__':
     if '--from-list' in sys.argv: from_list()
     if '--import-stats' in sys.argv: import_stats()
-    if not ({'--from-list', '--import-stats'} & set(sys.argv)): main()
+    if not ({'--from-list', '--import-stats'} & set(sys.argv)):
+        # FIX-OVERWRITE-0151: main() rewrites EVERY job file from the list/STATS views; one-off 15:19 migration only
+        if '--force-migration' not in sys.argv: print('jobs_repair main: refused (one-off migration; pass --force-migration)'); sys.exit(1)
+        main()

@@ -47,6 +47,17 @@ def _key(job_id, msg, files):
     return hashlib.sha1(f'{job_id}\0{msg}\0{h.hexdigest()}'.encode()).hexdigest()
 
 def enqueue(job_id, msg, author, files):
+    # FIX-0158 (Context): a directory path in a queued entry crashed the pusher
+    # (IsADirectoryError 01:55, all commits stalled). Expand directories to their files.
+    _ex = []
+    for f in files:
+        p = f if os.path.isabs(f) else os.path.join(os.getcwd(), f)
+        if os.path.isdir(p):
+            for d, _, fs in os.walk(p):
+                _ex += [os.path.join(d, x) for x in fs if not x.endswith('.pyc')]
+        else:
+            _ex.append(f)
+    files = _ex
     e = {'ts': time.time(), 'job_id': job_id, 'msg': msg, 'author': author,
          'files': sorted({rel(f) for f in files})}
     e['key'] = _key(job_id, msg, e['files'])

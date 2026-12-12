@@ -80,9 +80,9 @@ def build():
 def main():
     # TRANSITION BRIDGE (remove once no worker briefed before 15:26 is alive): pull old-style
     # list flips and STATS rows into the job files before regenerating the views.
-    if '--check' not in sys.argv and '--no-bridge' not in sys.argv:
-        import subprocess
-        subprocess.run([sys.executable, P + 'context/jobs_repair.py', '--from-list', '--import-stats'], check=True)
+    # FIX-OVERWRITE-0151 (2026-12-12 01:55 EST): the 15:26 TRANSITION BRIDGE (jobs_repair --from-list
+    # --import-stats) is removed: it reset newer job files from stale list lines (HH:MM compare, no date)
+    # and re-attached placeholder STATS rows. The views are generated FROM the files, never back into them.
     jl, sc, rows, stats = build()
     old_rows = set(l.strip() for l in open(P + 'CTX_JOBLIST.md') if re.match(r'^\|\s*\d{3,4}\s*\|', l))
     old_stats = [dict(r) for r in csv.DictReader(open(P + 'context/STATS.csv'))]
@@ -94,7 +94,13 @@ def main():
     if so != sn:
         print('  only old:', [k for k in so if k not in sn][:10]); print('  only new:', [k for k in sn if k not in so][:10])
     if '--check' in sys.argv: return
-    lost = [k for k in so if k[0] not in {n[0] for n in sn}]
+    def _ph(r):  # placeholder STATS row (template block of a reviewer who died, L-045): allowed to drop
+        z = lambda v: str(v or '0').strip().strip('"\'') in ('0', '0.0', '')
+        if 'provisional' in str(r.get('reviewer', '')).lower(): return True  # SWEEP-0135-C removed provisional blocks; never resurrect
+        return z(r.get('minutes')) and z(r.get('verified_ok')) and z(r.get('verified_wrong')) and z(r.get('new_items'))
+    _phjobs = {r['job'] for r in old_stats if _ph(r)}
+    lost = [k for k in so if k[0] not in {n[0] for n in sn} and k[0] not in _phjobs]
+    if _phjobs - {n[0] for n in sn}: print('dropping placeholder STATS rows:', sorted(_phjobs - {n[0] for n in sn})[:10])
     if lost or len(rows) < len(old_rows):
         print('REFUSING to write: STATS rows would be lost or job rows lost; fix job files first', lost[:5]); sys.exit(1)
     os.makedirs(BACK, exist_ok=True); ts = datetime.datetime.now().strftime('%H%M%S')

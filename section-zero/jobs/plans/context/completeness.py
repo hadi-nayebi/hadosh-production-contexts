@@ -9,7 +9,9 @@ SCORING RULES v2 — 11 requirement rows, keys = Dashboard tree.py REQ keys (eve
   several headings with the same first word are joined. A "row" = a markdown table data row
   (not header / --- separator) or a '- ' bullet; rows containing TODO / TBD / 'pending CPT' are
   not counted. A heading alone NEVER counts. Each row: True (met) / False / None (n/a).
-    clock     CLOCK section with a row citing CLOCK.md AND a measured time (xxx.xx); 'has no row' = not met
+    clock     CLOCK.md (the authority) has a row for this beat id with a measured cut start AND end, and the beat's
+              CLOCK section cites CLOCK.md; CLOCK.md 'not in cut - no cut clock' = n/a (neither met nor blocking);
+              a beat-file line naming CLOCK.md + any number never passes on its own (CTX-SCORER-CLOCK 2026-12-12)
     cut       EVENTS section has >=5 table rows                         (cut every 0.5 s)
     frames    >=3 lines citing our player frames (CTX-P- / P frame / ours@ / jobs/CTX-P)
               n/a after B040 (nothing of ours built to frame)
@@ -132,7 +134,7 @@ def _rowlines(lines):
 
 CEREMONY_BUILT = {'concepts', 'assets', 'handoff'}
 BLOCK_RX = re.compile(r'BLOCKS PLAN|before PLAN|needs Hadi decision', re.I)
-CLOSED_RX = re.compile(r'closed|resolved|✅|DECIDED', re.I)
+CLOSED_RX = re.compile(r'\[x\]|(?<!un)(?<!not )\b(closed|resolved)\b|✅|DECIDED', re.I)
 
 
 def resolve(path_or_id):
@@ -152,15 +154,34 @@ def needed_rows(n):
 # 'plan-ready' beats still had 4-13 open gaps[]/open_questions[]/OPEN lines elsewhere in the file,
 # and the hand-kept front-matter gaps_open (27 for B036) matched nothing. Now: every unclosed gap
 # line anywhere in the file blocks, unless it explicitly hands the choice to PLAN or says non-blocking.
-GAP_LINE_RX = re.compile(r'^\s*[-*]\s*(\*\*)?(gaps\[\d+\]|open_questions\[\d+\]|OPEN\b)', re.I)
-NONBLOCK_RX = re.compile(r'PLAN must decide|PLAN decides|non-blocking', re.I)
+GAP_LINE_RX = re.compile(r'^\s*[-*]\s*(\[ \]\s*)?(\*\*)?(gaps\[[^\]]*\]|gaps\*{0,2}\s*:|open_questions(\[[^\]]*\])?|OPEN\b)'
+                         r'|^\s*[-*]\s*\[ \]|^\s*[-*]\s*\*\*[^*]*\bOPEN\b[^*]*\*\*', re.I)
+NONBLOCK_RX = re.compile(r'PLAN must|PLAN decides|decide with PLAN|flag for PLAN|non-blocking|\bH2\b|chat wording verified in transcript', re.I)
+# SWEEP-0135-D (2026-12-12 01:40): word-bounded close words — the old CLOSED_RX matched 'unresolved' and 'not closed'
+# as CLOSED; '[x]' checkboxes count as closed.
+CLOSED_WB_RX = re.compile(r'\[x\]|(?<!un)(?<!not )\b(closed|resolved)\b|✅|DECIDED', re.I)
+NOT_A_GAP_RX = re.compile(r'^[-*]\s*(\*\*)?(CORRECTED|idea\.|verdict|gaps_closed)', re.I)
 
 
 def open_gap_lines(text):
-    seen, out = set(), []
+    """SWEEP-0135-D (2026-12-12 01:40): every bullet inside a '## GAPS…' / '## … OPEN QUESTIONS' section
+    is a gap line, plus keyed gap bullets anywhere (gaps[N] incl. non-numeric ids like gaps[P-1], 'gaps:',
+    open_questions, OPEN, '[ ]', '**key OPEN**'). The old regex only saw gaps[<digits>] / open_questions[<digits>] /
+    OPEN, so plain '- C pass … still owed' bullets under ## GAPS were invisible and B049/B050 read plan-ready
+    while their own reviews said FAIL. AUDIO 'gaps' = silence measurements, not open items, so skipped there."""
+    seen, out, in_gaps, in_audio = set(), [], False, False
     for l in text.splitlines():
-        if GAP_LINE_RX.match(l) and not CLOSED_RX.search(l) and not NONBLOCK_RX.search(l):
-            k = l.strip()[:120]
+        if l.startswith('## '):
+            h = l[3:].split('(')[0].upper()
+            in_gaps = 'GAP' in h or 'OPEN QUESTION' in h
+            in_audio = h.strip().startswith('AUDIO')
+            continue
+        t = l.strip()
+        if not t.startswith(('- ', '* ')) or t.startswith('- {') or NOT_A_GAP_RX.match(t):
+            continue
+        keyed = bool(GAP_LINE_RX.match(l)) and not in_audio
+        if (in_gaps or keyed) and not CLOSED_WB_RX.search(l) and not NONBLOCK_RX.search(l):
+            k = t[:120]
             if k not in seen:
                 seen.add(k); out.append(l)
     return out
@@ -173,6 +194,32 @@ def needed_gaps(text, sec):
     return max(old, len(open_gap_lines(text)))
 
 
+_CLOCK_AUTH = None
+
+
+def clock_authority():
+    """{beat_id: 'measured' | 'na'} from plans/context/CLOCK.md table rows (CTX-SCORER-CLOCK).
+    measured = cut start and cut end cells both hold a measured time; na = 'not in cut'. A beat with both
+    a measured row and an n/a row counts as measured."""
+    global _CLOCK_AUTH
+    if _CLOCK_AUTH is None:
+        _CLOCK_AUTH = {}
+        try:
+            lines = open(CTX + 'CLOCK.md', encoding='utf-8', errors='replace').read().splitlines()
+        except OSError:
+            lines = []
+        for l in lines:
+            m = re.match(r'^\|\s*(B\d{3}[a-z]?)\s*\|([^|]*)\|([^|]*)\|', l.strip())
+            if not m:
+                continue
+            bid, start, end = m.group(1), m.group(2), m.group(3)
+            if re.search(r'not in cut', start, re.I):
+                _CLOCK_AUTH.setdefault(bid, 'na')
+            elif re.search(r'\b\d{1,3}\.\d+', re.sub(r'~~[^~]*~~', '', start)) and re.search(r'\b\d{1,3}\.\d+', end):  # 1-3 digits: B001-B003 cut times are < 10 s (CTX-CLK-B001-B035)
+                _CLOCK_AUTH[bid] = 'measured'
+    return _CLOCK_AUTH
+
+
 def detail(path):
     path = resolve(path)
     beat = os.path.basename(path)[:-3]
@@ -183,7 +230,19 @@ def detail(path):
     coll = fm.get('collection', '')
     g = lambda k: sec.get(k, [])
     met = {}
-    met['clock'] = any('CLOCK.md' in l and re.search(r'\d{2,3}\.\d+', l) and not re.search(r'has no|missing|not measured', l, re.I) for l in g('CLOCK'))
+    # CTX-SCORER-CLOCK (2026-12-12): the clock is checked against the AUTHORITY file, not the beat file's wording.
+    # Old rule (any line naming CLOCK.md + any decimal) passed B094a on "CLOCK.md covers only B036-B050" + an estimate.
+    # met  = CLOCK.md has a row for this beat id with a measured cut start AND end, and the beat's CLOCK section cites CLOCK.md.
+    # None = CLOCK.md marks the beat 'not in cut — no cut clock' (clock N/A: neither met nor blocking; clock_note says so).
+    # False = anything else (no CLOCK.md row, or the beat file never cites it).
+    auth = clock_authority().get(beat)
+    cites = any('CLOCK.md' in l and not re.search(r'has no|missing|not measured', l, re.I) for l in g('CLOCK'))
+    if auth == 'na':
+        met['clock'], clock_note = None, 'not in cut (CLOCK.md) - clock n/a'
+    else:
+        met['clock'] = auth == 'measured' and cites
+        clock_note = 'CLOCK.md measured row' + ('' if cites else ', beat file does not cite CLOCK.md') if auth == 'measured' \
+            else 'no measured row in CLOCK.md'
     tab_rows = sum(1 for l in g('EVENTS') if l.strip().startswith('|') and not re.match(r'^\|[\s\-:|]+\|?$', l.strip()) and not re.match(r'^\|\s*event\s*\|', l.strip(), re.I))
     met['cut'] = tab_rows >= 5
     ours = len(re.findall(r'CTX-P-|P frame|ours@|our frames|jobs/CTX-P', text, re.I))
@@ -214,7 +273,7 @@ def detail(path):
             'gaps_open': gaps, 'plan_ready': not need_missing and ngaps == 0,
             'needed_missing': need_missing, 'needed_gaps': ngaps,
             'ceremony_missing': [k for k in REQS if met[k] is False and k not in need_missing],
-            'checked': len(re.findall(r'maturity:\s*checked', text)),
+            'checked': len(re.findall(r'maturity:\s*checked', text)), 'clock_note': clock_note,
             'live': n <= LIVE_LAST, 'built': n <= BUILT_LAST}
 
 

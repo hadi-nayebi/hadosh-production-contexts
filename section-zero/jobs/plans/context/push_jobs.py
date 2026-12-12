@@ -8,6 +8,7 @@
          committed first), it pulls and retries once; a file whose remote copy was claimed by
          someone else in between is NOT overwritten (first commit wins) and is reported.
 Remote path: section-zero/jobs/plans/jobs/ctx/<row>.md . Text only, never the video branch."""
+import sys as _s0, os as _o0; _s0.path.insert(0, _o0.path.dirname(_o0.path.realpath(__file__)))
 import sys, os, re, glob, hashlib, base64, json
 sys.path.insert(0, os.path.expanduser('~/workspace/custom-connectors/custom.github-pat/bin'))
 import gh
@@ -61,9 +62,10 @@ def pull(tree=None):
         rd = get_blob(sha).decode()
         if ld is not None:
             lt = ld.decode()
-            if fmval(lt, 'updated') >= fmval(rd, 'updated'): continue
             if fmval(lt, 'owner') == 'ravi' and fmval(lt, 'status') in ('claimed', 'running') and fmval(rd, 'owner') != 'noema': continue
-        open(loc, 'w').write(rd); got.append(os.path.basename(loc))
+        import jobguard  # FIX-OVERWRITE-0151: full-date newest-wins (old check was a string compare), body never stripped
+        if not jobguard.guarded_write(loc, rd, 'push_jobs.pull'): continue
+        got.append(os.path.basename(loc))
     open(LAST, 'w').write(head)
     print(f'pull: {len(got)} job files updated from {BR}@{head[:7]} {got[:20]}')
     return got
@@ -83,7 +85,8 @@ def push(msg):
             if rel in tree and '/jobs/ctx/' in rel and (only is None or rel in only):
                 rd = get_blob(tree[rel]).decode()
                 if fmval(rd, 'owner') == 'noema' and fmval(rd, 'status') in ('claimed', 'running') and fmval(data.decode(), 'owner') != 'noema':
-                    lost.append(os.path.basename(loc)); open(loc, 'w').write(rd); continue
+                    import jobguard
+                    if jobguard.guarded_write(loc, rd, 'push_jobs.push'): lost.append(os.path.basename(loc)); continue
             changes.append({'path': rel, 'mode': '100644', 'type': 'blob', 'content': data.decode()})
         if not changes: print('push: nothing to push', 'lost to noema:', lost); return
         for k in range(6):  # re-base the same change set on a moving branch (mirror commits often)
