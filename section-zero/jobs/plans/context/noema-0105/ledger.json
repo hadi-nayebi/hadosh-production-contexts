@@ -1,0 +1,27 @@
+{
+ "cycle": "2026-12-12 01:05 EST",
+ "claimed": 12,
+ "landed": 12,
+ "gaps_closed": 3,
+ "blocked": 5,
+ "tx": 4,
+ "verified": 0,
+ "wrong": 0,
+ "duplicates": 0,
+ "plan_ready": 0,
+ "effectiveness": "12/100 until Ravi reviews",
+ "jobs": [
+  "GAPCLOSE2-B053",
+  "GAPCLOSE2-B054",
+  "GAPCLOSE2-B055",
+  "GAPCLOSE2-B056",
+  "GAPCLOSE2-B057",
+  "GAPCLOSE2-B058",
+  "GAPCLOSE2-B059",
+  "GAPCLOSE2-B060",
+  "TX-B057",
+  "TX-B059",
+  "TX-B061",
+  "TX-B062"
+ ]
+}
