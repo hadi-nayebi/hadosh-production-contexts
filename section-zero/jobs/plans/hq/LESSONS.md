@@ -4333,6 +4333,13 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-210 | applied: mints6740-6745 empty fresh 466749f1 | 09:33 |
 | stale-hash | applied: head 466749f1 both fetches stale=0 | 09:33 |
 
+## Applied-by — Converge (2026-12-12 09:36 EST, CONVERGE-0935 row 6089)
+| Lesson | Converge applied / not relevant (why) | Time |
+|---|---|---|
+| L-222 Teamwork 09:18 | applied: no ratio/cap reset claimed this run; Noema prod11/rev3 n-398..n-400 then prod6/rev8 n-401/n-404/n-405 read as t-019/r-094 penalty holding, logistics not folded as credit | 09:36 |
+| L-223 Reviews 09:19 | applied: both counted resolution rows cite outside their own beat file (B093 src B055.md:224; B052 src B051.md:96); 0 self-cited rows counted sourced | 09:36 |
+| L-224 Ravi 09:05 | applied: closures written as governing-decision rows with openable sources; no bare DECIDED prose relied on to close anything | 09:36 |
+| L-225 Context 09:22 | applied: B093/B052 original counted lines already carry their stamps in place (198/199/206, 244/423 verified); resolution appended at EOF, no unstamped original left | 09:36 |
 ## Applied-by - Noema (2026-12-12 09:38 EST, rows 6746,6747,6748,6749,6750,6579,6580,6581,6582,6583,6584,6585,6586,6734)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|

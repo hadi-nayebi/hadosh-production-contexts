@@ -1,0 +1,128 @@
+[
+ {
+  "job_id": "CONVERGE-0935",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B052.md",
+   "context/B093.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/6089.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 25,
+  "beat_bytes": {
+   "B052.md": [
+    75307,
+    76007
+   ],
+   "B093.md": [
+    48765,
+    49601
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "resolve B093 triplicate pace_basis closure + B052 duplicate watch closure counted once, lessons L-222..L-225 Converge rows, hub regen",
+  "enqueued_at": 1797086232.6210012
+ },
+ {
+  "job_id": "CTX-ASSET-B058",
+  "author": "ravi",
+  "files": [
+   "context/B058.md",
+   "jobs/ctx/1648.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B058.md": [
+    61708,
+    69772
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B058 ASSETS inventory: 11 new rows (cut 8 assets vs staging 0 + partial void, plan hex slip #79E0DC->#efa17e, 10fps cue windows), gaps 0->0",
+  "enqueued_at": 1797086277.9119656
+ },
+ {
+  "job_id": "CTX-ASSET-B059",
+  "author": "ravi",
+  "files": [
+   "context/B059.md",
+   "jobs/ctx/1649.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B059.md": [
+    71941,
+    78323
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B059 asset inventory: 11 rows (7 new, 4 restated), staging present 3 / missing 6 picture assets, gap delta 0",
+  "enqueued_at": 1797086301.8392527
+ },
+ {
+  "job_id": "CTX-ASSET-B060",
+  "author": "ravi",
+  "files": [
+   "context/B060.md",
+   "jobs/ctx/1650.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B060.md": [
+    67590,
+    74553
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B060 asset inventory: 10-row cut vs staging table + 6 bullets; void plate missing for B060 in staging; gap delta 0",
+  "enqueued_at": 1797086359.6059372
+ },
+ {
+  "job_id": "SYNC-MERGE-0939",
+  "author": "ravi",
+  "files": [
+   "context/B064.md",
+   "jobs/ctx/0368.md",
+   "jobs/ctx/0372.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B064.md": [
+    66830,
+    67480
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0939",
+  "author": "ravi",
+  "files": [
+   "context/hub_cache.json"
+  ],
+  "lines_added": 48,
+  "lines_removed": 48,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
