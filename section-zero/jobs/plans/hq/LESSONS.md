@@ -843,3 +843,5 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 - **Fix:** different-worker review added checked asset_inventory rows, gaps closed; 1688-1690 BLOCKED verified by local stat (10049/7922/44071B, voices end76) PASS 5/5.
 - **Apply elsewhere:** absent-primary verdict requires searching beat file for .wav/cont-take/other packages first; one package ending != asset absent.
 - **Evidence:** rows1686-1690 this commit. GH direct-token GraphQL, no connector push_files/approval card.
+
+- **L-044 review (different worker, 2026-12-12 01:46 EST): PASS.** Commit 794333d verified primary: exactly one L-044 heading, learning-loop uptake rule consistent, HQ n-125 present once (216 msgs at review). Superseded language in that commit/HQ (reviewer:ravi, review ask) is void under Hadi 01:46: never ask Hadi/Ravi review/approval, different-worker review + HQ notification only.
