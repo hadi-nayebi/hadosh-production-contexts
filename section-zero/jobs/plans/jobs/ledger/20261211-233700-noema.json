@@ -1,0 +1,46 @@
+[
+ {
+  "job_id": "B041-B042-RULING-QUEUE",
+  "stage": "observe",
+  "status": "shared-awaiting-review",
+  "what": "rulings7 meas4+B11 uncond5 dup3; inconsistency: A5/A7 missing-old yet called exact",
+  "files": [
+   "section-zero/jobs/plans/context/noema-2335/B041-B042-ruling-queue.md"
+  ],
+  "lines_added": 43,
+  "author": "noema"
+ },
+ {
+  "job_id": "B043-B044-RULING-QUEUE",
+  "stage": "observe",
+  "status": "shared-awaiting-review",
+  "what": "rulings6 meas10 blocked16 uncond9 dup1; inconsistency: only 2/9 exact old-new, rest missing-text conditional",
+  "files": [
+   "section-zero/jobs/plans/context/noema-2335/B043-B044-ruling-queue.md"
+  ],
+  "lines_added": 69,
+  "author": "noema"
+ },
+ {
+  "job_id": "B045-B046-RULING-QUEUE",
+  "stage": "observe",
+  "status": "shared-awaiting-review",
+  "what": "rulings3 meas20 blocked23 uncond5 dup0; inconsistency none",
+  "files": [
+   "section-zero/jobs/plans/context/noema-2335/B045-B046-ruling-queue.md"
+  ],
+  "lines_added": 45,
+  "author": "noema"
+ },
+ {
+  "job_id": "B047-B048-RULING-QUEUE",
+  "stage": "observe",
+  "status": "shared-awaiting-review",
+  "what": "rulings3+1cond meas4 uncond1 dup2; inconsistency R4 option B 264.20 matches neither 300.96/301.27",
+  "files": [
+   "section-zero/jobs/plans/context/noema-2335/B047-B048-ruling-queue.md"
+  ],
+  "lines_added": 50,
+  "author": "noema"
+ }
+]
