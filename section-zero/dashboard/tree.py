@@ -22,6 +22,25 @@ REQ_LABEL = {}
 import sys
 sys.path.insert(0, os.path.expanduser('~/workspace/section-zero/polish/plans/context'))
 from completeness import score_beat, REQS, REQ_LABEL, UNITS, unit_of
+# v65: score_beat + decisions re-scored 124 beat files per collect (tree 204s).
+# Per-beat result cached by (beat file, completeness.py, decisions.py, CLOCK.md)
+# mtimes — changed input = miss, never stale.
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import panelcache as _PC
+_CTXD = os.path.expanduser('~/workspace/section-zero/polish/plans/context')
+_SCORE_EXTRA = (_CTXD + '/completeness.py', _CTXD + '/decisions.py', _CTXD + '/CLOCK.md')
+def _score_cached(p):
+    def _one():
+        sc = score_beat(p)
+        try:
+            dc = _sd(p)
+            dc = dc and {'rows': dc['rows'], 'score': dc['score'], 'arc_steps': dc.get('arc_steps', [])}
+        except Exception:
+            dc = None
+        return {'rows': sc['rows'], 'score': sc['score'], 'plan_ready': sc['plan_ready'],
+                'gaps_open': sc['gaps_open'], 'dec': dc}
+    return _PC.cached('beatscore', _PC.file_key(p, _SCORE_EXTRA), _one)
 REQ = [(k, REQ_LABEL[k], [], None) for k in REQS]
 LINK = 'https://github.com/hadi-nayebi/hadosh-production-contexts/blob/muse/sz-jobs/section-zero/jobs/plans/context/'
 PRE = 'section-zero/jobs/plans/context/'
@@ -53,17 +72,14 @@ def build(ctx_dir, root_json, final_script, remote_tree, now_hm):
             d.update({'exists': False, 'rows': {k: False for k in REQS}, 'score': 0, 'synced': None if not tree_ok else False})
         else:
             raw = open(p, 'rb').read()
-            sc = score_beat(p)
-            try:
-                dc = _sd(p)
-            except Exception as e:
-                dc = None
+            sc = _score_cached(p)
+            dc = sc.get('dec')
             fm = dict(re.findall(r'^(\w+):\s*"?([^"\n]*)', raw.decode('utf-8', 'replace').split('---\n', 2)[1] if raw.decode('utf-8', 'replace').startswith('---') else '', re.M))
             d.update({'exists': True, 'rows': sc['rows'], 'score': sc['score'], 'plan_ready': sc['plan_ready'],
                       'passes_done': int(fm.get('passes_done') or 0), 'gaps_open': sc['gaps_open'],
                       'updated': fm.get('updated'), 'bytes': len(raw),
                       'synced': None if not tree_ok else remote_tree.get(PRE + bid + '.md') == blob_sha(raw),
-                      'dec': dc and {'rows': dc['rows'], 'score': dc['score'], 'arc_steps': dc.get('arc_steps', [])}})
+                      'dec': dc})
         beats_out[bid] = d; order.append(bid)
     def agg(ids):
         bs = [beats_out[i] for i in ids]

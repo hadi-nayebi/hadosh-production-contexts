@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 62
+VERSION = 66
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
@@ -55,6 +55,8 @@ VIDEO = 'muse/section-zero-polish'
 ROOT_PATH = 'section-zero/muse-polish/system/scenes/section-zero-b001-035.final.json'
 FRAG_DIR = 'section-zero/muse-polish/system/scenes/section-zero'
 TZ = datetime.timezone(datetime.timedelta(hours=-5))
+sys.path.insert(0, OUTDIR)
+import panelcache as _PC  # v65 per-file parse cache (mtime-keyed, exact)
 NOW = datetime.datetime.now(TZ)
 import time as _time; T0 = _time.time()
 sys.path.insert(0, HOME + '/workspace/custom-connectors/custom.github-pat/bin')
@@ -198,10 +200,9 @@ def jobfile_status():
     if _JF_STATUS is not None: return _JF_STATUS
     _JF_STATUS = {}
     try:
-        for _f in glob.glob(P + '/jobs/ctx/*.md'):
-            _h = open(_f, errors='ignore').read(1200)
-            _i = re.search(r'^id:\s*(\S+)', _h, re.M); _s = re.search(r'^status:\s*(\S+)', _h, re.M)
-            if _i and _s: _JF_STATUS[_i.group(1)] = _s.group(1)
+        for _r in _job_records():
+            if _r.get('s_id') and _r.get('s_status'):
+                _JF_STATUS[_r['s_id']] = _r['s_status']
     except Exception: _JF_STATUS = {}
     return _JF_STATUS
 
@@ -264,14 +265,14 @@ def jobfiles():
         age = NOW.timestamp() - os.path.getmtime(cache)
         try: last_try = json.load(open(attempt_f))['ts']
         except Exception: last_try = 0
-        if age < 420 or (NOW.timestamp() - last_try) < 600:
+        if age < 900 or (NOW.timestamp() - last_try) < 600:  # v65: headline counts come from the live scan now; jobstats only rail/ghost, reuse 15 min (stale-flagged >4) instead of burning the refresh budget
             d = json.load(open(cache)); r = None
             stale_from = hm(mtime(cache)) if age > 240 else None
         else: raise FileNotFoundError
     except Exception:
         try:
             json.dump({'ts': NOW.timestamp()}, open(attempt_f, 'w'))
-            r = subprocess.run([sys.executable, C + '/jobstats.py', '--json'], capture_output=True, text=True, timeout=40)
+            r = subprocess.run([sys.executable, C + '/jobstats.py', '--json'], capture_output=True, text=True, timeout=25)  # v65 cap
             if r.returncode != 0: raise RuntimeError('jobstats.py rc=%d: %s' % (r.returncode, r.stderr[-200:]))
             d = json.loads(r.stdout); open(cache, 'w').write(r.stdout)
         except subprocess.TimeoutExpired:
@@ -295,16 +296,27 @@ def jobfiles():
             'source': {'file': 'plans/context/jobstats.py --json (job files)', 'read_at': hm(NOW), 'stale_since': stale_from}}
 
 
+_READY_MEMO = None
 def _computed_ready():
-    """Plan readiness COMPUTED by plans/context/completeness.py (GATE-1854) — never STATS.csv's plan_ready column."""
+    """Plan readiness COMPUTED by plans/context/completeness.py (GATE-1854) — never STATS.csv's plan_ready column.
+    v65: was re-scoring 124 beat files in stats AND beats (~96s+78s); per-beat
+    result cached by (beat file, completeness.py, CLOCK.md) mtimes, memoized per run."""
+    global _READY_MEMO
+    if _READY_MEMO is not None: return _READY_MEMO
     try:
         import sys as _s, glob as _g, re as _r
         _s.path.insert(0, os.path.expanduser('~/workspace/section-zero/polish/plans/context'))
         import completeness as _cp
-        return {d['beat'] for d in (_cp.detail(f) for f in _g.glob(_cp.CTX + 'B*.md')
-                if _r.match(r'B\d', os.path.basename(f)) and '-ALT-' not in f) if d['plan_ready']}
+        _extra = (C + '/completeness.py', C + '/CLOCK.md')
+        def _one(f):
+            d = _cp.detail(f)
+            return {'beat': d['beat'], 'plan_ready': bool(d['plan_ready'])}
+        _READY_MEMO = {d['beat'] for d in (_PC.cached('ready', _PC.file_key(f, _extra), lambda f=f: _one(f))
+                        for f in _g.glob(_cp.CTX + 'B*.md')
+                        if _r.match(r'B\d', os.path.basename(f)) and '-ALT-' not in f) if d['plan_ready']}
     except Exception:
-        return set()
+        _READY_MEMO = set()
+    return _READY_MEMO
 
 # ---------------- STATS.csv ----------------
 def num(x):
@@ -457,7 +469,13 @@ def live():
                 try:
                     _k = f'/repos/{REPO}/branches/muse/sz-next'
                     _GH_CACHE.pop(_k, None)
-                    _sb = gh('GET', _k); _sc = _sb['commit']['commit']
+                    # v64: the forced recheck read /branches and still got 95b2218 at 12:50
+                    # while git/ref said 2b89d5e (landed 12:37:55). Recheck through the ref.
+                    _rk = f'/repos/{REPO}/git/ref/heads/muse/sz-next'
+                    _GH_CACHE.pop(_rk, None)
+                    _rs = gh('GET', _rk)['object']['sha']
+                    _sc = gh('GET', f'/repos/{REPO}/git/commits/{_rs}')
+                    _sb = {'commit': {'sha': _rs, 'commit': _sc}}; _sc = _sb['commit']['commit']
                     _st = datetime.datetime.fromisoformat(_sc['committer']['date'].replace('Z', '+00:00')).astimezone(TZ)
                     staging.update({'head': _sb['commit']['sha'][:7], 'head_time': hm(_st),
                                     'head_msg': _sc['message'].split(chr(10))[0][:90],
@@ -795,9 +813,10 @@ def spawns():
     secs = {'5m': 300, '3h': 10800, '24h': 86400}
     out = {}
     for r in d['rows']:
-        if str(r.get('win', '')).startswith(('run|', 'hr|')): continue
-        out[r['win']] = {**r, 'avg_agents': round(r['agent_min'] * 60 / secs[r['win']], 2),
-                         'agent_h': round(r['agent_min'] / 60, 1)}
+        if str(r.get('win', '')) not in secs: continue  # v64: run/hr/job rows carry agent_min=null; one unknown win killed the whole agents panel (12:33 TypeError None*int)
+        _am = r.get('agent_min') or 0
+        out[r['win']] = {**r, 'agent_min': _am, 'avg_agents': round(_am * 60 / secs[r['win']], 2),
+                         'agent_h': round(_am / 60, 1)}
     return {'windows': out, 'age_min': age,
             'source': {'file': 'Muse agent records (spawns.sql -> spawns.json)', 'read_at': hm(NOW), 'file_changed': hmd(q)}}
 
@@ -973,6 +992,88 @@ def fam(ps):
     if ps in ('G1', 'G2'): return 'G'
     return ps
 
+
+# v65: per-job-file parse records, cached by (path, mtime_ns, size). The scan,
+# jobfile_status and main()'s by_pass loop each re-read all ~5,000 job files;
+# now one cached record per file feeds all three, aggregations stay live.
+_JF_RECORDS = None
+def _parse_job_file(fp):
+    rec = {'file': os.path.basename(fp), 'fm_ok': False}
+    try:
+        t = open(fp, encoding='utf-8', errors='replace').read()
+    except Exception:
+        return rec
+    head = t[:6000]; head12 = t[:1200]
+    _i = re.search(r'^id:\s*(\S+)', head12, re.M); _s = re.search(r'^status:\s*(\S+)', head12, re.M)
+    rec['s_id'] = _i.group(1) if _i else None
+    rec['s_status'] = _s.group(1) if _s else None
+    _fam = re.search(r'^family:\s*(\S+)', head, re.M)
+    _stt = re.search(r'^status:\s*(\S+)', head, re.M)
+    _ow2 = re.search(r'^owner:[ \t]*(\S*)', head, re.M)
+    _own2 = (_ow2.group(1).lower() if _ow2 else '')
+    _hid = re.search(r'^id:\s*(\S+)', head, re.M)
+    rec['head_id'] = _hid.group(1) if _hid else None
+    rec['head_fam'] = _fam.group(1) if _fam else None
+    rec['head_status'] = _stt.group(1) if _stt else None
+    rec['head_owner_key'] = 'ravi' if _own2.startswith('ravi') else 'noema' if _own2 == 'noema' else 'unassigned'
+    _hfm = head.split('---\n', 2)[1] if head.startswith('---\n') and len(head.split('---\n', 2)) > 2 else ''
+    rec['head_upd_ok'] = bool(re.search(r'^updated:\s*"?[\d-]{10} \d{2}:\d{2}', _hfm, re.M))
+    _rm = re.search(r'^review:\n((?:  .*(?:\n|$))+)', _hfm, re.M) if rec['head_upd_ok'] else None
+    rec['head_fmv'] = None
+    if _rm:
+        _ef = re.search(r'^  effective:[ \t]*"?([A-Za-z]+)', _rm.group(1), re.M)
+        if _ef and _ef.group(1).lower() in ('yes', 'no', 'true', 'false'):
+            rec['head_fmv'] = _ef.group(1).lower()
+    _bv2 = re.findall(r'^## REVIEW[^\n]*effective:[ \t]*(yes|no)\b', head, re.M | re.I)
+    rec['head_bodyv'] = _bv2[0].lower() if _bv2 else None
+    if not t.startswith('---'): return rec
+    parts = t.split('---\n', 2)
+    if len(parts) < 3: return rec
+    fm = parts[1]
+    rec['fm_ok'] = True
+    st = re.search(r'^status:\s*(\S+)', fm, re.M)
+    up = re.search(r'^updated:\s*"?([\d-]{10}[ T]\d{2}:\d{2})', fm, re.M)
+    fa = re.search(r'^family:\s*(\S+)', fm, re.M)
+    idm = re.search(r'^id:\s*(\S+)', fm, re.M)
+    famv = (fa.group(1) if fa else '').strip() or (idm.group(1).split('-')[0] if idm else '?')
+    f = fam(famv)
+    if famv == 'CTX' and idm:
+        f = fam(idm.group(1)[4:].split('-')[0])
+    _bv = re.findall(r'^## REVIEW[^\n]*effective:[ \t]*(yes|no)\b', t, re.M | re.I)
+    _ow = re.search(r'^owner:[ \t]*(\S*)', fm, re.M)
+    _own = (_ow.group(1).lower() if _ow else '')
+    _beat = re.search(r'^beat:[ \t]*"?([^"\n]*)', fm, re.M)
+    rm = re.search(r'^review:\n((?:  .*(?:\n|$))+)', fm, re.M)
+    rec.update({'status': (st.group(1) if st else '').strip(),
+                'updated': up.group(1) if up else None,
+                'famv': famv, 'f': f, 'id': idm.group(1) if idm else None,
+                'bodyv': _bv[0].lower() if _bv else None,
+                'owner_key': 'ravi' if _own.startswith('ravi') else 'noema' if _own == 'noema' else 'unassigned',
+                'beat': _beat.group(1).strip() if _beat else None,
+                'has_review': bool(rm), 'fm_eff': None, 'minutes': None,
+                'start': None, 'end': None})
+    if rm:
+        rb = rm.group(1)
+        mm = re.search(r'^  minutes:[ \t]*"?([\d.]+)', rb, re.M)
+        ef = re.search(r'^  effective:[ \t]*"?([A-Za-z]+)', rb, re.M)
+        if ef and ef.group(1).lower() in ('yes', 'no', 'true', 'false'):
+            rec['fm_eff'] = ef.group(1).lower()
+            if mm:
+                try: rec['minutes'] = float(mm.group(1))
+                except Exception: pass
+        stt = re.search(r'^  start:[ \t]*"?(\d{2}:\d{2}(?::\d{2})?)', rb, re.M)
+        en = re.search(r'^  end:[ \t]*"?(\d{2}:\d{2}(?::\d{2})?)', rb, re.M)
+        rec['start'] = stt.group(1) if stt else None
+        rec['end'] = en.group(1) if en else None
+    return rec
+
+def _job_records():
+    global _JF_RECORDS
+    if _JF_RECORDS is not None: return _JF_RECORDS
+    _JF_RECORDS = [_PC.cached('jobrec', _PC.file_key(fp), lambda fp=fp: _parse_job_file(fp))
+                   for fp in sorted(glob.glob(P + '/jobs/ctx/*.md'))]
+    return _JF_RECORDS
+
 _JF_SCAN = None
 def jobfile_review_scan():
     # v24: per-family finish/review aggregates from job files (the only state).
@@ -1000,27 +1101,11 @@ def jobfile_review_scan():
                              'by_owner': {o: {'total': 0, 'done': 0, 'done_unreviewed': 0, 'partial': 0, 'running': 0,
                                               'reviewed': 0, 'effective': 0}
                                           for o in ('ravi', 'noema', 'unassigned')}}
-    for fp in glob.glob(P + '/jobs/ctx/*.md'):
-        try:
-            t = open(fp, encoding='utf-8', errors='replace').read()
-        except Exception:
-            continue
-        if not t.startswith('---'): continue
-        parts = t.split('---\n', 2)
-        if len(parts) < 3: continue
-        fm = parts[1]
-        st = re.search(r'^status:\s*(\S+)', fm, re.M)
-        # v59: takeover rows stamp updated ISO '2026-12-12T10:43' — space-only
-        # regex gave since=null, so the ghost age gate never fired (B094 trio).
-        up = re.search(r'^updated:\s*"?([\d-]{10}[ T]\d{2}:\d{2})', fm, re.M)
-        fa = re.search(r'^family:\s*(\S+)', fm, re.M)
-        idm = re.search(r'^id:\s*(\S+)', fm, re.M)
-        famv = (fa.group(1) if fa else '').strip() or (idm.group(1).split('-')[0] if idm else '?')
-        f = fam(famv)
-        # v24: 'CTX' is a grab-bag family — the real sub-family is in the id
-        # (CTX-CITE-B053 -> CITE, the pass the view/STATS use).
-        if famv == 'CTX' and idm:
-            f = fam(idm.group(1)[4:].split('-')[0])
+    for rec in _job_records():  # v65 cached per-file records; aggregation live
+        if not rec.get('fm_ok'): continue
+        fp = rec['file']; f = rec['f']; status = rec['status']
+        _bodyv = rec.get('bodyv')
+        _seff = 'done' if status == 'done-unreviewed' and _bodyv else status
         d = per.setdefault(f, {'last_hour': 0, 'mins': [], 'rev': 0, 'eff': 0,
                                'counts': {'done': 0, 'done_unreviewed': 0, 'partial': 0, 'running': 0, 'pending': 0,
                                           'skipped': 0, 'duplicate': 0, 'deferred': 0, 'waiting_context': 0,
@@ -1035,7 +1120,7 @@ def jobfile_review_scan():
         _bodyv = _bv[0].lower() if _bv else None  # v53: job files are newest-first; first REVIEW is latest (row 5257 yes 22:45 above no 22:39)
         _seff = 'done' if status == 'done-unreviewed' and _bodyv else status
         meta['total'] += 1; raw_status[status or '(none)'] = raw_status.get(status or '(none)', 0) + 1
-        if status in ('running', 'claimed'): meta['running_ids'].append(idm.group(1) if idm else os.path.basename(fp))
+        if status in ('running', 'claimed'): meta['running_ids'].append(rec.get('id') or fp)
         # v25: swarm status counts from job files, not the generated view —
         # the view has no deferred/waiting-context buckets, so SKEL read
         # 86 pending and every LAYER-* 85 pending while most were deferred
@@ -1049,9 +1134,7 @@ def jobfile_review_scan():
               else 'duplicate' if _seff.startswith('duplicate')
               else _seff if _seff in d['counts'] else 'other')  # v47: other statuses were folded into pending/waiting
         d['counts'][_b] += 1
-        _ow = re.search(r'^owner:[ \t]*(\S*)', fm, re.M)
-        _own = (_ow.group(1).lower() if _ow else '')
-        _okey = 'ravi' if _own.startswith('ravi') else 'noema' if _own == 'noema' else 'unassigned'
+        _okey = rec['owner_key']
         owners[_okey] += 1  # v42: ravi-ctxrev/ravi-reviews are Ravi, not unassigned
         _bo = meta['by_owner'][_okey]; _bo['total'] += 1
         if _seff == 'done': _bo['done'] += 1
@@ -1059,24 +1142,19 @@ def jobfile_review_scan():
         elif status in ('partial', 'done-partial'): _bo['partial'] += 1
         elif status in ('running', 'claimed'): _bo['running'] += 1
         if status in ('running', 'claimed'):
-            _beat = re.search(r'^beat:[ \t]*"?([^"\n]*)', fm, re.M)
-            _since = re.search(r'(\d{2}:\d{2})', up.group(1)) if up else None
-            meta['running_rows'].append({'row': os.path.splitext(os.path.basename(fp))[0],
-                                         'beat': (_beat.group(1).strip() if _beat else None),
+            _since = re.search(r'(\d{2}:\d{2})', rec['updated']) if rec.get('updated') else None
+            meta['running_rows'].append({'row': os.path.splitext(fp)[0],
+                                         'beat': rec.get('beat'),
                                          'swarm': f, 'since': (_since.group(1) if _since else None),
-                                         'job': idm.group(1) if idm else os.path.basename(fp)})
-        if not up: continue
-        try: upd = datetime.datetime.strptime(up.group(1).replace('T', ' '), '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
+                                         'job': rec.get('id') or fp})
+        if not rec.get('updated'): continue
+        try: upd = datetime.datetime.strptime(rec['updated'].replace('T', ' '), '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
         except Exception: continue
         if upd > NOW: upd = NOW
         if meta['last_updated'] is None or upd > meta['last_updated']: meta['last_updated'] = upd
         if status in ('done', 'done-unreviewed') and upd >= lo:
             d['last_hour'] += 1; meta['last_hour'] += 1
-        rm = re.search(r'^review:\n((?:  .*(?:\n|$))+)', fm, re.M)
-        _fmv = None
-        if rm:
-            _ef0 = re.search(r'^  effective:[ \t]*"?([A-Za-z]+)', rm.group(1), re.M)
-            if _ef0 and _ef0.group(1).lower() in ('yes', 'no', 'true', 'false'): _fmv = _ef0.group(1).lower()
+        _fmv = rec.get('fm_eff')
         if _fmv is None and _bodyv:  # v53: body verdict, no fm verdict
             d['rev'] += 1; meta['reviewed'] += 1; _bo['reviewed'] += 1
             if upd >= lo: meta['reviewed_last_hour'] += 1
@@ -1084,39 +1162,29 @@ def jobfile_review_scan():
                 d['eff'] += 1; meta['effective'] += 1; _bo['effective'] += 1
                 if upd >= lo: meta['effective_last_hour'] += 1
             else: meta['wrong'] += 1
-        if rm:
-            rb = rm.group(1)
-            # v24: values must sit on the SAME line — \s* crosses newlines, so an
-            # empty `effective:` (list form, e.g. rows 0051/2203) matched the next
-            # line's word and counted 9 unreviewed jobs as reviewed.
-            mm = re.search(r'^  minutes:[ \t]*"?([\d.]+)', rb, re.M)
-            ef = re.search(r'^  effective:[ \t]*"?([A-Za-z]+)', rb, re.M)
-            if ef and ef.group(1).lower() in ('yes', 'no', 'true', 'false'):
+        if rec.get('has_review'):
+            if _fmv:
                 d['rev'] += 1; meta['reviewed'] += 1; _bo['reviewed'] += 1
                 if upd >= lo: meta['reviewed_last_hour'] += 1
-                if ef.group(1).lower() in ('yes', 'true'):
+                if _fmv in ('yes', 'true'):
                     d['eff'] += 1; meta['effective'] += 1; _bo['effective'] += 1
                     if upd >= lo: meta['effective_last_hour'] += 1
                 else: meta['wrong'] += 1
-                if mm:
-                    try: d['mins'].append(float(mm.group(1)))
-                    except Exception: pass
+                if rec.get('minutes') is not None:
+                    d['mins'].append(rec['minutes'])
             # lanes bar: only when the file was touched in the last hour too, so
             # a days-old review block never renders as today.
             if upd >= lo:
-                # v24: review times are HH:MM now (19:45), HH:MM:SS before (12:06:51)
-                def _tt(s):
-                    p = [int(x) for x in s.split(':')]
+                def _tt(s_):
+                    p = [int(x) for x in s_.split(':')]
                     return NOW.replace(hour=p[0], minute=p[1], second=p[2] if len(p) > 2 else 0, microsecond=0)
-                stt = re.search(r'^  start:[ \t]*"?(\d{2}:\d{2}(?::\d{2})?)', rb, re.M)
-                en = re.search(r'^  end:[ \t]*"?(\d{2}:\d{2}(?::\d{2})?)', rb, re.M)
-                if stt and en:
+                if rec.get('start') and rec.get('end'):
                     try:
-                        a = _tt(stt.group(1)); b = _tt(en.group(1))
-                        if b >= lo and b <= NOW and b >= a:
-                            bars.append({'job': (idm.group(1) if idm else os.path.basename(fp)), 'swarm': f,
-                                         'a': round(max(0, (a - lo).total_seconds()) / 60, 2), 'b': round((b - lo).total_seconds() / 60, 2),  # clamp: review started before window read a=-0.38 (02:35)
-                                         'state': 'effective' if (ef and ef.group(1).lower() == 'yes') else 'done'})
+                        a_ = _tt(rec['start']); b_ = _tt(rec['end'])
+                        if b_ >= lo and b_ <= NOW and b_ >= a_:
+                            bars.append({'job': (rec.get('id') or fp), 'swarm': f,
+                                         'a': round(max(0, (a_ - lo).total_seconds()) / 60, 2), 'b': round((b_ - lo).total_seconds() / 60, 2),
+                                         'state': 'effective' if _fmv == 'yes' else 'done'})
                     except Exception: pass
     meta['statuses'] = raw_status
     _JF_SCAN = (per, bars, owners, meta)
@@ -1344,7 +1412,8 @@ def origins(jl, sx, nq):
                  # v32: QUEUE.md unchanged since 12:46 — its P148/P150 'held,
                  # not plan-ready' reasons are stale (13 plan-ready now);
                  # label the list stale instead of presenting it as current.
-                 'detail': f"{len(prow)} P jobs (QUEUE.md stale since {hm(mtime(qf)) if os.path.exists(qf) else '?'} — list may be old): " + '; '.join(f"{p['p']} {'held' if 'HELD' in p['status'] else 'done' if p['status'].lower().startswith('done') else 'pending' if 'pending' in p['status'].lower() else 'dispatched'}" for p in prow) + f"; {hq_open} HQ messages open (+{hq_open_lessons} lessons)",
+                 # v64: bare 12:46 read as future today; it was 12-11, show date+age.
+                 'detail': f"{len(prow)} P jobs (QUEUE.md stale since {hmd(mtime(qf)) if os.path.exists(qf) else '?'}, {round((NOW-mtime(qf)).total_seconds()/3600,1) if os.path.exists(qf) else '?'}h old — list may be old): " + '; '.join(f"{p['p']} {'held' if 'HELD' in p['status'] else 'done' if p['status'].lower().startswith('done') else 'pending' if 'pending' in p['status'].lower() else 'dispatched'}" for p in prow) + f"; {hq_open} HQ messages open (+{hq_open_lessons} lessons)",
                  'p_jobs': prow, 'queue_stale_since': hmd(mtime(qf)) if os.path.exists(qf) else None, 'queue_age_min': round((NOW - mtime(qf)).total_seconds() / 60) if os.path.exists(qf) else None,  # v55: '12:46' hid it was yesterday
                  'hq_open': hq_open, 'hq_open_lessons': hq_open_lessons, 'hq_open_acks': hq_open_acks, 'hq_open_note': 'hq_open = open work messages only; lessons and acks counted apart',
                  'source': src(qf, {'also': 'plans/hq/HQ.json'})})
@@ -1501,7 +1570,8 @@ def video_tree():
     r['units_empty'] = _empty
     try: r['beat_units_total'] = len([d for d in os.listdir(C + '/units') if d.startswith('unit-')])
     except Exception: r['beat_units_total'] = None
-    r['units_note'] = f"tree units = live root JSON ({len(r.get('units', []))}, empty: {', '.join(_empty) or 'none'}); beat units in plans/context/UNITS.md = {r['beat_units_total']}" 
+    r['film_units'] = len(r.get('units', [])); r['context_units'] = r['beat_units_total']
+    r['units_note'] = f"film units {len(r.get('units', []))} (live root JSON; {', '.join(_empty) or 'none'} = empty placeholders, 0 beats) · context units {r['beat_units_total']} (plans/context/UNITS.md, Hadi 03:54) — two layers, never one count (CTXREV-1143)"
     if root_stale: r['root_cached_since'] = root_stale
     return r
 
@@ -1565,13 +1635,49 @@ def noema_effect():
     # branch work, so a local done_60m verdict reads as her score when it is
     # only the stale copy's. Until pull-down/merge-before-push lands and a
     # branch-truth count exists, the verdict is unverified, never ineffective.
+    # v64 (Hadi 12:25, flag dash-20261212-0113 re-escalated 11 h on an unmeasured
+    # number): the pusher pulls muse/sz-jobs down every ~3-min cycle
+    # (branchsync, gitq/LOG.md 'sync snap N pulled N ... conflicts N'). The local
+    # job files ARE branch-fresh when the newest pusher line is <=10 min old and its
+    # pull did not fail. Then the verdict is real; otherwise unverified with the reason.
     r['stale_local'] = True
-    # v40: GAPCLOSE 5662-5669 + TX 5165-5168 ARE in the local count since the
-    # pull-down (done_60m 1->35 at 02:38); the old verdict text denied it.
-    # Still local-files only until branch-truth counting lands (L-112/L-116).
-    r['verdict'] = 'unverified — local-files count only (DIAGNOSIS-0226); pull-down landed (GAPCLOSE/TX rows now counted) but branch-truth count not yet wired'
+    r['branch_sync'] = None
+    try:
+        _gl = [l for l in open(GOAL_HF + '/gitq/LOG.md', errors='ignore').read().splitlines() if '| sync snap ' in l]
+        if _gl:
+            _l = _gl[-1]
+            _t = datetime.datetime.strptime(_l[:19], '%Y-%m-%d %H:%M:%S').replace(tzinfo=TZ)
+            _age = int((NOW - _t).total_seconds() // 60)
+            _m = re.search(r'sync snap (\S+) pulled (\d+) created (\d+) merged (\d+) localwins (\d+) conflicts (\d+)', _l)
+            # v64: gitq line stamped 12:34 read at generated 12:33 gave age=-1
+            # and ok=False, so a fresh pull-down read unverified (L-226 clamp).
+            _future = _age < 0
+            if -10 <= _age < 0: _age = 0
+            _ok = bool(_m) and _m.group(1).isdigit() and 0 <= _age <= 10
+            r['branch_sync'] = {'at': _l[11:16], 'age_min': _age, 'future_stamp': _future, 'ok': _ok,
+                                'pulled': int(_m.group(2)) if _m else None, 'conflicts': int(_m.group(6)) if _m else None,
+                                'source': 'goal hidden_files/gitq/LOG.md (pusher pull-down of muse/sz-jobs each cycle)'}
+            r['stale_local'] = not _ok
+    except Exception as _e:
+        r['branch_sync'] = {'error': f'{type(_e).__name__}: {_e}'}
     r['effective_local_only'] = r['effective']
-    r['effective'] = None
+    # v64: her reviewed/effective are her own workers' verdicts; Ravi's 1-in-5
+    # cross-check (dispatcher LOG 'noema xchk: N, agree A/N') decides whether those count.
+    r['xchk'] = None
+    try:
+        _x = re.findall(r'^(\d\d:\d\d)[^\n]*?noema xchk: (\d+), agree (\d+)/(\d+)', open(GOAL_HF + '/dispatcher/LOG.md', errors='ignore').read(), re.M)
+        if _x:
+            _a, _n = int(_x[-1][2]), int(_x[-1][3])
+            r['xchk'] = {'at': _x[-1][0], 'agree': _a, 'n': _n, 'source': 'goal hidden_files/dispatcher/LOG.md'}
+            if _n >= 5 and _a / _n < 0.7 and r['effective']:
+                r['effective'] = False
+                r['xchk']['note'] = f'self-review verdicts not confirmed: Ravi cross-check agrees {_a}/{_n} (<70%), so her yes verdicts do not count'
+    except Exception: pass
+    if r['stale_local']:
+        r['verdict'] = 'unverified — pusher pull-down of muse/sz-jobs not seen in the last 10 min (gitq/LOG.md), local files may be behind the branch'
+        r['effective'] = None
+    else:
+        r['verdict'] = ('effective' if r['effective'] else 'ineffective') + f" — branch-fresh job files (pull-down {r['branch_sync']['at']}, {r['branch_sync']['age_min']} min ago): done_60m {r['done_60m']}, reviewed_60m {r['reviewed_60m']}, effective_60m {r['effective_60m']}" + (f"; {r['xchk']['note']}" if r.get('xchk') and r['xchk'].get('note') else '')
     return r
 
 def main():
@@ -1679,32 +1785,17 @@ def main():
         _bp = {}; _bowners = {'ravi': 0, 'noema': 0, 'unassigned': 0}; _braw = {}; _brev = [0, 0, 0]  # reviewed/effective/wrong, v52
         _bod = {k: {'total': 0, 'done': 0, 'done_unreviewed': 0, 'partial': 0, 'running': 0, 'reviewed': 0, 'effective': 0} for k in _bowners}  # v55 owner detail, latest scan
         _brun_ids = []
-        for _f in glob.glob(P + '/jobs/ctx/*.md'):
-            _h = open(_f, errors='ignore').read(6000)  # status offset up to 3356; 1200 dropped 40 done rows
-            _fam = re.search(r'^family:\s*(\S+)', _h, re.M)
-            _stt = re.search(r'^status:\s*(\S+)', _h, re.M)
-            if not _stt: continue
-            _ow2 = re.search(r'^owner:[ \t]*(\S*)', _h, re.M)
-            _own2 = (_ow2.group(1).lower() if _ow2 else '')
-            _okey = 'ravi' if _own2.startswith('ravi') else 'noema' if _own2 == 'noema' else 'unassigned'
+        for _rec in _job_records():  # v65 same cached records as the counts scan — one scan, no delta
+            if not _rec.get('head_status'): continue
+            _okey = _rec['head_owner_key']
             _bowners[_okey] += 1; _bod[_okey]['total'] += 1
-            _s = _stt.group(1).lower(); _braw[_s] = _braw.get(_s, 0) + 1
-            # v52: same gate as jobfile_review_scan (front matter only,
-            # parseable updated required) — ungated parse read 808 reviewed
-            # beside the scan's 763.
-            _fm = _h.split('---\n', 2)[1] if _h.startswith('---\n') and len(_h.split('---\n', 2)) > 2 else ''
-            _rm = re.search(r'^review:\n((?:  .*(?:\n|$))+)', _fm, re.M) if re.search(r'^updated:\s*"?[\d-]{10} \d{2}:\d{2}', _fm, re.M) else None
-            _fmv2 = None
-            if _rm:
-                _ef = re.search(r'^  effective:[ \t]*"?([A-Za-z]+)', _rm.group(1), re.M)
-                if _ef and _ef.group(1).lower() in ('yes', 'no', 'true', 'false'):
-                    _fmv2 = _ef.group(1).lower()
-                    _brev[0] += 1; _brev[1 if _fmv2 in ('yes', 'true') else 2] += 1
-                    _bod[_okey]['reviewed'] += 1; _bod[_okey]['effective'] += 1 if _fmv2 in ('yes', 'true') else 0
-            # v53: body REVIEW verdict counts when fm has none (see scan)
-            _bv2 = re.findall(r'^## REVIEW[^\n]*effective:[ \t]*(yes|no)\b', _h, re.M | re.I)
-            _bodyv2 = _bv2[0].lower() if _bv2 else None  # v53: newest-first, first REVIEW wins
-            if _fmv2 is None and _bodyv2 and re.search(r'^updated:\s*"?[\d-]{10} \d{2}:\d{2}', _fm, re.M):
+            _s = _rec['head_status'].lower(); _braw[_s] = _braw.get(_s, 0) + 1
+            _fmv2 = _rec.get('head_fmv')
+            if _fmv2:
+                _brev[0] += 1; _brev[1 if _fmv2 in ('yes', 'true') else 2] += 1
+                _bod[_okey]['reviewed'] += 1; _bod[_okey]['effective'] += 1 if _fmv2 in ('yes', 'true') else 0
+            _bodyv2 = _rec.get('head_bodyv')
+            if _fmv2 is None and _bodyv2 and _rec.get('head_upd_ok'):
                 _brev[0] += 1; _brev[1 if _bodyv2 == 'yes' else 2] += 1
                 _bod[_okey]['reviewed'] += 1; _bod[_okey]['effective'] += 1 if _bodyv2 == 'yes' else 0
             if _s == 'done-unreviewed' and _bodyv2: _s = 'done'  # v53: judged in body, not pending
@@ -1716,18 +1807,16 @@ def main():
             # v54: by_pass used the raw family string while swarms fold via
             # fam() — RECIPE-hadi done 0 beside swarm RECIPE-HADI done 58,
             # LAYER-space vs LAYER-SPACE, CLK-ALL/CLK-2 split from CLK.
-            _famv = _fam.group(1) if _fam else 'unlabelled'
+            _famv = _rec.get('head_fam') or 'unlabelled'
             _pass = fam(_famv)
-            if _famv == 'CTX':
-                _idm2 = re.search(r'^id:\s*(\S+)', _h, re.M)
-                if _idm2: _pass = fam(_idm2.group(1)[4:].split('-')[0])
+            if _famv == 'CTX' and _rec.get('head_id'):
+                _pass = fam(_rec['head_id'][4:].split('-')[0])
             _row = _bp.setdefault(_pass,
                                   {'done': 0, 'done_unreviewed': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0, 'duplicate': 0, 'deferred': 0, 'waiting_context': 0, 'machine_checked': 0, 'other': 0})
             _row[_k] += 1
             if _k in _bod[_okey]: _bod[_okey][_k] += 1  # v55
             if _s in ('running', 'claimed'):
-                _idm3 = re.search(r'^id:\s*(\S+)', _h, re.M)
-                _brun_ids.append(_idm3.group(1) if _idm3 else os.path.basename(_f)[:-3])
+                _brun_ids.append(_rec.get('head_id') or _rec['file'][:-3])
         if _bp:
             jl['by_pass'] = [{'pass': k, **v} for k, v in sorted(_bp.items(), key=lambda kv: -sum(kv[1].values()))]
             jl['by_pass_source'] = 'job files front matter (family+status, rescan seconds after counts)'
@@ -1986,6 +2075,20 @@ def main():
             # v52: headline follows the later tree scan (06:13 quality 23
             # beside beats/flow/tree 25, delta named but still two truths).
             sx['plan_ready_quality_scan'] = sx['plan_ready']; sx['plan_ready'] = _tpr
+            # v64: beats tally/flow kept the early scan (51) beside quality/tree
+            # 54 in snapshot 12:33 — one scan wins everywhere, delta named.
+            try:
+                _tal = bt.get('tally') or {}
+                if _tal and _tal.get('plan_ready') != _tpr:
+                    _others = sum(v for k, v in _tal.items() if k not in ('reviewed', 'plan_ready'))
+                    bt['tally_early_scan'] = dict(_tal)
+                    _tal['plan_ready'] = _tpr
+                    _tal['reviewed'] = max(0, (bt.get('reviewed_or_ready') or 0) - _tpr)
+                    bt['reviewed_or_ready'] = _tal['reviewed'] + _tal['plan_ready']
+                    bt['tally_note'] = (bt.get('tally_note') or '') + f" · tally synced to later tree scan plan_ready={_tpr} (early scan in tally_early_scan)"
+                for _st in (fl.get('stages') or []):
+                    if _st.get('stage') == 'PLAN': _st['n'] = _tpr
+            except Exception: pass
             # v55 (L-205): bare plan_ready=47 (scorer) beside dispatcher
             # 'plan-ready \u226428' (review-credited) read as two truths.
             # Label both, parse credited from dispatcher LOG tail.
@@ -2002,7 +2105,8 @@ def main():
     snap = {'generated_at': NOW.strftime('%Y-%m-%d %H:%M:%S EST'), 'generated_hm': hm(NOW), 'collector_version': VERSION, 'lessons': lessons,
             'jobs': jl, 'quality': sx, 'beats': bt, 'live': lv, 'activity': ac, 'agents': sp, 'swarms': sw, 'flow': fl, 'lanes': ln, 'stretch': sb, 'noema': nq, 'ravi': ravi, 'origins': og, 'tree': vt,
             'errors': errors, 'recovered': recovered, 'runtime_s': round(_time.time() - T0, 1),
-            'panel_times_s': PANEL_TIMES}
+            'panel_times_s': PANEL_TIMES, 'cache': _PC.stats(),
+            'cache_note': 'v65 per-file parse cache keyed by input mtime+size (jobrec/ready/beatscore); changed input = miss, never stale; aggregations live'}
     # v22: only fresh GitHub panels refresh the last-good cache — a stale
     # fallback must never overwrite the good values it fell back to.
     try:
@@ -2225,11 +2329,28 @@ def main():
                 f['hq_id'] = f['id'] if m else None
                 f['delivered'] = bool(m)
                 f['delivered_at'] = str(m.get('at', ''))[11:16] if m else None
-                acks = [x for x in _hq if x is not m and 'Dashboard' not in str(x.get('from', '')) and f['id'] in json.dumps(x, ensure_ascii=False)]  # own follow-ups are not acks
-                _status_acked = bool(m and str(m.get('status', '')).lower() in ('acked', 'ack', 'acknowledged'))  # HQ status field is an ack too (0121-2/3 read unacked/escalate_due)
-                f['ack'] = bool(acks) or _status_acked
-                f['ack_by'] = (acks[-1].get('from') if acks else (m.get('to') if _status_acked else None))
+                # v63: own follow-ups are not acks. 'Dashboard' was case-sensitive, so
+                # 'sz-dash-refresh (dashboard)' escalations showed as green owner acks
+                # on every escalated flag (Hadi screenshot 12:16). Exclude any
+                # dashboard/sz-dash sender, and an ack needs a time stamp.
+                def _own(x):
+                    fr = str(x.get('from', '')).lower()
+                    return 'dashboard' in fr or 'sz-dash' in fr
+                # owner-lane only (Hadi 12:25 MEMORY 'Only an owner-lane message counts as an ack'):
+                # sender must share a lane word with the flag owner (e.g. Dispatcher, Teamwork, Context, main chat)
+                _otok = [t for t in re.split(r'[^a-z]+', str(f.get('owner', '')).lower()) if len(t) > 2 and t not in ('the', 'and')]
+                def _lane(x):
+                    fr = str(x.get('from', '')).lower()
+                    return any(t in fr for t in _otok)
+                acks = [x for x in _hq if x is not m and not _own(x) and _lane(x) and str(x.get('at', ''))[11:16] and f['id'] in json.dumps(x, ensure_ascii=False)]
+                _nonowner = [x for x in _hq if x is not m and not _own(x) and not _lane(x) and str(x.get('at', ''))[11:16] and f['id'] in json.dumps(x, ensure_ascii=False)]
+                f['reply_not_owner'] = (str(_nonowner[-1].get('from')) + ' ' + str(_nonowner[-1].get('at', ''))[11:16]) if _nonowner else None
+                _status_acked = bool(m and str(m.get('status', '')).lower() in ('acked', 'ack', 'acknowledged'))
+                f['ack'] = bool(acks)  # v63: owner ack message with a time only
+                f['ack_status_only'] = bool(_status_acked and not acks)  # HQ status says acked, no dated owner message: grey, never green
+                f['ack_by'] = (acks[-1].get('from') if acks else None)
                 f['ack_at'] = (str(acks[-1].get('at', ''))[11:16] if acks else None)
+                f['self_followups'] = sum(1 for x in _hq if x is not m and _own(x) and f['id'] in json.dumps(x, ensure_ascii=False))
         except Exception as _e:
             errors.append(f'flags hq: {type(_e).__name__}: {_e}')
         for f in fl:  # v38: unacked age + escalate-due; missing HQ 'at' named, not blank
@@ -2256,7 +2377,7 @@ def main():
             # v55: last state wins for open/escalated too — history rows
             # 'open; escalated 08:30' counted open-not-escalated (tile
             # open6/escalated3 vs rows 5 escalated + 1 open at 08:40).
-            _states = re.findall(r'(?:^|;)\s*(closed|escalated|open)\b', f['status'].lower())
+            _states = re.findall(r'(?:^|;)\s*(closed|escalated|open|parked)\b', f['status'].lower())  # v64: parked = handed to a dated ready-to-check item, never re-escalated
             f['state'] = _states[-1] if _states else ('closed' if f['closed'] else 'open')
             if f['closed']:
                 f['escalate_due'] = False
@@ -2269,12 +2390,70 @@ def main():
             f['check_by'] = _hist[-1] if _hist else (_cb[-1] if _cb else None)
             f['next_check_by'] = f['check_by'] if f['state'] in ('open', 'escalated') else None
             f['re_escalate_due'] = bool(f['state'] == 'escalated' and f['check_by'] and f['check_by'] <= NOW.strftime('%H:%M'))
+            # v63: show how long the fault has stayed wrong and who must act,
+            # not an escalation counter (Hadi 12:22: 'stop it rather than wait 600 min').
+            f['next_check_overdue'] = bool(f['next_check_by'] and f['next_check_by'] < NOW.strftime('%H:%M'))
+            # v64: escalate_due was unacked>=30m, so 1141-1/2 read due=2 beside
+            # next_check 13:00 in the future. Due means the check time passed.
+            f['escalate_due'] = bool(f['state'] in ('open', 'escalated') and f['next_check_overdue'])
+            f['wrong_for_min'] = f.get('age_min') if f['state'] in ('open', 'escalated') else None
+            f['must_act'] = f.get('owner') if f['state'] in ('open', 'escalated') else None
+            f['escalations_n'] = len(re.findall(r'escalated \d{1,2}:\d{2}', f['status']))
+            f['stuck'] = bool(f['state'] in ('open', 'escalated') and f['escalations_n'] >= 2)
+            f['stuck_note'] = (f"wrong {f['wrong_for_min']}m, {f['escalations_n']} escalations moved nothing — {f['must_act']} must act, or the flag closes as wrong" if f['stuck'] else None)
         snap['flags'] = {'rows': fl, 're_escalate_due': sum(bool(f.get('re_escalate_due')) for f in fl), 'open': sum(f['state'] in ('open', 'escalated') for f in fl), 'escalated': sum(f['state'] == 'escalated' for f in fl),
                          'unacked': sum(f['state'] == 'open' and not f.get('ack') for f in fl),
                          'escalate_due': sum(bool(f.get('escalate_due')) for f in fl),
+                         'stuck': sum(bool(f.get('stuck')) for f in fl), 'acked_by_owner': sum(bool(f.get('ack')) and f['state'] in ('open', 'escalated') for f in fl),
+                         'ack_note': 'ack = dated HQ message from the owner naming the flag; dashboard follow-ups never count (v63)',
                          'closed': sum(f['closed'] for f in fl), 'source': 'dashboard/FLAGS.md (each flag also an HQ.json message to its owner)'}
     except Exception as e:
         errors.append(f'flags: {type(e).__name__}: {e}')
+    # v63: minutes-per-job chart fed from agent spawn records (created/completed),
+    # STATS.csv minutes are blank for all recent rows (chart was dashes only,
+    # x-labels were beat ids so they repeated: 060 060, 094 094).
+    try:
+        _jr = []
+        for r in json.load(open(OUTDIR + '/spawns.json')).get('rows', []):
+            w = str(r.get('win', ''))
+            if not w.startswith('job|'): continue
+            _p = w.split('|', 5)
+            _a, _b = int(_p[2]), int(_p[3]); _pr = _p[5] if len(_p) > 5 else ''
+            _m = re.search(r'[Rr]ow (\d{3,5})\s+([A-Z][A-Z0-9]*(?:-[A-Za-z0-9>]+)+)', _pr) or re.search(r'row:? (\d{3,5})', _pr)
+            _rev = bool(re.search(r'REVIEW|[Rr]eview', _pr[:60]))
+            if _m and _m.lastindex and _m.lastindex >= 2: _lab = ('REV ' if _rev else '') + _m.group(2)
+            elif _m: _lab = ('REV row ' if _rev else 'row ') + _m.group(1)
+            else: _lab = 'agent ' + _p[1]
+            _jr.append({'job': _lab, 'spawn': _p[1], 'minutes': round((_b - _a) / 60, 1),
+                        'end': datetime.datetime.fromtimestamp(_b, TZ).strftime('%H:%M'), 'over5': (_b - _a) > 300})
+        _jr.sort(key=lambda x: (x['end'], x['spawn']))
+        _seen = {}
+        for x in _jr:
+            _seen[x['job']] = _seen.get(x['job'], 0) + 1
+        _cnt = {}
+        for x in _jr:
+            if _seen[x['job']] > 1:
+                _cnt[x['job']] = _cnt.get(x['job'], 0) + 1; x['job'] = f"{x['job']} #{_cnt[x['job']]}"
+        if _jr and isinstance(snap.get('quality'), dict):
+            q = snap['quality']
+            q['last_jobs'] = _jr[-16:]
+            q['last_jobs_minutes_missing'] = 0
+            q['last_jobs_source'] = 'spawns.json job rows = agent.subagent_spawns created→completed, last 16 finished, oldest left'
+            q['last_jobs_minutes_note'] = 'minutes = agent wall time; label = job id from the worker prompt'
+    except Exception as e:
+        errors.append(f'last_jobs spawns: {type(e).__name__}: {e}')
+    try:
+        q = snap.get('quality') or {}
+        if isinstance(q.get('reviewed'), int) and isinstance(q.get('effective'), int):
+            q['wrong_jobs'] = q['reviewed'] - q['effective']
+            q['wrong_jobs_of'] = q['reviewed']
+            q['wrong_jobs_label'] = 'jobs judged not effective / jobs reviewed (same job files as REVIEWED)'
+            q['verified_items_note'] = f"deeper: {q.get('verified_wrong')} wrong of {(q.get('verified_ok') or 0) + (q.get('verified_wrong') or 0)} checked claims inside {q.get('verified_source_rows')} STATS.csv reviewed rows — a different universe (claims, not jobs)"
+        if 'plan_ready_credited' in q:
+            q['plan_ready_credited_label'] = ('≤' if q.get('plan_ready_credited_le') else '') + str(q.get('plan_ready_credited')) + ' credited'
+        q['json_writes_label'] = 'jobs that wrote scene JSON since 12:01 rule'
+    except Exception as e:
+        errors.append(f'quality labels: {type(e).__name__}: {e}')
     out = OUTDIR + '/snapshot.json'
     json.dump(snap, open(out + '.tmp', 'w'), indent=1); os.replace(out + '.tmp', out)
     with open(OUTDIR + '/collector_runs.log', 'a') as f:
@@ -2285,4 +2464,33 @@ if __name__ == '__main__':
     # L-200: --help must not run the collector (writes snapshot, burns GH calls)
     if any(a in ('-h', '--help') for a in sys.argv[1:]):
         print(__doc__); raise SystemExit(0)
+    # v64 single-run lock (12:50, Hadi 12:25 "stop waiting"): at 12:42-12:52 three to
+    # eight collect.py ran at once (refresh + hourly + fix agents), load 13-25, every run
+    # 260-301 s and the 150 s refresh timeout killed them all. One collector at a time:
+    # a second caller waits for the running one (up to 280 s) and reuses its snapshot.
+    import fcntl as _f
+    _lk = open(os.path.join(OUTDIR, '.collect.lock'), 'w')
+    try:
+        _f.flock(_lk, _f.LOCK_EX | _f.LOCK_NB)
+    except OSError:
+        # v66: refresh caller timeout is 150 s; waiting 280 s guaranteed its
+        # kill (13:00 lock wait, snapshot gen 13:00 landed by the other run).
+        # Reuse a <15 min snapshot at once instead of waiting; else wait <=120 s.
+        if _time.time() - os.path.getmtime(os.path.join(OUTDIR, 'snapshot.json')) < 900:
+            try:
+                _s = json.load(open(os.path.join(OUTDIR, 'snapshot.json')))
+                print(json.dumps({'ok': not _s.get('errors'), 'errors': _s.get('errors', []), 'reused': _s.get('generated_at'), 'reused_reason': 'another collect.py running'})); raise SystemExit(0)
+            except (ValueError, OSError): pass
+        _t0 = _time.time()
+        while _time.time() - _t0 < 120:
+            try:
+                _f.flock(_lk, _f.LOCK_EX | _f.LOCK_NB); break
+            except OSError: _time.sleep(2)
+        else:
+            print(json.dumps({'ok': False, 'errors': ['another collect.py still running after 120 s wait; snapshot left as is']})); raise SystemExit(0)
+        if _time.time() - os.path.getmtime(os.path.join(OUTDIR, 'snapshot.json')) < 300:
+            try:
+                _s = json.load(open(os.path.join(OUTDIR, 'snapshot.json')))
+                print(json.dumps({'ok': not _s.get('errors'), 'errors': _s.get('errors', []), 'reused': _s.get('generated_at')})); raise SystemExit(0)
+            except (ValueError, OSError): pass
     main()
