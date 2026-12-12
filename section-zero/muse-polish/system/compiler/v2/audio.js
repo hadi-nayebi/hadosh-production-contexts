@@ -5,7 +5,7 @@
  *   spec.audio  : clips {asset, time:[a,b] (scene s), sourceStart?, gain?, fadeIn?, fadeOut?,
  *                 fadeCurve? ("equalPower" default = quarter-sine, "linear"), gainKeys? [[t,g],...] (scene s)}
  *   spec.music  : one continuous music bus {asset, gain, grid {beat_s, bar_s, downbeat_s, ...},
- *                 edits [{bars:[a,b], at, pre_s?, xfade_beats?}], gainKeys? [[t,g],...] (bus level ride, piecewise-linear, held flat outside), fadeOut? {at, dur}, duck? {source, depth_db,
+ *                 edits [{bars:[a,b], at, pre_s?, xfade_beats?, cue? {out_from, in_s?}}], gainKeys? [[t,g],...] (bus level ride, piecewise-linear, held flat outside), fadeOut? {at, dur}, duck? {source, depth_db,
  *                 attack_s, release_s, preroll_s, hold_s, rate_hz}}
  *   spec.master : {gain_db, limiter {ceiling_db, attack_ms, release_ms, oversample?}}
  *   VOICE MODES (generic; doc compiler/v2/VOICE_MODES.md): a clip may carry variants
@@ -52,15 +52,20 @@
   };
 
   function musicSegments(m, dur) {
+    // edits[k].cue = {out_from, in_s?} (CUE EDIT, generic): segment k's bar-a downbeat sits at `at` (its own grid, not
+    // contiguous with k-1); segment k-1 fades out (equal-power) from its downbeat out_from to 0 at `at`, segment k fades
+    // in over in_s (default 0.01 s) centred on `at`. Without cue: equal-power crossfade of xfade_beats centred on the join.
     const g = m.grid, E = m.edits || [], out = [];
     const xf = E.map(e => (e.xfade_beats ?? 1) * g.beat_s);
+    const win = k => { const e = E[k]; if (e.cue) { const h = (e.cue.in_s ?? 0.01) / 2; return [e.at - h, e.at + h]; }
+                       return [e.at - xf[k] / 2, e.at + xf[k] / 2]; };
     E.forEach((e, k) => {
       const [a, b] = e.bars, fa = g.downbeat_s + (a - 1) * g.bar_s, fb = g.downbeat_s + b * g.bar_s;
-      const pre = e.pre_s ?? (k ? xf[k] / 2 : 0);
-      const t0 = e.at - pre, tj = e.at + (fb - fa);
-      const t1 = k + 1 < E.length ? tj + xf[k + 1] / 2 : dur;
-      const fin = k ? [e.at - xf[k] / 2, e.at + xf[k] / 2] : null;
-      const fout = k + 1 < E.length ? [tj - xf[k + 1] / 2, tj + xf[k + 1] / 2] : null;
+      const fin = k ? win(k) : null;
+      const pre = e.pre_s ?? (k ? e.at - fin[0] : 0);
+      const t0 = e.at - pre, tj = e.at + (fb - fa), nx = E[k + 1];
+      const fout = !nx ? null : nx.cue ? [nx.cue.out_from, nx.at] : [tj - xf[k + 1] / 2, tj + xf[k + 1] / 2];
+      const t1 = fout ? fout[1] : dur;
       out.push({ t0, t1, f0: fa - pre, fin, fout });
     });
     return out;

@@ -10,6 +10,11 @@ a beat time or the duration changes; `--check` fails when the stored edits are s
     "analysis": "<asset id of the score's analysis JSON>"   (grid, reserved bars, bar self-similarity S),
     "anchors":  [{"beat": "B036", "bar": 65, "why": "..."}, ...]   bar `bar` of the score starts on the downbeat
                  nearest the beat's start (film time); first anchor implied: bar `start_bar` (default 1) at t=0,
+                 CUE anchor: + "cue": {"clip": "<audio clip id>", "onset_s": S}  -> bar `bar`'s downbeat lands EXACTLY on
+                 the clip's voice onset (clip start + onset_s, measured from the wav) and the running grid restarts there;
+                 the edit gets cue {out_from, in_s, clip, onset_s}: the outgoing segment fades (equal-power) from its last
+                 own downbeat >= cue.min_fade_beats before the hit to 0 at the hit (film-music cue edit, MUSIC-EXT §0.3),
+    "cue":      {"min_fade_beats": 1, "in_s": 0.01}   cue-edit fade rules (incoming in_s fade centred on its downbeat),
     "ending":   {"bars": [69, 74], "why": "..."}   last segment; placed so its closing downbeat is the first one
                  at or after the film end,
     "xfade":    {"seam_hi": 0.7, "seam_lo": 0.4, "beats": [0.5, 1, 2]}   join crossfade by loop-seam quality
@@ -104,24 +109,54 @@ def fill(first, n, nxt):
     while i > 0: by = Pp[(i, by)]; seq.append(by); i -= 1
     return seq[::-1]
 
-# ---- anchors -> film bar index K (bar K+1 of the film grid starts at d0 + K*bar)
-anchors = [{'beat': None, 'bar': P.get('start_bar', 1), 'K': 0, 't': 0.0, 'why': 'film start'}]
+# ---- anchors -> film bar index K (film bar K+1 starts at tpos[K]).  A plain anchor snaps to the nearest downbeat of
+# the running grid; a CUE anchor (anchor.cue = {clip, onset_s}) puts the bar's downbeat EXACTLY on the clip's voice onset
+# (clip start + onset_s) and restarts the running grid there; the outgoing segment fades out from one of its own
+# downbeats to zero at the cue downbeat (no overlapping grids, no time-stretch).
+CU = {'min_fade_beats': 1.0, 'in_s': 0.01, **P.get('cue', {})}
+clipT = {c.get('id'): float(c['time'][0]) for c in spec.get('audio', []) if c.get('id') and c.get('time')}
+anchors = [{'beat': None, 'bar': P.get('start_bar', 1), 'K': 0, 't': 0.0, 'D': d0, 'why': 'film start'}]
+O, KO = d0, 0                                # running grid: film bar K starts at O + (K - KO) * bar
 for x in P['anchors']:
     if x['beat'] not in times: sys.exit(f"music_fill: anchor beat {x['beat']} has no time ({src})")
-    t = times[x['beat']]; K = round((t - d0) / bar)
-    if K <= anchors[-1]['K']: sys.exit(f"music_fill: anchor {x['beat']} not after the previous one")
-    anchors.append({**x, 'K': K, 't': t})
+    t = times[x['beat']]; A = anchors[-1]
+    if x.get('cue'):
+        cq = x['cue']
+        if cq.get('clip') not in clipT: sys.exit(f"music_fill: cue anchor {x['beat']}: clip {cq.get('clip')} not in audio")
+        hit = clipT[cq['clip']] + float(cq.get('onset_s', 0.0)); D = round(hit, 4)
+        if D <= A['D'] + CU['min_fade_beats'] * beat: sys.exit(f"music_fill: cue anchor {x['beat']} not after the previous one")
+        j = math.floor((D - CU['min_fade_beats'] * beat - A['D']) / bar + 1e-9)   # last own downbeat leaving >= min fade
+        out_from = round(A['D'] + j * bar, 4)
+        tail = math.ceil((D - out_from) / bar - 1e-9)        # bars the outgoing PLAYS ON through its fade (no DP choice)
+        K = A['K'] + j + tail                                # the fill decides the j whole bars before out_from only
+        anchors.append({**x, 'K': K, 'j': j, 'tail': tail, 't': hit, 'D': D, 'beat_start': t,
+                        'cue_e': {'out_from': out_from, 'in_s': CU['in_s'], 'clip': cq['clip'], 'onset_s': float(cq.get('onset_s', 0.0))}})
+        O, KO = D, K
+    else:
+        K = KO + round((t - O) / bar)
+        if K <= A['K']: sys.exit(f"music_fill: anchor {x['beat']} not after the previous one")
+        anchors.append({**x, 'K': K, 't': t, 'D': O + (K - KO) * bar, 'beat_start': t})
 eb = P['ending']['bars']; nend = eb[1] - eb[0] + 1
-Kclose = math.ceil((end - d0) / bar - 1e-9)            # first film downbeat at/after the end
+Kclose = KO + math.ceil((end - O) / bar - 1e-9)       # first film downbeat at/after the end (running grid)
 Kend = Kclose - nend
 if Kend <= anchors[-1]['K']: sys.exit('music_fill: ending overlaps the last anchor')
-anchors.append({'beat': '(end)', 'bar': eb[0], 'K': Kend, 't': end, 'why': P['ending'].get('why', '')})
+anchors.append({'beat': '(end)', 'bar': eb[0], 'K': Kend, 't': end, 'D': O + (Kend - KO) * bar, 'beat_start': end, 'why': P['ending'].get('why', '')})
 
 seq = []                                     # one score bar per film bar
 for i in range(len(anchors) - 1):
     A, B = anchors[i], anchors[i + 1]
-    seq += fill(A['bar'], B['K'] - A['K'], B['bar'])
+    if B.get('cue_e'):
+        sq = fill(A['bar'], B['j'], B['bar']); sq += [sq[-1] + 1 + i for i in range(B['tail'])]
+        if sq[-1] > hi: sys.exit(f"music_fill: cue {B['beat']}: outgoing fade plays on past the last body bar {hi}")
+        seq += sq
+    else:
+        seq += fill(A['bar'], B['K'] - A['K'], B['bar'])
 seq += list(range(eb[0], eb[1] + 1))
+tpos = []                                    # film time of each film bar's downbeat (grid restarts at each cue)
+for i in range(len(anchors)):
+    A = anchors[i]; Kn = anchors[i + 1]['K'] if i + 1 < len(anchors) else len(seq)
+    tpos += [A['D'] + (K - A['K']) * bar for K in range(A['K'], Kn)] if i else [d0 + K * bar for K in range(0, Kn)]
+tpos += [anchors[-1]['D'] + n * bar for n in range(len(seq) - len(tpos))]
 
 # ---- segments
 xr = {'seam_hi': 0.7, 'seam_lo': 0.4, 'beats': [0.5, 1, 2], **P.get('xfade', {})}
@@ -129,27 +164,33 @@ anchorK = {x['K']: x for x in anchors[1:]}
 edits, rows = [], []
 s0 = 0
 for k in range(1, len(seq) + 1):
-    if k < len(seq) and seq[k] == seq[k - 1] + 1: continue   # continuous: no edit (an anchor reached by playing on is just met)
-    bars = [seq[s0], seq[k - 1]]; at = round(d0 + s0 * bar, 4)
+    if k < len(seq) and seq[k] == seq[k - 1] + 1 and not (anchorK.get(k) or {}).get('cue_e'): continue   # continuous: no edit
+    bars = [seq[s0], seq[k - 1]]; at = round(tpos[s0], 4)
     e = {'bars': bars, 'at': at}
     if not edits: e['pre_s'] = d0; why = 'score from its first bar on the film grid'
     else:
         sm = seam(bars[0], edits[-1]['bars'][1]); ax = anchorK.get(s0)
-        if ax is None:                        # anchor met inside this segment by playing on
-            pass
-        xb = xr['beats'][2] if ax else (xr['beats'][0] if sm >= xr['seam_hi'] else xr['beats'][1] if sm >= xr['seam_lo'] else xr['beats'][2])
-        e['xfade_beats'] = xb; e['seam'] = round(sm, 3)
-        why = (f"anchor: bar {bars[0]} on {ax['beat']} ({ax['t']:.3f} s, downbeat {at - ax['t']:+.3f} s) - {ax.get('why', '')}" if ax
-               else f"fill: loop seam {sm:.2f} (bar {edits[-1]['bars'][1]} -> {bars[0]})")
+        if ax and ax.get('cue_e'):
+            e['cue'] = ax['cue_e']; e['seam'] = round(sm, 3)
+            why = (f"cue: bar {bars[0]} downbeat ON {ax['cue_e']['clip']} voice onset ({ax['t']:.3f} s; {ax['beat']} beat start "
+                   f"{ax['beat_start']:.3f}); outgoing bar {edits[-1]['bars'][1]} fades from its downbeat {ax['cue_e']['out_from']:.3f} "
+                   f"to 0 at the cue - {ax.get('why', '')}")
+        else:
+            xb = xr['beats'][2] if ax else (xr['beats'][0] if sm >= xr['seam_hi'] else xr['beats'][1] if sm >= xr['seam_lo'] else xr['beats'][2])
+            e['xfade_beats'] = xb; e['seam'] = round(sm, 3)
+            why = (f"anchor: bar {bars[0]} on {ax['beat']} ({ax['t']:.3f} s, downbeat {at - ax['t']:+.3f} s) - {ax.get('why', '')}" if ax
+                   else f"fill: loop seam {sm:.2f} (bar {edits[-1]['bars'][1]} -> {bars[0]})")
     e['why'] = why
     edits.append(e); s0 = k
+Dclose = anchors[-1]['D'] + nend * bar
 gen = {'edits': edits, 'generated': {'by': 'tools/music_fill.py', 'times': src, 'end_s': round(end, 3),
-       'closing_downbeat_s': round(d0 + Kclose * bar, 3)}}
+       'closing_downbeat_s': round(Dclose, 3)}}
 
 rep = {'times': src, 'end': end, 'segments': len(edits), 'joins': len(edits) - 1,
-       'anchors': [{'beat': x['beat'], 'bar': x['bar'], 'beat_t': round(x['t'], 3), 'downbeat_t': round(d0 + x['K'] * bar, 3),
-                    'err_s': round(d0 + x['K'] * bar - x['t'], 3)} for x in anchors[1:]],
-       'min_fill_seam': min([e['seam'] for e in edits[1:] if not e['why'].startswith('anchor')] or [None])}
+       'anchors': [{'beat': x['beat'], 'bar': x['bar'], 'beat_t': round(x['t'], 3), 'downbeat_t': round(x['D'], 3),
+                    'err_s': round(x['D'] - x['t'], 3), **({'cue': True, 'beat_start': round(x['beat_start'], 3)} if x.get('cue_e') else {})}
+                   for x in anchors[1:]],
+       'min_fill_seam': min([e['seam'] for e in edits[1:] if e['why'].startswith('fill')] or [None])}
 print(json.dumps(rep, indent=1))
 if a.report: pathlib.Path(a.report).write_text(json.dumps({'report': rep, **gen}, indent=1))
 

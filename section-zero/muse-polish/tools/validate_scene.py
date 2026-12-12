@@ -20,7 +20,9 @@ Checks and reports violations (exit code 1 if any ERROR):
   music       (top-level "music") asset exists; grid complete and consistent (bar_s = beats_per_bar * beat_s = 60/bpm *
               beats_per_bar, +-1 ms); every edit: whole bars, a <= b, inside the file; every join lands on a downbeat:
               segment k+1 starts (at) exactly where segment k's last bar ends on the timeline (+-1 ms), so segments
-              never overlap except inside the centred crossfade; the first segment covers t=0 (at - pre_s <= 0) and the
+              never overlap except inside the centred crossfade (CUE EDIT edits[k].cue {out_from, in_s, clip?, onset_s?}
+              instead: out_from is a downbeat of segment k-1, fade >= 1 beat, segment k-1 still playing at `at`, `at` on
+              the clip's voice onset +-0.05 s, 0 < in_s <= 1 beat); the first segment covers t=0 (at - pre_s <= 0) and the
               segments cover the timeline (last end >= fadeOut end, or >= duration); fadeOut starts on a timeline
               downbeat; duck parameters present (depth_db < 0, attack/release/preroll >= 0)
   master      target / gain_db / limiter ceiling present; ceiling below the true-peak target
@@ -251,7 +253,23 @@ def main():
             a_, b_ = e.get('bars', [0, 0])
             if not (isinstance(a_, int) and isinstance(b_, int) and 1 <= a_ <= b_): E(f'music.edits[{k}].bars {e.get("bars")}: whole bars, ascending')
             if flen and g.get('downbeat_s', 0) + b_ * g['bar_s'] > flen + TOL: E(f'music.edits[{k}]: bar {b_} ends past the file ({flen:.3f} s)')
-            if k and abs(e['at'] - bar_t(E_[k - 1], E_[k - 1]['bars'][1] + 1)) > TOL:
+            cq = e.get('cue') if k else None
+            if cq:                                         # CUE EDIT: own grid at `at`; previous segment fades out from its downbeat out_from
+                pv = E_[k - 1]; of = cq.get('out_from')
+                if not isinstance(of, (int, float)): E(f'music.edits[{k}].cue.out_from missing')
+                else:
+                    if min(abs(of - bar_t(pv, n)) for n in range(pv['bars'][0], pv['bars'][1] + 2)) > TOL:
+                        E(f'music.edits[{k}].cue.out_from {of} is not a downbeat of segment {k - 1}')
+                    if e['at'] - of < g.get('beat_s', 0) - TOL: E(f'music.edits[{k}]: cue fade-out {e["at"] - of:.3f} s shorter than 1 beat')
+                if bar_t(pv, pv['bars'][1] + 1) < e['at'] - TOL: E(f'music.edits[{k}]: segment {k - 1} ends ({bar_t(pv, pv["bars"][1] + 1):.3f}) before the cue at {e["at"]}')
+                cl = {c.get('id'): c for c in s.get('audio', [])}.get(cq.get('clip'))
+                if cq.get('clip') is not None:
+                    if cl is None: E(f'music.edits[{k}].cue.clip {cq.get("clip")} not in audio')
+                    elif abs(e['at'] - (cl['time'][0] + cq.get('onset_s', 0))) > 0.05:
+                        E(f'music.edits[{k}]: cue at {e["at"]} is not on {cq["clip"]} onset ({cl["time"][0] + cq.get("onset_s", 0):.3f}) within 0.05 s')
+                if not (0 < cq.get('in_s', 0.01) <= g.get('beat_s', 1)): E(f'music.edits[{k}].cue.in_s must be > 0 and <= 1 beat')
+                downbeats[:] = [d for d in downbeats if d <= e['at'] + TOL]
+            elif k and abs(e['at'] - bar_t(E_[k - 1], E_[k - 1]['bars'][1] + 1)) > TOL:
                 E(f'music.edits[{k}]: join at {e["at"]} is not the downbeat ending segment {k - 1} ({bar_t(E_[k - 1], E_[k - 1]["bars"][1] + 1):.3f})')
             downbeats += [bar_t(e, n) for n in range(a_, b_ + 2)]
         if E_:
@@ -269,7 +287,7 @@ def main():
             for k in ('attack_s', 'release_s', 'preroll_s'):
                 if not (isinstance(d.get(k), (int, float)) and d[k] >= 0): E(f'music.duck.{k} missing or negative')
         for k, e in enumerate(E_[1:], 1):
-            if e.get('xfade_beats', 1) < 1: E(f'music.edits[{k}]: crossfade {e.get("xfade_beats")} beat < 1 beat')
+            if not e.get('cue') and e.get('xfade_beats', 1) < 1: E(f'music.edits[{k}]: crossfade {e.get("xfade_beats")} beat < 1 beat')
         gk = m.get('gainKeys')
         if gk is not None:
             if not (isinstance(gk, list) and gk and all(isinstance(k, list) and len(k) == 2 and all(isinstance(v, (int, float)) for v in k) and k[1] > 0 for k in gk)):

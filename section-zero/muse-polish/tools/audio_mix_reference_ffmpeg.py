@@ -21,7 +21,7 @@ Audio clip fields (generic, same meaning as in player.html):
 
 Music bus (top-level "music", generic; IDENTICAL maths in player.html, see its header):
   music = {asset, gain (linear bed level), grid {bpm, beats_per_bar, beat_s, bar_s, downbeat_s, ...},
-           edits [{bars:[a,b], at, pre_s?, xfade_beats?}], gainKeys? [[t,g],...] (bus level ride), fadeOut? {at, dur, curve}, duck? {...}}
+           edits [{bars:[a,b], at, pre_s?, xfade_beats?, cue? {out_from, in_s?}}], gainKeys? [[t,g],...] (bus level ride), fadeOut? {at, dur, curve}, duck? {...}}
   Segment k plays file time  fa - pre .. fb + post  placed so that bar a's downbeat is at timeline `at`
     (fa = downbeat_s + (a-1)*bar_s, fb = downbeat_s + b*bar_s; pre = pre_s, default half the crossfade into it;
      post = half the crossfade into the next segment, or to the end of the timeline for the last one).
@@ -92,16 +92,23 @@ def curve_at(table, u):
     return np.interp(np.clip(u, 0, 1) * (len(table) - 1), np.arange(len(table)), table)
 
 def music_segments(m, dur):
-    """[(timeline start, timeline end, file start, fade-in (t0,t1) or None, fade-out (t0,t1) or None)]"""
+    """[(timeline start, timeline end, file start, fade-in (t0,t1) or None, fade-out (t0,t1) or None)]
+    edits[k].cue = {out_from, in_s?}: segment k-1 fades out from its downbeat out_from to 0 at edits[k].at, segment k
+    fades in over in_s (default 0.01 s) centred on its `at` (CUE EDIT; same maths as audio.js musicSegments)."""
     g, E = m['grid'], m['edits']; out = []
     xf = [e.get('xfade_beats', 1) * g['beat_s'] for e in E]
+    def win(k):
+        e = E[k]
+        if e.get('cue'): h = e['cue'].get('in_s', 0.01) / 2; return (e['at'] - h, e['at'] + h)
+        return (e['at'] - xf[k] / 2, e['at'] + xf[k] / 2)
     for k, e in enumerate(E):
         a_, b_ = e['bars']; fa = g['downbeat_s'] + (a_ - 1) * g['bar_s']; fb = g['downbeat_s'] + b_ * g['bar_s']
-        pre = e.get('pre_s', xf[k] / 2 if k else 0.0)
+        fin = win(k) if k else None
+        pre = e.get('pre_s', e['at'] - fin[0] if k else 0.0)
         t0 = e['at'] - pre; t_join_end = e['at'] + (fb - fa)
-        t1 = t_join_end + xf[k + 1] / 2 if k + 1 < len(E) else dur
-        fin = (e['at'] - xf[k] / 2, e['at'] + xf[k] / 2) if k else None
-        fout = (t_join_end - xf[k + 1] / 2, t_join_end + xf[k + 1] / 2) if k + 1 < len(E) else None
+        nx = E[k + 1] if k + 1 < len(E) else None
+        fout = None if nx is None else (nx['cue']['out_from'], nx['at']) if nx.get('cue') else (t_join_end - xf[k + 1] / 2, t_join_end + xf[k + 1] / 2)
+        t1 = fout[1] if fout else dur
         out.append((t0, t1, fa - pre, fin, fout))
     return out
 

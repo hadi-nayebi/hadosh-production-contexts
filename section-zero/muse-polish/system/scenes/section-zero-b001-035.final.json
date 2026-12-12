@@ -15163,19 +15163,19 @@
   "gain": 0.06,
   "gainKeys": [
    [
-    313.7356,
+    315.5248,
     1.0
    ],
    [
-    314.618,
+    315.5298,
     0.7079
    ],
    [
-    321.6775,
+    322.5893,
     1.0
    ]
   ],
-  "gainKeysWhy": "SKEL-FIX-MUSIC-B048 row5307: level-match the bar-9 anchor join at 314.1768 s (B049/U05 start 314.500104): outgoing segment ends bar 45 (quiet tail), incoming bar 9 enters +4.18 dB (1 s RMS, score bus, no duck; was +4.81 dB at 317.7065 pre-B049-shift). Dip bus -3.0 dB across the 2-beat crossfade, recover linearly over 2 bars under B049 voice: jump +1.90 dB. Keys are absolute film times: if B049 start moves, shift keys by the join move (join = anchor downbeat). Longer xfade measured worse (+5.05 dB at 4 beats).",
+  "gainKeysWhy": "SKEL-FIX-MUSIC-B049-ANCHOR row6014 (supersedes SKEL-FIX-MUSIC-B048 row5307 keys at 313.7356/314.618/321.6775): the U05 bar-9 join is now a CUE edit at 315.5298 s = voice-b049 onset (B049 beat start 315.280), outgoing bar 46 fades from its downbeat 314.1768 to 0 at the cue. Incoming bar 9 enters -3.0 dB (step 5 ms before the cue, while the outgoing fade is already ~-45 dB) and recovers linearly over 2 bars under the B049 line: 1 s RMS jump at the join +1.78 dB (score bus, no duck; without the dip +5.1 dB). Keys are absolute film times = music.edits[cue].at - 0.005 / at / at + 2 bars: whenever music_fill moves this cue, move the keys with it.",
   "grid": {
    "bpm": 67.994,
    "beats_per_bar": 4,
@@ -15198,7 +15198,13 @@
     {
      "beat": "B049",
      "bar": 9,
-     "why": "SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset)"
+     "why": "SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset) | SKEL-FIX-MUSIC-B049-ANCHOR row6014: CUE edit (MUSIC-EXT §0.3): no grid downbeat lies near the B049 onset (snapped downbeat was -1.353 s), so bar 9's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there.",
+     "cue": {
+      "clip": "voice-b049",
+      "onset_s": 0.0,
+      "onset_asset": "ravi-b049",
+      "measured": "ffmpeg silencedetect noise=-35dB d=0.05 on assets/audio/voice/placeholder-ravi/B049_ravi.wav: speech from file t=0.000 (no lead silence); re-measure if the clip's take changes (e.g. hadi clone)"
+     }
     },
     {
      "beat": "B078",
@@ -15240,7 +15246,12 @@
     "cue_seam_weight": 1.0,
     "why": "J0196 (P051-M2 +10.49 s at B027/B030): with the default 0.5 the fill put the 3 extra bars as a bar 7->1 loop at 0:24.7, re-cutting the music under approved Beats 1-5. 1.0 keeps bars 1-62 straight exactly as before and takes the repeat late (bar 62->56, ~3:39), where the new lines added time."
    },
-   "rule": "Edits are GENERATED: run tools/music_fill.py --write in the same commit whenever a beat time or the duration changes (validator fails on stale edits). Never hand-edit music.edits."
+   "rule": "Edits are GENERATED: run tools/music_fill.py --write in the same commit whenever a beat time or the duration changes (validator fails on stale edits). Never hand-edit music.edits.",
+   "cue": {
+    "min_fade_beats": 1.0,
+    "in_s": 0.01,
+    "why": "cue edit: outgoing equal-power fade from the last own downbeat >= 1 beat before the cue; incoming 10 ms quarter-sine fade-in centred on its downbeat (no click, attack kept)."
+   }
   },
   "duck": {
    "source": "voice",
@@ -15266,7 +15277,7 @@
    {
     "bars": [
      25,
-     45
+     46
     ],
     "at": 240.0523,
     "xfade_beats": 1,
@@ -15278,17 +15289,22 @@
      9,
      59
     ],
-    "at": 314.1768,
-    "xfade_beats": 2,
-    "seam": 0.166,
-    "why": "anchor: bar 9 on B049 (315.280 s, downbeat -1.103 s) - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset)"
+    "at": 315.5298,
+    "cue": {
+     "out_from": 314.1768,
+     "in_s": 0.01,
+     "clip": "voice-b049",
+     "onset_s": 0.0
+    },
+    "seam": -0.184,
+    "why": "cue: bar 9 downbeat ON voice-b049 voice onset (315.530 s; B049 beat start 315.280); outgoing bar 46 fades from its downbeat 314.177 to 0 at the cue - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset) | SKEL-FIX-MUSIC-B049-ANCHOR row6014: CUE edit (MUSIC-EXT §0.3): no grid downbeat lies near the B049 onset (snapped downbeat was -1.353 s), so bar 9's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there."
    },
    {
     "bars": [
      43,
      68
     ],
-    "at": 494.1935,
+    "at": 495.5465,
     "xfade_beats": 1,
     "seam": 0.631,
     "why": "fill: loop seam 0.63 (bar 59 -> 43)"
@@ -15296,9 +15312,9 @@
    {
     "bars": [
      1,
-     38
+     37
     ],
-    "at": 585.9667,
+    "at": 587.3197,
     "xfade_beats": 2,
     "seam": 0.043,
     "why": "fill: loop seam 0.04 (bar 68 -> 1)"
@@ -15308,27 +15324,27 @@
      45,
      62
     ],
-    "at": 720.0968,
+    "at": 717.92,
     "xfade_beats": 2,
-    "seam": -0.048,
-    "why": "anchor: bar 45 on B095 (718.646 s, downbeat +1.451 s) - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
+    "seam": -0.253,
+    "why": "anchor: bar 45 on B095 (718.646 s, downbeat -0.726 s) - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
    },
    {
     "bars": [
      69,
      74
     ],
-    "at": 783.6321,
+    "at": 781.4553,
     "xfade_beats": 2,
     "seam": -0.197,
-    "why": "anchor: bar 69 on (end) (801.988 s, downbeat -18.356 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
+    "why": "anchor: bar 69 on (end) (801.988 s, downbeat -20.532 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
    "end_s": 801.988,
-   "closing_downbeat_s": 804.81
+   "closing_downbeat_s": 802.634
   }
  },
  "spaces": {
