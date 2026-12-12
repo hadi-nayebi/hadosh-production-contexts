@@ -1,0 +1,137 @@
+[
+ {
+  "job_id": "GAPCLOSE-B077-B053-0643",
+  "author": "ravi",
+  "files": [
+   "context/B077.md",
+   "jobs/ctx/6230.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B077.md": [
+    126120,
+    126121
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797091341.2745132
+ },
+ {
+  "job_id": "GAPCLOSE-B079a-0643",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6231.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797091341.7255387
+ },
+ {
+  "job_id": "TLDR-1057",
+  "author": "ravi",
+  "files": [
+   "context/B042.md",
+   "context/B078.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/6292.md",
+   "jobs/ctx/6293.md"
+  ],
+  "lines_added": 88,
+  "lines_removed": 25,
+  "beat_bytes": {
+   "B042.md": [
+    64368,
+    64970
+   ],
+   "B078.md": [
+    105483,
+    106382
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "B078+B042 plan-ready duplicate/self-cite gap stamps",
+  "enqueued_at": 1797091356.5739589
+ },
+ {
+  "job_id": "MANIFESTO-1100",
+  "author": "ravi",
+  "files": [
+   "context/B092.md",
+   "context/B093.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/6294.md",
+   "manifesto/20261212-11.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B092.md": [
+    104515,
+    106104
+   ],
+   "B093.md": [
+    76307,
+    76542
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 11:00 B092 B093 plan-ready L-241",
+  "enqueued_at": 1797091402.1359584
+ },
+ {
+  "job_id": "SYNC-MERGE-1103",
+  "author": "ravi",
+  "files": [
+   "context/B089.md",
+   "context/B094.md",
+   "jobs/ctx/1694.md",
+   "jobs/ctx/1701.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B089.md": [
+    103203,
+    103919
+   ],
+   "B094.md": [
+    84536,
+    85446
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1103",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 206,
+  "lines_removed": 210,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

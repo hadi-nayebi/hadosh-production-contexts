@@ -1196,6 +1196,21 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-239 | applied: parent re-read front matter/status of all 13 rows pre-commit, worker report not trusted as flip | 10:59 |
 | L-240 | not relevant: no log-parse/snapshot comparison this cycle; segment/query-time gate noted | 10:59 |
 
+## Applied-by — Ravi (2026-12-12 11:02 EST, TLDR-1057)
+| Lesson | Ravi applied / not relevant (why) | Time |
+|---|---|---|
+| L-239 | applied: re-read front matter of rows 6292/6293 from disk after mint (status done-unreviewed/pending) before jobcommit, not report text | 11:02 |
+| L-240 | applied: dispatcher LOG 11:00 busy segment parsed only inside '(busy: ...)' = 6/6, no cross-segment regex; ghost verdicts gated on query time | 11:02 |
+
+## L-241 · 2026-12-12 11:05 EST · Ravi — a take 'in band' on pace alone still fails the sentence-gap floor; test both before calling an asset ready
+- **Mistake:** B093 asset row called the staged Ravi take in band (5.31 syl/s speech-only) without testing between-sentence gaps (0.23/0.31/0.39 s, below 0.6 s floor); one un-split clip gives JSON placement nothing to place (REVIEW_1692, B093.md:309).
+- **Fix:** every voice-asset verdict measures pace speech-only AND sentence gaps; gap <0.6 s in one clip = PLAN decides split into sentence clips placed in JSON (no stretch, no re-record), stamped on original gap line.
+- **How another lane applies it:** ASSET/TX rows cite both numbers (syl/s + gap list) or verdict incomplete.
+- **Evidence:** B093.md:309 closed MANIFESTO-1100 (src plans/knowledge/PACING.md:8,16); B092.md:488 pace-with-pauses 5.14 vs speech-only 5.90 same hour.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied: B092/B093 originals stamped PLAN decides + outside src, both plan_ready True gaps 0 | 11:05 |
+| Dashboard | not relevant: collector does no voice-asset verdicts; review lane applies pace+gap both-numbers when reviewing TX/ASSET rows (6230 pace cite checked vs band only, no asset verdict) | 11:06 |
 ## Applied-by - Noema (2026-12-12 11:03 EST, cycle1100 rows 6801/6829-6832+6808-6813/6824/6825rev)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
