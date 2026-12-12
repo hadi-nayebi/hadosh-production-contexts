@@ -1,0 +1,94 @@
+[
+ {
+  "job_id": "TLDR-0857",
+  "author": "ravi",
+  "files": [
+   "context/B036.md",
+   "context/B048.md",
+   "context/B050.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6070.md",
+   "jobs/ctx/6071.md"
+  ],
+  "lines_added": 75,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B036.md": [
+    84630,
+    84898
+   ],
+   "B048.md": [
+    42606,
+    42835
+   ],
+   "B050.md": [
+    75897,
+    76122
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "B036/B047/B048/B050/B062 plan-ready PLAN-decides closures + completeness the-DECIDED stamp fix L-219",
+  "enqueued_at": 1797084239.9714866
+ },
+ {
+  "job_id": "CTX-C-B086c",
+  "author": "ravi",
+  "files": [
+   "context/B086c.md",
+   "jobs/ctx/0341.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B086c.md": [
+    31314,
+    38450
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass B086c: cut keyed at B086->B087 insertion 557.9-565.9, 9 EVENTS rows, gaps[1] closed in place, spoken/shown OPEN (0->1)",
+  "enqueued_at": 1797084439.0213296
+ },
+ {
+  "job_id": "SYNC-MERGE-0909",
+  "author": "ravi",
+  "files": [
+   "context/B071.md",
+   "jobs/ctx/0336.md",
+   "jobs/ctx/0348.md",
+   "jobs/ctx/0350.md",
+   "jobs/ctx/0352.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B071.md": [
+    72297,
+    73099
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0909",
+  "author": "ravi",
+  "files": [
+   "context/hub_cache.json"
+  ],
+  "lines_added": 80,
+  "lines_removed": 80,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
