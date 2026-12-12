@@ -2919,9 +2919,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         397.134187,
+         1
+        ],
+        [
+         397.284187,
+         1.1,
+         "smooth"
+        ],
+        [
+         397.484187,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "category label 'patrol' carried from B060 at same box/asset (b060-label-patrol, purpose_return.py:132-148; B061.md handoff.in_label_dump_persists, no re-dump at entry), held while goods/sport/patrol/staying-aboard are named, dissolves film 403.25-403.75 after 'aboard' (w.exit_and_camera). No pulse here (row 3244)."
+      "why": "category label 'patrol' carried from B060 at same box/asset (b060-label-patrol, purpose_return.py:132-148; B061.md handoff.in_label_dump_persists, no re-dump at entry), held while goods/sport/patrol/staying-aboard are named, dissolves film 403.25-403.75 after 'aboard' (w.exit_and_camera). Pulse row 3244 on 'patrol' (SYNC.md rules 1/9, shape 1->1.10->1, attack 0.15s, release 0.20s, no colour change; explicit scale keys, root pulse signals only reach b036-040): peak node 397.284187 (film 399.418), 20ms before stressed TROL /tr/ frication after 3.095-3.125 closure (pa- /p/ burst 3.045) at clip 3.130 in placed B061_ravi.wav (voice film 396.30752); gap to previous peak 0.710s >=0.5s; Patrol category pulse in narration order (B061.md:40 patrol cue on 'patrol', :84): Patrol label on screen since B060, keyed on stressed TROL not pa-."
      },
      {
       "id": "b061-connector-home",
@@ -2978,9 +2994,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         400.644187,
+         1
+        ],
+        [
+         400.794187,
+         1.1,
+         "smooth"
+        ],
+        [
+         400.994187,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "category label 'home' carried from B060 at same box/asset (b060-label-home, purpose_return.py:132-148; B061.md handoff.in_label_dump_persists, no re-dump at entry), held while goods/sport/patrol/staying-aboard are named, dissolves film 403.25-403.75 after 'aboard' (w.exit_and_camera). No pulse here (row 3244)."
+      "why": "category label 'home' carried from B060 at same box/asset (b060-label-home, purpose_return.py:132-148; B061.md handoff.in_label_dump_persists, no re-dump at entry), held while goods/sport/patrol/staying-aboard are named, dissolves film 403.25-403.75 after 'aboard' (w.exit_and_camera). Pulse row 3244 on 'stay' (SYNC.md rules 1/9, shape 1->1.10->1, attack 0.15s, release 0.20s, no colour change; explicit scale keys, root pulse signals only reach b036-040): peak node 400.794187 (film 402.928), 20ms before /s/ frication HF jump 6.640, /t/ closure 6.720-6.750 at clip 6.640 in placed B061_ravi.wav (voice film 396.30752); gap to previous peak 1.890s >=0.5s; Staying aboard label (asset b060-label-home) pulsed when literally named 'stay aboard' (cut enlargement held from its home cue, row 3243); release ends film 403.128 before labels/ceramics dissolve 403.25-403.75 (w.exit_and_camera)."
      },
      {
       "id": "b061-connector-sport",
@@ -3037,9 +3069,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         396.424187,
+         1
+        ],
+        [
+         396.574187,
+         1.1,
+         "smooth"
+        ],
+        [
+         396.774187,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "category label 'sport' carried from B060 at same box/asset (b060-label-sport, purpose_return.py:132-148; B061.md handoff.in_label_dump_persists, no re-dump at entry), held while goods/sport/patrol/staying-aboard are named, dissolves film 403.25-403.75 after 'aboard' (w.exit_and_camera). No pulse here (row 3244)."
+      "why": "category label 'sport' carried from B060 at same box/asset (b060-label-sport, purpose_return.py:132-148; B061.md handoff.in_label_dump_persists, no re-dump at entry), held while goods/sport/patrol/staying-aboard are named, dissolves film 403.25-403.75 after 'aboard' (w.exit_and_camera). Pulse row 3244 on 'sport' (SYNC.md rules 1/9, shape 1->1.10->1, attack 0.15s, release 0.20s, no colour change; explicit scale keys, root pulse signals only reach b036-040): peak node 396.574187 (film 398.708), 20ms before /s/ frication (HF jump 2.420, /p/ closure 2.515-2.575) at clip 2.420 in placed B061_ravi.wav (voice film 396.30752); gap to previous peak 1.495s >=0.5s; Sport category pulse in narration order (B061.md:40 sport cue just before 'sport', :84): Sport label on screen since B060."
      },
      {
       "id": "b061-connector-transport",
@@ -3096,9 +3144,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         394.929187,
+         1
+        ],
+        [
+         395.079187,
+         1.1,
+         "smooth"
+        ],
+        [
+         395.279187,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "category label 'transport' carried from B060 at same box/asset (b060-label-transport, purpose_return.py:132-148; B061.md handoff.in_label_dump_persists, no re-dump at entry), held while goods/sport/patrol/staying-aboard are named, dissolves film 403.25-403.75 after 'aboard' (w.exit_and_camera). No pulse here (row 3244)."
+      "why": "category label 'transport' carried from B060 at same box/asset (b060-label-transport, purpose_return.py:132-148; B061.md handoff.in_label_dump_persists, no re-dump at entry), held while goods/sport/patrol/staying-aboard are named, dissolves film 403.25-403.75 after 'aboard' (w.exit_and_camera). Pulse row 3244 on 'goods' (SYNC.md rules 1/9, shape 1->1.10->1, attack 0.15s, release 0.20s, no colour change; explicit scale keys, root pulse signals only reach b036-040): peak node 395.079187 (film 397.213), 20ms before /g/ burst after 0.850-0.920 closure at clip 0.925 in placed B061_ravi.wav (voice film 396.30752); gap to previous peak 1.921s >=0.5s; Transport category pulse in narration order (B061.md:40 w.cue_vs_words transport cue on 'carry/goods', :84 pops replaced with pulses): 'carry goods' is the transport use, label on screen since B060."
      },
      {
       "id": "b061-chip-houseboat",
@@ -3268,9 +3332,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         397.974187,
+         1
+        ],
+        [
+         398.124187,
+         1.1,
+         "smooth"
+        ],
+        [
+         398.324187,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "glazed-ceramic cruise ship (intake computer/ceramics/cruise-ship.png 535x256, MATERIAL_PROGRESSION.md:65 B061 ceramic pair, style sheet material row PLAN keeps ceramic), top-right as cut (w.ceramic_pair centre ~(873,83) w171 at cut scale, enlarged x1.3 framing), fades in film 399.55-399.95 full >=0.2 s before 'cruise' (~400.35), dissolves 403.25-403.75 after 'aboard' (w.exit_and_camera). No name label on it."
+      "why": "glazed-ceramic cruise ship (intake computer/ceramics/cruise-ship.png 535x256, MATERIAL_PROGRESSION.md:65 B061 ceramic pair, style sheet material row PLAN keeps ceramic), top-right as cut (w.ceramic_pair centre ~(873,83) w171 at cut scale, enlarged x1.3 framing), fades in film 399.55-399.95 full >=0.2 s before 'cruise' (~400.35), dissolves 403.25-403.75 after 'aboard' (w.exit_and_camera). No name label on it. Pulse row 3244 on 'cruise' (SYNC.md rules 1/9, shape 1->1.10->1, attack 0.15s, release 0.20s, no colour change; explicit scale keys, root pulse signals only reach b036-040): peak node 398.124187 (film 400.258), 20ms before /kr/ burst 3.970 after 3.950-3.965 closure at clip 3.970 in placed B061_ravi.wav (voice film 396.30752); gap to previous peak 0.840s >=0.5s; ceramic cruise ship named 'cruise ship', entered film 399.55-399.95 >=0.2s before the word (SYNC rule 6); one pulse on this onset (rule 9) so the Staying aboard label pulses later when literally named, not here as the cut home cue did (B061.md:40)."
      },
      {
       "id": "b061-ceramic-houseboat",
@@ -3302,9 +3382,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         398.754187,
+         1
+        ],
+        [
+         398.904187,
+         1.1,
+         "smooth"
+        ],
+        [
+         399.104187,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "glazed-ceramic houseboat (intake computer/ceramics/houseboat.png 535x293, MATERIAL_PROGRESSION.md:65), right of cruise ship as cut (w.ceramic_pair centre ~(1073,83) w147 cut scale, x1.3 framing), fades in film 400.30-400.75 before 'houseboat' (~401.0), dissolves 403.25-403.75 after 'aboard'. Pair = neighbours by shared use (concept C061-065-1). No name label on it."
+      "why": "glazed-ceramic houseboat (intake computer/ceramics/houseboat.png 535x293, MATERIAL_PROGRESSION.md:65), right of cruise ship as cut (w.ceramic_pair centre ~(1073,83) w147 cut scale, x1.3 framing), fades in film 400.30-400.75 before 'houseboat' (~401.0), dissolves 403.25-403.75 after 'aboard'. Pair = neighbours by shared use (concept C061-065-1). No name label on it. Pulse row 3244 on 'houseboat' (SYNC.md rules 1/9, shape 1->1.10->1, attack 0.15s, release 0.20s, no colour change; explicit scale keys, root pulse signals only reach b036-040): peak node 398.904187 (film 401.038), 20ms before /h/ breathy onset 4.745-4.755, vowel rise 4.760 (SYNC +/-20ms for /h/) at clip 4.750 in placed B061_ravi.wav (voice film 396.30752); gap to previous peak 0.780s >=0.5s; ceramic houseboat named 'houseboat', entered film 400.30-400.75 >=0.2s before the word (SYNC rule 6); pair neighbours by shared use (concept C061-065-1)."
      },
      {
       "id": "b061-fan-b",
@@ -4103,7 +4199,7 @@
       }
      }
     ],
-    "why": "LAYER-B061-2 main assets: B060 purpose fan (13 rays, 4 clusters) + category labels/connectors + houseboat/cutter chips carried across the fragment seam with no reset (B061.md handoff.in_collection_boundary/in_label_dump_persists); cruise ship swaps into the 13 for runabout when named (B061.md:238/:450); ceramic cruise+houseboat pair top-right (w.ceramic_pair, MATERIAL_PROGRESSION.md:65); chips exit before pictures (no boat names with boat pictures); labels/ceramics dissolve after 'aboard' (w.exit_and_camera); fan morphs + thickens into exact B062 fan and houseboat label fades in so neither seam pops (rows 3236/3248 caveats). No camera move (3243), no pulses (3244). Node time = film - 2.133333.",
+    "why": "LAYER-B061-2 main assets: B060 purpose fan (13 rays, 4 clusters) + category labels/connectors + houseboat/cutter chips carried across the fragment seam with no reset (B061.md handoff.in_collection_boundary/in_label_dump_persists); cruise ship swaps into the 13 for runabout when named (B061.md:238/:450); ceramic cruise+houseboat pair top-right (w.ceramic_pair, MATERIAL_PROGRESSION.md:65); chips exit before pictures (no boat names with boat pictures); labels/ceramics dissolve after 'aboard' (w.exit_and_camera); fan morphs + thickens into exact B062 fan and houseboat label fades in so neither seam pops (rows 3236/3248 caveats). No camera move (3243), no pulses (3244). Node time = film - 2.133333. Pulses row 3244 (SYNC.md rules 1/9, 1->1.10->1, attack 0.15s, release 0.20s, no colour change; explicit scale keys on the named nodes only, connectors/leaders not pulsed as full-frame paths whose anchored endpoints would move, cf. rows 3226/3238): Transport label on 'goods' (peak film 397.213), Sport label on 'sport' (398.708), Patrol label on stressed pa-TROL (399.418), ceramic cruise on 'cruise' (400.258), ceramic houseboat on 'houseboat' (401.038), Staying aboard label on 'stay' (402.928); all peaks >=0.5s apart and >=0.5s after B060 'uses' peak film 395.292 (row 3238). No pulse on 'boats' (clip 0.400, film 396.708): generic topic carry-over, the same fan/labels were just pulsed on 'boats'/'directions'/'uses' in B060 and B061's decided design is the category pulses in narration order (B061.md:40/:84/:607); a whole-fan pulse would pre-pulse all four category labels 0.525s before the Transport pulse and blur that sequence. No pulse on 'others/built/people/room' (no on-screen object named) or 'ship'/'aboard' as separate pulses (second words of the cruise-ship / stay-aboard mentions already pulsed on their stressed first words).",
     "data": {
      "shown_start": [
       "canoe",
