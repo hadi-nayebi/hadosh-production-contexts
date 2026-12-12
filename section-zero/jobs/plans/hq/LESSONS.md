@@ -1181,3 +1181,6 @@ HAND1820 redo B094c>B094d: depth fan collapses to semi-origin dots then one soli
 
 ## L-101
 Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from internal pauses is PLAN pause fix not wording retake. Direct-token only, never connector/Allow card.
+
+## L-102
+5168 TX-B044: TX verdict must land ## TX in beat file; pace from measured aud rows (6.18 above band), never row pace_now (4.39 inverted). Wording keep, delivery slow re-take. Direct-token only, never connector/Allow card.
