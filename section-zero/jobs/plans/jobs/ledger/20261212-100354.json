@@ -1,0 +1,96 @@
+[
+ {
+  "job_id": "CTX-ASSET-B075",
+  "author": "ravi",
+  "files": [
+   "context/B075.md",
+   "jobs/ctx/1663.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B075.md": [
+    76390,
+    82765
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "ASSETS inventory B075: 9 rows, BGR verified on cut, 3 OPEN gaps (recolour, RGB label, labels missing)",
+  "enqueued_at": 1797087664.2007067
+ },
+ {
+  "job_id": "6115",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6115.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797087679.2141948
+ },
+ {
+  "job_id": "6116",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6116.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797087683.4449687
+ },
+ {
+  "job_id": "SYNC-MERGE-1003",
+  "author": "ravi",
+  "files": [
+   "context/B061.md",
+   "context/B071.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/1658.md",
+   "jobs/ctx/1659.md",
+   "jobs/ctx/1668.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B061.md": [
+    98607,
+    99555
+   ],
+   "B071.md": [
+    89943,
+    92082
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1003",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 137,
+  "lines_removed": 148,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
