@@ -1,0 +1,4 @@
+# REVIEW-FIX-B073-L55-REKEY (REVIEW-1613, 2026-12-12 16:20 EST)
+## REVIEW-1613 (2026-12-12 16:20 EST) — effective yes, verified_ok 5 / wrong 0
+Note: status was already `done` with body REVIEW but no 19-key block and no context/reports/FIX-B073-L55-REKEY.md (playbook_defects 1). B073.md:55 gaps[1] OPEN with CTX-C-B073 beat-65 closure withdrawn on the line itself; :57 voice64 48 kHz — re-measured grounded/takes/voice64.wav 48000 Hz/1ch/5.36 s (computer/voice64.wav is the different 24 kHz file); INTAKE.md:259 B073 468.200 voice64 @468.500 ncc 0.999 verified. gaps_closed 0 (one false closure honestly withdrawn, +1 reopen then; B073 gaps_open now 0 from later work).
+playbook fix: producer writes context/reports/<JOB>.md and reviewer writes the 19-key block before flipping done; self-cites count sourced=0.

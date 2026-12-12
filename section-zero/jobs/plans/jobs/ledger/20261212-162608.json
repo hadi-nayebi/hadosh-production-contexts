@@ -1,0 +1,143 @@
+[
+ {
+  "job_id": "CTXREV-1613",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B002.md",
+   "context/B003.md",
+   "context/B008.md",
+   "context/B046.md",
+   "context/reports/REVIEW-FIX-B073-L55-REKEY.md",
+   "context/reports/REVIEW-FIX-B082b-NEXT-BEAT-REF.md",
+   "context/reports/REVIEW-FIX-BEATFM-GAPCOUNT.md",
+   "context/reports/REVIEW-GAPCLOSE-B046-0313-R.md",
+   "context/reports/REVIEW-TX-B094f.md",
+   "jobs/ctx/7697.md",
+   "jobs/ctx/7714.md",
+   "jobs/ctx/7731.md",
+   "jobs/ctx/7748.md"
+  ],
+  "lines_added": 150,
+  "lines_removed": 33,
+  "beat_bytes": {
+   "B001.md": [
+    28239,
+    30637
+   ],
+   "B002.md": [
+    30459,
+    34427
+   ],
+   "B003.md": [
+    29006,
+    32776
+   ],
+   "B008.md": [
+    21873,
+    22487
+   ],
+   "B046.md": [
+    56350,
+    57186
+   ],
+   "REVIEW-FIX-B073-L55-REKEY.md": [
+    0,
+    816
+   ],
+   "REVIEW-FIX-B082b-NEXT-BEAT-REF.md": [
+    0,
+    737
+   ],
+   "REVIEW-FIX-BEATFM-GAPCOUNT.md": [
+    0,
+    773
+   ],
+   "REVIEW-GAPCLOSE-B046-0313-R.md": [
+    0,
+    1042
+   ],
+   "REVIEW-TX-B094f.md": [
+    0,
+    913
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit1 v7c canonical, 30 gaps B001-B003, 5 reviews, consolidation gate",
+  "enqueued_at": 1797110682.9652674
+ },
+ {
+  "job_id": "LAYER-B056-2",
+  "author": "ravi",
+  "files": [
+   "context/B056.md",
+   "jobs/ctx/3212.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B056.md": [
+    104032,
+    104033
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B056 main assets: held 13-arrow fan end-on (b056-fan, copies of b057-fan), queued 1797110657377-LAYER-B056-2",
+  "enqueued_at": 1797110688.75129
+ },
+ {
+  "job_id": "SYNC-MERGE-1626",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3236.md",
+   "jobs/ctx/3409.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1626",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/b001-005.style.md",
+   "context/b011-015.style.md",
+   "context/b021-025.style.md",
+   "context/units/unit-01/comic_test/v7/fresh_check_v7e.md"
+  ],
+  "lines_added": 305,
+  "lines_removed": 254,
+  "beat_bytes": {
+   "b001-005.style.md": [
+    0,
+    848
+   ],
+   "b011-015.style.md": [
+    0,
+    816
+   ],
+   "b021-025.style.md": [
+    0,
+    798
+   ],
+   "fresh_check_v7e.md": [
+    0,
+    3331
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

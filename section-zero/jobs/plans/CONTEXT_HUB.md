@@ -1,13 +1,13 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-12 16:07 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 16:06 EST.
+Updated 2026-12-12 16:21 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 16:06 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **125** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **5312** files — done 2661 · to review 21 · claimed 4 · pending 709 · deferred 1133 · blocked 9 · blocked-asset 2 · blocked-design 1 · done-skip 1 · duplicate 97 · ineffective 1 · machine-checked 16 · needs-target 23 · no-change 1 · pending-redo 1 · review-failed 83 · reviewed-ineffective 2 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 205 · waiting-approval 41 · waiting-context 263 · waiting-hadi 36 · withdrawn 1
-- Ready to plan: **89 / 125** beats · average completeness 84.3%
+- Jobs: **5326** files — done 2679 · to review 18 · running 1 · claimed 4 · pending 707 · deferred 1133 · blocked 9 · blocked-asset 2 · blocked-design 1 · done-skip 1 · duplicate 97 · ineffective 1 · machine-checked 16 · needs-target 23 · no-change 1 · pending-redo 1 · review-failed 83 · reviewed-ineffective 3 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 205 · waiting-approval 41 · waiting-context 262 · waiting-hadi 36 · withdrawn 1
+- Ready to plan: **89 / 125** beats · average completeness 85.0%
 - Noema findings folded in: 122 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
 - Video edits never happen here: EXECUTE jobs work on `muse/sz-next`; only Ravi fast-forwards `muse/section-zero-polish` (live).
@@ -85,18 +85,18 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
-| 1 | Opening | B001–B008 | 8/8 | 50 | 0 | 56 | UNIT1-V6-REVIEW-1545 (16:00) |
-| 2 | 1D | B009–B020 | 12/12 | 44 | 0 | 52 | MANIFESTO-1600 (16:03) |
+| 1 | Opening | B001–B008 | 8/8 | 53 | 0 | 27 | GAPCLOSE-1613 (16:21) |
+| 2 | 1D | B009–B020 | 12/12 | 49 | 0 | 52 | LEARN-VERIFY-6140 (16:17) |
 | 3 | 2D | B021–B035 | 15/15 | 48 | 0 | 95 | LEARN-VERIFY-6028 (15:20) |
 | 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | LAYER-B047-2 (15:37) |
-| 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | GAPCLOSE-B049-1530 (15:48) |
-| 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | GAPCLOSE-B054-1555 (16:00) |
+| 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | GAPCLOSE-B051-1540 (16:13) |
+| 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | LAYER-B052-4 (16:21) |
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | LAYER-B055-1 (13:46) |
-| 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | LAYER-B056-2 (16:05) |
-| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | LAYER-B068-4 (16:02) |
-| 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | LAYER-B079-1 (16:09) |
+| 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | LAYER-B062-2 (16:19) |
+| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | LAYER-B065-1 (15:24) |
+| 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | LAYER-B079-1 (16:15) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 100 | 1 | 0 | CTX-HAND-B082d>B083 (11:44) |
-| 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | LAYER-B086-1 (16:02) |
+| 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | LAYER-B085-1 (15:45) |
 | 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 100 | 4 | 0 | CTX-HAND-B094>B094a (12:14) |
 | 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 100 | 6 | 0 | CTX-ASSET-B094e (11:11) |
 | 15 | Directions keep producing | B095–B102 | 6/6 | 100 | 6 | 0 | CTX-ASSET-B102 (11:31) |
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-12 16:06 EST):
 
 Recently finished locally:
 
+- 16:19 LAYER-B052-3 (B052, done-unreviewed)
+- 16:15 LAYER-B079-1 (B079, done-unreviewed)
+- 16:12 LAYER-B082-1 (B082, done)
 - 16:03 LAYER-B079a-1 (B079a, done)
-- 16:02 LAYER-B086-1 (B086, done-unreviewed)
-- 15:50 LAYER-B082-1 (B082, done-unreviewed)
 - 15:45 LAYER-B085-1 (B085, done-unreviewed)
 - 15:37 LAYER-B047-2 (B047, done)
 - 15:24 LAYER-B065-1 (B065, done)
 - 15:08 LAYER-B066-2 (B066, done)
 - 15:08 LAYER-B057-PICTURE (B057, done)
 - 15:07 LAYER-B083-1 (B083, done)
-- 15:06 LAYER-B080-1 (B080, done)
 
 ## Cross-project
 

@@ -1,0 +1,4 @@
+# REVIEW-TX-B094f (REVIEW-1613, 2026-12-12 16:20 EST)
+## REVIEW-1613 (2026-12-12 16:20 EST) — effective yes, verified_ok 5 / wrong 1
+Note: status was already `done` with a prior 19-key block (REVIEW-CTXREV-1013, ok5/wrong0/sourced2) and no context/reports/TX-B094f.md; re-measured and block replaced. Patch present B094f.md:157-182: keep decision :160-163, line matches narration :21, pace 17/3.33=5.11 syl/s (src :92), est 731.26/18/4.6 (:48), ARC-14 (:20), plan_ready was no (:4). Wrong 1 = sourced_bullets=7 claim: all 8 cites in patch are self-cites src: B094f.md, so sourced=0 per L-223 and duplicates 6 restated bullets. TX keep deliverable itself is present and correct, so effective yes, no redo. playbook_defects 2 = no report file + self-cited sourced claim.
+playbook fix: producer writes context/reports/<JOB>.md and reviewer writes the 19-key block before flipping done; self-cites count sourced=0.
