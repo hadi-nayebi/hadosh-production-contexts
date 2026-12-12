@@ -153,10 +153,6 @@
    "visual": {
     "layers": [
      {
-      "layer": "skel-cap-b045",
-      "why": "skeleton caption card on black (placeholder)"
-     },
-     {
       "layer": "b045-coords",
       "why": "coordinate bracket as handwritten grey tray ink (EXEC-ATOM-B045-3)"
      }
@@ -220,22 +216,6 @@
      294.071834
     ],
     "why": "SKEL-B044: caption card = the approved words, on black, until picture layers land."
-   },
-   {
-    "id": "skel-cap-b045",
-    "type": "image",
-    "asset": "skel-cap-b045",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     294.071834,
-     300.045917
-    ],
-    "why": "SKEL-B045: caption card = the approved words, on black, until picture layers land."
    },
    {
     "id": "b045-coords",
@@ -312,11 +292,6 @@
    "src": "assets/audio/voice/placeholder-ravi/B045_ravi.wav",
    "sha256": "28b534d80d36ed160e64514a0756913fbacb30fe5c22c4ef9261828b13b94755",
    "note": "Ravi TTS placeholder (SKEL-FIX-B045-PACE 2026-12-12: new take speed 134, same words as final_script B045, not time-stretched, no clone; pace 5.08 syl/s speech-only -35 dBFS d=0.05 at 24 syl, -20.1 LUFS). One-for-one swap when the Hadi clone take of this wording exists."
-  },
-  "skel-cap-b045": {
-   "src": "assets/skeleton/captions/B045.png",
-   "sha256": "9b2cdbdaf2a647bc73d0447ea76d177caf28673cd6b9296ec0d594c813c9b32b",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
   },
   "b045-coords-ink": {
    "src": "assets/cut-parity/b041-045/coords_ink.png",
