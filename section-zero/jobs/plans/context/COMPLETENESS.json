@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12 06:57 EST",
+ "generated": "2026-12-12 06:58 EST",
  "beats": 125,
  "overall": 69.9,
  "schema": "v2-11rows",
@@ -16,7 +16,7 @@
   "assets",
   "handoff"
  ],
- "plan_ready": 27,
+ "plan_ready": 30,
  "all_rows_met": 41,
  "req_overall": {
   "clock": 99.0,
@@ -93,8 +93,8 @@
   "handoff",
   "frames"
  ],
- "gaps_open": 606,
- "checked_rows": 2205,
+ "gaps_open": 593,
+ "checked_rows": 2208,
  "units": [
   {
    "name": "Opening + one number",
@@ -197,8 +197,8 @@
    "score": 89.5,
    "live_beats": 0,
    "status": "not built",
-   "gaps_open": 90,
-   "checked": 507,
+   "gaps_open": 77,
+   "checked": 510,
    "collections": [
     "b046-050",
     "b051-055",
@@ -2366,7 +2366,7 @@
    "needed_missing": [],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 5,
+   "checked": 6,
    "clock_note": "CLOCK.md measured row",
    "live": false,
    "built": false
@@ -2390,10 +2390,10 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 4,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 4,
+   "needed_gaps": 0,
    "ceremony_missing": [],
    "checked": 7,
    "clock_note": "CLOCK.md measured row",
@@ -2519,7 +2519,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 7,
+   "checked": 9,
    "clock_note": "CLOCK.md measured row",
    "live": false,
    "built": false
@@ -2606,10 +2606,10 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 1,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [],
    "checked": 4,
    "clock_note": "CLOCK.md measured row",
@@ -2664,10 +2664,10 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 5,
+   "gaps_open": 4,
    "plan_ready": false,
    "needed_missing": [],
-   "needed_gaps": 5,
+   "needed_gaps": 4,
    "ceremony_missing": [],
    "checked": 10,
    "clock_note": "CLOCK.md measured row",
@@ -2693,7 +2693,7 @@
     "assets": false,
     "handoff": true
    },
-   "gaps_open": 7,
+   "gaps_open": 5,
    "plan_ready": false,
    "needed_missing": [
     "cut",
@@ -2701,7 +2701,7 @@
     "audio",
     "assets"
    ],
-   "needed_gaps": 7,
+   "needed_gaps": 5,
    "ceremony_missing": [],
    "checked": 9,
    "clock_note": "CLOCK.md measured row",
@@ -2756,14 +2756,14 @@
     "assets": false,
     "handoff": true
    },
-   "gaps_open": 7,
+   "gaps_open": 4,
    "plan_ready": false,
    "needed_missing": [
     "chatgpt",
     "audio",
     "assets"
    ],
-   "needed_gaps": 7,
+   "needed_gaps": 4,
    "ceremony_missing": [],
    "checked": 9,
    "clock_note": "CLOCK.md measured row",
@@ -2818,10 +2818,10 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 1,
+   "gaps_open": 2,
    "plan_ready": false,
    "needed_missing": [],
-   "needed_gaps": 1,
+   "needed_gaps": 2,
    "ceremony_missing": [],
    "checked": 20,
    "clock_note": "CLOCK.md measured row",
@@ -2847,14 +2847,14 @@
     "assets": false,
     "handoff": true
    },
-   "gaps_open": 39,
+   "gaps_open": 38,
    "plan_ready": false,
    "needed_missing": [
     "cut",
     "chatgpt",
     "assets"
    ],
-   "needed_gaps": 39,
+   "needed_gaps": 38,
    "ceremony_missing": [],
    "checked": 19,
    "clock_note": "CLOCK.md measured row",
@@ -2880,14 +2880,14 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 7,
+   "gaps_open": 6,
    "plan_ready": false,
    "needed_missing": [
     "cut",
     "assets",
     "handoff"
    ],
-   "needed_gaps": 7,
+   "needed_gaps": 6,
    "ceremony_missing": [],
    "checked": 21,
    "clock_note": "CLOCK.md measured row",
@@ -2975,10 +2975,10 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 1,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [],
    "checked": 29,
    "clock_note": "CLOCK.md measured row",

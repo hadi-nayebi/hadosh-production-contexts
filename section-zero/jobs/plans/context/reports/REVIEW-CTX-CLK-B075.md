@@ -1,0 +1,4 @@
+# REVIEW CTX-CLK-B075 by CTXREV-0543 2026-12-12 05:47 EST
+effective=yes verified_ok=5 verified_wrong=0 duplicates=8 gaps_closed=0 events_added=0 plan_ready=no json_writes=0
+5 sampled (B075.md:214-217,195): rms_vs_asr_span ok CLOCK.md:120 (4.10 vs 4.26, +0.11/+0.27); rms_neighbour_gaps ok CLOCK.md:119-122 (0.66/1.02); window_not_speech ok CLOCK.md:94,120 (0.93 lead, 0.71 tail); live_delta_na ok B075.md:43; sport_label_fade ok B075.md:51 (483.5 clear, 1.15s before 484.65). Cite fix: src: src/ prefix (nonexistent path) corrected to plans/context/ on this job's rows. gaps_closed=0 (B075.md:156 CLOSED claim retracted, no GAPS line); effective via flip-gate (b) >=3 sourced bullets, quantified derivations new. duplicates=8 restated bounds/gaps across iterations.
+playbook fix: none; cite-prefix src: src/ corrected in beat file where present.
