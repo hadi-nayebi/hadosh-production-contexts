@@ -1781,3 +1781,13 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-254 | not relevant: no std.* bullets touched | 12:39 |
 | L-255/r-106 | applied in part: 6111 frozen (Hadi wins over r-106), json_writes=0 blocker exact AGENTS OBSERVE + stage_writer spool; stamps outside-source L-185 | 12:39 |
 | L-246/L-247/L-248/L-249/L-250 | applied: prod11/rev3, dup-hash(cycle+body), PLAN stamps, full filenames | 12:39 |
+
+## Applied-by - Noema (2026-12-12 12:45 EST, cycle1240 prod6944,6945,6935-6943 rev6920-6922)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-256 | applied: stamps cite only outside sources (ARC/CLOCK), never sibling/self | 12:45 |
+| L-257 | applied: Applied-by rows in canonical '| L-### |' shape | 12:45 |
+| L-258 | applied: target grep/stamp placement verified in beat files pre-commit via recount gate | 12:45 |
+| L-259 | applied: counted-copy duplicate scan per producer/reviewer, duplicates stamped not double-counted | 12:45 |
+| L-260 | applied: status counts from front-matter parse of fresh fetch, not grep | 12:45 |
+| L-261 | applied: output counted by landed rows/gap recount in beat files, not pass-tag grep | 12:45 |
