@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 77
+VERSION = 78
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
@@ -1699,6 +1699,10 @@ def film_pipeline(bt, lv):
             'landed_not_live_known': len([b for b in _all_ids if b in landed and b not in set(_known_live)]),
             'landed_not_live_known_ids': [b for b in _all_ids if b in landed and b not in set(_known_live)][:60],
             'build_done_not_landed_count': len([b for b in _all_ids if b in build_done and b not in landed]),
+            'build_done_not_landed_ids_note': 'ids list includes sub-beat tokens (B082a/B082c = one beat); count is beats of 124 only — list length can exceed count',
+            'landed_not_live_known_ids_shown': min(60, len([b for b in _all_ids if b in landed and b not in set(_known_live)])),
+            'landed_not_live_known_ids_note': 'ids list capped at 60; landed_not_live_known is the full count',
+            'staging_ahead_note': 'minutes since the first staged batch landed after the live film last changed (not staging head age)',
             'plan_ready_no_build_done_count': len([b for b in ready if b not in build_done]),
             'chain_note': 'plan_ready -> beats_build_done -> beats_landed_staging -> beats_live_known (partial frag read; beats_live null until all frags read)',
             'plan_ready_no_build_row': len(ready_no_build), 'plan_ready_no_build_ids': ready_no_build[:40],
@@ -1902,7 +1906,7 @@ def trajectories():
         'log_first_hm': datetime.datetime.fromtimestamp(S['log_first'], TZ).strftime('%m-%d %H:%M'),
         'per_hour': S['per_hour'],
         'context': {'t': [int(x) for x in c['t']], 'completeness': c['completeness'], 'plan_ready': c['plan_ready']},
-        'notes': S['notes'],
+        'notes': {**S['notes'], 'rows_defs': 'pending = pending+needs-target; held = waiting-*/blocked/deferred; review = done-unreviewed+machine-checked+landed-staging (so review can exceed quality.pending_review = done-unreviewed only); done = done+done-skip (trend_dash GROUP map)'},
         'source': 'tldr/dash/trend_dash.py export_series() (same series as the main-chat TLDR chart): hidden_files/tldr/trend_spawns.json, hidden_files/gitq/commits.jsonl, plans/jobs/ledger, plans/jobs/ctx front matter, dispatcher/scale_log.md + SLOTS, hq/noema/drive_fresh.json, plans/context/completeness_history.jsonl',
     }
     out['dir'] = {
@@ -2307,7 +2311,7 @@ def main():
                    'duplicate_ids': _dup_ids,  # v39: dedupe must not hide id collisions (L-112 x2)
                    'dashboard_applied': len(_uniq_ids) - len(_missing),
                    'dashboard_missing': _missing, 'dashboard_missing_count': len(_missing), 'duplicate_count': len(_dup_ids),  # v55: 31 dup ids hid behind list
-                   'headings_total': len(_ids), 'total_note': f"total = {len(_uniq_ids)} unique ids; {len(_ids)} headings in file (duplicate ids counted once)",  # v60: total 43 beside 46 headings read as missing lessons
+                   'missing_note': 'lessons with no Dashboard Applied-by row yet; >1h old = fault (CORE R4)', 'headings_total': len(_ids), 'total_note': f"total = {len(_uniq_ids)} unique ids; {len(_ids)} headings in file (duplicate ids counted once)",  # v60: total 43 beside 46 headings read as missing lessons
                    'source': {'file': 'plans/hq/LESSONS.md', 'read_at': hm(NOW)}}
     except Exception:
         pass
@@ -2553,7 +2557,12 @@ def main():
         # v50: a stale log line read as current '6/6' beside agents_running_all=5
         # (05:37 snapshot, log_at 05:06 age 31m). Stale = no current running
         # number: running/delta null, the log's own value kept as log_running.
-        snap['workers'] = {'running': None if _wstale else (int(_m.group(1)) if _m else None), 'slots': _slots, 'log_age_min': _wage, 'stale': _wstale,
+        _wfile_age = None
+        try: _wfile_age = max(0, round((NOW - mtime(_dp + '/LOG.md')).total_seconds() / 60))
+        except Exception: pass
+        _wmissed = bool(_wfile_age is not None and _wage is not None and _wage - _wfile_age > 15)
+        snap['workers'] = {'log_file_age_min': _wfile_age, 'parser_missed_fresh': _wmissed,
+                           'parser_note': ('dispatcher LOG file is fresh but newest parseable slots line is old — format drifted; fixed key=value status line owed by Dispatcher (row created, no new regex)' if _wmissed else None), 'running': None if _wstale else (int(_m.group(1)) if _m else None), 'slots': _slots, 'log_age_min': _wage, 'stale': _wstale,
                            'log_running': int(_m.group(1)) if _m else None,
                            'log_slots': int(_m.group(2)) if _m else None, 'log_at': _tm.group(1) if _tm else None,
                            'delta': None if _wstale else ((int(_m.group(1)) - _slots) if _m else None),
@@ -2677,7 +2686,7 @@ def main():
                          'unacked': sum(f['state'] == 'open' and not f.get('ack') for f in fl),
                          'escalate_due': sum(bool(f.get('escalate_due')) for f in fl),
                          'stuck': sum(bool(f.get('stuck')) for f in fl), 'parked': sum('parked' in f['status'].lower() and f['state'] in ('open','escalated','parked') for f in fl), 'open_note': 'open includes parked-on-Ravi promotion (phone/ear check); parked counted apart', 'acked_by_owner': sum(bool(f.get('ack')) and f['state'] in ('open', 'escalated') for f in fl),
-                         'ack_note': 'ack = dated HQ message from the owner naming the flag; dashboard follow-ups never count (v63)',
+                         'due_note': 'escalate_due = open flag past its Check time (terminal action owed now); stuck = >=2 escalations moved nothing — due can be 1 while stuck is 0', 'ack_note': 'ack = dated HQ message from the owner naming the flag; dashboard follow-ups never count (v63)',
                          'closed': sum(f['closed'] for f in fl), 'source': 'dashboard/FLAGS.md (each flag also an HQ.json message to its owner)'}
     except Exception as e:
         errors.append(f'flags: {type(e).__name__}: {e}')
