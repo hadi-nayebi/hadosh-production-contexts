@@ -1,0 +1,120 @@
+[
+ {
+  "job_id": "CONVERGE-0505",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B042.md",
+   "context/B051.md",
+   "context/B056.md",
+   "context/B059.md",
+   "context/B102.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6149.md"
+  ],
+  "lines_added": 90,
+  "lines_removed": 44,
+  "beat_bytes": {
+   "B042.md": [
+    56763,
+    57063
+   ],
+   "B051.md": [
+    39568,
+    39785
+   ],
+   "B056.md": [
+    34694,
+    34845
+   ],
+   "B059.md": [
+    27750,
+    27972
+   ],
+   "B102.md": [
+    28881,
+    29110
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "merged 5 Noema rows B042 n-323/n-324 supersede, B051/B056/B059 n-326, B102 n-324; hub refresh; lessons L-158..L-166",
+  "enqueued_at": 1797070038.1164582
+ },
+ {
+  "job_id": "ATOM-GAP-B021",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5893.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "blocked",
+  "what": "blocked: gap is dead air (measured), shift built (gap 1.990, pulse -20ms, validator 0) but identity render fails at B036 (t=250.5); overlapping spools; redo recipe in job",
+  "enqueued_at": 1797070078.9342835
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-050814.json"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 42b0f20 ledger (2 jobs)",
+  "enqueued_at": 1797070094.714374
+ },
+ {
+  "job_id": "6141",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6141.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-6141 yes (B108 arc ARC-18 landed c3bd857, rem==local, 0 err/38 warn)",
+  "enqueued_at": 1797070186.013654
+ },
+ {
+  "job_id": "6142",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6142.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-6142 yes",
+  "enqueued_at": 1797070203.4885273
+ },
+ {
+  "job_id": "SWEEP-0510",
+  "author": "ravi",
+  "files": [
+   "context/hub_cache.json"
+  ],
+  "lines_added": 73,
+  "lines_removed": 73,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

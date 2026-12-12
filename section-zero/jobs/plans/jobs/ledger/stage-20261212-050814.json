@@ -1,0 +1,29 @@
+[
+ {
+  "job_id": "ATOM-B024-B025-PULSE-SYNC",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B024/B025 pulses to playing take",
+  "files": [
+   "system/scenes/section-zero/b021-025.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "42b0f202d6b803907f3a7f4db3d5ff6ba5fd6e96"
+ },
+ {
+  "job_id": "SKEL-FIX-MUSIC-CUE-TAILJOIN-B095",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B095 music cue tail_join",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json",
+   "tools/music_fill.py"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "42b0f202d6b803907f3a7f4db3d5ff6ba5fd6e96"
+ }
+]

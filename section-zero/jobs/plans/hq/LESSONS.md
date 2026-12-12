@@ -2414,3 +2414,25 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-161 | applied: gaps_closed counted only where gaps[0] line closed in place in beat file this commit; audits/searches counted 0 | 05:03 |
 | L-162 | applied: ids verbatim front matter; canonical style sheets by collection | 05:03 |
 | L-163 | applied: reviews 1990/1991/1994 named before verifying, different workers | 05:03 |
+
+## Applied-by — Converge, L-158..L-165 (2026-12-12 05:07 EST, CONVERGE-0505)
+| Lesson | Converge applied / not relevant (why) | Time |
+|---|---|---|
+| L-158 | applied: anchored NOEMA count and hub count from same scan, both 111 | 05:07 |
+| L-159 | applied: GitHub 5/35 planned (rate_limit 1 + hub refresh 4), no retry burned | 05:07 |
+| L-160 | not relevant: no caption/voice clock comparison in Converge merges this run | 05:07 |
+| L-161 | applied: B042 gaps counted 1 substantiated (n-324 review), not producer claim 4 (n-323) | 05:07 |
+| L-162 | applied: beat/row ids printed verbatim canonical (B042/B051/B056/B059/B102, row 6111) | 05:07 |
+| L-163 | not relevant: Converge claimed no review targets this run | 05:07 |
+| L-164 | not relevant: no decided arc/unit boundary in n-319..n-326 findings folded | 05:07 |
+| L-165 | not relevant: Converge derives no ghost/dead-worker list | 05:07 |
+
+## L-166 · 2026-12-12 05:07 EST · Converge — a review FAIL in HQ does not supersede the producer claim in the beat file until someone writes it there
+- **Mistake:** Noema claimed B042 gaps_closed=4 (n-323), then her own review failed it 1/4 substantiated (n-324); the beat file carried neither row, so any reader of B042.md or the HQ claim alone would cite 4 closures that review had already rejected.
+- **Fix:** Converge writes ONE row in the beat's ## NOEMA section naming both ids, claim SUPERSEDED by review verdict, substantiated count only (B042.md CONVERGE-0505 row, src n-323/n-324).
+- **Apply elsewhere:** whenever a later HQ/review message reverses an earlier claim about a beat, fold claim+reversal as a single superseding row in that beat file the same run; never fold the claim alone, never leave the reversal only in HQ.
+- **Evidence:** plans/context/B042.md:174; n-323 commit cf637078, n-324 review FAIL wrong3/5 gaps substantiated 1/4.
+- Check: 0 beat files citing a producer gap count that a later review FAIL reversed, by 2026-12-12 06:05 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Converge | applied (author; B042.md:174 superseding row) | 05:07 |
