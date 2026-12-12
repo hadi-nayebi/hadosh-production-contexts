@@ -1,40 +1,19 @@
-# QUEUE_TIERS — generated 2026-12-11 21:17 EST by context/queue_tiers.py (do not hand-edit; regenerate each run)
+# QUEUE_TIERS — generated 2026-12-11 22:14 EST by context/queue_tiers.py (do not hand-edit; regenerate each run)
 
 Slots shared (Hadi 20:07): vertical B036–B040 ≥2 · T0/T1 build ≥2 · TX transcript ≥1 (Hadi 21:10) · T2 recipe ≥1 · T4 OBSERVE fills the rest. Claim the oldest row in a tier first.
 
 | tier | what | open | pending | waiting-context | claimed/running | ravi | noema |
 |---|---|---|---|---|---|---|---|
-| T0 | SKEL — blank beat units (film grows) | 16 | 16 | 0 | 0 | 16 | 0 |
-| T1 | ATOM/LAYER/TX — build from existing context (TX = transcript line atoms, playbooks/TX.md, ≥1 slot) | 608 | 234 | 374 | 0 | 410 | 198 |
+| T0 | SKEL — blank beat units (film grows) | 0 | 0 | 0 | 0 | 0 | 0 |
+| T1 | ATOM/LAYER/TX/ALT — build from existing context (TX = transcript line atoms, playbooks/TX.md, ≥1 slot; ALT = A/B versions, playbooks/ALT.md) | 647 | 273 | 374 | 0 | 449 | 198 |
 | T2 | RECIPE — rows closing plan-ready | 185 | 185 | 0 | 0 | 96 | 89 |
-| T3 | vertical PLAN/EXECUTE/VERIFY | 142 | 141 | 0 | 1 | 142 | 0 |
-| T4 | breadth OBSERVE | 690 | 679 | 0 | 11 | 275 | 415 |
-| all | | 1641 | | | | | |
+| T3 | vertical PLAN/EXECUTE/VERIFY | 143 | 142 | 0 | 1 | 143 | 0 |
+| T4 | breadth OBSERVE | 618 | 617 | 0 | 1 | 203 | 415 |
+| all | | 1593 | | | | | |
 
 waiting-context = PLAN-ATOM/LAYER rows short of context (waiting_for: names the row/gap); context/rail_scan.py resumes them each cycle when it lands.
 
-## T0 — SKEL — blank beat units (film grows) (first 60 by row)
-
-| row | id | beat | status | owner |
-|---|---|---|---|---|
-| 5104 | VERIFY-SKEL-b040-045 | SKEL-b040-045 | pending | ravi |
-| 5105 | VERIFY-SKEL-b046-050 | SKEL-b046-050 | pending | ravi |
-| 5106 | VERIFY-SKEL-b051-055 | SKEL-b051-055 | pending | ravi |
-| 5107 | VERIFY-SKEL-b056-060 | SKEL-b056-060 | pending | ravi |
-| 5108 | VERIFY-SKEL-b061-065 | SKEL-b061-065 | pending | ravi |
-| 5109 | VERIFY-SKEL-b066-071 | SKEL-b066-071 | pending | ravi |
-| 5110 | VERIFY-SKEL-b072-075a | SKEL-b072-075a | pending | ravi |
-| 5111 | VERIFY-SKEL-b076-080 | SKEL-b076-080 | pending | ravi |
-| 5112 | VERIFY-SKEL-b081-082d | SKEL-b081-082d | pending | ravi |
-| 5113 | VERIFY-SKEL-b083-086a | SKEL-b083-086a | pending | ravi |
-| 5114 | VERIFY-SKEL-b086b-087 | SKEL-b086b-087 | pending | ravi |
-| 5115 | VERIFY-SKEL-b088-092b | SKEL-b088-092b | pending | ravi |
-| 5116 | VERIFY-SKEL-b093-094d | SKEL-b093-094d | pending | ravi |
-| 5117 | VERIFY-SKEL-b094e-094j | SKEL-b094e-094j | pending | ravi |
-| 5118 | VERIFY-SKEL-b095-099 | SKEL-b095-099 | pending | ravi |
-| 5119 | VERIFY-SKEL-b102-109 | SKEL-b102-109 | pending | ravi |
-
-## T1 — ATOM/LAYER/TX — build from existing context (TX = transcript line atoms, playbooks/TX.md, ≥1 slot) (first 60 by row)
+## T1 — ATOM/LAYER/TX/ALT — build from existing context (TX = transcript line atoms, playbooks/TX.md, ≥1 slot; ALT = A/B versions, playbooks/ALT.md) (first 60 by row)
 
 | row | id | beat | status | owner |
 |---|---|---|---|---|
@@ -231,8 +210,12 @@ waiting-context = PLAN-ATOM/LAYER rows short of context (waiting_for: names the 
 
 ## TX — transcript line atoms (Hadi 21:10, playbooks/TX.md; ≥1 slot every cycle)
 
-open 124 · pending 124 · ravi 62 · noema 62 · next: 5125 TX-B001, 5126 TX-B002, 5127 TX-B003, 5128 TX-B004, 5129 TX-B005, 5130 TX-B006
+open 89 · pending 89 · ravi 27 · noema 62 · next: 5125 TX-B001, 5127 TX-B003, 5129 TX-B005, 5131 TX-B007, 5133 TX-B009, 5135 TX-B011
+
+## ALT — A/B versions in the video (Hadi 21:29, playbooks/ALT.md; TX change -> ALT-ADD, never a replacement)
+
+open 13 · pending 13 · next: 5254 ALT-ADD-B049, 5255 ALT-ADD-B051, 5256 ALT-ADD-B052, 5257 ALT-ADD-B038, 5258 ALT-ADD-B036, 5259 ALT-ADD-B053
 
 ## T4 by family
 
-ASSET 122 · HAND 121 · CLK 109 · C 58 · W 51 · AUD 46 · P 35 · L 35 · STD 28 · STYLE 21 · STD-T 17 · RES 11 · DOC 8 · REVIEW 8 · H 7 · CODE 5 · S 4 · TOOLS 3 · CPT 1
+HAND 121 · CLK 97 · ASSET 91 · C 57 · W 51 · L 35 · AUD 32 · STD 26 · P 23 · STYLE 21 · STD-T 17 · RES 11 · DOC 8 · REVIEW 8 · H 7 · CODE 5 · S 4 · TOOLS 3 · CPT 1
