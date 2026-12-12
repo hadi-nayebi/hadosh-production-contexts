@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "LEARN-1719",
+  "author": "ravi",
+  "files": [
+   "context/B023.md",
+   "jobs/ctx/8162.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B023.md": [
+    20881,
+    20437
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "verify 5956/6118, funnel argv guard, B023 breach copies closed, L-327",
+  "enqueued_at": 1797114070.0366204
+ },
+ {
+  "job_id": "LAYER-B058-4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3226.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B058 pulses on home and patrol wire cues, peak 20ms before measured onsets",
+  "enqueued_at": 1797114204.8456614
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-172340.json"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 5722fc1 ledger (2 jobs)",
+  "enqueued_at": 1797114220.1755095
+ },
+ {
+  "job_id": "SYNC-MERGE-1724",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3237.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]

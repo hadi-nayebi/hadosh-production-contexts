@@ -1,0 +1,28 @@
+[
+ {
+  "job_id": "LAYER-B054-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B054-3: B054 camera settle spline keys (f 892->1000, centre x 651->640, film 347.735-352.268) measured from cut; halo rides origin",
+  "files": [
+   "system/scenes/section-zero/b051-055.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "5722fc15fa3a30c425cd339413288fb6d7e3269b"
+ },
+ {
+  "job_id": "LAYER-B058-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B058-4: B058 pulses on home and patrol wire cues (peak 20ms before measured onsets)",
+  "files": [
+   "system/scenes/section-zero/b056-060.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "5722fc15fa3a30c425cd339413288fb6d7e3269b"
+ }
+]
