@@ -1,0 +1,96 @@
+[
+ {
+  "job_id": "LAYER-B072-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3296.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "render checks: identity x2 identical, labels 38px ink / cap 36px, 390px stills",
+  "enqueued_at": 1797101090.6366484
+ },
+ {
+  "job_id": "TLDR-1340",
+  "author": "ravi",
+  "files": [
+   "context/B082b.md",
+   "context/B094.md",
+   "context/B094i.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/6983.md",
+   "jobs/ctx/6984.md"
+  ],
+  "lines_added": 107,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B082b.md": [
+    98754,
+    98855
+   ],
+   "B094.md": [
+    114059,
+    114830
+   ],
+   "B094i.md": [
+    63772,
+    64769
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done-unreviewed: B094/B082b/B094i plan-ready: needed_missing filled (audio rows, EVENTS table, HANDOFF), L-275, HQ ack 1345",
+  "enqueued_at": 1797101214.943796
+ },
+ {
+  "job_id": "SYNC-MERGE-1347",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3163.md",
+   "jobs/ctx/3205.md",
+   "jobs/ctx/3253.md",
+   "jobs/ctx/6910.md",
+   "jobs/ctx/6934.md",
+   "jobs/ctx/6944.md",
+   "jobs/ctx/6945.md",
+   "jobs/ctx/6947.md",
+   "jobs/ctx/6948.md",
+   "jobs/ctx/6951.md"
+  ],
+  "lines_added": 72,
+  "lines_removed": 28,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1347",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/units/unit-01/comic_test/v4/media-generation-c05-v4f-1797100986.json",
+   "context/units/unit-01/comic_test/v4/media-generation-c09-v4f-1797100980.json",
+   "context/units/unit-01/comic_test/v4/media-generation-c10-v4f-1797100979.json",
+   "context/units/unit-01/comic_test/v4/media-generation-c11-v4f-1797100981.json",
+   "context/units/unit-01/comic_test/v4/media-generation-c14-v4f-1797101014.json",
+   "context/units/unit-01/comic_test/v4/media-generation-last-upload-handles.json"
+  ],
+  "lines_added": 110,
+  "lines_removed": 33,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

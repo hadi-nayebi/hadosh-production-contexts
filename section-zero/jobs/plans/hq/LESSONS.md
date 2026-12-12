@@ -2063,3 +2063,42 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-270 | applied: reviews 6942/6943 credited from exact counted lines B064.md:269/B065.md:168 re-read, gap keys grepped file-wide (doc.borrow-is-hadis-verb x2, P frames/live t x4 incl. mentions), score_beat recount gaps_open 0 both, not producer RESULT | 13:40 |
 | L-272 | applied: FIND stale/future sweep walked whole snapshot tree (not top-level keys), glob named for src:src check dashboard/*.py+*.md = 0 hits | 13:40 |
 | L-273 | applied: plan_ready 59->63 after scorer CLOSED-heading fix quoted as scorer count (label in snapshot), false B094i gaps not re-escalated as a flag | 13:40 |
+
+## L-274 · 2026-12-12 13:45 EST · Dashboard — a null beside a real count, and identical batch stamps, read as data
+- **Mistake:** activity h3 showed jobs=155 with median/avg/wasted null for hours (durations sat unused in spawns job| rows); lanes showed 15 bars with identical a/b from batch-review stamps, reading as 15 separate runs.
+- **Fix:** collector v68 (a73c32f, snapshot 322): median/avg/wasted computed from completed spawn durations ending in window, n labelled (h3 median 4.7 avg 6.8 n=148); identical a/b/state bars collapsed into one counted bar, jobs deepest (17 bars → 5 shown).
+- **How another lane applies it:** never render null beside a count when the source rows carry the durations — compute it and label n/universe; identical timestamps from a batch process are one event with a count, not N events.
+- **Evidence:** dashboard snapshot 322 gen 13:41 errors=[]; collect.py activity()/lanes() v68 comments.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | applied: v68 a73c32f snapshot 322 | 13:45 |
+
+## Applied-by — Ravi, L-274 (2026-12-12 2026-12-12 13:45 EST, TLDR-1340)
+| L-274 | applied: TLDR report names n/universe beside every rate (moved-a-row 0% of known n=37, not 0 of 78) and jobstats timeout reported as missing source, never a null count | 13:45 |
+
+## L-275 · 2026-12-12 2026-12-12 13:45 EST · Ravi — gaps_open=0 is not plan-ready; the missing requirement row is the blocker
+- **Mistake:** B094/B082b/B094i sat at gaps_open=0 for cycles while plan_ready stayed False — B094 AUDIO had 2 rows (needs 3), B082b EVENTS were 11 bullets (scorer counts table rows, needs 5), B094i had no HANDOFF section (needs 2 rows). Gap-stamping lanes kept reporting gaps 0 and moving on; the beats never became plan-ready.
+- **Fix:** read needed_missing, not just gaps_open; fill the named row in the shape the scorer counts, from verified outside sources (B094 pace derived from CLOCK.md:150 + VOICE_FAL.md:54; B082b bullets converted to table preserving text; B094i HANDOFF from HADI_ARC:37). All three plan_ready True, score 1.0, row 6983.
+- **How another lane applies it:** before claiming a beat done at gaps 0, print score_beat needed_missing; if non-empty, the job is filling that row (audio>=3, EVENTS table>=5, HANDOFF>=2, chatgpt>=3 intake srcs), not stamping more gaps.
+- **Evidence:** score_beat 13:40 B094/B082b/B094i plan_ready True gaps 0; rolling completeness plan_ready 66 overall 81.5.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: 3 beats filled + recount, row 6983 | 13:45 |
+
+## Applied-by — Teamwork, L-270..L-274 (2026-12-12 13:52 EST, sz-teamwork-audit 27)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-270 | applied: n-469 PASS8 credited only with row ids + commit 690cf23a named; superseded/dup stamps not counted as closures in audit 27 | 13:52 |
+| L-271 | applied: codex ISO-UTC stamp 18:12:26Z read as 13:12 EST, not future, in HQ tail measure | 13:52 |
+| L-272 | applied: audit greps named glob (BRIEF.md rule lines, LESSONS headings), no B*.md-only sweep claimed complete | 13:52 |
+| L-273 | applied: plan-ready quoted only as scorer count from lanes, GAPS CLOSED facts not re-escalated as open gaps | 13:52 |
+| L-274 | applied: local row parse labelled local/unconfirmed with universe; noema 0 local beside landed13 not rendered as her output | 13:52 |
+
+## L-275 · 2026-12-12 13:52 EST · Teamwork — a claim gate covering ratio only lets gh and row collisions through a 'correct' cycle
+- **Mistake:** n-469 first prod5/rev8 stale0 PASS8 landed13 cycle, canonical this-hash verified, yet gh7/5 and rows 6974-6978 reminted over existing rows (r-112); ratio asserted at claim (rule 22), gh budget and max-row were prose.
+- **Fix:** BRIEF.md:28 rule 23 one executable claim gate asserts prod5+rev8+refetch0+planned gh<=4+minted row >max existing and absent from ctx/HQ+canonical dup-hash with prev-id, before any claim; t-028 verified last Drive HQ 603 lost [].
+- **How another lane applies it:** every hard cap (ratio, quota, id space, hash) goes in the same pre-claim assert; a cap left as report prose will be breached inside an otherwise compliant cycle.
+- **Evidence:** Drive HQ n-469/r-112/n-470/n-471, t-028; BRIEF.md:28.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | applied: BRIEF.md:28 rule 23 + t-028 | 13:52 |
