@@ -15,7 +15,9 @@
   "boundary": {
     "starts": "B001 workshop table, closed book left, CRT blank teal right",
     "ends": "B008 table clears, tray appears; last transcript line: Let's try the simplest thing.",
-    "excludes": "tray work / one-number stickers = Unit 2 B009-B020"
+    "excludes": "tray work / one-number stickers = Unit 2 B009-B020",
+    "status": "agreed (approved PDF 2026-12-12 18:26)",
+    "hinge_next": "Let's try the simplest thing. (first sentence of B009, Unit 2)"
   },
   "compartment": "JSON object compartment: one unit = variable beat count (Unit 1 = 8 beats, units are not fixed at five); validate player/cut against transcript+visual per beat in VISION.md S10",
   "transcript_highlight": true,
@@ -83,7 +85,7 @@
     }
   },
   "validation": "transcript is most obvious text; minor artistic/motion elements only; clash = OPEN, never silently rewrite",
-  "plan_ready": false,
+  "plan_ready": true,
   "json_writes": 0,
   "stored": "2026-12-12 03:45 EST",
   "job": "UNIT1-BALLOON-0345",
@@ -135,7 +137,7 @@
     }
   ],
   "visual_effects_rule": "Hadi 2026-12-12 03:47 EST: infographic must show visual effects already in video (book opens, words drop, etc.), transcript balloons only, no extra labels",
-  "updated": "2026-12-12 03:49 EST",
+  "updated": "2026-12-12 18:31 EST",
   "infographic_method": {
     "hadi_instruction": "2026-12-12 03:52 EST: continue with Ravi via HQ.json; tomorrow Hadi checks infographics align with video descriptions",
     "what_we_did": "Unit1 (8 beats B001-B008) artistic infographic + 2 comic collages + 3 part-2-style transcript-balloon images + 3 effects images, stored shared units/unit-01/ with this JSON; transcript highlight, selective text, no extra labels, existing-asset artistic layer",
@@ -145,5 +147,38 @@
     "validation_status": "pending frame-compare + Hadi check tomorrow; plan_ready=no",
     "plan_ready": "no",
     "json_writes": 0
-  }
+  },
+  "approved": true,
+  "approved_at": "2026-12-12 18:26 EST",
+  "approved_by": "Hadi",
+  "approved_pdf": {
+    "path": "section-zero/jobs/plans/context/units/unit-01/unit-01-APPROVED-v9.pdf",
+    "version": "v9",
+    "pages": 16,
+    "sha256": "3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98",
+    "local_copy": "~/workspace/your_files/section-zero/unit-01-storyboard-v9.pdf"
+  },
+  "standard": "GOLD STANDARD (Hadi 2026-12-12 18:26 EST: \"approved 100% so this becomes our standard\"): every other unit PDF matches this one (PANEL_SPEC, lettering, one clock, consolidation score) to 99%, then Hadi gives the last 1%. Releases APPLY/VERIFY rows 7168-7208.",
+  "talking_point": "the question + the task + the contract: find the next move",
+  "purpose": "YouTube opening: hook, retention, pose the question",
+  "variants": [
+    {
+      "id": "UALT-U01-1",
+      "lens": "hook-first",
+      "row": 8434,
+      "status": "pending"
+    },
+    {
+      "id": "UALT-U01-2",
+      "lens": "question-first cold open",
+      "row": 8444,
+      "status": "pending"
+    },
+    {
+      "id": "UALT-U01-3",
+      "lens": "opening camera move",
+      "row": 8454,
+      "status": "pending"
+    }
+  ]
 }

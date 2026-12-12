@@ -19,7 +19,8 @@
   "boundary": {
     "starts": "B009 camera push from wide to overhead tray (B009 camera row)",
     "ends": "B020 held overhead tray; chip [8] widens to [8,-5]",
-    "excludes": "B008 and earlier = unit-01; B021 onward = unit-03"
+    "excludes": "B008 and earlier = unit-01; B021 onward = unit-03",
+    "status": "proposed — Hadi discussing 2026-12-12 18:26 (B009-B020: after \"Let's try the simplest thing.\" to before the camera move on \"add\" that opens Unit 3)"
   },
   "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
   "cut_range_s": "36.4–121.4",
@@ -35,5 +36,15 @@
   "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
   "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
   "plan_ready": false,
-  "json_writes": 0
+  "json_writes": 0,
+  "match_rows": [
+    6997,
+    6998,
+    6999,
+    7000,
+    7001,
+    7002,
+    8424
+  ],
+  "standard": "plans/context/units/unit-01/unit-01-APPROVED-v9.pdf"
 }

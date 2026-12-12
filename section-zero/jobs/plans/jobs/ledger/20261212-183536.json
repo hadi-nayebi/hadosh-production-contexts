@@ -1,0 +1,129 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-183336.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch c0dd4f7 ledger (1 jobs)",
+  "enqueued_at": 1797118416.0610502
+ },
+ {
+  "job_id": "TLDR-1812",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "lessons L-335..338, HQ ack, NOEMA_NEXT, fm fixes",
+  "enqueued_at": 1797118447.9867094
+ },
+ {
+  "job_id": "LAYER-B093-1",
+  "author": "ravi",
+  "files": [
+   "context/B093.md",
+   "jobs/ctx/3487.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B093.md": [
+    118325,
+    118542
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "computer-void under B093 (grade = b094-void), seamless into b094-void; queued 1797118445554; B093.md:181 cite fixed",
+  "enqueued_at": 1797118511.655909
+ },
+ {
+  "job_id": "LAYER-B058-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3224.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "reviewed-effective",
+  "what": "review: effective yes",
+  "enqueued_at": 1797118528.8296566
+ },
+ {
+  "job_id": "LAYER-B058-4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3226.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "reviewed-effective",
+  "what": "review: effective yes",
+  "enqueued_at": 1797118529.4258084
+ },
+ {
+  "job_id": "SYNC-MERGE-1835",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3278.md",
+   "jobs/ctx/3571.md",
+   "jobs/ctx/7003.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1835",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/UNITS.md",
+   "context/units/UNIT_CONCEPT.md",
+   "context/units/unit-01/unit-01.json",
+   "context/units/unit-02/unit-02.json",
+   "playbooks/UNIT.md"
+  ],
+  "lines_added": 157,
+  "lines_removed": 76,
+  "beat_bytes": {
+   "UNITS.md": [
+    10764,
+    11250
+   ],
+   "UNIT_CONCEPT.md": [
+    0,
+    2209
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

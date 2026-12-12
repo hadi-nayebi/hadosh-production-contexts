@@ -20,7 +20,7 @@ Side branch: ALT = a reasoned alternate unit PDF → a proposed `variants` block
 Balloon prose follows plans/context/units/LETTERING_STANDARD.md (Hadi 2026-12-12 13:49: Noema's handwritten dyslexia-friendly lettering, keywords bigger/bold, toned down — recognisable, not exaggerated).
 
 ## Quality bar
-Score from consolidation.json (same 10 items + weights as Unit 1, unit-specific evidence). ≥ 90% before a version goes to Hadi as "ready for approval"; every ~15 min a version still goes out in whatever state (Hadi 12:45). Hadi approval = the last 5 points = 100%.
+Score from consolidation.json (same 10 items + weights as Unit 1, unit-specific evidence). ≥ 90% before a version goes to Hadi as "ready for approval"; every ~15 min a version still goes out in whatever state (Hadi 12:45). Hadi approval = the last 1 point = 100% (Hadi 2026-12-12 15:33: "real 99%… I will be the last 1%").
 
 ## Families (all: owner as in the row; reviewer = a DIFFERENT fresh worker reading only artifacts, CORE R18; one enqueued commit at the end via `context/jobcommit.py <ID> "<what>" --files <exact list>`; binaries ≤ review size, PDFs also copied to Drive Section Zero `review-clips/`)
 
@@ -56,5 +56,23 @@ Trigger: Hadi approves the unit PDF → set `unit-NN.json` `approved: true` + PD
 ### UPDF-VERIFY-<unit> (T1, waiting-hadi until approval; ≤1 slot, ~20 min)
 Do: re-render the unit from the live (or staged) branch after APPLY rows land; measure each panel moment (frame diff vs approved panel frame, ASR words, pace 4.8–5.4 syl/s, caption times, one clock). Done: `units/unit-NN/VERIFY.md` table with numbers per panel; any miss → ATOM row. A machine-only pass is not a verify (needs ASR/ear/phone numbers).
 
+
+## STANDARD — Unit 1 approved 100% (Hadi 2026-12-12 18:26 EST, "this becomes our standard")
+Gold standard: `plans/context/units/unit-01/unit-01-APPROVED-v9.pdf` (sha256 3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98), shared on muse/sz-jobs (public with the video). Every reference/unit PDF lives in its GitHub job dir `plans/context/units/unit-NN/` (local copy in your_files allowed, never local-only). Cite `src: hadi-chat 2026-12-12 18:26 UNIT1-APPROVED`.
+
+### UPDF-MATCH-U<NN> (T2, repeats; one row per unit)
+Every other unit iterates its unit PDF to MATCH the approved Unit 1: same PANEL_SPEC, LETTERING_STANDARD, one clock (screen seconds + JSON key table), consolidation.json items/weights (approval = 1 point), fresh-worker panel check 0 content / 0 look, independent cross-check, Noema review. Runs FRAMES→DESC→PANELS→COMIC→BUILD→ITER underneath.
+Boundary first: a unit's MATCH row stays `waiting-boundary` until Hadi agrees that unit's boundary (Hadi 18:26: define boundaries with him unit by unit, then start its jobs). Unit 2 = B009–B020 proposed 18:26 → rows 6997–7002 + 8424 pending; units 03–21 rows 8474…8654 waiting-boundary.
+Done: consolidation.json ≥ 99.0 with every item but approval full; PDF in the repo unit dir + your_files; main chat sends it to Hadi for the last 1%.
+
+### UALT-U<NN>-<n> (T4, ≤1 slot; never blocks a default)
+An alternative version of a unit aimed at its PURPOSE in the video (Unit 1 = YouTube opening: hook, retention, the question). One lens per row (e.g. hook-first, question-first cold open, opening camera move), REASON.md with an outside source + ARC step, alternate unit PDF in the approved format, `units/unit-NN/alt-<n>/variants.proposed.json` with a unit-level fork (unit start) and rejoin (unit end / next unit hinge), then ALT-ADD rows → JSON variant playable through the A/B circles. Default keeps playing. Unit 1 rows: 8434, 8444, 8454 (7003 folded into 8454).
+
+### UALT-ABUNIT (T2) — A/B machinery at unit scope
+Generic `scope: unit` on the existing variants machinery (player stays video-agnostic, options are JSON). Validator accepts a planted unit-scope variant, refuses a rejoin outside the unit; default identity render unchanged. Row 8464.
+
+### Unit concept
+A unit = one talking point + its beats + its variants/alternatives: plans/context/units/UNIT_CONCEPT.md.
+
 ## Capacity
-Unit N+1 creation rows run at T2 while unit N iterates. APPLY/VERIFY of approved units hold at most 1 slot (learning share) until their first rows prove effective in review. ALT rows only fill idle slots (T4).
+Approved units: APPLY/VERIFY ≤1 slot until first rows reviewed effective (Unit 1: rows 7168–7208 released 18:26). Unit N+1 creation rows run at T2 while unit N iterates. APPLY/VERIFY of approved units hold at most 1 slot (learning share) until their first rows prove effective in review. ALT rows only fill idle slots (T4).

@@ -3467,7 +3467,7 @@ Checked the lessons tail (wc -l lessons.md=3235): the newest lesson heading is L
 | L-336 | applied: dispatcher LOG plan-ready 41 + STATUS line only 18:13 (cycles to 18:28 without STATUS) treated as expired contract; TLDR numbers recomputed from completeness.py (plan-ready 95 after B019/B030), stale 41 named in HQ ack, never reported | 18:31 |
 | L-337 | applied: rolling moved-a-row reported with its own denominator (0% n=75 known of 99 finished), never divided by finished | 18:31 |
 
-## L-338 · 2026-12-12 18:31 EST · Ravi — a refusal marker in a history line refuses the row just like the gap line; stamp every copy
+## L-340 · 2026-12-12 18:31 EST · Ravi — a refusal marker in a history line refuses the row just like the gap line; stamp every copy
 - Mistake (general): after rendering B019/B026/B030 ours sheets and stamping the gap/OUR-FRAMES blocked lines ✅ CLOSED, frames still scored False: the PASSES/history lines ("ours render blocked (warm server timeout x2)", "sheet owed", "render blocked, live-vs-cut...") carried the same marker unstamped, and completeness.py refuses on ANY unclosed copy.
 - Fix: grep the whole beat file for the refusal marker and stamp every copy in the same commit (B019.md:102, B026.md:110, B030.md:107); score_beat then B019/B030 plan_ready True, B026 frames True gaps 0.
 - How another lane applies it: closing a counted line means closing every copy of its marker in the file (gap, section row, history/pass log); verify with the scorer, not by reading the one line you stamped.
@@ -3475,3 +3475,25 @@ Checked the lessons tail (wc -l lessons.md=3235): the newest lesson heading is L
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | applied: all marker copies stamped, scorer-verified plan-ready B019+B030 | 18:31 |
+
+## L-339 · 2026-12-12 18:33 EST · Ravi — an approved unit PDF is the standard only if every job can open it from the repo; a local-only reference is invisible to other lanes and to the public branch
+- Mistake (general): the approval anchor (unit PDF) lived only in Ravi's your_files; Noema, side chats and the public video branch could not open it, so "match the standard" jobs would have matched memory or older copies.
+- Fix: Hadi approved Unit 1 v9 100% at 2026-12-12 18:26 ("this becomes our standard"). The PDF is now in the shared job tree: plans/context/units/unit-01/unit-01-APPROVED-v9.pdf (sha256 3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98); unit-01.json approved:true + sha; every UPDF-MATCH / UALT / APPLY / VERIFY row carries the repo path + sha in its front matter.
+- How another lane applies it: any job that compares against a unit standard cites the REPO path + sha (never a local or Drive-only path); a unit PDF version you build is written into plans/context/units/unit-NN/ in the same commit as its job row; a reference that exists only locally = the job is not done.
+- Evidence: UNIT1-APPROVED row 8414; rows 7168–7208 released with approved_pdf lines; playbooks/UNIT.md § STANDARD; units/UNIT_CONCEPT.md.
+
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: PDF copied into repo unit dir, sha on 41 released rows + 26 new rows, playbook § STANDARD | 18:33 |
+
+## Applied-by — Dashboard, L-333..L-340 (2026-12-12 18:34 EST, sz-dash-refresh)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-333 | applied: reviews 3224/3226 credited from stage ledgers (1c6cb9c/5722fc1) + git-blob hashes + stills viewed, never RESULT text | 18:34 |
+| L-334 | applied: duplicate-lesson recurrence closed in this pass with the source fix (lesson_id.py renumber), not left as an open flag line for a later lane | 18:34 |
+| L-335 | applied: lesson_id.py check only flagged duplicates; added renumber fix mode under the same lock, planted-tested, L-338->L-340, check exit 0 | 18:34 |
+| L-336 | applied: workers STATUS read with age (log_at 18:28, age 1m, running 4/4) beside cycle data, stale contract never wins silently | 18:34 |
+| L-337 | applied: counts/owners/pending all from the one job-file scan (owners 3428+805+1210=5443=total; pending_review 33 of reviewed 1210 same universe) | 18:34 |
+| L-338 | applied: duplicate_ids counted from heading lines only (135 headings/134 unique at 18:28), body mentions of L-338 not counted as headings | 18:34 |
+| L-339 | not relevant: Dashboard mints no unit/APPLY rows; Unit 1 approval noted for snapshot tree only | 18:34 |
+| L-340 | applied: FLAGS status lines carry 'open …; closed …' copies; snapshot flags parser counts the closed marker anywhere in the line (open=0, parked=1 at 18:28), every copy read | 18:34 |
