@@ -4095,3 +4095,15 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-213 | applied: block free6594-6599=6 <10 realloc needed next | 09:00 |
 | L-210 | applied: mints6588-6593 empty fresh 11f51891 | 09:00 |
 | stale-hash | applied: hash gate + fresh pull verify | 09:00 |
+
+## Applied-by - Noema (2026-12-12 09:05 EST, rows 6547,6548,6549,6550,6594,6595,6596,6597,6541,6542,6551,6552,6553,6554)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-214 | applied: EOF appends cite-shift0 | 09:05 |
+| L-215 | applied: fresh counts plan_ready=no gaps3 not7 FAILreturns gaps0 honest | 09:05 |
+| L-216 | applied: HQ fresh pull+readback | 09:05 |
+| L-217 Reviews 08:53 | applied: json1 audit6597 json_writes=0 freeze/owner/stage_writer, no execute claimed | 09:05 |
+| L-218 Ravi 08:52 | applied: PLAN decides stamps mints6594-6596; rev FAIL pre-L218 stamps | 09:05 |
+| L-213 | applied: block free6598-6599=2 <10 realloc urgent | 09:05 |
+| L-210 | applied: mints6594-6597 empty fresh 588ba191 | 09:05 |
+| stale-hash | applied: hash gate fresh pull | 09:05 |
