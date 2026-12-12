@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 24
+VERSION = 25
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
 # "no data" panels. A quota failure must never blank the page: GitHub panels
@@ -110,7 +110,14 @@ def gh_all(path, pages=10):
 
 errors = []
 recovered = []
+PANEL_TIMES = {}
 def panel(name, fn):
+    _pt = _time.time()
+    try:
+        return _panel(name, fn)
+    finally:
+        PANEL_TIMES[name] = round(_time.time() - _pt, 1)
+def _panel(name, fn):
     # v22: while the GitHub block holds, serve the last good panel without
     # spending a call — the quota is shared with every agent's pushes.
     if name in GH_PANELS and gh_blocked():
@@ -218,7 +225,8 @@ def jobfiles():
     st = d.get('status', {})
     return {'total': d.get('total'), 'done': st.get('done'), 'partial': st.get('done-unreviewed'),
             'pending': st.get('pending'), 'skipped': st.get('skipped'), 'duplicate': st.get('duplicate'),
-            'deferred': st.get('deferred', 0),
+            'deferred': st.get('deferred', 0), 'waiting_context': st.get('waiting-context', d.get('waiting_context', 0)),
+            'statuses': st, 'rail': d.get('rail'),
             'claimed': st.get('claimed', 0), 'running': st.get('running', 0),
             'ghost_running': d.get('ghost_running') or [],
             'reviewed': d.get('reviewed'), 'effective': d.get('effective'), 'wrong': d.get('wrong'),
@@ -260,9 +268,9 @@ def stats():
     # the old reviewer-non-empty rule counted them reviewed-but-not-effective
     # (Noema: 4/16 read as 12 failed; really 4 yes / 3 no / 9 pending).
     _verdict = lambda r: (r.get('effective') or '').strip().lower()
-    rev = [r for r in rows if _verdict(r) in ('yes', 'no')]
+    rev = [r for r in rows if _verdict(r) in ('yes', 'no', 'true', 'false')]  # v25: 2 rows say effective=true, were dropped from reviewed (194 of 196)
     pend_rev = [r for r in rows if _verdict(r) == 'pending-review']
-    eff = sum(_verdict(r) == 'yes' for r in rev)
+    eff = sum(_verdict(r) in ('yes', 'true') for r in rev)
     ok = sum(int(num(r.get('verified_ok')) or 0) for r in rev)
     wr = sum(int(num(r.get('verified_wrong')) or 0) for r in rev)
     mins = [num(r.get('minutes')) for r in rows if num(r.get('minutes')) is not None]
@@ -283,10 +291,10 @@ def stats():
     if os.path.exists(nf):
         nfr = list(csv.DictReader(open(nf)))
         nverdict = lambda r: (r.get('effective') or '').strip().lower()
-        nrev = [r for r in nfr if nverdict(r) in ('yes', 'no')]
+        nrev = [r for r in nfr if nverdict(r) in ('yes', 'no', 'true', 'false')]
         npend = [r for r in nfr if nverdict(r) == 'pending-review']
         nfile = {'rows': len(nfr), 'reviewed': len(nrev), 'pending_review': len(npend),
-                 'effective': sum(nverdict(r) == 'yes' for r in nrev),
+                 'effective': sum(nverdict(r) in ('yes', 'true') for r in nrev),
                  'verified_ok': sum(int(num(r.get('verified_ok')) or 0) for r in nrev),
                  'verified_wrong': sum(int(num(r.get('verified_wrong')) or 0) for r in nrev)}
     headline = None
@@ -295,7 +303,7 @@ def stats():
         for l in open(fl):
             if l.strip() and not l.startswith('#'): headline = l.strip()[:220]; break
     except Exception: pass
-    return {'rows': len(rows), 'reviewed': len(rev), 'pending_review': len(pend_rev), 'effective': eff, 'verified_ok': ok, 'verified_wrong': wr,
+    return {'rows': len(rows), 'reviewed': len(rev), 'other_verdicts': len(rows) - len(rev) - len(pend_rev), 'pending_review': len(pend_rev), 'effective': eff, 'verified_ok': ok, 'verified_wrong': wr,
             'median_min': round(statistics.median(mins), 2) if mins else None,
             'avg_min': round(sum(mins) / len(mins), 2) if mins else None,
             'over5': sum(m > 5 for m in mins), 'over10': sum(m > 10 for m in mins),
@@ -346,7 +354,20 @@ def live():
     since = (NOW - datetime.timedelta(hours=24)).astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     cs = gh_all(f'/repos/{REPO}/commits?sha={VIDEO}&since={since}')
     pushes = [datetime.datetime.fromisoformat(c['commit']['committer']['date'].replace('Z', '+00:00')).astimezone(TZ) for c in cs]
-    return {'head': sha[:7], 'head_time': hm(t), 'head_date': t.strftime('%m-%d'), 'head_msg': cm['message'].split('\n')[0][:90],
+    # v25: three-branch model (Hadi 20:24) — live alone reads dead (last push
+    # 11:02) while all video work lands on staging muse/sz-next. One cached
+    # GET; a staging failure never stales the live panel.
+    staging = None
+    try:
+        sb = gh('GET', f'/repos/{REPO}/branches/muse/sz-next')
+        sc = sb['commit']['commit']
+        st_ = datetime.datetime.fromisoformat(sc['committer']['date'].replace('Z', '+00:00')).astimezone(TZ)
+        staging = {'branch': 'muse/sz-next', 'head': sb['commit']['sha'][:7], 'head_time': hm(st_),
+                   'head_msg': sc['message'].split(chr(10))[0][:90],
+                   'last_push_min_ago': round((NOW - st_).total_seconds() / 60)}
+    except Exception as e:
+        staging = {'branch': 'muse/sz-next', 'error': f'{type(e).__name__}: {e}'}
+    return {'staging': staging, 'head': sha[:7], 'head_time': hm(t), 'head_date': t.strftime('%m-%d'), 'head_msg': cm['message'].split('\n')[0][:90],
             'film_seconds': round(dur, 1), 'film_len': '%d:%02d' % (int(dur) // 60, int(dur) % 60),
             'fragments': frags, 'pushes_24h': len(pushes),
             'pushes_3h': sum(p > NOW - datetime.timedelta(hours=3) for p in pushes),
@@ -649,6 +670,31 @@ SWARMS = [
  ('QUEUE','HQ queue + pending rows','triaged queue rows','plan'),
  # v24: CITE family (CTX-CITE-* citation fixes, e.g. B053/B058 wrong cites)
  ('CITE','review verdicts (wrong cites)','beat file: fixed cites','verify'),
+ # v25: layered build families (Hadi 20:00 build every beat at once in layers;
+ # 20:07 tiers T0 SKEL -> T1 ATOM -> T2 RECIPE) + atomic rail (20:18).
+ # 21 families showed 'unlabelled' with stage observe at 20:37.
+ ('SKEL','beat context + audio','skeleton beat unit on muse/sz-next (JSON+audio+caption on black)','execute'),
+ ('LAYER-ASSETS','skeleton beats','assets layer on muse/sz-next','execute'),
+ ('LAYER-CAMERA','skeleton beats','camera layer on muse/sz-next','execute'),
+ ('LAYER-PACE','skeleton beats','pace layer on muse/sz-next','execute'),
+ ('LAYER-PULSES','skeleton beats','pulses layer on muse/sz-next','execute'),
+ ('LAYER-SPACE','skeleton beats','space layer on muse/sz-next','execute'),
+ ('RECIPE-HADI',"Hadi direction + B036-B040 recipe",'beat file: plan-ready rows (Hadi)','observe'),
+ ('RECIPE-AUDIO','B036-B040 recipe','beat file: plan-ready rows (audio)','observe'),
+ ('RECIPE-STYLE','B036-B040 recipe','beat file: plan-ready rows (style)','observe'),
+ ('RECIPE-CHATGPT','ChatGPT packages + recipe','beat file: plan-ready rows (ChatGPT)','observe'),
+ ('PLAN-ATOM-CAMERA','beat context (camera rows)','one atomic camera change, planned','plan'),
+ ('PLAN-ATOM-PULSE','beat context (pulse rows)','one atomic pulse change, planned','plan'),
+ ('PLAN-ATOM-SPACE','beat context (space rows)','one atomic space change, planned','plan'),
+ ('PLAN-ATOM-TEXT','beat context (text rows)','one atomic text change, planned','plan'),
+ ('PLAN-ATOM-TIMING','beat context (timing rows)','one atomic timing change, planned','plan'),
+ ('GAP','OPEN gap lines in beat files','DECIDED / NEEDS HADI line (unblocks waiting atoms)','observe'),
+ ('LAYERED','Hadi 20:00 layered-build order','recipe + skeleton/layer job rows','plan'),
+ ('ADMIN','Hadi branch-model order (20:24)','three-branch model + archive tags','execute'),
+ ('DISPATCH','Hadi 20:07 continuous-build order','plans/jobs/QUEUE_TIERS.md','plan'),
+ ('LEARN','hourly learning-loop run','knowledge docs + STD rows + HQ report','condense'),
+ ('REVIEW-N','Noema job reports (sampled 1-in-3)','stats sheet (Noema sample)','verify'),
+ ('CTX','context job files','beat file: context','observe'),
 ]
 
 # v9: running agents (spawns.sql emits 'run|<id>|<created>|<prompt>' rows) for ghost checks
@@ -684,6 +730,7 @@ def fam(ps):
     if ps.startswith('STD'): return 'STD'  # v10: STATS pass 'STD-B001' (joblist pass is 'STD')
     if ps.startswith('FIX'): return 'FIX'
     if ps.startswith('CPT'): return 'CPT'
+    if ps.startswith('REVIEW-N'): return 'REVIEW-N'  # v25: was folded into REVIEW (330 = 160 + 171 Noema sample)
     if ps.startswith('REVIEW'): return 'REVIEW'
     if ps.startswith('SOURCE_MAP'): return 'SOURCE_MAP'
     if ps.startswith('STYLE'): return 'STYLE'
@@ -704,6 +751,7 @@ def jobfile_review_scan():
     lo = NOW - datetime.timedelta(hours=1)
     per = {}
     bars = []
+    owners = {'ravi': 0, 'noema': 0, 'unassigned': 0}
     for fp in glob.glob(P + '/jobs/ctx/*.md'):
         try:
             t = open(fp, encoding='utf-8', errors='replace').read()
@@ -717,18 +765,31 @@ def jobfile_review_scan():
         up = re.search(r'^updated:\s*"?([\d-]{10} \d{2}:\d{2})', fm, re.M)
         fa = re.search(r'^family:\s*(\S+)', fm, re.M)
         idm = re.search(r'^id:\s*(\S+)', fm, re.M)
-        if not up: continue
-        try: upd = datetime.datetime.strptime(up.group(1), '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
-        except Exception: continue
-        if upd > NOW: upd = NOW
         famv = (fa.group(1) if fa else '').strip() or (idm.group(1).split('-')[0] if idm else '?')
         f = fam(famv)
         # v24: 'CTX' is a grab-bag family — the real sub-family is in the id
         # (CTX-CITE-B053 -> CITE, the pass the view/STATS use).
         if famv == 'CTX' and idm:
             f = fam(idm.group(1)[4:].split('-')[0])
-        d = per.setdefault(f, {'last_hour': 0, 'mins': [], 'rev': 0, 'eff': 0})
+        d = per.setdefault(f, {'last_hour': 0, 'mins': [], 'rev': 0, 'eff': 0,
+                               'counts': {'done': 0, 'partial': 0, 'running': 0, 'pending': 0,
+                                          'skipped': 0, 'duplicate': 0, 'deferred': 0, 'waiting': 0}})
         status = (st.group(1) if st else '').strip()
+        # v25: swarm status counts from job files, not the generated view —
+        # the view has no deferred/waiting-context buckets, so SKEL read
+        # 86 pending and every LAYER-* 85 pending while most were deferred
+        # or waiting on context. Counted before the `updated` gate so a
+        # file with no stamp still counts.
+        _b = ('partial' if status == 'done-unreviewed' else 'waiting' if status == 'waiting-context'
+              else 'skipped' if status.startswith('skip') else 'duplicate' if status.startswith('duplicate')
+              else status if status in d['counts'] else 'pending')
+        d['counts'][_b] += 1
+        _ow = re.search(r'^owner:[ \t]*(\S*)', fm, re.M)
+        owners[(_ow.group(1).lower() if _ow and _ow.group(1).lower() in owners else 'unassigned')] += 1
+        if not up: continue
+        try: upd = datetime.datetime.strptime(up.group(1), '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
+        except Exception: continue
+        if upd > NOW: upd = NOW
         if status in ('done', 'done-unreviewed') and upd >= lo:
             d['last_hour'] += 1
         rm = re.search(r'^review:\n((?:  .*(?:\n|$))+)', fm, re.M)
@@ -762,7 +823,7 @@ def jobfile_review_scan():
                                          'a': round((a - lo).total_seconds() / 60, 2), 'b': round((b - lo).total_seconds() / 60, 2),
                                          'state': 'effective' if (ef and ef.group(1).lower() == 'yes') else 'done'})
                     except Exception: pass
-    _JF_SCAN = (per, bars)
+    _JF_SCAN = (per, bars, owners)
     return _JF_SCAN
 
 def swarms():
@@ -800,15 +861,27 @@ def swarms():
     # v24: speed + medians + reviewed/effective come from job files, not STATS.csv
     # (frozen 18:05 — every swarm read finished_last_hour 0 while ~115 jobs/hr
     # finished). STATS `per` below is kept only for the mismatch cross-check.
-    jf_per, _jf_bars = jobfile_review_scan()
+    jf_per, _jf_bars, _owners = jobfile_review_scan()
     out = []
     known = {x[0] for x in SWARMS}
     # v24: include job-file families in the fallback set — a family with job-file
     # activity but no view/STATS row (e.g. LEARN) gets an 'unlabelled' row instead
     # of silently dropping its counts; the sum then reconciles with origins ctx_h.
-    for k0, srcl, tgt, stage in SWARMS + [(k, k, 'unlabelled', 'observe') for k in sorted(set(agg) | set(per) | set(jf_per)) if k not in known]:
+    def _generic(k):
+        # v25: new LAYER-/RECIPE-/PLAN-ATOM- variants label themselves from
+        # the family name instead of showing 'unlabelled' for a week.
+        for pre, stage, tgt in (('LAYER-', 'execute', 'layer on muse/sz-next'),
+                                ('RECIPE-', 'observe', 'beat file: plan-ready rows'),
+                                ('PLAN-ATOM-', 'plan', 'one atomic change, planned'),
+                                ('EXEC-ATOM', 'execute', 'one atomic change on muse/sz-next'),
+                                ('VERIFY-ATOM', 'verify', 'atomic change checked')):
+            if k.startswith(pre): return (k, k.lower().replace('-', ' ') + ' jobs', tgt, stage)
+        return (k, k, 'unlabelled', 'observe')
+    for k0, srcl, tgt, stage in SWARMS + [_generic(k) for k in sorted(set(agg) | set(per) | set(jf_per)) if k not in known]:
         a = agg.get(k0, {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0, 'duplicate': 0}); d = per.get(k0)
         j = jf_per.get(k0)
+        if j and j.get('counts'):
+            a = {**a, **j['counts']}  # v25: job-file buckets incl. deferred/waiting
         tot = sum(a.values())
         if not tot and not d and not j: continue
         lh = j['last_hour'] if j else 0
@@ -821,7 +894,7 @@ def swarms():
                                   'why': 'STATS.csv has more reviewed rows than CTX_JOBLIST has done/partial rows for this family'}
                                  if d and d['rev'] > a['done'] + a['partial'] else None),
                     'warning': ('superseded by the 12:00 rule — context never writes scene JSON' if k0 == 'J' and a.get('skipped') else None)})
-    return {'swarms': out, 'running_now': run_now,
+    return {'swarms': out, 'running_now': run_now, 'owners': _owners,
             'speed_source': 'job files front matter (updated + review blocks); STATS.csv frozen ' + hm(mtime(sf)) + ' — last_hour sums to origins ctx_h',
             'source': src(f, {'also': 'STATS.csv ' + hm(mtime(sf)) + ' (mismatch check only) · swarm names from playbooks/CTX.md'})}
 
@@ -961,6 +1034,7 @@ def origins(jl, sx, nq):
                 learn_last_dt = datetime.datetime.strptime(m.group(1), '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
     except Exception: pass
     doc_last = mtime(learn_docs[-1]) if learn_docs else None
+    if doc_last and doc_last > NOW: doc_last = NOW  # v25: never show the future (20:38 on a 20:37 snapshot)
     if learn_last_dt and learn_last_dt > NOW:
         # learning loop sometimes stamps its row a few minutes ahead; trust the file clock instead
         learn_last_dt = None; learn_last = None
@@ -986,7 +1060,8 @@ def origins(jl, sx, nq):
     if rev_times:
         rev_last_dt = max(rev_times)
         rev_last = hm(rev_last_dt)
-        rev_min = round((NOW - rev_last_dt).total_seconds() / 60)
+        if rev_last_dt > NOW: rev_last_dt = NOW
+        rev_min = max(0, round((NOW - rev_last_dt).total_seconds() / 60))
         rev_h = sum(1 for t in rev_times if t >= lo)
         rows.append({'origin': 'reviews', 'label': 'Reviews side chat', 'last_activity': rev_last,
                      'last_hour_jobs': rev_h, 'status': 'active' if rev_min < 70 else 'silent',
@@ -1093,7 +1168,10 @@ def main():
         jl['view_counts'] = dict(jl['counts']); jl['view_total'] = jl.get('total')
         jl['counts'] = {'done': jf['done'], 'partial': jf['partial'], 'running': jf.get('running', 0) + jf.get('claimed', 0),
                         'pending': jf['pending'], 'skipped': jf['skipped'], 'duplicate': jf['duplicate'],
-                        'deferred': jf.get('deferred', 0)}
+                        'deferred': jf.get('deferred', 0),
+                        # v25: waiting-context (atomic rail, Hadi 20:18) was
+                        # dropped — counts summed to 3069 of 3443 total.
+                        'waiting_context': jf.get('waiting_context', 0)}
         jl['total'] = jf['total']; jl['counts_source'] = 'job files front matter (jobstats.py); partial = done-unreviewed'
         # v20: name the view-vs-files drift explicitly so the page can flag it
         # (17:44: files 2317 vs view 2285, lag 32 rows / 14 done; the SWEEP that
@@ -1127,12 +1205,14 @@ def main():
         jl['ghost_running'] = len(gl) if isinstance(gl, list) else (None if AGENTS is None else sum(1 for r in rn if r.get('ghost')))
         jl['ghost_jobs'] = gl if isinstance(gl, list) else None
         jl['running_agents_seen'] = None if AGENTS is None else len(AGENTS)
+        if isinstance(sw, dict) and sw.get('owners'): jl['owners'] = sw['owners']  # v25: 50/50 split vs unassigned
     for d in (jl, sx):
         if isinstance(d, dict):
             for k in [k for k in d if k.startswith('_')]: d.pop(k)
     snap = {'generated_at': NOW.strftime('%Y-%m-%d %H:%M:%S EST'), 'generated_hm': hm(NOW), 'collector_version': VERSION,
             'jobs': jl, 'quality': sx, 'beats': bt, 'live': lv, 'activity': ac, 'agents': sp, 'swarms': sw, 'flow': fl, 'lanes': ln, 'stretch': sb, 'noema': nq, 'ravi': ravi, 'origins': og, 'tree': vt,
-            'errors': errors, 'recovered': recovered, 'runtime_s': round(_time.time() - T0, 1)}
+            'errors': errors, 'recovered': recovered, 'runtime_s': round(_time.time() - T0, 1),
+            'panel_times_s': PANEL_TIMES}
     # v22: only fresh GitHub panels refresh the last-good cache — a stale
     # fallback must never overwrite the good values it fell back to.
     try:
