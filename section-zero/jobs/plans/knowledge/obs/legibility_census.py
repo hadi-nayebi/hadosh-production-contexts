@@ -15,13 +15,19 @@ What the live JSON can measure, per beat B001-B040 (pipeline/wt):
                  80 cqw; max 2 lines (review-overlay.js)
   caption contrast worst case: white #fff on rgba(0,0,0,.55) over a white
                  frame -> effective bg #737373; best case over black -> 21:1
-Reads pipeline/wt only; writes nothing.
-Usage: python3 legibility_census.py [BEAT ...]
+Reads pipeline/wt by default; SZ_TREE=<tree root holding system/scenes>
+measures a staging snapshot instead (Learning 2026-12-12, row 7026: the
+census silently omitted B040 because live wt has no b040-045 fragment).
+Also prints rendered-cue CPS: player cue = voice clip end + 0.25 s hold,
+clamped to the next voice clip start (live.js captions()/review.py
+build_captions, row 6219) — raw-clip CPS overstates by ~11%.
+A requested beat absent from the tree exits 2, never a silent empty table.
+Usage: [SZ_TREE=<tree>] python3 legibility_census.py [BEAT ...]
 """
 import json, glob, os, sys, statistics
 
 BASE = os.path.expanduser("~/workspace/section-zero/polish")
-WT = os.path.join(BASE, "pipeline/wt/system/scenes")
+WT = os.path.join(os.environ.get("SZ_TREE", os.path.join(BASE, "pipeline/wt")), "system/scenes")
 
 def wcag_ratio(l1, l2):
     hi, lo = max(l1, l2), min(l1, l2)
@@ -56,6 +62,13 @@ for f in sorted(glob.glob(os.path.join(WT, "section-zero", "b*.json"))):
 
 blist = sorted(beats.values(), key=lambda b: b["start"])
 want = set(sys.argv[1:]) or None
+if want:
+    missing = sorted(want - set(beats))
+    if missing:
+        print(f"ERROR: beat(s) {missing} not in tree {WT} "
+              f"(have {min(beats)}..{max(beats)}); set SZ_TREE to a staging tree",
+              file=sys.stderr)
+        sys.exit(2)
 
 # label persistence: first/last beat per label string
 first, last = {}, {}
@@ -72,7 +85,7 @@ lum_worst_bg = rel_lum((115, 115, 115))  # rgba(0,0,0,.55) over white
 print(f"caption contrast: worst-case (white frame behind) {wcag_ratio(lum_white, lum_worst_bg):.1f}:1; "
       f"best-case (black frame) {wcag_ratio(lum_white, 0.0):.1f}:1; WCAG AA needs 4.5:1")
 print()
-print(f"{'beat':6} {'dur':>5} {'narr':>4} {'cps':>5} {'labels':>6} {'maxwds':>6} {'maxch':>5} {'worst_label_persist':>19}")
+print(f"{'beat':6} {'dur':>5} {'narr':>4} {'cps':>5} {'rcps':>5} {'cue_s':>5} {'labels':>6} {'maxwds':>6} {'maxch':>5} {'worst_label_persist':>19}")
 worst_cps, worst_label = [], []
 for b in blist:
     if want and b["id"] not in want:
@@ -88,12 +101,26 @@ for b in blist:
         if hi > lo:
             csec += hi - lo
     cps = nch / csec if csec > 0 else float("nan")
+    # rendered cue span: first clip start -> last clip end + 0.25, clamped
+    # to next voice clip start (player rule, row 6219)
+    inbeat = [(max(t0, b["start"]), min(t1, b["end"])) for c in clips
+              for t0, t1 in [c["time"]] if min(t1, b["end"]) > max(t0, b["start"])]
+    if inbeat:
+        cue0 = min(x[0] for x in inbeat)
+        nxt = min((c["time"][0] for c in clips if c["time"][0] > cue0), default=None)
+        cue1 = max(x[1] for x in inbeat) + 0.25
+        if nxt is not None:
+            cue1 = min(cue1, nxt)
+        cue_span = cue1 - cue0
+    else:
+        cue_span = 0.0
+    rcps = nch / cue_span if cue_span > 0 else float("nan")
     texts = [t for t in (b.get("written", {}).get("on_screen_text", []) or []) if not t.startswith("(")]
     maxw = max((len(t.split()) for t in texts), default=0)
     maxch = max((len(t) for t in texts), default=0)
     # shortest persistence among this beat's labels
     pers = [last[t] - first[t] for t in texts] if texts else []
-    print(f"{b['id']:6} {dur:5.2f} {nch:4d} {cps:5.1f} {len(texts):6d} {maxw:6d} {maxch:5d} "
+    print(f"{b['id']:6} {dur:5.2f} {nch:4d} {cps:5.1f} {rcps:5.1f} {cue_span:5.2f} {len(texts):6d} {maxw:6d} {maxch:5d} "
           f"{(min(pers) if pers else 0):19.2f}")
     if csec > 0:
         worst_cps.append((cps, b["id"], nch, round(csec, 2)))

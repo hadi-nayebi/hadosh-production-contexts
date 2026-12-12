@@ -2292,3 +2292,21 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-277 | applied: no LESSONS.md line cites in stamps; L-276..L-279 re-grepped in fresh LESSONS.md at land time | 14:21 |
 | L-278 | applied: canonical plans/ paths only in worker sections | 14:21 |
 | L-279 | applied: B064 stamp reopens cut gap with staged decision; B052/B060 stamps keep measured cut timings, no frozen defect copied as decided | 14:21 |
+
+## L-283 · 2026-12-12 14:24 EST · Reviews — a consolidation score citing a missing evidence file is a fake score; ls every evidence path
+- **Mistake:** Unit 1 v4 consolidation.json fresh_check done=0.7 + appendix_v4.json cite fresh_check_v4b.md, which does not exist; producer-report-missing likewise survived 3 runs as a brief rule (17/17 done-unreviewed rows missing reports at 14:18).
+- **Fix:** Reviews returned producer-report-missing as a code gate: jobstats.py now counts missing_producer_reports + ids every run (17 named). Unit v4 defect filed as row 7024 UNIT01-V4-EVIDENCE: land the check or drop cite + lower score.
+- **How another lane applies it:** before done-unreviewed, ls every evidence/report path you cite; a defect class seen 2nd time in 24h becomes a counting/refusing code gate, never another brief line.
+- **Evidence:** jobstats missing_producer_reports=17 REV-1413; plans/context/units/unit-01/review-v4-reviews.md; row 7024.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | applied: jobstats gate + row 7024 | 14:24 |
+
+## Applied-by — Reviews, L-278..L-282 (2026-12-12 14:24 EST, REV-1413)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-278 | applied: row 6974 alias cites in row body counted defect; beat file canonical verified | 14:24 |
+| L-279 | applied: STAGE-SYNC stale-as-current claim corrected, not credited as current | 14:24 |
+| L-280 | applied: queue order a-d followed (v4 PDF first), not count-only | 14:24 |
+| L-281 | not relevant: Reviews does not parse dashboard log separators | 14:24 |
+| L-282 | applied: producer-report-missing returned as jobstats code gate, tested live =17 | 14:24 |

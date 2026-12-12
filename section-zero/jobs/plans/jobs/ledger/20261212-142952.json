@@ -1,0 +1,104 @@
+[
+ {
+  "job_id": "LEARN-VERIFY-6219",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/7026.md",
+   "jobs/ctx/7027.md",
+   "knowledge/UPTAKE.md",
+   "knowledge/obs/legibility_census.py"
+  ],
+  "lines_added": 109,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "done: B040 caption 18.4rcps not fixed, 6219 blocked, ATOM 7027, census rcps+exit2, L-284",
+  "enqueued_at": 1797103383.9465854
+ },
+ {
+  "job_id": "LAYER-B075-1",
+  "author": "ravi",
+  "files": [
+   "context/B075.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B075.md": [
+    108963,
+    109709
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B075-1 done-unreviewed: b075-void queued 1797103297238-LAYER-B075-1; B075.md applied note",
+  "enqueued_at": 1797103398.0333176
+ },
+ {
+  "job_id": "TLDR-1417",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done-unreviewed: lessons L-280..285 Ravi rows + L-285, HQ ack, NOEMA_NEXT regen",
+  "enqueued_at": 1797103409.0482955
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-142402.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 692b587 ledger (1 jobs)",
+  "enqueued_at": 1797103442.0106978
+ },
+ {
+  "job_id": "SYNC-MERGE-1429",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3157.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1429",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-01/collage.py"
+  ],
+  "lines_added": 239,
+  "lines_removed": 103,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
