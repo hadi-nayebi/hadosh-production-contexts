@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""Mint a numeric ctx row past the collision runway (L-287, CTXREV-1443).
+Local max is stale: Noema/Teamwork mints land minutes later and overwrite
+rows minted at max+1 (7074-7077 overwritten 14:48). Mint at max+BUFFER,
+O_EXCL, readback-verify own id. Usage:
+  rowmint.py <ID> <FAMILY> <BEAT> <OWNER> [STATUS] [--dir DIR] [--buffer N]
+Prints the row number. Exit 6 if readback id != requested (overwrite race)."""
+import os, sys, glob, re, datetime
+from zoneinfo import ZoneInfo
+def mint(id_, fam, beat, owner, status="claimed", d=None, buffer=10):
+    d = d or os.path.expanduser("~/workspace/section-zero/polish/plans/jobs/ctx")
+    nums = [int(m.group(1)) for p in glob.glob(d + "/*.md")
+            for m in [re.match(r"(\d+)\.md$", os.path.basename(p))] if m]
+    n = (max(nums) if nums else 0) + buffer
+    now = datetime.datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %H:%M")
+    while True:
+        p = f"{d}/{n}.md"
+        try:
+            fd = os.open(p, os.O_CREAT | os.O_EXCL | os.O_WRONLY); break
+        except FileExistsError:
+            n += 1
+    body = (f"---\nid: {id_}\nrow: {n}\nfamily: {fam}\nbeat: {beat}\n"
+            f"owner: {owner}\nstatus: {status}\nupdated: \"{now}\"\n---\n# {id_}\n")
+    os.write(fd, body.encode()); os.close(fd)
+    if f"id: {id_}" not in open(p).read():
+        print(f"REFUSED row {n} overwritten during mint", file=sys.stderr); sys.exit(6)
+    return n
+if __name__ == "__main__":
+    a = sys.argv[1:]; d = None; buffer = 10
+    if "--dir" in a: i = a.index("--dir"); d = a[i+1]; del a[i:i+2]
+    if "--buffer" in a: i = a.index("--buffer"); buffer = int(a[i+1]); del a[i:i+2]
+    print(mint(a[0], a[1], a[2], a[3], a[4] if len(a) > 4 else "claimed", d, buffer))

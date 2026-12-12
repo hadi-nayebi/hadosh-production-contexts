@@ -1,0 +1,94 @@
+[
+ {
+  "job_id": "LEARN-VERIFY-6185",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/7087.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "done/done: verify 6185 B036 spline stops 0 FIXED staging"
+  ],
+  "stage": "done",
+  "status": "done",
+  "what": "uptake+lessons L285-287+mint_row gate+HQ report",
+  "enqueued_at": 1797105075.0257778
+ },
+ {
+  "job_id": "DASH-STUCKPASS-1452",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7094.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "pending",
+  "what": "terminal row: 10 prose-PASS GAPCLOSE rows stuck in pending_review since 07:08, re-measure + flip by 15:52",
+  "enqueued_at": 1797105132.1446428
+ },
+ {
+  "job_id": "CONVERGE-1435",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B092b.md",
+   "jobs/ctx/7086.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B092b.md": [
+    141150,
+    141803
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done: B067 contradictory DECIDED stamps resolved (0513 governs) + B092b duplicate Missing resolved; hub regen; lessons L-280..L-286 Converge rows",
+  "enqueued_at": 1797105221.3132985
+ },
+ {
+  "job_id": "SYNC-MERGE-1455",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3313.md",
+   "jobs/ctx/3355.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1455",
+  "author": "ravi",
+  "files": [
+   "context/rowmint.py",
+   "context/units/unit-01/fresh_check_v5.md",
+   "playbooks/CTX.md"
+  ],
+  "lines_added": 135,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "fresh_check_v5.md": [
+    0,
+    5487
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
