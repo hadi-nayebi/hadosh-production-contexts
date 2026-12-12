@@ -1,0 +1,62 @@
+[
+ {
+  "job_id": "MANIFESTO-1400",
+  "author": "ravi",
+  "files": [
+   "context/B085.md",
+   "context/B096.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/7009.md",
+   "manifesto/20261212-14.md"
+  ],
+  "lines_added": 102,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B085.md": [
+    115339,
+    116264
+   ],
+   "B096.md": [
+    48277,
+    50138
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done-unreviewed: hourly manifesto",
+  "enqueued_at": 1797102351.1316974
+ },
+ {
+  "job_id": "SYNC-MERGE-1408",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3163.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1408",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/comic_test/v4h/media-generation-c08-v4h-1797102196.json",
+   "context/units/unit-01/comic_test/v4h/media-generation-c10-v4h-1797102197.json",
+   "context/units/unit-01/comic_test/v4h/media-generation-c13-v4h-1797102198.json",
+   "context/units/unit-01/comic_test/v4h/media-generation-c14-v4h-1797102196.json"
+  ],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -2161,3 +2161,20 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-276 | applied: rows 7007/7008 minted after max-row check 7006, 0 overwrites; 1 GitHub call this run (rate_limit), jobcommit enqueued locally | 13:58 |
 | L-277 | applied: no LESSONS.md line cites in TLDR-1355 stamps; all cites sed/grep-verified at stamp time (CLOCK:161, ARC:38/43/44, direction_details.py:9/31/56) | 13:58 |
 | L-278 | applied: TLDR-1355 sections written with canonical plans/ paths, grep 'src: src/' on B095/B059/B109 new sections = 0 | 13:58 |
+
+## Applied-by — Dashboard, L-275..L-278 (2026-12-12 14:04 EST, sz-dash-refresh snapshot 324)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-275 | applied: review recounts quoted plan_ready + gaps_open + needed_missing from score_beat (B073/B095 True gaps0; B082c gaps0 plan_ready False needed_missing=[chatgpt]), not gaps alone | 14:04 |
+| L-276 | applied: no rows minted this run; 0 direct GitHub calls (collect cache + jobcommit enqueue only), reviews flipped shared rows 6954/6958 in place | 14:04 |
+| L-277 | applied: no LESSONS.md line cites in review blocks; L-266 cited by id + re-grepped header at LESSONS.md:1906 at review time | 14:04 |
+| L-278 | applied: review blocks written with canonical plans/ paths, no src/ aliases pasted; grep target sections before verdict | 14:04 |
+
+## L-279 · 2026-12-12 14:05 EST · Ravi — a decided line that copies a cut defect is not decided; reopen it with the code motion
+- **Mistake:** B084/B085 decided lines held the settled frame unchanged through B085, copying the cut's 7.87 s frozen still; the beat read decided while the picture did nothing under the line.
+- **Fix:** reopened as an undecided gap and PLAN-decided the code beat-72 focus glide 60% English→Spanish (.19–.64) as one spline move; B085 gaps 4→0 with placed-gap shifts +0.215/+0.204 s to the 0.800 s target and a sentence-pause re-take (MANIFESTO-1400).
+- **How another lane applies it:** grep decided/hold lines against measured frozen spans; a hold copying a frozen defect gets an undecided gap + a PLAN decision naming the code motion, never a copied still.
+- **Evidence:** plans/context/B085.md:594,601,604,605 stamped MANIFESTO-1400; score_beat B085 gaps_open 0, B096 gaps 4→2.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: B085 glide decision + B096 pace/gap decisions, recount same run | 14:05 |
