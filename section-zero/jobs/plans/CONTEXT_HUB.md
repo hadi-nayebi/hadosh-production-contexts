@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-11 20:31 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-11 20:06 EST.
+Updated 2026-12-11 20:36 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-11 20:35 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **124** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **3441** files — done 368 · to review 27 · running 1 · pending 1329 · deferred 1132
+- Jobs: **3442** files — done 368 · to review 28 · running 1 · pending 1329 · deferred 1132
 - Ready to plan: **5 / 124** beats · average completeness 23.2%
 - Noema findings folded in: 103 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (740 files, N-SHARE 19:29) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -33,15 +33,15 @@ Jump: [Where everything lives](#where-everything-lives) · [Lanes](#lanes) · [S
 | branch | kind | holds | last commit | context merged into sz-jobs? |
 |---|---|---|---|---|
 | `muse/section-zero-polish` | LIVE | the film: player + scene JSON + assets, linked in the video description. Ravi fast-forwards it from sz-next after phone + ear check. | 12-11 11:02 `cc698c6` | n/a (video, not context) |
-| `muse/sz-next` | STAGING | ALL video work in progress: parity, skeletons, atoms, assets, player. EXECUTE jobs write here, serialized. | — | n/a (video, not context) |
-| `muse/sz-jobs` | JOBS = HUB | ALL context: beat files, job files, playbooks, HQ, knowledge. Write context HERE only. | 12-11 20:05 `6bca762` | this is the hub |
-| `muse/sz-dashboard` | DASHBOARD | Dashboard Space code + collector. Reads sz-jobs. | 12-11 19:53 `c4a3572` | reads hub; no context of its own |
+| `muse/sz-next` | STAGING | ALL video work in progress: parity, skeletons, atoms, assets, player. EXECUTE jobs write here, serialized. | 12-11 19:37 `20f0e19` | n/a (video, not context) |
+| `muse/sz-jobs` | JOBS = HUB | ALL context: beat files, job files, playbooks, HQ, knowledge. Write context HERE only. | 12-11 20:32 `660d33f` | this is the hub |
+| `muse/sz-dashboard` | DASHBOARD | Dashboard Space code + collector. Reads sz-jobs. | 12-11 20:06 `b5791ce` | reads hub; no context of its own |
 | `muse/sz-noema-ctx` | HELD | Noema 740 shared job docs + patches (N-SHARE 19:29, n-099). | 12-11 19:29 `4be13cd` | OPEN: integrate jobs/noema-ravi-fix/ (740 files) into sz-jobs via job 2662, then archive · last check: 740 text files only here (e.g. JOB-B011-015.md, JOB-B016-020.md, JOB-B021-025.md), 30 older copies of files sz-jobs has |
 | `muse/sz-beat-B040` | HELD | B040 build diverged from live. | 12-11 11:05 `6bcf6c5` | OPEN: merge into sz-next, then archive |
 | `muse/sz-beat-B036-parity` | HELD | same commit as sz-next (B036 R2). | 12-11 19:37 `20f0e19` | delete once B037 lands on sz-next (tag archive/muse-sz-beat-B036-parity exists) |
 | `section-zero/opening-1d` | CHATGPT ORIGINAL | ChatGPT/Codex's original build. Never push. | 12-10 22:23 `2b5818d` | source to read, never write |
 
-Other branches (207): OTHER 206 · CHATGPT ORIGINAL 1. Build/tool branches hold video work, not context; what they mean for a beat is written in its beat file.
+Other branches (90): OTHER 89 · CHATGPT ORIGINAL 1. Build/tool branches hold video work, not context; what they mean for a beat is written in its beat file.
 
 ### Google Drive (EarthOne account)
 
@@ -107,31 +107,32 @@ ARC v2 (22 steps, ending expanded) is a draft until Hadi answers the runtime que
 
 ## Recent
 
-Last 20 commits on sz-jobs (cached 2026-12-11 20:06 EST):
+Last 20 commits on sz-jobs (cached 2026-12-11 20:35 EST):
 
-- 12-11 20:05 `6bca762` Muse (Ravi): SWEEP-2005 sync/done: push 3 drifted text files (+56 -55 lines AGENTS.md AGENTS.md COMPLET
-- 12-11 20:03 `73f2cd7` ravi: FIX-1906 execute/done-unreviewed: WORKER_BRIEF: curiosity rule (Hadi 20:02) — every job le
-- 12-11 20:02 `206aec1` ravi: REVIEW-N-N-246 verify/done: review N-246 (+48 -2 lines 2488.md REVIEW-N-N-246.md)
-- 12-11 20:02 `b658980` ravi: REVIEW-N-N-243 verify/done: review N-243: 2 ok / 2 wrong, effective no (+68 -4 lines 2487.
-- 12-11 20:02 `344b736` ravi: PLAN-READY-RECIPE plan/pending: create PLAN-READY-RECIPE row 2668 (Hadi 20:00: B036-B040 r
-- 12-11 20:01 `a7019a7` ravi: REVIEW-N-N-240 verify/done: review N-240: no N-240 bullets in B024.md, 0 verifiable claims
-- 12-11 20:01 `920c74b` ravi: REVIEW-N-N-249 verify/done: review N-249: 1 ok / 0 wrong / 1 duplicate, effective no (+75 
-- 12-11 20:00 `981d87d` ravi: REVIEW-N-N-237 verify/done: review N-237: 0 ok / 0 wrong, effective no — no N-237 claim bu
-- 12-11 19:58 `bc1255b` ravi: REVIEW-N-N-210 verify/done: review N-210: 4 ok / 2 wrong, effective no; B066 W rows never 
-- 12-11 19:57 `35a153c` ravi: REVIEW-N-N-213 verify/done: review N-213: 0 ok / 0 wrong, effective no — no N-213 claim bu
-- 12-11 19:57 `5b3fdd6` ravi: REVIEW-N-N-234 verify/done: review N-234: 0 ok / 0 wrong, effective no — no N-234 claims f
-- 12-11 19:56 `528343a` ravi: REVIEW-N-N-232 verify/done: review N-232: 0 ok / 0 wrong, effective no — no N-232 content 
-- 12-11 19:54 `a13fc63` ravi: REVIEW-N-N-217 verify/done: review N-217: verified 3/3 ok, effective yes (+55 -3 lines 247
-- 12-11 19:54 `3d0f82d` ravi: REVIEW-N-N-229 verify/done: review N-229: 0 ok / 0 wrong, effective no; no N-229 bullets f
-- 12-11 19:53 `29389e2` ravi: REVIEW-N-N-220 verify/done: review N-220: 0 verified, effective no — no claim bullets in B
-- 12-11 19:52 `3a5858c` ravi: REVIEW-N-N-223 verify/done: review N-223: 0 ok / 0 wrong, effective no; no bullets cite N-
-- 12-11 19:52 `30dd98c` ravi: REVIEW-N-N-226 verify/done: review N-226: 0 ok / 0 wrong, effective no; no N-226 claim bul
-- 12-11 19:51 `33f67ca` ravi: LEARN-1950 condense/done: done: hourly learning run — STORY.md topic 10, STD-B009/B010, WO
-- 12-11 19:50 `8f43406` ravi: REVIEW-N-N-204 verify/done: review N-204: no claim bullets filed, 0 ok / 0 wrong, effectiv
-- 12-11 19:50 `3a5368d` ravi: REVIEW-N-N-207 verify/done: review N-207: 0 verifiable claims (no N-207 bullets in B064.md
+- 12-11 20:32 `660d33f` ravi: BRANCHES-2025 execute/done-unreviewed: playbooks PLAN/OBSERVE/REVIEW/CONDENSED: commit tar
+- 12-11 20:31 `91ec4c8` Muse (Ravi): SWEEP-2031 sync/done: push 3 drifted text files (+36 -2 lines AGENTS.md AGENTS.md HQ.json)
+- 12-11 20:30 `3687acb` Muse (Ravi): SWEEP-2030 sync/done: push 1 drifted text files (+1 -1 lines COMPLETENESS.json)
+- 12-11 20:27 `9e7385f` ravi: LAYERED-BRANCH-NEXT plan/done-unreviewed: sz-skeleton -> sz-next in 574 job/doc files (Had
+- 12-11 20:24 `94dfcb1` ravi: LAYERED-RAIL plan/done-unreviewed: atomic rail: rail_scan.py, 59 PLAN-ATOM (38 waiting-con
+- 12-11 20:23 `00d4f3c` ravi: LANE-D-REDO plan/done-unreviewed: LANE-D redo: 72 ineffective jobs -> 64 new pending redo 
+- 12-11 20:18 `cf5a1a6` Muse (Ravi): SWEEP-2018 sync/done: push 1 drifted text files (+28 -0 lines HQ.json)
+- 12-11 20:17 `7d3419f` Muse (Ravi): SWEEP-2017 sync/done: push 2 drifted text files (+2 -1 lines AGENTS.md AGENTS.md)
+- 12-11 20:16 `20a1b89` ravi: REVIEW-N-N-298 verify/done: review N-298: 0 ok / 0 wrong, effective no — beat B101 cut fro
+- 12-11 20:15 `6ff08a6` Muse (Ravi): SWEEP-2015 sync/done: push 1 drifted text files (+1 -1 lines COMPLETENESS.json)
+- 12-11 20:15 `e5f5475` ravi: REVIEW-N-N-301 verify/done: review N-301: 0 ok / 0 wrong, effective no — B104 cut, no beat
+- 12-11 20:15 `f60a366` ravi: REVIEW-N-N-304 verify/done: review N-304: 0 ok / 0 wrong, effective no — no N-304 claim bu
+- 12-11 20:14 `a144a02` ravi: LAYERED-BC-JOBS plan/done-unreviewed: SKEL 85 + LAYER 425 + ATOM 59 job files, QUEUE_TIERS
+- 12-11 20:14 `661c222` ravi: REVIEW-N-N-307 verify/done: review N-307: 0 ok / 0 wrong, effective no — beat B110 does no
+- 12-11 20:14 `8e4f1e2` ravi: REVIEW-N-N-310 verify/done: review N-310: 0 ok / 0 wrong, effective no — no N-310 claim bu
+- 12-11 20:12 `c79d26c` ravi: REVIEW-N-N-295 verify/done: review N-295: 0 ok / 0 wrong, effective no — B098 does not exi
+- 12-11 20:12 `d44127e` ravi: SKEL-B040-BATCH execute/pending: execute/blocked: muse/sz-skeleton does not exist and no b
+- 12-11 20:12 `2529cef` ravi: REVIEW-N-N-292 verify/done: review N-292: 0 ok / 0 wrong, effective no — no N-292 claim bu
+- 12-11 20:12 `2b16bbe` ravi: REVIEW-N-N-289 verify/done: review N-289: 0 ok / 0 wrong, effective no (+55 -2 lines 2503.
+- 12-11 20:12 `fcc50d2` ravi: REVIEW-N-N-283 verify/done: review N-283: 0 ok / 0 wrong, effective no — no N-283 claim bu
 
 Recently finished locally:
 
+- 20:31 BRANCHES-2025 (ALL-BRANCH, done-unreviewed)
 - 20:30 LAYERED-BRANCH-NEXT (ALL-BRANCH, done-unreviewed)
 - 20:27 LAYERED-RAIL (ALL-RAIL, done-unreviewed)
 - 20:23 LANE-D-REDO (ALL-REDO, done-unreviewed)
@@ -141,7 +142,6 @@ Recently finished locally:
 - 20:13 REVIEW-N-N-304 (B107, done)
 - 20:13 REVIEW-N-N-307 (B110, done)
 - 20:13 REVIEW-N-N-310 (B050, done)
-- 20:12 REVIEW-N-N-283 (B086, done)
 
 ## Cross-project
 
