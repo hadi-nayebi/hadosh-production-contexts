@@ -107,7 +107,7 @@
    "id": "B094i",
    "unit": "U07",
    "start": 706.822,
-   "end": 712.518,
+   "end": 712.45,
    "arc": "ARC-14",
    "written": {
     "narration": "An invention is something new. One word carries it, new, and new plus ness is a real word."
@@ -131,7 +131,7 @@
   {
    "id": "B094j",
    "unit": "U07",
-   "start": 712.518,
+   "start": 712.45,
    "end": 719.517,
    "arc": "ARC-14",
    "written": {
@@ -248,7 +248,7 @@
     ],
     "time": [
      704.688667,
-     710.384667
+     710.316667
     ],
     "why": "SKEL-B094i: caption card = the approved words, on black, until picture layers land."
    },
@@ -263,7 +263,7 @@
      720
     ],
     "time": [
-     710.384667,
+     710.316667,
      717.383667
     ],
     "why": "SKEL-B094j: caption card = the approved words, on black, until picture layers land."
@@ -323,8 +323,8 @@
   },
   "ravi-b094j": {
    "src": "assets/audio/voice/placeholder-ravi/B094j_ravi.wav",
-   "sha256": "d5b26f6eef7a5a4e90d7e8f73f1a073a3157ca9525c416ff33d79db3268d804a",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B094j exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "7ccc3e9b1d8aedae01390f44cde3b2c6dc9686127f516bd9c72c5e7b4045b30d",
+   "note": "Ravi TTS placeholder, NEW take SKEL-FIX-B094j-WORDS 2026-12-12 (tts speed 120, same words == final_script B094j exactly, never time-stretched, no clone; trimmed -50dB, loudnorm I=-20.6 TP=-1.5 -> -20.1 LUFS, 48kHz s24 mono, dur 6.81275; pace 30 syl / speech-only 5.30 syl/s at -35dB d=0.05, 5.21 at -40dB; ASR small.en hears \"ness\" and \"far way\" right, WER 0). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b094j": {
    "src": "assets/skeleton/captions/B094j.png",
@@ -413,8 +413,8 @@
     "id": "voice-b094j",
     "asset": "ravi-b094j",
     "time": [
-     712.768,
-     719.316958
+     712.7,
+     719.51275
     ],
     "gain": 0.891,
     "why": "B094j line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",

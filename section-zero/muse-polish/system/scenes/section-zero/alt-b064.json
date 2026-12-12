@@ -1,14 +1,15 @@
 {
  "_readme": [
-  "A/B variants for B064 (ALT-ADD-B064, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage queue 2026-12-11: fork/rejoin re-pinned to current staging clock (B064 start 422.199 / B065 start 428.289 in queued SKEL-FIX-B061 b061-065 fragment, unchanged from prep); slot 6.090 s, option b length 7.86 s (+1.77 s rejoin shift if B picked, default A +0)."
+  "A/B variants for B064 (ALT-ADD-B064, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage queue 2026-12-11: fork/rejoin re-pinned to current staging clock (B064 start 422.199 / B065 start 428.289 in queued SKEL-FIX-B061 b061-065 fragment, unchanged from prep); slot 6.090 s, option b length 7.86 s (+1.77 s rejoin shift if B picked, default A +0).",
+  "SKEL-FIX-B064: fork re-pinned 422.199 -> 418.418561 (= new B064 start, gap closed to 0.650 s after B063 speech end 418.018561); rejoin 428.289 unchanged (B065 start unchanged by this job; SKEL-FIX-B065 re-pins it if it moves B065). Slot now 9.870439 s."
  ],
  "variants": {
   "alt-b064": {
-   "why": "B064 wording: A = current line (\"It is part of what makes\", 28 syl, 4.59 syl/s below band); B = \"That added house part is what makes\" (30 syl, Ravi take 4.94 syl/s speech-only in band) fixing vague 'It' antecedent, naming the on-screen house arrow/label, planting houseboat = boat + house (ARC-8, payoff B094e). Hadi picks in the video.",
+   "why": "B064 wording: A = current line (\"It is part of what makes\", 28 syl, 5.00 syl/s in band after SKEL-FIX-B064 new take); B = \"That added house part is what makes\" (30 syl, Ravi take 4.94 syl/s speech-only in band) fixing vague 'It' antecedent, naming the on-screen house arrow/label, planting houseboat = boat + house (ARC-8, payoff B094e). Hadi picks in the video.",
    "job": "ALT-ADD-B064",
    "fork_beat": "B064",
    "rejoin_beat": "B065",
-   "fork": 422.199,
+   "fork": 418.418561,
    "rejoin": 428.289,
    "default": "a",
    "decided": null,
