@@ -40,6 +40,13 @@ res = {'total': len(jobs),
 res['waiting_context'] = sum(1 for j in jobs if j.get('status') == 'waiting-context')
 # TLDR 22:52 Lens1: done ALT/SKEL prep whose staging landing is still owed was invisible in every headline
 res['landing_owed'] = sum(1 for j in jobs if j.get('_landing_owed') and j.get('status') in ('done','done-unreviewed'))
+# TLDR 23:07 Lens2: enqueued-but-not-landed pieces counted identically to never-enqueued prep,
+# so landing_owed rose 43->48 while the ONE writer queue was actually draining (B049 landed/dequeued).
+_q = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/stage/STAGE_QUEUE.jsonl')
+try: _enq = {json.loads(l).get('job_id') for l in open(_q) if l.strip()}
+except Exception: _enq = set()
+res['landing_enqueued'] = sum(1 for j in jobs if j.get('_landing_owed') and j.get('status') in ('done','done-unreviewed') and j.get('id') in _enq)
+res['landing_owed_not_enqueued'] = res['landing_owed'] - res['landing_enqueued']
 res['rail'] = {k: dict(C(j.get('status') for j in jobs if str(j.get('family', '')).startswith(k))) for k in ('PLAN-ATOM', 'EXEC-ATOM', 'VERIFY-ATOM')}
 def num(v):
     if isinstance(v, list): return len(v)

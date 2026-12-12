@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "SKEL-FIX-B050",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/ready: SKEL-FIX-B050 gap 5.774->0.650 pace 5.30 after B049",
+  "files": [
+   "system/scenes/section-zero/b046-050.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B050_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "d24170520e5c2a5eb4561a3f558787d5393abec8"
+ },
+ {
+  "job_id": "SKEL-FIX-MUSIC-B048",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/ready: music gainKeys dip +4.18->+1.90dB land after SKEL-FIX-B049",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/compiler/v2/audio.js",
+   "tools/audio_mix_reference_ffmpeg.py",
+   "tools/validate_scene.py"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "d24170520e5c2a5eb4561a3f558787d5393abec8"
+ },
+ {
+  "job_id": "SKEL-FIX-B051",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/ready: SKEL-FIX-B051 gap 5.466->0.650 pace 5.27 after B050",
+  "files": [
+   "system/scenes/section-zero/b046-050.json",
+   "system/scenes/section-zero/b051-055.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "d24170520e5c2a5eb4561a3f558787d5393abec8"
+ },
+ {
+  "job_id": "SKEL-FIX-B052",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/ready: SKEL-FIX-B052 gap 5.926->0.650 pace 4.93",
+  "files": [
+   "system/scenes/section-zero/b051-055.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B052_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "d24170520e5c2a5eb4561a3f558787d5393abec8"
+ },
+ {
+  "job_id": "SKEL-FIX-B053",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/ready: SKEL-FIX-B053 gap 6.877->0.650 pace 5.00",
+  "files": [
+   "system/scenes/section-zero/b051-055.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B053_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "d24170520e5c2a5eb4561a3f558787d5393abec8"
+ }
+]

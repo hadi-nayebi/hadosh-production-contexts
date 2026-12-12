@@ -244,7 +244,7 @@ def write_ledger(sha, batch):
                 'files': j['files'], 'lines_added': None, 'author': j['author'], 'branch': BR, 'commit': sha} for j in batch]
         os.makedirs(L + 'jobs/ledger', exist_ok=True)
         json.dump(led, open(L + rel, 'w'), indent=1)
-        gitq.enqueue('STAGE-LEDGER', f'sync/done: staging batch {sha[:7]} ledger ({len(batch)} jobs)', [rel], author='ravi')
+        gitq.enqueue('STAGE-LEDGER', f'sync/done: staging batch {sha[:7]} ledger ({len(batch)} jobs)', 'ravi', [rel])
         return rel
     except Exception as ex:
         return f'ledger-failed {ex}'

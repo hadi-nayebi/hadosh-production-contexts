@@ -1,0 +1,17 @@
+[
+ {
+  "job_id": "SKEL-FIX-B049",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/ready: SKEL-FIX-B049 gap 5.650->0.650 pace 5.11",
+  "files": [
+   "system/scenes/section-zero/b046-050.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B049_ravi.wav",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "2cb34adeeb5a8a8b5080cf15036cec7f67127ae9"
+ }
+]

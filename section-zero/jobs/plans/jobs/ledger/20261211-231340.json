@@ -1,0 +1,369 @@
+[
+ {
+  "job_id": "SKEL-FIX-B054",
+  "author": "ravi",
+  "files": [
+   "context/reports/SKEL-FIX-B054.md",
+   "jobs/ctx/5313.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "SKEL-FIX-B054.md": [
+    0,
+    1436
+   ]
+  },
+  "steps": [
+   "plan/done-unreviewed: local prep package work/skelfix-b054: gap 7.186->0.650, pace 5.44->5.22 speed112, validator 0 errors, NOT landed review first",
+   "plan/done: REVIEW FIRST effective yes 7 ok/0 wrong gap 7.186->0.650 pace 5.22/-40 5.09 validator 0 errors; not stage-enqueued"
+  ],
+  "stage": "plan",
+  "status": "done",
+  "what": "execute/ready: stage-enqueued 1797048710494-SKEL-FIX-B054 gap 7.186->0.650 pace 5.22",
+  "enqueued_at": 1797048635.348873
+ },
+ {
+  "job_id": "CTX-ASSET-B047",
+  "author": "ravi",
+  "files": [
+   "context/B047.md",
+   "context/reports/REVIEW-CTX-ASSET-B047.md",
+   "jobs/ctx/1602.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B047.md": [
+    28203,
+    28447
+   ],
+   "REVIEW-CTX-ASSET-B047.md": [
+    0,
+    485
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review effective yes verified 3/3 wrong 0; inserted missing ## ASSETS heading",
+  "enqueued_at": 1797048638.124053
+ },
+ {
+  "job_id": "PLAN-B041",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "jobs/ctx/5431.md",
+   "plan/PLN-B041.md"
+  ],
+  "lines_added": 268,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B041.md": [
+    42681,
+    43879
+   ]
+  },
+  "steps": [
+   "plan/done-unreviewed: plan/done-unreviewed: PLN-B041 atomic EXECUTE plan (still hold, Regular plates, arrows pulse, 1.64s deliberate silence, B042 ring hand-off)"
+  ],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes, ok9 wrong3 fixed in plan (speedboat orange RGB, Regular plates at B040 exit, pulse anchor origin), status done",
+  "enqueued_at": 1797048638.9741418
+ },
+ {
+  "job_id": "CTX-ASSET-B045",
+  "author": "ravi",
+  "files": [
+   "context/B045.md",
+   "context/reports/REVIEW-CTX-ASSET-B045.md",
+   "jobs/ctx/1600.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B045.md": [
+    47164,
+    47426
+   ],
+   "REVIEW-CTX-ASSET-B045.md": [
+    0,
+    800
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes ok4 wrong1 (staging hull present, corrected in B045.md), new10 dup6 gaps1, json_writes=0 github=0",
+  "enqueued_at": 1797048644.4066064
+ },
+ {
+  "job_id": "CTX-AUD-B045",
+  "author": "ravi",
+  "files": [
+   "context/B045.md",
+   "context/reports/REVIEW-CTX-AUD-B045.md",
+   "jobs/ctx/1585.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-CTX-AUD-B045.md": [
+    0,
+    1331
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-AUD-B045 effective yes ok3 wrong0 new8 dup6",
+  "enqueued_at": 1797048646.6224117
+ },
+ {
+  "job_id": "CTX-AUD-B047",
+  "author": "ravi",
+  "files": [
+   "context/B047.md",
+   "jobs/ctx/1587.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes ok5 wrong1 new8 dup4 gaps1, pace 5.93 speech-only -35/-40 verified, ASSETS heading restored",
+  "enqueued_at": 1797048648.9233296
+ },
+ {
+  "job_id": "CTX-ASSET-B048",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1603.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes ok4 wrong0 new11 dup6 gaps1, mesh/room/webp-trap/staging verified local",
+  "enqueued_at": 1797048652.8957174
+ },
+ {
+  "job_id": "PLAN-B042",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5432.md",
+   "plan/PLN-B042.md"
+  ],
+  "lines_added": 250,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "plan/done-unreviewed: plan done-unreviewed: PLN-B042 atomic EXECUTE rows, rings re-timed onto names, Regular chips, 13-arrow"
+  ],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes, ok10 wrong2 minor (dim-start V vs ending ~V-0.27 T0 gate; cap22 derivation), rings on onsets, Regular 16 chips, tags out, 13-arrow, OPEN flagged",
+  "enqueued_at": 1797048671.3227093
+ },
+ {
+  "job_id": "CTX-ASSET-B046",
+  "author": "ravi",
+  "files": [
+   "context/B046.md",
+   "context/reports/REVIEW-CTX-ASSET-B046.md",
+   "jobs/ctx/1601.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "B046.md": [
+    36212,
+    36256
+   ],
+   "REVIEW-CTX-ASSET-B046.md": [
+    0,
+    920
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-ASSET-B046 effective yes ok4 wrong0",
+  "enqueued_at": 1797048684.3214705
+ },
+ {
+  "job_id": "PLAN-B043",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5433.md",
+   "plan/PLN-B043.md"
+  ],
+  "lines_added": 336,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "plan done-unreviewed: PLN-B043 atomic E0-E10+R1 film order, ring-tail killed, cutter label-only, font-gap OPEN",
+  "enqueued_at": 1797048686.4310756
+ },
+ {
+  "job_id": "PLAN-B044",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5434.md",
+   "plan/PLN-B044.md"
+  ],
+  "lines_added": 256,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "plan/done-unreviewed: plan done-unreviewed: PLN-B044 atomic EXECUTE rows T0/A1/A2/J1-J7/R1, OPEN strip-at-But/tag/glow/tight-ship/final-wording, json_writes=0"
+  ],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes ok8 wrong2 new3 dup0, D5 param clock + J5 pulse shape fixed in plan",
+  "enqueued_at": 1797048691.728881
+ },
+ {
+  "job_id": "CTX-AUD-B046",
+  "author": "ravi",
+  "files": [
+   "context/B046.md",
+   "context/reports/REVIEW-CTX-AUD-B046.md",
+   "jobs/ctx/1586.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-CTX-AUD-B046.md": [
+    0,
+    1099
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review effective yes ok3 wrong0 new8 dup4 pace6.14 gaps0.74/0.71 take sha verified",
+  "enqueued_at": 1797048705.800281
+ },
+ {
+  "job_id": "PLAN-B046",
+  "author": "ravi",
+  "files": [
+   "context/B046.md",
+   "jobs/ctx/5435.md",
+   "plan/PLN-B046.md"
+  ],
+  "lines_added": 271,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "plan PLN-B046 atomic steps, slot re-key heard fourth, rebuild Regular strip RGB, clip-reveal",
+  "enqueued_at": 1797048734.508979
+ },
+ {
+  "job_id": "PLAN-B045",
+  "author": "ravi",
+  "files": [
+   "context/B045.md",
+   "jobs/ctx/5436.md",
+   "plan/PLN-B045.md"
+  ],
+  "lines_added": 339,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "plan done-unreviewed: PLN-B045 atomic EXECUTE rows, pace/font/asset decisions",
+  "enqueued_at": 1797048742.2893727
+ },
+ {
+  "job_id": "PLAN-B047",
+  "author": "ravi",
+  "files": [
+   "context/B047.md",
+   "jobs/ctx/5437.md",
+   "plan/PLN-B047.md"
+  ],
+  "lines_added": 281,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: PLN-B047 atomic plan, pace 5.93 defect/5.15 stands, window-plate only, Noto Sans bundle, corner anticipation",
+  "enqueued_at": 1797048781.0832348
+ },
+ {
+  "job_id": "PLAN-B048",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5439.md",
+   "plan/PLN-B048.md"
+  ],
+  "lines_added": 378,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "plan PLN-B048 atomic mesh/portal/void, done-unreviewed",
+  "enqueued_at": 1797048785.8189213
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261211-230604.json",
+   "jobs/ledger/stage-20261211-231104.json"
+  ],
+  "lines_added": 89,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "sync/done: backfill orphan jobs/ledger/stage-20261211-230604.json (author-arg bug fix 23:13)"
+  ],
+  "stage": "sync",
+  "status": "done",
+  "what": "backfill orphan jobs/ledger/stage-20261211-231104.json (author-arg bug fix 23:13)",
+  "enqueued_at": 1797048803.338424
+ },
+ {
+  "job_id": "FIX-STAGE-LEDGER-2313",
+  "author": "ravi",
+  "files": [
+   "context/stage_writer.py"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "stage_writer write_ledger gitq.enqueue author arg order (was TypeError, ledger never queued)",
+  "enqueued_at": 1797048803.4068036
+ },
+ {
+  "job_id": "SWEEP-2313",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
