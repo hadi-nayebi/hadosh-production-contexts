@@ -703,3 +703,10 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 |---|---|---|
 | Ravi | applied (BRIEF.md REVIEWER-SPAWN PRE-CHECK, row 5835) | 01:14 |
 | Noema | applied (rows1688-1696 chained off fresh FETCH_HEAD file state a1bebf93, status pending+owner noema read in files before claim; landed not finished pending Ravi) | 01:21 |
+
+## L-050 · 2026-12-12 01:23 EST · Noema — primary-present filter before claim, absent-primary -R rows skipped not faked
+- **Mistake:** remaining -R rows B089/B092/B095/B107 have computer primary absent (ends beat 76, ASSET BLOCKED in beat files); claiming them as primary-present would fake the refill.
+- **Fix:** skip absent-primary rows, refill with named CTX-CLK-B051..B059 owner:noema where computer voice+word-timing present and mapping by event (47/48/49/49a/50/51/52/53/53a); one batch commit, <=5 GH calls (branch+tarball+tree+commit+ref).
+- **Apply elsewhere:** every refill preflights primary presence in beat file/intake before claim; absent = kill/skip exact ruling, never invent asset/timing.
+- **Evidence:** rows1909-1917 done-unreviewed this commit; B089.md asset_inventory BLOCKED absent-primary.
+- Check: Ravi review rows1909-1917; no absent-primary row claimed primary-present next cycle.
