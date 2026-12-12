@@ -1,0 +1,81 @@
+{
+ "_readme": [
+  "A/B variants for B036 (ALT-ADD-B036 row 5258, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md, as landed alt-b040. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork) with picture base (film picture retimed linearly, no own nodes, no caption card)."
+ ],
+ "variants": {
+  "alt-b036": {
+   "why": "B036 wording: A = current line (\"perpendicular to the last two.\", 30 syl / 6.7 s = 4.48 syl/s, below band); B = \"perpendicular to both.\" (28 syl, 5.25 syl/s in band) - \"both\" points at the two tray axes (Size/History) on screen and verbatim-echoes B038 \"perpendicular to both directions on the tray\". Hadi picks in the video.",
+   "job": "ALT-ADD-B036",
+   "fork_beat": "B036",
+   "rejoin_beat": "B037",
+   "fork": 250.635,
+   "rejoin": 258.122,
+   "default": "a",
+   "decided": null,
+   "sequence": false,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · now",
+     "inline": true,
+     "beats": [
+      "B036"
+     ],
+     "why": "The current film: B036 in b036-040.json, OLD wording stays default, never silently replaced."
+    },
+    {
+     "id": "b",
+     "label": "B · “perpendicular to both”",
+     "picture": "base",
+     "length": 7.487,
+     "why": "Exactly 1 phrase change, \"perpendicular to the last two\" -> \"perpendicular to both\"; same finished B036 visuals retimed under the new take (picture base, nodes []), length = rejoin-fork (258.122-250.635 = 7.487) so zero shift at rejoin B037, runtime +0 s. Caption gap decided: NO caption-card asset - picture base needs no own nodes/caption PNG (VARIANTS.md picture base; a black caption card would hide the finished visuals); caption text = written.narration, 114 chars / 7.487 s = 15.2 CPS (target <=17, cap 20), phrase windows 0.36-1.52 = 18.1, 1.52-4.29 = 15.2, 4.29-5.71 = 18.3, 5.71-7.487 = 12.4 CPS (two WARN band, under cap), lines <=42 chars, <=2 lines. Right-angle cue: \"perpendicular\" onset in B at rel 5.71 vs OLD rel 5.638 (film 256.273) = +0.07 s retime of the right-angle mark draw in option b, no redesign; with picture base at equal length the base mark stays at rel 5.638, 0.07 s early vs the new cue - within pulse sync tolerance, exact +0.07 retime owed only if B is selected/spliced (ALT-SELECT).",
+     "src": "src: jobs/ctx/5258.md (reviewed effective, prep) + jobs/ctx/5160.md TX-B036; context/B036.md ## TX/## CLOCK/## AUDIO; context/B037.md ## CLOCK; hadi-chat 2026-12-11 21:10 TX + 21:29 A/B forks + 22:23 fork UI",
+     "beats": [
+      {
+       "id": "B036",
+       "unit": "U04",
+       "start": 0,
+       "end": 7.487,
+       "arc": "ARC-4",
+       "written": {
+        "narration": "You guessed it again. We need a third number, and its direction, straight up from the tray, perpendicular to both."
+       },
+       "visual": {
+        "layers": []
+       },
+       "audio": {
+        "voice": "voice-alt-b036-b",
+        "pace_syll_s": 5.25
+       }
+      }
+     ],
+     "nodes": [],
+     "audio": [
+      {
+       "id": "voice-alt-b036-b",
+       "asset": "alt-b036-b-voice",
+       "time": [
+        0.25,
+        6.73
+       ],
+       "gain": 0.891,
+       "why": "this option's line, 0.25 s lead and -1 dB gain; 0.25 + 6.48 take + 0.2 tail = 6.93 <= 7.487; cue \"perpendicular\" rel 5.71 (+0.07 s vs OLD 5.638)",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b036-b-voice",
+        "previous": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-b036-b-voice": {
+   "src": "assets/audio/voice/alt/B036-b_ravi.wav",
+   "sha256": "53ed66b7206437c35963ca37830d4bdfcc02c91fd3132343045a56fe5053da5d",
+   "note": "Ravi TTS draft for A/B (tts speak --speed 103, words exactly as option narration, never fal/clone, not time-stretched; 28 syll / 5.33 s speech = 5.25 syll/s, band 4.8-5.4; 48 kHz mono 24-bit, 6.480 s, peak -2.00 dBFS, speech RMS -20.29 dBFS). Clone swap B036-b_hadi.wav only if Hadi approves wording as final."
+  }
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "_readme": [
+  "READY-TO-LAND SPEC for ALT-ADD-B032 row 5391, prepared locally 2026-12-11 EST, ZERO GitHub (one-writer rule: designated writer lands on muse/sz-next, never live). Schema verified locally against work/alt-wt/system/compiler/v2/VARIANTS.md + alt-b040.json shape; writer re-verifies fork/rejoin vs sz-next head before landing (local b031-035.json: B032 209.135-220.368, B033 start 220.368; final_script.json start 213.08 is script clock, NOT scene fork).",
+  "Land: this fragment as system/scenes/section-zero/alt-b032.json + asset assets/audio/voice/alt/B032-b_ravi.wav in ONE serialized sz-next commit; root $include variants (section-zero/alt-b032.json#/variants) + assets; tools/validate_scene.py ROOT --no-smooth = 0 errors; music_fill --check; identity default frames fork-1/fork+1/rejoin+1/300s; create ALT-SELECT-alt-b032 waiting-hadi if none exists.",
+  "Caption: NEW verbatim 209 chars held whole over 11.233 s option = 18.6 CPS (20.1 CPS over 10.384 s speech span); do not sentence-chunk. Caption card PNG prepared at assets/alt/captions/B032-b.png (sha256 8c8b63f17bc0b0a9289ed6fc3709de9022e9b05d01e3193432d70be9f09b6d48) only if writer switches to picture own; under picture base it is unreferenced - do not land it then.",
+  "Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B032&alt=alt-b032:b&full=1"
+ ],
+ "variants": {
+  "alt-b032": {
+   "why": "B032 wording: A = current line (OLD, 'arrows point almost opposite ways'); B = NEW 'arrows point in almost opposite directions' - direction is the beat's teaching word and B033 hands off with 'arrows point in similar directions?'. OLD stays default, NEW is variant only, never replace (Hadi 2026-12-11 21:29).",
+   "job": "ALT-ADD-B032",
+   "fork_beat": "B032",
+   "rejoin_beat": "B033",
+   "fork": 209.135,
+   "rejoin": 220.368,
+   "default": "a",
+   "decided": null,
+   "sequence": false,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · now",
+     "inline": true,
+     "beats": [
+      "B032"
+     ],
+     "why": "OLD inline, unchanged timeline B032 209.135-220.368; final render plays only this. Narration: The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats."
+    },
+    {
+     "id": "b",
+     "label": "B · “opposite directions”",
+     "picture": "base",
+     "length": 11.233,
+     "why": "Pure one-phrase wording change over finished B032 word-map visuals (canoe/kayak alike rays, then canoe/hovercraft opposite): film picture retimed linearly under new take, no own nodes. Length = rejoin-fork (220.368-209.135) so zero shift at B033, runtime +0 s until ALT-SEQUENCE.",
+     "src": "src: hadi-chat 2026-12-11 21:10 TX + 21:29 A/B forks; TX-B032 row 5156 change verdict (reviewed effective yes); plans/context/B032.md ## TX + ## EVENTS (cut 204.0-208.0 canoe upper-left vs hovercraft lower-right green rays); B033 'arrows point in similar directions?' hand-off",
+     "beats": [
+      {
+       "id": "B032",
+       "unit": "U03",
+       "start": 0,
+       "end": 11.233,
+       "written": {
+        "narration": "The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point in almost opposite directions. Yet both are boats."
+       },
+       "audio": {
+        "voice": "voice-alt-b032-b",
+        "pace_syll_s": 5.1
+       }
+      }
+     ],
+     "nodes": [],
+     "audio": [
+      {
+       "id": "voice-alt-b032-b",
+       "asset": "alt-b032-b-voice",
+       "time": [
+        0.25,
+        10.826
+       ],
+       "gain": 0.891,
+       "why": "Ravi TTS draft take, 0.25 s lead; speech 0.316-10.700 on option clock (take lead silence 0.066), tail 0.533 s to rejoin",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b032-b-voice",
+        "previous": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-b032-b-voice": {
+   "src": "assets/audio/voice/alt/B032-b_ravi.wav",
+   "sha256": "68df3a09c07d59f22e0ce18a33034255d761a0e43881f66b2ed0b69ddfb9aee0",
+   "note": "Ravi TTS draft for A/B (tts speak --speed 125, NEW verbatim, never fal/clone, never time-stretched; loudnorm I=-18.4 TP=-2.0; 48 kHz mono 24-bit, 10.576 s, 1523046 B; silencedetect -35 dB d=0.05 speech 0.066-10.450 = 10.384 s; syllable recount 53 (13+12+11+13+4; job/final_script count 50/47 undercounts by 3) / 10.384 = 5.10 syll/s in 4.8-5.4 band, and 4.82 even on the 50 count; speech mean -19.8 dBFS, peak -2.0 dBFS). Clone swap later = B032-b_hadi.wav only after Hadi approves wording."
+  }
+ }
+}

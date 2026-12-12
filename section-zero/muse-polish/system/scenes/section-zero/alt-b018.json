@@ -1,0 +1,81 @@
+{
+ "_readme": [
+  "A/B variants for B018 (ALT-ADD-B018 row 5415, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md, as landed alt-b040. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork) with picture base (film picture retimed linearly, no own nodes, no caption card)."
+ ],
+ "variants": {
+  "alt-b018": {
+   "why": "B018 wording: A = current line (\"Both moves change what we're saying about size.\"); B = \"Either move changes what we're saying about size.\" - each trial alone falsifies the size claim (the coupling proof), where \"Both moves\" can be heard as the two together; sentences 1-2 unchanged. Hadi picks in the video.",
+   "job": "ALT-ADD-B018",
+   "fork_beat": "B018",
+   "rejoin_beat": "B019",
+   "fork": 98.878,
+   "rejoin": 106.845,
+   "default": "a",
+   "decided": null,
+   "sequence": false,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · now",
+     "inline": true,
+     "beats": [
+      "B018"
+     ],
+     "why": "The current film: B018 in b016-020.json, OLD wording stays default, never silently replaced."
+    },
+    {
+     "id": "b",
+     "label": "B · “Either move”",
+     "picture": "base",
+     "length": 7.967,
+     "why": "Exactly 1 phrase change, \"Both moves change\" -> \"Either move changes\"; same finished B018 visuals retimed under the new take (picture base, nodes []), length = rejoin-fork (106.845-98.878) so zero shift at rejoin B019, runtime +0 s. Caption gap decided: NO caption-card asset - picture base needs no own nodes/caption PNG (VARIANTS.md picture base; a black caption card would hide the finished visuals, unlike skeleton beats); caption text = written.narration, 130 chars / 7.967 s = 16.3 CPS, sentence windows 16.5 / 15.8 / 17.5 CPS (S3 corrected from spec 17.9), under 20 cap.",
+     "src": "src: jobs/ctx/5415.md (reviewed effective, prep) + jobs/ctx/5142.md TX-B018; context/B018.md ## TX/## CLOCK; hadi-chat 2026-12-11 21:10 TX + 21:29 A/B forks + 22:23 fork UI",
+     "beats": [
+      {
+       "id": "B018",
+       "unit": "U02",
+       "start": 0,
+       "end": 7.967,
+       "arc": "ARC-2",
+       "written": {
+        "narration": "Move it left and the size number gets smaller. Move it right and it gets larger. Either move changes what we're saying about size."
+       },
+       "visual": {
+        "layers": []
+       },
+       "audio": {
+        "voice": "voice-alt-b018-b",
+        "pace_syll_s": 5.08
+       }
+      }
+     ],
+     "nodes": [],
+     "audio": [
+      {
+       "id": "voice-alt-b018-b",
+       "asset": "alt-b018-b-voice",
+       "time": [
+        0.25,
+        7.41
+       ],
+       "gain": 0.891,
+       "why": "this option's line, 0.25 s lead and -1 dB gain; 0.25 + 7.16 take + 0.2 tail = 7.61 <= 7.967",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b018-b-voice",
+        "previous": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-b018-b-voice": {
+   "src": "assets/audio/voice/alt/B018-b_ravi.wav",
+   "sha256": "ba324199fbfe2d0f30f7d69f1f699c26fdd60d62a7e4a38a8164714a0f48d27b",
+   "note": "Ravi TTS draft for A/B (tts speak, words exactly as option narration, never fal/clone, not time-stretched; 31 syll / 6.10 s speech = 5.08 syll/s, band 4.8-5.4; 48 kHz mono 24-bit, 7.160 s, peak -2.06 dBFS). Clone swap B018-b_hadi.wav only if Hadi approves wording as final."
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "_readme": [
+  "A/B variants for B016 (ALT-ADD-B016 row 5414, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md, as landed alt-b040. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork) with picture base (film picture retimed linearly, no own nodes, no caption card)."
+ ],
+ "variants": {
+  "alt-b016": {
+   "why": "B016 wording: A = current line (\"Maybe we could choose the numbers more carefully. ...\"); B = \"But we could choose the numbers more carefully. ...\" - one word Maybe->But, rescue attempt after B015 arbitrary-label failure, sets up B017 era conflict. Listening check: B017 also opens \"But a galleon...\" - hear the But/But turn pair before deciding. Hadi picks in the video.",
+   "job": "ALT-ADD-B016",
+   "fork_beat": "B016",
+   "rejoin_beat": "B017",
+   "fork": 83.412,
+   "rejoin": 91.778,
+   "default": "a",
+   "decided": null,
+   "sequence": false,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · now",
+     "inline": true,
+     "beats": [
+      "B016"
+     ],
+     "why": "The current film: B016 in b016-020.json, OLD wording stays default, never silently replaced."
+    },
+    {
+     "id": "b",
+     "label": "B · “But we could”",
+     "picture": "base",
+     "length": 8.366,
+     "why": "Exactly 1 wording change, \"Maybe\" -> \"But\"; same meaning, same finished B016 visuals retimed under the new take (picture base, nodes []), length = rejoin-fork so zero shift at rejoin B017, runtime +0 s. No caption-card asset: picture base needs no own nodes/caption PNG (VARIANTS.md picture base; validator requires only beat layers be option nodes, here layers []); caption text = written.narration, 132 chars, 15.8 CPS held over full 8.366 s, do not sentence-chunk.",
+     "src": "src: jobs/ctx/5414.md (reviewed effective, prep) + jobs/ctx/5140.md TX-B016; context/B016.md ## TX; hadi-chat 2026-12-11 21:10 TX + 21:29 A/B forks + 22:23 fork UI",
+     "beats": [
+      {
+       "id": "B016",
+       "unit": "U02",
+       "start": 0,
+       "end": 8.366,
+       "arc": "ARC-2",
+       "written": {
+        "narration": "But we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger."
+       },
+       "visual": {
+        "layers": []
+       },
+       "audio": {
+        "voice": "voice-alt-b016-b",
+        "pace_syll_s": 5.1
+       }
+      }
+     ],
+     "nodes": [],
+     "audio": [
+      {
+       "id": "voice-alt-b016-b",
+       "asset": "alt-b016-b-voice",
+       "time": [
+        0,
+        6.428
+       ],
+       "gain": 0.891,
+       "why": "this option's line; take carries 0.203 s lead silence so speech onset lands fork+0.203 matching OLD clip onset fork+0.200, -1 dB gain",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b016-b-voice",
+        "previous": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-b016-b-voice": {
+   "src": "assets/audio/voice/alt/B016-b_ravi.wav",
+   "sha256": "8c1686af22b92e1e6abe287b257ab872757dd526dbb00ceeba56b0bc25901cbf",
+   "note": "Ravi TTS draft for A/B (tts speak --speed 135, words exactly as option narration, never fal/clone, not time-stretched; 31 syll / 6.080 s speech = 5.10 syll/s, band 4.8-5.4; 48 kHz mono 24-bit, 6.428 s, 925734 B, speech RMS -19.7 dBFS, peak -2.05 dBFS). Clone swap B016-b_hadi.wav only if Hadi approves wording as final."
+  }
+ }
+}

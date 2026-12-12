@@ -57,7 +57,7 @@
    "id": "B053",
    "unit": "U05",
    "start": 340.747541,
-   "end": 353.956,
+   "end": 347.42002,
    "arc": "ARC-6",
    "written": {
     "narration": "We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way."
@@ -81,7 +81,7 @@
   {
    "id": "B054",
    "unit": "U05",
-   "start": 353.956,
+   "start": 347.42002,
    "end": 360.38,
    "arc": "ARC-6",
    "written": {
@@ -191,7 +191,7 @@
     ],
     "time": [
      338.614208,
-     351.822667
+     345.286687
     ],
     "why": "SKEL-B053: caption card = the approved words, on black, until picture layers land."
    },
@@ -206,7 +206,7 @@
      720
     ],
     "time": [
-     351.822667,
+     345.286687,
      358.246667
     ],
     "why": "SKEL-B054: caption card = the approved words, on black, until picture layers land."
@@ -262,8 +262,8 @@
   },
   "ravi-b054": {
    "src": "assets/audio/voice/placeholder-ravi/B054_ravi.wav",
-   "sha256": "8dc6a1932635b48a73444f1e110abd3653d80340bae5bcad8c07a24b2128b232",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B054 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "2fac46a081268ab5c349eaff1ed4ec006e272dff578201b1ec58a8397b3b2100",
+   "note": "Ravi TTS placeholder, SKEL-FIX-B054 new take speed 112, same words as final_script B054, not time-stretched, pace 5.22 syl/s speech-only (-35dB; 5.09 at -40dB), -20.6 LUFS. One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b054": {
    "src": "assets/skeleton/captions/B054.png",
@@ -332,11 +332,11 @@
     "id": "voice-b054",
     "asset": "ravi-b054",
     "time": [
-     354.206,
-     360.18025
+     347.67002,
+     353.948478
     ],
     "gain": 0.891,
-    "why": "B054 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B054 line, Ravi placeholder SKEL-FIX-B054: onset = B053 speech end 347.02002 + 0.650 gap (lead 0). Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b054",

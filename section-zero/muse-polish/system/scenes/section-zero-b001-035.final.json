@@ -2217,7 +2217,15 @@
  ],
  "variants": {
   "$include": [
-   "section-zero/alt-b040.json#/variants"
+   "section-zero/alt-b040.json#/variants",
+   "section-zero/alt-b016.json#/variants",
+   "section-zero/alt-b018.json#/variants",
+   "section-zero/alt-b020.json#/variants",
+   "section-zero/alt-b024.json#/variants",
+   "section-zero/alt-b032.json#/variants",
+   "section-zero/alt-b028.json#/variants",
+   "section-zero/alt-b026.json#/variants",
+   "section-zero/alt-b036.json#/variants"
   ]
  },
  "provenance": "Props, poses and motion converted from ChatGPT 1D-Approved timeline.json (read as data); clocks measured against the review cut; crt-llm, curl-arrow authored by Muse to match the cut. Edit round 2026-12-09: tidied to one entry per prop (tools/tidy_scene.py), bounce signals, Blender curl arrow, room/table split (tools/make_room_table.py). Numbers clock straightened 2026-12-09 (approved by Hadi 2026-12-09 21:49): bent 7-knot clock replaced by one straight run [0,0]->[2.9333,3.4]; nothing else changed. Batch 5 (B021-B025, 2026-12-10): tilt stills from ChatGPT Ceramic-Direction (registered views, read as data), motor yacht from 3D-continuation, runabout and shadows from the ceramic atlas; plane marks, tags and every time measured on the review cut (tools/data_b021_025_measured.json, tools/assemble_b021_025.py). The Dec-3-evening 2D revision that the cut shows has no editable package (MP4 only), so its layout was re-authored from measurements. Batch 6 (B026-B030, 2026-12-10): kayak and shadows from the ceramic atlas, canoe = ChatGPT's tilt-end canoe still cropped to the hull, take 30 from Cost-and-Phrase-Source; arrows, rings, projection lines, moves and every time measured on the review cut (tools/measure_b026_030.py -> tools/data_b026_030_measured.json, tools/assemble_b026_030.py). Batch 7 (B031-B035, 2026-12-10): the chip word map has no package art, so the 14 chips are STAND-IN crops of the review cut; rays, pins, leaders, capsules, coloured rays, guides, flash, print frame and every time measured on the review cut (tools/measure_b031_035.py -> tools/data_b031_035_measured.json, tools/assemble_b031_035.py); the print shows the system's own frame 6258 (tools/snapshot_b031_035.py). | final round: tools/final_round_fixes.py (motion/defect fixes, see section-zero-b001-035.final.NOTES.md) Final round 2026-12-10: motion/defect fixes (tools/final_round_fixes.py), then remade image assets, clean per-line voice + real score, B007 final take with a root clock (+2.145 s), snapshot from the final scene (tools/integrate_final.py).",
@@ -9542,7 +9550,15 @@
    "section-zero/b094e-094j.json#/assets",
    "section-zero/b095-099.json#/assets",
    "section-zero/b102-109.json#/assets",
-   "section-zero/alt-b040.json#/assets"
+   "section-zero/alt-b040.json#/assets",
+   "section-zero/alt-b016.json#/assets",
+   "section-zero/alt-b018.json#/assets",
+   "section-zero/alt-b020.json#/assets",
+   "section-zero/alt-b024.json#/assets",
+   "section-zero/alt-b032.json#/assets",
+   "section-zero/alt-b028.json#/assets",
+   "section-zero/alt-b026.json#/assets",
+   "section-zero/alt-b036.json#/assets"
   ],
   "workshop-score-analysis": {
    "src": "assets/audio/score/workshop-score.analysis.json",
@@ -15073,21 +15089,6 @@
  "music": {
   "asset": "workshop-score",
   "gain": 0.06,
-  "gainKeys": [
-   [
-    313.7356,
-    1.0
-   ],
-   [
-    314.618,
-    0.7079
-   ],
-   [
-    321.6775,
-    1.0
-   ]
-  ],
-  "gainKeysWhy": "SKEL-FIX-MUSIC-B048 row5307: level-match the bar-9 anchor join at 314.1768 s (B049/U05 start 314.500104): outgoing segment ends bar 45 (quiet tail), incoming bar 9 enters +4.18 dB (1 s RMS, score bus, no duck; was +4.81 dB at 317.7065 pre-B049-shift). Dip bus -3.0 dB across the 2-beat crossfade, recover linearly over 2 bars under B049 voice: jump +1.90 dB. Keys are absolute film times: if B049 start moves, shift keys by the join move (join = anchor downbeat). Longer xfade measured worse (+5.05 dB at 4 beats).",
   "grid": {
    "bpm": 67.994,
    "beats_per_bar": 4,
@@ -15177,33 +15178,33 @@
    },
    {
     "bars": [
-     25,
-     45
+     45,
+     66
     ],
     "at": 240.0523,
     "xfade_beats": 1,
-    "seam": 0.648,
-    "why": "fill: loop seam 0.65 (bar 68 -> 25)"
+    "seam": 0.497,
+    "why": "fill: loop seam 0.50 (bar 68 -> 45)"
    },
    {
     "bars": [
      9,
-     59
+     60
     ],
-    "at": 314.1768,
+    "at": 317.7065,
     "xfade_beats": 2,
-    "seam": 0.166,
-    "why": "anchor: bar 9 on B049 (314.500 s, downbeat -0.323 s) - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset)"
+    "seam": 0.017,
+    "why": "anchor: bar 9 on B049 (319.228 s, downbeat -1.522 s) - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset)"
    },
    {
     "bars": [
-     43,
+     45,
      68
     ],
-    "at": 494.1935,
-    "xfade_beats": 1,
-    "seam": 0.631,
-    "why": "fill: loop seam 0.63 (bar 59 -> 43)"
+    "at": 501.2529,
+    "xfade_beats": 2,
+    "seam": 0.594,
+    "why": "anchor: bar 45 on B078 (501.246 s, downbeat +0.007 s) - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
    },
    {
     "bars": [
