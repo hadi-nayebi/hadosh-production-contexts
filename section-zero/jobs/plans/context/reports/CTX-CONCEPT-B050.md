@@ -1,0 +1,10 @@
+# CTX-CONCEPT-B050 (row 5368) — 22:06–22:08 EST, owner ravi, OBSERVE only, ARC-5
+Pasted FIRST into context/B050.md CONCEPTS: C046-050-4 (id assigned by CTX-CPT-B046-B050, rows lost from B050.md, only its report survived) + TEACHES/RELIES ON/SETS UP + 13-arrow completion (cutter) + NEIGHBOURS both edges + concepts-gap-closed note + 1 PROPOSED idea.cutter-reveal-pulse. completeness score_beat B050: concepts False→True, score 66.7→77.8, needed_missing now [assets, handoff] (ASSET-B050 Noema's; HAND separate) — plan_ready still no.
+New vs duplicates: 6 new sourced rows pasted; 4 duplicates excluded (narration wording, above/below lift, B051 setup wording, second-photo cut sequence — all already in B050.md, not re-pasted).
+STATS new_items=6 sourced_items=6 events_added=0 gaps_closed=1 duplicates=4 playbook_defects=0 json_writes=0 plan_ready=no
+CLAIMS:
+1. B050 "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it." — src: .sz_jobs_base/jobs/P062-full-video/final_script.json:493 (id), :495 (text)
+2. Hadi step 8 rotate to 3D, overlay second image, backgrounds disappear, arrows stay — src: context/HADI_WALKTHROUGH_20261211-1352.md:16 (hadi-chat 2026-12-11 13:52); ARC-5 local space recreated from the two photos — src: context/HADI_ARC_20261211-1635.md:28
+3. C046-050-4 was already assigned to B050 by CTX-CPT-B046-B050 but its rows never landed in B050.md — src: context/reports/CTX-CPT-B046-B050.md:3; context/B050.md CONCEPTS pre-pass "(pending CPT) … no C### id yet"
+4. Cutter withheld at progress==0, first seen in speed photograph beside houseboat (13th arrow completes at B050) — src: assets-intake/computer/render.py:114-117; THIRTEEN-ARROW RULE src: context/HADI_ARC_20261211-1635.md:46-49
+5. RELIES ON C046-050-3/C036-1/C038-1/C036-040-1, SETS UP C051-055-1 — src: context/B049.md:80, context/B036.md:288, context/B038.md:216, context/B040.md:110, context/B051.md:31; B051 text .sz_jobs_base/jobs/P062-full-video/final_script.json:503,505
