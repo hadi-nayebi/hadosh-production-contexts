@@ -57,7 +57,7 @@
    "id": "B042",
    "unit": "U04",
    "start": 284.0,
-   "end": 287.857,
+   "end": 286.666,
    "arc": "ARC-4",
    "written": {
     "narration": "Look at the houseboat and the cutter."
@@ -81,7 +81,7 @@
   {
    "id": "B043",
    "unit": "U04",
-   "start": 287.857,
+   "start": 286.666,
    "end": 295.066,
    "arc": "ARC-4",
    "written": {
@@ -216,7 +216,7 @@
     ],
     "time": [
      281.866667,
-     285.723667
+     284.532667
     ],
     "why": "SKEL-B042: caption card = the approved words, on black, until picture layers land."
    },
@@ -231,7 +231,7 @@
      720
     ],
     "time": [
-     285.723667,
+     284.532667,
      292.932667
     ],
     "why": "SKEL-B043: caption card = the approved words, on black, until picture layers land."
@@ -307,8 +307,8 @@
   },
   "ravi-b043": {
    "src": "assets/audio/voice/placeholder-ravi/B043_ravi.wav",
-   "sha256": "52a5d170cb380e71328d77a723cb3df702f2a1b9019a5fdb3caae48bdec5a63b",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B043 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "1f057cd740ed18b9332609a210a175f9099a6e86967e19df26205f4a6c1bf0b2",
+   "note": "Ravi TTS placeholder (SKEL-FIX-B043 2026-12-11: new take speed 132, words == final_script B043 exactly, not time-stretched; pace 5.16 syl/s, -20.1 LUFS). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b043": {
    "src": "assets/skeleton/captions/B043.png",
@@ -387,11 +387,11 @@
     "id": "voice-b043",
     "asset": "ravi-b043",
     "time": [
-     288.107,
-     294.866292
+     286.666,
+     291.7745
     ],
     "gain": 0.891,
-    "why": "B043 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B043 line, Ravi placeholder, SKEL-FIX-B043: new Ravi TTS take (speed 132, same final_script words, not time-stretched), clip at beat start shifted earlier so gap after B042 speech <=0.8 s. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b043",
