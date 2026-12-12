@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "6159",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6159.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-6159 yes: exact staging 2383/2384, 0/38, cause stale music_fill 5cf90da6",
+  "enqueued_at": 1797070788.6558542
+ },
+ {
+  "job_id": "6163",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6163.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B095 pace re-measured on exact staging take: 5.02 syl/s in band (>=0.15 s pause rule), no change; 5.49 came from d=0.05 all-dips rule",
+  "enqueued_at": 1797070837.8410041
+ },
+ {
+  "job_id": "SWEEP-0522",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/WORKER_BRIEF.md"
+  ],
+  "lines_added": 220,
+  "lines_removed": 241,
+  "beat_bytes": {
+   "WORKER_BRIEF.md": [
+    13826,
+    14057
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
