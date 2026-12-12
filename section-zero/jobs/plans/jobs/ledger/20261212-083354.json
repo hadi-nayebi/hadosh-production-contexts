@@ -1,0 +1,266 @@
+[
+ {
+  "job_id": "CTXREV-0813",
+  "author": "ravi",
+  "files": [
+   "context/B046.md",
+   "jobs/ctx/6047.md",
+   "jobs/ctx/6048.md",
+   "jobs/ctx/6049.md",
+   "jobs/ctx/6050.md"
+  ],
+  "lines_added": 93,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B046.md": [
+    54724,
+    55715
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B046/B094j gaps 4+4->0 both plan-ready scorer, B064 restamp, reviews 2192-2194/2212/2295 yes x5, rows renumbered 6047-6050 L-210",
+  "enqueued_at": 1797081564.8070266
+ },
+ {
+  "job_id": "GAPCLOSE-B050-CTXREV",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5891.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes; reopened B050.md:122 waiver",
+  "enqueued_at": 1797082154.1477308
+ },
+ {
+  "job_id": "GAPCLOSE-B051-CTXREV",
+  "author": "ravi",
+  "files": [
+   "context/B051.md",
+   "jobs/ctx/5892.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B051.md": [
+    79080,
+    79600
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes (numbering closed; hand-off + recall-feel reopened)",
+  "enqueued_at": 1797082197.188988
+ },
+ {
+  "job_id": "N-195-R",
+  "author": "ravi",
+  "files": [
+   "context/B052.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B052.md": [
+    67764,
+    67765
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797082217.9219403
+ },
+ {
+  "job_id": "TLDR-0832",
+  "author": "ravi",
+  "files": [
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "lessons L-213 + NOEMA_NEXT + HQ ack 0832",
+  "enqueued_at": 1797082238.8379486
+ },
+ {
+  "job_id": "TLDR-0330",
+  "author": "ravi",
+  "files": [
+   "context/B086b.md",
+   "jobs/ctx/6018.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B086b.md": [
+    40253,
+    40440
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "review-failed",
+  "what": "review: no (review-failed)",
+  "enqueued_at": 1797082256.9871173
+ },
+ {
+  "job_id": "ATOM-B045-CAPTION-LEGIBILITY",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6021.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "review-failed",
+  "what": "review: no (review-failed)",
+  "enqueued_at": 1797082257.4194522
+ },
+ {
+  "job_id": "REVIEW-N-CLOSURES-0030-R",
+  "author": "ravi",
+  "files": [
+   "context/B045.md",
+   "jobs/ctx/6487.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B045.md": [
+    63393,
+    64011
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B045:95/96 re-sourced to staging",
+  "enqueued_at": 1797082273.092034
+ },
+ {
+  "job_id": "CTX-STYLE-ORPHAN-AUDIT-B056-B080-R",
+  "author": "ravi",
+  "files": [
+   "context/b071-075.style.md",
+   "context/b076-080.style.md",
+   "jobs/ctx/6485.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "b071-075.style.md": [
+    10370,
+    10371
+   ],
+   "b076-080.style.md": [
+    11651,
+    11655
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "re-point 2 fold src cites (B073:34->210, B077:57,113->57,108,113); 15 verified correct, 0 unresolved",
+  "enqueued_at": 1797082354.2526276
+ },
+ {
+  "job_id": "CTX-W-B063",
+  "author": "ravi",
+  "files": [
+   "context/B063.md",
+   "jobs/ctx/0063.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B063.md": [
+    49246,
+    53168
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "W pass: 9 new sourced PROPOSED rows from assets-intake/computer (56a note, shot clock, one camera move, parallel-copy verify, say-copy-once, captions, origin terms)",
+  "enqueued_at": 1797082377.1074154
+ },
+ {
+  "job_id": "CTX-W-B058",
+  "author": "ravi",
+  "files": [
+   "context/B058.md",
+   "jobs/ctx/0058.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B058.md": [
+    48202,
+    51159
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "W pass B058: 6 sourced PROPOSED rows from computer/ intake (review subs, polish ledger, word timing, pose window, purpose payoff colours, patrol=activity), 4 dups skipped",
+  "enqueued_at": 1797082380.0683618
+ },
+ {
+  "job_id": "FLOW-SOURCE-0345",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6024.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: yes",
+  "enqueued_at": 1797082393.75443
+ },
+ {
+  "job_id": "SYNC-MERGE-0833",
+  "author": "ravi",
+  "files": [
+   "context/B057.md",
+   "context/B082c.md",
+   "jobs/ctx/0105.md",
+   "jobs/ctx/0299.md",
+   "jobs/ctx/0301.md",
+   "jobs/ctx/0302.md",
+   "jobs/ctx/6022.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "B057.md": [
+    59862,
+    63781
+   ],
+   "B082c.md": [
+    48696,
+    48696
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ }
+]
