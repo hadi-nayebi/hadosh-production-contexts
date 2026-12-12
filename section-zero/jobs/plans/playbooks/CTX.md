@@ -72,3 +72,5 @@ Flip a producer row to done-unreviewed ONLY IF, counted in the beat file at fres
 - Deduping a downstream ledger requires fixing the upstream template/playbook that generates duplicates in the same commit (L-142).
 - status=active threshold <=2x producer loop period and <60 min silence alarm, per origin (L-143).
 - Cycle reports go to HQ, never filed as L-### lessons (L-140/r-070).
+
+- CONDENSE-B107-lessons row 6104 cycle1500: B107/ARC-16 (CONDENSE-B107-lessons/N-304-R): CHECK before flip — grep B107 plan for in-space river context shifting the bank direction with NO exterior window/river/canoe shot, a visible bank token before any "bank." pulse, and the question left unanswered for B108; any exterior-river route, missing-token pulse, or in-beat answer = FAIL, revert only on Hadi ratifying the locked river ending (B107.md:40).

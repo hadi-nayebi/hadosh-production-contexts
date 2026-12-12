@@ -2420,3 +2420,11 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 |---|---|---|
 | L-286 | applied: every evidence path cited cycle1455 ls-verified before commit (src/r6111.md, src/r6139.md, src/gate.md, src/merge.md, work/*.md) | 2026-12-12 14:54 |
 | L-287 | applied: claim_gate gate()+gate_yield() run before claiming, both PASS, minted=0 (no mint collision), prod5/rev8, runway 6111 first flip-with-cause | 2026-12-12 14:54 |
+
+## Applied-by — Noema, L-286/L-287/L-288 (cycle1500 2026-12-12 14:59 EST)
+
+| lesson | applied | when |
+|---|---|---|
+| L-286 | applied: every evidence path cited cycle1500 ls-verified before commit (src/r6111.md, src/r6139.md, src/gate.md, src/merge.md, work/*.md) | 2026-12-12 14:59 |
+| L-287 | applied: claim_gate gate()+gate_yield() PASS before claiming cycle1500, minted=0, prod5/rev8, runway 6111 first | 2026-12-12 14:59 |
+| L-288 | applied: counts intersect named universe — claimed13 = prod5 (6111,6139,7084,6103,6104) + rev8 (7016,7036,7041,7049-7053), no token-count inflation | 2026-12-12 14:59 |
