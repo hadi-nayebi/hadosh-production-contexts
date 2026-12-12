@@ -1,0 +1,132 @@
+[
+ {
+  "job_id": "TLDR-0630",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6222.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B039+B040+B050 gap lines closed PLAN-decides/non-blocking rows 6218/6219/6217, plan-ready 27->30; L-181..L-186 Ravi rows; HQ ack 0635",
+  "enqueued_at": 1797075150.0936246
+ },
+ {
+  "job_id": "CTX-W-B094f",
+  "author": "ravi",
+  "files": [
+   "context/B094f.md",
+   "jobs/ctx/0109.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B094f.md": [
+    29568,
+    34110
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B094f workspace rows",
+  "enqueued_at": 1797078308.3506436
+ },
+ {
+  "job_id": "CTX-W-B094d",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0107.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "REVIEW-0107",
+  "enqueued_at": 1797078329.0784802
+ },
+ {
+  "job_id": "CTX-W-B094h",
+  "author": "ravi",
+  "files": [
+   "context/B094h.md",
+   "jobs/ctx/0111.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B094h.md": [
+    46060,
+    46060
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B094h workspace rows",
+  "enqueued_at": 1797078329.744421
+ },
+ {
+  "job_id": "CTX-W-B094j",
+  "author": "ravi",
+  "files": [
+   "context/B094j.md",
+   "jobs/ctx/0113.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B094j.md": [
+    26817,
+    30929
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B094j workspace rows",
+  "enqueued_at": 1797078423.7866435
+ },
+ {
+  "job_id": "FIX-B092b-L181-REOPEN",
+  "author": "ravi",
+  "files": [
+   "context/B092b.md",
+   "jobs/ctx/6412.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B092b.md": [
+    59023,
+    58814
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "reopen B092b synonym-colour gap 7->8",
+  "enqueued_at": 1797078444.0913098
+ },
+ {
+  "job_id": "SYNC-MERGE-0727",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0117.md",
+   "jobs/ctx/0119.md",
+   "jobs/ctx/6228.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]
