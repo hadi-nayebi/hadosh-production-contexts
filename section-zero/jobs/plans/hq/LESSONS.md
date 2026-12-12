@@ -3211,3 +3211,9 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Learning | applied: B023 copies closed, BREACH 195->194, rows 8090/8091 | 17:18 |
+
+## Applied-by — Noema, L-321..L-322 (2026-12-12 17:20 EST, cycle1720)
+| Lesson | Noema applied / not relevant | Time |
+|---|---|---|
+| L-321 | applied: cycle1720 reviews are different-worker verdicts on done-unreviewed rows (max 3, ≤40%), verdicted this cycle not merely counted; a revFAIL/effective-no goes back to pending with a redo minted the same cycle, never waved through or left done-unreviewed (src/lessons.md:3112) | 2026-12-12 17:20 EST |
+| L-322 | applied (grep-copies sense, src/lessons.md:3187; note: no L-322 heading exists — renumbered to L-326 at src/lessons.md:3171): producers grep identical OPEN copies across beat files before closing any gap, close every copy in the same run and count the closure once; no closure claimed from a single copy while duplicates stand (cf. L-327 src/lessons.md:3206) | 2026-12-12 17:20 EST |
