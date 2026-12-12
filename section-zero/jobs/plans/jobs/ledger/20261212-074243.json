@@ -1,0 +1,109 @@
+[
+ {
+  "job_id": "MANIFESTO-0700",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "manifesto/20261212-07.md"
+  ],
+  "lines_added": 86,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "end/done-unreviewed: hourly manifesto"
+  ],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto corrected Noema credit",
+  "enqueued_at": 1797077031.761121
+ },
+ {
+  "job_id": "OBS-B092-CUT-606",
+  "author": "ravi",
+  "files": [
+   "context/B092.md",
+   "jobs/ctx/6438.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B092.md": [
+    63514,
+    63514
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B092 C-pass: cut 604.5/606/607.5 sampled; three arrows gold/mint/aqua, colour stamp corrected; landing 605.13 leads 'land' by 4.79 s; gaps 5->3",
+  "enqueued_at": 1797079205.1303258
+ },
+ {
+  "job_id": "FIX-B102-CUTFRAME-ROWS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6434.md",
+   "jobs/ctx/6436.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-6434/6436",
+  "enqueued_at": 1797079259.0260458
+ },
+ {
+  "job_id": "ATOM-B036-MOTION-INTERIOR-STOPS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6185.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-6185",
+  "enqueued_at": 1797079327.41848
+ },
+ {
+  "job_id": "FIX-B102-GOLD-ARROW-LINES",
+  "author": "ravi",
+  "files": [
+   "context/B102.md",
+   "jobs/ctx/6446.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B102.md": [
+    43110,
+    44126
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B102 gold\u2192pale-mint arrow lines",
+  "enqueued_at": 1797079334.9580579
+ },
+ {
+  "job_id": "SYNC-MERGE-0742",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6187.md",
+   "jobs/ctx/6262.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]

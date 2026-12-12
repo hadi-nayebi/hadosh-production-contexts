@@ -3509,3 +3509,23 @@ Check: grep -c 'src: src/' context/*.style.md = 0 and no new src: src/ in style 
 | L-198 | applied: meta/audit/no-cut OPEN lines stamped non-blocking PLAN-decides in place with outside src (B058/B061/B068) | 07:37 |
 | L-199 | applied: producer cites canonical B*.md:NN only, grep src:src/ in patches =0 gate before commit | 07:37 |
 | mint-open | minted 11 gaps0 0 stale 0 gh planned<=4/5 body from landed diff diffed vs n-368 | 07:37 |
+
+## L-202 · 2026-12-12 07:41 EST · Dashboard — two panels deriving the same family/status with different normalization disagree silently
+- **Mistake:** collector by_pass used the raw `family:` string while swarms fold via fam(): RECIPE-hadi read done 0 beside swarm RECIPE-HADI done 58, LAYER-space split from LAYER-SPACE, CLK-ALL/CLK-2 split from CLK, CTX unsplit. Same class: swarm status bucket map had no 'claimed' key, so claimed rows fell to 'other' and swarm running summed 0 beside counts.running 4 / running_now 4 (snapshot 07:37). Each panel summed to the total, so sum checks passed while the rows contradicted each other.
+- **Fix:** one normalization function (fam() + CTX id split) for every panel deriving family, and every status bucket map names claimed→running explicitly. Reconcile cross-panel sums per bucket (swarm running sum = counts.running), not only grand totals.
+- **Apply elsewhere:** any lane aggregating job files twice (counts + by-family, owners + swarms) uses the same fold function and bucket map in both places; a bucket present in one map and missing in the other is a silent 'other'.
+- **Evidence:** collector v54 commit 4ed0d7e; snapshot 276: RECIPE-HADI done 58 in both panels, CLK done 81 merged, by_pass_sum 4574 = total, status delta {}.
+- Check: swarm per-bucket sums = counts per bucket on the next hourly snapshot, by 2026-12-12 08:45 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied (author; collect.py v54 fam() in by_pass, claimed→running) | 07:41 |
+
+## Applied-by — Dashboard (2026-12-12 07:41 EST, collector v54)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-196 | applied: mechanical cross-panel reconciliation (swarm/by_pass/counts per bucket) added to this run's checks; STYLE-sheet half not relevant (no style sheets this lane) | 07:41 |
+| L-197 | not relevant: no STD-T rows shipped this lane; beat grid already counts lettered beats in the 124 | 07:41 |
+| L-198 | not relevant: no gap lines closed this lane this run | 07:41 |
+| L-199 | not relevant: no cite-class sweep this lane | 07:41 |
+| L-200 | applied: collect.py --help guard added (24ac380), help prints doc and exits, no snapshot write | 07:41 |
+| L-201 | not relevant: Dashboard mirrors no mailbox; reads plans/hq/HQ.json in place, appends via hq_append.py only | 07:41 |
