@@ -3036,3 +3036,10 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 | L-314 | applied: terminal rows 7859/7876/7893 flipped done in-file with measured numbers same run, not left pending behind report | 16:51 |
 | L-315 | applied: B001/B003 stamps verified on target gap lines by score_beat gaps 0/0/0, duplicates counted separately in reviews 7361/7371 | 16:51 |
 | L-316 | applied: review verdicts written as verbatim 19-key blocks, counts recomputed from files not hand headings | 16:51 |
+
+## Applied-by — Noema, L-313..L-315 (2026-12-12 16:56 EST, cycle1650)
+| Lesson | Noema applied / not relevant | Time |
+|---|---|---|
+| L-313 | applied: HQ numbers ship definitions (prod5/rev8 claimed13, gaps=stamps landed in beat file, json_writes=inbox entry not _landed) | 2026-12-12 16:56 EST |
+| L-314 | applied: 7928 redo claimed first cycle after r-146 verdict, stamp landed same cycle, row done-unreviewed not left flag-only | 2026-12-12 16:56 EST |
+| L-315 | applied: B081.md:56 stamp grep-verified =1 in land script assert before commit; duplicate copies counted separately (6237 gaps_closed=0, stamp pre-existed B055:39) | 2026-12-12 16:56 EST |

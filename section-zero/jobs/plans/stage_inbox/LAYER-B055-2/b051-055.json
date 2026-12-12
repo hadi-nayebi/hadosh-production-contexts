@@ -1,14 +1,13 @@
 {
  "_readme": [
-  "b051-055: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
-  "cycle1620 t-033 fix (LAYER-B055-2 rejection 16:17:51): retimed film span 329.745584-362.966062 -> 334.247-368.063 (linear, node-clock times mapped via film=node+2.133333); void/halo image nodes and the missing halo asset dropped (fan/ray nodes kept) so no missing-asset references remain."
+  "b051-055: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions)."
  ],
  "beats": [
   {
    "id": "B051",
    "unit": "U05",
-   "start": 334.247,
-   "end": 341.178357,
+   "start": 329.745584,
+   "end": 336.554875,
    "arc": "ARC-5",
    "written": {
     "narration": "Those three properties help us tell boats apart. So where in these directions is the part they all have in common?"
@@ -32,14 +31,22 @@
   {
    "id": "B052",
    "unit": "U05",
-   "start": 341.178357,
-   "end": 345.76649,
+   "start": 336.554875,
+   "end": 341.062208,
    "arc": "ARC-6",
    "written": {
     "narration": "Look at the tips. Keep them where they are, and move the shared starting point farther back."
    },
    "visual": {
     "layers": [
+     {
+      "layer": "b052-void",
+      "why": "LAYER-B052-1 background/space: shared computer void (style sheet b051-055 background row)"
+     },
+     {
+      "layer": "b052-halo",
+      "why": "LAYER-B052-2 main assets: origin glow, shrinks as the shared origin recedes"
+     },
      {
       "layer": "b052-fan",
       "why": "LAYER-B052-2 main assets: tagless 13-arrow fan, tips fixed, origin recedes in depth"
@@ -61,8 +68,8 @@
   {
    "id": "B053",
    "unit": "U05",
-   "start": 345.76649,
-   "end": 352.558582,
+   "start": 341.062208,
+   "end": 347.734687,
    "arc": "ARC-6",
    "written": {
     "narration": "We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way."
@@ -86,14 +93,18 @@
   {
    "id": "B054",
    "unit": "U05",
-   "start": 352.558582,
-   "end": 359.611242,
+   "start": 347.734687,
+   "end": 354.663145,
    "arc": "ARC-6",
    "written": {
     "narration": "On the workshop tile, those arrowheads looked far apart. From here, we can see how closely they travel together."
    },
    "visual": {
     "layers": [
+     {
+      "layer": "b054-void",
+      "why": "LAYER-B054-1 background/space: shared computer void (style sheet b051-055 background row)"
+     },
      {
       "layer": "skel-cap-b054",
       "why": "skeleton caption card on black (placeholder)"
@@ -111,8 +122,8 @@
   {
    "id": "B055",
    "unit": "U05",
-   "start": 359.611242,
-   "end": 368.063,
+   "start": 354.663145,
+   "end": 362.966062,
    "arc": "ARC-7",
    "written": {
     "narration": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness, a word you rarely hear."
@@ -120,8 +131,8 @@
    "visual": {
     "layers": [
      {
-      "layer": "b055-fan",
-      "why": "LAYER-B055-2 main assets: 13-arrow fan + pale average (boatness) arrow over dropped void backdrop, under caption card; label/pulse later rows, ARC-7"
+      "layer": "b055-void",
+      "why": "LAYER-B055-1 background/space: shared computer void (style sheet b051-055 background row)"
      },
      {
       "layer": "skel-cap-b055",
@@ -151,10 +162,103 @@
      720
     ],
     "time": [
-     332.113667,
-     365.929667
+     327.612251,
+     360.832729
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
+   },
+   {
+    "id": "b052-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     334.421542,
+     338.928875
+    ],
+    "why": "LAYER-B052-1: shared computer void under B052 (b051-055.style.md background row: near-black void, inherits b046-050.style.md 'void background' near-black, cut@318.5; render.py:17-19 void = inpainted Computer-void-start). Same asset + inverse grade as b050-void / b056-void (counters root grade hold, row 5962) so the void reads continuous across the B05x collection. Background only: the origin halo, 13-arrow fan and the recede are later LAYER/ATOM rows (halo is the moving origin glow, not background). node clock = film - 2.133333 (B052 beat window, same clock as skel-black-b051-055); ARC-6."
+   },
+   {
+    "id": "b052-halo",
+    "type": "image",
+    "asset": "computer-origin-halo",
+    "box": [
+     446.5,
+     166.5,
+     387,
+     387
+    ],
+    "time": [
+     334.421542,
+     338.928875
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       334.421542,
+       0
+      ],
+      [
+       334.721542,
+       1,
+       "smooth"
+      ]
+     ],
+     "scale": [
+      [
+       336.583,
+       1
+      ],
+      [
+       337.086542,
+       0.837947,
+       "smooth"
+      ],
+      [
+       337.236542,
+       0.921742,
+       "smooth"
+      ],
+      [
+       337.436542,
+       0.611687,
+       "smooth"
+      ],
+      [
+       338.324,
+       0.2,
+       "smooth"
+      ]
+     ]
+    },
+    "why": "LAYER-B052-2: diffuse origin glow (code grammar: halo = origin glow, fan = shafts; notes.py:9,17). Asset rendered from the intake glow() formula (reveal.py:39-47) at radius 124x1.55 px; shrinks to 20% over the recede exactly as render.py:208 glow radius 124*(1-.8*retreat), amount held at 1. Centred on the origin (frame centre). Under the fan, over the void. LAYER-B052-4 pulse: on 'starting' (/s/ onset clip 2.585 on placed take, film 339.389875) the halo scale swells x1.10 from its recede-curve value at attack start (0.837947 at 337.086542) to 0.921742 at peak node 337.236542 (onset-20ms; attack 0.15s), then releases 0.20s back onto the recede curve (0.611687 at 337.436542), so the pulse reads as a swell against the continuing recede; SYNC.md shape 0.10/0.15/0.20, no colour/opacity change), grouped with core052 as one starting-point pulse."
    },
    {
     "id": "b052-fan",
@@ -167,18 +271,18 @@
      720
     ],
     "time": [
-     339.045024,
-     343.633157
+     334.421542,
+     338.928875
     ],
     "depthSort": false,
     "tracks": {
      "opacity": [
       [
-       339.045024,
+       334.421542,
        0
       ],
       [
-       339.350402,
+       334.721542,
        1,
        "smooth"
       ]
@@ -212,6 +316,24 @@
        "fill": "#7ddfb7",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -241,6 +363,24 @@
        "fill": "#bfacff",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -270,6 +410,24 @@
        "fill": "#fbbb6f",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -299,6 +457,24 @@
        "fill": "#76d8fb",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -328,6 +504,24 @@
        "fill": "#fe93af",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -357,6 +551,24 @@
        "fill": "#cee487",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -386,6 +598,24 @@
        "fill": "#94b5ff",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -415,6 +645,24 @@
        "fill": "#f5e08b",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -444,6 +692,24 @@
        "fill": "#d5acdf",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -473,6 +739,24 @@
        "fill": "#7febe7",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -502,6 +786,24 @@
        "fill": "#fba984",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -531,6 +833,24 @@
        "fill": "#d3d4dc",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -560,6 +880,24 @@
        "fill": "#c4db86",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -571,10 +909,104 @@
       "dotPx": 5.6,
       "fill": "#b1bdab",
       "widthMode": "depth",
-      "refDepth": 1000
+      "refDepth": 1000,
+      "tracks": {
+       "scale": [
+        [
+         337.086542,
+         1
+        ],
+        [
+         337.236542,
+         1.1,
+         "smooth"
+        ],
+        [
+         337.436542,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      }
     ],
-    "why": "LAYER-B052-2 main assets: the tagless 13-arrow fan in identity colours (assets-intake/computer/identities.py:6 palette, render.py:27-35 arrow(): shaft faces col*.82 / col*1.11, head col*1.05, neck max(8,2.7w), head half-width w) at width 10 px (SPACE3D std rays >=10 px at 720p; code 5 px x1.55 framing ~7.75 floored up) + origin core dot (render.py:216, colour BGR(171,189,177)). The origin recedes in true depth while the 13 tips stay pixel-fixed, so the shafts taper toward the receding origin (depth cue for defect D4, B052.md PICTURE origin-move-visibility) instead of the cut's dimming-only read. No labels (DECIDED PLAN tagless, B051.md:96), no boat pictures in B052 (fleet stream starts shot 49 = B053, reveal.py:14). Opacity 0->1 over the first 0.3 s only because B051 has no fan node yet: when B051's main-assets row hands the same fan in, drop that fade (style rule 1: one held fan). node clock = film - 2.133333; ARC-6."
+    "why": "LAYER-B052-2 main assets: the tagless 13-arrow fan in identity colours (assets-intake/computer/identities.py:6 palette, render.py:27-35 arrow(): shaft faces col*.82 / col*1.11, head col*1.05, neck max(8,2.7w), head half-width w) at width 10 px (SPACE3D std rays >=10 px at 720p; code 5 px x1.55 framing ~7.75 floored up) + origin core dot (render.py:216, colour BGR(171,189,177)). The origin recedes in true depth while the 13 tips stay pixel-fixed, so the shafts taper toward the receding origin (depth cue for defect D4, B052.md PICTURE origin-move-visibility) instead of the cut's dimming-only read. No labels (DECIDED PLAN tagless, B051.md:96), no boat pictures in B052 (fleet stream starts shot 49 = B053, reveal.py:14). Opacity 0->1 over the first 0.3 s only because B051 has no fan node yet: when B051's main-assets row hands the same fan in, drop that fade (style rule 1: one held fan). node clock = film - 2.133333; ARC-6. LAYER-B052-4 pulses (SYNC.md rules 1/9, shape 0.10/0.15/0.20, no colour change; onsets waveform-measured on placed B052_ravi.wav, voice film 336.804875, node = film - 2.133333): (1) 'tips' /t/ burst clip 0.350 -> all 13 arrow prims scale 1->1.10->1, peak node 335.001542 = onset-20ms; arrow prim scale pivots at the tip (player default pivot 'tip'), so heads pulse in place and tips stay pixel-fixed. (2) 'starting' (shared starting point) /s/ clip 2.585 -> core052 dot scale 1->1.10->1, peak node 337.236542 = onset-20ms, grouped with the b052-halo pulse as one origin object. Peaks 2.235s apart, never two at once. No other word names an on-screen object ('them' = tips already pulsed, 'back' = direction of the recede already moving)."
+   },
+   {
+    "id": "b054-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     345.601354,
+     352.529812
+    ],
+    "why": "LAYER-B054-1: shared computer void under B054 (b051-055.style.md background row: near-black void, inherits b046-050 void background; B054 holds the same wide side-view space, no new camera move, plans/context/B054.md PICTURE/HANDOFF hand-in-state). Same asset + inverse grade as b052-void / b055-void so the void reads continuous across the collection and abuts b055-void exactly at the B054>B055 boundary. Background only: the 13-arrow bundle, wire-boat procession and tips pulse are later LAYER/ATOM rows. node clock = film - 2.133333 (B054 beat window 347.734687-354.663145, same clock as skel-black-b051-055); ARC-6."
+   },
+   {
+    "id": "b055-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     352.529812,
+     360.832729
+    ],
+    "why": "LAYER-B055-1: shared computer void under B055 (b051-055.style.md background row: near-black void, inherits b046-050 void background; B055 holds the same side-view space as B054, no camera move at the boundary, plans/context/B055.md HANDOFF). Same asset + inverse grade as b052-void / b056-void so the void reads continuous across the collection. Background only: the 13-arrow fan, average arrow and boatness label are later LAYER/ATOM rows. node clock = film - 2.133333 (B055 beat window 354.663145-362.966062, same clock as skel-black-b051-055); ARC-7."
    },
    {
     "id": "b055-fan",
@@ -587,18 +1019,18 @@
      720
     ],
     "time": [
-     357.477909,
-     365.929667
+     352.529812,
+     360.832729
     ],
     "depthSort": false,
     "tracks": {
      "opacity": [
       [
-       357.477909,
+       352.529812,
        0
       ],
       [
-       357.783287,
+       352.83519,
        1,
        "smooth"
       ]
@@ -1025,8 +1457,8 @@
      720
     ],
     "time": [
-     332.368149,
-     339.299505
+     327.862251,
+     334.671542
     ],
     "why": "SKEL-B051: caption card = the approved words, on black, until picture layers land."
    },
@@ -1041,8 +1473,8 @@
      720
     ],
     "time": [
-     339.299505,
-     343.887638
+     334.671542,
+     339.178875
     ],
     "why": "SKEL-B052: caption card = the approved words, on black, until picture layers land."
    },
@@ -1057,8 +1489,8 @@
      720
     ],
     "time": [
-     343.887638,
-     350.679731
+     339.178875,
+     345.851354
     ],
     "why": "SKEL-B053: caption card = the approved words, on black, until picture layers land."
    },
@@ -1073,8 +1505,8 @@
      720
     ],
     "time": [
-     350.679731,
-     357.732391
+     345.851354,
+     352.779812
     ],
     "why": "SKEL-B054: caption card = the approved words, on black, until picture layers land."
    },
@@ -1089,8 +1521,8 @@
      720
     ],
     "time": [
-     357.732391,
-     365.929667
+     352.779812,
+     361.082729
     ],
     "why": "SKEL-B055: caption card = the approved words, on black, until picture layers land."
    }
@@ -1146,6 +1578,11 @@
    "src": "assets/skeleton/captions/B055.png",
    "sha256": "718bab1d5c1658957105bcd5136eb3a9276ef727582c0df6218119219d47270a",
    "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "computer-origin-halo": {
+   "src": "assets/computer/b052/origin-halo.png",
+   "sha256": "2f82b51cc651d682634a7d273f64fa7578eae3ab59970d03031955e27a342da7",
+   "note": "LAYER-B052-2: origin halo, RGBA 387x387, intake glow() formula (assets-intake/computer/reveal.py:39-47: .42*exp(-12n^2)+.58*exp(-4n^2), (1-n^6)^2 edge), colour RGB(75,83,62) as alpha so it adds onto the near-black void; radius 124 px (render.py:208) x1.55 framing."
   }
  },
  "audio_runs": {
@@ -1154,8 +1591,8 @@
     "id": "voice-b051",
     "asset": "ravi-b051",
     "time": [
-     334.501482,
-     341.220389
+     329.995584,
+     336.596167
     ],
     "gain": 0.891,
     "why": "B051 line, Ravi placeholder, SKEL-FIX-B051: existing take kept (pace in band), clip shifted earlier by 4.816083 so onset (clip start + 0.241458 lead) = 329.922375, gap after B050 speech = 0.65 s. Gain = -1 dB rule.",
@@ -1169,8 +1606,8 @@
     "id": "voice-b052",
     "asset": "ravi-b052",
     "time": [
-     341.432838,
-     345.359319
+     336.804875,
+     340.662208
     ],
     "gain": 0.891,
     "why": "B052 line, Ravi placeholder SKEL-FIX-B052: onset = B051 speech end 335.840208 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -1184,8 +1621,8 @@
     "id": "voice-b053",
     "asset": "ravi-b053",
     "time": [
-     346.020971,
-     352.151411
+     341.312208,
+     347.334687
     ],
     "gain": 0.891,
     "why": "B053 line, Ravi placeholder SKEL-FIX-B053: onset = B052 speech end 340.347541 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -1199,8 +1636,8 @@
     "id": "voice-b054",
     "asset": "ravi-b054",
     "time": [
-     352.813064,
-     359.204071
+     347.984687,
+     354.263145
     ],
     "gain": 0.891,
     "why": "B054 line, Ravi placeholder SKEL-FIX-B054: onset = B053 speech end 347.02002 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -1214,8 +1651,8 @@
     "id": "voice-b055",
     "asset": "ravi-b055",
     "time": [
-     359.865724,
-     367.655829
+     354.913145,
+     362.566062
     ],
     "gain": 0.891,
     "why": "B055 line, Ravi placeholder SKEL-FIX-B055: onset = B054 speech end 353.948478 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -1259,7 +1696,7 @@
     "o052": {
      "keys": [
       [
-       341.245229,
+       336.583,
        [
         0,
         0,
@@ -1267,7 +1704,7 @@
        ]
       ],
       [
-       343.017439,
+       338.324,
        [
         0,
         540,
