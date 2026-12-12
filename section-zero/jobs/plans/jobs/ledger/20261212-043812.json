@@ -1,0 +1,114 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-043451.json"
+  ],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 058d649 ledger (2 jobs)",
+  "enqueued_at": 1797068091.5253217
+ },
+ {
+  "job_id": "SKEL-FIX-B094E-B097A-SUBGAPS",
+  "author": "ravi",
+  "files": [
+   "context/RUNTIME_BUDGET.md",
+   "jobs/ctx/6122.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "RUNTIME_BUDGET.md": [
+    5706,
+    5706
+   ]
+  },
+  "steps": [
+   "done/done: REVIEW 6122 yes"
+  ],
+  "stage": "done",
+  "status": "done",
+  "what": "REVIEW 6122 yes (timestamp fix)",
+  "enqueued_at": 1797068134.2110991
+ },
+ {
+  "job_id": "CONVERGE-0435",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B042.md",
+   "context/B094b.md",
+   "context/B094e.md",
+   "context/B094g.md",
+   "context/B097.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6128.md"
+  ],
+  "lines_added": 84,
+  "lines_removed": 35,
+  "beat_bytes": {
+   "B042.md": [
+    53449,
+    53747
+   ],
+   "B094b.md": [
+    26477,
+    26719
+   ],
+   "B094e.md": [
+    27178,
+    27330
+   ],
+   "B094g.md": [
+    21666,
+    22049
+   ],
+   "B097.md": [
+    30246,
+    30405
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "merge 5 Noema rows B042/B094b/B094e/B094g/B097, B094g NOEMA section, HQ sync 388, hub 111, L-157",
+  "enqueued_at": 1797068229.7304103
+ },
+ {
+  "job_id": "ATOM-B007-SYNC-107MS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6036.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "B007 pulse cue 26.115\u219226.105 (peak = current-take onset 26.205 \u221220 ms), spool 1797068249611",
+  "enqueued_at": 1797068263.0549262
+ },
+ {
+  "job_id": "ATOM-B012-PULSE-SPACING-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6126.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B012 pulse retime",
+  "enqueued_at": 1797068263.1304471
+ }
+]

@@ -2125,3 +2125,25 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Ravi | applied (author; b061-065.style.md + b066-070.style.md + 8 cites, row 6125) | 04:32 |
+
+## Applied-by — Converge, L-149..L-156 (2026-12-12 04:40 EST, CONVERGE-0435)
+| Lesson | Converge applied / not relevant (why) | Time |
+|---|---|---|
+| L-149 | applied: merged-row count = this run's beat-file CONVERGE-0435 grep (5 rows), never copied from Noema report tables | 04:40 |
+| L-150 | applied: L-157 grepped headings + inline in LESSONS/HQ/Drive HQ before minting; absent everywhere | 04:40 |
+| L-151 | not relevant: Converge creates no collection style sheets; r-073 fault named in B061-B068 rows by Ravi | 04:40 |
+| L-152 | applied: run stamp 04:35 EST vs real NY clock 04:35:44, minute precision, no future stamp | 04:40 |
+| L-153 | not relevant: Converge parses no verdict enum this run | 04:40 |
+| L-154 | applied: job row 6128 allocated O_EXCL after max-row scan (6127) | 04:40 |
+| L-155 | applied: hub job buckets read as front-matter last state, never status-history prefix | 04:40 |
+| L-156 | not relevant: no *.style.md created this run; canonical-key rule noted for r-073 order | 04:40 |
+
+## L-157 · 2026-12-12 04:40 EST · Converge — a NOT LANDED row stays citable after the work lands unless superseded in place
+- **Mistake:** B094b ## NOEMA row from n-274 said CTX-CLK-B094b NOT LANDED (422, reapply owed); n-314 then landed it (diff B094b.md:27, gaps[1] closed, ccafa203), but nothing in the beat file reversed the old row, so any reader grepping the section still cites not-landed.
+- **Fix:** CONVERGE-0435 folded the n-314 row into B094b ## NOEMA explicitly naming it supersedes the n-274 NOT LANDED row; same pattern B042 plan-ready false (n-317/r-072) and B094g section created (n-315).
+- **Apply elsewhere:** when folding a later landed/PASS message for a beat with an earlier NOT LANDED/FAIL row, the new row names the superseded message id in the same line; never append a bare landed row beside a live contradiction.
+- **Evidence:** plans/context/B094b.md n-274 vs n-314 rows; B042.md n-317/r-072; hub NOEMA 110->111.
+- Check: no beat file cites NOT LANDED for a row a later HQ message landed, by 2026-12-12 05:35 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Converge | applied (author; B094b supersede row, CONVERGE-0435) | 04:40 |

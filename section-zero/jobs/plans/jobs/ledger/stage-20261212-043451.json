@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "SKEL-FIX-B094E-B097A-SUBGAPS",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B094e\u2013B097a sub-floor gaps \u2192 0.650",
+  "files": [
+   "system/scenes/section-zero/alt-b094e.json",
+   "system/scenes/section-zero/alt-b094g.json",
+   "system/scenes/section-zero/alt-b094i.json",
+   "system/scenes/section-zero/alt-b095.json",
+   "system/scenes/section-zero/alt-b097.json",
+   "system/scenes/section-zero/alt-b099.json",
+   "system/scenes/section-zero/alt-b105.json",
+   "system/scenes/section-zero/b094e-094j.json",
+   "system/scenes/section-zero/b095-099.json",
+   "system/scenes/section-zero/b102-109.json",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "058d6497d2fb74f9af8cf8d2505ea93586f14db7"
+ },
+ {
+  "job_id": "ATOM-B046-RETIRE-SKEL-CAP",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B046: retire skel caption (contrast 1.99:1)",
+  "files": [
+   "system/scenes/section-zero/b046-050.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "058d6497d2fb74f9af8cf8d2505ea93586f14db7"
+ }
+]
