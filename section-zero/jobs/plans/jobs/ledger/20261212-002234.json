@@ -1,0 +1,203 @@
+[
+ {
+  "job_id": "ALT-ADD-B077",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5383.md",
+   "jobs/ctx/5632.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "landing enqueued 1797052741186 fork B077 494.656 rejoin B078 501.246 25 pairs validator 0 errors; ALT-SELECT-B077 row 5632 waiting-hadi",
+  "enqueued_at": 1797052776.9280076
+ },
+ {
+  "job_id": "REVIEW-SKEL-FIX-B066",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-FIX-B066.md",
+   "jobs/ctx/5322.md",
+   "jobs/ctx/5628.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-FIX-B066.md": [
+    0,
+    2374
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-FIX-B066 effective yes 5 ok 0 wrong",
+  "enqueued_at": 1797052803.2517662
+ },
+ {
+  "job_id": "REVIEW-TLDR-0013-LESSONS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5621.md",
+   "jobs/ctx/5631.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review row 5621 TLDR-0013-LESSONS effective yes 5 ok 0 wrong",
+  "enqueued_at": 1797052838.6884344
+ },
+ {
+  "job_id": "REVIEW-SKEL-FIX-B065",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-FIX-B065.md",
+   "jobs/ctx/5321.md",
+   "jobs/ctx/5625.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "REVIEW-SKEL-FIX-B065.md": [
+    0,
+    2400
+   ]
+  },
+  "steps": [
+   "review/done: review SKEL-FIX-B065 effective yes 6 ok 1 wrong gap 0.650 pace 5.09 landed a77163c via B066 carry, own enqueue no-op"
+  ],
+  "stage": "review",
+  "status": "done",
+  "what": "effective yes 6ok/1wrong gap 0.650 pace 5.09 own enqueue no-op landed a77163c via B066 carry",
+  "enqueued_at": 1797052846.1086152
+ },
+ {
+  "job_id": "REVIEW-SKEL-FIX-B094j-WORDS",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-FIX-B094j-WORDS.md",
+   "jobs/ctx/5408.md",
+   "jobs/ctx/5622.md",
+   "jobs/ctx/5630.md"
+  ],
+  "lines_added": 88,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-SKEL-FIX-B094j-WORDS.md": [
+    0,
+    1495
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review SKEL-FIX-B094j-WORDS row 5408 effective yes 6 ok 0 wrong: own ASR ness/way fixed WER0, pace 5.30, landed 4e32541 rem=mirror; dup reviewer 5630 skipped",
+  "enqueued_at": 1797052847.0971944
+ },
+ {
+  "job_id": "REVIEW-CTX-CODE-B039-R-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5590.md",
+   "jobs/ctx/5633.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review CTX-CODE-B039-R-R 5590 effective yes 6ok/0wrong",
+  "enqueued_at": 1797052871.0893257
+ },
+ {
+  "job_id": "REVIEW-CTX-DOC-B041-045-R2",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "jobs/ctx/5591.md",
+   "jobs/ctx/5634.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B041.md": [
+    0,
+    47416
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review 5591: effective yes, 7 ok / 0 wrong, new_facts 7 dup 0 gaps_closed 2",
+  "enqueued_at": 1797052881.6943252
+ },
+ {
+  "job_id": "SKEL-FIX-B094f-WORDS",
+  "author": "ravi",
+  "files": [
+   "context/B094f.md",
+   "context/reports/SKEL-FIX-B094f-WORDS.md",
+   "jobs/ctx/5407.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B094f.md": [
+    8988,
+    9858
+   ],
+   "SKEL-FIX-B094f-WORDS.md": [
+    0,
+    2227
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B094f re-take ASR Ness/House Ness (was nest), pace 5.11, enqueued 1797052875612",
+  "enqueued_at": 1797052899.497389
+ },
+ {
+  "job_id": "ATOM-SPACE3D-LINES2-B036-B040",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5573.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: leaders 3->4 rays 8->10 halo 12->15, census+validator+phone render, queued 1797052916307",
+  "enqueued_at": 1797052926.484065
+ },
+ {
+  "job_id": "SKEL-FIX-B067",
+  "author": "ravi",
+  "files": [
+   "context/reports/SKEL-FIX-B067.md",
+   "jobs/ctx/5323.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "SKEL-FIX-B067.md": [
+    0,
+    1451
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "SKEL-FIX-B067 gap 2.213918->0.650000 pace 5.37 syl/s -35dB, stage-enqueued 1797052922716, B067 speech end 444.249686",
+  "enqueued_at": 1797052938.4456756
+ }
+]
