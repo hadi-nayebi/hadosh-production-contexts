@@ -5,27 +5,21 @@
     720
   ],
   "fps": 30,
-  "frameCount": 22081,
+  "frameCount": 24927,
   "assets": {
     "registered-crt": {
       "src": "assets/recovered/registered-crt.json",
       "archiveMember": "crt/mesh.npz"
     },
     "registered-flat-photo": {
-      "src": "assets/recovered/registered-flat-photo.png",
-      "archiveMember": "crt/Radial-map-snapshot.png"
+      "src": "assets/recovered/registered-flat-photo.webp"
     },
     "registered-spatial-photo": {
-      "src": "assets/recovered/registered-spatial-photo.png",
-      "archiveMember": "crt/Radial-3D-snapshot.png"
+      "src": "assets/recovered/registered-spatial-photo.webp"
     },
     "workshop-panorama": {
       "src": "assets/recovered/workshop-panorama.jpg",
       "archiveMember": "crt/room-extension.jpg"
-    },
-    "river-exterior": {
-      "src": "assets/recovered/river-exterior.jpg",
-      "archiveMember": "ground/assets/river-exterior.jpg"
     },
     "source-timber-cabin": {
       "src": "assets/recovered/source-timber-cabin.png",
@@ -42,30 +36,6 @@
     "source-houseboat": {
       "src": "assets/recovered/source-houseboat.png",
       "archiveMember": "computer/ceramics/houseboat.png"
-    },
-    "source-coast-cutter": {
-      "src": "assets/recovered/source-coast-cutter.png",
-      "archiveMember": "computer/fleet/cutter.png"
-    },
-    "original-bound-book-cover": {
-      "src": "assets/recovered/original-bound-book-cover.webp",
-      "archiveMember": "oned/assets/book47.webp"
-    },
-    "river-canoe": {
-      "src": "assets/recovered/river-canoe.webp",
-      "archiveMember": "approved river hold · isolated foreground canoe"
-    },
-    "river-water-and-woods": {
-      "src": "assets/recovered/river-water-and-woods.webp",
-      "archiveMember": "approved river hold · clean exterior set plate"
-    },
-    "open-workshop-window": {
-      "src": "assets/recovered/open-workshop-window.webp",
-      "archiveMember": "approved window approach · registered stationary casements and shelves"
-    },
-    "return-workshop-ceramic-tray": {
-      "src": "assets/recovered/return-workshop-ceramic-tray.webp",
-      "archiveMember": "../direction-portable/assets/third-axis/ceramic-tray.webp"
     },
     "flat-ceramic-galleon": {
       "src": "assets/recovered/flat-ceramic-galleon.png",
@@ -91,9 +61,50 @@
       "src": "assets/audio/workshop-underscore.mp3",
       "archiveMember": "workshop-score.mp3 · continuous crossfaded score"
     },
-    "photo-shutter": {
-      "src": "assets/audio/camera-shutter.wav",
-      "archiveMember": "crt/camera-shutter.oga · filtered and shortened"
+    "depth": {
+      "src": "assets/optics/depth.svg"
+    },
+    "bloom": {
+      "src": "assets/optics/bloom.svg"
+    },
+    "line-canoe": {
+      "src": "assets/wire/canoe.png"
+    },
+    "line-catamaran": {
+      "src": "assets/wire/catamaran.png"
+    },
+    "line-coracle": {
+      "src": "assets/wire/coracle.png"
+    },
+    "line-cutter": {
+      "src": "assets/wire/cutter.png"
+    },
+    "line-ferry": {
+      "src": "assets/wire/ferry.png"
+    },
+    "line-galleon": {
+      "src": "assets/wire/galleon.png"
+    },
+    "line-houseboat": {
+      "src": "assets/wire/houseboat.png"
+    },
+    "line-hovercraft": {
+      "src": "assets/wire/hovercraft.png"
+    },
+    "line-kayak": {
+      "src": "assets/wire/kayak.png"
+    },
+    "line-longship": {
+      "src": "assets/wire/longship.png"
+    },
+    "line-runabout": {
+      "src": "assets/wire/runabout.png"
+    },
+    "line-trireme": {
+      "src": "assets/wire/trireme.png"
+    },
+    "line-yacht": {
+      "src": "assets/wire/yacht.png"
     }
   },
   "units": [
@@ -114,29 +125,52 @@
       "src": "inside-the-crt.json"
     },
     {
-      "id": "boats-and-boatness",
-      "src": "boats-and-boatness.json"
+      "id": "two-photographs",
+      "src": "two-photographs.json"
     },
     {
-      "id": "purpose-house-and-concepts",
-      "src": "purpose-house-and-concepts.json"
+      "id": "purpose-and-house",
+      "src": "purpose-and-house.json"
     },
     {
-      "id": "families-and-shared-language-atlas",
-      "src": "families-and-shared-language-atlas.json"
+      "id": "thirteen-homes",
+      "src": "thirteen-homes.json"
     },
     {
-      "id": "dictionary-tokens-and-text-calculator",
-      "src": "dictionary-tokens-and-text-calculator.json"
+      "id": "sphere-and-languages",
+      "src": "sphere-and-languages.json"
     },
     {
-      "id": "recap-and-model-width",
-      "src": "recap-and-model-width.json"
+      "id": "definition-and-highway",
+      "src": "definition-and-highway.json"
     },
     {
-      "id": "window-and-river",
-      "src": "window-and-river.json"
+      "id": "one-crossing",
+      "src": "one-crossing.json"
+    },
+    {
+      "id": "attention-and-prediction",
+      "src": "attention-and-prediction.json"
     }
   ],
-  "revision": "Full Direction · r1"
+  "revision": "Direction · Inside the computer",
+  "audio": {
+    "sampleRate": 24000
+  },
+  "captions": {
+    "default": false,
+    "style": {
+      "bottom": "5%",
+      "left": "10%",
+      "right": "10%",
+      "font": "500 clamp(12px,2.12vw,30px)/1.37 system-ui",
+      "textAlign": "center"
+    },
+    "ink": {
+      "color": "#f8f8f4",
+      "background": "#020910ed",
+      "padding": ".1em .42em"
+    }
+  },
+  "canvasBackground": "#020409"
 }
