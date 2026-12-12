@@ -1,0 +1,130 @@
+[
+ {
+  "job_id": "TLDR-0602",
+  "author": "ravi",
+  "files": [
+   "context/B044.md",
+   "context/B047.md",
+   "context/B097.md",
+   "jobs/ctx/6202.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B044.md": [
+    71300,
+    71953
+   ],
+   "B047.md": [
+    43960,
+    47885
+   ],
+   "B097.md": [
+    40344,
+    40547
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: B044+B047+B075+B097 sourced re-close row6184, plan-ready 12->16"
+  ],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "lessons L-177 + Ravi rows L-175/L-176, HQ ack 0602, NOEMA_NEXT",
+  "enqueued_at": 1797073233.38949
+ },
+ {
+  "job_id": "SRCFIX-B060-BGR",
+  "author": "ravi",
+  "files": [
+   "context/B060.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B060.md": [
+    37904,
+    38096
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B060 groups colours BGR->RGB correction row",
+  "enqueued_at": 1797076708.0257633
+ },
+ {
+  "job_id": "SYNC-MERGE-0706",
+  "author": "ravi",
+  "files": [
+   "context/B053.md",
+   "context/B059.md",
+   "context/B072.md",
+   "context/B073.md",
+   "context/B074.md",
+   "context/B079a.md",
+   "jobs/ctx/0061.md",
+   "jobs/ctx/0065.md",
+   "jobs/ctx/0066.md",
+   "jobs/ctx/0068.md",
+   "jobs/ctx/0070.md",
+   "jobs/ctx/6029.md",
+   "jobs/ctx/6243.md",
+   "jobs/ctx/6244.md",
+   "jobs/ctx/6249.md",
+   "jobs/ctx/6250.md",
+   "jobs/ctx/6251.md"
+  ],
+  "lines_added": 202,
+  "lines_removed": 90,
+  "beat_bytes": {
+   "B053.md": [
+    79115,
+    79352
+   ],
+   "B059.md": [
+    38813,
+    40723
+   ],
+   "B072.md": [
+    64746,
+    70043
+   ],
+   "B073.md": [
+    62402,
+    62598
+   ],
+   "B074.md": [
+    52838,
+    53037
+   ],
+   "B079a.md": [
+    44156,
+    47165
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 17 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0706",
+  "author": "ravi",
+  "files": [
+   "context/B043.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 56,
+  "lines_removed": 59,
+  "beat_bytes": {
+   "B043.md": [
+    77348,
+    77349
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
