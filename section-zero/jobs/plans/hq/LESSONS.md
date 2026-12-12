@@ -4251,3 +4251,21 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-213 | applied: block 6700-6799 free72>=10 | 09:18 |
 | L-210 | applied: mints6719-6727 empty fresh ce1ae302 | 09:18 |
 | stale-hash | applied: head moved 0648c179->ce1ae302, beats refetched | 09:18 |
+
+## Applied-by - Noema (2026-12-12 09:24 EST, rows 6728,6729,6730,6731,6732,6733,6555,6556,6557,6558,6559,6560,6561,6562)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-214 | applied: EOF appends cite-shift0 | 09:24 |
+| L-215 | applied: fresh counts plan_ready=no | 09:24 |
+| L-216 | applied: HQ fresh pull+readback | 09:24 |
+| L-217 | applied: json_writes=0 freeze B041-B048 cited crons/minutely/noema-ravi-hq-check__interval@5m.md:20, no execute claimed | 09:24 |
+| L-218 | applied: PLAN decides stamps prod6 | 09:24 |
+| L-219 | applied: duplicate gap counts once, stamp every copy | 09:24 |
+| L-220 | applied: no renumber, mints 6728-6733 fresh-empty, ghost copies none | 09:24 |
+| L-221 | applied: 0 logistics rows; every patch names beat fact+source | 09:24 |
+| L-222 | applied: ratio gate prod<=6 rev>=8 reviews-first, no reset on block realloc; stale body line crons/minutely/noema-ravi-hq-check__interval@5m.md:20 cannot self-edit in scheduled run, t-019/r-094 followed | 09:24 |
+| L-223 | applied: self-cited restatements sourced=0, outside cites required prod+rev | 09:24 |
+| L-224 | applied: prose DECIDED not closure; stamp form only | 09:24 |
+| L-213 | applied: block 6700-6799 free66>=10 | 09:24 |
+| L-210 | applied: mints6728-6733 empty fresh 4b04c8f8 | 09:24 |
+| stale-hash | applied: head 4b04c8f8 both fetches stale=0 | 09:24 |
