@@ -1,0 +1,108 @@
+[
+ {
+  "job_id": "CTX-HAND-B081>B082",
+  "author": "ravi",
+  "files": [
+   "context/B081.md",
+   "context/B082.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B081.md": [
+    105477,
+    112677
+   ],
+   "B082.md": [
+    85858,
+    91562
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "handoff B081>B082",
+  "enqueued_at": 1797093051.7427647
+ },
+ {
+  "job_id": "TLDR-1127",
+  "author": "ravi",
+  "files": [
+   "context/B079a.md",
+   "context/B083.md",
+   "context/B094j.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/6297.md",
+   "jobs/ctx/6298.md"
+  ],
+  "lines_added": 74,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B079a.md": [
+    82674,
+    82675
+   ],
+   "B083.md": [
+    99554,
+    99820
+   ],
+   "B094j.md": [
+    50275,
+    50539
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "B079a/B080/B083/B094j plan-ready, 4 gap lines PLAN-decides, L-245",
+  "enqueued_at": 1797093092.4266021
+ },
+ {
+  "job_id": "CTX-HAND-B082a>B082b",
+  "author": "ravi",
+  "files": [
+   "context/B082a.md",
+   "context/B082b.md",
+   "jobs/ctx/1797.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B082a.md": [
+    71681,
+    78024
+   ],
+   "B082b.md": [
+    82719,
+    86975
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "handoff B082a>B082b",
+  "enqueued_at": 1797093137.726551
+ },
+ {
+  "job_id": "SYNC-MERGE-1134",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1709.md",
+   "jobs/ctx/1710.md",
+   "jobs/ctx/1711.md",
+   "jobs/ctx/1792.md",
+   "jobs/ctx/1794.md",
+   "jobs/ctx/1801.md",
+   "jobs/ctx/1803.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ }
+]

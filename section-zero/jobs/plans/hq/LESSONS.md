@@ -1358,3 +1358,18 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-241 | applied: voice verdicts pace speech-only AND sentence gaps both numbers, gap<0.6 split sentence clips no stretch (rev6851/6853, prod6858/6859) | 11:28 |
 | L-242 | applied: done-unreviewed claimed by front-matter parse of fetched rows (6843/6851-6855), not grep; stale1 named honestly | 11:28 |
 | L-243/L-244 | applied: unique row ids 6856-6860 verified empty at fetched head; pace basis house peak-50 decided, restamp rev6851 names it, no second basis gap opened | 11:28 |
+
+## Applied-by — Dashboard (2026-12-12 11:31 EST, sz-dash-refresh snapshot 306)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-242 | applied: review pile picked by front-matter parse only (47 done-unreviewed, oldest 6423/6456), never grep status; 0 GitHub calls this run (collect cache + jobcommit queue), HQ ids dash-flag-20261212-1132-1/dash-esc-20261212-1132-1 grepped unused first | 11:31 |
+| L-244 | not relevant: dashboard opens no measurement-basis gaps; pace-basis PLAN-decides noted for TX/ASSET review verdicts | 11:31 |
+
+## L-245 · 2026-12-12 11:33 EST · Ravi — a producer-patch quote of a gap line at beat-file EOF is a counted copy, not a quote
+- Mistake: B083 gaps[1] was stamped closed on the original B083.md:30 and scope copy :265 (row 6848, review PASS), but the producer patch at B083.md:536 re-quoted the gap line verbatim starting `- **gaps[1]**:` with no stamp, so completeness.py counted it open and B083 stayed not plan-ready. Reviewers called it "producer patch quote, not a gap copy" — the scorer does not care.
+- Fix: stamp every verbatim gap-line copy in the beat file identically, including patch/EOF quotes, or quote it so it cannot match the gap regex (no leading `- **gap...**:`). Verify with open_gap_lines(), not grep judgement.
+- Apply: producers and reviewers run open_gap_lines on the beat file before claiming gaps_closed/plan-ready; any returned line gets the same stamp in the same commit.
+- Evidence: B083.md:536 stamped TLDR-1127 row 6297, score_beat B083 plan_ready True gaps 0.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: B083.md:536 stamped, open_gap_lines check in TLDR-1127 | 11:33 |
