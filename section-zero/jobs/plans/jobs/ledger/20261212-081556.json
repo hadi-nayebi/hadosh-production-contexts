@@ -1,0 +1,238 @@
+[
+ {
+  "job_id": "CONVERGE-0805",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B042.md",
+   "context/B051.md",
+   "context/B058.md",
+   "context/B059.md",
+   "context/B061.md",
+   "context/B063.md",
+   "context/B066.md",
+   "context/B067.md",
+   "context/B068.md",
+   "context/B072.md",
+   "context/B073.md",
+   "context/B074.md",
+   "context/B076.md",
+   "context/B077.md",
+   "context/B078.md",
+   "context/B079a.md",
+   "context/B080.md",
+   "context/B081.md",
+   "context/B082.md",
+   "context/B082b.md",
+   "context/B082c.md",
+   "context/B083.md",
+   "context/B084.md",
+   "context/B085.md",
+   "context/B086d.md",
+   "context/B086e.md",
+   "context/B087.md",
+   "context/B089.md",
+   "context/B092.md",
+   "context/B094.md",
+   "context/B094c.md",
+   "context/B094d.md",
+   "context/B094e.md",
+   "context/B094f.md",
+   "context/B094i.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6484.md",
+   "jobs/ctx/6489.md"
+  ],
+  "lines_added": 419,
+  "lines_removed": 267,
+  "beat_bytes": {
+   "B042.md": [
+    62939,
+    63484
+   ],
+   "B051.md": [
+    78796,
+    79080
+   ],
+   "B058.md": [
+    44324,
+    44527
+   ],
+   "B059.md": [
+    45604,
+    45785
+   ],
+   "B061.md": [
+    52574,
+    52776
+   ],
+   "B063.md": [
+    46225,
+    46409
+   ],
+   "B066.md": [
+    61651,
+    61948
+   ],
+   "B067.md": [
+    62111,
+    62282
+   ],
+   "B068.md": [
+    54356,
+    54657
+   ],
+   "B072.md": [
+    79675,
+    78294
+   ],
+   "B073.md": [
+    79347,
+    77990
+   ],
+   "B074.md": [
+    70366,
+    70886
+   ],
+   "B076.md": [
+    83010,
+    83427
+   ],
+   "B077.md": [
+    86016,
+    86403
+   ],
+   "B078.md": [
+    52707,
+    53104
+   ],
+   "B079a.md": [
+    53298,
+    53469
+   ],
+   "B080.md": [
+    52166,
+    52382
+   ],
+   "B081.md": [
+    54900,
+    55080
+   ],
+   "B082.md": [
+    28557,
+    28889
+   ],
+   "B082b.md": [
+    42249,
+    42432
+   ],
+   "B082c.md": [
+    42085,
+    46772
+   ],
+   "B083.md": [
+    38897,
+    39248
+   ],
+   "B084.md": [
+    36061,
+    36241
+   ],
+   "B085.md": [
+    23645,
+    23995
+   ],
+   "B086d.md": [
+    43721,
+    44227
+   ],
+   "B086e.md": [
+    33985,
+    34319
+   ],
+   "B087.md": [
+    53114,
+    53479
+   ],
+   "B089.md": [
+    57145,
+    57461
+   ],
+   "B092.md": [
+    73319,
+    75147
+   ],
+   "B094.md": [
+    50964,
+    51126
+   ],
+   "B094c.md": [
+    50498,
+    50923
+   ],
+   "B094d.md": [
+    52114,
+    52448
+   ],
+   "B094e.md": [
+    38860,
+    41238
+   ],
+   "B094f.md": [
+    41911,
+    43530
+   ],
+   "B094i.md": [
+    35376,
+    35692
+   ]
+  },
+  "steps": [
+   "end/done-unreviewed: merge 39 sourced Noema rows n-372/n-374/n-376/n-377/n-379/n-380 into beat files, B086d/B094c NOEMA sections, hub 122, L-208"
+  ],
+  "stage": "end",
+  "status": "review-failed",
+  "what": "review",
+  "enqueued_at": 1797080916.7319052
+ },
+ {
+  "job_id": "SYNC-MERGE-0815",
+  "author": "ravi",
+  "files": [
+   "context/B092b.md",
+   "jobs/ctx/2187.md",
+   "jobs/ctx/2188.md",
+   "jobs/ctx/2189.md",
+   "jobs/ctx/2190.md",
+   "jobs/ctx/2191.md",
+   "jobs/ctx/3060.md",
+   "jobs/ctx/3064.md",
+   "jobs/ctx/3065.md",
+   "jobs/ctx/3070.md",
+   "jobs/ctx/3072.md",
+   "jobs/ctx/3073.md",
+   "jobs/ctx/3074.md",
+   "jobs/ctx/5695.md",
+   "jobs/ctx/5790.md",
+   "jobs/ctx/5793.md",
+   "jobs/ctx/6485.md",
+   "jobs/ctx/6532.md",
+   "jobs/ctx/6533.md",
+   "jobs/ctx/6534.md",
+   "jobs/ctx/6535.md"
+  ],
+  "lines_added": 133,
+  "lines_removed": 154,
+  "beat_bytes": {
+   "B092b.md": [
+    71831,
+    71993
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 21 files (branch+local merged / newest job state)"
+ }
+]

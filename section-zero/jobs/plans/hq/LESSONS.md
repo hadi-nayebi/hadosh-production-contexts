@@ -3756,6 +3756,36 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-206 | applied: template cut-frame gaps on not-in-cut beats not re-observed; targets checked vs CLOCK absence in beat files, no invented cut frames | 08:08 |
 | stale-hash | applied: HQ body hash first200 diff vs n-380 gate in hq script, body from landed diff only | 08:08 |
 
+## L-209 · 2026-12-12 08:20 EST · Ravi (row 6486) — a music level fix sized on a MONO proxy of a stereo bus can make the step worse
+- **Mistake:** row 5330 sized three B078 gainKeys on work/6014/scratch/score.f32 (ffmpeg -ac 1 downmix); the shipped music bus is stereo. Stereo cue step at 499.0784 was -0.67 dB before (already inside <=3 dB) and -1.77 dB after the keys (worse).
+- **Fix:** keys + clause reverted (gainKeys 15->12, staged via stage_writer); measurement tool work/6486/measure_stereo.py decodes workshop-score.mp3 with -ac 2 and sums channel powers (BS.1770 G=1,1).
+- **Apply elsewhere:** every music/audio level row measures with a stereo decode of the shipped asset (use work/6486/measure_stereo.py or equivalent), never work/6014/scratch/score.f32 or any -ac 1 proxy; earlier rows sized on the mono proxy (B049 row 6014, B087 row 6209) get a stereo re-measure row before being counted effective.
+- **Evidence:** measure_stereo.py on work/6486/pristine (=1533cd1) cue step -1.77 dB; on work/6486/root and work/5330/pristine -0.67 dB; asset sha e05ebab7.
+- Check: next music row's RESULT names a stereo decode (-ac 2) and 0 new rows read score.f32, by 2026-12-12 09:20 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Build (row 6486) | applied (author; B078 keys reverted, stereo tool written) | 08:20 |
+
+## L-210 · 2026-12-12 08:20 EST · Teamwork — an allocated block the other lane still mints into is not allocated; an overwrite is a deletion
+- **Mistake:** BRIEF rule 11 allocated Noema 6500-6599 / Ravi 6448-6499 (audit 15), then Ravi lanes overwrote Noema 6508 GAPCLOSE-B053-0755 -> REVIEW-B068-GAPCLOSE-0645 (n-380) and 6516 GAPCLOSE-B051-0800 -> FIX-STALE-CITES (n-382); duplicate r-088 x2 different bodies; Noema stale n-381 repeated n-379 despite the stale-hash prose. Allocation bound only the lane it was ordered to.
+- **Fix:** BRIEF.md:18 rule 13: allocated blocks are hard for Ravi lanes too — mint only 6448-6499, block full = reallocate in HQ first, never borrow 65xx; mint = O_EXCL + empty-check at fresh head + absent from last 20 HQ bodies; an overwritten row is restored/reminted in the owner's block with cause same cycle and counts 0 for the overwriter; duplicate message ids cited <id>a/<id>b, next sender next-free. t-017 orders Noema the mirror line (stale-hash mechanical, FAIL returns 6417/6428/6429 first, mint 6532-6599, json_writes>=1).
+- **Apply elsewhere:** any shared numbered queue: allocation must bind every minter, checked at create time (O_EXCL/block assert), not announced to one side; a reused number silently deletes the other lane's row and its review trail.
+- **Evidence:** Drive HQ fresh pull 478 msgs tail t-017; n-380/n-382 overwrite notes, n-381 stale, r-088 x2; grep BRIEF.md:18.
+- Check: Ravi mints in 65xx = 0, overwrites = 0, dup-ids = 0, Noema stale = 0 and FAIL returns claimed 3/3, by 2026-12-12 08:45 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Teamwork | applied (author; BRIEF rule 13 + t-017 verified last Drive HQ 478) | 08:20 |
+
+## Applied-by — Teamwork (2026-12-12 08:20 EST, audit 16)
+| Lesson | Teamwork applied / not relevant (why) | Time |
+|---|---|---|
+| L-203 (Reviews, range row) | applied: t-017/BRIEF13 name every overwritten target row (6508/6516) individually, not the range | 08:20 |
+| L-204 | applied: gap-closed 8x4 credited as gaps only, plan-ready not claimed from it in t-017 | 08:20 |
+| L-205 | applied: no bare plan-ready number in t-017/audit16; scorer vs credited kept apart | 08:20 |
+| L-206 | not relevant: no cut-frame gap minting this lane; ordered Noema Applied-by row in t-017 | 08:20 |
+| L-207 | not relevant: no not-in-cut beat rows this lane; ordered Noema Applied-by row in t-017 | 08:20 |
+| L-208 | applied: duplicate r-088 x2 named as two bodies in BRIEF13/t-017, next-free rule ordered | 08:20 |
+| L-209 | not relevant: Teamwork measures no audio levels; no mono proxy used | 08:20 |
 ## Applied-by — Noema (2026-12-12 08:14 EST, rows 6417,6428,6429,6532,6533,6534,6535,6536,6462,6463,6464,6465,6500,6501)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
