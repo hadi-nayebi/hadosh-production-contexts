@@ -1,0 +1,218 @@
+[
+ {
+  "job_id": "CTXREV-0643",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B077.md",
+   "context/B089.md",
+   "context/B092.md",
+   "context/B092a.md",
+   "context/reports/REVIEW-CTXREV-0643.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6230.md"
+  ],
+  "lines_added": 114,
+  "lines_removed": 43,
+  "beat_bytes": {
+   "B077.md": [
+    83269,
+    83529
+   ],
+   "B089.md": [
+    44681,
+    44850
+   ],
+   "B092.md": [
+    58081,
+    63514
+   ],
+   "B092a.md": [
+    35606,
+    35961
+   ],
+   "REVIEW-CTXREV-0643.md": [
+    0,
+    1879
+   ]
+  },
+  "steps": [
+   "?/done: 20 gap lines closed B077/B053/B079a/B045 plan-ready, 5 reviews yes, L-193"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "Gap-closes B053/B079a/B045 11 gaps + B077 partial 4; reviews 5 flips; plan-ready 30\u219232/125; lessons L183-190 applied",
+  "enqueued_at": 1797076240.324036
+ },
+ {
+  "job_id": "FIX-B061-L66-L71-CONTRADICTION",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6425.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done: REVIEW-6425"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-6425",
+  "enqueued_at": 1797079066.8304565
+ },
+ {
+  "job_id": "FIX-B102-CUTFRAME-ROWS",
+  "author": "ravi",
+  "files": [
+   "context/B102.md",
+   "jobs/ctx/6436.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 35,
+  "beat_bytes": {
+   "B102.md": [
+    39674,
+    43110
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: B102 C-pass cut-frame rows: renderer story.py->recut.py beat188, arrow pale mint not gold, re-timed (alpha 691.33-691.91, travel 691.57-693.03, tag 692.89-693.73); gap :82 basis corrected, stays OPEN"
+  ],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B102 :200 borrow_timing corrected (double smoothstep), :196 five README cite :16->:19, gap :82 notes delay is ChatGPT code (still OPEN)",
+  "enqueued_at": 1797079091.95244
+ },
+ {
+  "job_id": "ATOM-B036-MOTION-INTERIOR-STOPS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6185.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: B036 sb/sbChip/sbBase/hbBase -> spline: 82 interior stops removed, 0 overshoot, queued for stage"
+  ],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "RESULT timestamp corrected to 07:38",
+  "enqueued_at": 1797079113.5518038
+ },
+ {
+  "job_id": "FIX-B061-STALE-PATCH-STAMPS",
+  "author": "ravi",
+  "files": [
+   "context/B061.md",
+   "jobs/ctx/6440.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 29,
+  "beat_bytes": {
+   "B061.md": [
+    50105,
+    50572
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "mark 2 stale B061 patch stamps superseded",
+  "enqueued_at": 1797079162.4895506
+ },
+ {
+  "job_id": "OBS-B023-ONSETS-REMEASURE",
+  "author": "ravi",
+  "files": [
+   "context/B023.md",
+   "jobs/ctx/6437.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 30,
+  "beat_bytes": {
+   "B023.md": [
+    18681,
+    20730
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B023 AUDIO: above onset CORRECTED 140.005->140.210 film (staging take 5 ms scan), below confirmed 143.935 (10 ms vs 5956), label leads recomputed, no sign change",
+  "enqueued_at": 1797079177.6973379
+ },
+ {
+  "job_id": "SYNC-MERGE-0739",
+  "author": "ravi",
+  "files": [
+   "context/B068.md",
+   "context/B080.md",
+   "context/B081.md",
+   "context/B082.md",
+   "context/B082c.md",
+   "context/B083.md",
+   "context/B086c.md",
+   "context/B086e.md",
+   "jobs/ctx/6435.md",
+   "jobs/ctx/6438.md",
+   "jobs/ctx/6439.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 91,
+  "beat_bytes": {
+   "B068.md": [
+    43760,
+    44236
+   ],
+   "B080.md": [
+    47020,
+    47269
+   ],
+   "B081.md": [
+    44212,
+    44394
+   ],
+   "B082.md": [
+    26318,
+    26498
+   ],
+   "B082c.md": [
+    35606,
+    35768
+   ],
+   "B083.md": [
+    36809,
+    36990
+   ],
+   "B086c.md": [
+    30233,
+    30587
+   ],
+   "B086e.md": [
+    27484,
+    27654
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 11 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0739",
+  "author": "ravi",
+  "files": [
+   "context/hub_cache.json"
+  ],
+  "lines_added": 80,
+  "lines_removed": 80,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

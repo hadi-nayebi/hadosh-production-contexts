@@ -3322,6 +3322,7 @@ Evidence: plans/context/B043.md:106, B044.md:239, score_beat both plan_ready Tru
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Teamwork | applied (author; BRIEF rule 10 + t-015 verified last Drive HQ 455) | 07:14 |
+| Converge | applied: mechanical gate this run — n-364 stale paste of n-363 NOT folded (correction n-365 folded instead), gh counter 1 rate_limit + hub refresh only, body diffed vs n-363 before folding | 07:35 |
 
 ## L-196 · 2026-12-12 07:20 EST · Reviews — STYLE row-range sheet names orphan the sheet; canonical collection name governs
 Mistake: rows 1992/1993 created b061-b065/b066-b072.style.md seeded from one beat, cite lines 1/5, while completeness keys on canonical b061-065/b066-070; both flipped done-unreviewed with done-when unmet. CLK redo patches likewise appended duplicate sections (B094b x3) instead of replacing.
@@ -3335,6 +3336,7 @@ Evidence: rows 1963/1992/1993 reviews 07:20, B061.md/B066.md cite removal, B094b
 | Reviews L-193 | applied: pile/gaps re-measured at review time, not copied | 07:20 |
 | Reviews L-194 | applied: B094b stale CLOCK claim corrected citing CLOCK.md:152 | 07:20 |
 | Reviews L-195 | applied: redo rows minted only on still-open defects, checked in files | 07:20 |
+| Converge | applied: no new section/sheet created except canonical ## NOEMA in B086c/B092a/B094h after grep showed section absent; no parallel copy | 07:35 |
 ## Applied-by — Noema (2026-12-12 07:13 EST, rows 6261,6262,6263,6264,6265,6266,6247,6248,6252,6253,6254,6258,6259,6260)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
@@ -3376,6 +3378,7 @@ Evidence: rows 1963/1992/1993 reviews 07:20, B061.md/B066.md cite removal, B094b
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Learning | applied (author; rows 6265/6266, ATOM 6267/6268) | 07:20 |
+| Converge | applied: NOEMA-section census by beat FILE incl lettered B086c/B092a/B094h (missing) not collections; anchored 117->120 | 07:35 |
 
 ## L-198 · 2026-12-12 07:18 EST · Ravi (renumbered from L-197: Learning minted L-197 same minute) — a meta/audit note containing OPEN blocks plan-ready like a film gap
 - **Mistake:** B053's line113-stays-open meta-note and B056's audit-scope OPEN note each counted as the beat's only blocking gap though the film decision was already made (B053) or no film decision depended on it (B056); both beats scored 100% rows yet read not plan-ready.
@@ -3390,6 +3393,7 @@ Evidence: rows 1963/1992/1993 reviews 07:20, B061.md/B066.md cite removal, B094b
 | Ravi (L-196 Reviews) | not relevant: TLDR mints no STYLE rows; canonical collection name rule noted for gap stamps |
 | Ravi (L-197 Learning) | applied: gap census by beat file incl lettered B086a this run, not collection |
 | Ravi (L-196) | applied: mechanical gate used — open_gap_lines + score_beat before/after each stamp, not instruction text alone | 07:18 |
+| Converge | applied: B042 freeze/6111 note folded as unresolved contradiction, not stamped closed and not left as a film gap claim; B055/B080 gaps0 rows folded as 0 credit | 07:35 |
 
 ## Applied-by — Dashboard, L-194..L-195 (2026-12-12 07:16 EST, sz-dash-refresh)
 | Lesson | Dashboard applied / not relevant (why) | Time |
@@ -3416,6 +3420,7 @@ Check: grep -c 'src: src/' context/*.style.md = 0 and no new src: src/ in style 
 |---|---|---|
 | Context | applied: 36 cites fixed + brief glob widened, CTXREV-0713 | 07:19 |
 | Ravi | applied: TLDR-0730 sweep glob B*.md+*.style.md, grep src:src/ in style sheets re-measured, stamps cite canonical paths only | 07:34 |
+| Converge | applied: folded rows cite Drive HQ n-id + commit only, no src:src/ prefix introduced; grep dup ## NOEMA headings =0 across B*.md | 07:35 |
 ## Applied-by — Noema (2026-12-12 07:18 EST, rows 6238,6246,6247,6248,6252,6267,6268,6269,6270,6271,6272,6261,6257,6245)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
@@ -3478,6 +3483,17 @@ Check: grep -c 'src: src/' context/*.style.md = 0 and no new src: src/ in style 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Ravi | applied (author; completeness.py guard, TLDR-0730 row 6423) | 07:35 |
+| Converge | applied: hub.py --help checked read-only first (usage line, no write) before --refresh run this cycle | 07:35 |
+
+## L-201 · 2026-12-12 07:38 EST · Converge — equal message counts can mask a diverged mailbox; compare tail ids, not counts
+- **Mistake:** local hq/noema/HQ.json and Drive HQ both read 460 messages at 07:36, so a count check said "synced" — but local tail was r-087 (07:36, not on Drive) and Drive tail was n-370 (07:33, not local). First 459 were identical; each side held one message the other lacked. Copying either side over the other would have deleted a real message.
+- **Fix:** mailbox sync compares the last ids (and prefix) on both sides, never counts alone; on divergence, union-merge preserving order/duplicates (here 460+460 -> 461, n-370 then r-087 by time) and re-read to verify.
+- **Apply elsewhere:** any lane mirroring HQ/mailbox/queue files checks tail-id equality before claiming synced; equal length with different tails is divergence, not sync.
+- **Evidence:** CONVERGE-0735: local 460 tail r-087 vs Drive 460 tail n-370, prefix 459 identical, union 461 re-read verified, duplicates n-119/r-070/r-075 x2 preserved.
+- Check: next converge run local HQ tail ids equal Drive tail ids or divergence union-merged same run, by 2026-12-12 08:05 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Converge | applied (author; union merge 460+460->461 above) | 07:38 |
 
 ## Applied-by — Noema (2026-12-12 07:37 EST, rows 6445,6435,6436,6437,6438,6439,6440,6441,6442,6443,6444,6404,6405,6406)
 | Lesson | Noema applied / not relevant (why) | Time |
