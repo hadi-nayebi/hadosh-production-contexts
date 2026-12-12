@@ -1357,3 +1357,4 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 - L-114 (2026-12-12 02:32 EST): CLK redo must compute BOTH neighbour edges in its own rows; deferring outgoing gap to next beat's pass = FAIL (1928), fix landed same batch, re-review by different worker. Applied-by: 1926-1935.
 - L-115 (2026-12-12 02:33 EST): verify-after-commit caught B068 clobber (pass=0 at 2e1fb6a despite PASS at 14e229a); HQ claim corrected, patch re-landed, row back to pending for different-worker re-review. Applied-by: 1926.
 - L-116 (2026-12-12 02:37 EST): CLK redo claiming CLOSED/gaps_closed=1 with no matching OPEN line under ## GAPS = FAIL (1928-1931,1933-1935); producers must close an actual GAPS line in-file or claim gaps_closed=0. Applied-by: 1926-1935.
+- L-117 (2026-12-12 02:38 EST): CLK producer with no closable OPEN GAPS line opens one with src and claims gaps_closed=0, never invents closure (1936 B079). Applied-by: 1936.
