@@ -3,14 +3,15 @@
   "b072-075a: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
   "SKEL-FIX-B073 (row 5326, 2026-12-12): B073 new Ravi take 6.1075 s (5.31 syl/s); B072->B073 speech gap 1.004 -> 0.650 s; B074/B075/B075a re-timed inside the fragment with equal speech gaps 0.596297 s up to the unchanged B076 onset 488.3675; fragment end 487.937 unchanged, no cross-fragment re-pin.",
   "SKEL-FIX-B074 (row 5327, 2026-12-12): B074 new Ravi take 5.061708 s (5.15 syl/s, was 5.42); B073->B074 speech gap 0.596 -> 0.650 s, B074->B075 0.596 -> 0.640 s; B074 start 473.089443 -> 473.313354; B074 end, B075+ and fragment end unchanged, no cross-fragment re-pin.",
-  "SKEL-FIX-B075a (row 5328, 2026-12-12): B075a new Ravi take 5.063000 s (5.13 syl/s, was 5.72 at -35 dB; REALCHECK gap 0.865 already 0.596 after row 5326); B075->B075a and B075a->B076 speech gaps 0.596/0.596 -> 0.289/0.289 s balanced between fixed neighbours (0.650 each needs B076+ chain shift, separate job); B075a start 483.77662 -> 483.544693; B075a end, B076+ and fragment end unchanged, no cross-fragment re-pin."
+  "SKEL-FIX-B075a (row 5328, 2026-12-12): B075a new Ravi take 5.063000 s (5.13 syl/s, was 5.72 at -35 dB; REALCHECK gap 0.865 already 0.596 after row 5326); B075->B075a and B075a->B076 speech gaps 0.596/0.596 -> 0.289/0.289 s balanced between fixed neighbours (0.650 each needs B076+ chain shift, separate job); B075a start 483.77662 -> 483.544693; B075a end, B076+ and fragment end unchanged, no cross-fragment re-pin.",
+  "ATOM-GAP-B071-B072 (row 6200, 2026-12-12): B071->B072 speech gap 4.314 s -> 0.650 s (-35 dB d=0.05, both voice modes; not a unit boundary: unit-12 = B071-B075a in plans/context/UNITS.md, cap 1.2 s). Silence was not intentional: staging B071/B072 are skeleton caption cards on black (no camera move, no hold, no music feature), and the cut's own B071->B072 gap is 1.02 s (plans/context/B071.md AUDIO/handoff_out); the 4.3 s came from B071's beat window outliving its re-timed take. Removed 3.664 s of film [454.660, 458.324) after the voice-b071 clip end (454.653) with time_insert.py --at 454.66 --delta -3.664; B072 and everything after moved -3.664 together (fragments, alts fork/rejoin, units, beats, captions = voice start - 2.133333, music re-filled by music_fill --write, duration); takes and wording untouched, never time-stretched."
  ],
  "beats": [
   {
    "id": "B072",
    "unit": "U05",
-   "start": 458.355667,
-   "end": 466.090854,
+   "start": 454.691667,
+   "end": 462.426854,
    "arc": "ARC-9",
    "written": {
     "narration": "From this distance, the individual homes almost overlap. We can trace their shared direction back to the same origin as the boats."
@@ -34,8 +35,8 @@
   {
    "id": "B073",
    "unit": "U05",
-   "start": 466.090854,
-   "end": 472.848354,
+   "start": 462.426854,
+   "end": 469.184354,
    "arc": "ARC-9",
    "written": {
     "narration": "The houseboat pointed us toward homes. The cutter has a different purpose. Where does the cutter's step point?"
@@ -59,8 +60,8 @@
   {
    "id": "B074",
    "unit": "U05",
-   "start": 472.848354,
-   "end": 478.475302,
+   "start": 469.184354,
+   "end": 474.811302,
    "arc": "ARC-9",
    "written": {
     "narration": "At the same starting point, the cutter's step points toward patrol. Its job explains the difference."
@@ -84,8 +85,8 @@
   {
    "id": "B075",
    "unit": "U05",
-   "start": 478.475302,
-   "end": 483.440219,
+   "start": 474.811302,
+   "end": 479.776219,
    "arc": "ARC-9",
    "written": {
     "narration": "The other boats give us steps of their own. Some point toward sport, others toward transport."
@@ -109,8 +110,8 @@
   {
    "id": "B075a",
    "unit": "U05",
-   "start": 483.440219,
-   "end": 488.972719,
+   "start": 479.776219,
+   "end": 485.308719,
    "arc": "ARC-9",
    "written": {
     "narration": "So even inside one category, like boats, smaller directions sort them into kinds."
@@ -145,8 +146,8 @@
      720
     ],
     "time": [
-     456.222334,
-     486.839386
+     452.558334,
+     483.175386
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -161,8 +162,8 @@
      720
     ],
     "time": [
-     456.472334,
-     464.207521
+     452.808334,
+     460.543521
     ],
     "why": "SKEL-B072: caption card = the approved words, on black, until picture layers land."
    },
@@ -177,8 +178,8 @@
      720
     ],
     "time": [
-     464.207521,
-     470.965021
+     460.543521,
+     467.301021
     ],
     "why": "SKEL-B073: caption card = the approved words, on black, until picture layers land."
    },
@@ -193,8 +194,8 @@
      720
     ],
     "time": [
-     470.965021,
-     476.591969
+     467.301021,
+     472.927969
     ],
     "why": "SKEL-B074: caption card = the approved words, on black, until picture layers land."
    },
@@ -209,8 +210,8 @@
      720
     ],
     "time": [
-     476.591969,
-     481.556886
+     472.927969,
+     477.892886
     ],
     "why": "SKEL-B075: caption card = the approved words, on black, until picture layers land."
    },
@@ -225,8 +226,8 @@
      720
     ],
     "time": [
-     481.556886,
-     487.089386
+     477.892886,
+     483.425386
     ],
     "why": "SKEL-B075a: caption card = the approved words, on black, until picture layers land."
    }
@@ -290,8 +291,8 @@
     "id": "voice-b072",
     "asset": "ravi-b072",
     "time": [
-     458.605667,
-     466.005959
+     454.941667,
+     462.341959
     ],
     "gain": 0.891,
     "why": "B072 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -305,8 +306,8 @@
     "id": "voice-b073",
     "asset": "ravi-b073",
     "time": [
-     466.340854,
-     472.448354
+     462.676854,
+     468.784354
     ],
     "gain": 0.891,
     "why": "B073 line, Ravi placeholder (SKEL-FIX-B073 row 5326: new same-words take, 5.31 syl/s speech-only at -35 dB), clip start = B072 speech end + 0.650 s gap, take lead 0; beat start = clip - 0.25. Gain = -1 dB rule.",
@@ -320,8 +321,8 @@
     "id": "voice-b074",
     "asset": "ravi-b074",
     "time": [
-     473.098354,
-     478.160062
+     469.434354,
+     474.496062
     ],
     "gain": 0.891,
     "why": "B074 line, Ravi placeholder (SKEL-FIX-B074 row 5327: new same-words take tts --speed 112, 5.15 syl/s speech-only at -35 dB, lead/trail 0), clip start = B073 speech end 472.913354 + 0.650 s gap; beat start = clip - 0.25; clip end leaves 0.640053 s to the unchanged B075 onset 479.265115. Gain = -1 dB rule.",
@@ -335,8 +336,8 @@
     "id": "voice-b075",
     "asset": "ravi-b075",
     "time": [
-     478.725302,
-     483.454885
+     475.061302,
+     479.790885
     ],
     "gain": 0.891,
     "why": "B075 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule. SKEL-FIX-B073: re-timed +0.449635 s, speech gap before = 0.596297 s (B073 re-take absorbed inside b072-075a; B076 onset unchanged).",
@@ -350,8 +351,8 @@
     "id": "voice-b075a",
     "asset": "ravi-b075a",
     "time": [
-     483.690219,
-     488.753219
+     480.026219,
+     485.089219
     ],
     "gain": 0.891,
     "why": "B075a line, Ravi placeholder (SKEL-FIX-B075a row 5328: new same-words take tts --speed 116, 5.13 syl/s speech-only at -35 dB, lead/trail 0), clip centred between fixed neighbours B075 speech end 483.505219 and B076 onset 489.147167: speech gaps 0.289474 s in/out (0.650 each unreachable in-fragment, needs B076+ shift +0.721 s, separate job); beat start = clip - 0.25. Gain = -1 dB rule. SKEL-FIX-B075a-R (row 6001, 2026-12-12): clip moved +0.360526 s to [484.155219, 489.218219] so gaps B075->B075a and B075a->B076 are 0.650/0.650 s (-35 dBFS d=0.05); B076+ shifted +0.721052 s across later fragments, alts, units, duration. No re-take, no stretch.",

@@ -8,8 +8,8 @@
   {
    "id": "B095",
    "unit": "U08",
-   "start": 717.753618,
-   "end": 724.723618,
+   "start": 714.089618,
+   "end": 721.059618,
    "arc": "ARC-15",
    "written": {
     "narration": "The boat crossed the lake. Now the boat has done something. A direction for that sentence has to carry the crossing too."
@@ -33,8 +33,8 @@
   {
    "id": "B096",
    "unit": "U08",
-   "start": 724.723618,
-   "end": 731.549763,
+   "start": 721.059618,
+   "end": 727.885763,
    "arc": "ARC-15",
    "written": {
     "narration": "Add a few words and we learn it crossed before dawn to bring the keeper home. That one crossing now has a purpose."
@@ -58,8 +58,8 @@
   {
    "id": "B097",
    "unit": "U08",
-   "start": 731.549763,
-   "end": 740.13591,
+   "start": 727.885763,
+   "end": 736.47191,
    "arc": "ARC-15",
    "written": {
     "narration": "A lantern was waiting on the far shore. The keeper saw it and knew where to land. The three sentences together tell us how the keeper got home."
@@ -83,8 +83,8 @@
   {
    "id": "B097a",
    "unit": "U08",
-   "start": 740.13591,
-   "end": 748.45991,
+   "start": 736.47191,
+   "end": 744.79591,
    "arc": "ARC-15",
    "written": {
     "narration": "Tell the same story with different sentences, and it lands in the same place. Even what you type to a model, your prompt, becomes a direction."
@@ -108,8 +108,8 @@
   {
    "id": "B099",
    "unit": "U08",
-   "start": 748.45991,
-   "end": 756.529868,
+   "start": 744.79591,
+   "end": 752.865868,
    "arc": "ARC-15",
    "written": {
     "narration": "In one line, the book is about somebody finding the way home. Each sentence adds a direction, and together they carry the whole journey."
@@ -144,8 +144,8 @@
      720
     ],
     "time": [
-     715.620285,
-     754.396535
+     711.956285,
+     750.732535
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -160,8 +160,8 @@
      720
     ],
     "time": [
-     715.870285,
-     722.940243
+     712.206285,
+     719.276243
     ],
     "why": "SKEL-B095: caption card = the approved words, on black, until picture layers land."
    },
@@ -176,8 +176,8 @@
      720
     ],
     "time": [
-     722.940243,
-     729.77816
+     719.276243,
+     726.11416
     ],
     "why": "SKEL-B096: caption card = the approved words, on black, until picture layers land."
    },
@@ -192,8 +192,8 @@
      720
     ],
     "time": [
-     729.77816,
-     738.252577
+     726.11416,
+     734.588577
     ],
     "why": "SKEL-B097: caption card = the approved words, on black, until picture layers land."
    },
@@ -208,8 +208,8 @@
      720
     ],
     "time": [
-     738.252577,
-     746.702348
+     734.588577,
+     743.038348
     ],
     "why": "SKEL-B097a: caption card = the approved words, on black, until picture layers land."
    },
@@ -224,8 +224,8 @@
      720
     ],
     "time": [
-     746.702348,
-     754.646535
+     743.038348,
+     750.982535
     ],
     "why": "SKEL-B099: caption card = the approved words, on black, until picture layers land."
    }
@@ -289,8 +289,8 @@
     "id": "voice-b095",
     "asset": "ravi-b095",
     "time": [
-     718.003618,
-     724.523243
+     714.339618,
+     720.859243
     ],
     "gain": 0.891,
     "why": "B095 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -304,8 +304,8 @@
     "id": "voice-b096",
     "asset": "ravi-b096",
     "time": [
-     725.073576,
-     731.261493
+     721.409576,
+     727.597493
     ],
     "gain": 0.891,
     "why": "B096 line, Ravi placeholder, SKEL-FIX-B096: onset = B095 speech end 726.186958 + 0.650 gap (new take lead 0). Gain = -1 dB rule.",
@@ -319,8 +319,8 @@
     "id": "voice-b097",
     "asset": "ravi-b097",
     "time": [
-     731.911493,
-     739.860201
+     728.247493,
+     736.196201
     ],
     "gain": 0.891,
     "why": "B097 line, Ravi placeholder, SKEL-FIX-B097 re-pin: new take lead 0, onset 733.538730 = B096 speech end 733.024875 + 0.514 gap, speech end 741.434458 leaves 0.514 gap to B097a onset 741.948313 (B096/B097a/B099 window fixed, gaps balanced, both <=0.8). Gain = -1 dB rule.",
@@ -334,8 +334,8 @@
     "id": "voice-b097a",
     "asset": "ravi-b097a",
     "time": [
-     740.38591,
-     748.259743
+     736.72191,
+     744.595743
     ],
     "gain": 0.891,
     "why": "B097a line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -349,8 +349,8 @@
     "id": "voice-b099",
     "asset": "ravi-b099",
     "time": [
-     748.835681,
-     756.345056
+     745.171681,
+     752.681056
     ],
     "gain": 0.891,
     "why": "B099 line, Ravi placeholder, SKEL-FIX-B099 re-pin: onset = B097a speech end 749.676771 + 0.650 gap, speech end 757.836146 leaves 0.615 gap to B102 onset 758.451188. Gain = -1 dB rule.",
