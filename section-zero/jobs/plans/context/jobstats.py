@@ -84,6 +84,20 @@ res['missing_producer_report_ids'] = _missing_rep[:20]
 # REV-1443 RETURN: no-diff GAPCLOSE (row 7035 Target: none, gaps_open already 0) counted, never credited.
 _noop=[j.get('id') for j in jobs if j.get('status')=='done-unreviewed' and str(j.get('id','')).startswith('GAPCLOSE') and j.get('_target_none')]
 res['noop_gapclose']=len(_noop); res['noop_gapclose_ids']=_noop[:20]
+# REV-1613 RETURN: stale-evidence in Unit1 consolidation recurred 4 runs (L-286/L-295/L-299/L-304 class):
+# evidence saying a check is "running" when its file already exists, or citing a superseded fresh_check.
+import glob as _glob
+_stale=[]
+try:
+    _cons=json.load(open(os.path.join(os.path.dirname(os.path.dirname(D.rstrip('/'))),'context','units','unit-01','consolidation.json')))
+    _checks=sorted(_glob.glob(os.path.join(os.path.dirname(os.path.dirname(D.rstrip('/'))),'context','units','unit-01','comic_test','v7','fresh_check_*.md')))
+    _newest=os.path.basename(_checks[-1]) if _checks else ''
+    for _it in _cons.get('items',[]):
+        _ev=str(_it.get('evidence',''))
+        if 'running' in _ev and _newest and _newest in _ev: _stale.append(_it.get('id')+':running-but-landed:'+_newest)
+        elif _newest and 'fresh_check' in _ev and _newest not in _ev: _stale.append(_it.get('id')+':cites-old-check,newest='+_newest)
+except Exception as _e: _stale=['error:'+str(_e)[:60]]
+res['unit1_stale_evidence']=len(_stale); res['unit1_stale_evidence_ids']=_stale[:20]
 res['effective'] = sum(1 for r in rev if r['effective'] == 'yes')
 res['wrong'] = sum(num(r.get('wrong') or r.get('verified_wrong')) for r in rev)
 res['checked'] = res['wrong'] + sum(num(r.get('ok') or r.get('verified_ok')) for r in rev)

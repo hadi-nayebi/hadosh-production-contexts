@@ -1,0 +1,204 @@
+[
+ {
+  "job_id": "TLDR-1607",
+  "author": "ravi",
+  "files": [
+   "context/B102.md",
+   "context/reports/REVIEW-TLDR-1607.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B102.md": [
+    71007,
+    71031
+   ],
+   "REVIEW-TLDR-1607.md": [
+    0,
+    298
+   ]
+  },
+  "steps": [
+   "?/done: L-307 + HQ ack + rowmint offset + stage_inbox error lines + NOEMA_NEXT"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review TLDR-1607 (REV-1613)",
+  "enqueued_at": 1797110325.5770178
+ },
+ {
+  "job_id": "LAYER-B052-3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3189.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B052-3 no-change: B052 has no camera move distinct from origin recede (cut bbox identical, B052.md:102/157/220); static camera in 8a6ae2c5 already correct, no enqueue",
+  "enqueued_at": 1797110444.3612251
+ },
+ {
+  "job_id": "LAYER-B086-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-LAYER-B086-1.md",
+   "jobs/ctx/3415.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-LAYER-B086-1.md": [
+    0,
+    345
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review LAYER-B086-1 (REV-1613)",
+  "enqueued_at": 1797110488.5747423
+ },
+ {
+  "job_id": "GAPCLOSE-B054-1510",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-GAPCLOSE-B054-1510.md",
+   "jobs/ctx/7109.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-GAPCLOSE-B054-1510.md": [
+    0,
+    292
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/reviewed-ineffective: review GAPCLOSE-B054-1510 (REV-1613)",
+  "enqueued_at": 1797110490.7930515
+ },
+ {
+  "job_id": "REVIEW-1413",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-REVIEW-1413.md",
+   "jobs/ctx/7023.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-REVIEW-1413.md": [
+    0,
+    216
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REVIEW-1413 (REV-1613)",
+  "enqueued_at": 1797110493.6719823
+ },
+ {
+  "job_id": "TEAMWORK-INBOX-TMP-1615",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit32 bookkeeping: TEAMWORK_AUDIT entry, L-310 + applied rows L-304..L-309, duplicate L-308 renumbered L-311",
+  "enqueued_at": 1797110494.7918446
+ },
+ {
+  "job_id": "GAPCLOSE-1413-A",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-GAPCLOSE-1413-A.md",
+   "jobs/ctx/7029.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-GAPCLOSE-1413-A.md": [
+    0,
+    244
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review GAPCLOSE-1413-A (REV-1613)",
+  "enqueued_at": 1797110496.747627
+ },
+ {
+  "job_id": "UPDF-V7-P10P14-1613",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py",
+   "context/units/unit-01/consolidation.json",
+   "context/units/unit-01/review-v7-reviews.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/7775.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "review-v7-reviews.md": [
+    830,
+    1464
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "review UPDF-V7-P10P14-1613 (REV-1613)",
+  "enqueued_at": 1797110498.3804517
+ },
+ {
+  "job_id": "SYNC-MERGE-1623",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3190.md",
+   "jobs/ctx/5233.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1623",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    4082,
+    4614
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

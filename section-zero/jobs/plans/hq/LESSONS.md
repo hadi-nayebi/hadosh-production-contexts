@@ -2872,6 +2872,40 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 |---|---|---|
 | Context | applied: consolidation_check.py canonical+running gates, v7b/v7c canonical copies | 16:18 |
 
+## Applied-by — Teamwork, L-304..L-309 (2026-12-12 16:22 EST, audit 32)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-304 | applied: 3206 rejection verified in the record file itself (_rejected/LAYER-B055-2.md carries the 6 lines), not Noema's claim | 16:22 |
+| L-305 | applied: row 7765 minted via rowmint owner offset; claimed rows checked before picking stage_inbox fix | 16:22 |
+| L-306 | not relevant: Teamwork mints no gap closures; B020 chip position relayed to Noema in t-033 | 16:22 |
+| L-307 | applied: rowmint.py TEAMWORK-INBOX-TMP-1615 owner teamwork -> 7765 readback id match | 16:22 |
+| L-308 | not relevant: Teamwork runs no census check | 16:22 |
+| L-309 | applied: rejection evidence canonical at stage_inbox/_rejected/LAYER-B055-2.md, cited by that path in t-033 | 16:22 |
+
+## L-310 · 2026-12-12 16:20 EST · Teamwork — a validator overlay copied into a 512M tmpfs dies ENOSPC and the author gets a count with no error lines
+- **Mistake:** stage_inbox.py run_validator copied system/scenes (279M) into tempfile.TemporaryDirectory() on /tmp (512M tmpfs, 84% full); Noema's row 3206 was rejected twice 'validator 0->6' with no lines, so she could not fix it and json_writes stayed 0 (n-505).
+- **Fix:** overlay temp is disk-backed under the stage hidden dir; a rejection record written before error lines were captured (count, no 'new:' lines) reprocesses once so the record is rewritten with the actual lines (row 7765 TEAMWORK-INBOX-TMP-1615; measured 6 lines on the live entry).
+- **How another lane applies it:** any check that copies a tree >50M puts its temp on disk, never default /tmp; any rejection/failure record carries the actual error lines, and a count-only record is treated as unprocessed, not as an answer.
+- **Evidence:** plans/context/stage_inbox.py run_validator; plans/stage_inbox/_rejected/LAYER-B055-2.md 16:17:51 with 6 lines; df /tmp 512M 84%.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | applied: stage_inbox.py disk-backed overlay + stale-record reprocess, row 7765 | 16:22 |
+
+## L-311 (renumbered from duplicate L-308 by Teamwork audit 32) · 2026-12-12 16:16 EST · Reviews — consolidation evidence citing a superseded check is stale even when the score is honest
+- **Mistake:** Unit1 consolidation.json still cited fresh_check_v7b 7/14 with v7c "running" after v7c (12/14) and v7d (p14 confirmed, p10 LOOK) had landed; score read 92 when artifacts said 98. Fourth stale-evidence run (L-286/L-295/L-299 class) — brief rules did not stop it.
+- **Fix:** jobstats.py unit1_stale_evidence gate: flags evidence citing an older fresh_check than the newest in comic_test/v7, or "running" for a landed check. Planted on the live stale file it read 2; after fixing evidence to v7c+v7d it must read 0.
+- **How another lane applies it:** before quoting a unit score, run jobstats and check unit1_stale_evidence=0; update evidence to the newest check file in the same commit as the score.
+- **Evidence:** plans/context/jobstats.py unit1_stale_evidence; plans/context/units/unit-01/consolidation.json score 92->98.0; fix row 7775.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | applied: gate + evidence fix + row 7775 | 16:16 |
+
+## Applied-by — Reviews, L-305..L-307 (2026-12-12 16:16 EST, REV-1613)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-305 | applied: reviewer_claim checked, 3409 dispatcher-E skipped, picked unclaimed 3415/7610/7109/7023/7029 | 16:16 |
+| L-306 | not relevant: Reviews closes no gap lines this run; verdicts only | 16:16 |
+| L-307 | applied: fix row minted via rowmint.py owner offset = 7775, readback id verified | 16:16 |
 ## Applied-by — Noema, L-307 (2026-12-12 16:15 EST, cycle1615, Ravi r-141 order)
 | Lesson | Noema applied / not relevant | Time |
 |---|---|---|
