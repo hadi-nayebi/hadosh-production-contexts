@@ -28,7 +28,7 @@
   1280,
   720
  ],
- "duration": 802.519201,
+ "duration": 801.47691,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -1810,7 +1810,7 @@
     "B094j"
    ],
    "start": 615.450887,
-   "end": 718.46968,
+   "end": 718.218618,
    "theme_rules": {
     "motion_style": "panel-based: word chips combine, arrows fan and sum",
     "entrance_ease": "unspecified in sources",
@@ -1971,8 +1971,8 @@
     "B095",
     "B109"
    ],
-   "start": 718.46968,
-   "end": 802.519201,
+   "start": 718.218618,
+   "end": 801.47691,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -15388,7 +15388,7 @@
      45,
      62
     ],
-    "at": 718.9916,
+    "at": 718.7405,
     "cue": {
      "out_from": 714.7854,
      "in_s": 0.01,
@@ -15396,24 +15396,24 @@
      "onset_s": 0.271896
     },
     "seam": -0.048,
-    "why": "cue: bar 45 downbeat ON voice-b095 voice onset (718.992 s; B095 beat start 718.470); outgoing bar 38 fades from its downbeat 714.785 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
+    "why": "cue: bar 45 downbeat ON voice-b095 voice onset (718.741 s; B095 beat start 718.219); outgoing bar 38 fades from its downbeat 714.785 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
    },
    {
     "bars": [
      69,
      74
     ],
-    "at": 782.5269,
+    "at": 782.2758,
     "xfade_beats": 2,
     "seam": -0.197,
-    "why": "anchor: bar 69 on (end) (802.519 s, downbeat -19.992 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
+    "why": "anchor: bar 69 on (end) (801.477 s, downbeat -19.201 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 802.519,
-   "closing_downbeat_s": 803.705
+   "end_s": 801.477,
+   "closing_downbeat_s": 803.454
   }
  },
  "spaces": {
