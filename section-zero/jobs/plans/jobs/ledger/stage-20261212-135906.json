@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B048-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B048-1 split skel-black-b046-050 at B048 edges so the settled shared space (b036-world+b039-map-halo+b039-map) shows through B048; B047/B049-B050 black unchanged; B048 l",
+  "files": [
+   "system/scenes/section-zero/b046-050.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "25a2e5f96760fe3e49ec9e36b0a4a8869554c6d2"
+ }
+]

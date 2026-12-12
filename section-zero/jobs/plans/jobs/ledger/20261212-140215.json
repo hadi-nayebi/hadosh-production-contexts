@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-135906.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 25a2e5f ledger (1 jobs)",
+  "enqueued_at": 1797101946.0208828
+ },
+ {
+  "job_id": "LAYER-B058-1",
+  "author": "ravi",
+  "files": [
+   "context/B058.md",
+   "jobs/ctx/3223.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B058.md": [
+    93457,
+    94329
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B058 void background layer landed via stage queue 1797102034357-LAYER-B058-1; validator 0 errors, identity identical, luma 5.949->13.110",
+  "enqueued_at": 1797102068.0437708
+ },
+ {
+  "job_id": "SYNC-MERGE-1402",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3313.md",
+   "jobs/ctx/3361.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1402",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-01/comic_test/v4h/media-generation-c05-v4h-1797101921.json",
+   "context/units/unit-01/comic_test/v4h/media-generation-c06-v4h-1797101921.json",
+   "context/units/unit-01/comic_test/v4h/media-generation-c09-v4h-1797101921.json",
+   "context/units/unit-01/comic_test/v4h/media-generation-c11-v4h-1797101921.json"
+  ],
+  "lines_added": 101,
+  "lines_removed": 77,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
