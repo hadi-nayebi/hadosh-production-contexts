@@ -62,6 +62,107 @@ def ptime(s):
     return None
 
 
+SECT_COUNTED = {"CLOCK", "EVENTS", "STABLE", "PROPOSED", "PICTURE", "HADI", "CONCEPTS", "AUDIO", "ASSETS", "HANDOFF"}
+BSNAP = os.path.join(HERE, "completeness_beats.jsonl")
+SKEL_BATCHES = ["b040-045", "b046-050", "b051-055", "b056-060", "b061-065", "b066-071", "b072-075a", "b076-080",
+                "b081-082d", "b083-086a", "b086b-087", "b088-092b", "b093-094d", "b094e-094j", "b095-099", "b102-109"]
+
+
+def bkey(b):
+    m = re.match(r"[Bb](\d+)([a-z]*)", b or "")
+    return (int(m.group(1)), m.group(2)) if m else (0, "")
+
+
+def batch_of(beat):
+    k = bkey(beat)
+    for name in SKEL_BATCHES:
+        a, b = name[1:].split("-")
+        if bkey("B" + a) <= k <= bkey("B" + b):
+            return name
+    return beat
+
+
+def collapse_skel(rows):
+    out, groups = [], {}
+    for x in rows:
+        if x["fam"] == "SKEL":
+            groups.setdefault(batch_of(x["beat"]), []).append(x)
+        else:
+            out.append(x)
+    for name, xs in groups.items():
+        y = dict(max(xs, key=lambda z: z["t"]))
+        y["id"], y["beat"], y["batch_jobs"] = "SKEL-" + name, "", len(xs)
+        out.append(y)
+    return out
+
+
+def count_status(st):
+    n = 0
+    for p in glob.glob(os.path.join(JOBS, "*.md")):
+        d = fm(p)
+        if d and d.get("status") == st:
+            n += 1
+    return n
+
+
+def live_completeness():
+    import completeness as C
+    files = [f for f in glob.glob(os.path.join(HERE, "B*.md")) if re.match(r"B\d", os.path.basename(f)) and "-ALT-" not in f]
+    ds = [C.detail(f) for f in files]
+    req = {}
+    for k in C.REQS:
+        ap = [d for d in ds if d["met"][k] is not None]
+        req[k] = round(100.0 * sum(1 for d in ap if d["met"][k]) / len(ap), 1) if ap else None
+    now = dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M")
+    per = {d["beat"]: sum(1 for v in d["met"].values() if v) for d in ds}
+    last = None
+    if os.path.exists(BSNAP):
+        with open(BSNAP) as f:
+            for line in f:
+                last = line
+    if not last or json.loads(last).get("t") != now:
+        with open(BSNAP, "a") as f:
+            f.write(json.dumps({"t": now, "met": per}) + "\n")
+    return {"overall": round(sum(d["score"] for d in ds) / len(ds), 1), "req_overall": req,
+            "plan_ready": sum(1 for d in ds if d["plan_ready"]), "all_rows_met": sum(1 for d in ds if not any(v is False for v in d["met"].values()))}
+
+
+def beat_snapshots(now):
+    out = []
+    if os.path.exists(BSNAP):
+        for line in open(BSNAP):
+            try:
+                j = json.loads(line)
+                out.append((ptime(j["t"]), j["met"]))
+            except (ValueError, KeyError):
+                pass
+    return [o for o in out if o[0]]
+
+
+def outcome(x, snaps):
+    """landed = a line tagged with this job id sits in a section completeness.py reads;
+    moved = the beat's met-row count rose between the last snapshot before start and the first after finish
+    (None when no bracketing snapshots exist — snapshots started 2026-12-11 21:58)."""
+    landed, moved = False, None
+    beat = x.get("beat")
+    p = os.path.join(HERE, beat + ".md") if beat else None
+    if p and os.path.exists(p) and x.get("id"):
+        cur = None
+        for ln in open(p, encoding="utf-8", errors="replace"):
+            if ln.startswith("## "):
+                cur = re.sub(r"[^A-Z]", "", (ln[3:].split() or [""])[0].upper())
+            elif (cur in SECT_COUNTED or (cur == "TX" and x.get("fam") == "TX")) and x["id"] in ln and ln.strip().startswith(("-", "|")):
+                landed = True
+                break
+    if beat and snaps:
+        st = x.get("start") or (x["t"] - dt.timedelta(minutes=5))
+        before = [m for t, m in snaps if t <= st]
+        after = [m for t, m in snaps if t >= x["t"]]
+        if before and after and beat in before[-1] and beat in after[0]:
+            moved = after[0][beat] > before[-1][beat]
+    return {"landed": landed, "moved": moved}
+
+
 def main():
     now = dt.datetime.now(TZ)
     midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
@@ -91,10 +192,24 @@ def main():
         except (TypeError, ValueError):
             pass
         fam = (d.get("family") or "?").upper()
-        rows.append({"t": t, "fam": fam, "tier": d.get("tier") or "-", "owner": d.get("owner") or "-",
+        st = None
+        ms_ = re.match(r"(\d{1,2}):(\d{2})", str(rv.get("start") or ""))
+        if ms_:
+            st = t.replace(hour=int(ms_.group(1)), minute=int(ms_.group(2)))
+            if st > t:
+                st -= dt.timedelta(days=1)
+        rows.append({"id": d.get("id") or os.path.basename(p)[:-3], "beat": str(d.get("beat") or "").strip('"'),
+                     "start": st, "t": t, "fam": fam, "tier": d.get("tier") or "-", "owner": d.get("owner") or "-",
                      "stage": d.get("stage") or "-", "eff": eff, "min": mins,
                      "build": fam in {"PLAN", "EXEC", "EXECUTE", "VERIFY", "SKEL", "ATOM", "PLAN-ATOM", "RECIPE"}
                      or (d.get("stage") in {"plan", "execute", "verify"})})
+
+    # FIX-2155-5: SKEL = 16 batch commits, not 85 jobs (85 landing at once inflated speed)
+    rows = collapse_skel(rows)
+    # FIX-2155-2: tool-computed OUTCOME per job (not reviewer-counted)
+    snaps = beat_snapshots(now)
+    for x in rows:
+        x.update(outcome(x, snaps))
 
     def stats(since, until=now):
         r = [x for x in rows if since <= x["t"] <= until]
@@ -110,7 +225,14 @@ def main():
             own[x["owner"]] = own.get(x["owner"], 0) + 1
         revn = [x for x in r if x["fam"] == "REVIEW-N"]
         eff_rate = (len(eff) / len(rev)) if rev else None
-        return {"review_n_done": len(revn), "review_n_old_rows_effective": sum(x["eff"] == "yes" for x in revn),
+        own_r = [x for x in r if x["fam"] not in ("REVIEW-N",) and not x["fam"].startswith("REVIEW")]
+        known = [x for x in own_r if x["moved"] is not None]
+        oc = {"jobs": len(own_r),
+              "landed_in_counted_section_pct": round(100 * sum(x["landed"] for x in own_r) / len(own_r)) if own_r else None,
+              "moved_a_row_pct": round(100 * sum(1 for x in known if x["moved"]) / len(known)) if known else None,
+              "moved_known_n": len(known),
+              "no_outcome": sum(1 for x in own_r if not x["landed"] and not x["moved"])}
+        return {"outcome": oc, "review_n_done": len(revn), "review_n_old_rows_effective": sum(x["eff"] == "yes" for x in revn),
                 "effective_speed_per_hour": round(len([x for x in r if x["fam"] != "REVIEW-N"]) / hrs * eff_rate, 1) if eff_rate is not None else None,
                 "finished": len(r), "per_hour": round(len(r) / hrs, 1), "reviewed": len(rev),
                 # FIX-2136 (Hadi 21:33): how much of what finished has a reviewer verdict at all
@@ -121,7 +243,8 @@ def main():
                 "families": dict(sorted(fams.items(), key=lambda kv: -kv[1])[:8]),
                 "tiers": tiers, "owners": own}
 
-    out = {"generated": now.strftime("%Y-%m-%d %H:%M %Z"), "windows": {k: stats(v) for k, v in wins.items()}}
+    out = {"generated": now.strftime("%Y-%m-%d %H:%M %Z"), "windows": {k: stats(v) for k, v in wins.items()},
+           "machine_checked_not_done": count_status("machine-checked")}
     hours = []
     for i in range(6, 0, -1):
         a = (now - dt.timedelta(hours=i)).replace(minute=0, second=0, microsecond=0) + dt.timedelta(hours=1)
@@ -134,7 +257,7 @@ def main():
     # completeness snapshot + deltas
     comp = {}
     try:
-        c = json.load(open(os.path.join(HERE, "COMPLETENESS.json")))
+        c = live_completeness()   # FIX-2155-1: recompute now; COMPLETENESS.json was up to 30 min stale
         comp = {"t": now.strftime("%Y-%m-%d %H:%M"), "overall": c.get("overall"), "req": c.get("req_overall"),
                 "plan_ready": c.get("plan_ready"), "all_rows_met": c.get("all_rows_met")}
         hist = []
@@ -170,6 +293,10 @@ def main():
                                          for r in (comp["req"] or {})}}
             else:
                 deltas[k] = None
+        for k in ("1h", "3h"):
+            if deltas.get(k):
+                n = out["windows"][k]["finished"]
+                deltas[k]["pts_per_100_jobs"] = round(100 * deltas[k]["overall_pts"] / n, 2) if n else None
         comp["deltas"] = deltas
         comp["history_points"] = len(hist)
     except Exception as e:  # report, never invent
