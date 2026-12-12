@@ -1,0 +1,64 @@
+[
+ {
+  "job_id": "LAYER-B045-1",
+  "author": "ravi",
+  "files": [
+   "context/B045.md",
+   "jobs/ctx/3145.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B045.md": [
+    65240,
+    66585
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B045 space declared settled flower in staging (queue 1797100503619-LAYER-B045-1); row done-unreviewed + B045 applied note",
+  "enqueued_at": 1797100542.4186451
+ },
+ {
+  "job_id": "SYNC-MERGE-1338",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3151.md",
+   "jobs/ctx/3205.md",
+   "jobs/ctx/3284.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1338",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/hub_cache.json",
+   "context/units/unit-01/build_pdf_ravi.py",
+   "context/units/unit-01/build_pdf_ravi_v2.py",
+   "context/units/unit-01/comic_test/RETENTION.md",
+   "context/units/unit-01/consolidation.json",
+   "context/units/unit-01/consolidation_v2.json"
+  ],
+  "lines_added": 584,
+  "lines_removed": 162,
+  "beat_bytes": {
+   "RETENTION.md": [
+    0,
+    6233
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

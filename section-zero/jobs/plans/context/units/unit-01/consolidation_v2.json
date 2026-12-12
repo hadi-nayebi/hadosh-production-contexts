@@ -1,0 +1,18 @@
+{
+ "unit": "unit-01",
+ "version": "v2",
+ "eta_final_est": "~14:45 EST",
+ "eta_note": "estimate; excludes Hadi approval",
+ "items": [
+  {"id": "frames", "label": "Frames from our own player", "weight": 15, "done": 1.0, "evidence": "groundtruth/v1/p01-p14.jpg + INDEX.csv"},
+  {"id": "words", "label": "Balloon words exact (JSON = audio)", "weight": 10, "done": 1.0, "evidence": "captions.json speech-to-text; v2 fixed B007 balloons"},
+  {"id": "fresh_check", "label": "Every frame checked vs its panel by a fresh look", "weight": 10, "done": 0.0, "evidence": "pending fresh-worker check"},
+  {"id": "description", "label": "Every line: real spoken time + what moves", "weight": 15, "done": 1.0, "evidence": "desc_v2.json from captions.json + TIMELINE.md"},
+  {"id": "clock", "label": "One clock (screen vs JSON times)", "weight": 10, "done": 0.3, "evidence": "documented in appendix; not yet reconciled in JSON"},
+  {"id": "comic", "label": "Comic-style restyle tested + applied", "weight": 15, "done": 0.0, "evidence": "not started"},
+  {"id": "collage", "label": "Final pages as a real comic collage", "weight": 10, "done": 0.0, "evidence": "not started"},
+  {"id": "noema", "label": "Noema independent cross-check", "weight": 5, "done": 0.0, "evidence": "not started"},
+  {"id": "b007", "label": "B007 wording settled by Hadi", "weight": 5, "done": 1.0, "evidence": "Hadi revert 2026-12-11 02:35 is what plays now (Ravi voice until clone take)"},
+  {"id": "approval", "label": "Hadi approval", "weight": 5, "done": 0.0, "evidence": "after final"}
+ ]
+}
