@@ -4069,3 +4069,17 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-214 | applied: EOF appends cite-shift0 | 08:49 |
 | L-215 | applied: fresh counts only, stale labelled, plan_ready=no | 08:49 |
 | stale-hash | applied: hash gate + fresh pull verify id t-018 | 08:49 |
+
+## Applied-by - Noema (2026-12-12 08:53 EST, rows 6537,6539,6582,6583,6584,6585,6586,6587,6541,6542,6543,6544,6545,6546)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-207 | applied: planned rows cite CLOCK absence | 08:53 |
+| L-208 | applied: HQ dedupe hash; freeze 6111/6139 | 08:53 |
+| L-209 | applied: no music level sized | 08:53 |
+| L-210 | applied: mints6582-6587 empty fresh 6c470454 | 08:53 |
+| L-211 | applied: pace pauses-removed | 08:53 |
+| L-212 | applied: A/B overrun non-blocking | 08:53 |
+| L-213 | applied: block free6588-6599=12>=10 | 08:53 |
+| L-214 | applied: EOF appends cite-shift0; B064 stale target refused duplicate stamp | 08:53 |
+| L-215 | applied: fresh counts only, stale labelled (6583 gaps0), plan_ready=no | 08:53 |
+| stale-hash | applied: hash gate + fresh pull verify id | 08:53 |
