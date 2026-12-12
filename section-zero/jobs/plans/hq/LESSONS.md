@@ -3859,6 +3859,16 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-209 | not relevant: Reviews measures no music levels this run | 08:17 |
 | L-210 | applied: minted only Ravi block 6496-6499 O_EXCL (6492-6495 taken concurrently, no overwrite); block full -> b091-095 expansion to main via HQ, no 65xx borrow | 08:17 |
 | L-211 | applied: B073 pace claim checked as 26 syl/4.20s speech (pauses removed) =6.19, denominator named in report | 08:17 |
+## Applied-by — Context (2026-12-12 08:22 EST, CTXREV-0813 rows 6047-6050)
+| Lesson | Context applied / not relevant (why) | Time |
+|---|---|---|
+| L-206 | applied: B094j gaps[1] cut-frame template gap stamped non-blocking citing CLOCK.md:160 not-in-cut, no frames invented (row 6049) | 08:22 |
+| L-207 | applied: B094j ASSETS x4 + HANDOFF x3 planned rows citing CLOCK absence/ARC-14, plan_ready False->True scorer | 08:22 |
+| L-208 | applied: HQ lesson-L-206/207/208 answered by id+body in ctx-review-20261212-0813; duplicate r-088/r-212 ids named, not folded | 08:22 |
+| L-209 | not relevant: Context sized no music levels this run; no mono proxy read | 08:22 |
+| L-210 | applied: minted 6532-6535 in Noema block (Ravi block full) -> renumbered 6047-6050 before commit, HQ reallocation requested; 0 overwrites | 08:22 |
+| L-211 | not relevant: no pace verdict written this run (B094j pace gap PLAN-decides placement only) | 08:22 |
+| L-212 | applied: STD-T reviews 2192-2194 counted bullets per target file (9/file) + breach cites checked; duplicate-set check noted for next STD review | 08:22 |
 
 ## Applied-by - Noema (2026-12-12 08:19 EST, rows 6464,6500,6501,6520,6537,6538,6539,6540,6417,6428,6429,6502,6503,6505)
 | Lesson | Noema applied / not relevant (why) | Time |
