@@ -71,6 +71,10 @@
      {
       "layer": "skel-cap-b063",
       "why": "skeleton caption card on black (placeholder)"
+     },
+     {
+      "layer": "b063-void",
+      "why": "computer void background (LAYER-B063-1)"
      }
     ]
    },
@@ -167,6 +171,23 @@
      401.795874
     ],
     "why": "LAYER-B061-1: computer void under B061 (context/B061.md ASSETS asset.void_bg: background = assets-intake/computer/Computer-void-start.png centre-inpainted (render.py:17-19), cut@403.5 near-black void behind the fan; b061-065.style.md background = dark void throughout, inherits b056-060 void). Reuses asset computer-void (registered b046-050.json), same recipe as b060-void/b059-void. time = beat B061 film [396.05752, 403.929207] - 2.133333 (node clock), so it abuts b060-void end 393.924187 with no black gap. grade = inverse of root grade hold key 250.17 (still active at B061), same as b056/b059/b060-void."
+   },
+   {
+    "id": "b063-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [1.002004, 0, 0, 0, 0.046593, 0, 0.995124, 0, 0, 0.043387, 0, 0, 0.983961, 0, 0.069664, 0, 0, 0, 1, 0],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     408.921791,
+     416.599895
+    ],
+    "why": "LAYER-B063-1: computer void under B063 (context/B063.md ASSETS CTX-ASSET-B063 row 'computer void background': intake Computer-void-start.png inpainted (render.py:17-19) = assets/computer/void.png, cut 414.133-421.533 near-black void, MISSING under B063; PICTURE composition 'dark void'; b061-065.style.md background = dark void throughout). Reuses asset computer-void (registered b046-050.json), same recipe as b061-void/b060-void. time = beat B063 film [411.055124, 418.733228] - 2.133333 (node clock). B062 has no background yet (LAYER-B062-1 row 3247 waiting-context), so the B062 window stays skeleton black. grade = inverse of root grade hold key 250.17 (still active), same as b061-void."
    },
    {
     "id": "skel-cap-b061",

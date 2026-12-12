@@ -157,6 +157,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b039-map",
+      "why": "LAYER-B045-1 (row 3145, ARC-4): background/space = the settled 13-ray workshop flower (b036-world + b039-map, b036-040.json) holding the EXEC-B042 selected-pair state (houseboat+cutter green, others dimmed), fixed camera, continuous from B044 (one locked camera B043->B044->B045, overlays only); skeleton black already ends at B044 start (skel-black-b043-045 node [284.085271, 289.561667]) and no caption card covers B045, so no black removal was needed in this beat. Arrow-move gestures are later LAYER jobs. src: B045.md visual[0] + handoff.in.seamless-selected-plate + NEIGHBOURS B044>B045, B044.md handoff.camera-continuity, b041-045.style.md (camera fixed through B045)"
+     },
+     {
       "layer": "b045-coords",
       "why": "coordinate bracket as handwritten grey tray ink (EXEC-ATOM-B045-3)"
      }
