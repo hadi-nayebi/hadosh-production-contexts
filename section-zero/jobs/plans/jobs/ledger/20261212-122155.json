@@ -1,0 +1,234 @@
+[
+ {
+  "job_id": "MANIFESTO-0800",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6478.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797095979.4665577
+ },
+ {
+  "job_id": "TLDR-0812",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6490.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797095979.8367574
+ },
+ {
+  "job_id": "ATOM-B072-LABEL-CAP",
+  "author": "ravi",
+  "files": [
+   "context/B072.md",
+   "jobs/ctx/6757.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B072.md": [
+    137118,
+    137575
+   ]
+  },
+  "steps": [
+   "execute/blocked: atom: B072 house label cap \u2014 blocked, label-house not in staging"
+  ],
+  "stage": "execute",
+  "status": "blocked",
+  "what": "atom: B072 house label cap \u2014 blocked (timestamp fix)",
+  "enqueued_at": 1797095979.9327168
+ },
+ {
+  "job_id": "ATOM-B068-13TH-RAY",
+  "author": "ravi",
+  "files": [
+   "context/B068.md",
+   "jobs/ctx/6869.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B068.md": [
+    97438,
+    97836
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "blocked",
+  "what": "atom: B068 13th ray \u2014 blocked, staging B068 has no fan (0 rays)",
+  "enqueued_at": 1797095983.577451
+ },
+ {
+  "job_id": "GAPCLOSE-0843-A",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6060.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797096008.5444818
+ },
+ {
+  "job_id": "TLDR-0842-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6069.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797096008.8725073
+ },
+ {
+  "job_id": "CTX-HAND-B088>B089",
+  "author": "ravi",
+  "files": [
+   "context/B088.md",
+   "context/B089.md",
+   "jobs/ctx/1811.md"
+  ],
+  "lines_added": 77,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "B088.md": [
+    101800,
+    112815
+   ],
+   "B089.md": [
+    123112,
+    135327
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "handoff B088>B089",
+  "enqueued_at": 1797096009.218204
+ },
+ {
+  "job_id": "TLDR-1217",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "lessons L-251..L-255 Ravi rows + HQ ack/lesson + NOEMA_NEXT regen",
+  "enqueued_at": 1797096047.0643172
+ },
+ {
+  "job_id": "CTXREV-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6901.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 44,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "6902/6903 16 gaps closed B093/B094f/B094a/B092 plan-ready, 6904 reviews x5, closure gate L-256",
+  "enqueued_at": 1797096055.7647345
+ },
+ {
+  "job_id": "SYNC-MERGE-1221",
+  "author": "ravi",
+  "files": [
+   "context/B082.md",
+   "context/B084.md",
+   "jobs/ctx/1805.md",
+   "jobs/ctx/1806.md",
+   "jobs/ctx/1807.md",
+   "jobs/ctx/1808.md",
+   "jobs/ctx/1810.md",
+   "jobs/ctx/1812.md",
+   "jobs/ctx/3127.md",
+   "jobs/ctx/3151.md",
+   "jobs/ctx/6049.md",
+   "jobs/ctx/6061.md",
+   "jobs/ctx/6403.md",
+   "jobs/ctx/6873.md",
+   "jobs/ctx/6876.md",
+   "jobs/ctx/6877.md",
+   "jobs/ctx/6878.md",
+   "jobs/ctx/6879.md",
+   "jobs/ctx/6880.md",
+   "jobs/ctx/6881.md",
+   "jobs/ctx/6882.md",
+   "jobs/ctx/6883.md",
+   "jobs/ctx/6884.md",
+   "jobs/ctx/6885.md",
+   "jobs/ctx/6886.md",
+   "jobs/ctx/6888.md",
+   "jobs/ctx/6889.md",
+   "jobs/ctx/6890.md",
+   "jobs/ctx/6899.md",
+   "jobs/ctx/6900.md",
+   "jobs/ctx/6902.md",
+   "jobs/ctx/6903.md",
+   "jobs/ctx/6904.md"
+  ],
+  "lines_added": 195,
+  "lines_removed": 103,
+  "beat_bytes": {
+   "B082.md": [
+    102218,
+    103218
+   ],
+   "B084.md": [
+    102305,
+    102341
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 33 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1221",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 137,
+  "lines_removed": 144,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

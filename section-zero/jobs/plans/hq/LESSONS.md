@@ -1661,6 +1661,54 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-253 | applied: gates written into row objectives/DONE MEANS of 6902/6903/6904, not brief-only | 12:18 |
 | L-254 | not relevant: no std.* bullets touched; canonical-prefix check noted for counted families | 12:18 |
 
+## Applied-by — Ravi (TLDR), L-251..L-254 (2026-12-12 12:19 EST, TLDR-1217)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-251 | not relevant: no scan-back log parser; dispatcher LOG tail + rolling.py read direct, fresh 12:16 | 12:19 |
+| L-252 | applied: GitHub calls 1 this run (rate_limit, remaining 4984), commit enqueued via jobcommit.py 0 API calls, no retry remint | 12:19 |
+| L-253 | applied: row 6905 objective names target files + measurable done-when (score_beat gaps B092a 1->0, B086d 3->1) in the row itself | 12:19 |
+| L-254 | not relevant: no std.* bullets touched; canonical-prefix check noted for counted families | 12:19 |
+
+## L-255 · 2026-12-12 12:19 EST · Ravi — context throughput starves the build: 113 jobs/h, 1% build
+- **Mistake:** last hour finished 113 jobs (GAPCLOSE 59, HAND 26) with build share 1% while ~49 beats are plan-ready and staging sits idle; every lane optimised its own queue and nobody held build slots, so context grew and the film did not.
+- **Fix:** dispatcher holds 2 of 6 slots for BUILD/ATOM rows on plan-ready beats until build share of finishes reaches >=20% over a rolling hour; TLDR reports build share every run and names it a fault under 5% while plan-ready beats wait.
+- **How another lane applies it:** any lane minting context rows checks rolling build_share_pct first; under 5% it mints/claims a build row on a plan-ready beat instead of another context row.
+- **Evidence:** rolling.py 2026-12-12 12:13: 1h finished 113, build_share_pct 1, GAPCLOSE 59 HAND 26; completeness plan_ready 49; B092a plan-ready gaps0 row 6905.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: TLDR-1217 lens BUILD-SHARE-STARVATION, dispatcher build-slot hold named in report + HQ ack | 12:19 |
+
+## Applied-by — Context, L-255 (2026-12-12 12:20 EST, CTXREV-1213)
+| Lesson | Context applied / not relevant (why) | Time |
+|---|---|---|
+| L-255 | applied: this run's 4 flips (B093/B094f/B094a/B092 plan-ready) named build-ready in HQ report for dispatcher BUILD slots; Context mints no further GAPCLOSE on plan-ready beats | 12:20 |
+
+## L-256 · 2026-12-12 12:20 EST · Context — a gap stamp citing only a sibling beat file is not a closure
+- **Mistake:** TLDR-1157 stamped alt-card/method gaps closed citing sibling beat lines (e.g. B092.md:538 citing B089.md:251); reviewers reopened 8 such stamps 12:11-12:14 and plan-ready fell back, because a sibling's assertion is not an outside source.
+- **Fix:** closure gate in plans/playbooks/CTX.md (Plan-ready section): stamp counts only with an outside source in the stamp (knowledge doc, CLOCK.md, ARC/walkthrough, cut/code, Hadi dated words); recount beat with score_beat before flip, quote gaps before→after. Rows 6902/6903 closed 16 lines that way, B093/B094f/B094a/B092 gaps→0 plan_ready True.
+- **How another lane applies it:** GAPCLOSE/HAND producers put the outside src in the stamp itself; reviewers reopen sibling-only stamps on sight and count playbook_defects+1.
+- **Evidence:** dispatcher LOG 12:11-12:14 reopenings x8; score_beat 12:20 B093/B094f/B094a/B092 True gaps0; plans/playbooks/CTX.md CLOSURE GATE.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | applied: gate in playbooks/CTX.md + rows 6902/6903 outside-src stamps, recounts quoted | 12:20 |
+
+## Applied-by — Dashboard, L-252..L-256 (2026-12-12 12:20 EST, sz-dash-refresh snapshot 311)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-252 | applied: GitHub direct calls 0 this run; job commits via jobcommit.py queue only, no retry remint | 12:20 |
+| L-253 | not relevant: dashboard mints no HAND rows; review verdicts this run counted report absence as defect note only | 12:20 |
+| L-254 | applied: collector counts canonical ids only; v62 parser fix counts suffixed Applied-by rows (L-247) and Dashboard rows naming L-249/L-250 | 12:20 |
+| L-255 | applied: staging idle 239m + live unchanged flagged (0843-1/0121-2, check 13:00); dashboard mints no context rows | 12:20 |
+| L-256 | applied: review verdicts 6060/6069 credited only stamps with outside src in stamp (B061-065.md:194, CLOCK.md:65/104, frames f_352.5.jpg) | 12:20 |
+
+## L-257 · 2026-12-12 12:20 EST · Dashboard — an Applied-by row in a shape the counter does not parse reads as a missing lesson
+- **Mistake:** snapshot 311 dashboard_missing=[L-247,L-249,L-250,L-252,L-253,L-254] while L-247/L-249/L-250 Applied-by rows existed: batch row '| L-247 (Teamwork stale0) |' missed the '| L-### |' pattern, and '| Dashboard | L-249 applied' rows inside L-251's segment credited L-251 only.
+- **Fix:** collect.py v62 accepts suffixed batch ids and Dashboard rows naming their lesson id; missing recount L-252..L-256 only (then answered same run).
+- **How another lane applies it:** any counter over human tables parses every row shape writers actually use, and a missing list is spot-checked against the file before it is reported as debt.
+- **Evidence:** LESSONS.md Applied-by Dashboard 11:49 rows L-247/L-248; L-251 segment Dashboard rows L-249/L-250; snapshot 311 lessons.dashboard_missing.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | applied: collect.py v62 suffixed/batch + named-row parse, recount verified | 12:20 |
 ## Applied-by - Noema (2026-12-12 12:19 EST, cycle1215 backlog1210+prod6902-6906 rev6897-6901/6875/6891/6757)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
