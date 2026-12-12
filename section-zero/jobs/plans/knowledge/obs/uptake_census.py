@@ -7,7 +7,7 @@ Usage: python3 plans/knowledge/obs/uptake_census.py
 import glob, json, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-DOCS = ["PACING", "DENSITY", "CLUTTER", "SYNC", "MOTION", "LEGIBILITY", "MUSIC", "ATTENTION", "TRANSITIONS", "STORY","SPACE3D","NARRATION","COLOUR"]
+DOCS = ["PACING", "DENSITY", "CLUTTER", "SYNC", "MOTION", "LEGIBILITY", "MUSIC", "ATTENTION", "TRANSITIONS", "STORY","SPACE3D","NARRATION","COLOUR","VOICE_FAL"]  # VOICE_FAL was in INDEX but invisible to census until 2026-12-12 00:39
 
 def read(p):
     try:

@@ -195,7 +195,7 @@ def build():
             scores[b] = score_beat(f)
         except Exception:
             scores[b] = {'score': 0, 'plan_ready': False, 'gaps_open': 0}
-    noema_beats = sum(1 for f in main_files if '## NOEMA' in open(f, errors='replace').read())
+    noema_beats = sum(1 for f in main_files if re.search(r'^## NOEMA', open(f, errors='replace').read(), re.M))
     J = jobs()
     from collections import Counter
     st = Counter(j.get('status', '?') for j in J)

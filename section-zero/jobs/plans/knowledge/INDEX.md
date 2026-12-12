@@ -19,4 +19,4 @@
 
 | 12) Colour and emphasis | Categorical ≤6 target / ≤8 hard per frame; 1 accent hue/unit; colour never alone (2nd cue or lightness ≥3:1); meaningful graphics ≥3:1 vs bg; dim context opacity 0.25–0.45, 1 highlighted group; palette in JSON | `plans/knowledge/COLOUR.md` |
 
-Rotation exhausted 2026-12-11 (12/12). Next: re-open doc with weakest sources / lowest uptake / most breaches. 2026-12-11 23:40 re-opened SPACE3D (line-weight arithmetic, see LEARNING_LOG); COLOUR 0 context files is timing (first std.colour.* from STD-B017/B018), NARRATION 2.
+Rotation exhausted 2026-12-11 (12/12). Next: re-open doc with weakest sources / lowest uptake / most breaches. 2026-12-11 23:40 re-opened SPACE3D (line-weight arithmetic, see LEARNING_LOG); As of 2026-12-12 00:39 census: COLOUR 2, NARRATION 4, VOICE_FAL now counted (was invisible to census); lowest uptake is timing as STD-B019/B020 run.

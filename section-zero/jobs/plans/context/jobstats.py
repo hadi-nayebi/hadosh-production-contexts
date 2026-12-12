@@ -98,6 +98,21 @@ if '--json' in sys.argv or '--growth' in sys.argv:
                          'done_but_no_growth', 'last_finished', 'error')}
     except Exception as e:
         res['growth'] = {'error': str(e)}
+
+# L-024/L-034 (ctx-review 00:40): written "regen views if stale" failed 19:44/21:37/23:37/00:37
+# (views 59 min stale, STATS 418 vs reviewed 482). Bind it in code: whoever runs jobstats
+# regenerates stale views first. Opt out: JOBSTATS_NO_REGEN=1.
+if not os.environ.get('JOBSTATS_NO_REGEN'):
+    try:
+        import time as _time, subprocess as _sp
+        _root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        _views = [os.path.join(_root,'context','STATS.csv'), os.path.join(_root,'CTX_JOBLIST.md')]
+        _stale = any(not os.path.exists(v) or _time.time()-os.path.getmtime(v) > 900 for v in _views)
+        if _stale:
+            print('views stale >15m -> regenerating via jobviews.py', file=sys.stderr)
+            _sp.run([sys.executable, os.path.join(_root,'context','jobviews.py')], cwd=_root, timeout=120, stdout=sys.stderr)
+    except Exception as _e:
+        print(f'views regen failed: {_e}', file=sys.stderr)
 if '--json' in sys.argv: print(json.dumps(res, indent=1, default=list))
 else:
     for k in ('total','status','stage','owner','reviewed','effective','wrong','checked','median_min','ghost_running','plan_ready'):

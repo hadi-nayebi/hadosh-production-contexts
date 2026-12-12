@@ -1,5 +1,5 @@
 {
- "refreshed": "2026-12-12 00:06 EST",
+ "refreshed": "2026-12-12 00:36 EST",
  "branches": [
   "archer-stage3d",
   "archer-video-study",
@@ -107,9 +107,9 @@
    "msg": "FIX-6R: revert Noema FIX-6 closing-atlas x shift so B020 booklet sits beside the"
   },
   "muse/sz-jobs": {
-   "sha": "03b7d8e",
-   "date": "2026-12-12T05:04:44Z",
-   "msg": "batch 00:04:42: 10 jobs (+414 -25 lines, 33 files)"
+   "sha": "1b7fe19",
+   "date": "2026-12-12T05:34:39Z",
+   "msg": "batch 00:34:37: 15 jobs (+2209 -604 lines, 422 files)"
   },
   "muse/sz-dashboard": {
    "sha": "28e1212",
@@ -172,12 +172,72 @@
    "msg": "EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; boat hulls on cut g"
   },
   "muse/sz-next": {
-   "sha": "800e545",
-   "date": "2026-12-12T05:03:21Z",
-   "msg": "staging batch 00:03:21: 2 jobs, 7 files"
+   "sha": "06ed8e6",
+   "date": "2026-12-12T05:33:16Z",
+   "msg": "staging batch 00:33:16: 2 jobs, 3 files"
   }
  },
  "recent_jobs": [
+  {
+   "sha": "1b7fe19",
+   "date": "2026-12-12T05:34:39Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 00:34:37: 15 jobs (+2209 -604 lines, 422 files)"
+  },
+  {
+   "sha": "82e31e9",
+   "date": "2026-12-12T05:31:45Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 00:31:42: 11 jobs (+734 -106 lines, 105 files)"
+  },
+  {
+   "sha": "1763704",
+   "date": "2026-12-12T05:28:39Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 00:28:36: 28 jobs (+2043 -1105 lines, 75 files)"
+  },
+  {
+   "sha": "2180607",
+   "date": "2026-12-12T05:25:33Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 00:25:31: 6 jobs (+305 -7 lines, 15 files)"
+  },
+  {
+   "sha": "4729a24",
+   "date": "2026-12-12T05:22:35Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 00:22:34: 10 jobs (+414 -29 lines, 26 files)"
+  },
+  {
+   "sha": "7f7e751",
+   "date": "2026-12-12T05:19:41Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 00:19:39: 8 jobs (+379 -33 lines, 23 files)"
+  },
+  {
+   "sha": "067eccb",
+   "date": "2026-12-12T05:16:37Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 00:16:34: 7 jobs (+269 -27 lines, 19 files)"
+  },
+  {
+   "sha": "296e775",
+   "date": "2026-12-12T05:13:40Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 00:13:38: 11 jobs (+606 -32 lines, 43 files)"
+  },
+  {
+   "sha": "0eabafb",
+   "date": "2026-12-12T05:10:42Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 00:10:40: 3 jobs (+178 -99 lines, 8 files)"
+  },
+  {
+   "sha": "00bc2c0",
+   "date": "2026-12-12T05:08:05Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 00:08:02: 3 jobs (+131 -2 lines, 8 files)"
+  },
   {
    "sha": "03b7d8e",
    "date": "2026-12-12T05:04:44Z",
@@ -237,66 +297,6 @@
    "date": "2026-12-12T04:34:37Z",
    "who": "Muse (Ravi)",
    "msg": "batch 23:34:34: 41 jobs (+2127 -160 lines, 128 files)"
-  },
-  {
-   "sha": "8568e14",
-   "date": "2026-12-12T04:31:31Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 23:31:29: 2 jobs (+416 -132 lines, 34 files)"
-  },
-  {
-   "sha": "b34bd99",
-   "date": "2026-12-12T04:28:33Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 23:28:31: 24 jobs (+814 -87 lines, 54 files)"
-  },
-  {
-   "sha": "dfe2c3c",
-   "date": "2026-12-12T04:25:30Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 23:25:29: 15 jobs (+553 -67 lines, 37 files)"
-  },
-  {
-   "sha": "57b3878",
-   "date": "2026-12-12T04:22:33Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 23:22:32: 7 jobs (+240 -22 lines, 13 files)"
-  },
-  {
-   "sha": "2167cbb",
-   "date": "2026-12-12T04:19:33Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 23:19:32: 16 jobs (+481 -135 lines, 30 files)"
-  },
-  {
-   "sha": "be7239d",
-   "date": "2026-12-12T04:16:31Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 23:16:29: 11 jobs (+424 -105 lines, 25 files)"
-  },
-  {
-   "sha": "b68d297",
-   "date": "2026-12-12T04:13:41Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 23:13:40: 19 jobs (+2738 -47 lines, 39 files)"
-  },
-  {
-   "sha": "6faf50c",
-   "date": "2026-12-12T04:10:29Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 23:10:28: 13 jobs (+317 -47 lines, 20 files)"
-  },
-  {
-   "sha": "15fa491",
-   "date": "2026-12-12T04:07:31Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 23:07:30: 15 jobs (+564 -264 lines, 25 files)"
-  },
-  {
-   "sha": "ad78372",
-   "date": "2026-12-12T04:04:32Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 23:04:31: 10 jobs (+192 -33 lines, 12 files)"
   }
  ],
  "merge": {
@@ -365,8 +365,8 @@
   "muse/sz-beat-B036-parity": "20f0e19eeae61a182104c28c09d9818be578359a",
   "muse/sz-beat-B040": "6bcf6c53821f6d8b33548829302d1c60496d7f54",
   "muse/sz-dashboard": "28e121274861588676079e1604dacecee06f6be2",
-  "muse/sz-jobs": "03b7d8eea086b55c0c6184dbd35785e45db83cb2",
-  "muse/sz-next": "800e545aedfa60fcab56e642e1eadc19ebb57cdb",
+  "muse/sz-jobs": "1b7fe198d2e16f74bedbcd41e3a6a50dff72e276",
+  "muse/sz-next": "06ed8e65f7ce2287e330a196117283994529430c",
   "muse/sz-noema-ctx": "8c45088e6d3adb586cbafd8ec97533e49eb9f344",
   "quadrillion/november-2026": "fcb30c5dfc950e0d566187737e9d0c7ba79f42b3",
   "quadrillion/rack-replay-dialogue": "011d63afe41f7a08af8a3e47cf94846c3034843f",

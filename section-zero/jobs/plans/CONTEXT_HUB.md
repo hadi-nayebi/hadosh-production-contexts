@@ -1,14 +1,14 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-12 00:26 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 00:06 EST.
+Updated 2026-12-12 00:38 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 00:36 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **124** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **3965** files — done 845 · to review 192 · running 4 · claimed 1 · pending 1162 · deferred 1132 · done-skip 1 · duplicate 10 · machine-checked 16 · skipped 201 · waiting-context 374 · waiting-hadi 27
-- Ready to plan: **2 / 124** beats · average completeness 40.4%
-- Noema findings folded in: 102 beat files have a `## NOEMA` section (raw, unreviewed)
+- Jobs: **4018** files — done 898 · to review 185 · running 4 · pending 1170 · deferred 1132 · done-skip 1 · duplicate 10 · machine-checked 16 · skipped 201 · waiting-context 374 · waiting-hadi 27
+- Ready to plan: **7 / 124** beats · average completeness 40.6%
+- Noema findings folded in: 101 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
 - Video edits never happen here: EXECUTE jobs work on `muse/sz-next`; only Ravi fast-forwards `muse/section-zero-polish` (live).
 
@@ -33,8 +33,8 @@ Jump: [Where everything lives](#where-everything-lives) · [Lanes](#lanes) · [S
 | branch | kind | holds | last commit | context merged into sz-jobs? |
 |---|---|---|---|---|
 | `muse/section-zero-polish` | LIVE | the film: player + scene JSON + assets, linked in the video description. Ravi fast-forwards it from sz-next after phone + ear check. | 12-11 11:02 `cc698c6` | n/a (video, not context) |
-| `muse/sz-next` | STAGING | ALL video work in progress: parity, skeletons, atoms, assets, player. EXECUTE jobs write here, serialized. | 12-12 00:03 `800e545` | n/a (video, not context) |
-| `muse/sz-jobs` | JOBS = HUB | ALL context: beat files, job files, playbooks, HQ, knowledge. Write context HERE only. | 12-12 00:04 `03b7d8e` | this is the hub |
+| `muse/sz-next` | STAGING | ALL video work in progress: parity, skeletons, atoms, assets, player. EXECUTE jobs write here, serialized. | 12-12 00:33 `06ed8e6` | n/a (video, not context) |
+| `muse/sz-jobs` | JOBS = HUB | ALL context: beat files, job files, playbooks, HQ, knowledge. Write context HERE only. | 12-12 00:34 `1b7fe19` | this is the hub |
 | `muse/sz-dashboard` | DASHBOARD | Dashboard Space code + collector. Reads sz-jobs. | 12-11 22:44 `28e1212` | reads hub; no context of its own |
 | `muse/sz-noema-ctx` | HELD | Noema shared job docs + patches (N-SHARE 19:29, n-099; grew to 8c45088 21:14). | 12-11 21:14 `8c45088` | OPEN: integrate jobs/noema-ravi-fix/ into sz-jobs via job 2662, then archive · last check: 836 text files only here (e.g. JOB-B011-015.md, JOB-B016-020.md, JOB-B021-025.md), 349 older copies of files sz-jobs has |
 | `muse/sz-beat-B040` | HELD | B040 build diverged from live. | 12-11 11:05 `6bcf6c5` | OPEN: merge into sz-next, then archive |
@@ -86,29 +86,39 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
 | 1 | Opening | B001–B008 | 8/8 | 41 | 0 | 53 | REVIEW-CTX-C-B003 (23:36) |
-| 2 | 1D | B009–B020 | 12/12 | 34 | 0 | 40 | STD-B018 (23:42) |
-| 3 | 2D | B021–B035 | 15/15 | 41 | 0 | 28 | REVIEW-CTX-H-B032-R (23:38) |
-| 4 | 3D | B036–B048 | 13/13 | 98 | 0 | 90 | CTX-S-B036-R (00:25) |
+| 2 | 1D | B009–B020 | 12/12 | 34 | 0 | 40 | REVIEW-CPT-B016-B020-R (00:36) |
+| 3 | 2D | B021–B035 | 15/15 | 41 | 0 | 28 | CPT-B032-B035-R (00:27) |
+| 4 | 3D | B036–B048 | 13/13 | 99 | 5 | 47 | GAPCLOSE-B039 (00:38) |
 | 5 | Computer · local space | B049–B051 | 3/3 | 74 | 2 | 3 | ALT-ADD-B049 (23:37) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 48 | 0 | 19 | SKEL-FIX-B054-WORDS (00:12) |
 | 7 | Boatness | B055–B055 | 1/1 | 44 | 0 | 4 | REVIEW-PLAN-VERT-B052-B055 (23:29) |
 | 8 | Back to local space · purpose | B056–B064 | 9/9 | 32 | 0 | 33 | REVIEW-SKEL-FIX-B059 (04:36) |
-| 9 | House tour | B065–B077 | 12/12 | 32 | 0 | 55 | SKEL-FIX-B068 (00:25) |
-| 10 | Sphere | B078–B082c | 9/9 | 31 | 0 | 36 | CTX-H-later-R0201-R (00:25) |
-| 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 11 | 0 | 4 | ALT-ADD-B082d (22:49) |
+| 9 | House tour | B065–B077 | 12/12 | 32 | 0 | 55 | SKEL-FIX-B071 (00:36) |
+| 10 | Sphere | B078–B082c | 9/9 | 31 | 0 | 36 | ALT-ADD-B082 (00:33) |
+| 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 22 | 0 | 4 | CTX-ASSET-B082d (00:34) |
 | 12 | Language space | B083–B094 | 17/17 | 24 | 0 | 75 | SKEL-FIX-B086a-WORDS (00:11) |
 | 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 36 | 0 | 11 | REVIEW-CTX-W-B094c (23:33) |
 | 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 24 | 0 | 17 | SKEL-FIX-B094f-WORDS (00:25) |
-| 15 | Directions keep producing | B095–B102 | 6/6 | 24 | 0 | 17 | CTX-W-B099 (23:30) |
-| 16 | Stay inside → Attention | B105–B108 | 4/4 | 33 | 0 | 22 | REVIEW-TX-B108 (00:17) |
-| 17 | Prediction | B109–B109 | 1/1 | 33 | 0 | 3 | REVIEW-SKEL-ASR (23:43) |
+| 15 | Directions keep producing | B095–B102 | 6/6 | 24 | 0 | 17 | SKEL-B102 (00:37) |
+| 16 | Stay inside → Attention | B105–B108 | 4/4 | 33 | 0 | 22 | SKEL-B106 (00:36) |
+| 17 | Prediction | B109–B109 | 1/1 | 33 | 0 | 3 | SKEL-B109 (00:33) |
 
 ARC v2 (22 steps, ending expanded) is a draft until Hadi answers the runtime question.
 
 ## Recent
 
-Last 20 commits on sz-jobs (cached 2026-12-12 00:06 EST):
+Last 20 commits on sz-jobs (cached 2026-12-12 00:36 EST):
 
+- 12-12 00:34 `1b7fe19` Muse (Ravi): batch 00:34:37: 15 jobs (+2209 -604 lines, 422 files)
+- 12-12 00:31 `82e31e9` Muse (Ravi): batch 00:31:42: 11 jobs (+734 -106 lines, 105 files)
+- 12-12 00:28 `1763704` Muse (Ravi): batch 00:28:36: 28 jobs (+2043 -1105 lines, 75 files)
+- 12-12 00:25 `2180607` Muse (Ravi): batch 00:25:31: 6 jobs (+305 -7 lines, 15 files)
+- 12-12 00:22 `4729a24` Muse (Ravi): batch 00:22:34: 10 jobs (+414 -29 lines, 26 files)
+- 12-12 00:19 `7f7e751` Muse (Ravi): batch 00:19:39: 8 jobs (+379 -33 lines, 23 files)
+- 12-12 00:16 `067eccb` Muse (Ravi): batch 00:16:34: 7 jobs (+269 -27 lines, 19 files)
+- 12-12 00:13 `296e775` Muse (Ravi): batch 00:13:38: 11 jobs (+606 -32 lines, 43 files)
+- 12-12 00:10 `0eabafb` Muse (Ravi): batch 00:10:40: 3 jobs (+178 -99 lines, 8 files)
+- 12-12 00:08 `00bc2c0` Muse (Ravi): batch 00:08:02: 3 jobs (+131 -2 lines, 8 files)
 - 12-12 00:04 `03b7d8e` Muse (Ravi): batch 00:04:42: 10 jobs (+414 -25 lines, 33 files)
 - 12-12 00:01 `a6af444` Muse (Ravi): batch 00:01:37: 7 jobs (+311 -25 lines, 26 files)
 - 12-11 23:58 `bbe3237` Muse (Ravi): batch 23:58:40: 6 jobs (+183 -15 lines, 20 files)
@@ -119,29 +129,19 @@ Last 20 commits on sz-jobs (cached 2026-12-12 00:06 EST):
 - 12-11 23:40 `b7f5994` Muse (Ravi): batch 23:40:35: 9 jobs (+422 -89 lines, 31 files)
 - 12-11 23:37 `7d9270a` Muse (Ravi): batch 23:37:33: 9 jobs (+580 -111 lines, 34 files)
 - 12-11 23:34 `63222e8` Muse (Ravi): batch 23:34:34: 41 jobs (+2127 -160 lines, 128 files)
-- 12-11 23:31 `8568e14` Muse (Ravi): batch 23:31:29: 2 jobs (+416 -132 lines, 34 files)
-- 12-11 23:28 `b34bd99` Muse (Ravi): batch 23:28:31: 24 jobs (+814 -87 lines, 54 files)
-- 12-11 23:25 `dfe2c3c` Muse (Ravi): batch 23:25:29: 15 jobs (+553 -67 lines, 37 files)
-- 12-11 23:22 `57b3878` Muse (Ravi): batch 23:22:32: 7 jobs (+240 -22 lines, 13 files)
-- 12-11 23:19 `2167cbb` Muse (Ravi): batch 23:19:32: 16 jobs (+481 -135 lines, 30 files)
-- 12-11 23:16 `be7239d` Muse (Ravi): batch 23:16:29: 11 jobs (+424 -105 lines, 25 files)
-- 12-11 23:13 `b68d297` Muse (Ravi): batch 23:13:40: 19 jobs (+2738 -47 lines, 39 files)
-- 12-11 23:10 `6faf50c` Muse (Ravi): batch 23:10:28: 13 jobs (+317 -47 lines, 20 files)
-- 12-11 23:07 `15fa491` Muse (Ravi): batch 23:07:30: 15 jobs (+564 -264 lines, 25 files)
-- 12-11 23:04 `ad78372` Muse (Ravi): batch 23:04:31: 10 jobs (+192 -33 lines, 12 files)
 
 Recently finished locally:
 
 - 04:36 REVIEW-SKEL-FIX-B059 (B059, done)
-- 00:25 CTX-H-B037-R (B037, done)
-- 00:25 CTX-H-later-R0201-R (B078, done)
-- 00:25 CTX-S-B036-R (B036, done)
-- 00:25 CTX-S-B037-R (B037, done)
-- 00:25 CTX-L-B039-R1460-R (B039, done-unreviewed)
-- 00:25 CTX-H-B036-R (B036, done)
-- 00:25 SKEL-FIX-B094f-WORDS (B094f, done)
-- 00:25 REVIEW-SKEL-FIX-B094f-WORDS (B094f, done)
-- 00:25 REVIEW-CTX-S-B037-R (B037, done)
+- 00:38 GAPCLOSE-B039 (B039, done-unreviewed)
+- 00:37 SKEL-B096 (B096, done-unreviewed)
+- 00:37 SKEL-B099 (B099, done)
+- 00:37 SKEL-B102 (B102, done)
+- 00:37 REVIEW-SKEL-B102 (B102, done)
+- 00:37 GAPCLOSE-B040 (B040, done-unreviewed)
+- 00:37 CONVERGE-0035 (ALL, done)
+- 00:36 CPT-B011-B015-R (B011-B015, done)
+- 00:36 SKEL-B106 (B106, done)
 
 ## Cross-project
 

@@ -16,7 +16,7 @@ Knowledge doc · source study `plans/knowledge/obs/OBS_narration_2026-12-11.md` 
 Running wpm per beat n=11, median 182, 6/11 >170 flag (B001 182, B003 216, B005 208, B008 212, B010 204, B012 206) — but beats are 2–10 s, so rule 1's 30 s window is the verdict, not these; PACING's whole-film median was 171 wpm, density 82% — both over band. Voice pace n=7, median 4.56 syl/s (clip-span method understates; speech-only runs ~0.5 higher), B005 6.0 breach. B001–B010 Hadi-approved: informational.
 
 ## How to measure
-`python3 plans/knowledge/obs/narration_census.py` (parses std.pacing bullets); for a window, sum words + beat durations over ≥30 s from scene JSON. STD writes std.narration.* (window_wpm, speech_wpm, density, new_term_rate).
+`python3 plans/knowledge/obs/narration_census.py` (parses std.pacing bullets); for a window, sum words + beat durations over ≥30 s from scene JSON. STD writes std.narration.* (window_wpm, speech_wpm, density, new_term_rate). Single-beat running_wpm = informational, never BREACH (2026-12-12: B017 186 / B019 178 / B020 154 were labelled BREACH on 7–9 s beats, contradicting rule 1).
 
 ## Sources
 - Robinson et al. (1997) Contemp Educ Psychol 22:260–267 — 100 wpm lecture > 150/200 on comprehension + importance — https://bpb-us-e1.wpmucdn.com/websites.uta.edu/dist/f/5265/files/2025/05/1997RSSR.pdf

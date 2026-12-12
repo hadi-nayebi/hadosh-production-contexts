@@ -1,0 +1,490 @@
+[
+ {
+  "job_id": "REVIEW-SKEL-B102",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B102.md",
+   "jobs/ctx/3588.md",
+   "jobs/ctx/5696.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-B102.md": [
+    0,
+    2420
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B102 row 3588: effective yes 5 ok 0 wrong pace 5.17 gaps 0.730/0.593 ASR exact",
+  "enqueued_at": 1797053855.5894072
+ },
+ {
+  "job_id": "CONVERGE-0035",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/hub.py",
+   "context/hub_cache.json",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/5704.md"
+  ],
+  "lines_added": 161,
+  "lines_removed": 118,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "converge 00:35: hub refreshed, nothing to merge; hub.py NOEMA count anchored 102->101; lessons L-034..L-039 rows + taught L-040",
+  "enqueued_at": 1797053878.795682
+ },
+ {
+  "job_id": "REVIEW-GAPCLOSE-B036",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-GAPCLOSE-B036.md",
+   "jobs/ctx/5657.md",
+   "jobs/ctx/5706.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-GAPCLOSE-B036.md": [
+    0,
+    693
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review GAPCLOSE-B036 effective yes gaps 5->0",
+  "enqueued_at": 1797053952.0269833
+ },
+ {
+  "job_id": "REVIEW-GAPCLOSE-B038",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5659.md",
+   "jobs/ctx/5705.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review GAPCLOSE-B038 effective yes 7/7 closures verified gaps 7->0",
+  "enqueued_at": 1797053967.4881184
+ },
+ {
+  "job_id": "STD-B019",
+  "author": "ravi",
+  "files": [
+   "context/B019.md",
+   "jobs/ctx/2159.md"
+  ],
+  "lines_added": 80,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B019.md": [
+    17931,
+    34859
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "pending",
+  "what": "STD-B019 standards",
+  "enqueued_at": 1797053977.8153753
+ },
+ {
+  "job_id": "REVIEW-GAPCLOSE-B039",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5660.md",
+   "jobs/ctx/5710.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review GAPCLOSE-B039 effective yes gaps_open 7->0 plan_ready true",
+  "enqueued_at": 1797053980.900445
+ },
+ {
+  "job_id": "CPT-B011-B015-R-R",
+  "author": "ravi",
+  "files": [
+   "context/B011.md",
+   "context/B012.md",
+   "context/B013.md",
+   "context/B014.md",
+   "context/B015.md",
+   "context/reports/CPT-B011-B015-R-R.md",
+   "jobs/ctx/5695.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 23,
+  "beat_bytes": {
+   "B011.md": [
+    31079,
+    31654
+   ],
+   "B012.md": [
+    31492,
+    32075
+   ],
+   "B013.md": [
+    28500,
+    29094
+   ],
+   "B014.md": [
+    31092,
+    31610
+   ],
+   "B015.md": [
+    30798,
+    31419
+   ],
+   "CPT-B011-B015-R-R.md": [
+    0,
+    4179
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "live fragment fetched from local mirror, named gap closed B011-B015",
+  "enqueued_at": 1797054034.7326176
+ },
+ {
+  "job_id": "REVIEW-GAPCLOSE-B040",
+  "author": "ravi",
+  "files": [
+   "context/B040.md",
+   "context/reports/REVIEW-GAPCLOSE-B040.md",
+   "jobs/ctx/5661.md",
+   "jobs/ctx/5707.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B040.md": [
+    56807,
+    56846
+   ],
+   "REVIEW-GAPCLOSE-B040.md": [
+    0,
+    2366
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review GAPCLOSE-B040 effective yes 10/1 gaps 11->0 cite fix B039:337->25",
+  "enqueued_at": 1797054038.0076075
+ },
+ {
+  "job_id": "REVIEW-SKEL-B096",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B096.md",
+   "jobs/ctx/3564.md",
+   "jobs/ctx/5700.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-B096.md": [
+    0,
+    3153
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B096 effective yes ok5 wrong2 pace5.52 gaps0.777/0.964",
+  "enqueued_at": 1797054047.7205698
+ },
+ {
+  "job_id": "REVIEW-SKEL-B097",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B097.md",
+   "jobs/ctx/3570.md",
+   "jobs/ctx/5701.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-B097.md": [
+    0,
+    2658
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B097 row 3570: effective yes 5 ok 2 wrong pace 5.83 gaps 0.964/1.058",
+  "enqueued_at": 1797054051.6044047
+ },
+ {
+  "job_id": "REVIEW-GAPCLOSE-B037",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5658.md",
+   "jobs/ctx/5715.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review GAPCLOSE-B037 effective yes gaps 12->0",
+  "enqueued_at": 1797054056.824983
+ },
+ {
+  "job_id": "STD-B020",
+  "author": "ravi",
+  "files": [
+   "context/B020.md",
+   "jobs/ctx/2160.md"
+  ],
+  "lines_added": 80,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B020.md": [
+    18598,
+    36282
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "STD-B020 standards",
+  "enqueued_at": 1797054062.6083264
+ },
+ {
+  "job_id": "REVIEW-SKEL-B099",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B099.md",
+   "jobs/ctx/3582.md",
+   "jobs/ctx/5702.md",
+   "jobs/ctx/5717.md"
+  ],
+  "lines_added": 88,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-B099.md": [
+    0,
+    2812
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B099 effective yes ok5 wrong1 pace 5.45, SKEL-FIX-B099 row 5717",
+  "enqueued_at": 1797054096.3056881
+ },
+ {
+  "job_id": "REVIEW-SKEL-B094g",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B094g.md",
+   "jobs/ctx/3534.md",
+   "jobs/ctx/5712.md"
+  ],
+  "lines_added": 68,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-B094g.md": [
+    0,
+    1210
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B094g effective yes ok 6 wrong 0",
+  "enqueued_at": 1797054104.3140335
+ },
+ {
+  "job_id": "REVIEW-SKEL-B094j",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B094j.md",
+   "jobs/ctx/3552.md",
+   "jobs/ctx/5709.md",
+   "jobs/ctx/5719.md"
+  ],
+  "lines_added": 89,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-B094j.md": [
+    0,
+    2661
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B094j effective yes 5 ok 1 wrong gaps 0.449/0.526 vs 0.650 pace 5.30 ASR exact; SKEL-FIX-B094j row 5719",
+  "enqueued_at": 1797054116.3137965
+ },
+ {
+  "job_id": "REVIEW-SKEL-B094h",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B094h.md",
+   "jobs/ctx/3540.md",
+   "jobs/ctx/5713.md",
+   "jobs/ctx/5724.md"
+  ],
+  "lines_added": 90,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-B094h.md": [
+    0,
+    2376
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B094h effective yes 5 ok 1 wrong pace 5.42 fix row 5724",
+  "enqueued_at": 1797054128.9176276
+ },
+ {
+  "job_id": "REVIEW-SKEL-B094i",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B094i.md",
+   "jobs/ctx/3546.md",
+   "jobs/ctx/5708.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-B094i.md": [
+    0,
+    2513
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B094i effective yes 5 ok 0 wrong pace 5.30 gap 0.601 ASR exact",
+  "enqueued_at": 1797054140.509784
+ },
+ {
+  "job_id": "REVIEW-N-CLOSURES-0030",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "context/B042.md",
+   "context/B043.md",
+   "context/B044.md",
+   "context/B045.md",
+   "context/B046.md",
+   "context/B047.md",
+   "context/B048.md",
+   "context/reports/REVIEW-N-CLOSURES-0030.md",
+   "jobs/ctx/5676.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B041.md": [
+    0,
+    47410
+   ],
+   "B042.md": [
+    0,
+    46221
+   ],
+   "B043.md": [
+    0,
+    46357
+   ],
+   "B044.md": [
+    0,
+    42908
+   ],
+   "B045.md": [
+    0,
+    51063
+   ],
+   "B046.md": [
+    0,
+    37257
+   ],
+   "B047.md": [
+    0,
+    29315
+   ],
+   "B048.md": [
+    0,
+    31606
+   ],
+   "REVIEW-N-CLOSURES-0030.md": [
+    0,
+    5205
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done-unreviewed",
+  "what": "n-114..n-116 closures reviewed: 0/28 landed, 9 supported 7 wrong 12 unverifiable, 6 lines flipped, gaps 47->42",
+  "enqueued_at": 1797054151.8540266
+ },
+ {
+  "job_id": "LEARN-0041",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/2159.md",
+   "jobs/ctx/2160.md",
+   "jobs/ctx/LEARN-0041.md",
+   "knowledge/INDEX.md",
+   "knowledge/LEARNING_LOG.md",
+   "knowledge/NARRATION.md",
+   "knowledge/UPTAKE.md",
+   "knowledge/obs/uptake_census.py",
+   "playbooks/STD.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "condense",
+  "status": "done",
+  "what": "Learning 00:41 uptake, STD-B019/B020 review, NARRATION re-open, lessons L-022..L-040",
+  "enqueued_at": 1797054164.34724
+ },
+ {
+  "job_id": "SWEEP-0043",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/STATS.csv",
+   "context/jobstats.py",
+   "playbooks/CTX.md"
+  ],
+  "lines_added": 365,
+  "lines_removed": 126,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 04:39 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 05:39 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -2148,10 +2148,10 @@
 | 2154 | B014 | STD | done 21:42 STD-B014 |
 | 2155 | B015 | STD | done 22:39 STD-B015 |
 | 2156 | B016 | STD | done 22:37 STD-B016 |
-| 2157 | B017 | STD | RUNNING 23:39 STD-B017 |
-| 2158 | B018 | STD | RUNNING 23:39 STD-B018 |
+| 2157 | B017 | STD | done 23:41 STD-B017 |
+| 2158 | B018 | STD | done 23:42 STD-B018 |
 | 2159 | B019 | STD | pending 15:26 STD-B019 |
-| 2160 | B020 | STD | pending 15:26 STD-B020 |
+| 2160 | B020 | STD | RUNNING 00:38 STD-B020 |
 | 2161 | B021 | STD | pending 15:26 STD-B021 |
 | 2162 | B022 | STD | pending 15:26 STD-B022 |
 | 2163 | B023 | STD | pending 15:26 STD-B023 |
@@ -3230,43 +3230,43 @@
 | 3579 | B097a | LAYER-camera | waiting-context 20:22 LAYER-B097a-3 |
 | 3580 | B097a | LAYER-pulses | waiting-context 20:22 LAYER-B097a-4 |
 | 3581 | B097a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B097a (pace). Claim only when the gate holds (SKEL-B097a is on muse/sz-next). |
-| 3582 | B099 | SKEL | done-partial 21:18 SKEL-B099 |
+| 3582 | B099 | SKEL | done 00:37 SKEL-B099 |
 | 3583 | B099 | LAYER-space | waiting-context 20:22 LAYER-B099-1 |
 | 3584 | B099 | LAYER-assets | waiting-context 20:22 LAYER-B099-2 |
 | 3585 | B099 | LAYER-camera | waiting-context 20:22 LAYER-B099-3 |
 | 3586 | B099 | LAYER-pulses | waiting-context 20:22 LAYER-B099-4 |
 | 3587 | B099 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B099 (pace). Claim only when the gate holds (SKEL-B099 is on muse/sz-next). |
-| 3588 | B102 | SKEL | done-partial 21:18 SKEL-B102 |
+| 3588 | B102 | SKEL | done 00:37 SKEL-B102 |
 | 3589 | B102 | LAYER-space | waiting-context 20:22 LAYER-B102-1 |
 | 3590 | B102 | LAYER-assets | waiting-context 20:22 LAYER-B102-2 |
 | 3591 | B102 | LAYER-camera | waiting-context 20:22 LAYER-B102-3 |
 | 3592 | B102 | LAYER-pulses | waiting-context 20:22 LAYER-B102-4 |
 | 3593 | B102 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B102 (pace). Claim only when the gate holds (SKEL-B102 is on muse/sz-next). |
-| 3594 | B105 | SKEL | done-partial 21:18 SKEL-B105 |
+| 3594 | B105 | SKEL | done 00:33 SKEL-B105 |
 | 3595 | B105 | LAYER-space | waiting-context 20:22 LAYER-B105-1 |
 | 3596 | B105 | LAYER-assets | waiting-context 20:22 LAYER-B105-2 |
 | 3597 | B105 | LAYER-camera | waiting-context 20:22 LAYER-B105-3 |
 | 3598 | B105 | LAYER-pulses | waiting-context 20:22 LAYER-B105-4 |
 | 3599 | B105 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B105 (pace). Claim only when the gate holds (SKEL-B105 is on muse/sz-next). |
-| 3600 | B106 | SKEL | done-partial 21:18 SKEL-B106 |
+| 3600 | B106 | SKEL | done 00:36 SKEL-B106 |
 | 3601 | B106 | LAYER-space | waiting-context 20:22 LAYER-B106-1 |
 | 3602 | B106 | LAYER-assets | waiting-context 20:22 LAYER-B106-2 |
 | 3603 | B106 | LAYER-camera | waiting-context 20:22 LAYER-B106-3 |
 | 3604 | B106 | LAYER-pulses | waiting-context 20:22 LAYER-B106-4 |
 | 3605 | B106 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B106 (pace). Claim only when the gate holds (SKEL-B106 is on muse/sz-next). |
-| 3606 | B107 | SKEL | done-partial 21:18 SKEL-B107 |
+| 3606 | B107 | SKEL | done 00:33 SKEL-B107 |
 | 3607 | B107 | LAYER-space | waiting-context 20:22 LAYER-B107-1 |
 | 3608 | B107 | LAYER-assets | waiting-context 20:22 LAYER-B107-2 |
 | 3609 | B107 | LAYER-camera | waiting-context 20:22 LAYER-B107-3 |
 | 3610 | B107 | LAYER-pulses | waiting-context 20:22 LAYER-B107-4 |
 | 3611 | B107 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B107 (pace). Claim only when the gate holds (SKEL-B107 is on muse/sz-next). |
-| 3612 | B108 | SKEL | done-partial 21:18 SKEL-B108 |
+| 3612 | B108 | SKEL | done 00:32 SKEL-B108 |
 | 3613 | B108 | LAYER-space | waiting-context 20:22 LAYER-B108-1 |
 | 3614 | B108 | LAYER-assets | waiting-context 20:22 LAYER-B108-2 |
 | 3615 | B108 | LAYER-camera | waiting-context 20:22 LAYER-B108-3 |
 | 3616 | B108 | LAYER-pulses | waiting-context 20:22 LAYER-B108-4 |
 | 3617 | B108 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B108 (pace). Claim only when the gate holds (SKEL-B108 is on muse/sz-next). |
-| 3618 | B109 | SKEL | done-partial 21:18 SKEL-B109 |
+| 3618 | B109 | SKEL | done 00:33 SKEL-B109 |
 | 3619 | B109 | LAYER-space | waiting-context 20:22 LAYER-B109-1 |
 | 3620 | B109 | LAYER-assets | waiting-context 20:22 LAYER-B109-2 |
 | 3621 | B109 | LAYER-camera | waiting-context 20:22 LAYER-B109-3 |
@@ -3332,23 +3332,23 @@
 | 3681 | B106 | PLAN-ATOM-pulse | pending 20:13 LAYERED Lane C BUILD-NOW (Hadi 20:07): one surgical change to B106's SKELETON unit on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats), from context that is already checked. |
 | 3682 | B109 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B109-1 |
 | 3683 | B040-B109 | LAYERED | done 23:26 LAYERED-BC-JOBS |
-| 4000 | B036 | H | done-partial 21:09 CTX-H-B036-R |
-| 4001 | B037 | H | done-partial 21:05 CTX-H-B037-R |
-| 4002 | B078 | H | done-partial 21:07 CTX-H-later-R0201-R |
-| 4003 | B038 | C | done-partial 21:14 CTX-C-B038-R0286-R |
-| 4004 | B036 | S | done-partial 21:08 CTX-S-B036-R |
-| 4005 | B037 | S | done-partial 21:08 CTX-S-B037-R |
-| 4006 | B039 | L | done-partial 21:14 CTX-L-B039-R1460-R |
-| 4007 | B011-B015 | CPT | done-partial 21:12 CPT-B011-B015-R |
-| 4008 | B016-B020 | CPT | done-partial 21:13 CPT-B016-B020-R |
-| 4009 | B032-B035 | CPT | done-partial 21:14 CPT-B032-B035-R |
-| 4010 | B036-B040 | H | done-partial 21:15 CTX-H-B036-040-R |
-| 4011 | B041-045 | DOC | pending 20:22 CTX-DOC-B041-045-R |
-| 4012 | B039 | CODE | done-partial 21:14 CTX-CODE-B039-R |
-| 4013 | B040 | STYLE | done-partial 21:15 CTX-STYLE-B040-R |
-| 4014 | B075a | AUD | done-partial 21:17 CTX-AUD-B075a-R |
-| 4015 | B076 | AUD | done-partial 21:15 CTX-AUD-B076-R |
-| 4016 | B107 | AUD | done-partial 21:14 CTX-AUD-B107-R |
+| 4000 | B036 | H | done 00:25 CTX-H-B036-R |
+| 4001 | B037 | H | done 00:25 CTX-H-B037-R |
+| 4002 | B078 | H | done 00:25 CTX-H-later-R0201-R |
+| 4003 | B038 | C | done 00:26 CTX-C-B038-R0286-R |
+| 4004 | B036 | S | done 00:25 CTX-S-B036-R |
+| 4005 | B037 | S | done 00:25 CTX-S-B037-R |
+| 4006 | B039 | L | done 00:27 CTX-L-B039-R1460-R (reviewed, effective no -> redo row 5653) |
+| 4007 | B011-B015 | CPT | done 00:36 CPT-B011-B015-R |
+| 4008 | B016-B020 | CPT | done 00:36 CPT-B016-B020-R |
+| 4009 | B032-B035 | CPT | done 00:27 CPT-B032-B035-R |
+| 4010 | B036-B040 | H | done 23:59 CTX-H-B036-040-R |
+| 4011 | B041-045 | DOC | done 23:50 CTX-DOC-B041-045-R |
+| 4012 | B039 | CODE | done 21:14 CTX-CODE-B039-R |
+| 4013 | B040 | STYLE | done 21:15 CTX-STYLE-B040-R |
+| 4014 | B075a | AUD | done 23:53 CTX-AUD-B075a-R |
+| 4015 | B076 | AUD | done 23:56 CTX-AUD-B076-R |
+| 4016 | B107 | AUD | done 23:57 CTX-AUD-B107-R |
 | 4017 | B067 | CODE | pending 20:22 N-152-R |
 | 4018 | B038 | REVIEW | pending 20:22 N-156-R |
 | 4019 | ALL | REVIEW | pending 20:22 N-160-R |
@@ -3455,11 +3455,11 @@
 | 5117 | SKEL-b094e-094j | VERIFY-ATOM | machine-checked 22:00 VERIFY-SKEL-b094e-094j |
 | 5118 | SKEL-b095-099 | VERIFY-ATOM | machine-checked 22:00 VERIFY-SKEL-b095-099 |
 | 5119 | SKEL-b102-109 | VERIFY-ATOM | machine-checked 22:00 VERIFY-SKEL-b102-109 |
-| 5120 | ALL-SKEL | LAYERED | done-partial 21:19 LAYERED-SKEL-PUSH |
+| 5120 | ALL-SKEL | LAYERED | done 21:19 LAYERED-SKEL-PUSH |
 | 5121 | B052-B055 | DOC | done 23:26 CTX-DOC-B052-B055 |
 | 5122 | B038 | EXECUTE | done 21:40 EXEC-B038-PARITY |
-| 5123 | ALL | ADMIN | done-partial 21:00 MANIFESTO-2100 |
-| 5124 | ALL | TOOLS | done-partial 21:08 CONVERGE-2105 |
+| 5123 | ALL | ADMIN | done 00:03 MANIFESTO-2100 |
+| 5124 | ALL | TOOLS | done 21:08 CONVERGE-2105 |
 | 5125 | B001 | TX | pending 2026-12-11 21:13 TX-B001 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
 | 5126 | B002 | TX | done 22:30 TX-B002 |
 | 5127 | B003 | TX | pending 2026-12-11 21:13 TX-B003 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
@@ -3582,13 +3582,13 @@
 | 5244 | B105 | TX | done 22:28 TX-B105 |
 | 5245 | B106 | TX | pending 2026-12-11 21:13 TX-B106 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
 | 5246 | B107 | TX | done 22:27 TX-B107 |
-| 5247 | B108 | TX | pending 2026-12-11 21:14 TX-B108 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5247 | B108 | TX | done 00:17 TX-B108 |
 | 5248 | B109 | TX | pending 2026-12-11 21:14 TX-B109 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5249 | ALL | TOOLS | done-partial 21:15 TX-SETUP |
-| 5250 | ALL | TOOLS | done-partial 21:17 NOEMA-SYNC |
-| 5251 | ALL | TOOLS | done-partial 21:38 CONVERGE-2135 |
+| 5249 | ALL | TOOLS | done 00:05 TX-SETUP |
+| 5250 | ALL | TOOLS | done 00:10 NOEMA-SYNC |
+| 5251 | ALL | TOOLS | done 21:38 CONVERGE-2135 |
 | 5252 | B039 | EXECUTE | done 23:38 EXEC-B039-PARITY |
-| 5253 | ALL | REVIEW | done-partial 21:37 CTXREV-2137 |
+| 5253 | ALL | REVIEW | done 21:37 CTXREV-2137 |
 | 5254 | B049 | ALT | done 23:01 ALT-ADD-B049 |
 | 5255 | B051 | ALT | done 22:39 ALT-ADD-B051 |
 | 5256 | B052 | ALT | done 22:40 ALT-ADD-B052 |
@@ -3598,12 +3598,12 @@
 | 5260 | B056 | ALT | done 23:00 ALT-ADD-B056 |
 | 5261 | B055 | ALT | done 22:48 ALT-ADD-B055 |
 | 5262 | B060 | ALT | done 22:47 ALT-ADD-B060 |
-| 5263 | ALL | ADMIN | done-partial 22:00 MANIFESTO-2200 |
+| 5263 | ALL | ADMIN | done 22:00 MANIFESTO-2200 |
 | 5264 | B062 | ALT | done 22:47 ALT-ADD-B062 |
 | 5265 | B064 | ALT | done 22:46 ALT-ADD-B064 |
 | 5266 | ALL | SETUP | done 3 EST RUNTIME-2201 |
 | 5267 | B066 | ALT | done 22:45 ALT-ADD-B066 |
-| 5299 | SKEL-b040-109 | SETUP | done-partial 22:05 SKEL-FIX-SETUP |
+| 5299 | SKEL-b040-109 | SETUP | done 23:46 SKEL-FIX-SETUP |
 | 5300 | B040 | SKEL-FIX | done 22:12 SKEL-FIX-B040 |
 | 5301 | B041 | SKEL-FIX | done 22:14 SKEL-FIX-B041 |
 | 5302 | B042 | SKEL-FIX | done 22:15 SKEL-FIX-B042 |
@@ -3621,15 +3621,15 @@
 | 5314 | B056 | SKEL-FIX | done 23:24 SKEL-FIX-B056 |
 | 5315 | B057 | SKEL-FIX | done 23:24 SKEL-FIX-B057 |
 | 5316 | B058 | SKEL-FIX | done 23:31 SKEL-FIX-B058 |
-| 5317 | B060 | SKEL-FIX | RUNNING 23:35 SKEL-FIX-B060 |
-| 5318 | B061 | SKEL-FIX | pending 22:05 SKEL-FIX-B061 |
+| 5317 | B060 | SKEL-FIX | done 23:42 SKEL-FIX-B060 |
+| 5318 | B061 | SKEL-FIX | done 23:49 SKEL-FIX-B061 |
 | 5319 | B062 | SKEL-FIX | pending 22:05 SKEL-FIX-B062 |
 | 5320 | B063 | SKEL-FIX | pending 22:05 SKEL-FIX-B063 |
 | 5321 | B065 | SKEL-FIX | pending 22:05 SKEL-FIX-B065 |
 | 5322 | B066 | SKEL-FIX | pending 22:05 SKEL-FIX-B066 |
-| 5323 | B067 | SKEL-FIX | pending 22:05 SKEL-FIX-B067 |
-| 5324 | B068 | SKEL-FIX | pending 22:05 SKEL-FIX-B068 |
-| 5325 | B071 | SKEL-FIX | pending 22:05 SKEL-FIX-B071 |
+| 5323 | B067 | SKEL-FIX | done 00:26 SKEL-FIX-B067 |
+| 5324 | B068 | SKEL-FIX | done 00:33 SKEL-FIX-B068 |
+| 5325 | B071 | SKEL-FIX | done 00:36 SKEL-FIX-B071 |
 | 5326 | B073 | SKEL-FIX | pending 22:05 SKEL-FIX-B073 |
 | 5327 | B074 | SKEL-FIX | pending 22:05 SKEL-FIX-B074 |
 | 5328 | B075a | SKEL-FIX | pending 22:05 SKEL-FIX-B075a |
@@ -3668,7 +3668,7 @@
 | 5361 | B108 | SKEL-FIX | pending 22:05 SKEL-FIX-B108 |
 | 5362 | B109 | SKEL-FIX | pending 22:05 SKEL-FIX-B109 |
 | 5363 | B036 | SKEL-FIX | pending 22:05 SKEL-FIX-MUSIC-240 |
-| 5364 | ALL | TOOLS | done-partial 22:07 CONVERGE-2205 |
+| 5364 | ALL | TOOLS | done 22:07 CONVERGE-2205 |
 | 5365 | B049 | CPT | done 22:09 CTX-CONCEPT-B049 |
 | 5366 | B068 | ALT | done 22:47 ALT-ADD-B068 |
 | 5367 | B039 | EXECUTE | done 22:18 EXEC-B039-PARITY-R |
@@ -3679,8 +3679,8 @@
 | 5372 | B042 | HAND | done 22:15 CTX-HANDOFF-B042 |
 | 5373 | B046 | HAND | done 22:15 CTX-HANDOFF-B046 |
 | 5374 | B044 | HAND | done 22:15 CTX-HANDOFF-B044 |
-| 5375 | ALL | ALT | done-partial 22:20 ALT-FORK |
-| 5376 | B040 | ALT | done-partial 22:20 ALT-ADD-B040 |
+| 5375 | ALL | ALT | done 23:54 ALT-FORK |
+| 5376 | B040 | ALT | done 23:52 ALT-ADD-B040 |
 | 5377 | B040 | ALT | waiting-hadi 2026-12-11 22:14 ALT-SELECT-alt-b040: Hadi picks A ("Let’s keep a picture of this pattern, too.") or B ("Let’s take another picture of this pattern.") in the video (player Keep buttons write ?pick=alt-b040:<a|b>). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. |
 | 5378 | B045 | HAND | done 22:16 CTX-HANDOFF-B045 |
 | 5379 | B048 | HAND | done 22:16 CTX-HANDOFF-B048 |
@@ -3707,12 +3707,12 @@
 | 5400 | B094e | ALT | done 22:59 ALT-ADD-B094e |
 | 5401 | B094g | ALT | done 23:01 ALT-ADD-B094g |
 | 5402 | B094i | ALT | done 23:04 ALT-ADD-B094i |
-| 5403 | B054 | SKEL-FIX | pending 22:25 EST SKEL-FIX-B054-WORDS |
-| 5404 | B073 | SKEL-FIX | pending 22:25 EST SKEL-FIX-B073-WORDS |
+| 5403 | B054 | SKEL-FIX | done 00:12 SKEL-FIX-B054-WORDS |
+| 5404 | B073 | SKEL-FIX | done 00:23 SKEL-FIX-B073-WORDS |
 | 5405 | B082b | SKEL-FIX | pending 22:25 EST SKEL-FIX-B082b-WORDS |
 | 5406 | B086a | SKEL-FIX | pending 22:25 EST SKEL-FIX-B086a-WORDS |
-| 5407 | B094f | SKEL-FIX | pending 22:25 EST SKEL-FIX-B094f-WORDS |
-| 5408 | B094j | SKEL-FIX | pending 22:25 EST SKEL-FIX-B094j-WORDS |
+| 5407 | B094f | SKEL-FIX | done 00:25 SKEL-FIX-B094f-WORDS |
+| 5408 | B094j | SKEL-FIX | done 00:22 SKEL-FIX-B094j-WORDS |
 | 5409 | B040-B109 | VERIFY-SKEL | done 23:43 SKEL-ASR |
 | 5410 | B097 | ALT | done 23:02 ALT-ADD-B097 |
 | 5411 | B095 | ALT | done 23:02 ALT-ADD-B095 |
@@ -3726,7 +3726,7 @@
 | 5419 | B024 | ALT | done 22:42 ALT-ADD-B024 (reviewed; local-prep scope, landing owed) |
 | 5420 | B022 | ALT | done 22:36 ALT-ADD-B022 |
 | 5421 | B028 | ALT | done 22:35 ALT-ADD-B028 |
-| 5422 |  | FIX | done-partial 22:47 FIXR-2155-3 |
+| 5422 |  | FIX | done 23:42 FIXR-2155-3 |
 | 5423 |  | FIX | pending 22:46 FIXR-STATS-2237 |
 | 5424 |  | FIX | pending 22:46 FIXR-2155-6 |
 | 5425 |  | FIX | pending 22:47 FIXR-DASH-PARTIAL |
@@ -3752,7 +3752,7 @@
 | 5445 | B028 | ALT | waiting-hadi 2026-12-11 23:15 EST ALT-SELECT-B028 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?") or B (NEW "Think about a canoe and a kayak. Both are small boats, and both have long histories. Which way would their arrows point?") in the video (player circles, ?pick=alt-b028:<a|b>). Group alt-b028 fork B028 179.545 / rejoin B029 186.612, default A, landed via stage-enqueue 1797048927301-ALT-ADD-B028 (row 5421). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B028&alt=alt-b028:b&full=1 |
 | 5446 | B029-B035 | ATOM | done 23:36 ATOM-PULSE-P4P5-B029-B035 |
 | 5447 | B029,B032,B035 | OBSERVE | pending 23:15 OBSERVE-NARR-LOAD-B029-B032-B035 |
-| 5448 | B036-B040 | ATOM | RUNNING 23:36 ATOM-SPACE3D-LINES-B036-B040 |
+| 5448 | B036-B040 | ATOM | done 23:46 ATOM-SPACE3D-LINES-B036-B040 |
 | 5449 |  | TOOLS | pending 23:15 TOOLS-GH-FULL-2257 |
 | 5450 |  | TOOLS | pending 23:15 TOOLS-CLAIM-GUARD |
 | 5451 |  | TOOLS | pending 23:15 TOOLS-SKEL-CREDIT-SZNEXT |
@@ -3799,13 +3799,13 @@
 | 5492 | B094e | REVIEW | done 23:32 REVIEW-CTX-W-B094e |
 | 5493 | B094i | REVIEW | done 23:34 REVIEW-CTX-W-B094i |
 | 5494 | B059 | SKEL-FIX | done 23:36 SKEL-FIX-B059 |
-| 5495 | B094e | W | pending 23:32 CTX-W-B094e-R |
+| 5495 | B094e | W | done 23:50 CTX-W-B094e-R |
 | 5496 | B094c | REVIEW | done 23:33 REVIEW-CTX-W-B094c |
 | 5497 | B003 | REVIEW | done 23:32 REVIEW-CTX-H-B003 — reviewed CTX-H-B003 (row 0127): effective yes, 4 ok / 1 wrong (cite fixed in context/B003.md) |
 | 5498 | B002 | REVIEW | done 23:31 REVIEW-CTX-H-B002 |
 | 5499 | B004 | REVIEW | done 23:33 REVIEW-CTX-H-B004 |
 | 5500 | B005 | REVIEW | done 23:31 REVIEW-CTX-H-B005: effective no, ok4 wrong1, gaps_closed0, redo row 5509. |
-| 5501 | B094i | W | pending 23:34 CTX-W-B094i-R redo of CTX-W-B094i (row 0112). |
+| 5501 | B094i | W | done 23:50 CTX-W-B094i-R |
 | 5502 | B007 | REVIEW | done 23:31 REVIEW-CTX-H-B007 |
 | 5503 | B008 | REVIEW | done 23:32 REVIEW-CTX-H-B008 |
 | 5504 | B006 | REVIEW | done 23:31 REVIEW-CTX-H-B006 |
@@ -3840,19 +3840,175 @@
 | 5533 | B037 | REVIEW | done 23:33 REVIEW-EXEC-B037-PARITY |
 | 5534 | B006 | REVIEW | done 23:35 REVIEW-CTX-C-B006 |
 | 5535 | B040 | REVIEW | done 23:35 REVIEW-EXEC-B040-REPLACE-SKEL |
-| 5536 | B041 | EXECUTE | claimed 23:34 EXEC-B041 |
+| 5536 | B041 | EXECUTE | done 23:45 EXEC-B041 |
 | 5537 | B004 | C | pending 23:35 CTX-C-B004-R |
 | 5538 | B006 | C | pending 23:35 CTX-C-B006-R: redo of CTX-C-B006 — close the named OPEN code gap in context/B006.md: locate the script/package that builds the CRT fork draw-on (22.5-22.9 in review-cut-2e35928.mp4), cite file:line, and update the GAPS code row + fork-gap-update; or prove from the authority package that no such script exists and close the gap on that evidence. Do not re-verify the 5 claims already checked ok in REVIEW-CTX-C-B006. |
 | 5539 | ALL | REVIEW | done 23:36 REVIEW-LESSONS-2323 — reviewed LESSONS-2323 (row 5522): effective yes (FIX-2155 gaps_closed=1, new 4 / duplicates 17), 6 ok / 0 wrong; 8 empty Applied tables, Context/Learning/Reviews/Dashboard/Noema 0 rows but board <1 h old, check 00:30 EST |
 | 5540 | B041-B042 | REVIEW | done 23:36 REVIEW-CTX-PLANREADY-MOVE-2310 |
 | 5541 | B029-B035 | REVIEW | done 23:37 REVIEW-ATOM-PULSE-P4P5-B029-B035 |
-| 5542 | ALL | ALT | RUNNING 23:35 ALT-ROOT-UNION-CHECK |
+| 5542 | ALL | ALT | done 23:48 ALT-ROOT-UNION-CHECK |
 | 5543 | B059 | REVIEW | done 04:36 REVIEW-SKEL-FIX-B059 |
 | 5544 | B039 | REVIEW | done 23:38 REVIEW-EXEC-B039-PARITY |
 | 5545 | ALL | REVIEW | done 23:38 REVIEW-CONVERGE-2305 |
 | 5546 | ALL | REVIEW | done 23:39 REVIEW-ALT-UX-2223 |
 | 5547 | B032 | REVIEW | done 23:38 REVIEW-CTX-H-B032-R |
-| 5548 | ALL | REVIEW | RUNNING 23:38 REVIEW-MANIFESTO-2300 |
+| 5548 | ALL | REVIEW | done 23:40 REVIEW-MANIFESTO-2300 |
 | 5549 | B049 | ALT | waiting-hadi 2026-12-11 23:37 EST ALT-SELECT-B049 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "Remember this photograph? We gave each boat word two numbers. One for size, one for history. Together they gave the word a direction.") or B (NEW "Remember this photograph? We gave each boat two numbers. One for size, one for history. Together they gave the word a direction.") in the video (player circles, ?pick=alt-b049:<a|b>). Group alt-b049 fork B049 314.500104 / rejoin B050 322.833542, default A, option b length 8.25 s vs slot 8.333438 s, landed via stage-enqueue 1797050278095-ALT-ADD-B049 (row 5254). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B049&alt=alt-b049:b&full=1 |
 | 5550 | B040-B109 | REVIEW | done 23:43 REVIEW-SKEL-ASR |
-| 5551 | B045 | REVIEW | RUNNING 23:38 REVIEW-FIX-ORPHAN-WORKER-2227 |
+| 5551 | B045 | REVIEW | done 23:43 REVIEW-FIX-ORPHAN-WORKER-2227 |
+| 5552 | ALL | TOOLS | done 23:40 LESSONS-L018-HQ |
+| 5553 | ALL | TOOLS | done 23:41 CONVERGE-2335 |
+| 5554 | B045 | FIX | done 23:45 FIX-ORPHAN-WORKER-2227-R |
+| 5555 |  | REVIEW | done 23:43 REVIEW-FIXR-2155-3 |
+| 5556 | B058-B059 | SKEL-FIX | done 23:51 SKEL-FIX-LAND-B058-B059 |
+| 5557 | ALL | REVIEW | done 23:44 REVIEW-CTXREV-2137 effective yes verified_ok 4 verified_wrong 2 new 3 duplicates 1 gaps_closed 3 |
+| 5558 | B060 | REVIEW | done 23:43 REVIEW-SKEL-FIX-B060 |
+| 5559 | ALL | REVIEW | done 23:48 REVIEW-ALT-ROOT-UNION-CHECK |
+| 5560 | ALL | FIX | done 23:47 FIX-2235 |
+| 5561 | SKEL-b040-109 | REVIEW | done 23:46 REVIEW-SKEL-FIX-SETUP |
+| 5562 | ALL | REVIEW | done 23:45 REVIEW-CONVERGE-2205 |
+| 5563 | B056 | ALT | waiting-hadi 2026-12-11 23:44 EST ALT-SELECT-B056 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "Look back along boatness. As the shafts line up, the pattern from our second workshop photograph comes back into view.") or B (NEW "Look back along boatness. As all the arrows line up, the pattern from our second workshop photograph comes back into view.") in the video (player circles, ?pick=alt-b056:<a|b>). Group alt-b056 fork B056 362.651395 / rejoin B057 369.50802, default A, option b length 7.56 s vs slot 6.856625 s (+0.703375 s rejoin shift if B picked), landed via stage-enqueue 1797050636507-ALT-ADD-B056 (row 5260). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B056&alt=alt-b056:b&full=1 |
+| 5564 | B036-B040 | REVIEW | done 23:56 REVIEW-ATOM-SPACE3D-LINES-B036-B040 |
+| 5565 | B045 | REVIEW | done 23:51 REVIEW-FIX-ORPHAN-WORKER-2227-R |
+| 5566 |  | TOOLS | done 23:49 STAGE-WRITER-BASE-GUARD |
+| 5567 | ALL | FIX | done 00:36 FIX-ORPHAN-GUARD-ADOPT-2350 |
+| 5568 | B056 | REVIEW | done 23:46 REVIEW-ALT-ADD-B056-LANDING |
+| 5569 | B041 | REVIEW | done 23:48 REVIEW-EXEC-B041 |
+| 5570 | B042 | EXECUTE | done 23:53 EXEC-B042 |
+| 5571 | ALL | REVIEW | done 2026-12-11 23:47 EST REVIEW-FIX-2235: independent review of FIX-2235 row 5560 done-unreviewed (pusher HOUR_CAP=160, row was missing per row 5417 review). Not the worker. Block FIRST in 5560.md, status done, verify >=5 claims: pusher.py HOUR_CAP=160 + docstring not stale 2500, burn verify criterion + measured numbers, quota calls/hour target <=500 ours, fixes/LOG.md + REVIEW.md entries. FIXES GET REVIEWED effective or not measurable; not -> -R redo. Zero GitHub; one jobcommit.py from plans/. |
+| 5572 | B062 | ALT | waiting-hadi 2026-12-11 23:46 EST ALT-SELECT-B062 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "Look at the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?") or B (NEW "Look at the houseboat. That little step from the tip of boatness reaches the houseboat. Where does that direction come from?") in the video (player circles, ?pick=alt-b062:<a|b>). Group alt-b062 fork B062 408.789 / rejoin B063 415.319, default A, option b length 7.13 s vs slot 6.53 s (+0.60 s rejoin shift if B picked), landed via stage-enqueue 1797050789927-ALT-ADD-B062 (row 5264). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B062&alt=alt-b062:b&full=1 |
+| 5573 | B036-B040 | ATOM | done 00:24 ATOM-SPACE3D-LINES2-B036-B040 |
+| 5574 | B064 | ALT | waiting-hadi 2026-12-11 23:47 EST ALT-SELECT-B064 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "That step points toward the idea of a house. It is part of what makes the houseboat a boat you can live on.") or B (NEW "That step points toward the idea of a house. That added house part is what makes the houseboat a boat you can live on.") in the video (player circles, ?pick=alt-b064:<a|b>). Group alt-b064 fork B064 422.199 / rejoin B065 428.289, default A, option b length 7.86 s vs slot 6.090 s (+1.77 s rejoin shift if B picked), landed via stage-enqueue 1797050869895-ALT-ADD-B064 (row 5265). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B064&alt=alt-b064:b&full=1 |
+| 5575 | ALL | REVIEW | done 23:49 REVIEW-LESSONS-L018-HQ |
+| 5576 | B061 | REVIEW | done 23:53 REVIEW-SKEL-FIX-B061 |
+| 5577 |  | REVIEW | done 23:49 REVIEW-STAGE-WRITER-BASE-GUARD |
+| 5578 | B058-B059 | REVIEW | done 23:51 REVIEW-SKEL-FIX-LAND-B058-B059 |
+| 5579 | B094e | REVIEW | done 23:50 REVIEW-CTX-W-B094e-R |
+| 5580 | B094i | REVIEW | done 23:50 REVIEW-CTX-W-B094i-R |
+| 5581 | B040 | REVIEW | done 23:52 REVIEW-ALT-ADD-B040 |
+| 5582 | ALL | REVIEW | done 23:54 REVIEW-ALT-FORK |
+| 5583 | B066 | ALT | waiting-hadi 2026-12-11 23:52 EST ALT-SELECT-B066 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "At the tip of the house arrow, we have a local map again. We can compare homes by floor area and age.") or B (NEW "At the very tip of the house arrow, we have a local map again. We can compare homes by floor area and age.") in the video (player circles, ?pick=alt-b066:<a|b>). Group alt-b066 fork B066 434.309 / rejoin B067 441.039, default A, option b length 7.10 s vs slot 6.730 s (+0.37 s rejoin shift if B picked), landed via stage-enqueue 1797051145821-ALT-ADD-B066 (row 5267). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B066&alt=alt-b066:b&full=1 |
+| 5584 | ALL | REVIEW | done 23:54 REVIEW-MANIFESTO-2200 effective yes verified_ok 6 verified_wrong 0. See context/reports/REVIEW-MANIFESTO-2200.md |
+| 5585 | B041-045 | REVIEW | done 23:55 REVIEW-CTX-DOC-B041-045-R |
+| 5586 | B039 | REVIEW | done 23:55 REVIEW-CTX-CODE-B039-R |
+| 5587 | B061 | SKEL-FIX | done 00:02 SKEL-FIX-B061-TRAIL |
+| 5588 | B040 | REVIEW | done 23:55 REVIEW-CTX-STYLE-B040-R |
+| 5589 | B075a | REVIEW | done 23:55 REVIEW-CTX-AUD-B075a-R |
+| 5590 | B039 | CODE | done 00:21 CTX-CODE-B039-R-R |
+| 5591 | B041-045 | DOC | done 00:21 CTX-DOC-B041-045-R2 |
+| 5592 | B076 | REVIEW | done 23:56 REVIEW-CTX-AUD-B076-R |
+| 5593 | B060 | ALT | waiting-hadi 2026-12-11 23:55 EST ALT-SELECT-B060 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "Here we can choose a different view. Group the boats by purpose, and similar directions now mean similar uses.") or B (NEW "Here we can choose different properties. Group the boats by purpose, and similar directions now mean similar uses.") in the video (player circles, ?pick=alt-b060:<a|b>). Group alt-b060 fork B060 389.036999 / rejoin B061 395.742853, default A, option b length 7.25 s vs slot 6.705854 s (+0.544146 s rejoin shift if B picked), landed via stage-enqueue 1797051292585-ALT-ADD-B060 (row 5262). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B060&alt=alt-b060:b&full=1 |
+| 5594 | B107 | REVIEW | done 23:57 REVIEW-CTX-AUD-B107-R |
+| 5595 | B066 | REVIEW | done 00:00 REVIEW-ALT-ADD-B066-LANDING |
+| 5596 | B042 | REVIEW | done 00:02 REVIEW-EXEC-B042 |
+| 5597 | B076 | AUD | done 00:18 CTX-AUD-B076-R-R |
+| 5598 | ALL | REVIEW | done 23:58 REVIEW-CONVERGE-2105 |
+| 5599 | ALL | REVIEW | done 23:58 REVIEW-CONVERGE-2135 |
+| 5600 | B036-B040 | REVIEW | done 23:57 REVIEW-CTX-H-B036-040-R |
+| 5601 | ALL-SKEL | REVIEW | done 00:10 REVIEW-LAYERED-SKEL-PUSH |
+| 5602 | B036-B040 | H | pending 23:58 CTX-H-B036-040-R2 |
+| 5603 | B060 | REVIEW | done 00:03 REVIEW-ALT-ADD-B060-LANDING |
+| 5604 | B064 | REVIEW | done 00:06 REVIEW-ALT-ADD-B064-LANDING |
+| 5605 | B062 | REVIEW | done 00:14 REVIEW-ALT-ADD-B062-LANDING |
+| 5606 | B062 | REVIEW | done 00:17 REVIEW-SKEL-FIX-B062 |
+| 5607 | B068 | ALT | waiting-hadi 2026-12-12 00:02 EST ALT-SELECT-B068 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "Wood, brick, and stone can be sorted by price or by how long they last.") or B (NEW "Wood, brick, and stone homes can be sorted by price or by how long they last.") in the video (player circles, ?pick=alt-b068:<a|b>). Group alt-b068 fork B068 446.369 / rejoin B071 451.9 (B069/B070 phantom), default A, option b length 4.01 s vs slot 5.531 s (-1.521 s rejoin shift if B picked), landed via stage-enqueue 1797051752085-ALT-ADD-B068 (row 5366). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B068&alt=alt-b068:b&full=1 |
+| 5608 | ALL | REVIEW | done 00:03 REVIEW-MANIFESTO-2100 |
+| 5609 | ALL | REVIEW | done 00:05 REVIEW-TX-SETUP |
+| 5610 | B064 | SKEL-FIX | done 00:16 SKEL-FIX-B064 |
+| 5611 | B086a | REVIEW | done 00:11 REVIEW-SKEL-FIX-B086a-WORDS |
+| 5612 | B054 | REVIEW | done 00:12 REVIEW-SKEL-FIX-B054-WORDS |
+| 5613 | B063 | REVIEW | done 00:11 REVIEW-SKEL-FIX-B063 |
+| 5614 | B068 | REVIEW | done 00:11 REVIEW-ALT-ADD-B068-LANDING |
+| 5615 | ALL | REVIEW | done 00:11 REVIEW-NOEMA-SYNC |
+| 5616 | B082b | REVIEW | done 00:12 REVIEW-SKEL-FIX-B082b-WORDS |
+| 5617 | ALL | ADMIN | done 00:26 MANIFESTO-0000 |
+| 5618 | ALL | FIX | done 00:14 TLDR-0005-HQ-ACK |
+| 5619 | ALL | TOOLS | done 00:11 CONVERGE-0005 |
+| 5620 | ALL | REVIEW | done 00:14 REVIEW-TLDR-0005-HQ-ACK |
+| 5621 | ALL | FIX | done 00:20 TLDR-0013-LESSONS |
+| 5622 | B094j | REVIEW | done 00:20 REVIEW-SKEL-FIX-B094j-WORDS |
+| 5623 | B064 | REVIEW | done 00:16 REVIEW-SKEL-FIX-B064 |
+| 5624 | B108 | REVIEW | done 00:17 REVIEW-TX-B108 |
+| 5625 | B065 | REVIEW | done 00:20 REVIEW-SKEL-FIX-B065 |
+| 5627 | B076 | REVIEW | done 00:18 REVIEW-CTX-AUD-B076-R-R |
+| 5628 | B066 | REVIEW | done 00:19 REVIEW-SKEL-FIX-B066 |
+| 5629 | B074 | ALT | waiting-hadi 2026-12-12 00:17 EST ALT-SELECT-B074 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "At the same starting point, the cutter's step points toward patrol. Its job explains the difference.") or B (NEW "At the same starting point, the cutter's step points toward patrol. Its purpose is the difference.") in the video (player circles, ?pick=alt-b074:<a|b>). Group alt-b074 fork B074 471.701 / rejoin B075 477.711, default A, option b length 6.18 s vs slot 6.01 s (+0.17 s rejoin shift if B picked), landed via stage-enqueue 1797052651029-ALT-ADD-B074 (row 5382). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B074&alt=alt-b074:b&full=1 |
+| 5630 | B094j | REVIEW | done-skip 00:22 REVIEW-SKEL-FIX-B094j-WORDS-DUP5630 |
+| 5631 | ALL | REVIEW | done 00:20 REVIEW-TLDR-0013-LESSONS |
+| 5632 | B077 | ALT | waiting-hadi 2026-12-12 00:19 EST ALT-SELECT-B077 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "The materials set them apart. Follow those small differences and we find directions for wood, brick, and stone.") or B (NEW "The materials set them apart. Follow those small differences to find directions for wood, brick, and stone.") in the video (small A/B countdown circles in corner/control row, no pop-up cards, ?pick=alt-b077:<a|b>). Group alt-b077 fork B077 494.656 / rejoin B078 501.246, default A, option b length 6.89 s vs slot 6.59 s (+0.30 s rejoin shift if B picked), landed via stage-enqueue 1797052741186-ALT-ADD-B077 (row 5383). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B077&alt=alt-b077:b&full=1 |
+| 5633 | B039 | REVIEW | done 00:21 REVIEW-CTX-CODE-B039-R-R |
+| 5634 | B041-045 | REVIEW | done 00:21 REVIEW-CTX-DOC-B041-045-R2 |
+| 5635 | B074 | REVIEW | done 00:22 REVIEW-ALT-ADD-B074-LANDING |
+| 5636 | B073 | REVIEW | done 00:23 REVIEW-SKEL-FIX-B073-WORDS |
+| 5637 | B036-B040 | REVIEW | done 00:24 REVIEW-ATOM-SPACE3D-LINES2-B036-B040 |
+| 5638 | B094f | REVIEW | done 00:25 REVIEW-SKEL-FIX-B094f-WORDS |
+| 5639 | B067 | REVIEW | done 00:26 REVIEW-SKEL-FIX-B067 |
+| 5640 | B037 | REVIEW | done 00:25 REVIEW-CTX-S-B037-R |
+| 5641 | B039 | REVIEW | done 00:27 REVIEW-CTX-L-B039-R1460-R |
+| 5642 | B079 | ALT | waiting-hadi 2026-12-12 00:24 EST ALT-SELECT-B079 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "This is our concept space. We chose three directions for this view of the houses. The concept space has room for many more.") or B (NEW "This is our concept space. We chose three directions for this view of the houses. But this space has room for many, many more than three.") in the video (small A/B countdown circles in corner/control row, no pop-up cards, ?pick=alt-b079:<a|b>). Group alt-b079 fork B079 507.516 / rejoin B079a 514.846, default A, option b length 8.5 s vs slot 7.33 s (+1.17 s rejoin shift if B picked), landed via stage-enqueue 1797053077670-ALT-ADD-B079 (row 5384). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B079&alt=alt-b079:b&full=1 |
+| 5643 | B078 | REVIEW | done 00:25 REVIEW-CTX-H-later-R0201-R |
+| 5644 | B082 | ALT | done 00:33 ALT-ADD-B082 |
+| 5645 | B082 | ALT | waiting-hadi 2026-12-12 00:25 EST ALT-SELECT-B082 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "Patrol, sport, and transport cluster together, too. Each describes something people do.") or B (NEW "Patrol, sport, and transport cluster together on the ball, too. Each describes something people do.") in the video (small A/B countdown circles in corner/control row, no pop-up cards, ?pick=alt-b082:<a|b>). Default A plays until he picks in bulk. Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B082&alt=alt-b082:b&full=1 |
+| 5646 | B037 | S | done 00:33 CTX-S-B037-R2 |
+| 5647 | B036 | REVIEW | done 00:25 REVIEW-CTX-H-B036-R |
+| 5648 | B037 | REVIEW | done 00:25 REVIEW-CTX-H-B037-R |
+| 5649 | B037 | H | done 00:33 CTX-H-B037-R-R |
+| 5650 | B036 | REVIEW | done 00:25 REVIEW-CTX-S-B036-R |
+| 5651 | B036 | S | done 00:35 CTX-S-B036-R-R |
+| 5652 | ALL | REVIEW | done 00:26 REVIEW-MANIFESTO-0000 |
+| 5653 | B039 | L | done 00:36 CTX-L-B039-R1460-R-R |
+| 5654 | B038 | REVIEW | done 00:26 REVIEW-CTX-C-B038-R0286-R |
+| 5655 | B032-B035 | REVIEW | done 00:27 REVIEW-CPT-B032-B035-R |
+| 5656 | - | FIX | done 00:31 FIX-0026-PLANREADY |
+| 5657 | B036 | GAPCLOSE | done 00:39 GAPCLOSE-B036 |
+| 5658 | B037 | GAPCLOSE | done-partial 00:36 GAPCLOSE-B037 |
+| 5659 | B038 | GAPCLOSE | done-partial 00:36 GAPCLOSE-B038 |
+| 5660 | B039 | GAPCLOSE | done-partial 00:38 GAPCLOSE-B039 |
+| 5661 | B040 | GAPCLOSE | done-partial 00:37 GAPCLOSE-B040 |
+| 5662 | B041 | GAPCLOSE | pending 00:27 GAPCLOSE-B041 |
+| 5663 | B042 | GAPCLOSE | pending 00:27 GAPCLOSE-B042 |
+| 5664 | B043 | GAPCLOSE | pending 00:27 GAPCLOSE-B043 |
+| 5665 | B044 | GAPCLOSE | pending 00:27 GAPCLOSE-B044 |
+| 5666 | B045 | GAPCLOSE | pending 00:27 GAPCLOSE-B045 |
+| 5667 | B046 | GAPCLOSE | pending 00:27 GAPCLOSE-B046 |
+| 5668 | B047 | GAPCLOSE | pending 00:27 GAPCLOSE-B047 |
+| 5669 | B048 | GAPCLOSE | pending 00:27 GAPCLOSE-B048 |
+| 5670 | B109 | REVIEW | done 00:33 REVIEW-SKEL-B109 |
+| 5671 | B108 | REVIEW | done 00:32 REVIEW-SKEL-B108 |
+| 5672 |  | FIX | done 00:30 FIX-L-ORIGIN-0028 |
+| 5673 | ALL | FIX | pending 00:32 NOEMA-CREDIT-PARSE-0015 |
+| 5674 | ALL | FIX | pending 00:32 GHOST-ACTIVITY-0015 |
+| 5675 | - | DOCS | done 00:34 LANE-TEMPLATES-0030 |
+| 5676 | B041-B048 | REVIEW | pending 00:30 REVIEW-N-CLOSURES-0030 |
+| 5677 | B068 | REVIEW | done 00:33 REVIEW-SKEL-FIX-B068 |
+| 5678 | B039 | REVIEW | done 00:31 REVIEW-FIX-L-ORIGIN-0028 |
+| 5679 | B082 | REVIEW | done 00:33 REVIEW-ALT-ADD-B082-LANDING |
+| 5680 | - | REVIEW | done 00:31 REVIEW-FIX-0026-PLANREADY |
+| 5681 | B107 | REVIEW | done 00:33 REVIEW-SKEL-B107 |
+| 5682 | B105 | REVIEW | done 00:33 REVIEW-SKEL-B105 |
+| 5683 | B106 | REVIEW | done 00:36 REVIEW-SKEL-B106 |
+| 5684 | B105 | SKEL-FIX | pending 00:33 SKEL-FIX-B105 |
+| 5685 | B037 | REVIEW | done 00:33 REVIEW-CTX-S-B037-R2 |
+| 5686 | B037 | REVIEW | done 00:33 REVIEW-CTX-H-B037-R-R |
+| 5687 | B082d | REVIEW | done 00:34 REVIEW-CTX-ASSET-B082d effective=yes verified_ok=7 verified_wrong=0 new_facts=6 duplicates=0; review block appended to row 1676. Re-measured skeleton voice 698386B/4.849s sha87e8b212, caption 24813B sha f8f6bfc0, ALT-B wav 816582B/5.670s shab57ccf43 + png 41468B sha085d06b5 vs fragment/measure.json; alt-b082d absent from root-union mirror. |
+| 5688 | - | REVIEW | done 00:34 REVIEW-LANE-TEMPLATES-0030 |
+| 5689 | - | DOCS | done-partial 00:36 LANE-TEMPLATES-0030-R |
+| 5690 | - | ALLOC | done 00:36 ALLOC-0031 |
+| 5691 | B036 | REVIEW | done 00:35 REVIEW-CTX-S-B036-R-R |
+| 5692 | B071 | REVIEW | done 00:36 REVIEW-SKEL-FIX-B071 |
+| 5693 | ALL | REVIEW | done 00:36 REVIEW-FIX-ORPHAN-GUARD-ADOPT-2350 |
+| 5694 | B011-B015 | REVIEW | done 00:36 REVIEW-CPT-B011-B015-R: reviewed row 4007 CPT-B011-B015-R effective no ok5 wrong1 new2 dup5 redo 5695 CPT-B011-B015-R-R |
+| 5695 | B011-B015 | CPT | RUNNING 00:40 CPT-B011-B015-R-R |
+| 5696 | B102 | REVIEW | done 00:37 REVIEW-SKEL-B102 |
+| 5697 | B016-B020 | REVIEW | done 00:36 REVIEW-CPT-B016-B020-R |
+| 5698 | B039 | REVIEW | done 00:36 REVIEW-CTX-L-B039-R1460-R-R |
+| 5699 | - | REVIEW | done 2026-12-12 00:36 REVIEW-ALLOC-0031 effective=yes verified_ok=8 verified_wrong=0 |
+| 5700 | B096 | REVIEW | RUNNING 00:37 REVIEW-SKEL-B096 |
+| 5701 | B097 | REVIEW | RUNNING 00:37 REVIEW-SKEL-B097 |
+| 5702 | B099 | REVIEW | RUNNING 00:37 REVIEW-SKEL-B099 |
+| 5703 | B097a | REVIEW | RUNNING 00:37 REVIEW-SKEL-B097a |
+| 5704 | ALL | TOOLS | done 00:37 CONVERGE-0035 |
+| 5705 | B038 | REVIEW | RUNNING 00:38 REVIEW-GAPCLOSE-B038 |
+| 5706 | B036 | REVIEW | done 00:39 REVIEW-GAPCLOSE-B036 |
+| 5707 | B040 | REVIEW | RUNNING 00:38 REVIEW-GAPCLOSE-B040 |
+| 5708 | B094i | REVIEW | RUNNING 00:39 REVIEW-SKEL-B094i |
