@@ -1,0 +1,121 @@
+[
+ {
+  "job_id": "CONVERGE-0805-R",
+  "author": "ravi",
+  "files": [
+   "context/B042.md",
+   "context/B051.md",
+   "context/B053.md",
+   "context/B065.md",
+   "context/B068.md",
+   "context/B082a.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B042.md": [
+    63484,
+    63484
+   ],
+   "B051.md": [
+    79600,
+    85242
+   ],
+   "B053.md": [
+    91736,
+    97185
+   ],
+   "B065.md": [
+    73670,
+    73670
+   ],
+   "B068.md": [
+    54657,
+    54657
+   ],
+   "B082a.md": [
+    56153,
+    56153
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: move 39 mid-file CONVERGE lines to file end"
+  ],
+  "stage": "execute",
+  "status": "review-failed",
+  "what": "review: review-failed (move OK; post-move cites B094/6429/6428 not re-pointed)",
+  "enqueued_at": 1797082069.1156626
+ },
+ {
+  "job_id": "CTX-W-B094b",
+  "author": "ravi",
+  "files": [
+   "context/B094b.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B094b.md": [
+    32715,
+    36581
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "W intake: 6 sourced rows (category groups/colours/regroup, parent-born arrows, tip clusters, phase map), 4 dupes skipped",
+  "enqueued_at": 1797082409.8963606
+ },
+ {
+  "job_id": "ATOM-B028-SYNC-ENTRY",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6029.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "review-failed",
+  "what": "review: no (no-op, no JSON change; rule already holds in film clock)",
+  "enqueued_at": 1797082459.2403927
+ },
+ {
+  "job_id": "CTX-W-B063",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0063.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797082519.6901903
+ },
+ {
+  "job_id": "SYNC-MERGE-0836",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0058.md",
+   "jobs/ctx/0302.md",
+   "jobs/ctx/0304.md",
+   "jobs/ctx/0305.md",
+   "jobs/ctx/6030.md",
+   "jobs/ctx/6033.md",
+   "jobs/ctx/6042.md",
+   "jobs/ctx/6485.md",
+   "jobs/ctx/6487.md"
+  ],
+  "lines_added": 80,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ }
+]
