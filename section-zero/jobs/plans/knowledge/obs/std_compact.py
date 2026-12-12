@@ -72,11 +72,13 @@ def main():
         for c in groups:
             stats[c] += len(groups[c])
         seen = set()
+        ALIAS = {'std.voice.pace': 'std.pacing.voice_pace', 'std.narration.density': 'std.pacing.density', 'std.narration.voice_pace': 'std.pacing.voice_pace'}
         for rid, _, body in groups['BREACH']:
             key = re.sub(r'\W+', '', (re.search(r'measured (.*?) vs band', body) or re.search('(.*)', body)).group(1))[:40]
-            if key in seen:
+            canon = ALIAS.get(rid, rid)
+            if key in seen or canon in seen:
                 continue  # same measurement reported under two docs (e.g. pacing.density = narration.density)
-            seen.add(key)
+            seen.add(key); seen.add(canon)
             meas = re.search(r'measured (.*?) vs band', body)
             band = re.search(r'vs band (.*?) (?:→|->)', body)
             src = re.search(r'src: (.*?)(?: — |$)', body)

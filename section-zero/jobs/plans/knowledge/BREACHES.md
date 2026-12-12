@@ -1,4 +1,4 @@
-# BREACHES — open standards breaches in the live film (generated 2026-12-12 02:40 EST by plans/knowledge/obs/std_compact.py)
+# BREACHES — open standards breaches in the live film (generated 2026-12-12 03:18 EST by plans/knowledge/obs/std_compact.py)
 
 One row per BREACH an STD job measured. Learning turns top breaches into ATOM rows itself (Stage 1b, next free numeric row, never waits for HQ ack); a fixed breach disappears on the STD re-run. WATCH lines stay in the beat files only.
 
@@ -45,7 +45,6 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B011 | std.pacing.gap_before | 0.18 s | 0.6/0.8–1.0/1.2 s | audio_runs voice-10 end 50.8117 → voice-11 start 50.986667 on b011-015 |
 | B011 | std.pacing.voice_pace | 4.39 syl/s (10 syl / 2.28 s clip) | 4.8–5.4 syl/s | audio_runs voice-11 on b011-015.json@50.987–53.267s |
 | B011 | std.story.payoff_gap | 'name' gap 24.1 s (4 beats) | 60/80–160/180 s | story_census.py on b011-015.json@B011→B015 |
-| B011 | std.voice.pace | 4.39 syl/s (10 syl / 2.28 s voice-11 clip) | 4.8–5.4 syl/s, never time-stretch | audio_runs voice-11 on b011-015.json@50.987–53.267s |
 | B012 | std.pacing.density | 96% (5.04 s speech / 5.23 s beat) | <=75% | audio_runs voice-12 on b011-015.json@54.278-59.512s |
 | B012 | std.pacing.voice_pace | 4.56 syl/s (23 syl / 5.04 s clip) | 4.8-5.4 syl/s | audio_runs voice-12 on b011-015.json@54.178-59.218s |
 | B012 | std.density.event_spacing | 3 events, 0.57 ev/s | <=2/s (>=0.5 s apart) | events_census.py + sync_census.py on b011-015.json@B012 (all 3 pulses  |
@@ -84,7 +83,6 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B016 | std.story.setup | 'size'→B017, 'larger'/'right'→B018, 'order'→B019 paid; 'carefully'/'choose'/'vessels'/'farther' unclosed | every named setup has a payoff beat | story_census.py on b016-020.json@B016 |
 | B016 | std.story.payoff_gap | 'size' gap 8.4 s, 'larger' 15.5 s, 'order' 23.4 s | 60/80–160/180 s | story_census.py on b016-020.json@B016→B017/B018/B019 |
 | B016 | std.narration.speech_wpm | 186 wpm (23 words / 7.40 s clip) | 140–170 wpm | audio_runs voice-16 on b016-020.json@83.612–91.012s |
-| B016 | std.narration.density | 88% (7.40 s speech / 8.37 s beat) | ≤75% | audio_runs voice-16 on b016-020.json@83.412–91.778s |
 | B016 | std.narration.new_term | new terms 'size'/'vessels' at 165 running wpm, 2.63 s pause before line | new term ≤140 wpm + ≥0.6 s pause | story_census.py + audio_runs on b016-020.json@B016 |
 | B017 | std.pacing.density | 86% (6.12 s clip / 7.10 s beat) | ≤75% | audio_runs voice-17 on b016-020.json@91.812–97.932s |
 | B017 | std.sync.pulse | pulse-guide-b017 peak 95.842 vs 'SIZE' onset 95.795 = +47 ms | −40..0 ms | sync_census.py on b016-020.json@B017 |
@@ -92,7 +90,6 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B017 | std.story.setup | 'line'/'show'→B022 paid; 'earlier'/'brings'/'mind' unclosed | every named setup has a payoff beat | story_census.py on b016-020.json@B017 |
 | B017 | std.story.payoff_gap | 'line'/'show' gap 39.7 s (B017→B022) | 60/80–160/180 s | story_census.py on b016-020.json@B017→B022 |
 | B017 | std.narration.speech_wpm | 216 wpm (22 words / 6.12 s clip) | 140–170 wpm | audio_runs voice-17 on b016-020.json@91.812–97.932s |
-| B017 | std.narration.density | 86% (6.12 s speech / 7.10 s beat) | ≤75% | audio_runs voice-17 on b016-020.json@91.778–98.878s |
 | B017 | std.narration.new_term | new term 'earlier era' at 186 running wpm, 0.80 s pause before line | new term ≤140 wpm + ≥0.6 s pause | story_census.py + audio_runs on b016-020.json@B017 |
 | B018 | std.pacing.gap_after | 0.50 s (voice-18 end 106.313 → voice-19 start 106.812) | 0.6/0.8–1.0/1.2 s | audio_runs on b016-020.json@106.313–106.812s |
 | B018 | std.pacing.density | 91% (7.24 s clip / 7.97 s beat) | ≤75% | audio_runs voice-18 on b016-020.json@99.078–106.313s |
@@ -102,7 +99,6 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B018 | std.story.setup | 'smaller'→B025, 'change'→B038 paid; 'left'/'moves'/'saying' unclosed | every named setup has a payoff beat | story_census.py on b016-020.json@B018 |
 | B018 | std.story.payoff_gap | 'smaller' gap 53.8 s, 'change' 165.3 s | 60/80–160/180 s | story_census.py on b016-020.json@B018→B025/B038 |
 | B018 | std.narration.speech_wpm | 199 wpm (24 words / 7.24 s clip) | 140–170 wpm | audio_runs voice-18 on b016-020.json@99.078–106.313s |
-| B018 | std.narration.density | 91% (7.24 s speech / 7.97 s beat) | ≤75% | audio_runs voice-18 on b016-020.json@98.878–106.845s |
 | B019 | std.pacing.gap_before | 0.50 s (voice-18 end 106.313 → voice-19 start 106.812) | 0.6/0.8–1.0/1.2 s | audio_runs on b016-020.json@106.313–106.812s |
 | B019 | std.pacing.gap_after | 0.43 s (voice-19 end 114.312 → voice-20 start 114.745) | 0.6/0.8–1.0/1.2 s | audio_runs on b016-020.json@114.312–114.745s |
 | B019 | std.pacing.density | 97% (7.50 s clip / 7.77 s beat) | ≤75% | audio_runs voice-19 on b016-020.json@106.812–114.312s |
@@ -110,7 +106,6 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B019 | std.transitions.hold | cue-based both-sides <0.5 s = 0 on re-run, but INDEX/TRANSITIONS census lists B019 among 6 failing boundaries  | ≥0.5 s event-free on at least one side | transitions_census.py B019 on b016-020.json@B019 + plans/knowledge/IND |
 | B019 | std.story.payoff_gap | 'meaning' gap 106.8 s in-window; 'order' gap 23.4 s below window | 60/80–160/180 s | story_census.py on b016-020.json@B016→B019 |
 | B019 | std.narration.speech_wpm | 184 wpm (23 words / 7.50 s clip) | 140–170 wpm | audio_runs voice-19 on b016-020.json@106.812–114.312s |
-| B019 | std.narration.density | 97% (7.50 s speech / 7.77 s beat) | ≤75% | audio_runs voice-19 on b016-020.json@106.845–114.612s |
 | B020 | std.pacing.gap_before | 0.43 s clip gap (voice-19 end 114.312 → voice-20 start 114.745); speech gap 0.94 s cut scan | 0.6/0.8–1.0/1.2 s | audio_runs on b016-020.json@114.312–114.745s + B020.md ## AUDIO lead g |
 | B020 | std.pacing.gap_after | 2.46 s speech tail (cut 119.38 → B021 121.84) | 1.5–2.0 s unit boundary | B020.md ## AUDIO tail gap (-35 dB scan) + knowledge/PACING.md:10 |
 | B020 | std.pacing.gap_max | max gap 2.46 s | ≤2.0 s unit boundary | B020.md ## AUDIO tail gap |
@@ -141,7 +136,6 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B023 | std.sync.entry | 'More recent designs' fade starts 0.29 s AFTER 'below' (cut fade 142.54 vs word 142.25), completes at 'recent' | entries start >=0.2 s before word | B023.md ## AUDIO label sync (B021-025.md:26 fades + word_times.json) |
 | B023 | std.legibility.caption_time | 7.23 s on screen | >=0.83 / <=7 s | legibility_census.py B023 |
 | B023 | std.narration.speech_wpm | 216 wpm clip (24 words / 6.67 s Ravi take) | 140-170 wpm | B023.md ours clock voice-023 139.470-146.139 on b021-025.json |
-| B023 | std.narration.density | 89% (6.67 s Ravi take / 7.50 s beat) | <=75% | B023.md ours clock voice-023 on b021-025.json |
 | B023 | std.narration.new_term | era axis introduced at 192 wpm running, 1.37 s pause before line | new term <=140 wpm + >=0.6 s pause | B023.md ## AUDIO gap before + attention_census.py |
 | B024 | std.pacing.gap_before | 1.21 s cut (B023 speech ends 143.78 -> B024 starts 144.99; -40 dB cross-check 1.02 s, threshold-sensitive) | 0.6/0.8-1.0/1.2 s (1.5-2.0 unit boundary) | B023.md ## AUDIO gap after (-35 dB scan) |
 | B024 | std.pacing.gap_max | max gap 1.21 s | <=2.0 s unit boundary / <=1.2 s between lines | B023.md ## AUDIO gap after (-35 dB scan) |
@@ -149,5 +143,13 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B024 | std.pacing.voice_pace | 4.19 syl/s cut take (26 syl / 6.2 s speech) | 4.8-5.4 syl/s | B024.md TX-B024 pace (final_script syl/speech) |
 | B024 | std.story.signpost | 0 spoken signposts (one of 21 beats with none) | >=1 spoken or visual | story_census.py on b021-025.json@B024 |
 | B024 | std.narration.speech_wpm | 241 wpm clip (20 words / 4.97 s ravi clip) | 140-170 wpm | B024.md voice asset 147.126-152.096 on b021-025.json |
-| B024 | std.narration.density | 84% (4.97 s clip / 5.90 s beat) | <=75% | B024.md voice asset 147.126-152.096 on b021-025.json |
 | B024 | std.narration.new_term | 'yacht' test introduced at 203 wpm running, 1.21 s pause before line | new term <=140 wpm + >=0.6 s pause | B023.md ## AUDIO gap after + attention_census.py |
+| B025 | std.pacing.density | 77% (5.55 s speech / 7.19 s cut span 150.89-158.08) | <=75% | B025.md ## AUDIO cut speech span (-35 dB scan) |
+| B025 | std.pacing.voice_pace | 6.5 syl/s cut take (36 syl / 5.55 s speech) | 4.8-5.4 syl/s | B025.md ## AUDIO pace (-35 dB scan) |
+| B025 | std.legibility.caption_time | 7.37 s on screen | >=0.83 / <=7 s | legibility_census.py B025 |
+| B025 | std.narration.speech_wpm | 281 wpm cut speech (26 words / 5.55 s speech) | 140-170 wpm | B025.md ## AUDIO segments (-35 dB scan) |
+| B025 | std.narration.new_term | 'runabout'/'motorboat' introduced at 209 wpm running, 1.06 s pause before line | new term <=140 wpm + >=0.6 s pause | B025.md ## AUDIO gaps + attention_census.py |
+| B026 | std.pacing.density | 88% (6.247 s ravi-b026 clip / 7.10 s beat; cut speech span 6.11 s) | <=75% | B026.md ## ASSETS asset-voice-ravi + attention_census.py on b026-030.j |
+| B026 | std.pacing.voice_pace | 4.42 syl/s cut take (27 syl / 6.11 s speech; 4.77 excl. 0.45 s sentence pause) | 4.8-5.4 syl/s | B026.md ## AUDIO pace (cut) + TX-B026 pace |
+| B026 | std.sync.entry | ours size-line draw 159.33-161.33 finishes before ours voice-026 onset 161.120 (draw starts 1.79 s before spee | entries start >=0.2 s before the word, err late never early | B026.md ## EVENTS/## AUDIO ours + b021-025.json nodes[id=size-line] tr |
+| B026 | std.narration.speech_wpm | 221 wpm clip (23 words / 6.247 s ravi clip; cut 226 wpm) | 140-170 wpm | B026.md asset-voice-ravi on b026-030.json |

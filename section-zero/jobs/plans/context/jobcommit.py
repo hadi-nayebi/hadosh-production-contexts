@@ -12,7 +12,8 @@ Old direct-to-GitHub version: jobcommit_direct.DISABLED.py (do not use).
 
 Commits, in ONE commit, straight to the shared branch (GitHub git-data API, non-force):
   * the job file  plans/jobs/ctx/<row>.md  whose front matter `id:` == JOB-ID
-  * the beat file(s) named in the job's `beat:` field (B036 / B036-B039) when changed
+  * the beat file(s) named in the job's `beat:` field (B036 / B036-B039) when changed,
+    ONLY when no --files is passed; with --files, exactly those files (L-130)
   * any --files you pass (paths relative to plans/ or absolute under it)
 Message:  <JOB-ID> <stage>/<status>: <what> (+A -D lines <files>)
           trailer lines `beat-bytes: B036.md 12034->12890` (read by jobgrowth.py)
@@ -146,6 +147,11 @@ def main(argv):
     if not claim_ok(jp, owner):
         print(f'jobcommit: LOST {os.path.relpath(jp, L)} - claimed first by {open(jp + ".claim").read().strip()}'); return 3
     beats = beat_files(fmval(open(jp).read(), 'beat'), job_id)
+    if extra:
+        # L-130 / dispatcher LOG 03:15: explicit --files is the exact changed set.
+        # Sweeping the whole beat range (79 files for B046-B109) pushed stale local
+        # copies of untouched beat files under this job id, overwriting newer edits.
+        beats = [b for b in beats if b in extra]
     normalize(jp, beats)
     jt = open(jp).read()
     if fmval(jt, 'status') in ('done', 'done-unreviewed', 'pending', 'skipped', 'deferred') and os.path.exists(jp + '.claim'):

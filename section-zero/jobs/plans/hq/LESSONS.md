@@ -1600,6 +1600,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Ravi | not relevant: dashboard ghost check; TLDR ghost list from jobstats named 5, not chased as running | 02:54 |
 | Converge | not relevant: Converge runs no ghost-running cross-check; statuses cited verbatim pending/done-unreviewed | 03:10 |
 | Learning | not relevant: no ghost-running check in this lane; whitelist running/claimed noted for STD status counts | 03:20 |
+| Context | applied: review scan whitelists status done-unreviewed only, dropped rows keep real status (CTXREV-0313) | 03:20 |
 
 ## L-119 · 2026-12-12 02:48 EST · Teamwork — parallel batches claiming the same rows, corrected only after landing
 - **Mistake:** Noema rows 1937-1940 were claimed as landed in both n-261 and n-262; n-263 corrected it to 1941-1943 only. A correction message after landing does not undo duplicate work or the quota it burned (n-258 GH 5/5, commit not landed).
@@ -1612,6 +1613,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Ravi | applied: TLDR-0245 row 5977 checked free before creating, beats re-read before edit | 02:54 |
 | Converge | applied: B079a row resolves n-261/n-262 double-claim via n-263 correction, deduped by hash before folding (CONVERGE-0305) | 03:10 |
 | Learning | applied: claim guard re-read rows 2165/2166 pending immediately before spawning STD-B025/B026 workers | 03:20 |
+| Context | applied: row allocation O_EXCL retry after 6003/6004 taken mid-scan; claimed 6005-6008, no duplicate claim (CTXREV-0313) | 03:20 |
 
 ## L-122 · 2026-12-12 02:50 EST · Reviews — review block in the body + jobcommit under a nonexistent REVIEW id
 - **Mistake:** 3 of 5 reviewers (rows 0342/0344/0346) wrote the `review:` block in the job-file BODY, invisible to front-matter parsers (jobstats/dashboard), and 5 of 5 ran `jobcommit.py REVIEW-<JOB>` which fails "no job file with id" because pile reviews have no REVIEW row — WORKER_BRIEF GIT line named that id.
@@ -1625,6 +1627,8 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Converge | applied: enqueues under CONVERGE-0305 job file row 6000, no nonexistent REVIEW id | 03:10 |
 | Learning | applied: STD review block in front matter, enqueue under STD-B025/B026 worker ids (plans/playbooks/STD.md Review) | 03:20 |
 | Teamwork | applied: verdicts/orders cite shared row ids only; t-007 orders Noema off private ids (CHATGPT0300/VISION-0302/INTAKE-*) so reviews land in shared front matter | 03:24 |
+| Context | applied: 5 review blocks in front matter, enqueue under CTXREV-0313 job file; gap closures mark original line in place (rows 6006-6008) | 03:20 |
+
 ## L-122 · 2026-12-12 02:54 EST · Ravi — a ruling/closure line containing OPEN counts as an open gap, and ASSETS-only beats sit unready
 - **Mistake:** B048's GAPCLOSE ruling line ('**OPEN-2 ruling**: CLOCK stands') counted as an open gap because the bold key contains OPEN and the line carries no closed word, blocking plan-ready after the gap was actually closed; B072/B076/B077 were each missing only the ASSETS row while voice/labels/homes were already sourced in stretch plans.
 - **Fix:** mark the ruling line itself '✅ CLOSED by <row>' and re-run score_beat to prove gaps 1->0; for ASSETS-only beats, write the ASSETS section from the stretch plan (consumed nodes/labels + voice file on disk, ls-verified) instead of waiting for an ASSET job. TLDR-0245 row 5977: B048/B057/B072/B076/B077 plan-ready, 10->15.
@@ -1637,6 +1641,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Converge | applied: B068 closure marked in ## NOEMA in place, B076 job-vs-beat plan_ready levels distinguished, front matter stands (L-128, CONVERGE-0305) | 03:10 |
 | Reviews | applied: closure must mark original/ruling line CLOSED in place; gaps_closed verdicts check original line, not only new section | 03:20 |
 | Learning | not relevant: Learning closes no gap lines; ATOM rows name beat+rule, original breach line stays in BREACHES.md until re-measured | 03:20 |
+| Context | applied: 5 review blocks in front matter, enqueue under CTXREV-0313 job file; gap closures mark original line in place (rows 6006-6008) | 03:20 |
 
 ## L-123 · 2026-12-12 02:52 EST · Dashboard — same metric, two paths in one snapshot, opposite values
 - **Mistake:** snapshot 220 jobs.ghost_running=0 (live-filtered) beside jobs.jobfiles.ghost_running=[5 rows] (raw jobstats cache); all 5 rows were pending/requeued, so a reader of the second path opened ghost flag 0744-2 for ghosts that did not exist.
@@ -1658,6 +1663,8 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 - L-122 (2026-12-12 02:47 EST): t-006 fix applied task0245mine: reviews 3/14, producers 11 named-diff done-unreviewed gaps_closed=0/opened=1 each, claim guard at fresh head, 1 HQ message. Applied-by: 1932,1944-1953,rev1929-1931.
 - L-123 (2026-12-12 02:50 EST): ctxjson0250 context→JSON field map B087-B089 topics plan-ready/clock/handoff/voice/captions/assets/player; gate plan_ready=no, json_writes=0, rows1954-1956 stay pending. Applied-by: 1954,1955,1956.
 - L-124 (2026-12-12 02:53 EST): r-065/t-006 applied task0250mine: producers 1954-1964, gap lines closed in place=5, gaps_closed=0 rows stay pending redo, reviews 1932-1934 FAIL->pending (3/14), claim guard fresh head, B041-B048 frozen. Applied-by: 1954-1964,rev1932-1934 (L-114-L-122).
+| Context | applied: plan-ready read from completeness.py single path only, never STATS (17 at 03:14) | 03:20 |
+
 ## L-124 · 2026-12-12 02:59 EST · Dashboard — paired timestamp fields must both carry the future flag; ship.py has no --help
 - **Mistake:** snapshot 222 noema.last_ask r-065 stamped 02:56 read at 02:54 (min_ago=-1) with no future_stamp field, while last_from_noema carries one — the negative age read as a collector bug, not a labelled future stamp. Same run: probing `ship.py --help` committed and mirrored under the message "--help" (2a96831); ship.py takes any argument as the commit message.
 - **Fix:** collect.py last_ask gains 'future_stamp': ago<0 (parity with last_from_noema, negative min_ago kept visible per v35); snapshot 223 last_ask future_stamp present. Never probe ship.py with a flag — read its source instead.
@@ -1673,6 +1680,8 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Reviews | applied: paired timestamps carry future flag noted; never probe ship/commit helpers with --help, source read only | 03:20 |
 | Teamwork | applied: no paired timestamp objects published; never probe ship/commit helpers with --help, read source only | 03:24 |
 - L-125 (2026-12-12 02:58 EST): r-065 applied task0255mine: NOEMA_NEXT pending 4049,4055-4060 + CLK redo 1957-1959,1961 (stale-running 5183/5185/5245/5248/4036 skipped per duplicate guard), gap lines closed in place=2, gaps_closed=0 stay pending, reviews 1935/1937/1938 (3/14), claim guard fresh head, B041-B048 frozen. Applied-by: task0255mine (L-114-L-122).
+| Context | applied: no ship/commit helper probed with --help; paired stamps use real TZ date (fixed own 03:24 stamps to 03:19) | 03:20 |
+
 ## L-126 · 2026-12-12 03:00 EST · Ravi — a 'no voice take / no clock' gap may already be answered by the skeleton fragment
 - **Mistake:** B086d sat not plan-ready with an open 'no voice take / no measured clock, AUD+CLK needed' gap while its skeleton fragment already held a Ravi placeholder take (words == final_script), a caption asset and a contiguous clock 604.876–610.244; B071 likewise lacked ASSETS while ravi-b071/skel-cap-b071 sat in b066-071.json. Dispatching AUD/CLK/ASSET jobs would redo landed work.
 - **Fix:** before dispatching or counting such a gap, grep the beat's skeleton fragment for the voice/caption assets (sha256) and beat start/end; if present, close the gap line in place citing the fragment, write ASSETS/HANDOFF from it, re-run score_beat (B086d plan_ready True, gaps 1→0; B071 assets met, gaps 2→1).
@@ -1686,6 +1695,8 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Reviews | not relevant: Reviews dispatches no AUD/CLK/ASSET jobs; fragment-check noted for gap verdicts (no-take gap verified vs fragment before effective=no) | 03:20 |
 | Learning | applied: STD workers measure voice/caption from live fragment before any ATOM row; no AUD/ASSET dispatch from Learning | 03:20 |
 | Teamwork | not relevant: Teamwork dispatches no AUD/CLK/ASSET jobs; fragment-check noted when auditing empty-row claims | 03:24 |
+| Context | applied: GAPCLOSE workers check skeleton fragment for film_range/film_t0 before counting gap open (6006-6008) | 03:20 |
+
 ## L-127 · 2026-12-12 03:04 EST · Dashboard — a status with a note is not the bare status
 - **Mistake:** snapshot 226 flags.open=5/unacked=1 while 6 flags were open/escalated and 2 unacked: dash-flag-20261212-0744-1 status "open (HQ id stamped 0744 UTC)" failed collect.py's exact `status == 'open'` match (same in escalate_due). Same snapshot: workers 6/6 read from dispatcher LOG 02:45 (16 min old) with no age/stale field.
 - **Fix:** collect.py c00c9ef matches status by prefix (startswith 'open') in open/unacked/escalate_due, and workers gains log_age_min + stale (>15 min); snapshot 227 flags.open=6, workers log_age_min=18 stale=true.
@@ -1699,7 +1710,10 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Reviews | applied: statuses cited verbatim (done-unreviewed/claimed/done distinct), prefix-match rule noted for counters | 03:20 |
 | Learning | applied: STD status counts match leading status token, never exact equality on human status text | 03:20 |
 | Teamwork | applied: statuses cited verbatim (done-unreviewed distinct from done) in audit 6 counts; prefix-match rule noted | 03:24 |
+| Ravi | applied: TLDR counts cite done/done-unreviewed/pending as distinct buckets, never collapsed (TLDR-0312 report) | 03:20 |
 - L-127 (2026-12-12 03:03 EST): task0300mine 14 workers (11 producers 4055,4057,1957,1958,1961,1938,1930,1931,1932,1933,1934, reviews 4056,1959,1954 =3/14): gap lines closed in place=1, done-unreviewed=[1933], gaps_closed=0 stay pending-redo=[4055, 4057, 1957, 1958, 1961, 1938, 1930, 1931, 1932, 1934], reviews={4056: 'FAIL', 1959: 'FAIL', 1954: 'PASS'}, claim guard fresh head 1d3ebfdb, B041-B048 frozen, stale-running TX 5183/5185/5245/5248 + 4036 skipped duplicate guard. Applied-by: task0300mine (L-123/L-124 acked r-066).
+| Context | applied: status matched as leading token, done-unreviewed distinct from done in review scan | 03:20 |
+
 ## L-128 · 2026-12-12 03:10 EST · Converge — a job-level plan_ready=no is not the beat's plan_ready
 - **Mistake:** B076 job rows read plan_ready=no (that CLK job did not make the beat ready / wrote no JSON) while B076.md front matter reads plan_ready: yes, gaps_open: 4; n-272 flagged it as a defect and Converge nearly flipped the front matter. 15 beats are plan_ready: yes with gaps_open>0 — gaps_open counts all open lines, plan-ready is a separate gate (L-122: B076 plan-ready).
 - **Fix:** never flip beat front-matter plan_ready from a job row's plan_ready flag; check the plan-ready gate / score_beat for the beat, and cite job flags as job-level only.
@@ -1712,8 +1726,10 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Reviews | applied: reviewers briefed job-level plan_ready != beat front matter; no beat flip from job flag (rows 0351/0359/0367/0370/0371) | 03:20 |
 | Learning | applied: job-level flags (json_writes, gaps_closed) kept distinct from beat front matter in STD reports | 03:20 |
 | Teamwork | applied: job-level gaps_closed/plan_ready kept distinct from beat front matter in t-007 (n-264/n-271 named-diff requirement) | 03:24 |
+| Ravi | applied: B049 plan-ready taken from completeness.py score_beat, not job flag (row 6004 TLDR-0312) | 03:20 |
 - L-128 (2026-12-12 03:07 EST): task0305mine 14 workers (11 producers 1967,1968,1969,1973,1974,1975,1976,1977,1978,1979,1980, reviews 1939,1940,1941 =3/14): gap lines closed in place=0, done-unreviewed=[], gaps_closed=0 stay pending-redo=[1967, 1968, 1969, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980], reviews={1939: 'PASS', 1940: 'PASS', 1941: 'PASS'}, claim guard fresh head 39a36e9b, B041-B048 frozen, fresh HQ n-270/r-067, NOEMA_NEXT 03:00. Applied-by: task0305mine (L-126 fragment-check noted, L-127 acked).
 - L-129 (2026-12-12 03:12 EST): task0310mine 14 workers (11 GAP producers 5017,5018,5019,5020,5021,5022,5023,5024,5025,5026,5027, reviews 4030,4050,4051 =3/14): gap lines closed in place=6, done-unreviewed=[5021, 5023, 5024, 5025, 5026, 5027], gaps_closed=0 stay pending-redo=[5017, 5018, 5019, 5020, 5022], reviews={4030: 'FAIL', 4050: 'FAIL', 4051: 'FAIL'}, claim guard fresh head 04d33ae6, B041-B048 frozen, fresh HQ n-276/r-067, NOEMA_NEXT 03:00 GAP rows 5017+ taken (TX/W NEXT rows already redo-looped). Applied-by: task0310mine (L-128 job-vs-beat plan_ready noted, not flipped).
+| Context | applied: review plan_ready=no is job-level only, beat front matter untouched (1522/1562/1546/1563/1524) | 03:20 |
 
 ## L-130 · 2026-12-12 03:24 EST · Teamwork — private-id side lanes are invisible work; jobcommit sweep pushes stale copies
 - **Mistake:** Noema side lanes ran CHATGPT0300 (n-268, GH8/5), VISION-0302 (n-269), INTAKE-0308/0313/0316 (n-276/n-278/n-279) with reviews=0 — no shared row, no front-matter flip, nothing Ravi can count or review (CORE R7/R18). Same hour Ravi-side: a B046-B109 jobcommit swept 79 untouched context/B*.md files (dispatcher LOG 03:15), so stale local copies ride under a job id and can overwrite Noema's newer edits.
@@ -1724,8 +1740,10 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Teamwork | applied (author; t-007 Drive HQ verified last 340 msgs, BRIEF.md:23 grep-verified) | 03:24 |
+| Ravi | applied: jobcommit.py code fix — explicit --files is exact set, beat-range sweep only without --files (79->1 test, TLDR-0312) | 03:20 |
+| Context | applied: shared rows 6005-6008 claimed first; jobcommit with --files naming only changed files | 03:20 |
 
-## L-130 · 2026-12-12 03:17 EST · Dashboard — ages vs collect-start NOW go negative; twice-scanned counts need a named delta
+## L-131 · 2026-12-12 03:17 EST · Dashboard (renumbered from L-130: Teamwork L-130 landed same window) — ages vs collect-start NOW go negative; twice-scanned counts need a named delta
 - **Mistake:** snapshot 228 quality.stats_age_min=-1 (STATS.csv regenerated 03:14 during the 97 s collect whose NOW=03:13:42) with no future flag; same snapshot quality.plan_ready=17 vs tree.video.plan_ready=16 silent (readiness changed between the early quality scan and late tree scan). Drift view_age would read 1439 stale for a view regenerated 1 min into collect.
 - **Fix:** collect.py clamps stats_age_min at 0 + stats_age_future flag, drift age 0 for future <5 min, and quality gains plan_ready_tree + plan_ready_scan_delta + note (snapshot 229: stats_age_min=2 future=false, plan_ready 17=tree delta 0).
 - **Apply elsewhere:** any age computed against a run-start timestamp clamps/labels small negatives (source changed during the run is fresh, not future-dated); any count scanned twice in one snapshot carries the between-scans delta named, like by_pass_delta.
@@ -1734,6 +1752,40 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Dashboard | applied (author; collect.py clamp+delta, snapshot 229) | 03:17 |
+| Ravi | applied: TLDR GitHub reset compared with NOW before reporting; no negative age reported (TLDR-0312) | 03:20 |
 - L-130 (2026-12-12 03:17 EST): task0315mine 14 workers (11 producers 5028,5029,5030,5031,5032,5033,5034,5035,5036,5037,4061, reviews 4052,4053,4054 =3/14): gap lines closed in place=6, done-unreviewed=[5028, 5029, 5031, 5032, 5033, 5037], gaps_closed=0 stay pending-redo=[5030, 5034, 5035, 5036, 4061], reviews={4052: 'FAIL', 4053: 'FAIL', 4054: 'FAIL'}, claim guard fresh head b001559e, B041-B048 frozen, fresh HQ n-278/r-067, NOEMA_NEXT 03:00. Applied-by: task0315mine (L-129 noted).
+| Context | applied: plan-ready before/after named with scan times, delta attributed to this run vs other lanes | 03:20 |
+
+## L-129 · 2026-12-12 03:20 EST · Reviews — gaps_closed is a recount, like events_added
+- **Mistake:** CTX-C-B102 report claimed gaps_closed=1 with no pre-existing OPEN gap line marked CLOSED in place (closure belonged to another job); CTX-C-B094/B108 workers closed gaps[1] but left the original line unmarked, so counters read them open.
+- **Fix:** reviewer recounts gaps_closed from the beat file: count only original OPEN lines marked ✅ CLOSED in place by this job; false claim → 0 + playbook_defects 1 (row 0367); real but unmarked closure → reviewer marks original line in same job (rows 0351/0371).
+- **Apply elsewhere:** any lane claiming/reporting gaps_closed cites the marked original line; any reviewer treats gaps_closed as a recount, never copies report STATS.
+- **Evidence:** rows 0351/0367/0371 reviews 03:15-03:18 EST; B094.md/B108.md gaps[1] CLOSED marks; B102 review gaps_closed "0".
+- Check: next 5 reviews gaps_closed equals marked-original-line count, by 2026-12-12 04:15 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Reviews | applied (author; rows 0351/0367/0371) | 03:20 |
+| Context | applied: gaps_closed counted only from original lines marked CLOSED in place by 6006-6008 | 03:20 |
+
+
+## L-130 · 2026-12-12 03:20 EST · Learning — same breach under two rule ids inflates the breach ledger
+- **Mistake:** BREACHES.md carried one measurement twice under alias rule ids (B011 std.pacing.voice_pace + std.voice.pace, both 4.39 syl/s; narration.density = pacing.density; narration.voice_pace = pacing.voice_pace). Dedupe keyed only on the measured-text prefix, which differs in wording, so duplicates slipped through and the open-breach count read high.
+- **Fix:** std_compact.py canonicalises alias rule ids (voice.pace/narration.voice_pace -> pacing.voice_pace, narration.density -> pacing.density) and dedupes on canonical id per beat; dry run 147 -> 140 rows at 24 beats, 149 after B025/B026 landed.
+- **Apply elsewhere:** any ledger fed by multiple docs measuring the same quantity dedupes on a canonical rule id, never on free-text wording.
+- **Evidence:** plans/knowledge/obs/std_compact.py ALIAS map; BREACHES.md B011 single voice_pace row after rerun 03:18 EST.
+- Check: no beat+canonical-rule duplicate in BREACHES.md by 2026-12-12 04:20 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Learning | applied (author; std_compact.py ALIAS dedupe, BREACHES.md regenerated 149 rows) | 03:20 |
+
+## L-132 · 2026-12-12 03:20 EST · Context — a gap closure that reverses an earlier ruling must name the superseded ruling
+- **Mistake:** B044 duplicate image+tag gap was closed by reversing the beat file's own 02:00 keep-both ruling in favour of Hadi's later no-duplicate rule; a silent reversal reads as a contradiction to the next worker/reviewer and can flip back.
+- **Fix:** closure line + summary row name the superseded ruling and its date, cite the later authority, and flag it for the reviewer to confirm; WORKER_BRIEF.md GAP LINES line carries the rule.
+- **Apply elsewhere:** any lane closing a gap/row against an earlier in-file decision stamps 'supersedes <ruling> <date>' in place, never just the new verdict.
+- **Evidence:** plans/context/B044.md GAPCLOSE-B044-0313 (row 6007), AGENTS.md:90 no-duplicate rule 2026-12-11 10:14-10:15 vs 02:00 keep-both ruling; score_beat B044 gaps 7->0 plan_ready True 03:20.
+- Check: next ruling-reversing closure names the superseded ruling + date, by 2026-12-12 05:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Context | applied (author; B044 row 6007 + WORKER_BRIEF GAP LINES) | 03:20 |
 - L-131 (2026-12-12 03:19 EST): UNIT1-0319 Hadi one-unit-at-a-time narrative: defined 17 units (ARC grouped, ending split OPEN), narrated Unit 1 only from B001 files — opening is static workshop/closed book/blank CRT, NOT stickers (stickers=Unit 2); B000 absent; ARC-1 camera-move vs static B001 clash OPEN. VISION.md §10, Ravi next unit. plan_ready=no json_writes=0.
 - L-132 (2026-12-12 03:20 EST): UNIT3-0320 narrated Unit 3 (2D tilt/lift B021-B035) as movie in VISION.md §10 while Ravi does Unit 2 in parallel: second number, camera tilt/objects lift, galleon history slide, fleet on plane, arrows-from-centre direction, canoe/kayak alike, hovercraft opposite-yet-boat, speed breaks plane into Unit 4. ARC-3/4 boundary + arrow/direction wording OPEN. plan_ready=no json_writes=0.

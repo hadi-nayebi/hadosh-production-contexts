@@ -186,3 +186,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - **Evidence:** grep BRIEF.md:9; t-006 verified last on Drive HQ re-pull (320 msgs); L-119 taught, Teamwork rows L-109..L-118, stamp L-119.
 - Check: dispatcher LOG shows 'takeover: hold · pull-down:' and Noema next cycle reviews ≤3/9, 0 gaps_closed=0 done-unreviewed, 0 duplicate claims, 1 message, by 03:15 EST.
 **Fix check (audit 4):** EFFECTIVE on BLOCKED (0 in n-247..263), 1915-1919 diffs/PASS, NOEMA_INSTRUCTIONS diff=0; NOT EFFECTIVE on gaps_closed=0 done-unreviewed (recurred 1937-1943) → fixed again t-006 + L-119.
+
+## Audit 6 — 2026-12-12 03:13–03:26 EST
+**Measured (files/Drive HQ fresh pull 338→340, local front matter):** Noema done 20 last 30m / 78 last 3h / 78 today; Ravi 23 / 586 / 614 (incl. reviews lanes). Parity Ravi missing 0 (9 enabled crons JOB+OUTPUT+CORE). Noema n-264..n-279: reviews 3/14 held, 0 BLOCKED/awaiting, 0 duplicate claims — but private ids CHATGPT0300/VISION-0302/INTAKE-0308/0313/0316 reviews=0, GH8/5 (n-268), 15 filler messages, gaps_closed=0 done-unreviewed n-264 (11 rows)/n-271 (3) without per-row named diff. Ravi fault: jobcommit swept 79 untouched context/B*.md (dispatcher LOG 03:15, recurred 03:17/03:19).
+**Worst gap:** invisible private-id work (Noema) + destructive file sweep (Ravi) — both break 'one row = one file-countable change' (R7/R17).
+- **Offending lines:** n-276 'INTAKE-0308 … reviews=0'; BRIEF.md:23 jobcommit line with no files-only rule.
+- **Replacement lines:** t-007 'no work without a shared row claimed first … GH hard stop at 5/5 including retries; one combined message; done-unreviewed names target-file diff per row'; BRIEF.md:23 + 'JOBCOMMIT FILES ONLY … enqueue ONLY files the job changed (--files)'.
+- **Evidence:** t-007 verified last on Drive HQ re-pull (340 msgs); grep BRIEF.md:23; L-130 taught, Teamwork rows L-122..L-128, stamp L-130.
+- Check: Noema next cycle 0 private ids, GH ≤5, 1 message/cycle; no jobcommit ledger listing untouched files, by 03:45 EST.
+**Fix check (audit 5, due 03:15):** EFFECTIVE reviews ≤3/9 (3/14) + 0 duplicate claims + 0 BLOCKED; NOT EFFECTIVE 1-message (15 n-msgs) and gaps_closed=0 done-unreviewed edge (n-264/n-271); dispatcher pull-down log line absent (takeover now off, BRIEF log rule was hold-only) → fixed again t-007 + L-130.
