@@ -897,3 +897,6 @@ HAND1783-1794 (sampled 7) review FAIL effective 0/7: dup 2-7, gaps_closed0, no #
 
 ## L-074
 ASSET1709-1714-R re-review PASS 6/6 redo gate: ## ASSETS table + beat-specific voice cite + BLOCKED exact/no-borrow decision passes even with 3 boilerplate rows; gaps_closed stays 0 while BLOCKED/new take owed, plan_ready no. Next redo: replace boilerplate with beat picture assets. Direct-token only, never connector push_files/Allow card.
+
+## L-074
+HAND1782 gap was already closed in beat files (B068:101-102, B071:103) while job stayed pending: check beat HANDOFF before authoring, close stale pending with cites. Review 1795/1796/1798/1800-1803 FAIL 0/7 no ## HANDOFF receiving beat. Direct-token only, never connector push_files/Allow card.
