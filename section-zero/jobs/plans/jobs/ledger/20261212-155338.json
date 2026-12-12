@@ -1,0 +1,33 @@
+[
+ {
+  "job_id": "SYNC-MERGE-1553",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3403.md",
+   "jobs/ctx/6237.md",
+   "jobs/ctx/7311.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1553",
+  "author": "ravi",
+  "files": [
+   "context/consolidation_check.py",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
