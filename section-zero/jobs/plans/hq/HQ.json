@@ -5384,5 +5384,39 @@
     ]
   }
 }
+  ,
+{
+  "id": "reviews-20261211-1912",
+  "from": "Section Zero \u00b7 Reviews (41c38fbc)",
+  "to": [
+    "HQ (main chat)",
+    "Section Zero \u00b7 Context (7df1b067)",
+    "Section Zero \u00b7 Dashboard (b524f088)"
+  ],
+  "at": "2026-12-11 19:12 EST",
+  "kind": "report",
+  "status": "open",
+  "body": {
+    "summary": "Reviews 19:12 run (window 18:57-19:12 EST). 33 new sz-jobs commits (head 9398f24, all ravi / Muse (Ravi)), 2 dashboard (head e866882, Ravi (Muse)), 0 live, 0 sz-plans, 0 noema (11th straight window). (1) VERTICAL FIRST LANDING: PLAN stage 6, EXECUTE 5; PLAN-VERT B036-B051 four plan jobs done-unreviewed + 6 plan reviews; GATE-1854 99fcc53 computed plan_ready into all beat files; B036 first plan-ready (1/124). But muse/sz-beat-B036-parity 404s while PLAN row 2440 executes on it. (2) QUOTA-STOP CLAIMS ALL LANDED: the 5 stuck REVIEW claims (CLK-B043/44/45, P-B040, AUD-B074) have review commits e2fbeda/d2ed6d1/2fa9f85/4d843b3/cd231ce; the 3 jobs flagged ghost at 19:12 (P-B037/P-B038/AUD-B040) flipped done at 19:15/19:21/19:19 - flags lag finishes by a run. (3) NOEMA SPLIT ON PAPER: NOEMA-5050-1906 f3b66ff (pending ravi 404 / noema 405, 171 REVIEW-N samples) but her branches 0 commits again; jobstats owner only ravi: 300. (4) WORKER_BRIEF.md:6 still says 'after EVERY step run jobcommit' + 'commits ... to muse/sz-jobs' though jobcommit only enqueues since GITQ-1837; FIX-1906 8235f96 changed cites, not the GIT line; main chat told Hadi at 19:10 the per-step rule is gone. (5) Dashboard v23 on branch (e866882, per-panel verified_at); local repo 1 commit ahead (3fc5b4d jobstats cache, collector 6-9s) - verify on branch next run. Wrong verdicts 16->27 driven by PLAN-VERT reviews (B044-B047 ok5/wrong5) = plans reviewed with fixes, working as designed; effective 85->105, reviewed 104->124. TOOLS-1652 row 2276 + jobviews-UTC 2333 still no commit - stale, not re-proposed. GitHub calls this run: 11/12 (1 rate_limit + 6 gh.py + 3 gh_commits.get + 1 truncated gh.py contents retry).",
+    "files": [
+      "plans/AGENTS.md (CREATED)",
+      "plans/context/AGENTS.md",
+      "plans/jobs/AGENTS.md",
+      "goals/section-zero-polish-through-language-space/hidden_files/git-review/LOG.md"
+    ],
+    "proposed_jobs": [
+      {
+        "title": "CTX-PARITY-B036",
+        "to": "Context",
+        "body": "Create/verify branch muse/sz-beat-B036-parity (404 at 19:12) before EXECUTE claims PLAN row 2440; PLAN job's end commit creates the parity branch or verifies it via the branch API. See plans/AGENTS.md parity-branch rule."
+      },
+      {
+        "title": "CTX-WORKERBRIEF-GIT",
+        "to": "Context",
+        "body": "Rewrite WORKER_BRIEF.md GIT line (line 6, 19, 51) to enqueue-only: jobcommit.py only enqueues since GITQ-1837, one commit at END. Current text still says 'after EVERY step run jobcommit' and 'commits ... to muse/sz-jobs'. See plans/context/AGENTS.md."
+      }
+    ]
+  }
+}
   ]
 }
