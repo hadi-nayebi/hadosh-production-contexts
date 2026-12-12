@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 25
+VERSION = 26
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
 # "no data" panels. A quota failure must never blank the page: GitHub panels
@@ -208,16 +208,23 @@ def jobfiles():
     # visible instead of hidden; the page shows it as a deepest-level footnote.
     # v23: jobstats.py scans 2,420+ job files and now takes >60 s under load
     # (19:01 collect timed out here and fell back to the 56-min-old view).
-    # FIX-1906: reuse a jobstats cache (<4 min old) and cap the live run at 60 s;
-    # on timeout fall back to the last cache flagged stale, never block the refresh.
+    # FIX-1906: reuse a jobstats cache and cap the live run; on timeout fall
+    # back to the last cache flagged stale, never block the refresh.
+    # v26: reuse window 4->7 min (the 5-min refresh found a ~5-min-old cache
+    # every run and burned up to 60 s on a live run under load: collect hit
+    # 99/106/118 s of the 120 s budget on 2026-12-11 evening). Cache reused
+    # past 4 min is flagged stale_since so the page shows its true age.
+    # Live cap 60->40 s so a doomed run cannot eat the whole budget.
     cache = OUTDIR + '/jobstats_cache.json'; stale_from = None
     try:
-        if (NOW.timestamp() - os.path.getmtime(cache)) < 240:
-            d = json.load(open(cache)); stale_from = None; r = None
+        age = NOW.timestamp() - os.path.getmtime(cache)
+        if age < 420:
+            d = json.load(open(cache)); r = None
+            stale_from = hm(mtime(cache)) if age > 240 else None
         else: raise FileNotFoundError
     except Exception:
         try:
-            r = subprocess.run([sys.executable, C + '/jobstats.py', '--json'], capture_output=True, text=True, timeout=60)
+            r = subprocess.run([sys.executable, C + '/jobstats.py', '--json'], capture_output=True, text=True, timeout=40)
             if r.returncode != 0: raise RuntimeError('jobstats.py rc=%d: %s' % (r.returncode, r.stderr[-200:]))
             d = json.loads(r.stdout); open(cache, 'w').write(r.stdout)
         except subprocess.TimeoutExpired:
