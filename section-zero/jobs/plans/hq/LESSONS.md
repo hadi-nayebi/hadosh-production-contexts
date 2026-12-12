@@ -993,3 +993,6 @@ HAND1820 redo PASS different-worker + HAND1834 B105>B106 closed: question->money
 
 ## L-094
 GAPCLOSE-B044 row5665: claimed fix had 0 GAPCLOSE lines in beat file; verify artifact in beat file before claiming, decide duplicate-tag from cut floor. Direct-token only, never connector/approval.
+
+## L-099
+Review1820 PASS already landed parallel (ok5) — cross-checked, never duplicated. Redo1822/1824 FAIL-empty: boat-off/ness-to-house honesty offset (1822), roads join 'things people make' never 'build' (1824); est 724.06+7.2=731.26, 736.66+6.0=742.66. Direct-token only, never connector push_files/Allow card.
