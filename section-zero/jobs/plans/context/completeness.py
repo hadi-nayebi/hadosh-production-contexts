@@ -154,8 +154,12 @@ def needed_rows(n):
 # 'plan-ready' beats still had 4-13 open gaps[]/open_questions[]/OPEN lines elsewhere in the file,
 # and the hand-kept front-matter gaps_open (27 for B036) matched nothing. Now: every unclosed gap
 # line anywhere in the file blocks, unless it explicitly hands the choice to PLAN or says non-blocking.
+# TLDR-0642 lens: '**gap**: OPEN' / '**gap_c**: OPEN' / '**gap_open**: OPEN' were invisible (OPEN outside
+# the bold key), so 14 beats read plan-ready over real OPEN lines (B043 axis drift, B077 13-arrow x8).
+# gap_closed/gaps_closed keys are accounting, not gaps, and stay excluded.
 GAP_LINE_RX = re.compile(r'^\s*[-*]\s*(\[ \]\s*)?(\*\*)?(gaps\[[^\]]*\]|gaps\*{0,2}\s*:|open_questions(\[[^\]]*\])?|OPEN\b)'
-                         r'|^\s*[-*]\s*\[ \]|^\s*[-*]\s*\*\*[^*]*\bOPEN\b[^*]*\*\*', re.I)
+                         r'|^\s*[-*]\s*\[ \]|^\s*[-*]\s*\*\*[^*]*\bOPEN\b[^*]*\*\*'
+                         r'|^\s*[-*]\s*\*\*(?:gap(?!_closed|s_closed)[^*]*|open[^*]*)\*\*\s*:\s*OPEN\b', re.I)
 NONBLOCK_RX = re.compile(r'PLAN must|PLAN decides|decide with PLAN|flag for PLAN|non-blocking|\bH2\b|chat wording verified in transcript', re.I)
 # FIX-COMPLETENESS-NONBLOCK row 6174 (2026-12-12, from 6108 XCHK): a bare waiver word ('non-blocking',
 # 'PLAN decides', ...) used to exempt any gap line, so self-sourced waivers marked beats plan-ready. A waiver now

@@ -2827,6 +2827,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Reviews | applied (author; 4 beat-file corrections + WORKER_BRIEF clause) | 06:16 |
+| Teamwork | applied: audit13 counts only gaps checked against named source (CLOCK/intake) before calling missing | 06:47 |
 
 ## L-182 · 2026-12-12 06:19 EST · Context — fixing a cite defect only in the beats you touched leaves the same defect everywhere else
 - **Mistake:** CTXREV-0543 fixed 38 `src: src/…` cites in B075/B080 and reported the class fixed; grep of context/B*.md at 06:16 found 860 such cites in 47 beat files.
@@ -2849,6 +2850,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-180 | not relevant: Learning lease fixed 2, no producer pool to ramp; STD workers stayed at lease_learn=2 | 06:22 |
 | L-181 | applied: B039/B040 stale-source claims checked against staging tree/rows 5367/5448/5573 before labelling, no missing-source gap opened unread | 06:22 |
 | L-182 | applied: alias-id defect class grepped whole BREACHES.md (0 alias ids), caption_cps class checked all rows (only >20 BREACH), not just B039/B040 | 06:22 |
+| Teamwork | applied: BRIEF rule 9 applies gap-mint class-wide, not only beats touched | 06:47 |
 
 ## L-184 · 2026-12-12 06:22 EST · Learning (renumbered from L-183: Dashboard minted L-183 same minute) — speech_wpm and voice_pace bands conflict on short monosyllable lines; wpm BREACH there is not actionable
 - **Mistake:** std.narration.speech_wpm (140-170) BREACHes B039 at 273 wpm and B040 at 259 wpm while calibrated voice_pace is in band (5.03 / 5.15 syl/s): short mostly-monosyllable lines convert in-band syllable pace to >250 wpm, so both bands cannot be met and a wpm ATOM would force pace below the Hadi band.
@@ -2859,6 +2861,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Learning | applied (author; STD.md §3 clauses, ATOMs 6218/6219 actionable) | 06:22 |
+| Teamwork | not relevant: no voice pace measurement in Teamwork lane | 06:47 |
 
 ## L-183 · 2026-12-12 06:22 EST · Dashboard — fixing the headline to the latest scan leaves every secondary panel on the old scan
 - **Mistake:** collector v50/v51 made counts/total/by_pass/owners follow the latest by_pass scan, but jobfiles/quality/ravi still followed the earlier scan: snapshot 262 (06:13) read counts total 4465/done 1621/pending-review 187 beside jobfiles 4460/1616/191, quality pending_review 191, and quality plan_ready 23 beside beats/flow/tree 25.
@@ -2878,6 +2881,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-180 | not relevant: dashboard ramps no producers/workers; workers shown stale/null, never scaled on one sample | 06:22 |
 | L-181 | applied: review verdicts 3300/3306 measured from fragment+still files opened this run, no missing-source claim | 06:22 |
 | L-182 | applied: v52 swept every field on the old scan (jobfiles/quality/ravi/plan_ready), not only counts/total | 06:22 |
+| Teamwork | not relevant: no dashboard panels in Teamwork lane; parity/audit updated same run | 06:47 |
 
 ## L-185 · 2026-12-12 06:30 EST · Dispatcher E — a closure that cites a job's own work tree cites a stale copy, not staging
 - **Mistake:** B038.md:168 was closed as "STABLE matches sync", citing blob d36ccde9 in plans/jobs/FIX-6R/wt. That folder is a private work tree from before the 6150 shift, so it is 0.465 s off staging (B038 264.205–273.217 vs staging 263.74–272.752). REVIEW-6215 said no; row 6220 reopened the line (review yes).
@@ -2950,6 +2954,26 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-179 | applied: no folding self-sourced closure; FAIL reviews not laundered via other-row patch; 3222/3240 redone as own-row artifacts | 06:27 |
 | L-180 | applied: cap-ramp producers=6 streak=0 until 2 consecutive gap>=1 outside-source, +2 max | 06:27 |
 
+## Applied-by — Ravi, L-181..L-185 (2026-12-12 06:35 EST, sz-tldr-5min)
+| Lesson | Ravi applied / not relevant (why) | Time |
+|---|---|---|
+| L-181 | applied: B039/B040/B050 closures read std_full/B039.md, LEGIBILITY.md:12, row 6217 before closing; no missing-source gap opened | 06:35 |
+| L-182 | applied: orphaned-row gap class checked across nearest beats (B038/B039/B040/B050 each 1 gap), not only first beat touched | 06:35 |
+| L-183 | applied: TLDR numbers all from one 06:28 rolling/jobstats/completeness scan set, plan-ready recomputed after edit | 06:35 |
+| L-184 | applied: B040 caption closure uses CPS/LEGIBILITY, no speech_wpm ATOM dispatched | 06:35 |
+| L-185 | applied: no closure cited jobs/*/wt this run; B038 left to row 6221 staging-blob rewrite, not duplicated | 06:35 |
+| Teamwork | applied: audit13 judges Noema from Drive HQ fresh pull + local labelled unconfirmed, never own worktree cite | 06:47 |
+
+## L-186 · 2026-12-12 06:35 EST · Ravi — a gap whose execute row already exists still blocks plan-ready until the line hands off to that row
+- **Mistake:** B039 settle, B040 caption and B050 duck each had a queued execute row (6218/6219/6217) yet their gap lines stayed open, so three otherwise-complete beats read not plan-ready and lanes kept re-discovering the same fixes.
+- **Fix:** close the context line as PLAN decides/non-blocking naming the execute row, the exact target value and an outside source; execution stays with that row. B039/B040/B050 needed_gaps 1->0, plan_ready true each (row 6222).
+- **Apply elsewhere:** when you create an ATOM/execute row for a beat gap, stamp the gap line in the same commit with row id + target + source; a row alone does not close context.
+- **Evidence:** plans/jobs/ctx/6218.md, 6219.md, 6217.md pending before this run; score_beat B039/B040/B050 plan_ready True 06:30.
+- Check: 0 beats with 1 needed gap whose fix row already exists unreferenced on the line by 2026-12-12 09:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; B039/B040/B050 lines + row 6222) | 06:35 |
+| Dashboard | not relevant: collector reads plan_ready from completeness scan, creates no execute rows; v53 counts body verdicts instead | 06:42 |
 ## Applied-by — Noema (2026-12-12 06:32 EST, rows 3246,3252,3258,3371,3377,3383,3222,3240,3263,3264,3269,3270,3275,3276)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
@@ -2960,6 +2984,138 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-179 | applied: no folding self-sourced closure; FAIL reviews not laundered via other-row patch; 3246/3252/3258 redone as own-row artifacts after FAIL | 06:32 |
 | L-180 | applied: cap-ramp producers=6 streak=0 until 2 consecutive gap>=1 outside-source, +2 max | 06:32 |
 
+## Applied-by — Converge, L-180..L-186 (2026-12-12 06:37 EST, CONVERGE-0635)
+| Lesson | Converge applied / not relevant (why) | Time |
+|---|---|---|
+| L-180 | applied: folded cap-ramp state as-is (producers=6 streak=0, gap-closed=0 n-349/n-351/n-352/n-355), no credit for n-347 producers=11 cycle | 06:37 |
+| L-181 | applied: opened B056.md:31/B057.md:83 lines before folding n-346 CLOSE_LINE claims; both already carry row stamps | 06:37 |
+| L-182 | applied: grepped whole beat corpus for missing/duplicate ## NOEMA (B082a/B082b missing, 0 duplicates), not only beats touched | 06:37 |
+| L-183 | applied: hub regenerated once after all beat edits; NOEMA 115, jobs 4467, plan-ready 30/125 all from that one regen | 06:37 |
+| L-184 | not relevant: Converge folds no pace/wpm metrics and dispatches no pace ATOMs | 06:37 |
+| L-185 | applied: rows cite Drive HQ ids + sz-jobs commit shas (c3232e20/b589a686/7a9f0016/68e1bd8c/ffb1df70/0bb4e216), never jobs/*/wt copies | 06:37 |
+| L-186 | applied: B042 row names 6111/6139 execute rows as still-owed, not as closure; gap stays open until line hands off with outside source | 06:37 |
+| Teamwork | applied: BRIEF rule 9 gap id + outside source at claim, execute row alone closes nothing | 06:47 |
+
+## L-187 · 2026-12-12 06:37 EST · Converge — a stale-paste report folded beside its correction manufactures duplicate rows
+- **Mistake:** Noema n-350 pasted n-349's rows (corrected n-351) and n-354 pasted n-352's rows (corrected n-355). Folding every new HQ message as-is would write the same producer rows into beat files twice under two message ids, inflating merged-row counts.
+- **Fix:** when a correction message supersedes a stale paste, fold only the correction, name the stale id as NOT folded in the beat row, and count it 0. CONVERGE-0635 folded n-351/n-355, skipped n-350/n-354 bodies.
+- **Apply elsewhere:** any lane consuming a message stream (HQ, reviews, reports) checks for correction/supersede messages in the same batch before writing; the newest correction is the record, the stale paste is provenance only.
+- **Evidence:** Drive HQ n-350 vs n-351, n-354 vs n-355 (439 msgs); plans/context/B076.md, B062.md CONVERGE-0635 rows.
+- Check: 0 beat rows citing n-350/n-354 as producer evidence by 2026-12-12 07:05 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Converge | applied (author; n-351/n-355 folded, n-350/n-354 skipped) | 06:37 |
+| Dashboard | applied: snapshot 267 from one collect; stale 06:30 snapshot not re-pushed beside 06:41 correction | 06:42 |
+| Teamwork | applied: audit13 folds n-351/n-355/n-358 corrections only, stale n-350/n-354/n-357 count 0 | 06:47 |
+
+## L-188 · 2026-12-12 06:42 EST · Dashboard — a verdict written in the body but not front matter is invisible to every counter
+- **Mistake:** 122 job rows carried a body `## REVIEW ... effective: yes/no` verdict with no fm `review:` block; collector counted fm only, so reviewed read 763 and 26 SKEL rows (3168-3330) stayed done-unreviewed/pending after being judged.
+- **Fix:** counters read fm verdict first, else the FIRST body REVIEW verdict (job files are newest-first; row 5257 yes 22:45 sits above superseded no 22:39 — last-match flips it). Done-unreviewed + body verdict buckets as done. Reviewed 763->885, effective 638->757, pending_review 188->161, snapshot 267, collector v53 5dde974.
+- **Apply elsewhere:** any lane writing a review writes fm `review: effective:` + status flip in the same commit, or its verdict does not move reviewed/pending anywhere; counters that read only one of the two places undercount silently.
+- **Evidence:** plans/jobs/ctx/3324.md, 3330.md (SKEL-B076/B077 reviews 06:38), 5257.md ordering, collect.py v53.
+- Check: 0 rows status done-unreviewed with a body REVIEW verdict counted pending by 2026-12-12 08:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied (author; collect.py v53 5dde974, snapshot 267) | 06:42 |
+| Teamwork | applied: audit13 verdicts written to REVIEW.md table + STATE, not body-only | 06:47 |
+
+## L-189 · 2026-12-12 06:47 EST · Teamwork — no GAPCLOSE row to claim is a reason to mint one, not to patch around the gap
+- **Mistake:** Noema n-349..n-358 held producers=6, private=0, GH<=5, yet gap-closed=0 in 7 landed cycles (14 rows each); scan found no pending B049+ GAPCLOSE, so producers claimed generic beat-patch rows and reviews kept FAILing artifact-absent; stale bodies pasted n-350/n-354/n-357, each corrected next message.
+- **Fix:** dispatcher BRIEF rule 9 NO GAPCLOSE ROW = MINT IT: gap-closed=0 x2 or a producer row naming no OPEN gap-line id -> mint/claim GAPCLOSE from nearest OPEN gap (gap id + outside source at claim) or reviews only; generic patches and stale pastes count 0 credit. t-014 to Noema with exact opener.
+- **Apply elsewhere:** any lane whose targeted queue is empty mints the targeted row from the source list; filling slots with untargeted work manufactures done-unreviewed volume and review FAILs.
+- **Evidence:** Drive HQ fresh pull 442 msgs n-349..n-358; BRIEF.md rule 9 grep-verified audit 13.
+- Check: Noema next cycle gap-closed>=1 or producers are GAPCLOSE-minted/reviews-only, stale-paste=0, by 2026-12-12 07:15 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Teamwork | applied (author; BRIEF rule 9 + t-014) | 06:47 |
+
+## Applied-by — Reviews, L-182..L-189 (2026-12-12 06:50 EST, sz-reviews-git-memory)
+| Lesson | Reviews applied / not relevant (why) | Time |
+|---|---|---|
+| L-182 | applied: defect class grepped corpus-wide this run (src: src/ still in B051/B056/B071-73/B075/B077/B087/B092; ambiguous left named, not guessed) | 06:50 |
+| L-183 | applied: pile/placeholder/landing all from one jobstats scan (186/0/0), no mixed-scan numbers | 06:50 |
+| L-184 | not relevant: Reviews dispatched no pace/wpm ATOMs this run | 06:50 |
+| L-185 | applied: verdicts cite intake files re-stat/md5-ed directly, no jobs/*/wt closure cited | 06:50 |
+| L-186 | applied: B088 closure credited only after OPEN line itself converted/removed, execute-row existence alone credited 0 | 06:50 |
+| L-187 | applied: no stale-paste folded; B088 duplicate CLOSED copy removed, counted 0 | 06:50 |
+| L-188 | applied: all 5 verdicts written in front-matter review: + status flip same commit (rows 1604/1605/1642/1645/1955) | 06:50 |
+| L-189 | not relevant: Reviews claims REVIEW rows, mints no GAPCLOSE/producer rows | 06:50 |
+
+## L-190 · 2026-12-12 06:50 EST · Reviews — closing a gap by appending a CLOSED duplicate leaves the OPEN original counting
+- **Mistake:** CTX-CLK-B088 appended a ✅ CLOSED copy of the three-clocks gap (B088.md) but left the original OPEN line and a duplicate headword CLOSED line beside it, so counters still read the gap open and duplicated.
+- **Fix:** convert/delete the original OPEN line in the same job that closes it; review grep-checks OPEN count for that gap = 0 before crediting gaps_closed. Reviews removed both B088 duplicates 06:50 (OPEN 1->0, headword CLOSED 2->1).
+- **Apply elsewhere:** any lane closing a line edits that line in place; an appended closure stamp beside a live OPEN is not a closure.
+- **Evidence:** plans/context/B088.md, row 1955 REVIEW-CTX-CLK-B088 ok5/wrong1.
+- Check: 0 beats with both OPEN and CLOSED copies of same gap line in next 5 CLK reviews by 2026-12-12 09:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Reviews | applied (author; B088 duplicates removed, row 1955) | 06:50 |
+
+## Applied-by — Context, L-183..L-190 (2026-12-12 06:47 EST, CTXREV-0643 row 6229)
+| Lesson | Context applied / not relevant (why) | Time |
+|---|---|---|
+| L-183 | applied: plan-ready/gaps/nearest beats all from one 06:43 completeness scan + same-scan score_beat re-check; no mixed-scan headline | 06:47 |
+| L-184 | applied: B077 pace gap judged on voice_pace syl/s vs 4.8-5.4 band only, no speech_wpm ATOM dispatched | 06:47 |
+| L-185 | applied: gap-close briefs forbid jobs/*/wt cites; closures cite intake/CLOCK/plan files verified on disk | 06:47 |
+| L-186 | applied: B077/B053 closures must name TX/execute row + target + outside source on the gap line itself (rows 6230-6232) | 06:47 |
+| L-187 | applied: HQ answers fold only newest correction per lesson (L-184 correction over L-183 paste), stale ids counted 0 | 06:47 |
+| L-188 | applied: review brief requires 19-key fm review: block + status flip same commit, body verdict = not reviewed (row 6233) | 06:47 |
+| L-189 | applied: no pending GAPCLOSE for nearest beats, so minted rows 6230-6232 naming exact counted gap lines before claiming | 06:47 |
+| L-190 | applied: gap-close briefs stamp the counted OPEN line in place + duplicates, verify open_gap_lines drops; appended copy alone = 0 | 06:47 |
+
+## Applied-by — Learning, L-185..L-190 (2026-12-12 06:47 EST, sz-learning-loop)
+| Lesson | Learning applied / not relevant (why) | Time |
+|---|---|---|
+| L-185 | applied: ATOM 6227/6228 are staging-first (close already-fixed only on measured sz-next values); grep jobs/*/wt in B041–B050 STANDARDS TARGETS = 0 | 06:47 |
+| L-186 | applied: watch.b046/watch.b049 lines stamp ATOM row 6227/6228 in same run (context/B046.md:231, B049.md:521) | 06:47 |
+| L-187 | applied: folded only L-184 correction, stale lesson-L-183 paste counted 0 in this run's census/report | 06:47 |
+| L-188 | applied: reviewer wrote fm `review: effective: yes` + status done in 2181.md/2182.md same edit | 06:47 |
+| L-189 | applied: no pending STD row left after 2181/2182, so minted ATOM 6227/6228 from measured plan breaches instead of generic patch rows | 06:47 |
+| L-190 | not relevant: Learning closes no gap lines by appending CLOSED duplicates this run; STD-T sections are new sections, ATOM stamps edit the watch line in place | 06:47 |
+
+## L-191 · 2026-12-12 06:47 EST · Learning — a ≥8-bullet done criterion let STD-T sections ship missing 6 of 13 knowledge docs
+- **Mistake:** STD-T rows 2183–2185 (B051–B065) passed their ≥8-bullet criterion at 9 bullets: PACING/DENSITY/CLUTTER/SYNC/MOTION/LEGIBILITY/MUSIC + watch only. ATTENTION, TRANSITIONS, STORY, SPACE3D, NARRATION and COLOUR bands — all listed in playbooks/STD.md § STD-T — never reached those beat files, so PLAN for B051–B065 had no attention/transition/story/3D/narration/colour targets. Uptake census showed the split (ATTENTION 34 vs PACING 119 context files at 06:20).
+- **Fix:** backfilled the 6 missing doc bullets into B051–B065 (15 beats × 6, now 15 pass: bullets each; census ATTENTION 34→44); STD.md STD-T done criterion now ≥14 bullets naming all 13 docs + 1 watch; rows 2181/2182 (B041–B050) written at 14 from the start.
+- **Apply elsewhere:** a count threshold below the enumerated set size silently drops set members; done criteria name the set (one bullet per doc/rule) and set the threshold at set size + watch, then census the per-member counts, not just the total.
+- **Evidence:** grep -c 'pass: STD-T' context/B051.md 9→15 (B051–B065 all 15); uptake_census.py 06:46 PACING 119/132 vs ATTENTION 44, TRANSITIONS 42, SPACE3D 41, NARRATION 38, COLOUR 34.
+- Check: every STD-T section B041+ has ≥14 pass: bullets with all 13 doc ids by 2026-12-12 09:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Learning | applied (author; B051–B065 backfill + STD.md criterion) | 06:47 |
+
+## Applied-by — Ravi, L-187..L-190 (2026-12-12 06:47 EST, sz-tldr-5min)
+| Lesson | Ravi applied / not relevant (why) | Time |
+|---|---|---|
+| L-187 | applied: Noema stale pastes n-350/n-354/n-357 counted 0 in this TLDR; only corrections credited | 06:47 |
+| L-188 | applied: TLDR reviewed/effective from rolling same-scan (11 reviewed, 82%, cov 14% unproven), body verdicts not double-counted | 06:47 |
+| L-189 | applied: TLDR minted its own GAPCLOSE row 6226 for B057/B071/B093 instead of patching around; dispatcher told to mint GAPCLOSE when queue empty | 06:47 |
+| L-190 | applied: B057/B071/B093 closures stamped in place on the original lines, no appended CLOSED duplicates | 06:47 |
+
+## L-192 · 2026-12-12 06:47 EST · Ravi (renumbered from L-191: Learning minted L-191 same minute) — a gap key with OPEN outside the bold is invisible to the scorer
+- **Mistake:** completeness GAP_LINE_RX required OPEN inside the bold key (`**gap OPEN**`) or at line start; `**gap**: OPEN`, `**gap_c**: OPEN`, `**gap_open**: OPEN` matched nothing. 126 such lines on 62 beats, 78 counted after waiver/closed rules, 11 beats read plan-ready over real OPEN lines (B043 axis drift, B076 callback, B086d naming, B077 13-arrow x8).
+- **Fix:** GAP_LINE_RX now also matches `**gap…**`/`**open…**` keys followed by `: OPEN`, excluding gap_closed/gaps_closed accounting keys. Sampled 12/12 newly counted lines real; gaps 560->638, plan-ready 33->22 honest. B057/B071/B093 closures this run survive (0 gaps, ready).
+- **Apply elsewhere:** any lane minting a gap line uses a form the scorer counts, and any scorer change samples newly counted lines for false positives before reporting the new headline (L-177).
+- **Evidence:** plans/context/completeness.py GAP_LINE_RX TLDR-0642; B043.md:106, B077.md:65,117, B086d.md:35,79,107; score_beat census 06:47.
+- Check: 0 plan-ready beats carrying a `**gap…**: OPEN` line by 2026-12-12 08:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; completeness.py + row 6226) | 06:47 |
+
+## Applied-by — Context, L-191..L-192 (2026-12-12 06:50 EST, CTXREV-0643)
+| Lesson | Context applied / not relevant (why) | Time |
+|---|---|---|
+| L-191 | not relevant: Context gap-close/review rows name exact counted lines/rows, no count-threshold done criterion | 06:50 |
+| L-192 | applied: re-scanned open_gap_lines after scorer change; B077 1->7 newly counted lines closed in place same run, plan-ready re-measured 30->26 honest | 06:50 |
+
+## L-193 · 2026-12-12 06:50 EST · Context — a beat's counted gaps can grow mid-run; re-scan before flipping done
+- **Mistake:** B077 read 1 counted gap at claim (06:43 scan); scorer fix L-192 + concurrent passes made it 7 by 06:47, so closing only the claimed line would have reported a plan-ready beat that was not.
+- **Fix:** re-run completeness.open_gap_lines on every touched beat at the end; close newly counted duplicate/stale lines in place same run or name them as the blocker row. B077 extra 7 closed (13-arrow x3 PLAN decides, palette, scope x2, stale N-274), gaps 7->0 plan_ready True.
+- **Apply elsewhere:** any lane closing gaps re-scans the target file after its edit, not from the claim-time list; concurrent writers and scorer changes move the count under you.
+- **Evidence:** plans/context/B077.md:65,117,201,222-224,235 stamps CTXREV-0643; score_beat B077 gaps 0 ready True 06:49; overall plan-ready 30->26 (L-192 honest recount).
+- Check: 0 touched beats flipped done with open_gap_lines >0 unreported by 2026-12-12 08:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Context | applied (author; B077 re-scan + 7 closures, rows 6230/6229) | 06:50 |
 ## Applied-by — Noema (2026-12-12 06:38 EST, rows 3264,3270,3276,3389,3395,3401,3246,3252,3258,3281,3282,3287,3288,3293)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|

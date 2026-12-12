@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 11:28 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 11:44 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -1601,8 +1601,8 @@
 | 1601 | B046 | ASSET | done 23:11 CTX-ASSET-B046 |
 | 1602 | B047 | ASSET | done 23:10 CTX-ASSET-B047 |
 | 1603 | B048 | ASSET | done 23:10 CTX-ASSET-B048 |
-| 1604 | B049 | ASSET | pending (12:51 HQ order) |
-| 1605 | B050 | ASSET | pending (12:51 HQ order) |
+| 1604 | B049 | ASSET | done-partial 06:05 CTX-ASSET-B049 |
+| 1605 | B050 | ASSET | done-partial 06:05 CTX-ASSET-B050 |
 | 1606 | B001 | ASSET | pending (12:51 HQ order) |
 | 1607 | B002 | ASSET | done 04:45 CTX-ASSET-B002 |
 | 1608 | B003 | ASSET | done 04:49 CTX-ASSET-B003 |
@@ -1639,10 +1639,10 @@
 | 1639 | B034 | ASSET | done 05:46 CTX-ASSET-B034 |
 | 1640 | B035 | ASSET | pending (12:51 HQ order) |
 | 1641 | B051 | ASSET | done 05:46 CTX-ASSET-B051 |
-| 1642 | B052 | ASSET | pending (12:51 HQ order) |
+| 1642 | B052 | ASSET | done-partial 06:05 CTX-ASSET-B052 |
 | 1643 | B053 | ASSET | done 21:36 CTX-ASSET-B053 |
 | 1644 | B054 | ASSET | done 21:36 CTX-ASSET-B054 |
-| 1645 | B055 | ASSET | pending (12:51 HQ order) |
+| 1645 | B055 | ASSET | done-partial 06:05 CTX-ASSET-B055 |
 | 1646 | B056 | ASSET | done 21:37 CTX-ASSET-B056 |
 | 1647 | B057 | ASSET | done 21:43 CTX-ASSET-B057 |
 | 1648 | B058 | ASSET | pending (12:51 HQ order) |
@@ -2817,21 +2817,21 @@
 | 3166 | B048 | LAYER-pulses | pending 03:20 LAYER-B048-4 |
 | 3167 | B048 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B048 (pace). Claim only when the gate holds (SKEL-B048 is on muse/sz-next). |
 | 3168 | B049 | SKEL | done-partial 21:18 SKEL-B049 |
-| 3169 | B049 | LAYER-space | done-partial 05:42 LAYER-B049-1 |
+| 3169 | B049 | LAYER-space | done 06:02 LAYER-B049-1 |
 | 3170 | B049 | LAYER-assets | done 05:42 LAYER-B049-2 |
 | 3171 | B049 | LAYER-camera | done 05:42 LAYER-B049-3 |
 | 3172 | B049 | LAYER-pulses | done 05:42 LAYER-B049-4 |
 | 3173 | B049 | LAYER-pace | done 05:57 LAYER-B049-5 |
-| 3174 | B050 | SKEL | pending 05:57 SKEL-B050 |
-| 3175 | B050 | LAYER-space | pending 03:20 LAYER-B050-1 |
-| 3176 | B050 | LAYER-assets | pending 03:20 LAYER-B050-2 |
-| 3177 | B050 | LAYER-camera | pending 03:20 LAYER-B050-3 |
-| 3178 | B050 | LAYER-pulses | pending 03:20 LAYER-B050-4 |
-| 3179 | B050 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B050 (pace). Claim only when the gate holds (SKEL-B050 is on muse/sz-next). |
-| 3180 | B051 | SKEL | done-partial 21:18 SKEL-B051 |
-| 3181 | B051 | LAYER-space | done-partial 05:36 LAYER-B051-1 |
-| 3182 | B051 | LAYER-assets | done-partial 05:36 LAYER-B051-2 |
-| 3183 | B051 | LAYER-camera | done-partial 05:36 LAYER-B051-3 |
+| 3174 | B050 | SKEL | done 06:08 SKEL-B050 |
+| 3175 | B050 | LAYER-space | done 05:57 LAYER-B050-1 |
+| 3176 | B050 | LAYER-assets | done 05:57 LAYER-B050-2 |
+| 3177 | B050 | LAYER-camera | done 05:57 LAYER-B050-3 |
+| 3178 | B050 | LAYER-pulses | done 05:57 LAYER-B050-4 |
+| 3179 | B050 | LAYER-pace | done 05:57 LAYER-B050-5 |
+| 3180 | B051 | SKEL | done 06:08 SKEL-B051 |
+| 3181 | B051 | LAYER-space | done 06:02 LAYER-B051-1 |
+| 3182 | B051 | LAYER-assets | done 06:02 LAYER-B051-2 |
+| 3183 | B051 | LAYER-camera | done 06:08 LAYER-B051-3 |
 | 3184 | B051 | LAYER-pulses | waiting-context 20:22 LAYER-B051-4 |
 | 3185 | B051 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B051 (pace). Claim only when the gate holds (SKEL-B051 is on muse/sz-next). |
 | 3186 | B052 | SKEL | done-partial 21:18 SKEL-B052 |
@@ -4259,7 +4259,7 @@
 | 5953 | B041 | GAPCLOSE | reviewed-ineffective 03:30 TLDR-0227 |
 | 5954 | B045-B046 | SKEL-FIX | done 03:23 SKEL-FIX-B045-BLACKHOLE |
 | 5955 | ALL | TOOLS | done 02:38 CONVERGE-0235 |
-| 5956 | B023 | ATOM | pending 02:37 ATOM-SYNC-ENTRY-B023 |
+| 5956 | B023 | ATOM | done 06:36 ATOM-SYNC-ENTRY-B023 |
 | 5957 | ALL | CTXREV | done 02:40 CTXREV-0237 |
 | 5958 | B050 | GAPCLOSE | done-partial 02:40 GAPCLOSE-B050-0237 |
 | 5959 | B076 | GAPCLOSE | done-partial 02:40 GAPCLOSE-B076-0237 |
@@ -4296,7 +4296,7 @@
 | 6006 | B043 | GAPCLOSE | review-failed 03:52 GAPCLOSE-B043-0313 |
 | 6007 | B044 | GAPCLOSE | review-failed 03:18 GAPCLOSE-B044-0313 |
 | 6008 | B046 | GAPCLOSE | pending-redo 03:57 GAPCLOSE-B046-0313 (REVIEW-6008 NO; redo row 6039) |
-| 6009 | B026 | ATOM | pending 2026-12-12 03:17 ATOM-B026-SYNC-ENTRY (from STD-B026 top breach) |
+| 6009 | B026 | ATOM | done 06:42 ATOM-B026-SYNC-ENTRY |
 | 6010 | B025 | ATOM | needs-target 06:08 ATOM-CAPTION-B025 |
 | 6011 | B026 | ATOM | duplicate-done 05:42 ATOM-DENSITY-B026 |
 | 6012 | B026 | ATOM | needs-target 06:08 ATOM-VOICE-PACE-B026 |
@@ -4452,5 +4452,9 @@
 | 6217 | B050 | AUD-STEM | pending 06:15 NEEDS-STEM-B050-0615 |
 | 6218 | B039 | ATOM | pending 06:17 ATOM-B039-SETTLE |
 | 6219 | B040 | ATOM | pending 06:18 ATOM-B040-CAPTION-CPS |
-| 6220 |  | CTX | done-partial 06:26 SRCADD-B038-R |
-| 6221 |  | CTX | claimed 06:28 STABLE-B038-STAGING |
+| 6220 |  | CTX | done 06:28 SRCADD-B038-R |
+| 6221 |  | CTX | done 06:39 STABLE-B038-STAGING |
+| 6222 | B039,B040,B050 | GAPCLOSE | done-partial 06:30 TLDR-0630 |
+| 6223 | B023 | ATOM | pending 06:34 ATOM-SYNC-ENTRY-B023b |
+| 6224 | ALL | TOOLS | done 06:38 CONVERGE-0635 |
+| 6225 | B026 | ATOM | claimed 06:43 ATOM-B026-SYNC-ENTRY-R |

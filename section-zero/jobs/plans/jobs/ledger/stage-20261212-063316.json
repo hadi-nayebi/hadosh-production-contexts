@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ATOM-SYNC-ENTRY-B023",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B023 'More recent designs' label fade leads 'below' by >=0.2 s (std.sync.entry)",
+  "files": [
+   "system/scenes/section-zero/b021-025.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "5899b3948f02055dd92234c97573cd5e6c007426"
+ }
+]

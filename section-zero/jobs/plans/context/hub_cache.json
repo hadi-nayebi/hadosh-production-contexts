@@ -1,5 +1,5 @@
 {
- "refreshed": "2026-12-12 06:07 EST",
+ "refreshed": "2026-12-12 06:36 EST",
  "branches": [
   "archer-stage3d",
   "archer-video-study",
@@ -173,12 +173,18 @@
    "msg": "EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; boat hulls on cut g"
   },
   "muse/sz-next": {
-   "sha": "256fb7c",
-   "date": "2026-12-12T11:03:11Z",
-   "msg": "staging batch 06:03:11: 1 jobs, 1 files"
+   "sha": "5899b39",
+   "date": "2026-12-12T11:33:13Z",
+   "msg": "staging batch 06:33:13: 1 jobs, 1 files"
   }
  },
  "recent_jobs": [
+  {
+   "sha": "e019f2b",
+   "date": "2026-12-12T11:31:56Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 06:31:52: 29 jobs (+4306 -1468 lines, 215 files)"
+  },
   {
    "sha": "f000daa",
    "date": "2026-12-12T10:34:32Z",
@@ -292,12 +298,6 @@
    "date": "2026-12-12T09:41:29Z",
    "who": "Muse (Ravi)",
    "msg": "batch 04:41:27: 3 jobs (+109 -78 lines, 5 files)"
-  },
-  {
-   "sha": "eee730c",
-   "date": "2026-12-12T09:38:14Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 04:38:12: 5 jobs (+163 -45 lines, 15 files)"
   }
  ],
  "merge": {
@@ -367,8 +367,8 @@
   "muse/sz-beat-B036-parity": "20f0e19eeae61a182104c28c09d9818be578359a",
   "muse/sz-beat-B040": "6bcf6c53821f6d8b33548829302d1c60496d7f54",
   "muse/sz-dashboard": "dd0945ed47eb2db817148aee533937bb80a1cb5d",
-  "muse/sz-jobs": "a8238de39b9935e98eb5291ec1bb53952094facf",
-  "muse/sz-next": "256fb7c1fe06a85d5b8d410a3e1ce010001cc027",
+  "muse/sz-jobs": "0bb4e216fd1c86502258cc2d42ce8a7af40d196b",
+  "muse/sz-next": "5899b3948f02055dd92234c97573cd5e6c007426",
   "muse/sz-noema-ctx": "8c45088e6d3adb586cbafd8ec97533e49eb9f344",
   "quadrillion/november-2026": "fcb30c5dfc950e0d566187737e9d0c7ba79f42b3",
   "quadrillion/rack-replay-dialogue": "011d63afe41f7a08af8a3e47cf94846c3034843f",
@@ -453,5 +453,5 @@
   "wordanim/eo-trailer-v2": "d53f790b5edb25d3ed157dfa03221c7b322a8b4d",
   "wordanim/intro-v3": "b6d8eb34f6a77f0aeaf9dac368192517fbe29861"
  },
- "calls": 5
+ "calls": 4
 }

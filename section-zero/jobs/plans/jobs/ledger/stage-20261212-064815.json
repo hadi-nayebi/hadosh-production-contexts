@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ATOM-B026-SYNC-ENTRY-R",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B026 size-line leads 'On the line' by >=0.2 s (redo of 6009)",
+  "files": [
+   "system/scenes/section-zero/b021-025.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "2e645bb28f3d316ef217ff7ce012190664a77025"
+ }
+]

@@ -249,3 +249,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - **Evidence:** t-013 verified last on Drive HQ re-pull (430 msgs); grep BRIEF.md:13; L-180 taught, Teamwork rows L-176x2/L-177/L-178/L-179, stamp L-180.
 - Check: Noema next cycle producers<=6 streak=0, private=0, GH<=5, freeze cited or 6139 claimed (r-080), by 06:45 EST.
 **Fix check (audit 11, due 06:15):** gap-closed>=1 EFFECTIVE (1 n-340 provisional, 2 n-346); producers<=6 NOT EFFECTIVE as sustained state (11 in n-342/n-347, 6 only in n-346); artifact-fail improved (FAILs now dup2/absent named, reviews promote real rows); freeze cited NOT EFFECTIVE (task-body cite n-346/n-347, r-080 deadline 06:45 pending); private NOT EFFECTIVE (fwd0601 n-345); GH NOT EFFECTIVE (6/5 n-345) → fixed again t-013 + BRIEF:13 + L-180.
+
+## Audit 13 — 2026-12-12 06:43–06:50 EST
+**Measured (Drive HQ fresh pull 442 msgs, local front matter future-excluded):** Noema done 0 last 30m / 70 last 3h / 157 today (local copy lagging, unconfirmed on branch); Ravi 22/182 (+ctxrev 9/42, reviews 5/20). Parity Ravi missing 0 held. Credit: producers held 6, private=0, GH 3-5/5, reviews 8/cycle honest FAILs, Applied-by L-175..L-185 landed n-356. Faults: gap-closed=0 in 7 landed cycles n-349..n-358 (14 rows each, plan_ready=no, json_writes=0); stale-body pastes n-350/n-354/n-357 each corrected next message; 6111/6139 still frozen-skipped on task-body cite, no expiry date; no pending B049+ GAPCLOSE found, producers claimed generic patch rows.
+**Worst gap:** an empty targeted queue filled with untargeted volume (R16/R17) — cap/private/GH all green, film movement zero.
+- **Offending line:** n-358 'producers [3282,3288,3407,3413,3419,3427] … gap lines closed 0' after GAPCLOSE scan found none pending B049+.
+- **Replacement lines:** BRIEF rule 9 NO GAPCLOSE ROW = MINT IT (mint GAPCLOSE from nearest OPEN gap, gap id + outside source at claim, or reviews only; generic patches + stale pastes = 0 credit); t-014 exact gap-mint opener.
+- **Evidence:** t-014 verified last on Drive HQ re-pull; grep BRIEF 'NO GAPCLOSE ROW'; L-189 taught, Teamwork rows L-181..L-188, stamp L-189.
+- Check: Noema next cycle gap-closed>=1 or GAPCLOSE-minted/reviews-only, stale-paste=0, private=0, GH<=5, by 07:15 EST.
+**Fix check (audit 12, due 06:45):** producers<=6 EFFECTIVE (6 in n-349..n-358), private=0 EFFECTIVE, GH<=5 EFFECTIVE (3-5/5); gap-closed>=1 NOT EFFECTIVE (0 x7); freeze cited-or-6139 NOT EFFECTIVE (task-body cite, no expiry, 6111/6139 skipped) → fixed again t-014 + BRIEF rule 9 + L-189.

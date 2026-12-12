@@ -1,0 +1,241 @@
+# FIX-COMPLETENESS-CLOSED-WORD row 6184 — every flipped gap line (old rule closed -> new rule open)
+
+Measured 2026-12-12 05:54 EST, both versions imported as modules over the same tree: beats 125 gaps_open [451, 610] plan_ready [41, 12] reopened 160 lost 1
+
+## Beats whose numbers changed (71)
+- B002 gaps 12->14 plan_ready False->False
+- B003 gaps 12->16 plan_ready False->False
+- B014 gaps 2->4 plan_ready False->False
+- B015 gaps 6->8 plan_ready False->False
+- B017 gaps 5->6 plan_ready False->False
+- B018 gaps 4->5 plan_ready False->False
+- B019 gaps 2->3 plan_ready False->False
+- B021 gaps 5->6 plan_ready False->False
+- B026 gaps 6->8 plan_ready False->False
+- B032 gaps 4->5 plan_ready False->False
+- B034 gaps 6->7 plan_ready False->False
+- B036 gaps 0->4 plan_ready True->False
+- B037 gaps 1->4 plan_ready False->False
+- B038 gaps 0->5 plan_ready True->False
+- B039 gaps 0->1 plan_ready True->False
+- B042 gaps 2->5 plan_ready False->False
+- B044 gaps 0->1 plan_ready True->False
+- B045 gaps 0->4 plan_ready True->False
+- B046 gaps 0->4 plan_ready True->False
+- B047 gaps 0->1 plan_ready True->False
+- B048 gaps 0->1 plan_ready True->False
+- B049 gaps 0->2 plan_ready True->False
+- B050 gaps 0->3 plan_ready True->False
+- B052 gaps 0->6 plan_ready True->False
+- B053 gaps 0->3 plan_ready True->False
+- B054 gaps 0->2 plan_ready True->False
+- B055 gaps 0->5 plan_ready True->False
+- B056 gaps 0->3 plan_ready True->False
+- B057 gaps 0->3 plan_ready True->False
+- B059 gaps 3->4 plan_ready False->False
+- B060 gaps 4->5 plan_ready False->False
+- B063 gaps 0->1 plan_ready True->False
+- B064 gaps 0->2 plan_ready True->False
+- B065 gaps 0->4 plan_ready True->False
+- B066 gaps 5->6 plan_ready False->False
+- B071 gaps 0->3 plan_ready True->False
+- B072 gaps 0->1 plan_ready True->False
+- B073 gaps 20->37 plan_ready False->False
+- B075 gaps 0->1 plan_ready True->False
+- B075a gaps 2->3 plan_ready False->False
+- B078 gaps 0->1 plan_ready True->False
+- B079 gaps 10->11 plan_ready False->False
+- B079a gaps 0->3 plan_ready True->False
+- B081 gaps 6->7 plan_ready False->False
+- B082 gaps 4->5 plan_ready False->False
+- B082a gaps 5->10 plan_ready False->False
+- B082c gaps 0->2 plan_ready False->False
+- B082d gaps 9->10 plan_ready False->False
+- B083 gaps 4->5 plan_ready False->False
+- B086a gaps 0->2 plan_ready True->False
+- B086b gaps 0->1 plan_ready True->False
+- B087 gaps 16->18 plan_ready False->False
+- B088 gaps 4->6 plan_ready False->False
+- B089 gaps 9->11 plan_ready False->False
+- B092 gaps 4->7 plan_ready False->False
+- B092a gaps 3->4 plan_ready False->False
+- B092b gaps 7->11 plan_ready False->False
+- B093 gaps 0->4 plan_ready True->False
+- B094 gaps 5->7 plan_ready False->False
+- B094a gaps 0->1 plan_ready True->False
+- B094c gaps 18->19 plan_ready False->False
+- B094f gaps 4->5 plan_ready False->False
+- B094g gaps 3->4 plan_ready False->False
+- B094i gaps 8->10 plan_ready False->False
+- B095 gaps 1->3 plan_ready False->False
+- B096 gaps 3->5 plan_ready False->False
+- B097 gaps 0->1 plan_ready True->False
+- B097a gaps 4->5 plan_ready False->False
+- B099 gaps 3->4 plan_ready False->False
+- B107 gaps 4->5 plan_ready False->False
+- B108 gaps 3->4 plan_ready False->False
+
+## Reopened lines (160) — beat.md:line, quote (first 240 chars)
+- context/B002.md:110 — `CLOSED gaps[1] partially: Hadi direction collected above (bounce, approval, DONE stretch, ARC-1); Doc comments for B002 still unread (DOC pass) — pass: CTX-H-B002`
+- context/B002.md:141 — `CLOSED gaps[0]: cut frames every 0.5s now done above — pass: CTX-C-B002`
+- context/B003.md:111 — `CLOSED gaps[3]: H pass done — bounce, approval, numbers-lag scope, curl-arrow asset rule, no-SFX, DONE stretch, ARC-1 collected above; Doc comments still unread (DOC pass) — pass: CTX-H-B003`
+- context/B003.md:112 — `CLOSED open_questions[2] decision half: unmatched @10.43 / sfx-meaning dropped per no-SFX rule; identity of @10.43 sound still OPEN for AUD/C pass — pass: CTX-H-B003 — maturity: raw`
+- context/B003.md:128 — `CLOSED gaps[1]: cut-frame description done 0.5 s grid 9.0-15.0 + 0.2 s grid 9.6-11.8; camera static, tableau, count entrance, arrow in/out, ENGLISH exit all timed above — pass: CTX-C-B003`
+- context/B003.md:150 — `CLOSED gaps[2] + open_questions[1]: count = amber-digit-poses atlas (not amber-digits), curl arrow = muse curl-arrow-atlas 32 poses, ENGLISH/WORDS = tabletop-polish english0-6/words0-20 — pass: CTX-ASSET-B003`
+- context/B014.md:81 — `PLAN decides: label-only rebuild — trade the two labels/name-slips, boats stay; do not copy cut defect of trading boats+labels — src: B014 CONCEPTS/HADI label-move-only rule + PICTURE trade-is-boats-not-labels above — ✅ CLOSED by TLDR-0357`
+- context/B014.md:80 — `OPEN (CTX-C-B014, re-scoped CPT-B011-B015-R-R): live t for B014 events other than arbitrary-name (72.053, CLOSED above) still unextracted; final_script start 69.47 vs cut voice 64.96 (delta -4.51) is film-vs-cut, not an event delta; CLK/L p`
+- context/B015.md:94 — `CLOSED (CPT-B011-B015-R-R): eight-word-setter live time extracted = [arithmetic-anything 72.053, closing-cut 120.467], setting-tool ends 75.733 (see ## GAPS).`
+- context/B015.md:71 — `CLOSED live (CPT-B011-B015-R-R): named node ids/times confirmed from live fragment (eight-word-setter/arbitrary-name 72.053–120.467, see ## GAPS); EVENTS live/delta columns for other events still ⚠ until L/P pass.`
+- context/B017.md:97 — `gaps: none closed, none listed; full C pass, primary citation, and beat content still missing.`
+- context/B018.md:69 — `CLOSED clock (CTX-CLK-B018): cut voice onset 96.98, ours +2.145, final_script +3.637 era offset; was: no measured cut voice onset for B018; final_script 100.37 conflicts with cut picture events ~97.5–100.87 — CLK job needed before PLAN timi`
+- context/B019.md:84 — `CLOSED clock (CTX-CLK-B019): cut onset 104.91 (107.64 = word onset in sentence 2), ours +2.145 constant, final_script +3.640 era offset, spec -0.520, +0.6333 rejected; was: OPEN clock final_script 108.34 vs 107.64 — pass: CTX-P-B019`
+- context/B021.md:84 — `CLOSED (CTX-CLK-B021): ChatGPT 2D clock mapped — twodrev 120.467-128.633 vs cut +0.966/+0.734, speech-anchor mapping required (see CLOCK).`
+- context/B026.md:94 — `CLOSED (CTX-B026-CLOCKFIX): arrows-in-B026-pause was a wrong-window measurement; cut arrows are B027 166.6–169.8.`
+- context/B026.md:96 — `CLOSED (CTX-B026-CLOCKFIX): staging ruling withdrawn — ours matches cut order; open only: runabout-size-ring extra, fade-to-0 vs dashed end (PROPOSED keep-column-row-ghost).`
+- context/B032.md:27 — `CLOSED (CTX-H-B032-R 2026-12-11 23:36): Doc comments read — 0 of 33 comments anchor B032 (see ## HADI doc-comments row); no Hadi Doc direction exists for this beat beyond the arrow→direction comment logged there.`
+- context/B034.md:102 — `CLOSED (CTX-H-B034): Doc comments + Hadi arc/chat searched — no B034-specific Doc comment (see ## HADI); live fragment + authority package gaps remain for CODE/C passes.`
+- context/B036.md:313 — `✅ CLOSED by CTX-S-B036-R: S/style claims only in report / 0 redo bullets — 6 verified STYLE bullets now in ## STYLE above (grep CTX-S-B036-R ≥3), each re-checked against one cut frame. — pass: CTX-S-B036-R`
+- context/B036.md:273 — `**gaps[3]**: ✅ CLOSED by CTX-G1-B036 (14 cut-keys rows i0–i14 mapped into EVENTS; camera start/settle match live within ±0.25 s): Render nothing yet: verify scene-t anchor against more cut-keys rows — src: none — pass: ? — maturity: raw`
+- context/B036.md:317 — `✅ CLOSED by CTX-H-B036-R: Hadi chat wording re-read verbatim (02:27/10:14/10:15/11:04, ## HADI) — src: hadi-chat 2026-12-11 — pass: CTX-H-B036-R.`
+- context/B036.md:316 — `✅ CLOSED by CTX-C-B036-R3 (13:10–13:13): exact 0.5 s frames 238.0–243.5 (sheet-R3.jpg) — map fade, grid appear, chip flip and camera settle all tightened to ±0.25 s; chip-flip delta corrected from −0.5 to +0.13.`
+- context/B037.md:259 — `✅ CLOSED by CTX-H-B037-R-R: H2 main-chat re-read 10:14–10:21 / 11:04 — 4 verbatim B037-read quotes in ## HADI (10:14:37, 10:15:44, 10:21:02, 11:04:42; runtime.messages)`
+- context/B037.md:261 — `OPEN: B035 word-map groups draw order vs b036-world (needs a rendered frame). ✅ CLOSED by GAPCLOSE-B037: duplicate of the STABLE word-map line, same measurement — root draw order puts b036-world (root/children[3]) after in-film-7 (root/chil`
+- context/B037.md:251 — `CLOSED this pass: open_questions[1] — houseboat at grid height at cut 249.1, below the plane by 249.54 (FRM frames); gaps[0] partly — Hadi Doc quotes now in ## HADI, chat words still pending (H2).`
+- context/B038.md:175 — `[x] ## CONCEPTS C### ids — CPT-B036-B039 done 16:00 (C038-1 assigned, temporary; final C### at CPT-MERGE)`
+- context/B038.md:170 — `[x] pulses in cut — CLOSED by CTX-C-B038: frames at 251.83/251.93/252.03, 253.79/253.89/253.99, 255.69/255.79/255.89 are identical triplets — NO pulse in the cut at any of the three word onsets; live pulses are additions, not parity`
+- context/B038.md:171 — `[x] fresh ffmpeg frames at exact half-seconds 250.5–259.0 — CLOSED by CTX-C-B038: 18 frames read, 10 new event rows`
+- context/B038.md:168 — `[x] STABLE "TO SYNC (L pass)" — closed by CTX-L-B038`
+- context/B038.md:172 — `[x] Hadi chat search — CLOSED (partial) by CTX-C-B038: memory_search found plan v3.2 + camera rule (quoted under ## HADI); 5 newest main-chat turns read, no B038 words there — deeper transcript verification remains open as a new gap below`
+- context/B039.md:181 — `**gaps[3]**: PARTIAL by CTX-L-B039-2: memory_search done (3 queries, no Hadi quote on B039); main-chat db search not run inside 5-min cap — H2 still pending — src: memory_search 12:47 — pass: CTX-L-B039-2 — maturity: raw ✅ CLOSED by GAPCLOS`
+- context/B042.md:238 — `**open_questions[2] thumbnails**: CLOSED — keepsake cards fade 271.20→271.60, gone before voice 271.87/final_clock 271.833, B042 first frame card-free; PLAN cards opaque through B041 — src: context/B042.md:146 — pass: GAPCLOSE-B042 — maturi`
+- context/B042.md:241 — `**gaps[3] dim/green 0.1s**: PLAN decides — build derived: focus E(t,5.85,6.70) ramp 0.20–1.05s into line, plates active ≈272.52, rays green ≈+0.71s, houseboat ring ≈272.42; OPEN-1 anchor resolved final_clock; frame confirm at VERIFY — src: `
+- context/B042.md:28 — `**OPEN-1 clock anchor**: code-derived green time ≈0.65–0.71 s into the B042 voice. CLOCK.md anchors B042 cut t0 at 271.54 → green ≈272.2–272.25; final_clock.json key 42 anchors 271.833 → green ≈272.48–272.54. The two anchors differ by 0.29 `
+- context/B044.md:221 — `**open_questions[0] image in-beat**: ✅ CLOSED by GAPCLOSE-B044: houseboat image at cut 281.5 is in-beat (voice 280.96–283.94, B045 onset 285.18) — src: open_questions[0] ANSWERED CLK-R-B044; clock.cut_gaps — maturity: checked`
+- context/B045.md:234 — `gaps[0] film_range: ✅ CLOSED confirmed — planned TEMP shell 299.037-305.748, not live; src B045.md:95.`
+- context/B045.md:232 — `open_questions[0] axis mapping: ✅ CLOSED — axis0=size/0.52, axis1=history/0.52, axis2=speed/0.43 lift; src B045.md:73,125,129,132,76; player projection pixels PLAN decides.`
+- context/B045.md:233 — `open_questions[1] green tags: ✅ CLOSED — PLAN sets B041-B044 houseboat/cutter tags green per cut 285.5; src B045.md:69,74; non-blocking.`
+- context/B045.md:235 — `gaps[1] film_t0: ✅ CLOSED — planned film_t0=299.037, cut_t0=285.16; src B045.md:64,95; live unbuilt.`
+- context/B046.md:57 — `**gaps[5]**: cut every 0.5 s not done (only 6 frames) — C pass — src: none — pass: ? — maturity: raw — ✅ CLOSED by GAPCLOSE-B046-0313 (context/B046.md:119, EVENTS): stale — C pass done CTX-CUT-B046 2026-12-11 22:16, 9 samples 291.633–295.43`
+- context/B046.md:119 — `[x] C pass every 0.5 s — closed CTX-CUT-B046 2026-12-11 22:16 (9 samples 291.633-295.433, EVENTS x6 new measured rows).`
+- context/B046.md:118 — `[x] hadi_direction — closed this pass (Doc quote 2026-12-07 + memory pointer above).`
+- context/B046.md:216 — `gaps[0] film_range CLOSED (new: staging hand-in b045-coords 'B046 extends it' → picture range 302.17925–305.666563 / node 300.045917–303.533230; cut slide measured 293.78–294.23 = code window at +264.193; staging 'fourth' 304.739 → slide fi`
+- context/B047.md:103 — `Open from W pass: single axis colour (cut) vs our coloured History/Size/Speed axes. — ✅ CLOSED by TLDR-0257: duplicate of colour line above, DECIDED cut wins single muted green RGB(78,120,112) — src: gapclose.colour in this file`
+- context/B048.md:85 — `C pass every 0.5 s still owed. ✅ CLOSED by TLDR-0142: non-blocking: EVENTS already pin 300.5/301.07/302.5/303.5/306.0, portal 303.73–305.83 and full void ~306.9 from code (PICTURE), boundary frame-scanned 306.5–308.5 at 30 fps 01:21; a 0.5 `
+- context/B049.md:96 — `[x] Hadi direction — checked this pass: none found for the photograph line itself (recorded above, not left blank). ✅ CLOSED by GAPCLOSE-B049-CTXREV (B049.md:91-93 HADI none-found, re-checked)`
+- context/B049.md:197 — `**camera.open-status**: honest close check — B049.md contains no pre-existing OPEN line touching camera (the camera rows at :32 and :168 already state fixed/locked), so this decision confirms existing evidence and truly resolves no OPEN lin`
+- context/B050.md:122 — `**gap.aud**: no dry stem/music stem for B050 in intake, so duck depth/attack/release unmeasurable from the mix; word onsets ±0.1 s (review timing, not waveform-snapped); B051 onset conflict (whisper 324.90 vs scan 325.19) belongs to B051's `
+- context/B050.md:96 — `Reconcile spec vs measured clock for the dissolve placement (C pass 314–318 at 0.5 s). ✅ CLOSED by GAPCLOSE-B050-CTXREV (context/B050.md CLOCK/EVENTS: measured 317.62–323.60, dissolve cut@315.3–316.3 in B049 measured range; clock.spec-vs-me`
+- context/B050.md:97 — `CPT concepts for B046–B050 not written; no C### ids to cite yet. ✅ CLOSED by GAPCLOSE-B050-CTXREV (context/B050.md:75-80 CONCEPTS C046-050-4 + teaches/neighbours verified present this pass)`
+- context/B052.md:148 — `CLOSED (hadi-mechanism subgap of PICTURE origin-move-visibility, defect D4): B052's HADI rows named no Hadi mechanism for keeping tip spread visible during the recede; his 13:52 exponential-local-angle suggestion is now pasted above — the D`
+- context/B052.md:119 — `CLOSED gaps[1] (C pass: cut frames not keyed): EVENTS + PICTURE above key the whole beat at 0.5 s — pass: CTX-C-B052`
+- context/B052.md:27 — `**gaps[1]**: C pass: cut frames not keyed — src: none — pass: ? — maturity: raw — ✅ CLOSED by GAPCLOSE-B078-B052-0413 (answered-but-unmarked: CLOCK/EVENTS + PICTURE CTX-C-B052 key whole beat 332.6-339.1 every 0.5 s)`
+- context/B052.md:204 — `OPEN (unchanged, not closed): recede timing conflict measured cut 335.7–337.2 vs D4 scene 337.5–341.2 — src: src/B052.md:120 — pass: CTX-CODE-B052 — maturity: raw — ✅ CLOSED by TLDR-0512 (duplicate of GAPS recede line closed above; PLAN dec`
+- context/B052.md:84 — `CLOSED gaps[2] (H pass memory-only): Doc comments (33, full quote list), walkthrough and ARC now read and dated rows pasted above; main-chat transcripts beyond those two Hadi files not re-read — pass: CTX-DOC-B052-B055`
+- context/B052.md:28 — `**gaps[2]**: H pass used memory only; main-chat transcripts not re-read (time cap) — src: none — pass: ? — maturity: raw — ✅ CLOSED by GAPCLOSE-B078-B052-0413 (answered-but-unmarked: GAPS CTX-DOC-B052-B055 'CLOSED gaps[2]' + HADI dated rows`
+- context/B053.md:87 — `CLOSED gaps[2] (H pass memory-only): Doc/walkthrough/ARC read, dated rows above — pass: CTX-DOC-B052-B055`
+- context/B053.md:294 — `**gaps-note**: no exact open CODE/PICTURE gap line named/closed by this pass; OPEN final-take (B053.md:69) and asset-route (B053.md:113) remain open and untouched — src: B053.md:69,113 — pass: CTX-CODE-B053 — maturity: raw`
+- context/B053.md:113 — `OPEN: final-take confirmation 053.wav vs computer alts already flagged in AUDIO; asset route TOOL-3DLINE polyline vs WebP fallback + carrack spec values (Muse-chosen) undecided — src: plans/B051-055.md:130,180 — pass: CTX-ASSET-B053 — matur`
+- context/B054.md:27 — `**gaps[1]**: C pass: cut frames not keyed — ✅ CLOSED by GAPCLOSE-B054-0345 (non-blocking for PLAN, CORE R9: held wide shot, no camera move, geometry in HANDOFF below; half-second cut parity still owed at VERIFY before live, CUT-FLOOR) — mat`
+- context/B054.md:165 — `CLOSED gaps[2] H-memory-only (see gaps[2] line above): main-chat walkthrough + ARC + Doc cache re-read this job, 2 new sourced Hadi facts added (exponential local angle; perpendicular/pokes-through) — pass: RECIPE-HADI-B054 — maturity: raw`
+- context/B055.md:89 — `CLOSED gaps[2] (H pass memory-only): Doc/walkthrough/ARC read, dated rows above — pass: CTX-DOC-B052-B055`
+- context/B055.md:174 — `CLOSED named handoff gap: completeness detail handoff was False for B055 and B056 (no ## HANDOFF section); rows above close it in place with new sourced facts (0.74 s planned gap, label-at-rest/P1 timing, orbit+undim+end-on ring) — pass: CT`
+- context/B055.md:161 — `CLOSED handoff (completeness detail(B055) handoff=False, needed_missing incl. handoff before this job; B054 handoff=True): HANDOFF section above, 3 sourced rows incl. 2 new boundary facts; concept-space naming conflict + D8/D9/D10 + new-tak`
+- context/B055.md:115 — `CLOSED gaps[1] (C pass: cut frames not keyed): EVENTS table above keys cut every 0.5 s — pass: CTX-C-B055`
+- context/B055.md:150 — `CLOSED named missing-hadi gap: completeness detail(B055) hadi=True already before this job (CTX-DOC-B052-B055); this pass adds 2 new sourced Hadi facts (exponential local angle; ARC-14 why-rare) closing the recipe row in place — pass: RECIP`
+- context/B056.md:266 — `json_writes=0. No other files, no GitHub, no HQ. — ✅ CLOSED by GAPCLOSE-B056-B058-CTXREV0543 (superseded audit scope: that audit edited no beat file; this row's scope is exactly B056/B058 context edits, still json_writes=0, no GitHub)`
+- context/B056.md:105 — `CLOSED named handoff gap: completeness detail handoff was False for B055 and B056 (no ## HANDOFF section); rows above close it in place with new sourced facts (0.74 s planned gap, label-at-rest/P1 timing, orbit+undim+end-on ring) — pass: CT`
+- context/B056.md:90 — `CLOSED named missing-hadi gap: completeness detail(B056) hadi was False (no ## HADI section; hadi_direction rows sat in PROPOSED); the dated HADI rows above close it in place — pass: RECIPE-HADI-B056 — maturity: raw`
+- context/B057.md:27 — `**gaps[1]**: C pass: cut frames not keyed — src: none — pass: ? — maturity: raw ✅ CLOSED by RECIPE-HADI-B057 (EVENTS keyed, 6 rows, CTX-W-B057)`
+- context/B057.md:28 — `**gaps[2]**: H pass used memory only; main-chat transcripts not re-read (time cap) — src: none — pass: ? — maturity: raw ✅ CLOSED by RECIPE-HADI-B057 (## HADI closed row, primary Hadi files re-read)`
+- context/B057.md:82 — `**closed**: gaps[0] W intake not read → computer/ authority + B056-060 workspace plan + crop read above; gaps[1] C cut not keyed → EVENTS keyed from 180-frame sheet/D5-D7 (C pass still owns frame-by-frame confirm) — pass: CTX-W-B057 — matur`
+- context/B059.md:76 — `CLOSED (W): cut keyed at 0.5 s — static fan whole beat (D9) — pass: CTX-W-B059`
+- context/B060.md:75 — `CLOSED (C): cut frames keyed — events above at 0.5s grid + predicted D10-D13 boundaries — pass: CTX-C-B060`
+- context/B063.md:73 — `**gap**: OPEN no live fragment → live t/delta, AUD pulse, ASSET, HAND CLOSED by CTX-HAND-B063>B064 below; plan_ready no — src: plans/context/B063.md STABLE — pass: CTX-C-B063 — maturity: raw`
+- context/B064.md:77 — `CLOSED gaps[0]: W intake now read (grounded/ authority above). PARTLY CLOSED gaps[1]: cut keyed at 0.5 s for 417.5-426.0; full-beat tail 426-428.5 + P frames still open.`
+- context/B064.md:26 — `**gaps[0]**: W pass: ChatGPT intake sources not read — src: none — pass: ? — maturity: raw — ✅ CLOSED by TLDR-0502: grounded authority read (B064.md:36, audit D01/D02 :62; computer primary :144-146)`
+- context/B065.md:166 — `ARC-8/ARC-9 boundary (CONCEPTS gap): non-blocking: B065 is the hinge either way — same camera move, same cluster, B066 tour follows; the tag choice changes no PLAN decision — ✅ CLOSED by TLDR-0442.`
+- context/B065.md:164 — `PICTURE-from-code + ASSET items in the CTX-C-B065 GAPS line: ✅ CLOSED by TLDR-0442 (PICTURE-from-code and ASSETS sections above, grounded sources cited).`
+- context/B065.md:167 — `P frames / live t: non-blocking: B065 is unbuilt (live n/a after B039); frames are a VERIFY-stage check after PLAN lands the skeleton, not a PLAN input — ✅ CLOSED by TLDR-0442.`
+- context/B065.md:165 — `12-vs-13 arrow count: PLAN decides: 13 shafts, per Hadi 2026-12-11 16:47 thirteen-arrow rule (HADI section above); the cut's ~12 is a defect not to copy, so it does not block PLAN — ✅ CLOSED by TLDR-0442.`
+- context/B066.md:31 — `**gaps[2]**: H pass used memory only; main-chat transcripts not re-read (time cap) — src: none — pass: ? — maturity: raw — CLOSED 2026-12-12 00:54 by RECIPE-HADI-B066: dated Hadi rows below from walkthrough 13:52 + ARC 16:35/16:47 + Doc-com`
+- context/B071.md:199 — `**no remaining space OPEN to close**: the formerly bundled keying, pulse-vs-entry, and B069/B070 phantom lines and the upstream 13-arrow/purpose-grouping line are each already marked ✅ CLOSED by GAPCLOSE-B071-0345 in the current file, super`
+- context/B071.md:182 — `**OPEN gap matching job (not closed)**: ✅ CLOSED by TLDR-0412 — stale record: every bundled item is closed in this file by GAPCLOSE-B071-0345 (0.5 s keying, pulse-vs-entry PLAN-decided, B069/B070 phantom retired, 13th = 12+mean, upstream gr`
+- context/B071.md:27 — `**gaps[1]**: C pass: cut frames not keyed — ✅ CLOSED by TLDR-0200: superseded, frames 454.0/458.0/459.4 + D1/D2 keyed in EVENTS; remaining full 0.5 s keying stays open as gap_open (not closed here) — src: context/B071.md EVENTS + gap_open —`
+- context/B072.md:49 — `**gaps[1]**: C pass: cut frames keyed 21:06 CTX-C-B072 (EVENTS below); CODE count still open — ✅ CLOSED by TLDR-0200: CODE count closed 01:44 CTX-CODE-B072 (12 shafts + mean = 13, line 83 gap CLOSED), frames keyed in EVENTS — src: context/B`
+- context/B073.md:155 — `**DECIDED (text authority)**: no Hadi beat-specific wording override exists for B073 (33 Doc comments and walkthrough searched, none on this line), so cut/final_script wording stands without asking Hadi; this is not the story's leading edge`
+- context/B073.md:132 — `**DECIDED (text)**: pace defect is a take problem, not a text problem — do not shorten/reword to fix 6.19 syl/s; the final take of this exact 26-syllable wording must land in the 4.8–5.4 syl/s band, never time-stretched — src: src/B073.md:3`
+- context/B073.md:154 — `**DECIDED (text spelling)**: written forms are "homes" and possessive "cutter's step"; cut words match final_script id B073, whisper dropping "'s" and ASR "Holmes" for /hoʊmz/ are transcription artefacts (prompted decode and control both gi`
+- context/B073.md:152 — `**job**: ATOM-B073-2 (text) waits on an OPEN gap; done when no OPEN line touches text for B073, with a 'DECIDED (text)' line or a leading-edge 'NEEDS HADI (text)' line — src: src/r5022.md:12,16 — pass: CTX-GAP-B073-text — maturity: raw`
+- context/B073.md:156 — `**DECIDED (text vs pace)**: do not shorten text to fix pace; the 26-syllable wording at 6.19 syl/s is a take problem and the final take of this exact wording must land in the 4.8–5.4 band, never time-stretched — src: src/B073.md:35,41 — pas`
+- context/B073.md:146 — `**DECIDED (text authority)**: no Hadi beat-specific wording override for B073 was found in Doc comments or walkthrough, so the cut/final_script wording stands without asking Hadi; not the story's leading edge — src: B073.md:87 — pass: CTX-G`
+- context/B073.md:144 — `**DECIDED (text)**: keep B073 narration verbatim — "The houseboat pointed us toward homes. The cutter has a different purpose. Where does the cutter's step point?" — no rewording of this question beat — src: B073.md:47 — pass: CTX-GAP-B073-`
+- context/B073.md:130 — `**DECIDED (text)**: "homes" (not ASR "Holmes") and possessive "cutter's step" are the correct written forms; cut audio words match final_script id B073, whisper dropping "'s" and spelling the /hoʊmz/ homophone "Holmes" are transcription art`
+- context/B073.md:153 — `**DECIDED (text)**: keep B073 narration verbatim: "The houseboat pointed us toward homes. The cutter has a different purpose. Where does the cutter's step point?" — it is the question beat setting up B074's patrol answer, so rewording would`
+- context/B073.md:145 — `**DECIDED (text spelling)**: "homes" not ASR "Holmes" (homophone spelling, prompted decode and control both give "homes"), and possessive "cutter's step" stands — src: B073.md:42 — pass: CTX-GAP-B073-text — maturity: raw`
+- context/B073.md:175 — `**DECIDED (text repetition)**: the second "cutter" in "cutter's step" is a possessive back-reference to the already-introduced cutter, not a new term to re-label or re-emphasise in captions; it is explicitly not pulsed because it is the sam`
+- context/B073.md:157 — `**OPEN audit**: OPEN lines remaining are ARC-9 order and clock-method only; neither touches text/wording, and the ARC conflict stays OPEN (never worker-resolved), so no OPEN line is honestly closed by this text decision — src: src/B073.md:6`
+- context/B073.md:176 — `**DECIDED (text direction words)**: keep the abstract direction wording "toward homes" and "Where does the cutter's step point?"; do not replace it with screen-relative words such as "up" merely because the reframed blue steps point up at 4`
+- context/B073.md:174 — `**DECIDED (text label)**: do not create or highlight a standalone "purpose" label from sentence 2; "purpose" names no on-screen object and receives no pulse, unlike houseboat, homes, cutter, and step — src: src/B073.md:40,47 — pass: CTX-GAP`
+- context/B073.md:131 — `**DECIDED (text)**: no Hadi beat-specific wording override exists for B073 (Doc comments, walkthrough searched, none on this line), and the cut-vs-script split is already ruled (film narration reworded/split vs cut beat 65, B073 question + `
+- context/B073.md:133 — `**OPEN audit**: the only OPEN lines in src/B073.md are ARC-9 order (src/B073.md:62, src/B073.md:95) and clock-method (src/B073.md:126); none touches text/wording, and the ARC-9 order conflict stays OPEN per rules (conflict = OPEN gap, never`
+- context/B073.md:173 — `**DECIDED (text caption load)**: do not show B073's 110-character narration as one caption card over its 4.96 s voice span (22.2 chars/s); split it into its three written sentences, so each card carries only one clause of the houseboat → cu`
+- context/B075.md:28 — `**gaps[2]**: H pass used memory only; main-chat transcripts not re-read (time cap) — src: none — pass: ? — maturity: raw — ✅ CLOSED by GAPCLOSE-B071-B075-0413 (answered-but-unmarked: HADI gap_closed row, RECIPE-HADI-B075 re-read Doc comment`
+- context/B075a.md:132 — `**gaps**: CLOSED by 1932 gaps_closed=1 plan_ready=no json_writes=0 — CLOCK gap closed by rows above; front matter plan_ready: no and gaps_open: 1 unchanged by this patch — src: plans/context/B075a.md:4,6,15,41 — pass: CTX-CLK-B075a — maturi`
+- context/B078.md:119 — `**gaps**: clock-bound reconciliation gap CLOSED by 1935 gaps_closed=1 plan_ready=no json_writes=0, with cut bounds, live-absent delta n/a, and neighbour gaps cited above — src: plans/context/B078.md:15,19,40 — pass: CTX-CLK-B078 — maturity:`
+- context/B079.md:31 — `**gaps[2]**: CLOSED 2026-12-12 by RECIPE-HADI-B079 (Doc comment ledger + ARC 16:35/16:47 re-read, HADI section below); was: H pass used memory only; main-chat transcripts not re-read (time cap) — src: none — pass: ? — maturity: raw`
+- context/B079a.md:31 — `**gaps[2]**: H pass used memory only; main-chat transcripts not re-read (time cap) — CLOSED by RECIPE-HADI-B079a 2026-12-12 00:57 (main-chat transcripts re-read, see ## HADI) — src: none — pass: ? — maturity: raw`
+- context/B079a.md:29 — `**gaps[0]**: W pass: ChatGPT intake sources not read — CLOSED by CTX-W-B079a (rows above) — src: none — pass: ? — maturity: raw`
+- context/B079a.md:130 — `**OPEN, not decided — stems vs tips**: Hadi's skeleton/verbatim words show stems on the sphere with tips deferred ("we are only looking at their stems … we will come back and see their tips"), while B079a narration says "Keep only where eac`
+- context/B081.md:76 — `OPEN (style): P057 keyframes and contrast checks are on the BEIGE stage (#bcaf9b, halo #ece2cc), but Hadi's 09:02 reset judged beige-stage B078–B094d garbage and the cut is inside the computer void — background/stage colour for B081–B082c u`
+- context/B082.md:31 — `**gaps[2] CLOSED (RECIPE-HADI-B082, reviewed REVIEW-RECIPE-HADI-B082)**: H pass used memory only; main-chat transcripts not re-read (time cap) — src: none — pass: ? — maturity: raw`
+- context/B082a.md:82 — `CLOSED (timing-budget half, REVIEW-RECIPE-AUDIO-B082a 01:11): timing budget 7.3 s (P057) vs speech 6.9/dur 7.7 (final_script) reconciled as units (0.5 s sentence break + ~0.8 s inter-beat gap) in ## AUDIO voice.timing_reconciled at file end`
+- context/B082a.md:83 — `OPEN: style stage undecided (beige prototype vs computer void); 13-arrow half CLOSED by RECIPE-HADI-B082a 16:47 rule (review 01:02), originally: 13-arrow rule vs one-arrow local maps — carried from context/B081.md:73-75, unchanged by this p`
+- context/B082a.md:141 — `CLOSED timing-budget half of OPEN timing gap (7.3 vs 6.9/7.7): units reconciled above (break + inter-beat gap); pace 4.64–4.71 syl/s under band and no measured take remain OPEN — pass: RECIPE-AUDIO-B082a — maturity: raw`
+- context/B082a.md:126 — `CLOSED gaps[2] (H pass memory-only, main-chat not re-read): main-chat Hadi 2026-12-11 16:47 ARC-13ARROW + Doc-comments search (33, 0 hits) + walkthrough 13:52 search (0 hits) now sourced above; ARC-LOCK/LOOK/SPHERE PROPOSED rows not re-past`
+- context/B082a.md:127 — `CLOSED 13-arrow half of style gap (13-arrow rule vs one-arrow local maps): decided by Hadi 16:47 — always 13 arrows, 5–8 labels later; beige-vs-void half remains OPEN — pass: RECIPE-HADI-B082a — maturity: raw`
+- context/B082c.md:26 — `**gaps[0]**: W pass: ChatGPT intake sources not read — src: none — pass: ? — maturity: raw — ✅ CLOSED by TLDR-0502: intake/workspace sources read, no ChatGPT package covers new beat (B082c.md:55 authority_gap, :67 gaps_closed)`
+- context/B082c.md:68 — `**gap_open**: duration conflict 3.4 s (final_script) vs 3.8 s (P057) and beige-stage kf3 vs void look — PLAN decides: default ≥3.8s (19 syl at 4.8-5.4 = 3.5-4.0s speech, B082c.md:123) and void+ray look not beige kf3 (cut_look :88), revertib`
+- context/B082d.md:48 — `✅ CLOSED (space) 2026-12-12 04:00 EST by CTX-GAP-B082d-space fwd0359 — was OPEN (arc) THIRTEEN-ARROW duplicate of line 37: DECIDED 13-arrow local view, label 5–8 among the 13, no 3-label exception (DECIDED lines 99-102,119-120 below); ARC-1`
+- context/B083.md:31 — `**gaps[2]**: H pass used memory only; main-chat transcripts not re-read (time cap) — src: none — pass: ? — maturity: raw — CLOSED 2026-12-12 by RECIPE-HADI-B083: main-chat ARC 16:35/16:47 + Doc-comment cache + walkthrough searched, rows in `
+- context/B086a.md:31 — `**gaps[2]**: CLOSED (RECIPE-HADI-B086a, closure at file end; reviewer flipped in place 01:13) H pass used memory only; main-chat transcripts not re-read (time cap) — src: none — pass: ? — maturity: raw`
+- context/B086a.md:29 — `**gaps[0]**: CLOSED (RECIPE-CHATGPT-B086a, closure at file end; reviewer flipped in place 01:13) W pass: ChatGPT intake sources not read — src: none — pass: ? — maturity: raw`
+- context/B086b.md:27 — `**gaps[1]**: C pass: cut frames not keyed — src: none — pass: ? — maturity: raw — ✅ CLOSED by TLDR-0312: C pass done, EVENTS (CTX-C-B086b) keys parent cut 557.9-563.833 every 0.5 s at B086b.md:45-53 and records B086b content MISSING in cut `
+- context/B087.md:353 — `No gap is closed by this audit: it verifies cite coverage and specifies`
+- context/B087.md:271 — `OPEN: FORK-2 B087-ALT-a/-b (phrase walk vs ness highway) is not decided by`
+- context/B088.md:32 — `**gaps[2]**: CLOSED by RECIPE-HADI-B088 (## HADI below) — was: H pass used memory only; main-chat transcripts not re-read (time cap) — src: none — pass: ? — maturity: raw`
+- context/B088.md:101 — `PARTLY CLOSED gaps[0] (W pass: ChatGPT intake sources not read) by CTX-W-B088`
+- context/B089.md:212 — `OPEN arc fork FORK-2 B087-ALT-a/-b (phrase walk vs ness highway) is undecided and could change this beat's approach — src: B089.md:97 — ARC-12.`
+- context/B089.md:102 — `PARTLY CLOSED gaps[0] (W pass: ChatGPT intake sources not read) by CTX-W-B089`
+- context/B092.md:86 — `CLOSED CONCEPTS gap (ambiguity half): "the two arrows" = boatness + boat, measured on cut frames 604.4–605.5; B086–B090 CONCEPTS ids still missing (other half stays open) — src: PICTURE above — pass: CTX-C-B092 — maturity: raw`
+- context/B092.md:29 — `**gaps[2]**: CLOSED for Doc + ARC by RECIPE-HADI-B092 (## HADI below; main-chat beyond ARC-12 still memory pointer hadi_direction[3]) — was: H pass used memory only; main-chat transcripts not re-read (time cap) — src: ## HADI — pass: RECIPE`
+- context/B092.md:85 — `CLOSED gaps[1] C: cut frames keyed every 0.5 s 602.5–612.0 (+0.2 s at both transitions), EVENTS above — src: EVENTS — pass: CTX-C-B092 — maturity: raw`
+- context/B092a.md:68 — `**closed**: gaps[0] W pass intake not read — now read: INTAKE has B092/B093 cut rows, no B092a row (new beat) — src: assets-intake/INTAKE.md:278 — pass: CTX-W-B092a — maturity: checked (REVIEW-CTX-W-B092a 23:30)`
+- context/B092b.md:181 — `**gap.open**: synonym-arrow colour is undecided — canonical rule is one meaning, one colour, colour changes only on the naming word (b091-095.style.md:10), but two different words with the same meaning must still be distinguishable as two a`
+- context/B092b.md:83 — `**closed**: audio-timing half of GAPS (C pass) open line 'No voice take, no live fragment, no synonym panel design yet (new/est)' — timing budget now sourced above (est 680.86/5.9/5.1/23 syl, 0.8 s gap, 4.51 syl/s under band, take speech <=`
+- context/B092b.md:234 — `**gap.OPEN**: cite status of B092a, B094a–d and B094e–j unverified from supplied sources; row-range completeness (B094a/B094b) therefore not proven — src: src/r2000.md:21 + src/r2000.md:27 + src/sheet_b091_095.md:2 — pass: CTX-STYLE-B092b-B`
+- context/B092b.md:144 — `**gap.OPEN**: No voice take, no live fragment, no synonym panel design yet, and the 12,000 vs 12,288 vs ARC-10 sphere placement conflict remains open — src: src/B092b.md:64 + src/B092b.md:68 (placement stays OPEN) — pass: CTX-CLK-B092b — ma`
+- context/B092b.md:63 — `**closed**: gaps[1] C cut frames not keyed — insertion window keyed every 0.5 s 603.0-620.5, absence of B092b confirmed, events above — src: EVENTS — pass: CTX-C-B092b — maturity: raw`
+- context/B093.md:28 — `**gaps[1]**: ✅ CLOSED by TLDR-0345 — C cut frames keyed every 0.5 s 611.0–620.5, EVENTS table (in-file closure line 82; sub-0.5 s onsets PLAN decides at build) — src: plans/context/B093.md EVENTS/PICTURE — maturity: checked`
+- context/B093.md:82 — `CLOSED gaps[1] C (partial→keyed): cut frames keyed every 0.5 s 611.0–620.5, events table above; sub-0.5 s swap/arrow onsets still unmeasured — src: EVENTS — pass: CTX-W-B093 — maturity: raw`
+- context/B093.md:29 — `**gaps[2]**: ✅ CLOSED by TLDR-0345 — H re-read: Doc comments + ARC-12 + 2026-12-10 23:07 direction (in-file closure lines 83/99, RECIPE-HADI-B093) — src: plans/context/B093.md ## HADI — maturity: checked`
+- context/B093.md:83 — `CLOSED gaps[2] H: Hadi Doc comments + main-chat/ARC words re-read by RECIPE-HADI-B093 (## HADI below: 2026-12-07 Doc vessel confusion, 2026-12-10 23:07 NOT-final dictionary direction, 2026-12-11 16:35 ARC-12); reviewer flipped this line CLO`
+- context/B094.md:28 — `**gaps[1]**: C pass: cut frames not keyed — src: none — pass: ? — maturity: raw ✅ CLOSED by CTX-C-B094 (cut frames keyed 619.0–628.5, EVENTS below)`
+- context/B094.md:81 — `CLOSED gaps[1] C: cut frames keyed every 0.5 s 619.0–628.5, EVENTS above; sub-0.5 s title/arrow onsets unmeasured — src: EVENTS — pass: CTX-C-B094 — maturity: raw`
+- context/B094a.md:28 — `**gaps[2]**: H pass used memory only; main-chat transcripts not re-read (time cap) — src: none — pass: ? — maturity: raw — ✅ CLOSED by TLDR-0512 (HADI section now carries dated 2026-12-11 16:35 ARC-13 + 17:29 token-space rows and Doc/walkth`
+- context/B094c.md:184 — `**gap.camera-hold**: OPEN tension — proposed depth-bloom holds camera for the beat (B094c.md:86) while canonical sheet flags static holds >3 s as defect D5 (b091-095.style.md:12); ease vs hold undecided — src: B094c.md:86; b091-095.style.md`
+- context/B094f.md:29 — `**gaps[2]**: CLOSED 2026-12-12 by RECIPE-HADI-B094f: Doc comments + walkthrough 13:52 + ARC-14 checked directly, see ## HADI hadi_sources_checked — src: none — pass: ? — maturity: raw`
+- context/B094g.md:88 — `**gap**: CLOSED voice-take-measured portion of the OPEN gap above (RECIPE-AUDIO-B094g 2026-12-12): Ravi placeholder take measured 5.257 s, speech 0.07-5.10 s, 20 syl/4.10 s net = 4.88 syl/s in-band, clause pauses keyed — AUD can now key; cu`
+- context/B094i.md:97 — `**gaps[0]-CLOSED**: W pass ChatGPT intake now read and exhausted for B094i — no intake package, script, or asset for this beat exists: INTAKE.md lists only unsuffixed B094 at cut 620.133 (grounded/takes/voice81.wav), next row B095 at 627.83`
+- context/B094i.md:100 — `**gaps[1]-CLOSED**: C pass "cut frames not keyed" is closed as N/A — there are no cut frames of B094i to key: the cut's B094 window runs 620.133→627.833 (7.700 s to B095) under the old unsuffixed beat/voice81, while B094i is a new beat (kin`
+- context/B095.md:29 — `**gaps[0]**: W pass: ChatGPT intake sources not read — src: none — pass: ? — maturity: raw — CLOSED by CTX-W-B095 18:21 (grounded/review/continuity/ending-revision read; reviewed REVIEW-CTX-W-B095-RW)`
+- context/B095.md:31 — `**gaps[2]**: H pass used memory only; main-chat transcripts not re-read (time cap) — src: none — pass: ? — maturity: raw — CLOSED by RECIPE-HADI-B095 2026-12-12 01:07 (ARC 16:35 + Doc comments + walkthrough searched; reviewed REVIEW-RECIPE-`
+- context/B096.md:29 — `**gaps[0]**: W pass: ChatGPT intake sources not read — src: none — pass: ? — maturity: raw — CLOSED by CTX-W-B096 18:27 (grounded/review/continuity/ending-revision read)`
+- context/B096.md:31 — `**gaps[2]**: H pass used memory only; main-chat transcripts not re-read (time cap) — src: none — pass: ? — maturity: raw — CLOSED by RECIPE-HADI-B096 (ARC+Doc+walkthrough re-read; reviewer REVIEW-RECIPE-HADI-B096 flipped in place)`
+- context/B097.md:208 — `✅ CLOSED by TLDR-0527: style-patch open items (fan 11≠13, code two-line vs cut boxed layout, B097a hand-off) → fan PLAN-decides row, layout-decision and hand-out rows in HANDOFF above — src: plans/context/B097.md style gap_open row — maturi`
+- context/B097a.md:31 — `**gaps[2] CLOSED 2026-12-12 RECIPE-HADI-B097a**: H pass used memory only — Doc/walkthrough/ARC now searched, see ## HADI doc+walkthrough-none row — src: none — pass: ? — maturity: raw`
+- context/B099.md:91 — `**gap**: OPEN — no C frame pass / no CODE read of overlay/continue_direction.py yet; cut picture above is PLN-CUTPARITY summary only (gaps[0]/[1] partly closed: workspace+intake read, frames/code not) — src: plan/PLN-CUTPARITY.md:61 — pass:`
+- context/B107.md:29 — `**gaps[0]**: W pass: ChatGPT intake sources not read — src: none — pass: ? — maturity: raw — CLOSED by CTX-W-B107 (8 W rows)`
+- context/B108.md:79 — `OPEN: B108 picture undecided (13-arrow sentence object is ARC proposal only, no cut/CODE authority; SOURCE_MAP authority = none) — src: plans/context/SOURCE_MAP.md:28 — pass: CTX-C-B108 — maturity: checked (REVIEW-CTX-C-B108)`
+
+## Open under old, not listed under new (1) — dedupe artefact, not a lost closure
+- B092b.md:157 - **gap.OPEN**: No voice take, no live fragment, no synonym panel design yet, and the 12,000 vs 12,288 vs ARC-10 sphere placement conflict remains open — src: src/B092b.md:64 + src/B092b.md:68 (placement stays OPEN) — pass: CTX-CLK- — same 120-char key as B092b.md:144, which the new rule reopened, so this copy is folded into it; the gap stays open.

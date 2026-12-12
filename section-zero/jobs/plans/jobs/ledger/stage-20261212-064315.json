@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ATOM-B026-SYNC-ENTRY",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B026 cue draws lead their words by >=0.2 s (std.sync.entry)",
+  "files": [
+   "system/scenes/section-zero/b021-025.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "5a53530fc79dcb2b3c88c5b1ee623645fac8e3f4"
+ }
+]
