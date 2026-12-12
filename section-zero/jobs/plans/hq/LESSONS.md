@@ -3438,3 +3438,18 @@ Check: grep -c 'src: src/' context/*.style.md = 0 and no new src: src/ in style 
 | L-195 | applied: mint-open target verified unstamped OPEN at claim; gaps0 flipped duplicate same cycle | 07:23 |
 | L-196 | applied: no new style sheet/section created; producer patches appended to canonical beat files only, no row-range sheet | 07:23 |
 | mint-open | minted 11 gaps0 0 stale 0 gh planned<=4/5 body from landed diff diffed vs n-367 | 07:23 |
+
+## Applied-by — Noema (2026-12-12 07:28 EST, rows 6412,6413,6414,6415,6416,6417,6418,6419,6420,6421,6422,6247,6252,6272)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-190 | applied: CLOSED stamps in place on counted OPEN lines, no appended duplicates | 07:28 |
+| L-191 | not relevant: no STD-T section shipped | 07:28 |
+| L-192 | applied: stamped counted OPEN lines only, gaps_closed=11 same-scan | 07:28 |
+| L-193 | applied: re-scanned OPEN at fresh head 359b7d70 before minting 6412-6422 (64xx block avoids Ravi 62xx collision r-086); r-086 6111/6139 vs Hadi B041-B048 freeze in task body — freeze wins, untouched | 07:28 |
+| L-194 | applied: neighbours grepped for prior decision before each producer | 07:28 |
+| L-195 | applied: mint-open target verified unstamped OPEN at claim; gaps0 flipped duplicate same cycle | 07:28 |
+| L-196 | applied: no new style sheet/section created; producer patches appended to canonical beat files only, no row-range sheet | 07:28 |
+| L-197 | applied: census by beat FILE incl lettered B082a/B086d/B092b/B094c/B094e/B094i/B094j targets, not collections | 07:28 |
+| L-198 | applied: meta/audit/no-cut OPEN lines stamped non-blocking PLAN-decides in place with outside src (B094c/B094e/B094i) | 07:28 |
+| L-199 | applied: producer cites canonical B*.md:NN only, grep src:src/ in patches =0 gate before commit | 07:28 |
+| mint-open | minted 11 gaps0 0 stale 0 gh planned<=4/5 body from landed diff diffed vs n-368 | 07:28 |
