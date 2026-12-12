@@ -104,6 +104,10 @@
      {
       "layer": "skel-cap-b064",
       "why": "skeleton caption card on black (placeholder)"
+     },
+     {
+      "layer": "b064-void",
+      "why": "computer void background (LAYER-B064-1)"
      }
     ]
    },
@@ -209,6 +213,23 @@
      416.599895
     ],
     "why": "LAYER-B063-1: computer void under B063 (context/B063.md ASSETS CTX-ASSET-B063 row 'computer void background': intake Computer-void-start.png inpainted (render.py:17-19) = assets/computer/void.png, cut 414.133-421.533 near-black void, MISSING under B063; PICTURE composition 'dark void'; b061-065.style.md background = dark void throughout). Reuses asset computer-void (registered b046-050.json), same recipe as b061-void/b060-void. time = beat B063 film [411.055124, 418.733228] - 2.133333 (node clock). B062 has no background yet (LAYER-B062-1 row 3247 waiting-context), so the B062 window stays skeleton black. grade = inverse of root grade hold key 250.17 (still active), same as b061-void."
+   },
+   {
+    "id": "b064-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [1.002004, 0, 0, 0, 0.046593, 0, 0.995124, 0, 0, 0.043387, 0, 0, 0.983961, 0, 0.069664, 0, 0, 0, 1, 0],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     416.599895,
+     424.002603
+    ],
+    "why": "LAYER-B064-1: computer void under B064 (context/B064.md ASSETS CTX-ASSET-B064 row 'computer void background': intake Computer-void-start.png inpainted (render.py:17-19) = assets/computer/void.png, cut bg RGB (0,4,8)@422.5, MISSING under B064 (0 void keys); PICTURE composition 'dark void'; b061-065.style.md row 12 background = dark void throughout, inherits b056-060 void). Reuses asset computer-void (registered b046-050.json), same recipe as b063-void/b062-void/b061-void. time = beat B064 film [418.733228, 426.135936] - 2.133333 (node clock); starts exactly where b063-void ends (416.599895), so the B063->B064 cut stays one continuous void. grade = inverse of root grade hold key 250.17 (still active, no later key), same as b063-void."
    },
    {
     "id": "skel-cap-b061",
