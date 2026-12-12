@@ -1,0 +1,105 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-022801.json"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 7964685 ledger (2 jobs)",
+  "enqueued_at": 1797060481.0319777
+ },
+ {
+  "job_id": "ATOM-VOID-REGISTER-ONCE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5942.md",
+   "jobs/ctx/5952.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "ATOM-VOID-REGISTER-ONCE done-unreviewed",
+  "enqueued_at": 1797060516.0044897
+ },
+ {
+  "job_id": "0316",
+  "author": "ravi",
+  "files": [
+   "context/B068.md",
+   "jobs/ctx/0316.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B068.md": [
+    0,
+    17272
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797060607.3154547
+ },
+ {
+  "job_id": "0333",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0333.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797060608.5026743
+ },
+ {
+  "job_id": "TLDR-0227",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "jobs/ctx/5953.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B041.md": [
+    49487,
+    50901
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "close 6 B041 gap lines -> B041 plan-ready (gaps 6->0)",
+  "enqueued_at": 1797060624.915916
+ },
+ {
+  "job_id": "SWEEP-0231",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 49,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

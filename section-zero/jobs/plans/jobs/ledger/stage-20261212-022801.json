@@ -1,0 +1,29 @@
+[
+ {
+  "job_id": "SKEL-FIX-B097",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "SKEL-FIX-B097: B097 pace take + gap re-pin",
+  "files": [
+   "system/scenes/section-zero/b095-099.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B097_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "7964685c6cada5a22416b644209d04444456c8a8"
+ },
+ {
+  "job_id": "ATOM-B056-1-X",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "atom/B056: computer-void node b056-void (ATOM-B056-1)",
+  "files": [
+   "system/scenes/section-zero/b056-060.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "7964685c6cada5a22416b644209d04444456c8a8"
+ }
+]
