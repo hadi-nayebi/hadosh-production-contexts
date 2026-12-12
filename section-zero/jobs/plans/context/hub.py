@@ -39,7 +39,7 @@ REGISTRY = [
     ('muse/sz-dashboard', 'DASHBOARD', 'Dashboard Space code + collector. Reads sz-jobs.', 'reads hub; no context of its own'),
     ('muse/sz-noema-ctx', 'HELD', 'Noema shared job docs + patches (N-SHARE 19:29, n-099; grew to 8c45088 21:14).', 'OPEN: integrate jobs/noema-ravi-fix/ into sz-jobs via job 2662, then archive'),
     ('muse/sz-beat-B040', 'HELD', 'B040 build diverged from live.', 'OPEN: merge into sz-next, then archive'),
-    ('muse/sz-beat-B036-parity', 'HELD', 'same commit as sz-next (B036 R2).', 'delete once B037 lands on sz-next (tag archive/muse-sz-beat-B036-parity exists)'),
+    ('muse/sz-beat-B036-parity', 'HELD', 'old B036 R2 snapshot, superseded by sz-next (B037+ landed there 2026-12-11 20:56).', 'archive tag exists; branch delete pending Ravi (condition already met, not same commit as sz-next)'),
     ('archive/', 'ARCHIVE TAG', 'retired branches kept as tags (BRANCHES-2025, 117 deleted).', 'read-only history'),
     ('section-zero/', 'CHATGPT ORIGINAL', "ChatGPT/Codex's original build. Never push.", 'source to read, never write'),
 ]
@@ -244,7 +244,7 @@ def build():
     w('| `muse/sz-next` | Staging for ALL video work: parity, skeletons, atoms, assets, player | EXECUTE jobs, one at a time per file, serialized commits |')
     w('| `muse/sz-jobs` | Context + job files (this hub) | every job, through the single pusher |')
     w('')
-    w('Plus `muse/sz-dashboard` (Dashboard Space mirror, Dashboard chat only). Rules: never create a per-beat, per-fix or per-lane branch; old branches are kept as tags `archive/<branch-with-dashes>` and deleted. Held for now: `muse/sz-beat-B040` (merge into sz-next), `muse/sz-noema-ctx` (integration job 2662), `muse/sz-beat-B036-parity` (same commit as sz-next; delete once B037 lands on sz-next).')
+    w('Plus `muse/sz-dashboard` (Dashboard Space mirror, Dashboard chat only). Rules: never create a per-beat, per-fix or per-lane branch; old branches are kept as tags `archive/<branch-with-dashes>` and deleted. Held for now: `muse/sz-beat-B040` (merge into sz-next), `muse/sz-noema-ctx` (integration job 2662), `muse/sz-beat-B036-parity` (old B036 R2 snapshot superseded by sz-next; archive tag exists, delete pending Ravi).')
     w('')
     w('Jump: [Where everything lives](#where-everything-lives) · [Lanes](#lanes) · [Story spine](#story-spine) · [ARC steps](#per-arc-step) · [Recent](#recent) · [Cross-project](#cross-project)')
     w('')

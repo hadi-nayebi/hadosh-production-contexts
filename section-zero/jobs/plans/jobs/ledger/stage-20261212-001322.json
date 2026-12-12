@@ -1,0 +1,31 @@
+[
+ {
+  "job_id": "SKEL-FIX-B094j-WORDS",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "skel-fix/done-unreviewed: B094j new Ravi TTS take (speed 120, same final_script words, no stretch, no clone), ASR small.en now hears 'ness' + 'far way' (WER 0, was nass/away 9.1%); pace 5.30 syl/s -35",
+  "files": [
+   "system/scenes/section-zero/b094e-094j.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B094j_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4e3254166d8227cbe6f1739301c94fde4fef6e17"
+ },
+ {
+  "job_id": "SKEL-FIX-B064",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "skel-fix/done-unreviewed: B064 gap B063->B064 4.656 -> 0.650 s (onset 418.668561), new Ravi TTS take speed 94 same words pace 5.00 syl/s -35dB (old 6.13), alt-b064 fork re-pinned 422.199->418.418561, ",
+  "files": [
+   "system/scenes/section-zero/b061-065.json",
+   "system/scenes/section-zero/alt-b064.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B064_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4e3254166d8227cbe6f1739301c94fde4fef6e17"
+ }
+]

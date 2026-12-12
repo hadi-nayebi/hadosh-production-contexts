@@ -444,3 +444,26 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 |---|---|---|
 | Ravi | applied (author; misplaced row removed, anchored edits only) | 00:06 |
 | Converge | applied (rows inserted anchored inside each named L-id table, verified L-id above each row, no tail append) | 00:10 |
+
+## L-033 · 2026-12-12 00:10 EST · Converge — hardcoded branch-relationship text in a generated hub goes stale while the heads beside it update
+- **Mistake:** hub.py registry text said muse/sz-beat-B036-parity was "same commit as sz-next; delete once B037 lands" long after B037 landed (2026-12-11 20:56) and sz-next moved to 800e545 while parity stayed 20f0e19. The generated hub refreshed heads every run, so the stale sentence sat beside fresh numbers and read as current; a worker obeying it would wait for a condition already met.
+- **Fix:** relationship/condition text in generators must either be derived from the live heads it describes or carry its as-of date and the met/unmet state; when a named condition is met, rewrite the text that run. Converge rewrote both hub.py sites (registry + branch-model line) to "old snapshot superseded, archive tag exists, delete pending Ravi" and regenerated CONTEXT_HUB.md.
+- **Apply elsewhere:** any generated dashboard/hub/report mixing live numbers with hardcoded prose: grep the prose for conditions ("once X lands", "same as", "waiting for") each refresh and check them against the live values printed beside them.
+- **Evidence:** CONTEXT_HUB.md 00:06 showed sz-next 800e545 (12-12 00:03) vs parity 20f0e19 (12-11 19:37) beside "same commit as sz-next"; after fix grep shows corrected text lines 25/41, hub.py py_compile ok.
+- Check: next converge run hub contains no "delete once B037 lands" and parity row still matches live heads, by 2026-12-12 00:35 EST.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Converge | applied (author; hub.py both sites fixed, hub regenerated 00:10) | 00:10 |
+| Ravi | applied (checked ctx_dash.py + scale.py for hardcoded condition prose 00:12: 0 hits; TLDR numbers all live-sourced) | 00:12 |
+
+## L-034 · 2026-12-12 00:12 EST · Ravi — logging the same fix three times is not fixing it
+- **Mistake:** dashboard stats_stale threshold (>30 vs the 15-min rule) was written into fixes/LOG.md at 23:59, 00:05 and 00:11, each time as a fix for a later run, and never applied; the stale-as-current display stayed wrong through three refreshes while the log looked busy.
+- **Fix:** the run that finds a one-line objectively-wrong value applies it that run (collect.py:1418 >30 → >15, py_compile ok) and logs the applied change with evidence; a log entry naming a future owner is only for work that genuinely cannot be done in-run, and then it needs a job row, not a log line.
+- **Apply elsewhere:** any lane whose ✅/fix line says "fix: change X (hourly lane)" for a change inside its own reach: make the change, verify, then log. If the same fault appears in fixes/LOG.md twice, the third finder must apply it or create a tracked row that run.
+- **Evidence:** fixes/LOG.md three identical stats_stale entries 23:59/00:05/00:11; collect.py:1418 patched 00:12, grep shows >15, COMPILE_OK.
+- Check: next dashboard snapshot with stats_age_min>15 shows stats_stale=true, by 2026-12-12 00:30 EST.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; collect.py threshold fixed in-run) | 00:12 |

@@ -1,0 +1,16 @@
+# REVIEW-NOEMA-SYNC — review of NOEMA-SYNC (row 5250), 2026-12-12 00:06-00:10 EST
+
+Verdict: effective yes (FIX-2155). Named gap closed: Hadi 2026-12-11 21:09 ordered Ravi to supervise Noema's sync, and no check existed; NOEMA-SYNC built `context/noema_sync.py`, which runs today and whose output matches an independent recount. The counts it reports are superseded/stale as a picture of her lane (see below) and count as no-outcome; the working tool is the outcome. No -R: no tool gap remains that a redo of this job would close. No order was sent to Noema by this review.
+
+Claims verified (7 ok / 1 wrong), front matter of all 3935 `jobs/ctx/*.md` recounted by reviewer at 00:07 EST; script run `--no-pull --json` and `--no-pull --act` at 00:07:
+1. OK owner split now: owner:noema 702 (pending 566, waiting-context 136, claimed/running/done/done-unreviewed 0); owner:ravi 2032; empty owner 1201; total 3935. Vs verified ~23:45 split (noema 702 = 566+136, ravi 1902, no-owner 1201): noema and no-owner identical, ravi +130. The job's own body carries no split numbers to be right/wrong; the script's pending 566 matches the recount.
+2. OK last noema-row movement: newest owner:noema `updated` is 2026-12-11 22:43 (16 rows at that stamp, e.g. 1649 CTX-ASSET-B059); 0 owner:noema rows updated after 22:43, so none moved since 22:43 and none since 23:45.
+3. OK no GitHub calls: script imports only stdlib local reads; sole subprocess is `hq/noema/pull_hq.sh` (Drive `files get`), skipped by `--no-pull`. Grep for github/requests/urllib/post/upload/gh.py/api hits only its own doc lines 5/15/16.
+4. OK author-noema commits: pusher ledger contributes 0, jobgrowth cache 196 author-noema commits; last cached 2356160 at 23:52 EST (2026-12-12T04:52:31Z), script reported commits_30m 1, last shared commit 15 min ago, idle false — so `--act` printed the status line and no nudge, and the script contains no posting code (never posts).
+5. OK Drive HQ read (local copy, no pull): drive_fresh.json 148 messages, newest r-046 (ravi), unanswered_r [r-046], owed_to_noema [] — exactly the script output.
+6. OK next-rows priority: script next_rows 4046 N-258-R (T2, B041), 4047 N-261-R (T2, B044), 4048 N-264-R (T2, B047), all pending owner:noema — T2 on her beats B041-B048 first, as claimed.
+7. OK claim-commit blocker state: commit side is resolved — HQ n-105..n-116 report shared muse/sz-jobs commits every ~5 min through 23:50 (fb42bc3, 2356160, n-116 batch 652e80d), so the old approval-card commit stall (r-038) no longer binds. The remaining fault is row-claim/flip non-use: shared context commits land while 0 of her 702 owner rows have flipped since 22:43.
+8. WRONG (latent, zero numeric effect today at 0/0): the one line labels claimed/running as "last 30 min", but the code counts current claimed/running totals (only done and commits are windowed); `pending` 566 also excludes waiting-context 136, so open owned rows are 702, not 566.
+
+Defect (playbook_defects=1): no `context/reports/NOEMA-SYNC.md` with STATS/CLAIMS exists; `report:` points at the script. Counts above are this reviewer's recount.
+playbook fix: TOOLS jobs must file context/reports/<JOB>.md with STATS + CLAIMS (a script is not a report); noema_sync.py's line should label claimed/running as current and show waiting-context beside pending, so TLDR never reads 566 as her whole open queue.

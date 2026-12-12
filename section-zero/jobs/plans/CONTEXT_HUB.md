@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-12 00:06 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 00:06 EST.
+Updated 2026-12-12 00:10 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 00:06 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **124** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **3931** files — done 796 · to review 200 · running 15 · pending 1164 · deferred 1132 · done-skip 1 · duplicate 10 · machine-checked 16 · skipped 200 · waiting-context 374 · waiting-hadi 23
+- Jobs: **3933** files — done 798 · to review 201 · running 14 · pending 1164 · deferred 1132 · done-skip 1 · duplicate 10 · machine-checked 16 · skipped 200 · waiting-context 374 · waiting-hadi 23
 - Ready to plan: **15 / 124** beats · average completeness 40.4%
 - Noema findings folded in: 102 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -22,7 +22,7 @@ BRANCHES-2025 (Hadi 2026-12-11 20:24: no random branches). Three long-lived Sect
 | `muse/sz-next` | Staging for ALL video work: parity, skeletons, atoms, assets, player | EXECUTE jobs, one at a time per file, serialized commits |
 | `muse/sz-jobs` | Context + job files (this hub) | every job, through the single pusher |
 
-Plus `muse/sz-dashboard` (Dashboard Space mirror, Dashboard chat only). Rules: never create a per-beat, per-fix or per-lane branch; old branches are kept as tags `archive/<branch-with-dashes>` and deleted. Held for now: `muse/sz-beat-B040` (merge into sz-next), `muse/sz-noema-ctx` (integration job 2662), `muse/sz-beat-B036-parity` (same commit as sz-next; delete once B037 lands on sz-next).
+Plus `muse/sz-dashboard` (Dashboard Space mirror, Dashboard chat only). Rules: never create a per-beat, per-fix or per-lane branch; old branches are kept as tags `archive/<branch-with-dashes>` and deleted. Held for now: `muse/sz-beat-B040` (merge into sz-next), `muse/sz-noema-ctx` (integration job 2662), `muse/sz-beat-B036-parity` (old B036 R2 snapshot superseded by sz-next; archive tag exists, delete pending Ravi).
 
 Jump: [Where everything lives](#where-everything-lives) · [Lanes](#lanes) · [Story spine](#story-spine) · [ARC steps](#per-arc-step) · [Recent](#recent) · [Cross-project](#cross-project)
 
@@ -38,7 +38,7 @@ Jump: [Where everything lives](#where-everything-lives) · [Lanes](#lanes) · [S
 | `muse/sz-dashboard` | DASHBOARD | Dashboard Space code + collector. Reads sz-jobs. | 12-11 22:44 `28e1212` | reads hub; no context of its own |
 | `muse/sz-noema-ctx` | HELD | Noema shared job docs + patches (N-SHARE 19:29, n-099; grew to 8c45088 21:14). | 12-11 21:14 `8c45088` | OPEN: integrate jobs/noema-ravi-fix/ into sz-jobs via job 2662, then archive · last check: 836 text files only here (e.g. JOB-B011-015.md, JOB-B016-020.md, JOB-B021-025.md), 349 older copies of files sz-jobs has |
 | `muse/sz-beat-B040` | HELD | B040 build diverged from live. | 12-11 11:05 `6bcf6c5` | OPEN: merge into sz-next, then archive |
-| `muse/sz-beat-B036-parity` | HELD | same commit as sz-next (B036 R2). | 12-11 19:37 `20f0e19` | delete once B037 lands on sz-next (tag archive/muse-sz-beat-B036-parity exists) |
+| `muse/sz-beat-B036-parity` | HELD | old B036 R2 snapshot, superseded by sz-next (B037+ landed there 2026-12-11 20:56). | 12-11 19:37 `20f0e19` | archive tag exists; branch delete pending Ravi (condition already met, not same commit as sz-next) |
 | `section-zero/opening-1d` | CHATGPT ORIGINAL | ChatGPT/Codex's original build. Never push. | 12-10 22:23 `2b5818d` | source to read, never write |
 
 Other branches (90): OTHER 89 · CHATGPT ORIGINAL 1. Build/tool branches hold video work, not context; what they mean for a beat is written in its beat file.
@@ -94,7 +94,7 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 | 7 | Boatness | B055–B055 | 1/1 | 44 | 0 | 0 | REVIEW-PLAN-VERT-B052-B055 (23:29) |
 | 8 | Back to local space · purpose | B056–B064 | 9/9 | 32 | 0 | 40 | REVIEW-SKEL-FIX-B059 (04:36) |
 | 9 | House tour | B065–B077 | 12/12 | 32 | 0 | 66 | SKEL-FIX-B066 (00:06) |
-| 10 | Sphere | B078–B082c | 9/9 | 31 | 0 | 16 | REVIEW-SKEL-FIX-B082b-WORDS (00:06) |
+| 10 | Sphere | B078–B082c | 9/9 | 31 | 0 | 16 | SKEL-FIX-B082b-WORDS (00:07) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 11 | 0 | 1 | ALT-ADD-B082d (22:49) |
 | 12 | Language space | B083–B094 | 17/17 | 24 | 0 | 32 | SKEL-FIX-B086a-WORDS (00:05) |
 | 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 36 | 0 | 22 | REVIEW-CTX-W-B094c (23:33) |
@@ -133,15 +133,15 @@ Last 20 commits on sz-jobs (cached 2026-12-12 00:06 EST):
 Recently finished locally:
 
 - 04:36 REVIEW-SKEL-FIX-B059 (B059, done)
-- 00:06 NOEMA-SYNC (ALL, done)
+- 00:10 NOEMA-SYNC (ALL, done)
+- 00:10 REVIEW-LAYERED-SKEL-PUSH (ALL-SKEL, done)
+- 00:08 TLDR-0005-HQ-ACK (ALL, done-unreviewed)
+- 00:07 SKEL-FIX-B082b-WORDS (B082b, done)
+- 00:07 MANIFESTO-0000 (ALL, done-unreviewed)
 - 00:06 REVIEW-ALT-ADD-B064-LANDING (B064, done)
 - 00:05 TX-SETUP (ALL, done)
 - 00:05 SKEL-FIX-B063 (B063, done)
 - 00:05 SKEL-FIX-B086a-WORDS (B086a, done)
-- 00:05 REVIEW-TX-SETUP (ALL, done)
-- 00:03 MANIFESTO-2100 (ALL, done)
-- 00:03 SKEL-FIX-B073-WORDS (B073, done-unreviewed)
-- 00:03 REVIEW-ALT-ADD-B060-LANDING (B060, done)
 
 ## Cross-project
 
