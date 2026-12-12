@@ -1,0 +1,149 @@
+[
+ {
+  "job_id": "MANIFESTO-0500",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B060.md",
+   "context/B061.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6146.md",
+   "manifesto/20261212-05.md"
+  ],
+  "lines_added": 89,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B001.md": [
+    26762,
+    26972
+   ],
+   "B060.md": [
+    21418,
+    21418
+   ],
+   "B061.md": [
+    22049,
+    22260
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 05:00: 3 gap closures B001/B060/B061, L-164",
+  "enqueued_at": 1797069675.0124896
+ },
+ {
+  "job_id": "SKEL-FIX-MUSIC-JOIN-LEVELS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6043.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "verify/done: review 6043",
+   "verify/done: review 6043"
+  ],
+  "stage": "verify",
+  "status": "done",
+  "what": "review 6043",
+  "enqueued_at": 1797069691.5344942
+ },
+ {
+  "job_id": "ATOM-B017-B020-PULSE-SYNC",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6142.md",
+   "knowledge/obs/sync_census.py"
+  ],
+  "lines_added": 30,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: B017/B020 pulse sync",
+   "execute/done-unreviewed: B017/B020 pulse sync (text fix)"
+  ],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B017/B020 pulse sync (strip stray line)",
+  "enqueued_at": 1797069695.8076742
+ },
+ {
+  "job_id": "SKEL-B059",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3228.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "review: effective yes",
+  "enqueued_at": 1797069769.0244503
+ },
+ {
+  "job_id": "SKEL-B060",
+  "author": "ravi",
+  "files": [
+   "context/B060.md",
+   "jobs/ctx/3234.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "review: effective yes",
+  "enqueued_at": 1797069769.4986231
+ },
+ {
+  "job_id": "TX-B044",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5168.md",
+   "jobs/ctx/6147.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "xchk 5168",
+  "enqueued_at": 1797069777.317108
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-050316.json"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch af964e8 ledger (2 jobs)",
+  "enqueued_at": 1797069796.1447158
+ },
+ {
+  "job_id": "SYNC-MERGE-0504",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6136.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]

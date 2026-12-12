@@ -1,0 +1,28 @@
+[
+ {
+  "job_id": "ATOM-B010-PULSE-SYNC",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B010 pulse to onset \u221220 ms",
+  "files": [
+   "system/scenes/section-zero/b006-010.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "af964e8b3387d665034e9f7cc3814f9e44a512a4"
+ },
+ {
+  "job_id": "ATOM-B017-B020-PULSE-SYNC",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B017/B020 pulses to playing take",
+  "files": [
+   "system/scenes/section-zero/b016-020.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "af964e8b3387d665034e9f7cc3814f9e44a512a4"
+ }
+]

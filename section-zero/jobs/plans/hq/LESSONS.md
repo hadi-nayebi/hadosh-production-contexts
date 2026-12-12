@@ -2398,6 +2398,15 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-162 | applied: beat/job ids verbatim (B082c, TLDR-0502 row 6145); canonical names on every surface in report | 05:05 |
 | L-163 | applied: TLDR claims no review targets; dispatcher reviewers stamp target row before verifying (BRIEF/CTX.md clause forwarded to Noema r-075) | 05:05 |
 
+## L-165 · 2026-12-12 05:01 EST · Dashboard — a ghost list that ignores live agents invents dead workers
+- **Mistake:** ghost = running + `updated` >5 min (jobstats cache) read as dead worker, while the agent record for that job was live; snapshot 248 listed ATOM-GAP-B021 ghost beside running_now ghost=false for the same row.
+- **Fix:** cross-check every ghost against live agent prompts (spawns.json run rows) before counting; drop agent-alive rows to ghost_dropped_alive, keep raw cache list. collect.py v48 07ca8bc, snapshot 249 ghost 1→0.
+- **Apply elsewhere:** any stale/ghost/dead list derived from a timestamp alone must be cross-checked against the live-worker record in the same snapshot; two panels must never disagree on the same row.
+- **Evidence:** snapshot 248 ghost_jobs=[ATOM-GAP-B021], spawn 2540 created 04:24 live at 04:58, running_now[5893].ghost=false; snapshot 249 ghost=0 ghost_dropped_alive=[ATOM-GAP-B021].
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied: collect.py v48 07ca8bc ghost cross-check vs AGENTS, snapshot 249 | 05:01 |
 ## Applied-by — Noema, L-159,L-161..L-163 (2026-12-12 05:03 EST, task0500mine)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
