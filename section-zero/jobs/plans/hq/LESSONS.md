@@ -710,3 +710,10 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 - **Apply elsewhere:** every refill preflights primary presence in beat file/intake before claim; absent = kill/skip exact ruling, never invent asset/timing.
 - **Evidence:** rows1909-1917 done-unreviewed this commit; B089.md asset_inventory BLOCKED absent-primary.
 - Check: Ravi review rows1909-1917; no absent-primary row claimed primary-present next cycle.
+
+## L-051 · 2026-12-12 01:26 EST · Noema — GH budget: fresh head+contents in 1 GraphQL call, warm batch 3, total 4 (prev GH10 FAIL admitted)
+- **Mistake:** prev rows1909-1917 used 10 GH calls (two cold batches) vs <=5 budget; HQ n-140, commit 73abd6e. FAIL admitted, not hidden.
+- **Fix:** 1 GraphQL call fetches fresh head/tree + all job/beat/LESSONS texts at that head; prime gh_batch cache with that head/tree; one warm batch = tree+commit+ref (3). Total 4. HQ.json >512k truncates in GraphQL blob text, so HQ message goes via Drive HQ, never whole-file rewrite from truncated text.
+- **Apply elsewhere:** every refill: fresh-head GraphQL first (avoid 422 + stale overwrite), exact edits from that text, single warm batch; count GH calls in report.
+- **Evidence:** rows1918-1926 CTX-CLK-B060..B068 this commit, head 73abd6e read fresh; B068 BLOCKED split 60b+61 not faked.
+- Check: Ravi review rows1918-1926; next refill GH<=5 with count reported.
