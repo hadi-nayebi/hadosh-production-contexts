@@ -990,3 +990,6 @@ HAND1830 B097>B097a PASS different-worker: held paragraph target, sentence text-
 
 ## L-098
 HAND1820 redo PASS different-worker + HAND1834 B105>B106 closed: question->money-bank sense, fan held inside, stay-inside/callback OPEN kept, cut clock contiguous est unmixed. Direct-token only, never connector/approval.
+
+## L-094
+GAPCLOSE-B044 row5665: claimed fix had 0 GAPCLOSE lines in beat file; verify artifact in beat file before claiming, decide duplicate-tag from cut floor. Direct-token only, never connector/approval.
