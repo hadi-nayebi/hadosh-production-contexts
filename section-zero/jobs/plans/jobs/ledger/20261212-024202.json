@@ -1,0 +1,230 @@
+[
+ {
+  "job_id": "SKEL-CAP-FIX-B046-PLUS",
+  "author": "ravi",
+  "files": [
+   "context/B047.md",
+   "context/B048.md",
+   "context/B050.md",
+   "context/B073.md",
+   "context/B074.md",
+   "context/B075.md",
+   "context/B075a.md",
+   "context/B076.md",
+   "context/B077.md",
+   "context/B079.md"
+  ],
+  "lines_added": 68,
+  "lines_removed": 34,
+  "beat_bytes": {
+   "B047.md": [
+    34860,
+    36870
+   ],
+   "B048.md": [
+    36019,
+    37673
+   ],
+   "B050.md": [
+    42221,
+    44809
+   ],
+   "B073.md": [
+    20621,
+    20851
+   ],
+   "B074.md": [
+    22879,
+    23109
+   ],
+   "B075.md": [
+    29002,
+    29232
+   ],
+   "B075a.md": [
+    28358,
+    28359
+   ],
+   "B076.md": [
+    29693,
+    31433
+   ],
+   "B077.md": [
+    31274,
+    33146
+   ],
+   "B079.md": [
+    16446,
+    16446
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "79 skel-caps B046-B109 back to back on voice clock, landed 00ee71f",
+  "enqueued_at": 1797061111.1519983
+ },
+ {
+  "job_id": "SYNC-0231",
+  "author": "ravi",
+  "files": [
+   "context/branchsync.py",
+   "jobs/ctx/5965.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "tools/done: merge-before-push + pull-down (branchsync.py)",
+  "enqueued_at": 1797061243.6572685
+ },
+ {
+  "job_id": "RELAND-0240",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "context/B042.md",
+   "context/B043.md",
+   "context/B044.md",
+   "context/B047.md",
+   "context/B048.md",
+   "jobs/ctx/5966.md"
+  ],
+  "lines_added": 84,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B041.md": [
+    50901,
+    55258
+   ],
+   "B042.md": [
+    50080,
+    53449
+   ],
+   "B043.md": [
+    49583,
+    52124
+   ],
+   "B044.md": [
+    47816,
+    52187
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "context/done: re-land Noema GAPCLOSE 5662-5669 + TX 5165-5168 in B041-B048 verbatim from 29067138/f67966d9",
+  "enqueued_at": 1797061243.9791806
+ },
+ {
+  "job_id": "LESSON-0240",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/5967.md"
+  ],
+  "lines_added": 184,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "hq/done: L-116 merge-before-push + pull-down",
+  "enqueued_at": 1797061244.334488
+ },
+ {
+  "job_id": "STD-B023",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2163.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review STD-B023",
+  "enqueued_at": 1797061250.2369778
+ },
+ {
+  "job_id": "STD-B024",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2164.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review STD-B024",
+  "enqueued_at": 1797061263.5290704
+ },
+ {
+  "job_id": "RECIPE-HADI-B058",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3027.md",
+   "jobs/ctx/5968.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "REVIEW 3027 effective=no: claimed 5 HADI rows absent from B058.md (ledger +280B only), gaps[2] false closure; redo 5968",
+  "enqueued_at": 1797061267.4391212
+ },
+ {
+  "job_id": "ATOM-B056-1-FIXGRADE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5962.md",
+   "jobs/ctx/5973.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "pending",
+  "what": "dispatcher E: row 5973 (b056-void grade) + 5962 waits on 5954",
+  "enqueued_at": 1797061271.0760643
+ },
+ {
+  "job_id": "ATOM-B059-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3656.md",
+   "jobs/ctx/5972.md",
+   "plan/atoms/ATOM-B059-1.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN ATOM-B059-1: b059-void node (reuse computer-void) under B059 caption; EXEC row 5972",
+  "enqueued_at": 1797061271.9372985
+ },
+ {
+  "job_id": "SYNC-MERGE-0242",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5954.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]

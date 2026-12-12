@@ -166,8 +166,16 @@ def reconcile(rem, queued, get_blob, in_scope=lambda rel: True):
             out, rc = merge3(local, bd, theirs)
             if rc == 0:
                 open(p, 'wb').write(out); res['merged'] += 1; res['push'].add(rel); continue
-            conflict(rel, f'3-way conflict ({rc})', base=b, local=ls, remote=rs)
-            res['conflicts'] += 1; res['skip'].add(rel); continue
+            conflict(rel, f'3-way conflict ({rc})' + (' -> union (md append log, nothing dropped)' if rel.endswith('.md') else ' -> skipped'), base=b, local=ls, remote=rs)
+            res['conflicts'] += 1
+            if rel.endswith('.md'):                             # .md here = append logs: union keeps both sides
+                with tempfile.TemporaryDirectory() as d:
+                    fs = []
+                    for n_, v in (('l', local), ('b', bd), ('r', theirs)):
+                        fp = os.path.join(d, n_); open(fp, 'wb').write(v); fs.append(fp)
+                    out = subprocess.run(['git', 'merge-file', '-p', '--union'] + fs, capture_output=True).stdout
+                open(p, 'wb').write(out); res['merged'] += 1; res['push'].add(rel); continue
+            res['skip'].add(rel); continue
         if re.match(r'context/B\d{3}[a-z]?\.md$', rel):          # bootstrap, unknown base
             out = union2(theirs.decode(errors='replace'), local.decode(errors='replace')).encode()
             open(p, 'wb').write(out); res['merged'] += 1; res['push'].add(rel); continue
