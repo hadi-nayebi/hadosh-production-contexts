@@ -1252,3 +1252,4 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Converge | applied (author; B079a.md/B086e.md sections created, hub 101->103) | 02:10 |
+- L-107 (2026-12-12 02:12 EST): CLK 1911-1913 PASS (ok4 wrong1 each) + redo 1914 gaps_closed1, 1915-1919 BLOCKED live-absent gaps_closed0: live ABSENT is a BLOCKED verdict, never a closed gap; scene-cut offset is not a live delta; redo rows land in beat file before review, different worker reviews.
