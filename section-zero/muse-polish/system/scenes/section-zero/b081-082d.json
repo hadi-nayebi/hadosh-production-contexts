@@ -7,8 +7,8 @@
   {
    "id": "B081",
    "unit": "U06",
-   "start": 528.510667,
-   "end": 534.2785,
+   "start": 529.231719,
+   "end": 534.999552,
    "arc": "ARC-10",
    "written": {
     "narration": "Wood and stone come from nature. We make houses and bricks. Size and speed give us ways to describe things."
@@ -32,8 +32,8 @@
   {
    "id": "B082",
    "unit": "U06",
-   "start": 534.2785,
-   "end": 539.902334,
+   "start": 534.999552,
+   "end": 540.623386,
    "arc": "ARC-10",
    "written": {
     "narration": "Patrol, sport, and transport cluster together, too. Each describes something people do."
@@ -57,8 +57,8 @@
   {
    "id": "B082a",
    "unit": "U06",
-   "start": 539.902334,
-   "end": 547.625709,
+   "start": 540.623386,
+   "end": 548.346761,
    "arc": "ARC-10",
    "written": {
     "narration": "Some steps work all across the ball. Among people, the step from man to woman also takes brother to sister, and even king to queen."
@@ -82,8 +82,8 @@
   {
    "id": "B082b",
    "unit": "U06",
-   "start": 547.625709,
-   "end": 554.478125,
+   "start": 548.346761,
+   "end": 555.199177,
    "arc": "ARC-10",
    "written": {
     "narration": "Other steps do the same: among things people make, boat to boats; among things people do, sail becomes sailed."
@@ -107,8 +107,8 @@
   {
    "id": "B082c",
    "unit": "U06",
-   "start": 554.478125,
-   "end": 559.076333,
+   "start": 555.199177,
+   "end": 559.797385,
    "arc": "ARC-10",
    "written": {
     "narration": "Each step is one direction, shared by many pairs of words, all over the ball."
@@ -132,8 +132,8 @@
   {
    "id": "B082d",
    "unit": "U06",
-   "start": 559.076333,
-   "end": 565.624667,
+   "start": 559.797385,
+   "end": 566.345719,
    "arc": "ARC-11",
    "written": {
     "narration": "Let's thin it out. Hundreds of thousands of arrows, then just a handful: boat, houseboat, house."
@@ -168,8 +168,8 @@
      720
     ],
     "time": [
-     526.377334,
-     563.491334
+     527.098386,
+     564.212386
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -184,8 +184,8 @@
      720
     ],
     "time": [
-     526.75973,
-     532.395167
+     527.480782,
+     533.116219
     ],
     "why": "SKEL-B081: caption card = the approved words, on black, until picture layers land."
    },
@@ -200,8 +200,8 @@
      720
     ],
     "time": [
-     532.395167,
-     538.019001
+     533.116219,
+     538.740053
     ],
     "why": "SKEL-B082: caption card = the approved words, on black, until picture layers land."
    },
@@ -216,8 +216,8 @@
      720
     ],
     "time": [
-     538.019001,
-     545.742376
+     538.740053,
+     546.463428
     ],
     "why": "SKEL-B082a: caption card = the approved words, on black, until picture layers land."
    },
@@ -232,8 +232,8 @@
      720
     ],
     "time": [
-     545.742376,
-     552.594792
+     546.463428,
+     553.315844
     ],
     "why": "SKEL-B082b: caption card = the approved words, on black, until picture layers land."
    },
@@ -248,8 +248,8 @@
      720
     ],
     "time": [
-     552.594792,
-     557.193
+     553.315844,
+     557.914052
     ],
     "why": "SKEL-B082c: caption card = the approved words, on black, until picture layers land."
    },
@@ -264,8 +264,8 @@
      720
     ],
     "time": [
-     557.193,
-     563.741334
+     557.914052,
+     564.462386
     ],
     "why": "SKEL-B082d: caption card = the approved words, on black, until picture layers land."
    }
@@ -339,8 +339,8 @@
     "id": "voice-b081",
     "asset": "ravi-b081",
     "time": [
-     528.893063,
-     534.050021
+     529.614115,
+     534.771073
     ],
     "gain": 0.891,
     "why": "B081 line, Ravi placeholder re-take (SKEL-FIX-B081 row 5335, pace 4.19->4.95 syl/s), onset = B080 speech end + 0.650 s gap. Gain = -1 dB rule.",
@@ -354,8 +354,8 @@
     "id": "voice-b082",
     "asset": "ravi-b082",
     "time": [
-     534.5285,
-     540.029375
+     535.249552,
+     540.750427
     ],
     "gain": 0.891,
     "why": "B082 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -369,8 +369,8 @@
     "id": "voice-b082a",
     "asset": "ravi-b082a",
     "time": [
-     540.152334,
-     547.362126
+     540.873386,
+     548.083178
     ],
     "gain": 0.891,
     "why": "B082a line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -384,8 +384,8 @@
     "id": "voice-b082b",
     "asset": "ravi-b082b",
     "time": [
-     547.875709,
-     554.228584
+     548.596761,
+     554.949636
     ],
     "gain": 0.891,
     "why": "B082b line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -399,8 +399,8 @@
     "id": "voice-b082c",
     "asset": "ravi-b082c",
     "time": [
-     554.728125,
-     558.85875
+     555.449177,
+     559.579802
     ],
     "gain": 0.891,
     "why": "B082c line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -414,8 +414,8 @@
     "id": "voice-b082d",
     "asset": "ravi-b082d",
     "time": [
-     559.326333,
-     564.175375
+     560.047385,
+     564.896427
     ],
     "gain": 0.891,
     "why": "B082d line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",

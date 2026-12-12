@@ -28,7 +28,7 @@
   1280,
   720
  ],
- "duration": 803.638667,
+ "duration": 804.359719,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -1085,7 +1085,7 @@
     "B077"
    ],
    "start": 320.007667,
-   "end": 502.025667,
+   "end": 502.746719,
    "theme_rules": {
     "motion_style": "calm, precise vector motion: origin moves back, shafts line up, copies of steps travel to the common origin",
     "entrance_ease": "smooth ease-in-out (no bounce in concept space)",
@@ -1543,8 +1543,8 @@
     "B078",
     "B086e"
    ],
-   "start": 502.025667,
-   "end": 616.955667,
+   "start": 502.746719,
+   "end": 617.676719,
    "theme_rules": {
     "motion_style": "calm vector motion; families regroup; language neighbourhoods grow from a shared origin",
     "entrance_ease": "smooth ease-in-out",
@@ -1809,8 +1809,8 @@
     "B087",
     "B094j"
    ],
-   "start": 616.955667,
-   "end": 720.296667,
+   "start": 617.676719,
+   "end": 721.017719,
    "theme_rules": {
     "motion_style": "panel-based: word chips combine, arrows fan and sum",
     "entrance_ease": "unspecified in sources",
@@ -1971,8 +1971,8 @@
     "B095",
     "B109"
    ],
-   "start": 720.296667,
-   "end": 803.638667,
+   "start": 721.017719,
+   "end": 804.359719,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -15311,7 +15311,7 @@
     "at": 617.7343,
     "xfade_beats": 2,
     "seam": 0.167,
-    "why": "anchor: bar 9 on B087 (616.956 s, downbeat +0.779 s) - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section"
+    "why": "anchor: bar 9 on B087 (617.677 s, downbeat +0.058 s) - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section"
    },
    {
     "bars": [
@@ -15321,7 +15321,7 @@
     "at": 720.0968,
     "xfade_beats": 2,
     "seam": -0.253,
-    "why": "anchor: bar 45 on B095 (720.297 s, downbeat -0.200 s) - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
+    "why": "anchor: bar 45 on B095 (721.018 s, downbeat -0.921 s) - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
    },
    {
     "bars": [
@@ -15331,13 +15331,13 @@
     "at": 783.6321,
     "xfade_beats": 2,
     "seam": -0.197,
-    "why": "anchor: bar 69 on (end) (803.639 s, downbeat -20.007 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
+    "why": "anchor: bar 69 on (end) (804.360 s, downbeat -20.728 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 803.639,
+   "end_s": 804.36,
    "closing_downbeat_s": 804.81
   }
  },

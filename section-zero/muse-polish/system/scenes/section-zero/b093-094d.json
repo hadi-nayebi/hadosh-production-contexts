@@ -6,8 +6,8 @@
   {
    "id": "B093",
    "unit": "U07",
-   "start": 650.189667,
-   "end": 658.638667,
+   "start": 650.910719,
+   "end": 659.359719,
    "arc": "ARC-12",
    "written": {
     "narration": "Now give the vessel a different job. A vessel made to store water. Same vessel, same water. This time we're describing a container."
@@ -31,8 +31,8 @@
   {
    "id": "B094",
    "unit": "U07",
-   "start": 658.638667,
-   "end": 664.014667,
+   "start": 659.359719,
+   "end": 664.735719,
    "arc": "ARC-12",
    "written": {
     "narration": "That's the calculator again. Change what goes in, and the direction that comes out changes."
@@ -56,8 +56,8 @@
   {
    "id": "B094a",
    "unit": "U07",
-   "start": 664.014667,
-   "end": 668.848667,
+   "start": 664.735719,
+   "end": 669.569719,
    "arc": "ARC-13",
    "written": {
     "narration": "Back to our ball. This time, give every arrow its length back, and it bursts open."
@@ -81,8 +81,8 @@
   {
    "id": "B094b",
    "unit": "U07",
-   "start": 668.848667,
-   "end": 675.202667,
+   "start": 669.569719,
+   "end": 675.923719,
    "arc": "ARC-13",
    "written": {
     "narration": "Some directions hold whole categories of finer directions inside them, and their tips lead on to others."
@@ -106,8 +106,8 @@
   {
    "id": "B094c",
    "unit": "U07",
-   "start": 675.202667,
-   "end": 679.543667,
+   "start": 675.923719,
+   "end": 680.264719,
    "arc": "ARC-13",
    "written": {
     "narration": "The deeper you go into a category, the more directions there are."
@@ -131,8 +131,8 @@
   {
    "id": "B094d",
    "unit": "U07",
-   "start": 679.543667,
-   "end": 684.544667,
+   "start": 680.264719,
+   "end": 685.265719,
    "arc": "ARC-13",
    "written": {
     "narration": "It's a sketch: each category gets its own starting point. A real model uses one."
@@ -167,8 +167,8 @@
      720
     ],
     "time": [
-     648.056334,
-     682.411334
+     648.777386,
+     683.132386
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -183,8 +183,8 @@
      720
     ],
     "time": [
-     648.306334,
-     656.755334
+     649.027386,
+     657.476386
     ],
     "why": "SKEL-B093: caption card = the approved words, on black, until picture layers land."
    },
@@ -199,8 +199,8 @@
      720
     ],
     "time": [
-     656.755334,
-     662.131334
+     657.476386,
+     662.852386
     ],
     "why": "SKEL-B094: caption card = the approved words, on black, until picture layers land."
    },
@@ -215,8 +215,8 @@
      720
     ],
     "time": [
-     662.131334,
-     666.965334
+     662.852386,
+     667.686386
     ],
     "why": "SKEL-B094a: caption card = the approved words, on black, until picture layers land."
    },
@@ -231,8 +231,8 @@
      720
     ],
     "time": [
-     666.965334,
-     673.319334
+     667.686386,
+     674.040386
     ],
     "why": "SKEL-B094b: caption card = the approved words, on black, until picture layers land."
    },
@@ -247,8 +247,8 @@
      720
     ],
     "time": [
-     673.319334,
-     677.660334
+     674.040386,
+     678.381386
     ],
     "why": "SKEL-B094c: caption card = the approved words, on black, until picture layers land."
    },
@@ -263,8 +263,8 @@
      720
     ],
     "time": [
-     677.660334,
-     682.661334
+     678.381386,
+     683.382386
     ],
     "why": "SKEL-B094d: caption card = the approved words, on black, until picture layers land."
    }
@@ -338,8 +338,8 @@
     "id": "voice-b093",
     "asset": "ravi-b093",
     "time": [
-     650.439667,
-     658.439125
+     651.160719,
+     659.160177
     ],
     "gain": 0.891,
     "why": "B093 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -353,8 +353,8 @@
     "id": "voice-b094",
     "asset": "ravi-b094",
     "time": [
-     658.888667,
-     663.814459
+     659.609719,
+     664.535511
     ],
     "gain": 0.891,
     "why": "B094 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -368,8 +368,8 @@
     "id": "voice-b094a",
     "asset": "ravi-b094a",
     "time": [
-     664.264667,
-     668.648459
+     664.985719,
+     669.369511
     ],
     "gain": 0.891,
     "why": "B094a line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -383,8 +383,8 @@
     "id": "voice-b094b",
     "asset": "ravi-b094b",
     "time": [
-     669.098667,
-     675.002834
+     669.819719,
+     675.723886
     ],
     "gain": 0.891,
     "why": "B094b line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -398,8 +398,8 @@
     "id": "voice-b094c",
     "asset": "ravi-b094c",
     "time": [
-     675.452667,
-     679.343875
+     676.173719,
+     680.064927
     ],
     "gain": 0.891,
     "why": "B094c line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -413,8 +413,8 @@
     "id": "voice-b094d",
     "asset": "ravi-b094d",
     "time": [
-     679.793667,
-     684.344292
+     680.514719,
+     685.065344
     ],
     "gain": 0.891,
     "why": "B094d line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",

@@ -85,7 +85,7 @@
    "id": "B075",
    "unit": "U05",
    "start": 478.940302,
-   "end": 483.544693,
+   "end": 483.905219,
    "arc": "ARC-9",
    "written": {
     "narration": "The other boats give us steps of their own. Some point toward sport, others toward transport."
@@ -109,8 +109,8 @@
   {
    "id": "B075a",
    "unit": "U05",
-   "start": 483.544693,
-   "end": 488.716667,
+   "start": 483.905219,
+   "end": 489.437719,
    "arc": "ARC-9",
    "written": {
     "narration": "So even inside one category, like boats, smaller directions sort them into kinds."
@@ -146,7 +146,7 @@
     ],
     "time": [
      456.687334,
-     486.583334
+     487.304386
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -210,7 +210,7 @@
     ],
     "time": [
      477.056969,
-     481.66136
+     482.021886
     ],
     "why": "SKEL-B075: caption card = the approved words, on black, until picture layers land."
    },
@@ -225,8 +225,8 @@
      720
     ],
     "time": [
-     481.66136,
-     486.833334
+     482.021886,
+     487.554386
     ],
     "why": "SKEL-B075a: caption card = the approved words, on black, until picture layers land."
    }
@@ -350,11 +350,11 @@
     "id": "voice-b075a",
     "asset": "ravi-b075a",
     "time": [
-     483.794693,
-     488.857693
+     484.155219,
+     489.218219
     ],
     "gain": 0.891,
-    "why": "B075a line, Ravi placeholder (SKEL-FIX-B075a row 5328: new same-words take tts --speed 116, 5.13 syl/s speech-only at -35 dB, lead/trail 0), clip centred between fixed neighbours B075 speech end 483.505219 and B076 onset 489.147167: speech gaps 0.289474 s in/out (0.650 each unreachable in-fragment, needs B076+ shift +0.721 s, separate job); beat start = clip - 0.25. Gain = -1 dB rule.",
+    "why": "B075a line, Ravi placeholder (SKEL-FIX-B075a row 5328: new same-words take tts --speed 116, 5.13 syl/s speech-only at -35 dB, lead/trail 0), clip centred between fixed neighbours B075 speech end 483.505219 and B076 onset 489.147167: speech gaps 0.289474 s in/out (0.650 each unreachable in-fragment, needs B076+ shift +0.721 s, separate job); beat start = clip - 0.25. Gain = -1 dB rule. SKEL-FIX-B075a-R (row 6001, 2026-12-12): clip moved +0.360526 s to [484.155219, 489.218219] so gaps B075->B075a and B075a->B076 are 0.650/0.650 s (-35 dBFS d=0.05); B076+ shifted +0.721052 s across later fragments, alts, units, duration. No re-take, no stretch.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b075a",
