@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""citegate.py - blocking cite check run by jobcommit.py before a commit is queued.
+
+Why (Hadi 2026-12-12 14:06, "improve your checks so you become more effective, not less"):
+the same cite defects regrew after 6+ written rules (L-176, L-182, L-199, L-232, L-265,
+L-272, L-278). A written rule did not hold; this check refuses the commit instead.
+
+Refuses a file when it contains:
+  1. a real invented-prefix cite `src: src/<path>` (not inside backticks);
+  2. a '✅ CLOSED by <id> (<src>)' stamp whose cited files do not exist anywhere
+     we keep sources (basename lookup) - L-249;
+  3. a CLOSED stamp whose only cited files are beat files (sibling-only / own file) - L-256/L-266.
+Hadi's dated chat words, ARC cites, CLOCK.md and timecodes are valid outside sources.
+
+Usage: citegate.py <file>...        exit 0 clean, 5 refused (prints each offending line)
+       citegate.py --scan            report every context/*.md (no refusal)
+"""
+import os, re, sys, glob
+
+HOME = os.path.expanduser('~')
+ROOTS = [HOME + '/workspace/section-zero', HOME + '/workspace/goals/section-zero-polish-through-language-space']
+SRCSRC = re.compile(r'(?<!`)\bsrc:\s*src/[A-Za-z0-9_]')
+STAMP = re.compile(r'✅\s*CLOSED by\s+\S+\s*\((.*)\)')
+FILETOK = re.compile(r'([A-Za-z0-9_][A-Za-z0-9_.\-/]*\.(?:md|py|json|mp4|txt|csv|js|blend|wav|mp3|png|jpg|yaml|yml|html))')
+BEAT = re.compile(r'^B\d{3}[a-z]?\.md$')
+OUTSIDE_WORDS = re.compile(r'hadi-chat|ARC-|timecode|\b\d{1,3}\.\d{1,2}\s*s\b|cut\s+\d|doc[-_ ]comment', re.I)
+_names = None
+
+def names():
+    global _names
+    if _names is None:
+        _names = set()
+        for r in ROOTS:
+            for dp, dn, fn in os.walk(r):
+                dn[:] = [d for d in dn if d not in ('.git', 'node_modules')]
+                _names.update(fn)
+    return _names
+
+def check_text(text):
+    bad = []
+    for n, line in enumerate(text.splitlines(), 1):
+        if SRCSRC.search(line) and 'defect' not in line.lower():
+            bad.append((n, 'invented src: src/ prefix', line))
+        m = STAMP.search(line)
+        if not m:
+            continue
+        src = m.group(1)
+        toks = [os.path.basename(t) for t in FILETOK.findall(src)]
+        missing = [t for t in toks if t not in names()]
+        if missing:
+            bad.append((n, 'cited file does not exist: ' + ', '.join(missing), line))
+        elif toks and all(BEAT.match(t) for t in toks) and not OUTSIDE_WORDS.search(src):
+            bad.append((n, 'sibling/own beat file only, no outside source', line))
+    return bad
+
+def main(argv):
+    if argv[:1] == ['--scan']:
+        tot = 0
+        for f in sorted(glob.glob(os.path.dirname(os.path.abspath(__file__)) + '/*.md')):
+            b = check_text(open(f, errors='replace').read()); tot += len(b)
+            for n, why, _ in b: print(f'{os.path.basename(f)}:{n}: {why}')
+        print('total', tot); return 0
+    refused = 0
+    for f in argv:
+        if not f.endswith('.md') or not os.path.exists(f):
+            continue
+        for n, why, line in check_text(open(f, errors='replace').read()):
+            refused += 1
+            print(f'citegate: {f}:{n}: {why}\n    {line.strip()[:200]}')
+    return 5 if refused else 0
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

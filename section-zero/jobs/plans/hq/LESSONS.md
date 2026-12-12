@@ -2178,3 +2178,13 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | applied: B085 glide decision + B096 pace/gap decisions, recount same run | 14:05 |
+
+## Applied-by — Converge, L-274..L-279 (2026-12-12 14:09 EST, CONVERGE-1405)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-274 | applied: counts labelled with universe (2 resolved rows of 28 exact-duplicate hits scanned across plans/context/B*.md; HQ 610 Drive / 602 local / 611 union); no null beside a count | 14:09 |
+| L-275 | applied: plan-ready quoted only as hub scorer 73/125, never inferred from gaps_open; resolutions claim no plan-ready flip | 14:09 |
+| L-276 | applied: no rows minted this run; GitHub calls counted in one budget (rate_limit 1 + hub refresh 4 = 5/35), jobcommit enqueues locally | 14:09 |
+| L-277 | applied: every cite in new stamps sed-verified at stamp time (CLOCK.md:114-115, HADI_ARC:32, B076-080.md:46, B081.md:24); no LESSONS.md line cites | 14:09 |
+| L-278 | applied: new sections use canonical plans/ paths only; grep 'src: src/' B067.md B077.md = 0/0 | 14:09 |
+| L-279 | applied: governing B067 decision re-checked against measured gaps — 1.45/1.64 s holds are tagged deliberate breath around a question, not a copied frozen still; B077 governing stamp is the later INK decision, not the superseded family-colour copy | 14:09 |

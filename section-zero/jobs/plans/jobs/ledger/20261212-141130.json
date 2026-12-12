@@ -1,0 +1,158 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-140901.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch fd66d20 ledger (1 jobs)",
+  "enqueued_at": 1797102541.0089183
+ },
+ {
+  "job_id": "TLDR-1410",
+  "author": "ravi",
+  "files": [
+   "context/B094g.md",
+   "context/B096.md",
+   "context/B097a.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/7009.md",
+   "jobs/ctx/7010.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "B094g.md": [
+    45898,
+    46716
+   ],
+   "B096.md": [
+    50138,
+    50139
+   ],
+   "B097a.md": [
+    47358,
+    50732
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done-unreviewed: B096 plan-ready, B097a gaps 5->1, B094g gaps 2->0",
+  "enqueued_at": 1797102580.5407445
+ },
+ {
+  "job_id": "CONVERGE-1405",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B067.md",
+   "context/B077.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/7013.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 48,
+  "beat_bytes": {
+   "B067.md": [
+    128539,
+    129148
+   ],
+   "B077.md": [
+    139099,
+    139690
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done-unreviewed: resolve B067 pacing-block duplicate + B077 counts/palette contradiction, lessons L-274..L-279 Converge rows, hub refresh",
+  "enqueued_at": 1797102606.2472486
+ },
+ {
+  "job_id": "SYNC-MERGE-1411",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3145.md",
+   "jobs/ctx/3151.md",
+   "jobs/ctx/3187.md",
+   "jobs/ctx/3205.md",
+   "jobs/ctx/3235.md",
+   "jobs/ctx/3241.md",
+   "jobs/ctx/3253.md",
+   "jobs/ctx/3259.md",
+   "jobs/ctx/3271.md",
+   "jobs/ctx/3284.md",
+   "jobs/ctx/3296.md",
+   "jobs/ctx/3313.md",
+   "jobs/ctx/3361.md",
+   "jobs/ctx/6288.md",
+   "jobs/ctx/6290.md",
+   "jobs/ctx/6292.md",
+   "jobs/ctx/6294.md",
+   "jobs/ctx/6295.md",
+   "jobs/ctx/6757.md",
+   "jobs/ctx/6869.md",
+   "jobs/ctx/6918.md",
+   "jobs/ctx/6927.md",
+   "jobs/ctx/6928.md",
+   "jobs/ctx/6930.md",
+   "jobs/ctx/6931.md",
+   "jobs/ctx/6932.md",
+   "jobs/ctx/6939.md",
+   "jobs/ctx/6940.md",
+   "jobs/ctx/6941.md",
+   "jobs/ctx/6953.md",
+   "jobs/ctx/6955.md",
+   "jobs/ctx/6956.md",
+   "jobs/ctx/6957.md",
+   "jobs/ctx/6976.md",
+   "jobs/ctx/6981.md",
+   "jobs/ctx/6984.md",
+   "jobs/ctx/6986.md",
+   "jobs/ctx/6987.md",
+   "jobs/ctx/6988.md",
+   "jobs/ctx/6989.md",
+   "jobs/ctx/6998.md",
+   "jobs/ctx/6999.md",
+   "jobs/ctx/7000.md",
+   "jobs/ctx/7001.md",
+   "jobs/ctx/7002.md",
+   "jobs/ctx/7003.md",
+   "jobs/ctx/7008.md"
+  ],
+  "lines_added": 73,
+  "lines_removed": 34,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 47 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1411",
+  "author": "ravi",
+  "files": [
+   "context/citegate.py",
+   "context/hub_cache.json",
+   "context/units/unit-01/comic_test/testC/media-generation-last-upload-handles.json",
+   "context/units/unit-01/comic_test/testC/media-generation-testc-p10-1797102500.json",
+   "context/units/unit-01/desc_v3.json"
+  ],
+  "lines_added": 585,
+  "lines_removed": 71,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
