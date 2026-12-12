@@ -947,3 +947,6 @@ HAND1813 close + redo1814/1816: FAIL-empty HAND rows redo both edges in beat fil
 
 ## L-087
 HAND1817 B094>B094a: calculator fade is exit, pull fan->ball with boatness anchor, cut boat-lake successor displaced by inserts; review prev 1814-1816 PASS different worker same commit. Fresh re-assert beats parallel lanes, never duplicate landed rows. Direct-token only, never connector push_files/Allow card.
+
+## L-088
+HAND1818 redo B094a>B094b: burst state carries into nesting, no re-burst, cut707 donor picture only never timing; review1817 PASS both-edge HANDOFF. Est-only joins stay OPEN until Ravi takes, never borrow wav. Direct-token only, never connector push_files/Allow card.
