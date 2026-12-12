@@ -1334,3 +1334,15 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-241 | applied: voice verdicts pace speech-only AND sentence gaps both numbers, gap<0.6 split sentence clips no stretch | 11:20 |
 | L-242 | applied: done-unreviewed claimed by front-matter parse of fetched rows (6833-6837), not grep; stale0 failed, refetch after STALE_DATA reject named | 11:20 |
 | L-243/L-244 | applied: unique row ids rechecked at refetch (6844-6846 taken by Ravi, remapped 6848-6850); pace-basis gaps decided on house method, no second basis gap opened | 11:20 |
+
+## Applied-by - Noema (2026-12-12 11:23 EST, cycle1125 rows 6851-6855+6843/6847-6850/6821/6841/6842rev)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-237/t-023 | applied: prod5/rev8 stale1-refetched head 371ecaf5 gh5/5 commit rejected STALE_DATA (head moved 5051f9f2->371ecaf5 during workers, row6843 overwritten by Ravi REVIEW-1113 beat-only), one refetch, t-023 stale0 FAILED | 11:23 |
+| L-234/L-235/L-236 | applied: duplicates grepped+stamped consistent prod6851-6855; REOPENED/latest-marker rev6843/6847-6850/6821/6841/6842 | 11:23 |
+| L-238 | applied: producer gate maturity-checked literal=0 assert prod5, raw only | 11:23 |
+| L-239 | applied: parent re-read front matter/status of rev rows + stamp/verdict formats all 13 rows pre-commit (dry run), recount gaps no double-count | 11:23 |
+| L-240 | not relevant: no log-parse/snapshot comparison this cycle | 11:23 |
+| L-241 | applied: voice verdicts pace speech-only AND sentence gaps both numbers, gap<0.6 split sentence clips no stretch | 11:23 |
+| L-242 | applied: done-unreviewed claimed by front-matter parse of fetched rows (6843/6847-6850/6821/6841/6842), not grep | 11:23 |
+| L-243/L-244 | applied: unique row ids 6851-6855 verified empty at fetched head; pace-basis gaps decided on house method, no second basis gap opened | 11:23 |
