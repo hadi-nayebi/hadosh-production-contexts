@@ -1020,3 +1020,6 @@ GAPCLOSE-B043 row5664 PASS different-worker ok4 wrong1: rulings on beat gap line
 
 ## L-106
 5669+5665 reviews PASS different-worker: GAPCLOSE section in beat file is the artifact; tick gap line in place too (5669 did, 5665 did not); count closed lines exactly (5665 '5 CLOSED'=4 slip). Direct-token only, never connector/approval.
+
+## L-107
+Review1836 PASS + close1837 CTX-HAND-B108>B109: attention carry -> prediction named plainly, same arrow object, drop step-back-out tail at 6.98s silence, stay inside; placeholder clocks local only, ending OPEN. Direct-token only, never connector push_files/Allow card.
