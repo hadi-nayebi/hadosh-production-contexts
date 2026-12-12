@@ -1011,3 +1011,6 @@ HAND1821-1825 PASS different-worker + HAND1836 B107>B108 closed: river question 
 
 ## L-104
 HAND1834 B105>B106 different-worker review PASS: both-edge HANDOFF verified, OPEN stay-inside/callback kept, cut/est clocks unmixed. Direct-token only, never connector/approval.
+
+## L-105
+5663 review PASS: GAPCLOSE rulings verified from diff d8a4aac1, cites exact in B042.md; inline closure + section = effective. Direct-token only, never connector/approval.
