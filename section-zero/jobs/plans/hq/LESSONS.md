@@ -966,3 +966,6 @@ HAND1830 B097>B097a: hold paragraph target, swap sentences only, prompt adds dir
 
 ## L-094
 HAND1820 redo B094c>B094d: depth fan collapses to semi-origin dots then one solid origin, dashed sketch vs solid, est-only join OPEN until Ravi takes. 1818/1819 already PASS done parallel — cross-check, never duplicate. Direct-token only, never connector push_files/Allow card.
+
+## L-095
+5669 GAPCLOSE-B048: prior done claim had 0 GAPCLOSE lines in beat file (FAIL); ruling must land in-file. CLOCK t0 stands over flash anchor when measured turn (step-0.10) contradicts flash entry; re-anchor PICTURE -0.31s one block, relative offsets preserved. Direct-token only, never connector/Allow card.
