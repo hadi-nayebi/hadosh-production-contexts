@@ -50,6 +50,222 @@
      {
       "layer": "b062-void",
       "why": "computer void background (LAYER-B062-1)"
+     },
+     {
+      "layer": "b062-fan",
+      "why": "LAYER-B062-2 main assets (group): 13-arrow purpose fan, boatness mean, dashed step, houseboat+boatness labels; sources in node whys (context/B062.md PICTURE/ASSETS/EVENTS, b061-065.style.md delta-step row, purpose_return.py/concept_map.py)"
+     },
+     {
+      "layer": "b062-halo",
+      "why": "origin glow at the shared tail: purpose_return.py:116-117 glow radius 124*(1-.8*retreat) = 39 px at code t 90.66 (cut 410.333) x1.3 framing = 51 px; reuses B052 halo asset (reveal.py:39-47 formula, radius 192 px in 387 px image)."
+     },
+     {
+      "layer": "b062-ray-canoe-shaft",
+      "why": "13-arrow purpose fan ray 'canoe' (group sport, purpose_return.py:16,24,120-123 colour BGR->RGB #d679a8); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29"
+     },
+     {
+      "layer": "b062-ray-canoe-head",
+      "why": "arrowhead of b062-ray-canoe (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "layer": "b062-ray-kayak-shaft",
+      "why": "13-arrow purpose fan ray 'kayak' (group sport, purpose_return.py:16,24,120-123 colour BGR->RGB #d679a8); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29"
+     },
+     {
+      "layer": "b062-ray-kayak-head",
+      "why": "arrowhead of b062-ray-kayak (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "layer": "b062-ray-galleon-shaft",
+      "why": "13-arrow purpose fan ray 'galleon' (group transport, purpose_return.py:16,24,120-123 colour BGR->RGB #73d3a7); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes"
+     },
+     {
+      "layer": "b062-ray-galleon-head",
+      "why": "arrowhead of b062-ray-galleon (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "layer": "b062-ray-yacht-shaft",
+      "why": "13-arrow purpose fan ray 'yacht' (group sport, purpose_return.py:16,24,120-123 colour BGR->RGB #d679a8); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29"
+     },
+     {
+      "layer": "b062-ray-yacht-head",
+      "why": "arrowhead of b062-ray-yacht (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "layer": "b062-ray-coracle-shaft",
+      "why": "13-arrow purpose fan ray 'coracle' (group transport, purpose_return.py:16,24,120-123 colour BGR->RGB #73d3a7); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes"
+     },
+     {
+      "layer": "b062-ray-coracle-head",
+      "why": "arrowhead of b062-ray-coracle (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "layer": "b062-ray-longship-shaft",
+      "why": "13-arrow purpose fan ray 'longship' (group patrol, purpose_return.py:16,24,120-123 colour BGR->RGB #5eb7e6); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.p"
+     },
+     {
+      "layer": "b062-ray-longship-head",
+      "why": "arrowhead of b062-ray-longship (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "layer": "b062-ray-carrack-shaft",
+      "why": "13-arrow purpose fan ray 'carrack' (group transport, purpose_return.py:16,24,120-123 colour BGR->RGB #73d3a7); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes"
+     },
+     {
+      "layer": "b062-ray-carrack-head",
+      "why": "arrowhead of b062-ray-carrack (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "layer": "b062-ray-trireme-shaft",
+      "why": "13-arrow purpose fan ray 'trireme' (group patrol, purpose_return.py:16,24,120-123 colour BGR->RGB #5eb7e6); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py"
+     },
+     {
+      "layer": "b062-ray-trireme-head",
+      "why": "arrowhead of b062-ray-trireme (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "layer": "b062-ray-speedboat-shaft",
+      "why": "13-arrow purpose fan ray 'speedboat' (group sport, purpose_return.py:16,24,120-123 colour BGR->RGB #d679a8); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.p"
+     },
+     {
+      "layer": "b062-ray-speedboat-head",
+      "why": "arrowhead of b062-ray-speedboat (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "layer": "b062-ray-houseboat-shaft",
+      "why": "13-arrow purpose fan ray 'houseboat' (group home, purpose_return.py:16,24,120-123 colour BGR->RGB #eac56f); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py"
+     },
+     {
+      "layer": "b062-ray-houseboat-head",
+      "why": "arrowhead of b062-ray-houseboat (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "layer": "b062-ray-hovercraft-shaft",
+      "why": "13-arrow purpose fan ray 'hovercraft' (group transport, purpose_return.py:16,24,120-123 colour BGR->RGB #73d3a7); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, no"
+     },
+     {
+      "layer": "b062-ray-hovercraft-head",
+      "why": "arrowhead of b062-ray-hovercraft (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "layer": "b062-ray-cutter-shaft",
+      "why": "13-arrow purpose fan ray 'cutter' (group patrol, purpose_return.py:16,24,120-123 colour BGR->RGB #5eb7e6); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:"
+     },
+     {
+      "layer": "b062-ray-cutter-head",
+      "why": "arrowhead of b062-ray-cutter (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "layer": "b062-ray-cruise-ship-shaft",
+      "why": "13-arrow purpose fan ray 'cruise ship' (group home, purpose_return.py:16,24,120-123 colour BGR->RGB #eac56f); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes."
+     },
+     {
+      "layer": "b062-ray-cruise-ship-head",
+      "why": "arrowhead of b062-ray-cruise-ship (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "layer": "b062-origin",
+      "why": "shared origin dot (purpose_return.py:181 circle r 3.6 ink (171,189,177) BGR) x1.3."
+     },
+     {
+      "layer": "b062-boatness",
+      "why": "boatness mean arrow + tip dot + label, entering together 402.85-403.10 node (film 404.98-405.23): after \"houseboat\" ends (film 404.939), >=0.2 s before \"step\" (film 405.70) and \"boatness\" (film 407.18)."
+     },
+     {
+      "layer": "b062-boatness-shaft",
+      "why": "boatness mean arrow = average of the 13 shown tips (purpose_return.py:166-167 arrow tail->bmean width 5.8 = 1.32x rays, MEAN_INK render.py:36). Enters after \"houseboat\", before \"step\" (cut: mean arrow ~407.4 precedes the dashed step, B062.m"
+     },
+     {
+      "layer": "b062-boatness-head",
+      "why": "arrowhead of b062-boatness (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "layer": "b062-boatness-tipdot",
+      "why": "mean-tip node dot where the dashed step starts (render.py:37-38 boat_origin r 5.5 MEAN_INK; purpose_return.py:178) x1.3."
+     },
+     {
+      "layer": "b062-leader-boatness",
+      "why": "boatness callout leader from 65% along the mean arrow (purpose_return.py:168) at label ink x0.43 (home_space.py:47)."
+     },
+     {
+      "layer": "b062-label-boatness",
+      "why": "boatness label, existing void label asset (b072-075a label-void-boatness, STANDARDS v1.1a #F2EEF6 NotoSans-Bold 50 px, cap 36 px >= 34 px target; cut bbox 16 px = legibility defect not copied, B062.md CTX-ASSET). Bottom-right of the fan as "
+     },
+     {
+      "layer": "b062-step",
+      "why": "dashed step boatness tip -> houseboat tip (B062.md PICTURE picture/picture_delta; concept_map.py:20-30 difference(): dash 3 px, pitch <=14, gap 5.5, head <=12, ink (235,245,244) BGR; x1.3, dash width 4 = leader floor). Drawn 403.30-404.55 n"
+     },
+     {
+      "layer": "b062-step-dash01",
+      "why": "dash 1 of the step, drawn in order boatness tip -> houseboat tip."
+     },
+     {
+      "layer": "b062-step-dash02",
+      "why": "dash 2 of the step, drawn in order boatness tip -> houseboat tip."
+     },
+     {
+      "layer": "b062-step-dash03",
+      "why": "dash 3 of the step, drawn in order boatness tip -> houseboat tip."
+     },
+     {
+      "layer": "b062-step-dash04",
+      "why": "dash 4 of the step, drawn in order boatness tip -> houseboat tip."
+     },
+     {
+      "layer": "b062-step-dash05",
+      "why": "dash 5 of the step, drawn in order boatness tip -> houseboat tip."
+     },
+     {
+      "layer": "b062-step-dash06",
+      "why": "dash 6 of the step, drawn in order boatness tip -> houseboat tip."
+     },
+     {
+      "layer": "b062-step-dash07",
+      "why": "dash 7 of the step, drawn in order boatness tip -> houseboat tip."
+     },
+     {
+      "layer": "b062-step-dash08",
+      "why": "dash 8 of the step, drawn in order boatness tip -> houseboat tip."
+     },
+     {
+      "layer": "b062-step-dash09",
+      "why": "dash 9 of the step, drawn in order boatness tip -> houseboat tip."
+     },
+     {
+      "layer": "b062-step-dash10",
+      "why": "dash 10 of the step, drawn in order boatness tip -> houseboat tip."
+     },
+     {
+      "layer": "b062-step-dash11",
+      "why": "dash 11 of the step, drawn in order boatness tip -> houseboat tip."
+     },
+     {
+      "layer": "b062-step-dash12",
+      "why": "dash 12 of the step, drawn in order boatness tip -> houseboat tip."
+     },
+     {
+      "layer": "b062-step-dash13",
+      "why": "dash 13 of the step, drawn in order boatness tip -> houseboat tip."
+     },
+     {
+      "layer": "b062-step-dash14",
+      "why": "dash 14 of the step, drawn in order boatness tip -> houseboat tip."
+     },
+     {
+      "layer": "b062-step-dash15",
+      "why": "dash 15 of the step, drawn in order boatness tip -> houseboat tip."
+     },
+     {
+      "layer": "b062-step-head",
+      "why": "step arrowhead at the houseboat tip (concept_map.py:30 arrow(end-unit*head,end,ink,5)), last to appear."
+     },
+     {
+      "layer": "b062-leader-houseboat",
+      "why": "houseboat callout leader tip -> label (home_space.py:47 leader = label ink x0.43; code places label up-right of the tip [(1040,275),(1080,195)], purpose_return.py:129)."
+     },
+     {
+      "layer": "b062-label-houseboat",
+      "why": "houseboat label at FULL legibility from the moment the fan is up (node 402.046 = voice onset), never a grey ghost (B062.md GAPCLOSE-B062-0815 DECIDED; cut ghost 406.6-407.0 = defect, B062.md CTX-C EVENTS). New asset void-houseboat.png made "
      }
     ]
    },
@@ -200,6 +416,1508 @@
      408.921791
     ],
     "why": "LAYER-B062-1: computer void under B062 (b061-065.style.md row 12 background = dark void throughout, inherits b056-060 void; context/B062.md PICTURE = ChatGPT computer beat '55' dashed step drawn in the local pose inside the void, assets-intake/computer/notes.py:29-30, purpose_return.py:169-171; HANDOFF B061>B062 and B062>B063 = one continuous computer scene, cut windows contiguous plans/observe/cut_times.json). Reuses asset computer-void (registered b046-050.json), same recipe as b061-void/b063-void. time = beat B062 film [403.929207, 411.055124] - 2.133333 (node clock), so it butts b061-void end 401.795874 and b063-void start 408.921791 with no black gap or overlap. grade = inverse of root grade hold key 250.17 (still active), same as b061/b063-void."
+   },
+   {
+    "id": "b062-fan",
+    "type": "group",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     401.795874,
+     408.921791
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       401.795874,
+       0
+      ],
+      [
+       402.045874,
+       1,
+       "smooth"
+      ]
+     ]
+    },
+    "why": "LAYER-B062-2 main assets: ChatGPT computer beat \"55\" (notes.py:27-32) as JSON: 13-arrow purpose fan in purpose colours + origin halo/dot, boatness mean arrow + tip dot, dashed step boatness tip -> houseboat tip, houseboat + boatness labels only. Static local pose = intake purpose_return.scene geometry at cut 410.333 (code t 90.66), x1.3 framing; the cut camera turn (shot_clock.py poses 84 -> 85.8, B062.md CTX-C EVENTS camera row) is the separate camera layer, not baked here. Sits on b062-void, under the skeleton caption card. Fan fades in over the 0.25 s before the voice because B061 has no fan yet (LAYER-B061-2 owed; when it lands, carry its fan across the seam and drop this fade). Node time = film - 2.133333.",
+    "data": {
+     "pose_src": "assets-intake/computer/purpose_return.py scene() probed at code t 90.66 (cut 410.333); probe script plans/jobs/ctx/3248.md RESULT",
+     "scale_vs_cut": 1.3,
+     "shown": [
+      "canoe",
+      "kayak",
+      "galleon",
+      "yacht",
+      "coracle",
+      "longship",
+      "carrack",
+      "trireme",
+      "speedboat",
+      "houseboat",
+      "hovercraft",
+      "cutter",
+      "cruise ship"
+     ],
+     "dropped_for_cruise": "runabout",
+     "ravi_words_clip_s": {
+      "houseboat": [
+       0.26,
+       0.76
+      ],
+      "step": 1.52,
+      "tip": 2.44,
+      "boatness": 3.0,
+      "apart": [
+       3.88,
+       4.06
+      ],
+      "where": 4.64
+     }
+    },
+    "children": [
+     {
+      "id": "b062-halo",
+      "type": "image",
+      "asset": "computer-origin-halo",
+      "box": [
+       499.8,
+       345.4,
+       102.8,
+       102.8
+      ],
+      "why": "origin glow at the shared tail: purpose_return.py:116-117 glow radius 124*(1-.8*retreat) = 39 px at code t 90.66 (cut 410.333) x1.3 framing = 51 px; reuses B052 halo asset (reveal.py:39-47 formula, radius 192 px in 387 px image)."
+     },
+     {
+      "id": "b062-ray-canoe-shaft",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 551.2 396.8 L 573.8 412.1",
+       "strokes": [
+        {
+         "color": "#af638a",
+         "width": 10,
+         "cap": "butt"
+        },
+        {
+         "color": "#ee86ba",
+         "width": 4.6,
+         "cap": "butt",
+         "dx": 1.35,
+         "dy": -1.99
+        }
+       ]
+      },
+      "why": "13-arrow purpose fan ray 'canoe' (group sport, purpose_return.py:16,24,120-123 colour BGR->RGB #d679a8); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px)."
+     },
+     {
+      "id": "b062-ray-canoe-head",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 582.6 418.1 L 571.6 415.4 L 576.0 408.9 Z",
+       "strokes": [
+        {
+         "color": "#a35c80",
+         "width": 1,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#e17fb0"
+       }
+      },
+      "why": "arrowhead of b062-ray-canoe (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "id": "b062-ray-kayak-shaft",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 551.2 396.8 L 583.0 435.5",
+       "strokes": [
+        {
+         "color": "#af638a",
+         "width": 10,
+         "cap": "butt"
+        },
+        {
+         "color": "#ee86ba",
+         "width": 4.6,
+         "cap": "butt",
+         "dx": 1.85,
+         "dy": -1.52
+        }
+       ]
+      },
+      "why": "13-arrow purpose fan ray 'kayak' (group sport, purpose_return.py:16,24,120-123 colour BGR->RGB #d679a8); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px)."
+     },
+     {
+      "id": "b062-ray-kayak-head",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 595.4 450.6 L 577.4 440.1 L 588.6 431.0 Z",
+       "strokes": [
+        {
+         "color": "#a35c80",
+         "width": 1,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#e17fb0"
+       }
+      },
+      "why": "arrowhead of b062-ray-kayak (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "id": "b062-ray-galleon-shaft",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 551.2 396.8 L 719.4 495.0",
+       "strokes": [
+        {
+         "color": "#5ead89",
+         "width": 10,
+         "cap": "butt"
+        },
+        {
+         "color": "#80eab9",
+         "width": 4.6,
+         "cap": "butt",
+         "dx": 1.21,
+         "dy": -2.07
+        }
+       ]
+      },
+      "why": "13-arrow purpose fan ray 'galleon' (group transport, purpose_return.py:16,24,120-123 colour BGR->RGB #73d3a7); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px)."
+     },
+     {
+      "id": "b062-ray-galleon-head",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 742.7 508.6 L 714.4 503.6 L 724.5 486.4 Z",
+       "strokes": [
+        {
+         "color": "#57a07f",
+         "width": 1,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#79deaf"
+       }
+      },
+      "why": "arrowhead of b062-ray-galleon (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "id": "b062-ray-yacht-shaft",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 551.2 396.8 L 558.8 398.8",
+       "strokes": [
+        {
+         "color": "#af638a",
+         "width": 10,
+         "cap": "butt"
+        },
+        {
+         "color": "#ee86ba",
+         "width": 4.6,
+         "cap": "butt",
+         "dx": 0.6,
+         "dy": -2.32
+        }
+       ]
+      },
+      "why": "13-arrow purpose fan ray 'yacht' (group sport, purpose_return.py:16,24,120-123 colour BGR->RGB #d679a8); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px)."
+     },
+     {
+      "id": "b062-ray-yacht-head",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 561.8 399.6 L 558.5 399.9 L 559.1 397.7 Z",
+       "strokes": [
+        {
+         "color": "#a35c80",
+         "width": 1,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#e17fb0"
+       }
+      },
+      "why": "arrowhead of b062-ray-yacht (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "id": "b062-ray-coracle-shaft",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 551.2 396.8 L 757.3 509.6",
+       "strokes": [
+        {
+         "color": "#5ead89",
+         "width": 10,
+         "cap": "butt"
+        },
+        {
+         "color": "#80eab9",
+         "width": 4.6,
+         "cap": "butt",
+         "dx": 1.15,
+         "dy": -2.11
+        }
+       ]
+      },
+      "why": "13-arrow purpose fan ray 'coracle' (group transport, purpose_return.py:16,24,120-123 colour BGR->RGB #73d3a7); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px)."
+     },
+     {
+      "id": "b062-ray-coracle-head",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 781.0 522.5 L 752.5 518.3 L 762.1 500.8 Z",
+       "strokes": [
+        {
+         "color": "#57a07f",
+         "width": 1,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#79deaf"
+       }
+      },
+      "why": "arrowhead of b062-ray-coracle (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "id": "b062-ray-longship-shaft",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 551.2 396.8 L 633.7 274.6",
+       "strokes": [
+        {
+         "color": "#4d96bd",
+         "width": 10,
+         "cap": "butt"
+        },
+        {
+         "color": "#68cbff",
+         "width": 4.6,
+         "cap": "butt",
+         "dx": -1.99,
+         "dy": -1.34
+        }
+       ]
+      },
+      "why": "13-arrow purpose fan ray 'longship' (group patrol, purpose_return.py:16,24,120-123 colour BGR->RGB #5eb7e6); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px)."
+     },
+     {
+      "id": "b062-ray-longship-head",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 648.8 252.2 L 641.9 280.2 L 625.4 269.0 Z",
+       "strokes": [
+        {
+         "color": "#478baf",
+         "width": 1,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#63c0f2"
+       }
+      },
+      "why": "arrowhead of b062-ray-longship (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "id": "b062-ray-carrack-shaft",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 551.2 396.8 L 797.7 526.2",
+       "strokes": [
+        {
+         "color": "#5ead89",
+         "width": 10,
+         "cap": "butt"
+        },
+        {
+         "color": "#80eab9",
+         "width": 4.6,
+         "cap": "butt",
+         "dx": 1.12,
+         "dy": -2.13
+        }
+       ]
+      },
+      "why": "13-arrow purpose fan ray 'carrack' (group transport, purpose_return.py:16,24,120-123 colour BGR->RGB #73d3a7); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px)."
+     },
+     {
+      "id": "b062-ray-carrack-head",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 821.6 538.8 L 793.1 535.1 L 802.4 517.4 Z",
+       "strokes": [
+        {
+         "color": "#57a07f",
+         "width": 1,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#79deaf"
+       }
+      },
+      "why": "arrowhead of b062-ray-carrack (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "id": "b062-ray-trireme-shaft",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 551.2 396.8 L 646.8 250.5",
+       "strokes": [
+        {
+         "color": "#4d96bd",
+         "width": 10,
+         "cap": "butt"
+        },
+        {
+         "color": "#68cbff",
+         "width": 4.6,
+         "cap": "butt",
+         "dx": -2.01,
+         "dy": -1.31
+        }
+       ]
+      },
+      "why": "13-arrow purpose fan ray 'trireme' (group patrol, purpose_return.py:16,24,120-123 colour BGR->RGB #5eb7e6); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px)."
+     },
+     {
+      "id": "b062-ray-trireme-head",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 661.5 227.9 L 655.1 255.9 L 638.4 245.0 Z",
+       "strokes": [
+        {
+         "color": "#478baf",
+         "width": 1,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#63c0f2"
+       }
+      },
+      "why": "arrowhead of b062-ray-trireme (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "id": "b062-ray-speedboat-shaft",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 551.2 396.8 L 568.8 452.2",
+       "strokes": [
+        {
+         "color": "#af638a",
+         "width": 10,
+         "cap": "butt"
+        },
+        {
+         "color": "#ee86ba",
+         "width": 4.6,
+         "cap": "butt",
+         "dx": 2.29,
+         "dy": -0.73
+        }
+       ]
+      },
+      "why": "13-arrow purpose fan ray 'speedboat' (group sport, purpose_return.py:16,24,120-123 colour BGR->RGB #d679a8); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px)."
+     },
+     {
+      "id": "b062-ray-speedboat-head",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 575.7 473.8 L 560.8 454.8 L 576.8 449.7 Z",
+       "strokes": [
+        {
+         "color": "#a35c80",
+         "width": 1,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#e17fb0"
+       }
+      },
+      "why": "arrowhead of b062-ray-speedboat (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "id": "b062-ray-houseboat-shaft",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 551.2 396.8 L 904.6 207.0",
+       "strokes": [
+        {
+         "color": "#c0a25b",
+         "width": 10,
+         "cap": "butt"
+        },
+        {
+         "color": "#ffdb7b",
+         "width": 4.6,
+         "cap": "butt",
+         "dx": -1.14,
+         "dy": -2.11
+        }
+       ]
+      },
+      "why": "13-arrow purpose fan ray 'houseboat' (group home, purpose_return.py:16,24,120-123 colour BGR->RGB #eac56f); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px)."
+     },
+     {
+      "id": "b062-ray-houseboat-head",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 928.4 194.2 L 909.3 215.8 L 899.8 198.2 Z",
+       "strokes": [
+        {
+         "color": "#b29654",
+         "width": 1,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#f6cf75"
+       }
+      },
+      "why": "arrowhead of b062-ray-houseboat (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "id": "b062-ray-hovercraft-shaft",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 551.2 396.8 L 829.8 496.1",
+       "strokes": [
+        {
+         "color": "#5ead89",
+         "width": 10,
+         "cap": "butt"
+        },
+        {
+         "color": "#80eab9",
+         "width": 4.6,
+         "cap": "butt",
+         "dx": 0.81,
+         "dy": -2.26
+        }
+       ]
+      },
+      "why": "13-arrow purpose fan ray 'hovercraft' (group transport, purpose_return.py:16,24,120-123 colour BGR->RGB #73d3a7); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px)."
+     },
+     {
+      "id": "b062-ray-hovercraft-head",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 855.3 505.1 L 826.5 505.5 L 833.2 486.6 Z",
+       "strokes": [
+        {
+         "color": "#57a07f",
+         "width": 1,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#79deaf"
+       }
+      },
+      "why": "arrowhead of b062-ray-hovercraft (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "id": "b062-ray-cutter-shaft",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 551.2 396.8 L 600.0 243.1",
+       "strokes": [
+        {
+         "color": "#4d96bd",
+         "width": 10,
+         "cap": "butt"
+        },
+        {
+         "color": "#68cbff",
+         "width": 4.6,
+         "cap": "butt",
+         "dx": -2.29,
+         "dy": -0.73
+        }
+       ]
+      },
+      "why": "13-arrow purpose fan ray 'cutter' (group patrol, purpose_return.py:16,24,120-123 colour BGR->RGB #5eb7e6); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px)."
+     },
+     {
+      "id": "b062-ray-cutter-head",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 608.2 217.4 L 609.5 246.2 L 590.5 240.1 Z",
+       "strokes": [
+        {
+         "color": "#478baf",
+         "width": 1,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#63c0f2"
+       }
+      },
+      "why": "arrowhead of b062-ray-cutter (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "id": "b062-ray-cruise-ship-shaft",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 551.2 396.8 L 936.2 223.8",
+       "strokes": [
+        {
+         "color": "#c0a25b",
+         "width": 10,
+         "cap": "butt"
+        },
+        {
+         "color": "#ffdb7b",
+         "width": 4.6,
+         "cap": "butt",
+         "dx": -0.98,
+         "dy": -2.19
+        }
+       ]
+      },
+      "why": "13-arrow purpose fan ray 'cruise ship' (group home, purpose_return.py:16,24,120-123 colour BGR->RGB #eac56f); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px). Cruise ship is the swapped-in member of the 13 (Hadi 13-arrow rule HADI_ARC_20261211-1635.md:48-51; B061.md:450 PLAN decides; B062.md GAPCLOSE-B062-0740 row 6451), displacing unlabelled runabout (smallest boatness-mean shift, 5.8 px of 13 candidates); stays unlabelled."
+     },
+     {
+      "id": "b062-ray-cruise-ship-head",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 960.8 212.8 L 940.3 233.0 L 932.1 214.7 Z",
+       "strokes": [
+        {
+         "color": "#b29654",
+         "width": 1,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#f6cf75"
+       }
+      },
+      "why": "arrowhead of b062-ray-cruise-ship (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+     },
+     {
+      "id": "b062-origin",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 551.2 396.8 m -4.7 0 a 4.7 4.7 0 1 0 9.4 0 a 4.7 4.7 0 1 0 -9.4 0 Z",
+       "strokes": [
+        {
+         "color": "#b1bdab",
+         "width": 1
+        }
+       ],
+       "fill": {
+        "color": "#b1bdab"
+       }
+      },
+      "why": "shared origin dot (purpose_return.py:181 circle r 3.6 ink (171,189,177) BGR) x1.3."
+     },
+     {
+      "id": "b062-boatness",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         402.85,
+         0
+        ],
+        [
+         403.1,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b062-boatness-shaft",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 551.2 396.8 L 685.4 382.1",
+         "strokes": [
+          {
+           "color": "#d1b3cb",
+           "width": 13.2,
+           "cap": "butt"
+          },
+          {
+           "color": "#fff2ff",
+           "width": 6.07,
+           "cap": "butt",
+           "dx": -0.35,
+           "dy": -3.15
+          }
+         ]
+        },
+        "why": "boatness mean arrow = average of the 13 shown tips (purpose_return.py:166-167 arrow tail->bmean width 5.8 = 1.32x rays, MEAN_INK render.py:36). Enters after \"houseboat\", before \"step\" (cut: mean arrow ~407.4 precedes the dashed step, B062.md CTX-C EVENTS); Ravi take word times by ASR (faster-whisper base.en): houseboat 0.26-0.76, step 1.52, tip 2.44, boatness 3.00 s from clip start film 404.179207."
+       },
+       {
+        "id": "b062-boatness-head",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 717.2 378.6 L 686.7 394.0 L 684.1 370.1 Z",
+         "strokes": [
+          {
+           "color": "#c2a6bc",
+           "width": 1,
+           "cap": "butt"
+          }
+         ],
+         "fill": {
+          "color": "#ffe5ff"
+         }
+        },
+        "why": "arrowhead of b062-boatness (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code)."
+       },
+       {
+        "id": "b062-boatness-tipdot",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 717.2 378.6 m -7.2 0 a 7.2 7.2 0 1 0 14.4 0 a 7.2 7.2 0 1 0 -14.4 0 Z",
+         "strokes": [
+          {
+           "color": "#ccaec6",
+           "width": 1
+          }
+         ],
+         "fill": {
+          "color": "#ffdaf8"
+         }
+        },
+        "why": "mean-tip node dot where the dashed step starts (render.py:37-38 boat_origin r 5.5 MEAN_INK; purpose_return.py:178) x1.3."
+       },
+       {
+        "id": "b062-leader-boatness",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 659.1 385.0 L 872.5 602.0",
+         "strokes": [
+          {
+           "color": "#68666a",
+           "width": 1.5,
+           "cap": "round"
+          }
+         ]
+        },
+        "why": "boatness callout leader from 65% along the mean arrow (purpose_return.py:168) at label ink x0.43 (home_space.py:47)."
+       },
+       {
+        "id": "b062-label-boatness",
+        "type": "image",
+        "asset": "label-void-boatness",
+        "box": [
+         858.5,
+         552.5,
+         253,
+         95
+        ],
+        "why": "boatness label, existing void label asset (b072-075a label-void-boatness, STANDARDS v1.1a #F2EEF6 NotoSans-Bold 50 px, cap 36 px >= 34 px target; cut bbox 16 px = legibility defect not copied, B062.md CTX-ASSET). Bottom-right of the fan as code places [(830,572),(992,610)] (purpose_return.py:168). One of only two labels (B062.md GAPCLOSE-B062-0815; B063.md:56). In fully legible 1.9 s before \"boatness\", never a grey ghost through the naming line."
+       }
+      ],
+      "why": "boatness mean arrow + tip dot + label, entering together 402.85-403.10 node (film 404.98-405.23): after \"houseboat\" ends (film 404.939), >=0.2 s before \"step\" (film 405.70) and \"boatness\" (film 407.18)."
+     },
+     {
+      "id": "b062-step",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "children": [
+       {
+        "id": "b062-step-dash01",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 717.2 378.6 L 725.5 371.3",
+         "strokes": [
+          {
+           "color": "#f4f5eb",
+           "width": 4,
+           "cap": "butt"
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           403.3,
+           0
+          ],
+          [
+           403.38,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "dash 1 of the step, drawn in order boatness tip -> houseboat tip."
+       },
+       {
+        "id": "b062-step-dash02",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 730.9 366.6 L 739.2 359.3",
+         "strokes": [
+          {
+           "color": "#f4f5eb",
+           "width": 4,
+           "cap": "butt"
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           403.378,
+           0
+          ],
+          [
+           403.458,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "dash 2 of the step, drawn in order boatness tip -> houseboat tip."
+       },
+       {
+        "id": "b062-step-dash03",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 744.6 354.6 L 753.0 347.4",
+         "strokes": [
+          {
+           "color": "#f4f5eb",
+           "width": 4,
+           "cap": "butt"
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           403.456,
+           0
+          ],
+          [
+           403.536,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "dash 3 of the step, drawn in order boatness tip -> houseboat tip."
+       },
+       {
+        "id": "b062-step-dash04",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 758.3 342.7 L 766.7 335.4",
+         "strokes": [
+          {
+           "color": "#f4f5eb",
+           "width": 4,
+           "cap": "butt"
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           403.534,
+           0
+          ],
+          [
+           403.614,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "dash 4 of the step, drawn in order boatness tip -> houseboat tip."
+       },
+       {
+        "id": "b062-step-dash05",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 772.0 330.7 L 780.4 323.4",
+         "strokes": [
+          {
+           "color": "#f4f5eb",
+           "width": 4,
+           "cap": "butt"
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           403.613,
+           0
+          ],
+          [
+           403.692,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "dash 5 of the step, drawn in order boatness tip -> houseboat tip."
+       },
+       {
+        "id": "b062-step-dash06",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 785.8 318.7 L 794.1 311.5",
+         "strokes": [
+          {
+           "color": "#f4f5eb",
+           "width": 4,
+           "cap": "butt"
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           403.691,
+           0
+          ],
+          [
+           403.771,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "dash 6 of the step, drawn in order boatness tip -> houseboat tip."
+       },
+       {
+        "id": "b062-step-dash07",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 799.5 306.8 L 807.8 299.5",
+         "strokes": [
+          {
+           "color": "#f4f5eb",
+           "width": 4,
+           "cap": "butt"
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           403.769,
+           0
+          ],
+          [
+           403.849,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "dash 7 of the step, drawn in order boatness tip -> houseboat tip."
+       },
+       {
+        "id": "b062-step-dash08",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 813.2 294.8 L 821.5 287.5",
+         "strokes": [
+          {
+           "color": "#f4f5eb",
+           "width": 4,
+           "cap": "butt"
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           403.847,
+           0
+          ],
+          [
+           403.927,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "dash 8 of the step, drawn in order boatness tip -> houseboat tip."
+       },
+       {
+        "id": "b062-step-dash09",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 826.9 282.8 L 835.2 275.5",
+         "strokes": [
+          {
+           "color": "#f4f5eb",
+           "width": 4,
+           "cap": "butt"
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           403.925,
+           0
+          ],
+          [
+           404.005,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "dash 9 of the step, drawn in order boatness tip -> houseboat tip."
+       },
+       {
+        "id": "b062-step-dash10",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 840.6 270.8 L 848.9 263.6",
+         "strokes": [
+          {
+           "color": "#f4f5eb",
+           "width": 4,
+           "cap": "butt"
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           404.003,
+           0
+          ],
+          [
+           404.083,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "dash 10 of the step, drawn in order boatness tip -> houseboat tip."
+       },
+       {
+        "id": "b062-step-dash11",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 854.3 258.9 L 862.6 251.6",
+         "strokes": [
+          {
+           "color": "#f4f5eb",
+           "width": 4,
+           "cap": "butt"
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           404.081,
+           0
+          ],
+          [
+           404.161,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "dash 11 of the step, drawn in order boatness tip -> houseboat tip."
+       },
+       {
+        "id": "b062-step-dash12",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 868.0 246.9 L 876.3 239.6",
+         "strokes": [
+          {
+           "color": "#f4f5eb",
+           "width": 4,
+           "cap": "butt"
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           404.159,
+           0
+          ],
+          [
+           404.239,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "dash 12 of the step, drawn in order boatness tip -> houseboat tip."
+       },
+       {
+        "id": "b062-step-dash13",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 881.7 234.9 L 890.0 227.7",
+         "strokes": [
+          {
+           "color": "#f4f5eb",
+           "width": 4,
+           "cap": "butt"
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           404.238,
+           0
+          ],
+          [
+           404.317,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "dash 13 of the step, drawn in order boatness tip -> houseboat tip."
+       },
+       {
+        "id": "b062-step-dash14",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 895.4 223.0 L 903.8 215.7",
+         "strokes": [
+          {
+           "color": "#f4f5eb",
+           "width": 4,
+           "cap": "butt"
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           404.316,
+           0
+          ],
+          [
+           404.396,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "dash 14 of the step, drawn in order boatness tip -> houseboat tip."
+       },
+       {
+        "id": "b062-step-dash15",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 909.1 211.0 L 916.6 204.5",
+         "strokes": [
+          {
+           "color": "#f4f5eb",
+           "width": 4,
+           "cap": "butt"
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           404.394,
+           0
+          ],
+          [
+           404.474,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "dash 15 of the step, drawn in order boatness tip -> houseboat tip."
+       },
+       {
+        "id": "b062-step-head",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 928.4 194.2 L 926.3 198.5 L 923.9 195.7 Z",
+         "strokes": [
+          {
+           "color": "#b9bab3",
+           "width": 1,
+           "cap": "butt"
+          }
+         ],
+         "fill": {
+          "color": "#fffff7"
+         }
+        },
+        "why": "step arrowhead at the houseboat tip (concept_map.py:30 arrow(end-unit*head,end,ink,5)), last to appear.",
+        "tracks": {
+         "opacity": [
+          [
+           404.472,
+           0
+          ],
+          [
+           404.552,
+           1,
+           "smooth"
+          ]
+         ]
+        }
+       }
+      ],
+      "why": "dashed step boatness tip -> houseboat tip (B062.md PICTURE picture/picture_delta; concept_map.py:20-30 difference(): dash 3 px, pitch <=14, gap 5.5, head <=12, ink (235,245,244) BGR; x1.3, dash width 4 = leader floor). Drawn 403.30-404.55 node (film 405.43-406.68) = 1.25 s like the cut 408.55-409.7 (1.15 s): starts 0.27 s before \"step\" (film 405.70), reaches the houseboat on \"tip\" (film 406.62), before \"sets it apart\"; then both endpoints held through \"Where does that direction come from?\" to beat end (notes.py:29-30; GAPCLOSE-B062-1010 hold across B063 seam)."
+     },
+     {
+      "id": "b062-leader-houseboat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 928.4 188.2 L 989.0 162.5",
+       "strokes": [
+        {
+         "color": "#68666a",
+         "width": 1.5,
+         "cap": "round"
+        }
+       ]
+      },
+      "why": "houseboat callout leader tip -> label (home_space.py:47 leader = label ink x0.43; code places label up-right of the tip [(1040,275),(1080,195)], purpose_return.py:129)."
+     },
+     {
+      "id": "b062-label-houseboat",
+      "type": "image",
+      "asset": "label-void-houseboat",
+      "box": [
+       959.0,
+       92.5,
+       292,
+       95
+      ],
+      "why": "houseboat label at FULL legibility from the moment the fan is up (node 402.046 = voice onset), never a grey ghost (B062.md GAPCLOSE-B062-0815 DECIDED; cut ghost 406.6-407.0 = defect, B062.md CTX-C EVENTS). New asset void-houseboat.png made with the exact void-label recipe (NotoSans-Bold 50 #F2EEF6, reproduces void-boatness/void-house to 0 alpha diff); 0.26 s before \"houseboat\". No boat pictures on screen in B062 (B062.md ASSETS not-on-screen row)."
+     }
+    ]
    },
    {
     "id": "b063-void",
@@ -354,6 +2072,11 @@
    "src": "assets/skeleton/captions/B062.png",
    "sha256": "6f577f50fa55f02ad30f2dd68186c4ecdcab81e8a52930ae817250480f7e20b9",
    "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "label-void-houseboat": {
+   "src": "assets/computer/labels/void-houseboat.png",
+   "sha256": "ad582e335a760ca51d4458136d4c55c7d29e44210661aaf5c9cf7b8cf5d97bae",
+   "note": "LAYER-B062-2: 'houseboat' void label, same STANDARDS v1.1a recipe as label-void-boatness/label-void-house (#F2EEF6 NotoSans-Bold 50 px from assets-intake/glaze/fonts, 13 px pad, 95 px tall, no plate)."
   },
   "ravi-b063": {
    "src": "assets/audio/voice/placeholder-ravi/B063_ravi.wav",
