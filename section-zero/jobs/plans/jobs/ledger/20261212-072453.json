@@ -1,0 +1,268 @@
+[
+ {
+  "job_id": "CTXREV-0615",
+  "author": "ravi",
+  "files": [
+   "context/B086a.md",
+   "context/B086c.md",
+   "context/B086d.md",
+   "context/B086e.md",
+   "context/reports/REVIEW-CTX-CLK-B086a.md",
+   "context/reports/REVIEW-CTX-CLK-B086b.md",
+   "context/reports/REVIEW-CTX-CLK-B086c.md",
+   "context/reports/REVIEW-CTX-CLK-B086d.md",
+   "context/reports/REVIEW-CTX-CLK-B086e.md",
+   "jobs/ctx/6211.md",
+   "jobs/ctx/6212.md",
+   "jobs/ctx/6213.md",
+   "jobs/ctx/6214.md",
+   "jobs/ctx/6217.md"
+  ],
+  "lines_added": 115,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B086a.md": [
+    29609,
+    30002
+   ],
+   "B086c.md": [
+    26643,
+    28608
+   ],
+   "B086d.md": [
+    31447,
+    33193
+   ],
+   "B086e.md": [
+    23449,
+    23579
+   ],
+   "REVIEW-CTX-CLK-B086a.md": [
+    0,
+    539
+   ],
+   "REVIEW-CTX-CLK-B086b.md": [
+    0,
+    498
+   ],
+   "REVIEW-CTX-CLK-B086c.md": [
+    0,
+    523
+   ],
+   "REVIEW-CTX-CLK-B086d.md": [
+    0,
+    479
+   ],
+   "REVIEW-CTX-CLK-B086e.md": [
+    0,
+    478
+   ]
+  },
+  "steps": [
+   "?/done: GAPCLOSE B064/B054/B049/B086a plan-ready, B050 gaps 3-1, reviews 1949-1953 yes x5, src sweep 860-73, L-182"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "beat rows + reviews + lessons L-182 + HQ",
+  "enqueued_at": 1797074367.4345326
+ },
+ {
+  "job_id": "FIX-BEATFM-GAPCOUNT",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6274.md"
+  ],
+  "lines_added": 79,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "beat_fm gaps_open = completeness scorer (0/125 mismatches, was 103)",
+  "enqueued_at": 1797077944.1606953
+ },
+ {
+  "job_id": "CTX-W-B092b",
+  "author": "ravi",
+  "files": [
+   "context/B092b.md",
+   "jobs/ctx/0101.md",
+   "jobs/ctx/0103.md",
+   "jobs/ctx/6219.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B092b.md": [
+    51293,
+    59023
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: B092b workspace rows",
+   "observe/done-unreviewed: B092b workspace rows (RESULT line-number fix)"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "REVIEW 0101/0103/6219",
+  "enqueued_at": 1797077980.5861797
+ },
+ {
+  "job_id": "CTX-W-B094",
+  "author": "ravi",
+  "files": [
+   "context/B094.md",
+   "jobs/ctx/0103.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B094.md": [
+    30784,
+    36321
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B094 workspace rows",
+  "enqueued_at": 1797078030.4550416
+ },
+ {
+  "job_id": "FMFIX-RENORM-5BEATS",
+  "author": "ravi",
+  "files": [
+   "context/B056.md",
+   "context/B061.md",
+   "context/B066.md",
+   "context/B067.md",
+   "context/B082d.md",
+   "jobs/ctx/6278.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B056.md": [
+    63881,
+    63881
+   ],
+   "B061.md": [
+    46909,
+    46910
+   ],
+   "B066.md": [
+    51490,
+    51490
+   ],
+   "B067.md": [
+    58049,
+    58049
+   ],
+   "B082d.md": [
+    41340,
+    41341
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: gaps_open = scorer count x5"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-6278",
+  "enqueued_at": 1797078131.5348804
+ },
+ {
+  "job_id": "CTX-W-B092",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0071.md",
+   "jobs/ctx/0099.md",
+   "jobs/ctx/6274.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "REVIEW 0099/0071/6274",
+  "enqueued_at": 1797078133.7448602
+ },
+ {
+  "job_id": "CTX-W-B094d",
+  "author": "ravi",
+  "files": [
+   "context/B094d.md",
+   "jobs/ctx/0107.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B094d.md": [
+    34594,
+    41680
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B094d workspace rows",
+  "enqueued_at": 1797078214.7632587
+ },
+ {
+  "job_id": "ATOM-B046-LABEL-CAP",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6227.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "blocked",
+  "what": "B046 labels staged",
+  "enqueued_at": 1797078269.6283271
+ },
+ {
+  "job_id": "SYNC-MERGE-0724",
+  "author": "ravi",
+  "files": [
+   "context/B082c.md",
+   "context/B087.md",
+   "context/B092a.md",
+   "context/B094g.md",
+   "context/B094h.md",
+   "jobs/ctx/0111.md",
+   "jobs/ctx/0113.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 51,
+  "beat_bytes": {
+   "B082c.md": [
+    33771,
+    34101
+   ],
+   "B087.md": [
+    42862,
+    43062
+   ],
+   "B092a.md": [
+    35470,
+    35606
+   ],
+   "B094g.md": [
+    26872,
+    26942
+   ],
+   "B094h.md": [
+    40908,
+    46060
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ }
+]
