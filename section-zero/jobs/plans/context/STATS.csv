@@ -387,9 +387,19 @@ CTX-G1-B036,B036,G1,12:10:40,12:11:38,1.0,20,14,5,0,0,2,yes,rv-c9ef56ab (14 even
 STYLE-b041-045,b041-045,STYLE,12:10:46,12:12:20,1.6,13,11,4,0,0,2,yes,rv-c9ef56ab (claim4 pixel unverified; 11 cited rows),0,0,0,no,y
 CLK-2,B049-B050,CLK,12:10:47,12:11:44,1.0,5,5,5,0,0,1,yes,rv-c9ef56ab (all 5 ok; values re-measured),0,0,3,no,na
 SRCMAP,ALL,SOURCE_MAP,12:12:12,12:13:05,0.9,19,17,4,1,0,2,yes,rv-c9ef56ab (claim4 cites final_clock time as match time; mapping holds),0,0,0,no,na
+CTX-HAND-B086e>B087,B086e>B087,HAND,12:13,12:20,5,8,8,5,0,4,2,yes,REV-1213,0,0,0,no,y
+CTX-HAND-B092>B092a,B092>B092a,HAND,12:13,12:20,5,9,9,5,0,4,1,yes,REV-1213,0,0,0,no,y
+CTX-HAND-B092a>B092b,B092a>B092b,HAND,12:13,12:20,5,12,12,5,0,6,1,yes,REV-1213,0,0,0,no,y
+CTX-HAND-B092b>B093,B092b>B093,HAND,12:13,12:20,5,11,11,5,0,5,1,yes,REV-1213,0,0,0,no,y
+CTX-HAND-B093>B094,B093>B094,HAND,12:13,12:20,5,11,11,5,0,5,1,yes,REV-1213,0,0,0,no,y
 CTX-L-B038,B038,L,12:13:54,12:15:31,1.6,26,9,5,0,0,2,yes,"rv-11c73bda (5/5 claims ok vs live d36ccde9 + cut-keys; report claimed sourced 24, reviewer-counted 9 per brief rule; NOT IN LIVE bullet unsourced)",0,14,2,no,y
 CTX-L-B039,B039,L,12:13:57,12:15:48,1.9,26,22,5,0,0,2,no,rv-6df1f428 (5/5 claims ok vs B039.md STABLE/EVENTS + 15 cut frames present; live-fragment re-fetch not done in cap — local wt copy is a different format; authority flower/ NOT reopened per report — effective=no),0,16,2,no,n
 REVIEW-rv-c9ef56ab,REVIEW,REVIEW,12:13:58,12:14:45,0.8,0,4,4,0,0,1,yes,"rv-6df1f428 (summary matches STATS.csv rows: CLK-2 5/5, G1-B036 5/5, STYLE 4/1 unverified, SRCMAP 4/1 wrong; authority note on G1 matches row)",0,0,0,no,na
+GAPCLOSE-0843-B,B061,GAPCLOSE,12:17,12:20,3,3,3,4,1,1,1,yes,REVIEW-1213,0,0,5,no,y
+GAPCLOSE-B082b-DURATION-0720,B082b,GAPCLOSE,12:17,12:20,3,4,4,4,1,2,1,no,REVIEW-1213,0,0,0,no,y
+GAPCLOSE-B094j-0813,B094j,GAPCLOSE,12:17,12:20,3,7,7,5,0,0,1,yes,REVIEW-1213,0,0,4,yes,y
+MANIFESTO-0800,B082d,MANIFESTO,12:17,12:20,3,15,13,4,1,1,2,yes,REVIEW-1213,0,5,1,yes,y
+TLDR-0812,B092,GAPCLOSE,12:17,12:20,3,18,16,3,2,0,1,yes,REVIEW-1213,0,2,2,no,y
 CLK-R-B041,B041,CLK,12:17:15,12:19:24,2.2,0,5,5,0,0,3,yes,rv-1500,0,0,1,no,na
 STYLE-b046-050,b046-050,STYLE,12:17:24,12:19:53,2.5,19,19,5,0,0,0,yes,rv-6df1f428 (5/5 claims ok vs workshop/ending.py entry.py timeline.py computer/identities.py; 19 cited rows; STYLE reference file for PLAN),0,0,0,no,y
 FIX-MD,ALL,FIX,12:18:06,12:19:16,1.2,0,653,5,0,1231,3,yes,"rv-6df1f428 (5/5 sample lines verbatim in B039/B055/B045.md; src:MISSING now 0 across B*.md; claim3 src is memory pointers only — H-pass gap, noted)",0,0,88,no,na
@@ -865,6 +875,7 @@ CTX-HANDOFF-B045,B045,HANDOFF,,,,6,7,6,0,7,0,yes,REVIEW-CTX-HANDOFF-B045,0,0,1,n
 CTX-HANDOFF-B050,B050,HANDOFF,,,,7,7,6,0,0,0,yes,REVIEW-CTX-HANDOFF-B050,0,0,1,no,y
 CTX-P-B037,B037,P,,,,,,5,0,,2,yes,REVIEW-CTX-P-B037-RW,0,,1,"yes (completeness.py gate, B037 score 100.0, 17 gaps open)",
 EXEC-B038-PARITY,B038,EXECUTE,,,,,,"J5a +0.30 rise to tip, J5b orange ring/dashes, J6 cues exact plan times, J7 ray colour, generic tracks.width; mean-abs improves every pair 264.7-271.2 (e.g. 15.72->15.44, 17.41->17.04); B036 maxdiff 0 to 255.2; validator 0 errors claimed, warnings 24->21",4,,,yes,,,,,,
+GAPCLOSE-0843-A,B064,GAPCLOSE,,,,,,5,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B043-B044-0413,B043,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B071-B075-0413,B071,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B077-B053-0643,B077,GAPCLOSE,,,,,,4,0,,,yes,sz-dash-refresh,,,,,
@@ -880,7 +891,9 @@ N-201-R,B058,observe,,,,,,0,1,,,no,sz-dash-refresh,,,,,
 N-264-R,B047,observe,,,,,,0,1,,,no,sz-dash-refresh,,,,,
 PLAN-VERT-B037-B039-R2,"B037,B038,B039",PLAN,,,,,,5,1,,1,true,REVIEW-PLAN-VERT-B037-B039-R2-RW,0,,1,true,
 PLAN-VERT-B040-R2,B040,PLAN,,,,,,4,1,,1,true,REVIEW-PLAN-VERT-B040-R2-RW,0,,1,true,
+REVIEW-0745,ALL,REVIEW,,,,,,5,0,,,yes,sz-dash-refresh,,,,,
 REVIEW-CTX-CPT-B096-B100-RW,"B096,B097,B097a,B099",CPT,,,,,,5,0,,1,yes,ravi,0,,1,no,
+REVIEW-CTXREV-0643,ALL,REVIEW,,,,,,5,0,,,yes,sz-dash-refresh,,,,,
 SKEL-B078,B078,execute,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 SKEL-B079,B079,execute,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 SKEL-B079a,B079a,execute,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
@@ -904,6 +917,7 @@ TLDR-0712,B053,GAPCLOSE,,,,,,2,1,,,no,sz-dash-refresh,,,,,
 TLDR-0730,B060,GAPCLOSE,,,,,,4,0,,,yes,sz-dash-refresh,,,,,
 TLDR-0742,B060,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 TLDR-0757,B094h,GAPCLOSE,,,,,,7,0,,,yes,sz-dash-refresh,,,,,
+TLDR-0842-R,B054,GAPCLOSE,,,,,,5,0,,,yes,sz-dash-refresh,,,,,
 TX-B045,B045,plan,,,,,,0,1,,,no,sz-dash-refresh,,,,,
 TX-B046,B046,plan,,,,,,0,1,,,no,sz-dash-refresh,,,,,
 TX-B047,B047,plan,,,,,,0,1,,,no,sz-dash-refresh,,,,,
