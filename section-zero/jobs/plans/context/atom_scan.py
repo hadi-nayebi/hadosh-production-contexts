@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Lane C BUILD-NOW scan (Hadi 2026-12-11 20:07): find context items already checked/ready that can land atomically
-on a beat's skeleton unit (muse/sz-skeleton) without waiting for full plan-ready, and write one ATOM-<BEAT>-<n>
+on a beat's skeleton unit (muse/sz-next) without waiting for full plan-ready, and write one ATOM-<BEAT>-<n>
 pending job per (beat, category). Re-run every loop: existing ATOM ids are never duplicated (idempotent).
 
   atom_scan.py           -> dry run (counts)
@@ -105,16 +105,16 @@ updated: "{NOW}"
 attempts: 0
 tier: T1
 gate: {'open-gap (check the OPEN line in the beat file; decide or leave)' if gated else 'none'}
-branch: muse/sz-skeleton
+branch: muse/sz-next
 expected_min: 3
 report:
 ---
 
-pending {NOW[11:]} LAYERED Lane C BUILD-NOW (Hadi 20:07): one surgical change to {b}'s SKELETON unit on held branch muse/sz-skeleton, from context that is already {('ready' if 'ready' in best[2] else 'checked')}.
-Requires: SKEL-{b} landed on muse/sz-skeleton (check the fragment holds beat {b}); otherwise leave pending.
+pending {NOW[11:]} LAYERED Lane C BUILD-NOW (Hadi 20:07): one surgical change to {b}'s SKELETON unit on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats), from context that is already {('ready' if 'ready' in best[2] else 'checked')}.
+Requires: SKEL-{b} landed on muse/sz-next (check the fragment holds beat {b}); otherwise leave pending.
 Change ({cat}): {WHAT[cat]}
 Source (cite in the JSON `why`): plans/context/{b}.md:{best[1]} — {src}
-Verify: tools/validate_scene.py 0 errors; render one still at 390 px wide at the change time (system/capture/review.py --time, --scale) and attach its path in report; identity render (2 renders, framemd5 equal) for picture changes. Everything in JSON/assets, nothing in the player; never edit b036-040.json. One commit on muse/sz-skeleton under this id (Git Data API, ≤300 calls/h), then one jobcommit.py enqueue for this job file.
+Verify: tools/validate_scene.py 0 errors; render one still at 390 px wide at the change time (system/capture/review.py --time, --scale) and attach its path in report; identity render (2 renders, framemd5 equal) for picture changes. Everything in JSON/assets, nothing in the player; never edit b036-040.json. One commit on muse/sz-next under this id (Git Data API, ≤300 calls/h), then one jobcommit.py enqueue for this job file.
 """
             out.append((row, body)); row += 1
     if write:

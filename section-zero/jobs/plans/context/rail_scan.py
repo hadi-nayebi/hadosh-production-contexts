@@ -25,7 +25,7 @@ RAIL = ("\n\nRAIL (Hadi 20:18, atomic PLAN→EXECUTE→VERIFY): this is a PLAN-A
         "(what / source rows / exact JSON or asset change / how to verify) — ≤20 lines. 2) If the source rows are too thin, set "
         "status waiting-context + waiting_for: <missing row> and create the OBSERVE job for that row; stop. 3) Otherwise create "
         "{id}-X (family EXEC-ATOM, stage execute, tier T1, plan: plans/plan/atoms/{id}.md) and set this job done. "
-        "EXEC-ATOM applies the one change on muse/sz-skeleton and creates {id}-V (family VERIFY-ATOM: 390 px still at the change + "
+        "EXEC-ATOM applies the one change on muse/sz-next and creates {id}-V (family VERIFY-ATOM: 390 px still at the change + "
         "validator 0 errors + ear check if audio).")
 
 

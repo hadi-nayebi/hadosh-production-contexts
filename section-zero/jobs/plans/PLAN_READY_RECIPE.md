@@ -199,11 +199,7 @@ for ALL beats at once — breadth first, never one beat deep.
 - **Batches are 4–6 beats, flexible — follow collection boundaries, NOT a
   fixed 5** (Hadi 20:04). A batch is a collection (or a natural piece of one);
   never split a collection to hit a number, never pad one to reach 5.
-- **Branch: `muse/sz-skeleton` (held — not live).** Skeletons build there;
-  Ravi checks each batch by ear/phone and pushes live per batch. Status
-  2026-12-11 19:59: the branch did not exist yet (122 branches checked, no
-  `sz-skeleton`) — the first SKEL job creates it (or HQ creates it before the
-  first SKEL claim); no SKEL job claims before the branch has a head.
+- **Branch model (Hadi 20:24): three long-lived branches only.** `muse/section-zero-polish` = LIVE (Ravi fast-forwards after his ear/phone check); `muse/sz-next` = the ONE staging branch for ALL video work (B037 parity, SKEL batches, ATOM/LAYER jobs, assets; created at 20f0e19); `muse/sz-jobs` = context/jobs. Every SKEL/ATOM/EXECUTE job commits onto `muse/sz-next`, serialized — one video writer at a time, rebased on the current head (non-force ref update; on a moved head, rebuild on the new head), fragment files touch only their own beats. No per-beat or per-lane branches (`muse/sz-skeleton` was deleted 20:24).
 - **LAYER jobs (later, as context matures):** assets → camera → pulses, one
   layer across many beats before any beat gets a deeper pass; emptiest ARC
   steps first. A LAYER job replaces its skeleton piece only when its beat's
