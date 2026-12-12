@@ -840,7 +840,7 @@
           if (rd.road.head && d > 0) { const tip = P3[P3.length - 1], back = P3[Math.max(0, P3.length - 3)];
             push([tip], () => head(C, Object.assign({}, q, { p: rd.road }), tip, back, rst, t, G, 1)); }
         }
-      } else if (p.kind === 'plane') {  // T6/T8: textured 3D quad {asset, corners:[TL,TR,BR,BL] (point refs), opacity, subdiv (default 12), layer:"ground" (T10: draw under all depth-sorted prims)}
+      } else if (p.kind === 'plane') {  // T6/T8: textured 3D quad {asset, corners:[TL,TR,BR,BL] (point refs), opacity, subdiv (default 12), layer:"ground" (T10: draw under all depth-sorted prims), tracks.blur (px, optional)}
         // subdivided N x N; each cell = two affine-mapped image triangles. T8: cells are drawn at alpha 1 into an offscreen
         // canvas sized to the plane's device bounding box (cell clips overlap ~0.6px there, hiding AA seams), the result is
         // trimmed to the exact plane outline, then composited ONCE with the prim opacity (no double-blending in overlaps).
@@ -891,7 +891,9 @@
           o.save(); o.setTransform(...base); o.globalCompositeOperation = 'destination-in'; o.beginPath();
           for (const c of cells) { o.moveTo(c.S[0][0], c.S[0][1]); for (let k = 1; k < 4; k++) o.lineTo(c.S[k][0], c.S[k][1]); o.closePath(); }
           o.fillStyle = '#000'; o.fill('nonzero'); o.restore();
-          ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = alpha; ctx.drawImage(oc, x0, y0); ctx.restore();
+          ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = alpha;
+          const bl = q.tr.blur ? Math.max(0, val(q, 'blur', t, G, 0)) : 0; if (bl > 0.01) ctx.filter = 'blur(' + (bl * Math.hypot(M.a, M.b)).toFixed(3) + 'px)';  // generic: optional plane tracks.blur (px at 1x)
+          ctx.drawImage(oc, x0, y0); ctx.restore();
         });
       } else if (p.kind === 'leader') {  // R27: from a 3D point to an anchored node's attach point (screen)
         const P = space.point(p.from, G);

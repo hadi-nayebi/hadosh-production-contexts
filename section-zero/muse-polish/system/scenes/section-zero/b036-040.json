@@ -1,5 +1,5 @@
 {
-  "_readme": "B036-B040 fragment: narration, Ravi placeholder voice, shutter (F1) + picture (F-MERGE): ChatGPT's own B036 camera move (scene.py camera(u), 4.77 s smoothstep from the B035 top-down pose to the low view of the table with the window behind) over a layered 3D world, then camera fixed; glaze boats, [6,2,3] chips, SPEED axis. F-MERGE3: B036-B038 only (B039/B040 come back as BEAT-ADD); SPEED axis on B037 \"reference speed\", lift on B038 \"Watch the speedboat rise\" (estimated from voice timing, verify by ear). BA-B039: B039 beat-add (13-ray map on the cut settled camera, speedboat group fades, green stem).",
+  "_readme": "B036-B040 fragment: narration, Ravi placeholder voice, shutter (F1) + picture (F-MERGE): ChatGPT's own B036 camera move (scene.py camera(u), 4.77 s smoothstep from the B035 top-down pose to the low view of the table with the window behind) over a layered 3D world, then camera fixed; glaze boats, [6,2,3] chips, SPEED axis. F-MERGE3: B036-B038 only (B039/B040 come back as BEAT-ADD); SPEED axis on B037 \"reference speed\", lift on B038 \"Watch the speedboat rise\" (estimated from voice timing, verify by ear). BA-B039: B039 beat-add (13-ray map on the cut settled camera, speedboat group fades, green stem). | EXEC-B036-PARITY (PLAN 2440): camera keys on film time (start on voice), B035 map/chips gone by voice+0.52, scene.py grid/axes colours, History/Size ink + axis arrows, origin->boat vectors, right-angle marks on \"perpendicular\", progressive window blur.",
   "beats": [
     {
       "id": "B036",
@@ -69,6 +69,49 @@
         "why": "B036-B040 picture: drop world + boats/chips/SPEED in one shared 3D space; starts on B036 voice, continuous from B035's last frame.",
         "prims": [
           {
+            "id": "room-floor",
+            "kind": "plane",
+            "asset": "b036-wood",
+            "corners": [
+              [
+                -7,
+                12,
+                -2.4
+              ],
+              [
+                8,
+                12,
+                -2.4
+              ],
+              [
+                8,
+                -7,
+                -2.4
+              ],
+              [
+                -7,
+                -7,
+                -2.4
+              ]
+            ],
+            "subdiv": 8,
+            "layer": "ground",
+            "tracks": {
+              "blur": [
+                [
+                  251.1667,
+                  0
+                ],
+                [
+                  253.3667,
+                  3.0,
+                  "smooth"
+                ]
+              ]
+            },
+            "_why": "EXEC-B036-PARITY: closes the room under the table so no hole shows the B035 layer beneath mid-move (ghost tray at film 251.75 in the base)"
+          },
+          {
             "kind": "plane",
             "asset": "b036-wall_left",
             "corners": [
@@ -95,7 +138,20 @@
             ],
             "subdiv": 8,
             "layer": "ground",
-            "_why": "left wall, photo.png"
+            "_why": "left wall, photo.png | EXEC-B036-PARITY I7: extra blur 0->3 px across the settle (voice+2.6..+4.8), Hadi walkthrough 13:52",
+            "tracks": {
+              "blur": [
+                [
+                  251.1667,
+                  0
+                ],
+                [
+                  253.3667,
+                  3.0,
+                  "smooth"
+                ]
+              ]
+            }
           },
           {
             "kind": "plane",
@@ -124,7 +180,20 @@
             ],
             "subdiv": 8,
             "layer": "ground",
-            "_why": "back wall/window, photo.png"
+            "_why": "back wall/window, photo.png | EXEC-B036-PARITY I7: extra blur 0->3 px across the settle (voice+2.6..+4.8), Hadi walkthrough 13:52",
+            "tracks": {
+              "blur": [
+                [
+                  251.1667,
+                  0
+                ],
+                [
+                  253.3667,
+                  3.0,
+                  "smooth"
+                ]
+              ]
+            }
           },
           {
             "kind": "plane",
@@ -881,17 +950,17 @@
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.5997,
                   1
                 ],
                 [
-                  250.6497,
+                  249.1197,
                   0,
                   "smooth"
                 ]
               ]
             },
-            "_why": "exact B035 last frame at the hand-off, dissolves while the camera moves"
+            "_why": "exact B035 last frame at the hand-off, dissolves while the camera moves | EXEC-B036-PARITY I1: dissolves voice+0.00..+0.52 (cut 238.48 full, 239.0 gone)"
           },
           {
             "kind": "polyline",
@@ -907,23 +976,23 @@
                 0.13
               ]
             ],
-            "color": "rgb(148,142,120)",
+            "color": "rgb(38,95,82)",
             "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
-                  1,
+                  250.2197,
+                  0.47,
                   "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
           },
           {
             "kind": "polyline",
@@ -939,23 +1008,23 @@
                 0.13
               ]
             ],
-            "color": "rgb(148,142,120)",
+            "color": "rgb(38,95,82)",
             "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
-                  1,
+                  250.2197,
+                  0.47,
                   "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
           },
           {
             "kind": "polyline",
@@ -971,23 +1040,23 @@
                 0.13
               ]
             ],
-            "color": "rgb(148,142,120)",
+            "color": "rgb(38,95,82)",
             "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
-                  1,
+                  250.2197,
+                  0.47,
                   "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
           },
           {
             "kind": "polyline",
@@ -1003,23 +1072,23 @@
                 0.13
               ]
             ],
-            "color": "rgb(148,142,120)",
+            "color": "rgb(38,95,82)",
             "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
-                  1,
+                  250.2197,
+                  0.47,
                   "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
           },
           {
             "kind": "polyline",
@@ -1035,23 +1104,23 @@
                 0.13
               ]
             ],
-            "color": "rgb(148,142,120)",
+            "color": "rgb(38,95,82)",
             "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
-                  1,
+                  250.2197,
+                  0.47,
                   "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
           },
           {
             "kind": "polyline",
@@ -1067,23 +1136,23 @@
                 0.13
               ]
             ],
-            "color": "rgb(148,142,120)",
+            "color": "rgb(38,95,82)",
             "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
-                  1,
+                  250.2197,
+                  0.47,
                   "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
           },
           {
             "kind": "polyline",
@@ -1099,23 +1168,23 @@
                 0.13
               ]
             ],
-            "color": "rgb(148,142,120)",
+            "color": "rgb(38,95,82)",
             "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
-                  1,
+                  250.2197,
+                  0.47,
                   "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
           },
           {
             "kind": "polyline",
@@ -1131,23 +1200,23 @@
                 0.13
               ]
             ],
-            "color": "rgb(148,142,120)",
+            "color": "rgb(38,95,82)",
             "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
-                  1,
+                  250.2197,
+                  0.47,
                   "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
           },
           {
             "kind": "polyline",
@@ -1163,23 +1232,23 @@
                 0.13
               ]
             ],
-            "color": "rgb(148,142,120)",
+            "color": "rgb(38,95,82)",
             "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
-                  1,
+                  250.2197,
+                  0.47,
                   "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
           },
           {
             "kind": "polyline",
@@ -1195,23 +1264,23 @@
                 0.13
               ]
             ],
-            "color": "rgb(148,142,120)",
+            "color": "rgb(38,95,82)",
             "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
-                  1,
+                  250.2197,
+                  0.47,
                   "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
           },
           {
             "kind": "polyline",
@@ -1227,23 +1296,23 @@
                 0.13
               ]
             ],
-            "color": "rgb(148,142,120)",
+            "color": "rgb(38,95,82)",
             "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
-                  1,
+                  250.2197,
+                  0.47,
                   "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
           },
           {
             "kind": "polyline",
@@ -1259,23 +1328,23 @@
                 0.13
               ]
             ],
-            "color": "rgb(148,142,120)",
+            "color": "rgb(38,95,82)",
             "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
-                  1,
+                  250.2197,
+                  0.47,
                   "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
           },
           {
             "kind": "polyline",
@@ -1291,23 +1360,23 @@
                 0.13
               ]
             ],
-            "color": "rgb(148,142,120)",
+            "color": "rgb(38,95,82)",
             "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
-                  1,
+                  250.2197,
+                  0.47,
                   "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
           },
           {
             "kind": "polyline",
@@ -1323,23 +1392,23 @@
                 0.13
               ]
             ],
-            "color": "rgb(148,142,120)",
+            "color": "rgb(38,95,82)",
             "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
-                  1,
+                  250.2197,
+                  0.47,
                   "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
           },
           {
             "kind": "polyline",
@@ -1355,23 +1424,23 @@
                 0.13
               ]
             ],
-            "color": "rgb(148,142,120)",
+            "color": "rgb(38,95,82)",
             "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
-                  1,
+                  250.2197,
+                  0.47,
                   "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
           },
           {
             "kind": "polyline",
@@ -1387,23 +1456,23 @@
                 0.13
               ]
             ],
-            "color": "rgb(148,142,120)",
+            "color": "rgb(38,95,82)",
             "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
-                  1,
+                  250.2197,
+                  0.47,
                   "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
           },
           {
             "kind": "polyline",
@@ -1419,23 +1488,23 @@
                 0.13
               ]
             ],
-            "color": "rgb(148,142,120)",
+            "color": "rgb(38,95,82)",
             "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
-                  1,
+                  250.2197,
+                  0.47,
                   "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
           },
           {
             "kind": "polyline",
@@ -1451,23 +1520,23 @@
                 0.13
               ]
             ],
-            "color": "rgb(148,142,120)",
+            "color": "rgb(38,95,82)",
             "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
-                  1,
+                  250.2197,
+                  0.47,
                   "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
           },
           {
             "kind": "polyline",
@@ -1483,23 +1552,23 @@
                 0.13
               ]
             ],
-            "color": "rgb(110,118,94)",
-            "width": 3,
+            "color": "rgb(37,87,69)",
+            "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
-                  1,
+                  250.2197,
+                  0.67,
                   "smooth"
                 ]
               ]
             },
-            "_why": "size-axis traced from live B021 plane-marks onto z0.13"
+            "_why": "size-axis traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
           },
           {
             "kind": "polyline",
@@ -1515,23 +1584,23 @@
                 0.13
               ]
             ],
-            "color": "rgb(91,108,81)",
-            "width": 2.5,
+            "color": "rgb(37,87,69)",
+            "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
-                  1,
+                  250.2197,
+                  0.67,
                   "smooth"
                 ]
               ]
             },
-            "_why": "history-axis-up traced from live B021 plane-marks onto z0.13"
+            "_why": "history-axis-up traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
           },
           {
             "kind": "polyline",
@@ -1547,23 +1616,430 @@
                 0.13
               ]
             ],
-            "color": "rgb(91,108,81)",
-            "width": 2.5,
+            "color": "rgb(37,87,69)",
+            "width": 2,
             "widthMode": "depth",
             "tracks": {
               "opacity": [
                 [
-                  248.8997,
+                  248.6197,
                   0
                 ],
                 [
-                  250.6497,
+                  250.2197,
+                  0.67,
+                  "smooth"
+                ]
+              ]
+            },
+            "_why": "history-axis-down traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+          },
+          {
+            "id": "axis-arrow-size",
+            "kind": "arrow",
+            "from": "originBase",
+            "to": [
+              3.80485,
+              -1.10954,
+              0.13
+            ],
+            "color": "rgb(28,79,80)",
+            "width": 3,
+            "head": {
+              "length": 14,
+              "width": 12
+            },
+            "tracks": {
+              "opacity": [
+                [
+                  248.6197,
+                  0
+                ],
+                [
+                  250.2197,
+                  0.88,
+                  "smooth"
+                ]
+              ]
+            },
+            "_why": "EXEC-B036-PARITY: the two carried dimensions as arrows from the origin (glaze scene.py:119-121, cut 239.0+)"
+          },
+          {
+            "id": "axis-arrow-history",
+            "kind": "arrow",
+            "from": "originBase",
+            "to": [
+              0.37147,
+              0.96841,
+              0.13
+            ],
+            "color": "rgb(28,79,80)",
+            "width": 3,
+            "head": {
+              "length": 14,
+              "width": 12
+            },
+            "tracks": {
+              "opacity": [
+                [
+                  248.6197,
+                  0
+                ],
+                [
+                  250.2197,
+                  0.88,
+                  "smooth"
+                ]
+              ]
+            },
+            "_why": "EXEC-B036-PARITY: the two carried dimensions as arrows from the origin (glaze scene.py:119-121, cut 239.0+)"
+          },
+          {
+            "id": "ink-history",
+            "kind": "plane",
+            "asset": "b036-inkHistory",
+            "corners": [
+              [
+                0.52,
+                0.8959807949314458,
+                0.131
+              ],
+              [
+                1.32,
+                0.8959807949314458,
+                0.131
+              ],
+              [
+                1.32,
+                0.5,
+                0.131
+              ],
+              [
+                0.52,
+                0.5,
+                0.131
+              ]
+            ],
+            "subdiv": 4,
+            "tracks": {
+              "opacity": [
+                [
+                  248.6197,
+                  0
+                ],
+                [
+                  250.2197,
                   1,
                   "smooth"
                 ]
               ]
             },
-            "_why": "history-axis-down traced from live B021 plane-marks onto z0.13"
+            "_why": "EXEC-B036-PARITY I4: History axis word, handwritten ink on the tray (Hadi 02:27 rule, P048), right of the axis tip as in cut 239.0"
+          },
+          {
+            "id": "ink-size",
+            "kind": "plane",
+            "asset": "b036-inkSize",
+            "corners": [
+              [
+                3.1,
+                -1.187685763658115,
+                0.131
+              ],
+              [
+                3.6,
+                -1.187685763658115,
+                0.131
+              ],
+              [
+                3.6,
+                -1.52,
+                0.131
+              ],
+              [
+                3.1,
+                -1.52,
+                0.131
+              ]
+            ],
+            "subdiv": 4,
+            "tracks": {
+              "opacity": [
+                [
+                  248.6197,
+                  0
+                ],
+                [
+                  250.2197,
+                  1,
+                  "smooth"
+                ]
+              ]
+            },
+            "_why": "EXEC-B036-PARITY I4: Size axis word, handwritten ink on the tray below the axis tip (cut 239.0)"
+          },
+          {
+            "id": "vec-speedboat-halo",
+            "kind": "line",
+            "from": "originBase",
+            "to": "sbBase",
+            "color": "rgb(248,226,179)",
+            "width": 9,
+            "tracks": {
+              "opacity": [
+                [
+                  248.6197,
+                  0
+                ],
+                [
+                  250.2197,
+                  0.92,
+                  "smooth"
+                ]
+              ]
+            },
+            "_why": "EXEC-B036-PARITY I5: cream under-stroke (scene.py:160)"
+          },
+          {
+            "id": "vec-speedboat",
+            "kind": "line",
+            "from": "originBase",
+            "to": "sbBase",
+            "color": "rgb(153,77,31)",
+            "width": 6,
+            "tracks": {
+              "opacity": [
+                [
+                  248.6197,
+                  0
+                ],
+                [
+                  250.2197,
+                  1,
+                  "smooth"
+                ]
+              ]
+            },
+            "_why": "EXEC-B036-PARITY I5: origin->speedboat data vector (scene.py:160)"
+          },
+          {
+            "id": "vec-speedboat-dot",
+            "kind": "dots",
+            "names": [
+              "sbBase"
+            ],
+            "dotPx": 4,
+            "color": "rgb(153,77,31)",
+            "tracks": {
+              "opacity": [
+                [
+                  248.6197,
+                  0
+                ],
+                [
+                  250.2197,
+                  1,
+                  "smooth"
+                ]
+              ]
+            },
+            "_why": "EXEC-B036-PARITY I5: tip dot r4 (scene.py:162)"
+          },
+          {
+            "id": "vec-houseboat-halo",
+            "kind": "line",
+            "from": "originBase",
+            "to": "hbBase",
+            "color": "rgb(248,226,179)",
+            "width": 9,
+            "tracks": {
+              "opacity": [
+                [
+                  248.6197,
+                  0
+                ],
+                [
+                  250.2197,
+                  0.92,
+                  "smooth"
+                ]
+              ]
+            },
+            "_why": "EXEC-B036-PARITY I5: cream under-stroke (scene.py:160)"
+          },
+          {
+            "id": "vec-houseboat",
+            "kind": "line",
+            "from": "originBase",
+            "to": "hbBase",
+            "color": "rgb(29,87,76)",
+            "width": 6,
+            "tracks": {
+              "opacity": [
+                [
+                  248.6197,
+                  0
+                ],
+                [
+                  250.2197,
+                  1,
+                  "smooth"
+                ]
+              ]
+            },
+            "_why": "EXEC-B036-PARITY I5: origin->houseboat data vector (scene.py:160)"
+          },
+          {
+            "id": "vec-houseboat-dot",
+            "kind": "dots",
+            "names": [
+              "hbBase"
+            ],
+            "dotPx": 4,
+            "color": "rgb(29,87,76)",
+            "tracks": {
+              "opacity": [
+                [
+                  248.6197,
+                  0
+                ],
+                [
+                  250.2197,
+                  1,
+                  "smooth"
+                ]
+              ]
+            },
+            "_why": "EXEC-B036-PARITY I5: tip dot r4 (scene.py:162)"
+          },
+          {
+            "id": "origin-dot",
+            "kind": "dots",
+            "names": [
+              "originBase"
+            ],
+            "dotPx": 5,
+            "color": "rgb(53,79,63)",
+            "tracks": {
+              "opacity": [
+                [
+                  248.6197,
+                  0
+                ],
+                [
+                  250.2197,
+                  0.94,
+                  "smooth"
+                ]
+              ]
+            },
+            "_why": "EXEC-B036-PARITY: origin dot r5 (scene.py:175)"
+          },
+          {
+            "id": "perp-size",
+            "kind": "rightAngle",
+            "at": "originBase",
+            "axes": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "size": 0.21,
+            "color": "rgb(19,74,77)",
+            "width": 3,
+            "tracks": {
+              "draw": [
+                [
+                  254.1167,
+                  0
+                ],
+                [
+                  254.6167,
+                  1,
+                  "standard"
+                ]
+              ],
+              "opacity": [
+                [
+                  254.1167,
+                  0
+                ],
+                [
+                  254.2167,
+                  1
+                ],
+                [
+                  271.6338,
+                  1
+                ],
+                [
+                  272.1338,
+                  0,
+                  "standard"
+                ]
+              ]
+            },
+            "_why": "EXEC-B036-PARITY I6: right angle between the tray axis and straight-up, drawn on \"perpendicular\" (live onset 256.273), held; marks sit at the origin as in scene.py corners (not the speedboat foot)"
+          },
+          {
+            "id": "perp-history",
+            "kind": "rightAngle",
+            "at": "originBase",
+            "axes": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "size": 0.21,
+            "color": "rgb(19,74,77)",
+            "width": 3,
+            "tracks": {
+              "draw": [
+                [
+                  254.1167,
+                  0
+                ],
+                [
+                  254.6167,
+                  1,
+                  "standard"
+                ]
+              ],
+              "opacity": [
+                [
+                  254.1167,
+                  0
+                ],
+                [
+                  254.2167,
+                  1
+                ],
+                [
+                  271.6338,
+                  1
+                ],
+                [
+                  272.1338,
+                  0,
+                  "standard"
+                ]
+              ]
+            },
+            "_why": "EXEC-B036-PARITY I6: right angle between the tray axis and straight-up, drawn on \"perpendicular\" (live onset 256.273), held; marks sit at the origin as in scene.py corners (not the speedboat foot)"
           },
           {
             "kind": "plane",
@@ -1594,17 +2070,17 @@
             "tracks": {
               "opacity": [
                 [
-                  248.7997,
+                  248.5997,
                   1
                 ],
                 [
-                  249.0497,
+                  248.8497,
                   0,
                   "smooth"
                 ]
               ]
             },
-            "_why": "B035 name chip chip-carrack lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish)"
+            "_why": "B035 name chip chip-carrack lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish) | EXEC-B036-PARITY I2: gone by voice+0.52 with the map (were ghost labels to +1.6)"
           },
           {
             "kind": "plane",
@@ -1635,17 +2111,17 @@
             "tracks": {
               "opacity": [
                 [
-                  248.9047,
+                  248.6242,
                   1
                 ],
                 [
-                  249.1547,
+                  248.8742,
                   0,
                   "smooth"
                 ]
               ]
             },
-            "_why": "B035 name chip chip-longship lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish)"
+            "_why": "B035 name chip chip-longship lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish) | EXEC-B036-PARITY I2: gone by voice+0.52 with the map (were ghost labels to +1.6)"
           },
           {
             "kind": "plane",
@@ -1676,17 +2152,17 @@
             "tracks": {
               "opacity": [
                 [
-                  249.0087,
+                  248.6487,
                   1
                 ],
                 [
-                  249.2587,
+                  248.8987,
                   0,
                   "smooth"
                 ]
               ]
             },
-            "_why": "B035 name chip chip-trireme lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish)"
+            "_why": "B035 name chip chip-trireme lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish) | EXEC-B036-PARITY I2: gone by voice+0.52 with the map (were ghost labels to +1.6)"
           },
           {
             "kind": "plane",
@@ -1717,17 +2193,17 @@
             "tracks": {
               "opacity": [
                 [
-                  249.1137,
+                  248.6732,
                   1
                 ],
                 [
-                  249.3637,
+                  248.9232,
                   0,
                   "smooth"
                 ]
               ]
             },
-            "_why": "B035 name chip chip-galleon lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish)"
+            "_why": "B035 name chip chip-galleon lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish) | EXEC-B036-PARITY I2: gone by voice+0.52 with the map (were ghost labels to +1.6)"
           },
           {
             "kind": "plane",
@@ -1758,17 +2234,17 @@
             "tracks": {
               "opacity": [
                 [
-                  249.2177,
+                  248.6977,
                   1
                 ],
                 [
-                  249.4677,
+                  248.9477,
                   0,
                   "smooth"
                 ]
               ]
             },
-            "_why": "B035 name chip chip-coracle lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish)"
+            "_why": "B035 name chip chip-coracle lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish) | EXEC-B036-PARITY I2: gone by voice+0.52 with the map (were ghost labels to +1.6)"
           },
           {
             "kind": "plane",
@@ -1799,17 +2275,17 @@
             "tracks": {
               "opacity": [
                 [
-                  249.3227,
+                  248.7222,
                   1
                 ],
                 [
-                  249.5727,
+                  248.9722,
                   0,
                   "smooth"
                 ]
               ]
             },
-            "_why": "B035 name chip chip-canoe lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish)"
+            "_why": "B035 name chip chip-canoe lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish) | EXEC-B036-PARITY I2: gone by voice+0.52 with the map (were ghost labels to +1.6)"
           },
           {
             "kind": "plane",
@@ -1840,17 +2316,17 @@
             "tracks": {
               "opacity": [
                 [
-                  249.4267,
+                  248.7467,
                   1
                 ],
                 [
-                  249.6767,
+                  248.9967,
                   0,
                   "smooth"
                 ]
               ]
             },
-            "_why": "B035 name chip chip-kayak lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish)"
+            "_why": "B035 name chip chip-kayak lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish) | EXEC-B036-PARITY I2: gone by voice+0.52 with the map (were ghost labels to +1.6)"
           },
           {
             "kind": "plane",
@@ -1881,17 +2357,17 @@
             "tracks": {
               "opacity": [
                 [
-                  249.5317,
+                  248.7712,
                   1
                 ],
                 [
-                  249.7817,
+                  249.0212,
                   0,
                   "smooth"
                 ]
               ]
             },
-            "_why": "B035 name chip chip-yacht lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish)"
+            "_why": "B035 name chip chip-yacht lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish) | EXEC-B036-PARITY I2: gone by voice+0.52 with the map (were ghost labels to +1.6)"
           },
           {
             "kind": "plane",
@@ -1922,17 +2398,17 @@
             "tracks": {
               "opacity": [
                 [
-                  249.6357,
+                  248.7957,
                   1
                 ],
                 [
-                  249.8857,
+                  249.0457,
                   0,
                   "smooth"
                 ]
               ]
             },
-            "_why": "B035 name chip chip-runabout lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish)"
+            "_why": "B035 name chip chip-runabout lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish) | EXEC-B036-PARITY I2: gone by voice+0.52 with the map (were ghost labels to +1.6)"
           },
           {
             "kind": "plane",
@@ -1963,17 +2439,17 @@
             "tracks": {
               "opacity": [
                 [
-                  249.7407,
+                  248.8202,
                   1
                 ],
                 [
-                  249.9907,
+                  249.0702,
                   0,
                   "smooth"
                 ]
               ]
             },
-            "_why": "B035 name chip chip-speedboat-amber lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish)"
+            "_why": "B035 name chip chip-speedboat-amber lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish) | EXEC-B036-PARITY I2: gone by voice+0.52 with the map (were ghost labels to +1.6)"
           },
           {
             "kind": "plane",
@@ -2004,17 +2480,17 @@
             "tracks": {
               "opacity": [
                 [
-                  249.8447,
+                  248.8447,
                   1
                 ],
                 [
-                  250.0947,
+                  249.0947,
                   0,
                   "smooth"
                 ]
               ]
             },
-            "_why": "B035 name chip chip-hovercraft lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish)"
+            "_why": "B035 name chip chip-hovercraft lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish) | EXEC-B036-PARITY I2: gone by voice+0.52 with the map (were ghost labels to +1.6)"
           },
           {
             "kind": "plane",
@@ -2045,17 +2521,17 @@
             "tracks": {
               "opacity": [
                 [
-                  249.9497,
+                  248.8692,
                   1
                 ],
                 [
-                  250.1997,
+                  249.1192,
                   0,
                   "smooth"
                 ]
               ]
             },
-            "_why": "B035 name chip chip-houseboat-teal lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish)"
+            "_why": "B035 name chip chip-houseboat-teal lying on the tray at z0.13, fades out staggered farthest-first (no 13-at-once vanish) | EXEC-B036-PARITY I2: gone by voice+0.52 with the map (were ghost labels to +1.6)"
           },
           {
             "id": "speed-axis",
@@ -4691,6 +5167,16 @@
     "b039-chip_cutter": {
       "src": "assets/cut-parity/b036-040/chip_cutter.png",
       "sha256": "51a9bf754b0ac76e63813af9205ee6a5e79cc71fda1f41e27b2306b52fd9b6e7"
+    },
+    "b036-inkHistory": {
+      "src": "assets/cut-parity/b036-040/ink_history.png",
+      "sha256": "9a66c63fd819a606cc046261755cbaeac0d5d0bf75618aaef634b8b7a5c94357",
+      "note": "EXEC-B036-PARITY: handwritten ink axis word (Kalam Bold, P048 style), make_ink_b036.py"
+    },
+    "b036-inkSize": {
+      "src": "assets/cut-parity/b036-040/ink_size.png",
+      "sha256": "87e1b9f6abd01d4d29b155caa9c41f660e61ff459f8cc000208294c1165f3305",
+      "note": "EXEC-B036-PARITY: handwritten ink axis word (Kalam Bold, P048 style), make_ink_b036.py"
     }
   },
   "audio_runs": {
@@ -4766,7 +5252,7 @@
             "interp": "spline",
             "keys": [
               [
-                248.5997,
+                250.733,
                 [
                   0.0,
                   -4.12088,
@@ -4774,7 +5260,7 @@
                 ]
               ],
               [
-                249.2453,
+                251.3786,
                 [
                   0.1845,
                   -4.94465,
@@ -4782,7 +5268,7 @@
                 ]
               ],
               [
-                249.5337,
+                251.667,
                 [
                   0.44675,
                   -5.85734,
@@ -4790,7 +5276,7 @@
                 ]
               ],
               [
-                249.7655,
+                251.8988,
                 [
                   0.79988,
                   -6.85454,
@@ -4798,7 +5284,7 @@
                 ]
               ],
               [
-                249.9694,
+                252.1027,
                 [
                   1.24101,
                   -7.84934,
@@ -4806,7 +5292,7 @@
                 ]
               ],
               [
-                250.1564,
+                252.2897,
                 [
                   1.76716,
                   -8.82778,
@@ -4814,7 +5300,7 @@
                 ]
               ],
               [
-                250.3324,
+                252.4657,
                 [
                   2.37646,
                   -9.76923,
@@ -4822,7 +5308,7 @@
                 ]
               ],
               [
-                250.5011,
+                252.6344,
                 [
                   3.16098,
                   -10.78156,
@@ -4830,7 +5316,7 @@
                 ]
               ],
               [
-                250.6648,
+                252.7981,
                 [
                   4.08374,
                   -11.80792,
@@ -4838,7 +5324,7 @@
                 ]
               ],
               [
-                250.8255,
+                252.9588,
                 [
                   5.10475,
                   -12.78752,
@@ -4846,7 +5332,7 @@
                 ]
               ],
               [
-                250.9847,
+                253.118,
                 [
                   6.217,
                   -13.70251,
@@ -4854,7 +5340,7 @@
                 ]
               ],
               [
-                251.1439,
+                253.2772,
                 [
                   7.40895,
                   -14.5317,
@@ -4862,7 +5348,7 @@
                 ]
               ],
               [
-                251.3046,
+                253.4379,
                 [
                   8.66836,
                   -15.2595,
@@ -4870,7 +5356,7 @@
                 ]
               ],
               [
-                251.4683,
+                253.6016,
                 [
                   9.98151,
                   -15.87348,
@@ -4878,7 +5364,7 @@
                 ]
               ],
               [
-                251.637,
+                253.7703,
                 [
                   11.33425,
                   -16.36547,
@@ -4886,7 +5372,7 @@
                 ]
               ],
               [
-                251.813,
+                253.9463,
                 [
                   12.71875,
                   -16.73036,
@@ -4894,7 +5380,7 @@
                 ]
               ],
               [
-                252.0,
+                254.1333,
                 [
                   14.10865,
                   -16.9519,
@@ -4902,7 +5388,7 @@
                 ]
               ],
               [
-                252.2039,
+                254.3372,
                 [
                   15.483,
                   -17.02325,
@@ -4910,7 +5396,7 @@
                 ]
               ],
               [
-                252.4357,
+                254.569,
                 [
                   16.82127,
                   -16.94119,
@@ -4918,7 +5404,7 @@
                 ]
               ],
               [
-                252.7241,
+                254.8574,
                 [
                   18.10281,
                   -16.70539,
@@ -4926,7 +5412,7 @@
                 ]
               ],
               [
-                253.3697,
+                255.503,
                 [
                   19.3118,
                   -16.32233,
@@ -4939,7 +5425,7 @@
             "interp": "spline",
             "keys": [
               [
-                248.5997,
+                250.733,
                 [
                   0.0,
                   0.0,
@@ -4947,7 +5433,7 @@
                 ]
               ],
               [
-                249.2453,
+                251.3786,
                 [
                   -0.03132,
                   0.07134,
@@ -4955,7 +5441,7 @@
                 ]
               ],
               [
-                249.5337,
+                251.667,
                 [
                   -0.06789,
                   0.11215,
@@ -4963,7 +5449,7 @@
                 ]
               ],
               [
-                249.7655,
+                251.8988,
                 [
                   -0.10416,
                   0.11458,
@@ -4971,7 +5457,7 @@
                 ]
               ],
               [
-                249.9694,
+                252.1027,
                 [
                   -0.14801,
                   0.14656,
@@ -4979,7 +5465,7 @@
                 ]
               ],
               [
-                250.1564,
+                252.2897,
                 [
                   -0.20609,
                   0.20828,
@@ -4987,7 +5473,7 @@
                 ]
               ],
               [
-                250.3324,
+                252.4657,
                 [
                   -0.28004,
                   0.29778,
@@ -4995,7 +5481,7 @@
                 ]
               ],
               [
-                250.5011,
+                252.6344,
                 [
                   -0.32694,
                   0.45413,
@@ -5003,7 +5489,7 @@
                 ]
               ],
               [
-                250.6648,
+                252.7981,
                 [
                   -0.37996,
                   0.65202,
@@ -5011,7 +5497,7 @@
                 ]
               ],
               [
-                250.8255,
+                252.9588,
                 [
                   -0.45985,
                   0.8662,
@@ -5019,7 +5505,7 @@
                 ]
               ],
               [
-                250.9847,
+                253.118,
                 [
                   -0.56786,
                   1.09154,
@@ -5027,7 +5513,7 @@
                 ]
               ],
               [
-                251.1439,
+                253.2772,
                 [
                   -0.70615,
                   1.32597,
@@ -5035,7 +5521,7 @@
                 ]
               ],
               [
-                251.3046,
+                253.4379,
                 [
                   -0.87444,
                   1.56305,
@@ -5043,7 +5529,7 @@
                 ]
               ],
               [
-                251.4683,
+                253.6016,
                 [
                   -1.07176,
                   1.79599,
@@ -5051,7 +5537,7 @@
                 ]
               ],
               [
-                251.637,
+                253.7703,
                 [
                   -1.29645,
                   2.01777,
@@ -5059,7 +5545,7 @@
                 ]
               ],
               [
-                251.813,
+                253.9463,
                 [
                   -1.54192,
                   2.2246,
@@ -5067,7 +5553,7 @@
                 ]
               ],
               [
-                252.0,
+                254.1333,
                 [
                   -1.80538,
                   2.40872,
@@ -5075,7 +5561,7 @@
                 ]
               ],
               [
-                252.2039,
+                254.3372,
                 [
                   -2.08164,
                   2.5644,
@@ -5083,7 +5569,7 @@
                 ]
               ],
               [
-                252.4357,
+                254.569,
                 [
                   -2.36487,
                   2.68738,
@@ -5091,7 +5577,7 @@
                 ]
               ],
               [
-                252.7241,
+                254.8574,
                 [
                   -2.64863,
                   2.77426,
@@ -5099,7 +5585,7 @@
                 ]
               ],
               [
-                253.3697,
+                255.503,
                 [
                   -2.92155,
                   2.81867,
@@ -5112,87 +5598,87 @@
             "interp": "spline",
             "keys": [
               [
-                248.5997,
+                250.733,
                 1120.0
               ],
               [
-                249.2453,
+                251.3786,
                 1266.397
               ],
               [
-                249.5337,
+                251.667,
                 1412.793
               ],
               [
-                249.7655,
+                251.8988,
                 1559.19
               ],
               [
-                249.9694,
+                252.1027,
                 1705.587
               ],
               [
-                250.1564,
+                252.2897,
                 1851.984
               ],
               [
-                250.3324,
+                252.4657,
                 1998.38
               ],
               [
-                250.5011,
+                252.6344,
                 2144.777
               ],
               [
-                250.6648,
+                252.7981,
                 2291.174
               ],
               [
-                250.8255,
+                252.9588,
                 2437.571
               ],
               [
-                250.9847,
+                253.118,
                 2583.967
               ],
               [
-                251.1439,
+                253.2772,
                 2730.364
               ],
               [
-                251.3046,
+                253.4379,
                 2876.761
               ],
               [
-                251.4683,
+                253.6016,
                 3023.158
               ],
               [
-                251.637,
+                253.7703,
                 3169.554
               ],
               [
-                251.813,
+                253.9463,
                 3315.951
               ],
               [
-                252.0,
+                254.1333,
                 3462.348
               ],
               [
-                252.2039,
+                254.3372,
                 3608.745
               ],
               [
-                252.4357,
+                254.569,
                 3755.141
               ],
               [
-                252.7241,
+                254.8574,
                 3901.538
               ],
               [
-                253.3697,
+                255.503,
                 4047.935
               ]
             ]
@@ -5201,147 +5687,147 @@
             "interp": "spline",
             "keys": [
               [
-                248.5997,
+                250.733,
                 [
                   640,
                   360.0
                 ]
               ],
               [
-                249.2453,
+                251.3786,
                 [
                   640,
                   354.357
                 ]
               ],
               [
-                249.5337,
+                251.667,
                 [
                   640,
                   348.715
                 ]
               ],
               [
-                249.7655,
+                251.8988,
                 [
                   640,
                   343.072
                 ]
               ],
               [
-                249.9694,
+                252.1027,
                 [
                   640,
                   337.429
                 ]
               ],
               [
-                250.1564,
+                252.2897,
                 [
                   640,
                   331.787
                 ]
               ],
               [
-                250.3324,
+                252.4657,
                 [
                   640,
                   326.144
                 ]
               ],
               [
-                250.5011,
+                252.6344,
                 [
                   640,
                   320.501
                 ]
               ],
               [
-                250.6648,
+                252.7981,
                 [
                   640,
                   314.858
                 ]
               ],
               [
-                250.8255,
+                252.9588,
                 [
                   640,
                   309.216
                 ]
               ],
               [
-                250.9847,
+                253.118,
                 [
                   640,
                   303.573
                 ]
               ],
               [
-                251.1439,
+                253.2772,
                 [
                   640,
                   297.93
                 ]
               ],
               [
-                251.3046,
+                253.4379,
                 [
                   640,
                   292.288
                 ]
               ],
               [
-                251.4683,
+                253.6016,
                 [
                   640,
                   286.645
                 ]
               ],
               [
-                251.637,
+                253.7703,
                 [
                   640,
                   281.002
                 ]
               ],
               [
-                251.813,
+                253.9463,
                 [
                   640,
                   275.36
                 ]
               ],
               [
-                252.0,
+                254.1333,
                 [
                   640,
                   269.717
                 ]
               ],
               [
-                252.2039,
+                254.3372,
                 [
                   640,
                   264.074
                 ]
               ],
               [
-                252.4357,
+                254.569,
                 [
                   640,
                   258.431
                 ]
               ],
               [
-                252.7241,
+                254.8574,
                 [
                   640,
                   252.789
                 ]
               ],
               [
-                253.3697,
+                255.503,
                 [
                   640,
                   247.146
