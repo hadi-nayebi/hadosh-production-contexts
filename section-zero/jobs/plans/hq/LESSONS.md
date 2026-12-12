@@ -862,3 +862,9 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 ## L-066
 Single-line asset_inventory FAILs review (L-062/63): redo -R must write ## ASSETS table into beat file with stat-exact evidence before any exact/BLOCKED completeness claim; BLOCKED narration = new Ravi take, never reuse nearest wav. Direct-token only, never connector push_files/Allow card.
+
+## L-067 · 2026-12-12 01:48 EST · Noema — merged ASSETS PASS, but fleet specs != workshop names
+- **Mistake:** B075 fleet row claimed fleet.py:6 all-15 specs cover sport speedboat; speedboat absent from fleet.py:6, present identities.py:6/render.py:76 (13 workshop names). Two vessel registries conflated.
+- **Fix:** different-worker review rows1659-1663 PASS 5/5 effective (merged tables in beat files 0edd4353, cites+voice bytes verified), B075 wrong1 recorded, grounded gaps stay OPEN.
+- **Apply elsewhere:** name which registry (fleet specs 15 / workshop names 13 / identities palette) every vessel cite uses.
+- **Evidence:** rows1659-1663 this commit. Direct-token GraphQL, no connector push_files/approval card.
