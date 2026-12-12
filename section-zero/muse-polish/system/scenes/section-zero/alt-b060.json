@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B060 (ALT-ADD-B060 row 5262, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage queue 2026-12-11: fork/rejoin re-pinned from scene times 393.412/399.812 to current staging skeleton clock (B060 start 389.036999 / B061 start 395.742853, b056-060 eb85ac61 / b061-065 b74bbf1a); option-b beat unit U05 set from skeleton B060; slot 6.705854 s, option b length 7.25 s (+0.544146 s rejoin shift if B picked, default A +0); pace metadata corrected per review to 30 syl / 5.04 syl/s."
+ ],
+ "assets": {
+  "alt-b060-b-cap": {
+   "note": "A/B option caption card on black, header version B (skeleton placeholder; final render has no burned captions)",
+   "sha256": "d7914b07394aacfd447c0cfd29f119ae9437428133880612dbfdc8e186583f53",
+   "src": "assets/alt/captions/B060-b.png"
+  },
+  "alt-b060-b-voice": {
+   "note": "Ravi TTS draft for A/B (tts speak --speed 98, words exactly as option narration, never fal, not time-stretched; recount 30 syl (10+20) / 5.95 s speech-only = 5.04 syl/s (review-corrected, row 5262), band 4.8-5.4, -40 dB disclosed 6.57 s = 4.57 syl/s threshold-sensitive; 10 ms RMS -35 dBFS governing, pauses >=0.10 s excluded (0.60 s), speech span 0.10-6.65 s; trimmed 0.00-6.80 s, gain +2.0 dB, 48 kHz mono 24-bit, 6.800 s, speech RMS -20.60 dBFS (below ~-19.5 target: peak cap binds first), peak -2.07 dBFS). Clone swap B060-b_hadi.wav only if Hadi approves wording as final.",
+   "sha256": "df5b8040d5ea8acaae3c4cfeec9ba5ee02fb918ffb5e6370353536a4ea3518e2",
+   "src": "assets/audio/voice/alt/B060-b_ravi.wav"
+  }
+ },
+ "variants": {
+  "alt-b060": {
+   "decided": null,
+   "default": "a",
+   "fork": 389.036999,
+   "fork_beat": "B060",
+   "job": "ALT-ADD-B060",
+   "options": [
+    {
+     "beats": [
+      "B060"
+     ],
+     "id": "a",
+     "inline": true,
+     "label": "A · now",
+     "why": "The current film: B060 as built (skeleton on muse/sz-next), OLD wording stays default, never silently replaced. OLD recount 29 syl (9+20) / 6.3 s speech = 4.60 syl/s, below band 4.8-5.4 (context/B060.md ## TX)."
+    },
+    {
+     "audio": [
+      {
+       "asset": "alt-b060-b-voice",
+       "gain": 0.891,
+       "id": "voice-alt-b060-b",
+       "time": [
+        0.25,
+        7.05
+       ],
+       "voices": {
+        "hadi": null,
+        "previous": null,
+        "ravi": "alt-b060-b-voice"
+       },
+       "why": "this option's line, 0.25 s lead, -1 dB gain"
+      }
+     ],
+     "beats": [
+      {
+       "arc": "ARC-8",
+       "audio": {
+        "pace_syll_s": 5.04,
+        "voice": "voice-alt-b060-b"
+       },
+       "end": 7.25,
+       "id": "B060",
+       "unit": "U05",
+       "start": 0,
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b060-b-black"
+         },
+         {
+          "layer": "alt-b060-b-cap"
+         }
+        ]
+       },
+       "written": {
+        "narration": "Here we can choose different properties. Group the boats by purpose, and similar directions now mean similar uses."
+       }
+      }
+     ],
+     "id": "b",
+     "label": "B · “different properties”",
+     "length": 7.25,
+     "nodes": [
+      {
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "id": "alt-b060-b-black",
+       "time": [
+        0,
+        7.25
+       ],
+       "type": "image",
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "asset": "alt-b060-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "id": "alt-b060-b-cap",
+       "time": [
+        0,
+        7.25
+       ],
+       "type": "image",
+       "why": "caption card = this option's words verbatim; whole line 114 chars / 7.25 s = 15.7 CPS (under 17 target, cap 20; static skeleton card, phrase captions come with the visual layer)"
+      }
+     ],
+     "picture": "own",
+     "src": "src: jobs/ctx/5262.md (ALT-ADD-B060) + 5184.md TX-B060 change verdict; context/B060.md ## TX; context/HADI_ARC_20261211-1635.md:31 ARC-8; final_script.json:593-600; hadi-chat 2026-12-11 21:10 TX + 21:29 A/B forks + 22:23 fork UI",
+     "why": "Exactly 1 phrase change, \"a different view\" -> \"different properties\"; matches the on-screen regroup (no camera move), echoes B059 properties/three and ARC-8 wording. Length 7.25 = 0.25 lead + 6.80 take + 0.2 tail, 0.544146 s over the beat's own 6.705854 s slot, so picking B shifts everything after the rejoin by +0.544146 s (player handles it); ALT-ADD runtime cost 0 s of the 20:00 cap until sequenced/decided."
+    }
+   ],
+   "rejoin": 395.742853,
+   "rejoin_beat": "B061",
+   "why": "B060 wording: A = current line (\"Here we can choose a different view. Group the boats by purpose, and similar directions now mean similar uses.\"); B = \"Here we can choose different properties. Group the boats by purpose, and similar directions now mean similar uses.\" — one phrase matches the regroup (axes/chips fade, rays regroup into purpose clusters, no camera move) and lifts pace 4.60 -> 5.04 syl/s. Hadi picks in the video."
+  }
+ }
+}

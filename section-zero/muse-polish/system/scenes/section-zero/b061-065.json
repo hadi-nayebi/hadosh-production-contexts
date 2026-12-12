@@ -7,7 +7,7 @@
    "id": "B061",
    "unit": "U05",
    "start": 395.742853,
-   "end": 408.789,
+   "end": 403.61454,
    "arc": "ARC-8",
    "written": {
     "narration": "Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard."
@@ -31,7 +31,7 @@
   {
    "id": "B062",
    "unit": "U05",
-   "start": 408.789,
+   "start": 403.61454,
    "end": 415.319,
    "arc": "ARC-8",
    "written": {
@@ -159,7 +159,7 @@
     ],
     "time": [
      393.60952,
-     406.655667
+     401.481207
     ],
     "why": "SKEL-B061: caption card = the approved words, on black, until picture layers land."
    },
@@ -174,7 +174,7 @@
      720
     ],
     "time": [
-     406.655667,
+     401.481207,
      413.185667
     ],
     "why": "SKEL-B062: caption card = the approved words, on black, until picture layers land."
@@ -242,8 +242,8 @@
   },
   "ravi-b062": {
    "src": "assets/audio/voice/placeholder-ravi/B062_ravi.wav",
-   "sha256": "b045d4b4826f9ddb89f71b163460e4eee2b46cffeed2d1c903b4e2eb49d4023e",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B062 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "d2894b36a5f6d36f1b3065252fe9ae38e18eb544521f304da087496bf1ae7e42",
+   "note": "Ravi TTS placeholder, re-take SKEL-FIX-B062 2026-12-11 (tts speak --speed 104, words == final_script B062 exactly, ASR-checked; trimmed -50 dB, loudnorm two-pass -20.5 LUFS, peak -1.7 dBFS, 48 kHz s24 mono, 6.527417 s; 27 syl / 5.381707 s speech = 5.02 syl/s at -35 dB, 4.89 at -40 dB; old take 6.18 syl/s out of band; never time-stretched, no fal/clone). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b062": {
    "src": "assets/skeleton/captions/B062.png",
@@ -288,10 +288,10 @@
     "asset": "ravi-b061",
     "time": [
      395.992853,
-     403.733478
+     403.71454
     ],
     "gain": 0.891,
-    "why": "B061 line, Ravi placeholder SKEL-FIX-B061: onset = B060 speech end 395.516874 + 0.650 gap (clip lead 0.174021 at -35dB, d=0.05; take unchanged, pace 5.06 syl/s in band). Gain = -1 dB rule.",
+    "why": "B061 line, Ravi placeholder SKEL-FIX-B061: onset = B060 speech end 395.516874 + 0.650 gap (clip lead 0.174021 at -35dB, d=0.05; take unchanged, pace 5.06 syl/s in band). Gain = -1 dB rule. SKEL-FIX-B061-TRAIL (row 5587): clip end 403.733478 -> 403.71454 = speech end 403.21454 + 0.5 trailing-silence limit (take tail beyond is silence).",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b061",
@@ -302,11 +302,11 @@
     "id": "voice-b062",
     "asset": "ravi-b062",
     "time": [
-     409.039,
-     415.119167
+     403.86454,
+     410.391957
     ],
     "gain": 0.891,
-    "why": "B062 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B062 line, Ravi placeholder SKEL-FIX-B062: onset = B061 speech end 403.21454 + 0.650 gap; new Ravi TTS take of the same words (speed 104, lead 0), pace 5.02 syl/s speech-only at -35 dB (4.89 at -40), clip start = beat start + 0.25. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b062",
