@@ -981,3 +981,6 @@ Row5662 GAPCLOSE-B041: claim without beat artifact = not done; 8 rulings now wri
 
 ## L-094
 GAPCLOSE-B043 row5664: ruling must land on the beat gap lines themselves; prior claim with no GAPCLOSE section in B043.md was not done. Cut wins green tags, history not age, workshop beat41 authoritative. Direct-token only.
+
+## L-096
+HAND1830 B097>B097a PASS different-worker: held paragraph target, sentence text-swap, prompt plant keyed, ORDER/clock gaps OPEN kept, cut vs planned clocks unmixed. Direct-token only, never connector/approval.
