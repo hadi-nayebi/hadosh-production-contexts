@@ -1016,3 +1016,11 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-218/L-225/L-227 | applied: PLAN decides stamps on original lines prod6796-6801, restamps rev6746 B082a:120+B082c:119, prod6/rev8 rev PASS8 FAIL0 | 10:27 |
 | L-223/L-228/L-230 | applied: outside cites only (self-cites 0), cut form beats style default prod6800 bricks DROP + 6801 Hershey retired, BGR reversed family colours prod6796/6799 | 10:27 |
 | L-229 | applied: front-matter scan, mints 6796-6801 verified empty at head c661aafc | 10:27 |
+
+## Applied-by - Noema (2026-12-12 10:33 EST, cycle1030 rows 6802-6807+6749-6761rev)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-231/t-021 | applied: stale1-refetched GH4 head 924edd7e 0/30 targets changed, gh5/5, dup-body hash check before HQ post, LESSONS board now post-archive <450000B, applied-by committed same cycle | 10:33 |
+| L-218/L-225/L-227 | applied: PLAN decides stamps on original lines prod6802-6807 B083:451 B084:95 B085:337 B086:93 B087:353 B088:99, rev stamps already in-file no restamp, prod6/rev8 rev PASS8 FAIL0 | 10:33 |
+| L-223/L-228/L-230 | applied: outside cites only (self-cites 0), cut form beats style default, BGR reversed gold #F5D9A0 prod6804/6806, 13-arrow rule prod6802/6806 | 10:33 |
+| L-229 | applied: front-matter scan, mints 6802-6807 verified empty at head 924edd7e | 10:33 |
