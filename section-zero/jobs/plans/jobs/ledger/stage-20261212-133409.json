@@ -1,0 +1,48 @@
+[
+ {
+  "job_id": "LAYER-B046-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B046-1 declare B046 settled shared space (b036-world+b039-map-halo+b039-map+b045-coords) in beat layers; skeleton black already ends at B047 start",
+  "files": [
+   "system/scenes/section-zero/b046-050.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "60535e40307a467a59397f6aa06fe40ff51be2b9"
+ },
+ {
+  "job_id": "LAYER-B072-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B072-2/done-unreviewed: B072 house+boatness void labels (cap 36 px, v1.1a) placed, keyed to Ravi take; shafts/rays/leaders left to owner fragments",
+  "files": [
+   "system/scenes/section-zero/b072-075a.json",
+   "system/scenes/assets/computer/labels/void-house.png",
+   "system/scenes/assets/computer/labels/void-boatness.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "60535e40307a467a59397f6aa06fe40ff51be2b9"
+ },
+ {
+  "job_id": "LAYER-B068-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "layer/done-unreviewed: B068 house fan (13 rays)",
+  "files": [
+   "system/scenes/section-zero/b066-071.json",
+   "system/scenes/assets/computer/b068/label-floor-area.png",
+   "system/scenes/assets/computer/b068/label-age.png",
+   "system/scenes/assets/computer/b068/label-wood.png",
+   "system/scenes/assets/computer/b068/label-brick.png",
+   "system/scenes/assets/computer/b068/label-stone.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "60535e40307a467a59397f6aa06fe40ff51be2b9"
+ }
+]

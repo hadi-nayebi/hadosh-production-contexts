@@ -1,0 +1,151 @@
+[
+ {
+  "job_id": "LAYER-B046-1",
+  "author": "ravi",
+  "files": [
+   "context/B046.md",
+   "jobs/ctx/3151.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B046.md": [
+    55715,
+    56350
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: declare B046 settled shared space in beat layers, queue 1797100395437-LAYER-B046-1",
+  "enqueued_at": 1797100431.3318768
+ },
+ {
+  "job_id": "LAYER-B072-2",
+  "author": "ravi",
+  "files": [
+   "context/B072.md",
+   "jobs/ctx/3296.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B072.md": [
+    140457,
+    140962
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B072 house+boatness void labels cap 36px queued 1797100400327; ASSETS cites fixed",
+  "enqueued_at": 1797100432.4224734
+ },
+ {
+  "job_id": "LAYER-B068-2",
+  "author": "ravi",
+  "files": [
+   "context/B068.md",
+   "jobs/ctx/3284.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B068.md": [
+    97835,
+    98364
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "layer: B068 house fan",
+  "enqueued_at": 1797100438.337986
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-133409.json"
+  ],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 60535e4 ledger (3 jobs)",
+  "enqueued_at": 1797100449.033636
+ },
+ {
+  "job_id": "GAPCLOSE-B064-1240",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6942.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797100475.2337353
+ },
+ {
+  "job_id": "GAPCLOSE-B065-1240",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6943.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797100479.8300855
+ },
+ {
+  "job_id": "LAYER-B052-1",
+  "author": "ravi",
+  "files": [
+   "context/B052.md",
+   "jobs/ctx/3187.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B052.md": [
+    98683,
+    99238
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B052 void space layer landed 2b89d5e, verified validator/stills/identity, RESULT + B052 applied note",
+  "enqueued_at": 1797100491.3361413
+ },
+ {
+  "job_id": "SWEEP-1335",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/comic_test/media-generation-c07-1797100239.json",
+   "context/units/unit-01/comic_test/media-generation-c08-1797100244.json",
+   "context/units/unit-01/comic_test/media-generation-c09-1797100240.json",
+   "context/units/unit-01/comic_test/media-generation-c10-r2-1797100278.json",
+   "context/units/unit-01/comic_test/media-generation-c11-1797100240.json",
+   "context/units/unit-01/comic_test/media-generation-c12-1797100276.json",
+   "context/units/unit-01/comic_test/media-generation-last-upload-handles.json"
+  ],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
