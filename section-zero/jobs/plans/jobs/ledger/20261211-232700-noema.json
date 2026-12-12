@@ -1,0 +1,46 @@
+[
+ {
+  "job_id": "B041-B042-VERIFY",
+  "stage": "observe",
+  "status": "shared-awaiting-review",
+  "what": "cross-verify apply packet: 7A/11B correct grouped, A3/A4 flagged conditional, 7 rulings, dup 3",
+  "files": [
+   "section-zero/jobs/plans/context/noema-2325/B041-B042-verify.md"
+  ],
+  "lines_added": 46,
+  "author": "noema"
+ },
+ {
+  "job_id": "B043-B044-VERIFY",
+  "stage": "observe",
+  "status": "shared-awaiting-review",
+  "what": "cross-verify: A=3 wrong, recount 9 unconditional edits, A2 dup/A3 old-text absent, 6 rulings, dup 1",
+  "files": [
+   "section-zero/jobs/plans/context/noema-2325/B043-B044-verify.md"
+  ],
+  "lines_added": 110,
+  "author": "noema"
+ },
+ {
+  "job_id": "B045-B046-VERIFY",
+  "stage": "observe",
+  "status": "shared-awaiting-review",
+  "what": "cross-verify: B=23 correct, A6 not apply-now gated+placeholder, 3 rulings, dup 0",
+  "files": [
+   "section-zero/jobs/plans/context/noema-2325/B045-B046-verify.md"
+  ],
+  "lines_added": 39,
+  "author": "noema"
+ },
+ {
+  "job_id": "B047-B048-VERIFY",
+  "stage": "observe",
+  "status": "shared-awaiting-review",
+  "what": "cross-verify: A 0/3 verbatim, real 3 edits misfiled blocked, B counts wrong, 3-4 rulings, dup 2",
+  "files": [
+   "section-zero/jobs/plans/context/noema-2325/B047-B048-verify.md"
+  ],
+  "lines_added": 113,
+  "author": "noema"
+ }
+]
