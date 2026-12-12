@@ -44,8 +44,16 @@
    "visual": {
     "layers": [
      {
+      "layer": "b057-void",
+      "why": "computer void background, first layer (LAYER-B057-PICTURE; closes black seams to B056/B058 void)"
+     },
+     {
+      "layer": "b057-fan",
+      "why": "13-arrow fan + houseboat/cutter chips + size/age/speed cues on live speech words (LAYER-B057-PICTURE)"
+     },
+     {
       "layer": "skel-cap-b057",
-      "why": "skeleton caption card on black (placeholder)"
+      "why": "skeleton caption card (placeholder, transparent over picture)"
      }
     ]
    },
@@ -164,10 +172,939 @@
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
    {
+    "id": "b057-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     367.689354,
+     373.667979
+    ],
+    "why": "LAYER-B057-PICTURE: computer void under B057, closing the void->black->void seams at B056>B057 and B057>B058 film 375.551312 (B056/B058/B059/B060 already play over the void; B057 was the only skeleton-black beat in b056-060). b056-060.style.md:6 background = near-black void, no tray/room; B057.md PICTURE 13-arrow fan on near-black; ARC-8 back to local space. time = beat start film 369.822687 (abuts b056-void end node 367.689354) to caption-card end node 373.667979 (caption 0.25s overrun), node clock = film - 2.133333. grade identical to b058-void (inverse of root grade hold), box [0,0,1280,720]. Caption card above it is transparent, so the void is the visible background."
+   },
+   {
+    "id": "b057-fan",
+    "type": "group",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     367.689354,
+     373.417979
+    ],
+    "why": "LAYER-B057-PICTURE: held 13-arrow local fan + houseboat/cutter chips + size/age/speed cues replacing caption-card-only B057 (B057.md PICTURE: 13-arrow fan, tips nearly coincident bottom-centre, axis speed up/size right/age left; b056-060.style.md fan/chips/axes; ARC-8 workshop limit three at a time). Fan present at beat start before speech, locked camera, no re-entry (GAPCLOSE-B057-1010); cues keyed to live Ravi-take word onsets (houseboat 371.947, cutter 372.933, size 374.165, age 374.412, speed 374.905 film; syllable-proportional in sentence 2 anchored by silencedetect -35dB on B057_ravi.wav, 1.0-1.3s earlier than cut), not cut times. Node time = film - 2.133333, beat window to B057>B058 seam film 375.551312; B058 fan continuation still owed by its own layer job.",
+    "data": {
+     "boats": [
+      "canoe",
+      "kayak",
+      "galleon",
+      "yacht",
+      "runabout",
+      "coracle",
+      "longship",
+      "carrack",
+      "trireme",
+      "speedboat",
+      "houseboat",
+      "hovercraft",
+      "cutter"
+     ],
+     "palette": {
+      "canoe": "#77d4ae",
+      "kayak": "#b6a4fc",
+      "galleon": "#efb26a",
+      "yacht": "#70ceef",
+      "runabout": "#f28ca7",
+      "coracle": "#c4d981",
+      "longship": "#8dacf5",
+      "carrack": "#e9d584",
+      "trireme": "#cba4d4",
+      "speedboat": "#79e0dc",
+      "houseboat": "#efa17e",
+      "hovercraft": "#c9cad2",
+      "cutter": "#bbd180"
+     },
+     "scale_vs_cut": 1.3,
+     "src": "assets-intake/computer/identities.py:6 palette; render.py:109-145 plot(local=True)/AXIS_CUES/measurement_axes; purpose_return.py mark() leaders; local_offsets(1) geometry"
+    },
+    "children": [
+     {
+      "id": "b057-ray-canoe",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 547.7 418.3 M 557.0 403.0 L 547.7 418.3 L 565.5 416.5 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#77d4ae",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#77d4ae"
+       }
+      },
+      "why": "13-arrow local fan ray 'canoe' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE)."
+     },
+     {
+      "id": "b057-ray-kayak",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 519.7 379.5 M 534.2 369.1 L 519.7 379.5 L 536.8 384.9 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#b6a4fc",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#b6a4fc"
+       }
+      },
+      "why": "13-arrow local fan ray 'kayak' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE)."
+     },
+     {
+      "id": "b057-ray-galleon",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 843.8 382.4 M 827.0 388.6 L 843.8 382.4 L 828.8 372.7 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#efb26a",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#efb26a"
+       }
+      },
+      "why": "13-arrow local fan ray 'galleon' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE)."
+     },
+     {
+      "id": "b057-ray-yacht",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 697.6 319.5 M 689.1 335.3 L 697.6 319.5 L 679.9 322.2 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#70ceef",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#70ceef"
+       }
+      },
+      "why": "13-arrow local fan ray 'yacht' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE)."
+     },
+     {
+      "id": "b057-ray-runabout",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 411.1 227.7 M 428.9 228.7 L 411.1 227.7 L 420.9 242.6 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#f28ca7",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#f28ca7"
+       }
+      },
+      "why": "13-arrow local fan ray 'runabout' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE)."
+     },
+     {
+      "id": "b057-ray-coracle",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 539.8 441.0 M 547.3 424.7 L 539.8 441.0 L 557.3 437.1 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#c4d981",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#c4d981"
+       }
+      },
+      "why": "13-arrow local fan ray 'coracle' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE)."
+     },
+     {
+      "id": "b057-ray-longship",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 741.5 327.9 M 728.7 340.3 L 741.5 327.9 L 723.9 325.1 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#8dacf5",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#8dacf5"
+       }
+      },
+      "why": "13-arrow local fan ray 'longship' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE)."
+     },
+     {
+      "id": "b057-ray-carrack",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 873.1 418.2 M 855.6 422.0 L 873.1 418.2 L 859.5 406.5 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#e9d584",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#e9d584"
+       }
+      },
+      "why": "13-arrow local fan ray 'carrack' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE)."
+     },
+     {
+      "id": "b057-ray-trireme",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 808.1 297.7 M 795.9 310.7 L 808.1 297.7 L 790.4 295.7 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#cba4d4",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#cba4d4"
+       }
+      },
+      "why": "13-arrow local fan ray 'trireme' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE)."
+     },
+     {
+      "id": "b057-ray-speedboat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 560.0 202.7 M 574.4 213.4 L 560.0 202.7 L 560.1 220.6 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#79e0dc",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#79e0dc"
+       }
+      },
+      "why": "13-arrow local fan ray 'speedboat' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE)."
+     },
+     {
+      "id": "b057-ray-houseboat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 569.7 519.9 M 568.8 502.0 L 569.7 519.9 L 583.4 508.5 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#efa17e",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#efa17e"
+       }
+      },
+      "why": "13-arrow local fan ray 'houseboat' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE)."
+     },
+     {
+      "id": "b057-ray-hovercraft",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 632.1 229.2 M 641.1 244.7 L 632.1 229.2 L 625.1 245.6 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#c9cad2",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#c9cad2"
+       }
+      },
+      "why": "13-arrow local fan ray 'hovercraft' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE)."
+     },
+     {
+      "id": "b057-ray-cutter",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 575.7 516.0 M 574.4 498.2 L 575.7 516.0 L 589.2 504.3 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#bbd180",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#bbd180"
+       }
+      },
+      "why": "13-arrow local fan ray 'cutter' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE)."
+     },
+     {
+      "id": "b057-origin",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 634.5 360 A 5.5 5.5 0 1 0 645.5 360 A 5.5 5.5 0 1 0 634.5 360 Z",
+       "strokes": [],
+       "fill": {
+        "color": "#f8daff"
+       }
+      },
+      "why": "boat_origin dot (render.py:37-38 boat_origin radius 5.5, MEAN_INK (248,218,255)) at fan centre."
+     },
+     {
+      "id": "b057-axis-size",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "why": "measurement axis 'size' (render.py:132 measurement_axes line ink (113,128,121) from centre to AXIS_CUES shift x1.3), keyed to live speech word film 374.165, held to B057>B058 seam.",
+      "children": [
+       {
+        "id": "b057-axisline-size",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 640.0 360.0 L 991.0 396.4",
+         "strokes": [
+          {
+           "color": "#718079",
+           "width": 1.5,
+           "cap": "butt"
+          }
+         ]
+        },
+        "why": "'size' axis line, held through B057 (axes hold through B059 in cut, B057.md NEIGHBOURS; B058 fan layer still owed).",
+        "tracks": {
+         "opacity": [
+          [
+           371.731667,
+           0
+          ],
+          [
+           371.981667,
+           1,
+           "smooth"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b057-label-size",
+        "type": "image",
+        "asset": "b057-label-size",
+        "box": [
+         944.0,
+         357.4,
+         94,
+         58
+        ],
+        "why": "axis cue 'size' label at render.py:131 AXIS_CUES shift (270, 28) x1.3; enters before live 'size' onset film 374.165 (Ravi take, not cut time); 1.15x pulse peaking 20ms before the word (render.py measurement_axes pulse, capped under 1.27x).",
+        "tracks": {
+         "opacity": [
+          [
+           371.731667,
+           0
+          ],
+          [
+           371.981667,
+           1,
+           "smooth"
+          ]
+         ],
+         "scale": [
+          [
+           371.731667,
+           1
+          ],
+          [
+           372.011667,
+           1.15,
+           "smooth"
+          ],
+          [
+           372.431667,
+           1,
+           "smooth"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "b057-axis-age",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "why": "measurement axis 'age' (render.py:132 measurement_axes line ink (113,128,121) from centre to AXIS_CUES shift x1.3), keyed to live speech word film 374.412, held to B057>B058 seam.",
+      "children": [
+       {
+        "id": "b057-axisline-age",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 640.0 360.0 L 357.9 414.6",
+         "strokes": [
+          {
+           "color": "#718079",
+           "width": 1.5,
+           "cap": "butt"
+          }
+         ]
+        },
+        "why": "'age' axis line, held through B057 (axes hold through B059 in cut, B057.md NEIGHBOURS; B058 fan layer still owed).",
+        "tracks": {
+         "opacity": [
+          [
+           371.978667,
+           0
+          ],
+          [
+           372.228667,
+           1,
+           "smooth"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b057-label-age",
+        "type": "image",
+        "asset": "b057-label-age",
+        "box": [
+         311.4,
+         375.6,
+         93,
+         58
+        ],
+        "why": "axis cue 'age' label at render.py:131 AXIS_CUES shift (-217, 42) x1.3; enters before live 'age' onset film 374.412 (Ravi take, not cut time); no pulse: size-age-speed onsets <0.5s apart, middle pulse suppressed (LAYER-B057-4 spacing gate).",
+        "tracks": {
+         "opacity": [
+          [
+           371.978667,
+           0
+          ],
+          [
+           372.228667,
+           1,
+           "smooth"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "b057-axis-speed",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "why": "measurement axis 'speed' (render.py:132 measurement_axes line ink (113,128,121) from centre to AXIS_CUES shift x1.3), keyed to live speech word film 374.905, held to B057>B058 seam.",
+      "children": [
+       {
+        "id": "b057-axisline-speed",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 640.0 360.0 L 640.0 107.8",
+         "strokes": [
+          {
+           "color": "#718079",
+           "width": 1.5,
+           "cap": "butt"
+          }
+         ]
+        },
+        "why": "'speed' axis line, held through B057 (axes hold through B059 in cut, B057.md NEIGHBOURS; B058 fan layer still owed).",
+        "tracks": {
+         "opacity": [
+          [
+           372.471667,
+           0
+          ],
+          [
+           372.721667,
+           1,
+           "smooth"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b057-label-speed",
+        "type": "image",
+        "asset": "b057-label-speed",
+        "box": [
+         569.5,
+         68.8,
+         141,
+         58
+        ],
+        "why": "axis cue 'speed' label at render.py:131 AXIS_CUES shift (0, -194) x1.3; enters before live 'speed' onset film 374.905 (Ravi take, not cut time); 1.15x pulse peaking 20ms before the word (render.py measurement_axes pulse, capped under 1.27x).",
+        "tracks": {
+         "opacity": [
+          [
+           372.471667,
+           0
+          ],
+          [
+           372.721667,
+           1,
+           "smooth"
+          ]
+         ],
+         "scale": [
+          [
+           372.471667,
+           1
+          ],
+          [
+           372.751667,
+           1.15,
+           "smooth"
+          ],
+          [
+           373.171667,
+           1,
+           "smooth"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "b057-leader-houseboat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 569.7 519.9 L 419.7 555.9",
+       "strokes": [
+        {
+         "color": "#93a298",
+         "width": 1.5,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "shared-tip leader to houseboat chip (purpose_return.py mark() leader ink (147,162,152), offset (-150, 36) from tip (widened from cut (-82,36)/(81,38) render.py:202 so enlarged chips do not overlap)).",
+      "tracks": {
+       "opacity": [
+        [
+         369.413667,
+         0
+        ],
+        [
+         369.713667,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b057-chip-houseboat",
+      "type": "image",
+      "asset": "b057-chip-houseboat",
+      "box": [
+       284.7,
+       523.9,
+       270,
+       64
+      ],
+      "why": "houseboat identity chip at tip+(-150, 36) (render.py:202 labels pair; identities.py:6 colour); in >=0.2s before live 'houseboat' film 371.947 fixing cut D6 late+tiny chips, 1.15x pulse peaking 20ms before the name, held to seam.",
+      "tracks": {
+       "opacity": [
+        [
+         369.413667,
+         0
+        ],
+        [
+         369.713667,
+         1,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         369.413667,
+         1
+        ],
+        [
+         369.793667,
+         1.15,
+         "smooth"
+        ],
+        [
+         370.213667,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b057-leader-cutter",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 575.7 516.0 L 705.7 554.0",
+       "strokes": [
+        {
+         "color": "#93a298",
+         "width": 1.5,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "shared-tip leader to cutter chip (purpose_return.py mark() leader ink (147,162,152), offset (130, 38) from tip (widened from cut (-82,36)/(81,38) render.py:202 so enlarged chips do not overlap)).",
+      "tracks": {
+       "opacity": [
+        [
+         370.399667,
+         0
+        ],
+        [
+         370.699667,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b057-chip-cutter",
+      "type": "image",
+      "asset": "b057-chip-cutter",
+      "box": [
+       619.7,
+       522.0,
+       172,
+       64
+      ],
+      "why": "cutter identity chip at tip+(130, 38) (render.py:202 labels pair; identities.py:6 colour); in >=0.2s before live 'cutter' film 372.933 fixing cut D6 late+tiny chips, 1.15x pulse peaking 20ms before the name, held to seam.",
+      "tracks": {
+       "opacity": [
+        [
+         370.399667,
+         0
+        ],
+        [
+         370.699667,
+         1,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         370.399667,
+         1
+        ],
+        [
+         370.779667,
+         1.15,
+         "smooth"
+        ],
+        [
+         371.199667,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "b056-void",
     "type": "image",
     "asset": "computer-void",
-    "grade": [1.002004, 0, 0, 0, 0.046593, 0, 0.995124, 0, 0, 0.043387, 0, 0, 0.983961, 0, 0.069664, 0, 0, 0, 1, 0],
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
     "box": [
      0,
      0,
@@ -184,7 +1121,28 @@
     "id": "b058-void",
     "type": "image",
     "asset": "computer-void",
-    "grade": [1.002004, 0, 0, 0, 0.046593, 0, 0.995124, 0, 0, 0.043387, 0, 0, 0.983961, 0, 0.069664, 0, 0, 0, 1, 0],
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
     "box": [
      0,
      0,
@@ -201,7 +1159,28 @@
     "id": "b059-void",
     "type": "image",
     "asset": "computer-void",
-    "grade": [1.002004, 0, 0, 0, 0.046593, 0, 0.995124, 0, 0, 0.043387, 0, 0, 0.983961, 0, 0.069664, 0, 0, 0, 1, 0],
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
     "box": [
      0,
      0,
@@ -218,7 +1197,28 @@
     "id": "b060-void",
     "type": "image",
     "asset": "computer-void",
-    "grade": [1.002004, 0, 0, 0, 0.046593, 0, 0.995124, 0, 0, 0.043387, 0, 0, 0.983961, 0, 0.069664, 0, 0, 0, 1, 0],
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
     "box": [
      0,
      0,
@@ -363,6 +1363,31 @@
    "src": "assets/skeleton/captions/B060.png",
    "sha256": "e7861af49a31742668af89e3e041dc4db37fe09b4873ef45dee1c27eb09b5a7e",
    "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "b057-chip-houseboat": {
+   "src": "assets/computer/b057/chip-houseboat.png",
+   "sha256": "2c24395b13caeaa41f0ad7c30f04e3c840e4367a0cdc627a73a6ca317ca6f6a7",
+   "note": "LAYER-B057-PICTURE identity chip (identities.py:6 palette (239, 161, 126), sticker() dark text (20,26,32); enlarged past cut 15-16px defect D6, NotoSans-Bold from assets-intake/glaze/fonts)."
+  },
+  "b057-chip-cutter": {
+   "src": "assets/computer/b057/chip-cutter.png",
+   "sha256": "e3102bcdbbd98a3fca60ed9dd8e5bde42648fb519683d827fc740b30fff7627b",
+   "note": "LAYER-B057-PICTURE identity chip (identities.py:6 palette (187, 209, 128), sticker() dark text (20,26,32); enlarged past cut 15-16px defect D6, NotoSans-Bold from assets-intake/glaze/fonts)."
+  },
+  "b057-label-size": {
+   "src": "assets/computer/b057/label-size.png",
+   "sha256": "9fcfc4257aa95e23bb7d9e8b0e30a242f27622600b8241e19a3ca3da2fefd8cd",
+   "note": "LAYER-B057-PICTURE axis cue label (render.py:131-145 AXIS_CUES ink (203,215,207); enlarged past cut 14-19px defect D7, NotoSans-Regular from assets-intake/glaze/fonts, transparent, no plaque box)."
+  },
+  "b057-label-age": {
+   "src": "assets/computer/b057/label-age.png",
+   "sha256": "892a1c61094e492af14728baf6cbaae6f0ced0b32a7dd836504b6cc273dd7232",
+   "note": "LAYER-B057-PICTURE axis cue label (render.py:131-145 AXIS_CUES ink (203,215,207); enlarged past cut 14-19px defect D7, NotoSans-Regular from assets-intake/glaze/fonts, transparent, no plaque box)."
+  },
+  "b057-label-speed": {
+   "src": "assets/computer/b057/label-speed.png",
+   "sha256": "cb27990e44fdbe2228cba21aef1828a254a3ad56fd7507cb9c1076a9185261a9",
+   "note": "LAYER-B057-PICTURE axis cue label (render.py:131-145 AXIS_CUES ink (203,215,207); enlarged past cut 14-19px defect D7, NotoSans-Regular from assets-intake/glaze/fonts, transparent, no plaque box)."
   }
  },
  "audio_runs": {
