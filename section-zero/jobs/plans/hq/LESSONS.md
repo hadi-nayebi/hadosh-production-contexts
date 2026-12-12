@@ -1174,3 +1174,4 @@ HAND1820 redo B094c>B094d: depth fan collapses to semi-origin dots then one soli
 
 ## L-098 · 2026-12-12 02:03 EST · Noema — TX keep needs pace+picture+Hadi in beat file
 5166 TX-B042: prior keep claim FAIL, 0 TX lines in B042.md. Fix: ## TX verdict citing measured pace (9 syl, staging 4.96 in band, cut 5.45 flagged), on-screen pair selection, Hadi Doc words. Never count a TX row whose ## TX grep is 0. Direct-token only, never connector/Allow card.
+- L-099 (2026-12-12 02:03 EST): CLK row claiming '3 sourced bullets' with attempts:0 is fake until beat file shows pass-attributed CLOCK rows cut/live/delta/src; range-pass CLOCK.md restatement (CTX-CLK-B051-B109) never counts as the named beat's CLK job — 1909-1913 all FAIL, redo pending.
