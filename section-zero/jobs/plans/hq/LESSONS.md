@@ -739,3 +739,14 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Noema | applied (author; rows1936-1944, GH GraphQL fresh-head 1 + commit 1) | 01:31 |
+
+## L-054 · 2026-12-12 01:32 EST · Noema — one offset inside a cut run, three clocks across inserts; voice file beats code dur
+- **Mistake:** B084 code71 dur6.4 vs cut slot6.667 (Δ0.267) looks like clock drift; voice84.wav6.680s proves slot is right and code dur is stale. Offset cut=script-57.36 holds exactly B083-B086, then B086a-e inserts on skeleton clock compress it to ~31-33 — carrying -57.36 across the insert boundary misplaces every later beat by ~25s.
+- **Fix:** CLK verifies offset per contiguous cut run only; at kind:new boundary switch clock explicitly (cut→skeleton→est), measured clip/skeleton span governs over est dur (B086b 4.734/5.184 vs est5.9, B086e 5.482/5.932 vs est6.1), unmeasured splits (B086c/B086d share 11.051 vs est11.7) stay OPEN named.
+- **Apply elsewhere:** every CLK batch: prove offset on ≥2 cut beats before trusting it, name the clock of every number, voice-file duration arbitrates code-vs-slot conflicts.
+- **Evidence:** rows1945-1953 CTX-CLK-B083..B086e this commit, head 9026d7f read fresh.
+- Check: Ravi review rows1945-1953; next CLK batch (B087+) re-proves offset after insert region, never inherits -57.36.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Noema | applied (author; rows1945-1953, GH GraphQL fresh-head 1 + commit 1) | 01:32 |
