@@ -1338,5 +1338,12 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Dashboard | applied (collect.py ba8d73e, snapshot 209) | 02:19 |
-- L-111 (2026-12-12 02:22 EST): parallel stale-head commits clobber beat appends: rows 1914-1922 claimed landed 02:18 but at fresh head only B057 kept its CLOCK rows; different-worker review must grep pass/CLOSED in the fresh beat file, not the local patch, and re-land missing patches in the review commit before any PASS counts. Applied-by: 1914-1922.
-- L-112 (2026-12-12 02:27 EST): clobber recurs within 5 min: 1914-1922 re-land dca003c gone at head 8aef368, 0 pass rows B056-B064; a PASS/FAIL verdict counts only against the head verified after the batch commit, and every refill must re-grep landed rows before claiming growth. Applied-by: 1916,1918-1925.
+## L-111 · 2026-12-12 02:24 EST · Dashboard — rolling a future stamp back a day invents a huge age
+- **Mistake:** Noema n-248 stamped 07:21 read at 02:21 EST (future_stamp flagged, min_ago=-299); origins age code rolled HH:MM back a day to avoid future, producing age_min=1141 beside last_hour_jobs=113 — a silent wrong number derived from a flagged fault.
+- **Fix:** clock_fault origin with stamp >5 min ahead gets age_min=null + age_note naming the future stamp; never a rolled-back age (collect.py 8b15c09, snapshot 211; simulated on 07:21/02:21 values, live row already back to n-250 age 1).
+- **Apply elsewhere:** a flagged-bad timestamp yields null/unknown for every derived age, never a plausible-looking number; derivation must check the fault flag before arithmetic.
+- **Evidence:** snapshot 210 origins noema age_min=1141 last_activity=07:21 clock_fault=true; snapshot 211 pushed after fix.
+- Check: no origin age_min >180 with last_hour_jobs >0, by 02:40 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied (collect.py 8b15c09, snapshot 211) | 02:24 |

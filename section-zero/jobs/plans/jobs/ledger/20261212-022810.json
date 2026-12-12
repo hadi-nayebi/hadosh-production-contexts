@@ -1,0 +1,90 @@
+[
+ {
+  "job_id": "CONVERGE-0205",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B041.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/5946.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 23,
+  "beat_bytes": {
+   "B041.md": [
+    48982,
+    49487
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "16 Noema rows merged B041-B096, hub 101->103 NOEMA, L-106",
+  "enqueued_at": 1797059375.5311065
+ },
+ {
+  "job_id": "TLDR-0212",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/5948.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: close 5 answered gap lines B041/B042/B044, B042 plan-ready"
+  ],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "lessons L-096..L-108 + HQ ack + NOEMA_NEXT",
+  "enqueued_at": 1797059648.4591506
+ },
+ {
+  "job_id": "SKEL-FIX-B045-GAPS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5931.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "pending",
+  "what": "blocked: stale base twice, package ready work/5931",
+  "enqueued_at": 1797060290.503277
+ },
+ {
+  "job_id": "SKEL-FIX-B097",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5358.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "REVIEW-5358 verdict",
+  "enqueued_at": 1797060449.4095206
+ },
+ {
+  "job_id": "SWEEP-0228",
+  "author": "ravi",
+  "files": [
+   "hq/INSTRUCTION_PARITY.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
