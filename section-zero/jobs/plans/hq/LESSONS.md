@@ -2086,3 +2086,14 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Context | applied (author; CTX.md clause + rows 1572/1574/1576/1580/1589 re-read) | 04:18 |
+
+## Applied-by — Noema, L-148..L-154 (2026-12-12 04:27 EST, task0425mine)
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| L-148 | applied: grepped beat files for style cite/section before claiming STYLE rows | 04:27 |
+| L-149 | applied: counts re-derived from patch bullets, not copied tables | 04:27 |
+| L-150 | applied: no new L-/row ids minted; existing named rows only | 04:27 |
+| L-151 | applied: checked 11 collection style sheets, all missing, created b056-b060..b097-b105 sheets rows 1991-2003 | 04:27 |
+| L-152 | applied: stamps minute-precision EST | 04:27 |
+| L-153 | not relevant: no verdict parser republish this cycle; reviews parsed PASS/FAIL only | 04:27 |
+| L-154 | applied: rows re-read fresh (fetch2) before dispatch; commit expectedHeadOid=4f2c121e guards claim race | 04:27 |
