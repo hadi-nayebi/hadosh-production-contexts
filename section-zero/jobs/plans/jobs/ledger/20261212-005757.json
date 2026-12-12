@@ -1,0 +1,394 @@
+[
+ {
+  "job_id": "RECIPE-HADI-B066",
+  "author": "ravi",
+  "files": [
+   "context/B066.md",
+   "jobs/ctx/3035.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B066.md": [
+    8741,
+    12017
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "HADI rows B066 hadi=True gaps 4->3 closes gaps[2]",
+  "enqueued_at": 1797054894.903382
+ },
+ {
+  "job_id": "REVIEW-RECIPE-STYLE-B082-B085",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3016.md",
+   "jobs/ctx/5761.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "effective yes new7 dup12 ok16 wrong3 gaps_closed1 styleTrue x9",
+  "enqueued_at": 1797054895.014762
+ },
+ {
+  "job_id": "REVIEW-RECIPE-HADI-B065",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3034.md",
+   "jobs/ctx/5766.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review row 3034 effective yes new=2 dup=3 gaps_closed=1 hadi=True",
+  "enqueued_at": 1797054896.5160303
+ },
+ {
+  "job_id": "RECIPE-HADI-B068",
+  "author": "ravi",
+  "files": [
+   "context/B068.md",
+   "jobs/ctx/3037.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B068.md": [
+    13864,
+    15207
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "hadi already True, closed handoff gap 3 rows B068",
+  "enqueued_at": 1797054904.1726966
+ },
+ {
+  "job_id": "RECIPE-HADI-B071",
+  "author": "ravi",
+  "files": [
+   "context/B071.md",
+   "jobs/ctx/3038.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B071.md": [
+    15594,
+    17401
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "hadi already True; HADI Doc row + HANDOFF closes handoff gap B071",
+  "enqueued_at": 1797054905.2301679
+ },
+ {
+  "job_id": "REVIEW-RECIPE-HADI-B063",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3032.md",
+   "jobs/ctx/5767.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review RECIPE-HADI-B063 effective yes new=3 dup=0 gaps_closed=1",
+  "enqueued_at": 1797054911.7094743
+ },
+ {
+  "job_id": "REVIEW-RECIPE-HADI-B062",
+  "author": "ravi",
+  "files": [
+   "context/B062.md",
+   "jobs/ctx/3031.md",
+   "jobs/ctx/5768.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B062.md": [
+    16092,
+    16289
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review RECIPE-HADI-B062 effective yes new=3 dup=0 gaps_closed=1",
+  "enqueued_at": 1797054921.9390001
+ },
+ {
+  "job_id": "REVIEW-RECIPE-HADI-B064",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3033.md",
+   "jobs/ctx/5769.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review RECIPE-HADI-B064 effective yes new=2 dup=2 gaps_closed=1",
+  "enqueued_at": 1797054922.6108122
+ },
+ {
+  "job_id": "RECIPE-HADI-B072",
+  "author": "ravi",
+  "files": [
+   "context/B072.md",
+   "jobs/ctx/3039.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B072.md": [
+    16554,
+    19601
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "takeover noema->ravi; HADI section B072 ARC-9+13arrow+none-found, hadi=True",
+  "enqueued_at": 1797054950.912418
+ },
+ {
+  "job_id": "RECIPE-HADI-B074",
+  "author": "ravi",
+  "files": [
+   "context/B074.md",
+   "jobs/ctx/3041.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B074.md": [
+    16580,
+    19282
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "HADI section B074: none-found searches + 16:47 purpose-grouping rule, gaps[2] closed, hadi=True",
+  "enqueued_at": 1797054954.01208
+ },
+ {
+  "job_id": "RECIPE-HADI-B075a",
+  "author": "ravi",
+  "files": [
+   "context/B075a.md",
+   "jobs/ctx/3043.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B075a.md": [
+    19842,
+    21742
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "HADI section B075a: category-label rule + clone-approval pending, gaps[2] closed, hadi=True",
+  "enqueued_at": 1797054956.745256
+ },
+ {
+  "job_id": "RECIPE-HADI-B073",
+  "author": "ravi",
+  "files": [
+   "context/B073.md",
+   "jobs/ctx/3040.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B073.md": [
+    11762,
+    14444
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "HADI section B073: pair setup + purpose grouping, hadi True",
+  "enqueued_at": 1797054972.0108833
+ },
+ {
+  "job_id": "RECIPE-HADI-B076",
+  "author": "ravi",
+  "files": [
+   "context/B076.md",
+   "jobs/ctx/3044.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B076.md": [
+    19313,
+    22267
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "HADI section B076: ARC-9 + 13-arrow houses + Doc none-found, closed gaps[2], hadi True",
+  "enqueued_at": 1797054973.9435294
+ },
+ {
+  "job_id": "REVIEW-RECIPE-HADI-B066",
+  "author": "ravi",
+  "files": [
+   "context/B066.md",
+   "jobs/ctx/3035.md",
+   "jobs/ctx/5770.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review row 3035 RECIPE-HADI-B066 effective yes new=2 dup=3 ok=5 wrong=0 gaps_closed=1",
+  "enqueued_at": 1797054976.659473
+ },
+ {
+  "job_id": "REVIEW-RECIPE-HADI-B067",
+  "author": "ravi",
+  "files": [
+   "context/B067.md",
+   "jobs/ctx/3036.md",
+   "jobs/ctx/5771.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B067.md": [
+    15533,
+    15770
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review RECIPE-HADI-B067 row3036 effective yes new1 dup2 gaps_closed1",
+  "enqueued_at": 1797054979.4403584
+ },
+ {
+  "job_id": "RECIPE-HADI-B078",
+  "author": "ravi",
+  "files": [
+   "context/B078.md",
+   "jobs/ctx/3046.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B078.md": [
+    14088,
+    15123
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: hadi already True; closed gaps[2]+ARC hinge, gaps 3->2",
+  "enqueued_at": 1797054986.0465813
+ },
+ {
+  "job_id": "RECIPE-HADI-B075",
+  "author": "ravi",
+  "files": [
+   "context/B075.md",
+   "jobs/ctx/3042.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B075.md": [
+    18582,
+    22632
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "HADI section B075: none-found searches, ladder attribution correction, purpose-grouping/label rule, gaps[2] closed",
+  "enqueued_at": 1797054986.9013283
+ },
+ {
+  "job_id": "RECIPE-HADI-B079",
+  "author": "ravi",
+  "files": [
+   "context/B079.md",
+   "jobs/ctx/3047.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B079.md": [
+    10922,
+    13895
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "takeover from noema; HADI section B079: Doc comment 25 concept-space naming + ARC-8/10 + 13-arrow labels + neighbours; hadi False->True",
+  "enqueued_at": 1797054988.134438
+ },
+ {
+  "job_id": "RECIPE-HADI-B077",
+  "author": "ravi",
+  "files": [
+   "context/B077.md",
+   "jobs/ctx/3045.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B077.md": [
+    19323,
+    23437
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "HADI section B077: ARC-9 endpoint, OPEN gap6 unconfirmed, 13-arrow owed, Doc none-found; hadi False->True",
+  "enqueued_at": 1797054999.265606
+ },
+ {
+  "job_id": "SWEEP-0057",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 1004,
+  "lines_removed": 1066,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
