@@ -2145,10 +2145,15 @@ def main():
             return s.startswith('closed') or '; closed' in s
         for f in fl:
             f['closed'] = _closed(f)
+            # v55: last state wins for open/escalated too — history rows
+            # 'open; escalated 08:30' counted open-not-escalated (tile
+            # open6/escalated3 vs rows 5 escalated + 1 open at 08:40).
+            _states = re.findall(r'(?:^|;)\s*(closed|escalated|open)\b', f['status'].lower())
+            f['state'] = _states[-1] if _states else ('closed' if f['closed'] else 'open')
             if f['closed']:
                 f['escalate_due'] = False
-        snap['flags'] = {'rows': fl, 'open': sum((f['status'].startswith('open') or f['status'].startswith('escalated')) and not f['closed'] for f in fl), 'escalated': sum(f['status'].startswith('escalated') and not f['closed'] for f in fl),
-                         'unacked': sum(f['status'].startswith('open') and not f['closed'] and not f.get('ack') for f in fl),
+        snap['flags'] = {'rows': fl, 'open': sum(f['state'] in ('open', 'escalated') for f in fl), 'escalated': sum(f['state'] == 'escalated' for f in fl),
+                         'unacked': sum(f['state'] == 'open' and not f.get('ack') for f in fl),
                          'escalate_due': sum(bool(f.get('escalate_due')) for f in fl),
                          'closed': sum(f['closed'] for f in fl), 'source': 'dashboard/FLAGS.md (each flag also an HQ.json message to its owner)'}
     except Exception as e:

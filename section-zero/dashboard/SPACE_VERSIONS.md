@@ -100,3 +100,4 @@ Ask: artifact_status slug section-zero-dashboard lists the full request text per
 - Flow VERIFY "job reviews last hour" + CONDENSE "HQ reports today", no dead-source amber; retired docs/source deepest.
 - Origins 6/7 with Dashboard row (HQ msgs/h); running chips job·swarm·since EST·ghost from job files; lessons owed/dup behind tap.
 - Builder probe 390x844 (412x915 preset unavailable) snapshot 04:46 v47: 11 tiles, 0 overflow, no label-owed, no partial=193. Lesson L-158: list beside count derives from same scan.
+- v25 2026-12-12 08:57 EST collector v55 snapshot 290: plan-ready scorer vs credited labelled (tile headline = scorer, grid tally separate), Noema job-file numbers with sampled STATS-NOEMA stale-labelled, lessons duplicate_count, Origins queue age; mobile probe Beats 40/124 scorer ≤28 credited, 0 overflow. Lesson: tile headline must read the field its label names (44 grid labelled scorer vs 47 scorer).
