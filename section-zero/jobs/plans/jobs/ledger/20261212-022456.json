@@ -1,0 +1,228 @@
+[
+ {
+  "job_id": "SKEL-CAP-FIX-B046-PLUS",
+  "author": "ravi",
+  "files": [
+   "context/B056.md",
+   "context/B057.md",
+   "context/B058.md",
+   "context/B059.md",
+   "context/B060.md",
+   "context/B061.md",
+   "context/B062.md",
+   "context/B063.md",
+   "context/B064.md",
+   "context/B076.md",
+   "context/B080.md",
+   "context/B086e.md",
+   "context/B102.md",
+   "context/B106.md",
+   "jobs/ctx/5944.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B056.md": [
+    0,
+    19823
+   ],
+   "B057.md": [
+    0,
+    20876
+   ],
+   "B058.md": [
+    0,
+    15750
+   ],
+   "B059.md": [
+    0,
+    15289
+   ],
+   "B060.md": [
+    0,
+    18314
+   ],
+   "B061.md": [
+    0,
+    10610
+   ],
+   "B062.md": [
+    0,
+    19965
+   ],
+   "B063.md": [
+    0,
+    18114
+   ],
+   "B064.md": [
+    0,
+    22523
+   ],
+   "B076.md": [
+    27159,
+    27159
+   ],
+   "B080.md": [
+    18404,
+    18573
+   ],
+   "B086e.md": [
+    15552,
+    15857
+   ],
+   "B102.md": [
+    0,
+    14656
+   ],
+   "B106.md": [
+    0,
+    13110
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "pending",
+  "what": "new row: B046+ caption re-time after 5931",
+  "enqueued_at": 1797059029.452637
+ },
+ {
+  "job_id": "SKEL-FIX-B077",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5329.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "pace 5.61->4.97 slower Ravi re-take, gaps 0.650/0.657, enqueued 1797060166470",
+  "enqueued_at": 1797060178.4144797
+ },
+ {
+  "job_id": "SKEL-FIX-B089",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5349.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "deferred",
+  "what": "deferred: B089 gaps 1.308/0.924 re-measured, pace 5.12 in band; local fix impossible, needs global -1.188 s shift after 5931/5717",
+  "enqueued_at": 1797060180.11312
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-022302.json"
+  ],
+  "lines_added": 60,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch ed6ac33 ledger (4 jobs)",
+  "enqueued_at": 1797060182.278256
+ },
+ {
+  "job_id": "SKEL-FIX-B099",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5717.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "REVIEW-5717 verdict",
+  "enqueued_at": 1797060204.0803776
+ },
+ {
+  "job_id": "SKEL-FIX-B097",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5358.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "B097 pace 5.83->5.20 new Ravi take, gaps 0.514/0.514, enqueued 1797060218421",
+  "enqueued_at": 1797060229.0680597
+ },
+ {
+  "job_id": "SKEL-FIX-B088-B092-SHIFT",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5949.md",
+   "jobs/ctx/5950.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "pending",
+  "what": "dispatcher E: new rows 5949 B088-B092 shift, 5950 B094j gaps (from 5349 deferred)",
+  "enqueued_at": 1797060234.9561148
+ },
+ {
+  "job_id": "ATOM-B056-1-X",
+  "author": "ravi",
+  "files": [
+   "context/B056.md",
+   "jobs/ctx/5942.md",
+   "jobs/ctx/5951.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "ATOM-B056-1-X done-unreviewed",
+  "enqueued_at": 1797060244.1268244
+ },
+ {
+  "job_id": "CTX-C-B076",
+  "author": "ravi",
+  "files": [
+   "context/B076.md",
+   "jobs/ctx/0323.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797060278.0113595
+ },
+ {
+  "job_id": "CTX-C-B058",
+  "author": "ravi",
+  "files": [
+   "context/B058.md",
+   "jobs/ctx/0306.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797060278.3249605
+ }
+]

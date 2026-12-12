@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "SKEL-FIX-B099",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B099 pace take + gap re-pin",
+  "files": [
+   "system/scenes/section-zero/b095-099.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B099_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "ed6ac33e0d7d38c92eeae2d117c79739182a3de1"
+ },
+ {
+  "job_id": "ATOM-B050-2-X",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "atom/B050: computer-void background node b050-void under B050 (void.png inpainted plate, ATOM-B050-2)",
+  "files": [
+   "system/scenes/section-zero/b046-050.json",
+   "system/scenes/assets/computer/void.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "ed6ac33e0d7d38c92eeae2d117c79739182a3de1"
+ },
+ {
+  "job_id": "SKEL-FIX-B081",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "SKEL-FIX-B081: B081 pace 4.19->4.95 syl/s new Ravi take, gaps 0.650 in b081-082d, alt fork/rejoin re-pins",
+  "files": [
+   "system/scenes/section-zero/b081-082d.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B081_ravi.wav",
+   "system/scenes/section-zero/alt-b082.json",
+   "system/scenes/section-zero/alt-b082b.json",
+   "system/scenes/section-zero/alt-b082d.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "ed6ac33e0d7d38c92eeae2d117c79739182a3de1"
+ },
+ {
+  "job_id": "SKEL-FIX-B077",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "SKEL-FIX-B077: slower Ravi re-take pace 5.61->4.97 syl/s, gaps 0.962/0.862->0.650/0.657",
+  "files": [
+   "system/scenes/section-zero/b076-080.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B077_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "ed6ac33e0d7d38c92eeae2d117c79739182a3de1"
+ }
+]
