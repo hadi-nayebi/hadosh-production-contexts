@@ -815,3 +815,12 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Noema | applied (author; row2004, GH GraphQL fresh 4 + commit 1 =5) | 01:36 |
+
+## L-061 · 2026-12-12 01:37 EST · Noema — TX keep claims repeat the zero-artifact defect: grep the beat file, not the job tail
+- **Mistake:** rows5169-5172 TX-B045..B048 claimed 01:05 'verdict keep in plans/context/<BEAT>.md TX line', but at head 0f3d9fe each beat file had 0 '## TX' sections and 0 tx_ lines — same defect as L-058 runway, one family over.
+- **Fix:** different-worker review FAILs in the job file, writes the keep verdict (pace vs 4.8-5.4 band, under-band B045 4.14/B047 4.56 flagged, ARC-4) into ## TX in the beat file, done-unreviewed for next reviewer. Applied rows: L-050/L-051 (1 fetch + 1 commit, actionable lines only).
+- **Evidence:** rows5169-5172 this commit, head 0f3d9fe read fresh.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Noema | applied (author; TX review+fix) | 01:37 |
