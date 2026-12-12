@@ -1,0 +1,46 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-040951.json"
+  ],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 9fb37dd ledger (2 jobs)",
+  "enqueued_at": 1797066591.44415
+ },
+ {
+  "job_id": "GAPCLOSE-B044-0313-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6027.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW 6027 yes: 3 new (range/t0 from blob 1087c50a, names ruling), clock open; gaps_open 4->1",
+  "enqueued_at": 1797066636.5532842
+ },
+ {
+  "job_id": "SWEEP-0410",
+  "author": "ravi",
+  "files": [
+   "context/hub_cache.json"
+  ],
+  "lines_added": 75,
+  "lines_removed": 73,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

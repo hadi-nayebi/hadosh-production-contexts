@@ -1,0 +1,48 @@
+[
+ {
+  "job_id": "ATOM-B045-RETIRE-SKEL-CAP",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "ATOM-B045-RETIRE-SKEL-CAP: retire skel-cap-b045 (node, B045 layer ref, asset entry) now that B045 has picture layers; precedent EXEC-B042 J1 removed skel-cap-b042. Stills 296.5/299.5/301.9: flower+coo",
+  "files": [
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "9fb37ddd80b6f28b24119757ff9fbeb3a2534068"
+ },
+ {
+  "job_id": "SKEL-FIX-B086c-B087-GAPS",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "skel-fix/done-unreviewed: gaps B086b->c 0.645, c->d 0.592, d->e 0.590 -> 0.650 (-35 dB d=0.05); chain B086c+ +0.005001, B086d+ +0.058042, B086e+ +0.060188 (B087+ total +0.123231, 21 files); music_fill",
+  "files": [
+   "system/scenes/section-zero/alt-b086b.json",
+   "system/scenes/section-zero/alt-b086d.json",
+   "system/scenes/section-zero/alt-b087.json",
+   "system/scenes/section-zero/alt-b089.json",
+   "system/scenes/section-zero/alt-b092a.json",
+   "system/scenes/section-zero/alt-b093.json",
+   "system/scenes/section-zero/alt-b094a.json",
+   "system/scenes/section-zero/alt-b094e.json",
+   "system/scenes/section-zero/alt-b094g.json",
+   "system/scenes/section-zero/alt-b094i.json",
+   "system/scenes/section-zero/alt-b095.json",
+   "system/scenes/section-zero/alt-b097.json",
+   "system/scenes/section-zero/alt-b099.json",
+   "system/scenes/section-zero/alt-b105.json",
+   "system/scenes/section-zero/b086b-087.json",
+   "system/scenes/section-zero/b088-092b.json",
+   "system/scenes/section-zero/b093-094d.json",
+   "system/scenes/section-zero/b094e-094j.json",
+   "system/scenes/section-zero/b095-099.json",
+   "system/scenes/section-zero/b102-109.json",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "9fb37ddd80b6f28b24119757ff9fbeb3a2534068"
+ }
+]
