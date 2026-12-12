@@ -40,6 +40,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b052-void",
+      "why": "LAYER-B052-1 background/space: shared computer void (style sheet b051-055 background row)"
+     },
+     {
       "layer": "skel-cap-b052",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -146,6 +150,44 @@
      360.832729
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
+   },
+   {
+    "id": "b052-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     334.421542,
+     338.928875
+    ],
+    "why": "LAYER-B052-1: shared computer void under B052 (b051-055.style.md background row: near-black void, inherits b046-050.style.md 'void background' near-black, cut@318.5; render.py:17-19 void = inpainted Computer-void-start). Same asset + inverse grade as b050-void / b056-void (counters root grade hold, row 5962) so the void reads continuous across the B05x collection. Background only: the origin halo, 13-arrow fan and the recede are later LAYER/ATOM rows (halo is the moving origin glow, not background). node clock = film - 2.133333 (B052 beat window, same clock as skel-black-b051-055); ARC-6."
    },
    {
     "id": "skel-cap-b051",
