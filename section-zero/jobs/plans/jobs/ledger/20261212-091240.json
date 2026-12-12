@@ -1,0 +1,95 @@
+[
+ {
+  "job_id": "MANIFESTO-0900",
+  "author": "ravi",
+  "files": [
+   "context/B051.md",
+   "jobs/ctx/6072.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B051.md": [
+    93506,
+    94220
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 09:00 B051 B071 plan-ready L-219",
+  "enqueued_at": 1797084267.3093407
+ },
+ {
+  "job_id": "CTX-C-B086e",
+  "author": "ravi",
+  "files": [
+   "context/B086e.md",
+   "jobs/ctx/0343.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B086e.md": [
+    34319,
+    41630
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass B086e: insertion window + cut tokens line keyed, 14 EVENTS rows, staging unit U06, gaps 4->3",
+  "enqueued_at": 1797084667.361025
+ },
+ {
+  "job_id": "CTX-C-B093",
+  "author": "ravi",
+  "files": [
+   "context/B093.md",
+   "jobs/ctx/0350.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B093.md": [
+    32962,
+    38648
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B093 C pass: 9 EVENTS rows (8 confirmed/1 off), code-keyed onsets, 11 fan tips, lags, grey, pace gap opened",
+  "enqueued_at": 1797084671.3635943
+ },
+ {
+  "job_id": "SYNC-MERGE-0912",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0337.md",
+   "jobs/ctx/0339.md",
+   "jobs/ctx/0354.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0912",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 33,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
