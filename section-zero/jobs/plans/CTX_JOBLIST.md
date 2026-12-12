@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 07:48 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 08:14 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -348,21 +348,21 @@
 | 0344 | B087 | C | done 02:47 CTX-C-B087 |
 | 0345 | B088 | C | done 02:45 CTX-C-B088 |
 | 0346 | B089 | C | done 02:47 CTX-C-B089 |
-| 0347 | B092 | C | done-partial 21:12 CTX-C-B092 |
+| 0347 | B092 | C | done 02:53 CTX-C-B092 |
 | 0348 | B092a | C | pending |
-| 0349 | B092b | C | done-partial 21:12 CTX-C-B092b |
+| 0349 | B092b | C | done 02:53 CTX-C-B092b |
 | 0350 | B093 | C | pending |
 | 0351 | B094 | C | done-partial 21:16 CTX-C-B094 |
 | 0352 | B094a | C | pending |
-| 0353 | B094b | C | done-partial 21:13 CTX-C-B094b |
+| 0353 | B094b | C | done 02:58 CTX-C-B094b |
 | 0354 | B094c | C | pending |
-| 0355 | B094d | C | done-partial 21:13 CTX-C-B094d |
+| 0355 | B094d | C | done 02:58 CTX-C-B094d |
 | 0356 | B094e | C | pending |
-| 0357 | B094f | C | done-partial 21:15 CTX-C-B094f |
+| 0357 | B094f | C | done 03:04 CTX-C-B094f |
 | 0358 | B094g | C | pending |
 | 0359 | B094h | C | done-partial 21:16 CTX-C-B094h |
 | 0360 | B094i | C | pending |
-| 0361 | B094j | C | done-partial 21:14 CTX-C-B094j |
+| 0361 | B094j | C | done 03:04 CTX-C-B094j |
 | 0362 | B095 | C | pending |
 | 0363 | B096 | C | pending |
 | 0364 | B097 | C | done 01:22 CTX-C-B097 |
@@ -1926,40 +1926,40 @@
 | 1926 | B068 | CLK | done 02:37 CTX-CLK-B068 |
 | 1927 | B071 | CLK | done 02:32 CTX-CLK-B071 |
 | 1928 | B072 | CLK | done 02:42 CTX-CLK-B072 |
-| 1929 | B073 | CLK | done-partial 02:42 CTX-CLK-B073 |
-| 1930 | B074 | CLK | done-partial 02:42 CTX-CLK-B074 |
-| 1931 | B075 | CLK | done-partial 02:42 CTX-CLK-B075 |
+| 1929 | B073 | CLK | pending (12:51 HQ order, missing row) |
+| 1930 | B074 | CLK | pending (12:51 HQ order, missing row) |
+| 1931 | B075 | CLK | pending (12:51 HQ order, missing row) |
 | 1932 | B075a | CLK | pending (12:51 HQ order, missing row) |
-| 1933 | B076 | CLK | done-partial 02:42 CTX-CLK-B076 |
-| 1934 | B077 | CLK | done-partial 02:42 CTX-CLK-B077 |
-| 1935 | B078 | CLK | done-partial 02:42 CTX-CLK-B078 |
+| 1933 | B076 | CLK | done 03:06 CTX-CLK-B076 |
+| 1934 | B077 | CLK | pending (12:51 HQ order, missing row) |
+| 1935 | B078 | CLK | done 02:58 CTX-CLK-B078 |
 | 1936 | B079 | CLK | done 02:42 CTX-CLK-B079 |
-| 1937 | B079a | CLK | done-partial 02:42 CTX-CLK-B079a |
-| 1938 | B080 | CLK | done-partial 02:42 CTX-CLK-B080 |
-| 1939 | B081 | CLK | done-partial 02:42 CTX-CLK-B081 |
-| 1940 | B082 | CLK | done-partial 02:42 CTX-CLK-B082 |
-| 1941 | B082a | CLK | done-partial 02:43 CTX-CLK-B082a |
+| 1937 | B079a | CLK | done 02:58 CTX-CLK-B079a |
+| 1938 | B080 | CLK | pending 03:03 CTX-CLK-B080 |
+| 1939 | B081 | CLK | done 03:07 CTX-CLK-B081 |
+| 1940 | B082 | CLK | done 03:07 CTX-CLK-B082 |
+| 1941 | B082a | CLK | done 03:07 CTX-CLK-B082a |
 | 1942 | B082b | CLK | done-partial 02:43 CTX-CLK-B082b |
 | 1943 | B082c | CLK | done-partial 02:43 CTX-CLK-B082c |
-| 1944 | B082d | CLK | pending (12:51 HQ order, missing row) |
-| 1945 | B083 | CLK | pending (12:51 HQ order, missing row) |
-| 1946 | B084 | CLK | pending (12:51 HQ order, missing row) |
-| 1947 | B085 | CLK | pending (12:51 HQ order, missing row) |
-| 1948 | B086 | CLK | pending (12:51 HQ order, missing row) |
-| 1949 | B086a | CLK | pending (12:51 HQ order, missing row) |
-| 1950 | B086b | CLK | pending (12:51 HQ order, missing row) |
-| 1951 | B086c | CLK | pending (12:51 HQ order, missing row) |
-| 1952 | B086d | CLK | pending (12:51 HQ order, missing row) |
-| 1953 | B086e | CLK | pending (12:51 HQ order, missing row) |
-| 1954 | B087 | CLK | pending (12:51 HQ order, missing row) |
-| 1955 | B088 | CLK | pending (12:51 HQ order, missing row) |
-| 1956 | B089 | CLK | pending (12:51 HQ order, missing row) |
+| 1944 | B082d | CLK | done-partial 02:47 CTX-CLK-B082d |
+| 1945 | B083 | CLK | done-partial 02:47 CTX-CLK-B083 |
+| 1946 | B084 | CLK | done-partial 02:47 CTX-CLK-B084 |
+| 1947 | B085 | CLK | done-partial 02:47 CTX-CLK-B085 |
+| 1948 | B086 | CLK | done-partial 02:47 CTX-CLK-B086 |
+| 1949 | B086a | CLK | done-partial 02:47 CTX-CLK-B086a |
+| 1950 | B086b | CLK | done-partial 02:47 CTX-CLK-B086b |
+| 1951 | B086c | CLK | done-partial 02:47 CTX-CLK-B086c |
+| 1952 | B086d | CLK | done-partial 02:47 CTX-CLK-B086d |
+| 1953 | B086e | CLK | done-partial 02:47 CTX-CLK-B086e |
+| 1954 | B087 | CLK | done 03:03 CTX-CLK-B087 |
+| 1955 | B088 | CLK | done-partial 02:53 CTX-CLK-B088 |
+| 1956 | B089 | CLK | done-partial 02:53 CTX-CLK-B089 |
 | 1957 | B092 | CLK | pending (12:51 HQ order, missing row) |
 | 1958 | B092a | CLK | pending (12:51 HQ order, missing row) |
 | 1959 | B092b | CLK | pending (12:51 HQ order, missing row) |
-| 1960 | B093 | CLK | pending (12:51 HQ order, missing row) |
+| 1960 | B093 | CLK | done 03:06 CTX-CLK-B093 |
 | 1961 | B094 | CLK | pending (12:51 HQ order, missing row) |
-| 1962 | B094a | CLK | pending (12:51 HQ order, missing row) |
+| 1962 | B094a | CLK | done 03:06 CTX-CLK-B094a |
 | 1963 | B094b | CLK | pending (12:51 HQ order, missing row) |
 | 1964 | B094c | CLK | pending (12:51 HQ order, missing row) |
 | 1965 | B094d | CLK | pending (12:51 HQ order, missing row) |
@@ -1967,9 +1967,9 @@
 | 1967 | B094f | CLK | pending (12:51 HQ order, missing row) |
 | 1968 | B094g | CLK | pending (12:51 HQ order, missing row) |
 | 1969 | B094h | CLK | pending (12:51 HQ order, missing row) |
-| 1970 | B094i | CLK | pending (12:51 HQ order, missing row) |
-| 1971 | B094j | CLK | pending (12:51 HQ order, missing row) |
-| 1972 | B095 | CLK | pending (12:51 HQ order, missing row) |
+| 1970 | B094i | CLK | done 03:06 CTX-CLK-B094i |
+| 1971 | B094j | CLK | done 03:06 CTX-CLK-B094j |
+| 1972 | B095 | CLK | done 03:06 CTX-CLK-B095 |
 | 1973 | B096 | CLK | pending (12:51 HQ order, missing row) |
 | 1974 | B097 | CLK | pending (12:51 HQ order, missing row) |
 | 1975 | B097a | CLK | pending (12:51 HQ order, missing row) |
@@ -2881,13 +2881,13 @@
 | 3230 | B059 | LAYER-assets | waiting-context 20:22 LAYER-B059-2 |
 | 3231 | B059 | LAYER-camera | waiting-context 20:22 LAYER-B059-3 |
 | 3232 | B059 | LAYER-pulses | waiting-context 20:22 LAYER-B059-4 |
-| 3233 | B059 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B059 (pace). Claim only when the gate holds (SKEL-B059 is on muse/sz-next). |
+| 3233 | B059 | LAYER-pace | done-partial 02:50 LAYER-B059-5 |
 | 3234 | B060 | SKEL | done-partial 21:18 SKEL-B060 |
 | 3235 | B060 | LAYER-space | waiting-context 20:22 LAYER-B060-1 |
 | 3236 | B060 | LAYER-assets | waiting-context 20:22 LAYER-B060-2 |
 | 3237 | B060 | LAYER-camera | waiting-context 20:22 LAYER-B060-3 |
 | 3238 | B060 | LAYER-pulses | waiting-context 20:22 LAYER-B060-4 |
-| 3239 | B060 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B060 (pace). Claim only when the gate holds (SKEL-B060 is on muse/sz-next). |
+| 3239 | B060 | LAYER-pace | done-partial 02:52 LAYER-B060-5 |
 | 3240 | B061 | SKEL | done-partial 21:18 SKEL-B061 |
 | 3241 | B061 | LAYER-space | waiting-context 20:22 LAYER-B061-1 |
 | 3242 | B061 | LAYER-assets | waiting-context 20:22 LAYER-B061-2 |
@@ -3073,7 +3073,7 @@
 | 3422 | B086a | LAYER-assets | waiting-context 20:22 LAYER-B086a-2 |
 | 3423 | B086a | LAYER-camera | waiting-context 20:22 LAYER-B086a-3 |
 | 3424 | B086a | LAYER-pulses | waiting-context 20:22 LAYER-B086a-4 |
-| 3425 | B086a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086a (pace). Claim only when the gate holds (SKEL-B086a is on muse/sz-next). |
+| 3425 | B086a | LAYER-pace | done-partial 02:54 LAYER-B086a-5 |
 | 3426 | B086b | SKEL | done 00:51 SKEL-B086b |
 | 3427 | B086b | LAYER-space | waiting-context 20:22 LAYER-B086b-1 |
 | 3428 | B086b | LAYER-assets | waiting-context 20:22 LAYER-B086b-2 |
@@ -3381,18 +3381,18 @@
 | 4046 | B041 | W | done-partial 01:22 N-258-R |
 | 4047 | B044 | W | done-partial 01:22 N-261-R |
 | 4048 | B047 | W | done-partial 01:22 N-264-R |
-| 4049 | B070 | W | pending 20:22 N-267-R |
+| 4049 | B070 | W | done-skip 02:58 N-267-R |
 | 4050 | B073 | W | done-partial 01:22 N-270-R |
 | 4051 | B074 | W | done-partial 01:22 N-271-R |
 | 4052 | B077 | W | done-partial 01:22 N-274-R |
 | 4053 | B080 | W | done-partial 01:22 N-277-R |
 | 4054 | B086 | W | done-partial 01:22 N-283-R |
-| 4055 | B089 | W | pending 20:22 N-286-R |
-| 4056 | B092 | W | pending 20:22 N-289-R |
-| 4057 | B095 | W | pending 20:22 N-292-R |
-| 4058 | B098 | W | pending 20:22 N-295-R |
-| 4059 | B101 | W | pending 20:22 N-298-R |
-| 4060 | B104 | W | pending 20:22 N-301-R |
+| 4055 | B089 | W | pending 03:03 N-286-R |
+| 4056 | B092 | W | pending 03:03 N-289-R |
+| 4057 | B095 | W | pending 03:03 N-292-R |
+| 4058 | B098 | W | done-skip 02:58 N-295-R |
+| 4059 | B101 | W | done-skip 02:58 N-298-R |
+| 4060 | B104 | W | done-skip 02:58 N-301-R |
 | 4061 | B107 | W | pending 20:22 N-304-R |
 | 4062 | B110 | W | pending 20:22 N-307-R |
 | 4063 | B050 | CODE | done-partial 01:22 N-310-R |
@@ -3631,8 +3631,8 @@
 | 5324 | B068 | SKEL-FIX | done 00:33 SKEL-FIX-B068 |
 | 5325 | B071 | SKEL-FIX | done 00:36 SKEL-FIX-B071 |
 | 5326 | B073 | SKEL-FIX | done 02:12 SKEL-FIX-B073 |
-| 5327 | B074 | SKEL-FIX | claimed 02:45 SKEL-FIX-B074 |
-| 5328 | B075a | SKEL-FIX | pending 22:05 SKEL-FIX-B075a |
+| 5327 | B074 | SKEL-FIX | done 03:12 SKEL-FIX-B074 |
+| 5328 | B075a | SKEL-FIX | review-failed 03:09 SKEL-FIX-B075a |
 | 5329 | B077 | SKEL-FIX | done 02:33 SKEL-FIX-B077 |
 | 5330 | B078 | SKEL-FIX | pending 22:05 SKEL-FIX-MUSIC-B078 |
 | 5331 | B078 | SKEL-FIX | pending 22:05 SKEL-FIX-B078 |
@@ -3647,7 +3647,7 @@
 | 5340 | B083 | SKEL-FIX | pending 22:05 SKEL-FIX-B083 |
 | 5341 | B084 | SKEL-FIX | blocked 02:31 SKEL-FIX-B084 |
 | 5342 | B086 | SKEL-FIX | pending 22:05 SKEL-FIX-MUSIC-B086 |
-| 5343 | B086b | SKEL-FIX | pending 22:05 SKEL-FIX-B086b |
+| 5343 | B086b | SKEL-FIX | done-partial 03:05 SKEL-FIX-B086b |
 | 5344 | B086c | SKEL-FIX | pending 22:05 SKEL-FIX-B086c |
 | 5345 | B086d | SKEL-FIX | pending 22:05 SKEL-FIX-B086d |
 | 5346 | B086e | SKEL-FIX | pending 22:05 SKEL-FIX-B086e |
@@ -4221,7 +4221,7 @@
 | 5915 | ALL | FIX | done 2026-12-12 01:47 GATE-BATCH-0147: 20 REVIEW-N rows set duplicate (duplicate_of 5886). Collection rows 1993-2194 were gated concurrently by another writer; 2195-2197 remain needs-target. |
 | 5916 | B044 | REVIEW | done 01:50 REVIEW-ATOM-B044-1 |
 | 5917 | B045 | EXEC-ATOM | done-partial 02:33 EXEC-ATOM-B045-2 |
-| 5918 | B045 | EXEC-ATOM | claimed 02:34 EXEC-ATOM-B045-3 |
+| 5918 | B045 | EXEC-ATOM | done-partial 02:52 EXEC-ATOM-B045-3 |
 | 5919 | B027 | CLK | done 01:56 CTX-B027-CLOCKFIX |
 | 5920 | B050>B051 | REVIEW | done 01:53 REVIEW-CTX-HAND-B050-B051 |
 | 5921 | B047>B048 | REVIEW | done 01:52 REVIEW-CTX-HAND-B047-B048 |
@@ -4247,7 +4247,7 @@
 | 5941 | B026 | CLK | done-partial 02:03 CTX-B026-CLOCKFIX |
 | 5942 | B056 | EXEC-ATOM | done 02:36 ATOM-B056-1-X |
 | 5943 |  | MANIFESTO | done-partial 02:00 MANIFESTO-0200 |
-| 5944 | B046-B109 | SKEL-FIX | done-partial 02:38 SKEL-CAP-FIX-B046-PLUS |
+| 5944 | B046-B109 | SKEL-FIX | done 03:08 SKEL-CAP-FIX-B046-PLUS |
 | 5945 | ALL | TOOLS | done-partial 02:06 PARITY-0200 |
 | 5946 | ALL | TOOLS | done 02:10 CONVERGE-0205 |
 | 5947 | B073 | REVIEW | done 02:12 REVIEW-SKEL-FIX-B073: effective yes for row 5326 SKEL-FIX-B073 (pace 5.31 syl/s, words match, real TTS synthesis not stretch, gaps 0.650/0.596x4 <=0.8, B076 unchanged, alt-b074 re-pinned, validator 0 errors, spool!=base 3/3). Review block in jobs/ctx/5326.md. |
@@ -4257,7 +4257,7 @@
 | 5951 | B056 | VERIFY-ATOM | pending 02:23 VERIFY-ATOM for ATOM-B056-1-X (spool 1797060221499-ATOM-B056-1-X, b056-060.json sha 9957f573 base eb85ac61, void.png sha 7dcfe2c1): once landed, validator 0 errors on the landed staging root; read back node b056-void time == [360.518062, 367.374687] (or +0.779667 if row 5931 B046+ shift has landed and moved it with the fragment — state which clock) and assets["computer-void"].sha256 == sha256(system/scenes/assets/computer/void.png) == afc5c7a8; 390 px stills at film 365.0 (void, caption readable, no centre dot, corner px approx (2,6,8) +/-4, not pure 0) and 370.5 (B057 still black = node ends on time; shift both still times if 5931 landed); identity render pair framemd5 equal at 365.0. ALSO check the duplicate-registration hazard flagged in 5942: b046-050 (ATOM-B050-2-X) and b056-060 both register assets["computer-void"] and scene_include.expand raises '"computer-void" is defined twice' when both fragments are present — if the landed root fails to load, file the fix row (register once) instead of marking effective. Zero GitHub calls, nothing live. |
 | 5952 | B056 | EXEC-ATOM | done 02:32 ATOM-VOID-REGISTER-ONCE |
 | 5953 | B041 | GAPCLOSE | done-partial 02:30 TLDR-0227 |
-| 5954 | B045-B046 | SKEL-FIX | claimed 02:40 SKEL-FIX-B045-BLACKHOLE |
+| 5954 | B045-B046 | SKEL-FIX | done-partial 03:03 SKEL-FIX-B045-BLACKHOLE |
 | 5955 | ALL | TOOLS | done 02:38 CONVERGE-0235 |
 | 5956 | B023 | ATOM | pending 02:37 ATOM-SYNC-ENTRY-B023 |
 | 5957 | ALL | CTXREV | done 02:40 CTXREV-0237 |
@@ -4267,7 +4267,7 @@
 | 5961 | B050 | VERIFY-ATOM | pending 02:39 ATOM-B050-2-V |
 | 5962 | B050 | EXEC-ATOM | pending 02:39 ATOM-B050-2-FIXGRADE |
 | 5963 | B024 | ATOM | pending 02:39 ATOM-DENSITY-B024 |
-| 5964 | B046-B109 | SKEL-FIX | pending 2026-12-12 02:39 SKEL-FIX-NONCAP-CLOCK-B046-PLUS (dispatcher E from 5944 report) |
+| 5964 | B046-B109 | SKEL-FIX | duplicate-done 02:39 SKEL-FIX-NONCAP-CLOCK-B046-PLUS |
 | 5965 | ALL | TOOLS | done-partial 02:46 SYNC-0231 |
 | 5966 | ALL | TOOLS | done-partial 02:46 RELAND-0240 |
 | 5967 | ALL | TOOLS | done-partial 02:46 LESSON-0240 |
@@ -4275,9 +4275,18 @@
 | 5969 | B023 | ATOM | pending 02:40 ATOM-CAPTION-B023 |
 | 5970 | B023 | ATOM | pending 02:40 ATOM-DENSITY-B023 |
 | 5971 | B024 | ATOM | pending 02:40 ATOM-VOICE-PACE-B024 |
-| 5972 | B059 | EXEC-ATOM | pending 2026-12-12 02:41 from PLAN ATOM-B059-1 (row 3656). |
-| 5973 | B056 | EXEC-ATOM | claimed 02:47 ATOM-B056-1-FIXGRADE |
+| 5972 | B059 | EXEC-ATOM | done-partial 02:58 ATOM-B059-1-X |
+| 5973 | B056 | EXEC-ATOM | done 03:10 ATOM-B056-1-FIXGRADE |
 | 5974 | B023-B024 | LEARN | done 02:42 LEARN-0241 learning loop run |
-| 5975 | ALL | CTX-TOOLS | RUNNING 07:45 CTX-SCORER-CLOSED |
+| 5975 | ALL | CTX-TOOLS | done-partial 07:48 CTX-SCORER-CLOSED |
 | 5976 |  | SWEEP | done-partial 02:51 SWEEP-0245 |
 | 5977 | B048-B077 | GAPCLOSE | done-partial 02:47 TLDR-0245 |
+| 5978 | B059 | VERIFY-ATOM | claimed 2026-12-12 03:06 ATOM-B059-1-V (Dispatcher E VERIFY worker, R18) |
+| 5979 | B047 | GAPCLOSE | done-partial 02:59 TLDR-0257 |
+| 5980 |  | MANIFESTO | done-partial 03:00 MANIFESTO-0300 |
+| 5981 | B046-B109 | SKEL-FIX | claimed 03:05 SKEL-CAP-CLOCK-B046-PLUS |
+| 5982 | B043-B045 | SKEL-FIX | claimed 03:05 SKEL-CLOCK-B043-B045 |
+| 5999 | B001 | VISION | done 03:11 VISION-0300 |
+| 6000 | ALL | TOOLS | done 03:12 CONVERGE-0305 |
+| 6001 | B075a | SKEL-FIX | pending 03:09 SKEL-FIX-B075a-R |
+| 6002 | B092 | VISION | done-partial 03:11 VISION-MERGE-0308 |
