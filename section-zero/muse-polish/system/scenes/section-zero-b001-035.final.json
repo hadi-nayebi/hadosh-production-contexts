@@ -28,7 +28,7 @@
   1280,
   720
  ],
- "duration": 802.083972,
+ "duration": 802.304888,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -1972,7 +1972,7 @@
     "B109"
    ],
    "start": 718.46968,
-   "end": 802.083972,
+   "end": 802.304888,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -15369,13 +15369,13 @@
     "at": 781.8504,
     "xfade_beats": 2,
     "seam": -0.197,
-    "why": "anchor: bar 69 on (end) (802.084 s, downbeat -20.234 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
+    "why": "anchor: bar 69 on (end) (802.305 s, downbeat -20.454 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 802.084,
+   "end_s": 802.305,
    "closing_downbeat_s": 803.029
   }
  },

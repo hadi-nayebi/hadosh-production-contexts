@@ -1,14 +1,15 @@
 {
  "_readme": [
   "SKEL-FIX-B105 (row 5684): new Ravi TTS take same words (speed 130, pace 5.21 syl/s -35 dBFS), clip re-pinned [766.78648, 771.05148] so gaps B102->B105 and B105->B106 balance at 0.561 s vs 0.650 target (neighbours fixed); beat window 766.494-771.105 unchanged, alt-b105 fork/rejoin unchanged.",
-  "b102-109: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions)."
+  "b102-109: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
+  "SKEL-FIX-B099-B109-SUBGAPS (row 6127, 2026-12-12): sub-floor gaps (-35 dB d=0.05) B099->B102 0.615042 / B102->B105 0.560938 / B105->B106 0.560937 / B108->B109 0.642167 -> 0.650 each; chain shifts B102+ +0.034958, B105+ +0.089062, B106+ +0.089063, B109+ +0.007833 (total +0.220916 on B109 end, alts, U08 end, duration); captions = voice start - 2.133333; takes unchanged, never time-stretched."
  ],
  "beats": [
   {
    "id": "B102",
    "unit": "U08",
-   "start": 757.210972,
-   "end": 765.718972,
+   "start": 757.24593,
+   "end": 765.842992,
    "arc": "ARC-15",
    "written": {
     "narration": "A wooden boat shares something with other boats and something with other things made of wood. Its arrow can borrow a little from both directions."
@@ -32,8 +33,8 @@
   {
    "id": "B105",
    "unit": "U08",
-   "start": 765.718972,
-   "end": 770.329972,
+   "start": 765.842992,
+   "end": 770.543055,
    "arc": "ARC-16",
    "written": {
     "narration": "Hear the same word twice. If the words around it change, could its direction change too?"
@@ -57,8 +58,8 @@
   {
    "id": "B106",
    "unit": "U08",
-   "start": 770.329972,
-   "end": 775.459972,
+   "start": 770.543055,
+   "end": 775.673055,
    "arc": "ARC-16",
    "written": {
     "narration": "Take the word bank. On its own, you might picture a place where you keep your money."
@@ -82,8 +83,8 @@
   {
    "id": "B107",
    "unit": "U08",
-   "start": 775.459972,
-   "end": 780.709972,
+   "start": 775.673055,
+   "end": 780.923055,
    "arc": "ARC-16",
    "written": {
     "narration": "Meet me at the bank. If you heard that here by the river, where would you go?"
@@ -107,8 +108,8 @@
   {
    "id": "B108",
    "unit": "U08",
-   "start": 780.709972,
-   "end": 790.153972,
+   "start": 780.923055,
+   "end": 790.374888,
    "arc": "ARC-17",
    "written": {
     "narration": "So a word's direction is never quite pure. The model has also learned an attention space: how much of every earlier word each new word should carry."
@@ -132,8 +133,8 @@
   {
    "id": "B109",
    "unit": "U08",
-   "start": 790.153972,
-   "end": 802.083972,
+   "start": 790.374888,
+   "end": 802.304888,
    "arc": "ARC-20",
    "written": {
     "narration": "It learned that the same way it learned everything else, by getting a little better, again and again, at predicting the next word. To see how, let's step back out of the computer."
@@ -168,7 +169,7 @@
      720
     ],
     "time": [
-     755.077639,
+     755.112597,
      1000000000.0
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
@@ -184,8 +185,8 @@
      720
     ],
     "time": [
-     755.327639,
-     763.878119
+     755.362597,
+     764.002139
     ],
     "why": "SKEL-B102: caption card = the approved words, on black, until picture layers land."
    },
@@ -200,8 +201,8 @@
      720
     ],
     "time": [
-     763.878119,
-     768.446639
+     764.002139,
+     768.659722
     ],
     "why": "SKEL-B105: caption card = the approved words, on black, until picture layers land."
    },
@@ -216,8 +217,8 @@
      720
     ],
     "time": [
-     768.446639,
-     773.576639
+     768.659722,
+     773.789722
     ],
     "why": "SKEL-B106: caption card = the approved words, on black, until picture layers land."
    },
@@ -232,8 +233,8 @@
      720
     ],
     "time": [
-     773.576639,
-     778.826639
+     773.789722,
+     779.039722
     ],
     "why": "SKEL-B107: caption card = the approved words, on black, until picture layers land."
    },
@@ -248,8 +249,8 @@
      720
     ],
     "time": [
-     778.826639,
-     788.270639
+     779.039722,
+     788.491555
     ],
     "why": "SKEL-B108: caption card = the approved words, on black, until picture layers land."
    },
@@ -264,8 +265,8 @@
      720
     ],
     "time": [
-     788.270639,
-     799.950639
+     788.491555,
+     800.171555
     ],
     "why": "SKEL-B109: caption card = the approved words, on black, until picture layers land."
    }
@@ -339,8 +340,8 @@
     "id": "voice-b102",
     "asset": "ravi-b102",
     "time": [
-     757.460972,
-     765.518805
+     757.49593,
+     765.553763
     ],
     "gain": 0.891,
     "why": "B102 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -354,8 +355,8 @@
     "id": "voice-b105",
     "asset": "ravi-b105",
     "time": [
-     766.011452,
-     770.276452
+     766.135472,
+     770.400472
     ],
     "gain": 0.891,
     "why": "B105 line, Ravi placeholder re-take (SKEL-FIX-B105 row 5684, speed 130, pace 5.21 syl/s -35 dBFS d=0.05, lead/trail 0); clip onset = B102 speech end 766.225542 + 0.560938, speech end 771.05148 = B106 onset 771.612417 - 0.560937 (gaps balanced vs 0.650 target, neighbours fixed). Gain = -1 dB rule.",
@@ -369,8 +370,8 @@
     "id": "voice-b106",
     "asset": "ravi-b106",
     "time": [
-     770.579972,
-     775.259889
+     770.793055,
+     775.472972
     ],
     "gain": 0.891,
     "why": "B106 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -384,8 +385,8 @@
     "id": "voice-b107",
     "asset": "ravi-b107",
     "time": [
-     775.709972,
-     780.510347
+     775.923055,
+     780.72343
     ],
     "gain": 0.891,
     "why": "B107 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -399,8 +400,8 @@
     "id": "voice-b108",
     "asset": "ravi-b108",
     "time": [
-     780.959972,
-     789.953805
+     781.173055,
+     790.166888
     ],
     "gain": 0.891,
     "why": "B108 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -414,8 +415,8 @@
     "id": "voice-b109",
     "asset": "ravi-b109",
     "time": [
-     790.403972,
-     800.88368
+     790.624888,
+     801.104596
     ],
     "gain": 0.891,
     "why": "B109 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
