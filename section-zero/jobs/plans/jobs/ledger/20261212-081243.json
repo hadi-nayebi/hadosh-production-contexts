@@ -1,0 +1,146 @@
+[
+ {
+  "job_id": "MANIFESTO-0800",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6478.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "end/done-unreviewed: hourly manifesto 08:00 B082d+B094h plan-ready L-206"
+  ],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 08:00 L-207 renumber",
+  "enqueued_at": 1797080640.746787
+ },
+ {
+  "job_id": "CTX-STYLE-ORPHAN-AUDIT-B056-B080",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6482.md",
+   "jobs/ctx/6485.md",
+   "jobs/ctx/6518.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "?/reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R): review",
+  "enqueued_at": 1797081032.544738
+ },
+ {
+  "job_id": "SKEL-FIX-B105",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5684.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review",
+  "enqueued_at": 1797081038.4564047
+ },
+ {
+  "job_id": "LANE-TEMPLATES-0030-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5689.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review",
+  "enqueued_at": 1797081038.760541
+ },
+ {
+  "job_id": "SKEL-FIX-MUSIC-B078",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5330.md",
+   "jobs/ctx/6486.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "review-failed",
+  "what": "review",
+  "enqueued_at": 1797081128.6542342
+ },
+ {
+  "job_id": "FIX-B061-LIVE-CLOSURE-SELFCITE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6481.md",
+   "jobs/ctx/6517.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review",
+  "enqueued_at": 1797081137.9736924
+ },
+ {
+  "job_id": "REVIEW-N-CLOSURES-0030",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5676.md",
+   "jobs/ctx/6487.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done-unreviewed",
+  "what": "review",
+  "enqueued_at": 1797081146.4392624
+ },
+ {
+  "job_id": "TLDR-0014-LESSONS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5737.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review",
+  "enqueued_at": 1797081146.8456388
+ },
+ {
+  "job_id": "SYNC-MERGE-0812",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6483.md",
+   "jobs/ctx/6508.md",
+   "jobs/ctx/6516.md",
+   "jobs/ctx/6519.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ }
+]
