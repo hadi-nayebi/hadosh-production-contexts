@@ -1,0 +1,205 @@
+[
+ {
+  "job_id": "CTX-ASSET-B012",
+  "author": "ravi",
+  "files": [
+   "context/AGENTS.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "AGENTS.md": [
+    10117,
+    10093
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "reviews 05:22 lessons L-162..167 applied + REVIEW SIGNAL",
+  "enqueued_at": 1797070569.9949925
+ },
+ {
+  "job_id": "6144",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6144.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-6144 effective",
+  "enqueued_at": 1797070583.20428
+ },
+ {
+  "job_id": "6159",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6159.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "validator music-stale = stale music_fill.py in 6137 vroot; exact tree 0/38, no change",
+  "enqueued_at": 1797070639.4262695
+ },
+ {
+  "job_id": "CTXREV-0513",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6154.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B067+B094a+B094b plan-ready, reviews 1618-1629 yes x5, L-167",
+  "enqueued_at": 1797070678.6956286
+ },
+ {
+  "job_id": "6148",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6148.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-6148 yes",
+  "enqueued_at": 1797070688.4034822
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-051815.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch e1b5bc5 ledger (1 jobs)",
+  "enqueued_at": 1797070695.8988051
+ },
+ {
+  "job_id": "6153",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6153.md",
+   "knowledge/obs/sync_census.py"
+  ],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B022/B029 pulses measured on playing Ravi takes, retimed to -20 ms (spool 1797070707954)",
+  "enqueued_at": 1797070733.1151118
+ },
+ {
+  "job_id": "STD-B033",
+  "author": "ravi",
+  "files": [
+   "context/B033.md",
+   "jobs/ctx/2173.md",
+   "jobs/ctx/6160.md",
+   "knowledge/std_full/B033.md"
+  ],
+  "lines_added": 121,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B033.md": [
+    18186,
+    22235
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: 72 bullets 6 BREACH reviewed effective=yes, ATOM 6160",
+  "enqueued_at": 1797070743.0933404
+ },
+ {
+  "job_id": "STD-B034",
+  "author": "ravi",
+  "files": [
+   "context/B034.md",
+   "jobs/ctx/2174.md",
+   "jobs/ctx/6161.md",
+   "knowledge/std_full/B034.md"
+  ],
+  "lines_added": 121,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B034.md": [
+    23417,
+    27148
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: 72 bullets 6 BREACH reviewed effective=yes, ATOM 6161",
+  "enqueued_at": 1797070743.4034848
+ },
+ {
+  "job_id": "SYNC-MERGE-0519",
+  "author": "ravi",
+  "files": [
+   "context/B094a.md",
+   "context/B094b.md",
+   "jobs/ctx/1618.md",
+   "jobs/ctx/1619.md",
+   "jobs/ctx/1620.md",
+   "jobs/ctx/1627.md",
+   "jobs/ctx/1629.md",
+   "jobs/ctx/6152.md"
+  ],
+  "lines_added": 169,
+  "lines_removed": 22,
+  "beat_bytes": {
+   "B094a.md": [
+    32814,
+    35271
+   ],
+   "B094b.md": [
+    28823,
+    33696
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0519",
+  "author": "ravi",
+  "files": [
+   "hq/INSTRUCTION_PARITY.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

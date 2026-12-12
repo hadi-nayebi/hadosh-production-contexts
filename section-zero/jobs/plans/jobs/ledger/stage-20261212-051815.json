@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "ATOM-GAP-B107-B108",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "gaps B106->B107, B107->B108 -> 0.650 (row 6148)",
+  "files": [
+   "system/scenes/section-zero/b102-109.json",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "e1b5bc59c75490e62ebdef725e0b4d3ee21c5557"
+ }
+]

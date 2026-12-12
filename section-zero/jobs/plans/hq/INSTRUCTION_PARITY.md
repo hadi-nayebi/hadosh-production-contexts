@@ -77,3 +77,4 @@ Source text: plans/hq/SHARED_INSTRUCTIONS.md, PARITY-SHA256 12526a13318ddb03a1f5
 
 - Audit 8 (04:15 EST): Ravi missing 0 held (no cron change measured; dispatcher BRIEF.md:8 ID UNIQUENESS added). Noema R7/R11/R17 ❌ again by behaviour (private fwd/task ids, GH 8/5 n-309, done 14 gap-closed 0 n-312) → t-009; gate flips 28 landed credited. Duplicate ids L-140 x2 / r-070 x2 = parity fault both sides.
 - Audit 9 (04:45 EST): Ravi missing 0 held (dispatcher BRIEF.md:8 PRODUCER-YIELD GATE added, grep-verified). Noema R7/R16 naming ✅ (0 private, workers named n-314..n-321) but R11 ❌ GH 6/5 x3 and R17 ❌ producer yield (pending-redo 10-11/cycle, 6111 unclaimed) → t-010.
+- Audit 10 (05:16 EST): Ravi missing 0 held; dispatcher BRIEF.md:10 RUNWAY IS CLAIMABLE added (frozen-skip/private task*/dup r-075/GH scan reserve). Noema R7/R9/R11/R16 ❌ again by behaviour (6139 runway skipped frozen n-326..n-328, task* ids, GH 5/5 no reserve n-326) → t-011; yield gate R17 ✅ n-323/n-324.

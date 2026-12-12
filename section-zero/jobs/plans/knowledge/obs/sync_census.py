@@ -38,6 +38,8 @@ ONSETS = {
     "pulse-numbers-b021":  ("B021", "NUM-bers", 127.810),  # STALE: measured on hadi line-b021, playing ravi-b021; needs re-measure
     "pulse-galleon-b024":  ("B024", "GAL-leon", 150.589),  # row 6144: ravi-b024 placeholder-ravi/B024_what-about-a-yacht.wav (MIXED + RAVI ONLY) @147.1262, /g/ burst 3.463 s ±10 ms (was 150.597 on hadi line-b024)
     "pulse-yacht-b025":    ("B025", "yacht", 158.236),  # row 6144: ravi-b025 placeholder-ravi/B025_where-would-you-put-a-runabout.wav (MIXED + RAVI ONLY) @153.0358, /j/ palatal F2 onset 5.200 s ±20 ms (was 158.380 on hadi line-b025)
+    "pulse-galleon-b022":  ("B022", "GAL-leon", 132.5426),  # row 6153: ravi-b022 placeholder-ravi/B022_think-about-the-galleon.wav (MIXED + RAVI ONLY) @131.7951, /g/ burst 0.7475 s ±5 ms after voiced closure (was 132.110 on hadi line-b022, unlisted)
+    "pulse-yacht-b029":    ("B029", "YACHT", 189.6965),  # row 6153: ravi-b029 placeholder-ravi/B029_almost-the-same-way.wav (MIXED + RAVI ONLY) @187.0065, /j/ F1 drop 2.665 / F2 palatal plateau 2.690 s ±25 ms (was 189.7265 in JSON, unlisted)
     "p054c-pulse-pair":    ("B030", "KAY-ak", 201.5875),  # row 6152: ravi-b030 placeholder-ravi/B030_alike-v3.wav (MIXED + RAVI ONLY, hadi null) @196.4323, /k/ burst 5.1552 s ±2 ms (5 ms scan + 0.5 ms peak scan); pair fallback: ca-NOE /n/ 4.7575 s = 201.1898 is 0.398 s before (<0.5 s); was 201.584 Vosk start on hadi take
     "pulse-canoe-b032":    ("B032", "ca-NOE", 199.387),  # row 6129 REVIEW: MIXED hadi B032-01_voice.wav /n/ film 209.877 (-10.49 shift); RAVI ONLY ravi-b032-01 /n/ ~209.601 not covered (one onset per signal)
     "pulse-kayak-b032":    ("B032", "KA-yak", 199.665),  # unused: signal deleted on staging by row 5446

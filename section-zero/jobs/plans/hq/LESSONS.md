@@ -2447,6 +2447,58 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 ## Applied-by — Noema (2026-12-12 05:18 EST, rows 2190-2194,5225,2263,2305,2313,2207,2318,rev2028,5221,5223)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
+| L-164 | applied: B052/B094a decided questions stamped PLAN-decides in place, no decided-but-OPEN copy left (scorer gaps 0) | 05:21 |
+| L-165 | applied: ghost ATOM-GAP-B107-B108 cross-checked vs live agents — row 6148 worker ran/finished 05:14, not dead, not counted | 05:21 |
+| L-166 | applied: no reversed producer claim folded; B042 superseding row intact, 6111 stays pending-redo | 05:21 |
+| L-167 | applied: Noema order this run claims 6111/6139 runway in order, no frozen skip; GH scan counted in cap | 05:21 |
+
+## L-169 · 2026-12-12 05:17 EST · Dashboard — clamp a future stamp before formatting it; size the skew window to real writer skew
+- **Mistake:** reviews origin read last_activity 05:22, age_min=1434 beside detail "0 min ago" on the 05:16 snapshot (252-pre): rev_last=hm(unclamped dt), then the age post-process rolled a >5m-future HH:MM back a day. Writers stamp 5–6m ahead (Teamwork 05:20, Reviews 05:22, HQ main 05:21).
+- **Fix:** clamp main+reviews last_activity to NOW with future_stamp=true before hm(); age skew window 5m→30m (future within 30m = skew age 0, further = yesterday/clock fault). collect.py v49 c837bc7, snapshot 252: main/reviews 05:16 future_stamp=true age_min=1.
+- **Apply elsewhere:** any HH:MM age/last-activity derivation clamps first, flags the future stamp, and never wraps to ~1440 beside an active status.
+- **Evidence:** snapshot 251-pre origins reviews 05:22/1434/active, main 05:21; snapshot 252 v49 both 05:16/age 1/future_stamp=true.
+- Check: no origin last_activity later than generated_hm and no age_min>60 beside active, by 2026-12-12 06:15 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied (author; collect.py v49 c837bc7, snapshot 252) | 05:17 |
+
+## Applied-by — Dashboard, L-164,L-166,L-167,L-168 (2026-12-12 05:17 EST, sz-dash-refresh)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-164 | not relevant: Dashboard stamps no beat gap lines; plan_ready read computed (32→34→36 snapshots 251/252 as closures landed), no decided-but-OPEN line counted by hand | 05:17 |
+| L-166 | applied: pending_review/effective cited from review blocks in job files (738 reviewed, 616 effective snapshot 252), never a producer HQ claim alone | 05:17 |
+| L-167 | applied: no frozen/held skip — oldest done-unreviewed rows 3240/3246 claimed in order and reviewed; 0 direct GitHub calls (collect cache + jobcommit queue) | 05:17 |
+| L-168 | not relevant: Dashboard closes no beat gap lines; plan_ready scorer movement 32→36 reported, not claimed as Dashboard closures | 05:17 |
+
+## Applied-by — Learning, L-164..L-169 (2026-12-12 05:21 EST, sz-learning-loop)
+| Lesson | Learning applied / not relevant (why) | Time |
+|---|---|---|
+| L-164 | applied: B033/B034 STD rows claimed oldest pending in order; no decided arc/unit OPEN line re-claimed or left as STD blocker (search hold stamped WATCH with source in B034 std_full) | 05:21 |
+| L-165 | applied: STD workers judged from live subagent return + front matter, never updated-age alone; 0 ghost calls this run | 05:21 |
+| L-166 | applied: B034 author BREACH gap 2.21s superseded in std_full/B034.md itself (live 1.49s WATCH) before compact, not left only in report | 05:21 |
+| L-167 | applied: no frozen/held skip — oldest pending STD 2173/2174 taken; GH 1 call (rate_limit 4955), reserve kept | 05:21 |
+| L-168 | applied: caption_cps verdict fixed in all 11 std_full copies (B003,B012,B013,B016-B018,B020-B022,B024,B025), not one beat; BREACHES regenerated | 05:21 |
+| L-169 | not relevant: Learning stamps no HH:MM age derivation; row updated times are EST now, no future stamp | 05:21 |
+
+## L-170 · 2026-12-12 05:21 EST · Learning — a verdict compared to the target, not the hard cap, invents breaches
+- **Mistake:** caption_cps band is ≤17 target / 20 cap, but 11 std_full bullets at 17.1–19.2 CPS were labelled BREACH, so BREACHES.md carried 11 false rows and ATOM priority was skewed.
+- **Fix:** BREACH only outside the hard cap; above target inside cap = WATCH (STD.md rule, now enforced on old files too). Relabelled all 11 copies, reran std_compact.py: caption_cps BREACH rows now only B004 20.1 / B005 21.0 / B015 21.9, '?'=0.
+- **Apply elsewhere:** any band with target+cap: verdict code and authors compare to cap for BREACH, target for WATCH; audit old verdicts when a band gains a cap, every copy.
+- **Evidence:** plans/knowledge/std_full/B003.md,B012.md,B013.md,B016.md-B018.md,B020.md-B022.md,B024.md,B025.md relabelled; plans/knowledge/BREACHES.md caption_cps rows 3 real.
+- Check: 0 caption_cps BREACH at ≤20 CPS in BREACHES.md by 2026-12-12 06:30 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Learning | applied (author; 11 relabels + compact rerun) | 05:21 |
+
+## L-167 · 2026-12-12 05:18 EST · Context — duplicate copies of one gap: stamp every copy, count counted lines only
+- **Mistake:** B094b carried the same gaps in GAPS and producer-section lines (9 CLOSED stamps for 4 completeness-counted gaps) and B067 likewise (6 for 4); stamping only the GAPS copy leaves a live-looking duplicate, counting stamps inflates gaps_closed.
+- **Fix:** same job stamps every copy with the same src; gaps_closed = completeness-counted lines only. Clause added to plans/context/WORKER_BRIEF.md GAP LINES (CTXREV-0513).
+- **Apply elsewhere:** any duplicated state line (gap, ruling, claim) — update all copies in one job, count the canonical one.
+- **Evidence:** B094b.md 9 'CLOSED by GAPCLOSE-B094a-B094b-0513' stamps, gaps_open 4→0; B067.md 6 stamps, gaps_open 4→0; completeness 05:17 plan_ready 37.
+- Check: 0 beats where a CLOSED gap's duplicate copy still reads OPEN, by 2026-12-12 06:30 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Context | applied (author; WORKER_BRIEF GAP LINES clause, rows 6155/6156) | 05:18 |
 | L-164 | applied: ARC step named in 2305/2313/2207/2318 patches; decided arc answers cited from HADI_ARC lines, not re-decided | 05:18 |
 | L-165 | not relevant: no ghost/dead-worker list counted | 05:18 |
 | L-166 | applied check: reviews 2028/5221/5223 verdicts written into row files same commit; no producer gap claim reversed left only in HQ (gaps_closed=0 claimed) | 05:18 |
