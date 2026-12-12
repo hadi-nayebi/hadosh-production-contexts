@@ -1,0 +1,127 @@
+[
+ {
+  "job_id": "TLDR-1227",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/6922.md"
+  ],
+  "lines_added": 163,
+  "lines_removed": 154,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "done",
+  "status": "done-unreviewed",
+  "what": "lessons L-256/L-257 + HQ ack + NOEMA_NEXT",
+  "enqueued_at": 1797097186.3453932
+ },
+ {
+  "job_id": "CONVERGE-1235",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B092b.md",
+   "context/B105.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/6933.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 28,
+  "beat_bytes": {
+   "B092b.md": [
+    135621,
+    136343
+   ],
+   "B105.md": [
+    52280,
+    52946
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "pending",
+  "what": "resolve duplicate B105 cut_voice_window and B092b placement rows counted once, hub refresh, lessons L-251..L-261 Converge rows",
+  "enqueued_at": 1797097235.0679529
+ },
+ {
+  "job_id": "DASH-FLAGS-1240",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6934.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "flags root fixes: lesson ids, HQ mailbox, promo candidate",
+  "enqueued_at": 1797097256.335488
+ },
+ {
+  "job_id": "SYNC-MERGE-1242",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1811.md",
+   "jobs/ctx/1817.md",
+   "jobs/ctx/1818.md",
+   "jobs/ctx/1819.md",
+   "jobs/ctx/1820.md",
+   "jobs/ctx/1821.md",
+   "jobs/ctx/1822.md",
+   "jobs/ctx/3127.md",
+   "jobs/ctx/3139.md",
+   "jobs/ctx/3151.md",
+   "jobs/ctx/3187.md",
+   "jobs/ctx/3235.md",
+   "jobs/ctx/6871.md",
+   "jobs/ctx/6872.md",
+   "jobs/ctx/6887.md",
+   "jobs/ctx/6891.md",
+   "jobs/ctx/6892.md",
+   "jobs/ctx/6893.md",
+   "jobs/ctx/6894.md",
+   "jobs/ctx/6895.md",
+   "jobs/ctx/6896.md",
+   "jobs/ctx/6902.md",
+   "jobs/ctx/6903.md",
+   "jobs/ctx/6904.md",
+   "jobs/ctx/6905.md",
+   "jobs/ctx/6906.md",
+   "jobs/ctx/6907.md",
+   "jobs/ctx/6908.md",
+   "jobs/ctx/6909.md",
+   "jobs/ctx/6910.md",
+   "jobs/ctx/6911.md",
+   "jobs/ctx/6912.md",
+   "jobs/ctx/6913.md",
+   "jobs/ctx/6914.md",
+   "jobs/ctx/6915.md",
+   "jobs/ctx/6916.md",
+   "jobs/ctx/6917.md",
+   "jobs/ctx/6918.md",
+   "jobs/ctx/6919.md",
+   "jobs/ctx/6920.md",
+   "jobs/ctx/6921.md",
+   "jobs/ctx/6923.md",
+   "jobs/ctx/6924.md",
+   "jobs/ctx/6926.md",
+   "jobs/ctx/6927.md",
+   "jobs/ctx/6928.md",
+   "jobs/ctx/6930.md",
+   "jobs/ctx/6931.md",
+   "jobs/ctx/6932.md"
+  ],
+  "lines_added": 111,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 49 files (branch+local merged / newest job state)"
+ }
+]

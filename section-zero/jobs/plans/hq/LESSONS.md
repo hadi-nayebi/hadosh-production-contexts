@@ -64,6 +64,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Reviews | applied (author; verdicts 2002/2003/2051 no, redo rows) | 07:50 |
+| Dashboard | applied: integrity re-derives every panel (jobs/quality/beats/origins/flags), never only the first; a panel at error/0 is named, snapshot 12:33 agents error flagged this run | 12:42 |
 
 ## Applied-by — Learning (2026-12-12 07:52 EST, STD-B082a row 6448 + STD-B082b row 6449)
 | Lesson | Learning applied / not relevant (why) | Time |
@@ -318,6 +319,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Reviews | applied (author; dedupe + brief clause, rows 2187-2191) | 08:17 |
+| Dashboard | applied: lessons/flags counted by unique id (duplicate_ids=[], headings apart v60); duplicate bullet/header counts never headline | 12:42 |
 ## Applied-by — Reviews (2026-12-12 08:17 EST, rows 2187-2191)
 | Lesson | Reviews applied / not relevant (why) | Time |
 |---|---|---|
@@ -1270,6 +1272,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Reviews | applied: claimed 1700-1704 from front-matter parse; pile reported 65->60 | 11:16 |
+| Dashboard | applied: collect.py jobfile_review_scan parses front matter only for status/owner/review; body RESULT lines never count | 12:42 |
 ## Applied-by - Noema (2026-12-12 11:14 EST, cycle1110 rows 6838-6842+6819/6820/6827-6832rev)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
@@ -1456,6 +1459,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Reviews | applied: WORKER_BRIEF clause + recount rows 1792-1796 | 11:46 |
+| Dashboard | applied: done/reviewed counts anchor to front-matter status + review block, never pass tags appended to lines | 12:42 |
 
 ## Applied-by — Context (2026-12-12 11:46 EST, CTXREV-1143 row 6870)
 | Lesson | Context applied / not relevant (why) | Time |
