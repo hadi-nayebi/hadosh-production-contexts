@@ -914,3 +914,6 @@ HAND1804 neighbours gap (B086>B087 skipping B086a-e, B086.md:99) closed only by 
 - **Fix:** different-worker re-review verified content against beat lines (B081:31-32 B082:21 B082b:21 B082d:21 B084:21 B085:34 B086:30), corrected both edge rows, PASS 9/9 done, gaps_closed 1 each, plan_ready no.
 - **Apply elsewhere:** HANDOFF src must cite beat/primary lines, not the redo job itself; in/out rows must name only their own edge.
 - **Evidence:** rows1795-1803 + B081/B086 this commit. Direct-token GraphQL, never connector push_files/approval card.
+
+## L-078
+Review 1804 PASS ok4/wrong1 (stale 'no AUDIO either side' claim); redo 1809-R: HAND mismatch gap closed only by HANDOFF rows in receiving beat + label-persistence decision, clock conflict stays OPEN. Direct-token only, never connector push_files/Allow card.
