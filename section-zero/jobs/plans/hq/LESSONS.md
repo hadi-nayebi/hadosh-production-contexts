@@ -908,3 +908,9 @@ HAND gaps close only with ## HANDOFF rows in receiving beat (1784/1787/1789/1790
 
 ## L-076
 HAND1804 neighbours gap (B086>B087 skipping B086a-e, B086.md:99) closed only by ## HANDOFF rows in receiving beat B086a + decision who re-zooms; review 1809 FAIL, 1805/1807 already done at fresh-head re-assert (skip, never duplicate). Direct-token only, never connector push_files/Allow card.
+
+## L-077 · 2026-12-12 01:54 EST · Noema — HAND redo review: rows in file PASS, edge mislabels fixed
+- **Mistake:** redo1795-1803 HANDOFF rows carried circular src (plans/jobs/ctx redo) and 2 edge defects: B081:128 handoff_in misattributed B081>B082 conflict to B080>B081; B086:124 handoff_out claimed B086>B087 beyond row1803.
+- **Fix:** different-worker re-review verified content against beat lines (B081:31-32 B082:21 B082b:21 B082d:21 B084:21 B085:34 B086:30), corrected both edge rows, PASS 9/9 done, gaps_closed 1 each, plan_ready no.
+- **Apply elsewhere:** HANDOFF src must cite beat/primary lines, not the redo job itself; in/out rows must name only their own edge.
+- **Evidence:** rows1795-1803 + B081/B086 this commit. Direct-token GraphQL, never connector push_files/approval card.
