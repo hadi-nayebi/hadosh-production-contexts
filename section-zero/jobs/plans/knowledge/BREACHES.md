@@ -1,4 +1,4 @@
-# BREACHES — open standards breaches in the live film (generated 2026-12-12 03:46 EST by plans/knowledge/obs/std_compact.py)
+# BREACHES — open standards breaches in the live film (generated 2026-12-12 04:16 EST by plans/knowledge/obs/std_compact.py)
 
 One row per BREACH an STD job measured. Learning turns top breaches into ATOM rows itself (Stage 1b, next free numeric row, never waits for HQ ack); a fixed breach disappears on the STD re-run. WATCH lines stay in the beat files only.
 
@@ -161,3 +161,12 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B028 | std.pacing.voice_pace | 4.14 syl/s (24 syl / 5.8 s speech) | 4.8-5.4 syl/s | B028.md ## TX pace |
 | B028 | std.sync.entry | canoe-set opacity 170.20-171.13 + kayak-set 170.93-171.87 inside B027 window (167.212-171.046), ~8.4-9.3 s bef | entries start >=0.2 s before the word, err late never early; | B028.md ## OUR FRAMES entrance/arrows + b026-030.json nodes canoe-set/ |
 | B028 | std.narration.speech_wpm | 207 wpm (20 words / 5.8 s speech) | 140-170 wpm | B028.md ## TX pace (24 syl / 5.8 s) + attention_census.py words=20 on  |
+| B029 | std.pacing.density | 87% (8.1 s speech / 9.33 s beat; voice clip 186.69-195.52 = 8.83 s) | <=75% | B029.md ## AUDIO conflict row (33 syl, speech 8.1 s) + b026-030.json@B |
+| B029 | std.pacing.voice_pace | 4.07 syl/s (33 syl / 8.1 s speech, ours wording) | 4.8-5.4 syl/s | B029.md ## AUDIO conflict row |
+| B029 | std.legibility.caption_time | 8.83 s on screen (132 chars, whole voice clip) | >=0.83 / <=7 s | legibility_census.py B029 on b026-030.json |
+| B029 | std.attention.one_idea | 4 sentences | 1-2 sentences/beat, flag >=4 | attention_census.py on b026-030.json@B029 (186.6-195.9s, 25 words) |
+| B029 | std.narration.speech_wpm | 185 wpm (25 words / 8.1 s speech) | 140-170 wpm | B029.md ## AUDIO (33 syl / 8.1 s) + attention_census.py words=25 on b0 |
+| B030 | std.pacing.density | 83% (8.626 s ravi-b030 clip / 10.42 s beat) | <=75% | B030.md ## ASSETS voice-live take-30 [196.4323,205.0585] on b026-030.j |
+| B030 | std.pacing.voice_pace | 4.47 syl/s (42 syl / 9.4 s speech) | 4.8-5.4 syl/s | B030.md ## TX pace/OPEN |
+| B030 | std.legibility.caption_time | 8.79 s on screen | >=0.83 / <=7 s | legibility_census.py B030 on b026-030.json |
+| B030 | std.narration.speech_wpm | 211 wpm (33 words / 9.4 s speech) | 140-170 wpm | B030.md ## TX pace (42 syl / 9.4 s) + attention_census.py words=33 on  |

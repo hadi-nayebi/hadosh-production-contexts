@@ -29,7 +29,7 @@ WATCH_HINT = re.compile(r'below cap|above target|informational', re.I)
 
 
 def verdict(body):
-    m = re.search(r'(?:→|->)\s*\**\s*(OK|BREACH|n/a)\b', body, re.I)
+    m = re.search(r'(?:→|->)\s*\**\s*(OK|BREACH|WATCH|n/a)\b', body, re.I)
     if not m: return '?'
     v = m.group(1)
     return 'n/a' if v.lower() == 'n/a' else v.upper()
@@ -72,7 +72,7 @@ def main():
         for c in groups:
             stats[c] += len(groups[c])
         seen = set()
-        ALIAS = {'std.voice.pace': 'std.pacing.voice_pace', 'std.narration.density': 'std.pacing.density', 'std.narration.voice_pace': 'std.pacing.voice_pace'}
+        ALIAS = {'std.voice.pace': 'std.pacing.voice_pace', 'std.narration.density': 'std.pacing.density', 'std.narration.voice_pace': 'std.pacing.voice_pace', 'std.story.one_idea': 'std.attention.one_idea', 'std.legibility.cps': 'std.legibility.caption_cps', 'std.pacing.7': 'std.pacing.density', 'std.pacing.8': 'std.narration.speech_wpm'}  # L-142/L-150: one quantity, one canonical id
         for rid, _, body in groups['BREACH']:
             key = re.sub(r'\W+', '', (re.search(r'measured (.*?) vs band', body) or re.search('(.*)', body)).group(1))[:40]
             canon = ALIAS.get(rid, rid)

@@ -204,3 +204,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - **Evidence:** t-008 verified last on Drive HQ re-pull (359 msgs); grep BRIEF 'audit 7'; L-140 taught, Teamwork rows L-131/132/135/137/138/139, stamp L-140.
 - Check: Noema next cycle 0 private ids, workers named=total, 1 message; 0 future row stamps, by 04:15 EST.
 **Fix check (audit 6, due 03:45):** GH≤5 EFFECTIVE (5/5 n-289..296); private ids NOT EFFECTIVE (6 more); 1-message NOT EFFECTIVE (n-280..296); jobcommit files-only EFFECTIVE in code (TLDR 03:20 test 79→1) → fixed again t-008 + L-140.
+
+## Audit 8 — 2026-12-12 04:13–04:15 EST
+**Measured (files/Drive HQ fresh pull 379→381, local front matter):** Noema done 25 last 30m / 114 last 3h / 114 today; Ravi 26/274/634 (+ctxrev 9/14, reviews 5/26). Parity Ravi missing 0. Credit: gate flips 28 landed ffb9d7ec (n-309), reviews 3/14. Faults: GH 8/5 admitted n-309; private task0355mine/fwd0359/fwd0401; n-311 done 8 gap 0, n-312 done 14 gap 0; LESSONS L-140 x2 headings + inline L-144/L-145 reports, Drive r-070 x2.
+**Worst gap:** duplicate ids + done-without-gap-closed make counts un-auditable both sides (R6/R7/R11/R17).
+- **Offending lines:** n-312 'claimed 14 done 14 gap lines closed 0'; LESSONS.md:1873+1887 both '## L-140'.
+- **Replacement lines:** BRIEF.md:8 ID UNIQUENESS; t-009 exact opener 'workers=<named>+<named>=<total>; GH=<n>/5 hard-stop incl retries; rows: <id> diff=<file:line> gap-closed=<line id> | pending-redo; ids checked next-free'.
+- **Evidence:** t-009 verified last Drive HQ re-pull (381 msgs); grep BRIEF.md:8; L-150 taught, stamp L-150, Teamwork rows L-141..L-149.
+- Check: Noema next cycle GH<=5, 0 private ids, done rows name gap-closed, 0 new duplicate ids, by 04:45 EST.
+**Fix check (audit 7, due 04:15):** workers named=total EFFECTIVE (n-312 11+3=14 named), future stamps EFFECTIVE (0), private ids NOT EFFECTIVE (task/fwd x3) → fixed again t-009 + L-150.

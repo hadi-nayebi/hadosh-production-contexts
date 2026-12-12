@@ -1,0 +1,198 @@
+[
+ {
+  "job_id": "XCHK-5166-TX-B042",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5166.md",
+   "jobs/ctx/6109.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "XCHK 5166 agree",
+  "enqueued_at": 1797067010.4816206
+ },
+ {
+  "job_id": "TLDR-0412",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 142,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "lessons L-148-151 + NOEMA_NEXT + HQ ack",
+  "enqueued_at": 1797067011.107446
+ },
+ {
+  "job_id": "SKEL-FIX-B094J-GAPS",
+  "author": "ravi",
+  "files": [
+   "context/RUNTIME_BUDGET.md",
+   "jobs/ctx/5950.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "RUNTIME_BUDGET.md": [
+    4073,
+    4512
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: skel-fix/done-unreviewed: B094i->j 0.449, B094j->B095 0.526 -> 0.650; B095+ +0.324458; spool 1797066999457"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW 5950 yes",
+  "enqueued_at": 1797067014.234214
+ },
+ {
+  "job_id": "STD-B029",
+  "author": "ravi",
+  "files": [
+   "context/B029.md",
+   "jobs/ctx/2169.md",
+   "jobs/ctx/6118.md",
+   "knowledge/std_full/B029.md"
+  ],
+  "lines_added": 110,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B029.md": [
+    12491,
+    15710
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: 72 bullets BREACH 5, reviewed effective=yes, ATOM 6118 density",
+  "enqueued_at": 1797067058.1383173
+ },
+ {
+  "job_id": "STD-B030",
+  "author": "ravi",
+  "files": [
+   "context/B030.md",
+   "jobs/ctx/2170.md",
+   "jobs/ctx/6119.md",
+   "knowledge/std_full/B030.md"
+  ],
+  "lines_added": 121,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B030.md": [
+    17604,
+    20581
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: 72 bullets BREACH 4, reviewed effective=yes, ATOM 6119 density",
+  "enqueued_at": 1797067059.1492927
+ },
+ {
+  "job_id": "LEARN-0419",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6121.md",
+   "knowledge/BREACHES.md",
+   "knowledge/UPTAKE.md",
+   "knowledge/obs/std_compact.py",
+   "playbooks/STD.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "compact WATCH verdict fix L-153, BREACHES 166, uptake 04:18, lessons applied",
+  "enqueued_at": 1797067068.0133026
+ },
+ {
+  "job_id": "MANIFESTO-0400-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6110.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "REVIEW 6110 yes",
+  "enqueued_at": 1797067165.236179
+ },
+ {
+  "job_id": "SKEL-FIX-MUSIC-CUE-B078-B087-B095",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6038.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW 6038 yes-partial",
+  "enqueued_at": 1797067175.2261035
+ },
+ {
+  "job_id": "SYNC-MERGE-0419",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5356.md",
+   "jobs/ctx/5357.md",
+   "jobs/ctx/5359.md",
+   "jobs/ctx/5719.md",
+   "jobs/ctx/5724.md",
+   "jobs/ctx/6036.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0420",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/AGENTS.md",
+   "context/COMPLETENESS.json",
+   "hq/INSTRUCTION_PARITY.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "playbooks/CTX.md"
+  ],
+  "lines_added": 233,
+  "lines_removed": 243,
+  "beat_bytes": {
+   "AGENTS.md": [
+    10266,
+    10045
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

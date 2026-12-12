@@ -74,3 +74,5 @@ Source text: plans/hq/SHARED_INSTRUCTIONS.md, PARITY-SHA256 12526a13318ddb03a1f5
 - Audit 6 (03:24 EST): Ravi missing stays **0** — all 9 enabled lane crons carry JOB FIRST + OUTPUT + CORE (cron-copy grep 03:20; disabled crons excluded). Dispatcher BRIEF.md:23 gained JOBCOMMIT FILES ONLY. Noema R7/R11/R14/R18 ❌ again by behaviour (private INTAKE/VISION/CHATGPT ids reviews=0, GH8/5 n-268, 15 filler n-msgs) → t-007.
 
 - Audit 7 (03:47 EST): Ravi missing 0 held; Noema R6/R7 still ❌ in practice (private ids, inflated worker count) → t-008; dispatcher R5/R6 clock guard extended to row stamps.
+
+- Audit 8 (04:15 EST): Ravi missing 0 held (no cron change measured; dispatcher BRIEF.md:8 ID UNIQUENESS added). Noema R7/R11/R17 ❌ again by behaviour (private fwd/task ids, GH 8/5 n-309, done 14 gap-closed 0 n-312) → t-009; gate flips 28 landed credited. Duplicate ids L-140 x2 / r-070 x2 = parity fault both sides.
