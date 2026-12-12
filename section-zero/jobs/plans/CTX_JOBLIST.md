@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 10:13 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 10:28 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -1610,23 +1610,23 @@
 | 1610 | B005 | ASSET | done 04:49 CTX-ASSET-B005 |
 | 1611 | B006 | ASSET | done 04:49 CTX-ASSET-B006 |
 | 1612 | B007 | ASSET | done 04:49 CTX-ASSET-B007 |
-| 1613 | B008 | ASSET | done-partial 21:32 CTX-ASSET-B008 |
-| 1614 | B009 | ASSET | done-partial 21:31 CTX-ASSET-B009 |
-| 1615 | B010 | ASSET | done-partial 21:31 CTX-ASSET-B010 |
-| 1616 | B011 | ASSET | done-partial 21:34 CTX-ASSET-B011 |
-| 1617 | B012 | ASSET | done-partial 21:32 CTX-ASSET-B012 |
-| 1618 | B013 | ASSET | done-partial 21:32 CTX-ASSET-B013 |
-| 1619 | B014 | ASSET | done-partial 21:34 CTX-ASSET-B014 |
-| 1620 | B015 | ASSET | done-partial 21:32 CTX-ASSET-B015 |
+| 1613 | B008 | ASSET | done 05:20 CTX-ASSET-B008 |
+| 1614 | B009 | ASSET | done 05:20 CTX-ASSET-B009 |
+| 1615 | B010 | ASSET | done 05:20 CTX-ASSET-B010 |
+| 1616 | B011 | ASSET | done 05:20 CTX-ASSET-B011 |
+| 1617 | B012 | ASSET | done 05:20 CTX-ASSET-B012 |
+| 1618 | B013 | ASSET | done 05:17 CTX-ASSET-B013 |
+| 1619 | B014 | ASSET | done 05:17 CTX-ASSET-B014 |
+| 1620 | B015 | ASSET | done 05:17 CTX-ASSET-B015 |
 | 1621 | B016 | ASSET | done 21:37 CTX-ASSET-B016 |
 | 1622 | B017 | ASSET | pending (12:51 HQ order) |
 | 1623 | B018 | ASSET | pending (12:51 HQ order) |
 | 1624 | B019 | ASSET | pending (12:51 HQ order) |
 | 1625 | B020 | ASSET | pending (12:51 HQ order) |
 | 1626 | B021 | ASSET | pending (12:51 HQ order) |
-| 1627 | B022 | ASSET | done-partial 21:35 CTX-ASSET-B022 |
+| 1627 | B022 | ASSET | done 05:17 CTX-ASSET-B022 |
 | 1628 | B023 | ASSET | pending (12:51 HQ order) |
-| 1629 | B024 | ASSET | done-partial 21:35 CTX-ASSET-B024 |
+| 1629 | B024 | ASSET | done 05:17 CTX-ASSET-B024 |
 | 1630 | B025 | ASSET | pending (12:51 HQ order) |
 | 1631 | B026 | ASSET | done-partial 21:35 CTX-ASSET-B026 |
 | 1632 | B027 | ASSET | pending (12:51 HQ order) |
@@ -2024,9 +2024,9 @@
 | 2024 | B048 | CODE | done 15:01 CTX-CODE-B048 (split roll-up: R row 2090 done 14:44 + W row 2091 done-partial 14:59; STATS in half-rows, no parent STATS row per HQ 14:53) |
 | 2025 | B049 | CODE | duplicate-done 01:46 CTX-CODE-B049 |
 | 2026 | B050 | CODE | deferred 18:20 CTX-CODE-B050 |
-| 2027 | B051 | CODE | done-partial 05:03 CTX-CODE-B051 |
-| 2028 | B052 | CODE | pending |
-| 2029 | B053 | CODE | pending |
+| 2027 | B051 | CODE | done 05:11 CTX-CODE-B051 |
+| 2028 | B052 | CODE | done 05:18 CTX-CODE-B052 |
+| 2029 | B053 | CODE | done-partial 05:11 CTX-CODE-B053 |
 | 2030 | B054 | CODE | deferred 18:20 CTX-CODE-B054 |
 | 2031 | B055 | CODE | deferred 18:20 CTX-CODE-B055 |
 | 2032 | B056 | CODE | deferred 18:20 CTX-CODE-B056 |
@@ -2046,8 +2046,8 @@
 | 2046 | B070 | CODE | skip-nobeat 13:58 (no B069/B070 in final_script — beats run B068 → B071; Context ctx-1358) |
 | 2047 | B036-040 | DOC | done 14:06 CTX-DOC-B036-040 |
 | 2048 | B046-050 | DOC | done 16:22 CTX-DOC-B046-050 |
-| 2049 | B051-055 | DOC | done-partial 05:03 CTX-DOC-B051-055 |
-| 2050 | B056-060 | DOC | done-partial 05:03 CTX-DOC-B056-060 |
+| 2049 | B051-055 | DOC | done 05:11 CTX-DOC-B051-055 |
+| 2050 | B056-060 | DOC | done 05:11 CTX-DOC-B056-060 |
 | 2051 | B061-065 | DOC | done-partial 05:03 CTX-DOC-B061-065 |
 | 2052 | B066-070 | DOC | done-partial 05:03 CTX-DOC-B066-070 |
 | 2053 | B036 | CODE | done 14:10 CTX-CODE-B036 |
@@ -2164,8 +2164,8 @@
 | 2170 | B030 | STD | done 04:15 STD-B030 |
 | 2171 | B031 | STD | done 04:47 STD-B031 |
 | 2172 | B032 | STD | done 04:46 STD-B032 |
-| 2173 | B033 | STD | pending 15:26 STD-B033 |
-| 2174 | B034 | STD | pending 15:26 STD-B034 |
+| 2173 | B033 | STD | done 05:18 STD-B033 |
+| 2174 | B034 | STD | done 05:17 STD-B034 |
 | 2175 | B035 | STD | pending 15:26 STD-B035 |
 | 2176 | B036 | STD | pending 15:26 STD-B036 |
 | 2177 | B037 | STD | pending 15:26 STD-B037 |
@@ -2174,18 +2174,18 @@
 | 2180 | B040 | STD | pending 15:26 STD-B040 |
 | 2181 | b041-045 | STD-T | pending 15:26 STD-T-b041-045 |
 | 2182 | b046-050 | STD-T | pending 15:26 STD-T-b046-050 |
-| 2183 | b051-055 | STD-T | pending 15:26 STD-T-b051-055 |
-| 2184 | b056-060 | STD-T | pending 15:26 STD-T-b056-060 |
-| 2185 | b061-065 | STD-T | pending 15:26 STD-T-b061-065 |
-| 2186 | b066-070 | STD-T | pending 15:26 STD-T-b066-070 |
-| 2187 | b071-075 | STD-T | pending 15:26 STD-T-b071-075 |
-| 2188 | b076-080 | STD-T | pending 15:26 STD-T-b076-080 |
-| 2189 | b081-085 | STD-T | pending 15:26 STD-T-b081-085 |
-| 2190 | b086-090 | STD-T | pending 15:26 STD-T-b086-090 |
-| 2191 | b091-095 | STD-T | pending 15:26 STD-T-b091-095 |
-| 2192 | b096-100 | STD-T | pending 15:26 STD-T-b096-100 |
-| 2193 | b101-105 | STD-T | pending 15:26 STD-T-b101-105 |
-| 2194 | b106-110 | STD-T | pending 15:26 STD-T-b106-110 |
+| 2183 | b051-055 | STD-T | done-partial 05:11 STD-T-b051-055 |
+| 2184 | b056-060 | STD-T | done-partial 05:11 STD-T-b056-060 |
+| 2185 | b061-065 | STD-T | done-partial 05:11 STD-T-b061-065 |
+| 2186 | b066-070 | STD-T | done-partial 05:11 STD-T-b066-070 |
+| 2187 | b071-075 | STD-T | done-partial 05:11 STD-T-b071-075 |
+| 2188 | b076-080 | STD-T | done-partial 05:11 STD-T-b076-080 |
+| 2189 | b081-085 | STD-T | done-partial 05:11 STD-T-b081-085 |
+| 2190 | b086-090 | STD-T | done-partial 05:18 STD-T-b086-090 |
+| 2191 | b091-095 | STD-T | done-partial 05:18 STD-T-b091-095 |
+| 2192 | b096-100 | STD-T | done-partial 05:18 STD-T-b096-100 |
+| 2193 | b101-105 | STD-T | done-partial 05:18 STD-T-b101-105 |
+| 2194 | b106-110 | STD-T | done-partial 05:18 STD-T-b106-110 |
 | 2195 | b111-115 | STD-T | duplicate-done 01:55 STD-T-b111-115 |
 | 2196 | b116-120 | STD-T | duplicate-done 01:55 STD-T-b116-120 |
 | 2197 | b121-124 | STD-T | duplicate-done 01:55 STD-T-b121-124 |
@@ -2296,7 +2296,7 @@
 | 2302 | B107 | CODE | deferred 18:20 CTX-CALLBACK-2017 |
 | 2303 | B108 | S | deferred 18:20 CTX-ATTN-DEPTH |
 | 2304 | B109 | S | deferred 18:20 CTX-TEASER-ENDCARD |
-| 2305 | B105-B109 | H | pending 17:35 CTX-ENDING-LINES-RAVI |
+| 2305 | B105-B109 | H | done-partial 05:18 CTX-ENDING-LINES-RAVI |
 | 2306 | ALL | ARC | done 5 EST CTX-ARC-V2-1730 |
 | 2307 | B087-B109 | REVIEW | done 18:17 REVIEW-ARC-END-1729-RW |
 | 2308 | B078-B094 | RES | deferred 18:20 RES-2308 |
@@ -3556,11 +3556,11 @@
 | 5218 | B086d | TX | done 22:22 TX-B086d |
 | 5219 | B086e | TX | pending 04:42 TX-B086e |
 | 5220 | B087 | TX | done 22:23 TX-B087 |
-| 5221 | B088 | TX | done-partial 22:05 TX-B088 |
+| 5221 | B088 | TX | done 05:18 TX-B088 |
 | 5222 | B089 | TX | done 22:24 TX-B089 (reviewed REVIEW-TX-B089: effective yes, 5 ok/1 wrong caption count, new 2, dup 0) |
-| 5223 | B092 | TX | pending 05:03 TX-B092 |
+| 5223 | B092 | TX | done 05:18 TX-B092 |
 | 5224 | B092a | TX | done 22:24 TX-B092a (reviewed REVIEW-TX-B092a: effective yes, ok 6 wrong 0, new 2 dup 2, ALT-ADD-B092a row 5396 real) |
-| 5225 | B092b | TX | pending 04:51 TX-B092b |
+| 5225 | B092b | TX | done-partial 05:18 TX-B092b |
 | 5226 | B093 | TX | done 22:24 TX-B093 |
 | 5227 | B094 | TX | done-partial 22:05 TX-B094 |
 | 5228 | B094a | TX | done 22:24 TX-B094a |
@@ -4350,8 +4350,8 @@
 | 6114 | B071 | GAPCLOSE | done-partial 04:17 GAPCLOSE-B071-B075-0413 |
 | 6115 | B078 | GAPCLOSE | done-partial 04:17 GAPCLOSE-B078-B052-0413 |
 | 6116 | B054 | GAPCLOSE | done-partial 04:20 TLDR-0412 |
-| 6117 | B095 | SKEL-FIX | done-partial 05:12 SKEL-FIX-MUSIC-CUE-TAILJOIN-B095 |
-| 6118 | B029 | ATOM | pending 04:17 ATOM-B029-DENSITY (from STD-B029 row 2169, std.pacing.density BREACH) |
+| 6117 | B095 | SKEL-FIX | done 05:13 SKEL-FIX-MUSIC-CUE-TAILJOIN-B095 |
+| 6118 | B029 | ATOM | done-partial 05:27 ATOM-B029-DENSITY |
 | 6119 | B030 | ATOM | pending 04:17 ATOM-B030-DENSITY (from STD-B030 row 2170, std.pacing.density BREACH) |
 | 6120 | B046 | ATOM | done 04:58 ATOM-B046-RETIRE-SKEL-CAP |
 | 6121 | B029-B030 | LEARN | done 04:19 LEARN-0419: std_compact verdict WATCH fix + alias map, STD.md canonical line, BREACHES.md regenerated (166), UPTAKE.md 04:18 row, LESSONS L-153 taught + L-146..152 applied, HQ learning-20261212-0419 + lesson-L-153. |
@@ -4370,20 +4370,35 @@
 | 6134 | B053-B055 | GAPCLOSE | done 04:47 GAPCLOSE-B053-B055-0444 |
 | 6135 | B053,B065 | GAPCLOSE | done-partial 04:50 TLDR-0442 |
 | 6136 | B031 | ATOM | blocked 05:10 ATOM-B031-EVENT-SPACING |
-| 6137 | B032 | ATOM | RUNNING 05:11 ATOM-B032-DENSITY |
+| 6137 | B032 | ATOM | blocked 05:15 ATOM-B032-DENSITY |
 | 6138 |  | LEARN | done 04:52 LEARN-0452 |
 | 6139 | B044 | GAPCLOSE | pending 04:56 GAPCLOSE-B044-XR |
 | 6140 | B010 | ATOM | done 05:12 ATOM-B010-PULSE-SYNC |
 | 6141 | B108 | SKEL-FIX | done 05:10 SKEL-FIX-B108-ARC-FIELD |
 | 6142 | B017,B020 | ATOM | done 05:09 ATOM-B017-B020-PULSE-SYNC |
 | 6143 | B043 | TX | pending 04:58 TX-B043-XR |
-| 6144 | B024,B025 | ATOM | done-partial 05:14 ATOM-B024-B025-PULSE-SYNC |
+| 6144 | B024,B025 | ATOM | done 05:16 ATOM-B024-B025-PULSE-SYNC |
 | 6145 | B064,B082c | GAPCLOSE | done-partial 05:02 TLDR-0502 |
 | 6146 |  | MANIFESTO | done-partial 05:10 MANIFESTO-0500 |
 | 6147 | B044 | TX | pending 05:11 TX-B044-XR |
-| 6148 | B107 | ATOM | RUNNING 05:06 ATOM-GAP-B107-B108 |
+| 6148 | B107 | ATOM | done 05:18 ATOM-GAP-B107-B108 |
 | 6149 | ALL | TOOLS | done 05:08 CONVERGE-0505 |
-| 6150 | B021 | ATOM | pending 05:08 ATOM-GAP-B021-R |
-| 6151 | B013 | CTX-TOOLS | done-partial 05:11 CTX-TOOLS-CENSUS-MULTIONSET |
-| 6152 | B030 | ATOM | RUNNING 05:12 ATOM-B030-PULSE-SYNC |
-| 6153 | B022 | ATOM | RUNNING 05:12 ATOM-B022-B029-PULSE-SYNC |
+| 6150 | B021 | ATOM | RUNNING 05:19 ATOM-GAP-B021-R |
+| 6151 | B013 | CTX-TOOLS | done 05:15 CTX-TOOLS-CENSUS-MULTIONSET |
+| 6152 | B030 | ATOM | done 05:19 ATOM-B030-PULSE-SYNC |
+| 6153 | B022 | ATOM | done 05:25 ATOM-B022-B029-PULSE-SYNC |
+| 6154 | ALL | CTXREV | done 8 EST CTXREV-0513 |
+| 6155 | B067 | GAPCLOSE | done 05:17 GAPCLOSE-B067-0513 |
+| 6156 | B094a-B094b | GAPCLOSE | done 05:16 GAPCLOSE-B094a-B094b-0513 |
+| 6157 | ALL | REVIEW | done 05:17 REVIEW-CTXREV-0513 |
+| 6158 | B052,B064,B094a | GAPCLOSE | done-partial 05:19 TLDR-0512 |
+| 6159 | B095 | SKEL-FIX | done 05:19 SKEL-FIX-VALIDATOR-MUSIC-STALE |
+| 6160 | B033 | ATOM | pending 05:19 ATOM-B033-DENSITY |
+| 6161 | B034 | ATOM | pending 05:19 ATOM-B034-SYNC-PULSE |
+| 6162 | B106 | ATOM | done-partial 05:24 ATOM-B106-VOICE-PACE |
+| 6163 | B095 | ATOM | done 05:23 ATOM-B095-VOICE-PACE |
+| 6164 |  | LEARN | done 05:21 LEARN-0521 |
+| 6165 | B094 | ATOM | done-partial 05:27 ATOM-GAP-B093-B094 |
+| 6166 | B035 | CENSUS | done-partial 05:28 CENSUS-PULSE-UNMEASURED-B035-B042 |
+| 6167 | ALL | FIX | RUNNING 05:25 FIX-PACE-RULE-PIN |
+| 6168 | ALL | FIX | RUNNING 05:30 FIX-DENSITY-RULE-PIN |

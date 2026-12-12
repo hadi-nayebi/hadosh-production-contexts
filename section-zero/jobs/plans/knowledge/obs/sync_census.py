@@ -42,6 +42,20 @@ ONSETS = {
     "pulse-yacht-b029":    ("B029", "YACHT", 189.6965),  # row 6153: ravi-b029 placeholder-ravi/B029_almost-the-same-way.wav (MIXED + RAVI ONLY) @187.0065, /j/ F1 drop 2.665 / F2 palatal plateau 2.690 s ±25 ms (was 189.7265 in JSON, unlisted)
     "p054c-pulse-pair":    ("B030", "KAY-ak", 201.5875),  # row 6152: ravi-b030 placeholder-ravi/B030_alike-v3.wav (MIXED + RAVI ONLY, hadi null) @196.4323, /k/ burst 5.1552 s ±2 ms (5 ms scan + 0.5 ms peak scan); pair fallback: ca-NOE /n/ 4.7575 s = 201.1898 is 0.398 s before (<0.5 s); was 201.584 Vosk start on hadi take
     "pulse-canoe-b032":    ("B032", "ca-NOE", 199.387),  # row 6129 REVIEW: MIXED hadi B032-01_voice.wav /n/ film 209.877 (-10.49 shift); RAVI ONLY ravi-b032-01 /n/ ~209.601 not covered (one onset per signal)
+    # row 6166 (2026-12-12): staging tree work/6163/pristine (2384/2384 = rem after e1b5bc5); 5 ms Hann scan, faster-whisper small.en only to locate; ±5 ms unless noted.
+    "pulse-speedboat-b035": ("B035", "SPEED-boat", 229.7808),  # row 6166: MIXED hadi line-b035 voice/lines/B035_slide-the-speedboat.wav @237.818342, /s/ frication onset 2.4525 s = film 240.2708 (-10.49 shift stored); RAVI ONLY ravi-b035 B035_ravi.wav /s/ 2.8375 s = film 240.6558 not covered (one onset per signal)
+    "pulse-speedboat-b037": ("B037", "SPEED-boat", 260.7399),  # row 6166: ravi-b037 placeholder-ravi/B037_ravi.wav (MIXED + RAVI ONLY, hadi null) @258.372425, /s/ frication onset 2.3675 s
+    "pulse-houseboat-b037": ("B037", "HOUSE-boat", 262.7249),  # row 6166: ravi-b037 B037_ravi.wav (both modes) @258.372425, /h/ aspiration onset 4.3525 s (vowel voicing 4.4325 s = 262.8049)
+    "pulse-speedboat-b038": ("B038", "SPEED-boat", 264.9052),  # row 6166: ravi-b038 placeholder-ravi/B038_ravi.wav (both modes, hadi null) @264.455175, /s/ frication onset 0.450 s
+    "pulse-mark-b038":      ("B038", "MARK", 266.2177),  # row 6166: ravi-b038 B038_ravi.wav (both modes) @264.455175, /m/ nasal onset 1.7625 s after "its" /s/
+    "pulse-speed-b038":     ("B038", "SPEED", 267.6177),  # row 6166: ravi-b038 B038_ravi.wav (both modes) @264.455175, /s/ frication onset 3.1625 s (/p/ burst 3.365 s = 267.820)
+    "pulse-axis-b038":      ("B038", "AX-is", 269.9627),  # row 6166: ravi-b038 B038_ravi.wav (both modes) @264.455175, vowel (glottal) onset 5.5075 s ±3 ms after "its" /s/ + silence
+    "pulse-perpendicular-b038": ("B038", "perpen-DIC-ular", 271.0277),  # row 6166: ravi-b038 B038_ravi.wav (both modes) @264.455175, /d/ burst 6.5725 s (per /p/ 6.2075, pen /p/ 6.4175)
+    "pulse-directions-b038": ("B038", "di-REC-tions", 271.9752),  # row 6166: ravi-b038 B038_ravi.wav (both modes) @264.455175, /r/ onset 7.520 s ±10 ms (LPC F3 2600 -> 1690 Hz over 7.505-7.525; di /d/ burst 7.48)
+    "pulse-map-b039":       ("B039", "MAP", 274.2596),  # row 6166: ravi-b039 placeholder-ravi/B039_ravi.wav (both modes, hadi null) @273.467133, /m/ nasal onset 0.7925 s after "our"
+    "pulse-arrows-b041":    ("B041", "AR-rows", 281.7055),  # row 6166: ravi-b041 placeholder-ravi/B041_ravi.wav (both modes, hadi null; b040-045.json clip) @281.173, vowel onset 0.5325 s (F1 380->520, F2 1400->1760 after "two" /u/); old mention 0.30 s = "two" /t/ burst
+    "pulse-houseboat-b042": ("B042", "HOUSE-boat", 284.5522),  # row 6166: ravi-b042 placeholder-ravi/B042_ravi.wav (both modes, hadi null; b040-045.json clip) @283.929687, /h/ onset 0.6225 s (vowel voicing 0.7475 s = 284.677)
+    "pulse-cutter-b042":    ("B042", "CUT-ter", 285.7572),  # row 6166: ravi-b042 B042_ravi.wav (both modes) @283.929687, /k/ burst 1.8275 s ±3 ms after closure 1.760-1.825
     "pulse-kayak-b032":    ("B032", "KA-yak", 199.665),  # unused: signal deleted on staging by row 5446
     "pulse-canoe-b032b":   ("B032", "ca-NOE (2nd)", 204.860),  # unused: signal deleted on staging by row 5446
     "pulse-houseboat-b034": ("B034", "HOUSE-boat", 220.565),  # unused: signal not on staging (hadi line-b034 still plays)

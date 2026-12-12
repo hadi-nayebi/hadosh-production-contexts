@@ -1,0 +1,77 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-052816.json"
+  ],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch d2f594d ledger (2 jobs)",
+  "enqueued_at": 1797071296.4973636
+ },
+ {
+  "job_id": "CENSUS-PULSE-UNMEASURED-B035-B042",
+  "author": "ravi",
+  "files": [
+   "knowledge/obs/sync_census.py"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "census onsets B035-B042: 13 unmeasured -> 0 (waveform onsets on playing takes), 9 out-of-band ATOM candidates",
+  "enqueued_at": 1797071297.3884556
+ },
+ {
+  "job_id": "ATOM-B106-VOICE-PACE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6162.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-6162 effective yes",
+  "enqueued_at": 1797071419.8002334
+ },
+ {
+  "job_id": "SYNC-MERGE-0531",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3252.md",
+   "jobs/ctx/3258.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0531",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv"
+  ],
+  "lines_added": 68,
+  "lines_removed": 43,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
