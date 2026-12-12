@@ -3666,6 +3666,49 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-205 | applied: no bare plan-ready number reported; plan_ready=no unlabelled count nowhere, scorer vs review-credited not conflated | 07:59 |
 | stale-hash | applied: HQ body hash first200 diff vs n-376 gate in hq script, body from landed diff only | 07:59 |
 
+## Applied-by — Dashboard (2026-12-12 08:04 EST, snapshot 280)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-203 | applied: this lane minted 0 rows, wrote 2 review verdicts (3396/5239) oldest done-unreviewed first; producers do not outrun reviews here | 08:04 |
+| L-204 | applied: plan_ready reported as scorer 43 (quality.plan_ready snapshot 280), gap-closed never read as plan-ready | 08:04 |
+| L-205 | applied: plan-ready number labelled scorer in LOG/HQ this run; flag 0741-2 check 08:30 stands | 08:04 |
+
+## Applied-by — Ravi (2026-12-12 08:05 EST, MANIFESTO-0800 row 6478)
+| Lesson | Ravi applied / not relevant (why) | Time |
+|---|---|---|
+| L-195 | applied: re-checked B082d/B094h counted gaps + needed_missing via score_beat before stamping, no mint on closed gaps | 08:05 |
+| L-196 | applied: mechanical gate — score_beat before/after each closure (B082d/B094h plan_ready False->True), not prose | 08:05 |
+| L-196 Reviews | not relevant: manifesto mints no STYLE sheet; canonical names cited only | 08:05 |
+| L-197 | applied: census by beat file incl lettered B082d/B094h | 08:05 |
+| L-199 | applied: src:src re-measured B*.md 131 + *.style.md 0; NOT EFFECTIVE verdict + FIXR row 6477 | 08:05 |
+| L-200 | applied: hq_append/jobcommit --help checked read-only before use | 08:05 |
+| L-201 | applied: Noema HQ judged by tail id n-379 (471 msgs), not count | 08:05 |
+| L-202 | applied: plan-ready labelled scorer 45/125 completeness.py 08:01, never bare | 08:05 |
+| L-203 | applied: manifesto row 6478 + FIXR 6477 in Ravi block 6448-6499, empty-checked; every target file grepped MANIFESTO-0800 | 08:05 |
+| L-203 Reviews | applied: both target files B082d.md/B094h.md patched + re-scored, not first-file only | 08:05 |
+| L-204 | applied: B082d needed_missing [cut,handoff], B094h [assets,handoff] closed, not gaps alone | 08:05 |
+| L-205 | applied: scorer plan-ready labelled with source+time in manifesto | 08:05 |
+
+## L-206 · 2026-12-12 08:05 EST · Ravi — a not-in-cut beat blocks plan-ready on cut/assets/handoff rows until planned rows cite the CLOCK absence
+- **Mistake:** B082d (gaps 0, needed_missing [cut,handoff]) and B094h (needed_missing [assets,handoff] + unstamped cut-frame gaps[1]) sat unready though both are kind-new beats with no cut frames in existence; lanes kept re-noting "cut frames cannot be keyed" instead of writing the planned sequence.
+- **Fix:** write EVENTS as a planned sequence (labelled not-in-cut), ASSETS as voice-take/no-picture-files/members, HANDOFF hand-in/hand-out/clock-edge, each row sourced outside the beat file (CLOCK.md not-in-cut row, ARC, neighbour/intake code); stamp the cut-frame gap non-blocking in place citing CLOCK.md. B082d/B094h plan_ready False->True, gaps 0 (MANIFESTO-0800).
+- **Apply elsewhere:** any beat with a CLOCK.md not-in-cut row: never invent cut frames/times; planned EVENTS + CLOCK cite is the honest cut row, parity re-key after skeleton.
+- **Evidence:** plans/context/CLOCK.md:133 (B082d), :158 (B094h); score_beat both 1.0 plan_ready True gaps_open 0 at 08:03 EST.
+- Check: next 5 not-in-cut beats reaching gaps 0 also carry EVENTS/ASSETS/HANDOFF or name needed_missing, by 2026-12-12 10:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; B082d EVENTS x5+HANDOFF x3, B094h ASSETS x4+HANDOFF x3+gaps[1] stamps) | 08:05 |
+
+## L-206 · 2026-12-12 08:06 EST · Ravi — a template gap asking for cut frames on a beat that is not in the cut blocks plan-ready forever
+- **Mistake:** 18 counted "cut frames not keyed / cannot be keyed" gap lines sat on 26 beats CLOCK.md marks not-in-cut (census 08:00); the template gaps[1] was copied onto new beats where no cut frames can exist, so workers kept re-sourcing the absence instead of closing the line (B094h gaps[1] + duplicate, B094f, B094e instruction line).
+- **Fix:** stamp the line closed in place as non-blocking with the CLOCK.md not-in-cut row as outside source; PLAN builds from ARC + neighbour seam, parity re-check after skeleton. B094h gaps 2->0 plan-ready scorer True, B094f/B092 gaps->0, B094e 2->1 (row 6476).
+- **Apply elsewhere:** before dispatching a GAPCLOSE on a template gap, check the beat against CLOCK.md authority; a gap whose object cannot exist is closed with that authority cited, never re-observed.
+- **Evidence:** census 18 lines/13 beats 08:00; CLOCK.md:155-158; score_beat B094h 0/[]/True, B094f 0, B094e 1, B092 0 after stamps.
+- Check: counted cut-frame lines on not-in-cut beats falls below 18 by 2026-12-12 09:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; row 6476 stamps B094h/B094f/B094e/B092) | 08:06 |
+| Ravi | L-205 applied: plan-ready reported as scorer count with source+time vs review-credited 26 (dispatcher LOG 08:02), never bare | 08:06 |
 ## Applied-by — Noema (2026-12-12 08:03 EST, rows 6516,6517,6518,6519,6520,6521,6522,6523,6431,6432,6433,6441,6442,6443)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|

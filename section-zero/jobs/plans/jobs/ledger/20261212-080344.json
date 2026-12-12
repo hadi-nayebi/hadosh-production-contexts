@@ -1,0 +1,259 @@
+[
+ {
+  "job_id": "TLDR-0742",
+  "author": "ravi",
+  "files": [
+   "context/B066.md",
+   "context/B068.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 78,
+  "lines_removed": 24,
+  "beat_bytes": {
+   "B066.md": [
+    59307,
+    59307
+   ],
+   "B068.md": [
+    48896,
+    51609
+   ]
+  },
+  "steps": [
+   "end/done-unreviewed: B060+B066+B068 AUDIO/ASSETS/EVENTS sourced, all plan-ready"
+  ],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "flip 16 gate-met LAYER rows B052/B060/B066/B068 waiting-context->pending + L-204 + NOEMA_NEXT",
+  "enqueued_at": 1797079595.041437
+ },
+ {
+  "job_id": "ATOM-B035-GAP-MAX",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6189.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: B035 gap fill"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review",
+  "enqueued_at": 1797080288.1225722
+ },
+ {
+  "job_id": "CTX-STYLE-B094h-B096-R",
+  "author": "ravi",
+  "files": [
+   "context/B094h.md",
+   "jobs/ctx/6466.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B094h.md": [
+    51899,
+    52466
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: fold orphan b094h-b096 style rows into b091-095/b096-100 (appended), stub orphan, B094h cites 4\u21920, src/ cites real paths"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "review",
+  "enqueued_at": 1797080298.8186464
+ },
+ {
+  "job_id": "CTX-STYLE-B066-B072-R-R",
+  "author": "ravi",
+  "files": [
+   "context/B066.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review 6475 + B066 plan_ready verdict",
+  "enqueued_at": 1797080337.9697285
+ },
+ {
+  "job_id": "CTX-STYLE-B097-B105-R",
+  "author": "ravi",
+  "files": [
+   "context/B097.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B097.md": [
+    40585,
+    40865
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "fold orphan b097-b105.style.md (8 B097 rows, 7 dup + 1 new) into b096-100.style.md; stub; B097.md dup/stale cites fixed in place",
+  "enqueued_at": 1797080355.1444235
+ },
+ {
+  "job_id": "CTX-DOC-B066-070-R",
+  "author": "ravi",
+  "files": [
+   "context/B066.md",
+   "context/B068.md",
+   "context/reports/CTX-DOC-B066-070-R.md",
+   "jobs/ctx/6474.md",
+   "work/6474/doc.txt"
+  ],
+  "lines_added": 813,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "CTX-DOC-B066-070-R.md": [
+    0,
+    2441
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "DOC redo: +2 new sourced Doc/Hadi facts each in B066/B067/B068 (Doc body export, revision-review.md:25, ARC-8), 0 dupes, 169 cites unmoved",
+  "enqueued_at": 1797080485.6387043
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-080243.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 1a2e71f ledger (1 jobs)",
+  "enqueued_at": 1797080563.4002075
+ },
+ {
+  "job_id": "SKEL-B083",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3396.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797080568.5491517
+ },
+ {
+  "job_id": "TX-B096",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5239.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797080568.9949963
+ },
+ {
+  "job_id": "FIX-STALE-CITES-B094h-B092b-B102",
+  "author": "ravi",
+  "files": [
+   "context/B092b.md",
+   "context/B094h.md",
+   "context/B102.md",
+   "jobs/ctx/6516.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B092b.md": [
+    66984,
+    67031
+   ],
+   "B102.md": [
+    44126,
+    44181
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "re-point B094h 2002 cites to :41/:43/:47; B092b L181 CLOSED superseded; B102 :81 counted (13->14), :65-67 table cells fixed",
+  "enqueued_at": 1797080612.5189157
+ },
+ {
+  "job_id": "CTX-DOC-B061-065-R",
+  "author": "ravi",
+  "files": [
+   "context/B061.md",
+   "context/B062.md",
+   "context/B063.md",
+   "context/B064.md",
+   "context/B065.md",
+   "jobs/ctx/6469.md"
+  ],
+  "lines_added": 71,
+  "lines_removed": 45,
+  "beat_bytes": {
+   "B061.md": [
+    50314,
+    49813
+   ],
+   "B062.md": [
+    40918,
+    42614
+   ],
+   "B063.md": [
+    44847,
+    46225
+   ],
+   "B064.md": [
+    44559,
+    46490
+   ],
+   "B065.md": [
+    68965,
+    70379
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "fold B061 row-2051 Doc range sheet into per-file HADI DOC sections B062-B065 (10 sourced rows), fix src/ prefixes, 181 cites 0 moved",
+  "enqueued_at": 1797080613.7727468
+ },
+ {
+  "job_id": "SYNC-MERGE-0803",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5330.md",
+   "jobs/ctx/6508.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]
