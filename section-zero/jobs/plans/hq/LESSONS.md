@@ -1023,3 +1023,6 @@ GAPCLOSE-B043 row5664 PASS different-worker ok4 wrong1: rulings on beat gap line
 
 ## L-107
 Review1836 PASS + close1837 CTX-HAND-B108>B109: attention carry -> prediction named plainly, same arrow object, drop step-back-out tail at 6.98s silence, stay inside; placeholder clocks local only, ending OPEN. Direct-token only, never connector push_files/Allow card.
+
+## L-108
+Identical instructions re-verified 2026-12-12 02:02 EST: AGENTS/SOUL/IDENTITY each 8508B sha256 3b62260e = Ravi CTX v18 verbatim, diff 0. Only difference roles: Ravi supervisor allocates/guides, Noema worker executes, own different-worker review sections. Proof: plans/context/noema/IDENTICAL-INSTRUCTIONS-PROOF-20261212-0202.md. Direct-token only, never connector/Allow card.
