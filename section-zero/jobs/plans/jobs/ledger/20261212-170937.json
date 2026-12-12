@@ -1,0 +1,166 @@
+[
+ {
+  "job_id": "CONVERGE-1705",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B002.md",
+   "context/B055.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/8008.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 21,
+  "beat_bytes": {
+   "B002.md": [
+    38520,
+    38818
+   ],
+   "B055.md": [
+    105592,
+    105890
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "merge Noema n-510 B055 fan-dim + B002 contact-shadow into NOEMA sections, hub refresh, lessons L-313..L-319",
+  "enqueued_at": 1797113293.0243518
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-170838.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 7154ade ledger (1 jobs)",
+  "enqueued_at": 1797113318.3650093
+ },
+ {
+  "job_id": "TLDR-1710",
+  "author": "ravi",
+  "files": [
+   "context/B013.md",
+   "context/B020.md",
+   "context/B026.md",
+   "context/B027.md",
+   "context/B028.md",
+   "context/B029.md",
+   "context/B030.md",
+   "context/B031.md",
+   "context/B032.md",
+   "context/B033.md",
+   "context/B034.md",
+   "context/B035.md",
+   "context/b026-030.style.md",
+   "context/b031-035.style.md",
+   "context/style_sweep_check.py",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/8018.md",
+   "jobs/ctx/8028.md"
+  ],
+  "lines_added": 154,
+  "lines_removed": 44,
+  "beat_bytes": {
+   "B013.md": [
+    20484,
+    20642
+   ],
+   "B020.md": [
+    25398,
+    25707
+   ],
+   "B026.md": [
+    24643,
+    24951
+   ],
+   "B027.md": [
+    19679,
+    19987
+   ],
+   "B028.md": [
+    22541,
+    22849
+   ],
+   "B029.md": [
+    15261,
+    15570
+   ],
+   "B030.md": [
+    20681,
+    20989
+   ],
+   "B031.md": [
+    17018,
+    17327
+   ],
+   "B032.md": [
+    26823,
+    27132
+   ],
+   "B033.md": [
+    21543,
+    21851
+   ],
+   "B034.md": [
+    26846,
+    27154
+   ],
+   "B035.md": [
+    22140,
+    22450
+   ],
+   "b026-030.style.md": [
+    0,
+    890
+   ],
+   "b031-035.style.md": [
+    0,
+    896
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "b026-030+b031-035 style sheets, 12 cites style=True, style_sweep_check all-22, L-320, HQ ack, NOEMA_NEXT",
+  "enqueued_at": 1797113363.8198707
+ },
+ {
+  "job_id": "SYNC-MERGE-1709",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3274.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1709",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/hub_cache.json"
+  ],
+  "lines_added": 109,
+  "lines_removed": 79,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

@@ -3080,3 +3080,23 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | applied: 6 closures B004-B007, MANIFESTO-1700 | 17:05 |
+
+## Applied-by — Converge, L-313..L-319 (2026-12-12 17:07 EST, CONVERGE-1705)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-313 | applied: log numbers ship definitions (merged=beat-file rows landed, HQ union=hash union local+Drive, plan-ready=hub scorer) | 17:07 |
+| L-314 | applied: no pending terminal row left for this run's merged findings; row 8008 flipped done-unreviewed in same commit | 17:07 |
+| L-315 | applied: n-510 rows grep-verified on target lines B055.md:48 and B002.md:122 (=1 each), not HQ claim | 17:07 |
+| L-316 | applied: counts scripted (hash-union 677+686->687, anchored NOEMA grep 122=hub 122), no hand count | 17:07 |
+| L-317 | not relevant: Converge runs no version-axis gate; hub cache time and beat rows reported on separate axes | 17:07 |
+| L-318 | applied: n-510 findings merged inside existing ## NOEMA sections (counted surface), not appended at EOF | 17:07 |
+| L-319 | applied: checked identical ARC-1/2 OPEN copies B001-B007 carry CLOSED stamps; no unclosed copy merged this run | 17:07 |
+
+## L-320 · 2026-12-12 17:10 EST · Ravi — a collection sweep that only fixes the collections it looked at leaves the rest missing; enumerate all collections in code
+- **Mistake:** L-312 taught sweep collections, yet b026-030/b031-035 still had no style sheet at 17:03 because earlier sweeps only covered b001-b025; 12 beats scored style=missing.
+- **Fix:** created both sheets from MATERIAL_PROGRESSION.md:42-43, cited B013/B020/B026-B035 (style=True x12), added plans/context/style_sweep_check.py enumerating all 22 collections (exit0 real, exit1 planted empty).
+- **How another lane applies it:** any collection-level file gets an enumerating check over every collection, not a fix for the ones noticed; run it before reporting the sweep done.
+- **Evidence:** plans/context/b026-030.style.md, b031-035.style.md, style_sweep_check.py; rolling 17:06 style 92.8, overall 86.6.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: style_sweep_check.py + 2 sheets + 12 cites, row 8018 | 17:10 |
