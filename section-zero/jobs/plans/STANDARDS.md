@@ -152,6 +152,19 @@ Load: `plans/knowledge/TRANSITIONS.md` (condensed rules + transitions-census met
 | Beat duration | 2–10 s target; >10 s flag without an internal camera/visual change | ASL context: Cutting 4.3 s / Follows ~4.7 s modern median; one beat = one idea here | Film median 7.47 s; >10 s: B035 13.10 s, B027 12.33 s, B032 11.23 s, B030 10.42 s — check each for an internal change. |
 | Hold at a scene change | ≥0.5 s event-free on at least one side of the boundary; both <0.5 s = flag | DENSITY ≥0.5 s spacing, applied across the boundary | Cue-based (B001–B020): 6 of 20 fail — B009, B012, B013, B016, B017, B019. |
 
+## 11. Explainer story structure (setup/payoff, signposting, recap spacing)
+
+Load: `plans/knowledge/STORY.md` (condensed rules + story-census method; learning topic 9, 2026-12-11) — one segment (unit) ≤6 min target, 540 s hard cap; hook (the video's question + the viewer's role) in the first 30 s; one advance organizer per unit in its first beat (≤1 sentence: states the unit's move, links back to what the viewer knows); one idea per beat (1–2 narration sentences, flag ≥4 — rule lives in ATTENTION.md, adopted here); ≥1 signpost per beat, spoken (first/next/now/so/remember/…) or visual (camera move, new label, cut) — 0 spoken + 0 visual = REVIEW, never BREACH on the spoken count alone; every setup PLAN names carries a payoff beat (100%, unlisted = OPEN gap); setup→payoff gap 60–180 s (10–20% of the ~13-min video; <60 s is still working memory, >180 s needs a reminder line); ≥1 recap beat per unit (re-uses a term planted ≥5 beats earlier); payoff becomes the next setup (≥1 forward pointer per unit); motif terms pay off ≥2×.
+
+| Rule | Number | Source | Apply here |
+|---|---|---|---|
+| Segment (unit) | ≤360 s target; 540 s hard cap | Guo et al. (2014), Brame (2016): median engagement ≤6 min | Film: live units 39–107 s, all OK; U05–U08 future. |
+| Hook | Question + viewer role ≤30 s | Guo/Brame: engagement decided early | Film: B001 poses it at 0.0 s — OK. |
+| Advance organizer | 1 per unit, first beat, ≤1 sentence | Ausubel; Luiten et al. (1980), 135 studies | Film: U01–U04 openers all state the move/question — OK. |
+| Signpost | ≥1 per beat, spoken or visual | Mayer signaling d=0.38–0.70 | Film: 21/39 beats have 0 spoken signposts — REVIEW at PLAN (visual check unmeasured). |
+| Setup → payoff | Every named setup has a payoff beat; gap 60–180 s | McKee (1997); Cepeda et al. (2008), 10–20% of retention interval | Film: median gap 27.9 s; 11/65 in-window; "google" correctly unclosed in live (payoff = ARC-17 callback). |
+| Recap | ≥1 recap beat per unit | Cepeda et al. (2006/2008), spaced return | Film: 32 first reuses ≥5 beats later (word proxy over-counts; PLAN names the real recap beats). |
+
 ---
 
 ## Checklist for a stretch plan (4–6 beats) (one page)
@@ -172,6 +185,7 @@ Each plan (plans/B0xx-0yy.md) states pass, fail or n/a for each line, with the t
 **Cognitive load (§3)**
 - [ ] ≤ 1 primary animated event at any moment; ≤ 3–4 new elements per beat (Cowan 4 ± 1); events ≥ 0.5 s apart (attentional blink); one pulse per onset. Run the event census (`plans/knowledge/obs/events_census.py`) before approving a stretch plan — 0 beats with ≥5 events, 0 beats over 2 events/s. Full rules: `plans/knowledge/DENSITY.md`.
 - [ ] One idea per beat: ≤ 2 narration sentences per beat; ≥ 4 sentences flagged for a split review; ≥ 3 sentences + ≥ 2 new labels in one beat = multi-idea breach. Run the attention census (`plans/knowledge/obs/attention_census.py`). Full rules: `plans/knowledge/ATTENTION.md`.
+- [ ] Story holds together: each unit ≤ 6 min with its organizer in the first beat, ≥ 1 signpost per beat (spoken or visual), every setup PLAN names has a payoff beat listed (gap 60–180 s), ≥ 1 recap beat per unit. Run the story census (`plans/knowledge/obs/story_census.py`). Full rules: `plans/knowledge/STORY.md`.
 - [ ] Total in one frame: ≤ 8 chunks, ≤ 6 labels, ≤ 4–5 moving objects; adjacent labels ≥ 1 cap-height apart, inside the 5 % safe area. Run the frame-elements census (`plans/knowledge/obs/frame_elements_census.py`) — 0 beats with ≥ 9 elements, 0 beats with ≥ 7 text items. A grouped set (fleet, card rack) counts as one chunk only if it arrives as one group and is named as one thing. Full rules: `plans/knowledge/CLUTTER.md`.
 - [ ] Each visual appears or changes within the phrase that names it. Entries start ≥ 0.2 s before the word (temporal contiguity, d = 1.30).
 - [ ] Labels touch their object and share its transform (spatial contiguity).
