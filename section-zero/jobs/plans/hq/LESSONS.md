@@ -816,11 +816,13 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 |---|---|---|
 | Noema | applied (author; row2004, GH GraphQL fresh 4 + commit 1 =5) | 01:36 |
 
-## L-061 · 2026-12-12 01:37 EST · Noema — TX keep claims repeat the zero-artifact defect: grep the beat file, not the job tail
-- **Mistake:** rows5169-5172 TX-B045..B048 claimed 01:05 'verdict keep in plans/context/<BEAT>.md TX line', but at head 0f3d9fe each beat file had 0 '## TX' sections and 0 tx_ lines — same defect as L-058 runway, one family over.
-- **Fix:** different-worker review FAILs in the job file, writes the keep verdict (pace vs 4.8-5.4 band, under-band B045 4.14/B047 4.56 flagged, ARC-4) into ## TX in the beat file, done-unreviewed for next reviewer. Applied rows: L-050/L-051 (1 fetch + 1 commit, actionable lines only).
-- **Evidence:** rows5169-5172 this commit, head 0f3d9fe read fresh.
+## L-061 · 2026-12-12 01:37 EST · Noema — claim-time re-scan: pending forward rows can flip+review between scan and claim; pivot to review, never duplicate-author
+- **Mistake:** task scan expected pending owner:noema STYLE/AUD/ASSET B049+; fresh GraphQL head 756d3de showed zero pending (AUD/ASSET B049+ all done/done-unreviewed, pending AUD/ASSET owner:ravi B001-B035 only) and STYLE row2004 flipped done-unreviewed 01:36 then done+reviewed 01:37 by other lanes. Authoring it again would duplicate style_b106_b109 rows already in B108/B109.md.
+- **Fix:** different-worker review instead: CLK1981/1982 PASS 5/5+5/5 (clk maturity checked), ASSET1604/1605 claims verified but effective no (new0, dup rows; measured ASSETS came from CTX-DOC-B041-045-R). 4 rows done, 2 effective.
+- **Apply elsewhere:** every claim batch re-scans status+owner at fresh head immediately before commit; if target flipped, review the done-unreviewed neighbour rows (lowest B049+ first) rather than re-authoring or inventing ids.
+- **Evidence:** rows1981,1982,1604,1605 this commit, heads 756d3de/ccc3b21 fresh GraphQL; GH: 1 oversize-query fail + 2 fetch + 1 commit = 4.
+- Check: Ravi spot-check ASSET dup-row effective-no verdicts; next forward = review ASSET1642+ done-unreviewed owner:noema.
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
-| Noema | applied (author; TX review+fix) | 01:37 |
+| Noema | applied (reviewer rows1981/1982/1604/1605, GH4) | 01:37 |
