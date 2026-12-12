@@ -30,7 +30,7 @@ Our numbers are stricter than the trade norms. A storyboard's job is to show mot
 | Panel text | **Max 2 balloons and 30 words** | Hadi's 2-balloon limit; under Weisinger's 35 |
 | Balloon area | **≤ 20 % of panel area**, combined | Keeps the picture dominant |
 | Placement | Over static background (wall, windows, shelves, sky); never over the moving object or the on-screen word of that moment. First balloon top-left, second lower-right, staggered | Reading order; motion stays visible |
-| Lettering | Sentence case, exact transcript text placed **by code** from the caption JSON (never AI-lettered). Min 10 pt at print, about 3.5 mm cap height; balloon padding ≥ 2 mm | Readable on a phone at full-page zoom; zero spelling drift |
+| Lettering | Hands, sizes, jitter and colours per `../LETTERING_STANDARD.md` (Noema's hand, toned down; Hadi 13:49). Sentence case, exact transcript text placed **by code** from the caption JSON (never AI-lettered). Min 10 pt at print, about 3.5 mm cap height; balloon padding ≥ 2 mm | Readable on a phone at full-page zoom; zero spelling drift |
 | Balloon shape | Cloudy narrator balloon, tail toward the source of sound off-panel (or no tail) | Last night's style: transcript-only clouds |
 | Long lines | A line over 20 words is split at a comma into linked balloons, using a double dash for the carry. If the split would make a panel exceed 2 balloons, the second half goes to a **new panel** showing the next visual moment | Dark Horse carry convention plus Hadi's 2-balloon limit |
 | New panel trigger | The picture changes meaningfully (an object enters or leaves, a screen changes, the camera moves) **or** a balloon limit would be broken | One frozen moment per panel |

@@ -69,3 +69,71 @@ Machine numbers: edge-corr and tone-corr are normalised correlations of edge map
 - b10_noframe.png: Test B.
 - contact.jpg: side-by-side sheet with metrics.
 - media-generation-*.json: generation records.
+
+## v4 re-run (Ravi, 2026-12-12 ~14:05 EST)
+
+### Lamp finding (deviation from the brief)
+The frame at P10 does **not** show a desk lamp with a shade. It shows a small bare clear-glass Edison bulb on a brass screw base with a pale green ceramic foot, sitting on the computer (asset `lamp-bulb-lit.webp`). Prompting "brass desk lamp with a shade" would have added drift, so the prompt describes the frame's own bulb: small, filament visible, soft glow inside the glass, no rays, no halo, no shade. At P11 (32.8 s) the bulb is nearly unlit (JSON `bulb-lit` fades out 30.57–31.1 local).
+
+### What changed in the recipe
+- The frame is the **only** image input. A first v4 pass wrongly used the comic JPGs (`asp/`) as input. That was comic-on-comic, so it was rejected and moved to `v4/comic_on_comic_rejected/`.
+- A fresh worker check (`../fresh_check_v4.md`) found repeated content drifts in v3:
+  - the CRT drawn all beige instead of brown top/back with a cream bezel;
+  - sailboat drawings blanked;
+  - stone blocks invented on the plaster wall;
+  - orange window glare;
+  - god rays.
+- A universal clause fixes these. A first try (v4g) **washed out the light**, so the final clause also pins the light. The v4h template adds: "Keep the frame's own warm, dim amber lighting and its dark brown wood tones exactly: same brightness, same shadows, walls stay as dark and warm as in the frame. The computer's shell is brown on top and back with a cream bezel; the framed sailboat drawings on the right wall remain sailboat drawings; the left wall is plaster, not stone." Panel-specific lines follow (LLM light-on-green with glare streak, smooth graphite stroke, ivory numerals with reflection, dim bulb, tree view in windows, red book with two gold title lines).
+- c12 (v4h) was refused by the image tool's safety check. Not retried; v3 c12 kept.
+
+### Re-scores
+Machine metric: edge / tone correlation at 640×360 (`/tmp/metric.py`). This method differs from the table above, so compare only within this column.
+
+| Panel | v3 | v4 (installed) | kept |
+|---|---|---|---|
+| c01 | 0.70 / 0.89 | 0.69 / 0.91 | v4h |
+| c02 | 0.59 / 0.87 | 0.72 / 0.91 | v4h |
+| c03 | 0.60 / 0.90 | 0.71 / 0.92 | v4h |
+| c04 | 0.68 / 0.93 | 0.68 / 0.93 | v3 (only panel CONFIRMED by the fresh check) |
+| c05 | 0.66 / 0.94 | 0.65 / 0.91 | v4h (glow on screen only, LLM fixed, glare streak) |
+| c06 | 0.67 / 0.92 | 0.68 / 0.94 | v4h |
+| c07 | 0.60 / 0.94 | 0.69 / 0.92 | v4h |
+| c08 | 0.69 / 0.94 | 0.74 / 0.94 | v4h |
+| c09 | 0.64 / 0.91 | 0.71 / 0.94 | v4h (ivory numbers + reflection) |
+| c10 | 0.62 / 0.91 | 0.73 / 0.93 | v4h (small clear bulb, soft glow) |
+| c11 | 0.62 / 0.88 | 0.81 / 0.95 | v4h (dim bulb, tree view) |
+| c12 | 0.65 / 0.90 | 0.65 / 0.90 | v3 (v4h refused) |
+| c13 | 0.64 / 0.91 | 0.77 / 0.94 | v4h |
+| c14 | 0.58 / 0.91 | 0.53 / 0.93 | v4h (tray tone and crop fixed, title line; edge lower from tray speckle) |
+| **mean** | **0.639 / 0.910** | **0.697 / 0.926** | |
+
+The 4 drifts named in v3 (lamp P10/P11, flash glow P5, number colour P9, tray and crop P14) are fixed by eye. The re-check by a second fresh worker is in `../fresh_check_v4b.md`.
+
+### Test C: no frame, layout sketch from the scene JSON (P10 moment, 28.95 s local)
+- **Sketch** (`testC/sketch_p10.png`, 1280×720):
+  - Built by evaluating the scene JSON at that time. Includes resolved; node offset = track x/y, else box x/y; scale about origin×box; children inside parents. The evaluator was verified against the frame: WORDS and the sign land within a few px.
+  - Every prop present at that moment is drawn as a flat-colour silhouette from its own asset's alpha, at its absolute box: sign, computer, bulb, CRT fork, book47, words20, numbers pose 20, card pose 9, graphite line, fork, junction ring, pencil pose 5.
+  - Room drawn flat two-tone, table from the table plate's alpha.
+- **Generation**: `media_generate_image` with the sketch as image 1 and c04 + c13 as style/asset references. Prompt: draw image 1's layout as a finished panel in the style and world of images 2–3, every object at exactly the sketch's position and size, listed with exact words. → `testC/testC_p10.png`.
+
+| Test | Checklist | edge / tone (this metric) |
+|---|---|---|
+| B: text only + c04/c13 | 6/10 = 60% | 0.52 / 0.87 |
+| **C: JSON layout sketch + c04/c13** | **7/10 = 70%** | **0.64 / 0.92** |
+| Frame → comic (c10 v4h) | 10/10 | 0.73 / 0.93 |
+
+- **Kept**:
+  - camera, room, table;
+  - the open book, WORDS, "1, 2, 3…";
+  - the computer with keyboard and a lit clear bulb on top, at the right place and size;
+  - LANGUAGE MODELS on the back bench centre (Test B had lost this);
+  - the card with the wavy route, ring and dashed branch, and the pencil touching the card;
+  - no invented text.
+- **Lost**:
+  - #1: the CRT screen shows a crossed fork-like icon instead of the frame's fork diagram.
+  - #4: the card shows one dashed branch, not two.
+  - #9: a stray green fork lies on the table. My sketch put the CRT-fork silhouette at its table-space box, because the evaluator does not apply the CRT's screen transform. That is a sketch bug, not a model drift.
+- **Verdict**: the layout sketch pins position and size the way a frame does (+10 points over text only). Small internal drawings (screen icon, route branches) still drift.
+- **Next recipe step**:
+  1. Fix the evaluator for screen-space children.
+  2. Paste the real screen and card drawings (asset crops) into the sketch instead of silhouettes, so their shapes are given, not inferred.

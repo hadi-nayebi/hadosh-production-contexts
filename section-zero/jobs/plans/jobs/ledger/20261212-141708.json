@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "CTX-CITEGATE-1415",
+  "author": "ravi",
+  "files": [
+   "context/citegate.py",
+   "context/citegate_baseline.txt",
+   "context/jobcommit.py",
+   "jobs/ctx/7018.md",
+   "jobs/ctx/7019.md"
+  ],
+  "lines_added": 271,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "EXECUTE/done-unreviewed: blocking cite gate: citegate.py + jobcommit refuse new invented/missing/sibling-only cites; baseline 201 legacy lines for row 7019",
+  "enqueued_at": 1797103009.74761
+ },
+ {
+  "job_id": "SYNC-MERGE-1417",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3199.md",
+   "jobs/ctx/6601.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1417",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/units/LETTERING_STANDARD.md",
+   "context/units/unit-01/PANEL_SPEC.md",
+   "context/units/unit-01/appendix_v4.json",
+   "context/units/unit-01/changelog_v4.txt",
+   "context/units/unit-01/comic_test/RETENTION.md",
+   "context/units/unit-01/consolidation.json",
+   "context/units/unit-01/merge_v4.md",
+   "hq/lane_templates/sz-learning-loop.md"
+  ],
+  "lines_added": 226,
+  "lines_removed": 51,
+  "beat_bytes": {
+   "LETTERING_STANDARD.md": [
+    0,
+    2410
+   ],
+   "PANEL_SPEC.md": [
+    8448,
+    8552
+   ],
+   "RETENTION.md": [
+    6233,
+    11732
+   ],
+   "merge_v4.md": [
+    0,
+    6606
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

@@ -1,8 +1,8 @@
 {
  "unit": "unit-01",
- "version": "v3",
- "eta_final_est": "~14:45 EST",
- "eta_note": "estimate; excludes Hadi approval",
+ "version": "v4",
+ "eta_final_est": "~15:30 EST",
+ "eta_note": "estimate; collage v5 next, then Hadi approval",
  "items": [
   {
    "id": "frames",
@@ -22,15 +22,15 @@
    "id": "fresh_check",
    "label": "Every frame checked vs its panel by a fresh look",
    "weight": 10,
-   "done": 0.0,
-   "evidence": "pending fresh-worker check"
+   "done": 0.7,
+   "evidence": "fresh_check_v4.md (13 panels with issues) -> regenerated from frames (v4h); second fresh check fresh_check_v4b.md"
   },
   {
    "id": "description",
    "label": "Every line: real spoken time + what moves",
    "weight": 15,
    "done": 1.0,
-   "evidence": "desc_v2.json from captions.json + TIMELINE.md"
+   "evidence": "desc_v3.json: 5 fixes from fresh check (P1, P7, P8, P12, P13)"
   },
   {
    "id": "clock",
@@ -43,8 +43,8 @@
    "id": "comic",
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
-   "done": 0.8,
-   "evidence": "c01-c14 applied, 96% retention; 4 effect drifts to fix (P5,P9,P10/11,P14)"
+   "done": 0.9,
+   "evidence": "4 named drifts fixed + 12 panels redone from frames only; mean edge 0.64->0.70; P12 v3 kept (refused)"
   },
   {
    "id": "collage",
@@ -55,10 +55,10 @@
   },
   {
    "id": "noema",
-   "label": "Noema independent cross-check",
+   "label": "Noema cross-check (merged items)",
    "weight": 5,
-   "done": 0.0,
-   "evidence": "not started"
+   "done": 0.6,
+   "evidence": "merge_v4.md: 4 items merged from Noema v2 (lettering, keywords, B001 split, cloud/colour+cites); her review of the merged PDF still owed"
   },
   {
    "id": "b007",

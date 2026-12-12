@@ -12,7 +12,8 @@ Refuses a file when it contains:
   3. a CLOSED stamp whose only cited files are beat files (sibling-only / own file) - L-256/L-266.
 Hadi's dated chat words, ARC cites, CLOCK.md and timecodes are valid outside sources.
 
-Usage: citegate.py <file>...        exit 0 clean, 5 refused (prints each offending line)
+Usage: citegate.py <file>...        exit 0 clean, 5 refused (NEW defects only; legacy lines in citegate_baseline.txt)
+       citegate.py --write-baseline   snapshot legacy defects (sweep them, then shrink the baseline)
        citegate.py --scan            report every context/*.md (no refusal)
 """
 import os, re, sys, glob
@@ -26,14 +27,20 @@ BEAT = re.compile(r'^B\d{3}[a-z]?\.md$')
 OUTSIDE_WORDS = re.compile(r'hadi-chat|ARC-|timecode|\b\d{1,3}\.\d{1,2}\s*s\b|cut\s+\d|doc[-_ ]comment', re.I)
 _names = None
 
+CACHE = HOME + '/workspace/goals/section-zero-polish-through-language-space/hidden_files/citegate/names.txt'
+
 def names():
     global _names
+    if _names is None and os.path.exists(CACHE) and os.path.getmtime(CACHE) > __import__('time').time() - 600:
+        _names = set(open(CACHE).read().splitlines())
     if _names is None:
         _names = set()
         for r in ROOTS:
             for dp, dn, fn in os.walk(r):
                 dn[:] = [d for d in dn if d not in ('.git', 'node_modules')]
                 _names.update(fn)
+        os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+        open(CACHE, 'w').write('\n'.join(sorted(_names)))
     return _names
 
 def check_text(text):
@@ -47,24 +54,44 @@ def check_text(text):
         src = m.group(1)
         toks = [os.path.basename(t) for t in FILETOK.findall(src)]
         missing = [t for t in toks if t not in names()]
+        if missing and os.path.exists(CACHE):  # a source written after the cache: rebuild once, re-check
+            global _names
+            os.remove(CACHE); _names = None
+            missing = [t for t in toks if t not in names()]
         if missing:
             bad.append((n, 'cited file does not exist: ' + ', '.join(missing), line))
-        elif toks and all(BEAT.match(t) for t in toks) and not OUTSIDE_WORDS.search(src):
+        elif toks and all(BEAT.match(t) for t in toks) and not OUTSIDE_WORDS.search(src) \
+                and all(BEAT.match(os.path.basename(t)) for t in FILETOK.findall(line)):
             bad.append((n, 'sibling/own beat file only, no outside source', line))
     return bad
 
+BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'citegate_baseline.txt')
+
+def key(f, line):
+    return os.path.basename(f) + '\t' + line.strip()
+
+def baseline():
+    return set(open(BASE).read().splitlines()) if os.path.exists(BASE) else set()
+
 def main(argv):
+    if argv[:1] == ['--write-baseline']:
+        ks = []
+        for f in sorted(glob.glob(os.path.dirname(os.path.abspath(__file__)) + '/*.md')):
+            for n, why, line in check_text(open(f, errors='replace').read()): ks.append(key(f, line))
+        open(BASE, 'w').write('\n'.join(sorted(set(ks))) + '\n'); print('baseline', len(set(ks))); return 0
     if argv[:1] == ['--scan']:
         tot = 0
         for f in sorted(glob.glob(os.path.dirname(os.path.abspath(__file__)) + '/*.md')):
             b = check_text(open(f, errors='replace').read()); tot += len(b)
             for n, why, _ in b: print(f'{os.path.basename(f)}:{n}: {why}')
         print('total', tot); return 0
-    refused = 0
+    refused, base = 0, baseline()
     for f in argv:
         if not f.endswith('.md') or not os.path.exists(f):
             continue
         for n, why, line in check_text(open(f, errors='replace').read()):
+            if key(f, line) in base:
+                continue  # legacy defect, listed for the sweep row; only NEW defects refuse
             refused += 1
             print(f'citegate: {f}:{n}: {why}\n    {line.strip()[:200]}')
     return 5 if refused else 0

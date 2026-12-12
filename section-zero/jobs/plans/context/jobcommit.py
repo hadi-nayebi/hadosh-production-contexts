@@ -170,6 +170,12 @@ def main(argv):
     if os.path.exists(pend):
         files += [os.path.realpath(L + x) for x in open(pend).read().split() if os.path.exists(L + x)]
         os.remove(pend)
+    # CITE GATE (Hadi 2026-12-12 14:06: improve the checks, not more written rules). New invented
+    # src: src/ cites, closures citing missing files, or sibling-only closures refuse the commit.
+    cg = subprocess.run([sys.executable, os.path.join(L, 'context/citegate.py')] + [f for f in files if f.endswith('.md')],
+                        capture_output=True, text=True)
+    if cg.returncode == 5:
+        print(cg.stdout.rstrip()); print(f'jobcommit: REFUSED {job_id} - fix the cite lines above (outside, existing source) and commit again'); return 5
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)
