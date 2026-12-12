@@ -1,0 +1,28 @@
+[
+ {
+  "job_id": "LAYER-B084-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B084-1 b084-void computer-void under B084 caption, closing B083>B084 void-black seam",
+  "files": [
+   "system/scenes/section-zero/b083-086a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "7b0992abf3018914289be110442c86ca4755e1c3"
+ },
+ {
+  "job_id": "LAYER-B079a-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B079a-1 b079a-void computer void under B079a (root 510.084386-515.674386 = film 512.217719-517.807719), closes black->void step at B079a>B080; seam now B079>B079a",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "7b0992abf3018914289be110442c86ca4755e1c3"
+ }
+]

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12 15:18 EST",
+ "generated": "2026-12-12 15:33 EST",
  "beats": 125,
  "overall": 83.9,
  "schema": "v2-11rows",
@@ -93,7 +93,7 @@
   "frames",
   "handoff"
  ],
- "gaps_open": 257,
+ "gaps_open": 225,
  "checked_rows": 3481,
  "units": [
   {
@@ -105,7 +105,7 @@
    "score": 50.0,
    "live_beats": 8,
    "status": "live",
-   "gaps_open": 59,
+   "gaps_open": 56,
    "checked": 163,
    "collections": [
     "b001-005",
@@ -134,7 +134,7 @@
    "score": 44.0,
    "live_beats": 12,
    "status": "live",
-   "gaps_open": 58,
+   "gaps_open": 55,
    "checked": 187,
    "collections": [
     "b006-010",
@@ -534,7 +534,7 @@
    "score": 98.8,
    "live_beats": 0,
    "status": "not built",
-   "gaps_open": 13,
+   "gaps_open": 3,
    "checked": 357,
    "collections": [
     "b086-090",
@@ -619,7 +619,7 @@
    "score": 96.3,
    "live_beats": 0,
    "status": "not built",
-   "gaps_open": 23,
+   "gaps_open": 15,
    "checked": 61,
    "collections": [
     "b091-095",
@@ -649,7 +649,7 @@
    "score": 100.0,
    "live_beats": 0,
    "status": "not built",
-   "gaps_open": 9,
+   "gaps_open": 1,
    "checked": 44,
    "collections": [
     "b101-105",
@@ -1394,7 +1394,7 @@
     "assets": true,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 0,
    "plan_ready": false,
    "needed_missing": [
     "frames",
@@ -1403,7 +1403,7 @@
     "style",
     "audio"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "handoff"
    ],
@@ -1802,7 +1802,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 0,
    "plan_ready": false,
    "needed_missing": [
     "live",
@@ -1810,7 +1810,7 @@
     "hadi",
     "style"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "assets",
     "handoff"
@@ -4173,12 +4173,12 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 13,
+   "gaps_open": 3,
    "plan_ready": false,
    "needed_missing": [
     "audio"
    ],
-   "needed_gaps": 13,
+   "needed_gaps": 3,
    "ceremony_missing": [],
    "checked": 70,
    "clock_note": "CLOCK.md measured row",
@@ -4813,10 +4813,10 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 10,
+   "gaps_open": 2,
    "plan_ready": false,
    "needed_missing": [],
-   "needed_gaps": 10,
+   "needed_gaps": 2,
    "ceremony_missing": [],
    "checked": 8,
    "clock_note": "CLOCK.md measured row",
@@ -4932,10 +4932,10 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 9,
+   "gaps_open": 1,
    "plan_ready": false,
    "needed_missing": [],
-   "needed_gaps": 9,
+   "needed_gaps": 1,
    "ceremony_missing": [],
    "checked": 22,
    "clock_note": "CLOCK.md measured row",

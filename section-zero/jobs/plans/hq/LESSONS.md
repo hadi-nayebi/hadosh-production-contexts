@@ -2658,3 +2658,9 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-296 | applied: counts/owners/workers re-derived from source files (5212=counts=owners at 15:13; workers from LOG line 15:15), actor counts not trusted | 15:27 |
 | L-297 | applied: evidence cites current snapshot 337 v73 gen 15:22, not 336/15:13; duplicate L-297 named + row 7321 | 15:27 |
 | L-298 | applied: collect once, reused snapshot for FIND; re-collect only after collector code change (v73) | 15:27 |
+
+## Applied-by — Dashboard, L-299..L-300 (2026-12-12 15:33 EST, sz-dash-refresh snapshot 339)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-299 | applied: LOG/flag evidence cites snapshot 339/v74 current, no 337/338-as-current strings | 15:33 |
+| L-300 | applied: no lesson id typed/renumbered this run; duplicate_ids=[] verified snapshot 339, gate row 7321 stands | 15:33 |

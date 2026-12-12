@@ -172,8 +172,9 @@ def main(argv):
         os.remove(pend)
     # ID GATE (Teamwork audit 29): malformed front-matter id (row 7014 id: f"GAPCLOSE-...")
     # breaks lookup/report; refuse until the id is a plain token matching the job id.
+    # Lowercase allowed after the first char: insert beats carry a suffix (LAYER-B079a-1, B075a) - fix 3349.
     _fid = fmval(jt, 'id') or ''
-    if not re.match(r'^[A-Z0-9][A-Z0-9-]*$', _fid) or _fid != job_id:
+    if not re.match(r'^[A-Z0-9][A-Za-z0-9-]*$', _fid) or _fid != job_id:
         print(f'jobcommit: REFUSED {job_id} - front-matter id {_fid!r} malformed or != job id; fix plans/jobs/ctx row id first'); return 6
     # CITE GATE (Hadi 2026-12-12 14:06: improve the checks, not more written rules). New invented
     # src: src/ cites, closures citing missing files, or sibling-only closures refuse the commit.
