@@ -1,0 +1,238 @@
+[
+ {
+  "job_id": "5310",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5310.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "stage-enqueue SKEL-FIX-B051 queued 1797048488845-SKEL-FIX-B051 2 fragments behind B050/music gap 5.466->0.650 pace 5.27",
+  "enqueued_at": 1797048493.061407
+ },
+ {
+  "job_id": "1599",
+  "author": "ravi",
+  "files": [
+   "context/B044.md",
+   "jobs/ctx/1599.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B044.md": [
+    41329,
+    41493
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: CTX-ASSET-B044 effective yes",
+  "enqueued_at": 1797048526.6248562
+ },
+ {
+  "job_id": "5311",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5311.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "stage-enqueue: SKEL-FIX-B052",
+  "enqueued_at": 1797048540.1879034
+ },
+ {
+  "job_id": "5312",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5312.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "stage-enqueue: SKEL-FIX-B053",
+  "enqueued_at": 1797048542.5426865
+ },
+ {
+  "job_id": "CTX-AUD-B044",
+  "author": "ravi",
+  "files": [
+   "context/B044.md",
+   "jobs/ctx/1584.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes ok5 wrong0 new8 dup6, pace -35 governing 6.21 above band, home.wav corr .99973 clipped 0dB",
+  "enqueued_at": 1797048571.498546
+ },
+ {
+  "job_id": "CTX-AUD-B046",
+  "author": "ravi",
+  "files": [
+   "context/B046.md",
+   "jobs/ctx/1586.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B046.md": [
+    24980,
+    36212
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "AUDIO B046: voice 291.64-294.74, 17 syl, 6.14 syl/s above band, gaps .74/.71 deliberate, take sha, bed floor, slot sync",
+  "enqueued_at": 1797048573.309766
+ },
+ {
+  "job_id": "CTX-AUD-B047",
+  "author": "ravi",
+  "files": [
+   "context/B047.md",
+   "jobs/ctx/1587.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B047.md": [
+    17295,
+    28203
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "observe/done-unreviewed: AUDIO B047 voice 295.45-300.19 pace 5.93 above band gaps 0.71/0.74 take sha unretimed",
+  "enqueued_at": 1797048574.208134
+ },
+ {
+  "job_id": "CTX-ASSET-B046",
+  "author": "ravi",
+  "files": [
+   "context/B046.md",
+   "context/reports/CTX-ASSET-B046.md",
+   "jobs/ctx/1601.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "CTX-ASSET-B046.md": [
+    0,
+    1600
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "assets inventory B046: 10 new rows, 5 dup excluded, assets gap closed",
+  "enqueued_at": 1797048575.3153243
+ },
+ {
+  "job_id": "1600",
+  "author": "ravi",
+  "files": [
+   "context/B045.md",
+   "jobs/ctx/1600.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B045.md": [
+    35066,
+    47164
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "observe: CTX-ASSET-B045",
+  "enqueued_at": 1797048578.603155
+ },
+ {
+  "job_id": "CTX-ASSET-B047",
+  "author": "ravi",
+  "files": [
+   "context/B047.md",
+   "jobs/ctx/1602.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "ASSETS inventory B047: clone+window-plate measured, traps, EXECUTE list",
+  "enqueued_at": 1797048581.7290232
+ },
+ {
+  "job_id": "1585",
+  "author": "ravi",
+  "files": [
+   "context/B045.md",
+   "jobs/ctx/1585.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "observe: CTX-AUD-B045",
+  "enqueued_at": 1797048587.051747
+ },
+ {
+  "job_id": "CTX-AUD-B048",
+  "author": "ravi",
+  "files": [
+   "context/B048.md",
+   "jobs/ctx/1588.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B048.md": [
+    19045,
+    30971
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "audio B048: cut 300.93-303.94 pace 6.32 above band, staging 5.14 landed, gaps deliberate, gainKeys dip queued",
+  "enqueued_at": 1797048600.3261707
+ },
+ {
+  "job_id": "CTX-ASSET-B048",
+  "author": "ravi",
+  "files": [
+   "context/B048.md",
+   "jobs/ctx/1603.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "asset inventory B048: mesh/room/webp-trap/voice measured, staging gaps for EXECUTE",
+  "enqueued_at": 1797048605.695853
+ }
+]
