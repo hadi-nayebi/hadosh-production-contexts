@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "CTX-C-B078",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0325.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "review-failed",
+  "what": "review: review-failed",
+  "enqueued_at": 1797083720.2390337
+ },
+ {
+  "job_id": "CTX-C-B079",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0326.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective",
+  "enqueued_at": 1797083720.726659
+ },
+ {
+  "job_id": "CTX-C-B081",
+  "author": "ravi",
+  "files": [
+   "context/B081.md",
+   "jobs/ctx/0329.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B081.md": [
+    60042,
+    66208
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass: 21 EVENTS rows (OFF3/MISSING15/NEW6, tag lags confirmed), 12 arrowheads, splice 528.467, gaps 4->3 (gaps[1] closed in place)",
+  "enqueued_at": 1797083725.6877317
+ },
+ {
+  "job_id": "SYNC-MERGE-0857",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0332.md",
+   "jobs/ctx/0334.md",
+   "jobs/ctx/0335.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]
