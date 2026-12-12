@@ -42,6 +42,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b096-void",
+      "why": "shared computer-void space under B096 sentence-direction card/fan staging, replacing skeleton black (LAYER-B096-1; plans/context/b096-100.style.md void background row + rule 1; plans/context/B096.md asset.page_card over void (0,2,4))"
+     },
+     {
       "layer": "skel-cap-b096",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -148,6 +152,44 @@
      750.732535
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
+   },
+   {
+    "id": "b096-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     718.926285,
+     726.11416
+    ],
+    "why": "LAYER-B096-1 (row 3565): computer void under B096 (sentence-direction card + fan staging), replacing skeleton black with the settled inside-computer space. Sources: plans/context/b096-100.style.md void background row (teaching_map() starts from old.void; void family of earlier collections, no tray/room returns) + rule 1 (void + dark card left + fan right throughout B096-B099); plans/context/B096.md asset.page_card row (cut 639.0/643.0 page card measured over void (0,2,4)); camera row: static pose B096->B099. Asset computer-void defined b046-050.json (assets/computer/void.png). No void in this fragment or in b093-094d.json/b094e-094j.json, so grade copied exactly from nearest existing void b087-void in b086b-087.json (LAYER-B087-1 row 3451; same grade as b081-b086 voids). Node time = film - 2.133333 (root clock): film [721.059618, 728.247493] = B096 start to skel-cap-b096 card end. Inserted after skel-black-b095-099, before caption cards. Entry/exit black<->void steps at B095/B097 seams expected until those beats get voids."
    },
    {
     "id": "skel-cap-b095",

@@ -42,6 +42,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b094-void",
+      "why": "shared computer-void space under B094 calculator beat, replacing skeleton black (LAYER-B094-1; plans/context/b091-095.style.md:6 void background, rule 1 :18; plans/context/B094.md:68 dark void, camera fixed); grade = b088-void/b087-void"
+     },
+     {
       "layer": "skel-cap-b094",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -173,6 +177,44 @@
      675.645931
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
+   },
+   {
+    "id": "b094-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     649.530598,
+     655.200119
+    ],
+    "why": "LAYER-B094-1 (row 3493): computer void under B094, replacing skeleton black with the settled inside-computer space. Grade copied exactly from b088-void (b088-092b.json) = b087-void (b086b-087.json). Root time [649.530598, 655.200119] = film [651.663931, 657.333452] - 2.133333 (B094 beat start to skel-cap-b094 card end = beat end 657.083452 + 0.25); covers B094 only, B093 and inserts B094a-B094d untouched. Sources: plans/context/b091-095.style.md:6 void background row (near-black teal-black, corners (0,2,4) at cut 607.0/625.0, inherits b076-080 void family, no tray/room until B106-B107) + rule 1 at b091-095.style.md:18 (void + coloured line work throughout); plans/context/B094.md:68 (cut frames 619.0-627.5: dark void, camera fixed, panel + fan on void)."
    },
    {
     "id": "skel-cap-b093",

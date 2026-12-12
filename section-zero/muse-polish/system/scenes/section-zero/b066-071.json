@@ -71,7 +71,11 @@
     "context": "plans/context/B067.md",
     "plan_ready": "no",
     "maturity": "skeleton",
-    "next": "LAYER-B067-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "next": "LAYER-B067-1..5 (background/space, main assets, camera, pulses, pace check)",
+    "layers_done": [
+     "LAYER-B067-2 main assets (carried 13-ray homes map + '?' chip)",
+     "LAYER-B067-4 pulses ('property' chip 440.716, 'homes' cabin+manor 441.756; Speed/boats off-screen, third = chip still entering; explicit scale keys)"
+    ]
    }
   },
   {
@@ -1631,7 +1635,7 @@
      437.656416,
      443.08102
     ],
-    "why": "LAYER-B067-2 main assets: the B066 homes local map carried unchanged into B067 (one continuous scene, no splice-A vanish/teal-to-black/label restyle: B067.md:60 GAPCLOSE-B067-1435, B067.md:61 GAPCLOSE-B067-1100; b066-070.style.md rule 1 one held homes map, defects row) - 13 cream rays (12 home_space.py:7-13 + seeded 13th, 13-arrow rule HADI_ARC_20261211-1635.md:49, B067.md:85), floor-area/age axes + plaques, centre glow, timber-cabin/stone-manor props. Geometry/strokes/heads copied byte-exact from b066-house-map end pose (all B066 scale pulses resolved to 1, opacities at their final values; ray shadow stroke + head live in the same path so they cannot separate). No reaction on 'boats' (B067.md:63 GAPCLOSE-B067-1015), no Speed plaque/boat inset, no materials (B068). Clutter cap: example labels dim 1->0.45 before 'Speed' (B067.md:207 GAPCLOSE-B067-0840). Hand-off: B068's fan (b068-house-fan, starts 443.08102) holds only rays/axes/axis plaques, so props, example labels and centre glow ease out in the question hold after 'apart?' (node 442.58-443.08102, speech ends node 442.116) and the seam frame equals b068's first frame (rays identical paths, axes/plaques identical box/asset). '?' slot = separate node b067-question-slot. Node time = B067 film [439.789749,444.964353] - 2.133333. Camera tilt row LAYER-B067-3, pulses LAYER-B067-4, voids row 3277/3283 untouched.",
+    "why": "LAYER-B067-2 main assets: the B066 homes local map carried unchanged into B067 (one continuous scene, no splice-A vanish/teal-to-black/label restyle: B067.md:60 GAPCLOSE-B067-1435, B067.md:61 GAPCLOSE-B067-1100; b066-070.style.md rule 1 one held homes map, defects row) - 13 cream rays (12 home_space.py:7-13 + seeded 13th, 13-arrow rule HADI_ARC_20261211-1635.md:49, B067.md:85), floor-area/age axes + plaques, centre glow, timber-cabin/stone-manor props. Geometry/strokes/heads copied byte-exact from b066-house-map end pose (all B066 scale pulses resolved to 1, opacities at their final values; ray shadow stroke + head live in the same path so they cannot separate). No reaction on 'boats' (B067.md:63 GAPCLOSE-B067-1015), no Speed plaque/boat inset, no materials (B068). Clutter cap: example labels dim 1->0.45 before 'Speed' (B067.md:207 GAPCLOSE-B067-0840). Hand-off: B068's fan (b068-house-fan, starts 443.08102) holds only rays/axes/axis plaques, so props, example labels and centre glow ease out in the question hold after 'apart?' (node 442.58-443.08102, speech ends node 442.116) and the seam frame equals b068's first frame (rays identical paths, axes/plaques identical box/asset). '?' slot = separate node b067-question-slot. Node time = B067 film [439.789749,444.964353] - 2.133333. Camera tilt row LAYER-B067-3, pulses LAYER-B067-4, voids row 3277/3283 untouched. LAYER-B067-4 pulses: cabin+manor props one grouped 1.10x pulse on 'homes' (node peak 441.756); rays/axes/labels/glow not pulsed in B067 (axes/labels not named; rays already pulsed on 'homes' in B066, props are the house pictures; example labels are dimmed 0.45 context, not named).",
     "data": {
      "homes": [
       {
@@ -2278,7 +2282,7 @@
        145,
        101.2
       ],
-      "why": "timber-cabin ceramic prop left, outside diagram (home_space.py:94; cut in 435.2-435.53). Opacity .96 = code window peak. Carried from b066-prop-timber-cabin end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Opacity .96 held; eases out in the question hold node 442.58-443.08102 because b068-house-fan carries no props (clean seam, no pop).",
+      "why": "timber-cabin ceramic prop left, outside diagram (home_space.py:94; cut in 435.2-435.53). Opacity .96 = code window peak. Carried from b066-prop-timber-cabin end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Opacity .96 held; eases out in the question hold node 442.58-443.08102 because b068-house-fan carries no props (clean seam, no pop). LAYER-B067-4 pulse (cabin + manor as ONE grouped event): swells 1.10x about its own centre on spoken 'HOMES' - /h/ onset on placed B067_ravi.wav clip +3.870 s (high/low band ratio -21->-1 dB, 5 ms refinement) = node 441.776, peak 441.756 = onset -20 ms; attack 0.15 / release 0.20, no colour change; fully visible (.96) until the hold fade at 442.58. Gaps: 1.04 s after the 'property' chip peak, 4.72 s after B066's last peak (437.035 'age'), 1.735 s before B068's brick peak 443.491 (plans/B066-070.md:260 'pulse cabin+manor on homes'; plans/context/B067.md:66 GAPCLOSE-B067-0955 grouped homes pulse; SYNC.md rules 1, 9).",
       "tracks": {
        "opacity": [
         [
@@ -2294,8 +2298,28 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         441.606,
+         1
+        ],
+        [
+         441.756,
+         1.1,
+         "smooth"
+        ],
+        [
+         441.956,
+         1,
+         "smooth"
+        ]
        ]
-      }
+      },
+      "origin": [
+       0.5,
+       0.5
+      ]
      },
      {
       "id": "b067-prop-stone-manor",
@@ -2307,7 +2331,7 @@
        138,
        113.7
       ],
-      "why": "stone-manor ceramic prop top right (home_space.py:95; cut in 435.63-436.08). Carried from b066-prop-stone-manor end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Opacity .96 held; eases out in the question hold node 442.58-443.08102 because b068-house-fan carries no props (clean seam, no pop).",
+      "why": "stone-manor ceramic prop top right (home_space.py:95; cut in 435.63-436.08). Carried from b066-prop-stone-manor end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Opacity .96 held; eases out in the question hold node 442.58-443.08102 because b068-house-fan carries no props (clean seam, no pop). LAYER-B067-4 pulse (cabin + manor as ONE grouped event): swells 1.10x about its own centre on spoken 'HOMES' - /h/ onset on placed B067_ravi.wav clip +3.870 s (high/low band ratio -21->-1 dB, 5 ms refinement) = node 441.776, peak 441.756 = onset -20 ms; attack 0.15 / release 0.20, no colour change; fully visible (.96) until the hold fade at 442.58. Gaps: 1.04 s after the 'property' chip peak, 4.72 s after B066's last peak (437.035 'age'), 1.735 s before B068's brick peak 443.491 (plans/B066-070.md:260 'pulse cabin+manor on homes'; plans/context/B067.md:66 GAPCLOSE-B067-0955 grouped homes pulse; SYNC.md rules 1, 9).",
       "tracks": {
        "opacity": [
         [
@@ -2323,8 +2347,28 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         441.606,
+         1
+        ],
+        [
+         441.756,
+         1.1,
+         "smooth"
+        ],
+        [
+         441.956,
+         1,
+         "smooth"
+        ]
        ]
-      }
+      },
+      "origin": [
+       0.5,
+       0.5
+      ]
      },
      {
       "id": "b067-label-timber-cabin",
@@ -3875,7 +3919,7 @@
      440.04,
      446.829291
     ],
-    "why": "LAYER-B067-2 '?' slot for the unnamed third property (B067.md:65 GAPCLOSE-B067-1735, B067.md:228 asset.question-slot; plans/B066-070.md:257-258): reused b059-slot-question chip (the film's one picture for 'another property', same as B059; asset registered b056-060.json), entering node 440.04-440.265 (225 ms decelerate) = 0.23 s before 'third' (RMS onset 10 ms/-35 dB on placed B067_ravi.wav clip 2.59 s = film 442.630 = node 440.496; whisper word 2.60 s agrees), held unchanged through 'third property' and the question hold. B068 inherits the same chip (B067.md:65 'B068 inherits that same stub'; B067.md HANDOFF), so the node runs to b068-house-fan's end 446.829291 - no pop at the B067>B068 seam; its exit/price conversion is B068's later row (plans/B066-070.md:271). DASHED STUB DEFERRED to the camera row LAYER-B067-3: on the untilted 2D plane a vertical stub lies on the age axis and an oblique one would teach a non-perpendicular extra direction (the reason B059 replaced ghost-axis stubs with chips, plans/B056-060.md:51-55); the stub lands with the tilt (plans/B066-070.md:253 yaw 18/pitch 61). Placed left of the Age plaque, clear of rays (nearest tip ray09 496,253) and labels. Node time = film - 2.133333.",
+    "why": "LAYER-B067-2 '?' slot for the unnamed third property (B067.md:65 GAPCLOSE-B067-1735, B067.md:228 asset.question-slot; plans/B066-070.md:257-258): reused b059-slot-question chip (the film's one picture for 'another property', same as B059; asset registered b056-060.json), entering node 440.04-440.265 (225 ms decelerate) = 0.23 s before 'third' (RMS onset 10 ms/-35 dB on placed B067_ravi.wav clip 2.59 s = film 442.630 = node 440.496; whisper word 2.60 s agrees), held unchanged through 'third property' and the question hold. B068 inherits the same chip (B067.md:65 'B068 inherits that same stub'; B067.md HANDOFF), so the node runs to b068-house-fan's end 446.829291 - no pop at the B067>B068 seam; its exit/price conversion is B068's later row (plans/B066-070.md:271). DASHED STUB DEFERRED to the camera row LAYER-B067-3: on the untilted 2D plane a vertical stub lies on the age axis and an oblique one would teach a non-perpendicular extra direction (the reason B059 replaced ghost-axis stubs with chips, plans/B056-060.md:51-55); the stub lands with the tilt (plans/B066-070.md:253 yaw 18/pitch 61). Placed left of the Age plaque, clear of rays (nearest tip ray09 496,253) and labels. Node time = film - 2.133333. LAYER-B067-4: chip pulses on 'property' node peak 440.716 (see child).",
     "children": [
      {
       "id": "b067-slot-question",
@@ -3891,7 +3935,7 @@
        0.5,
        0.5
       ],
-      "why": "'?' chip (assets/computer/b059/slot-question.png, sha in b056-060.json): enters 440.04-440.265 decelerate (opacity 0->1, scale 0.85->1), full >=0.2 s before 'third' node 440.496, held to 446.829291 for B068 to inherit.",
+      "why": "'?' chip (assets/computer/b059/slot-question.png, sha in b056-060.json): enters 440.04-440.265 decelerate (opacity 0->1, scale 0.85->1), full >=0.2 s before 'third' node 440.496, held to 446.829291 for B068 to inherit. LAYER-B067-4 pulse: swells 1.10x about its own centre on spoken 'PROperty' (the chip IS the 'third property' slot) - /p/ burst on placed B067_ravi.wav clip +2.830 s (10 ms RMS -61->-49 dB in 5 ms) = node 440.736, peak 440.716 = onset -20 ms; attack 0.15 / release 0.20, no colour change; starts 0.30 s after the entry settles (440.265). Not on 'third': its /th/ frication (clip ~2.41-2.47) puts the attack start inside the still-decelerating entry = two scale moves at once (plans/knowledge/SYNC.md rules 1, 6, 9, shape check 3; plans/context/B067.md std.sync.pulse_entry).",
       "tracks": {
        "opacity": [
         [
@@ -3913,6 +3957,20 @@
          440.265,
          1,
          "decelerate"
+        ],
+        [
+         440.566,
+         1
+        ],
+        [
+         440.716,
+         1.1,
+         "smooth"
+        ],
+        [
+         440.916,
+         1,
+         "smooth"
         ]
        ]
       }
