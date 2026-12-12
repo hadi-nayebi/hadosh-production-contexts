@@ -1,0 +1,33 @@
+[
+ {
+  "job_id": "SYNC-MERGE-1614",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3367.md",
+   "jobs/ctx/3409.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1614",
+  "author": "ravi",
+  "files": [
+   "context/rowmint.py",
+   "context/units/unit-01/changelog_v7.txt",
+   "context/units/unit-01/consolidation.json"
+  ],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

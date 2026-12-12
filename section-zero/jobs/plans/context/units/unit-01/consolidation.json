@@ -2,7 +2,7 @@
  "unit": "unit-01",
  "version": "v7",
  "eta_final_est": "on Hadi approval",
- "eta_note": "open: Hadi approval only",
+ "eta_note": "open: re-check of 7 redone panels (v8), then Hadi approval",
  "items": [
   {
    "id": "frames",
@@ -22,8 +22,8 @@
    "id": "fresh_check",
    "label": "Panels vs frames: 0 content, 0 look issues",
    "weight": 14,
-   "done": 0.0,
-   "evidence": "v7: 8 panels redone from frames (P01 P02 P03 P05 P06 P09 P12 P13); fresh_check_v7.md pending"
+   "done": 0.5,
+   "evidence": "fresh_check_v7b.md: 7/14 CONFIRMED (p03 p05 p07 p08 p09 p11 p13); p01 p02 p04 p06 p10 p12 p14 redone from frames (grade_v7.py, asp_v7h), re-check fresh_check_v7c.md running"
   },
   {
    "id": "description",
@@ -44,7 +44,7 @@
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
    "done": 1.0,
-   "evidence": "v7: grade_v7.py colour-matches P01-P13 to their own frames + screen/book/card from the frame in light comic style; P02 base v6 (no ivy); fresh_check_v7b.md"
+   "evidence": "v7: grade_v7.py colour-matches P01-P13 to their own frames + screen/book/card from the frame in light comic style; P02 base v6 (no ivy); fresh_check_v7b.md; asp_v7h"
   },
   {
    "id": "collage",

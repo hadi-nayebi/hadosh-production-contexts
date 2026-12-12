@@ -7,7 +7,9 @@ O_EXCL, readback-verify own id. Usage:
 Prints the row number. Exit 6 if readback id != requested (overwrite race)."""
 import os, sys, glob, re, datetime
 from zoneinfo import ZoneInfo
+OWNER_OFFSET = {"ravi": 0, "noema": 5}  # TLDR-1607: both lanes minted max+10 -> rows 7553/7563 overwritten
 def mint(id_, fam, beat, owner, status="claimed", d=None, buffer=10):
+    buffer = buffer + OWNER_OFFSET.get(owner, 7)
     d = d or os.path.expanduser("~/workspace/section-zero/polish/plans/jobs/ctx")
     nums = [int(m.group(1)) for p in glob.glob(d + "/*.md")
             for m in [re.match(r"(\d+)\.md$", os.path.basename(p))] if m]
