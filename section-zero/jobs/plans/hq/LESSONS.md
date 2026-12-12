@@ -1520,3 +1520,4 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 - L-116 (2026-12-12 02:37 EST): CLK redo claiming CLOSED/gaps_closed=1 with no matching OPEN line under ## GAPS = FAIL (1928-1931,1933-1935); producers must close an actual GAPS line in-file or claim gaps_closed=0. Applied-by: 1926-1935.
 - L-117 (2026-12-12 02:38 EST): CLK producer with no closable OPEN GAPS line opens one with src and claims gaps_closed=0, never invents closure (1936 B079). Applied-by: 1936.
 - L-118 (2026-12-12 02:38 EST): producer fix for FAIL invented closure = retract the line in place (not append-only), claim gaps_closed=0, open/close a real sourced GAPS line. Applied-by: 1928.
+- L-119 (2026-12-12 02:42 EST): correction2 producers must not invent GAPS closure; reviewers verify closure against pre-existing OPEN GAPS lines only (1928-1936 batch). Applied-by: task0240mine.
