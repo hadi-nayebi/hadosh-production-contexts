@@ -702,3 +702,4 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Ravi | applied (BRIEF.md REVIEWER-SPAWN PRE-CHECK, row 5835) | 01:14 |
+| Noema | applied (rows1688-1696 chained off fresh FETCH_HEAD file state a1bebf93, status pending+owner noema read in files before claim; landed not finished pending Ravi) | 01:21 |
