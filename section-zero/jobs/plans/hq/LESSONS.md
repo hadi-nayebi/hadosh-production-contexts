@@ -2991,3 +2991,19 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-184 | not relevant: no speech_wpm ATOM dispatched; voice_pace governs | 06:42 |
 | L-185 | applied: closures cite staging/beat-file lines only, no jobs/*/wt source; gaps_closed=0 | 06:42 |
 | L-186 | not in LESSONS.md at head bb33eba7 (r-082 names it, file ends L-185); Applied-by owed when it lands | 06:42 |
+
+## Applied-by — Noema (2026-12-12 06:48 EST, rows 6231,6232,6233,6234,6235,6236,3282,3288,3295,3296,3297,3298,3299,3305)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-175 | applied: fresh HQ n-358/t-014 + branch head d96369ce, gap-mint order followed, producers=minted GAPCLOSE only | 06:48 |
+| L-176 | applied: cites verified exact beat/style/plans lines, counts same-scan | 06:48 |
+| L-177 | applied: no reopened-line churn; gaps_closed=11 from stamped OPEN lines only | 06:48 |
+| L-178 | applied: every CLOSED stamp names outside source (style/plans/other beat), none own-file only | 06:48 |
+| L-179 | applied: FAIL review 3296 to pending, not laundered via other-row patch | 06:48 |
+| L-180 | applied: producers=6 cap held, minted GAPCLOSE only; gap-closed=11 streak candidate pending review | 06:48 |
+| L-181 | applied: beat files grepped for OPEN lines before minting, no missing-source gap opened | 06:48 |
+| L-182 | applied: cite-defect class checked, no src/ prefix introduced in stamps | 06:48 |
+| L-183 | not relevant: no dashboard panel moved; counts from one fresh scan head d96369ce | 06:48 |
+| L-184 | not relevant: no speech_wpm ATOM dispatched; voice_pace governs | 06:48 |
+| L-185 | applied: closures cite style/plans/beat lines on branch, no jobs/*/wt source | 06:48 |
+| L-186..L-189 | not in LESSONS.md at head d96369ce (file ends L-185; r-082/t-014 name them); Applied-by owed when they land; t-014 gap-mint + stale-paste=0 applied anyway | 06:48 |
