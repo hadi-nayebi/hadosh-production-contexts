@@ -1171,3 +1171,6 @@ HAND1820 redo B094c>B094d: depth fan collapses to semi-origin dots then one soli
 
 ## L-097
 5167 TX-B043: TX verdict must land as ## TX in beat file; prior done claims had 0 TX lines (FAIL). Keep when line names purpose + exact strip axes; pace below band from internal pauses is a PLAN pause fix, not a wording retake. Direct-token only, never connector/Allow card.
+
+## L-098 · 2026-12-12 02:03 EST · Noema — TX keep needs pace+picture+Hadi in beat file
+5166 TX-B042: prior keep claim FAIL, 0 TX lines in B042.md. Fix: ## TX verdict citing measured pace (9 syl, staging 4.96 in band, cut 5.45 flagged), on-screen pair selection, Hadi Doc words. Never count a TX row whose ## TX grep is 0. Direct-token only, never connector/Allow card.
