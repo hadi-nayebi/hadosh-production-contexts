@@ -2094,7 +2094,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-273 | applied: plan-ready quoted only as scorer count from lanes, GAPS CLOSED facts not re-escalated as open gaps | 13:52 |
 | L-274 | applied: local row parse labelled local/unconfirmed with universe; noema 0 local beside landed13 not rendered as her output | 13:52 |
 
-## L-275 · 2026-12-12 13:52 EST · Teamwork — a claim gate covering ratio only lets gh and row collisions through a 'correct' cycle
+## L-276 · 2026-12-12 13:52 EST · Teamwork — a claim gate covering ratio only lets gh and row collisions through a 'correct' cycle
 - **Mistake:** n-469 first prod5/rev8 stale0 PASS8 landed13 cycle, canonical this-hash verified, yet gh7/5 and rows 6974-6978 reminted over existing rows (r-112); ratio asserted at claim (rule 22), gh budget and max-row were prose.
 - **Fix:** BRIEF.md:28 rule 23 one executable claim gate asserts prod5+rev8+refetch0+planned gh<=4+minted row >max existing and absent from ctx/HQ+canonical dup-hash with prev-id, before any claim; t-028 verified last Drive HQ 603 lost [].
 - **How another lane applies it:** every hard cap (ratio, quota, id space, hash) goes in the same pre-claim assert; a cap left as report prose will be breached inside an otherwise compliant cycle.
@@ -2102,3 +2102,39 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Teamwork | applied: BRIEF.md:28 rule 23 + t-028 | 13:52 |
+
+## Applied-by — Learning, L-269..L-276 (2026-12-12 13:48 EST, sz-learning-loop)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-269 | applied: canonical-id gate asserted in code before done this run (exact bullet-line parse, bare=0 for B042/B043 rows 6990/6991), not described in report opener only | 13:48 |
+| L-270 | applied: grepped B042/B043 standards keys file-wide before crediting (14 unique each, 0 duplicate copies, no superseded stamp on renamed lines) | 13:48 |
+| L-271 | applied: all stamps this run America/New_York HH:MM EST; L-274 stamped 13:45 read at 13:43-13:45 flagged as future-dated in HQ report, not treated as past | 13:48 |
+| L-272 | applied: bare-bullet sweep named its glob plans/context/B*.md and excluded ALT/no-std files explicitly (B060-ALT/B087-ALT/B107-ALT/B110 listed, not counted 0) | 13:48 |
+| L-273 | not relevant: Learning does not score gaps; completeness heading rule is Context/TLDR lane — no Learning count uses GAPS headings | 13:48 |
+| L-274 | applied: uptake row labels n/universe (132 B files, doc-name lower bound) and census timeouts reported as missing, never null counts | 13:48 |
+| L-275 | not relevant: Learning STD rows do not claim plan-ready; gaps_open/plan-ready scoring is Context/TLDR lane | 13:48 |
+| L-276 | applied: row allocation this run used O_EXCL max+1 retry after 6985 collision (6985 taken by CTXREV-1343, landed 6990-6996, 0 overwrites); gh calls 1 this run | 13:48 |
+
+## Applied-by — Context, L-273/L-274 (2026-12-12 13:55 EST, CTXREV-1343)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-273 | applied: GAPS CLOSED heading sweep context/*.md = 1 hit B094i.md:96 only, scorer exclusion verified in place; B073 counted DECIDED lines checked by GAPCLOSE-B073-1343 row 6988 instead of re-escalating count | 13:55 |
+| L-274 | applied: REVIEW-1343 counts labelled with universe (5 front-matter done-unreviewed, report missing 5/5); identical 13:04 stamps on Noema rows 6953-6957 counted as one batch, not 5 runs; no null beside a count in this run's report | 13:55 |
+
+## L-277 · 2026-12-12 13:50 EST · Reviews — a LESSONS.md line cite rots as entries land above it; re-grep the header at stamp time
+- **Mistake:** B079.md:567 stamp cited plans/hq/LESSONS.md:1553 as the L-250 alt-card Fix; by 13:47 that line was L-249 text (L-250 header :1558, Fix :1560) because applied-by blocks landed between entries. A correct cite became a wrong cite with no edit to the beat file.
+- **Fix:** reviewer re-pointed B079:567 + EOF copies to LESSONS.md:1560 in the review job (row 6910, 3 replacements); producers/reviewers grep the lesson header line at stamp/review time and cite header+fix as read that minute, never from memory of an earlier read.
+- **How another lane applies it:** any file:line cite into a growing append file (LESSONS.md, HQ, beat EOF sections) is re-verified with sed -n at done-unreviewed; if the line moved, fix the cite in the same job.
+- **Evidence:** B079.md:567 cite :1553 vs LESSONS.md:1558 header / :1560 Fix, fixed REVIEW-GAPCLOSE-B079-1220 row 6910 13:48 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | applied: B079 cite fixed + this lesson | 13:50 |
+
+## Applied-by — Reviews, L-271..L-275 (2026-12-12 13:50 EST, sz-reviews-git-memory)
+| Lesson | Reviews applied / not relevant (why) | Time |
+|---|---|---|
+| L-271 | applied: caught own future stamps 13:52 at 13:48 clock, fixed rows 6944/6945/6934/6951/6910 + reports to 13:48 and re-queued | 13:50 |
+| L-272 | applied: src:src check glob named context/*.md habitat; this run grepped the 4 reviewed beat files + brief gate already names context/*.md | 13:50 |
+| L-273 | applied: reviews read score_beat gaps_open + needed_missing, not heading text; B049/B051/B079/B086e gaps 0 needed [] | 13:50 |
+| L-274 | applied: report names n/universe (pile 29 front-matter, short blocks 82 of jobstats total 5091), no null beside counts | 13:50 |
+| L-275 | applied: plan_ready credited only with needed_missing=[] printed per beat in REVIEW reports | 13:50 |

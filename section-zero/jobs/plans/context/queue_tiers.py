@@ -26,6 +26,12 @@ def tier_of(fam, jid, stage):
         return 'T1'
     if f == 'TX' or i.startswith('TX-'):  # transcript atoms (Hadi 21:10), plan/execute/verify all T1
         return 'T1'
+    if f in ('UPDF-APPLY', 'UPDF-VERIFY'):  # approved-unit apply/verify (Hadi 13:46, playbooks/UNIT.md): learning share, <=1 slot
+        return 'T1'
+    if f == 'UPDF-ALT':  # alternate unit PDFs fill idle slots only
+        return 'T4'
+    if f.startswith('UPDF-'):  # unit PDF creation/iteration (FRAMES/DESC/PANELS/COMIC/BUILD/ITER)
+        return 'T2'
     if f == 'ALT' or i.startswith('ALT-'):  # A/B versions (Hadi 21:29, playbooks/ALT.md): ADD/SELECT/MERGE/SEQUENCE/DROP all T1
         return 'T1'
     if f.startswith('RECIPE') or i.startswith('RECIPE-') or i.endswith('-PASTE'):
@@ -43,7 +49,7 @@ def main():
         if not t.startswith('---'):
             continue
         st = fm(t, 'status')
-        if st not in OPEN:
+        if st not in OPEN and not (st == 'waiting-hadi' and fm(t, 'family').upper().startswith('UPDF')):
             continue
         jid, fam, stage = fm(t, 'id'), fm(t, 'family'), fm(t, 'stage')
         tier = fm(t, 'tier') or tier_of(fam, jid, stage)
@@ -63,7 +69,7 @@ def main():
     names = {'T0': 'SKEL — blank beat units (film grows)', 'T1': 'ATOM/LAYER/TX/ALT — build from existing context (TX = transcript line atoms, playbooks/TX.md, ≥1 slot; ALT = A/B versions, playbooks/ALT.md)',
              'T2': 'RECIPE — rows closing plan-ready', 'T3': 'vertical PLAN/EXECUTE/VERIFY', 'T4': 'breadth OBSERVE'}
     out = [f'# QUEUE_TIERS — generated {now} EST by context/queue_tiers.py (do not hand-edit; regenerate each run)', '',
-           'Slots shared (Hadi 20:07): vertical B036–B040 ≥2 · T0/T1 build ≥2 · TX transcript ≥1 (Hadi 21:10) · T2 recipe ≥1 · T4 OBSERVE fills the rest. Claim the oldest row in a tier first.', '',
+           'Slots shared (Hadi 20:07): vertical B036–B040 ≥2 · T0/T1 build ≥2 · TX transcript ≥1 (Hadi 21:10) · T2 recipe ≥1 (incl. UPDF unit-PDF creation, playbooks/UNIT.md) · UPDF-APPLY/VERIFY ≤1 slot (learning share, Hadi 13:46) · UPDF-ALT only in idle slots · T4 OBSERVE fills the rest. Claim the oldest row in a tier first.', '',
            '| tier | what | open | pending | waiting-context | claimed/running | ravi | noema |', '|---|---|---|---|---|---|---|---|']
     for k in ['T0', 'T1', 'T2', 'T3', 'T4']:
         out.append(f"| {k} | {names[k]} | {c[k]} | {byst[(k,'pending')]} | {byst[(k,'waiting-context')]} | {byst[(k,'claimed')]+byst[(k,'running')]} | {byown[(k,'ravi')]} | {byown[(k,'noema')]} |")
@@ -83,6 +89,10 @@ def main():
     alt = [r for r in rows if r[3].upper() == 'ALT']
     out += ['', '## ALT — A/B versions in the video (Hadi 21:29, playbooks/ALT.md; TX change -> ALT-ADD, never a replacement)', '',
             f"open {len(alt)} · pending {sum(r[1]=='pending' for r in alt)} · next: " + (', '.join(f'{r[6]} {r[4]}' for r in sorted(alt, key=lambda r: int(r[6]) if r[6].isdigit() else 0)[:6]) or '—')]
+    up = [r for r in rows if r[3].upper().startswith('UPDF')]
+    out += ['', '## UPDF — unit PDF storyboards (Hadi 2026-12-12 13:46, playbooks/UNIT.md): Unit N+1 build rows T2 · approved-unit APPLY/VERIFY T1 capped at 1 slot · ALT T4 idle only', '',
+            '| row | id | family | tier | status | owner |', '|---|---|---|---|---|---|']
+    out += [f'| {r[6]} | {r[4]} | {r[3]} | {r[0]} | {r[1]} | {r[2]} |' for r in sorted(up, key=lambda r: r[6])]
     out += ['', '## T4 by family', '', ' · '.join(f'{k} {v}' for k, v in fam4.most_common())]
     open(P + 'jobs/QUEUE_TIERS.md', 'w').write('\n'.join(out) + '\n')
     print(dict(c), len(rows))

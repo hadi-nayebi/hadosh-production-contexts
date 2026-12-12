@@ -1,0 +1,28 @@
+[
+ {
+  "job_id": "LAYER-B055-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B055-1 b055-void shared computer void background under B055 (b051-055 style background row; same asset/grade as b052-void)",
+  "files": [
+   "system/scenes/section-zero/b051-055.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "cea3c9bd8a9b74a35fe84992efde15b5c0a689a6"
+ },
+ {
+  "job_id": "LAYER-B077-1-R",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B077 shared computer-void space layer (b077-void node + beat declaration; frozen pose, 0 camera moves)",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "cea3c9bd8a9b74a35fe84992efde15b5c0a689a6"
+ }
+]

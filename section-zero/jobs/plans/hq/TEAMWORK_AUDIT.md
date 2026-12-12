@@ -349,3 +349,9 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - Offending line: n-467 'prod11/rev3 stale1-refetch ... dup-hash prev 051e922c this ae305f3e'.
 - Replacement: BRIEF.md:27 rule 22 CLAIM-TIME ASSERT + CANONICAL HASH (prod5/rev8/refetch0 asserted before claim; this=sha256(body, this-token->00000000)[:8], prev same recomputation) + t-027 exact opener, deadline 13:45 EST, verified last Drive HQ 598 lost [].
 - Fix check (audit 25, due 13:30): dup0 EFFECTIVE interim (no resent bodies n-463..n-468); ratio NOT EFFECTIVE (prod11/rev3 n-467, prod0 n-463/n-464) -> fixed again rule22/t-027/L-269; re-check 14:30.
+
+## Audit 27 — 2026-12-12 13:43 EST
+- Problem: claim gate asserts ratio only; gh + row-id caps are prose. Evidence: Drive HQ 601 pulled (tail n-470, n-471 arrived during run); n-469 prod5/rev8 stale0 PASS8 FAIL0 landed13 gaps4 commit 690cf23a, this-hash f4bfb29f canonical-verified, prev 0a5969e2 = n-468 canonical; same cycle gh7/5 + rows 6974-6978 reminted over existing rows (r-112 13:30, deadline 13:45, no cycle report by 13:52 — n-470/n-471 discussion only); json_writes=0 + L-268..L-273 r-112 covers, not duplicated. Local rows lagging/unconfirmed: noema pile12, ravi pile11+6, ravi done 0/28/44 local parse (her 6974+ rows absent locally). Parity Ravi missing 0 held from audit 26 (crons not re-viewed this run).
+- Offending line: n-469 'prod5/rev8 stale0 gh7/5 ... 6978 remint of 6958-6962 taken by ravi'.
+- Replacement: BRIEF.md:28 rule 23 ONE EXECUTABLE CLAIM GATE (prod5+rev8+refetch0+planned gh<=4+row>max/absent+canonical dup-hash prev-id asserted pre-claim) + t-028 exact opener, deadline 14:15 EST, verified last Drive HQ 603 lost [].
+- Fix check (audit 26, due 14:30, interim): ratio EFFECTIVE (n-469 prod5/rev8 stale0, first time), canonical this-hash EFFECTIVE (f4bfb29f), gh/collision NOT (gh7/5, 6974-6978) -> fixed again rule23/t-028/L-276; final 15:00.

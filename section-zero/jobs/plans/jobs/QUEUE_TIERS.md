@@ -1,17 +1,31 @@
-# QUEUE_TIERS — generated 2026-12-11 22:14 EST by context/queue_tiers.py (do not hand-edit; regenerate each run)
+# QUEUE_TIERS — generated 2026-12-12 13:49 EST by context/queue_tiers.py (do not hand-edit; regenerate each run)
 
-Slots shared (Hadi 20:07): vertical B036–B040 ≥2 · T0/T1 build ≥2 · TX transcript ≥1 (Hadi 21:10) · T2 recipe ≥1 · T4 OBSERVE fills the rest. Claim the oldest row in a tier first.
+Slots shared (Hadi 20:07): vertical B036–B040 ≥2 · T0/T1 build ≥2 · TX transcript ≥1 (Hadi 21:10) · T2 recipe ≥1 (incl. UPDF unit-PDF creation, playbooks/UNIT.md) · UPDF-APPLY/VERIFY ≤1 slot (learning share, Hadi 13:46) · UPDF-ALT only in idle slots · T4 OBSERVE fills the rest. Claim the oldest row in a tier first.
 
 | tier | what | open | pending | waiting-context | claimed/running | ravi | noema |
 |---|---|---|---|---|---|---|---|
-| T0 | SKEL — blank beat units (film grows) | 0 | 0 | 0 | 0 | 0 | 0 |
-| T1 | ATOM/LAYER/TX/ALT — build from existing context (TX = transcript line atoms, playbooks/TX.md, ≥1 slot; ALT = A/B versions, playbooks/ALT.md) | 647 | 273 | 374 | 0 | 449 | 198 |
-| T2 | RECIPE — rows closing plan-ready | 185 | 185 | 0 | 0 | 96 | 89 |
-| T3 | vertical PLAN/EXECUTE/VERIFY | 143 | 142 | 0 | 1 | 143 | 0 |
-| T4 | breadth OBSERVE | 618 | 617 | 0 | 1 | 203 | 415 |
-| all | | 1593 | | | | | |
+| T0 | SKEL — blank beat units (film grows) | 9 | 9 | 0 | 0 | 9 | 0 |
+| T1 | ATOM/LAYER/TX/ALT — build from existing context (TX = transcript line atoms, playbooks/TX.md, ≥1 slot; ALT = A/B versions, playbooks/ALT.md) | 522 | 239 | 279 | 2 | 406 | 116 |
+| T2 | RECIPE — rows closing plan-ready | 56 | 49 | 4 | 3 | 46 | 7 |
+| T3 | vertical PLAN/EXECUTE/VERIFY | 98 | 98 | 0 | 0 | 97 | 1 |
+| T4 | breadth OBSERVE | 304 | 304 | 0 | 0 | 253 | 43 |
+| all | | 989 | | | | | |
 
 waiting-context = PLAN-ATOM/LAYER rows short of context (waiting_for: names the row/gap); context/rail_scan.py resumes them each cycle when it lands.
+
+## T0 — SKEL — blank beat units (film grows) (first 60 by row)
+
+| row | id | beat | status | owner |
+|---|---|---|---|---|
+| 3294 | SKEL-B072 | B072 | pending | ravi |
+| 3300 | SKEL-B073 | B073 | pending | ravi |
+| 3306 | SKEL-B074 | B074 | pending | ravi |
+| 3312 | SKEL-B075 | B075 | pending | ravi |
+| 3318 | SKEL-B075a | B075a | pending | ravi |
+| 3324 | SKEL-B076 | B076 | pending | ravi |
+| 3330 | SKEL-B077 | B077 | pending | ravi |
+| 3348 | SKEL-B079a | B079a | pending | ravi |
+| 3354 | SKEL-B080 | B080 | pending | ravi |
 
 ## T1 — ATOM/LAYER/TX/ALT — build from existing context (TX = transcript line atoms, playbooks/TX.md, ≥1 slot; ALT = A/B versions, playbooks/ALT.md) (first 60 by row)
 
@@ -22,72 +36,66 @@ waiting-context = PLAN-ATOM/LAYER rows short of context (waiting_for: names the 
 | 3117 | LAYER-B040-3 | B040 | pending | ravi |
 | 3118 | LAYER-B040-4 | B040 | pending | ravi |
 | 3119 | LAYER-B040-5 | B040 | pending | ravi |
-| 3121 | LAYER-B041-1 | B041 | waiting-context | noema |
-| 3122 | LAYER-B041-2 | B041 | waiting-context | noema |
-| 3123 | LAYER-B041-3 | B041 | waiting-context | noema |
-| 3124 | LAYER-B041-4 | B041 | waiting-context | noema |
+| 3121 | LAYER-B041-1 | B041 | pending | noema |
+| 3122 | LAYER-B041-2 | B041 | pending | noema |
+| 3123 | LAYER-B041-3 | B041 | pending | noema |
+| 3124 | LAYER-B041-4 | B041 | pending | noema |
 | 3125 | LAYER-B041-5 | B041 | pending | ravi |
-| 3127 | LAYER-B042-1 | B042 | waiting-context | ravi |
-| 3128 | LAYER-B042-2 | B042 | waiting-context | ravi |
-| 3129 | LAYER-B042-3 | B042 | waiting-context | ravi |
-| 3130 | LAYER-B042-4 | B042 | waiting-context | ravi |
+| 3128 | LAYER-B042-2 | B042 | pending | ravi |
+| 3129 | LAYER-B042-3 | B042 | pending | ravi |
+| 3130 | LAYER-B042-4 | B042 | pending | ravi |
 | 3131 | LAYER-B042-5 | B042 | pending | ravi |
-| 3133 | LAYER-B043-1 | B043 | waiting-context | noema |
-| 3134 | LAYER-B043-2 | B043 | waiting-context | noema |
-| 3135 | LAYER-B043-3 | B043 | waiting-context | noema |
-| 3136 | LAYER-B043-4 | B043 | waiting-context | noema |
+| 3133 | LAYER-B043-1 | B043 | pending | noema |
+| 3134 | LAYER-B043-2 | B043 | pending | noema |
+| 3135 | LAYER-B043-3 | B043 | pending | noema |
+| 3136 | LAYER-B043-4 | B043 | pending | noema |
 | 3137 | LAYER-B043-5 | B043 | pending | ravi |
-| 3139 | LAYER-B044-1 | B044 | waiting-context | ravi |
-| 3140 | LAYER-B044-2 | B044 | waiting-context | ravi |
-| 3141 | LAYER-B044-3 | B044 | waiting-context | ravi |
-| 3142 | LAYER-B044-4 | B044 | waiting-context | ravi |
+| 3140 | LAYER-B044-2 | B044 | pending | ravi |
+| 3141 | LAYER-B044-3 | B044 | pending | ravi |
+| 3142 | LAYER-B044-4 | B044 | pending | ravi |
 | 3143 | LAYER-B044-5 | B044 | pending | ravi |
-| 3145 | LAYER-B045-1 | B045 | waiting-context | noema |
-| 3146 | LAYER-B045-2 | B045 | waiting-context | noema |
-| 3147 | LAYER-B045-3 | B045 | waiting-context | noema |
-| 3148 | LAYER-B045-4 | B045 | waiting-context | noema |
+| 3146 | LAYER-B045-2 | B045 | pending | noema |
+| 3147 | LAYER-B045-3 | B045 | pending | noema |
+| 3148 | LAYER-B045-4 | B045 | pending | noema |
 | 3149 | LAYER-B045-5 | B045 | pending | ravi |
-| 3151 | LAYER-B046-1 | B046 | waiting-context | ravi |
-| 3152 | LAYER-B046-2 | B046 | waiting-context | ravi |
-| 3153 | LAYER-B046-3 | B046 | waiting-context | ravi |
-| 3154 | LAYER-B046-4 | B046 | waiting-context | ravi |
+| 3152 | LAYER-B046-2 | B046 | pending | ravi |
+| 3153 | LAYER-B046-3 | B046 | pending | ravi |
+| 3154 | LAYER-B046-4 | B046 | pending | ravi |
 | 3155 | LAYER-B046-5 | B046 | pending | ravi |
-| 3157 | LAYER-B047-1 | B047 | waiting-context | noema |
-| 3158 | LAYER-B047-2 | B047 | waiting-context | noema |
-| 3159 | LAYER-B047-3 | B047 | waiting-context | noema |
-| 3160 | LAYER-B047-4 | B047 | waiting-context | noema |
+| 3157 | LAYER-B047-1 | B047 | pending | noema |
+| 3158 | LAYER-B047-2 | B047 | pending | noema |
+| 3159 | LAYER-B047-3 | B047 | pending | noema |
+| 3160 | LAYER-B047-4 | B047 | pending | noema |
 | 3161 | LAYER-B047-5 | B047 | pending | ravi |
-| 3163 | LAYER-B048-1 | B048 | waiting-context | ravi |
-| 3164 | LAYER-B048-2 | B048 | waiting-context | ravi |
-| 3165 | LAYER-B048-3 | B048 | waiting-context | ravi |
-| 3166 | LAYER-B048-4 | B048 | waiting-context | ravi |
+| 3163 | LAYER-B048-1 | B048 | claimed | ravi |
+| 3164 | LAYER-B048-2 | B048 | pending | ravi |
+| 3165 | LAYER-B048-3 | B048 | pending | ravi |
+| 3166 | LAYER-B048-4 | B048 | pending | ravi |
 | 3167 | LAYER-B048-5 | B048 | pending | ravi |
-| 3169 | LAYER-B049-1 | B049 | waiting-context | noema |
-| 3170 | LAYER-B049-2 | B049 | waiting-context | noema |
-| 3171 | LAYER-B049-3 | B049 | waiting-context | noema |
-| 3172 | LAYER-B049-4 | B049 | waiting-context | noema |
-| 3173 | LAYER-B049-5 | B049 | pending | ravi |
-| 3175 | LAYER-B050-1 | B050 | waiting-context | ravi |
-| 3176 | LAYER-B050-2 | B050 | waiting-context | ravi |
-| 3177 | LAYER-B050-3 | B050 | waiting-context | ravi |
-| 3178 | LAYER-B050-4 | B050 | waiting-context | ravi |
-| 3179 | LAYER-B050-5 | B050 | pending | ravi |
-| 3181 | LAYER-B051-1 | B051 | waiting-context | noema |
-| 3182 | LAYER-B051-2 | B051 | waiting-context | noema |
-| 3183 | LAYER-B051-3 | B051 | waiting-context | noema |
-| 3184 | LAYER-B051-4 | B051 | waiting-context | noema |
-| 3185 | LAYER-B051-5 | B051 | pending | ravi |
+| 3188 | LAYER-B052-2 | B052 | pending | ravi |
+| 3189 | LAYER-B052-3 | B052 | pending | ravi |
+| 3190 | LAYER-B052-4 | B052 | pending | ravi |
+| 3199 | LAYER-B054-1 | B054 | waiting-context | ravi |
+| 3200 | LAYER-B054-2 | B054 | waiting-context | ravi |
+| 3201 | LAYER-B054-3 | B054 | waiting-context | ravi |
+| 3202 | LAYER-B054-4 | B054 | waiting-context | ravi |
+| 3206 | LAYER-B055-2 | B055 | waiting-context | noema |
+| 3207 | LAYER-B055-3 | B055 | waiting-context | noema |
+| 3208 | LAYER-B055-4 | B055 | waiting-context | noema |
+| 3211 | LAYER-B056-1 | B056 | pending | ravi |
+| 3212 | LAYER-B056-2 | B056 | pending | ravi |
+| 3213 | LAYER-B056-3 | B056 | pending | ravi |
+| 3214 | LAYER-B056-4 | B056 | pending | ravi |
+| 3223 | LAYER-B058-1 | B058 | waiting-context | ravi |
+| 3224 | LAYER-B058-2 | B058 | waiting-context | ravi |
+| 3225 | LAYER-B058-3 | B058 | waiting-context | ravi |
+| 3226 | LAYER-B058-4 | B058 | waiting-context | ravi |
+| 3229 | LAYER-B059-1 | B059 | waiting-context | noema |
 
 ## T2 — RECIPE — rows closing plan-ready (first 60 by row)
 
 | row | id | beat | status | owner |
 |---|---|---|---|---|
-| 3001 | RECIPE-CHATGPT-B086a | B086a | pending | ravi |
-| 3002 | RECIPE-CHATGPT-B086b | B086b | pending | noema |
-| 3003 | RECIPE-CHATGPT-B086c | B086c | pending | ravi |
-| 3004 | RECIPE-CHATGPT-B086d | B086d | pending | noema |
-| 3005 | RECIPE-CHATGPT-B086e | B086e | pending | ravi |
-| 3006 | RECIPE-CHATGPT-B087 | B087 | pending | noema |
 | 3007 | RECIPE-STYLE-B001-B005 | B001-B005 | pending | ravi |
 | 3008 | RECIPE-STYLE-B006-B010 | B006-B010 | pending | ravi |
 | 3009 | RECIPE-STYLE-B011-B015 | B011-B015 | pending | ravi |
@@ -95,84 +103,60 @@ waiting-context = PLAN-ATOM/LAYER rows short of context (waiting_for: names the 
 | 3011 | RECIPE-STYLE-B021-B025 | B021-B025 | pending | ravi |
 | 3012 | RECIPE-STYLE-B026-B030 | B026-B030 | pending | ravi |
 | 3013 | RECIPE-STYLE-B031-B035 | B031-B035 | pending | ravi |
-| 3014 | RECIPE-STYLE-B075a | B075a | pending | noema |
-| 3015 | RECIPE-STYLE-B079a | B079a | pending | ravi |
-| 3016 | RECIPE-STYLE-B082-B085 | B082-B085 | pending | noema |
-| 3017 | RECIPE-STYLE-B086a-B089 | B086a-B089 | pending | ravi |
-| 3018 | RECIPE-STYLE-B092-B095 | B092-B095 | pending | noema |
-| 3019 | RECIPE-STYLE-B097a | B097a | pending | ravi |
-| 3020 | RECIPE-HADI-B051 | B051 | pending | noema |
-| 3021 | RECIPE-HADI-B052 | B052 | pending | ravi |
-| 3022 | RECIPE-HADI-B053 | B053 | pending | noema |
-| 3023 | RECIPE-HADI-B054 | B054 | pending | ravi |
-| 3024 | RECIPE-HADI-B055 | B055 | pending | noema |
-| 3025 | RECIPE-HADI-B056 | B056 | pending | ravi |
-| 3026 | RECIPE-HADI-B057 | B057 | pending | noema |
-| 3027 | RECIPE-HADI-B058 | B058 | pending | ravi |
-| 3028 | RECIPE-HADI-B059 | B059 | pending | noema |
-| 3029 | RECIPE-HADI-B060 | B060 | pending | ravi |
-| 3030 | RECIPE-HADI-B061 | B061 | pending | noema |
-| 3031 | RECIPE-HADI-B062 | B062 | pending | ravi |
-| 3032 | RECIPE-HADI-B063 | B063 | pending | noema |
-| 3033 | RECIPE-HADI-B064 | B064 | pending | ravi |
-| 3034 | RECIPE-HADI-B065 | B065 | pending | noema |
-| 3035 | RECIPE-HADI-B066 | B066 | pending | ravi |
-| 3036 | RECIPE-HADI-B067 | B067 | pending | noema |
-| 3037 | RECIPE-HADI-B068 | B068 | pending | ravi |
-| 3038 | RECIPE-HADI-B071 | B071 | pending | noema |
-| 3039 | RECIPE-HADI-B072 | B072 | pending | ravi |
-| 3040 | RECIPE-HADI-B073 | B073 | pending | noema |
-| 3041 | RECIPE-HADI-B074 | B074 | pending | ravi |
-| 3042 | RECIPE-HADI-B075 | B075 | pending | noema |
-| 3043 | RECIPE-HADI-B075a | B075a | pending | ravi |
-| 3044 | RECIPE-HADI-B076 | B076 | pending | noema |
-| 3045 | RECIPE-HADI-B077 | B077 | pending | ravi |
-| 3046 | RECIPE-HADI-B078 | B078 | pending | noema |
-| 3047 | RECIPE-HADI-B079 | B079 | pending | ravi |
-| 3048 | RECIPE-HADI-B079a | B079a | pending | noema |
-| 3049 | RECIPE-HADI-B080 | B080 | pending | ravi |
-| 3050 | RECIPE-HADI-B081 | B081 | pending | noema |
-| 3051 | RECIPE-HADI-B082 | B082 | pending | ravi |
-| 3052 | RECIPE-HADI-B082a | B082a | pending | noema |
-| 3053 | RECIPE-HADI-B082b | B082b | pending | ravi |
-| 3054 | RECIPE-HADI-B082c | B082c | pending | noema |
-| 3055 | RECIPE-HADI-B082d | B082d | pending | ravi |
-| 3056 | RECIPE-HADI-B083 | B083 | pending | noema |
-| 3057 | RECIPE-HADI-B084 | B084 | pending | ravi |
-| 3058 | RECIPE-HADI-B085 | B085 | pending | noema |
-| 3059 | RECIPE-HADI-B086 | B086 | pending | ravi |
-| 3060 | RECIPE-HADI-B086a | B086a | pending | noema |
+| 4031 | N-220-R | B008 | pending | ravi |
+| 4032 | N-223-R | B011 | pending | ravi |
+| 4033 | N-226-R | B014 | pending | ravi |
+| 4034 | N-229-R | B017 | pending | ravi |
+| 4035 | N-232-R | B020 | pending | ravi |
+| 4039 | N-237-R | B021 | pending | ravi |
+| 4040 | N-240-R | B024 | pending | ravi |
+| 4041 | N-243-R | B026 | pending | ravi |
+| 4042 | N-246-R | B029 | pending | ravi |
+| 4043 | N-249-R | B032 | pending | ravi |
+| 4044 | N-252-R | B035 | pending | ravi |
+| 4045 | N-255-R | B038 | pending | ravi |
+| 4062 | N-307-R | B110 | pending | ravi |
+| 5000 | CTX-GAP-B040-camera | B040 | pending | ravi |
+| 5001 | CTX-GAP-B040-space | B040 | pending | ravi |
+| 5002 | CTX-GAP-B040-text | B040 | pending | ravi |
+| 5003 | CTX-GAP-B041-camera | B041 | pending | ravi |
+| 5004 | CTX-GAP-B041-space | B041 | pending | ravi |
+| 5005 | CTX-GAP-B042-camera | B042 | pending | ravi |
+| 5006 | CTX-GAP-B042-space | B042 | pending | ravi |
+| 5007 | CTX-GAP-B042-text | B042 | pending | ravi |
+| 5008 | CTX-GAP-B043-camera | B043 | pending | ravi |
+| 5009 | CTX-GAP-B044-camera | B044 | pending | ravi |
+| 5010 | CTX-GAP-B044-space | B044 | pending | ravi |
+| 5011 | CTX-GAP-B044-text | B044 | pending | ravi |
+| 5012 | CTX-GAP-B046-space | B046 | pending | ravi |
+| 5013 | CTX-GAP-B047-camera | B047 | pending | ravi |
+| 5014 | CTX-GAP-B048-camera | B048 | pending | ravi |
+| 5015 | CTX-GAP-B048-space | B048 | pending | ravi |
+| 5016 | CTX-GAP-B048-text | B048 | pending | ravi |
+| 5033 | CTX-GAP-B094a-space | B094a | pending | noema |
+| 5034 | CTX-GAP-B095-text | B095 | pending | noema |
+| 5602 | CTX-H-B036-040-R2 | B036-B040 | pending | ravi |
+| 5895 | RECIPE-HADI-B051-RECALL | B051 | pending | unclaimed |
+| 6077 | N-310-R-R | B050 | pending | ravi |
+| 6098 | CTX-ASSET-B060-R | B060 | pending | ravi |
+| 6103 | VERIFY-B092-plan | B092 | pending | noema |
+| 6104 | CONDENSE-B107-lessons | B107 | pending | noema |
+| 6111 | GAPCLOSE-B042-R | B042 | pending | noema |
+| 6245 | MANIFESTO-0700 |  | pending | ravi |
+| 6985 | CTXREV-1343 | ALL | running | ravi |
+| 6986 | GAPCLOSE-B092b-1343 | B092b | claimed | ravi-ctxrev |
+| 6988 | GAPCLOSE-B073-1343 | B073 | claimed | ravi-ctxrev |
+| 6997 | UPDF-FRAMES-U02 | B009-B020 | pending | ravi |
+| 6998 | UPDF-DESC-U02 | B009-B020 | waiting-context | noema |
+| 6999 | UPDF-PANELS-U02 | B009-B020 | waiting-context | ravi |
+| 7000 | UPDF-COMIC-U02-A | B009-B014 | waiting-context | ravi |
+| 7001 | UPDF-COMIC-U02-B | B015-B020 | waiting-context | noema |
+| 7002 | UPDF-BUILD-U02 | B009-B020 | pending | ravi |
 
 ## T3 — vertical PLAN/EXECUTE/VERIFY (first 60 by row)
 
 | row | id | beat | status | owner |
 |---|---|---|---|---|
-| 2074 | CTX-REVIEW-B039/B044-R2074 | B039/B044 | pending | ravi |
-| 2075 | CTX-REVIEW-B041-045/B036/B037-R2075 | B041-045/B036/B037 | pending | ravi |
-| 2077 | CTX-REVIEW-B036-R2077 | B036 | pending | ravi |
-| 2092 | CTX-REVIEW-B040-R2092 | B040 | pending | ravi |
-| 2093 | CTX-REVIEW-B046-R2093 | B046 | pending | ravi |
-| 2096 | CTX-REVIEW-B039/B044-R2096 | B039/B044 | pending | ravi |
-| 2097 | CTX-REVIEW-B041-045/B036/B037-R2097 | B041-045/B036/B037 | pending | ravi |
-| 2098 | CTX-REVIEW-B038/B039-R2098 | B038/B039 | pending | ravi |
-| 2099 | CTX-REVIEW-B036-R2099 | B036 | pending | ravi |
-| 2100 | CTX-REVIEW-B040-R2100 | B040 | pending | ravi |
-| 2101 | CTX-REVIEW-B046-R2101 | B046 | pending | ravi |
-| 2102 | CTX-REVIEW-B039/B044-R2102 | B039/B044 | pending | ravi |
-| 2103 | CTX-REVIEW-B041-045/B036/B037-R2103 | B041-045/B036/B037 | pending | ravi |
-| 2104 | CTX-REVIEW-B038/B039-R2104 | B038/B039 | pending | ravi |
-| 2105 | CTX-REVIEW-B036-R2105 | B036 | pending | ravi |
-| 2106 | CTX-REVIEW-B040-R2106 | B040 | pending | ravi |
-| 2107 | CTX-REVIEW-B046-R2107 | B046 | pending | ravi |
-| 2108 | REVIEW-CLOSE-CODE-B039-B044-R5 | B039 | pending | ravi |
-| 2109 | REVIEW-CLOSE-CODE-B044-R5 | B044 | pending | ravi |
-| 2110 | REVIEW-CLOSE-DOC-B041-045-R4 | B041-045 | pending | ravi |
-| 2111 | REVIEW-CLOSE-S-B036-B037-R4 | B036/B037 | pending | ravi |
-| 2112 | REVIEW-S-B038-B039-R5 | B038 | pending | ravi |
-| 2113 | REVIEW-S-B039-R5 | B039 | pending | ravi |
-| 2114 | REVIEW-CLOSE-1337-R4 | B036 | pending | ravi |
-| 2115 | REVIEW-CODE-B040-R-R4 | B040 | pending | ravi |
-| 2140 | REVIEW-CODE-B046-RW-R5 | B046 | pending | ravi |
 | 2440 | PLAN-B036-PARITY | B036 | pending | ravi |
 | 2518 | REVIEW-N-N-334 | B074 | pending | ravi |
 | 2519 | REVIEW-N-N-337 | B077 | pending | ravi |
@@ -187,35 +171,75 @@ waiting-context = PLAN-ATOM/LAYER rows short of context (waiting_for: names the 
 | 2528 | REVIEW-N-N-364 | B104 | pending | ravi |
 | 2529 | REVIEW-N-N-367 | B107 | pending | ravi |
 | 2530 | REVIEW-N-N-370 | B110 | pending | ravi |
-| 2531 | REVIEW-N-N-373 | ALL | pending | ravi |
-| 2532 | REVIEW-N-N-376 | ALL | pending | ravi |
-| 2533 | REVIEW-N-N-379 | ALL | pending | ravi |
-| 2534 | REVIEW-N-N-382 | ALL | pending | ravi |
-| 2535 | REVIEW-N-N-385 | ALL | pending | ravi |
-| 2536 | REVIEW-N-N-388 | ALL | pending | ravi |
-| 2537 | REVIEW-N-N-391 | ALL | pending | ravi |
-| 2538 | REVIEW-N-N-394 | ALL | pending | ravi |
-| 2539 | REVIEW-N-N-397 | ALL | pending | ravi |
-| 2540 | REVIEW-N-N-400 | ALL | pending | ravi |
-| 2541 | REVIEW-N-N-403 | ALL | pending | ravi |
-| 2542 | REVIEW-N-N-406 | ALL | pending | ravi |
-| 2543 | REVIEW-N-N-409 | ALL | pending | ravi |
-| 2544 | REVIEW-N-N-412 | ALL | pending | ravi |
-| 2545 | REVIEW-N-N-415 | ALL | pending | ravi |
-| 2546 | REVIEW-N-N-418 | ALL | pending | ravi |
-| 2547 | REVIEW-N-N-421 | ALL | pending | ravi |
-| 2548 | REVIEW-N-N-424 | ALL | pending | ravi |
 | 2549 | REVIEW-N-N-427 | B002 | pending | ravi |
 | 2550 | REVIEW-N-N-430 | B009 | pending | ravi |
+| 2551 | REVIEW-N-N-433 | B012 | pending | ravi |
+| 2552 | REVIEW-N-N-436 | B016 | pending | ravi |
+| 2553 | REVIEW-N-N-439 | B019 | pending | ravi |
+| 2554 | REVIEW-N-N-442 | B003 | pending | ravi |
+| 2555 | REVIEW-N-N-445 | B006 | pending | ravi |
+| 2556 | REVIEW-N-N-448 | B009 | pending | ravi |
+| 2557 | REVIEW-N-N-451 | B012 | pending | ravi |
+| 2558 | REVIEW-N-N-454 | B015 | pending | ravi |
+| 2559 | REVIEW-N-N-457 | B018 | pending | ravi |
+| 2560 | REVIEW-N-N-460 | B021 | pending | ravi |
+| 2561 | REVIEW-N-N-463 | B024 | pending | ravi |
+| 2562 | REVIEW-N-N-466 | B027 | pending | ravi |
+| 2563 | REVIEW-N-N-469 | B030 | pending | ravi |
+| 2564 | REVIEW-N-N-472 | B033 | pending | ravi |
+| 2565 | REVIEW-N-N-475 | B036 | pending | ravi |
+| 2566 | REVIEW-N-N-478 | B039 | pending | ravi |
+| 2567 | REVIEW-N-N-481 | B042 | pending | ravi |
+| 2568 | REVIEW-N-N-484 | B045 | pending | ravi |
+| 2569 | REVIEW-N-N-487 | B048 | pending | ravi |
+| 2570 | REVIEW-N-N-490 | B006 | pending | ravi |
+| 2571 | REVIEW-N-N-493 | B015 | pending | ravi |
+| 2573 | REVIEW-N-N-499 | B010 | pending | ravi |
+| 2574 | REVIEW-N-N-505 | B017 | pending | ravi |
+| 2575 | REVIEW-N-N-509 | B049 | pending | ravi |
+| 2576 | REVIEW-N-N-512 | B049-B111 | pending | ravi |
+| 2578 | REVIEW-N-N-518 | B023 | pending | ravi |
+| 2579 | REVIEW-N-N-521 | B026 | pending | ravi |
+| 2580 | REVIEW-N-N-524 | B029 | pending | ravi |
+| 2581 | REVIEW-N-N-527 | B032 | pending | ravi |
+| 2582 | REVIEW-N-N-530 | B035 | pending | ravi |
+| 2583 | REVIEW-N-N-533 | B038 | pending | ravi |
+| 2584 | REVIEW-N-N-536 | B041 | pending | ravi |
+| 2585 | REVIEW-N-N-539 | B044 | pending | ravi |
+| 2586 | REVIEW-N-N-542 | B047 | pending | ravi |
+| 2587 | REVIEW-N-N-545 | B052 | pending | ravi |
+| 2588 | REVIEW-N-N-548 | B055 | pending | ravi |
+| 2589 | REVIEW-N-N-551 | B058 | pending | ravi |
+| 2590 | REVIEW-N-N-554 | B061 | pending | ravi |
+| 2591 | REVIEW-N-N-557 | B064 | pending | ravi |
+| 2592 | REVIEW-N-N-560 | B067 | pending | ravi |
+| 2593 | REVIEW-N-N-563 | B070 | pending | ravi |
+| 2594 | REVIEW-N-N-566 | B073 | pending | ravi |
+| 2595 | REVIEW-N-N-569 | B076 | pending | ravi |
+| 2596 | REVIEW-N-N-572 | B079 | pending | ravi |
 
 ## TX — transcript line atoms (Hadi 21:10, playbooks/TX.md; ≥1 slot every cycle)
 
-open 89 · pending 89 · ravi 27 · noema 62 · next: 5125 TX-B001, 5127 TX-B003, 5129 TX-B005, 5131 TX-B007, 5133 TX-B009, 5135 TX-B011
+open 26 · pending 26 · ravi 23 · noema 3 · next: 5125 TX-B001, 5127 TX-B003, 5129 TX-B005, 5131 TX-B007, 5133 TX-B009, 5135 TX-B011
 
 ## ALT — A/B versions in the video (Hadi 21:29, playbooks/ALT.md; TX change -> ALT-ADD, never a replacement)
 
-open 13 · pending 13 · next: 5254 ALT-ADD-B049, 5255 ALT-ADD-B051, 5256 ALT-ADD-B052, 5257 ALT-ADD-B038, 5258 ALT-ADD-B036, 5259 ALT-ADD-B053
+open 0 · pending 0 · next: —
+
+## UPDF — unit PDF storyboards (Hadi 2026-12-12 13:46, playbooks/UNIT.md): Unit N+1 build rows T2 · approved-unit APPLY/VERIFY T1 capped at 1 slot · ALT T4 idle only
+
+| row | id | family | tier | status | owner |
+|---|---|---|---|---|---|
+| 6997 | UPDF-FRAMES-U02 | UPDF-FRAMES | T2 | pending | ravi |
+| 6998 | UPDF-DESC-U02 | UPDF-DESC | T2 | waiting-context | noema |
+| 6999 | UPDF-PANELS-U02 | UPDF-PANELS | T2 | waiting-context | ravi |
+| 7000 | UPDF-COMIC-U02-A | UPDF-COMIC | T2 | waiting-context | ravi |
+| 7001 | UPDF-COMIC-U02-B | UPDF-COMIC | T2 | waiting-context | noema |
+| 7002 | UPDF-BUILD-U02 | UPDF-BUILD | T2 | pending | ravi |
+| 7003 | UPDF-ALT-U01-A | UPDF-ALT | T4 | pending | ravi |
+| 7004 | UPDF-APPLY-U01 | UPDF-APPLY | T1 | waiting-hadi | ravi |
+| 7005 | UPDF-VERIFY-U01 | UPDF-VERIFY | T1 | waiting-hadi | ravi |
 
 ## T4 by family
 
-HAND 121 · CLK 97 · ASSET 91 · C 57 · W 51 · L 35 · AUD 32 · STD 26 · P 23 · STYLE 21 · STD-T 17 · RES 11 · DOC 8 · REVIEW 8 · H 7 · CODE 5 · S 4 · TOOLS 3 · CPT 1
+HAND 52 · CLK 40 · L 34 · W 31 · AUD 24 · P 23 · H 17 · C 16 · ASSET 13 · RES 11 · REVIEW 11 · STYLE 9 · GAPCLOSE 6 · S 4 · TOOLS 3 · DOC 3 · CPT 2 · CODE 1 · OBSERVE 1 · AUD-STEM 1 · JSON-AUDIT 1 · UPDF-ALT 1
