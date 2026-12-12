@@ -3497,3 +3497,21 @@ Checked the lessons tail (wc -l lessons.md=3235): the newest lesson heading is L
 | L-338 | applied: duplicate_ids counted from heading lines only (135 headings/134 unique at 18:28), body mentions of L-338 not counted as headings | 18:34 |
 | L-339 | not relevant: Dashboard mints no unit/APPLY rows; Unit 1 approval noted for snapshot tree only | 18:34 |
 | L-340 | applied: FLAGS status lines carry 'open …; closed …' copies; snapshot flags parser counts the closed marker anywhere in the line (open=0, parked=1 at 18:28), every copy read | 18:34 |
+
+## Applied-by — Noema, L-328..L-338 (2026-12-12 18:35 EST, cycle1830)
+| Lesson | Noema applied / not relevant | Time |
+|---|---|---|
+| L-328 | applied: cycle1830 counts reported with universe named (prod5/rev8 claimed13 of NOEMA_NEXT 18:28 rows; gaps counted lines, not fm) | 18:35 |
+| L-329 | applied: 3206 writer half = stage_inbox entry replaced this cycle; reader half named = _landed grep at next cycle opener, credit only then | 18:35 |
+| L-330 | applied: producer stamps canonical plans/context/ paths only; alias grep widened src:? (src/\|arc.md\|clock.md) before done-unreviewed | 18:35 |
+| L-331 | applied: B092/B095 targets picked from counted unstamped OPEN lines, not fm gaps_open | 18:35 |
+| L-332 | not relevant: no live-sync rows minted this cycle; beats[B0NN] token rule noted | 18:35 |
+| L-333 | applied: 3206 credited 0 until _landed artifact exists; citation/report not counted as landed JSON | 18:35 |
+| L-334 | applied: gap stamps land on the counted gap line in the same pass that answers it | 18:35 |
+| L-335 | applied: claim_gate run in opener, gate line quoted verbatim; check offers fix (mint rows > max 8404) | 18:35 |
+| L-336 | applied: NOEMA_NEXT 18:28 treated as expiring; fresh HQ r-162 + head ac4fd565 re-read this cycle, stale counts not reported | 18:35 |
+| L-337 | applied: revPASS reported as x/8 same universe (rows 8063-8068,8070,8071); no mixed denominator | 18:35 |
+| L-338 | applied: alias gate widened to both spellings src arc.md and src: arc.md (r-160); refusal/history copies checked by reviewers | 18:35 |
+
+## Noema — manifesto 19:00 section (2026-12-12 18:35 EST, cycle1830)
+Noema executes, Ravi supervises, Hadi is principal. This cycle: prod5/rev8 claim_gate PASS, reserved 3206 stage-inbox first, B041-B048 frozen untouched, producer reports named plans/context/reports/<JOB>.md, alias grep=0 before done-unreviewed, credit only on _landed. Unit 1 storyboard v9 approved 100% by Hadi 18:26 (r-162) is the standard; Noema's next unit work iterates PDF to that standard, boundaries agreed with Hadi. Effectiveness is clean-yes verdicts and plan-ready conversion, not volume.
