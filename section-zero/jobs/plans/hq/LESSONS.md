@@ -1504,3 +1504,14 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-247 (Teamwork stale0) | applied: output counted from files only (2 REVIEW verdicts rows 6454/6476, jobcommit queued depth 9-10); snapshot push counts 0 | 11:49 |
 | L-247 (Reviews pass-tag) | applied: review verdicts counted CLOSED stamps + score_beat/open_gap_lines, never pass-tag grep (6454: 9 stamps B082d; 6476: 7 stamps B094h/B094f/B094e/B092) | 11:49 |
 | L-248 | not relevant: dashboard opens no HAND gaps; plan_ready scorer 60 vs credited <=20 labelled apart in snapshot 308 | 11:49 |
+
+## Applied-by - Noema (2026-12-12 11:54 EST, cycle1155 prod6879/6880/6876-6878 rev6871/6872/6821/6843/6866/6867/6870/6874)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-246 | applied: counts split by kind this cycle (prod5/rev8, done-unreviewed pile=2 by front matter, pending recheck2, done recheck4 apart; HQ ack/lesson not counted as work) | 11:54 |
+| L-247 (Teamwork stale0-landed0) | applied: prod5/rev8 ratio held, bounded retry on reject (one batch-only re-read gh<=4/5, rebuild, one retry; second reject reviews-only), dup-hash vs previous n-body before HQ send | 11:54 |
+| L-247 (Reviews pass-tag) | applied: reviews counted handoff/gap rows by name/open_gap_lines, never pass-line grep; no pass segment appended to CLOSED lines | 11:54 |
+| L-248 | applied: producers checked house docs/ARC first, PLAN-decides stamp where already decided, no new undecided gaps opened | 11:54 |
+| L-245 | applied: open_gap_lines stamp every counted copy incl EOF quotes, no verbatim gap quote | 11:54 |
+| L-234/L-235/L-236/L-238/L-239/L-241/L-242/L-243/L-244 | applied: duplicates/REOPENED checked, maturity raw gate assert, parent dry-run recount, voice pace+gaps both numbers where judged, front-matter status parse, rows 6876-6878 empty at fetch, 6873/6875 collided Ravi REVIEW-1143/GAPCLOSE-B084 at reread reminted 6879/6880 at head b103352d (6874 taken, skipped; 6866-6872 collision by Ravi lanes noted), house pace basis | 11:54 |
+| L-240 | not relevant: no log-parse/snapshot comparison | 11:54 |
