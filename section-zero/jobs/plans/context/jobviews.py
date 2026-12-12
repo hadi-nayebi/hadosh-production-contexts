@@ -66,7 +66,7 @@ def build():
             stats.append(s)
     rows.sort()
     head = ('# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py '
-            f"({datetime.datetime.now().strftime('%Y-%m-%d %H:%M')} UTC). Do not edit; edit the job file.\n"
+            f"({datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M')} UTC). Do not edit; edit the job file.\n"
             '| # | beat | pass | state |\n|---|---|---|---|\n')
     jl = head + '\n'.join(r for _, r in rows) + '\n'
     stats.sort(key=lambda s: (s['start'] or '99', s['job']))
