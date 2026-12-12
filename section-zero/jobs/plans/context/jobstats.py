@@ -32,7 +32,8 @@ C = collections.Counter
 res = {'total': len(jobs),
        'status': dict(C(j.get('status') for j in jobs)),
        'stage': dict(C(j.get('stage') for j in jobs)),
-       'owner': dict(C((j.get('owner') or 'none') for j in jobs if j.get('status') not in ('pending','skipped','duplicate','deferred','waiting-context'))),
+       # owner counts ALL jobs (50/50 split check); empty 'owner:' parses as {} -> 'none'
+       'owner': dict(C((j.get('owner') if isinstance(j.get('owner'), str) and j.get('owner') else 'none') for j in jobs)),
        }
 # Hadi 20:18 atomic rail: PLAN-ATOM jobs short of context wait (status waiting-context, waiting_for: <row>) and resume when the row lands
 res['waiting_context'] = sum(1 for j in jobs if j.get('status') == 'waiting-context')

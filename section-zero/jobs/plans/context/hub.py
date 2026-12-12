@@ -62,6 +62,9 @@ TEXT = ('.md', '.json', '.csv', '.txt', '.yaml', '.yml')
 def refresh():
     sys.path.insert(0, os.path.expanduser('~/workspace/custom-connectors/custom.github-pat/bin'))
     import gh
+    try:
+        import ghbudget; ghbudget.install('hub')   # FIX-2235: hub 6 calls/h of the 60/h reader budget
+    except Exception: pass
     calls = [0]
 
     def get(path):
@@ -216,7 +219,15 @@ def build():
     w(f'`{JB}`, folder `{PRE}` ([open]({GH}/tree/{JB}/{PRE.rstrip("/")})). Local copy: `~/workspace/section-zero/polish/plans/`.')
     w('')
     w(f'- Beat files: **{len(main_files)}** + {len(alt_files)} alternates — `context/<BEAT>.md`, one per beat, every job appends there')
-    w(f'- Jobs: **{len(J)}** files — done {st.get("done", 0)} · to review {st.get("done-unreviewed", 0)} · running {st.get("running", 0) + st.get("claimed", 0)} · pending {st.get("pending", 0)} · deferred {st.get("deferred", 0)}')
+    # CONVERGE-2235: list EVERY status so buckets sum to the total (was omitting
+    # waiting-context/skipped/machine-checked/duplicate/waiting-hadi = 601 files).
+    _labels = {'done': 'done', 'done-unreviewed': 'to review'}
+    _parts = [f'{_labels.get(k, k)} {st[k]}' for k in
+              ('done', 'done-unreviewed', 'running', 'claimed', 'pending', 'deferred')
+              if st.get(k)]
+    _parts += [f'{k} {st[k]}' for k in sorted(st)
+               if k not in ('done', 'done-unreviewed', 'running', 'claimed', 'pending', 'deferred')]
+    w(f'- Jobs: **{len(J)}** files — ' + ' · '.join(_parts))
     w(f'- Ready to plan: **{plan_ready} / {len(main_files)}** beats · average completeness {avg}%')
     w(f'- Noema findings folded in: {noema_beats} beat files have a `## NOEMA` section (raw, unreviewed)')
     noema_only = merge.get('muse/sz-noema-ctx', {}).get('only_here', '?')

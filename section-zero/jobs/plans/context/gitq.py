@@ -7,7 +7,7 @@ Queue file: plans/context/gitq/QUEUE.jsonl, one JSON object per line:
   {"ts": epoch, "job_id": "CTX-W-B036", "msg": "...", "author": "ravi", "files": ["context/B036.md", ...]}
 files are paths relative to plans/. The pusher reads file CONTENT at push time (latest state wins).
 """
-import os, json, time, fcntl, contextlib
+import os, json, time, fcntl, contextlib, hashlib
 
 L = os.path.expanduser('~/workspace/section-zero/polish/plans/')
 QD = L + 'context/gitq/'
@@ -34,12 +34,35 @@ def rel(p):
     return os.path.relpath(p, base)
 
 
+def _key(job_id, msg, files):
+    # Idempotency key: same job + same message + same file CONTENTS = same commit.
+    # (2026-12-11 22:32 TLDR: TX-B089/B093/B094a/B094c/B092a each landed twice with
+    # identical messages ~4 min apart; enqueue had no dedupe, burning GitHub quota.)
+    h = hashlib.sha1()
+    for r in files:
+        h.update(r.encode()); h.update(b'\0')
+        try: h.update(open(L + r, 'rb').read())
+        except OSError: pass
+        h.update(b'\0')
+    return hashlib.sha1(f'{job_id}\0{msg}\0{h.hexdigest()}'.encode()).hexdigest()
+
 def enqueue(job_id, msg, author, files):
     e = {'ts': time.time(), 'job_id': job_id, 'msg': msg, 'author': author,
          'files': sorted({rel(f) for f in files})}
+    e['key'] = _key(job_id, msg, e['files'])
+    recent = QD + 'RECENT.keys'
     with locked():
+        seen = set()
+        if os.path.exists(recent):
+            seen = {l.strip() for l in open(recent) if l.strip()}
+        if e['key'] in seen:
+            e['deduped'] = True
+            return e
         with open(QUEUE, 'a') as f:
             f.write(json.dumps(e) + '\n')
+        keys = list(seen)[-499:] + [e['key']]
+        with open(recent, 'w') as f:
+            f.write('\n'.join(keys) + '\n')
     return e
 
 

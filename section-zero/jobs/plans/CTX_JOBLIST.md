@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 02:38 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 03:44 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -1630,7 +1630,7 @@
 | 1630 | B025 | ASSET | pending (12:51 HQ order) |
 | 1631 | B026 | ASSET | done-partial 21:35 CTX-ASSET-B026 |
 | 1632 | B027 | ASSET | pending (12:51 HQ order) |
-| 1633 | B028 | ASSET | done-partial 21:36 CTX-ASSET-B028 |
+| 1633 | B028 | ASSET | done 21:55 CTX-ASSET-B028 |
 | 1634 | B029 | ASSET | pending (12:51 HQ order) |
 | 1635 | B030 | ASSET | done-partial 21:36 CTX-ASSET-B030 |
 | 1636 | B031 | ASSET | pending (12:51 HQ order) |
@@ -1644,7 +1644,7 @@
 | 1644 | B054 | ASSET | done 21:36 CTX-ASSET-B054 |
 | 1645 | B055 | ASSET | pending (12:51 HQ order) |
 | 1646 | B056 | ASSET | done 21:37 CTX-ASSET-B056 |
-| 1647 | B057 | ASSET | done-partial 21:38 CTX-ASSET-B057 |
+| 1647 | B057 | ASSET | done 21:43 CTX-ASSET-B057 |
 | 1648 | B058 | ASSET | pending (12:51 HQ order) |
 | 1649 | B059 | ASSET | pending (12:51 HQ order) |
 | 1650 | B060 | ASSET | pending (12:51 HQ order) |
@@ -1717,7 +1717,7 @@
 | 1717 | B037>B038 | HAND | pending (12:51 HQ order) |
 | 1718 | B038>B039 | HAND | pending (12:51 HQ order) |
 | 1719 | B039>B040 | HAND | pending (12:51 HQ order) |
-| 1720 | B040>B041 | HAND | pending (12:51 HQ order) |
+| 1720 | B040>B041 | HAND | done 22:13 CTX-HAND-B040>B041 |
 | 1721 | B001>B002 | HAND | pending (12:51 HQ order) |
 | 1722 | B002>B003 | HAND | pending (12:51 HQ order) |
 | 1723 | B003>B004 | HAND | pending (12:51 HQ order) |
@@ -1871,7 +1871,7 @@
 | 1871 | B034 | L | pending (12:51 HQ order, missing row) |
 | 1872 | B035 | L | pending (12:51 HQ order, missing row) |
 | 1873 | B040 | L | deferred 18:20 CTX-L-B040 |
-| 1874 | B001 | CLK | done-partial 21:38 CTX-CLK-B001 |
+| 1874 | B001 | CLK | done 21:52 CTX-CLK-B001 |
 | 1875 | B002 | CLK | pending (12:51 HQ order, missing row) |
 | 1876 | B003 | CLK | pending (12:51 HQ order, missing row) |
 | 1877 | B004 | CLK | pending (12:51 HQ order, missing row) |
@@ -1887,25 +1887,25 @@
 | 1887 | B014 | CLK | pending (12:51 HQ order, missing row) |
 | 1888 | B015 | CLK | pending (12:51 HQ order, missing row) |
 | 1889 | B016 | CLK | pending (12:51 HQ order, missing row) |
-| 1890 | B017 | CLK | pending (12:51 HQ order, missing row) |
-| 1891 | B018 | CLK | pending (12:51 HQ order, missing row) |
-| 1892 | B019 | CLK | pending (12:51 HQ order, missing row) |
-| 1893 | B020 | CLK | pending (12:51 HQ order, missing row) |
-| 1894 | B021 | CLK | pending (12:51 HQ order, missing row) |
+| 1890 | B017 | CLK | done 21:43 CTX-CLK-B017 |
+| 1891 | B018 | CLK | done 21:50 CTX-CLK-B018 |
+| 1892 | B019 | CLK | done 21:47 CTX-CLK-B019 |
+| 1893 | B020 | CLK | done 21:49 CTX-CLK-B020 |
+| 1894 | B021 | CLK | done 21:50 CTX-CLK-B021 |
 | 1895 | B022 | CLK | pending (12:51 HQ order, missing row) |
-| 1896 | B023 | CLK | pending (12:51 HQ order, missing row) |
+| 1896 | B023 | CLK | done 21:56 CTX-CLK-B023 |
 | 1897 | B024 | CLK | pending (12:51 HQ order, missing row) |
-| 1898 | B025 | CLK | pending (12:51 HQ order, missing row) |
+| 1898 | B025 | CLK | done 21:56 CTX-CLK-B025 |
 | 1899 | B026 | CLK | pending (12:51 HQ order, missing row) |
-| 1900 | B027 | CLK | pending (12:51 HQ order, missing row) |
+| 1900 | B027 | CLK | done 21:57 CTX-CLK-B027 |
 | 1901 | B028 | CLK | pending (12:51 HQ order, missing row) |
-| 1902 | B029 | CLK | pending (12:51 HQ order, missing row) |
+| 1902 | B029 | CLK | done 21:58 CTX-CLK-B029 |
 | 1903 | B030 | CLK | pending (12:51 HQ order, missing row) |
-| 1904 | B031 | CLK | pending (12:51 HQ order, missing row) |
+| 1904 | B031 | CLK | done 22:00 CTX-CLK-B031 |
 | 1905 | B032 | CLK | pending (12:51 HQ order, missing row) |
 | 1906 | B033 | CLK | pending (12:51 HQ order, missing row) |
 | 1907 | B034 | CLK | pending (12:51 HQ order, missing row) |
-| 1908 | B035 | CLK | pending (12:51 HQ order, missing row) |
+| 1908 | B035 | CLK | done 21:59 CTX-CLK-B035 |
 | 1909 | B051 | CLK | pending (12:51 HQ order, missing row) |
 | 1910 | B052 | CLK | pending (12:51 HQ order, missing row) |
 | 1911 | B053 | CLK | pending (12:51 HQ order, missing row) |
@@ -2144,10 +2144,10 @@
 | 2150 | B010 | STD | done 19:41 STD-B010 |
 | 2151 | B011 | STD | done 20:37 STD-B011 |
 | 2152 | B012 | STD | done 20:42 STD-B012 |
-| 2153 | B013 | STD | pending 15:26 STD-B013 |
-| 2154 | B014 | STD | pending 15:26 STD-B014 |
-| 2155 | B015 | STD | pending 15:26 STD-B015 |
-| 2156 | B016 | STD | pending 15:26 STD-B016 |
+| 2153 | B013 | STD | done 21:40 STD-B013 |
+| 2154 | B014 | STD | done 21:42 STD-B014 |
+| 2155 | B015 | STD | done 22:39 STD-B015 |
+| 2156 | B016 | STD | done 22:37 STD-B016 |
 | 2157 | B017 | STD | pending 15:26 STD-B017 |
 | 2158 | B018 | STD | pending 15:26 STD-B018 |
 | 2159 | B019 | STD | pending 15:26 STD-B019 |
@@ -3438,67 +3438,67 @@
 | 5101 | ALL-BRANCH | LAYERED | done-partial 20:30 LAYERED-BRANCH-NEXT |
 | 5102 | ALL-BRANCH | ADMIN | done-partial 20:31 BRANCHES-2025 |
 | 5103 | ALL | TOOLS | done-partial 20:36 CONVERGE-2035 |
-| 5104 | SKEL-b040-045 | VERIFY-ATOM | done-partial 21:37 VERIFY-SKEL-b040-045 |
-| 5105 | SKEL-b046-050 | VERIFY-ATOM | done-partial 21:36 VERIFY-SKEL-b046-050 |
-| 5106 | SKEL-b051-055 | VERIFY-ATOM | done-partial 21:37 VERIFY-SKEL-b051-055 |
-| 5107 | SKEL-b056-060 | VERIFY-ATOM | done-partial 21:38 VERIFY-SKEL-b056-060 |
-| 5108 | SKEL-b061-065 | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b061-065 (B061, B062, B063, B064, B065). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b061-065.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
-| 5109 | SKEL-b066-071 | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b066-071 (B066, B067, B068, B071). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b066-071.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
-| 5110 | SKEL-b072-075a | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b072-075a (B072, B073, B074, B075, B075a). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b072-075a.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
-| 5111 | SKEL-b076-080 | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b076-080 (B076, B077, B078, B079, B079a, B080). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b076-080.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
-| 5112 | SKEL-b081-082d | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b081-082d (B081, B082, B082a, B082b, B082c, B082d). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b081-082d.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
-| 5113 | SKEL-b083-086a | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b083-086a (B083, B084, B085, B086, B086a). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b083-086a.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
-| 5114 | SKEL-b086b-087 | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b086b-087 (B086b, B086c, B086d, B086e, B087). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b086b-087.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
-| 5115 | SKEL-b088-092b | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b088-092b (B088, B089, B092, B092a, B092b). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b088-092b.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
-| 5116 | SKEL-b093-094d | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b093-094d (B093, B094, B094a, B094b, B094c, B094d). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b093-094d.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
-| 5117 | SKEL-b094e-094j | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b094e-094j (B094e, B094f, B094g, B094h, B094i, B094j). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b094e-094j.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
-| 5118 | SKEL-b095-099 | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b095-099 (B095, B096, B097, B097a, B099). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b095-099.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
-| 5119 | SKEL-b102-109 | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b102-109 (B102, B105, B106, B107, B108, B109). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b102-109.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
+| 5104 | SKEL-b040-045 | VERIFY-ATOM | machine-checked 22:00 VERIFY-SKEL-b040-045 |
+| 5105 | SKEL-b046-050 | VERIFY-ATOM | machine-checked 22:00 VERIFY-SKEL-b046-050 |
+| 5106 | SKEL-b051-055 | VERIFY-ATOM | machine-checked 22:00 VERIFY-SKEL-b051-055 |
+| 5107 | SKEL-b056-060 | VERIFY-ATOM | machine-checked 22:00 VERIFY-SKEL-b056-060 |
+| 5108 | SKEL-b061-065 | VERIFY-ATOM | machine-checked 22:00 VERIFY-SKEL-b061-065 |
+| 5109 | SKEL-b066-071 | VERIFY-ATOM | machine-checked 22:00 VERIFY-SKEL-b066-071 |
+| 5110 | SKEL-b072-075a | VERIFY-ATOM | machine-checked 22:00 VERIFY-SKEL-b072-075a |
+| 5111 | SKEL-b076-080 | VERIFY-ATOM | machine-checked 22:00 VERIFY-SKEL-b076-080 |
+| 5112 | SKEL-b081-082d | VERIFY-ATOM | machine-checked 22:00 VERIFY-SKEL-b081-082d |
+| 5113 | SKEL-b083-086a | VERIFY-ATOM | machine-checked 22:00 VERIFY-SKEL-b083-086a |
+| 5114 | SKEL-b086b-087 | VERIFY-ATOM | machine-checked 22:00 VERIFY-SKEL-b086b-087 |
+| 5115 | SKEL-b088-092b | VERIFY-ATOM | machine-checked 22:00 VERIFY-SKEL-b088-092b |
+| 5116 | SKEL-b093-094d | VERIFY-ATOM | machine-checked 22:00 VERIFY-SKEL-b093-094d |
+| 5117 | SKEL-b094e-094j | VERIFY-ATOM | machine-checked 22:00 VERIFY-SKEL-b094e-094j |
+| 5118 | SKEL-b095-099 | VERIFY-ATOM | machine-checked 22:00 VERIFY-SKEL-b095-099 |
+| 5119 | SKEL-b102-109 | VERIFY-ATOM | machine-checked 22:00 VERIFY-SKEL-b102-109 |
 | 5120 | ALL-SKEL | LAYERED | done-partial 21:19 LAYERED-SKEL-PUSH |
 | 5121 | B052-B055 | DOC | done-partial 20:47 CTX-DOC-B052-B055 |
-| 5122 | B038 | EXECUTE | done-partial 21:40 EXEC-B038-PARITY |
+| 5122 | B038 | EXECUTE | done 21:40 EXEC-B038-PARITY |
 | 5123 | ALL | ADMIN | done-partial 21:00 MANIFESTO-2100 |
 | 5124 | ALL | TOOLS | done-partial 21:08 CONVERGE-2105 |
 | 5125 | B001 | TX | pending 2026-12-11 21:13 TX-B001 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5126 | B002 | TX | done-partial 21:36 TX-B002 |
+| 5126 | B002 | TX | done 22:30 TX-B002 |
 | 5127 | B003 | TX | pending 2026-12-11 21:13 TX-B003 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5128 | B004 | TX | done-partial 21:36 TX-B004 |
+| 5128 | B004 | TX | done 21:39 TX-B004 |
 | 5129 | B005 | TX | pending 2026-12-11 21:13 TX-B005 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5130 | B006 | TX | done-partial 21:36 TX-B006 |
+| 5130 | B006 | TX | done 22:31 TX-B006 |
 | 5131 | B007 | TX | pending 2026-12-11 21:13 TX-B007 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5132 | B008 | TX | done-partial 7 EST TX-B008 |
+| 5132 | B008 | TX | done 1 EST TX-B008 |
 | 5133 | B009 | TX | pending 2026-12-11 21:13 TX-B009 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5134 | B010 | TX | done-partial 21:38 TX-B010 |
+| 5134 | B010 | TX | done 21:53 TX-B010 |
 | 5135 | B011 | TX | pending 2026-12-11 21:13 TX-B011 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5136 | B012 | TX | pending 2026-12-11 21:13 TX-B012 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5136 | B012 | TX | done 22:31 TX-B012 |
 | 5137 | B013 | TX | pending 2026-12-11 21:13 TX-B013 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5138 | B014 | TX | pending 2026-12-11 21:13 TX-B014 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5138 | B014 | TX | done 22:31 TX-B014 |
 | 5139 | B015 | TX | pending 2026-12-11 21:13 TX-B015 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5140 | B016 | TX | pending 2026-12-11 21:13 TX-B016 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5140 | B016 | TX | done 21:43 TX-B016 |
 | 5141 | B017 | TX | pending 2026-12-11 21:13 TX-B017 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5142 | B018 | TX | pending 2026-12-11 21:13 TX-B018 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5142 | B018 | TX | done 21:43 TX-B018 |
 | 5143 | B019 | TX | pending 2026-12-11 21:13 TX-B019 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5144 | B020 | TX | pending 2026-12-11 21:13 TX-B020 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5144 | B020 | TX | done 21:44 TX-B020 |
 | 5145 | B021 | TX | pending 2026-12-11 21:13 TX-B021 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5146 | B022 | TX | pending 2026-12-11 21:13 TX-B022 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5146 | B022 | TX | done 21:46 TX-B022 |
 | 5147 | B023 | TX | pending 2026-12-11 21:13 TX-B023 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5148 | B024 | TX | pending 2026-12-11 21:13 TX-B024 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5148 | B024 | TX | done 21:51 TX-B024 |
 | 5149 | B025 | TX | pending 2026-12-11 21:13 TX-B025 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5150 | B026 | TX | pending 2026-12-11 21:13 TX-B026 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5150 | B026 | TX | done 22:31 TX-B026 (re-review: new_facts=2 duplicates=2 effective=yes, ALT 5418 verified) |
 | 5151 | B027 | TX | pending 2026-12-11 21:13 TX-B027 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5152 | B028 | TX | pending 2026-12-11 21:13 TX-B028 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5152 | B028 | TX | done 21:49 TX-B028 |
 | 5153 | B029 | TX | pending 2026-12-11 21:13 TX-B029 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5154 | B030 | TX | pending 2026-12-11 21:13 TX-B030 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5154 | B030 | TX | done 22:32 TX-B030 |
 | 5155 | B031 | TX | pending 2026-12-11 21:13 TX-B031 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5156 | B032 | TX | pending 2026-12-11 21:13 TX-B032 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5156 | B032 | TX | done 22:21 TX-B032 |
 | 5157 | B033 | TX | pending 2026-12-11 21:13 TX-B033 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5158 | B034 | TX | pending 2026-12-11 21:13 TX-B034 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5158 | B034 | TX | done 22:22 TX-B034 |
 | 5159 | B035 | TX | pending 2026-12-11 21:13 TX-B035 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5160 | B036 | TX | pending 2026-12-11 21:13 TX-B036 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5160 | B036 | TX | done 22:32 TX-B036 |
 | 5161 | B037 | TX | pending 2026-12-11 21:13 TX-B037 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5162 | B038 | TX | pending 2026-12-11 21:13 TX-B038 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5162 | B038 | TX | done 22:01 TX-B038 |
 | 5163 | B039 | TX | pending 2026-12-11 21:13 TX-B039 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5164 | B040 | TX | pending 2026-12-11 21:13 TX-B040 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5164 | B040 | TX | done 22:29 TX-B040 |
 | 5165 | B041 | TX | pending 2026-12-11 21:13 TX-B041 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
 | 5166 | B042 | TX | pending 2026-12-11 21:13 TX-B042 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
 | 5167 | B043 | TX | pending 2026-12-11 21:13 TX-B043 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
@@ -3507,81 +3507,222 @@
 | 5170 | B046 | TX | pending 2026-12-11 21:13 TX-B046 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
 | 5171 | B047 | TX | pending 2026-12-11 21:13 TX-B047 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
 | 5172 | B048 | TX | pending 2026-12-11 21:13 TX-B048 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5173 | B049 | TX | pending 2026-12-11 21:13 TX-B049 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5174 | B050 | TX | pending 2026-12-11 21:13 TX-B050 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5175 | B051 | TX | pending 2026-12-11 21:13 TX-B051 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5176 | B052 | TX | pending 2026-12-11 21:13 TX-B052 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5177 | B053 | TX | pending 2026-12-11 21:13 TX-B053 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5178 | B054 | TX | pending 2026-12-11 21:13 TX-B054 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5179 | B055 | TX | pending 2026-12-11 21:13 TX-B055 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5180 | B056 | TX | pending 2026-12-11 21:13 TX-B056 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5173 | B049 | TX | done 21:55 TX-B049 |
+| 5174 | B050 | TX | done 22:20 TX-B050 |
+| 5175 | B051 | TX | done 22:00 TX-B051 |
+| 5176 | B052 | TX | done 22:03 TX-B052 |
+| 5177 | B053 | TX | done 22:01 TX-B053 |
+| 5178 | B054 | TX | done 22:01 TX-B054 |
+| 5179 | B055 | TX | done 22:03 TX-B055 |
+| 5180 | B056 | TX | done 22:09 TX-B056 |
 | 5181 | B057 | TX | pending 2026-12-11 21:13 TX-B057 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5182 | B058 | TX | pending 2026-12-11 21:13 TX-B058 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5182 | B058 | TX | done 22:03 TX-B058 |
 | 5183 | B059 | TX | pending 2026-12-11 21:13 TX-B059 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5184 | B060 | TX | pending 2026-12-11 21:13 TX-B060 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5184 | B060 | TX | done 22:03 TX-B060 |
 | 5185 | B061 | TX | pending 2026-12-11 21:13 TX-B061 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5186 | B062 | TX | pending 2026-12-11 21:13 TX-B062 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5186 | B062 | TX | done 22:04 TX-B062 |
 | 5187 | B063 | TX | pending 2026-12-11 21:13 TX-B063 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5188 | B064 | TX | pending 2026-12-11 21:13 TX-B064 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5188 | B064 | TX | done 22:04 TX-B064 |
 | 5189 | B065 | TX | pending 2026-12-11 21:13 TX-B065 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5190 | B066 | TX | pending 2026-12-11 21:13 TX-B066 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5190 | B066 | TX | done 22:07 TX-B066 |
 | 5191 | B067 | TX | pending 2026-12-11 21:13 TX-B067 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5192 | B068 | TX | pending 2026-12-11 21:13 TX-B068 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5192 | B068 | TX | done 22:08 TX-B068 |
 | 5193 | B071 | TX | pending 2026-12-11 21:13 TX-B071 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5194 | B072 | TX | pending 2026-12-11 21:13 TX-B072 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5194 | B072 | TX | done 22:05 TX-B072 |
 | 5195 | B073 | TX | pending 2026-12-11 21:13 TX-B073 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5196 | B074 | TX | pending 2026-12-11 21:13 TX-B074 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5196 | B074 | TX | done 22:18 TX-B074 |
 | 5197 | B075 | TX | pending 2026-12-11 21:13 TX-B075 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5198 | B075a | TX | pending 2026-12-11 21:13 TX-B075a (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5198 | B075a | TX | done 22:18 TX-B075a |
 | 5199 | B076 | TX | pending 2026-12-11 21:13 TX-B076 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5200 | B077 | TX | pending 2026-12-11 21:13 TX-B077 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5200 | B077 | TX | done 22:18 TX-B077 (reviewed effective yes; see review block in front matter) |
 | 5201 | B078 | TX | pending 2026-12-11 21:13 TX-B078 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5202 | B079 | TX | pending 2026-12-11 21:13 TX-B079 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5202 | B079 | TX | done 22:18 TX-B079 |
 | 5203 | B079a | TX | pending 2026-12-11 21:13 TX-B079a (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5204 | B080 | TX | pending 2026-12-11 21:13 TX-B080 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5204 | B080 | TX | done 22:19 TX-B080 |
 | 5205 | B081 | TX | pending 2026-12-11 21:13 TX-B081 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5206 | B082 | TX | pending 2026-12-11 21:13 TX-B082 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5206 | B082 | TX | done 22:20 TX-B082 |
 | 5207 | B082a | TX | pending 2026-12-11 21:13 TX-B082a (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5208 | B082b | TX | pending 2026-12-11 21:13 TX-B082b (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5208 | B082b | TX | done 22:21 TX-B082b |
 | 5209 | B082c | TX | pending 2026-12-11 21:13 TX-B082c (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5210 | B082d | TX | pending 2026-12-11 21:13 TX-B082d (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5210 | B082d | TX | done 22:21 TX-B082d |
 | 5211 | B083 | TX | pending 2026-12-11 21:13 TX-B083 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5212 | B084 | TX | pending 2026-12-11 21:13 TX-B084 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5212 | B084 | TX | done 22:21 TX-B084 |
 | 5213 | B085 | TX | pending 2026-12-11 21:13 TX-B085 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5214 | B086 | TX | pending 2026-12-11 21:13 TX-B086 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5214 | B086 | TX | done 22:22 TX-B086 |
 | 5215 | B086a | TX | pending 2026-12-11 21:13 TX-B086a (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5216 | B086b | TX | pending 2026-12-11 21:13 TX-B086b (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5216 | B086b | TX | done 22:21 TX-B086b |
 | 5217 | B086c | TX | pending 2026-12-11 21:13 TX-B086c (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5218 | B086d | TX | pending 2026-12-11 21:13 TX-B086d (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5218 | B086d | TX | done 22:22 TX-B086d |
 | 5219 | B086e | TX | pending 2026-12-11 21:13 TX-B086e (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5220 | B087 | TX | pending 2026-12-11 21:13 TX-B087 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5220 | B087 | TX | done 22:23 TX-B087 |
 | 5221 | B088 | TX | pending 2026-12-11 21:13 TX-B088 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5222 | B089 | TX | pending 2026-12-11 21:13 TX-B089 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5222 | B089 | TX | done 22:24 TX-B089 (reviewed REVIEW-TX-B089: effective yes, 5 ok/1 wrong caption count, new 2, dup 0) |
 | 5223 | B092 | TX | pending 2026-12-11 21:13 TX-B092 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5224 | B092a | TX | pending 2026-12-11 21:13 TX-B092a (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5224 | B092a | TX | done 22:24 TX-B092a (reviewed REVIEW-TX-B092a: effective yes, ok 6 wrong 0, new 2 dup 2, ALT-ADD-B092a row 5396 real) |
 | 5225 | B092b | TX | pending 2026-12-11 21:13 TX-B092b (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5226 | B093 | TX | pending 2026-12-11 21:13 TX-B093 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5226 | B093 | TX | done 22:24 TX-B093 |
 | 5227 | B094 | TX | pending 2026-12-11 21:13 TX-B094 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5228 | B094a | TX | pending 2026-12-11 21:13 TX-B094a (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5228 | B094a | TX | done 22:24 TX-B094a |
 | 5229 | B094b | TX | pending 2026-12-11 21:13 TX-B094b (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5230 | B094c | TX | pending 2026-12-11 21:13 TX-B094c (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5230 | B094c | TX | done 22:24 TX-B094c |
 | 5231 | B094d | TX | pending 2026-12-11 21:13 TX-B094d (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5232 | B094e | TX | pending 2026-12-11 21:13 TX-B094e (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5232 | B094e | TX | done 22:25 TX-B094e |
 | 5233 | B094f | TX | pending 2026-12-11 21:13 TX-B094f (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5234 | B094g | TX | pending 2026-12-11 21:13 TX-B094g (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5234 | B094g | TX | done 22:25 TX-B094g |
 | 5235 | B094h | TX | pending 2026-12-11 21:13 TX-B094h (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5236 | B094i | TX | pending 2026-12-11 21:13 TX-B094i (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5236 | B094i | TX | done 22:26 TX-B094i |
 | 5237 | B094j | TX | pending 2026-12-11 21:13 TX-B094j (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5238 | B095 | TX | pending 2026-12-11 21:13 TX-B095 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5238 | B095 | TX | done 22:28 TX-B095 |
 | 5239 | B096 | TX | pending 2026-12-11 21:13 TX-B096 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5240 | B097 | TX | pending 2026-12-11 21:13 TX-B097 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5240 | B097 | TX | done 22:27 TX-B097 |
 | 5241 | B097a | TX | pending 2026-12-11 21:13 TX-B097a (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5242 | B099 | TX | pending 2026-12-11 21:13 TX-B099 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5242 | B099 | TX | done 22:27 TX-B099 |
 | 5243 | B102 | TX | pending 2026-12-11 21:13 TX-B102 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5244 | B105 | TX | pending 2026-12-11 21:13 TX-B105 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5244 | B105 | TX | done 22:28 TX-B105 |
 | 5245 | B106 | TX | pending 2026-12-11 21:13 TX-B106 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
-| 5246 | B107 | TX | pending 2026-12-11 21:13 TX-B107 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5246 | B107 | TX | done 22:27 TX-B107 |
 | 5247 | B108 | TX | pending 2026-12-11 21:14 TX-B108 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
 | 5248 | B109 | TX | pending 2026-12-11 21:14 TX-B109 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
 | 5249 | ALL | TOOLS | done-partial 21:15 TX-SETUP |
 | 5250 | ALL | TOOLS | done-partial 21:17 NOEMA-SYNC |
+| 5251 | ALL | TOOLS | done-partial 21:38 CONVERGE-2135 |
+| 5252 | B039 | EXECUTE | done-partial 22:14 EXEC-B039-PARITY |
+| 5253 | ALL | REVIEW | done-partial 21:37 CTXREV-2137 |
+| 5254 | B049 | ALT | done-partial 22:37 ALT-ADD-B049 |
+| 5255 | B051 | ALT | done 22:39 ALT-ADD-B051 |
+| 5256 | B052 | ALT | done 22:40 ALT-ADD-B052 |
+| 5257 | B038 | ALT | done-partial 22:41 ALT-ADD-B038 |
+| 5258 | B036 | ALT | done 22:37 ALT-ADD-B036 |
+| 5259 | B053 | ALT | done-partial 22:39 ALT-ADD-B053 |
+| 5260 | B056 | ALT | done-partial 22:41 ALT-ADD-B056 |
+| 5261 | B055 | ALT | done-partial 22:41 ALT-ADD-B055 |
+| 5262 | B060 | ALT | done-partial 22:41 ALT-ADD-B060 |
+| 5263 | ALL | ADMIN | done-partial 22:00 MANIFESTO-2200 |
+| 5264 | B062 | ALT | done-partial 22:41 ALT-ADD-B062 |
+| 5265 | B064 | ALT | done-partial 22:42 ALT-ADD-B064 |
+| 5266 | ALL | SETUP | done 3 EST RUNTIME-2201 |
+| 5267 | B066 | ALT | done-partial 22:43 ALT-ADD-B066 |
+| 5299 | SKEL-b040-109 | SETUP | done-partial 22:05 SKEL-FIX-SETUP |
+| 5300 | B040 | SKEL-FIX | done 22:12 SKEL-FIX-B040 |
+| 5301 | B041 | SKEL-FIX | done 22:14 SKEL-FIX-B041 |
+| 5302 | B042 | SKEL-FIX | done 22:15 SKEL-FIX-B042 |
+| 5303 | B043 | SKEL-FIX | done 22:20 SKEL-FIX-B043 |
+| 5304 | B044 | SKEL-FIX | done 22:26 SKEL-FIX-B044 (reviewed; B044->B045 gap owed SKEL-FIX-B045) |
+| 5305 | B045 | SKEL-FIX | done 22:32 SKEL-FIX-B045 (reviewed effective: gap 0.650 closed locally, ready-to-land exact, true pace 5.54 caveat; landing after 22:48 owed) |
+| 5306 | B046 | SKEL-FIX | done 22:35 SKEL-FIX-B046 (reviewed effective: gap 0.650 closed locally, pace 5.07/5.37 both counts, ready-to-land exact after B045; landing after 22:48 + ear owed) |
+| 5307 | B048 | SKEL-FIX | pending 22:05 SKEL-FIX-MUSIC-B048 |
+| 5308 | B048 | SKEL-FIX | pending 22:05 SKEL-FIX-B048 |
+| 5309 | B050 | SKEL-FIX | pending 22:05 SKEL-FIX-B050 |
+| 5310 | B051 | SKEL-FIX | pending 22:05 SKEL-FIX-B051 |
+| 5311 | B052 | SKEL-FIX | pending 22:05 SKEL-FIX-B052 |
+| 5312 | B053 | SKEL-FIX | pending 22:05 SKEL-FIX-B053 |
+| 5313 | B054 | SKEL-FIX | pending 22:05 SKEL-FIX-B054 |
+| 5314 | B056 | SKEL-FIX | pending 22:05 SKEL-FIX-B056 |
+| 5315 | B057 | SKEL-FIX | pending 22:05 SKEL-FIX-B057 |
+| 5316 | B058 | SKEL-FIX | pending 22:05 SKEL-FIX-B058 |
+| 5317 | B060 | SKEL-FIX | pending 22:05 SKEL-FIX-B060 |
+| 5318 | B061 | SKEL-FIX | pending 22:05 SKEL-FIX-B061 |
+| 5319 | B062 | SKEL-FIX | pending 22:05 SKEL-FIX-B062 |
+| 5320 | B063 | SKEL-FIX | pending 22:05 SKEL-FIX-B063 |
+| 5321 | B065 | SKEL-FIX | pending 22:05 SKEL-FIX-B065 |
+| 5322 | B066 | SKEL-FIX | pending 22:05 SKEL-FIX-B066 |
+| 5323 | B067 | SKEL-FIX | pending 22:05 SKEL-FIX-B067 |
+| 5324 | B068 | SKEL-FIX | pending 22:05 SKEL-FIX-B068 |
+| 5325 | B071 | SKEL-FIX | pending 22:05 SKEL-FIX-B071 |
+| 5326 | B073 | SKEL-FIX | pending 22:05 SKEL-FIX-B073 |
+| 5327 | B074 | SKEL-FIX | pending 22:05 SKEL-FIX-B074 |
+| 5328 | B075a | SKEL-FIX | pending 22:05 SKEL-FIX-B075a |
+| 5329 | B077 | SKEL-FIX | pending 22:05 SKEL-FIX-B077 |
+| 5330 | B078 | SKEL-FIX | pending 22:05 SKEL-FIX-MUSIC-B078 |
+| 5331 | B078 | SKEL-FIX | pending 22:05 SKEL-FIX-B078 |
+| 5332 | B079 | SKEL-FIX | pending 22:05 SKEL-FIX-B079 |
+| 5333 | B079a | SKEL-FIX | pending 22:05 SKEL-FIX-B079a |
+| 5334 | B080 | SKEL-FIX | pending 22:05 SKEL-FIX-B080 |
+| 5335 | B081 | SKEL-FIX | pending 22:05 SKEL-FIX-B081 |
+| 5336 | B082 | SKEL-FIX | pending 22:05 SKEL-FIX-B082 |
+| 5337 | B082a | SKEL-FIX | pending 22:05 SKEL-FIX-B082a |
+| 5338 | B082b | SKEL-FIX | pending 22:05 SKEL-FIX-B082b |
+| 5339 | B082c | SKEL-FIX | pending 22:05 SKEL-FIX-B082c |
+| 5340 | B083 | SKEL-FIX | pending 22:05 SKEL-FIX-B083 |
+| 5341 | B084 | SKEL-FIX | pending 22:05 SKEL-FIX-B084 |
+| 5342 | B086 | SKEL-FIX | pending 22:05 SKEL-FIX-MUSIC-B086 |
+| 5343 | B086b | SKEL-FIX | pending 22:05 SKEL-FIX-B086b |
+| 5344 | B086c | SKEL-FIX | pending 22:05 SKEL-FIX-B086c |
+| 5345 | B086d | SKEL-FIX | pending 22:05 SKEL-FIX-B086d |
+| 5346 | B086e | SKEL-FIX | pending 22:05 SKEL-FIX-B086e |
+| 5347 | B087 | SKEL-FIX | pending 22:05 SKEL-FIX-MUSIC-B087 |
+| 5348 | B088 | SKEL-FIX | pending 22:05 SKEL-FIX-B088 |
+| 5349 | B089 | SKEL-FIX | pending 22:05 SKEL-FIX-B089 |
+| 5350 | B092 | SKEL-FIX | pending 22:05 SKEL-FIX-B092 |
+| 5351 | B092a | SKEL-FIX | pending 22:05 SKEL-FIX-B092a |
+| 5352 | B092b | SKEL-FIX | pending 22:05 SKEL-FIX-B092b |
+| 5353 | B094 | SKEL-FIX | pending 22:05 SKEL-FIX-B094 |
+| 5354 | B094d | SKEL-FIX | pending 22:05 SKEL-FIX-B094d |
+| 5355 | B094e | SKEL-FIX | pending 22:05 SKEL-FIX-B094e |
+| 5356 | B094f | SKEL-FIX | pending 22:05 SKEL-FIX-B094f |
+| 5357 | B094g | SKEL-FIX | pending 22:05 SKEL-FIX-B094g |
+| 5358 | B097 | SKEL-FIX | pending 22:05 SKEL-FIX-B097 |
+| 5359 | B097a | SKEL-FIX | pending 22:05 SKEL-FIX-B097a |
+| 5360 | B107 | SKEL-FIX | pending 22:05 SKEL-FIX-B107 |
+| 5361 | B108 | SKEL-FIX | pending 22:05 SKEL-FIX-B108 |
+| 5362 | B109 | SKEL-FIX | pending 22:05 SKEL-FIX-B109 |
+| 5363 | B036 | SKEL-FIX | pending 22:05 SKEL-FIX-MUSIC-240 |
+| 5364 | ALL | TOOLS | done-partial 22:07 CONVERGE-2205 |
+| 5365 | B049 | CPT | done 22:09 CTX-CONCEPT-B049 |
+| 5366 | B068 | ALT | done-partial 22:44 ALT-ADD-B068 |
+| 5367 | B039 | EXECUTE | done 22:18 EXEC-B039-PARITY-R |
+| 5368 | B050 | CPT | done 22:11 CTX-CONCEPT-B050 |
+| 5369 | B049 | HAND | done 22:11 CTX-HANDOFF-B049 |
+| 5370 | B050 | HAND | done 22:13 CTX-HANDOFF-B050 |
+| 5371 | B043 | HAND | done 22:14 CTX-HANDOFF-B043 |
+| 5372 | B042 | HAND | done 22:15 CTX-HANDOFF-B042 |
+| 5373 | B046 | HAND | done 22:15 CTX-HANDOFF-B046 |
+| 5374 | B044 | HAND | done 22:15 CTX-HANDOFF-B044 |
+| 5375 | ALL | ALT | done-partial 22:20 ALT-FORK |
+| 5376 | B040 | ALT | done-partial 22:20 ALT-ADD-B040 |
+| 5377 | B040 | ALT | waiting-hadi 2026-12-11 22:14 ALT-SELECT-alt-b040: Hadi picks A ("Let’s keep a picture of this pattern, too.") or B ("Let’s take another picture of this pattern.") in the video (player Keep buttons write ?pick=alt-b040:<a|b>). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. |
+| 5378 | B045 | HAND | done 22:16 CTX-HANDOFF-B045 |
+| 5379 | B048 | HAND | done 22:16 CTX-HANDOFF-B048 |
+| 5380 | B047 | HAND | done 22:16 CTX-HANDOFF-B047 |
+| 5381 | B046 | C | done 22:18 CTX-CUT-B046 |
+| 5382 | B074 | ALT | pending 2026-12-11 22:16 ALT-ADD-B074 (from TX-B074 row 5196; playbook plans/playbooks/ALT.md) |
+| 5383 | B077 | ALT | pending 2026-12-11 22:17 ALT-ADD-B077 (from TX-B077 row 5200; playbook plans/playbooks/ALT.md) |
+| 5384 | B079 | ALT | pending 2026-12-11 22:17 ALT-ADD-B079 (from TX-B079 row 5202; playbook plans/playbooks/ALT.md) |
+| 5385 | B082b | ALT | pending 2026-12-11 22:18 ALT-ADD-B082b (from TX-B082b row 5208; playbook plans/playbooks/ALT.md) |
+| 5386 | B082 | ALT | pending 2026-12-11 22:20 ALT-ADD-B082 (from TX-B082 row 5206; playbook plans/playbooks/ALT.md; created by reviewer — collision fix: worker claimed row 5385 but 5385.md is ALT-ADD-B082b, so this row was missing) |
+| 5387 | B082d | ALT | pending 2026-12-11 22:19 ALT-ADD-B082d (from TX-B082d row 5210; playbook plans/playbooks/ALT.md) |
+| 5388 | B084 | ALT | pending 2026-12-11 22:20 ALT-ADD-B084 (from TX-B084 row 5212; playbook plans/playbooks/ALT.md) |
+| 5389 | B086b | ALT | pending 2026-12-11 22:20 ALT-ADD-B086b (from TX-B086b row 5216; playbook plans/playbooks/ALT.md) |
+| 5390 | B086 | ALT | pending 2026-12-11 22:20 ALT-ADD-B086 (from TX-B086 row 5214; playbook plans/playbooks/ALT.md) |
+| 5391 | B032 | ALT | done 22:38 ALT-ADD-B032 |
+| 5392 | B034 | ALT | done 22:38 ALT-ADD-B034 |
+| 5393 | B086d | ALT | pending 2026-12-11 22:21 ALT-ADD-B086d (from TX-B086d row 5218; playbook plans/playbooks/ALT.md) |
+| 5394 | B087 | ALT | pending 2026-12-11 22:22 ALT-ADD-B087 (from TX-B087 row 5220; playbook plans/playbooks/ALT.md) |
+| 5395 | B089 | ALT | pending 2026-12-11 22:22 ALT-ADD-B089 (from TX-B089 row 5222; playbook plans/playbooks/ALT.md) |
+| 5396 | B092a | ALT | pending 2026-12-11 22:22 ALT-ADD-B092a (from TX-B092a row 5224; playbook plans/playbooks/ALT.md) |
+| 5397 | B093 | ALT | pending 2026-12-11 22:22 ALT-ADD-B093 (from TX-B093 row 5226; playbook plans/playbooks/ALT.md) |
+| 5398 | B094a | ALT | pending 2026-12-11 22:23 ALT-ADD-B094a (from TX-B094a row 5228; playbook plans/playbooks/ALT.md) |
+| 5399 | B094c | ALT | pending 2026-12-11 22:23 ALT-ADD-B094c (from TX-B094c row 5230; playbook plans/playbooks/ALT.md) |
+| 5400 | B094e | ALT | pending 2026-12-11 22:24 ALT-ADD-B094e (from TX-B094e row 5232; playbook plans/playbooks/ALT.md) |
+| 5401 | B094g | ALT | pending 2026-12-11 22:24 ALT-ADD-B094g (from TX-B094g row 5234; playbook plans/playbooks/ALT.md) |
+| 5402 | B094i | ALT | pending 2026-12-11 22:25 ALT-ADD-B094i (from TX-B094i row 5236; playbook plans/playbooks/ALT.md) |
+| 5403 | B054 | SKEL-FIX | pending 22:25 EST SKEL-FIX-B054-WORDS |
+| 5404 | B073 | SKEL-FIX | pending 22:25 EST SKEL-FIX-B073-WORDS |
+| 5405 | B082b | SKEL-FIX | pending 22:25 EST SKEL-FIX-B082b-WORDS |
+| 5406 | B086a | SKEL-FIX | pending 22:25 EST SKEL-FIX-B086a-WORDS |
+| 5407 | B094f | SKEL-FIX | pending 22:25 EST SKEL-FIX-B094f-WORDS |
+| 5408 | B094j | SKEL-FIX | pending 22:25 EST SKEL-FIX-B094j-WORDS |
+| 5409 | B040-B109 | VERIFY-SKEL | done-partial 22:25 EST SKEL-ASR |
+| 5410 | B097 | ALT | pending 2026-12-11 22:26 ALT-ADD-B097 (from TX-B097 row 5240; playbook plans/playbooks/ALT.md) |
+| 5411 | B095 | ALT | pending 2026-12-11 22:27 ALT-ADD-B095 (from TX-B095 row 5238; playbook plans/playbooks/ALT.md) |
+| 5412 | B099 | ALT | pending 2026-12-11 22:26 ALT-ADD-B099 (from TX-B099 row 5242; playbook plans/playbooks/ALT.md) |
+| 5413 | B105 | ALT | pending 2026-12-11 22:27 ALT-ADD-B105 (from TX-B105 row 5244; playbook plans/playbooks/ALT.md) |
+| 5414 | B016 | ALT | done 22:34 ALT-ADD-B016 |
+| 5415 | B018 | ALT | done 22:34 ALT-ADD-B018 |
+| 5416 | B020 | ALT | done 22:35 ALT-ADD-B020 |
+| 5417 | B045 | FIX | pending 2026-12-11 22:27 FIX-ORPHAN-WORKER-2227 (TLDR Lens 6) |
+| 5418 | B026 | ALT | done 22:36 ALT-ADD-B026 |
+| 5419 | B024 | ALT | done 22:42 ALT-ADD-B024 (reviewed; local-prep scope, landing owed) |
+| 5420 | B022 | ALT | done 22:36 ALT-ADD-B022 |
+| 5421 | B028 | ALT | done 22:35 ALT-ADD-B028 |
+| 5422 |  | FIX | done-partial 22:47 FIXR-2155-3 |

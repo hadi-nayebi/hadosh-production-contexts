@@ -231,6 +231,10 @@ Each plan (plans/B0xx-0yy.md) states pass, fail or n/a for each line, with the t
 **Narration speed (§13)**
 - [ ] Running rate 110–140 wpm over ≥30 s window (flag >170); speech 140–170 wpm; voice 4.8–5.4 syl/s; density ≤75%; new term ≤140 wpm + ≥0.6 s pause (`narration_census.py`, NARRATION.md).
 
+**Colour + emphasis (§14)**
+- [ ] Categorical ≤6 target / ≤8 hard per frame; 1 accent hue per unit; colour never alone (label/shape/position or lightness ≥3:1); meaningful graphics ≥3:1 vs adjacent bg; dim context opacity 0.25–0.45, 1 highlighted group; palette hex/opacity in JSON (`colour_census.py`, COLOUR.md).
+Load: `plans/knowledge/COLOUR.md` — check categorical count, accent count, colour-alone, graphic contrast, dim opacity; measure by colour_census.py + JSON opacity values.
+
 **Timing estimate:** use only category medians (n, IQR) from tldr/STATS.md; write "no measurement" otherwise.
 
 ---

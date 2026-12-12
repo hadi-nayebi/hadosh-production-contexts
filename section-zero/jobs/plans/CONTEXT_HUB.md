@@ -1,13 +1,13 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-11 22:05 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-11 22:05 EST.
+Updated 2026-12-11 22:36 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-11 22:05 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **124** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **3673** files — done 431 · to review 290 · running 1 · pending 1219 · deferred 1132
-- Ready to plan: **5 / 124** beats · average completeness 37.4%
+- Jobs: **3731** files — done 491 · to review 289 · pending 1218 · deferred 1132 · duplicate 10 · machine-checked 16 · skipped 200 · waiting-context 374 · waiting-hadi 1
+- Ready to plan: **5 / 124** beats · average completeness 38.6%
 - Noema findings folded in: 102 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
 - Video edits never happen here: EXECUTE jobs work on `muse/sz-next`; only Ravi fast-forwards `muse/section-zero-polish` (live).
@@ -85,23 +85,23 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
-| 1 | Opening | B001–B008 | 8/8 | 41 | 0 | 24 | CTX-CLK-B001 (21:52) |
-| 2 | 1D | B009–B020 | 12/12 | 34 | 0 | 73 | TX-B010 (21:53) |
-| 3 | 2D | B021–B035 | 15/15 | 41 | 0 | 126 | CTX-CLK-B031 (22:00) |
-| 4 | 3D | B036–B048 | 13/13 | 76 | 5 | 150 | TX-B038 (22:01) |
-| 5 | Computer · local space | B049–B051 | 3/3 | 52 | 0 | 21 | TX-B051 (22:00) |
+| 1 | Opening | B001–B008 | 8/8 | 41 | 0 | 24 | TX-B006 (22:31) |
+| 2 | 1D | B009–B020 | 12/12 | 34 | 0 | 73 | ALT-ADD-B020 (22:35) |
+| 3 | 2D | B021–B035 | 15/15 | 41 | 0 | 126 | ALT-ADD-B026 (22:36) |
+| 4 | 3D | B036–B048 | 13/13 | 84 | 5 | 155 | SKEL-ASR (03:25) |
+| 5 | Computer · local space | B049–B051 | 3/3 | 67 | 0 | 21 | TX-B050 (22:20) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 48 | 0 | 3 | TX-B052 (22:03) |
 | 7 | Boatness | B055–B055 | 1/1 | 44 | 0 | 0 | TX-B055 (22:03) |
-| 8 | Back to local space · purpose | B056–B064 | 9/9 | 32 | 0 | 40 | TX-B064 (22:04) |
-| 9 | House tour | B065–B077 | 12/12 | 31 | 0 | 66 | TX-B072 (22:05) |
-| 10 | Sphere | B078–B082c | 9/9 | 31 | 0 | 16 | SKEL-B082c (21:18) |
-| 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 11 | 0 | 1 | SKEL-B082d (21:18) |
-| 12 | Language space | B083–B094 | 17/17 | 24 | 0 | 32 | SKEL-B094 (21:18) |
-| 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 36 | 0 | 22 | SKEL-B094d (21:18) |
-| 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 20 | 0 | 21 | SKEL-B094j (21:18) |
-| 15 | Directions keep producing | B095–B102 | 6/6 | 24 | 0 | 5 | SKEL-B102 (21:18) |
-| 16 | Stay inside → Attention | B105–B108 | 4/4 | 33 | 0 | 8 | CTX-C-B108 (21:19) |
-| 17 | Prediction | B109–B109 | 1/1 | 33 | 0 | 0 | SKEL-B109 (21:18) |
+| 8 | Back to local space · purpose | B056–B064 | 9/9 | 32 | 0 | 40 | TX-B056 (22:09) |
+| 9 | House tour | B065–B077 | 12/12 | 31 | 0 | 66 | TX-B077 (22:18) |
+| 10 | Sphere | B078–B082c | 9/9 | 31 | 0 | 16 | TX-B082b (22:21) |
+| 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 11 | 0 | 1 | TX-B082d (22:21) |
+| 12 | Language space | B083–B094 | 17/17 | 24 | 0 | 32 | TX-B093 (22:24) |
+| 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 36 | 0 | 22 | TX-B094c (22:24) |
+| 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 20 | 0 | 21 | TX-B094i (22:26) |
+| 15 | Directions keep producing | B095–B102 | 6/6 | 24 | 0 | 5 | TX-B095 (22:28) |
+| 16 | Stay inside → Attention | B105–B108 | 4/4 | 33 | 0 | 8 | TX-B105 (22:28) |
+| 17 | Prediction | B109–B109 | 1/1 | 33 | 0 | 0 | SKEL-ASR (03:25) |
 
 ARC v2 (22 steps, ending expanded) is a draft until Hadi answers the runtime question.
 
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-11 22:05 EST):
 
 Recently finished locally:
 
-- 22:05 TX-B072 (B072, done)
-- 22:05 TX-B068 (B068, done-unreviewed)
-- 22:05 SKEL-FIX-SETUP (SKEL-b040-109, done-unreviewed)
-- 22:04 TX-B062 (B062, done)
-- 22:04 TX-B064 (B064, done)
-- 22:03 RUNTIME-2201 (ALL, done)
-- 22:03 TX-B052 (B052, done)
-- 22:03 TX-B055 (B055, done)
-- 22:03 TX-B058 (B058, done)
-- 22:03 TX-B060 (B060, done)
+- 03:25 SKEL-ASR (B040-B109, done-unreviewed)
+- 22:36 ALT-ADD-B026 (B026, done)
+- 22:35 SKEL-FIX-B046 (B046, done)
+- 22:35 ALT-ADD-B020 (B020, done)
+- 22:35 ALT-ADD-B028 (B028, done)
+- 22:34 ALT-ADD-B016 (B016, done)
+- 22:34 ALT-ADD-B018 (B018, done)
+- 22:34 ALT-ADD-B022 (B022, done-unreviewed)
+- 22:33 ALT-ADD-B024 (B024, done-unreviewed)
+- 22:32 TX-B020 (B020, done)
 
 ## Cross-project
 

@@ -42,7 +42,7 @@ def fm(path):
     return out
 
 
-LIST_TTL = 600      # GHBUDGET-1849: commit list fetched at most once per 10 min, whoever calls
+LIST_TTL = 900      # FIX-2235: commit list fetched at most once per 15 min, whoever calls (was 10)
 MAX_NEW = 60        # at most 60 per-commit detail calls per run; the rest next run
 LISTF = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.jobgrowth_list.json')
 GITQ_STATE = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/gitq/state.json')
@@ -61,6 +61,7 @@ def seed_from_ledger(cache):
             except Exception: continue
             if r['sha'] not in cache:
                 cache[r['sha']] = {'msg': r['msg'], 'date': r['date'], 'author': r['author'], 'files': r['files']}; n += 1
+                if r.get('jobs'): cache[r['sha']]['jobs'] = r['jobs']   # FIX-2235 batch commit: per-job ledger
     except FileNotFoundError: pass
     return n
 
@@ -99,24 +100,31 @@ def fetch(cache):
         if paused or time.time() - L['ts'] < LIST_TTL:
             if seeded: json.dump(cache, open(CACHE + '.tmp', 'w')); os.replace(CACHE + '.tmp', CACHE)
             return with_ledger(L['shas']), 0
-        shas, page = [], 1
-        while page < 30:
+        # FIX-2235: reader budget (ghbudget, jobgrowth 12/h), incremental list (stop at the first
+        # known sha), and NO per-commit detail GETs (they were 191 of jobstats' 275 calls/h).
+        # Commits not in the pusher ledger (Noema's direct route) are kept from the list data:
+        # message/author/date, files unknown (never counted as zero growth).
+        import ghbudget
+        ghbudget.install('jobgrowth')
+        known = set(L['shas']) | set(cache)
+        new_shas, page, new = [], 1, 0
+        while page <= 5:
             st, cs = gh.call('GET', R + f'/commits?sha={BR}&since={SINCE}&per_page=100&page={page}')
             if st != 200 or not cs: break
-            shas += [c['sha'] for c in cs]
-            if len(cs) < 100: break
+            hit = False
+            for c in cs:
+                if c['sha'] in known: hit = True; break
+                new_shas.append(c['sha'])
+                if c['sha'] not in cache:
+                    cm = c.get('commit', {})
+                    cache[c['sha']] = {'msg': cm.get('message', ''), 'date': cm.get('author', {}).get('date', ''),
+                                       'author': cm.get('author', {}).get('name', ''), 'files': None}
+                    new += 1
+            if hit or len(cs) < 100: break
             page += 1
-        if not shas: return L['shas'], 0
-        new = 0
-        for s in shas:
-            if s in cache: continue
-            if new >= MAX_NEW: break
-            st, c = gh.call('GET', R + '/commits/' + s)
-            if st != 200: continue
-            cache[s] = {'msg': c['commit']['message'], 'date': c['commit']['author']['date'],
-                        'author': c['commit']['author']['name'],
-                        'files': [[f['filename'], f.get('additions', 0), f.get('deletions', 0)] for f in c.get('files', [])]}
-            new += 1
+        if st != 200 and not new_shas:
+            return with_ledger(L['shas']), 0
+        shas = new_shas + [s for s in L['shas'] if s not in set(new_shas)]
         json.dump(cache, open(CACHE + '.tmp', 'w')); os.replace(CACHE + '.tmp', CACHE)
         json.dump({'ts': time.time(), 'shas': shas}, open(LISTF + '.tmp', 'w')); os.replace(LISTF + '.tmp', LISTF)
         return with_ledger(shas), new
@@ -153,11 +161,29 @@ def build(offline=False):
     for s in shas:
         c = cache.get(s)
         if not c: continue
+        jobs_in = c.get('jobs')
+        if not jobs_in and c['msg'].startswith('batch '):      # FIX-2235: read the ledger file the commit names
+            lm = re.search(r'^ledger: section-zero/jobs/plans/(\S+)', c['msg'], re.M)
+            try: jobs_in = json.load(open(L + lm.group(1))) if lm else None
+            except Exception: jobs_in = None
+        if jobs_in:
+            for e in jobs_in:
+                p = per[e['job_id']]; p['commits'] += 1; p['authors'].add(e.get('author', c['author']))
+                p['shas'].append(s[:7] + ' ' + c['date'] + ' ' + (e['job_id'] + ' ' + e.get('stage', '?') + '/' + e.get('status', '?') + ': ' + e.get('what', ''))[:80])
+                for fn in e.get('files', []): p['files'].add(fn.split('/')[-1])
+                p['added'] += e.get('lines_added', 0); p['removed'] += e.get('lines_removed', 0)
+                for f, (b0, b1) in (e.get('beat_bytes') or {}).items():
+                    cur = p['beat_bytes'].get(f)
+                    p['beat_bytes'][f] = [min(b0, cur[0]) if cur else b0, max(b1, cur[1]) if cur else b1]
+                t = c['date']; p['first'] = min(p['first'] or t, t); p['last'] = max(p['last'] or t, t)
+                p['steps'].append(f"{e.get('stage', '?')}/{e.get('status', '?')}")
+            continue
         m = JOBRE.match(c['msg']); tr = re.search(r'^job: (\S+)', c['msg'], re.M)
         jid = tr.group(1) if tr else (m.group(1) if m else None)
         if not jid: unattributed += 1; continue
         p = per[jid]; p['commits'] += 1; p['authors'].add(c['author']); p['shas'].append(s[:7] + ' ' + c['date'] + ' ' + c['msg'].splitlines()[0][:80])
-        for fn, a, d in c['files']:
+        if c['files'] is None: p['unknown'] = True        # list-only commit (other writer): lines unknown
+        for fn, a, d in (c['files'] or []):
             p['files'].add(fn.split('/')[-1]); p['added'] += a; p['removed'] += d
         for bb in re.findall(r'^beat-bytes: (\S+) (\d+)->(\d+)', c['msg'], re.M):
             f, b0, b1 = bb[0], int(bb[1]), int(bb[2])
@@ -177,7 +203,7 @@ def build(offline=False):
                     'files': sorted(p['files']), 'beat_bytes': p['beat_bytes'],
                     'beat_growth': sum(b1 - b0 for b0, b1 in p['beat_bytes'].values()),
                     'first': p['first'], 'last': p['last'], 'min_since_last': round((now - last).total_seconds() / 60, 1),
-                    'authors': sorted(p['authors']), 'status': j.get('status'), 'family': j.get('family'),
+                    'authors': sorted(p['authors']), 'status': j.get('status'), 'family': j.get('family'), 'lines_unknown': bool(p.get('unknown')),
                     'shas': sorted(p['shas'], key=lambda x: x.split(' ')[1])}  # FIX-1906: --job prints commit shas
     flags, notdone = [], []
     nowest = datetime.datetime.now(EST).replace(tzinfo=None)
@@ -194,7 +220,7 @@ def build(offline=False):
                 flags.append({'job': jid, 'family': fam, 'owner': j.get('owner') if isinstance(j.get('owner'), str) else '', 'status': st,
                               'min_no_commit': age, 'expected_min': exp, 'commits': g['commits'] if g else 0,
                               'action': 'kill+write cause' if (age or 99) >= 10 and not g else 'investigate/steer'})
-        if st in ('done', 'done-unreviewed') and g is not None and g['added'] == 0:
+        if st in ('done', 'done-unreviewed') and g is not None and g['added'] == 0 and not g['lines_unknown']:
             notdone.append(jid)
     # done jobs since jobcommit went live with 0 commits
     for jid, j in jobs.items():

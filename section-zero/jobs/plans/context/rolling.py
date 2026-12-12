@@ -231,7 +231,9 @@ def main():
               "landed_in_counted_section_pct": round(100 * sum(x["landed"] for x in own_r) / len(own_r)) if own_r else None,
               "moved_a_row_pct": round(100 * sum(1 for x in known if x["moved"]) / len(known)) if known else None,
               "moved_known_n": len(known),
-              "no_outcome": sum(1 for x in own_r if not x["landed"] and not x["moved"])}
+              # moved=None means unmeasured (no bracketing snapshots), not proven no-outcome
+              "no_outcome": sum(1 for x in own_r if not x["landed"] and x["moved"] is False),
+              "outcome_unknown": sum(1 for x in own_r if x["moved"] is None)}
         return {"outcome": oc, "review_n_done": len(revn), "review_n_old_rows_effective": sum(x["eff"] == "yes" for x in revn),
                 "effective_speed_per_hour": round(len([x for x in r if x["fam"] != "REVIEW-N"]) / hrs * eff_rate, 1) if eff_rate is not None else None,
                 "finished": len(r), "per_hour": round(len(r) / hrs, 1), "reviewed": len(rev),

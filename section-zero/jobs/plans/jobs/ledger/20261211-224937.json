@@ -1,0 +1,1055 @@
+[
+ {
+  "job_id": "SKEL-FIX-B094f-WORDS",
+  "author": "ravi",
+  "files": [
+   "context/B094f.md",
+   "jobs/ctx/5407.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B094f.md": [
+    0,
+    8988
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "pending",
+  "what": "pending: ASR word mismatch B094f (SKEL-ASR)",
+  "enqueued_at": 1797045944.0171905
+ },
+ {
+  "job_id": "SKEL-FIX-B094j-WORDS",
+  "author": "ravi",
+  "files": [
+   "context/B094j.md",
+   "jobs/ctx/5408.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B094j.md": [
+    0,
+    10202
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "pending",
+  "what": "pending: ASR word mismatch B094j (SKEL-ASR)",
+  "enqueued_at": 1797045944.7385626
+ },
+ {
+  "job_id": "SKEL-ASR",
+  "author": "ravi",
+  "files": [
+   "context/B040.md",
+   "context/B041.md",
+   "context/B049.md",
+   "context/B050.md",
+   "context/B051.md",
+   "context/B052.md",
+   "context/B053.md",
+   "context/B055.md",
+   "context/B056.md",
+   "context/B057.md",
+   "context/B058.md",
+   "context/B059.md",
+   "context/B060.md",
+   "context/B061.md",
+   "context/B062.md",
+   "context/B063.md",
+   "context/B064.md",
+   "context/B065.md",
+   "context/B066.md",
+   "context/B067.md",
+   "context/B071.md",
+   "context/B074.md",
+   "context/B075.md",
+   "context/B075a.md",
+   "context/B076.md",
+   "context/B078.md",
+   "context/B079a.md",
+   "context/B081.md",
+   "context/B082a.md",
+   "context/B082c.md",
+   "context/B083.md",
+   "context/B085.md",
+   "context/B086c.md",
+   "context/B086e.md",
+   "context/B088.md",
+   "context/B092.md",
+   "context/B092a.md",
+   "context/B092b.md",
+   "context/B093.md",
+   "context/B094.md",
+   "context/B094a.md",
+   "context/B094b.md",
+   "context/B094c.md",
+   "context/B094d.md",
+   "context/B094f.md",
+   "context/B094h.md",
+   "context/B094j.md",
+   "context/B095.md",
+   "context/B096.md",
+   "context/B097.md",
+   "context/B097a.md",
+   "context/B099.md",
+   "context/B102.md",
+   "context/B105.md",
+   "context/B107.md",
+   "context/reports/SKEL-ASR.json",
+   "context/reports/SKEL-ASR.md",
+   "jobs/ctx/5409.md"
+  ],
+  "lines_added": 1704,
+  "lines_removed": 32,
+  "beat_bytes": {
+   "B040.md": [
+    0,
+    50801
+   ],
+   "B041.md": [
+    0,
+    33085
+   ],
+   "B049.md": [
+    0,
+    34182
+   ],
+   "B050.md": [
+    0,
+    32758
+   ],
+   "B051.md": [
+    0,
+    12105
+   ],
+   "B052.md": [
+    0,
+    20413
+   ],
+   "B053.md": [
+    0,
+    20301
+   ],
+   "B055.md": [
+    0,
+    19859
+   ],
+   "B056.md": [
+    0,
+    12806
+   ],
+   "B057.md": [
+    0,
+    16470
+   ],
+   "B058.md": [
+    0,
+    13526
+   ],
+   "B059.md": [
+    0,
+    10648
+   ],
+   "B060.md": [
+    0,
+    12785
+   ],
+   "B061.md": [
+    0,
+    6575
+   ],
+   "B062.md": [
+    0,
+    14285
+   ],
+   "B063.md": [
+    0,
+    12132
+   ],
+   "B064.md": [
+    0,
+    15832
+   ],
+   "B065.md": [
+    0,
+    11362
+   ],
+   "B066.md": [
+    0,
+    8741
+   ],
+   "B067.md": [
+    4143,
+    13775
+   ],
+   "B071.md": [
+    0,
+    15442
+   ],
+   "B074.md": [
+    0,
+    16444
+   ],
+   "B075.md": [
+    0,
+    18446
+   ],
+   "B075a.md": [
+    0,
+    19095
+   ],
+   "B076.md": [
+    0,
+    17426
+   ],
+   "B078.md": [
+    0,
+    13961
+   ],
+   "B079a.md": [
+    0,
+    19074
+   ],
+   "B081.md": [
+    6128,
+    18384
+   ],
+   "B082a.md": [
+    0,
+    17198
+   ],
+   "B082c.md": [
+    0,
+    14448
+   ],
+   "B083.md": [
+    4072,
+    9362
+   ],
+   "B085.md": [
+    3964,
+    7644
+   ],
+   "B086c.md": [
+    0,
+    4799
+   ],
+   "B086e.md": [
+    0,
+    5124
+   ],
+   "B088.md": [
+    0,
+    12831
+   ],
+   "B092.md": [
+    0,
+    11684
+   ],
+   "B092a.md": [
+    0,
+    10374
+   ],
+   "B092b.md": [
+    0,
+    9125
+   ],
+   "B093.md": [
+    0,
+    12829
+   ],
+   "B094.md": [
+    0,
+    11379
+   ],
+   "B094a.md": [
+    0,
+    12413
+   ],
+   "B094b.md": [
+    0,
+    10007
+   ],
+   "B094c.md": [
+    0,
+    11263
+   ],
+   "B094d.md": [
+    0,
+    10072
+   ],
+   "B094h.md": [
+    0,
+    10848
+   ],
+   "B095.md": [
+    0,
+    10764
+   ],
+   "B096.md": [
+    0,
+    10563
+   ],
+   "B097.md": [
+    0,
+    16599
+   ],
+   "B097a.md": [
+    0,
+    6329
+   ],
+   "B099.md": [
+    0,
+    13475
+   ],
+   "B102.md": [
+    0,
+    11599
+   ],
+   "B105.md": [
+    10104,
+    11418
+   ],
+   "B107.md": [
+    21511,
+    22197
+   ],
+   "SKEL-ASR.md": [
+    0,
+    6375
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: SKEL ASR word check 85 beats, 79 pass, 6 fail",
+  "enqueued_at": 1797045954.3256662
+ },
+ {
+  "job_id": "TX-B097",
+  "author": "ravi",
+  "files": [
+   "context/B097.md",
+   "jobs/ctx/5240.md",
+   "jobs/ctx/5410.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [
+   "plan/done-unreviewed: change: third sentence names one paragraph direction, pace 4.39->5.12 (42 syl/8.2s), ALT-ADD-B097 row 5410 OLD-default Ravi TTS never fal, json_writes=0"
+  ],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: ok6 wrong0 new1 dup0 effective yes, recount 36->42 syl 4.39->5.12, ALT-ADD 5410 verified",
+  "enqueued_at": 1797045955.3883498
+ },
+ {
+  "job_id": "TX-B095",
+  "author": "ravi",
+  "files": [
+   "context/B095.md",
+   "context/STATS.csv",
+   "jobs/ctx/5238.md",
+   "jobs/ctx/5411.md"
+  ],
+  "lines_added": 165,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [
+   "plan/done-unreviewed: change: the crossing too -> the lake crossing those five words describe, too (28->35 syl, 4.00->5.00 syl/s), ALT-ADD-B095 row 5411, json_writes=0"
+  ],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes, 6 ok 1 wrong (NEW 34 not 35 syl, 4.86 in band), 2 new 0 dup, ALT-5411 verified",
+  "enqueued_at": 1797045970.3944516
+ },
+ {
+  "job_id": "TX-B099",
+  "author": "ravi",
+  "files": [
+   "context/B099.md",
+   "jobs/ctx/5242.md",
+   "jobs/ctx/5412.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "plan/done-unreviewed: change: carry -> add up to (directions sum, ARC-15), pace recount 35/7.9=4.43 -> 36 syl ~7.3s 4.93 in band, ALT-ADD-B099 row 5412, json_writes=0"
+  ],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes 5 ok/0 wrong new 1 dup 0, recount OLD 35 NEW 36 syl 4.93 target, ALT-ADD-B099 5412 verified",
+  "enqueued_at": 1797045985.4868774
+ },
+ {
+  "job_id": "TX-B105",
+  "author": "ravi",
+  "files": [
+   "context/B105.md",
+   "jobs/ctx/5244.md",
+   "jobs/ctx/5413.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "plan/done-unreviewed: change: insert 'in a row' (19 syl 4.42 -> 22 syl 5.12 syl/s in band), ALT-ADD-B105 row 5413, OLD default, Ravi TTS owed, never fal; json_writes=0"
+  ],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes, 6 ok 0 wrong, 1 new 0 dup, pace 4.42->5.12, ALT-ADD-B105 5413 verified",
+  "enqueued_at": 1797045997.6961462
+ },
+ {
+  "job_id": "TX-B107",
+  "author": "ravi",
+  "files": [
+   "context/B107.md",
+   "jobs/ctx/5246.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "plan/done-unreviewed: keep: pace recount 5.79 measured (4.39 counted pause), slower re-take target 3.53s never stretch, river on screen ARC-16, no ALT-ADD, json_writes=0"
+  ],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: keep effective yes 6 ok/0 wrong new 2/dup 4, re-take target closes AUDIO gap",
+  "enqueued_at": 1797046016.6305585
+ },
+ {
+  "job_id": "ALT-ADD-B016",
+  "author": "ravi",
+  "files": [
+   "context/B016.md",
+   "jobs/ctx/5414.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B016.md": [
+    0,
+    31233
+   ]
+  },
+  "steps": [
+   "execute/pending: create missing ALT row from TX-B016 5140 change verdict: Maybe->But, OLD default, fork B016 rejoin B017, Ravi TTS owed",
+   "execute/done-unreviewed: local prep only: Ravi take 5.10 syl/s + ready-to-land alt-b016 spec, zero GitHub, writer lands later"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review effective=yes local-prep (take 5.10 syl/s sha verified, fork B016/rejoin B017 OLD default, caption 15.8 CPS; landing/validator/identity owed to sz-next writer) status done",
+  "enqueued_at": 1797046023.4899786
+ },
+ {
+  "job_id": "ALT-ADD-B018",
+  "author": "ravi",
+  "files": [
+   "context/B018.md",
+   "jobs/ALT-ADD-B018/alt-b018.spec.json",
+   "jobs/ctx/5415.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B018.md": [
+    0,
+    19545
+   ]
+  },
+  "steps": [
+   "execute/pending: create missing ALT row from TX-B018 row 5142 change verdict: Both moves->Either move, OLD default, fork B018 rejoin B019, Ravi TTS never fal, 31 syl target 5.7-6.5s band 4.8-5.4",
+   "execute/done-unreviewed: local prep ready-to-land: Ravi TTS NEW 31 syl/6.11s=5.07 in band, caption 16.3 CPS, spec fork B018 98.878 rejoin B019 106.845 OLD default, zero GitHub"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW effective yes: take sha/pace 5.08 in band, caption 16.3 CPS (S3 49ch/17.5 minor miscount), spec fork B018 98.878 rejoin B019 106.845 OLD default a, NEW sole/not dup, ready-to-land local prep, zero GitHub",
+  "enqueued_at": 1797046064.5448353
+ },
+ {
+  "job_id": "FIX-ORPHAN-WORKER-2227",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5417.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "execute/pending: create fix job: kill idle orphan worker, confirm burn guard"
+  ],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "closed: orphan already gone at 22:28; guard verified firing",
+  "enqueued_at": 1797046092.3342566
+ },
+ {
+  "job_id": "ALT-ADD-B020",
+  "author": "ravi",
+  "files": [
+   "context/B020.md",
+   "context/reports/ALT-ADD-B020.md",
+   "jobs/ctx/5416.md"
+  ],
+  "lines_added": 83,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B020.md": [
+    0,
+    18583
+   ],
+   "ALT-ADD-B020.md": [
+    0,
+    3432
+   ]
+  },
+  "steps": [
+   "execute/pending: create missing ALT row from TX-B020 5144: add else, OLD default fork B020 rejoin B021, Ravi TTS pace 34 syl 6.3-7.1s band 4.8-5.4 recount",
+   "execute/done-unreviewed: LOCAL PREP ready-to-land: Ravi take 5.07 syl/s in band, caption + alt-b020 variants spec, OLD default fork B020 rejoin B021, zero GitHub"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review effective yes local-prep: take 34syl/6.702s=5.07 in band, sha/caption/spec fork B020 114.612 rejoin B021 123.578 OLD default verified, RMS minor wrong, landing owed",
+  "enqueued_at": 1797046095.1352558
+ },
+ {
+  "job_id": "ALT-ADD-B026",
+  "author": "ravi",
+  "files": [
+   "context/B026.md",
+   "jobs/ALT-ADD-B026/LAND.md",
+   "jobs/ALT-ADD-B026/system/scenes/section-zero/alt-b026.json",
+   "jobs/ctx/5418.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B026.md": [
+    0,
+    17589
+   ]
+  },
+  "steps": [
+   "execute/pending: create missing ALT row from TX-B026 row 5150 change verdict: add 'in', OLD default, fork B026 rejoin B027, Ravi TTS never fal, pace 4.58->28syl 5.2-5.8s band 4.8-5.4",
+   "execute/done-unreviewed: ALT-ADD-B026 local prep ready-to-land: Ravi TTS NEW 28 syl/5.41s=5.18 syl/s, captions A/B, alt-b026 fork B026 rejoin B027 OLD default, zero GitHub"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review effective yes local-prep: take 28syl/5.41s=5.18 in band sha ok, captions A/B verbatim 1280x720, spec fork160.112/rejoin167.212 default a, not dup; RMS -19.73 claimed vs -20.57 measured minor, landing+validator+identity owed one-writer",
+  "enqueued_at": 1797046104.5878856
+ },
+ {
+  "job_id": "SKEL-FIX-B045",
+  "author": "ravi",
+  "files": [
+   "context/STATS.csv",
+   "context/reports/SKEL-FIX-B045.md",
+   "jobs/ctx/5305.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "SKEL-FIX-B045.md": [
+    0,
+    3975
+   ]
+  },
+  "steps": [
+   "plan/done-unreviewed: local-only pace 4.17->4.84 gap 3.822->0.650, staging commit ready after 22:48 (parent 08cc7072), no GitHub calls"
+  ],
+  "stage": "plan",
+  "status": "done",
+  "what": "review effective yes: gap B044->B045 3.822->0.650 closed locally, pace 4.84 heuristic/5.54 true caveat, ready-to-land 2-file contents exact, landing after 22:48 owed",
+  "enqueued_at": 1797046105.5133576
+ },
+ {
+  "job_id": "ALT-ADD-B024",
+  "author": "ravi",
+  "files": [
+   "context/B024.md",
+   "jobs/ALT-ADD-B024/LAND.md",
+   "jobs/ctx/5419.md"
+  ],
+  "lines_added": 70,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B024.md": [
+    0,
+    18703
+   ]
+  },
+  "steps": [
+   "execute/pending: create missing ALT row from TX-B024 row 5148 change: OLD default, NEW add on the plane, fork B024 rejoin B025, Ravi TTS never fal, 29 syl target 5.4-6.0s band 4.8-5.4",
+   "execute/done-unreviewed: local prep ready-to-land: Ravi TTS NEW 29syl 5.04syl/s, caption, alt-b024 variants fork B024 rejoin B025 OLD default, zero GitHub"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review effective yes local-prep: take pace 5.03 speech-only sha caption corrected alt-b040 schema verified, landing owed",
+  "enqueued_at": 1797046108.112527
+ },
+ {
+  "job_id": "ALT-ADD-B022",
+  "author": "ravi",
+  "files": [
+   "context/B022.md",
+   "jobs/ALT-ADD-B022/LAND.md",
+   "jobs/ALT-ADD-B022/system/scenes/section-zero/alt-b022.json",
+   "jobs/ctx/5420.md"
+  ],
+  "lines_added": 147,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B022.md": [
+    0,
+    18370
+   ]
+  },
+  "steps": [
+   "execute/pending: create missing ALT row from TX-B022 row 5146 change verdict",
+   "execute/done-unreviewed: local prep ready-to-land: Ravi take 4.89 syl/s + caption + alt-b022 variants fork B022 rejoin B023 OLD default, hub zero"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW effective yes local-prep: take/pace/sha/caption/spec re-measured, landing owed per LAND.md",
+  "enqueued_at": 1797046110.2309995
+ },
+ {
+  "job_id": "TX-B040",
+  "author": "ravi",
+  "files": [
+   "context/B040.md",
+   "context/STATS.csv",
+   "jobs/ctx/5164.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: keep effective yes ok5 wrong1 new1 dup5 gaps_closed1 (10 syl not 11, re-take fixes pace)",
+  "enqueued_at": 1797046136.9323022
+ },
+ {
+  "job_id": "TX-B002",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5126.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: REVIEW-TX-B002 effective yes verified 4 ok 1 wrong new=2 dup=3 keep pace 5.0 no ALT",
+  "enqueued_at": 1797046141.4500866
+ },
+ {
+  "job_id": "ALT-ADD-B028",
+  "author": "ravi",
+  "files": [
+   "context/B028.md",
+   "jobs/ctx/5421.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B028.md": [
+    0,
+    17785
+   ]
+  },
+  "steps": [
+   "execute/pending: create missing ALT row from TX-B028 row 5152 change: OLD default, NEW variant fork B028 rejoin B029, Ravi TTS never fal, pace recount owed",
+   "execute/done-unreviewed: local prep ready-to-land: Ravi TTS NEW 28syl/5.56s=5.03 in band, caption+alt-b028 variants fork B028 rejoin B029 default OLD, landing owed one writer"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review effective yes local-prep; take pace 5.03 sha caption spec verified, landing owed one writer",
+  "enqueued_at": 1797046141.769411
+ },
+ {
+  "job_id": "TX-B004",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5128.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "re-review: effective yes stands, recount new2/sourced2/dup0, keep pace+picture, no ALT",
+  "enqueued_at": 1797046215.048931
+ },
+ {
+  "job_id": "TX-B008",
+  "author": "ravi",
+  "files": [
+   "context/B008.md",
+   "jobs/ctx/5132.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B008.md": [
+    0,
+    27554
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "re-review: effective yes, recount new1/dup1, keep 5.0 syl/s, no ALT",
+  "enqueued_at": 1797046219.7076945
+ },
+ {
+  "job_id": "TX-B016",
+  "author": "ravi",
+  "files": [
+   "context/B016.md",
+   "jobs/ctx/5140.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "re-review: effective yes stands, recount new3/dup1 (reason dup), ALT-ADD-B016 row 5414 verified pending, no new row",
+  "enqueued_at": 1797046228.8532338
+ },
+ {
+  "job_id": "TX-B014",
+  "author": "ravi",
+  "files": [
+   "context/B014.md",
+   "jobs/ctx/5138.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B014.md": [
+    0,
+    31068
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: re-review novelty recount new0 dup3 gaps0 effective no, keep stands no ALT owed",
+  "enqueued_at": 1797046230.789964
+ },
+ {
+  "job_id": "TX-B010",
+  "author": "ravi",
+  "files": [
+   "context/B010.md",
+   "jobs/ctx/5134.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B010.md": [
+    0,
+    27961
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "re-review novelty gate: effective no, new_facts 0 duplicates 2 gaps_closed 0, keep verified 5/0, no ALT owed",
+  "enqueued_at": 1797046231.2060683
+ },
+ {
+  "job_id": "TX-B012",
+  "author": "ravi",
+  "files": [
+   "context/B012.md",
+   "jobs/ctx/5136.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B012.md": [
+    0,
+    31464
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "re-review: effective yes 5/0 recount new1 dup2 keep pace+on-screen no ALT",
+  "enqueued_at": 1797046235.8606422
+ },
+ {
+  "job_id": "TX-B006",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5130.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "re-review novelty gate: effective no (keep verdict new but gaps_closed 0, new_facts 0, dup 5, verified 5/0; keep stands, no ALT owed keep-only)",
+  "enqueued_at": 1797046236.419557
+ },
+ {
+  "job_id": "TX-B018",
+  "author": "ravi",
+  "files": [
+   "context/B018.md",
+   "jobs/ctx/5142.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "re-review effective yes new2 dup3 ALT-5415 present",
+  "enqueued_at": 1797046253.3370616
+ },
+ {
+  "job_id": "TX-B024",
+  "author": "ravi",
+  "files": [
+   "context/B024.md",
+   "jobs/ctx/5148.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review recount effective yes ALT row5419 verified",
+  "enqueued_at": 1797046264.4680152
+ },
+ {
+  "job_id": "TX-B028",
+  "author": "ravi",
+  "files": [
+   "context/B028.md",
+   "jobs/ctx/5152.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "re-review novelty recount new2 dup2 effective yes ALT-ADD-B028 row5421 verified",
+  "enqueued_at": 1797046267.9170303
+ },
+ {
+  "job_id": "TX-B022",
+  "author": "ravi",
+  "files": [
+   "context/B022.md",
+   "jobs/ctx/5146.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "re-review: effective yes, recount new3/dup1, ALT-ADD-B022 row5420 verified closes gap",
+  "enqueued_at": 1797046271.167129
+ },
+ {
+  "job_id": "TX-B020",
+  "author": "ravi",
+  "files": [
+   "context/B020.md",
+   "jobs/ctx/5144.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "re-review novelty recount new2 dup2 gaps1 effective yes ALT row5416 verified",
+  "enqueued_at": 1797046278.2278523
+ },
+ {
+  "job_id": "TX-B026",
+  "author": "ravi",
+  "files": [
+   "context/B026.md",
+   "jobs/ctx/5150.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "re-review recount new_facts=2 duplicates=2 effective=yes ALT-5418 verified",
+  "enqueued_at": 1797046283.1217878
+ },
+ {
+  "job_id": "TX-B030",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5154.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes keep, new=2 dup=2 recount, gaps_closed=1, no ALT needed",
+  "enqueued_at": 1797046302.2069614
+ },
+ {
+  "job_id": "SKEL-FIX-B046",
+  "author": "ravi",
+  "files": [
+   "context/reports/SKEL-FIX-B046.md",
+   "jobs/ctx/5306.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "SKEL-FIX-B046.md": [
+    0,
+    5838
+   ]
+  },
+  "steps": [
+   "plan/done-unreviewed: LOCAL PREP ready-to-land: pace 5.00->5.07 syl/s manual 17 syl new Ravi TTS speed 122, gap B045->B046 5.177->0.650s, validator 0 errors; designated writer lands [B045,B046] after 22:48, zero GitHub by worker"
+  ],
+  "stage": "plan",
+  "status": "done",
+  "what": "review effective yes: gap 0.650 pace 5.07/5.37 sha+JSON diffs+validator verified locally, ready-to-land after B045, 3 new/0 dup",
+  "enqueued_at": 1797046378.6871915
+ },
+ {
+  "job_id": "ALT-ADD-B032",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5391.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: local prep ready-to-land: Ravi TTS NEW verbatim 53syl recount 5.10syl/s, caption 18.6CPS, alt-b032 fork209.135/rejoin220.368 OLD default, zero GitHub"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review effective yes local-prep: take pace 5.10 sha/caption/spec verified, landing owed",
+  "enqueued_at": 1797046624.2281854
+ },
+ {
+  "job_id": "FIXR-STATS-2237",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5423.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "pending",
+  "what": "fix-review: STATS drift came back (316 vs 334)",
+  "enqueued_at": 1797047159.5922222
+ },
+ {
+  "job_id": "FIXR-2155-6",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5424.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "pending",
+  "what": "fix-review: review verdict not discriminating (97% eff vs 12% moved)",
+  "enqueued_at": 1797047160.6872616
+ },
+ {
+  "job_id": "FIXR-DASH-PARTIAL",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5425.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "pending",
+  "what": "fix-review: done-unreviewed labelled partial on dashboard",
+  "enqueued_at": 1797047196.11496
+ },
+ {
+  "job_id": "SWEEP-2249",
+  "author": "ravi",
+  "files": [
+   "AGENTS.md",
+   "CONTEXT_HUB.md",
+   "CTX_JOBLIST.md",
+   "STANDARDS.md",
+   "context/AGENTS.md",
+   "context/COMPLETENESS.json",
+   "context/WORKER_BRIEF.md",
+   "context/ghbudget.py",
+   "context/gitq.py",
+   "context/hub.py",
+   "context/jobgrowth.py",
+   "context/jobstats.py",
+   "context/rolling.py",
+   "context/stage_writer.py",
+   "hq/HQ.json",
+   "knowledge/COLOUR.md",
+   "knowledge/INDEX.md",
+   "knowledge/LEARNING_LOG.md",
+   "knowledge/UPTAKE.md",
+   "knowledge/obs/OBS_colour_2026-12-11.md",
+   "knowledge/obs/colour_census.py",
+   "knowledge/obs/uptake_census.py",
+   "playbooks/CTX.md",
+   "playbooks/OBSERVE.md",
+   "playbooks/PLAN.md",
+   "playbooks/REVIEW.md",
+   "playbooks/STD.md"
+  ],
+  "lines_added": 873,
+  "lines_removed": 189,
+  "beat_bytes": {
+   "AGENTS.md": [
+    25002,
+    25583
+   ],
+   "WORKER_BRIEF.md": [
+    9921,
+    10209
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 27 drifted text files"
+ }
+]
