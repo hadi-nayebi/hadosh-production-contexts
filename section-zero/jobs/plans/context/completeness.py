@@ -79,10 +79,20 @@ def sections(text):
     out, cur = {}, None
     for ln in text.splitlines():
         if ln.startswith('## '):
-            cur = re.sub(r'[^A-Z]', '', (ln[3:].split() or [''])[0].upper())
-            out.setdefault(cur, [])
+            # FIX-2155-1: combined / alias headings were scored under their first word only
+            # ('## CLOCK / EVENTS' rows never reached EVENTS; '## LIVE SYNC' never reached STABLE).
+            h = ln[3:].split('(')[0].split(' — ')[0].upper()
+            keys = [re.sub(r'[^A-Z]', '', (part.split() or [''])[0]) for part in re.split(r'[/+]', h)]
+            if re.match(r'\s*(CUT FRAMES|C PASS)\b', h):
+                keys.append('EVENTS')
+            if re.match(r'\s*LIVE SYNC\b', h):
+                keys.append('STABLE')
+            cur = [k for k in dict.fromkeys(keys) if k]
+            for k in cur:
+                out.setdefault(k, [])
         elif cur:
-            out[cur].append(ln)
+            for k in cur:
+                out[k].append(ln)
     return out
 
 

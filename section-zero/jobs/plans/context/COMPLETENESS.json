@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-11 21:55 EST",
+ "generated": "2026-12-11 21:58 EST",
  "beats": 124,
- "overall": 36.4,
+ "overall": 37.4,
  "schema": "v2-11rows",
  "req_keys": [
   "clock",
@@ -19,8 +19,8 @@
  "plan_ready": 5,
  "all_rows_met": 2,
  "req_overall": {
-  "clock": 17.7,
-  "cut": 50.0,
+  "clock": 20.2,
+  "cut": 57.3,
   "frames": 42.5,
   "live": 10.3,
   "chatgpt": 47.6,
@@ -33,13 +33,13 @@
  },
  "req_counts": {
   "clock": {
-   "met": 22,
-   "not_met": 102,
+   "met": 25,
+   "not_met": 99,
    "na": 0
   },
   "cut": {
-   "met": 62,
-   "not_met": 62,
+   "met": 71,
+   "not_met": 53,
    "na": 0
   },
   "frames": {
@@ -133,7 +133,7 @@
    "first": "B021",
    "last": "B033",
    "beats": 13,
-   "score": 39.9,
+   "score": 41.3,
    "live_beats": 13,
    "status": "live",
    "gaps_open": 104,
@@ -144,7 +144,7 @@
     "b031-035"
    ],
    "req": {
-    "clock": 31,
+    "clock": 46,
     "cut": 31,
     "frames": 38,
     "live": 0,
@@ -163,7 +163,7 @@
    "first": "B034",
    "last": "B048",
    "beats": 15,
-   "score": 71.1,
+   "score": 71.7,
    "live_beats": 6,
    "status": "part live",
    "gaps_open": 172,
@@ -175,7 +175,7 @@
     "b046-050"
    ],
    "req": {
-    "clock": 87,
+    "clock": 93,
     "cut": 87,
     "frames": 100,
     "live": 67,
@@ -194,7 +194,7 @@
    "first": "B049",
    "last": "B077",
    "beats": 28,
-   "score": 35.7,
+   "score": 36.1,
    "live_beats": 0,
    "status": "not built",
    "gaps_open": 130,
@@ -210,7 +210,7 @@
    ],
    "req": {
     "clock": 11,
-    "cut": 57,
+    "cut": 61,
     "frames": null,
     "live": null,
     "chatgpt": 39,
@@ -258,7 +258,7 @@
    "first": "B087",
    "last": "B109",
    "beats": 29,
-   "score": 24.9,
+   "score": 27.9,
    "live_beats": 0,
    "status": "not built",
    "gaps_open": 74,
@@ -272,7 +272,7 @@
    ],
    "req": {
     "clock": 3,
-    "cut": 31,
+    "cut": 59,
     "frames": null,
     "live": null,
     "chatgpt": 48,
@@ -344,8 +344,8 @@
     "B032",
     "B033"
    ],
-   "score": 0.399,
-   "score_pct": 39.9,
+   "score": 0.413,
+   "score_pct": 41.3,
    "status": "live"
   },
   {
@@ -373,8 +373,8 @@
     "B047",
     "B048"
    ],
-   "score": 0.711,
-   "score_pct": 71.1,
+   "score": 0.717,
+   "score_pct": 71.7,
    "status": "part live"
   },
   {
@@ -415,8 +415,8 @@
     "B076",
     "B077"
    ],
-   "score": 0.357,
-   "score_pct": 35.7,
+   "score": 0.361,
+   "score_pct": 36.1,
    "status": "not built"
   },
   {
@@ -492,8 +492,8 @@
     "B108",
     "B109"
    ],
-   "score": 0.249,
-   "score_pct": 24.9,
+   "score": 0.279,
+   "score_pct": 27.9,
    "status": "not built"
   }
  ],
@@ -1533,10 +1533,10 @@
    "beat": "B029",
    "n": 29,
    "collection": "b026-030",
-   "score": 27.3,
-   "score01": 0.273,
+   "score": 36.4,
+   "score01": 0.364,
    "met": {
-    "clock": false,
+    "clock": true,
     "cut": false,
     "frames": false,
     "live": false,
@@ -1551,7 +1551,6 @@
    "gaps_open": 5,
    "plan_ready": false,
    "needed_missing": [
-    "clock",
     "cut",
     "frames",
     "live",
@@ -1607,10 +1606,10 @@
    "beat": "B031",
    "n": 31,
    "collection": "b031-035",
-   "score": 36.4,
-   "score01": 0.364,
+   "score": 45.5,
+   "score01": 0.455,
    "met": {
-    "clock": false,
+    "clock": true,
     "cut": false,
     "frames": false,
     "live": false,
@@ -1625,7 +1624,6 @@
    "gaps_open": 5,
    "plan_ready": false,
    "needed_missing": [
-    "clock",
     "cut",
     "frames",
     "live",
@@ -1753,10 +1751,10 @@
    "beat": "B035",
    "n": 35,
    "collection": "b031-035",
-   "score": 27.3,
-   "score01": 0.273,
+   "score": 36.4,
+   "score01": 0.364,
    "met": {
-    "clock": false,
+    "clock": true,
     "cut": false,
     "frames": true,
     "live": false,
@@ -1771,7 +1769,6 @@
    "gaps_open": 4,
    "plan_ready": false,
    "needed_missing": [
-    "clock",
     "cut",
     "live",
     "chatgpt",
@@ -2294,11 +2291,11 @@
    "beat": "B052",
    "n": 52,
    "collection": "b051-055",
-   "score": 33.3,
-   "score01": 0.333,
+   "score": 44.4,
+   "score01": 0.444,
    "met": {
     "clock": false,
-    "cut": false,
+    "cut": true,
     "frames": null,
     "live": null,
     "chatgpt": false,
@@ -2313,7 +2310,6 @@
    "plan_ready": false,
    "needed_missing": [
     "clock",
-    "cut",
     "chatgpt",
     "style",
     "assets",
@@ -3954,11 +3950,11 @@
    "beat": "B092",
    "n": 92,
    "collection": "b091-095",
-   "score": 11.1,
-   "score01": 0.111,
+   "score": 22.2,
+   "score01": 0.222,
    "met": {
     "clock": false,
-    "cut": false,
+    "cut": true,
     "frames": null,
     "live": null,
     "chatgpt": false,
@@ -3973,7 +3969,6 @@
    "plan_ready": false,
    "needed_missing": [
     "clock",
-    "cut",
     "chatgpt",
     "hadi",
     "style",
@@ -4062,11 +4057,11 @@
    "beat": "B093",
    "n": 93,
    "collection": "b091-095",
-   "score": 33.3,
-   "score01": 0.333,
+   "score": 44.4,
+   "score01": 0.444,
    "met": {
     "clock": false,
-    "cut": false,
+    "cut": true,
     "frames": null,
     "live": null,
     "chatgpt": true,
@@ -4081,7 +4076,6 @@
    "plan_ready": false,
    "needed_missing": [
     "clock",
-    "cut",
     "hadi",
     "style",
     "assets",
@@ -4097,11 +4091,11 @@
    "beat": "B094",
    "n": 94,
    "collection": "b091-095",
-   "score": 11.1,
-   "score01": 0.111,
+   "score": 22.2,
+   "score01": 0.222,
    "met": {
     "clock": false,
-    "cut": false,
+    "cut": true,
     "frames": null,
     "live": null,
     "chatgpt": false,
@@ -4116,7 +4110,6 @@
    "plan_ready": false,
    "needed_missing": [
     "clock",
-    "cut",
     "chatgpt",
     "hadi",
     "style",
@@ -4134,11 +4127,11 @@
    "beat": "B094a",
    "n": 94,
    "collection": "b091-095",
-   "score": 44.4,
-   "score01": 0.444,
+   "score": 55.6,
+   "score01": 0.556,
    "met": {
     "clock": true,
-    "cut": false,
+    "cut": true,
     "frames": null,
     "live": null,
     "chatgpt": true,
@@ -4152,7 +4145,6 @@
    "gaps_open": 3,
    "plan_ready": false,
    "needed_missing": [
-    "cut",
     "style",
     "audio",
     "assets",
@@ -4168,11 +4160,11 @@
    "beat": "B094b",
    "n": 94,
    "collection": "b091-095",
-   "score": 22.2,
-   "score01": 0.222,
+   "score": 33.3,
+   "score01": 0.333,
    "met": {
     "clock": false,
-    "cut": false,
+    "cut": true,
     "frames": null,
     "live": null,
     "chatgpt": true,
@@ -4187,7 +4179,6 @@
    "plan_ready": false,
    "needed_missing": [
     "clock",
-    "cut",
     "hadi",
     "style",
     "audio",
@@ -4456,11 +4447,11 @@
    "beat": "B094j",
    "n": 94,
    "collection": "b091-095",
-   "score": 11.1,
-   "score01": 0.111,
+   "score": 22.2,
+   "score01": 0.222,
    "met": {
     "clock": false,
-    "cut": false,
+    "cut": true,
     "frames": null,
     "live": null,
     "chatgpt": false,
@@ -4475,7 +4466,6 @@
    "plan_ready": false,
    "needed_missing": [
     "clock",
-    "cut",
     "chatgpt",
     "hadi",
     "style",
@@ -4637,11 +4627,11 @@
    "beat": "B099",
    "n": 99,
    "collection": "b096-100",
-   "score": 22.2,
-   "score01": 0.222,
+   "score": 33.3,
+   "score01": 0.333,
    "met": {
     "clock": false,
-    "cut": false,
+    "cut": true,
     "frames": null,
     "live": null,
     "chatgpt": false,
@@ -4656,7 +4646,6 @@
    "plan_ready": false,
    "needed_missing": [
     "clock",
-    "cut",
     "chatgpt",
     "style",
     "audio",
@@ -4673,11 +4662,11 @@
    "beat": "B102",
    "n": 102,
    "collection": "b101-105",
-   "score": 11.1,
-   "score01": 0.111,
+   "score": 22.2,
+   "score01": 0.222,
    "met": {
     "clock": false,
-    "cut": false,
+    "cut": true,
     "frames": null,
     "live": null,
     "chatgpt": false,
@@ -4692,7 +4681,6 @@
    "plan_ready": false,
    "needed_missing": [
     "clock",
-    "cut",
     "chatgpt",
     "hadi",
     "style",
