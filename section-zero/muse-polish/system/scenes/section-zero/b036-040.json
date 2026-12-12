@@ -8881,7 +8881,7 @@
         }
       },
       "points": {
-        "sbBase": [
+        "sbBase": {"interp": "spline", "keys": [
           [
             250.268,
             [
@@ -9050,8 +9050,8 @@
               0.13
             ]
           ]
-        ],
-        "hbBase": [
+        ]},
+        "hbBase": {"interp": "spline", "keys": [
           [
             250.268,
             [
@@ -9220,8 +9220,8 @@
               0.13
             ]
           ]
-        ],
-        "sb": [
+        ]},
+        "sb": {"interp": "spline", "keys": [
           [
             250.268,
             [
@@ -9442,8 +9442,8 @@
             ],
             "standard"
           ]
-        ],
-        "sbChip": [
+        ]},
+        "sbChip": {"interp": "spline", "keys": [
           [
             250.268,
             [
@@ -9664,7 +9664,7 @@
             ],
             "standard"
           ]
-        ],
+        ]},
         "spdLbl": [
           0.63644,
           -1.20585,
