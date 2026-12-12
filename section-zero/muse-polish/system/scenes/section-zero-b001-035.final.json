@@ -15209,12 +15209,24 @@
     {
      "beat": "B078",
      "bar": 45,
-     "why": "SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
+     "why": "SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section",
+     "cue": {
+      "clip": "voice-b078",
+      "onset_s": 0.210708,
+      "onset_asset": "ravi-b078",
+      "measured": "ffmpeg silencedetect noise=-35dB d=0.05 on assets/audio/voice/placeholder-ravi/B078_ravi.wav: speech from file t=0.210708 s (film 503.207427); re-measure if the clip's take changes (e.g. hadi clone)"
+     }
     },
     {
      "beat": "B087",
      "bar": 9,
-     "why": "SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section"
+     "why": "SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section",
+     "cue": {
+      "clip": "voice-b087",
+      "onset_s": 0.251792,
+      "onset_asset": "ravi-b087",
+      "measured": "ffmpeg silencedetect noise=-35dB d=0.05 on assets/audio/voice/placeholder-ravi/B087_ravi.wav: speech from file t=0.251792 s (film 615.952679); re-measure if the clip's take changes (e.g. hadi clone)"
+     }
     },
     {
      "beat": "B095",
@@ -15287,7 +15299,7 @@
    {
     "bars": [
      9,
-     59
+     62
     ],
     "at": 315.5298,
     "cue": {
@@ -15301,50 +15313,70 @@
    },
    {
     "bars": [
-     43,
+     45,
      68
     ],
-    "at": 495.5465,
-    "xfade_beats": 1,
-    "seam": 0.631,
-    "why": "fill: loop seam 0.63 (bar 59 -> 43)"
+    "at": 503.2074,
+    "cue": {
+     "out_from": 499.0762,
+     "in_s": 0.01,
+     "clip": "voice-b078",
+     "onset_s": 0.210708
+    },
+    "seam": 0.169,
+    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (503.207 s; B078 beat start 502.747); outgoing bar 62 fades from its downbeat 499.076 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
    },
    {
     "bars": [
-     1,
+     45,
+     52
+    ],
+    "at": 587.9211,
+    "xfade_beats": 1,
+    "seam": 0.497,
+    "why": "fill: loop seam 0.50 (bar 68 -> 45)"
+   },
+   {
+    "bars": [
+     9,
      37
     ],
-    "at": 587.3197,
-    "xfade_beats": 2,
-    "seam": 0.043,
-    "why": "fill: loop seam 0.04 (bar 68 -> 1)"
+    "at": 615.9527,
+    "cue": {
+     "out_from": 612.6293,
+     "in_s": 0.01,
+     "clip": "voice-b087",
+     "onset_s": 0.251792
+    },
+    "seam": 0.36,
+    "why": "cue: bar 9 downbeat ON voice-b087 voice onset (615.953 s; B087 beat start 615.451); outgoing bar 52 fades from its downbeat 612.629 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section"
    },
    {
     "bars": [
      45,
      62
     ],
-    "at": 717.92,
+    "at": 718.3151,
     "xfade_beats": 2,
     "seam": -0.253,
-    "why": "anchor: bar 45 on B095 (717.605 s, downbeat +0.315 s) - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
+    "why": "anchor: bar 45 on B095 (717.605 s, downbeat +0.711 s) - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
    },
    {
     "bars": [
      69,
      74
     ],
-    "at": 781.4553,
+    "at": 781.8504,
     "xfade_beats": 2,
     "seam": -0.197,
-    "why": "anchor: bar 69 on (end) (800.947 s, downbeat -19.491 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
+    "why": "anchor: bar 69 on (end) (800.947 s, downbeat -19.096 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
    "end_s": 800.947,
-   "closing_downbeat_s": 802.634
+   "closing_downbeat_s": 803.029
   }
  },
  "spaces": {
