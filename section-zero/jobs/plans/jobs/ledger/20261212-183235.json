@@ -1,0 +1,99 @@
+[
+ {
+  "job_id": "LAYER-B095-1",
+  "author": "ravi",
+  "files": [
+   "context/B095.md",
+   "jobs/ctx/3559.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B095.md": [
+    96141,
+    96575
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "computer void under B095 (b095-void meets b096-void, queue 1797118253862)",
+  "enqueued_at": 1797118268.0260522
+ },
+ {
+  "job_id": "SYNC-MERGE-1832",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3279.md",
+   "jobs/ctx/3571.md",
+   "jobs/ctx/6997.md",
+   "jobs/ctx/6998.md",
+   "jobs/ctx/6999.md",
+   "jobs/ctx/7000.md",
+   "jobs/ctx/7001.md",
+   "jobs/ctx/7002.md",
+   "jobs/ctx/7168.md",
+   "jobs/ctx/7169.md",
+   "jobs/ctx/7170.md",
+   "jobs/ctx/7171.md",
+   "jobs/ctx/7172.md",
+   "jobs/ctx/7173.md",
+   "jobs/ctx/7174.md",
+   "jobs/ctx/7175.md",
+   "jobs/ctx/7176.md",
+   "jobs/ctx/7177.md",
+   "jobs/ctx/7178.md",
+   "jobs/ctx/7179.md",
+   "jobs/ctx/7180.md",
+   "jobs/ctx/7181.md",
+   "jobs/ctx/7182.md",
+   "jobs/ctx/7183.md",
+   "jobs/ctx/7184.md",
+   "jobs/ctx/7185.md",
+   "jobs/ctx/7186.md",
+   "jobs/ctx/7187.md",
+   "jobs/ctx/7188.md",
+   "jobs/ctx/7189.md",
+   "jobs/ctx/7190.md",
+   "jobs/ctx/7191.md",
+   "jobs/ctx/7192.md",
+   "jobs/ctx/7193.md",
+   "jobs/ctx/7194.md",
+   "jobs/ctx/7195.md",
+   "jobs/ctx/7196.md",
+   "jobs/ctx/7197.md",
+   "jobs/ctx/7198.md",
+   "jobs/ctx/7199.md",
+   "jobs/ctx/7200.md",
+   "jobs/ctx/7201.md",
+   "jobs/ctx/7202.md",
+   "jobs/ctx/7203.md",
+   "jobs/ctx/7204.md",
+   "jobs/ctx/7205.md",
+   "jobs/ctx/7206.md",
+   "jobs/ctx/7207.md",
+   "jobs/ctx/7208.md"
+  ],
+  "lines_added": 356,
+  "lines_removed": 105,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 49 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1832",
+  "author": "ravi",
+  "files": [
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
