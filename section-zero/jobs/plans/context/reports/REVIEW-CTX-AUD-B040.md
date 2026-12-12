@@ -1,0 +1,13 @@
+# REVIEW-CTX-AUD-B040 — review of CTX-AUD-B040 (B040 AUD, row 1545) — ravi — 19:18–19:19
+Block written first in jobs/ctx/1545.md: 5 ok / 0 wrong, effective yes (22 sourced items: 11 table rows + 11 aud.* bullets; 9 bullets flipped raw→checked, 2 left raw: aud.shutter_held_vs_cut (wording), aud.music (not re-measured)).
+Method (own): cut 262–269 s of review-cut-2e35928.mp4 → 48 kHz mono, 10 ms RMS frames; speech = frames > −35 dB (cross-check −40), runs merged across <80 ms; pause = sub-threshold run ≥0.15 s; >5 kHz FFT band for the shutter. Voice ends from this scan, not silencedetect.
+1. ok — voice start 264.90: −44.7 dB @264.88 → −39.7 @264.89 → −21.7 @264.90 (−40 dB run starts 264.89). Matches B039 review onset 264.90. src: review-cut-2e35928.mp4
+2. ok — voice end 266.52: last frame > −35 dB 266.52 (−27.7), 266.53 −42.7; run 264.90–266.53 at both thresholds. src: same scan
+3. ok — shutter: >5 kHz band 3.0 (265.12) → 20.3 (265.13) → peak 38.1 (265.17); = flash 265.133. ChatGPT rule verified: assets-intake/workshop/timeline.py:26 flash=round((word('snapshot','picture')-.12)*30)/30; :42 places camera-shutter.oga at flash. Only one transient-class event in 264.3–266.7 → SFX rule ok.
+4. ok — B041 start: −35 dB run starts 267.69 (worker 267.70, CLOCK.md:30 reviewer 267.68), within 0.02.
+5. ok — pace: 10 syllables word by word (Let's keep a pic·ture of this pat·tern too). Only internal sub −35 dB gap 265.85–265.95 = 0.10 s (<0.15, nothing subtracted) → 10/1.62–1.63 s = 6.13–6.17 syl/s, ABOVE 4.8–5.4 (clone take snapshot.wav; re-take needed at 1.85–2.08 s speech, never time-stretch).
+Gaps: worker used −30 dB for neighbour ends; at −35 dB B039→B040 = 263.87→264.90 = 1.03 s, B040→B041 = 266.53→267.69 = 1.16 s (worker 1.08 / 1.18). Same verdict: inside PACING 0.6–1.2 (knowledge/PACING.md:8), over the 0.8–1.0 target. Annotated in B040.md.
+Held branch: shutter 278.128 leads held "picture" 279.837 by 1.71 s; vs the −0.133 target (279.704) it is 1.58 s early — row wording imprecise, left raw with note (PLAN should use target 279.70 or voice start +0.23).
+gaps_closed 1 = B040 true cut voice span 264.90–266.52 measured and confirmed (CLOCK.md 264.60/266.50 spec −0.30 early). Still OPEN: pace 6.17 over band (re-take decision), shutter vs "picture" pulse 0.13 s apart (one cue per mention — PLAN picks), held shutter 1.58 s early, music bed not re-measured.
+playbook fix: AUD bullets must state the dB threshold used for every boundary (−35 dB per REVIEW scan); worker's −30 dB ends shifted neighbour gaps by up to 0.05 s. Worker's own playbook_defect (brief points to context/PACING.md; file is knowledge/PACING.md) confirmed — counted 1.
+json_writes 0. plan_ready yes (completeness.py per worker; not re-run here).
