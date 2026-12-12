@@ -36,7 +36,8 @@
     "next": "LAYER-B066-1..5 (background/space, main assets, camera, pulses, pace check)",
     "layers_done": [
      "LAYER-B066-1 background (b066-void)",
-     "LAYER-B066-2 main assets (13-ray homes map, flat)"
+     "LAYER-B066-2 main assets (13-ray homes map, flat)",
+     "LAYER-B066-4 pulses (tip/map/homes/floor/age, explicit scale keys)"
     ]
    }
   },
@@ -246,7 +247,7 @@
      430.984916,
      437.656416
     ],
-    "why": "LAYER-B066-2 main assets: homes local map at house arrow tip - 13 cream rays (12 intake HOMES + seeded 13th, same data/geometry as b068-house-fan so ray identity persists), glowing centre, house label fading, timber-cabin/stone-manor ceramic props + example labels, floor-area/age axis lines+labels arriving on their words. Flat 2D plane, no materials yet (B068). Node time = film - 2.133333; event times = cut - 3.482 (beat-boundary mapping, cut beat 434.467 = film 433.118249). Carry into B067 (no splice-A vanish) is B067 layer row; group ends at B066/B067 boundary like b068 fan ends at its boundary.",
+    "why": "LAYER-B066-2 main assets: homes local map at house arrow tip - 13 cream rays (12 intake HOMES + seeded 13th, same data/geometry as b068-house-fan so ray identity persists), glowing centre, house label fading, timber-cabin/stone-manor ceramic props + example labels, floor-area/age axis lines+labels arriving on their words. Flat 2D plane, no materials yet (B068). Node time = film - 2.133333; event times = cut - 3.482 (beat-boundary mapping, cut beat 434.467 = film 433.118249). Carry into B067 (no splice-A vanish) is B067 layer row; group ends at B066/B067 boundary like b068 fan ends at its boundary. LAYER-B066-4 pulses: tip centre 431.795, map rays+centre 433.615, homes rays 435.165, floor-area axis+label 435.815, age axis+label 437.035 (node peaks, each onset-20 ms on placed Ravi take, gaps 1.82/1.55/0.65/1.22 s and 6.46 s to B068 brick peak 443.491; SYNC.md rules 1, 9). House skipped (spacing + label gone).",
     "data": {
      "homes": [
       {
@@ -350,7 +351,7 @@
         }
        ]
       },
-      "why": "floor-area axis line arrives with its label (cut 439.07-440.0, B066.md EVENTS; node=cut-3.482 beat-boundary mapping); same geometry/ink as b068 axis so the pair carries unchanged (style sheet rule 1).",
+      "why": "floor-area axis line arrives with its label (cut 439.07-440.0, B066.md EVENTS; node=cut-3.482 beat-boundary mapping); same geometry/ink as b068 axis so the pair carries unchanged (style sheet rule 1). LAYER-B066-4 pulse: swells 1.10x on spoken 'floor' — /f/ frication onset clip +4.600 s = node 435.835, peak 435.815 = onset -20 ms; attack 0.15 / release 0.20, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; plans/context/B066.md:283 pulse-on-axis proposal).",
       "tracks": {
        "opacity": [
         [
@@ -362,8 +363,28 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         435.665,
+         1
+        ],
+        [
+         435.815,
+         1.1,
+         "smooth"
+        ],
+        [
+         436.015,
+         1,
+         "smooth"
+        ]
        ]
-      }
+      },
+      "origin": [
+       0.5,
+       0.497222
+      ]
      },
      {
       "id": "b066-axis-age",
@@ -384,7 +405,7 @@
         }
        ]
       },
-      "why": "age axis line arrives with its label (cut 440.1-440.3); same geometry/ink as b068 axis.",
+      "why": "age axis line arrives with its label (cut 440.1-440.3); same geometry/ink as b068 axis. LAYER-B066-4 pulse: swells 1.10x on spoken 'age' — vowel onset after silence clip +5.820 s = node 437.055, peak 437.035 = onset -20 ms; attack 0.15 / release 0.20, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; plans/context/B066.md:283 pulse-on-axis proposal).",
       "tracks": {
        "opacity": [
         [
@@ -396,8 +417,28 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         436.885,
+         1
+        ],
+        [
+         437.035,
+         1.1,
+         "smooth"
+        ],
+        [
+         437.235,
+         1,
+         "smooth"
+        ]
        ]
-      }
+      },
+      "origin": [
+       0.5,
+       0.497222
+      ]
      },
      {
       "id": "b066-ray01",
@@ -428,7 +469,43 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 1 'timber cabin' (48 m2, 75 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068)."
+      "why": "home 1 'timber cabin' (48 m2, 75 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         433.465,
+         1
+        ],
+        [
+         433.615,
+         1.1,
+         "smooth"
+        ],
+        [
+         433.815,
+         1,
+         "smooth"
+        ],
+        [
+         435.015,
+         1
+        ],
+        [
+         435.165,
+         1.1,
+         "smooth"
+        ],
+        [
+         435.365,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b066-ray02",
@@ -459,7 +536,43 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 2 'wood bungalow' (92 m2, 32 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068)."
+      "why": "home 2 'wood bungalow' (92 m2, 32 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         433.465,
+         1
+        ],
+        [
+         433.615,
+         1.1,
+         "smooth"
+        ],
+        [
+         433.815,
+         1,
+         "smooth"
+        ],
+        [
+         435.015,
+         1
+        ],
+        [
+         435.165,
+         1.1,
+         "smooth"
+        ],
+        [
+         435.365,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b066-ray03",
@@ -490,7 +603,43 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 3 'frame farmhouse' (185 m2, 115 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068)."
+      "why": "home 3 'frame farmhouse' (185 m2, 115 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         433.465,
+         1
+        ],
+        [
+         433.615,
+         1.1,
+         "smooth"
+        ],
+        [
+         433.815,
+         1,
+         "smooth"
+        ],
+        [
+         435.015,
+         1
+        ],
+        [
+         435.165,
+         1.1,
+         "smooth"
+        ],
+        [
+         435.365,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b066-ray04",
@@ -521,7 +670,43 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 4 'timber lodge' (260 m2, 22 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068)."
+      "why": "home 4 'timber lodge' (260 m2, 22 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         433.465,
+         1
+        ],
+        [
+         433.615,
+         1.1,
+         "smooth"
+        ],
+        [
+         433.815,
+         1,
+         "smooth"
+        ],
+        [
+         435.015,
+         1
+        ],
+        [
+         435.165,
+         1.1,
+         "smooth"
+        ],
+        [
+         435.365,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b066-ray05",
@@ -552,7 +737,43 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 5 'brick terrace' (78 m2, 110 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068)."
+      "why": "home 5 'brick terrace' (78 m2, 110 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         433.465,
+         1
+        ],
+        [
+         433.615,
+         1.1,
+         "smooth"
+        ],
+        [
+         433.815,
+         1,
+         "smooth"
+        ],
+        [
+         435.015,
+         1
+        ],
+        [
+         435.165,
+         1.1,
+         "smooth"
+        ],
+        [
+         435.365,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b066-ray06",
@@ -583,7 +804,43 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 6 'brick duplex' (152 m2, 45 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068)."
+      "why": "home 6 'brick duplex' (152 m2, 45 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         433.465,
+         1
+        ],
+        [
+         433.615,
+         1.1,
+         "smooth"
+        ],
+        [
+         433.815,
+         1,
+         "smooth"
+        ],
+        [
+         435.015,
+         1
+        ],
+        [
+         435.165,
+         1.1,
+         "smooth"
+        ],
+        [
+         435.365,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b066-ray07",
@@ -614,7 +871,43 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 7 'brick villa' (227 m2, 84 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068)."
+      "why": "home 7 'brick villa' (227 m2, 84 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         433.465,
+         1
+        ],
+        [
+         433.615,
+         1.1,
+         "smooth"
+        ],
+        [
+         433.815,
+         1,
+         "smooth"
+        ],
+        [
+         435.015,
+         1
+        ],
+        [
+         435.165,
+         1.1,
+         "smooth"
+        ],
+        [
+         435.365,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b066-ray08",
@@ -645,7 +938,43 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 8 'brick townhouse' (101 m2, 12 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068)."
+      "why": "home 8 'brick townhouse' (101 m2, 12 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         433.465,
+         1
+        ],
+        [
+         433.615,
+         1.1,
+         "smooth"
+        ],
+        [
+         433.815,
+         1,
+         "smooth"
+        ],
+        [
+         435.015,
+         1
+        ],
+        [
+         435.165,
+         1.1,
+         "smooth"
+        ],
+        [
+         435.365,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b066-ray13",
@@ -676,7 +1005,43 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 13 'brick home 13 (seeded)' (248 m2, 100 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068)."
+      "why": "home 13 'brick home 13 (seeded)' (248 m2, 100 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         433.465,
+         1
+        ],
+        [
+         433.615,
+         1.1,
+         "smooth"
+        ],
+        [
+         433.815,
+         1,
+         "smooth"
+        ],
+        [
+         435.015,
+         1
+        ],
+        [
+         435.165,
+         1.1,
+         "smooth"
+        ],
+        [
+         435.365,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b066-ray09",
@@ -707,7 +1072,43 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 9 'stone cottage' (65 m2, 143 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068)."
+      "why": "home 9 'stone cottage' (65 m2, 143 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         433.465,
+         1
+        ],
+        [
+         433.615,
+         1.1,
+         "smooth"
+        ],
+        [
+         433.815,
+         1,
+         "smooth"
+        ],
+        [
+         435.015,
+         1
+        ],
+        [
+         435.165,
+         1.1,
+         "smooth"
+        ],
+        [
+         435.365,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b066-ray10",
@@ -738,7 +1139,43 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 10 'stone farmhouse' (174 m2, 94 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068)."
+      "why": "home 10 'stone farmhouse' (174 m2, 94 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         433.465,
+         1
+        ],
+        [
+         433.615,
+         1.1,
+         "smooth"
+        ],
+        [
+         433.815,
+         1,
+         "smooth"
+        ],
+        [
+         435.015,
+         1
+        ],
+        [
+         435.165,
+         1.1,
+         "smooth"
+        ],
+        [
+         435.365,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b066-ray11",
@@ -769,7 +1206,43 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 11 'stone manor' (284 m2, 135 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068)."
+      "why": "home 11 'stone manor' (284 m2, 135 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         433.465,
+         1
+        ],
+        [
+         433.615,
+         1.1,
+         "smooth"
+        ],
+        [
+         433.815,
+         1,
+         "smooth"
+        ],
+        [
+         435.015,
+         1
+        ],
+        [
+         435.165,
+         1.1,
+         "smooth"
+        ],
+        [
+         435.365,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b066-ray12",
@@ -800,7 +1273,43 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 12 'stone courtyard house' (135 m2, 56 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068)."
+      "why": "home 12 'stone courtyard house' (135 m2, 56 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         433.465,
+         1
+        ],
+        [
+         433.615,
+         1.1,
+         "smooth"
+        ],
+        [
+         433.815,
+         1,
+         "smooth"
+        ],
+        [
+         435.015,
+         1
+        ],
+        [
+         435.165,
+         1.1,
+         "smooth"
+        ],
+        [
+         435.365,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b066-centre-glow",
@@ -826,7 +1335,43 @@
       "fill": {
        "color": "#F9D274"
       },
-      "why": "house mean arrow seen end-on = glowing centre (purpose_return.py:191-193 width 5.5 BGR(116,210,249)=#F9D274; cut centre px #E3D09D glow-blended, B066.md ASSETS)."
+      "why": "house mean arrow seen end-on = glowing centre (purpose_return.py:191-193 width 5.5 BGR(116,210,249)=#F9D274; cut centre px #E3D09D glow-blended, B066.md ASSETS). LAYER-B066-4 pulses: centre glow (house-arrow tip seen end-on) swells 1.10x on spoken 'tip' — /t/ burst clip +0.580 s = node 431.815, peak 431.795 = onset -20 ms (plans/context/B066.md:65 tip-pulse proposal); and with the rays on 'map' peak 433.615; attack 0.15 / release 0.20, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3). 'house' gets no pulse: peak would be node 432.225, 0.43 s after tip (<0.5 s, SYNC rule 9) and the house label has faded out by 432.12.",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         431.645,
+         1
+        ],
+        [
+         431.795,
+         1.1,
+         "smooth"
+        ],
+        [
+         431.995,
+         1,
+         "smooth"
+        ],
+        [
+         433.465,
+         1
+        ],
+        [
+         433.615,
+         1.1,
+         "smooth"
+        ],
+        [
+         433.815,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b066-label-house",
@@ -967,7 +1512,7 @@
        131,
        31
       ],
-      "why": "axis label, no units (Age decided GAPCLOSE-0843-A, not History; floor area exact term Doc B066); same asset/box as B068 so it carries unchanged (style rule 1). Fades in with its axis line on the spoken word (cut timing, node=cut-3.482).",
+      "why": "axis label, no units (Age decided GAPCLOSE-0843-A, not History; floor area exact term Doc B066); same asset/box as B068 so it carries unchanged (style rule 1). Fades in with its axis line on the spoken word (cut timing, node=cut-3.482). LAYER-B066-4 pulse: swells 1.10x on spoken 'floor' — /f/ frication onset clip +4.600 s = node 435.835, peak 435.815 = onset -20 ms; attack 0.15 / release 0.20, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; plans/context/B066.md:283 pulse-on-axis proposal).",
       "tracks": {
        "opacity": [
         [
@@ -979,8 +1524,28 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         435.665,
+         1
+        ],
+        [
+         435.815,
+         1.1,
+         "smooth"
+        ],
+        [
+         436.015,
+         1,
+         "smooth"
+        ]
        ]
-      }
+      },
+      "origin": [
+       0.5,
+       0.5
+      ]
      },
      {
       "id": "b066-label-age",
@@ -992,7 +1557,7 @@
        57,
        32
       ],
-      "why": "axis label, no units (Age decided GAPCLOSE-0843-A, not History; floor area exact term Doc B066); same asset/box as B068 so it carries unchanged (style rule 1). Fades in with its axis line on the spoken word (cut timing, node=cut-3.482).",
+      "why": "axis label, no units (Age decided GAPCLOSE-0843-A, not History; floor area exact term Doc B066); same asset/box as B068 so it carries unchanged (style rule 1). Fades in with its axis line on the spoken word (cut timing, node=cut-3.482). LAYER-B066-4 pulse: swells 1.10x on spoken 'age' — vowel onset after silence clip +5.820 s = node 437.055, peak 437.035 = onset -20 ms; attack 0.15 / release 0.20, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; plans/context/B066.md:283 pulse-on-axis proposal).",
       "tracks": {
        "opacity": [
         [
@@ -1004,8 +1569,28 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         436.885,
+         1
+        ],
+        [
+         437.035,
+         1.1,
+         "smooth"
+        ],
+        [
+         437.235,
+         1,
+         "smooth"
+        ]
        ]
-      }
+      },
+      "origin": [
+       0.5,
+       0.5
+      ]
      }
     ]
    },
