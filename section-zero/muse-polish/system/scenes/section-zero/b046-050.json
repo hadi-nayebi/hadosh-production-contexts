@@ -6,7 +6,7 @@
   {
    "id": "B046",
    "unit": "U04",
-   "start": 305.677,
+   "start": 301.399583,
    "end": 309.527,
    "arc": "ARC-4",
    "written": {
@@ -142,7 +142,7 @@
      720
     ],
     "time": [
-     303.543667,
+     299.26625,
      332.113667
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
@@ -158,7 +158,7 @@
      720
     ],
     "time": [
-     303.543667,
+     299.26625,
      307.393667
     ],
     "why": "SKEL-B046: caption card = the approved words, on black, until picture layers land."
@@ -232,8 +232,8 @@
  "assets": {
   "ravi-b046": {
    "src": "assets/audio/voice/placeholder-ravi/B046_ravi.wav",
-   "sha256": "090009c9fb89e87b526e7b5d18d4e4b32ed79c6468ed4aecc438f5da1cc7de47",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B046 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "3870ffa753d9f00abc77588e4875aef0292c221cb0939f0e27a4e8f2a6d599df",
+   "note": "Ravi TTS placeholder (SKEL-FIX-B046 2026-12-11: new take speed 122, words == final_script B046 exactly, not time-stretched; pace 5.07 syl/s manual 17 syl, 5.37 at final_script 18 syl, -20.1 LUFS). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b046": {
    "src": "assets/skeleton/captions/B046.png",
@@ -287,11 +287,11 @@
     "id": "voice-b046",
     "asset": "ravi-b046",
     "time": [
-     305.927,
-     309.327125
+     301.399583,
+     304.753333
     ],
     "gain": 0.891,
-    "why": "B046 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B046 line, Ravi placeholder, SKEL-FIX-B046: new Ravi TTS take (speed 122, same final_script words, not time-stretched), clip at beat start shifted earlier so gap after B045 speech = 0.65 s. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b046",
