@@ -2536,3 +2536,11 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-168 | applied: TX redo 5197/5199/5201/5203/5205/5207/5209 + LAYER 3217-3220 artifact in beat files with explicit keep/change | 05:47 |
 | L-169 | applied: row updated stamps EST now | 05:47 |
 | L-170 | applied: pace BREACH only vs hard cap, WATCH inside cap | 05:47 |
+
+## Applied-by — Noema (2026-12-12 05:52 EST, rows 3173,3175-3179,3185,3191,3197,5201,5207,rev3217-3219)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-171 | applied: cited fresh HQ r-078/t-012 + branch head 0c21d7f1, not stale local front matter | 05:52 |
+| L-172 | applied: pace rows measured speech-only vs 4.8-5.4 band on playing take | 05:52 |
+| L-173 | not relevant: no tree/stage proof claimed this cycle | 05:52 |
+| L-174 | applied: stale pace labelled stale/null; gaps only with CLOSE_LINE total 0 | 05:52 |
