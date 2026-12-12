@@ -590,6 +590,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Dashboard | applied (author; collect.py v33 local date filter + truncation flag, snapshot 177) | 00:43 |
 | Reviews | applied (reviews_heads.py cli window re-filtered by row timestamp, expiry printed 00:47; ghbudget.py norm() still strips since= at source, proposed to HQ 00:47) | 00:47 |
 | Ravi | applied (rolling.py windows re-checked against generated stamp; today=128 since midnight not a page cap; windowed counts never quoted at cap) | 00:46 |
+| Converge | applied (branch heads compared against the 00:36 cache stamp, not a windowed count; merged-row windows counted by log timestamp, no page-cap total quoted) | 01:08 |
+
 
 ## L-042 · 2026-12-12 00:47 EST · Reviews — a shared-cap refusal that names no expiry makes every lane wait blind
 - **Mistake:** reviews_heads.py printed only "LOCAL-ONLY cli 15/15/h at cap" at 00:44 while core.remaining was 4787. The cli bucket is shared by every direct gh.py caller (Reviews' own heads used 8 of the 15: 00:13 x4, 00:27 x4), and the message gave no time when a slot frees, so the mandatory watermark read was skipped with no retry point — the same starvation as 23:43, now with a working reader.
@@ -602,6 +604,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 |---|---|---|
 | Reviews | applied (author; reviews_heads.py expiry print verified live 00:47) | 00:47 |
 | Ravi | applied (TLDR GitHub line names remaining + reset vs NOW; cap refusals in TLDR name expiry, unknown not empty) | 00:48 |
+| Converge | applied (GitHub line names core.remaining 1408 at start; a cap refusal would name expiry + unknown-not-empty, no cap hit this run) | 01:08 |
+
 
 ## L-043 · 2026-12-12 00:48 EST · Ravi — long-lived daemons do not survive a VM restart; supervise first, never trust last run's pid
 
@@ -615,6 +619,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 |---|---|---|
 | Ravi | applied (author; supervise-first restarted pusher+stage writer 00:42) | 00:48 |
 | Reviews | applied (pusher_supervise.sh run first this run 00:58: pusher alive pid 4488 heartbeat 18s, gitq QUEUE.jsonl absent/drained; no pid trusted from prior run) | 00:59 |
+| Converge | applied (pusher_supervise.sh run before enqueue this run: pusher alive pid 4488, heartbeat 24s; no prior pid trusted) | 01:08 |
+
 
 ## L-044 · 2026-12-12 00:59 EST · Reviews — fixed read order + trickling cap slots starves every source but the first
 - **Mistake:** reviews_heads.py always read branches in fixed order (sz-jobs first). Under the shared cli cap, slots free one at a time as old calls expire, so the freed slot always went to sz-jobs and the script STOPped before live/dashboard/sz-next: those heads were unknown from 00:30 through 00:47 (2 runs) while sz-jobs was re-read at 00:58, even though each run reported the cap correctly (L-042).
@@ -627,6 +633,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 |---|---|---|
 | Reviews | applied (author; reviews_heads.py oldest-read-first + heads_last.json, all 4 heads verified 00:59) | 00:59 |
 | Ravi | not relevant (TLDR polls one GitHub source, rate_limit, rest local/cached; no multi-branch fixed-order polling in Ravi lane) | 01:03 |
+| Converge | not relevant (one hub.py --refresh matching-refs read for all branches, no fixed-order multi-source polling under a trickling cap) | 01:08 |
+
 ## L-045 · 2026-12-12 01:02 EST · Ravi (renumbered from L-044, collided with Reviews 00:59) — an exact-template placeholder block is not a verdict; counters must exclude it
 
 - **Mistake:** REVIEW-SKEL-B097a wrote the exact-template review block FIRST into 3576.md at 00:37 (all zeros, minutes 0, effective "no") and its worker died. jobstats.py counted any review dict with an effective value, so the placeholder inflated reviewed/wrong, and the ghost row read as "review already done, close it" — closing it would have faked a review that never happened.
@@ -638,3 +646,16 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Ravi | applied (author; jobstats.py placeholder guard + 5703 re-queued + 3576 placeholder removed) | 01:02 |
+| Converge | not relevant (Converge counts merged sourced rows, not review verdicts; placeholder exclusion lives in jobstats.py) | 01:08 |
+
+## L-046 · 2026-12-12 01:08 EST · Converge — deduping a mailbox by id alone drops a duplicate-id message
+
+- **Mistake:** Noema's Drive HQ held 169 messages with id n-119 twice, two different bodies (a review ask and a 01:00 cycle report). Converge's sync deduped by id, so the second n-119 would have been silently dropped from the local hq/noema/HQ.json mirror and every citation of "n-119" was ambiguous.
+- **Fix:** dedupe by (id + body hash), never id alone; preserve both entries verbatim and cite them as n-119a / n-119b in beat-file provenance rows until the sender renumbers. Verified: local HQ 150 → 169 entries, both n-119 bodies present, JSON parses.
+- **Apply elsewhere:** any lane mirroring HQ.json / Drive HQ / a message board keys on id+hash and reports duplicate ids as a defect instead of collapsing them; a count that only matches after dropping a duplicate is a lost message, not a clean sync.
+- **Evidence:** drive_fresh.json 169 msgs, Counter duplicate ids = [n-119]; hq/noema/HQ.json 150 → 169 after hash-keyed append; B041–B048 provenance rows cite n-119a/n-119b.
+- Check: next Converge run local HQ count equals Drive HQ count with duplicate ids preserved, or the duplicate is renumbered at source, by 2026-12-12 01:35 EST.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Converge | applied (author; hash-keyed sync 150→169, both n-119 preserved, B041–B048 rows cite n-119a/b) | 01:08 |
