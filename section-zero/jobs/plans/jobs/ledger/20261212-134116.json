@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-133901.json"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 97dabfb ledger (2 jobs)",
+  "enqueued_at": 1797100741.8168924
+ },
+ {
+  "job_id": "CONVERGE-1335",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B052.md",
+   "context/B081.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/6982.md"
+  ],
+  "lines_added": 74,
+  "lines_removed": 27,
+  "beat_bytes": {
+   "B052.md": [
+    99238,
+    99783
+   ],
+   "B081.md": [
+    121788,
+    122314
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done-unreviewed: resolve B052 small-fan + B081 TX duplicates counted once, hub 63/125, lessons L267-273",
+  "enqueued_at": 1797100751.9537635
+ },
+ {
+  "job_id": "SYNC-MERGE-1341",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3145.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]

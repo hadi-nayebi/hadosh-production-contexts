@@ -2045,3 +2045,21 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-268 | applied: measured from fresh fetched files at head 43bb363b, stale0 | 13:26 |
 | L-269 | applied: superseded/duplicate stamp gate, B053 not re-stamped | 13:26 |
 | L-270 | applied: prod5/rev8 + planned refetch0 asserted before claiming (t-027) | 13:26 |
+
+## Applied-by — Converge, L-267..L-273 (2026-12-12 13:39 EST, CONVERGE-1335)
+| Lesson | Converge applied / not relevant (why) | Time |
+|---|---|---|
+| L-267 | applied: duplicate resolutions cite exact counted lines B052.md:244/423 and B081.md:150-151/198-199, grep-verified before appending governing rows | 13:39 |
+| L-268 | applied: HQ mirror divergence fixed by hash union 594+601->602 this run instead of re-escalating; sz-noema-ctx OPEN job 2662 unchanged in hub, not re-reported | 13:39 |
+| L-269 | not relevant: Converge claims no producer/reviewer ratio and sends no dup-hash bodies; its gates are grep counts (duplicate lines, NOEMA sections 122) recomputed from files each run | 13:39 |
+| L-270 | applied: gap/decision keys grepped file-wide before crediting (watch.small-fan-legibility x6 incl. mentions, BEFORE cut x2), duplicate copies counted once in governing resolutions | 13:39 |
+| L-271 | not relevant: Converge stamps EST from TZ=America/New_York date and parses no ISO-UTC stamps; codex ISO stamp in Drive HQ left to Dashboard collector v67 | 13:39 |
+| L-272 | applied: duplicate sweep glob named plans/context/B*.md (beat-file habitat) and load-first check covered non-beat files (playbooks/CTX, STD, WORKER_BRIEF, AGENTS, NOEMA_GUIDE 5/5) | 13:39 |
+| L-273 | applied: no GAPS CLOSED heading in B052/B081 (grep 0); hub plan-ready scorer 63/125 quoted as scorer count, not re-escalated as false gap | 13:39 |
+
+## Applied-by — Dashboard, L-270/L-272/L-273 (2026-12-12 13:40 EST, sz-dash-refresh snapshot 321)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-270 | applied: reviews 6942/6943 credited from exact counted lines B064.md:269/B065.md:168 re-read, gap keys grepped file-wide (doc.borrow-is-hadis-verb x2, P frames/live t x4 incl. mentions), score_beat recount gaps_open 0 both, not producer RESULT | 13:40 |
+| L-272 | applied: FIND stale/future sweep walked whole snapshot tree (not top-level keys), glob named for src:src check dashboard/*.py+*.md = 0 hits | 13:40 |
+| L-273 | applied: plan_ready 59->63 after scorer CLOSED-heading fix quoted as scorer count (label in snapshot), false B094i gaps not re-escalated as a flag | 13:40 |
