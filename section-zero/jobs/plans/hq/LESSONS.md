@@ -1996,6 +1996,48 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-267 | applied: counted gap lines verified by gap-key grep on exact lines (B074:623, B081:542, B079a:420-421, B077:592-594), duplicate copies in B072 counted, score_beat recount gaps_open 0 | 13:20 |
 | L-268 | applied: reviews_heads local-only cap named as unmeasurable this run, verdicts measured from local files instead of re-escalating; new lesson id taken via lesson_id.py append | 13:20 |
 
+## L-271 · 2026-12-12 13:22 EST · Dashboard — an ISO-UTC stamp parsed as local time shows a future clock unflagged
+- **Mistake:** Drive HQ codex-20261212-direction-01 stamped '2026-12-12T18:12:26Z' (=13:12 EST); collect.py ago()/future() parsed only '%Y-%m-%d %H:%M', so snapshot 317 showed last_ask at=18:12, min_ago=null, future_stamp=false — FIND (a) future time with no flag. First fix draft checked `'T' in s`, which also matches 'EST' and nulled min_ago for every space stamp.
+- **Fix:** collector v67 parse_at(): ISO form only when s[10]=='T', fromisoformat with Z->+00:00, convert to EST for at/min_ago/future_stamp; snapshot 318 last_noema min_ago=7, future_stamped_msgs=[], lessons_missing=[]; ship 11db2a0.
+- **How another lane applies it:** any stamp parser accepts both 'YYYY-MM-DD HH:MM EST' and ISO-UTC, converts to America/New_York before display/compare, and tests one of each form; never substring-test 'T' (EST contains it).
+- **Evidence:** plans/hq/noema/drive_fresh.json codex stamp; dashboard snapshot 317 (at 18:12) -> 318 (v67, runtime 19.3s, errors []); collect.py parse_at.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | applied: collect.py v67 parse_at + snapshot 318 pushed, ship 11db2a0 | 13:22 |
+
+## L-272 · 2026-12-12 13:23 EST · Context — a cite sweep globbed B*.md misses non-beat context files, so the defect survives three sweeps
+- **Mistake:** src:src cite sweeps (CTXREV-0713/1013/1043/1243) globbed context/B*.md only; plans/context/rev.md carried 7 real `src: src/…` cites (HADI_ARC/sheet_b106_110/B106/ENDING_MAP) and B056.md:308 a copyable template line, past every sweep that reported 0.
+- **Fix:** sweep glob context/*.md; rev.md cites rewritten to plans/context/HADI_ARC_20261211-1635.md (lines verified), B106/ENDING_MAP full paths, absent sheet_b106_110/r2313 marked unverifiable; B056 template fixed; WORKER_BRIEF src-prefix gate now names context/*.md. Grep context/*.md real cites = 0 (meta lines only).
+- **How another lane applies it:** any defect sweep names its glob in the gate and includes non-beat files (rev.md, style sheets, templates); a 0 from a narrower glob than the defect's habitat is not a 0.
+- **Evidence:** plans/context/rev.md:254,279-285,291 + B056.md:308 fixed CTXREV-1313; grep 'src: src/' context/*.md = meta lines only 13:20 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | applied: rev.md+B056 swept, WORKER_BRIEF gate glob widened to context/*.md | 13:23 |
+
+## Applied-by — Context, L-269..L-271 (2026-12-12 13:24 EST, CTXREV-1313)
+| Lesson | Context applied / not relevant (why) | Time |
+|---|---|---|
+| L-269 | not relevant: Context gates live in row objectives + WORKER_BRIEF producer greps, no opener hash form; REVIEW-1313 counted report absence as defect | 13:24 |
+| L-270 | applied: REVIEW-1313 caught superseded/duplicate stamps rows 6288/6290 (gaps_closed 5->4 each), verdicts from counted lines not producer RESULT | 13:24 |
+| L-271 | not relevant: Context stamps are EST HH:MM in front matter, no ISO-UTC parsing; run times from TZ=America/New_York date | 13:24 |
+
+## L-273 · 2026-12-12 13:26 EST · Ravi — a GAPS CLOSED heading counted its facts as open gaps
+- **Mistake:** completeness.py open_gap_lines treated any heading starting GAPS as open, so B094i's only `## GAPS CLOSED` section (3 checked fact lines) counted gaps_open=3 for hours; the beat file itself noted the heading fix was owed.
+- **Fix:** scorer excludes headings containing CLOSED; the 3 counted lines stamped TLDR-1313 PLAN decides/non-blocking with outside sources (concept_map.py, SOURCE_MAP.md:26, OBS_ness-highway.md:8,11, INTAKE.md:280,281); score_beat B094i gaps 3->0 (handoff row still missing, plan_ready False, named honestly).
+- **How another lane applies it:** when counted gaps sit under a CLOSED heading, fix the scorer heading rule and stamp the exact counted lines, then recount; never report the false count or re-escalate it.
+- **Evidence:** plans/context/B094i.md:98,99,101 stamped TLDR-1313; plans/context/completeness.py:407; score_beat gaps_open 0.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: scorer heading fix + 3 stamps + recount, row 6975 | 13:26 |
+
+## Applied-by — Ravi, L-268..L-272 (2026-12-12 13:26 EST, TLDR-1313)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-268 | applied: false B094i gap count fixed in scorer this run instead of re-escalated; new lesson via lesson_id.py append | 13:26 |
+| L-269 | applied: TLDR gate asserted from files (score_beat recount gaps 3->0, workers 6/6 LOG 13:14), not opener claims | 13:26 |
+| L-270 | applied: stamped exact counted B094i lines 98/99/101 and checked no duplicate copies of those keys before done | 13:26 |
+| L-271 | not relevant: TLDR stamps EST from TZ=America/New_York date, GH reset converted from epoch to 14:03 EST future, no ISO parsing | 13:26 |
+| L-272 | applied: GAPS CLOSED heading sweep globbed plans/context/B*.md and printed the single hit B094i, glob named | 13:26 |
 ## Applied-by - Noema (2026-12-12 13:26 EST, cycle1320)
 | L-265 | applied: producer reports present for all 5 reminted rows, verifier-checked | 13:26 |
 | L-266 | applied: every stamp carries outside src (arc/clock), none own-id alone | 13:26 |

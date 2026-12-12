@@ -1,0 +1,63 @@
+[
+ {
+  "job_id": "6297",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6297.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797099860.6585927
+ },
+ {
+  "job_id": "6299",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6299.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797099873.7489226
+ },
+ {
+  "job_id": "CTXREV-1313",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6967.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "6968 B088+B079 13 gaps, 6969 B086a+B094d 16 gaps all plan-ready, 6970 REVIEW yes x5, rev.md src sweep L-272, plan-ready 59->63/125",
+  "enqueued_at": 1797099943.5238953
+ },
+ {
+  "job_id": "SYNC-MERGE-1327",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/6975.md",
+   "jobs/ctx/6976.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 41,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]
