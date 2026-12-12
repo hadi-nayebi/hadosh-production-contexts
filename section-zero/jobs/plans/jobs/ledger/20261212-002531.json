@@ -1,0 +1,115 @@
+[
+ {
+  "job_id": "REVIEW-ALT-ADD-B074-LANDING",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-ALT-ADD-B074-LANDING.md",
+   "jobs/ctx/5382.md",
+   "jobs/ctx/5635.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-ALT-ADD-B074-LANDING.md": [
+    0,
+    186
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "landing review ALT-ADD-B074 effective yes 9ok/0wrong landed a77163c",
+  "enqueued_at": 1797052968.309386
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-002323.json"
+  ],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 6ceb5a0 ledger (4 jobs)",
+  "enqueued_at": 1797053003.2989392
+ },
+ {
+  "job_id": "REVIEW-SKEL-FIX-B073-WORDS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5404.md",
+   "jobs/ctx/5636.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review row 5404 effective yes 5 ok 0 wrong; own ASR Holmes/homes homophone, pace 6.93 owned by 5326",
+  "enqueued_at": 1797053024.1113477
+ },
+ {
+  "job_id": "REVIEW-ATOM-SPACE3D-LINES2-B036-B040",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-ATOM-SPACE3D-LINES2-B036-B040.md",
+   "jobs/ctx/5573.md",
+   "jobs/ctx/5637.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-ATOM-SPACE3D-LINES2-B036-B040.md": [
+    0,
+    2467
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review row 5573 effective yes 6 ok 0 wrong new 4 dup 0 gaps 2",
+  "enqueued_at": 1797053069.590753
+ },
+ {
+  "job_id": "ALT-ADD-B079",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5384.md",
+   "jobs/ctx/5642.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "landing enqueued 1797053077670, fork 507.516 rejoin 514.846, 26 pairs, validator 0 errors, ALT-SELECT-B079 row 5642 waiting-hadi",
+  "enqueued_at": 1797053107.606525
+ },
+ {
+  "job_id": "REVIEW-SKEL-FIX-B094f-WORDS",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-FIX-B094f-WORDS.md",
+   "jobs/ctx/5407.md",
+   "jobs/ctx/5638.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-SKEL-FIX-B094f-WORDS.md": [
+    0,
+    1815
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review row 5407 effective yes 5 ok 0 wrong new_facts 3 duplicates 0",
+  "enqueued_at": 1797053109.4221177
+ }
+]

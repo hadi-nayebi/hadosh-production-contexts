@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "ALT-ADD-B077",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: ALT-ADD-B077 land alt-b077 fork B077 494.656 rejoin B078 501.246, 25 ALT pairs cumulative incl b074, music gainKeys preserved, pace 4.97 syl/s ASR verbatim, validator 0 errors",
+  "files": [
+   "system/scenes/section-zero/alt-b077.json",
+   "system/scenes/assets/audio/voice/alt/B077-b_ravi.wav",
+   "system/scenes/assets/alt/captions/B077-b.png",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "6ceb5a0e2785e6d3ce06b29bee9466f91704d3ae"
+ },
+ {
+  "job_id": "SKEL-FIX-B094f-WORDS",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B094f re-take, ASR hears Ness/House Ness (was nest), pace 5.11 syl/s -35dB, clip end 694.875958",
+  "files": [
+   "system/scenes/section-zero/b094e-094j.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B094f_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "6ceb5a0e2785e6d3ce06b29bee9466f91704d3ae"
+ },
+ {
+  "job_id": "ATOM-SPACE3D-LINES2-B036-B040",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B036-B040 leaders 3->4 rays 8->10 halo 12->15 (SPACE3D line_weight floor)",
+  "files": [
+   "system/scenes/section-zero/b036-040.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "6ceb5a0e2785e6d3ce06b29bee9466f91704d3ae"
+ },
+ {
+  "job_id": "SKEL-FIX-B067",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: SKEL-FIX-B067 gap B066->B067 2.213918->0.650000 (onset 439.918415), pace existing take 5.37 syl/s -35dB PASS, alt-b066 rejoin re-pinned 439.475082, validator 0 errors",
+  "files": [
+   "system/scenes/section-zero/b066-071.json",
+   "system/scenes/section-zero/alt-b066.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "6ceb5a0e2785e6d3ce06b29bee9466f91704d3ae"
+ }
+]
