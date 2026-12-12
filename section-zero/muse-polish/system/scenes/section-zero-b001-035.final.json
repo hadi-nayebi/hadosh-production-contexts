@@ -27,7 +27,7 @@
   1280,
   720
  ],
- "duration": 720.517,
+ "duration": 758.986,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -1809,7 +1809,7 @@
     "B094j"
    ],
    "start": 616.176,
-   "end": 720.517,
+   "end": 719.517,
    "theme_rules": {
     "motion_style": "panel-based: word chips combine, arrows fan and sum",
     "entrance_ease": "unspecified in sources",
@@ -1966,9 +1966,12 @@
    "name": "The concept map, workshop and river (context question)",
    "purpose": "Return to the concept map (houseboat as boat and home, a wooden boat borrowing two directions), admit there are more directions than we can show (12,288 in the largest GPT-3), then pose the next problem: can context change a word's direction (bank at the computer vs by the river).",
    "serves_objective": "Closes this section and hands off to the next one with an open question.",
-   "beats": [],
-   "start": 793.028,
-   "end": 840.201,
+   "beats": [
+    "B095",
+    "B099"
+   ],
+   "start": 719.517,
+   "end": 758.986,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -2203,6 +2206,9 @@
   },
   {
    "$include": "section-zero/b094e-094j.json#/beats"
+  },
+  {
+   "$include": "section-zero/b095-099.json#/beats"
   }
  ],
  "provenance": "Props, poses and motion converted from ChatGPT 1D-Approved timeline.json (read as data); clocks measured against the review cut; crt-llm, curl-arrow authored by Muse to match the cut. Edit round 2026-12-09: tidied to one entry per prop (tools/tidy_scene.py), bounce signals, Blender curl arrow, room/table split (tools/make_room_table.py). Numbers clock straightened 2026-12-09 (approved by Hadi 2026-12-09 21:49): bent 7-knot clock replaced by one straight run [0,0]->[2.9333,3.4]; nothing else changed. Batch 5 (B021-B025, 2026-12-10): tilt stills from ChatGPT Ceramic-Direction (registered views, read as data), motor yacht from 3D-continuation, runabout and shadows from the ceramic atlas; plane marks, tags and every time measured on the review cut (tools/data_b021_025_measured.json, tools/assemble_b021_025.py). The Dec-3-evening 2D revision that the cut shows has no editable package (MP4 only), so its layout was re-authored from measurements. Batch 6 (B026-B030, 2026-12-10): kayak and shadows from the ceramic atlas, canoe = ChatGPT's tilt-end canoe still cropped to the hull, take 30 from Cost-and-Phrase-Source; arrows, rings, projection lines, moves and every time measured on the review cut (tools/measure_b026_030.py -> tools/data_b026_030_measured.json, tools/assemble_b026_030.py). Batch 7 (B031-B035, 2026-12-10): the chip word map has no package art, so the 14 chips are STAND-IN crops of the review cut; rays, pins, leaders, capsules, coloured rays, guides, flash, print frame and every time measured on the review cut (tools/measure_b031_035.py -> tools/data_b031_035_measured.json, tools/assemble_b031_035.py); the print shows the system's own frame 6258 (tools/snapshot_b031_035.py). | final round: tools/final_round_fixes.py (motion/defect fixes, see section-zero-b001-035.final.NOTES.md) Final round 2026-12-10: motion/defect fixes (tools/final_round_fixes.py), then remade image assets, clean per-line voice + real score, B007 final take with a root clock (+2.145 s), snapshot from the final scene (tools/integrate_final.py).",
@@ -9524,7 +9530,8 @@
    "section-zero/b086b-087.json#/assets",
    "section-zero/b088-092b.json#/assets",
    "section-zero/b093-094d.json#/assets",
-   "section-zero/b094e-094j.json#/assets"
+   "section-zero/b094e-094j.json#/assets",
+   "section-zero/b095-099.json#/assets"
   ],
   "workshop-score-analysis": {
    "src": "assets/audio/score/workshop-score.analysis.json",
@@ -11115,6 +11122,9 @@
   },
   {
    "$include": "section-zero/b094e-094j.json#/audio_runs/audio-skel-b094e-094j"
+  },
+  {
+   "$include": "section-zero/b095-099.json#/audio_runs/audio-skel-b095-099"
   }
  ],
  "master": {
@@ -12013,6 +12023,9 @@
    },
    {
     "$include": "section-zero/b094e-094j.json#/nodes/film"
+   },
+   {
+    "$include": "section-zero/b095-099.json#/nodes/film"
    }
   ],
   "clock": [
@@ -15076,6 +15089,11 @@
      "beat": "B087",
      "bar": 9,
      "why": "SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section"
+    },
+    {
+     "beat": "B095",
+     "bar": 45,
+     "why": "SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
     }
    ],
    "ending": {
@@ -15083,7 +15101,7 @@
      69,
      74
     ],
-    "why": "SKEL 2026-12-11: film continues through B094j (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
+    "why": "SKEL 2026-12-11: film continues through B099 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
    },
    "xfade": {
     "seam_hi": 0.7,
@@ -15168,7 +15186,7 @@
    {
     "bars": [
      9,
-     28
+     37
     ],
     "at": 617.7343,
     "xfade_beats": 2,
@@ -15177,20 +15195,30 @@
    },
    {
     "bars": [
-     65,
+     45,
+     50
+    ],
+    "at": 720.0968,
+    "xfade_beats": 2,
+    "seam": -0.253,
+    "why": "anchor: bar 45 on B095 (719.517 s, downbeat +0.580 s) - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
+   },
+   {
+    "bars": [
+     69,
      74
     ],
-    "at": 688.3291,
-    "xfade_beats": 1,
-    "seam": 0.573,
-    "why": "fill: loop seam 0.57 (bar 28 -> 65)"
+    "at": 741.2752,
+    "xfade_beats": 2,
+    "seam": 0.146,
+    "why": "anchor: bar 69 on (end) (758.986 s, downbeat -17.711 s) - SKEL 2026-12-11: film continues through B099 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 720.517,
-   "closing_downbeat_s": 723.626
+   "end_s": 758.986,
+   "closing_downbeat_s": 762.454
   }
  },
  "spaces": {
