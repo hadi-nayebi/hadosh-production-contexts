@@ -978,3 +978,6 @@ Row5667 GAPCLOSE-B046: gap lines must carry closure text on the line itself in b
 
 ## L-095
 Row5662 GAPCLOSE-B041: claim without beat artifact = not done; 8 rulings now written into B041.md ## GAPCLOSE with line cites. Verify section exists in file before claiming closure. Direct-token only, never connector/approval.
+
+## L-094
+GAPCLOSE-B043 row5664: ruling must land on the beat gap lines themselves; prior claim with no GAPCLOSE section in B043.md was not done. Cut wins green tags, history not age, workshop beat41 authoritative. Direct-token only.
