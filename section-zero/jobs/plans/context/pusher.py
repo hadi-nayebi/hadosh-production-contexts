@@ -161,6 +161,7 @@ def drift(rem, skip):
 def build_commit(api, parent, tree, rem, job_id, msgs, author, rels, overlay):
     """overlay: path->bytes already committed earlier in this chain (acts as remote for diffs)."""
     items, names, trailers, ta, td, changed = [], [], [], 0, 0, {}
+    ledger_files = []  # GHBUDGET-1849: local commit ledger so jobgrowth/hub never GET commits back
     for rel in rels:
         p = L + rel
         if not os.path.exists(p): continue
@@ -173,7 +174,7 @@ def build_commit(api, parent, tree, rem, job_id, msgs, author, rels, overlay):
         except UnicodeDecodeError: continue
         old = cur if cur is not None else (cache_get(api, cur_sha) if (rel.startswith('context/') and rel.endswith('.md')) else (open(CACHE + cur_sha, 'rb').read() if cur_sha and os.path.exists(CACHE + cur_sha) else None))
         a, d = counts(old, data) if old is not None else (txt.count('\n'), 0) if cur_sha is None else (0, 0)
-        ta += a; td += d; names.append(os.path.basename(rel))
+        ta += a; td += d; names.append(os.path.basename(rel)); ledger_files.append([rp, a, d])
         if rel.startswith('context/') and rel.endswith('.md'):
             trailers.append(f'beat-bytes: {os.path.basename(rel)} {len(old or b"")}->{len(data)} +{a} -{d}')
         items.append({'path': rp, 'mode': '100644', 'type': 'blob', 'content': txt}); changed[rp] = data
@@ -192,6 +193,11 @@ def build_commit(api, parent, tree, rem, job_id, msgs, author, rels, overlay):
     if code not in (200, 201): raise Stop(f'commit failed {code}')
     if 'hadi' in (c['author']['name'] + c['committer']['name']).lower(): raise Stop('AUTHOR WRONG - refusing')
     for d in changed.values(): cache_put(d)
+    try:
+        with open(HID + 'commits.jsonl', 'a') as lf:
+            lf.write(json.dumps({'sha': c['sha'], 'parent': parent, 'msg': msg, 'date': ts, 'author': c['author']['name'],
+                                 'files': ledger_files}) + '\n')
+    except Exception: pass
     return c['sha'], t['sha'], changed, msg.splitlines()[0], c['author']['name']
 
 

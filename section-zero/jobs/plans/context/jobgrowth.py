@@ -48,34 +48,80 @@ LISTF = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.jobgrowth_lis
 GITQ_STATE = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/gitq/state.json')
 
 
-def fetch(cache):
-    import gh, time
-    try:  # pusher paused on quota -> no calls at all
-        if json.load(open(GITQ_STATE)).get('paused_until', 0) > time.time(): return [], 0
-    except Exception: pass
-    shas, page, listed = [], 1, False
+LEDGER = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/gitq/commits.jsonl')
+LOCKF = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.jobgrowth.lock')
+
+
+def seed_from_ledger(cache):
+    """Pusher writes every commit it makes (sha, msg, files with +/-) to commits.jsonl: no GET needed."""
+    n = 0
     try:
-        L = json.load(open(LISTF))
-        if time.time() - L['ts'] < LIST_TTL: shas, listed = L['shas'], True
-    except Exception: pass
-    while not listed and page < 30:
-        st, cs = gh.call('GET', R + f'/commits?sha={BR}&since={SINCE}&per_page=100&page={page}')
-        if st != 200 or not cs: break
-        shas += [c['sha'] for c in cs]
-        if len(cs) < 100: break
-        page += 1
-    if shas and not listed: json.dump({'ts': time.time(), 'shas': shas}, open(LISTF, 'w'))
-    new = 0
-    for s in shas:
-        if s in cache: continue
-        if new >= MAX_NEW: break
-        st, c = gh.call('GET', R + '/commits/' + s)
-        if st != 200: continue
-        cache[s] = {'msg': c['commit']['message'], 'date': c['commit']['author']['date'],
-                    'author': c['commit']['author']['name'],
-                    'files': [[f['filename'], f.get('additions', 0), f.get('deletions', 0)] for f in c.get('files', [])]}
-        new += 1
-    return shas, new
+        for l in open(LEDGER):
+            try: r = json.loads(l)
+            except Exception: continue
+            if r['sha'] not in cache:
+                cache[r['sha']] = {'msg': r['msg'], 'date': r['date'], 'author': r['author'], 'files': r['files']}; n += 1
+    except FileNotFoundError: pass
+    return n
+
+
+def with_ledger(shas):
+    seen = set(shas); extra = []
+    try:
+        for l in open(LEDGER):
+            try: s = json.loads(l)['sha']
+            except Exception: continue
+            if s not in seen: extra.append(s); seen.add(s)
+    except FileNotFoundError: pass
+    return extra[::-1] + list(shas)
+
+
+def fetch(cache):
+    """GHBUDGET-1849: machine-wide, file-locked, at most ONE GitHub refresh per LIST_TTL whoever calls.
+    Inside the window every caller reads the shared cache (0 calls). Pusher commits come from its ledger."""
+    import gh, time, fcntl
+    lk = open(LOCKF, 'w')
+    t0 = time.time()
+    while True:
+        try: fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB); break
+        except BlockingIOError:
+            if time.time() - t0 > 90: return [], 0          # someone else is refreshing; use cache
+            time.sleep(1)
+    try:
+        try: cache.update(json.load(open(CACHE)))            # what other callers already fetched
+        except Exception: pass
+        seeded = seed_from_ledger(cache)
+        try: L = json.load(open(LISTF))
+        except Exception: L = {'ts': 0, 'shas': []}
+        paused = False
+        try: paused = json.load(open(GITQ_STATE)).get('paused_until', 0) > time.time()
+        except Exception: pass
+        if paused or time.time() - L['ts'] < LIST_TTL:
+            if seeded: json.dump(cache, open(CACHE + '.tmp', 'w')); os.replace(CACHE + '.tmp', CACHE)
+            return with_ledger(L['shas']), 0
+        shas, page = [], 1
+        while page < 30:
+            st, cs = gh.call('GET', R + f'/commits?sha={BR}&since={SINCE}&per_page=100&page={page}')
+            if st != 200 or not cs: break
+            shas += [c['sha'] for c in cs]
+            if len(cs) < 100: break
+            page += 1
+        if not shas: return L['shas'], 0
+        new = 0
+        for s in shas:
+            if s in cache: continue
+            if new >= MAX_NEW: break
+            st, c = gh.call('GET', R + '/commits/' + s)
+            if st != 200: continue
+            cache[s] = {'msg': c['commit']['message'], 'date': c['commit']['author']['date'],
+                        'author': c['commit']['author']['name'],
+                        'files': [[f['filename'], f.get('additions', 0), f.get('deletions', 0)] for f in c.get('files', [])]}
+            new += 1
+        json.dump(cache, open(CACHE + '.tmp', 'w')); os.replace(CACHE + '.tmp', CACHE)
+        json.dump({'ts': time.time(), 'shas': shas}, open(LISTF + '.tmp', 'w')); os.replace(LISTF + '.tmp', LISTF)
+        return with_ledger(shas), new
+    finally:
+        fcntl.flock(lk, fcntl.LOCK_UN); lk.close()
 
 
 def family_expected(jobs):
@@ -97,7 +143,6 @@ def build(offline=False):
     err = None
     try:
         shas, new = ([], 0) if offline else fetch(cache)
-        if not offline: json.dump(cache, open(CACHE, 'w'))
     except Exception as e:
         shas, new, err = [], 0, str(e)
     if not shas: shas = sorted(cache, key=lambda s: cache[s]['date'], reverse=True)
