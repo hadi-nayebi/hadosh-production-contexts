@@ -1,0 +1,173 @@
+[
+ {
+  "job_id": "REVIEW-SKEL-FIX-B064",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-FIX-B064.md",
+   "jobs/ctx/5610.md",
+   "jobs/ctx/5623.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-SKEL-FIX-B064.md": [
+    0,
+    2053
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-FIX-B064 effective yes 5 ok 0 wrong gap 0.650 pace 5.00",
+  "enqueued_at": 1797052599.807567
+ },
+ {
+  "job_id": "REVIEW-TX-B108",
+  "author": "ravi",
+  "files": [
+   "context/B108.md",
+   "context/reports/REVIEW-TX-B108.md",
+   "jobs/ctx/5247.md",
+   "jobs/ctx/5624.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B108.md": [
+    19374,
+    19482
+   ],
+   "REVIEW-TX-B108.md": [
+    0,
+    2551
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review TX-B108 row 5247 effective yes 5 ok 0 wrong",
+  "enqueued_at": 1797052658.9465806
+ },
+ {
+  "job_id": "SKEL-FIX-B066",
+  "author": "ravi",
+  "files": [
+   "context/reports/SKEL-FIX-B066.md",
+   "jobs/ctx/5322.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "SKEL-FIX-B066.md": [
+    0,
+    2048
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "skel-fix/done-unreviewed: B066 gap 0.650 onset 433.214394 pace 5.17 in band JSON only, alt-b066 fork 432.803582, carried B065 no-op-enqueue files, enqueue 1797052631132",
+  "enqueued_at": 1797052662.8134284
+ },
+ {
+  "job_id": "REVIEW-SKEL-FIX-B062",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-FIX-B062.md",
+   "jobs/ctx/5319.md",
+   "jobs/ctx/5587.md",
+   "jobs/ctx/5606.md"
+  ],
+  "lines_added": 88,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "REVIEW-SKEL-FIX-B062.md": [
+    0,
+    3950
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review SKEL-FIX-B062 + SKEL-FIX-B061-TRAIL: effective yes both, 8 ok / 0 wrong",
+  "enqueued_at": 1797052674.514445
+ },
+ {
+  "job_id": "ALT-ADD-B074",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5382.md",
+   "jobs/ctx/5629.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "landing enqueued 1797052651029 fork 471.701 rejoin 477.711 24 pairs validator 0 errors; ALT-SELECT-B074 row 5629 waiting-hadi parked",
+  "enqueued_at": 1797052679.9228902
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-001824.json"
+  ],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch a77163c ledger (2 jobs)",
+  "enqueued_at": 1797052704.6900983
+ },
+ {
+  "job_id": "REVIEW-CTX-AUD-B076-R-R",
+  "author": "ravi",
+  "files": [
+   "context/B076.md",
+   "context/reports/REVIEW-CTX-AUD-B076-R-R.md",
+   "jobs/ctx/5597.md",
+   "jobs/ctx/5627.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B076.md": [
+    18845,
+    18861
+   ],
+   "REVIEW-CTX-AUD-B076-R-R.md": [
+    0,
+    1535
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review CTX-AUD-B076-R-R effective yes 5 ok 0 wrong",
+  "enqueued_at": 1797052730.1355646
+ },
+ {
+  "job_id": "SWEEP-0019",
+  "author": "ravi",
+  "files": [
+   "AGENTS.md",
+   "context/AGENTS.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "AGENTS.md": [
+    30307,
+    31044
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

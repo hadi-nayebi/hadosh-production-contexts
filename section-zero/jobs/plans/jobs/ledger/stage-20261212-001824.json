@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "SKEL-FIX-B066",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "skel-fix/done-unreviewed: B066 gap B065->B066 0.650 s (onset 433.214394), take unchanged pace 5.17 syl/s -35dB in band, alt-b066 fork re-pinned 434.309->432.803582; also carries SKEL-FIX-B065 files (i",
+  "files": [
+   "system/scenes/section-zero/b061-065.json",
+   "system/scenes/section-zero/b066-071.json",
+   "system/scenes/section-zero/alt-b066.json",
+   "system/scenes/section-zero/alt-b064.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B065_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "a77163ce7a3726ec72a09fe66a9ae5c55386dcdb"
+ },
+ {
+  "job_id": "ALT-ADD-B074",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "alt-add/done: B074 A/B fork 471.701 rejoin B075 477.711 (b072-075a 69918e62), option b 'purpose is the difference' Ravi take pace 5.05 syl/s -35dB ASR verbatim, cumulative root 24 ALT pairs + music ga",
+  "files": [
+   "system/scenes/section-zero/alt-b074.json",
+   "system/scenes/assets/audio/voice/alt/B074-b_ravi.wav",
+   "system/scenes/assets/alt/captions/B074-b.png",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "a77163ce7a3726ec72a09fe66a9ae5c55386dcdb"
+ }
+]
