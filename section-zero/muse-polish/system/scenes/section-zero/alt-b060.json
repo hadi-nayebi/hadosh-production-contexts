@@ -18,7 +18,7 @@
   "alt-b060": {
    "decided": null,
    "default": "a",
-   "fork": 389.816666,
+   "fork": 389.351666,
    "fork_beat": "B060",
    "job": "ALT-ADD-B060",
    "options": [
@@ -117,7 +117,7 @@
      "why": "Exactly 1 phrase change, \"a different view\" -> \"different properties\"; matches the on-screen regroup (no camera move), echoes B059 properties/three and ARC-8 wording. Length 7.25 = 0.25 lead + 6.80 take + 0.2 tail, 0.544146 s over the beat's own 6.705854 s slot, so picking B shifts everything after the rejoin by +0.544146 s (player handles it); ALT-ADD runtime cost 0 s of the 20:00 cap until sequenced/decided."
     }
    ],
-   "rejoin": 396.52252,
+   "rejoin": 396.05752,
    "rejoin_beat": "B061",
    "why": "B060 wording: A = current line (\"Here we can choose a different view. Group the boats by purpose, and similar directions now mean similar uses.\"); B = \"Here we can choose different properties. Group the boats by purpose, and similar directions now mean similar uses.\" — one phrase matches the regroup (axes/chips fade, rays regroup into purpose clusters, no camera move) and lifts pace 4.60 -> 5.04 syl/s. Hadi picks in the video."
   }

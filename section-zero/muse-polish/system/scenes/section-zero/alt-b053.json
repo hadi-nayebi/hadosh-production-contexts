@@ -18,7 +18,7 @@
   "alt-b053": {
    "decided": null,
    "default": "a",
-   "fork": 341.527208,
+   "fork": 341.062208,
    "fork_beat": "B053",
    "job": "ALT-ADD-B053",
    "options": [
@@ -117,7 +117,7 @@
      "why": "Exactly 1 phrase change, \"most of each arrow runs the same way\" -> \"their long shafts all run side by side\"; same meaning, geometry named as seen. Length 6.15 = 0.25 lead + 5.70 take + 0.2 tail, under the SKEL-B054 staging slot 6.672479 s (fork B053 340.747541, rejoin B054 347.42002), so picking B shifts nothing after the rejoin (-0.522479 s only if selected/sequenced). ALT-ADD runtime cost 0 s of the 20:00 cap until sequenced."
     }
    ],
-   "rejoin": 348.199687,
+   "rejoin": 347.734687,
    "rejoin_beat": "B054",
    "why": "B053 wording: A = current line (\"We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way.\"); B = \"We still have the same arrows. From the side, their tips spread out a little, but their long shafts all run side by side.\" — one phrase removes \"most of each arrow\" ambiguity + same/same repetition; tips-vs-shafts matches the side/orbit view of the 13 arrows continuing together (ARC-6) and hands off to B054 travel-together. Hadi picks in the video."
   }

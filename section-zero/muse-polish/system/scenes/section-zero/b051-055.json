@@ -6,8 +6,8 @@
   {
    "id": "B051",
    "unit": "U05",
-   "start": 330.210584,
-   "end": 337.019875,
+   "start": 329.745584,
+   "end": 336.554875,
    "arc": "ARC-5",
    "written": {
     "narration": "Those three properties help us tell boats apart. So where in these directions is the part they all have in common?"
@@ -31,8 +31,8 @@
   {
    "id": "B052",
    "unit": "U05",
-   "start": 337.019875,
-   "end": 341.527208,
+   "start": 336.554875,
+   "end": 341.062208,
    "arc": "ARC-6",
    "written": {
     "narration": "Look at the tips. Keep them where they are, and move the shared starting point farther back."
@@ -56,8 +56,8 @@
   {
    "id": "B053",
    "unit": "U05",
-   "start": 341.527208,
-   "end": 348.199687,
+   "start": 341.062208,
+   "end": 347.734687,
    "arc": "ARC-6",
    "written": {
     "narration": "We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way."
@@ -81,8 +81,8 @@
   {
    "id": "B054",
    "unit": "U05",
-   "start": 348.199687,
-   "end": 355.128145,
+   "start": 347.734687,
+   "end": 354.663145,
    "arc": "ARC-6",
    "written": {
     "narration": "On the workshop tile, those arrowheads looked far apart. From here, we can see how closely they travel together."
@@ -106,8 +106,8 @@
   {
    "id": "B055",
    "unit": "U05",
-   "start": 355.128145,
-   "end": 363.431062,
+   "start": 354.663145,
+   "end": 362.966062,
    "arc": "ARC-7",
    "written": {
     "narration": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness, a word you rarely hear."
@@ -142,8 +142,8 @@
      720
     ],
     "time": [
-     328.077251,
-     361.297729
+     327.612251,
+     360.832729
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -158,8 +158,8 @@
      720
     ],
     "time": [
-     328.327251,
-     335.136542
+     327.862251,
+     334.671542
     ],
     "why": "SKEL-B051: caption card = the approved words, on black, until picture layers land."
    },
@@ -174,8 +174,8 @@
      720
     ],
     "time": [
-     335.136542,
-     339.643875
+     334.671542,
+     339.178875
     ],
     "why": "SKEL-B052: caption card = the approved words, on black, until picture layers land."
    },
@@ -190,8 +190,8 @@
      720
     ],
     "time": [
-     339.643875,
-     346.316354
+     339.178875,
+     345.851354
     ],
     "why": "SKEL-B053: caption card = the approved words, on black, until picture layers land."
    },
@@ -206,8 +206,8 @@
      720
     ],
     "time": [
-     346.316354,
-     353.244812
+     345.851354,
+     352.779812
     ],
     "why": "SKEL-B054: caption card = the approved words, on black, until picture layers land."
    },
@@ -222,8 +222,8 @@
      720
     ],
     "time": [
-     353.244812,
-     361.547729
+     352.779812,
+     361.082729
     ],
     "why": "SKEL-B055: caption card = the approved words, on black, until picture layers land."
    }
@@ -287,8 +287,8 @@
     "id": "voice-b051",
     "asset": "ravi-b051",
     "time": [
-     330.460584,
-     337.061167
+     329.995584,
+     336.596167
     ],
     "gain": 0.891,
     "why": "B051 line, Ravi placeholder, SKEL-FIX-B051: existing take kept (pace in band), clip shifted earlier by 4.816083 so onset (clip start + 0.241458 lead) = 329.922375, gap after B050 speech = 0.65 s. Gain = -1 dB rule.",
@@ -302,8 +302,8 @@
     "id": "voice-b052",
     "asset": "ravi-b052",
     "time": [
-     337.269875,
-     341.127208
+     336.804875,
+     340.662208
     ],
     "gain": 0.891,
     "why": "B052 line, Ravi placeholder SKEL-FIX-B052: onset = B051 speech end 335.840208 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -317,8 +317,8 @@
     "id": "voice-b053",
     "asset": "ravi-b053",
     "time": [
-     341.777208,
-     347.799687
+     341.312208,
+     347.334687
     ],
     "gain": 0.891,
     "why": "B053 line, Ravi placeholder SKEL-FIX-B053: onset = B052 speech end 340.347541 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -332,8 +332,8 @@
     "id": "voice-b054",
     "asset": "ravi-b054",
     "time": [
-     348.449687,
-     354.728145
+     347.984687,
+     354.263145
     ],
     "gain": 0.891,
     "why": "B054 line, Ravi placeholder SKEL-FIX-B054: onset = B053 speech end 347.02002 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -347,8 +347,8 @@
     "id": "voice-b055",
     "asset": "ravi-b055",
     "time": [
-     355.378145,
-     363.031062
+     354.913145,
+     362.566062
     ],
     "gain": 0.891,
     "why": "B055 line, Ravi placeholder SKEL-FIX-B055: onset = B054 speech end 353.948478 + 0.650 gap (lead 0). Gain = -1 dB rule.",

@@ -28,7 +28,7 @@
   1280,
   720
  ],
- "duration": 801.47691,
+ "duration": 801.01191,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -868,7 +868,7 @@
     "B020"
    ],
    "start": 38.578,
-   "end": 123.578,
+   "end": 123.113,
    "theme_rules": {
     "motion_style": "tabletop-physical: ceramic vessels, plaques, brass and wooden rulers slide and settle on the tray",
     "entrance_ease": "bounce for tabletop prop entrances; ease-in-out for slides",
@@ -889,8 +889,8 @@
     "B021",
     "B033"
    ],
-   "start": 123.578,
-   "end": 230.235,
+   "start": 123.113,
+   "end": 229.77,
    "theme_rules": {
     "motion_style": "tabletop-physical; arrows draw from a shared center",
     "entrance_ease": "bounce for prop entrances; plaques arrive one by one (#14)",
@@ -911,8 +911,8 @@
     "B034",
     "B048"
    ],
-   "start": 230.235,
-   "end": 315.279771,
+   "start": 229.77,
+   "end": 314.814771,
    "theme_rules": {
     "motion_style": "lift: the speed axis rises out of the tray; arrows become 3D",
     "entrance_ease": "ease-out rise for the speed axis; pulse/ripple on the reference grid (#16)",
@@ -1084,8 +1084,8 @@
     "B049",
     "B077"
    ],
-   "start": 315.279771,
-   "end": 502.746719,
+   "start": 314.814771,
+   "end": 502.281719,
    "theme_rules": {
     "motion_style": "calm, precise vector motion: origin moves back, shafts line up, copies of steps travel to the common origin",
     "entrance_ease": "smooth ease-in-out (no bounce in concept space)",
@@ -1543,8 +1543,8 @@
     "B078",
     "B086e"
    ],
-   "start": 502.746719,
-   "end": 615.450887,
+   "start": 502.281719,
+   "end": 614.985887,
    "theme_rules": {
     "motion_style": "calm vector motion; families regroup; language neighbourhoods grow from a shared origin",
     "entrance_ease": "smooth ease-in-out",
@@ -1809,8 +1809,8 @@
     "B087",
     "B094j"
    ],
-   "start": 615.450887,
-   "end": 718.218618,
+   "start": 614.985887,
+   "end": 717.753618,
    "theme_rules": {
     "motion_style": "panel-based: word chips combine, arrows fan and sum",
     "entrance_ease": "unspecified in sources",
@@ -1971,8 +1971,8 @@
     "B095",
     "B109"
    ],
-   "start": 718.218618,
-   "end": 801.47691,
+   "start": 717.753618,
+   "end": 801.01191,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -2464,7 +2464,7 @@
     ]
    ],
    [
-    128.0,
+    127.535,
     [
      0.986,
      0,
@@ -2490,7 +2490,7 @@
     "hold"
    ],
    [
-    129.8,
+    129.335,
     [
      0.998,
      0.0,
@@ -2515,7 +2515,7 @@
     ]
    ],
    [
-    250.635,
+    250.17,
     [
      0.998,
      0.0,
@@ -10722,425 +10722,425 @@
   ],
   "tilt-pose": [
    [
-    125.866667,
+    125.401667,
     0.4
    ],
    [
-    125.9,
+    125.435,
     3.1,
     "linear"
    ],
    [
-    125.933333,
+    125.468333,
     5.87,
     "linear"
    ],
    [
-    126.0,
+    125.535,
     9.6,
     "linear"
    ],
    [
-    126.066667,
+    125.601667,
     12.98,
     "linear"
    ],
    [
-    126.133333,
+    125.668333,
     17.55,
     "linear"
    ],
    [
-    126.2,
+    125.735,
     21.98,
     "linear"
    ],
    [
-    126.266667,
+    125.801667,
     24.74,
     "linear"
    ],
    [
-    126.333333,
+    125.868333,
     28.2,
     "linear"
    ],
    [
-    126.4,
+    125.935,
     30.91,
     "linear"
    ],
    [
-    126.466667,
+    126.001667,
     33.31,
     "linear"
    ],
    [
-    126.533333,
+    126.068333,
     36.62,
     "linear"
    ],
    [
-    126.6,
+    126.135,
     38.32,
     "linear"
    ],
    [
-    126.666667,
+    126.201667,
     41.78,
     "linear"
    ],
    [
-    126.733333,
+    126.268333,
     43.23,
     "linear"
    ],
    [
-    126.8,
+    126.335,
     46.36,
     "linear"
    ],
    [
-    126.866667,
+    126.401667,
     49.88,
     "linear"
    ],
    [
-    126.933333,
+    126.468333,
     51.98,
     "linear"
    ],
    [
-    127.0,
+    126.535,
     53.51,
     "linear"
    ],
    [
-    127.066667,
+    126.601667,
     55.9,
     "linear"
    ],
    [
-    127.133333,
+    126.668333,
     57.11,
     "linear"
    ],
    [
-    127.2,
+    126.735,
     59.94,
     "linear"
    ],
    [
-    127.266667,
+    126.801667,
     62.89,
     "linear"
    ],
    [
-    127.333333,
+    126.868333,
     63.5,
     "linear"
    ],
    [
-    127.4,
+    126.935,
     66.26,
     "linear"
    ],
    [
-    127.466667,
+    127.001667,
     66.47,
     "linear"
    ],
    [
-    127.533333,
+    127.068333,
     67.69,
     "linear"
    ],
    [
-    127.6,
+    127.135,
     68.0,
     "linear"
    ]
   ],
   "tilt-room-x": [
    [
-    125.866667,
+    125.401667,
     -0.0148,
     "hold"
    ],
    [
-    125.9,
+    125.435,
     0.0996,
     "linear"
    ],
    [
-    125.933333,
+    125.468333,
     0.5796,
     "linear"
    ],
    [
-    126.0,
+    125.535,
     1.7449,
     "linear"
    ],
    [
-    126.066667,
+    125.601667,
     3.2549,
     "linear"
    ],
    [
-    126.133333,
+    125.668333,
     5.8825,
     "linear"
    ],
    [
-    126.2,
+    125.735,
     8.9629,
     "linear"
    ],
    [
-    126.266667,
+    125.801667,
     11.0976,
     "linear"
    ],
    [
-    126.333333,
+    125.868333,
     13.9591,
     "linear"
    ],
    [
-    126.4,
+    125.935,
     16.3126,
     "linear"
    ],
    [
-    126.466667,
+    126.001667,
     18.4565,
     "linear"
    ],
    [
-    126.533333,
+    126.068333,
     21.4693,
     "linear"
    ],
    [
-    126.6,
+    126.135,
     23.0271,
     "linear"
    ],
    [
-    126.666667,
+    126.201667,
     26.182,
     "linear"
    ],
    [
-    126.733333,
+    126.268333,
     27.4857,
     "linear"
    ],
    [
-    126.8,
+    126.335,
     30.2304,
     "linear"
    ],
    [
-    126.866667,
+    126.401667,
     33.1474,
     "linear"
    ],
    [
-    126.933333,
+    126.468333,
     34.7688,
     "linear"
    ],
    [
-    127.0,
+    126.535,
     35.8805,
     "linear"
    ],
    [
-    127.066667,
+    126.601667,
     37.4787,
     "linear"
    ],
    [
-    127.133333,
+    126.668333,
     38.2148,
     "linear"
    ],
    [
-    127.2,
+    126.735,
     39.7144,
     "linear"
    ],
    [
-    127.266667,
+    126.801667,
     40.8934,
     "linear"
    ],
    [
-    127.333333,
+    126.868333,
     41.0818,
     "linear"
    ],
    [
-    127.4,
+    126.935,
     41.6672,
     "linear"
    ],
    [
-    127.466667,
+    127.001667,
     41.6927,
     "linear"
    ],
    [
-    127.533333,
+    127.068333,
     41.7833,
     "linear"
    ],
    [
-    127.6,
+    127.135,
     41.7903,
     "linear"
    ]
   ],
   "tilt-room-y": [
    [
-    125.866667,
+    125.401667,
     -0.3145,
     "hold"
    ],
    [
-    125.9,
+    125.435,
     -1.8731,
     "linear"
    ],
    [
-    125.933333,
+    125.468333,
     -2.6744,
     "linear"
    ],
    [
-    126.0,
+    125.535,
     -2.9641,
     "linear"
    ],
    [
-    126.066667,
+    125.601667,
     -2.8666,
     "linear"
    ],
    [
-    126.133333,
+    125.668333,
     -2.7643,
     "linear"
    ],
    [
-    126.2,
+    125.735,
     -3.153,
     "linear"
    ],
    [
-    126.266667,
+    125.801667,
     -3.7698,
     "linear"
    ],
    [
-    126.333333,
+    125.868333,
     -5.0061,
     "linear"
    ],
    [
-    126.4,
+    125.935,
     -6.3355,
     "linear"
    ],
    [
-    126.466667,
+    126.001667,
     -7.7599,
     "linear"
    ],
    [
-    126.533333,
+    126.068333,
     -10.0533,
     "linear"
    ],
    [
-    126.6,
+    126.135,
     -11.3517,
     "linear"
    ],
    [
-    126.666667,
+    126.201667,
     -14.1659,
     "linear"
    ],
    [
-    126.733333,
+    126.268333,
     -15.385,
     "linear"
    ],
    [
-    126.8,
+    126.335,
     -18.0209,
     "linear"
    ],
    [
-    126.866667,
+    126.401667,
     -20.861,
     "linear"
    ],
    [
-    126.933333,
+    126.468333,
     -22.4202,
     "linear"
    ],
    [
-    127.0,
+    126.535,
     -23.4651,
     "linear"
    ],
    [
-    127.066667,
+    126.601667,
     -24.9063,
     "linear"
    ],
    [
-    127.133333,
+    126.668333,
     -25.5329,
     "linear"
    ],
    [
-    127.2,
+    126.735,
     -26.6853,
     "linear"
    ],
    [
-    127.266667,
+    126.801667,
     -27.3587,
     "linear"
    ],
    [
-    127.333333,
+    126.868333,
     -27.4247,
     "linear"
    ],
    [
-    127.4,
+    126.935,
     -27.3892,
     "linear"
    ],
    [
-    127.466667,
+    127.001667,
     -27.3635,
     "linear"
    ],
    [
-    127.533333,
+    127.068333,
     -27.1488,
     "linear"
    ],
    [
-    127.6,
+    127.135,
     -27.0763,
     "linear"
    ]
@@ -11253,20 +11253,20 @@
     "type": "group",
     "clock": [
      [
-      168.766667,
-      168.766667
+      168.301667,
+      168.301667
      ],
      [
-      176.466667,
-      168.766667
+      176.001667,
+      168.301667
      ],
      [
-      200.266667,
-      192.566667
+      199.801667,
+      192.101667
      ],
      [
-      203.056667,
-      192.566667
+      202.591667,
+      192.101667
      ]
     ],
     "why": "hold wrapper (p054bc): keeps the opening, tray and teaching subtrees frozen while the inserted Ravi narration plays (P051 inserts: holds at film-local 168.766667 for 7.7 s, 200.266667 for 2.79 s); frames are exactly the pre-insert frames shifted, as time_insert made them",
@@ -11333,7 +11333,7 @@
     "id": "two-numbers",
     "type": "group",
     "time": [
-     125.883333,
+     125.418333,
      1000000000.0
     ],
     "grade": [
@@ -11365,20 +11365,20 @@
       "type": "group",
       "clock": [
        [
-        168.766667,
-        168.766667
+        168.301667,
+        168.301667
        ],
        [
-        176.466667,
-        168.766667
+        176.001667,
+        168.301667
        ],
        [
-        200.266667,
-        192.566667
+        199.801667,
+        192.101667
        ],
        [
-        203.056667,
-        192.566667
+        202.591667,
+        192.101667
        ]
       ],
       "why": "hold wrapper (p054bc): keeps the plane, labels and vessels frozen while the inserted Ravi narration plays (P051 inserts: holds at film-local 168.766667 for 7.7 s, 200.266667 for 2.79 s); frames are exactly the pre-insert frames shifted, as time_insert made them",
@@ -11396,20 +11396,20 @@
       "type": "group",
       "clock": [
        [
-        168.766667,
-        168.766667
+        168.301667,
+        168.301667
        ],
        [
-        176.466667,
-        168.766667
+        176.001667,
+        168.301667
        ],
        [
-        200.266667,
-        192.566667
+        199.801667,
+        192.101667
        ],
        [
-        203.056667,
-        192.566667
+        202.591667,
+        192.101667
        ]
       ],
       "why": "hold wrapper (p054bc): keeps the plane, labels and vessels frozen while the inserted Ravi narration plays (P051 inserts: holds at film-local 168.766667 for 7.7 s, 200.266667 for 2.79 s); frames are exactly the pre-insert frames shifted, as time_insert made them",
@@ -11481,36 +11481,36 @@
            "standard"
           ],
           [
-           193.7,
+           193.235,
            1.0
           ],
           [
-           193.866667,
+           193.401667,
            0.933,
            "linear"
           ],
           [
-           194.1,
+           193.635,
            0.649,
            "linear"
           ],
           [
-           194.266667,
+           193.801667,
            0.334,
            "linear"
           ],
           [
-           194.433333,
+           193.968333,
            0.094,
            "linear"
           ],
           [
-           194.566667,
+           194.101667,
            0.021,
            "linear"
           ],
           [
-           194.7,
+           194.235,
            0.0,
            "linear"
           ]
@@ -11530,20 +11530,20 @@
     "type": "group",
     "clock": [
      [
-      168.766667,
-      168.766667
+      168.301667,
+      168.301667
      ],
      [
-      176.466667,
-      168.766667
+      176.001667,
+      168.301667
      ],
      [
-      200.266667,
-      192.566667
+      199.801667,
+      192.101667
      ],
      [
-      203.056667,
-      192.566667
+      202.591667,
+      192.101667
      ]
     ],
     "why": "hold wrapper (p054bc): keeps the later film subtrees frozen while the inserted Ravi narration plays (P051 inserts: holds at film-local 168.766667 for 7.7 s, 200.266667 for 2.79 s); frames are exactly the pre-insert frames shifted, as time_insert made them",
@@ -11553,56 +11553,56 @@
       "type": "group",
       "time": [
        38.96666666666667,
-       126.2
+       125.735
       ],
       "tracks": {
        "opacity": [
         [
-         125.866667,
+         125.401667,
          1.0
         ],
         [
-         125.9,
+         125.435,
          0.92,
          "linear"
         ],
         [
-         125.933333,
+         125.468333,
          0.84,
          "linear"
         ],
         [
-         125.966667,
+         125.501667,
          0.61,
          "linear"
         ],
         [
-         126.0,
+         125.535,
          0.39,
          "linear"
         ],
         [
-         126.033333,
+         125.568333,
          0.18,
          "linear"
         ],
         [
-         126.066667,
+         125.601667,
          0.1,
          "linear"
         ],
         [
-         126.1,
+         125.635,
          0.06,
          "linear"
         ],
         [
-         126.133333,
+         125.668333,
          0.03,
          "linear"
         ],
         [
-         126.166667,
+         125.701667,
          0.0,
          "linear"
         ]
@@ -12039,11 +12039,19 @@
           112.8
          ],
          [
-          120.8,
+          120.26666700000001,
+          119.899997694
+         ],
+         [
+          120.267667,
+          120.364999705
+         ],
+         [
+          120.335,
           120.433333
          ],
          [
-          126.2,
+          125.735,
           120.433333
          ]
         ],
@@ -12585,7 +12593,7 @@
     "what": "asset snapshot-6258 -> snapshot-6322; grade = T_print . inv(G_stage)"
    }
   ],
-  "playUntil": 278.907,
+  "playUntil": 278.442,
   "playUntil_why": "Live plays only the verified CONTIGUOUS prefix (PLN-P062 §5): a beat id = play to that beat's end (follows time-inserts), a number = seconds. The integrator moves it to the last beat of the newest stretch whose earlier stretches are all verified. Builders/previews open the live page with ?full=1.",
   "playUntil_note_p110": "Hadi 2026-12-11 09:02: everything after B035 removed from the film for rebuild from ChatGPT's original assets; the film ends at 4:00.95 (B035 + score resolution). Slates removed.",
   "timeline": "Hadi 2026-12-11 09:02: everything after B035 removed (B036-B109 pictures, voice and slates) for rebuild from ChatGPT's original assets, matched to the cut. B001-B035 unchanged.",
@@ -12628,20 +12636,20 @@
      31.333
     ],
     [
-     170.9,
-     168.766667
+     170.435,
+     168.301667
     ],
     [
-     178.6,
-     168.766667
+     178.135,
+     168.301667
     ],
     [
-     202.4,
-     192.566667
+     201.935,
+     192.101667
     ],
     [
-     205.19,
-     192.566667
+     204.725,
+     192.101667
     ]
    ],
    "mats": [
@@ -13286,20 +13294,20 @@
      31.333
     ],
     [
-     170.9,
-     168.766667
+     170.435,
+     168.301667
     ],
     [
-     178.6,
-     168.766667
+     178.135,
+     168.301667
     ],
     [
-     202.4,
-     192.566667
+     201.935,
+     192.101667
     ],
     [
-     205.19,
-     192.566667
+     204.725,
+     192.101667
     ]
    ],
    "mats": [
@@ -13944,20 +13952,20 @@
      31.333
     ],
     [
-     170.9,
-     168.766667
+     170.435,
+     168.301667
     ],
     [
-     178.6,
-     168.766667
+     178.135,
+     168.301667
     ],
     [
-     202.4,
-     192.566667
+     201.935,
+     192.101667
     ],
     [
-     205.19,
-     192.566667
+     204.725,
+     192.101667
     ]
    ],
    "centre": [
@@ -15163,39 +15171,39 @@
   "gain": 0.06,
   "gainKeys": [
    [
-    240.0473,
+    239.5823,
     1.0
    ],
    [
-    240.0523,
+    239.5873,
     0.3548
    ],
    [
-    247.1118,
+    246.6468,
     1.0
    ],
    [
-    315.5248,
+    315.0598,
     1.0
    ],
    [
-    315.5298,
+    315.0648,
     0.7079
    ],
    [
-    322.5893,
+    322.1243,
     1.0
    ],
    [
-    587.9161,
+    587.4511,
     1.0
    ],
    [
-    587.9211,
+    587.4561,
     0.3548
    ],
    [
-    594.9806,
+    594.5156,
     1.0
    ]
   ],
@@ -15333,7 +15341,7 @@
      9,
      62
     ],
-    "at": 315.5298,
+    "at": 315.0648,
     "cue": {
      "out_from": 314.1768,
      "in_s": 0.01,
@@ -15341,29 +15349,29 @@
      "onset_s": 0.0
     },
     "seam": -0.184,
-    "why": "cue: bar 9 downbeat ON voice-b049 voice onset (315.530 s; B049 beat start 315.280); outgoing bar 46 fades from its downbeat 314.177 to 0 at the cue - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset) | SKEL-FIX-MUSIC-B049-ANCHOR row6014: CUE edit (MUSIC-EXT §0.3): no grid downbeat lies near the B049 onset (snapped downbeat was -1.353 s), so bar 9's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there."
+    "why": "cue: bar 9 downbeat ON voice-b049 voice onset (315.065 s; B049 beat start 314.815); outgoing bar 46 fades from its downbeat 314.177 to 0 at the cue - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset) | SKEL-FIX-MUSIC-B049-ANCHOR row6014: CUE edit (MUSIC-EXT §0.3): no grid downbeat lies near the B049 onset (snapped downbeat was -1.353 s), so bar 9's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there."
    },
    {
     "bars": [
      45,
      68
     ],
-    "at": 503.2074,
+    "at": 502.7424,
     "cue": {
-     "out_from": 499.0762,
+     "out_from": 498.6112,
      "in_s": 0.01,
      "clip": "voice-b078",
      "onset_s": 0.210708
     },
     "seam": 0.169,
-    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (503.207 s; B078 beat start 502.747); outgoing bar 62 fades from its downbeat 499.076 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
+    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (502.742 s; B078 beat start 502.282); outgoing bar 62 fades from its downbeat 498.611 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
    },
    {
     "bars": [
      45,
      52
     ],
-    "at": 587.9211,
+    "at": 587.4561,
     "xfade_beats": 1,
     "seam": 0.497,
     "why": "fill: loop seam 0.50 (bar 68 -> 45)"
@@ -15373,47 +15381,47 @@
      9,
      38
     ],
-    "at": 615.9527,
+    "at": 615.4877,
     "cue": {
-     "out_from": 612.6293,
+     "out_from": 612.1643,
      "in_s": 0.01,
      "clip": "voice-b087",
      "onset_s": 0.251792
     },
     "seam": 0.36,
-    "why": "cue: bar 9 downbeat ON voice-b087 voice onset (615.953 s; B087 beat start 615.451); outgoing bar 52 fades from its downbeat 612.629 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section"
+    "why": "cue: bar 9 downbeat ON voice-b087 voice onset (615.488 s; B087 beat start 614.986); outgoing bar 52 fades from its downbeat 612.164 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section"
    },
    {
     "bars": [
      45,
      62
     ],
-    "at": 718.7405,
+    "at": 718.2755,
     "cue": {
-     "out_from": 714.7854,
+     "out_from": 714.3204,
      "in_s": 0.01,
      "clip": "voice-b095",
      "onset_s": 0.271896
     },
     "seam": -0.048,
-    "why": "cue: bar 45 downbeat ON voice-b095 voice onset (718.741 s; B095 beat start 718.219); outgoing bar 38 fades from its downbeat 714.785 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
+    "why": "cue: bar 45 downbeat ON voice-b095 voice onset (718.276 s; B095 beat start 717.754); outgoing bar 38 fades from its downbeat 714.320 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
    },
    {
     "bars": [
      69,
      74
     ],
-    "at": 782.2758,
+    "at": 781.8108,
     "xfade_beats": 2,
     "seam": -0.197,
-    "why": "anchor: bar 69 on (end) (801.477 s, downbeat -19.201 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
+    "why": "anchor: bar 69 on (end) (801.012 s, downbeat -19.201 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 801.477,
-   "closing_downbeat_s": 803.454
+   "end_s": 801.012,
+   "closing_downbeat_s": 802.989
   }
  },
  "spaces": {

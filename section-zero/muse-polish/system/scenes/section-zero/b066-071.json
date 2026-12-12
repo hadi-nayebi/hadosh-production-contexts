@@ -6,8 +6,8 @@
   {
    "id": "B066",
    "unit": "U05",
-   "start": 433.583249,
-   "end": 440.254749,
+   "start": 433.118249,
+   "end": 439.789749,
    "arc": "ARC-9",
    "written": {
     "narration": "At the tip of the house arrow, we have a local map again. We can compare homes by floor area and age."
@@ -31,8 +31,8 @@
   {
    "id": "B067",
    "unit": "U05",
-   "start": 440.254749,
-   "end": 445.429353,
+   "start": 439.789749,
+   "end": 444.964353,
    "arc": "ARC-9",
    "written": {
     "narration": "Speed helped us tell boats apart. What third property would help us tell homes apart?"
@@ -56,8 +56,8 @@
   {
    "id": "B068",
    "unit": "U05",
-   "start": 445.429353,
-   "end": 449.177624,
+   "start": 444.964353,
+   "end": 448.712624,
    "arc": "ARC-9",
    "written": {
     "narration": "Wood, brick, and stone can be sorted by price or by how long they last."
@@ -81,8 +81,8 @@
   {
    "id": "B071",
    "unit": "U05",
-   "start": 449.177624,
-   "end": 458.820667,
+   "start": 448.712624,
+   "end": 458.355667,
    "arc": "ARC-9",
    "written": {
     "narration": "Pull back from the homes. Their arrows draw together again, and the direction they share comes back into view."
@@ -117,8 +117,8 @@
      720
     ],
     "time": [
-     431.449916,
-     456.687334
+     430.984916,
+     456.222334
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -133,8 +133,8 @@
      720
     ],
     "time": [
-     431.699916,
-     438.371416
+     431.234916,
+     437.906416
     ],
     "why": "SKEL-B066: caption card = the approved words, on black, until picture layers land."
    },
@@ -149,8 +149,8 @@
      720
     ],
     "time": [
-     438.371416,
-     443.54602
+     437.906416,
+     443.08102
     ],
     "why": "SKEL-B067: caption card = the approved words, on black, until picture layers land."
    },
@@ -165,8 +165,8 @@
      720
     ],
     "time": [
-     443.54602,
-     447.294291
+     443.08102,
+     446.829291
     ],
     "why": "SKEL-B068: caption card = the approved words, on black, until picture layers land."
    },
@@ -181,8 +181,8 @@
      720
     ],
     "time": [
-     447.294291,
-     456.937334
+     446.829291,
+     456.472334
     ],
     "why": "SKEL-B071: caption card = the approved words, on black, until picture layers land."
    }
@@ -236,8 +236,8 @@
     "id": "voice-b066",
     "asset": "ravi-b066",
     "time": [
-     433.833249,
-     440.113124
+     433.368249,
+     439.648124
     ],
     "gain": 0.891,
     "why": "B066 line, Ravi placeholder SKEL-FIX-B066: onset = B065 speech end 432.564394 + 0.650 gap (clip lead 0.160812 at -35dB, d=0.05; take unchanged, pace 5.17 syl/s speech-only in band, 4.85 at -40dB). Clip start = beat start + 0.25. Gain = -1 dB rule.",
@@ -251,8 +251,8 @@
     "id": "voice-b067",
     "asset": "ravi-b067",
     "time": [
-     440.504749,
-     445.385082
+     440.039749,
+     444.920082
     ],
     "gain": 0.891,
     "why": "B067 line, Ravi placeholder SKEL-FIX-B067: onset = B066 speech end 439.268415 + 0.650 gap (clip lead 0.193333 at -35dB, d=0.05; take unchanged, pace 5.37 syl/s speech-only in band, 5.12 at -40dB). Clip start = beat start + 0.25. Gain = -1 dB rule.",
@@ -266,8 +266,8 @@
     "id": "voice-b068",
     "asset": "ravi-b068",
     "time": [
-     445.679353,
-     448.94977
+     445.214353,
+     448.48477
     ],
     "gain": 0.891,
     "why": "B068 line, Ravi placeholder SKEL-FIX-B068: onset = B067 speech end 444.249686 + 0.650 gap (new take lead 0 at -35dB, d=0.05; pace 4.97 syl/s speech-only in band, 4.89 at -40dB). Clip start = beat start + 0.25. Gain = -1 dB rule.",
@@ -281,8 +281,8 @@
     "id": "voice-b071",
     "asset": "ravi-b071",
     "time": [
-     449.427624,
-     455.118249
+     448.962624,
+     454.653249
     ],
     "gain": 0.891,
     "why": "B071 line, Ravi placeholder SKEL-FIX-B071: onset = B068 speech end 448.170103 + 0.650 gap (clip lead 0.172146 at -35dB, d=0.05; take unchanged, pace 5.29 syl/s speech-only in band, 5.21 at -40dB). Clip start = beat start + 0.25. Gain = -1 dB rule.",

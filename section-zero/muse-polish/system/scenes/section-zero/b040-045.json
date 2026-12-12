@@ -8,8 +8,8 @@
   {
    "id": "B040",
    "unit": "U04",
-   "start": 278.237,
-   "end": 281.173,
+   "start": 277.772,
+   "end": 280.708,
    "arc": "ARC-4",
    "written": {
     "narration": "Let’s keep a picture of this pattern, too."
@@ -36,8 +36,8 @@
   {
    "id": "B041",
    "unit": "U04",
-   "start": 281.173,
-   "end": 283.929687,
+   "start": 280.708,
+   "end": 283.464687,
    "arc": "ARC-4",
    "written": {
     "narration": "Which two arrows still point almost the same way?"
@@ -65,8 +65,8 @@
   {
    "id": "B042",
    "unit": "U04",
-   "start": 283.929687,
-   "end": 286.683604,
+   "start": 283.464687,
+   "end": 286.218604,
    "arc": "ARC-4",
    "written": {
     "narration": "Look at the houseboat and the cutter."
@@ -94,8 +94,8 @@
   {
    "id": "B043",
    "unit": "U04",
-   "start": 286.683604,
-   "end": 292.16,
+   "start": 286.218604,
+   "end": 291.695,
    "arc": "ARC-4",
    "written": {
     "narration": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed."
@@ -119,8 +119,8 @@
   {
    "id": "B044",
    "unit": "U04",
-   "start": 292.16,
-   "end": 296.205167,
+   "start": 291.695,
+   "end": 295.740167,
    "arc": "ARC-4",
    "written": {
     "narration": "But the houseboat was designed to be a home. Where does that show up?"
@@ -144,8 +144,8 @@
   {
    "id": "B045",
    "unit": "U04",
-   "start": 296.205167,
-   "end": 302.17925,
+   "start": 295.740167,
+   "end": 301.71425,
    "arc": "ARC-4",
    "written": {
     "narration": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes."
@@ -180,8 +180,8 @@
      720
     ],
     "time": [
-     284.532667,
-     294.071834
+     284.067667,
+     293.606834
     ],
     "why": "skeleton black for B043-B044 only; ends at B045 onset = voice-b045.time[0] 296.205167 so B045 shows the settled selected flower (ATOM-B045-2, B045.md:191, ARC-4; B042 selection state per EXEC-B042 J1, PLN-B042 D5/D6)"
    },
@@ -196,8 +196,8 @@
      720
     ],
     "time": [
-     284.550271,
-     290.026667
+     284.085271,
+     289.561667
     ],
     "why": "SKEL-B043: caption card = the approved words, on black, until picture layers land."
    },
@@ -212,8 +212,8 @@
      720
     ],
     "time": [
-     290.026667,
-     294.071834
+     289.561667,
+     293.606834
     ],
     "why": "SKEL-B044: caption card = the approved words, on black, until picture layers land."
    },
@@ -228,17 +228,17 @@
      46
     ],
     "time": [
-     294.031834,
-     303.53323
+     293.566834,
+     303.06823
     ],
     "tracks": {
      "opacity": [
       [
-       294.031834,
+       293.566834,
        0
       ],
       [
-       294.491834,
+       294.026834,
        1,
        "smooth"
       ]
@@ -305,8 +305,8 @@
     "id": "voice-b040",
     "asset": "ravi-b040",
     "time": [
-     278.487,
-     280.52325
+     278.022,
+     280.05825
     ],
     "gain": 0.891,
     "why": "B040 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -320,8 +320,8 @@
     "id": "voice-b041",
     "asset": "ravi-b041",
     "time": [
-     281.173,
-     283.608667
+     280.708,
+     283.143667
     ],
     "gain": 0.891,
     "why": "B041 line, Ravi placeholder, SKEL-FIX-B041: new Ravi TTS take (speed 148, same final_script words, not time-stretched), clip at beat start so gap after B040 speech <=0.8 s. Gain = -1 dB rule.",
@@ -336,8 +336,8 @@
     "id": "voice-b042",
     "asset": "ravi-b042",
     "time": [
-     283.929687,
-     286.205395
+     283.464687,
+     285.740395
     ],
     "gain": 0.891,
     "why": "B042 line, Ravi placeholder, SKEL-FIX-B042-PACE: clip pinned so speech onset 283.998 = B041 speech end 283.348 + 0.650 gap; B043 onset 286.684 = B042 speech end 286.034 + 0.650. Gain = -1 dB rule.",
@@ -351,8 +351,8 @@
     "id": "voice-b043",
     "asset": "ravi-b043",
     "time": [
-     286.683604,
-     291.792104
+     286.218604,
+     291.327104
     ],
     "gain": 0.891,
     "why": "B043 line, Ravi placeholder, SKEL-FIX-B043: new Ravi TTS take (speed 132, same final_script words, not time-stretched), clip at beat start shifted earlier so gap after B042 speech <=0.8 s. Gain = -1 dB rule.",
@@ -366,8 +366,8 @@
     "id": "voice-b044",
     "asset": "ravi-b044",
     "time": [
-     292.16,
-     295.555167
+     291.695,
+     295.090167
     ],
     "gain": 0.891,
     "why": "B044 line, Ravi placeholder, SKEL-FIX-B044: new Ravi TTS take (speed 125, same final_script words, not time-stretched), clip at beat start shifted earlier so gap after B043 speech <=0.8 s. Gain = -1 dB rule.",
@@ -381,8 +381,8 @@
     "id": "voice-b045",
     "asset": "ravi-b045",
     "time": [
-     296.205167,
-     301.52925
+     295.740167,
+     301.06425
     ],
     "gain": 0.891,
     "why": "B045 line, Ravi placeholder, SKEL-FIX-B045-PACE: new Ravi TTS take (speed 134, same final_script words, not time-stretched), clip centred between fixed B044 speech end 295.555167 and B046 onset 301.399583 so gaps balance 0.260/0.260 s (0.650 each unreachable with the slower in-band take). Gain = -1 dB rule. SKEL-FIX-B045-GAPS (row 5931, 2026-12-12): clip moved +0.389833 s to [296.205167, 301.52925] so gaps B044->B045 and B045->B046 are 0.650/0.650 s (-35 dBFS d=0.05); B046+ shifted +0.779667 s across later fragments. No re-take, no stretch.",
