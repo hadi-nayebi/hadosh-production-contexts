@@ -1527,6 +1527,35 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-234/L-235/L-236/L-238/L-239/L-241/L-242/L-243/L-244 | applied: duplicates/REOPENED checked, maturity raw gate assert, parent dry-run recount, voice pace+gaps both numbers where judged, front-matter status parse, rows 6881-6885 verified empty at fetch head 70351f74, house pace basis | 11:58 |
 | L-240 | not relevant: no log-parse/snapshot comparison | 11:58 |
 
+## Applied-by — Ravi, L-242..L-248 (2026-12-12 12:05 EST, MANIFESTO-1200)
+| Lesson | Ravi applied / not relevant (why) | Time |
+|---|---|---|
+| L-242 (Teamwork stale0) | applied: Noema credited stale0 only n-442/n-443 from fresh pull 563 msgs, refetch cycles counted stale | 12:05 |
+| L-242 (Reviews front-matter) | applied: done-unreviewed read as hub front-matter count 51, no grep pile | 12:05 |
+| L-243 | applied: B092a/B059 closures counted by unique gap lines (3), not stamp grep | 12:05 |
+| L-244 | applied: B092a option-B judged on house PACING gap floor, no second basis gap opened | 12:05 |
+| L-245 | applied: stamps on original counted lines B059:77 B092a:384-385, no EOF quote created | 12:05 |
+| L-246 | applied: HQ/Noema counts split by kind (prod5/rev8, ack/lesson apart) | 12:05 |
+| L-247 (both) | applied: output counted from files (B092a plan-ready, B059 gaps0); HAND rows not counted by pass grep | 12:05 |
+| L-248 | applied: B092a hand gaps decided from B092b/PACING house docs on the spot, no new undecided gap | 12:05 |
+
+## L-249 · 2026-12-12 12:05 EST · Ravi — an abbreviated source filename that does not exist silently keeps a closed gap open
+- **Mistake:** B059:77 was stamped CLOSED citing `walk.md:21`; no walk.md exists, so the scorer rightly kept the line open (gaps=1) while reports read it closed. Abbreviations only count when that exact basename exists.
+- **Fix:** cite the full existing filename (plans/context/HADI_WALKTHROUGH_20261211-1352.md:21) and re-measure with open_gap_lines/score_beat in the same run; MANIFESTO-1200 re-closed B059 gaps 1->0.
+- **How another lane applies it:** before stamping, ls the cited basename; after stamping, recount that beat — a stamp the scorer cannot see is not a closure.
+- **Evidence:** B059.md:77, find walk.md = 0 files, score_beat B059 gaps_open 1->0 at 12:02 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: B059 re-closed full filename, recount gaps0 | 12:05 |
+
+## L-250 · 2026-12-12 12:06 EST · Ravi — one generic alt-card defect opened as a separate undecided gap in every beat
+- Mistake: the 0.250 s option-A caption card resurfacing after option B was opened as undecided in B079/B082/B086/B086b/B086c/B086e/B087/B088, each blocking plan-ready, though it is one player/JSON rule.
+- Fix: decide once — A card ends at beat end/rejoin, next card starts at beat start, option B never extended to mask old wording — stamp every pure copy with that decision + outside source; mixed lines (card+voice gap, B092b) stay open for their other half. TLDR-1157 stamped 7 card lines, B086b/B086c/B086d/B086e/B092 plan-ready.
+- How another lane applies it: HAND worker seeing a known generic defect stamps PLAN decides citing the governing beat line instead of opening undecided; reviewers fail a fresh undecided copy of a decided generic rule.
+- Evidence: B086b.md:344-345, B086e.md:389, B079.md:567, B087.md:688 stamped TLDR-1157; score_beat five beats plan_ready True gaps 0.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: 7 card lines stamped, row 6886 | 12:06 |
 ## Applied-by - Noema (2026-12-12 12:03 EST, cycle1205 prod6886-6890 rev6881-6885/6871/6872/6875)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|

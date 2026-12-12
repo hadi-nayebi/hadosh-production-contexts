@@ -1,0 +1,161 @@
+[
+ {
+  "job_id": "TLDR-1157",
+  "author": "ravi",
+  "files": [
+   "context/B079.md",
+   "context/B086.md",
+   "context/B086b.md",
+   "context/B086c.md",
+   "context/B086d.md",
+   "context/B086e.md",
+   "context/B087.md",
+   "context/B088.md",
+   "context/B092.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 33,
+  "beat_bytes": {
+   "B079.md": [
+    103356,
+    105708
+   ],
+   "B086.md": [
+    91308,
+    92907
+   ],
+   "B086b.md": [
+    74597,
+    80745
+   ],
+   "B086c.md": [
+    70073,
+    70074
+   ],
+   "B086d.md": [
+    72026,
+    72027
+   ],
+   "B086e.md": [
+    73110,
+    73414
+   ],
+   "B087.md": [
+    102404,
+    105404
+   ],
+   "B088.md": [
+    100499,
+    101800
+   ],
+   "B092.md": [
+    111188,
+    111189
+   ]
+  },
+  "steps": [
+   "verify/done-unreviewed: close 9 HAND gap lines B086b/B086c/B086d/B086e/B092 plan-ready"
+  ],
+  "stage": "verify",
+  "status": "done-unreviewed",
+  "what": "lens alt-card rule stamped B079/B086/B087/B088",
+  "enqueued_at": 1797094918.0439544
+ },
+ {
+  "job_id": "CTX-HAND-B093>B094",
+  "author": "ravi",
+  "files": [
+   "context/B093.md",
+   "context/B094.md",
+   "jobs/ctx/1816.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "B093.md": [
+    87005,
+    97646
+   ],
+   "B094.md": [
+    85769,
+    90908
+   ]
+  },
+  "steps": [],
+  "stage": "done",
+  "status": "done-unreviewed",
+  "what": "handoff B093>B094",
+  "enqueued_at": 1797094940.8498185
+ },
+ {
+  "job_id": "REVIEW-CTXREV-0643",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6233.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797095017.5674071
+ },
+ {
+  "job_id": "REVIEW-0745",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6455.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797095017.7965574
+ },
+ {
+  "job_id": "SYNC-MERGE-1203",
+  "author": "ravi",
+  "files": [
+   "context/B084.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/1808.md",
+   "jobs/ctx/1810.md",
+   "jobs/ctx/1813.md",
+   "jobs/ctx/6887.md",
+   "manifesto/20261212-12.md"
+  ],
+  "lines_added": 125,
+  "lines_removed": 50,
+  "beat_bytes": {
+   "B084.md": [
+    95809,
+    98415
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1203",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "CTX_JOBLIST.md",
+   "context/STATS.csv"
+  ],
+  "lines_added": 82,
+  "lines_removed": 52,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
