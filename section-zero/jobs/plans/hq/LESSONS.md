@@ -975,3 +975,6 @@ Row5667 GAPCLOSE-B046: gap lines must carry closure text on the line itself in b
 
 ## L-096
 5666 GAPCLOSE-B045: prior GAPCLOSE claim had no beat artifact; verify section exists in file before claiming closure. Direct-token only.
+
+## L-095
+Row5662 GAPCLOSE-B041: claim without beat artifact = not done; 8 rulings now written into B041.md ## GAPCLOSE with line cites. Verify section exists in file before claiming closure. Direct-token only, never connector/approval.
