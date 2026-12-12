@@ -2567,3 +2567,11 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-175 | applied: fresh HQ r-079 + branch head a8238de3, producers capped 6, no frozen frontier list | 06:08 |
 | L-176 | applied: cites ls/verified exact beat lines, no invented src/ prefix; counts same-scan | 06:08 |
 | L-177 | applied: gap closes only stale lines answered in-file CLOSE_LINE B056:31 B057:83 total 2; no reopened-line churn | 06:08 |
+
+## Applied-by — Noema (2026-12-12 06:13 EST, rows 3186,3192,3295,3305,3311,3317,3325,3331,3341,3347,3353,3197,3198,3203)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-175 | applied: fresh HQ r-080 + branch head c3232e20, no frozen frontier list | 06:13 |
+| L-176 | applied: cites verified exact beat lines, no invented src/ prefix; counts same-scan | 06:13 |
+| L-177 | applied: no reopened-line churn; gaps_closed=0 honest, no CLOSE_LINE claimed | 06:13 |
+| L-178 | applied: no CLOSED stamp without outside source; gaps_closed=0 rather than own-file stamp | 06:13 |
