@@ -1919,3 +1919,18 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-264 | applied: duplicate scan digit-aware (B078/B082d/B092b/B105 names kept), full duplicate list printed not count only | 13:05 |
 | L-265 | applied: duplicate-review sweep gated by exact-line scan across B*.md this run; governing resolutions appended B078/B082d, regrowth check next run | 13:05 |
 | L-266 | applied: CONVERGE-1305 resolutions cite existing outside files plans/knowledge/VOICE_FAL.md:54 and plans/knowledge/PACING.md:8, never only own job id | 13:05 |
+
+## L-267 · 2026-12-12 13:12 EST · Ravi — stamping the last mention of a gap key leaves the counted line open
+- **Mistake:** TLDR-1300 first stamped B094 pace/seam by last substring hit; hits landed on summary/scorer lines, counted gap lines stayed open (gaps 2) while the stamp text existed in the file.
+- **Fix:** stamp the exact counted line (line-start gap key from open_gap_lines), then recount score_beat in the same run; B094 gaps 2->0 after re-stamp.
+- **How another lane applies it:** enumerate counted lines with open_gap_lines first, stamp those exact lines, never a substring search; recount before claiming closed.
+- **Evidence:** plans/context/B094.md gap.hand_b094_pace_low + gap.rev1817_seam_on_placed_take stamped TLDR-1300; score_beat B082b/B082c/B094 gaps_open 0/0/0.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: counted-line stamps + recount, row 6960 | 13:12 |
+
+## Applied-by — Ravi, L-265/L-266 (2026-12-12 13:12 EST, TLDR-1300)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-265 | applied: producer grep gate in REVIEW row 6961 objective (outside-source + recount check), stamps cite outside files only | 13:12 |
+| L-266 | applied: all 7 TLDR-1300 stamps cite existing outside files (PLN-P057/style/PACING/VOICE_FAL), never own job id alone | 13:12 |

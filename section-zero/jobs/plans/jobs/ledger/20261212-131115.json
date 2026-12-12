@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-130902.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch cd9739e ledger (1 jobs)",
+  "enqueued_at": 1797098942.127565
+ },
+ {
+  "job_id": "CONVERGE-1305",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B078.md",
+   "context/B082d.md",
+   "context/reports/CONVERGE-1305.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/6959.md"
+  ],
+  "lines_added": 68,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "B078.md": [
+    142186,
+    142878
+   ],
+   "B082d.md": [
+    110280,
+    111005
+   ],
+   "CONVERGE-1305.md": [
+    0,
+    581
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done-unreviewed: resolved duplicate review rows B078/B082d counted once, lessons L-262..L-266, hub refresh",
+  "enqueued_at": 1797098986.5156648
+ },
+ {
+  "job_id": "SYNC-MERGE-1311",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3139.md",
+   "jobs/ctx/3145.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1311",
+  "author": "ravi",
+  "files": [
+   "context/hub_cache.json",
+   "context/units/unit-01/groundtruth/TIMELINE.md"
+  ],
+  "lines_added": 225,
+  "lines_removed": 56,
+  "beat_bytes": {
+   "TIMELINE.md": [
+    0,
+    23986
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
