@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Queue tiers (Hadi 2026-12-11 20:07): T0 SKEL -> T1 ATOM -> T2 RECIPE -> T3 vertical PLAN/EXEC/VERIFY -> T4 OBSERVE.
+
+  queue_tiers.py            -> writes plans/jobs/QUEUE_TIERS.md (generated view; regenerate every run)
+  queue_tiers.py --stamp    -> also adds a `tier:` line to the front matter of pending/claimed/running
+                               job files that lack one (front matter only, body untouched)
+Slots are shared, never all on one tier: vertical B036-B040 >=2, T0/T1 build >=2, T2 recipe >=1, T4 fills the rest.
+"""
+import os, re, sys, glob, collections, datetime
+from zoneinfo import ZoneInfo
+P = os.path.expanduser('~/workspace/section-zero/polish/plans/')
+J = P + 'jobs/ctx/'
+OPEN = {'pending', 'claimed', 'running'}
+
+
+def fm(t, k):
+    m = re.search(rf'^{k}:\s*(.*)$', t, re.M)
+    return m.group(1).strip().strip('"') if m else ''
+
+
+def tier_of(fam, jid, stage):
+    f, i = fam.upper(), jid.upper()
+    if f.startswith('SKEL') or i.startswith('SKEL-'):
+        return 'T0'
+    if f.startswith('ATOM') or i.startswith('ATOM-') or f.startswith('LAYER') or i.startswith('LAYER-'):
+        return 'T1'
+    if f.startswith('RECIPE') or i.startswith('RECIPE-') or i.endswith('-PASTE'):
+        return 'T2'
+    if stage in ('plan', 'execute', 'verify', 'condense') or f in ('PLAN', 'EXEC', 'EXECUTE', 'VERIFY', 'CONDENSE', 'PLAN-VERT'):
+        return 'T3'
+    return 'T4'
+
+
+def main():
+    stamp = '--stamp' in sys.argv
+    rows = []
+    for f in sorted(glob.glob(J + '*.md')):
+        t = open(f, encoding='utf-8', errors='replace').read()
+        if not t.startswith('---'):
+            continue
+        st = fm(t, 'status')
+        if st not in OPEN:
+            continue
+        jid, fam, stage = fm(t, 'id'), fm(t, 'family'), fm(t, 'stage')
+        tier = fm(t, 'tier') or tier_of(fam, jid, stage)
+        if stage == 'verify' and fam.upper().startswith('LAYER'):
+            tier = 'T1'
+        if stamp and not fm(t, 'tier'):
+            end = t.index('\n---', 3)
+            t2 = t[:end] + f'\ntier: {tier}' + t[end:]
+            open(f, 'w', encoding='utf-8').write(t2)
+        rows.append((tier, st, fm(t, 'owner'), fam, jid, fm(t, 'beat'), os.path.basename(f)[:-3]))
+    c = collections.Counter(r[0] for r in rows)
+    byst = collections.Counter((r[0], r[1]) for r in rows)
+    byown = collections.Counter((r[0], r[2]) for r in rows)
+    now = datetime.datetime.now(ZoneInfo('America/New_York')).strftime('%Y-%m-%d %H:%M')
+    names = {'T0': 'SKEL — blank beat units (film grows)', 'T1': 'ATOM/LAYER — build from existing context',
+             'T2': 'RECIPE — rows closing plan-ready', 'T3': 'vertical PLAN/EXECUTE/VERIFY', 'T4': 'breadth OBSERVE'}
+    out = [f'# QUEUE_TIERS — generated {now} EST by context/queue_tiers.py (do not hand-edit; regenerate each run)', '',
+           'Slots shared (Hadi 20:07): vertical B036–B040 ≥2 · T0/T1 build ≥2 · T2 recipe ≥1 · T4 OBSERVE fills the rest. Claim the oldest row in a tier first.', '',
+           '| tier | what | open | pending | claimed/running | ravi | noema |', '|---|---|---|---|---|---|---|']
+    for k in ['T0', 'T1', 'T2', 'T3', 'T4']:
+        out.append(f"| {k} | {names[k]} | {c[k]} | {byst[(k,'pending')]} | {byst[(k,'claimed')]+byst[(k,'running')]} | {byown[(k,'ravi')]} | {byown[(k,'noema')]} |")
+    out.append(f'| all | | {len(rows)} | | | | |')
+    for k in ['T0', 'T1', 'T2', 'T3']:
+        sel = [r for r in rows if r[0] == k]
+        if not sel:
+            continue
+        out += ['', f'## {k} — {names[k]} (first 60 by row)', '', '| row | id | beat | status | owner |', '|---|---|---|---|---|']
+        for r in sorted(sel, key=lambda r: r[6])[:60]:
+            out.append(f'| {r[6]} | {r[4]} | {r[5]} | {r[1]} | {r[2]} |')
+    fam4 = collections.Counter(r[3] for r in rows if r[0] == 'T4')
+    out += ['', '## T4 by family', '', ' · '.join(f'{k} {v}' for k, v in fam4.most_common())]
+    open(P + 'jobs/QUEUE_TIERS.md', 'w').write('\n'.join(out) + '\n')
+    print(dict(c), len(rows))
+
+
+if __name__ == '__main__':
+    main()
