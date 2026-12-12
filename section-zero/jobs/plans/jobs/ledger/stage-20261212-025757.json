@@ -1,0 +1,30 @@
+[
+ {
+  "job_id": "SKEL-FIX-B074",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "SKEL-FIX-B074: B074 same-words Ravi re-take 5.42->5.15 syl/s; gaps B073->B074 0.596->0.650, B074->B075 0.596->0.640; alt-b074 fork re-pinned, option b gaps 0.650/0.650",
+  "files": [
+   "system/scenes/section-zero/b072-075a.json",
+   "system/scenes/section-zero/alt-b074.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B074_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "9173ee58b7181ad36e2d434b1554d26b7d560898"
+ },
+ {
+  "job_id": "ATOM-B059-1-X",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "ATOM-B059-1-X: B059 computer void",
+  "files": [
+   "system/scenes/section-zero/b056-060.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "9173ee58b7181ad36e2d434b1554d26b7d560898"
+ }
+]
