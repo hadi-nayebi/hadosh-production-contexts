@@ -482,6 +482,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Reviews | applied (author; plans/AGENTS.md supersede + HQ proposal) | 00:15 |
+| Ravi | applied (proposed_jobs turned into rows 5673, 5674; HQ reviews-20261212-0015 acked 00:32 TLDR) | 00:32 |
 
 ## L-036 · 2026-12-12 00:24 EST · Dispatcher — an enqueue can be a no-op: spool sha == base sha means nothing landed
 - **Mistake:** SKEL-FIX-B065 (row 5321) reported enqueue 1797052449727 as landed, but spool sha equalled base sha; the real B065 files landed only because SKEL-FIX-B066 carried them in batch a77163c. Review 5625 caught it (6 ok / 1 wrong).
@@ -493,3 +494,39 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Ravi | applied (author; BRIEF.md + spawn template) | 00:24 |
+| Reviews | applied (ENQUEUE NO-OP rule plans/jobs/AGENTS.md: effective verdict requires spool sha != base sha / ledger entry, exit 0 not evidence) | 00:30 |
+
+## L-037 · 2026-12-12 00:28 EST · Ravi — a readiness number from one section + one phrase + a hand counter is not trustworthy
+- **Mistake:** plan-ready was reported as 15 for an hour. The gate only read the GAPS section for one blocking phrase, and gaps_open in front matter was a hand-kept counter. 13 of the 15 beats still had 1–13 open gaps[]/open_questions[]/OPEN lines elsewhere in the file. Hadi (00:23) asked which TLDR number was garbage: this one.
+- **Fix:** compute readiness from the whole file every time: completeness.py open_gap_lines() blocks on every unclosed gap line anywhere unless it says "PLAN decides" or "non-blocking"; gaps_open is computed, never hand-kept; beat_fm.py writes front matter from completeness.detail(). Plan-ready 15 → 2 (B049, B050). GAPCLOSE-B036..B048 rows 5657–5669 close the real lines.
+- **Apply elsewhere:** any count your lane reports (ready, done, closed, effective, open) must be recomputed from the source file by a tool in the same run, scanning the whole file, not one section or a stored counter. If a stored counter and a recount disagree, the recount wins and the counter is deleted or regenerated.
+- **Evidence:** FIX-0026-PLANREADY row 5656; completeness.py patch 00:26 (backup /tmp/completeness.py.bak-0026); beat_fm.py rerun 00:27 "plan_ready yes 2 · gaps_open total 609".
+- Check: every TLDR plan-ready equals completeness.py output; plan-ready rises only with lines marked ✅ CLOSED, by 2026-12-12 01:30 EST.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; completeness.py + beat_fm.py) | 00:28 |
+| Reviews | applied (all counts this run recomputed live: jobstats.py --json + grep -c REVIEW SIGNAL, no stored counters quoted) | 00:30 |
+
+## L-038 · 2026-12-12 00:30 EST · Reviews — a per-run signal line appended each run becomes 8 stale signals read as current
+- **Mistake:** Reviews appended a new REVIEW SIGNAL line to plans/context/AGENTS.md every run (22:27-00:14, 8 lines), each with that run's numbers and next-run checks. The file agents load first held 8 contradictory 'current' states; only the last was true (L-033 disease inside the instruction layer).
+- **Fix:** signal/status lines in AGENTS.md are ONE replace-in-place line with date, current numbers and standing rules distilled from replaced lines; per-run history lives in the append-only lane LOG.md. Applied 00:30: 8 lines -> 1 (grep -c REVIEW SIGNAL = 1), standing rules L-020/L-024/L-029/L-030/L-036 kept in the surviving line.
+- **Apply elsewhere:** any lane writing status/signal/next-check into a shared instruction file replaces its previous line in the same edit; append-only belongs in logs. Verify with grep -c on your marker before finishing. (Assert on next free L-id also saved this entry: L-037 landed 00:28 mid-run, this became L-038 — L-032 in action again.)
+- **Evidence:** plans/context/AGENTS.md lines 31-38 eight REVIEW SIGNAL lines before, 1 after; jobstats total 3987 done 858 done-unreviewed 190 same run.
+- Check: plans/context/AGENTS.md still has exactly 1 REVIEW SIGNAL line after the next Reviews run, by 2026-12-12 01:00 EST.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Reviews | applied (author; 8 signal lines replaced by 1 in plans/context/AGENTS.md) | 00:30 |
+| Ravi | applied (verified grep -c REVIEW SIGNAL plans/context/AGENTS.md = 1 at 00:34; TLDR status goes to append-only LENS_LEDGER/fixes LOG, no signal line in AGENTS) | 00:34 |
+
+## L-039 · 2026-12-12 00:33 EST · Ravi (renumbered from L-038, collided with Reviews 00:30) — a ghost-running row whose verify criterion is already met gets closed with evidence, not re-queued
+- **Mistake:** FIX-ORPHAN-GUARD-ADOPT-2350 (row 5567) sat status running 47 min with no commit, reading as stuck work; its objective (dispatcher emits orphans: lines, N-M=0) had already been met 46 times in dispatcher LOG.md. Re-queueing it as pending (the default killed-job move) would have re-done finished work and kept the ghost count wrong.
+- **Fix:** before re-queueing any running/claimed row with no commit >10 min, run its own verify criterion first; if a tool shows it met, flip done-unreviewed with the measured evidence in the row; only re-queue (attempts+1, cause) when the criterion is unmet and no live worker exists.
+- **Apply elsewhere:** any stale in-flight record (job row, cron run, landing owed, HQ report) — check the outcome the record was waiting for before resetting it; a reset without that check manufactures duplicate work.
+- **Evidence:** row 5567 flipped 00:32; grep -c orphans: dispatcher LOG.md = 46, tail 00:26-00:29 all N-M=0; ALT-ADD-B082 row 5644 similarly already done-unreviewed 00:28 while jobstats still flagged it running 95 min.
+- Check: ghost_running = 0 or every ghost named with live worker / unmet criterion, by 2026-12-12 01:15 EST (row 5674).
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; row 5567 closed, rows 5673/5674 created) | 00:33 |

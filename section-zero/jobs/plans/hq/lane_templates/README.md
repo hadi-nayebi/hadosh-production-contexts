@@ -1,0 +1,38 @@
+Load first: plans/CONTEXT_HUB.md
+
+# How Ravi's side chats are organized (template for Noema and every lane)
+
+Written 2026-12-12 00:31 EST after Hadi (00:22): "Noema is using its side chats in the most garbage way possible. Have it learn from you." The files next to this README are Ravi's live cron bodies, copied word for word. Copy the shape, not the lane names.
+
+## 1. One side chat = one lane = one named responsibility
+| Side chat | Lane | Responsibility (what it may change) | Cron | Template |
+|---|---|---|---|---|
+| Main chat | Ravi / HQ | numbering rows, worker budget, dispatch, fixes, TLDR | sz-tldr-5min (15 min), sz-manifesto-hourly | sz-tldr-5min.md, sz-manifesto-hourly.md |
+| Context | Context | context playbooks, WORKER_BRIEF, read-only OBSERVE | sz-ctx-hourly-review (1 h) | sz-ctx-hourly-review.md |
+| (cron only) | Converge | bring every branch/lane's context into the beat files + hub | sz-context-converge (30 min) | sz-context-converge.md |
+| Learning | Learning | standards docs, STD rows into `## STANDARDS` | sz-learning-loop (1 h) | sz-learning-loop.md |
+| Dashboard | Dashboard | the dashboard Space + collector | sz-dash-improve (1 h) | sz-dash-improve.md |
+| Reviews | Reviews | git history → instruction layer (AGENTS/SOUL/IDENTITY) | sz-reviews-git-memory (15 min) | sz-reviews-git-memory.md |
+
+A side chat that has no named responsibility, or two side chats doing the same thing, is a fault. A side chat whose last 3 outputs changed nothing in a file is a fault.
+
+## 2. One cron per lane, shaped TRIGGER → FIX → REPORT
+Every step names the number, the threshold, and the fix the lane applies itself. "Check X / report X" alone is forbidden (Hadi 18:23: passive instructions make passive agents). The report says what was fixed, never only what was seen.
+
+## 3. One mailbox, HQ acks within 10 minutes
+Lanes report into `plans/hq/HQ.json` (append with `plans/context/hq_append.py`, never load+dump). HQ (main chat TLDR, step 2g) acks every open lane message older than 10 min, naming the row numbers it created, the reason it rejected, or the row/commit that already did it. Open >30 min = fault fixed that run. Lanes never number or dispatch build rows themselves; they send `proposed_jobs`.
+
+## 4. Shared lessons loop
+Board `plans/hq/LESSONS.md`. TEACH: a fix another lane could need → `L-###` entry + HQ `lesson` message. LEARN: every lesson newer than your stamp → apply in your lane (cite file) or "not relevant: why", fill your Applied-by row, update your stamp. A lesson >1 h old with no row from your lane = fault. Report `🎓 Lessons: taught N, applied M, not relevant K`.
+
+## 5. ✅ Fixed line + independent fix review
+Every report: `✅ Fixed: <what was wrong> → <what changed> (<evidence>) · Check: <measurable signal> by <time>`. Logged in fixes/LOG.md. Another run re-measures it later with a tool and writes EFFECTIVE / NOT EFFECTIVE / UNVERIFIABLE in fixes/REVIEW.md. Not effective = fix again; never counted.
+
+## 6. Measured scaling, never assumed
+Worker count moves by measured numbers: `plans/context/rolling.py --json` (filter to your owner) for speed and effective rate, `plans/context/scale.py` for +2/−2. "unmeasured rate 0.8 assumed" is not a measurement. If you cannot measure, write "not measured" as a fault and fix the measurement that run.
+
+## 7. Moving numbers
+Every report compares last hour vs last 3 h vs today and says better or worse. Never repeat last cycle's line; never all-day totals as the headline. Readiness counts are recomputed from the file by a tool every run (L-037).
+
+## 8. No packets that wait for someone else's review
+Every job ends with an edit in a beat or job file that a tool can count. For gap work that means one closed gap line in `plans/context/<BEAT>.md`: `✅ CLOSED by <job-id>: <evidence src>` (or `non-blocking: why` / `PLAN decides: why`). completeness.py counts only that. Chains like FIXPACKET → DECISIONS → MEASURE → APPLY → VERIFY → RULING-QUEUE that close 0 lines are not work. If you truly need a ruling, decide the objectively correct default yourself, apply it, and mark it so it can be reverted.

@@ -1,0 +1,584 @@
+[
+ {
+  "job_id": "FIX-L-ORIGIN-0028",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5672.md",
+   "playbooks/CTX.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "CTX.md L lane: deltas from heard voice onset (review 5641)",
+  "enqueued_at": 1797053331.2869425
+ },
+ {
+  "job_id": "SKEL-FIX-B068",
+  "author": "ravi",
+  "files": [
+   "context/B068.md",
+   "context/reports/SKEL-FIX-B068.md",
+   "jobs/ctx/5324.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B068.md": [
+    13864,
+    13864
+   ],
+   "SKEL-FIX-B068.md": [
+    0,
+    1639
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "gap 2.550->0.650 pace 3.55->4.97 new Ravi take, stage-enqueued 1797053310408, hash-check spool!=base 3/3",
+  "enqueued_at": 1797053336.6147401
+ },
+ {
+  "job_id": "LANE-TEMPLATES-0030",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/lane_templates/README.md",
+   "hq/lane_templates/sz-context-converge.md",
+   "hq/lane_templates/sz-ctx-hourly-review.md",
+   "hq/lane_templates/sz-dash-improve.md",
+   "hq/lane_templates/sz-learning-loop.md",
+   "hq/lane_templates/sz-manifesto-hourly.md",
+   "hq/lane_templates/sz-reviews-git-memory.md",
+   "hq/lane_templates/sz-tldr-5min.md",
+   "jobs/ctx/5675.md"
+  ],
+  "lines_added": 375,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "lane templates + README for Noema",
+  "enqueued_at": 1797053404.997284
+ },
+ {
+  "job_id": "REVIEW-N-CLOSURES-0030",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5676.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "pending",
+  "what": "new pending review row",
+  "enqueued_at": 1797053406.6137564
+ },
+ {
+  "job_id": "CTX-S-B037-R2",
+  "author": "ravi",
+  "files": [
+   "context/B037.md",
+   "jobs/CTX-S-B037-R2/measure.md",
+   "jobs/ctx/5646.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B037.md": [
+    72174,
+    78948
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B037 open_questions[1] closed: houseboat drop 248.54-249.74 measured at 0.1 s; oq[2] teal wording fixed",
+  "enqueued_at": 1797053436.6845324
+ },
+ {
+  "job_id": "CTX-H-B037-R-R",
+  "author": "ravi",
+  "files": [
+   "context/B037.md",
+   "context/reports/CTX-H-B037-R-R.md",
+   "jobs/ctx/5649.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "CTX-H-B037-R-R.md": [
+    0,
+    1409
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "H redo B037: 4 verbatim chat quotes 10:14/10:15/10:21/11:04 + blur measurement, 2 gaps closed, tag cite fixed",
+  "enqueued_at": 1797053437.9015036
+ },
+ {
+  "job_id": "FIX-ORPHAN-GUARD-ADOPT-2350",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/5567.md",
+   "jobs/ctx/5673.md",
+   "jobs/ctx/5674.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "ghost row closed done-unreviewed: verify met, 46 orphans lines N-M=0; rows 5673/5674 created; L-035/L-038 applied, L-039 taught",
+  "enqueued_at": 1797053449.1258857
+ },
+ {
+  "job_id": "REVIEW-FIX-L-ORIGIN-0028",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5672.md",
+   "jobs/ctx/5678.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review FIX-L-ORIGIN-0028 effective yes 5 ok 0 wrong",
+  "enqueued_at": 1797053472.904333
+ },
+ {
+  "job_id": "CTX-S-B036-R-R",
+  "author": "ravi",
+  "files": [
+   "context/B036.md",
+   "context/reports/CTX-S-B036-R-R.md",
+   "jobs/ctx/5651.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B036.md": [
+    74556,
+    76047
+   ],
+   "CTX-S-B036-R-R.md": [
+    0,
+    1275
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B036 style redo: measured cut window blur 242-245 s (no progressive blur), closed CTX-DOC-B036-040 gap",
+  "enqueued_at": 1797053478.9443457
+ },
+ {
+  "job_id": "REVIEW-FIX-0026-PLANREADY",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5656.md",
+   "jobs/ctx/5680.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review row 5656 FIX-0026-PLANREADY effective yes 5 ok 0 wrong plan-ready 2 B049 B050",
+  "enqueued_at": 1797053485.4897742
+ },
+ {
+  "job_id": "SWEEP-0031",
+  "author": "ravi",
+  "files": [
+   "context/AGENTS.md",
+   "context/B001.md",
+   "context/B002.md",
+   "context/B003.md",
+   "context/B051.md",
+   "context/B052.md",
+   "context/B053.md",
+   "context/B054.md",
+   "context/B055.md",
+   "context/B056.md",
+   "context/B057.md",
+   "context/B058.md",
+   "context/B059.md",
+   "context/B060.md",
+   "context/B061.md",
+   "context/B062.md",
+   "context/B063.md",
+   "context/B064.md",
+   "context/B065.md",
+   "context/B066.md",
+   "context/B071.md",
+   "context/B072.md",
+   "context/B073.md",
+   "context/B074.md",
+   "context/B075.md",
+   "context/B075a.md",
+   "context/B076.md",
+   "context/B077.md",
+   "context/B079.md",
+   "context/B079a.md",
+   "context/B080.md",
+   "context/B081.md",
+   "context/B082a.md",
+   "context/B082b.md",
+   "context/B082c.md",
+   "context/B083.md",
+   "context/B084.md",
+   "context/B085.md",
+   "context/B086.md",
+   "context/B086a.md",
+   "context/B086b.md",
+   "context/B086c.md",
+   "context/B086d.md",
+   "context/B086e.md",
+   "context/B087.md",
+   "context/B088.md",
+   "context/B089.md",
+   "context/B092.md",
+   "context/B092a.md",
+   "context/B092b.md",
+   "context/B093.md",
+   "context/B094.md",
+   "context/B094a.md",
+   "context/B094b.md",
+   "context/B094c.md",
+   "context/B094d.md",
+   "context/B094e.md",
+   "context/B094f.md",
+   "context/B094g.md",
+   "context/B094h.md",
+   "context/B094i.md",
+   "context/B094j.md",
+   "context/B095.md",
+   "context/B096.md",
+   "context/B097.md",
+   "context/B097a.md",
+   "context/B099.md",
+   "context/B102.md",
+   "context/B105.md",
+   "context/B106.md",
+   "context/B107.md",
+   "context/B108.md",
+   "context/B109.md"
+  ],
+  "lines_added": 73,
+  "lines_removed": 80,
+  "beat_bytes": {
+   "AGENTS.md": [
+    31044,
+    25520
+   ],
+   "B001.md": [
+    32598,
+    32598
+   ],
+   "B002.md": [
+    35878,
+    35878
+   ],
+   "B003.md": [
+    34701,
+    34701
+   ],
+   "B051.md": [
+    12105,
+    12105
+   ],
+   "B052.md": [
+    20413,
+    20413
+   ],
+   "B053.md": [
+    20301,
+    20301
+   ],
+   "B054.md": [
+    23279,
+    23279
+   ],
+   "B055.md": [
+    21549,
+    21549
+   ],
+   "B056.md": [
+    12806,
+    12806
+   ],
+   "B057.md": [
+    16590,
+    16590
+   ],
+   "B058.md": [
+    13526,
+    13526
+   ],
+   "B059.md": [
+    10692,
+    10692
+   ],
+   "B060.md": [
+    13170,
+    13170
+   ],
+   "B061.md": [
+    6575,
+    6575
+   ],
+   "B062.md": [
+    14405,
+    14405
+   ],
+   "B063.md": [
+    13172,
+    13172
+   ],
+   "B064.md": [
+    17675,
+    17675
+   ],
+   "B065.md": [
+    12475,
+    12475
+   ],
+   "B066.md": [
+    8741,
+    8741
+   ],
+   "B071.md": [
+    15458,
+    15458
+   ],
+   "B072.md": [
+    16418,
+    16418
+   ],
+   "B073.md": [
+    11626,
+    11626
+   ],
+   "B074.md": [
+    16444,
+    16444
+   ],
+   "B075.md": [
+    18446,
+    18446
+   ],
+   "B075a.md": [
+    19353,
+    19353
+   ],
+   "B076.md": [
+    18861,
+    18861
+   ],
+   "B077.md": [
+    19196,
+    19196
+   ],
+   "B079.md": [
+    10795,
+    10795
+   ],
+   "B079a.md": [
+    19074,
+    19074
+   ],
+   "B080.md": [
+    14862,
+    14862
+   ],
+   "B081.md": [
+    18520,
+    18520
+   ],
+   "B082a.md": [
+    17350,
+    17350
+   ],
+   "B082b.md": [
+    7393,
+    7393
+   ],
+   "B082c.md": [
+    14508,
+    14508
+   ],
+   "B083.md": [
+    9362,
+    9362
+   ],
+   "B084.md": [
+    10663,
+    10663
+   ],
+   "B085.md": [
+    7644,
+    7644
+   ],
+   "B086.md": [
+    12430,
+    12430
+   ],
+   "B086a.md": [
+    5785,
+    5785
+   ],
+   "B086b.md": [
+    10907,
+    10907
+   ],
+   "B086c.md": [
+    4799,
+    4799
+   ],
+   "B086d.md": [
+    11778,
+    11778
+   ],
+   "B086e.md": [
+    5124,
+    5124
+   ],
+   "B087.md": [
+    12646,
+    12646
+   ],
+   "B088.md": [
+    12831,
+    12831
+   ],
+   "B089.md": [
+    15333,
+    15333
+   ],
+   "B092.md": [
+    11684,
+    11684
+   ],
+   "B092a.md": [
+    10653,
+    10653
+   ],
+   "B092b.md": [
+    9125,
+    9125
+   ],
+   "B093.md": [
+    12971,
+    12971
+   ],
+   "B094.md": [
+    11379,
+    11379
+   ],
+   "B094a.md": [
+    12931,
+    12931
+   ],
+   "B094b.md": [
+    10007,
+    10007
+   ],
+   "B094c.md": [
+    11511,
+    11511
+   ],
+   "B094d.md": [
+    10072,
+    10072
+   ],
+   "B094e.md": [
+    18951,
+    18951
+   ],
+   "B094f.md": [
+    9858,
+    9858
+   ],
+   "B094g.md": [
+    10754,
+    10754
+   ],
+   "B094h.md": [
+    10848,
+    10848
+   ],
+   "B094i.md": [
+    16378,
+    16378
+   ],
+   "B094j.md": [
+    12182,
+    12182
+   ],
+   "B095.md": [
+    10764,
+    10764
+   ],
+   "B096.md": [
+    10563,
+    10563
+   ],
+   "B097.md": [
+    16599,
+    16599
+   ],
+   "B097a.md": [
+    6329,
+    6329
+   ],
+   "B099.md": [
+    13571,
+    13571
+   ],
+   "B102.md": [
+    11599,
+    11599
+   ],
+   "B105.md": [
+    11418,
+    11418
+   ],
+   "B106.md": [
+    12713,
+    12713
+   ],
+   "B107.md": [
+    22446,
+    22446
+   ],
+   "B108.md": [
+    19482,
+    19482
+   ],
+   "B109.md": [
+    22534,
+    22534
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 73 drifted text files"
+ }
+]
