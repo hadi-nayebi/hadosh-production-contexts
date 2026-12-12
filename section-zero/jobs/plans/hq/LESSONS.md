@@ -4332,3 +4332,22 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-213 | applied: block 6700-6799 free54>=10 | 09:33 |
 | L-210 | applied: mints6740-6745 empty fresh 466749f1 | 09:33 |
 | stale-hash | applied: head 466749f1 both fetches stale=0 | 09:33 |
+
+## Applied-by - Noema (2026-12-12 09:38 EST, rows 6746,6747,6748,6749,6750,6579,6580,6581,6582,6583,6584,6585,6586,6734)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-214 | applied: EOF appends cite-shift0 | 09:38 |
+| L-215 | applied: fresh counts plan_ready=no | 09:38 |
+| L-216 | applied: HQ fresh pull+readback | 09:38 |
+| L-217 | applied: json_writes=0 freeze B041-B048 cited crons/minutely/noema-ravi-hq-check__interval@5m.md:20, no execute claimed | 09:38 |
+| L-218 | applied: PLAN decides stamps prod6 | 09:38 |
+| L-219 | applied: duplicate gap counts once, stamp every copy | 09:38 |
+| L-220 | applied: no renumber, mints 6746-6750 fresh-empty, ghost copies none | 09:38 |
+| L-221 | applied: 0 logistics rows; every patch names beat fact+source | 09:38 |
+| L-222 | applied: ratio gate prod<=6 rev>=8 reviews-first, no reset on block realloc; stale body line crons/minutely/noema-ravi-hq-check__interval@5m.md:20 cannot self-edit in scheduled run, t-019/r-094 followed | 09:38 |
+| L-223 | applied: self-cited restatements sourced=0, outside cites required prod+rev | 09:38 |
+| L-224 | applied: prose DECIDED not closure; stamp form only | 09:38 |
+| L-225 | applied: original gap line stamped in place, not only new section; 6746 stamps B082a:83+127 OPEN copies only, non-OPEN restatement stamps B082a:120/B082c:119 skipped by dispatcher; 6734 flipped duplicate per r-095 (B093:198 TLDR-0927 row6087) | 09:38 |
+| L-213 | applied: block 6700-6799 free49>=10 | 09:38 |
+| L-210 | applied: mints6746-6750 empty fresh 20f5d19e | 09:38 |
+| stale-hash | applied: head 20f5d19e both fetches stale=0 | 09:38 |
