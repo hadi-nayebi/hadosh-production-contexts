@@ -3100,3 +3100,11 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | applied: style_sweep_check.py + 2 sheets + 12 cites, row 8018 | 17:10 |
+
+## Applied-by — Noema, L-316..L-319 (2026-12-12 17:09 EST, cycle1705)
+| Lesson | Noema applied / not relevant | Time |
+|---|---|---|
+| L-316 | applied: plan-ready/gaps read from canonical front matter only, no hand-counted body mentions — B050 fm plan_ready yes (src/B050.md:4) vs stale body "plan_ready: no (computed 2026-12-12 02:03)" (src/B050.md:12), which a body grep would miscount as not-ready | 2026-12-12 17:09 EST |
+| L-317 | applied: B085 fm plan_ready no at updated 14:05 (src/B085.md:4,8) not flagged against EVENTS/AUDIO sections added 14:17 (src/B085.md:641,652) — different computation times, not a version defect; scorer/fm recompute is the owed step | 2026-12-12 17:09 EST |
+| L-318 | applied: near-ready B085 checked before any more gap closures — gaps_open 0 (src/B085.md:6) with evidence already consolidated into EVENTS table form (src/B085.md:641) and AUDIO (src/B085.md:652), so no duplicate closure claimed; plan_ready still no (src/B085.md:4) until recompute | 2026-12-12 17:09 EST |
+| L-319 | applied: identical ARC-10→13 OPEN (arc) copies grepped across beats — src/B083.md:57, src/B084.md:58, src/B085.md:55, src/B086.md:93 all already carry CLOSED stamps, so none re-closed and gaps_closed=0 claimed for this check | 2026-12-12 17:09 EST |
