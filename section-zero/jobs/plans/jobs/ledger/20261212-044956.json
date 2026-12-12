@@ -1,0 +1,258 @@
+[
+ {
+  "job_id": "SKEL-FIX-B099-B109-SUBGAPS",
+  "author": "ravi",
+  "files": [
+   "context/RUNTIME_BUDGET.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "RUNTIME_BUDGET.md": [
+    6291,
+    6422
+   ]
+  },
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "review 6127",
+  "enqueued_at": 1797068812.2214131
+ },
+ {
+  "job_id": "TLDR-0442",
+  "author": "ravi",
+  "files": [
+   "context/B053.md",
+   "context/B065.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/6135.md"
+  ],
+  "lines_added": 246,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "B053.md": [
+    35142,
+    39593
+   ],
+   "B065.md": [
+    38752,
+    38753
+   ]
+  },
+  "steps": [
+   "end/done-unreviewed: B065 plan-ready chatgpt+assets rows 4 gap closures; B053 duplicate OPEN closed; L-160 taught"
+  ],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "stamp correction to real clock 04:46",
+  "enqueued_at": 1797068813.8496883
+ },
+ {
+  "job_id": "FIXR-DASH-PARTIAL",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5425.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: collect.py v47 done_unreviewed separate from partial, snapshot 245",
+  "enqueued_at": 1797068829.9243088
+ },
+ {
+  "job_id": "FLOW-SOURCE-0345",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6024.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: flow VERIFY/CONDENSE live sources, dead dirs retired, snapshot 245",
+  "enqueued_at": 1797068832.4283404
+ },
+ {
+  "job_id": "GAPCLOSE-B062-B063-0444",
+  "author": "ravi",
+  "files": [
+   "context/B062.md",
+   "context/B063.md",
+   "jobs/ctx/6133.md"
+  ],
+  "lines_added": 63,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "B062.md": [
+    22458,
+    25449
+   ],
+   "B063.md": [
+    24053,
+    26758
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "OBSERVE/done: B062+B063 close 6 gaps, AUDIO/ASSETS rows, both plan-ready; B064 clock re-timed",
+  "enqueued_at": 1797068833.7319643
+ },
+ {
+  "job_id": "ATOM-B032-PULSE-SPACING",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6129.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B032 pulse spacing",
+  "enqueued_at": 1797068848.9162297
+ },
+ {
+  "job_id": "GAPCLOSE-B053-B055-0444",
+  "author": "ravi",
+  "files": [
+   "context/B053.md",
+   "context/B055.md",
+   "jobs/ctx/6134.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B055.md": [
+    29941,
+    33927
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B053+B055 gapclose: 10 gap lines closed, EVENTS/PROPOSED/ASSETS rows, both 77.8->100 plan-ready",
+  "enqueued_at": 1797068864.4209425
+ },
+ {
+  "job_id": "CTX-ASSET-B038",
+  "author": "ravi",
+  "files": [
+   "context/AGENTS.md",
+   "context/WORKER_BRIEF.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "AGENTS.md": [
+    10045,
+    10117
+   ],
+   "WORKER_BRIEF.md": [
+    13697,
+    13826
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "L-161 asset-gap gaps_closed clause + Reviews lessons L-150..L-160 rows + signal",
+  "enqueued_at": 1797068890.5449436
+ },
+ {
+  "job_id": "REVIEW-CTXREV-0444",
+  "author": "ravi",
+  "files": [
+   "context/B003.md",
+   "context/B004.md",
+   "context/B005.md",
+   "context/B006.md",
+   "context/B007.md",
+   "context/reports/REVIEW-CTXREV-0444.md",
+   "jobs/ctx/1608.md",
+   "jobs/ctx/1609.md",
+   "jobs/ctx/1610.md",
+   "jobs/ctx/1611.md",
+   "jobs/ctx/1612.md",
+   "jobs/ctx/6131.md"
+  ],
+  "lines_added": 191,
+  "lines_removed": 61,
+  "beat_bytes": {
+   "B003.md": [
+    27545,
+    27581
+   ],
+   "B004.md": [
+    16842,
+    16882
+   ],
+   "B005.md": [
+    22919,
+    22931
+   ],
+   "B006.md": [
+    21794,
+    21834
+   ],
+   "B007.md": [
+    17506,
+    17542
+   ],
+   "REVIEW-CTXREV-0444.md": [
+    0,
+    1706
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 1608-1612 CTX-ASSET-B003..B007 all effective yes 5/5 (assigned 1590/1593-1595/1607 taken 04:45, L-154)",
+  "enqueued_at": 1797068912.7099934
+ },
+ {
+  "job_id": "SYNC-MERGE-0449",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2171.md",
+   "jobs/ctx/2172.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0449",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "hq/INSTRUCTION_PARITY.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "knowledge/std_full/B031.md",
+   "knowledge/std_full/B032.md"
+  ],
+  "lines_added": 203,
+  "lines_removed": 27,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

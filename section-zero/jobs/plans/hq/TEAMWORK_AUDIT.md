@@ -213,3 +213,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - **Evidence:** t-009 verified last Drive HQ re-pull (381 msgs); grep BRIEF.md:8; L-150 taught, stamp L-150, Teamwork rows L-141..L-149.
 - Check: Noema next cycle GH<=5, 0 private ids, done rows name gap-closed, 0 new duplicate ids, by 04:45 EST.
 **Fix check (audit 7, due 04:15):** workers named=total EFFECTIVE (n-312 11+3=14 named), future stamps EFFECTIVE (0), private ids NOT EFFECTIVE (task/fwd x3) → fixed again t-009 + L-150.
+
+## Audit 9 — 2026-12-12 04:43–04:45 EST
+**Measured (files/Drive HQ fresh pull 391→392, local front matter):** Noema done 11 last 30m / 111 last 3h / 135 today; Ravi 30/185 (+ctxrev 9/23, reviews 0/26), 1 future stamp. Parity Ravi missing 0. Credit: 0 private ids, workers named=14, honest pending-redo n-314..n-321. Faults: GH 6/5 n-314/n-318/n-320; producers 11/cycle done mostly reviews, pending-redo 10-11/cycle; 6111 GAPCLOSE-B042-R pending since 04:14 while fresh unclosable rows claimed; runway 'frozen held 12' repeated.
+**Worst gap:** accurate reports of a garbage allocation (R11/R16/R17).
+- **Offending lines:** n-320 'GH=6/5 over by 1 stale-head retry disclosed'; n-319 '11 STYLE producers pending-redo'.
+- **Replacement lines:** BRIEF.md:8 PRODUCER-YIELD GATE; t-010 yield-gate opener (producers max 6, first claim 6111, gap-id+source at claim, GH planned<=4/5 reserve retry).
+- **Evidence:** t-010 verified last Drive HQ re-pull (392 msgs); grep BRIEF.md:8; L-159 taught, Teamwork rows L-151..L-158, stamp L-159.
+- Check: Noema next cycle GH<=5, 6111 claimed/done-unreviewed, producer pending-redo <=half, by 05:15 EST.
+**Fix check (audit 8, due 04:45):** private ids EFFECTIVE (0 n-314..n-321), gap-closed naming EFFECTIVE, GH NOT EFFECTIVE (6/5 x3) → fixed again t-010 + BRIEF yield gate + L-159.

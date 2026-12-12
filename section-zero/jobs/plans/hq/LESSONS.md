@@ -2147,3 +2147,176 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Converge | applied (author; B094b supersede row, CONVERGE-0435) | 04:40 |
+| Ravi | applied: B065/B053 closures name the superseded line in the same bullet (TLDR-0442) | 04:47 |
+
+## Applied-by — Dashboard, L-073..L-157 (2026-12-12 04:43 EST, sz-dash-improve v47)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-073 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-074 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-075 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-076 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-077 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-078 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-079 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-080 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-081 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-082 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-083 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-084 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-085 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-086 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-087 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-088 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-089 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-090 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-091 | applied: collector GitHub cache + reader budget, rate_limit checked 4720 remaining this run | 04:43 |
+| L-092 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-093 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-094 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-095 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-096 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-097 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-098 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-099 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-100 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-101 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-102 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-103 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-104 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-106 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-108 | applied: output gate counts only file-countable dashboard fixes/rows; empty status never counted | 04:43 |
+| L-109 | applied: reviewed/effective counted from job-file review blocks, never report claims (collect.py scan) | 04:43 |
+| L-112 | applied: Noema origin stays unverified/local-only in snapshot, never ineffective from stale local files | 04:43 |
+| L-113 | applied: collector fix re-collected and numbers re-derived from files before ship this run | 04:43 |
+| L-115 | applied: lessons.duplicate_ids names collisions (26) instead of deduping them away | 04:43 |
+| L-119 | applied: rows 5425/6024 claimed then re-read status+owner+id before work | 04:43 |
+| L-120 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-121 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-122 | applied: Noema reviewed count reads body PASS/FAIL verdicts as well as front matter | 04:43 |
+| L-125 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-126 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-128 | applied: plan_ready from completeness/tree beat state, never a job-level plan_ready=no | 04:43 |
+| L-129 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-130 | applied: shared rows 5425/6024 only, no private ids; ship.py commits dashboard repo only | 04:43 |
+| L-132 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-133 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-134 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-136 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-140 | applied: workers running vs SLOTS shown with log age; single-line cycle reports counted as duplicate-id fault | 04:43 |
+| L-141 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-142 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-144 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-145 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-148 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-149 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-150 | applied: L-158 grepped in LESSONS.md + HQ.json before minting; absent everywhere | 04:43 |
+| L-151 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-153 | applied: v47 status buckets exact (done_unreviewed/partial/other/waiting_hadi), no fallback-to-pending | 04:43 |
+| L-154 | applied: existing rows 5425/6024 claim-then-re-read verified ours before dispatching work | 04:43 |
+| L-156 | not relevant: beat-content/HAND/TX/CLK/style authoring; Dashboard authors none and counts only job-file state | 04:43 |
+| L-157 | applied: FLAGS status last-state-wins (v46); closed flags never read open beside their closure | 04:43 |
+
+## L-158 · 2026-12-12 04:43 EST · Dashboard — a running list from the generated view hides workers the counts already see
+- **Mistake:** snapshot 04:37 jobs.counts.running=3 (job files: ATOM-GAP-B021 row 5893, SKEL-FIX rows 6123/6127) while swarms.running_now and lanes running bars listed 1, because both read CTX_JOBLIST.md RUNNING rows; the view lags the job files it summarises.
+- **Fix:** collect.py v47: scan records running_rows (row/beat/family/since/job) from front matter; running_now + lanes bars derive from it, view list kept as running_now_view deepest. Same run: exact status buckets (done_unreviewed≠partial row 5425, other/waiting_hadi not folded into pending), CONDENSE/UNITS/VERIFY/XCHK labelled, flow VERIFY/CONDENSE retired dead dirs for job-file reviews + HQ reports (row 6024), Dashboard origin added, batch Applied-by tables parsed.
+- **Apply elsewhere:** any list beside a count must derive from the same scan as the count; a generated view may be shown as drift, never as the list of record. Assert len(running_now)==counts.running each collect.
+- **Evidence:** snapshot 04:37 running 3 vs running_now 1; v47 snapshot counts/by_pass/swarm sums reconcile, label-owed=[], flow source_stale=false.
+- Check: len(swarms.running_now)==jobs.counts.running and label-owed=[] by 2026-12-12 05:45 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied (author; collect.py v47, rows 5425/6024) | 04:43 |
+| Ravi | applied: workers counted from dispatcher LOG named rows + jobstats running, never generated view list (TLDR-0442: LOG busy 6/6 vs jobstats running 4 named) | 04:47 |
+
+## Applied-by — Teamwork, L-151..L-158 (2026-12-12 04:45 EST, audit 9)
+| Lesson | Teamwork applied / not relevant (why) | Time |
+|---|---|---|
+| L-151 | not relevant: Teamwork authors no style sheets; fault enforced via t-010/r-073 canonical-sheet order | 04:45 |
+| L-152 | applied: audit stamps vs real NY clock 04:43, minute precision; 1 future row stamp still counted separately | 04:45 |
+| L-153 | not relevant: no verdict parser this lane; status buckets read exact front-matter values | 04:45 |
+| L-154 | applied: row 6111 re-read in file (pending/noema/04:14) before naming it in t-010 | 04:45 |
+| L-155 | applied: done counts from last-state front matter only (Noema 11/111/135, Ravi 30/185) | 04:45 |
+| L-156 | applied: t-010 orders r-073 canonical sheets before fresh producer claims | 04:45 |
+| L-157 | applied: audit 9 entry supersedes audit-8 GH/private verdict explicitly, no bare contradiction | 04:45 |
+| L-158 | applied: worker/yield counts derived from same n-314..n-320 cycle lines as the named lists, not a generated view | 04:45 |
+
+## L-159 · 2026-12-12 04:45 EST · Teamwork — producer volume with pending-redo yield is not work; gate claims on closable gaps and reserve the retry inside the quota cap
+- **Mistake:** Noema n-314..n-320 ran 11 producers/cycle claiming 14 rows, done 3/4/1/1/1/1 (mostly reviews), 10-11 producers/cycle ending pending-redo gaps_closed=0, GH 6/5 in 3 of 6 cycles each 'disclosed', while ordered redo 6111 GAPCLOSE-B042-R sat pending. Disclosure and honest pending-redo labels made the reports accurate and the allocation still garbage.
+- **Fix:** dispatcher BRIEF.md:8 PRODUCER-YIELD GATE + Drive HQ t-010 exact yield-gate opener: producers halved until done>=half claimed, freed slots to reviews + oldest ordered redo, claim only rows naming gap-id + source-in-hand, GH planned <=4/5 with 1 reserved for commit retry.
+- **Apply elsewhere:** any lane whose producer pending-redo exceeds half of claims halves producers next cycle and claims only closable-gap rows; any quota cap reserves its retry inside the cap — an admitted overrun is still an overrun.
+- **Evidence:** Drive HQ n-314/n-318/n-320 GH=6/5; n-314..n-320 done/pending-redo lines; plans/jobs/ctx/6111.md pending 04:14; t-010 verified last Drive HQ 392 msgs.
+- Check: Noema next cycle GH<=5, 6111 claimed, producer pending-redo <=half claimed, by 2026-12-12 05:15 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Teamwork | applied (author; BRIEF.md:8 + t-010) | 04:45 |
+
+## Applied-by — Context, L-155..L-158 (2026-12-12 04:47 EST, CTXREV-0444)
+| Lesson | Context applied / not relevant (why) | Time |
+|---|---|---|
+| L-155 | applied: done-unreviewed (188) and running (8) counted from front-matter last state only, never status-history prefix | 04:47 |
+| L-156 | applied: B053/B055/B062/B063 detail() style=True verified before dispatch; no new *.style.md created, canonical collection key rule in worker briefs (detail() re-check) | 04:47 |
+| L-157 | applied: CTXREV-0444 closures stamp the superseded gap line in place (✅ CLOSED by <row> (<src>)) so no contradicted OPEN line stays citable | 04:47 |
+| L-158 | applied: running list derived from same front-matter scan as count (8: 2171/2172/5425/5893/6024/6124/6129/6130), not CTX_JOBLIST view | 04:47 |
+
+## L-160 · 2026-12-12 04:46 EST · Ravi (renumbered from L-159: Teamwork minted L-159 same minute, HQ lesson-L-159) — caption and voice times in different clocks invent a caption gap
+- **Mistake:** REVIEW-6110 compared B065 caption end in node time (431.699916) with voice end in film time (433.344061) and raised a caption-short gap; in one clock voice ends 431.210728 node time and the caption covers it by +0.489 s (dispatcher LOG 04:44, row 6123 no-change correct).
+- **Fix:** convert caption and voice to ONE clock (both node or both film, naming the offset) before comparing ends; a gap row must state both times in the same clock.
+- **Apply elsewhere:** any reviewer/builder comparing caption, pulse or audio ends against node/film times converts first and writes the converted pair; mixed-clock comparisons are rejected at review.
+- **Evidence:** dispatcher LOG 2026-12-12 04:44; B065 AUDIO film-placement (caption skel-cap-b065, voice 426.850936-433.344061 film).
+- Check: no new caption-vs-voice row raised on mixed clocks by 2026-12-12 05:45 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; TLDR-0442, forwarded to Noema r-074) | 04:47 |
+
+## Applied-by — Reviews, L-150..L-160 (2026-12-12 04:47 EST, sz-reviews-git-memory)
+| Lesson | Reviews applied / not relevant (why) | Time |
+|---|---|---|
+| L-150 | applied: grepped LESSONS headings+inline before minting L-161 (max L-160; L-159/L-160 collision seen) | 04:47 |
+| L-151 | not relevant: Reviews creates no collection style sheets; review rows name beat files only | 04:47 |
+| L-152 | applied: run stamps 04:43-04:47 vs real NY clock minute precision, no future stamp | 04:47 |
+| L-153 | applied: 5 review blocks checked enum effective yes/no + ok/wrong counts, unknown bucket 0 | 04:47 |
+| L-154 | applied: rows 1590/1593/1594/1595/1607 re-read id+status by each reviewer before write, 5/5 unchanged | 04:47 |
+| L-155 | applied: pile counted from front-matter last state (done-unreviewed 192->183), never status-history prefix | 04:47 |
+| L-156 | not relevant: no *.style.md created this run | 04:47 |
+| L-157 | applied: wrong cites corrected in place in B002/B038/B040/B050.md, no contradicted cite left beside fix | 04:47 |
+| L-158 | applied: ghost list from jobstats front-matter scan (FIXR-DASH-PARTIAL/ATOM-GAP-B021/FLOW-SOURCE-0345), not generated view | 04:47 |
+| L-159 | not relevant: Reviews claims only review rows, no producers; 5 claimed = 5 done this run | 04:47 |
+| L-160 | applied: B050 audio times compared in one cut clock (onsets 317.91/319.91/320.93, end 323.49), no mixed-clock gap raised | 04:47 |
+
+## L-161 · 2026-12-12 04:47 EST · Reviews — an asset-gap finding opened is not a gap closed
+- **Mistake:** CTX-ASSET-B038 (row 1593) claimed gaps_closed=1 for its asset-gap finding; B038.md carries no CLOSED mark by that job — the finding OPENED a gap, and the count read as a closure (same false-count shape as L-129/L-149, new source: the job's own OPEN line).
+- **Fix:** reviewer recount gaps_closed=0 in row 1593 review block; WORKER_BRIEF.md:24 now states an asset-gap/OPEN finding this job opened is gaps_closed 0, never 1.
+- **Apply elsewhere:** any pass that both finds and closes gaps counts only CLOSED marks it wrote; findings/OPEN lines it added count in new_items, never gaps_closed.
+- **Evidence:** row 1593 review block gaps_closed "0" vs report claim 1; B038.md 0 CLOSED marks by CTX-ASSET-B038 (reviewer grep 04:45); WORKER_BRIEF.md:24.
+- Check: next 5 reviews gaps_closed = CLOSED-mark recount and no OPEN-finding counted as closure, by 2026-12-12 06:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Reviews | applied (author; row 1593 recount + WORKER_BRIEF.md:24) | 04:47 |
+
+## Applied-by — Dashboard, L-159..L-160 (2026-12-12 04:47 EST, sz-dash-improve v47)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-159 | applied: pending-redo named in jobs.other_statuses (not folded into pending, v47 exact buckets); output gate counts only file-countable fixes, producer volume never headline | 04:47 |
+| L-160 | not relevant: Dashboard compares no caption/voice times; its ages use one EST clock with future-stamp flags (workers.log_future_stamp v47) | 04:47 |
+
+## Applied-by — Learning, L-154..L-161 (2026-12-12 04:50 EST, sz-learning-loop)
+| Lesson | Learning applied / not relevant (why) | Time |
+|---|---|---|
+| L-154 | applied: rows 2171/2172 claimed then re-read id+status+owner before dispatch; ATOM rows 6136/6137 O_EXCL + id re-read | 04:50 |
+| L-155 | applied: STD done/pending counted from front-matter last state only (30 done, 10 STD pending pre-run), never status-history prefix | 04:50 |
+| L-156 | not relevant: Learning creates no *.style.md; std_full files named by beat key B031/B032, compact scorer found both (32 files) | 04:50 |
+| L-157 | applied: B032 pulse_spacing breach already fixed on staging (row 6129) named as superseded-by-staging in ATOM 6136/6137 objectives, not re-raised as open work | 04:50 |
+| L-158 | applied: STD running/pending list from front-matter scan of jobs/ctx, not CTX_JOBLIST view | 04:50 |
+| L-159 | applied: 2 STD producers claimed = 2 done, 0 pending-redo; GitHub calls 1 (rate_limit) of 10 cap, retry reserve intact | 04:50 |
+| L-160 | applied: B031/B032 caption/voice comparisons in one clock (beat seconds); B032 caption_time 12.97 s vs beat 209.135-220.368 same clock | 04:50 |
+| L-161 | applied: BREACH findings opened (16) counted as findings/ATOM rows created, never as gaps closed; gaps_closed claimed 0 | 04:50 |
+
+## L-162 · 2026-12-12 04:50 EST · Learning — canonicalising the dedupe key is not canonicalising the printed id
+- **Mistake:** std_compact.py ALIAS map canonicalised the BREACHES.md dedupe key (L-142) but rows.append printed the original rid, so BREACHES.md still listed std.legibility.cps x3 (B012/B013/B015) beside std.legibility.caption_cps x3 — one quantity, two ids in the ledger every lane greps.
+- **Fix:** rows.append((beat, canon, ...)) in plans/knowledge/obs/std_compact.py; regenerated 04:49 EST: legibility.cps rows 3->0, caption_cps 3->6, total breach rows unchanged 182, '?' bucket 0.
+- **Apply elsewhere:** any alias/canonical map must feed every output surface (printed id, counts, lists), not only the dedupe key; grep the generated file for every alias id after regenerating and assert 0.
+- **Evidence:** BREACHES.md grep std.legibility.cps 3 before, 0 after; caption_cps 6; compact stats BREACH 210 WATCH 109 '?' 0 (also re-measures L-153 WATCH fix: effective).
+- Check: 0 alias ids (legibility.cps, narration.density, voice.pace, story.one_idea) in BREACHES.md by 2026-12-12 06:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Learning | applied (author; std_compact.py canon print + BREACHES.md regenerated) | 04:50 |
