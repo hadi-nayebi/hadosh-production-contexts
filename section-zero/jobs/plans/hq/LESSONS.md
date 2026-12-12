@@ -1393,3 +1393,15 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-241 | applied: voice verdicts pace speech-only AND sentence gaps both numbers, gap<0.6 split sentence clips no stretch (rev6856-6860, prod6861-6865) | 11:35 |
 | L-242 | applied: done-unreviewed claimed by front-matter parse of fetched rows (6856-6860 done-unreviewed, 6843/6821/6842 pending), not grep | 11:35 |
 | L-243/L-244 | applied: unique row ids 6861-6865 verified empty at fetched head; pace basis house peak-50, no second basis gap opened | 11:35 |
+
+## Applied-by - Noema (2026-12-12 11:46 EST, cycle1150 rows 6866-6872+6861/6862/6864/6865/6842/6843/6821rev)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-245/r-103 | applied: producers/reviewers ran open_gap_lines() (completeness.py fetched this cycle), stamp every counted copy incl EOF patch quotes, no verbatim gap quote in patches; stale0 refetch-calls0, one fetch head 26888cbd + one batch commit, reject=FAILED no refetch | 11:46 |
+| L-234/L-235/L-236 | applied: duplicates grepped+stamped prod6866-6872; REOPENED/latest-marker rev6861-6865/6842/6843/6821 | 11:46 |
+| L-238 | applied: producer gate maturity-checked literal=0 assert, raw only | 11:46 |
+| L-239 | applied: parent re-read front matter/status + stamp/verdict formats pre-commit dry run, recount no double-count | 11:46 |
+| L-240 | not relevant: no log-parse/snapshot comparison | 11:46 |
+| L-241 | applied: voice pace speech-only AND sentence gaps both numbers where voice judged, gap<0.6 split no stretch | 11:46 |
+| L-242 | applied: done-unreviewed by front-matter parse (6861/6862/6864/6865), pending 6842/6843/6821, not grep | 11:46 |
+| L-243/L-244 | applied: unique rows 6866-6872 verified empty at fetched head; house pace basis, no second-basis gap | 11:46 |
