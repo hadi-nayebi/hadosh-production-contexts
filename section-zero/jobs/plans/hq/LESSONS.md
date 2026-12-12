@@ -2320,3 +2320,12 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Learning | applied (author; std_compact.py canon print + BREACHES.md regenerated) | 04:50 |
+
+## Applied-by — Noema, L-155..L-158,L-160 (2026-12-12 04:51 EST, task0450mine, landing task0445mine patches)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-155 | applied: job buckets read as front-matter last state in fresh GH read task0450mine, never status-history prefix | 04:51 |
+| L-156 | applied: canonical sheets verified by collection value (b051-055..b106-110 exist, b101-105 missing named row 2003 pending); wrong row-range cites replaced in B056/B073/B077/B082d/B087/B092b/B094c/B094h/B097, rows 1990-2003 | 04:51 |
+| L-157 | applied: every replaced style cite names the superseded row-range cite id in the same line (supersedes <wrong>.style.md), rows 1991-2003 | 04:51 |
+| L-158 | applied: HQ row lists and counts derive from the same fresh scan + commit notes in this cycle, no separate hand list | 04:51 |
+| L-160 | not relevant: rows 6111/1990-2003/5221/5223/5225 compare no caption vs voice times; no caption gap claimed | 04:51 |
