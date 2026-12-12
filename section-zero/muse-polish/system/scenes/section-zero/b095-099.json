@@ -104,6 +104,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b097a-void",
+      "why": "LAYER-B097a-1: computer void under the whole beat (b096-100.style.md rules 1+4), seamless from b097-void at film 736.72191 to card end 745.171681."
+     },
+     {
       "layer": "skel-cap-b097a",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -274,6 +278,44 @@
      734.588577
     ],
     "why": "LAYER-B097-1 (row 3571): computer void under B097 (lantern/arrival sentences + bracket assembling the paragraph direction, dark card left + fan right), replacing skeleton black with the settled inside-computer space. Node time = film - 2.133333 (root clock): root [726.11416, 734.588577] = film [728.247493, 736.72191] = exactly where b096-void ends (its card end, 0.36 s past B096 end) to skel-cap-b097 card end (0.25 s past B097 end 736.47191); no gap, no overlap with b096-void, so no double darkening. Grade copied exactly from b096-void. Sources: plans/context/b096-100.style.md void background row (teaching_map() starts from old.void; void family, no tray/room returns) + rule 1 (void + dark card left + fan right throughout B096-B099); plans/context/B097.md PICTURE layout row (one dark card left, fan right, cut frame 647.0) + style_camera_handoff_B097 (held card+fan frame, no pan/zoom) + ASSETS picture row (code-drawn panels over void). Exit void->black step at B097a seam expected until LAYER-B097a-1 lands."
+   },
+   {
+    "id": "b097a-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     734.588577,
+     743.038348
+    ],
+    "why": "LAYER-B097a-1 (row 3577): computer void under B097a (same story, different sentences -> same place; prompt becomes a direction), replacing skeleton black with the settled inside-computer space. Node time = film - 2.133333 (root clock): root [734.588577, 743.038348] = film [736.72191, 745.171681] = exactly where b097-void ends (skel-cap-b097 card end, 0.25 s past B097 end 736.47191) to skel-cap-b097a card end (0.375771 s past B097a end 744.79591); no gap, no overlap with b097-void, so no double darkening. Grade copied exactly from b097-void (= b096-void). Sources: plans/context/b096-100.style.md rule 4 (B097a, new with no cut picture, inherits this sheet whole: opens on B097's PARA_TIP, same void/palette/fan) + void background row (teaching_map() starts from old.void; void family, no tray/room returns) + rule 1 (void + dark card left + fan right throughout); plans/context/B097a.md ASSETS row 'reused card + fan' (rendered over void, cut 655.0 void region (1.1,7.1,9.8)) and OPEN GAP closure (picture starts from B097 PARA_TIP lantern-journey direction, src plans/context/B097.md:34). Asset computer-void defined b046-050.json (assets/computer/void.png). Next beat B099 has no void node yet, so a void->black step at film 745.17 remains until LAYER-B099-1 lands."
    },
    {
     "id": "skel-cap-b095",
