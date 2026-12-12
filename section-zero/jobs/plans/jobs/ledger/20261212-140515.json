@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "GAPCLOSE-B073-1300",
+  "author": "ravi",
+  "files": [
+   "context/B073.md",
+   "jobs/ctx/6954.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B073.md": [
+    142970,
+    142970
+   ]
+  },
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797102226.5200958
+ },
+ {
+  "job_id": "MANIFESTO-1300",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6958.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797102229.2165349
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-140402.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 6f7e946 ledger (1 jobs)",
+  "enqueued_at": 1797102242.418526
+ },
+ {
+  "job_id": "SYNC-MERGE-1405",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3205.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1405",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-01/comic_test/v4h/media-generation-c01-v4h-1797102029.json",
+   "context/units/unit-01/comic_test/v4h/media-generation-c02-v4h-1797102028.json",
+   "context/units/unit-01/comic_test/v4h/media-generation-c03-v4h-1797102028.json",
+   "context/units/unit-01/comic_test/v4h/media-generation-c07-v4h-1797102027.json",
+   "context/units/unit-01/comic_test/v4h/media-generation-last-upload-handles.json"
+  ],
+  "lines_added": 41,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

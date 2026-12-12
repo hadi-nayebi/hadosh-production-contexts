@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B058-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "layer/done-unreviewed: B058 computer-void background (b058-void) replacing skeleton black, abutting b059-void",
+  "files": [
+   "system/scenes/section-zero/b056-060.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "6f7e946bcc7c9955f2496511841c77a406244111"
+ }
+]
