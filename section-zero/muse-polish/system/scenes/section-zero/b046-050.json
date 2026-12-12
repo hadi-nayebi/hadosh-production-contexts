@@ -77,17 +77,29 @@
    "visual": {
     "layers": [
      {
+      "layer": "b036-world",
+      "why": "LAYER-B048-1: B048 opens on B047's settled flower in the shared B036-B045 room+tray (B048.md HANDOFF camera-registration/identity-first-frame: entry.py:85-87 returns the tabletop frame unchanged at p<=0); held room, no restyle, ARC-4"
+     },
+     {
+      "layer": "b039-map-halo",
+      "why": "LAYER-B048-1: cream halos of the settled map held under the turn (shared space, b036-040.json, time to 1e9)"
+     },
+     {
+      "layer": "b039-map",
+      "why": "LAYER-B048-1: settled 13-ray flower map the camera turns away from (B048.md EVENTS 297.5-300.5 static flower map; b046-050.style.md rule 2 one rightward turn). Rightward turn, CRT mesh, glass portal and void dot are later layers (camera/assets), not this background"
+     },
+     {
       "layer": "skel-cap-b048",
-      "why": "skeleton caption card on black (placeholder)"
+      "why": "skeleton caption card (placeholder, now over the shared space)"
      }
     ]
    },
    "skeleton": {
     "job": "SKEL-B048",
     "context": "plans/context/B048.md",
-    "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B048-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "plan_ready": "yes",
+    "maturity": "layer1-space",
+    "next": "LAYER-B048-2..5 (main assets: CRT mesh + room-extension, camera turn+dolly, glass portal/void dot, pace check)"
    }
   },
   {
@@ -159,9 +171,25 @@
     ],
     "time": [
      303.06823,
+     308.642313
+    ],
+    "why": "LAYER-B048-1 2026-12-12 13:48: ends at B048 start (film 310.775646) so the settled shared space shows through B048; still covers B047 unchanged. SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats. Starts at B046 end (film 305.666563) so B046 keeps the B045 picture + b045-coords bracket it extends (SKEL-FIX-B046-BLACK-HANDOFF, GAPCLOSE-B046 6039)."
+   },
+   {
+    "id": "skel-black-b049-050",
+    "type": "image",
+    "asset": "skel-black",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     312.681438,
      327.612251
     ],
-    "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats. Starts at B046 end (film 305.666563) so B046 keeps the B045 picture + b045-coords bracket it extends (SKEL-FIX-B046-BLACK-HANDOFF, GAPCLOSE-B046 6039)."
+    "why": "LAYER-B048-1 2026-12-12 13:48: second half of the split skel-black-b046-050, from B048 end (film 314.814771) to the old end, so B049-B050 keep exactly the skeleton black they had (node time = film - 2.133333)."
    },
    {
     "id": "b050-void",
