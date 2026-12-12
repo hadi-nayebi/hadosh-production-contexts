@@ -2530,11 +2530,11 @@
                   1
                 ],
                 [
-                  270.2517,
+                  270.8427,
                   1
                 ],
                 [
-                  271.2517,
+                  271.8427,
                   0,
                   "standard"
                 ]
@@ -2550,7 +2550,7 @@
                 ]
               }
             },
-            "_why": "EXEC-B036-PARITY I6: right angle between the tray axis and straight-up, drawn on \"perpendicular\" (live onset 256.273), held; marks sit at the origin as in scene.py corners (not the speedboat foot) | EXEC-B038-PARITY J6: bracket pulses on B038 \"perpendicular\" (drawn B036, held) | EXEC-B038-PARITY: bracket at the lifted origin (scene.py:118,168 center z=lifted grid), not the tray; B036 identical (origin z0.13 until lift) | EXEC-B039-PARITY J7a: exits with the boats film 272.85-273.85 (cut 260.6-261.6)"
+            "_why": "EXEC-B036-PARITY I6: right angle between the tray axis and straight-up, drawn on \"perpendicular\" (live onset 256.273), held; marks sit at the origin as in scene.py corners (not the speedboat foot) | EXEC-B038-PARITY J6: bracket pulses on B038 \"perpendicular\" (drawn B036, held) | EXEC-B038-PARITY: bracket at the lifted origin (scene.py:118,168 center z=lifted grid), not the tray; B036 identical (origin z0.13 until lift) | EXEC-B039-PARITY J7a: exits with the boats film 272.85-273.85 (cut 260.6-261.6) | ATOM-B038-PERP-FADE-START (row 6191, REVIEW-6169): fade-out moved +0.591 s to 270.8427-271.8427, starting 0.30 s after the pulse-perpendicular-b038 peak 270.5427 (= 271.0077 before the -0.465 s retime of row 6150) so the named marks are at full opacity when pulsed; same 1.0 s standard fade; overlaps the map-stem (in by 271.2688) and the first ray draws (from 271.5188, marks <0.2 by then) as a crossfade at the origin, gone 0.91 s before B039 starts (272.752)"
           },
           {
             "id": "perp-history",
@@ -2593,11 +2593,11 @@
                   1
                 ],
                 [
-                  270.2517,
+                  270.8427,
                   1
                 ],
                 [
-                  271.2517,
+                  271.8427,
                   0,
                   "standard"
                 ]
@@ -2613,7 +2613,7 @@
                 ]
               }
             },
-            "_why": "EXEC-B036-PARITY I6: right angle between the tray axis and straight-up, drawn on \"perpendicular\" (live onset 256.273), held; marks sit at the origin as in scene.py corners (not the speedboat foot) | EXEC-B038-PARITY J6: bracket pulses on B038 \"perpendicular\" (drawn B036, held) | EXEC-B038-PARITY: bracket at the lifted origin (scene.py:118,168 center z=lifted grid), not the tray; B036 identical (origin z0.13 until lift) | EXEC-B039-PARITY J7a: exits with the boats film 272.85-273.85 (cut 260.6-261.6)"
+            "_why": "EXEC-B036-PARITY I6: right angle between the tray axis and straight-up, drawn on \"perpendicular\" (live onset 256.273), held; marks sit at the origin as in scene.py corners (not the speedboat foot) | EXEC-B038-PARITY J6: bracket pulses on B038 \"perpendicular\" (drawn B036, held) | EXEC-B038-PARITY: bracket at the lifted origin (scene.py:118,168 center z=lifted grid), not the tray; B036 identical (origin z0.13 until lift) | EXEC-B039-PARITY J7a: exits with the boats film 272.85-273.85 (cut 260.6-261.6) | ATOM-B038-PERP-FADE-START (row 6191, REVIEW-6169): fade-out moved +0.591 s to 270.8427-271.8427, starting 0.30 s after the pulse-perpendicular-b038 peak 270.5427 (= 271.0077 before the -0.465 s retime of row 6150) so the named marks are at full opacity when pulsed; same 1.0 s standard fade; overlaps the map-stem (in by 271.2688) and the first ray draws (from 271.5188, marks <0.2 by then) as a crossfade at the origin, gone 0.91 s before B039 starts (272.752)"
           },
           {
             "id": "foot-ring-sb",
