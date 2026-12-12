@@ -46,3 +46,5 @@ would have produced: finding "axis labels fade below 4.5:1 at 188.3–195.9 s", 
 ## Last step
 Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "OBSERVE: ..." --deliverable <Drive link>` (COMMON §5).
 - Backward pass (J0109): scan audio/pulses from JSON first (seconds, no render); full-range 1-fps frames cost ~2–4 min per 40 frames behind the fast queue — render only flagged spans, then pause instead of waiting.
+
+- Load `plans/knowledge/SPACE3D.md` for any 3D/void beat: run `plans/knowledge/obs/space3d_census.py` — 3D only for true 3D data, 13 arrows/5–8 labels, rays ≥9 px / axes ≥4 px / leaders ≥3 px at 720p, ≥2 depth cues, 0 labelled things occluded, FOV stated in JSON.

@@ -154,3 +154,5 @@ is now mandatory.
 
 ## Last step
 Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "REVIEW: ..." --deliverable <Drive link>` (COMMON §5).
+
+- Load `plans/knowledge/SPACE3D.md` for any 3D/void beat: run `plans/knowledge/obs/space3d_census.py` — 3D only for true 3D data, 13 arrows/5–8 labels, rays ≥9 px / axes ≥4 px / leaders ≥3 px at 720p, ≥2 depth cues, 0 labelled things occluded, FOV stated in JSON.

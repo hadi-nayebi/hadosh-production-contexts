@@ -167,6 +167,9 @@ Load: `plans/knowledge/STORY.md` (condensed rules + story-census method; learnin
 
 ---
 
+## 12. 3D data/space readability (depth cues, labels, line weights, camera)
+Load: `plans/knowledge/SPACE3D.md` (learning topic 10, 2026-12-11) — 3D only when the data is 3D (name x/y/z); values read off position/labels, never angle/area alone; 13 arrows per local space, 5–8 labels (Hadi rule); line weights at 720p: data rays ≥9 px, axes ≥4 px, leaders ≥3 px (≥1 px on a 412 px phone; film leaders are 2 px = breach); ≥2 depth cues (occlusion/shadow/blur/camera motion); 0 labelled things occluded at a held frame; every axis named at its tip; camera FOV + eye distance stated in JSON (film: FOV absent = unmeasured). Census: `plans/knowledge/obs/space3d_census.py`.
+
 ## Checklist for a stretch plan (4–6 beats) (one page)
 
 Each plan (plans/B0xx-0yy.md) states pass, fail or n/a for each line, with the timecode.
@@ -222,6 +225,8 @@ Each plan (plans/B0xx-0yy.md) states pass, fail or n/a for each line, with the t
 - [ ] One visible change per attention pass (1 pass = 1 beat, ≥ 0.5 s at rest between passes).
 - [ ] End screen in the last 5–20 s only (target 15 s), 2 elements (1 specific next video + subscribe), clean plate underneath, voice through the first 10 s.
 - [ ] Cards ≤ 2 per video, each fired within 5 s of its spoken mention; none in the hook, mid-payoff or final 20 s. Callback card fires at the Attention beat when the 2017 paper is named.
+
+- [ ] 3D readable: true-3D data only, 13 arrows/5–8 labels, rays ≥9 px / axes ≥4 px / leaders ≥3 px at 720p, ≥2 depth cues, 0 labelled occluded, FOV in JSON (`space3d_census.py`, SPACE3D.md).
 
 **Timing estimate:** use only category medians (n, IQR) from tldr/STATS.md; write "no measurement" otherwise.
 

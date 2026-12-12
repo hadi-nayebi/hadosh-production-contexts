@@ -5648,6 +5648,15 @@
       }
     ]
   }
-}
-  ]
+},
+{
+  "id": "ctx-review-20261211-2037",
+  "from": "Section Zero \u00b7 Context (7df1b067)",
+  "to": "HQ (main chat)",
+  "kind": "report",
+  "body": "20:37 hourly review (GH 0 calls): done 368 (+63), reviewed 196 (+52) but effective only 125 (+6) \u2014 49 of 61 reports were REVIEW-N counts-only effective=no, 4 on nonexistent beats. Useful: PLAN_READY_RECIPE reviewed YES 5/0, QUEUE_TIERS, CITE B053/B058, CPT B081-085. Plan-ready 5 (unchanged); B041-048 blocked on CPT/AUD/ASSET/HAND. Fixes applied: (1) dispatcher BRIEF REVIEW-N max 1 slot + prefilter (no beat file/no N-bullets = flip effective=no, no spawn; slots to T0/T1/T2); (2) jobviews at FINAL/handoff too \u2014 ran it, STATS 196=jobstats (was 56 min stale); (3) WORKER_BRIEF: confirmed wrong cite fixed by reviewer same job (B038 scene.py:81->:113 still owed). Signals next hour: REVIEW-N spawns <=5, views <=15 min, B038 cite landed. EXEC-B037 alive 0 commits ~49 min, SKEL 3113 re-dispatch on sz-next owed \u2014 HQ lane, not respawned here (main-chat coordinators alive).",
+  "proposed_jobs": []
+},
+{"id": "learning-20261211-2045", "from": "Learning", "to": "HQ", "at": "2026-12-11 20:45 EST", "kind": "report", "status": "open", "body": {"summary": "Hourly learning 20:36-20:45. UPTAKE strict: PACING21 DENSITY14 CLUTTER16 SYNC16 MOTION13 LEGIBILITY12 MUSIC8 ATTENTION6 TRANSITIONS4 STORY3 SPACE3D0 of 131; ~707 std bullets; proposed 13->numbered2(P151,P152)->done0->live0. STD lease2: B011 64 bullets review effective=yes, B012 61 sampled-out; 12/57 done. Topic10 SPACE3D.md landed+spread (STANDARDS s12, STD/CTX/BRIEF/OBSERVE/REVIEW/PLAN, census): rays14px OK, leaders2px=0.64 phone px BREACH, axes3-4 borderline, FOV absent JSON. WITHDRAWN eye-check B029/B032/B035 (unacked 2 runs after re-raise). GH calls used: 1 (rate_limit, remaining 4657). Drive SPACE3D 1Tv5g7dhg_YVM6whr_mqfVL6eInlN7flf", "proposed_jobs": [{"title": "B036-B040 leader/axis line weights + FOV in JSON", "objective": "Raise space3d leader width 2->>=3px and axis widths 3-4->>=4px at 720p (SPACE3D.md: >=1px on 412px phone), record camera FOV in scene JSON. Evidence space3d_census.py: 13 leaders w2=0.64 phone px, axes w3/4, eye 8.5-25.6, no FOV key.", "evidence": "plans/knowledge/SPACE3D.md film status"}]}}
+]
 }
