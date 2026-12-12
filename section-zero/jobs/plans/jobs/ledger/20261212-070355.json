@@ -1,0 +1,297 @@
+[
+ {
+  "job_id": "STD-B038",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6197.md"
+  ],
+  "lines_added": 63,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "observe/done: done: STD-B038 72 bullets, 6 BREACH, ATOM-B038-DENSITY row 6197",
+   "observe/done: review STD-B038"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "learning corrections: density glob L-175, B036/B038 bullets, lessons L-171-175, uptake, HQ",
+  "enqueued_at": 1797072714.4277463
+ },
+ {
+  "job_id": "SRCADD-B038-B049-B050",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6220.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: B038 5 gap lines re-sourced (cut frames, blob d36ccde9, memory lines, row 1479); open 5->0, plan-ready yes"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-6215 no (1/5 false: STABLE cites stale FIX-6R tree); redo 6220",
+  "enqueued_at": 1797074434.2994134
+ },
+ {
+  "job_id": "STABLE-B038-STAGING",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6221.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B038 STABLE rewritten to staging dac41b1a; line 168 closed",
+  "enqueued_at": 1797075375.1989431
+ },
+ {
+  "job_id": "SKEL-B077",
+  "author": "ravi",
+  "files": [
+   "context/B077.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B077.md": [
+    71120,
+    75257
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "REVIEW effective yes from fragment/still artifacts (Dashboard 06:38)",
+  "enqueued_at": 1797075490.7125268
+ },
+ {
+  "job_id": "ATOM-B026-SYNC-ENTRY-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6225.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: B026 size-line redo, spool enqueued"
+  ],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B026 size-line redo, timestamp fix",
+  "enqueued_at": 1797075945.104616
+ },
+ {
+  "job_id": "CTX-ASSET-B049",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-ASSET-B049.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-CTX-ASSET-B049.md": [
+    0,
+    557
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-ASSET-B049 (REVIEW-CTX-ASSET-B049)",
+  "enqueued_at": 1797075945.2256546
+ },
+ {
+  "job_id": "CTX-ASSET-B050",
+  "author": "ravi",
+  "files": [
+   "context/B050.md",
+   "context/reports/REVIEW-CTX-ASSET-B050.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B050.md": [
+    71785,
+    75556
+   ],
+   "REVIEW-CTX-ASSET-B050.md": [
+    0,
+    501
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-ASSET-B050 (REVIEW-CTX-ASSET-B050)",
+  "enqueued_at": 1797075945.8351521
+ },
+ {
+  "job_id": "CTX-ASSET-B052",
+  "author": "ravi",
+  "files": [
+   "context/B052.md",
+   "context/reports/REVIEW-CTX-ASSET-B052.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B052.md": [
+    54005,
+    55732
+   ],
+   "REVIEW-CTX-ASSET-B052.md": [
+    0,
+    465
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-ASSET-B052 (REVIEW-CTX-ASSET-B052)",
+  "enqueued_at": 1797075946.5134847
+ },
+ {
+  "job_id": "CTX-ASSET-B055",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-ASSET-B055.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-CTX-ASSET-B055.md": [
+    0,
+    456
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-ASSET-B055 (REVIEW-CTX-ASSET-B055)",
+  "enqueued_at": 1797075947.0307698
+ },
+ {
+  "job_id": "CTX-CLK-B088",
+  "author": "ravi",
+  "files": [
+   "context/B088.md",
+   "context/reports/REVIEW-CTX-CLK-B088.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B088.md": [
+    26727,
+    26224
+   ],
+   "REVIEW-CTX-CLK-B088.md": [
+    0,
+    676
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-CLK-B088 (REVIEW-CTX-CLK-B088)",
+  "enqueued_at": 1797075947.817712
+ },
+ {
+  "job_id": "TX-B043-XR",
+  "author": "ravi",
+  "files": [
+   "context/B043.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B043.md": [
+    68157,
+    77348
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "B043 TX block re-measured on staged take",
+  "enqueued_at": 1797076368.5454497
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-065743.json",
+   "jobs/ledger/stage-20261212-070242.json"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "sync/done: staging batch bd67875 ledger (1 jobs)"
+  ],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 8f44ec5 ledger (1 jobs)",
+  "enqueued_at": 1797076663.0620131
+ },
+ {
+  "job_id": "SYNC-MERGE-0703",
+  "author": "ravi",
+  "files": [
+   "context/B053.md",
+   "context/B060.md",
+   "jobs/ctx/0056.md",
+   "jobs/ctx/0061.md",
+   "jobs/ctx/0065.md",
+   "jobs/ctx/0066.md",
+   "jobs/ctx/0068.md",
+   "jobs/ctx/3348.md",
+   "jobs/ctx/3354.md",
+   "jobs/ctx/6029.md",
+   "jobs/ctx/6170.md",
+   "jobs/ctx/6243.md",
+   "jobs/ctx/6244.md",
+   "jobs/ctx/6245.md"
+  ],
+  "lines_added": 170,
+  "lines_removed": 105,
+  "beat_bytes": {
+   "B053.md": [
+    70847,
+    77023
+   ],
+   "B060.md": [
+    34946,
+    35725
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 14 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0703",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 169,
+  "lines_removed": 140,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

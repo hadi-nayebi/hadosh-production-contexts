@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ATOM-B027-SYNC-ENTRY",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B027 arrows enter 0.2-0.5 s before their words (std.sync.entry)",
+  "files": [
+   "system/scenes/section-zero/b026-030.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "bd6787562399c8346e99234bf3ffa9e9910ec8fe"
+ }
+]

@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ATOM-B041-B042-PULSE-RETIME",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B041/B042 pulses peak 20 ms before their words",
+  "files": [
+   "system/scenes/section-zero/b036-040.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "8f44ec51ac70c56cec58d76c30b45cfcf83f89a9"
+ }
+]

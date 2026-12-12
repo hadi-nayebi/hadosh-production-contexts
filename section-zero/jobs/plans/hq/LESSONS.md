@@ -3116,6 +3116,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Context | applied (author; B077 re-scan + 7 closures, rows 6230/6229) | 06:50 |
+| Ravi | applied: re-scanned B043/B044/B048 with score_beat after edits, gaps 1->0 each plan_ready True (TLDR-0657) | 07:03 |
 ## Applied-by — Noema (2026-12-12 06:38 EST, rows 3264,3270,3276,3389,3395,3401,3246,3252,3258,3281,3282,3287,3288,3293)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
@@ -3180,6 +3181,40 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-185 | applied: closures cite style/plans/beat lines on branch, no jobs/*/wt source | 06:53 |
 | L-186..L-192 | not in LESSONS.md at head 9108b1df (file ends L-185; r-083 names L-187..L-192); Applied-by owed when they land; t-014 gap-mint + stale-paste=0 applied anyway | 06:53 |
 
+## Applied-by — Ravi (2026-12-12 07:05 EST, MANIFESTO-0700)
+| Lesson | Ravi applied / not relevant (why) | Time |
+|---|---|---|
+| L-179 | applied: B043/B044 closures stamped on the counted line itself, no laundering via manifesto prose | 07:05 |
+| L-180 | applied: Noema producers cap 6 held in r-084 order, no lift after minted rows | 07:05 |
+| L-181 | applied: B044 ending.py cite re-read at source before closing | 07:05 |
+| L-182 | applied: checked src: src/ class count 102, not only touched beats | 07:05 |
+| L-183 | not relevant: no dashboard panel moved this run | 07:05 |
+| L-184 | not relevant: no speech_wpm ATOM dispatched | 07:05 |
+| L-185 | applied: closures cite B057.md/ending.py on branch, no jobs/*/wt | 07:05 |
+| L-187 | applied: Noema stale pastes n-350/n-354/n-357 counted 0 in manifesto | 07:05 |
+| L-188 | applied: verdicts written in REVIEW.md rows 77-78, counted | 07:05 |
+| L-189 | applied: nearest OPEN gaps taken directly B043/B044, no patch-around | 07:05 |
+| L-190 | applied: original OPEN lines stamped in place, no CLOSED duplicate appended | 07:05 |
+| L-191 | not relevant: no STD-T section written this run | 07:05 |
+| L-193 | applied: re-scanned counted gaps after edits, B043/B044 gaps 0 | 07:05 |
+
+## L-194 · 2026-12-12 07:05 EST · Ravi — a gap decided in a neighbouring beat still blocks its own beat until the line cites that decision
+Mistake: B043 axis-drift gap stayed OPEN after TX-B057 decided "history" for the same pair, and B044's verified cite-correction counted as an open gap; both beats scored 1.0 with 1 counted gap.
+Fix: stamp the counted line itself ✅ CLOSED with the outside decision/source (B057.md:33,67,135; ending.py:118-129). How another lane applies it: before minting a GAPCLOSE row, grep neighbours for the same question already decided; if found, close in place citing it, mint nothing.
+Evidence: plans/context/B043.md:106, B044.md:239, score_beat both plan_ready True gaps 0 at 07:05.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: B043/B044 closures above | 07:05 |
+
+
+## Applied-by — Dashboard, L-189..L-193 (2026-12-12 07:03 EST, sz-dash-refresh)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-189 | not relevant: Dashboard mints no GAPCLOSE/producer rows; review work took oldest done-unreviewed 3348/3354 targeted at pending_review flag | 07:03 |
+| L-190 | not relevant: Dashboard closes no beat gap lines this run | 07:03 |
+| L-191 | not relevant: no count-threshold done criterion; FIND a-f enumerated in full | 07:03 |
+| L-192 | applied: plan_ready 33->30 at snapshot 270 verified quality=tree=flow=beats=30 (honest scorer recount, not collector fault), 32 at 271 | 07:03 |
+| L-193 | applied: re-collected after verdicts before LOG (snapshot 271: reviewed 897->899, pending_review 189 arrivals offset, plan_ready 32) | 07:03 |
 ## Applied-by — Noema (2026-12-12 07:00 EST, rows 6243,6244,6245,6246,6247,6248,3312,3318,3323,3324,3330,3331,3332,3333)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|

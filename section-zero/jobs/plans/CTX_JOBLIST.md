@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 11:44 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 11:59 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -56,17 +56,17 @@
 | 0052 | B052 | W | pending 15:53 CTX-W-B052 |
 | 0053 | B053 | W | pending 15:53 CTX-W-B053 |
 | 0054 | B054 | W | done 23:28 CTX-W-B054 |
-| 0055 | B055 | W | pending |
-| 0056 | B056 | W | pending |
+| 0055 | B055 | W | done 06:56 CTX-W-B055 |
+| 0056 | B056 | W | done-partial 06:59 CTX-W-B056 |
 | 0057 | B057 | W | done 23:28 CTX-W-B057 |
 | 0058 | B058 | W | pending |
 | 0059 | B059 | W | done 23:26 CTX-W-B059 |
-| 0060 | B060 | W | pending |
-| 0061 | B061 | W | pending |
+| 0060 | B060 | W | done 06:55 CTX-W-B060 |
+| 0061 | B061 | W | claimed 06:59 CTX-W-B061 |
 | 0062 | B062 | W | done 23:27 CTX-W-B062 |
 | 0063 | B063 | W | pending |
 | 0064 | B064 | W | done 23:33 CTX-W-B064 |
-| 0065 | B065 | W | pending |
+| 0065 | B065 | W | claimed 06:59 CTX-W-B065 |
 | 0066 | B066 | W | pending |
 | 0067 | B067 | W | done 23:29 CTX-W-B067 |
 | 0068 | B068 | W | pending |
@@ -1601,8 +1601,8 @@
 | 1601 | B046 | ASSET | done 23:11 CTX-ASSET-B046 |
 | 1602 | B047 | ASSET | done 23:10 CTX-ASSET-B047 |
 | 1603 | B048 | ASSET | done 23:10 CTX-ASSET-B048 |
-| 1604 | B049 | ASSET | done-partial 06:05 CTX-ASSET-B049 |
-| 1605 | B050 | ASSET | done-partial 06:05 CTX-ASSET-B050 |
+| 1604 | B049 | ASSET | done 06:50 CTX-ASSET-B049 |
+| 1605 | B050 | ASSET | done 06:50 CTX-ASSET-B050 |
 | 1606 | B001 | ASSET | pending (12:51 HQ order) |
 | 1607 | B002 | ASSET | done 04:45 CTX-ASSET-B002 |
 | 1608 | B003 | ASSET | done 04:49 CTX-ASSET-B003 |
@@ -1639,10 +1639,10 @@
 | 1639 | B034 | ASSET | done 05:46 CTX-ASSET-B034 |
 | 1640 | B035 | ASSET | pending (12:51 HQ order) |
 | 1641 | B051 | ASSET | done 05:46 CTX-ASSET-B051 |
-| 1642 | B052 | ASSET | done-partial 06:05 CTX-ASSET-B052 |
+| 1642 | B052 | ASSET | done 06:50 CTX-ASSET-B052 |
 | 1643 | B053 | ASSET | done 21:36 CTX-ASSET-B053 |
 | 1644 | B054 | ASSET | done 21:36 CTX-ASSET-B054 |
-| 1645 | B055 | ASSET | done-partial 06:05 CTX-ASSET-B055 |
+| 1645 | B055 | ASSET | done 06:50 CTX-ASSET-B055 |
 | 1646 | B056 | ASSET | done 21:37 CTX-ASSET-B056 |
 | 1647 | B057 | ASSET | done 21:43 CTX-ASSET-B057 |
 | 1648 | B058 | ASSET | pending (12:51 HQ order) |
@@ -1952,13 +1952,13 @@
 | 1952 | B086d | CLK | done 06:18 CTX-CLK-B086d |
 | 1953 | B086e | CLK | done 06:18 CTX-CLK-B086e |
 | 1954 | B087 | CLK | done 03:03 CTX-CLK-B087 |
-| 1955 | B088 | CLK | done-partial 02:53 CTX-CLK-B088 |
-| 1956 | B089 | CLK | done-partial 02:53 CTX-CLK-B089 |
-| 1957 | B092 | CLK | done-partial 04:12 CTX-CLK-B092 |
-| 1958 | B092a | CLK | done-partial 04:12 CTX-CLK-B092a |
-| 1959 | B092b | CLK | done-partial 04:12 CTX-CLK-B092b |
+| 1955 | B088 | CLK | done 06:50 CTX-CLK-B088 |
+| 1956 | B089 | CLK | done 06:48 CTX-CLK-B089 |
+| 1957 | B092 | CLK | done 06:48 CTX-CLK-B092 |
+| 1958 | B092a | CLK | done 06:48 CTX-CLK-B092a |
+| 1959 | B092b | CLK | done 06:48 CTX-CLK-B092b |
 | 1960 | B093 | CLK | done 03:06 CTX-CLK-B093 |
-| 1961 | B094 | CLK | done-partial 04:12 CTX-CLK-B094 |
+| 1961 | B094 | CLK | done 06:48 CTX-CLK-B094 |
 | 1962 | B094a | CLK | done 03:06 CTX-CLK-B094a |
 | 1963 | B094b | CLK | done-partial 04:17 CTX-CLK-B094b |
 | 1964 | B094c | CLK | pending (12:51 HQ order, missing row) |
@@ -2172,8 +2172,8 @@
 | 2178 | B038 | STD | done 05:51 STD-B038 |
 | 2179 | B039 | STD | done 06:18 STD-B039 |
 | 2180 | B040 | STD | done 06:18 STD-B040 |
-| 2181 | b041-045 | STD-T | pending 15:26 STD-T-b041-045 |
-| 2182 | b046-050 | STD-T | pending 15:26 STD-T-b046-050 |
+| 2181 | b041-045 | STD-T | done 06:46 STD-T-b041-045 |
+| 2182 | b046-050 | STD-T | done 06:46 STD-T-b046-050 |
 | 2183 | b051-055 | STD-T | done-partial 05:11 STD-T-b051-055 |
 | 2184 | b056-060 | STD-T | done-partial 05:11 STD-T-b056-060 |
 | 2185 | b061-065 | STD-T | done-partial 05:11 STD-T-b061-065 |
@@ -2832,134 +2832,134 @@
 | 3181 | B051 | LAYER-space | done 06:02 LAYER-B051-1 |
 | 3182 | B051 | LAYER-assets | done 06:02 LAYER-B051-2 |
 | 3183 | B051 | LAYER-camera | done 06:08 LAYER-B051-3 |
-| 3184 | B051 | LAYER-pulses | waiting-context 20:22 LAYER-B051-4 |
-| 3185 | B051 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B051 (pace). Claim only when the gate holds (SKEL-B051 is on muse/sz-next). |
-| 3186 | B052 | SKEL | done-partial 21:18 SKEL-B052 |
+| 3184 | B051 | LAYER-pulses | done 05:47 LAYER-B051-4 |
+| 3185 | B051 | LAYER-pace | done 05:57 LAYER-B051-5 |
+| 3186 | B052 | SKEL | done 06:17 SKEL-B052 |
 | 3187 | B052 | LAYER-space | waiting-context 20:22 LAYER-B052-1 |
 | 3188 | B052 | LAYER-assets | waiting-context 20:22 LAYER-B052-2 |
 | 3189 | B052 | LAYER-camera | waiting-context 20:22 LAYER-B052-3 |
 | 3190 | B052 | LAYER-pulses | waiting-context 20:22 LAYER-B052-4 |
-| 3191 | B052 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B052 (pace). Claim only when the gate holds (SKEL-B052 is on muse/sz-next). |
-| 3192 | B053 | SKEL | done-partial 21:18 SKEL-B053 |
-| 3193 | B053 | LAYER-space | waiting-context 20:22 LAYER-B053-1 |
-| 3194 | B053 | LAYER-assets | waiting-context 20:22 LAYER-B053-2 |
-| 3195 | B053 | LAYER-camera | waiting-context 20:22 LAYER-B053-3 |
-| 3196 | B053 | LAYER-pulses | waiting-context 20:22 LAYER-B053-4 |
-| 3197 | B053 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B053 (pace). Claim only when the gate holds (SKEL-B053 is on muse/sz-next). |
-| 3198 | B054 | SKEL | done-partial 21:18 SKEL-B054 |
+| 3191 | B052 | LAYER-pace | done 06:08 LAYER-B052-5 |
+| 3192 | B053 | SKEL | done 06:17 SKEL-B053 |
+| 3193 | B053 | LAYER-space | done 05:47 LAYER-B053-1 |
+| 3194 | B053 | LAYER-assets | done 05:47 LAYER-B053-2 |
+| 3195 | B053 | LAYER-camera | done 06:08 LAYER-B053-3 |
+| 3196 | B053 | LAYER-pulses | done 06:08 LAYER-B053-4 |
+| 3197 | B053 | LAYER-pace | done 06:13 LAYER-B053-5 |
+| 3198 | B054 | SKEL | done 06:22 SKEL-B054 |
 | 3199 | B054 | LAYER-space | waiting-context 20:22 LAYER-B054-1 |
 | 3200 | B054 | LAYER-assets | waiting-context 20:22 LAYER-B054-2 |
 | 3201 | B054 | LAYER-camera | waiting-context 20:22 LAYER-B054-3 |
 | 3202 | B054 | LAYER-pulses | waiting-context 20:22 LAYER-B054-4 |
-| 3203 | B054 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B054 (pace). Claim only when the gate holds (SKEL-B054 is on muse/sz-next). |
-| 3204 | B055 | SKEL | done-partial 21:18 SKEL-B055 |
+| 3203 | B054 | LAYER-pace | done 06:13 LAYER-B054-5 |
+| 3204 | B055 | SKEL | done 06:27 SKEL-B055 |
 | 3205 | B055 | LAYER-space | waiting-context 20:22 LAYER-B055-1 |
 | 3206 | B055 | LAYER-assets | waiting-context 20:22 LAYER-B055-2 |
 | 3207 | B055 | LAYER-camera | waiting-context 20:22 LAYER-B055-3 |
 | 3208 | B055 | LAYER-pulses | waiting-context 20:22 LAYER-B055-4 |
-| 3209 | B055 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B055 (pace). Claim only when the gate holds (SKEL-B055 is on muse/sz-next). |
-| 3210 | B056 | SKEL | done-partial 21:18 SKEL-B056 |
+| 3209 | B055 | LAYER-pace | done 06:27 LAYER-B055-5 |
+| 3210 | B056 | SKEL | done 06:27 SKEL-B056 |
 | 3211 | B056 | LAYER-space | waiting-context 20:22 LAYER-B056-1 |
 | 3212 | B056 | LAYER-assets | waiting-context 20:22 LAYER-B056-2 |
 | 3213 | B056 | LAYER-camera | waiting-context 20:22 LAYER-B056-3 |
 | 3214 | B056 | LAYER-pulses | waiting-context 20:22 LAYER-B056-4 |
-| 3215 | B056 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B056 (pace). Claim only when the gate holds (SKEL-B056 is on muse/sz-next). |
-| 3216 | B057 | SKEL | done-partial 21:18 SKEL-B057 |
-| 3217 | B057 | LAYER-space | pending 04:08 LAYER-B057-1 |
-| 3218 | B057 | LAYER-assets | pending 04:08 LAYER-B057-2 |
-| 3219 | B057 | LAYER-camera | pending 04:08 LAYER-B057-3 |
-| 3220 | B057 | LAYER-pulses | pending 04:08 LAYER-B057-4 |
-| 3221 | B057 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B057 (pace). Claim only when the gate holds (SKEL-B057 is on muse/sz-next). |
-| 3222 | B058 | SKEL | done-partial 21:18 SKEL-B058 |
+| 3215 | B056 | LAYER-pace | done 06:17 LAYER-B056-5 |
+| 3216 | B057 | SKEL | done 06:17 SKEL-B057 |
+| 3217 | B057 | LAYER-space | done 05:52 LAYER-B057-1 |
+| 3218 | B057 | LAYER-assets | done 05:52 LAYER-B057-2 |
+| 3219 | B057 | LAYER-camera | done 05:52 LAYER-B057-3 |
+| 3220 | B057 | LAYER-pulses | done 06:17 LAYER-B057-4 |
+| 3221 | B057 | LAYER-pace | done 06:22 LAYER-B057-5 |
+| 3222 | B058 | SKEL | done 06:32 SKEL-B058 |
 | 3223 | B058 | LAYER-space | waiting-context 20:22 LAYER-B058-1 |
 | 3224 | B058 | LAYER-assets | waiting-context 20:22 LAYER-B058-2 |
 | 3225 | B058 | LAYER-camera | waiting-context 20:22 LAYER-B058-3 |
 | 3226 | B058 | LAYER-pulses | waiting-context 20:22 LAYER-B058-4 |
-| 3227 | B058 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B058 (pace). Claim only when the gate holds (SKEL-B058 is on muse/sz-next). |
-| 3228 | B059 | SKEL | done-partial 21:18 SKEL-B059 |
+| 3227 | B058 | LAYER-pace | done 06:22 LAYER-B058-5 |
+| 3228 | B059 | SKEL | done 06:22 SKEL-B059 |
 | 3229 | B059 | LAYER-space | waiting-context 20:22 LAYER-B059-1 |
 | 3230 | B059 | LAYER-assets | waiting-context 20:22 LAYER-B059-2 |
 | 3231 | B059 | LAYER-camera | waiting-context 20:22 LAYER-B059-3 |
 | 3232 | B059 | LAYER-pulses | waiting-context 20:22 LAYER-B059-4 |
 | 3233 | B059 | LAYER-pace | done 03:33 LAYER-B059-5 |
-| 3234 | B060 | SKEL | done-partial 21:18 SKEL-B060 |
+| 3234 | B060 | SKEL | done 06:22 SKEL-B060 |
 | 3235 | B060 | LAYER-space | waiting-context 20:22 LAYER-B060-1 |
 | 3236 | B060 | LAYER-assets | waiting-context 20:22 LAYER-B060-2 |
 | 3237 | B060 | LAYER-camera | waiting-context 20:22 LAYER-B060-3 |
 | 3238 | B060 | LAYER-pulses | waiting-context 20:22 LAYER-B060-4 |
 | 3239 | B060 | LAYER-pace | done 03:36 LAYER-B060-5 |
-| 3240 | B061 | SKEL | done-partial 21:18 SKEL-B061 |
+| 3240 | B061 | SKEL | done 06:32 SKEL-B061 |
 | 3241 | B061 | LAYER-space | waiting-context 20:22 LAYER-B061-1 |
 | 3242 | B061 | LAYER-assets | waiting-context 20:22 LAYER-B061-2 |
 | 3243 | B061 | LAYER-camera | waiting-context 20:22 LAYER-B061-3 |
 | 3244 | B061 | LAYER-pulses | waiting-context 20:22 LAYER-B061-4 |
-| 3245 | B061 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B061 (pace). Claim only when the gate holds (SKEL-B061 is on muse/sz-next). |
-| 3246 | B062 | SKEL | done-partial 21:18 SKEL-B062 |
+| 3245 | B061 | LAYER-pace | done 06:22 LAYER-B061-5 |
+| 3246 | B062 | SKEL | done 06:38 SKEL-B062 |
 | 3247 | B062 | LAYER-space | waiting-context 20:22 LAYER-B062-1 |
 | 3248 | B062 | LAYER-assets | waiting-context 20:22 LAYER-B062-2 |
 | 3249 | B062 | LAYER-camera | waiting-context 20:22 LAYER-B062-3 |
 | 3250 | B062 | LAYER-pulses | waiting-context 20:22 LAYER-B062-4 |
-| 3251 | B062 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B062 (pace). Claim only when the gate holds (SKEL-B062 is on muse/sz-next). |
-| 3252 | B063 | SKEL | done-partial 21:18 SKEL-B063 |
+| 3251 | B062 | LAYER-pace | done 06:27 LAYER-B062-5 |
+| 3252 | B063 | SKEL | done 06:38 SKEL-B063 |
 | 3253 | B063 | LAYER-space | waiting-context 20:22 LAYER-B063-1 |
 | 3254 | B063 | LAYER-assets | waiting-context 20:22 LAYER-B063-2 |
 | 3255 | B063 | LAYER-camera | waiting-context 20:22 LAYER-B063-3 |
 | 3256 | B063 | LAYER-pulses | waiting-context 20:22 LAYER-B063-4 |
-| 3257 | B063 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B063 (pace). Claim only when the gate holds (SKEL-B063 is on muse/sz-next). |
-| 3258 | B064 | SKEL | done-partial 21:18 SKEL-B064 |
+| 3257 | B063 | LAYER-pace | done 06:27 LAYER-B063-5 |
+| 3258 | B064 | SKEL | done 06:38 SKEL-B064 |
 | 3259 | B064 | LAYER-space | waiting-context 20:22 LAYER-B064-1 |
 | 3260 | B064 | LAYER-assets | waiting-context 20:22 LAYER-B064-2 |
 | 3261 | B064 | LAYER-camera | waiting-context 20:22 LAYER-B064-3 |
 | 3262 | B064 | LAYER-pulses | waiting-context 20:22 LAYER-B064-4 |
-| 3263 | B064 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B064 (pace). Claim only when the gate holds (SKEL-B064 is on muse/sz-next). |
-| 3264 | B065 | SKEL | done-partial 21:18 SKEL-B065 |
+| 3263 | B064 | LAYER-pace | done 06:32 LAYER-B064-5 |
+| 3264 | B065 | SKEL | done 06:42 SKEL-B065 |
 | 3265 | B065 | LAYER-space | waiting-context 20:22 LAYER-B065-1 |
 | 3266 | B065 | LAYER-assets | waiting-context 20:22 LAYER-B065-2 |
 | 3267 | B065 | LAYER-camera | waiting-context 20:22 LAYER-B065-3 |
 | 3268 | B065 | LAYER-pulses | waiting-context 20:22 LAYER-B065-4 |
-| 3269 | B065 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B065 (pace). Claim only when the gate holds (SKEL-B065 is on muse/sz-next). |
-| 3270 | B066 | SKEL | done-partial 21:18 SKEL-B066 |
+| 3269 | B065 | LAYER-pace | done 06:32 LAYER-B065-5 |
+| 3270 | B066 | SKEL | done 06:42 SKEL-B066 |
 | 3271 | B066 | LAYER-space | waiting-context 20:22 LAYER-B066-1 |
 | 3272 | B066 | LAYER-assets | waiting-context 20:22 LAYER-B066-2 |
 | 3273 | B066 | LAYER-camera | waiting-context 20:22 LAYER-B066-3 |
 | 3274 | B066 | LAYER-pulses | waiting-context 20:22 LAYER-B066-4 |
-| 3275 | B066 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B066 (pace). Claim only when the gate holds (SKEL-B066 is on muse/sz-next). |
-| 3276 | B067 | SKEL | done-partial 21:18 SKEL-B067 |
+| 3275 | B066 | LAYER-pace | done 06:32 LAYER-B066-5 |
+| 3276 | B067 | SKEL | done 06:42 SKEL-B067 |
 | 3277 | B067 | LAYER-space | waiting-context 20:22 LAYER-B067-1 |
 | 3278 | B067 | LAYER-assets | waiting-context 20:22 LAYER-B067-2 |
 | 3279 | B067 | LAYER-camera | waiting-context 20:22 LAYER-B067-3 |
 | 3280 | B067 | LAYER-pulses | waiting-context 20:22 LAYER-B067-4 |
-| 3281 | B067 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B067 (pace). Claim only when the gate holds (SKEL-B067 is on muse/sz-next). |
-| 3282 | B068 | SKEL | done-partial 21:18 SKEL-B068 |
+| 3281 | B067 | LAYER-pace | done 06:38 LAYER-B067-5 |
+| 3282 | B068 | SKEL | done 06:48 SKEL-B068 |
 | 3283 | B068 | LAYER-space | waiting-context 20:22 LAYER-B068-1 |
 | 3284 | B068 | LAYER-assets | waiting-context 20:22 LAYER-B068-2 |
 | 3285 | B068 | LAYER-camera | waiting-context 20:22 LAYER-B068-3 |
 | 3286 | B068 | LAYER-pulses | waiting-context 20:22 LAYER-B068-4 |
-| 3287 | B068 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B068 (pace). Claim only when the gate holds (SKEL-B068 is on muse/sz-next). |
-| 3288 | B071 | SKEL | done-partial 21:18 SKEL-B071 |
+| 3287 | B068 | LAYER-pace | done 06:38 LAYER-B068-5 |
+| 3288 | B071 | SKEL | done 06:48 SKEL-B071 |
 | 3289 | B071 | LAYER-space | waiting-context 20:22 LAYER-B071-1 |
 | 3290 | B071 | LAYER-assets | waiting-context 20:22 LAYER-B071-2 |
 | 3291 | B071 | LAYER-camera | waiting-context 20:22 LAYER-B071-3 |
 | 3292 | B071 | LAYER-pulses | waiting-context 20:22 LAYER-B071-4 |
-| 3293 | B071 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B071 (pace). Claim only when the gate holds (SKEL-B071 is on muse/sz-next). |
-| 3294 | B072 | SKEL | done-partial 21:18 SKEL-B072 |
-| 3295 | B072 | LAYER-space | pending 03:20 LAYER-B072-1 |
+| 3293 | B071 | LAYER-pace | done 06:38 LAYER-B071-5 |
+| 3294 | B072 | SKEL | pending 06:42 SKEL-B072 |
+| 3295 | B072 | LAYER-space | done 06:48 LAYER-B072-1 |
 | 3296 | B072 | LAYER-assets | pending 03:20 LAYER-B072-2 |
-| 3297 | B072 | LAYER-camera | pending 03:20 LAYER-B072-3 |
-| 3298 | B072 | LAYER-pulses | pending 03:20 LAYER-B072-4 |
-| 3299 | B072 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B072 (pace). Claim only when the gate holds (SKEL-B072 is on muse/sz-next). |
-| 3300 | B073 | SKEL | done-partial 21:18 SKEL-B073 |
+| 3297 | B072 | LAYER-camera | done 06:48 LAYER-B072-3 |
+| 3298 | B072 | LAYER-pulses | done 06:48 LAYER-B072-4 |
+| 3299 | B072 | LAYER-pace | done 06:48 LAYER-B072-5 |
+| 3300 | B073 | SKEL | pending 06:42 SKEL-B073 |
 | 3301 | B073 | LAYER-space | waiting-context 20:22 LAYER-B073-1 |
 | 3302 | B073 | LAYER-assets | waiting-context 20:22 LAYER-B073-2 |
 | 3303 | B073 | LAYER-camera | waiting-context 20:22 LAYER-B073-3 |
 | 3304 | B073 | LAYER-pulses | waiting-context 20:22 LAYER-B073-4 |
-| 3305 | B073 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B073 (pace). Claim only when the gate holds (SKEL-B073 is on muse/sz-next). |
-| 3306 | B074 | SKEL | done-partial 21:18 SKEL-B074 |
+| 3305 | B073 | LAYER-pace | done 06:48 LAYER-B073-5 |
+| 3306 | B074 | SKEL | pending 06:53 SKEL-B074 |
 | 3307 | B074 | LAYER-space | waiting-context 20:22 LAYER-B074-1 |
 | 3308 | B074 | LAYER-assets | waiting-context 20:22 LAYER-B074-2 |
 | 3309 | B074 | LAYER-camera | waiting-context 20:22 LAYER-B074-3 |
 | 3310 | B074 | LAYER-pulses | waiting-context 20:22 LAYER-B074-4 |
-| 3311 | B074 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B074 (pace). Claim only when the gate holds (SKEL-B074 is on muse/sz-next). |
+| 3311 | B074 | LAYER-pace | done 06:53 LAYER-B074-5 |
 | 3312 | B075 | SKEL | done-partial 21:18 SKEL-B075 |
 | 3313 | B075 | LAYER-space | waiting-context 20:22 LAYER-B075-1 |
 | 3314 | B075 | LAYER-assets | waiting-context 20:22 LAYER-B075-2 |
@@ -2971,67 +2971,67 @@
 | 3320 | B075a | LAYER-assets | waiting-context 20:22 LAYER-B075a-2 |
 | 3321 | B075a | LAYER-camera | waiting-context 20:22 LAYER-B075a-3 |
 | 3322 | B075a | LAYER-pulses | waiting-context 20:22 LAYER-B075a-4 |
-| 3323 | B075a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B075a (pace). Claim only when the gate holds (SKEL-B075a is on muse/sz-next). |
+| 3323 | B075a | LAYER-pace | done-partial 06:08 LAYER-B075a-5 |
 | 3324 | B076 | SKEL | done-partial 21:18 SKEL-B076 |
-| 3325 | B076 | LAYER-space | pending 03:20 LAYER-B076-1 |
-| 3326 | B076 | LAYER-assets | pending 03:20 LAYER-B076-2 |
-| 3327 | B076 | LAYER-camera | pending 03:20 LAYER-B076-3 |
-| 3328 | B076 | LAYER-pulses | pending 03:20 LAYER-B076-4 |
-| 3329 | B076 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B076 (pace). Claim only when the gate holds (SKEL-B076 is on muse/sz-next). |
+| 3325 | B076 | LAYER-space | done 06:53 LAYER-B076-1 |
+| 3326 | B076 | LAYER-assets | done 06:53 LAYER-B076-2 |
+| 3327 | B076 | LAYER-camera | done 06:53 LAYER-B076-3 |
+| 3328 | B076 | LAYER-pulses | done 06:53 LAYER-B076-4 |
+| 3329 | B076 | LAYER-pace | done 06:53 LAYER-B076-5 |
 | 3330 | B077 | SKEL | done-partial 21:18 SKEL-B077 |
-| 3331 | B077 | LAYER-space | pending 04:08 LAYER-B077-1 |
-| 3332 | B077 | LAYER-assets | pending 04:08 LAYER-B077-2 |
-| 3333 | B077 | LAYER-camera | pending 04:08 LAYER-B077-3 |
-| 3334 | B077 | LAYER-pulses | pending 04:08 LAYER-B077-4 |
-| 3335 | B077 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B077 (pace). Claim only when the gate holds (SKEL-B077 is on muse/sz-next). |
-| 3336 | B078 | SKEL | done-partial 21:18 SKEL-B078 |
+| 3331 | B077 | LAYER-space | done-partial 06:13 LAYER-B077-1 |
+| 3332 | B077 | LAYER-assets | done-partial 06:22 LAYER-B077-2 |
+| 3333 | B077 | LAYER-camera | done-partial 06:27 LAYER-B077-3 |
+| 3334 | B077 | LAYER-pulses | done-partial 06:27 LAYER-B077-4 |
+| 3335 | B077 | LAYER-pace | done-partial 06:08 LAYER-B077-5 |
+| 3336 | B078 | SKEL | done 06:45 SKEL-B078 |
 | 3337 | B078 | LAYER-space | waiting-context 20:22 LAYER-B078-1 |
 | 3338 | B078 | LAYER-assets | waiting-context 20:22 LAYER-B078-2 |
 | 3339 | B078 | LAYER-camera | waiting-context 20:22 LAYER-B078-3 |
 | 3340 | B078 | LAYER-pulses | waiting-context 20:22 LAYER-B078-4 |
-| 3341 | B078 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B078 (pace). Claim only when the gate holds (SKEL-B078 is on muse/sz-next). |
-| 3342 | B079 | SKEL | done-partial 21:18 SKEL-B079 |
+| 3341 | B078 | LAYER-pace | done-partial 06:13 LAYER-B078-5 |
+| 3342 | B079 | SKEL | done 06:45 SKEL-B079 |
 | 3343 | B079 | LAYER-space | waiting-context 20:22 LAYER-B079-1 |
 | 3344 | B079 | LAYER-assets | waiting-context 20:22 LAYER-B079-2 |
 | 3345 | B079 | LAYER-camera | waiting-context 20:22 LAYER-B079-3 |
 | 3346 | B079 | LAYER-pulses | waiting-context 20:22 LAYER-B079-4 |
-| 3347 | B079 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B079 (pace). Claim only when the gate holds (SKEL-B079 is on muse/sz-next). |
+| 3347 | B079 | LAYER-pace | done-partial 06:13 LAYER-B079-5 |
 | 3348 | B079a | SKEL | done-partial 21:18 SKEL-B079a |
 | 3349 | B079a | LAYER-space | waiting-context 20:22 LAYER-B079a-1 |
 | 3350 | B079a | LAYER-assets | waiting-context 20:22 LAYER-B079a-2 |
 | 3351 | B079a | LAYER-camera | waiting-context 20:22 LAYER-B079a-3 |
 | 3352 | B079a | LAYER-pulses | waiting-context 20:22 LAYER-B079a-4 |
-| 3353 | B079a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B079a (pace). Claim only when the gate holds (SKEL-B079a is on muse/sz-next). |
+| 3353 | B079a | LAYER-pace | done-partial 06:13 LAYER-B079a-5 |
 | 3354 | B080 | SKEL | done-partial 21:18 SKEL-B080 |
 | 3355 | B080 | LAYER-space | waiting-context 20:22 LAYER-B080-1 |
 | 3356 | B080 | LAYER-assets | waiting-context 20:22 LAYER-B080-2 |
 | 3357 | B080 | LAYER-camera | waiting-context 20:22 LAYER-B080-3 |
 | 3358 | B080 | LAYER-pulses | waiting-context 20:22 LAYER-B080-4 |
-| 3359 | B080 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B080 (pace). Claim only when the gate holds (SKEL-B080 is on muse/sz-next). |
+| 3359 | B080 | LAYER-pace | done-partial 06:27 LAYER-B080-5 |
 | 3360 | B081 | SKEL | done-partial 21:18 SKEL-B081 |
 | 3361 | B081 | LAYER-space | waiting-context 20:22 LAYER-B081-1 |
 | 3362 | B081 | LAYER-assets | waiting-context 20:22 LAYER-B081-2 |
 | 3363 | B081 | LAYER-camera | waiting-context 20:22 LAYER-B081-3 |
 | 3364 | B081 | LAYER-pulses | waiting-context 20:22 LAYER-B081-4 |
-| 3365 | B081 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B081 (pace). Claim only when the gate holds (SKEL-B081 is on muse/sz-next). |
+| 3365 | B081 | LAYER-pace | done-partial 06:27 LAYER-B081-5 |
 | 3366 | B082 | SKEL | done-partial 21:18 SKEL-B082 |
 | 3367 | B082 | LAYER-space | waiting-context 20:22 LAYER-B082-1 |
 | 3368 | B082 | LAYER-assets | waiting-context 20:22 LAYER-B082-2 |
 | 3369 | B082 | LAYER-camera | waiting-context 20:22 LAYER-B082-3 |
 | 3370 | B082 | LAYER-pulses | waiting-context 20:22 LAYER-B082-4 |
-| 3371 | B082 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B082 (pace). Claim only when the gate holds (SKEL-B082 is on muse/sz-next). |
+| 3371 | B082 | LAYER-pace | done-partial 06:32 LAYER-B082-5 |
 | 3372 | B082a | SKEL | done-partial 21:18 SKEL-B082a |
 | 3373 | B082a | LAYER-space | waiting-context 20:22 LAYER-B082a-1 |
 | 3374 | B082a | LAYER-assets | waiting-context 20:22 LAYER-B082a-2 |
 | 3375 | B082a | LAYER-camera | waiting-context 20:22 LAYER-B082a-3 |
 | 3376 | B082a | LAYER-pulses | waiting-context 20:22 LAYER-B082a-4 |
-| 3377 | B082a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B082a (pace). Claim only when the gate holds (SKEL-B082a is on muse/sz-next). |
+| 3377 | B082a | LAYER-pace | done-partial 06:32 LAYER-B082a-5 |
 | 3378 | B082b | SKEL | done-partial 21:18 SKEL-B082b |
 | 3379 | B082b | LAYER-space | waiting-context 20:22 LAYER-B082b-1 |
 | 3380 | B082b | LAYER-assets | waiting-context 20:22 LAYER-B082b-2 |
 | 3381 | B082b | LAYER-camera | waiting-context 20:22 LAYER-B082b-3 |
 | 3382 | B082b | LAYER-pulses | waiting-context 20:22 LAYER-B082b-4 |
-| 3383 | B082b | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B082b (pace). Claim only when the gate holds (SKEL-B082b is on muse/sz-next). |
+| 3383 | B082b | LAYER-pace | done-partial 06:32 LAYER-B082b-5 |
 | 3384 | B082c | SKEL | done-partial 21:18 SKEL-B082c |
 | 3385 | B082c | LAYER-space | waiting-context 20:22 LAYER-B082c-1 |
 | 3386 | B082c | LAYER-assets | waiting-context 20:22 LAYER-B082c-2 |
@@ -3043,31 +3043,31 @@
 | 3392 | B082d | LAYER-assets | waiting-context 20:22 LAYER-B082d-2 |
 | 3393 | B082d | LAYER-camera | waiting-context 20:22 LAYER-B082d-3 |
 | 3394 | B082d | LAYER-pulses | waiting-context 20:22 LAYER-B082d-4 |
-| 3395 | B082d | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B082d (pace). Claim only when the gate holds (SKEL-B082d is on muse/sz-next). |
+| 3395 | B082d | LAYER-pace | done 06:42 LAYER-B082d-5 |
 | 3396 | B083 | SKEL | done-partial 21:18 SKEL-B083 |
 | 3397 | B083 | LAYER-space | waiting-context 20:22 LAYER-B083-1 |
 | 3398 | B083 | LAYER-assets | waiting-context 20:22 LAYER-B083-2 |
 | 3399 | B083 | LAYER-camera | waiting-context 20:22 LAYER-B083-3 |
 | 3400 | B083 | LAYER-pulses | waiting-context 20:22 LAYER-B083-4 |
-| 3401 | B083 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B083 (pace). Claim only when the gate holds (SKEL-B083 is on muse/sz-next). |
+| 3401 | B083 | LAYER-pace | done 06:42 LAYER-B083-5 |
 | 3402 | B084 | SKEL | done 00:48 SKEL-B084 |
 | 3403 | B084 | LAYER-space | waiting-context 20:22 LAYER-B084-1 |
 | 3404 | B084 | LAYER-assets | waiting-context 20:22 LAYER-B084-2 |
 | 3405 | B084 | LAYER-camera | waiting-context 20:22 LAYER-B084-3 |
 | 3406 | B084 | LAYER-pulses | waiting-context 20:22 LAYER-B084-4 |
-| 3407 | B084 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B084 (pace). Claim only when the gate holds (SKEL-B084 is on muse/sz-next). |
+| 3407 | B084 | LAYER-pace | done-partial 06:42 LAYER-B084-5 |
 | 3408 | B085 | SKEL | done 00:50 SKEL-B085 |
 | 3409 | B085 | LAYER-space | waiting-context 20:22 LAYER-B085-1 |
 | 3410 | B085 | LAYER-assets | waiting-context 20:22 LAYER-B085-2 |
 | 3411 | B085 | LAYER-camera | waiting-context 20:22 LAYER-B085-3 |
 | 3412 | B085 | LAYER-pulses | waiting-context 20:22 LAYER-B085-4 |
-| 3413 | B085 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B085 (pace). Claim only when the gate holds (SKEL-B085 is on muse/sz-next). |
+| 3413 | B085 | LAYER-pace | done-partial 06:42 LAYER-B085-5 |
 | 3414 | B086 | SKEL | done 00:50 SKEL-B086 |
 | 3415 | B086 | LAYER-space | waiting-context 20:22 LAYER-B086-1 |
 | 3416 | B086 | LAYER-assets | waiting-context 20:22 LAYER-B086-2 |
 | 3417 | B086 | LAYER-camera | waiting-context 20:22 LAYER-B086-3 |
 | 3418 | B086 | LAYER-pulses | waiting-context 20:22 LAYER-B086-4 |
-| 3419 | B086 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086 (pace). Claim only when the gate holds (SKEL-B086 is on muse/sz-next). |
+| 3419 | B086 | LAYER-pace | done-partial 06:42 LAYER-B086-5 |
 | 3420 | B086a | SKEL | done 00:49 SKEL-B086a |
 | 3421 | B086a | LAYER-space | waiting-context 20:22 LAYER-B086a-1 |
 | 3422 | B086a | LAYER-assets | waiting-context 20:22 LAYER-B086a-2 |
@@ -3075,7 +3075,7 @@
 | 3424 | B086a | LAYER-pulses | waiting-context 20:22 LAYER-B086a-4 |
 | 3425 | B086a | LAYER-pace | done 03:40 LAYER-B086a-5 |
 | 3426 | B086b | SKEL | done 00:51 SKEL-B086b |
-| 3427 | B086b | LAYER-space | pending 03:48 LAYER-B086b-1 |
+| 3427 | B086b | LAYER-space | done-partial 06:42 LAYER-B086b-1 |
 | 3428 | B086b | LAYER-assets | pending 03:48 LAYER-B086b-2 |
 | 3429 | B086b | LAYER-camera | pending 03:48 LAYER-B086b-3 |
 | 3430 | B086b | LAYER-pulses | pending 03:48 LAYER-B086b-4 |
@@ -3524,27 +3524,27 @@
 | 5186 | B062 | TX | done 22:04 TX-B062 |
 | 5187 | B063 | TX | done 04:27 TX-B063 |
 | 5188 | B064 | TX | done 22:04 TX-B064 |
-| 5189 | B065 | TX | pending 04:17 TX-B065 |
+| 5189 | B065 | TX | done-partial 05:42 TX-B065 |
 | 5190 | B066 | TX | done 22:07 TX-B066 |
-| 5191 | B067 | TX | pending 04:17 TX-B067 |
+| 5191 | B067 | TX | done-partial 05:42 TX-B067 |
 | 5192 | B068 | TX | done 22:08 TX-B068 |
 | 5193 | B071 | TX | done 04:12 TX-B071 |
 | 5194 | B072 | TX | done 22:05 TX-B072 |
 | 5195 | B073 | TX | done 04:17 TX-B073 |
 | 5196 | B074 | TX | done 22:18 TX-B074 |
-| 5197 | B075 | TX | pending 04:17 TX-B075 |
+| 5197 | B075 | TX | done-partial 05:47 TX-B075 |
 | 5198 | B075a | TX | done 22:18 TX-B075a |
-| 5199 | B076 | TX | pending 04:27 TX-B076 |
+| 5199 | B076 | TX | done-partial 05:47 TX-B076 |
 | 5200 | B077 | TX | done 22:18 TX-B077 (reviewed effective yes; see review block in front matter) |
-| 5201 | B078 | TX | pending 04:27 TX-B078 |
+| 5201 | B078 | TX | done-partial 05:52 TX-B078 |
 | 5202 | B079 | TX | done 22:18 TX-B079 |
-| 5203 | B079a | TX | pending 04:42 TX-B079a |
+| 5203 | B079a | TX | done-partial 05:47 TX-B079a |
 | 5204 | B080 | TX | done 22:19 TX-B080 |
-| 5205 | B081 | TX | pending 04:42 TX-B081 |
+| 5205 | B081 | TX | done-partial 05:47 TX-B081 |
 | 5206 | B082 | TX | done 22:20 TX-B082 |
-| 5207 | B082a | TX | pending 04:42 TX-B082a |
+| 5207 | B082a | TX | done-partial 05:52 TX-B082a |
 | 5208 | B082b | TX | done 22:21 TX-B082b |
-| 5209 | B082c | TX | pending 04:42 TX-B082c |
+| 5209 | B082c | TX | done-partial 05:47 TX-B082c |
 | 5210 | B082d | TX | done 22:21 TX-B082d |
 | 5211 | B083 | TX | done 04:37 TX-B083 |
 | 5212 | B084 | TX | done 22:21 TX-B084 |
@@ -3562,11 +3562,11 @@
 | 5224 | B092a | TX | done 22:24 TX-B092a (reviewed REVIEW-TX-B092a: effective yes, ok 6 wrong 0, new 2 dup 2, ALT-ADD-B092a row 5396 real) |
 | 5225 | B092b | TX | done-partial 05:18 TX-B092b |
 | 5226 | B093 | TX | done 22:24 TX-B093 |
-| 5227 | B094 | TX | pending 05:26 TX-B094 |
+| 5227 | B094 | TX | done-partial 22:05 TX-B094 |
 | 5228 | B094a | TX | done 22:24 TX-B094a |
-| 5229 | B094b | TX | pending 05:26 TX-B094b |
+| 5229 | B094b | TX | done-partial 22:05 TX-B094b |
 | 5230 | B094c | TX | done 22:24 TX-B094c |
-| 5231 | B094d | TX | pending 05:26 TX-B094d |
+| 5231 | B094d | TX | done-partial 22:05 TX-B094d |
 | 5232 | B094e | TX | done 22:25 TX-B094e |
 | 5233 | B094f | TX | done-partial 22:05 TX-B094f |
 | 5234 | B094g | TX | done 22:25 TX-B094g |
@@ -4315,7 +4315,7 @@
 | 6025 | B054 | GAPCLOSE | done 04:01 GAPCLOSE-B054-0345 |
 | 6026 | B043 | GAPCLOSE | done 04:05 GAPCLOSE-B043-0313-R |
 | 6027 | B044 | GAPCLOSE | done 04:14 GAPCLOSE-B044-0313-R |
-| 6028 | B027 | ATOM | pending 2026-12-12 03:46 ATOM-B027-SYNC-ENTRY (from STD-B027 top breach) |
+| 6028 | B027 | ATOM | done 06:58 ATOM-B027-SYNC-ENTRY |
 | 6029 | B028 | ATOM | pending 03:46 ATOM-B028-SYNC-ENTRY (from STD-B028 row 2168, std.sync.entry BREACH) |
 | 6030 | B075 | GAPCLOSE | duplicate-done 03:47 GAPCLOSE-B075-0345 |
 | 6031 | ALL | CTXREV | done 03:50 CTXREV-0345 |
@@ -4334,10 +4334,10 @@
 | 6044 |  | MANIFESTO | needs-target 06:28 MANIFESTO-0400 |
 | 6045 | B001-B109 | UNITS | done-partial 04:01 UNITS-DEF |
 | 6046 | B001-B109 | REVIEW | pending 04:01 REVIEW-UNITS-DEF |
-| 6101 | B089 | PLAN | done-partial 05:26 PLAN-B089-executable |
-| 6102 | B074 | PLAN | done-partial 05:26 PLAN-B074-executable |
-| 6103 | B092 | VERIFY | done-partial 05:26 VERIFY-B092-plan |
-| 6104 | B107 | CONDENSE | done-partial 05:26 CONDENSE-B107-lessons |
+| 6101 | B089 | PLAN | pending 03:59 PLAN-B089-executable |
+| 6102 | B074 | PLAN | done 06:03 PLAN-B074-executable |
+| 6103 | B092 | VERIFY | pending 03:59 VERIFY-B092-plan |
+| 6104 | B107 | CONDENSE | pending 03:59 CONDENSE-B107-lessons |
 | 6105 | B092-B094d | SKEL-FIX | done 04:31 SKEL-FIX-B092-B094D-SUBGAPS |
 | 6106 | B046 | SKEL-FIX | done 04:32 SKEL-FIX-B046-BLACK-HANDOFF |
 | 6107 | ALL | TOOLS | done 04:09 CONVERGE-0405 |
@@ -4376,11 +4376,11 @@
 | 6140 | B010 | ATOM | done 05:12 ATOM-B010-PULSE-SYNC |
 | 6141 | B108 | SKEL-FIX | done 05:10 SKEL-FIX-B108-ARC-FIELD |
 | 6142 | B017,B020 | ATOM | done 05:09 ATOM-B017-B020-PULSE-SYNC |
-| 6143 | B043 | TX | pending 04:58 TX-B043-XR |
+| 6143 | B043 | TX | done 06:56 TX-B043-XR |
 | 6144 | B024,B025 | ATOM | done 05:16 ATOM-B024-B025-PULSE-SYNC |
 | 6145 | B064,B082c | GAPCLOSE | done-partial 05:02 TLDR-0502 |
 | 6146 |  | MANIFESTO | done-partial 05:10 MANIFESTO-0500 |
-| 6147 | B044 | TX | pending 05:11 TX-B044-XR |
+| 6147 | B044 | TX | blocked-asset 06:54 TX-B044-XR |
 | 6148 | B107 | ATOM | done 05:18 ATOM-GAP-B107-B108 |
 | 6149 | ALL | TOOLS | done 05:08 CONVERGE-0505 |
 | 6150 | B021 | ATOM | done 06:07 ATOM-GAP-B021-R |
@@ -4403,7 +4403,7 @@
 | 6167 | ALL | FIX | done 05:44 FIX-PACE-RULE-PIN |
 | 6168 | ALL | FIX | done 05:38 FIX-DENSITY-RULE-PIN |
 | 6169 | B038 | ATOM | done 05:38 ATOM-B037-B038-PULSE-RETIME |
-| 6170 | B041 | ATOM | pending 05:31 ATOM-B041-B042-PULSE-RETIME |
+| 6170 | B041 | ATOM | claimed 06:50 ATOM-B041-B042-PULSE-RETIME |
 | 6171 | B097,B086a,B086c | GAPCLOSE | done-partial 05:31 TLDR-0527 |
 | 6172 | B023 | ATOM | blocked-design 05:37 ATOM-B023-DENSITY |
 | 6173 | ALL | TOOLS | done 05:39 CONVERGE-0535 |
@@ -4457,4 +4457,21 @@
 | 6222 | B039,B040,B050 | GAPCLOSE | done-partial 06:30 TLDR-0630 |
 | 6223 | B023 | ATOM | pending 06:34 ATOM-SYNC-ENTRY-B023b |
 | 6224 | ALL | TOOLS | done 06:38 CONVERGE-0635 |
-| 6225 | B026 | ATOM | claimed 06:43 ATOM-B026-SYNC-ENTRY-R |
+| 6225 | B026 | ATOM | done 06:48 ATOM-B026-SYNC-ENTRY-R |
+| 6226 | B057 | GAPCLOSE | done-partial 06:47 TLDR-0642 |
+| 6227 | B046 | ATOM | pending 06:46 ATOM-B046-LABEL-CAP |
+| 6228 | B049 | ATOM | pending 06:46 ATOM-B049-RAY-WIDTH |
+| 6229 | ALL | CTXREV | done 06:51 CTXREV-0643 |
+| 6230 | B077 | GAPCLOSE | done-partial 06:47 GAPCLOSE-B077-B053-0643 |
+| 6231 | B079a | GAPCLOSE | done-partial 06:48 GAPCLOSE-B079a-0643 |
+| 6232 | B045 | GAPCLOSE | done-partial 06:48 GAPCLOSE-B045-0643 |
+| 6233 | ALL | REVIEW | done-partial 06:48 REVIEW-CTXREV-0643 |
+| 6234 | B051-B065 | STD-T | done 06:48 LEARN-0647 |
+| 6235 | B060 | SRCADD | done-partial 06:59 SRCFIX-B060-BGR |
+| 6236 | B076 | GAPCLOSE | done-partial 06:48 GAPCLOSE-B076-0645 |
+| 6237 | B055 | GAPCLOSE | done-partial 06:53 GAPCLOSE-B055-NAME-0650 |
+| 6238 | B060 | GAPCLOSE | done-partial 06:53 GAPCLOSE-B060-FORK-0650 |
+| 6239 | B065 | GAPCLOSE | done-partial 06:53 GAPCLOSE-B065-HINGE-0650 |
+| 6240 | B073 | GAPCLOSE | done-partial 06:53 GAPCLOSE-B073-ARC9-0650 |
+| 6241 | B074 | GAPCLOSE | done-partial 06:53 GAPCLOSE-B074-ARC9-0650 |
+| 6242 | B076 | GAPCLOSE | done-partial 06:53 GAPCLOSE-B076-CALLBACK-0650 |
