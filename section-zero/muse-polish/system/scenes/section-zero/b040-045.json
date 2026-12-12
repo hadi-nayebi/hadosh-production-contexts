@@ -185,7 +185,7 @@
     ],
     "time": [
      284.532667,
-     296.205167
+     294.071834
     ],
     "why": "skeleton black for B043-B044 only; ends at B045 onset = voice-b045.time[0] 296.205167 so B045 shows the settled selected flower (ATOM-B045-2, B045.md:191, ARC-4; B042 selection state per EXEC-B042 J1, PLN-B042 D5/D6)"
    },
@@ -200,8 +200,8 @@
      720
     ],
     "time": [
-     286.683604,
-     292.16
+     284.550271,
+     290.026667
     ],
     "why": "SKEL-B043: caption card = the approved words, on black, until picture layers land."
    },
@@ -216,8 +216,8 @@
      720
     ],
     "time": [
-     292.16,
-     296.205167
+     290.026667,
+     294.071834
     ],
     "why": "SKEL-B044: caption card = the approved words, on black, until picture layers land."
    },
@@ -232,8 +232,8 @@
      720
     ],
     "time": [
-     296.205167,
-     302.17925
+     294.071834,
+     300.045917
     ],
     "why": "SKEL-B045: caption card = the approved words, on black, until picture layers land."
    },
@@ -248,17 +248,17 @@
      46
     ],
     "time": [
-     296.165167,
-     302.17925
+     294.031834,
+     300.045917
     ],
     "tracks": {
      "opacity": [
       [
-       296.165167,
+       294.031834,
        0
       ],
       [
-       296.625167,
+       294.491834,
        1,
        "smooth"
       ]
