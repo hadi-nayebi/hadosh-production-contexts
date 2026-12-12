@@ -17,6 +17,10 @@
      {
       "layer": "skel-cap-b056",
       "why": "skeleton caption card on black (placeholder)"
+     },
+     {
+      "layer": "b056-void",
+      "why": "computer void background (ATOM-B056-1)"
      }
     ]
    },
@@ -146,6 +150,22 @@
      393.60952
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
+   },
+   {
+    "id": "b056-void",
+    "type": "image",
+    "asset": "computer-void",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     360.518062,
+     367.374687
+    ],
+    "why": "ATOM-B056-1: computer void under B056 (render.py:197-207 shot '51' drawn on void; notes.py shot_notes['51']); ARC-8 back to local space (context/B056.md:31 C056-060-1); node clock = film - 2.133333, same window as skel-cap-b056"
    },
    {
     "id": "skel-cap-b056",
@@ -279,6 +299,10 @@
    "src": "assets/skeleton/captions/B060.png",
    "sha256": "e7861af49a31742668af89e3e041dc4db37fe09b4873ef45dee1c27eb09b5a7e",
    "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "computer-void": {
+   "src": "assets/computer/void.png",
+   "sha256": "afc5c7a8a1a63ab3cedccf2c85ad266f529cb99475e588e247da0b6d53046d77"
   }
  },
  "audio_runs": {

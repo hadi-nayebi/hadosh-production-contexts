@@ -252,8 +252,8 @@
   },
   "ravi-b097": {
    "src": "assets/audio/voice/placeholder-ravi/B097_ravi.wav",
-   "sha256": "c66fe630d23ef7b067ad6adee40c5e5e6ccfa602165df1c25ac38ae564ea38f7",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B097 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "eb81e74d626990a4e51818ab1beef57faef71708b521ccfdf60136ec9c7b5cbd",
+   "note": "Ravi TTS placeholder (SKEL-FIX-B097 new take tts speed 103, words == final_script B097 exactly, pace 5.20 syl/s speech-only, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b097": {
    "src": "assets/skeleton/captions/B097.png",
@@ -317,11 +317,11 @@
     "id": "voice-b097",
     "asset": "ravi-b097",
     "time": [
-     733.449208,
-     741.449166
+     733.53873,
+     741.487438
     ],
     "gain": 0.891,
-    "why": "B097 line, Ravi placeholder, SKEL-FIX-B096 after-gap re-pin: onset 733.674875 = B096 speech end 733.024875 + 0.650 (SKEL-FIX-B097 re-derives). Gain = -1 dB rule.",
+    "why": "B097 line, Ravi placeholder, SKEL-FIX-B097 re-pin: new take lead 0, onset 733.538730 = B096 speech end 733.024875 + 0.514 gap, speech end 741.434458 leaves 0.514 gap to B097a onset 741.948313 (B096/B097a/B099 window fixed, gaps balanced, both <=0.8). Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b097",
