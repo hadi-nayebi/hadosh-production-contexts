@@ -1,0 +1,80 @@
+[
+ {
+  "job_id": "LAYER-B067-2",
+  "author": "ravi",
+  "files": [
+   "context/B067.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "B067.md": [
+    130923,
+    131252
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B067-2: B066 homes map carried through B067, '?' chip before 'third' inherited by B068, clean B068 seam; queued 1797117228948-LAYER-B067-2",
+  "enqueued_at": 1797117329.4257252
+ },
+ {
+  "job_id": "MANIFESTO-1800",
+  "author": "ravi",
+  "files": [
+   "context/B026.md",
+   "context/B030.md",
+   "jobs/ctx/8320.md",
+   "manifesto/20261212-18.md"
+  ],
+  "lines_added": 71,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B026.md": [
+    25997,
+    26726
+   ],
+   "B030.md": [
+    23859,
+    23859
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "hourly manifesto 18:00",
+  "enqueued_at": 1797117430.6448019
+ },
+ {
+  "job_id": "SYNC-MERGE-1817",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3280.md",
+   "jobs/ctx/6009.md",
+   "jobs/ctx/6029.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1817",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 79,
+  "lines_removed": 72,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
