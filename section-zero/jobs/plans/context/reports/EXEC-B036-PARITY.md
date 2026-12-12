@@ -32,3 +32,13 @@ Plane prims accept optional `tracks.blur` (px at 1x, scaled by device transform)
 - Speed axis: cut shows the vertical axis from the origin at voice+4.5 (film ~255.2); ours grows from sbBase at film ~256.5–258.1 and pops fully grown (points tracks run on global time, opacity on local). Same global/local bug moves the sb lift (263.38–265.38 global). Needs a B036/B037 points-track re-time job.
 - Cut shows boat tags; skipped per Hadi rule (no tags while boat images are on screen).
 - Cut grid is 9×7; ours keeps the traced grid for continuity with the B035 tray marks.
+
+## R2 (EXEC-B036-PARITY-R2, 2026-12-11 19:37 EST) — branch commit 20f0e19 (parent 2b27082), not live
+- Blank sheet cells were not render failures: sheet asked for round(t*30) frames that were never rendered (7537 vs rendered 7538). sheet_r2.py now refuses missing frames; full 0.5 s set rendered (16 B036 + 5 B037 + before row from pipeline/wt = base d36ccde).
+- Speed axis: originBase -> axTopO [0.33644,-1.10585,0.93] arrow rgb(28,80,68) w4 head, opacity film 254.633->255.133 (cut 242.38 faint -> 242.88 solid; tip 131 px above origin at cut 243.48). Old sbBase->axTop line removed (axTop point dropped). Speed label right of the tip.
+- Boat geometry (real cause of item 4, camera already matched): hulls at pin -/+1.09*camera_right (glaze scene.py:179), keyed on the 21 camera key times; settled values equal the old sbBase/hbBase, so B037+ unchanged after 255.503. Vectors origin->pin (registration pins) + leader pin->hull 2 px.
+- sb/sbChip lift keys +2.1333 -> film 265.515-267.515 (were authored node-local; chip swap 267.315 now lands on the lift end).
+- Boat name tags NOT added: Hadi rule 2026-12-11 10:15 (no boat-name words while boat images are on screen; B036 STATE "tags -> none"). Needs Hadi's call if the cut's tags should win.
+- Window Δ: whole-frame Δ at settle (3,2,-1); window region (+9,+7,+7) only — asset/blur level of photo.png, not the JSON grade (grade is global from 129.8; changing it would move approved B021–B035). No change.
+- Remaining vs cut: B035->B036 [6,2] chip larger than cut's at 251.2–251.7 (asset c62 scale); cut plaques vs our P048 ink (decided); grid 9x7 vs traced grid (decided).
+- Checks: V1 sheets r2/; V2 settle grey meanabs 23.6/12.5/11.5 (before 42.3/18.7/11.6); V4 B035 frames max diff 0; V5 phone proxies r2/phone_390w_*; V6 identity 0 over 21 frames; validator 0 errors / 24 warnings (= base).
