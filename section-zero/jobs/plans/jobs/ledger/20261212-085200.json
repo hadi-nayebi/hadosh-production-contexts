@@ -1,0 +1,143 @@
+[
+ {
+  "job_id": "CTX-C-B073",
+  "author": "ravi",
+  "files": [
+   "context/B073.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B073.md": [
+    81893,
+    86933
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass: B073 cut frames 0.5 s keyed (14 EVENTS rows), gaps[1] x2 closed, 13-arrow gap opened",
+  "enqueued_at": 1797083324.609975
+ },
+ {
+  "job_id": "CONVERGE-0835",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6053.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "review-failed",
+  "what": "review: not effective",
+  "enqueued_at": 1797083378.2100236
+ },
+ {
+  "job_id": "TLDR-0842",
+  "author": "ravi",
+  "files": [
+   "context/B054.md",
+   "context/B057.md",
+   "jobs/ctx/6054.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B054.md": [
+    64807,
+    65075
+   ],
+   "B057.md": [
+    71216,
+    71419
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "review-failed",
+  "what": "review: not effective, reopened B054:317 B057:352",
+  "enqueued_at": 1797083382.2972803
+ },
+ {
+  "job_id": "CTX-C-B074",
+  "author": "ravi",
+  "files": [
+   "context/B074.md",
+   "jobs/ctx/0320.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B074.md": [
+    78841,
+    84916
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass: 13 EVENTS rows (8 CONFIRMED/1 OFF/1 MISSING/2 NEW), gaps[1] closed, 13-arrow gap opened",
+  "enqueued_at": 1797083408.5157168
+ },
+ {
+  "job_id": "CTX-C-B075a",
+  "author": "ravi",
+  "files": [
+   "context/B075a.md",
+   "jobs/ctx/0322.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B075a.md": [
+    50643,
+    58340
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass B075a: 15 EVENTS rows (6 confirmed/7 missing/1 off/2 new), offset +2.133333, gaps 3->4 (closed 1, opened 2)",
+  "enqueued_at": 1797083429.4934182
+ },
+ {
+  "job_id": "SYNC-MERGE-0851",
+  "author": "ravi",
+  "files": [
+   "context/B061.md",
+   "context/B064.md",
+   "context/B078.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/0325.md",
+   "jobs/ctx/0326.md",
+   "jobs/ctx/0328.md",
+   "jobs/ctx/3333.md",
+   "jobs/ctx/4029.md",
+   "jobs/ctx/4036.md",
+   "jobs/ctx/4046.md",
+   "jobs/ctx/4047.md"
+  ],
+  "lines_added": 229,
+  "lines_removed": 21,
+  "beat_bytes": {
+   "B061.md": [
+    65545,
+    66380
+   ],
+   "B064.md": [
+    60668,
+    61511
+   ],
+   "B078.md": [
+    63893,
+    69421
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 12 files (branch+local merged / newest job state)"
+ }
+]
