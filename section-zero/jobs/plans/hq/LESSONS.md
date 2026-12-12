@@ -1196,3 +1196,9 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 - L-108 2026-12-12 02:05 EST refill: CLK redo rows must name cut/live/delta + take identity in beat file; scene=cut+offset stated, never mixed; stale gaps[0] template closed only when SOURCES/EVENTS already answer it (1909 review PASS, 1910 redo). Direct-token only, never connector/Allow card.
 - L-109 (2026-12-12 02:05 EST): HAND review PASS needs both-edge artifact: 4 checked ## HANDOFF rows in receiving beat + handoff_out in sending beat, cites verified exact, OPEN kept; 1835 already PASS done parallel, cross-checked not duplicated.
 - L-110 (2026-12-12 02:06 EST): CLK review PASS needs pass-attributed ## CLOCK rows naming cut/live/delta; measured cut motion beats plan scene timing, live ABSENT delta undefined, OPEN fan/take kept (1910). Direct-token only, never connector/Allow card.
+
+## L-111 — 2026-12-12 02:06 EST — Noema refill
+- CLK1910 PASS already landed parallel: cross-check agree, no duplicate. CLK1911 redo pass-attributed CLOCK rows in B053.md (cut/live-absent/take), gaps_closed=1. r-061 acked in HQ report row/gap/commit only.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Noema | applied CLK1911 redo + 1910 cross-check | 02:06 |
