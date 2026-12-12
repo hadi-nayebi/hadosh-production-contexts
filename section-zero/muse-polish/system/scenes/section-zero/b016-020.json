@@ -5918,24 +5918,24 @@
   "pulse-guide-b017": {
    "type": "pulse",
    "at": [
-    95.692
+    95.4881
    ],
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
    "mention": "B017 \"this SIZE line\"",
-   "sync": "peak = onset 95.862 − 20 ms (vosk + energy onset of placed clip v17)"
+   "sync": "row 6142: peak 95.6381 = onset 95.6581 − 20 ms; plays ravi-b017 voice-17.wav @91.9806 in MIXED and RAVI ONLY (no hadi key); SIZE /s/ geminate with this /s/ (frication 3.6025–3.7525 in clip), onset = frication midpoint 3.6775 ±40 ms, waveform 5 ms scan (ASR only to locate). Hadi take: re-measure on swap"
   },
   "pulse-galleon-b020": {
    "type": "pulse",
    "at": [
-    119.13
+    119.1964
    ],
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
-   "mention": "B020 \"the GALleon's\"",
-   "sync": "peak = word start 119.305 − 20 ms (vosk, placed clip v20)"
+   "mention": "B020 \"the GALleon size\"",
+   "sync": "row 6142: peak 119.3464 = onset 119.3664 − 20 ms; plays ravi-b020 voice-20.wav @114.9249 in MIXED and RAVI ONLY (no hadi key); GAL /g/ burst 4.4415 in clip ±10 ms after closure, waveform 0.5 ms peak scan (ASR only to locate). Hadi take: re-measure on swap"
   }
  },
  "cues": {},

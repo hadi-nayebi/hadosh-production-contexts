@@ -5316,12 +5316,12 @@
    "amount": 0.16,
    "attack": 0.08,
    "release": 0.35,
-   "mention": "B010: \"four\" (word onset, word_times.json)"
+   "mention": "B010: \"four\" — peak = at+attack 0.08 = 47.120 = /f/ frication onset 47.140 − 20 ms (MIXED take hadi voice-10-revised.wav @46.0567, file 1.083 ±10 ms, 5 ms spectral scan; faster-whisper four 1.10 locate only; ATOM-B010-PULSE-SYNC row 6140)"
   }
  },
  "cues": {
   "say-numbers-b007": 26.105,
-  "say-four-b010": 47.195
+  "say-four-b010": 47.04
  },
  "tracks": {},
  "assets": {
