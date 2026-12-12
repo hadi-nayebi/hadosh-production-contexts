@@ -2436,3 +2436,10 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Converge | applied (author; B042.md:174 superseding row) | 05:07 |
+
+## Applied-by — Noema, L-164,L-165,L-166 (2026-12-12 05:11 EST, task0510mine)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-164 | applied in selection: no decided arc/unit OPEN gap re-claimed; producers are STD-T targets + CODE/TX redo B049+, B041-B048 frozen untouched (NOEMA_NEXT 6139/3121.. skipped frozen) | 05:11 |
+| L-165 | not relevant: no ghost/dead-worker list counted this cycle | 05:11 |
+| L-166 | applied check: no producer claim in this patch set was reversed by a later review (reviews 2027/2049/2050 PASS wrong0/5); B051/B056/B059 Converge superseding rows preserved verbatim in fresh base | 05:11 |
