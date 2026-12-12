@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 73
+VERSION = 75
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
@@ -392,7 +392,7 @@ def stats():
             'noema': nfile,  # v9: from STATS-NOEMA.csv (STATS.csv is context-loop only)
             'noema_in_stats_csv': len(nrows),
             'noema_file': nfile,
-            'latest_line': headline, 'latest_line_age_min': headline_age, 'latest_line_stale': bool(headline_age is not None and headline_age > 30),
+            'latest_line': headline, 'latest_line_age_min': headline_age, 'latest_line_stale': bool(headline_age is not None and headline_age > 30), 'latest_line_note': ('STATS_LATEST.md stale — headline withheld, not current' if headline_age is not None and headline_age > 30 else None),
             '_rows': rows, '_rev': rev,
             'source': src(f, {'also': 'context/STATS_LATEST.md' + (' ' + hm(mtime(fl)) if os.path.exists(fl) else ' (missing)')})}
 
@@ -1696,6 +1696,11 @@ def film_pipeline(bt, lv):
             'beats_live_known': len(_known_live), 'beats_live_known_ids': _known_live[:60],
             'live_frag_missing': [f for f in frags_ if f not in fb],
             'staged_not_live_max': len([b for b in staged_beats if b not in set(_known_live)]),
+            'landed_not_live_known': len([b for b in _all_ids if b in landed and b not in set(_known_live)]),
+            'landed_not_live_known_ids': [b for b in _all_ids if b in landed and b not in set(_known_live)][:60],
+            'build_done_not_landed_count': len([b for b in _all_ids if b in build_done and b not in landed]),
+            'plan_ready_no_build_done_count': len([b for b in ready if b not in build_done]),
+            'chain_note': 'plan_ready -> beats_build_done -> beats_landed_staging -> beats_live_known (partial frag read; beats_live null until all frags read)',
             'plan_ready_no_build_row': len(ready_no_build), 'plan_ready_no_build_ids': ready_no_build[:40],
             'beats_build_done': len([b for b in _all_ids if b in build_done]), 'beats_landed_staging': len([b for b in _all_ids if b in landed]),
             'build_done_tokens_raw': len(build_done), 'landed_tokens_raw': len(staged_beats),
@@ -1741,7 +1746,10 @@ def video_tree():
     # v24: drop the G1–G6 groups (142 KB, 25% of the snapshot) — page v13 removed
     # the Groups toggle and the tree renders from arc steps + units only.
     r = TR.build(C, root, fs, rt, hm(NOW))
-    r.pop('groups', None)
+    # v75: v24 popped groups (142KB with unit_list) — that hid the 21 context
+    # units Hadi asked for 14:53 (row 7115); keep slim groups, drop unit_list.
+    r['groups'] = [{k: g.get(k) for k in ('id','name','units','first','last','beats','score','plan_ready','synced','rows')} for g in r.get('groups', [])]
+    r['groups_note'] = 'groups = 21 context units U1..U21 (plans/context/UNITS.md via completeness.py); units = 10 live-root film units — two layers'
     # v60: tree units are live-root JSON units (10, U09/U10 hold 0 beats)
     # beside plans/context/UNITS.md 21 beat units — same word, two truths.
     _empty = [u.get('id') for u in r.get('units', []) if not u.get('beats')]
@@ -1829,7 +1837,10 @@ def noema_effect():
             _m = re.search(r'sync snap (\S+) pulled (\d+) created (\d+) merged (\d+) localwins (\d+) conflicts (\d+)', _l)
             # v64: gitq line stamped 12:34 read at generated 12:33 gave age=-1
             # and ok=False, so a fresh pull-down read unverified (L-226 clamp).
-            _future = _age < 0
+            # v74: NOW is captured at collect start and panels take ~60s, so a
+            # gitq stamp seconds ahead of NOW is clock order, not a future stamp;
+            # flag only >2 min ahead (recurrence class: future stamps).
+            _future = (NOW - _t).total_seconds() < -120
             if -10 <= _age < 0: _age = 0
             _ok = bool(_m) and _m.group(1).isdigit() and 0 <= _age <= 10
             r['branch_sync'] = {'at': _l[11:16], 'age_min': _age, 'future_stamp': _future, 'ok': _ok,
@@ -2488,6 +2499,7 @@ def main():
                            'log_slots': int(_m.group(2)) if _m else None, 'log_at': _tm.group(1) if _tm else None,
                            'delta': None if _wstale else ((int(_m.group(1)) - _slots) if _m else None),
                            'agents_running_all': (snap.get('jobs') or {}).get('running_agents'),
+                           'agents_note': 'agents_running_all includes side-chat/coordinator agents; running/slots = dispatcher workers only — difference is not over-SLOTS',
                            # v42: delta mixed a 52m-old running count with a
                            # fresh SLOTS file (6/8 read as 2 idle now)
                            'delta_reliable': not bool(_wage is not None and (_wage > 15 or _wage < 0)), 'log_future_stamp': bool(_tm and _wd > NOW + datetime.timedelta(minutes=2)), 'log_future_min': round((_wd - NOW).total_seconds() / 60, 1) if _tm and _wd > NOW else 0,  # v68: 1-min rounding (log 13:38 read 13:37) flagged future + churned flags 0848/1105; >2m only
@@ -2605,7 +2617,7 @@ def main():
         snap['flags'] = {'rows': fl, 're_escalate_due': sum(bool(f.get('re_escalate_due')) for f in fl), 'open': sum(f['state'] in ('open', 'escalated') for f in fl), 'escalated': sum(f['state'] == 'escalated' for f in fl),
                          'unacked': sum(f['state'] == 'open' and not f.get('ack') for f in fl),
                          'escalate_due': sum(bool(f.get('escalate_due')) for f in fl),
-                         'stuck': sum(bool(f.get('stuck')) for f in fl), 'acked_by_owner': sum(bool(f.get('ack')) and f['state'] in ('open', 'escalated') for f in fl),
+                         'stuck': sum(bool(f.get('stuck')) for f in fl), 'parked': sum('parked' in f['status'].lower() and f['state'] in ('open','escalated','parked') for f in fl), 'open_note': 'open includes parked-on-Ravi promotion (phone/ear check); parked counted apart', 'acked_by_owner': sum(bool(f.get('ack')) and f['state'] in ('open', 'escalated') for f in fl),
                          'ack_note': 'ack = dated HQ message from the owner naming the flag; dashboard follow-ups never count (v63)',
                          'closed': sum(f['closed'] for f in fl), 'source': 'dashboard/FLAGS.md (each flag also an HQ.json message to its owner)'}
     except Exception as e:
