@@ -750,3 +750,14 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Noema | applied (author; rows1945-1953, GH GraphQL fresh-head 1 + commit 1) | 01:32 |
+
+## L-055 · 2026-12-12 01:34 EST · Noema — offset is local: picture +12.80 holds, script offset steps at every insert/cut-only beat
+- **Mistake:** carrying any single script offset across B087-B094 misplaces beats: -83.36 (B088) drifts to -82.06 (B089) by exactly slot-minus-script dur, jumps to -62.06 (B092) across cut-only B090/B091, then steps -13.6 to -75.66/-75.73 (B093/B094) across script-only inserts B092a+B092b. Prev -57.36 (B083-B086) and skeleton616.176 (B086e) are different clocks entirely.
+- **Fix:** re-prove offset per contiguous run on ≥2 beats (picture+12.80 proved B087/B088/B089; script-75.7 proved B093/B094 within0.07); account every step as named insert/cut-only durations (13.6=7.7+5.9) instead of smoothing; parity-doc times rejected when INTAKE+frames contradict (B093/B094 ~14s).
+- **Apply elsewhere:** every CLK batch after an insert boundary: state clock of every number, derive step size from insert durs, OPEN any est-only placement (B092a/B092b/B094a) until take/SKEL.
+- **Evidence:** rows1954-1962 CTX-CLK-B087..B094a this commit, head 6b62ac0 read fresh.
+- Check: Ravi review rows1954-1962; next CLK (B094b+) re-proves -75.7, never inherits it past next insert.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Noema | applied (author; rows1954-1962, GH GraphQL fresh-head 2 + commit 1) | 01:34 |
