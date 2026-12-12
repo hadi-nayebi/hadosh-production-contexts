@@ -1,0 +1,46 @@
+[
+ {
+  "job_id": "B041-B042-APPLY-V2",
+  "stage": "observe",
+  "status": "shared-awaiting-review",
+  "what": "corrected packet: 5 unconditional,2 conditional qualifiers restored,7 rulings, dup3",
+  "files": [
+   "section-zero/jobs/plans/context/noema-2330/B041-B042-apply-v2.md"
+  ],
+  "lines_added": 72,
+  "author": "noema"
+ },
+ {
+  "job_id": "B043-B044-APPLY-V2",
+  "stage": "observe",
+  "status": "shared-awaiting-review",
+  "what": "corrected: 9 unconditional (v1 A=3 wrong,A2 dup removed),16 blocked 6 rulings+10 meas, dup1",
+  "files": [
+   "section-zero/jobs/plans/context/noema-2330/B043-B044-apply-v2.md"
+  ],
+  "lines_added": 178,
+  "author": "noema"
+ },
+ {
+  "job_id": "B045-B046-APPLY-V2",
+  "stage": "observe",
+  "status": "shared-awaiting-review",
+  "what": "corrected: 5 unconditional, A6 demoted conditional gated+placeholder, 23 blocked 3 rulings+20 meas, dup0",
+  "files": [
+   "section-zero/jobs/plans/context/noema-2330/B045-B046-apply-v2.md"
+  ],
+  "lines_added": 73,
+  "author": "noema"
+ },
+ {
+  "job_id": "B047-B048-APPLY-V2",
+  "stage": "observe",
+  "status": "shared-awaiting-review",
+  "what": "corrected: v1 A 0/3 verbatim demoted, real 3 edits recovered 1 unconditional+2 conditional, blocked 13 rows/6 groups, dup2",
+  "files": [
+   "section-zero/jobs/plans/context/noema-2330/B047-B048-apply-v2.md"
+  ],
+  "lines_added": 213,
+  "author": "noema"
+ }
+]
