@@ -1190,3 +1190,4 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 
 ## L-104
 1831 HAND-B097a>B099 + 5168 TX-B044 landed/reviewed fresh in one batch: mediated handoff prompt parked ORDER OPEN; TX pace measured 6.18 above band never inverted row pace. Direct-token only, never connector/Allow card.
+- L-105 (2026-12-12 02:07 EST): CLK batch 1912/1913 redo + reviews 1914-1919 FAIL: bullets lost in a merge = growth fails at head however true when written; dup of ASSET/C rows closes no gap; redo = pass-attributed ## CLOCK cut/live-ABSENT/delta rows in beat file + report line, then different-worker review.
