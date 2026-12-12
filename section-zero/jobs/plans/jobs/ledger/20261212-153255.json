@@ -1,0 +1,17 @@
+[
+ {
+  "job_id": "SYNC-MERGE-1532",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3173.md",
+   "jobs/ctx/3175.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]
