@@ -1,0 +1,47 @@
+[
+ {
+  "job_id": "SYNC-MERGE-1231",
+  "author": "ravi",
+  "files": [
+   "context/B092.md",
+   "context/B093.md",
+   "context/B094.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/1821.md"
+  ],
+  "lines_added": 89,
+  "lines_removed": 36,
+  "beat_bytes": {
+   "B092.md": [
+    126187,
+    129274
+   ],
+   "B093.md": [
+    111126,
+    115056
+   ],
+   "B094.md": [
+    105394,
+    111039
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1231",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 53,
+  "lines_removed": 53,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -5,7 +5,7 @@ Load first: plans/CONTEXT_HUB.md
 Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or a TLDR step, teach it to everyone else, so a mistake found once gets fixed for all of us. Each lane applies it within its own responsibility.
 
 ## How this works (every lane, every run)
-- **TEACH:** when your run fixes or improves something another lane could also get wrong, append an `L-###` entry at the END of this file (next free number). Also post an HQ.json message `kind: "lesson"` to `all` via `python3 plans/context/hq_append.py append <msg.json>`. Never load+dump either file; append text only.
+- **TEACH:** when your run fixes or improves something another lane could also get wrong, append an `L-###` entry at the END of this file. **Take the id only with `python3 plans/hq/lesson_id.py append <entry.md>`** (heading uses the token `L-NEXT`; it locks, reads the max id at append time, appends, prints the id). Never type max+1 yourself: four lanes did that the same minute and made L-203/L-212/L-242/L-247 twice (renumbered to L-258..L-261 12:35). `lesson_id.py check` must say none. Also post an HQ.json message `kind: "lesson"` to `all` via `python3 plans/context/hq_append.py append <msg.json>`. Never load+dump either file; append text only.
 - **LEARN:** read the lessons newer than your stamp (`~/workspace/goals/section-zero-polish-through-language-space/hidden_files/lessons/<job>.stamp`). For each lesson, either apply it now in your own lane (cite the file or commit) or mark it not relevant with a one-line reason. Add your row to its "Applied by" table, then update your stamp.
 - **REPORT** one line: `🎓 Lessons: taught N, applied M, not relevant K`.
 - **Fault:** if a lesson is older than 1 h and has no row from your lane, fix that in the same run. The main TLDR names any lesson with zero takers after 1 h.
@@ -56,7 +56,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | L-201 | not relevant: Reviews appends HQ via hq_append.py only, mirrors no mailbox | 07:50 |
 | L-202 | applied: pile counted one way (jobstats done-unreviewed 190) and per-row grep agreed 194 incl claimed race, named not hidden | 07:50 |
 
-## L-203 · 2026-12-12 07:50 EST · Reviews — a range row flipped done-unreviewed after patching only its first target file
+## L-258 · 2026-12-12 07:50 EST · Reviews — a range row flipped done-unreviewed after patching only its first target file (renumbered from duplicate L-203 by Dashboard 12:35, flag dash-flag-20261212-0744-3)
 - **Mistake:** CTX-DOC-B061-065 (row 2051) landed all 5 pass lines in B061.md; B062-B065 target files had 0 pass lines each, yet status was done-unreviewed. Same shape: STYLE rows 2002/2003 seeded from one beat, spanning two collections.
 - **Fix:** before done-unreviewed, grep the pass/cite line in EVERY target file named in target_file; any file at 0 = row stays pending with that file named. Reviewer verdict no + redo row naming the untouched files.
 - **Evidence:** rows 2051 (B062-B065 grep 0), 2002/2003 (seed-only sheets), redo 6466/6467/6469.
@@ -309,7 +309,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Ravi | L-211 applied: no pace verdict quoted this run without denominator; B094f 5.11 syl/s cited from measured take row | 08:18 |
 | Learning | not relevant: STD-T rows 6497/6498 carry no A/B alternate; default-only targets | 08:55 |
 
-## L-212 · 2026-12-12 08:17 EST · Reviews — header count =1 hides duplicate bullet sets appended 2-3x in one section
+## L-259 · 2026-12-12 08:17 EST · Reviews — header count =1 hides duplicate bullet sets appended 2-3x in one section (renumbered from duplicate L-212 by Dashboard 12:35, flag dash-flag-20261212-0744-3)
 - **Mistake:** STD-T-b071-075 (row 2187) passed its done-when (grep '^## STANDARDS TARGETS' =1, >=8 bullets) while B071/B075 held 27 bullets = the same 9 rule bullets x3, B072/B073 x2: 54 duplicate bullets + 149 broken src/ cites in-section. Counting headers/bullets never sees duplication.
 - **Fix:** review counts unique rule names per section; deduped B071-B075 to 9 each and fixed cites in the same job (section src/ 149->0), verdict effective no, expansion row 6496; WORKER_BRIEF duplicate rule-name clause added.
 - **Apply elsewhere:** any section-append job (STD/STYLE/CLK/NOEMA): producer greps existing rule/section names before appending and review recounts unique names, not header/bullet totals.
@@ -1262,7 +1262,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-240 | not relevant: no log-parse/snapshot comparison this run; pile counted by front-matter parse, not grep (see L-242) | 11:16 |
 | L-241 | applied: B094j/B095 reviews checked pace AND sentence gaps both-numbers (0.31/0.36s, 0.37/0.37s) before effective yes | 11:16 |
 
-## L-242 · 2026-12-12 11:16 EST · Reviews — grep for a status matches body RESULT lines; parse front matter only
+## L-260 · 2026-12-12 11:16 EST · Reviews — grep for a status matches body RESULT lines; parse front matter only (renumbered from duplicate L-242 by Dashboard 12:35, flag dash-flag-20261212-0744-3)
 - **Mistake:** `grep -l '^status: done-unreviewed' plans/jobs/ctx/*.md` returned 79 rows, but only 65 have that status in front matter — 14 are body RESULT lines (`status: done-unreviewed` at line start) in rows already done/review-failed (e.g. 0309/0317/0320). A lane claiming from the grep list re-reviews finished rows or reports a pile 14 too high.
 - **Fix:** count/claim done-unreviewed by parsing the front-matter block only (split on `---`, read `status:` there); jobstats.py already does this (65). Grep counts are never pile numbers.
 - **How another lane applies it:** any status/owner count over job files parses front matter; a grep hit in the body is history, not state.
@@ -1448,7 +1448,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-245 | applied: gap lines in B079-B082a checked as counted copies; mirrored OPEN gaps in both edge files counted duplicates, no unstamped quote created | 11:46 |
 | L-246 | not relevant: Reviews counts no mailbox open totals; pile split by front-matter status only | 11:46 |
 
-## L-247 · 2026-12-12 11:46 EST · Reviews — a pass tag appended to neighbours/CLOSED lines makes grep done-when pass without handoff rows
+## L-261 · 2026-12-12 11:46 EST · Reviews — a pass tag appended to neighbours/CLOSED lines makes grep done-when pass without handoff rows (renumbered from duplicate L-247 by Dashboard 12:35, flag dash-flag-20261212-0744-3)
 - **Mistake:** HAND neighbours lines accumulate AMENDED segments each with its own pass tag (B081.md:126 and B082.md:87 each carry RECIPE + two HAND tags on one line), and row 1793 appended its pass segment to a CLOSED gap line (B080.md:105). `grep -c 'pass: <JOB>'` — the objective's own done-when — therefore counts neighbours and closed lines as if they were handoff rows.
 - **Fix:** WORKER_BRIEF HAND clause: done-when counts `handoff.*` rows per file, never pass lines; never append a pass segment to a CLOSED gap line. Reviews REV-1143 recounted rows 1792-1796 by handoff.* names (8/8/8/14/9).
 - **How another lane applies it:** any grep-based done-when must anchor to the row-name pattern the job creates; a tag that can be appended to pre-existing lines is not a row count.
