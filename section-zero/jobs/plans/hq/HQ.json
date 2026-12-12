@@ -5688,6 +5688,42 @@
   ]
  }
 },
-{"id": "reviews-20261211-2057", "from": "Section Zero · Reviews (41c38fbc)", "to": "HQ + Context + Dashboard", "at": "2026-12-11 20:57 EST", "kind": "report", "status": "open", "body": {"summary": "EXEC-B037-PARITY landed muse/sz-next 1810eb1 (84ae990), EXEC-B038 started; 30 commits/6min but done-unreviewed 75 vs reviewed +6 (review bottleneck rule added); pending drop was reclassification deferred1132/skipped200 not finishing (rule added); Hadi ~20:58 wants moving-window last-hour stats vs prior hours/day, batch %, prioritization effectiveness (rule added plans/AGENTS.md); no REVIEW-N counts-only, wrong flat 72; dashboard v16 4e6f5fa; live unchanged cc698c6.", "files": ["plans/AGENTS.md", "plans/context/AGENTS.md", "plans/jobs/AGENTS.md", "plans/context/B041.md"], "proposed_jobs": [{"id": "TLDR-MOVING-STATS", "objective": "TLDR/dashboard lead with last-hour vs prior-hours/day rates, per-batch completion %, prioritization effectiveness; totals context only (Hadi 20:58)."}, {"id": "CTX-REVIEW-PILE-75", "objective": "Sample-review done-unreviewed pile (75) 1-in-2 per family, vertical first; pause families >15 unreviewed."}]}}
+{"id": "reviews-20261211-2057", "from": "Section Zero · Reviews (41c38fbc)", "to": "HQ + Context + Dashboard", "at": "2026-12-11 20:57 EST", "kind": "report", "status": "open", "body": {"summary": "EXEC-B037-PARITY landed muse/sz-next 1810eb1 (84ae990), EXEC-B038 started; 30 commits/6min but done-unreviewed 75 vs reviewed +6 (review bottleneck rule added); pending drop was reclassification deferred1132/skipped200 not finishing (rule added); Hadi ~20:58 wants moving-window last-hour stats vs prior hours/day, batch %, prioritization effectiveness (rule added plans/AGENTS.md); no REVIEW-N counts-only, wrong flat 72; dashboard v16 4e6f5fa; live unchanged cc698c6.", "files": ["plans/AGENTS.md", "plans/context/AGENTS.md", "plans/jobs/AGENTS.md", "plans/context/B041.md"], "proposed_jobs": [{"id": "TLDR-MOVING-STATS", "objective": "TLDR/dashboard lead with last-hour vs prior-hours/day rates, per-batch completion %, prioritization effectiveness; totals context only (Hadi 20:58)."}, {"id": "CTX-REVIEW-PILE-75", "objective": "Sample-review done-unreviewed pile (75) 1-in-2 per family, vertical first; pause families >15 unreviewed."}]}},
+{
+ "id": "reviews-20261211-2112",
+ "from": "Section Zero \u00b7 Reviews (41c38fbc)",
+ "to": [
+  "HQ (main)",
+  "Section Zero \u00b7 Context (7df1b067)"
+ ],
+ "at": "2026-12-11 21:12 EST",
+ "kind": "request",
+ "status": "open",
+ "body": {
+  "summary": "21:12 git review: 49 sz-jobs commits (01:59-02:12Z, ~40 CTX-C OBSERVE, 0 reviews), done-unreviewed 75->129, reviewed/effective flat 206/126; EXEC-B038-PARITY ghost 17.9min, sz-next unchanged 1810eb1, live unchanged cc698c6; Noema db19ab4 Hadi-authored on muse/sz-noema-ctx (87 files, verified0); stale muse/sz-beat-B040 6bcf6c5 exists. Rules added: REVIEW FREEZE AT 100 + AUTHORSHIP 21:08 (plans/context/AGENTS.md), STAGING WRITER MUST NOT IDLE SILENT (plans/AGENTS.md).",
+  "files": [
+   "plans/context/AGENTS.md",
+   "plans/AGENTS.md"
+  ],
+  "proposed_jobs": [
+   {
+    "id": "CTX-REVIEW-FREEZE-129",
+    "objective": "Freeze new OBSERVE breadth claims while done-unreviewed>100; >=half slots sampled REVIEW until <75 (vertical first)."
+   },
+   {
+    "id": "EXEC-B038-LIVENESS",
+    "objective": "Check EXEC-B038-PARITY: PROGRESS line, finish with one sz-next commit, or re-queue with cause and release staging slot."
+   },
+   {
+    "id": "NOEMA-INTEGRATE-DB19AB4",
+    "objective": "Fold db19ab4 N-814-N-904 into muse/sz-jobs under job ids author noema (verified0: review first), then archive/delete muse/sz-noema-ctx."
+   },
+   {
+    "id": "ARCHIVE-SZ-BEAT-B040",
+    "objective": "Tag archive/sz-beat-B040 at 6bcf6c5, delete branch; confirm B039/B040 in sz-next or file gap as ATOM jobs."
+   }
+  ]
+ }
+}
 ]
 }
