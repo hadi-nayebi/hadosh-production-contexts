@@ -572,7 +572,13 @@ N-264,B047,W,17:08,17:09,1,3,3,6,1,0,0,no,REVIEW-N-N-264,0,0,1,no,n
 N-267,B070,W,17:08,17:09,1,3,3,0,0,0,1,no,REVIEW-N-N-267,0,0,0,no,y
 N-270,B073,W,17:08,17:10,2,3,3,0,0,0,1,no,REVIEW-N-N-270,0,0,0,no,y
 RES-SCOUT-1712,ALL,RES,17:12,17:26,14,10,10,10,0,0,2,yes,REVIEW-RES-1712-RW,0,0,0,no,yes
+CONVERGE-1705,B002-B055,REV-1713,17:13,17:21,3,2,2,2,0,0,2,yes,REV-1713,0,0,0,no,y
+GAPCLOSE-B052-1705,B052,REV-1713,17:13,17:16,3,1,4,4,0,0,2,yes,REV-1713,0,0,1,no,y
+LAYER-B054-2,B054,REV-1713,17:13,17:16,3,14,5,4,0,0,1,yes,REV-1713,0,0,0,yes,y
 N-289,B092,W,17:13,17:15,2,0,0,0,0,0,0,no,REVIEW-N-N-289,0,0,1,no,n
+TLDR-1710,B026-B035,REV-1713,17:13,17:16,3,14,2,4,0,0,1,yes,REV-1713,0,0,0,no,y
+UPDF-ITER-U01-V9,B001,REV-1713,17:13,17:16,3,1,3,4,1,0,2,yes,REV-1713,0,0,0,no,y
+GAPCLOSE-B049-1705,B049,GAPCLOSE,17:15,17:20,5,1,3,4,0,1,1,yes,REVIEW-1713,0,0,1,no,y
 N-307,B110,W,17:16,17:18,2,0,0,0,0,0,1,no,REVIEW-N-N-307,0,0,1,no,y
 CTX-P-B036-PASTE,B036,P,17:22,17:24,2,5,5,5,0,0,0,yes,CTXREV-0813,0,5,1,no,y
 CTX-C-B039-PASTE,B039,C,17:22:54,17:25,2.1,4,4,5,0,0,1,yes,"REVIEW-C-B039-RW attempt 2: worker report context/reports/CTX-C-B039-PASTE.md NEVER WRITTEN (404 on muse/sz-jobs; worker end commit 7b452fa says report pending); counts from source report CTX-C-B039 (reviewed) + git patch 322b6be; 7 rows tagged CTX-C-B039-PASTE in B039.md on branch (2 EVENTS, 2 PROPOSED, 3 gaps closed); attempt 1 of this review landed 0 commits; attempt 4 landed the report + maturity flips, counts final 18:10",0,2,3,no,y
@@ -987,6 +993,7 @@ GAPCLOSE-B080-B092a-0943,"B080,B092a",CTXREV,,,,,,3,1,,,no,sz-dash-refresh,,,,,
 GAPCLOSE-B082d-0745,B082d,GAPCLOSE,,,,,,9,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B083-13ARROW-0705,B083,GAPCLOSE,,17:01,,,,1,0,,,yes,,,,,,
 GAPCLOSE-B086-CONCEPTS-0705,B086,GAPCLOSE,,17:01,,,,1,0,,,yes,,,,,,
+GAPCLOSE-B088-FORK-0705,B088,GAPCLOSE,,17:16,,,,1,0,,,yes,,,,,,
 LAYER-B049-1,B049,LAYER-space,,,,,,0,1,,,no,sz-dash-refresh,,,,,
 LAYER-B049-2,B049,LAYER-assets,,,,,,0,1,,,no,sz-dash-refresh,,,,,
 LAYER-B049-3,B049,LAYER-camera,,,,,,0,1,,,no,sz-dash-refresh,,,,,
@@ -995,6 +1002,7 @@ LAYER-B049-5,B049,LAYER-pace,,,,,,0,1,,,no,sz-dash-refresh,,,,,
 LAYER-B050-1,B050,LAYER-space,,,,,,0,1,,,no,sz-dash-refresh,,,,,
 LAYER-B052-2,B052,LAYER-assets,,,,,,,,,,yes,fresh R18,,,,,
 LAYER-B054-1,B054,LAYER-space,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
+LAYER-B060-2,B060,LAYER-assets,,17:16,,,,1,0,,,yes,,,,,,
 LAYER-B064-1,B064,LAYER-space,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
 LAYER-B065-1,B065,LAYER-space,,,,,,6,0,,,yes,fresh R18,1,,,,
 LAYER-B066-1,B066,LAYER-space,,,,,,1,0,,,yes,sz-dash-refresh,,,,,

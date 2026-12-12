@@ -1,0 +1,92 @@
+[
+ {
+  "job_id": "TLDR-1712",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/8161.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "L-321 applied REVIEW-0309 row 8161, L-326 taught, NOEMA_NEXT regenerated duplicate 8121 off",
+  "enqueued_at": 1797114070.6701512
+ },
+ {
+  "job_id": "LAYER-B060-3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3237.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B060-3 camera: cut locked through B060, sourced NO-CHANGE, no enqueue",
+  "enqueued_at": 1797114386.086207
+ },
+ {
+  "job_id": "SYNC-MERGE-1732",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3176.md",
+   "jobs/ctx/3177.md",
+   "jobs/ctx/3202.md",
+   "jobs/ctx/3238.md",
+   "jobs/ctx/3242.md",
+   "jobs/ctx/3274.md",
+   "jobs/ctx/5896.md",
+   "jobs/ctx/6237.md",
+   "jobs/ctx/7928.md",
+   "jobs/ctx/7999.md",
+   "jobs/ctx/8001.md",
+   "jobs/ctx/8002.md",
+   "jobs/ctx/8003.md",
+   "jobs/ctx/8004.md",
+   "jobs/ctx/8028.md",
+   "jobs/ctx/8029.md",
+   "jobs/ctx/8030.md",
+   "jobs/ctx/8031.md",
+   "jobs/ctx/8032.md",
+   "jobs/ctx/8033.md",
+   "jobs/ctx/8034.md",
+   "jobs/ctx/8038.md",
+   "jobs/ctx/8055.md",
+   "jobs/ctx/8072.md",
+   "jobs/ctx/8089.md",
+   "jobs/ctx/8121.md",
+   "jobs/ctx/8131.md",
+   "jobs/ctx/8151.md"
+  ],
+  "lines_added": 126,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 28 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1732",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/STATS.csv"
+  ],
+  "lines_added": 72,
+  "lines_removed": 33,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
