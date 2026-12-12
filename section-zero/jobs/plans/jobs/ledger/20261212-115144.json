@@ -1,0 +1,105 @@
+[
+ {
+  "job_id": "CTX-HAND-B082>B082a",
+  "author": "ravi",
+  "files": [
+   "context/B082a.md",
+   "context/WORKER_BRIEF.md",
+   "context/reports/REVIEW-CTX-HAND-B082>B082a.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "B082a.md": [
+    84847,
+    84899
+   ],
+   "WORKER_BRIEF.md": [
+    16723,
+    17477
+   ],
+   "REVIEW-CTX-HAND-B082>B082a.md": [
+    0,
+    570
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review (REV-1143) + L-247 brief clause",
+  "enqueued_at": 1797094006.8440175
+ },
+ {
+  "job_id": "TLDR-1142",
+  "author": "ravi",
+  "files": [
+   "context/B094f.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6299.md",
+   "jobs/ctx/6300.md",
+   "jobs/ctx/6301.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B094f.md": [
+    76626,
+    77448
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "B080+B081+B094f plan-ready 7 gap lines PLAN-decides, L-248, HQ ack 1147",
+  "enqueued_at": 1797094095.7800996
+ },
+ {
+  "job_id": "CTXREV-1143",
+  "author": "ravi",
+  "files": [
+   "context/B078.md",
+   "context/WORKER_BRIEF.md",
+   "context/reports/REVIEW-1143.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/6873.md",
+   "jobs/ctx/6875.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B078.md": [
+    122958,
+    125603
+   ],
+   "REVIEW-1143.md": [
+    0,
+    1259
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "12 gaps closed B078/B079a/B082d/B083 plan-ready, REVIEW 1797-1801 yes x5, UNITS two-truths, HAND report gate",
+  "enqueued_at": 1797094096.964114
+ },
+ {
+  "job_id": "SYNC-MERGE-1151",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1791.md",
+   "jobs/ctx/1802.md",
+   "jobs/ctx/1804.md",
+   "jobs/ctx/1810.md",
+   "jobs/ctx/1812.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ }
+]

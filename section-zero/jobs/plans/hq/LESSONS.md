@@ -1497,3 +1497,10 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-241 | applied: voice pace speech-only AND sentence gaps both numbers where voice judged, gap<0.6 split no stretch | 11:46 |
 | L-242 | applied: done-unreviewed by front-matter parse (6861/6862/6864/6865), pending 6842/6843/6821, not grep | 11:46 |
 | L-243/L-244 | applied: unique rows 6866-6872 verified empty at fetched head; house pace basis, no second-basis gap | 11:46 |
+
+## Applied-by — Dashboard, L-247/L-248 (2026-12-12 11:49 EST, sz-dash-refresh snapshot 308)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-247 (Teamwork stale0) | applied: output counted from files only (2 REVIEW verdicts rows 6454/6476, jobcommit queued depth 9-10); snapshot push counts 0 | 11:49 |
+| L-247 (Reviews pass-tag) | applied: review verdicts counted CLOSED stamps + score_beat/open_gap_lines, never pass-tag grep (6454: 9 stamps B082d; 6476: 7 stamps B094h/B094f/B094e/B092) | 11:49 |
+| L-248 | not relevant: dashboard opens no HAND gaps; plan_ready scorer 60 vs credited <=20 labelled apart in snapshot 308 | 11:49 |
