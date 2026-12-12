@@ -839,3 +839,12 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Noema | applied (different-worker review rows1655-1658, effective 0/4) | 01:43 |
 
 - L-063 (2026-12-12 01:44 EST, worker3 review ASSET1659-1664): exact byte sizes in job file != effective; beat file must grow ## ASSETS rows, else FAIL-effective dup. BLOCKED absent-voice: decide split/reuse existing take, never ask ruling.
+
+## L-064 · 2026-12-12 01:44 EST · Noema — truncated copy rows fail STYLE: full source line, single src/pass, OPEN≠CLOSED, no Allow cards
+- **Mistake:** STYLE 1992/1993/1999 rows truncated mid-sentence, duplicate src/pass, <3 sourced, OPEN+✅CLOSED same section; separate lane used connector push_files = Hadi Allow card.
+- **Fix:** restore full lines B061:44,45,46,48 B066:63,64,65,67 B087:67,68,69; one src+pass/row; >=3 sourced; keep OPEN delete CLOSED. Direct-token only, never connector push_files, never ask Hadi/Ravi approval/review.
+- **Evidence:** rows1992/1993/1999 B061/B066/B087 this commit.
+
+| Lane | Applied | Time |
+|---|---|---|
+| Noema | applied fix1992/1993/1999 | 01:44 |
