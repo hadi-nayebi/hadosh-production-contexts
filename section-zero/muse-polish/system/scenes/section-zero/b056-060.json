@@ -21,6 +21,10 @@
      {
       "layer": "b056-void",
       "why": "computer void background (ATOM-B056-1)"
+     },
+     {
+      "layer": "b056-fan",
+      "why": "LAYER-B056-2 main assets: held 13-arrow fan end-on round the shared origin, the pose the cut's look-back settles in (B056.md EVENTS CTX-C-B056, cut 366.9-370.9; notes.py:19 shot 51 registered projection around the mean); copies of b057-fan rays/origin so B057 inherits it unchanged (b056-060.style.md rule 1)"
      }
     ]
    },
@@ -1116,6 +1120,491 @@
      367.689354
     ],
     "why": "ATOM-B056-1: computer void under B056 (render.py:197-207 shot '51' drawn on void; notes.py shot_notes['51']); ARC-8 back to local space (context/B056.md:31 C056-060-1); node clock = film - 2.133333, same window as skel-cap-b056"
+   },
+   {
+    "id": "b056-fan",
+    "type": "group",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     360.832729,
+     367.689354
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       360.832729,
+       0
+      ],
+      [
+       361.132729,
+       1,
+       "smooth"
+      ]
+     ]
+    },
+    "data": {
+     "boats": [
+      "canoe",
+      "kayak",
+      "galleon",
+      "yacht",
+      "runabout",
+      "coracle",
+      "longship",
+      "carrack",
+      "trireme",
+      "speedboat",
+      "houseboat",
+      "hovercraft",
+      "cutter"
+     ],
+     "palette": {
+      "canoe": "#77d4ae",
+      "kayak": "#b6a4fc",
+      "galleon": "#efb26a",
+      "yacht": "#70ceef",
+      "runabout": "#f28ca7",
+      "coracle": "#c4d981",
+      "longship": "#8dacf5",
+      "carrack": "#e9d584",
+      "trireme": "#cba4d4",
+      "speedboat": "#79e0dc",
+      "houseboat": "#efa17e",
+      "hovercraft": "#c9cad2",
+      "cutter": "#bbd180"
+     },
+     "scale_vs_cut": 1.3,
+     "src": "copied from b057-fan (same file): assets-intake/computer/identities.py:6 palette; render.py:197-207 shot 51 registered speed projection; notes.py:19"
+    },
+    "children": [
+     {
+      "id": "b056-ray-canoe",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 547.7 418.3 M 557.0 403.0 L 547.7 418.3 L 565.5 416.5 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#77d4ae",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#77d4ae"
+       }
+      },
+      "why": "13-arrow local fan ray 'canoe', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-canoe (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+     },
+     {
+      "id": "b056-ray-kayak",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 519.7 379.5 M 534.2 369.1 L 519.7 379.5 L 536.8 384.9 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#b6a4fc",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#b6a4fc"
+       }
+      },
+      "why": "13-arrow local fan ray 'kayak', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-kayak (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+     },
+     {
+      "id": "b056-ray-galleon",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 843.8 382.4 M 827.0 388.6 L 843.8 382.4 L 828.8 372.7 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#efb26a",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#efb26a"
+       }
+      },
+      "why": "13-arrow local fan ray 'galleon', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-galleon (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+     },
+     {
+      "id": "b056-ray-yacht",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 697.6 319.5 M 689.1 335.3 L 697.6 319.5 L 679.9 322.2 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#70ceef",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#70ceef"
+       }
+      },
+      "why": "13-arrow local fan ray 'yacht', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-yacht (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+     },
+     {
+      "id": "b056-ray-runabout",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 411.1 227.7 M 428.9 228.7 L 411.1 227.7 L 420.9 242.6 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#f28ca7",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#f28ca7"
+       }
+      },
+      "why": "13-arrow local fan ray 'runabout', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-runabout (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+     },
+     {
+      "id": "b056-ray-coracle",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 539.8 441.0 M 547.3 424.7 L 539.8 441.0 L 557.3 437.1 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#c4d981",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#c4d981"
+       }
+      },
+      "why": "13-arrow local fan ray 'coracle', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-coracle (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+     },
+     {
+      "id": "b056-ray-longship",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 741.5 327.9 M 728.7 340.3 L 741.5 327.9 L 723.9 325.1 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#8dacf5",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#8dacf5"
+       }
+      },
+      "why": "13-arrow local fan ray 'longship', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-longship (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+     },
+     {
+      "id": "b056-ray-carrack",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 873.1 418.2 M 855.6 422.0 L 873.1 418.2 L 859.5 406.5 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#e9d584",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#e9d584"
+       }
+      },
+      "why": "13-arrow local fan ray 'carrack', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-carrack (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+     },
+     {
+      "id": "b056-ray-trireme",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 808.1 297.7 M 795.9 310.7 L 808.1 297.7 L 790.4 295.7 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#cba4d4",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#cba4d4"
+       }
+      },
+      "why": "13-arrow local fan ray 'trireme', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-trireme (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+     },
+     {
+      "id": "b056-ray-speedboat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 560.0 202.7 M 574.4 213.4 L 560.0 202.7 L 560.1 220.6 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#79e0dc",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#79e0dc"
+       }
+      },
+      "why": "13-arrow local fan ray 'speedboat', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-speedboat (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+     },
+     {
+      "id": "b056-ray-houseboat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 569.7 519.9 M 568.8 502.0 L 569.7 519.9 L 583.4 508.5 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#efa17e",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#efa17e"
+       }
+      },
+      "why": "13-arrow local fan ray 'houseboat', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-houseboat (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+     },
+     {
+      "id": "b056-ray-hovercraft",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 632.1 229.2 M 641.1 244.7 L 632.1 229.2 L 625.1 245.6 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#c9cad2",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#c9cad2"
+       }
+      },
+      "why": "13-arrow local fan ray 'hovercraft', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-hovercraft (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+     },
+     {
+      "id": "b056-ray-cutter",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 575.7 516.0 M 574.4 498.2 L 575.7 516.0 L 589.2 504.3 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#bbd180",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#bbd180"
+       }
+      },
+      "why": "13-arrow local fan ray 'cutter', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-cutter (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+     },
+     {
+      "id": "b056-origin",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 634.5 360 A 5.5 5.5 0 1 0 645.5 360 A 5.5 5.5 0 1 0 634.5 360 Z",
+       "strokes": [],
+       "fill": {
+        "color": "#f8daff"
+       }
+      },
+      "why": "boat_origin dot = shared origin seen end-on down the average (boatness) shaft (render.py:37-38 radius 5.5, MEAN_INK (248,218,255)); the cut's 'pink origin dot' at the centre of the end-on star (B056.md EVENTS, cut 366.9-370.9); identical to b057-origin so B057 inherits it."
+     }
+    ],
+    "why": "LAYER-B056-2 main assets: the 13-arrow local fan the look-back lands on, end-on round the shared origin (B056.md EVENTS CTX-C-B056: cut settles end-on by film ~366.9 and holds a star of about a dozen coloured unlabelled arrows round a pink origin dot to 370.9, no photograph, no labels, no boat names; ChatGPT shot 51 'return to the registered speed projection around the arithmetic mean', assets-intake/computer/notes.py:19, render.py:197-207). Rays and origin are copies of b057-fan's rays/origin (style b056-060 rule 1: one held fan, nothing re-enters), so B057 (fan from film 369.822687) inherits exactly what B056 shows; enlarged x1.3 past the cut's 28%-width fan (style sheet D5). Code-generated paths, no asset files (B056.md asset.arrows-average: no arrow files in intake). No labels/chips/axes (cut label-free; DECIDED PLAN row 6547 labels >=34 px or dropped), no photograph print (B056.md w.photo-not-reshown, render.py:174-179), no wire procession (B053-B055 procession not built, nothing to continue), no pale average shaft drawn: end-on it lies on the view axis and collapses into the origin dot (B056.md handoff-camera 'average ends end-on as small ring at origin'). Opacity 0->1 over 0.3 s only because B055 has no fan node yet. The look-back turn (cut 363.33->366.75, B056.md EVENTS) is row 3213 LAYER-B056-3; it needs this fan as true 3D (space3d) and the root scene currently includes spaces only from b051-055.json (section-zero-b001-035.final.json spaces $include list), so 3213 must add b056-060.json#/spaces there first. Pulses (BOATness average, 'photograph' origin glow cut 367.4-369.4) are row 3214. node clock = film - 2.133333; ARC-8."
    },
    {
     "id": "b058-void",
