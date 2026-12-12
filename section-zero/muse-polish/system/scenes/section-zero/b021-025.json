@@ -72835,8 +72835,8 @@
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
-   "mention": "numbers: \"NUM-bers /n/\" waveform onset 127.810 (observe/PULSE_ONSETS_B021-035.md)",
-   "sync": "peak = at + attack = 127.790, -20 ms vs onset"
+   "mention": "numbers: second \"two NUM-bers\" /n/ nasal onset 127.380 on playing take ravi-b021 (hadi line-b021 held; ravi plays in MIXED + RAVI ONLY) @123.5151, onset 3.865 s ±10 ms (row 6204; was 127.810 on hadi take)",
+   "sync": "peak = at + attack = 127.360, -20 ms vs onset (row 6208, at +0.035); Hadi take: re-measure on swap"
   },
   "pulse-galleon-b024": {
    "type": "pulse",
@@ -72867,7 +72867,7 @@
   }
  },
  "cues": {
-  "say-numbers-b021": 127.175,
+  "say-numbers-b021": 127.21,
   "say-galleon-b024": 149.954,
   "say-yacht-b025": 157.6008,
   "say-galleon-b022": 131.9076
