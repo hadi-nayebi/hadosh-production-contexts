@@ -14,6 +14,8 @@ a beat time or the duration changes; `--check` fails when the stored edits are s
                  the clip's voice onset (clip start + onset_s, measured from the wav) and the running grid restarts there;
                  the edit gets cue {out_from, in_s, clip, onset_s}: the outgoing segment fades (equal-power) from its last
                  own downbeat >= cue.min_fade_beats before the hit to 0 at the hit (film-music cue edit, MUSIC-EXT §0.3),
+                 + "tail_join": true (opt-in, default off) -> the bar choice before the cue counts the bars the outgoing
+                 still plays through its fade, so the heard join is (last fading bar -> bar) (no bar replayed under the fade),
     "cue":      {"min_fade_beats": 1, "in_s": 0.01}   cue-edit fade rules (incoming in_s fade centred on its downbeat),
     "ending":   {"bars": [69, 74], "why": "..."}   last segment; placed so its closing downbeat is the first one
                  at or after the film end,
@@ -84,7 +86,7 @@ def jcost(x, y):
 def cue_cost(x, y):                           # into an anchor (a cue change, longer crossfade): the new cue starts its
     return F['jump'] + F['cue_seam_weight'] * (1 - seam(x, y))   # own phrase, the outgoing one may stop on any bar line
 
-def fill(first, n, nxt):
+def fill(first, n, nxt, tail=0):
     """play n bars starting with bar `first`, then jump/continue to bar `nxt`; returns list of bars.
     prefer_late: a jump at step i of n costs prefer_late*(1 - i/n) extra, so needed repeats sit late in the stretch
     and the music the viewer already knows (approved earlier beats) plays straight."""
@@ -101,9 +103,9 @@ def fill(first, n, nxt):
                 c = c0 + jcost(x, y) + F['prefer_late'] * (1 - i / n)
                 if c < C[i][x]: C[i][x] = c; Pp[(i, x)] = y
     best, by = INF, None
-    for y in range(lo, hi + 1):
-        if C[n - 1][y] >= INF: continue
-        c = C[n - 1][y] + (0 if nxt == y + 1 else cue_cost(nxt, y))
+    for y in range(lo, hi + 1 - tail):            # tail > 0 (cue.tail_join): the outgoing plays on y+1..y+tail through
+        if C[n - 1][y] >= INF: continue           # its fade, so the join the ear hears is (y+tail -> nxt), not (y -> nxt)
+        c = C[n - 1][y] + (0 if nxt == y + tail + 1 else cue_cost(nxt, y + tail))
         if c < best: best, by = c, y
     seq = [by]; i = n - 1
     while i > 0: by = Pp[(i, by)]; seq.append(by); i -= 1
@@ -146,7 +148,8 @@ seq = []                                     # one score bar per film bar
 for i in range(len(anchors) - 1):
     A, B = anchors[i], anchors[i + 1]
     if B.get('cue_e'):
-        sq = fill(A['bar'], B['j'], B['bar']); sq += [sq[-1] + 1 + i for i in range(B['tail'])]
+        tj = B['tail'] if B['cue'].get('tail_join') else 0   # opt-in per anchor; absent/false = previous behaviour
+        sq = fill(A['bar'], B['j'], B['bar'], tj); sq += [sq[-1] + 1 + i for i in range(B['tail'])]
         if sq[-1] > hi: sys.exit(f"music_fill: cue {B['beat']}: outgoing fade plays on past the last body bar {hi}")
         seq += sq
     else:

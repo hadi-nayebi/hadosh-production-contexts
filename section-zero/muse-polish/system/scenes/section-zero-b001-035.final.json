@@ -15255,7 +15255,15 @@
     {
      "beat": "B095",
      "bar": 45,
-     "why": "SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
+     "why": "SKEL 2026-12-11: U08 story / attention starts the bar-45 section",
+     "cue": {
+      "clip": "voice-b095",
+      "onset_s": 0.271896,
+      "onset_asset": "ravi-b095",
+      "tail_join": true,
+      "measured": "ffmpeg silencedetect noise=-35dB d=0.05 on assets/audio/voice/placeholder-ravi/B095_ravi.wav: speech from file t=0.271896 s (film 718.991576); re-measure if the clip's take changes (e.g. hadi clone)",
+      "tail_join_why": "SKEL-FIX-MUSIC-CUE-TAILJOIN-B095 row6117: without it the fill ends on bar 44, the fading tail plays bar 45 and the cue restarts bar 45 ~3.3 s later (section opener heard twice); tail_join scores the heard join (last fading bar -> 45)."
+     }
     }
    ],
    "ending": {
@@ -15363,7 +15371,7 @@
    {
     "bars": [
      9,
-     37
+     38
     ],
     "at": 615.9527,
     "cue": {
@@ -15380,27 +15388,32 @@
      45,
      62
     ],
-    "at": 718.3151,
-    "xfade_beats": 2,
-    "seam": -0.253,
-    "why": "anchor: bar 45 on B095 (718.470 s, downbeat -0.155 s) - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
+    "at": 718.9916,
+    "cue": {
+     "out_from": 714.7854,
+     "in_s": 0.01,
+     "clip": "voice-b095",
+     "onset_s": 0.271896
+    },
+    "seam": -0.048,
+    "why": "cue: bar 45 downbeat ON voice-b095 voice onset (718.992 s; B095 beat start 718.470); outgoing bar 38 fades from its downbeat 714.785 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
    },
    {
     "bars": [
      69,
      74
     ],
-    "at": 781.8504,
+    "at": 782.5269,
     "xfade_beats": 2,
     "seam": -0.197,
-    "why": "anchor: bar 69 on (end) (802.305 s, downbeat -20.454 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
+    "why": "anchor: bar 69 on (end) (802.305 s, downbeat -19.778 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
    "end_s": 802.305,
-   "closing_downbeat_s": 803.029
+   "closing_downbeat_s": 803.705
   }
  },
  "spaces": {

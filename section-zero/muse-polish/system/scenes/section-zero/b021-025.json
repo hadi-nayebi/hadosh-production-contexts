@@ -72843,8 +72843,8 @@
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
-   "mention": "galleon: \"GAL-leon /g/ burst\" waveform onset 150.597 (observe/PULSE_ONSETS_B021-035.md)",
-   "sync": "peak = at + attack = 150.577, -20 ms vs onset"
+   "mention": "galleon: \"GAL-leon /g/ burst\" waveform onset 150.589 on playing take ravi-b024 (MIXED + RAVI ONLY) @147.1262, burst 3.463 s ±10 ms (row 6144; was 150.597 on hadi line-b024)",
+   "sync": "peak = at + attack = 150.569, -20 ms vs onset; Hadi take: re-measure on swap"
   },
   "pulse-yacht-b025": {
    "type": "pulse",
@@ -72852,8 +72852,8 @@
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
-   "mention": "B025: \"yacht\" /j/ waveform onset 158.380 (observe/PULSE_ONSETS_B021-035.md)",
-   "sync": "peak = at + attack = 158.360, -20 ms vs onset"
+   "mention": "B025: \"yacht\" /j/ waveform onset 158.236 on playing take ravi-b025 (MIXED + RAVI ONLY) @153.0358, palatal F2 onset 5.200 s ±20 ms (row 6144; was 158.380 on hadi line-b025)",
+   "sync": "peak = at + attack = 158.2158, -20 ms vs onset; Hadi take: re-measure on swap"
   },
   "pulse-galleon-b022": {
    "type": "pulse",
@@ -72867,8 +72867,8 @@
  },
  "cues": {
   "say-numbers-b021": 127.64,
-  "say-galleon-b024": 150.427,
-  "say-yacht-b025": 158.21,
+  "say-galleon-b024": 150.419,
+  "say-yacht-b025": 158.0658,
   "say-galleon-b022": 131.94
  },
  "tracks": {},
