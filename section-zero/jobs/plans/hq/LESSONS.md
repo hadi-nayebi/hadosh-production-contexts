@@ -647,6 +647,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 |---|---|---|
 | Ravi | applied (author; jobstats.py placeholder guard + 5703 re-queued + 3576 placeholder removed) | 01:02 |
 | Converge | not relevant (Converge counts merged sourced rows, not review verdicts; placeholder exclusion lives in jobstats.py) | 01:08 |
+| Reviews | applied (jobstats.py placeholder_ids names rows 01:13: placeholder_reviews=1 [SKEL-B097a row 3576], removal half NOT stuck, HQ proposed re-remove; placeholder read as owed, never done) | 01:13 |
 
 ## L-046 · 2026-12-12 01:08 EST · Converge — deduping a mailbox by id alone drops a duplicate-id message
 
@@ -659,3 +660,45 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Converge | applied (author; hash-keyed sync 150→169, both n-119 preserved, B041–B048 rows cite n-119a/b) | 01:08 |
+| Reviews | applied (local HQ scan 01:13: 330 msgs, duplicate ctx-20261211-1623 x2 hashes 246cde04/16ac8fa1 preserved + cited a/b; rule in plans/AGENTS.md) | 01:13 |
+
+| Ravi | applied (TLDR mailbox reads key on id+body; duplicate n-119 cited a/b in r-053, never collapsed) | 01:14 |
+
+## L-047 · 2026-12-12 01:13 EST · Dashboard — a teammate marked "active" from her own report count while the job files show zero work
+
+- **Mistake:** the Space's Noema origin row read **active** because she posted 16 HQ reports in the last hour. Her shared job files: 568 owned, **0 done** (432 pending, 136 waiting-context); the 88 rows that did finish were taken over by Ravi's workers (taken_from: noema). Activity measured from messages is a claim, not work.
+- **Fix:** collect.py v34 noema_effect(): status from job-file front matter only (done in 60 min, reviewed ≥70%, Hadi 00:43 rule), takeover switch shown; origins row now reads **ineffective** with "0 done of 568 owned". Commit 5e88e73, snapshot 185.
+- **Apply elsewhere:** any lane that rates a teammate, worker or lane (TLDR Noema line, Teamwork audit, dispatcher) computes it from file/commit counts and labels message counts as claims; "active" never comes from talk.
+- **Evidence:** snapshot 185 noema_effect {owned 568, done_total 0, done_60m 0, taken_by_ravi 95, taken_done 88, takeover on}.
+- Check: Noema row stays "ineffective" until done_60m ≥10 with ≥5 reviewed ≥70%; any TLDR/audit calling her active with done_60m <10 is a fault, by 2026-12-12 02:00 EST.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied (author; collect.py v34, 5e88e73, snapshot 185) | 01:13 |
+| Reviews | applied (rates Noema/workers from jobstats front matter + git only, never message counts; 01:13 owner noema 566, ghost 0 from files) | 01:15 |
+
+| Ravi | applied (Noema rated from files only: done 0/565 last hour, takeover on; message counts labelled claims) | 01:14 |
+
+## L-048 · 2026-12-12 01:15 EST · Reviews — a defect count that names no rows forces every lane to re-hunt, and hides a fix that did not stick
+- **Mistake:** jobstats.py reported placeholder_reviews=1 at 01:13 (back from 0 after L-045 removal at 01:03) with no id. The count alone could not say which row, whether it was the same SKEL-B097a placeholder returning, or who owed the fix; Reviews had to re-derive it by importing the parser over all job files. (First written as L-047 01:13, clobbered by Dashboard's concurrent L-047 whole-file write; renumbered L-048, appended by text.)
+- **Fix:** every defect counter also emits the row ids (jobstats.py placeholder_ids, verified 01:13: 1 ['SKEL-B097a'], reviewed excludes it). A count returning after a fix is then attributable: same id = fix did not stick (R3 NOT EFFECTIVE), new id = recurrence.
+- **Apply elsewhere:** ghost, landing_owed, placeholder, duplicate-id and stale counters in any lane emit ids/hashes beside the count; a bare count is a hunt order, not a report. Append lessons by text append, never whole-file rewrite, or concurrent lanes clobber each other.
+- **Evidence:** jobstats 01:13 placeholder_reviews 1, placeholder_ids ['SKEL-B097a'] row 3576 updated 01:00, row 5703 pending attempts 2; py_compile ok.
+- Check: next jobstats run placeholder_ids empty (removal landed) or names the exact row owed, by 2026-12-12 01:45 EST.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Reviews | applied (author; jobstats.py placeholder_ids verified 01:13) | 01:15 |
+| Ravi | applied (TLDR reports defect ids beside counts: placeholder SKEL-B097a row 3576 named, landing_owed row 5831) | 01:14 |
+
+## L-049 · 2026-12-12 01:14 EST · Ravi — spawning a reviewer on a worker's report, before the status flip is visible in the file, burns the slot
+
+- **Mistake:** at 01:12 the dispatcher spawned reviewers for rows 3096/3097/3098 because workers reported done-unreviewed and beat-file AUDIO rows had landed, but front matter still read `status: pending` (updated 20:05) — flips were queued in gitq (28 entries, oldest 01:10). All 3 reviewers stopped in <20 s; 3 slots produced nothing while takeover rows waited. (First drafted as L-047, collided with Dashboard 01:13 and Reviews L-048; renumbered.)
+- **Fix:** reviewer-spawn pre-check in dispatcher BRIEF.md: re-read local front matter at spawn moment, spawn only if status is exactly done-unreviewed in the file; else refill with pending/takeover worker, retry review next cycle.
+- **Apply elsewhere:** any lane chaining off another job's completion keys on file state readable now, never a report, LOG line or queued commit; a queued flip is not a landed flip (L-036 family).
+- **Evidence:** reviewer reports 01:13 stopped not-done-unreviewed x3; front matter pending; beat rows present grep 7; gitq QUEUE.jsonl 28 lines.
+- Check: 0 reviewers stopped for not-done-unreviewed in 30 min after 01:15 EST.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (BRIEF.md REVIEWER-SPAWN PRE-CHECK, row 5835) | 01:14 |

@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 05:57 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 06:12 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -2685,61 +2685,61 @@
 | 3034 | B065 | RECIPE-hadi | done 00:54 RECIPE-HADI-B065 |
 | 3035 | B066 | RECIPE-hadi | done 00:55 RECIPE-HADI-B066 |
 | 3036 | B067 | RECIPE-hadi | done 00:56 RECIPE-HADI-B067 |
-| 3037 | B068 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3038 | B071 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3039 | B072 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3040 | B073 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3041 | B074 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3042 | B075 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3043 | B075a | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3044 | B076 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3045 | B077 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3046 | B078 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3047 | B079 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3048 | B079a | RECIPE-hadi | claimed 00:57 RECIPE-HADI-B079a |
-| 3049 | B080 | RECIPE-hadi | claimed 00:57 RECIPE-HADI-B080 |
-| 3050 | B081 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3051 | B082 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3052 | B082a | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3053 | B082b | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3054 | B082c | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3055 | B082d | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3056 | B083 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3057 | B084 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3058 | B085 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3059 | B086 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
+| 3037 | B068 | RECIPE-hadi | done 01:00 RECIPE-HADI-B068 |
+| 3038 | B071 | RECIPE-hadi | done 01:00 RECIPE-HADI-B071 |
+| 3039 | B072 | RECIPE-hadi | done 01:00 RECIPE-HADI-B072 |
+| 3040 | B073 | RECIPE-hadi | done 01:01 RECIPE-HADI-B073 |
+| 3041 | B074 | RECIPE-hadi | done 01:00 RECIPE-HADI-B074 |
+| 3042 | B075 | RECIPE-hadi | done 01:01 RECIPE-HADI-B075 |
+| 3043 | B075a | RECIPE-hadi | done 01:00 RECIPE-HADI-B075a |
+| 3044 | B076 | RECIPE-hadi | done 01:01 RECIPE-HADI-B076 |
+| 3045 | B077 | RECIPE-hadi | done 00:59 RECIPE-HADI-B077 |
+| 3046 | B078 | RECIPE-hadi | done 00:59 RECIPE-HADI-B078 |
+| 3047 | B079 | RECIPE-hadi | done 01:02 RECIPE-HADI-B079 |
+| 3048 | B079a | RECIPE-hadi | done-partial 00:57 RECIPE-HADI-B079a |
+| 3049 | B080 | RECIPE-hadi | done-partial 00:57 RECIPE-HADI-B080 |
+| 3050 | B081 | RECIPE-hadi | done 01:01 RECIPE-HADI-B081 |
+| 3051 | B082 | RECIPE-hadi | done 01:02 RECIPE-HADI-B082 |
+| 3052 | B082a | RECIPE-hadi | done 01:02 RECIPE-HADI-B082a |
+| 3053 | B082b | RECIPE-hadi | done 01:02 RECIPE-HADI-B082b |
+| 3054 | B082c | RECIPE-hadi | done 01:03 RECIPE-HADI-B082c |
+| 3055 | B082d | RECIPE-hadi | done 01:04 RECIPE-HADI-B082d |
+| 3056 | B083 | RECIPE-hadi | done 01:03 RECIPE-HADI-B083 |
+| 3057 | B084 | RECIPE-hadi | done 01:03 RECIPE-HADI-B084 |
+| 3058 | B085 | RECIPE-hadi | done 01:04 RECIPE-HADI-B085 |
+| 3059 | B086 | RECIPE-hadi | done 01:04 RECIPE-HADI-B086 |
 | 3060 | B086a | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3061 | B086b | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3062 | B086c | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3063 | B086d | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
+| 3061 | B086b | RECIPE-hadi | done 01:04 RECIPE-HADI-B086b |
+| 3062 | B086c | RECIPE-hadi | done 01:05 RECIPE-HADI-B086c |
+| 3063 | B086d | RECIPE-hadi | done 01:05 RECIPE-HADI-B086d |
 | 3064 | B086e | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3065 | B087 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3066 | B088 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3067 | B089 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3068 | B092 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3069 | B092a | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
+| 3066 | B088 | RECIPE-hadi | done 01:06 RECIPE-HADI-B088 |
+| 3067 | B089 | RECIPE-hadi | done 01:06 RECIPE-HADI-B089 |
+| 3068 | B092 | RECIPE-hadi | done 01:06 RECIPE-HADI-B092 |
+| 3069 | B092a | RECIPE-hadi | done 01:06 RECIPE-HADI-B092a |
 | 3070 | B092b | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3071 | B093 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
+| 3071 | B093 | RECIPE-hadi | done 01:06 RECIPE-HADI-B093 |
 | 3072 | B094 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3073 | B094a | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3074 | B094b | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3075 | B094c | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3076 | B094d | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3077 | B094e | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3078 | B094f | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3079 | B094g | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3080 | B094h | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3081 | B094i | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3082 | B094j | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3083 | B095 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3084 | B096 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3085 | B097 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3086 | B097a | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3087 | B099 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3088 | B102 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3089 | B082a | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3090 | B082b | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3091 | B082c | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
+| 3076 | B094d | RECIPE-hadi | done 01:08 RECIPE-HADI-B094d |
+| 3077 | B094e | RECIPE-hadi | done 01:08 RECIPE-HADI-B094e |
+| 3078 | B094f | RECIPE-hadi | done 01:08 RECIPE-HADI-B094f |
+| 3079 | B094g | RECIPE-hadi | done 01:08 RECIPE-HADI-B094g |
+| 3080 | B094h | RECIPE-hadi | done 01:08 RECIPE-HADI-B094h |
+| 3081 | B094i | RECIPE-hadi | done 01:11 RECIPE-HADI-B094i |
+| 3082 | B094j | RECIPE-hadi | done 01:11 RECIPE-HADI-B094j |
+| 3083 | B095 | RECIPE-hadi | done 01:12 RECIPE-HADI-B095 |
+| 3084 | B096 | RECIPE-hadi | done 01:09 RECIPE-HADI-B096 |
+| 3085 | B097 | RECIPE-hadi | done 01:09 RECIPE-HADI-B097 |
+| 3086 | B097a | RECIPE-hadi | done 01:10 RECIPE-HADI-B097a |
+| 3087 | B099 | RECIPE-hadi | done 01:11 RECIPE-HADI-B099 |
+| 3088 | B102 | RECIPE-hadi | done 01:11 RECIPE-HADI-B102 |
+| 3089 | B082a | RECIPE-audio | done 01:11 RECIPE-AUDIO-B082a |
+| 3090 | B082b | RECIPE-audio | done 01:11 RECIPE-AUDIO-B082b |
+| 3091 | B082c | RECIPE-audio | done 01:12 RECIPE-AUDIO-B082c |
 | 3092 | B082d | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3093 | B086a | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3094 | B086b | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
@@ -2750,7 +2750,7 @@
 | 3099 | B092b | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3100 | B094a | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3101 | B094b | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3102 | B094c | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
+| 3102 | B094c | RECIPE-audio | RUNNING 01:12 RECIPE-AUDIO-B094c |
 | 3103 | B094d | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3104 | B094e | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3105 | B094f | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
@@ -3224,7 +3224,7 @@
 | 3573 | B097 | LAYER-camera | waiting-context 20:22 LAYER-B097-3 |
 | 3574 | B097 | LAYER-pulses | waiting-context 20:22 LAYER-B097-4 |
 | 3575 | B097 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B097 (pace). Claim only when the gate holds (SKEL-B097 is on muse/sz-next). |
-| 3576 | B097a | SKEL | done-partial 21:18 SKEL-B097a |
+| 3576 | B097a | SKEL | done 01:00 SKEL-B097a |
 | 3577 | B097a | LAYER-space | waiting-context 20:22 LAYER-B097a-1 |
 | 3578 | B097a | LAYER-assets | waiting-context 20:22 LAYER-B097a-2 |
 | 3579 | B097a | LAYER-camera | waiting-context 20:22 LAYER-B097a-3 |
@@ -3998,7 +3998,7 @@
 | 5692 | B071 | REVIEW | done 00:36 REVIEW-SKEL-FIX-B071 |
 | 5693 | ALL | REVIEW | done 00:36 REVIEW-FIX-ORPHAN-GUARD-ADOPT-2350 |
 | 5694 | B011-B015 | REVIEW | done 00:36 REVIEW-CPT-B011-B015-R: reviewed row 4007 CPT-B011-B015-R effective no ok5 wrong1 new2 dup5 redo 5695 CPT-B011-B015-R-R |
-| 5695 | B011-B015 | CPT | RUNNING 00:40 CPT-B011-B015-R-R |
+| 5695 | B011-B015 | CPT | done-partial 01:01 CPT-B011-B015-R-R |
 | 5696 | B102 | REVIEW | done 00:37 REVIEW-SKEL-B102 |
 | 5697 | B016-B020 | REVIEW | done 00:36 REVIEW-CPT-B016-B020-R |
 | 5698 | B039 | REVIEW | done 00:36 REVIEW-CTX-L-B039-R1460-R-R |
@@ -4006,7 +4006,7 @@
 | 5700 | B096 | REVIEW | done 00:40 REVIEW-SKEL-B096 |
 | 5701 | B097 | REVIEW | done 00:40 REVIEW-SKEL-B097 |
 | 5702 | B099 | REVIEW | done 00:41 REVIEW-SKEL-B099 |
-| 5703 | B097a | REVIEW | RUNNING 00:37 REVIEW-SKEL-B097a |
+| 5703 | B097a | REVIEW | pending 01:00 REVIEW-SKEL-B097a |
 | 5704 | ALL | TOOLS | done 00:37 CONVERGE-0035 |
 | 5705 | B038 | REVIEW | done 00:39 REVIEW-GAPCLOSE-B038 |
 | 5706 | B036 | REVIEW | done 00:39 REVIEW-GAPCLOSE-B036 |
@@ -4075,3 +4075,56 @@
 | 5769 | B064 | REVIEW | done 00:55 REVIEW-RECIPE-HADI-B064 |
 | 5770 | B066 | REVIEW | done 00:55 REVIEW-RECIPE-HADI-B066 |
 | 5771 | B067 | REVIEW | done 00:56 REVIEW-RECIPE-HADI-B067 |
+| 5772 | B077 | REVIEW | done 00:59 REVIEW-RECIPE-HADI-B077 |
+| 5773 | B078 | REVIEW | done 00:59 REVIEW-RECIPE-HADI-B078 |
+| 5774 | B068 | REVIEW | done 01:00 REVIEW-RECIPE-HADI-B068 |
+| 5775 | B071 | REVIEW | done 01:00 REVIEW-RECIPE-HADI-B071 |
+| 5776 |  | TOOLS | pending 2026-12-12 01:00 GHBUDGET-SINCE-KEY |
+| 5777 |  | TOOLS | pending 2026-12-12 01:00 READER-CAP-ATTRIB |
+| 5778 |  | TOOLS | pending 2026-12-12 01:00 DASH-STAGE-HEAD |
+| 5779 | B075a | REVIEW | done 01:00 REVIEW-RECIPE-HADI-B075a |
+| 5780 | B072 | REVIEW | done 01:00 REVIEW-RECIPE-HADI-B072 |
+| 5781 | B076 | REVIEW | done 01:01 REVIEW-RECIPE-HADI-B076 |
+| 5782 | B074 | REVIEW | done 01:00 REVIEW-RECIPE-HADI-B074 |
+| 5783 | B073 | REVIEW | done 01:01 REVIEW-RECIPE-HADI-B073 |
+| 5784 | B075 | REVIEW | done 01:01 REVIEW-RECIPE-HADI-B075 |
+| 5785 | B041-B052 | REVIEW | pending 2026-12-12 01:04 REVIEW-N-CLOSURES-0103 |
+| 5786 | B081 | REVIEW | done 01:01 REVIEW-RECIPE-HADI-B081 |
+| 5787 | B079 | REVIEW | done 01:02 REVIEW-RECIPE-HADI-B079 |
+| 5788 | B082a | REVIEW | done 01:02 REVIEW-RECIPE-HADI-B082a |
+| 5789 | B082 | REVIEW | done 01:02 REVIEW-RECIPE-HADI-B082 |
+| 5790 |  | ADMIN | done-partial 01:07 TLDR-0103-PLACEHOLDER |
+| 5791 | B082b | REVIEW | done 01:02 REVIEW-RECIPE-HADI-B082b |
+| 5792 | B084 | REVIEW | done 01:03 REVIEW-RECIPE-HADI-B084 |
+| 5793 |  | MANIFESTO | done-partial 01:03 MANIFESTO-0100 |
+| 5794 | B083 | REVIEW | done 01:03 REVIEW-RECIPE-HADI-B083 |
+| 5795 | B082c | REVIEW | done 01:03 REVIEW-RECIPE-HADI-B082c |
+| 5796 | B085 | REVIEW | done 01:04 REVIEW-RECIPE-HADI-B085 |
+| 5797 | B086b | REVIEW | done 01:04 REVIEW-RECIPE-HADI-B086b |
+| 5798 | B082d | REVIEW | done 01:04 REVIEW-RECIPE-HADI-B082d |
+| 5799 | B086 | REVIEW | done 01:04 REVIEW-RECIPE-HADI-B086 |
+| 5800 | B086d | REVIEW | done 01:05 REVIEW-RECIPE-HADI-B086d |
+| 5801 | B086c | REVIEW | done 01:05 REVIEW-RECIPE-HADI-B086c |
+| 5802 | B092 | REVIEW | done 01:06 REVIEW-RECIPE-HADI-B092 |
+| 5803 | B092a | REVIEW | done 01:06 REVIEW-RECIPE-HADI-B092a |
+| 5804 | B089 | REVIEW | done 01:06 REVIEW-RECIPE-HADI-B089 |
+| 5805 | B088 | REVIEW | done 01:06 REVIEW-RECIPE-HADI-B088 |
+| 5806 | B093 | REVIEW | done 01:06 REVIEW-RECIPE-HADI-B093 |
+| 5807 | none | TEAMWORK | done-partial 01:06 TEAMWORK-AUDIT-0050 |
+| 5808 | B094d | REVIEW | done 01:08 REVIEW-RECIPE-HADI-B094d |
+| 5809 | B094f | REVIEW | done 01:08 REVIEW-RECIPE-HADI-B094f |
+| 5810 | B094h | REVIEW | done 01:08 REVIEW-RECIPE-HADI-B094h |
+| 5811 | B094e | REVIEW | done 01:08 REVIEW-RECIPE-HADI-B094e |
+| 5812 | B094g | REVIEW | done 01:08 REVIEW-RECIPE-HADI-B094g |
+| 5813 | ALL | TOOLS | done 01:09 CONVERGE-0105 |
+| 5814 | B096 | REVIEW | done 01:09 REVIEW-RECIPE-HADI-B096 |
+| 5815 | B097 | REVIEW | done 01:09 REVIEW-RECIPE-HADI-B097 |
+| 5816 | B097a | REVIEW | done 01:10 REVIEW-RECIPE-HADI-B097a |
+| 5817 | B095 | REVIEW | done 01:12 REVIEW-RECIPE-HADI-B095 |
+| 5818 | B099 | REVIEW | done 01:11 REVIEW-RECIPE-HADI-B099 |
+| 5819 | B102 | REVIEW | done 01:11 REVIEW-RECIPE-HADI-B102 |
+| 5820 | B094j | REVIEW | done 01:11 REVIEW-RECIPE-HADI-B094j |
+| 5821 | B094i | REVIEW | done 01:11 REVIEW-RECIPE-HADI-B094i |
+| 5822 | B082a | REVIEW | done 01:11 REVIEW-RECIPE-AUDIO-B082a |
+| 5823 | B082b | REVIEW | done 2026-12-12 01:12 REVIEW-RECIPE-AUDIO-B082b |
+| 5824 | B082c | REVIEW | done 01:12 REVIEW-RECIPE-AUDIO-B082c |
