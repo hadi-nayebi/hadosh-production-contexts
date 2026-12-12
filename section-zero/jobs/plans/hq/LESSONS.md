@@ -894,3 +894,6 @@ HAND1764-1781 review FAIL effective 0/18: only B050/B068 have ## HANDOFF section
 
 ## L-073
 HAND1783-1794 (sampled 7) review FAIL effective 0/7: dup 2-7, gaps_closed0, no ## HANDOFF on receiving beats B072-B081; neighbours lines already carried edges. Decisions: B075a insert kept with +5.2s shift; 12-label fan B079a:75 defect, 13 arrows restored. Direct-token only, never connector push_files/Allow card.
+
+## L-074
+ASSET1709-1714-R re-review PASS 6/6 redo gate: ## ASSETS table + beat-specific voice cite + BLOCKED exact/no-borrow decision passes even with 3 boilerplate rows; gaps_closed stays 0 while BLOCKED/new take owed, plan_ready no. Next redo: replace boilerplate with beat picture assets. Direct-token only, never connector push_files/Allow card.
