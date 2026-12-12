@@ -106,6 +106,62 @@
       "why": "LAYER-B054-1 background/space: shared computer void (style sheet b051-055 background row)"
      },
      {
+      "layer": "b054-halo",
+      "why": "LAYER-B054-2 main assets: origin halo at full retreat, radius 24.8 px at the bundle origin"
+     },
+     {
+      "layer": "b054-bundle",
+      "why": "LAYER-B054-2 main assets: held side-view 13-arrow bundle travelling together from the far origin, no labels"
+     },
+     {
+      "layer": "b054-boat-canoe",
+      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
+     },
+     {
+      "layer": "b054-boat-galleon",
+      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
+     },
+     {
+      "layer": "b054-boat-tugboat",
+      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
+     },
+     {
+      "layer": "b054-boat-kayak",
+      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
+     },
+     {
+      "layer": "b054-boat-houseboat",
+      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
+     },
+     {
+      "layer": "b054-boat-trireme",
+      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
+     },
+     {
+      "layer": "b054-boat-ferry",
+      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
+     },
+     {
+      "layer": "b054-boat-coracle",
+      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
+     },
+     {
+      "layer": "b054-boat-yacht",
+      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
+     },
+     {
+      "layer": "b054-boat-cutter",
+      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
+     },
+     {
+      "layer": "b054-boat-longship",
+      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
+     },
+     {
+      "layer": "b054-boat-runabout",
+      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
+     },
+     {
       "layer": "skel-cap-b054",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -971,6 +1027,971 @@
     "why": "LAYER-B054-1: shared computer void under B054 (b051-055.style.md background row: near-black void, inherits b046-050 void background; B054 holds the same wide side-view space, no new camera move, plans/context/B054.md PICTURE/HANDOFF hand-in-state). Same asset + inverse grade as b052-void / b055-void so the void reads continuous across the collection and abuts b055-void exactly at the B054>B055 boundary. Background only: the 13-arrow bundle, wire-boat procession and tips pulse are later LAYER/ATOM rows. node clock = film - 2.133333 (B054 beat window 347.734687-354.663145, same clock as skel-black-b051-055); ARC-6."
    },
    {
+    "id": "b054-halo",
+    "type": "image",
+    "asset": "computer-origin-halo",
+    "box": [
+     184.7,
+     386.0,
+     50,
+     50
+    ],
+    "time": [
+     345.601354,
+     352.529812
+    ],
+    "why": "LAYER-B054-2 main assets: origin halo at full retreat, radius 124*(1-0.8*1)=24.8 px (reveal.py glow + render.py:208), reusing the b052 halo asset scaled to a 50 px box centred on the bundle origin [209.7,411]; the small bright core seen at the origin in cut 352.5. ARC-6 fan then halo (B054.md GAPCLOSE-0345). node clock = film - 2.133333."
+   },
+   {
+    "id": "b054-bundle",
+    "type": "space3d",
+    "space": "b054",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     345.601354,
+     352.529812
+    ],
+    "depthSort": false,
+    "prims": [
+     {
+      "id": "ray54-canoe",
+      "kind": "arrow",
+      "from": "o054",
+      "to": "tip54-canoe",
+      "strokes": [
+       {
+        "color": "#62ae8f",
+        "width": 4,
+        "cap": "butt"
+       },
+       {
+        "color": "#84ebc1",
+        "width": 1.8,
+        "cap": "butt",
+        "dy": -1
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 14,
+       "width": 10,
+       "fill": "#7ddfb7"
+      }
+     },
+     {
+      "id": "ray54-kayak",
+      "kind": "arrow",
+      "from": "o054",
+      "to": "tip54-kayak",
+      "strokes": [
+       {
+        "color": "#9586cf",
+        "width": 4,
+        "cap": "butt"
+       },
+       {
+        "color": "#cab6ff",
+        "width": 1.8,
+        "cap": "butt",
+        "dy": -1
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 14,
+       "width": 10,
+       "fill": "#bfacff"
+      }
+     },
+     {
+      "id": "ray54-galleon",
+      "kind": "arrow",
+      "from": "o054",
+      "to": "tip54-galleon",
+      "strokes": [
+       {
+        "color": "#c49257",
+        "width": 4,
+        "cap": "butt"
+       },
+       {
+        "color": "#ffc676",
+        "width": 1.8,
+        "cap": "butt",
+        "dy": -1
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 14,
+       "width": 10,
+       "fill": "#fbbb6f"
+      }
+     },
+     {
+      "id": "ray54-yacht",
+      "kind": "arrow",
+      "from": "o054",
+      "to": "tip54-yacht",
+      "strokes": [
+       {
+        "color": "#5ca9c4",
+        "width": 4,
+        "cap": "butt"
+       },
+       {
+        "color": "#7ce5ff",
+        "width": 1.8,
+        "cap": "butt",
+        "dy": -1
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 14,
+       "width": 10,
+       "fill": "#76d8fb"
+      }
+     },
+     {
+      "id": "ray54-runabout",
+      "kind": "arrow",
+      "from": "o054",
+      "to": "tip54-runabout",
+      "strokes": [
+       {
+        "color": "#c67389",
+        "width": 4,
+        "cap": "butt"
+       },
+       {
+        "color": "#ff9bb9",
+        "width": 1.8,
+        "cap": "butt",
+        "dy": -1
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 14,
+       "width": 10,
+       "fill": "#fe93af"
+      }
+     },
+     {
+      "id": "ray54-coracle",
+      "kind": "arrow",
+      "from": "o054",
+      "to": "tip54-coracle",
+      "strokes": [
+       {
+        "color": "#a1b26a",
+        "width": 4,
+        "cap": "butt"
+       },
+       {
+        "color": "#daf18f",
+        "width": 1.8,
+        "cap": "butt",
+        "dy": -1
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 14,
+       "width": 10,
+       "fill": "#cee487"
+      }
+     },
+     {
+      "id": "ray54-longship",
+      "kind": "arrow",
+      "from": "o054",
+      "to": "tip54-longship",
+      "strokes": [
+       {
+        "color": "#748dc9",
+        "width": 4,
+        "cap": "butt"
+       },
+       {
+        "color": "#9dbfff",
+        "width": 1.8,
+        "cap": "butt",
+        "dy": -1
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 14,
+       "width": 10,
+       "fill": "#94b5ff"
+      }
+     },
+     {
+      "id": "ray54-carrack",
+      "kind": "arrow",
+      "from": "o054",
+      "to": "tip54-carrack",
+      "strokes": [
+       {
+        "color": "#bfaf6c",
+        "width": 4,
+        "cap": "butt"
+       },
+       {
+        "color": "#ffec93",
+        "width": 1.8,
+        "cap": "butt",
+        "dy": -1
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 14,
+       "width": 10,
+       "fill": "#f5e08b"
+      }
+     },
+     {
+      "id": "ray54-trireme",
+      "kind": "arrow",
+      "from": "o054",
+      "to": "tip54-trireme",
+      "strokes": [
+       {
+        "color": "#a686ae",
+        "width": 4,
+        "cap": "butt"
+       },
+       {
+        "color": "#e1b6eb",
+        "width": 1.8,
+        "cap": "butt",
+        "dy": -1
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 14,
+       "width": 10,
+       "fill": "#d5acdf"
+      }
+     },
+     {
+      "id": "ray54-speedboat",
+      "kind": "arrow",
+      "from": "o054",
+      "to": "tip54-speedboat",
+      "strokes": [
+       {
+        "color": "#63b8b4",
+        "width": 4,
+        "cap": "butt"
+       },
+       {
+        "color": "#86f9f4",
+        "width": 1.8,
+        "cap": "butt",
+        "dy": -1
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 14,
+       "width": 10,
+       "fill": "#7febe7"
+      }
+     },
+     {
+      "id": "ray54-houseboat",
+      "kind": "arrow",
+      "from": "o054",
+      "to": "tip54-houseboat",
+      "strokes": [
+       {
+        "color": "#c48467",
+        "width": 4,
+        "cap": "butt"
+       },
+       {
+        "color": "#ffb38c",
+        "width": 1.8,
+        "cap": "butt",
+        "dy": -1
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 14,
+       "width": 10,
+       "fill": "#fba984"
+      }
+     },
+     {
+      "id": "ray54-hovercraft",
+      "kind": "arrow",
+      "from": "o054",
+      "to": "tip54-hovercraft",
+      "strokes": [
+       {
+        "color": "#a5a6ac",
+        "width": 4,
+        "cap": "butt"
+       },
+       {
+        "color": "#dfe0e9",
+        "width": 1.8,
+        "cap": "butt",
+        "dy": -1
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 14,
+       "width": 10,
+       "fill": "#d3d4dc"
+      }
+     },
+     {
+      "id": "ray54-cutter",
+      "kind": "arrow",
+      "from": "o054",
+      "to": "tip54-cutter",
+      "strokes": [
+       {
+        "color": "#99ab69",
+        "width": 4,
+        "cap": "butt"
+       },
+       {
+        "color": "#d0e88e",
+        "width": 1.8,
+        "cap": "butt",
+        "dy": -1
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 14,
+       "width": 10,
+       "fill": "#c4db86"
+      }
+     },
+     {
+      "id": "core054",
+      "kind": "dots",
+      "names": [
+       "o054"
+      ],
+      "dotPx": 4.7,
+      "fill": "#b1bdab",
+      "at": null
+     }
+    ],
+    "why": "LAYER-B054-2 main assets: the held wide side-view 13-arrow bundle, arrowheads far apart on the tile now travelling closely together from the far origin (B054.md PICTURE/HANDOFF hand-in-state, CONCEPT C051-055-4; ARC-6 fan+halo, arrows bent-looking but straight, continuing together). Identity palette + arrow shading as b052-fan (identities.py:6, render.py:27-35 arrow()) at intake side-view width w=3.6 (render.py shaft width 5-1.4 at full travel) -> 4 px stroke, 14x10 heads, matching cut 352.5 thin bundle (not the 10 px head-on fan width: 13 shafts overlap here). No labels, no average/boatness arrow (that grows in B055 only, B054.md GAPCLOSE-1040/1305), no pulse (row 3202), no camera move (row 3201). On screen from beat start, 0.25 s before speech onset film 347.985, and in the cut it is already on screen from B053. node clock = film - 2.133333; ARC-6."
+   },
+   {
+    "id": "b054-boat-canoe",
+    "type": "image",
+    "asset": "b054-fleet-canoe",
+    "box": [
+     0,
+     76,
+     210,
+     105
+    ],
+    "time": [
+     345.601354,
+     352.529812
+    ],
+    "tracks": {
+     "x": [
+      [
+       345.601354,
+       127.8
+      ],
+      [
+       352.529812,
+       -1126.2,
+       "linear"
+      ]
+     ],
+     "opacity": [
+      [
+       345.601354,
+       1.0
+      ],
+      [
+       346.533951,
+       1,
+       "linear"
+      ],
+      [
+       347.467652,
+       0.15,
+       "linear"
+      ],
+      [
+       352.529812,
+       0.15,
+       "linear"
+      ]
+     ]
+    },
+    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
+   },
+   {
+    "id": "b054-boat-galleon",
+    "type": "image",
+    "asset": "b054-fleet-galleon",
+    "box": [
+     0,
+     76,
+     210,
+     105
+    ],
+    "time": [
+     345.601354,
+     352.529812
+    ],
+    "tracks": {
+     "x": [
+      [
+       345.601354,
+       337.8
+      ],
+      [
+       352.529812,
+       -916.2,
+       "linear"
+      ]
+     ],
+     "opacity": [
+      [
+       345.601354,
+       1.0
+      ],
+      [
+       347.694172,
+       1,
+       "linear"
+      ],
+      [
+       348.627873,
+       0.15,
+       "linear"
+      ],
+      [
+       352.529812,
+       0.15,
+       "linear"
+      ]
+     ]
+    },
+    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
+   },
+   {
+    "id": "b054-boat-tugboat",
+    "type": "image",
+    "asset": "b054-fleet-tugboat",
+    "box": [
+     0,
+     76,
+     210,
+     105
+    ],
+    "time": [
+     345.601354,
+     352.529812
+    ],
+    "tracks": {
+     "x": [
+      [
+       345.601354,
+       547.8
+      ],
+      [
+       352.529812,
+       -706.2,
+       "linear"
+      ]
+     ],
+     "opacity": [
+      [
+       345.601354,
+       1.0
+      ],
+      [
+       348.854393,
+       1,
+       "linear"
+      ],
+      [
+       349.788094,
+       0.15,
+       "linear"
+      ],
+      [
+       352.529812,
+       0.15,
+       "linear"
+      ]
+     ]
+    },
+    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
+   },
+   {
+    "id": "b054-boat-kayak",
+    "type": "image",
+    "asset": "b054-fleet-kayak",
+    "box": [
+     0,
+     76,
+     210,
+     105
+    ],
+    "time": [
+     345.601354,
+     352.529812
+    ],
+    "tracks": {
+     "x": [
+      [
+       345.601354,
+       757.8
+      ],
+      [
+       352.529812,
+       -496.2,
+       "linear"
+      ]
+     ],
+     "opacity": [
+      [
+       345.601354,
+       1.0
+      ],
+      [
+       350.014614,
+       1,
+       "linear"
+      ],
+      [
+       350.948315,
+       0.15,
+       "linear"
+      ],
+      [
+       352.529812,
+       0.15,
+       "linear"
+      ]
+     ]
+    },
+    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
+   },
+   {
+    "id": "b054-boat-houseboat",
+    "type": "image",
+    "asset": "b054-fleet-houseboat",
+    "box": [
+     0,
+     76,
+     210,
+     105
+    ],
+    "time": [
+     345.601354,
+     352.529812
+    ],
+    "tracks": {
+     "x": [
+      [
+       345.601354,
+       967.8
+      ],
+      [
+       352.529812,
+       -286.2,
+       "linear"
+      ]
+     ],
+     "opacity": [
+      [
+       345.601354,
+       1.0
+      ],
+      [
+       351.174835,
+       1,
+       "linear"
+      ],
+      [
+       352.108536,
+       0.15,
+       "linear"
+      ],
+      [
+       352.529812,
+       0.15,
+       "linear"
+      ]
+     ]
+    },
+    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
+   },
+   {
+    "id": "b054-boat-trireme",
+    "type": "image",
+    "asset": "b054-fleet-trireme",
+    "box": [
+     0,
+     76,
+     210,
+     105
+    ],
+    "time": [
+     345.601354,
+     352.529812
+    ],
+    "tracks": {
+     "x": [
+      [
+       345.601354,
+       1177.8
+      ],
+      [
+       352.529812,
+       -76.2,
+       "linear"
+      ]
+     ],
+     "opacity": [
+      [
+       345.601354,
+       0.15
+      ],
+      [
+       345.970415,
+       1,
+       "linear"
+      ],
+      [
+       352.335056,
+       1,
+       "linear"
+      ],
+      [
+       352.529812,
+       0.45,
+       "linear"
+      ]
+     ]
+    },
+    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
+   },
+   {
+    "id": "b054-boat-ferry",
+    "type": "image",
+    "asset": "b054-fleet-ferry",
+    "box": [
+     0,
+     76,
+     210,
+     105
+    ],
+    "time": [
+     345.601354,
+     352.529812
+    ],
+    "tracks": {
+     "x": [
+      [
+       345.601354,
+       1387.8
+      ],
+      [
+       352.529812,
+       133.8,
+       "linear"
+      ]
+     ],
+     "opacity": [
+      [
+       345.601354,
+       0.15
+      ],
+      [
+       346.196934,
+       0.2,
+       "linear"
+      ],
+      [
+       347.130636,
+       1,
+       "linear"
+      ],
+      [
+       352.529812,
+       1.0,
+       "linear"
+      ]
+     ]
+    },
+    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
+   },
+   {
+    "id": "b054-boat-coracle",
+    "type": "image",
+    "asset": "b054-fleet-coracle",
+    "box": [
+     0,
+     76,
+     210,
+     105
+    ],
+    "time": [
+     345.601354,
+     352.529812
+    ],
+    "tracks": {
+     "x": [
+      [
+       345.601354,
+       1597.8
+      ],
+      [
+       352.529812,
+       343.8,
+       "linear"
+      ]
+     ],
+     "opacity": [
+      [
+       345.601354,
+       0.15
+      ],
+      [
+       347.357155,
+       0.2,
+       "linear"
+      ],
+      [
+       348.290857,
+       1,
+       "linear"
+      ],
+      [
+       352.529812,
+       1.0,
+       "linear"
+      ]
+     ]
+    },
+    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
+   },
+   {
+    "id": "b054-boat-yacht",
+    "type": "image",
+    "asset": "b054-fleet-yacht",
+    "box": [
+     0,
+     76,
+     210,
+     105
+    ],
+    "time": [
+     345.601354,
+     352.529812
+    ],
+    "tracks": {
+     "x": [
+      [
+       345.601354,
+       1807.8
+      ],
+      [
+       352.529812,
+       553.8,
+       "linear"
+      ]
+     ],
+     "opacity": [
+      [
+       345.601354,
+       0.15
+      ],
+      [
+       348.517376,
+       0.2,
+       "linear"
+      ],
+      [
+       349.451078,
+       1,
+       "linear"
+      ],
+      [
+       352.529812,
+       1.0,
+       "linear"
+      ]
+     ]
+    },
+    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
+   },
+   {
+    "id": "b054-boat-cutter",
+    "type": "image",
+    "asset": "b054-fleet-cutter",
+    "box": [
+     0,
+     76,
+     210,
+     105
+    ],
+    "time": [
+     345.601354,
+     352.529812
+    ],
+    "tracks": {
+     "x": [
+      [
+       345.601354,
+       2017.8
+      ],
+      [
+       352.529812,
+       763.8,
+       "linear"
+      ]
+     ],
+     "opacity": [
+      [
+       345.601354,
+       0.15
+      ],
+      [
+       349.677597,
+       0.2,
+       "linear"
+      ],
+      [
+       350.611299,
+       1,
+       "linear"
+      ],
+      [
+       352.529812,
+       1.0,
+       "linear"
+      ]
+     ]
+    },
+    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
+   },
+   {
+    "id": "b054-boat-longship",
+    "type": "image",
+    "asset": "b054-fleet-longship",
+    "box": [
+     0,
+     76,
+     210,
+     105
+    ],
+    "time": [
+     345.601354,
+     352.529812
+    ],
+    "tracks": {
+     "x": [
+      [
+       345.601354,
+       2227.8
+      ],
+      [
+       352.529812,
+       973.8,
+       "linear"
+      ]
+     ],
+     "opacity": [
+      [
+       345.601354,
+       0.15
+      ],
+      [
+       350.837818,
+       0.2,
+       "linear"
+      ],
+      [
+       351.77152,
+       1,
+       "linear"
+      ],
+      [
+       352.529812,
+       1.0,
+       "linear"
+      ]
+     ]
+    },
+    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
+   },
+   {
+    "id": "b054-boat-runabout",
+    "type": "image",
+    "asset": "b054-fleet-runabout",
+    "box": [
+     0,
+     76,
+     210,
+     105
+    ],
+    "time": [
+     345.601354,
+     352.529812
+    ],
+    "tracks": {
+     "x": [
+      [
+       345.601354,
+       2437.8
+      ],
+      [
+       352.529812,
+       1183.8,
+       "linear"
+      ]
+     ],
+     "opacity": [
+      [
+       345.601354,
+       0.15
+      ],
+      [
+       351.998039,
+       0.2,
+       "linear"
+      ],
+      [
+       352.529812,
+       0.15,
+       "linear"
+      ]
+     ]
+    },
+    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
+   },
+   {
     "id": "b055-void",
     "type": "image",
     "asset": "computer-void",
@@ -1145,6 +2166,66 @@
    "src": "assets/computer/b052/origin-halo.png",
    "sha256": "2f82b51cc651d682634a7d273f64fa7578eae3ab59970d03031955e27a342da7",
    "note": "LAYER-B052-2: origin halo, RGBA 387x387, intake glow() formula (assets-intake/computer/reveal.py:39-47: .42*exp(-12n^2)+.58*exp(-4n^2), (1-n^6)^2 edge), colour RGB(75,83,62) as alpha so it adds onto the near-black void; radius 124 px (render.py:208) x1.55 framing."
+  },
+  "b054-fleet-canoe": {
+   "src": "assets/computer/b054/fleet-canoe.png",
+   "sha256": "6a7bd4b801c3b24a97e5d15035e1ef60cb42d4c314408f57242663b79c785222",
+   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/canoe.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
+  },
+  "b054-fleet-galleon": {
+   "src": "assets/computer/b054/fleet-galleon.png",
+   "sha256": "42a9490b5f08e64d7394668d3cbe7d76bc03603689741679705ad80a779df664",
+   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/galleon.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
+  },
+  "b054-fleet-tugboat": {
+   "src": "assets/computer/b054/fleet-tugboat.png",
+   "sha256": "c235eafcde8afa1b0c46156e74c645cf08ce8e39d24e7551ea850cc79a6c6497",
+   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/tugboat.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
+  },
+  "b054-fleet-kayak": {
+   "src": "assets/computer/b054/fleet-kayak.png",
+   "sha256": "34b25b445e4583cf10d4e0fdf3f397fb571656a2877885ee7c4cd5e5a4e7ccf8",
+   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/kayak.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
+  },
+  "b054-fleet-houseboat": {
+   "src": "assets/computer/b054/fleet-houseboat.png",
+   "sha256": "2265a04b790907d1d5520f7f0b20220b82b9cfd46f2ebb750c4b1265bfca8d3d",
+   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/houseboat.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
+  },
+  "b054-fleet-trireme": {
+   "src": "assets/computer/b054/fleet-trireme.png",
+   "sha256": "97e69d424c1414e06f35514c8f82dfdbfd56b6c7498d1fbc37e1357263f08917",
+   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/trireme.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
+  },
+  "b054-fleet-ferry": {
+   "src": "assets/computer/b054/fleet-ferry.png",
+   "sha256": "6ca3caac94fb3652340a1ad372161cf7bb54a1b78ddd82b2200f52888f5d6351",
+   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/ferry.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
+  },
+  "b054-fleet-coracle": {
+   "src": "assets/computer/b054/fleet-coracle.png",
+   "sha256": "01c6f3310bf9d57cca071525e04321f1e2e447c5c3dbf4742b7c96006fd8e3e2",
+   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/coracle.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
+  },
+  "b054-fleet-yacht": {
+   "src": "assets/computer/b054/fleet-yacht.png",
+   "sha256": "8965e1d5253e037fd828232e3546c9a92773347f0a58f1e1b06ea53ac09d683a",
+   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/yacht.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
+  },
+  "b054-fleet-cutter": {
+   "src": "assets/computer/b054/fleet-cutter.png",
+   "sha256": "bd460514387e5ede20822f241ec24d50aa2ddc8d54cb705ecdfda3f4702b328d",
+   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/cutter.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
+  },
+  "b054-fleet-longship": {
+   "src": "assets/computer/b054/fleet-longship.png",
+   "sha256": "7fbe5cfa52cb5cc3b7c11e1c75352c32bbf34a182f73a09a85d18125cec86834",
+   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/longship.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
+  },
+  "b054-fleet-runabout": {
+   "src": "assets/computer/b054/fleet-runabout.png",
+   "sha256": "294e19e087d87576f180181c5f20a88b3293fff64185cf156ebea64fa8955ff9",
+   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/runabout.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
   }
  },
  "audio_runs": {
@@ -1343,6 +2424,107 @@
     ]
    },
    "why": "LAYER-B052-2: 13 tip points = intake side-view offsets (assets-intake/computer/workshop_geometry.py offsets(names,.84,.64)[1], render.py:76-77 names order) x1.55 so the fan spans 551 px (style sheet fan-size row: >=540 px, cut's 28%/355 px is defect D5, never copied). Tips never move (B052 narration 'keep them where they are'; notes.py shot 48 'Hold the same thirteen tips while the halo recedes'). o052 = shared origin, recedes straight back along the view axis 0->540 (depth 1000->1540: width/dot factor 0.65 = render.py:216 core 3.6->2.35) over 'shared starting point farther back' (Ravi take: 'shared' onset clip 1.912 s -> node 336.583; speech end clip 3.65 -> node 338.324; cut equivalent 335.7-337.2, CLOCK/B052.md row 6816/7043)."
+  },
+  "b054": {
+   "camera": {
+    "mode": "lookat",
+    "tracks": {
+     "eye": [
+      0,
+      -1000,
+      0
+     ],
+     "target": [
+      0,
+      0,
+      0
+     ],
+     "up": [
+      0,
+      0,
+      1
+     ],
+     "f": 1000,
+     "center": [
+      640,
+      360
+     ]
+    },
+    "why": "LAYER-B054-2: settled side view held (no camera move in this row; the cut's slow settle into this pose is LAYER-B054-3 camera, row 3201). Screen-plane space like b052: f=eye distance so 1 unit = 1 px around frame centre."
+   },
+   "points": {
+    "o054": [
+     -430.34,
+     0,
+     -51.0
+    ],
+    "tip54-canoe": [
+     440.95,
+     0,
+     -64.61
+    ],
+    "tip54-kayak": [
+     442.06,
+     0,
+     -57.15
+    ],
+    "tip54-galleon": [
+     440.32,
+     0,
+     -57.71
+    ],
+    "tip54-yacht": [
+     423.94,
+     0,
+     -45.61
+    ],
+    "tip54-runabout": [
+     429.27,
+     0,
+     -27.95
+    ],
+    "tip54-coracle": [
+     448.45,
+     0,
+     -68.97
+    ],
+    "tip54-longship": [
+     444.03,
+     0,
+     -47.22
+    ],
+    "tip54-carrack": [
+     445.65,
+     0,
+     -64.58
+    ],
+    "tip54-trireme": [
+     444.63,
+     0,
+     -41.41
+    ],
+    "tip54-speedboat": [
+     422.85,
+     0,
+     -23.15
+    ],
+    "tip54-houseboat": [
+     422.32,
+     0,
+     -84.15
+    ],
+    "tip54-hovercraft": [
+     419.13,
+     0,
+     -28.24
+    ],
+    "tip54-cutter": [
+     422.49,
+     0,
+     -83.41
+    ]
+   },
+   "why": "LAYER-B054-2: intake side-view pose at travel=1, retreat=1 (assets-intake/computer/reveal.py pose(): scale 1/4, angle 73 deg, span 860.7 px, origin [209.7,411]; tips from workshop_geometry offsets(names,.84,.64)[1] + world.json depth, same data as spaces.b052 tips /1.55). Tips x1059-1089 y383-444, bundle ~61 px tall at the heads: matches cut frame 352.5 (heads x~1060-1090, y380-445; B054.md EVENTS settled bundle 65-75 px incl. heads, static 352.5-354.06). 13 arrows always (Hadi 13-arrow rule), no labels while boat pictures are on screen."
   }
  }
 }
