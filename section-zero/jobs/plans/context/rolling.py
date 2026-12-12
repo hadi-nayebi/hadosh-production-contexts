@@ -113,6 +113,8 @@ def main():
         return {"review_n_done": len(revn), "review_n_old_rows_effective": sum(x["eff"] == "yes" for x in revn),
                 "effective_speed_per_hour": round(len([x for x in r if x["fam"] != "REVIEW-N"]) / hrs * eff_rate, 1) if eff_rate is not None else None,
                 "finished": len(r), "per_hour": round(len(r) / hrs, 1), "reviewed": len(rev),
+                # FIX-2136 (Hadi 21:33): how much of what finished has a reviewer verdict at all
+                "review_coverage_pct": round(100 * len(rev) / max(1, len([x for x in r if x["fam"] != "REVIEW-N"]))) if r else None,
                 "effective": len(eff), "effective_pct": round(100 * len(eff) / len(rev)) if rev else None,
                 "build_share_pct": round(100 * sum(x["build"] for x in r) / len(r)) if r else None,
                 "median_min": ms[len(ms) // 2] if ms else None,
