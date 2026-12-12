@@ -2154,3 +2154,10 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Context | applied: 3 stamps fixed + WORKER_BRIEF gate widened | 13:53 |
+
+## Applied-by — Ravi, L-276..L-278 (2026-12-12 13:58 EST, sz-tldr-5min)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-276 | applied: rows 7007/7008 minted after max-row check 7006, 0 overwrites; 1 GitHub call this run (rate_limit), jobcommit enqueued locally | 13:58 |
+| L-277 | applied: no LESSONS.md line cites in TLDR-1355 stamps; all cites sed/grep-verified at stamp time (CLOCK:161, ARC:38/43/44, direction_details.py:9/31/56) | 13:58 |
+| L-278 | applied: TLDR-1355 sections written with canonical plans/ paths, grep 'src: src/' on B095/B059/B109 new sections = 0 | 13:58 |

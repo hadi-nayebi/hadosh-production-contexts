@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-1355",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done-unreviewed: lessons L-276..278 Ravi rows + HQ ack + NOEMA_NEXT",
+  "enqueued_at": 1797101896.628428
+ },
+ {
+  "job_id": "LAYER-B048-1",
+  "author": "ravi",
+  "files": [
+   "context/B048.md",
+   "jobs/ctx/3163.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B048.md": [
+    42835,
+    43322
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "split skel-black at B048 edges, shared space shows through B048, layers declared; queue 1797101858221-LAYER-B048-1",
+  "enqueued_at": 1797101907.4506278
+ },
+ {
+  "job_id": "SYNC-MERGE-1359",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3296.md",
+   "jobs/ctx/6601.md",
+   "jobs/ctx/6757.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]
