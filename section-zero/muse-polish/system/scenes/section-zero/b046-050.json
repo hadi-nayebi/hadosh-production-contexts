@@ -13,14 +13,31 @@
     "narration": "To give purpose a direction of its own, we’d need a fourth number."
    },
    "visual": {
-    "layers": []
+    "layers": [
+     {
+      "layer": "b036-world",
+      "why": "LAYER-B046-1 (ARC-4): background/space = the shared B036-B045 3D room + tray, held unchanged; camera fixed, no move (style b046-050 rule 1 'camera fixed, flower held'; cut@292.5/296.5 same pose as B041-B045; ending.py:115-136 endframe static, enter() gated to B048 :135). No restyle/re-grade at the collection edge (B046.md HANDOFF collection-boundary row)."
+     },
+     {
+      "layer": "b039-map-halo",
+      "why": "LAYER-B046-1: cream ray halos under the ink, held from B045 (same shared space, identity hand-off ending.py:88,130)."
+     },
+     {
+      "layer": "b039-map",
+      "why": "LAYER-B046-1: settled 13-ray flower + 13 Regular plates, houseboat+cutter selection state from EXEC-B042 held unchanged (cut 291.633-295.433 0 px change outside the bracket, B046.md EVENTS); 13 arrows kept (13-arrow rule); no boat pictures under the tags."
+     },
+     {
+      "layer": "b045-coords",
+      "why": "LAYER-B046-1: B045's tray-ink bracket [ size, history, speed ] continues unbroken through B046 at opacity 1 (ending.py:131-133 vis; b045-coords node ends 303.06823 = B046 end); the fourth-slot slide on the heard 'fourth' is LAYER-B046-2 (main asset), not this layer."
+     }
+    ]
    },
    "skeleton": {
     "job": "SKEL-B046",
     "context": "plans/context/B046.md",
-    "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B046-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "plan_ready": "yes",
+    "maturity": "layer1-space",
+    "next": "LAYER-B046-2..5 (main asset: fourth slot + rust '?' on heard 'fourth'; camera stays fixed; no pulse on '?'; pace check)"
    }
   },
   {

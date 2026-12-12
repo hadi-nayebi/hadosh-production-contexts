@@ -4,7 +4,8 @@
   "SKEL-FIX-B073 (row 5326, 2026-12-12): B073 new Ravi take 6.1075 s (5.31 syl/s); B072->B073 speech gap 1.004 -> 0.650 s; B074/B075/B075a re-timed inside the fragment with equal speech gaps 0.596297 s up to the unchanged B076 onset 488.3675; fragment end 487.937 unchanged, no cross-fragment re-pin.",
   "SKEL-FIX-B074 (row 5327, 2026-12-12): B074 new Ravi take 5.061708 s (5.15 syl/s, was 5.42); B073->B074 speech gap 0.596 -> 0.650 s, B074->B075 0.596 -> 0.640 s; B074 start 473.089443 -> 473.313354; B074 end, B075+ and fragment end unchanged, no cross-fragment re-pin.",
   "SKEL-FIX-B075a (row 5328, 2026-12-12): B075a new Ravi take 5.063000 s (5.13 syl/s, was 5.72 at -35 dB; REALCHECK gap 0.865 already 0.596 after row 5326); B075->B075a and B075a->B076 speech gaps 0.596/0.596 -> 0.289/0.289 s balanced between fixed neighbours (0.650 each needs B076+ chain shift, separate job); B075a start 483.77662 -> 483.544693; B075a end, B076+ and fragment end unchanged, no cross-fragment re-pin.",
-  "ATOM-GAP-B071-B072 (row 6200, 2026-12-12): B071->B072 speech gap 4.314 s -> 0.650 s (-35 dB d=0.05, both voice modes; not a unit boundary: unit-12 = B071-B075a in plans/context/UNITS.md, cap 1.2 s). Silence was not intentional: staging B071/B072 are skeleton caption cards on black (no camera move, no hold, no music feature), and the cut's own B071->B072 gap is 1.02 s (plans/context/B071.md AUDIO/handoff_out); the 4.3 s came from B071's beat window outliving its re-timed take. Removed 3.664 s of film [454.660, 458.324) after the voice-b071 clip end (454.653) with time_insert.py --at 454.66 --delta -3.664; B072 and everything after moved -3.664 together (fragments, alts fork/rejoin, units, beats, captions = voice start - 2.133333, music re-filled by music_fill --write, duration); takes and wording untouched, never time-stretched."
+  "ATOM-GAP-B071-B072 (row 6200, 2026-12-12): B071->B072 speech gap 4.314 s -> 0.650 s (-35 dB d=0.05, both voice modes; not a unit boundary: unit-12 = B071-B075a in plans/context/UNITS.md, cap 1.2 s). Silence was not intentional: staging B071/B072 are skeleton caption cards on black (no camera move, no hold, no music feature), and the cut's own B071->B072 gap is 1.02 s (plans/context/B071.md AUDIO/handoff_out); the 4.3 s came from B071's beat window outliving its re-timed take. Removed 3.664 s of film [454.660, 458.324) after the voice-b071 clip end (454.653) with time_insert.py --at 454.66 --delta -3.664; B072 and everything after moved -3.664 together (fragments, alts fork/rejoin, units, beats, captions = voice start - 2.133333, music re-filled by music_fill --write, duration); takes and wording untouched, never time-stretched.",
+  "LAYER-B072-2 (row 3296, 2026-12-12): B072 main-assets layer, labels only: new void label plaques assets/computer/labels/void-house.png + void-boatness.png (cap 36 px at 720p) placed as label-house-b072 / label-boatness-b072, keyed to the Ravi take words. Shafts, house arrow, boat rays, origin and leaders NOT placed here: decided owner-fragment build spec (b061-065/b046-050, B072.md:177-178, GAPCLOSE-B080-B072-1013), B072 consumes those ids when they land."
  ],
  "beats": [
   {
@@ -21,6 +22,14 @@
      {
       "layer": "skel-cap-b072",
       "why": "skeleton caption card on black (placeholder)"
+     },
+     {
+      "layer": "label-house-b072",
+      "why": "names the house direction (ARC-9 house tour), legible cap 36 px"
+     },
+     {
+      "layer": "label-boatness-b072",
+      "why": "names the boats' mean direction at 'boats', held into B073 (decided bridge)"
      }
     ]
    },
@@ -168,6 +177,82 @@
     "why": "SKEL-B072: caption card = the approved words, on black, until picture layers land."
    },
    {
+    "id": "label-house-b072",
+    "type": "image",
+    "asset": "label-void-house",
+    "box": [
+     230,
+     45,
+     177,
+     95
+    ],
+    "time": [
+     453.466667,
+     462.783521
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       453.466667,
+       0
+      ],
+      [
+       453.766667,
+       1,
+       "ease"
+      ],
+      [
+       462.383521,
+       1
+      ],
+      [
+       462.783521,
+       0,
+       "ease"
+      ]
+     ]
+    },
+    "why": "LAYER-B072-2 (row 3296): 'house' label, v1.1a void style #F2EEF6 NotoSans-Bold cap 36 px at 1280x720 (>=34 target; cut ~15 px = BREACH, B072.md:80, LEGIBILITY.md:10). Position = cut 466.0/467.6 glyph left x 247 (B072.md:590 asset.label_house), baseline lowered 99->112 to clear the skeleton header. In 0.30 s ending film 455.90 = up before 'homes' (cut shows it at 462.0, B072.md:72) and >=0.5 s before the homes pulse (DENSITY.md:9); held with boatness across the B072->B073 join (handoff: labels up at 469.0, B072.md:122) and out with it (no re-entry). No leader yet: v1.1a leader must touch a tip and no house arrow exists in staging (owner b061-065 build spec, B072.md:177/:624) - leader lands with that node. Node time = film - 2.133333."
+   },
+   {
+    "id": "label-boatness-b072",
+    "type": "image",
+    "asset": "label-void-boatness",
+    "box": [
+     947,
+     581,
+     253,
+     95
+    ],
+    "time": [
+     459.508334,
+     462.783521
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       459.508334,
+       0
+      ],
+      [
+       459.808334,
+       1,
+       "ease"
+      ],
+      [
+       462.383521,
+       1
+      ],
+      [
+       462.783521,
+       0,
+       "ease"
+      ]
+     ]
+    },
+    "why": "LAYER-B072-2 (row 3296): 'boatness' label, v1.1a void style cap 36 px (cut ~15 px BREACH, B072.md:80). Position = cut 467.6 glyph left x 964, baseline 648 (bottom-right, B072.md:77, frame review-cut-2e35928.mp4@467.6). Decided hold-extended cue (GAPCLOSE-B072-0850 row 6584, B072.md:221): in ~cut 467.0 = Ravi 'boats.' onset +0.06 s (film 461.64), held through the B072->B073 gap, out by cut 471.0 = Ravi B073 'cutter' onset (film 464.92), no re-entry; code exit q38.70-39.16 rejected. No leader: no boat mean (avg-b062) in staging yet (owner fragment). Node time = film - 2.133333."
+   },
+   {
     "id": "skel-cap-b073",
     "type": "image",
     "asset": "skel-cap-b073",
@@ -283,6 +368,16 @@
    "src": "assets/skeleton/captions/B075a.png",
    "sha256": "25dcdc714fb7d68918d4add8de3c8f12a5eb77fcf6209c7f313100dfb47219f6",
    "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "label-void-house": {
+   "src": "assets/computer/labels/void-house.png",
+   "sha256": "54abf171ad7ceef546a3b61794768d86dda2900a14bedf9ff0f9922db7b7ae8d",
+   "note": "LAYER-B072-2: 'house' void label plaque, STANDARDS v1.1a (#F2EEF6 NotoSans-Bold 50 px, cap H 36 px, 0.35-cap padding, no plate: clear void). Plan id J-void-house (plans/B071-075.md:115)."
+  },
+  "label-void-boatness": {
+   "src": "assets/computer/labels/void-boatness.png",
+   "sha256": "de4f9251005e0afb2712abcafc69df2bdc9f4ab9cdd6b88d3265e348e44c41db",
+   "note": "LAYER-B072-2: 'boatness' void label plaque, same v1.1a style as label-void-house."
   }
  },
  "audio_runs": {

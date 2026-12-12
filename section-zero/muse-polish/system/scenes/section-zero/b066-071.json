@@ -65,8 +65,8 @@
    "visual": {
     "layers": [
      {
-      "layer": "skel-cap-b068",
-      "why": "skeleton caption card on black (placeholder)"
+      "layer": "b068-house-fan",
+      "why": "homes local map, 13 rays recoloured wood/brick/stone on their words; axis labels floor area/age; material labels at tips"
      }
     ]
    },
@@ -74,8 +74,11 @@
     "job": "SKEL-B068",
     "context": "plans/context/B068.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B068-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "maturity": "layer-assets",
+    "next": "LAYER-B068-1..5 (background/space, main assets, camera, pulses, pace check)",
+    "layers_done": [
+     "LAYER-B068-2 main assets (13-ray fan, flat)"
+    ]
    }
   },
   {
@@ -155,9 +158,8 @@
     "why": "SKEL-B067: caption card = the approved words, on black, until picture layers land."
    },
    {
-    "id": "skel-cap-b068",
-    "type": "image",
-    "asset": "skel-cap-b068",
+    "id": "b068-house-fan",
+    "type": "group",
     "box": [
      0,
      0,
@@ -168,7 +170,1208 @@
      443.08102,
      446.829291
     ],
-    "why": "SKEL-B068: caption card = the approved words, on black, until picture layers land."
+    "why": "LAYER-B068-2 main assets: homes local map, 13 rays (12 intake homes + 1 seeded, 13-arrow rule, cut's 12 is the defect), material recolour per group on its word, labels floor area/age/wood/brick/stone (5 of max 6; Price joins with the 3D tilt). Flat pre-tilt plane; tilt + price axis + tip lift need a 3D space (camera layer). Node time = film - 2.133333.",
+    "data": {
+     "homes": [
+      {
+       "name": "timber cabin",
+       "floor_area_m2": 48,
+       "age_yr": 75,
+       "material": "wood"
+      },
+      {
+       "name": "wood bungalow",
+       "floor_area_m2": 92,
+       "age_yr": 32,
+       "material": "wood"
+      },
+      {
+       "name": "frame farmhouse",
+       "floor_area_m2": 185,
+       "age_yr": 115,
+       "material": "wood"
+      },
+      {
+       "name": "timber lodge",
+       "floor_area_m2": 260,
+       "age_yr": 22,
+       "material": "wood"
+      },
+      {
+       "name": "brick terrace",
+       "floor_area_m2": 78,
+       "age_yr": 110,
+       "material": "brick"
+      },
+      {
+       "name": "brick duplex",
+       "floor_area_m2": 152,
+       "age_yr": 45,
+       "material": "brick"
+      },
+      {
+       "name": "brick villa",
+       "floor_area_m2": 227,
+       "age_yr": 84,
+       "material": "brick"
+      },
+      {
+       "name": "brick townhouse",
+       "floor_area_m2": 101,
+       "age_yr": 12,
+       "material": "brick"
+      },
+      {
+       "name": "stone cottage",
+       "floor_area_m2": 65,
+       "age_yr": 143,
+       "material": "stone"
+      },
+      {
+       "name": "stone farmhouse",
+       "floor_area_m2": 174,
+       "age_yr": 94,
+       "material": "stone"
+      },
+      {
+       "name": "stone manor",
+       "floor_area_m2": 284,
+       "age_yr": 135,
+       "material": "stone"
+      },
+      {
+       "name": "stone courtyard house",
+       "floor_area_m2": 135,
+       "age_yr": 56,
+       "material": "stone"
+      },
+      {
+       "name": "brick home 13 (seeded)",
+       "floor_area_m2": 248,
+       "age_yr": 100,
+       "material": "brick"
+      }
+     ],
+     "src": "assets-intake/computer/home_space.py:7-13 (12) + seeded 13th (numpy default_rng(68), ranges of the 12)"
+    },
+    "children": [
+     {
+      "id": "b068-axis-floor-area",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 887.0 358.0",
+       "strokes": [
+        {
+         "color": "#596366",
+         "width": 1.5,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "floor-area axis line of the homes local map, held through B068 (one continuous pair, GAPCLOSE-B068-1015); cut axis ink px (89,99,102)."
+     },
+     {
+      "id": "b068-axis-age",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 640.0 208.0",
+       "strokes": [
+        {
+         "color": "#596366",
+         "width": 1.5,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "age axis line of the homes local map, held through B068 (one continuous pair, GAPCLOSE-B068-1015); cut axis ink px (89,99,102)."
+     },
+     {
+      "id": "b068-ray01-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 482.089 363.594 M 481.929 359.096 L 470.096 364.018 L 482.248 368.091 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 1 'timber cabin' (48 m2, 75 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray01-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 482.089 363.594 M 481.929 359.096 L 470.096 364.018 L 482.248 368.091 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#EDC588",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#EDC588"
+       }
+      },
+      "why": "home 1 'timber cabin' (48 m2, 75 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. wood ink fades in over 0.3 s from the spoken 'wood' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         443.091,
+         0
+        ],
+        [
+         443.391,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray02-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 547.904 426.919 M 545.208 423.316 L 538.296 434.108 L 550.6 430.522 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 2 'wood bungalow' (92 m2, 32 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray02-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 547.904 426.919 M 545.208 423.316 L 538.296 434.108 L 550.6 430.522 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#EDC588",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#EDC588"
+       }
+      },
+      "why": "home 2 'wood bungalow' (92 m2, 32 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. wood ink fades in over 0.3 s from the spoken 'wood' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         443.091,
+         0
+        ],
+        [
+         443.391,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray03-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 675.452 308.57 M 679.109 311.192 L 682.446 298.818 L 671.796 305.947 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 3 'frame farmhouse' (185 m2, 115 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray03-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 675.452 308.57 M 679.109 311.192 L 682.446 298.818 L 671.796 305.947 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#EDC588",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#EDC588"
+       }
+      },
+      "why": "home 3 'frame farmhouse' (185 m2, 115 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. wood ink fades in over 0.3 s from the spoken 'wood' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         443.091,
+         0
+        ],
+        [
+         443.391,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray04-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 788.326 444.37 M 786.062 448.259 L 798.696 450.408 L 790.591 440.481 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 4 'timber lodge' (260 m2, 22 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray04-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 788.326 444.37 M 786.062 448.259 L 798.696 450.408 L 790.591 440.481 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#EDC588",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#EDC588"
+       }
+      },
+      "why": "home 4 'timber lodge' (260 m2, 22 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. wood ink fades in over 0.3 s from the spoken 'wood' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         443.091,
+         0
+        ],
+        [
+         443.391,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray05-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 527.685 311.554 M 529.405 307.396 L 516.596 306.968 L 525.966 315.713 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 5 'brick terrace' (78 m2, 110 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray05-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 527.685 311.554 M 529.405 307.396 L 516.596 306.968 L 525.966 315.713 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#E392AA",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#E392AA"
+       }
+      },
+      "why": "home 5 'brick terrace' (78 m2, 110 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         443.521,
+         0
+        ],
+        [
+         443.821,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray06-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 633.175 401.066 M 628.73 400.362 L 631.296 412.918 L 637.619 401.771 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 6 'brick duplex' (152 m2, 45 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray06-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 633.175 401.066 M 628.73 400.362 L 631.296 412.918 L 637.619 401.771 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#E392AA",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#E392AA"
+       }
+      },
+      "why": "home 6 'brick duplex' (152 m2, 45 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         443.521,
+         0
+        ],
+        [
+         443.821,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray07-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 735.585 350.311 M 735.946 354.796 L 747.546 349.348 L 735.224 345.825 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 7 'brick villa' (227 m2, 84 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray07-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 735.585 350.311 M 735.946 354.796 L 747.546 349.348 L 735.224 345.825 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#E392AA",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#E392AA"
+       }
+      },
+      "why": "home 7 'brick villa' (227 m2, 84 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         443.521,
+         0
+        ],
+        [
+         443.821,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray08-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 559.784 457.371 M 556.282 454.545 L 552.246 466.708 L 563.285 460.198 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 8 'brick townhouse' (101 m2, 12 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray08-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 559.784 457.371 M 556.282 454.545 L 552.246 466.708 L 563.285 460.198 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#E392AA",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#E392AA"
+       }
+      },
+      "why": "home 8 'brick townhouse' (101 m2, 12 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         443.521,
+         0
+        ],
+        [
+         443.821,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray13-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 768.449 326.156 M 769.532 330.524 L 780.096 323.268 L 767.366 321.788 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 13 'brick home 13 (seeded)' (248 m2, 100 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray13-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 768.449 326.156 M 769.532 330.524 L 780.096 323.268 L 767.366 321.788 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#E392AA",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#E392AA"
+       }
+      },
+      "why": "home 13 'brick home 13 (seeded)' (248 m2, 100 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         443.521,
+         0
+        ],
+        [
+         443.821,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray09-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 506.138 260.255 M 508.791 256.621 L 496.446 253.178 L 503.484 263.889 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 9 'stone cottage' (65 m2, 143 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray09-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 506.138 260.255 M 508.791 256.621 L 496.446 253.178 L 503.484 263.889 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#94C7CC",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#94C7CC"
+       }
+      },
+      "why": "home 9 'stone cottage' (65 m2, 143 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. stone ink fades in over 0.3 s from the spoken 'stone' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         443.941,
+         0
+        ],
+        [
+         444.241,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray10-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 656.836 341.458 M 659.99 344.668 L 665.396 333.048 L 653.683 338.249 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 10 'stone farmhouse' (174 m2, 94 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray10-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 656.836 341.458 M 659.99 344.668 L 665.396 333.048 L 653.683 338.249 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#94C7CC",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#94C7CC"
+       }
+      },
+      "why": "home 10 'stone farmhouse' (174 m2, 94 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. stone ink fades in over 0.3 s from the spoken 'stone' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         443.941,
+         0
+        ],
+        [
+         444.241,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray11-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 825.03 271.31 M 826.939 275.385 L 835.896 266.218 L 823.121 267.235 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 11 'stone manor' (284 m2, 135 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray11-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 825.03 271.31 M 826.939 275.385 L 835.896 266.218 L 823.121 267.235 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#94C7CC",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#94C7CC"
+       }
+      },
+      "why": "home 11 'stone manor' (284 m2, 135 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. stone ink fades in over 0.3 s from the spoken 'stone' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         443.941,
+         0
+        ],
+        [
+         444.241,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray12-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 613.201 386.278 M 609.934 383.183 L 604.946 394.988 L 616.467 389.374 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 12 'stone courtyard house' (135 m2, 56 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray12-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 613.201 386.278 M 609.934 383.183 L 604.946 394.988 L 616.467 389.374 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#94C7CC",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#94C7CC"
+       }
+      },
+      "why": "home 12 'stone courtyard house' (135 m2, 56 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. stone ink fades in over 0.3 s from the spoken 'stone' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         443.941,
+         0
+        ],
+        [
+         444.241,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-label-floor-area",
+      "type": "image",
+      "asset": "b068-label-floor-area",
+      "box": [
+       895.0,
+       342.5,
+       131,
+       31
+      ],
+      "why": "axis label, no units, held all of B068 (GAPCLOSE-B068-1015)"
+     },
+     {
+      "id": "b068-label-age",
+      "type": "image",
+      "asset": "b068-label-age",
+      "box": [
+       611.5,
+       172.0,
+       57,
+       32
+      ],
+      "why": "axis label, no units, held all of B068 (GAPCLOSE-B068-1015)"
+     },
+     {
+      "id": "b068-label-wood",
+      "type": "image",
+      "asset": "b068-label-wood",
+      "box": [
+       801.905,
+       446.734,
+       80,
+       31
+      ],
+      "why": "wood label at the group's outermost tip (no legend box = cut defect D10 not copied), on its word",
+      "tracks": {
+       "opacity": [
+        [
+         443.091,
+         0
+        ],
+        [
+         443.391,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-label-brick",
+      "type": "image",
+      "asset": "b068-label-brick",
+      "box": [
+       788.745,
+       302.114,
+       72,
+       31
+      ],
+      "why": "brick label at the group's outermost tip (no legend box = cut defect D10 not copied), on its word",
+      "tracks": {
+       "opacity": [
+        [
+         443.521,
+         0
+        ],
+        [
+         443.821,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-label-stone",
+      "type": "image",
+      "asset": "b068-label-stone",
+      "box": [
+       841.173,
+       242.173,
+       80,
+       29
+      ],
+      "why": "stone label at the group's outermost tip (no legend box = cut defect D10 not copied), on its word",
+      "tracks": {
+       "opacity": [
+        [
+         443.941,
+         0
+        ],
+        [
+         444.241,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     }
+    ]
    },
    {
     "id": "skel-cap-b071",
@@ -214,11 +1417,6 @@
    "sha256": "2546d876f1be9c4bfd87ad560b1085ae0917fb1146103bf24b8cf01eab13f80c",
    "note": "Ravi TTS placeholder, re-take SKEL-FIX-B068 2026-12-12 (tts speak --speed 150, words == final_script B068 exactly, ASR-checked; trimmed -50 dB, loudnorm two-pass I=-20.6 TP=-1.5, -20.60 LUFS, peak -2.0 dBFS, 48 kHz s24 mono, 3.270417 s; 16 syl / 3.217021 s speech = 4.97 syl/s at -35 dB, 4.89 at -40 dB; old take 3.55 syl/s out of band; never time-stretched, no fal/clone). One-for-one swap when the Hadi clone take of this wording exists."
   },
-  "skel-cap-b068": {
-   "src": "assets/skeleton/captions/B068.png",
-   "sha256": "02831bce33c057501d8a8fc3bbfb5a53d70ba21968e6a9900c5612d5fbab43f7",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
-  },
   "ravi-b071": {
    "src": "assets/audio/voice/placeholder-ravi/B071_ravi.wav",
    "sha256": "960326434bdc7247e06532ef41f10f206f965b7133ec342f436f6726573b4d76",
@@ -228,6 +1426,31 @@
    "src": "assets/skeleton/captions/B071.png",
    "sha256": "0d57276258d548152d2e526ac6fd3e60dd7cc21a25206a6cacad5e26e21b8bfc",
    "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "b068-label-floor-area": {
+   "src": "assets/computer/b068/label-floor-area.png",
+   "sha256": "b716a545dd4ecb3e5f7ab75fb18aba2ed10c83c66276fc87cee268664cac8796",
+   "note": "LAYER-B068-2 label plaque (NotoSans-Regular from assets-intake/glaze/fonts, transparent, no plaque box)."
+  },
+  "b068-label-age": {
+   "src": "assets/computer/b068/label-age.png",
+   "sha256": "e864ee25f64e7ff56626ec5ac7e63759179fe70c50ccaaae040d59a67d64234e",
+   "note": "LAYER-B068-2 label plaque (NotoSans-Regular from assets-intake/glaze/fonts, transparent, no plaque box)."
+  },
+  "b068-label-wood": {
+   "src": "assets/computer/b068/label-wood.png",
+   "sha256": "5c12c627c429d4c65087cf577a28d3005517bba539d68da48334b5fc0cdee806",
+   "note": "LAYER-B068-2 label plaque (NotoSans-Regular from assets-intake/glaze/fonts, transparent, no plaque box)."
+  },
+  "b068-label-brick": {
+   "src": "assets/computer/b068/label-brick.png",
+   "sha256": "7633b42f8ab236c7aa73764a48b90885e90bd3ebc1d601814abbbe4af938a48d",
+   "note": "LAYER-B068-2 label plaque (NotoSans-Regular from assets-intake/glaze/fonts, transparent, no plaque box)."
+  },
+  "b068-label-stone": {
+   "src": "assets/computer/b068/label-stone.png",
+   "sha256": "0dcb181b62a034cb77c422f0b442be25d61a17253d0400471e3a7c8a9f1008d6",
+   "note": "LAYER-B068-2 label plaque (NotoSans-Regular from assets-intake/glaze/fonts, transparent, no plaque box)."
   }
  },
  "audio_runs": {
