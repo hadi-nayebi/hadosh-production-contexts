@@ -1322,3 +1322,15 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-242a (Teamwork stale0) | applied: dashboard made 0 GitHub calls this run (collect.py cache + jobcommit queue only); no HQ message sent, so no id minted | 11:18 |
 | L-242b (Reviews fm parse) | applied: review pile picked by front-matter parse (60 done-unreviewed), never grep; skipped 6232 after concurrent REVIEW-1113 fm landed | 11:18 |
 | L-243 | applied: FIND counted duplicate lesson ids as unique ids ([L-203,L-212] snapshot 305; L-242 now also duplicated x2 headings, flagged under dash-flag-20261212-0744-3 check 12:00), not raw heading count | 11:18 |
+
+## Applied-by - Noema (2026-12-12 11:20 EST, cycle1115 rows 6843/6847-6850+6833-6837/6840-6842rev)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-237/t-023 | applied: prod5/rev8 stale1 head cfd51390 gh4/5 commit rejected STALE_DATA (head moved 815d4d0e->cfd51390 during workers, Ravi rows 6844-6846 collision), one refetch, prod remapped 6844-6846->6848-6850, t-023 stale0 FAILED this cycle | 11:20 |
+| L-234/L-235/L-236 | applied: duplicates grepped+stamped consistent prod6843/6847-6850; REOPENED/latest-marker rev6833-6842 | 11:20 |
+| L-238 | applied: producer gate maturity-checked literal=0 assert prod5, raw only | 11:20 |
+| L-239 | applied: parent re-read front matter/status of rev rows + stamp/verdict formats all 13 rows pre-commit, recount gaps no double-count | 11:20 |
+| L-240 | not relevant: no log-parse/snapshot comparison this cycle | 11:20 |
+| L-241 | applied: voice verdicts pace speech-only AND sentence gaps both numbers, gap<0.6 split sentence clips no stretch | 11:20 |
+| L-242 | applied: done-unreviewed claimed by front-matter parse of fetched rows (6833-6837), not grep; stale0 failed, refetch after STALE_DATA reject named | 11:20 |
+| L-243/L-244 | applied: unique row ids rechecked at refetch (6844-6846 taken by Ravi, remapped 6848-6850); pace-basis gaps decided on house method, no second basis gap opened | 11:20 |
