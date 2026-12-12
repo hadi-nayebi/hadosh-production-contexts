@@ -1,0 +1,163 @@
+[
+ {
+  "job_id": "5428",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5428.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: SKEL-FIX-B049 done-unreviewed: gap 5.650->0.650 pace 5.62->5.26 ready-to-land 3 files atop b84ecffe",
+   "execute/done: REVIEW SKEL-FIX-B049 effective yes: gap 5.650->0.650, corrected pace 34syl 5.11/-40 4.83 in band, 9-leaf fragment b8aa0f53 + music-only root 19dee575, validator 0 errors, ready-to-land 3-file atop b84ecffe"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "stage-enqueue SKEL-FIX-B049 queued 1797048217019-SKEL-FIX-B049 3 files gap 5.650->0.650 pace 5.11",
+  "enqueued_at": 1797048103.8234262
+ },
+ {
+  "job_id": "5412",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5412.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review effective=yes sha/pace5.09-5.06/caption16.2CPS/schema/fork749.951-rejoin757.986/default-a verified; status done",
+  "enqueued_at": 1797048104.8937495
+ },
+ {
+  "job_id": "5254",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5254.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW REDO effective yes pace 5.21 speech-only sha 662e1596 re-pin flagged",
+  "enqueued_at": 1797048109.9193292
+ },
+ {
+  "job_id": "5401",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5401.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes 7 ok/0 wrong, pace 5.03/-40 4.81, sha/caption/schema/fork verified, novelty new",
+  "enqueued_at": 1797048129.426718
+ },
+ {
+  "job_id": "5413",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5413.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: ALT-ADD-B105 local prep done-unreviewed: alt-b105 bundle, Ravi take 5.18 syl/s"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review effective yes: sha/pace 5.18+4.99/caption 16.9CPS/schema/fork766.494-rejoin771.105/OLD default/novelty verified, local-prep ready-to-land",
+  "enqueued_at": 1797048153.1933305
+ },
+ {
+  "job_id": "5410",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5410.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review effective:yes 7ok/0wrong re-measured sha/pace5.20-4.98/caption16.4CPS/schema/fork733.177-rejoin741.627/OLD-default/novel; local-prep only, writer lands",
+  "enqueued_at": 1797048162.5939405
+ },
+ {
+  "job_id": "5411",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5411.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review effective yes: 35 syl -35 gov 5.09/-40 4.69, caption 16.8 CPS, schema/fork/default verified, bundle ready not landed",
+  "enqueued_at": 1797048172.1058543
+ },
+ {
+  "job_id": "5307",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5307.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "SKEL-FIX-MUSIC-B048 done-unreviewed: re-measured +4.81dB@317.7065 head, +4.18dB@314.1768 after B049 shift; packaged gainKeys dip -3dB/recover 2 bars -> +1.90dB PASS, validator 0 errors, work/skelfix-music-b048 LANDING (land after B049)",
+  "enqueued_at": 1797048225.5839396
+ },
+ {
+  "job_id": "5309",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5309.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "SKEL-FIX-B050 local prep done-unreviewed: gap 5.774->0.650, new Ravi TTS speed112 pace 5.56->5.30, pkg work/skelfix-b050 atop B049 (land B049 first), validator 0, next gap B050->B051 5.466",
+  "enqueued_at": 1797048238.1187532
+ },
+ {
+  "job_id": "1581",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "jobs/ctx/1581.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B041.md": [
+    33085,
+    42679
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "CTX-AUD-B041 observe/done-unreviewed: AUDIO B041 pace 4.33 speech-only below band, gaps 1.16/1.64, take sha 27c95e4e, music join score-restart no-duck",
+  "enqueued_at": 1797048256.1250618
+ }
+]
