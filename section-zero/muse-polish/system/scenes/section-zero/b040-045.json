@@ -7,7 +7,7 @@
    "id": "B040",
    "unit": "U04",
    "start": 278.237,
-   "end": 281.557,
+   "end": 281.173,
    "arc": "ARC-4",
    "written": {
     "narration": "Let’s keep a picture of this pattern, too."
@@ -31,7 +31,7 @@
   {
    "id": "B041",
    "unit": "U04",
-   "start": 281.557,
+   "start": 281.173,
    "end": 284.967,
    "arc": "ARC-4",
    "written": {
@@ -184,7 +184,7 @@
     ],
     "time": [
      276.103667,
-     279.423667
+     279.039667
     ],
     "why": "SKEL-B040: caption card = the approved words, on black, until picture layers land."
    },
@@ -199,7 +199,7 @@
      720
     ],
     "time": [
-     279.423667,
+     279.039667,
      282.833667
     ],
     "why": "SKEL-B041: caption card = the approved words, on black, until picture layers land."
@@ -287,8 +287,8 @@
   },
   "ravi-b041": {
    "src": "assets/audio/voice/placeholder-ravi/B041_ravi.wav",
-   "sha256": "b794298c0fab213a4a7b8923ab8c2c65f5b5b86f8539da582b16b81dfc9a0388",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B041 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "3d485ec450ec92bc29fe89be3a9f43c1d00671d1fccadf665867fdb8d33f322f",
+   "note": "Ravi TTS placeholder (SKEL-FIX-B041 new take, tts speed 148, words == final_script B041 exactly, not time-stretched, -20.1 LUFS; pace 5.06 syl/s measured). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b041": {
    "src": "assets/skeleton/captions/B041.png",
@@ -357,11 +357,11 @@
     "id": "voice-b041",
     "asset": "ravi-b041",
     "time": [
-     281.807,
-     284.766708
+     281.173,
+     283.608667
     ],
     "gain": 0.891,
-    "why": "B041 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B041 line, Ravi placeholder, SKEL-FIX-B041: new Ravi TTS take (speed 148, same final_script words, not time-stretched), clip at beat start so gap after B040 speech <=0.8 s. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b041",
