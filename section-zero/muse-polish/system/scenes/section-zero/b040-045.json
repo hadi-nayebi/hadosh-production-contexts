@@ -82,7 +82,7 @@
    "id": "B043",
    "unit": "U04",
    "start": 286.666,
-   "end": 295.066,
+   "end": 292.16,
    "arc": "ARC-4",
    "written": {
     "narration": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed."
@@ -106,7 +106,7 @@
   {
    "id": "B044",
    "unit": "U04",
-   "start": 295.066,
+   "start": 292.16,
    "end": 298.917,
    "arc": "ARC-4",
    "written": {
@@ -232,7 +232,7 @@
     ],
     "time": [
      284.532667,
-     292.932667
+     290.026667
     ],
     "why": "SKEL-B043: caption card = the approved words, on black, until picture layers land."
    },
@@ -247,7 +247,7 @@
      720
     ],
     "time": [
-     292.932667,
+     290.026667,
      296.783667
     ],
     "why": "SKEL-B044: caption card = the approved words, on black, until picture layers land."
@@ -317,8 +317,8 @@
   },
   "ravi-b044": {
    "src": "assets/audio/voice/placeholder-ravi/B044_ravi.wav",
-   "sha256": "8458e899c98ae78fa4ddc0074b8436ad9d6a3bb12811df079926637cf94bc46b",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B044 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "32a70ce1cfd09315ef40f8817c76d357721dedd60c914e188fbe4191070ca1b5",
+   "note": "Ravi TTS placeholder (SKEL-FIX-B044 2026-12-11: new take speed 125, words == final_script B044 exactly, not time-stretched; pace 5.01 syl/s, -20.1 LUFS). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b044": {
    "src": "assets/skeleton/captions/B044.png",
@@ -402,11 +402,11 @@
     "id": "voice-b044",
     "asset": "ravi-b044",
     "time": [
-     295.316,
-     298.716625
+     292.16,
+     295.555167
     ],
     "gain": 0.891,
-    "why": "B044 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B044 line, Ravi placeholder, SKEL-FIX-B044: new Ravi TTS take (speed 125, same final_script words, not time-stretched), clip at beat start shifted earlier so gap after B043 speech <=0.8 s. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b044",
