@@ -932,3 +932,6 @@ Review HAND1811 PASS ok5/wrong0; HAND1812 B089>B092 is mediated by cut B090/B091
 
 ## L-083
 Review HAND1812 PASS: mediated edge via cut B090/B091, mismatch gap closed, beat-file absence OPEN. Empty done-unreviewed 1814/1816 FAIL on sight. Parallel lanes land same row within minutes: assert status at apply, pivot to review, never duplicate. Direct-token only, never connector push_files/Allow card.
+
+## L-084
+HAND1813 B092>B092a: NEW insert inherits panel/fan, loop closes literally, OLD default, absent take stays OPEN never borrow neighbour wav. 1812 review already PASS done parallel, re-assert before duplicating. Direct-token only, never connector push_files/Allow card.
