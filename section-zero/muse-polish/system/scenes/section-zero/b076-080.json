@@ -43,6 +43,10 @@
      {
       "layer": "skel-cap-b077",
       "why": "skeleton caption card on black (placeholder)"
+     },
+     {
+      "layer": "b077-void",
+      "why": "shared computer-void space, frozen pose, 0 camera moves (LAYER-B077-1-R)"
      }
     ]
    },
@@ -172,6 +176,23 @@
      522.969386
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
+   },
+   {
+    "id": "b077-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [1.002004, 0, 0, 0, 0.046593, 0, 0.995124, 0, 0, 0.043387, 0, 0, 0.983961, 0, 0.069664, 0, 0, 0, 1, 0],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     489.894386,
+     496.484386
+    ],
+    "why": "LAYER-B077-1-R: shared computer void under B077, kept not re-established (context/B077.md space.decision/space.continuity/space.camera rows, row 3331: keep shared b076-080 void, frozen pose, 0 camera moves B076-B078, cut zoom-out is drift/defect; b076-080.style.md void background + camera rows). No void node existed in this fragment (only skel-black + caption cards), so added following b060-void/b061-void precedent: asset computer-void (registered b046-050.json), full-frame box, same grade matrix (inverse of root grade hold), after skel-black and before caption cards. time = beat B077 film [492.027719, 498.617719] - 2.133333 (node clock). No new motion, no camera move; cabin/manor, arrows and labels are later LAYER jobs."
    },
    {
     "id": "skel-cap-b076",

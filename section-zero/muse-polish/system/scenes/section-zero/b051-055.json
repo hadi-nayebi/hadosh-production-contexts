@@ -119,6 +119,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b055-void",
+      "why": "LAYER-B055-1 background/space: shared computer void (style sheet b051-055 background row)"
+     },
+     {
       "layer": "skel-cap-b055",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -188,6 +192,44 @@
      338.928875
     ],
     "why": "LAYER-B052-1: shared computer void under B052 (b051-055.style.md background row: near-black void, inherits b046-050.style.md 'void background' near-black, cut@318.5; render.py:17-19 void = inpainted Computer-void-start). Same asset + inverse grade as b050-void / b056-void (counters root grade hold, row 5962) so the void reads continuous across the B05x collection. Background only: the origin halo, 13-arrow fan and the recede are later LAYER/ATOM rows (halo is the moving origin glow, not background). node clock = film - 2.133333 (B052 beat window, same clock as skel-black-b051-055); ARC-6."
+   },
+   {
+    "id": "b055-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     352.529812,
+     360.832729
+    ],
+    "why": "LAYER-B055-1: shared computer void under B055 (b051-055.style.md background row: near-black void, inherits b046-050 void background; B055 holds the same side-view space as B054, no camera move at the boundary, plans/context/B055.md HANDOFF). Same asset + inverse grade as b052-void / b056-void so the void reads continuous across the collection. Background only: the 13-arrow fan, average arrow and boatness label are later LAYER/ATOM rows. node clock = film - 2.133333 (B055 beat window 354.663145-362.966062, same clock as skel-black-b051-055); ARC-7."
    },
    {
     "id": "skel-cap-b051",
