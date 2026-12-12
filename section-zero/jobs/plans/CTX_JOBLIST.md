@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 11:59 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 12:14 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -57,22 +57,22 @@
 | 0053 | B053 | W | pending 15:53 CTX-W-B053 |
 | 0054 | B054 | W | done 23:28 CTX-W-B054 |
 | 0055 | B055 | W | done 06:56 CTX-W-B055 |
-| 0056 | B056 | W | done-partial 06:59 CTX-W-B056 |
+| 0056 | B056 | W | done 07:01 CTX-W-B056 |
 | 0057 | B057 | W | done 23:28 CTX-W-B057 |
 | 0058 | B058 | W | pending |
 | 0059 | B059 | W | done 23:26 CTX-W-B059 |
 | 0060 | B060 | W | done 06:55 CTX-W-B060 |
-| 0061 | B061 | W | claimed 06:59 CTX-W-B061 |
+| 0061 | B061 | W | done 07:04 CTX-W-B061 |
 | 0062 | B062 | W | done 23:27 CTX-W-B062 |
 | 0063 | B063 | W | pending |
 | 0064 | B064 | W | done 23:33 CTX-W-B064 |
-| 0065 | B065 | W | claimed 06:59 CTX-W-B065 |
-| 0066 | B066 | W | pending |
+| 0065 | B065 | W | done 07:06 CTX-W-B065 |
+| 0066 | B066 | W | done 07:06 CTX-W-B066 |
 | 0067 | B067 | W | done 23:29 CTX-W-B067 |
-| 0068 | B068 | W | pending |
+| 0068 | B068 | W | done 07:06 CTX-W-B068 |
 | 0069 | B071 | W | done 23:29 CTX-W-B071 |
-| 0070 | B072 | W | pending |
-| 0071 | B073 | W | pending |
+| 0070 | B072 | W | done 07:10 CTX-W-B072 |
+| 0071 | B073 | W | claimed 07:12 CTX-W-B073 |
 | 0072 | B074 | W | deferred 18:20 CTX-W-B074 |
 | 0073 | B075 | W | deferred 18:20 CTX-W-B075 |
 | 0074 | B075a | W | done 23:29 CTX-W-B075a |
@@ -85,9 +85,9 @@
 | 0081 | B081 | W | deferred 18:20 CTX-W-B081 |
 | 0082 | B082 | W | deferred 18:20 CTX-W-B082 |
 | 0083 | B082a | W | done 23:28 CTX-W-B082a |
-| 0084 | B082b | W | pending |
+| 0084 | B082b | W | done-partial 07:24 CTX-W-B082b |
 | 0085 | B082c | W | done 23:29 CTX-W-B082c |
-| 0086 | B082d | W | pending |
+| 0086 | B082d | W | claimed 07:12 CTX-W-B082d |
 | 0087 | B083 | W | deferred 18:20 CTX-W-B083 |
 | 0088 | B084 | W | deferred 18:20 CTX-W-B084 |
 | 0089 | B085 | W | deferred 18:20 CTX-W-B085 |
@@ -100,7 +100,7 @@
 | 0096 | B087 | W | deferred 18:20 CTX-W-B087 |
 | 0097 | B088 | W | done 18:30 CTX-W-B088 |
 | 0098 | B089 | W | done 23:26 CTX-W-B089 |
-| 0099 | B092 | W | pending |
+| 0099 | B092 | W | claimed 07:13 CTX-W-B092 |
 | 0100 | B092a | W | done 23:29 CTX-W-B092a |
 | 0101 | B092b | W | pending |
 | 0102 | B093 | W | done 23:30 CTX-W-B093 |
@@ -2960,54 +2960,54 @@
 | 3309 | B074 | LAYER-camera | waiting-context 20:22 LAYER-B074-3 |
 | 3310 | B074 | LAYER-pulses | waiting-context 20:22 LAYER-B074-4 |
 | 3311 | B074 | LAYER-pace | done 06:53 LAYER-B074-5 |
-| 3312 | B075 | SKEL | done-partial 21:18 SKEL-B075 |
+| 3312 | B075 | SKEL | pending 07:00 SKEL-B075 |
 | 3313 | B075 | LAYER-space | waiting-context 20:22 LAYER-B075-1 |
 | 3314 | B075 | LAYER-assets | waiting-context 20:22 LAYER-B075-2 |
 | 3315 | B075 | LAYER-camera | waiting-context 20:22 LAYER-B075-3 |
 | 3316 | B075 | LAYER-pulses | waiting-context 20:22 LAYER-B075-4 |
 | 3317 | B075 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B075 (pace). Claim only when the gate holds (SKEL-B075 is on muse/sz-next). |
-| 3318 | B075a | SKEL | done-partial 21:18 SKEL-B075a |
+| 3318 | B075a | SKEL | pending 07:00 SKEL-B075a |
 | 3319 | B075a | LAYER-space | waiting-context 20:22 LAYER-B075a-1 |
 | 3320 | B075a | LAYER-assets | waiting-context 20:22 LAYER-B075a-2 |
 | 3321 | B075a | LAYER-camera | waiting-context 20:22 LAYER-B075a-3 |
 | 3322 | B075a | LAYER-pulses | waiting-context 20:22 LAYER-B075a-4 |
 | 3323 | B075a | LAYER-pace | done-partial 06:08 LAYER-B075a-5 |
-| 3324 | B076 | SKEL | done-partial 21:18 SKEL-B076 |
+| 3324 | B076 | SKEL | pending 07:00 SKEL-B076 |
 | 3325 | B076 | LAYER-space | done 06:53 LAYER-B076-1 |
 | 3326 | B076 | LAYER-assets | done 06:53 LAYER-B076-2 |
 | 3327 | B076 | LAYER-camera | done 06:53 LAYER-B076-3 |
 | 3328 | B076 | LAYER-pulses | done 06:53 LAYER-B076-4 |
 | 3329 | B076 | LAYER-pace | done 06:53 LAYER-B076-5 |
-| 3330 | B077 | SKEL | done-partial 21:18 SKEL-B077 |
+| 3330 | B077 | SKEL | pending 07:00 SKEL-B077 |
 | 3331 | B077 | LAYER-space | done-partial 06:13 LAYER-B077-1 |
 | 3332 | B077 | LAYER-assets | done-partial 06:22 LAYER-B077-2 |
 | 3333 | B077 | LAYER-camera | done-partial 06:27 LAYER-B077-3 |
-| 3334 | B077 | LAYER-pulses | done-partial 06:27 LAYER-B077-4 |
-| 3335 | B077 | LAYER-pace | done-partial 06:08 LAYER-B077-5 |
+| 3334 | B077 | LAYER-pulses | done 07:04 LAYER-B077-4 |
+| 3335 | B077 | LAYER-pace | done 07:04 LAYER-B077-5 |
 | 3336 | B078 | SKEL | done 06:45 SKEL-B078 |
 | 3337 | B078 | LAYER-space | waiting-context 20:22 LAYER-B078-1 |
 | 3338 | B078 | LAYER-assets | waiting-context 20:22 LAYER-B078-2 |
 | 3339 | B078 | LAYER-camera | waiting-context 20:22 LAYER-B078-3 |
 | 3340 | B078 | LAYER-pulses | waiting-context 20:22 LAYER-B078-4 |
-| 3341 | B078 | LAYER-pace | done-partial 06:13 LAYER-B078-5 |
+| 3341 | B078 | LAYER-pace | done 07:04 LAYER-B078-5 |
 | 3342 | B079 | SKEL | done 06:45 SKEL-B079 |
 | 3343 | B079 | LAYER-space | waiting-context 20:22 LAYER-B079-1 |
 | 3344 | B079 | LAYER-assets | waiting-context 20:22 LAYER-B079-2 |
 | 3345 | B079 | LAYER-camera | waiting-context 20:22 LAYER-B079-3 |
 | 3346 | B079 | LAYER-pulses | waiting-context 20:22 LAYER-B079-4 |
-| 3347 | B079 | LAYER-pace | done-partial 06:13 LAYER-B079-5 |
-| 3348 | B079a | SKEL | done-partial 21:18 SKEL-B079a |
+| 3347 | B079 | LAYER-pace | done 07:04 LAYER-B079-5 |
+| 3348 | B079a | SKEL | pending 07:04 SKEL-B079a |
 | 3349 | B079a | LAYER-space | waiting-context 20:22 LAYER-B079a-1 |
 | 3350 | B079a | LAYER-assets | waiting-context 20:22 LAYER-B079a-2 |
 | 3351 | B079a | LAYER-camera | waiting-context 20:22 LAYER-B079a-3 |
 | 3352 | B079a | LAYER-pulses | waiting-context 20:22 LAYER-B079a-4 |
-| 3353 | B079a | LAYER-pace | done-partial 06:13 LAYER-B079a-5 |
-| 3354 | B080 | SKEL | done-partial 21:18 SKEL-B080 |
+| 3353 | B079a | LAYER-pace | done 07:04 LAYER-B079a-5 |
+| 3354 | B080 | SKEL | pending 07:04 SKEL-B080 |
 | 3355 | B080 | LAYER-space | waiting-context 20:22 LAYER-B080-1 |
 | 3356 | B080 | LAYER-assets | waiting-context 20:22 LAYER-B080-2 |
 | 3357 | B080 | LAYER-camera | waiting-context 20:22 LAYER-B080-3 |
 | 3358 | B080 | LAYER-pulses | waiting-context 20:22 LAYER-B080-4 |
-| 3359 | B080 | LAYER-pace | done-partial 06:27 LAYER-B080-5 |
+| 3359 | B080 | LAYER-pace | done 07:04 LAYER-B080-5 |
 | 3360 | B081 | SKEL | done-partial 21:18 SKEL-B081 |
 | 3361 | B081 | LAYER-space | waiting-context 20:22 LAYER-B081-1 |
 | 3362 | B081 | LAYER-assets | waiting-context 20:22 LAYER-B081-2 |
@@ -4316,7 +4316,7 @@
 | 6026 | B043 | GAPCLOSE | done 04:05 GAPCLOSE-B043-0313-R |
 | 6027 | B044 | GAPCLOSE | done 04:14 GAPCLOSE-B044-0313-R |
 | 6028 | B027 | ATOM | done 06:58 ATOM-B027-SYNC-ENTRY |
-| 6029 | B028 | ATOM | pending 03:46 ATOM-B028-SYNC-ENTRY (from STD-B028 row 2168, std.sync.entry BREACH) |
+| 6029 | B028 | ATOM | done-partial 07:12 ATOM-B028-SYNC-ENTRY |
 | 6030 | B075 | GAPCLOSE | duplicate-done 03:47 GAPCLOSE-B075-0345 |
 | 6031 | ALL | CTXREV | done 03:50 CTXREV-0345 |
 | 6032 | B071 | GAPCLOSE | done 04:01 GAPCLOSE-B071-0345 |
@@ -4403,7 +4403,7 @@
 | 6167 | ALL | FIX | done 05:44 FIX-PACE-RULE-PIN |
 | 6168 | ALL | FIX | done 05:38 FIX-DENSITY-RULE-PIN |
 | 6169 | B038 | ATOM | done 05:38 ATOM-B037-B038-PULSE-RETIME |
-| 6170 | B041 | ATOM | claimed 06:50 ATOM-B041-B042-PULSE-RETIME |
+| 6170 | B041 | ATOM | done 07:02 ATOM-B041-B042-PULSE-RETIME |
 | 6171 | B097,B086a,B086c | GAPCLOSE | done-partial 05:31 TLDR-0527 |
 | 6172 | B023 | ATOM | blocked-design 05:37 ATOM-B023-DENSITY |
 | 6173 | ALL | TOOLS | done 05:39 CONVERGE-0535 |
@@ -4450,12 +4450,12 @@
 | 6215 |  | CTX | done 06:22 SRCADD-B038-B049-B050 |
 | 6216 |  | FIX | pending 06:18 FIX-PUSHER-QUEUE-DRAIN |
 | 6217 | B050 | AUD-STEM | pending 06:15 NEEDS-STEM-B050-0615 |
-| 6218 | B039 | ATOM | pending 06:17 ATOM-B039-SETTLE |
+| 6218 | B039 | ATOM | claimed 07:11 ATOM-B039-SETTLE |
 | 6219 | B040 | ATOM | pending 06:18 ATOM-B040-CAPTION-CPS |
 | 6220 |  | CTX | done 06:28 SRCADD-B038-R |
 | 6221 |  | CTX | done 06:39 STABLE-B038-STAGING |
 | 6222 | B039,B040,B050 | GAPCLOSE | done-partial 06:30 TLDR-0630 |
-| 6223 | B023 | ATOM | pending 06:34 ATOM-SYNC-ENTRY-B023b |
+| 6223 | B023 | ATOM | done-partial 07:16 ATOM-SYNC-ENTRY-B023b |
 | 6224 | ALL | TOOLS | done 06:38 CONVERGE-0635 |
 | 6225 | B026 | ATOM | done 06:48 ATOM-B026-SYNC-ENTRY-R |
 | 6226 | B057 | GAPCLOSE | done-partial 06:47 TLDR-0642 |
@@ -4467,11 +4467,30 @@
 | 6232 | B045 | GAPCLOSE | done-partial 06:48 GAPCLOSE-B045-0643 |
 | 6233 | ALL | REVIEW | done-partial 06:48 REVIEW-CTXREV-0643 |
 | 6234 | B051-B065 | STD-T | done 06:48 LEARN-0647 |
-| 6235 | B060 | SRCADD | done-partial 06:59 SRCFIX-B060-BGR |
-| 6236 | B076 | GAPCLOSE | done-partial 06:48 GAPCLOSE-B076-0645 |
-| 6237 | B055 | GAPCLOSE | done-partial 06:53 GAPCLOSE-B055-NAME-0650 |
-| 6238 | B060 | GAPCLOSE | done-partial 06:53 GAPCLOSE-B060-FORK-0650 |
-| 6239 | B065 | GAPCLOSE | done-partial 06:53 GAPCLOSE-B065-HINGE-0650 |
-| 6240 | B073 | GAPCLOSE | done-partial 06:53 GAPCLOSE-B073-ARC9-0650 |
-| 6241 | B074 | GAPCLOSE | done-partial 06:53 GAPCLOSE-B074-ARC9-0650 |
-| 6242 | B076 | GAPCLOSE | done-partial 06:53 GAPCLOSE-B076-CALLBACK-0650 |
+| 6235 | B060 | SRCADD | done 07:00 SRCFIX-B060-BGR |
+| 6236 | B076 | GAPCLOSE | done 07:08 GAPCLOSE-B076-0645 |
+| 6237 | B055 | GAPCLOSE | done 07:08 GAPCLOSE-B055-NAME-0650 |
+| 6238 | B060 | GAPCLOSE | pending 07:08 GAPCLOSE-B060-FORK-0650 |
+| 6239 | B065 | GAPCLOSE | done 07:08 GAPCLOSE-B065-HINGE-0650 |
+| 6240 | B073 | GAPCLOSE | done 07:08 GAPCLOSE-B073-ARC9-0650 |
+| 6241 | B074 | GAPCLOSE | done 07:08 GAPCLOSE-B074-ARC9-0650 |
+| 6242 | B076 | GAPCLOSE | done 07:08 GAPCLOSE-B076-CALLBACK-0650 |
+| 6243 | B056 | W | done 07:06 CTX-W-B056-R |
+| 6244 | B055 | GAPCLOSE | done 07:09 GAPCHK-B055-AUDIO72 |
+| 6245 |  | MANIFESTO | done-partial 07:10 MANIFESTO-0700 |
+| 6246 | B055 | GAPCLOSE | pending 07:08 GAPCLOSE-B055-TAKE-0655 |
+| 6247 | B060 | GAPCLOSE | done-partial 07:00 GAPCLOSE-B060-SLOT-0655 |
+| 6248 | B074 | GAPCLOSE | done-partial 07:00 GAPCLOSE-B074-PATROL-0655 |
+| 6249 | B043 | GAPCLOSE | done-partial 07:08 TLDR-0657 |
+| 6250 | B061 | W | done 07:09 CTX-W-B061-R |
+| 6251 | B066 | W | done 07:09 CTX-W-B066-R |
+| 6252 | B072 | GAPCLOSE | done-partial 07:04 GAPCLOSE-B072-ORIGIN-0700 |
+| 6253 | B073 | GAPCLOSE | done-partial 07:04 GAPCLOSE-B073-CLOCK-0700 |
+| 6254 | B074 | GAPCLOSE | done-partial 07:04 GAPCLOSE-B074-GROUNDED-0700 |
+| 6255 | B061 | W | done-partial 07:08 CTX-W-B061-R2 |
+| 6256 | ALL | TOOLS | done 07:08 CONVERGE-0705 |
+| 6257 | B056 | SRCADD | done-partial 07:12 FMFIX-B056-B068-GAPSOPEN |
+| 6258 | B083 | GAPCLOSE | done-partial 07:08 GAPCLOSE-B083-13ARROW-0705 |
+| 6259 | B086 | GAPCLOSE | done-partial 07:08 GAPCLOSE-B086-CONCEPTS-0705 |
+| 6260 | B088 | GAPCLOSE | done-partial 07:08 GAPCLOSE-B088-FORK-0705 |
+| 6261 | B061 | SRCADD | done-partial 07:12 FMFIX-B061-B066-GAPSOPEN-R |

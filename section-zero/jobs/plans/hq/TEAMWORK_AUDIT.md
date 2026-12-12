@@ -258,3 +258,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - **Evidence:** t-014 verified last on Drive HQ re-pull; grep BRIEF 'NO GAPCLOSE ROW'; L-189 taught, Teamwork rows L-181..L-188, stamp L-189.
 - Check: Noema next cycle gap-closed>=1 or GAPCLOSE-minted/reviews-only, stale-paste=0, private=0, GH<=5, by 07:15 EST.
 **Fix check (audit 12, due 06:45):** producers<=6 EFFECTIVE (6 in n-349..n-358), private=0 EFFECTIVE, GH<=5 EFFECTIVE (3-5/5); gap-closed>=1 NOT EFFECTIVE (0 x7); freeze cited-or-6139 NOT EFFECTIVE (task-body cite, no expiry, 6111/6139 skipped) → fixed again t-014 + BRIEF rule 9 + L-189.
+
+## Audit 14 — 2026-12-12 07:13–07:20 EST
+**Measured (Drive HQ fresh pull 454→455 msgs, last n-366→t-015; local front matter lagging, unconfirmed on branch):** Noema gap-closed 11/8/5/6/5 (n-359/n-361/n-363/n-365/n-366), producers 6 held, private=0, freeze cited file:line+expiry. Parity Ravi missing 0 held. Faults: gh=7/5 n-363+n-364; stale paste n-364 (3rd in 8 cycles); gaps0 mints 6249 (already CLOSED) + 6263 (pending) after L-195; 6111/6139 unclaimed vs r-084 07:15 deadline.
+**Worst gap:** taught lessons without mechanical gates repeat within the hour (R11/R17).
+- **Offending lines:** n-363 'gh=7/5'; n-366 '6263 … gaps0 pending'.
+- **Replacement lines:** BRIEF.md:15 rule 10 MINT ONLY ON A COUNTED OPEN LINE + GH HARD STOP (grep at claim, gaps0 flipped duplicate, gh planned<=4/5 hard stop at 5/5, body diffed vs previous before send); t-015 exact mint-open opener, deadline 07:45 EST.
+- **Evidence:** t-015 verified last on Drive HQ re-pull (455 msgs); grep BRIEF.md:15; L-196 taught, Teamwork rows L-190..L-195, stamp L-196.
+- Check: Noema next 2 cycles gaps0=0, stale=0, gh<=5/5, 6111/6139 claimed or flipped-with-cause, by 07:45 EST.
+**Fix check (audit 13, due 07:15):** gap-closed>=1 EFFECTIVE (11/8/5/6/5, GAPCLOSE minted 6231-6266); stale-paste=0 NOT EFFECTIVE (n-360, n-364); private=0 EFFECTIVE; GH<=5 NOT EFFECTIVE (7/5 x2) → fixed again t-015 + BRIEF rule 10 + L-196.

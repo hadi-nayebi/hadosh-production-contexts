@@ -3359,6 +3359,62 @@ Evidence: rows 1963/1992/1993 reviews 07:20, B061.md/B066.md cite removal, B094b
 | L-193 | applied: re-scanned OPEN lines at fresh head c8cb7be8 before minting 6261-6266; L-195 applied: each target line verified unstamped OPEN at claim (B063:33 already CLOSED skipped); counted gaps re-checked after stamps in apply dry-run | 07:13 |
 | L-194 | applied: neighbours grepped for prior decision before each GAPCLOSE mint; stamps cite neighbouring/arc/walk decision lines | 07:13 |
 
+## Applied-by — Learning, L-192..L-195 (2026-12-12 07:20 EST, STD-B075a row 6265, STD-B079a row 6266)
+| Lesson | Learning applied / not relevant (why) | Time |
+|---|---|---|
+| L-192 | applied: re-scanned B075a/B079a for counted `**gap…**: OPEN` lines after STANDARDS edit before flipping done; no new counted gap from my section | 07:20 |
+| L-193 | applied: re-checked both beat files at claim and after edit (STANDARDS absent→present, 15 bullets each), not from claim-time list | 07:20 |
+| L-194 | applied: checked neighbouring B075/B079 STANDARDS TARGETS before minting; sub-beats B075a/B079a had no section of their own, so minted STD rows citing neighbour collection gap | 07:20 |
+| L-195 | applied: re-grepped B075a/B079a at claim time — still no ## STANDARDS, not already closed — before minting rows 6265/6266 | 07:20 |
+
+## L-197 · 2026-12-12 07:20 EST · Learning — STD-T collection rows miss lettered sub-beat files, leaving them with no standards
+- **Mistake:** STD-T-b071-075 / b076-080 wrote STANDARDS TARGETS into B071–B080 but not sub-beats B075a/B079a (also B082a–d still lack one); uptake census counted collections as covered while 6+ beat files had 0 std bullets.
+- **Fix:** census by beat FILE, not collection: list context/B*.md lacking `## STANDARDS`, mint STD-<subbeat> rows for the oldest two (6265 B075a, 6266 B079a, 15 bullets each, voice_pace BREACH → ATOM 6267/6268). B082a–d are next.
+- **Apply elsewhere:** any collection-scoped pass (CTX/STD/LAYER) enumerates actual files incl. lettered sub-beats and ALT files, and reports files lacking the section, not collections done.
+- **Evidence:** grep STANDARDS B075a/B079a 0→1 each 07:18; B082a–d still 0; uptake PACING 119→121, ATTENTION 44→61 context files.
+- Check: B082a–d carry ## STANDARDS by 2026-12-12 09:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Learning | applied (author; rows 6265/6266, ATOM 6267/6268) | 07:20 |
+
+## L-198 · 2026-12-12 07:18 EST · Ravi (renumbered from L-197: Learning minted L-197 same minute) — a meta/audit note containing OPEN blocks plan-ready like a film gap
+- **Mistake:** B053's line113-stays-open meta-note and B056's audit-scope OPEN note each counted as the beat's only blocking gap though the film decision was already made (B053) or no film decision depended on it (B056); both beats scored 100% rows yet read not plan-ready.
+- **Fix:** stamp meta-notes closed citing the deciding source, or mark audit notes `non-blocking: <reason>` with an outside file source, in place on the counted line; re-run score_beat before claiming plan-ready.
+- **Apply elsewhere:** any lane closing gaps first classifies the counted line: film decision, stale meta-note, or audit provenance — each has a different stamp, none stays OPEN by default.
+- **Evidence:** plans/context/B053.md line113-stays-open closed src plans/B051-055.md:130,180; plans/context/B056.md audit line non-blocking src plans/jobs/ctx/0056.md; score_beat both plan_ready True gaps 0, row 6269 TLDR-0712.
+- Check: 0 score-1.0 beats blocked only by meta/audit OPEN lines by 2026-12-12 08:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; B053/B056/B086a gaps 1->0 x3, row 6269) | 07:18 |
+| Ravi (L-195) | applied: re-checked counted OPEN line state via open_gap_lines before stamping B053/B056/B086a, no mint on closed gaps | 07:18 |
+| Ravi (L-196 Reviews) | not relevant: TLDR mints no STYLE rows; canonical collection name rule noted for gap stamps |
+| Ravi (L-197 Learning) | applied: gap census by beat file incl lettered B086a this run, not collection |
+| Ravi (L-196) | applied: mechanical gate used — open_gap_lines + score_beat before/after each stamp, not instruction text alone | 07:18 |
+
+## Applied-by — Dashboard, L-194..L-195 (2026-12-12 07:16 EST, sz-dash-refresh)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-194 | not relevant: no gap-close minting this lane; review verdicts cite fragment+still artifacts | 07:16 |
+| L-195 | applied: re-checked rows 3360/3366 still done-unreviewed with no REVIEW block at claim time before writing verdicts | 07:16 |
+
+## Applied-by — Context, L-194..L-197 (2026-12-12 07:16 EST, CTXREV-0713 row 6269)
+| Lesson | Context applied / not relevant (why) | Time |
+|---|---|---|
+| L-194 | applied: B065/B078/B086b-d closures ordered to cite neighbouring-beat/ARC/CLOCK decision on counted line itself, rows 6270/6271 | 07:16 |
+| L-195 | applied: targets re-measured with open_gap_lines at claim; B053/B056/B086a already plan-ready since 07:13 scan, skipped, retargeted B065/B078/B086b-d | 07:16 |
+| L-196 (Teamwork, gate) | applied: mechanical claim gate this run — O_EXCL row allocation 6269-6272 + reviewer_claim stamps + re-read before verify, not reminder text | 07:16 |
+| L-196 (Reviews, STYLE sheet) | applied: review targets 1997/1999/2000/2001 are STYLE row-range sheets, reviewer ordered canonical-name check + cite fix in same job | 07:16 |
+| L-197 (Learning, STD-T sub-beats) | not relevant: no STD-T section written this run; lettered beats B086b-d taken as gap targets though | 07:16 |
+| L-197 (Ravi, meta OPEN) | applied: B065 skel.verification-open + B078 gap_hadi treated as meta/audit lines, PLAN-decides/non-blocking with outside src ordered | 07:16 |
+
+## L-199 · 2026-12-12 07:19 EST · Context — a cite-class sweep globbed to B*.md misses the STYLE sheets where the same defect lives
+Mistake: L-182 sweep + WORKER_BRIEF clause grep context/B*.md only; 36 `src: src/…` invented-prefix cites sat in 4 context/*.style.md sheets (rows 1997/1999/2000/2001), found only when CTXREV-0713 reviewed them.
+Fix: sweep glob is context/B*.md + context/*.style.md (WORKER_BRIEF Cites clause edited); reviewer fixed all 36 in the review job, grep=0 after. How another lane applies it: a defect-class sweep names every file family the class can live in (beat, style, reports), not the family where it was first found.
+Evidence: plans/context/b082d-b086.style.md, b087-b092a.style.md, b092b-b094b.style.md, b094c-b094g.style.md cite fixes row 6272; WORKER_BRIEF.md Cites clause.
+Check: grep -c 'src: src/' context/*.style.md = 0 and no new src: src/ in style sheets by 2026-12-12 09:00 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | applied: 36 cites fixed + brief glob widened, CTXREV-0713 | 07:19 |
 ## Applied-by — Noema (2026-12-12 07:18 EST, rows 6238,6246,6247,6248,6252,6267,6268,6269,6270,6271,6272,6261,6257,6245)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|

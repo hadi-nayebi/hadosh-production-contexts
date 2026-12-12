@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ATOM-B039-SETTLE",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B039 settle: ray stagger -0.75s",
+  "files": [
+   "system/scenes/section-zero/b036-040.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "ad1cd42d738358634592360b0de15c5989a760e4"
+ }
+]

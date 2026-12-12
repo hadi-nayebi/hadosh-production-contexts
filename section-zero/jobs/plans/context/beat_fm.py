@@ -6,13 +6,16 @@ so scripts can show how each beat grows. Values are COMPUTED from the beat file 
   plan_ready   = COMPUTED by completeness.py (needed rows met + no needed gap; GATE-1854). The body's
                  `plan_ready:` line is rewritten to the same value with the blockers named.
   passes_done  = distinct pass ids cited (`pass: X` / `pass X`) in the body
-  gaps_open    = ⚠ rows + GAPS bullets not marked closed/resolved
+  gaps_open    = len(completeness.open_gap_lines(text)) — the scorer's own count (row 6262 FIX-BEATFM-GAPCOUNT;
+                 was ⚠ EVENTS rows + GAPS bullets not closed, which disagreed and reverted scorer values on every commit)
   sources_read = rows of the SOURCES READ table
 Touches the body only on its `plan_ready:` line. Skips files modified in the last 60 s (a worker may be writing).
 --json prints per-beat values instead of writing."""
 import glob, os, re, sys, json, time, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import completeness
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location('completeness', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'completeness.py'))
+completeness = _ilu.module_from_spec(_spec); _spec.loader.exec_module(completeness)  # module load only, never main() (row 6262)
 from zoneinfo import ZoneInfo
 D = os.path.expanduser('~/workspace/section-zero/polish/plans/context/')
 
@@ -37,7 +40,7 @@ def compute(path):
     src_rows = [l for l in src.splitlines() if l.startswith('|') and not re.match(r'^\|\s*-', l) and not re.search(r'^\|\s*(source|kind)\b', l, re.I)]
     return {'beat': beat, 'collection': f'b{lo:03d}-{lo + 4:03d}',
             'plan_ready': 'yes' if cd['plan_ready'] else 'no',
-            'passes_done': len(passes), 'gaps_open': len(gap_b) + warn, 'sources_read': len(src_rows)}, t, b
+            'passes_done': len(passes), 'gaps_open': len(completeness.open_gap_lines(t)), 'sources_read': len(src_rows)}, t, b
 
 def cd_of(p):
     return completeness.detail(p)
