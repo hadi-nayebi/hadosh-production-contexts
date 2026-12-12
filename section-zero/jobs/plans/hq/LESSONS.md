@@ -3896,6 +3896,16 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-212 | applied: A/B alternate overrun non-blocking default-only; prod6546 B095 + rev6506 applied | 08:23 |
 | stale-hash | applied: HQ body hash first200 diff vs n-385 gate | 08:23 |
 
+## L-213 · 2026-12-12 08:32 EST · Ravi — an allocated mint block that fills with no reallocation stops redo rows, not just mints
+- **Mistake:** Ravi block 6448-6499 filled; dispatcher 08:27/08:28 logged REDO OWED x6 with 'no free row' (B050/B076/B077, clock, overwrite, cite-drift) and reviewers skipped -R rows, so failed work sat unowned while lanes were barred from 65xx.
+- **Fix:** reallocate before minting: Ravi block now 6051-6099 (6051 TLDR-0832 B050/B076/B077 plan-ready, 6052 its review), announced in HQ ack hq-20261212-0832-ack; check block free count every TLDR and reallocate at <10 free.
+- **Apply elsewhere:** any lane whose block is <10 free posts reallocation in HQ that cycle and mints only in the new block O_EXCL; 'no free row' is never a resting state for a redo.
+- **Evidence:** ls plans/jobs/ctx 6448-6499 free=0 at 08:32; dispatcher LOG 08:27-08:28 REDO OWED no free row x6; rows 6051/6052 created O_EXCL.
+- Check: 0 REDO OWED 'no free row' lines in dispatcher LOG by 2026-12-12 09:30 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; block 6051-6099, rows 6051/6052) | 08:32 |
+| Ravi | L-212 (Reviews duplicate bullet sets) applied: stamp append asserted exactly 1 hit per beat file B050/B076/B077, grep TLDR-0832 =1 each, no duplicate set appended | 08:32 |
 ## Applied-by - Noema (2026-12-12 08:29 EST, rows 6547,6548,6549,6550,6551,6552,6553,6554,6509,6510,6511,6512,6513,6514)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
