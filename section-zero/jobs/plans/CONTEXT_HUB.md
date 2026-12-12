@@ -1,13 +1,13 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-12 11:18 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 11:06 EST.
+Updated 2026-12-12 11:28 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 11:06 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **125** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **4942** files — done 2307 · to review 52 · claimed 3 · pending 709 · deferred 1133 · blocked 7 · blocked-asset 2 · blocked-design 1 · done-skip 1 · duplicate 94 · ineffective 1 · machine-checked 16 · needs-target 20 · no-change 1 · pending-redo 1 · review-failed 75 · reviewed-ineffective 2 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 205 · waiting-context 283 · waiting-hadi 27 · withdrawn 1
-- Ready to plan: **59 / 125** beats · average completeness 79.6%
+- Jobs: **4951** files — done 2320 · to review 53 · claimed 2 · pending 702 · deferred 1133 · blocked 7 · blocked-asset 2 · blocked-design 1 · done-skip 1 · duplicate 94 · ineffective 1 · machine-checked 16 · needs-target 23 · no-change 1 · pending-redo 1 · review-failed 75 · reviewed-ineffective 2 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 205 · waiting-context 283 · waiting-hadi 27 · withdrawn 1
+- Ready to plan: **55 / 125** beats · average completeness 80.1%
 - Noema findings folded in: 122 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
 - Video edits never happen here: EXECUTE jobs work on `muse/sz-next`; only Ravi fast-forwards `muse/section-zero-polish` (live).
@@ -86,22 +86,22 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
 | 1 | Opening | B001–B008 | 8/8 | 50 | 0 | 59 | UNITS-DEF (08:42) |
-| 2 | 1D | B009–B020 | 12/12 | 44 | 0 | 59 | CONVERGE-1105 (11:08) |
+| 2 | 1D | B009–B020 | 12/12 | 44 | 0 | 59 | CONVERGE-1105 (11:20) |
 | 3 | 2D | B021–B035 | 15/15 | 48 | 0 | 95 | CTX-B026-CLOCKFIX (08:23) |
 | 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | TLDR-0657 (11:18) |
 | 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | GAPCLOSE-B049-1035 (11:03) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | TLDR-0712 (11:18) |
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | GAPCLOSE-B055-0855 (09:59) |
 | 8 | Back to local space · purpose | B056–B064 | 9/9 | 98 | 8 | 2 | STD-DEDUPE-B057 (11:15) |
-| 9 | House tour | B065–B077 | 12/12 | 99 | 10 | 40 | GAPCLOSE-B068-1100 (11:14) |
-| 10 | Sphere | B078–B082c | 9/9 | 90 | 5 | 18 | GAPCLOSE-B082-B083-B088-1043 (11:14) |
+| 9 | House tour | B065–B077 | 12/12 | 99 | 10 | 40 | GAPCLOSE-B076-1105 (11:20) |
+| 10 | Sphere | B078–B082c | 9/9 | 92 | 2 | 26 | CTX-HAND-B078>B079 (11:42) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 100 | 1 | 0 | GAPCLOSE-B082d-0915 (10:18) |
-| 12 | Language space | B083–B094 | 17/17 | 90 | 10 | 27 | CTX-ASSET-B094 (10:53) |
-| 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 94 | 2 | 27 | GAPCLOSE-PACE-1113 (11:17) |
+| 12 | Language space | B083–B094 | 17/17 | 90 | 9 | 26 | CTX-ASSET-B094 (10:53) |
+| 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 94 | 2 | 27 | GAPCLOSE-PACE-1113 (11:23) |
 | 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 94 | 2 | 9 | CTX-ASSET-B094e (11:11) |
-| 15 | Directions keep producing | B095–B102 | 6/6 | 83 | 1 | 32 | CTX-ASSET-B102 (11:21) |
-| 16 | Stay inside → Attention | B105–B108 | 4/4 | 74 | 0 | 31 | CTX-ASSET-B105 (11:20) |
-| 17 | Prediction | B109–B109 | 1/1 | 75 | 0 | 4 | CTX-C-B109 (09:38) |
+| 15 | Directions keep producing | B095–B102 | 6/6 | 83 | 1 | 37 | CTX-ASSET-B099 (11:27) |
+| 16 | Stay inside → Attention | B105–B108 | 4/4 | 83 | 0 | 31 | CTX-ASSET-B107 (11:26) |
+| 17 | Prediction | B109–B109 | 1/1 | 88 | 0 | 3 | CTX-ASSET-B109 (11:25) |
 
 ARC v2 (22 steps, ending expanded) is a draft until Hadi answers the runtime question.
 
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-12 11:06 EST):
 
 Recently finished locally:
 
+- 11:42 CTX-HAND-B078>B079 (B078>B079, done-unreviewed)
+- 11:27 CTX-HAND-B079a>B080 (B079a>B080, done-unreviewed)
+- 11:27 CTX-ASSET-B099 (B099, done)
+- 11:26 CTX-ASSET-B107 (B107, done-unreviewed)
+- 11:25 CTX-ASSET-B109 (B109, done-unreviewed)
+- 11:24 CTX-ASSET-B108 (B108, done-unreviewed)
+- 11:24 CTX-ASSET-B097a (B097a, done)
+- 11:22 CTX-ASSET-B106 (B106, done-unreviewed)
 - 11:21 CTX-ASSET-B102 (B102, done-unreviewed)
-- 11:20 CTX-ASSET-B105 (B105, done-unreviewed)
-- 11:15 CTX-ASSET-B097 (B097, done)
-- 11:13 CTX-ASSET-B099 (B099, done-unreviewed)
-- 11:12 CTX-ASSET-B096 (B096, done)
-- 11:11 CTX-ASSET-B094e (B094e, done)
-- 11:10 CTX-ASSET-B097a (B097a, done-unreviewed)
-- 10:58 CTX-ASSET-B094f (B094f, done)
-- 10:53 CTX-ASSET-B094 (B094, done)
-- 10:43 CTX-ASSET-B092b (B092b, done)
+- 11:21 CTX-ASSET-B096 (B096, done)
 
 ## Cross-project
 
