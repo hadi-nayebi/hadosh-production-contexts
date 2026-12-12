@@ -64,6 +64,14 @@
       "why": "LAYER-B047-1: settled 13-ray flower, houseboat+cutter selection held (B047.md PROPOSED 'flower, houseboat+cutter green, others dimmed', cut@295.5-298.5); 13 arrows kept (13-arrow rule); no boat pictures. Bracket [ size, history, speed, ? ] (b045-coords ends at B046 end) and the corner() axis strokes on 'perpendicular' (ending.py:94-113) are main-asset layers LAYER-B047-2+, not this background."
      },
      {
+      "layer": "b045-coords",
+      "why": "LAYER-B047-2: coordinate bracket held through B047 (node in b040-045.json, end moved from B046 end to B047 end with the cut's exit fade; ending.py:41-71,130-132 vis until entry_start-.13; cut keeps it to ~300.87, B047.md C-PASS). The '?' slot is LAYER-B046-2 (not built yet), so it reads [ size, history, speed ] here."
+     },
+     {
+      "layer": "b047-corner",
+      "why": "LAYER-B047-2: three muted-green axis strokes + two right-angle marks drawn from the common origin on 'perpendicular', faded out before B048 (ending.py:94-113)"
+     },
+     {
       "layer": "skel-cap-b047",
       "why": "skeleton caption card (placeholder, now over the shared space)"
      }
@@ -203,6 +211,210 @@
      327.612251
     ],
     "why": "ATOM-B050-2: computer void under B050 (render.py:17-19; cut@317.3-320.3 arrows on dark void, B050.md visual.cut_sequence); node clock = film - 2.133333, same window as skel-cap-b050; ARC-5"
+   },
+   {
+    "id": "b047-corner",
+    "type": "space3d",
+    "space": "b036",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     306.73823,
+     308.622313
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       306.73823,
+       0
+      ],
+      [
+       306.98823,
+       1,
+       "smoothstep"
+      ],
+      [
+       307.972313,
+       1
+      ],
+      [
+       308.622313,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "prims": [
+     {
+      "id": "b047-corner-axis0",
+      "kind": "line",
+      "from": [
+       0.33644,
+       -1.10585,
+       2.20977
+      ],
+      "to": [
+       0.96644,
+       -1.10585,
+       2.20977
+      ],
+      "color": "#4e7870",
+      "width": 3,
+      "tracks": {
+       "draw": [
+        [
+         306.73823,
+         0
+        ],
+        [
+         307.18823,
+         1,
+         "smoothstep"
+        ]
+       ]
+      },
+      "_why": "ending.py:100-107 corner(): axis 0 stroke length 0.63 from origin (a[2]=2.20977), drawn 0.45 s, stagger 0.15 s x0; BGR(112,120,78) w3 = RGB(78,120,112) single muted green (B047.md OPEN-1 closed: cut wins)"
+     },
+     {
+      "id": "b047-corner-axis1",
+      "kind": "line",
+      "from": [
+       0.33644,
+       -1.10585,
+       2.20977
+      ],
+      "to": [
+       0.33644,
+       -0.34585,
+       2.20977
+      ],
+      "color": "#4e7870",
+      "width": 3,
+      "tracks": {
+       "draw": [
+        [
+         306.88823,
+         0
+        ],
+        [
+         307.33823,
+         1,
+         "smoothstep"
+        ]
+       ]
+      },
+      "_why": "ending.py:100-107 corner(): axis 1 stroke length 0.76 from origin (a[2]=2.20977), drawn 0.45 s, stagger 0.15 s x1; BGR(112,120,78) w3 = RGB(78,120,112) single muted green (B047.md OPEN-1 closed: cut wins)"
+     },
+     {
+      "id": "b047-corner-axis2",
+      "kind": "line",
+      "from": [
+       0.33644,
+       -1.10585,
+       2.20977
+      ],
+      "to": [
+       0.33644,
+       -1.10585,
+       2.70977
+      ],
+      "color": "#4e7870",
+      "width": 3,
+      "tracks": {
+       "draw": [
+        [
+         307.03823,
+         0
+        ],
+        [
+         307.48823,
+         1,
+         "smoothstep"
+        ]
+       ]
+      },
+      "_why": "ending.py:100-107 corner(): axis 2 stroke length 0.5 from origin (a[2]=2.20977), drawn 0.45 s, stagger 0.15 s x2; BGR(112,120,78) w3 = RGB(78,120,112) single muted green (B047.md OPEN-1 closed: cut wins)"
+     },
+     {
+      "id": "b047-corner-right0",
+      "kind": "polyline",
+      "points": [
+       [
+        0.49644,
+        -1.10585,
+        2.20977
+       ],
+       [
+        0.49644,
+        -1.10585,
+        2.36977
+       ],
+       [
+        0.33644,
+        -1.10585,
+        2.36977
+       ]
+      ],
+      "color": "#5e8d87",
+      "width": 2,
+      "tracks": {
+       "draw": [
+        [
+         307.13823,
+         0
+        ],
+        [
+         307.65823,
+         1,
+         "smoothstep"
+        ]
+       ]
+      },
+      "_why": "ending.py:108-112: right-angle mark size .16 between axis 0 and the up axis, start+.40 -> start+.92, BGR(135,141,94) w2 = RGB(94,141,135); one continuous trimmed draw of the same final square corner (smooth, no step)"
+     },
+     {
+      "id": "b047-corner-right1",
+      "kind": "polyline",
+      "points": [
+       [
+        0.33644,
+        -0.94585,
+        2.20977
+       ],
+       [
+        0.33644,
+        -0.94585,
+        2.36977
+       ],
+       [
+        0.33644,
+        -1.10585,
+        2.36977
+       ]
+      ],
+      "color": "#5e8d87",
+      "width": 2,
+      "tracks": {
+       "draw": [
+        [
+         307.13823,
+         0
+        ],
+        [
+         307.65823,
+         1,
+         "smoothstep"
+        ]
+       ]
+      },
+      "_why": "ending.py:108-112: right-angle mark size .16 between axis 1 and the up axis, start+.40 -> start+.92, BGR(135,141,94) w2 = RGB(94,141,135); one continuous trimmed draw of the same final square corner (smooth, no step)"
+     }
+    ],
+    "why": "LAYER-B047-2 (row 3158, ARC-4): corner() recall of the three existing axes at the common origin on 'perpendicular' (ending.py:94-113; B047.md PICTURE rows, cut 298.47-300.88 first stroke -> gone). Clock: start = word('perpendicular') - 0.16; our word onset = voice-b047 clip start film 305.451563 + 3.58 s (faster-whisper small.en word timestamp in B047_ravi.wav) = film 309.031563 -> node 306.73823 (film - 2.133333). End = entry_start - 0.15 where entry_start = B047 end + 0.13 (cut 300.90 -> 301.03, entry.py:85) -> node 308.622313. Fade in 0.25 s, out last 0.65 s (ending.py:113), all eased. Same space/camera as the held flower, camera fixed (b046-050.style.md rule 1); no labels, no boat names, no pulse."
    },
    {
     "id": "skel-cap-b047",

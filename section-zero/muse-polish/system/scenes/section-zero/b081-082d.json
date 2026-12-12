@@ -46,6 +46,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b082-void",
+      "why": "shared computer-void space under B082, continuous with b081-void (LAYER-B082-1; B082.md:278 void_background MISSING for B082; B082.md:502 cut carries the black void unchanged across B081>B082; b081-085.style.md:6 + :20 void plate rule; B081.md:247 stage = black computer void, beige retired)"
+     },
+     {
       "layer": "skel-cap-b082",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -194,6 +198,23 @@
      528.987219
     ],
     "why": "LAYER-B081-1: computer void under B081, replacing skeleton black (context/B081.md STYLE GAPS closed: B081-B082c stage = black computer void continuous with neighbours, beige retired; default void/wireframe-structure with clean thick arrows, no D-glass; b081-085.style.md void plate rule; ARC-10 sphere category examples on the ball, no new local space). No void node existed in this fragment (only skel-black + caption cards), so added following b056-void/b059-void/b077-void precedent: asset computer-void (registered b046-050.json), full-frame box, same grade matrix (inverse of root grade hold), after skel-black and before caption cards. time = film [525.102719, 531.120552] - 2.133333 (node clock): beat B081 start to skel-cap-b081 card end, so the 0.25 s caption overrun past beat end does not step void->black under the same card, and the pre-voice gap (already blank black: later-fragment skel-black covers skel-cap-b080 tail) shows void instead of black. Fan arrows, family tags and labels are later LAYER jobs; no camera move, no wording/timing/audio change."
+   },
+   {
+    "id": "b082-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [1.002004, 0, 0, 0, 0.046593, 0, 0.995124, 0, 0, 0.043387, 0, 0, 0.983961, 0, 0.069664, 0, 0, 0, 1, 0],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     528.987219,
+     534.611053
+    ],
+    "why": "LAYER-B082-1: computer void under B082, replacing skeleton black so B081>B082 no longer steps void->black. Sources: B082.md:278 (void_background assets/computer/void.png, MISSING for B082: 0 void refs in this fragment), B082.md:502 (cut carries the black void, fixed camera, unchanged across the B081>B082 edge), b081-085.style.md:6 + rule 1 (:20) inside-computer void plate, not beige; B081.md:247 GAPCLOSE-B081-STAGE-0725 B081-B082c stage = black computer void continuous with neighbours. Copies b081-void exactly: asset computer-void, full-frame box, identical grade matrix, after skel-black and before caption cards. time = film [531.120552, 536.744386] - 2.133333 (node clock): starts exactly where b081-void ends (= skel-cap-b082 start / voice-b082 clip start) and runs to skel-cap-b082 end (beat end 536.494386 + 0.25 s card overrun), so the void never steps to black under the same card. B082a stays skeleton black (its LAYER-B082a-1 moves the remaining step). Fan rays, family tags and the tan 'Things we do' trio are later LAYER jobs; no camera, wording, timing or audio change."
    },
    {
     "id": "skel-cap-b081",

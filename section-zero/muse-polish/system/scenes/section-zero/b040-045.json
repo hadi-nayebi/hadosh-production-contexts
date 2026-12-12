@@ -237,7 +237,7 @@
     ],
     "time": [
      293.566834,
-     303.06823
+     308.642313
     ],
     "tracks": {
      "opacity": [
@@ -249,10 +249,19 @@
        294.026834,
        1,
        "smooth"
+      ],
+      [
+       308.022313,
+       1
+      ],
+      [
+       308.642313,
+       0,
+       "smoothstep"
       ]
      ]
     },
-    "why": "EXEC-ATOM-B045-3 (ATOM-B045-3, PLN-B045 J3, ARC-4): coordinate bracket [ size, history, speed ] returns over 'Move' (ending.py coords() L48-49, vis L131-132; cut 285.5 bracket bottom-left) as handwritten grey tray ink on the tray's left near its back edge (b041-045.style.md strip-position), no plate (Hadi 02:27), no boat names (Hadi 10:15). Times = voice-b045.time[0] -0.04 / +0.42 to beat end; B046 extends it: end = B046 end (film 305.666563, SKEL-FIX-B046-BLACK-HANDOFF)."
+    "why": "EXEC-ATOM-B045-3 (ATOM-B045-3, PLN-B045 J3, ARC-4): coordinate bracket [ size, history, speed ] returns over 'Move' (ending.py coords() L48-49, vis L131-132; cut 285.5 bracket bottom-left) as handwritten grey tray ink on the tray's left near its back edge (b041-045.style.md strip-position), no plate (Hadi 02:27), no boat names (Hadi 10:15). Times = voice-b045.time[0] -0.04 / +0.42 to beat end; B046 extends it: end = B046 end (film 305.666563, SKEL-FIX-B046-BLACK-HANDOFF). LAYER-B047-2 (row 3158): end 303.06823 -> 308.642313 = B047 end (film 310.775646 - 2.133333), held through B047 as the cut does (B047.md: bracket stays all beat, gone <=300.88); exit fade entry_start-.75 -> entry_start-.13 (ending.py vis, cut fade 300.37-300.87) with entry_start = B047 end + 0.13 -> node 308.022313 -> 308.642313."
    }
   ]
  },
