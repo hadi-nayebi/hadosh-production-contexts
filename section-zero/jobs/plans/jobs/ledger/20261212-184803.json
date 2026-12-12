@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "DASH-TREND-SPAWNS-AUTO-1844",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/8695.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "row created: trend_spawns manual refresh recurrence, workers trajectory stale 36m snapshot 361",
+  "enqueued_at": 1797119079.0223737
+ },
+ {
+  "job_id": "LAYER-B089-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3463.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "computer-void under B089 film 620.238262-623.295596, continuous from b088-void; queued 1797119061030-LAYER-B089-1",
+  "enqueued_at": 1797119217.065641
+ },
+ {
+  "job_id": "SYNC-MERGE-1847",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3469.md",
+   "jobs/ctx/7200.md",
+   "jobs/ctx/7201.md",
+   "jobs/ctx/7202.md",
+   "jobs/ctx/7203.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ }
+]
