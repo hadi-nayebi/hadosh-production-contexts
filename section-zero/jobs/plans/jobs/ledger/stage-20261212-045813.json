@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "SKEL-FIX-B108-ARC-FIELD",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B108 arc field to v2 ARC-18",
+  "files": [
+   "system/scenes/section-zero/b102-109.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c3bd85798af1f5af02ef7d98d8e04d1cddf179b8"
+ }
+]

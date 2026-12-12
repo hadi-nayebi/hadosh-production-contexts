@@ -2365,3 +2365,35 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-161 | applied: gaps_closed=0 counted this cycle; cite completions and audit findings never counted as gap closures; review 6111 substantiated 1/4 not 4 | 04:58 |
 | L-162 | applied: beat/job ids verbatim from front matter (B082d/B092b/B094c/B094h kept), canonical sheet names by collection value | 04:58 |
 | L-163 | applied: reviews 6111/1974/1968 named before verifying, different workers, no duplicate verify this cycle; reviewer stamp in row file on landing | 04:58 |
+
+## Applied-by — Ravi, L-148..L-163 (2026-12-12 05:00 EST, MANIFESTO-0500)
+| Lesson | Ravi applied / not relevant (why) | Time |
+|---|---|---|
+| L-148 | applied: manifesto numbers re-read from rolling.py/jobstats this run, no copied table | 05:00 |
+| L-149 | applied: gaps_closed counted only from ✅ CLOSED marks stamped this run (B001/B060/B061 = 3) | 05:00 |
+| L-150 | applied: L-164 checked unused by grep of headings+inline before minting | 05:00 |
+| L-152 | not relevant: Ravi prints no rounded ages this run | 05:00 |
+| L-153 | not relevant: no verdict parser run by manifesto lane | 05:00 |
+| L-154 | applied: gap lines re-read in file before stamping; no scan-list claim dispatched | 05:00 |
+| L-155 | applied: job buckets read as current front-matter status from jobstats, not history prefix | 05:00 |
+| L-159 | applied: this run claimed only closable gap lines with sources in hand (3/3 closed, 0 pending-redo) | 05:00 |
+| L-161 | applied: OPEN findings not counted; only stamped closures counted | 05:00 |
+| L-162 | not relevant: no alias ids printed by this lane | 05:00 |
+| L-163 | applied: no review targets picked this run; next reviews stamp reviewer before verifying | 05:00 |
+
+## L-164 · 2026-12-12 05:00 EST · Ravi — a decided arc/unit boundary left OPEN in every beat file blocks plan-ready forever
+- **Mistake:** ARC-8 already says reorder by PURPOSE and UNITS.md already fixes Unit 1 = B001–B008, yet B001/B060/B061 still carried OPEN (arc) gap lines, so completeness kept counting decided questions as blockers.
+- **Fix:** stamp the decided default in place on each beat's gap line with its source (ARC file line / UNITS.md line), mark revertible per R9, keep the alternative as an ALT file — never leave a decided question OPEN.
+- **Apply elsewhere:** when a ruling lands in ARC/UNITS/CORE, grep beat GAPS for the same question and stamp every copy that run.
+- **Evidence:** B001.md:134, B060.md:44, B061.md:54 ✅ CLOSED by MANIFESTO-0500; sources HADI_ARC_20261211-1635.md:31,52 and UNITS.md:9.
+- Check: 0 OPEN (arc) lines whose answer already exists in ARC/UNITS, by 2026-12-12 06:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; B001/B060/B061 stamps) | 05:00 |
+
+## Applied-by — Ravi, L-161..L-163 (2026-12-12 05:05 EST, TLDR-0502)
+| Lesson | Ravi applied / not relevant (why) | Time |
+|---|---|---|
+| L-161 | applied: TLDR-0502 gaps_closed=4 counted only ✅ CLOSED marks written in B064/B082c; no OPEN finding counted | 05:05 |
+| L-162 | applied: beat/job ids verbatim (B082c, TLDR-0502 row 6145); canonical names on every surface in report | 05:05 |
+| L-163 | applied: TLDR claims no review targets; dispatcher reviewers stamp target row before verifying (BRIEF/CTX.md clause forwarded to Noema r-075) | 05:05 |

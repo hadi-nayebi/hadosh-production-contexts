@@ -1,0 +1,119 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-045813.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch c3bd857 ledger (1 jobs)",
+  "enqueued_at": 1797069493.926857
+ },
+ {
+  "job_id": "ATOM-B010-PULSE-SYNC",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6140.md",
+   "knowledge/obs/sync_census.py"
+  ],
+  "lines_added": 40,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: B010 pulse sync"
+  ],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B010 pulse sync: drop stray done-partial line",
+  "enqueued_at": 1797069555.748503
+ },
+ {
+  "job_id": "TLDR-0502",
+  "author": "ravi",
+  "files": [
+   "context/B064.md",
+   "context/B082c.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/6145.md"
+  ],
+  "lines_added": 81,
+  "lines_removed": 22,
+  "beat_bytes": {
+   "B064.md": [
+    26403,
+    26787
+   ],
+   "B082c.md": [
+    23956,
+    24210
+   ]
+  },
+  "steps": [
+   "end/done-unreviewed: close 4 stale gap lines B064 gaps0/1 B082c gaps0/gap_open"
+  ],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "lessons L161-163 Ravi rows + HQ ack 0505 + NOEMA_NEXT regen",
+  "enqueued_at": 1797069610.3220968
+ },
+ {
+  "job_id": "ATOM-B013-B015-PULSE-RETIME",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6124.md",
+   "knowledge/obs/sync_census.py"
+  ],
+  "lines_added": 25,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done: review 6124",
+   "execute/done: review 6124"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review 6124",
+  "enqueued_at": 1797069653.9093947
+ },
+ {
+  "job_id": "SYNC-MERGE-0501",
+  "author": "ravi",
+  "files": [
+   "context/B060.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B060.md": [
+    21207,
+    21418
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0501",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 34,
+  "lines_removed": 34,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

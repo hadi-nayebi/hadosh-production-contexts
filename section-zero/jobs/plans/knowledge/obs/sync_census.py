@@ -24,10 +24,13 @@ WT = os.path.join(BASE, "pipeline/wt/system/scenes/section-zero")
 ONSETS = {
     # row 6132 (2026-12-12): checked vs staging rem; take that plays = voices.hadi if set, else ravi (hadi_held never plays).
     "pulse-numbers-b007":  ("B007", "NUM-bers", 26.211),  # row 6036 REVIEW: ravi-b007 B007_ravi.wav murmur midpoint (was 26.088 on old Hadi voice-07)
-    "pulse-four-b010":     ("B010", "four", 47.130),  # plays hadi voice-10-revised @46.0567 = measured take, valid
+    "pulse-four-b010":     ("B010", "four", 47.140),  # row 6140: MIXED hadi voice-10-revised @46.0567, /f/ frication onset file 1.083 ±10 ms (was 47.130); RAVI ONLY ravi-b010 /f/ ~47.170 not covered (one onset per signal)
     "pulse-2-b012":        ("B012", "NUM-bers", 55.780),  # row 6126 REVIEW: ravi-b012 voice-12.wav /n/ 1.602 s @54.178333
-    "pulse-guide-b017":    ("B017", "SIZE", 95.795),  # STALE: measured on hadi voice-17, playing ravi-b017; needs re-measure
-    "pulse-galleon-b020":  ("B020", "GAL-leon's", 119.374),  # STALE: measured on hadi voice-20, playing ravi-b020; needs re-measure
+    "pulse-4-b012-13":     ("B013", "FOUR", 60.5045),  # row 6124 REVIEW: ravi-b013 voice-13.wav (MIXED + RAVI ONLY) @60.2185, /f/ frication onset 0.286 s ±10 ms (5 ms scan)
+    "pulse-canoe-b014":    ("B014", "ca-NOES", 73.5917),  # row 6124 REVIEW: ravi-b014 voice-14.wav (MIXED + RAVI ONLY) @67.0987, /n/ onset 6.493 s ±20 ms (/k/ 6.445)
+    # "pulse-8-b012-15": two firings, onsets B013 EIGHT 61.5150 (ravi-b013 vowel 1.2965 s ±10 ms) / B015 EIGHT 78.0586 (ravi-b015 @75.0371 vowel 3.0215 s ±10 ms) — row 6124 REVIEW; left UNMEASURED until census supports per-firing onset lists
+    "pulse-guide-b017":    ("B017", "SIZE", 95.6581),  # row 6142: ravi-b017 voice-17.wav (MIXED + RAVI ONLY) @91.9806, geminate this/SIZE /s/ frication midpoint 3.6775 s ±40 ms (was 95.795 on hadi voice-17)
+    "pulse-galleon-b020":  ("B020", "GAL-leon", 119.3664),  # row 6142: ravi-b020 voice-20.wav (MIXED + RAVI ONLY) @114.9249, /g/ burst 4.4415 s ±10 ms (was 119.374 on hadi voice-20)
     "pulse-numbers-b021":  ("B021", "NUM-bers", 127.810),  # STALE: measured on hadi line-b021, playing ravi-b021; needs re-measure
     "pulse-galleon-b024":  ("B024", "GAL-leon", 150.597),  # STALE: measured on hadi line-b024, playing ravi-b024; needs re-measure
     "pulse-yacht-b025":    ("B025", "yacht", 158.380),  # STALE: measured on hadi line-b025, playing ravi-b025; needs re-measure
