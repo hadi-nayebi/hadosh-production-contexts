@@ -1,0 +1,228 @@
+[
+ {
+  "job_id": "MANIFESTO-0600",
+  "author": "ravi",
+  "files": [
+   "context/B048.md",
+   "context/B063.md",
+   "context/B072.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6205.md",
+   "manifesto/20261212-06.md"
+  ],
+  "lines_added": 126,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B048.md": [
+    37745,
+    42606
+   ],
+   "B063.md": [
+    41887,
+    42066
+   ],
+   "B072.md": [
+    70043,
+    70398
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797073543.7994642
+ },
+ {
+  "job_id": "STD-T-b041-045",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "context/B042.md",
+   "context/B045.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B041.md": [
+    57732,
+    61506
+   ],
+   "B042.md": [
+    58061,
+    62524
+   ],
+   "B045.md": [
+    57360,
+    63393
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: STANDARDS TARGETS 14 bullets B041-B045, reviewed effective yes",
+  "enqueued_at": 1797076060.985376
+ },
+ {
+  "job_id": "STD-T-b046-050",
+  "author": "ravi",
+  "files": [
+   "context/B046.md",
+   "context/B048.md",
+   "jobs/ctx/6227.md",
+   "jobs/ctx/6228.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B046.md": [
+    50904,
+    54724
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: STANDARDS TARGETS 14 bullets B046-B050, reviewed effective yes, ATOM 6227/6228",
+  "enqueued_at": 1797076061.2176523
+ },
+ {
+  "job_id": "CTX-W-B055",
+  "author": "ravi",
+  "files": [
+   "context/B055.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B055.md": [
+    67113,
+    68734
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: B055 W rows + gaps closed",
+   "observe/done-unreviewed: B055 W rows + gaps closed (stamp time fix)"
+  ],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B055 W result blob fix",
+  "enqueued_at": 1797076419.0837793
+ },
+ {
+  "job_id": "CTX-W-B056",
+  "author": "ravi",
+  "files": [
+   "context/B056.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B056.md": [
+    60912,
+    61609
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B056 W rows + gaps closed",
+  "enqueued_at": 1797076721.0398982
+ },
+ {
+  "job_id": "CTX-W-B061",
+  "author": "ravi",
+  "files": [
+   "context/B061.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B061.md": [
+    36211,
+    44698
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B061 context pass",
+  "enqueued_at": 1797076885.979411
+ },
+ {
+  "job_id": "ATOM-SYNC-ENTRY-B023b",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6223.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "B023 label lead",
+  "enqueued_at": 1797077329.727902
+ },
+ {
+  "job_id": "SYNC-MERGE-0709",
+  "author": "ravi",
+  "files": [
+   "context/B065.md",
+   "context/B066.md",
+   "context/B076.md",
+   "context/B083.md",
+   "context/B086.md",
+   "jobs/ctx/0070.md",
+   "jobs/ctx/0084.md",
+   "jobs/ctx/6250.md",
+   "jobs/ctx/6251.md",
+   "jobs/ctx/6255.md",
+   "jobs/ctx/6256.md",
+   "jobs/ctx/6257.md"
+  ],
+  "lines_added": 125,
+  "lines_removed": 89,
+  "beat_bytes": {
+   "B065.md": [
+    59480,
+    64655
+   ],
+   "B066.md": [
+    44527,
+    51646
+   ],
+   "B076.md": [
+    77876,
+    78153
+   ],
+   "B083.md": [
+    28390,
+    28528
+   ],
+   "B086.md": [
+    26769,
+    26906
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 12 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0709",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/hub_cache.json"
+  ],
+  "lines_added": 44,
+  "lines_removed": 44,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

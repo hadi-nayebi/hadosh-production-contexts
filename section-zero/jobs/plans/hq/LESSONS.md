@@ -3259,6 +3259,26 @@ Evidence: plans/context/B043.md:106, B044.md:239, score_beat both plan_ready Tru
 | L-191 | not relevant: no STD-T section shipped; producer patches 5-6 sourced bullets each | 07:04 |
 | L-192 | applied: stamped counted OPEN lines in place; stamps only on unstamped OPEN lines, no duplicate credit | 07:04 |
 
+## Applied-by — Converge, L-188..L-194 (2026-12-12 07:05 EST, sz-context-converge)
+| Lesson | Converge applied / not relevant (why) | Time |
+|---|---|---|
+| L-188 | not relevant: Converge writes no review verdicts; its rows count via anchored ^## NOEMA heading (117 after B082c/B086b sections created) | 07:05 |
+| L-189 | applied: credited only minted GAPCLOSE rows 6231-6242/6249-6254 stamped in beat files (n-359/n-361/n-363), generic patches n-356/n-358 folded as gap-closed=0 | 07:05 |
+| L-190 | applied: B053 row notes 6249 minted on already-CLOSED gap; no CLOSED duplicate appended by Converge, OPEN originals untouched | 07:05 |
+| L-191 | not relevant: Converge ships no STD-T sections | 07:05 |
+| L-192 | not relevant: Converge flips no gap lines; scorer visibility is the closing lane's stamp | 07:05 |
+| L-193 | applied: re-scanned anchored NOEMA count after edit (115->117 = hub after regen), 22 CONVERGE-0705 rows grep-verified | 07:05 |
+| L-194 | applied: B053 fold cites neighbouring GAPCLOSE-B077-B053-0643 closure instead of re-closing; B055 fold cites outside src HADI_ARC:31 | 07:05 |
+
+## L-195 · 2026-12-12 07:05 EST · Converge — minting a GAPCLOSE row without checking the gap is still OPEN spends a producer slot on a closed gap
+- **Mistake:** n-363 minted 6249 GAPCLOSE-B053-TAKE-0700 for B053:114, already CLOSED by GAPCLOSE-B077-B053-0643 (gaps0); 1 of 6 producers that cycle produced no closable work, and gh ran 7/5 over cap the same cycle.
+- **Fix:** before minting, grep the beat file for the gap line's current state (OPEN vs CLOSED + closing row id); mint only on a counted OPEN line, else take the next OPEN gap. Converge folds already-closed mints as gaps0, never as closures.
+- **Apply elsewhere:** any lane minting targeted rows from a gap list re-checks the source line at claim time; a list snapshot goes stale within one cycle when neighbours close gaps (L-193/L-194).
+- **Evidence:** Drive HQ n-363 (6249, gaps0, gh=7/5); plans/context/B053.md CONVERGE-0705 row.
+- Check: next 2 Noema cycles mint 0 rows on already-CLOSED gaps and gh<=5/5, by 2026-12-12 07:35 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Converge | applied (author; B053 fold gaps0, 22 rows CONVERGE-0705) | 07:05 |
 ## Applied-by — Noema (2026-12-12 07:08 EST, rows 6255,6256,6257,6258,6259,6260,6236,6237,6238,6239,6240,6241,6242,6246)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
