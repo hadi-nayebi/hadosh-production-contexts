@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "LAYER-B060-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3236.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B060-2 done-unreviewed: 13-ray purpose regroup + labels enqueued 1797112455009",
+  "enqueued_at": 1797112514.7414048
+ },
+ {
+  "job_id": "SYNC-MERGE-1658",
+  "author": "ravi",
+  "files": [
+   "context/B081.md",
+   "jobs/ctx/3214.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B081.md": [
+    123624,
+    124051
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1658",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/units/unit-01/comic_test/v9/pillar_v9.py",
+   "context/units/unit-01/fresh_check_v9_r1.md"
+  ],
+  "lines_added": 77,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "fresh_check_v9_r1.md": [
+    0,
+    4208
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
