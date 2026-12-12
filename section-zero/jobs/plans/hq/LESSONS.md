@@ -920,3 +920,6 @@ Review 1804 PASS ok4/wrong1 (stale 'no AUDIO either side' claim); redo 1809-R: H
 
 ## L-079
 Review 1809 PASS ok4/wrong1 (stale clock-OPEN, CLK1954 already closed it — check CLK rows before repeating OPEN); HAND1810: neighbour gap closes only with continuity decision in receiving beat. Direct-token only, never connector push_files/Allow card.
+
+## L-080
+HAND1793 B079a>B080: neighbour mismatch closes by decision in BOTH beat files (return tips→fan, cut floor), not by repeating undecided gap. Direct-token only, never connector push_files/Allow card.
