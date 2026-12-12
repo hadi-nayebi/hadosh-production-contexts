@@ -1,0 +1,23 @@
+[
+ {
+  "job_id": "CTX-ASSET-B094d",
+  "author": "ravi",
+  "files": [
+   "context/B094d.md",
+   "jobs/ctx/1697.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B094d.md": [
+    54117,
+    61798
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B094d ASSETS 9 rows (staging black/caption/voice present, picture layers missing, cut hues measured, frozen hold to 720.10); new gap pace speech-only 5.47 syl/s; gaps 6->7",
+  "enqueued_at": 1797090967.620369
+ }
+]
