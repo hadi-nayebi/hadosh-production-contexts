@@ -1,15 +1,15 @@
-# QUEUE_TIERS — generated 2026-12-11 20:23 EST by context/queue_tiers.py (do not hand-edit; regenerate each run)
+# QUEUE_TIERS — generated 2026-12-11 21:14 EST by context/queue_tiers.py (do not hand-edit; regenerate each run)
 
-Slots shared (Hadi 20:07): vertical B036–B040 ≥2 · T0/T1 build ≥2 · T2 recipe ≥1 · T4 OBSERVE fills the rest. Claim the oldest row in a tier first.
+Slots shared (Hadi 20:07): vertical B036–B040 ≥2 · T0/T1 build ≥2 · TX transcript ≥1 (Hadi 21:10) · T2 recipe ≥1 · T4 OBSERVE fills the rest. Claim the oldest row in a tier first.
 
 | tier | what | open | pending | waiting-context | claimed/running | ravi | noema |
 |---|---|---|---|---|---|---|---|
-| T0 | SKEL — blank beat units (film grows) | 85 | 85 | 0 | 0 | 85 | 0 |
-| T1 | ATOM/LAYER — build from existing context | 484 | 110 | 374 | 0 | 348 | 136 |
-| T2 | RECIPE — rows closing plan-ready | 196 | 196 | 0 | 0 | 107 | 89 |
-| T3 | vertical PLAN/EXECUTE/VERIFY | 152 | 151 | 0 | 1 | 152 | 0 |
-| T4 | breadth OBSERVE | 787 | 787 | 0 | 0 | 372 | 415 |
-| all | | 1704 | | | | | |
+| T0 | SKEL — blank beat units (film grows) | 101 | 101 | 0 | 0 | 101 | 0 |
+| T1 | ATOM/LAYER/TX — build from existing context (TX = transcript line atoms, playbooks/TX.md, ≥1 slot) | 608 | 234 | 374 | 0 | 410 | 198 |
+| T2 | RECIPE — rows closing plan-ready | 189 | 189 | 0 | 0 | 100 | 89 |
+| T3 | vertical PLAN/EXECUTE/VERIFY | 142 | 141 | 0 | 1 | 142 | 0 |
+| T4 | breadth OBSERVE | 693 | 691 | 0 | 2 | 278 | 415 |
+| all | | 1733 | | | | | |
 
 waiting-context = PLAN-ATOM/LAYER rows short of context (waiting_for: names the row/gap); context/rail_scan.py resumes them each cycle when it lands.
 
@@ -78,7 +78,7 @@ waiting-context = PLAN-ATOM/LAYER rows short of context (waiting_for: names the 
 | 3462 | SKEL-B089 | B089 | pending | ravi |
 | 3468 | SKEL-B092 | B092 | pending | ravi |
 
-## T1 — ATOM/LAYER — build from existing context (first 60 by row)
+## T1 — ATOM/LAYER/TX — build from existing context (TX = transcript line atoms, playbooks/TX.md, ≥1 slot) (first 60 by row)
 
 | row | id | beat | status | owner |
 |---|---|---|---|---|
@@ -214,7 +214,6 @@ waiting-context = PLAN-ATOM/LAYER rows short of context (waiting_for: names the 
 |---|---|---|---|---|
 | 2074 | CTX-REVIEW-B039/B044-R2074 | B039/B044 | pending | ravi |
 | 2075 | CTX-REVIEW-B041-045/B036/B037-R2075 | B041-045/B036/B037 | pending | ravi |
-| 2076 | CTX-REVIEW-B038/B039-R2076 | B038/B039 | pending | ravi |
 | 2077 | CTX-REVIEW-B036-R2077 | B036 | pending | ravi |
 | 2092 | CTX-REVIEW-B040-R2092 | B040 | pending | ravi |
 | 2093 | CTX-REVIEW-B046-R2093 | B046 | pending | ravi |
@@ -240,15 +239,6 @@ waiting-context = PLAN-ATOM/LAYER rows short of context (waiting_for: names the 
 | 2115 | REVIEW-CODE-B040-R-R4 | B040 | pending | ravi |
 | 2140 | REVIEW-CODE-B046-RW-R5 | B046 | pending | ravi |
 | 2440 | PLAN-B036-PARITY | B036 | pending | ravi |
-| 2457 | PLAN-VERT-B052-B055 | B052,B053,B054,B055 | pending | ravi |
-| 2500 | REVIEW-N-N-280 | B083 | pending | ravi |
-| 2511 | REVIEW-N-N-313 | B053 | pending | ravi |
-| 2512 | REVIEW-N-N-316 | B056 | pending | ravi |
-| 2513 | REVIEW-N-N-319 | B059 | pending | ravi |
-| 2514 | REVIEW-N-N-322 | B062 | pending | ravi |
-| 2515 | REVIEW-N-N-325 | B065 | pending | ravi |
-| 2516 | REVIEW-N-N-328 | B068 | pending | ravi |
-| 2517 | REVIEW-N-N-331 | B071 | pending | ravi |
 | 2518 | REVIEW-N-N-334 | B074 | pending | ravi |
 | 2519 | REVIEW-N-N-337 | B077 | pending | ravi |
 | 2520 | REVIEW-N-N-340 | B080 | pending | ravi |
@@ -272,7 +262,21 @@ waiting-context = PLAN-ATOM/LAYER rows short of context (waiting_for: names the 
 | 2538 | REVIEW-N-N-394 | ALL | pending | ravi |
 | 2539 | REVIEW-N-N-397 | ALL | pending | ravi |
 | 2540 | REVIEW-N-N-400 | ALL | pending | ravi |
+| 2541 | REVIEW-N-N-403 | ALL | pending | ravi |
+| 2542 | REVIEW-N-N-406 | ALL | pending | ravi |
+| 2543 | REVIEW-N-N-409 | ALL | pending | ravi |
+| 2544 | REVIEW-N-N-412 | ALL | pending | ravi |
+| 2545 | REVIEW-N-N-415 | ALL | pending | ravi |
+| 2546 | REVIEW-N-N-418 | ALL | pending | ravi |
+| 2547 | REVIEW-N-N-421 | ALL | pending | ravi |
+| 2548 | REVIEW-N-N-424 | ALL | pending | ravi |
+| 2549 | REVIEW-N-N-427 | B002 | pending | ravi |
+| 2550 | REVIEW-N-N-430 | B009 | pending | ravi |
+
+## TX — transcript line atoms (Hadi 21:10, playbooks/TX.md; ≥1 slot every cycle)
+
+open 124 · pending 124 · ravi 62 · noema 62 · next: 5125 TX-B001, 5126 TX-B002, 5127 TX-B003, 5128 TX-B004, 5129 TX-B005, 5130 TX-B006
 
 ## T4 by family
 
-ASSET 122 · HAND 121 · C 112 · CLK 109 · W 69 · AUD 46 · P 35 · L 35 · STD 30 · H 25 · STYLE 21 · STD-T 17 · RES 11 · DOC 8 · REVIEW 8 · S 6 · CODE 5 · CPT 4 · TOOLS 3
+ASSET 122 · HAND 121 · CLK 109 · C 61 · W 51 · AUD 46 · P 35 · L 35 · STD 28 · STYLE 21 · STD-T 17 · RES 11 · DOC 8 · REVIEW 8 · H 7 · CODE 5 · S 4 · TOOLS 3 · CPT 1

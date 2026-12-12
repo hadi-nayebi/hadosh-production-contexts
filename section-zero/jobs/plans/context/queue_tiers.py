@@ -24,6 +24,8 @@ def tier_of(fam, jid, stage):
         return 'T0'
     if f.startswith('ATOM') or i.startswith('ATOM-') or f.startswith('LAYER') or i.startswith('LAYER-'):
         return 'T1'
+    if f == 'TX' or i.startswith('TX-'):  # transcript atoms (Hadi 21:10), plan/execute/verify all T1
+        return 'T1'
     if f.startswith('RECIPE') or i.startswith('RECIPE-') or i.endswith('-PASTE'):
         return 'T2'
     if stage in ('plan', 'execute', 'verify', 'condense') or f in ('PLAN', 'EXEC', 'EXECUTE', 'VERIFY', 'CONDENSE', 'PLAN-VERT'):
@@ -43,6 +45,8 @@ def main():
             continue
         jid, fam, stage = fm(t, 'id'), fm(t, 'family'), fm(t, 'stage')
         tier = fm(t, 'tier') or tier_of(fam, jid, stage)
+        if fam.upper() == 'TX':
+            tier = 'T1'
         if stage == 'verify' and fam.upper().startswith('LAYER'):
             tier = 'T1'
         if stamp and not fm(t, 'tier'):
@@ -54,10 +58,10 @@ def main():
     byst = collections.Counter((r[0], r[1]) for r in rows)
     byown = collections.Counter((r[0], r[2]) for r in rows)
     now = datetime.datetime.now(ZoneInfo('America/New_York')).strftime('%Y-%m-%d %H:%M')
-    names = {'T0': 'SKEL — blank beat units (film grows)', 'T1': 'ATOM/LAYER — build from existing context',
+    names = {'T0': 'SKEL — blank beat units (film grows)', 'T1': 'ATOM/LAYER/TX — build from existing context (TX = transcript line atoms, playbooks/TX.md, ≥1 slot)',
              'T2': 'RECIPE — rows closing plan-ready', 'T3': 'vertical PLAN/EXECUTE/VERIFY', 'T4': 'breadth OBSERVE'}
     out = [f'# QUEUE_TIERS — generated {now} EST by context/queue_tiers.py (do not hand-edit; regenerate each run)', '',
-           'Slots shared (Hadi 20:07): vertical B036–B040 ≥2 · T0/T1 build ≥2 · T2 recipe ≥1 · T4 OBSERVE fills the rest. Claim the oldest row in a tier first.', '',
+           'Slots shared (Hadi 20:07): vertical B036–B040 ≥2 · T0/T1 build ≥2 · TX transcript ≥1 (Hadi 21:10) · T2 recipe ≥1 · T4 OBSERVE fills the rest. Claim the oldest row in a tier first.', '',
            '| tier | what | open | pending | waiting-context | claimed/running | ravi | noema |', '|---|---|---|---|---|---|---|---|']
     for k in ['T0', 'T1', 'T2', 'T3', 'T4']:
         out.append(f"| {k} | {names[k]} | {c[k]} | {byst[(k,'pending')]} | {byst[(k,'waiting-context')]} | {byst[(k,'claimed')]+byst[(k,'running')]} | {byown[(k,'ravi')]} | {byown[(k,'noema')]} |")
@@ -71,6 +75,9 @@ def main():
         for r in sorted(sel, key=lambda r: r[6])[:60]:
             out.append(f'| {r[6]} | {r[4]} | {r[5]} | {r[1]} | {r[2]} |')
     fam4 = collections.Counter(r[3] for r in rows if r[0] == 'T4')
+    tx = [r for r in rows if r[3].upper() == 'TX']
+    out += ['', '## TX — transcript line atoms (Hadi 21:10, playbooks/TX.md; ≥1 slot every cycle)', '',
+            f"open {len(tx)} · pending {sum(r[1]=='pending' for r in tx)} · ravi {sum(r[2]=='ravi' for r in tx)} · noema {sum(r[2]=='noema' for r in tx)} · next: " + ', '.join(f'{r[6]} {r[4]}' for r in sorted(tx, key=lambda r: int(r[6]) if r[6].isdigit() else 0)[:6])]
     out += ['', '## T4 by family', '', ' · '.join(f'{k} {v}' for k, v in fam4.most_common())]
     open(P + 'jobs/QUEUE_TIERS.md', 'w').write('\n'.join(out) + '\n')
     print(dict(c), len(rows))
