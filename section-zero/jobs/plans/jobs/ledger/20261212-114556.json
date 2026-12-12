@@ -1,0 +1,161 @@
+[
+ {
+  "job_id": "CTX-HAND-B082b>B082c",
+  "author": "ravi",
+  "files": [
+   "context/B082b.md",
+   "context/B082c.md",
+   "jobs/ctx/1798.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B082b.md": [
+    88823,
+    97898
+   ],
+   "B082c.md": [
+    77880,
+    83331
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "handoff B082b>B082c",
+  "enqueued_at": 1797093807.959898
+ },
+ {
+  "job_id": "CTX-HAND-B082>B082a",
+  "author": "ravi",
+  "files": [
+   "context/B082.md",
+   "context/B082a.md",
+   "jobs/ctx/1796.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B082.md": [
+    91562,
+    100279
+   ],
+   "B082a.md": [
+    78024,
+    84847
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "handoff B082>B082a",
+  "enqueued_at": 1797093858.729658
+ },
+ {
+  "job_id": "CTX-HAND-B082d>B083",
+  "author": "ravi",
+  "files": [
+   "context/B082d.md",
+   "context/B083.md",
+   "jobs/ctx/1800.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B082d.md": [
+    79769,
+    87286
+   ],
+   "B083.md": [
+    104327,
+    110640
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "handoff B082d>B083",
+  "enqueued_at": 1797093874.3396764
+ },
+ {
+  "job_id": "CTX-HAND-B084>B085",
+  "author": "ravi",
+  "files": [
+   "context/B084.md",
+   "context/B085.md",
+   "jobs/ctx/1802.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B084.md": [
+    86084,
+    93718
+   ],
+   "B085.md": [
+    100273,
+    107916
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "handoff B084>B085",
+  "enqueued_at": 1797093903.7233942
+ },
+ {
+  "job_id": "SYNC-MERGE-1145",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1709.md",
+   "jobs/ctx/1710.md",
+   "jobs/ctx/1711.md",
+   "jobs/ctx/1712.md",
+   "jobs/ctx/1713.md",
+   "jobs/ctx/1714.md",
+   "jobs/ctx/1791.md",
+   "jobs/ctx/1792.md",
+   "jobs/ctx/1793.md",
+   "jobs/ctx/1794.md",
+   "jobs/ctx/1795.md",
+   "jobs/ctx/6298.md",
+   "jobs/ctx/6821.md",
+   "jobs/ctx/6842.md",
+   "jobs/ctx/6843.md",
+   "jobs/ctx/6851.md",
+   "jobs/ctx/6852.md",
+   "jobs/ctx/6853.md",
+   "jobs/ctx/6854.md",
+   "jobs/ctx/6855.md",
+   "jobs/ctx/6856.md",
+   "jobs/ctx/6857.md",
+   "jobs/ctx/6858.md",
+   "jobs/ctx/6859.md",
+   "jobs/ctx/6860.md",
+   "jobs/ctx/6862.md",
+   "jobs/ctx/6864.md",
+   "jobs/ctx/6865.md"
+  ],
+  "lines_added": 95,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 28 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1145",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
