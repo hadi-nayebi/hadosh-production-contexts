@@ -1,4 +1,5 @@
 # Section Zero dashboard — BACKLOG (newest first; [x] = shipped, with date)
+- [x] 2026-12-12 05:40 v50 five problems: (1) workers stale log 05:06 age34 shown running 6/6 beside agents 5 -> running/delta null, log_running kept; (2) jobs total 4424 vs by_pass_sum 4425 two scans -> counts/total follow by_pass scan, sums 4426=4426 snapshot 256; (3) quality stats_pending_review=0 beside pending 200 (STATS reviewed-only) -> null+note; (4) lessons latest last-in-file (L-167 after L-170) -> max id L-173; (5) staging mismatch recurred 7ba566b vs head d2f594d -> flag dash-flag-20261212-0540-1 HQ alarm. Ship 0028eb4 mirror dd0945e.
 
 ## 2026-12-12 04:42 batch (hourly improve, collector v47, rows 5425/6024; GH remaining 4720 at start)
 - [x] "partial" bucket held done-unreviewed (195) -> done_unreviewed separate, partial=real partial only (0); counts/by_pass/swarms/by_owner/quality/ravi renamed (row 5425, L-158)

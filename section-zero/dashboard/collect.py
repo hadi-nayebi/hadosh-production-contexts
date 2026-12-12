@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 50
+VERSION = 53
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
@@ -114,6 +114,7 @@ _GH.call = _gh_cached
 
 def hm(dt): return dt.strftime('%H:%M')
 def hmd(dt):  # v39: bare HH:MM for a yesterday mtime reads as future today (beats source 04:54 = 12-11, read 02:14 12-12)
+    if dt > NOW: dt = NOW  # v51: a file pulled/written during the run (drive_fresh 05:44 vs generated 05:43) must not read as future
     return dt.strftime('%H:%M') if dt.date() == NOW.date() else dt.strftime('%m-%d %H:%M')
 def mtime(p): return datetime.datetime.fromtimestamp(os.path.getmtime(p), TZ)
 def src(path, extra=None):
@@ -662,7 +663,15 @@ def noema(jl, sx):
     NQ = POL + '/hq/noema'
     pull = subprocess.run(['bash', NQ + '/pull_hq.sh'], capture_output=True, text=True, timeout=20)  # v28: 90 s cap alone blew the 120 s refresh budget
     pulled_ok = pull.returncode == 0 and os.path.exists(NQ + '/drive_fresh.json') and mtime(NQ + '/drive_fresh.json') > NOW - datetime.timedelta(minutes=3)
-    hq = json.load(open(NQ + '/drive_fresh.json')); msgs = hq.get('messages', hq) if isinstance(hq, dict) else hq
+    if not os.path.exists(NQ + '/drive_fresh.json'):
+        # v51: pull_hq.sh rm's drive_fresh.json first, so a concurrent pull or a
+        # failed fetch left collect.py crashing the whole noema panel
+        # (05:43 run ok=false FileNotFoundError). Retry once, then fall back to
+        # the local HQ.json copy with pulled_fresh=false instead of no panel.
+        pull = subprocess.run(['bash', NQ + '/pull_hq.sh'], capture_output=True, text=True, timeout=20)
+        pulled_ok = pull.returncode == 0 and os.path.exists(NQ + '/drive_fresh.json')
+    _hqf = NQ + '/drive_fresh.json' if os.path.exists(NQ + '/drive_fresh.json') else NQ + '/HQ.json'
+    hq = json.load(open(_hqf)); msgs = hq.get('messages', hq) if isinstance(hq, dict) else hq
     isn = lambda x: str(x.get('from', '')).lower().startswith('noema')
     nm = [x for x in msgs if isn(x)]; rm = [x for x in msgs if not isn(x)]
     today = NOW.strftime('%Y-%m-%d')
@@ -770,7 +779,7 @@ def noema(jl, sx):
             'szjobs_commits_today': {'noema': jn, 'ravi': jr}, 'szjobs_truncated': sj_truncated,
             'szjobs_note': 'first 1000 commits only (page cap) — counts are lower bounds' if sj_truncated else 'author or message names Noema; window since midnight EST',
             'source': {'file': 'hq/noema/drive_fresh.json (Drive HQ, pulled now) + CTX_JOBLIST + STATS + GitHub muse/sz-noema-*, muse/sz-jobs', 'read_at': hm(NOW),
-                       'file_changed': hmd(mtime(NQ + '/drive_fresh.json'))}}
+                       'file_changed': hmd(mtime(_hqf))}}
 
 def spawns():
     f = OUTDIR + '/spawns.json'
@@ -1000,6 +1009,14 @@ def jobfile_review_scan():
                                           'skipped': 0, 'duplicate': 0, 'deferred': 0, 'waiting_context': 0,
                                           'waiting_hadi': 0, 'machine_checked': 0, 'other': 0}})
         status = (st.group(1) if st else '').strip()
+        # v53: a body '## REVIEW ... effective: yes/no' verdict is a review
+        # even when front matter has no review: block (122 rows at 06:38,
+        # incl. 26 SKEL rows still status done-unreviewed after Dashboard
+        # reviews 3168-3330 — reviewed read 763 and pending_review never
+        # fell for work already judged in the file). Last verdict wins.
+        _bv = re.findall(r'^## REVIEW[^\n]*effective:[ \t]*(yes|no)\b', t, re.M | re.I)
+        _bodyv = _bv[0].lower() if _bv else None  # v53: job files are newest-first; first REVIEW is latest (row 5257 yes 22:45 above no 22:39)
+        _seff = 'done' if status == 'done-unreviewed' and _bodyv else status
         meta['total'] += 1; raw_status[status or '(none)'] = raw_status.get(status or '(none)', 0) + 1
         if status in ('running', 'claimed'): meta['running_ids'].append(idm.group(1) if idm else os.path.basename(fp))
         # v25: swarm status counts from job files, not the generated view —
@@ -1007,19 +1024,19 @@ def jobfile_review_scan():
         # 86 pending and every LAYER-* 85 pending while most were deferred
         # or waiting on context. Counted before the `updated` gate so a
         # file with no stamp still counts.
-        _b = ('done_unreviewed' if status == 'done-unreviewed' else 'machine_checked' if status == 'machine-checked'
-              else 'waiting_context' if status == 'waiting-context' else 'waiting_hadi' if status == 'waiting-hadi'
-              else 'skipped' if status in ('skipped', 'done-skip') or status.startswith('skip-')
-              else 'duplicate' if status.startswith('duplicate')
-              else status if status in d['counts'] else 'other')  # v47: other statuses were folded into pending/waiting
+        _b = ('done_unreviewed' if _seff == 'done-unreviewed' else 'machine_checked' if _seff == 'machine-checked'
+              else 'waiting_context' if _seff == 'waiting-context' else 'waiting_hadi' if _seff == 'waiting-hadi'
+              else 'skipped' if _seff in ('skipped', 'done-skip') or _seff.startswith('skip-')
+              else 'duplicate' if _seff.startswith('duplicate')
+              else _seff if _seff in d['counts'] else 'other')  # v47: other statuses were folded into pending/waiting
         d['counts'][_b] += 1
         _ow = re.search(r'^owner:[ \t]*(\S*)', fm, re.M)
         _own = (_ow.group(1).lower() if _ow else '')
         _okey = 'ravi' if _own.startswith('ravi') else 'noema' if _own == 'noema' else 'unassigned'
         owners[_okey] += 1  # v42: ravi-ctxrev/ravi-reviews are Ravi, not unassigned
         _bo = meta['by_owner'][_okey]; _bo['total'] += 1
-        if status == 'done': _bo['done'] += 1
-        elif status == 'done-unreviewed': _bo['done_unreviewed'] += 1
+        if _seff == 'done': _bo['done'] += 1
+        elif _seff == 'done-unreviewed': _bo['done_unreviewed'] += 1
         elif status in ('partial', 'done-partial'): _bo['partial'] += 1
         elif status in ('running', 'claimed'): _bo['running'] += 1
         if status in ('running', 'claimed'):
@@ -1037,6 +1054,17 @@ def jobfile_review_scan():
         if status in ('done', 'done-unreviewed') and upd >= lo:
             d['last_hour'] += 1; meta['last_hour'] += 1
         rm = re.search(r'^review:\n((?:  .*(?:\n|$))+)', fm, re.M)
+        _fmv = None
+        if rm:
+            _ef0 = re.search(r'^  effective:[ \t]*"?([A-Za-z]+)', rm.group(1), re.M)
+            if _ef0 and _ef0.group(1).lower() in ('yes', 'no', 'true', 'false'): _fmv = _ef0.group(1).lower()
+        if _fmv is None and _bodyv:  # v53: body verdict, no fm verdict
+            d['rev'] += 1; meta['reviewed'] += 1; _bo['reviewed'] += 1
+            if upd >= lo: meta['reviewed_last_hour'] += 1
+            if _bodyv == 'yes':
+                d['eff'] += 1; meta['effective'] += 1; _bo['effective'] += 1
+                if upd >= lo: meta['effective_last_hour'] += 1
+            else: meta['wrong'] += 1
         if rm:
             rb = rm.group(1)
             # v24: values must sit on the SAME line — \s* crosses newlines, so an
@@ -1615,13 +1643,33 @@ def main():
         # counts/total from job files (4270) — pass rows summed to neither.
         # Recompute by_pass from the same job files (family+status), bucketed
         # exactly like counts above, so by_pass sums to total.
-        _bp = {}
+        _bp = {}; _bowners = {'ravi': 0, 'noema': 0, 'unassigned': 0}; _braw = {}; _brev = [0, 0, 0]  # reviewed/effective/wrong, v52
         for _f in glob.glob(P + '/jobs/ctx/*.md'):
             _h = open(_f, errors='ignore').read(6000)  # status offset up to 3356; 1200 dropped 40 done rows
             _fam = re.search(r'^family:\s*(\S+)', _h, re.M)
             _stt = re.search(r'^status:\s*(\S+)', _h, re.M)
             if not _stt: continue
-            _s = _stt.group(1).lower()
+            _ow2 = re.search(r'^owner:[ \t]*(\S*)', _h, re.M)
+            _own2 = (_ow2.group(1).lower() if _ow2 else '')
+            _bowners['ravi' if _own2.startswith('ravi') else 'noema' if _own2 == 'noema' else 'unassigned'] += 1
+            _s = _stt.group(1).lower(); _braw[_s] = _braw.get(_s, 0) + 1
+            # v52: same gate as jobfile_review_scan (front matter only,
+            # parseable updated required) — ungated parse read 808 reviewed
+            # beside the scan's 763.
+            _fm = _h.split('---\n', 2)[1] if _h.startswith('---\n') and len(_h.split('---\n', 2)) > 2 else ''
+            _rm = re.search(r'^review:\n((?:  .*(?:\n|$))+)', _fm, re.M) if re.search(r'^updated:\s*"?[\d-]{10} \d{2}:\d{2}', _fm, re.M) else None
+            _fmv2 = None
+            if _rm:
+                _ef = re.search(r'^  effective:[ \t]*"?([A-Za-z]+)', _rm.group(1), re.M)
+                if _ef and _ef.group(1).lower() in ('yes', 'no', 'true', 'false'):
+                    _fmv2 = _ef.group(1).lower()
+                    _brev[0] += 1; _brev[1 if _fmv2 in ('yes', 'true') else 2] += 1
+            # v53: body REVIEW verdict counts when fm has none (see scan)
+            _bv2 = re.findall(r'^## REVIEW[^\n]*effective:[ \t]*(yes|no)\b', _h, re.M | re.I)
+            _bodyv2 = _bv2[0].lower() if _bv2 else None  # v53: newest-first, first REVIEW wins
+            if _fmv2 is None and _bodyv2 and re.search(r'^updated:\s*"?[\d-]{10} \d{2}:\d{2}', _fm, re.M):
+                _brev[0] += 1; _brev[1 if _bodyv2 == 'yes' else 2] += 1
+            if _s == 'done-unreviewed' and _bodyv2: _s = 'done'  # v53: judged in body, not pending
             _k = ('skipped' if _s.startswith(('done-skip', 'skip-', 'skipped')) else 'done_unreviewed' if _s.startswith('done-unreviewed') else 'partial' if _s.startswith(('done-partial', 'partial'))
                   else 'duplicate' if _s.startswith('duplicate') else 'machine_checked' if _s.startswith('machine-checked')
                   else 'deferred' if _s.startswith('deferred') else 'waiting_context' if _s == 'waiting-context'
@@ -1652,7 +1700,26 @@ def main():
             # every jobs number on the page sums to the same total.
             jl['counts'] = {k: _bpst.get(k, 0) for k in jl['counts']}
             jl['total'] = _bps; jl['by_pass_delta'] = 0
+            # v51: owners came from the earlier scan, so rows landing before
+            # the by_pass rescan left owners summing 4434 beside total 4436
+            # (05:46 snapshot). Owners follow the same latest scan.
+            jl['by_pass_status_delta'] = {}  # v51: counts now follow this scan, the pre-overwrite delta read as a live mismatch
+            jl['owners'] = _bowners; jl['_owners_latest'] = True
+            if isinstance(sw, dict): sw['owners'] = _bowners
             jl['counts_source'] = 'job files front matter (by_pass scan, latest; counts/total/by_pass one scan)'
+            # v52: jobfiles/quality/ravi still followed the earlier jf scan
+            # (06:13 snapshot 262: counts total 4465/done 1621/pending-review
+            # 187 beside jobfiles 4460/1616/191 and quality pending 191).
+            # Every jobs number follows the same latest scan.
+            if isinstance(jf, dict) and 'error' not in jf:
+                jf.update({'total': _bps, 'done': _bpst.get('done', 0), 'done_unreviewed': _bpst.get('done_unreviewed', 0),
+                           'partial': _bpst.get('partial', 0), 'pending': _bpst.get('pending', 0),
+                           'skipped': _bpst.get('skipped', 0), 'duplicate': _bpst.get('duplicate', 0),
+                           'deferred': _bpst.get('deferred', 0), 'waiting_context': _bpst.get('waiting_context', 0),
+                           'machine_checked': _bpst.get('machine_checked', 0), 'other': _bpst.get('other', 0),
+                           'running': _braw.get('running', 0), 'claimed': _braw.get('claimed', 0),
+                           'statuses': _braw, 'reviewed': _brev[0], 'effective': _brev[1], 'wrong': _brev[2]})
+                if isinstance(ravi, dict): ravi['done_all_owners'] = jf['done']
         # v20: name the view-vs-files drift explicitly so the page can flag it
         # (17:44: files 2317 vs view 2285, lag 32 rows / 14 done; the SWEEP that
         # regenerates the view died with run|793 at ~17:32 and has not rerun).
@@ -1692,7 +1759,7 @@ def main():
         # STATS rows (418) under job-file reviewed (446) showed reviewed>rows.
         sx['rows'] = (jf.get('reviewed') or 0) + (jf.get('done_unreviewed') or 0)
         sx['other_verdicts'] = sx['rows'] - sx['reviewed'] - sx['pending_review']
-        sx['reviewed_source'] = 'job files front matter (one live scan); STATS.csv view in stats_*'
+        sx['reviewed_source'] = 'job files fm review: or body ## REVIEW verdict (v53, one live scan); STATS.csv view in stats_*'
         try:
             _sa = round((NOW - mtime(C + '/STATS.csv')).total_seconds() / 60)
         except Exception:
@@ -1726,7 +1793,7 @@ def main():
             jf['ghost_running_raw'] = gl  # cache list, may hold requeued rows
             jf['ghost_running'] = _gl_live  # same live truth as jobs.ghost_running (02:48: 5 pending rows read as ghosts)
         jl['running_agents_seen'] = None if AGENTS is None else len(AGENTS)
-        if isinstance(sw, dict) and sw.get('owners'): jl['owners'] = sw['owners']  # v25: 50/50 split vs unassigned
+        if isinstance(sw, dict) and sw.get('owners') and not jl.get('_owners_latest'): jl['owners'] = sw['owners']  # v25/v51: latest-scan owners win
         # v30: counts.running=0 (no claimed/running job files) read as idle
         # while 8 agents ran; carry agent truth beside it, deep level.
         # running_agents = all live agent records, not the 5m window's
@@ -1798,6 +1865,9 @@ def main():
             sx['plan_ready_tree'] = _tpr
             sx['plan_ready_scan_delta'] = _tpr - sx['plan_ready']
             sx['plan_ready_note'] = 'delta = readiness changed between quality scan and later tree scan' if sx['plan_ready_scan_delta'] else None
+            # v52: headline follows the later tree scan (06:13 quality 23
+            # beside beats/flow/tree 25, delta named but still two truths).
+            sx['plan_ready_quality_scan'] = sx['plan_ready']; sx['plan_ready'] = _tpr
     except Exception:
         pass
     snap = {'generated_at': NOW.strftime('%Y-%m-%d %H:%M:%S EST'), 'generated_hm': hm(NOW), 'collector_version': VERSION, 'lessons': lessons,
