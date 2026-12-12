@@ -1,8 +1,8 @@
 {
  "unit": "unit-01",
- "version": "v8",
+ "version": "v9",
  "eta_final_est": "on Hadi approval",
- "eta_note": "open: P10 look fix, then Hadi",
+ "eta_note": "open: Hadi approval only",
  "items": [
   {
    "id": "frames",
@@ -22,8 +22,8 @@
    "id": "fresh_check",
    "label": "Panels vs frames: 0 content, 0 look issues",
    "weight": 14,
-   "done": 0.929,
-   "evidence": "comic_test/v7/fresh_check_v7k.md: p10 LOOK 0 content 2 look (top-left window -11.5 luma, board strokes x0-110 y290-395); other 13/14 CONFIRMED 0 content (v7c 12/14 + p14 confirmed, superseded by v7k for p10)"
+   "done": 1.0,
+   "evidence": "fresh_check_v9.md: P10 CONFIRMED 0 content 0 look (round 3; r1/r2 in fresh_check_v9_r1/_r2.md); P01-P09, P11-P14 CONFIRMED in fresh_check_v7c..v7k = 14/14"
   },
   {
    "id": "description",
@@ -44,7 +44,7 @@
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
    "done": 1.0,
-   "evidence": "v7/v8: grade_v7.py colour-matches P01-P13 to their own frames + screen/book/card from the frame in light comic style; P02 base v6 (no ivy); newest check comic_test/v7/fresh_check_v7k.md; asp_v7h"
+   "evidence": "v7/v8: grade_v7.py colour-matches P01-P13 to their own frames + screen/book/card from the frame in light comic style; P02 base v6 (no ivy); newest check comic_test/v7/fresh_check_v7k.md; asp_v7h; v9 P10 restyled whole from its frame (P9/P11 ink style), grade_v7.py colour-match, pillar repaint; asp_v9"
   },
   {
    "id": "collage",

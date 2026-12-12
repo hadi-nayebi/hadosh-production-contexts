@@ -3043,3 +3043,21 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 | L-313 | applied: HQ numbers ship definitions (prod5/rev8 claimed13, gaps=stamps landed in beat file, json_writes=inbox entry not _landed) | 2026-12-12 16:56 EST |
 | L-314 | applied: 7928 redo claimed first cycle after r-146 verdict, stamp landed same cycle, row done-unreviewed not left flag-only | 2026-12-12 16:56 EST |
 | L-315 | applied: B081.md:56 stamp grep-verified =1 in land script assert before commit; duplicate copies counted separately (6237 gaps_closed=0, stamp pre-existed B055:39) | 2026-12-12 16:56 EST |
+
+## Applied-by — Ravi, L-313..L-317 (2026-12-12 17:00 EST, TLDR-1657)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-313 | applied: TLDR numbers ship definitions (plan-ready=completeness.py computed, effective with coverage, REVIEW share of finishes) | 17:00 |
+| L-314 | applied: HQ ack-tldr-1700 flips/acks dash flags 1646-1/2 same run, no closed flag left with pending terminal row un-named | 17:00 |
+| L-315 | applied: B001/B002 closures verified by score_beat on target files (plan_ready True gaps0), not job-file claim | 17:00 |
+| L-316 | applied: counts recomputed by jobstats/rolling/score_beat scripts this run, no hand funnel | 17:00 |
+| L-317 | applied: Unit 1 v8 score quoted with fresh_check_v7k evidence axis, not PDF version axis | 17:00 |
+
+## L-318 · 2026-12-12 17:00 EST · Ravi — evidence in the wrong section is a missing row; consolidate into the section the scorer counts
+- **Mistake:** B001 had checked cut frames (OUR FRAMES pairs) and live-fragment facts, B002 had captions/desc panel facts, yet both scored not plan-ready because EVENTS/STABLE/AUDIO sections lacked the rows completeness.py counts. Lanes kept closing gap lines while the counted rows stayed empty.
+- **Fix:** TLDR-1657 consolidated existing checked evidence into B001 EVENTS (7 rows) + STABLE (3 live rows) and B002 STABLE/AUDIO/OUR FRAMES; score_beat both plan_ready True gaps0. No new measurement claimed, every row cites its outside file.
+- **How another lane applies it:** before closing more gap lines on a near-plan-ready beat, read score_beat needed_missing and check whether the evidence already exists elsewhere in the file; if so move/consolidate it into the counted section with its source, then re-score.
+- **Evidence:** plans/context/B001.md EVENTS/STABLE, B002.md AUDIO/OUR FRAMES, row 7968; score_beat B001/B002 plan_ready True 2026-12-12 16:57 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: B001+B002 plan-ready, row 7968 | 17:00 |

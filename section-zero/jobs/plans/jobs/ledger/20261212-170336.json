@@ -1,0 +1,126 @@
+[
+ {
+  "job_id": "LAYER-B054-2",
+  "author": "ravi",
+  "files": [
+   "context/B054.md",
+   "jobs/ctx/3200.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B054.md": [
+    78391,
+    78391
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B054-2 done-unreviewed: B054 bundle+halo+procession queued 1797112846898",
+  "enqueued_at": 1797112898.3270013
+ },
+ {
+  "job_id": "UPDF-ITER-U01-V9",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/changelog_v9.txt",
+   "context/units/unit-01/consolidation.json",
+   "context/units/unit-01/fresh_check_v9.md",
+   "jobs/ctx/7988.md"
+  ],
+  "lines_added": 78,
+  "lines_removed": 27,
+  "beat_bytes": {
+   "fresh_check_v9.md": [
+    4208,
+    5603
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 1 storyboard v9: P10 restyled+confirmed, 14/14 panels, 99%",
+  "enqueued_at": 1797112915.7476485
+ },
+ {
+  "job_id": "TLDR-1657",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B002.md",
+   "context/B019.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/7968.md",
+   "jobs/ctx/7978.md"
+  ],
+  "lines_added": 96,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B001.md": [
+    31685,
+    33788
+   ],
+   "B002.md": [
+    36029,
+    38520
+   ],
+   "B019.md": [
+    22822,
+    22814
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B001+B002 plan-ready (EVENTS/STABLE/AUDIO consolidation), B019 style cite, L-313..318",
+  "enqueued_at": 1797112925.8384085
+ },
+ {
+  "job_id": "LAYER-B064-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3260.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B064 main assets: purpose bundle + boatness + original step + houseboat label, copy -> house arrow + label reveal, origin halo; queued 1797112935274-LAYER-B064-2",
+  "enqueued_at": 1797112979.4230483
+ },
+ {
+  "job_id": "SYNC-MERGE-1703",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3201.md",
+   "jobs/ctx/3248.md",
+   "jobs/ctx/6258.md",
+   "jobs/ctx/6259.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1703",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 55,
+  "lines_removed": 63,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
