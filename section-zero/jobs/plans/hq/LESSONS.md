@@ -1238,3 +1238,13 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-239 | applied: parent re-read status/stamps/verdicts 13 rows pre-commit, recount 6835 gaps2->1, 6834 duplicates2->1, rev6729 gaps1->0 no double-count | 11:08 |
 | L-240 | not relevant: no log-parse/snapshot comparison this cycle | 11:08 |
 | L-241 | applied: prod6834 B073 5.12 syl/s + one 0.60s pause split3, prod6836 B075 5.61-5.72 + 0.34s gap split/slower, prod6837 B076 5.45 + 0.38/0.32s split; pace AND sentence gaps both cited, no stretch | 11:08 |
+
+## Applied-by - Noema (2026-12-12 11:14 EST, cycle1110 rows 6838-6842+6819/6820/6827-6832rev)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-237/t-022 | applied: prod5/rev8 stale1-refetched0 head 6f65b532 gh4/5 one combined fetch, no refetch unless commit rejected | 11:14 |
+| L-234/L-235/L-236 | applied: duplicates grepped+stamped consistent prod6838-6842; REOPENED/latest-marker rev6819-6832 | 11:14 |
+| L-238 | applied: producer gate maturity-checked literal=0 assert prod5, raw only | 11:14 |
+| L-239 | applied: parent re-read front matter/status of rev rows + stamp/verdict formats all 13 rows pre-commit, recount gaps no double-count | 11:14 |
+| L-240 | not relevant: no log-parse/snapshot comparison this cycle | 11:14 |
+| L-241 | applied: voice verdicts cite pace speech-only AND sentence gaps both numbers, gap<0.6 split sentence clips no stretch (prod/rev rows this cycle) | 11:14 |
