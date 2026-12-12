@@ -244,7 +244,7 @@
     "layers": [
      {
       "layer": "word-map",
-      "why": "dashed guides from the size axis to both points, the speedboat chip pulses once on \"SPEED-boat\" (pulse-speedboat-b035), then the speedboat chip slides right and back (size changes) and up and back (history changes), its amber ray following",
+      "why": "dashed guides from the size axis to both points, the speedboat chip pulses once on \"SPEED-boat\" (pulse-speedboat-b035), then in the 2.4 s silence after \"Where could we show that difference on this map?\" the speedboat chip slides right and back (size changes), filling the hold, and on \"Its size or its history changes\" up and back (history changes), its amber ray following",
       "props": [
        "size-guides",
        "word-chips/speedboat-set",
@@ -3250,31 +3250,31 @@
         "tracks": {
          "x": [
           [
-           233.035,
+           230.701667,
            0.0
           ],
           [
-           233.068333,
+           230.735,
            0.0,
            "linear"
           ],
           [
-           233.101667,
+           230.768333,
            0.99999,
            "linear"
           ],
           [
-           234.068333,
+           231.735,
            51.0,
            "smooth"
           ],
           [
-           234.601667,
+           232.268333,
            51.0,
            "linear"
           ],
           [
-           235.235,
+           232.901667,
            0.0,
            "smooth"
           ],
@@ -3306,26 +3306,26 @@
          ],
          "y": [
           [
-           233.035,
+           230.701667,
            0.0
           ],
           [
-           233.101667,
+           230.768333,
            0.0,
            "linear"
           ],
           [
-           234.068333,
+           231.735,
            0.0,
            "smooth"
           ],
           [
-           234.601667,
+           232.268333,
            0.0,
            "linear"
           ],
           [
-           235.235,
+           232.901667,
            0.0,
            "smooth"
           ],
@@ -3356,7 +3356,7 @@
           ]
          ]
         },
-        "why": "the speedboat word: its chip, leader and point move as one when it slides across the tray (B035)",
+        "why": "the speedboat word: its chip, leader and point move as one when it slides across the tray (B035). Hold (ATOM-B035-GAP-MAX, std.pacing.gap_max): the right-and-back size slide runs inside the 2.375 s silence after \"Where could we show that difference on this map?\" (line-b035 file 5.885-8.260 s, -35 dB 5 ms scan; scene 243.238-245.613), moving 243.358-245.558 (chip back at 245.525, ray settles 245.558) so the pause is the demonstration, not dead air; the up-and-back history slide stays on \"Its size or its history changes\". Keys shifted -2.333333 s (70 frames), shape unchanged; voice untouched.",
         "children": [
          {
           "id": "leader-speedboat",
@@ -4124,38 +4124,43 @@
       "tracks": {
        "angle": [
         [
-         233.001667,
+         230.668333,
          46.804
         ],
         [
-         233.035,
+         230.701667,
          46.804,
          "linear"
         ],
         [
-         233.068333,
+         230.735,
          46.804,
          "linear"
         ],
         [
-         233.101667,
+         230.768333,
          46.415004,
          "linear"
         ],
         [
-         234.068333,
+         231.735,
          32.095,
          "smooth"
         ],
         [
-         234.601667,
+         232.268333,
          32.095,
          "linear"
         ],
         [
-         235.235,
+         232.901667,
          46.804,
          "smooth"
+        ],
+        [
+         235.235,
+         46.804,
+         "linear"
         ],
         [
          235.268333,
@@ -4184,7 +4189,7 @@
         ]
        ]
       },
-      "why": "\"Their arrows point almost the same way\": the speedboat's ray turns amber (B034); it follows the chip when it slides (B035)",
+      "why": "\"Their arrows point almost the same way\": the speedboat's ray turns amber (B034); it follows the chip when it slides (B035); its size-slide keys move with the chip into the B035 pause (ATOM-B035-GAP-MAX), resting at its own point until the history slide",
       "children": [
        {
         "id": "ray-speedboat-amber-halo",
@@ -4320,123 +4325,133 @@
          ],
          "stretchX": [
           [
-           233.035,
+           230.701667,
            1.0,
            "linear"
           ],
           [
-           233.068333,
+           230.735,
            1.0,
            "linear"
           ],
           [
-           233.101667,
+           230.768333,
            1.00647,
            "linear"
           ],
           [
-           234.068333,
+           231.735,
            1.3721,
            "smooth"
           ],
           [
-           234.601667,
+           232.268333,
            1.3721,
            "linear"
           ],
           [
-           234.635,
+           232.301667,
            1.353499,
            "linear"
           ],
           [
-           234.668333,
+           232.335,
            1.343594,
            "linear"
           ],
           [
-           234.701667,
+           232.368333,
            1.330676,
            "linear"
           ],
           [
-           234.735,
+           232.401667,
            1.314681,
            "linear"
           ],
           [
-           234.768333,
+           232.435,
            1.295762,
            "linear"
           ],
           [
-           234.801667,
+           232.468333,
            1.274253,
            "linear"
           ],
           [
-           234.835,
+           232.501667,
            1.250623,
            "linear"
           ],
           [
-           234.868333,
+           232.535,
            1.22543,
            "linear"
           ],
           [
-           234.901667,
+           232.568333,
            1.199284,
            "linear"
           ],
           [
-           234.935,
+           232.601667,
            1.172817,
            "linear"
           ],
           [
-           234.968333,
+           232.635,
            1.14667,
            "linear"
           ],
           [
-           235.001667,
+           232.668333,
            1.121474,
            "linear"
           ],
           [
-           235.035,
+           232.701667,
            1.097828,
            "linear"
           ],
           [
-           235.068333,
+           232.735,
            1.076263,
            "linear"
           ],
           [
-           235.101667,
+           232.768333,
            1.057198,
            "linear"
           ],
           [
-           235.135,
+           232.801667,
            1.040873,
            "linear"
           ],
           [
-           235.168333,
+           232.835,
            1.027279,
            "linear"
           ],
           [
-           235.201667,
+           232.868333,
            1.016116,
            "linear"
           ],
           [
-           235.235,
+           232.901667,
            1.006801,
+           "linear"
+          ],
+          [
+           232.935,
+           1.0,
+           "linear"
+          ],
+          [
+           235.235,
+           1.0,
            "linear"
           ],
           [
@@ -4590,123 +4605,133 @@
          ],
          "stretchX": [
           [
-           233.035,
+           230.701667,
            1.0,
            "linear"
           ],
           [
-           233.068333,
+           230.735,
            1.0,
            "linear"
           ],
           [
-           233.101667,
+           230.768333,
            1.00647,
            "linear"
           ],
           [
-           234.068333,
+           231.735,
            1.3721,
            "smooth"
           ],
           [
-           234.601667,
+           232.268333,
            1.3721,
            "linear"
           ],
           [
-           234.635,
+           232.301667,
            1.353499,
            "linear"
           ],
           [
-           234.668333,
+           232.335,
            1.343594,
            "linear"
           ],
           [
-           234.701667,
+           232.368333,
            1.330676,
            "linear"
           ],
           [
-           234.735,
+           232.401667,
            1.314681,
            "linear"
           ],
           [
-           234.768333,
+           232.435,
            1.295762,
            "linear"
           ],
           [
-           234.801667,
+           232.468333,
            1.274253,
            "linear"
           ],
           [
-           234.835,
+           232.501667,
            1.250623,
            "linear"
           ],
           [
-           234.868333,
+           232.535,
            1.22543,
            "linear"
           ],
           [
-           234.901667,
+           232.568333,
            1.199284,
            "linear"
           ],
           [
-           234.935,
+           232.601667,
            1.172817,
            "linear"
           ],
           [
-           234.968333,
+           232.635,
            1.14667,
            "linear"
           ],
           [
-           235.001667,
+           232.668333,
            1.121474,
            "linear"
           ],
           [
-           235.035,
+           232.701667,
            1.097828,
            "linear"
           ],
           [
-           235.068333,
+           232.735,
            1.076263,
            "linear"
           ],
           [
-           235.101667,
+           232.768333,
            1.057198,
            "linear"
           ],
           [
-           235.135,
+           232.801667,
            1.040873,
            "linear"
           ],
           [
-           235.168333,
+           232.835,
            1.027279,
            "linear"
           ],
           [
-           235.201667,
+           232.868333,
            1.016116,
            "linear"
           ],
           [
-           235.235,
+           232.901667,
            1.006801,
+           "linear"
+          ],
+          [
+           232.935,
+           1.0,
+           "linear"
+          ],
+          [
+           235.235,
+           1.0,
            "linear"
           ],
           [
@@ -4959,123 +4984,133 @@
          ],
          "x": [
           [
-           233.035,
+           230.701667,
            96.72,
            "linear"
           ],
           [
-           233.068333,
+           230.735,
            96.72,
            "linear"
           ],
           [
-           233.101667,
+           230.768333,
            97.409993,
            "linear"
           ],
           [
-           234.068333,
+           231.735,
            136.43,
            "smooth"
           ],
           [
-           234.601667,
+           232.268333,
            136.43,
            "linear"
           ],
           [
-           234.635,
+           232.301667,
            134.444964,
            "linear"
           ],
           [
-           234.668333,
+           232.335,
            133.387914,
            "linear"
           ],
           [
-           234.701667,
+           232.368333,
            132.009256,
            "linear"
           ],
           [
-           234.735,
+           232.401667,
            130.302368,
            "linear"
           ],
           [
-           234.768333,
+           232.435,
            128.28336,
            "linear"
           ],
           [
-           234.801667,
+           232.468333,
            125.987895,
            "linear"
           ],
           [
-           234.835,
+           232.501667,
            123.466139,
            "linear"
           ],
           [
-           234.868333,
+           232.535,
            120.777644,
            "linear"
           ],
           [
-           234.901667,
+           232.568333,
            117.987317,
            "linear"
           ],
           [
-           234.935,
+           232.601667,
            115.162757,
            "linear"
           ],
           [
-           234.968333,
+           232.635,
            112.372428,
            "linear"
           ],
           [
-           235.001667,
+           232.668333,
            109.683596,
            "linear"
           ],
           [
-           235.035,
+           232.701667,
            107.160023,
            "linear"
           ],
           [
-           235.068333,
+           232.735,
            104.858636,
            "linear"
           ],
           [
-           235.101667,
+           232.768333,
            102.824129,
            "linear"
           ],
           [
-           235.135,
+           232.801667,
            101.08195,
            "linear"
           ],
           [
-           235.168333,
+           232.835,
            99.631161,
            "linear"
           ],
           [
-           235.201667,
+           232.868333,
            98.439826,
            "linear"
           ],
           [
-           235.235,
+           232.901667,
            97.445794,
+           "linear"
+          ],
+          [
+           232.935,
+           96.72,
+           "linear"
+          ],
+          [
+           235.235,
+           96.72,
            "linear"
           ],
           [
@@ -5229,123 +5264,133 @@
            "smooth"
           ],
           [
-           233.035,
+           230.701667,
            90.72,
            "linear"
           ],
           [
-           233.068333,
+           230.735,
            90.72,
            "linear"
           ],
           [
-           233.101667,
+           230.768333,
            91.409993,
            "linear"
           ],
           [
-           234.068333,
+           231.735,
            130.43,
            "smooth"
           ],
           [
-           234.601667,
+           232.268333,
            130.43,
            "linear"
           ],
           [
-           234.635,
+           232.301667,
            128.444964,
            "linear"
           ],
           [
-           234.668333,
+           232.335,
            127.387914,
            "linear"
           ],
           [
-           234.701667,
+           232.368333,
            126.009256,
            "linear"
           ],
           [
-           234.735,
+           232.401667,
            124.302368,
            "linear"
           ],
           [
-           234.768333,
+           232.435,
            122.28336,
            "linear"
           ],
           [
-           234.801667,
+           232.468333,
            119.987895,
            "linear"
           ],
           [
-           234.835,
+           232.501667,
            117.466139,
            "linear"
           ],
           [
-           234.868333,
+           232.535,
            114.777644,
            "linear"
           ],
           [
-           234.901667,
+           232.568333,
            111.987317,
            "linear"
           ],
           [
-           234.935,
+           232.601667,
            109.162757,
            "linear"
           ],
           [
-           234.968333,
+           232.635,
            106.372428,
            "linear"
           ],
           [
-           235.001667,
+           232.668333,
            103.683596,
            "linear"
           ],
           [
-           235.035,
+           232.701667,
            101.160023,
            "linear"
           ],
           [
-           235.068333,
+           232.735,
            98.858636,
            "linear"
           ],
           [
-           235.101667,
+           232.768333,
            96.824129,
            "linear"
           ],
           [
-           235.135,
+           232.801667,
            95.08195,
            "linear"
           ],
           [
-           235.168333,
+           232.835,
            93.631161,
            "linear"
           ],
           [
-           235.201667,
+           232.868333,
            92.439826,
            "linear"
           ],
           [
-           235.235,
+           232.901667,
            91.445794,
+           "linear"
+          ],
+          [
+           232.935,
+           90.72,
+           "linear"
+          ],
+          [
+           235.235,
+           90.72,
            "linear"
           ],
           [
