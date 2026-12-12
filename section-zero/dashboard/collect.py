@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 57
+VERSION = 60
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
@@ -475,7 +475,8 @@ def live():
             'film_seconds': round(dur, 1), 'film_len': '%d:%02d' % (int(dur) // 60, int(dur) % 60),
             'fragments': frags, 'pushes_24h': len(pushes),
             'pushes_3h': sum(p > NOW - datetime.timedelta(hours=3) for p in pushes),
-            'last_push_min_ago': round((NOW - max(pushes)).total_seconds() / 60) if pushes else None,
+            'last_push_min_ago': round((NOW - max(pushes)).total_seconds() / 60) if pushes else round((NOW - t).total_seconds() / 60),  # v60: no push in window read null beside head 12-11 11:02; age from head commit
+            'pushes_note': None if pushes else 'no live push in 24h window; last_push_min_ago = head commit age',
             'source': {'file': f'GitHub {VIDEO} head + {ROOT_PATH.split("/")[-1]} "duration"', 'read_at': hm(NOW)}}
 
 # ---------------- activity (TIMINGS.md + AGENT_LOG.md) ----------------
@@ -923,10 +924,13 @@ SWARMS = [
 ]
 
 # v9: running agents (spawns.sql emits 'run|<id>|<created>|<prompt>' rows) for ghost checks
+_SPAWNS_Q = None
 def running_agents():
+    global _SPAWNS_Q
     try:
         d = json.load(open(OUTDIR + '/spawns.json'))
         q = datetime.datetime.strptime(d['queried_at'], '%Y-%m-%d %H:%M:%S').replace(tzinfo=TZ)
+        _SPAWNS_Q = q
         if (NOW - q).total_seconds() > 20 * 60: return None
         return [str(r['win']).split('|', 3)[3] for r in d['rows'] if str(r.get('win', '')).startswith('run|')]
     except Exception:
@@ -938,7 +942,14 @@ def is_ghost(job, row, agents, since=None):
     if agents is None: return None
     try:
         h, m = [int(v) for v in str(since).split(':')[:2]]
-        if (NOW - NOW.replace(hour=h, minute=m, second=0, microsecond=0)).total_seconds() < 120: return None
+        _since_dt = NOW.replace(hour=h, minute=m, second=0, microsecond=0)
+        if (NOW - _since_dt).total_seconds() < 120: return None
+        # v59: spawns.json is queried before the ~2 min collect; a row
+        # claimed after that query cannot appear in the agent list, so
+        # B094/B094a/B094b/B094c (claimed 10:43-10:47, spawns 10:43)
+        # read ghost=4 at 10:48 while dispatcher LOG showed all busy.
+        # Claimed at/after query-2min = unknown, never ghost.
+        if _SPAWNS_Q is not None and _since_dt >= _SPAWNS_Q - datetime.timedelta(seconds=120): return None
     except Exception: pass
     keys = [k for k in (job, ('row ' + row) if row else None, ('| ' + row + ' |') if row else None) if k]
     return not any(k in p for p in agents for k in keys)
@@ -999,7 +1010,9 @@ def jobfile_review_scan():
         if len(parts) < 3: continue
         fm = parts[1]
         st = re.search(r'^status:\s*(\S+)', fm, re.M)
-        up = re.search(r'^updated:\s*"?([\d-]{10} \d{2}:\d{2})', fm, re.M)
+        # v59: takeover rows stamp updated ISO '2026-12-12T10:43' — space-only
+        # regex gave since=null, so the ghost age gate never fired (B094 trio).
+        up = re.search(r'^updated:\s*"?([\d-]{10}[ T]\d{2}:\d{2})', fm, re.M)
         fa = re.search(r'^family:\s*(\S+)', fm, re.M)
         idm = re.search(r'^id:\s*(\S+)', fm, re.M)
         famv = (fa.group(1) if fa else '').strip() or (idm.group(1).split('-')[0] if idm else '?')
@@ -1053,7 +1066,7 @@ def jobfile_review_scan():
                                          'swarm': f, 'since': (_since.group(1) if _since else None),
                                          'job': idm.group(1) if idm else os.path.basename(fp)})
         if not up: continue
-        try: upd = datetime.datetime.strptime(up.group(1), '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
+        try: upd = datetime.datetime.strptime(up.group(1).replace('T', ' '), '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
         except Exception: continue
         if upd > NOW: upd = NOW
         if meta['last_updated'] is None or upd > meta['last_updated']: meta['last_updated'] = upd
@@ -1291,12 +1304,13 @@ def origins(jl, sx, nq):
                 prow.append({'p': m.group(1), 'job': m.group(2).strip(), 'status': m.group(4).strip()})
                 if 'HELD' in m.group(4): pheld += 1
     except Exception: pass
-    hq_open = 0; hq_open_lessons = 0; hq_acks_h = 0; hq_last = None; hq_main_last = None
+    hq_open = 0; hq_open_lessons = 0; hq_open_acks = 0; hq_acks_h = 0; hq_last = None; hq_main_last = None
     try:
         h = json.load(open(hqf))
         for m in h.get('messages', []):
             if m.get('status') == 'open':
                 if m.get('kind') == 'lesson': hq_open_lessons += 1
+                elif m.get('kind') == 'ack': hq_open_acks += 1  # v60: 51 open acks inflated hq_open=60 (real work 9)
                 else: hq_open += 1
             try:
                 t = datetime.datetime.strptime(str(m.get('at', ''))[:16], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
@@ -1332,7 +1346,7 @@ def origins(jl, sx, nq):
                  # label the list stale instead of presenting it as current.
                  'detail': f"{len(prow)} P jobs (QUEUE.md stale since {hm(mtime(qf)) if os.path.exists(qf) else '?'} — list may be old): " + '; '.join(f"{p['p']} {'held' if 'HELD' in p['status'] else 'done' if p['status'].lower().startswith('done') else 'pending' if 'pending' in p['status'].lower() else 'dispatched'}" for p in prow) + f"; {hq_open} HQ messages open (+{hq_open_lessons} lessons)",
                  'p_jobs': prow, 'queue_stale_since': hmd(mtime(qf)) if os.path.exists(qf) else None, 'queue_age_min': round((NOW - mtime(qf)).total_seconds() / 60) if os.path.exists(qf) else None,  # v55: '12:46' hid it was yesterday
-                 'hq_open': hq_open, 'hq_open_lessons': hq_open_lessons,
+                 'hq_open': hq_open, 'hq_open_lessons': hq_open_lessons, 'hq_open_acks': hq_open_acks, 'hq_open_note': 'hq_open = open work messages only; lessons and acks counted apart',
                  'source': src(qf, {'also': 'plans/hq/HQ.json'})})
     # context: job files front matter (the only state) — v19: STATS.csv +
     # CTX_JOBLIST are generated views that stop sweeping when the ctx loop
@@ -1481,6 +1495,13 @@ def video_tree():
     # the Groups toggle and the tree renders from arc steps + units only.
     r = TR.build(C, root, fs, rt, hm(NOW))
     r.pop('groups', None)
+    # v60: tree units are live-root JSON units (10, U09/U10 hold 0 beats)
+    # beside plans/context/UNITS.md 21 beat units — same word, two truths.
+    _empty = [u.get('id') for u in r.get('units', []) if not u.get('beats')]
+    r['units_empty'] = _empty
+    try: r['beat_units_total'] = len([d for d in os.listdir(C + '/units') if d.startswith('unit-')])
+    except Exception: r['beat_units_total'] = None
+    r['units_note'] = f"tree units = live root JSON ({len(r.get('units', []))}, empty: {', '.join(_empty) or 'none'}); beat units in plans/context/UNITS.md = {r['beat_units_total']}" 
     if root_stale: r['root_cached_since'] = root_stale
     return r
 
@@ -1847,6 +1868,25 @@ def main():
         # carry latest explicitly so page never shows two running numbers.
         jl['running_latest'] = len(rn)
         jl['running_delta_vs_counts'] = len(rn) - ((jl.get('counts') or {}).get('running') or 0)
+        # v60: by_pass rescan ran BEFORE swarms scan, so counts.running=2,
+        # running_ids_latest=2 and origins context=2 beside running_now=3
+        # (HAND row claimed 11:37, snapshot 11:37). Latest list wins everywhere;
+        # counts pending absorbs the delta so counts still sum to total.
+        _rn_ids = [r.get('job') for r in rn if r.get('job')]
+        if isinstance(sw, dict): sw['running_ids_latest'] = _rn_ids
+        _delta = jl['running_delta_vs_counts']
+        if _delta and isinstance(jl.get('counts'), dict):
+            jl['counts']['running'] = len(rn)
+            jl['counts']['pending'] = max(0, (jl['counts'].get('pending') or 0) - _delta)
+            jl['running_counts_note'] = f'counts.running follows latest swarm scan ({len(rn)}); pending adjusted by {-_delta} (rows claimed between scans)'
+            for _bp_row in jl.get('by_pass') or []:
+                if _bp_row.get('pass') in {r.get('swarm') for r in rn} and _bp_row.get('pending', 0) >= _delta > 0:
+                    _bp_row['running'] += _delta; _bp_row['pending'] -= _delta; break
+        if isinstance(og, dict):
+            for _r in og.get('rows', []):
+                if _r.get('origin') == 'context':
+                    _r['running_now_count'] = len(rn)
+                    _r['detail'] = re.sub(r'\d+ running now', f"{len(rn)} running now", _r.get('detail', ''))
         if isinstance(jf, dict) and isinstance(_gl_live, list):
             jf['ghost_running_raw'] = gl  # cache list, may hold requeued rows
             jf['ghost_running'] = _ghost_union  # same live truth as jobs.ghost_running (02:48: 5 pending rows read as ghosts)
@@ -1921,6 +1961,7 @@ def main():
                    'duplicate_ids': _dup_ids,  # v39: dedupe must not hide id collisions (L-112 x2)
                    'dashboard_applied': len(_uniq_ids) - len(_missing),
                    'dashboard_missing': _missing, 'dashboard_missing_count': len(_missing), 'duplicate_count': len(_dup_ids),  # v55: 31 dup ids hid behind list
+                   'headings_total': len(_ids), 'total_note': f"total = {len(_uniq_ids)} unique ids; {len(_ids)} headings in file (duplicate ids counted once)",  # v60: total 43 beside 46 headings read as missing lessons
                    'source': {'file': 'plans/hq/LESSONS.md', 'read_at': hm(NOW)}}
     except Exception:
         pass
@@ -2057,7 +2098,20 @@ def main():
         _last = ''
         _m = None
         for _cand in reversed(_dl):
-            _m = re.search(r'running (\d+)/(\d+)', _cand) or re.search(r'slots (\d+)/(\d+)', _cand)
+            # v58: format drifted to 'slots 6 (busy: 1690/1691/... reviews
+            # 1684, 1685); ... REVIEW blocks = 0/6' — the v54 busy:= pattern
+            # crossed the ';' and read that 0/6 as running=0/6 at 10:43
+            # while 6 workers were busy. Count row ids in the busy segment.
+            _bl = re.search(r'slots (\d+) \(busy: ([^)]*)\)', _cand)
+            if _bl:
+                _ids = set(re.findall(r'\b\d{4}\b', _bl.group(2)))
+                if _ids:
+                    class _M0:
+                        def __init__(s, a, b): s._g = (a, b)
+                        def group(s, i): return s._g[i - 1]
+                    _m = _M0(str(min(len(_ids), int(_bl.group(1)))), _bl.group(1))
+            if not _m:
+                _m = re.search(r'running (\d+)/(\d+)', _cand) or re.search(r'slots (\d+)/(\d+)', _cand)
             if not _m:
                 # v47: dispatcher format drifted to '- HH:MM slots 6 (busy 6: ...)'
                 # — x/y-only parse read log_at 03:53 stale 49m at 04:42 while
@@ -2075,7 +2129,7 @@ def main():
                     # null at 07:37 while the LOG landed every minute at 6/6.
                     _b2 = (re.search(r'slots (\d+) \((\d+) busy', _cand)
                            or re.search(r'\((\d+)/(\d+) (?:busy|running)', _cand)
-                           or re.search(r'busy:[^|]*= (\d+)/(\d+)', _cand))
+                           or re.search(r'busy:[^;|]*= (\d+)/(\d+)', _cand))
                     if _b2:
                         class _M2:
                             def __init__(s, a, b): s._g = (a, b)
