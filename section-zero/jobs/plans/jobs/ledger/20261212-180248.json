@@ -1,0 +1,154 @@
+[
+ {
+  "job_id": "GAPCLOSE-B083-1720",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-GAPCLOSE-B083-1720.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-GAPCLOSE-B083-1720.md": [
+    0,
+    497
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review GAPCLOSE-B083-1720 (REV-1743) yes,corrected",
+  "enqueued_at": 1797115756.2462852
+ },
+ {
+  "job_id": "LEARN-VERIFY-5573",
+  "author": "ravi",
+  "files": [
+   "context/B036.md",
+   "jobs/ctx/8183.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B036.md": [
+    84898,
+    85058
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "verify 5573 line weights fixed staging",
+  "enqueued_at": 1797115757.5567346
+ },
+ {
+  "job_id": "LAYER-B054-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-LAYER-B054-3.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-LAYER-B054-3.md": [
+    0,
+    592
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review LAYER-B054-3 (REV-1743) yes,corrected",
+  "enqueued_at": 1797115757.964157
+ },
+ {
+  "job_id": "LEARN-VERIFY-6225",
+  "author": "ravi",
+  "files": [
+   "context/B026.md",
+   "hq/HQ.json",
+   "jobs/ctx/8184.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B026.md": [
+    26459,
+    25997
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "verify 6225 B026 entry fixed, BREACH closed, funnel breakdown, HQ/uptake/lessons",
+  "enqueued_at": 1797115762.4428997
+ },
+ {
+  "job_id": "UPDF-CTX-1517",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B002.md",
+   "context/B003.md",
+   "context/B004.md",
+   "context/B005.md",
+   "context/B006.md",
+   "context/B007.md",
+   "context/B008.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 22,
+  "beat_bytes": {
+   "B001.md": [
+    33788,
+    33788
+   ],
+   "B002.md": [
+    38818,
+    38819
+   ],
+   "B003.md": [
+    34939,
+    34939
+   ],
+   "B004.md": [
+    18158,
+    18158
+   ],
+   "B005.md": [
+    25136,
+    27354
+   ],
+   "B006.md": [
+    23383,
+    26184
+   ],
+   "B007.md": [
+    22094,
+    22892
+   ],
+   "B008.md": [
+    23666,
+    23666
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Teamwork audit 35 verdict/flip with file evidence",
+  "enqueued_at": 1797115769.431822
+ },
+ {
+  "job_id": "SYNC-MERGE-1802",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3242.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
