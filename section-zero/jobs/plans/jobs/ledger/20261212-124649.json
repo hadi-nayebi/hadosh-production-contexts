@@ -1,0 +1,91 @@
+[
+ {
+  "job_id": "REVIEW-0843",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6062.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797097508.659964
+ },
+ {
+  "job_id": "REVIEW-CTXREV-0813-DUP6535",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6535.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "duplicate",
+  "what": "duplicate id renamed, canonical 6050",
+  "enqueued_at": 1797097523.9538991
+ },
+ {
+  "job_id": "REVIEW-CTXREV-0813",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6050.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797097528.3554153
+ },
+ {
+  "job_id": "SYNC-MERGE-1246",
+  "author": "ravi",
+  "files": [
+   "context/B061.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/6070.md",
+   "jobs/ctx/6072.md",
+   "jobs/ctx/6073.md",
+   "jobs/ctx/6086.md",
+   "jobs/ctx/6087.md",
+   "jobs/ctx/6935.md",
+   "jobs/ctx/6936.md",
+   "jobs/ctx/6937.md"
+  ],
+  "lines_added": 78,
+  "lines_removed": 123,
+  "beat_bytes": {
+   "B061.md": [
+    121042,
+    121060
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1246",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/STATS.csv"
+  ],
+  "lines_added": 133,
+  "lines_removed": 104,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
