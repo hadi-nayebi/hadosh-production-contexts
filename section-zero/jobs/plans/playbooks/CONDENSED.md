@@ -1,5 +1,5 @@
 # CONDENSED: verified results → one condensed doc
-Family: PLAN (light). Output: `CND-<n>` (Drive working/condensed/, mirror `plans/condensed/`), commit on `muse/sz-plans`.
+Family: PLAN (light). Output: `CND-<n>` (Drive working/condensed/, mirror `plans/condensed/`), one commit via jobcommit.py on `muse/sz-jobs` (BRANCHES-2025: sz-plans retired).
 
 Format: the seven-part CND in COMMON §4 (from `plans/PIPELINE_LESSONS.md` §4). One screen. Only after VERIFY fully passed and
 the integrator merged. It is the one thing the main chat sends Hadi per merge.

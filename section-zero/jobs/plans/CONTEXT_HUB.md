@@ -1,16 +1,28 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-11 20:06 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-11 20:06 EST.
+Updated 2026-12-11 20:31 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-11 20:06 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **124** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **2762** files — done 346 · to review 22 · running 3 · pending 1050 · deferred 1131
+- Jobs: **3441** files — done 368 · to review 27 · running 1 · pending 1329 · deferred 1132
 - Ready to plan: **5 / 124** beats · average completeness 23.2%
 - Noema findings folded in: 103 beat files have a `## NOEMA` section (raw, unreviewed)
-- Still open: Learning loop also writes `muse/sz-plans`; Noema job docs shared on `muse/sz-noema-ctx` (740 files, N-SHARE 19:29) — OPEN: integrate into sz-jobs; B035 pulse change on a Noema branch; text files only on muse/sz-plans, muse/sz-noema-ctx
-- Video edits never happen here: only EXECUTE jobs touch `muse/section-zero-polish`.
+- Still open: Noema job docs shared on `muse/sz-noema-ctx` (740 files, N-SHARE 19:29) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
+- Video edits never happen here: EXECUTE jobs work on `muse/sz-next`; only Ravi fast-forwards `muse/section-zero-polish` (live).
+
+## Branch model
+
+BRANCHES-2025 (Hadi 2026-12-11 20:24: no random branches). Three long-lived Section Zero branches, nothing else:
+
+| Branch | Role | Who writes |
+|---|---|---|
+| `muse/section-zero-polish` | LIVE film (linked in the video description, feeds the Pages player) | Ravi only, fast-forward from `muse/sz-next` after phone + ear check |
+| `muse/sz-next` | Staging for ALL video work: parity, skeletons, atoms, assets, player | EXECUTE jobs, one at a time per file, serialized commits |
+| `muse/sz-jobs` | Context + job files (this hub) | every job, through the single pusher |
+
+Plus `muse/sz-dashboard` (Dashboard Space mirror, Dashboard chat only). Rules: never create a per-beat, per-fix or per-lane branch; old branches are kept as tags `archive/<branch-with-dashes>` and deleted. Held for now: `muse/sz-beat-B040` (merge into sz-next), `muse/sz-noema-ctx` (integration job 2662), `muse/sz-beat-B036-parity` (same commit as sz-next; delete once B037 lands on sz-next).
 
 Jump: [Where everything lives](#where-everything-lives) · [Lanes](#lanes) · [Story spine](#story-spine) · [ARC steps](#per-arc-step) · [Recent](#recent) · [Cross-project](#cross-project)
 
@@ -20,22 +32,16 @@ Jump: [Where everything lives](#where-everything-lives) · [Lanes](#lanes) · [S
 
 | branch | kind | holds | last commit | context merged into sz-jobs? |
 |---|---|---|---|---|
-| `muse/section-zero-polish` | VIDEO | the film: player + scene JSON + assets. Live. Only EXECUTE jobs edit it. | 12-11 11:02 `cc698c6` | n/a (video, not context) |
+| `muse/section-zero-polish` | LIVE | the film: player + scene JSON + assets, linked in the video description. Ravi fast-forwards it from sz-next after phone + ear check. | 12-11 11:02 `cc698c6` | n/a (video, not context) |
+| `muse/sz-next` | STAGING | ALL video work in progress: parity, skeletons, atoms, assets, player. EXECUTE jobs write here, serialized. | — | n/a (video, not context) |
 | `muse/sz-jobs` | JOBS = HUB | ALL context: beat files, job files, playbooks, HQ, knowledge. Write context HERE only. | 12-11 20:05 `6bca762` | this is the hub |
 | `muse/sz-dashboard` | DASHBOARD | Dashboard Space code + collector. Reads sz-jobs. | 12-11 19:53 `c4a3572` | reads hub; no context of its own |
-| `muse/sz-plans` | OLD PLANS | old job docs (pre-15:19 layout). The Learning loop also pushes here (TIMINGS, learning commits). | 12-11 18:56 `2428928` | folded by MERGE-1830 -> plans/archive/sz-plans/ · OPEN: point Learning at sz-jobs only · last check: 4 text files only here (e.g. NOEMA_GUIDE.md, curves_space3d.json, p035_portrait.json), 19 older copies of files sz-jobs has |
-| `muse/sz-context` | OLD CONTEXT | pre-12:00 context written into fragment JSON (87 commits). | 12-11 12:01 `adccdd0` | fully merged (MERGE-1830: 85/85 beats present) · last check: nothing missing |
-| `muse/sz-noema-b046-050` | NOEMA | Noema rough builds from before the 09:02 reset. | 12-11 05:24 `af86d98` | text merged -> plans/archive/noema-branches/ · last check: 0 text files only here, 1 older copies of files sz-jobs has |
-| `muse/sz-noema-b051-055` | NOEMA | Noema rough builds from before the 09:02 reset. | 12-11 05:23 `7d8f36f` | text merged -> plans/archive/noema-branches/ · last check: 0 text files only here, 1 older copies of files sz-jobs has |
-| `muse/sz-noema-earlier-b031-035` | NOEMA | Noema rough build from before the 09:02 reset. | 12-11 05:24 `01894f1` | text merged -> plans/archive/noema-branches/ · OPEN video change for Ravi: B035 speedboat pulse (drop kayak pulse) · last check: 0 text files only here, 1 older copies of files sz-jobs has |
-| `muse/sz-noema-ctx` | NOEMA | Noema 740 shared job docs + patches (N-SHARE 19:29, n-099). | 12-11 19:29 `4be13cd` | OPEN: integrate jobs/noema-ravi-fix/ (740 files) into sz-jobs — dedicated job, not a branch merge · last check: 740 text files only here (e.g. JOB-B011-015.md, JOB-B016-020.md, JOB-B021-025.md), 30 older copies of files sz-jobs has |
-| `muse/sz-beat-B039` | HELD BUILD | single-beat builds waiting for cut parity (B039, B040). | 12-11 10:55 `12475ae` | video; goes to section-zero-polish after parity |
-| `muse/sz-beat-B040` | HELD BUILD | single-beat builds waiting for cut parity (B039, B040). | 12-11 11:05 `6bcf6c5` | video; goes to section-zero-polish after parity |
-| `muse/sz-beat-B036-parity` | HELD BUILD | B036 parity build (PLAN row 2440); EXECUTE claims after parity. | 12-11 19:37 `20f0e19` | video; goes to section-zero-polish after parity |
-| `muse/sz-split-p051` | HELD BUILD | SPLIT-P051 beat split, not integrated. | 12-11 11:47 `9524541` | video |
+| `muse/sz-noema-ctx` | HELD | Noema 740 shared job docs + patches (N-SHARE 19:29, n-099). | 12-11 19:29 `4be13cd` | OPEN: integrate jobs/noema-ravi-fix/ (740 files) into sz-jobs via job 2662, then archive · last check: 740 text files only here (e.g. JOB-B011-015.md, JOB-B016-020.md, JOB-B021-025.md), 30 older copies of files sz-jobs has |
+| `muse/sz-beat-B040` | HELD | B040 build diverged from live. | 12-11 11:05 `6bcf6c5` | OPEN: merge into sz-next, then archive |
+| `muse/sz-beat-B036-parity` | HELD | same commit as sz-next (B036 R2). | 12-11 19:37 `20f0e19` | delete once B037 lands on sz-next (tag archive/muse-sz-beat-B036-parity exists) |
 | `section-zero/opening-1d` | CHATGPT ORIGINAL | ChatGPT/Codex's original build. Never push. | 12-10 22:23 `2b5818d` | source to read, never write |
 
-Other branches (200): OTHER 89 · TOOL / FIX 62 · BUILD STRETCH 24 · BUILD JOB 23 · JOBS = HUB 1 · CHATGPT ORIGINAL 1. Build/tool branches hold video work, not context; what they mean for a beat is written in its beat file.
+Other branches (207): OTHER 206 · CHATGPT ORIGINAL 1. Build/tool branches hold video work, not context; what they mean for a beat is written in its beat file.
 
 ### Google Drive (EarthOne account)
 
@@ -82,20 +88,20 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 | 1 | Opening | B001–B008 | 8/8 | 15 | 0 | 11 | LAYERED-A-RECIPE (20:12) |
 | 2 | 1D | B009–B020 | 12/12 | 10 | 0 | 10 | REVIEW-N-N-232 (19:56) |
 | 3 | 2D | B021–B035 | 15/15 | 19 | 0 | 65 | REVIEW-N-N-252 (20:04) |
-| 4 | 3D | B036–B048 | 13/13 | 74 | 5 | 152 | REVIEW-N-N-255 (20:05) |
-| 5 | Computer · local space | B049–B051 | 3/3 | 48 | 0 | 19 | REVIEW-N-N-169 (19:41) |
+| 4 | 3D | B036–B048 | 13/13 | 74 | 5 | 152 | LAYERED-BC-JOBS (20:22) |
+| 5 | Computer · local space | B049–B051 | 3/3 | 48 | 0 | 19 | REVIEW-N-N-310 (20:13) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 11 | 0 | 3 | REVIEW-N-N-195 (19:47) |
 | 7 | Boatness | B055–B055 | 1/1 | 11 | 0 | 0 | REVIEW-N-N-198 (19:48) |
 | 8 | Back to local space · purpose | B056–B064 | 9/9 | 11 | 0 | 2 | REVIEW-N-N-207 (19:51) |
-| 9 | House tour | B065–B077 | 12/12 | 22 | 0 | 16 | REVIEW-N-N-210 (19:56) |
-| 10 | Sphere | B078–B082c | 9/9 | 23 | 0 | 4 | CTX-CPT-B081-B085 (19:44) |
+| 9 | House tour | B065–B077 | 12/12 | 22 | 0 | 16 | REVIEW-N-N-274 (20:10) |
+| 10 | Sphere | B078–B082c | 9/9 | 23 | 0 | 4 | REVIEW-N-N-277 (20:11) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 11 | 0 | 1 | CTX-CPT-B081-B085 (19:44) |
-| 12 | Language space | B083–B094 | 17/17 | 15 | 0 | 19 | CTX-CPT-B081-B085 (19:44) |
+| 12 | Language space | B083–B094 | 17/17 | 15 | 0 | 19 | REVIEW-N-N-289 (20:12) |
 | 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 11 | 0 | 0 | REVIEW-CTX-CPT-B091-B095-RW (19:07) |
 | 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 11 | 0 | 0 | REVIEW-CTX-CPT-B091-B095-RW (19:07) |
-| 15 | Directions keep producing | B095–B102 | 6/6 | 17 | 0 | 0 | REVIEW-CTX-CPT-B101-B105-RW (19:36) |
-| 16 | Stay inside → Attention | B105–B108 | 4/4 | 28 | 0 | 1 | REVIEW-CTX-CPT-B101-B105-RW (19:36) |
-| 17 | Prediction | B109–B109 | 1/1 | 33 | 0 | 0 | LAYERED-A-RECIPE (20:12) |
+| 15 | Directions keep producing | B095–B102 | 6/6 | 17 | 0 | 0 | REVIEW-N-N-292 (20:12) |
+| 16 | Stay inside → Attention | B105–B108 | 4/4 | 28 | 0 | 1 | REVIEW-N-N-304 (20:13) |
+| 17 | Prediction | B109–B109 | 1/1 | 33 | 0 | 0 | LAYERED-BC-JOBS (20:22) |
 
 ARC v2 (22 steps, ending expanded) is a draft until Hadi answers the runtime question.
 
@@ -126,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-11 20:06 EST):
 
 Recently finished locally:
 
-- 20:04 REVIEW-N-N-252 (B035, done)
-- 20:04 PLAN-READY-RECIPE (ALL, done-unreviewed)
-- 20:02 REVIEW-N-N-246 (B029, done)
-- 20:01 REVIEW-N-N-240 (B024, done)
-- 20:00 REVIEW-N-N-243 (B026, done)
-- 20:00 REVIEW-N-N-249 (B032, done)
-- 19:59 REVIEW-N-N-237 (B021, done)
-- 19:57 REVIEW-N-N-213 (ALL, done)
-- 19:57 REVIEW-N-N-234 (B021-B035, done)
-- 19:56 REVIEW-N-N-232 (B020, done)
+- 20:30 LAYERED-BRANCH-NEXT (ALL-BRANCH, done-unreviewed)
+- 20:27 LAYERED-RAIL (ALL-RAIL, done-unreviewed)
+- 20:23 LANE-D-REDO (ALL-REDO, done-unreviewed)
+- 20:22 LAYERED-BC-JOBS (B040-B109, done-unreviewed)
+- 20:15 REVIEW-N-N-298 (B101, done)
+- 20:14 REVIEW-N-N-301 (B104, done)
+- 20:13 REVIEW-N-N-304 (B107, done)
+- 20:13 REVIEW-N-N-307 (B110, done)
+- 20:13 REVIEW-N-N-310 (B050, done)
+- 20:12 REVIEW-N-N-283 (B086, done)
 
 ## Cross-project
 

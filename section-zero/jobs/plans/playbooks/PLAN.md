@@ -1,5 +1,5 @@
 # PLAN: observation or stretch (4–6 beats, one talking point) → instruction doc + execution list
-Family: PLAN. Output: `PLN-<n>` (Drive working/plan/, mirror `plans/plan/`), commit on `muse/sz-plans`. Light.
+Family: PLAN. Output: `PLN-<n>` (Drive working/plan/, mirror `plans/plan/`), one commit via jobcommit.py on `muse/sz-jobs` (BRANCHES-2025: sz-plans retired). Light.
 
 ## Expected duration
 Planning rows are logged as PLAN/RES by the planning coordinator (42e986f8); no median yet. Stretch plans are iterated

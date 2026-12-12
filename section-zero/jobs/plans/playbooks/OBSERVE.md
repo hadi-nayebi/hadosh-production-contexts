@@ -1,6 +1,6 @@
 # OBSERVE: find problems / improvements, gather context, explore options
 Family: OBSERVE. Output: observation doc `OBS-<n>` (Drive working/observe/, mirror `plans/observe/`). Commit on
-`muse/sz-plans`. Light (no edits to the scene); may run proxies (render slot) or frames.
+`muse/sz-jobs` (via jobcommit.py). Light (no edits to the scene); may run proxies (render slot) or frames.
 
 ## Expected duration
 No rows yet (RES/PLAN rows exist only as planning). Log yours; target 10–20 min per stretch (4–6 beats).
@@ -31,7 +31,7 @@ Load `plans/knowledge/STORY.md` for any story-structure check: run the story cen
 5b. **Blind-spot check** (last section of every OBS): what was NOT looked at (ranges, audio, phone size, motion, legibility
    over time, ChatGPT comparison) and why. Hadi's flags are added as findings with his words and time.
 6. Write the doc to `plans/observe/OBS-<n>.md`, upload to Drive working/observe, commit via `sz_job.py commit` on a
-   `muse/sz-plans` worktree (plans tree), job end.
+   `muse/sz-jobs` via one jobcommit.py at job end.
 
 ## Worked example
 First real OBSERVE run: the B021–035 label-fade finding (Hadi caught it at B030; worker 450be33a fixed it). An OBSERVE job

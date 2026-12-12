@@ -33,37 +33,28 @@ def blob(path, branch=JB):
 # ---------------------------------------------------------------- branch registry
 # (pattern, kind, what it holds, where its context belongs)
 REGISTRY = [
-    ('muse/section-zero-polish', 'VIDEO', 'the film: player + scene JSON + assets. Live. Only EXECUTE jobs edit it.', 'n/a (video, not context)'),
+    ('muse/section-zero-polish', 'LIVE', 'the film: player + scene JSON + assets, linked in the video description. Ravi fast-forwards it from sz-next after phone + ear check.', 'n/a (video, not context)'),
+    ('muse/sz-next', 'STAGING', 'ALL video work in progress: parity, skeletons, atoms, assets, player. EXECUTE jobs write here, serialized.', 'n/a (video, not context)'),
     ('muse/sz-jobs', 'JOBS = HUB', 'ALL context: beat files, job files, playbooks, HQ, knowledge. Write context HERE only.', 'this is the hub'),
     ('muse/sz-dashboard', 'DASHBOARD', 'Dashboard Space code + collector. Reads sz-jobs.', 'reads hub; no context of its own'),
-    ('muse/sz-plans', 'OLD PLANS', 'old job docs (pre-15:19 layout). The Learning loop also pushes here (TIMINGS, learning commits).', 'folded by MERGE-1830 -> plans/archive/sz-plans/ · OPEN: point Learning at sz-jobs only'),
-    ('muse/sz-context', 'OLD CONTEXT', 'pre-12:00 context written into fragment JSON (87 commits).', 'fully merged (MERGE-1830: 85/85 beats present)'),
-    ('muse/sz-noema-ctx', 'NOEMA', 'Noema 740 shared job docs + patches (N-SHARE 19:29, n-099).', 'OPEN: integrate jobs/noema-ravi-fix/ (740 files) into sz-jobs — dedicated job, not a branch merge'),
-    ('muse/sz-beat-B036-parity', 'HELD BUILD', 'B036 parity build (PLAN row 2440); EXECUTE claims after parity.', 'video; goes to section-zero-polish after parity'),
-    ('muse/sz-noema-earlier-b031-035', 'NOEMA', 'Noema rough build from before the 09:02 reset.', 'text merged -> plans/archive/noema-branches/ · OPEN video change for Ravi: B035 speedboat pulse (drop kayak pulse)'),
-    ('muse/sz-noema-', 'NOEMA', 'Noema rough builds from before the 09:02 reset.', 'text merged -> plans/archive/noema-branches/'),
-    ('muse/sz-beat-', 'HELD BUILD', 'single-beat builds waiting for cut parity (B039, B040).', 'video; goes to section-zero-polish after parity'),
-    ('muse/sz-split-p051', 'HELD BUILD', 'SPLIT-P051 beat split, not integrated.', 'video'),
-    ('muse/sz-b', 'BUILD STRETCH', 'per-stretch build/review branches (many pre-reset).', 'video; context about them is in beat files'),
-    ('muse/sz-p', 'BUILD JOB', 'per-job build branches (P###).', 'video'),
-    ('muse/sz-', 'TOOL / FIX', 'tools, fixes, voice, music, values experiments.', 'video/tools'),
+    ('muse/sz-noema-ctx', 'HELD', 'Noema 740 shared job docs + patches (N-SHARE 19:29, n-099).', 'OPEN: integrate jobs/noema-ravi-fix/ (740 files) into sz-jobs via job 2662, then archive'),
+    ('muse/sz-beat-B040', 'HELD', 'B040 build diverged from live.', 'OPEN: merge into sz-next, then archive'),
+    ('muse/sz-beat-B036-parity', 'HELD', 'same commit as sz-next (B036 R2).', 'delete once B037 lands on sz-next (tag archive/muse-sz-beat-B036-parity exists)'),
+    ('archive/', 'ARCHIVE TAG', 'retired branches kept as tags (BRANCHES-2025, 117 deleted).', 'read-only history'),
     ('section-zero/', 'CHATGPT ORIGINAL', "ChatGPT/Codex's original build. Never push.", 'source to read, never write'),
 ]
 
 
 def kind_of(name):
     for pat, kind, holds, merge in REGISTRY:
-        if name == pat or (pat.endswith(('-', '/', 'b', 'p')) and name.startswith(pat)) or name.startswith(pat + '-'):
+        if name == pat or (pat.endswith(('-', '/')) and name.startswith(pat)):
             return kind, holds, merge
     return 'OTHER', '', ''
 
 
-KEY_BRANCHES = ['muse/section-zero-polish', 'muse/sz-jobs', 'muse/sz-dashboard', 'muse/sz-plans',
-                'muse/sz-context', 'muse/sz-noema-b046-050', 'muse/sz-noema-b051-055',
-                'muse/sz-noema-earlier-b031-035', 'muse/sz-noema-ctx', 'muse/sz-beat-B039', 'muse/sz-beat-B040',
-                'muse/sz-beat-B036-parity', 'muse/sz-split-p051', 'section-zero/opening-1d']
-CONTEXT_BRANCHES = ['muse/sz-plans', 'muse/sz-context', 'muse/sz-noema-b046-050',
-                    'muse/sz-noema-b051-055', 'muse/sz-noema-earlier-b031-035', 'muse/sz-noema-ctx']
+KEY_BRANCHES = ['muse/section-zero-polish', 'muse/sz-next', 'muse/sz-jobs', 'muse/sz-dashboard',
+                'muse/sz-noema-ctx', 'muse/sz-beat-B040', 'muse/sz-beat-B036-parity', 'section-zero/opening-1d']
+CONTEXT_BRANCHES = ['muse/sz-noema-ctx']
 TEXT = ('.md', '.json', '.csv', '.txt', '.yaml', '.yml')
 
 
@@ -213,7 +204,7 @@ def build():
     plan_ready = sum(1 for s in scores.values() if s['plan_ready'])
     avg = round(100 * sum(s['score'] for s in scores.values()) / max(1, len(scores)), 1)
     merge = cache.get('merge', {})
-    not_merged = [b for b, m in merge.items() if m.get('only_here', 0) > 0]
+    not_merged = [b for b, m in merge.items() if m.get('only_here', 0) > 0 and b in CONTEXT_BRANCHES]
 
     L = []
     w = L.append
@@ -228,8 +219,20 @@ def build():
     w(f'- Jobs: **{len(J)}** files — done {st.get("done", 0)} · to review {st.get("done-unreviewed", 0)} · running {st.get("running", 0) + st.get("claimed", 0)} · pending {st.get("pending", 0)} · deferred {st.get("deferred", 0)}')
     w(f'- Ready to plan: **{plan_ready} / {len(main_files)}** beats · average completeness {avg}%')
     w(f'- Noema findings folded in: {noema_beats} beat files have a `## NOEMA` section (raw, unreviewed)')
-    w(f'- Still open: Learning loop also writes `muse/sz-plans`; Noema job docs shared on `muse/sz-noema-ctx` (740 files, N-SHARE 19:29) \u2014 OPEN: integrate into sz-jobs; B035 pulse change on a Noema branch' + (f'; text files only on {", ".join(not_merged)}' if not_merged else ''))
-    w('- Video edits never happen here: only EXECUTE jobs touch `muse/section-zero-polish`.')
+    w(f'- Still open: Noema job docs shared on `muse/sz-noema-ctx` (740 files, N-SHARE 19:29) \u2014 OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`' + (f'; text files only on {", ".join(not_merged)}' if not_merged else ''))
+    w('- Video edits never happen here: EXECUTE jobs work on `muse/sz-next`; only Ravi fast-forwards `muse/section-zero-polish` (live).')
+    w('')
+    w('## Branch model')
+    w('')
+    w('BRANCHES-2025 (Hadi 2026-12-11 20:24: no random branches). Three long-lived Section Zero branches, nothing else:')
+    w('')
+    w('| Branch | Role | Who writes |')
+    w('|---|---|---|')
+    w('| `muse/section-zero-polish` | LIVE film (linked in the video description, feeds the Pages player) | Ravi only, fast-forward from `muse/sz-next` after phone + ear check |')
+    w('| `muse/sz-next` | Staging for ALL video work: parity, skeletons, atoms, assets, player | EXECUTE jobs, one at a time per file, serialized commits |')
+    w('| `muse/sz-jobs` | Context + job files (this hub) | every job, through the single pusher |')
+    w('')
+    w('Plus `muse/sz-dashboard` (Dashboard Space mirror, Dashboard chat only). Rules: never create a per-beat, per-fix or per-lane branch; old branches are kept as tags `archive/<branch-with-dashes>` and deleted. Held for now: `muse/sz-beat-B040` (merge into sz-next), `muse/sz-noema-ctx` (integration job 2662), `muse/sz-beat-B036-parity` (same commit as sz-next; delete once B037 lands on sz-next).')
     w('')
     w('Jump: [Where everything lives](#where-everything-lives) · [Lanes](#lanes) · [Story spine](#story-spine) · [ARC steps](#per-arc-step) · [Recent](#recent) · [Cross-project](#cross-project)')
     w('')

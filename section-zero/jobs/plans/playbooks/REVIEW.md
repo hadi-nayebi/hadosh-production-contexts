@@ -1,6 +1,6 @@
 # REVIEW / VERIFY: objective defect review of one commit → PASS / FAIL with evidence
 Family: REVIEW. Output: verdict doc `VER-<J>` (Drive working/verify/). Commit on the job branch: the verdict + evidence
-index (`plans/verify/VER-<J>.md`) on `muse/sz-plans`. RENDER-HEAVY (frames).
+index (`plans/verify/VER-<J>.md`) on `muse/sz-jobs` (via jobcommit.py). RENDER-HEAVY (frames).
 
 ## Expected duration
 Measured (CND-9, n=11 08:00–08:26): median **7:47** (3:39–16:38); on target. Outlier J0211 63:05 = verify + joint
