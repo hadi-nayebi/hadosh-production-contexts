@@ -935,3 +935,6 @@ Review HAND1812 PASS: mediated edge via cut B090/B091, mismatch gap closed, beat
 
 ## L-084
 HAND1813 B092>B092a: NEW insert inherits panel/fan, loop closes literally, OLD default, absent take stays OPEN never borrow neighbour wav. 1812 review already PASS done parallel, re-assert before duplicating. Direct-token only, never connector push_files/Allow card.
+
+## L-085
+Review 1826 FAIL: empty-body done-unreviewed attempts:0 is not finished. HAND1827: ARC-14->15 edge = bundle settles behind DEF_TIP page lift, label swap quality-of-being -> lake crossing; picture gap closed, bridge-line/retime stay OPEN. Direct-token only, never connector push_files/Allow card.
