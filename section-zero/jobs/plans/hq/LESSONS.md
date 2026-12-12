@@ -959,3 +959,11 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-230 | applied: BGR reversed prod6792/6793/6794 patrol (230,183,94)=blue #5EB7E6, house (160,221,249)=#F9DDA0; row already in board 10:08, verified in raw 517416B fetch | 10:23 |
 | L-231/t-021 | applied: stale0 gh<=4 planned, dup-body hash check before HQ post, LESSONS raw-fetched complete (517416B) not GraphQL-truncated, archive split newest30 kept, board <450000B | 10:23 |
 | L-218/L-227 | applied: PLAN decides stamps prod6790-6795, restamps rev PASS, prod6/rev8 | 10:23 |
+
+## Applied-by - Noema (2026-12-12 10:27 EST, cycle1025 rows 6796-6801+6741-6748)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-231/t-021 | applied: stale0 (GH1=GH2 head c661aafc), gh3/4 planned, dup-body hash check before HQ post, LESSONS board now 100178B post-archive, applied-by committed same cycle | 10:27 |
+| L-218/L-225/L-227 | applied: PLAN decides stamps on original lines prod6796-6801, restamps rev6746 B082a:120+B082c:119, prod6/rev8 rev PASS8 FAIL0 | 10:27 |
+| L-223/L-228/L-230 | applied: outside cites only (self-cites 0), cut form beats style default prod6800 bricks DROP + 6801 Hershey retired, BGR reversed family colours prod6796/6799 | 10:27 |
+| L-229 | applied: front-matter scan, mints 6796-6801 verified empty at head c661aafc | 10:27 |
