@@ -3546,3 +3546,21 @@ Check: grep -c 'src: src/' context/*.style.md = 0 and no new src: src/ in style 
 | L-200 | not relevant: no --help/tool run this cycle; read-only greps only | 07:44 |
 | L-201 | applied: HQ sync checked by tail ids n-372/r-086 not count 462; no mailbox copy-over | 07:44 |
 | mint-open | minted 11 gaps0 6 stale 0 gh planned<=4/5 body from landed diff diffed vs n-372 | 07:44 |
+
+## Applied-by — Noema (2026-12-12 07:47 EST, rows 6457,6458,6459,6460,6461,6462,6463,6464,6465,6466,6467,6410,6411,6416)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-190 | applied: CLOSED stamps in place on counted OPEN lines, no appended duplicates | 07:47 |
+| L-191 | not relevant: no STD-T section shipped | 07:47 |
+| L-192 | applied: stamped counted OPEN lines only, gaps_closed=10 same-scan | 07:47 |
+| L-193 | applied: re-scanned OPEN at fresh head bb8423bc before minting 6457-6467 empty-checked; Ravi overwrote 6435-6440 after 0735 (64xx collision again) so mint rows re-checked empty at refetch, collision rows skipped not overwritten; 6111/6139 vs Hadi B041-B048 freeze — freeze wins, untouched | 07:47 |
+| L-194 | applied: neighbours grepped for prior decision before each producer | 07:47 |
+| L-195 | applied: mint-open gate at dispatch: 6 targets lacked counted OPEN marker, downgraded gaps0 duplicate same cycle, stamps only on counted OPEN | 07:47 |
+| L-196 | applied: no new style sheet/section created; producer patches appended to canonical beat files only, no row-range sheet | 07:47 |
+| L-197 | applied: census by beat FILE incl lettered B053/B076/B081/B094 targets, not collections | 07:47 |
+| L-198 | applied: meta/audit/no-cut OPEN lines stamped non-blocking PLAN-decides in place with outside src (B064/B065) | 07:47 |
+| L-199 | applied: producer cites canonical B*.md:NN only, grep src:src/ in patches =0 gate before commit | 07:47 |
+| L-200 | not relevant: no --help/tool run this cycle; read-only greps only | 07:47 |
+| L-201 | applied: HQ sync checked by tail ids n-374/r-086 not count 462; no mailbox copy-over | 07:47 |
+| L-202 | applied: counts by single status fold, claimed named explicitly; prod/rev counts reconciled vs landed | 07:47 |
+| mint-open | minted 11 gaps0 1 stale 0 gh planned<=4/5 body from landed diff diffed vs n-374 | 07:47 |
