@@ -1,5 +1,5 @@
 {
-  "_readme": "B036-B040 fragment: narration, Ravi placeholder voice, shutter (F1) + picture (F-MERGE): ChatGPT's own B036 camera move (scene.py camera(u), 4.77 s smoothstep from the B035 top-down pose to the low view of the table with the window behind) over a layered 3D world, then camera fixed; glaze boats, [6,2,3] chips, SPEED axis. F-MERGE3: B036-B038 only (B039/B040 come back as BEAT-ADD); SPEED axis on B037 \"reference speed\", lift on B038 \"Watch the speedboat rise\" (estimated from voice timing, verify by ear). BA-B039: B039 beat-add (13-ray map on the cut settled camera, speedboat group fades, green stem). | EXEC-B036-PARITY (PLAN 2440): camera keys on film time (start on voice), B035 map/chips gone by voice+0.52, scene.py grid/axes colours, History/Size ink + axis arrows, origin->boat vectors, right-angle marks on \"perpendicular\", progressive window blur. | EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; sb/sbChip lift keys on film time (+2.1333). | EXEC-B037-PARITY (PLAN PLN-B037-039-r2 J1-J4b + J6 B037 pulses): flat grid fades film 256.25-256.85, cyan lattice lifts with wave 257.29-258.29, boats ride the lift then split (speedboat z2.99 by 262.55, houseboat z1.07 by 263.95), chip 0->2->3 in B037, teal SPEED arrow to houseboat, dark SPEED label. Visual clock film=cut+12.25. | EXEC-B038-PARITY (PLN-B037-039-r2 J5a/J5b/J6-B038/J7-ray): speedboat +0.30 rise film 263.43-264.61 to z3.28977, orange foot ring/dashed pin lines/dots from 263.10, B038 pulses retimed to live voice onsets, B039 speedboat ray #6d3c0d. Visual clock film=cut+12.25. | EXEC-B039-PARITY (PLN-B037-039-r2 J7a/J7b/J6-map): both boats + SPEED axis/label fade film 272.85-273.85 (houseboat fade added), speedboat/houseboat name plates in 273.85-274.35, lattice exit 272.32-273.82 kept (held-lattice render rejected: asset far stronger than cut faint grid), carried rays full opacity from 273.217 with vec arrows fading out (no double-fade), 13 rays thinned to 8px ink / 12px halo, map pulse 274.15. Visual clock film=cut+12.25. | EXEC-B039-PARITY-R rebased on dacffb7 (SKEL-FIX-B040): B039 end 278.237 kept. | EXEC-B040-REPLACE-SKEL: held B040 print+flash+shutter transplanted (flash film 278.8333333333333 on 'picture'-0.12, shutter 278.7613); skeleton caption/black for B040 removed in b040-045; beat record stays in b040-045 (278.237-281.173, current SKEL-FIX clock).",
+  "_readme": "B036-B040 fragment: narration, Ravi placeholder voice, shutter (F1) + picture (F-MERGE): ChatGPT's own B036 camera move (scene.py camera(u), 4.77 s smoothstep from the B035 top-down pose to the low view of the table with the window behind) over a layered 3D world, then camera fixed; glaze boats, [6,2,3] chips, SPEED axis. F-MERGE3: B036-B038 only (B039/B040 come back as BEAT-ADD); SPEED axis on B037 \"reference speed\", lift on B038 \"Watch the speedboat rise\" (estimated from voice timing, verify by ear). BA-B039: B039 beat-add (13-ray map on the cut settled camera, speedboat group fades, green stem). | EXEC-B036-PARITY (PLAN 2440): camera keys on film time (start on voice), B035 map/chips gone by voice+0.52, scene.py grid/axes colours, History/Size ink + axis arrows, origin->boat vectors, right-angle marks on \"perpendicular\", progressive window blur. | EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; sb/sbChip lift keys on film time (+2.1333). | EXEC-B037-PARITY (PLAN PLN-B037-039-r2 J1-J4b + J6 B037 pulses): flat grid fades film 256.25-256.85, cyan lattice lifts with wave 257.29-258.29, boats ride the lift then split (speedboat z2.99 by 262.55, houseboat z1.07 by 263.95), chip 0->2->3 in B037, teal SPEED arrow to houseboat, dark SPEED label. Visual clock film=cut+12.25. | EXEC-B038-PARITY (PLN-B037-039-r2 J5a/J5b/J6-B038/J7-ray): speedboat +0.30 rise film 263.43-264.61 to z3.28977, orange foot ring/dashed pin lines/dots from 263.10, B038 pulses retimed to live voice onsets, B039 speedboat ray #6d3c0d. Visual clock film=cut+12.25. | EXEC-B039-PARITY (PLN-B037-039-r2 J7a/J7b/J6-map): both boats + SPEED axis/label fade film 272.85-273.85 (houseboat fade added), speedboat/houseboat name plates in 273.85-274.35, lattice exit 272.32-273.82 kept (held-lattice render rejected: asset far stronger than cut faint grid), carried rays full opacity from 273.217 with vec arrows fading out (no double-fade), 13 rays thinned to 8px ink / 12px halo, map pulse 274.15. Visual clock film=cut+12.25. | EXEC-B039-PARITY-R rebased on dacffb7 (SKEL-FIX-B040): B039 end 278.237 kept. | EXEC-B040-REPLACE-SKEL: held B040 print+flash+shutter transplanted (flash film 278.8333333333333 on 'picture'-0.12, shutter 278.7613); skeleton caption/black for B040 removed in b040-045; beat record stays in b040-045 (278.237-281.173, current SKEL-FIX clock). | EXEC-B041 (PLN-B041, ARC-4): B041 still hold extends this settled flower/camera/cards across the collection boundary (nodes end 1e9, no re-grow/re-frame); D2 entry colours, Regular plates (A1), \"arrows\" group pulse; skeleton black/caption removed in b040-045.",
   "beats": [
     {
       "id": "B036",
@@ -3979,7 +3979,17 @@
                   271.0837,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 12,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 12
+                  }
+                ]
+              }
             },
             "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
@@ -4006,7 +4016,17 @@
                   271.0837,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 12,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 12
+                  }
+                ]
+              }
             },
             "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
@@ -4042,7 +4062,17 @@
                   272.0338,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 12,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 12
+                  }
+                ]
+              }
             },
             "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
@@ -4078,7 +4108,17 @@
                   272.3488,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 12,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 12
+                  }
+                ]
+              }
             },
             "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
@@ -4114,7 +4154,17 @@
                   272.6638,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 12,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 12
+                  }
+                ]
+              }
             },
             "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
@@ -4150,7 +4200,17 @@
                   272.9788,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 12,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 12
+                  }
+                ]
+              }
             },
             "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
@@ -4186,7 +4246,17 @@
                   273.2938,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 12,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 12
+                  }
+                ]
+              }
             },
             "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
@@ -4222,7 +4292,17 @@
                   273.6088,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 12,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 12
+                  }
+                ]
+              }
             },
             "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
@@ -4258,7 +4338,17 @@
                   273.9238,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 12,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 12
+                  }
+                ]
+              }
             },
             "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
@@ -4294,7 +4384,17 @@
                   274.2388,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 12,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 12
+                  }
+                ]
+              }
             },
             "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
@@ -4330,7 +4430,17 @@
                   274.5538,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 12,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 12
+                  }
+                ]
+              }
             },
             "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
@@ -4366,7 +4476,17 @@
                   274.8688,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 12,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 12
+                  }
+                ]
+              }
             },
             "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
@@ -4402,7 +4522,17 @@
                   275.1838,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 12,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 12
+                  }
+                ]
+              }
             },
             "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           }
@@ -4461,7 +4591,7 @@
             "kind": "arrow",
             "from": "origin",
             "to": "tip-speedboat",
-            "color": "#6d3c0d",
+            "color": "#93461f",
             "width": 8,
             "head": {
               "length": 20,
@@ -4479,9 +4609,19 @@
                   271.0837,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 8,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 8
+                  }
+                ]
+              }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B038-PARITY J7b/D7: ray colour #6d3c0d (cut (109,60,13)), continuous with the B037/B038 arrow | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B038-PARITY J7b/D7: ray colour #6d3c0d (cut (109,60,13)), continuous with the B037/B038 arrow | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
           },
           {
             "id": "tipdot-speedboat",
@@ -4554,7 +4694,7 @@
             "kind": "arrow",
             "from": "origin",
             "to": "tip-houseboat",
-            "color": "#2a6378",
+            "color": "#288055",
             "width": 8,
             "head": {
               "length": 20,
@@ -4572,9 +4712,19 @@
                   271.0837,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 8,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 8
+                  }
+                ]
+              }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
           },
           {
             "id": "tipdot-houseboat",
@@ -4647,7 +4797,7 @@
             "kind": "arrow",
             "from": "origin",
             "to": "tip-canoe",
-            "color": "#2a6378",
+            "color": "#27535b",
             "width": 8,
             "head": {
               "length": 20,
@@ -4674,9 +4824,19 @@
                   272.0338,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 8,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 8
+                  }
+                ]
+              }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
           },
           {
             "id": "tipdot-canoe",
@@ -4752,7 +4912,7 @@
             "kind": "arrow",
             "from": "origin",
             "to": "tip-galleon",
-            "color": "#2a6378",
+            "color": "#27535b",
             "width": 8,
             "head": {
               "length": 20,
@@ -4779,9 +4939,19 @@
                   272.3488,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 8,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 8
+                  }
+                ]
+              }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
           },
           {
             "id": "tipdot-galleon",
@@ -4857,7 +5027,7 @@
             "kind": "arrow",
             "from": "origin",
             "to": "tip-yacht",
-            "color": "#2a6378",
+            "color": "#27535b",
             "width": 8,
             "head": {
               "length": 20,
@@ -4884,9 +5054,19 @@
                   272.6638,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 8,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 8
+                  }
+                ]
+              }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
           },
           {
             "id": "tipdot-yacht",
@@ -4962,7 +5142,7 @@
             "kind": "arrow",
             "from": "origin",
             "to": "tip-kayak",
-            "color": "#2a6378",
+            "color": "#27535b",
             "width": 8,
             "head": {
               "length": 20,
@@ -4989,9 +5169,19 @@
                   272.9788,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 8,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 8
+                  }
+                ]
+              }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
           },
           {
             "id": "tipdot-kayak",
@@ -5067,7 +5257,7 @@
             "kind": "arrow",
             "from": "origin",
             "to": "tip-runabout",
-            "color": "#2a6378",
+            "color": "#27535b",
             "width": 8,
             "head": {
               "length": 20,
@@ -5094,9 +5284,19 @@
                   273.2938,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 8,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 8
+                  }
+                ]
+              }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
           },
           {
             "id": "tipdot-runabout",
@@ -5172,7 +5372,7 @@
             "kind": "arrow",
             "from": "origin",
             "to": "tip-longship",
-            "color": "#2a6378",
+            "color": "#27535b",
             "width": 8,
             "head": {
               "length": 20,
@@ -5199,9 +5399,19 @@
                   273.6088,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 8,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 8
+                  }
+                ]
+              }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
           },
           {
             "id": "tipdot-longship",
@@ -5277,7 +5487,7 @@
             "kind": "arrow",
             "from": "origin",
             "to": "tip-coracle",
-            "color": "#2a6378",
+            "color": "#27535b",
             "width": 8,
             "head": {
               "length": 20,
@@ -5304,9 +5514,19 @@
                   273.9238,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 8,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 8
+                  }
+                ]
+              }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
           },
           {
             "id": "tipdot-coracle",
@@ -5382,7 +5602,7 @@
             "kind": "arrow",
             "from": "origin",
             "to": "tip-carrack",
-            "color": "#2a6378",
+            "color": "#27535b",
             "width": 8,
             "head": {
               "length": 20,
@@ -5409,9 +5629,19 @@
                   274.2388,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 8,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 8
+                  }
+                ]
+              }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
           },
           {
             "id": "tipdot-carrack",
@@ -5487,7 +5717,7 @@
             "kind": "arrow",
             "from": "origin",
             "to": "tip-trireme",
-            "color": "#2a6378",
+            "color": "#27535b",
             "width": 8,
             "head": {
               "length": 20,
@@ -5514,9 +5744,19 @@
                   274.5538,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 8,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 8
+                  }
+                ]
+              }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
           },
           {
             "id": "tipdot-trireme",
@@ -5592,7 +5832,7 @@
             "kind": "arrow",
             "from": "origin",
             "to": "tip-hovercraft",
-            "color": "#2a6378",
+            "color": "#27535b",
             "width": 8,
             "head": {
               "length": 20,
@@ -5619,9 +5859,19 @@
                   274.8688,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 8,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 8
+                  }
+                ]
+              }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
           },
           {
             "id": "tipdot-hovercraft",
@@ -5697,7 +5947,7 @@
             "kind": "arrow",
             "from": "origin",
             "to": "tip-cutter",
-            "color": "#2a6378",
+            "color": "#c18324",
             "width": 8,
             "head": {
               "length": 20,
@@ -5724,9 +5974,19 @@
                   275.1838,
                   1
                 ]
-              ]
+              ],
+              "width": {
+                "base": 8,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 8
+                  }
+                ]
+              }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
           },
           {
             "id": "tipdot-cutter",
@@ -5804,7 +6064,20 @@
               "origin"
             ],
             "dotPx": 5,
-            "color": "#234e49"
+            "color": "#234e49",
+            "tracks": {
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-arrows-b041",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
+            },
+            "_why": "EXEC-B041 J4 (PLN-B041 D5, ARC-4): origin dot pulses +10% with the 13 rays on \"arrows\", peak onset-20ms; plates do not pulse"
           }
         ],
         "why": "B039 \"What would our map look like if we gave every vessel a number for speed?\": 13 rays lift above the tray in turn, cut settled camera, no camera move; speedboat/houseboat plates appear only after their pictures fade (film 273.85-274.35)"
@@ -6565,6 +6838,18 @@
       "attack": 0.08,
       "release": 0.35,
       "mention": "B039 \"map\" (live onset 274.17): pulse peak onset-20ms (plan J6)"
+    },
+    "pulse-arrows-b041": {
+      "type": "pulse",
+      "at": [
+        "say-arrows-b041",
+        -0.15
+      ],
+      "amount": 0.1,
+      "attack": 0.15,
+      "release": 0.2,
+      "mention": "B041 \"arrows\" waveform onset film 281.473 (clip 0.30s, 10ms RMS scan of placed B041_ravi.wav, EXEC-B041 S0)",
+      "sync": "peak = at+attack = 281.453 = onset - 20 ms (PLN-B041 D5); width/scale +10%, 0.15 in / 0.20 out; no pulse on \"same\""
     }
   },
   "cues": {
@@ -6576,7 +6861,8 @@
     "say-speedboat-b038": 264.86,
     "say-mark-b038": 266.1,
     "say-perpendicular-b038": 270.72,
-    "say-map-b039": 274.15
+    "say-map-b039": 274.15,
+    "say-arrows-b041": 281.453
   },
   "tracks": {},
   "assets": {
@@ -6921,48 +7207,59 @@
       "note": "Ravi TTS placeholder (not Hadi's voice) for B039: \"What would our map look like if we gave every vessel a number for speed?\" 4.240 s. Source plans J0084-voice-ravi-full. One-for-one swap when the final clone take exists."
     },
     "b039-chip_canoe": {
-      "src": "assets/cut-parity/b036-040/chip_canoe.png",
-      "sha256": "ebdd03ded3f92ea867fc6d37c560a11e505f3d51cdb1406f6163fcad7285b13f"
+      "src": "assets/cut-parity/b041-045/chip_canoe.png",
+      "sha256": "775742edb1ac5373df37e434c9b381531f448f0be75dd6b40a8200c4c0bae265",
+      "note": "EXEC-B041 A1 (PLN-B041 D4, ARC-4): Noto Sans Regular name plate, cream 246,235,210 / text 39,59,51 / outline 91,95,78, cap 34px@720p; repointed from F3-A2 Bold so the Regular set is already on screen at B040 exit (no swap at B041 boundary, boat pictures faded in B039 so tags stay)"
     },
     "b039-chip_galleon": {
-      "src": "assets/cut-parity/b036-040/chip_galleon.png",
-      "sha256": "e5d893225b93b651baa41a608c71af8e6af397e57fb1822fe0a51e00dcef00ca"
+      "src": "assets/cut-parity/b041-045/chip_galleon.png",
+      "sha256": "f81cc63851d883caa4056b593db0b4a62697b85cb7c9e5d376021afcbd77ceca",
+      "note": "EXEC-B041 A1 (PLN-B041 D4, ARC-4): Noto Sans Regular name plate, cream 246,235,210 / text 39,59,51 / outline 91,95,78, cap 34px@720p; repointed from F3-A2 Bold so the Regular set is already on screen at B040 exit (no swap at B041 boundary, boat pictures faded in B039 so tags stay)"
     },
     "b039-chip_yacht": {
-      "src": "assets/cut-parity/b036-040/chip_yacht.png",
-      "sha256": "ac81c5ff20e4b4942fcadf7756710fae5b83f2f9aec7453bd32defea36453f72"
+      "src": "assets/cut-parity/b041-045/chip_yacht.png",
+      "sha256": "0a548df2820f4bfefda553e639c11866c57e61b1414362fcb3288331d2b6bc7a",
+      "note": "EXEC-B041 A1 (PLN-B041 D4, ARC-4): Noto Sans Regular name plate, cream 246,235,210 / text 39,59,51 / outline 91,95,78, cap 34px@720p; repointed from F3-A2 Bold so the Regular set is already on screen at B040 exit (no swap at B041 boundary, boat pictures faded in B039 so tags stay)"
     },
     "b039-chip_kayak": {
-      "src": "assets/cut-parity/b036-040/chip_kayak.png",
-      "sha256": "b64f4ac59fc6722cb695ab326ae48f7aae9cb59a9d8207ed1b076c4f7d42b82c"
+      "src": "assets/cut-parity/b041-045/chip_kayak.png",
+      "sha256": "37901bf9fc2260ceed9b82045499f6718ee045ed1e1cf3b429400940670f4baa",
+      "note": "EXEC-B041 A1 (PLN-B041 D4, ARC-4): Noto Sans Regular name plate, cream 246,235,210 / text 39,59,51 / outline 91,95,78, cap 34px@720p; repointed from F3-A2 Bold so the Regular set is already on screen at B040 exit (no swap at B041 boundary, boat pictures faded in B039 so tags stay)"
     },
     "b039-chip_runabout": {
-      "src": "assets/cut-parity/b036-040/chip_runabout.png",
-      "sha256": "66313d5bb35256cdace46ee578741955d3f73bb9fe99df194890c79e4b0bb646"
+      "src": "assets/cut-parity/b041-045/chip_runabout.png",
+      "sha256": "4dc1ecb9c7547ec5096f846c73ac158be46a38d1f2f3da8a71937ad27186af00",
+      "note": "EXEC-B041 A1 (PLN-B041 D4, ARC-4): Noto Sans Regular name plate, cream 246,235,210 / text 39,59,51 / outline 91,95,78, cap 34px@720p; repointed from F3-A2 Bold so the Regular set is already on screen at B040 exit (no swap at B041 boundary, boat pictures faded in B039 so tags stay)"
     },
     "b039-chip_longship": {
-      "src": "assets/cut-parity/b036-040/chip_longship.png",
-      "sha256": "c9c5744ef176b2f025596e900398728e76e6c3ab1507d942f6ee74d4ea1d0cdf"
+      "src": "assets/cut-parity/b041-045/chip_longship.png",
+      "sha256": "7e41ae99e243739da3d14080750269c6e876dc197d707da7cd2e7a8c4e20af59",
+      "note": "EXEC-B041 A1 (PLN-B041 D4, ARC-4): Noto Sans Regular name plate, cream 246,235,210 / text 39,59,51 / outline 91,95,78, cap 34px@720p; repointed from F3-A2 Bold so the Regular set is already on screen at B040 exit (no swap at B041 boundary, boat pictures faded in B039 so tags stay)"
     },
     "b039-chip_coracle": {
-      "src": "assets/cut-parity/b036-040/chip_coracle.png",
-      "sha256": "fdbf5dfd03df330dfef7e1a83d4a8d3eef17bbdc8eadf70656f8bd76a61ebdd4"
+      "src": "assets/cut-parity/b041-045/chip_coracle.png",
+      "sha256": "239b4b7132d21bf419a0adc7b749364c6f986e5d7f34d6a0d18d4e44cc3c6d1b",
+      "note": "EXEC-B041 A1 (PLN-B041 D4, ARC-4): Noto Sans Regular name plate, cream 246,235,210 / text 39,59,51 / outline 91,95,78, cap 34px@720p; repointed from F3-A2 Bold so the Regular set is already on screen at B040 exit (no swap at B041 boundary, boat pictures faded in B039 so tags stay)"
     },
     "b039-chip_carrack": {
-      "src": "assets/cut-parity/b036-040/chip_carrack.png",
-      "sha256": "16b297e802255e2a9810c7de36dda8def996c8770664c93f4e4bccef22b0eb81"
+      "src": "assets/cut-parity/b041-045/chip_carrack.png",
+      "sha256": "cc591e68216e55e8f0a6789721639aedc10bf1ea05b2f00766477533c6258c58",
+      "note": "EXEC-B041 A1 (PLN-B041 D4, ARC-4): Noto Sans Regular name plate, cream 246,235,210 / text 39,59,51 / outline 91,95,78, cap 34px@720p; repointed from F3-A2 Bold so the Regular set is already on screen at B040 exit (no swap at B041 boundary, boat pictures faded in B039 so tags stay)"
     },
     "b039-chip_trireme": {
-      "src": "assets/cut-parity/b036-040/chip_trireme.png",
-      "sha256": "12abdda1c83e9b68eab361d691b92a8215839fadbf4e2739af1477b676efa2d7"
+      "src": "assets/cut-parity/b041-045/chip_trireme.png",
+      "sha256": "c2ee83fecbd9a9fdc86264e8317eef65018d3f0243a906fc96438c82f9218943",
+      "note": "EXEC-B041 A1 (PLN-B041 D4, ARC-4): Noto Sans Regular name plate, cream 246,235,210 / text 39,59,51 / outline 91,95,78, cap 34px@720p; repointed from F3-A2 Bold so the Regular set is already on screen at B040 exit (no swap at B041 boundary, boat pictures faded in B039 so tags stay)"
     },
     "b039-chip_hovercraft": {
-      "src": "assets/cut-parity/b036-040/chip_hovercraft.png",
-      "sha256": "07e348088a0fee1cd281e8bb54eb7ad7ccffee2bb49fd17224e30af2896ff284"
+      "src": "assets/cut-parity/b041-045/chip_hovercraft.png",
+      "sha256": "0474bb53e88ef1ad2d20b1a9b5a5a2d40c2da9d2c747da50ab8d6fcfdca79820",
+      "note": "EXEC-B041 A1 (PLN-B041 D4, ARC-4): Noto Sans Regular name plate, cream 246,235,210 / text 39,59,51 / outline 91,95,78, cap 34px@720p; repointed from F3-A2 Bold so the Regular set is already on screen at B040 exit (no swap at B041 boundary, boat pictures faded in B039 so tags stay)"
     },
     "b039-chip_cutter": {
-      "src": "assets/cut-parity/b036-040/chip_cutter.png",
-      "sha256": "51a9bf754b0ac76e63813af9205ee6a5e79cc71fda1f41e27b2306b52fd9b6e7"
+      "src": "assets/cut-parity/b041-045/chip_cutter.png",
+      "sha256": "20cce0275dc66f7ec1b173748c7de42df667693a3c134f84ffd8b7267e065d1e",
+      "note": "EXEC-B041 A1 (PLN-B041 D4, ARC-4): Noto Sans Regular name plate, cream 246,235,210 / text 39,59,51 / outline 91,95,78, cap 34px@720p; repointed from F3-A2 Bold so the Regular set is already on screen at B040 exit (no swap at B041 boundary, boat pictures faded in B039 so tags stay)"
     },
     "b036-inkHistory": {
       "src": "assets/cut-parity/b036-040/ink_history.png",
@@ -7000,14 +7297,14 @@
       "note": "EXEC-B037-PARITY A1: cyan lattice texture on the flat-grid footprint (scene.py glow/core), plain (make_assets_b037.py)"
     },
     "b039-chip_speedboat": {
-      "src": "assets/cut-parity/b036-040/chip_speedboat.png",
-      "sha256": "9e2bdac7282d73af8dc05539edbef6a635c773a99ec71dd89ada0f3badd797ab",
-      "note": "EXEC-B039-PARITY J7a: b039-style name plate (150px, cream, Noto Sans Bold 92, matched to chip_canoe)"
+      "src": "assets/cut-parity/b041-045/chip_speedboat.png",
+      "sha256": "96c59943209d5ff6cefbee0ccf5d0cb9cb2b250b691cf2466d861d9aa176ebbd",
+      "note": "EXEC-B041 A1 (PLN-B041 D4, ARC-4): Noto Sans Regular name plate, cream 246,235,210 / text 39,59,51 / outline 91,95,78, cap 34px@720p; repointed from F3-A2 Bold so the Regular set is already on screen at B040 exit (no swap at B041 boundary, boat pictures faded in B039 so tags stay)"
     },
     "b039-chip_houseboat": {
-      "src": "assets/cut-parity/b036-040/chip_houseboat.png",
-      "sha256": "2b923c617fe38b2dc072f5ebd2a34e9854fa3aecba54cca3d06ed1e7fea0493a",
-      "note": "EXEC-B039-PARITY J7a: b039-style name plate (150px, cream, Noto Sans Bold 92, matched to chip_canoe)"
+      "src": "assets/cut-parity/b041-045/chip_houseboat.png",
+      "sha256": "2f2c5921b8c46b75a2d3e0f268d61f9ce4fda9b046602666a82f36fe661ca68d",
+      "note": "EXEC-B041 A1 (PLN-B041 D4, ARC-4): Noto Sans Regular name plate, cream 246,235,210 / text 39,59,51 / outline 91,95,78, cap 34px@720p; repointed from F3-A2 Bold so the Regular set is already on screen at B040 exit (no swap at B041 boundary, boat pictures faded in B039 so tags stay)"
     },
     "b040-snapshot": {
       "src": "assets/cut-parity/b036-040/snapshot-b040.webp",

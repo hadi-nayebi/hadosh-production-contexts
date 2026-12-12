@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B064 (ALT-ADD-B064, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage queue 2026-12-11: fork/rejoin re-pinned to current staging clock (B064 start 422.199 / B065 start 428.289 in queued SKEL-FIX-B061 b061-065 fragment, unchanged from prep); slot 6.090 s, option b length 7.86 s (+1.77 s rejoin shift if B picked, default A +0)."
+ ],
+ "variants": {
+  "alt-b064": {
+   "why": "B064 wording: A = current line (\"It is part of what makes\", 28 syl, 4.59 syl/s below band); B = \"That added house part is what makes\" (30 syl, Ravi take 4.94 syl/s speech-only in band) fixing vague 'It' antecedent, naming the on-screen house arrow/label, planting houseboat = boat + house (ARC-8, payoff B094e). Hadi picks in the video.",
+   "job": "ALT-ADD-B064",
+   "fork_beat": "B064",
+   "rejoin_beat": "B065",
+   "fork": 422.199,
+   "rejoin": 428.289,
+   "default": "a",
+   "decided": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · now",
+     "inline": true,
+     "beats": [
+      "B064"
+     ],
+     "why": "The current film: B064 in b061-065.json, OLD wording stays default, never replaced."
+    },
+    {
+     "id": "b",
+     "label": "B · “added house part”",
+     "picture": "own",
+     "length": 7.86,
+     "why": "Exactly one wording change, \"It is part of what makes\" -> \"That added house part is what makes\", scope minor; pace in band on the Ravi ALT take, never time-stretched.",
+     "src": "src: jobs/ctx/5188.md TX-B064 + context/B064.md ## TX; jobs/ctx/5265.md ALT-ADD-B064; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT-ADD; plans/context/HADI_ARC_20261211-1635.md ARC-8; assets-intake/grounded/audit.md:11-12 (D02)",
+     "beats": [
+      {
+       "id": "B064",
+       "unit": "U05",
+       "start": 0,
+       "end": 7.86,
+       "arc": "ARC-8",
+       "written": {
+        "narration": "That step points toward the idea of a house. That added house part is what makes the houseboat a boat you can live on."
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b064-b-black"
+         },
+         {
+          "layer": "alt-b064-b-cap"
+         }
+        ]
+       },
+       "audio": {
+        "voice": "voice-alt-b064-b",
+        "pace_syll_s": 4.94
+       }
+      }
+     ],
+     "nodes": [
+      {
+       "id": "alt-b064-b-black",
+       "type": "image",
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        7.86
+       ],
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "id": "alt-b064-b-cap",
+       "type": "image",
+       "asset": "alt-b064-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        7.86
+       ],
+       "why": "caption card = this option's words"
+      }
+     ],
+     "audio": [
+      {
+       "id": "voice-alt-b064-b",
+       "asset": "alt-b064-b-voice",
+       "time": [
+        0.25,
+        7.66
+       ],
+       "gain": 0.891,
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b064-b-voice",
+        "previous": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-b064-b-voice": {
+   "src": "assets/audio/voice/alt/B064-b_ravi.wav",
+   "sha256": "fab487ed2224e64bffd60ca24621afbc082e63768f0f5ed9495cb977a3adc6ea",
+   "note": "Ravi TTS draft for A/B (tts speak --speed 105, words exactly as the option's narration, not time-stretched; 30 syll / 6.07 s speech-only at -35 dBFS, pauses >0.15 s excluded, = 4.94 syll/s, band 4.8-5.4; 48 kHz mono 24-bit, 7.41 s, peak -2.0 dBFS). Named like the future clone take B064-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+  },
+  "alt-b064-b-cap": {
+   "src": "assets/alt/captions/B064-b.png",
+   "sha256": "6cc6d6e560c71845566a80fae1b94c2af486a9773a5f53992d7f30f08cec1c06",
+   "note": "A/B option caption card on black, header 'B064 · ARC-8 · version B' (skeleton placeholder; final render has no burned captions)"
+  }
+ }
+}

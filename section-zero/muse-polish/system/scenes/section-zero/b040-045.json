@@ -1,6 +1,6 @@
 {
  "_readme": [
-  "b040-045: B040 = held parity transplant (EXEC-B040-REPLACE-SKEL, flash+print+shutter in b036-040 fragment); B041-B045 SKELETON beats (caption card on black, placeholders)."
+  "b040-045: B040 held parity transplant (EXEC-B040-REPLACE-SKEL); B041 settled-flower still hold (EXEC-B041, PLN-B041); B042-B045 SKELETON beats (caption card on black, placeholders)."
  ],
  "beats": [
   {
@@ -43,18 +43,22 @@
    "visual": {
     "layers": [
      {
-      "layer": "skel-cap-b041",
-      "why": "skeleton caption card on black (placeholder)"
+      "layer": "b039-map",
+      "why": "EXEC-B041 J1-J3 (PLN-B041 D1/D3/D8, ARC-4): settled 13-ray flower + fixed camera + 13 Regular plates held still through the search question; no sweep, dim, rings or camera move (cut pure still 267.66-270.24); boat pictures opacity 0 since B039 so name tags stay (Hadi no-duplicate-words)"
+     },
+     {
+      "layer": "print-b040",
+      "why": "EXEC-B041 J3 (PLN-B041 D8): keepsake card held opaque through B041 + silence, depart belongs to B042; second 2D radial card still owed (A2 partial, r2-D6 from EXEC-B040)"
      }
     ]
    },
-   "skeleton": {
-    "job": "SKEL-B041",
-    "context": "plans/context/B041.md",
-    "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B041-1..5 (background/space, main assets, camera, pulses, pace check)"
-   }
+   "built": {
+    "job": "EXEC-B041",
+    "source": "plans/plan/PLN-B041.md (reviewed plan, row 5431)",
+    "maturity": "parity-still-hold",
+    "next": "VERIFY-B041 measured sheet vs cut; J5 1.64s silence shift + A2 second card owed"
+   },
+   "_why": "deliberate 1.64s search silence after the question — viewer finds the closest pair before B042 names it (cut 270.23→271.87, PACING deliberate hold) | EXEC-B041 J5 partial: target B042 onset = speech end 283.348+1.64 = 284.988, current staging B042 onset 284.0 (gap 0.652) after SKEL-FIX-B042 compression; shifting B042+ cascades every downstream fragment/music anchor, so the shift is owed to the SKEL-FIX chain re-run, not silently absorbed here"
   },
   {
    "id": "B042",
@@ -160,7 +164,7 @@
  "nodes": {
   "film": [
    {
-    "id": "skel-black-b041-045",
+    "id": "skel-black-b042-045",
     "type": "image",
     "asset": "skel-black",
     "box": [
@@ -170,26 +174,10 @@
      720
     ],
     "time": [
-     279.039667,
+     281.866667,
      299.26625
     ],
-    "why": "skeleton black for B041-B045 only; B040 replaced by held parity work (EXEC-B040-REPLACE-SKEL)"
-   },
-   {
-    "id": "skel-cap-b041",
-    "type": "image",
-    "asset": "skel-cap-b041",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     279.039667,
-     281.866667
-    ],
-    "why": "SKEL-B041: caption card = the approved words, on black, until picture layers land."
+    "why": "skeleton black for B042-B045 only; B040 held parity (EXEC-B040-REPLACE-SKEL), B041 settled-flower still hold (EXEC-B041 J1, PLN-B041 D1: no sweep/dim/rings, cut is a pure still)"
    },
    {
     "id": "skel-cap-b042",
@@ -272,11 +260,6 @@
    "sha256": "3d485ec450ec92bc29fe89be3a9f43c1d00671d1fccadf665867fdb8d33f322f",
    "note": "Ravi TTS placeholder (SKEL-FIX-B041 new take, tts speed 148, words == final_script B041 exactly, not time-stretched, -20.1 LUFS; pace 5.06 syl/s measured). One-for-one swap when the Hadi clone take of this wording exists."
   },
-  "skel-cap-b041": {
-   "src": "assets/skeleton/captions/B041.png",
-   "sha256": "f3834da9c8e9ea6988c9467b674dff68c7f30997fc998d9849d5ea29f1582dcb",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
-  },
   "ravi-b042": {
    "src": "assets/audio/voice/placeholder-ravi/B042_ravi.wav",
    "sha256": "67216198f1f8a7058950dd842aeec4046e3153f928dbf01d82a7535bd5cbd585",
@@ -348,7 +331,8 @@
      "hadi": null,
      "ravi": "ravi-b041",
      "previous": null
-    }
+    },
+    "_why": "deliberate 1.64s search silence after the question — viewer finds the closest pair before B042 names it (cut 270.23→271.87, PACING deliberate hold)"
    },
    {
     "id": "voice-b042",

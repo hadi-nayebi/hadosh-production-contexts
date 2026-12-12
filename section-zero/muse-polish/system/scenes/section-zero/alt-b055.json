@@ -1,6 +1,6 @@
 {
  "_readme": [
-  "A/B variants for B055 (ALT-ADD-B055 row 5261, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md (key-identical to landed alt-b040). Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage-enqueue 2026-12-11: downstream fork re-pinned to SKEL-FIX-B055 prep staging clock (B055 start 354.348478 = skeleton 360.38 -6.031522, speech onset 354.598478 = fork+0.25; rejoin B056 368.063 unchanged; slot 13.714522 s, option b length 7.37 s, default A +0)."
+  "A/B variants for B055 (ALT-ADD-B055 row 5261, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md (key-identical to landed alt-b040). Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage-enqueue 2026-12-11: downstream fork re-pinned to SKEL-FIX-B055 prep staging clock (B055 start 354.348478 = skeleton 360.38 -6.031522, speech onset 354.598478 = fork+0.25; rejoin B056 362.651395 (re-pinned 2026-12-11 landing B056 after SKEL-FIX-B056 shifted B056 start; was 368.063); slot 8.302917 s, option b length 7.37 s, default A +0)."
  ],
  "variants": {
   "alt-b055": {
@@ -9,7 +9,7 @@
    "fork_beat": "B055",
    "rejoin_beat": "B056",
    "fork": 354.348478,
-   "rejoin": 368.063,
+   "rejoin": 362.651395,
    "default": "a",
    "decided": null,
    "options": [
@@ -27,7 +27,7 @@
      "label": "B · drop “in concept space”",
      "picture": "own",
      "length": 7.37,
-     "why": "Exactly one phrase dropped, 'in concept space' (keep 'Here,'); same meaning, naming reveal saved for B079, plant clause kept verbatim. Length 7.37 = 0.25 lead + 6.92 take + 0.2 tail, under the re-pinned slot 13.714522 s (fork 354.348478 SKEL-FIX-B055 prep, onset 354.598478; rejoin 368.063). ALT-ADD runtime cost 0 s of the 20:00 cap until sequenced.",
+     "why": "Exactly one phrase dropped, 'in concept space' (keep 'Here,'); same meaning, naming reveal saved for B079, plant clause kept verbatim. Length 7.37 = 0.25 lead + 6.92 take + 0.2 tail, under the re-pinned slot 8.302917 s (fork 354.348478 SKEL-FIX-B055 prep, onset 354.598478; rejoin 362.651395 after SKEL-FIX-B056). ALT-ADD runtime cost 0 s of the 20:00 cap until sequenced.",
      "src": "src: jobs/ctx/5261.md ALT-ADD-B055 (from TX-B055 row 5179); context/B055.md ## TX 2026-12-11 22:00 EST + AUDIO take/pace; context/HADI_ARC_20261211-1635.md:30-31 ARC-7/8; hadi-chat 2026-12-11 21:10 TX + 21:29 A/B forks + 22:23 fork UI",
      "beats": [
       {

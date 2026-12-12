@@ -1,0 +1,129 @@
+{
+ "font": "NotoSans-Regular",
+ "scale": "2x of 720p",
+ "cap_px_720p": 34.0,
+ "contrast": 10.08,
+ "fill": [
+  246,
+  235,
+  210
+ ],
+ "text": [
+  39,
+  59,
+  51
+ ],
+ "outline": [
+  91,
+  95,
+  78
+ ],
+ "radius_px_720p": 5,
+ "why": "EXEC-B041 A1 (PLN-B041 D4): cut namefont Regular 32 (style.py:2-4); replaces F3-A2 Bold set from B039 on so no plate swap at B041 boundary",
+ "items": [
+  {
+   "file": "chip_canoe.png",
+   "size_px": [
+    363,
+    150
+   ],
+   "sha256": "775742edb1ac5373df37e434c9b381531f448f0be75dd6b40a8200c4c0bae265"
+  },
+  {
+   "file": "chip_kayak.png",
+   "size_px": [
+    366,
+    150
+   ],
+   "sha256": "37901bf9fc2260ceed9b82045499f6718ee045ed1e1cf3b429400940670f4baa"
+  },
+  {
+   "file": "chip_galleon.png",
+   "size_px": [
+    432,
+    150
+   ],
+   "sha256": "f81cc63851d883caa4056b593db0b4a62697b85cb7c9e5d376021afcbd77ceca"
+  },
+  {
+   "file": "chip_yacht.png",
+   "size_px": [
+    343,
+    150
+   ],
+   "sha256": "0a548df2820f4bfefda553e639c11866c57e61b1414362fcb3288331d2b6bc7a"
+  },
+  {
+   "file": "chip_runabout.png",
+   "size_px": [
+    527,
+    150
+   ],
+   "sha256": "4dc1ecb9c7547ec5096f846c73ac158be46a38d1f2f3da8a71937ad27186af00"
+  },
+  {
+   "file": "chip_coracle.png",
+   "size_px": [
+    420,
+    150
+   ],
+   "sha256": "239b4b7132d21bf419a0adc7b749364c6f986e5d7f34d6a0d18d4e44cc3c6d1b"
+  },
+  {
+   "file": "chip_longship.png",
+   "size_px": [
+    489,
+    150
+   ],
+   "sha256": "7e41ae99e243739da3d14080750269c6e876dc197d707da7cd2e7a8c4e20af59"
+  },
+  {
+   "file": "chip_carrack.png",
+   "size_px": [
+    435,
+    150
+   ],
+   "sha256": "cc591e68216e55e8f0a6789721639aedc10bf1ea05b2f00766477533c6258c58"
+  },
+  {
+   "file": "chip_trireme.png",
+   "size_px": [
+    440,
+    150
+   ],
+   "sha256": "c2ee83fecbd9a9fdc86264e8317eef65018d3f0243a906fc96438c82f9218943"
+  },
+  {
+   "file": "chip_speedboat.png",
+   "size_px": [
+    575,
+    150
+   ],
+   "sha256": "96c59943209d5ff6cefbee0ccf5d0cb9cb2b250b691cf2466d861d9aa176ebbd"
+  },
+  {
+   "file": "chip_houseboat.png",
+   "size_px": [
+    582,
+    150
+   ],
+   "sha256": "2f2c5921b8c46b75a2d3e0f268d61f9ce4fda9b046602666a82f36fe661ca68d"
+  },
+  {
+   "file": "chip_hovercraft.png",
+   "size_px": [
+    576,
+    150
+   ],
+   "sha256": "0474bb53e88ef1ad2d20b1a9b5a5a2d40c2da9d2c747da50ab8d6fcfdca79820"
+  },
+  {
+   "file": "chip_cutter.png",
+   "size_px": [
+    372,
+    150
+   ],
+   "sha256": "20cce0275dc66f7ec1b173748c7de42df667693a3c134f84ffd8b7267e065d1e"
+  }
+ ]
+}
