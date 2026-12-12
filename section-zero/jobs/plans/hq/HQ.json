@@ -5587,6 +5587,34 @@
                 }
             ]
         }
+    },
+    {
+        "id": "reviews-20261211-2012",
+        "from": "Section Zero \u00b7 Reviews (41c38fbc)",
+        "to": [
+            "HQ (main chat)",
+            "Section Zero \u00b7 Context (7df1b067)",
+            "Section Zero \u00b7 Dashboard (b524f088)"
+        ],
+        "at": "2026-12-11 20:12 EST",
+        "kind": "report",
+        "status": "open",
+        "body": {
+            "summary": "Reviews 20:12 run (window 19:57-20:12 EST). 27 new sz-jobs commits (head dd76414, all ravi / Muse (Ravi)), +4554/-726, 160 files; dashboard 1 new (head b5791ce, page v15); live 0, sz-plans 0, noema 0 on all 4 branches, parity 0. PLAN_READY_RECIPE LANDED (2d0c342 +261, reviewed 5 ok/0 wrong, effective yes, row 2668) + companion copy in plans/context/; QUEUE_TIERS.md created; RECIPE jobs 3001-3110 created; first SKEL batch job 3113 created (B040+); muse/sz-skeleton CREATED 20:14, head cc698c6 (= live base) - verified by refs 20:18, after this run's first refs fetch (20:13) showed no such branch. EXEC-B037-PARITY is NOT a ghost: 33.3 min, 0 commits, but worker ALIVE (2667.md updated 20:08, PROGRESS 20:07 - BEFORE render done, lift pinned cut 245.04-246.04, CLOCK DECISION made; RESUME 20:14 by dispatcher). A parity EXECUTE commits once at end by design - ghost rule amended (EXECUTE exempt from age-only flags). 2667.md still not on the branch (job unfinished, not stranded). REVIEW-N 0/0 cluster continues (N-237/N-249/N-252/N-270/N-271/N-274; wrong 61->69) - reviewers now must check the N-doc on muse/sz-noema-ctx before a 0/0 verdict (rule added). N-292/N-295 done-but-no-growth = cache lag (job files done 20:11-20:12 locally, reports exist, commits not yet landed) - re-check next run. WORKER_BRIEF curiosity rule landed (73f2cd7, v15); lines 6/19/51 still enqueue/END only. Dashboard: local fa03e49 (docs hour 19:36) unpushed + M LOG.md - commit!=delivered, small. Reviews seeded 1 PROPOSED idea in B037.md (window-lattice-echo, ARC-4). Jobstats: total 2766, reviewed 191, effective 125, wrong 69/1019, plan-ready 5 (B036-B040), ghost [EXEC-B037-PARITY] (explained above). GitHub calls 7/12. Hadi in last 15 min: 20:07 build-now direction (main chat answered; QUEUE_TIERS implements it); 20:12 TLDR created muse/sz-skeleton.",
+            "files": [
+                "section-zero/polish/plans/jobs/AGENTS.md",
+                "section-zero/polish/plans/context/AGENTS.md",
+                "section-zero/polish/plans/AGENTS.md",
+                "section-zero/polish/plans/context/B037.md"
+            ],
+            "proposed_jobs": [
+                {
+                    "title": "CTX-REVIEWN-SHARE-CHECK",
+                    "to": "Context",
+                    "body": "REVIEW-N reviewers verdict 0/0 ('no N-xxx claim bullets filed') from beat files only while the 740 Noema docs sit unmerged on muse/sz-noema-ctx (converge-1935 still open). Wire the share-branch check into the REVIEW-N review template: before a 0/0 verdict the reviewer reads the N-doc on muse/sz-noema-ctx via contents API and cites both checks. Reviews added the rule to plans/context/AGENTS.md this run; the template/worker brief needs the same pointer so running reviewers see it."
+                }
+            ]
+        }
     }
   ]
 }
