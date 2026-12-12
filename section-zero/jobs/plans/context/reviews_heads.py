@@ -21,19 +21,30 @@ STATE = os.path.expanduser(
     "hidden_files/gitq/readers.json")
 CLI_CAP = 15
 
-def cli_used():
+def cli_calls():
     try:
         calls = json.load(open(STATE))["calls"]
     except Exception:
-        return 0
-    return sum(1 for ts, g in calls if g == "cli" and ts > time.time() - 3600)
+        return []
+    # L-041: filter the window locally by each row's own timestamp.
+    return sorted(ts for ts, g in calls
+                  if g == "cli" and ts > time.time() - 3600)
+
+def cli_used():
+    return len(cli_calls())
+
+def cli_expiry():
+    """When the oldest in-window cli call leaves the hour (slot frees)."""
+    c = cli_calls()
+    return time.strftime("%H:%M:%S EST", time.localtime(c[0] + 3600)) if c else "?"
 
 def main():
     branches = sys.argv[1:] or BRANCHES
     used = cli_used()
     if used >= CLI_CAP:
         print(f"LOCAL-ONLY cli {used}/{CLI_CAP}/h at cap; 0 calls made; "
-              "use ledger/jobstats, watermarks unchanged")
+              f"oldest cli call expires {cli_expiry()} (slot frees then); "
+              "use ledger/jobstats, watermarks unchanged (unknown, not empty)")
         return 0
     for b in branches:
         if cli_used() >= CLI_CAP:

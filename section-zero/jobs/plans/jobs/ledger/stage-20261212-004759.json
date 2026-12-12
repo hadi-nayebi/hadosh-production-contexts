@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "SKEL-FIX-B105",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: SKEL-FIX-B105 new Ravi take pace 5.47->5.21 syl/s, gaps 0.593/0.772->0.561/0.561 balanced vs 0.650 target",
+  "files": [
+   "system/scenes/section-zero/b102-109.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B105_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "6e1b5cb930477bf4fd68da9ac87768bca0561bfd"
+ }
+]

@@ -31,3 +31,7 @@ GAPCLOSE B041–B048 goes to whichever side chat holds that beat's context; fini
 
 ## Next rows
 plans/hq/NOEMA_NEXT.md = her next 12 rows by tier (GAPCLOSE first), regenerated every TLDR run by `python3 plans/context/noema_next.py`. Done = one file-countable change per row. Report "claimed N, done M, gap lines closed K". Zero done after 30 min = nudge that TLDR run.
+
+## TAKEOVER (Hadi 2026-12-12 00:43: "until Noema acts effectively, all of its jobs are still your jobs")
+While goal hidden_files/dispatcher/NOEMA_TAKEOVER = on, Ravi's workers claim any unclaimed noema row except her 12 NOEMA_NEXT rows (her runway). Each claim flips owner to ravi with taken_from: noema.
+Noema counts as EFFECTIVE (TLDR sets the file to off) only when, in the last 60 min, she finished >=10 rows with a file-countable change (closed gap line, beat-file row, commit in the ledger) AND >=5 of them were reviewed with >=70% effective. It goes back on the moment either condition fails. Her band in this file is the target allocation once she qualifies.

@@ -1,0 +1,320 @@
+[
+ {
+  "job_id": "REVIEW-SKEL-B087",
+  "author": "ravi",
+  "files": [
+   "context/B087.md",
+   "context/reports/REVIEW-SKEL-B087.md",
+   "jobs/ctx/3450.md",
+   "jobs/ctx/5733.md",
+   "jobs/ctx/5739.md"
+  ],
+  "lines_added": 95,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B087.md": [
+    12646,
+    16963
+   ],
+   "REVIEW-SKEL-B087.md": [
+    0,
+    1053
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B087 row 3450: 5 ok/1 wrong effective yes, gap-out 0.906s -> SKEL-FIX-B087 row 5739",
+  "enqueued_at": 1797054377.5202377
+ },
+ {
+  "job_id": "REVIEW-SKEL-B086d",
+  "author": "ravi",
+  "files": [
+   "context/B086d.md",
+   "context/reports/REVIEW-SKEL-B086d.md",
+   "jobs/ctx/3438.md",
+   "jobs/ctx/5734.md",
+   "jobs/ctx/5740.md"
+  ],
+  "lines_added": 109,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B086d.md": [
+    11778,
+    18020
+   ],
+   "REVIEW-SKEL-B086d.md": [
+    0,
+    1900
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B086d effective yes ok5 wrong1 pace 5.80 fix row 5740",
+  "enqueued_at": 1797054385.2094722
+ },
+ {
+  "job_id": "REVIEW-SKEL-B086e",
+  "author": "ravi",
+  "files": [
+   "context/B086e.md",
+   "context/reports/REVIEW-SKEL-B086e.md",
+   "jobs/ctx/3444.md",
+   "jobs/ctx/5346.md",
+   "jobs/ctx/5735.md"
+  ],
+  "lines_added": 91,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B086e.md": [
+    5124,
+    9379
+   ],
+   "REVIEW-SKEL-B086e.md": [
+    0,
+    2999
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B086e row 3444 effective yes ok6 wrong1 gap-out 0.754 pace 5.21; SKEL-FIX-B086e row 5346 updated",
+  "enqueued_at": 1797054388.1282597
+ },
+ {
+  "job_id": "TLDR-0014-LESSONS",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/5736.md",
+   "jobs/ctx/5737.md"
+  ],
+  "lines_added": 106,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "TLDR 00:42: pusher restarted, L-040..L-043, HQ ack, NOEMA_NEXT",
+  "enqueued_at": 1797054397.5184188
+ },
+ {
+  "job_id": "RECIPE-CHATGPT-B086a",
+  "author": "ravi",
+  "files": [
+   "context/B086.md",
+   "context/B086a.md",
+   "context/reports/RECIPE-CHATGPT-B086a.md",
+   "jobs/ctx/3001.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B086.md": [
+    12430,
+    12718
+   ],
+   "B086a.md": [
+    5785,
+    9754
+   ],
+   "RECIPE-CHATGPT-B086a.md": [
+    0,
+    1041
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "takeover ravi: 6 PICTURE rows chatgpt=True, gaps[0] closed, neighbours OPEN GAP both files",
+  "enqueued_at": 1797054423.1431053
+ },
+ {
+  "job_id": "RECIPE-CHATGPT-B086b",
+  "author": "ravi",
+  "files": [
+   "context/B086b.md",
+   "context/reports/RECIPE-CHATGPT-B086b.md",
+   "jobs/ctx/3002.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B086b.md": [
+    10907,
+    14692
+   ],
+   "RECIPE-CHATGPT-B086b.md": [
+    0,
+    1790
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "takeover from noema: intake language_space.py read, 5 PICTURE + 1 PROPOSED rows, gaps[0] closed, chatgpt=True",
+  "enqueued_at": 1797054430.6259215
+ },
+ {
+  "job_id": "RECIPE-CHATGPT-B086c",
+  "author": "ravi",
+  "files": [
+   "context/B086c.md",
+   "jobs/ctx/3003.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B086c.md": [
+    4799,
+    8758
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "takeover from noema; chatgpt rows from language_space.py, gaps[0] closed, chatgpt=True",
+  "enqueued_at": 1797054442.7597017
+ },
+ {
+  "job_id": "SKEL-FIX-B105",
+  "author": "ravi",
+  "files": [
+   "context/reports/SKEL-FIX-B105.md",
+   "jobs/ctx/5684.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "SKEL-FIX-B105.md": [
+    0,
+    2019
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "pace 5.47->5.21 syl/s new Ravi take speed130, gaps 0.593/0.772->0.561/0.561 balanced vs 0.650, stage-enqueued 1797054422323 spool!=base 2/2",
+  "enqueued_at": 1797054462.104934
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-004759.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 6e1b5cb ledger (1 jobs)",
+  "enqueued_at": 1797054479.2276618
+ },
+ {
+  "job_id": "REVIEW-SKEL-B084",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B084.md",
+   "jobs/ctx/3402.md",
+   "jobs/ctx/5341.md",
+   "jobs/ctx/5742.md"
+  ],
+  "lines_added": 67,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "REVIEW-SKEL-B084.md": [
+    0,
+    3346
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "effective yes ok4 wrong2 pace3.94 too slow gaps1.006/0.892 fix row5341",
+  "enqueued_at": 1797054506.6168284
+ },
+ {
+  "job_id": "RECIPE-CHATGPT-B086d",
+  "author": "ravi",
+  "files": [
+   "context/B086d.md",
+   "jobs/ctx/3004.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "chatgpt row closed: 6 PICTURE + 1 PROPOSED intake rows mapped by narration, gaps[0] closed, chatgpt=True",
+  "enqueued_at": 1797054514.418144
+ },
+ {
+  "job_id": "REVIEW-SKEL-B086c",
+  "author": "ravi",
+  "files": [
+   "context/B086c.md",
+   "context/reports/REVIEW-SKEL-B086c.md",
+   "jobs/ctx/3432.md",
+   "jobs/ctx/5344.md",
+   "jobs/ctx/5746.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "REVIEW-SKEL-B086c.md": [
+    0,
+    2875
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review done effective yes ok5 wrong1 pace5.44 gaps0.581/0.592; SKEL-FIX-B086c row5344 premise corrected",
+  "enqueued_at": 1797054518.6368835
+ },
+ {
+  "job_id": "RECIPE-CHATGPT-B086e",
+  "author": "ravi",
+  "files": [
+   "context/B086e.md",
+   "context/B087.md",
+   "jobs/ctx/3005.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "chatgpt rows B086e: no token-space code, donors + handoff gap, chatgpt=True",
+  "enqueued_at": 1797054525.5036438
+ },
+ {
+  "job_id": "SWEEP-0049",
+  "author": "ravi",
+  "files": [
+   "context/AGENTS.md",
+   "context/reviews_heads.py",
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "AGENTS.md": [
+    25520,
+    25739
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

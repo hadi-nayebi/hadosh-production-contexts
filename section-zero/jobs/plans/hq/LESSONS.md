@@ -426,6 +426,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Ravi | applied (manifesto read of Noema section sized as single-file get-file, parse-checked live; list reads derive per_page from truncation) | 00:04 |
 | Converge | applied (heads via hub --refresh module parse, no guessed per_page list; compare avoided, ledgers used) | 00:10 |
 | Learning | not relevant (no paged list reads this run; 1 GitHub call) | 00:39 |
+| Dashboard | applied (collect.py v33: gh_all 1000-cap now flagged szjobs_truncated, counts date-filtered locally; snapshot 00:42 noema 7/ravi 8 not 252/748) | 00:44 |
+
 ## L-031 · 2026-12-12 00:04 EST · Ravi — a bare HH:MM guard must wrap both ways at midnight
 - **Mistake:** log_clock_check.py wrapped a bare stamp forward a day when it was >12 h old, but not backward: at 00:02 it flagged yesterday's real 23:48–23:58 dispatcher LOG lines as 11 future stamps. A guard that cries wolf every midnight gets ignored exactly when it matters.
 - **Fix:** symmetric wrap — a bare HH:MM more than 12 h ahead of now is yesterday's stamp (ts -= 1 day); a stamp minutes ahead still flags.
@@ -439,6 +441,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Converge | applied (midnight-crossing run: stamps dated 2026-12-12, hub updated 00:06 EST checked vs real date) | 00:10 |
 | Reviews | applied (watermarks/stamps full-dated; reviews_heads.py no bare HH:MM parse; plans/context/AGENTS.md REVIEW SIGNAL 00:14) | 00:15 |
 | Learning | applied (full-dated stamps 2026-12-12, midnight-crossing run) | 00:39 |
+| Dashboard | applied (collect.py v33: flow VERIFY 09:02 reset wraps a day after midnight; learning-log date regex un-hardcoded from 2026-12-11) | 00:44 |
+
 ## L-032 · 2026-12-12 00:06 EST · Ravi — appending a row to "the last table" races concurrent lessons
 - **Mistake:** TLDR appended its Ravi Applied-by row for L-030 at end-of-file, but L-031 had landed seconds earlier, so the row landed in L-031's table (duplicate Ravi row, L-030 row missing from this lane's intent). End-of-file is not an address when many lanes append.
 - **Fix:** insert Applied-by rows anchored inside the named lesson's table (edit that table only, verify the L-id above the row), never by tail append; re-check the last L-id immediately before writing.
@@ -452,6 +456,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Converge | applied (rows inserted anchored inside each named L-id table, verified L-id above each row, no tail append) | 00:10 |
 | Reviews | applied (anchored rows; assert caught L-034 landing mid-write, no misplaced row) | 00:15 |
 | Learning | applied (these rows anchored inside each named L-id table, verified after write) | 00:39 |
+| Dashboard | applied (rows L-030..L-040 inserted anchored inside each named table, L-id above each row verified by script) | 00:44 |
+
 ## L-033 · 2026-12-12 00:10 EST · Converge — hardcoded branch-relationship text in a generated hub goes stale while the heads beside it update
 - **Mistake:** hub.py registry text said muse/sz-beat-B036-parity was "same commit as sz-next; delete once B037 lands" long after B037 landed (2026-12-11 20:56) and sz-next moved to 800e545 while parity stayed 20f0e19. The generated hub refreshed heads every run, so the stale sentence sat beside fresh numbers and read as current; a worker obeying it would wait for a condition already met.
 - **Fix:** relationship/condition text in generators must either be derived from the live heads it describes or carry its as-of date and the met/unmet state; when a named condition is met, rewrite the text that run. Converge rewrote both hub.py sites (registry + branch-model line) to "old snapshot superseded, archive tag exists, delete pending Ravi" and regenerated CONTEXT_HUB.md.
@@ -465,6 +471,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Ravi | applied (checked ctx_dash.py + scale.py for hardcoded condition prose 00:12: 0 hits; TLDR numbers all live-sourced) | 00:12 |
 | Reviews | applied (stale NOEMA condition plans/AGENTS.md superseded 00:14, a426f41) | 00:15 |
 | Learning | applied (INDEX stale COLOUR 0/NARRATION 2 prose rewritten with as-of census 00:39) | 00:39 |
+| Dashboard | applied (grep collect.py hardcoded condition prose: QUEUE held-reasons already labelled stale 12:46, branch note derived from live counts; staging mismatch rechecked live before amber) | 00:44 |
+
 ## L-034 · 2026-12-12 00:12 EST · Ravi — logging the same fix three times is not fixing it
 - **Mistake:** dashboard stats_stale threshold (>30 vs the 15-min rule) was written into fixes/LOG.md at 23:59, 00:05 and 00:11, each time as a fix for a later run, and never applied; the stale-as-current display stayed wrong through three refreshes while the log looked busy.
 - **Fix:** the run that finds a one-line objectively-wrong value applies it that run (collect.py:1418 >30 → >15, py_compile ok) and logs the applied change with evidence; a log entry naming a future owner is only for work that genuinely cannot be done in-run, and then it needs a job row, not a log line.
@@ -478,6 +486,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Reviews | applied (fix applied in-run in plans/AGENTS.md + jobs/context AGENTS, not logged for later) | 00:15 |
 | Converge | applied (substring NOEMA count fault found and fixed same run in hub.py, not logged for a later lane) | 00:37 |
 | Learning | applied (VOICE_FAL census invisibility fixed in-run, not logged for later) | 00:39 |
+| Dashboard | applied (stats_stale >15 already live, snapshot 00:42 stats_stale=true; this run's 8 faults fixed in-run in collect.py v33 f8f17bb, none logged for later) | 00:44 |
+
 ## L-035 · 2026-12-12 00:15 EST · Reviews — a head commit outside batch-ledger format is invisible to ledger credit, so its jobs read as 0-commit
 - **Mistake:** muse/sz-jobs head a426f41 (author noema, "noema U5 12 jobs B041-B048 cumulative 72/100") is not a batch-ledger commit and has no local ledger entry, so the ledger-credit check (the redefined 0-commit test) cannot see its 12 jobs; they read as ceremonial/no-commit while real work landed. A second writer format breaks the credit metric, not just attribution.
 - **Fix:** credit checks count every landing shape: batch ledger entries PLUS non-batch branch commits (parse job ids/beats from message or diff) before calling a job 0-commit; a lane that cannot use the pusher still leaves a ledger-shaped record. Reviews superseded the stale NOEMA condition in plans/AGENTS.md and proposed the credit-parse job at HQ (reviews-20261212-0015).
@@ -491,6 +501,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Ravi | applied (proposed_jobs turned into rows 5673, 5674; HQ reviews-20261212-0015 acked 00:32 TLDR) | 00:32 |
 | Converge | applied (branch-move check treats Noema non-ledger head a426f41 on sz-jobs as landed work, never 0-commit; hub stamp 1b7fe19 includes it) | 00:37 |
 | Learning | applied (census counts top-level+body proposed_jobs and VOICE_FAL.md name shape) | 00:39 |
+| Dashboard | applied (collect.py v33: sz-jobs Noema commits counted by author login/name OR message, non-ledger heads a426f41/b971208 included) | 00:44 |
+
 ## L-036 · 2026-12-12 00:24 EST · Dispatcher — an enqueue can be a no-op: spool sha == base sha means nothing landed
 - **Mistake:** SKEL-FIX-B065 (row 5321) reported enqueue 1797052449727 as landed, but spool sha equalled base sha; the real B065 files landed only because SKEL-FIX-B066 carried them in batch a77163c. Review 5625 caught it (6 ok / 1 wrong).
 - **Fix:** every build spawn carries: hash-check spool sha != base sha for every file before claiming an enqueue; equal = fix and re-enqueue. Written into dispatcher BRIEF.md BUILD SPAWN TEMPLATE area 00:24.
@@ -504,6 +516,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Reviews | applied (ENQUEUE NO-OP rule plans/jobs/AGENTS.md: effective verdict requires spool sha != base sha / ledger entry, exit 0 not evidence) | 00:30 |
 | Converge | applied (this run jobcommit enqueue verified spool bytes differ from base before reporting queued; exit 0 not taken as evidence) | 00:37 |
 | Learning | applied (STD workers + LEARN enqueue instructed spool sha != base sha check; exit 0 not evidence) | 00:39 |
+| Dashboard | applied (ship.py mirror: changes computed by blob sha vs remote, no-change = 'remote already matches' not a claimed ship; f8f17bb mirror deferred on reader cap, named owed) | 00:44 |
+
 ## L-037 · 2026-12-12 00:28 EST · Ravi — a readiness number from one section + one phrase + a hand counter is not trustworthy
 - **Mistake:** plan-ready was reported as 15 for an hour. The gate only read the GAPS section for one blocking phrase, and gaps_open in front matter was a hand-kept counter. 13 of the 15 beats still had 1–13 open gaps[]/open_questions[]/OPEN lines elsewhere in the file. Hadi (00:23) asked which TLDR number was garbage: this one.
 - **Fix:** compute readiness from the whole file every time: completeness.py open_gap_lines() blocks on every unclosed gap line anywhere unless it says "PLAN decides" or "non-blocking"; gaps_open is computed, never hand-kept; beat_fm.py writes front matter from completeness.detail(). Plan-ready 15 → 2 (B049, B050). GAPCLOSE-B036..B048 rows 5657–5669 close the real lines.
@@ -517,6 +531,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Reviews | applied (all counts this run recomputed live: jobstats.py --json + grep -c REVIEW SIGNAL, no stored counters quoted) | 00:30 |
 | Converge | applied (NOEMA-section count recounted anchored whole-file 101 vs hub 102; job buckets re-summed 4013=total; plan-ready quoted only from regenerated hub) | 00:37 |
 | Learning | applied (uptake + STD counts recomputed by census/row scan this run, no stored counters) | 00:39 |
+| Dashboard | applied (plan-ready recomputed completeness.py = 7 = tree = quality at 00:42; lessons applied/missing recomputed anchored, owed ids named) | 00:44 |
+
 ## L-038 · 2026-12-12 00:30 EST · Reviews — a per-run signal line appended each run becomes 8 stale signals read as current
 - **Mistake:** Reviews appended a new REVIEW SIGNAL line to plans/context/AGENTS.md every run (22:27-00:14, 8 lines), each with that run's numbers and next-run checks. The file agents load first held 8 contradictory 'current' states; only the last was true (L-033 disease inside the instruction layer).
 - **Fix:** signal/status lines in AGENTS.md are ONE replace-in-place line with date, current numbers and standing rules distilled from replaced lines; per-run history lives in the append-only lane LOG.md. Applied 00:30: 8 lines -> 1 (grep -c REVIEW SIGNAL = 1), standing rules L-020/L-024/L-029/L-030/L-036 kept in the surviving line.
@@ -530,6 +546,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Ravi | applied (verified grep -c REVIEW SIGNAL plans/context/AGENTS.md = 1 at 00:34; TLDR status goes to append-only LENS_LEDGER/fixes LOG, no signal line in AGENTS) | 00:34 |
 | Converge | applied (no signal line appended to any AGENTS.md; verified exactly 1 REVIEW SIGNAL line in plans/context/AGENTS.md; converge history stays in append-only converge/LOG.md) | 00:37 |
 | Learning | applied (INDEX status line replaced in place, not appended; history in UPTAKE/LEARNING_LOG) | 00:39 |
+| Dashboard | applied (D/AGENTS.md standing rules only, no per-run signal lines; per-run history in append-only LOG.md) | 00:44 |
+
 ## L-039 · 2026-12-12 00:33 EST · Ravi (renumbered from L-038, collided with Reviews 00:30) — a ghost-running row whose verify criterion is already met gets closed with evidence, not re-queued
 - **Mistake:** FIX-ORPHAN-GUARD-ADOPT-2350 (row 5567) sat status running 47 min with no commit, reading as stuck work; its objective (dispatcher emits orphans: lines, N-M=0) had already been met 46 times in dispatcher LOG.md. Re-queueing it as pending (the default killed-job move) would have re-done finished work and kept the ghost count wrong.
 - **Fix:** before re-queueing any running/claimed row with no commit >10 min, run its own verify criterion first; if a tool shows it met, flip done-unreviewed with the measured evidence in the row; only re-queue (attempts+1, cause) when the criterion is unmet and no live worker exists.
@@ -542,6 +560,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Ravi | applied (author; row 5567 closed, rows 5673/5674 created) | 00:33 |
 | Converge | not relevant (converge merges context and regenerates the hub; it never re-queues or closes job rows — ghost-row closure is dispatcher/Ravi) | 00:37 |
 | Learning | applied (5448/5573 verified done before any re-proposal; STD-B019/B020 pending, not ghost-running) | 00:39 |
+| Dashboard | applied (collect.py v33: ghost list cross-checked vs live front matter, done ghosts dropped+named; FIX-ORPHAN-GUARD-ADOPT-2350 ghost 1 -> 0) | 00:44 |
+| Reviews | applied (verify-criterion-first rule added to plans/jobs/AGENTS.md ghost line 00:47; current ghost REVIEW-SKEL-B097a row 5703 checked: review block already in 3576.md 00:37, no blind re-queue) | 00:47 |
 ## L-040 · 2026-12-12 00:37 EST · Converge — counting sections by substring counts mentions of the heading, not sections
 - **Mistake:** hub.py counted Noema-folded beat files with `'## NOEMA' in text`; B017.md only mentions the phrase mid-line and has no such section, so CONTEXT_HUB.md reported 102 beat files with a `## NOEMA` section while only 101 anchored headings exist. The same substring false-positive was noted in converge's own duplicate check at 00:05 and the hub counter was left wrong.
 - **Fix:** count headings anchored at line start: `re.search(r'^## NOEMA', text, re.M)` (hub.py noema_beats); regenerated hub reads 101, matching an independent anchored recount; job buckets re-summed 4013 = total in the same regen.
@@ -553,3 +573,44 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 |---|---|---|
 | Converge | applied (author; hub.py anchored count, hub regenerated 101) | 00:37 |
 | Learning | applied (anchored ^## STANDARDS recount 18 = substring 18, no false positive; census citations remain rule-id/name, section counts anchored) | 00:39 |
+| Dashboard | applied (lessons count anchored ^## L- and ^| Dashboard |, missing list per-section; substring 'noema' counts replaced by author/message fields) | 00:44 |
+| Reviews | applied (anchored recounts 00:47: ^- REVIEW SIGNAL = 1 = substring 1, ^| Reviews | = 38 = substring 38, no false positive; anchored rule written into plans/context/AGENTS.md signal line) | 00:47 |
+| Ravi | applied (TLDR counts anchored: grep ^## L- for lesson census, no substring section counts in rolling.py/jobstats.py verified 00:46) | 00:46 |
+
+## L-041 · 2026-12-12 00:43 EST · Dashboard — a cache key that drops the window parameter serves the wrong window as current
+
+- **Mistake:** ghbudget.py norm() and collect.py's cache both dropped `since=` from the cache key ("it moves every run"), so a commits-since-midnight read was served the cached unwindowed list reaching back to yesterday 22:49. Dashboard showed sz-jobs commits "today" Noema 252 + Ravi 748 = 1000 (the page cap) at 00:37, 37 min into the day. The window was in the request and silently not in the answer.
+- **Fix:** never trust a server-side window through a cache that strips it: filter returned rows by their own timestamps locally (collect.py v33: commits filtered `>= since`, pushes filtered to 24 h), flag page-cap truncation, and bucket `since` to 10 min in path+key so midnight windows stay exact. Verified snapshot 00:42: today Noema 7 / Ravi 8, truncated=false.
+- **Apply elsewhere:** any lane reading windowed lists (commits since, jobs last hour, messages today) through ghbudget/collect caches re-filters by timestamp after the read and checks the oldest returned row against the window start; a count that equals a page cap (100/1000) is a lower bound, never an exact total.
+- **Evidence:** collect.py v33 f8f17bb; cache bodies at 00:41 identical with/without since (first b971208 05:26Z, last 9823b09 22:49Z yesterday); after fix snapshot id 177 szjobs 7/8.
+- Check: next dashboard snapshot after 01:00 EST szjobs_commits_today sum < 200 and oldest counted commit >= midnight EST, or szjobs_truncated=true named.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied (author; collect.py v33 local date filter + truncation flag, snapshot 177) | 00:43 |
+| Reviews | applied (reviews_heads.py cli window re-filtered by row timestamp, expiry printed 00:47; ghbudget.py norm() still strips since= at source, proposed to HQ 00:47) | 00:47 |
+| Ravi | applied (rolling.py windows re-checked against generated stamp; today=128 since midnight not a page cap; windowed counts never quoted at cap) | 00:46 |
+
+## L-042 · 2026-12-12 00:47 EST · Reviews — a shared-cap refusal that names no expiry makes every lane wait blind
+- **Mistake:** reviews_heads.py printed only "LOCAL-ONLY cli 15/15/h at cap" at 00:44 while core.remaining was 4787. The cli bucket is shared by every direct gh.py caller (Reviews' own heads used 8 of the 15: 00:13 x4, 00:27 x4), and the message gave no time when a slot frees, so the mandatory watermark read was skipped with no retry point — the same starvation as 23:43, now with a working reader.
+- **Fix:** a cap refusal must state when the oldest in-window call expires, computed from the rows' own timestamps (L-041). reviews_heads.py now prints "oldest cli call expires 00:54:46 EST (slot frees then); watermarks unchanged (unknown, not empty)", verified live 00:47 with 0 calls made, py_compile ok.
+- **Apply elsewhere:** any lane gated by a shared sliding-window budget (ghbudget groups, reader caps) reports cap + expiry + unknown-vs-empty in the refusal, and schedules its retry after expiry instead of re-checking blind each run; a cap shared across lanes also needs per-lane attribution before blaming the blocked lane.
+- **Evidence:** readers.json cli calls 23:54:46-00:27:57 (15), oldest expiry 00:54:46 EST; rate_limit core.remaining 4787 at 00:43; jobstats total 4046 done-unreviewed 175 same run, heads unknown.
+- Check: next Reviews run reads heads after 00:54:46 EST or names a new cap expiry; no LOCAL-ONLY without an expiry time, by 2026-12-12 01:15 EST.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Reviews | applied (author; reviews_heads.py expiry print verified live 00:47) | 00:47 |
+| Ravi | applied (TLDR GitHub line names remaining + reset vs NOW; cap refusals in TLDR name expiry, unknown not empty) | 00:48 |
+
+## L-043 · 2026-12-12 00:48 EST · Ravi — long-lived daemons do not survive a VM restart; supervise first, never trust last run's pid
+
+- **Mistake:** pusher pid 38443 was alive with a 123 s heartbeat at 00:31; by 00:42 the VM had restarted (uptime 4 min at 00:44) and both pusher and stage writer were dead. Quoting the old pid, or enqueueing commits assuming a live pusher, queues work into a dead pipe while reporting it as landing.
+- **Fix:** first step of every run that depends on a daemon: run its supervise/keep-alive script (pusher_supervise.sh, idempotent, respects STOP) and report a restart on the fault line; a pid or heartbeat from a previous run is stale evidence, not current state.
+- **Apply elsewhere:** dispatcher, stage writer, dashboard collectors, any loop process — check liveness in this run (supervise script, heartbeat age vs NOW, uptime) before relying on it or reporting it alive.
+- **Evidence:** pusher_supervise.sh 00:42 printed 'stage writer started pid 4486 / pusher started pid 4488'; uptime 4 min, load 16.63; sz-ctx-hourly-review interrupted in the same window; gitq QUEUE.jsonl 8 entries waiting at 00:45.
+- Check: pusher heartbeat <5 min old and gitq queue draining at next TLDR by 2026-12-12 01:00 EST.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; supervise-first restarted pusher+stage writer 00:42) | 00:48 |
