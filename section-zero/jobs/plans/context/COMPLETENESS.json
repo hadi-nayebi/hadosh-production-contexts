@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11 19:20 EST",
+ "generated": "2026-12-11 20:03 EST",
  "beats": 124,
  "overall": 23.2,
  "schema": "v2-11rows",
@@ -93,8 +93,8 @@
   "handoff",
   "live"
  ],
- "gaps_open": 302,
- "checked_rows": 693,
+ "gaps_open": 303,
+ "checked_rows": 791,
  "units": [
   {
    "name": "Opening + one number",
@@ -167,7 +167,7 @@
    "live_beats": 6,
    "status": "part live",
    "gaps_open": 160,
-   "checked": 356,
+   "checked": 375,
    "collections": [
     "b031-035",
     "b036-040",
@@ -197,8 +197,8 @@
    "score": 19.8,
    "live_beats": 0,
    "status": "not built",
-   "gaps_open": 39,
-   "checked": 152,
+   "gaps_open": 40,
+   "checked": 181,
    "collections": [
     "b046-050",
     "b051-055",
@@ -232,7 +232,7 @@
    "live_beats": 0,
    "status": "not built",
    "gaps_open": 14,
-   "checked": 53,
+   "checked": 82,
    "collections": [
     "b076-080",
     "b081-085",
@@ -262,7 +262,7 @@
    "live_beats": 0,
    "status": "not built",
    "gaps_open": 11,
-   "checked": 87,
+   "checked": 108,
    "collections": [
     "b086-090",
     "b091-095",
@@ -1900,7 +1900,7 @@
    "needed_missing": [],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 37,
+   "checked": 38,
    "live": true,
    "built": true
   },
@@ -1928,7 +1928,7 @@
    "needed_missing": [],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 29,
+   "checked": 30,
    "live": true,
    "built": true
   },
@@ -1959,7 +1959,7 @@
     "assets",
     "handoff"
    ],
-   "checked": 30,
+   "checked": 37,
    "live": true,
    "built": true
   },
@@ -1990,7 +1990,7 @@
     "assets",
     "handoff"
    ],
-   "checked": 22,
+   "checked": 23,
    "live": true,
    "built": true
   },
@@ -2149,7 +2149,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 19,
+   "checked": 28,
    "live": false,
    "built": false
   },
@@ -2453,7 +2453,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 2,
+   "checked": 5,
    "live": false,
    "built": false
   },
@@ -2934,7 +2934,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 0,
+   "checked": 3,
    "live": false,
    "built": false
   },
@@ -2971,7 +2971,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 0,
+   "checked": 3,
    "live": false,
    "built": false
   },
@@ -3008,7 +3008,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 0,
+   "checked": 3,
    "live": false,
    "built": false
   },
@@ -3186,7 +3186,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 7,
+   "checked": 10,
    "live": false,
    "built": false
   },
@@ -3209,7 +3209,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 2,
+   "gaps_open": 3,
    "plan_ready": false,
    "needed_missing": [
     "clock",
@@ -3222,7 +3222,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 3,
+   "checked": 9,
    "live": false,
    "built": false
   },
@@ -3257,7 +3257,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 4,
+   "checked": 9,
    "live": false,
    "built": false
   },
@@ -3292,7 +3292,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 12,
+   "checked": 15,
    "live": false,
    "built": false
   },
@@ -3327,7 +3327,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 9,
+   "checked": 12,
    "live": false,
    "built": false
   },
@@ -3363,7 +3363,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 4,
+   "checked": 7,
    "live": false,
    "built": false
   },
@@ -3398,7 +3398,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 4,
+   "checked": 10,
    "live": false,
    "built": false
   },
@@ -3433,7 +3433,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 10,
+   "checked": 13,
    "live": false,
    "built": false
   },
@@ -3468,7 +3468,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 9,
+   "checked": 11,
    "live": false,
    "built": false
   },
@@ -3504,7 +3504,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 4,
+   "checked": 5,
    "live": false,
    "built": false
   },
@@ -3541,7 +3541,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 0,
+   "checked": 2,
    "live": false,
    "built": false
   },
@@ -3578,7 +3578,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 0,
+   "checked": 1,
    "live": false,
    "built": false
   },
@@ -3615,7 +3615,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 0,
+   "checked": 1,
    "live": false,
    "built": false
   },
@@ -3652,7 +3652,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 0,
+   "checked": 2,
    "live": false,
    "built": false
   },
@@ -3688,7 +3688,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 2,
+   "checked": 4,
    "live": false,
    "built": false
   },
@@ -3724,7 +3724,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 3,
+   "checked": 4,
    "live": false,
    "built": false
   },
@@ -3760,7 +3760,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 2,
+   "checked": 4,
    "live": false,
    "built": false
   },
@@ -4717,7 +4717,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 4,
+   "checked": 8,
    "live": false,
    "built": false
   },
@@ -4753,7 +4753,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 0,
+   "checked": 2,
    "live": false,
    "built": false
   },
@@ -4790,7 +4790,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 0,
+   "checked": 4,
    "live": false,
    "built": false
   },
@@ -4827,7 +4827,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 0,
+   "checked": 4,
    "live": false,
    "built": false
   },
@@ -4864,7 +4864,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 0,
+   "checked": 3,
    "live": false,
    "built": false
   },
@@ -4900,7 +4900,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 5,
+   "checked": 8,
    "live": false,
    "built": false
   },
@@ -4970,7 +4970,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 4,
+   "checked": 5,
    "live": false,
    "built": false
   },
