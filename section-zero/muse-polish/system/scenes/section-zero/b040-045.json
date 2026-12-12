@@ -6,7 +6,7 @@
   {
    "id": "B040",
    "unit": "U04",
-   "start": 278.907,
+   "start": 278.237,
    "end": 281.557,
    "arc": "ARC-4",
    "written": {
@@ -167,7 +167,7 @@
      720
     ],
     "time": [
-     276.773667,
+     276.103667,
      303.543667
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
@@ -183,7 +183,7 @@
      720
     ],
     "time": [
-     276.773667,
+     276.103667,
      279.423667
     ],
     "why": "SKEL-B040: caption card = the approved words, on black, until picture layers land."
@@ -277,8 +277,8 @@
   },
   "ravi-b040": {
    "src": "assets/audio/voice/placeholder-ravi/B040_ravi.wav",
-   "sha256": "9ea0c258916c1adb18cd246f1e42b7aed6bbdf1553edb46c122db0d7af6955ee",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B040 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "0fb85974a86e1e2500ae05f65560af2d1c7da58ecfce1dd5d601238232bae5db",
+   "note": "Ravi TTS placeholder (SKEL-FIX-B040 2026-12-11: new take speed 124, words == final_script B040 exactly, not time-stretched; pace 4.91 syl/s, -20.1 LUFS; replaces J0084 clone-matched take at 7.02 syl/s). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b040": {
    "src": "assets/skeleton/captions/B040.png",
@@ -342,8 +342,8 @@
     "id": "voice-b040",
     "asset": "ravi-b040",
     "time": [
-     279.157,
-     281.357417
+     278.487,
+     280.52325
     ],
     "gain": 0.891,
     "why": "B040 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
