@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "REVIEW-TX-SETUP",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TX-SETUP.md",
+   "jobs/ctx/5249.md",
+   "jobs/ctx/5609.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-TX-SETUP.md": [
+    0,
+    2850
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review TX-SETUP effective yes 7ok/0wrong TX done61 pending63 running0",
+  "enqueued_at": 1797051949.5908532
+ },
+ {
+  "job_id": "REVIEW-ALT-ADD-B064-LANDING",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-ALT-ADD-B064-LANDING.md",
+   "jobs/ctx/5265.md",
+   "jobs/ctx/5604.md"
+  ],
+  "lines_added": 68,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-ALT-ADD-B064-LANDING.md": [
+    0,
+    4222
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review ALT-ADD-B064 landing effective yes",
+  "enqueued_at": 1797051979.3839178
+ },
+ {
+  "job_id": "SWEEP-0008",
+  "author": "ravi",
+  "files": [
+   "context/log_clock_check.py"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

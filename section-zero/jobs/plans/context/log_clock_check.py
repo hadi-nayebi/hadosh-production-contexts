@@ -13,6 +13,7 @@ for line in open(path,errors='ignore').readlines()[-20:]:
     elif m2:
         ts=now.replace(hour=int(m2.group(1)),minute=int(m2.group(2)),second=0)
         if (now-ts).total_seconds()>43200: ts+=timedelta(days=1)
+        elif (ts-now).total_seconds()>43200: ts-=timedelta(days=1)  # bare HH:MM just before midnight, read just after
     else:
         ts=None
     if ts:
