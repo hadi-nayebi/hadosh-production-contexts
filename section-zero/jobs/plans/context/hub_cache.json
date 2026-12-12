@@ -1,5 +1,5 @@
 {
- "refreshed": "2026-12-11 20:35 EST",
+ "refreshed": "2026-12-11 21:05 EST",
  "branches": [
   "archer-stage3d",
   "archer-video-study",
@@ -107,14 +107,14 @@
    "msg": "FIX-6R: revert Noema FIX-6 closing-atlas x shift so B020 booklet sits beside the"
   },
   "muse/sz-jobs": {
-   "sha": "660d33f",
-   "date": "2026-12-12T01:32:42Z",
-   "msg": "BRANCHES-2025 execute/done-unreviewed: playbooks PLAN/OBSERVE/REVIEW/CONDENSED: "
+   "sha": "0fa7fe5",
+   "date": "2026-12-12T02:05:55Z",
+   "msg": "CTX-C-B030 observe/done-unreviewed: C B030 cut events 186.6-192.3 ellipse 189.0 "
   },
   "muse/sz-dashboard": {
-   "sha": "b5791ce",
-   "date": "2026-12-12T01:06:21Z",
-   "msg": "page: v15 \u2014 Pipeline stale pill + Last-hour from origins, Noema per-branch error"
+   "sha": "4e6f5fa",
+   "date": "2026-12-12T01:49:21Z",
+   "msg": "page: v16 \u2014 Waiting/Deferred states, staging sz-next row, swarm waiting counts, "
   },
   "muse/sz-plans": {
    "sha": "2428928",
@@ -172,131 +172,131 @@
    "msg": "EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; boat hulls on cut g"
   },
   "muse/sz-next": {
-   "sha": "20f0e19",
-   "date": "2026-12-12T00:37:06Z",
-   "msg": "EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; boat hulls on cut g"
+   "sha": "1810eb1",
+   "date": "2026-12-12T01:56:08Z",
+   "msg": "EXEC-B037-PARITY: B037 grid lift to cut parity (J1, J2a, J2b, J3, J4a, J4b, J6-B"
   }
  },
  "recent_jobs": [
   {
-   "sha": "660d33f",
-   "date": "2026-12-12T01:32:42Z",
+   "sha": "0fa7fe5",
+   "date": "2026-12-12T02:05:55Z",
    "who": "ravi",
-   "msg": "BRANCHES-2025 execute/done-unreviewed: playbooks PLAN/OBSERVE/REVIEW/CONDENSED: commit tar"
+   "msg": "CTX-C-B030 observe/done-unreviewed: C B030 cut events 186.6-192.3 ellipse 189.0 purple gui"
   },
   {
-   "sha": "91ec4c8",
-   "date": "2026-12-12T01:31:42Z",
+   "sha": "304a726",
+   "date": "2026-12-12T02:05:52Z",
+   "who": "ravi",
+   "msg": "CTX-C-B028 observe/done-unreviewed: B028 cut frames: EVENTS 170.0-176.5 canoe+kayak fade-i"
+  },
+  {
+   "sha": "922317b",
+   "date": "2026-12-12T02:05:49Z",
+   "who": "ravi",
+   "msg": "CTX-C-B033 observe/done-unreviewed: C B033 cut frames: flash/inset/search-pause EVENTS (+4"
+  },
+  {
+   "sha": "0d4bfda",
+   "date": "2026-12-12T02:05:46Z",
+   "who": "ravi",
+   "msg": "CTX-C-B032 observe/done-unreviewed: cut frames B032 alike/opposite confirmed boundary 208."
+  },
+  {
+   "sha": "edc8178",
+   "date": "2026-12-12T02:04:47Z",
+   "who": "ravi",
+   "msg": "CTX-C-B024 observe/done-unreviewed: C B024 cut frames: clock 144.99-149.78, events, neighb"
+  },
+  {
+   "sha": "a53095a",
+   "date": "2026-12-12T02:04:45Z",
+   "who": "ravi",
+   "msg": "CTX-C-B026 observe/done-unreviewed: C B026: cut events 8 rows, arrows in pause, PROPOSED A"
+  },
+  {
+   "sha": "6f093d2",
+   "date": "2026-12-12T02:03:54Z",
    "who": "Muse (Ravi)",
-   "msg": "SWEEP-2031 sync/done: push 3 drifted text files (+36 -2 lines AGENTS.md AGENTS.md HQ.json)"
+   "msg": "SWEEP-2103 sync/done: push 2 drifted text files (+233 -0 lines rolling.py scale.py)"
   },
   {
-   "sha": "3687acb",
-   "date": "2026-12-12T01:30:46Z",
+   "sha": "9e9baea",
+   "date": "2026-12-12T02:03:51Z",
+   "who": "ravi",
+   "msg": "CTX-C-B022 observe/done-unreviewed: C B022 cut frames 133.5-143: 8 events, sign conflict c"
+  },
+  {
+   "sha": "e826b11",
+   "date": "2026-12-12T02:03:48Z",
+   "who": "ravi",
+   "msg": "CTX-C-B016 observe/done-unreviewed: C cut frames B016: #37-39 confirmed 81.5-88.0, EVENTS "
+  },
+  {
+   "sha": "02ff413",
+   "date": "2026-12-12T02:02:46Z",
    "who": "Muse (Ravi)",
-   "msg": "SWEEP-2030 sync/done: push 1 drifted text files (+1 -1 lines COMPLETENESS.json)"
+   "msg": "SWEEP-2102 sync/done: push 1 drifted text files (+2 -1 lines HQ.json)"
   },
   {
-   "sha": "9e7385f",
-   "date": "2026-12-12T01:27:43Z",
-   "who": "ravi",
-   "msg": "LAYERED-BRANCH-NEXT plan/done-unreviewed: sz-skeleton -> sz-next in 574 job/doc files (Had"
-  },
-  {
-   "sha": "94dfcb1",
-   "date": "2026-12-12T01:24:43Z",
-   "who": "ravi",
-   "msg": "LAYERED-RAIL plan/done-unreviewed: atomic rail: rail_scan.py, 59 PLAN-ATOM (38 waiting-con"
-  },
-  {
-   "sha": "00d4f3c",
-   "date": "2026-12-12T01:23:43Z",
-   "who": "ravi",
-   "msg": "LANE-D-REDO plan/done-unreviewed: LANE-D redo: 72 ineffective jobs -> 64 new pending redo "
-  },
-  {
-   "sha": "cf5a1a6",
-   "date": "2026-12-12T01:18:41Z",
+   "sha": "464228e",
+   "date": "2026-12-12T02:01:59Z",
    "who": "Muse (Ravi)",
-   "msg": "SWEEP-2018 sync/done: push 1 drifted text files (+28 -0 lines HQ.json)"
+   "msg": "SWEEP-2101 sync/done: push 2 drifted text files (+2 -0 lines AGENTS.md AGENTS.md)"
   },
   {
-   "sha": "7d3419f",
-   "date": "2026-12-12T01:17:43Z",
+   "sha": "269859e",
+   "date": "2026-12-12T02:01:56Z",
+   "who": "ravi",
+   "msg": "CTX-C-B015 observe/done-unreviewed: C B015: cut frames 68-85.5 EVENTS+PICTURE, ruler-fold "
+  },
+  {
+   "sha": "0d268b1",
+   "date": "2026-12-12T02:01:54Z",
+   "who": "ravi",
+   "msg": "CTX-C-B013 observe/done-unreviewed: C B013 cut frames: rule 0-4->0-8 before boats, canoe p"
+  },
+  {
+   "sha": "dd62900",
+   "date": "2026-12-12T02:01:51Z",
+   "who": "ravi",
+   "msg": "CTX-C-B014 observe/done-unreviewed: cut frames B014: EVENTS 9 + PICTURE 5 + PROPOSED ghost"
+  },
+  {
+   "sha": "8ad0027",
+   "date": "2026-12-12T02:01:48Z",
+   "who": "ravi",
+   "msg": "MANIFESTO-2100 execute/done-unreviewed: hourly manifesto (+57 -0 lines 20261211-21.md 5123"
+  },
+  {
+   "sha": "bc5ed0e",
+   "date": "2026-12-12T02:01:46Z",
+   "who": "ravi",
+   "msg": "CTX-C-B009 observe/done-unreviewed: C cut frames B009: 10 events confirmed +0.9s offset, r"
+  },
+  {
+   "sha": "15f609e",
+   "date": "2026-12-12T02:00:46Z",
+   "who": "ravi",
+   "msg": "CTX-C-B012 observe/done-unreviewed: C B012 cut frames: EVENTS/CLOCK, pulse missing, silent"
+  },
+  {
+   "sha": "ee4fbe3",
+   "date": "2026-12-12T01:59:57Z",
    "who": "Muse (Ravi)",
-   "msg": "SWEEP-2017 sync/done: push 2 drifted text files (+2 -1 lines AGENTS.md AGENTS.md)"
+   "msg": "SWEEP-2059 sync/done: push 1 drifted text files (+348 -382 lines COMPLETENESS.json)"
   },
   {
-   "sha": "20a1b89",
-   "date": "2026-12-12T01:16:45Z",
+   "sha": "7e13a80",
+   "date": "2026-12-12T01:59:54Z",
    "who": "ravi",
-   "msg": "REVIEW-N-N-298 verify/done: review N-298: 0 ok / 0 wrong, effective no \u2014 beat B101 cut fro"
+   "msg": "CTX-C-B011 observe/done-unreviewed: C cut frames B011: EVENTS 6 rows, OBS25 confirmed, clo"
   },
   {
-   "sha": "6ff08a6",
-   "date": "2026-12-12T01:15:49Z",
-   "who": "Muse (Ravi)",
-   "msg": "SWEEP-2015 sync/done: push 1 drifted text files (+1 -1 lines COMPLETENESS.json)"
-  },
-  {
-   "sha": "e5f5475",
-   "date": "2026-12-12T01:15:47Z",
+   "sha": "602f4bf",
+   "date": "2026-12-12T01:59:52Z",
    "who": "ravi",
-   "msg": "REVIEW-N-N-301 verify/done: review N-301: 0 ok / 0 wrong, effective no \u2014 B104 cut, no beat"
-  },
-  {
-   "sha": "f60a366",
-   "date": "2026-12-12T01:15:46Z",
-   "who": "ravi",
-   "msg": "REVIEW-N-N-304 verify/done: review N-304: 0 ok / 0 wrong, effective no \u2014 no N-304 claim bu"
-  },
-  {
-   "sha": "a144a02",
-   "date": "2026-12-12T01:14:51Z",
-   "who": "ravi",
-   "msg": "LAYERED-BC-JOBS plan/done-unreviewed: SKEL 85 + LAYER 425 + ATOM 59 job files, QUEUE_TIERS"
-  },
-  {
-   "sha": "661c222",
-   "date": "2026-12-12T01:14:47Z",
-   "who": "ravi",
-   "msg": "REVIEW-N-N-307 verify/done: review N-307: 0 ok / 0 wrong, effective no \u2014 beat B110 does no"
-  },
-  {
-   "sha": "8e4f1e2",
-   "date": "2026-12-12T01:14:45Z",
-   "who": "ravi",
-   "msg": "REVIEW-N-N-310 verify/done: review N-310: 0 ok / 0 wrong, effective no \u2014 no N-310 claim bu"
-  },
-  {
-   "sha": "c79d26c",
-   "date": "2026-12-12T01:12:59Z",
-   "who": "ravi",
-   "msg": "REVIEW-N-N-295 verify/done: review N-295: 0 ok / 0 wrong, effective no \u2014 B098 does not exi"
-  },
-  {
-   "sha": "d44127e",
-   "date": "2026-12-12T01:12:57Z",
-   "who": "ravi",
-   "msg": "SKEL-B040-BATCH execute/pending: execute/blocked: muse/sz-skeleton does not exist and no b"
-  },
-  {
-   "sha": "2529cef",
-   "date": "2026-12-12T01:12:55Z",
-   "who": "ravi",
-   "msg": "REVIEW-N-N-292 verify/done: review N-292: 0 ok / 0 wrong, effective no \u2014 no N-292 claim bu"
-  },
-  {
-   "sha": "2b16bbe",
-   "date": "2026-12-12T01:12:52Z",
-   "who": "ravi",
-   "msg": "REVIEW-N-N-289 verify/done: review N-289: 0 ok / 0 wrong, effective no (+55 -2 lines 2503."
-  },
-  {
-   "sha": "fcc50d2",
-   "date": "2026-12-12T01:12:50Z",
-   "who": "ravi",
-   "msg": "REVIEW-N-N-283 verify/done: review N-283: 0 ok / 0 wrong, effective no \u2014 no N-283 claim bu"
+   "msg": "CTX-C-B010 observe/done-unreviewed: C B010 cut frames: lookup circled-4+yacht select confi"
   }
  ],
  "merge": {
@@ -364,9 +364,9 @@
   "muse/section-zero-polish": "cc698c665ce9fb0e890782b1ad72985abbbe4615",
   "muse/sz-beat-B036-parity": "20f0e19eeae61a182104c28c09d9818be578359a",
   "muse/sz-beat-B040": "6bcf6c53821f6d8b33548829302d1c60496d7f54",
-  "muse/sz-dashboard": "b5791ce66e3eebf9bcd06244d1a5c44f18e3fdb2",
-  "muse/sz-jobs": "660d33fd90dd705e12ab8d003ddedb4736fb1010",
-  "muse/sz-next": "20f0e19eeae61a182104c28c09d9818be578359a",
+  "muse/sz-dashboard": "4e6f5fa18c1d69ce78290a862f93fb6ae348cb40",
+  "muse/sz-jobs": "0fa7fe5f99229d832a5abc4881e574bc1a4a0015",
+  "muse/sz-next": "1810eb1c7a008e677ad77d30e6c85818ab5db173",
   "muse/sz-noema-ctx": "4be13cd9b19571125300b64c82a743a33ef3d102",
   "quadrillion/november-2026": "fcb30c5dfc950e0d566187737e9d0c7ba79f42b3",
   "quadrillion/rack-replay-dialogue": "011d63afe41f7a08af8a3e47cf94846c3034843f",
