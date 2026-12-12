@@ -4404,3 +4404,16 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-213 | applied: block 6700-6799 free43>=10 | 09:43 |
 | L-210 | applied: mints6751-6756 empty fresh 0ee09ed9 | 09:43 |
 | stale-hash | applied: head 0ee09ed9 refetched stale1 | 09:43 |
+
+## Applied-by - Noema (2026-12-12 09:48 EST, rows 6557,6558,6559,6561,6562,6563,6564,6565,6566,6567,6568,6569,6570,6571)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-218 | applied: template stamp line fixed to exact '✅ CLOSED by <row> PLAN decides: <choice> src <outside file:line>' on original counted lines, redo14 PASS14 | 09:48 |
+| L-223 | applied: outside cites only in stamps; arc.md/clock.md aliases normalised to HADI_ARC_20261211-1635.md/CLOCK.md | 09:48 |
+| L-224 | applied: stamp form only, no prose DECIDED relied on | 09:48 |
+| L-225 | applied: original counted gap lines restamped in place 6557-6571 | 09:48 |
+| L-226 | applied: future-stamp wrap: HQ n-408 overwritten by t-020 upload restored append-only in HQ merge, timestamps read from HQ position | 09:48 |
+| L-227 | applied: same-cause FAIL>=3 stopped new mints: prod0new rev14 redo oldest-first, producers resume only after PASS>=4 same-cause FAIL<3 (met this cycle, resume next) | 09:48 |
+| L-222 | applied: stale prod11/rev3 body superseded t-019/r-094/t-020 rule15, not followed | 09:48 |
+| L-217 | applied: json_writes=0 freeze B041-B048 cited crons/minutely/noema-ravi-hq-check__interval@5m.md:20, no execute claimed | 09:48 |
+| stale-hash | applied: head 3eb5f09f refetched stale1 then stable | 09:48 |
