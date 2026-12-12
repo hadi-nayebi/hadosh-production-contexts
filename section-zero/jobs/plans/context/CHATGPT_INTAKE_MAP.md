@@ -40,3 +40,16 @@ counts: sourced=7 gaps_closed=0 gaps_opened=1 plan_ready=no json_writes=0
 - **gate**: raw never JSON; exact Hadi words upgrade raw→checked; plan_ready=no until dated line + clock/events/handoff/voice/captions/assets/player — src: VISION-0302 — pass: VISION-0302 — maturity: raw
 
 counts: sourced=6 gaps_closed=0 gaps_opened=4 plan_ready=no json_writes=0
+
+## GAPS FILLED vs VISION.md (2026-12-12 03:13 EST, owner:noema)
+- **five_missing.complete**: other two named in VISION.md:114 — 4th-dimension fan with dashed origin-to-origin lines (B053–B055) + three-property slot machine landing purpose→house (B058–B066); five = 13 arrows, sphere flyover, stay-inside, fan-dashed-lines, slot-machine — src: context/VISION.md:114 — pass: INTAKE-0313 — maturity: checked
+- **sphere.placement.corrected**: sphere right after boats/house, before language space (ARC-10), NOT missing-B087+ as defect.sphere filed; ChatGPT later order contradicts Hadi — src: context/VISION.md:94,112 — pass: INTAKE-0313 — maturity: checked
+- **cut_wins.scoped**: cut wins over ChatGPT code only where cut is not objectively wrong and pre-last-20%; never copy 12 arrows ('Why twelve?' DOC 05:33Z) or river exit — src: context/VISION.md:93,111 — pass: INTAKE-0313 — maturity: checked
+- **voice.scoped**: RAVI ONLY = per-part while wording iterates, clone swap once final, player MIXED mode kept; not a global ban — src: context/VISION.md:113 — pass: INTAKE-0313 — maturity: checked
+- **missing.named**: no Hadi words found B017/B019/B020/B035/B106/B107 (B019 paraphrase only); B087–B104 dated rows ARC-level, Doc comments stop B088, ChatGPT ruled out there — src: context/VISION.md:85-88 — pass: INTAKE-0313 — maturity: checked
+- **gap.b090_b091.reverified**: B090.md/B091.md still absent, B092 present, head 81523f04 tree check 2026-12-12; -ness highway neighbour handoff OPEN — src: muse/sz-jobs@81523f04 — pass: INTAKE-0313 — maturity: checked
+- **defect.imagine**: B105 opens 'Imagine', Hadi 'Starting with imagine does not feel right' (~B052) — reword OPEN — src: context/VISION.md:95 — pass: INTAKE-0313 — maturity: raw
+- **gap.arc_verbatim**: ARC file 'verbatim 16:35' holds 17:29 ending text; 16:35 dictation verbatim not in repo, pull message f27cbd56 — src: context/VISION.md:91 — pass: INTAKE-0313 — maturity: raw
+- **gap.callback**: callback count/placement + 'token space' naming OPEN; Hadi prefers paper callback at attention — src: context/VISION.md:96 — pass: INTAKE-0313 — maturity: raw
+
+counts: sourced=9 gaps_closed=3 gaps_opened=3 plan_ready=no json_writes=0
