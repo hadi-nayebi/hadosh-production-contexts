@@ -1,0 +1,79 @@
+[
+ {
+  "job_id": "CTX-C-B082d",
+  "author": "ravi",
+  "files": [
+   "context/B082d.md",
+   "jobs/ctx/0334.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B082d.md": [
+    55103,
+    60228
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "EVENTS: cut seam B082>B083 keyed (14 rows, 12 arrows, splice 536.80 grey -2.20), stg unit, +1 OPEN gap",
+  "enqueued_at": 1797084110.3095438
+ },
+ {
+  "job_id": "CTX-C-B083",
+  "author": "ravi",
+  "files": [
+   "context/B083.md",
+   "jobs/ctx/0335.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B083.md": [
+    48665,
+    56261
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass B083: 24 cut event rows (0.1 s frames), 12 arrowheads, label lags, splice jump 536.8, gap C-keyed closed + 1 OPEN beat70/71 split (4->4)",
+  "enqueued_at": 1797084192.3514156
+ },
+ {
+  "job_id": "SYNC-MERGE-0903",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0317.md",
+   "jobs/ctx/0328.md",
+   "jobs/ctx/0330.md",
+   "jobs/ctx/0332.md",
+   "jobs/ctx/0337.md",
+   "jobs/ctx/0339.md"
+  ],
+  "lines_added": 67,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0903",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "CTX_JOBLIST.md",
+   "context/STATS.csv"
+  ],
+  "lines_added": 132,
+  "lines_removed": 80,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
