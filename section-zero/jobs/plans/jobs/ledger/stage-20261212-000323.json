@@ -1,0 +1,33 @@
+[
+ {
+  "job_id": "SKEL-FIX-B063",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "skel-fix/ready: SKEL-FIX-B063 B062->B063 gap 0.650 s (B063 start 415.319->410.740457, onset 410.990457), new Ravi TTS take B063 pace 5.18 syl/s, alt-b062 rejoin re-pinned",
+  "files": [
+   "system/scenes/section-zero/b061-065.json",
+   "system/scenes/section-zero/alt-b062.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B063_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "800e545aedfa60fcab56e642e1eadc19ebb57cdb"
+ },
+ {
+  "job_id": "ALT-ADD-B068",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "alt/ready: ALT-ADD-B068 land bundle row 5366 fork B068 446.369 rejoin B071 451.9 (B069/B070 phantom), 23 variant+asset pairs, default A",
+  "files": [
+   "system/scenes/section-zero/alt-b068.json",
+   "system/scenes/assets/audio/voice/alt/B068-b_ravi.wav",
+   "system/scenes/assets/alt/captions/B068-b.png",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "800e545aedfa60fcab56e642e1eadc19ebb57cdb"
+ }
+]

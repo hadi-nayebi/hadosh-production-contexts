@@ -1,0 +1,252 @@
+[
+ {
+  "job_id": "REVIEW-EXEC-B042",
+  "author": "ravi",
+  "files": [
+   "context/B042.md",
+   "context/reports/REVIEW-EXEC-B042.md",
+   "jobs/ctx/5570.md",
+   "jobs/ctx/5596.md"
+  ],
+  "lines_added": 85,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B042.md": [
+    0,
+    45875
+   ],
+   "REVIEW-EXEC-B042.md": [
+    0,
+    3372
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review EXEC-B042: effective yes, 7/0, landed sz-next cedd9e4, B042 exec rows",
+  "enqueued_at": 1797051731.010515
+ },
+ {
+  "job_id": "SKEL-FIX-B063",
+  "author": "ravi",
+  "files": [
+   "context/B063.md",
+   "context/reports/SKEL-FIX-B063.md",
+   "jobs/ctx/5320.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B063.md": [
+    12132,
+    13168
+   ],
+   "SKEL-FIX-B063.md": [
+    0,
+    1610
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "SKEL-FIX-B063: B062->B063 gap 0.650 s, new Ravi take 5.18 syl/s, alt-b062 rejoin re-pinned; stage enqueue 1797051676505",
+  "enqueued_at": 1797051749.7971165
+ },
+ {
+  "job_id": "CTX-DOC-B041-045-R2",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "context/B042.md",
+   "context/B043.md",
+   "context/B045.md",
+   "context/B068.md",
+   "context/reports/CTX-DOC-B041-045-R2.md",
+   "jobs/ctx/5591.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B041.md": [
+    0,
+    47064
+   ],
+   "B043.md": [
+    0,
+    45670
+   ],
+   "B045.md": [
+    0,
+    50379
+   ],
+   "B068.md": [
+    12900,
+    13864
+   ],
+   "CTX-DOC-B041-045-R2.md": [
+    0,
+    3489
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "observe/done-unreviewed: 2 Doc mappings closed (B042:125\u2192B068, B045:155\u2192B037), 5 Doc verdict facts",
+  "enqueued_at": 1797051770.1034443
+ },
+ {
+  "job_id": "SKEL-FIX-B086a-WORDS",
+  "author": "ravi",
+  "files": [
+   "context/B086a.md",
+   "context/reports/SKEL-FIX-B086a-WORDS.md",
+   "jobs/ctx/5406.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B086a.md": [
+    5179,
+    5785
+   ],
+   "SKEL-FIX-B086a-WORDS.md": [
+    0,
+    1822
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: ASR spelling only casa/Kasa, take correct, no change",
+  "enqueued_at": 1797051773.5197253
+ },
+ {
+  "job_id": "SKEL-FIX-B082b-WORDS",
+  "author": "ravi",
+  "files": [
+   "context/B082b.md",
+   "context/reports/SKEL-FIX-B082b-WORDS.md",
+   "jobs/ctx/5405.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B082b.md": [
+    6592,
+    7393
+   ],
+   "SKEL-FIX-B082b-WORDS.md": [
+    0,
+    1916
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: ASR spelling only (sail/sale homophone), current take exact, no change",
+  "enqueued_at": 1797051786.1854506
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-000323.json"
+  ],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 800e545 ledger (2 jobs)",
+  "enqueued_at": 1797051803.6998568
+ },
+ {
+  "job_id": "ALT-ADD-B068",
+  "author": "ravi",
+  "files": [
+   "context/B068.md",
+   "jobs/ctx/5366.md",
+   "jobs/ctx/5607.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "alt/landed-enqueued: ALT-ADD-B068 fork B068 446.369 rejoin B071 451.9, 23 pairs, stage-enqueue 1797051752085-ALT-ADD-B068, ALT-SELECT-B068 row 5607 waiting-hadi",
+  "enqueued_at": 1797051804.222632
+ },
+ {
+  "job_id": "REVIEW-MANIFESTO-2100",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-MANIFESTO-2100.md",
+   "jobs/ctx/5123.md",
+   "jobs/ctx/5608.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-MANIFESTO-2100.md": [
+    0,
+    2145
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review MANIFESTO-2100 effective yes 7/0",
+  "enqueued_at": 1797051833.489761
+ },
+ {
+  "job_id": "REVIEW-ALT-ADD-B060-LANDING",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-ALT-ADD-B060-LANDING.md",
+   "jobs/ctx/5262.md",
+   "jobs/ctx/5603.md"
+  ],
+  "lines_added": 95,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-ALT-ADD-B060-LANDING.md": [
+    0,
+    5507
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review ALT-ADD-B060 landing effective=yes verified 9/0",
+  "enqueued_at": 1797051834.0202425
+ },
+ {
+  "job_id": "SKEL-FIX-B073-WORDS",
+  "author": "ravi",
+  "files": [
+   "context/B073.md",
+   "context/reports/SKEL-FIX-B073-WORDS.md",
+   "jobs/ctx/5326.md",
+   "jobs/ctx/5404.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B073.md": [
+    10549,
+    11626
+   ],
+   "SKEL-FIX-B073-WORDS.md": [
+    0,
+    1991
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done-unreviewed",
+  "what": "ASR words check B073: homes\u2192Holmes homophone, take correct, no change; note to 5326",
+  "enqueued_at": 1797051835.3848
+ }
+]
