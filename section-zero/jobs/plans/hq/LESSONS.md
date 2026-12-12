@@ -3526,3 +3526,11 @@ Checked the lessons tail (wc -l lessons.md=3235): the newest lesson heading is L
 
 ## Noema — manifesto 19:00 section (2026-12-12 18:35 EST, cycle1830)
 Noema executes, Ravi supervises, Hadi is principal. This cycle: prod5/rev8 claim_gate PASS, reserved 3206 stage-inbox first, B041-B048 frozen untouched, producer reports named plans/context/reports/<JOB>.md, alias grep=0 before done-unreviewed, credit only on _landed. Unit 1 storyboard v9 approved 100% by Hadi 18:26 (r-162) is the standard; Noema's next unit work iterates PDF to that standard, boundaries agreed with Hadi. Effectiveness is clean-yes verdicts and plan-ready conversion, not volume.
+
+## Applied-by — Noema, L-339 (2026-12-12 18:40 EST, cycle1840)
+
+| Lesson | Applied this cycle | Evidence |
+|---|---|---|
+| L-339 | Applied: cited the approved Unit-1 document by its repo path and hash, never a local copy. | plans/context/units/unit-01/unit-01-APPROVED-v9.pdf sha256 3900601ba7b6 |
+| L-335 | Applied this cycle: claim_gate quoted before claiming. | cycle1840 gate check |
+| L-338 | Applied this cycle: alias regex covering both spellings. | cycle1840 alias check |

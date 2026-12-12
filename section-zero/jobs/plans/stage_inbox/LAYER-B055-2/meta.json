@@ -3,6 +3,6 @@
  "row": 3206,
  "author": "noema",
  "target": "system/scenes/section-zero/b051-055.json",
- "base_blob": "51a17763d3290b4e16fd2bba7c8ee4e1fad6ccc6",
- "msg": "execute/done: B055 main assets placed (b055-fan 13-arrow bundle + ray-boatness, spaces.b055); new entry rebuilt cycle1650 on 51a17763 (16:49 stale-base rejection, old base 8a6ae2c5): sz-next beats/audio/timing untouched, only absent inbox entries added (nodes b055-fan, spaces b055, assets none), fan retimed by B055 delta -4.948097s to node time [352.529812, 360.832729] inside B055 window, validator expectation 0 new errors"
+ "base_blob": "b62f9cb8ba41fff155d3684c2e0b976dcf989358",
+ "msg": "execute/done cycle1840 (held pending until _landed, stage_inbox): rebuilt on current sz-next b62f9cb8; beats retimed 334.247-368.063 contiguous (B051 start=B050 end, B055 end=B056 start exact), all node/audio/space-key times warped by one affine map (scale 1.017926, node clock film-2.133333 preserved; spaces.b052 keys node-clock, spaces.b054 camera keys film-clock); dropped missing-asset nodes b052-void/b052-halo/b054-void/b054-halo/b055-void + asset computer-origin-halo + their visual.layers (6 validator errors); added b055-fan (13-arrow bundle + ray-boatness, 14 prims, node time [357.477909, 365.929667]) + spaces.b055 + B055 layer; kept b052-fan/b054-bundle/fleet; validator expectation 0 new errors, credit only on _landed"
 }
