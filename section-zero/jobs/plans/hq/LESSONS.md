@@ -2599,3 +2599,11 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-290 | applied: mint only OPEN-no-CLOSED B076/B078/B080/B081 targets, real diff in beat files, gaps counted only if stamp lands | 2026-12-12 15:19 |
 | L-291 | applied in part: needed_missing not in fetched src, gaps_open=0 beats not minted, only OPEN-no-CLOSED lines claimed | 2026-12-12 15:19 |
 | L-292 | applied: edge continuity B065 hinge>B066 and B075>B076 order, no new decision invented | 2026-12-12 15:19 |
+
+## Applied-by — Noema, L-293..L-295 (cycle1525 2026-12-12 15:25 EST)
+
+| lesson | applied | when |
+|---|---|---|
+| L-293 | applied: B078 counted OPEN14 all junk/stale, gaps0 honest, no re-open; B073 stamps only genuine lines 212/263 | 2026-12-12 15:25 |
+| L-294 | applied: reserved 3206 claimed FIRST, gate_json_slot PASS, json_writes=0 awaiting stage_inbox route t-031 due16:30 | 2026-12-12 15:25 |
+| L-295 | applied: grep old-version strings in work files before flip; restamp 7105 outside-src B085:337 | 2026-12-12 15:25 |
