@@ -1,0 +1,176 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-074243.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch d1e3b5e ledger (1 jobs)",
+  "enqueued_at": 1797079363.2128692
+ },
+ {
+  "job_id": "OBS-B023-ONSETS-REMEASURE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6437.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review 6437",
+  "enqueued_at": 1797079406.464597
+ },
+ {
+  "job_id": "OBS-B092-CUT-606",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6438.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review 6438",
+  "enqueued_at": 1797079407.035984
+ },
+ {
+  "job_id": "FIX-B061-STALE-PATCH-STAMPS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6440.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review 6440",
+  "enqueued_at": 1797079407.6439874
+ },
+ {
+  "job_id": "CTX-CLK-B082b-R",
+  "author": "ravi",
+  "files": [
+   "context/B082b.md",
+   "jobs/ctx/6187.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B082b.md": [
+    29346,
+    37834
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B082b clock redo",
+  "enqueued_at": 1797079477.4250486
+ },
+ {
+  "job_id": "CTX-CLK-B094b-R",
+  "author": "ravi",
+  "files": [
+   "context/B094b.md",
+   "jobs/ctx/6262.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 57,
+  "beat_bytes": {
+   "B094b.md": [
+    37535,
+    32553
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B094b collapse duplicate CLOCK sections",
+  "enqueued_at": 1797079479.0420637
+ },
+ {
+  "job_id": "FIX-B102-GOLD-ARROW-LINES",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6446.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review 6446",
+  "enqueued_at": 1797079484.2486737
+ },
+ {
+  "job_id": "SYNC-MERGE-0745",
+  "author": "ravi",
+  "files": [
+   "context/B055.md",
+   "context/B066.md",
+   "context/B067.md",
+   "context/B087.md",
+   "context/B094d.md",
+   "jobs/ctx/2002.md",
+   "jobs/ctx/2003.md",
+   "jobs/ctx/2004.md",
+   "jobs/ctx/2029.md",
+   "jobs/ctx/2051.md",
+   "jobs/ctx/6188.md",
+   "jobs/ctx/6263.md",
+   "jobs/ctx/6264.md",
+   "jobs/ctx/6435.md",
+   "jobs/ctx/6447.md",
+   "jobs/ctx/6448.md",
+   "jobs/ctx/6449.md",
+   "jobs/ctx/6450.md",
+   "jobs/ctx/6451.md",
+   "jobs/ctx/6452.md",
+   "jobs/ctx/6453.md",
+   "jobs/ctx/6454.md",
+   "jobs/ctx/6455.md"
+  ],
+  "lines_added": 141,
+  "lines_removed": 265,
+  "beat_bytes": {
+   "B055.md": [
+    73171,
+    73416
+   ],
+   "B066.md": [
+    53576,
+    53990
+   ],
+   "B067.md": [
+    60071,
+    60241
+   ],
+   "B087.md": [
+    44258,
+    44419
+   ],
+   "B094d.md": [
+    45934,
+    46105
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 23 files (branch+local merged / newest job state)"
+ }
+]

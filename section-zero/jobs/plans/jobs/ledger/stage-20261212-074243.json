@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ATOM-B036-MOTION-INTERIOR-STOPS",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B036 points tracks continuous spline (std.motion.interior_stops)",
+  "files": [
+   "system/scenes/section-zero/b036-040.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "d1e3b5e5946420683e8896fe11f27705e8a54304"
+ }
+]
