@@ -15195,18 +15195,6 @@
     1.0
    ],
    [
-    499.0734,
-    1.0
-   ],
-   [
-    499.0784,
-    0.871
-   ],
-   [
-    506.1379,
-    1.0
-   ],
-   [
     583.7871,
     1.0
    ],
@@ -15231,7 +15219,7 @@
     1.0
    ]
   ],
-  "gainKeysWhy": "SKEL-FIX-MUSIC-B049-ANCHOR row6014 (supersedes SKEL-FIX-MUSIC-B048 row5307 keys at 313.7356/314.618/321.6775): the U05 bar-9 join is now a CUE edit at 315.5298 s = voice-b049 onset (B049 beat start 315.280), outgoing bar 46 fades from its downbeat 314.1768 to 0 at the cue. Incoming bar 9 enters -3.0 dB (step 5 ms before the cue, while the outgoing fade is already ~-45 dB) and recovers linearly over 2 bars under the B049 line: 1 s RMS jump at the join +1.78 dB (score bus, no duck; without the dip +5.1 dB). Keys are absolute film times = music.edits[cue].at - 0.005 / at / at + 2 bars: whenever music_fill moves this cue, move the keys with it. | SKEL-FIX-MUSIC-JOIN-LEVELS row6043: the two fill loop seams (bar 68 -> 25 at 240.0523 s, B036; bar 68 -> 45 at 587.9211 s) enter at full level right after bar 68's 2 s decay, a +10.5/+9.6 LU step (K-weighted 400 ms either side; +9.4/+9.3 LU over 1 s). Same ride as B049: incoming enters -9.0 dB (0.3548; step 5 ms before the join, mid-crossfade) and recovers linearly over 2 bars -> steps +2.1/+1.2 LU (400 ms), +1.5/+1.6 LU (1 s). Keys = edits[fill].at - 0.005 / at / at + 2 bars: if music_fill moves these joins, move the keys with them. | ATOM-MUSIC-JOIN-B087 row6209: the U07 bar-9 CUE edit at 611.8237 s (voice-b087 onset; outgoing bar 52 fades from its downbeat 608.5003 to 0 at the cue) entered +3.54 dB over the outgoing's level before its fade (music bus, 1 s RMS: [out_from-1,out_from] vs [at,at+1]; a literal 1 s either side reads the planned fade to silence, ~15.7 dB). Same ride as B049: incoming bar 9 enters -3.0 dB (0.7079; step 5 ms before the cue, outgoing fade already near silence) and recovers linearly over 2 bars under the B087 line. Keys = edits[cue].at - 0.005 / at / at + 2 bars: if music_fill moves this cue, move the keys with it. | SKEL-FIX-MUSIC-B078 row5330: the U06 bar-45 CUE edit at 499.0784 s (voice-b078 onset, 0.461 s after B078 beat start 498.618; outgoing bar 61 fades from its downbeat 495.0815 to 0 at the cue) entered +1.17 dB over the outgoing pre-fade level (music bus, 1 s RMS [out_from-1,out_from] vs [at,at+1]; the old SKEL-REALCHECK +5.22 dB at film 501.253 was the pre-cue 1-beat crossfade, superseded by row6014 cue edits). Same ride shape as B049/B087, depth level-matched: incoming bar 45 enters -1.2 dB (0.871; step 5 ms before the cue, outgoing already silent) and recovers linearly over 2 bars under the B078 line -> step +0.07 dB. Keys = edits[cue].at - 0.005 / at / at + 2 bars: if music_fill moves this cue, move the keys with it.",
+  "gainKeysWhy": "SKEL-FIX-MUSIC-B049-ANCHOR row6014 (supersedes SKEL-FIX-MUSIC-B048 row5307 keys at 313.7356/314.618/321.6775): the U05 bar-9 join is now a CUE edit at 315.5298 s = voice-b049 onset (B049 beat start 315.280), outgoing bar 46 fades from its downbeat 314.1768 to 0 at the cue. Incoming bar 9 enters -3.0 dB (step 5 ms before the cue, while the outgoing fade is already ~-45 dB) and recovers linearly over 2 bars under the B049 line: 1 s RMS jump at the join +1.78 dB (score bus, no duck; without the dip +5.1 dB). Keys are absolute film times = music.edits[cue].at - 0.005 / at / at + 2 bars: whenever music_fill moves this cue, move the keys with it. | SKEL-FIX-MUSIC-JOIN-LEVELS row6043: the two fill loop seams (bar 68 -> 25 at 240.0523 s, B036; bar 68 -> 45 at 587.9211 s) enter at full level right after bar 68's 2 s decay, a +10.5/+9.6 LU step (K-weighted 400 ms either side; +9.4/+9.3 LU over 1 s). Same ride as B049: incoming enters -9.0 dB (0.3548; step 5 ms before the join, mid-crossfade) and recovers linearly over 2 bars -> steps +2.1/+1.2 LU (400 ms), +1.5/+1.6 LU (1 s). Keys = edits[fill].at - 0.005 / at / at + 2 bars: if music_fill moves these joins, move the keys with them. | ATOM-MUSIC-JOIN-B087 row6209: the U07 bar-9 CUE edit at 611.8237 s (voice-b087 onset; outgoing bar 52 fades from its downbeat 608.5003 to 0 at the cue) entered +3.54 dB over the outgoing's level before its fade (music bus, 1 s RMS: [out_from-1,out_from] vs [at,at+1]; a literal 1 s either side reads the planned fade to silence, ~15.7 dB). Same ride as B049: incoming bar 9 enters -3.0 dB (0.7079; step 5 ms before the cue, outgoing fade already near silence) and recovers linearly over 2 bars under the B087 line. Keys = edits[cue].at - 0.005 / at / at + 2 bars: if music_fill moves this cue, move the keys with it. | row 5330-R: U06 bar-45 cue at 499.0784 needs no ride; stereo 1 s RMS [out_from-1,out_from] vs [at,at+1] = -0.67 dB (K -0.67 LU), inside <=3 dB.",
   "grid": {
    "bpm": 67.994,
    "beats_per_bar": 4,
