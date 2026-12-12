@@ -1017,3 +1017,6 @@ HAND1834 B105>B106 different-worker review PASS: both-edge HANDOFF verified, OPE
 
 ## L-102
 GAPCLOSE-B043 row5664 PASS different-worker ok4 wrong1: rulings on beat gap lines + GAPCLOSE section = effective; check corrected neighbouring lines before citing (cut pause 0.64 not 0.48), real EST timestamps, unique lesson id (L-094 collided). Direct-token only, never connector/approval.
+
+## L-106
+5669+5665 reviews PASS different-worker: GAPCLOSE section in beat file is the artifact; tick gap line in place too (5669 did, 5665 did not); count closed lines exactly (5665 '5 CLOSED'=4 slip). Direct-token only, never connector/approval.
