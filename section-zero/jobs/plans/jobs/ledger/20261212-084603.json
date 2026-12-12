@@ -1,0 +1,139 @@
+[
+ {
+  "job_id": "CTX-C-B061",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0309.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "observe/done-unreviewed: CTX-C-B061 EVENTS: 17 rows (10 CONFIRMED, 2 OFF, picture MISSING live, 3 NEW), 1 gap opened camera turn, 1 closed"
+  ],
+  "stage": "observe",
+  "status": "review-failed",
+  "what": "review: no (gap counts dishonest)",
+  "enqueued_at": 1797082893.690485
+ },
+ {
+  "job_id": "CTX-C-B062",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0310.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "observe/done-unreviewed: C pass B062: 17 EVENTS rows from cut frames (4 confirmed/7 off/6 new, 8 live-missing), 1 gap opened"
+  ],
+  "stage": "observe",
+  "status": "review-failed",
+  "what": "review: no (gap counts dishonest, false brightness line)",
+  "enqueued_at": 1797082905.8579576
+ },
+ {
+  "job_id": "TLDR-0842",
+  "author": "ravi",
+  "files": [
+   "context/B054.md",
+   "context/B056.md",
+   "context/B057.md",
+   "jobs/ctx/3211.md",
+   "jobs/ctx/3212.md",
+   "jobs/ctx/3213.md",
+   "jobs/ctx/3214.md",
+   "jobs/ctx/6054.md",
+   "jobs/ctx/6055.md",
+   "jobs/ctx/6056.md"
+  ],
+  "lines_added": 77,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B054.md": [
+    62575,
+    63037
+   ],
+   "B056.md": [
+    71299,
+    71666
+   ],
+   "B057.md": [
+    70958,
+    71216
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "B054/B056/B057 plan-ready: 4 gap lines closed sourced, LAYER 3211-3214 pending, row 6056 picture",
+  "enqueued_at": 1797083110.6013927
+ },
+ {
+  "job_id": "SYNC-MERGE-0846",
+  "author": "ravi",
+  "files": [
+   "context/B076.md",
+   "jobs/ctx/0312.md",
+   "jobs/ctx/0314.md",
+   "jobs/ctx/0315.md",
+   "jobs/ctx/0317.md",
+   "jobs/ctx/0319.md",
+   "jobs/ctx/0320.md",
+   "jobs/ctx/2305.md",
+   "jobs/ctx/3331.md",
+   "jobs/ctx/3332.md",
+   "jobs/ctx/6047.md",
+   "jobs/ctx/6048.md",
+   "jobs/ctx/6052.md",
+   "jobs/ctx/6417.md",
+   "jobs/ctx/6497.md",
+   "jobs/ctx/6498.md",
+   "jobs/ctx/6502.md",
+   "jobs/ctx/6509.md",
+   "jobs/ctx/6510.md",
+   "jobs/ctx/6511.md",
+   "jobs/ctx/6512.md",
+   "jobs/ctx/6513.md",
+   "jobs/ctx/6514.md",
+   "jobs/ctx/6515.md",
+   "jobs/ctx/6521.md",
+   "jobs/ctx/6522.md",
+   "jobs/ctx/6523.md",
+   "jobs/ctx/6524.md",
+   "jobs/ctx/6547.md",
+   "jobs/ctx/6548.md",
+   "jobs/ctx/6549.md",
+   "jobs/ctx/6550.md",
+   "jobs/ctx/6551.md",
+   "jobs/ctx/6552.md",
+   "jobs/ctx/6553.md",
+   "jobs/ctx/6554.md",
+   "jobs/ctx/6555.md",
+   "jobs/ctx/6556.md",
+   "jobs/ctx/6557.md",
+   "jobs/ctx/6558.md",
+   "jobs/ctx/6559.md",
+   "jobs/ctx/6560.md",
+   "jobs/ctx/6561.md",
+   "jobs/ctx/6562.md",
+   "jobs/ctx/6563.md",
+   "jobs/ctx/6564.md",
+   "jobs/ctx/6565.md",
+   "jobs/ctx/6566.md"
+  ],
+  "lines_added": 178,
+  "lines_removed": 57,
+  "beat_bytes": {
+   "B076.md": [
+    91993,
+    93689
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 48 files (branch+local merged / newest job state)"
+ }
+]
