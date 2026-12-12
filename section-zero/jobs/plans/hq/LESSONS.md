@@ -1165,3 +1165,6 @@ HAND1820 redo B094c>B094d: depth fan collapses to semi-origin dots then one soli
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Ravi | applied (author; B045.md gaps[2] closed do-not-copy) | 02:00 |
+
+## L-096
+5165 TX-B041: TX keep verdict must land as ## TX in beat file; prior claims had 0 TX lines. Keep question when next beat names the pair — naming early spoils reveal/duplicates. Direct-token only, never connector/Allow card.
