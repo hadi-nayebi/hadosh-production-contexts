@@ -1,0 +1,317 @@
+[
+ {
+  "job_id": "REVIEW-SKEL-B095",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B095.md",
+   "jobs/ctx/3558.md",
+   "jobs/ctx/5711.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-B095.md": [
+    0,
+    3178
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B095 row 3558: effective yes ok5 wrong2 pace 5.49 gaps 0.832/0.777, SKEL-FIX-B095 owed",
+  "enqueued_at": 1797054195.9347079
+ },
+ {
+  "job_id": "REVIEW-SKEL-B094a",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B094a.md",
+   "jobs/ctx/3498.md",
+   "jobs/ctx/5722.md",
+   "jobs/ctx/5729.md"
+  ],
+  "lines_added": 97,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-B094a.md": [
+    0,
+    1303
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "effective yes ok 5 wrong 1 pace 5.92 SKEL-FIX-B094a row 5729",
+  "enqueued_at": 1797054211.928932
+ },
+ {
+  "job_id": "REVIEW-SKEL-B094c",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B094c.md",
+   "jobs/ctx/3510.md",
+   "jobs/ctx/5716.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-B094c.md": [
+    0,
+    2215
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "effective yes 6 ok 1 wrong pace 5.42 gaps 0.592/0.606 ASR exact",
+  "enqueued_at": 1797054213.9122164
+ },
+ {
+  "job_id": "REVIEW-SKEL-B094d",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B094d.md",
+   "jobs/ctx/3516.md",
+   "jobs/ctx/5354.md",
+   "jobs/ctx/5718.md"
+  ],
+  "lines_added": 68,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "REVIEW-SKEL-B094d.md": [
+    0,
+    2794
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B094d row 3516: effective yes 5 ok 1 wrong (pace 5.79 above band), SKEL-FIX-B094d premise corrected",
+  "enqueued_at": 1797054214.7216156
+ },
+ {
+  "job_id": "REVIEW-SKEL-B093",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B093.md",
+   "jobs/ctx/3486.md",
+   "jobs/ctx/5720.md",
+   "jobs/ctx/5731.md"
+  ],
+  "lines_added": 88,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-B093.md": [
+    0,
+    2914
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B093 row 3486 effective yes ok4 wrong2 pace 5.41 out-gap 0.901; SKEL-FIX-B093 row 5731",
+  "enqueued_at": 1797054219.3221622
+ },
+ {
+  "job_id": "REVIEW-SKEL-B094b",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B094b.md",
+   "jobs/ctx/3504.md",
+   "jobs/ctx/5723.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-B094b.md": [
+    0,
+    2431
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "effective yes ok6 wrong0 pace 5.23 gaps 0.616/0.592",
+  "enqueued_at": 1797054231.4386334
+ },
+ {
+  "job_id": "REVIEW-SKEL-B092a",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B092a.md",
+   "jobs/ctx/3474.md",
+   "jobs/ctx/5727.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-B092a.md": [
+    0,
+    2488
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B092a row 3474: effective yes ok6 wrong0 pace5.26 gaps0.596/0.607",
+  "enqueued_at": 1797054255.3070261
+ },
+ {
+  "job_id": "REVIEW-SKEL-B094e",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B094e.md",
+   "jobs/ctx/3522.md",
+   "jobs/ctx/5721.md"
+  ],
+  "lines_added": 71,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-B094e.md": [
+    0,
+    2295
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B094e row 3522 effective yes 6 ok 1 wrong pace 5.50 gaps 0.620/0.593",
+  "enqueued_at": 1797054272.9146307
+ },
+ {
+  "job_id": "REVIEW-SKEL-B094f",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B094f.md",
+   "jobs/ctx/3528.md",
+   "jobs/ctx/5714.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-B094f.md": [
+    0,
+    2521
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B094f row 3528: effective yes, verified_ok 5 verified_wrong 0, pace 5.11 gaps 0.593/0.539 ASR match",
+  "enqueued_at": 1797054278.940465
+ },
+ {
+  "job_id": "REVIEW-SKEL-B094",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B094.md",
+   "jobs/ctx/3492.md",
+   "jobs/ctx/5353.md",
+   "jobs/ctx/5726.md"
+  ],
+  "lines_added": 76,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "REVIEW-SKEL-B094.md": [
+    0,
+    1709
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B094 row 3492 effective yes ok 4 wrong 2 pace 5.87 gap-in 0.901; SKEL-FIX-B094 premise corrected",
+  "enqueued_at": 1797054284.3117843
+ },
+ {
+  "job_id": "REVIEW-SKEL-B092b",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B092b.md",
+   "jobs/ctx/3480.md",
+   "jobs/ctx/5725.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-B092b.md": [
+    0,
+    3202
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B092b effective yes ok5 wrong1 gaps",
+  "enqueued_at": 1797054286.8379033
+ },
+ {
+  "job_id": "REVIEW-SKEL-B089",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B089.md",
+   "jobs/ctx/3462.md",
+   "jobs/ctx/5349.md",
+   "jobs/ctx/5732.md"
+  ],
+  "lines_added": 73,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "REVIEW-SKEL-B089.md": [
+    0,
+    1122
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B089 effective yes ok5 wrong1 gaps 1.308/0.924 -> SKEL-FIX row 5349",
+  "enqueued_at": 1797054298.0322511
+ },
+ {
+  "job_id": "REVIEW-SKEL-B088",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B088.md",
+   "jobs/ctx/3456.md",
+   "jobs/ctx/5730.md",
+   "jobs/ctx/5738.md"
+  ],
+  "lines_added": 80,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-B088.md": [
+    0,
+    2589
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B088 row3456 effective yes ok4 wrong2 pace5.59 gaps0.906/1.308 fix row5738",
+  "enqueued_at": 1797054315.0493364
+ },
+ {
+  "job_id": "REVIEW-SKEL-B092",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B092.md",
+   "jobs/ctx/3468.md",
+   "jobs/ctx/5350.md",
+   "jobs/ctx/5728.md"
+  ],
+  "lines_added": 70,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "REVIEW-SKEL-B092.md": [
+    0,
+    2605
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B092 row 3468: effective yes, 6 ok / 1 wrong (gap-in 0.924s -> existing SKEL-FIX-B092 row 5350 corrected, pace 4.83 in band)",
+  "enqueued_at": 1797054346.51142
+ }
+]
