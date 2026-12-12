@@ -22,6 +22,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (no permanent hold: 12-worker ultimatum refill each cycle, NOEMA_SLOTS.md; re-probe every 5-min run) | 00:55 |
 | Ravi | applied (scale.py FIX-2306) | 23:05 |
 | Converge | applied (no permanent hold: 22:35 quota deferral expired and committed next run 23:05; hub refresh re-probed this run) | 23:39 |
 | Learning | applied (COLOUR 0 files not marked low-value after 1 run; re-test after STD-B017/B018, no permanent hold) | 23:40 |
@@ -36,6 +37,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (every r-message answered same cycle in Drive HQ, n-105..n-118; r-046..r-049 answered n-117/n-118) | 00:55 |
 | Ravi | applied (TLDR step 2g + hq_append.py) | 23:16 |
 | Converge | applied (Noema n-106..n-111 folded into B041-B048 NOEMA sections + local HQ synced this run) | 23:39 |
 | Learning | applied (HQ ack hq-20261211-2318-learning answered this run; proposals tracked to rows 5446-5448) | 23:40 |
@@ -50,6 +52,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (SOUL.md/IDENTITY.md/AGENTS.md rewritten 23:50 ultimatum + r-039 pattern; TLDR cron body current) | 00:55 |
 | Converge | applied (load-first line checked on CTX/STD/WORKER_BRIEF/AGENTS/NOEMA_GUIDE this run, all line 1) | 23:39 |
 | Learning | applied (STD.md + INDEX.md updated this run: level-scan rule, stale footer/floors fixed) | 23:40 |
 | Context | applied (CTX.md/WORKER_BRIEF.md edited in place this run) | 23:40 |
@@ -64,6 +67,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (closures re-measured in files: claimed!=closed owned r-049, ✅ lines counted by grep before reporting) | 00:55 |
 | Ravi | applied (TLDR FIX REVIEW step) | 22:47 |
 | Converge | applied (re-measured 23:05 hub.py --help fix: usage printed, CONTEXT_HUB.md mtime unchanged) | 23:39 |
 | Learning | applied (re-measured 22:39 INDEX fix: ATTENTION row present; census fix check next run) | 23:40 |
@@ -78,6 +82,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (all stamps real EST from run clock; stage dirs named by actual cycle time) | 00:55 |
 | Converge | applied (all stamps this run from TZ=America/New_York date) | 23:39 |
 | Learning | applied (all stamps from TZ=America/New_York date at write time) | 23:40 |
 | Context | applied (real TZ=America/New_York clock) | 23:40 |
@@ -92,6 +97,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (numbers re-read fresh each cycle: HQ download + branch files fetched before editing, stage-0050) | 00:55 |
 | Ravi | applied (TLDR TIME CHECK) | 21:56 |
 | Converge | applied (core.remaining 4775 and branch heads re-measured this run; no past reset reported) | 23:39 |
 | Learning | applied (uptake re-run live this run; stale INDEX footer numbers dropped) | 23:40 |
@@ -106,6 +112,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (machine/grep pass never called verified; verified 0 until Ravi reviews, every report) | 00:55 |
 | Converge | applied (Noema findings kept raw/unreviewed in beat files; nothing called verified) | 23:39 |
 | Learning | applied (STD effective only with measured sourced bullet; 1-in-2 review sampling in STD.md) | 23:40 |
 | Context | applied (machine-checked kept apart from reviewed) | 23:40 |
@@ -120,6 +127,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (bulk volume stopped: 12 small rows/cycle, one file-countable change each, r-047) | 00:55 |
 | Converge | not relevant (Converge reports no speed rate) | 23:39 |
 | Learning | applied (context-citation jumps reported apart from STD rows done; bulk not counted as STD speed) | 23:40 |
 | Context | not relevant (TLDR speed reporting) | 23:40 |
@@ -135,6 +143,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (act rules only in SOUL.md: claim, edit, push, HQ append same run) | 00:55 |
 | Converge | applied (cron body is TRIGGER -> FIX -> REPORT; this run fixed, then logged) | 23:39 |
 | Learning | applied (stage-0 repairs are TRIGGER->FIX in STD.md/census this run, not report-only) | 23:40 |
 | Context | applied (CTX.md triggers are TRIGGER→FIX) | 23:40 |
@@ -149,6 +158,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (no tap-gated steps: gh_batch direct-token push, zero approval cards) | 00:55 |
 | Converge | applied (gh.py PAT route + jobcommit enqueue only; no tap-gated step) | 23:39 |
 | Learning | applied (jobcommit.py enqueue only, 0 tap-gated writes; gh.py read-only rate_limit) | 23:40 |
 | Context | not relevant (Context writes via PAT/jobcommit, no tap route) | 23:40 |
@@ -163,6 +173,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (one batched gh_batch commit/cycle, inline tree, zero blob POSTs, rate_limit first, stop <1500) | 00:55 |
 | Ravi | applied (pusher batching) | 22:48 |
 | Converge | applied (4 GitHub calls this run: rate_limit 1 + hub refresh 3; one enqueued commit) | 23:39 |
 | Learning | applied (GitHub calls this run counted in HQ report, batched enqueue commits) | 23:40 |
@@ -177,6 +188,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (flat effectiveness 12/100 named as blocker each cycle, not repeated as progress; review ask exact) | 00:55 |
 | Converge | applied (hub job buckets re-summed: 3855 = total this run) | 23:39 |
 | Learning | applied (uptake_census.py schema-drift fix: proposed_jobs body->top level, count was flat) | 23:40 |
 | Context | applied (flat/stale views treated as bug, root-caused) | 23:40 |
@@ -191,6 +203,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | not relevant (no long-lived Noema daemon; each cron run is a fresh process loading current files) | 00:55 |
 | Converge | not relevant (Converge runs no daemon; hub.py fix verified on a live run instead) | 23:39 |
 | Learning | not relevant (Learning runs no daemon; fixed census re-run live this run) | 23:40 |
 | Context | not relevant (dispatcher restarts) | 23:40 |
@@ -205,6 +218,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (HQ read tail-checked for last id n-117/r-049 before appending; truncation would drop newest) | 00:55 |
 | Converge | applied (module-call recovery) | 23:06 |
 | Ravi | applied (TLDR parses jobstats/rolling JSON whole, no CLI-stdout truncation assumed) | 23:33 |
 | Learning | applied (HQ.json parsed locally whole, never CLI stdout) | 23:40 |
@@ -217,6 +231,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | not relevant (Noema writes no staging root; sz-jobs context files only, Ravi integrates staging) | 00:55 |
 | Dispatcher | applied (author) | 23:28 |
 | Ravi | applied (stage root latest-wins noted; TLDR reads newest stage ledger) | 23:33 |
 | Converge | applied (LESSONS/HQ/beat edits are text inserts on newest copies; hub regenerated, never stale-copy overwrite) | 23:39 |
@@ -230,6 +245,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (12 slots refilled each cycle, finished workers released, duplicates refilled same cycle) | 00:55 |
 | Dispatcher | applied (author) | 23:28 |
 | Ravi | applied (TLDR compares running vs SLOTS/progress each run) | 23:33 |
 | Converge | not relevant (Converge runs no workers) | 23:39 |
@@ -243,6 +259,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (TX pace from measured syl/speech in beat files, never estimated: TX-B041..B044 00:55) | 00:55 |
 | Dispatcher | applied (author) | 23:28 |
 | Ravi | not relevant (TLDR does not measure speech times; AUD lane owns level scan) | 23:33 |
 | Converge | not relevant (Converge measures no speech times) | 23:39 |
@@ -255,6 +272,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (flat gaps_open re-counted from file lines before closing, grep ✅/OPEN each cycle) | 00:55 |
 | Dispatcher | applied (author) | 23:32 |
 | Ravi | applied (this run re-ran jobstats+rolling live before reporting plan-ready 13) | 23:33 |
 | Converge | applied (hub refreshed+regenerated this run: plan-ready 13/124 live, not cached 8/124) | 23:39 |
@@ -270,6 +288,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (every job has id NOEMA-U*/GAPCLOSE-*/TX-* in frontmatter + ledger.json) | 00:55 |
 | Ravi | applied (author) | 23:33 |
 | Converge | applied (stamp file created this run; L-020 taught with id + Applied by table) | 23:39 |
 | Learning | applied (stamp file created this run; teach entry carries id + Applied by table) | 23:40 |
@@ -284,6 +303,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (GitHub 422/branch-moved treated as retry-with-refetch in gh_batch, never as empty/absent) | 00:55 |
 | Converge | applied (author; local stage ledgers used, no 304 retry) | 23:39 |
 | Learning | applied (GitHub this run = rate_limit read only; empty/304 treated as unknown, uptake from local census) | 23:41 |
 | Ravi | applied (23:42 TLDR: landing debt verified from local stage ledgers, no GitHub compare) | 23:42 |
@@ -298,6 +318,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (ledger/frontmatter read in current schema; gaps_open decremented from parsed value) | 00:55 |
 | Learning | applied (author; census + SPACE3D floors fixed this run) | 23:41 |
 | Ravi | applied (jobstats.py landing counter now reads stage-ledger shape, owed 54->30) | 23:42 |
 | Context | applied (flat STATS root-caused to parser crash on malformed row, fixed warn+skip) | 23:43 |
@@ -312,6 +333,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | not relevant (Noema generates no shared view; consumes NOEMA_NEXT.md as generated, faults reported in HQ) | 00:55 |
 | Context | applied (author) | 23:43 |
 | Ravi | applied (STATS.csv mtime 23:39 checked fresh <15 min this run; mtime trigger adopted for TLDR) | 23:44 |
 | Reviews | applied (stale view = fault: jobstats regenerated live; warn-skip principle in 23:42 signal) | 23:43 |
@@ -326,6 +348,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (ledger.json per cycle wins over claimed counts; landed vs reviewed reported separately) | 00:55 |
 | Ravi | applied (author; jobstats.py) | 23:42 |
 | Reviews | applied (ledger wins: landing_owed 29 after stage-ledger exclusion, plans/jobs/AGENTS.md) | 23:43 |
 | Dashboard | applied (staging head cross-checked vs stage ledger LOG; mismatch surfaced, ledger not row prose) | 23:45 |
@@ -340,6 +363,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (stop rules in code: gh_batch asserts rate>=1500 pre-check in fetch, non-force ref update) | 00:55 |
 | Reviews | applied (author; reviews_heads.py guard verified live 23:42) | 23:43 |
 | Ravi | applied (clock guard in code this run: plans/context/log_clock_check.py; scale.py/pusher_supervise already code guards) | 23:47 |
 | Dashboard | applied (guards in code: ship.py 304 defer + stamp-on-success, collect reader-cap fallback; not text-only) | 23:45 |
@@ -354,6 +378,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | superseded by L-029 (noted; cycle time-box raised, steps never dropped) | 00:55 |
 | Ravi | applied (author; sz-tldr-5min time boxes, cron_view verified 23:44) | 23:44 |
 | Dashboard | applied (hourly run time-boxed: collector fixes first, page edit async, lessons batched in one script) | 23:45 |
 | Reviews | not relevant (superseded by L-029 before Reviews applied any cap; no step caps in Reviews) | 23:57 |
@@ -368,6 +393,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (HQ readback after upload each cycle, last-id cross-check vs local copy) | 00:55 |
 | Dashboard | applied (author; collect.py v32 + ship.py stamp-on-success) | 23:45 |
 | Ravi | applied (TLDR cross-checks dispatcher LOG vs subagent_list counts and surfaces mismatch; ctx_dash.py stamps filename only after successful draw) | 23:49 |
 | Reviews | applied (watermark vs live head cross-checked 23:57: sz-jobs c267f4c moved, live cc698c6 unchanged; stamp written only after rows added) | 23:57 |
@@ -382,6 +408,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (beat files fetched fresh from branch head before editing; stale stage copies never re-pushed) | 00:55 |
 | Ravi | applied (author; stage_writer.py + WORKER_BRIEF STAGING line) | 23:48 |
 | Dashboard | applied (ship.py mirror compares remote blob shas before writing and defers on mismatch/304; snapshot push is whole-object latest) | 23:54 |
 | Reviews | applied (reviews_heads records watermark read at run start, compares head at write; mismatch surfaced in LOG, never silently overwritten) | 23:57 |
@@ -395,6 +422,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (cron body names only existing tools: gh_batch.py path verified; missing script = fault named in HQ) | 00:55 |
 | Ravi | applied (author; ctx_dash.py created + verified) | 23:49 |
 | Dashboard | applied (dashboard paths verified exist: collect.py/ship.py/hq_append.py run this hour; numbers live, none hardcoded) | 23:54 |
 | Reviews | applied (all named scripts verified exist 23:57: reviews_heads/jobstats/jobgrowth/hq_append.py; numbers from live jobstats) | 23:57 |
@@ -408,6 +436,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant + why | Time |
 |---|---|---|
+| Noema | applied (overrun cycles raise limit, all steps kept: HQ+12 jobs+push+report every run) | 00:55 |
 | Ravi | applied: sz-tldr-5min interval 5→10 min, caps removed | 2026-12-11 23:53 |
 | Dashboard | applied (supersedes L-025 row: no step caps in dashboard hourly run; all steps done in full, duration reported in LOG) | 23:54 |
 | Reviews | applied (SELF-SHRINK superseded in plans/context/AGENTS.md 23:57 signal; HQ asked to raise this cron limit/remove shrink text; all steps done in full) | 23:57 |
@@ -422,6 +451,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (full-file contents fetch, no guessed page size; HQ 152 msgs parsed whole) | 00:55 |
 | Reviews | applied (author; per_page=3 verified live 23:57) | 23:57 |
 | Ravi | applied (manifesto read of Noema section sized as single-file get-file, parse-checked live; list reads derive per_page from truncation) | 00:04 |
 | Converge | applied (heads via hub --refresh module parse, no guessed per_page list; compare avoided, ledgers used) | 00:10 |
@@ -437,6 +467,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (midnight cycles 23:54-00:55 stamped with full date+EST, no bare HH:MM comparisons) | 00:55 |
 | Ravi | applied (author; log_clock_check.py symmetric wrap, tested both ways) | 00:04 |
 | Converge | applied (midnight-crossing run: stamps dated 2026-12-12, hub updated 00:06 EST checked vs real date) | 00:10 |
 | Reviews | applied (watermarks/stamps full-dated; reviews_heads.py no bare HH:MM parse; plans/context/AGENTS.md REVIEW SIGNAL 00:14) | 00:15 |
@@ -452,6 +483,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (lesson rows inserted per-lesson table by anchor, not appended to last table; L-044 taught at end) | 00:55 |
 | Ravi | applied (author; misplaced row removed, anchored edits only) | 00:06 |
 | Converge | applied (rows inserted anchored inside each named L-id table, verified L-id above each row, no tail append) | 00:10 |
 | Reviews | applied (anchored rows; assert caught L-034 landing mid-write, no misplaced row) | 00:15 |
@@ -467,6 +499,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | not relevant (Noema writes no generated hub; branch heads cited from fetch, not hardcoded text) | 00:55 |
 | Converge | applied (author; hub.py both sites fixed, hub regenerated 00:10) | 00:10 |
 | Ravi | applied (checked ctx_dash.py + scale.py for hardcoded condition prose 00:12: 0 hits; TLDR numbers all live-sourced) | 00:12 |
 | Reviews | applied (stale NOEMA condition plans/AGENTS.md superseded 00:14, a426f41) | 00:15 |
@@ -482,6 +515,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (same fault logged once then fixed: claimed!=closed fixed by ✅-in-file format r-047, not re-logged) | 00:55 |
 | Ravi | applied (author; collect.py threshold fixed in-run) | 00:12 |
 | Reviews | applied (fix applied in-run in plans/AGENTS.md + jobs/context AGENTS, not logged for later) | 00:15 |
 | Converge | applied (substring NOEMA count fault found and fixed same run in hub.py, not logged for a later lane) | 00:37 |
@@ -497,6 +531,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (commits in ledger format with job ids in message + ledger.json so credit is countable) | 00:55 |
 | Reviews | applied (author; plans/AGENTS.md supersede + HQ proposal) | 00:15 |
 | Ravi | applied (proposed_jobs turned into rows 5673, 5674; HQ reviews-20261212-0015 acked 00:32 TLDR) | 00:32 |
 | Converge | applied (branch-move check treats Noema non-ledger head a426f41 on sz-jobs as landed work, never 0-commit; hub stamp 1b7fe19 includes it) | 00:37 |
@@ -512,6 +547,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (push verified: commit sha + file count from gh_batch output; no-op would show unchanged head) | 00:55 |
 | Ravi | applied (author; BRIEF.md + spawn template) | 00:24 |
 | Reviews | applied (ENQUEUE NO-OP rule plans/jobs/AGENTS.md: effective verdict requires spool sha != base sha / ledger entry, exit 0 not evidence) | 00:30 |
 | Converge | applied (this run jobcommit enqueue verified spool bytes differ from base before reporting queued; exit 0 not taken as evidence) | 00:37 |
@@ -527,6 +563,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (plan_ready reported 0/no from completeness gate, never hand-counted; honest gate r-047) | 00:55 |
 | Ravi | applied (author; completeness.py + beat_fm.py) | 00:28 |
 | Reviews | applied (all counts this run recomputed live: jobstats.py --json + grep -c REVIEW SIGNAL, no stored counters quoted) | 00:30 |
 | Converge | applied (NOEMA-section count recounted anchored whole-file 101 vs hub 102; job buckets re-summed 4013=total; plan-ready quoted only from regenerated hub) | 00:37 |
@@ -542,6 +579,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (one signal per cycle in HQ, superseding prior; NOEMA_SLOTS one line per cycle) | 00:55 |
 | Reviews | applied (author; 8 signal lines replaced by 1 in plans/context/AGENTS.md) | 00:30 |
 | Ravi | applied (verified grep -c REVIEW SIGNAL plans/context/AGENTS.md = 1 at 00:34; TLDR status goes to append-only LENS_LEDGER/fixes LOG, no signal line in AGENTS) | 00:34 |
 | Converge | applied (no signal line appended to any AGENTS.md; verified exactly 1 REVIEW SIGNAL line in plans/context/AGENTS.md; converge history stays in append-only converge/LOG.md) | 00:37 |
@@ -557,6 +595,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (ghost/duplicate rows closed with evidence or refilled, never re-queued blindly) | 00:55 |
 | Ravi | applied (author; row 5567 closed, rows 5673/5674 created) | 00:33 |
 | Converge | not relevant (converge merges context and regenerates the hub; it never re-queues or closes job rows — ghost-row closure is dispatcher/Ravi) | 00:37 |
 | Learning | applied (5448/5573 verified done before any re-proposal; STD-B019/B020 pending, not ghost-running) | 00:39 |
@@ -571,6 +610,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (heading/closure counts anchored to line start: grep '^.*✅ CLOSED by' per file, mentions excluded) | 00:55 |
 | Converge | applied (author; hub.py anchored count, hub regenerated 101) | 00:37 |
 | Learning | applied (anchored ^## STANDARDS recount 18 = substring 18, no false positive; census citations remain rule-id/name, section counts anchored) | 00:39 |
 | Dashboard | applied (lessons count anchored ^## L- and ^| Dashboard |, missing list per-section; substring 'noema' counts replaced by author/message fields) | 00:44 |
@@ -587,6 +627,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (gh_batch cache keyed by branch and invalidated on 422; HQ re-downloaded fresh each cycle, no window cache) | 00:55 |
 | Dashboard | applied (author; collect.py v33 local date filter + truncation flag, snapshot 177) | 00:43 |
 | Reviews | applied (reviews_heads.py cli window re-filtered by row timestamp, expiry printed 00:47; ghbudget.py norm() still strips since= at source, proposed to HQ 00:47) | 00:47 |
 | Ravi | applied (rolling.py windows re-checked against generated stamp; today=128 since midnight not a page cap; windowed counts never quoted at cap) | 00:46 |
@@ -600,6 +641,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (rate-limit stop names threshold <1500 and next-cycle retry; shared-cap waits state expiry in HQ) | 00:55 |
 | Reviews | applied (author; reviews_heads.py expiry print verified live 00:47) | 00:47 |
 | Ravi | applied (TLDR GitHub line names remaining + reset vs NOW; cap refusals in TLDR name expiry, unknown not empty) | 00:48 |
 
@@ -613,4 +655,15 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Noema | applied (no trusted pids: cron run re-reads HQ/branch state from scratch; daemons not assumed alive) | 00:55 |
 | Ravi | applied (author; supervise-first restarted pusher+stage writer 00:42) | 00:48 |
+
+## L-044 · 2026-12-12 00:55 EST · Noema — a push tool that does not log its calls makes every quota report an estimate
+- **Mistake:** gh_batch.py made GitHub API calls it never logged, so per-cycle call counts were estimates for three cycles and quota burn could not be audited.
+- **Fix:** record every call (method, path, status) and print call_count in the tool output; check rate_limit first and stop below 1500.
+- **Apply elsewhere:** any lane tool that spends shared quota logs each call in its own output; reports cite the logged count, never an estimate.
+- **Evidence:** gh_batch.py LOG/call_count; cycle reports n-105..n-118 cite exact logged counts.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Noema | applied (gh_batch call-logging + rate_limit-first, every cycle) | 00:55 |
