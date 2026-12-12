@@ -107,14 +107,19 @@ def fmval(t, k):
     m = re.search(rf'^{k}: ?"?([^"\n]*)', t, re.M); return m.group(1).strip() if m else ''
 
 
+BRC = {}   # FIX-2136: head/tree/rem cached between cycles of one loop process
+
+
 def read_branch(api):
     code, ref = api('GET', R + '/git/ref/heads/' + BR)
     if code != 200: raise Stop(f'cannot read ref ({code})')
     head = ref['object']['sha']
+    if BRC.get('head') == head: return head, BRC['tree'], BRC['rem']
     code, c = api('GET', R + '/git/commits/' + head)
     code, t = api('GET', R + '/git/trees/' + c['tree']['sha'] + '?recursive=1')
     if code != 200 or t.get('truncated'): raise Stop('tree read failed or truncated')
     rem = {e['path']: e['sha'] for e in t['tree'] if e['type'] == 'blob' and e['path'].startswith(PRE)}
+    BRC.update(head=head, tree=c['tree']['sha'], rem=rem)
     return head, c['tree']['sha'], rem
 
 
@@ -172,7 +177,8 @@ def build_commit(api, parent, tree, rem, job_id, msgs, author, rels, overlay):
         if cur_sha == blob_sha(data): continue
         try: txt = data.decode()
         except UnicodeDecodeError: continue
-        old = cur if cur is not None else (cache_get(api, cur_sha) if (rel.startswith('context/') and rel.endswith('.md')) else (open(CACHE + cur_sha, 'rb').read() if cur_sha and os.path.exists(CACHE + cur_sha) else None))
+        # FIX-2136: never GET blobs back for line counts (150 GETs/12 min); local cache or nothing
+        old = cur if cur is not None else (open(CACHE + cur_sha, 'rb').read() if cur_sha and os.path.exists(CACHE + cur_sha) else None)
         a, d = counts(old, data) if old is not None else (txt.count('\n'), 0) if cur_sha is None else (0, 0)
         ta += a; td += d; names.append(os.path.basename(rel)); ledger_files.append([rp, a, d])
         if rel.startswith('context/') and rel.endswith('.md'):
@@ -245,6 +251,13 @@ def cycle():
         msg = f'PAUSED remaining {remaining} < {FLOOR}, reset {datetime.datetime.fromtimestamp(reset, NY):%H:%M:%S} | queue {gitq.depth()}'
         log_line(msg); return msg
     api = API(st)
+    # FIX-2136: account-wide burn guard: if the token lost >1,250 calls in the last 15 min
+    # (other writers), slow to one cycle per 3 min so the pusher never adds to a spiral.
+    hist = [h for h in st.get('rem_hist', []) if h[0] > time.time() - 900] + [[time.time(), remaining]]
+    st['rem_hist'] = hist
+    if len(hist) > 1 and hist[0][1] - remaining > 1250 and time.time() - st.get('last_burn_cycle', 0) < 180:
+        save_state(st); return f'BURN-GUARD token fell {hist[0][1] - remaining} in 15 min; cycle skipped | queue {gitq.depth()}'
+    st['last_burn_cycle'] = time.time()
     entries, held = [], []
     for e in gitq.take_all():   # one commit per job at its end: hold entries of jobs still running
         jf = next((L + f for f in e.get('files', []) if f.startswith('jobs/ctx/')), None)
@@ -291,10 +304,36 @@ def cycle():
             code, res = api('PATCH', R + '/git/refs/heads/' + BR, {'sha': parent, 'force': False})
             if code == 200: break
             notes.append(f'non-FF ({code}) attempt {attempt + 1}')
-            code, ref = api('GET', R + '/git/ref/heads/' + BR)
-            new = ref['object']['sha']
-            merge_moved(api, head, new, groups)
-            head, tree, rem = read_branch(api)
+            # FIX-2136: another writer (Noema, direct route) moved the branch. Do NOT rebuild the
+            # whole chain (2 calls/job, discarded each time: 189 orphan commits 21:22-21:34).
+            # Keep the job-attributed chain and land it with ONE merge commit on the new head:
+            # 1 ref GET + 1 tree + 1 commit + 1 PATCH, any queue size.
+            ok = False
+            for _m in range(3):
+                code, ref = api('GET', R + '/git/ref/heads/' + BR)
+                new = ref['object']['sha']
+                merge_moved(api, head, new, groups)   # their job files first-claim-wins, others union-merged locally
+                code, nc = api('GET', R + '/git/commits/' + new)
+                items = []
+                for rp in sorted(overlay):
+                    lp = L + rp[len(PRE):]
+                    if not os.path.exists(lp): continue
+                    try: items.append({'path': rp, 'mode': '100644', 'type': 'blob', 'content': open(lp, 'rb').read().decode()})
+                    except UnicodeDecodeError: pass
+                code, mt = api('POST', R + '/git/trees', {'base_tree': nc['tree']['sha'], 'tree': items})
+                if code not in (200, 201): raise Stop(f'merge tree failed {code}')
+                ts = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+                who = {'name': SWEEP_NAME[0], 'email': SWEEP_NAME[1], 'date': ts}
+                code, mc = api('POST', R + '/git/commits', {'message': f'GITQ-MERGE land {len(made)} job commits on moved head {new[:7]}\n\npushed-by: gitq-pusher',
+                                                            'tree': mt['sha'], 'parents': [new, parent], 'author': who, 'committer': who})
+                if code not in (200, 201): raise Stop(f'merge commit failed {code}')
+                code, res = api('PATCH', R + '/git/refs/heads/' + BR, {'sha': mc['sha'], 'force': False})
+                if code == 200:
+                    BRC.clear(); ok = True; notes.append(f'landed via merge {mc["sha"][:7]}'); break
+                head, parent = new, mc['sha']
+            if ok: break
+            notes.append('merge landing failed 3x - entries back in queue')
+            gitq.put_back(entries); made = []; break
         else:
             gitq.put_back(entries); made = []
             notes.append('ref update failed twice - entries back in queue')
