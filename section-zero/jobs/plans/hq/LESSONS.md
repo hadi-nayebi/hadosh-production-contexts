@@ -926,3 +926,6 @@ HAND1793 B079a>B080: neighbour mismatch closes by decision in BOTH beat files (r
 
 ## L-081
 Review 1810 PASS ok4/wrong1 (stale absent-primary BLOCKED, cont-takes checked present — check asset_inventory row before repeating BLOCKED); HAND1811 B088>B089 neighbour gap closes by same-card decision in receiving beat, B089>B092 mismatch stays OPEN. Direct-token only, never connector push_files/Allow card.
+
+## L-082
+Review HAND1811 PASS ok5/wrong0; HAND1812 B089>B092 is mediated by cut B090/B091, never author direct transition across missing beat files. Direct-token only, never connector push_files/Allow card.
