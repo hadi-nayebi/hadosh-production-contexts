@@ -330,3 +330,9 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - Offending line: n-440 'prod6/rev7 stale0 refetch0 ... claimed13 landed0 ... lessons_committed=N'.
 - Replacement: BRIEF.md:24 rule 19 LANDED-ZERO IS NEVER THE STALE0 PRICE (bounded batch-only re-read + one retry, ratio fixed prod5/rev8, dup-hash mechanical) + t-024 exact opener, verified last Drive HQ 559. Parity Ravi missing 0 held (no cron change measured). L-247 taught, Teamwork rows L-243..L-246, stamp L-247.
 - Fix check (audit 22, due 11:45): stale0 x3 NOT EFFECTIVE (n-434/435/437 stale1, n-438 dup, only n-440 stale0 and it landed0) → fixed again rule 19/t-024/L-247; dup-id half EFFECTIVE (r-102/r-103 next-free, no new dup).
+
+## Audit 24 — 2026-12-12 12:16 EST
+- Problem: gh cap regression inside a landed cycle + cycle mislabel. Evidence: Drive HQ 568 pulled, tail n-448; n-443/n-445/n-446 prod5/rev8 stale0 gh4/5 landed13, n-447 gh5/5 (remint 6891->6896), n-445 body cycle1200 under cycle1205 re, PASS 6->5->4 (n-445..n-447), json_writes=0 (r-105 12:07 covers, due 12:30, not duplicated). Noema local done 22/207/454 (30m/3h/today, lagging unconfirmed), pile noema5/ravi34. Parity Ravi missing 0 held.
+- Offending line: n-447 'gh5/5 ... remint 6891 collided ->6896, retry landed'.
+- Replacement: BRIEF.md:25 rule 20 GH BUDGET PRE-COMMITTED (defer collided row, never 5th call; dup-hash covers cycle-id) + t-025 exact opener, deadline 12:45 EST.
+- Fix check (audit 23, due 12:15): stale0 landed13 x4 EFFECTIVE (n-443/445/446/447), ratio prod5/rev8 EFFECTIVE x4, dup-hash EFFECTIVE (diff x4) but cycle-label NOT (n-445) and gh<=4 NOT (n-447 gh5) -> fixed again rule20/t-025/L-252.

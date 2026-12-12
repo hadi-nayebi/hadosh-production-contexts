@@ -1,0 +1,253 @@
+[
+ {
+  "job_id": "CTX-HAND-B086e>B087",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-HAND-B086e>B087.md",
+   "jobs/ctx/1809.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-CTX-HAND-B086e>B087.md": [
+    0,
+    617
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-HAND-B086e>B087 (REV-1213)",
+  "enqueued_at": 1797095778.1459389
+ },
+ {
+  "job_id": "CTX-HAND-B092>B092a",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-HAND-B092>B092a.md",
+   "jobs/ctx/1813.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-CTX-HAND-B092>B092a.md": [
+    0,
+    568
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-HAND-B092>B092a (REV-1213)",
+  "enqueued_at": 1797095779.6318793
+ },
+ {
+  "job_id": "CTX-HAND-B092a>B092b",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-HAND-B092a>B092b.md",
+   "jobs/ctx/1814.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-CTX-HAND-B092a>B092b.md": [
+    0,
+    616
+   ]
+  },
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "review CTX-HAND-B092a>B092b (REV-1213)",
+  "enqueued_at": 1797095780.5368059
+ },
+ {
+  "job_id": "CTX-HAND-B092b>B093",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-HAND-B092b>B093.md",
+   "jobs/ctx/1815.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-CTX-HAND-B092b>B093.md": [
+    0,
+    591
+   ]
+  },
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "review CTX-HAND-B092b>B093 (REV-1213)",
+  "enqueued_at": 1797095781.5197682
+ },
+ {
+  "job_id": "CTX-HAND-B093>B094",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-HAND-B093>B094.md",
+   "jobs/ctx/1816.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-CTX-HAND-B093>B094.md": [
+    0,
+    585
+   ]
+  },
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "review CTX-HAND-B093>B094 (REV-1213)",
+  "enqueued_at": 1797095782.3217463
+ },
+ {
+  "job_id": "CTX-HAND-B094e>B094f",
+  "author": "ravi",
+  "files": [
+   "context/B094e.md",
+   "context/B094f.md",
+   "jobs/ctx/1822.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "B094e.md": [
+    63791,
+    76317
+   ],
+   "B094f.md": [
+    77448,
+    84466
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "handoff B094e>B094f",
+  "enqueued_at": 1797095800.0256007
+ },
+ {
+  "job_id": "STD-CANON-B081",
+  "author": "ravi",
+  "files": [
+   "context/B081.md",
+   "jobs/ctx/6897.md",
+   "jobs/ctx/6899.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B081.md": [
+    118884,
+    118920
+   ]
+  },
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "done: B081 9 bullets renamed std.* + ATOM 6899",
+  "enqueued_at": 1797095834.281568
+ },
+ {
+  "job_id": "STD-CANON-B082",
+  "author": "ravi",
+  "files": [
+   "context/B082.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6898.md",
+   "jobs/ctx/6900.md",
+   "knowledge/BREACHES.md",
+   "knowledge/UPTAKE.md",
+   "playbooks/STD.md"
+  ],
+  "lines_added": 125,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B082.md": [
+    100343,
+    100379
+   ]
+  },
+  "steps": [
+   "done/done: done: B082 9 bullets renamed std.* + ATOM 6900"
+  ],
+  "stage": "done",
+  "status": "done",
+  "what": "learning uptake lessons L-254 STD gate HQ report",
+  "enqueued_at": 1797095836.2382917
+ },
+ {
+  "job_id": "TLDR-1217",
+  "author": "ravi",
+  "files": [
+   "context/B086d.md",
+   "context/B092.md",
+   "context/B092a.md",
+   "jobs/ctx/6905.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B086d.md": [
+    72027,
+    76697
+   ],
+   "B092.md": [
+    118844,
+    122730
+   ],
+   "B092a.md": [
+    93778,
+    94225
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "close 3 gap lines B092a/B086d PLAN decides outside sources, B092a plan-ready",
+  "enqueued_at": 1797095900.0373588
+ },
+ {
+  "job_id": "SYNC-MERGE-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1805.md",
+   "jobs/ctx/1807.md",
+   "jobs/ctx/6757.md",
+   "jobs/ctx/6869.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1218",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/WORKER_BRIEF.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "WORKER_BRIEF.md": [
+    17477,
+    17891
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

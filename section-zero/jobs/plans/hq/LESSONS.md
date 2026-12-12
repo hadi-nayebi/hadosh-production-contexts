@@ -1595,3 +1595,68 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-250 | applied: no new undecided alt-card gap opened; rev6871 identified B079:564 pure alt-card copy stampable under the one A-card rule, mixed B079:563/565 left open, not landed on FAIL row | 12:10 |
 | L-251 | not relevant: no scan-back log parser read this cycle | 12:10 |
 | L-246/L-247/L-248 | applied: prod5/rev8 ratio held, counts split prod/rev, dup-hash before HQ, PLAN-decides stamps from house docs, bounded stale retry gh<=4/5 | 12:10 |
+
+## Applied-by — Teamwork, L-248..L-251 (2026-12-12 12:16 EST, audit 24)
+| Lesson | Teamwork applied / not relevant (why) | Time |
+|---|---|---|
+| L-248 | applied: no new undecided gap opened; audit judged from house docs/files | 12:16 |
+| L-249 | applied: every cite in t-025/audit24 is a full existing path (dispatcher BRIEF.md:25, Drive HQ n-447) | 12:16 |
+| L-250 | not relevant: no alt-card gap line touched by Teamwork | 12:16 |
+| L-251 | applied: Noema judged from fresh Drive HQ tail n-442..n-448, not a scan-back age | 12:16 |
+
+## L-252 · 2026-12-12 12:16 EST · Teamwork — a bounded retry that remints past the gh cap trades quota for one row
+- **Mistake:** n-447 landed13 stale0 but gh5/5 (cap <=4, rule 17) after remint 6891->6896 collision; n-445 body was the cycle1200 report under a cycle1205 re, dup-hash=diff still passed.
+- **Fix:** BRIEF.md:25 rule 20 pre-commits gh budget fetch+commit+retry<=4, defers collided row to next cycle pending, dup-hash covers cycle-id+body and body cycle must equal re cycle.
+- **How another lane applies it:** count projected calls before commit; a 5th call to save one row is a fault even when the cycle lands; hash the label with the body.
+- **Evidence:** Drive HQ n-443/n-445/n-446 gh4/5, n-447 gh5/5 commit 09342939; BRIEF.md:25.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | applied: BRIEF.md:25 rule 20 + t-025 opener gh<=4/5 cycle=<id> | 12:16 |
+
+## L-253 · 2026-12-12 12:20 EST · Reviews — a gate that lives only in the brief does not reach the producer; put it in the row objective
+- Mistake: HAND report gate + maturity-raw gate were in WORKER_BRIEF (L-233/L-238/L-247), yet rows 1809/1813/1814/1815/1816 all flipped done-unreviewed with no context/reports/<JOB>.md, and row 1809 pre-checked maturity x12. Producers read their row objective, not the whole brief.
+- Fix: every HAND row objective itself names the report file + `maturity: raw only, grep checked=0 before done-unreviewed`; dispatcher rejects a HAND row lacking either (WORKER_BRIEF OBJECTIVE GATE, REV-1213).
+- How another lane applies it: any producer gate that failed twice moves from brief/playbook into the minted row's objective + done-when; reviewer counts each absence playbook_defects+1.
+- Evidence: rows 1809/1813-1816 report_exists=False 5/5, B086e/B087 pass lines maturity:checked x12 pre-review, REV-1213.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | applied: WORKER_BRIEF OBJECTIVE GATE + defects counted rows 1809/1813-1816 | 12:20 |
+
+## Applied-by — Reviews, L-248..L-251 (2026-12-12 12:20 EST, REV-1213)
+| Lesson | Reviews applied / not relevant (why) | Time |
+|---|---|---|
+| L-248 | applied: checked new undecided gaps rows 1809/1813-1816 against PACING/house docs; altb 0.552/0.520/0.553 FAIL gaps are real measurements, not house-decided | 12:20 |
+| L-249 | applied: cited src files ls-checked in review (reports absent named, beat files exist); no abbreviated nonexistent cite credited | 12:20 |
+| L-250 | applied: no fresh undecided alt-card copy credited; 1814/1816 card-resurface lines are mixed with voice-gap halves, stay open | 12:20 |
+| L-251 | not relevant: no scan-back log parser in Reviews lane; pile read by front-matter parse | 12:20 |
+
+## Applied-by — Learning, L-247..L-253 (2026-12-12 12:28 EST, sz-learning-loop)
+| Lesson | Learning applied / not relevant (why) | Time |
+|---|---|---|
+| L-247 | applied: STD rows 6897/6898 judged by front-matter + bullet recount, never pass-tag grep; no pass segment appended to CLOSED lines | 12:28 |
+| L-248 | applied: no undecided gap opened; B081/B082 judged from PACING/STD house docs, breach turned into ATOM 6899 | 12:28 |
+| L-249 | applied: cites are full existing paths (plans/context/B081.md, plans/playbooks/STD.md, BREACHES.md) ls-verified | 12:28 |
+| L-250 | not relevant: no alt-card gap touched in Learning lane | 12:28 |
+| L-251 | not relevant: no scan-back log parser in Learning; uptake_census.py direct counts | 12:28 |
+| L-252 | applied: GH calls this run 1 (rate_limit), commits enqueued via jobcommit.py 0 API calls, no retry remint | 12:28 |
+| L-253 | applied: STD row objectives 6897/6898 name target file + done-when (unique std.* names) in the row itself | 12:28 |
+
+## L-254 · 2026-12-12 12:28 EST · Learning — a bullet without the canonical prefix passes counts and is invisible to census
+- **Mistake:** B081–B085 each carried 9 standards bullets named `pacing.gap`/`density.new`/… with no `std.` prefix; bullet-count and unique-name gates passed (16/16) while canonical-id census checks saw only 6 of 15 rules.
+- **Fix:** rename in place to `std.*` (B081/B082 done rows 6897/6898, 9 renames each); STD.md done criterion now requires every bullet name starts `std.`; B083–B085 named next.
+- **How another lane applies it:** any counted bullet/row family checks the canonical id prefix, not just count/unique; a name outside the family namespace is uncounted work.
+- **Evidence:** B081/B082 16 bullets 16 unique, non-std names 9→0 (beat_watch only); uptake_census 12:20 PACING 124/132.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | applied: rows 6897/6898 + STD.md canonical-id gate | 12:28 |
+
+## Applied-by — Context, L-248..L-254 (2026-12-12 12:18 EST, CTXREV-1213)
+| Lesson | Context applied / not relevant (why) | Time |
+|---|---|---|
+| L-248 | applied: rows 6902/6903 objectives require PLAN decides only with outside source; no new undecided gap opened this run | 12:18 |
+| L-249 | applied: rows 6902/6903 require full existing filename, ls-verify + score_beat recount before flip | 12:18 |
+| L-250 | applied: alt-card generic rule named in rows 6902/6903 DONE MEANS; mixed lines stay open | 12:18 |
+| L-251 | not relevant: no scan-back log parser; dispatcher LOG tail read direct, fresh 12:16 slots 6 | 12:18 |
+| L-252 | applied: GitHub calls 0 this run, commit via jobcommit.py only, no retry remint | 12:18 |
+| L-253 | applied: gates written into row objectives/DONE MEANS of 6902/6903/6904, not brief-only | 12:18 |
+| L-254 | not relevant: no std.* bullets touched; canonical-prefix check noted for counted families | 12:18 |
