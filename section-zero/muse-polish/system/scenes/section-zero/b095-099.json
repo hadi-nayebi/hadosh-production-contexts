@@ -107,7 +107,7 @@
    "id": "B099",
    "unit": "U08",
    "start": 749.951,
-   "end": 758.986,
+   "end": 757.986,
    "arc": "ARC-15",
    "written": {
     "narration": "In one line, the book is about somebody finding the way home. Each sentence adds a direction, and together they carry the whole journey."
@@ -143,7 +143,7 @@
     ],
     "time": [
      717.383667,
-     1000000000.0
+     755.852667
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -223,7 +223,7 @@
     ],
     "time": [
      747.817667,
-     756.852667
+     755.852667
     ],
     "why": "SKEL-B099: caption card = the approved words, on black, until picture layers land."
    }

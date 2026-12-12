@@ -1,0 +1,429 @@
+{
+ "_readme": [
+  "b102-109: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions)."
+ ],
+ "beats": [
+  {
+   "id": "B102",
+   "unit": "U08",
+   "start": 757.986,
+   "end": 766.494,
+   "arc": "ARC-15",
+   "written": {
+    "narration": "A wooden boat shares something with other boats and something with other things made of wood. Its arrow can borrow a little from both directions."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b102",
+      "why": "skeleton caption card on black (placeholder)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B102",
+    "context": "plans/context/B102.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B102-1..5 (background/space, main assets, camera, pulses, pace check)"
+   }
+  },
+  {
+   "id": "B105",
+   "unit": "U08",
+   "start": 766.494,
+   "end": 771.105,
+   "arc": "ARC-16",
+   "written": {
+    "narration": "Hear the same word twice. If the words around it change, could its direction change too?"
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b105",
+      "why": "skeleton caption card on black (placeholder)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B105",
+    "context": "plans/context/B105.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B105-1..5 (background/space, main assets, camera, pulses, pace check)"
+   }
+  },
+  {
+   "id": "B106",
+   "unit": "U08",
+   "start": 771.105,
+   "end": 776.235,
+   "arc": "ARC-16",
+   "written": {
+    "narration": "Take the word bank. On its own, you might picture a place where you keep your money."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b106",
+      "why": "skeleton caption card on black (placeholder)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B106",
+    "context": "plans/context/B106.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B106-1..5 (background/space, main assets, camera, pulses, pace check)"
+   }
+  },
+  {
+   "id": "B107",
+   "unit": "U08",
+   "start": 776.235,
+   "end": 781.485,
+   "arc": "ARC-16",
+   "written": {
+    "narration": "Meet me at the bank. If you heard that here by the river, where would you go?"
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b107",
+      "why": "skeleton caption card on black (placeholder)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B107",
+    "context": "plans/context/B107.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B107-1..5 (background/space, main assets, camera, pulses, pace check)"
+   }
+  },
+  {
+   "id": "B108",
+   "unit": "U08",
+   "start": 781.485,
+   "end": 790.929,
+   "arc": "ARC-17",
+   "written": {
+    "narration": "So a word's direction is never quite pure. The model has also learned an attention space: how much of every earlier word each new word should carry."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b108",
+      "why": "skeleton caption card on black (placeholder)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B108",
+    "context": "plans/context/B108.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B108-1..5 (background/space, main assets, camera, pulses, pace check)"
+   }
+  },
+  {
+   "id": "B109",
+   "unit": "U08",
+   "start": 790.929,
+   "end": 802.859,
+   "arc": "ARC-20",
+   "written": {
+    "narration": "It learned that the same way it learned everything else, by getting a little better, again and again, at predicting the next word. To see how, let's step back out of the computer."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b109",
+      "why": "skeleton caption card on black (placeholder)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B109",
+    "context": "plans/context/B109.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B109-1..5 (background/space, main assets, camera, pulses, pace check)"
+   }
+  }
+ ],
+ "nodes": {
+  "film": [
+   {
+    "id": "skel-black-b102-109",
+    "type": "image",
+    "asset": "skel-black",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     755.852667,
+     1000000000.0
+    ],
+    "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
+   },
+   {
+    "id": "skel-cap-b102",
+    "type": "image",
+    "asset": "skel-cap-b102",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     755.852667,
+     764.360667
+    ],
+    "why": "SKEL-B102: caption card = the approved words, on black, until picture layers land."
+   },
+   {
+    "id": "skel-cap-b105",
+    "type": "image",
+    "asset": "skel-cap-b105",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     764.360667,
+     768.971667
+    ],
+    "why": "SKEL-B105: caption card = the approved words, on black, until picture layers land."
+   },
+   {
+    "id": "skel-cap-b106",
+    "type": "image",
+    "asset": "skel-cap-b106",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     768.971667,
+     774.101667
+    ],
+    "why": "SKEL-B106: caption card = the approved words, on black, until picture layers land."
+   },
+   {
+    "id": "skel-cap-b107",
+    "type": "image",
+    "asset": "skel-cap-b107",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     774.101667,
+     779.351667
+    ],
+    "why": "SKEL-B107: caption card = the approved words, on black, until picture layers land."
+   },
+   {
+    "id": "skel-cap-b108",
+    "type": "image",
+    "asset": "skel-cap-b108",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     779.351667,
+     788.795667
+    ],
+    "why": "SKEL-B108: caption card = the approved words, on black, until picture layers land."
+   },
+   {
+    "id": "skel-cap-b109",
+    "type": "image",
+    "asset": "skel-cap-b109",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     788.795667,
+     800.725667
+    ],
+    "why": "SKEL-B109: caption card = the approved words, on black, until picture layers land."
+   }
+  ]
+ },
+ "assets": {
+  "ravi-b102": {
+   "src": "assets/audio/voice/placeholder-ravi/B102_ravi.wav",
+   "sha256": "5520655f86db6e930ac17eba81bed0c282154d0f2544ce296415b02e3971718f",
+   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B102 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+  },
+  "skel-cap-b102": {
+   "src": "assets/skeleton/captions/B102.png",
+   "sha256": "fadf3d373d94c408d69075e76808bd5436f5f67e60a9d9b2007710c69bc70233",
+   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "ravi-b105": {
+   "src": "assets/audio/voice/placeholder-ravi/B105_ravi.wav",
+   "sha256": "7ce6c9fde2f14bca47f25695527e035319d8bf4636f36ccbb814161754f49d9f",
+   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B105 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+  },
+  "skel-cap-b105": {
+   "src": "assets/skeleton/captions/B105.png",
+   "sha256": "8982bed8c2f3e6284647b42eef657fed49a44726e7266ca4904f2b0e3f68ea94",
+   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "ravi-b106": {
+   "src": "assets/audio/voice/placeholder-ravi/B106_ravi.wav",
+   "sha256": "d70e1fcd64554c8fa00e317b4669ab4d068156700fdd879213a17f81d905e0e1",
+   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B106 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+  },
+  "skel-cap-b106": {
+   "src": "assets/skeleton/captions/B106.png",
+   "sha256": "03508e2988476812500096142b20a6ed8a6a5f5dab2a9d03d812879b111ff275",
+   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "ravi-b107": {
+   "src": "assets/audio/voice/placeholder-ravi/B107_ravi.wav",
+   "sha256": "f116c482f1cbac09bddee44c87b66a5cfffafa74bfd4fbd42a4c1c4fa2bde85b",
+   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B107 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+  },
+  "skel-cap-b107": {
+   "src": "assets/skeleton/captions/B107.png",
+   "sha256": "d2e3d529bcf31c2b80fddc38ada39f33ce13fc71de261ae511e8a44af28c4e74",
+   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "ravi-b108": {
+   "src": "assets/audio/voice/placeholder-ravi/B108_ravi.wav",
+   "sha256": "2b8a9765a3a1346960d7fc2d11c8e3a5508114c0d8dbf3556e24041627f30cfe",
+   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B108 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+  },
+  "skel-cap-b108": {
+   "src": "assets/skeleton/captions/B108.png",
+   "sha256": "a60d3c12d2412e5c63c26232f49ecf09d3f06efab89c8d40b85ddcf50d86ce4f",
+   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "ravi-b109": {
+   "src": "assets/audio/voice/placeholder-ravi/B109_ravi.wav",
+   "sha256": "6a2c04dc70aaa2831f39cf5e527496c622cd5e1f73692af788f0f80abf42470a",
+   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B109 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+  },
+  "skel-cap-b109": {
+   "src": "assets/skeleton/captions/B109.png",
+   "sha256": "e0b73d9710776d381d3f3f2cb4186e573ab889bc6d6ff37edb24d443c647d5df",
+   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  }
+ },
+ "audio_runs": {
+  "audio-skel-b102-109": [
+   {
+    "id": "voice-b102",
+    "asset": "ravi-b102",
+    "time": [
+     758.236,
+     766.293833
+    ],
+    "gain": 0.891,
+    "why": "B102 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b102",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b105",
+    "asset": "ravi-b105",
+    "time": [
+     766.744,
+     770.904875
+    ],
+    "gain": 0.891,
+    "why": "B105 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b105",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b106",
+    "asset": "ravi-b106",
+    "time": [
+     771.355,
+     776.034917
+    ],
+    "gain": 0.891,
+    "why": "B106 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b106",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b107",
+    "asset": "ravi-b107",
+    "time": [
+     776.485,
+     781.285375
+    ],
+    "gain": 0.891,
+    "why": "B107 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b107",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b108",
+    "asset": "ravi-b108",
+    "time": [
+     781.735,
+     790.728833
+    ],
+    "gain": 0.891,
+    "why": "B108 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b108",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b109",
+    "asset": "ravi-b109",
+    "time": [
+     791.179,
+     801.658708
+    ],
+    "gain": 0.891,
+    "why": "B109 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b109",
+     "previous": null
+    }
+   }
+  ]
+ }
+}
