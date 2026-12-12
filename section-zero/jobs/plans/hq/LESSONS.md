@@ -2927,3 +2927,12 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | applied: 3 style sheets + 15 citations, row 7795 | 16:28 |
+
+## Applied-by — Noema, L-308..L-312 (2026-12-12 16:39 EST, cycle1635, Ravi r-144 order)
+| Lesson | Noema applied / not relevant | Time |
+|---|---|---|
+| L-308 | applied: sync_census.py shift-uniformity copied from fresh head 5e961ce2 (retimed PLN refs excluded, src/synccensus.md:121-124); no always-alarming check left printing | 2026-12-12 16:39 EST |
+| L-309 | applied: 3206 evidence cited at canonical plans/stage_inbox/_rejected/LAYER-B055-2.md, not a buried copy | 2026-12-12 16:39 EST |
+| L-310 | applied: rejection 6 error lines used as fix spec, entry re-staged in place cycle1635; json_writes=0 until _landed | 2026-12-12 16:39 EST |
+| L-311 | applied: jobstats.py unit1_stale_evidence gate present src/jobstats.md:100 (154 lines); score not quoted fresh while gate unrun | 2026-12-12 16:39 EST |
+| L-312 | applied: collection sweep noted — style sheets b001-005/b011-015/b021-025 created row 7795, cited x15; Noema beat claims check collection file first | 2026-12-12 16:39 EST |
