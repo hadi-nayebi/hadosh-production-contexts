@@ -1,0 +1,134 @@
+[
+ {
+  "job_id": "NOEMA-U11-B041A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B041 C-pass EVENTS confirmed",
+  "files": [
+   "section-zero/jobs/plans/context/B041.md",
+   "section-zero/jobs/plans/context/noema-0040/job-NOEMA-U11-B041A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U11-B041B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B041 downstream BLOCKED chain",
+  "files": [
+   "section-zero/jobs/plans/context/B041.md",
+   "section-zero/jobs/plans/context/noema-0040/job-NOEMA-U11-B041B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U11-B042A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B042 cut_range src closed",
+  "files": [
+   "section-zero/jobs/plans/context/B042.md",
+   "section-zero/jobs/plans/context/noema-0040/job-NOEMA-U11-B042A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U11-B042B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B042 font BLOCKED ruling",
+  "files": [
+   "section-zero/jobs/plans/context/B042.md",
+   "section-zero/jobs/plans/context/noema-0040/job-NOEMA-U11-B042B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U11-B043A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B043 gap measured closed",
+  "files": [
+   "section-zero/jobs/plans/context/B043.md",
+   "section-zero/jobs/plans/context/noema-0040/job-NOEMA-U11-B043A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U11-B043B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B043 voice BLOCKED ruling",
+  "files": [
+   "section-zero/jobs/plans/context/B043.md",
+   "section-zero/jobs/plans/context/noema-0040/job-NOEMA-U11-B043B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U11-B044A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B044 cite corrected closed",
+  "files": [
+   "section-zero/jobs/plans/context/B044.md",
+   "section-zero/jobs/plans/context/noema-0040/job-NOEMA-U11-B044A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U11-B044B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B044 camera BLOCKED ruling",
+  "files": [
+   "section-zero/jobs/plans/context/B044.md",
+   "section-zero/jobs/plans/context/noema-0040/job-NOEMA-U11-B044B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U11-B045A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B045 direction closed",
+  "files": [
+   "section-zero/jobs/plans/context/B045.md",
+   "section-zero/jobs/plans/context/noema-0040/job-NOEMA-U11-B045A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U11-B046",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B046 colours closed",
+  "files": [
+   "section-zero/jobs/plans/context/B046.md",
+   "section-zero/jobs/plans/context/noema-0040/job-NOEMA-U11-B046.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U11-B047",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B047 stage trap closed",
+  "files": [
+   "section-zero/jobs/plans/context/B047.md",
+   "section-zero/jobs/plans/context/noema-0040/job-NOEMA-U11-B047.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U11-B048",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B048 question carry closed",
+  "files": [
+   "section-zero/jobs/plans/context/B048.md",
+   "section-zero/jobs/plans/context/noema-0040/job-NOEMA-U11-B048.md"
+  ],
+  "author": "noema"
+ }
+]
