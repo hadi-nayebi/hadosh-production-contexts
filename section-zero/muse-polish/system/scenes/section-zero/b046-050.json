@@ -107,7 +107,7 @@
    "id": "B050",
    "unit": "U05",
    "start": 327.797,
-   "end": 335.247,
+   "end": 334.247,
    "arc": "ARC-5",
    "written": {
     "narration": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it."
@@ -143,7 +143,7 @@
     ],
     "time": [
      303.543667,
-     1000000000.0
+     332.113667
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -223,7 +223,7 @@
     ],
     "time": [
      325.663667,
-     333.113667
+     332.113667
     ],
     "why": "SKEL-B050: caption card = the approved words, on black, until picture layers land."
    }
