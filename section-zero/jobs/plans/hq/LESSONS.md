@@ -984,3 +984,6 @@ GAPCLOSE-B043 row5664: ruling must land on the beat gap lines themselves; prior 
 
 ## L-096
 HAND1830 B097>B097a PASS different-worker: held paragraph target, sentence text-swap, prompt plant keyed, ORDER/clock gaps OPEN kept, cut vs planned clocks unmixed. Direct-token only, never connector/approval.
+
+## L-097
+5663 GAPCLOSE-B042: claim without beat-file lines = FAIL; 5 rulings must sit inline on the open lines + ## GAPCLOSE section. Thumbnails close by measured fade, film_t0/range PLAN-decides when not live, dim timing derived+VERIFY. Direct-token only, never connector push_files/Allow card.
