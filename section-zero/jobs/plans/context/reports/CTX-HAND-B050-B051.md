@@ -1,0 +1,3 @@
+# CTX-HAND-B050>B051 row 1764 (takeover noema->ravi, 2026-12-12 01:22 EST)
+
+Closed named gap handoff.open.cut-edge-unverified: pose t=19.5 knot = review-clock real 16.967 = cut 324.900 (final_clock 50 end/51 start). Photo out cut 324.584, orbit starts 325.076, voice onset 325.175 (review/voice/51.wav @324.955 ncc 0.999 +0.22 lead; computer/voice51.wav is B056). Rows: B050 HANDOFF x2 + open row closed; B051 HANDOFF x2 + gap.voice_choice closed. All src:+pass: CTX-HAND-B050>B051+maturity: raw. json_writes=0, zero GitHub, completeness.py not run (detail() import only: B050 plan_ready True, B051 gaps_open 3 pre-edit).

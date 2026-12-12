@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12 02:02 EST",
+ "generated": "2026-12-12 02:12 EST",
  "beats": 124,
  "overall": 61.9,
  "schema": "v2-11rows",
@@ -93,8 +93,8 @@
   "handoff",
   "assets"
  ],
- "gaps_open": 519,
- "checked_rows": 1380,
+ "gaps_open": 518,
+ "checked_rows": 1379,
  "units": [
   {
    "name": "Opening + one number",
@@ -166,8 +166,8 @@
    "score": 91.5,
    "live_beats": 6,
    "status": "part live",
-   "gaps_open": 59,
-   "checked": 463,
+   "gaps_open": 58,
+   "checked": 462,
    "collections": [
     "b031-035",
     "b036-040",
@@ -2132,12 +2132,12 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 10,
+   "gaps_open": 9,
    "plan_ready": false,
    "needed_missing": [],
-   "needed_gaps": 10,
+   "needed_gaps": 9,
    "ceremony_missing": [],
-   "checked": 27,
+   "checked": 26,
    "clock_note": "CLOCK.md measured row",
    "live": false,
    "built": false
