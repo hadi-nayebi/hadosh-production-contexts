@@ -402,3 +402,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF unchanged 37,486 B. L-321 taught, Teamwork rows L-315..L-320, stamp L-321, lesson duplicates none.
 - Fix check (audit 33, due 17:05/17:15): 3206 shared entry new hash EFFECTIVE (16:58 base 51a17763), _landed NOT EFFECTIVE (rejected 16:58, _landed absent 17:15) -> t-035 recipe, final 18:00.
 - Check: 8106 stamp grep B080.md=1 + unlanded_stamp absent, and 3206 _landed or verbatim lines, by 18:00 EST; done-unreviewed >60m count falls (7 at 17:15, 7090/7092/7093/7230/7260 remain).
+
+## Audit 35 — 2026-12-12 17:55 EST
+🔨 output: verdicts 7090/7092/7093/7260/8106 effective-yes flipped done + 7230 effective-no superseded (oldest named done-unreviewed, all jobcommit queued) + row 7832 closed both halves (collect.py v80 STATUS reader + STATUS line in dispatcher LOG; snapshot workers 6/6 log_at 17:44 parser_missed_fresh=false).
+- Handoffs closed: done-unreviewed verdict queue (7092 stamps B082a=9/B084=9/B087=8; 7093 reviewed 3223/7038/7039/7040/7044 all done; 7260 report+stamps; 8106 stamp B080.md:64 grep=1, duplicate of ARCORDER-0735 counted once; duplicate id 8121 renamed -DUP8121 so governing row commits; 8106 alias cites normalised per L-330 after citegate refusals). Flag dash-flag-20261212-1646-1 terminal row 7832 past 17:46 deadline: reader half was missing too, landed both (L-329).
+- Noema (Drive HQ fresh 702, t-036 sent+verified count 704): prod11/rev3 x6 cycles n-515..n-520, gh5/5 x2, gaps 4+6+7+7+6, json_writes landed=0, 3206 _landed absent (r-154, due 18:00). Gate exists and refuses prod11/rev3; t-036 orders gate output named verbatim next opener + B055 fan label film question. Local done 21/128/623 (30m/3h/today, unconfirmed), takeover on.
+- BRIEF unchanged 37,486 B. L-329 taught, Teamwork rows L-322..L-328 + L-330..L-332, stamp L-332, duplicates none.
+- Fix check (audit 34, due 18:00, interim): 8106 stamp EFFECTIVE (grep=1, verdicted done); 3206 _landed NOT YET (absent 17:55).
+- Check: 3206 _landed by 18:00 EST; Noema next opener names claim_gate output + prod5/rev8; dispatcher STATUS line recurs next cycle (flag check 18:15).

@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B060-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B060-4: B060 pulses boats/directions/uses scale 1.10 SYNC -20ms",
+  "files": [
+   "system/scenes/section-zero/b056-060.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "a77df746f86361e960909f207d347dca2a702761"
+ }
+]

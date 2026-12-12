@@ -706,8 +706,32 @@ def draw(S, beats, now):
     return out
 
 
+def gaps_cli(beats):
+    """CTXREV-1743: counted open gap lines per beat, for work-picking.
+    Front-matter gaps_open is a stale hand counter (B010 fm=2 vs counted 7,
+    B011 fm=1 vs 4, B012 fm=9 vs 6 at 17:45) — picking from it under- or
+    over-targets beats. Print counted lines + fm mismatch, exit 1 on mismatch."""
+    bad = 0
+    for b in beats:
+        p = resolve(b)
+        text = open(p).read()
+        gaps = open_gap_lines(text)
+        fm = frontmatter(text).get('gaps_open', '?')
+        flag = '' if str(len(gaps)) == str(fm) else '  <-- fm gaps_open=%s STALE' % fm
+        if flag:
+            bad += 1
+        print('%s counted_gaps=%d%s' % (os.path.basename(p)[:-3], len(gaps), flag))
+        lines = text.splitlines()
+        for g in gaps:
+            ln = [i + 1 for i, l in enumerate(lines) if l.strip() == g.strip()]
+            print('  %s %s' % (ln[0] if ln else '?', g.strip()[:160]))
+    return 1 if bad else 0
+
+
 if __name__ == '__main__':
     if any(a in sys.argv[1:] for a in ('-h', '--help')):
         print(__doc__)
+    elif '--gaps' in sys.argv[1:]:
+        sys.exit(gaps_cli([a for a in sys.argv[1:] if a != '--gaps']))
     else:
         main()

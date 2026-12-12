@@ -1,4 +1,4 @@
-# BREACHES — open standards breaches in the live film (generated 2026-12-12 17:17 EST by plans/knowledge/obs/std_compact.py)
+# BREACHES — open standards breaches in the live film (generated 2026-12-12 17:45 EST by plans/knowledge/obs/std_compact.py)
 
 One row per BREACH an STD job measured. Learning turns top breaches into ATOM rows itself (Stage 1b, next free numeric row, never waits for HQ ack); a fixed breach disappears on the STD re-run. WATCH lines stay in the beat files only.
 
@@ -123,7 +123,6 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B025 | std.legibility.caption_time | 7.37 s on screen | >=0.83 / <=7 s | legibility_census.py B025 |
 | B025 | std.narration.speech_wpm | 281 wpm cut speech (26 words / 5.55 s speech) | 140-170 wpm | B025.md ## AUDIO segments (-35 dB scan) |
 | B025 | std.narration.new_term | 'runabout'/'motorboat' introduced at 209 wpm running, 1.06 s pause before line | new term <=140 wpm + >=0.6 s pause | B025.md ## AUDIO gaps + attention_census.py |
-| B026 | std.sync.entry | ours size-line draw 159.33-161.33 finishes before ours voice-026 onset 161.120 (draw starts 1.79 s before spee | entries start >=0.2 s before the word, err late never early | B026.md ## EVENTS/## AUDIO ours + b021-025.json nodes[id=size-line] tr |
 | B026 | std.narration.speech_wpm | 221 wpm clip (23 words / 6.247 s ravi clip; cut 226 wpm) | 140-170 wpm | B026.md asset-voice-ravi on b026-030.json |
 | B027 | std.sync.entry | ours arrows group starts 166.733, 1.51 s before voice-027 clip start 168.246 (cut: dot on 'arrow', arrow 1 und | entries start >=0.2 s before the word, err late never early | B027.md ## AUDIO ours + ## EVENTS on b026-030.json@B027 |
 | B027 | std.legibility.caption_time | 10.79 s on screen | >=0.83 / <=7 s | legibility_census.py B027 on b026-030.json |
@@ -170,7 +169,7 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B036 | std.clutter.labels | 12 chip labels at beat start fading out by 252.333, 0 axis labels live (History/Size missing) | <=6 labels | B036.md ## STABLE prims49-60 + axes no text labels on b036-040.json@B0 |
 | B036 | std.motion.interior_stops | points sb/sbChip 21 interior stops each (23 keys, 16.782 s), sbBase/hbBase 19 stops each (21 keys, 4.77 s came | 0 | motion_census.py on b036-040.json $.spaces.b036.points.sb/sbChip/sbBas |
 | B036 | std.legibility.caption_time | 7.19 s voice/caption span | >=0.83 / <=7 s | legibility_census.py B036 on b036-040.json (122 chars / 7.19 s) |
-| B036 | std.space3d.arrows_labels | rays n=13 width 14 px, axes n=3 widths 3-4 px, leaders n=13 width 2 px, 0 axis labels live in beat, FOV not in | 13 arrows, 5-8 labels, rays >=10 px / axes >=4 px / leaders  | space3d_census.py B036 on b036-040.json (fragment-wide prims) + B036.m |
+| B036 | std.space3d.arrows_labels | rays n=13 width 10 px (halos 15), axes n=3 width 4 px, leaders n=15 width 4 px (widths re-measured LEARN-VERIF | 13 arrows, 5-8 labels, rays >=10 px / axes >=4 px / leaders  | space3d_census.py B036 on b036-040.json (fragment-wide prims) + B036.m |
 | B036 | std.narration.speech_wpm | 225 wpm (22 words / 5.870 s pinned speech) | 140-170 wpm | review STD-B036 pinned scan (L-172) + attention_census.py words=22 on  |
 | B036 | std.narration.new_term | 'third number'/'perpendicular' new terms introduced at 176 wpm running / 225 wpm speech, pause before perpendi | new term <=140 wpm + >=0.6 s pause | B036.md ## AUDIO word onsets (tray 255.533 -> perpendicular 256.273) + |
 | B037 | std.sync.entry | speed-label fade starts film 260.000, 0.14 s AFTER 'SPEED' onset 259.86 (fade 260.0-260.3) | entries start >=0.2 s before the word | prim78 opacity node 257.867-258.167 = film 260.0-260.3 on b036-040.jso |

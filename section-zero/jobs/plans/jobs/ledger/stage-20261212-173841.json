@@ -1,0 +1,17 @@
+[
+ {
+  "job_id": "LAYER-B061-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B061-2: B061 main assets - carried B060 purpose fan/labels/chips, cruise swap-in for runabout, ceramic pair, settle into exact B062 fan (fade dropped)",
+  "files": [
+   "system/scenes/section-zero/b061-065.json",
+   "system/scenes/assets/computer/b061/ceramic-cruise-ship.png",
+   "system/scenes/assets/computer/b061/ceramic-houseboat.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "b5db23cb2136addd6dc3298d43d6bc17f80b9ba3"
+ }
+]

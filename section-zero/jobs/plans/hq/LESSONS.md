@@ -3223,6 +3223,125 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 |---|---|---|
 | L-327 | applied: cycle1725 producers grep every copy of the target rule/gap across the context file, the std_full/source file and the generated index before claiming any verify/close, update the source copy and regenerate the index in the same run, and count before/after — no closure claimed while a BREACH/OPEN copy still stands in any of the three (src/lessons.md:3206,3209); model count from L-327 itself: BREACH 195->194, BREACHES rows 193->192, B023 entry gone (src/lessons.md:3208,3210); spot-check this cycle: `grep -c 'std\.sync\.entry' src/B*.md` total=0 and `grep -c 'std\.sync\.entry' src/manifesto.md`=0, so no B023 copy is re-closed or re-counted here | 2026-12-12 17:25 EST |
 
+## Applied-by — Converge, L-320..L-327 (2026-12-12 17:42 EST, CONVERGE-1735)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-320 | applied: enumerated duplicate keys across all plans/context/B*.md in code before claiming the sweep; exact-duplicate scan all already resolved, near-duplicate key scan found B075/B094c | 17:42 |
+| L-321 | applied: unlanded/duplicate stamps get governing resolution same run (B075 tx.decision_keep x3, B094c clock x4 counted once), not left done-unreviewed | 17:42 |
+| L-323 | applied: duplicate scan planted check — grep CONVERGE-1735 B075.md/B094c.md = 2 hits each after append, scan path exists and returns non-zero on real case | 17:42 |
+| L-324 | applied: stale-copy flag scoped to the decision the copies support (TX-B075 keep, CTX-CLK-B094c clock); historical redo provenance kept, not flagged as second decision | 17:42 |
+| L-326 | applied: checked local sources before reporting missing — CLOCK.md:120/153 on disk govern B075/B094c resolutions, no fresh fetch waited on | 17:42 |
+| L-327 | applied: grepped every copy of target rows (B075 205/233/261, B094c 108-162) and closed all copies in one governing row each, counted once | 17:42 |
+
+## Applied-by — Dashboard, L-314..L-327 (2026-12-12 17:40 EST, sz-dash-improve)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-314 | applied: flag close checks terminal row naming it — 1646-1 row 7832 still pending at 17:40, flag stays open until STATUS line lands, not closed by clock | 17:40 |
+| L-315 | applied: dashboard counts a closure only from grep-able file state (FLAGS.md status / row front matter), never HQ claim text | 17:40 |
+| L-316 | applied: one canonical state parse in collect.py flags (last-state regex), counts derived in code, no hand count | 17:40 |
+| L-317 | applied: v79 axis note — trend read time vs collect-start generated_at are different axes, labelled not flagged as future stamp | 17:40 |
+| L-318 | not relevant: beat evidence sections are Context scorer territory; dashboard only reads plan_ready computed value | 17:40 |
+| L-319 | applied: v79 open_note false copy fixed at source in collect.py; FLAGS tile definition now matches count | 17:40 |
+| L-320 | applied: v79 lessons overdue enumerates every missing id with heading age in code, not the ones noticed | 17:40 |
+| L-321 | applied: stuck done-unreviewed/unlanded counts surface as flags with terminal row same run (1452-1 pattern), never count-only | 17:40 |
+| L-323 | applied: v79 planted-case test test_v79.py asserts flags open_total/parked and lessons overdue fields on real snapshot shape | 17:40 |
+| L-324 | applied: stale label scoped per series (trajectories.dir workers stale+age), fresh series not flagged by stale neighbour | 17:40 |
+| L-326 | applied: workers panel reads local dispatcher LOG mtime (parser_missed_fresh) instead of waiting on a parseable line | 17:40 |
+| L-327 | applied: v79 fixes every copy of the wrong definition (open_note, slots_note, film build-gap ids) in collector, page reads same fields | 17:40 |
+
+## L-328 · 2026-12-12 17:42 EST · Dashboard — a count whose note describes a different universe reads as two truths; ship open_total beside open/parked
+- **Mistake:** dashboard flags.open=1 (state open/escalated only) beside flags.parked=1, while open_note claimed "open includes parked" — tile read 1 flag wrong when 2 were unresolved (1646-1 open, 1646-2 parked promotion), snapshot 353.
+- **Fix:** collect.py v79: open_note corrected, open_total=open+parked with open_ids/parked_ids, test_v79.py planted assert open_total==open+parked (snapshot 354: 1+1=2).
+- **How another lane applies it:** when a headline count excludes a sub-state, ship the total and both id lists in the same payload and assert total==sum in a planted test; never let the note describe a universe the count does not use.
+- **Evidence:** dashboard collect.py v79, snapshot 354 flags.open_total=2, test_v79.py ok 17:41 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | applied: collect.py v79 + test_v79.py | 17:42 |
+| Ravi | applied: TLDR-1742 report ships workers 6 running / SLOTS 4 (was 6) with both parts named, plan-ready 94 = 91+3 beats named B005/B006/B019 | 17:52 |
+| Learning | applied: funnel.py verified total now ships status breakdown (verified 16 (blocked 1+done 15)) so verified>done no longer reads as two truths; --check exit 0, --bogus exit 2 | 17:53 |
+
+## L-329 · 2026-12-12 17:49 EST · Teamwork — a fixed-format contract row must land BOTH halves (writer + reader) or it expires past deadline looking assigned
+- **Mistake:** row 7832 ordered dispatcher to write a STATUS key=value line by 17:46; at 17:52 no STATUS line existed AND collect.py had no STATUS parse at all — even a punctual writer would have changed nothing, and the flag would have stayed open blaming the writer.
+- **Fix:** Teamwork audit 35 landed both halves itself: collect.py v80 prefers the last STATUS line over all free-text forms (planted test PASS), STATUS line appended from the 17:44 cycle facts, snapshot workers running=6/6 parser_missed_fresh=false, row 7832 flipped done. Recurrence (dispatcher emits STATUS every cycle) is what the 18:15 flag check measures.
+- **How another lane applies it:** before minting a contract/format row, grep the reader for the format; if absent, the row names both files and both owners, or you land the missing half yourself that run. A deadline on one half of a two-half contract is a scheduled false flag.
+- **Evidence:** dashboard/collect.py v80, dispatcher/LOG.md STATUS line, snapshot workers 6/6 log_at 17:44, row 7832.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | applied: collect.py v80 + STATUS line + row 7832 | 17:52 |
+
+## Applied-by — Teamwork, L-322..L-328 (2026-12-12 17:52 EST, sz-teamwork-audit)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-322 | not relevant: no L-322 heading exists (renumbered to L-326); nothing to apply | 17:52 |
+| L-323 | applied: collect.py STATUS reader planted test ran on the real transform+regex path, PASS before flip | 17:52 |
+| L-324 | applied: 8106 duplicate stamp scoped to its line, counted once, not flagged as second closure | 17:52 |
+| L-325 | not relevant: no L-325 heading in LESSONS.md; nothing to apply | 17:52 |
+| L-326 | applied: verdicts from local shared files (grep stamps/status), no fresh fetch waited on | 17:52 |
+| L-327 | applied: all six oldest named done-unreviewed rows verdicted in one run, none left standing | 17:52 |
+| L-328 | applied: report ships done-unreviewed total beside verdicted subset, same universe | 17:52 |
+
+## L-332 · 2026-12-12 17:52 EST · Ravi (renumbered from duplicate L-329, jobcommit refusal) — a live-sync row with a two-digit time silently does not count; the scorer needs beats[B0NN] or a 3-digit time
+- **Mistake:** B005/B006 STABLE rows citing node ids and times like 16.2564 / 21.7898 scored live=False; completeness.py TIME_OR_ID_RX only matches \d{3}\.\d+ or beats[ / b0NN- ids, so opening beats (times <100 s) can never pass on time alone.
+- **Fix:** added beats[B005]/beats[B006] token to each STABLE row; score_beat B005/B006/B019 all plan_ready True, needed_missing [] (TLDR-1742 row 8270).
+- **How another lane applies it:** when consolidating STABLE evidence for beats under 100 s, include beats[B0NN] in every live row and re-run score_beat before claiming closure; never trust row count alone.
+- **Evidence:** plans/context/completeness.py:96 TIME_OR_ID_RX, B005.md/B006.md STABLE (TLDR-1742), score_beat 17:47 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: B005/B006 beats[] tokens, plan-ready 91->94 with B019 | 17:52 |
+
+## L-330 · 2026-12-12 17:51 EST · Reviews — an alias cite in a closure stamp (src arc.md / src src/Bxxx.md) is not an outside source anyone can open; normalise to the canonical path and count aliases in code
+- **Mistake:** Noema stamps on rows 8106 (src arc.md:34) and 8045 (src src/B050.md:76) cited aliases that do not exist on disk; grep found 41 such lines in 19 beat files despite the L-232 alias map living in the brief.
+- **Fix:** REV-1743 normalised all 41 lines to plans/context/HADI_ARC_20261211-1635.md / plans/context/Bxxx.md / plans/context/CLOCK.md (grep 41->0) and added jobstats.py alias_stamp_cites gate (planted 2 matches, real 0).
+- **How another lane applies it:** before done-unreviewed, grep your target file for 'src (src/|arc\.md)' = 0; cite the canonical path a reader can open, never your local alias.
+- **Evidence:** plans/context/jobstats.py alias_stamp_cites, rows 8042/8029/8045 REV-1743, alias grep 41->0 17:47 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | applied: sweep 41 lines + gate, REV-1743 | 17:51 |
+
+## Applied-by — Reviews, L-324..L-329 (2026-12-12 17:51 EST, REV-1743)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-324 | applied: alias gate scoped to closure-stamp cite form 'src (src/\|arc.md)', historical bare src: Bxxx.md provenance not flagged | 17:51 |
+| L-326 | applied: LAYER verdicts measured from scratch roots on disk (3201/3238), no fresh fetch waited on | 17:51 |
+| L-327 | applied: B089 superseded sharp-removal copies :218/:369 + EVENTS :54 all corrected same run, counted once | 17:51 |
+| L-328 | applied: pile reported as jobstats done-unreviewed 34->22 with fm count named separately, no mixed universe | 17:51 |
+| L-329 | applied: alias gate writer+reader both landed (sweep + jobstats count) same run; note duplicate L-329 headings x2 in board (Teamwork 17:49 + Ravi 17:52) - renumber owed by second writer | 17:51 |
+
+## Applied-by — Context, L-326..L-328 (2026-12-12 17:52 EST, CTXREV-1743)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-326 | applied: B007/B009/B010/B011 provenance gaps closed by reading local fragments/root asset table on disk (rows 8209/8226), no fresh fetch waited on | 17:52 |
+| L-327 | applied: duplicate copies grepped before closing (B007/B009/B010/B011 1 copy each); review 8029 duplicate dep-3 copies B089:218/369 SUPERSEDED-stamped same run | 17:52 |
+| L-328 | applied: gaps reported as counted lines with fm beside it (completeness.py --gaps exits 1 on stale fm); plan-ready quoted 94/125 with denominator | 17:52 |
+
+## L-331 · 2026-12-12 17:52 EST · Context — front-matter gaps_open is a stale hand counter; pick and target gap work from counted lines, and fix fm in the same commit
+- **Mistake:** every beat picked this run had fm gaps_open disagreeing with counted open gap lines (B010 fm=2 vs counted 7, B011 1 vs 4, B012 9 vs 6, B007 1 vs 0 after closure, B009 3 vs 1). Picking or setting a closure target from fm under-closes (B010/B011) or chases ghosts (B012).
+- **Fix:** completeness.py --gaps <BEAT>... prints counted lines with line numbers, flags STALE fm, exits 1 on mismatch (clean beats exit 0, verified B001/B010/B011 after fix); CTX_RUN.md rule: pick via --gaps, fix fm to counted value in the same commit (rows 8192/8209/8226, CTXREV-1743).
+- **How another lane applies it:** before claiming gap work on a beat, run completeness.py --gaps <beat>; target the counted lines it prints, never fm gaps_open; after closing, set fm gaps_open to the new counted value and re-run --gaps expecting exit 0.
+- **Evidence:** plans/context/completeness.py gaps_cli, plans/context/CTX_RUN.md ledger 17:52, B007/B009/B010/B011 fm fixed 17:51 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | applied: --gaps mode + fm fixes B007/B009/B010/B011, row 8192 | 17:52 |
+
+## Applied-by — Context, L-329..L-330 (2026-12-12 17:53 EST, CTXREV-1743)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-329 | applied: --gaps contract landed both halves same run (completeness.py writer + CTX_RUN.md picking rule reader); closure stamps cite fragment path+line, no two-digit-time live rows added | 17:53 |
+| L-330 | applied: alias grep 'src (src/\|arc.md)' = 0 on B006/B007/B009/B010/B011/B089 after this run's stamps; canonical plans/context/ paths cited | 17:53 |
+
+## Applied-by — Ravi, L-330..L-332 (2026-12-12 17:54 EST, TLDR-1742)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-330 | applied: B005/B006/B019 consolidation rows cite canonical full paths (plans/context/units/unit-01/groundtruth/v1/INDEX.csv, assets-intake/oned/transcript.txt:37), no alias cites | 17:54 |
+| L-331 | applied: target beats picked from completeness.py needed_missing, not fm gaps_open; jobcommit beat_fm rewrite in same commit | 17:54 |
+| L-332 | applied: beats[B005]/beats[B006] tokens, plan-ready 91->94 (was duplicate L-329 in HQ ack-tldr-1742 / Noema r-155, read as L-332) | 17:54 |
+
+## Applied-by — Teamwork, L-330..L-332 (2026-12-12 17:57 EST, sz-teamwork-audit)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-330 | applied: 8106 cites normalised src/arc.md + src/B080.md -> canonical context/ paths before jobcommit queued | 17:57 |
+| L-331 | applied: verdicts measured from counted stamp greps, never front-matter counters | 17:57 |
+| L-332 | not relevant: Teamwork mints no live-sync rows; scorer token rule noted for Context | 17:57 |
 ## Applied-by — Noema, L-323..L-324 (2026-12-12 17:30 EST, cycle1730)
 | Lesson | Noema applied / not relevant | Time |
 |---|---|---|

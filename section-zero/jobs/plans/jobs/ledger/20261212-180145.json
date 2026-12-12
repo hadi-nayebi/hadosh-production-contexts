@@ -1,0 +1,352 @@
+[
+ {
+  "job_id": "TLDR-1727",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TLDR-1727.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/8172.md"
+  ],
+  "lines_added": 170,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "REVIEW-TLDR-1727.md": [
+    0,
+    464
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: lessons L-323 L-324 L-327 Ravi rows, HQ ack, NOEMA_NEXT regen"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review TLDR-1727 (REV-1743) yes,corrected",
+  "enqueued_at": 1797114808.1779914
+ },
+ {
+  "job_id": "CONVERGE-1735",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B075.md",
+   "context/B094c.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/8182.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 28,
+  "beat_bytes": {
+   "B075.md": [
+    110465,
+    111274
+   ],
+   "B094c.md": [
+    108426,
+    109125
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B075 tx.decision_keep x3 + B094c clock x4 duplicate resolutions counted once, HQ union 701, lessons L-320..L-327",
+  "enqueued_at": 1797115105.8507507
+ },
+ {
+  "job_id": "LAYER-B061-2",
+  "author": "ravi",
+  "files": [
+   "context/B061.md",
+   "jobs/ctx/3242.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B061.md": [
+    123088,
+    123391
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B061-2 done-unreviewed: B061 main assets queued 1797114985477, carried fan/labels/chips, cruise swap, ceramic pair, settle into B062 fan",
+  "enqueued_at": 1797115117.5529969
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-173841.json",
+   "jobs/ledger/stage-20261212-174337.json",
+   "jobs/ledger/stage-20261212-174839.json",
+   "jobs/ledger/stage-20261212-175342.json",
+   "jobs/ledger/stage-20261212-175841.json"
+  ],
+  "lines_added": 73,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "sync/done: staging batch b5db23c ledger (1 jobs)",
+   "sync/done: staging batch a77df74 ledger (1 jobs)",
+   "sync/done: staging batch 3b3a4e9 ledger (1 jobs)",
+   "sync/done: staging batch 202a54f ledger (1 jobs)"
+  ],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch f91e4b3 ledger (1 jobs)",
+  "enqueued_at": 1797115121.287029
+ },
+ {
+  "job_id": "LAYER-B060-4",
+  "author": "ravi",
+  "files": [
+   "context/B060.md",
+   "context/reports/REVIEW-LAYER-B060-4.md",
+   "jobs/ctx/3238.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B060.md": [
+    92947,
+    93512
+   ],
+   "REVIEW-LAYER-B060-4.md": [
+    0,
+    557
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: B060 pulses boats/directions/uses queued 1797115131072"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review LAYER-B060-4 (REV-1743) yes,corrected",
+  "enqueued_at": 1797115174.7418735
+ },
+ {
+  "job_id": "LAYER-B061-3",
+  "author": "ravi",
+  "files": [
+   "context/B061.md",
+   "jobs/ctx/3243.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B061-3 NO-CHANGE: cut camera locked through B061 (bbox x146-1202 y166-514 fixed, origin patch (0,0) to cut 406.50, turn starts 406.75 in B062); no enqueue",
+  "enqueued_at": 1797115455.7386081
+ },
+ {
+  "job_id": "LAYER-B050-4",
+  "author": "ravi",
+  "files": [
+   "context/B050.md",
+   "jobs/ctx/3178.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B050.md": [
+    93101,
+    93121
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "reviewed-ineffective",
+  "what": "review: effective no",
+  "enqueued_at": 1797115561.9328983
+ },
+ {
+  "job_id": "LAYER-B050-5",
+  "author": "ravi",
+  "files": [
+   "context/B050.md",
+   "jobs/ctx/3179.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "reviewed-ineffective",
+  "what": "review: effective no",
+  "enqueued_at": 1797115568.6639428
+ },
+ {
+  "job_id": "CTXREV-1443",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7090.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Teamwork audit 35 verdict/flip with file evidence",
+  "enqueued_at": 1797115646.5521345
+ },
+ {
+  "job_id": "REVIEW-1443",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7093.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Teamwork audit 35 verdict/flip with file evidence",
+  "enqueued_at": 1797115727.2728848
+ },
+ {
+  "job_id": "SYNC-MERGE-1801",
+  "author": "ravi",
+  "files": [
+   "context/B051.md",
+   "context/B059.md",
+   "context/B062.md",
+   "context/B065.md",
+   "context/B066.md",
+   "context/B067.md",
+   "context/B076.md",
+   "context/B078.md",
+   "context/B080.md",
+   "context/B081.md",
+   "context/B082.md",
+   "context/B087.md",
+   "context/B089.md",
+   "jobs/ctx/3201.md",
+   "jobs/ctx/3225.md",
+   "jobs/ctx/3230.md",
+   "jobs/ctx/3232.md",
+   "jobs/ctx/3237.md",
+   "jobs/ctx/3244.md",
+   "jobs/ctx/3273.md",
+   "jobs/ctx/3274.md",
+   "jobs/ctx/3451.md",
+   "jobs/ctx/5573.md",
+   "jobs/ctx/6225.md",
+   "jobs/ctx/6237.md",
+   "jobs/ctx/7092.md",
+   "jobs/ctx/7230.md",
+   "jobs/ctx/7260.md",
+   "jobs/ctx/7832.md",
+   "jobs/ctx/8029.md",
+   "jobs/ctx/8030.md",
+   "jobs/ctx/8031.md",
+   "jobs/ctx/8032.md",
+   "jobs/ctx/8035.md",
+   "jobs/ctx/8036.md",
+   "jobs/ctx/8037.md",
+   "jobs/ctx/8039.md",
+   "jobs/ctx/8040.md",
+   "jobs/ctx/8041.md",
+   "jobs/ctx/8042.md",
+   "jobs/ctx/8045.md",
+   "jobs/ctx/8106.md",
+   "jobs/ctx/8121.md"
+  ],
+  "lines_added": 414,
+  "lines_removed": 135,
+  "beat_bytes": {
+   "B051.md": [
+    128456,
+    128522
+   ],
+   "B059.md": [
+    115380,
+    115447
+   ],
+   "B062.md": [
+    85934,
+    86206
+   ],
+   "B065.md": [
+    121844,
+    122271
+   ],
+   "B066.md": [
+    98181,
+    98336
+   ],
+   "B067.md": [
+    130725,
+    130923
+   ],
+   "B076.md": [
+    121622,
+    121688
+   ],
+   "B078.md": [
+    143237,
+    143303
+   ],
+   "B080.md": [
+    138858,
+    138891
+   ],
+   "B081.md": [
+    124623,
+    124656
+   ],
+   "B082.md": [
+    105594,
+    106027
+   ],
+   "B087.md": [
+    130504,
+    130504
+   ],
+   "B089.md": [
+    152841,
+    153608
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 43 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1801",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "context/STATS.csv",
+   "context/completeness.py",
+   "context/hub_cache.json",
+   "context/jobstats.py",
+   "hq/TEAMWORK_AUDIT.md",
+   "knowledge/BREACHES.md",
+   "knowledge/UPTAKE.md",
+   "knowledge/obs/funnel.py",
+   "knowledge/std_full/B026.md",
+   "knowledge/std_full/B036.md"
+  ],
+  "lines_added": 315,
+  "lines_removed": 267,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    5583,
+    6467
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]

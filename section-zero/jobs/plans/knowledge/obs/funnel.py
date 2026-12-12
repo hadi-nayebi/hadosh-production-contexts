@@ -29,19 +29,23 @@ def main():
         print("usage: funnel.py [--check]", file=sys.stderr)
         return 2
     c, verified, verify_targets, atom_ids = Counter(), [], {}, set()
+    verified_status = Counter()
     for num, rid, fam, status, txt in rows():
         if fam == "ATOM":
             atom_ids.add(num)
             if "std." in txt or "BREACHES" in txt:
                 c[status] += 1
             if re.search(r"^## LEARNING VER(DICT|IFY)\b", txt, re.M):
-                verified.append(num)
+                verified.append(num); verified_status[status] += 1
         m = re.match(r"LEARN-VERIFY-(\d+)", rid)
         if m and status == "done":
             verify_targets[m.group(1)] = num
+    # L-328: verified spans statuses (done + blocked 6219 etc.), so ship the
+    # breakdown beside the total or verified>done reads as two truths.
+    vb = "+".join(f"{k} {v}" for k, v in sorted(verified_status.items()))
     print(f"pending {c['pending']} · done {c['done']} · blocked {c['blocked']} · "
           f"needs-target {c['needs-target']} · review-failed {c['review-failed']} · "
-          f"verified {len(verified)} {sorted(verified, key=int)}")
+          f"verified {len(verified)} ({vb}) {sorted(verified, key=int)}")
     if "--check" in sys.argv:
         missing = [t for t in verify_targets if t not in verified and t in atom_ids]
         # 6219 flipped blocked with verdict block: counted above via block, ok

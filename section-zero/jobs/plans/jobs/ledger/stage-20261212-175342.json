@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "LAYER-B059-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B059-2: static 13-arrow fan + size/age/speed axes + houseboat/cutter chips continued from B058 end pose through B059 to B060 regroup start, plus 4 ? slot chips on many more properties",
+  "files": [
+   "system/scenes/section-zero/b056-060.json",
+   "system/scenes/assets/computer/b059/slot-question.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "202a54f074963369b84e654c2bf10305ade42043"
+ }
+]

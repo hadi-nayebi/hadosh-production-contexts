@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B061-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B061-4: six pulses in B061 (Transport label on goods, Sport label on sport, Patrol label on pa-TROL, ceramic cruise on cruise, ceramic houseboat on houseboat, Staying aboard label on stay; SYNC ",
+  "files": [
+   "system/scenes/section-zero/b061-065.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "f91e4b314b38e2881fb3b8dee33cea85915ce44c"
+ }
+]

@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B087-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B087-1: computer void under B087",
+  "files": [
+   "system/scenes/section-zero/b086b-087.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "3b3a4e9882095bf0f19f9187d146d3f8843d9eb9"
+ }
+]
