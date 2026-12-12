@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-12 07:47 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 07:37 EST.
+Updated 2026-12-12 07:49 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 07:37 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **125** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **4586** files — done 1829 · to review 182 · running 2 · claimed 7 · pending 763 · deferred 1133 · blocked 7 · blocked-asset 2 · blocked-design 1 · done-skip 1 · duplicate 80 · ineffective 1 · machine-checked 16 · needs-target 20 · no-change 1 · pending-redo 1 · review-failed 3 · reviewed-ineffective 1 · skipped 205 · waiting-context 303 · waiting-hadi 27 · withdrawn 1
+- Jobs: **4597** files — done 1840 · to review 188 · running 1 · claimed 4 · pending 776 · deferred 1133 · blocked 7 · blocked-asset 2 · blocked-design 1 · done-skip 1 · duplicate 81 · ineffective 1 · machine-checked 16 · needs-target 20 · no-change 1 · pending-redo 1 · review-failed 3 · reviewed-ineffective 1 · skipped 205 · waiting-context 287 · waiting-hadi 27 · withdrawn 1
 - Ready to plan: **44 / 125** beats · average completeness 72.1%
 - Noema findings folded in: 120 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -88,17 +88,17 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 | 1 | Opening | B001–B008 | 8/8 | 50 | 0 | 54 | CTX-ASSET-B008 (05:20) |
 | 2 | 1D | B009–B020 | 12/12 | 44 | 0 | 57 | CTX-ASSET-B012 (05:20) |
 | 3 | 2D | B021–B035 | 15/15 | 48 | 0 | 95 | OBS-B023-ONSETS-REMEASURE (07:43) |
-| 4 | 3D | B036–B048 | 13/13 | 99 | 11 | 9 | ATOM-B037-SYNC-ENTRY-R (07:47) |
+| 4 | 3D | B036–B048 | 13/13 | 99 | 11 | 9 | ATOM-B036-HB-INTERIOR-STOPS (07:48) |
 | 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | CTX-ASSET-B050 (06:50) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | CTX-CODE-B053 (07:50) |
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | GAPCHK-B055-AUDIO72 (07:09) |
 | 8 | Back to local space · purpose | B056–B064 | 9/9 | 91 | 7 | 6 | CTX-DOC-B061-065 (07:50) |
-| 9 | House tour | B065–B077 | 12/12 | 92 | 9 | 48 | CTX-STYLE-B061-B065-R (07:47) |
-| 10 | Sphere | B078–B082c | 9/9 | 71 | 2 | 39 | SKEL-B082c (07:46) |
+| 9 | House tour | B065–B077 | 12/12 | 92 | 9 | 48 | CTX-STYLE-B066-B072-R (07:48) |
+| 10 | Sphere | B078–B082c | 9/9 | 71 | 2 | 35 | CTX-CLK-B082c-R (07:48) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 75 | 0 | 0 | GAPCLOSE-B082d-0745 (07:52) |
-| 12 | Language space | B083–B094 | 17/17 | 75 | 5 | 78 | FIX-B092b-DEDUPE-VOICE-GAP (07:47) |
-| 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 84 | 2 | 25 | CTX-CLK-B094b-R (07:44) |
-| 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 65 | 0 | 22 | CTX-STYLE-B094h-B096 (07:50) |
+| 12 | Language space | B083–B094 | 17/17 | 75 | 5 | 74 | GAPCLOSE-B086c-EQUATIONS-0720 (07:49) |
+| 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 84 | 2 | 24 | GAPCLOSE-B094d-COLLAPSE-0720 (07:49) |
+| 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 65 | 0 | 21 | CTX-STYLE-B094h-B096 (07:50) |
 | 15 | Directions keep producing | B095–B102 | 6/6 | 66 | 1 | 34 | CTX-STYLE-B097-B105 (07:50) |
 | 16 | Stay inside → Attention | B105–B108 | 4/4 | 66 | 0 | 33 | CTX-STYLE-B106-B109 (07:50) |
 | 17 | Prediction | B109–B109 | 1/1 | 62 | 0 | 3 | CTX-STYLE-B106-B109 (07:50) |
@@ -138,10 +138,10 @@ Recently finished locally:
 - 07:50 CTX-DOC-B061-065 (B061-065, done)
 - 07:50 CTX-STYLE-B094h-B096 (B094h-B096, done)
 - 07:50 CTX-STYLE-B097-B105 (B097-B105, done)
-- 07:48 CTX-SCORER-CLOSED (ALL, done-unreviewed)
-- 07:47 CTX-STYLE-B061-B065-R (B061-B065, done-unreviewed)
-- 07:47 ATOM-B037-SYNC-ENTRY-R (B037, done-unreviewed)
-- 07:47 FIX-B092b-DEDUPE-VOICE-GAP (B092b, done-unreviewed)
+- 07:48 STD-T-b051-055 (b051-055, done)
+- 07:48 STD-T-b056-060 (b056-060, done)
+- 07:48 STD-T-b061-065 (b061-065, done)
+- 07:48 CTX-DOC-B066-070 (B066-070, done)
 
 ## Cross-project
 

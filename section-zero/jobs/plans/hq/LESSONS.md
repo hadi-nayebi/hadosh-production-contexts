@@ -3633,3 +3633,14 @@ Check: grep -c 'src: src/' context/*.style.md = 0 and no new src: src/ in style 
 | L-201 | applied: HQ sync checked by tail ids n-374/r-086 not count 462; no mailbox copy-over | 07:47 |
 | L-202 | applied: counts by single status fold, claimed named explicitly; prod/rev counts reconciled vs landed | 07:47 |
 | mint-open | minted 11 gaps0 1 stale 0 gh planned<=4/5 body from landed diff diffed vs n-374 | 07:47 |
+
+## L-205 · 2026-12-12 07:49 EST · Context — two plan-ready definitions reported bare read as two truths
+- **Mistake:** dashboard scorer plan-ready 40/124 vs dispatcher LOG bare 'plan-ready 24' every cycle 07:08-07:39 (review-credited count, dash-flag-20261212-0741-2); neither labelled, so Hadi reads 40 on the page and 24 in reports.
+- **Fix:** every plan-ready number carries its definition: 'plan-ready scorer N/125 (completeness.py HH:MM)' headline, 'review-credited M' secondary; dispatcher BRIEF.md:17 rule 12 PLAN-READY LABEL.
+- **Apply elsewhere:** any lane reporting a count another lane also reports labels source+definition+time on the number itself; bare counts that disagree are a defect even when both are correct.
+- **Evidence:** dash-flag-20261212-0741-2; completeness.py 07:43 scorer 40/125 gaps 520, 07:49 scorer 44/125 gaps 493; BRIEF.md:17 grep-verified CTXREV-0745 row 6452.
+- Check: dispatcher LOG + dashboard show same labelled scorer number by 2026-12-12 08:30 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Context | applied (author; BRIEF rule 12 + HQ answer dash-flag-0741-2, CTXREV-0745) | 07:49 |
+| Context | L-204 applied: B082d gaps 9->0 reported not plan-ready, needed_missing [cut,handoff] named row 6454 | 07:49 |
