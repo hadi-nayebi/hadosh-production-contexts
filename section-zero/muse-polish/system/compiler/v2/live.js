@@ -119,31 +119,40 @@
     padding:6px 12px;border-radius:6px;font-size:13px;display:none;max-width:92vw;box-sizing:border-box;text-align:center}
   #ml-msg .note+.note{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.3)}
   #ml-msg .note.tap{cursor:pointer;text-decoration:none;outline:1px solid rgba(255,255,255,.5);outline-offset:3px;border-radius:3px}
-  /* A/B versions (generic: shown only when the scene declares "variants"). Same BDA style as the loading page: Verdana
-     >=18 px, cream on warm dark grey, buttons >=56 px tall, one idea per line. Panel = centred on the picture,
-     never wider than the screen; in portrait it may run past the picture into the empty space around it. */
-  #ml-alt{position:fixed;z-index:2147483647;display:none;width:min(94vw,560px);transform:translate(-50%,-50%);
-    background:rgba(28,26,23,.94);color:#f3ead8;border:2px solid #e9b35f;border-radius:16px;padding:14px 16px 16px;
-    font:19px/1.45 Verdana,Tahoma,"Segoe UI",system-ui,sans-serif;text-align:left;box-shadow:0 6px 24px rgba(0,0,0,.6)}
-  #ml-alt.on{display:block}
-  #ml-alt .hd{display:flex;align-items:center;gap:12px;margin:0 0 10px}
-  #ml-alt .n{position:static;flex:none;width:56px;height:56px;border-radius:50%;background:#e9b35f;color:#1c1a17;
-    font:700 32px/56px Verdana,Tahoma,system-ui,sans-serif;text-align:center;pointer-events:none}
-  #ml-alt .n:empty{display:none}
-  #ml-alt .q{font-weight:700;font-size:20px;line-height:1.35}
-  #ml-alt .opts{display:flex;flex-direction:column;gap:10px}
-  #ml-alt button{width:100%;min-height:56px;border:2px solid #5a5244;border-radius:12px;background:#2a2621;color:#f3ead8;
-    font:600 19px/1.3 Verdana,Tahoma,system-ui,sans-serif;padding:8px 14px;text-align:left;cursor:pointer}
-  #ml-alt button.cur{border-color:#e9b35f;background:#3a3122} #ml-alt button.cur::before{content:"\\25B6\\00a0";color:#e9b35f}
-  #ml-alt button.go{background:#e9b35f;color:#1c1a17;border-color:#e9b35f}
-  #ml-alt button.ghost{min-height:48px;font-size:17px;background:transparent;color:#d8ccb4}
-  #ml-alt button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-  #ml-alt .ft{margin:8px 0 0;font-size:16px;color:#b9ae98;line-height:1.4}
-  #ml-alts{display:none;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 6px} #ml-alts.on{display:flex}
-  #ml-ui #ml-alts button{font:600 15px Verdana,Tahoma,system-ui,sans-serif;min-height:40px;border-radius:999px;padding:6px 12px;
-    background:#3a3122;border-color:#e9b35f;color:#f3ead8}
-  body.ml-land #ml-alt{font-size:17px;padding:10px 12px 12px;transform:translate(-50%,-64%)} body.ml-land #ml-alt button{min-height:48px;font-size:17px}
-  body.ml-land #ml-alt .n{width:46px;height:46px;font-size:26px;line-height:46px}`;
+  /* A/B versions (generic: shown only when the scene declares "variants"). One small circle per version (A, B, C...),
+     never over the picture: portrait = right end of the control row under the video; landscape = bottom-right corner,
+     in the letterbox margin when there is one, stacked in a column when the side margin is only one circle wide, else small (26 px, 80 %) inside the bottom 10 % corner. Visual circle
+     28-34 px, tap target 44x44 px. The circle that plays if nobody taps carries a thin draining ring + a small number. */
+  #ml-altc{display:none;align-items:center;flex:none;margin-left:auto;font-family:Verdana,Tahoma,system-ui,sans-serif}
+  #ml-altc.on{display:flex}
+  #ml-altc.fx{position:fixed;z-index:2147483647;margin:0} #ml-altc.col{flex-direction:column}
+  #ml-altc.idle{opacity:.62} #ml-altc.tight{opacity:.8}
+  #ml-altc.hid{opacity:0;pointer-events:none}
+  #ml-altc .ml-ak{font:600 11px/1.2 Verdana,Tahoma,system-ui,sans-serif;color:#d8ccb4;margin-right:2px;white-space:nowrap;display:none}
+  #ml-altc.keep .ml-ak{display:inline} #ml-altc.col .ml-ak{display:none}
+  html body #ml-altc button.c{position:relative;flex:none;width:44px;height:44px;min-height:44px;min-width:0;margin:0;padding:0;border:0;
+    border-radius:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  #ml-altc .ml-ad{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;box-sizing:border-box;border-radius:50%;
+    border:1.5px solid rgba(233,179,95,.75);background:rgba(28,26,23,.88);color:#f3ead8;font:700 13px/25px Verdana,Tahoma,system-ui,sans-serif;
+    text-align:center;transition:width .2s,height .2s,margin .2s,line-height .2s,background .2s}
+  #ml-altc.cue .ml-ad{width:32px;height:32px;margin:-16px 0 0 -16px;font-size:15px;line-height:29px}
+  #ml-altc.cue.tight .ml-ad{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:12px;line-height:23px}
+  #ml-altc button.cur .ml-ad{background:#e9b35f;color:#1c1a17;border-color:#e9b35f}
+  #ml-altc svg{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;transform:rotate(-90deg);pointer-events:none;display:none}
+  #ml-altc.cue button.cur svg{display:block} #ml-altc.cue.tight svg{width:36px;height:36px;margin:-18px 0 0 -18px}
+  #ml-altc svg circle{fill:none;stroke:#f3ead8;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:125.7;transition:stroke-dashoffset .25s linear}
+  #ml-altc .ml-an{position:absolute;right:-2px;top:0;min-width:15px;height:15px;box-sizing:border-box;border-radius:8px;border:1px solid #e9b35f;
+    background:#1c1a17;color:#e9b35f;font:700 10px/13px Verdana,Tahoma,system-ui,sans-serif;text-align:center;display:none;pointer-events:none}
+  #ml-altc.cue button.cur .ml-an{display:block}
+  #ml-altc .ml-as{position:absolute;right:1px;bottom:1px;width:14px;height:14px;border-radius:50%;background:#3d7a4a;color:#fff;
+    font:700 9px/14px system-ui,sans-serif;text-align:center;display:none;pointer-events:none}
+  #ml-altc button.seen .ml-as{display:block}
+  #ml-altc button.kept .ml-ad{box-shadow:0 0 0 2px #1c1a17,0 0 0 3.5px #e9b35f}
+  #ml-altc button.c:focus-visible{outline:none} #ml-altc button.c:focus-visible .ml-ad{outline:2px solid #fff;outline-offset:2px}
+  #ml-altc.go{animation:ml-altin .3s ease-out}
+  @keyframes ml-altin{0%{opacity:0;transform:scale(.85)}100%{opacity:1;transform:none}}
+  .ml-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}`;
   const fmt = t => { t = Math.max(0, t); const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + s.toFixed(1).padStart(4, '0'); };
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
 
@@ -211,10 +220,10 @@
         <button id="ml-go">&#9654;&nbsp; Play</button>
         <fieldset id="ml-vm" role="radiogroup" aria-labelledby="ml-vm-l"><legend id="ml-vm-l">Voice</legend><div class="opts"></div><small class="note"></small></fieldset><small id="ml-load-s"></small></div></div>
         <div id="ml-log"><div class="in" id="ml-log-in"></div></div></div>
-      <div id="ml-big" aria-hidden="true"></div><div id="ml-msg"></div><div id="ml-badge"></div><div id="ml-hint">Tap for full screen</div><div id="ml-alt" role="dialog" aria-live="polite"></div>
-      <div id="ml-ui" class="hide"><div id="ml-alts" aria-label="A/B versions"></div><div id="ml-scrub"><div class="track"></div><div class="fill"></div></div>
+      <div id="ml-big" aria-hidden="true"></div><div id="ml-msg"></div><div id="ml-badge"></div><div id="ml-hint">Tap for full screen</div><div id="ml-altsr" class="ml-sr" aria-live="polite"></div>
+      <div id="ml-ui" class="hide"><div id="ml-scrub"><div class="track"></div><div class="fill"></div></div>
         <div id="ml-row"><button id="ml-play">&#9654; Play</button><button id="ml-prev" title="previous beat">&#9198;</button>
-        <button id="ml-next" title="next beat">&#9197;</button><span id="ml-time">0:00.0</span><span id="ml-beat"></span>
+        <button id="ml-next" title="next beat">&#9197;</button><span id="ml-time">0:00.0</span><span id="ml-beat"></span><span id="ml-altc" role="group" aria-label="Versions"></span>
         <select id="ml-beats"></select><button id="ml-voice" title="voice"></button><button id="ml-fs" title="full screen">&#x26F6;</button></div></div>`;
     const $ = id => document.getElementById(id);
     document.body.classList.add('ml-loading');
@@ -338,6 +347,7 @@
       if (L) Object.assign(badge.style, { left: Math.max(x, 0) + 8 + 'px', top: Math.max(y, 0) + H * s * (review ? 0.035 : 0) + 6 + 'px' });
       else Object.assign(badge.style, { left: '0px', top: '0px' });
       try { capLift(); } catch (e) {}
+      try { altPlace(); } catch (e) {}
     };
     fit(); addEventListener('resize', fit);
     if (window.ResizeObserver) { const ro = new ResizeObserver(() => fit()); ro.observe(ui); ro.observe(badge); }
@@ -366,6 +376,7 @@
       $('ml-beat').textContent = b ? b.id + '  ' + (b.title || '') : '';
       if (b && sel.value !== b.id && document.activeElement !== sel) sel.value = b.id;
       $('ml-play').innerHTML = playing ? '&#10074;&#10074; Pause' : '&#9654; Play';
+      try { altTick(t); } catch (e) {}                // A/B circles follow every repaint, also when paused or scrubbing
     };
     const draw = async (tt) => {                     // never overlap two renders; keep only the latest request
       want = tt; if (busy) return; busy = true;
@@ -538,36 +549,111 @@
       else if (e.key === 'f') $('ml-fs').onclick();
       show();
     });
-    // ---- A/B versions (generic; film.variants() lists groups on the viewer timeline). Before a fork: 3-2-1 countdown
-    // with one big button per version; no tap = the current one plays. At the rejoin: "watch the other version from a
-    // bit before" with its own countdown; once every version was seen: "Keep A / Keep B" (?pick= in the URL, to tell
-    // the editor). Switching rebuilds sound + timeline in the page (no reload) and resumes at the right moment.
-    const altBox = $('ml-alt'), altChips = $('ml-alts'), PRE = 3, BACK = 4, AFTER = 5;
-    let altBusy = false, altKey = '', altSeen = {}, altSkipFork = {}, altClosed = {};
+    // ---- A/B versions (generic; film.variants() lists groups on the viewer timeline). UI = one small circle per version
+    // (A, B, C... in option order; the option label is the tooltip / screen-reader name), never over the picture
+    // (placement: altPlace). Fork: CUE s before the fork the circles light up and the circle that plays if nobody taps
+    // (the current pick = default unless chosen) carries a draining ring CUE->1; tap = that version from the fork.
+    // Rejoin: for CUE s after the chosen version ends, the circles light up again with the watched ones ticked; tap
+    // another = jump BACK s before the fork on it; no tap = the film just continues. Otherwise the circles of the nearest
+    // group stay small and dim (tap = switch version at the same moment). Once every version was watched: press and hold
+    // a circle = keep that version -> ?pick= in the URL (send the link to the editor). Switching rebuilds sound + timeline
+    // in the page (no reload) and resumes at the right moment.
+    const altC = $('ml-altc'), altSr = $('ml-altsr'), CUE = 5, BACK = 4, HOLD = 600, RING = 125.7;
+    let altBusy = false, altKey = '', altSeen = {}, altSkipFork = {}, altClosed = {}, altKept = {}, altState = null, altWasOn = false;
     const groups = () => film.variants();
+    const letter = i => i < 26 ? String.fromCharCode(65 + i) : String(i + 1);
     const optLabel = (G, id) => { const x = G.options.find(z => z.id === id); return x ? x.label : id; };
+    const optLetter = (G, id) => letter(Math.max(0, G.options.findIndex(z => z.id === id)));
     function altChanged() { const c = film.choices(), d = {}; for (const G of groups()) if (c[G.id] !== (G.decided || G.default)) d[G.id] = c[G.id]; return MuseScene.formatAlt(d); }
-    const altChipsPaint = () => {
-      const gs = groups(); altChips.classList.toggle('on', gs.length > 0);
-      altChips.innerHTML = gs.length ? '<span style="font:700 14px Verdana,system-ui;color:#e9b35f">A/B</span>' + gs.map(G =>
-        `<button data-g="${esc(G.id)}" title="tap to switch version">${esc(G.forkBeat || G.id)}: ${esc(optLabel(G, G.pick))}</button>`).join('') : '';
-      altChips.querySelectorAll('button').forEach(b => b.onclick = () => { const G = groups().find(x => x.id === b.dataset.g); if (!G) return;
-        const ids = G.options.map(x => x.id), nx = ids[(ids.indexOf(G.pick) + 1) % ids.length]; altSwitch(G.id, nx, null); });
-      try { fit(); } catch (e) {}
-    };
-    const altHide = () => { if (altKey) { altKey = ''; altBox.classList.remove('on'); altBox.innerHTML = ''; } };
-    const altPlace = () => { const r = ovBox.getBoundingClientRect(); altBox.style.left = (r.left + r.width / 2) + 'px'; altBox.style.top = (r.top + r.height / 2) + 'px'; };
-    const altShow = (key, n, html, wire) => {
-      altPlace();
-      if (altKey === key) { const e = altBox.querySelector('.n'); if (e) e.textContent = n; return; }
-      altKey = key; altBox.innerHTML = html.replace('%N%', n); altBox.classList.add('on'); wire(altBox);
-    };
+    { const pk = MuseScene.parseAlt(new URLSearchParams(location.search).get('pick') || ''); for (const k in pk) altKept[k] = pk[k]; }
+    const say = s => { altSr.textContent = ''; setTimeout(() => { altSr.textContent = s; }, 30); };
+    const allSeen = G => G.options.every(x => altSeen[G.id] && altSeen[G.id].has(x.id));
+    const altNear = tt => { let best = null, bd = 1e9;
+      for (const G of groups()) { if (G.options.length < 2) continue;
+        const d = tt < G.fork ? G.fork - tt : tt > G.rejoin ? tt - G.rejoin : 0; if (d < bd) { bd = d; best = G; } }
+      return best; };
+    // placement (generic): portrait = in the control row (right end, wraps to the next line when the row is full);
+    // landscape = fixed bottom-right, in the right or bottom letterbox margin when one is wide enough, else "tight"
+    // (28 px circles, 80 % opacity) inside the bottom 10 % corner; the landscape control row keeps room for it
+    function altPlace() {
+      if (!altC) return;
+      const row = $('ml-row');
+      if (!land()) {
+        if (altC.parentNode !== row || altC.previousElementSibling !== $('ml-beat')) $('ml-beat').after(altC);
+        altC.classList.remove('fx', 'tight', 'col'); altC.style.right = altC.style.bottom = ''; ui.style.paddingRight = ''; return;
+      }
+      if (altC.parentNode !== document.body) document.body.append(altC);
+      altC.classList.add('fx');
+      const on = altC.classList.contains('on'), r = ovBox.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+      const w = altC.offsetWidth || 84, h = 44, sideFree = W - r.right, botFree = H - r.bottom;
+      const nC = altC.querySelectorAll('button.c').length || 2, rowW = nC * 44 + (altC.classList.contains('keep') ? 70 : 0);
+      let right = 10, bottom = 4, tight = false, col = false;
+      if (sideFree >= rowW + 8) right = Math.max(4, (sideFree - rowW) / 2);                 // a row in the right margin
+      else if (sideFree >= 46) { col = true; right = Math.max(1, (sideFree - 44) / 2); bottom = 8; }  // a column in it
+      else if (botFree >= h + 4) bottom = Math.max(2, (botFree - h) / 2);                  // a row in the bottom margin
+      else { tight = true; bottom = Math.max(0, Math.min(4, H * 0.1 - h)); }               // small, bottom 10 % corner
+      altC.classList.toggle('tight', tight); altC.classList.toggle('col', col);
+      altC.style.right = `calc(${right}px + env(safe-area-inset-right))`; altC.style.bottom = `calc(${bottom}px + env(safe-area-inset-bottom))`;
+      ui.style.paddingRight = !on ? '' : col ? (sideFree - right + 6) + 'px' : (tight || botFree < h + 4) ? (rowW + 16) + 'px' : '';  // controls never run under the circles
+    }
+    // keep = the editor's decision link (?pick=group:option); the circle gets a gold outline
+    function altKeep(G, id) {
+      altKept[G.id] = id;
+      const q = new URLSearchParams(location.search), pk = MuseScene.parseAlt(q.get('pick') || ''); pk[G.id] = id;
+      q.set('pick', MuseScene.formatAlt(pk)); history.replaceState(null, '', '?' + q.toString());
+      try { navigator.vibrate && navigator.vibrate(30); } catch (e) {}
+      say(`Kept version ${optLetter(G, id)} for ${G.forkBeat || G.id}. The page link now carries the pick.`);
+      altKey = ''; if (id !== G.pick) altSwitch(G.id, id, null); else altTick(t);
+    }
+    function altTap(id, long) {
+      const S = altState; if (!S || altBusy) return; const G = S.G;
+      if (long) { if (allSeen(G)) altKeep(G, id); return; }
+      if (S.mode === 'fork') { if (id === G.pick) { altClosed[G.id + '@f'] = true; altKey = ''; altTick(t); } else altSwitch(G.id, id, G.fork); return; }
+      if (S.mode === 'rejoin') { if (id === G.pick) { altClosed[G.id + '@r'] = true; altKey = ''; altTick(t); }
+        else altSwitch(G.id, id, Math.max(0, G.fork - BACK), true); return; }
+      if (id !== G.pick) altSwitch(G.id, id, null);
+    }
+    function altPaint(G, mode, n, frac) {
+      const showIt = !!G;
+      altC.classList.toggle('on', showIt);
+      if (!showIt) { altState = null; if (altWasOn) { altWasOn = false; altPlace(); } return; }
+      altState = { G, mode };
+      const seen = altSeen[G.id] || new Set(), keep = allSeen(G);
+      const key = [G.id, mode, G.pick, [...seen].join('.'), altKept[G.id] || '', keep, G.options.length].join('|');
+      if (key !== altKey) {
+        const fresh = mode !== 'idle' && !altKey.startsWith(G.id + '|' + mode + '|'); altKey = key;
+        altC.innerHTML = `<span class="ml-ak" aria-hidden="true">hold&nbsp;=&nbsp;keep</span>` + G.options.map((x, i) => {
+          const L = letter(i), cls = ['c', x.id === G.pick ? 'cur' : '', seen.has(x.id) ? 'seen' : '', altKept[G.id] === x.id ? 'kept' : ''].join(' ');
+          const nm = `Version ${L}: ${x.label}` + (x.id === G.pick ? ' (playing)' : '') + (seen.has(x.id) ? ', watched' : '') + (altKept[G.id] === x.id ? ', kept' : '');
+          return `<button class="${cls}" data-o="${esc(x.id)}" title="${esc(x.label)}" aria-label="${esc(nm)}" aria-pressed="${x.id === G.pick}">` +
+            `<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/></svg><span class="ml-ad" aria-hidden="true">${L}</span>` +
+            `<span class="ml-an" aria-hidden="true"></span><span class="ml-as" aria-hidden="true">&#10003;</span></button>`; }).join('');
+        altC.querySelectorAll('button.c').forEach(b => {
+          let timer = 0, fired = false;
+          const down = e => { fired = false; clearTimeout(timer); timer = setTimeout(() => { fired = true; altTap(b.dataset.o, true); }, HOLD); };
+          const up = () => clearTimeout(timer);
+          b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
+          b.addEventListener('contextmenu', e => e.preventDefault());
+          b.addEventListener('click', e => { e.stopPropagation(); if (fired) { fired = false; return; } altTap(b.dataset.o, false); });
+        });
+        altC.classList.toggle('keep', keep && mode !== 'fork');
+        altC.classList.toggle('idle', mode === 'idle'); altC.classList.toggle('cue', mode !== 'idle');
+        if (fresh) { altC.classList.remove('go'); void altC.offsetWidth; altC.classList.add('go');
+          say(mode === 'fork' ? `${G.options.length} versions of ${G.forkBeat || G.id} coming. Tap a circle to choose; no tap plays ${optLetter(G, G.pick)}.`
+            : `Version ${optLetter(G, G.pick)} finished. Tap another circle to watch it from a bit before.`); }
+        altWasOn = true; altPlace();
+      }
+      // landscape: the idle circles hide with the controls; a cue always shows (it is small and in the corner)
+      altC.classList.toggle('hid', land() && mode === 'idle' && ui.classList.contains('hide'));
+      if (mode !== 'idle') { const cur = altC.querySelector('button.cur');
+        if (cur) { cur.querySelector('.ml-an').textContent = n; cur.querySelector('circle').style.strokeDashoffset = (RING * (1 - frac)).toFixed(1); } }
+    }
     // switch group g to option id; resume at viewer time `at` (null = same scene moment, or the fork if inside the group)
     async function altSwitch(g, id, at, skipFork) {
-      if (altBusy) return; altBusy = true; altHide();
+      if (altBusy) return; altBusy = true;
       const was = playing || !!starting, G0 = groups().find(x => x.id === g), tb = film.toBase(t), inG = G0 && t >= G0.fork && t < G0.rejoin;
       if (playing) { tok++; audio.stop(); playing = false; } cancelStart();
-      msg('Loading version ' + optLabel(G0, id) + '\u2026', null, 'alt');
+      say('Loading version ' + optLetter(G0, id));
       try {
         const c = film.choices(); c[g] = id; spec = film.setChoices(c); dur = durOf(spec);
         beats = (spec.beats || []).filter(b => 'start' in b && 'end' in b && b.start < dur);
@@ -575,56 +661,30 @@
         const G = groups().find(x => x.id === g);
         t = at != null ? at : inG ? G.fork : film.toViewer(tb); t = Math.max(0, Math.min(dur, t));
         if (skipFork) altSkipFork[g] = true;
-      } catch (e) { console.warn('muse live: A/B switch failed', e); msg('Could not load that version', null, 'alt'); altBusy = false; return; }
-      msg('', null, 'alt'); altBusy = false; altChipsPaint(); paint(); setUrl(); await draw(t);
+      } catch (e) { console.warn('muse live: A/B switch failed', e); msg('Could not load that version', null, 'alt'); setTimeout(() => msg('', null, 'alt'), 5000); altBusy = false; return; }
+      altBusy = false; altKey = ''; paint(); setUrl(); await draw(t);
       if (was) play();
     }
     function altTick(tt) {
-      if (altBusy) return;
-      for (const G of groups()) {
-        const others = G.options.filter(x => x.id !== G.pick);
-        if (!others.length) continue;
-        if (tt >= G.fork - PRE && tt < G.fork && !altSkipFork[G.id] && !altClosed[G.id + '@f']) {
-          const n = Math.max(1, Math.ceil(G.fork - tt));
-          altShow(G.id + '@f', n, `<div class="hd"><div class="n">%N%</div><div class="q">Two versions of ${esc(G.forkBeat || G.id)} are coming. Which one?</div></div>
-            <div class="opts">${G.options.map(x => `<button data-o="${esc(x.id)}" class="${x.id === G.pick ? 'cur' : ''}">${esc(x.label)}</button>`).join('')}</div>
-            <div class="ft">No tap: ${esc(optLabel(G, G.pick))} plays.</div>`,
-            box => box.querySelectorAll('button[data-o]').forEach(b => b.onclick = e => { e.stopPropagation();
-              if (b.dataset.o === G.pick) { altClosed[G.id + '@f'] = true; altHide(); } else altSwitch(G.id, b.dataset.o, G.fork); }));
-          return;
-        }
-        if (tt >= G.rejoin && tt < G.rejoin + AFTER && !altClosed[G.id + '@r']) {
-          (altSeen[G.id] = altSeen[G.id] || new Set()).add(G.pick);
-          const n = Math.max(1, Math.ceil(G.rejoin + AFTER - tt)), all = G.options.every(x => altSeen[G.id].has(x.id));
-          const nx = others.find(x => !altSeen[G.id].has(x.id)) || others[0];
-          altShow(G.id + '@r' + (all ? 'k' : ''), n, all
-            ? `<div class="hd"><div class="n">%N%</div><div class="q">You saw every version of ${esc(G.forkBeat || G.id)}. Which one stays?</div></div>
-               <div class="opts">${G.options.map(x => `<button data-k="${esc(x.id)}">Keep ${esc(x.label)}</button>`).join('')}
-               <button class="ghost" data-w="${esc(nx.id)}">Watch ${esc(nx.label)} again</button></div>`
-            : `<div class="hd"><div class="n">%N%</div><div class="q">That was ${esc(optLabel(G, G.pick))}.</div></div>
-               <div class="opts"><button class="go" data-w="${esc(nx.id)}">Watch ${esc(nx.label)} from a bit before</button>
-               <button class="ghost" data-x="1">Keep going</button></div>`,
-            box => {
-              box.querySelectorAll('button[data-w]').forEach(b => b.onclick = e => { e.stopPropagation(); altClosed[G.id + '@r'] = false;
-                altSwitch(G.id, b.dataset.w, Math.max(0, G.fork - BACK), true); });
-              box.querySelectorAll('button[data-x]').forEach(b => b.onclick = e => { e.stopPropagation(); altClosed[G.id + '@r'] = true; altHide(); });
-              box.querySelectorAll('button[data-k]').forEach(b => b.onclick = e => { e.stopPropagation(); altClosed[G.id + '@r'] = true;
-                const q = new URLSearchParams(location.search), pk = MuseScene.parseAlt(q.get('pick')); pk[G.id] = b.dataset.k;
-                q.set('pick', MuseScene.formatAlt(pk)); history.replaceState(null, '', '?' + q.toString());
-                if (b.dataset.k !== G.pick) altSwitch(G.id, b.dataset.k, null); else altHide();
-                msg(`Picked ${optLabel(G, b.dataset.k)} for ${G.forkBeat || G.id}. Send this link to the editor.`, null, 'alt');
-                setTimeout(() => msg('', null, 'alt'), 6000); });
-            });
-          return;
-        }
-        if (tt >= G.rejoin + AFTER || tt < G.fork - PRE - 1) { if (altSkipFork[G.id] && tt >= G.rejoin + AFTER) altSkipFork[G.id] = false;
-          if (tt < G.fork - PRE - 1 || tt >= G.rejoin + AFTER) { delete altClosed[G.id + '@f']; delete altClosed[G.id + '@r']; } }
+      if (altBusy || !altC) return;
+      let G = null, mode = 'idle', n = 0, frac = 0;
+      for (const g of groups()) {
+        if (g.options.length < 2) continue;
+        if (tt >= g.fork - CUE && tt < g.fork && !altSkipFork[g.id] && !altClosed[g.id + '@f']) {
+          G = g; mode = 'fork'; n = Math.max(1, Math.ceil(g.fork - tt)); frac = Math.max(0, Math.min(1, (g.fork - tt) / CUE)); break; }
+        if (tt >= g.rejoin && tt < g.rejoin + CUE && !altClosed[g.id + '@r']) {
+          (altSeen[g.id] = altSeen[g.id] || new Set()).add(g.pick);
+          G = g; mode = 'rejoin'; n = Math.max(1, Math.ceil(g.rejoin + CUE - tt)); frac = Math.max(0, Math.min(1, (g.rejoin + CUE - tt) / CUE)); break; }
+        if (tt >= g.rejoin + CUE || tt < g.fork - CUE - 1) { if (altSkipFork[g.id] && tt >= g.rejoin + CUE) altSkipFork[g.id] = false;
+          delete altClosed[g.id + '@f']; delete altClosed[g.id + '@r']; }
       }
-      altHide();
+      altPaint(G || altNear(tt), G ? mode : 'idle', n, frac);
     }
-    altBox.addEventListener('click', e => e.stopPropagation());
-    altChipsPaint();
-    window.museLive.alt = { groups, choices: () => film.choices(), set: altSwitch, tick: altTick, show: tt => { altKey = ''; altTick(tt); } };
+    altC.addEventListener('click', e => e.stopPropagation());
+    altC.addEventListener('pointerdown', e => e.stopPropagation());
+    altTick(t);
+    window.museLive.alt = { groups, choices: () => film.choices(), set: altSwitch, tick: altTick, show: tt => { altKey = ''; altTick(tt); },
+      tap: (id, long) => altTap(id, long), state: () => altState && { group: altState.G.id, mode: altState.mode, key: altKey } };
     // ---- voice-mode controls (loading page radio pair + paused-controls button); labels come from the scene JSON
     const VM = audio.modes, vmKeys = VM && audio.voice ? Object.keys(VM.modes) : [];
     const vmLabel = k => (VM.modes[k] && VM.modes[k].label) || k;

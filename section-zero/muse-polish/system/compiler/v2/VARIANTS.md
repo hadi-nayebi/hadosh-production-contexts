@@ -54,11 +54,23 @@ Voice clips of the inline stretch are replaced by the option's clips; music play
   `film.base` = the scene as written. `MuseScene.parseAlt('g:o,g2:o2')` / `formatAlt`.
 * `MuseAudio.create(...).setSpec(spec, T)` swaps the timeline, loading only takes not decoded yet.
 * Live page (`live.js`): URL `?alt=alt-b040:b` reproduces a choice (only non-default picks are written).
-  3 s before a fork: a 3-2-1 countdown with one big button per version (no tap = the current one plays). For 5 s
-  after the rejoin: "Watch <other> from a bit before" (jumps to fork − 4 s on the other version, no countdown that
-  pass) or "Keep going". When every version was seen: "Keep A / Keep B" writes `?pick=group:option` into the URL
-  (send the link to the editor; ALT-SELECT records it as `decided`). The A/B chip row above the scrub bar shows
-  each group's current version; tap to switch.
+  UX (Hadi 2026-12-11 22:23: no pop-up cards, never cover the video): one small circle per version, labelled
+  A, B, C… in option order (the option label is only the tooltip / screen-reader name).
+  - Where: portrait = right end of the control row under the video (Play / skip / time); landscape = bottom-right
+    corner, inside the letterbox margin when there is one, else 28 px circles at 80 % opacity in the bottom 10 %
+    corner (the landscape control row keeps room for them). Visual circle 28–34 px, tap target 40×44 px.
+  - Fork cue: 5 s before the fork beat the circles light up; the circle that plays if nobody taps (the default /
+    current pick) is filled and carries a thin ring draining 5→1 with a small number. Tap a circle = that version
+    from the fork. No tap = the default plays.
+  - Rejoin cue: for 5 s after the chosen version ends, the circles light up again, watched ones carry a small tick,
+    the ring drains on the current one. Tap another circle = jump to fork − 4 s on that version (no fork cue that
+    pass). No tap = the film just continues.
+  - Otherwise the nearest group's circles stay small and dim in the control row (hidden with the landscape controls);
+    tap = switch version at the same moment.
+  - Once every version was watched: press and hold a circle (0.6 s) = keep it → `?pick=group:option` in the URL
+    (send the link to the editor; ALT-SELECT records it as `decided`); the kept circle gets a gold outline and a
+    tiny "hold = keep" hint shows beside the circles.
+  - `window.museLive.alt`: `groups()`, `choices()`, `set(g, id, at)`, `tap(id, long)`, `state()`, `show(t)`.
 * Capture/final render (`player.html`, `capture2.py`) load without choices → inline content only, no overlay.
   A `decided` non-inline option must be spliced into the timeline (ALT-SELECT) before the final render; the
   validator warns until then.
