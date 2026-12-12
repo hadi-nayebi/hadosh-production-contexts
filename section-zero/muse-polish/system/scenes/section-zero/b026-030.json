@@ -1800,7 +1800,7 @@
       "time": [
        [
         "L-w27-start",
-        -0.15
+        -0.316667
        ],
        1000000000.0
       ],
@@ -1917,7 +1917,7 @@
         ]
        ]
       },
-      "why": "galleon arrow grows out of its two numbers: starts on \"START to point\", lands on \"di-REC-tion\" (P054b E5); dims at B029, fades at the B031 lead-in. | VIS-E2b (Hadi 10:14 weak visuals): after the galleon value marks (single 171.65, two 172.55 film) the galleon arrow grows out of its two numbers on \"start\", then yacht, then runabout, 0.7 s apart, 0.5 s each, eased; shaft 10 px, head 32 px for phone; no boat names (Hadi 10:15, LBL-1); camera untouched.",
+      "why": "galleon arrow grows out of its two numbers: starts on \"START to point\", lands on \"di-REC-tion\" (P054b E5); dims at B029, fades at the B031 lead-in. | VIS-E2b (Hadi 10:14 weak visuals): after the galleon value marks (single 171.65, two 172.55 film) the galleon arrow grows out of its two numbers on \"start\", then yacht, then runabout, 0.7 s apart, 0.5 s each, eased; shaft 10 px, head 32 px for phone; no boat names (Hadi 10:15, LBL-1); camera untouched. | row 6028 (std.sync.entry): -5 f, starts 0.31 s before \"START\" (take 4.78).",
       "children": [
        {
         "id": "arrow-galleon-shaft",
@@ -1949,14 +1949,14 @@
           [
            [
             "L-w27-start",
-            -0.15
+            -0.316667
            ],
            0
           ],
           [
            [
             "L-w27-start",
-            0.35
+            0.183333
            ],
            1,
            "standard"
@@ -1991,14 +1991,14 @@
           [
            [
             "L-w27-start",
-            -0.15
+            -0.316667
            ],
            -32
           ],
           [
            [
             "L-w27-start",
-            0.35
+            0.183333
            ],
            281.0,
            "standard"
@@ -2009,14 +2009,14 @@
           [
            [
             "L-w27-start",
-            0.0
+            -0.166667
            ],
            0.0
           ],
           [
            [
             "L-w27-start",
-            0.067
+            -0.099667
            ],
            1.0,
            "linear"
@@ -2043,7 +2043,7 @@
       "time": [
        [
         "L-w27-start",
-        0.55
+        0.183333
        ],
        1000000000.0
       ],
@@ -2185,7 +2185,7 @@
         ]
        ]
       },
-      "why": "yacht arrow: a second word gets its direction on \"MEAN-ings\" (P054b E7); dims at B029, comes back with the yacht again. | VIS-E2b (Hadi 10:14 weak visuals): after the galleon value marks (single 171.65, two 172.55 film) the galleon arrow grows out of its two numbers on \"start\", then yacht, then runabout, 0.7 s apart, 0.5 s each, eased; shaft 10 px, head 32 px for phone; no boat names (Hadi 10:15, LBL-1); camera untouched.",
+      "why": "yacht arrow: a second word gets its direction on \"MEAN-ings\" (P054b E7); dims at B029, comes back with the yacht again. | VIS-E2b (Hadi 10:14 weak visuals): after the galleon value marks (single 171.65, two 172.55 film) the galleon arrow grows out of its two numbers on \"start\", then yacht, then runabout, 0.7 s apart, 0.5 s each, eased; shaft 10 px, head 32 px for phone; no boat names (Hadi 10:15, LBL-1); camera untouched. | row 6028 (std.sync.entry): -11 f, cued to \"POINT\" (take 5.20 whisper / 5.32 burst), starts 0.23-0.35 s before, right after the galleon arrow finishes (one at a time, cut order).",
       "children": [
        {
         "id": "arrow-yacht-shaft",
@@ -2217,14 +2217,14 @@
           [
            [
             "L-w27-start",
-            0.55
+            0.183333
            ],
            0
           ],
           [
            [
             "L-w27-start",
-            1.05
+            0.683333
            ],
            1,
            "standard"
@@ -2259,14 +2259,14 @@
           [
            [
             "L-w27-start",
-            0.55
+            0.183333
            ],
            -32
           ],
           [
            [
             "L-w27-start",
-            1.05
+            0.683333
            ],
            267.0,
            "standard"
@@ -2277,14 +2277,14 @@
           [
            [
             "L-w27-start",
-            0.7
+            0.333333
            ],
            0.0
           ],
           [
            [
             "L-w27-start",
-            0.767
+            0.400333
            ],
            1.0,
            "linear"
@@ -2311,7 +2311,7 @@
       "time": [
        [
         "L-w27-start",
-        1.25
+        0.716667
        ],
        1000000000.0
       ],
@@ -2428,7 +2428,7 @@
         ]
        ]
       },
-      "why": "runabout arrow: every word now points somewhere (\"better than\", P054b E8), ends before the value marks step back. | VIS-E2b (Hadi 10:14 weak visuals): after the galleon value marks (single 171.65, two 172.55 film) the galleon arrow grows out of its two numbers on \"start\", then yacht, then runabout, 0.7 s apart, 0.5 s each, eased; shaft 10 px, head 32 px for phone; no boat names (Hadi 10:15, LBL-1); camera untouched.",
+      "why": "runabout arrow: every word now points somewhere (\"better than\", P054b E8), ends before the value marks step back. | VIS-E2b (Hadi 10:14 weak visuals): after the galleon value marks (single 171.65, two 172.55 film) the galleon arrow grows out of its two numbers on \"start\", then yacht, then runabout, 0.7 s apart, 0.5 s each, eased; shaft 10 px, head 32 px for phone; no boat names (Hadi 10:15, LBL-1); camera untouched. | row 6028 (std.sync.entry): -16 f, cued to \"di-REC-tion\" (take 5.78 energy / 5.80 whisper), starts 0.28-0.30 s before, right after the yacht arrow finishes.",
       "children": [
        {
         "id": "arrow-runabout-shaft",
@@ -2460,14 +2460,14 @@
           [
            [
             "L-w27-start",
-            1.25
+            0.716667
            ],
            0
           ],
           [
            [
             "L-w27-start",
-            1.75
+            1.216667
            ],
            1,
            "standard"
@@ -2502,14 +2502,14 @@
           [
            [
             "L-w27-start",
-            1.25
+            0.716667
            ],
            -32
           ],
           [
            [
             "L-w27-start",
-            1.75
+            1.216667
            ],
            254.0,
            "standard"
@@ -2520,14 +2520,14 @@
           [
            [
             "L-w27-start",
-            1.4
+            0.866667
            ],
            0.0
           ],
           [
            [
             "L-w27-start",
-            1.467
+            0.933667
            ],
            1.0,
            "linear"
@@ -4074,7 +4074,7 @@
       "time": [
        [
         "L-w27-center",
-        -0.5
+        -0.433333
        ],
        1000000000.0
       ],
@@ -4095,14 +4095,14 @@
         [
          [
           "L-w27-center",
-          -0.5
+          -0.433333
          ],
          0.35
         ],
         [
          [
           "L-w27-center",
-          -0.2
+          -0.133333
          ],
          1.0,
          "decelerate"
@@ -4112,21 +4112,21 @@
         [
          [
           "L-w27-center",
-          -0.5
+          -0.433333
          ],
          0.0
         ],
         [
          [
           "L-w27-center",
-          -0.2
+          -0.133333
          ],
          1.0,
          "decelerate"
         ]
        ]
       },
-      "why": "the centre every arrow starts from; appears as \"from the CEN-ter\" is said (P054b E1: one eased scale+fade 0.30 s, settled 0.20 s before the word)"
+      "why": "the centre every arrow starts from; appears as \"from the CEN-ter\" is said (P054b E1: one eased scale+fade 0.30 s, settled 0.20 s before the word) | row 6028 (std.sync.entry): +2 f, starts 0.43 s (energy /s/ 1.46) / 0.49 s (whisper 1.52) before \"CEN-ter\" on take ravi-b027, settled 0.13-0.19 s before."
      }
     ]
    },
