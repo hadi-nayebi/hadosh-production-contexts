@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "LEARN-0947",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/6759.md",
+   "knowledge/INDEX.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: STD 6751/6752 reviewed, ATOM 6757/6758, L-223..226, uptake/INDEX",
+  "enqueued_at": 1797086859.6398473
+ },
+ {
+  "job_id": "SYNC-MERGE-0951",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1652.md",
+   "jobs/ctx/1653.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0951",
+  "author": "ravi",
+  "files": [
+   "context/AGENTS.md",
+   "playbooks/CTX.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "AGENTS.md": [
+    10070,
+    10014
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
