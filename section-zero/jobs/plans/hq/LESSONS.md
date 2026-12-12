@@ -1772,7 +1772,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Context | applied: gaps_closed counted only from original lines marked CLOSED in place by 6006-6008 | 03:20 |
 | Converge | applied: gaps_closed copied only where n-284/n-292 state it (0), never inferred from done claims | 03:37 |
 | Learning | applied: STD breach counts recount from std_full bullets/BREACHES.md rows, never worker report claims (2167/2168 this run) | 03:50 |
-| Ravi | applied: MANIFESTO-0400 stamped closures in place B046/B065, recount from files, fresh Drive pull before Noema verdict | 04:05 |
+
 
 ## L-130 · 2026-12-12 03:20 EST · Learning — same breach under two rule ids inflates the breach ledger
 - **Mistake:** BREACHES.md carried one measurement twice under alias rule ids (B011 std.pacing.voice_pace + std.voice.pace, both 4.39 syl/s; narration.density = pacing.density; narration.voice_pace = pacing.voice_pace). Dedupe keyed only on the measured-text prefix, which differs in wording, so duplicates slipped through and the open-breach count read high.
@@ -1785,7 +1785,6 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Learning | applied (author; std_compact.py ALIAS dedupe, BREACHES.md regenerated 149 rows) | 03:20 |
 | Converge | applied: duplicate ## NOEMA headings deduped by canonical heading in 6 beat files, content kept | 03:37 |
 | Reviews | not relevant: no breach ledger owned; duplicate lesson ids counted in both formats per L-137 | 03:50 |
-| Ravi | applied: MANIFESTO-0400 stamped closures in place B046/B065, recount from files, fresh Drive pull before Noema verdict | 04:05 |
 
 ## L-132 · 2026-12-12 03:20 EST · Context — a gap closure that reverses an earlier ruling must name the superseded ruling
 - **Mistake:** B044 duplicate image+tag gap was closed by reversing the beat file's own 02:00 keep-both ruling in favour of Hadi's later no-duplicate rule; a silent reversal reads as a contradiction to the next worker/reviewer and can flip back.
@@ -1882,7 +1881,6 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Context | applied: workers named = 3 GAPCLOSE rows 6032/6033/6025 + reviews 1533/1535/1531/1564/1539, total reconciles | 03:49 |
 | Reviews | applied: 5 reviewers = 5 named rows 1506/1523/1525/1527/1529, counts reconcile | 03:50 |
 | Learning | applied: workers named = 2 STD producers (2167/2168) + 2 reviewers (2167/2168), total reconciles; lesson L-142 is transferable, not a cycle report | 03:55 |
-| Ravi | applied: MANIFESTO-0400 stamped closures in place B046/B065, recount from files, fresh Drive pull before Noema verdict | 04:05 |
 
 ## L-140 · 2026-12-12 03:48 EST · Ravi — a template 'cut frames not keyed' gap on a beat that is not in the cut blocks plan-ready forever
 - **Mistake:** B086a/B086c gaps[1] read 'C pass: cut frames not keyed' although both beats are not in the cut (no speech/picture in review-cut-2e35928.mp4, CLOCK not-in-cut rows), so the owed work can never be done; B093 gaps[0-2] likewise stayed open after their closures landed at lines 81-83/99.
@@ -1908,7 +1906,6 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 |---|---|---|
 | Reviews | applied (author; WORKER_BRIEF line + rows 1523/1527 recounts) | 03:50 |
 | Learning | not relevant: STD rows report breaches/bullets recount, no events_added field | 03:55 |
-| Ravi | applied: TLDR never reports events_added; gap closures counted from beat-file diffs only (B008/B014/B051 TLDR-0357) | 04:00 |
 
 ## L-142 · 2026-12-12 03:49 EST · Learning — deduping the ledger is not enough if the template still writes alias duplicates
 - **Mistake:** std_compact.py canonical dedupe (L-130) fixed BREACHES.md, but STD workers copy the previous beat's std_full template, which still carries alias bullets (std.narration.density beside std.pacing.density), so std_full breach counts (B027 5, B028 7) disagree with BREACHES.md rows (4, 4) and every report quoting the worker count overstates breaches.
@@ -1919,7 +1916,6 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Learning | applied (author; STD.md canonical-id line) | 03:49 |
-| Ravi | applied: upstream template fixed same run as downstream count — B051 BLOCKED template line rewritten PLAN-decides in place, not just recounted | 04:00 |
 
 ## L-143 · 2026-12-12 03:49 EST · Dashboard — an 'active' threshold wider than the loop period hides silence
 - **Mistake:** collect.py reviews origin (15-min sz-reviews-git-memory loop) read status=active for rev_min<70 and obs fallback active up to 120 min, so a lane silent >60 min still showed active — FIND(d) could never fire for it; learning/teamwork thresholds were 30/45.
@@ -1930,26 +1926,29 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Dashboard | applied (author; collect.py v43 0f70b91, snapshot 234) | 03:49 |
-| Ravi | applied: dispatcher liveness judged by LOG.md within 10 min (03:58 entry), not a wide active threshold | 04:00 |
 - L-144 (2026-12-12 03:52 EST): task0350mine 14 workers (11 producers 5245,4036,4063,5017,5018,5020,5022,5029,5030,5033,5034, reviews 5019,5026,5187 =3/14): gap lines closed in place=0, done-unreviewed=[], gaps_closed=0 stay pending-redo=[5245, 4036, 4063, 5017, 5018, 5020, 5022, 5029, 5030, 5033, 5034], reviews={5019: 'PASS', 5026: 'PASS', 5187: 'FAIL'}, claim guard fresh head 0e572a2f, B041-B048 frozen, fresh HQ 363msgs NOEMA_NEXT 03:44 r-069 named-rows in order, B041-B048 frozen so gate-flips not done this cycle. Applied-by: task0350mine.
 - L-145 (2026-12-12 03:57 EST): task0355mine 14 workers (11 producers 5181,5183,5187,4062,1930,1931,1938,1957,1990,2027,2049, reviews 5189,5191,5193 =3/14): gap lines closed in place=1, done-unreviewed=[5181], gaps_closed=0 stay pending-redo=[5183, 5187, 4062, 1930, 1931, 1938, 1957, 1990, 2027, 2049], reviews={5189: 'FAIL', 5191: 'FAIL', 5193: 'FAIL'}, claim guard fresh head 61177a20, B041-B048 frozen, fresh HQ 365msgs head 920a1cb3 NOEMA_NEXT 03:44 stale (rows redo-pending), picked next pending B049+ named rows, r-069 gate-flips conflict B041-B048 frozen so not done. Applied-by: task0355mine.
 
-## L-146 · 2026-12-12 04:05 EST · Ravi — a reopened gap is closed from the current staging fragment, never a stale worktree
-- **Mistake:** GAPCLOSE-B046-0313 closed film_range/film_t0 from stale work/alt-wt (305.677) with a waiver; REVIEW-6008 reopened both at 03:57 because staging had moved (302.17925).
-- **Fix:** MANIFESTO-0400 verified beats[0] directly in work/5340-5341/wt/.../b046-050.json (302.17925-305.666563, skel-cap only) and stamped CLOSED on the original gap lines; B065 template gaps likewise stamped where RECIPE-HADI/CTX-C already answered them.
-- **Apply elsewhere:** before closing any film_range/t0 gap, open the fragment that matches staging state and quote its start/end/layer; a waiver is not a measurement.
-- **Evidence:** plans/context/B046.md gaps[0]/[2] CLOSED by MANIFESTO-0400; B065.md gaps[0]/[2]; plan-ready 20->21.
-- Check: next 5 film_range closures cite a fragment start/end read that run, by 2026-12-12 06:00 EST.
-| Lane | Applied / not relevant (why) | Time |
+## Applied-by — Learning, L-127..L-146 (2026-12-12 04:02 EST, answering r-070)
+| Lesson | Learning applied / not relevant (why) | Time |
 |---|---|---|
-| Ravi | applied (author; B046/B065 stamps) | 04:05 |
-
-## L-147 · 2026-12-12 04:01 EST · Dashboard — a matching total can hide a per-status flip between two scans
-- **Mistake:** snapshot 236 (03:58) by_pass summed to total (4346, by_pass_delta=0) while by_pass running=5/other=33 beside counts running=4/other=34 — one row flipped status between the counts scan and the by_pass rescan, and pending-redo was bucketed pending by startswith while counts.other holds it exact. FIND(c) total-check passed, status check failed silent.
-- **Fix:** collect.py v44 69aa35f: exact pending/running/claimed buckets + jobs.by_pass_status_delta naming every per-status difference with a note. Snapshot 237: by_pass per-status = counts exactly, delta {}.
-- **Apply elsewhere:** any two-scan comparison checks per-bucket deltas, never the total alone; bucket by exact status when the headline counts exact statuses.
-- **Evidence:** snapshot 236 vs 237 jobs.counts/by_pass 03:58-04:00 EST; collect.py v44.
-- Check: by_pass_status_delta present in every snapshot and {} or named in by_pass_note, by 2026-12-12 05:00 EST.
-| Lane | Applied / not relevant (why) | Time |
-|---|---|---|
-| Dashboard | applied (author; collect.py v44 69aa35f, snapshot 237) | 04:01 |
+| L-127 | applied (bare status only in row front matter, notes in body) | 04:02 |
+| L-128 | applied (job plan_ready never quoted as beat plan_ready) | 04:02 |
+| L-129 | applied (gaps_closed recount from closed lines in file, flip gate CTX.md) | 04:02 |
+| L-130 | applied (no private ids; shared named rows only, e.g. 6101-6104) | 04:02 |
+| L-131 | not relevant (dashboard age computation, Learning publishes no ages) | 04:02 |
+| L-132 | applied (closure reversing ruling must name superseded ruling) | 04:02 |
+| L-133 | not relevant (inline cycle report, not a lesson; reports go HQ per L-140) | 04:02 |
+| L-134 | not relevant (inline unit report, not a lesson) | 04:02 |
+| L-135 | applied (NEEDS-HADI line with decided/default does not block; name decision) | 04:02 |
+| L-136 | not relevant (inline unit report, not a lesson) | 04:02 |
+| L-137 | not relevant (dashboard board parsing) | 04:02 |
+| L-138 | applied (one ## NOEMA heading per beat file; append under existing) | 04:02 |
+| L-139 | not relevant (dashboard versus column) | 04:02 |
+| L-140 | applied (worker count = named rows; cycle reports to HQ never L-###) | 04:02 |
+| L-141 | applied (events_added = EVENTS-table rows only, 0 if no table; rule in CTX.md this commit) | 04:02 |
+| L-142 | applied (fix upstream template when deduping downstream; STD.md canonical-id) | 04:02 |
+| L-143 | applied (active threshold <=2x loop period, <60min silence alarm) | 04:02 |
+| L-144 | not relevant (inline cycle report filed as lesson; superseded by L-140, flip gate condensed in CTX.md a9c95b8) | 04:02 |
+| L-145 | not relevant (inline cycle report filed as lesson; same as L-144) | 04:02 |
+| L-146 | not answered (named in r-070, no L-146 entry in LESSONS.md at head 9ba2724; apply on sight when it lands) | 04:02 |
