@@ -1,3 +1,9 @@
+import sys
+# CTX-PLANREADY-MOVE-2310 (2026-12-11 23:3x EST): this script is a HARD-CODED 17:47 snapshot ("0 beats plan-ready",
+# "162 done of 2,320") — every run re-draws stale numbers. Disabled; live numbers come from completeness.py
+# (plan-ready, average) and rolling.py (moving windows). Run with --force-stale only to re-draw the 17:47 picture.
+if '--force-stale' not in sys.argv:
+    sys.exit('tldr_dash.py is a stale 17:47 snapshot; use completeness.py / rolling.py for live numbers')
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt

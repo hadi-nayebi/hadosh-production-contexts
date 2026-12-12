@@ -258,6 +258,16 @@ def main():
                           for i, u in enumerate(units)],
                'per_beat': [{k: v for k, v in x.items()} for x in beats]}
     json.dump(summary, open(CTX + 'COMPLETENESS.json', 'w'), indent=1)
+    # CTX-PLANREADY-MOVE-2310: CONTEXT_HUB.md ("load this first") carried its own plan-ready/average
+    # copy, rebuilt only when hub.py ran (23:06: 8 / 39.2% while the scorer said 13 / 40.0%). Rebuild it
+    # here from local files + cached GitHub data (0 GitHub calls, ~2.5 s) so every reader sees one number.
+    if '--no-hub' not in sys.argv:
+        try:
+            import hub, contextlib
+            with contextlib.redirect_stdout(sys.stderr):  # keep --json stdout pure JSON
+                hub.build()
+        except Exception as e:  # never let the hub break the score
+            print('hub rebuild skipped:', e, file=sys.stderr)
     png = draw(summary, beats, now)
     summary['png'] = png
     if '--json' in sys.argv:

@@ -1,13 +1,13 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-11 23:06 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-11 23:06 EST.
+Updated 2026-12-11 23:24 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-11 23:06 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **124** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **3735** files — done 539 · to review 296 · pending 1167 · deferred 1132 · duplicate 10 · machine-checked 16 · skipped 200 · waiting-context 374 · waiting-hadi 1
-- Ready to plan: **8 / 124** beats · average completeness 39.2%
+- Jobs: **3774** files — done 580 · to review 280 · claimed 3 · pending 1163 · deferred 1132 · duplicate 10 · machine-checked 16 · skipped 200 · waiting-context 374 · waiting-hadi 16
+- Ready to plan: **13 / 124** beats · average completeness 40.0%
 - Noema findings folded in: 102 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
 - Video edits never happen here: EXECUTE jobs work on `muse/sz-next`; only Ravi fast-forwards `muse/section-zero-polish` (live).
@@ -85,22 +85,22 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
-| 1 | Opening | B001–B008 | 8/8 | 41 | 0 | 24 | TX-B006 (22:31) |
-| 2 | 1D | B009–B020 | 12/12 | 34 | 0 | 73 | STD-B015 (22:39) |
-| 3 | 2D | B021–B035 | 15/15 | 41 | 0 | 126 | ALT-ADD-B024 (22:42) |
-| 4 | 3D | B036–B048 | 13/13 | 90 | 8 | 155 | CTX-ASSET-B042 (23:08) |
+| 1 | Opening | B001–B008 | 8/8 | 41 | 0 | 24 | REVIEW-CODE-B005-RW (23:22) |
+| 2 | 1D | B009–B020 | 12/12 | 34 | 0 | 73 | CTX-W-B009 (23:22) |
+| 3 | 2D | B021–B035 | 15/15 | 41 | 0 | 126 | CTX-W-B021 (23:21) |
+| 4 | 3D | B036–B048 | 13/13 | 98 | 13 | 155 | REVIEW-GAP-1848 (23:25) |
 | 5 | Computer · local space | B049–B051 | 3/3 | 67 | 0 | 21 | SKEL-FIX-B051 (23:05) |
-| 6 | Fan + 4th dimension | B052–B054 | 3/3 | 48 | 0 | 3 | SKEL-FIX-B053 (23:06) |
-| 7 | Boatness | B055–B055 | 1/1 | 44 | 0 | 0 | ALT-ADD-B055 (22:48) |
-| 8 | Back to local space · purpose | B056–B064 | 9/9 | 32 | 0 | 40 | ALT-ADD-B056 (23:00) |
+| 6 | Fan + 4th dimension | B052–B054 | 3/3 | 48 | 0 | 3 | ALT-ADD-B053 (23:19) |
+| 7 | Boatness | B055–B055 | 1/1 | 44 | 0 | 0 | SKEL-FIX-B055 (23:17) |
+| 8 | Back to local space · purpose | B056–B064 | 9/9 | 32 | 0 | 40 | SKEL-FIX-B057 (23:24) |
 | 9 | House tour | B065–B077 | 12/12 | 31 | 0 | 66 | ALT-ADD-B068 (22:47) |
-| 10 | Sphere | B078–B082c | 9/9 | 31 | 0 | 16 | ALT-ADD-B082b (22:51) |
+| 10 | Sphere | B078–B082c | 9/9 | 31 | 0 | 16 | CTX-STYLE-B081-B082c (23:22) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 11 | 0 | 1 | ALT-ADD-B082d (22:49) |
 | 12 | Language space | B083–B094 | 17/17 | 24 | 0 | 32 | ALT-ADD-B092a (22:59) |
 | 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 36 | 0 | 22 | ALT-ADD-B094c (22:59) |
 | 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 20 | 0 | 21 | ALT-ADD-B094i (23:04) |
 | 15 | Directions keep producing | B095–B102 | 6/6 | 24 | 0 | 5 | ALT-ADD-B099 (23:02) |
-| 16 | Stay inside → Attention | B105–B108 | 4/4 | 33 | 0 | 8 | ALT-ADD-B105 (23:04) |
+| 16 | Stay inside → Attention | B105–B108 | 4/4 | 33 | 0 | 8 | REVIEW-CTX-AUD-B108 (23:27) |
 | 17 | Prediction | B109–B109 | 1/1 | 33 | 0 | 0 | SKEL-ASR (22:25) |
 
 ARC v2 (22 steps, ending expanded) is a draft until Hadi answers the runtime question.
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-11 23:06 EST):
 
 Recently finished locally:
 
-- 23:08 CTX-ASSET-B042 (B042, done)
-- 23:07 CTX-AUD-B043 (B043, done-unreviewed)
-- 23:06 SKEL-FIX-B053 (B053, done-unreviewed)
-- 23:06 CTX-ASSET-B041 (B041, done)
-- 23:06 CTX-ASSET-B043 (B043, done-unreviewed)
-- 23:06 CTX-ASSET-B044 (B044, done-unreviewed)
-- 23:05 SKEL-FIX-MUSIC-B048 (B048, done)
-- 23:05 SKEL-FIX-B050 (B050, done)
-- 23:05 SKEL-FIX-B051 (B051, done)
-- 23:05 SKEL-FIX-B052 (B052, done-unreviewed)
+- 23:27 REVIEW-CTX-AUD-B108 (B108, done)
+- 23:25 REVIEW-GAP-1848 (B036-B039, done)
+- 23:24 SKEL-FIX-B057 (B057, done)
+- 23:24 CTX-AUD-B048 (B048, done)
+- 23:24 PLAN-B043 (B043, done)
+- 23:24 FIX-2310-HQ (, done)
+- 23:23 ACT-1825 (ALL, done)
+- 23:23 CTX-AUD-B108 (B108, done)
+- 23:23 GAP-1848 (B036-B039, done)
+- 23:23 GHBUDGET-1849 (ALL, done)
 
 ## Cross-project
 
