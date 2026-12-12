@@ -1,0 +1,84 @@
+[
+ {
+  "job_id": "MANIFESTO-1000",
+  "author": "ravi",
+  "files": [
+   "context/B061.md",
+   "context/B071.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/6279.md",
+   "manifesto/20261212-10.md"
+  ],
+  "lines_added": 106,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B061.md": [
+    101806,
+    101807
+   ],
+   "B071.md": [
+    92082,
+    92386
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797087913.0854878
+ },
+ {
+  "job_id": "CONVERGE-1005",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B067.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/6280.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 28,
+  "beat_bytes": {
+   "B067.md": [
+    99293,
+    100172
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "resolve B067/B062 duplicate rows counted once, hub refresh, lessons L-226..L-230",
+  "enqueued_at": 1797088047.8476639
+ },
+ {
+  "job_id": "SYNC-MERGE-1009",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1660.md",
+   "jobs/ctx/1661.md",
+   "jobs/ctx/1669.md",
+   "jobs/ctx/1670.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1009",
+  "author": "ravi",
+  "files": [
+   "context/hub_cache.json"
+  ],
+  "lines_added": 76,
+  "lines_removed": 76,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
