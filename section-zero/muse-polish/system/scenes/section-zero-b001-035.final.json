@@ -28,7 +28,7 @@
   1280,
   720
  ],
- "duration": 802.010656,
+ "duration": 800.823365,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -1810,7 +1810,7 @@
     "B094j"
    ],
    "start": 615.327656,
-   "end": 718.668656,
+   "end": 717.481365,
    "theme_rules": {
     "motion_style": "panel-based: word chips combine, arrows fan and sum",
     "entrance_ease": "unspecified in sources",
@@ -1971,8 +1971,8 @@
     "B095",
     "B109"
    ],
-   "start": 718.668656,
-   "end": 802.010656,
+   "start": 717.481365,
+   "end": 800.823365,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -2235,7 +2235,7 @@
    "section-zero/alt-b055.json#/variants",
    "section-zero/alt-b049.json#/variants",
    "section-zero/alt-b056.json#/variants",
-             "section-zero/alt-b062.json#/variants",
+   "section-zero/alt-b062.json#/variants",
    "section-zero/alt-b064.json#/variants",
    "section-zero/alt-b066.json#/variants",
    "section-zero/alt-b060.json#/variants",
@@ -9604,7 +9604,7 @@
    "section-zero/alt-b055.json#/assets",
    "section-zero/alt-b049.json#/assets",
    "section-zero/alt-b056.json#/assets",
-             "section-zero/alt-b062.json#/assets",
+   "section-zero/alt-b062.json#/assets",
    "section-zero/alt-b064.json#/assets",
    "section-zero/alt-b066.json#/assets",
    "section-zero/alt-b060.json#/assets",
@@ -15327,7 +15327,7 @@
     "at": 717.92,
     "xfade_beats": 2,
     "seam": -0.253,
-    "why": "anchor: bar 45 on B095 (718.669 s, downbeat -0.749 s) - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
+    "why": "anchor: bar 45 on B095 (717.481 s, downbeat +0.439 s) - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
    },
    {
     "bars": [
@@ -15337,13 +15337,13 @@
     "at": 781.4553,
     "xfade_beats": 2,
     "seam": -0.197,
-    "why": "anchor: bar 69 on (end) (802.011 s, downbeat -20.555 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
+    "why": "anchor: bar 69 on (end) (800.823 s, downbeat -19.368 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 802.011,
+   "end_s": 800.823,
    "closing_downbeat_s": 802.634
   }
  },

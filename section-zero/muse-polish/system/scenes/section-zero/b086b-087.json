@@ -2,7 +2,8 @@
  "_readme": [
   "b086b-087: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
   "SKEL-FIX-B086b (row 5343, 2026-12-12): B086b new Ravi take 4.672542 s (23 syl / 4.374729 s speech = 5.26 syl/s, was 5.41); voice-b086b [595.038667, 599.772375] -> [594.979605, 599.652147]; speech gaps B086a->B086b 0.784 -> 0.650 s, B086b->B086c 0.581 -> 0.645 s; beat/caption times, B086c+ and fragment end unchanged, no cross-fragment re-pin.",
-  "SKEL-FIX-B086a-B086b-SMALL (row 6020, 2026-12-12): skel-cap-b086b start 591.277323 -> 591.218261 (= voice-b086b start 593.351594 - 2.133333; was +0.059 s late after 5343 re-take). Whole fragment shifted +0.022917 s with the B086a chain (gap B086->B086a 0.627083 -> 0.650)."
+  "SKEL-FIX-B086a-B086b-SMALL (row 6020, 2026-12-12): skel-cap-b086b start 591.277323 -> 591.218261 (= voice-b086b start 593.351594 - 2.133333; was +0.059 s late after 5343 re-take). Whole fragment shifted +0.022917 s with the B086a chain (gap B086->B086a 0.627083 -> 0.650).",
+  "SKEL-FIX-B088-B092-SHIFT (row 5949, 2026-12-12): B087 end, skel-cap-b087 end and skel-black-b086b-087 end moved -0.255958 s with B088 (gap B087->B088 0.905958 -> 0.650)."
  ],
  "beats": [
   {
@@ -109,7 +110,7 @@
    "id": "B087",
    "unit": "U07",
    "start": 615.327656,
-   "end": 620.017656,
+   "end": 619.761698,
    "arc": "ARC-12",
    "written": {
     "narration": "The word boat points us toward boatness. Can a phrase take us there too?"
@@ -145,7 +146,7 @@
     ],
     "time": [
      591.027323,
-     617.884323
+     617.628365
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -225,7 +226,7 @@
     ],
     "time": [
      613.444323,
-     618.134323
+     617.878365
     ],
     "why": "SKEL-B087: caption card = the approved words, on black, until picture layers land."
    }
