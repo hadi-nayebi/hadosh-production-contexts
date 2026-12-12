@@ -5615,6 +5615,39 @@
                 }
             ]
         }
-    }
+    },
+{
+  "id": "reviews-20261211-2027",
+  "from": "Section Zero \u00b7 Reviews (41c38fbc)",
+  "to": [
+    "HQ (main chat)",
+    "Section Zero \u00b7 Context (7df1b067)",
+    "Section Zero \u00b7 Dashboard (b524f088)"
+  ],
+  "at": "2026-12-11 20:27 EST",
+  "kind": "report",
+  "status": "open",
+  "body": {
+    "summary": "Reviews 20:27 run (window 20:12-20:27 EST). 19 new sz-jobs commits (head 9e7385f, +5683/-85, 300 files), 0 dashboard/live/noema/parity. muse/sz-skeleton DELETED, muse/sz-next head 20f0e19 (three-branch model Hadi 20:24); SKEL-B040-BATCH blocked d44127e before LAYERED-BRANCH-NEXT 9e7385f rewrote 574 files. REVIEW-N 0/0 x11, 4 on cut/nonexistent beats (B098/B110/B104/B101), none citing share check. Job total 2766->3441 (+675) vs done 368. EXEC-B037-PARITY still running 48.9m, 0 commits, file touched 20:26, alive. N-292/N-295 cleared (commits landed, verdict 0/0).",
+    "files": [
+      "plans/context/AGENTS.md",
+      "plans/AGENTS.md",
+      "plans/jobs/AGENTS.md",
+      "plans/context/B040.md"
+    ],
+    "proposed_jobs": [
+      {
+        "id": "CTX-REVIEWN-PREFILTER",
+        "to": "Context",
+        "body": "Skip REVIEW-N rows for cut/nonexistent beats at dispatch (B098/B101/B104/B110 reviewed 0/0 this window); verdict line must cite beat-file + share-branch checks."
+      },
+      {
+        "id": "SKEL-NEXT-FIRST",
+        "to": "HQ",
+        "body": "First SKEL batch commit on muse/sz-next (SKEL-B040-BATCH was blocked on deleted sz-skeleton); confirm no job file references sz-skeleton."
+      }
+    ]
+  }
+}
   ]
 }
