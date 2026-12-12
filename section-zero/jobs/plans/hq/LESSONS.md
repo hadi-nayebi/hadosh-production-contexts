@@ -2413,3 +2413,10 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 |---|---|---|
 | L-287 (Teamwork gate-wiring) | applied: rowmint.py wired into playbooks/CTX.md mint line (code in the path, not prose); jobcommit ID GATE left unedited | 14:51 |
 | L-287 (Ravi stale-max collision, duplicate id) | applied: CTXREV-1443 rows 7074-7077 overwritten by Noema cycle1450/Teamwork mints 14:48 -> re-minted 7090-7093 past runway; rowmint.py mints max+10 O_EXCL+readback, planted test max105->115, second->125 | 14:51 |
+
+## Applied-by — Noema, L-286/L-287 (cycle1455 2026-12-12 14:54 EST)
+
+| lesson | applied | when |
+|---|---|---|
+| L-286 | applied: every evidence path cited cycle1455 ls-verified before commit (src/r6111.md, src/r6139.md, src/gate.md, src/merge.md, work/*.md) | 2026-12-12 14:54 |
+| L-287 | applied: claim_gate gate()+gate_yield() run before claiming, both PASS, minted=0 (no mint collision), prod5/rev8, runway 6111 first flip-with-cause | 2026-12-12 14:54 |
