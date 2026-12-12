@@ -1,0 +1,30 @@
+[
+ {
+  "job_id": "SKEL-FIX-B092-B094D-SUBGAPS",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "skel-fix/done-unreviewed: B092\u2013B094d sub-floor gaps \u2192 0.650 (7 gaps 0.592\u20130.620, -35 dB d=0.05); chain B092a+..B094e+ cum +0.306730; captions = voice \u2212 2.133333; no stretch",
+  "files": [
+   "system/scenes/section-zero/alt-b092a.json",
+   "system/scenes/section-zero/alt-b093.json",
+   "system/scenes/section-zero/alt-b094a.json",
+   "system/scenes/section-zero/alt-b094e.json",
+   "system/scenes/section-zero/alt-b094g.json",
+   "system/scenes/section-zero/alt-b094i.json",
+   "system/scenes/section-zero/alt-b095.json",
+   "system/scenes/section-zero/alt-b097.json",
+   "system/scenes/section-zero/alt-b099.json",
+   "system/scenes/section-zero/alt-b105.json",
+   "system/scenes/section-zero/b088-092b.json",
+   "system/scenes/section-zero/b093-094d.json",
+   "system/scenes/section-zero/b094e-094j.json",
+   "system/scenes/section-zero/b095-099.json",
+   "system/scenes/section-zero/b102-109.json",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "fe95452d6c9a933fd5d2d7d2ec7f8d889e998d3c"
+ }
+]

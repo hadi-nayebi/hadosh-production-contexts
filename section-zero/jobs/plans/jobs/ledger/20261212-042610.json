@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "SKEL-FIX-B092-B094D-SUBGAPS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6105.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "verify/done-unreviewed: B092\u2013B094e 7 sub-floor gaps \u2192 0.650 by chain shift (+0.306730 total), validator 0 err, spool 1797067379738"
+  ],
+  "stage": "verify",
+  "status": "done-unreviewed",
+  "what": "RESULT timestamp corrected to 04:23",
+  "enqueued_at": 1797067394.9449651
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-042452.json"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch fe95452 ledger (1 jobs)",
+  "enqueued_at": 1797067492.2339325
+ },
+ {
+  "job_id": "SYNC-MERGE-0426",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5893.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0426",
+  "author": "ravi",
+  "files": [
+   "context/RUNTIME_BUDGET.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "RUNTIME_BUDGET.md": [
+    4512,
+    5135
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
