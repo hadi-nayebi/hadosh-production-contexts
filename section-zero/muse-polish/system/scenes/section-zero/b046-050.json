@@ -32,7 +32,7 @@
    "id": "B047",
    "unit": "U04",
    "start": 304.886896,
-   "end": 315.178,
+   "end": 310.460979,
    "arc": "ARC-4",
    "written": {
     "narration": "Where could its arrow go? There’s no direction left in this room that’s perpendicular to all three."
@@ -56,7 +56,7 @@
   {
    "id": "B048",
    "unit": "U04",
-   "start": 315.178,
+   "start": 310.460979,
    "end": 319.228,
    "arc": "ARC-4",
    "written": {
@@ -175,7 +175,7 @@
     ],
     "time": [
      302.753563,
-     313.044667
+     308.327646
     ],
     "why": "SKEL-B047: caption card = the approved words, on black, until picture layers land."
    },
@@ -190,7 +190,7 @@
      720
     ],
     "time": [
-     313.044667,
+     308.327646,
      317.094667
     ],
     "why": "SKEL-B048: caption card = the approved words, on black, until picture layers land."
@@ -252,8 +252,8 @@
   },
   "ravi-b048": {
    "src": "assets/audio/voice/placeholder-ravi/B048_ravi.wav",
-   "sha256": "9a32657129818bf42ca571fbd8ab3449e2c4344a9528e1d15c7451f416493e1f",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B048 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "749206ec69ab2f45e96a3c950a939de387aaad957f6009800b9599c857edc5a0",
+   "note": "Ravi TTS placeholder (SKEL-FIX-B048 2026-12-11: new take speed 121, words == final_script B048 exactly, not time-stretched; pace 5.14 syl/s manual 17 syl speech-only pauses excluded, 5.02 by silencedetect -35dB/0.2s, -20.1 LUFS). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b048": {
    "src": "assets/skeleton/captions/B048.png",
@@ -317,11 +317,11 @@
     "id": "voice-b048",
     "asset": "ravi-b048",
     "time": [
-     315.428,
-     319.028042
+     310.710979,
+     314.100104
     ],
     "gain": 0.891,
-    "why": "B048 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B048 line, Ravi placeholder, SKEL-FIX-B048: new Ravi TTS take (speed 121, same final_script words, not time-stretched), clip shifted earlier so onset (clip start, lead 0) = 310.710979, gap after B047 speech = 0.65 s. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b048",
