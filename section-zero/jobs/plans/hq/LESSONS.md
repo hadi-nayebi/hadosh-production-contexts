@@ -999,3 +999,6 @@ Review1820 PASS already landed parallel (ok5) — cross-checked, never duplicate
 
 ## L-100
 GAPCLOSE-B047 row5668 PASS different-worker: prior FAIL (claim, no artifact) fixed by annotating every open line in beat file + GAPCLOSE rulings section; review from diff, BGR->RGB checked. Direct-token only, never connector/approval.
+
+## L-101
+Review row5667 GAPCLOSE-B046 PASS different-worker: closure text on each gap line in beat file (8/8) is the artifact; prior claim without it FAILed. Direct-token only, never connector/approval.
