@@ -1,0 +1,357 @@
+[
+ {
+  "job_id": "LEARN-0148",
+  "author": "ravi",
+  "files": [
+   "context/B021.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/5896.md",
+   "jobs/ctx/5897.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B021.md": [
+    20879,
+    20932
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "uptake, lessons L-052..L-056, B021 pulse fix, ATOM 5896, HQ report",
+  "enqueued_at": 1797057654.746679
+ },
+ {
+  "job_id": "CTX-SCORER-CLOCK",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/1909.md",
+   "jobs/ctx/5900.md"
+  ],
+  "lines_added": 2169,
+  "lines_removed": 2205,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "completeness.py clock checked against CLOCK.md rows (met 72->63, n/a 26, plan-ready 5->5); 1909 duplicate; L-059",
+  "enqueued_at": 1797057777.4137433
+ },
+ {
+  "job_id": "SWEEP-0135-B",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5901.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "sweep area B: superseded/contradictory/report-only lines removed (142 changes, CHANGELOG per file)",
+  "enqueued_at": 1797057798.2067683
+ },
+ {
+  "job_id": "REVIEW-RECIPE-HADI-B079a",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3048.md",
+   "jobs/ctx/5908.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review RECIPE-HADI-B079a: effective yes, 3 new/2 dup, gaps[2] closed, 3048 done",
+  "enqueued_at": 1797057954.744715
+ },
+ {
+  "job_id": "SWEEP-0135-D",
+  "author": "ravi",
+  "files": [
+   "context/B049.md",
+   "context/B050.md",
+   "context/COMPLETENESS.json",
+   "jobs/ctx/5904.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B049.md": [
+    42194,
+    42194
+   ],
+   "B050.md": [
+    42201,
+    42221
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "area D: plan-ready gate counts every open gap line (GAPS bullets, gaps[any], word-bounded close words); 7->5 at 01:37, 7 genuine at 01:45",
+  "enqueued_at": 1797057963.8264453
+ },
+ {
+  "job_id": "ATOM-B041-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3629.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "duplicate",
+  "what": "duplicate: pulse-arrows-b041 already on staging (peak 281.453); atom file + row closed, no EXEC",
+  "enqueued_at": 1797057976.5118053
+ },
+ {
+  "job_id": "ATOM-B042-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3632.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "waiting-context",
+  "what": "PLAN-ATOM B042 pulse: waiting-context on 5853 landing; pulses exist, re-time events after new take",
+  "enqueued_at": 1797058013.1493337
+ },
+ {
+  "job_id": "CTX-C-B005",
+  "author": "ravi",
+  "files": [
+   "context/B005.md",
+   "context/reports/REVIEW-CTX-C-B005.md",
+   "jobs/ctx/0253.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 75,
+  "beat_bytes": {
+   "B005.md": [
+    32815,
+    22919
+   ],
+   "REVIEW-CTX-C-B005.md": [
+    0,
+    618
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-C-B005 effective=yes 5/5 ravi-reviews-0143",
+  "enqueued_at": 1797058033.4400449
+ },
+ {
+  "job_id": "CTX-C-B007",
+  "author": "ravi",
+  "files": [
+   "context/B007.md",
+   "context/reports/REVIEW-CTX-C-B007.md",
+   "jobs/ctx/0255.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 95,
+  "beat_bytes": {
+   "B007.md": [
+    29598,
+    17506
+   ],
+   "REVIEW-CTX-C-B007.md": [
+    0,
+    486
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-C-B007 effective=yes 5/5 ravi-reviews-0143",
+  "enqueued_at": 1797058034.4788265
+ },
+ {
+  "job_id": "CTX-C-B008",
+  "author": "ravi",
+  "files": [
+   "context/B008.md",
+   "context/reports/REVIEW-CTX-C-B008.md",
+   "jobs/ctx/0256.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 66,
+  "beat_bytes": {
+   "B008.md": [
+    27578,
+    19803
+   ],
+   "REVIEW-CTX-C-B008.md": [
+    0,
+    486
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-C-B008 effective=yes 5/5 ravi-reviews-0143",
+  "enqueued_at": 1797058035.2120688
+ },
+ {
+  "job_id": "CTX-C-B009",
+  "author": "ravi",
+  "files": [
+   "context/B009.md",
+   "context/reports/REVIEW-CTX-C-B009.md",
+   "jobs/ctx/0257.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 66,
+  "beat_bytes": {
+   "B009.md": [
+    33015,
+    22900
+   ],
+   "REVIEW-CTX-C-B009.md": [
+    0,
+    485
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-C-B009 effective=yes 5/5 ravi-reviews-0143",
+  "enqueued_at": 1797058036.131238
+ },
+ {
+  "job_id": "CTX-C-B010",
+  "author": "ravi",
+  "files": [
+   "context/B010.md",
+   "context/reports/REVIEW-CTX-C-B010.md",
+   "jobs/ctx/0258.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 71,
+  "beat_bytes": {
+   "B010.md": [
+    27981,
+    18822
+   ],
+   "REVIEW-CTX-C-B010.md": [
+    0,
+    613
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-C-B010 effective=yes 5/5 ravi-reviews-0143",
+  "enqueued_at": 1797058037.3150263
+ },
+ {
+  "job_id": "REVIEW-CTX-CLK-B040-REPIN",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5911.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review 5902 CTX-CLK-B040-REPIN effective yes (8 ok/0 wrong, strikes only, 5902 done)",
+  "enqueued_at": 1797058052.2254474
+ },
+ {
+  "job_id": "REVIEW-CTX-CODE-B072",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5912.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "review CTX-CODE-B072: effective yes, 5/5 ok, 13-arrow gap closed; 5905 done",
+  "enqueued_at": 1797058067.8351827
+ },
+ {
+  "job_id": "ATOM-B044-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3637.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "PLAN-ATOM B044 timing: duplicate (gaps 0.650/0.650 already in staging; after-gap owned by PLN-B045 \u00a73.6)",
+  "enqueued_at": 1797058081.003572
+ },
+ {
+  "job_id": "GATE-BATCH-0147",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5915.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "EMPTY-JOB GATE: 20 REVIEW-N needs-target rows -> duplicate of 5886 (Noema self-review, Hadi 01:32)",
+  "enqueued_at": 1797058081.5445566
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-015351.json",
+   "jobs/ledger/stage-20261212-020258.json"
+  ],
+  "lines_added": 333,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "sync/done: staging batch cde3de7 ledger (20 jobs)"
+  ],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch f036a1e ledger (1 jobs)",
+  "enqueued_at": 1797058431.2326343
+ },
+ {
+  "job_id": "SWEEP-0207",
+  "author": "ravi",
+  "files": [
+   "context/gitq.py",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/build_shared_instructions.py"
+  ],
+  "lines_added": 318,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

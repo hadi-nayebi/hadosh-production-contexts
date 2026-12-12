@@ -94,11 +94,18 @@ def take_all():
 
 
 def put_back(entries):
+    # FIX-0205 (Context): failed cycles + inflight recovery re-appended the same entries,
+    # doubling the queue each cycle (128 -> 257 -> 465, 264 duplicate keys at 02:04). Dedupe by key.
     if not entries: return
     with locked():
-        old = open(QUEUE).read() if os.path.exists(QUEUE) else ''
+        old = open(QUEUE).read().splitlines() if os.path.exists(QUEUE) else []
+        seen, out = set(), []
+        for e in list(entries) + [json.loads(l) for l in old if l.strip()]:
+            k = e.get('key') or json.dumps(e, sort_keys=True)
+            if k in seen: continue
+            seen.add(k); out.append(e)
         with open(QUEUE + '.tmp', 'w') as f:
-            f.write(''.join(json.dumps(e) + '\n' for e in entries) + old)
+            f.write(''.join(json.dumps(e) + '\n' for e in out))
         os.replace(QUEUE + '.tmp', QUEUE)
 
 

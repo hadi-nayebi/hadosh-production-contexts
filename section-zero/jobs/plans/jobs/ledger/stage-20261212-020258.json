@@ -1,0 +1,17 @@
+[
+ {
+  "job_id": "SKEL-FIX-B073",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "skel-fix/B073: new same-words Ravi take 5.31 syl/s; B072->B073 gap 1.004->0.650 s; B074-B075a re-timed (gaps 0.596) inside b072-075a; alt-b074 fork/rejoin re-pinned",
+  "files": [
+   "system/scenes/section-zero/b072-075a.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B073_ravi.wav",
+   "system/scenes/section-zero/alt-b074.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "f036a1e790b507b04d2974e24798ab354682c58a"
+ }
+]
