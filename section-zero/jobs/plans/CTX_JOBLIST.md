@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 01:37 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 02:38 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -55,27 +55,27 @@
 | 0051 | B051 | W | pending 15:53 CTX-W-B051 |
 | 0052 | B052 | W | pending 15:53 CTX-W-B052 |
 | 0053 | B053 | W | pending 15:53 CTX-W-B053 |
-| 0054 | B054 | W | pending |
-| 0055 | B055 | W | done-unreviewed (CTX-W-B055 owner:noema, 3 sourced, plan_ready:no) |
+| 0054 | B054 | W | done-partial 20:44 CTX-W-B054 |
+| 0055 | B055 | W | pending |
 | 0056 | B056 | W | pending |
-| 0057 | B057 | W | pending |
+| 0057 | B057 | W | done-partial 20:45 CTX-W-B057 |
 | 0058 | B058 | W | pending |
-| 0059 | B059 | W | pending |
+| 0059 | B059 | W | done-partial 20:43 CTX-W-B059 |
 | 0060 | B060 | W | pending |
 | 0061 | B061 | W | pending |
-| 0062 | B062 | W | pending |
+| 0062 | B062 | W | done-partial 20:44 CTX-W-B062 |
 | 0063 | B063 | W | pending |
-| 0064 | B064 | W | pending |
+| 0064 | B064 | W | done-partial 20:47 CTX-W-B064 |
 | 0065 | B065 | W | pending |
 | 0066 | B066 | W | pending |
-| 0067 | B067 | W | pending |
+| 0067 | B067 | W | done-partial 20:49 CTX-W-B067 |
 | 0068 | B068 | W | pending |
-| 0069 | B071 | W | pending |
+| 0069 | B071 | W | done-partial 20:46 CTX-W-B071 |
 | 0070 | B072 | W | pending |
 | 0071 | B073 | W | pending |
 | 0072 | B074 | W | deferred 18:20 CTX-W-B074 |
 | 0073 | B075 | W | deferred 18:20 CTX-W-B075 |
-| 0074 | B075a | W | pending |
+| 0074 | B075a | W | done-partial 20:50 CTX-W-B075a |
 | 0075 | B076 | W | deferred 18:20 CTX-W-B076 |
 | 0076 | B077 | W | deferred 18:20 CTX-W-B077 |
 | 0077 | B078 | W | deferred 18:20 CTX-W-B078 |
@@ -84,9 +84,9 @@
 | 0080 | B080 | W | deferred 18:20 CTX-W-B080 |
 | 0081 | B081 | W | deferred 18:20 CTX-W-B081 |
 | 0082 | B082 | W | deferred 18:20 CTX-W-B082 |
-| 0083 | B082a | W | pending |
+| 0083 | B082a | W | done-partial 20:49 CTX-W-B082a |
 | 0084 | B082b | W | pending |
-| 0085 | B082c | W | pending |
+| 0085 | B082c | W | done-partial 20:52 CTX-W-B082c |
 | 0086 | B082d | W | pending |
 | 0087 | B083 | W | deferred 18:20 CTX-W-B083 |
 | 0088 | B084 | W | deferred 18:20 CTX-W-B084 |
@@ -101,25 +101,25 @@
 | 0097 | B088 | W | done 18:30 CTX-W-B088 |
 | 0098 | B089 | W | done-partial 18:33 CTX-W-B089 |
 | 0099 | B092 | W | pending |
-| 0100 | B092a | W | pending |
+| 0100 | B092a | W | done-partial 20:47 CTX-W-B092a |
 | 0101 | B092b | W | pending |
-| 0102 | B093 | W | pending |
+| 0102 | B093 | W | done-partial 20:52 CTX-W-B093 |
 | 0103 | B094 | W | pending |
-| 0104 | B094a | W | pending |
+| 0104 | B094a | W | done-partial 20:50 CTX-W-B094a |
 | 0105 | B094b | W | pending |
-| 0106 | B094c | W | pending |
+| 0106 | B094c | W | done-partial 20:52 CTX-W-B094c |
 | 0107 | B094d | W | pending |
-| 0108 | B094e | W | pending |
+| 0108 | B094e | W | done-partial 20:50 CTX-W-B094e |
 | 0109 | B094f | W | pending |
-| 0110 | B094g | W | pending |
+| 0110 | B094g | W | done-partial 20:52 CTX-W-B094g |
 | 0111 | B094h | W | pending |
-| 0112 | B094i | W | pending |
+| 0112 | B094i | W | done-partial 20:52 CTX-W-B094i |
 | 0113 | B094j | W | pending |
 | 0114 | B095 | W | done 18:22 CTX-W-B095 |
 | 0115 | B096 | W | done 18:31 CTX-W-B096 |
 | 0116 | B097 | W | done-partial 18:33 CTX-W-B097 |
 | 0117 | B097a | W | pending |
-| 0118 | B099 | W | pending |
+| 0118 | B099 | W | done-partial 20:50 CTX-W-B099 |
 | 0119 | B102 | W | pending |
 | 0120 | B105 | W | done 18:25 CTX-W-B105 |
 | 0121 | B106 | W | done 18:31 CTX-W-B106 |
@@ -127,21 +127,21 @@
 | 0123 | B108 | W | pending |
 | 0124 | B109 | W | done-partial 18:40 CTX-W-B109 |
 | 0125 | B001 | H | pending |
-| 0126 | B002 | H | pending |
-| 0127 | B003 | H | pending |
-| 0128 | B004 | H | pending |
-| 0129 | B005 | H | pending |
-| 0130 | B006 | H | pending |
-| 0131 | B007 | H | pending |
-| 0132 | B008 | H | pending |
-| 0133 | B009 | H | pending |
-| 0134 | B010 | H | pending |
-| 0135 | B011 | H | pending |
-| 0136 | B012 | H | pending |
-| 0137 | B013 | H | pending |
-| 0138 | B014 | H | pending |
-| 0139 | B015 | H | pending |
-| 0140 | B016 | H | pending |
+| 0126 | B002 | H | done-partial 20:51 CTX-H-B002 |
+| 0127 | B003 | H | done-partial 20:53 CTX-H-B003 |
+| 0128 | B004 | H | done-partial 20:54 CTX-H-B004 |
+| 0129 | B005 | H | done-partial 20:52 CTX-H-B005 |
+| 0130 | B006 | H | done-partial 20:52 CTX-H-B006 |
+| 0131 | B007 | H | done-partial 20:53 CTX-H-B007 |
+| 0132 | B008 | H | done-partial 20:53 CTX-H-B008 |
+| 0133 | B009 | H | done-partial 20:55 CTX-H-B009 |
+| 0134 | B010 | H | done-partial 20:53 CTX-H-B010 |
+| 0135 | B011 | H | done-partial 20:53 CTX-H-B011 |
+| 0136 | B012 | H | done-partial 20:55 CTX-H-B012 |
+| 0137 | B013 | H | done-partial 20:53 CTX-H-B013 |
+| 0138 | B014 | H | done-partial 20:53 CTX-H-B014 |
+| 0139 | B015 | H | done-partial 20:57 CTX-H-B015 |
+| 0140 | B016 | H | done-partial 20:55 CTX-H-B016 |
 | 0141 | B017 | H | pending |
 | 0142 | B018 | H | pending |
 | 0143 | B019 | H | pending |
@@ -157,9 +157,9 @@
 | 0153 | B029 | H | deferred 18:20 CTX-H-B029 |
 | 0154 | B030 | H | deferred 18:20 CTX-H-B030 |
 | 0155 | B031 | H | deferred 18:20 CTX-H-B031 |
-| 0156 | B032 | H | pending |
-| 0157 | B033 | H | pending |
-| 0158 | B034 | H | pending |
+| 0156 | B032 | H | done-partial 20:53 CTX-H-B032 |
+| 0157 | B033 | H | done-partial 20:55 CTX-H-B033 |
+| 0158 | B034 | H | done-partial 20:55 CTX-H-B034 |
 | 0159 | B035 | H | pending |
 | 0160 | B036 | H | duplicate-done 13:53 CTX-H-B036 (H for B036-B040 already done via range row 1482; 1 new bullet hadi_direction[4], rest duplicates) |
 | 0161 | B037 | H | done 13:46 CTX-H-B037 |
@@ -251,39 +251,39 @@
 | 0247 | B108 | H | done-skip 18:13 CTX-H-later-R0247 |
 | 0248 | B109 | H | done-skip 18:13 CTX-H-later-R0248 |
 | 0249 | B001 | C | pending |
-| 0250 | B002 | C | pending |
-| 0251 | B003 | C | pending |
-| 0252 | B004 | C | pending |
-| 0253 | B005 | C | pending |
-| 0254 | B006 | C | pending |
-| 0255 | B007 | C | pending |
-| 0256 | B008 | C | pending |
-| 0257 | B009 | C | pending |
-| 0258 | B010 | C | pending |
-| 0259 | B011 | C | pending |
-| 0260 | B012 | C | pending |
-| 0261 | B013 | C | pending |
-| 0262 | B014 | C | pending |
-| 0263 | B015 | C | pending |
-| 0264 | B016 | C | pending |
+| 0250 | B002 | C | done-partial 20:55 CTX-C-B002 |
+| 0251 | B003 | C | done-partial 20:56 CTX-C-B003 |
+| 0252 | B004 | C | done-partial 20:57 CTX-C-B004 |
+| 0253 | B005 | C | done-partial 20:56 CTX-C-B005 |
+| 0254 | B006 | C | done-partial 21:00 CTX-C-B006 |
+| 0255 | B007 | C | done-partial 20:56 CTX-C-B007 |
+| 0256 | B008 | C | done-partial 20:59 CTX-C-B008 |
+| 0257 | B009 | C | done-partial 21:00 CTX-C-B009 |
+| 0258 | B010 | C | done-partial 20:59 CTX-C-B010 |
+| 0259 | B011 | C | done-partial 20:59 CTX-C-B011 |
+| 0260 | B012 | C | done-partial 20:59 CTX-C-B012 |
+| 0261 | B013 | C | done-partial 21:01 CTX-C-B013 |
+| 0262 | B014 | C | done-partial 21:02 CTX-C-B014 |
+| 0263 | B015 | C | done-partial 21:02 CTX-C-B015 |
+| 0264 | B016 | C | done-partial 21:02 CTX-C-B016 |
 | 0265 | B017 | C | pending |
 | 0266 | B018 | C | pending |
 | 0267 | B019 | C | pending |
 | 0268 | B020 | C | pending |
 | 0269 | B021 | C | pending |
-| 0270 | B022 | C | pending |
+| 0270 | B022 | C | done-partial 21:04 CTX-C-B022 |
 | 0271 | B023 | C | pending |
-| 0272 | B024 | C | pending |
+| 0272 | B024 | C | done-partial 21:04 CTX-C-B024 |
 | 0273 | B025 | C | pending |
-| 0274 | B026 | C | pending |
+| 0274 | B026 | C | done-partial 21:06 CTX-C-B026 |
 | 0275 | B027 | C | pending |
-| 0276 | B028 | C | pending |
+| 0276 | B028 | C | done-partial 21:07 CTX-C-B028 |
 | 0277 | B029 | C | pending |
-| 0278 | B030 | C | pending |
+| 0278 | B030 | C | done-partial 21:06 CTX-C-B030 |
 | 0279 | B031 | C | pending |
-| 0280 | B032 | C | pending |
-| 0281 | B033 | C | pending |
-| 0282 | B034 | C | pending |
+| 0280 | B032 | C | done-partial 21:04 CTX-C-B032 |
+| 0281 | B033 | C | done-partial 21:05 CTX-C-B033 |
+| 0282 | B034 | C | done-partial 21:05 CTX-C-B034 |
 | 0283 | B035 | C | pending |
 | 0284 | B036 | C | done 13:12 CTX-C-B036-R3 |
 | 0285 | B037 | C | deferred 18:20 CTX-C-B037-R0285 |
@@ -301,78 +301,78 @@
 | 0297 | B049 | C | deferred 18:20 CTX-C-B049 |
 | 0298 | B050 | C | deferred 18:20 CTX-C-B050 |
 | 0299 | B051 | C | pending |
-| 0300 | B052 | C | pending |
+| 0300 | B052 | C | done-partial 21:05 CTX-C-B052 |
 | 0301 | B053 | C | pending |
 | 0302 | B054 | C | pending |
-| 0303 | B055 | C | pending |
+| 0303 | B055 | C | done-partial 21:06 CTX-C-B055 |
 | 0304 | B056 | C | pending |
 | 0305 | B057 | C | pending |
-| 0306 | B058 | C | pending |
+| 0306 | B058 | C | done-partial 21:09 CTX-C-B058 |
 | 0307 | B059 | C | pending |
-| 0308 | B060 | C | pending |
+| 0308 | B060 | C | done-partial 21:07 CTX-C-B060 |
 | 0309 | B061 | C | pending |
 | 0310 | B062 | C | pending |
-| 0311 | B063 | C | pending |
+| 0311 | B063 | C | done-partial 21:08 CTX-C-B063 |
 | 0312 | B064 | C | pending |
-| 0313 | B065 | C | pending |
+| 0313 | B065 | C | done-partial 21:06 CTX-C-B065 |
 | 0314 | B066 | C | pending |
 | 0315 | B067 | C | pending |
-| 0316 | B068 | C | pending |
+| 0316 | B068 | C | done-partial 21:09 CTX-C-B068 |
 | 0317 | B071 | C | pending |
-| 0318 | B072 | C | pending |
+| 0318 | B072 | C | done-partial 21:10 CTX-C-B072 |
 | 0319 | B073 | C | pending |
 | 0320 | B074 | C | pending |
-| 0321 | B075 | C | pending |
+| 0321 | B075 | C | done-partial 21:12 CTX-C-B075 |
 | 0322 | B075a | C | pending |
-| 0323 | B076 | C | pending |
-| 0324 | B077 | C | pending |
+| 0323 | B076 | C | done-partial 21:08 CTX-C-B076 |
+| 0324 | B077 | C | done-partial 21:09 CTX-C-B077 |
 | 0325 | B078 | C | pending |
 | 0326 | B079 | C | pending |
-| 0327 | B079a | C | pending |
+| 0327 | B079a | C | done-partial 21:10 CTX-C-B079a |
 | 0328 | B080 | C | pending |
 | 0329 | B081 | C | pending |
 | 0330 | B082 | C | pending |
-| 0331 | B082a | C | pending |
+| 0331 | B082a | C | done-partial 21:10 CTX-C-B082a |
 | 0332 | B082b | C | pending |
-| 0333 | B082c | C | pending |
+| 0333 | B082c | C | done-partial 21:09 CTX-C-B082c |
 | 0334 | B082d | C | pending |
 | 0335 | B083 | C | pending |
 | 0336 | B084 | C | pending |
 | 0337 | B085 | C | pending |
-| 0338 | B086 | C | pending |
+| 0338 | B086 | C | done-partial 21:11 CTX-C-B086 |
 | 0339 | B086a | C | pending |
-| 0340 | B086b | C | pending |
+| 0340 | B086b | C | done-partial 21:10 CTX-C-B086b |
 | 0341 | B086c | C | pending |
-| 0342 | B086d | C | pending |
+| 0342 | B086d | C | done-partial 21:14 CTX-C-B086d |
 | 0343 | B086e | C | pending |
-| 0344 | B087 | C | pending |
-| 0345 | B088 | C | pending |
-| 0346 | B089 | C | pending |
-| 0347 | B092 | C | pending |
+| 0344 | B087 | C | done-partial 21:13 CTX-C-B087 |
+| 0345 | B088 | C | done-partial 21:13 CTX-C-B088 |
+| 0346 | B089 | C | done-partial 21:13 CTX-C-B089 |
+| 0347 | B092 | C | done-partial 21:12 CTX-C-B092 |
 | 0348 | B092a | C | pending |
-| 0349 | B092b | C | pending |
+| 0349 | B092b | C | done-partial 21:12 CTX-C-B092b |
 | 0350 | B093 | C | pending |
-| 0351 | B094 | C | pending |
+| 0351 | B094 | C | done-partial 21:16 CTX-C-B094 |
 | 0352 | B094a | C | pending |
-| 0353 | B094b | C | pending |
+| 0353 | B094b | C | done-partial 21:13 CTX-C-B094b |
 | 0354 | B094c | C | pending |
-| 0355 | B094d | C | pending |
+| 0355 | B094d | C | done-partial 21:13 CTX-C-B094d |
 | 0356 | B094e | C | pending |
-| 0357 | B094f | C | pending |
+| 0357 | B094f | C | done-partial 21:15 CTX-C-B094f |
 | 0358 | B094g | C | pending |
-| 0359 | B094h | C | pending |
+| 0359 | B094h | C | done-partial 21:16 CTX-C-B094h |
 | 0360 | B094i | C | pending |
-| 0361 | B094j | C | pending |
+| 0361 | B094j | C | done-partial 21:14 CTX-C-B094j |
 | 0362 | B095 | C | pending |
 | 0363 | B096 | C | pending |
-| 0364 | B097 | C | pending |
+| 0364 | B097 | C | done-partial 21:16 CTX-C-B097 |
 | 0365 | B097a | C | pending |
 | 0366 | B099 | C | pending |
-| 0367 | B102 | C | pending |
+| 0367 | B102 | C | done-partial 21:17 CTX-C-B102 |
 | 0368 | B105 | C | pending |
 | 0369 | B106 | C | pending |
-| 0370 | B107 | C | pending |
-| 0371 | B108 | C | pending |
+| 0370 | B107 | C | done-partial 21:15 CTX-C-B107 |
+| 0371 | B108 | C | done-partial 21:19 CTX-C-B108 |
 | 0372 | B109 | C | pending |
 | 0373 | B001 | S | deferred 18:20 CTX-S-B001 |
 | 0374 | B002 | S | deferred 18:20 CTX-S-B002 |
@@ -1503,7 +1503,7 @@
 | 1503 | B037 | P | done 19:19 CTX-P-B037 |
 | 1504 | B038 | P | done 19:20 CTX-P-B038 |
 | 1505 | B039 | P | done 19:20 CTX-P-B039 |
-| 1506 | B001 | P | pending (12:51 HQ order, P family) |
+| 1506 | B001 | P | done-partial 21:25 CTX-P-B001 |
 | 1507 | B002 | P | pending (12:51 HQ order, P family) |
 | 1508 | B003 | P | pending (12:51 HQ order, P family) |
 | 1509 | B004 | P | pending (12:51 HQ order, P family) |
@@ -1519,31 +1519,31 @@
 | 1519 | B014 | P | pending (12:51 HQ order, P family) |
 | 1520 | B015 | P | pending (12:51 HQ order, P family) |
 | 1521 | B016 | P | pending (12:51 HQ order, P family) |
-| 1522 | B017 | P | pending (12:51 HQ order, P family) |
-| 1523 | B018 | P | pending (12:51 HQ order, P family) |
-| 1524 | B019 | P | pending (12:51 HQ order, P family) |
-| 1525 | B020 | P | pending (12:51 HQ order, P family) |
+| 1522 | B017 | P | done-partial 21:20 CTX-P-B017 |
+| 1523 | B018 | P | done-partial 21:24 CTX-P-B018 |
+| 1524 | B019 | P | done-partial 21:23 CTX-P-B019 |
+| 1525 | B020 | P | done-partial 21:27 CTX-P-B020 |
 | 1526 | B021 | P | pending (12:51 HQ order, P family) |
-| 1527 | B022 | P | pending (12:51 HQ order, P family) |
+| 1527 | B022 | P | done-partial 21:29 CTX-P-B022 |
 | 1528 | B023 | P | pending (12:51 HQ order, P family) |
-| 1529 | B024 | P | pending (12:51 HQ order, P family) |
+| 1529 | B024 | P | done-partial 21:23 CTX-P-B024 |
 | 1530 | B025 | P | pending (12:51 HQ order, P family) |
-| 1531 | B026 | P | pending (12:51 HQ order, P family) |
+| 1531 | B026 | P | done-partial 21:24 CTX-P-B026 |
 | 1532 | B027 | P | pending (12:51 HQ order, P family) |
-| 1533 | B028 | P | pending (12:51 HQ order, P family) |
+| 1533 | B028 | P | done-partial 21:23 CTX-P-B028 |
 | 1534 | B029 | P | pending (12:51 HQ order, P family) |
-| 1535 | B030 | P | pending (12:51 HQ order, P family) |
+| 1535 | B030 | P | done-partial 21:24 CTX-P-B030 |
 | 1536 | B031 | P | pending (12:51 HQ order, P family) |
 | 1537 | B032 | P | pending (12:51 HQ order, P family) |
 | 1538 | B033 | P | pending (12:51 HQ order, P family) |
-| 1539 | B034 | P | pending (12:51 HQ order, P family) |
-| 1540 | B035 | P | pending (12:51 HQ order, P family) |
+| 1539 | B034 | P | done-partial 21:26 CTX-P-B034 |
+| 1540 | B035 | P | done-partial 21:27 CTX-P-B035 |
 | 1541 | B036 | AUD | done 13:20 CTX-AUD-B036-ONS |
 | 1542 | B037 | AUD | done 13:32 CTX-AUD-B037 |
 | 1543 | B038 | AUD | done 19:27 CTX-AUD-B038 |
 | 1544 | B039 | AUD | done 19:24 CTX-AUD-B039 |
 | 1545 | B040 | AUD | done 19:19 CTX-AUD-B040 |
-| 1546 | B001 | AUD | pending (12:51 HQ order) |
+| 1546 | B001 | AUD | done-partial 21:21 CTX-AUD-B001 |
 | 1547 | B002 | AUD | pending (12:51 HQ order) |
 | 1548 | B003 | AUD | pending (12:51 HQ order) |
 | 1549 | B004 | AUD | pending (12:51 HQ order) |
@@ -1559,25 +1559,25 @@
 | 1559 | B014 | AUD | pending (12:51 HQ order) |
 | 1560 | B015 | AUD | pending (12:51 HQ order) |
 | 1561 | B016 | AUD | pending (12:51 HQ order) |
-| 1562 | B017 | AUD | pending (12:51 HQ order) |
-| 1563 | B018 | AUD | pending (12:51 HQ order) |
-| 1564 | B019 | AUD | pending (12:51 HQ order) |
-| 1565 | B020 | AUD | pending (12:51 HQ order) |
-| 1566 | B021 | AUD | pending (12:51 HQ order) |
+| 1562 | B017 | AUD | done-partial 21:20 CTX-AUD-B017 |
+| 1563 | B018 | AUD | done-partial 21:22 CTX-AUD-B018 |
+| 1564 | B019 | AUD | done-partial 21:26 CTX-AUD-B019 |
+| 1565 | B020 | AUD | done-partial 21:28 CTX-AUD-B020 |
+| 1566 | B021 | AUD | done-partial 21:28 CTX-AUD-B021 |
 | 1567 | B022 | AUD | pending (12:51 HQ order) |
-| 1568 | B023 | AUD | pending (12:51 HQ order) |
+| 1568 | B023 | AUD | done-partial 21:27 CTX-AUD-B023 |
 | 1569 | B024 | AUD | pending (12:51 HQ order) |
-| 1570 | B025 | AUD | pending (12:51 HQ order) |
+| 1570 | B025 | AUD | done-partial 21:33 CTX-AUD-B025 |
 | 1571 | B026 | AUD | pending (12:51 HQ order) |
-| 1572 | B027 | AUD | pending (12:51 HQ order) |
+| 1572 | B027 | AUD | done-partial 21:29 CTX-AUD-B027 |
 | 1573 | B028 | AUD | pending (12:51 HQ order) |
-| 1574 | B029 | AUD | pending (12:51 HQ order) |
+| 1574 | B029 | AUD | done-partial 21:28 CTX-AUD-B029 |
 | 1575 | B030 | AUD | pending (12:51 HQ order) |
-| 1576 | B031 | AUD | pending (12:51 HQ order) |
+| 1576 | B031 | AUD | done-partial 21:29 CTX-AUD-B031 |
 | 1577 | B032 | AUD | pending (12:51 HQ order) |
 | 1578 | B033 | AUD | pending (12:51 HQ order) |
 | 1579 | B034 | AUD | pending (12:51 HQ order) |
-| 1580 | B035 | AUD | pending (12:51 HQ order) |
+| 1580 | B035 | AUD | done-partial 21:31 CTX-AUD-B035 |
 | 1581 | B041 | AUD | pending (12:51 HQ order) |
 | 1582 | B042 | AUD | pending (12:51 HQ order) |
 | 1583 | B043 | AUD | pending (12:51 HQ order) |
@@ -1586,13 +1586,13 @@
 | 1586 | B046 | AUD | pending (12:51 HQ order) |
 | 1587 | B047 | AUD | pending (12:51 HQ order) |
 | 1588 | B048 | AUD | pending (12:51 HQ order) |
-| 1589 | B049 | AUD | pending (12:51 HQ order) |
-| 1590 | B050 | AUD | pending (12:51 HQ order) |
+| 1589 | B049 | AUD | done-partial 21:29 CTX-AUD-B049 |
+| 1590 | B050 | AUD | done-partial 21:31 CTX-AUD-B050 |
 | 1591 | B036 | ASSET | done 13:06 CTX-ASSET-B036-R2 |
 | 1592 | B037 | ASSET | done 13:19 CTX-ASSET-B037-R2 |
-| 1593 | B038 | ASSET | pending (12:51 HQ order) |
-| 1594 | B039 | ASSET | pending (12:51 HQ order) |
-| 1595 | B040 | ASSET | pending (12:51 HQ order) |
+| 1593 | B038 | ASSET | done-partial 21:30 CTX-ASSET-B038 |
+| 1594 | B039 | ASSET | done-partial 21:32 CTX-ASSET-B039 |
+| 1595 | B040 | ASSET | done-partial 21:31 CTX-ASSET-B040 |
 | 1596 | B041 | ASSET | pending (12:51 HQ order) |
 | 1597 | B042 | ASSET | pending (12:51 HQ order) |
 | 1598 | B043 | ASSET | pending (12:51 HQ order) |
@@ -1604,47 +1604,47 @@
 | 1604 | B049 | ASSET | pending (12:51 HQ order) |
 | 1605 | B050 | ASSET | pending (12:51 HQ order) |
 | 1606 | B001 | ASSET | pending (12:51 HQ order) |
-| 1607 | B002 | ASSET | pending (12:51 HQ order) |
-| 1608 | B003 | ASSET | pending (12:51 HQ order) |
-| 1609 | B004 | ASSET | pending (12:51 HQ order) |
-| 1610 | B005 | ASSET | pending (12:51 HQ order) |
-| 1611 | B006 | ASSET | pending (12:51 HQ order) |
-| 1612 | B007 | ASSET | pending (12:51 HQ order) |
-| 1613 | B008 | ASSET | pending (12:51 HQ order) |
-| 1614 | B009 | ASSET | pending (12:51 HQ order) |
-| 1615 | B010 | ASSET | pending (12:51 HQ order) |
-| 1616 | B011 | ASSET | pending (12:51 HQ order) |
-| 1617 | B012 | ASSET | pending (12:51 HQ order) |
-| 1618 | B013 | ASSET | pending (12:51 HQ order) |
-| 1619 | B014 | ASSET | pending (12:51 HQ order) |
-| 1620 | B015 | ASSET | pending (12:51 HQ order) |
-| 1621 | B016 | ASSET | pending (12:51 HQ order) |
+| 1607 | B002 | ASSET | done-partial 21:31 CTX-ASSET-B002 |
+| 1608 | B003 | ASSET | done-partial 21:33 CTX-ASSET-B003 |
+| 1609 | B004 | ASSET | done-partial 21:30 CTX-ASSET-B004 |
+| 1610 | B005 | ASSET | done-partial 21:31 CTX-ASSET-B005 |
+| 1611 | B006 | ASSET | done-partial 21:30 CTX-ASSET-B006 |
+| 1612 | B007 | ASSET | done-partial 21:34 CTX-ASSET-B007 |
+| 1613 | B008 | ASSET | done-partial 21:32 CTX-ASSET-B008 |
+| 1614 | B009 | ASSET | done-partial 21:31 CTX-ASSET-B009 |
+| 1615 | B010 | ASSET | done-partial 21:31 CTX-ASSET-B010 |
+| 1616 | B011 | ASSET | done-partial 21:34 CTX-ASSET-B011 |
+| 1617 | B012 | ASSET | done-partial 21:32 CTX-ASSET-B012 |
+| 1618 | B013 | ASSET | done-partial 21:32 CTX-ASSET-B013 |
+| 1619 | B014 | ASSET | done-partial 21:34 CTX-ASSET-B014 |
+| 1620 | B015 | ASSET | done-partial 21:32 CTX-ASSET-B015 |
+| 1621 | B016 | ASSET | done 21:37 CTX-ASSET-B016 |
 | 1622 | B017 | ASSET | pending (12:51 HQ order) |
 | 1623 | B018 | ASSET | pending (12:51 HQ order) |
 | 1624 | B019 | ASSET | pending (12:51 HQ order) |
 | 1625 | B020 | ASSET | pending (12:51 HQ order) |
 | 1626 | B021 | ASSET | pending (12:51 HQ order) |
-| 1627 | B022 | ASSET | pending (12:51 HQ order) |
+| 1627 | B022 | ASSET | done-partial 21:35 CTX-ASSET-B022 |
 | 1628 | B023 | ASSET | pending (12:51 HQ order) |
-| 1629 | B024 | ASSET | pending (12:51 HQ order) |
+| 1629 | B024 | ASSET | done-partial 21:35 CTX-ASSET-B024 |
 | 1630 | B025 | ASSET | pending (12:51 HQ order) |
-| 1631 | B026 | ASSET | pending (12:51 HQ order) |
+| 1631 | B026 | ASSET | done-partial 21:35 CTX-ASSET-B026 |
 | 1632 | B027 | ASSET | pending (12:51 HQ order) |
-| 1633 | B028 | ASSET | pending (12:51 HQ order) |
+| 1633 | B028 | ASSET | done-partial 21:36 CTX-ASSET-B028 |
 | 1634 | B029 | ASSET | pending (12:51 HQ order) |
-| 1635 | B030 | ASSET | pending (12:51 HQ order) |
+| 1635 | B030 | ASSET | done-partial 21:36 CTX-ASSET-B030 |
 | 1636 | B031 | ASSET | pending (12:51 HQ order) |
-| 1637 | B032 | ASSET | pending (12:51 HQ order) |
-| 1638 | B033 | ASSET | pending (12:51 HQ order) |
-| 1639 | B034 | ASSET | pending (12:51 HQ order) |
+| 1637 | B032 | ASSET | done 21:38 CTX-ASSET-B032 |
+| 1638 | B033 | ASSET | done 21:37 CTX-ASSET-B033 |
+| 1639 | B034 | ASSET | done-partial 21:36 CTX-ASSET-B034 |
 | 1640 | B035 | ASSET | pending (12:51 HQ order) |
-| 1641 | B051 | ASSET | pending (12:51 HQ order) |
+| 1641 | B051 | ASSET | done-partial 21:36 CTX-ASSET-B051 |
 | 1642 | B052 | ASSET | pending (12:51 HQ order) |
-| 1643 | B053 | ASSET | pending (12:51 HQ order) |
-| 1644 | B054 | ASSET | pending (12:51 HQ order) |
+| 1643 | B053 | ASSET | done 21:36 CTX-ASSET-B053 |
+| 1644 | B054 | ASSET | done 21:36 CTX-ASSET-B054 |
 | 1645 | B055 | ASSET | pending (12:51 HQ order) |
-| 1646 | B056 | ASSET | pending (12:51 HQ order) |
-| 1647 | B057 | ASSET | pending (12:51 HQ order) |
+| 1646 | B056 | ASSET | done 21:37 CTX-ASSET-B056 |
+| 1647 | B057 | ASSET | done-partial 21:38 CTX-ASSET-B057 |
 | 1648 | B058 | ASSET | pending (12:51 HQ order) |
 | 1649 | B059 | ASSET | pending (12:51 HQ order) |
 | 1650 | B060 | ASSET | pending (12:51 HQ order) |
@@ -1871,7 +1871,7 @@
 | 1871 | B034 | L | pending (12:51 HQ order, missing row) |
 | 1872 | B035 | L | pending (12:51 HQ order, missing row) |
 | 1873 | B040 | L | deferred 18:20 CTX-L-B040 |
-| 1874 | B001 | CLK | pending (12:51 HQ order, missing row) |
+| 1874 | B001 | CLK | done-partial 21:38 CTX-CLK-B001 |
 | 1875 | B002 | CLK | pending (12:51 HQ order, missing row) |
 | 1876 | B003 | CLK | pending (12:51 HQ order, missing row) |
 | 1877 | B004 | CLK | pending (12:51 HQ order, missing row) |
@@ -2073,7 +2073,7 @@
 | 2073 | B042/B036/B037 | REVIEW | done 14:27 REVIEW-CLOSE-G-B042-B036-B037 (B042 yes, B036 yes, B037 yes — 3 STATS rows) |
 | 2074 | B039/B044 | REVIEW | pending 15:43 CTX-REVIEW-B039/B044-R2074 |
 | 2075 | B041-045/B036/B037 | REVIEW | pending (timed-out 14:59) |
-| 2076 | B038/B039 | REVIEW | pending (timed-out 14:59) |
+| 2076 | B038/B039 | REVIEW | done 20:45 CTX-REVIEW-B038/B039-R2076 |
 | 2077 | B036 | REVIEW | pending (timed-out 14:59) |
 | 2084 | B040 | CODE | done 14:38 CTX-CODE-B040-R (report only; W half row 2085 pastes PICTURE) |
 | 2085 | B040 | CODE | done 14:41 CTX-CODE-B040-W (13 PICTURE bullets pasted from R report; parent row 2057 done) |
@@ -2142,8 +2142,8 @@
 | 2148 | B008 | STD | done 18:44 STD-B008 |
 | 2149 | B009 | STD | done 19:44 STD-B009 |
 | 2150 | B010 | STD | done 19:41 STD-B010 |
-| 2151 | B011 | STD | pending 15:26 STD-B011 |
-| 2152 | B012 | STD | pending 15:26 STD-B012 |
+| 2151 | B011 | STD | done 20:37 STD-B011 |
+| 2152 | B012 | STD | done 20:42 STD-B012 |
 | 2153 | B013 | STD | pending 15:26 STD-B013 |
 | 2154 | B014 | STD | pending 15:26 STD-B014 |
 | 2155 | B015 | STD | pending 15:26 STD-B015 |
@@ -2437,7 +2437,7 @@
 | 2454 | B048,B049,B050,B051 | PLAN | done 19:37 PLAN-VERT-B048-B051 |
 | 2455 | B044,B045,B046,B047 | REVIEW | done 19:21 REVIEW-PLAN-VERT-B044-B047-RW |
 | 2456 | B046,B047,B049,B050 | REVIEW | done 19:12 REVIEW-CTX-CPT-B046-B050-RW |
-| 2457 | B052,B053,B054,B055 | PLAN | pending 19:31 PLAN-VERT-B052-B055 |
+| 2457 | B052,B053,B054,B055 | PLAN | done-partial 20:41 PLAN-VERT-B052-B055 |
 | 2461 | B067 | REVIEW-N | done 19:36 REVIEW-N-N-152 |
 | 2462 | B038 | REVIEW-N | done 19:42 REVIEW-N-N-156 |
 | 2463 | ALL | REVIEW-N | done 19:41 REVIEW-N-N-160 |
@@ -2477,7 +2477,7 @@
 | 2497 | B074 | REVIEW-N | done 20:10 REVIEW-N-N-271 |
 | 2498 | B077 | REVIEW-N | done 20:10 REVIEW-N-N-274 — effective no (0 ok / 0 wrong; no N-274 claim bullets in B077.md, counts-only filing) |
 | 2499 | B080 | REVIEW-N | done 20:11 REVIEW-N-N-277 — effective no (0 ok / 0 wrong; no N-277 bullets in beat file; counts-only filing) |
-| 2500 | B083 | REVIEW-N | pending 19:10 REVIEW-N-N-280 |
+| 2500 | B083 | REVIEW-N | done 20:41 REVIEW-N-N-280 |
 | 2501 | B086 | REVIEW-N | done 20:12 REVIEW-N-N-283 |
 | 2502 | B089 | REVIEW-N | done 20:11 REVIEW-N-N-286 |
 | 2503 | B092 | REVIEW-N | done 20:12 REVIEW-N-N-289 |
@@ -2488,13 +2488,13 @@
 | 2508 | B107 | REVIEW-N | done 20:13 REVIEW-N-N-304 |
 | 2509 | B110 | REVIEW-N | done 20:13 REVIEW-N-N-307 |
 | 2510 | B050 | REVIEW-N | done 20:13 REVIEW-N-N-310 |
-| 2511 | B053 | REVIEW-N | pending 19:10 REVIEW-N-N-313 |
-| 2512 | B056 | REVIEW-N | pending 19:10 REVIEW-N-N-316 |
-| 2513 | B059 | REVIEW-N | pending 19:10 REVIEW-N-N-319 |
-| 2514 | B062 | REVIEW-N | pending 19:10 REVIEW-N-N-322 |
-| 2515 | B065 | REVIEW-N | pending 19:10 REVIEW-N-N-325 |
-| 2516 | B068 | REVIEW-N | pending 19:10 REVIEW-N-N-328 |
-| 2517 | B071 | REVIEW-N | pending 19:10 REVIEW-N-N-331 |
+| 2511 | B053 | REVIEW-N | done 20:43 REVIEW-N-N-313 |
+| 2512 | B056 | REVIEW-N | done 20:43 REVIEW-N-N-316: 0 ok / 0 wrong, effective no — B056 ## NOEMA has only the counts-only N-316 line (B056.md:46) plus "CODE JSON absent SKIP" (line 42); no claim bullets citing N-316, no report, 0 hits in HQ.json. Report: context/reports/REVIEW-N-N-316.md; STATS-NOEMA.csv row N-316 updated. |
+| 2513 | B059 | REVIEW-N | done 20:45 REVIEW-N-N-319: 0 ok / 0 wrong, effective no — B059 ## NOEMA has only the counts-only N-319 line (B059.md:89); the n-059 bullets (lines 82-84) cite the HQ message, not N-319, and carry no primary-source cites; no report, 0 hits in HQ.json. Report: context/reports/REVIEW-N-N-319.md; STATS-NOEMA.csv row N-319 updated. |
+| 2514 | B062 | REVIEW-N | done 20:45 REVIEW-N-N-322 |
+| 2515 | B065 | REVIEW-N | done 20:46 REVIEW-N-N-325 |
+| 2516 | B068 | REVIEW-N | done 20:48 REVIEW-N-N-328 |
+| 2517 | B071 | REVIEW-N | done 20:48 REVIEW-N-N-331: 0 ok / 0 wrong, effective no — counts-only NOEMA line, no N-331 claim bullets in B071.md |
 | 2518 | B074 | REVIEW-N | pending 19:10 REVIEW-N-N-334 |
 | 2519 | B077 | REVIEW-N | pending 19:10 REVIEW-N-N-337 |
 | 2520 | B080 | REVIEW-N | pending 19:10 REVIEW-N-N-340 |
@@ -2644,7 +2644,7 @@
 | 2664 | B053 | CTX | done 19:47 CTX-CITE-B053 |
 | 2665 | B058 | REVIEW | done 19:48 REVIEW-CTX-CITE-B058-RW |
 | 2666 | B053 | REVIEW | done 19:47 REVIEW-CTX-CITE-B053-RW |
-| 2667 | B037 | EXECUTE | RUNNING 19:48 EXEC-B037-PARITY |
+| 2667 | B037 | EXECUTE | done-partial 20:56 EXEC-B037-PARITY |
 | 2668 | ALL | PLAN | done 20:10 PLAN-READY-RECIPE |
 | 2669 | ALL | REVIEW | done 20:10 REVIEW-PLAN-READY-RECIPE-RW |
 | 3000 | B001-B109 | LAYERED | done-partial 20:12 LAYERED-A-RECIPE |
@@ -2761,511 +2761,511 @@
 | 3111 | ALL | TOOLS | done-partial 20:07 CONVERGE-2007 |
 | 3112 | ALL | DISPATCH | done 20:07 DISPATCH-QUEUE-TIERS |
 | 3113 | B040-B044 | SKEL | deferred 20:12 SKEL-B040-BATCH |
-| 3114 | B040 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B040 as a skeleton unit in fragment system/scenes/section-zero/b040-045.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B040_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b040-045, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3114 | B040 | SKEL | done-partial 21:18 SKEL-B040 |
 | 3115 | B040 | LAYER-space | pending 20:13 LAYERED later layer 1/5 for B040 (space). Claim only when the gate holds (completeness.py says plan_ready yes for B040; ATOM jobs may land single settled items earlier). |
 | 3116 | B040 | LAYER-assets | pending 20:13 LAYERED later layer 2/5 for B040 (assets). Claim only when the gate holds (completeness.py says plan_ready yes for B040; ATOM jobs may land single settled items earlier). |
 | 3117 | B040 | LAYER-camera | pending 20:13 LAYERED later layer 3/5 for B040 (camera). Claim only when the gate holds (completeness.py says plan_ready yes for B040; ATOM jobs may land single settled items earlier). |
 | 3118 | B040 | LAYER-pulses | pending 20:13 LAYERED later layer 4/5 for B040 (pulses). Claim only when the gate holds (completeness.py says plan_ready yes for B040; ATOM jobs may land single settled items earlier). |
 | 3119 | B040 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B040 (pace). Claim only when the gate holds (SKEL-B040 is on muse/sz-next). |
-| 3120 | B041 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B041 as a skeleton unit in fragment system/scenes/section-zero/b040-045.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B041_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b040-045, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3120 | B041 | SKEL | done-partial 21:18 SKEL-B041 |
 | 3121 | B041 | LAYER-space | waiting-context 20:22 LAYER-B041-1 |
 | 3122 | B041 | LAYER-assets | waiting-context 20:22 LAYER-B041-2 |
 | 3123 | B041 | LAYER-camera | waiting-context 20:22 LAYER-B041-3 |
 | 3124 | B041 | LAYER-pulses | waiting-context 20:22 LAYER-B041-4 |
 | 3125 | B041 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B041 (pace). Claim only when the gate holds (SKEL-B041 is on muse/sz-next). |
-| 3126 | B042 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B042 as a skeleton unit in fragment system/scenes/section-zero/b040-045.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B042_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b040-045, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3126 | B042 | SKEL | done-partial 21:18 SKEL-B042 |
 | 3127 | B042 | LAYER-space | waiting-context 20:22 LAYER-B042-1 |
 | 3128 | B042 | LAYER-assets | waiting-context 20:22 LAYER-B042-2 |
 | 3129 | B042 | LAYER-camera | waiting-context 20:22 LAYER-B042-3 |
 | 3130 | B042 | LAYER-pulses | waiting-context 20:22 LAYER-B042-4 |
 | 3131 | B042 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B042 (pace). Claim only when the gate holds (SKEL-B042 is on muse/sz-next). |
-| 3132 | B043 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B043 as a skeleton unit in fragment system/scenes/section-zero/b040-045.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B043_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b040-045, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3132 | B043 | SKEL | done-partial 21:18 SKEL-B043 |
 | 3133 | B043 | LAYER-space | waiting-context 20:22 LAYER-B043-1 |
 | 3134 | B043 | LAYER-assets | waiting-context 20:22 LAYER-B043-2 |
 | 3135 | B043 | LAYER-camera | waiting-context 20:22 LAYER-B043-3 |
 | 3136 | B043 | LAYER-pulses | waiting-context 20:22 LAYER-B043-4 |
 | 3137 | B043 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B043 (pace). Claim only when the gate holds (SKEL-B043 is on muse/sz-next). |
-| 3138 | B044 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B044 as a skeleton unit in fragment system/scenes/section-zero/b040-045.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B044_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b040-045, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3138 | B044 | SKEL | done-partial 21:18 SKEL-B044 |
 | 3139 | B044 | LAYER-space | waiting-context 20:22 LAYER-B044-1 |
 | 3140 | B044 | LAYER-assets | waiting-context 20:22 LAYER-B044-2 |
 | 3141 | B044 | LAYER-camera | waiting-context 20:22 LAYER-B044-3 |
 | 3142 | B044 | LAYER-pulses | waiting-context 20:22 LAYER-B044-4 |
 | 3143 | B044 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B044 (pace). Claim only when the gate holds (SKEL-B044 is on muse/sz-next). |
-| 3144 | B045 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B045 as a skeleton unit in fragment system/scenes/section-zero/b040-045.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B045_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b040-045, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3144 | B045 | SKEL | done-partial 21:18 SKEL-B045 |
 | 3145 | B045 | LAYER-space | waiting-context 20:22 LAYER-B045-1 |
 | 3146 | B045 | LAYER-assets | waiting-context 20:22 LAYER-B045-2 |
 | 3147 | B045 | LAYER-camera | waiting-context 20:22 LAYER-B045-3 |
 | 3148 | B045 | LAYER-pulses | waiting-context 20:22 LAYER-B045-4 |
 | 3149 | B045 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B045 (pace). Claim only when the gate holds (SKEL-B045 is on muse/sz-next). |
-| 3150 | B046 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B046 as a skeleton unit in fragment system/scenes/section-zero/b046-050.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B046_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b046-050, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3150 | B046 | SKEL | done-partial 21:18 SKEL-B046 |
 | 3151 | B046 | LAYER-space | waiting-context 20:22 LAYER-B046-1 |
 | 3152 | B046 | LAYER-assets | waiting-context 20:22 LAYER-B046-2 |
 | 3153 | B046 | LAYER-camera | waiting-context 20:22 LAYER-B046-3 |
 | 3154 | B046 | LAYER-pulses | waiting-context 20:22 LAYER-B046-4 |
 | 3155 | B046 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B046 (pace). Claim only when the gate holds (SKEL-B046 is on muse/sz-next). |
-| 3156 | B047 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B047 as a skeleton unit in fragment system/scenes/section-zero/b046-050.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B047_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b046-050, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3156 | B047 | SKEL | done-partial 21:18 SKEL-B047 |
 | 3157 | B047 | LAYER-space | waiting-context 20:22 LAYER-B047-1 |
 | 3158 | B047 | LAYER-assets | waiting-context 20:22 LAYER-B047-2 |
 | 3159 | B047 | LAYER-camera | waiting-context 20:22 LAYER-B047-3 |
 | 3160 | B047 | LAYER-pulses | waiting-context 20:22 LAYER-B047-4 |
 | 3161 | B047 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B047 (pace). Claim only when the gate holds (SKEL-B047 is on muse/sz-next). |
-| 3162 | B048 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B048 as a skeleton unit in fragment system/scenes/section-zero/b046-050.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B048_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b046-050, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3162 | B048 | SKEL | done-partial 21:18 SKEL-B048 |
 | 3163 | B048 | LAYER-space | waiting-context 20:22 LAYER-B048-1 |
 | 3164 | B048 | LAYER-assets | waiting-context 20:22 LAYER-B048-2 |
 | 3165 | B048 | LAYER-camera | waiting-context 20:22 LAYER-B048-3 |
 | 3166 | B048 | LAYER-pulses | waiting-context 20:22 LAYER-B048-4 |
 | 3167 | B048 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B048 (pace). Claim only when the gate holds (SKEL-B048 is on muse/sz-next). |
-| 3168 | B049 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B049 as a skeleton unit in fragment system/scenes/section-zero/b046-050.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B049_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b046-050, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3168 | B049 | SKEL | done-partial 21:18 SKEL-B049 |
 | 3169 | B049 | LAYER-space | waiting-context 20:22 LAYER-B049-1 |
 | 3170 | B049 | LAYER-assets | waiting-context 20:22 LAYER-B049-2 |
 | 3171 | B049 | LAYER-camera | waiting-context 20:22 LAYER-B049-3 |
 | 3172 | B049 | LAYER-pulses | waiting-context 20:22 LAYER-B049-4 |
 | 3173 | B049 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B049 (pace). Claim only when the gate holds (SKEL-B049 is on muse/sz-next). |
-| 3174 | B050 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B050 as a skeleton unit in fragment system/scenes/section-zero/b046-050.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B050_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b046-050, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3174 | B050 | SKEL | done-partial 21:18 SKEL-B050 |
 | 3175 | B050 | LAYER-space | waiting-context 20:22 LAYER-B050-1 |
 | 3176 | B050 | LAYER-assets | waiting-context 20:22 LAYER-B050-2 |
 | 3177 | B050 | LAYER-camera | waiting-context 20:22 LAYER-B050-3 |
 | 3178 | B050 | LAYER-pulses | waiting-context 20:22 LAYER-B050-4 |
 | 3179 | B050 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B050 (pace). Claim only when the gate holds (SKEL-B050 is on muse/sz-next). |
-| 3180 | B051 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B051 as a skeleton unit in fragment system/scenes/section-zero/b051-055.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B051_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b051-055, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3180 | B051 | SKEL | done-partial 21:18 SKEL-B051 |
 | 3181 | B051 | LAYER-space | waiting-context 20:22 LAYER-B051-1 |
 | 3182 | B051 | LAYER-assets | waiting-context 20:22 LAYER-B051-2 |
 | 3183 | B051 | LAYER-camera | waiting-context 20:22 LAYER-B051-3 |
 | 3184 | B051 | LAYER-pulses | waiting-context 20:22 LAYER-B051-4 |
 | 3185 | B051 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B051 (pace). Claim only when the gate holds (SKEL-B051 is on muse/sz-next). |
-| 3186 | B052 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B052 as a skeleton unit in fragment system/scenes/section-zero/b051-055.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B052_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b051-055, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3186 | B052 | SKEL | done-partial 21:18 SKEL-B052 |
 | 3187 | B052 | LAYER-space | waiting-context 20:22 LAYER-B052-1 |
 | 3188 | B052 | LAYER-assets | waiting-context 20:22 LAYER-B052-2 |
 | 3189 | B052 | LAYER-camera | waiting-context 20:22 LAYER-B052-3 |
 | 3190 | B052 | LAYER-pulses | waiting-context 20:22 LAYER-B052-4 |
 | 3191 | B052 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B052 (pace). Claim only when the gate holds (SKEL-B052 is on muse/sz-next). |
-| 3192 | B053 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B053 as a skeleton unit in fragment system/scenes/section-zero/b051-055.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B053_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b051-055, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3192 | B053 | SKEL | done-partial 21:18 SKEL-B053 |
 | 3193 | B053 | LAYER-space | waiting-context 20:22 LAYER-B053-1 |
 | 3194 | B053 | LAYER-assets | waiting-context 20:22 LAYER-B053-2 |
 | 3195 | B053 | LAYER-camera | waiting-context 20:22 LAYER-B053-3 |
 | 3196 | B053 | LAYER-pulses | waiting-context 20:22 LAYER-B053-4 |
 | 3197 | B053 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B053 (pace). Claim only when the gate holds (SKEL-B053 is on muse/sz-next). |
-| 3198 | B054 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B054 as a skeleton unit in fragment system/scenes/section-zero/b051-055.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B054_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b051-055, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3198 | B054 | SKEL | done-partial 21:18 SKEL-B054 |
 | 3199 | B054 | LAYER-space | waiting-context 20:22 LAYER-B054-1 |
 | 3200 | B054 | LAYER-assets | waiting-context 20:22 LAYER-B054-2 |
 | 3201 | B054 | LAYER-camera | waiting-context 20:22 LAYER-B054-3 |
 | 3202 | B054 | LAYER-pulses | waiting-context 20:22 LAYER-B054-4 |
 | 3203 | B054 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B054 (pace). Claim only when the gate holds (SKEL-B054 is on muse/sz-next). |
-| 3204 | B055 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B055 as a skeleton unit in fragment system/scenes/section-zero/b051-055.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B055_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b051-055, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3204 | B055 | SKEL | done-partial 21:18 SKEL-B055 |
 | 3205 | B055 | LAYER-space | waiting-context 20:22 LAYER-B055-1 |
 | 3206 | B055 | LAYER-assets | waiting-context 20:22 LAYER-B055-2 |
 | 3207 | B055 | LAYER-camera | waiting-context 20:22 LAYER-B055-3 |
 | 3208 | B055 | LAYER-pulses | waiting-context 20:22 LAYER-B055-4 |
 | 3209 | B055 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B055 (pace). Claim only when the gate holds (SKEL-B055 is on muse/sz-next). |
-| 3210 | B056 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B056 as a skeleton unit in fragment system/scenes/section-zero/b056-060.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B056_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b056-060, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3210 | B056 | SKEL | done-partial 21:18 SKEL-B056 |
 | 3211 | B056 | LAYER-space | waiting-context 20:22 LAYER-B056-1 |
 | 3212 | B056 | LAYER-assets | waiting-context 20:22 LAYER-B056-2 |
 | 3213 | B056 | LAYER-camera | waiting-context 20:22 LAYER-B056-3 |
 | 3214 | B056 | LAYER-pulses | waiting-context 20:22 LAYER-B056-4 |
 | 3215 | B056 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B056 (pace). Claim only when the gate holds (SKEL-B056 is on muse/sz-next). |
-| 3216 | B057 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B057 as a skeleton unit in fragment system/scenes/section-zero/b056-060.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B057_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b056-060, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3216 | B057 | SKEL | done-partial 21:18 SKEL-B057 |
 | 3217 | B057 | LAYER-space | waiting-context 20:22 LAYER-B057-1 |
 | 3218 | B057 | LAYER-assets | waiting-context 20:22 LAYER-B057-2 |
 | 3219 | B057 | LAYER-camera | waiting-context 20:22 LAYER-B057-3 |
 | 3220 | B057 | LAYER-pulses | waiting-context 20:22 LAYER-B057-4 |
 | 3221 | B057 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B057 (pace). Claim only when the gate holds (SKEL-B057 is on muse/sz-next). |
-| 3222 | B058 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B058 as a skeleton unit in fragment system/scenes/section-zero/b056-060.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B058_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b056-060, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3222 | B058 | SKEL | done-partial 21:18 SKEL-B058 |
 | 3223 | B058 | LAYER-space | waiting-context 20:22 LAYER-B058-1 |
 | 3224 | B058 | LAYER-assets | waiting-context 20:22 LAYER-B058-2 |
 | 3225 | B058 | LAYER-camera | waiting-context 20:22 LAYER-B058-3 |
 | 3226 | B058 | LAYER-pulses | waiting-context 20:22 LAYER-B058-4 |
 | 3227 | B058 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B058 (pace). Claim only when the gate holds (SKEL-B058 is on muse/sz-next). |
-| 3228 | B059 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B059 as a skeleton unit in fragment system/scenes/section-zero/b056-060.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B059_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b056-060, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3228 | B059 | SKEL | done-partial 21:18 SKEL-B059 |
 | 3229 | B059 | LAYER-space | waiting-context 20:22 LAYER-B059-1 |
 | 3230 | B059 | LAYER-assets | waiting-context 20:22 LAYER-B059-2 |
 | 3231 | B059 | LAYER-camera | waiting-context 20:22 LAYER-B059-3 |
 | 3232 | B059 | LAYER-pulses | waiting-context 20:22 LAYER-B059-4 |
 | 3233 | B059 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B059 (pace). Claim only when the gate holds (SKEL-B059 is on muse/sz-next). |
-| 3234 | B060 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B060 as a skeleton unit in fragment system/scenes/section-zero/b056-060.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B060_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b056-060, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3234 | B060 | SKEL | done-partial 21:18 SKEL-B060 |
 | 3235 | B060 | LAYER-space | waiting-context 20:22 LAYER-B060-1 |
 | 3236 | B060 | LAYER-assets | waiting-context 20:22 LAYER-B060-2 |
 | 3237 | B060 | LAYER-camera | waiting-context 20:22 LAYER-B060-3 |
 | 3238 | B060 | LAYER-pulses | waiting-context 20:22 LAYER-B060-4 |
 | 3239 | B060 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B060 (pace). Claim only when the gate holds (SKEL-B060 is on muse/sz-next). |
-| 3240 | B061 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B061 as a skeleton unit in fragment system/scenes/section-zero/b061-065.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B061_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b061-065, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3240 | B061 | SKEL | done-partial 21:18 SKEL-B061 |
 | 3241 | B061 | LAYER-space | waiting-context 20:22 LAYER-B061-1 |
 | 3242 | B061 | LAYER-assets | waiting-context 20:22 LAYER-B061-2 |
 | 3243 | B061 | LAYER-camera | waiting-context 20:22 LAYER-B061-3 |
 | 3244 | B061 | LAYER-pulses | waiting-context 20:22 LAYER-B061-4 |
 | 3245 | B061 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B061 (pace). Claim only when the gate holds (SKEL-B061 is on muse/sz-next). |
-| 3246 | B062 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B062 as a skeleton unit in fragment system/scenes/section-zero/b061-065.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B062_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b061-065, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3246 | B062 | SKEL | done-partial 21:18 SKEL-B062 |
 | 3247 | B062 | LAYER-space | waiting-context 20:22 LAYER-B062-1 |
 | 3248 | B062 | LAYER-assets | waiting-context 20:22 LAYER-B062-2 |
 | 3249 | B062 | LAYER-camera | waiting-context 20:22 LAYER-B062-3 |
 | 3250 | B062 | LAYER-pulses | waiting-context 20:22 LAYER-B062-4 |
 | 3251 | B062 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B062 (pace). Claim only when the gate holds (SKEL-B062 is on muse/sz-next). |
-| 3252 | B063 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B063 as a skeleton unit in fragment system/scenes/section-zero/b061-065.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B063_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b061-065, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3252 | B063 | SKEL | done-partial 21:18 SKEL-B063 |
 | 3253 | B063 | LAYER-space | waiting-context 20:22 LAYER-B063-1 |
 | 3254 | B063 | LAYER-assets | waiting-context 20:22 LAYER-B063-2 |
 | 3255 | B063 | LAYER-camera | waiting-context 20:22 LAYER-B063-3 |
 | 3256 | B063 | LAYER-pulses | waiting-context 20:22 LAYER-B063-4 |
 | 3257 | B063 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B063 (pace). Claim only when the gate holds (SKEL-B063 is on muse/sz-next). |
-| 3258 | B064 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B064 as a skeleton unit in fragment system/scenes/section-zero/b061-065.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B064_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b061-065, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3258 | B064 | SKEL | done-partial 21:18 SKEL-B064 |
 | 3259 | B064 | LAYER-space | waiting-context 20:22 LAYER-B064-1 |
 | 3260 | B064 | LAYER-assets | waiting-context 20:22 LAYER-B064-2 |
 | 3261 | B064 | LAYER-camera | waiting-context 20:22 LAYER-B064-3 |
 | 3262 | B064 | LAYER-pulses | waiting-context 20:22 LAYER-B064-4 |
 | 3263 | B064 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B064 (pace). Claim only when the gate holds (SKEL-B064 is on muse/sz-next). |
-| 3264 | B065 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B065 as a skeleton unit in fragment system/scenes/section-zero/b061-065.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B065_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b061-065, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3264 | B065 | SKEL | done-partial 21:18 SKEL-B065 |
 | 3265 | B065 | LAYER-space | waiting-context 20:22 LAYER-B065-1 |
 | 3266 | B065 | LAYER-assets | waiting-context 20:22 LAYER-B065-2 |
 | 3267 | B065 | LAYER-camera | waiting-context 20:22 LAYER-B065-3 |
 | 3268 | B065 | LAYER-pulses | waiting-context 20:22 LAYER-B065-4 |
 | 3269 | B065 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B065 (pace). Claim only when the gate holds (SKEL-B065 is on muse/sz-next). |
-| 3270 | B066 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B066 as a skeleton unit in fragment system/scenes/section-zero/b066-071.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B066_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b066-071, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3270 | B066 | SKEL | done-partial 21:18 SKEL-B066 |
 | 3271 | B066 | LAYER-space | waiting-context 20:22 LAYER-B066-1 |
 | 3272 | B066 | LAYER-assets | waiting-context 20:22 LAYER-B066-2 |
 | 3273 | B066 | LAYER-camera | waiting-context 20:22 LAYER-B066-3 |
 | 3274 | B066 | LAYER-pulses | waiting-context 20:22 LAYER-B066-4 |
 | 3275 | B066 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B066 (pace). Claim only when the gate holds (SKEL-B066 is on muse/sz-next). |
-| 3276 | B067 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B067 as a skeleton unit in fragment system/scenes/section-zero/b066-071.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B067_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b066-071, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3276 | B067 | SKEL | done-partial 21:18 SKEL-B067 |
 | 3277 | B067 | LAYER-space | waiting-context 20:22 LAYER-B067-1 |
 | 3278 | B067 | LAYER-assets | waiting-context 20:22 LAYER-B067-2 |
 | 3279 | B067 | LAYER-camera | waiting-context 20:22 LAYER-B067-3 |
 | 3280 | B067 | LAYER-pulses | waiting-context 20:22 LAYER-B067-4 |
 | 3281 | B067 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B067 (pace). Claim only when the gate holds (SKEL-B067 is on muse/sz-next). |
-| 3282 | B068 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B068 as a skeleton unit in fragment system/scenes/section-zero/b066-071.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B068_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b066-071, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3282 | B068 | SKEL | done-partial 21:18 SKEL-B068 |
 | 3283 | B068 | LAYER-space | waiting-context 20:22 LAYER-B068-1 |
 | 3284 | B068 | LAYER-assets | waiting-context 20:22 LAYER-B068-2 |
 | 3285 | B068 | LAYER-camera | waiting-context 20:22 LAYER-B068-3 |
 | 3286 | B068 | LAYER-pulses | waiting-context 20:22 LAYER-B068-4 |
 | 3287 | B068 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B068 (pace). Claim only when the gate holds (SKEL-B068 is on muse/sz-next). |
-| 3288 | B071 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B071 as a skeleton unit in fragment system/scenes/section-zero/b066-071.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B071_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b066-071, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3288 | B071 | SKEL | done-partial 21:18 SKEL-B071 |
 | 3289 | B071 | LAYER-space | waiting-context 20:22 LAYER-B071-1 |
 | 3290 | B071 | LAYER-assets | waiting-context 20:22 LAYER-B071-2 |
 | 3291 | B071 | LAYER-camera | waiting-context 20:22 LAYER-B071-3 |
 | 3292 | B071 | LAYER-pulses | waiting-context 20:22 LAYER-B071-4 |
 | 3293 | B071 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B071 (pace). Claim only when the gate holds (SKEL-B071 is on muse/sz-next). |
-| 3294 | B072 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B072 as a skeleton unit in fragment system/scenes/section-zero/b072-075a.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B072_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b072-075a, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3294 | B072 | SKEL | done-partial 21:18 SKEL-B072 |
 | 3295 | B072 | LAYER-space | waiting-context 20:22 LAYER-B072-1 |
 | 3296 | B072 | LAYER-assets | waiting-context 20:22 LAYER-B072-2 |
 | 3297 | B072 | LAYER-camera | waiting-context 20:22 LAYER-B072-3 |
 | 3298 | B072 | LAYER-pulses | waiting-context 20:22 LAYER-B072-4 |
 | 3299 | B072 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B072 (pace). Claim only when the gate holds (SKEL-B072 is on muse/sz-next). |
-| 3300 | B073 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B073 as a skeleton unit in fragment system/scenes/section-zero/b072-075a.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B073_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b072-075a, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3300 | B073 | SKEL | done-partial 21:18 SKEL-B073 |
 | 3301 | B073 | LAYER-space | waiting-context 20:22 LAYER-B073-1 |
 | 3302 | B073 | LAYER-assets | waiting-context 20:22 LAYER-B073-2 |
 | 3303 | B073 | LAYER-camera | waiting-context 20:22 LAYER-B073-3 |
 | 3304 | B073 | LAYER-pulses | waiting-context 20:22 LAYER-B073-4 |
 | 3305 | B073 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B073 (pace). Claim only when the gate holds (SKEL-B073 is on muse/sz-next). |
-| 3306 | B074 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B074 as a skeleton unit in fragment system/scenes/section-zero/b072-075a.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B074_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b072-075a, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3306 | B074 | SKEL | done-partial 21:18 SKEL-B074 |
 | 3307 | B074 | LAYER-space | waiting-context 20:22 LAYER-B074-1 |
 | 3308 | B074 | LAYER-assets | waiting-context 20:22 LAYER-B074-2 |
 | 3309 | B074 | LAYER-camera | waiting-context 20:22 LAYER-B074-3 |
 | 3310 | B074 | LAYER-pulses | waiting-context 20:22 LAYER-B074-4 |
 | 3311 | B074 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B074 (pace). Claim only when the gate holds (SKEL-B074 is on muse/sz-next). |
-| 3312 | B075 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B075 as a skeleton unit in fragment system/scenes/section-zero/b072-075a.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B075_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b072-075a, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3312 | B075 | SKEL | done-partial 21:18 SKEL-B075 |
 | 3313 | B075 | LAYER-space | waiting-context 20:22 LAYER-B075-1 |
 | 3314 | B075 | LAYER-assets | waiting-context 20:22 LAYER-B075-2 |
 | 3315 | B075 | LAYER-camera | waiting-context 20:22 LAYER-B075-3 |
 | 3316 | B075 | LAYER-pulses | waiting-context 20:22 LAYER-B075-4 |
 | 3317 | B075 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B075 (pace). Claim only when the gate holds (SKEL-B075 is on muse/sz-next). |
-| 3318 | B075a | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B075a as a skeleton unit in fragment system/scenes/section-zero/b072-075a.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B075a_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b072-075a, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3318 | B075a | SKEL | done-partial 21:18 SKEL-B075a |
 | 3319 | B075a | LAYER-space | waiting-context 20:22 LAYER-B075a-1 |
 | 3320 | B075a | LAYER-assets | waiting-context 20:22 LAYER-B075a-2 |
 | 3321 | B075a | LAYER-camera | waiting-context 20:22 LAYER-B075a-3 |
 | 3322 | B075a | LAYER-pulses | waiting-context 20:22 LAYER-B075a-4 |
 | 3323 | B075a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B075a (pace). Claim only when the gate holds (SKEL-B075a is on muse/sz-next). |
-| 3324 | B076 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B076 as a skeleton unit in fragment system/scenes/section-zero/b076-080.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B076_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b076-080, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3324 | B076 | SKEL | done-partial 21:18 SKEL-B076 |
 | 3325 | B076 | LAYER-space | waiting-context 20:22 LAYER-B076-1 |
 | 3326 | B076 | LAYER-assets | waiting-context 20:22 LAYER-B076-2 |
 | 3327 | B076 | LAYER-camera | waiting-context 20:22 LAYER-B076-3 |
 | 3328 | B076 | LAYER-pulses | waiting-context 20:22 LAYER-B076-4 |
 | 3329 | B076 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B076 (pace). Claim only when the gate holds (SKEL-B076 is on muse/sz-next). |
-| 3330 | B077 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B077 as a skeleton unit in fragment system/scenes/section-zero/b076-080.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B077_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b076-080, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3330 | B077 | SKEL | done-partial 21:18 SKEL-B077 |
 | 3331 | B077 | LAYER-space | waiting-context 20:22 LAYER-B077-1 |
 | 3332 | B077 | LAYER-assets | waiting-context 20:22 LAYER-B077-2 |
 | 3333 | B077 | LAYER-camera | waiting-context 20:22 LAYER-B077-3 |
 | 3334 | B077 | LAYER-pulses | waiting-context 20:22 LAYER-B077-4 |
 | 3335 | B077 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B077 (pace). Claim only when the gate holds (SKEL-B077 is on muse/sz-next). |
-| 3336 | B078 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B078 as a skeleton unit in fragment system/scenes/section-zero/b076-080.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B078_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b076-080, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3336 | B078 | SKEL | done-partial 21:18 SKEL-B078 |
 | 3337 | B078 | LAYER-space | waiting-context 20:22 LAYER-B078-1 |
 | 3338 | B078 | LAYER-assets | waiting-context 20:22 LAYER-B078-2 |
 | 3339 | B078 | LAYER-camera | waiting-context 20:22 LAYER-B078-3 |
 | 3340 | B078 | LAYER-pulses | waiting-context 20:22 LAYER-B078-4 |
 | 3341 | B078 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B078 (pace). Claim only when the gate holds (SKEL-B078 is on muse/sz-next). |
-| 3342 | B079 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B079 as a skeleton unit in fragment system/scenes/section-zero/b076-080.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B079_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b076-080, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3342 | B079 | SKEL | done-partial 21:18 SKEL-B079 |
 | 3343 | B079 | LAYER-space | waiting-context 20:22 LAYER-B079-1 |
 | 3344 | B079 | LAYER-assets | waiting-context 20:22 LAYER-B079-2 |
 | 3345 | B079 | LAYER-camera | waiting-context 20:22 LAYER-B079-3 |
 | 3346 | B079 | LAYER-pulses | waiting-context 20:22 LAYER-B079-4 |
 | 3347 | B079 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B079 (pace). Claim only when the gate holds (SKEL-B079 is on muse/sz-next). |
-| 3348 | B079a | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B079a as a skeleton unit in fragment system/scenes/section-zero/b076-080.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B079a_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b076-080, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3348 | B079a | SKEL | done-partial 21:18 SKEL-B079a |
 | 3349 | B079a | LAYER-space | waiting-context 20:22 LAYER-B079a-1 |
 | 3350 | B079a | LAYER-assets | waiting-context 20:22 LAYER-B079a-2 |
 | 3351 | B079a | LAYER-camera | waiting-context 20:22 LAYER-B079a-3 |
 | 3352 | B079a | LAYER-pulses | waiting-context 20:22 LAYER-B079a-4 |
 | 3353 | B079a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B079a (pace). Claim only when the gate holds (SKEL-B079a is on muse/sz-next). |
-| 3354 | B080 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B080 as a skeleton unit in fragment system/scenes/section-zero/b076-080.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B080_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b076-080, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3354 | B080 | SKEL | done-partial 21:18 SKEL-B080 |
 | 3355 | B080 | LAYER-space | waiting-context 20:22 LAYER-B080-1 |
 | 3356 | B080 | LAYER-assets | waiting-context 20:22 LAYER-B080-2 |
 | 3357 | B080 | LAYER-camera | waiting-context 20:22 LAYER-B080-3 |
 | 3358 | B080 | LAYER-pulses | waiting-context 20:22 LAYER-B080-4 |
 | 3359 | B080 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B080 (pace). Claim only when the gate holds (SKEL-B080 is on muse/sz-next). |
-| 3360 | B081 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B081 as a skeleton unit in fragment system/scenes/section-zero/b081-082d.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B081_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b081-082d, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3360 | B081 | SKEL | done-partial 21:18 SKEL-B081 |
 | 3361 | B081 | LAYER-space | waiting-context 20:22 LAYER-B081-1 |
 | 3362 | B081 | LAYER-assets | waiting-context 20:22 LAYER-B081-2 |
 | 3363 | B081 | LAYER-camera | waiting-context 20:22 LAYER-B081-3 |
 | 3364 | B081 | LAYER-pulses | waiting-context 20:22 LAYER-B081-4 |
 | 3365 | B081 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B081 (pace). Claim only when the gate holds (SKEL-B081 is on muse/sz-next). |
-| 3366 | B082 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B082 as a skeleton unit in fragment system/scenes/section-zero/b081-082d.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B082_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b081-082d, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3366 | B082 | SKEL | done-partial 21:18 SKEL-B082 |
 | 3367 | B082 | LAYER-space | waiting-context 20:22 LAYER-B082-1 |
 | 3368 | B082 | LAYER-assets | waiting-context 20:22 LAYER-B082-2 |
 | 3369 | B082 | LAYER-camera | waiting-context 20:22 LAYER-B082-3 |
 | 3370 | B082 | LAYER-pulses | waiting-context 20:22 LAYER-B082-4 |
 | 3371 | B082 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B082 (pace). Claim only when the gate holds (SKEL-B082 is on muse/sz-next). |
-| 3372 | B082a | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B082a as a skeleton unit in fragment system/scenes/section-zero/b081-082d.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B082a_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b081-082d, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3372 | B082a | SKEL | done-partial 21:18 SKEL-B082a |
 | 3373 | B082a | LAYER-space | waiting-context 20:22 LAYER-B082a-1 |
 | 3374 | B082a | LAYER-assets | waiting-context 20:22 LAYER-B082a-2 |
 | 3375 | B082a | LAYER-camera | waiting-context 20:22 LAYER-B082a-3 |
 | 3376 | B082a | LAYER-pulses | waiting-context 20:22 LAYER-B082a-4 |
 | 3377 | B082a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B082a (pace). Claim only when the gate holds (SKEL-B082a is on muse/sz-next). |
-| 3378 | B082b | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B082b as a skeleton unit in fragment system/scenes/section-zero/b081-082d.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B082b_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b081-082d, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3378 | B082b | SKEL | done-partial 21:18 SKEL-B082b |
 | 3379 | B082b | LAYER-space | waiting-context 20:22 LAYER-B082b-1 |
 | 3380 | B082b | LAYER-assets | waiting-context 20:22 LAYER-B082b-2 |
 | 3381 | B082b | LAYER-camera | waiting-context 20:22 LAYER-B082b-3 |
 | 3382 | B082b | LAYER-pulses | waiting-context 20:22 LAYER-B082b-4 |
 | 3383 | B082b | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B082b (pace). Claim only when the gate holds (SKEL-B082b is on muse/sz-next). |
-| 3384 | B082c | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B082c as a skeleton unit in fragment system/scenes/section-zero/b081-082d.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B082c_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b081-082d, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3384 | B082c | SKEL | done-partial 21:18 SKEL-B082c |
 | 3385 | B082c | LAYER-space | waiting-context 20:22 LAYER-B082c-1 |
 | 3386 | B082c | LAYER-assets | waiting-context 20:22 LAYER-B082c-2 |
 | 3387 | B082c | LAYER-camera | waiting-context 20:22 LAYER-B082c-3 |
 | 3388 | B082c | LAYER-pulses | waiting-context 20:22 LAYER-B082c-4 |
 | 3389 | B082c | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B082c (pace). Claim only when the gate holds (SKEL-B082c is on muse/sz-next). |
-| 3390 | B082d | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B082d as a skeleton unit in fragment system/scenes/section-zero/b081-082d.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B082d_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b081-082d, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3390 | B082d | SKEL | done-partial 21:18 SKEL-B082d |
 | 3391 | B082d | LAYER-space | waiting-context 20:22 LAYER-B082d-1 |
 | 3392 | B082d | LAYER-assets | waiting-context 20:22 LAYER-B082d-2 |
 | 3393 | B082d | LAYER-camera | waiting-context 20:22 LAYER-B082d-3 |
 | 3394 | B082d | LAYER-pulses | waiting-context 20:22 LAYER-B082d-4 |
 | 3395 | B082d | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B082d (pace). Claim only when the gate holds (SKEL-B082d is on muse/sz-next). |
-| 3396 | B083 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B083 as a skeleton unit in fragment system/scenes/section-zero/b083-086a.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B083_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b083-086a, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3396 | B083 | SKEL | done-partial 21:18 SKEL-B083 |
 | 3397 | B083 | LAYER-space | waiting-context 20:22 LAYER-B083-1 |
 | 3398 | B083 | LAYER-assets | waiting-context 20:22 LAYER-B083-2 |
 | 3399 | B083 | LAYER-camera | waiting-context 20:22 LAYER-B083-3 |
 | 3400 | B083 | LAYER-pulses | waiting-context 20:22 LAYER-B083-4 |
 | 3401 | B083 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B083 (pace). Claim only when the gate holds (SKEL-B083 is on muse/sz-next). |
-| 3402 | B084 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B084 as a skeleton unit in fragment system/scenes/section-zero/b083-086a.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B084_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b083-086a, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3402 | B084 | SKEL | done-partial 21:18 SKEL-B084 |
 | 3403 | B084 | LAYER-space | waiting-context 20:22 LAYER-B084-1 |
 | 3404 | B084 | LAYER-assets | waiting-context 20:22 LAYER-B084-2 |
 | 3405 | B084 | LAYER-camera | waiting-context 20:22 LAYER-B084-3 |
 | 3406 | B084 | LAYER-pulses | waiting-context 20:22 LAYER-B084-4 |
 | 3407 | B084 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B084 (pace). Claim only when the gate holds (SKEL-B084 is on muse/sz-next). |
-| 3408 | B085 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B085 as a skeleton unit in fragment system/scenes/section-zero/b083-086a.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B085_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b083-086a, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3408 | B085 | SKEL | done-partial 21:18 SKEL-B085 |
 | 3409 | B085 | LAYER-space | waiting-context 20:22 LAYER-B085-1 |
 | 3410 | B085 | LAYER-assets | waiting-context 20:22 LAYER-B085-2 |
 | 3411 | B085 | LAYER-camera | waiting-context 20:22 LAYER-B085-3 |
 | 3412 | B085 | LAYER-pulses | waiting-context 20:22 LAYER-B085-4 |
 | 3413 | B085 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B085 (pace). Claim only when the gate holds (SKEL-B085 is on muse/sz-next). |
-| 3414 | B086 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B086 as a skeleton unit in fragment system/scenes/section-zero/b083-086a.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B086_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b083-086a, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3414 | B086 | SKEL | done-partial 21:18 SKEL-B086 |
 | 3415 | B086 | LAYER-space | waiting-context 20:22 LAYER-B086-1 |
 | 3416 | B086 | LAYER-assets | waiting-context 20:22 LAYER-B086-2 |
 | 3417 | B086 | LAYER-camera | waiting-context 20:22 LAYER-B086-3 |
 | 3418 | B086 | LAYER-pulses | waiting-context 20:22 LAYER-B086-4 |
 | 3419 | B086 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086 (pace). Claim only when the gate holds (SKEL-B086 is on muse/sz-next). |
-| 3420 | B086a | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B086a as a skeleton unit in fragment system/scenes/section-zero/b083-086a.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B086a_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b083-086a, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3420 | B086a | SKEL | done-partial 21:18 SKEL-B086a |
 | 3421 | B086a | LAYER-space | waiting-context 20:22 LAYER-B086a-1 |
 | 3422 | B086a | LAYER-assets | waiting-context 20:22 LAYER-B086a-2 |
 | 3423 | B086a | LAYER-camera | waiting-context 20:22 LAYER-B086a-3 |
 | 3424 | B086a | LAYER-pulses | waiting-context 20:22 LAYER-B086a-4 |
 | 3425 | B086a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086a (pace). Claim only when the gate holds (SKEL-B086a is on muse/sz-next). |
-| 3426 | B086b | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B086b as a skeleton unit in fragment system/scenes/section-zero/b086b-087.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B086b_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b086b-087, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3426 | B086b | SKEL | done-partial 21:18 SKEL-B086b |
 | 3427 | B086b | LAYER-space | waiting-context 20:22 LAYER-B086b-1 |
 | 3428 | B086b | LAYER-assets | waiting-context 20:22 LAYER-B086b-2 |
 | 3429 | B086b | LAYER-camera | waiting-context 20:22 LAYER-B086b-3 |
 | 3430 | B086b | LAYER-pulses | waiting-context 20:22 LAYER-B086b-4 |
 | 3431 | B086b | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086b (pace). Claim only when the gate holds (SKEL-B086b is on muse/sz-next). |
-| 3432 | B086c | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B086c as a skeleton unit in fragment system/scenes/section-zero/b086b-087.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B086c_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b086b-087, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3432 | B086c | SKEL | done-partial 21:18 SKEL-B086c |
 | 3433 | B086c | LAYER-space | waiting-context 20:22 LAYER-B086c-1 |
 | 3434 | B086c | LAYER-assets | waiting-context 20:22 LAYER-B086c-2 |
 | 3435 | B086c | LAYER-camera | waiting-context 20:22 LAYER-B086c-3 |
 | 3436 | B086c | LAYER-pulses | waiting-context 20:22 LAYER-B086c-4 |
 | 3437 | B086c | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086c (pace). Claim only when the gate holds (SKEL-B086c is on muse/sz-next). |
-| 3438 | B086d | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B086d as a skeleton unit in fragment system/scenes/section-zero/b086b-087.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B086d_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b086b-087, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3438 | B086d | SKEL | done-partial 21:18 SKEL-B086d |
 | 3439 | B086d | LAYER-space | waiting-context 20:22 LAYER-B086d-1 |
 | 3440 | B086d | LAYER-assets | waiting-context 20:22 LAYER-B086d-2 |
 | 3441 | B086d | LAYER-camera | waiting-context 20:22 LAYER-B086d-3 |
 | 3442 | B086d | LAYER-pulses | waiting-context 20:22 LAYER-B086d-4 |
 | 3443 | B086d | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086d (pace). Claim only when the gate holds (SKEL-B086d is on muse/sz-next). |
-| 3444 | B086e | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B086e as a skeleton unit in fragment system/scenes/section-zero/b086b-087.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B086e_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b086b-087, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3444 | B086e | SKEL | done-partial 21:18 SKEL-B086e |
 | 3445 | B086e | LAYER-space | waiting-context 20:22 LAYER-B086e-1 |
 | 3446 | B086e | LAYER-assets | waiting-context 20:22 LAYER-B086e-2 |
 | 3447 | B086e | LAYER-camera | waiting-context 20:22 LAYER-B086e-3 |
 | 3448 | B086e | LAYER-pulses | waiting-context 20:22 LAYER-B086e-4 |
 | 3449 | B086e | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086e (pace). Claim only when the gate holds (SKEL-B086e is on muse/sz-next). |
-| 3450 | B087 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B087 as a skeleton unit in fragment system/scenes/section-zero/b086b-087.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B087_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b086b-087, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3450 | B087 | SKEL | done-partial 21:18 SKEL-B087 |
 | 3451 | B087 | LAYER-space | waiting-context 20:22 LAYER-B087-1 |
 | 3452 | B087 | LAYER-assets | waiting-context 20:22 LAYER-B087-2 |
 | 3453 | B087 | LAYER-camera | waiting-context 20:22 LAYER-B087-3 |
 | 3454 | B087 | LAYER-pulses | waiting-context 20:22 LAYER-B087-4 |
 | 3455 | B087 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B087 (pace). Claim only when the gate holds (SKEL-B087 is on muse/sz-next). |
-| 3456 | B088 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B088 as a skeleton unit in fragment system/scenes/section-zero/b088-092b.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B088_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b088-092b, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3456 | B088 | SKEL | done-partial 21:18 SKEL-B088 |
 | 3457 | B088 | LAYER-space | waiting-context 20:22 LAYER-B088-1 |
 | 3458 | B088 | LAYER-assets | waiting-context 20:22 LAYER-B088-2 |
 | 3459 | B088 | LAYER-camera | waiting-context 20:22 LAYER-B088-3 |
 | 3460 | B088 | LAYER-pulses | waiting-context 20:22 LAYER-B088-4 |
 | 3461 | B088 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B088 (pace). Claim only when the gate holds (SKEL-B088 is on muse/sz-next). |
-| 3462 | B089 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B089 as a skeleton unit in fragment system/scenes/section-zero/b088-092b.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B089_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b088-092b, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3462 | B089 | SKEL | done-partial 21:18 SKEL-B089 |
 | 3463 | B089 | LAYER-space | waiting-context 20:22 LAYER-B089-1 |
 | 3464 | B089 | LAYER-assets | waiting-context 20:22 LAYER-B089-2 |
 | 3465 | B089 | LAYER-camera | waiting-context 20:22 LAYER-B089-3 |
 | 3466 | B089 | LAYER-pulses | waiting-context 20:22 LAYER-B089-4 |
 | 3467 | B089 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B089 (pace). Claim only when the gate holds (SKEL-B089 is on muse/sz-next). |
-| 3468 | B092 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B092 as a skeleton unit in fragment system/scenes/section-zero/b088-092b.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B092_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b088-092b, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3468 | B092 | SKEL | done-partial 21:18 SKEL-B092 |
 | 3469 | B092 | LAYER-space | waiting-context 20:22 LAYER-B092-1 |
 | 3470 | B092 | LAYER-assets | waiting-context 20:22 LAYER-B092-2 |
 | 3471 | B092 | LAYER-camera | waiting-context 20:22 LAYER-B092-3 |
 | 3472 | B092 | LAYER-pulses | waiting-context 20:22 LAYER-B092-4 |
 | 3473 | B092 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B092 (pace). Claim only when the gate holds (SKEL-B092 is on muse/sz-next). |
-| 3474 | B092a | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B092a as a skeleton unit in fragment system/scenes/section-zero/b088-092b.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B092a_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b088-092b, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3474 | B092a | SKEL | done-partial 21:18 SKEL-B092a |
 | 3475 | B092a | LAYER-space | waiting-context 20:22 LAYER-B092a-1 |
 | 3476 | B092a | LAYER-assets | waiting-context 20:22 LAYER-B092a-2 |
 | 3477 | B092a | LAYER-camera | waiting-context 20:22 LAYER-B092a-3 |
 | 3478 | B092a | LAYER-pulses | waiting-context 20:22 LAYER-B092a-4 |
 | 3479 | B092a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B092a (pace). Claim only when the gate holds (SKEL-B092a is on muse/sz-next). |
-| 3480 | B092b | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B092b as a skeleton unit in fragment system/scenes/section-zero/b088-092b.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B092b_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b088-092b, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3480 | B092b | SKEL | done-partial 21:18 SKEL-B092b |
 | 3481 | B092b | LAYER-space | waiting-context 20:22 LAYER-B092b-1 |
 | 3482 | B092b | LAYER-assets | waiting-context 20:22 LAYER-B092b-2 |
 | 3483 | B092b | LAYER-camera | waiting-context 20:22 LAYER-B092b-3 |
 | 3484 | B092b | LAYER-pulses | waiting-context 20:22 LAYER-B092b-4 |
 | 3485 | B092b | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B092b (pace). Claim only when the gate holds (SKEL-B092b is on muse/sz-next). |
-| 3486 | B093 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B093 as a skeleton unit in fragment system/scenes/section-zero/b093-094d.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B093_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b093-094d, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3486 | B093 | SKEL | done-partial 21:18 SKEL-B093 |
 | 3487 | B093 | LAYER-space | waiting-context 20:22 LAYER-B093-1 |
 | 3488 | B093 | LAYER-assets | waiting-context 20:22 LAYER-B093-2 |
 | 3489 | B093 | LAYER-camera | waiting-context 20:22 LAYER-B093-3 |
 | 3490 | B093 | LAYER-pulses | waiting-context 20:22 LAYER-B093-4 |
 | 3491 | B093 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B093 (pace). Claim only when the gate holds (SKEL-B093 is on muse/sz-next). |
-| 3492 | B094 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B094 as a skeleton unit in fragment system/scenes/section-zero/b093-094d.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B094_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b093-094d, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3492 | B094 | SKEL | done-partial 21:18 SKEL-B094 |
 | 3493 | B094 | LAYER-space | waiting-context 20:22 LAYER-B094-1 |
 | 3494 | B094 | LAYER-assets | waiting-context 20:22 LAYER-B094-2 |
 | 3495 | B094 | LAYER-camera | waiting-context 20:22 LAYER-B094-3 |
 | 3496 | B094 | LAYER-pulses | waiting-context 20:22 LAYER-B094-4 |
 | 3497 | B094 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094 (pace). Claim only when the gate holds (SKEL-B094 is on muse/sz-next). |
-| 3498 | B094a | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B094a as a skeleton unit in fragment system/scenes/section-zero/b093-094d.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B094a_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b093-094d, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3498 | B094a | SKEL | done-partial 21:18 SKEL-B094a |
 | 3499 | B094a | LAYER-space | waiting-context 20:22 LAYER-B094a-1 |
 | 3500 | B094a | LAYER-assets | waiting-context 20:22 LAYER-B094a-2 |
 | 3501 | B094a | LAYER-camera | waiting-context 20:22 LAYER-B094a-3 |
 | 3502 | B094a | LAYER-pulses | waiting-context 20:22 LAYER-B094a-4 |
 | 3503 | B094a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094a (pace). Claim only when the gate holds (SKEL-B094a is on muse/sz-next). |
-| 3504 | B094b | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B094b as a skeleton unit in fragment system/scenes/section-zero/b093-094d.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B094b_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b093-094d, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3504 | B094b | SKEL | done-partial 21:18 SKEL-B094b |
 | 3505 | B094b | LAYER-space | waiting-context 20:22 LAYER-B094b-1 |
 | 3506 | B094b | LAYER-assets | waiting-context 20:22 LAYER-B094b-2 |
 | 3507 | B094b | LAYER-camera | waiting-context 20:22 LAYER-B094b-3 |
 | 3508 | B094b | LAYER-pulses | waiting-context 20:22 LAYER-B094b-4 |
 | 3509 | B094b | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094b (pace). Claim only when the gate holds (SKEL-B094b is on muse/sz-next). |
-| 3510 | B094c | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B094c as a skeleton unit in fragment system/scenes/section-zero/b093-094d.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B094c_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b093-094d, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3510 | B094c | SKEL | done-partial 21:18 SKEL-B094c |
 | 3511 | B094c | LAYER-space | waiting-context 20:22 LAYER-B094c-1 |
 | 3512 | B094c | LAYER-assets | waiting-context 20:22 LAYER-B094c-2 |
 | 3513 | B094c | LAYER-camera | waiting-context 20:22 LAYER-B094c-3 |
 | 3514 | B094c | LAYER-pulses | waiting-context 20:22 LAYER-B094c-4 |
 | 3515 | B094c | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094c (pace). Claim only when the gate holds (SKEL-B094c is on muse/sz-next). |
-| 3516 | B094d | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B094d as a skeleton unit in fragment system/scenes/section-zero/b093-094d.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B094d_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b093-094d, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3516 | B094d | SKEL | done-partial 21:18 SKEL-B094d |
 | 3517 | B094d | LAYER-space | waiting-context 20:22 LAYER-B094d-1 |
 | 3518 | B094d | LAYER-assets | waiting-context 20:22 LAYER-B094d-2 |
 | 3519 | B094d | LAYER-camera | waiting-context 20:22 LAYER-B094d-3 |
 | 3520 | B094d | LAYER-pulses | waiting-context 20:22 LAYER-B094d-4 |
 | 3521 | B094d | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094d (pace). Claim only when the gate holds (SKEL-B094d is on muse/sz-next). |
-| 3522 | B094e | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B094e as a skeleton unit in fragment system/scenes/section-zero/b094e-094j.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B094e_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b094e-094j, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3522 | B094e | SKEL | done-partial 21:18 SKEL-B094e |
 | 3523 | B094e | LAYER-space | waiting-context 20:22 LAYER-B094e-1 |
 | 3524 | B094e | LAYER-assets | waiting-context 20:22 LAYER-B094e-2 |
 | 3525 | B094e | LAYER-camera | waiting-context 20:22 LAYER-B094e-3 |
 | 3526 | B094e | LAYER-pulses | waiting-context 20:22 LAYER-B094e-4 |
 | 3527 | B094e | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094e (pace). Claim only when the gate holds (SKEL-B094e is on muse/sz-next). |
-| 3528 | B094f | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B094f as a skeleton unit in fragment system/scenes/section-zero/b094e-094j.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B094f_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b094e-094j, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3528 | B094f | SKEL | done-partial 21:18 SKEL-B094f |
 | 3529 | B094f | LAYER-space | waiting-context 20:22 LAYER-B094f-1 |
 | 3530 | B094f | LAYER-assets | waiting-context 20:22 LAYER-B094f-2 |
 | 3531 | B094f | LAYER-camera | waiting-context 20:22 LAYER-B094f-3 |
 | 3532 | B094f | LAYER-pulses | waiting-context 20:22 LAYER-B094f-4 |
 | 3533 | B094f | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094f (pace). Claim only when the gate holds (SKEL-B094f is on muse/sz-next). |
-| 3534 | B094g | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B094g as a skeleton unit in fragment system/scenes/section-zero/b094e-094j.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B094g_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b094e-094j, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3534 | B094g | SKEL | done-partial 21:18 SKEL-B094g |
 | 3535 | B094g | LAYER-space | waiting-context 20:22 LAYER-B094g-1 |
 | 3536 | B094g | LAYER-assets | waiting-context 20:22 LAYER-B094g-2 |
 | 3537 | B094g | LAYER-camera | waiting-context 20:22 LAYER-B094g-3 |
 | 3538 | B094g | LAYER-pulses | waiting-context 20:22 LAYER-B094g-4 |
 | 3539 | B094g | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094g (pace). Claim only when the gate holds (SKEL-B094g is on muse/sz-next). |
-| 3540 | B094h | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B094h as a skeleton unit in fragment system/scenes/section-zero/b094e-094j.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B094h_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b094e-094j, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3540 | B094h | SKEL | done-partial 21:18 SKEL-B094h |
 | 3541 | B094h | LAYER-space | waiting-context 20:22 LAYER-B094h-1 |
 | 3542 | B094h | LAYER-assets | waiting-context 20:22 LAYER-B094h-2 |
 | 3543 | B094h | LAYER-camera | waiting-context 20:22 LAYER-B094h-3 |
 | 3544 | B094h | LAYER-pulses | waiting-context 20:22 LAYER-B094h-4 |
 | 3545 | B094h | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094h (pace). Claim only when the gate holds (SKEL-B094h is on muse/sz-next). |
-| 3546 | B094i | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B094i as a skeleton unit in fragment system/scenes/section-zero/b094e-094j.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B094i_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b094e-094j, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3546 | B094i | SKEL | done-partial 21:18 SKEL-B094i |
 | 3547 | B094i | LAYER-space | waiting-context 20:22 LAYER-B094i-1 |
 | 3548 | B094i | LAYER-assets | waiting-context 20:22 LAYER-B094i-2 |
 | 3549 | B094i | LAYER-camera | waiting-context 20:22 LAYER-B094i-3 |
 | 3550 | B094i | LAYER-pulses | waiting-context 20:22 LAYER-B094i-4 |
 | 3551 | B094i | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094i (pace). Claim only when the gate holds (SKEL-B094i is on muse/sz-next). |
-| 3552 | B094j | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B094j as a skeleton unit in fragment system/scenes/section-zero/b094e-094j.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B094j_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b094e-094j, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3552 | B094j | SKEL | done-partial 21:18 SKEL-B094j |
 | 3553 | B094j | LAYER-space | waiting-context 20:22 LAYER-B094j-1 |
 | 3554 | B094j | LAYER-assets | waiting-context 20:22 LAYER-B094j-2 |
 | 3555 | B094j | LAYER-camera | waiting-context 20:22 LAYER-B094j-3 |
 | 3556 | B094j | LAYER-pulses | waiting-context 20:22 LAYER-B094j-4 |
 | 3557 | B094j | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094j (pace). Claim only when the gate holds (SKEL-B094j is on muse/sz-next). |
-| 3558 | B095 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B095 as a skeleton unit in fragment system/scenes/section-zero/b095-099.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B095_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b095-099, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3558 | B095 | SKEL | done-partial 21:18 SKEL-B095 |
 | 3559 | B095 | LAYER-space | waiting-context 20:22 LAYER-B095-1 |
 | 3560 | B095 | LAYER-assets | waiting-context 20:22 LAYER-B095-2 |
 | 3561 | B095 | LAYER-camera | waiting-context 20:22 LAYER-B095-3 |
 | 3562 | B095 | LAYER-pulses | waiting-context 20:22 LAYER-B095-4 |
 | 3563 | B095 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B095 (pace). Claim only when the gate holds (SKEL-B095 is on muse/sz-next). |
-| 3564 | B096 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B096 as a skeleton unit in fragment system/scenes/section-zero/b095-099.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B096_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b095-099, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3564 | B096 | SKEL | done-partial 21:18 SKEL-B096 |
 | 3565 | B096 | LAYER-space | waiting-context 20:22 LAYER-B096-1 |
 | 3566 | B096 | LAYER-assets | waiting-context 20:22 LAYER-B096-2 |
 | 3567 | B096 | LAYER-camera | waiting-context 20:22 LAYER-B096-3 |
 | 3568 | B096 | LAYER-pulses | waiting-context 20:22 LAYER-B096-4 |
 | 3569 | B096 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B096 (pace). Claim only when the gate holds (SKEL-B096 is on muse/sz-next). |
-| 3570 | B097 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B097 as a skeleton unit in fragment system/scenes/section-zero/b095-099.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B097_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b095-099, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3570 | B097 | SKEL | done-partial 21:18 SKEL-B097 |
 | 3571 | B097 | LAYER-space | waiting-context 20:22 LAYER-B097-1 |
 | 3572 | B097 | LAYER-assets | waiting-context 20:22 LAYER-B097-2 |
 | 3573 | B097 | LAYER-camera | waiting-context 20:22 LAYER-B097-3 |
 | 3574 | B097 | LAYER-pulses | waiting-context 20:22 LAYER-B097-4 |
 | 3575 | B097 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B097 (pace). Claim only when the gate holds (SKEL-B097 is on muse/sz-next). |
-| 3576 | B097a | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B097a as a skeleton unit in fragment system/scenes/section-zero/b095-099.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B097a_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b095-099, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3576 | B097a | SKEL | done-partial 21:18 SKEL-B097a |
 | 3577 | B097a | LAYER-space | waiting-context 20:22 LAYER-B097a-1 |
 | 3578 | B097a | LAYER-assets | waiting-context 20:22 LAYER-B097a-2 |
 | 3579 | B097a | LAYER-camera | waiting-context 20:22 LAYER-B097a-3 |
 | 3580 | B097a | LAYER-pulses | waiting-context 20:22 LAYER-B097a-4 |
 | 3581 | B097a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B097a (pace). Claim only when the gate holds (SKEL-B097a is on muse/sz-next). |
-| 3582 | B099 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B099 as a skeleton unit in fragment system/scenes/section-zero/b095-099.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B099_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b095-099, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3582 | B099 | SKEL | done-partial 21:18 SKEL-B099 |
 | 3583 | B099 | LAYER-space | waiting-context 20:22 LAYER-B099-1 |
 | 3584 | B099 | LAYER-assets | waiting-context 20:22 LAYER-B099-2 |
 | 3585 | B099 | LAYER-camera | waiting-context 20:22 LAYER-B099-3 |
 | 3586 | B099 | LAYER-pulses | waiting-context 20:22 LAYER-B099-4 |
 | 3587 | B099 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B099 (pace). Claim only when the gate holds (SKEL-B099 is on muse/sz-next). |
-| 3588 | B102 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B102 as a skeleton unit in fragment system/scenes/section-zero/b102-109.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B102_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b102-109, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3588 | B102 | SKEL | done-partial 21:18 SKEL-B102 |
 | 3589 | B102 | LAYER-space | waiting-context 20:22 LAYER-B102-1 |
 | 3590 | B102 | LAYER-assets | waiting-context 20:22 LAYER-B102-2 |
 | 3591 | B102 | LAYER-camera | waiting-context 20:22 LAYER-B102-3 |
 | 3592 | B102 | LAYER-pulses | waiting-context 20:22 LAYER-B102-4 |
 | 3593 | B102 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B102 (pace). Claim only when the gate holds (SKEL-B102 is on muse/sz-next). |
-| 3594 | B105 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B105 as a skeleton unit in fragment system/scenes/section-zero/b102-109.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B105_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b102-109, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3594 | B105 | SKEL | done-partial 21:18 SKEL-B105 |
 | 3595 | B105 | LAYER-space | waiting-context 20:22 LAYER-B105-1 |
 | 3596 | B105 | LAYER-assets | waiting-context 20:22 LAYER-B105-2 |
 | 3597 | B105 | LAYER-camera | waiting-context 20:22 LAYER-B105-3 |
 | 3598 | B105 | LAYER-pulses | waiting-context 20:22 LAYER-B105-4 |
 | 3599 | B105 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B105 (pace). Claim only when the gate holds (SKEL-B105 is on muse/sz-next). |
-| 3600 | B106 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B106 as a skeleton unit in fragment system/scenes/section-zero/b102-109.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B106_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b102-109, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3600 | B106 | SKEL | done-partial 21:18 SKEL-B106 |
 | 3601 | B106 | LAYER-space | waiting-context 20:22 LAYER-B106-1 |
 | 3602 | B106 | LAYER-assets | waiting-context 20:22 LAYER-B106-2 |
 | 3603 | B106 | LAYER-camera | waiting-context 20:22 LAYER-B106-3 |
 | 3604 | B106 | LAYER-pulses | waiting-context 20:22 LAYER-B106-4 |
 | 3605 | B106 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B106 (pace). Claim only when the gate holds (SKEL-B106 is on muse/sz-next). |
-| 3606 | B107 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B107 as a skeleton unit in fragment system/scenes/section-zero/b102-109.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B107_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b102-109, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3606 | B107 | SKEL | done-partial 21:18 SKEL-B107 |
 | 3607 | B107 | LAYER-space | waiting-context 20:22 LAYER-B107-1 |
 | 3608 | B107 | LAYER-assets | waiting-context 20:22 LAYER-B107-2 |
 | 3609 | B107 | LAYER-camera | waiting-context 20:22 LAYER-B107-3 |
 | 3610 | B107 | LAYER-pulses | waiting-context 20:22 LAYER-B107-4 |
 | 3611 | B107 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B107 (pace). Claim only when the gate holds (SKEL-B107 is on muse/sz-next). |
-| 3612 | B108 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B108 as a skeleton unit in fragment system/scenes/section-zero/b102-109.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B108_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b102-109, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3612 | B108 | SKEL | done-partial 21:18 SKEL-B108 |
 | 3613 | B108 | LAYER-space | waiting-context 20:22 LAYER-B108-1 |
 | 3614 | B108 | LAYER-assets | waiting-context 20:22 LAYER-B108-2 |
 | 3615 | B108 | LAYER-camera | waiting-context 20:22 LAYER-B108-3 |
 | 3616 | B108 | LAYER-pulses | waiting-context 20:22 LAYER-B108-4 |
 | 3617 | B108 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B108 (pace). Claim only when the gate holds (SKEL-B108 is on muse/sz-next). |
-| 3618 | B109 | SKEL | pending 20:13 LAYERED Lane B SKEL (Hadi 20:00/20:04): B109 as a skeleton unit in fragment system/scenes/section-zero/b102-109.json on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats) — beat unit (id, unit, arc, narration = final_script text), Ravi placeholder voice (J0084 take, words == script exactly, named placeholder-ravi/B109_ravi.wav for the one-for-one clone swap), black background + caption card. Builder: goal hidden_files/layered/build_skel.py (batch b102-109, 4–6 beats by collection). Verify per batch: validator 0 errors, identity render match, audio end to end, caption present, contiguous with the previous beat. Ravi checks by ear/phone and pushes live per batch. |
+| 3618 | B109 | SKEL | done-partial 21:18 SKEL-B109 |
 | 3619 | B109 | LAYER-space | waiting-context 20:22 LAYER-B109-1 |
 | 3620 | B109 | LAYER-assets | waiting-context 20:22 LAYER-B109-2 |
 | 3621 | B109 | LAYER-camera | waiting-context 20:22 LAYER-B109-3 |
@@ -3331,23 +3331,23 @@
 | 3681 | B106 | PLAN-ATOM-pulse | pending 20:13 LAYERED Lane C BUILD-NOW (Hadi 20:07): one surgical change to B106's SKELETON unit on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats), from context that is already checked. |
 | 3682 | B109 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B109-1 |
 | 3683 | B040-B109 | LAYERED | done-partial 20:22 LAYERED-BC-JOBS |
-| 4000 | B036 | H | pending 20:22 CTX-H-B036-R |
-| 4001 | B037 | H | pending 20:22 CTX-H-B037-R |
-| 4002 | B078 | H | pending 20:22 CTX-H-later-R0201-R |
-| 4003 | B038 | C | pending 20:22 CTX-C-B038-R0286-R |
-| 4004 | B036 | S | pending 20:22 CTX-S-B036-R |
-| 4005 | B037 | S | pending 20:22 CTX-S-B037-R |
-| 4006 | B039 | L | pending 20:22 CTX-L-B039-R1460-R |
-| 4007 | B011-B015 | CPT | pending 20:22 CPT-B011-B015-R |
-| 4008 | B016-B020 | CPT | pending 20:22 CPT-B016-B020-R |
-| 4009 | B032-B035 | CPT | pending 20:22 CPT-B032-B035-R |
-| 4010 | B036-B040 | H | pending 20:22 CTX-H-B036-040-R |
+| 4000 | B036 | H | done-partial 21:09 CTX-H-B036-R |
+| 4001 | B037 | H | done-partial 21:05 CTX-H-B037-R |
+| 4002 | B078 | H | done-partial 21:07 CTX-H-later-R0201-R |
+| 4003 | B038 | C | done-partial 21:14 CTX-C-B038-R0286-R |
+| 4004 | B036 | S | done-partial 21:08 CTX-S-B036-R |
+| 4005 | B037 | S | done-partial 21:08 CTX-S-B037-R |
+| 4006 | B039 | L | done-partial 21:14 CTX-L-B039-R1460-R |
+| 4007 | B011-B015 | CPT | done-partial 21:12 CPT-B011-B015-R |
+| 4008 | B016-B020 | CPT | done-partial 21:13 CPT-B016-B020-R |
+| 4009 | B032-B035 | CPT | done-partial 21:14 CPT-B032-B035-R |
+| 4010 | B036-B040 | H | done-partial 21:15 CTX-H-B036-040-R |
 | 4011 | B041-045 | DOC | pending 20:22 CTX-DOC-B041-045-R |
-| 4012 | B039 | CODE | pending 20:22 CTX-CODE-B039-R |
-| 4013 | B040 | STYLE | pending 20:22 CTX-STYLE-B040-R |
-| 4014 | B075a | AUD | pending 20:22 CTX-AUD-B075a-R |
-| 4015 | B076 | AUD | pending 20:22 CTX-AUD-B076-R |
-| 4016 | B107 | AUD | pending 20:22 CTX-AUD-B107-R |
+| 4012 | B039 | CODE | done-partial 21:14 CTX-CODE-B039-R |
+| 4013 | B040 | STYLE | done-partial 21:15 CTX-STYLE-B040-R |
+| 4014 | B075a | AUD | done-partial 21:17 CTX-AUD-B075a-R |
+| 4015 | B076 | AUD | done-partial 21:15 CTX-AUD-B076-R |
+| 4016 | B107 | AUD | done-partial 21:14 CTX-AUD-B107-R |
 | 4017 | B067 | CODE | pending 20:22 N-152-R |
 | 4018 | B038 | REVIEW | pending 20:22 N-156-R |
 | 4019 | ALL | REVIEW | pending 20:22 N-160-R |
@@ -3438,3 +3438,150 @@
 | 5101 | ALL-BRANCH | LAYERED | done-partial 20:30 LAYERED-BRANCH-NEXT |
 | 5102 | ALL-BRANCH | ADMIN | done-partial 20:31 BRANCHES-2025 |
 | 5103 | ALL | TOOLS | done-partial 20:36 CONVERGE-2035 |
+| 5104 | SKEL-b040-045 | VERIFY-ATOM | done-partial 21:37 VERIFY-SKEL-b040-045 |
+| 5105 | SKEL-b046-050 | VERIFY-ATOM | done-partial 21:36 VERIFY-SKEL-b046-050 |
+| 5106 | SKEL-b051-055 | VERIFY-ATOM | done-partial 21:37 VERIFY-SKEL-b051-055 |
+| 5107 | SKEL-b056-060 | VERIFY-ATOM | done-partial 21:38 VERIFY-SKEL-b056-060 |
+| 5108 | SKEL-b061-065 | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b061-065 (B061, B062, B063, B064, B065). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b061-065.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
+| 5109 | SKEL-b066-071 | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b066-071 (B066, B067, B068, B071). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b066-071.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
+| 5110 | SKEL-b072-075a | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b072-075a (B072, B073, B074, B075, B075a). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b072-075a.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
+| 5111 | SKEL-b076-080 | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b076-080 (B076, B077, B078, B079, B079a, B080). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b076-080.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
+| 5112 | SKEL-b081-082d | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b081-082d (B081, B082, B082a, B082b, B082c, B082d). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b081-082d.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
+| 5113 | SKEL-b083-086a | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b083-086a (B083, B084, B085, B086, B086a). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b083-086a.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
+| 5114 | SKEL-b086b-087 | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b086b-087 (B086b, B086c, B086d, B086e, B087). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b086b-087.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
+| 5115 | SKEL-b088-092b | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b088-092b (B088, B089, B092, B092a, B092b). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b088-092b.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
+| 5116 | SKEL-b093-094d | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b093-094d (B093, B094, B094a, B094b, B094c, B094d). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b093-094d.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
+| 5117 | SKEL-b094e-094j | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b094e-094j (B094e, B094f, B094g, B094h, B094i, B094j). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b094e-094j.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
+| 5118 | SKEL-b095-099 | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b095-099 (B095, B096, B097, B097a, B099). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b095-099.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
+| 5119 | SKEL-b102-109 | VERIFY-ATOM | pending 20:43 RAIL VERIFY for skeleton batch b102-109 (B102, B105, B106, B107, B108, B109). Ravi's check before live: listen end to end on the phone (voice plays, no clipped words, natural pauses), captions readable at 390 px, contiguous with the previous beat, music under it. Coordinator pre-checks done locally: validator 0 errors, identity render 526 frames equal (whole skeleton range), voice RMS -19.3 to -16.6 dB in all 85 voice windows. Stills: goal hidden_files/layered/stills/<BEAT>.png, sheet stills/sheets/b102-109.png. Pass -> fast-forward muse/section-zero-polish to this batch's sha (batches in film order only). |
+| 5120 | ALL-SKEL | LAYERED | done-partial 21:19 LAYERED-SKEL-PUSH |
+| 5121 | B052-B055 | DOC | done-partial 20:47 CTX-DOC-B052-B055 |
+| 5122 | B038 | EXECUTE | done-partial 21:40 EXEC-B038-PARITY |
+| 5123 | ALL | ADMIN | done-partial 21:00 MANIFESTO-2100 |
+| 5124 | ALL | TOOLS | done-partial 21:08 CONVERGE-2105 |
+| 5125 | B001 | TX | pending 2026-12-11 21:13 TX-B001 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5126 | B002 | TX | done-partial 21:36 TX-B002 |
+| 5127 | B003 | TX | pending 2026-12-11 21:13 TX-B003 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5128 | B004 | TX | done-partial 21:36 TX-B004 |
+| 5129 | B005 | TX | pending 2026-12-11 21:13 TX-B005 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5130 | B006 | TX | done-partial 21:36 TX-B006 |
+| 5131 | B007 | TX | pending 2026-12-11 21:13 TX-B007 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5132 | B008 | TX | done-partial 7 EST TX-B008 |
+| 5133 | B009 | TX | pending 2026-12-11 21:13 TX-B009 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5134 | B010 | TX | done-partial 21:38 TX-B010 |
+| 5135 | B011 | TX | pending 2026-12-11 21:13 TX-B011 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5136 | B012 | TX | pending 2026-12-11 21:13 TX-B012 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5137 | B013 | TX | pending 2026-12-11 21:13 TX-B013 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5138 | B014 | TX | pending 2026-12-11 21:13 TX-B014 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5139 | B015 | TX | pending 2026-12-11 21:13 TX-B015 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5140 | B016 | TX | pending 2026-12-11 21:13 TX-B016 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5141 | B017 | TX | pending 2026-12-11 21:13 TX-B017 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5142 | B018 | TX | pending 2026-12-11 21:13 TX-B018 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5143 | B019 | TX | pending 2026-12-11 21:13 TX-B019 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5144 | B020 | TX | pending 2026-12-11 21:13 TX-B020 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5145 | B021 | TX | pending 2026-12-11 21:13 TX-B021 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5146 | B022 | TX | pending 2026-12-11 21:13 TX-B022 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5147 | B023 | TX | pending 2026-12-11 21:13 TX-B023 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5148 | B024 | TX | pending 2026-12-11 21:13 TX-B024 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5149 | B025 | TX | pending 2026-12-11 21:13 TX-B025 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5150 | B026 | TX | pending 2026-12-11 21:13 TX-B026 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5151 | B027 | TX | pending 2026-12-11 21:13 TX-B027 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5152 | B028 | TX | pending 2026-12-11 21:13 TX-B028 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5153 | B029 | TX | pending 2026-12-11 21:13 TX-B029 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5154 | B030 | TX | pending 2026-12-11 21:13 TX-B030 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5155 | B031 | TX | pending 2026-12-11 21:13 TX-B031 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5156 | B032 | TX | pending 2026-12-11 21:13 TX-B032 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5157 | B033 | TX | pending 2026-12-11 21:13 TX-B033 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5158 | B034 | TX | pending 2026-12-11 21:13 TX-B034 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5159 | B035 | TX | pending 2026-12-11 21:13 TX-B035 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5160 | B036 | TX | pending 2026-12-11 21:13 TX-B036 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5161 | B037 | TX | pending 2026-12-11 21:13 TX-B037 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5162 | B038 | TX | pending 2026-12-11 21:13 TX-B038 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5163 | B039 | TX | pending 2026-12-11 21:13 TX-B039 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5164 | B040 | TX | pending 2026-12-11 21:13 TX-B040 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5165 | B041 | TX | pending 2026-12-11 21:13 TX-B041 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5166 | B042 | TX | pending 2026-12-11 21:13 TX-B042 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5167 | B043 | TX | pending 2026-12-11 21:13 TX-B043 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5168 | B044 | TX | pending 2026-12-11 21:13 TX-B044 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5169 | B045 | TX | pending 2026-12-11 21:13 TX-B045 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5170 | B046 | TX | pending 2026-12-11 21:13 TX-B046 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5171 | B047 | TX | pending 2026-12-11 21:13 TX-B047 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5172 | B048 | TX | pending 2026-12-11 21:13 TX-B048 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5173 | B049 | TX | pending 2026-12-11 21:13 TX-B049 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5174 | B050 | TX | pending 2026-12-11 21:13 TX-B050 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5175 | B051 | TX | pending 2026-12-11 21:13 TX-B051 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5176 | B052 | TX | pending 2026-12-11 21:13 TX-B052 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5177 | B053 | TX | pending 2026-12-11 21:13 TX-B053 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5178 | B054 | TX | pending 2026-12-11 21:13 TX-B054 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5179 | B055 | TX | pending 2026-12-11 21:13 TX-B055 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5180 | B056 | TX | pending 2026-12-11 21:13 TX-B056 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5181 | B057 | TX | pending 2026-12-11 21:13 TX-B057 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5182 | B058 | TX | pending 2026-12-11 21:13 TX-B058 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5183 | B059 | TX | pending 2026-12-11 21:13 TX-B059 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5184 | B060 | TX | pending 2026-12-11 21:13 TX-B060 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5185 | B061 | TX | pending 2026-12-11 21:13 TX-B061 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5186 | B062 | TX | pending 2026-12-11 21:13 TX-B062 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5187 | B063 | TX | pending 2026-12-11 21:13 TX-B063 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5188 | B064 | TX | pending 2026-12-11 21:13 TX-B064 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5189 | B065 | TX | pending 2026-12-11 21:13 TX-B065 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5190 | B066 | TX | pending 2026-12-11 21:13 TX-B066 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5191 | B067 | TX | pending 2026-12-11 21:13 TX-B067 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5192 | B068 | TX | pending 2026-12-11 21:13 TX-B068 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5193 | B071 | TX | pending 2026-12-11 21:13 TX-B071 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5194 | B072 | TX | pending 2026-12-11 21:13 TX-B072 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5195 | B073 | TX | pending 2026-12-11 21:13 TX-B073 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5196 | B074 | TX | pending 2026-12-11 21:13 TX-B074 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5197 | B075 | TX | pending 2026-12-11 21:13 TX-B075 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5198 | B075a | TX | pending 2026-12-11 21:13 TX-B075a (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5199 | B076 | TX | pending 2026-12-11 21:13 TX-B076 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5200 | B077 | TX | pending 2026-12-11 21:13 TX-B077 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5201 | B078 | TX | pending 2026-12-11 21:13 TX-B078 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5202 | B079 | TX | pending 2026-12-11 21:13 TX-B079 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5203 | B079a | TX | pending 2026-12-11 21:13 TX-B079a (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5204 | B080 | TX | pending 2026-12-11 21:13 TX-B080 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5205 | B081 | TX | pending 2026-12-11 21:13 TX-B081 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5206 | B082 | TX | pending 2026-12-11 21:13 TX-B082 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5207 | B082a | TX | pending 2026-12-11 21:13 TX-B082a (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5208 | B082b | TX | pending 2026-12-11 21:13 TX-B082b (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5209 | B082c | TX | pending 2026-12-11 21:13 TX-B082c (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5210 | B082d | TX | pending 2026-12-11 21:13 TX-B082d (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5211 | B083 | TX | pending 2026-12-11 21:13 TX-B083 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5212 | B084 | TX | pending 2026-12-11 21:13 TX-B084 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5213 | B085 | TX | pending 2026-12-11 21:13 TX-B085 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5214 | B086 | TX | pending 2026-12-11 21:13 TX-B086 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5215 | B086a | TX | pending 2026-12-11 21:13 TX-B086a (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5216 | B086b | TX | pending 2026-12-11 21:13 TX-B086b (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5217 | B086c | TX | pending 2026-12-11 21:13 TX-B086c (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5218 | B086d | TX | pending 2026-12-11 21:13 TX-B086d (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5219 | B086e | TX | pending 2026-12-11 21:13 TX-B086e (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5220 | B087 | TX | pending 2026-12-11 21:13 TX-B087 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5221 | B088 | TX | pending 2026-12-11 21:13 TX-B088 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5222 | B089 | TX | pending 2026-12-11 21:13 TX-B089 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5223 | B092 | TX | pending 2026-12-11 21:13 TX-B092 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5224 | B092a | TX | pending 2026-12-11 21:13 TX-B092a (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5225 | B092b | TX | pending 2026-12-11 21:13 TX-B092b (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5226 | B093 | TX | pending 2026-12-11 21:13 TX-B093 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5227 | B094 | TX | pending 2026-12-11 21:13 TX-B094 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5228 | B094a | TX | pending 2026-12-11 21:13 TX-B094a (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5229 | B094b | TX | pending 2026-12-11 21:13 TX-B094b (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5230 | B094c | TX | pending 2026-12-11 21:13 TX-B094c (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5231 | B094d | TX | pending 2026-12-11 21:13 TX-B094d (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5232 | B094e | TX | pending 2026-12-11 21:13 TX-B094e (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5233 | B094f | TX | pending 2026-12-11 21:13 TX-B094f (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5234 | B094g | TX | pending 2026-12-11 21:13 TX-B094g (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5235 | B094h | TX | pending 2026-12-11 21:13 TX-B094h (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5236 | B094i | TX | pending 2026-12-11 21:13 TX-B094i (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5237 | B094j | TX | pending 2026-12-11 21:13 TX-B094j (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5238 | B095 | TX | pending 2026-12-11 21:13 TX-B095 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5239 | B096 | TX | pending 2026-12-11 21:13 TX-B096 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5240 | B097 | TX | pending 2026-12-11 21:13 TX-B097 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5241 | B097a | TX | pending 2026-12-11 21:13 TX-B097a (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5242 | B099 | TX | pending 2026-12-11 21:13 TX-B099 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5243 | B102 | TX | pending 2026-12-11 21:13 TX-B102 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5244 | B105 | TX | pending 2026-12-11 21:13 TX-B105 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5245 | B106 | TX | pending 2026-12-11 21:13 TX-B106 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5246 | B107 | TX | pending 2026-12-11 21:13 TX-B107 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5247 | B108 | TX | pending 2026-12-11 21:14 TX-B108 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5248 | B109 | TX | pending 2026-12-11 21:14 TX-B109 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5249 | ALL | TOOLS | done-partial 21:15 TX-SETUP |
+| 5250 | ALL | TOOLS | done-partial 21:17 NOEMA-SYNC |
