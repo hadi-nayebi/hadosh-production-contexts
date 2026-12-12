@@ -137,3 +137,17 @@ The 4 drifts named in v3 (lamp P10/P11, flash glow P5, number colour P9, tray an
 - **Next recipe step**:
   1. Fix the evaluator for screen-space children.
   2. Paste the real screen and card drawings (asset crops) into the sketch instead of silhouettes, so their shapes are given, not inferred.
+
+### v4 round 2 (v4i, after the second fresh check `../fresh_check_v4b.md`: 8/14 CONFIRMED, 10 content issues)
+Panels p05, p06, p08, p10 and p13 were redone from their frames with the issue-specific clauses:
+- p05: a smooth diagonal glare band, not a crack;
+- p06: ivory numerals, no window rays;
+- p08: mixed jar colours, and the cream bezel, base and keyboard;
+- p10: golden tree view;
+- p13: warm grey-cream tray interior, not mint.
+
+All five were installed after an eye check. The metric moved by ±0.06, within noise. The v4h versions are kept in `v4h_installed/`.
+
+p12 was refused again by the image tool, so the v3 version stays. Its open content issues are the beige CRT top, missing sailboat drawings and god rays.
+
+The mean over all 14 panels is in the v4 change log. A third fresh check was not run; the content state of the v4i panels rests on my eye check only.

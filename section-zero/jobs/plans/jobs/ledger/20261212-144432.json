@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "SYNC-MERGE-1444",
+  "author": "ravi",
+  "files": [
+   "context/B077.md",
+   "jobs/ctx/3271.md",
+   "jobs/ctx/3313.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B077.md": [
+    139932,
+    140445
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1444",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/hub_cache.json",
+   "context/units/unit-01/appendix_v4.json",
+   "context/units/unit-01/build_pdf_ravi.py",
+   "context/units/unit-01/build_pdf_ravi_v4.py",
+   "context/units/unit-01/changelog_v4.txt",
+   "context/units/unit-01/changelog_v5.txt",
+   "context/units/unit-01/collage.py",
+   "context/units/unit-01/comic_test/RETENTION.md",
+   "context/units/unit-01/consolidation.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 318,
+  "lines_removed": 93,
+  "beat_bytes": {
+   "RETENTION.md": [
+    11732,
+    12607
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]

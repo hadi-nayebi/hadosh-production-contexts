@@ -87,8 +87,8 @@ cl = ["v1 vs v0: frames now from OUR player, not ChatGPT's cut; sign corrected t
       ] + [open(os.path.join(H, f'changelog_v{n}.txt')).read().strip() for n in range(4, int(ver.lstrip('v')) + 1) if os.path.exists(os.path.join(H, f'changelog_v{n}.txt'))]
 yy = y + 100
 for c in cl:
-    for i, l in enumerate(textwrap.wrap(c, 74)): d.text((mar + 40, yy), ('• ' if i == 0 else '   ') + l, font=fnt(31), fill=(50, 50, 50)); yy += 40
-    yy += 12
+    for i, l in enumerate(textwrap.wrap(c, 88)): d.text((mar + 40, yy), ('• ' if i == 0 else '   ') + l, font=fnt(26), fill=(50, 50, 50)); yy += 33
+    yy += 9
 tx = W // 2 + 20
 d.text((tx, y + 30), 'Consolidated transcript (spoken times, s)', font=fnt(48, True), fill=INK)
 yy = y + 100

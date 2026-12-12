@@ -1,8 +1,8 @@
 {
  "unit": "unit-01",
- "version": "v4",
- "eta_final_est": "~15:30 EST",
- "eta_note": "estimate; collage v5 next, then Hadi approval",
+ "version": "v5",
+ "eta_final_est": "~15:45 EST",
+ "eta_note": "estimate; remaining: P12 panel, one clock, Noema review of merged PDF, Hadi approval",
  "items": [
   {
    "id": "frames",
@@ -22,8 +22,8 @@
    "id": "fresh_check",
    "label": "Every frame checked vs its panel by a fresh look",
    "weight": 10,
-   "done": 0.7,
-   "evidence": "fresh_check_v4.md (13 panels with issues) -> regenerated from frames (v4h); second fresh check fresh_check_v4b.md"
+   "done": 0.8,
+   "evidence": "fresh_check_v4.md 1/14 -> fresh_check_v4b.md 8/14 confirmed; 5 of 6 content-issue panels redone (P12 refused); third fresh check owed"
   },
   {
    "id": "description",
@@ -44,14 +44,14 @@
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
    "done": 0.9,
-   "evidence": "4 named drifts fixed + 12 panels redone from frames only; mean edge 0.64->0.70; P12 v3 kept (refused)"
+   "evidence": "4 named drifts fixed + 13 panels redone from frames only (v4h/v4i); mean edge 0.64->0.69; P12 v3 kept (refused twice)"
   },
   {
    "id": "collage",
    "label": "Final pages as a real comic collage",
    "weight": 10,
-   "done": 0.0,
-   "evidence": "not started"
+   "done": 1.0,
+   "evidence": "v5 built with collage.py and every page viewed by Ravi (render at 70 dpi): wide P1/P10, mixed rows, P7 inset, tall P13-P14 camera-drop panel, number tags, balloons re-checked in crops"
   },
   {
    "id": "noema",

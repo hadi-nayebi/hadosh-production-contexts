@@ -76,7 +76,7 @@ def tag(im, n, fnt, keep):
     iw, ih = im.size
     for (x, y) in ((14, ih - 60), (iw - tw - 44, ih - 60)):
         fb = (x / iw, y / ih, (x + tw + 30) / iw, (y + 46) / ih)
-        if not any(not (fb[2] <= k[0] or k[2] <= fb[0] or fb[3] <= k[1] or k[3] <= fb[1]) for k in keep if k != TABLE):
+        if not any(not (fb[2] <= k[0] or k[2] <= fb[0] or fb[3] <= k[1] or k[3] <= fb[1]) for k in keep if not (k[0] <= 0 and k[2] >= 1)):
             d.rounded_rectangle([x, y, x + tw + 30, y + 46], 10, fill=(255, 255, 255), outline=INK, width=3)
             d.text((x + 15, y + 6), t, font=f, fill=INK); return
 

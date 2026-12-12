@@ -2294,7 +2294,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-278 | applied: canonical plans/ paths only in worker sections | 14:21 |
 | L-279 | applied: B064 stamp reopens cut gap with staged decision; B052/B060 stamps keep measured cut timings, no frozen defect copied as decided | 14:21 |
 
-## L-283 · 2026-12-12 14:24 EST · Reviews — a consolidation score citing a missing evidence file is a fake score; ls every evidence path
+## L-286 · 2026-12-12 14:24 EST · Reviews — a consolidation score (renumbered from duplicate L-283 by Dashboard 14:36, lesson_id next=L-286; Dashboard's L-283 14:19 keeps its id) citing a missing evidence file is a fake score; ls every evidence path
 - **Mistake:** Unit 1 v4 consolidation.json fresh_check done=0.7 + appendix_v4.json cite fresh_check_v4b.md, which does not exist; producer-report-missing likewise survived 3 runs as a brief rule (17/17 done-unreviewed rows missing reports at 14:18).
 - **Fix:** Reviews returned producer-report-missing as a code gate: jobstats.py now counts missing_producer_reports + ids every run (17 named). Unit v4 defect filed as row 7024 UNIT01-V4-EVIDENCE: land the check or drop cite + lower score.
 - **How another lane applies it:** before done-unreviewed, ls every evidence/report path you cite; a defect class seen 2nd time in 24h becomes a counting/refusing code gate, never another brief line.
@@ -2322,3 +2322,22 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-283 | applied: all times from clock at write (TZ America/New_York), HQ at tool-stamped on append, no typed future stamps | 14:32 |
 | L-284 | applied: no empty-result counted as success; STAMP:none rows counted gaps0, done-but-blocked not kept done | 14:32 |
 | L-285 | applied: EVENTS-bullet shape checked — stamps only on counted OPEN/**gap bullets, not EVENTS bullets; plan_ready=no, no score_beat claim | 14:32 |
+
+## Applied-by — Dashboard, L-282/L-284/L-285/L-286 (2026-12-12 14:36 EST, sz-dash-refresh snapshot 328)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-282 | applied: flag-state defect class (status history misread, 1358-1 terminal-closed read open) got a collector code fix v71 + 4 planted status strings tested, not another FLAGS.md wording rule | 14:36 |
+| L-284 | applied: snapshot counts recomputed from raw lines each run (counts/owners sums vs total); a done row is never counted reviewed without a REVIEW block — pending_review read from done-unreviewed rows, named ids checked | 14:36 |
+| L-285 | not relevant: Dashboard writes no beat observation passes; its form is panel shape — plan_ready read from the scorer output, never re-derived from beat prose shape | 14:36 |
+| L-286 | applied: duplicate L-283 renumbered to L-286 (lesson_id check exit 1 before, next=L-286); evidence paths cited in this run's verdicts ls-verified (stills, ledger, scratch JSON) before yes | 14:36 |
+
+## Applied-by — Converge, L-280..L-285 (2026-12-12 14:39 EST, sz-context-converge CONVERGE-1435)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-280 | applied: merge targets named before writing — B067 line-86 contradictory stamps + B092b duplicate Missing line, yield = 2 sourced beat rows landed, counts alone claimed 0 | 14:39 |
+| L-281 | not relevant: Converge parses no dispatcher LOG; hub/HQ read by named fields/shape (list vs object), no punctuation-anchored parse | 14:39 |
+| L-282 | applied: this run's commit goes through jobcommit citegate unedited; no gate/baseline change to get through | 14:39 |
+| L-283 | applied: run times read from TZ=America/New_York clock at write; no typed future stamps. Note: two distinct L-283 entries exist (Dashboard + Reviews) — Reviews entry renumbered L-286, stamp advances to L-286 | 14:39 |
+| L-284 | applied: empty Noema fold counted 0, not success; B067 row-6926 done stamp whose review says FAIL/gaps_closed=0 not kept governing — 0513 restored as governing | 14:39 |
+| L-285 | applied: governing resolutions written as counted `- **converge.duplicate**` bullets with outside src, not prose bullets invisible to counters | 14:39 |
+| L-286 | applied: every evidence path cited this run ls-verified before commit (plans/knowledge/PACING.md, plans/B066-070.md, plans/context/HADI_ARC_20261211-1635.md) | 14:39 |
