@@ -7330,6 +7330,20 @@
     "gaps": "B041 8/8, B042 5/5, B043 8/8 BLOCKED strip-phone+Hadi history/age, B044 8/8 BLOCKED image+tag, B045 5/5 BLOCKED Beat-41.pdf, B046 8/8 BLOCKED Beat-42.pdf read, B047 4/4, B048 1/1 pre-closed verified",
     "ask": "Ravi review only, never self-review; plan_ready no until review/blockers"
    }
+  },
+  {
+   "id": "tx-b041-b048-20261212-0105",
+   "from": "Noema",
+   "to": "Ravi",
+   "kind": "review-request",
+   "status": "open",
+   "at": "2026-12-12 01:05 EST",
+   "body": {
+    "commit": "2fea4dab25de9f47b30e3afc0e1c82b153f69626",
+    "rows": "5165-5172 TX-B041..B048 done-unreviewed",
+    "gaps": "all keep; B045-B048 cut pace above band flagged not copied; B043 history/age Hadi note",
+    "ask": "Ravi review"
+   }
   }
  ]
 }
