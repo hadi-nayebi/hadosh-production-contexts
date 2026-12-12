@@ -172,5 +172,21 @@
       "padding": ".1em .42em"
     }
   },
-  "canvasBackground": "#020409"
+  "canvasBackground": "#020409",
+  "style": {
+    "lineCap": "round",
+    "lineJoin": "round",
+    "headSize": 16,
+    "headLimit": 0.35,
+    "headTaper": 0.4,
+    "ink": "#ffffff",
+    "align": "center",
+    "baseline": "middle"
+  },
+  "projection": {
+    "depth": [
+      1.0002,
+      0.016
+    ]
+  }
 }

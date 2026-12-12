@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;background:#03060b;color:white;font-family:system-ui,sans-serif;overflow:hidden}
 #screen{position:absolute;inset:0;overflow:hidden;touch-action:manipulation}
-#film{position:absolute;left:50%;top:50%;overflow:hidden;transform-origin:0 0;background:#020409;isolation:isolate}
+#film{position:absolute;left:50%;top:50%;overflow:hidden;transform-origin:0 0;isolation:isolate}
 .node{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
 .node>img{width:100%;height:100%;display:block;object-fit:fill;user-select:none}
 #action{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);appearance:none;cursor:pointer;border:1px solid #e7f2ff85;background:#08121bda;color:#fff;border-radius:50%;width:58px;height:58px;display:grid;place-items:center;box-shadow:0 2px 22px #0007}
@@ -17,11 +17,25 @@
 #cc{position:absolute;pointer-events:none}
 #cc span{box-decoration-break:clone;-webkit-box-decoration-break:clone}
 @media(max-width:540px){#bar{gap:4px;font-size:12px}}
-</style></head><body><main id="screen" aria-label="Film"><div id="film"></div><button id="action" hidden aria-label="Play"><span class="play"></span></button><input id="folder" type="file" webkitdirectory multiple><output id="message" hidden></output><div id="cc" hidden><span></span></div><nav id="bar" class="fade" aria-label="Playback"><button id="toggle">Play</button><input type="range" min="0" step="0.01" value="0" aria-label="Seek"><span></span><button id="sub" aria-label="Captions">CC</button><button id="full" aria-label="Full screen">⛶</button></nav></main>
+
+#bar{gap:9px;padding-bottom:max(env(safe-area-inset-bottom),10px)}
+#bar button,#jump{min-height:40px;cursor:pointer}
+#jump{font:inherit;width:6.1em;padding:0 4px;border:1px solid #ffffff5c;border-radius:6px;color:#fff;background:#0a191fe8}
+#revision{position:absolute;top:10px;left:12px;font:500 13px/1.35 system-ui;color:#dbf6f2;background:#04161ad9;padding:6px 10px;border-radius:6px;pointer-events:none}
+#bar.fade+#revision,#revision:empty{display:none}
+#sub[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px}
+#bar button:focus-visible,#jump:focus-visible{outline:2px solid #88efe3}
+@media(max-width:640px){#bar{gap:3px;flex-wrap:wrap;padding:5px 3vw max(6px,env(safe-area-inset-bottom));justify-content:space-between;font-size:13px}#bar input{order:-1;min-width:94vw;margin:0;height:18px}#bar button{padding:3px 6px}#jump{width:5.6em}#full{font-size:18px!important}}
+@media(orientation:portrait){#bar,#bar.fade{opacity:1;pointer-events:auto;background:#03060b}#revision,#bar.fade+#revision:not(:empty){display:block}#revision:empty{display:none}}
+</style></head><body><main id="screen" aria-label="Film"><div id="film"></div><button id="action" hidden aria-label="Play"><span class="play"></span></button><input id="folder" type="file" webkitdirectory multiple><output id="message" hidden></output><div id="cc" hidden><span></span></div><nav id="bar" class="fade" aria-label="Playback"><button id="toggle">Play</button><input type="range" min="0" step="0.01" value="0" aria-label="Seek"><span></span><select id="jump" aria-label="Jump to beat" hidden></select><button id="sub" aria-label="Captions">CC</button><button id="full" aria-label="Full screen">⛶</button></nav><span id="revision"></span></main>
 
 <script>
 'use strict';
 
+const jump=document.querySelector('#jump'),rev=document.querySelector('#revision');
+let options = new URLSearchParams(location.search), timeline=[];
+const relay = window.parent!==window && location.href==='about:srcdoc';
+const notifyHost = (type,extra={}) => {if(relay)parent.postMessage({type:'project:'+type,...extra},'*')};
 const film = document.querySelector('#film'),
   screenEl = document.querySelector('#screen'),
   action = document.querySelector('#action'),
@@ -110,6 +124,7 @@ function pathFrom(base, relative) {
   return decodeURIComponent(path.pathname.slice(1));
 }
 function src(path) {
+  if (relay && !fileURLs.has(path)) throw Error("Missing file "+path);
   return fileURLs.get(path) || new URL(path.split('/').map(encodeURIComponent).join('/'), location.href).href;
 }
 async function json(path) {
@@ -122,6 +137,7 @@ function fail(error) {
   action.hidden = true;
   message.hidden = false;
   message.textContent = String(error.message || error);
+  notifyHost('failed',{error:message.textContent});
   console.error(error);
 }
 function button(label, fn, icon = false) {
@@ -286,7 +302,7 @@ function drawShapeLayer(u, node, element, width, height) {
 
   const extent = [Infinity, Infinity, -Infinity, -Infinity];
   for (const shape of node.shapes) {
-    const pad = Math.max(2, shape.head || (shape.kind === 'arrow' ? 16 : 0), (shape.width || 1) / 2 + 2);
+    const pad = Math.max(2, shape.head || (shape.kind === 'arrow' ? manifest.style.headSize : 0), (shape.width || 1) / 2 + 2);
     for (const point of shape.points) {
       for (let axis = 0; axis < 2; axis++) {
         const coordinate = track(point[axis], u);
@@ -327,10 +343,10 @@ function drawShapeLayer(u, node, element, width, height) {
       const points = shape.points.map(point => point(time));
       context.globalAlpha = alpha;
       context.lineWidth = shape.width ?? 1;
-      context.lineCap = 'round';
-      context.lineJoin = 'round';
-      context.strokeStyle = shape.stroke ?? '#ffffff';
-      context.fillStyle = shape.fill ?? shape.stroke ?? '#ffffff';
+      context.lineCap = shape.cap ?? manifest.style.lineCap;
+      context.lineJoin = shape.join ?? manifest.style.lineJoin;
+      context.strokeStyle = shape.stroke ?? manifest.style.ink;
+      context.fillStyle = shape.fill ?? shape.stroke ?? manifest.style.ink;
       context.setLineDash(shape.dash ?? []);
       context.beginPath();
       if (shape.kind === 'circle') {
@@ -346,12 +362,13 @@ function drawShapeLayer(u, node, element, width, height) {
         const [[startX, startY], [endX, endY]] = points.slice(-2);
         const length = Math.hypot(endX - startX, endY - startY);
         if (length < 1) continue;
-        const size = Math.min(shape.head ?? 16, length * 0.35);
+        const size = Math.min(shape.head ?? manifest.style.headSize, length * (shape.headLimit ?? manifest.style.headLimit));
+        const taper=shape.headTaper ?? manifest.style.headTaper;
         const x = (endX - startX) / length, y = (endY - startY) / length;
         context.beginPath();
         context.moveTo(endX, endY);
-        context.lineTo(endX - (x + 0.4 * y) * size, endY - (y - 0.4 * x) * size);
-        context.lineTo(endX - (x - 0.4 * y) * size, endY - (y + 0.4 * x) * size);
+        context.lineTo(endX - (x + taper * y) * size, endY - (y - taper * x) * size);
+        context.lineTo(endX - (x - taper * y) * size, endY - (y + taper * x) * size);
         context.closePath();
         context.fill();
       }
@@ -382,10 +399,10 @@ async function drawMeshLayer(u, node, element, width, height) {
   }
   const vertex = shader(gl.VERTEX_SHADER, [
     'attribute vec3 point; attribute vec3 pigment; uniform vec3 eye,right,up,forward;',
-    'uniform float focal; uniform vec2 extent; uniform vec2 center; varying vec3 color;',
+    'uniform float focal; uniform vec2 depth; uniform vec2 extent; uniform vec2 center; varying vec3 color;',
     'void main(){ vec3 d=point-eye; float z=dot(d,forward);',
     'gl_Position=vec4(2.0*(focal*dot(d,right)+(center.x-extent.x/2.0)*z)/extent.x,',
-    '-2.0*(focal*dot(d,up)+(center.y-extent.y/2.0)*z)/extent.y, 1.0002*z-.016, z);',
+    '-2.0*(focal*dot(d,up)+(center.y-extent.y/2.0)*z)/extent.y, depth.x*z-depth.y, z);',
     'color=pigment; }'
   ].join('\n'));
   const fragment = shader(gl.FRAGMENT_SHADER,'precision mediump float; varying vec3 color; void main(){gl_FragColor=vec4(color,1.0);}');
@@ -406,6 +423,7 @@ async function drawMeshLayer(u, node, element, width, height) {
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(0,0,0,0);
   gl.uniform2f(gl.getUniformLocation(program,'extent'),width,height);
+  gl.uniform2fv(gl.getUniformLocation(program,'depth'),node.camera.depth ?? manifest.projection.depth);
   const vectorNames=['eye','right','up','forward','center'];
   const vectors=Object.fromEntries(vectorNames.map(name=>[name,pointReader(u,node.camera[name])]));
   const focal=track(node.camera.focal,u);
@@ -483,8 +501,8 @@ async function buildDisplayList(u,n,el,w,h) {
         const im=sprites.get(o.asset),sw=o.width,sh=o.height||sw*im.naturalHeight/im.naturalWidth;
         if(sw>0&&sh>0)ctx.drawImage(im,x-sw/2,y-sh/2,sw,sh);
       }else if(o.text!==undefined){
-        ctx.font=o.font;ctx.textAlign=o.align||'center';ctx.textBaseline='middle';
-        if(o.outline){ctx.lineJoin='round';ctx.lineWidth=o.outline;ctx.strokeStyle=o.edge;ctx.strokeText(o.text,x,y)}
+        ctx.font=o.font;ctx.textAlign=o.align??manifest.style.align;ctx.textBaseline=o.baseline??manifest.style.baseline;
+        if(o.outline){ctx.lineJoin=o.join??manifest.style.lineJoin;ctx.lineWidth=o.outline;ctx.strokeStyle=o.edge;ctx.strokeText(o.text,x,y)}
         ctx.fillStyle=o.fill;ctx.fillText(o.text,x,y);
       }else if(o.cloud){
         ctx.fillStyle=o.fill;
@@ -504,7 +522,7 @@ async function buildDisplayList(u,n,el,w,h) {
         else for(const [x,y] of pts.slice(1))ctx.lineTo(x,y);
         if(o.fill){ctx.closePath();ctx.fillStyle=o.fill;ctx.fill()}
         if(o.stroke){
-          ctx.lineJoin='round';ctx.lineCap='round';
+          ctx.lineJoin=o.join??manifest.style.lineJoin;ctx.lineCap=o.cap??manifest.style.lineCap;
           if(o.dash){ctx.setLineDash(o.dash);ctx.lineDashOffset=o.phase||0}
           ctx.strokeStyle=o.stroke;
           if(o.halo)for(const [width,fraction] of o.halo){ctx.lineWidth=width;ctx.globalAlpha=a*fraction;ctx.stroke()}
@@ -711,6 +729,8 @@ toggle.onclick=()=>{if(playing)paused('Resume');else start();reveal()};
 document.querySelector('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():screenEl.requestFullscreen?.();
 document.querySelector('#sub').onclick=e=>{ccOn=!ccOn;e.target.setAttribute('aria-pressed',ccOn);paint(elapsed)};
 function paint(t) {
+ const index=timeline.findIndex(b=>t*manifest.fps+1e-7<b.endFrameExclusive);
+ if(index>=0 && index!==jump.selectedIndex)jump.selectedIndex=index;
  slider.max=duration;slider.value=t;displayTime.textContent=tc(t)+' / '+tc(duration);toggle.textContent=playing?'Pause':'Play';
  if(ccOn){
    const unit=units.find(u=>t>=u.start&&t<u.start+u.duration),f=t*manifest.fps;
@@ -795,7 +815,7 @@ async function init() {
   for (const entry of entries) {
     const data = await json(entry.src);
     for(const variant of data.variants||[]){
-      const chosen = new URLSearchParams(location.search).get(variant.id)||variant.selected;
+      const chosen = options.get(variant.id)||variant.selected;
       const patch = variant.options[chosen];
       if(!patch)throw Error('Unknown variant '+chosen);
       for(const update of patch){
@@ -833,8 +853,17 @@ async function init() {
   }
   if (document.fonts?.ready) await document.fonts.ready;
   if (!duration) throw Error('No playable units in review range');
+  timeline=units.flatMap(u=>u.beats||[]);
+  if (timeline.length) {
+    jump.hidden=false;
+    jump.replaceChildren(...timeline.map(b=>new Option(b.id+'  ·  '+tc(b.startFrame/manifest.fps)+'  ·  '+(b.title||b.narration||'').slice(0,58),String(b.startFrame))));
+    jump.onchange=()=>{seek(Number(jump.value)/manifest.fps);reveal();jump.blur()};
+  }
   ready = true;
-  paint(0);
+  const at=options.get('t')||'0', match=timeline.find(b=>b.id.toLowerCase()===at.toLowerCase());
+  seek(match ? match.startFrame/manifest.fps : Math.max(0,Number(at)||0));
+  reveal();
+  notifyHost('ready');
   button('Play', start, true);
 }
 function loadFolder(list) {
@@ -855,7 +884,7 @@ screenEl.onclick = () => {
 };
 document.onkeydown = e => {
   if (!ready) return;
-  if(e.target.tagName==='BUTTON'&&e.key===' ') return;
+  if(e.target.tagName==='SELECT'||(e.target.tagName==='BUTTON'&&e.key===' '))return;
   if ([' ', 'k', 'ArrowRight', 'ArrowLeft', 'Home'].includes(e.key)) e.preventDefault();
   if (e.key === ' ' || e.key === 'k') {
     if (playing) paused('Resume');else start();
@@ -880,16 +909,19 @@ window.filmPlayer = {
     return playing;
   }
 };
-const packed = document.querySelector('script[type="application/x-film-files"]');
-if (packed) {
-  const directory = JSON.parse(packed.textContent);
-  for (const [name, [mime, data]] of Object.entries(directory)) {
-    const bytes = Uint8Array.from(atob(data), s => s.charCodeAt(0));
-    fileURLs.set(name, URL.createObjectURL(new Blob([bytes], {
-      type: mime
-    })));
-  }
-  init().catch(fail);
-} else if (location.protocol === 'file:') button('Open project folder', () => document.querySelector('#folder').click());else init().catch(fail);
+if (relay) {
+  let received=false;
+  window.addEventListener('message',event=>{
+    if(event.source!==parent)return;
+    const data=event.data;
+    if (data?.type==='project:update')rev.textContent=data.label;
+    if (data?.type!=='project:files'||received||!(data.files instanceof Map))return;
+    received=true;
+    options=new URLSearchParams(data.options);
+    rev.textContent=data.label;
+    for(const [key,val] of data.files)fileURLs.set(key,URL.createObjectURL(val));
+    init().catch(fail);
+  });
+  notifyHost('waiting');
+} else if(location.protocol==='file:')button('Open project folder',()=>document.querySelector('#folder').click());else init().catch(fail);
 </script></body></html>
-

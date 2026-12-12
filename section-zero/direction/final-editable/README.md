@@ -4,6 +4,8 @@
 
 ## Play
 
+[Open the branch player](https://hadi-nayebi.github.io/section-zero/?branch=codex%2Fsection-zero-in-the-computer&scene=project.json&review=0). Reload to pick up the latest revision. Check the short commit ID on screen. The beat menu jumps directly to a shot. A link can also take a beat ID or seconds, such as [&t=B018](https://hadi-nayebi.github.io/section-zero/?branch=codex%2Fsection-zero-in-the-computer&scene=project.json&review=0&t=B018). The Pages launcher loads this branch’s files individually and hands them to this same HTML compiler. The first visit downloads the project.
+
 Open `index.html` in desktop Chromium. Click **Open project folder**, select the folder that contains this file, then press **Play**. On a local HTTP server the project loads directly. WebGL must be available. Space or K toggles playback. Arrow keys seek five seconds. Home restarts the timeline. CC turns on the optional beat text.
 
 Use `?view=halo` for the alternate fourth-dimension view. With no parameter, the player uses the selection in `two-photographs.json`. The switches, their options and the edits they apply are in that file.
@@ -33,20 +35,9 @@ Times above are rounded down. The exact clock comes from JSON. Each beat uses gl
 - To edit voice or music, change the scene's audio nodes. The first photograph's speech node is `B049-speech` in `editable-sound-mix`. Its file, timing and volume are independent. For captions, set the beat's `caption` or edit its fallback `narration`. Global appearance and startup visibility live in `video.json`.
 - Reload after editing. Local-folder playback requires selecting the folder again. Never edit an encoded export.
 
-## Check and capture
+## Check the editable source
 
-Run these commands from the project directory with Node.js, Chromium and FFmpeg with libx264 and AAC. The check has no package dependencies. For rendering, install Playwright and its browser or point the CHROMIUM environment variable at a compatible browser binary.
-
-```sh
-node tools/check.cjs
-npm install --no-save --no-package-lock playwright@1.62.1
-npx playwright install chromium
-node tools/render.cjs review.mp4
-```
-
-A short render across the computer transition is `node tools/render.cjs test.mp4 9210 9270`. The optional frame interval excludes its upper bound. A final query argument selects a variant, for example `node tools/render.cjs angle.mp4 10700 11000 view=halo`. Choose a new destination each time. Writes are local. The capture tool blocks external dependencies, advances the player one frame at a time and mixes its Web Audio graph offline. Rendering time, font metrics and encoded bytes can vary between machines.
-
-`node tools/check.cjs --files` lists the active dependency graph. It contains 1,182 files, including 1,150 registered media and geometry files. The portable bundle also includes this readme and the two tools. No previous movie is required.
+Run `node tools/check.cjs` to check the clock and registered paths or `node tools/check.cjs --files` for the active file list. The HTML player needs no build step. Production edits belong solely in a scene JSON file or under `assets/`. The launcher and player stay fixed across film edits.
 
 ## Review limits
 
