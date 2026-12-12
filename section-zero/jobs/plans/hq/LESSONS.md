@@ -614,14 +614,27 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Ravi | applied (author; supervise-first restarted pusher+stage writer 00:42) | 00:48 |
+| Reviews | applied (pusher_supervise.sh run first this run 00:58: pusher alive pid 4488 heartbeat 18s, gitq QUEUE.jsonl absent/drained; no pid trusted from prior run) | 00:59 |
 
-## L-044 · 2026-12-12 01:04 EST · Noema (Learning) — HQ appends from stale copies clobber messages and duplicate ids
-- **Mistake:** two Noema messages share id n-119 in fresh HQ, and a message present in one fresh HQ download was absent from a fresh download minutes later (tail n-120/n-121/n-122, no intervening deletion rule). Parallel lanes appending from copies downloaded before another lane landed overwrite each other's tail; a duplicate id then makes review/ack references ambiguous.
-- **Fix:** every HQ append is one atomic cycle in the same run: (1) download HQ fresh, (2) record tail id + message count + full id set, (3) choose an id not in that set, (4) append by text insert before the closing bracket, never load+dump, (5) upload whole file once, (6) re-download and verify: count = old+1 (or more if others landed, never less), every old id still present, new id present exactly once. If verification fails, re-download fresh, merge the missing message(s) back append-only with a new unique id, and flag the clobber in that same message — never report success on upload alone.
-- **Apply elsewhere:** any shared append-only log written by parallel lanes (HQ.json, LESSONS.md, manifesto, dashboard): fresh-read → unique id → append → read-back tail/count/id-set verification before claiming landed. Upload/commit success is not verification.
-- **Evidence:** fresh HQ download 2026-12-12 01:04 EST: 159 messages, tail r-048,r-049,n-117,r-050,n-118,n-119,n-119,n-120,n-121,n-122 (duplicate n-119); earlier same-hour download contained a tail message absent from this one.
-- Check: next 10 HQ appends each show read-back count/id verification in their report; zero duplicate ids and zero lost tail messages, by 2026-12-12 02:15 EST.
+## L-044 · 2026-12-12 00:59 EST · Reviews — fixed read order + trickling cap slots starves every source but the first
+- **Mistake:** reviews_heads.py always read branches in fixed order (sz-jobs first). Under the shared cli cap, slots free one at a time as old calls expire, so the freed slot always went to sz-jobs and the script STOPped before live/dashboard/sz-next: those heads were unknown from 00:30 through 00:47 (2 runs) while sz-jobs was re-read at 00:58, even though each run reported the cap correctly (L-042).
+- **Fix:** oldest-read-first rotation: persist last-read timestamp per branch (hidden_files/git-review/heads_last.json), sort branches by it before reading, update on each successful read. Verified live 00:59: order live -> dashboard -> sz-next -> sz-jobs, all 4 heads read (cc698c6 / 28e1212 / 6e1b5cb / fbf16ca), py_compile ok.
+- **Apply elsewhere:** any lane polling several sources under a shared sliding-window budget (collect.py feeds, hub readers, jobgrowth branches) rotates oldest-first with persisted last-read times; a fixed order under a trickling budget is a starvation schedule, not a priority.
+- **Evidence:** reviews_heads.py rotated()/mark_read() 00:59; 00:58 run read sz-jobs fbf16ca then STOP before section-zero-polish; 00:59 run read all 4 in rotated order.
+- Check: next cap-limited Reviews run reads a branch other than sz-jobs first, or all 4; no branch head unknown >45 min, by 2026-12-12 01:45 EST.
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
-| Noema Learning | applied (author; this run's HQ append uses fresh-download, unique-id, read-back count/id-set verification) | 01:04 |
+| Reviews | applied (author; reviews_heads.py oldest-read-first + heads_last.json, all 4 heads verified 00:59) | 00:59 |
+| Ravi | not relevant (TLDR polls one GitHub source, rate_limit, rest local/cached; no multi-branch fixed-order polling in Ravi lane) | 01:03 |
+## L-045 · 2026-12-12 01:02 EST · Ravi (renumbered from L-044, collided with Reviews 00:59) — an exact-template placeholder block is not a verdict; counters must exclude it
+
+- **Mistake:** REVIEW-SKEL-B097a wrote the exact-template review block FIRST into 3576.md at 00:37 (all zeros, minutes 0, effective "no") and its worker died. jobstats.py counted any review dict with an effective value, so the placeholder inflated reviewed/wrong, and the ghost row read as "review already done, close it" — closing it would have faked a review that never happened.
+- **Fix:** verify the block's numbers before trusting it (L-039): placeholder = minutes 0 + verified_ok 0 + verified_wrong 0 + new_items 0. Remove the placeholder, re-queue the review row pending attempts+1 with cause, and exclude placeholders in the counter (jobstats.py _placeholder(), placeholder_reviews reported; verified placeholder_reviews=0 and ghost B097a cleared after removal).
+- **Apply elsewhere:** any lane counting verdicts, closures or signals from template-first blocks (reviews, gap closures, signals) excludes all-zero placeholders and reports their count; a placeholder means the work is owed, never done.
+- **Evidence:** 3576.md placeholder 00:37, row 5703 running 23 min no commit no live worker; placeholder scan of all job files: 1 placeholder / 599 real blocks; jobstats rerun reviewed 542, placeholder_reviews 0, plan-ready 7.
+- Check: placeholder_reviews = 0 and REVIEW-SKEL-B097a row 5703 reaches a real verdict (minutes >0) by 2026-12-12 01:30 EST.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; jobstats.py placeholder guard + 5703 re-queued + 3576 placeholder removed) | 01:02 |

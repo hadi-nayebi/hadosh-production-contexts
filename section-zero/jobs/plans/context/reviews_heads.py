@@ -20,6 +20,26 @@ STATE = os.path.expanduser(
     "~/workspace/goals/section-zero-polish-through-language-space/"
     "hidden_files/gitq/readers.json")
 CLI_CAP = 15
+# L-044: oldest-read-first. Fixed order + trickling cap slots meant
+# sz-jobs (first) ate every freed slot and live/dashboard/sz-next
+# stayed unread for runs. Persist last-read per branch; sort by it.
+ROT = os.path.expanduser(
+    "~/workspace/goals/section-zero-polish-through-language-space/"
+    "hidden_files/git-review/heads_last.json")
+
+def rotated(branches):
+    try:
+        last = json.load(open(ROT))
+    except Exception:
+        last = {}
+    return sorted(branches, key=lambda b: last.get(b, 0)), last
+
+def mark_read(last, branch):
+    last[branch] = time.time()
+    try:
+        json.dump(last, open(ROT, "w"), indent=1)
+    except Exception:
+        pass
 
 def cli_calls():
     try:
@@ -39,7 +59,7 @@ def cli_expiry():
     return time.strftime("%H:%M:%S EST", time.localtime(c[0] + 3600)) if c else "?"
 
 def main():
-    branches = sys.argv[1:] or BRANCHES
+    branches, last = (sys.argv[1:], {}) if sys.argv[1:] else rotated(BRANCHES)
     used = cli_used()
     if used >= CLI_CAP:
         print(f"LOCAL-ONLY cli {used}/{CLI_CAP}/h at cap; 0 calls made; "
@@ -64,6 +84,7 @@ def main():
             print(f"{b} status={d.get('status')} "
                   f"{str(d.get('body'))[:160]}; STOP, no retry this run")
             break
+        mark_read(last, b)
         for c in d["body"]:
             print(b, c["sha"][:7], c["commit"]["author"]["name"],
                   c["commit"]["message"].split("\n")[0][:110])

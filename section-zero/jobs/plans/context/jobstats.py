@@ -61,7 +61,11 @@ def num(v):
     if isinstance(v, list): return len(v)
     try: return int(str(v).strip())
     except Exception: return 0
-rev = [j['review'] for j in jobs if isinstance(j.get('review'), dict) and j['review'].get('effective')]
+def _placeholder(r):  # exact-template block written FIRST by a reviewer who then died (L-045)
+    return str(r.get('minutes','')).strip() in ('0','0.0') and num(r.get('verified_ok'))==0 and num(r.get('verified_wrong'))==0 and num(r.get('new_items'))==0
+_allrev = [j['review'] for j in jobs if isinstance(j.get('review'), dict) and j['review'].get('effective')]
+rev = [r for r in _allrev if not _placeholder(r)]
+res['placeholder_reviews'] = len(_allrev) - len(rev)
 res['reviewed'] = len(rev)
 res['effective'] = sum(1 for r in rev if r['effective'] == 'yes')
 res['wrong'] = sum(num(r.get('wrong') or r.get('verified_wrong')) for r in rev)
