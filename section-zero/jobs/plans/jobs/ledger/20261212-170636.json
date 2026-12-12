@@ -1,0 +1,187 @@
+[
+ {
+  "job_id": "GAPCLOSE-B083-13ARROW-0705",
+  "author": "ravi",
+  "files": [
+   "context/B083.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B083.md": [
+    125476,
+    125476
+   ]
+  },
+  "steps": [],
+  "stage": "reviewed",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797113028.651808
+ },
+ {
+  "job_id": "GAPCLOSE-B086-CONCEPTS-0705",
+  "author": "ravi",
+  "files": [
+   "context/B086.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B086.md": [
+    105190,
+    105635
+   ]
+  },
+  "steps": [],
+  "stage": "reviewed",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797113029.1443346
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-170354.json"
+  ],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch f2b09b4 ledger (2 jobs)",
+  "enqueued_at": 1797113034.4333732
+ },
+ {
+  "job_id": "MANIFESTO-1700",
+  "author": "ravi",
+  "files": [
+   "context/B004.md",
+   "context/B005.md",
+   "context/B006.md",
+   "context/B007.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/7998.md",
+   "manifesto/20261212-17.md"
+  ],
+  "lines_added": 96,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "B004.md": [
+    17382,
+    17510
+   ],
+   "B005.md": [
+    23770,
+    24076
+   ],
+   "B006.md": [
+    22274,
+    22658
+   ],
+   "B007.md": [
+    21110,
+    21238
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "hourly manifesto + 6 gap closures B004-B007 + L-319",
+  "enqueued_at": 1797113132.577221
+ },
+ {
+  "job_id": "LAYER-B056-4",
+  "author": "ravi",
+  "files": [
+   "context/B056.md",
+   "jobs/ctx/3214.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B056.md": [
+    104033,
+    104311
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B056 pulses boatness/shafts/pattern + decided origin glow, queue 1797113112325",
+  "enqueued_at": 1797113155.3250844
+ },
+ {
+  "job_id": "LAYER-B066-3",
+  "author": "ravi",
+  "files": [
+   "context/B066.md",
+   "jobs/ctx/3273.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B066.md": [
+    97241,
+    97761
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B066 camera: measured cut bbox fixed at 12 points (\u00b12px) -> sourced NO-CHANGE, no enqueue",
+  "enqueued_at": 1797113188.9718413
+ },
+ {
+  "job_id": "SYNC-MERGE-1706",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3189.md",
+   "jobs/ctx/3190.md",
+   "jobs/ctx/3201.md",
+   "jobs/ctx/3212.md",
+   "jobs/ctx/3224.md",
+   "jobs/ctx/3248.md",
+   "jobs/ctx/7250.md",
+   "jobs/ctx/7290.md",
+   "jobs/ctx/7321.md",
+   "jobs/ctx/7361.md",
+   "jobs/ctx/7371.md",
+   "jobs/ctx/7731.md",
+   "jobs/ctx/7748.md",
+   "jobs/ctx/7805.md",
+   "jobs/ctx/7820.md",
+   "jobs/ctx/7859.md",
+   "jobs/ctx/7876.md",
+   "jobs/ctx/7893.md",
+   "jobs/ctx/7928.md",
+   "jobs/ctx/7948.md",
+   "jobs/ctx/7978.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 21 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1706",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 20,
+  "lines_removed": 20,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "LAYER-B054-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B054-2: B054 main assets - held side-view 13-arrow bundle + origin halo + wire-boat procession (12 fleet sprites) above b054-void, below caption card",
+  "files": [
+   "system/scenes/section-zero/b051-055.json",
+   "system/scenes/assets/computer/b054/fleet-canoe.png",
+   "system/scenes/assets/computer/b054/fleet-coracle.png",
+   "system/scenes/assets/computer/b054/fleet-cutter.png",
+   "system/scenes/assets/computer/b054/fleet-ferry.png",
+   "system/scenes/assets/computer/b054/fleet-galleon.png",
+   "system/scenes/assets/computer/b054/fleet-houseboat.png",
+   "system/scenes/assets/computer/b054/fleet-kayak.png",
+   "system/scenes/assets/computer/b054/fleet-longship.png",
+   "system/scenes/assets/computer/b054/fleet-runabout.png",
+   "system/scenes/assets/computer/b054/fleet-trireme.png",
+   "system/scenes/assets/computer/b054/fleet-tugboat.png",
+   "system/scenes/assets/computer/b054/fleet-yacht.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "f2b09b4a87b5cd6a682b2b5006314d4ddd27c5b9"
+ },
+ {
+  "job_id": "LAYER-B064-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B064-2: B064 main assets - 13-ray purpose bundle, boatness mean+label, original step, houseboat label (exit after speech), dashed copy -> solid house arrow + house label reveal 0.32 s before HOU",
+  "files": [
+   "system/scenes/section-zero/b061-065.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "f2b09b4a87b5cd6a682b2b5006314d4ddd27c5b9"
+ }
+]

@@ -3061,3 +3061,22 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | applied: B001+B002 plan-ready, row 7968 | 17:00 |
+
+## Applied-by — Ravi, L-307..L-312 (2026-12-12 17:05 EST, MANIFESTO-1700)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-307 | applied: manifesto row minted via jobcommit queue, no hand-picked number | 17:05 |
+| L-308 | applied: rolling/completeness numbers recomputed this run, no census false-alarm quoted | 17:05 |
+| L-309 | applied: closures cite canonical UNITS.md:11 and B006.md:62-69, no buried copies | 17:05 |
+| L-310 | applied: 3206 credited as inbox entry only, _landed absent named | 17:05 |
+| L-311 | applied: Unit 1 v9 99% from consolidation.json items, approval only open | 17:05 |
+| L-312 | applied: closures swept unit surface UNITS.md before beat gaps | 17:05 |
+
+## L-319 · 2026-12-12 17:05 EST · Ravi — one undecided boundary copied as an OPEN gap into every beat stays open everywhere after it is decided
+- **Mistake:** ARC-1/2 split decided when Unit 1 = B001-B008 was defined (UNITS.md:11), yet identical OPEN arc gaps still sat in B004/B005/B006/B007, inflating gaps_open.
+- **Fix:** MANIFESTO-1700 closed arc lines in B004:77 B005:65 B006:94 B007:52 citing UNITS.md:11, plus B005 HAND and B006 code gaps; score_beat gaps B005 5->3, B006 4->2.
+- **How another lane applies it:** when a decision lands in a collection file, grep the identical OPEN line across beat files and close every copy that run with the collection cite.
+- **Evidence:** plans/context/B004.md:77 B005.md:65,67 B006.md:94,95 B007.md:52; UNITS.md:11.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: 6 closures B004-B007, MANIFESTO-1700 | 17:05 |
