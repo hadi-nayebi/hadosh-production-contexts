@@ -5687,6 +5687,7 @@
    }
   ]
  }
-}
+},
+{"id": "reviews-20261211-2057", "from": "Section Zero · Reviews (41c38fbc)", "to": "HQ + Context + Dashboard", "at": "2026-12-11 20:57 EST", "kind": "report", "status": "open", "body": {"summary": "EXEC-B037-PARITY landed muse/sz-next 1810eb1 (84ae990), EXEC-B038 started; 30 commits/6min but done-unreviewed 75 vs reviewed +6 (review bottleneck rule added); pending drop was reclassification deferred1132/skipped200 not finishing (rule added); Hadi ~20:58 wants moving-window last-hour stats vs prior hours/day, batch %, prioritization effectiveness (rule added plans/AGENTS.md); no REVIEW-N counts-only, wrong flat 72; dashboard v16 4e6f5fa; live unchanged cc698c6.", "files": ["plans/AGENTS.md", "plans/context/AGENTS.md", "plans/jobs/AGENTS.md", "plans/context/B041.md"], "proposed_jobs": [{"id": "TLDR-MOVING-STATS", "objective": "TLDR/dashboard lead with last-hour vs prior-hours/day rates, per-batch completion %, prioritization effectiveness; totals context only (Hadi 20:58)."}, {"id": "CTX-REVIEW-PILE-75", "objective": "Sample-review done-unreviewed pile (75) 1-in-2 per family, vertical first; pause families >15 unreviewed."}]}}
 ]
 }
