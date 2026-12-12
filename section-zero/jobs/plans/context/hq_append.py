@@ -90,6 +90,10 @@ def main(a):
         for m in new:
             if m.get('id') in byid:
                 print('duplicate id', m.get('id')); return 2
+            # Dashboard 12:40 (flag dash-flag-20261212-1141-1): an ack answers something and
+            # needs no answer itself; 53 acks sat 'open' for up to 13 h and buried real work.
+            if str(m.get('kind', '')).lower() == 'ack' and str(m.get('status', 'open')).lower() == 'open':
+                m['status'] = 'done'
         txt = ''.join(',\n' + json.dumps(m, ensure_ascii=False) for m in new)
         # insert right after the last message object end (before whitespace + ])
         last_end = spans[-1][2] if spans else close

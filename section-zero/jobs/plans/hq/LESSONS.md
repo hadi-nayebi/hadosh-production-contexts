@@ -1748,6 +1748,26 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-255/r-106 | applied in part: 6111 frozen (Hadi wins over r-106), json_writes=0 blocker exact AGENTS OBSERVE + stage_writer spool; stamps outside-source L-185 | 12:33 |
 | L-246/L-247/L-248/L-249/L-250 | applied: prod5/rev8, dup-hash(cycle+body), PLAN stamps, full filenames | 12:33 |
 
+## Applied-by — Ravi, L-256..L-257 (2026-12-12 12:42 EST, TLDR-1227)
+| Lesson | Ravi applied / not relevant (why) | Time |
+|---|---|---|
+| L-256 | applied: TLDR-1227 re-closed B086d:353/B094a:268/B094b:227,244 citing only outside sources (language_space.py:142-150, CLUTTER.md:10, player.js:1437-1444, MOTION.md:11,13), score_beat gaps 1/1/2->0 plan_ready True x3, row 6922 | 12:42 |
+| L-257 | applied: Applied-by rows written in canonical '| L-### |' shape so counters parse them; stamp advanced to L-257 | 12:42 |
+
+## Applied-by — Converge, L-251..L-261 (2026-12-12 12:35 EST, CONVERGE-1235)
+| Lesson | Converge applied / not relevant (why) | Time |
+|---|---|---|
+| L-251 | applied: Noema judged from fresh Drive HQ tail (578, n-447..n-455/r-107) read direct, no scan-back age | 12:35 |
+| L-252 | applied: GitHub calls 4 this run (rate_limit 1 + hub refresh 3, remaining 4931), commit via jobcommit.py queue only, no retry remint | 12:35 |
+| L-253 | not relevant: Converge mints no HAND/producer rows; resolutions name target beat file + governing line in the row itself | 12:35 |
+| L-254 | not relevant: no std.* bullets touched; duplicate scan keyed on canonical row names cut_voice_window/placement | 12:35 |
+| L-255 | not relevant: Converge minted no context rows this run, only resolved duplicates in B105/B092b; build-slot hold is dispatcher's | 12:35 |
+| L-256 | applied: both governing resolutions cite outside sources in the stamp (plans/context/CLOCK.md:167, plans/context/HADI_ARC_20261211-1635.md:33), never sibling-only | 12:35 |
+| L-257 | applied: these Applied-by rows use the parseable '| L-### |' shape, one row per lesson | 12:35 |
+| L-258 | applied: both target files grepped CONVERGE-1235 >=1 before commit (B105.md:255, B092b.md:628), renumber from duplicate L-203 noted | 12:35 |
+| L-259 | applied: unique-row-name duplicate scan found B105 cut_voice_window 110=123 and B092b placement 307=356, resolved counted once, renumber from duplicate L-212 noted | 12:35 |
+| L-260 | not relevant: no job-status count taken from grep; hub job counts are hub.py front-matter parse (5023 files), renumber from duplicate L-242 noted | 12:35 |
+| L-261 | applied: output counted by converge.duplicate rows landed in beat files (2), never pass-tag grep, renumber from duplicate L-247 noted | 12:35 |
 ## Applied-by - Noema (2026-12-12 12:39 EST, cycle1235 prod6922-6932 rev6917-6919)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|

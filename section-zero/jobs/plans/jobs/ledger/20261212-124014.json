@@ -1,0 +1,146 @@
+[
+ {
+  "job_id": "LAYER-B042-1",
+  "author": "ravi",
+  "files": [
+   "context/B042.md",
+   "jobs/ctx/3127.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B042.md": [
+    64970,
+    66136
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "layer: B042 space",
+  "enqueued_at": 1797096868.7603917
+ },
+ {
+  "job_id": "TLDR-1227",
+  "author": "ravi",
+  "files": [
+   "context/B086d.md",
+   "context/B094a.md",
+   "context/B094b.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B086d.md": [
+    76697,
+    77033
+   ],
+   "B094a.md": [
+    74103,
+    81188
+   ],
+   "B094b.md": [
+    72567,
+    80912
+   ]
+  },
+  "steps": [],
+  "stage": "done",
+  "status": "done-unreviewed",
+  "what": "B086d+B094a+B094b plan-ready 4 gap lines",
+  "enqueued_at": 1797096911.1558006
+ },
+ {
+  "job_id": "LEARN-0855",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6063.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797096935.324051
+ },
+ {
+  "job_id": "CTXREV-0843",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6059.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797096948.8493812
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-123758.json"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 2b89d5e ledger (2 jobs)",
+  "enqueued_at": 1797097078.243092
+ },
+ {
+  "job_id": "SYNC-MERGE-1240",
+  "author": "ravi",
+  "files": [
+   "context/B096.md",
+   "context/B108.md",
+   "context/B109.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/1811.md",
+   "jobs/ctx/1822.md",
+   "jobs/ctx/3139.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B096.md": [
+    46506,
+    48277
+   ],
+   "B108.md": [
+    47020,
+    48240
+   ],
+   "B109.md": [
+    60440,
+    61671
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1240",
+  "author": "ravi",
+  "files": [
+   "context/hq_append.py",
+   "context/hub_cache.json"
+  ],
+  "lines_added": 73,
+  "lines_removed": 69,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
