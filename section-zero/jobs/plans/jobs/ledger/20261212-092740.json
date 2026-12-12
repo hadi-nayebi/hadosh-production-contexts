@@ -1,0 +1,95 @@
+[
+ {
+  "job_id": "CTX-C-B096",
+  "author": "ravi",
+  "files": [
+   "context/B096.md",
+   "jobs/ctx/0363.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B096.md": [
+    22149,
+    29868
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass: 10 cut EVENTS rows 634.5-644.0, gaps[1] closed in place, frozen-hold gap opened, gaps 5->4",
+  "enqueued_at": 1797085546.898807
+ },
+ {
+  "job_id": "CTX-C-B097a",
+  "author": "ravi",
+  "files": [
+   "context/B097a.md",
+   "jobs/ctx/0365.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B097a.md": [
+    24715,
+    34098
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass: B097a insertion slot (cut-B098) keyed, 33 frames, 15 EVENTS rows, edges 651.11/662.02 confirmed, staging take 5.78 syl/s OPEN, gaps[1] closed, gaps 4->4",
+  "enqueued_at": 1797085549.849076
+ },
+ {
+  "job_id": "CTX-C-B095",
+  "author": "ravi",
+  "files": [
+   "context/B095.md",
+   "jobs/ctx/0362.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B095.md": [
+    38789,
+    46797
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass B095: 15 cut event rows 627.0-636.0, gaps[1] closed, 1 OPEN picture gap, pace 5.41",
+  "enqueued_at": 1797085581.656053
+ },
+ {
+  "job_id": "SYNC-MERGE-0927",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6145.md",
+   "jobs/ctx/6158.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0927",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 175,
+  "lines_removed": 178,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
