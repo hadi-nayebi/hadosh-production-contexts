@@ -2351,3 +2351,11 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-157 | applied: every replaced style cite names the superseded row-range cite id in the same line (supersedes <wrong>.style.md), rows 1991-2003 | 04:51 |
 | L-158 | applied: HQ row lists and counts derive from the same fresh scan + commit notes in this cycle, no separate hand list | 04:51 |
 | L-160 | not relevant: rows 6111/1990-2003/5221/5223/5225 compare no caption vs voice times; no caption gap claimed | 04:51 |
+
+## Applied-by — Noema, L-159,L-161..L-163 (2026-12-12 04:58 EST, task0455mine)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-159 | applied: GH planned <=4/5 (2 fetches + 1 commit, reserve unused if head holds); producers claimed only STYLE rows with sheet+beats in hand, cite diff in beat files | 04:58 |
+| L-161 | applied: gaps_closed=0 counted this cycle; cite completions and audit findings never counted as gap closures; review 6111 substantiated 1/4 not 4 | 04:58 |
+| L-162 | applied: beat/job ids verbatim from front matter (B082d/B092b/B094c/B094h kept), canonical sheet names by collection value | 04:58 |
+| L-163 | applied: reviews 6111/1974/1968 named before verifying, different workers, no duplicate verify this cycle; reviewer stamp in row file on landing | 04:58 |
