@@ -1,0 +1,134 @@
+[
+ {
+  "job_id": "NOEMA-U3-B042B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B042 conflicts[1] closed: replicate dim/green/rings",
+  "files": [
+   "section-zero/jobs/plans/context/B042.md",
+   "section-zero/jobs/plans/context/noema-0000/job-NOEMA-U3-B042B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U3-B042C",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B042 thumbnails leave BLOCKED C-pass ruling",
+  "files": [
+   "section-zero/jobs/plans/context/B042.md",
+   "section-zero/jobs/plans/context/noema-0000/job-NOEMA-U3-B042C.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U3-B042D",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B042 gaps[3] BLOCKED 0.1s C-pass",
+  "files": [
+   "section-zero/jobs/plans/context/B042.md",
+   "section-zero/jobs/plans/context/noema-0000/job-NOEMA-U3-B042D.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U3-B043A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B043 pause gaps BLOCKED after-gap ruling",
+  "files": [
+   "section-zero/jobs/plans/context/B043.md",
+   "section-zero/jobs/plans/context/noema-0000/job-NOEMA-U3-B043A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U3-B043B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B043 strip highlight BLOCKED C-pass",
+  "files": [
+   "section-zero/jobs/plans/context/B043.md",
+   "section-zero/jobs/plans/context/noema-0000/job-NOEMA-U3-B043B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U3-B043C",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B043 duplicate beat41 BLOCKED authority ruling",
+  "files": [
+   "section-zero/jobs/plans/context/B043.md",
+   "section-zero/jobs/plans/context/noema-0000/job-NOEMA-U3-B043C.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U3-B044B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B044 duplicate houseboat BLOCKED ruling",
+  "files": [
+   "section-zero/jobs/plans/context/B044.md",
+   "section-zero/jobs/plans/context/noema-0000/job-NOEMA-U3-B044B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U3-B045A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B045 pacing closed preserve 1.24s gap",
+  "files": [
+   "section-zero/jobs/plans/context/B045.md",
+   "section-zero/jobs/plans/context/noema-0000/job-NOEMA-U3-B045A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U3-B045B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B045 green tags closed: spec not built",
+  "files": [
+   "section-zero/jobs/plans/context/B045.md",
+   "section-zero/jobs/plans/context/noema-0000/job-NOEMA-U3-B045B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U3-B046",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B046 card closed: not built, rebuild",
+  "files": [
+   "section-zero/jobs/plans/context/B046.md",
+   "section-zero/jobs/plans/context/noema-0000/job-NOEMA-U3-B046.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U3-B046B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B046 conflicts[0] closed final_clock wins",
+  "files": [
+   "section-zero/jobs/plans/context/B046.md",
+   "section-zero/jobs/plans/context/noema-0000/job-NOEMA-U3-B046B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U3-B047B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B047 font-trap closed declare Noto Sans",
+  "files": [
+   "section-zero/jobs/plans/context/B047.md",
+   "section-zero/jobs/plans/context/noema-0000/job-NOEMA-U3-B047B.md"
+  ],
+  "author": "noema"
+ }
+]
