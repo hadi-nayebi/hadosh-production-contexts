@@ -1,14 +1,14 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-11 21:37 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-11 21:35 EST.
+Updated 2026-12-11 22:05 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-11 22:05 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **124** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **3591** files — done 384 · to review 290 · running 0 · pending 1201 · deferred 1132
-- Ready to plan: **5 / 124** beats · average completeness 36.1%
-- Noema findings folded in: 101 beat files have a `## NOEMA` section (raw, unreviewed)
+- Jobs: **3673** files — done 431 · to review 290 · running 1 · pending 1219 · deferred 1132
+- Ready to plan: **5 / 124** beats · average completeness 37.4%
+- Noema findings folded in: 102 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
 - Video edits never happen here: EXECUTE jobs work on `muse/sz-next`; only Ravi fast-forwards `muse/section-zero-polish` (live).
 
@@ -33,9 +33,9 @@ Jump: [Where everything lives](#where-everything-lives) · [Lanes](#lanes) · [S
 | branch | kind | holds | last commit | context merged into sz-jobs? |
 |---|---|---|---|---|
 | `muse/section-zero-polish` | LIVE | the film: player + scene JSON + assets, linked in the video description. Ravi fast-forwards it from sz-next after phone + ear check. | 12-11 11:02 `cc698c6` | n/a (video, not context) |
-| `muse/sz-next` | STAGING | ALL video work in progress: parity, skeletons, atoms, assets, player. EXECUTE jobs write here, serialized. | 12-11 21:17 `fa19b6f` | n/a (video, not context) |
-| `muse/sz-jobs` | JOBS = HUB | ALL context: beat files, job files, playbooks, HQ, knowledge. Write context HERE only. | 12-11 21:35 `8573a28` | this is the hub |
-| `muse/sz-dashboard` | DASHBOARD | Dashboard Space code + collector. Reads sz-jobs. | 12-11 21:29 `6e83e46` | reads hub; no context of its own |
+| `muse/sz-next` | STAGING | ALL video work in progress: parity, skeletons, atoms, assets, player. EXECUTE jobs write here, serialized. | 12-11 21:37 `b03b1e1` | n/a (video, not context) |
+| `muse/sz-jobs` | JOBS = HUB | ALL context: beat files, job files, playbooks, HQ, knowledge. Write context HERE only. | 12-11 22:04 `fb72803` | this is the hub |
+| `muse/sz-dashboard` | DASHBOARD | Dashboard Space code + collector. Reads sz-jobs. | 12-11 21:57 `3093df2` | reads hub; no context of its own |
 | `muse/sz-noema-ctx` | HELD | Noema shared job docs + patches (N-SHARE 19:29, n-099; grew to 8c45088 21:14). | 12-11 21:14 `8c45088` | OPEN: integrate jobs/noema-ravi-fix/ into sz-jobs via job 2662, then archive · last check: 836 text files only here (e.g. JOB-B011-015.md, JOB-B016-020.md, JOB-B021-025.md), 349 older copies of files sz-jobs has |
 | `muse/sz-beat-B040` | HELD | B040 build diverged from live. | 12-11 11:05 `6bcf6c5` | OPEN: merge into sz-next, then archive |
 | `muse/sz-beat-B036-parity` | HELD | same commit as sz-next (B036 R2). | 12-11 19:37 `20f0e19` | delete once B037 lands on sz-next (tag archive/muse-sz-beat-B036-parity exists) |
@@ -85,21 +85,21 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
-| 1 | Opening | B001–B008 | 8/8 | 41 | 0 | 24 | CTX-CLK-B001 (21:38) |
-| 2 | 1D | B009–B020 | 12/12 | 34 | 0 | 71 | CTX-ASSET-B016 (21:37) |
-| 3 | 2D | B021–B035 | 15/15 | 37 | 0 | 131 | CTX-ASSET-B033 (21:38) |
-| 4 | 3D | B036–B048 | 13/13 | 76 | 5 | 150 | EXEC-B038-PARITY (21:40) |
-| 5 | Computer · local space | B049–B051 | 3/3 | 52 | 0 | 21 | CTX-ASSET-B051 (21:36) |
-| 6 | Fan + 4th dimension | B052–B054 | 3/3 | 44 | 0 | 3 | CTX-ASSET-B054 (21:36) |
-| 7 | Boatness | B055–B055 | 1/1 | 44 | 0 | 0 | SKEL-B055 (21:18) |
-| 8 | Back to local space · purpose | B056–B064 | 9/9 | 32 | 0 | 40 | CTX-ASSET-B057 (21:38) |
-| 9 | House tour | B065–B077 | 12/12 | 31 | 0 | 66 | SKEL-B077 (21:18) |
+| 1 | Opening | B001–B008 | 8/8 | 41 | 0 | 24 | CTX-CLK-B001 (21:52) |
+| 2 | 1D | B009–B020 | 12/12 | 34 | 0 | 73 | TX-B010 (21:53) |
+| 3 | 2D | B021–B035 | 15/15 | 41 | 0 | 126 | CTX-CLK-B031 (22:00) |
+| 4 | 3D | B036–B048 | 13/13 | 76 | 5 | 150 | TX-B038 (22:01) |
+| 5 | Computer · local space | B049–B051 | 3/3 | 52 | 0 | 21 | TX-B051 (22:00) |
+| 6 | Fan + 4th dimension | B052–B054 | 3/3 | 48 | 0 | 3 | TX-B052 (22:03) |
+| 7 | Boatness | B055–B055 | 1/1 | 44 | 0 | 0 | TX-B055 (22:03) |
+| 8 | Back to local space · purpose | B056–B064 | 9/9 | 32 | 0 | 40 | TX-B064 (22:04) |
+| 9 | House tour | B065–B077 | 12/12 | 31 | 0 | 66 | TX-B072 (22:05) |
 | 10 | Sphere | B078–B082c | 9/9 | 31 | 0 | 16 | SKEL-B082c (21:18) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 11 | 0 | 1 | SKEL-B082d (21:18) |
-| 12 | Language space | B083–B094 | 17/17 | 22 | 0 | 32 | SKEL-B094 (21:18) |
-| 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 31 | 0 | 22 | SKEL-B094d (21:18) |
-| 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 19 | 0 | 21 | SKEL-B094j (21:18) |
-| 15 | Directions keep producing | B095–B102 | 6/6 | 20 | 0 | 5 | SKEL-B102 (21:18) |
+| 12 | Language space | B083–B094 | 17/17 | 24 | 0 | 32 | SKEL-B094 (21:18) |
+| 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 36 | 0 | 22 | SKEL-B094d (21:18) |
+| 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 20 | 0 | 21 | SKEL-B094j (21:18) |
+| 15 | Directions keep producing | B095–B102 | 6/6 | 24 | 0 | 5 | SKEL-B102 (21:18) |
 | 16 | Stay inside → Attention | B105–B108 | 4/4 | 33 | 0 | 8 | CTX-C-B108 (21:19) |
 | 17 | Prediction | B109–B109 | 1/1 | 33 | 0 | 0 | SKEL-B109 (21:18) |
 
@@ -107,41 +107,41 @@ ARC v2 (22 steps, ending expanded) is a draft until Hadi answers the runtime que
 
 ## Recent
 
-Last 20 commits on sz-jobs (cached 2026-12-11 21:35 EST):
+Last 20 commits on sz-jobs (cached 2026-12-11 22:05 EST):
 
-- 12-11 21:35 `4ae2486` ravi: CTX-ASSET-B005 observe/done-unreviewed: ASSET B005 inventory 9 rows no-missing PROPOSED AR
-- 12-11 21:35 `77a4a41` ravi: CTX-ASSET-B010 observe/done-unreviewed: ASSET B010 inventory: lookup counter/trace/selecte
-- 12-11 21:35 `97e2fbd` ravi: CTX-ASSET-B006 observe/done-unreviewed: ASSET B006: 8 asset rows voice/score/crt-fork-choi
-- 12-11 21:35 `9c7eb7c` ravi: CTX-ASSET-B003 observe/done-unreviewed: ASSET B003 asset inventory count/arrow/english/crt
-- 12-11 21:35 `c66914a` ravi: CTX-ASSET-B004 observe/done-unreviewed: ASSET B004 inventory: voice/card/pencil atlases/sh
-- 12-11 21:35 `6977a82` ravi: CTX-ASSET-B038 observe/done-unreviewed: ASSET B038: 14-row inventory cut->glaze/live/MISSI
-- 12-11 21:35 `c638c48` ravi: CTX-ASSET-B002 observe/done-unreviewed: ASSET B002 inventory: 10 sourced rows, open_q0+2 c
-- 12-11 21:35 `5056fc4` ravi: CTX-AUD-B035 observe/done-unreviewed: AUD B035 cut voice 225.48-237.07 5 segments gaps inc
-- 12-11 21:35 `7bdb0a8` ravi: CTX-ASSET-B039 observe/done-unreviewed: ASSET B039 inventory: 11 chips present, carried sp
-- 12-11 21:35 `81fe7c3` ravi: CTX-P-B022 observe/done-unreviewed: P B022 our frames 131.5-139.0 vs cut: ends at question
-- 12-11 21:35 `ea327e8` ravi: CTX-AUD-B025 observe/done-unreviewed: AUD B025 cut speech 150.89-158.08 measured -35/-40dB
-- 12-11 21:35 `4c56b50` ravi: CTX-ASSET-B040 observe/done-unreviewed: ASSET B040 inventory: 6 measured rows, duplicates 
-- 12-11 21:35 `70010a4` ravi: CTX-AUD-B031 observe/done-unreviewed: AUD B031 voice 193.87-195.46 gaps 1.54/1.48 (+43 -16
-- 12-11 21:35 `c03b5fc` ravi: CTX-AUD-B049 observe/done-unreviewed: AUD B049 audio table: take voice/49.wav @307.94 onse
-- 12-11 21:35 `cd53d0f` ravi: CTX-AUD-B050 observe/done-unreviewed: AUD B050 audio/pulse table: speech 317.91-323.49 pau
-- 12-11 21:35 `e50e797` ravi: CTX-AUD-B027 observe/done-unreviewed: AUD B027 cut speech 172.12-174.03 gaps 0.48/0.44 6.3
-- 12-11 21:35 `c804e6c` ravi: CTX-AUD-B029 observe/done-unreviewed: AUD B029 cut voice 177.17-185.21 segments pace pacin
-- 12-11 21:35 `1118293` ravi: CTX-P-B035 observe/done-unreviewed: P B035 render blocked, cut sheet + live JSON rows (+79
-- 12-11 21:35 `2d79405` ravi: CTX-AUD-B023 observe/done-unreviewed: AUD B023 cut scan -35dB speech 137.33-143.78 gaps 1.
-- 12-11 21:35 `0bc9178` ravi: CTX-AUD-B020 observe/done-unreviewed: AUD B020: voice 112.78-119.38 pause 0.76 gaps 0.94/2
+- 12-11 22:04 `111885e` ravi: TX-B072 plan/done-unreviewed: keep: pace 5.39 measured in band, on-picture overlap/origin,
+- 12-11 22:04 `a4b2786` ravi: SKEL-FIX-SETUP plan/done-unreviewed: SPOTCHECK-2155 report + review novelty gate (FIX-2155
+- 12-11 22:03 `c468047` Muse (Ravi): SWEEP-2203 sync/done: push 3 drifted text files (+4 -1 lines AGENTS.md AGENTS.md HQ.json)
+- 12-11 22:03 `388cb97` ravi: TX-B068 plan/done-unreviewed: change: insert homes (17 syl ~3.3s), ALT-ADD-B068 row 5266, 
+- 12-11 22:03 `f8f019e` ravi: RUNTIME-2201 EXECUTE/done: runtime budget: 20:00 cap, 3:00 A/B reserve (Hadi 22:01) (+31 -
+- 12-11 22:03 `2c07178` ravi: TX-B060 plan/done: review (+25 -3 lines 5184.md)
+- 12-11 22:03 `9dafe57` ravi: TX-B064 plan/done-unreviewed: change: pace 4.59->4.92, 'It is part of' -> 'That added hous
+- 12-11 22:03 `c73d1d8` ravi: TX-B062 plan/done-unreviewed: change: sets it apart -> reaches the houseboat, ALT-ADD-B062
+- 12-11 22:02 `f336814` ravi: TX-B036 plan/done: re-review (+11 -9 lines 5160.md)
+- 12-11 22:02 `5e1d26e` ravi: MANIFESTO-2200 execute/done-unreviewed: hourly manifesto (+16 -0 lines 20261211-22.md 5263
+- 12-11 22:02 `f4c68da` ravi: TX-B038 plan/done: re-review (+11 -9 lines 5162.md)
+- 12-11 22:02 `1e1cc9b` ravi: TX-B058 plan/done-unreviewed: keep: pace 4.29 est artefact (cut 5.71 fast, tight gaps), ho
+- 12-11 22:02 `2106f05` ravi: TX-B052 plan/done: review (+27 -3 lines 5176.md)
+- 12-11 22:02 `526eeb9` Muse (Ravi): SWEEP-2201 sync/done: push 2 drifted text files (+166 -168 lines COMPLETENESS.json complet
+- 12-11 22:02 `fdf1ffc` ravi: TX-B060 plan/done-unreviewed: change: a different view -> different properties, pace 4.6->
+- 12-11 22:02 `535682d` ravi: TX-B054 plan/done: review (+27 -3 lines 5178.md)
+- 12-11 22:01 `a8d3324` ravi: TX-B053 plan/done: review (+27 -3 lines 5177.md)
+- 12-11 22:01 `9f80d8c` ravi: CTX-CLK-B031 observe/done: review (+27 -3 lines 1904.md)
+- 12-11 22:01 `a6c8685` ravi: TX-B055 plan/done-unreviewed: change: drop 'in concept space' (ARC-8 not named yet, B079 n
+- 12-11 22:01 `969cafb` ravi: TX-B056 plan/done-unreviewed: change: shafts->all the arrows, pace 4.6->4.9 in band, ALT-A
 
 Recently finished locally:
 
-- 21:40 EXEC-B038-PARITY (B038, done-unreviewed)
-- 21:38 CTX-ASSET-B033 (B033, done-unreviewed)
-- 21:38 CTX-ASSET-B057 (B057, done-unreviewed)
-- 21:38 CTX-CLK-B001 (B001, done-unreviewed)
-- 21:37 CTX-ASSET-B016 (B016, done)
-- 21:37 CTX-ASSET-B056 (B056, done)
-- 21:37 VERIFY-SKEL-b040-045 (SKEL-b040-045, done-unreviewed)
-- 21:37 VERIFY-SKEL-b051-055 (SKEL-b051-055, done-unreviewed)
-- 21:36 CTX-ASSET-B028 (B028, done-unreviewed)
-- 21:36 CTX-ASSET-B030 (B030, done-unreviewed)
+- 22:05 TX-B072 (B072, done)
+- 22:05 TX-B068 (B068, done-unreviewed)
+- 22:05 SKEL-FIX-SETUP (SKEL-b040-109, done-unreviewed)
+- 22:04 TX-B062 (B062, done)
+- 22:04 TX-B064 (B064, done)
+- 22:03 RUNTIME-2201 (ALL, done)
+- 22:03 TX-B052 (B052, done)
+- 22:03 TX-B055 (B055, done)
+- 22:03 TX-B058 (B058, done)
+- 22:03 TX-B060 (B060, done)
 
 ## Cross-project
 

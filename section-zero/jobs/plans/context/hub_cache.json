@@ -1,5 +1,5 @@
 {
- "refreshed": "2026-12-11 21:35 EST",
+ "refreshed": "2026-12-11 22:05 EST",
  "branches": [
   "archer-stage3d",
   "archer-video-study",
@@ -107,14 +107,14 @@
    "msg": "FIX-6R: revert Noema FIX-6 closing-atlas x shift so B020 booklet sits beside the"
   },
   "muse/sz-jobs": {
-   "sha": "8573a28",
-   "date": "2026-12-12T02:35:57Z",
-   "msg": "CTX-W-B065 done-unreviewed primary computer/ plan_ready=no verified=0"
+   "sha": "fb72803",
+   "date": "2026-12-12T03:04:07Z",
+   "msg": "GITQ-MERGE land 5 job commits on moved head d9a5728"
   },
   "muse/sz-dashboard": {
-   "sha": "6e83e46",
-   "date": "2026-12-12T02:29:21Z",
-   "msg": "collector: v27 jobstats attempt throttle (failed live run suppresses retry 10 mi"
+   "sha": "3093df2",
+   "date": "2026-12-12T02:57:54Z",
+   "msg": "page: v17 activity dashes, calm hq-silent/quiet, Noema 6-of-74, TX row, Live edg"
   },
   "muse/sz-plans": {
    "sha": "2428928",
@@ -172,131 +172,131 @@
    "msg": "EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; boat hulls on cut g"
   },
   "muse/sz-next": {
-   "sha": "fa19b6f",
-   "date": "2026-12-12T02:17:18Z",
-   "msg": "SKEL-B102..B109 (batch b102-109, 6 beats): skeleton beat units \u2014 narration, Ravi"
+   "sha": "b03b1e1",
+   "date": "2026-12-12T02:37:31Z",
+   "msg": "EXEC-B038-PARITY execute/done-unreviewed: B038 cut parity J5a/J5b/J6 + J7 ray co"
   }
  },
  "recent_jobs": [
   {
-   "sha": "4ae2486",
-   "date": "2026-12-12T02:35:56Z",
+   "sha": "111885e",
+   "date": "2026-12-12T03:04:54Z",
    "who": "ravi",
-   "msg": "CTX-ASSET-B005 observe/done-unreviewed: ASSET B005 inventory 9 rows no-missing PROPOSED AR"
+   "msg": "TX-B072 plan/done-unreviewed: keep: pace 5.39 measured in band, on-picture overlap/origin,"
   },
   {
-   "sha": "77a4a41",
-   "date": "2026-12-12T02:35:54Z",
+   "sha": "a4b2786",
+   "date": "2026-12-12T03:04:51Z",
    "who": "ravi",
-   "msg": "CTX-ASSET-B010 observe/done-unreviewed: ASSET B010 inventory: lookup counter/trace/selecte"
+   "msg": "SKEL-FIX-SETUP plan/done-unreviewed: SPOTCHECK-2155 report + review novelty gate (FIX-2155"
   },
   {
-   "sha": "97e2fbd",
-   "date": "2026-12-12T02:35:51Z",
-   "who": "ravi",
-   "msg": "CTX-ASSET-B006 observe/done-unreviewed: ASSET B006: 8 asset rows voice/score/crt-fork-choi"
+   "sha": "c468047",
+   "date": "2026-12-12T03:03:58Z",
+   "who": "Muse (Ravi)",
+   "msg": "SWEEP-2203 sync/done: push 3 drifted text files (+4 -1 lines AGENTS.md AGENTS.md HQ.json)"
   },
   {
-   "sha": "9c7eb7c",
-   "date": "2026-12-12T02:35:49Z",
+   "sha": "388cb97",
+   "date": "2026-12-12T03:03:55Z",
    "who": "ravi",
-   "msg": "CTX-ASSET-B003 observe/done-unreviewed: ASSET B003 asset inventory count/arrow/english/crt"
+   "msg": "TX-B068 plan/done-unreviewed: change: insert homes (17 syl ~3.3s), ALT-ADD-B068 row 5266, "
   },
   {
-   "sha": "c66914a",
-   "date": "2026-12-12T02:35:46Z",
+   "sha": "f8f019e",
+   "date": "2026-12-12T03:03:53Z",
    "who": "ravi",
-   "msg": "CTX-ASSET-B004 observe/done-unreviewed: ASSET B004 inventory: voice/card/pencil atlases/sh"
+   "msg": "RUNTIME-2201 EXECUTE/done: runtime budget: 20:00 cap, 3:00 A/B reserve (Hadi 22:01) (+31 -"
   },
   {
-   "sha": "6977a82",
-   "date": "2026-12-12T02:35:43Z",
+   "sha": "2c07178",
+   "date": "2026-12-12T03:03:51Z",
    "who": "ravi",
-   "msg": "CTX-ASSET-B038 observe/done-unreviewed: ASSET B038: 14-row inventory cut->glaze/live/MISSI"
+   "msg": "TX-B060 plan/done: review (+25 -3 lines 5184.md)"
   },
   {
-   "sha": "c638c48",
-   "date": "2026-12-12T02:35:41Z",
+   "sha": "9dafe57",
+   "date": "2026-12-12T03:03:48Z",
    "who": "ravi",
-   "msg": "CTX-ASSET-B002 observe/done-unreviewed: ASSET B002 inventory: 10 sourced rows, open_q0+2 c"
+   "msg": "TX-B064 plan/done-unreviewed: change: pace 4.59->4.92, 'It is part of' -> 'That added hous"
   },
   {
-   "sha": "5056fc4",
-   "date": "2026-12-12T02:35:39Z",
+   "sha": "c73d1d8",
+   "date": "2026-12-12T03:03:01Z",
    "who": "ravi",
-   "msg": "CTX-AUD-B035 observe/done-unreviewed: AUD B035 cut voice 225.48-237.07 5 segments gaps inc"
+   "msg": "TX-B062 plan/done-unreviewed: change: sets it apart -> reaches the houseboat, ALT-ADD-B062"
   },
   {
-   "sha": "7bdb0a8",
-   "date": "2026-12-12T02:35:36Z",
+   "sha": "f336814",
+   "date": "2026-12-12T03:02:59Z",
    "who": "ravi",
-   "msg": "CTX-ASSET-B039 observe/done-unreviewed: ASSET B039 inventory: 11 chips present, carried sp"
+   "msg": "TX-B036 plan/done: re-review (+11 -9 lines 5160.md)"
   },
   {
-   "sha": "81fe7c3",
-   "date": "2026-12-12T02:35:34Z",
+   "sha": "5e1d26e",
+   "date": "2026-12-12T03:02:56Z",
    "who": "ravi",
-   "msg": "CTX-P-B022 observe/done-unreviewed: P B022 our frames 131.5-139.0 vs cut: ends at question"
+   "msg": "MANIFESTO-2200 execute/done-unreviewed: hourly manifesto (+16 -0 lines 20261211-22.md 5263"
   },
   {
-   "sha": "ea327e8",
-   "date": "2026-12-12T02:35:32Z",
+   "sha": "f4c68da",
+   "date": "2026-12-12T03:02:53Z",
    "who": "ravi",
-   "msg": "CTX-AUD-B025 observe/done-unreviewed: AUD B025 cut speech 150.89-158.08 measured -35/-40dB"
+   "msg": "TX-B038 plan/done: re-review (+11 -9 lines 5162.md)"
   },
   {
-   "sha": "4c56b50",
-   "date": "2026-12-12T02:35:30Z",
+   "sha": "1e1cc9b",
+   "date": "2026-12-12T03:02:51Z",
    "who": "ravi",
-   "msg": "CTX-ASSET-B040 observe/done-unreviewed: ASSET B040 inventory: 6 measured rows, duplicates "
+   "msg": "TX-B058 plan/done-unreviewed: keep: pace 4.29 est artefact (cut 5.71 fast, tight gaps), ho"
   },
   {
-   "sha": "70010a4",
-   "date": "2026-12-12T02:35:27Z",
+   "sha": "2106f05",
+   "date": "2026-12-12T03:02:48Z",
    "who": "ravi",
-   "msg": "CTX-AUD-B031 observe/done-unreviewed: AUD B031 voice 193.87-195.46 gaps 1.54/1.48 (+43 -16"
+   "msg": "TX-B052 plan/done: review (+27 -3 lines 5176.md)"
   },
   {
-   "sha": "c03b5fc",
-   "date": "2026-12-12T02:35:25Z",
-   "who": "ravi",
-   "msg": "CTX-AUD-B049 observe/done-unreviewed: AUD B049 audio table: take voice/49.wav @307.94 onse"
+   "sha": "526eeb9",
+   "date": "2026-12-12T03:02:07Z",
+   "who": "Muse (Ravi)",
+   "msg": "SWEEP-2201 sync/done: push 2 drifted text files (+166 -168 lines COMPLETENESS.json complet"
   },
   {
-   "sha": "cd53d0f",
-   "date": "2026-12-12T02:35:23Z",
+   "sha": "fdf1ffc",
+   "date": "2026-12-12T03:02:03Z",
    "who": "ravi",
-   "msg": "CTX-AUD-B050 observe/done-unreviewed: AUD B050 audio/pulse table: speech 317.91-323.49 pau"
+   "msg": "TX-B060 plan/done-unreviewed: change: a different view -> different properties, pace 4.6->"
   },
   {
-   "sha": "e50e797",
-   "date": "2026-12-12T02:35:21Z",
+   "sha": "535682d",
+   "date": "2026-12-12T03:02:01Z",
    "who": "ravi",
-   "msg": "CTX-AUD-B027 observe/done-unreviewed: AUD B027 cut speech 172.12-174.03 gaps 0.48/0.44 6.3"
+   "msg": "TX-B054 plan/done: review (+27 -3 lines 5178.md)"
   },
   {
-   "sha": "c804e6c",
-   "date": "2026-12-12T02:35:19Z",
+   "sha": "a8d3324",
+   "date": "2026-12-12T03:01:58Z",
    "who": "ravi",
-   "msg": "CTX-AUD-B029 observe/done-unreviewed: AUD B029 cut voice 177.17-185.21 segments pace pacin"
+   "msg": "TX-B053 plan/done: review (+27 -3 lines 5177.md)"
   },
   {
-   "sha": "1118293",
-   "date": "2026-12-12T02:35:17Z",
+   "sha": "9f80d8c",
+   "date": "2026-12-12T03:01:55Z",
    "who": "ravi",
-   "msg": "CTX-P-B035 observe/done-unreviewed: P B035 render blocked, cut sheet + live JSON rows (+79"
+   "msg": "CTX-CLK-B031 observe/done: review (+27 -3 lines 1904.md)"
   },
   {
-   "sha": "2d79405",
-   "date": "2026-12-12T02:35:15Z",
+   "sha": "a6c8685",
+   "date": "2026-12-12T03:01:53Z",
    "who": "ravi",
-   "msg": "CTX-AUD-B023 observe/done-unreviewed: AUD B023 cut scan -35dB speech 137.33-143.78 gaps 1."
+   "msg": "TX-B055 plan/done-unreviewed: change: drop 'in concept space' (ARC-8 not named yet, B079 n"
   },
   {
-   "sha": "0bc9178",
-   "date": "2026-12-12T02:35:13Z",
+   "sha": "969cafb",
+   "date": "2026-12-12T03:01:50Z",
    "who": "ravi",
-   "msg": "CTX-AUD-B020 observe/done-unreviewed: AUD B020: voice 112.78-119.38 pause 0.76 gaps 0.94/2"
+   "msg": "TX-B056 plan/done-unreviewed: change: shafts->all the arrows, pace 4.6->4.9 in band, ALT-A"
   }
  ],
  "merge": {
@@ -364,9 +364,9 @@
   "muse/section-zero-polish": "cc698c665ce9fb0e890782b1ad72985abbbe4615",
   "muse/sz-beat-B036-parity": "20f0e19eeae61a182104c28c09d9818be578359a",
   "muse/sz-beat-B040": "6bcf6c53821f6d8b33548829302d1c60496d7f54",
-  "muse/sz-dashboard": "6e83e462c38b1cc27ea9a1eb5febe8a68666fef5",
-  "muse/sz-jobs": "8573a28e64287879e1495d855cd20fe9ddb47f9d",
-  "muse/sz-next": "fa19b6f831b8ad049585bb9f6d91e8c2a007d4fe",
+  "muse/sz-dashboard": "3093df28985dc1a7de1858f0e6d520c3bf148727",
+  "muse/sz-jobs": "fb72803bb6c47d1d5645cdc5a4aa10233f504e9f",
+  "muse/sz-next": "b03b1e11c2ad754268acdd8da6ea634d56982e4b",
   "muse/sz-noema-ctx": "8c45088e6d3adb586cbafd8ec97533e49eb9f344",
   "quadrillion/november-2026": "fcb30c5dfc950e0d566187737e9d0c7ba79f42b3",
   "quadrillion/rack-replay-dialogue": "011d63afe41f7a08af8a3e47cf94846c3034843f",
@@ -451,5 +451,5 @@
   "wordanim/eo-trailer-v2": "d53f790b5edb25d3ed157dfa03221c7b322a8b4d",
   "wordanim/intro-v3": "b6d8eb34f6a77f0aeaf9dac368192517fbe29861"
  },
- "calls": 9
+ "calls": 5
 }
