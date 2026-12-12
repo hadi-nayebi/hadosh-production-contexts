@@ -1,5 +1,5 @@
-# LAYER-B055-2 rejected 2026-12-12 15:41:50 EST
-entry_hash: 2b2fdc2a521c
+# LAYER-B055-2 rejected 2026-12-12 16:02:39 EST
+entry_hash: 3cec3e00fda5
 
 - validator errors 0 -> 6 with the fragment
 

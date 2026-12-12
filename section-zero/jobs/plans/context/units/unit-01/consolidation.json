@@ -2,7 +2,7 @@
  "unit": "unit-01",
  "version": "v7",
  "eta_final_est": "on Hadi approval",
- "eta_note": "open: fresh check v7 (look issues), cross-check of merged PDF",
+ "eta_note": "open: Hadi approval only",
  "items": [
   {
    "id": "frames",
@@ -44,21 +44,21 @@
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
    "done": 1.0,
-   "evidence": "v7: P01 P02 P03 P05 P06 P09 P12 P13 redone from frames (changelog_v7.txt); fresh_check_v7.md pending, look issues not yet cleared"
+   "evidence": "v7: grade_v7.py colour-matches P01-P13 to their own frames + screen/book/card from the frame in light comic style; P02 base v6 (no ivy); fresh_check_v7b.md"
   },
   {
    "id": "collage",
    "label": "Final pages as a real comic collage",
    "weight": 10,
-   "done": 0.5,
-   "evidence": "v6 PDF unit-01-storyboard-v6.pdf 15:07 exists; v7 PDF NOT built yet (8 panels redone, fresh_check_v7 pending) \u2014 Reviews REV-1543 fix row UPDF-V7-PDF-1543"
+   "done": 1.0,
+   "evidence": "v7 PDF built as comic collage (collage.py): 4 collage storyboard pages, panel strips (number, beat, spoken a-b, frame t) on every panel incl. P14 B009 (cross_check_v7 FAIL 1 fixed); page-1 overflow fixed (FAIL 2/3); appendix 0.76 s (FAIL 4)"
   },
   {
    "id": "noema",
-   "label": "Cross-check of the merged PDF",
+   "label": "Cross-check of merged PDF",
    "weight": 5,
-   "done": 0.6,
-   "evidence": "merge_v4.md: 4 items merged from Noema v2 (lettering, keywords, B001 split, cloud/colour+cites); her review of the merged PDF still owed; n-483/n-487 (P5 weakest, cursor-blink 'listening') folded as film proposal, credited; r-128 15:08 EST asks panel-by-panel review + 2 film questions in noema_review_v6.md by 16:00 EST"
+   "done": 1.0,
+   "evidence": "noema_review_v6.md (Noema, row 7411, received 15:47 EST): 14/14 CONFIRMED, 0 content issues, style fixes listed (all done in v7), P5 cursor-blink = her film proposal for after approval; plus independent second cross-check comic_test/v7/cross_check_v7.md (words, clock, panels pass; 4 layout FAILs fixed in v7)"
   },
   {
    "id": "b007",
@@ -75,5 +75,5 @@
    "evidence": "Hadi approval = the last 1% (Hadi 15:33)"
   }
  ],
- "cover_note": "Scene = live for B001\u2013B008: PROVEN (fragment blobs identical; HASH_PROOF.md)  \u00b7  all times = screen clock"
+ "cover_note": "Scene = live for B001\u2013B008: PROVEN (HASH_PROOF.md)  \u00b7  all times = screen clock  \u00b7  Noema review folded in (15:47)"
 }

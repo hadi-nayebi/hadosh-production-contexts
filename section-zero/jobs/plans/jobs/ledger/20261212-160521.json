@@ -1,0 +1,157 @@
+[
+ {
+  "job_id": "LAYER-B086-1",
+  "author": "ravi",
+  "files": [
+   "context/B086.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B086.md": [
+    105190,
+    105190
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "b086-void computer void under B086, B085>B086 seam seamless; stage queue 1797109311356-LAYER-B086-1, blob 8306cc08->e064cfa0, validator 0 errors, corner luma 5.345 constant",
+  "enqueued_at": 1797109330.6792402
+ },
+ {
+  "job_id": "LAYER-B048-3",
+  "author": "ravi",
+  "files": [
+   "context/B048.md",
+   "jobs/ctx/3165.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B048.md": [
+    43322,
+    43999
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "blocked",
+  "what": "blocked: B048 camera turn needs b036 space camera keys (b036-040.json, off-limits) + CRT mesh/room-extension from LAYER-B048-2; no JSON change",
+  "enqueued_at": 1797109348.5760717
+ },
+ {
+  "job_id": "MANIFESTO-1600",
+  "author": "ravi",
+  "files": [
+   "context/B013.md",
+   "context/B020.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/7573.md",
+   "manifesto/20261212-16.md"
+  ],
+  "lines_added": 99,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B013.md": [
+    19821,
+    20333
+   ],
+   "B020.md": [
+    24476,
+    25084
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797109450.7661002
+ },
+ {
+  "job_id": "LAYER-B068-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3283.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797109480.855328
+ },
+ {
+  "job_id": "LAYER-B078-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3337.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797109483.058024
+ },
+ {
+  "job_id": "GAPCLOSE-B065-HINGE-0650",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/6239.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done: review: effective yes",
+  "enqueued_at": 1797109485.362121
+ },
+ {
+  "job_id": "SYNC-MERGE-1605",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3158.md",
+   "jobs/ctx/3211.md",
+   "jobs/ctx/3212.md",
+   "jobs/ctx/3349.md",
+   "jobs/ctx/3367.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1605",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/comic_test/v7/fresh_check_v7b.md",
+   "context/units/unit-01/consolidation.json",
+   "hq/CORE_RULES.md",
+   "stage_inbox/_rejected/LAYER-B055-2.md"
+  ],
+  "lines_added": 131,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "fresh_check_v7b.md": [
+    0,
+    8661
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

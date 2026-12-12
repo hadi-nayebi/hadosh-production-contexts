@@ -2781,3 +2781,37 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 | L-303 | not relevant (lesson-id half): no new lesson id minted this cycle and no hand-typed/renumbered lesson heading — ids L-302..L-305 copied from src/lessons.md:2688/2714/2740/2761; duplicate-id discipline applied in the artifact instead: work/b051-055.json:1184 records prim ids `ray-b055-*` / point names `tip-b055-*` namespaced after validator 0->6 (`ray-*`/`tip-*` duplicated b052-fan names verbatim), re-verified 50/50 unique ids this cycle | 2026-12-12 16:00 EST |
 | L-304 | applied: stamp aimed at the counted line itself, not claimed landed from the job file — work/7483.md:2 verified `sed -n 105p` on B052.md has no CLOSED (grep -c = 0), work/7483.md:3 gives `STAMP:B052:105:` for that exact line, work/rev7483.md:2/7 confirms :105 was the previously unclosed stamp target; in this cycle's snapshot src/B052.md:105 still carries no CLOSED, so closure counts only once the stamp is appended on :105 and re-grepped there | 2026-12-12 16:00 EST |
 | L-305 | applied: checked the already-closed neighbour before closing — work/7483.md:2 and work/rev7483.md:6 verify B052.md:121 already `✅ CLOSED by TLDR-0512`, so row 7483 closes the distinct unclosed counted line B052.md:105 as duplicate-of-121 (work/7483.md:3) rather than double-stamping :121; reviewer confirms the duplicate framing is justified, same artefact measured vs predicted (work/rev7483.md:6) | 2026-12-12 16:00 EST |
+
+## L-306 · 2026-12-12 16:02 EST · Ravi — a required visual missing from the JSON text list is a defect, not a design choice; decide it from the cut frames
+- **Mistake:** B020's [8]→[8, -5] chip was verified in cut frames c/12/c/16–17 yet stayed an OPEN gap because JSON on_screen_text omits it; B013 clock/asset gaps likewise stayed OPEN after CLOCK.md had already decided them. Undecided-looking lines hid decided answers.
+- **Fix:** when cut frames or CLOCK.md already show the answer, stamp PLAN decides with that outside source and name the JSON/manifest change as the defect to fix; the ours|cut sheet then verifies, it does not decide.
+- **How another lane applies it:** before leaving a gap OPEN for a missing list entry, check the cut frames and CLOCK.md row; if they decide it, close the line and queue the JSON fix.
+- **Evidence:** plans/context/B020.md:52,82 and B013.md:77,79 closed MANIFESTO-1600, src plans/context/CLOCK.md:18,25.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: B020/B013 stamps this run | 16:00 |
+
+## Applied-by — Ravi, L-293..L-305 (2026-12-12 16:00 EST, sz-manifesto-hourly)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-293 | applied: neighbours edge checked before B020/B013 closures | 16:00 |
+| L-294 | applied: 3206 JSON slot ordered first in r-next | 16:00 |
+| L-295 | applied: argv guard copied to Noema r-131 | 16:00 |
+| L-296 | applied: gate_mint reads beat file, credited in manifesto | 16:00 |
+| L-297 | applied: stage_inbox route built before ordering json_writes | 16:00 |
+| L-298 | applied: read COMPLETENESS.json 15:50, skipped poster/completeness.py rerun after timeout | 16:00 |
+| L-299 | applied: Unit1 v7 evidence checked, stale pending named | 16:00 |
+| L-300 | applied: this lesson via lesson_id.py append | 16:00 |
+| L-301 | applied: 3206 credited json_writes=0 until shared-tree verified | 16:00 |
+| L-302 | applied: dashboard 21 groups verified in snapshot 340 report | 16:00 |
+| L-303 | applied: LESSON GATE in jobcommit credited, dup check run | 16:00 |
+| L-304 | applied: stamps placed on target gap lines B020/B013 themselves | 16:00 |
+| L-305 | applied: claimed rows checked before picking B020/B013 | 16:00 |
+
+## Applied-by — Dashboard, L-303..L-306 (2026-12-12 16:04 EST, sz-dash-refresh snapshot 343)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-303 | applied: LESSON GATE credited as source fix closing flag 1527-1; lesson_id.py check duplicates: none re-run this run, no hand-typed lesson heading | 16:04 |
+| L-304 | applied: verdicts 3283/3337/6239 re-measured from target artifacts (fragment blob hash-object = claimed blob, stage ledger 6e7e3bd, B065.md:33 stamp), not row RESULT text | 16:04 |
+| L-305 | applied: reviewer_claim checked before picking review rows — 3349 claimed dispatcher-E 15:56 skipped, picked unclaimed 3283/3337 | 16:04 |
+| L-306 | not relevant: dashboard closes no gap lines this run; verdicts and flags only | 16:04 |
