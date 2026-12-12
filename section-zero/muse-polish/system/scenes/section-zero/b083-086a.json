@@ -76,6 +76,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b085-void",
+      "why": "shared computer-void space under B085 language-space zoom/dim, replacing skeleton black (LAYER-B085-1; plans/context/B085.md:323 void-plate row + plans/context/b081-085.style.md:6 void-plate background, not beige)"
+     },
+     {
       "layer": "skel-cap-b085",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -233,6 +237,44 @@
      571.301406
     ],
     "why": "LAYER-B084-1 (row 3403): computer void under B084, replacing skeleton black with the settled inside-computer space and closing the B083>B084 void->black seam left by LAYER-B083-1. Sources: plans/context/B084.md:101 style cite (b081-085.style.md collection sheet: void plate) and B084.md:33-38 PICTURE (12 language local charts fanning out in language space, ARC-12); plans/context/b081-085.style.md:6 background row (inside-computer void plate, NOT beige stage; render.py loads Computer-void-start.png, every frame starts from that void copy) + rule 1 at b081-085.style.md:20 (void plate everywhere for B083-B085, beige prototype only). Precedent b077-void/b080-void/b081-void/b083-void: asset computer-void, full-frame box [0,0,1280,720], identical grade matrix, inserted after skel-black-b083-086a (here directly after b083-void) and before caption cards. time = film [567.939906, 573.434739] - 2.133333 (root picture clock) = [565.806573, 571.301406]: beat B084 start to skel-cap-b084 card end (beat end 573.184739 + 0.25 s card overrun), so the card does not step void->black under itself; void starts 0.25 s before the B084 card, under the B083 card tail and overlapping the identical b083-void plate, so no black flash at B083>B084; at B084>B085 the void ends exactly as skel-cap-b085 starts (571.301406), stepping to B085's still-black skeleton until LAYER-B085-1. Charts/arrows/surface/glow/labels are later LAYER jobs; no camera, wording, timing or audio change."
+   },
+   {
+    "id": "b085-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     571.051406,
+     577.597927
+    ],
+    "why": "LAYER-B085-1 (row 3409, taken from Noema): computer void under B085, replacing skeleton black with the settled inside-computer space and closing the B084>B085 void->black seam left by LAYER-B084-1. Sources: plans/context/B085.md:323 void-plate row (assets/computer/void.png, registered computer-void at b046-050.json:278-280, stage 4 inside-computer void, render.py:17-19,110 void.copy() every frame, PRESENT as file but NOT referenced by B085) and B085.md:73 style cite + B085.md:220 brightness (no splice jump at either B085 boundary in the cut); plans/context/b081-085.style.md:6 background row (inside-computer void plate, NOT beige stage; render.py loads Computer-void-start.png, every frame starts from that void copy) + rule 1 at b081-085.style.md:20 (void plate everywhere for B083-B085, beige prototype only). Precedent b077-void/b080-void/b081-void/b083-void/b084-void: asset computer-void, full-frame box [0,0,1280,720], identical grade matrix, inserted after skel-black-b083-086a (here directly after b084-void) and before caption cards. time = film [573.184739, 579.731260] - 2.133333 (root picture clock) = [571.051406, 577.597927]: beat B085 start to skel-cap-b085 card end (beat end 579.481260 + 0.25 s card overrun), so the card does not step void->black under itself; void starts 0.25 s before the B085 card, under the B084 card tail and overlapping the identical b084-void plate (ends 571.301406), so no black flash at B084>B085; at B085>B086 the void ends exactly as skel-cap-b086 starts (577.597927), stepping to B086's still-black skeleton until LAYER-B086-1. Charts/arrows/surface/glow/labels are later LAYER jobs; no camera, wording, timing or audio change."
    },
    {
     "id": "skel-cap-b083",
