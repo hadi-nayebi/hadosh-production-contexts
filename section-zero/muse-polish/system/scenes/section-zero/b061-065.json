@@ -82,7 +82,7 @@
    "id": "B064",
    "unit": "U05",
    "start": 418.418561,
-   "end": 428.289,
+   "end": 425.821269,
    "arc": "ARC-8",
    "written": {
     "narration": "That step points toward the idea of a house. It is part of what makes the houseboat a boat you can live on."
@@ -106,8 +106,8 @@
   {
    "id": "B065",
    "unit": "U05",
-   "start": 428.289,
-   "end": 434.309,
+   "start": 425.821269,
+   "end": 432.803582,
    "arc": "ARC-9",
    "written": {
     "narration": "As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average."
@@ -143,7 +143,7 @@
     ],
     "time": [
      393.60952,
-     432.175667
+     430.670249
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -207,7 +207,7 @@
     ],
     "time": [
      416.285228,
-     426.155667
+     423.687936
     ],
     "why": "SKEL-B064: caption card = the approved words, on black, until picture layers land."
    },
@@ -222,8 +222,8 @@
      720
     ],
     "time": [
-     426.155667,
-     432.175667
+     423.687936,
+     430.670249
     ],
     "why": "SKEL-B065: caption card = the approved words, on black, until picture layers land."
    }
@@ -272,8 +272,8 @@
   },
   "ravi-b065": {
    "src": "assets/audio/voice/placeholder-ravi/B065_ravi.wav",
-   "sha256": "d2846cf97f76d26d254535c8ff0e795ab16193d90796dffd4914a06f830f70a6",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B065 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "94acb18573c16a49e48b74ef061698d45cccc3ab2650b2a1cc83ccf1dda2225d",
+   "note": "Ravi TTS placeholder, re-take SKEL-FIX-B065 2026-12-11 (tts speak --speed 104, words == final_script B065 exactly, ASR-checked; trimmed -50 dB, loudnorm two-pass I=-20.6 TP=-1.5, -20.60 LUFS, peak -1.6 dBFS, 48 kHz s24 mono, 6.493125 s; 28 syl / 5.504246 s speech = 5.09 syl/s at -35 dB, 4.82 at -40 dB; old take 6.12 syl/s out of band; never time-stretched, no fal/clone). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b065": {
    "src": "assets/skeleton/captions/B065.png",
@@ -347,11 +347,11 @@
     "id": "voice-b065",
     "asset": "ravi-b065",
     "time": [
-     428.539,
-     434.108792
+     426.071269,
+     432.564394
     ],
     "gain": 0.891,
-    "why": "B065 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B065 line, Ravi placeholder SKEL-FIX-B065: onset = B064 speech end 425.421269 + 0.650 gap; new Ravi TTS take of the same words (speed 104, lead 0), pace 5.09 syl/s speech-only at -35 dB (4.82 at -40), clip start = beat start + 0.25. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b065",

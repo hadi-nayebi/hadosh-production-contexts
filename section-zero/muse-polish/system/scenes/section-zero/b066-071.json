@@ -6,7 +6,7 @@
   {
    "id": "B066",
    "unit": "U05",
-   "start": 434.309,
+   "start": 432.803582,
    "end": 441.039,
    "arc": "ARC-9",
    "written": {
@@ -117,7 +117,7 @@
      720
     ],
     "time": [
-     432.175667,
+     430.670249,
      455.907667
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
@@ -133,7 +133,7 @@
      720
     ],
     "time": [
-     432.175667,
+     430.670249,
      438.905667
     ],
     "why": "SKEL-B066: caption card = the approved words, on black, until picture layers land."
@@ -236,11 +236,11 @@
     "id": "voice-b066",
     "asset": "ravi-b066",
     "time": [
-     434.559,
-     440.838875
+     433.053582,
+     439.333457
     ],
     "gain": 0.891,
-    "why": "B066 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B066 line, Ravi placeholder SKEL-FIX-B066: onset = B065 speech end 432.564394 + 0.650 gap (clip lead 0.160812 at -35dB, d=0.05; take unchanged, pace 5.17 syl/s speech-only in band, 4.85 at -40dB). Clip start = beat start + 0.25. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b066",

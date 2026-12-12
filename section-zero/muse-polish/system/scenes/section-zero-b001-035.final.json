@@ -2239,7 +2239,8 @@
    "section-zero/alt-b064.json#/variants",
    "section-zero/alt-b066.json#/variants",
    "section-zero/alt-b060.json#/variants",
-   "section-zero/alt-b068.json#/variants"
+   "section-zero/alt-b068.json#/variants",
+   "section-zero/alt-b074.json#/variants"
   ]
  },
  "provenance": "Props, poses and motion converted from ChatGPT 1D-Approved timeline.json (read as data); clocks measured against the review cut; crt-llm, curl-arrow authored by Muse to match the cut. Edit round 2026-12-09: tidied to one entry per prop (tools/tidy_scene.py), bounce signals, Blender curl arrow, room/table split (tools/make_room_table.py). Numbers clock straightened 2026-12-09 (approved by Hadi 2026-12-09 21:49): bent 7-knot clock replaced by one straight run [0,0]->[2.9333,3.4]; nothing else changed. Batch 5 (B021-B025, 2026-12-10): tilt stills from ChatGPT Ceramic-Direction (registered views, read as data), motor yacht from 3D-continuation, runabout and shadows from the ceramic atlas; plane marks, tags and every time measured on the review cut (tools/data_b021_025_measured.json, tools/assemble_b021_025.py). The Dec-3-evening 2D revision that the cut shows has no editable package (MP4 only), so its layout was re-authored from measurements. Batch 6 (B026-B030, 2026-12-10): kayak and shadows from the ceramic atlas, canoe = ChatGPT's tilt-end canoe still cropped to the hull, take 30 from Cost-and-Phrase-Source; arrows, rings, projection lines, moves and every time measured on the review cut (tools/measure_b026_030.py -> tools/data_b026_030_measured.json, tools/assemble_b026_030.py). Batch 7 (B031-B035, 2026-12-10): the chip word map has no package art, so the 14 chips are STAND-IN crops of the review cut; rays, pins, leaders, capsules, coloured rays, guides, flash, print frame and every time measured on the review cut (tools/measure_b031_035.py -> tools/data_b031_035_measured.json, tools/assemble_b031_035.py); the print shows the system's own frame 6258 (tools/snapshot_b031_035.py). | final round: tools/final_round_fixes.py (motion/defect fixes, see section-zero-b001-035.final.NOTES.md) Final round 2026-12-10: motion/defect fixes (tools/final_round_fixes.py), then remade image assets, clean per-line voice + real score, B007 final take with a root clock (+2.145 s), snapshot from the final scene (tools/integrate_final.py).",
@@ -9586,7 +9587,8 @@
    "section-zero/alt-b064.json#/assets",
    "section-zero/alt-b066.json#/assets",
    "section-zero/alt-b060.json#/assets",
-   "section-zero/alt-b068.json#/assets"
+   "section-zero/alt-b068.json#/assets",
+   "section-zero/alt-b074.json#/assets"
   ],
   "workshop-score-analysis": {
    "src": "assets/audio/score/workshop-score.analysis.json",

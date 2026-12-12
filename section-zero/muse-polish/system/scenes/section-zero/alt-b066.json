@@ -1,6 +1,7 @@
 {
  "_readme": [
-  "A/B variants for B066 (ALT-ADD-B066 row 5267, Hadi 2026-12-11 21:29/22:23: countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage queue 2026-12-11: fork/rejoin re-pinned to current staging clock (B066 start 434.309 / B067 start 441.039 in staging b066-071 fragment, was prep scene times 436.612/443.612, delta -2.303 s); option B beat unit U05 from that skeleton beat; slot 6.730 s, option b length 7.10 s (+0.37 s rejoin shift if B picked, default A +0)."
+  "A/B variants for B066 (ALT-ADD-B066 row 5267, Hadi 2026-12-11 21:29/22:23: countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage queue 2026-12-11: fork/rejoin re-pinned to current staging clock (B066 start 434.309 / B067 start 441.039 in staging b066-071 fragment, was prep scene times 436.612/443.612, delta -2.303 s); option B beat unit U05 from that skeleton beat; slot 6.730 s, option b length 7.10 s (+0.37 s rejoin shift if B picked, default A +0).",
+  "SKEL-FIX-B066: fork re-pinned 434.309 -> 432.803582 (= new B066 start; B065 speech end 432.564394 + 0.650 gap - lead 0.160812 - 0.25); rejoin 441.039 unchanged (B067 start unchanged)."
  ],
  "assets": {
   "alt-b066-b-cap": {
@@ -18,7 +19,7 @@
   "alt-b066": {
    "decided": null,
    "default": "a",
-   "fork": 434.309,
+   "fork": 432.803582,
    "fork_beat": "B066",
    "job": "ALT-ADD-B066",
    "options": [
