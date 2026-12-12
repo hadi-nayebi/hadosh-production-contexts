@@ -1,6 +1,7 @@
 {
  "_readme": [
-  "b040-045: B040 held parity transplant (EXEC-B040-REPLACE-SKEL); B041 settled-flower still hold (EXEC-B041, PLN-B041); B042-B045 SKELETON beats (caption card on black, placeholders)."
+  "b040-045: B040 held parity transplant (EXEC-B040-REPLACE-SKEL); B041 settled-flower still hold (EXEC-B041, PLN-B041); B042-B045 SKELETON beats (caption card on black, placeholders).",
+  "EXEC-B042 (PLN-B042, ARC-4): B042 skeleton caption/black removed; selection state lives on b039-map prims in b036-040.json, end state holds into B043."
  ],
  "beats": [
   {
@@ -72,18 +73,22 @@
    "visual": {
     "layers": [
      {
-      "layer": "skel-cap-b042",
-      "why": "skeleton caption card on black (placeholder)"
+      "layer": "b039-map",
+      "why": "EXEC-B042 J1-J6 (PLN-B042 D1-D8, ARC-4): settled 13-ray flower, fixed camera; one focus ease film 284.07->284.75 dims non-pair rays to 0.26/tags to 0.30, houseboat+cutter rays to green (32,95,77) 1.5x, active light-green Regular plates crossfade; tip rings peak houseboat 284.44 / cutter 285.62 (onset-20ms); 13 rays+13 tags throughout, no boat picture under tags"
+     },
+     {
+      "layer": "print-b040",
+      "why": "EXEC-B042 J1/D5: keepsake card departs film 283.41->283.94, gone before the pair is named"
      }
     ]
    },
-   "skeleton": {
-    "job": "SKEL-B042",
-    "context": "plans/context/B042.md",
-    "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B042-1..5 (background/space, main assets, camera, pulses, pace check)"
-   }
+   "built": {
+    "job": "EXEC-B042",
+    "source": "plans/plan/PLN-B042.md (reviewed plan, row 5432)",
+    "maturity": "parity-selection",
+    "next": "VERIFY-B042 measured 0.5s sheet vs cut + sync census; R1 render owed if blocked; B043 strip next, end state holds"
+   },
+   "_why": "EXEC-B042: voice/caption/music untouched (Ravi take 4.96 syl/s, gap-in 0.652 deliberate, PLN-B042 D7); V=284.07 H=284.46 C=285.64 measured on placed clip"
   },
   {
    "id": "B043",
@@ -164,7 +169,7 @@
  "nodes": {
   "film": [
    {
-    "id": "skel-black-b042-045",
+    "id": "skel-black-b043-045",
     "type": "image",
     "asset": "skel-black",
     "box": [
@@ -174,26 +179,10 @@
      720
     ],
     "time": [
-     281.866667,
+     284.532667,
      299.26625
     ],
-    "why": "skeleton black for B042-B045 only; B040 held parity (EXEC-B040-REPLACE-SKEL), B041 settled-flower still hold (EXEC-B041 J1, PLN-B041 D1: no sweep/dim/rings, cut is a pure still)"
-   },
-   {
-    "id": "skel-cap-b042",
-    "type": "image",
-    "asset": "skel-cap-b042",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     281.866667,
-     284.532667
-    ],
-    "why": "SKEL-B042: caption card = the approved words, on black, until picture layers land."
+    "why": "skeleton black for B043-B045 only; B042 selection state on the settled flower (EXEC-B042 J1, PLN-B042 D5/D6)"
    },
    {
     "id": "skel-cap-b043",
@@ -264,11 +253,6 @@
    "src": "assets/audio/voice/placeholder-ravi/B042_ravi.wav",
    "sha256": "67216198f1f8a7058950dd842aeec4046e3153f928dbf01d82a7535bd5cbd585",
    "note": "Ravi TTS placeholder (SKEL-FIX-B042 2026-12-11: new take speed 124, words == final_script B042 exactly, not time-stretched; pace 4.96 syl/s, -20.2 LUFS). One-for-one swap when the Hadi clone take of this wording exists."
-  },
-  "skel-cap-b042": {
-   "src": "assets/skeleton/captions/B042.png",
-   "sha256": "1610b9f28a1a5428280670b4e09f6bc52e7af882128684d6576b6bcc04652fdb",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
   },
   "ravi-b043": {
    "src": "assets/audio/voice/placeholder-ravi/B043_ravi.wav",

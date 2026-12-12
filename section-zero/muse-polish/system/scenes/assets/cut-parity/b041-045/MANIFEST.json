@@ -124,6 +124,34 @@
     150
    ],
    "sha256": "20cce0275dc66f7ec1b173748c7de42df667693a3c134f84ffd8b7267e065d1e"
+  },
+  {
+   "file": "chip_cutter_active.png",
+   "size_px": [
+    372,
+    150
+   ],
+   "sha256": "1cbae987b1eb4060dbe672cd6fd83fd62bcd5cc90d7238146d000675c6f2ee64"
+  },
+  {
+   "file": "chip_houseboat_active.png",
+   "size_px": [
+    582,
+    150
+   ],
+   "sha256": "403cf925f860314823002f98ee357d7596b8ff913d0b313c870790c4fb1a6b85"
   }
- ]
+ ],
+ "active_fill": [
+  171,
+  201,
+  169
+ ],
+ "active_text": [
+  39,
+  59,
+  51
+ ],
+ "active_contrast": 6.63,
+ "active_why": "EXEC-B042 A1 (PLN-B042 D4): cut active plate sampled at full focus 273.5 = (171,201,169) light green/dark text, NOT flower.py code teal (25,77,76)/cream; measured value keyed per D4 (>10/255 diff). Regular cap34 same canvas as cream set."
 }

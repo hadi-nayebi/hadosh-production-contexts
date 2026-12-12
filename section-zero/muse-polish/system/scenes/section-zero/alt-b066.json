@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B066 (ALT-ADD-B066 row 5267, Hadi 2026-12-11 21:29/22:23: countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage queue 2026-12-11: fork/rejoin re-pinned to current staging clock (B066 start 434.309 / B067 start 441.039 in staging b066-071 fragment, was prep scene times 436.612/443.612, delta -2.303 s); option B beat unit U05 from that skeleton beat; slot 6.730 s, option b length 7.10 s (+0.37 s rejoin shift if B picked, default A +0)."
+ ],
+ "assets": {
+  "alt-b066-b-cap": {
+   "note": "A/B option caption card on black, header version B (skeleton placeholder; final render has no burned captions)",
+   "sha256": "c5814dd3f864c28c3c7b98bffc212b62ba5dfa493cb1135328fb43c994abf42d",
+   "src": "assets/alt/captions/B066-b.png"
+  },
+  "alt-b066-b-voice": {
+   "note": "Ravi TTS draft for A/B (tts speak --speed 110, words exactly as option narration, never fal, not time-stretched; recount 30 syl (18+12) / 5.64 s speech-only = 5.32 syl/s, band 4.8-5.4, -40 dB cross-check 5.88 s = 5.10 syl/s; 10 ms RMS -35 dBFS, pauses 0.64-0.76 + 3.28-3.62 + 4.95-5.07 + 6.26-6.47 excluded, speech span 0.09-6.52 s; trimmed 0.00-6.65 s, gain +1.9 dB, 48 kHz mono 24-bit, 6.650 s, speech RMS -19.89 dBFS, peak -2.07 dBFS). Speeds 105/107 measured 4.78/4.72 and 108/112 measured 5.43/5.84, rejected. Clone swap B066-b_hadi.wav only if Hadi approves wording as final.",
+   "sha256": "bbca83e8b14ccfe6ac5034f8dc858509f74856279ee25251b8c4f4175feddb78",
+   "src": "assets/audio/voice/alt/B066-b_ravi.wav"
+  }
+ },
+ "variants": {
+  "alt-b066": {
+   "decided": null,
+   "default": "a",
+   "fork": 434.309,
+   "fork_beat": "B066",
+   "job": "ALT-ADD-B066",
+   "options": [
+    {
+     "beats": [
+      "B066"
+     ],
+     "id": "a",
+     "inline": true,
+     "label": "A · now",
+     "why": "The current film: B066 as built (skeleton on muse/sz-next), OLD wording stays default, never silently replaced. OLD recount 28 syl (16+12) / 6.1 s speech = 4.59 syl/s, below band 4.8-5.4 (context/B066.md ## TX)."
+    },
+    {
+     "audio": [
+      {
+       "asset": "alt-b066-b-voice",
+       "gain": 0.891,
+       "id": "voice-alt-b066-b",
+       "time": [
+        0.25,
+        6.9
+       ],
+       "voices": {
+        "hadi": null,
+        "previous": null,
+        "ravi": "alt-b066-b-voice"
+       },
+       "why": "this option's line, 0.25 s lead, -1 dB gain"
+      }
+     ],
+     "beats": [
+      {
+       "arc": "ARC-9",
+       "audio": {
+        "pace_syll_s": 5.32,
+        "voice": "voice-alt-b066-b"
+       },
+       "end": 7.1,
+       "id": "B066",
+       "start": 0,
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b066-b-black"
+         },
+         {
+          "layer": "alt-b066-b-cap"
+         }
+        ]
+       },
+       "written": {
+        "narration": "At the very tip of the house arrow, we have a local map again. We can compare homes by floor area and age."
+       },
+       "unit": "U05"
+      }
+     ],
+     "id": "b",
+     "label": "B · “very tip”",
+     "length": 7.1,
+     "nodes": [
+      {
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "id": "alt-b066-b-black",
+       "time": [
+        0,
+        7.1
+       ],
+       "type": "image",
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "asset": "alt-b066-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "id": "alt-b066-b-cap",
+       "time": [
+        0,
+        7.1
+       ],
+       "type": "image",
+       "why": "caption card = this option's words verbatim; whole line 106 chars / 7.10 s = 14.9 CPS (under 17 target, cap 20; static skeleton card, phrase captions come with the visual layer)"
+      }
+     ],
+     "picture": "own",
+     "src": "src: jobs/ctx/5267.md (ALT-ADD-B066) + 5190.md TX-B066 change verdict; context/B066.md ## TX + CONCEPTS C066-070-1; context/HADI_WALKTHROUGH_20261211-1352.md:22; final_script.json id B066; plans/B066-070.md:140-141; hadi-chat 2026-12-11 21:10 TX + 21:29 A/B forks + 22:23 fork UI",
+     "why": "Exactly 1 phrase change, +\"very\"; emphasis matches zoom to the house arrow's tip / local homes map (floor area/age, ARC-9), same meaning, lifts pace 4.59 -> 5.32 syl/s. Length 7.10 = 0.25 lead + 6.65 take + 0.2 tail, 0.10 s over the beat's own 7.000 s, so picking B shifts everything after the rejoin by +0.10 s (player handles it); ALT-ADD runtime cost 0 s of the 20:00 cap until sequenced/decided."
+    }
+   ],
+   "rejoin": 441.039,
+   "rejoin_beat": "B067",
+   "why": "B066 wording: A = current line (\"At the tip of the house arrow, we have a local map again. We can compare homes by floor area and age.\"); B = \"At the very tip of the house arrow, we have a local map again. We can compare homes by floor area and age.\" — one word matches the zoom to the tip and lifts pace 4.59 -> 5.32 syl/s. Hadi picks in the video."
+  }
+ }
+}

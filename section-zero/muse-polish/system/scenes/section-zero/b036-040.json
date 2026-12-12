@@ -1,5 +1,5 @@
 {
-  "_readme": "B036-B040 fragment: narration, Ravi placeholder voice, shutter (F1) + picture (F-MERGE): ChatGPT's own B036 camera move (scene.py camera(u), 4.77 s smoothstep from the B035 top-down pose to the low view of the table with the window behind) over a layered 3D world, then camera fixed; glaze boats, [6,2,3] chips, SPEED axis. F-MERGE3: B036-B038 only (B039/B040 come back as BEAT-ADD); SPEED axis on B037 \"reference speed\", lift on B038 \"Watch the speedboat rise\" (estimated from voice timing, verify by ear). BA-B039: B039 beat-add (13-ray map on the cut settled camera, speedboat group fades, green stem). | EXEC-B036-PARITY (PLAN 2440): camera keys on film time (start on voice), B035 map/chips gone by voice+0.52, scene.py grid/axes colours, History/Size ink + axis arrows, origin->boat vectors, right-angle marks on \"perpendicular\", progressive window blur. | EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; sb/sbChip lift keys on film time (+2.1333). | EXEC-B037-PARITY (PLAN PLN-B037-039-r2 J1-J4b + J6 B037 pulses): flat grid fades film 256.25-256.85, cyan lattice lifts with wave 257.29-258.29, boats ride the lift then split (speedboat z2.99 by 262.55, houseboat z1.07 by 263.95), chip 0->2->3 in B037, teal SPEED arrow to houseboat, dark SPEED label. Visual clock film=cut+12.25. | EXEC-B038-PARITY (PLN-B037-039-r2 J5a/J5b/J6-B038/J7-ray): speedboat +0.30 rise film 263.43-264.61 to z3.28977, orange foot ring/dashed pin lines/dots from 263.10, B038 pulses retimed to live voice onsets, B039 speedboat ray #6d3c0d. Visual clock film=cut+12.25. | EXEC-B039-PARITY (PLN-B037-039-r2 J7a/J7b/J6-map): both boats + SPEED axis/label fade film 272.85-273.85 (houseboat fade added), speedboat/houseboat name plates in 273.85-274.35, lattice exit 272.32-273.82 kept (held-lattice render rejected: asset far stronger than cut faint grid), carried rays full opacity from 273.217 with vec arrows fading out (no double-fade), 13 rays thinned to 8px ink / 12px halo, map pulse 274.15. Visual clock film=cut+12.25. | EXEC-B039-PARITY-R rebased on dacffb7 (SKEL-FIX-B040): B039 end 278.237 kept. | EXEC-B040-REPLACE-SKEL: held B040 print+flash+shutter transplanted (flash film 278.8333333333333 on 'picture'-0.12, shutter 278.7613); skeleton caption/black for B040 removed in b040-045; beat record stays in b040-045 (278.237-281.173, current SKEL-FIX clock). | EXEC-B041 (PLN-B041, ARC-4): B041 still hold extends this settled flower/camera/cards across the collection boundary (nodes end 1e9, no re-grow/re-frame); D2 entry colours, Regular plates (A1), \"arrows\" group pulse; skeleton black/caption removed in b040-045.",
+  "_readme": "B036-B040 fragment: narration, Ravi placeholder voice, shutter (F1) + picture (F-MERGE): ChatGPT's own B036 camera move (scene.py camera(u), 4.77 s smoothstep from the B035 top-down pose to the low view of the table with the window behind) over a layered 3D world, then camera fixed; glaze boats, [6,2,3] chips, SPEED axis. F-MERGE3: B036-B038 only (B039/B040 come back as BEAT-ADD); SPEED axis on B037 \"reference speed\", lift on B038 \"Watch the speedboat rise\" (estimated from voice timing, verify by ear). BA-B039: B039 beat-add (13-ray map on the cut settled camera, speedboat group fades, green stem). | EXEC-B036-PARITY (PLAN 2440): camera keys on film time (start on voice), B035 map/chips gone by voice+0.52, scene.py grid/axes colours, History/Size ink + axis arrows, origin->boat vectors, right-angle marks on \"perpendicular\", progressive window blur. | EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; sb/sbChip lift keys on film time (+2.1333). | EXEC-B037-PARITY (PLAN PLN-B037-039-r2 J1-J4b + J6 B037 pulses): flat grid fades film 256.25-256.85, cyan lattice lifts with wave 257.29-258.29, boats ride the lift then split (speedboat z2.99 by 262.55, houseboat z1.07 by 263.95), chip 0->2->3 in B037, teal SPEED arrow to houseboat, dark SPEED label. Visual clock film=cut+12.25. | EXEC-B038-PARITY (PLN-B037-039-r2 J5a/J5b/J6-B038/J7-ray): speedboat +0.30 rise film 263.43-264.61 to z3.28977, orange foot ring/dashed pin lines/dots from 263.10, B038 pulses retimed to live voice onsets, B039 speedboat ray #6d3c0d. Visual clock film=cut+12.25. | EXEC-B039-PARITY (PLN-B037-039-r2 J7a/J7b/J6-map): both boats + SPEED axis/label fade film 272.85-273.85 (houseboat fade added), speedboat/houseboat name plates in 273.85-274.35, lattice exit 272.32-273.82 kept (held-lattice render rejected: asset far stronger than cut faint grid), carried rays full opacity from 273.217 with vec arrows fading out (no double-fade), 13 rays thinned to 8px ink / 12px halo, map pulse 274.15. Visual clock film=cut+12.25. | EXEC-B039-PARITY-R rebased on dacffb7 (SKEL-FIX-B040): B039 end 278.237 kept. | EXEC-B040-REPLACE-SKEL: held B040 print+flash+shutter transplanted (flash film 278.8333333333333 on 'picture'-0.12, shutter 278.7613); skeleton caption/black for B040 removed in b040-045; beat record stays in b040-045 (278.237-281.173, current SKEL-FIX clock). | EXEC-B041 (PLN-B041, ARC-4): B041 still hold extends this settled flower/camera/cards across the collection boundary (nodes end 1e9, no re-grow/re-frame); D2 entry colours, Regular plates (A1), \"arrows\" group pulse; skeleton black/caption removed in b040-045. | EXEC-B042 (PLN-B042, ARC-4): B042 selection state on the settled flower - one focus ease film 284.07->284.75 dims the 11 (rays 0.26/tags 0.30), pair rays green (32,95,77) 1.5x, active light-green plates crossfade, tip rings peak on the spoken names (houseboat 284.44, cutter 285.62); keepsake card departs before V; end state holds into B043.",
   "beats": [
     {
       "id": "B036",
@@ -3978,6 +3978,15 @@
                 [
                   271.0837,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -4018,7 +4027,17 @@
                 ]
               ],
               "width": {
-                "base": 12,
+                "base": [
+                  [
+                    281.936667,
+                    12
+                  ],
+                  [
+                    282.616667,
+                    16,
+                    "smoothstep"
+                  ]
+                ],
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
@@ -4061,6 +4080,15 @@
                 [
                   272.0338,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -4107,6 +4135,15 @@
                 [
                   272.3488,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -4153,6 +4190,15 @@
                 [
                   272.6638,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -4199,6 +4245,15 @@
                 [
                   272.9788,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -4245,6 +4300,15 @@
                 [
                   273.2938,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -4291,6 +4355,15 @@
                 [
                   273.6088,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -4337,6 +4410,15 @@
                 [
                   273.9238,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -4383,6 +4465,15 @@
                 [
                   274.2388,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -4429,6 +4520,15 @@
                 [
                   274.5538,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -4475,6 +4575,15 @@
                 [
                   274.8688,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -4524,7 +4633,17 @@
                 ]
               ],
               "width": {
-                "base": 12,
+                "base": [
+                  [
+                    281.936667,
+                    12
+                  ],
+                  [
+                    282.616667,
+                    16,
+                    "smoothstep"
+                  ]
+                ],
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
@@ -4608,6 +4727,15 @@
                 [
                   271.0837,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -4621,7 +4749,7 @@
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B038-PARITY J7b/D7: ray colour #6d3c0d (cut (109,60,13)), continuous with the B037/B038 arrow | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B038-PARITY J7b/D7: ray colour #6d3c0d (cut (109,60,13)), continuous with the B037/B038 arrow | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "tipdot-speedboat",
@@ -4636,6 +4764,15 @@
                 [
                   271.0837,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ]
             },
@@ -4658,6 +4795,17 @@
                 [
                   272.2167,
                   1,
+                  "smoothstep"
+                ]
+              ],
+              "opacity": [
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.35,
                   "smoothstep"
                 ]
               ]
@@ -4684,10 +4832,19 @@
                   272.2167,
                   1,
                   "smoothstep"
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.3,
+                  "smoothstep"
                 ]
               ]
             },
-            "_why": "EXEC-B039-PARITY J7a: name plate fades in film 273.85-274.35, only after the boat picture has faded (Hadi 10:15); 13 labels on 13 rays like the cut"
+            "_why": "EXEC-B039-PARITY J7a: name plate fades in film 273.85-274.35, only after the boat picture has faded (Hadi 10:15); 13 labels on 13 rays like the cut | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "ray-houseboat",
@@ -4714,7 +4871,17 @@
                 ]
               ],
               "width": {
-                "base": 8,
+                "base": [
+                  [
+                    281.936667,
+                    8
+                  ],
+                  [
+                    282.616667,
+                    12,
+                    "smoothstep"
+                  ]
+                ],
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
@@ -4722,9 +4889,20 @@
                     "gain": 8
                   }
                 ]
-              }
+              },
+              "color": [
+                [
+                  281.936667,
+                  "#288055"
+                ],
+                [
+                  282.616667,
+                  "#205f4d",
+                  "smoothstep"
+                ]
+              ]
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J3 (PLN-B042 D3, ARC-4): pair ray eases to green (32,95,77) at 1.5x width on the one focus ease film 284.07->284.75 (node 281.936667->282.616667); entry colour eases, never snaps"
           },
           {
             "id": "tipdot-houseboat",
@@ -4787,10 +4965,19 @@
                   272.2167,
                   1,
                   "smoothstep"
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0,
+                  "smoothstep"
                 ]
               ]
             },
-            "_why": "EXEC-B039-PARITY J7a: name plate fades in film 273.85-274.35, only after the boat picture has faded (Hadi 10:15); 13 labels on 13 rays like the cut"
+            "_why": "EXEC-B039-PARITY J7a: name plate fades in film 273.85-274.35, only after the boat picture has faded (Hadi 10:15); 13 labels on 13 rays like the cut | EXEC-B042 J3 (PLN-B042 D3/D4, ARC-4): cream plate crossfades to the active light-green plate on the focus ease (no threshold pop)"
           },
           {
             "id": "ray-canoe",
@@ -4823,6 +5010,15 @@
                 [
                   272.0338,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -4836,7 +5032,7 @@
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "tipdot-canoe",
@@ -4855,6 +5051,15 @@
                 [
                   273.0338,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ]
             }
@@ -4876,6 +5081,17 @@
                 [
                   273.0338,
                   1,
+                  "smoothstep"
+                ]
+              ],
+              "opacity": [
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.35,
                   "smoothstep"
                 ]
               ]
@@ -4902,10 +5118,19 @@
                   273.1838,
                   1,
                   "smoothstep"
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.3,
+                  "smoothstep"
                 ]
               ]
             },
-            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
+            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "ray-galleon",
@@ -4938,6 +5163,15 @@
                 [
                   272.3488,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -4951,7 +5185,7 @@
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "tipdot-galleon",
@@ -4970,6 +5204,15 @@
                 [
                   273.3488,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ]
             }
@@ -4991,6 +5234,17 @@
                 [
                   273.3488,
                   1,
+                  "smoothstep"
+                ]
+              ],
+              "opacity": [
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.35,
                   "smoothstep"
                 ]
               ]
@@ -5017,10 +5271,19 @@
                   273.4988,
                   1,
                   "smoothstep"
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.3,
+                  "smoothstep"
                 ]
               ]
             },
-            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
+            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "ray-yacht",
@@ -5053,6 +5316,15 @@
                 [
                   272.6638,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -5066,7 +5338,7 @@
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "tipdot-yacht",
@@ -5085,6 +5357,15 @@
                 [
                   273.6638,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ]
             }
@@ -5106,6 +5387,17 @@
                 [
                   273.6638,
                   1,
+                  "smoothstep"
+                ]
+              ],
+              "opacity": [
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.35,
                   "smoothstep"
                 ]
               ]
@@ -5132,10 +5424,19 @@
                   273.8138,
                   1,
                   "smoothstep"
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.3,
+                  "smoothstep"
                 ]
               ]
             },
-            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
+            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "ray-kayak",
@@ -5168,6 +5469,15 @@
                 [
                   272.9788,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -5181,7 +5491,7 @@
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "tipdot-kayak",
@@ -5200,6 +5510,15 @@
                 [
                   273.9788,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ]
             }
@@ -5221,6 +5540,17 @@
                 [
                   273.9788,
                   1,
+                  "smoothstep"
+                ]
+              ],
+              "opacity": [
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.35,
                   "smoothstep"
                 ]
               ]
@@ -5247,10 +5577,19 @@
                   274.1288,
                   1,
                   "smoothstep"
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.3,
+                  "smoothstep"
                 ]
               ]
             },
-            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
+            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "ray-runabout",
@@ -5283,6 +5622,15 @@
                 [
                   273.2938,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -5296,7 +5644,7 @@
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "tipdot-runabout",
@@ -5315,6 +5663,15 @@
                 [
                   274.2938,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ]
             }
@@ -5336,6 +5693,17 @@
                 [
                   274.2938,
                   1,
+                  "smoothstep"
+                ]
+              ],
+              "opacity": [
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.35,
                   "smoothstep"
                 ]
               ]
@@ -5362,10 +5730,19 @@
                   274.4438,
                   1,
                   "smoothstep"
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.3,
+                  "smoothstep"
                 ]
               ]
             },
-            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
+            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "ray-longship",
@@ -5398,6 +5775,15 @@
                 [
                   273.6088,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -5411,7 +5797,7 @@
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "tipdot-longship",
@@ -5430,6 +5816,15 @@
                 [
                   274.6088,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ]
             }
@@ -5451,6 +5846,17 @@
                 [
                   274.6088,
                   1,
+                  "smoothstep"
+                ]
+              ],
+              "opacity": [
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.35,
                   "smoothstep"
                 ]
               ]
@@ -5477,10 +5883,19 @@
                   274.7588,
                   1,
                   "smoothstep"
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.3,
+                  "smoothstep"
                 ]
               ]
             },
-            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
+            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "ray-coracle",
@@ -5513,6 +5928,15 @@
                 [
                   273.9238,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -5526,7 +5950,7 @@
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "tipdot-coracle",
@@ -5545,6 +5969,15 @@
                 [
                   274.9238,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ]
             }
@@ -5566,6 +5999,17 @@
                 [
                   274.9238,
                   1,
+                  "smoothstep"
+                ]
+              ],
+              "opacity": [
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.35,
                   "smoothstep"
                 ]
               ]
@@ -5592,10 +6036,19 @@
                   275.0738,
                   1,
                   "smoothstep"
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.3,
+                  "smoothstep"
                 ]
               ]
             },
-            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
+            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "ray-carrack",
@@ -5628,6 +6081,15 @@
                 [
                   274.2388,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -5641,7 +6103,7 @@
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "tipdot-carrack",
@@ -5660,6 +6122,15 @@
                 [
                   275.2388,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ]
             }
@@ -5681,6 +6152,17 @@
                 [
                   275.2388,
                   1,
+                  "smoothstep"
+                ]
+              ],
+              "opacity": [
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.35,
                   "smoothstep"
                 ]
               ]
@@ -5707,10 +6189,19 @@
                   275.3888,
                   1,
                   "smoothstep"
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.3,
+                  "smoothstep"
                 ]
               ]
             },
-            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
+            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "ray-trireme",
@@ -5743,6 +6234,15 @@
                 [
                   274.5538,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -5756,7 +6256,7 @@
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "tipdot-trireme",
@@ -5775,6 +6275,15 @@
                 [
                   275.5538,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ]
             }
@@ -5796,6 +6305,17 @@
                 [
                   275.5538,
                   1,
+                  "smoothstep"
+                ]
+              ],
+              "opacity": [
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.35,
                   "smoothstep"
                 ]
               ]
@@ -5822,10 +6342,19 @@
                   275.7038,
                   1,
                   "smoothstep"
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.3,
+                  "smoothstep"
                 ]
               ]
             },
-            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
+            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "ray-hovercraft",
@@ -5858,6 +6387,15 @@
                 [
                   274.8688,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ],
               "width": {
@@ -5871,7 +6409,7 @@
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "tipdot-hovercraft",
@@ -5890,6 +6428,15 @@
                 [
                   275.3188,
                   1
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.26,
+                  "smoothstep"
                 ]
               ]
             }
@@ -5911,6 +6458,17 @@
                 [
                   275.3188,
                   1,
+                  "smoothstep"
+                ]
+              ],
+              "opacity": [
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.35,
                   "smoothstep"
                 ]
               ]
@@ -5937,10 +6495,19 @@
                   275.3488,
                   1,
                   "smoothstep"
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0.3,
+                  "smoothstep"
                 ]
               ]
             },
-            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
+            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
           },
           {
             "id": "ray-cutter",
@@ -5976,7 +6543,17 @@
                 ]
               ],
               "width": {
-                "base": 8,
+                "base": [
+                  [
+                    281.936667,
+                    8
+                  ],
+                  [
+                    282.616667,
+                    12,
+                    "smoothstep"
+                  ]
+                ],
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
@@ -5984,9 +6561,20 @@
                     "gain": 8
                   }
                 ]
-              }
+              },
+              "color": [
+                [
+                  281.936667,
+                  "#c18324"
+                ],
+                [
+                  282.616667,
+                  "#205f4d",
+                  "smoothstep"
+                ]
+              ]
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042)"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J3 (PLN-B042 D3, ARC-4): pair ray eases to green (32,95,77) at 1.5x width on the one focus ease film 284.07->284.75 (node 281.936667->282.616667); entry colour eases, never snaps"
           },
           {
             "id": "tipdot-cutter",
@@ -6052,10 +6640,19 @@
                   276.3338,
                   1,
                   "smoothstep"
+                ],
+                [
+                  281.936667,
+                  1
+                ],
+                [
+                  282.616667,
+                  0,
+                  "smoothstep"
                 ]
               ]
             },
-            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
+            "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area | EXEC-B042 J3 (PLN-B042 D3/D4, ARC-4): cream plate crossfades to the active light-green plate on the focus ease (no threshold pop)"
           },
           {
             "id": "origin-dot",
@@ -6078,6 +6675,130 @@
               }
             },
             "_why": "EXEC-B041 J4 (PLN-B041 D5, ARC-4): origin dot pulses +10% with the 13 rays on \"arrows\", peak onset-20ms; plates do not pulse"
+          },
+          {
+            "id": "chip-cutter-active",
+            "kind": "sprite",
+            "at": "chip-cutter",
+            "asset": "b042-chip_cutter_active",
+            "size": 0.86786,
+            "anchor": [
+              0.5,
+              0.5
+            ],
+            "tracks": {
+              "opacity": [
+                [
+                  281.936667,
+                  0
+                ],
+                [
+                  282.616667,
+                  1,
+                  "smoothstep"
+                ]
+              ]
+            },
+            "_why": "EXEC-B042 J3/J6 (PLN-B042 D3/D4/D8, ARC-4): active plate (cut-measured light green 171,201,169, Regular cap34) crossfades in on the focus ease and holds into B043; no boat picture on screen, tag stands (Hadi no-duplicate-words)"
+          },
+          {
+            "id": "ring-cutter",
+            "kind": "dots",
+            "names": [
+              "tip-cutter"
+            ],
+            "dotPx": 4,
+            "color": "#ffe797",
+            "fill": "rgba(0,0,0,0)",
+            "ring": {
+              "color": "#ffe797",
+              "width": 3
+            },
+            "tracks": {
+              "opacity": {
+                "base": 0,
+                "add": [
+                  {
+                    "signal": "pulse-cutter-b042",
+                    "out": "glow",
+                    "gain": 1
+                  }
+                ]
+              },
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-cutter-b042",
+                    "out": "glow",
+                    "gain": 1.75
+                  }
+                ]
+              }
+            },
+            "_why": "EXEC-B042 J4/J5 (PLN-B042 D2, ARC-4): tip ring IS the pulse on \"cutter\" - peak film 285.62 = stressed onset 285.64 -20ms (attack 0.15/release 0.20, r=4+7alpha px, outline 255,231,151 w3, cut look re-timed; cut ring trailed the name and bled into B043, this ends 285.82)"
+          },
+          {
+            "id": "chip-houseboat-active",
+            "kind": "sprite",
+            "at": "chip-houseboat",
+            "asset": "b042-chip_houseboat_active",
+            "size": 1.28,
+            "anchor": [
+              0.5,
+              0.5
+            ],
+            "tracks": {
+              "opacity": [
+                [
+                  281.936667,
+                  0
+                ],
+                [
+                  282.616667,
+                  1,
+                  "smoothstep"
+                ]
+              ]
+            },
+            "_why": "EXEC-B042 J3/J6 (PLN-B042 D3/D4/D8, ARC-4): active plate (cut-measured light green 171,201,169, Regular cap34) crossfades in on the focus ease and holds into B043; no boat picture on screen, tag stands (Hadi no-duplicate-words)"
+          },
+          {
+            "id": "ring-houseboat",
+            "kind": "dots",
+            "names": [
+              "tip-houseboat"
+            ],
+            "dotPx": 4,
+            "color": "#ffe797",
+            "fill": "rgba(0,0,0,0)",
+            "ring": {
+              "color": "#ffe797",
+              "width": 3
+            },
+            "tracks": {
+              "opacity": {
+                "base": 0,
+                "add": [
+                  {
+                    "signal": "pulse-houseboat-b042",
+                    "out": "glow",
+                    "gain": 1
+                  }
+                ]
+              },
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-houseboat-b042",
+                    "out": "glow",
+                    "gain": 1.75
+                  }
+                ]
+              }
+            },
+            "_why": "EXEC-B042 J4/J5 (PLN-B042 D2, ARC-4): tip ring IS the pulse on \"houseboat\" - peak film 284.44 = stressed onset 284.46 -20ms (attack 0.15/release 0.20, r=4+7alpha px, outline 255,231,151 w3, cut look re-timed; cut ring trailed the name and bled into B043, this ends 284.64)"
           }
         ],
         "why": "B039 \"What would our map look like if we gave every vessel a number for speed?\": 13 rays lift above the tray in turn, cut settled camera, no camera move; speedboat/houseboat plates appear only after their pictures fade (film 273.85-274.35)"
@@ -6099,7 +6820,7 @@
           0,
           0
         ],
-        "why": "EXEC-B040-REPLACE-SKEL: held BA-B040 print (muse/sz-beat-B040@6bcf6c5, wt5) transplanted onto current staging clock; snapshot of the 13-ray map appears at the flash, shrinks along one eased path to the right side and stays. No picture pulse: the flash is the 'picture' cue (PLN-B040-043-v2 r2-D2). Known remaining vs cut: 1 card bottom-right, no 2D radial card (r2-D6 owed).",
+        "why": "EXEC-B040-REPLACE-SKEL: held BA-B040 print (muse/sz-beat-B040@6bcf6c5, wt5) transplanted onto current staging clock; snapshot of the 13-ray map appears at the flash, shrinks along one eased path to the right side and stays. No picture pulse: the flash is the 'picture' cue (PLN-B040-043-v2 r2-D2). Known remaining vs cut: 1 card bottom-right, no 2D radial card (r2-D6 owed). | EXEC-B042 J1/D5 (ARC-4): keepsake card departs film V-0.66->V-0.13 (283.41->283.94, node keys) so no card/boat picture sits under the name tags when B042 names the pair; cut cards gone by 271.87=V",
         "tracks": {
           "opacity": [
             [
@@ -6109,6 +6830,15 @@
             [
               276.95,
               1.0
+            ],
+            [
+              281.276667,
+              1.0
+            ],
+            [
+              281.806667,
+              0.0,
+              "smoothstep"
             ]
           ],
           "x": [
@@ -6850,6 +7580,30 @@
       "release": 0.2,
       "mention": "B041 \"arrows\" waveform onset film 281.473 (clip 0.30s, 10ms RMS scan of placed B041_ravi.wav, EXEC-B041 S0)",
       "sync": "peak = at+attack = 281.453 = onset - 20 ms (PLN-B041 D5); width/scale +10%, 0.15 in / 0.20 out; no pulse on \"same\""
+    },
+    "pulse-houseboat-b042": {
+      "type": "pulse",
+      "at": [
+        "say-houseboat-b042",
+        -0.15
+      ],
+      "amount": 0.1,
+      "attack": 0.15,
+      "release": 0.2,
+      "mention": "B042 \"houseboat\" stressed onset film 284.46 (clip 0.46s, 10ms RMS+HF scan of placed B042_ravi.wav, EXEC-B042 T0; ASR used for word ID only)",
+      "sync": "peak = at+attack = 284.44 = onset - 20 ms (PLN-B042 D2); ring r 4->11px + alpha envelope, one pulse per mention, peaks 1.18s apart"
+    },
+    "pulse-cutter-b042": {
+      "type": "pulse",
+      "at": [
+        "say-cutter-b042",
+        -0.15
+      ],
+      "amount": 0.1,
+      "attack": 0.15,
+      "release": 0.2,
+      "mention": "B042 \"cutter\" stressed onset film 285.64 (clip 1.64s, 10ms RMS+HF scan of placed B042_ravi.wav, EXEC-B042 T0; ASR used for word ID only)",
+      "sync": "peak = at+attack = 285.62 = onset - 20 ms (PLN-B042 D2); ring r 4->11px + alpha envelope, one pulse per mention, peaks 1.18s apart"
     }
   },
   "cues": {
@@ -6862,7 +7616,9 @@
     "say-mark-b038": 266.1,
     "say-perpendicular-b038": 270.72,
     "say-map-b039": 274.15,
-    "say-arrows-b041": 281.453
+    "say-arrows-b041": 281.453,
+    "say-houseboat-b042": 284.44,
+    "say-cutter-b042": 285.62
   },
   "tracks": {},
   "assets": {
@@ -7310,6 +8066,16 @@
       "src": "assets/cut-parity/b036-040/snapshot-b040.webp",
       "sha256": "c384f1aa32ebf963f7ebdda2754fa5e420dd6e2f59f68dbc64ab34f139be6a28",
       "note": "B040 print photo: the system's own render of the B039 13-ray map at film 277.8 (08360.png), crop [40, 50, 1240, 700]. Made by plans/jobs/BA-B040/port_b040.py. No cut frame."
+    },
+    "b042-chip_cutter_active": {
+      "src": "assets/cut-parity/b041-045/chip_cutter_active.png",
+      "sha256": "1cbae987b1eb4060dbe672cd6fd83fd62bcd5cc90d7238146d000675c6f2ee64",
+      "note": "EXEC-B042 A1 (PLN-B042 D4, ARC-4): Noto Sans Regular active name plate, cut-sampled light green 171,201,169 / dark text 39,59,51 / outline 91,95,78, cap 34px@720p, same canvas as cream set"
+    },
+    "b042-chip_houseboat_active": {
+      "src": "assets/cut-parity/b041-045/chip_houseboat_active.png",
+      "sha256": "403cf925f860314823002f98ee357d7596b8ff913d0b313c870790c4fb1a6b85",
+      "note": "EXEC-B042 A1 (PLN-B042 D4, ARC-4): Noto Sans Regular active name plate, cut-sampled light green 171,201,169 / dark text 39,59,51 / outline 91,95,78, cap 34px@720p, same canvas as cream set"
     }
   },
   "audio_runs": {
