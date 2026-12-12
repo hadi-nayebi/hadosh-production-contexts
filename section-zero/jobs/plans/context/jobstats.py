@@ -78,7 +78,7 @@ res['short_review_blocks'] = len(_short)
 res['short_review_ids'] = _short[:20]
 # REV-1413 RETURN: producer-report-missing recurred 5/5 in 3 runs as brief rule (L-253) -> count it in code.
 # done-unreviewed row with no plans/context/reports/<id>.md = named here every run, no reviewer memory needed.
-_rep = os.path.join(os.path.dirname(D.rstrip('/')), 'context', 'reports')
+_rep = os.path.join(os.path.dirname(os.path.dirname(D.rstrip('/'))), 'context', 'reports')  # REV-1713: was plans/jobs/context (nonexistent) -> counted every row missing
 _missing_rep = [j.get('id') for j in jobs if j.get('status') == 'done-unreviewed' and isinstance(j.get('id'), str) and not os.path.exists(os.path.join(_rep, j['id'].strip('f"') + '.md'))]
 res['missing_producer_reports'] = len(_missing_rep)
 res['missing_producer_report_ids'] = _missing_rep[:20]
@@ -92,7 +92,7 @@ for j in jobs:
         if j.get('_has_stamp'):
             _beat=str(j.get('beat','')).strip('f\"')
             try:
-                _bt=open(os.path.join(os.path.dirname(D.rstrip('/')),'context',_beat+'.md')).read()
+                _bt=open(os.path.join(os.path.dirname(os.path.dirname(D.rstrip('/'))),'context',_beat+'.md')).read()  # REV-1713: was plans/jobs/context -> unlanded_stamp always 0, missed 7381
                 if ('CLOSED by '+str(j.get('id')).strip('f\"')) not in _bt: _unlanded.append(j.get('id'))
             except Exception: pass
 res['unlanded_stamp']=len(_unlanded); res['unlanded_stamp_ids']=_unlanded[:20]
@@ -102,7 +102,7 @@ import glob as _glob
 _stale=[]
 try:
     _cons=json.load(open(os.path.join(os.path.dirname(os.path.dirname(D.rstrip('/'))),'context','units','unit-01','consolidation.json')))
-    _checks=sorted(_glob.glob(os.path.join(os.path.dirname(os.path.dirname(D.rstrip('/'))),'context','units','unit-01','comic_test','v7','fresh_check_*.md')))
+    _u01=os.path.join(os.path.dirname(os.path.dirname(D.rstrip('/'))),'context','units','unit-01'); _checks=sorted(_glob.glob(os.path.join(_u01,'fresh_check_v*.md'))+_glob.glob(os.path.join(_u01,'comic_test','v7','fresh_check_*.md')),key=os.path.getmtime)  # REV-1713: v9 checks in unit-01/, gate only saw comic_test/v7
     _newest=os.path.basename(_checks[-1]) if _checks else ''
     for _it in _cons.get('items',[]):
         _ev=str(_it.get('evidence',''))

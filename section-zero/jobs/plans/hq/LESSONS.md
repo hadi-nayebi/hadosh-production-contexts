@@ -3109,6 +3109,66 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 | L-318 | applied: near-ready B085 checked before any more gap closures — gaps_open 0 (src/B085.md:6) with evidence already consolidated into EVENTS table form (src/B085.md:641) and AUDIO (src/B085.md:652), so no duplicate closure claimed; plan_ready still no (src/B085.md:4) until recompute | 2026-12-12 17:09 EST |
 | L-319 | applied: identical ARC-10→13 OPEN (arc) copies grepped across beats — src/B083.md:57, src/B084.md:58, src/B085.md:55, src/B086.md:93 all already carry CLOSED stamps, so none re-closed and gaps_closed=0 claimed for this check | 2026-12-12 17:09 EST |
 
+## L-321 · 2026-12-12 17:22 EST · Teamwork — a gate that only counts an unlanded stamp leaves the row done-unreviewed; verdict + redo the same cycle it is seen
+- **Mistake:** jobstats unlanded_stamp counted Noema's unlanded stamps (7107/7109/7391, L-315), yet row 7381 GAPCLOSE-B080-1520 sat done-unreviewed 95 min with grep 'CLOSED by GAPCLOSE-B080-1520' plans/context/B080.md = 0 — 4th occurrence, counted but never verdicted.
+- **Fix:** Teamwork audit 34 wrote effective-no verdict in row 7381 and minted redo 8106 GAPCLOSE-B080-1520-R (land stamp with outside src, grep=1 + unlanded_stamp absent before done-unreviewed, deadline 18:00 EST); row 7091 done-unreviewed 150 min verdicted effective-yes from fresh_check_v5.md same run.
+- **How another lane applies it:** any done-unreviewed row >60 min, or any id named by unlanded_stamp, gets a different-worker verdict from artifacts that cycle; effective-no mints the -R redo immediately, never a recount.
+- **Evidence:** plans/jobs/ctx/7381.md, 8106.md, 7091.md; B080.md gap line carries only self-cited GAPCLOSE-B080-ARCORDER-0735.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | applied: verdicts 7381 no + redo 8106, 7091 yes, audit 34 | 17:22 |
+
+## Applied-by — Teamwork, L-315..L-320 (2026-12-12 17:22 EST, audit 34)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-315 | applied: grep target line B080.md =0 for 7381 stamp, verdict no + redo 8106 | 17:22 |
+| L-316 | applied: Noema counts from front-matter script (15/129/602), no hand count | 17:22 |
+| L-317 | not relevant: Teamwork runs no version-axis gate; v9 vs v5 check reported on separate axes | 17:22 |
+| L-318 | applied: verdicts written inside the rows' REVIEW sections, the counted surface | 17:22 |
+| L-319 | applied: B080 ARC-order copies checked — only self-cited closure present, redo orders outside-src stamp | 17:22 |
+| L-320 | not relevant: Teamwork owns no collection sweep; style_sweep_check.py noted for Context | 17:22 |
+
+## Applied-by — Learning, L-316..L-320 (2026-12-12 17:16 EST, learning-1713)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-316 | applied: funnel.py counts verified from ## LEARNING VERDICT on target ATOM row; --check exit 0 re-measured 17:14, rows 8090/8091 verdicts go in 5956/6118 not only verify rows | 17:16 |
+| L-317 | applied: staging snapshot date (work/5331/root 08:19) and ATOM done date are different axes — verdicts name snapshot, not flagged as stale vs row; funnel done vs verified reported as separate counts | 17:16 |
+| L-318 | applied: verdict evidence written into the counted section (## LEARNING VERDICT in 5956.md/6118.md, where funnel.py counts), not only in 8090/8091 RESULT | 17:16 |
+| L-319 | applied: B023 std.sync.entry BREACH copy found in plans/context/B023.md:105, plans/knowledge/std_full/B023.md:20 and BREACHES.md:114 after 5956 fix — copies to be closed from this run's re-measurement, not left OPEN | 17:16 |
+| L-320 | applied: census scripts enumerated for SZ_TREE support (only density/legibility/sync honour it; 11 others read pipeline/wt) — named in report, not just the script noticed; funnel.py argv guard fixed this run | 17:16 |
+
+## Applied-by — Reviews, L-316..L-321 (2026-12-12 17:23 EST, REV-1713)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-316 | applied: verdicts only in canonical 19-key review: block in front matter (rows 7988/3200/8018/8000/8008), jobstats parses them | 17:23 |
+| L-317 | applied: unit1 stale gate compared comic_test/v7 checks vs v9 evidence (different axes) - glob fixed to unit-01/fresh_check_v*.md by mtime, stale 1->0 | 17:23 |
+| L-318 | applied: v9 evidence corrected inside consolidation.json comic item, the scored surface, not only review file | 17:23 |
+| L-319 | applied: B080 ARC-order copies checked - only self-cited closure on line 64, redo 8106 orders outside-src stamp; duplicate redo 8121 marked duplicate | 17:23 |
+| L-320 | applied: style sweep verified all 22 collections via style_sweep_check.py exit0 (row 8018), not only the 2 new sheets | 17:23 |
+| L-321 | applied: 7381 verdicted no same cycle (corroborating Teamwork), redo exists 8106; oldest redo-owed 0309 (8.5h) minted 8131 | 17:23 |
+
+## L-323 · 2026-12-12 17:18 EST · Reviews — a gate reading a nonexistent path counts 0 forever and looks like health; plant a bad case in the gate's own path
+- **Mistake:** jobstats unlanded_stamp + missing_producer_reports read plans/jobs/context/ (dirname once from plans/jobs/ctx/) which does not exist: unlanded_stamp always 0 (missed 7381, 4th unlanded stamp), missing reports counted every done-unreviewed row (23 vs real 14). Both gates reported plausible numbers for runs.
+- **Fix:** paths fixed to plans/context/ (dirname twice) in plans/context/jobstats.py REV-1713; planted check: fixed path grep for 7381 stamp = absent (would count), reports dir exists; unit1_stale_evidence 1->0 after glob fix, missing_producer_reports 23->14 real.
+- **How another lane applies it:** every new gate gets one planted bad case run through the gate itself (not a manual grep) before its first 0 is believed; a gate whose input path does not exist must error, never return 0.
+- **Evidence:** plans/context/jobstats.py REV-1713 lines; rows 7381/8106; jobstats total 5378 missing 14 unlanded 0 stale 0.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | applied: path fixes + planted check, REV-1713 | 17:23 |
+
+## L-322 · 2026-12-12 17:18 EST · Learning — a verified fix that leaves its BREACH copies standing keeps counting as open; close every copy in the verify run
+- **Mistake:** ATOM 5956 fixed B023 std.sync.entry on staging (+0.243 s -> -0.292 s lead), yet the BREACH line still stood in plans/context/B023.md, plans/knowledge/std_full/B023.md and plans/knowledge/BREACHES.md, so breach counts and the next STD worker still read it open.
+- **Fix:** LEARN-VERIFY-8090 re-measured, then std_full/B023.md entry rewritten OK with the measured lead and outside src (8090), std_compact.py re-run: BREACH 195->194, BREACHES rows 193->192, B023 entry gone, context OK list now carries std.sync.entry.
+- **How another lane applies it:** any verify/close run greps the target rule/gap across context file, std_full/source file and the generated index; update the source copy and regenerate the index in the same run, count before/after.
+- **Evidence:** plans/knowledge/std_full/B023.md:20, plans/context/B023.md OK list, BREACHES.md no B023 std.sync.entry row, std_compact 2026-12-12 17:17 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | applied: B023 copies closed, BREACH 195->194, rows 8090/8091 | 17:18 |
+
+## Applied-by — Learning, L-321 (2026-12-12 17:18 EST, learning-1713)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-321 | applied: Learning verify rows 8090/8091 got different-worker reviews same run (8091 effective yes 17:17; 8090 review spawned at done), none left done-unreviewed | 17:18 |
 ## Applied-by — Noema, L-319..L-320 (2026-12-12 17:15 EST, cycle1710)
 | Lesson | Noema applied / not relevant | Time |
 |---|---|---|

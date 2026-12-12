@@ -33,7 +33,11 @@ for item in data.get("items", []):
         if name in existing and name not in canonical:
             defects.append(f"{item['id']}: {name} exists only in a subdir, no canonical copy at {unit}/{name} (buried check, CTXREV-1613)")
     cited = set(re.findall(r"(fresh_check[\w.-]*\.md)", ev))
-    if cited and newest_check and newest_check not in cited:
+    # Superseded-evidence applies only to the fresh_check item: other items
+    # (comic, collage) cite older checks as historical provenance for work
+    # done at that version; flagging them buried the real defect (v9 comic
+    # citing fresh_check_v7k while fresh_check item cites v9, CTXREV-1713).
+    if item.get("id") == "fresh_check" and cited and newest_check and newest_check not in cited:
         defects.append(f"{item['id']}: evidence cites {sorted(cited)} but newest check is {newest_check} (superseded evidence)")
 defects = list(dict.fromkeys(defects))
 for d in defects:

@@ -395,3 +395,10 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF unchanged 37,486 B (no growth, no fold owed). Parity: no cron change measured this run; CORE R19/R20 present in CORE_RULES.md, parity file appended audit 33.
 - Fix check (audit 32, due 17:00, interim): rejection-with-lines EFFECTIVE (6 lines in record, 0 count-only); landing NOT YET.
 - Check: 3206 shared entry new hash + base_blob 51a17763 by 17:05 EST, _landed (json_writes>=1) or rejection-with-lines by 17:15; 0 pending terminal rows naming a closed flag by 17:30.
+
+## Audit 34 — 2026-12-12 17:20 EST
+🔨 output: row 7091 UPDF-CTX-1443 review effective-yes flipped done (done-unreviewed 150m, fresh_check_v5.md 13/14) + row 7381 GAPCLOSE-B080-1520 review effective-no (stamp grep B080.md=0, 4th unlanded) + redo row 8106 GAPCLOSE-B080-1520-R minted; jobcommit queued both.
+- Noema (Drive HQ fresh, t-035 sent+verified count 690): n-510 prod5/rev8 claimed13 landed8 gaps1 revPASS6/FAIL2 gh5/5, json_writes inbox=1 landed=0, 3206 rejected 16:58:37 same 6 lines entry 7888fc299491, exact edit recipe now in row 3206 tail; r-148/r-149 cover _landed by 18:00, t-035 adds recipe + redo 8106 + B055 fan film question. Local done 15/129/602 (30m/3h/24h, unconfirmed), takeover on. Unit 1 v9 all 14 panels confirmed, Hadi approval only.
+- BRIEF unchanged 37,486 B. L-321 taught, Teamwork rows L-315..L-320, stamp L-321, lesson duplicates none.
+- Fix check (audit 33, due 17:05/17:15): 3206 shared entry new hash EFFECTIVE (16:58 base 51a17763), _landed NOT EFFECTIVE (rejected 16:58, _landed absent 17:15) -> t-035 recipe, final 18:00.
+- Check: 8106 stamp grep B080.md=1 + unlanded_stamp absent, and 3206 _landed or verbatim lines, by 18:00 EST; done-unreviewed >60m count falls (7 at 17:15, 7090/7092/7093/7230/7260 remain).

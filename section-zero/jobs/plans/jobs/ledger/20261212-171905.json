@@ -1,0 +1,201 @@
+[
+ {
+  "job_id": "GAPCLOSE-B080-1520",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/8106.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "audit34 review effective no unlanded stamp, redo 8106",
+  "enqueued_at": 1797113732.9686909
+ },
+ {
+  "job_id": "LEARN-VERIFY-6118",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6118.md",
+   "jobs/ctx/8091.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: verify B029 density 70.5% on work/5331/root, 6118 stays done"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review LEARN-VERIFY-6118",
+  "enqueued_at": 1797113793.1531405
+ },
+ {
+  "job_id": "LAYER-B060-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3236.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797113813.2845554
+ },
+ {
+  "job_id": "TLDR-1712",
+  "author": "ravi",
+  "files": [
+   "context/B026.md",
+   "context/B030.md",
+   "jobs/ctx/5896.md",
+   "jobs/ctx/8141.md",
+   "jobs/ctx/8151.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "B026.md": [
+    24951,
+    26459
+   ],
+   "B030.md": [
+    20989,
+    22852
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B026/B030 STABLE+AUDIO sync, 6 stale gaps closed, 5896 needs-target rewrite",
+  "enqueued_at": 1797113822.3250122
+ },
+ {
+  "job_id": "GAPCLOSE-B088-FORK-0705",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6260.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "reviewed",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797113824.9768245
+ },
+ {
+  "job_id": "LAYER-B058-3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3225.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B058-3 camera B058: sourced NO-CHANGE, cut fan bbox fixed x406-927 y148-429 at 9 samples, wire cues only motion, no enqueue",
+  "enqueued_at": 1797113833.6283398
+ },
+ {
+  "job_id": "LEARN-VERIFY-5956",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5956.md",
+   "jobs/ctx/8090.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "verify 5956 fixed on staging snapshot: entry offset +0.243 -> -0.292s, both voice modes",
+  "enqueued_at": 1797113848.4284568
+ },
+ {
+  "job_id": "UPDF-ITER-U01-V9",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py",
+   "context/reports/REVIEW-UPDF-ITER-U01-V9.md",
+   "context/units/unit-01/consolidation.json",
+   "context/units/unit-01/review-v9-reviews.md",
+   "jobs/ctx/7988.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "REVIEW-UPDF-ITER-U01-V9.md": [
+    0,
+    498
+   ],
+   "review-v9-reviews.md": [
+    0,
+    444
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review UPDF-ITER-U01-V9 REV-1713",
+  "enqueued_at": 1797113911.7570775
+ },
+ {
+  "job_id": "SYNC-MERGE-1719",
+  "author": "ravi",
+  "files": [
+   "context/B089.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/3200.md",
+   "jobs/ctx/3226.md",
+   "jobs/ctx/7999.md",
+   "jobs/ctx/8000.md",
+   "jobs/ctx/8008.md",
+   "jobs/ctx/8018.md"
+  ],
+  "lines_added": 225,
+  "lines_removed": 44,
+  "beat_bytes": {
+   "B089.md": [
+    141803,
+    152410
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1719",
+  "author": "ravi",
+  "files": [
+   "context/consolidation_check.py",
+   "context/units/unit-01/anchor_v9.md",
+   "hq/INSTRUCTION_PARITY.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "knowledge/obs/funnel.py"
+  ],
+  "lines_added": 43,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "anchor_v9.md": [
+    0,
+    7669
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

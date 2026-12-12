@@ -25,6 +25,9 @@ def rows():
         yield os.path.basename(p)[:-3], g("id"), g("family"), g("status"), txt
 
 def main():
+    if set(sys.argv[1:]) - {"--check"}:
+        print("usage: funnel.py [--check]", file=sys.stderr)
+        return 2
     c, verified, verify_targets, atom_ids = Counter(), [], {}, set()
     for num, rid, fam, status, txt in rows():
         if fam == "ATOM":
