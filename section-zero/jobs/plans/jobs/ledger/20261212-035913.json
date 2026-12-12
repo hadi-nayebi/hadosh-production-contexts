@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "GAPCLOSE-B046-0313",
+  "author": "ravi",
+  "files": [
+   "context/B046.md",
+   "jobs/ctx/6008.md",
+   "jobs/ctx/6039.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B046.md": [
+    45923,
+    46819
+   ]
+  },
+  "steps": [
+   "?/pending-redo: REVIEW-6008 NO: 3 new/4 dup/3 wrong; gaps[0]/[2] reopened (stale alt-wt timing + R9 waivers), gaps_open 0->2; redo row 6039"
+  ],
+  "stage": "?",
+  "status": "pending-redo",
+  "what": "REVIEW-6008 timestamp fix 04:02->03:57",
+  "enqueued_at": 1797065854.8276365
+ },
+ {
+  "job_id": "SKEL-FIX-B086a-B086b-SMALL",
+  "author": "ravi",
+  "files": [
+   "context/RUNTIME_BUDGET.md",
+   "jobs/ctx/6020.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "RUNTIME_BUDGET.md": [
+    2666,
+    3074
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "row 6020 done-unreviewed: gap B086->B086a 0.627->0.650 (+0.022917 chain), B086b caption boundary fixed; spool 1797065838132; RUNTIME_BUDGET row",
+  "enqueued_at": 1797065858.6336808
+ },
+ {
+  "job_id": "SYNC-MERGE-0359",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5949.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
