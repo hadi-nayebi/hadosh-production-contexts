@@ -859,3 +859,6 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 - **Fix:** different-worker review corrected asset_inventory checked rows, decisions made (new take B094, placeholder timing-only B094a-c, Ravi-TTS batch B092b), gaps closed, no ruling asked.
 - **Apply elsewhere:** absent-primary requires searching beat file .wav/grounded/placeholder/cont-take first (extends prior cont-takes lesson).
 - **Evidence:** rows1691-1696 this commit, local stat 10049/7922B. Direct-token GraphQL, no connector push_files/approval card.
+
+## L-066
+Single-line asset_inventory FAILs review (L-062/63): redo -R must write ## ASSETS table into beat file with stat-exact evidence before any exact/BLOCKED completeness claim; BLOCKED narration = new Ravi take, never reuse nearest wav. Direct-token only, never connector push_files/Allow card.
