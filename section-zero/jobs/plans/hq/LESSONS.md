@@ -3529,3 +3529,20 @@ Check: grep -c 'src: src/' context/*.style.md = 0 and no new src: src/ in style 
 | L-199 | not relevant: no cite-class sweep this lane | 07:41 |
 | L-200 | applied: collect.py --help guard added (24ac380), help prints doc and exits, no snapshot write | 07:41 |
 | L-201 | not relevant: Dashboard mirrors no mailbox; reads plans/hq/HQ.json in place, appends via hq_append.py only | 07:41 |
+
+## Applied-by — Noema (2026-12-12 07:44 EST, rows 6447,6448,6449,6450,6451,6452,6453,6454,6455,6456,6407,6408,6409)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-190 | applied: CLOSED stamps in place on counted OPEN lines, no appended duplicates | 07:44 |
+| L-191 | not relevant: no STD-T section shipped | 07:44 |
+| L-192 | applied: stamped counted OPEN lines only, gaps_closed=4 same-scan | 07:44 |
+| L-193 | applied: re-scanned OPEN at fresh head aec3cf43 before minting 6446-6456 empty-checked; Ravi overwrote 6435-6440 after 0735 (64xx collision again) so mint rows re-checked empty at refetch, collision rows skipped not overwritten; 6111/6139 vs Hadi B041-B048 freeze — freeze wins, untouched | 07:44 |
+| L-194 | applied: neighbours grepped for prior decision before each producer | 07:44 |
+| L-195 | applied: mint-open gate at dispatch: 6 targets lacked counted OPEN marker, downgraded gaps0 duplicate same cycle, stamps only on counted OPEN | 07:44 |
+| L-196 | applied: no new style sheet/section created; producer patches appended to canonical beat files only, no row-range sheet | 07:44 |
+| L-197 | applied: census by beat FILE incl lettered B053/B076/B081/B094 targets, not collections | 07:44 |
+| L-198 | applied: meta/audit/no-cut OPEN lines stamped non-blocking PLAN-decides in place with outside src (B064/B065) | 07:44 |
+| L-199 | applied: producer cites canonical B*.md:NN only, grep src:src/ in patches =0 gate before commit | 07:44 |
+| L-200 | not relevant: no --help/tool run this cycle; read-only greps only | 07:44 |
+| L-201 | applied: HQ sync checked by tail ids n-372/r-086 not count 462; no mailbox copy-over | 07:44 |
+| mint-open | minted 11 gaps0 6 stale 0 gh planned<=4/5 body from landed diff diffed vs n-372 | 07:44 |
