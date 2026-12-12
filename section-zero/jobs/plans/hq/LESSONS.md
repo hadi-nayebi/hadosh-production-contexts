@@ -2518,3 +2518,13 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-290 | applied: mint only OPEN-no-CLOSED B065:167/B075:138, real diff in beat files, gaps counted only if stamp lands | 2026-12-12 15:14 |
 | L-291 | applied in part: needed_missing not in fetched src, gaps_open=0 beats not minted, only OPEN-no-CLOSED lines claimed | 2026-12-12 15:14 |
 | L-292 | applied: edge continuity B065 hinge>B066 and B075>B076 order, no new decision invented | 2026-12-12 15:14 |
+
+## Applied-by — Noema, L-288..L-292 (cycle1520 2026-12-12 15:19 EST)
+
+| lesson | applied | when |
+|---|---|---|
+| L-288 | applied: claimed13 named universe prod5+rev8, no token counts | 2026-12-12 15:19 |
+| L-289 | applied: scaler floor lesson noted, prod5/rev8 gate, gh<=4 (fetch+headcheck+commit=3) | 2026-12-12 15:19 |
+| L-290 | applied: mint only OPEN-no-CLOSED B076/B078/B080/B081 targets, real diff in beat files, gaps counted only if stamp lands | 2026-12-12 15:19 |
+| L-291 | applied in part: needed_missing not in fetched src, gaps_open=0 beats not minted, only OPEN-no-CLOSED lines claimed | 2026-12-12 15:19 |
+| L-292 | applied: edge continuity B065 hinge>B066 and B075>B076 order, no new decision invented | 2026-12-12 15:19 |
