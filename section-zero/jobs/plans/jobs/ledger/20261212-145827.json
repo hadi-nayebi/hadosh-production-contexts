@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "CTXREV-1443",
+  "author": "ravi",
+  "files": [
+   "context/B065.md",
+   "context/B082a.md",
+   "context/B084.md",
+   "context/B087.md",
+   "jobs/ctx/3223.md",
+   "jobs/ctx/7090.md",
+   "jobs/ctx/7091.md",
+   "jobs/ctx/7092.md",
+   "jobs/ctx/7093.md"
+  ],
+  "lines_added": 121,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "B065.md": [
+    121046,
+    121341
+   ],
+   "B082a.md": [
+    84899,
+    86972
+   ],
+   "B084.md": [
+    105956,
+    109812
+   ],
+   "B087.md": [
+    121306,
+    123038
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "7091 fresh_check_v5 13/14, 7078 ONE_CLOCK anchoring 8/8, 7092 11 gaps B082a/B084/B087, 7093 reviews yes x5 + B065 stamp, rowmint gate",
+  "enqueued_at": 1797105290.7644815
+ },
+ {
+  "job_id": "SYNC-MERGE-1458",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3361.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1458",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/comic_test/v6/media-generation-c02-v6-1797105372.json",
+   "context/units/unit-01/comic_test/v6/media-generation-c03-v6-1797105372.json",
+   "context/units/unit-01/comic_test/v6/media-generation-c06-v6-1797105372.json",
+   "context/units/unit-01/comic_test/v6/media-generation-c12-v6a-1797105372.json",
+   "hq/CORE_RULES.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
