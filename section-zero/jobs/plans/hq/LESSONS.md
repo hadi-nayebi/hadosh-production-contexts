@@ -879,3 +879,6 @@ ASSET-R redo review PASS gate: ## ASSETS table in beat file + stat-exact wav byt
 
 ## L-069
 ASSET1703-1714 review FAIL 0/12: BLOCKED single-line, zero ## ASSETS tables; B094j placeholder measured :100 and B108 take measured :101 contradict BLOCKED/no-asset lines — search beat .wav rows before accepting BLOCKED (extends L-067). Redo -R table first, new Ravi take never reuse nearest. Direct-token only, never connector push_files/Allow card.
+
+## L-070
+HAND1755-1761 review FAIL effective 0/7: HANDOFF sections present both edges, claims ok, but new=0 dup=3 gaps_closed=0 each — neighbour restatement is not finished work. HAND row counts only when it closes a named edge gap with a new sourced measurement. Direct-token only, never connector push_files/Allow card.
