@@ -107,7 +107,7 @@
    "id": "B055",
    "unit": "U05",
    "start": 360.38,
-   "end": 369.063,
+   "end": 368.063,
    "arc": "ARC-7",
    "written": {
     "narration": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness, a word you rarely hear."
@@ -143,7 +143,7 @@
     ],
     "time": [
      332.113667,
-     1000000000.0
+     365.929667
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -223,7 +223,7 @@
     ],
     "time": [
      358.246667,
-     366.929667
+     365.929667
     ],
     "why": "SKEL-B055: caption card = the approved words, on black, until picture layers land."
    }
