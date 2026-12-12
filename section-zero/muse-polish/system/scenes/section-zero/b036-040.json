@@ -1,5 +1,5 @@
 {
-  "_readme": "B036-B040 fragment: narration, Ravi placeholder voice, shutter (F1) + picture (F-MERGE): ChatGPT's own B036 camera move (scene.py camera(u), 4.77 s smoothstep from the B035 top-down pose to the low view of the table with the window behind) over a layered 3D world, then camera fixed; glaze boats, [6,2,3] chips, SPEED axis. F-MERGE3: B036-B038 only (B039/B040 come back as BEAT-ADD); SPEED axis on B037 \"reference speed\", lift on B038 \"Watch the speedboat rise\" (estimated from voice timing, verify by ear). BA-B039: B039 beat-add (13-ray map on the cut settled camera, speedboat group fades, green stem). | EXEC-B036-PARITY (PLAN 2440): camera keys on film time (start on voice), B035 map/chips gone by voice+0.52, scene.py grid/axes colours, History/Size ink + axis arrows, origin->boat vectors, right-angle marks on \"perpendicular\", progressive window blur. | EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; sb/sbChip lift keys on film time (+2.1333). | EXEC-B037-PARITY (PLAN PLN-B037-039-r2 J1-J4b + J6 B037 pulses): flat grid fades film 256.25-256.85, cyan lattice lifts with wave 257.29-258.29, boats ride the lift then split (speedboat z2.99 by 262.55, houseboat z1.07 by 263.95), chip 0->2->3 in B037, teal SPEED arrow to houseboat, dark SPEED label. Visual clock film=cut+12.25. | EXEC-B038-PARITY (PLN-B037-039-r2 J5a/J5b/J6-B038/J7-ray): speedboat +0.30 rise film 263.43-264.61 to z3.28977, orange foot ring/dashed pin lines/dots from 263.10, B038 pulses retimed to live voice onsets, B039 speedboat ray #6d3c0d. Visual clock film=cut+12.25.",
+  "_readme": "B036-B040 fragment: narration, Ravi placeholder voice, shutter (F1) + picture (F-MERGE): ChatGPT's own B036 camera move (scene.py camera(u), 4.77 s smoothstep from the B035 top-down pose to the low view of the table with the window behind) over a layered 3D world, then camera fixed; glaze boats, [6,2,3] chips, SPEED axis. F-MERGE3: B036-B038 only (B039/B040 come back as BEAT-ADD); SPEED axis on B037 \"reference speed\", lift on B038 \"Watch the speedboat rise\" (estimated from voice timing, verify by ear). BA-B039: B039 beat-add (13-ray map on the cut settled camera, speedboat group fades, green stem). | EXEC-B036-PARITY (PLAN 2440): camera keys on film time (start on voice), B035 map/chips gone by voice+0.52, scene.py grid/axes colours, History/Size ink + axis arrows, origin->boat vectors, right-angle marks on \"perpendicular\", progressive window blur. | EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; sb/sbChip lift keys on film time (+2.1333). | EXEC-B037-PARITY (PLAN PLN-B037-039-r2 J1-J4b + J6 B037 pulses): flat grid fades film 256.25-256.85, cyan lattice lifts with wave 257.29-258.29, boats ride the lift then split (speedboat z2.99 by 262.55, houseboat z1.07 by 263.95), chip 0->2->3 in B037, teal SPEED arrow to houseboat, dark SPEED label. Visual clock film=cut+12.25. | EXEC-B038-PARITY (PLN-B037-039-r2 J5a/J5b/J6-B038/J7-ray): speedboat +0.30 rise film 263.43-264.61 to z3.28977, orange foot ring/dashed pin lines/dots from 263.10, B038 pulses retimed to live voice onsets, B039 speedboat ray #6d3c0d. Visual clock film=cut+12.25. | EXEC-B039-PARITY (PLN-B037-039-r2 J7a/J7b/J6-map): both boats + SPEED axis/label fade film 272.85-273.85 (houseboat fade added), speedboat/houseboat name plates in 273.85-274.35, lattice exit 272.32-273.82 kept (held-lattice render rejected: asset far stronger than cut faint grid), carried rays full opacity from 273.217 with vec arrows fading out (no double-fade), 13 rays thinned to 8px ink / 12px halo, map pulse 274.15. Visual clock film=cut+12.25. | EXEC-B039-PARITY-R rebased on dacffb7 (SKEL-FIX-B040): B039 end 278.237 kept.",
   "beats": [
     {
       "id": "B036",
@@ -2104,10 +2104,19 @@
                   250.2197,
                   0.92,
                   "smooth"
+                ],
+                [
+                  271.0837,
+                  0.92
+                ],
+                [
+                  271.5837,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "EXEC-B036-PARITY I5: cream under-stroke (scene.py:160) | R2: origin -> pin (scene.py:160 tip at split 0) | EXEC-B037-PARITY J4a: root rides the lift (origin), tip follows the boat split"
+            "_why": "EXEC-B036-PARITY I5: cream under-stroke (scene.py:160) | R2: origin -> pin (scene.py:160 tip at split 0) | EXEC-B037-PARITY J4a: root rides the lift (origin), tip follows the boat split | EXEC-B039-PARITY J7b: fades film 273.217-273.717 as the B039 ray takes over the same geometry"
           },
           {
             "id": "vec-speedboat",
@@ -2126,6 +2135,15 @@
                   250.2197,
                   1,
                   "smooth"
+                ],
+                [
+                  271.0837,
+                  1
+                ],
+                [
+                  271.5837,
+                  0,
+                  "smooth"
                 ]
               ],
               "color": [
@@ -2140,7 +2158,7 @@
                 ]
               ]
             },
-            "_why": "EXEC-B036-PARITY I5: origin->speedboat data vector (scene.py:160) | R2: origin -> pin (scene.py:160 tip at split 0) | EXEC-B037-PARITY J4a: root rides the lift (origin), tip follows the boat split | EXEC-B037-PARITY D7: colour -> #6d3c0d from film 256.85 (cut ray colour); B036 unchanged"
+            "_why": "EXEC-B036-PARITY I5: origin->speedboat data vector (scene.py:160) | R2: origin -> pin (scene.py:160 tip at split 0) | EXEC-B037-PARITY J4a: root rides the lift (origin), tip follows the boat split | EXEC-B037-PARITY D7: colour -> #6d3c0d from film 256.85 (cut ray colour); B036 unchanged | EXEC-B039-PARITY J7b: fades film 273.217-273.717 as the B039 ray takes over the same geometry"
           },
           {
             "id": "vec-speedboat-dot",
@@ -2160,6 +2178,15 @@
                   250.2197,
                   1,
                   "smooth"
+                ],
+                [
+                  271.0837,
+                  1
+                ],
+                [
+                  271.5837,
+                  0,
+                  "smooth"
                 ]
               ],
               "color": [
@@ -2174,7 +2201,7 @@
                 ]
               ]
             },
-            "_why": "EXEC-B036-PARITY I5: tip dot r4 (scene.py:162) | EXEC-B037-PARITY D7: colour -> #6d3c0d from film 256.85 (cut ray colour); B036 unchanged"
+            "_why": "EXEC-B036-PARITY I5: tip dot r4 (scene.py:162) | EXEC-B037-PARITY D7: colour -> #6d3c0d from film 256.85 (cut ray colour); B036 unchanged | EXEC-B039-PARITY J7b: fades film 273.217-273.717 as the B039 ray takes over the same geometry"
           },
           {
             "id": "vec-houseboat-halo",
@@ -2193,10 +2220,19 @@
                   250.2197,
                   0.92,
                   "smooth"
+                ],
+                [
+                  271.0837,
+                  0.92
+                ],
+                [
+                  271.5837,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "EXEC-B036-PARITY I5: cream under-stroke (scene.py:160) | R2: origin -> pin (scene.py:160 tip at split 0) | EXEC-B037-PARITY J4a: root rides the lift (origin), tip follows the boat split"
+            "_why": "EXEC-B036-PARITY I5: cream under-stroke (scene.py:160) | R2: origin -> pin (scene.py:160 tip at split 0) | EXEC-B037-PARITY J4a: root rides the lift (origin), tip follows the boat split | EXEC-B039-PARITY J7b: fades film 273.217-273.717 as the B039 ray takes over the same geometry"
           },
           {
             "id": "vec-houseboat",
@@ -2215,10 +2251,19 @@
                   250.2197,
                   1,
                   "smooth"
+                ],
+                [
+                  271.0837,
+                  1
+                ],
+                [
+                  271.5837,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "EXEC-B036-PARITY I5: origin->houseboat data vector (scene.py:160) | R2: origin -> pin (scene.py:160 tip at split 0) | EXEC-B037-PARITY J4a: root rides the lift (origin), tip follows the boat split"
+            "_why": "EXEC-B036-PARITY I5: origin->houseboat data vector (scene.py:160) | R2: origin -> pin (scene.py:160 tip at split 0) | EXEC-B037-PARITY J4a: root rides the lift (origin), tip follows the boat split | EXEC-B039-PARITY J7b: fades film 273.217-273.717 as the B039 ray takes over the same geometry"
           },
           {
             "id": "vec-houseboat-dot",
@@ -2238,10 +2283,19 @@
                   250.2197,
                   1,
                   "smooth"
+                ],
+                [
+                  271.0837,
+                  1
+                ],
+                [
+                  271.5837,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "EXEC-B036-PARITY I5: tip dot r4 (scene.py:162)"
+            "_why": "EXEC-B036-PARITY I5: tip dot r4 (scene.py:162) | EXEC-B039-PARITY J7b: fades film 273.217-273.717 as the B039 ray takes over the same geometry"
           },
           {
             "id": "teal-speed-arrow",
@@ -2306,6 +2360,15 @@
                   250.2197,
                   0.73,
                   "smooth"
+                ],
+                [
+                  271.0837,
+                  0.73
+                ],
+                [
+                  271.5837,
+                  0,
+                  "smooth"
                 ]
               ],
               "color": [
@@ -2320,7 +2383,7 @@
                 ]
               ]
             },
-            "_why": "EXEC-B036-PARITY-R2: short leader pin -> hull (scene.py:178-181, alpha 185/255 drawn at the vec fade) | EXEC-B037-PARITY D7: colour -> #6d3c0d from film 256.85 (cut ray colour); B036 unchanged"
+            "_why": "EXEC-B036-PARITY-R2: short leader pin -> hull (scene.py:178-181, alpha 185/255 drawn at the vec fade) | EXEC-B037-PARITY D7: colour -> #6d3c0d from film 256.85 (cut ray colour); B036 unchanged | EXEC-B039-PARITY J7b: fades film 273.217-273.717 as the B039 ray takes over the same geometry"
           },
           {
             "id": "leader-houseboat",
@@ -2339,10 +2402,19 @@
                   250.2197,
                   0.73,
                   "smooth"
+                ],
+                [
+                  271.0837,
+                  0.73
+                ],
+                [
+                  271.5837,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "EXEC-B036-PARITY-R2: short leader pin -> hull (scene.py:178-181, alpha 185/255 drawn at the vec fade)"
+            "_why": "EXEC-B036-PARITY-R2: short leader pin -> hull (scene.py:178-181, alpha 185/255 drawn at the vec fade) | EXEC-B039-PARITY J7b: fades film 273.217-273.717 as the B039 ray takes over the same geometry"
           },
           {
             "id": "origin-dot",
@@ -2361,6 +2433,15 @@
                 [
                   250.2197,
                   0.94,
+                  "smooth"
+                ],
+                [
+                  271.0837,
+                  0.94
+                ],
+                [
+                  271.5837,
+                  0,
                   "smooth"
                 ]
               ]
@@ -2394,10 +2475,19 @@
                   271.6867,
                   0,
                   "smooth"
+                ],
+                [
+                  271.0837,
+                  0
+                ],
+                [
+                  271.5837,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "EXEC-B037-PARITY J4a: dot at the lifted origin where the boat arrows meet (scene.py:175)"
+            "_why": "EXEC-B037-PARITY J4a: dot at the lifted origin where the boat arrows meet (scene.py:175) | EXEC-B039-PARITY J7b: fades film 273.217-273.717 as the B039 ray takes over the same geometry"
           },
           {
             "id": "perp-size",
@@ -2440,11 +2530,11 @@
                   1
                 ],
                 [
-                  271.6338,
+                  270.7167,
                   1
                 ],
                 [
-                  272.1338,
+                  271.7167,
                   0,
                   "standard"
                 ]
@@ -2460,7 +2550,7 @@
                 ]
               }
             },
-            "_why": "EXEC-B036-PARITY I6: right angle between the tray axis and straight-up, drawn on \"perpendicular\" (live onset 256.273), held; marks sit at the origin as in scene.py corners (not the speedboat foot) | EXEC-B038-PARITY J6: bracket pulses on B038 \"perpendicular\" (drawn B036, held) | EXEC-B038-PARITY: bracket at the lifted origin (scene.py:118,168 center z=lifted grid), not the tray; B036 identical (origin z0.13 until lift)"
+            "_why": "EXEC-B036-PARITY I6: right angle between the tray axis and straight-up, drawn on \"perpendicular\" (live onset 256.273), held; marks sit at the origin as in scene.py corners (not the speedboat foot) | EXEC-B038-PARITY J6: bracket pulses on B038 \"perpendicular\" (drawn B036, held) | EXEC-B038-PARITY: bracket at the lifted origin (scene.py:118,168 center z=lifted grid), not the tray; B036 identical (origin z0.13 until lift) | EXEC-B039-PARITY J7a: exits with the boats film 272.85-273.85 (cut 260.6-261.6)"
           },
           {
             "id": "perp-history",
@@ -2503,11 +2593,11 @@
                   1
                 ],
                 [
-                  271.6338,
+                  270.7167,
                   1
                 ],
                 [
-                  272.1338,
+                  271.7167,
                   0,
                   "standard"
                 ]
@@ -2523,7 +2613,7 @@
                 ]
               }
             },
-            "_why": "EXEC-B036-PARITY I6: right angle between the tray axis and straight-up, drawn on \"perpendicular\" (live onset 256.273), held; marks sit at the origin as in scene.py corners (not the speedboat foot) | EXEC-B038-PARITY J6: bracket pulses on B038 \"perpendicular\" (drawn B036, held) | EXEC-B038-PARITY: bracket at the lifted origin (scene.py:118,168 center z=lifted grid), not the tray; B036 identical (origin z0.13 until lift)"
+            "_why": "EXEC-B036-PARITY I6: right angle between the tray axis and straight-up, drawn on \"perpendicular\" (live onset 256.273), held; marks sit at the origin as in scene.py corners (not the speedboat foot) | EXEC-B038-PARITY J6: bracket pulses on B038 \"perpendicular\" (drawn B036, held) | EXEC-B038-PARITY: bracket at the lifted origin (scene.py:118,168 center z=lifted grid), not the tray; B036 identical (origin z0.13 until lift) | EXEC-B039-PARITY J7a: exits with the boats film 272.85-273.85 (cut 260.6-261.6)"
           },
           {
             "id": "foot-ring-sb",
@@ -3380,11 +3470,11 @@
                   "standard"
                 ],
                 [
-                  271.6338,
+                  270.7167,
                   1
                 ],
                 [
-                  272.1338,
+                  271.7167,
                   0,
                   "standard"
                 ]
@@ -3400,7 +3490,7 @@
                 ]
               }
             },
-            "_why": "vertical Speed axis from the tray ORIGIN, perpendicular to History and Size; fades in voice+3.9..+4.4 (cut 242.38-242.88, film 254.633-255.133), cut colour/width/height measured at cut 243.48 | EXEC-B036-PARITY-R2 (was sbBase->axTop, popped in fully grown at film 258.6) | B039: fades as the 13-ray map grows",
+            "_why": "vertical Speed axis from the tray ORIGIN, perpendicular to History and Size; fades in voice+3.9..+4.4 (cut 242.38-242.88, film 254.633-255.133), cut colour/width/height measured at cut 243.48 | EXEC-B036-PARITY-R2 (was sbBase->axTop, popped in fully grown at film 258.6) | B039: fades as the 13-ray map grows | EXEC-B039-PARITY J7a: exits with the boats film 272.85-273.85 (cut 260.6-261.6)",
             "head": {
               "length": 14,
               "width": 12
@@ -3428,11 +3518,11 @@
                   "standard"
                 ],
                 [
-                  271.6338,
+                  270.7167,
                   1
                 ],
                 [
-                  272.1338,
+                  271.7167,
                   0,
                   "standard"
                 ]
@@ -3448,7 +3538,7 @@
                 ]
               }
             },
-            "_why": "SPEED label at axis top, cut ~245.75; F-MERGE6: anchor 0.85 + pulse gain 0.75 keep left edge >=66 px at pulse peak (was 54) | B039: fades as the 13-ray map grows, as in cut 260-263 (speedboat leaves, its lift becomes the map's stem) | EXEC-B036-PARITY-R2: sits right of the origin axis tip (scene.py chart(top+[70,0]))"
+            "_why": "SPEED label at axis top, cut ~245.75; F-MERGE6: anchor 0.85 + pulse gain 0.75 keep left edge >=66 px at pulse peak (was 54) | B039: fades as the 13-ray map grows, as in cut 260-263 (speedboat leaves, its lift becomes the map's stem) | EXEC-B036-PARITY-R2: sits right of the origin axis tip (scene.py chart(top+[70,0])) | EXEC-B039-PARITY J7a: exits with the boats film 272.85-273.85 (cut 260.6-261.6)"
           },
           {
             "id": "houseboat",
@@ -3538,6 +3628,15 @@
                   249.0997,
                   1,
                   "standard"
+                ],
+                [
+                  270.7167,
+                  1
+                ],
+                [
+                  271.7167,
+                  0,
+                  "standard"
                 ]
               ],
               "scale": {
@@ -3551,7 +3650,7 @@
                 ]
               }
             },
-            "_why": "houseboat stays on the tray (cut defect: it floated) | R2: hull at pin -/+1.09*camera right (scene.py:179), cut framing | EXEC-B037-PARITY J3: floats at grid height film 258.29, drops below to z1.07 by 263.95 (cut 245.54 / 249.10-252.11)"
+            "_why": "houseboat stays on the tray (cut defect: it floated) | R2: hull at pin -/+1.09*camera right (scene.py:179), cut framing | EXEC-B037-PARITY J3: floats at grid height film 258.29, drops below to z1.07 by 263.95 (cut 245.54 / 249.10-252.11) | EXEC-B039-PARITY J7a: houseboat fade-out added film 272.85-273.85 (was missing; cut 260.6-261.6)"
           },
           {
             "id": "speedboat",
@@ -3643,11 +3742,11 @@
                   "standard"
                 ],
                 [
-                  271.6338,
+                  270.7167,
                   1
                 ],
                 [
-                  272.1338,
+                  271.7167,
                   0,
                   "standard"
                 ]
@@ -3668,7 +3767,7 @@
                 ]
               }
             },
-            "_why": "speedboat lifts on SPEED to [6,2,3] by 248 (one eased move) | B039: fades as the 13-ray map grows, as in cut 260-263 (speedboat leaves, its lift becomes the map's stem) | R2: hull at pin -/+1.09*camera right (scene.py:179), cut framing | EXEC-B037-PARITY J3: lift moved into B037, z0.13->2.30 film 257.29-258.29 with the grid, ->2.99 by 262.55 (cut 245.04-250.71); +0.30 to tip-speedboat is plan J5a (B038) | EXEC-B038-PARITY J5a: +0.30 extra rise film 263.43-264.61 (cut 251.18-252.36, spatial.py extra) to tip-speedboat z3.28977"
+            "_why": "speedboat lifts on SPEED to [6,2,3] by 248 (one eased move) | B039: fades as the 13-ray map grows, as in cut 260-263 (speedboat leaves, its lift becomes the map's stem) | R2: hull at pin -/+1.09*camera right (scene.py:179), cut framing | EXEC-B037-PARITY J3: lift moved into B037, z0.13->2.30 film 257.29-258.29 with the grid, ->2.99 by 262.55 (cut 245.04-250.71); +0.30 to tip-speedboat is plan J5a (B038) | EXEC-B038-PARITY J5a: +0.30 extra rise film 263.43-264.61 (cut 251.18-252.36, spatial.py extra) to tip-speedboat z3.28977 | EXEC-B039-PARITY J7a: exits with the boats film 272.85-273.85 (cut 260.6-261.6)"
           },
           {
             "id": "chip-c62",
@@ -3852,7 +3951,7 @@
           720
         ],
         "time": [
-          271.3338,
+          271.0837,
           1000000000.0
         ],
         "id": "b039-map-halo",
@@ -3863,10 +3962,10 @@
             "from": "origin",
             "to": "tip-speedboat",
             "color": "#f8e7c6",
-            "width": 22,
+            "width": 12,
             "head": {
-              "length": 38,
-              "width": 36
+              "length": 24,
+              "width": 22
             },
             "tracks": {
               "draw": [
@@ -3877,17 +3976,12 @@
               ],
               "opacity": [
                 [
-                  271.6138,
-                  0
-                ],
-                [
-                  272.8838,
-                  1,
-                  "smoothstep"
+                  271.0837,
+                  1
                 ]
               ]
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale)"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
           {
             "id": "ray-houseboat-halo",
@@ -3895,10 +3989,10 @@
             "from": "origin",
             "to": "tip-houseboat",
             "color": "#f8e7c6",
-            "width": 22,
+            "width": 12,
             "head": {
-              "length": 38,
-              "width": 36
+              "length": 24,
+              "width": 22
             },
             "tracks": {
               "draw": [
@@ -3909,17 +4003,12 @@
               ],
               "opacity": [
                 [
-                  271.6138,
-                  0
-                ],
-                [
-                  272.8838,
-                  1,
-                  "smoothstep"
+                  271.0837,
+                  1
                 ]
               ]
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale)"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
           {
             "id": "ray-canoe-halo",
@@ -3927,10 +4016,10 @@
             "from": "origin",
             "to": "tip-canoe",
             "color": "#f8e7c6",
-            "width": 22,
+            "width": 12,
             "head": {
-              "length": 38,
-              "width": 36
+              "length": 24,
+              "width": 22
             },
             "tracks": {
               "draw": [
@@ -3955,7 +4044,7 @@
                 ]
               ]
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale)"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
           {
             "id": "ray-galleon-halo",
@@ -3963,10 +4052,10 @@
             "from": "origin",
             "to": "tip-galleon",
             "color": "#f8e7c6",
-            "width": 22,
+            "width": 12,
             "head": {
-              "length": 38,
-              "width": 36
+              "length": 24,
+              "width": 22
             },
             "tracks": {
               "draw": [
@@ -3991,7 +4080,7 @@
                 ]
               ]
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale)"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
           {
             "id": "ray-yacht-halo",
@@ -3999,10 +4088,10 @@
             "from": "origin",
             "to": "tip-yacht",
             "color": "#f8e7c6",
-            "width": 22,
+            "width": 12,
             "head": {
-              "length": 38,
-              "width": 36
+              "length": 24,
+              "width": 22
             },
             "tracks": {
               "draw": [
@@ -4027,7 +4116,7 @@
                 ]
               ]
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale)"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
           {
             "id": "ray-kayak-halo",
@@ -4035,10 +4124,10 @@
             "from": "origin",
             "to": "tip-kayak",
             "color": "#f8e7c6",
-            "width": 22,
+            "width": 12,
             "head": {
-              "length": 38,
-              "width": 36
+              "length": 24,
+              "width": 22
             },
             "tracks": {
               "draw": [
@@ -4063,7 +4152,7 @@
                 ]
               ]
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale)"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
           {
             "id": "ray-runabout-halo",
@@ -4071,10 +4160,10 @@
             "from": "origin",
             "to": "tip-runabout",
             "color": "#f8e7c6",
-            "width": 22,
+            "width": 12,
             "head": {
-              "length": 38,
-              "width": 36
+              "length": 24,
+              "width": 22
             },
             "tracks": {
               "draw": [
@@ -4099,7 +4188,7 @@
                 ]
               ]
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale)"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
           {
             "id": "ray-longship-halo",
@@ -4107,10 +4196,10 @@
             "from": "origin",
             "to": "tip-longship",
             "color": "#f8e7c6",
-            "width": 22,
+            "width": 12,
             "head": {
-              "length": 38,
-              "width": 36
+              "length": 24,
+              "width": 22
             },
             "tracks": {
               "draw": [
@@ -4135,7 +4224,7 @@
                 ]
               ]
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale)"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
           {
             "id": "ray-coracle-halo",
@@ -4143,10 +4232,10 @@
             "from": "origin",
             "to": "tip-coracle",
             "color": "#f8e7c6",
-            "width": 22,
+            "width": 12,
             "head": {
-              "length": 38,
-              "width": 36
+              "length": 24,
+              "width": 22
             },
             "tracks": {
               "draw": [
@@ -4171,7 +4260,7 @@
                 ]
               ]
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale)"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
           {
             "id": "ray-carrack-halo",
@@ -4179,10 +4268,10 @@
             "from": "origin",
             "to": "tip-carrack",
             "color": "#f8e7c6",
-            "width": 22,
+            "width": 12,
             "head": {
-              "length": 38,
-              "width": 36
+              "length": 24,
+              "width": 22
             },
             "tracks": {
               "draw": [
@@ -4207,7 +4296,7 @@
                 ]
               ]
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale)"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
           {
             "id": "ray-trireme-halo",
@@ -4215,10 +4304,10 @@
             "from": "origin",
             "to": "tip-trireme",
             "color": "#f8e7c6",
-            "width": 22,
+            "width": 12,
             "head": {
-              "length": 38,
-              "width": 36
+              "length": 24,
+              "width": 22
             },
             "tracks": {
               "draw": [
@@ -4243,7 +4332,7 @@
                 ]
               ]
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale)"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
           {
             "id": "ray-hovercraft-halo",
@@ -4251,10 +4340,10 @@
             "from": "origin",
             "to": "tip-hovercraft",
             "color": "#f8e7c6",
-            "width": 22,
+            "width": 12,
             "head": {
-              "length": 38,
-              "width": 36
+              "length": 24,
+              "width": 22
             },
             "tracks": {
               "draw": [
@@ -4279,7 +4368,7 @@
                 ]
               ]
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale)"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           },
           {
             "id": "ray-cutter-halo",
@@ -4287,10 +4376,10 @@
             "from": "origin",
             "to": "tip-cutter",
             "color": "#f8e7c6",
-            "width": 22,
+            "width": 12,
             "head": {
-              "length": 38,
-              "width": 36
+              "length": 24,
+              "width": 22
             },
             "tracks": {
               "draw": [
@@ -4315,7 +4404,7 @@
                 ]
               ]
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale)"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
           }
         ],
         "why": "B039: cream halos of the 13-ray map, drawn under all ink (cut 260-266 s look)"
@@ -4330,7 +4419,7 @@
           720
         ],
         "time": [
-          271.3338,
+          271.0837,
           1000000000.0
         ],
         "id": "b039-map",
@@ -4353,9 +4442,19 @@
                   1,
                   "standard"
                 ]
-              ]
+              ],
+              "width": {
+                "base": 3,
+                "add": [
+                  {
+                    "signal": "pulse-map-b039",
+                    "out": "scale",
+                    "gain": 6
+                  }
+                ]
+              }
             },
-            "_why": "cut 263-266: green stem from the tray origin up to the map centre, so the map visibly stands on the tray"
+            "_why": "cut 263-266: green stem from the tray origin up to the map centre, so the map visibly stands on the tray | EXEC-B039-PARITY J6: stem pulses on B039 \"map\" 274.15"
           },
           {
             "id": "ray-speedboat",
@@ -4363,10 +4462,10 @@
             "from": "origin",
             "to": "tip-speedboat",
             "color": "#6d3c0d",
-            "width": 14,
+            "width": 8,
             "head": {
-              "length": 30,
-              "width": 28
+              "length": 20,
+              "width": 18
             },
             "tracks": {
               "draw": [
@@ -4377,17 +4476,12 @@
               ],
               "opacity": [
                 [
-                  271.6138,
-                  0
-                ],
-                [
-                  272.8838,
-                  1,
-                  "smoothstep"
+                  271.0837,
+                  1
                 ]
               ]
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B038-PARITY J7b/D7: ray colour #6d3c0d (cut (109,60,13)), continuous with the B037/B038 arrow"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B038-PARITY J7b/D7: ray colour #6d3c0d (cut (109,60,13)), continuous with the B037/B038 arrow | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
           },
           {
             "id": "tipdot-speedboat",
@@ -4400,15 +4494,60 @@
             "tracks": {
               "opacity": [
                 [
-                  271.6138,
-                  0
-                ],
-                [
-                  272.8838,
+                  271.0837,
                   1
                 ]
               ]
-            }
+            },
+            "_why": " | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038)"
+          },
+          {
+            "id": "leader-speedboat",
+            "kind": "line",
+            "from": "tip-speedboat",
+            "to": "chipedge-speedboat",
+            "color": "#27535b",
+            "width": 2,
+            "alpha": 0.86,
+            "tracks": {
+              "draw": [
+                [
+                  271.7167,
+                  0
+                ],
+                [
+                  272.2167,
+                  1,
+                  "smoothstep"
+                ]
+              ]
+            },
+            "_why": "EXEC-B039-PARITY J7a: leader tip -> name plate edge, grows as the plate fades in after the picture is gone"
+          },
+          {
+            "id": "chip-speedboat",
+            "kind": "sprite",
+            "at": "chip-speedboat",
+            "asset": "b039-chip_speedboat",
+            "size": 1.3,
+            "anchor": [
+              0.5,
+              0.5
+            ],
+            "tracks": {
+              "opacity": [
+                [
+                  271.7167,
+                  0
+                ],
+                [
+                  272.2167,
+                  1,
+                  "smoothstep"
+                ]
+              ]
+            },
+            "_why": "EXEC-B039-PARITY J7a: name plate fades in film 273.85-274.35, only after the boat picture has faded (Hadi 10:15); 13 labels on 13 rays like the cut"
           },
           {
             "id": "ray-houseboat",
@@ -4416,10 +4555,10 @@
             "from": "origin",
             "to": "tip-houseboat",
             "color": "#2a6378",
-            "width": 14,
+            "width": 8,
             "head": {
-              "length": 30,
-              "width": 28
+              "length": 20,
+              "width": 18
             },
             "tracks": {
               "draw": [
@@ -4430,17 +4569,12 @@
               ],
               "opacity": [
                 [
-                  271.6138,
-                  0
-                ],
-                [
-                  272.8838,
-                  1,
-                  "smoothstep"
+                  271.0837,
+                  1
                 ]
               ]
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
           },
           {
             "id": "tipdot-houseboat",
@@ -4453,15 +4587,60 @@
             "tracks": {
               "opacity": [
                 [
-                  271.6138,
-                  0
-                ],
-                [
-                  272.8838,
+                  271.0837,
                   1
                 ]
               ]
-            }
+            },
+            "_why": " | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038)"
+          },
+          {
+            "id": "leader-houseboat",
+            "kind": "line",
+            "from": "tip-houseboat",
+            "to": "chipedge-houseboat",
+            "color": "#27535b",
+            "width": 2,
+            "alpha": 0.86,
+            "tracks": {
+              "draw": [
+                [
+                  271.7167,
+                  0
+                ],
+                [
+                  272.2167,
+                  1,
+                  "smoothstep"
+                ]
+              ]
+            },
+            "_why": "EXEC-B039-PARITY J7a: leader tip -> name plate edge, grows as the plate fades in after the picture is gone"
+          },
+          {
+            "id": "chip-houseboat",
+            "kind": "sprite",
+            "at": "chip-houseboat",
+            "asset": "b039-chip_houseboat",
+            "size": 1.28,
+            "anchor": [
+              0.5,
+              0.5
+            ],
+            "tracks": {
+              "opacity": [
+                [
+                  271.7167,
+                  0
+                ],
+                [
+                  272.2167,
+                  1,
+                  "smoothstep"
+                ]
+              ]
+            },
+            "_why": "EXEC-B039-PARITY J7a: name plate fades in film 273.85-274.35, only after the boat picture has faded (Hadi 10:15); 13 labels on 13 rays like the cut"
           },
           {
             "id": "ray-canoe",
@@ -4469,10 +4648,10 @@
             "from": "origin",
             "to": "tip-canoe",
             "color": "#2a6378",
-            "width": 14,
+            "width": 8,
             "head": {
-              "length": 30,
-              "width": 28
+              "length": 20,
+              "width": 18
             },
             "tracks": {
               "draw": [
@@ -4497,7 +4676,7 @@
                 ]
               ]
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
           },
           {
             "id": "tipdot-canoe",
@@ -4574,10 +4753,10 @@
             "from": "origin",
             "to": "tip-galleon",
             "color": "#2a6378",
-            "width": 14,
+            "width": 8,
             "head": {
-              "length": 30,
-              "width": 28
+              "length": 20,
+              "width": 18
             },
             "tracks": {
               "draw": [
@@ -4602,7 +4781,7 @@
                 ]
               ]
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
           },
           {
             "id": "tipdot-galleon",
@@ -4679,10 +4858,10 @@
             "from": "origin",
             "to": "tip-yacht",
             "color": "#2a6378",
-            "width": 14,
+            "width": 8,
             "head": {
-              "length": 30,
-              "width": 28
+              "length": 20,
+              "width": 18
             },
             "tracks": {
               "draw": [
@@ -4707,7 +4886,7 @@
                 ]
               ]
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
           },
           {
             "id": "tipdot-yacht",
@@ -4784,10 +4963,10 @@
             "from": "origin",
             "to": "tip-kayak",
             "color": "#2a6378",
-            "width": 14,
+            "width": 8,
             "head": {
-              "length": 30,
-              "width": 28
+              "length": 20,
+              "width": 18
             },
             "tracks": {
               "draw": [
@@ -4812,7 +4991,7 @@
                 ]
               ]
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
           },
           {
             "id": "tipdot-kayak",
@@ -4889,10 +5068,10 @@
             "from": "origin",
             "to": "tip-runabout",
             "color": "#2a6378",
-            "width": 14,
+            "width": 8,
             "head": {
-              "length": 30,
-              "width": 28
+              "length": 20,
+              "width": 18
             },
             "tracks": {
               "draw": [
@@ -4917,7 +5096,7 @@
                 ]
               ]
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
           },
           {
             "id": "tipdot-runabout",
@@ -4994,10 +5173,10 @@
             "from": "origin",
             "to": "tip-longship",
             "color": "#2a6378",
-            "width": 14,
+            "width": 8,
             "head": {
-              "length": 30,
-              "width": 28
+              "length": 20,
+              "width": 18
             },
             "tracks": {
               "draw": [
@@ -5022,7 +5201,7 @@
                 ]
               ]
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
           },
           {
             "id": "tipdot-longship",
@@ -5099,10 +5278,10 @@
             "from": "origin",
             "to": "tip-coracle",
             "color": "#2a6378",
-            "width": 14,
+            "width": 8,
             "head": {
-              "length": 30,
-              "width": 28
+              "length": 20,
+              "width": 18
             },
             "tracks": {
               "draw": [
@@ -5127,7 +5306,7 @@
                 ]
               ]
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
           },
           {
             "id": "tipdot-coracle",
@@ -5204,10 +5383,10 @@
             "from": "origin",
             "to": "tip-carrack",
             "color": "#2a6378",
-            "width": 14,
+            "width": 8,
             "head": {
-              "length": 30,
-              "width": 28
+              "length": 20,
+              "width": 18
             },
             "tracks": {
               "draw": [
@@ -5232,7 +5411,7 @@
                 ]
               ]
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
           },
           {
             "id": "tipdot-carrack",
@@ -5309,10 +5488,10 @@
             "from": "origin",
             "to": "tip-trireme",
             "color": "#2a6378",
-            "width": 14,
+            "width": 8,
             "head": {
-              "length": 30,
-              "width": 28
+              "length": 20,
+              "width": 18
             },
             "tracks": {
               "draw": [
@@ -5337,7 +5516,7 @@
                 ]
               ]
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
           },
           {
             "id": "tipdot-trireme",
@@ -5414,10 +5593,10 @@
             "from": "origin",
             "to": "tip-hovercraft",
             "color": "#2a6378",
-            "width": 14,
+            "width": 8,
             "head": {
-              "length": 30,
-              "width": 28
+              "length": 20,
+              "width": 18
             },
             "tracks": {
               "draw": [
@@ -5442,7 +5621,7 @@
                 ]
               ]
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
           },
           {
             "id": "tipdot-hovercraft",
@@ -5519,10 +5698,10 @@
             "from": "origin",
             "to": "tip-cutter",
             "color": "#2a6378",
-            "width": 14,
+            "width": 8,
             "head": {
-              "length": 30,
-              "width": 28
+              "length": 20,
+              "width": 18
             },
             "tracks": {
               "draw": [
@@ -5547,7 +5726,7 @@
                 ]
               ]
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18"
           },
           {
             "id": "tipdot-cutter",
@@ -5628,7 +5807,7 @@
             "color": "#234e49"
           }
         ],
-        "why": "B039 \"What would our map look like if we gave every vessel a number for speed?\": 13 rays lift above the tray in turn, cut settled camera, no camera move; no chip on speedboat/houseboat while their images show"
+        "why": "B039 \"What would our map look like if we gave every vessel a number for speed?\": 13 rays lift above the tray in turn, cut settled camera, no camera move; speedboat/houseboat plates appear only after their pictures fade (film 273.85-274.35)"
       }
     ]
   },
@@ -5696,6 +5875,14 @@
       "attack": 0.08,
       "release": 0.35,
       "mention": "B038 \"perpendicular\" (live onset 270.74): pulse peak onset-20ms (plan J6)"
+    },
+    "pulse-map-b039": {
+      "type": "pulse",
+      "at": "say-map-b039",
+      "amount": 0.2,
+      "attack": 0.08,
+      "release": 0.35,
+      "mention": "B039 \"map\" (live onset 274.17): pulse peak onset-20ms (plan J6)"
     }
   },
   "cues": {
@@ -5706,7 +5893,8 @@
     "say-houseboat-b037": 262.64,
     "say-speedboat-b038": 264.86,
     "say-mark-b038": 266.1,
-    "say-perpendicular-b038": 270.72
+    "say-perpendicular-b038": 270.72,
+    "say-map-b039": 274.15
   },
   "tracks": {},
   "assets": {
@@ -6128,6 +6316,16 @@
       "src": "assets/cut-parity/b036-040/grid_lift_wave3.png",
       "sha256": "8f4b1d3dd67514b0d77254a0f25b66e372e76c4036f7eaf7d5b5181c349eef1a",
       "note": "EXEC-B037-PARITY A1: cyan lattice texture on the flat-grid footprint (scene.py glow/core), plain (make_assets_b037.py)"
+    },
+    "b039-chip_speedboat": {
+      "src": "assets/cut-parity/b036-040/chip_speedboat.png",
+      "sha256": "9e2bdac7282d73af8dc05539edbef6a635c773a99ec71dd89ada0f3badd797ab",
+      "note": "EXEC-B039-PARITY J7a: b039-style name plate (150px, cream, Noto Sans Bold 92, matched to chip_canoe)"
+    },
+    "b039-chip_houseboat": {
+      "src": "assets/cut-parity/b036-040/chip_houseboat.png",
+      "sha256": "2b923c617fe38b2dc072f5ebd2a34e9854fa3aecba54cca3d06ed1e7fea0493a",
+      "note": "EXEC-B039-PARITY J7a: b039-style name plate (150px, cream, Noto Sans Bold 92, matched to chip_canoe)"
     }
   },
   "audio_runs": {
@@ -8512,6 +8710,26 @@
             ],
             "standard"
           ]
+        ],
+        "chip-speedboat": [
+          0.60681,
+          -2.05449,
+          3.40977
+        ],
+        "chipedge-speedboat": [
+          0.77681,
+          -1.73449,
+          3.30977
+        ],
+        "chip-houseboat": [
+          0.41373,
+          -2.32687,
+          0.71977
+        ],
+        "chipedge-houseboat": [
+          0.91373,
+          -1.76687,
+          1.01977
         ]
       },
       "why": "Cut's established B036 move (ChatGPT scene.py camera(u)), placed on the B036 voice; no other camera move (Hadi 10:14/10:21)."
