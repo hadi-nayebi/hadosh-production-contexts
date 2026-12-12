@@ -9063,37 +9063,35 @@
   "pulse-2-b012": {
    "type": "pulse",
    "at": [
-    55.338
+    55.653
    ],
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
-   "mention": "B012 \"numbers\"",
-   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
+   "mention": "B012 \"NUM-bers\" (the ONE pulse for this mention; pulse-4/pulse-8 firings on the same word removed, ATOM-B012-PULSE-SPACING row 6035)",
+   "sync": "peak = at+attack = stressed-syllable onset - 20 ms. Onset 55.823 = the take that plays (voices has no 'hadi' key -> Ravi take ravi-b012 in both modes): faster-whisper small.en 'numbers' 1.640 s in clip + waveform energy onset ~1.645 s, clip at 54.178333. Hadi take voice-12 onset is 55.608 (clip 1.43): on clone/Hadi swap set at = 55.438."
   },
   "pulse-4-b012-13": {
    "type": "pulse",
    "at": [
-    55.338,
     60.443
    ],
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
-   "mention": "B012 \"numbers\"; B013 \"Look at FOUR\"",
+   "mention": "B013 \"Look at FOUR\" (B012 \"numbers\" firing removed: one pulse per mention, row 6035)",
    "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
   },
   "pulse-8-b012-15": {
    "type": "pulse",
    "at": [
-    55.338,
     61.673,
     78.022
    ],
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
-   "mention": "B012 \"numbers\"; B013 \"EIGHT is twice four\"; B015 \"over EIGHT\"",
+   "mention": "B013 \"EIGHT is twice four\"; B015 \"over EIGHT\" (B012 \"numbers\" firing removed: one pulse per mention, row 6035)",
    "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
   },
   "pulse-canoe-b014": {
