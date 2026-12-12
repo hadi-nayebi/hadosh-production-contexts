@@ -1,0 +1,221 @@
+[
+ {
+  "job_id": "ATOM-B012-PULSE-SPACING-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6035.md",
+   "jobs/ctx/6126.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review 6126",
+  "enqueued_at": 1797068659.7189004
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-044450.json"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch fda5445 ledger (1 jobs)",
+  "enqueued_at": 1797068690.9717052
+ },
+ {
+  "job_id": "CTX-ASSET-B038",
+  "author": "ravi",
+  "files": [
+   "context/B038.md",
+   "context/reports/REVIEW-CTX-ASSET-B038.md",
+   "jobs/ctx/1593.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 22,
+  "beat_bytes": {
+   "B038.md": [
+    72546,
+    72583
+   ],
+   "REVIEW-CTX-ASSET-B038.md": [
+    0,
+    1494
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-ASSET-B038 (REVIEW-CTX-ASSET-B038)",
+  "enqueued_at": 1797068740.9179964
+ },
+ {
+  "job_id": "CTX-ASSET-B040",
+  "author": "ravi",
+  "files": [
+   "context/B040.md",
+   "context/reports/REVIEW-CTX-ASSET-B040.md",
+   "jobs/ctx/1595.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B040.md": [
+    60825,
+    60841
+   ],
+   "REVIEW-CTX-ASSET-B040.md": [
+    0,
+    1808
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-ASSET-B040 (REVIEW-CTX-ASSET-B040)",
+  "enqueued_at": 1797068748.263398
+ },
+ {
+  "job_id": "SKEL-B057",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3216.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "review: effective yes",
+  "enqueued_at": 1797068751.4287872
+ },
+ {
+  "job_id": "CTX-AUD-B050",
+  "author": "ravi",
+  "files": [
+   "context/B050.md",
+   "context/reports/REVIEW-CTX-AUD-B050.md",
+   "jobs/ctx/1590.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "B050.md": [
+    48362,
+    48414
+   ],
+   "REVIEW-CTX-AUD-B050.md": [
+    0,
+    1260
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-AUD-B050 (REVIEW-CTX-AUD-B050)",
+  "enqueued_at": 1797068752.0532856
+ },
+ {
+  "job_id": "SKEL-B058",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3222.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "review: effective yes",
+  "enqueued_at": 1797068752.3257904
+ },
+ {
+  "job_id": "CTX-ASSET-B039",
+  "author": "ravi",
+  "files": [
+   "context/B039.md",
+   "context/reports/REVIEW-CTX-ASSET-B039.md",
+   "jobs/ctx/1594.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B039.md": [
+    77301,
+    77318
+   ],
+   "REVIEW-CTX-ASSET-B039.md": [
+    0,
+    1531
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-ASSET-B039 (REVIEW-CTX-ASSET-B039)",
+  "enqueued_at": 1797068760.3365552
+ },
+ {
+  "job_id": "CTX-ASSET-B002",
+  "author": "ravi",
+  "files": [
+   "context/B002.md",
+   "context/reports/REVIEW-CTX-ASSET-B002.md",
+   "jobs/ctx/1607.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B002.md": [
+    29611,
+    29659
+   ],
+   "REVIEW-CTX-ASSET-B002.md": [
+    0,
+    1880
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-ASSET-B002 (REVIEW-CTX-ASSET-B002)",
+  "enqueued_at": 1797068766.0321643
+ },
+ {
+  "job_id": "SYNC-MERGE-0446",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1974.md",
+   "jobs/ctx/2171.md",
+   "jobs/ctx/2172.md",
+   "jobs/ctx/5203.md",
+   "jobs/ctx/5205.md",
+   "jobs/ctx/5207.md",
+   "jobs/ctx/5209.md",
+   "jobs/ctx/5211.md",
+   "jobs/ctx/5213.md",
+   "jobs/ctx/5215.md",
+   "jobs/ctx/5217.md",
+   "jobs/ctx/5219.md",
+   "jobs/ctx/5425.md",
+   "jobs/ctx/6024.md",
+   "jobs/ctx/6127.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 22,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 15 files (branch+local merged / newest job state)"
+ }
+]
