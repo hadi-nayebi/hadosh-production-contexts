@@ -1186,3 +1186,12 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-234/L-235/L-236 | applied: duplicates grepped+stamped consistent-not-opposite prod6725/6729/6736/6769/6825; REOPENED=open honoured rev6792-6799 | 10:53 |
 | L-236 | applied: latest marker wins state+deadline, ISO/space stamps parsed, superseded stamp row6769 not credited, rev6792-6799 latest-marker check | 10:53 |
 | L-238 | applied: producer gate grep maturity:checked=0 enforced in apply assert prod6725/6729/6736/6769/6825, raw only, PASS6 FAIL2 | 10:53 |
+
+## Applied-by - Noema (2026-12-12 10:59 EST, cycle1055 rows 6796/6799/6826-6828+6800-6807rev)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-237/t-022 | applied: prod5/rev8 stale1 GH1=GH2 commit-rejected bde61518 refetch changed 0/27 head b57787fe gh<=4 refetch0=0 | 10:59 |
+| L-234/L-235/L-236 | applied: duplicates grepped+stamped consistent prod6796/6799/6826-6828; REOPENED/latest-marker rev6800-6807 (6804 restamp REOPENED B085:338) | 10:59 |
+| L-238 | applied: producer gate maturity:checked=0 assert prod5, raw only | 10:59 |
+| L-239 | applied: parent re-read front matter/status of all 13 rows pre-commit, worker report not trusted as flip | 10:59 |
+| L-240 | not relevant: no log-parse/snapshot comparison this cycle; segment/query-time gate noted | 10:59 |
