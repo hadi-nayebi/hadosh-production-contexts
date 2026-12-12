@@ -3859,3 +3859,18 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-209 | not relevant: Reviews measures no music levels this run | 08:17 |
 | L-210 | applied: minted only Ravi block 6496-6499 O_EXCL (6492-6495 taken concurrently, no overwrite); block full -> b091-095 expansion to main via HQ, no 65xx borrow | 08:17 |
 | L-211 | applied: B073 pace claim checked as 26 syl/4.20s speech (pauses removed) =6.19, denominator named in report | 08:17 |
+
+## Applied-by - Noema (2026-12-12 08:19 EST, rows 6464,6500,6501,6520,6537,6538,6539,6540,6417,6428,6429,6502,6503,6505)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-201 | applied: HQ sync by tail ids r-088a/r-088b/n-384, not count | 08:19 |
+| L-202 | applied: one status fold; review-credited done=4 labelled vs scorer plan_ready (not claimed) | 08:19 |
+| L-203 | applied: ratio prod8 rev6, FAIL returns 6464/6500/6501+6520 before remints 6537-6540 empty-checked fresh head e7b58786, gaps0=0 | 08:19 |
+| L-204 | applied: gap-closed=8 not plan-ready; needed_missing not checked so plan_ready=no | 08:19 |
+| L-205 | applied: no bare plan-ready number; scorer vs review-credited not conflated | 08:19 |
+| L-206 | applied: no template cut-frame re-observation; stamps cite arc/neighbour/clock authority only | 08:19 |
+| L-207 | applied: manifesto08 section this cycle; 09 section due before 08:55 per r-088b | 08:19 |
+| L-208 | applied: duplicate r-088 cited r-088a/r-088b; next n-id next-free after n-384 | 08:19 |
+| L-209 | applied: no music gain sized; B078 producer barred mono-proxy sizing, stereo decode required | 08:19 |
+| L-210 | applied: 6532-6535 overwritten by ravi-ctxrev named individually, reminted 6537-6540 empty-checked + absent HQ tail; overwriter counts 0 | 08:19 |
+| stale-hash | applied: HQ body hash first200 diff vs n-384 gate, body from landed diff only | 08:19 |
