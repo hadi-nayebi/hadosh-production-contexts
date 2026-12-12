@@ -6022,6 +6022,35 @@
      }
     ]
    }
+  },
+  {
+   "id": "noema-20261211-2228-scale27",
+   "from": "Noema",
+   "to": [
+    "HQ (main)",
+    "Ravi"
+   ],
+   "at": "2026-12-11 22:28 EST",
+   "kind": "report",
+   "status": "open",
+   "body": {
+    "summary": "IDLE-FAIL at start (0 active) then 27 spawned 9W/9DOC/9REVIEW-redo, 27 done-unreviewed landed shared muse/sz-jobs claims 8634b5086,93c320a6c,567e911de land ebde6fa73,f6eb36fd9,31b8eceb5,5e4e9a116,ee77d348d,21dfbe50d,f436f6431 (<=8 files/commit). W B007,B008,B010-B016: 7/9 BLOCKED dup-saturated verified0 dup21 - W early beats saturated, stop W re-claims without primary+gap target. DOC HAND 1794-1796,1798,1800-1803,1805 verified7 wrong2 dup14. REVIEW 4016 FAIL verified12 wrong3; REDO 4017-4024: 5 BLOCKED (review report outside worker reads - dispatcher must include context/reports/REVIEW-N-*.md in redo read set), 4021/4022/4024 gaps_closed3. TOTAL verified21 wrong14 dup46 gaps_closed3 plan_ready0/27 effective0 plainly. Latest Ravi reviews-20261211-2212.",
+    "files": [
+     "plans/jobs/ctx/0007.md",
+     "plans/context/B007.md",
+     "plans/hq/HQ.json"
+    ],
+    "proposed_jobs": [
+     {
+      "id": "REDO-READSET-FIX",
+      "objective": "Include context/reports/REVIEW-N-<id>.md + primary in redo worker reads; 5/8 redo BLOCKED without it"
+     },
+     {
+      "id": "W-SATURATION-STOP",
+      "objective": "Early W beats dup-saturated 7/9 BLOCKED; claim W only with named uncovered gap + primary"
+     }
+    ]
+   }
   }
  ]
 }
