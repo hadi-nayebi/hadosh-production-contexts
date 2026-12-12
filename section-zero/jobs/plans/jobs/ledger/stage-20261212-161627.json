@@ -1,0 +1,28 @@
+[
+ {
+  "job_id": "LAYER-B068-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B068-4: pulses \u2014 one brick-group pulse (rays 05-08,13 1.10x from fan origin, peak node 443.491 = measured /b/ onset -20 ms); wood/stone/price/durability suppressed with reasons",
+  "files": [
+   "system/scenes/section-zero/b066-071.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "ab8d64f72f9dc200840b11c0299f85111c9c2835"
+ },
+ {
+  "job_id": "LAYER-B079-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B079-1: b079-void shared computer void under B079, closing last black step in b076-080",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "ab8d64f72f9dc200840b11c0299f85111c9c2835"
+ }
+]

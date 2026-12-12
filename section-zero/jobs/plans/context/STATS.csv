@@ -503,7 +503,6 @@ TLDR-1417,B086,REV-1443,14:44,14:50,6,3,3,5,0,0,1,yes,REV-1443,0,0,6,yes,y
 TLDR-1438,B075a,REV-1443,14:44,14:50,6,3,3,4,1,0,1,yes,REV-1443,0,0,5,yes,y
 GAPCLOSE-B051-1505,B051,GAPCLOSE,15:00,15:04,4,1,1,5,0,0,2,yes,REVIEW-CTXREV-1517,0,0,1,no,y
 GAPCLOSE-B086-1505,B086,GAPCLOSE,15:00,15:04,4,1,1,5,0,0,2,yes,REVIEW-CTXREV-1517,0,0,1,no,y
-GAPCLOSE-B052-1510,B052,GAPCLOSE,15:05,15:09,4,0,0,3,1,0,2,no,REVIEW-CTXREV-1517,0,0,0,no,n
 GAPCLOSE-B053-1510,B053,GAPCLOSE,15:05,15:09,4,0,0,3,1,0,2,no,REVIEW-CTXREV-1517,0,0,0,no,n
 GAPCLOSE-B054-1510,B054,GAPCLOSE,15:05,15:09,4,0,0,3,1,0,2,no,REVIEW-CTXREV-1517,0,0,0,no,n
 DASH-FILMPIPE-1410,ALL,REV-1513,15:13,15:18,5,1,1,3,2,0,1,yes,REV-1513,0,0,0,no,y
@@ -517,6 +516,16 @@ N-160,ALL,REVIEW,15:28,15:29,1,17,0,1,4,4,7,no,REVIEW-N-N-160,0,0,0,no,y
 N-161,B039,REVIEW,15:28,15:30,2,7,7,2,3,0,4,no,REVIEW-N-N-161,0,0,0,no,y
 N-166,B044,REVIEW,15:28,15:29,1,10,10,9,1,8,4,no,REVIEW-N-N-166,0,0,0,no,y
 N-169,B050,REVIEW,15:29,15:30,1,10,10,5,0,0,5,no,REVIEW-N-N-169,0,0,0,no,y
+GAPCLOSE-1413-B,B106+B108,REV-1543,15:43,15:52,9,8,8,5,0,0,0,yes,REV-1543,0,0,17,yes,y
+GAPCLOSE-B052-1510,B052,REV-1543,15:43,15:52,9,0,0,3,2,1,2,no,REV-1543,0,0,0,no,y
+LAYER-B047-2,B047,REV-1543,15:43,15:52,9,1,1,4,1,0,2,yes,REV-1543,1,0,0,no,y
+ROWFIX-7168,B001-B008,REV-1543,15:43,15:52,9,1,1,2,3,2,1,yes,REV-1543,0,0,0,no,y
+STAGE-INBOX,ALL,REV-1543,15:43,15:52,9,1,1,4,1,0,1,yes,REV-1543,0,0,0,no,y
+MANIFESTO-1500,B082a,MANIFESTO,15:45,15:47,2,6,6,5,0,0,1,yes,REVIEW-1543,0,0,6,no,y
+NOEMA-RESERVED-SLOT,ALL,TOOL,15:45,15:47,2,3,3,5,0,0,1,yes,REVIEW-1543,0,0,0,no,y
+TEAMWORK-GATE-1445,ALL,TOOLS,15:45,15:47,2,3,3,5,0,0,2,yes,REVIEW-1543,0,0,0,no,y
+TLDR-1458,B084+B105,TLDR,15:45,15:47,2,14,14,5,1,0,1,yes,REVIEW-1543,0,6,7,yes,y
+UPDF-APPLY-PREP-U01,B001-B008,UPDF-APPLY,15:45,15:47,2,41,41,5,1,0,2,yes,REVIEW-1543,0,0,0,no,y
 CTX-CODE-B033,B033,CODE,15:49,15:51,2,5,5,5,0,0,0,yes,REVIEW-CODE-B033-RW,0,0,0,no,y
 CTX-DOC-B046-050,B046-050,DOC,15:49,15:51,2,5,4,5,0,1,1,yes,REVIEW-DOC-B046-050-RW,0,0,0,no,y
 CTX-CODE-B074-B082,B074-B082,CODE,16:11,16:23,12,36,36,5,0,0,0,yes,REVIEW-CODE-B074-B082-RW (5/5 claims verified vs grounded files; 45 content lines in git patch 2320c193 carry pass + cites; 36 sourced bullets),0,0,0,no,y
@@ -941,8 +950,10 @@ GAPCLOSE-1243-A,B094e+B082,GAPCLOSE,,,,,,5,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-1243-B,B086c+B086b,GAPCLOSE,,,,,,7,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B043-B044-0413,B043,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B050-B074-0943,"B050,B074",CTXREV,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
+GAPCLOSE-B055-NAME-0650,B055,GAPCLOSE,,,,,,4,1,,,no,sz-dash-refresh,,,,,
 GAPCLOSE-B064-1240,B064,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B065-1240,B065,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
+GAPCLOSE-B065-HINGE-0650,B065,GAPCLOSE,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B071-B075-0413,B071,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B073-1300,B073,GAPCLOSE,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B076-0645,B076,GAPCLOSE,,,,,,2,0,,,yes,sz-dash-refresh,,,,,
@@ -957,12 +968,19 @@ LAYER-B049-3,B049,LAYER-camera,,,,,,0,1,,,no,sz-dash-refresh,,,,,
 LAYER-B049-4,B049,LAYER-pulses,,,,,,0,1,,,no,sz-dash-refresh,,,,,
 LAYER-B049-5,B049,LAYER-pace,,,,,,0,1,,,no,sz-dash-refresh,,,,,
 LAYER-B050-1,B050,LAYER-space,,,,,,0,1,,,no,sz-dash-refresh,,,,,
+LAYER-B052-2,B052,LAYER-assets,,,,,,,,,,yes,fresh R18,,,,,
 LAYER-B054-1,B054,LAYER-space,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
 LAYER-B064-1,B064,LAYER-space,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
 LAYER-B065-1,B065,LAYER-space,,,,,,6,0,,,yes,fresh R18,1,,,,
 LAYER-B066-1,B066,LAYER-space,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
+LAYER-B066-2,B066,LAYER-assets,,,,,,,,,,yes,fresh R18,,,,,
+LAYER-B068-1,B068,LAYER-space,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
 LAYER-B075-1,B075,LAYER-space,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
+LAYER-B078-1,B078,LAYER-space,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
+LAYER-B079a-1,B079a,LAYER-space,,,,,,,,,,yes,fresh R18,,,,,
 LAYER-B081-1,B081,LAYER-space,,,,,,,,,,yes,fresh R18,,,,,
+LAYER-B082-1,B082,LAYER-space,,,,,,,,,,yes,fresh R18,,,,,
+LAYER-B084-1,B084,LAYER-space,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
 LEARN-0855,ALL,LEARN,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 MANIFESTO-0500,B001,REVIEW,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 MANIFESTO-0600,B039,MANIFESTO,,,,,,5,0,,,yes,sz-dash-refresh,,,,,
