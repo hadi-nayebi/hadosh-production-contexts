@@ -1,5 +1,5 @@
 {
-  "_readme": "B036-B040 fragment: narration, Ravi placeholder voice, shutter (F1) + picture (F-MERGE): ChatGPT's own B036 camera move (scene.py camera(u), 4.77 s smoothstep from the B035 top-down pose to the low view of the table with the window behind) over a layered 3D world, then camera fixed; glaze boats, [6,2,3] chips, SPEED axis. F-MERGE3: B036-B038 only (B039/B040 come back as BEAT-ADD); SPEED axis on B037 \"reference speed\", lift on B038 \"Watch the speedboat rise\" (estimated from voice timing, verify by ear). BA-B039: B039 beat-add (13-ray map on the cut settled camera, speedboat group fades, green stem). | EXEC-B036-PARITY (PLAN 2440): camera keys on film time (start on voice), B035 map/chips gone by voice+0.52, scene.py grid/axes colours, History/Size ink + axis arrows, origin->boat vectors, right-angle marks on \"perpendicular\", progressive window blur. | EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; sb/sbChip lift keys on film time (+2.1333).",
+  "_readme": "B036-B040 fragment: narration, Ravi placeholder voice, shutter (F1) + picture (F-MERGE): ChatGPT's own B036 camera move (scene.py camera(u), 4.77 s smoothstep from the B035 top-down pose to the low view of the table with the window behind) over a layered 3D world, then camera fixed; glaze boats, [6,2,3] chips, SPEED axis. F-MERGE3: B036-B038 only (B039/B040 come back as BEAT-ADD); SPEED axis on B037 \"reference speed\", lift on B038 \"Watch the speedboat rise\" (estimated from voice timing, verify by ear). BA-B039: B039 beat-add (13-ray map on the cut settled camera, speedboat group fades, green stem). | EXEC-B036-PARITY (PLAN 2440): camera keys on film time (start on voice), B035 map/chips gone by voice+0.52, scene.py grid/axes colours, History/Size ink + axis arrows, origin->boat vectors, right-angle marks on \"perpendicular\", progressive window blur. | EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; sb/sbChip lift keys on film time (+2.1333). | EXEC-B037-PARITY (PLAN PLN-B037-039-r2 J1-J4b + J6 B037 pulses): flat grid fades film 256.25-256.85, cyan lattice lifts with wave 257.29-258.29, boats ride the lift then split (speedboat z2.99 by 262.55, houseboat z1.07 by 263.95), chip 0->2->3 in B037, teal SPEED arrow to houseboat, dark SPEED label. Visual clock film=cut+12.25.",
   "beats": [
     {
       "id": "B036",
@@ -989,10 +989,19 @@
                   250.2197,
                   0.47,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.47
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
           },
           {
             "kind": "polyline",
@@ -1021,10 +1030,19 @@
                   250.2197,
                   0.47,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.47
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
           },
           {
             "kind": "polyline",
@@ -1053,10 +1071,19 @@
                   250.2197,
                   0.47,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.47
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
           },
           {
             "kind": "polyline",
@@ -1085,10 +1112,19 @@
                   250.2197,
                   0.47,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.47
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
           },
           {
             "kind": "polyline",
@@ -1117,10 +1153,19 @@
                   250.2197,
                   0.47,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.47
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
           },
           {
             "kind": "polyline",
@@ -1149,10 +1194,19 @@
                   250.2197,
                   0.47,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.47
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
           },
           {
             "kind": "polyline",
@@ -1181,10 +1235,19 @@
                   250.2197,
                   0.47,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.47
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
           },
           {
             "kind": "polyline",
@@ -1213,10 +1276,19 @@
                   250.2197,
                   0.47,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.47
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
           },
           {
             "kind": "polyline",
@@ -1245,10 +1317,19 @@
                   250.2197,
                   0.47,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.47
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
           },
           {
             "kind": "polyline",
@@ -1277,10 +1358,19 @@
                   250.2197,
                   0.47,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.47
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
           },
           {
             "kind": "polyline",
@@ -1309,10 +1399,19 @@
                   250.2197,
                   0.47,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.47
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
           },
           {
             "kind": "polyline",
@@ -1341,10 +1440,19 @@
                   250.2197,
                   0.47,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.47
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
           },
           {
             "kind": "polyline",
@@ -1373,10 +1481,19 @@
                   250.2197,
                   0.47,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.47
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
           },
           {
             "kind": "polyline",
@@ -1405,10 +1522,19 @@
                   250.2197,
                   0.47,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.47
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
           },
           {
             "kind": "polyline",
@@ -1437,10 +1563,19 @@
                   250.2197,
                   0.47,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.47
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
           },
           {
             "kind": "polyline",
@@ -1469,10 +1604,19 @@
                   250.2197,
                   0.47,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.47
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
           },
           {
             "kind": "polyline",
@@ -1501,10 +1645,19 @@
                   250.2197,
                   0.47,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.47
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
           },
           {
             "kind": "polyline",
@@ -1533,10 +1686,19 @@
                   250.2197,
                   0.47,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.47
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "grid traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
           },
           {
             "kind": "polyline",
@@ -1565,10 +1727,19 @@
                   250.2197,
                   0.67,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.67
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "size-axis traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "size-axis traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
           },
           {
             "kind": "polyline",
@@ -1597,10 +1768,19 @@
                   250.2197,
                   0.67,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.67
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "history-axis-up traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "history-axis-up traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
           },
           {
             "kind": "polyline",
@@ -1629,20 +1809,165 @@
                   250.2197,
                   0.67,
                   "smooth"
+                ],
+                [
+                  254.1167,
+                  0.67
+                ],
+                [
+                  254.7167,
+                  0,
+                  "smooth"
                 ]
               ]
             },
-            "_why": "history-axis-down traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62"
+            "_why": "history-axis-down traced from live B021 plane-marks onto z0.13 | EXEC-B036-PARITY I3: scene.py colour + fade voice+0.02..+1.62 | EXEC-B037-PARITY J1: flat grid fades film 256.25-256.85 (cut 244.0-244.6) before the lift"
+          },
+          {
+            "id": "lattice-wave0",
+            "kind": "plane",
+            "asset": "b036-lattice0",
+            "corners": [
+              "latTL",
+              "latTR",
+              "latBR",
+              "latBL"
+            ],
+            "subdiv": 16,
+            "tracks": {
+              "opacity": [
+                [
+                  255.1567,
+                  0
+                ],
+                [
+                  255.4067,
+                  1,
+                  "smooth"
+                ],
+                [
+                  255.6567,
+                  1
+                ],
+                [
+                  255.9067,
+                  0,
+                  "smooth"
+                ]
+              ]
+            },
+            "_why": "EXEC-B037-PARITY J2a/A1: cyan lattice (scene.py glow 59,166,231 + core 10,76,103) on the flat-grid footprint, rises z0.13->2.20977 film 257.29-258.29 (cut 245.04-246.04); wave highlight frame 0 of 3, crossfaded for the travelling wave (Hadi Doc 2026-12-07)"
+          },
+          {
+            "id": "lattice-wave1",
+            "kind": "plane",
+            "asset": "b036-lattice1",
+            "corners": [
+              "latTL",
+              "latTR",
+              "latBR",
+              "latBL"
+            ],
+            "subdiv": 16,
+            "tracks": {
+              "opacity": [
+                [
+                  255.4067,
+                  0
+                ],
+                [
+                  255.6567,
+                  1,
+                  "smooth"
+                ],
+                [
+                  255.9067,
+                  1
+                ],
+                [
+                  256.1567,
+                  0,
+                  "smooth"
+                ]
+              ]
+            },
+            "_why": "EXEC-B037-PARITY J2a/A1: cyan lattice (scene.py glow 59,166,231 + core 10,76,103) on the flat-grid footprint, rises z0.13->2.20977 film 257.29-258.29 (cut 245.04-246.04); wave highlight frame 1 of 3, crossfaded for the travelling wave (Hadi Doc 2026-12-07)"
+          },
+          {
+            "id": "lattice-wave2",
+            "kind": "plane",
+            "asset": "b036-lattice2",
+            "corners": [
+              "latTL",
+              "latTR",
+              "latBR",
+              "latBL"
+            ],
+            "subdiv": 16,
+            "tracks": {
+              "opacity": [
+                [
+                  255.6567,
+                  0
+                ],
+                [
+                  255.9067,
+                  1,
+                  "smooth"
+                ],
+                [
+                  256.1567,
+                  1
+                ],
+                [
+                  256.4067,
+                  0,
+                  "smooth"
+                ]
+              ]
+            },
+            "_why": "EXEC-B037-PARITY J2a/A1: cyan lattice (scene.py glow 59,166,231 + core 10,76,103) on the flat-grid footprint, rises z0.13->2.20977 film 257.29-258.29 (cut 245.04-246.04); wave highlight frame 2 of 3, crossfaded for the travelling wave (Hadi Doc 2026-12-07)"
+          },
+          {
+            "id": "lattice-wave3",
+            "kind": "plane",
+            "asset": "b036-lattice3",
+            "corners": [
+              "latTL",
+              "latTR",
+              "latBR",
+              "latBL"
+            ],
+            "subdiv": 16,
+            "tracks": {
+              "opacity": [
+                [
+                  255.9067,
+                  0
+                ],
+                [
+                  256.4067,
+                  1,
+                  "smooth"
+                ],
+                [
+                  270.1867,
+                  1
+                ],
+                [
+                  271.6867,
+                  0,
+                  "smooth"
+                ]
+              ]
+            },
+            "_why": "EXEC-B037-PARITY J2a/A1: cyan lattice (scene.py glow 59,166,231 + core 10,76,103) on the flat-grid footprint, rises z0.13->2.20977 film 257.29-258.29 (cut 245.04-246.04); plain lattice, stays as the reference-speed plane, exits film 272.32-273.82"
           },
           {
             "id": "axis-arrow-size",
             "kind": "arrow",
-            "from": "originBase",
-            "to": [
-              3.80485,
-              -1.10954,
-              0.13
-            ],
+            "from": "origin",
+            "to": "axisSizeTip",
             "color": "rgb(28,79,80)",
             "width": 3,
             "head": {
@@ -1662,17 +1987,13 @@
                 ]
               ]
             },
-            "_why": "EXEC-B036-PARITY: the two carried dimensions as arrows from the origin (glaze scene.py:119-121, cut 239.0+)"
+            "_why": "EXEC-B036-PARITY: the two carried dimensions as arrows from the origin (glaze scene.py:119-121, cut 239.0+) | EXEC-B037-PARITY J2a: re-rooted on the lifted origin, tip rides the lattice"
           },
           {
             "id": "axis-arrow-history",
             "kind": "arrow",
-            "from": "originBase",
-            "to": [
-              0.37147,
-              0.96841,
-              0.13
-            ],
+            "from": "origin",
+            "to": "axisHistTip",
             "color": "rgb(28,79,80)",
             "width": 3,
             "head": {
@@ -1692,33 +2013,17 @@
                 ]
               ]
             },
-            "_why": "EXEC-B036-PARITY: the two carried dimensions as arrows from the origin (glaze scene.py:119-121, cut 239.0+)"
+            "_why": "EXEC-B036-PARITY: the two carried dimensions as arrows from the origin (glaze scene.py:119-121, cut 239.0+) | EXEC-B037-PARITY J2a: re-rooted on the lifted origin, tip rides the lattice"
           },
           {
             "id": "ink-history",
             "kind": "plane",
             "asset": "b036-inkHistory",
             "corners": [
-              [
-                0.52,
-                0.8959807949314458,
-                0.131
-              ],
-              [
-                1.32,
-                0.8959807949314458,
-                0.131
-              ],
-              [
-                1.32,
-                0.5,
-                0.131
-              ],
-              [
-                0.52,
-                0.5,
-                0.131
-              ]
+              "inkH0",
+              "inkH1",
+              "inkH2",
+              "inkH3"
             ],
             "subdiv": 4,
             "tracks": {
@@ -1734,33 +2039,17 @@
                 ]
               ]
             },
-            "_why": "EXEC-B036-PARITY I4: History axis word, handwritten ink on the tray (Hadi 02:27 rule, P048), right of the axis tip as in cut 239.0"
+            "_why": "EXEC-B036-PARITY I4: History axis word, handwritten ink on the tray (Hadi 02:27 rule, P048), right of the axis tip as in cut 239.0 | EXEC-B037-PARITY J2a: ink rides the lifted lattice (corner points lift film 257.29-258.29)"
           },
           {
             "id": "ink-size",
             "kind": "plane",
             "asset": "b036-inkSize",
             "corners": [
-              [
-                3.1,
-                -1.187685763658115,
-                0.131
-              ],
-              [
-                3.6,
-                -1.187685763658115,
-                0.131
-              ],
-              [
-                3.6,
-                -1.52,
-                0.131
-              ],
-              [
-                3.1,
-                -1.52,
-                0.131
-              ]
+              "inkS0",
+              "inkS1",
+              "inkS2",
+              "inkS3"
             ],
             "subdiv": 4,
             "tracks": {
@@ -1776,13 +2065,13 @@
                 ]
               ]
             },
-            "_why": "EXEC-B036-PARITY I4: Size axis word, handwritten ink on the tray below the axis tip (cut 239.0)"
+            "_why": "EXEC-B036-PARITY I4: Size axis word, handwritten ink on the tray below the axis tip (cut 239.0) | EXEC-B037-PARITY J2a: ink rides the lifted lattice (corner points lift film 257.29-258.29)"
           },
           {
             "id": "vec-speedboat-halo",
             "kind": "line",
-            "from": "originBase",
-            "to": "pinSB",
+            "from": "origin",
+            "to": "tipSB",
             "color": "rgb(248,226,179)",
             "width": 9,
             "tracks": {
@@ -1798,13 +2087,13 @@
                 ]
               ]
             },
-            "_why": "EXEC-B036-PARITY I5: cream under-stroke (scene.py:160) | R2: origin -> pin (scene.py:160 tip at split 0)"
+            "_why": "EXEC-B036-PARITY I5: cream under-stroke (scene.py:160) | R2: origin -> pin (scene.py:160 tip at split 0) | EXEC-B037-PARITY J4a: root rides the lift (origin), tip follows the boat split"
           },
           {
             "id": "vec-speedboat",
             "kind": "line",
-            "from": "originBase",
-            "to": "pinSB",
+            "from": "origin",
+            "to": "tipSB",
             "color": "rgb(153,77,31)",
             "width": 6,
             "tracks": {
@@ -1818,15 +2107,26 @@
                   1,
                   "smooth"
                 ]
+              ],
+              "color": [
+                [
+                  254.1167,
+                  "#994d1f"
+                ],
+                [
+                  254.7167,
+                  "#6d3c0d",
+                  "smooth"
+                ]
               ]
             },
-            "_why": "EXEC-B036-PARITY I5: origin->speedboat data vector (scene.py:160) | R2: origin -> pin (scene.py:160 tip at split 0)"
+            "_why": "EXEC-B036-PARITY I5: origin->speedboat data vector (scene.py:160) | R2: origin -> pin (scene.py:160 tip at split 0) | EXEC-B037-PARITY J4a: root rides the lift (origin), tip follows the boat split | EXEC-B037-PARITY D7: colour -> #6d3c0d from film 256.85 (cut ray colour); B036 unchanged"
           },
           {
             "id": "vec-speedboat-dot",
             "kind": "dots",
             "names": [
-              "pinSB"
+              "tipSB"
             ],
             "dotPx": 4,
             "color": "rgb(153,77,31)",
@@ -1841,15 +2141,26 @@
                   1,
                   "smooth"
                 ]
+              ],
+              "color": [
+                [
+                  254.1167,
+                  "#994d1f"
+                ],
+                [
+                  254.7167,
+                  "#6d3c0d",
+                  "smooth"
+                ]
               ]
             },
-            "_why": "EXEC-B036-PARITY I5: tip dot r4 (scene.py:162)"
+            "_why": "EXEC-B036-PARITY I5: tip dot r4 (scene.py:162) | EXEC-B037-PARITY D7: colour -> #6d3c0d from film 256.85 (cut ray colour); B036 unchanged"
           },
           {
             "id": "vec-houseboat-halo",
             "kind": "line",
-            "from": "originBase",
-            "to": "pinHB",
+            "from": "origin",
+            "to": "tipHB",
             "color": "rgb(248,226,179)",
             "width": 9,
             "tracks": {
@@ -1865,13 +2176,13 @@
                 ]
               ]
             },
-            "_why": "EXEC-B036-PARITY I5: cream under-stroke (scene.py:160) | R2: origin -> pin (scene.py:160 tip at split 0)"
+            "_why": "EXEC-B036-PARITY I5: cream under-stroke (scene.py:160) | R2: origin -> pin (scene.py:160 tip at split 0) | EXEC-B037-PARITY J4a: root rides the lift (origin), tip follows the boat split"
           },
           {
             "id": "vec-houseboat",
             "kind": "line",
-            "from": "originBase",
-            "to": "pinHB",
+            "from": "origin",
+            "to": "tipHB",
             "color": "rgb(29,87,76)",
             "width": 6,
             "tracks": {
@@ -1887,13 +2198,13 @@
                 ]
               ]
             },
-            "_why": "EXEC-B036-PARITY I5: origin->houseboat data vector (scene.py:160) | R2: origin -> pin (scene.py:160 tip at split 0)"
+            "_why": "EXEC-B036-PARITY I5: origin->houseboat data vector (scene.py:160) | R2: origin -> pin (scene.py:160 tip at split 0) | EXEC-B037-PARITY J4a: root rides the lift (origin), tip follows the boat split"
           },
           {
             "id": "vec-houseboat-dot",
             "kind": "dots",
             "names": [
-              "pinHB"
+              "tipHB"
             ],
             "dotPx": 4,
             "color": "rgb(29,87,76)",
@@ -1913,9 +2224,55 @@
             "_why": "EXEC-B036-PARITY I5: tip dot r4 (scene.py:162)"
           },
           {
+            "id": "teal-speed-arrow",
+            "kind": "arrow",
+            "from": "tealTop",
+            "to": "tipHB",
+            "color": "rgb(36,97,96)",
+            "width": 5,
+            "head": {
+              "length": 14,
+              "width": 12
+            },
+            "tracks": {
+              "draw": [
+                [
+                  258.1567,
+                  0
+                ],
+                [
+                  259.6567,
+                  1,
+                  "standard"
+                ]
+              ],
+              "opacity": [
+                [
+                  258.1567,
+                  0
+                ],
+                [
+                  258.3567,
+                  1,
+                  "smooth"
+                ],
+                [
+                  270.1867,
+                  1
+                ],
+                [
+                  271.6867,
+                  0,
+                  "smooth"
+                ]
+              ]
+            },
+            "_why": "EXEC-B037-PARITY J4b: teal SPEED arrow grows from grid level down to the houseboat film 260.29-261.79 (cut 248.04-249.54); signed height below the reference plane"
+          },
+          {
             "id": "leader-speedboat",
             "kind": "line",
-            "from": "pinSB",
+            "from": "tipSB",
             "to": "sb",
             "color": "rgb(153,77,31)",
             "width": 2,
@@ -1930,15 +2287,26 @@
                   0.73,
                   "smooth"
                 ]
+              ],
+              "color": [
+                [
+                  254.1167,
+                  "#994d1f"
+                ],
+                [
+                  254.7167,
+                  "#6d3c0d",
+                  "smooth"
+                ]
               ]
             },
-            "_why": "EXEC-B036-PARITY-R2: short leader pin -> hull (scene.py:178-181, alpha 185/255 drawn at the vec fade)"
+            "_why": "EXEC-B036-PARITY-R2: short leader pin -> hull (scene.py:178-181, alpha 185/255 drawn at the vec fade) | EXEC-B037-PARITY D7: colour -> #6d3c0d from film 256.85 (cut ray colour); B036 unchanged"
           },
           {
             "id": "leader-houseboat",
             "kind": "line",
-            "from": "pinHB",
-            "to": "hbBase",
+            "from": "tipHB",
+            "to": "hb",
             "color": "rgb(29,87,76)",
             "width": 2,
             "tracks": {
@@ -1978,6 +2346,38 @@
               ]
             },
             "_why": "EXEC-B036-PARITY: origin dot r5 (scene.py:175)"
+          },
+          {
+            "id": "origin-dot-lifted",
+            "kind": "dots",
+            "names": [
+              "origin"
+            ],
+            "dotPx": 5,
+            "color": "rgb(53,79,63)",
+            "tracks": {
+              "opacity": [
+                [
+                  255.1567,
+                  0
+                ],
+                [
+                  255.6567,
+                  0.94,
+                  "smooth"
+                ],
+                [
+                  270.1867,
+                  0.94
+                ],
+                [
+                  271.6867,
+                  0,
+                  "smooth"
+                ]
+              ]
+            },
+            "_why": "EXEC-B037-PARITY J4a: dot at the lifted origin where the boat arrows meet (scene.py:175)"
           },
           {
             "id": "perp-size",
@@ -2664,7 +3064,7 @@
           {
             "id": "houseboat",
             "kind": "sprite",
-            "at": "hbBase",
+            "at": "hb",
             "size": 1.3356,
             "anchor": [
               0.5,
@@ -2758,11 +3158,16 @@
                     "signal": "pulse-directions-b038",
                     "out": "scale",
                     "gain": 1
+                  },
+                  {
+                    "signal": "pulse-houseboat-b037",
+                    "out": "scale",
+                    "gain": 1
                   }
                 ]
               }
             },
-            "_why": "houseboat stays on the tray (cut defect: it floated) | R2: hull at pin -/+1.09*camera right (scene.py:179), cut framing"
+            "_why": "houseboat stays on the tray (cut defect: it floated) | R2: hull at pin -/+1.09*camera right (scene.py:179), cut framing | EXEC-B037-PARITY J3: floats at grid height film 258.29, drops below to z1.07 by 263.95 (cut 245.54 / 249.10-252.11)"
           },
           {
             "id": "speedboat",
@@ -2862,9 +3267,19 @@
                   0,
                   "standard"
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-speedboat-b037",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             },
-            "_why": "speedboat lifts on SPEED to [6,2,3] by 248 (one eased move) | B039: fades as the 13-ray map grows, as in cut 260-263 (speedboat leaves, its lift becomes the map's stem) | R2: hull at pin -/+1.09*camera right (scene.py:179), cut framing"
+            "_why": "speedboat lifts on SPEED to [6,2,3] by 248 (one eased move) | B039: fades as the 13-ray map grows, as in cut 260-263 (speedboat leaves, its lift becomes the map's stem) | R2: hull at pin -/+1.09*camera right (scene.py:179), cut framing | EXEC-B037-PARITY J3: lift moved into B037, z0.13->2.30 film 257.29-258.29 with the grid, ->2.99 by 262.55 (cut 245.04-250.71); +0.30 to tip-speedboat is plan J5a (B038)"
           },
           {
             "id": "chip-c62",
@@ -2956,17 +3371,51 @@
                   "standard"
                 ],
                 [
-                  265.1819,
+                  257.1567,
                   1
                 ],
                 [
-                  265.3819,
+                  257.3567,
                   0,
                   "standard"
                 ]
               ]
             },
-            "_why": "speedboat values chip from the cut (CP-O1); cross-fades 0.2 s between values; no houseboat chip (cut has none) | hangs just below the speedboat as in the cut (off the book corner), rides with it on the lift"
+            "_why": "speedboat values chip from the cut (CP-O1); cross-fades 0.2 s between values; no houseboat chip (cut has none) | hangs just below the speedboat as in the cut (off the book corner), rides with it on the lift | EXEC-B037-PARITY J4b: crossfades to [6,2,2] film 259.29-259.49 (cut 247.04-247.54)"
+          },
+          {
+            "id": "chip-c622",
+            "kind": "sprite",
+            "at": "sbChip",
+            "asset": "b036-c622",
+            "size": 1.2308,
+            "anchor": [
+              0.5,
+              -0.12
+            ],
+            "tracks": {
+              "opacity": [
+                [
+                  257.1567,
+                  0
+                ],
+                [
+                  257.3567,
+                  1,
+                  "standard"
+                ],
+                [
+                  257.6567,
+                  1
+                ],
+                [
+                  257.8567,
+                  0,
+                  "standard"
+                ]
+              ]
+            },
+            "_why": "EXEC-B037-PARITY J4b: [6,2,2] chip state (cut 247.54-248.04), generated from c620 glyphs"
           },
           {
             "id": "chip-c623",
@@ -2981,20 +3430,20 @@
             "tracks": {
               "opacity": [
                 [
-                  265.1819,
+                  257.6567,
                   0
                 ],
                 [
-                  265.3819,
+                  257.8567,
                   1,
                   "standard"
                 ],
                 [
-                  271.6338,
+                  259.8867,
                   1
                 ],
                 [
-                  272.1338,
+                  260.3867,
                   0,
                   "standard"
                 ]
@@ -3010,7 +3459,7 @@
                 ]
               }
             },
-            "_why": "speedboat values chip from the cut (CP-O1); cross-fades 0.2 s between values; no houseboat chip (cut has none) | hangs just below the speedboat as in the cut (off the book corner), rides with it on the lift | B039: fades as the 13-ray map grows, as in cut 260-263 (speedboat leaves, its lift becomes the map's stem)"
+            "_why": "speedboat values chip from the cut (CP-O1); cross-fades 0.2 s between values; no houseboat chip (cut has none) | hangs just below the speedboat as in the cut (off the book corner), rides with it on the lift | B039: fades as the 13-ray map grows, as in cut 260-263 (speedboat leaves, its lift becomes the map's stem) | EXEC-B037-PARITY J4b: [6,2,3] from film 259.99 (cut 248.04), chip gone 262.02-262.52 (plan J4b)"
           }
         ]
       },
@@ -4828,12 +5277,30 @@
       "attack": 0.08,
       "release": 0.35,
       "mention": "B038 \"both directions on the tray\": houseboat sits on the tray directions (whisper base.en +0.10 s)"
+    },
+    "pulse-speedboat-b037": {
+      "type": "pulse",
+      "at": "say-speedboat-b037",
+      "amount": 0.2,
+      "attack": 0.08,
+      "release": 0.35,
+      "mention": "B037 \"speedboat\" (live onset 260.70): pulse peak onset-20ms (plan J6)"
+    },
+    "pulse-houseboat-b037": {
+      "type": "pulse",
+      "at": "say-houseboat-b037",
+      "amount": 0.2,
+      "attack": 0.08,
+      "release": 0.35,
+      "mention": "B037 \"houseboat\" (live onset 262.66): pulse peak onset-20ms (plan J6)"
     }
   },
   "cues": {
     "say-speed-b038": 265.7419,
     "say-axis-b038": 267.7019,
-    "say-directions-b038": 269.6019
+    "say-directions-b038": 269.6019,
+    "say-speedboat-b037": 260.68,
+    "say-houseboat-b037": 262.64
   },
   "tracks": {},
   "assets": {
@@ -5168,9 +5635,9 @@
       "note": "B036-B040 chip_speedboat_623.png (glaze set / CP-B36-A4)"
     },
     "b036-lblSpeed": {
-      "src": "assets/cut-parity/b036-040/label_speed.png",
-      "sha256": "3377425404a2b703f7bba04acd4a284062fe8fa55c13b0a96d484adc8d41d2d0",
-      "note": "B036-B040 label_speed.png (glaze set / CP-B36-A4)"
+      "src": "assets/cut-parity/b036-040/label_speed_dark.png",
+      "sha256": "103190fc1291af2168e74e0808a423b32d4022ceef34e9f1a87a7ee49c0dd9b9",
+      "note": "EXEC-B037-PARITY J2b/D5: dark ink SPEED + up-arrow, no plaque (P048 Kalam ink); replaces green plaque label_speed.png, timing/size unchanged"
     },
     "ravi-b039": {
       "src": "assets/audio/voice/placeholder-ravi/B039_ravi.wav",
@@ -5230,6 +5697,31 @@
       "src": "assets/cut-parity/b036-040/ink_size.png",
       "sha256": "87e1b9f6abd01d4d29b155caa9c41f660e61ff459f8cc000208294c1165f3305",
       "note": "EXEC-B036-PARITY: handwritten ink axis word (Kalam Bold, P048 style), make_ink_b036.py"
+    },
+    "b036-c622": {
+      "src": "assets/cut-parity/b036-040/chip_speedboat_622.png",
+      "sha256": "3b606bbe15656c4428fcbbc6686a960e25dbae7374edcd3cd5b0e57833b4b642",
+      "note": "EXEC-B037-PARITY J4b: [6,2,2] chip, c620 with its own \"2\" glyph in the third slot (make_assets_b037.py)"
+    },
+    "b036-lattice0": {
+      "src": "assets/cut-parity/b036-040/grid_lift_wave0.png",
+      "sha256": "c3f42dfaf55be22482d678557de8e3b31f34db216a7835446fe6d87e51c216b6",
+      "note": "EXEC-B037-PARITY A1: cyan lattice texture on the flat-grid footprint (scene.py glow/core), wave highlight frame 0 (make_assets_b037.py)"
+    },
+    "b036-lattice1": {
+      "src": "assets/cut-parity/b036-040/grid_lift_wave1.png",
+      "sha256": "d5d7954756dcd6d5ebe4a92eaecf9695ea6e43311d257d24ae6b6c4b458604e0",
+      "note": "EXEC-B037-PARITY A1: cyan lattice texture on the flat-grid footprint (scene.py glow/core), wave highlight frame 1 (make_assets_b037.py)"
+    },
+    "b036-lattice2": {
+      "src": "assets/cut-parity/b036-040/grid_lift_wave2.png",
+      "sha256": "b2040da63adbe50262d19e22d16f553be3d8f5918e4a2009cbf0617b6cae4180",
+      "note": "EXEC-B037-PARITY A1: cyan lattice texture on the flat-grid footprint (scene.py glow/core), wave highlight frame 2 (make_assets_b037.py)"
+    },
+    "b036-lattice3": {
+      "src": "assets/cut-parity/b036-040/grid_lift_wave3.png",
+      "sha256": "8f4b1d3dd67514b0d77254a0f25b66e372e76c4036f7eaf7d5b5181c349eef1a",
+      "note": "EXEC-B037-PARITY A1: cyan lattice texture on the flat-grid footprint (scene.py glow/core), plain (make_assets_b037.py)"
     }
   },
   "audio_runs": {
@@ -6401,7 +6893,7 @@
             ]
           ],
           [
-            265.5152,
+            257.29,
             [
               0.11565,
               -2.50054,
@@ -6409,11 +6901,29 @@
             ]
           ],
           [
-            267.5152,
+            258.29,
             [
               0.11565,
               -2.50054,
-              2.48103
+              2.3
+            ],
+            "standard"
+          ],
+          [
+            260.31,
+            [
+              0.11565,
+              -2.50054,
+              2.51
+            ],
+            "standard"
+          ],
+          [
+            262.55,
+            [
+              0.11565,
+              -2.50054,
+              2.99
             ],
             "standard"
           ]
@@ -6588,7 +7098,7 @@
             ]
           ],
           [
-            265.5152,
+            257.29,
             [
               0.11565,
               -2.50054,
@@ -6596,11 +7106,29 @@
             ]
           ],
           [
-            267.5152,
+            258.29,
             [
               0.11565,
               -2.50054,
-              2.48103
+              2.3
+            ],
+            "standard"
+          ],
+          [
+            260.31,
+            [
+              0.11565,
+              -2.50054,
+              2.51
+            ],
+            "standard"
+          ],
+          [
+            262.55,
+            [
+              0.11565,
+              -2.50054,
+              2.99
             ],
             "standard"
           ]
@@ -6611,9 +7139,31 @@
           0.93
         ],
         "origin": [
-          0.33644,
-          -1.10585,
-          2.20977
+          [
+            255.503,
+            [
+              0.33644,
+              -1.10585,
+              0.13
+            ]
+          ],
+          [
+            257.29,
+            [
+              0.33644,
+              -1.10585,
+              0.13
+            ]
+          ],
+          [
+            258.29,
+            [
+              0.33644,
+              -1.10585,
+              2.20977
+            ],
+            "standard"
+          ]
         ],
         "tip-speedboat": [
           0.82681,
@@ -6809,6 +7359,702 @@
           0.96373,
           -1.70687,
           0.13
+        ],
+        "latTL": [
+          [
+            255.503,
+            [
+              -2.842,
+              0.969,
+              0.13
+            ]
+          ],
+          [
+            257.29,
+            [
+              -2.842,
+              0.969,
+              0.13
+            ]
+          ],
+          [
+            258.29,
+            [
+              -2.842,
+              0.969,
+              2.20977
+            ],
+            "standard"
+          ]
+        ],
+        "latTR": [
+          [
+            255.503,
+            [
+              3.832,
+              0.969,
+              0.13
+            ]
+          ],
+          [
+            257.29,
+            [
+              3.832,
+              0.969,
+              0.13
+            ]
+          ],
+          [
+            258.29,
+            [
+              3.832,
+              0.969,
+              2.20977
+            ],
+            "standard"
+          ]
+        ],
+        "latBR": [
+          [
+            255.503,
+            [
+              3.832,
+              -2.039,
+              0.13
+            ]
+          ],
+          [
+            257.29,
+            [
+              3.832,
+              -2.039,
+              0.13
+            ]
+          ],
+          [
+            258.29,
+            [
+              3.832,
+              -2.039,
+              2.20977
+            ],
+            "standard"
+          ]
+        ],
+        "latBL": [
+          [
+            255.503,
+            [
+              -2.842,
+              -2.039,
+              0.13
+            ]
+          ],
+          [
+            257.29,
+            [
+              -2.842,
+              -2.039,
+              0.13
+            ]
+          ],
+          [
+            258.29,
+            [
+              -2.842,
+              -2.039,
+              2.20977
+            ],
+            "standard"
+          ]
+        ],
+        "inkH0": [
+          [
+            255.503,
+            [
+              0.52,
+              0.8959807949314458,
+              0.131
+            ]
+          ],
+          [
+            257.29,
+            [
+              0.52,
+              0.8959807949314458,
+              0.131
+            ]
+          ],
+          [
+            258.29,
+            [
+              0.52,
+              0.8959807949314458,
+              2.21077
+            ],
+            "standard"
+          ]
+        ],
+        "inkH1": [
+          [
+            255.503,
+            [
+              1.32,
+              0.8959807949314458,
+              0.131
+            ]
+          ],
+          [
+            257.29,
+            [
+              1.32,
+              0.8959807949314458,
+              0.131
+            ]
+          ],
+          [
+            258.29,
+            [
+              1.32,
+              0.8959807949314458,
+              2.21077
+            ],
+            "standard"
+          ]
+        ],
+        "inkH2": [
+          [
+            255.503,
+            [
+              1.32,
+              0.5,
+              0.131
+            ]
+          ],
+          [
+            257.29,
+            [
+              1.32,
+              0.5,
+              0.131
+            ]
+          ],
+          [
+            258.29,
+            [
+              1.32,
+              0.5,
+              2.21077
+            ],
+            "standard"
+          ]
+        ],
+        "inkH3": [
+          [
+            255.503,
+            [
+              0.52,
+              0.5,
+              0.131
+            ]
+          ],
+          [
+            257.29,
+            [
+              0.52,
+              0.5,
+              0.131
+            ]
+          ],
+          [
+            258.29,
+            [
+              0.52,
+              0.5,
+              2.21077
+            ],
+            "standard"
+          ]
+        ],
+        "inkS0": [
+          [
+            255.503,
+            [
+              3.1,
+              -1.187685763658115,
+              0.131
+            ]
+          ],
+          [
+            257.29,
+            [
+              3.1,
+              -1.187685763658115,
+              0.131
+            ]
+          ],
+          [
+            258.29,
+            [
+              3.1,
+              -1.187685763658115,
+              2.21077
+            ],
+            "standard"
+          ]
+        ],
+        "inkS1": [
+          [
+            255.503,
+            [
+              3.6,
+              -1.187685763658115,
+              0.131
+            ]
+          ],
+          [
+            257.29,
+            [
+              3.6,
+              -1.187685763658115,
+              0.131
+            ]
+          ],
+          [
+            258.29,
+            [
+              3.6,
+              -1.187685763658115,
+              2.21077
+            ],
+            "standard"
+          ]
+        ],
+        "inkS2": [
+          [
+            255.503,
+            [
+              3.6,
+              -1.52,
+              0.131
+            ]
+          ],
+          [
+            257.29,
+            [
+              3.6,
+              -1.52,
+              0.131
+            ]
+          ],
+          [
+            258.29,
+            [
+              3.6,
+              -1.52,
+              2.21077
+            ],
+            "standard"
+          ]
+        ],
+        "inkS3": [
+          [
+            255.503,
+            [
+              3.1,
+              -1.52,
+              0.131
+            ]
+          ],
+          [
+            257.29,
+            [
+              3.1,
+              -1.52,
+              0.131
+            ]
+          ],
+          [
+            258.29,
+            [
+              3.1,
+              -1.52,
+              2.21077
+            ],
+            "standard"
+          ]
+        ],
+        "axisSizeTip": [
+          [
+            255.503,
+            [
+              3.80485,
+              -1.10954,
+              0.13
+            ]
+          ],
+          [
+            257.29,
+            [
+              3.80485,
+              -1.10954,
+              0.13
+            ]
+          ],
+          [
+            258.29,
+            [
+              3.80485,
+              -1.10954,
+              2.20977
+            ],
+            "standard"
+          ]
+        ],
+        "axisHistTip": [
+          [
+            255.503,
+            [
+              0.37147,
+              0.96841,
+              0.13
+            ]
+          ],
+          [
+            257.29,
+            [
+              0.37147,
+              0.96841,
+              0.13
+            ]
+          ],
+          [
+            258.29,
+            [
+              0.37147,
+              0.96841,
+              2.20977
+            ],
+            "standard"
+          ]
+        ],
+        "tealTop": [
+          0.96373,
+          -1.70687,
+          2.20977
+        ],
+        "hb": [
+          [
+            250.733,
+            [
+              2.05373,
+              -1.70687,
+              0.13
+            ]
+          ],
+          [
+            251.3786,
+            [
+              2.05272,
+              -1.66001,
+              0.13
+            ]
+          ],
+          [
+            251.667,
+            [
+              2.0497,
+              -1.61325,
+              0.13
+            ]
+          ],
+          [
+            251.8988,
+            [
+              2.04467,
+              -1.56665,
+              0.13
+            ]
+          ],
+          [
+            252.1027,
+            [
+              2.03765,
+              -1.52031,
+              0.13
+            ]
+          ],
+          [
+            252.2897,
+            [
+              2.02863,
+              -1.47432,
+              0.13
+            ]
+          ],
+          [
+            252.4657,
+            [
+              2.01765,
+              -1.42876,
+              0.13
+            ]
+          ],
+          [
+            252.6344,
+            [
+              2.00472,
+              -1.38371,
+              0.13
+            ]
+          ],
+          [
+            252.7981,
+            [
+              1.98987,
+              -1.33926,
+              0.13
+            ]
+          ],
+          [
+            252.9588,
+            [
+              1.97312,
+              -1.29549,
+              0.13
+            ]
+          ],
+          [
+            253.118,
+            [
+              1.9545,
+              -1.25248,
+              0.13
+            ]
+          ],
+          [
+            253.2772,
+            [
+              1.93405,
+              -1.21031,
+              0.13
+            ]
+          ],
+          [
+            253.4379,
+            [
+              1.91181,
+              -1.16906,
+              0.13
+            ]
+          ],
+          [
+            253.6016,
+            [
+              1.88782,
+              -1.1288,
+              0.13
+            ]
+          ],
+          [
+            253.7703,
+            [
+              1.86211,
+              -1.08961,
+              0.13
+            ]
+          ],
+          [
+            253.9463,
+            [
+              1.83475,
+              -1.05156,
+              0.13
+            ]
+          ],
+          [
+            254.1333,
+            [
+              1.80577,
+              -1.01473,
+              0.13
+            ]
+          ],
+          [
+            254.3372,
+            [
+              1.77524,
+              -0.97917,
+              0.13
+            ]
+          ],
+          [
+            254.569,
+            [
+              1.74321,
+              -0.94496,
+              0.13
+            ]
+          ],
+          [
+            254.8574,
+            [
+              1.70974,
+              -0.91216,
+              0.13
+            ]
+          ],
+          [
+            255.503,
+            [
+              1.67489,
+              -0.88082,
+              0.13
+            ]
+          ],
+          [
+            257.29,
+            [
+              1.67489,
+              -0.88082,
+              0.13
+            ]
+          ],
+          [
+            258.29,
+            [
+              1.67489,
+              -0.88082,
+              2.08
+            ],
+            "standard"
+          ],
+          [
+            260.31,
+            [
+              1.67489,
+              -0.88082,
+              1.78
+            ],
+            "standard"
+          ],
+          [
+            261.35,
+            [
+              1.67489,
+              -0.88082,
+              1.78
+            ],
+            "standard"
+          ],
+          [
+            263.95,
+            [
+              1.67489,
+              -0.88082,
+              1.07
+            ],
+            "standard"
+          ]
+        ],
+        "tipSB": [
+          [
+            255.503,
+            [
+              0.82681,
+              -1.67449,
+              0.13
+            ]
+          ],
+          [
+            257.29,
+            [
+              0.82681,
+              -1.67449,
+              0.13
+            ]
+          ],
+          [
+            258.29,
+            [
+              0.82681,
+              -1.67449,
+              2.3
+            ],
+            "standard"
+          ],
+          [
+            260.31,
+            [
+              0.82681,
+              -1.67449,
+              2.51
+            ],
+            "standard"
+          ],
+          [
+            262.55,
+            [
+              0.82681,
+              -1.67449,
+              2.99
+            ],
+            "standard"
+          ]
+        ],
+        "tipHB": [
+          [
+            255.503,
+            [
+              0.96373,
+              -1.70687,
+              0.13
+            ]
+          ],
+          [
+            257.29,
+            [
+              0.96373,
+              -1.70687,
+              0.13
+            ]
+          ],
+          [
+            258.29,
+            [
+              0.96373,
+              -1.70687,
+              2.08
+            ],
+            "standard"
+          ],
+          [
+            260.31,
+            [
+              0.96373,
+              -1.70687,
+              1.78
+            ],
+            "standard"
+          ],
+          [
+            261.35,
+            [
+              0.96373,
+              -1.70687,
+              1.78
+            ],
+            "standard"
+          ],
+          [
+            263.95,
+            [
+              0.96373,
+              -1.70687,
+              1.07
+            ],
+            "standard"
+          ]
         ]
       },
       "why": "Cut's established B036 move (ChatGPT scene.py camera(u)), placed on the B036 voice; no other camera move (Hadi 10:14/10:21)."
