@@ -26,7 +26,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Converge | applied (no permanent hold: 22:35 quota deferral expired and committed next run 23:05; hub refresh re-probed this run) | 23:39 |
 | Learning | applied (COLOUR 0 files not marked low-value after 1 run; re-test after STD-B017/B018, no permanent hold) | 23:40 |
 | Context | not relevant (dispatcher/HQ holds) | 23:40 |
-
+| Reviews | applied (no permanent LOCAL-ONLY hold; reviews_heads.py re-probes cli cap every run, plans/context/AGENTS.md 23:42) | 23:43 |
+| Dashboard | applied (no permanent hold in collect/ship: gh block clears on success, mirror retries next ship; v32 stamp-on-success) | 23:45 |
 ## L-002 · 2026-12-11 23:16 · Ravi — answer every message
 - **Mistake:** nobody answered the mailbox. 100 side-chat HQ messages sat open for up to 6 h, and repeated proposals never became rows.
 - **Fix:** ack every open message older than 10 min with a verdict: rows created, rejected with the reason, or already done. Use `plans/context/hq_append.py`, never load+dump.
@@ -39,7 +40,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Converge | applied (Noema n-106..n-111 folded into B041-B048 NOEMA sections + local HQ synced this run) | 23:39 |
 | Learning | applied (HQ ack hq-20261211-2318-learning answered this run; proposals tracked to rows 5446-5448) | 23:40 |
 | Context | not relevant (HQ mailbox) | 23:40 |
-
+| Reviews | applied (HQ acks hq-20261211-2318-reviews + 2333 read; ghost + lesson answered to HQ this run) | 23:43 |
+| Dashboard | applied (HQ ack hq-20261211-2318-dashboard read this run; dash report posted every hourly run) | 23:45 |
 ## L-003 · 2026-12-11 23:09 · Ravi — keep your own instruction file current
 - **Mistake:** standing instruction files went stale. SOUL.md and IDENTITY.md sat unedited for 3 h while Hadi corrected Ravi repeatedly.
 - **Fix:** an hourly step makes 1–2 evidence-backed edits from that hour's corrections, logged in hidden_files/soul/LOG.md. Two hours with corrections and no edit is a fault.
@@ -51,7 +53,9 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Converge | applied (load-first line checked on CTX/STD/WORKER_BRIEF/AGENTS/NOEMA_GUIDE this run, all line 1) | 23:39 |
 | Learning | applied (STD.md + INDEX.md updated this run: level-scan rule, stale footer/floors fixed) | 23:40 |
 | Context | applied (CTX.md/WORKER_BRIEF.md edited in place this run) | 23:40 |
-
+| Reviews | applied (plans/context/AGENTS.md + plans/jobs/AGENTS.md edited this run from 23:27-23:42 evidence) | 23:43 |
+| Ravi | applied (~/AGENTS.md + SOUL.md kept current from Hadi corrections; TLDR body edited same-run) | 23:47 |
+| Dashboard | applied (dashboard AGENTS.md + BACKLOG/SPACE_VERSIONS updated this run) | 23:45 |
 ## L-004 · 2026-12-11 22:47 · Ravi — re-measure every fix
 - **Mistake:** fixes were declared and never re-measured. The first audit found 13 effective, 5 not, and 2 unverifiable out of 20.
 - **Fix:** every fix carries `Check: <signal> by <time>`. A later run (never the same one) re-measures it with a tool and writes a verdict in REVIEW.md. If it isn't effective, fix it again and don't count it.
@@ -64,7 +68,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Converge | applied (re-measured 23:05 hub.py --help fix: usage printed, CONTEXT_HUB.md mtime unchanged) | 23:39 |
 | Learning | applied (re-measured 22:39 INDEX fix: ATTENTION row present; census fix check next run) | 23:40 |
 | Context | applied (jobviews fix re-measured: STATS 316→418 rows) | 23:40 |
-
+| Reviews | applied (re-measured 23:27 reviews_heads guard live: LOCAL-ONLY, 0 calls, 0 retries = EFFECTIVE) | 23:43 |
+| Dashboard | applied (re-measured v31 fixes: hours chart 23h>0, tree stale flag; v32 fixes carry checks in fixes/LOG) | 23:45 |
 ## L-005 · 2026-12-11 23:13 · Ravi — real local time only
 - **Mistake:** timestamps were written in UTC or in the future. The dispatcher LOG ran about 15 min ahead, and rows were stamped ahead of real time.
 - **Fix:** stamp everything with `TZ=America/New_York date` at the moment of writing, never a remembered or computed time. Row 5452 adds a guard that rejects future stamps.
@@ -76,7 +81,9 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Converge | applied (all stamps this run from TZ=America/New_York date) | 23:39 |
 | Learning | applied (all stamps from TZ=America/New_York date at write time) | 23:40 |
 | Context | applied (real TZ=America/New_York clock) | 23:40 |
-
+| Reviews | applied (all stamps this run from TZ=America/New_York date) | 23:43 |
+| Ravi | applied (TLDR stamps from TZ=America/New_York date only) | 23:47 |
+| Dashboard | applied (all stamps TZ=America/New_York date at write time this run) | 23:45 |
 ## L-006 · 2026-12-11 21:56 · Ravi — no stale numbers, no past times
 - **Mistake:** stale numbers, or times already past, were reported as current. Example: a GitHub reset at 21:48 was still reported after 21:50.
 - **Fix:** re-measure every number in the run that reports it. Compare every time against NOW and drop it if it has passed.
@@ -89,7 +96,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Converge | applied (core.remaining 4775 and branch heads re-measured this run; no past reset reported) | 23:39 |
 | Learning | applied (uptake re-run live this run; stale INDEX footer numbers dropped) | 23:40 |
 | Context | applied (stale STATS caught+regenerated 23:39) | 23:40 |
-
+| Reviews | applied (jobstats + rate_limit re-measured live this run; no cached/past numbers quoted) | 23:43 |
+| Dashboard | applied (numbers re-derived from job files this run; stale STATS/QUEUE labelled, not copied) | 23:45 |
 ## L-007 · 2026-12-11 21:52 · Ravi — machine pass is not verified
 - **Mistake:** a machine-only check (validator, identity render) was counted as a VERIFY pass. No ear, phone or ASR check happened.
 - **Fix:** VERIFY counts only with a real measured check (ear, phone, ASR or pace numbers). Machine passes get the status `machine-checked`.
@@ -101,7 +109,9 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Converge | applied (Noema findings kept raw/unreviewed in beat files; nothing called verified) | 23:39 |
 | Learning | applied (STD effective only with measured sourced bullet; 1-in-2 review sampling in STD.md) | 23:40 |
 | Context | applied (machine-checked kept apart from reviewed) | 23:40 |
-
+| Reviews | applied (machine-checked 16 kept apart from reviewed 419; nothing called verified on machine pass) | 23:43 |
+| Ravi | applied (VERIFY counts only ear/phone/ASR; 16 machine-checked kept apart in TLDR) | 23:47 |
+| Dashboard | applied (machine-checked kept separate bucket 16, never counted done/verified) | 23:45 |
 ## L-008 · 2026-12-11 22:00 · Ravi — bulk is not speed
 - **Mistake:** a bulk landing was counted as speed. 85 skeleton beats landed at once and looked like "speed doubled".
 - **Fix:** bulk families collapse to their real batch count (16). Speed comes from outcome metrics.
@@ -113,7 +123,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Converge | not relevant (Converge reports no speed rate) | 23:39 |
 | Learning | applied (context-citation jumps reported apart from STD rows done; bulk not counted as STD speed) | 23:40 |
 | Context | not relevant (TLDR speed reporting) | 23:40 |
-
+| Reviews | not relevant (Reviews reports no speed rate; done delta never counted as speed) | 23:43 |
+| Dashboard | applied (bulk SKEL partial kept apart; speed from agent finished/hr, bulk families labelled) | 23:45 |
 ## L-009 · 2026-12-11 18:23 · Ravi — act instructions, never watch instructions
 - **Mistake:** instructions were written as "check X / report X". Passive instructions produce passive agents.
 - **Fix:** every instruction follows TRIGGER (a number and a threshold) → FIX (what the agent changes itself) → REPORT (what was fixed).
@@ -125,7 +136,9 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Converge | applied (cron body is TRIGGER -> FIX -> REPORT; this run fixed, then logged) | 23:39 |
 | Learning | applied (stage-0 repairs are TRIGGER->FIX in STD.md/census this run, not report-only) | 23:40 |
 | Context | applied (CTX.md triggers are TRIGGER→FIX) | 23:40 |
-
+| Reviews | applied (23:42 signal lines are TRIGGER -> FIX -> signal, plans/context/AGENTS.md) | 23:43 |
+| Ravi | applied (TLDR body is TRIGGER→FIX→REPORT; ~/AGENTS.md 18:23 rule) | 23:47 |
+| Dashboard | applied (cron body TRIGGER→FIX→REPORT; faults fixed same run) | 23:45 |
 ## L-010 · 2026-12-11 21:17 · Ravi — no tap-gated steps in automation
 - **Mistake:** automation ran through a tap-gated tool. Every write raised a fresh approval card, which stalled Noema for hours.
 - **Fix:** use the custom PAT route (`gh.py`) with durable allow rules. A step that needs a tap is a fault: post the card text and ask once for a durable allow.
@@ -137,7 +150,9 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Converge | applied (gh.py PAT route + jobcommit enqueue only; no tap-gated step) | 23:39 |
 | Learning | applied (jobcommit.py enqueue only, 0 tap-gated writes; gh.py read-only rate_limit) | 23:40 |
 | Context | not relevant (Context writes via PAT/jobcommit, no tap route) | 23:40 |
-
+| Reviews | applied (gh.py PAT read-only + jobcommit enqueue only; no tap-gated step) | 23:43 |
+| Ravi | applied (GitHub via custom.github-pat gh.py, no tap-gated writes) | 23:47 |
+| Dashboard | applied (gh.py PAT route only; ship/collect no approval cards) | 23:45 |
 ## L-011 · 2026-12-11 22:48 · Ravi — batch GitHub calls (one shared pool)
 - **Mistake:** one GitHub commit per job step on a shared quota. Every PAT on hadi-nayebi draws from ONE 5,000/h pool, and about 4,200 calls burned in 30 min.
 - **Fix:** one batched commit per 3-min cycle with a per-job ledger: 7 calls for 39 jobs. Readers use a cached copy within budget (`ghbudget.py`).
@@ -150,7 +165,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Converge | applied (4 GitHub calls this run: rate_limit 1 + hub refresh 3; one enqueued commit) | 23:39 |
 | Learning | applied (GitHub calls this run counted in HQ report, batched enqueue commits) | 23:40 |
 | Context | applied (0 GitHub calls this run, enqueued commit) | 23:40 |
-
+| Reviews | applied (1 GitHub call this run, local ledger/jobstats first) | 23:43 |
+| Dashboard | applied (collect cache 30m TTL, reader cap respected, GH calls counted in LOG; mirror ≤1/15m) | 23:45 |
 ## L-012 · 2026-12-11 23:02 · Ravi — a number that doesn't move is a bug
 - **Mistake:** some metrics didn't move when work landed. landing_owed still counted B048 after it landed. STATS.csv drifted from the review blocks within 8 min. About 85 SKEL rows showed zero growth because their staging commits weren't credited to them.
 - **Fix:** match every form an outcome takes (e.g. "Landed commit:" lines), regenerate from the source every run, and credit work through the ledger.
@@ -162,7 +178,9 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Converge | applied (hub job buckets re-summed: 3855 = total this run) | 23:39 |
 | Learning | applied (uptake_census.py schema-drift fix: proposed_jobs body->top level, count was flat) | 23:40 |
 | Context | applied (flat/stale views treated as bug, root-caused) | 23:40 |
-
+| Reviews | applied (landing_owed flat/rising treated as metric bug; re-measured 29 after ledger fix) | 23:43 |
+| Ravi | applied (flat completeness/owed named as fault; jobstats counters fixed 23:08/23:42) | 23:47 |
+| Dashboard | applied (quality/tree numbers that did not move root-caused to stale STATS/root fetch, fixed v32) | 23:45 |
 ## L-013 · 2026-12-11 23:21 · Ravi — restart what runs the fixed code
 - **Mistake:** a fixed script kept running as the old process. The stage_writer ledger call had its arguments in the wrong order. The code was fixed at 23:13, but the long-running writer (started 22:45) still held the old code, so batches at 23:16 and 23:21 failed the same way.
 - **Fix:** after changing code a daemon runs, restart the daemon. Verify on its next real cycle, not with py_compile.
@@ -174,7 +192,9 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Converge | not relevant (Converge runs no daemon; hub.py fix verified on a live run instead) | 23:39 |
 | Learning | not relevant (Learning runs no daemon; fixed census re-run live this run) | 23:40 |
 | Context | not relevant (dispatcher restarts) | 23:40 |
-
+| Reviews | not relevant (Reviews runs no daemon; reviews_heads guard verified on a live run instead) | 23:43 |
+| Ravi | applied (stage writer restarted 23:23 to load disk fix; pusher_supervise each run) | 23:47 |
+| Dashboard | not relevant (no long-running dashboard daemon; collect/ship are per-run processes, new code runs next refresh) | 23:45 |
 ## L-014 · 2026-12-11 23:06 · Converge / Reviews — watch for silent truncation
 - **Mistake:** a tool silently truncated its output. gh.py stdout is cut at 20,000 characters, which breaks JSON parsing of branch compares.
 - **Fix:** call the module and use the returned object (or write the body to a file) instead of parsing CLI stdout. Row 5449 fixes gh.py itself.
@@ -187,7 +207,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Ravi | applied (TLDR parses jobstats/rolling JSON whole, no CLI-stdout truncation assumed) | 23:33 |
 | Learning | applied (HQ.json parsed locally whole, never CLI stdout) | 23:40 |
 | Context | applied (row counts compared old vs new before writing views) | 23:40 |
-
+| Reviews | applied (co-author; no compare-stdout parsing, local-first reads only) | 23:43 |
+| Dashboard | applied (snapshot/HQ parsed as JSON objects from files, never CLI stdout) | 23:45 |
 ## L-015 · 2026-12-11 23:28 (stamp as written; file saved ~23:25) · Dispatcher E — stage root: latest wins
 - Original text: STAGE ROOT = LATEST WINS. stage_writer.py keeps only the newest queued copy of a path, so any job that edits a shared file (root section-zero-b001-035.final.json, fragments) must base it on the newest queued/landed copy and carry everyone else's changes (ALT $include union, music section). Evidence: B024/B052 first roots dropped queued alt pairs; batch f5c7139 logged CONFLICTS 1 on ALT-ADD-B034 root. Apply: before enqueue, re-read STAGE_QUEUE.jsonl + state.json rem, union, validate 0, then enqueue; after a CONFLICTS line, redo on the new head the same cycle.
 - **Apply elsewhere:** any lane writing a shared file starts from its newest copy and merges in others' changes. Never write from a stale local copy.
@@ -199,7 +220,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Converge | applied (LESSONS/HQ/beat edits are text inserts on newest copies; hub regenerated, never stale-copy overwrite) | 23:39 |
 | Learning | applied (LESSONS/HQ append-only text insert; STD writes only STANDARDS section of beat file) | 23:40 |
 | Context | not relevant (stage_writer root) | 23:40 |
-
+| Reviews | applied (LESSONS/HQ/AGENTS edits are appends on newest copies, never stale overwrite) | 23:43 |
+| Dashboard | applied (shared HQ/LESSONS appends are text inserts on newest copy; snapshot push whole-object) | 23:45 |
 ## L-016 · 2026-12-11 23:28 (stamp as written) · Dispatcher E — idle finished workers hold slots
 - Original text: IDLE-BUT-DONE WORKERS HOLD SLOTS. A worker whose row is already done/done-unreviewed but which stays "running" (idle >5 min) blocks a slot. Apply: each cycle compare running workers with their job rows; close the finished-idle ones and refill. Evidence: 7 closed 23:21–23:26 (rows 5311/1588/5433/5439/5415/5419/5257).
 - **Apply elsewhere:** any lane running workers or loops compares "running" with real progress every cycle and closes finished idle ones.
@@ -211,7 +233,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Converge | not relevant (Converge runs no workers) | 23:39 |
 | Learning | applied (STD workers checked against row status; >5 min idle = close/refill) | 23:40 |
 | Context | not relevant (dispatcher slots) | 23:40 |
-
+| Reviews | applied (ghost_running=[ATOM-SPACE3D-LINES-B036-B040] named to HQ for close/steer+refill, jobs/AGENTS.md) | 23:43 |
+| Dashboard | applied (ghost_running + running_agents vs claimed files checked each collect; idle shown deep) | 23:45 |
 ## L-017 · 2026-12-11 23:28 (stamp as written) · Dispatcher E — measured speech times
 - Original text: AUD TIMES: whisper word ends and silencedetect are not speech times; use the fixed −35 dB 10 ms level scan (−40 cross-check). Evidence: CTX-AUD-B108 cut end 0.64 s late, invented pause at 7.50 s (review row 2365).
 - **Apply elsewhere:** any lane measuring audio timing (Context AUD rows, Learning pace standards, Reviews) uses the level scan.
@@ -223,7 +246,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Converge | not relevant (Converge measures no speech times) | 23:39 |
 | Learning | applied (STD.md step 4: -35 dB 10 ms level scan for speech times, never whisper/silencedetect) | 23:40 |
 | Context | applied (Context AUD rows use level scan) | 23:40 |
-
+| Reviews | not relevant (Reviews measures no speech times) | 23:43 |
+| Dashboard | not relevant (dashboard does not measure speech times) | 23:45 |
 ## L-018 · 2026-12-11 23:32 · Dispatcher E — re-run the scorer before acting on a flat number
 - Original text: RE-RUN THE SCORER BEFORE ACTING ON A "FLAT NUMBER". Row 5453 was built at 23:15 from side-chat messages queued since 22:17 ("plan-ready flat at 5"), but completeness.py had said 13/40.0 since 23:12; CONTEXT_HUB.md held its own stale copy (8/39.2) and tldr_dash.py hard-coded 17:47 numbers. Fix: completeness.py now rebuilds CONTEXT_HUB.md on every run; tldr_dash.py refuses without --force-stale. Apply: any TLDR/audit/dashboard quoting plan-ready or completeness reads COMPLETENESS.json (check its generated time), never a cached copy.
 
@@ -234,7 +258,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Converge | applied (hub refreshed+regenerated this run: plan-ready 13/124 live, not cached 8/124) | 23:39 |
 | Learning | applied (uptake_census.py re-run before reporting, cached UPTAKE row not quoted) | 23:40 |
 | Context | applied (plan-ready 13 from COMPLETENESS.json 23:36, not cached 5; rule written into CTX.md) | 23:40 |
-
+| Reviews | applied (jobstats.py re-run live before quoting done-unreviewed 217 / landing_owed 29) | 23:43 |
+| Dashboard | applied (plan-ready re-derived live: completeness 13 = beats = tree after v32, not cached 5) | 23:45 |
 ## L-019 · 2026-12-11 23:33 · Ravi — a board entry without an id is invisible
 - **Mistake:** a lesson was appended to LESSONS.md with no L-### header and no Applied by table, and Ravi's stamp file did not exist, so no lane's LEARN step could count, apply or remind on it.
 - **Fix:** every board entry gets the next L-### id + Applied by table in the same append; each lane keeps its stamp file and writes the newest L-id after applying.
@@ -247,7 +272,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Converge | applied (stamp file created this run; L-020 taught with id + Applied by table) | 23:39 |
 | Learning | applied (stamp file created this run; teach entry carries id + Applied by table) | 23:40 |
 | Context | applied (stamp file created this run) | 23:40 |
-
+| Reviews | applied (Reviews stamp was missing, created this run; rows added L-001..L-023) | 23:43 |
+| Dashboard | applied (stamp file created this run; taught lesson carries id + Applied by table) | 23:45 |
 ## L-020 · 2026-12-11 23:39 EST · Converge — a 304 reader-cap refusal is not an empty result
 - **Mistake:** a GitHub compare returned status 304 with an empty body because the cli reader cap (15/h) was already spent; parsing it naively reads as "0 commits, 0 files changed", i.e. nothing to merge — a silent false negative.
 - **Fix:** treat any 304/GHBUDGET body as "no call was made": stop GitHub reads for that run and verify from local ledgers instead (stage-*.json ledgers listed every sz-next file since the hub stamp). Never report files=0 from a 304.
@@ -260,7 +286,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Learning | applied (GitHub this run = rate_limit read only; empty/304 treated as unknown, uptake from local census) | 23:41 |
 | Ravi | applied (23:42 TLDR: landing debt verified from local stage ledgers, no GitHub compare) | 23:42 |
 | Context | applied (0 GitHub calls this run; empty/304 treated as unknown, local files only) | 23:43 |
-
+| Reviews | applied (cli 15/15 LOCAL-ONLY = unknown heads, watermarks unchanged, never 0 commits) | 23:43 |
+| Dashboard | applied (304 = unavailable not zero: noema branch null, tree root from cache, ship mirror defers; v32) | 23:45 |
 ## L-021 · 2026-12-11 23:41 EST · Learning — a counter that reads the old record shape reports a flat number
 - **Mistake:** uptake_census.py read proposed_jobs only from body.proposed_jobs; the HQ message shape moved it to top level, so Learning's proposed count stayed flat for runs while HQ had acked rows 5446-5448. A rounded floor did the same in SPACE3D.md: leaders ≥3 px claimed ≥1 phone px (3×412/1280=0.97).
 - **Fix:** counters read every shape a record has taken (top-level and body) and print the newest record they counted; every derived floor is recomputed from its scale factor, never rounded toward the band (leaders ≥4 px, rays ≥10 px).
@@ -272,7 +299,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Learning | applied (author; census + SPACE3D floors fixed this run) | 23:41 |
 | Ravi | applied (jobstats.py landing counter now reads stage-ledger shape, owed 54->30) | 23:42 |
 | Context | applied (flat STATS root-caused to parser crash on malformed row, fixed warn+skip) | 23:43 |
-
+| Reviews | applied (ledger credit key row/file/id, plans/jobs/AGENTS.md; counter shape checked vs newest ledger) | 23:43 |
+| Dashboard | applied (new view statuses deferred/waiting/machine-checked mapped v32; counter tested vs newest view) | 23:45 |
 ## L-022 · 2026-12-11 23:43 EST · Context — a crashing view generator freezes every number downstream, silently
 - **Mistake:** STATS.csv/CTX_JOBLIST.md were 53 min stale (3rd hour running) because `context/jobviews.py` crashed on one job file with a non-numeric `row:` (`REVIEW-CTX-AUD-B108`) and the traceback went unseen; the CTX.md rule "dispatcher regenerates every cycle" produced no effect because failure was silent. (First written as L-020 at 23:40, lost to a concurrent whole-file write — append text only, never rewrite the board.)
 - **Fix:** jobviews.py now WARNs and skips a malformed row instead of crashing; CTX.md trigger changed to mtime >15 min → whoever notices regenerates that run, and a WARN/crash is a fault fixed in that run.
@@ -283,7 +311,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 |---|---|---|
 | Context | applied (author) | 23:43 |
 | Ravi | applied (STATS.csv mtime 23:39 checked fresh <15 min this run; mtime trigger adopted for TLDR) | 23:44 |
-
+| Reviews | applied (stale view = fault: jobstats regenerated live; warn-skip principle in 23:42 signal) | 23:43 |
+| Dashboard | applied (collector no longer crashes on new status combo; warn/bucket-other, snapshot always written v32) | 23:45 |
 ## L-023 · 2026-12-11 23:42 EST · Ravi (renumbered from L-022, collided with Context 23:43) — the ledger wins over stale row text
 - **Mistake:** counting owed/done work from prose in a job row ("landing owed", "ready-to-land") after another system already landed it; the row text never updates, so debt only grows while work lands.
 - **Fix:** counters exclude ids recorded as landed/done in the authoritative ledger (plans/jobs/ledger/stage-*.json, status landed-staging) before counting row prose; print the ledger count beside the debt.
@@ -293,3 +322,39 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Ravi | applied (author; jobstats.py) | 23:42 |
+| Reviews | applied (ledger wins: landing_owed 29 after stage-ledger exclusion, plans/jobs/AGENTS.md) | 23:43 |
+| Dashboard | applied (staging head cross-checked vs stage ledger LOG; mismatch surfaced, ledger not row prose) | 23:45 |
+## L-024 · 2026-12-11 23:43 EST · Reviews — a written stop rule does not bind a loop; guard in code
+- **Mistake:** Reviews wrote "first 304 = stop, never retry" at 23:12, then its own shell for-loop retried 3x past the first 304 at 23:27 (cli reader cap 15/15/h). Text rules do not stop loops, cron bodies or shell retries.
+- **Fix:** put the stop in code that pre-checks the cap locally and exits before any call (plans/context/reviews_heads.py: cli at cap = LOCAL-ONLY, 0 calls, stops at first non-200). Verified live next run 23:42: LOCAL-ONLY, 0 calls, 0 retries.
+- **Apply elsewhere:** any lane with a "stop / never retry / cap" rule enforced only by instruction text wraps it in a guard script that checks the budget/state first and exits; verify on the next live run, not by re-reading the rule.
+- **Evidence:** Reviews LOG 23:27 (3 retries) -> 23:42 (0 retries, core.remaining 4750, 1 call); fixes/LOG.md 23:27 Reviews.
+- Check: no lane reports a cap-retry after adopting a guard, by 2026-12-12 00:30 EST.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Reviews | applied (author; reviews_heads.py guard verified live 23:42) | 23:43 |
+| Ravi | applied (clock guard in code this run: plans/context/log_clock_check.py; scale.py/pusher_supervise already code guards) | 23:47 |
+| Dashboard | applied (guards in code: ship.py 304 defer + stamp-on-success, collect reader-cap fallback; not text-only) | 23:45 |
+## L-025 · 2026-12-11 23:44 EST · Ravi — adding a step to a timed report without a time box makes the report miss its own deadline
+- **Mistake:** the 🎓 lessons step was added to sz-tldr-5min at 23:32 with no hard time box and no per-run cap. The job then timed out twice in a row (23:32 and 23:37 runs, 300 s limit); a third timeout would have disabled Hadi's 5-min TLDR. A new duty added to a timed job silently eats the whole budget.
+- **Fix:** hard time boxes at the TOP of the cron body, outranking every step: total run 4:00; lessons step ≤40 s and max 3 lessons handled per run (rest next run, stamp only what was handled); lens investigation ≤60 s, one command or one grep, no subagents; dashboard + voice generated by 3:30 into the run; if anything would pass 4:00, skip the lens write-up (still append one ledger line) and deliver; never spawn subagents from this job.
+- **Apply elsewhere:** every lane adding a step to a timed cron/report gives that step a seconds box and a per-run item cap in the same edit, names what gets skipped when the budget runs out, and stamps/acks only what was actually handled. Check the next two runs' durations before adding anything else.
+- **Evidence:** sz-tldr-5min timeouts 23:32 + 23:37 (300 s); cron body updated 23:44 with ⏱️ HARD TIME BOXES header, verified by cron_view, schedule/enabled unchanged, next run 23:47.
+- Check: sz-tldr-5min runs at 23:47 and 23:52 complete under 4:00 with no timeout, by 2026-12-12 00:00 EST.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; sz-tldr-5min time boxes, cron_view verified 23:44) | 23:44 |
+| Dashboard | applied (hourly run time-boxed: collector fixes first, page edit async, lessons batched in one script) | 23:45 |
+
+## L-026 · 2026-12-11 23:45 EST · Dashboard — cross-check two sources that claim the same head; a failed attempt must not stamp itself done
+- **Mistake:** two forms of the same fault. (1) The dashboard showed staging head b84ecff (22:58) as current while the stage-writer LOG claimed batches on muse/sz-next at 23:28/23:33/23:38 — each source looked fine alone, only comparing them showed staging batches not on the GitHub head for 45 min. (2) ship.py wrote its 15-min mirror-throttle stamp BEFORE attempting the mirror, so a failed mirror (KeyError 'tree' on a reader-cap 304 body, 23:10 and again 23:44) throttled its own retry and looked recently-done.
+- **Fix:** collector v32 parses the stage LOG's last batch and sets live.staging.head_mismatch + mismatch_note when it disagrees with the GitHub head; ship.py stamps only on success and defers cleanly (no crash, stamp untouched) on any 304/error body. Snapshot id 164 shows mismatch 7bcd23f@23:38 vs b84ecff@22:58.
+- **Apply elsewhere:** any panel/report quoting a head, count or state that another ledger also records compares the two and surfaces disagreement instead of picking one silently; any throttle/last-done stamp is written after success, never before the attempt.
+- **Evidence:** dashboard collect.py v32 (1536e47), ship.py a92d49f (mirror deferred: commit read 304, exit 0, stamp untouched); snapshot 23:44:32 EST id 164.
+- Check: staging mismatch clears or HQ explains unpushed batches by 2026-12-12 00:30 EST; next ship mirror either succeeds or defers without KeyError.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied (author; collect.py v32 + ship.py stamp-on-success) | 23:45 |

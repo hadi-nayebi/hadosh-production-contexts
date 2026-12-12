@@ -1,0 +1,43 @@
+[
+ {
+  "job_id": "SKEL-FIX-B060",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: SKEL-FIX-B060 gap 6.071480->0.650 pace 5.01 (chained B058+B059 fragment + B058 wav)",
+  "files": [
+   "system/scenes/section-zero/b056-060.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B060_ravi.wav",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B058_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4e9026a3cc7f0896fdeff61314bb9bd0dc110c9a"
+ },
+ {
+  "job_id": "ALT-ROOT-UNION-CHECK",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "verify/done-unreviewed: ALT root union redo cumulative root 17 ALT pairs incl b034+b049, restore music.gainKeys/gainKeysWhy dropped by latest-copy-wins, validator 0 errors music_fill current",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4e9026a3cc7f0896fdeff61314bb9bd0dc110c9a"
+ },
+ {
+  "job_id": "ATOM-SPACE3D-LINES-B036-B040",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "atom/done-unreviewed: B036-B040 space3d leaders 2->3 px (15), axes 3->4 px (prim width + width-track base), camera.lens fovY 35.638->10.164 deg recorded from tracks.f (SPACE3D.md); base 5265ca8, valid",
+  "files": [
+   "system/scenes/section-zero/b036-040.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4e9026a3cc7f0896fdeff61314bb9bd0dc110c9a"
+ }
+]

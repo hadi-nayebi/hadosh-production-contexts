@@ -1,0 +1,310 @@
+[
+ {
+  "job_id": "REVIEW-FIXR-2155-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-FIXR-2155-3.md",
+   "jobs/ctx/5422.md",
+   "jobs/ctx/5555.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-FIXR-2155-3.md": [
+    0,
+    1444
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review FIXR-2155-3 effective yes plan_ready 13",
+  "enqueued_at": 1797050584.122383
+ },
+ {
+  "job_id": "ATOM-SPACE3D-LINES-B036-B040",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5448.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: leaders 2->3, axes 3->4, camera.lens FOV recorded; census before/after; staged 1797050582214",
+  "enqueued_at": 1797050595.9174595
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261211-234322.json"
+  ],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 4e9026a ledger (3 jobs)",
+  "enqueued_at": 1797050602.6930785
+ },
+ {
+  "job_id": "FIX-ORPHAN-WORKER-2227-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-ORPHAN-WORKER-2227-R.md",
+   "jobs/ctx/5554.md",
+   "jobs/ctx/5560.md"
+  ],
+  "lines_added": 73,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "FIX-ORPHAN-WORKER-2227-R.md": [
+    0,
+    1759
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "orphan-worker guard in dispatcher BRIEF + FIX-2235 tracking row 5560 (cap 160/h, burn 35/6min) + fixes LOG",
+  "enqueued_at": 1797050607.385718
+ },
+ {
+  "job_id": "REVIEW-CTXREV-2137",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTXREV-2137.md",
+   "jobs/ctx/5253.md",
+   "jobs/ctx/5557.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-CTXREV-2137.md": [
+    0,
+    1649
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review CTXREV-2137 effective yes 4ok/2wrong",
+  "enqueued_at": 1797050628.9912403
+ },
+ {
+  "job_id": "LEARN-2343",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/LEARN-2343.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 108,
+  "lines_removed": 23,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "condense",
+  "status": "done",
+  "what": "learning: SPACE3D floor fix, census schema fix, lessons, uptake",
+  "enqueued_at": 1797050633.2614129
+ },
+ {
+  "job_id": "REVIEW-SKEL-FIX-B060",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-FIX-B060.md",
+   "jobs/ctx/5317.md",
+   "jobs/ctx/5558.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-SKEL-FIX-B060.md": [
+    0,
+    1476
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-FIX-B060 effective yes verified 7/0 gap 0.650 pace 5.01",
+  "enqueued_at": 1797050644.810995
+ },
+ {
+  "job_id": "ALT-ADD-B056",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5260.md",
+   "jobs/ctx/5563.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "landing enqueued 1797050636507 fork 362.651395 rejoin 369.50802 cumulative root 18 pairs validate 0 errors runtime unchanged ALT-SELECT-B056 row 5563 parked",
+  "enqueued_at": 1797050660.18306
+ },
+ {
+  "job_id": "REVIEW-CONVERGE-2205",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CONVERGE-2205.md",
+   "jobs/ctx/5364.md",
+   "jobs/ctx/5562.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-CONVERGE-2205.md": [
+    0,
+    1947
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CONVERGE-2205",
+  "enqueued_at": 1797050669.2039595
+ },
+ {
+  "job_id": "EXEC-B041",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "context/reports/EXEC-B041.md",
+   "jobs/ctx/5536.md"
+  ],
+  "lines_added": 114,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B041.md": [
+    44560,
+    45672
+   ],
+   "EXEC-B041.md": [
+    0,
+    4898
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B041 still hold queued 1797050653370, partial J5/A2/R1",
+  "enqueued_at": 1797050676.493556
+ },
+ {
+  "job_id": "REVIEW-ALT-ROOT-UNION-CHECK",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-ALT-ROOT-UNION-CHECK.md",
+   "jobs/ctx/5542.md",
+   "jobs/ctx/5559.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-ALT-ROOT-UNION-CHECK.md": [
+    0,
+    2660
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review ALT-ROOT-UNION-CHECK",
+  "enqueued_at": 1797050694.0855768
+ },
+ {
+  "job_id": "REVIEW-SKEL-FIX-SETUP",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-FIX-SETUP.md",
+   "jobs/ctx/5299.md",
+   "jobs/ctx/5561.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-SKEL-FIX-SETUP.md": [
+    0,
+    2323
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-FIX-SETUP effective yes 4ok/3wrong",
+  "enqueued_at": 1797050732.6861699
+ },
+ {
+  "job_id": "REVIEW-FIX-ORPHAN-WORKER-2227-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-FIX-ORPHAN-WORKER-2227-R.md",
+   "jobs/ctx/5554.md",
+   "jobs/ctx/5565.md",
+   "jobs/ctx/5567.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-FIX-ORPHAN-WORKER-2227-R.md": [
+    0,
+    1399
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review FIX-ORPHAN-WORKER-2227-R: effective yes 5/0; follow-up 5567",
+  "enqueued_at": 1797050747.693937
+ },
+ {
+  "job_id": "SKEL-FIX-B061",
+  "author": "ravi",
+  "files": [
+   "context/reports/SKEL-FIX-B061.md",
+   "jobs/ctx/5318.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "SKEL-FIX-B061.md": [
+    0,
+    2407
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: SKEL-FIX-B061 gap 5.505147->0.650 pace 5.06 JSON-only enqueue 1797050745483",
+  "enqueued_at": 1797050772.5970228
+ },
+ {
+  "job_id": "SWEEP-2346",
+  "author": "ravi",
+  "files": [
+   "context/AGENTS.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 8,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "AGENTS.md": [
+    28410,
+    29484
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
