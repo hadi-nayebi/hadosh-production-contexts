@@ -1,0 +1,363 @@
+{
+ "_readme": [
+  "b061-065: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions)."
+ ],
+ "beats": [
+  {
+   "id": "B061",
+   "unit": "U05",
+   "start": 400.598,
+   "end": 408.789,
+   "arc": "ARC-8",
+   "written": {
+    "narration": "Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b061",
+      "why": "skeleton caption card on black (placeholder)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B061",
+    "context": "plans/context/B061.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B061-1..5 (background/space, main assets, camera, pulses, pace check)"
+   }
+  },
+  {
+   "id": "B062",
+   "unit": "U05",
+   "start": 408.789,
+   "end": 415.319,
+   "arc": "ARC-8",
+   "written": {
+    "narration": "Look at the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?"
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b062",
+      "why": "skeleton caption card on black (placeholder)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B062",
+    "context": "plans/context/B062.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B062-1..5 (background/space, main assets, camera, pulses, pace check)"
+   }
+  },
+  {
+   "id": "B063",
+   "unit": "U05",
+   "start": 415.319,
+   "end": 422.199,
+   "arc": "ARC-8",
+   "written": {
+    "narration": "Let’s take a copy of that little step back to the common origin. As the copy grows, it still points the same way."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b063",
+      "why": "skeleton caption card on black (placeholder)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B063",
+    "context": "plans/context/B063.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B063-1..5 (background/space, main assets, camera, pulses, pace check)"
+   }
+  },
+  {
+   "id": "B064",
+   "unit": "U05",
+   "start": 422.199,
+   "end": 428.289,
+   "arc": "ARC-8",
+   "written": {
+    "narration": "That step points toward the idea of a house. It is part of what makes the houseboat a boat you can live on."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b064",
+      "why": "skeleton caption card on black (placeholder)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B064",
+    "context": "plans/context/B064.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B064-1..5 (background/space, main assets, camera, pulses, pace check)"
+   }
+  },
+  {
+   "id": "B065",
+   "unit": "U05",
+   "start": 428.289,
+   "end": 435.309,
+   "arc": "ARC-9",
+   "written": {
+    "narration": "As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b065",
+      "why": "skeleton caption card on black (placeholder)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B065",
+    "context": "plans/context/B065.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B065-1..5 (background/space, main assets, camera, pulses, pace check)"
+   }
+  }
+ ],
+ "nodes": {
+  "film": [
+   {
+    "id": "skel-black-b061-065",
+    "type": "image",
+    "asset": "skel-black",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     398.464667,
+     1000000000.0
+    ],
+    "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
+   },
+   {
+    "id": "skel-cap-b061",
+    "type": "image",
+    "asset": "skel-cap-b061",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     398.464667,
+     406.655667
+    ],
+    "why": "SKEL-B061: caption card = the approved words, on black, until picture layers land."
+   },
+   {
+    "id": "skel-cap-b062",
+    "type": "image",
+    "asset": "skel-cap-b062",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     406.655667,
+     413.185667
+    ],
+    "why": "SKEL-B062: caption card = the approved words, on black, until picture layers land."
+   },
+   {
+    "id": "skel-cap-b063",
+    "type": "image",
+    "asset": "skel-cap-b063",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     413.185667,
+     420.065667
+    ],
+    "why": "SKEL-B063: caption card = the approved words, on black, until picture layers land."
+   },
+   {
+    "id": "skel-cap-b064",
+    "type": "image",
+    "asset": "skel-cap-b064",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     420.065667,
+     426.155667
+    ],
+    "why": "SKEL-B064: caption card = the approved words, on black, until picture layers land."
+   },
+   {
+    "id": "skel-cap-b065",
+    "type": "image",
+    "asset": "skel-cap-b065",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     426.155667,
+     433.175667
+    ],
+    "why": "SKEL-B065: caption card = the approved words, on black, until picture layers land."
+   }
+  ]
+ },
+ "assets": {
+  "ravi-b061": {
+   "src": "assets/audio/voice/placeholder-ravi/B061_ravi.wav",
+   "sha256": "9921a94be700cf3fcc62afba03d5ef1cb0226dfa7151c501421e53ba49ecfa8f",
+   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B061 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+  },
+  "skel-cap-b061": {
+   "src": "assets/skeleton/captions/B061.png",
+   "sha256": "cb0848764138b081e0bd05e804bd0392cae8f35558a9619347f429f27258677f",
+   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "ravi-b062": {
+   "src": "assets/audio/voice/placeholder-ravi/B062_ravi.wav",
+   "sha256": "b045d4b4826f9ddb89f71b163460e4eee2b46cffeed2d1c903b4e2eb49d4023e",
+   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B062 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+  },
+  "skel-cap-b062": {
+   "src": "assets/skeleton/captions/B062.png",
+   "sha256": "6f577f50fa55f02ad30f2dd68186c4ecdcab81e8a52930ae817250480f7e20b9",
+   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "ravi-b063": {
+   "src": "assets/audio/voice/placeholder-ravi/B063_ravi.wav",
+   "sha256": "a60680ebdb11451bef05108c1ce12e5d54d9ec50015ce429413a46b0ddba5735",
+   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B063 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+  },
+  "skel-cap-b063": {
+   "src": "assets/skeleton/captions/B063.png",
+   "sha256": "52c348c9117a588c51e67505a7525091433058cf83a3a5bc6dd386d6aec26234",
+   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "ravi-b064": {
+   "src": "assets/audio/voice/placeholder-ravi/B064_ravi.wav",
+   "sha256": "184e2b5896f542fcd7e658aeae9d36c4f08df88a6a72ee7d14284160a41ba7e6",
+   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B064 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+  },
+  "skel-cap-b064": {
+   "src": "assets/skeleton/captions/B064.png",
+   "sha256": "dd5486323dbc3e687fbc0ff0fb5eeb53907ed1e386fb321a0841b4f25b310977",
+   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "ravi-b065": {
+   "src": "assets/audio/voice/placeholder-ravi/B065_ravi.wav",
+   "sha256": "d2846cf97f76d26d254535c8ff0e795ab16193d90796dffd4914a06f830f70a6",
+   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B065 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+  },
+  "skel-cap-b065": {
+   "src": "assets/skeleton/captions/B065.png",
+   "sha256": "da90f0ff75bdebd319bb93a6deba7cdb7cc8fbd655325e1f2e1a582891ee1315",
+   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  }
+ },
+ "audio_runs": {
+  "audio-skel-b061-065": [
+   {
+    "id": "voice-b061",
+    "asset": "ravi-b061",
+    "time": [
+     400.848,
+     408.588625
+    ],
+    "gain": 0.891,
+    "why": "B061 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b061",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b062",
+    "asset": "ravi-b062",
+    "time": [
+     409.039,
+     415.119167
+    ],
+    "gain": 0.891,
+    "why": "B062 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b062",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b063",
+    "asset": "ravi-b063",
+    "time": [
+     415.569,
+     421.999375
+    ],
+    "gain": 0.891,
+    "why": "B063 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b063",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b064",
+    "asset": "ravi-b064",
+    "time": [
+     422.449,
+     428.089
+    ],
+    "gain": 0.891,
+    "why": "B064 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b064",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b065",
+    "asset": "ravi-b065",
+    "time": [
+     428.539,
+     434.108792
+    ],
+    "gain": 0.891,
+    "why": "B065 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b065",
+     "previous": null
+    }
+   }
+  ]
+ }
+}

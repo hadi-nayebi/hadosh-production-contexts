@@ -107,7 +107,7 @@
    "id": "B060",
    "unit": "U05",
    "start": 394.298,
-   "end": 401.598,
+   "end": 400.598,
    "arc": "ARC-8",
    "written": {
     "narration": "Here we can choose a different view. Group the boats by purpose, and similar directions now mean similar uses."
@@ -143,7 +143,7 @@
     ],
     "time": [
      365.929667,
-     1000000000.0
+     398.464667
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -223,7 +223,7 @@
     ],
     "time": [
      392.164667,
-     399.464667
+     398.464667
     ],
     "why": "SKEL-B060: caption card = the approved words, on black, until picture layers land."
    }
