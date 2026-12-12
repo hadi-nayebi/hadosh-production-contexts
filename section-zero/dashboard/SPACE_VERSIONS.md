@@ -2,6 +2,12 @@
 Page source is managed by the artifact builder, so its history lives here: one line per version, newest first.
 Ask: artifact_status slug section-zero-dashboard lists the full request text per version.
 
+- v16 (2026-12-11 ~20:49) — Waiting/Deferred states, staging sz-next row, swarm waiting counts, owners. Builder verified 390px. (Backfilled 21:44 from git 17d162c — line was never written.)
+- v15 (2026-12-11 ~19:51) — Pipeline stale pill + Last-hour from origins, Noema per-branch error. Builder verified 390px, 0 overflow. (Backfilled 21:44 from git 8883a21.)
+- v13 (2026-12-11 evening) — nine tiles + live staleness + real Ravi counters + 22 ARC steps, no Groups; inspection verified on deployed page. (Backfilled 21:44 from git 48cfe8e.)
+- v14 (2026-12-11 ~18:36) — shipped with collector v22/v22.1 (git ac13d6b); detail in that hour's LOG. (Backfilled 21:44.)
+- v12 (2026-12-11 ~17:21) — ARC decision bars + growth (git 1994901). (Backfilled 21:44.)
+- v11 (2026-12-11 ~17:02) — Video tree = 17 ARC steps (Hadi 17:02). (Backfilled 21:44 from git a4b8cf6.)
 - v10 (2026-12-11 16:47) — Versus fix: Noema's two "no data" cells (jobs done/running, null joblist_rows by design) removed; Noema now shows only noema.stats (16 rows / 7 reviewed / 4 effective / 9 pending-review) + commits/reports; tile headline Noema number reads stats.rows so it can no longer show "no data". Ravi side unchanged (125 done / 3 running / 77 reviewed / 59 effective). Top level untouched. Builder audit passed (screenshot read, no console errors, no mobile overflow). Caveat: sandbox probe width, no true 412×915 capture yet.
 - v9 (2026-12-11 16:22) — Hourly-inspection fixes: Duplicate is a sixth hatched amber-grey Jobs state (tile, bar, by-pass, detail; tiles sum to total); Noema pending-review (9) in Ravi·Noema + Quality; Jobs footnote compares job files vs view (lag 6 at 16:20, was 31 at probe); by-pass names + header no longer wrap; scorer rule under the tree score. Probe at 390 px (412×915 preset unavailable): 0 px overflow, no clipping. Top level unchanged.
 - v8 (2026-12-11 16:07) — Video tree on the one strict scorer: tile 10% (was 32%), top level = 6 groups 10/20/47/4/0/0, n/a rows grey, synced 34/124, plan-ready 0/124. Builder audit passed (groups visible in landscape, two per row). Lesson: group boundary rule (beat-number vs time range) still open — asked Context.

@@ -149,3 +149,11 @@
 2026-12-11 21:29:51 ok errors=[] collect=24s pushed_id=133
 2026-12-11 21:33:43 ok errors=[] collect_s=36 pushed_id=134
 2026-12-11 21:40:11 ok errors=[] collect=113s pushed_id=135
+2026-12-11 21:43:54 EST ok=true errors=[] collect_seconds=22 pushed_id=137
+
+## 2026-12-11 21:36 hourly improve (collector v28, page v17 building)
+- GH: rate_limit remaining 1248 at start; calls this run ~9 (1 rate + 2 ships x~4). Budget 40 respected.
+- Integrity: counts sum=total 3591; swarm last-hour 290 = origins context 290; TX files 125 vs swarm 124 (landed mid-collect); activity h3 371 = agents 3h finished 371.
+- Problems (7): TX/ALT unlabelled; activity 100x contradiction + stale flicker; Main 'silent'/Learning 'active' 47m; Noema 6-as-score + branch 0; swarm sum delta hidden + QUEUE phantom + 'STATS frozen' text; collect >100s timeout (pull cap 90s); SPACE_VERSIONS stuck at v10.
+- Fixed: collector v28 shipped 6e3171a (all six data fixes), snapshot id 136 pushed 21:41:53, collect 25.1s ok. Page v17 edit requested (activity dashes, calm hq-silent/quiet, Noema 6/74 8%, TX+delta deep, Live edge from staging). SPACE_VERSIONS v11-v16 backfilled.
+- Carry: ghost EXEC-B038-PARITY close-out lag; page v17 verify + screenshot; mirror pollution / sz-noema-ctx 404 (Hadi/main).

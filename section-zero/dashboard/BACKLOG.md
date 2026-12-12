@@ -1,5 +1,20 @@
 # Section Zero dashboard — BACKLOG (newest first; [x] = shipped, with date)
 
+## 2026-12-11 21:36 batch (hourly improve, collector v28 + page v17 building)
+### Collector (data) — v28 (verified snapshot 21:41:53 EST id 136, ok=true, errors=[], runtime 25.1 s; counts sum = total 3591; swarm last-hour sum 290 = origins context 290)
+- [x] 2026-12-11 21:36 TX family 124 pending showed 'unlabelled' (transcript atoms, Hadi 21:10); ALT-ADD/SELECT/MERGE/SEQUENCE/DROP (A/B forks, Hadi 21:29) would land unlabelled too. v28 labels TX + all ALT-*; generic fallback now 'new family — label owed', never 'unlabelled'. Independent count: 125 TX job files (114 pending) vs swarm 124 — one landed mid-collect
+- [x] 2026-12-11 21:36 activity windows contradicted agents panel ~100x (h3 2 jobs vs 371 finished) and stale flag flickered off when learning touched TIMINGS.md 21:41. v28: stale also when agents 3h finished > max(20, 5x log h3); headline m5/h3/h24 from spawns.json (19/371, median/wasted null=unknown), log windows kept in log_windows. Closes activity source-switch carry-over
+- [x] 2026-12-11 21:36 origins Main read 'silent' since 18:42 while main chat dispatched all evening (HQ.json/QUEUE only see HQ traffic); Learning 'active' at 47 min. v28: main status 'hq silent' + status_note; learning active <30 min, 'quiet' 30-70
+- [x] 2026-12-11 21:36 Noema effective 6 read as her score (528 rows / 454 pending-review). v28: effective_of_reviewed_pct 8 (6 of 74 reviewed) + stats.note; branch_commits_today 0 now carries branch_commits_note (her work lands on muse/sz-jobs, 79 commits). Closes Noema-note carry-over
+- [x] 2026-12-11 21:36 swarm rows summed 3593 vs jobs 3591 with no visible delta; QUEUE phantom row total 0; speed_source still said 'STATS.csv frozen' though STATS changed 21:38. v28: sum_total + jobs_total_delta (+5 scan timing) exposed, zero-total rows dropped (66->65), speed_source says 'changed'
+- [x] 2026-12-11 21:36 collector timed out >100 s this run (21:22/21:25 also 90-120 s): noema pull_hq.sh cap was 90 s alone. v28 caps pull at 20 s; collect 25-30 s verified x3
+- [ ] Ghost EXEC-B038-PARITY: job done on sz-next 21:37 (b03b1e1) but job file still running/ghost at 21:41 — dispatcher close-out lag; exact fix = jobcommit close on EXECUTE done, or collector cross-check staging head msg for job id
+- [ ] SPACE_VERSIONS.md head was v10 — v11-v16 never recorded (git log had them). Backfilled 21:44; page ship step must add the line same run
+- [ ] Mirror branch pollution + sz-noema-ctx compare 404 — Hadi/main decisions (unchanged)
+### Page (Space) — v17 building
+- [ ] 2026-12-11 21:44 page v17 requested: activity nulls as dash, hq-silent/quiet calm colours, Noema 6-of-74 (8%), TX row + swarm delta footnote deep, Live tile edge from staging freshness (3 min) not live push age (638 min)
+
+
 ## 2026-12-11 20:36 batch (hourly improve, collector v25 + page v16 building)
 ### Collector (data) — v25 (verified in snapshot 20:40:38 EST id 123, 362,186 bytes, ok=true, errors=[], runtime 21.7 s)
 - [x] 2026-12-11 20:36 jobs counts summed to 3069 of 3443 total — waiting-context (374, atomic rail Hadi 20:18) dropped by jobfiles()/main counts. v25 carries waiting_context; counts now sum exactly to total (368+29+1+1329+200+10+1132+374=3443)
