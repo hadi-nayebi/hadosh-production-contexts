@@ -1,0 +1,485 @@
+[
+ {
+  "job_id": "STD-T-b094f-j-R",
+  "author": "ravi",
+  "files": [
+   "context/B094f.md",
+   "context/B094g.md",
+   "context/B094h.md",
+   "context/B094i.md",
+   "context/B094j.md",
+   "jobs/ctx/6779.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B094f.md": [
+    56483,
+    58152
+   ],
+   "B094g.md": [
+    35771,
+    37540
+   ],
+   "B094h.md": [
+    52628,
+    54297
+   ],
+   "B094i.md": [
+    50495,
+    50515
+   ],
+   "B094j.md": [
+    39907,
+    41576
+   ]
+  },
+  "steps": [
+   "observe/done: done: B094f-j STANDARDS TARGETS 9->15 bullets each (+6 late-doc bands), ATOM-B094J-DENSITY row 6780 for B094j density ~90% vs <=75%, json_writes 0"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "review STD-T-b094f-j-R",
+  "enqueued_at": 1797088551.4326148
+ },
+ {
+  "job_id": "STD-T-b094a-e-R",
+  "author": "ravi",
+  "files": [
+   "context/B094a.md",
+   "context/B094b.md",
+   "context/B094c.md",
+   "context/B094d.md",
+   "context/B094e.md",
+   "jobs/ctx/6778.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 32,
+  "beat_bytes": {
+   "B094a.md": [
+    44997,
+    46863
+   ],
+   "B094b.md": [
+    36581,
+    38250
+   ],
+   "B094c.md": [
+    58982,
+    60901
+   ],
+   "B094d.md": [
+    52448,
+    54117
+   ],
+   "B094e.md": [
+    49759,
+    51428
+   ]
+  },
+  "steps": [
+   "observe/done: done: B094a-e STANDARDS TARGETS 9->15 bullets (+6 late-doc bands each, hdr=1); ATOM row 6781 ATOM-B094E-DENSITY (B094e density ~89% vs <=75%); json_writes 0"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "review STD-T-b094a-e-R",
+  "enqueued_at": 1797088564.5190368
+ },
+ {
+  "job_id": "CTX-ASSET-B075a",
+  "author": "ravi",
+  "files": [
+   "context/B075a.md",
+   "context/reports/REVIEW-CTX-ASSET-B075a.md",
+   "jobs/ctx/1664.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B075a.md": [
+    76257,
+    76411
+   ],
+   "REVIEW-CTX-ASSET-B075a.md": [
+    0,
+    604
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-ASSET-B075a yes (REV-1013)",
+  "enqueued_at": 1797088680.2648044
+ },
+ {
+  "job_id": "CTX-ASSET-B077",
+  "author": "ravi",
+  "files": [
+   "context/B077.md",
+   "context/reports/REVIEW-CTX-ASSET-B077.md",
+   "jobs/ctx/1666.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 31,
+  "beat_bytes": {
+   "B077.md": [
+    104393,
+    107490
+   ],
+   "REVIEW-CTX-ASSET-B077.md": [
+    0,
+    692
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-ASSET-B077 yes (REV-1013)",
+  "enqueued_at": 1797088682.7410126
+ },
+ {
+  "job_id": "CTX-ASSET-B078",
+  "author": "ravi",
+  "files": [
+   "context/B078.md",
+   "context/reports/REVIEW-CTX-ASSET-B078.md",
+   "jobs/ctx/1667.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B078.md": [
+    92626,
+    92658
+   ],
+   "REVIEW-CTX-ASSET-B078.md": [
+    0,
+    574
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-ASSET-B078 yes (REV-1013)",
+  "enqueued_at": 1797088685.1434119
+ },
+ {
+  "job_id": "CTX-ASSET-B079",
+  "author": "ravi",
+  "files": [
+   "context/B079.md",
+   "context/reports/REVIEW-CTX-ASSET-B079.md",
+   "jobs/ctx/1668.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B079.md": [
+    66651,
+    66733
+   ],
+   "REVIEW-CTX-ASSET-B079.md": [
+    0,
+    589
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-ASSET-B079 yes (REV-1013)",
+  "enqueued_at": 1797088686.3445923
+ },
+ {
+  "job_id": "CTX-ASSET-B079a",
+  "author": "ravi",
+  "files": [
+   "context/B079a.md",
+   "context/reports/REVIEW-CTX-ASSET-B079a.md",
+   "jobs/ctx/1669.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B079a.md": [
+    75159,
+    76388
+   ],
+   "REVIEW-CTX-ASSET-B079a.md": [
+    0,
+    598
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-ASSET-B079a yes (REV-1013)",
+  "enqueued_at": 1797088687.2441761
+ },
+ {
+  "job_id": "LEARN-1018",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6784.md",
+   "jobs/ctx/6785.md",
+   "knowledge/INDEX.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 87,
+  "lines_removed": 70,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: STD 6778/6779 reviewed, ATOM 6780/6781/6784, lessons L-227-230, uptake+INDEX",
+  "enqueued_at": 1797088699.1548662
+ },
+ {
+  "job_id": "CTX-ASSET-B082a",
+  "author": "ravi",
+  "files": [
+   "context/B082a.md",
+   "jobs/ctx/1673.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B082a.md": [
+    63459,
+    69685
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B082a ASSETS: 12 rows (3 present/7 missing/2 not needed), 3 OPEN gaps (stale no-take vs staged take, syl 32v33, root map entry vs bridge)",
+  "enqueued_at": 1797088703.5270417
+ },
+ {
+  "job_id": "CTX-ASSET-B082b",
+  "author": "ravi",
+  "files": [
+   "context/B082b.md",
+   "jobs/ctx/1674.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B082b.md": [
+    69889,
+    76647
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "ASSETS inventory B082b: 11 rows (4 present/6 missing/1 not-needed), 2 gaps opened (A1 staging picture black+card only, A2 hash abbreviation), scorer 0->2",
+  "enqueued_at": 1797088705.6451576
+ },
+ {
+  "job_id": "6146",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6146.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797088800.960382
+ },
+ {
+  "job_id": "SYNC-MERGE-1027",
+  "author": "ravi",
+  "files": [
+   "context/B056.md",
+   "context/B059.md",
+   "context/B061.md",
+   "context/B063.md",
+   "context/B064.md",
+   "context/B065.md",
+   "context/B066.md",
+   "context/B067.md",
+   "context/B068.md",
+   "context/B071.md",
+   "context/B072.md",
+   "context/B073.md",
+   "context/B074.md",
+   "context/B075.md",
+   "context/B076.md",
+   "context/B081.md",
+   "context/B082.md",
+   "context/B082c.md",
+   "context/B082d.md",
+   "context/B083.md",
+   "context/B085.md",
+   "context/B088.md",
+   "context/B092b.md",
+   "jobs/ctx/1670.md",
+   "jobs/ctx/1671.md",
+   "jobs/ctx/1675.md",
+   "jobs/ctx/1677.md",
+   "jobs/ctx/1679.md",
+   "jobs/ctx/1680.md",
+   "jobs/ctx/1681.md",
+   "jobs/ctx/1682.md",
+   "jobs/ctx/1683.md",
+   "jobs/ctx/1684.md",
+   "jobs/ctx/5227.md",
+   "jobs/ctx/5229.md",
+   "jobs/ctx/5231.md",
+   "jobs/ctx/5233.md",
+   "jobs/ctx/5235.md",
+   "jobs/ctx/6171.md"
+  ],
+  "lines_added": 684,
+  "lines_removed": 417,
+  "beat_bytes": {
+   "B056.md": [
+    88362,
+    88891
+   ],
+   "B059.md": [
+    91179,
+    91329
+   ],
+   "B061.md": [
+    104698,
+    104838
+   ],
+   "B063.md": [
+    78191,
+    79291
+   ],
+   "B064.md": [
+    84291,
+    84550
+   ],
+   "B065.md": [
+    100383,
+    100683
+   ],
+   "B066.md": [
+    86785,
+    87532
+   ],
+   "B067.md": [
+    102584,
+    103351
+   ],
+   "B068.md": [
+    81008,
+    81038
+   ],
+   "B071.md": [
+    94930,
+    95360
+   ],
+   "B072.md": [
+    111522,
+    116975
+   ],
+   "B073.md": [
+    111689,
+    114608
+   ],
+   "B074.md": [
+    118594,
+    120516
+   ],
+   "B075.md": [
+    85518,
+    87073
+   ],
+   "B076.md": [
+    102179,
+    102259
+   ],
+   "B081.md": [
+    90762,
+    92351
+   ],
+   "B082.md": [
+    52232,
+    52262
+   ],
+   "B082c.md": [
+    58438,
+    64616
+   ],
+   "B082d.md": [
+    68356,
+    68504
+   ],
+   "B083.md": [
+    75140,
+    83314
+   ],
+   "B085.md": [
+    52111,
+    59732
+   ],
+   "B088.md": [
+    53542,
+    53562
+   ],
+   "B092b.md": [
+    88815,
+    89275
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 39 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1027",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/AGENTS.md",
+   "context/B086c.md",
+   "context/COMPLETENESS.json",
+   "context/WORKER_BRIEF.md",
+   "context/b076-080.style.md",
+   "context/b081-085.style.md",
+   "hq/INSTRUCTION_PARITY.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "knowledge/BREACHES.md"
+  ],
+  "lines_added": 203,
+  "lines_removed": 204,
+  "beat_bytes": {
+   "AGENTS.md": [
+    10014,
+    9954
+   ],
+   "B086c.md": [
+    44899,
+    44900
+   ],
+   "WORKER_BRIEF.md": [
+    15653,
+    16335
+   ],
+   "b076-080.style.md": [
+    11655,
+    12298
+   ],
+   "b081-085.style.md": [
+    10634,
+    11177
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]

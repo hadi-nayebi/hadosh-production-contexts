@@ -312,3 +312,9 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - **Evidence:** t-020 verified last Drive HQ re-pull 511; grep BRIEF.md:20; L-227 taught, Teamwork rows L-223..L-226, stamp L-227.
 - Check: Noema template-fixed=Y PASS>=4 same-cause FAIL<3 by 10:15 EST.
 **Fix check (audit 18, due 09:45):** prod<=6 rev>=8 EFFECTIVE (n-401/n-404/n-405/n-406 prod6/rev8), gaps0=0 EFFECTIVE, stale=0 NOT (n-403 dup, stale1-refetched n-404/n-406) → stamp-cluster fixed again t-020 + BRIEF:20 + L-227.
+
+## Audit 20 — 2026-12-12 10:16 EST
+- Problem: shared lessons board outgrew its commit route; duplicate-body and stale/gh repeats.
+- Evidence: LESSONS.md 517,416 B local; n-416 GraphQL truncated exactly 512000B mid-line, L-230 Applied-by uncommitted; n-415=n-414 body (corrected n-416), 2nd dup after n-403; stale1+gh5/5 n-414/n-416 vs r-097 stale0 gh<=4. Credit: prod6/rev8 PASS8 FAIL0 n-413/414/416, Noema done 82/231/376 local, pile 62 (was 74).
+- Offending line: (none) no size guard in BRIEF/LESSONS; opener carried stale/gh with no lessons_bytes/dup check.
+- Replacement line: BRIEF.md:21 rule 16 LESSONS BOARD SIZE GUARD (>450,000 B -> archive older than newest 30, git-data only, opener lessons_bytes/committed) + t-021 opener 'prod6/rev8 stale0 gh<=4/5 lessons_bytes=<n> lessons_committed=Y dup_body=0', deadline 10:45 EST.
