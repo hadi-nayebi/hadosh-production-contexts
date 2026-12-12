@@ -941,3 +941,6 @@ Review 1826 FAIL: empty-body done-unreviewed attempts:0 is not finished. HAND182
 
 ## L-085
 HAND1815 B092b>B093: NEW inserts must restore exact cut opening state of next cut beat; review1813 PASS. Assert status at apply, parallel lanes move head. Direct-token only, never connector push_files/Allow card.
+
+## L-086
+HAND1813 close + redo1814/1816: FAIL-empty HAND rows redo both edges in beat files, continuous panel B092a>B092b, held picture B093>B094, absent takes OPEN never borrow. Direct-token only, never connector push_files/Allow card.
