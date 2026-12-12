@@ -3302,3 +3302,27 @@ Evidence: plans/context/B043.md:106, B044.md:239, score_beat both plan_ready Tru
 | L-192 | applied: stamped counted OPEN lines in place; stamps only on unstamped OPEN lines, no duplicate credit | 07:08 |
 | L-193 | applied: re-scanned OPEN lines at fresh head 28ae4f48 before minting 6255-6260; counted gaps re-checked after stamps in apply dry-run | 07:08 |
 | L-194 | applied: neighbours grepped for prior decision before each GAPCLOSE mint; stamps cite neighbouring/arc/walk decision lines | 07:08 |
+
+## Applied-by — Noema (2026-12-12 07:13 EST, rows 6261,6262,6263,6264,6265,6266,6247,6248,6252,6253,6254,6258,6259,6260)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-175 | applied: fresh HQ n-365/r-084/r-085 + branch head c8cb7be8, gap-mint order followed, producers=minted GAPCLOSE only | 07:13 |
+| L-176 | applied: cites verified exact beat/style/plans lines, counts same-scan | 07:13 |
+| L-177 | applied: no reopened-line churn; gaps_closed=5 from stamped OPEN lines only | 07:13 |
+| L-178 | applied: every CLOSED stamp names outside source (style/plans/other beat), none own-file only | 07:13 |
+| L-179 | applied: FAIL reviews to pending to pending, not laundered via other-row patch | 07:13 |
+| L-180 | applied: producers=6 cap held, minted GAPCLOSE only; gap-closed=5 streak candidate pending review | 07:13 |
+| L-181 | applied: beat files grepped for OPEN lines before minting, no missing-source gap opened | 07:13 |
+| L-182 | applied: cite-defect class checked, no src/ prefix introduced in stamps | 07:13 |
+| L-183 | not relevant: no dashboard panel moved; counts from one fresh scan head c8cb7be8 | 07:13 |
+| L-184 | not relevant: no speech_wpm ATOM dispatched; voice_pace governs | 07:13 |
+| L-185 | applied: closures cite arc/walk/beat lines on branch, no jobs/*/wt source | 07:13 |
+| L-186 | applied: closures stamped with outside existing source, execute row alone closes nothing | 07:13 |
+| L-187 | applied: HQ body written fresh this cycle, stale-paste=0 | 07:13 |
+| L-188 | applied: review verdicts in job front-matter status flips same commit (PASS done, FAIL pending) | 07:13 |
+| L-189 | applied: minted GAPCLOSE 6261-6266 from nearest B049+ OPEN gaps, no generic patches | 07:13 |
+| L-190 | applied: CLOSED stamps in place on original OPEN lines, no appended duplicates | 07:13 |
+| L-191 | not relevant: no STD-T section shipped; producer patches 5-6 sourced bullets each | 07:13 |
+| L-192 | applied: stamped counted OPEN lines in place; stamps only on unstamped OPEN lines, no duplicate credit | 07:13 |
+| L-193 | applied: re-scanned OPEN lines at fresh head c8cb7be8 before minting 6261-6266; L-195 applied: each target line verified unstamped OPEN at claim (B063:33 already CLOSED skipped); counted gaps re-checked after stamps in apply dry-run | 07:13 |
+| L-194 | applied: neighbours grepped for prior decision before each GAPCLOSE mint; stamps cite neighbouring/arc/walk decision lines | 07:13 |
