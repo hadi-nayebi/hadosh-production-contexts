@@ -1,0 +1,38 @@
+Load first: plans/CONTEXT_HUB.md
+
+# ALT — A/B versions in the video (Hadi 2026-12-11 21:29)
+Source: Hadi 21:29 "a JSON unit can hold several versions … countdown before the fork … watch the other version from a bit before … then choose". Cite `src: hadi-chat 2026-12-11 21:29 ALT`.
+Machinery (generic, on `muse/sz-next`): schema + player + validator in `system/compiler/v2/VARIANTS.md`; first group `system/scenes/section-zero/alt-b040.json` (ALT-ADD-B040). Tier T1 (build from existing context). Expected time ≤ 8 min per row.
+
+## Shape (read VARIANTS.md once)
+- A group lives in its own fragment `system/scenes/section-zero/alt-<beat>.json` (`variants` + `assets`), included from the root: `"variants": {"$include": [...]}` and `assets.$include`.
+- One option is `inline: true` = the timeline as it is (beats from fork_beat up to rejoin_beat). The final render plays only this.
+- Every other option is a COMPLETE container on its own clock (0 = fork): `length`, `beats` (narration = its transcript), `nodes` (its picture: caption card on black now, its own visual layer later), `audio` (its take). `picture: "own"` (draws its own nodes, film holds at the fork) or `"base"` (no own picture: the film's picture is retimed under the new take — use for pure wording/pace changes over finished visuals).
+- Everything after the rejoin follows the active option (the player shifts it). Nothing else in the film is edited.
+
+## ALT-ADD-<BEAT> — add one alternative option
+1. Input: OLD line + NEW line + reason + `src:` (from a TX `change` verdict, a Hadi note, or a pace defect). Never an unsourced line.
+2. Take: Ravi TTS (`/opt/hatch/bin/tts speak --text-stdin --format wav --speed <s> --output …`) or an existing Hadi clone take whose words match the NEW line EXACTLY. Never fal for a draft. Pick `--speed` so syllables/s over speech lands in 4.8–5.4 (level-scan at −35 dB); never time-stretch. Convert to 48 kHz mono 24-bit, trim to speech −0.2/+0.15 s, speech RMS ≈ −19.5 dBFS, peak ≤ −2 dBFS. Name `assets/audio/voice/alt/<BEAT>-<option>_ravi.wav` (the clone swap later = `<BEAT>-<option>_hadi.wav`).
+3. Caption card (skeleton look, same generator as SKEL, header "version <X>") under `assets/alt/captions/`. sha256 for every asset.
+4. Option: `length` = 0.25 lead + take + 0.2 tail (or the beat's own length if picture "base" and pace allows), beats contiguous 0..length, nodes `[black, caption]` times 0..length, audio clip at 0.25 s, gain 0.891, `voices {"hadi": null, "ravi": <asset>}`. If the group does not exist yet, create it with the current line as inline option `a` (default) and set `fork`/`rejoin` = the beats' start times.
+5. `tools/validate_scene.py ROOT --no-smooth` → `SUMMARY 0 errors`; `tools/music_fill.py ROOT --check` current. Identity: player.html default frames before vs after equal at fork−1, fork+1, rejoin+1, 300 s.
+6. ONE git-data commit to `muse/sz-next` (re-read ref, parent = head, PATCH force:false; 422 = rebuild on the new head). Never live.
+7. Job file: status done-unreviewed, body = group id, option ids, labels, both paces, staging link `https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=<BEAT>&alt=<group>:<option>&full=1`. Create `ALT-SELECT-<group>` (status `waiting-hadi`) if none exists. `jobcommit.py ALT-ADD-<BEAT> "…" --files <job>`.
+
+## ALT-SELECT-<group> — record Hadi's pick (status `waiting-hadi` until he picks)
+Trigger: Hadi says which one (chat, or a link with `?pick=<group>:<option>` from the player's "Keep …" buttons). Then:
+1. Set `decided: "<option>"` in the group (sz-next commit). Validator WARNs while a decided option is not inline.
+2. Splice (same job if ≤ 8 min, else a JSON-M row): make the decided option the timeline — its beats/nodes/audio/assets move into the stretch's fragment at the fork (`time-insert` of `length − (rejoin − fork)` for everything after, music_fill re-run), the old inline content becomes option `a-old` (non-inline) so it stays watchable, until ALT-DROP.
+3. Wording decided → the clone take may now be requested (Hadi-approved final wording only); one-for-one swap of `_ravi` → `_hadi`.
+
+## ALT-MERGE-<group> — best parts of two options into one new option
+NEW line built only from words already in the options (or with a sourced change); new option id `m1`… made exactly like ALT-ADD; the merged-from options stay until ALT-DROP.
+
+## ALT-SEQUENCE-<group> — keep both, one after the other
+Hadi wants both: the second option becomes a NEW beat with a suffix id (e.g. `B040a`, NEW LINE = NEW BEAT rule) placed after the first in the timeline (time-insert, units/arc updated, music_fill), the group is removed. Validator 0 errors, identity outside the stretch.
+
+## ALT-DROP-<group>:<option>
+Remove one non-inline option (its assets stay in git history; delete files only if no other option uses them). When only the inline option is left, remove the group and its root includes.
+
+## Effective (reviewer)
+ALT-ADD effective only if: sourced NEW line, take words == narration exactly, pace in band (measured numbers in the body), validator 0 errors, identity frames equal, staging link opens the option. ALT-SELECT effective only with Hadi's own words/link quoted.
