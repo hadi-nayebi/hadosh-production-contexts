@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-152139.json"
+  ],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 57d47be ledger (2 jobs)",
+  "enqueued_at": 1797106899.0606613
+ },
+ {
+  "job_id": "LAYER-B083-1",
+  "author": "ravi",
+  "files": [
+   "context/B083.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B083.md": [
+    124451,
+    125026
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: b083-void queued 1797106646076, blob 9766d1dd->dab75466, validator 0 errors, luma 5.280->13.409",
+  "enqueued_at": 1797106908.0446172
+ },
+ {
+  "job_id": "LEARN-VERIFY-6028",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "Learning 1521 lessons/uptake/HQ/mint guard",
+  "enqueued_at": 1797106940.066346
+ },
+ {
+  "job_id": "SWEEP-1522",
+  "author": "ravi",
+  "files": [
+   "context/stage_writer.py"
+  ],
+  "lines_added": 3,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

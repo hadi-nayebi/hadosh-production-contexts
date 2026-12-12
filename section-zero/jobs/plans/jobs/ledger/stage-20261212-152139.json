@@ -1,0 +1,33 @@
+[
+ {
+  "job_id": "LAYER-B083-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B083-1 computer void under B083 (b083-void node + first visual layer), replacing skeleton black",
+  "files": [
+   "system/scenes/section-zero/b083-086a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "57d47be9f969630be0a3ae904bc4aa16d5137713"
+ },
+ {
+  "job_id": "LAYER-B066-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B066 main assets - 13-ray homes local map (cream, b068 data/geometry), glowing centre, house label fade, timber-cabin/stone-manor ceramic props + example labels, floor-area/ag",
+  "files": [
+   "system/scenes/section-zero/b066-071.json",
+   "system/scenes/assets/computer/b066/timber-cabin.png",
+   "system/scenes/assets/computer/b066/stone-manor.png",
+   "system/scenes/assets/computer/b066/label-house.png",
+   "system/scenes/assets/computer/b066/label-timber-cabin.png",
+   "system/scenes/assets/computer/b066/label-stone-manor.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "57d47be9f969630be0a3ae904bc4aa16d5137713"
+ }
+]

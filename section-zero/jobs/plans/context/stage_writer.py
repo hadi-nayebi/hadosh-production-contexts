@@ -322,15 +322,16 @@ def main(a):
     if a[0] == 'enqueue':
         job = a[1]; root = a[a.index('--root') + 1]; msg = a[a.index('--msg') + 1] if '--msg' in a else 'execute/ready: staging change'
         skip = {a.index('--root'), a.index('--root') + 1} | ({a.index('--msg'), a.index('--msg') + 1} if '--msg' in a else set())
-        bases, base_from = {}, None
+        bases, base_from, author = {}, None, 'ravi'
         for i, x in enumerate(a):
             if x == '--base':
                 kv = a[i + 1]
                 if '=' not in kv: raise SystemExit(f'--base needs <rel>=<gitsha>, got {kv}')
                 k, v = kv.rsplit('=', 1); bases[k] = v.strip(); skip |= {i, i + 1}
             elif x == '--base-from': base_from = a[i + 1]; skip |= {i, i + 1}
+            elif x == '--author': author = a[i + 1]; skip |= {i, i + 1}   # STAGE-INBOX: teammate credit in ledger
         rels = [x for i, x in enumerate(a[2:], 2) if i not in skip]
-        try: enqueue(job, root, msg, rels, bases=bases, base_from=base_from)
+        try: enqueue(job, root, msg, rels, author=author, bases=bases, base_from=base_from)
         except Refused as r: return r.code
         return 0
     if a[0] == '--status':
