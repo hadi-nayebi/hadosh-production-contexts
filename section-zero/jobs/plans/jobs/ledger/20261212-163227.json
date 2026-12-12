@@ -1,0 +1,105 @@
+[
+ {
+  "job_id": "TLDR-1625",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B004.md",
+   "context/B005.md",
+   "context/B011.md",
+   "context/B012.md",
+   "context/B013.md",
+   "context/B014.md",
+   "context/B015.md",
+   "context/B021.md",
+   "context/B022.md",
+   "context/B023.md",
+   "context/B024.md",
+   "context/B025.md",
+   "hq/HQ.json",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/7795.md",
+   "jobs/ctx/7805.md"
+  ],
+  "lines_added": 80,
+  "lines_removed": 26,
+  "beat_bytes": {
+   "B001.md": [
+    30637,
+    30637
+   ],
+   "B004.md": [
+    17231,
+    17382
+   ],
+   "B005.md": [
+    23619,
+    23770
+   ],
+   "B011.md": [
+    20353,
+    20504
+   ],
+   "B012.md": [
+    21810,
+    21961
+   ],
+   "B013.md": [
+    20333,
+    20484
+   ],
+   "B014.md": [
+    22073,
+    22223
+   ],
+   "B015.md": [
+    21224,
+    21375
+   ],
+   "B021.md": [
+    20095,
+    20246
+   ],
+   "B022.md": [
+    21699,
+    21850
+   ],
+   "B023.md": [
+    20730,
+    20881
+   ],
+   "B024.md": [
+    22265,
+    22416
+   ],
+   "B025.md": [
+    17564,
+    17715
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "style sheets b001-005/b011-015/b021-025 cited x15, L-308..312, HQ ack",
+  "enqueued_at": 1797111084.7515182
+ },
+ {
+  "job_id": "SWEEP-1632",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/comic_test/v7/fresh_check_v7g.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "fresh_check_v7g.md": [
+    0,
+    3480
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
