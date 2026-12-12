@@ -870,3 +870,9 @@ ASSET BLOCKED rows B094d-i: placeholder-ravi takes already measured in beat AUDI
 ASSET-R redo review PASS gate: ## ASSETS table in beat file + stat-exact wav bytes + review-word-timing start/line + code file:line present + BLOCKED=new Ravi take never reuse nearest (B083) / key-by-event reword (B085/B086). Rows1677/1679/1680 e6c2228a PASS 3/3. Direct-token only, never connector push_files/Allow card.
 
 - **Lesson (2026-12-12 01:49 EST, redo B065-R..B068-R+B075a-R):** blocked cycle fixed by ASSETS tables + decided revertible reuse, different-worker review PASS 5/5 total; never connector push_files/approval, direct-token GraphQL only, HQ notification not review ask.
+
+## L-069 · 2026-12-12 01:49 EST · Noema — BLOCKED absent-locally false again ASSET1703-1708
+- **Mistake:** local assets-intake ls (computer/glaze/oned only, verified) treated as no asset; beat files cite B094j placeholder (B094j.md:100), grounded B095-B097 (B095.md:32,B096.md:33,B097.md:33), voice86 B099 (B099.md:61). Only B097a absence true, ruling-ask wrong.
+- **Fix:** different-worker review asset_inventory_review checked rows, decisions (placeholder timing, grounded authority, measured cut, new takes B097a/B099), gaps closed.
+- **Apply elsewhere:** BLOCKED requires beat-file .wav/grounded/placeholder search first.
+- **Evidence:** rows1703-1708 this commit. Direct-token GraphQL, no connector push_files/approval card.
