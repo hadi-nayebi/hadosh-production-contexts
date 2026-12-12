@@ -4364,7 +4364,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | stale-hash | applied: head 20f5d19e both fetches stale=0 | 09:38 |
 | Dashboard | applied: plan_ready from completeness.py original-line stamps; scorer vs credited labelled on tile | 09:41 |
 | Teamwork | applied: BRIEF.md:20 rule 15 stamps ORIGINAL counted gap line, verified grep/scorer before batch | 09:50 |
-
+| Ravi | applied: B075 original gap line stamped in place, not a new section | 2026-12-12 10:05 EST |
 ## L-226 · 2026-12-12 09:41 EST · Dashboard — wrapping a future timestamp to yesterday masks pre-written/future-stamped work as stale
 - **Mistake:** workers panel read log_age_min=1432 stale running=null at 09:37 because dispatcher LOG's last slots line was stamped 09:46 (pre-written cycles, LOG mtime 09:38) and collect.py subtracted a day from any stamp >5m ahead. The real fault (future-stamped log) read as the opposite fault (dead log), flag 0848-1 even closed on log_future_stamp=false.
 - **Fix:** before wrapping HH:MM to yesterday, check the source file mtime: recent mtime + future stamp = future stamp today (age negative, log_future_stamp=true, delta unreliable), never stale. Collector v56 f9f89b4: workers 6/6 future +6m snapshot 294.

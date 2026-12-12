@@ -1,0 +1,116 @@
+[
+ {
+  "job_id": "TLDR-1000",
+  "author": "ravi",
+  "files": [
+   "context/B062.md",
+   "context/B066.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/6099.md",
+   "jobs/ctx/6100.md"
+  ],
+  "lines_added": 67,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "B062.md": [
+    69582,
+    70571
+   ],
+   "B066.md": [
+    83411,
+    84166
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "B062+B066+B074 plan-ready: font/ceramic PLAN-decides, B074 BGR colour+cite corrected, L-230, HQ ack, NOEMA_NEXT",
+  "enqueued_at": 1797087826.5989664
+ },
+ {
+  "job_id": "CTX-ASSET-B075a",
+  "author": "ravi",
+  "files": [
+   "context/B075a.md",
+   "jobs/ctx/1664.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B075a.md": [
+    67392,
+    74195
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B075a ASSETS: 13 rows (4 present/6 missing/3 not owed), 1 OPEN brightness gap vs :296",
+  "enqueued_at": 1797087848.6901793
+ },
+ {
+  "job_id": "CTX-ASSET-B077",
+  "author": "ravi",
+  "files": [
+   "context/B077.md",
+   "jobs/ctx/1666.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B077.md": [
+    96478,
+    104393
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "ASSETS section B077: 9 rows (void graded=cut, ceramic cabin/manor, family-colour arrows/labels, voice, caption) + 3 OPEN gaps (palette family vs sheet hexes, reused homes/labels absent in staging, staging clock vs plan scene clock)",
+  "enqueued_at": 1797087912.273718
+ },
+ {
+  "job_id": "CTX-ASSET-B078",
+  "author": "ravi",
+  "files": [
+   "context/B078.md",
+   "jobs/ctx/1667.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B078.md": [
+    81484,
+    90166
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "ASSETS inventory B078: 13 rows, 3 gaps opened (ravi wav present, void grade, root 12-ray rule)",
+  "enqueued_at": 1797087913.544017
+ },
+ {
+  "job_id": "CTX-ASSET-B079",
+  "author": "ravi",
+  "files": [
+   "context/B079.md",
+   "jobs/ctx/1668.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B079.md": [
+    56193,
+    63618
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "ASSETS B079: 10 rows, 3 OPEN gaps (dry take in-band vs RE-TAKE, void grade vs cut, plaque labels), BGR verified",
+  "enqueued_at": 1797087954.8521433
+ }
+]
