@@ -1,0 +1,81 @@
+{
+ "1": {
+  "t": "1.9s",
+  "moves": "Static wide workshop: closed book left, blank teal CRT right. CRT reveals LLM, book opens, WORDS drops/lands under the book, NUMBERS drops/lands centre-table; settled hold.",
+  "src": "src/B001.md:17,117-127; final_script.json:3-5"
+ },
+ "2": {
+  "t": "4.0s",
+  "moves": "Static wide workshop: closed book left, blank teal CRT right. CRT reveals LLM, book opens, WORDS drops/lands under the book, NUMBERS drops/lands centre-table; settled hold.",
+  "src": "src/B001.md:17,117-127; final_script.json:3-5"
+ },
+ "3": {
+  "t": "8.0s",
+  "moves": "NUMBERS exits; dictionary sheets turn twice; ENGLISH flies out of the open book, touches table, settles front centre-right beside WORDS; slight push-in.",
+  "src": "src/B002.md:20,58,92-101"
+ },
+ "4": {
+  "t": "10.6s",
+  "moves": "ENGLISH shrinks/fades out; green curl arrow draws WORDS -> numbers then fades; '1, 2, 3...' emerges at the computer, travels left, lands full-size centre table.",
+  "src": "src/B003.md:20,55,115-122"
+ },
+ "5": {
+  "t": "12.3s",
+  "moves": "ENGLISH shrinks/fades out; green curl arrow draws WORDS -> numbers then fades; '1, 2, 3...' emerges at the computer, travels left, lands full-size centre table.",
+  "src": "src/B003.md:20,55,115-122"
+ },
+ "6": {
+  "t": "15.9s",
+  "moves": "Held tableau; blank card fades in centre-table; pencil flies in from the right and draws a single dark squiggle/arc left-to-right on the card.",
+  "src": "src/B004.md:39-47,50"
+ },
+ "7": {
+  "t": "19.0s",
+  "moves": "Junction ring travels right along the drawn curve; the route forks into two dashed branches right of the ring; slow camera push-in.",
+  "src": "src/B005.md:16,27-38"
+ },
+ "8": {
+  "t": "22.8s",
+  "moves": "Tableau held; LLM lettering fades on the CRT; the fork line draws itself on the CRT glass, stem splitting into two branches; tabletop fork stays visible.",
+  "src": "src/B006.md:28,37-45; final_script.json:53-55"
+ },
+ "9": {
+  "t": "26.3s",
+  "moves": "'1, 2, 3...' pulses (26.3 s); a LANGUAGE MODELS sign rises on the back bench and its lamp lights (29.5 s; our video, not the cut's TRANSFORMER); 'Google' appears on the CRT (32.8 s).",
+  "src": "our player frames groundtruth/v1 + speech-to-text check"
+ },
+ "10": {
+  "t": "29.5s",
+  "moves": "WORDS/count pulse; CRT fork redraws; TRANSFORMER sign rises/lights on the back table with lamp glow; 'Google' appears on the CRT screen.",
+  "src": "src/B007.md:36-38,61-71; final_script.json:63-65"
+ },
+ "11": {
+  "t": "32.8s",
+  "moves": "WORDS/count pulse; CRT fork redraws; TRANSFORMER sign rises/lights on the back table with lamp glow; 'Google' appears on the CRT screen.",
+  "src": "src/B007.md:36-38,61-71; final_script.json:63-65"
+ },
+ "12": {
+  "t": "35.0s",
+  "moves": "Props leave: WORDS and the numbers shrink, the book closes (35.0 s); screen goes dark and the tray has landed centre table (on screen 37.5 s, JSON says 34.63).",
+  "src": "our player frames groundtruth/v1 + speech-to-text check"
+ },
+ "13": {
+  "t": "38.3s",
+  "moves": "Full table held, then clearing: WORDS/numbers/paper fade, book closes, sign gone, Google laptop replaced by blank CRT; empty-centre hold; pale ceramic tray lands centre table after the line.",
+  "src": "src/B008.md:32,51-71"
+ },
+ "14": {
+  "t": "39.9s",
+  "moves": "'Let's try the simplest thing.' (spoken 38.21-40.09 s): the camera drops from the wide view down onto the tray (on screen 38.7-41.1 s). Unit 1 ends at 40.09 s.",
+  "src": "our player frames groundtruth/v1 + speech-to-text check"
+ },
+ "_appendix": [
+  "VERSION v1 (Ravi 13:16 EST): all 14 frames now rendered from OUR player and scene JSON, not ChatGPT's cut (local checkout; B001-B008 believed identical to live, hash proof pending). Comic restyle not applied yet: Noema restyles each panel next (rows U1-STYLE-P01..P14); balloon words stay code-placed.",
+  "Checked: all 9 spoken lines in the JSON match the audio (speech-to-text). Unit 1 ends at 40.09 s on 'Let's try the simplest thing.' (first sentence of B009).",
+  "Correction to v0 and old U01 notes: our B007 sign reads LANGUAGE MODELS, not TRANSFORMER. The camera drop happens during the last line (38.7-41.1 s on screen), not inside B008.",
+  "Timing finding: several animation keys show on screen later than their written JSON time (camera clock ~2.13 s behind; tray written 34.63 s, seen 37.53 s). To be settled as one clock before approval.",
+  "OPEN for Hadi: B007 wording. JSON and audio say '...behind language models, built on the transformer that researchers at Google introduced.' Hadi's 2026-12-11 02:35 revert said '...the language model that researchers at Google built.'",
+  "Layout standard (PANEL_SPEC.md): A4 landscape 2x2, 16:9 panels, max 2 balloons / 30 words per panel, max 20 words per balloon, balloons on still background. Sources: Dark Horse script guide; Mort Weisinger via Alan Moore; 4-6 panels per page.",
+  "VARIANTS: none in Unit 1 yet; A/B versions get their own panel row when they exist."
+ ]
+}
