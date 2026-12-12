@@ -1,0 +1,151 @@
+[
+ {
+  "job_id": "ATOM-B032-PULSE-SPACING",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6129.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done: review 6129"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review 6129",
+  "enqueued_at": 1797068996.414436
+ },
+ {
+  "job_id": "CTXREV-0444",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6130.md",
+   "playbooks/CTX.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B053/B055/B062/B063 plan-ready, 16 gaps, 5 reviews, L-163",
+  "enqueued_at": 1797069021.1216521
+ },
+ {
+  "job_id": "STD-B031",
+  "author": "ravi",
+  "files": [
+   "context/B031.md",
+   "jobs/ctx/2171.md",
+   "jobs/ctx/6136.md",
+   "knowledge/std_full/B031.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B031.md": [
+    13464,
+    17018
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: 72 bullets 6 BREACH reviewed effective=yes, ATOM row 6136",
+  "enqueued_at": 1797069077.2268913
+ },
+ {
+  "job_id": "STD-B032",
+  "author": "ravi",
+  "files": [
+   "context/B032.md",
+   "jobs/ctx/2172.md",
+   "jobs/ctx/6137.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B032.md": [
+    21420,
+    25995
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: 72 bullets 9 BREACH reviewed effective=yes, ATOM row 6137",
+  "enqueued_at": 1797069078.2319744
+ },
+ {
+  "job_id": "LEARN-0452",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6138.md",
+   "knowledge/BREACHES.md",
+   "knowledge/UPTAKE.md",
+   "knowledge/obs/std_compact.py"
+  ],
+  "lines_added": 40,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "condense",
+  "status": "done",
+  "what": "STD-B031/B032 compact+breaches+uptake+lessons L-162, HQ report",
+  "enqueued_at": 1797069090.5331128
+ },
+ {
+  "job_id": "GAPCLOSE-B044",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5665.md",
+   "jobs/ctx/6139.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "xchk 5665",
+  "enqueued_at": 1797069113.2456036
+ },
+ {
+  "job_id": "TOOLFIX-SYNC-CENSUS-ONSETS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6132.md",
+   "knowledge/obs/sync_census.py"
+  ],
+  "lines_added": 44,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: census onsets to playing takes"
+  ],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "census onsets to playing takes",
+  "enqueued_at": 1797069153.9436703
+ },
+ {
+  "job_id": "SWEEP-0453",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 244,
+  "lines_removed": 269,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

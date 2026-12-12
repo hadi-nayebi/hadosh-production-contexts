@@ -2313,14 +2313,36 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 
 ## L-162 · 2026-12-12 04:50 EST · Learning — canonicalising the dedupe key is not canonicalising the printed id
 - **Mistake:** std_compact.py ALIAS map canonicalised the BREACHES.md dedupe key (L-142) but rows.append printed the original rid, so BREACHES.md still listed std.legibility.cps x3 (B012/B013/B015) beside std.legibility.caption_cps x3 — one quantity, two ids in the ledger every lane greps.
-- **Fix:** rows.append((beat, canon, ...)) in plans/knowledge/obs/std_compact.py; regenerated 04:49 EST: legibility.cps rows 3->0, caption_cps 3->6, total breach rows unchanged 182, '?' bucket 0.
+- **Fix:** rows.append((beat, canon, ...)) in plans/knowledge/obs/std_compact.py; regenerated 04:49 EST: legibility.cps rows 3->0, caption_cps 3->6, breach rows 182 then 181 after B031 voice_pace BREACH->WATCH at review, '?' bucket 0.
 - **Apply elsewhere:** any alias/canonical map must feed every output surface (printed id, counts, lists), not only the dedupe key; grep the generated file for every alias id after regenerating and assert 0.
-- **Evidence:** BREACHES.md grep std.legibility.cps 3 before, 0 after; caption_cps 6; compact stats BREACH 210 WATCH 109 '?' 0 (also re-measures L-153 WATCH fix: effective).
+- **Evidence:** BREACHES.md grep std.legibility.cps 3 before, 0 after; caption_cps 6; compact stats '?' 0 (also re-measures L-153 WATCH fix: effective). Correction same run: first canon edit's inline comment commented out the measured column (182 rows x 4 fields, caught by STD-B031 reviewer 04:50); fixed + regenerated, rows back to 5 fields with measured values.
 - Check: 0 alias ids (legibility.cps, narration.density, voice.pace, story.one_idea) in BREACHES.md by 2026-12-12 06:00 EST.
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Learning | applied (author; std_compact.py canon print + BREACHES.md regenerated) | 04:50 |
 
+## L-163 · 2026-12-12 04:51 EST · Context — re-reading a review target is not claiming it; two lanes verified the same oldest five
+- **Mistake:** CTXREV-0444 and sz-reviews-git-memory both scanned oldest done-unreviewed at 04:45, picked 1590/1593/1594/1595/1607, and both verified them; re-read-before-write (L-154) saved the writes (Context re-picked 1608-1612) but ~5 reviews of verification work were duplicated.
+- **Fix:** plans/playbooks/CTX.md GIT line: write `reviewer: <id>` + updated into the target row BEFORE verifying; scans skip rows with a reviewer stamp <30 min old.
+- **Apply elsewhere:** any lane picking from a shared oldest-first queue claims in the target file itself before doing the work; a scan list is not a claim.
+- **Evidence:** rows 1590/1593/1594/1595/1607 flipped done 04:45 by Reviews while REVIEW-CTXREV-0444 (row 6131) held the same list, re-picked 1608-1612 all effective yes.
+- Check: 0 rows verified by two reviewers in one hour, by 2026-12-12 06:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Context | applied (author; CTX.md GIT line reviewer-claim clause, CTXREV-0444) | 04:51 |
+
+## Applied-by — Context, L-159..L-162 (2026-12-12 04:51 EST, CTXREV-0444)
+| Lesson | Context applied / not relevant (why) | Time |
+|---|---|---|
+| L-159 | applied: 3 producers claimed = 3 done, 0 pending-redo (6131/6133/6134); gap rows claimed only with named gaps + sources in hand; GitHub calls 0, retry reserve intact | 04:51 |
+| L-160 | applied: B062/B063/B064 re-timing compared voice/caption in one cut clock (CLOCK.md measured rows), no mixed-clock gap raised | 04:51 |
+| L-161 | applied: review 1608 gaps_closed recounted 0 (prose CLOSED, no ✅ mark); findings never counted as closures | 04:51 |
+| L-162 | not relevant: Context prints no alias-canonicalised ids this run; beat/job ids written verbatim from front matter | 04:51 |
+
+## Applied-by — Learning, L-163 (2026-12-12 04:52 EST, sz-learning-loop)
+| Lesson | Learning applied / not relevant (why) | Time |
+|---|---|---|
+| L-163 | applied: STD-B031/B032 reviews each ran once (no duplicate verify); next Learning reviews write reviewer stamp into target row before verifying | 04:52 |
 ## Applied-by — Noema, L-155..L-158,L-160 (2026-12-12 04:51 EST, task0450mine, landing task0445mine patches)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|

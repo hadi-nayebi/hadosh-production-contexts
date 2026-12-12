@@ -22,19 +22,21 @@ WT = os.path.join(BASE, "pipeline/wt/system/scenes/section-zero")
 
 # signal -> (beat, word, onset in pre-P051 scene time, source)
 ONSETS = {
-    "pulse-numbers-b007":  ("B007", "NUM-bers", 26.088),
-    "pulse-four-b010":     ("B010", "four", 47.130),
-    "pulse-guide-b017":    ("B017", "SIZE", 95.795),
-    "pulse-galleon-b020":  ("B020", "GAL-leon's", 119.374),
-    "pulse-numbers-b021":  ("B021", "NUM-bers", 127.810),
-    "pulse-galleon-b024":  ("B024", "GAL-leon", 150.597),
-    "pulse-yacht-b025":    ("B025", "yacht", 158.380),
-    "p054c-pulse-pair":    ("B030", "KAY-ak (Vosk word start; waveform onset unmeasured, ±~70 ms for /k/)", 201.584),
-    "pulse-canoe-b032":    ("B032", "ca-NOE", 199.365),
-    "pulse-kayak-b032":    ("B032", "KA-yak", 199.665),
-    "pulse-canoe-b032b":   ("B032", "ca-NOE (2nd)", 204.860),
-    "pulse-houseboat-b034": ("B034", "HOUSE-boat", 220.565),
-    "pulse-speedboat-b034": ("B034", "SPEED-boat", 221.370),
+    # row 6132 (2026-12-12): checked vs staging rem; take that plays = voices.hadi if set, else ravi (hadi_held never plays).
+    "pulse-numbers-b007":  ("B007", "NUM-bers", 26.211),  # row 6036 REVIEW: ravi-b007 B007_ravi.wav murmur midpoint (was 26.088 on old Hadi voice-07)
+    "pulse-four-b010":     ("B010", "four", 47.130),  # plays hadi voice-10-revised @46.0567 = measured take, valid
+    "pulse-2-b012":        ("B012", "NUM-bers", 55.780),  # row 6126 REVIEW: ravi-b012 voice-12.wav /n/ 1.602 s @54.178333
+    "pulse-guide-b017":    ("B017", "SIZE", 95.795),  # STALE: measured on hadi voice-17, playing ravi-b017; needs re-measure
+    "pulse-galleon-b020":  ("B020", "GAL-leon's", 119.374),  # STALE: measured on hadi voice-20, playing ravi-b020; needs re-measure
+    "pulse-numbers-b021":  ("B021", "NUM-bers", 127.810),  # STALE: measured on hadi line-b021, playing ravi-b021; needs re-measure
+    "pulse-galleon-b024":  ("B024", "GAL-leon", 150.597),  # STALE: measured on hadi line-b024, playing ravi-b024; needs re-measure
+    "pulse-yacht-b025":    ("B025", "yacht", 158.380),  # STALE: measured on hadi line-b025, playing ravi-b025; needs re-measure
+    "p054c-pulse-pair":    ("B030", "KAY-ak (Vosk word start; waveform onset unmeasured, ±~70 ms for /k/)", 201.584),  # STALE: Vosk on hadi B030 take, playing ravi-b030; needs re-measure
+    "pulse-canoe-b032":    ("B032", "ca-NOE", 199.387),  # row 6129 REVIEW: MIXED hadi B032-01_voice.wav /n/ film 209.877 (-10.49 shift); RAVI ONLY ravi-b032-01 /n/ ~209.601 not covered (one onset per signal)
+    "pulse-kayak-b032":    ("B032", "KA-yak", 199.665),  # unused: signal deleted on staging by row 5446
+    "pulse-canoe-b032b":   ("B032", "ca-NOE (2nd)", 204.860),  # unused: signal deleted on staging by row 5446
+    "pulse-houseboat-b034": ("B034", "HOUSE-boat", 220.565),  # unused: signal not on staging (hadi line-b034 still plays)
+    "pulse-speedboat-b034": ("B034", "SPEED-boat", 221.370),  # unused: signal not on staging (hadi line-b034 still plays)
 }
 # PLN table pre-shift `at` values, to verify the b031-035 shift is uniform.
 PLN_AT = {

@@ -82,7 +82,7 @@ def main():
             meas = re.search(r'measured (.*?) vs band', body)
             band = re.search(r'vs band (.*?) (?:→|->)', body)
             src = re.search(r'src: (.*?)(?: — |$)', body)
-            rows.append((beat, rid, (meas.group(1) if meas else body[:80]).replace('|', '/')[:110],
+            rows.append((beat, canon, (meas.group(1) if meas else body[:80]).replace('|', '/')[:110],
                          (band.group(1) if band else '').replace('|', '/')[:60], (src.group(1) if src else '').replace('|', '/')[:70]))
         def ids(c):
             return ', '.join(r for r, _, _ in groups[c])

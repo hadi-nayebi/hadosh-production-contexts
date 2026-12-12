@@ -1,4 +1,4 @@
-# BREACHES — open standards breaches in the live film (generated 2026-12-12 04:16 EST by plans/knowledge/obs/std_compact.py)
+# BREACHES — open standards breaches in the live film (generated 2026-12-12 04:50 EST by plans/knowledge/obs/std_compact.py)
 
 One row per BREACH an STD job measured. Learning turns top breaches into ATOM rows itself (Stage 1b, next free numeric row, never waits for HQ ack); a fixed breach disappears on the STD re-run. WATCH lines stay in the beat files only.
 
@@ -8,8 +8,8 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B001 | std.pacing.key_idea_hold | 0.405 s after the opening question | ~1.2 s | audio_runs on b001-005.json@voice-01/voice-02 |
 | B001 | std.pacing.min_gap | 0.405 s | >=0.6 s | audio_runs on b001-005.json@voice-01/voice-02 |
 | B001 | std.pacing.density | 82% film-wide (OBS_pacing census); B001 speech 4.895/5.267 s = 93% | <=75% | OBS_pacing_2026-12-11 + audio_runs on b001-005.json@voice-01 |
-| B002 | std.pacing.7 | film 82% | ≤75% | OBS_pacing_2026-12-11.md film-wide gap census (128 gaps) |
-| B002 | std.pacing.8 | 234 wpm (16 words / 4.10 s) | ≤140 wpm, flag >170 | live fragment b001-005.json beats[B002] start 5.267 end 9.367 + narrat |
+| B002 | std.pacing.density | film 82% | ≤75% | OBS_pacing_2026-12-11.md film-wide gap census (128 gaps) |
+| B002 | std.narration.speech_wpm | 234 wpm (16 words / 4.10 s) | ≤140 wpm, flag >170 | live fragment b001-005.json beats[B002] start 5.267 end 9.367 + narrat |
 | B003 | std.pacing.gap | 0.307 s (voice-02 end 9.06 s -> voice-03 start 9.3666 s) | 0.6/0.8-1.0/1.2 s | audio_runs on b001-005.json@voice-02/voice-03 |
 | B003 | std.pacing.key_idea_hold | 0.41 s after the task line (voice-03 end 14.1566 s -> voice-04 start 14.5666 s) | ~1.2 s | audio_runs on b001-005.json@voice-03/voice-04 |
 | B003 | std.pacing.min_gap | 0.307 s | >=0.6 s | audio_runs on b001-005.json@voice-02/voice-03 |
@@ -51,12 +51,12 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B012 | std.density.one_pulse | 3 pulses at one instant (pulse-2-b012, pulse-4-b012-13, pulse-8-b012-15 @55.488 s) | 1 pulse per onset, never two at once | sync_census.py on b011-015.json@55.488s |
 | B012 | std.sync.pulse_spacing | 0.000 s between pulse peaks (55.488 → 55.488, twice) | >=0.5 s apart | sync_census.py on b011-015.json@55.488s |
 | B012 | std.motion.ease_kind | 1 linear segment starting in beat (59.35->80.2 s, 20.85 s) | entry decelerate / exit accelerate / move standard, linear > | motion_census.py on b011-015.json@59.35s |
-| B012 | std.legibility.cps | 19.2 CPS (95 chars / 4.94 s) | <=17 target / 20 cap | legibility_census.py B012 on b011-015.json@54.278-59.512s |
+| B012 | std.legibility.caption_cps | 19.2 CPS (95 chars / 4.94 s) | <=17 target / 20 cap | legibility_census.py B012 on b011-015.json@54.278-59.512s |
 | B012 | std.transitions.hold | both sides <0.5 s event-free at B012 boundary (one of 6 failing: B009/B012/B013/B016/B017/B019) | >=0.5 s on at least one side | OBS_transitions_2026-12-11.md + transitions_census.py on b011-015.json |
 | B013 | std.pacing.density | 85% (6.23 s speech / 7.30 s beat) | <=75% | audio_runs voice-13 on b011-015.json@59.512-66.812s |
 | B013 | std.pacing.voice_pace | 4.01 syl/s (25 syl / 6.23 s clip; 4.31 on 5.8 s speech) | 4.8-5.4 syl/s | audio_runs voice-13 on b011-015.json@60.078-66.308s |
 | B013 | std.motion.ease_kind | 1 linear segment spanning beat (59.35->80.2 s, 20.85 s) | entry decelerate / exit accelerate / move standard, linear > | motion_census.py on b011-015.json@59.35s |
-| B013 | std.legibility.cps | 17.5 CPS (109 chars / 6.23 s) | <=17 target / 20 cap | legibility_census.py B013 on b011-015.json@59.512-66.812s |
+| B013 | std.legibility.caption_cps | 17.5 CPS (109 chars / 6.23 s) | <=17 target / 20 cap | legibility_census.py B013 on b011-015.json@59.512-66.812s |
 | B013 | std.attention.one_idea | 3 sentences | 1-2 sentences/beat | attention_census.py on b011-015.json@B013 |
 | B013 | std.transitions.hold | both sides <0.5 s event-free at B013 boundary (one of 6 failing: B009/B012/B013/B016/B017/B019) | >=0.5 s on at least one side | OBS_transitions_2026-12-11.md + transitions_census.py on b011-015.json |
 | B013 | std.story.signpost | 0 spoken signposts (one of 21 beats with none) | >=1 signpost per beat, spoken or visual | story_census.py on b011-015.json@B013 |
@@ -69,7 +69,7 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B015 | std.pacing.gap_after | 2.62 s (voice-15 end ~80.99 → voice-16 start 83.612) | 0.6/0.8–1.0/1.2 s | audio_runs on b011-015.json@81.0s + b016-020.json@83.6s |
 | B015 | std.pacing.gap_max | max gap 2.62 s | ≤1.2 s | audio_runs on b011-015.json@74.945–83.41s |
 | B015 | std.motion.ease_kind | linear segment 59.35–80.2 s (>0.3 s) spanning beat | entry decelerate / exit accelerate / move standard | motion_census.py on b011-015.json@74.945–80.2s |
-| B015 | std.legibility.cps | 21.9 CPS (130 chars / 5.95 s) | ≤17 target / 20 cap | legibility_census.py B015 on b011-015.json@74.945–83.41s |
+| B015 | std.legibility.caption_cps | 21.9 CPS (130 chars / 5.95 s) | ≤17 target / 20 cap | legibility_census.py B015 on b011-015.json@74.945–83.41s |
 | B015 | std.story.signpost | 0 spoken signposts | ≥1 spoken or visual | story_census.py on b011-015.json@B015 |
 | B015 | std.narration.window_wpm | 171 wpm over ≥30 s window B011–B015 (93 words / 32.6 s) | 110–140 target, flag >170 | narration_census.py + attention_census.py words/durations on b011-015. |
 | B015 | std.narration.speech_wpm | 232 wpm (23 words / 5.95 s speech clip) | 140–170 wpm | audio_runs voice-15 on b011-015.json@75.037–80.99s |
@@ -170,3 +170,18 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B030 | std.pacing.voice_pace | 4.47 syl/s (42 syl / 9.4 s speech) | 4.8-5.4 syl/s | B030.md ## TX pace/OPEN |
 | B030 | std.legibility.caption_time | 8.79 s on screen | >=0.83 / <=7 s | legibility_census.py B030 on b026-030.json |
 | B030 | std.narration.speech_wpm | 211 wpm (33 words / 9.4 s speech) | 140-170 wpm | B030.md ## TX pace (42 syl / 9.4 s) + attention_census.py words=33 on  |
+| B031 | std.density.new_elements | 12 events, 7 new vessel plaques+rays arrive (coracle first), newL=2, text=12 | <=3-4 new elements per beat | events_census.py+frame_elements_census.py on b031-035.json@B031 + beat |
+| B031 | std.density.event_spacing | 12 events, 4.34 ev/s; new chip entries ~0.27-0.37 s apart (chip-coracle/longship/trireme/carrack/speedboat/hou | >=0.5 s between events (<=2/s) | events_census.py on b031-035.json@B031 + nodes chip-* opacity tracks |
+| B031 | std.clutter.chunks | 18 elements (3 layers + 15 text), >12 = defect | <=8 chunks | frame_elements_census.py on b031-035.json@B031 |
+| B031 | std.clutter.labels | 15 labels | <=6 | frame_elements_census.py on b031-035.json@B031 |
+| B031 | std.attention.new_labels | 8 new labels (15 labels total) | <=2 (target 1) | attention_census.py on b031-035.json@B031 |
+| B031 | std.narration.speech_wpm | 226 wpm live (7 words / 1.857 s speech; cut 264 wpm, 7/1.59 s) | 140-170 wpm | b026-030.json assets[ravi-b031].note speech span + B031.md ## AUDIO pa |
+| B032 | std.pacing.density | 124% (5 voice clips sum 13.88 s: 2.96+2.76+3.00+3.16+2.00 / 11.23 s beat; clips overlap each other by 0.17-0.6 | <=75% | b031-035.json audio_runs[audio-7] voice-b032-01..05@209.155-221.28, be |
+| B032 | std.pacing.voice_pace | per-take 6.0 / 5.6 / 4.9 / 4.4 / 2.9 syl/s (B032-01..05; aggregate 47 syl / 11.4 s speech = 4.12 syl/s) | 4.8-5.4 syl/s | B032.md ## HADI voice pace + ## TX pace (speech-only, -35 dB scan valu |
+| B032 | std.clutter.chunks | 12 word chips + 12 rays + 3 axis labels visible in frame (census metadata counts only 1 layer/0 text, inherite | <=8 chunks, >12 defect | B032.md ## EVENTS cut labels complete 196.5 + ## ASSETS live-refs (12  |
+| B032 | std.clutter.labels | 12 word labels (+3 axis labels) | <=6 labels | B032.md ## EVENTS (12 labels listed) on b031-035.json@B032 word-map |
+| B032 | std.sync.pulse_spacing | canoe->kayak pulses 209.865->210.225 = 0.36 s apart | >=0.5 s apart | sync_census.py on b031-035.json@B032 |
+| B032 | std.legibility.caption_time | 12.97 s voice/caption span | >=0.83 / <=7 s | legibility_census.py B032 on b031-035.json |
+| B032 | std.attention.one_idea | 5 sentences | 1-2 sentences/beat, flag >=4 | attention_census.py on b031-035.json@B032 (209.1-220.4s, 36 words) |
+| B032 | std.narration.speech_wpm | 189 wpm (36 words / 11.4 s speech) | 140-170 wpm | B032.md ## TX pace (47 syl / 11.4 s) + attention_census.py words=36 on |
+| B032 | std.narration.new_term | hovercraft is a new word (no 1D number); live clip before its sentence overlaps it (voice-b032-02 ends 214.405 | new term <=140 wpm + >=0.6 s pause | B032.md ## CONCEPTS FLAG hovercraft new + b031-035.json audio_runs[aud |
