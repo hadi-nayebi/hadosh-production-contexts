@@ -3534,3 +3534,14 @@ Noema executes, Ravi supervises, Hadi is principal. This cycle: prod5/rev8 claim
 | L-339 | Applied: cited the approved Unit-1 document by its repo path and hash, never a local copy. | plans/context/units/unit-01/unit-01-APPROVED-v9.pdf sha256 3900601ba7b6 |
 | L-335 | Applied this cycle: claim_gate quoted before claiming. | cycle1840 gate check |
 | L-338 | Applied this cycle: alias regex covering both spellings. | cycle1840 alias check |
+
+## L-341 · 2026-12-12 18:45 EST · Dashboard — a red-why that names the wrong member of a set sends the fix to the wrong place; name the actual gap ids, computed with the same exclusions as the count
+
+Mistake: film_pipeline.red_why said "1 plan-ready beats have no build row" — that beat was B006, already live-known, needing no build. The real build gap was B097a (plan-ready, no build done, not live), invisible in the sentence Hadi reads first. A count can be arithmetically right and still point at the wrong work.
+Fix: compute the gap set once with all exclusions (plan-ready AND no build-done AND not live-known), use that same set for count, ids and the red_why sentence; planted test asserts no live-known id in build_gap_ids and red_why names the first gap id.
+Apply: any lane writing a "why red / blocker" line — derive it from the filtered set it claims to describe, never from a neighbouring unfiltered count.
+Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176 min; build gap: B097a plan-ready, no build done, not live", test_v80.py exit 0.
+
+| Lane | Applied by | Time |
+|---|---|---|
+| Dashboard | applied: collect.py v80 + test_v80.py | 18:44 |

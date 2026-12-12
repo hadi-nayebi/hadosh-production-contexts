@@ -1,0 +1,93 @@
+[
+ {
+  "job_id": "CONVERGE-1835",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B050.md",
+   "context/B055.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/8665.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 31,
+  "beat_bytes": {
+   "B050.md": [
+    93121,
+    93772
+   ],
+   "B055.md": [
+    106141,
+    107227
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "resolve B050 doc_duplicate_quote + B055 take block duplicates counted once; lessons L-333..L-340 applied",
+  "enqueued_at": 1797118895.961827
+ },
+ {
+  "job_id": "LAYER-B097-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3571.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "computer void under B097 (b097-void, film 728.247493-736.72191, seamless from b096-void, queued 1797118713253)",
+  "enqueued_at": 1797118912.6548896
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-184338.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 2bff06d ledger (1 jobs)",
+  "enqueued_at": 1797119018.7513607
+ },
+ {
+  "job_id": "SYNC-MERGE-1845",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0051.md",
+   "jobs/ctx/3559.md",
+   "jobs/ctx/3577.md",
+   "jobs/ctx/5703.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1845",
+  "author": "ravi",
+  "files": [
+   "hq/NOEMA_NEXT.md",
+   "stage_inbox/LAYER-B055-2/b051-055.json",
+   "stage_inbox/LAYER-B055-2/meta.json"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
