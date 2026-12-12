@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "SKEL-FIX-B086",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "SKEL-FIX-B086: gap-in 0.843\u21920.650",
+  "files": [
+   "system/scenes/section-zero/b083-086a.json",
+   "system/scenes/section-zero/alt-b086.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "23ade4de0597b2488939e7dbdbc5e5d1c430026a"
+ }
+]

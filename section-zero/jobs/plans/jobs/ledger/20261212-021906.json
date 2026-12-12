@@ -1,0 +1,440 @@
+[
+ {
+  "job_id": "JOBFIRST-0125",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/INSTRUCTION_PARITY.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/5863.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "EXECUTE/done-unreviewed: R16 job first: CORE_RULES, parity, L-053, HQ",
+  "enqueued_at": 1797056645.0246258
+ },
+ {
+  "job_id": "REVIEW-CTX-HAND-B063-B064",
+  "author": "ravi",
+  "files": [
+   "context/B063.md",
+   "context/B064.md",
+   "jobs/ctx/5871.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B063.md": [
+    0,
+    18114
+   ],
+   "B064.md": [
+    0,
+    22523
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review CTX-HAND-B063>B064 row 1777 effective yes 4ok/0wrong new3 dup3 gaps_closed1",
+  "enqueued_at": 1797056889.9137406
+ },
+ {
+  "job_id": "REVIEW-CTX-HAND-B060-B061",
+  "author": "ravi",
+  "files": [
+   "context/B060.md",
+   "context/B061.md",
+   "jobs/ctx/5870.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B060.md": [
+    0,
+    18314
+   ],
+   "B061.md": [
+    0,
+    10610
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review CTX-HAND-B060>B061 row 1774 effective yes new5 dup1 ok6 wrong0 gaps_closed1",
+  "enqueued_at": 1797056891.131384
+ },
+ {
+  "job_id": "REVIEW-CTX-HAND-B062-B063",
+  "author": "ravi",
+  "files": [
+   "context/B062.md",
+   "context/B063.md",
+   "jobs/ctx/5872.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B062.md": [
+    0,
+    19965
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review row 1776 effective yes new=2 ok=4 wrong=0 gaps_closed=1",
+  "enqueued_at": 1797056921.358598
+ },
+ {
+  "job_id": "CTX-HAND-B067>B068",
+  "author": "ravi",
+  "files": [
+   "context/B068.md",
+   "jobs/ctx/1781.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B068.md": [
+    17061,
+    17272
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "takeover: B067 HANDOFF added, splice-B luma + ?-stub carry, handoff gap closed",
+  "enqueued_at": 1797056924.3422976
+ },
+ {
+  "job_id": "REVIEW-CTX-HAND-B061-B062",
+  "author": "ravi",
+  "files": [
+   "context/B061.md",
+   "context/B062.md",
+   "jobs/ctx/5873.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review/done: review row 1775 effective yes new=3 ok=3 wrong=0 gaps_closed=1 restored reverted landed note",
+  "enqueued_at": 1797056977.4223533
+ },
+ {
+  "job_id": "REVIEW-CTX-HAND-B065-B066",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5874.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review CTX-HAND-B065>B066 row 1779 effective yes new=2 dup=5 gaps_closed=1; restored reverted row",
+  "enqueued_at": 1797056980.9264786
+ },
+ {
+  "job_id": "CTX-HAND-B068>B071",
+  "author": "ravi",
+  "files": [
+   "context/B068.md",
+   "context/B071.md",
+   "jobs/ctx/1782.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B071.md": [
+    19554,
+    19702
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "takeover done-unreviewed: voice-gap handoff closed 1.45s, fan held, 2 sourced rows",
+  "enqueued_at": 1797056988.4130719
+ },
+ {
+  "job_id": "REVIEW-CTX-HAND-B066-B067",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5875.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review CTX-HAND-B066>B067 row 1780 effective yes new=1 dup=4 sourced=2 ok=2 wrong=0 gaps_closed=1; status revert restored done, landed B066 note verified",
+  "enqueued_at": 1797057004.946571
+ },
+ {
+  "job_id": "REVIEW-CTX-HAND-B067-B068",
+  "author": "ravi",
+  "files": [
+   "context/B068.md",
+   "jobs/ctx/1781.md",
+   "jobs/ctx/5878.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review CTX-HAND-B067>B068 row 1781 effective yes new=2 dup=4 sourced=3 ok=3 wrong=0 gaps_closed=1; landed B067 HANDOFF verified, no revert",
+  "enqueued_at": 1797057087.3143265
+ },
+ {
+  "job_id": "REVIEW-CTX-HAND-B068-B071",
+  "author": "ravi",
+  "files": [
+   "context/B068.md",
+   "context/B071.md",
+   "jobs/ctx/1782.md",
+   "jobs/ctx/5879.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "effective yes new=2 dup=3 sourced=2 ok=2 wrong=0 gaps_closed=1 row1782 done",
+  "enqueued_at": 1797057135.135317
+ },
+ {
+  "job_id": "CTX-HAND-B073>B074",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1785.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "takeover HAND pulse/silence clock closed B073>B074 raw",
+  "enqueued_at": 1797057141.2281697
+ },
+ {
+  "job_id": "CTX-HAND-B071>B072",
+  "author": "ravi",
+  "files": [
+   "context/B071.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/1783.md",
+   "jobs/ctx/5876.md",
+   "jobs/ctx/5877.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "takeover HAND done-unreviewed by TLDR JOB FIRST; B071/B072 HANDOFF pulse+clock rows; 3576 placeholder front matter removed; jobstats quoted-zero guard; rows 5876/5877 renumbered; lessons L-050..L-055 Ravi rows; HQ ack 0135",
+  "enqueued_at": 1797057142.1254709
+ },
+ {
+  "job_id": "REVIEW-CTX-HAND-B058-B059",
+  "author": "ravi",
+  "files": [
+   "context/B058.md",
+   "context/B059.md",
+   "jobs/ctx/5880.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B058.md": [
+    0,
+    15750
+   ],
+   "B059.md": [
+    0,
+    15289
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review 1772 effective yes new=1 gaps_closed=1 revert restored",
+  "enqueued_at": 1797057144.9386601
+ },
+ {
+  "job_id": "REVIEW-CTX-HAND-B073-B074",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1785.md",
+   "jobs/ctx/5883.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review CTX-HAND-B073>B074 row 1785 effective yes new=2 dup=3 sourced=2 ok=2 wrong=0 gaps_closed=1",
+  "enqueued_at": 1797057277.6404374
+ },
+ {
+  "job_id": "CTX-C-B014",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0262.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797058776.124188
+ },
+ {
+  "job_id": "CTX-C-B015",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0263.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797058776.8483918
+ },
+ {
+  "job_id": "REVIEW-STD-B022",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2162.md",
+   "jobs/ctx/5938.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "effective no: 5 new/4 dup/0 wrong, 0 gaps closed, no redo frozen",
+  "enqueued_at": 1797058796.4327414
+ },
+ {
+  "job_id": "REVIEW-STD-B021",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5939.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "effective yes 11ok/0wrong 77new gaps_closed1",
+  "enqueued_at": 1797058805.5081382
+ },
+ {
+  "job_id": "ATOM-B056-1",
+  "author": "ravi",
+  "files": [
+   "context/B056.md",
+   "jobs/ctx/3655.md",
+   "jobs/ctx/5942.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B056.md": [
+    0,
+    19823
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN-ATOM B056 space: computer-void node b056-void planned (render.py shot 51 on void), EXEC row 5942",
+  "enqueued_at": 1797058853.6208737
+ },
+ {
+  "job_id": "SKEL-CAP-FIX-B043-B045",
+  "author": "ravi",
+  "files": [
+   "context/B044.md",
+   "jobs/ctx/5927.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B044.md": [
+    47721,
+    47816
+   ]
+  },
+  "steps": [
+   "execute/pending: new row: caption offset 2.133 s B043-B045",
+   "execute/done-unreviewed: B043-B045 caption nodes re-timed to voice on 6cf89a38; spool 1797058971434; validator 0 errors"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-5927: review SKEL-CAP-FIX-B043-B045 effective yes",
+  "enqueued_at": 1797058552.5207155
+ },
+ {
+  "job_id": "CTX-B026-CLOCKFIX",
+  "author": "ravi",
+  "files": [
+   "context/B026.md",
+   "jobs/ctx/5941.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B026.md": [
+    21700,
+    21829
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B026 re-timed on CLOCK.md 158.98-165.00: false arrows-in-pause removed, EVENTS rebuilt from cut frames 157.5-166.5, AUDIO pauses measured",
+  "enqueued_at": 1797059016.504753
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-021754.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 23ade4d ledger (1 jobs)",
+  "enqueued_at": 1797059874.8397264
+ }
+]

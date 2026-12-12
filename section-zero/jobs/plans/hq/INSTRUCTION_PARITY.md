@@ -69,3 +69,4 @@ Source text: plans/hq/SHARED_INSTRUCTIONS.md, PARITY-SHA256 12526a13318ddb03a1f5
 | rule | Ravi | Noema |
 |---|---|---|
 | SHARED_INSTRUCTIONS identical (diff=0 excl role) | ✅ built from Ravi's live SOUL/IDENTITY/AGENTS + CORE_RULES; ~/AGENTS.md top line points here | ❌ until her NOEMA_INSTRUCTIONS_<time>.md (Drive folder, due 02:30 EST, r-061) diffs to 0 |
+- Audit 4 (02:17 EST): manifesto R18 now ✅ (cron_view sz-manifesto-hourly 📐 paragraph lists R18 self-review; was ❌ audit 3) → Ravi-side missing **1→0**. All 9 enabled lane crons carry JOB FIRST + OUTPUT + CORE (cron-copy grep 02:16; dash-refresh R18 n/a). Noema: SHARED_INSTRUCTIONS in her folder (1zuWLLLN3pIjOFq-rZHGVhD68YlXA_2PP, 70091 B) but NOEMA_INSTRUCTIONS_* still absent at 02:15 list (due 02:30 r-061) → shared-parity ❌ stands. Noema R9/R17/R18 behaviour ❌ again n-246 (1915-1919 BLOCKED gaps_closed=0 done-unreviewed awaiting) → t-005.
