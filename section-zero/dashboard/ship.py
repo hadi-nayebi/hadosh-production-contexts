@@ -27,15 +27,34 @@ def git(*a):
 def blob_sha(data): return hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest()
 
 def mirror(msg):
+    # FIX-2235 (crons <=100/h): at most ONE remote mirror per 15 min; local commits always happen,
+    # the next mirror carries every local change since (mirror = local HEAD tree).
+    import time, json
+    stamp = D + '/.last_mirror'
+    try: last = float(open(stamp).read())
+    except Exception: last = 0
+    if time.time() - last < 900:
+        print(f'mirror deferred (last {int(time.time() - last)} s ago, min 900 s; local commit kept)'); return True
+    # v32: stamp only on success — a failed mirror (23:10 KeyError 'tree')
+    # used to throttle its own retry for 15 min.
     st, ref = gh.call('GET', R + '/git/ref/heads/' + BR)
     if st == 404:
         st, b = gh.call('GET', R + '/git/ref/heads/' + BASE_BR)
         st, r = gh.call('POST', R + '/git/refs', {'ref': 'refs/heads/' + BR, 'sha': b['object']['sha']})
         if st not in (200, 201): print('mirror: cannot create branch', st, r); return False
         st, ref = gh.call('GET', R + '/git/ref/heads/' + BR)
+    # v32: reader-cap synthetic 304 bodies have no object/tree — the old
+    # code KeyError'd (23:10, again 23:44) and the stamp throttled retry.
+    # Unavailable = defer cleanly, local commit kept, stamp untouched.
+    if 'object' not in ref:
+        print(f'mirror deferred: ref read {st} {str(ref)[:160]}'); return False
     head = ref['object']['sha']
     st, c = gh.call('GET', R + '/git/commits/' + head)
+    if 'tree' not in c:
+        print(f'mirror deferred: commit read {st} {str(c)[:160]}'); return False
     st, tr = gh.call('GET', R + '/git/trees/' + c['tree']['sha'] + '?recursive=1')
+    if 'tree' not in tr:
+        print(f'mirror deferred: tree read {st} {str(tr)[:160]}'); return False
     remote = {e['path']: e['sha'] for e in tr.get('tree', []) if e['type'] == 'blob' and e['path'].startswith(PRE)}
     files = git('ls-files').stdout.split()
     changes = []
@@ -47,7 +66,8 @@ def mirror(msg):
     for p in remote:
         if p[len(PRE):] not in files:
             changes.append({'path': p, 'mode': '100644', 'type': 'blob', 'sha': None})
-    if not changes: print('mirror: remote already matches'); return True
+    if not changes:
+        open(stamp, 'w').write(str(time.time())); print('mirror: remote already matches'); return True
     st, t = gh.call('POST', R + '/git/trees', {'base_tree': c['tree']['sha'], 'tree': changes})
     if st not in (200, 201): print('mirror: tree failed', st, t); return False
     # Reviews 16:47: the API defaults author/committer to the token identity
@@ -55,9 +75,12 @@ def mirror(msg):
     # — the same disease as the bare SWEEP commits on muse/sz-jobs. The local
     # commits are Ravi (Muse); set both explicitly so the mirror matches.
     ident = {'name': 'Ravi (Muse)', 'email': 'ravi@muse.local'}
+    if 'sha' not in t: print('mirror: tree response has no sha', st, str(t)[:200]); return False
     st, nc = gh.call('POST', R + '/git/commits', {'message': msg, 'tree': t['sha'], 'parents': [head], 'author': ident, 'committer': ident})
+    if 'sha' not in nc: print('mirror: commit failed', st, str(nc)[:200]); return False
     st, r = gh.call('PATCH', R + '/git/refs/heads/' + BR, {'sha': nc['sha'], 'force': False})
     ok = st == 200
+    if ok: open(stamp, 'w').write(str(time.time()))
     print(f'mirror: {"ok" if ok else "FAILED"} {len(changes)} files -> {BR}@{nc["sha"][:7]}' if ok else f'mirror FAILED {st} {r}')
     return ok
 

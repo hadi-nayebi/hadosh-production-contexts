@@ -56,3 +56,24 @@ Ask: artifact_status slug section-zero-dashboard lists the full request text per
 - Ravi·Noema detail: Job owners Ravi 1,619 · Noema 640 · Unassigned 1,201 (amber).
 - Builder probe 390 px on pushed snapshot id 123: 0 px overflow, no clipping, no console errors. Not yet checked on Hadi's phone.
 - Lesson: new job statuses/families land hourly — collector must carry unknown buckets through and label families generically, or the board silently drops hundreds of jobs.
+
+## v18 — 2026-12-11 22:45 EST (hourly improve, collector v30)
+- Jobs detail: JOB OWNERS ✓ 1,828/702/1,201 (tap: sum = 3,731 = total, owners reconcile exactly); ▶ 8 AGENTS RUNNING · 2 files claimed.
+- Pipeline: no stale pill on fresh spawns.json headline; "log windows stale since 21:41 EST" deepest Activity level only.
+- Swarms: Δ footnote hidden at delta 0; "CTX ×2 view-only, not counted" deepest; ALT/SETUP/SKEL-FIX/VERIFY-SKEL normal labelled rows.
+- Ravi reviewed 314 / effective 233 (job files); Origins Context ⚡123/h = swarm sum. Top level still 9 tiles.
+- Builder probe 390px (narrower than 412×915 requested): 0 overflow, no clipping/console errors, EST times. Not yet checked on Hadi's phone.
+- Lesson: headline counts and owners must come from ONE scan — a cached headline beside live owners contradicts itself within one snapshot.
+
+## v19 — 2026-12-11 23:53 EST (hourly improve, collector v32)
+- Top level still 9 tiles, unchanged. Quality deep: reviewed 422, effective 319/422, ⏳ 218 pending review (job files; STATS view deepest only).
+- Video tree plan-ready 13 (was stale 5), root-cached line deepest, no stale pill. Live film deep: amber staging mismatch (stage batch not on GitHub head b84ecff).
+- Origins Main: QUEUE.md stale 12:46 amber + HQ open/lessons split. Noema branch unavailable "—", never 0/error_raw.
+- Jobs deep: 🎓 Lessons count + dashboard applied; OTHER breakdown waiting-hadi/done-skip.
+- Builder probe 390px snapshot id 164: 0 overflow, no console errors, EST. Lesson: unavailable ≠ zero; cross-check heads (L-026).
+
+## v20 — 2026-12-12 00:53 EST (hourly improve, collector v33)
+- Top level still 9 tiles, unchanged. Jobs deep: 🎓 Lessons 29/40 + owed L-030…L-040 ids (rows filled same run, next snapshot 40/41).
+- Ravi·Noema deep: sz-jobs today Ravi 8 · Noema 7 (was capped 748/252), ≥+note only if truncated. Quality deep: dead STATS_LATEST headline hidden, "dead 545m" deepest.
+- Live deep: staging mismatch "(rechecked 00:43)" amber — real lag, proposed to HQ. Ghost-cleaned line deepest when present.
+- Builder probe 390px snapshot id 177: 0 overflow, no console errors, EST. Lesson L-041: a cache key dropping since= serves the wrong window.

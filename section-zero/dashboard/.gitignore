@@ -11,3 +11,5 @@ CTX_JOBLIST.before-J-skip.md
 *.v9.sql
 jobstats_cache.json
 .gh_get_cache.json
+.last_mirror
+jobstats_attempt.json

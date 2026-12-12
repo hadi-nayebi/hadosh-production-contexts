@@ -1,5 +1,32 @@
 # Section Zero dashboard — BACKLOG (newest first; [x] = shipped, with date)
 
+## 2026-12-12 00:36 batch (hourly improve, collector v33 + page v20 building; GH core.remaining 4796 at start, reader cap cli 15/15 binding for mirror)
+### Collector (data) — v33 f8f17bb (verified snapshot 00:42:10 EST id 177, ok=true, errors=[]; counts sum=total=4036, swarm sum delta 0, plan_ready 7=completeness=tree)
+- [x] 2026-12-12 00:36 ✅ sz-jobs commits "today" Noema 252 + Ravi 748 = 1000 page cap at 00:37: ghbudget/collect caches drop since= from key, unwindowed list back to 22:49 yesterday served as today. v33 date-filters locally, truncation flag, since bucketed 10 min in path+key. Verified 7/8 truncated=false. Taught L-041
+- [x] 2026-12-12 00:36 ghost FIX-ORPHAN-GUARD-ADOPT-2350 read ghost-running though file flipped done 00:36 (jobstats cache, attempt-throttled). v33 cross-checks ghost list vs live front matter, drops+naming done ghosts. Verified ghost 1 -> 0 (L-039)
+- [x] 2026-12-12 00:36 ALLOC/DOCS/GAPCLOSE "label owed". v33 labels all three (plan/condense/observe); 0 label-owed verified
+- [x] 2026-12-12 00:36 quality latest_line "total: 2192" from STATS_LATEST.md dead since 15:37 (543 min) shown as headline. v33 nulls headline >30 min + latest_line_age_min/stale
+- [x] 2026-12-12 00:36 midnight wraps: flow VERIFY 09:02 reset was future-today after 00:00 (n=0 by construction); learning-log regex hardcoded 2026-12-11 (Dec-12 rows invisible). v33 wraps reset a day, generic date (L-031)
+- [x] 2026-12-12 00:36 lessons applied 29/40 hid the owed 11; Noema sz-jobs count missed author-only non-ledger heads. v33 dashboard_missing ids named anchored; author login/name counted (L-035/L-037/L-040)
+- [x] 2026-12-12 00:36 staging mismatch amber could be 30-min cache lag. v33 one forced fresh head read before declaring mismatch; recheck 00:42 still 800e545 vs stage log 06ed8e6 00:33 = REAL, proposed to HQ
+- [ ] Mirror owed: reader cap cli 15/15 deferred mirror of f8f17bb + docs; next ship after cap resets mirrors local HEAD once
+- [ ] Staging batches to 06ed8e6 (00:33) not on GitHub muse/sz-next head 800e545 (00:03), rechecked live 00:42 — stage-writer/HQ to push or explain (proposed in HQ dash report)
+### Page (Space) — v20 shipped 00:53
+- [x] 2026-12-12 00:53 page v20 builder probe 390px snapshot 177 (9 tiles, 0 overflow, lessons owed, szjobs 8/7, dead headline hidden, staging rechecked): lessons owed ids deep, szjobs truncated/note deep, dead latest_line hidden, staging rechecked/unverified, ghost-cleaned line; verify 412x915 top + 2 tapped levels
+
+## 2026-12-11 23:36 batch (hourly improve, collector v32 + page v19 building; GH core.remaining 4768 at start, reader cap cli 15/15 binding)
+### Collector (data) — v32 (verified snapshot 23:44:32 EST id 164, ok=true, errors=[], runtime ~18 s; jobs sum=total, tree plan_ready 13 = beats = completeness)
+- [x] 2026-12-11 23:36 ✅ collector CRASHED, no snapshot: regenerated CTX_JOBLIST view (deferred/waiting/machine-checked statuses) + a Noema done-skip row hit noema bucket without 'skipped' → KeyError, main died before writing. v32 maps every view status (unknown→other), guard on jobs panel. Verified collect ok=true
+- [x] 2026-12-11 23:36 quality headline read STATS.csv unchanged since 22:44: reviewed 316/effective 235/pending_review 0 vs job files 415/313/218 and Ravi panel in same snapshot. v32 headline from one live scan, STATS kept stats_* + stats_age_min/stats_stale; ravi.pending_review = done-unreviewed
+- [x] 2026-12-11 23:36 tree stale since 23:02, video.plan_ready 5 vs beats/completeness 13: root fetch by branch name missed cache (live caches ref=<sha>), reader-cap 304 staled whole tree though beat context is local. v32 reuses cached root units, rebuilds beats fresh, root_cached_since deep; tree-sync 304 → recovered, synced null
+- [x] 2026-12-11 23:36 staging head b84ecff 22:58 presented as current while stage LOG batches 23:28/23:33/23:38 claim muse/sz-next. v32 head_mismatch + mismatch_note surfaced (found for HQ: batches not on GitHub head)
+- [x] 2026-12-11 23:36 ATOM/OBSERVE/PLANREADY/CTXREV 'label owed'; origins Main QUEUE.md stale since 12:46 (P148/P150 held reasons obsolete) + HQ open merged lessons (24 = 7 + lessons); noema branch 304 read 0 commits + raw error; activity source named dead logs. v32 labels all, queue_stale_since, hq_open/hq_open_lessons split, branch null=unavailable, source names spawns headline, lessons count + other_statuses in snapshot
+- [x] 2026-12-11 23:36 ship.py mirror KeyError 'tree' (23:10, again 23:44) and stamp-before-attempt throttled its own retry. v32 guards every response, defers cleanly on 304, stamps only on success (a92d49f, verified exit 0 defer)
+- [ ] Mirror owed: reader cap cli 15/15 deferred mirror; next ship after cap resets mirrors local HEAD once (1536e47+a92d49f+docs)
+- [ ] Staging batches 70dc97e/032d079/7bcd23f not on GitHub sz-next head b84ecff — HQ/stage-writer to explain or push (proposed in HQ dash report)
+### Page (Space) — v19 building
+- [x] 2026-12-11 23:53 page v19 verified builder probe 390px snapshot id 164 (9 tiles, 0 overflow, quality 422/319/218 pending, tree 13, staging mismatch amber, lessons row): quality pending real, tree plan-ready 13 + root-cached deep line, staging mismatch amber deep, QUEUE stale + HQ split, noema unavailable not 0, lessons row one tap deep, other_statuses deep; verify 412x915 top + 2 tapped levels
+
 ## 2026-12-11 22:36 batch (hourly improve, collector v30 + page v18 building; GH core.remaining 540 <800 at start, reset 22:48:30 EST → local-only, 1 GH call)
 ### Collector (data) — v30 (verified snapshot 22:38:23 EST id 149, ok=true, errors=[], runtime 16.6 s local-only; total=counts sum=owners sum=swarm sum=3731, delta 0)
 - [x] 2026-12-11 22:36 ✅ owners summed 3731 vs jobs.total 3709 in one snapshot (sz-dash-refresh fix job 22:32): headline counts from jobstats_cache (22:24, throttle-held) while owners/swarms scanned live files. v30: ONE live scan (jobfile_review_scan meta) is truth for total/counts/owners/reviewed/effective/wrong/statuses; jobstats cache only for rail/ghost. Verified exact reconciliation above
@@ -11,7 +38,7 @@
 - [ ] Mirror ships owed: v30 collector + docs commits are LOCAL only (GH <800); next run with remaining ≥800 runs ship.py --mirror once (one commit, not per-fix) — do not re-ship each
 - [ ] Ghost EXEC-B038-PARITY close-out lag; mirror branch pollution + sz-noema-ctx compare 404 — Hadi/main decisions (unchanged)
 ### Page (Space) — v18 building
-- [ ] 2026-12-11 22:41 page v18 requested: owners green-check when sum=total, agents-running row deep, no stale pill on fresh activity, delta footnote hidden at 0, dropped view-only line deepest, ALT/SETUP/SKEL-FIX/VERIFY-SKEL labelled rows; verify 412x915 top + 2 tapped levels
+- [x] 2026-12-11 22:45 page v18 verified by builder probe 390px 0 overflow (owners ✓ 1828/702/1201=3731, 8 agents running, no stale pill, Δ hidden, CTX view-only deepest, labelled families); requested: owners green-check when sum=total, agents-running row deep, no stale pill on fresh activity, delta footnote hidden at 0, dropped view-only line deepest, ALT/SETUP/SKEL-FIX/VERIFY-SKEL labelled rows; verify 412x915 top + 2 tapped levels
 
 
 ## 2026-12-11 21:36 batch (hourly improve, collector v28 + page v17 building)

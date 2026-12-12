@@ -7,7 +7,8 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 30
+VERSION = 34
+GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
 # "no data" panels. A quota failure must never blank the page: GitHub panels
@@ -43,7 +44,7 @@ def stale_panel(name):
     # v23: a panel's stale_since is when THAT panel was last verified fresh,
     # not the cache's last write (any fresh panel used to re-stamp all of them).
     p['stale_since'] = lg.get('_verified_at', {}).get(name) or lg.get('generated_at')
-    p['stale_reason'] = 'GitHub 403 (rate limit) — last good values'
+    p['stale_reason'] = 'GitHub quota block (403/304) — last good values'
     return p
 HOME = os.path.expanduser('~')
 POL = HOME + '/workspace/section-zero/polish'
@@ -81,7 +82,19 @@ def _gh_cached(method, path, *a, **k):
         if hit: return hit['st'], hit['body']
         return 403, {'message': 'SZ_DASH_LOCAL: local-only run, no GitHub call made'}
     if method != 'GET': return _GH_RAW(method, path, *a, **k)
-    import re as _re; path_k = _re.sub(r'([?&])since=[^&]*&?', r'\1', path).rstrip('?&')
+    # v33 (L-030/L-031): dropping since= from the key served yesterday's
+    # midnight window after 00:00 (sz-jobs commits 'today' 252+748=1000,
+    # the gh_all cap). Floor since to a 10-min bucket in BOTH path and key:
+    # midnight windows stay exact/stable, 24h windows refetch every 10 min.
+    import re as _re
+    def _bucket(m):
+        try:
+            _d = datetime.datetime.strptime(m.group(2), '%Y-%m-%dT%H:%M:%SZ')
+            _d = _d.replace(minute=_d.minute // 10 * 10, second=0)
+            return m.group(1) + 'since=' + _d.strftime('%Y-%m-%dT%H:%M:%SZ')
+        except Exception: return m.group(0)
+    path = _re.sub(r'([?&])since=([^&]*)', _bucket, path)
+    path_k = path
     hit = _GH_CACHE.get(path_k)
     if hit and _time.time() - hit['ts'] < _GH_TTL: return hit['st'], hit['body']
     try:
@@ -143,8 +156,11 @@ def _panel(name, fn):
     except Exception as e:
         # v22: a GitHub 403 must not blank a panel — fall back to last good,
         # flagged stale, and keep the other panels (and ok) intact.
-        if '403' in str(e) and name in GH_PANELS + ('noema',):
-            mark_gh_blocked()
+        # v30.1 (2026-12-11 23:07): ghbudget's synthetic 304 (reader cap /
+        # quota floor, no call made) blanked tree the same way — same
+        # last-good fallback, but no 30-min block (retry next refresh).
+        if ('403' in str(e) or '304' in str(e)) and name in GH_PANELS + ('noema',):
+            if '403' in str(e): mark_gh_blocked()
             sp = stale_panel(name)
             if sp is not None:
                 recovered.append(f'{name}: {type(e).__name__}: {e} — last good {sp.get("stale_since")}')
@@ -189,8 +205,8 @@ def jobfile_status():
 # ---------------- job list ----------------
 def joblist():
     f = P + '/CTX_JOBLIST.md'
-    st = {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0, 'duplicate': 0}
-    by_pass = {}; done_beats = set(); running_beats = set(); noema = {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'duplicate': 0}
+    st = {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0, 'duplicate': 0, 'deferred': 0, 'waiting_context': 0, 'machine_checked': 0, 'other': 0}
+    by_pass = {}; done_beats = set(); running_beats = set(); noema = {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'duplicate': 0, 'skipped': 0, 'deferred': 0, 'waiting_context': 0, 'machine_checked': 0, 'other': 0}
     rows = []
     for l in read_lines(f):
         if not re.match(r'^\| \d{4}', l): continue
@@ -201,9 +217,13 @@ def joblist():
         # v13: 'skip-nobeat' (B069/B070 CODE — no such beats in final_script) is a
         # skip too; the old rule counted it pending, so skipped read 125 vs 127
         # in jobstats.py and pending was inflated by 2.
-        k = 'skipped' if s.startswith('done-skip') or s.startswith('skip-') else 'partial' if s.startswith('done-partial') else 'duplicate' if s.startswith('duplicate-done') else 'done' if s.startswith('done') else 'running' if s.startswith('running') else 'pending'
+        k = ('skipped' if s.startswith(('done-skip','skip-','skipped')) else 'partial' if s.startswith(('done-partial','done-unreviewed'))
+             else 'duplicate' if s.startswith('duplicate') else 'machine_checked' if s.startswith('machine-checked')
+             else 'deferred' if s.startswith('deferred') else 'waiting_context' if s.startswith('waiting')
+             else 'done' if s.startswith('done') else 'running' if s.startswith(('running','claimed'))
+             else 'pending' if s.startswith('pending') else 'other')
         st[k] += 1
-        bp = by_pass.setdefault(ps, {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0, 'duplicate': 0}); bp[k] += 1
+        bp = by_pass.setdefault(ps, {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0, 'duplicate': 0, 'deferred': 0, 'waiting_context': 0, 'machine_checked': 0, 'other': 0}); bp[k] += 1
         if 'noema' in l.lower(): noema[k] += 1
         if k == 'done': done_beats.add(beat)
         if k == 'running': running_beats.add(beat)
@@ -335,11 +355,16 @@ def stats():
                  'effective': sum(nverdict(r) in ('yes', 'true') for r in nrev),
                  'verified_ok': sum(int(num(r.get('verified_ok')) or 0) for r in nrev),
                  'verified_wrong': sum(int(num(r.get('verified_wrong')) or 0) for r in nrev)}
-    headline = None
+    headline = None; headline_age = None
     fl = C + '/STATS_LATEST.md'
     try:
-        for l in open(fl):
-            if l.strip() and not l.startswith('#'): headline = l.strip()[:220]; break
+        # v33 SOURCE-ALIVE: STATS_LATEST.md unchanged since 15:37, its
+        # 'total: 2192' read as a current headline at 00:37. >30 min = dead
+        # source: headline null + age, never a stale sentence as current.
+        headline_age = round((NOW - mtime(fl)).total_seconds() / 60)
+        if headline_age <= 30:
+            for l in open(fl):
+                if l.strip() and not l.startswith('#') and not l.strip().startswith('```'): headline = l.strip()[:220]; break
     except Exception: pass
     return {'rows': len(rows), 'reviewed': len(rev), 'other_verdicts': len(rows) - len(rev) - len(pend_rev), 'pending_review': len(pend_rev), 'effective': eff, 'verified_ok': ok, 'verified_wrong': wr,
             'median_min': round(statistics.median(mins), 2) if mins else None,
@@ -351,7 +376,7 @@ def stats():
             'noema': nfile,  # v9: from STATS-NOEMA.csv (STATS.csv is context-loop only)
             'noema_in_stats_csv': len(nrows),
             'noema_file': nfile,
-            'latest_line': headline,
+            'latest_line': headline, 'latest_line_age_min': headline_age, 'latest_line_stale': bool(headline_age is not None and headline_age > 30),
             '_rows': rows, '_rev': rev,
             'source': src(f, {'also': 'context/STATS_LATEST.md' + (' ' + hm(mtime(fl)) if os.path.exists(fl) else ' (missing)')})}
 
@@ -391,7 +416,7 @@ def live():
     frags = sorted(x['name'] for x in frags if x['name'].endswith('.json'))
     since = (NOW - datetime.timedelta(hours=24)).astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     cs = gh_all(f'/repos/{REPO}/commits?sha={VIDEO}&since={since}')
-    pushes = [datetime.datetime.fromisoformat(c['commit']['committer']['date'].replace('Z', '+00:00')).astimezone(TZ) for c in cs]
+    pushes = [d for d in (datetime.datetime.fromisoformat(c['commit']['committer']['date'].replace('Z', '+00:00')).astimezone(TZ) for c in cs) if d >= NOW - datetime.timedelta(hours=24)]  # v33: since-stripping cache can return older commits
     # v25: three-branch model (Hadi 20:24) — live alone reads dead (last push
     # 11:02) while all video work lands on staging muse/sz-next. One cached
     # GET; a staging failure never stales the live panel.
@@ -405,6 +430,39 @@ def live():
                    'last_push_min_ago': round((NOW - st_).total_seconds() / 60)}
     except Exception as e:
         staging = {'branch': 'muse/sz-next', 'error': f'{type(e).__name__}: {e}'}
+    # v32 SOURCE-ALIVE: stage LOG claimed batches on muse/sz-next to 23:38
+    # while the GitHub head was still 22:58 b84ecff — surface the mismatch
+    # instead of presenting the old head as current staging truth.
+    try:
+        _sl = os.path.normpath(os.path.join(OUTDIR, '..', 'stage', 'LOG.md'))
+        _batches = re.findall(r'- (\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) BATCH ([0-9a-f]+) on muse/sz-next', open(_sl).read())
+        if _batches and isinstance(staging, dict) and staging.get('head'):
+            _bt, _bh = _batches[-1]
+            staging['stage_log_head'] = _bh; staging['stage_log_time'] = _bt[11:16]
+            staging['head_mismatch'] = not _bh.startswith(staging['head']) and not staging['head'].startswith(_bh)
+            if staging['head_mismatch']:
+                # v33 (L-026): the GitHub head may be a 30-min cache hit while
+                # staging moved (00:37: cached 800e545 00:03 vs stage log
+                # 06ed8e6 00:33, which WAS the live head). One forced fresh
+                # read before declaring a mismatch; reader-cap failure =
+                # unverified, not a proven mismatch.
+                try:
+                    _k = f'/repos/{REPO}/branches/muse/sz-next'
+                    _GH_CACHE.pop(_k, None)
+                    _sb = gh('GET', _k); _sc = _sb['commit']['commit']
+                    _st = datetime.datetime.fromisoformat(_sc['committer']['date'].replace('Z', '+00:00')).astimezone(TZ)
+                    staging.update({'head': _sb['commit']['sha'][:7], 'head_time': hm(_st),
+                                    'head_msg': _sc['message'].split(chr(10))[0][:90],
+                                    'last_push_min_ago': round((NOW - _st).total_seconds() / 60),
+                                    'head_rechecked': hm(NOW)})
+                    staging['head_mismatch'] = not _bh.startswith(staging['head']) and not staging['head'].startswith(_bh)
+                except Exception as _e:
+                    staging['head_mismatch'] = False
+                    staging['mismatch_unverified'] = f'stage log {_bh} at {_bt[11:16]} vs cached GitHub head {staging["head"]} — fresh read failed ({_e}); not proven'
+            if staging['head_mismatch']:
+                staging['mismatch_note'] = f"stage log batch {_bh} at {_bt[11:16]} not on GitHub head {staging['head']} ({staging.get('head_time')})"
+    except Exception:
+        pass
     return {'staging': staging, 'head': sha[:7], 'head_time': hm(t), 'head_date': t.strftime('%m-%d'), 'head_msg': cm['message'].split('\n')[0][:90],
             'film_seconds': round(dur, 1), 'film_len': '%d:%02d' % (int(dur) // 60, int(dur) % 60),
             'fragments': frags, 'pushes_24h': len(pushes),
@@ -489,6 +547,23 @@ def activity():
         lo = (NOW - datetime.timedelta(hours=i)).replace(minute=0, second=0, microsecond=0); hi = lo + datetime.timedelta(hours=1)
         ended = [(b - a).total_seconds() / 60 for k, a, b in iv if lo <= b < hi]
         hours.append({'h': lo.strftime('%H'), 'ok': sum(d <= 5 for d in ended), 'slow': sum(5 < d <= 10 for d in ended), 'over10': sum(d > 10 for d in ended)})
+    # v31 (Hadi 23:10 screenshot "what is this?"): the hourly chart read the
+    # activity logs, which stopped at ~15:00, so it showed throughput dying
+    # while agent records show 236/254 finished at 21h/22h. Hours now come
+    # from spawns.json 'hr|<epoch>' rows (agent.subagent_spawns completed_at).
+    try:
+        _hr = {}
+        for r in json.load(open(OUTDIR + '/spawns.json')).get('rows', []):
+            w = str(r.get('win') or '')
+            if w.startswith('hr|'):
+                _hr[datetime.datetime.fromtimestamp(int(w[3:]), TZ).strftime('%H')] = r
+        if _hr:
+            for hh in hours:
+                r = _hr.get(hh['h']) or {}
+                f, o5, o10 = r.get('finished') or 0, r.get('over5') or 0, r.get('over10') or 0
+                hh.update({'ok': max(0, f - o5), 'slow': max(0, o5 - o10), 'over10': o10, 'src': 'agents'})
+    except Exception:
+        pass
     # v24: the logs stopped updating (TIMINGS.md last write 18:55, AGENT_LOG.md
     # 14:56 — the dispatcher does not log there), so the windows undercount
     # badly (h3 = 3 jobs vs agents 3h = 253 finished). Flag it stale instead of
@@ -534,7 +609,7 @@ def activity():
             'headline_source': 'spawns.json' if log_windows else 'logs',
             'stale_since': hm(log_changed) if log_stale else None,
             'stale_reason': 'log windows undercount vs agent records — headline windows from spawns.json, log windows in log_windows' if log_stale else None,
-            'source': {'file': 'TIMINGS.md + tldr/AGENT_LOG.md', 'read_at': hm(NOW),
+            'source': {'file': 'agent records (spawns.json) headline + TIMINGS.md/AGENT_LOG.md log_windows' if log_windows else 'TIMINGS.md + tldr/AGENT_LOG.md', 'read_at': hm(NOW),
                        'file_changed': hm(log_changed)}}
 # ---------------- stretch board ----------------
 def stretch(lv, bt, jl):
@@ -596,7 +671,7 @@ def noema(jl, sx):
     # v22: the Drive HQ pull above succeeded — a GitHub 403 must not throw it
     # away with the whole panel. GitHub-derived fields fall back to the last
     # good Noema panel (stale-flagged); only they go stale, Drive stays fresh.
-    gh_error = None; gh_stale = False; gh_stale_since = None
+    gh_error = None; gh_stale = False; gh_stale_since = None; sj_truncated = None
     mirror = {}; mirror_ok = None; ncom = None; branches = []; jn = None; jr = None
     try:
         import gh as G
@@ -627,8 +702,22 @@ def noema(jl, sx):
             cs = [c for c in cmp_.get('commits', []) if datetime.datetime.fromisoformat(c['commit']['committer']['date'].replace('Z', '+00:00')) >= since]
             ncom += len(cs); branches.append({'branch': b, 'ahead_today': len(cs), 'ahead': cmp_.get('ahead_by')})
         jobs = gh_all(f'/repos/{REPO}/commits?sha=muse/sz-jobs&since={since.strftime("%Y-%m-%dT%H:%M:%SZ")}')
-        jn = sum('noema' in c['commit']['message'].lower() for c in jobs)
+        # v33 (L-035): Noema's non-ledger heads (a426f41, b971208) carry her
+        # as author, not always 'noema' in the message — count author too.
+        def _is_noema(c):
+            return ('noema' in c['commit']['message'].lower()
+                    or 'noema' in str((c.get('author') or {}).get('login', '')).lower()
+                    or 'noema' in str(c['commit'].get('author', {}).get('name', '')).lower())
+        # v33: ghbudget's cache key drops since=, so the returned list can
+        # predate the window (00:41: 'today' list reached back to 22:49
+        # yesterday, 1000 capped). Filter by commit date locally; never
+        # trust the server window through a since-stripping cache.
+        jobs = [c for c in jobs if datetime.datetime.fromisoformat(c['commit']['committer']['date'].replace('Z', '+00:00')) >= since]
+        jn = sum(_is_noema(c) for c in jobs)
         jr = len(jobs) - jn
+        # v33 (L-030): gh_all caps at 10 pages x 100 — a capped list is a
+        # lower bound, never an exact 'today' count.
+        sj_truncated = len(jobs) >= 1000  # after date filter; cap hit inside window
     except Exception as e:
         gh_error = f'{type(e).__name__}: {e}'
         # v24: only a quota error blocks GitHub for everyone — a 404 (or any
@@ -666,7 +755,8 @@ def noema(jl, sx):
 
             'stats': sx.get('noema_file') if isinstance(sx, dict) else None, 'stats_source': 'plans/context/STATS-NOEMA.csv',
             'branch_commits_today': ncom, 'branches': branches,
-            'szjobs_commits_today': {'noema': jn, 'ravi': jr},
+            'szjobs_commits_today': {'noema': jn, 'ravi': jr}, 'szjobs_truncated': sj_truncated,
+            'szjobs_note': 'first 1000 commits only (page cap) — counts are lower bounds' if sj_truncated else 'author or message names Noema; window since midnight EST',
             'source': {'file': 'hq/noema/drive_fresh.json (Drive HQ, pulled now) + CTX_JOBLIST + STATS + GitHub muse/sz-noema-*, muse/sz-jobs', 'read_at': hm(NOW),
                        'file_changed': hm(mtime(NQ + '/drive_fresh.json'))}}
 
@@ -679,7 +769,7 @@ def spawns():
     secs = {'5m': 300, '3h': 10800, '24h': 86400}
     out = {}
     for r in d['rows']:
-        if str(r.get('win', '')).startswith('run|'): continue
+        if str(r.get('win', '')).startswith(('run|', 'hr|')): continue
         out[r['win']] = {**r, 'avg_agents': round(r['agent_min'] * 60 / secs[r['win']], 2),
                          'agent_h': round(r['agent_min'] / 60, 1)}
     return {'windows': out, 'age_min': age,
@@ -778,6 +868,15 @@ SWARMS = [
  ('SETUP','Hadi setup order','setup job done','execute'),
  ('SKEL-FIX','skeleton beat on muse/sz-next','skeleton fix landed','execute'),
  ('VERIFY-SKEL','skeleton beat','skeleton checked (ear/phone/ASR)','verify'),
+ # v32: families landed unlabelled 23:32 (ATOM/OBSERVE/PLANREADY)
+ ('ATOM','beat context (existing)','one atomic JSON/asset change on muse/sz-next','execute'),
+ ('OBSERVE','cut / code / Hadi sources','beat file context rows','observe'),
+ ('PLANREADY','beat context rows','plan-ready gate met / missing rows named','verify'),
+ ('CTXREV','context job reports','review verdict in job file','verify'),
+ # v33: families landed unlabelled 00:37 (ALLOC/DOCS/GAPCLOSE)
+ ('ALLOC','pending job rows','owner split Ravi/Noema applied','plan'),
+ ('DOCS','lane output','docs / hub / template files updated','condense'),
+ ('GAPCLOSE','open gap lines in beat file','gap lines closed with evidence','observe'),
 ]
 
 # v9: running agents (spawns.sql emits 'run|<id>|<created>|<prompt>' rows) for ghost checks
@@ -1011,7 +1110,9 @@ def flow(bt, lv):
         {'stage': 'OBSERVE', 'what': 'beat files with a pass', 'n': tally.get('pass_done', 0) + tally.get('reviewed', 0) + tally.get('plan_ready', 0), 'of': sum(tally.values()) if tally else None},
         {'stage': 'PLAN', 'what': 'plan-ready beats', 'n': tally.get('plan_ready', 0), 'of': sum(tally.values()) if tally else None, 'docs': len(plans)},
         {'stage': 'EXECUTE', 'what': 'collections live', 'n': len(lv.get('fragments', [])) if isinstance(lv, dict) and 'fragments' in lv else None},
-        {'stage': 'VERIFY', 'what': 'verify docs since 09:02 reset', 'n': sum(mtime(x) >= NOW.replace(hour=9, minute=2, second=0) for x in verify), 'all': len(verify)},
+        # v33 (L-031): bare 09:02 today is in the FUTURE after midnight —
+        # n read 0 until 09:02. Most recent 09:02 reset, wrapping a day.
+        {'stage': 'VERIFY', 'what': 'verify docs since 09:02 reset', 'n': sum(mtime(x) >= (NOW.replace(hour=9, minute=2, second=0) if NOW.hour > 9 or (NOW.hour == 9 and NOW.minute >= 2) else NOW.replace(hour=9, minute=2, second=0) - datetime.timedelta(days=1)) for x in verify), 'all': len(verify)},
         {'stage': 'CONDENSE', 'what': 'reports today', 'n': sum(datetime.datetime.fromtimestamp(os.path.getmtime(x), TZ).date() == today for x in cnd), 'all': len(cnd)}],
         'source': {'file': 'beat grid + plans/plan + plans/verify + plans/condensed + live', 'read_at': hm(NOW)}}
 
@@ -1061,11 +1162,13 @@ def origins(jl, sx, nq):
                 prow.append({'p': m.group(1), 'job': m.group(2).strip(), 'status': m.group(4).strip()})
                 if 'HELD' in m.group(4): pheld += 1
     except Exception: pass
-    hq_open = 0; hq_acks_h = 0; hq_last = None; hq_main_last = None
+    hq_open = 0; hq_open_lessons = 0; hq_acks_h = 0; hq_last = None; hq_main_last = None
     try:
         h = json.load(open(hqf))
         for m in h.get('messages', []):
-            if m.get('status') == 'open': hq_open += 1
+            if m.get('status') == 'open':
+                if m.get('kind') == 'lesson': hq_open_lessons += 1
+                else: hq_open += 1
             try:
                 t = datetime.datetime.strptime(str(m.get('at', ''))[:16], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
                 if hq_last is None or t > hq_last: hq_last = t
@@ -1091,8 +1194,13 @@ def origins(jl, sx, nq):
     if hq_main_last is not None and (main_last is None or hq_main_last > main_last): main_last = hq_main_last
     rows.append({'origin': 'main', 'label': 'Main chat = HQ', 'last_activity': hm(main_last) if main_last else None,
                  'last_hour_jobs': hq_acks_h, 'status': 'active' if hq_acks_h else 'hq silent', 'status_note': 'HQ.json/QUEUE only — main chat work elsewhere is not counted here',
-                 'detail': f"{len(prow)} P jobs: " + '; '.join(f"{p['p']} {'held' if 'HELD' in p['status'] else 'done' if p['status'].lower().startswith('done') else 'pending' if 'pending' in p['status'].lower() else 'dispatched'}" for p in prow) + f"; {hq_open} HQ messages open",
-                 'p_jobs': prow, 'source': src(qf, {'also': 'plans/hq/HQ.json'})})
+                 # v32: QUEUE.md unchanged since 12:46 — its P148/P150 'held,
+                 # not plan-ready' reasons are stale (13 plan-ready now);
+                 # label the list stale instead of presenting it as current.
+                 'detail': f"{len(prow)} P jobs (QUEUE.md stale since {hm(mtime(qf)) if os.path.exists(qf) else '?'} — list may be old): " + '; '.join(f"{p['p']} {'held' if 'HELD' in p['status'] else 'done' if p['status'].lower().startswith('done') else 'pending' if 'pending' in p['status'].lower() else 'dispatched'}" for p in prow) + f"; {hq_open} HQ messages open (+{hq_open_lessons} lessons)",
+                 'p_jobs': prow, 'queue_stale_since': hm(mtime(qf)) if os.path.exists(qf) else None,
+                 'hq_open': hq_open, 'hq_open_lessons': hq_open_lessons,
+                 'source': src(qf, {'also': 'plans/hq/HQ.json'})})
     # context: job files front matter (the only state) — v19: STATS.csv +
     # CTX_JOBLIST are generated views that stop sweeping when the ctx loop
     # times out (17:38: view still showed 3 RUNNING rows finished 17:17–17:25,
@@ -1145,7 +1253,7 @@ def origins(jl, sx, nq):
     learn_last_dt = None
     try:
         for l in read_lines(lf):
-            m = re.match(r'\| (2026-12-11 \d{2}:\d{2})', l)
+            m = re.match(r'\| (\d{4}-\d{2}-\d{2} \d{2}:\d{2})', l)  # v33: was hardcoded 2026-12-11 — Dec-12 log rows invisible after midnight
             if m:
                 learn_last = m.group(1)[11:16]
                 learn_last_dt = datetime.datetime.strptime(m.group(1), '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
@@ -1207,8 +1315,21 @@ def origins(jl, sx, nq):
 # ---------------- v11: video tree (Hadi 15:51) — units > collections > beats, completeness, links, sync ----------------
 def video_tree():
     import base64, tree as TR
-    rj = gh('GET', f'/repos/{REPO}/contents/{ROOT_PATH}?ref={VIDEO}')
-    root = json.loads(base64.b64decode(rj['content'])) if rj.get('content') else json.loads(gh('GET', rj['download_url']))
+    # v32: root fetch by branch name missed the 10-min cache (live() caches
+    # ref=<sha>) and reader-cap 304 staled the WHOLE tree at 23:02, so tree
+    # plan_ready read 5 while local beat files said 13. Beat context is
+    # local and fresh — only root units need GitHub; reuse any cached root.
+    root = None; root_stale = None
+    try:
+        rj = gh('GET', f'/repos/{REPO}/contents/{ROOT_PATH}?ref={VIDEO}')
+        root = json.loads(base64.b64decode(rj['content'])) if rj.get('content') else None
+    except Exception:
+        for _k, _v in _GH_CACHE.items():
+            if ROOT_PATH in _k and isinstance(_v.get('body'), dict) and _v['body'].get('content'):
+                root = json.loads(base64.b64decode(_v['body']['content']))
+                root_stale = datetime.datetime.fromtimestamp(_v['ts'], TZ).strftime('%H:%M')
+                break
+        if root is None: raise
     fs = json.load(open(P + '/.sz_jobs_base/jobs/P062-full-video/final_script.json'))
     rt = None
     try:
@@ -1218,14 +1339,58 @@ def video_tree():
         if not tr.get('truncated'):
             rt = {e['path']: e['sha'] for e in tr['tree'] if e['type'] == 'blob' and e['path'].startswith(TR.PRE)}
     except Exception as e:
-        errors.append(f'tree sync: {e}')
+        recovered.append(f'tree sync unavailable ({e}) — synced flags null, beat scores local/fresh')
     # v24: drop the G1–G6 groups (142 KB, 25% of the snapshot) — page v13 removed
     # the Groups toggle and the tree renders from arc steps + units only.
     r = TR.build(C, root, fs, rt, hm(NOW))
     r.pop('groups', None)
+    if root_stale: r['root_cached_since'] = root_stale
     return r
 
 AGENTS = None
+def noema_effect():
+    """v34 (Hadi 01:11 'are you doing your job?'): Noema was shown 'active' from
+    her HQ report count (16/h) while the job files show 0 rows she finished.
+    Measure her from files only (CORE R6): rows owner noema done in 60 min,
+    reviewed >=70%; takeover switch from dispatcher/NOEMA_TAKEOVER."""
+    import glob as _g
+    lo = NOW - datetime.timedelta(hours=1)
+    r = {'owned': 0, 'pending': 0, 'waiting_context': 0, 'claimed_running': 0, 'done_total': 0,
+         'done_60m': 0, 'reviewed_60m': 0, 'effective_60m': 0, 'taken_by_ravi': 0, 'taken_done': 0}
+    for f in _g.glob(P + '/jobs/ctx/*.md'):
+        try: t = open(f, errors='ignore').read(2500)
+        except Exception: continue
+        if not t.startswith('---'): continue
+        fm = t.split('---', 2)[1]
+        g = lambda k: ((re.search(r'^' + k + r':\s*(.*)$', fm, re.M) or [None, ''])[1] or '').strip().strip('"')
+        o, st, tf = g('owner').lower(), g('status'), g('taken_from')
+        if tf.startswith('noema'):
+            r['taken_by_ravi'] += 1
+            if st.startswith('done'): r['taken_done'] += 1
+        if o != 'noema': continue
+        r['owned'] += 1
+        if st == 'pending': r['pending'] += 1
+        elif st == 'waiting-context': r['waiting_context'] += 1
+        elif st in ('claimed', 'running'): r['claimed_running'] += 1
+        elif st.startswith('done'):
+            r['done_total'] += 1
+            try:
+                u = datetime.datetime.strptime(g('updated')[:16], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
+                if u >= lo:
+                    r['done_60m'] += 1
+                    ev = (re.search(r'^\s+effective:\s*(\S+)', fm, re.M) or [None, ''])[1].lower()
+                    if ev in ('yes', 'no', 'true', 'false'):
+                        r['reviewed_60m'] += 1
+                        if ev in ('yes', 'true'): r['effective_60m'] += 1
+            except Exception: pass
+    rate = r['effective_60m'] / r['reviewed_60m'] if r['reviewed_60m'] else 0
+    r['effective'] = r['done_60m'] >= 10 and r['reviewed_60m'] >= 5 and rate >= 0.7
+    r['rule'] = '>=10 rows done in 60 min and >=5 reviewed at >=70% (Hadi 00:43)'
+    try: r['takeover'] = open(GOAL_HF + '/dispatcher/NOEMA_TAKEOVER').read().strip()[:20]
+    except Exception: r['takeover'] = None
+    r['source'] = 'plans/jobs/ctx/*.md front matter (owner/status/updated/review.effective) + dispatcher/NOEMA_TAKEOVER; HQ report counts are claims, not work'
+    return r
+
 def main():
     global AGENTS
     AGENTS = running_agents()
@@ -1290,13 +1455,13 @@ def main():
                 # v30: STATS view lagged files 219/141 vs 314/233 reviewed/effective
                 'reviewed': jf['reviewed'] if jf_ok else sx['reviewed'],
                 'effective': jf['effective'] if jf_ok else sx['effective'],
-                'pending_review': sx.get('pending_review'),
+                'pending_review': jf.get('partial') if jf_ok else sx.get('pending_review'),  # v32: done-unreviewed, not STATS 0
                 'branch_commits_today': branch_commits,
                 'branch_commits_note': 'Local git log on muse/sz-dashboard today (GitHub branch inherits main-repo history; API count unusable)',
                 'reports_today': reports,
                 'reports_today_note': 'HQ.json messages from Ravi (main + dashboard chats) today',
                 'szjobs_commits_today': (nq.get('szjobs_commits_today') or {}).get('ravi') if isinstance(nq, dict) else None}
-    if isinstance(jl, dict) and isinstance(jf, dict) and 'error' not in jf:
+    if isinstance(jl, dict) and 'counts' in jl and isinstance(jf, dict) and 'error' not in jf:
         jl['jobfiles'] = jf
         # v15 (Hadi 17:08 'is it ceremony or fake?'): headline counts = job files (the only state since 15:19),
         # the generated view is kept as view_counts so its lag stays visible
@@ -1329,7 +1494,8 @@ def main():
         jl['drift'] = {'files_total': jf['total'], 'view_total': jl['view_total'],
                        'lag_rows': (jf['total'] or 0) - (jl['view_total'] or 0),
                        'lag_done': (jf['done'] or 0) - (jl['view_counts'].get('done') or 0),
-                       'view_changed': _vc, 'view_age_min': _age}
+                       'view_changed': _vc, 'view_age_min': _age,
+                       'view_stale': (_age is not None and _age > 15)}
     if isinstance(sx, dict) and isinstance(jf, dict) and 'error' not in jf and 'error' not in sx:
         # v20: STATS.csv is a generated view too — it stops sweeping with the ctx
         # loop (17:44: STATS 87 reviewed / 69 effective vs job files 92 / 72).
@@ -1338,14 +1504,39 @@ def main():
                        'stats_effective': sx.get('effective'), 'files_effective': jf.get('effective'),
                        'lag_effective': (jf.get('effective') or 0) - (sx.get('effective') or 0),
                        'stats_changed': (sx.get('source') or {}).get('file_changed')}
+        # v32 SOURCE-ALIVE: STATS.csv unchanged since 22:44 (>30 min) while
+        # job files moved — quality headline read reviewed 316/effective
+        # 235/pending 0 against files 415/313/218 and Ravi panel in the
+        # same snapshot. Headline = job files; STATS kept as stats_*.
+        sx['stats_reviewed'] = sx.get('reviewed'); sx['stats_effective'] = sx.get('effective')
+        sx['stats_pending_review'] = sx.get('pending_review'); sx['stats_rows'] = sx.get('rows')
+        sx['reviewed'] = jf.get('reviewed'); sx['effective'] = jf.get('effective')
+        sx['pending_review'] = jf.get('partial')
+        # rows/other_verdicts must follow the headline source too: leaving
+        # STATS rows (418) under job-file reviewed (446) showed reviewed>rows.
+        sx['rows'] = (jf.get('reviewed') or 0) + (jf.get('partial') or 0)
+        sx['other_verdicts'] = sx['rows'] - sx['reviewed'] - sx['pending_review']
+        sx['reviewed_source'] = 'job files front matter (one live scan); STATS.csv view in stats_*'
+        try:
+            _sa = round((NOW - mtime(C + '/STATS.csv')).total_seconds() / 60)
+        except Exception:
+            _sa = None
+        sx['stats_age_min'] = _sa; sx['stats_stale'] = bool(_sa is not None and _sa > 15)
     if isinstance(jl, dict) and isinstance(sw, dict):
         # v19: ghost_running from jobstats (job files), not the STATS/view
         # running rows — the view keeps finished jobs as RUNNING for hours
         # while the ctx loop times out, so it counted 3 ghosts that were done.
         rn = (sw.get('running_now', []) if isinstance(sw, dict) else [])
         gl = (jf.get('ghost_running') if isinstance(jf, dict) else None)
-        jl['ghost_running'] = len(gl) if isinstance(gl, list) else (None if AGENTS is None else sum(1 for r in rn if r.get('ghost')))
-        jl['ghost_jobs'] = gl if isinstance(gl, list) else None
+        # v33 (L-039): ghost list comes from the jobstats cache (attempt-
+        # throttled) — FIX-ORPHAN-GUARD-ADOPT-2350 read ghost at 00:37
+        # though its file flipped done 00:36. Cross-check every ghost
+        # against the live front-matter scan; done = not a ghost.
+        _jfs = jobfile_status()
+        _gl_live = [g for g in gl if _jfs.get(g) not in ('done', 'done-unreviewed')] if isinstance(gl, list) else None
+        jl['ghost_dropped_done'] = [g for g in gl if g not in _gl_live] if isinstance(gl, list) else None
+        jl['ghost_running'] = len(_gl_live) if isinstance(_gl_live, list) else (None if AGENTS is None else sum(1 for r in rn if r.get('ghost')))
+        jl['ghost_jobs'] = _gl_live
         jl['running_agents_seen'] = None if AGENTS is None else len(AGENTS)
         if isinstance(sw, dict) and sw.get('owners'): jl['owners'] = sw['owners']  # v25: 50/50 split vs unassigned
         # v30: counts.running=0 (no claimed/running job files) read as idle
@@ -1364,9 +1555,38 @@ def main():
         if _ns.get('reviewed'):
             _ns['effective_of_reviewed_pct'] = round(100 * (_ns.get('effective') or 0) / _ns['reviewed'])
         _ns['note'] = 'rows = sampled job list; effective counts reviewed rows only — pending-review is not a score'
+        # v32: branch compare 304 read as '0 commits today' + raw error text;
+        # unavailable is null, never zero.
+        if any(isinstance(b, dict) and b.get('error') for b in (nq.get('branches') or [])):
+            for b in nq['branches']:
+                if b.get('error'):
+                    b['error_raw'] = b['error']; b['error'] = 'check unavailable (reader cap) — not zero'
+            if not nq.get('branch_commits_today'): nq['branch_commits_today'] = None
         if not nq.get('branch_commits_today') and (nq.get('szjobs_commits_today') or {}).get('noema'):
             nq['branch_commits_note'] = 'own branches 0/error today; her work lands on muse/sz-jobs (see szjobs_commits_today)'
-    snap = {'generated_at': NOW.strftime('%Y-%m-%d %H:%M:%S EST'), 'generated_hm': hm(NOW), 'collector_version': VERSION,
+    # v32: shared-lessons board count (Hadi 23:23), one tap deep on page.
+    lessons = {'total': None, 'dashboard_applied': None, 'latest': None}
+    try:
+        _lt = open(P + '/hq/LESSONS.md').read()
+        _ids = re.findall(r'^## (L-\d+)', _lt, re.M)
+        # v33 (L-037/L-040): anchored counts only, and name what is MISSING
+        # (applied 29 of 40 read as progress; the owed 11 were invisible).
+        _heads = list(re.finditer(r'^## (L-\d+)', _lt, re.M))
+        _missing = []
+        for _i, _h in enumerate(_heads):
+            _seg = _lt[_h.start():_heads[_i + 1].start() if _i + 1 < len(_heads) else len(_lt)]
+            if not re.search(r'^\| Dashboard \|', _seg, re.M):
+                _missing.append(_h.group(1))
+        lessons = {'total': len(_ids), 'latest': _ids[-1] if _ids else None,
+                   'dashboard_applied': len(_ids) - len(_missing),
+                   'dashboard_missing': _missing,
+                   'source': {'file': 'plans/hq/LESSONS.md', 'read_at': hm(NOW)}}
+    except Exception:
+        pass
+    if isinstance(jl, dict) and isinstance(jf, dict) and jf.get('statuses'):
+        jl['other_statuses'] = {k: v for k, v in jf['statuses'].items()
+                                if k not in ('done','done-unreviewed','pending','skipped','duplicate','deferred','waiting-context','machine-checked','running','claimed')}
+    snap = {'generated_at': NOW.strftime('%Y-%m-%d %H:%M:%S EST'), 'generated_hm': hm(NOW), 'collector_version': VERSION, 'lessons': lessons,
             'jobs': jl, 'quality': sx, 'beats': bt, 'live': lv, 'activity': ac, 'agents': sp, 'swarms': sw, 'flow': fl, 'lanes': ln, 'stretch': sb, 'noema': nq, 'ravi': ravi, 'origins': og, 'tree': vt,
             'errors': errors, 'recovered': recovered, 'runtime_s': round(_time.time() - T0, 1),
             'panel_times_s': PANEL_TIMES}
@@ -1387,6 +1607,20 @@ def main():
             json.dump(lg, open(LAST_GOOD, 'w'), indent=1)
     except Exception as e:
         errors.append(f'last_good save: {e}')
+    # v34: Noema measured from files; origins row stops saying 'active' on claims.
+    try:
+        ne = noema_effect(); snap['noema_effect'] = ne
+        for _r in (snap.get('origins') or {}).get('rows', []):
+            if _r.get('origin') == 'noema':
+                _r['status'] = 'effective' if ne['effective'] else 'ineffective'
+                _r['status_note'] = f"files: {ne['done_60m']} done in 60 min, {ne['done_total']} done of {ne['owned']} owned; takeover {ne['takeover']}"
+        if isinstance(snap.get('origins'), dict) and not any(r.get('origin') == 'teamwork' for r in snap['origins'].get('rows', [])):
+            _ta = P + '/hq/TEAMWORK_AUDIT.md'
+            _tl = mtime(_ta) if os.path.exists(_ta) else None
+            snap['origins']['rows'].append({'origin': 'teamwork', 'label': 'Teamwork audit', 'last_activity': hm(_tl) if _tl else None,
+                'status': 'active' if _tl and _tl >= NOW - datetime.timedelta(minutes=45) else 'quiet', 'status_note': 'plans/hq/TEAMWORK_AUDIT.md mtime (30-min audit)'})
+    except Exception as e:
+        errors.append(f'noema_effect: {type(e).__name__}: {e}')
     out = OUTDIR + '/snapshot.json'
     json.dump(snap, open(out + '.tmp', 'w'), indent=1); os.replace(out + '.tmp', out)
     with open(OUTDIR + '/collector_runs.log', 'a') as f:
