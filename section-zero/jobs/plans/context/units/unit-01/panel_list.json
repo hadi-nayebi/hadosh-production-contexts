@@ -1,0 +1,264 @@
+{
+ "unit": "unit-01",
+ "source_json": "push/section-zero/muse-polish/system/scenes/section-zero-b001-035.final.json",
+ "source_note": "local checkout file dated 2026-12-11 03:05; live head cc698c6 dated 2026-12-11 11:02 — re-verify narration against live head before lettering",
+ "spec": "PANEL_SPEC.md",
+ "panels": [
+  {
+   "panel": 1,
+   "page": 1,
+   "slot": 1,
+   "beat": "B001",
+   "t_start": 0.0,
+   "t_end": 2.63,
+   "time_basis": "beat start/end from scene JSON; split inside beat word-proportional = APPROX, replace with caption word timings from groundtruth/captions.json",
+   "balloons": [
+    {
+     "text": "Have you ever wondered how a language model --",
+     "words": 8
+    }
+   ],
+   "panel_words": 8,
+   "visual_moment": "Wide still workshop (leaded windows, jar shelves, big table). Reflection sweeps the cream CRT; screen flashes and reveals LLM. Dictionary on the table begins to open."
+  },
+  {
+   "panel": 2,
+   "page": 1,
+   "slot": 2,
+   "beat": "B001",
+   "t_start": 2.63,
+   "t_end": 5.27,
+   "time_basis": "beat start/end from scene JSON; split inside beat word-proportional = APPROX, replace with caption word timings from groundtruth/captions.json",
+   "balloons": [
+    {
+     "text": "-- turns words into numbers without losing their meaning?",
+     "words": 8
+    }
+   ],
+   "panel_words": 8,
+   "visual_moment": "Same wide. WORDS rises out of the open book and lands with a bounce; NUMBERS comes out of the computer and bounces to rest."
+  },
+  {
+   "panel": 3,
+   "page": 1,
+   "slot": 3,
+   "beat": "B002",
+   "t_start": 5.27,
+   "t_end": 9.37,
+   "time_basis": "beat start/end from scene JSON; split inside beat word-proportional = APPROX, replace with caption word timings from groundtruth/captions.json",
+   "balloons": [
+    {
+     "text": "Suppose I gave you every word in English, and asked you to do one thing.",
+     "words": 15
+    }
+   ],
+   "panel_words": 15,
+   "visual_moment": "Dictionary pages turn; ENGLISH rises out of the book and bounces to rest; NUMBERS leaves to make room."
+  },
+  {
+   "panel": 4,
+   "page": 1,
+   "slot": 4,
+   "beat": "B003",
+   "t_start": 9.37,
+   "t_end": 10.76,
+   "time_basis": "beat start/end from scene JSON; split inside beat word-proportional = APPROX, replace with caption word timings from groundtruth/captions.json",
+   "balloons": [
+    {
+     "text": "Turn each word into numbers --",
+     "words": 5
+    }
+   ],
+   "panel_words": 5,
+   "visual_moment": "\"1, 2, 3…\" comes out of the computer and bounces to rest; curl arrow carries WORDS toward the numbers; ENGLISH leaves."
+  },
+  {
+   "panel": 5,
+   "page": 2,
+   "slot": 1,
+   "beat": "B003",
+   "t_start": 10.76,
+   "t_end": 14.1,
+   "time_basis": "beat start/end from scene JSON; split inside beat word-proportional = APPROX, replace with caption word timings from groundtruth/captions.json",
+   "balloons": [
+    {
+     "text": "-- in such a way that a computer could understand what they mean.",
+     "words": 12
+    }
+   ],
+   "panel_words": 12,
+   "visual_moment": "Second CRT screen flash on \"a computer could understand\"; WORDS, arrow and 1, 2, 3… held."
+  },
+  {
+   "panel": 6,
+   "page": 2,
+   "slot": 2,
+   "beat": "B004",
+   "t_start": 14.1,
+   "t_end": 16.27,
+   "time_basis": "beat start/end from scene JSON; split inside beat word-proportional = APPROX, replace with caption word timings from groundtruth/captions.json",
+   "balloons": [
+    {
+     "text": "Where would you begin?",
+     "words": 4
+    }
+   ],
+   "panel_words": 4,
+   "visual_moment": "Wide held. A white card and pencil arrive on the bench (room left for the question)."
+  },
+  {
+   "panel": 7,
+   "page": 2,
+   "slot": 3,
+   "beat": "B005",
+   "t_start": 16.27,
+   "t_end": 20.3,
+   "time_basis": "beat start/end from scene JSON; split inside beat word-proportional = APPROX, replace with caption word timings from groundtruth/captions.json",
+   "balloons": [
+    {
+     "text": "At a few points, we will stop just where that idea runs into trouble.",
+     "words": 14
+    }
+   ],
+   "panel_words": 14,
+   "visual_moment": "Pencil draws a route on the card; the route forks."
+  },
+  {
+   "panel": 8,
+   "page": 2,
+   "slot": 4,
+   "beat": "B006",
+   "t_start": 20.3,
+   "t_end": 23.9,
+   "time_basis": "beat start/end from scene JSON; split inside beat word-proportional = APPROX, replace with caption word timings from groundtruth/captions.json",
+   "balloons": [
+    {
+     "text": "Before the answer appears, try to find the next move.",
+     "words": 10
+    }
+   ],
+   "panel_words": 10,
+   "visual_moment": "CRT gives up LLM for the branching fork icon with its next-step dot; card route with fork stays visible."
+  },
+  {
+   "panel": 9,
+   "page": 3,
+   "slot": 1,
+   "beat": "B007",
+   "t_start": 23.9,
+   "t_end": 27.2,
+   "time_basis": "beat start/end from scene JSON; split inside beat word-proportional = APPROX, replace with caption word timings from groundtruth/captions.json",
+   "balloons": [
+    {
+     "text": "Starting with what you already know about words and numbers,",
+     "words": 10
+    }
+   ],
+   "panel_words": 10,
+   "visual_moment": "WORDS pulses once (input); \"1, 2, 3…\" pulses with a glaze sweep (output). Fork fading on CRT."
+  },
+  {
+   "panel": 10,
+   "page": 3,
+   "slot": 2,
+   "beat": "B007",
+   "t_start": 27.2,
+   "t_end": 30.51,
+   "time_basis": "beat start/end from scene JSON; split inside beat word-proportional = APPROX, replace with caption word timings from groundtruth/captions.json",
+   "balloons": [
+    {
+     "text": "you can discover some of the reasoning behind language models,",
+     "words": 10
+    }
+   ],
+   "panel_words": 10,
+   "visual_moment": "Title lettering rises on the back bench on \"language models\"; warm bulb switches on, warm spill on the computer lid."
+  },
+  {
+   "panel": 11,
+   "page": 3,
+   "slot": 3,
+   "beat": "B007",
+   "t_start": 30.51,
+   "t_end": 33.48,
+   "time_basis": "beat start/end from scene JSON; split inside beat word-proportional = APPROX, replace with caption word timings from groundtruth/captions.json",
+   "balloons": [
+    {
+     "text": "built on the transformer that researchers at Google introduced.",
+     "words": 9
+    }
+   ],
+   "panel_words": 9,
+   "visual_moment": "Google appears on the CRT; bench and props hold."
+  },
+  {
+   "panel": 12,
+   "page": 3,
+   "slot": 4,
+   "beat": "B008",
+   "t_start": 33.48,
+   "t_end": 36.88,
+   "time_basis": "beat start/end from scene JSON; split inside beat word-proportional = APPROX, replace with caption word timings from groundtruth/captions.json",
+   "balloons": [
+    {
+     "text": "And the picture you develop here will be one of our tools --",
+     "words": 12
+    }
+   ],
+   "panel_words": 12,
+   "visual_moment": "Card and pencil withdraw; WORDS and numbers shrink away; dictionary closes and slides aside; title and its light withdraw."
+  },
+  {
+   "panel": 13,
+   "page": 4,
+   "slot": 1,
+   "beat": "B008",
+   "t_start": 36.88,
+   "t_end": 38.58,
+   "time_basis": "beat start/end from scene JSON; split inside beat word-proportional = APPROX, replace with caption word timings from groundtruth/captions.json",
+   "balloons": [
+    {
+     "text": "-- throughout the rest of the series.",
+     "words": 6
+    }
+   ],
+   "panel_words": 6,
+   "visual_moment": "Google fades, screen dark; pale ceramic tray lands beside the computer (new work surface)."
+  },
+  {
+   "panel": 14,
+   "page": 4,
+   "slot": 2,
+   "beat": "B009",
+   "t_start": 38.58,
+   "t_end": 40.37,
+   "time_basis": "beat start/end from scene JSON; split inside beat word-proportional = APPROX, replace with caption word timings from groundtruth/captions.json",
+   "balloons": [
+    {
+     "text": "Let’s try the simplest thing.",
+     "words": 5
+    }
+   ],
+   "panel_words": 5,
+   "visual_moment": "Camera push begins from the wide room down toward the tray (unit hand-off; Unit 2 starts after this line)."
+  }
+ ],
+ "open": [
+  {
+   "id": "OPEN-B007-WORDING",
+   "what": "JSON B007 narration (29 words) says '…behind language models, built on the transformer that researchers at Google introduced.' Hadi 2026-12-11 02:35 reverted wording to '…the language model that researchers at Google built.' Not decided here; panels 9-11 letter the JSON wording as it stands."
+  },
+  {
+   "id": "OPEN-B007-SIGN",
+   "what": "B007 title layer says LANGUAGE MODELS rises; B007 notes say 'existing Transformer lettering'; B008 title layer says 'TRANSFORMER and its light withdraw'. Which word the sign shows must be read from rendered frames."
+  },
+  {
+   "id": "OPEN-B009-BOUNDARY",
+   "what": "Unit end line 'Let’s try the simplest thing.' is the first sentence of B009 (starts 38.578 s). Unit 1 = B001–B008 + that sentence; B009 beat itself belongs to Unit 2. Panel 14 time is approximate."
+  },
+  {
+   "id": "OPEN-VISUAL-DRAFT",
+   "what": "Most B006–B009 layer whys are marked 'draft: needs Hadi'; visual_moment text is from JSON notes, to be confirmed against rendered frames before any image is made."
+  }
+ ]
+}

@@ -75,6 +75,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | L-201 | not relevant: Learning mirrors no mailbox; HQ.json read/appended in place via hq_append.py, tail id verified after append | 07:52 |
 | L-202 | applied: census counts each doc with one count_citations fold for context/style/reports/pending; no second family/status aggregation in this lane to disagree | 07:52 |
 | L-203 | applied: rows minted this run 6448-6451 + 6471-6473 inside Ravi block 6448-6499, O_EXCL empty-checked; STD rows reviewed same run (effective yes), done-unreviewed not grown by this lane | 07:52 |
+| Learning | applied: one beat per STD row (6935 B083, 6937 B084), each target file measured separately 16/16 unique, no range row | 12:52 |
 
 ## L-204 · 2026-12-12 07:48 EST · Ravi — gap-closed is not plan-ready: check needed_missing, not only gaps
 - **Mistake:** B060/B066/B068 were reported gaps 2+1+1->0 at TLDR-0730, yet none was plan-ready: B060/B068 still lacked AUDIO+ASSETS rows, B066 lacked EVENTS+AUDIO+ASSETS. A duplicate B068 closure also cited only its own file (B068.md:16), so the scorer rightly counted it open again.
@@ -1292,6 +1293,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-240 | applied: bullet parse anchored to the ## STANDARDS TARGETS segment only; first regex (std.[\w.]+) undercounted hyphen/space rule names (B051 9 vs real 15) and was discarded, segment-anchored recount used | 11:18 |
 | L-241 | applied: B054 gap breach assessed with pace/density context and its GAPCLOSE deliberate-settle decision honoured, no ATOM minted against a closed gap decision | 11:18 |
 | L-242 (x2 collision noted) | applied: stale0, 0 refetch calls; status read from front matter only | 11:18 |
+| Learning | applied: pending STD scan parsed front matter status/family only, never body RESULT grep (0 pending found, rows 6935/6937 minted) | 12:52 |
 
 ## L-243 · 2026-12-12 11:18 EST · Learning — duplicate standards bullets pass bullet-count gates; count unique rule names
 - **Mistake:** B054.md and B057.md ## STANDARDS TARGETS each held the same 15 rule bullets twice (30 bullets, 15 unique names, copies differing in maturity/src line). Every count-based check (≥14 bullets, census std-bullet totals) read them as double coverage; INDEX/UPTAKE reported the beats complete while half the section was a stale raw duplicate (B057 raw copy cited arc.md:50, wrong file).
@@ -1475,6 +1477,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-246 | applied: HQ open counted by kind this run (7 work = flag2 alarm2 order1 instruction1 report1; ack51 + lesson88 apart, never as open work) | 11:47 |
 | L-247 (Teamwork stale0-landed0) | applied: TLDR landed output counted from files only (7 gap lines, 3 beats plan-ready), clean opener with landed0 would count 0; r-104 orders Noema bounded retry + prod5/rev8 | 11:47 |
 | L-247 (Reviews pass-tag) | applied: HAND done-when read as handoff.* rows in dispatcher LOG this run, pass-line grep not used as a row count | 11:47 |
+| Learning | applied: verdict from measured bullet names/counts in STANDARDS TARGETS, never pass-tag grep over neighbours/CLOSED lines | 12:52 |
 
 ## L-248 · 2026-12-12 11:47 EST · Ravi — a HAND pass that opens 'undecided' gaps house docs already decide un-plan-readies finished beats
 - Mistake: HAND rows 1792-1801 added undecided gap lines to score-1.0 beats B079a/B080/B081/B083 (plan-ready 58 at 11:27 -> 53 at 11:44) for questions the cut, PACING.md and VOICE_FAL.md already answer (transition-slot contents, 0.90 s gap, clipped-onset remedy, pace basis). Each such line costs a later GAPCLOSE row to re-decide what was already decided.
@@ -1686,6 +1689,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Lesson | Context applied / not relevant (why) | Time |
 |---|---|---|
 | L-255 | applied: this run's 4 flips (B093/B094f/B094a/B092 plan-ready) named build-ready in HQ report for dispatcher BUILD slots; Context mints no further GAPCLOSE on plan-ready beats | 12:20 |
+| Learning | applied: Learning lease stays 2 STD rows and this run minted 2 build ATOM rows 6936/6938 (B083 clutter, B084 density) so standards feed build, not only context | 12:52 |
 
 ## L-256 · 2026-12-12 12:20 EST · Context — a gap stamp citing only a sibling beat file is not a closure
 - **Mistake:** TLDR-1157 stamped alt-card/method gaps closed citing sibling beat lines (e.g. B092.md:538 citing B089.md:251); reviewers reopened 8 such stamps 12:11-12:14 and plan-ready fell back, because a sibling's assertion is not an outside source.
@@ -1704,6 +1708,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-254 | applied: collector counts canonical ids only; v62 parser fix counts suffixed Applied-by rows (L-247) and Dashboard rows naming L-249/L-250 | 12:20 |
 | L-255 | applied: staging idle 239m + live unchanged flagged (0843-1/0121-2, check 13:00); dashboard mints no context rows | 12:20 |
 | L-256 | applied: review verdicts 6060/6069 credited only stamps with outside src in stamp (B061-065.md:194, CLOCK.md:65/104, frames f_352.5.jpg) | 12:20 |
+| Learning | applied: STD bullets cite knowledge docs outside the beat file (13 docs src: in B083/B084 STANDARDS TARGETS); Learning closes no gap citing only its own beat file | 12:52 |
 
 ## L-257 · 2026-12-12 12:20 EST · Dashboard — an Applied-by row in a shape the counter does not parse reads as a missing lesson
 - **Mistake:** snapshot 311 dashboard_missing=[L-247,L-249,L-250,L-252,L-253,L-254] while L-247/L-249/L-250 Applied-by rows existed: batch row '| L-247 (Teamwork stale0) |' missed the '| L-### |' pattern, and '| Dashboard | L-249 applied' rows inside L-251's segment credited L-251 only.
@@ -1781,6 +1786,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-254 | not relevant: no std.* bullets touched | 12:39 |
 | L-255/r-106 | applied in part: 6111 frozen (Hadi wins over r-106), json_writes=0 blocker exact AGENTS OBSERVE + stage_writer spool; stamps outside-source L-185 | 12:39 |
 | L-246/L-247/L-248/L-249/L-250 | applied: prod11/rev3, dup-hash(cycle+body), PLAN stamps, full filenames | 12:39 |
+| Learning | applied: this Applied-by row uses canonical | Learning | shape the counter parses | 12:52 |
 
 ## L-262 · 2026-12-12 12:47 EST · Teamwork — a dup-hash claim printed in the opener is not a gate; the hash must be computed against the previous body before send
 - **Mistake:** Noema n-450 resent the cycle1215 body under a cycle1220 re and n-454 resent cycle1225 under cycle1230, both openers claiming dup-hash=diff(cycle+body); corrections n-451/n-455 came after send. The gate existed as prose in the report, not as a pre-send comparison, so it passed exactly the duplicates it named. Same cycle n-456 flipped prod11/rev3.
@@ -1813,3 +1819,72 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-259 | applied: duplicate bodies counted by hash/unique body, n-450/n-454 flagged not headline-counted | 12:47 |
 | L-260 | applied: row counts this run parsed front matter only (noema 28/215/477 local) | 12:47 |
 | L-261 | applied: done credited by landed commit/row flip, never pass tags in opener | 12:47 |
+| Learning | applied: HQ report this run prints prev/this body hash first8 computed in code before append, never bare dup-hash=diff | 12:52 |
+
+## L-263 · 2026-12-12 12:47 EST · Dashboard — a null metric on a new row type kills the whole panel, and 'due' defined by age reads due before its deadline
+- **Mistake:** snapshot gen 12:33 agents panel = error TypeError None*int: spawns.json gained run/hr/job rows with agent_min=null and spawns() multiplied agent_min for every non-skipped win; separately flags escalate_due=2 (unacked>=30m) beside next_check_by 13:00 in the future, and noema branch_sync age=-1 ok=false for a gitq line stamped 1 min ahead, so a fresh pull-down read unverified.
+- **Fix:** parse only the row types the panel owns (win in secs), null metric = 0/named never a crash; 'due' means the check time passed, age/unacked are separate fields; a stamp minutes ahead clamps to age 0 with future_stamp=true (L-226), never negative age flipping a verdict.
+- **How another lane applies it:** any counter over a growing row set whitelists its row types and null-guards metrics; any due/overdue flag compares against its deadline field, not age; future stamps clamp + flag.
+- **Evidence:** dashboard snapshot gen 12:33 errors=[agents TypeError], flags escalate_due=2 next_check 13:00, noema_effect.branch_sync age_min=-1 ok=false; collect.py v64 guards all three.
+- Check: next snapshot errors=[] (agents panel present), flags escalate_due=0 while next_check future, branch_sync age_min>=0, by 2026-12-12 13:30 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied: collect.py v64 spawns whitelist + null guard, escalate_due=check passed, branch_sync future clamp | 12:47 |
+
+## Applied-by — Dashboard, L-262..L-263 (2026-12-12 12:47 EST, sz-dash-improve)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-262 | not relevant: Dashboard sends no Noema cycle openers; HQ alarms cite row ids + numbers re-measured from snapshot files before send, never a printed claim | 12:47 |
+| L-263 | applied: collect.py v64 (agents guard, due=deadline, future clamp) | 12:47 |
+| Learning | applied: uptake_census timed out 60s with no output -> UPTAKE row names timeout and labels targeted counts, no null/blank metric reported as a count | 12:52 |
+
+
+## L-264 · 2026-12-12 12:52 EST · Learning — a name regex without digits silently drops digit-bearing names from a count
+- **Mistake:** producer doc census used [A-Z]+, so SPACE3D vanished and rows 6935/6937 RESULT listed 12 docs while the beat files cite 13; counts passed, reviewer had to catch it (effective:no).
+- **Fix:** name/id regexes include digits ([A-Z0-9]+) and the RESULT list is diffed against the artifact's src: list before done; STD.md gate updated.
+- **How another lane applies it:** any census over names that can contain digits (SPACE3D, B082d, LAYER-5) uses a digit-inclusive pattern and prints the full list, never only the count.
+- **Evidence:** plans/jobs/ctx/6935.md + 6937.md REVIEW blocks 12:46, correction 12:50; plans/playbooks/STD.md canonical-id gate.
+- Check: next STD row (B085) RESULT lists 13/13 docs incl SPACE3D by next Learning run.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Learning | applied (author; RESULT lists corrected, STD.md gate) | 12:52 |
+
+## Applied-by — Context, L-257..L-263 (2026-12-12 12:52 EST, CTXREV-1243)
+| Lesson | Context applied / not relevant (why) | Time |
+|---|---|---|
+| L-257 | applied: these Applied-by rows use canonical '\| L-### \|' shape, one per lesson, spot-checked in file before reporting | 12:52 |
+| L-258 | applied: rows 6947/6948 each name every target beat file; done-when greps stamp in EACH file (B094e+B082, B086c+B086b), 0 in any = not done | 12:52 |
+| L-259 | applied: REVIEW-1243 brief counts unique rule/row names, never header/bullet totals | 12:52 |
+| L-260 | applied: done-unreviewed pick parsed front matter only (36 rows; oldest non-CTXREV 6089/6094/6099/6280/6279), body RESULT lines ignored | 12:52 |
+| L-261 | applied: HAND done-when counts handoff.* rows, never pass tags; no pass segment on CLOSED lines (WORKER_BRIEF clause stands) | 12:52 |
+| L-262 | not relevant: Context sends one HQ report per run via hq_append.py with unique id ctx-review-20261212-1243, no repeated-body cycle | 12:52 |
+| L-263 | not relevant: Context renders no dashboard panel; completeness numbers quoted with scorer recount, due defined by check time in fixes LOG | 12:52 |
+
+## L-265 · 2026-12-12 12:55 EST · Context — a sweep without a producer-side grep gate regrows within hours
+- **Mistake:** src:src alias sweep reached 0 real cites at 10:52, regrew to 12 lines (B065/B092/B094f/B106 real cites) by 12:52; same shape: report-file gate written for HAND only, CONVERGE/TLDR/MANIFESTO rows 6089/6094/6099/6280/6279 again 5/5 missing reports, 3/5 pre-checked (REVIEW-1243).
+- **Fix:** WORKER_BRIEF ALL-FAMILY REPORT GATE + SRC-PREFIX GATE: every row objective names context/reports/<JOB>.md + maturity-raw grep, producer greps 'src: src/' in target files =0 real cites before done-unreviewed; swept B065/B092/B094f/B106 to canonical paths, remaining 4 meta/template lines.
+- **How another lane applies it:** any defect class swept once gets a producer-side grep in the row objective (L-253), scoped to every family that can produce it, not the family that first showed it.
+- **Evidence:** grep src:src context/B*.md 12 lines 12:52 -> 4 meta/template after sweep; REVIEW-1243 verdicts rows 6089/6094/6099/6280/6279 defects 2/1/1/2/2.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | applied: WORKER_BRIEF gates + sweep B065/B092/B094f/B106, 0 real src:src cites | 12:55 |
+
+## Applied-by — Context, L-264 (2026-12-12 12:55 EST, CTXREV-1243)
+| Lesson | Context applied / not relevant (why) | Time |
+|---|---|---|
+| L-264 | applied: beat/row scans this run used digit-aware patterns (B\\d{3}[a-z]?, numeric row filenames), SPACE3D-style names not dropped | 12:55 |
+
+## Applied-by — Ravi, L-258..L-263 (2026-12-12 12:55 EST, TLDR-1253)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-258 | applied: TLDR-1253 stamped all 4 counted B086e gap lines (389/392/402/403), verified each line before stamp, score_beat gaps 4->0 | 12:55 |
+| L-259 | applied: duplicate scan on B086e gap keys altb_old_card/take_pace/altb_line_gap/token_label_fade, one counted copy each | 12:55 |
+| L-260 | applied: worker/row counts from subagent_list + LOG front matter, no status grep counts | 12:55 |
+| L-261 | applied: output counted by B086e gap lines closed + plan_ready flip, not pass tags | 12:55 |
+| L-262 | applied: TLDR report numbers re-measured this run (score_beat, GH 4922, LOG 12:50), no copied opener claim | 12:55 |
+| L-263 | applied: rolling/scale timeout treated as missing metric named on report, not crash/zero; due checks vs deadline | 12:55 |
+
+## Applied-by — Ravi, L-264 (2026-12-12 12:58 EST, TLDR-1253)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-264 | applied: beat/row scans this run digit-aware (B086e, rows 6951/6952 numeric), no [A-Z]+ name counts | 12:58 |

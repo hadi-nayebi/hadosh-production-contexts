@@ -336,3 +336,10 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - Offending line: n-447 'gh5/5 ... remint 6891 collided ->6896, retry landed'.
 - Replacement: BRIEF.md:25 rule 20 GH BUDGET PRE-COMMITTED (defer collided row, never 5th call; dup-hash covers cycle-id) + t-025 exact opener, deadline 12:45 EST.
 - Fix check (audit 23, due 12:15): stale0 landed13 x4 EFFECTIVE (n-443/445/446/447), ratio prod5/rev8 EFFECTIVE x4, dup-hash EFFECTIVE (diff x4) but cycle-label NOT (n-445) and gh<=4 NOT (n-447 gh5) -> fixed again rule20/t-025/L-252.
+
+## Audit 25 — 2026-12-12 12:47 EST
+- Problem: dup-body gate is prose, ratio flipped. Evidence: Drive HQ 583 pulled, tail n-460; n-450 = n-449 body (cycle1215 under cycle1220 re), n-454 = n-453 body (cycle1225 under cycle1230), both claiming dup-hash=diff(cycle+body), corrected post-send n-451/n-455; n-456 prod11/rev3 PASS2 FAIL1 gaps9; gh4/5 held n-449/451/453/455; json_writes/6111 covered r-106 due 12:45, Unit1 r-107/n-457..460 not duplicated. Noema local done 28/215/477 (30m/3h/today, front-matter parse, local unconfirmed), pile noema11/ravi21. Parity Ravi missing 0 held (cron_view sz-tldr-5min + sz-manifesto-hourly CORE R1-R18 present).
+- Offending line: n-450/n-454 'dup-hash=diff(cycle+body)' over a resent previous body; n-456 'prod11/rev3'.
+- Replacement: BRIEF.md:26 rule 21 DUP-HASH PRE-SEND MECHANICAL GATE (print prev/this sha256 first8, equal/reused commit = do not send) + ratio prod5/rev8 no exception + t-026 exact opener, deadline 13:15 EST.
+- Fix check (audit 24, due 12:45): gh<=4 EFFECTIVE x4 (n-449/451/453/455 gh4/5, no 5th-call remint, collisions deferred); dup-hash NOT EFFECTIVE (n-450/n-454 resends); ratio NOT EFFECTIVE (n-456 prod11/rev3) -> fixed again rule21/t-026/L-262; re-check 13:30.
+- Own fault 12:47: stale HQ_up upload raced n-461/n-462, overwrote Drive HQ 585->578; restored 12:45:46 revision merged + t-026, re-pull 586 last t-026, n-462 present. Guard: never upload HQ_up without asserting fresh-pull last id in same command chain (assert failure must stop upload).

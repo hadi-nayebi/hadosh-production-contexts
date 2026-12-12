@@ -1,0 +1,6131 @@
+{
+ "window": [
+  0,
+  46.2
+ ],
+ "source_note": "resolved from local work/alt-wt (root = staging root; fragments b001-005.json blob 31f27ca = staging = live-unchanged, b006-010.json blob f67dce6 = pre-ATOM, see REPORT)",
+ "events": [
+  {
+   "id": "flash1-bezel-spill",
+   "type": "image",
+   "asset": "crt-bezel-spill",
+   "visible_scene": [
+    1.067,
+    1.9
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/8/children/0/children/0/tracks/opacity",
+   "scene_start": 1.067,
+   "scene_end": 1.9,
+   "scene_peak": 1.34,
+   "local_start": 1.265,
+   "local_end": 2.1014,
+   "local_peak": 1.5398,
+   "frm": 0,
+   "to": 0,
+   "min": 0,
+   "max": 0.93,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 6
+  },
+  {
+   "id": "flash1-glow",
+   "type": "image",
+   "asset": "crt-phosphor",
+   "visible_scene": [
+    1.067,
+    1.9
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/8/children/1/children/0/tracks/opacity",
+   "scene_start": 1.067,
+   "scene_end": 1.9,
+   "scene_peak": 1.33,
+   "local_start": 1.265,
+   "local_end": 2.1014,
+   "local_peak": 1.5279,
+   "frm": 0,
+   "to": 0,
+   "min": 0,
+   "max": 0.56,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 6
+  },
+  {
+   "id": "flash1-glare",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    1.09,
+    1.757
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/8/children/2/children/0/tracks/opacity",
+   "scene_start": 1.09,
+   "scene_end": 1.757,
+   "scene_peak": 1.307,
+   "local_start": 1.2889,
+   "local_end": 1.9581,
+   "local_peak": 1.504,
+   "frm": 0,
+   "to": 0,
+   "min": 0,
+   "max": 0.76,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 6
+  },
+  {
+   "id": "crt-llm",
+   "type": "image",
+   "asset": "crt-llm",
+   "visible_scene": [
+    0.0,
+    46.2
+   ],
+   "prop": "revealRight",
+   "json_path": "/root/children/0/children/7/children/0/children/0/tracks/revealRight",
+   "scene_start": 1.2,
+   "scene_end": 1.66,
+   "scene_peak": null,
+   "local_start": 1.2,
+   "local_end": 1.66,
+   "local_peak": null,
+   "frm": 0,
+   "to": 1,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default",
+    "linear"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "crt-llm",
+   "type": "image",
+   "asset": "crt-llm",
+   "visible_scene": [
+    0.0,
+    46.2
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/7/children/0/children/0/tracks/opacity",
+   "scene_start": 1.2,
+   "scene_end": 22.5,
+   "scene_peak": null,
+   "local_start": 1.2,
+   "local_end": 21.9333,
+   "local_peak": null,
+   "frm": 0.85,
+   "to": 0,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 4
+  },
+  {
+   "id": "screen-wakes",
+   "type": "image",
+   "asset": "pc29",
+   "visible_scene": [
+    0.0,
+    23.897
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/4/children/6/tracks/opacity",
+   "scene_start": 1.267,
+   "scene_end": 1.697,
+   "scene_peak": null,
+   "local_start": 1.265,
+   "local_end": 1.6952,
+   "local_peak": null,
+   "frm": 0,
+   "to": 1,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "words-dot",
+   "type": "image",
+   "asset": "words-seed-dark",
+   "visible_scene": [
+    1.723,
+    1.807
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/10/children/2/tracks/opacity",
+   "scene_start": 1.723,
+   "scene_end": 1.807,
+   "scene_peak": null,
+   "local_start": 2.205,
+   "local_end": 2.3439,
+   "local_peak": null,
+   "frm": 1,
+   "to": 0,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default",
+    "smooth"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "words-label",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    1.723,
+    23.897
+   ],
+   "prop": "x",
+   "json_path": "/root/children/0/children/10/children/1/tracks/x",
+   "scene_start": 1.723,
+   "scene_end": 2.3,
+   "scene_peak": null,
+   "local_start": 2.205,
+   "local_end": 2.9,
+   "local_peak": null,
+   "frm": 389.5,
+   "to": 290.5,
+   "min": 290.5,
+   "max": 389.5,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 21
+  },
+  {
+   "id": "words-label",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    1.723,
+    23.897
+   ],
+   "prop": "y.base",
+   "json_path": "/root/children/0/children/10/children/1/tracks/y/base",
+   "scene_start": 1.723,
+   "scene_end": 2.3,
+   "scene_peak": null,
+   "local_start": 2.205,
+   "local_end": 2.9,
+   "local_peak": null,
+   "frm": 362,
+   "to": 475,
+   "min": 334,
+   "max": 475,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 22
+  },
+  {
+   "id": "words-label",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    1.723,
+    23.897
+   ],
+   "prop": "scale",
+   "json_path": "/root/children/0/children/10/children/1/tracks/scale",
+   "scene_start": 1.723,
+   "scene_end": 2.33,
+   "scene_peak": null,
+   "local_start": 2.205,
+   "local_end": 2.9097,
+   "local_peak": null,
+   "frm": 0.01,
+   "to": 1,
+   "min": 0.01,
+   "max": 1,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 22
+  },
+  {
+   "id": "words-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    1.723,
+    23.897
+   ],
+   "prop": "x",
+   "json_path": "/root/children/0/children/10/children/0/tracks/x",
+   "scene_start": 1.723,
+   "scene_end": 2.3,
+   "scene_peak": null,
+   "local_start": 2.205,
+   "local_end": 2.9,
+   "local_peak": null,
+   "frm": 395.17,
+   "to": 296.17,
+   "min": 296.17,
+   "max": 395.17,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 21
+  },
+  {
+   "id": "words-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    1.723,
+    23.897
+   ],
+   "prop": "y",
+   "json_path": "/root/children/0/children/10/children/0/tracks/y",
+   "scene_start": 1.723,
+   "scene_end": 2.3,
+   "scene_peak": null,
+   "local_start": 2.205,
+   "local_end": 2.9,
+   "local_peak": null,
+   "frm": 539.885,
+   "to": 531.115,
+   "min": 531.115,
+   "max": 539.885,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "words-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    1.723,
+    23.897
+   ],
+   "prop": "opacity.base",
+   "json_path": "/root/children/0/children/10/children/0/tracks/opacity/base",
+   "scene_start": 1.723,
+   "scene_end": 2.33,
+   "scene_peak": null,
+   "local_start": 2.205,
+   "local_end": 2.9097,
+   "local_peak": null,
+   "frm": 0,
+   "to": 0.7,
+   "min": 0,
+   "max": 0.7,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 16
+  },
+  {
+   "id": "words-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    1.723,
+    23.897
+   ],
+   "prop": "scale.base",
+   "json_path": "/root/children/0/children/10/children/0/tracks/scale/base",
+   "scene_start": 1.723,
+   "scene_end": 2.33,
+   "scene_peak": null,
+   "local_start": 2.205,
+   "local_end": 2.9097,
+   "local_peak": null,
+   "frm": 0.0098,
+   "to": 0.98,
+   "min": 0.0098,
+   "max": 0.98,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 22
+  },
+  {
+   "id": "words-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    1.723,
+    23.897
+   ],
+   "prop": "blur",
+   "json_path": "/root/children/0/children/10/children/0/tracks/blur",
+   "scene_start": 1.723,
+   "scene_end": 2.737,
+   "scene_peak": null,
+   "local_start": 2.205,
+   "local_end": 3.03,
+   "local_peak": null,
+   "frm": 1,
+   "to": 0,
+   "min": 0,
+   "max": 7.5,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 3
+  },
+  {
+   "id": "numbers-label",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    2.473,
+    9.42
+   ],
+   "prop": "x",
+   "json_path": "/root/children/0/children/11/children/1/tracks/x",
+   "scene_start": 2.473,
+   "scene_end": 2.933,
+   "scene_peak": null,
+   "local_start": 2.865,
+   "local_end": 3.4,
+   "local_peak": null,
+   "frm": 831.1395,
+   "to": 569.5,
+   "min": 569.5,
+   "max": 831.1395,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 18
+  },
+  {
+   "id": "numbers-label",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    2.473,
+    9.42
+   ],
+   "prop": "y.base",
+   "json_path": "/root/children/0/children/11/children/1/tracks/y/base",
+   "scene_start": 2.473,
+   "scene_end": 2.933,
+   "scene_peak": null,
+   "local_start": 2.865,
+   "local_end": 3.4,
+   "local_peak": null,
+   "frm": 296.0826,
+   "to": 380,
+   "min": 276,
+   "max": 380,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 17
+  },
+  {
+   "id": "numbers-label",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    2.473,
+    9.42
+   ],
+   "prop": "scale",
+   "json_path": "/root/children/0/children/11/children/1/tracks/scale",
+   "scene_start": 2.473,
+   "scene_end": 6.14,
+   "scene_peak": null,
+   "local_start": 2.865,
+   "local_end": 5.7711,
+   "local_peak": null,
+   "frm": 0.009,
+   "to": 0.04,
+   "min": 0.009,
+   "max": 1,
+   "eases": [
+    "default",
+    "linear"
+   ],
+   "n_keys": 27
+  },
+  {
+   "id": "numbers-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    2.473,
+    9.42
+   ],
+   "prop": "x",
+   "json_path": "/root/children/0/children/11/children/0/tracks/x",
+   "scene_start": 2.473,
+   "scene_end": 2.933,
+   "scene_peak": null,
+   "local_start": 2.865,
+   "local_end": 3.4,
+   "local_peak": null,
+   "frm": 838.1295,
+   "to": 576.49,
+   "min": 576.49,
+   "max": 838.1295,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 18
+  },
+  {
+   "id": "numbers-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    2.473,
+    9.42
+   ],
+   "prop": "y",
+   "json_path": "/root/children/0/children/11/children/0/tracks/y",
+   "scene_start": 2.473,
+   "scene_end": 2.933,
+   "scene_peak": null,
+   "local_start": 2.865,
+   "local_end": 3.4,
+   "local_peak": null,
+   "frm": 449.1826,
+   "to": 443.1,
+   "min": 443.1,
+   "max": 449.1826,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "numbers-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    2.473,
+    9.42
+   ],
+   "prop": "opacity.base",
+   "json_path": "/root/children/0/children/11/children/0/tracks/opacity/base",
+   "scene_start": 2.473,
+   "scene_end": 6.14,
+   "scene_peak": 2.937,
+   "local_start": 2.865,
+   "local_end": 5.7711,
+   "local_peak": 3.4015,
+   "frm": 0,
+   "to": 0,
+   "min": 0,
+   "max": 0.7,
+   "eases": [
+    "default",
+    "linear"
+   ],
+   "n_keys": 27
+  },
+  {
+   "id": "numbers-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    2.473,
+    9.42
+   ],
+   "prop": "scale.base",
+   "json_path": "/root/children/0/children/11/children/0/tracks/scale/base",
+   "scene_start": 2.473,
+   "scene_end": 2.937,
+   "scene_peak": null,
+   "local_start": 2.865,
+   "local_end": 3.4015,
+   "local_peak": null,
+   "frm": 0.0088,
+   "to": 0.98,
+   "min": 0.0088,
+   "max": 0.98,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 25
+  },
+  {
+   "id": "numbers-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    2.473,
+    9.42
+   ],
+   "prop": "blur",
+   "json_path": "/root/children/0/children/11/children/0/tracks/blur",
+   "scene_start": 2.473,
+   "scene_end": 3.183,
+   "scene_peak": null,
+   "local_start": 2.865,
+   "local_end": 3.6,
+   "local_peak": null,
+   "frm": 1,
+   "to": 0,
+   "min": 0,
+   "max": 7.5,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 3
+  },
+  {
+   "id": "numbers-dot",
+   "type": "image",
+   "asset": "numbers-seed",
+   "visible_scene": [
+    2.473,
+    2.547
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/11/children/2/children/0/tracks/opacity",
+   "scene_start": 2.513,
+   "scene_end": 2.547,
+   "scene_peak": null,
+   "local_start": 2.9097,
+   "local_end": 2.9544,
+   "local_peak": null,
+   "frm": 1,
+   "to": 0,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 3
+  },
+  {
+   "id": "numbers-label",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    2.473,
+    9.42
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/11/children/1/tracks/opacity",
+   "scene_start": 5.437,
+   "scene_end": 6.14,
+   "scene_peak": null,
+   "local_start": 5.4178,
+   "local_end": 5.7711,
+   "local_peak": null,
+   "frm": 1,
+   "to": 0,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 3
+  },
+  {
+   "id": "turning-page-1",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    5.74,
+    6.387
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/9/children/2/tracks/opacity",
+   "scene_start": 5.74,
+   "scene_end": 6.387,
+   "scene_peak": 5.817,
+   "local_start": 5.7711,
+   "local_end": 6.2717,
+   "local_peak": 5.83,
+   "frm": 0,
+   "to": 0,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 4
+  },
+  {
+   "id": "turning-page-2",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    6.16,
+    6.767
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/9/children/3/tracks/opacity",
+   "scene_start": 6.16,
+   "scene_end": 6.767,
+   "scene_peak": 6.237,
+   "local_start": 6.095,
+   "local_end": 6.5661,
+   "local_peak": 6.1539,
+   "frm": 0,
+   "to": 0,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 4
+  },
+  {
+   "id": "english-label",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    6.267,
+    14.567
+   ],
+   "prop": "x",
+   "json_path": "/root/children/0/children/12/children/2/tracks/x",
+   "scene_start": 6.267,
+   "scene_end": 7.0,
+   "scene_peak": null,
+   "local_start": 6.89,
+   "local_end": 7.5667,
+   "local_peak": null,
+   "frm": 372,
+   "to": 559.0,
+   "min": 372,
+   "max": 559.0,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 24
+  },
+  {
+   "id": "english-label",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    6.267,
+    14.567
+   ],
+   "prop": "y.base",
+   "json_path": "/root/children/0/children/12/children/2/tracks/y/base",
+   "scene_start": 6.267,
+   "scene_end": 7.0,
+   "scene_peak": null,
+   "local_start": 6.89,
+   "local_end": 7.5667,
+   "local_peak": null,
+   "frm": 353,
+   "to": 471.0,
+   "min": 317.393369,
+   "max": 471.0,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 24
+  },
+  {
+   "id": "english-label",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    6.267,
+    14.567
+   ],
+   "prop": "scale",
+   "json_path": "/root/children/0/children/12/children/2/tracks/scale",
+   "scene_start": 6.267,
+   "scene_end": 9.99,
+   "scene_peak": null,
+   "local_start": 6.89,
+   "local_end": 10.0835,
+   "local_peak": null,
+   "frm": 0.015,
+   "to": 0.045,
+   "min": 0.015,
+   "max": 1.0,
+   "eases": [
+    "default",
+    "linear"
+   ],
+   "n_keys": 26
+  },
+  {
+   "id": "english-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    6.267,
+    9.28
+   ],
+   "prop": "x",
+   "json_path": "/root/children/0/children/12/children/0/tracks/x",
+   "scene_start": 6.267,
+   "scene_end": 7.0,
+   "scene_peak": null,
+   "local_start": 6.89,
+   "local_end": 7.5667,
+   "local_peak": null,
+   "frm": 353.69,
+   "to": 540.69,
+   "min": 353.69,
+   "max": 540.69,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 22
+  },
+  {
+   "id": "english-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    6.267,
+    9.28
+   ],
+   "prop": "y",
+   "json_path": "/root/children/0/children/12/children/0/tracks/y",
+   "scene_start": 6.267,
+   "scene_end": 7.0,
+   "scene_peak": null,
+   "local_start": 6.89,
+   "local_end": 7.5667,
+   "local_peak": null,
+   "frm": 569.16,
+   "to": 533.84,
+   "min": 533.84,
+   "max": 569.16,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "english-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    6.267,
+    9.28
+   ],
+   "prop": "opacity.base",
+   "json_path": "/root/children/0/children/12/children/0/tracks/opacity/base",
+   "scene_start": 6.267,
+   "scene_end": 6.99,
+   "scene_peak": null,
+   "local_start": 6.89,
+   "local_end": 7.5554,
+   "local_peak": null,
+   "frm": 0,
+   "to": 0.57,
+   "min": 0,
+   "max": 0.57,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 4
+  },
+  {
+   "id": "english-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    6.267,
+    9.28
+   ],
+   "prop": "blur",
+   "json_path": "/root/children/0/children/12/children/0/tracks/blur",
+   "scene_start": 6.267,
+   "scene_end": 7.083,
+   "scene_peak": null,
+   "local_start": 6.89,
+   "local_end": 7.65,
+   "local_peak": null,
+   "frm": 1,
+   "to": 0,
+   "min": 0,
+   "max": 7.5,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 3
+  },
+  {
+   "id": "english-shadow-silhouette",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    6.267,
+    9.28
+   ],
+   "prop": "scale.base",
+   "json_path": "/root/children/0/children/12/children/0/children/0/tracks/scale/base",
+   "scene_start": 6.267,
+   "scene_end": 6.99,
+   "scene_peak": null,
+   "local_start": 6.89,
+   "local_end": 7.5554,
+   "local_peak": null,
+   "frm": 0.015,
+   "to": 1.0,
+   "min": 0.015,
+   "max": 1.0,
+   "eases": [
+    "default",
+    "linear"
+   ],
+   "n_keys": 24
+  },
+  {
+   "id": "turning-page-3",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    6.58,
+    7.187
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/9/children/4/tracks/opacity",
+   "scene_start": 6.58,
+   "scene_end": 7.187,
+   "scene_peak": 6.657,
+   "local_start": 6.4189,
+   "local_end": 6.89,
+   "local_peak": 6.4778,
+   "frm": 0,
+   "to": 0,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 4
+  },
+  {
+   "id": "english-label",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    6.267,
+    14.567
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/12/children/2/tracks/opacity",
+   "scene_start": 9.597,
+   "scene_end": 9.99,
+   "scene_peak": null,
+   "local_start": 9.6424,
+   "local_end": 10.0835,
+   "local_peak": null,
+   "frm": 1,
+   "to": 0,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 3
+  },
+  {
+   "id": "english-shadow-held",
+   "type": "image",
+   "asset": "english0",
+   "visible_scene": [
+    9.283,
+    14.567
+   ],
+   "prop": "scale",
+   "json_path": "/root/children/0/children/12/children/1/tracks/scale",
+   "scene_start": 9.597,
+   "scene_end": 9.99,
+   "scene_peak": null,
+   "local_start": 9.6424,
+   "local_end": 10.0835,
+   "local_peak": null,
+   "frm": 1,
+   "to": 0.045,
+   "min": 0.045,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 3
+  },
+  {
+   "id": "english-shadow-held",
+   "type": "image",
+   "asset": "english0",
+   "visible_scene": [
+    9.283,
+    14.567
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/12/children/1/tracks/opacity",
+   "scene_start": 9.597,
+   "scene_end": 9.99,
+   "scene_peak": null,
+   "local_start": 9.6424,
+   "local_end": 10.0835,
+   "local_peak": null,
+   "frm": 0.57,
+   "to": 0,
+   "min": 0,
+   "max": 0.57,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 3
+  },
+  {
+   "id": "count-label",
+   "type": "atlas",
+   "asset": "second-numbers",
+   "visible_scene": [
+    9.6,
+    23.897
+   ],
+   "prop": "x",
+   "json_path": "/root/children/0/children/13/children/1/tracks/x",
+   "scene_start": 9.6,
+   "scene_end": 10.4,
+   "scene_peak": null,
+   "local_start": 10.3317,
+   "local_end": 11.2,
+   "local_peak": null,
+   "frm": 831.1395,
+   "to": 566.5,
+   "min": 566.5,
+   "max": 831.1395,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 28
+  },
+  {
+   "id": "count-label",
+   "type": "atlas",
+   "asset": "second-numbers",
+   "visible_scene": [
+    9.6,
+    23.897
+   ],
+   "prop": "y.base",
+   "json_path": "/root/children/0/children/13/children/1/tracks/y/base",
+   "scene_start": 9.6,
+   "scene_end": 10.4,
+   "scene_peak": null,
+   "local_start": 10.3317,
+   "local_end": 11.2,
+   "local_peak": null,
+   "frm": 296.0826,
+   "to": 379,
+   "min": 271,
+   "max": 379,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 24
+  },
+  {
+   "id": "count-label",
+   "type": "atlas",
+   "asset": "second-numbers",
+   "visible_scene": [
+    9.6,
+    23.897
+   ],
+   "prop": "scale",
+   "json_path": "/root/children/0/children/13/children/1/tracks/scale",
+   "scene_start": 9.6,
+   "scene_end": 10.38,
+   "scene_peak": null,
+   "local_start": 10.3317,
+   "local_end": 11.1786,
+   "local_peak": null,
+   "frm": 0.009,
+   "to": 1,
+   "min": 0.009,
+   "max": 1,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 25
+  },
+  {
+   "id": "count-label",
+   "type": "atlas",
+   "asset": "second-numbers",
+   "visible_scene": [
+    9.6,
+    23.897
+   ],
+   "prop": "pose",
+   "json_path": "/root/children/0/children/13/children/1/tracks/pose",
+   "scene_start": 9.6,
+   "scene_end": 10.45,
+   "scene_peak": null,
+   "local_start": 10.3317,
+   "local_end": 11.2492,
+   "local_peak": null,
+   "frm": 0,
+   "to": 20,
+   "min": 0,
+   "max": 20,
+   "eases": [
+    "hold"
+   ],
+   "n_keys": 21
+  },
+  {
+   "id": "count-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    9.6,
+    23.897
+   ],
+   "prop": "x",
+   "json_path": "/root/children/0/children/13/children/0/tracks/x",
+   "scene_start": 9.6,
+   "scene_end": 10.4,
+   "scene_peak": null,
+   "local_start": 10.3317,
+   "local_end": 11.2,
+   "local_peak": null,
+   "frm": 838.1295,
+   "to": 573.49,
+   "min": 573.49,
+   "max": 838.1295,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 28
+  },
+  {
+   "id": "count-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    9.6,
+    23.897
+   ],
+   "prop": "y",
+   "json_path": "/root/children/0/children/13/children/0/tracks/y",
+   "scene_start": 9.6,
+   "scene_end": 10.4,
+   "scene_peak": null,
+   "local_start": 10.3317,
+   "local_end": 11.2,
+   "local_peak": null,
+   "frm": 449.1826,
+   "to": 442.1,
+   "min": 442.1,
+   "max": 449.1826,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "count-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    9.6,
+    23.897
+   ],
+   "prop": "opacity.base",
+   "json_path": "/root/children/0/children/13/children/0/tracks/opacity/base",
+   "scene_start": 9.6,
+   "scene_end": 10.417,
+   "scene_peak": null,
+   "local_start": 10.3317,
+   "local_end": 11.2139,
+   "local_peak": null,
+   "frm": 0,
+   "to": 0.6909,
+   "min": 0,
+   "max": 0.7,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 25
+  },
+  {
+   "id": "count-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    9.6,
+    23.897
+   ],
+   "prop": "scale.base",
+   "json_path": "/root/children/0/children/13/children/0/tracks/scale/base",
+   "scene_start": 9.6,
+   "scene_end": 10.38,
+   "scene_peak": null,
+   "local_start": 10.3317,
+   "local_end": 11.1786,
+   "local_peak": null,
+   "frm": 0.0088,
+   "to": 0.98,
+   "min": 0.0088,
+   "max": 0.98,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 25
+  },
+  {
+   "id": "count-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    9.6,
+    23.897
+   ],
+   "prop": "blur",
+   "json_path": "/root/children/0/children/13/children/0/tracks/blur",
+   "scene_start": 9.6,
+   "scene_end": 10.683,
+   "scene_peak": null,
+   "local_start": 10.3317,
+   "local_end": 11.4667,
+   "local_peak": null,
+   "frm": 1,
+   "to": 0,
+   "min": 0,
+   "max": 7.5,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 3
+  },
+  {
+   "id": "count-shadow-silhouette",
+   "type": "atlas",
+   "asset": "second-numbers",
+   "visible_scene": [
+    9.6,
+    23.897
+   ],
+   "prop": "pose",
+   "json_path": "/root/children/0/children/13/children/0/children/0/tracks/pose",
+   "scene_start": 9.6,
+   "scene_end": 10.45,
+   "scene_peak": null,
+   "local_start": 10.3317,
+   "local_end": 11.2492,
+   "local_peak": null,
+   "frm": 0,
+   "to": 20,
+   "min": 0,
+   "max": 20,
+   "eases": [
+    "hold"
+   ],
+   "n_keys": 21
+  },
+  {
+   "id": "curl-arrow",
+   "type": "atlas",
+   "asset": "curl-arrow",
+   "visible_scene": [
+    9.603,
+    11.6
+   ],
+   "prop": "pose",
+   "json_path": "/root/children/0/children/14/children/0/tracks/pose",
+   "scene_start": 9.603,
+   "scene_end": 10.4,
+   "scene_peak": null,
+   "local_start": 9.6,
+   "local_end": 10.4,
+   "local_peak": null,
+   "frm": 0,
+   "to": 31,
+   "min": 0,
+   "max": 31,
+   "eases": [
+    "default",
+    "linear",
+    "smooth"
+   ],
+   "n_keys": 6
+  },
+  {
+   "id": "count-dot",
+   "type": "image",
+   "asset": "numbers-seed",
+   "visible_scene": [
+    9.6,
+    9.71
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/13/children/2/children/0/tracks/opacity",
+   "scene_start": 9.657,
+   "scene_end": 9.71,
+   "scene_peak": null,
+   "local_start": 10.4022,
+   "local_end": 10.4728,
+   "local_peak": null,
+   "frm": 1,
+   "to": 0,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 3
+  },
+  {
+   "id": "curl-arrow",
+   "type": "atlas",
+   "asset": "curl-arrow",
+   "visible_scene": [
+    9.603,
+    11.6
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/14/children/0/tracks/opacity",
+   "scene_start": 11.0,
+   "scene_end": 11.5,
+   "scene_peak": null,
+   "local_start": 11,
+   "local_end": 11.5,
+   "local_peak": null,
+   "frm": 1,
+   "to": 0,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "flash2-bezel-spill",
+   "type": "image",
+   "asset": "crt-bezel-spill",
+   "visible_scene": [
+    12.153,
+    12.63
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/8/children/3/children/0/tracks/opacity",
+   "scene_start": 12.153,
+   "scene_end": 12.63,
+   "scene_peak": 12.317,
+   "local_start": 12.1526,
+   "local_end": 12.6331,
+   "local_peak": 12.3142,
+   "frm": 0,
+   "to": 0,
+   "min": 0,
+   "max": 0.744,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 6
+  },
+  {
+   "id": "flash2-glow",
+   "type": "image",
+   "asset": "crt-phosphor",
+   "visible_scene": [
+    12.153,
+    12.63
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/8/children/4/children/0/tracks/opacity",
+   "scene_start": 12.153,
+   "scene_end": 12.63,
+   "scene_peak": 12.31,
+   "local_start": 12.1526,
+   "local_end": 12.6331,
+   "local_peak": 12.3074,
+   "frm": 0,
+   "to": 0,
+   "min": 0,
+   "max": 0.448,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 6
+  },
+  {
+   "id": "flash2-glare",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    12.173,
+    12.55
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/8/children/5/children/0/tracks/opacity",
+   "scene_start": 12.173,
+   "scene_end": 12.55,
+   "scene_peak": 12.297,
+   "local_start": 12.1717,
+   "local_end": 12.5517,
+   "local_peak": 12.2938,
+   "frm": 0,
+   "to": 0,
+   "min": 0,
+   "max": 0.608,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 6
+  },
+  {
+   "id": "card",
+   "type": "atlas",
+   "asset": "workshop-card",
+   "visible_scene": [
+    14.71,
+    15.147
+   ],
+   "prop": "pose",
+   "json_path": "/root/children/0/children/15/children/0/children/0/children/1/tracks/pose",
+   "scene_start": 14.71,
+   "scene_end": 14.963,
+   "scene_peak": null,
+   "local_start": 14.71,
+   "local_end": 14.962,
+   "local_peak": null,
+   "frm": 0,
+   "to": 9,
+   "min": 0,
+   "max": 9,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 10
+  },
+  {
+   "id": "card",
+   "type": "atlas",
+   "asset": "workshop-card",
+   "visible_scene": [
+    14.71,
+    15.147
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/15/children/0/children/0/children/1/tracks/opacity",
+   "scene_start": 14.71,
+   "scene_end": 15.01,
+   "scene_peak": null,
+   "local_start": 14.71,
+   "local_end": 15.01,
+   "local_peak": null,
+   "frm": 0,
+   "to": 1,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default",
+    "smooth"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "paper-contact",
+   "type": "atlas",
+   "asset": "polish-stock-shadow",
+   "visible_scene": [
+    14.71,
+    15.147
+   ],
+   "prop": "pose",
+   "json_path": "/root/children/0/children/15/children/0/children/0/children/0/tracks/pose",
+   "scene_start": 14.71,
+   "scene_end": 14.963,
+   "scene_peak": null,
+   "local_start": 14.71,
+   "local_end": 14.962,
+   "local_peak": null,
+   "frm": 0,
+   "to": 9,
+   "min": 0,
+   "max": 9,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 10
+  },
+  {
+   "id": "paper-contact",
+   "type": "atlas",
+   "asset": "polish-stock-shadow",
+   "visible_scene": [
+    14.71,
+    15.147
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/15/children/0/children/0/children/0/tracks/opacity",
+   "scene_start": 14.71,
+   "scene_end": 15.01,
+   "scene_peak": null,
+   "local_start": 14.71,
+   "local_end": 15.01,
+   "local_peak": null,
+   "frm": 0,
+   "to": 0.66,
+   "min": 0,
+   "max": 0.66,
+   "eases": [
+    "default",
+    "smooth"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "pencil",
+   "type": "atlas",
+   "asset": "workshop-pencil",
+   "visible_scene": [
+    14.823,
+    15.147
+   ],
+   "prop": "pose",
+   "json_path": "/root/children/0/children/15/children/1/children/0/children/0/children/1/tracks/pose",
+   "scene_start": 14.823,
+   "scene_end": 15.067,
+   "scene_peak": null,
+   "local_start": 14.82,
+   "local_end": 15.065,
+   "local_peak": null,
+   "frm": 0,
+   "to": 5,
+   "min": 0,
+   "max": 5,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 6
+  },
+  {
+   "id": "pencil-contact",
+   "type": "atlas",
+   "asset": "polish-pencil-shadow",
+   "visible_scene": [
+    14.823,
+    15.147
+   ],
+   "prop": "pose",
+   "json_path": "/root/children/0/children/15/children/1/children/0/children/0/children/0/tracks/pose",
+   "scene_start": 14.823,
+   "scene_end": 15.067,
+   "scene_peak": null,
+   "local_start": 14.82,
+   "local_end": 15.065,
+   "local_peak": null,
+   "frm": 0,
+   "to": 5,
+   "min": 0,
+   "max": 5,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 6
+  },
+  {
+   "id": "pencil-flight",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    14.823,
+    15.147
+   ],
+   "prop": "x",
+   "json_path": "/root/children/0/children/15/children/1/children/0/children/0/tracks/x",
+   "scene_start": 14.823,
+   "scene_end": 15.147,
+   "scene_peak": null,
+   "local_start": 14.82,
+   "local_end": 15.1467,
+   "local_peak": null,
+   "frm": -20,
+   "to": -69.6,
+   "min": -72.5,
+   "max": -20,
+   "eases": [
+    "default",
+    "linear"
+   ],
+   "n_keys": 6
+  },
+  {
+   "id": "pencil-flight",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    14.823,
+    15.147
+   ],
+   "prop": "y",
+   "json_path": "/root/children/0/children/15/children/1/children/0/children/0/tracks/y",
+   "scene_start": 14.823,
+   "scene_end": 15.147,
+   "scene_peak": null,
+   "local_start": 14.82,
+   "local_end": 15.1467,
+   "local_peak": null,
+   "frm": -23,
+   "to": -3.3,
+   "min": -23,
+   "max": -3.0,
+   "eases": [
+    "default",
+    "linear"
+   ],
+   "n_keys": 6
+  },
+  {
+   "id": "pencil-flight",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    14.823,
+    15.147
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/15/children/1/children/0/children/0/tracks/opacity",
+   "scene_start": 14.823,
+   "scene_end": 15.07,
+   "scene_peak": null,
+   "local_start": 14.82,
+   "local_end": 15.07,
+   "local_peak": null,
+   "frm": 0,
+   "to": 1,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default",
+    "smooth"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "mark",
+   "type": "image",
+   "asset": "attempt-mark",
+   "visible_scene": [
+    15.15,
+    23.897
+   ],
+   "prop": "revealRight",
+   "json_path": "/root/children/0/children/15/children/2/children/0/children/1/tracks/revealRight",
+   "scene_start": 15.15,
+   "scene_end": 15.763,
+   "scene_peak": null,
+   "local_start": 15.1467,
+   "local_end": 15.6907,
+   "local_peak": null,
+   "frm": 0.03,
+   "to": 1,
+   "min": 0.03,
+   "max": 1,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 16
+  },
+  {
+   "id": "pencil-flight-2",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    15.15,
+    23.897
+   ],
+   "prop": "x",
+   "json_path": "/root/children/0/children/15/children/2/children/0/children/5/children/0/tracks/x",
+   "scene_start": 15.15,
+   "scene_end": 17.16,
+   "scene_peak": null,
+   "local_start": 15.1467,
+   "local_end": 16.5915,
+   "local_peak": null,
+   "frm": -69.6,
+   "to": 89,
+   "min": -69.6,
+   "max": 89.0,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 64
+  },
+  {
+   "id": "pencil-flight-2",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    15.15,
+    23.897
+   ],
+   "prop": "y",
+   "json_path": "/root/children/0/children/15/children/2/children/0/children/5/children/0/tracks/y",
+   "scene_start": 15.15,
+   "scene_end": 17.16,
+   "scene_peak": null,
+   "local_start": 15.1467,
+   "local_end": 16.5915,
+   "local_peak": null,
+   "frm": -3.3,
+   "to": 9,
+   "min": -7.693777,
+   "max": 9.0,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 64
+  },
+  {
+   "id": "writing-angle",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    15.15,
+    23.897
+   ],
+   "prop": "angle",
+   "json_path": "/root/children/0/children/15/children/2/children/0/children/5/children/0/children/1/tracks/angle",
+   "scene_start": 16.523,
+   "scene_end": 19.713,
+   "scene_peak": null,
+   "local_start": 16.1,
+   "local_end": 19.6,
+   "local_peak": null,
+   "frm": 0,
+   "to": -5,
+   "min": -5,
+   "max": 0,
+   "eases": [
+    "hold"
+   ],
+   "n_keys": 3
+  },
+  {
+   "id": "junction-ring",
+   "type": "image",
+   "asset": "junction-ring",
+   "visible_scene": [
+    16.72,
+    23.897
+   ],
+   "prop": "x",
+   "json_path": "/root/children/0/children/15/children/2/children/0/children/4/tracks/x",
+   "scene_start": 16.72,
+   "scene_end": 18.037,
+   "scene_peak": null,
+   "local_start": 16.2564,
+   "local_end": 17.466733,
+   "local_peak": null,
+   "frm": 598.58,
+   "to": 686.0,
+   "min": 598.58,
+   "max": 686.0,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 92
+  },
+  {
+   "id": "junction-ring",
+   "type": "image",
+   "asset": "junction-ring",
+   "visible_scene": [
+    16.72,
+    23.897
+   ],
+   "prop": "y",
+   "json_path": "/root/children/0/children/15/children/2/children/0/children/4/tracks/y",
+   "scene_start": 16.72,
+   "scene_end": 18.037,
+   "scene_peak": null,
+   "local_start": 16.2564,
+   "local_end": 17.466733,
+   "local_peak": null,
+   "frm": 634.1761,
+   "to": 634.0,
+   "min": 626.200571,
+   "max": 634.1761,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 92
+  },
+  {
+   "id": "junction-ring",
+   "type": "image",
+   "asset": "junction-ring",
+   "visible_scene": [
+    16.72,
+    23.897
+   ],
+   "prop": "brightness",
+   "json_path": "/root/children/0/children/15/children/2/children/0/children/4/tracks/brightness",
+   "scene_start": 19.93,
+   "scene_end": 21.893,
+   "scene_peak": 20.203,
+   "local_start": 20.2948,
+   "local_end": 21.3266,
+   "local_peak": 20.5686,
+   "frm": 1,
+   "to": 1,
+   "min": 1,
+   "max": 1.33,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 5
+  },
+  {
+   "id": "b8-crt-step",
+   "type": "image",
+   "asset": "crt-choice",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/7/children/2/children/1/children/0/tracks/opacity",
+   "scene_start": 23.903,
+   "scene_end": 31.947,
+   "scene_peak": null,
+   "local_start": 23.333333333333332,
+   "local_end": 29.64931773879142,
+   "local_peak": null,
+   "frm": 1,
+   "to": 0,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 5
+  },
+  {
+   "id": "b8-words",
+   "type": "image",
+   "asset": "words20",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "prop": "scale",
+   "json_path": "/root/children/0/children/10/children/3/children/1/children/0/children/0/tracks/scale",
+   "scene_start": 25.59,
+   "scene_end": 26.017,
+   "scene_peak": 25.77,
+   "local_start": 25.0233,
+   "local_end": 25.45,
+   "local_peak": 25.2,
+   "frm": 1,
+   "to": 1,
+   "min": 1,
+   "max": 1.125,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 3
+  },
+  {
+   "id": "b8-numbers",
+   "type": "atlas",
+   "asset": "second-numbers",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "prop": "scale.base",
+   "json_path": "/root/children/0/children/13/children/3/children/1/children/0/children/0/tracks/scale/base",
+   "scene_start": 26.09,
+   "scene_end": 26.767,
+   "scene_peak": 26.257,
+   "local_start": 25.5233,
+   "local_end": 26.2,
+   "local_peak": 25.69,
+   "frm": 1,
+   "to": 1,
+   "min": 1,
+   "max": 1.18,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 4
+  },
+  {
+   "id": "b8-numbers",
+   "type": "atlas",
+   "asset": "second-numbers",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "prop": "brightness",
+   "json_path": "/root/children/0/children/13/children/3/children/1/children/0/children/0/tracks/brightness",
+   "scene_start": 26.09,
+   "scene_end": 26.717,
+   "scene_peak": 26.217,
+   "local_start": 25.5233,
+   "local_end": 26.15,
+   "local_peak": 25.65,
+   "frm": 1,
+   "to": 1,
+   "min": 1,
+   "max": 1.55,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 4
+  },
+  {
+   "id": "numeral-reflection",
+   "type": "atlas",
+   "asset": "numeral-glaze-sweep",
+   "visible_scene": [
+    26.09,
+    26.687
+   ],
+   "prop": "pose",
+   "json_path": "/root/children/0/children/13/children/3/children/2/children/0/children/0/tracks/pose",
+   "scene_start": 26.09,
+   "scene_end": 26.657,
+   "scene_peak": null,
+   "local_start": 25.5233,
+   "local_end": 26.089966666666665,
+   "local_peak": null,
+   "frm": 0,
+   "to": 17,
+   "min": 0,
+   "max": 17,
+   "eases": [
+    "hold"
+   ],
+   "n_keys": 18
+  },
+  {
+   "id": "numeral-reflection",
+   "type": "atlas",
+   "asset": "numeral-glaze-sweep",
+   "visible_scene": [
+    26.09,
+    26.687
+   ],
+   "prop": "scale",
+   "json_path": "/root/children/0/children/13/children/3/children/2/children/0/children/0/tracks/scale",
+   "scene_start": 26.09,
+   "scene_end": 26.687,
+   "scene_peak": 26.257,
+   "local_start": 25.5233,
+   "local_end": 26.15,
+   "local_peak": 25.69,
+   "frm": 1,
+   "to": 1,
+   "min": 1,
+   "max": 1.1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 4
+  },
+  {
+   "id": "bulb-unlit",
+   "type": "image",
+   "asset": "lamp-bulb-unlit",
+   "visible_scene": [
+    27.8,
+    33.283
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/6/children/0/tracks/opacity",
+   "scene_start": 27.9,
+   "scene_end": 33.107,
+   "scene_peak": 28.57,
+   "local_start": 27.9,
+   "local_end": 31.0667,
+   "local_peak": 28.5667,
+   "frm": 0,
+   "to": 0,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 4
+  },
+  {
+   "id": "title-warm-tint",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/3/children/0/children/3/tracks/opacity",
+   "scene_start": 27.94,
+   "scene_end": 33.137,
+   "scene_peak": 28.25,
+   "local_start": 27.3733,
+   "local_end": 30.5233,
+   "local_peak": 27.6833,
+   "frm": 0,
+   "to": 0,
+   "min": 0,
+   "max": 0.16,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 4
+  },
+  {
+   "id": "bulb-lit",
+   "type": "image",
+   "asset": "lamp-bulb-lit",
+   "visible_scene": [
+    27.8,
+    33.283
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/6/children/1/tracks/opacity",
+   "scene_start": 28.5,
+   "scene_end": 33.15,
+   "scene_peak": 29.033,
+   "local_start": 28.5,
+   "local_end": 31.1,
+   "local_peak": 29.0333,
+   "frm": 0,
+   "to": 0,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 4
+  },
+  {
+   "id": "b8-rear-daylight",
+   "type": "image",
+   "asset": "rear-light",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/3/children/0/children/0/children/0/tracks/opacity",
+   "scene_start": 28.707,
+   "scene_end": 29.337,
+   "scene_peak": 28.857,
+   "local_start": 28.14,
+   "local_end": 28.77,
+   "local_peak": 28.29,
+   "frm": 0,
+   "to": 0,
+   "min": 0,
+   "max": 0.52,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 4
+  },
+  {
+   "id": "b8-transformer",
+   "type": "image",
+   "asset": "upright-language-models",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "prop": "y",
+   "json_path": "/root/children/0/children/3/children/0/children/2/children/0/children/0/tracks/y",
+   "scene_start": 28.727,
+   "scene_end": 29.257,
+   "scene_peak": null,
+   "local_start": 28.16,
+   "local_end": 28.69,
+   "local_peak": null,
+   "frm": 82,
+   "to": 35,
+   "min": 35,
+   "max": 82,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "transformer-warm",
+   "type": "image",
+   "asset": "upright-language-models-warm",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "prop": "y",
+   "json_path": "/root/children/0/children/3/children/0/children/3/children/0/children/0/tracks/y",
+   "scene_start": 28.727,
+   "scene_end": 29.257,
+   "scene_peak": null,
+   "local_start": 28.16,
+   "local_end": 28.69,
+   "local_peak": null,
+   "frm": 82,
+   "to": 35,
+   "min": 35,
+   "max": 82,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "b8-title-contact",
+   "type": "image",
+   "asset": "shadow",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/3/children/0/children/1/children/0/tracks/opacity",
+   "scene_start": 28.767,
+   "scene_end": 29.257,
+   "scene_peak": null,
+   "local_start": 28.2,
+   "local_end": 28.69,
+   "local_peak": null,
+   "frm": 0,
+   "to": 0.55,
+   "min": 0,
+   "max": 0.55,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "b8-crt-diagram",
+   "type": "image",
+   "asset": "crt-fork",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/7/children/2/children/0/children/0/tracks/opacity",
+   "scene_start": 31.46,
+   "scene_end": 31.947,
+   "scene_peak": null,
+   "local_start": 29.293333333333333,
+   "local_end": 29.64931773879142,
+   "local_peak": null,
+   "frm": 0.95,
+   "to": 0,
+   "min": 0,
+   "max": 0.95,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "b8-google",
+   "type": "image",
+   "asset": "google-screen",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/7/children/2/children/2/children/0/tracks/opacity",
+   "scene_start": 31.727,
+   "scene_end": 32.23,
+   "scene_peak": null,
+   "local_start": 29.487777777777772,
+   "local_end": 29.858771929824563,
+   "local_peak": null,
+   "frm": 0,
+   "to": 1,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "b8-google",
+   "type": "image",
+   "asset": "google-screen",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "prop": "revealDown",
+   "json_path": "/root/children/0/children/7/children/2/children/2/children/0/tracks/revealDown",
+   "scene_start": 31.947,
+   "scene_end": 32.23,
+   "scene_peak": null,
+   "local_start": 29.64931773879142,
+   "local_end": 29.858771929824563,
+   "local_peak": null,
+   "frm": 0,
+   "to": 1,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "handoff-writing-set",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    33.567,
+    34.897
+   ],
+   "prop": "x",
+   "json_path": "/root/children/0/children/15/children/4/children/0/children/0/tracks/x",
+   "scene_start": 33.817,
+   "scene_end": 34.867,
+   "scene_peak": null,
+   "local_start": 30.916666666666668,
+   "local_end": 31.96666666666667,
+   "local_peak": null,
+   "frm": 0,
+   "to": 22,
+   "min": 0,
+   "max": 22,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 3
+  },
+  {
+   "id": "handoff-writing-set",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    33.567,
+    34.897
+   ],
+   "prop": "y",
+   "json_path": "/root/children/0/children/15/children/4/children/0/children/0/tracks/y",
+   "scene_start": 33.817,
+   "scene_end": 34.867,
+   "scene_peak": null,
+   "local_start": 30.916666666666668,
+   "local_end": 31.96666666666667,
+   "local_peak": null,
+   "frm": 0,
+   "to": 148,
+   "min": 0,
+   "max": 148,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 3
+  },
+  {
+   "id": "handoff-numbers",
+   "type": "atlas",
+   "asset": "second-numbers",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "prop": "scale",
+   "json_path": "/root/children/0/children/13/children/4/children/1/children/0/children/0/tracks/scale",
+   "scene_start": 34.23,
+   "scene_end": 35.65,
+   "scene_peak": null,
+   "local_start": 31.33,
+   "local_end": 32.75,
+   "local_peak": null,
+   "frm": 1,
+   "to": 0.56,
+   "min": 0.56,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "handoff-numbers-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/13/children/4/children/0/children/0/children/0/tracks/opacity",
+   "scene_start": 34.23,
+   "scene_end": 35.65,
+   "scene_peak": null,
+   "local_start": 31.33,
+   "local_end": 32.75,
+   "local_peak": null,
+   "frm": 0.7,
+   "to": 0,
+   "min": 0,
+   "max": 0.7,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 3
+  },
+  {
+   "id": "handoff-numbers-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "prop": "scale",
+   "json_path": "/root/children/0/children/13/children/4/children/0/children/0/children/0/tracks/scale",
+   "scene_start": 34.23,
+   "scene_end": 35.65,
+   "scene_peak": null,
+   "local_start": 31.33,
+   "local_end": 32.75,
+   "local_peak": null,
+   "frm": 0.98,
+   "to": 0.55,
+   "min": 0.55,
+   "max": 0.98,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "handoff-words",
+   "type": "image",
+   "asset": "words20",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "prop": "scale",
+   "json_path": "/root/children/0/children/10/children/4/children/1/children/0/children/0/tracks/scale",
+   "scene_start": 34.23,
+   "scene_end": 35.65,
+   "scene_peak": null,
+   "local_start": 31.33,
+   "local_end": 32.75,
+   "local_peak": null,
+   "frm": 1,
+   "to": 0.56,
+   "min": 0.56,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "handoff-words-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/10/children/4/children/0/children/0/children/0/tracks/opacity",
+   "scene_start": 34.23,
+   "scene_end": 35.65,
+   "scene_peak": null,
+   "local_start": 31.33,
+   "local_end": 32.75,
+   "local_peak": null,
+   "frm": 0.7,
+   "to": 0,
+   "min": 0,
+   "max": 0.7,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 3
+  },
+  {
+   "id": "handoff-words-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "prop": "scale",
+   "json_path": "/root/children/0/children/10/children/4/children/0/children/0/children/0/tracks/scale",
+   "scene_start": 34.23,
+   "scene_end": 35.65,
+   "scene_peak": null,
+   "local_start": 31.33,
+   "local_end": 32.75,
+   "local_peak": null,
+   "frm": 0.98,
+   "to": 0.55,
+   "min": 0.55,
+   "max": 0.98,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "handoff-numbers",
+   "type": "atlas",
+   "asset": "second-numbers",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/13/children/4/children/1/children/0/children/0/tracks/opacity",
+   "scene_start": 34.68,
+   "scene_end": 35.65,
+   "scene_peak": null,
+   "local_start": 31.78,
+   "local_end": 32.75,
+   "local_peak": null,
+   "frm": 1,
+   "to": 0,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "handoff-words",
+   "type": "image",
+   "asset": "words20",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/10/children/4/children/1/children/0/children/0/tracks/opacity",
+   "scene_start": 34.68,
+   "scene_end": 35.65,
+   "scene_peak": null,
+   "local_start": 31.78,
+   "local_end": 32.75,
+   "local_peak": null,
+   "frm": 1,
+   "to": 0,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "handoff-google",
+   "type": "image",
+   "asset": "google-screen",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/7/children/3/children/2/children/0/tracks/opacity",
+   "scene_start": 35.117,
+   "scene_end": 35.947,
+   "scene_peak": null,
+   "local_start": 32.21666666666667,
+   "local_end": 33.04666666666667,
+   "local_peak": null,
+   "frm": 1,
+   "to": 0,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "handoff-rear-bench-mask",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/3/children/1/children/2/children/0/tracks/opacity",
+   "scene_start": 35.117,
+   "scene_end": 35.947,
+   "scene_peak": null,
+   "local_start": 32.21666666666667,
+   "local_end": 33.04666666666667,
+   "local_peak": null,
+   "frm": 1,
+   "to": 0,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 3
+  },
+  {
+   "id": "handoff-title-contact",
+   "type": "image",
+   "asset": "shadow",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/3/children/1/children/1/children/0/tracks/opacity",
+   "scene_start": 35.117,
+   "scene_end": 35.947,
+   "scene_peak": null,
+   "local_start": 32.21666666666667,
+   "local_end": 33.04666666666667,
+   "local_peak": null,
+   "frm": 0.55,
+   "to": 0,
+   "min": 0,
+   "max": 0.55,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "handoff-screen-wakes",
+   "type": "image",
+   "asset": "pc29",
+   "visible_scene": [
+    33.567,
+    41.097
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/4/children/8/children/6/children/0/tracks/opacity",
+   "scene_start": 35.57,
+   "scene_end": 35.95,
+   "scene_peak": null,
+   "local_start": 32.67,
+   "local_end": 33.05,
+   "local_peak": null,
+   "frm": 1,
+   "to": 0,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "handoff-book-shadow",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/9/children/6/children/0/children/0/tracks/opacity",
+   "scene_start": 36.34,
+   "scene_end": 36.52,
+   "scene_peak": null,
+   "local_start": 33.44,
+   "local_end": 33.62,
+   "local_peak": null,
+   "frm": 0.41,
+   "to": 0,
+   "min": 0,
+   "max": 0.41,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "handoff-rest-shadow",
+   "type": "image",
+   "asset": "polish-book-rise-00-shadow",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/9/children/6/children/0/children/1/tracks/opacity",
+   "scene_start": 36.34,
+   "scene_end": 36.52,
+   "scene_peak": null,
+   "local_start": 33.44,
+   "local_end": 33.62,
+   "local_peak": null,
+   "frm": 0,
+   "to": 0.73,
+   "min": 0,
+   "max": 0.73,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "tray-contact-shadow",
+   "type": "image",
+   "asset": "centered-contact",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/16/children/0/children/0/tracks/opacity",
+   "scene_start": 37.533,
+   "scene_end": 38.083,
+   "scene_peak": null,
+   "local_start": 34.63333333333333,
+   "local_end": 35.18333333333333,
+   "local_peak": null,
+   "frm": 0,
+   "to": 0.6,
+   "min": 0,
+   "max": 0.66,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 4
+  },
+  {
+   "id": "tray-contact-shadow",
+   "type": "image",
+   "asset": "centered-contact",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "prop": "scale",
+   "json_path": "/root/children/0/children/16/children/0/children/0/tracks/scale",
+   "scene_start": 37.533,
+   "scene_end": 37.933,
+   "scene_peak": null,
+   "local_start": 34.63333333333333,
+   "local_end": 35.03333333333333,
+   "local_peak": null,
+   "frm": 1.13,
+   "to": 1,
+   "min": 1,
+   "max": 1.13,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "tray-landing",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    37.533,
+    38.197
+   ],
+   "prop": "y",
+   "json_path": "/root/children/0/children/16/children/0/children/1/tracks/y",
+   "scene_start": 37.533,
+   "scene_end": 38.083,
+   "scene_peak": null,
+   "local_start": 34.63333333333333,
+   "local_end": 35.18333333333333,
+   "local_peak": null,
+   "frm": 350.0,
+   "to": 405,
+   "min": 350.0,
+   "max": 405.0,
+   "eases": [
+    "default",
+    "linear"
+   ],
+   "n_keys": 15
+  },
+  {
+   "id": "tray-landing",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    37.533,
+    38.197
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/16/children/0/children/1/tracks/opacity",
+   "scene_start": 37.533,
+   "scene_end": 37.663,
+   "scene_peak": null,
+   "local_start": 34.63333333333333,
+   "local_end": 34.763333333333335,
+   "local_peak": null,
+   "frm": 0,
+   "to": 1,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  },
+  {
+   "id": "tray-landing",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    37.533,
+    38.197
+   ],
+   "prop": "pose",
+   "json_path": "/root/children/0/children/16/children/0/children/1/tracks/pose",
+   "scene_start": 37.533,
+   "scene_end": 37.903,
+   "scene_peak": null,
+   "local_start": 34.633333,
+   "local_end": 35.003333,
+   "local_peak": null,
+   "frm": 0.0,
+   "to": 5.0,
+   "min": 0.0,
+   "max": 5.0,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 13
+  },
+  {
+   "id": "book-pass",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    38.737,
+    46.2
+   ],
+   "prop": "pose",
+   "json_path": "/tracks/camera-push-pose",
+   "scene_start": 38.737,
+   "scene_end": 41.103,
+   "scene_peak": null,
+   "local_start": 36.6,
+   "local_end": 38.9667,
+   "local_peak": null,
+   "frm": 0,
+   "to": 55.0,
+   "min": 0,
+   "max": 55.0,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 73,
+   "global_track": "camera-push-pose"
+  },
+  {
+   "id": "book-shadow-pass",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    38.737,
+    46.2
+   ],
+   "prop": "pose",
+   "json_path": "/tracks/camera-push-pose",
+   "scene_start": 38.737,
+   "scene_end": 41.103,
+   "scene_peak": null,
+   "local_start": 36.6,
+   "local_end": 38.9667,
+   "local_peak": null,
+   "frm": 0,
+   "to": 55.0,
+   "min": 0,
+   "max": 55.0,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 73,
+   "global_track": "camera-push-pose"
+  },
+  {
+   "id": "book-soft-shadow-pass",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    38.737,
+    46.2
+   ],
+   "prop": "pose",
+   "json_path": "/tracks/camera-push-pose",
+   "scene_start": 38.737,
+   "scene_end": 41.103,
+   "scene_peak": null,
+   "local_start": 36.6,
+   "local_end": 38.9667,
+   "local_peak": null,
+   "frm": 0,
+   "to": 55.0,
+   "min": 0,
+   "max": 55.0,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 73,
+   "global_track": "camera-push-pose"
+  },
+  {
+   "id": "room-pass",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    38.737,
+    46.2
+   ],
+   "prop": "pose",
+   "json_path": "/tracks/camera-push-pose",
+   "scene_start": 38.737,
+   "scene_end": 41.103,
+   "scene_peak": null,
+   "local_start": 36.6,
+   "local_end": 38.9667,
+   "local_peak": null,
+   "frm": 0,
+   "to": 55.0,
+   "min": 0,
+   "max": 55.0,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 73,
+   "global_track": "camera-push-pose"
+  },
+  {
+   "id": "tray-pass",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    38.737,
+    46.2
+   ],
+   "prop": "pose",
+   "json_path": "/tracks/camera-push-pose",
+   "scene_start": 38.737,
+   "scene_end": 41.103,
+   "scene_peak": null,
+   "local_start": 36.6,
+   "local_end": 38.9667,
+   "local_peak": null,
+   "frm": 0,
+   "to": 55.0,
+   "min": 0,
+   "max": 55.0,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 73,
+   "global_track": "camera-push-pose"
+  },
+  {
+   "id": "tray-pass",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    38.737,
+    46.2
+   ],
+   "prop": "x",
+   "json_path": "/root/children/0/children/5/children/4/tracks/x",
+   "scene_start": 38.737,
+   "scene_end": 40.937,
+   "scene_peak": null,
+   "local_start": 36.6,
+   "local_end": 38.8,
+   "local_peak": null,
+   "frm": 184.5,
+   "to": 74.4037,
+   "min": 74.4037,
+   "max": 184.5,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 73
+  },
+  {
+   "id": "tray-pass",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    38.737,
+    46.2
+   ],
+   "prop": "y",
+   "json_path": "/root/children/0/children/5/children/4/tracks/y",
+   "scene_start": 38.737,
+   "scene_end": 40.937,
+   "scene_peak": null,
+   "local_start": 36.6,
+   "local_end": 38.8,
+   "local_peak": null,
+   "frm": 199.2,
+   "to": 125.9185,
+   "min": 125.9185,
+   "max": 199.2,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 73
+  },
+  {
+   "id": "tray-shadow-pass",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    38.737,
+    46.2
+   ],
+   "prop": "pose",
+   "json_path": "/tracks/camera-push-pose",
+   "scene_start": 38.737,
+   "scene_end": 41.103,
+   "scene_peak": null,
+   "local_start": 36.6,
+   "local_end": 38.9667,
+   "local_peak": null,
+   "frm": 0,
+   "to": 55.0,
+   "min": 0,
+   "max": 55.0,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 73,
+   "global_track": "camera-push-pose"
+  },
+  {
+   "id": "tray-shadow-pass",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    38.737,
+    46.2
+   ],
+   "prop": "x",
+   "json_path": "/root/children/0/children/5/children/0/tracks/x",
+   "scene_start": 38.737,
+   "scene_end": 40.937,
+   "scene_peak": null,
+   "local_start": 36.6,
+   "local_end": 38.8,
+   "local_peak": null,
+   "frm": 184.5,
+   "to": 74.4037,
+   "min": 74.4037,
+   "max": 184.5,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 73
+  },
+  {
+   "id": "tray-shadow-pass",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    38.737,
+    46.2
+   ],
+   "prop": "y",
+   "json_path": "/root/children/0/children/5/children/0/tracks/y",
+   "scene_start": 38.737,
+   "scene_end": 40.937,
+   "scene_peak": null,
+   "local_start": 36.6,
+   "local_end": 38.8,
+   "local_peak": null,
+   "frm": 199.2,
+   "to": 125.9185,
+   "min": 125.9185,
+   "max": 199.2,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 73
+  },
+  {
+   "id": "book-shadow-pass",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    38.737,
+    46.2
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/5/children/1/tracks/opacity",
+   "scene_start": 38.837,
+   "scene_end": 40.513,
+   "scene_peak": null,
+   "local_start": 36.7,
+   "local_end": 38.3794,
+   "local_peak": null,
+   "frm": 0.73,
+   "to": 0,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 4
+  },
+  {
+   "id": "book-soft-shadow-pass",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    38.737,
+    46.2
+   ],
+   "prop": "opacity",
+   "json_path": "/root/children/0/children/5/children/2/tracks/opacity",
+   "scene_start": 39.96,
+   "scene_end": 40.513,
+   "scene_peak": null,
+   "local_start": 37.8256,
+   "local_end": 38.3794,
+   "local_peak": null,
+   "frm": 0,
+   "to": 1,
+   "min": 0,
+   "max": 1,
+   "eases": [
+    "default"
+   ],
+   "n_keys": 2
+  }
+ ],
+ "camera_tracks": {
+  "push.x": {
+   "json_path": "/cameras/push/tracks/x",
+   "scene_start": 38.737,
+   "scene_end": 40.937,
+   "local_start": 36.6,
+   "local_end": 38.8,
+   "frm": 0.0,
+   "to": -121.08,
+   "eases": [
+    "linear"
+   ],
+   "clock": [
+    [
+     0,
+     0
+    ],
+    [
+     29.4,
+     29.4
+    ],
+    [
+     31.35,
+     29.78
+    ],
+    [
+     33.466333,
+     31.333
+    ],
+    [
+     170.9,
+     168.766667
+    ],
+    [
+     178.6,
+     168.766667
+    ],
+    [
+     202.4,
+     192.566667
+    ],
+    [
+     205.19,
+     192.566667
+    ]
+   ]
+  },
+  "push.y": {
+   "json_path": "/cameras/push/tracks/y",
+   "scene_start": 38.737,
+   "scene_end": 40.967,
+   "local_start": 36.6,
+   "local_end": 38.8333,
+   "frm": 0.0,
+   "to": -204.9122,
+   "eases": [
+    "linear"
+   ],
+   "clock": [
+    [
+     0,
+     0
+    ],
+    [
+     29.4,
+     29.4
+    ],
+    [
+     31.35,
+     29.78
+    ],
+    [
+     33.466333,
+     31.333
+    ],
+    [
+     170.9,
+     168.766667
+    ],
+    [
+     178.6,
+     168.766667
+    ],
+    [
+     202.4,
+     192.566667
+    ],
+    [
+     205.19,
+     192.566667
+    ]
+   ]
+  },
+  "push.scale": {
+   "json_path": "/cameras/push/tracks/scale",
+   "scene_start": 38.737,
+   "scene_end": 40.903,
+   "local_start": 36.6,
+   "local_end": 38.7667,
+   "frm": 1.0,
+   "to": 1.627339,
+   "eases": [
+    "linear"
+   ],
+   "clock": [
+    [
+     0,
+     0
+    ],
+    [
+     29.4,
+     29.4
+    ],
+    [
+     31.35,
+     29.78
+    ],
+    [
+     33.466333,
+     31.333
+    ],
+    [
+     170.9,
+     168.766667
+    ],
+    [
+     178.6,
+     168.766667
+    ],
+    [
+     202.4,
+     192.566667
+    ],
+    [
+     205.19,
+     192.566667
+    ]
+   ]
+  }
+ },
+ "cameras_meta": {
+  "push": {
+   "why": "B009 camera push, one shared camera for the whole tabletop shot (Hadi 2026-12-10 17:27). On top of ChatGPT's measured camera (room/tray/book stills + table-top warp) it adds the dolly-zoom that brings the physical tray (0.6145 of the stills' tray, fixed on the table) to the B010-B021 layout box, in step with the camera's own zoom (k = camera zoom^0.7501). Held after the push for B010-B035.",
+   "clock": [
+    [
+     0,
+     0
+    ],
+    [
+     29.4,
+     29.4
+    ],
+    [
+     31.35,
+     29.78
+    ],
+    [
+     33.466333,
+     31.333
+    ],
+    [
+     170.9,
+     168.766667
+    ],
+    [
+     178.6,
+     168.766667
+    ],
+    [
+     202.4,
+     192.566667
+    ],
+    [
+     205.19,
+     192.566667
+    ]
+   ],
+   "centre": [
+    193.006,
+    326.637
+   ],
+   "tilt_why": "tilt-room-x/y: the B021 tilt stills were drawn for ChatGPT's 1.0 tray; under the shared push camera the room behind is shifted so the physical tray stays put on the table while the camera lowers"
+  },
+  "drift-b031": {
+   "why": "CAM-LOCK (Hadi 2026-12-11 10:14): camera stays FIXED from B032 to the end of the shot; only assets animate. Identity pose = the whole-tray framing of B031 and B035 end (as before 196.6 and from 239.6). Replaces the P126 push/side-drift/wobble."
+  },
+  "drift-b031-print": {
+   "why": "CAM-LOCK (Hadi 2026-12-11 10:14): camera stays FIXED from B032 to the end of the shot; only assets animate. Identity pose = the whole-tray framing of B031 and B035 end (as before 196.6 and from 239.6). Replaces the P126 push/side-drift/wobble."
+  }
+ },
+ "global_tracks": {
+  "camera-push-pose": {
+   "json_path": "/tracks/camera-push-pose",
+   "note": "local time of whichever node uses it",
+   "t_start": 36.6,
+   "t_end": 38.9667,
+   "frm": 0,
+   "to": 55.0,
+   "min": 0,
+   "max": 55.0,
+   "t_peak": null,
+   "eases": [
+    "linear"
+   ],
+   "n_keys": 73
+  }
+ },
+ "cues": {
+  "question-start": 14.5667,
+  "card-reveal": 14.71,
+  "pencil-entry": 14.82,
+  "fork-motion": 16.1,
+  "fork-upper": 18.83,
+  "fork-lower": 18.9578,
+  "junction-trace": 16.2564,
+  "words-land": 2.3,
+  "numbers-land": 2.9333,
+  "english-land": 7,
+  "count-land": 10.4,
+  "meaning-turn": 14.57,
+  "attempt-motion": 15.146666666666667,
+  "screen-diagram": 21.78978944332276,
+  "screen-step": 22.349533333333333,
+  "rise-start": 35.9333333333,
+  "overhead-settle": 38.0666666667,
+  "rule-start": 38.1133333333,
+  "rule-finish": 38.9483333333,
+  "word-canoe": 39.5133333333,
+  "value-2": 40.0533333333,
+  "word-yacht": 40.6933333333,
+  "value-4": 41.1333333333,
+  "word-galleon": 41.8333333333,
+  "value-8": 42.3933333333,
+  "lookup-send": 43.5333333333,
+  "lookup-incoming-four": 43.9933333333,
+  "lookup-list": 45.0133333333,
+  "lookup-exactly": 46.0533333333,
+  "say-numbers-b007": 26.115
+ },
+ "signals": {
+  "words-bounce": {
+   "type": "bounce",
+   "at": "words-land",
+   "height": 24,
+   "ratio": 0.3,
+   "hops": 2,
+   "gravity": 2400,
+   "dwell": 0.04,
+   "squashTime": 0.09
+  },
+  "numbers-bounce": {
+   "type": "bounce",
+   "at": "numbers-land",
+   "height": 21,
+   "ratio": 0.3,
+   "hops": 2,
+   "gravity": 2400,
+   "dwell": 0.04,
+   "squashTime": 0.09
+  },
+  "english-bounce": {
+   "type": "bounce",
+   "at": "english-land",
+   "height": 24,
+   "ratio": 0.3,
+   "hops": 2,
+   "gravity": 2400,
+   "dwell": 0.04,
+   "squashTime": 0.09
+  },
+  "count-bounce": {
+   "type": "bounce",
+   "at": "count-land",
+   "height": 20,
+   "ratio": 0.3,
+   "hops": 2,
+   "gravity": 2400,
+   "dwell": 0.04,
+   "squashTime": 0.09
+  },
+  "pulse-numbers-b007": {
+   "type": "pulse",
+   "at": "say-numbers-b007",
+   "amount": 0.14,
+   "attack": 0.08,
+   "release": 0.35,
+   "mention": "B007: \"numbers\" (word onset, word_times.json)"
+  }
+ },
+ "visible_nodes": [
+  {
+   "id": "room",
+   "type": "image",
+   "asset": "room",
+   "visible_scene": [
+    0.0,
+    46.2
+   ],
+   "json_path": "/root/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": "push",
+   "why": "Back plate: walls, windows, shelves and floor, with no work table (clean plate). Never moves in this batch."
+  },
+  {
+   "id": "table-cutout",
+   "type": "image",
+   "asset": "table",
+   "visible_scene": [
+    0.0,
+    46.2
+   ],
+   "json_path": "/root/children/0/children/1/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "camera-room",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    38.737,
+    46.2
+   ],
+   "json_path": "/root/children/0/children/2",
+   "local_time_window": [
+    36.6,
+    1000000000.0
+   ],
+   "clock": false,
+   "camera": "push",
+   "why": "camera push, room plate only (drawn under the computer)"
+  },
+  {
+   "id": "room-pass",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    38.737,
+    46.2
+   ],
+   "json_path": "/root/children/0/children/2/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": "the room/table plate along the push; poses 8-29 keep the original room but get the tabletop re-projected sharp from the wide plate; poses 30-55 are clean tabletop plates reprojected from the wide workshop plate through the table plane (repl"
+  },
+  {
+   "id": "title-b007",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/3/children/0",
+   "local_time_window": [
+    23.3333,
+    30.6667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-rear-daylight",
+   "type": "image",
+   "asset": "rear-light",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/3/children/0/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-title-contact",
+   "type": "image",
+   "asset": "shadow",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/3/children/0/children/1/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-transformer",
+   "type": "image",
+   "asset": "upright-language-models",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/3/children/0/children/2/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "transformer-warm",
+   "type": "image",
+   "asset": "upright-language-models-warm",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/3/children/0/children/3/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "title-b008",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/3/children/1",
+   "local_time_window": [
+    30.6667,
+    35.3
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-rear-daylight",
+   "type": "image",
+   "asset": "rear-light",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/3/children/1/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-title-contact",
+   "type": "image",
+   "asset": "shadow",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/3/children/1/children/1/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-transformer",
+   "type": "image",
+   "asset": "upright-language-models",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/3/children/1/children/2/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "desktop-shadow-foot",
+   "type": "image",
+   "asset": "polish-chassis-contact",
+   "visible_scene": [
+    0.0,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/4/children/0",
+   "local_time_window": [
+    0,
+    23.3333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "keyboard-shadow-foot",
+   "type": "image",
+   "asset": "polish-keyboard-contact",
+   "visible_scene": [
+    0.0,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/4/children/1",
+   "local_time_window": [
+    0,
+    23.3333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "desktop-shadow",
+   "type": "image",
+   "asset": "polish-chassis-cast",
+   "visible_scene": [
+    0.0,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/4/children/2",
+   "local_time_window": [
+    0,
+    23.3333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "keyboard-shadow",
+   "type": "image",
+   "asset": "polish-keyboard-cast",
+   "visible_scene": [
+    0.0,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/4/children/3",
+   "local_time_window": [
+    0,
+    23.3333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "desktop",
+   "type": "image",
+   "asset": "pc1",
+   "visible_scene": [
+    0.0,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/4/children/4",
+   "local_time_window": [
+    0,
+    23.3333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "keyboard",
+   "type": "image",
+   "asset": "polish-detached-keyboard",
+   "visible_scene": [
+    0.0,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/4/children/5",
+   "local_time_window": [
+    0,
+    23.3333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "screen-wakes",
+   "type": "image",
+   "asset": "pc29",
+   "visible_scene": [
+    0.0,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/4/children/6",
+   "local_time_window": [
+    0,
+    23.3333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": "style.willChange=opacity keeps the screen glow on its own compositing layer for the whole film, so a frame looks identical whether playback started at 0:00 or was seeked (identity check; was up to 2/255 off on the screen bezel from 0:10.5)."
+  },
+  {
+   "id": "computer-b007",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/4/children/7",
+   "local_time_window": [
+    23.3333,
+    30.6667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-desktop-shadow-foot",
+   "type": "image",
+   "asset": "polish-chassis-contact",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/4/children/7/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-keyboard-shadow-foot",
+   "type": "image",
+   "asset": "polish-keyboard-contact",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/4/children/7/children/1/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-desktop-shadow",
+   "type": "image",
+   "asset": "polish-chassis-cast",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/4/children/7/children/2/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-keyboard-shadow",
+   "type": "image",
+   "asset": "polish-keyboard-cast",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/4/children/7/children/3/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-desktop",
+   "type": "image",
+   "asset": "pc1",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/4/children/7/children/4/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-keyboard",
+   "type": "image",
+   "asset": "polish-detached-keyboard",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/4/children/7/children/5/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-screen-wakes",
+   "type": "image",
+   "asset": "pc29",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/4/children/7/children/6/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "computer-b008-b009",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    33.567,
+    41.097
+   ],
+   "json_path": "/root/children/0/children/4/children/8",
+   "local_time_window": [
+    30.6667,
+    38.2
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-desktop-shadow-foot",
+   "type": "image",
+   "asset": "polish-chassis-contact",
+   "visible_scene": [
+    33.567,
+    41.097
+   ],
+   "json_path": "/root/children/0/children/4/children/8/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-keyboard-shadow-foot",
+   "type": "image",
+   "asset": "polish-keyboard-contact",
+   "visible_scene": [
+    33.567,
+    41.097
+   ],
+   "json_path": "/root/children/0/children/4/children/8/children/1/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-desktop-shadow",
+   "type": "image",
+   "asset": "polish-chassis-cast",
+   "visible_scene": [
+    33.567,
+    41.097
+   ],
+   "json_path": "/root/children/0/children/4/children/8/children/2/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-keyboard-shadow",
+   "type": "image",
+   "asset": "polish-keyboard-cast",
+   "visible_scene": [
+    33.567,
+    41.097
+   ],
+   "json_path": "/root/children/0/children/4/children/8/children/3/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-desktop",
+   "type": "image",
+   "asset": "pc1",
+   "visible_scene": [
+    33.567,
+    41.097
+   ],
+   "json_path": "/root/children/0/children/4/children/8/children/4/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-keyboard",
+   "type": "image",
+   "asset": "polish-detached-keyboard",
+   "visible_scene": [
+    33.567,
+    41.097
+   ],
+   "json_path": "/root/children/0/children/4/children/8/children/5/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-screen-wakes",
+   "type": "image",
+   "asset": "pc29",
+   "visible_scene": [
+    33.567,
+    41.097
+   ],
+   "json_path": "/root/children/0/children/4/children/8/children/6/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "camera-props",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    38.737,
+    46.2
+   ],
+   "json_path": "/root/children/0/children/5",
+   "local_time_window": [
+    36.6,
+    1000000000.0
+   ],
+   "clock": false,
+   "camera": "push",
+   "why": "camera push, tray and book passes (drawn over the computer so the far desk can never cross the tray)"
+  },
+  {
+   "id": "tray-shadow-pass",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    38.737,
+    46.2
+   ],
+   "json_path": "/root/children/0/children/5/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": "the tray at ONE physical size (0.6145 of the camera stills' tray, as in B008), fixed on the table: each rendered tray still is scaled about the table point under it (table-top warp of (478.6, 516.7)); it grows on screen only through the sha"
+  },
+  {
+   "id": "book-shadow-pass",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    38.737,
+    46.2
+   ],
+   "json_path": "/root/children/0/children/5/children/1",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": "the B008 book's shadow look, carried into the push and dissolved (poses 26-36) into the soft shadow below"
+  },
+  {
+   "id": "book-soft-shadow-pass",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    38.737,
+    46.2
+   ],
+   "json_path": "/root/children/0/children/5/children/2",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": "the book's contact shadow for the push and after: same physical model, light and softness as the tray's shadow"
+  },
+  {
+   "id": "book-pass",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    38.737,
+    46.2
+   ],
+   "json_path": "/root/children/0/children/5/children/3",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": "ONE book from the wide shot to the overhead: poses 0-35 the rise renders, 36-55 the same model rendered through the push camera (book-one-*), all at one physical scale; no model swap"
+  },
+  {
+   "id": "tray-pass",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    38.737,
+    46.2
+   ],
+   "json_path": "/root/children/0/children/5/children/4",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": "the tray at ONE physical size (0.6145 of the camera stills' tray, as in B008), fixed on the table: each rendered tray still is scaled about the table point under it (table-top warp of (478.6, 516.7)); it grows on screen only through the sha"
+  },
+  {
+   "id": "lamp",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    27.8,
+    33.283
+   ],
+   "json_path": "/root/children/0/children/6",
+   "local_time_window": [
+    27.8,
+    31.2
+   ],
+   "clock": false,
+   "camera": "push",
+   "why": "Warm bulb on the computer while LANGUAGE MODELS lights up (B007, \"warm bulb only in B007\"). Remade asset (final round 2026-12-10)."
+  },
+  {
+   "id": "bulb-unlit",
+   "type": "image",
+   "asset": "lamp-bulb-unlit",
+   "visible_scene": [
+    27.8,
+    33.283
+   ],
+   "json_path": "/root/children/0/children/6/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "bulb-lit",
+   "type": "image",
+   "asset": "lamp-bulb-lit",
+   "visible_scene": [
+    27.8,
+    33.283
+   ],
+   "json_path": "/root/children/0/children/6/children/1",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "crt-llm",
+   "type": "image",
+   "asset": "crt-llm",
+   "visible_scene": [
+    0.0,
+    46.2
+   ],
+   "json_path": "/root/children/0/children/7/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "crt-screen-prediction-on-screen",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    19.603,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/7/children/1",
+   "local_time_window": [
+    19.6,
+    23.3333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b7-crt-diagram",
+   "type": "image",
+   "asset": "crt-fork",
+   "visible_scene": [
+    22.357,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/7/children/1/children/0/children/0",
+   "local_time_window": [
+    21.78978944332276,
+    23.333333333333332
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b7-crt-step",
+   "type": "image",
+   "asset": "crt-choice",
+   "visible_scene": [
+    22.917,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/7/children/1/children/1/children/0",
+   "local_time_window": [
+    22.349533333333333,
+    23.333333333333332
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "crt-screen-the-transformer",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/7/children/2",
+   "local_time_window": [
+    23.3333,
+    30.6667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-crt-diagram",
+   "type": "image",
+   "asset": "crt-fork",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/7/children/2/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-crt-step",
+   "type": "image",
+   "asset": "crt-choice",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/7/children/2/children/1/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-google",
+   "type": "image",
+   "asset": "google-screen",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/7/children/2/children/2/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "crt-screen-opening-handoff",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/7/children/3",
+   "local_time_window": [
+    30.6667,
+    35.3
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-crt-diagram",
+   "type": "image",
+   "asset": "crt-fork",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/7/children/3/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-crt-step",
+   "type": "image",
+   "asset": "crt-choice",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/7/children/3/children/1/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-google",
+   "type": "image",
+   "asset": "google-screen",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/7/children/3/children/2/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "flash1-bezel-spill-window",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    0.0,
+    5.297
+   ],
+   "json_path": "/root/children/0/children/8/children/0",
+   "local_time_window": [
+    0,
+    5.3
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "flash1-bezel-spill",
+   "type": "image",
+   "asset": "crt-bezel-spill",
+   "visible_scene": [
+    1.067,
+    1.9
+   ],
+   "json_path": "/root/children/0/children/8/children/0/children/0",
+   "local_time_window": [
+    1.265,
+    2.1014
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "flash1-glow-window",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    0.0,
+    5.297
+   ],
+   "json_path": "/root/children/0/children/8/children/1",
+   "local_time_window": [
+    0,
+    5.3
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "flash1-glow",
+   "type": "image",
+   "asset": "crt-phosphor",
+   "visible_scene": [
+    1.067,
+    1.9
+   ],
+   "json_path": "/root/children/0/children/8/children/1/children/0",
+   "local_time_window": [
+    1.265,
+    2.1014
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "flash1-glare-window",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    0.0,
+    5.297
+   ],
+   "json_path": "/root/children/0/children/8/children/2",
+   "local_time_window": [
+    0,
+    5.3
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "flash1-glare",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    1.09,
+    1.757
+   ],
+   "json_path": "/root/children/0/children/8/children/2/children/0",
+   "local_time_window": [
+    1.2889,
+    1.9581
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "flash2-bezel-spill-window",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    9.37,
+    14.567
+   ],
+   "json_path": "/root/children/0/children/8/children/3",
+   "local_time_window": [
+    9.3667,
+    14.5667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "flash2-bezel-spill",
+   "type": "image",
+   "asset": "crt-bezel-spill",
+   "visible_scene": [
+    12.153,
+    12.63
+   ],
+   "json_path": "/root/children/0/children/8/children/3/children/0",
+   "local_time_window": [
+    12.1526,
+    12.6331
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "flash2-glow-window",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    9.37,
+    14.567
+   ],
+   "json_path": "/root/children/0/children/8/children/4",
+   "local_time_window": [
+    9.3667,
+    14.5667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "flash2-glow",
+   "type": "image",
+   "asset": "crt-phosphor",
+   "visible_scene": [
+    12.153,
+    12.63
+   ],
+   "json_path": "/root/children/0/children/8/children/4/children/0",
+   "local_time_window": [
+    12.1526,
+    12.6331
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "flash2-glare-window",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    9.37,
+    14.567
+   ],
+   "json_path": "/root/children/0/children/8/children/5",
+   "local_time_window": [
+    9.3667,
+    14.5667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "flash2-glare",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    12.173,
+    12.55
+   ],
+   "json_path": "/root/children/0/children/8/children/5/children/0",
+   "local_time_window": [
+    12.1717,
+    12.5517
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "book-shadow",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    0.0,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/9/children/0",
+   "local_time_window": [
+    0,
+    23.3333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "dictionary",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    0.0,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/9/children/1",
+   "local_time_window": [
+    0,
+    23.3333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "turning-page-1",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    5.74,
+    6.387
+   ],
+   "json_path": "/root/children/0/children/9/children/2",
+   "local_time_window": [
+    5.7711,
+    6.2717
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "turning-page-2",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    6.16,
+    6.767
+   ],
+   "json_path": "/root/children/0/children/9/children/3",
+   "local_time_window": [
+    6.095,
+    6.5661
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "turning-page-3",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    6.58,
+    7.187
+   ],
+   "json_path": "/root/children/0/children/9/children/4",
+   "local_time_window": [
+    6.4189,
+    6.89
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "book-b007",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/9/children/5",
+   "local_time_window": [
+    23.3333,
+    30.6667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-book-shadow",
+   "type": "image",
+   "asset": "polish-book47-shadow",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/9/children/5/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-dictionary",
+   "type": "image",
+   "asset": "book47",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/9/children/5/children/1/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "book-b008",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/9/children/6",
+   "local_time_window": [
+    30.6667,
+    35.3
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-book-shadow",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/9/children/6/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": "B008 book close: the same dictionary model re-rendered in Blender at every 30 fps frame (was ChatGPT's 19 images, ~15 fps with repeats); the slide to its closed place is part of the render."
+  },
+  {
+   "id": "handoff-rest-shadow",
+   "type": "image",
+   "asset": "polish-book-rise-00-shadow",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/9/children/6/children/0/children/1",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": "the resting shadow the next layer (book-settled) continues with"
+  },
+  {
+   "id": "handoff-dictionary",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/9/children/6/children/1/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": "B008 book close: the same dictionary model re-rendered in Blender at every 30 fps frame (was ChatGPT's 19 images, ~15 fps with repeats); the slide to its closed place is part of the render."
+  },
+  {
+   "id": "book-settled",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    38.2,
+    38.737
+   ],
+   "json_path": "/root/children/0/children/9/children/7",
+   "local_time_window": [
+    35.3,
+    35.84
+   ],
+   "clock": false,
+   "camera": null,
+   "why": "holds to 35.84 so it meets the camera passes with no empty frame at 38.733 s"
+  },
+  {
+   "id": "held-book-shadow",
+   "type": "image",
+   "asset": "polish-book-rise-00-shadow",
+   "visible_scene": [
+    38.2,
+    38.737
+   ],
+   "json_path": "/root/children/0/children/9/children/7/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "held-book",
+   "type": "image",
+   "asset": "polish-book-rise-00",
+   "visible_scene": [
+    38.2,
+    38.737
+   ],
+   "json_path": "/root/children/0/children/9/children/7/children/1/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "words-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    1.723,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/10/children/0",
+   "local_time_window": [
+    2.205,
+    23.3333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "words-shadow-silhouette",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    1.723,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/10/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "words-label",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    1.723,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/10/children/1",
+   "local_time_window": [
+    2.205,
+    23.3333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "words-dot",
+   "type": "image",
+   "asset": "words-seed-dark",
+   "visible_scene": [
+    1.723,
+    1.807
+   ],
+   "json_path": "/root/children/0/children/10/children/2",
+   "local_time_window": [
+    2.205,
+    2.3439
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "words-b007",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/10/children/3",
+   "local_time_window": [
+    23.3333,
+    30.6667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-words-shadow-silhouette",
+   "type": "image",
+   "asset": "words20",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/10/children/3/children/0/children/0/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-words",
+   "type": "image",
+   "asset": "words20",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/10/children/3/children/1/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "words-b008",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/10/children/4",
+   "local_time_window": [
+    30.6667,
+    35.3
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-words-shadow-silhouette",
+   "type": "image",
+   "asset": "words20",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/10/children/4/children/0/children/0/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-words",
+   "type": "image",
+   "asset": "words20",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/10/children/4/children/1/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "numbers-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    2.473,
+    9.42
+   ],
+   "json_path": "/root/children/0/children/11/children/0",
+   "local_time_window": [
+    2.865,
+    9.3667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "numbers-shadow-silhouette",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    2.473,
+    9.42
+   ],
+   "json_path": "/root/children/0/children/11/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "numbers-label",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    2.473,
+    9.42
+   ],
+   "json_path": "/root/children/0/children/11/children/1",
+   "local_time_window": [
+    2.865,
+    9.3667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "numbers-dot-window",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    0.0,
+    5.29
+   ],
+   "json_path": "/root/children/0/children/11/children/2",
+   "local_time_window": [
+    0,
+    5.3
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "numbers-dot",
+   "type": "image",
+   "asset": "numbers-seed",
+   "visible_scene": [
+    2.473,
+    2.547
+   ],
+   "json_path": "/root/children/0/children/11/children/2/children/0",
+   "local_time_window": [
+    2.865,
+    2.9544
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "english-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    6.267,
+    9.28
+   ],
+   "json_path": "/root/children/0/children/12/children/0",
+   "local_time_window": [
+    6.89,
+    9.3667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "english-shadow-silhouette",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    6.267,
+    9.28
+   ],
+   "json_path": "/root/children/0/children/12/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "english-shadow-held",
+   "type": "image",
+   "asset": "english0",
+   "visible_scene": [
+    9.283,
+    14.567
+   ],
+   "json_path": "/root/children/0/children/12/children/1",
+   "local_time_window": [
+    9.3667,
+    14.5667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "english-label",
+   "type": "sequence",
+   "asset": null,
+   "visible_scene": [
+    6.267,
+    14.567
+   ],
+   "json_path": "/root/children/0/children/12/children/2",
+   "local_time_window": [
+    6.89,
+    14.5667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "count-shadow",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    9.6,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/13/children/0",
+   "local_time_window": [
+    10.3317,
+    23.3333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "count-shadow-silhouette",
+   "type": "atlas",
+   "asset": "second-numbers",
+   "visible_scene": [
+    9.6,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/13/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "count-label",
+   "type": "atlas",
+   "asset": "second-numbers",
+   "visible_scene": [
+    9.6,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/13/children/1",
+   "local_time_window": [
+    10.3317,
+    23.3333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "count-dot-window",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    8.743,
+    14.567
+   ],
+   "json_path": "/root/children/0/children/13/children/2",
+   "local_time_window": [
+    9.3667,
+    14.5667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "count-dot",
+   "type": "image",
+   "asset": "numbers-seed",
+   "visible_scene": [
+    9.6,
+    9.71
+   ],
+   "json_path": "/root/children/0/children/13/children/2/children/0",
+   "local_time_window": [
+    10.3317,
+    10.4728
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "count-b007",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/13/children/3",
+   "local_time_window": [
+    23.3333,
+    30.6667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-numbers-shadow-silhouette",
+   "type": "atlas",
+   "asset": "second-numbers",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/13/children/3/children/0/children/0/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-numbers",
+   "type": "atlas",
+   "asset": "second-numbers",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/13/children/3/children/1/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "numeral-reflection",
+   "type": "atlas",
+   "asset": "numeral-glaze-sweep",
+   "visible_scene": [
+    26.09,
+    26.687
+   ],
+   "json_path": "/root/children/0/children/13/children/3/children/2/children/0/children/0",
+   "local_time_window": [
+    25.5233,
+    26.1233
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "count-b008",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/13/children/4",
+   "local_time_window": [
+    30.6667,
+    35.3
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-numbers-shadow-silhouette",
+   "type": "atlas",
+   "asset": "second-numbers",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/13/children/4/children/0/children/0/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-numbers",
+   "type": "atlas",
+   "asset": "second-numbers",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/13/children/4/children/1/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "curl-arrow",
+   "type": "atlas",
+   "asset": "curl-arrow",
+   "visible_scene": [
+    9.603,
+    11.6
+   ],
+   "json_path": "/root/children/0/children/14/children/0",
+   "local_time_window": [
+    9.6,
+    11.6
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "card-placement",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    14.57,
+    15.147
+   ],
+   "json_path": "/root/children/0/children/15/children/0",
+   "local_time_window": [
+    14.5667,
+    15.1467
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "card-placement-2",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    14.71,
+    15.147
+   ],
+   "json_path": "/root/children/0/children/15/children/0/children/0",
+   "local_time_window": [
+    14.71,
+    15.1467
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "paper-contact",
+   "type": "atlas",
+   "asset": "polish-stock-shadow",
+   "visible_scene": [
+    14.71,
+    15.147
+   ],
+   "json_path": "/root/children/0/children/15/children/0/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "card",
+   "type": "atlas",
+   "asset": "workshop-card",
+   "visible_scene": [
+    14.71,
+    15.147
+   ],
+   "json_path": "/root/children/0/children/15/children/0/children/0/children/1",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "pencil-placement",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    14.57,
+    15.147
+   ],
+   "json_path": "/root/children/0/children/15/children/1",
+   "local_time_window": [
+    14.5667,
+    15.1467
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "pencil-placement-2",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    14.823,
+    15.147
+   ],
+   "json_path": "/root/children/0/children/15/children/1/children/0",
+   "local_time_window": [
+    14.82,
+    15.1467
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "pencil-contact",
+   "type": "atlas",
+   "asset": "polish-pencil-shadow",
+   "visible_scene": [
+    14.823,
+    15.147
+   ],
+   "json_path": "/root/children/0/children/15/children/1/children/0/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "pencil",
+   "type": "atlas",
+   "asset": "workshop-pencil",
+   "visible_scene": [
+    14.823,
+    15.147
+   ],
+   "json_path": "/root/children/0/children/15/children/1/children/0/children/0/children/1",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "writing-set",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    15.15,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/15/children/2",
+   "local_time_window": [
+    15.1467,
+    23.3333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "paper-contact-2",
+   "type": "atlas",
+   "asset": "polish-stock-shadow",
+   "visible_scene": [
+    15.15,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/15/children/2/children/0/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "card-2",
+   "type": "atlas",
+   "asset": "workshop-card",
+   "visible_scene": [
+    15.15,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/15/children/2/children/0/children/0/children/1",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "mark",
+   "type": "image",
+   "asset": "attempt-mark",
+   "visible_scene": [
+    15.15,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/15/children/2/children/0/children/1",
+   "local_time_window": [
+    15.1467,
+    23.3333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "option-upper",
+   "type": "image",
+   "asset": "option-upper",
+   "visible_scene": [
+    19.397,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/15/children/2/children/0/children/2",
+   "local_time_window": [
+    18.83,
+    23.3333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "option-lower",
+   "type": "image",
+   "asset": "option-lower",
+   "visible_scene": [
+    19.49,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/15/children/2/children/0/children/3",
+   "local_time_window": [
+    18.9578,
+    23.3333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "junction-ring",
+   "type": "image",
+   "asset": "junction-ring",
+   "visible_scene": [
+    16.72,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/15/children/2/children/0/children/4",
+   "local_time_window": [
+    16.2564,
+    23.3333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "pencil-contact-2",
+   "type": "atlas",
+   "asset": "polish-pencil-shadow",
+   "visible_scene": [
+    15.15,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/15/children/2/children/0/children/5/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "pencil-2",
+   "type": "atlas",
+   "asset": "workshop-pencil",
+   "visible_scene": [
+    15.15,
+    23.897
+   ],
+   "json_path": "/root/children/0/children/15/children/2/children/0/children/5/children/0/children/1/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "writing-b007",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/15/children/3",
+   "local_time_window": [
+    23.3333,
+    30.6667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-paper-contact",
+   "type": "atlas",
+   "asset": "polish-stock-shadow",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/15/children/3/children/0/children/0/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-card",
+   "type": "atlas",
+   "asset": "workshop-card",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/15/children/3/children/0/children/0/children/0/children/1",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-mark",
+   "type": "image",
+   "asset": "attempt-mark",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/15/children/3/children/0/children/0/children/1",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-option-upper",
+   "type": "image",
+   "asset": "option-upper",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/15/children/3/children/0/children/0/children/2",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-option-lower",
+   "type": "image",
+   "asset": "option-lower",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/15/children/3/children/0/children/0/children/3",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-junction-ring",
+   "type": "image",
+   "asset": "junction-ring",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/15/children/3/children/0/children/0/children/4",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-pencil-contact",
+   "type": "atlas",
+   "asset": "polish-pencil-shadow",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/15/children/3/children/0/children/0/children/5/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "b8-pencil",
+   "type": "atlas",
+   "asset": "workshop-pencil",
+   "visible_scene": [
+    23.9,
+    33.563
+   ],
+   "json_path": "/root/children/0/children/15/children/3/children/0/children/0/children/5/children/0/children/1/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "writing-b008",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/15/children/4",
+   "local_time_window": [
+    30.6667,
+    35.3
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-writing-set",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    33.567,
+    34.897
+   ],
+   "json_path": "/root/children/0/children/15/children/4/children/0/children/0",
+   "local_time_window": [
+    30.666666666666668,
+    32.0
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-paper-contact",
+   "type": "atlas",
+   "asset": "polish-stock-shadow",
+   "visible_scene": [
+    33.567,
+    34.897
+   ],
+   "json_path": "/root/children/0/children/15/children/4/children/0/children/0/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-card",
+   "type": "atlas",
+   "asset": "workshop-card",
+   "visible_scene": [
+    33.567,
+    34.897
+   ],
+   "json_path": "/root/children/0/children/15/children/4/children/0/children/0/children/0/children/1",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-mark",
+   "type": "image",
+   "asset": "attempt-mark",
+   "visible_scene": [
+    33.567,
+    34.897
+   ],
+   "json_path": "/root/children/0/children/15/children/4/children/0/children/0/children/1",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-option-upper",
+   "type": "image",
+   "asset": "option-upper",
+   "visible_scene": [
+    33.567,
+    34.897
+   ],
+   "json_path": "/root/children/0/children/15/children/4/children/0/children/0/children/2",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-option-lower",
+   "type": "image",
+   "asset": "option-lower",
+   "visible_scene": [
+    33.567,
+    34.897
+   ],
+   "json_path": "/root/children/0/children/15/children/4/children/0/children/0/children/3",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-junction-ring",
+   "type": "image",
+   "asset": "junction-ring",
+   "visible_scene": [
+    33.567,
+    34.897
+   ],
+   "json_path": "/root/children/0/children/15/children/4/children/0/children/0/children/4",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-pencil-contact",
+   "type": "atlas",
+   "asset": "polish-pencil-shadow",
+   "visible_scene": [
+    33.567,
+    34.897
+   ],
+   "json_path": "/root/children/0/children/15/children/4/children/0/children/0/children/5/children/0/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "handoff-pencil",
+   "type": "atlas",
+   "asset": "workshop-pencil",
+   "visible_scene": [
+    33.567,
+    34.897
+   ],
+   "json_path": "/root/children/0/children/15/children/4/children/0/children/0/children/5/children/0/children/1/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "tray-landing-b008",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/16/children/0",
+   "local_time_window": [
+    30.6667,
+    35.3
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "tray-contact-shadow",
+   "type": "image",
+   "asset": "centered-contact",
+   "visible_scene": [
+    33.567,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/16/children/0/children/0",
+   "local_time_window": [
+    30.6667,
+    35.3
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "tray-landing",
+   "type": "views",
+   "asset": null,
+   "visible_scene": [
+    37.533,
+    38.197
+   ],
+   "json_path": "/root/children/0/children/16/children/0/children/1",
+   "local_time_window": [
+    34.63333333333333,
+    35.3
+   ],
+   "clock": false,
+   "camera": null,
+   "why": "B008 tray landing: the six landing stills as one continuous pose (cross-fade of neighbours) that advances every frame with the fall; was a stepped sequence holding each still 2-3 frames (repeat at 37.8 s)"
+  },
+  {
+   "id": "tray-settled",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    38.2,
+    38.737
+   ],
+   "json_path": "/root/children/0/children/16/children/1",
+   "local_time_window": [
+    35.3,
+    35.84
+   ],
+   "clock": false,
+   "camera": null,
+   "why": "holds to 35.84 so it meets the camera passes with no empty frame at 38.733 s"
+  },
+  {
+   "id": "held-tray-shadow",
+   "type": "image",
+   "asset": "centered-contact",
+   "visible_scene": [
+    38.2,
+    38.737
+   ],
+   "json_path": "/root/children/0/children/16/children/1/children/0",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "held-tray",
+   "type": "image",
+   "asset": "centered-landing-5",
+   "visible_scene": [
+    38.2,
+    38.737
+   ],
+   "json_path": "/root/children/0/children/16/children/1/children/1",
+   "local_time_window": null,
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "teaching-handoff",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    41.1,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0",
+   "local_time_window": [
+    38.96666666666667,
+    126.2
+   ],
+   "clock": false,
+   "camera": null,
+   "why": "hands the overhead teaching tray over to the tilting camera: it fades exactly as ChatGPT's handoff still fades along the pose (B021)"
+  },
+  {
+   "id": "teaching",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    41.1,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0",
+   "local_time_window": [
+    38.96666666666667,
+    1000000000.0
+   ],
+   "clock": true,
+   "camera": null,
+   "why": "The overhead tray as a teaching surface: equal-unit rule, canoe/yacht/galleon with plaques, numerals 2/4/8, then the counter \"4\" that looks up yacht (B009-B010)."
+  },
+  {
+   "id": "teaching-surface",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    41.12,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0/children/0",
+   "local_time_window": [
+    38.1133333333,
+    120.46666666666667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "equal-unit-rule",
+   "type": "image",
+   "asset": "one-number-rule",
+   "visible_scene": [
+    41.12,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0/children/0/children/0",
+   "local_time_window": [
+    0,
+    82.4133333333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "illustrated-key-yacht",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    41.12,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0/children/0/children/3/children/0",
+   "local_time_window": [
+    0,
+    52.3933333333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "yacht-print-contact-shadow",
+   "type": "image",
+   "asset": "sticker-yacht-shadow",
+   "visible_scene": [
+    43.597,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0/children/0/children/3/children/0/children/0",
+   "local_time_window": [
+    40.6933333333,
+    120.46666666666667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further dow"
+  },
+  {
+   "id": "yacht-print",
+   "type": "image",
+   "asset": "sticker-yacht",
+   "visible_scene": [
+    43.597,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0/children/0/children/3/children/0/children/1",
+   "local_time_window": [
+    40.6933333333,
+    120.46666666666667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, t"
+  },
+  {
+   "id": "yacht-stone",
+   "type": "image",
+   "asset": "yacht-stone-glazed",
+   "visible_scene": [
+    43.597,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0/children/0/children/3/children/0/children/2",
+   "local_time_window": [
+    40.6933333333,
+    120.46666666666667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "yacht-numeral",
+   "type": "image",
+   "asset": "one-number-4",
+   "visible_scene": [
+    44.037,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0/children/0/children/3/children/1",
+   "local_time_window": [
+    41.1333333333,
+    82.4133333333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "withdraw-yacht",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    41.12,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0/children/0/children/3/children/8",
+   "local_time_window": [
+    0,
+    120.46666666666667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "illustrated-key-canoe",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    41.12,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0/children/0/children/4/children/0",
+   "local_time_window": [
+    0,
+    52.3933333333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "canoe-print-contact-shadow",
+   "type": "image",
+   "asset": "sticker-canoe-shadow",
+   "visible_scene": [
+    42.417,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0/children/0/children/4/children/0/children/0",
+   "local_time_window": [
+    39.5133333333,
+    120.46666666666667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further dow"
+  },
+  {
+   "id": "canoe-print",
+   "type": "image",
+   "asset": "sticker-canoe",
+   "visible_scene": [
+    42.417,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0/children/0/children/4/children/0/children/1",
+   "local_time_window": [
+    39.5133333333,
+    120.46666666666667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, t"
+  },
+  {
+   "id": "canoe-stone",
+   "type": "image",
+   "asset": "canoe-stone-glazed",
+   "visible_scene": [
+    42.417,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0/children/0/children/4/children/0/children/2",
+   "local_time_window": [
+    39.5133333333,
+    120.46666666666667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "canoe-numeral",
+   "type": "image",
+   "asset": "one-number-2",
+   "visible_scene": [
+    42.957,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0/children/0/children/4/children/1",
+   "local_time_window": [
+    40.0533333333,
+    82.4133333333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "withdraw-canoe",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    41.12,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0/children/0/children/4/children/4",
+   "local_time_window": [
+    0,
+    120.46666666666667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "illustrated-key-galleon",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    41.12,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0/children/0/children/5/children/0",
+   "local_time_window": [
+    0,
+    52.3933333333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "galleon-print-contact-shadow",
+   "type": "image",
+   "asset": "sticker-galleon-shadow",
+   "visible_scene": [
+    44.737,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0/children/0/children/5/children/0/children/0",
+   "local_time_window": [
+    41.8333333333,
+    120.46666666666667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further dow"
+  },
+  {
+   "id": "galleon-print",
+   "type": "image",
+   "asset": "sticker-galleon",
+   "visible_scene": [
+    44.737,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0/children/0/children/5/children/0/children/1",
+   "local_time_window": [
+    41.8333333333,
+    120.46666666666667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, t"
+  },
+  {
+   "id": "galleon-stone",
+   "type": "image",
+   "asset": "galleon-stone-glazed",
+   "visible_scene": [
+    44.737,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0/children/0/children/5/children/0/children/2",
+   "local_time_window": [
+    41.8333333333,
+    120.46666666666667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "galleon-numeral",
+   "type": "image",
+   "asset": "one-number-8",
+   "visible_scene": [
+    45.293,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0/children/0/children/5/children/1",
+   "local_time_window": [
+    42.3933333333,
+    82.4133333333
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  },
+  {
+   "id": "withdraw-galleon",
+   "type": "group",
+   "asset": null,
+   "visible_scene": [
+    41.12,
+    46.2
+   ],
+   "json_path": "/root/children/2/children/0/children/0/children/0/children/5/children/4",
+   "local_time_window": [
+    0,
+    120.46666666666667
+   ],
+   "clock": false,
+   "camera": null,
+   "why": ""
+  }
+ ]
+}

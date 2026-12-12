@@ -1,0 +1,144 @@
+[
+ {
+  "job_id": "STD-CANON-B083",
+  "author": "ravi",
+  "files": [
+   "context/B083.md",
+   "jobs/ctx/6935.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B083.md": [
+    124212,
+    124248
+   ]
+  },
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "done: 9 bullets renamed std.* B083, ATOM 6936, re-review effective yes",
+  "enqueued_at": 1797097966.6415896
+ },
+ {
+  "job_id": "STD-CANON-B084",
+  "author": "ravi",
+  "files": [
+   "context/B084.md",
+   "jobs/ctx/6937.md",
+   "jobs/ctx/6938.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B084.md": [
+    105715,
+    105751
+   ]
+  },
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "done: 9 bullets renamed std.* B084, ATOM 6938, re-review effective yes",
+  "enqueued_at": 1797097979.3329144
+ },
+ {
+  "job_id": "LEARN-1252",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6950.md",
+   "knowledge/UPTAKE.md",
+   "playbooks/STD.md"
+  ],
+  "lines_added": 108,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "lessons L-255..L-264, uptake, HQ, STD.md gate",
+  "enqueued_at": 1797098026.2441354
+ },
+ {
+  "job_id": "TLDR-1253",
+  "author": "ravi",
+  "files": [
+   "context/B086e.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/6951.md",
+   "jobs/ctx/6952.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 23,
+  "beat_bytes": {
+   "B086e.md": [
+    83677,
+    85575
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done-unreviewed: B086e 4 gap lines closed plan-ready row6951 REVIEW6952 lessons L258-264 HQ ack",
+  "enqueued_at": 1797098266.632523
+ },
+ {
+  "job_id": "SYNC-MERGE-1259",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3151.md",
+   "jobs/ctx/3187.md",
+   "jobs/ctx/6089.md",
+   "jobs/ctx/6094.md",
+   "jobs/ctx/6099.md",
+   "jobs/ctx/6279.md",
+   "jobs/ctx/6280.md"
+  ],
+  "lines_added": 111,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1259",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/WORKER_BRIEF.md",
+   "context/b061-065.style.md",
+   "context/jobstats.py",
+   "context/units/unit-01/PANEL_SPEC.md",
+   "context/units/unit-01/groundtruth/events.json",
+   "context/units/unit-01/groundtruth/v0/log.txt",
+   "context/units/unit-01/panel_list.json",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 6493,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "WORKER_BRIEF.md": [
+    17891,
+    18714
+   ],
+   "b061-065.style.md": [
+    5940,
+    5940
+   ],
+   "PANEL_SPEC.md": [
+    0,
+    8448
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]
