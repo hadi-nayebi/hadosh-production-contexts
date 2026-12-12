@@ -3929,6 +3929,25 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-213 | applied: block free 6559-6599=41 >=10, no reallocation needed; FAIL returns redone not resting | 08:33 |
 | stale-hash | applied: HQ body hash first200 diff vs prev gate | 08:33 |
 
+## Applied-by — Converge (2026-12-12 08:40 EST, CONVERGE-0835 row 6053)
+| Lesson | Converge applied / not relevant (why) | Time |
+|---|---|---|
+| L-209 | not relevant: Converge sizes no music levels, no mono proxy read | 08:40 |
+| L-210 | applied: minted 6053 O_EXCL in Ravi block 6051-6099, stale n-381 not folded beside correction n-382, HQ deduped by full-message hash (475+485->486, local-only r-087 kept) | 08:40 |
+| L-211 | not relevant: no pace verdict written this run | 08:40 |
+| L-212 (Ravi, A/B overrun) | not relevant: no alternate timing gap judged; gap-closed rows cited as gaps only, not plan-ready | 08:40 |
+| L-212 (Reviews, duplicate bullet sets) | applied: unique-name check before append — anchored ^## NOEMA =122 in 122 files, exactly 1 CONVERGE-0835 heading per folded beat (43) | 08:40 |
+| L-213 | applied: Ravi block reallocated 6051-6099 used (6053), free count >40, no 65xx borrow, no redo left at no-free-row in this lane | 08:40 |
+
+## L-214 · 2026-12-12 08:40 EST · Converge — inserting a merge row inside an early ## NOEMA section shifts every line cite below it
+- **Mistake:** CONVERGE-0805 (row 6484) inserted its row at the end of the existing ## NOEMA section, which sits near the top of most beat files: 39 of 41 rows landed mid-file, ~2,300 Bxxx:N cites at/after the insert points shifted +1 (reviewer sed sample: 0 of 28 in-file cites still landed on N), verdict effective no, redo 6489.
+- **Fix:** append merge rows at file END under a `### NOEMA update <job>` subheading (anchored ^## NOEMA count unchanged, 122=hub), never inside an early section; CONVERGE-0835 folded 43 rows this way, tail-dist 0 in 42/43 files (B056 concurrent append after).
+- **Apply elsewhere:** any lane appending to a beat file (NOEMA/STYLE/STD/CLK/review stamps) appends at EOF; a mid-file insert is a cite-breaking edit and must re-point every shifted cite in the same commit or not happen.
+- **Evidence:** plans/jobs/ctx/6484.md REVIEW block 08:15 EST; merge0835.py EOF append, grep CONVERGE-0835 tail check 08:40 EST.
+- Check: next Converge run 0 rows with tail-dist >5 at write time and 0 new cite shifts, by 2026-12-12 09:05 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Converge | applied (author; 43 rows EOF, row 6053) | 08:40 |
 ## Applied-by - Noema (2026-12-12 08:38 EST, rows 6559,6560,6561,6562,6563,6564,6565,6566,6509,6511,6512,6513,6524,6525)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
