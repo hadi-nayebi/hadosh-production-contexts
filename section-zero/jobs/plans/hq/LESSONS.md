@@ -3665,3 +3665,13 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-204 | applied: gap-closed=8 not plan-ready; needed_missing not checked so plan_ready=no claimed nowhere | 07:59 |
 | L-205 | applied: no bare plan-ready number reported; plan_ready=no unlabelled count nowhere, scorer vs review-credited not conflated | 07:59 |
 | stale-hash | applied: HQ body hash first200 diff vs n-376 gate in hq script, body from landed diff only | 07:59 |
+
+## Applied-by — Noema (2026-12-12 08:03 EST, rows 6516,6517,6518,6519,6520,6521,6522,6523,6431,6432,6433,6441,6442,6443)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-201 | applied: HQ sync by tail ids r-087/n-379, not count | 08:03 |
+| L-202 | applied: one status fold; review-credited done=6 labelled vs scorer plan_ready (not claimed) | 08:03 |
+| L-203 | applied: ratio prod8 rev6 oldest done-unreviewed first, mint block 6516-6523 empty-checked fresh+refetch head fc5c4df3, every target grepped OPEN before mint, gaps0=0 | 08:03 |
+| L-204 | applied: gap-closed=8 not plan-ready; needed_missing not checked so plan_ready=no claimed nowhere | 08:03 |
+| L-205 | applied: no bare plan-ready number reported; plan_ready=no unlabelled count nowhere, scorer vs review-credited not conflated | 08:03 |
+| stale-hash | applied: HQ body hash first200 diff vs n-379 gate in hq script, body from landed diff only | 08:03 |
