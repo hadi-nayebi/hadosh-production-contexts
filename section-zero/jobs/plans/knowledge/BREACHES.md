@@ -1,4 +1,4 @@
-# BREACHES — open standards breaches in the live film (generated 2026-12-12 18:17 EST by plans/knowledge/obs/std_compact.py)
+# BREACHES — open standards breaches in the live film (generated 2026-12-12 18:50 EST by plans/knowledge/obs/std_compact.py)
 
 One row per BREACH an STD job measured. Learning turns top breaches into ATOM rows itself (Stage 1b, next free numeric row, never waits for HQ ack); a fixed breach disappears on the STD re-run. WATCH lines stay in the beat files only.
 
@@ -111,7 +111,6 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B023 | std.pacing.gap_after | 1.21 s (B023 ends cut 143.78 -> B024 starts 144.99; -40 dB check 1.02 s, threshold-sensitive) | 0.8-1.0 target / 1.2 cap | B023.md ## AUDIO gap after (-35/-40 dB scan) |
 | B023 | std.pacing.gap_max | max gap 1.37 s | <=2.0 s unit boundary / <=1.2 s between lines | B023.md ## AUDIO gaps (-35 dB scan) |
 | B023 | std.pacing.density | 83.7% (6.280 s speech / 7.500 s beat 139.245-146.745; both modes play [voice-023:ravi=ravi-b023]; -40 dB cross | <=75% | work/6168/density.py B023 on exact staging tree work/6118/pristine (B0 |
-| B023 | std.legibility.caption_time | 7.23 s on screen | >=0.83 / <=7 s | legibility_census.py B023 |
 | B023 | std.narration.speech_wpm | 216 wpm clip (24 words / 6.67 s Ravi take) | 140-170 wpm | B023.md ours clock voice-023 139.470-146.139 on b021-025.json |
 | B023 | std.narration.new_term | era axis introduced at 192 wpm running, 1.37 s pause before line | new term <=140 wpm + >=0.6 s pause | B023.md ## AUDIO gap before + attention_census.py |
 | B024 | std.pacing.gap_before | 1.21 s cut (B023 speech ends 143.78 -> B024 starts 144.99; -40 dB cross-check 1.02 s, threshold-sensitive) | 0.6/0.8-1.0/1.2 s (1.5-2.0 unit boundary) | B023.md ## AUDIO gap after (-35 dB scan) |
@@ -120,7 +119,6 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B024 | std.narration.speech_wpm | 241 wpm clip (20 words / 4.97 s ravi clip) | 140-170 wpm | B024.md voice asset 147.126-152.096 on b021-025.json |
 | B024 | std.narration.new_term | 'yacht' test introduced at 203 wpm running, 1.21 s pause before line | new term <=140 wpm + >=0.6 s pause | B023.md ## AUDIO gap after + attention_census.py |
 | B025 | std.pacing.density | 81.6% (6.090 s speech / 7.467 s beat 152.645-160.112; both modes play [voice-025:ravi=ravi-b025]; -40 dB cross | <=75% | work/6168/density.py B025 on exact staging tree work/6118/pristine (B0 |
-| B025 | std.legibility.caption_time | 7.37 s on screen | >=0.83 / <=7 s | legibility_census.py B025 |
 | B025 | std.narration.speech_wpm | 281 wpm cut speech (26 words / 5.55 s speech) | 140-170 wpm | B025.md ## AUDIO segments (-35 dB scan) |
 | B025 | std.narration.new_term | 'runabout'/'motorboat' introduced at 209 wpm running, 1.06 s pause before line | new term <=140 wpm + >=0.6 s pause | B025.md ## AUDIO gaps + attention_census.py |
 | B026 | std.narration.speech_wpm | 221 wpm clip (23 words / 6.247 s ravi clip; cut 226 wpm) | 140-170 wpm | B026.md asset-voice-ravi on b026-030.json |

@@ -1,0 +1,189 @@
+[
+ {
+  "job_id": "LAYER-B096-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3565.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "reviewed-effective",
+  "what": "review: effective yes",
+  "enqueued_at": 1797119537.8622074
+ },
+ {
+  "job_id": "UNIT1-APPROVED",
+  "author": "ravi",
+  "files": [
+   "context/B030.md",
+   "context/B092.md",
+   "context/B093.md",
+   "context/B095.md",
+   "context/reports/REVIEW-UNIT1-APPROVED.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B030.md": [
+    25708,
+    25708
+   ],
+   "B092.md": [
+    131941,
+    131945
+   ],
+   "B093.md": [
+    119047,
+    119345
+   ],
+   "B095.md": [
+    97000,
+    97378
+   ],
+   "REVIEW-UNIT1-APPROVED.md": [
+    0,
+    548
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review UNIT1-APPROVED (REV-1843)",
+  "enqueued_at": 1797119544.0535212
+ },
+ {
+  "job_id": "LAYER-B094-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3493.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "reviewed-effective",
+  "what": "review: effective yes",
+  "enqueued_at": 1797119568.1667361
+ },
+ {
+  "job_id": "LAYER-B093-1",
+  "author": "ravi",
+  "files": [
+   "context/B030.md",
+   "context/B092.md",
+   "context/B093.md",
+   "context/B095.md",
+   "context/reports/REVIEW-LAYER-B093-1.md",
+   "jobs/ctx/3487.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-LAYER-B093-1.md": [
+    0,
+    551
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review LAYER-B093-1 (REV-1843)",
+  "enqueued_at": 1797119569.7705927
+ },
+ {
+  "job_id": "DASH-TRENDSPAWNS-STALE-1848",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/8752.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "root-cause row: automate trend_spawns writer, deadline 19:48",
+  "enqueued_at": 1797119572.529662
+ },
+ {
+  "job_id": "LAYER-B097a-1",
+  "author": "ravi",
+  "files": [
+   "context/B097a.md",
+   "jobs/ctx/3577.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B097a.md": [
+    51802,
+    51803
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "computer void under B097a (b097a-void film 736.72191-745.171681), queued 1797119492649",
+  "enqueued_at": 1797119596.6228893
+ },
+ {
+  "job_id": "TLDR-1812",
+  "author": "ravi",
+  "files": [
+   "context/B030.md",
+   "context/B092.md",
+   "context/B093.md",
+   "context/B095.md",
+   "context/reports/REVIEW-TLDR-1812.md",
+   "jobs/ctx/8394.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-TLDR-1812.md": [
+    0,
+    502
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review TLDR-1812 (REV-1843)",
+  "enqueued_at": 1797119597.8418946
+ },
+ {
+  "job_id": "SYNC-MERGE-1853",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/8405.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1853",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "knowledge/BREACHES.md",
+   "knowledge/std_full/B023.md",
+   "knowledge/std_full/B025.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 43,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
