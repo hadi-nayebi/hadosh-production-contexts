@@ -1,0 +1,289 @@
+[
+ {
+  "job_id": "LEARN-0122",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/LEARN-0122.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "condense/done: Learning: STD v2 compact + BREACHES.md + lessons L-041..L-049 rows + L-051 + HQ ack",
+   "condense/done: Learning: STD v1 full measurements archive (std_full)"
+  ],
+  "stage": "condense",
+  "status": "done",
+  "what": "STD.md: breach \u2192 ATOM row (R16); HQ ack",
+  "enqueued_at": 1797056399.0188227
+ },
+ {
+  "job_id": "REVIEW-CTX-L-B001",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1838.md",
+   "jobs/ctx/5934.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review 1838 CTX-L-B001: effective no (0 rows pass CTX-L-B001; sweep matched src path substring)",
+  "enqueued_at": 1797058681.9073992
+ },
+ {
+  "job_id": "FIX-OVERWRITE-0151",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "jobs/ctx/2161.md",
+   "jobs/ctx/3093.md",
+   "jobs/ctx/5935.md"
+  ],
+  "lines_added": 83,
+  "lines_removed": 26,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "jobs_repair bridge retired (stale list reset 3093/2161, placeholder resurrection), jobguard newest-wins on pusher/push_jobs, 2161 restored, 2195-2197 duplicate, 5881 placeholder removed",
+  "enqueued_at": 1797058699.4209757
+ },
+ {
+  "job_id": "ATOM-B050-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3653.md",
+   "jobs/ctx/5937.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN-ATOM B050 space: computer-void node atom + EXEC row 5937",
+  "enqueued_at": 1797058714.876297
+ },
+ {
+  "job_id": "SKEL-FIX-B073",
+  "author": "ravi",
+  "files": [
+   "context/reports/SKEL-FIX-B073.md",
+   "jobs/ctx/5326.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "SKEL-FIX-B073.md": [
+    0,
+    2955
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B073 new Ravi take 5.31 syl/s, gap 0.650, fragment re-timed, enqueued 1797058698159",
+  "enqueued_at": 1797058721.6556292
+ },
+ {
+  "job_id": "CTX-HAND-B059>B060",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-HAND-B059-B060.md",
+   "jobs/ctx/1773.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTX-HAND-B059-B060.md": [
+    0,
+    1413
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "HANDOFF B059+B060 pair-labels persist, exit leads voice, regroup sequence; handoff gap closed both beats",
+  "enqueued_at": 1797056694.1520011
+ },
+ {
+  "job_id": "REVIEW-CTX-HAND-B053-B054",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5866.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review row 1767 CTX-HAND-B053>B054 effective yes new2 dup1 gaps_closed1",
+  "enqueued_at": 1797056713.711525
+ },
+ {
+  "job_id": "CTX-HAND-B062>B063",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1776.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "HANDOFF B062>B063 contiguous boundary + label fades, takeover done-unreviewed",
+  "enqueued_at": 1797056732.1207645
+ },
+ {
+  "job_id": "CTX-HAND-B063>B064",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1777.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "takeover done-unreviewed: HAND gap closed, dashed copy unlabelled across edge solidifies as house in B064",
+  "enqueued_at": 1797056738.849192
+ },
+ {
+  "job_id": "CTX-HAND-B061>B062",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1775.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "HANDOFF B061>B062: pair/labels gone, camera freeze/turn, cruise arrow stays (takeover from noema)",
+  "enqueued_at": 1797056767.1067886
+ },
+ {
+  "job_id": "CTX-HAND-B065>B066",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1779.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "HAND staged boundary 432.803582 voice gap 0.650 HAND gap closed",
+  "enqueued_at": 1797056793.8078227
+ },
+ {
+  "job_id": "CTX-HAND-B064>B065",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1778.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "HAND B064>B065 closed: exit-before-flight + staged clock out, preloaded shafts + v2 flight/average stub in",
+  "enqueued_at": 1797056821.0407813
+ },
+ {
+  "job_id": "REVIEW-CTX-HAND-B059-B060",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1773.md",
+   "jobs/ctx/5869.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review row 1773 CTX-HAND-B059>B060 effective yes new3 dup5 ok4 wrong0 gaps_closed1",
+  "enqueued_at": 1797056825.1317127
+ },
+ {
+  "job_id": "CTX-HAND-B066>B067",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1780.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "hand-off splice-in-silence keyed, closes B066 gaps[1] edge, takeover from noema",
+  "enqueued_at": 1797056843.8144968
+ },
+ {
+  "job_id": "SKEL-FIX-B096",
+  "author": "ravi",
+  "files": [
+   "context/B096.md",
+   "jobs/ctx/5940.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B096.md": [
+    0,
+    14068
+   ]
+  },
+  "steps": [
+   "execute/pending: new row: B096 pace 5.52 (REVIEW-SKEL-B096 5700, no row existed)"
+  ],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B096 pace 5.52->5.23 syl/s, gaps 0.777/0.964->0.650/0.650, enqueued 1797059489615",
+  "enqueued_at": 1797058809.0168054
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-021257.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 0e95fb4 ledger (1 jobs)",
+  "enqueued_at": 1797059577.6212292
+ },
+ {
+  "job_id": "SWEEP-0216",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

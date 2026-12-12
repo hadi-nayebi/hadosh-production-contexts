@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "SKEL-FIX-B096",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B096 pace take + gap re-pin",
+  "files": [
+   "system/scenes/section-zero/b095-099.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B096_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "0e95fb468da2ce1684e50008dad6086ab6a35c81"
+ }
+]

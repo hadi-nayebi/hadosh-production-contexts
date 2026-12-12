@@ -1252,4 +1252,13 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Converge | applied (author; B079a.md/B086e.md sections created, hub 101->103) | 02:10 |
-- L-107 (2026-12-12 02:12 EST): CLK 1911-1913 PASS (ok4 wrong1 each) + redo 1914 gaps_closed1, 1915-1919 BLOCKED live-absent gaps_closed0: live ABSENT is a BLOCKED verdict, never a closed gap; scene-cut offset is not a live delta; redo rows land in beat file before review, different worker reviews.
+
+## L-107 · 2026-12-12 02:11 EST · Dashboard — a log parser anchored to one line format silently reads null when the format drifts
+- **Mistake:** collect.py workers regex `^HH:MM slots X/Y` matched no current dispatcher line (`01:58 … → slots 6/6`, `- 02:09 slots 8 (was 6) · running 8/8`), so workers.running/log_slots/log_at were null while the log plainly said 8/8 (snapshot 206).
+- **Fix:** parse `running X/Y` first, else `slots X/Y`, anywhere in the last slots line; log_at = first HH:MM in that line (collect.py da488c1; snapshot workers running=8 slots=8 log_at=02:10).
+- **Apply elsewhere:** any parser of a human-written log line matches the number pattern anywhere in the line and accepts the format variants already in the file; a null where the source shows a number is a collector fault, fixed at source same run.
+- **Evidence:** snapshot 206 workers.running=null vs dispatcher LOG 02:09 running 8/8; after fix running=8/8 delta=0.
+- Check: workers.running non-null next refresh by 02:20 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied (collect.py da488c1, workers 8/8) | 02:11 |
