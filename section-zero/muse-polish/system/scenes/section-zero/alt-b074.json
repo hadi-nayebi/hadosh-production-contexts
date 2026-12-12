@@ -1,7 +1,8 @@
 {
  "_readme": [
   "A/B variants for B074 (ALT-ADD-B074 row 5382, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage queue 2026-12-12: fork/rejoin re-pinned at current staging skeleton clock (B074 start 471.701 / B075 start 477.711, b072-075a 69918e62; prep/manifest times 471.701/477.711); option-b beat unit U05; slot 6.01 s, option b length 6.18 s (+0.17 s vs slot if B picked, default A +0).",
-  "SKEL-FIX-B073 (row 5326, 2026-12-12): fork/rejoin re-pinned (+0.608776 / +0.449635 s) to the new B074/B075 starts after the B073 re-take."
+  "SKEL-FIX-B073 (row 5326, 2026-12-12): fork/rejoin re-pinned (+0.608776 / +0.449635 s) to the new B074/B075 starts after the B073 re-take.",
+  "SKEL-FIX-B074 (row 5327, 2026-12-12): fork 473.089443 -> 473.313354 (new B074 start after B074 re-take), rejoin unchanged; option b re-timed: audio [0.158979, 5.888979], length 6.18 -> 6.154266 so its speech gaps are 0.650/0.650; slot now 5.626948 s, option b 0.527 s longer by design (VARIANTS.md: scene time after rejoin shifts by length - slot), default A +0."
  ],
  "variants": {
   "alt-b074": {
@@ -9,7 +10,7 @@
    "job": "ALT-ADD-B074",
    "fork_beat": "B074",
    "rejoin_beat": "B075",
-   "fork": 473.089443,
+   "fork": 473.313354,
    "rejoin": 478.940302,
    "default": "a",
    "decided": null,
@@ -27,7 +28,7 @@
      "id": "b",
      "label": "B · “purpose is the difference”",
      "picture": "own",
-     "length": 6.18,
+     "length": 6.154266,
      "why": "Exactly one phrase change, \"job explains\" -> \"purpose is\", scope minor, same meaning, same 23 syl; pace in band on the Ravi ALT take, never time-stretched.",
      "src": "src: jobs/ctx/5382.md ALT-ADD-B074 (from TX-B074 row 5196); context/B074.md ## TX + CONCEPTS C071-075-4 + AUDIO audio_timing; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT-ADD; HADI_ARC_20261211-1635.md:32 ARC-9",
      "beats": [
@@ -35,7 +36,7 @@
        "id": "B074",
        "unit": "U05",
        "start": 0,
-       "end": 6.18,
+       "end": 6.154266,
        "arc": "ARC-9",
        "written": {
         "narration": "At the same starting point, the cutter's step points toward patrol. Its purpose is the difference."
@@ -69,7 +70,7 @@
        ],
        "time": [
         0,
-        6.18
+        6.154266
        ],
        "why": "own picture: black under the caption (skeleton layer)"
       },
@@ -85,7 +86,7 @@
        ],
        "time": [
         0,
-        6.18
+        6.154266
        ],
        "why": "caption card = this option's words"
       }
@@ -95,11 +96,11 @@
        "id": "voice-alt-b074-b",
        "asset": "alt-b074-b-voice",
        "time": [
-        0.25,
-        5.98
+        0.158979,
+        5.888979
        ],
        "gain": 0.891,
-       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
+       "why": "this option's line, -1 dB gain; SKEL-FIX-B074: clip placed so speech gaps are 0.650 s in (from B073 speech end) and 0.650 s out (to B075 onset) when B is picked",
        "voices": {
         "hadi": null,
         "ravi": "alt-b074-b-voice",

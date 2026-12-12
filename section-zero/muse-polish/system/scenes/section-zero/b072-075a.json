@@ -1,7 +1,8 @@
 {
  "_readme": [
   "b072-075a: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
-  "SKEL-FIX-B073 (row 5326, 2026-12-12): B073 new Ravi take 6.1075 s (5.31 syl/s); B072->B073 speech gap 1.004 -> 0.650 s; B074/B075/B075a re-timed inside the fragment with equal speech gaps 0.596297 s up to the unchanged B076 onset 488.3675; fragment end 487.937 unchanged, no cross-fragment re-pin."
+  "SKEL-FIX-B073 (row 5326, 2026-12-12): B073 new Ravi take 6.1075 s (5.31 syl/s); B072->B073 speech gap 1.004 -> 0.650 s; B074/B075/B075a re-timed inside the fragment with equal speech gaps 0.596297 s up to the unchanged B076 onset 488.3675; fragment end 487.937 unchanged, no cross-fragment re-pin.",
+  "SKEL-FIX-B074 (row 5327, 2026-12-12): B074 new Ravi take 5.061708 s (5.15 syl/s, was 5.42); B073->B074 speech gap 0.596 -> 0.650 s, B074->B075 0.596 -> 0.640 s; B074 start 473.089443 -> 473.313354; B074 end, B075+ and fragment end unchanged, no cross-fragment re-pin."
  ],
  "beats": [
   {
@@ -33,7 +34,7 @@
    "id": "B073",
    "unit": "U05",
    "start": 466.555854,
-   "end": 473.089443,
+   "end": 473.313354,
    "arc": "ARC-9",
    "written": {
     "narration": "The houseboat pointed us toward homes. The cutter has a different purpose. Where does the cutter's step point?"
@@ -57,7 +58,7 @@
   {
    "id": "B074",
    "unit": "U05",
-   "start": 473.089443,
+   "start": 473.313354,
    "end": 478.940302,
    "arc": "ARC-9",
    "written": {
@@ -176,7 +177,7 @@
     ],
     "time": [
      466.805854,
-     473.339443
+     473.563354
     ],
     "why": "SKEL-B073: caption card = the approved words, on black, until picture layers land."
    },
@@ -191,7 +192,7 @@
      720
     ],
     "time": [
-     473.339443,
+     473.563354,
      479.190302
     ],
     "why": "SKEL-B074: caption card = the approved words, on black, until picture layers land."
@@ -253,8 +254,8 @@
   },
   "ravi-b074": {
    "src": "assets/audio/voice/placeholder-ravi/B074_ravi.wav",
-   "sha256": "440d195d3c8b3be2aa845872c34cade1a3526770ca6cfacdac5bea0daf5f9ff6",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B074 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "6386fe26ef293d739a7ce5df4845f3906ba757be5ce83c95321f31a3100a153d",
+   "note": "Ravi TTS placeholder (SKEL-FIX-B074 row 5327: re-take of the same final_script words, tts speak --speed 112, -50 dB end trim, two-pass loudnorm -20.5 LUFS TP -1.5, 48 kHz s24 mono, not time-stretched; previous take 5.42 syl/s at -35 dB). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b074": {
    "src": "assets/skeleton/captions/B074.png",
@@ -318,11 +319,11 @@
     "id": "voice-b074",
     "asset": "ravi-b074",
     "time": [
-     473.339443,
-     478.89986
+     473.563354,
+     478.625062
     ],
     "gain": 0.891,
-    "why": "B074 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule. SKEL-FIX-B073: re-timed +0.608776 s, speech gap before = 0.596297 s (B073 re-take absorbed inside b072-075a; B076 onset unchanged).",
+    "why": "B074 line, Ravi placeholder (SKEL-FIX-B074 row 5327: new same-words take tts --speed 112, 5.15 syl/s speech-only at -35 dB, lead/trail 0), clip start = B073 speech end 472.913354 + 0.650 s gap; beat start = clip - 0.25; clip end leaves 0.640053 s to the unchanged B075 onset 479.265115. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b074",

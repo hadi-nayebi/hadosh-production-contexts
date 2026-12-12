@@ -96,6 +96,10 @@
      {
       "layer": "skel-cap-b059",
       "why": "skeleton caption card on black (placeholder)"
+     },
+     {
+      "layer": "b059-void",
+      "why": "computer void background (ATOM-B059-1-X)"
      }
     ]
    },
@@ -167,6 +171,23 @@
      368.154354
     ],
     "why": "ATOM-B056-1: computer void under B056 (render.py:197-207 shot '51' drawn on void; notes.py shot_notes['51']); ARC-8 back to local space (context/B056.md:31 C056-060-1); node clock = film - 2.133333, same window as skel-cap-b056"
+   },
+   {
+    "id": "b059-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [1.002004, 0, 0, 0, 0.046593, 0, 0.995124, 0, 0, 0.043387, 0, 0, 0.983961, 0, 0.069664, 0, 0, 0, 1, 0],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     380.955854,
+     387.683333
+    ],
+    "why": "ATOM-B059-1-X: computer void under B059 (render.py:161-165 shot '53a' -> purpose_return.py:30 void.copy(); cut f_0112 near-black); ARC-8 many properties, three at a time (context/B059.md:32 C056-060-4). time = beats-table B059 window film [383.089187, 389.816666] on node clock (film group clock past 33.466333: node = film - 2.133333, player.js mapClock; same rule as b056-void, row 5973). grade = inverse of root grade key 250.635 (hold, active at B059) so the plate is not crushed to black (row 5973)"
    },
    {
     "id": "skel-cap-b056",
