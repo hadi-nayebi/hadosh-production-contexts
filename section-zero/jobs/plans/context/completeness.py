@@ -41,7 +41,7 @@ SCORING RULES v2 — 11 requirement rows, keys = Dashboard tree.py REQ keys (eve
 API (stable, importable):  from completeness import score_beat
   score_beat(path_or_id) -> {'rows': {key: True|False|None}, 'score': float 0-1, 'plan_ready': bool, 'gaps_open': int,
                              'needed_missing': [keys], 'needed_gaps': int}   ('B036' or a path both work)
-UNITS: the root scene JSON has 8 filled units (U01-U08) + 2 empty placeholders; merged to 6
+UNITS: the 21 context units of plans/context/UNITS.md (units/unit-NN/unit-NN.json); was 6 merged groups until 2026-12-12 14:55
   talking-point units: U01+U02, U03, U04, U05, U06, U07+U08 (B108-B109 sit after U08's range -> unit 6).
   Live film = B001-B039 (muse/section-zero-polish cc698c6); B040 built and held.
 """
@@ -54,14 +54,38 @@ OUTDIR = os.path.expanduser('~/workspace/your_files/section-zero/')
 LIVE_LAST = 39
 BUILT_LAST = 40
 
-UNITS = [  # (short name, json units, first, last) — = groups G1..G6
-    ('Opening + one number', 'U01+U02', 1, 20),
-    ('Two numbers', 'U03', 21, 33),
-    ('Speed, lift, computer door', 'U04', 34, 48),
-    ('Inside: boatness, house', 'U05', 49, 77),
-    ('Language space', 'U06', 78, 86),
-    ('Dictionary, calculator, river', 'U07+U08', 87, 109),
-]
+# UNITS = the 21 context units in plans/context/UNITS.md (units/unit-NN/unit-NN.json, Hadi 2026-12-12 03:54;
+# Hadi 14:53: "why are you still grouping them in six"). Boundaries still to be agreed with Hadi.
+# Tuple shape kept for importers: (short name, unit id, first beat number, last beat number).
+UNIT_SHORT = ['Opening and the task', '1D: one number', '2D: a direction', 'More vessels, photo, speed',
+              '3D: lift into space', 'Purpose: 4th number', 'Photos in the void', 'Fan, 4th dim, boatness',
+              'Three at a time: purpose', 'Step points to house', 'House local map', 'Pull back: purposes',
+              'Concept space', 'The ball: islands', 'Language space', 'Phrases, definitions',
+              'Ball bursts', 'Reverse ness highway', 'Sentences to book', 'Bank', 'Attention, prediction']
+
+
+UNIT_RANGE = []  # (first beat id, last beat id) per unit, as written in unit-NN.json
+
+
+def _load_units():
+    units, beat_unit = [], {}
+    UNIT_RANGE.clear()
+    for i in range(1, 100):
+        f = CTX + 'units/unit-%02d/unit-%02d.json' % (i, i)
+        if not os.path.exists(f):
+            break
+        d = json.load(open(f))
+        bs = [b for b in d.get('beats', []) if re.match(r'B\d', b)]
+        nums = [int(re.match(r'B(\d+)', b).group(1)) for b in bs]
+        name = UNIT_SHORT[i - 1] if i <= len(UNIT_SHORT) else d.get('title', 'Unit %d' % i)
+        units.append((name, d.get('unit_id', 'unit-%02d' % i), min(nums), max(nums)))
+        UNIT_RANGE.append((bs[0], bs[-1]))
+        for b in bs:
+            beat_unit[b] = i - 1
+    return units, beat_unit
+
+
+UNITS, UNIT_OF_BEAT = _load_units()
 # keys + order = Dashboard tree.py REQ (hidden_files/dashboard/tree.py)
 REQS = ['clock', 'cut', 'frames', 'live', 'chatgpt', 'hadi', 'style', 'concepts', 'audio', 'assets', 'handoff']
 REQ_LABEL = {'clock': 'Clock', 'cut': 'Cut 0.5 s', 'frames': 'Our frames', 'live': 'Live sync',
@@ -517,7 +541,9 @@ def score_beat(path):
             'needed_missing': d['needed_missing'], 'needed_gaps': d['needed_gaps']}
 
 
-def unit_of(n):
+def unit_of(n, beat=None):
+    if beat is not None and beat in UNIT_OF_BEAT:
+        return UNIT_OF_BEAT[beat]
     for i, u in enumerate(UNITS):
         if u[2] <= n <= u[3]:
             return i
@@ -535,13 +561,14 @@ def main():
     beats = [detail(f) for f in files]
     units = []
     for i, (name, ids, a, b) in enumerate(UNITS):
-        bs = [x for x in beats if unit_of(x['n']) == i]
+        bs = [x for x in beats if unit_of(x['n'], x['beat']) == i]
         req = {}
         for k in REQS:
             ap = [x for x in bs if x['met'][k] is not None]
             req[k] = None if not ap else round(100.0 * sum(1 for x in ap if x['met'][k]) / len(ap))
         live = sum(1 for x in bs if x['live'])
-        units.append({'name': name, 'json_units': ids, 'first': 'B%03d' % a, 'last': 'B%03d' % b,
+        fa, fb = UNIT_RANGE[i] if i < len(UNIT_RANGE) else ('B%03d' % a, 'B%03d' % b)
+        units.append({'name': name, 'json_units': ids, 'first': fa, 'last': fb,
                       'beats': len(bs), 'score': round(statistics.mean(x['score'] for x in bs), 1) if bs else 0,
                       'live_beats': live, 'status': 'live' if live == len(bs) else ('part live' if live else 'not built'),
                       'gaps_open': sum(x['gaps_open'] for x in bs), 'checked': sum(x['checked'] for x in bs),
@@ -559,9 +586,9 @@ def main():
                                   'na': sum(1 for x in beats if x['met'][k] is None)} for k in REQS},
                'weakest': sorted(reqall, key=reqall.get)[:3], 'gaps_open': sum(x['gaps_open'] for x in beats),
                'checked_rows': sum(x['checked'] for x in beats), 'units': units,
-               'groups': [{'id': 'G%d' % (i + 1), 'name': u['name'], 'units': u['json_units'].split('+'),
+               'groups': [{'id': 'U%d' % (i + 1), 'name': u['name'], 'units': u['json_units'].split('+'),
                            'first': u['first'], 'last': u['last'],
-                           'beats': [x['beat'] for x in beats if unit_of(x['n']) == i],
+                           'beats': [x['beat'] for x in beats if unit_of(x['n'], x['beat']) == i],
                            'score': round(u['score'] / 100, 3), 'score_pct': u['score'], 'status': u['status']}
                           for i, u in enumerate(units)],
                'per_beat': [{k: v for k, v in x.items()} for x in beats]}
@@ -596,7 +623,7 @@ def draw(S, beats, now):
     SEMI = FP(fname=F + 'NotoSans-CondensedSemiBold.ttf')
     LAB = FP(fname=F + 'NotoSans-Medium.ttf')
     AIRY = FP(fname=F + 'NotoSans-Light.ttf')
-    W, H = 1080, 2300
+    W, H = 1080, 3500
     fig = plt.figure(figsize=(W / 100, H / 100), dpi=100)
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(H, 0); ax.axis('off')
     bg, ink, mute = '#f6f1e7', '#1f2a2c', '#6b7476'
@@ -610,63 +637,66 @@ def draw(S, beats, now):
     T(600, 175, '%d / %d' % (S['plan_ready'], S['beats']), DISP, 54, ink)
     T(60, 285, 'each beat: how many of 11 kinds of context it has', AIRY, 21, mute)
 
-    # --- unit bars
-    y = 350
-    T(60, y, 'GROUPS', COND, 30, ink); y += 55
-    for u in S['units']:
-        p = u['score']
-        T(60, y, '%d  %s' % (S['units'].index(u) + 1, u['name']), SEMI, 27, ink)
-        tag = {'live': 'LIVE', 'part live': 'PART LIVE', 'not built': 'NOT BUILT'}[u['status']]
-        T(1020, y + 4, 'G%d · %s–%s  ·  %s' % (S['units'].index(u) + 1, u['first'], u['last'], tag), LAB, 17, mute, ha='right')
-        by = y + 44
-        ax.add_patch(FancyBboxPatch((60, by), 800, 46, boxstyle='round,pad=0,rounding_size=10', fc='#e3dccd', ec='none'))
-        if p > 0:
-            ax.add_patch(FancyBboxPatch((60, by), max(800 * p / 100, 20), 46, boxstyle='round,pad=0,rounding_size=10', fc=colour(p), ec='none'))
-        T(880, by - 6, '%d%%' % round(p), DISP, 40, colour(p))
-        y = by + 70
+    T(60, 318, 'units = UNITS.md (21); boundaries still to be agreed with Hadi', SEMI, 19, '#b5651d')
 
-    # --- beat heat strip
-    y += 5
+    # --- unit bars: one compact row per unit
+    y = 365
+    T(60, y, 'UNITS', COND, 30, ink); y += 50
+    for i, u in enumerate(S['units']):
+        p = u['score']
+        tag = {'live': 'LIVE', 'part live': 'PART', 'not built': ''}[u['status']]
+        T(60, y + 2, 'U%d' % (i + 1), DISP, 20, mute)
+        T(118, y + 1, u['name'], SEMI, 20, ink)
+        T(118, y + 29, '%s–%s%s' % (u['first'], u['last'], ('  ·  ' + tag) if tag else ''), LAB, 13, mute)
+        by = y + 8
+        ax.add_patch(FancyBboxPatch((470, by), 430, 30, boxstyle='round,pad=0,rounding_size=8', fc='#e3dccd', ec='none'))
+        if p > 0:
+            ax.add_patch(FancyBboxPatch((470, by), max(430 * p / 100, 16), 30, boxstyle='round,pad=0,rounding_size=8', fc=colour(p), ec='none'))
+        T(1020, by - 4, '%d%%' % round(p), DISP, 26, colour(p), ha='right')
+        y += 56
+
+    # --- beat heat strip, one row per unit
+    y += 15
     T(60, y, 'EVERY BEAT', COND, 30, ink)
     for lx, lt, lc in ((700, 'under 40', '#d64541'), (830, 'under 70', '#f0a500'), (960, '70+', '#2e9e5b')):
         T(lx, y + 8, lt, SEMI, 18, lc)
     y += 50
     cell, gap = 28, 4
     for i, u in enumerate(S['units']):
-        bs = [b for b in beats if unit_of(b['n']) == i]
-        T(270, y - 6, str(i + 1), DISP, 26, mute, ha='right')
-        x = 300
+        bs = [b for b in beats if unit_of(b['n'], b['beat']) == i]
+        T(60, y + 1, 'U%d' % (i + 1), DISP, 18, mute)
+        x = 130
         rowy = y
-        prev = None
         for b in bs:
-            if prev is not None and b['collection'] != prev:
-                x += 6  # small gap between JSON fragment collections
             if x + cell > 1020:
-                x = 300; rowy += cell + gap
+                x = 130; rowy += cell + gap
             ax.add_patch(Rectangle((x, rowy), cell, cell, fc=colour(b['score']), ec='#1f2a2c' if b['live'] else 'none', lw=1.6))
-            prev = b['collection']; x += cell + gap
-        y = rowy + cell + 14
-    T(300, y, 'outlined = in the live film', AIRY, 17, mute); y += 45
+            x += cell + gap
+        y = rowy + cell + 8
+    T(130, y + 2, 'outlined = in the live film', AIRY, 17, mute); y += 50
 
-    # --- requirement x unit heatmap
+    # --- requirement heatmap: units are rows, 11 kinds of context are columns
     T(60, y, 'WHAT IS MISSING', COND, 30, ink); y += 50
-    cx0, cw, ch = 300, 120, 44
-    for j, u in enumerate(S['units']):
-        T(cx0 + j * cw + cw / 2, y, str(j + 1), DISP, 24, mute, ha='center')
-    y += 40
-    for k in REQS:
-        T(60, y + 8, REQ_LABEL[k], SEMI, 23, ink)
-        for j, u in enumerate(S['units']):
+    SHORT = {'clock': 'Clock', 'cut': 'Cut', 'frames': 'Frames', 'live': 'Live', 'chatgpt': 'GPT', 'hadi': 'Hadi',
+             'style': 'Style', 'concepts': 'Ideas', 'audio': 'Audio', 'assets': 'Assets', 'handoff': 'Hand'}
+    cx0, cw, ch = 130, 80, 34
+    for j, k in enumerate(REQS):
+        T(cx0 + j * cw + cw / 2, y, SHORT[k], SEMI, 16, ink, ha='center')
+    y += 32
+    for i, u in enumerate(S['units']):
+        T(60, y + 5, 'U%d' % (i + 1), DISP, 18, mute)
+        for j, k in enumerate(REQS):
             v = u['req'][k]
             x = cx0 + j * cw
             if v is None:
-                ax.add_patch(Rectangle((x + 3, y), cw - 6, ch, fc='#e3dccd', ec='none'))
-                T(x + cw / 2, y + 9, 'n/a', LAB, 15, mute, ha='center')
+                ax.add_patch(Rectangle((x + 2, y), cw - 4, ch, fc='#e3dccd', ec='none'))
+                T(x + cw / 2, y + 8, 'n/a', LAB, 13, mute, ha='center')
             else:
-                ax.add_patch(Rectangle((x + 3, y), cw - 6, ch, fc=colour(v), ec='none', alpha=0.25 + 0.75 * (v > 0)))
-                T(x + cw / 2, y + 5, '%d' % v, DISP, 22, '#ffffff' if v > 0 else ink, ha='center')
-        y += ch + 6
-    T(300, y + 6, 'columns = groups G1–G6 · cell = % of beats that have it', AIRY, 16, mute)
+                ax.add_patch(Rectangle((x + 2, y), cw - 4, ch, fc=colour(v), ec='none', alpha=0.25 + 0.75 * (v > 0)))
+                T(x + cw / 2, y + 4, '%d' % v, DISP, 18, '#ffffff' if v > 0 else ink, ha='center')
+        y += ch + 4
+    T(130, y + 8, 'rows = units U1–U21 · cell = % of the unit\'s beats that have it · Ideas = Concepts, GPT = ChatGPT files', AIRY, 14, mute)
+    T(130, y + 32, 'B110 (leftover number, no narration, in no unit) is counted under U21 here', AIRY, 14, mute)
     T(60, H - 40, 'source: plans/context/B*.md · completeness.py · %s · gaps open %d · reviewer-checked rows %d' % (
         S['generated'], S['gaps_open'], S['checked_rows']), AIRY, 13, mute)
     os.makedirs(OUTDIR, exist_ok=True)

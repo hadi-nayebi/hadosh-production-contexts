@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 19:46 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 20:04 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -2847,7 +2847,7 @@
 | 3196 | B053 | LAYER-pulses | done 06:08 LAYER-B053-4 |
 | 3197 | B053 | LAYER-pace | done 06:13 LAYER-B053-5 |
 | 3198 | B054 | SKEL | done 06:22 SKEL-B054 |
-| 3199 | B054 | LAYER-space | claimed 05:00 LAYER-B054-1 |
+| 3199 | B054 | LAYER-space | done 14:50 LAYER-B054-1 |
 | 3200 | B054 | LAYER-assets | waiting-context 20:22 LAYER-B054-2 |
 | 3201 | B054 | LAYER-camera | waiting-context 20:22 LAYER-B054-3 |
 | 3202 | B054 | LAYER-pulses | waiting-context 20:22 LAYER-B054-4 |
@@ -2871,7 +2871,7 @@
 | 3220 | B057 | LAYER-pulses | done 06:17 LAYER-B057-4 |
 | 3221 | B057 | LAYER-pace | done 06:22 LAYER-B057-5 |
 | 3222 | B058 | SKEL | done 06:32 SKEL-B058 |
-| 3223 | B058 | LAYER-space | done-partial 05:00 LAYER-B058-1 |
+| 3223 | B058 | LAYER-space | done 14:51 LAYER-B058-1 |
 | 3224 | B058 | LAYER-assets | waiting-context 20:22 LAYER-B058-2 |
 | 3225 | B058 | LAYER-camera | waiting-context 20:22 LAYER-B058-3 |
 | 3226 | B058 | LAYER-pulses | waiting-context 20:22 LAYER-B058-4 |
@@ -2913,7 +2913,7 @@
 | 3262 | B064 | LAYER-pulses | waiting-context 20:22 LAYER-B064-4 |
 | 3263 | B064 | LAYER-pace | done 06:32 LAYER-B064-5 |
 | 3264 | B065 | SKEL | done 06:42 SKEL-B065 |
-| 3265 | B065 | LAYER-space | waiting-context 20:22 LAYER-B065-1 |
+| 3265 | B065 | LAYER-space | claimed 05:00 LAYER-B065-1 |
 | 3266 | B065 | LAYER-assets | waiting-context 20:22 LAYER-B065-2 |
 | 3267 | B065 | LAYER-camera | waiting-context 20:22 LAYER-B065-3 |
 | 3268 | B065 | LAYER-pulses | waiting-context 20:22 LAYER-B065-4 |
@@ -3003,13 +3003,13 @@
 | 3352 | B079a | LAYER-pulses | waiting-context 20:22 LAYER-B079a-4 |
 | 3353 | B079a | LAYER-pace | done 07:04 LAYER-B079a-5 |
 | 3354 | B080 | SKEL | pending 07:04 SKEL-B080 |
-| 3355 | B080 | LAYER-space | claimed 05:00 LAYER-B080-1 |
+| 3355 | B080 | LAYER-space | done-partial 05:00 LAYER-B080-1 |
 | 3356 | B080 | LAYER-assets | waiting-context 20:22 LAYER-B080-2 |
 | 3357 | B080 | LAYER-camera | waiting-context 20:22 LAYER-B080-3 |
 | 3358 | B080 | LAYER-pulses | waiting-context 20:22 LAYER-B080-4 |
 | 3359 | B080 | LAYER-pace | done 07:04 LAYER-B080-5 |
 | 3360 | B081 | SKEL | done 07:16 SKEL-B081 |
-| 3361 | B081 | LAYER-space | claimed 05:00 LAYER-B081-1 |
+| 3361 | B081 | LAYER-space | done-partial 05:00 LAYER-B081-1 |
 | 3362 | B081 | LAYER-assets | waiting-context 20:22 LAYER-B081-2 |
 | 3363 | B081 | LAYER-camera | waiting-context 20:22 LAYER-B081-3 |
 | 3364 | B081 | LAYER-pulses | waiting-context 20:22 LAYER-B081-4 |
@@ -5084,16 +5084,16 @@
 | 7008 | B095 | REVIEW | pending 13:55 REVIEW-TLDR-1355 |
 | 7009 | B096 | GAPCLOSE | done 14:22 TLDR-1410 |
 | 7010 | B096 | REVIEW | pending 14:10 REVIEW-TLDR-1410 |
-| 7011 | — | TOOL | done-partial 14:11 DASH-FUTURESTAMP-1410 |
-| 7012 | — | TOOL | RUNNING 14:09 DASH-FILMPIPE-1410 |
+| 7011 | — | TOOL | done 14:50 DASH-FUTURESTAMP-1410 |
+| 7012 | — | TOOL | done-partial 14:50 DASH-FILMPIPE-1410 |
 | 7013 | B067 | CONVERGE | done 14:22 CONVERGE-1405 |
 | 7014 | B051 | GAPCLOSE | done 14:21 f"GAPCLOSE-B051-1400 |
 | 7015 | B056 | GAPCLOSE | done 14:32 GAPCLOSE-B056-1400 |
-| 7016 | B061 | GAPCLOSE | pending 14:32 GAPCLOSE-B061-1400 |
+| 7016 | B061 | GAPCLOSE | done-partial 14:54 GAPCLOSE-B061-1400 |
 | 7017 | B063 | GAPCLOSE | done 14:35 GAPCLOSE-B063-1400 |
-| 7018 | ALL | TOOLS | done-partial 14:16 CTX-CITEGATE-1415 |
+| 7018 | ALL | TOOLS | done 14:50 CTX-CITEGATE-1415 |
 | 7019 | ALL | GAPCLOSE | pending 14:16 CTX-CITESWEEP-1415 |
-| 7020 | B086 | GAPCLOSE | done-partial 14:17 TLDR-1417 |
+| 7020 | B086 | GAPCLOSE | done 14:50 TLDR-1417 |
 | 7021 | B086 | REVIEW | pending 14:20 REVIEW-7020 |
 | 7022 | B106+B108 | GAPCLOSE | done-partial 14:24 GAPCLOSE-1413-B |
 | 7023 | ALL | REVIEW | done-partial 14:22 REVIEW-1413 |
@@ -5108,20 +5108,20 @@
 | 7032 | B054 | GAPCLOSE | done 14:35 GAPCLOSE-B054-1425 |
 | 7033 | B059 | GAPCLOSE | done 14:44 GAPCLOSE-B059-1425 |
 | 7034 | B060 | GAPCLOSE | done 14:44 GAPCLOSE-B060-1425 |
-| 7035 | B063 | GAPCLOSE | done-partial 14:32 GAPCLOSE-B063-1425 |
-| 7036 | B064 | GAPCLOSE | done-partial 14:32 GAPCLOSE-B064-1425 |
-| 7037 | B065 | GAPCLOSE | done-partial 14:32 GAPCLOSE-B065-1425 |
-| 7038 | B068 | GAPCLOSE | done-partial 14:32 GAPCLOSE-B068-1425 |
-| 7039 | B072 | GAPCLOSE | done-partial 14:32 GAPCLOSE-B072-1425 |
-| 7040 | B074 | GAPCLOSE | done-partial 14:32 GAPCLOSE-B074-1425 |
-| 7041 | B050 | GAPCLOSE | pending 14:40 GAPCLOSE-B050-1435 |
+| 7035 | B063 | GAPCLOSE | done 14:50 GAPCLOSE-B063-1425 |
+| 7036 | B064 | GAPCLOSE | done-partial 14:54 GAPCLOSE-B064-1425 |
+| 7037 | B065 | GAPCLOSE | done 14:48 GAPCLOSE-B065-1425 |
+| 7038 | B068 | GAPCLOSE | done 14:54 GAPCLOSE-B068-1425 |
+| 7039 | B072 | GAPCLOSE | done 14:54 GAPCLOSE-B072-1425 |
+| 7040 | B074 | GAPCLOSE | done 14:54 GAPCLOSE-B074-1425 |
+| 7041 | B050 | GAPCLOSE | done-partial 14:54 GAPCLOSE-B050-1435 |
 | 7042 | B051 | GAPCLOSE | done 14:40 GAPCLOSE-B051-1435 |
 | 7043 | B052 | GAPCLOSE | done 14:40 GAPCLOSE-B052-1435 |
-| 7044 | B055 | GAPCLOSE | done-partial 14:35 GAPCLOSE-B055-1435 |
-| 7045 | B056 | GAPCLOSE | done-partial 14:35 GAPCLOSE-B056-1435 |
-| 7046 | B058 | GAPCLOSE | done-partial 14:35 GAPCLOSE-B058-1435 |
-| 7047 | B061 | GAPCLOSE | done-partial 14:35 GAPCLOSE-B061-1435 |
-| 7048 | B062 | GAPCLOSE | done-partial 14:35 GAPCLOSE-B062-1435 |
+| 7044 | B055 | GAPCLOSE | done 14:54 GAPCLOSE-B055-1435 |
+| 7045 | B056 | GAPCLOSE | done 14:54 GAPCLOSE-B056-1435 |
+| 7046 | B058 | GAPCLOSE | done 14:54 GAPCLOSE-B058-1435 |
+| 7047 | B061 | GAPCLOSE | done 14:54 GAPCLOSE-B061-1435 |
+| 7048 | B062 | GAPCLOSE | done 14:54 GAPCLOSE-B062-1435 |
 | 7049 | B066 | GAPCLOSE | done-partial 14:35 GAPCLOSE-B066-1435 |
 | 7050 | B067 | GAPCLOSE | done-partial 14:35 GAPCLOSE-B067-1435 |
 | 7051 | B071 | GAPCLOSE | done-partial 14:35 GAPCLOSE-B071-1435 |
@@ -5136,5 +5136,38 @@
 | 7060 | B075 | GAPCLOSE | done-partial 14:40 GAPCLOSE-B075-1440 |
 | 7061 | B076 | GAPCLOSE | done-partial 14:40 GAPCLOSE-B076-1440 |
 | 7062 | B077 | GAPCLOSE | done-partial 14:40 GAPCLOSE-B077-1440 |
-| 7080 | B075a | GAPCLOSE | done-partial 14:38 TLDR-1438 |
-| 7081 | B075a | REVIEW | pending 14:38 REVIEW-TLDR-1438 |
+| 7063 | B078 | GAPCLOSE | done-partial 14:44 GAPCLOSE-B078-1445 |
+| 7064 | B079 | GAPCLOSE | done-partial 14:44 GAPCLOSE-B079-1445 |
+| 7065 | B080 | GAPCLOSE | done-partial 14:44 GAPCLOSE-B080-1445 |
+| 7066 | B081 | GAPCLOSE | done-partial 14:44 GAPCLOSE-B081-1445 |
+| 7067 | B082 | GAPCLOSE | done-partial 14:44 GAPCLOSE-B082-1445 |
+| 7068 | B083 | GAPCLOSE | done-partial 14:44 GAPCLOSE-B083-1445 |
+| 7069 | B084 | GAPCLOSE | done-partial 14:44 GAPCLOSE-B084-1445 |
+| 7070 | B085 | GAPCLOSE | done-partial 14:44 GAPCLOSE-B085-1445 |
+| 7071 | B086 | GAPCLOSE | done-partial 14:44 GAPCLOSE-B086-1445 |
+| 7072 | B049 | GAPCLOSE | done-partial 14:44 GAPCLOSE-B049-1445 |
+| 7073 | B051 | GAPCLOSE | done-partial 14:44 GAPCLOSE-B051-1445 |
+| 7074 | ALL | TOOLS | done-partial 14:52 TEAMWORK-GATE-1445 |
+| 7075 | B053 | GAPCLOSE | done-partial 14:48 GAPCLOSE-B053-1450 |
+| 7076 | B055 | GAPCLOSE | done-partial 14:48 GAPCLOSE-B055-1450 |
+| 7077 | B056 | GAPCLOSE | done-partial 14:48 GAPCLOSE-B056-1450 |
+| 7078 | B001-B008 | UPDF-CTX | done-partial 14:51 UPDF-CTX-CLOCK-1443 |
+| 7079 | B062 | GAPCLOSE | done-partial 14:48 GAPCLOSE-B062-1450 |
+| 7080 | B075a | GAPCLOSE | done 14:50 TLDR-1438 |
+| 7081 | B066 | GAPCLOSE | done-partial 14:48 GAPCLOSE-B066-1450 |
+| 7082 | B067 | GAPCLOSE | done-partial 14:48 GAPCLOSE-B067-1450 |
+| 7083 | B068 | GAPCLOSE | done-partial 14:48 GAPCLOSE-B068-1450 |
+| 7084 | B063 | GAPCLOSE | pending 14:50 GAPCLOSE-B063-1425-R |
+| 7085 | B001-B009 | UNIT | pending 14:50 UNIT01-V5-PDF |
+| 7086 | B067 | CONVERGE | done 14:49 CONVERGE-1435 |
+| 7087 | B036 | STD | done 14:51 LEARN-VERIFY-6185 |
+| 7088 | B035 | STD | done 14:51 LEARN-VERIFY-6189 |
+| 7090 | ALL | CTXREV | done-partial 14:54 CTXREV-1443 |
+| 7091 | B001-B008 | UPDF-CTX | done-partial 14:50 UPDF-CTX-1443 |
+| 7092 | B082a+B084+B087 | GAPCLOSE | done-partial 14:53 GAPCLOSE-1443 |
+| 7093 | ALL | REVIEW | done-partial 14:51 REVIEW-1443 |
+| 7094 |  | REVIEW | pending 14:52 DASH-STUCKPASS-1452 |
+| 7104 | B084+B105 | TLDR | done-partial 14:56 TLDR-1458 |
+| 7114 | B084+B105 | REVIEW | pending 14:56 REVIEW-TLDR-1458 |
+| 7115 | ALL | DASH | done-partial 14:59 DASH-UNITS-7115 |
+| 7125 | ALL | CTXFIX | done 15:03 CTX-IMPROVE-1502 |

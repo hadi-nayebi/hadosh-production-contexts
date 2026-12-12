@@ -1,0 +1,215 @@
+[
+ {
+  "job_id": "DASH-UNITS-7115",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/completeness.py",
+   "jobs/ctx/7115.md"
+  ],
+  "lines_added": 971,
+  "lines_removed": 296,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done-unreviewed: dashboard: 21 units not 6 groups (Hadi 14:53)",
+  "enqueued_at": 1797105637.3900528
+ },
+ {
+  "job_id": "CTX-IMPROVE-1502",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "jobs/ctx/7125.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    0,
+    3133
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "CTX_RUN.md living instructions + improvement ledger; every run must improve (Hadi 14:59)",
+  "enqueued_at": 1797105790.7740185
+ },
+ {
+  "job_id": "LAYER-B081-1",
+  "author": "ravi",
+  "files": [
+   "context/B081.md",
+   "jobs/ctx/3361.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B081.md": [
+    122557,
+    123293
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "b081-void computer void under B081 enqueued to staging (queue 1797103721071-LAYER-B081-1), validator 0 errors, visible yes, identity identical",
+  "enqueued_at": 1797105850.3589466
+ },
+ {
+  "job_id": "LAYER-B049-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3169.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797105882.8579547
+ },
+ {
+  "job_id": "LAYER-B049-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3170.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797105890.7800431
+ },
+ {
+  "job_id": "TLDR-1458",
+  "author": "ravi",
+  "files": [
+   "context/B084.md",
+   "context/B105.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/7104.md",
+   "jobs/ctx/7114.md"
+  ],
+  "lines_added": 126,
+  "lines_removed": 35,
+  "beat_bytes": {
+   "B084.md": [
+    109812,
+    109813
+   ],
+   "B105.md": [
+    52946,
+    54878
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B084+B105 plan-ready 7 gaps + shape rows, L-288 applied L-291 taught duplicate L-287 renumbered",
+  "enqueued_at": 1797105926.058935
+ },
+ {
+  "job_id": "MANIFESTO-1500",
+  "author": "ravi",
+  "files": [
+   "context/B020.md",
+   "context/B082a.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/7135.md",
+   "manifesto/20261212-15.md"
+  ],
+  "lines_added": 72,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B020.md": [
+    24129,
+    24476
+   ],
+   "B082a.md": [
+    86972,
+    88332
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797105926.8799808
+ },
+ {
+  "job_id": "SYNC-MERGE-1506",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3223.md",
+   "jobs/ctx/3265.md",
+   "jobs/ctx/7004.md",
+   "jobs/ctx/7037.md",
+   "jobs/ctx/7038.md",
+   "jobs/ctx/7039.md",
+   "jobs/ctx/7040.md",
+   "jobs/ctx/7044.md",
+   "jobs/ctx/7045.md",
+   "jobs/ctx/7046.md",
+   "jobs/ctx/7047.md",
+   "jobs/ctx/7048.md",
+   "jobs/ctx/7075.md",
+   "jobs/ctx/7076.md",
+   "jobs/ctx/7077.md",
+   "jobs/ctx/7078.md",
+   "jobs/ctx/7079.md",
+   "jobs/ctx/7081.md",
+   "jobs/ctx/7082.md",
+   "jobs/ctx/7083.md",
+   "jobs/ctx/7091.md",
+   "jobs/ctx/7092.md",
+   "jobs/ctx/7093.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 20,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 23 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1506",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/units/unit-01/HASH_PROOF.md",
+   "context/units/unit-01/comic_test/v6/media-generation-c01-v6-1797105670.json",
+   "context/units/unit-01/comic_test/v6/media-generation-c04-v6-1797105447.json",
+   "context/units/unit-01/comic_test/v6/media-generation-c04-v6c-1797105669.json",
+   "context/units/unit-01/comic_test/v6/media-generation-c05-v6-1797105446.json",
+   "context/units/unit-01/comic_test/v6/media-generation-c06-v6b-1797105671.json",
+   "context/units/unit-01/comic_test/v6/media-generation-c09-v6-1797105449.json",
+   "context/units/unit-01/comic_test/v6/media-generation-c10-v6-1797105447.json",
+   "context/units/unit-01/comic_test/v6/media-generation-c13-v6-1797105670.json",
+   "context/units/unit-01/comic_test/v6/media-generation-last-upload-handles.json"
+  ],
+  "lines_added": 154,
+  "lines_removed": 25,
+  "beat_bytes": {
+   "HASH_PROOF.md": [
+    0,
+    1564
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]

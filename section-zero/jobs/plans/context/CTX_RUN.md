@@ -1,0 +1,24 @@
+# CTX_RUN.md — living instructions for the Context work run (sz-ctx-hourly-review)
+
+Hadi 2026-12-12 14:59: "You have to continue to improve your instructions as much as possible, as frequent as possible."
+This file is the part of the Context run's instructions that every run edits. The saved job body points here; read it right after SYNC FIRST and follow it. It wins over the job body where they differ, except the job body's safety lines (never touch scene JSON/fragments/assets/live, never edit the cite gate or baseline to pass, GitHub budget, Hadi's words).
+
+## Every run improves this file (mandatory, not optional)
+1. **Verify first.** Read the IMPROVEMENT LEDGER below. For each entry whose Check time has passed and verdict is still open: measure the signal from files, write EFFECTIVE or NOT EFFECTIVE with the number. NOT EFFECTIVE → revert the change or replace it this run; never leave it standing.
+2. **Improve at least one thing, from what this run's work hit.** Look at what slowed, broke, confused or wasted time in this run (a worker that went off target, a picked row that was not closable, a check that let a bad line through, a step nobody uses, a unit-PDF item no one is moving). Change the instruction or, better, the code check that would have prevented it. Prefer: a code check (tested with a planted bad case) > a sharper instruction > deleting a dead instruction. Deleting a line that no longer earns its place counts as an improvement.
+3. **Log it** as a new ledger row: time · what was wrong (evidence) · what changed (file:line) · signal · Check by <time ≤2 runs away> · verdict open.
+4. Keep this file short: when adding a rule, delete or merge one that the ledger shows is dead or covered by a code check.
+5. Report it in the chat report as one line: `🔧 Improved: <change> · verified last: <N effective / M not>`.
+6. A change that Noema's or another lane's instructions also need goes to them the same run (Noema: Drive HQ order naming the file; lanes: HQ.json lesson).
+
+## Current rules (each earns its place in the ledger)
+- Unit 1 storyboard work first (fresh panel check by a non-builder, one clock, B001–B008 anchoring, P12 panel facts), then gaps nearest the film, then reviews.
+- Mint rows with context/rowmint.py (max+10 gate; CTXREV-1443), never max+1.
+- Every gap closure cites an existing outside file; jobcommit's cite gate refuses the rest (row 7018).
+
+## IMPROVEMENT LEDGER
+| time | wrong (evidence) | change (file) | signal | Check by | verdict |
+|---|---|---|---|---|---|
+| 14:16 | invented/missing/sibling-only cites regrew after 7 written lessons | citegate.py in jobcommit.py (row 7018) | 0 new defects landed after 14:30 | 16:00 | interim EFFECTIVE 14:55 (0 real src:src) |
+| 14:51 | max+1 mints 7074–7077 overwritten by Noema/Teamwork | context/rowmint.py max+10 + playbooks/CTX.md | 0 mint overwrites in next 5 Context mints | 17:00 | open |
+| 15:02 | instructions improved only when Hadi asked; step 3 was optional (≤3) | this file + job body: every run must verify + improve ≥1 | every run's report has a 🔧 line and a new ledger row | 16:00 | open |

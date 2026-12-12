@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-12 14:44 EST",
+ "generated": "2026-12-12 14:59 EST",
  "beats": 125,
- "overall": 83.2,
+ "overall": 83.6,
  "schema": "v2-11rows",
  "req_keys": [
   "clock",
@@ -16,20 +16,20 @@
   "assets",
   "handoff"
  ],
- "plan_ready": 82,
- "all_rows_met": 80,
+ "plan_ready": 84,
+ "all_rows_met": 82,
  "req_overall": {
   "clock": 99.0,
-  "cut": 88.0,
+  "cut": 88.8,
   "frames": 42.5,
   "live": 10.3,
   "chatgpt": 79.2,
   "hadi": 95.2,
   "style": 71.2,
   "concepts": 99.2,
-  "audio": 77.6,
+  "audio": 79.2,
   "assets": 89.6,
-  "handoff": 66.4
+  "handoff": 67.2
  },
  "req_counts": {
   "clock": {
@@ -38,8 +38,8 @@
    "na": 26
   },
   "cut": {
-   "met": 110,
-   "not_met": 15,
+   "met": 111,
+   "not_met": 14,
    "na": 0
   },
   "frames": {
@@ -73,8 +73,8 @@
    "na": 0
   },
   "audio": {
-   "met": 97,
-   "not_met": 28,
+   "met": 99,
+   "not_met": 26,
    "na": 0
   },
   "assets": {
@@ -83,8 +83,8 @@
    "na": 0
   },
   "handoff": {
-   "met": 83,
-   "not_met": 42,
+   "met": 84,
+   "not_met": 41,
    "na": 0
   }
  },
@@ -93,119 +93,364 @@
   "frames",
   "handoff"
  ],
- "gaps_open": 285,
- "checked_rows": 3476,
+ "gaps_open": 267,
+ "checked_rows": 3478,
  "units": [
   {
-   "name": "Opening + one number",
-   "json_units": "U01+U02",
+   "name": "Opening and the task",
+   "json_units": "unit-01",
    "first": "B001",
-   "last": "B020",
-   "beats": 20,
-   "score": 46.4,
-   "live_beats": 20,
+   "last": "B008",
+   "beats": 8,
+   "score": 50.0,
+   "live_beats": 8,
    "status": "live",
-   "gaps_open": 118,
-   "checked": 350,
+   "gaps_open": 59,
+   "checked": 163,
    "collections": [
     "b001-005",
+    "b006-010"
+   ],
+   "req": {
+    "clock": 100,
+    "cut": 75,
+    "frames": 12,
+    "live": 0,
+    "chatgpt": 62,
+    "hadi": 100,
+    "style": 0,
+    "concepts": 100,
+    "audio": 12,
+    "assets": 88,
+    "handoff": 0
+   }
+  },
+  {
+   "name": "1D: one number",
+   "json_units": "unit-02",
+   "first": "B009",
+   "last": "B020",
+   "beats": 12,
+   "score": 44.0,
+   "live_beats": 12,
+   "status": "live",
+   "gaps_open": 59,
+   "checked": 187,
+   "collections": [
     "b006-010",
     "b011-015",
     "b016-020"
    ],
    "req": {
     "clock": 100,
-    "cut": 70,
-    "frames": 25,
+    "cut": 67,
+    "frames": 33,
     "live": 0,
-    "chatgpt": 30,
-    "hadi": 85,
+    "chatgpt": 8,
+    "hadi": 75,
     "style": 0,
     "concepts": 100,
-    "audio": 25,
-    "assets": 75,
+    "audio": 33,
+    "assets": 67,
     "handoff": 0
    }
   },
   {
-   "name": "Two numbers",
-   "json_units": "U03",
+   "name": "2D: a direction",
+   "json_units": "unit-03",
    "first": "B021",
-   "last": "B033",
-   "beats": 13,
-   "score": 49.0,
-   "live_beats": 13,
+   "last": "B030",
+   "beats": 10,
+   "score": 49.1,
+   "live_beats": 10,
    "status": "live",
-   "gaps_open": 77,
-   "checked": 208,
+   "gaps_open": 63,
+   "checked": 152,
    "collections": [
     "b021-025",
-    "b026-030",
+    "b026-030"
+   ],
+   "req": {
+    "clock": 100,
+    "cut": 60,
+    "frames": 50,
+    "live": 0,
+    "chatgpt": 20,
+    "hadi": 100,
+    "style": 0,
+    "concepts": 100,
+    "audio": 60,
+    "assets": 50,
+    "handoff": 0
+   }
+  },
+  {
+   "name": "More vessels, photo, speed",
+   "json_units": "unit-04",
+   "first": "B031",
+   "last": "B035",
+   "beats": 5,
+   "score": 47.3,
+   "live_beats": 5,
+   "status": "live",
+   "gaps_open": 32,
+   "checked": 85,
+   "collections": [
     "b031-035"
    ],
    "req": {
     "clock": 100,
-    "cut": 54,
-    "frames": 38,
+    "cut": 40,
+    "frames": 40,
     "live": 0,
-    "chatgpt": 38,
-    "hadi": 100,
+    "chatgpt": 60,
+    "hadi": 80,
     "style": 0,
     "concepts": 100,
-    "audio": 54,
-    "assets": 54,
+    "audio": 40,
+    "assets": 60,
     "handoff": 0
    }
   },
   {
-   "name": "Speed, lift, computer door",
-   "json_units": "U04",
-   "first": "B034",
-   "last": "B048",
-   "beats": 15,
-   "score": 91.5,
-   "live_beats": 6,
+   "name": "3D: lift into space",
+   "json_units": "unit-05",
+   "first": "B036",
+   "last": "B040",
+   "beats": 5,
+   "score": 96.2,
+   "live_beats": 4,
    "status": "part live",
-   "gaps_open": 18,
-   "checked": 582,
+   "gaps_open": 0,
+   "checked": 224,
    "collections": [
-    "b031-035",
-    "b036-040",
+    "b036-040"
+   ],
+   "req": {
+    "clock": 100,
+    "cut": 100,
+    "frames": 100,
+    "live": 100,
+    "chatgpt": 100,
+    "hadi": 100,
+    "style": 100,
+    "concepts": 100,
+    "audio": 100,
+    "assets": 100,
+    "handoff": 60
+   }
+  },
+  {
+   "name": "Purpose: 4th number",
+   "json_units": "unit-06",
+   "first": "B041",
+   "last": "B048",
+   "beats": 8,
+   "score": 100.0,
+   "live_beats": 0,
+   "status": "not built",
+   "gaps_open": 0,
+   "checked": 329,
+   "collections": [
     "b041-045",
     "b046-050"
    ],
    "req": {
     "clock": 100,
-    "cut": 93,
-    "frames": 100,
-    "live": 67,
-    "chatgpt": 87,
-    "hadi": 93,
-    "style": 87,
+    "cut": 100,
+    "frames": null,
+    "live": null,
+    "chatgpt": 100,
+    "hadi": 100,
+    "style": 100,
     "concepts": 100,
-    "audio": 93,
-    "assets": 93,
-    "handoff": 73
+    "audio": 100,
+    "assets": 100,
+    "handoff": 100
    }
   },
   {
-   "name": "Inside: boatness, house",
-   "json_units": "U05",
+   "name": "Photos in the void",
+   "json_units": "unit-07",
    "first": "B049",
-   "last": "B077",
-   "beats": 28,
+   "last": "B051",
+   "beats": 3,
    "score": 100.0,
    "live_beats": 0,
    "status": "not built",
    "gaps_open": 0,
-   "checked": 971,
+   "checked": 143,
    "collections": [
     "b046-050",
-    "b051-055",
+    "b051-055"
+   ],
+   "req": {
+    "clock": 100,
+    "cut": 100,
+    "frames": null,
+    "live": null,
+    "chatgpt": 100,
+    "hadi": 100,
+    "style": 100,
+    "concepts": 100,
+    "audio": 100,
+    "assets": 100,
+    "handoff": 100
+   }
+  },
+  {
+   "name": "Fan, 4th dim, boatness",
+   "json_units": "unit-08",
+   "first": "B052",
+   "last": "B055",
+   "beats": 4,
+   "score": 100.0,
+   "live_beats": 0,
+   "status": "not built",
+   "gaps_open": 0,
+   "checked": 137,
+   "collections": [
+    "b051-055"
+   ],
+   "req": {
+    "clock": 100,
+    "cut": 100,
+    "frames": null,
+    "live": null,
+    "chatgpt": 100,
+    "hadi": 100,
+    "style": 100,
+    "concepts": 100,
+    "audio": 100,
+    "assets": 100,
+    "handoff": 100
+   }
+  },
+  {
+   "name": "Three at a time: purpose",
+   "json_units": "unit-09",
+   "first": "B056",
+   "last": "B062",
+   "beats": 7,
+   "score": 100.0,
+   "live_beats": 0,
+   "status": "not built",
+   "gaps_open": 0,
+   "checked": 192,
+   "collections": [
     "b056-060",
-    "b061-065",
-    "b066-070",
-    "b071-075",
+    "b061-065"
+   ],
+   "req": {
+    "clock": 100,
+    "cut": 100,
+    "frames": null,
+    "live": null,
+    "chatgpt": 100,
+    "hadi": 100,
+    "style": 100,
+    "concepts": 100,
+    "audio": 100,
+    "assets": 100,
+    "handoff": 100
+   }
+  },
+  {
+   "name": "Step points to house",
+   "json_units": "unit-10",
+   "first": "B063",
+   "last": "B065",
+   "beats": 3,
+   "score": 100.0,
+   "live_beats": 0,
+   "status": "not built",
+   "gaps_open": 0,
+   "checked": 81,
+   "collections": [
+    "b061-065"
+   ],
+   "req": {
+    "clock": 100,
+    "cut": 100,
+    "frames": null,
+    "live": null,
+    "chatgpt": 100,
+    "hadi": 100,
+    "style": 100,
+    "concepts": 100,
+    "audio": 100,
+    "assets": 100,
+    "handoff": 100
+   }
+  },
+  {
+   "name": "House local map",
+   "json_units": "unit-11",
+   "first": "B066",
+   "last": "B068",
+   "beats": 3,
+   "score": 100.0,
+   "live_beats": 0,
+   "status": "not built",
+   "gaps_open": 0,
+   "checked": 80,
+   "collections": [
+    "b066-070"
+   ],
+   "req": {
+    "clock": 100,
+    "cut": 100,
+    "frames": null,
+    "live": null,
+    "chatgpt": 100,
+    "hadi": 100,
+    "style": 100,
+    "concepts": 100,
+    "audio": 100,
+    "assets": 100,
+    "handoff": 100
+   }
+  },
+  {
+   "name": "Pull back: purposes",
+   "json_units": "unit-12",
+   "first": "B071",
+   "last": "B075a",
+   "beats": 6,
+   "score": 100.0,
+   "live_beats": 0,
+   "status": "not built",
+   "gaps_open": 0,
+   "checked": 232,
+   "collections": [
+    "b071-075"
+   ],
+   "req": {
+    "clock": 100,
+    "cut": 100,
+    "frames": null,
+    "live": null,
+    "chatgpt": 100,
+    "hadi": 100,
+    "style": 100,
+    "concepts": 100,
+    "audio": 100,
+    "assets": 100,
+    "handoff": 100
+   }
+  },
+  {
+   "name": "Concept space",
+   "json_units": "unit-13",
+   "first": "B076",
+   "last": "B079",
+   "beats": 4,
+   "score": 100.0,
+   "live_beats": 0,
+   "status": "not built",
+   "gaps_open": 0,
+   "checked": 198,
+   "collections": [
     "b076-080"
    ],
    "req": {
@@ -223,78 +468,245 @@
    }
   },
   {
-   "name": "Language space",
-   "json_units": "U06",
-   "first": "B078",
-   "last": "B086",
-   "beats": 19,
+   "name": "The ball: islands",
+   "json_units": "unit-14",
+   "first": "B079a",
+   "last": "B082c",
+   "beats": 7,
    "score": 98.2,
    "live_beats": 0,
    "status": "not built",
-   "gaps_open": 17,
-   "checked": 645,
+   "gaps_open": 8,
+   "checked": 275,
    "collections": [
     "b076-080",
-    "b081-085",
-    "b086-090"
+    "b081-085"
    ],
    "req": {
     "clock": 100,
-    "cut": 95,
+    "cut": 100,
     "frames": null,
     "live": null,
-    "chatgpt": 95,
+    "chatgpt": 86,
     "hadi": 100,
     "style": 100,
     "concepts": 100,
-    "audio": 95,
+    "audio": 100,
     "assets": 100,
     "handoff": 100
    }
   },
   {
-   "name": "Dictionary, calculator, river",
-   "json_units": "U07+U08",
-   "first": "B087",
-   "last": "B109",
-   "beats": 30,
-   "score": 93.3,
+   "name": "Language space",
+   "json_units": "unit-15",
+   "first": "B082d",
+   "last": "B086d",
+   "beats": 9,
+   "score": 100.0,
    "live_beats": 0,
    "status": "not built",
-   "gaps_open": 55,
-   "checked": 720,
+   "gaps_open": 0,
+   "checked": 244,
+   "collections": [
+    "b081-085",
+    "b086-090"
+   ],
+   "req": {
+    "clock": 100,
+    "cut": 100,
+    "frames": null,
+    "live": null,
+    "chatgpt": 100,
+    "hadi": 100,
+    "style": 100,
+    "concepts": 100,
+    "audio": 100,
+    "assets": 100,
+    "handoff": 100
+   }
+  },
+  {
+   "name": "Phrases, definitions",
+   "json_units": "unit-16",
+   "first": "B086e",
+   "last": "B094",
+   "beats": 9,
+   "score": 98.8,
+   "live_beats": 0,
+   "status": "not built",
+   "gaps_open": 13,
+   "checked": 357,
    "collections": [
     "b086-090",
+    "b091-095"
+   ],
+   "req": {
+    "clock": 100,
+    "cut": 100,
+    "frames": null,
+    "live": null,
+    "chatgpt": 100,
+    "hadi": 100,
+    "style": 100,
+    "concepts": 100,
+    "audio": 89,
+    "assets": 100,
+    "handoff": 100
+   }
+  },
+  {
+   "name": "Ball bursts",
+   "json_units": "unit-17",
+   "first": "B094a",
+   "last": "B094d",
+   "beats": 4,
+   "score": 100.0,
+   "live_beats": 0,
+   "status": "not built",
+   "gaps_open": 0,
+   "checked": 71,
+   "collections": [
+    "b091-095"
+   ],
+   "req": {
+    "clock": null,
+    "cut": 100,
+    "frames": null,
+    "live": null,
+    "chatgpt": 100,
+    "hadi": 100,
+    "style": 100,
+    "concepts": 100,
+    "audio": 100,
+    "assets": 100,
+    "handoff": 100
+   }
+  },
+  {
+   "name": "Reverse ness highway",
+   "json_units": "unit-18",
+   "first": "B094e",
+   "last": "B094j",
+   "beats": 6,
+   "score": 100.0,
+   "live_beats": 0,
+   "status": "not built",
+   "gaps_open": 0,
+   "checked": 182,
+   "collections": [
+    "b091-095"
+   ],
+   "req": {
+    "clock": null,
+    "cut": 100,
+    "frames": null,
+    "live": null,
+    "chatgpt": 100,
+    "hadi": 100,
+    "style": 100,
+    "concepts": 100,
+    "audio": 100,
+    "assets": 100,
+    "handoff": 100
+   }
+  },
+  {
+   "name": "Sentences to book",
+   "json_units": "unit-19",
+   "first": "B095",
+   "last": "B102",
+   "beats": 6,
+   "score": 92.6,
+   "live_beats": 0,
+   "status": "not built",
+   "gaps_open": 23,
+   "checked": 61,
+   "collections": [
     "b091-095",
     "b096-100",
+    "b101-105"
+   ],
+   "req": {
+    "clock": 100,
+    "cut": 100,
+    "frames": null,
+    "live": null,
+    "chatgpt": 100,
+    "hadi": 100,
+    "style": 100,
+    "concepts": 100,
+    "audio": 67,
+    "assets": 100,
+    "handoff": 67
+   }
+  },
+  {
+   "name": "Bank",
+   "json_units": "unit-20",
+   "first": "B105",
+   "last": "B107-ALT-b",
+   "beats": 3,
+   "score": 92.6,
+   "live_beats": 0,
+   "status": "not built",
+   "gaps_open": 10,
+   "checked": 44,
+   "collections": [
     "b101-105",
     "b106-110"
    ],
    "req": {
-    "clock": 93,
-    "cut": 97,
+    "clock": 100,
+    "cut": 100,
     "frames": null,
     "live": null,
-    "chatgpt": 97,
-    "hadi": 93,
-    "style": 97,
-    "concepts": 97,
-    "audio": 83,
-    "assets": 97,
-    "handoff": 83
+    "chatgpt": 100,
+    "hadi": 67,
+    "style": 100,
+    "concepts": 100,
+    "audio": 100,
+    "assets": 100,
+    "handoff": 67
+   }
+  },
+  {
+   "name": "Attention, prediction",
+   "json_units": "unit-21",
+   "first": "B108",
+   "last": "B109",
+   "beats": 3,
+   "score": 66.7,
+   "live_beats": 0,
+   "status": "not built",
+   "gaps_open": 0,
+   "checked": 41,
+   "collections": [
+    "b106-110"
+   ],
+   "req": {
+    "clock": 0,
+    "cut": 67,
+    "frames": null,
+    "live": null,
+    "chatgpt": 67,
+    "hadi": 67,
+    "style": 67,
+    "concepts": 67,
+    "audio": 67,
+    "assets": 67,
+    "handoff": 67
    }
   }
  ],
  "groups": [
   {
-   "id": "G1",
-   "name": "Opening + one number",
+   "id": "U1",
+   "name": "Opening and the task",
    "units": [
-    "U01",
-    "U02"
+    "unit-01"
    ],
    "first": "B001",
-   "last": "B020",
+   "last": "B008",
    "beats": [
     "B001",
     "B002",
@@ -303,7 +715,21 @@
     "B005",
     "B006",
     "B007",
-    "B008",
+    "B008"
+   ],
+   "score": 0.5,
+   "score_pct": 50.0,
+   "status": "live"
+  },
+  {
+   "id": "U2",
+   "name": "1D: one number",
+   "units": [
+    "unit-02"
+   ],
+   "first": "B009",
+   "last": "B020",
+   "beats": [
     "B009",
     "B010",
     "B011",
@@ -317,18 +743,18 @@
     "B019",
     "B020"
    ],
-   "score": 0.464,
-   "score_pct": 46.4,
+   "score": 0.44,
+   "score_pct": 44.0,
    "status": "live"
   },
   {
-   "id": "G2",
-   "name": "Two numbers",
+   "id": "U3",
+   "name": "2D: a direction",
    "units": [
-    "U03"
+    "unit-03"
    ],
    "first": "B021",
-   "last": "B033",
+   "last": "B030",
    "beats": [
     "B021",
     "B022",
@@ -339,31 +765,59 @@
     "B027",
     "B028",
     "B029",
-    "B030",
-    "B031",
-    "B032",
-    "B033"
+    "B030"
    ],
-   "score": 0.49,
-   "score_pct": 49.0,
+   "score": 0.491,
+   "score_pct": 49.1,
    "status": "live"
   },
   {
-   "id": "G3",
-   "name": "Speed, lift, computer door",
+   "id": "U4",
+   "name": "More vessels, photo, speed",
    "units": [
-    "U04"
+    "unit-04"
    ],
-   "first": "B034",
-   "last": "B048",
+   "first": "B031",
+   "last": "B035",
    "beats": [
+    "B031",
+    "B032",
+    "B033",
     "B034",
-    "B035",
+    "B035"
+   ],
+   "score": 0.473,
+   "score_pct": 47.3,
+   "status": "live"
+  },
+  {
+   "id": "U5",
+   "name": "3D: lift into space",
+   "units": [
+    "unit-05"
+   ],
+   "first": "B036",
+   "last": "B040",
+   "beats": [
     "B036",
     "B037",
     "B038",
     "B039",
-    "B040",
+    "B040"
+   ],
+   "score": 0.962,
+   "score_pct": 96.2,
+   "status": "part live"
+  },
+  {
+   "id": "U6",
+   "name": "Purpose: 4th number",
+   "units": [
+    "unit-06"
+   ],
+   "first": "B041",
+   "last": "B048",
+   "beats": [
     "B041",
     "B042",
     "B043",
@@ -373,70 +827,168 @@
     "B047",
     "B048"
    ],
-   "score": 0.915,
-   "score_pct": 91.5,
-   "status": "part live"
+   "score": 1.0,
+   "score_pct": 100.0,
+   "status": "not built"
   },
   {
-   "id": "G4",
-   "name": "Inside: boatness, house",
+   "id": "U7",
+   "name": "Photos in the void",
    "units": [
-    "U05"
+    "unit-07"
    ],
    "first": "B049",
-   "last": "B077",
+   "last": "B051",
    "beats": [
     "B049",
     "B050",
-    "B051",
-    "B052",
-    "B053",
-    "B054",
-    "B055",
-    "B056",
-    "B057",
-    "B058",
-    "B059",
-    "B060",
-    "B061",
-    "B062",
-    "B063",
-    "B064",
-    "B065",
-    "B066",
-    "B067",
-    "B068",
-    "B071",
-    "B072",
-    "B073",
-    "B074",
-    "B075",
-    "B075a",
-    "B076",
-    "B077"
+    "B051"
    ],
    "score": 1.0,
    "score_pct": 100.0,
    "status": "not built"
   },
   {
-   "id": "G5",
-   "name": "Language space",
+   "id": "U8",
+   "name": "Fan, 4th dim, boatness",
    "units": [
-    "U06"
+    "unit-08"
    ],
-   "first": "B078",
-   "last": "B086",
+   "first": "B052",
+   "last": "B055",
    "beats": [
+    "B052",
+    "B053",
+    "B054",
+    "B055"
+   ],
+   "score": 1.0,
+   "score_pct": 100.0,
+   "status": "not built"
+  },
+  {
+   "id": "U9",
+   "name": "Three at a time: purpose",
+   "units": [
+    "unit-09"
+   ],
+   "first": "B056",
+   "last": "B062",
+   "beats": [
+    "B056",
+    "B057",
+    "B058",
+    "B059",
+    "B060",
+    "B061",
+    "B062"
+   ],
+   "score": 1.0,
+   "score_pct": 100.0,
+   "status": "not built"
+  },
+  {
+   "id": "U10",
+   "name": "Step points to house",
+   "units": [
+    "unit-10"
+   ],
+   "first": "B063",
+   "last": "B065",
+   "beats": [
+    "B063",
+    "B064",
+    "B065"
+   ],
+   "score": 1.0,
+   "score_pct": 100.0,
+   "status": "not built"
+  },
+  {
+   "id": "U11",
+   "name": "House local map",
+   "units": [
+    "unit-11"
+   ],
+   "first": "B066",
+   "last": "B068",
+   "beats": [
+    "B066",
+    "B067",
+    "B068"
+   ],
+   "score": 1.0,
+   "score_pct": 100.0,
+   "status": "not built"
+  },
+  {
+   "id": "U12",
+   "name": "Pull back: purposes",
+   "units": [
+    "unit-12"
+   ],
+   "first": "B071",
+   "last": "B075a",
+   "beats": [
+    "B071",
+    "B072",
+    "B073",
+    "B074",
+    "B075",
+    "B075a"
+   ],
+   "score": 1.0,
+   "score_pct": 100.0,
+   "status": "not built"
+  },
+  {
+   "id": "U13",
+   "name": "Concept space",
+   "units": [
+    "unit-13"
+   ],
+   "first": "B076",
+   "last": "B079",
+   "beats": [
+    "B076",
+    "B077",
     "B078",
-    "B079",
+    "B079"
+   ],
+   "score": 1.0,
+   "score_pct": 100.0,
+   "status": "not built"
+  },
+  {
+   "id": "U14",
+   "name": "The ball: islands",
+   "units": [
+    "unit-14"
+   ],
+   "first": "B079a",
+   "last": "B082c",
+   "beats": [
     "B079a",
     "B080",
     "B081",
     "B082",
     "B082a",
     "B082b",
-    "B082c",
+    "B082c"
+   ],
+   "score": 0.982,
+   "score_pct": 98.2,
+   "status": "not built"
+  },
+  {
+   "id": "U15",
+   "name": "Language space",
+   "units": [
+    "unit-15"
+   ],
+   "first": "B082d",
+   "last": "B086d",
+   "beats": [
     "B082d",
     "B083",
     "B084",
@@ -445,23 +997,22 @@
     "B086a",
     "B086b",
     "B086c",
-    "B086d",
-    "B086e"
+    "B086d"
    ],
-   "score": 0.982,
-   "score_pct": 98.2,
+   "score": 1.0,
+   "score_pct": 100.0,
    "status": "not built"
   },
   {
-   "id": "G6",
-   "name": "Dictionary, calculator, river",
+   "id": "U16",
+   "name": "Phrases, definitions",
    "units": [
-    "U07",
-    "U08"
+    "unit-16"
    ],
-   "first": "B087",
-   "last": "B109",
+   "first": "B086e",
+   "last": "B094",
    "beats": [
+    "B086e",
     "B087",
     "B088",
     "B089",
@@ -469,32 +1020,102 @@
     "B092a",
     "B092b",
     "B093",
-    "B094",
+    "B094"
+   ],
+   "score": 0.988,
+   "score_pct": 98.8,
+   "status": "not built"
+  },
+  {
+   "id": "U17",
+   "name": "Ball bursts",
+   "units": [
+    "unit-17"
+   ],
+   "first": "B094a",
+   "last": "B094d",
+   "beats": [
     "B094a",
     "B094b",
     "B094c",
-    "B094d",
+    "B094d"
+   ],
+   "score": 1.0,
+   "score_pct": 100.0,
+   "status": "not built"
+  },
+  {
+   "id": "U18",
+   "name": "Reverse ness highway",
+   "units": [
+    "unit-18"
+   ],
+   "first": "B094e",
+   "last": "B094j",
+   "beats": [
     "B094e",
     "B094f",
     "B094g",
     "B094h",
     "B094i",
-    "B094j",
+    "B094j"
+   ],
+   "score": 1.0,
+   "score_pct": 100.0,
+   "status": "not built"
+  },
+  {
+   "id": "U19",
+   "name": "Sentences to book",
+   "units": [
+    "unit-19"
+   ],
+   "first": "B095",
+   "last": "B102",
+   "beats": [
     "B095",
     "B096",
     "B097",
     "B097a",
     "B099",
-    "B102",
+    "B102"
+   ],
+   "score": 0.926,
+   "score_pct": 92.6,
+   "status": "not built"
+  },
+  {
+   "id": "U20",
+   "name": "Bank",
+   "units": [
+    "unit-20"
+   ],
+   "first": "B105",
+   "last": "B107-ALT-b",
+   "beats": [
     "B105",
     "B106",
-    "B107",
+    "B107"
+   ],
+   "score": 0.926,
+   "score_pct": 92.6,
+   "status": "not built"
+  },
+  {
+   "id": "U21",
+   "name": "Attention, prediction",
+   "units": [
+    "unit-21"
+   ],
+   "first": "B108",
+   "last": "B109",
+   "beats": [
     "B108",
     "B109",
     "B110"
    ],
-   "score": 0.933,
-   "score_pct": 93.3,
+   "score": 0.667,
+   "score_pct": 66.7,
    "status": "not built"
   }
  ],
@@ -2453,7 +3074,7 @@
    "needed_missing": [],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 23,
+   "checked": 25,
    "clock_note": "CLOCK.md measured row",
    "live": false,
    "built": false
@@ -3173,12 +3794,12 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 12,
+   "gaps_open": 8,
    "plan_ready": false,
    "needed_missing": [
     "chatgpt"
    ],
-   "needed_gaps": 12,
+   "needed_gaps": 8,
    "ceremony_missing": [],
    "checked": 26,
    "clock_note": "not in cut (CLOCK.md) - clock n/a",
@@ -3305,28 +3926,25 @@
    "beat": "B084",
    "n": 84,
    "collection": "b081-085",
-   "score": 77.8,
-   "score01": 0.778,
+   "score": 100.0,
+   "score01": 1.0,
    "met": {
     "clock": true,
-    "cut": false,
+    "cut": true,
     "frames": null,
     "live": null,
     "chatgpt": true,
     "hadi": true,
     "style": true,
     "concepts": true,
-    "audio": false,
+    "audio": true,
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 5,
-   "plan_ready": false,
-   "needed_missing": [
-    "cut",
-    "audio"
-   ],
-   "needed_gaps": 5,
+   "gaps_open": 0,
+   "plan_ready": true,
+   "needed_missing": [],
+   "needed_gaps": 0,
    "ceremony_missing": [],
    "checked": 31,
    "clock_note": "CLOCK.md measured row",
@@ -3555,12 +4173,12 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 17,
+   "gaps_open": 13,
    "plan_ready": false,
    "needed_missing": [
     "audio"
    ],
-   "needed_gaps": 17,
+   "needed_gaps": 13,
    "ceremony_missing": [],
    "checked": 70,
    "clock_note": "CLOCK.md measured row",
@@ -4244,8 +4862,8 @@
    "beat": "B105",
    "n": 105,
    "collection": "b101-105",
-   "score": 77.8,
-   "score01": 0.778,
+   "score": 100.0,
+   "score01": 1.0,
    "met": {
     "clock": true,
     "cut": true,
@@ -4255,17 +4873,14 @@
     "hadi": true,
     "style": true,
     "concepts": true,
-    "audio": false,
+    "audio": true,
     "assets": true,
-    "handoff": false
+    "handoff": true
    },
-   "gaps_open": 5,
-   "plan_ready": false,
-   "needed_missing": [
-    "audio",
-    "handoff"
-   ],
-   "needed_gaps": 5,
+   "gaps_open": 0,
+   "plan_ready": true,
+   "needed_missing": [],
+   "needed_gaps": 0,
    "ceremony_missing": [],
    "checked": 10,
    "clock_note": "CLOCK.md measured row",
