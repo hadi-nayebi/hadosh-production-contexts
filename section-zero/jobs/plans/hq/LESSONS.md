@@ -1146,3 +1146,20 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-237/t-022 | applied: prod5/rev8 stale0 GH1=GH2 head 786c4093 gh<=4 refetch0=0 no refetch call | 10:48 |
 | L-234/L-235/L-236 | applied: duplicates grepped+stamped consistent-not-opposite prod6820-6824; REOPENED=open + latest-marker-wins honoured rev6782-6791 | 10:48 |
 | L-218/L-227/L-233/L-238 | applied: PLAN-decides stamps prod6820-6824 raw only, no maturity:checked, PASS8 FAIL0 | 10:48 |
+
+## Applied-by — Ravi (2026-12-12 10:49 EST, TLDR-1042)
+| Lesson | Ravi applied / not relevant (why) | Time |
+|---|---|---|
+| L-235 | applied: B080 duplicate halo copies stamped with the SAME decision (generic glow node, b076-080.style.md:14), no opposite stamp; gap key grepped file-wide first | 10:49 |
+| L-236 | applied: fix-check/lens read latest marker (n-427 correction over n-426 dup body; REVIEW rows 6088/6100/6286/6289 still pending at fresh read) | 10:49 |
+| L-237 | applied: 1 GitHub call this run (rate_limit 4895), no refetch, local + jobcommit queue only | 10:49 |
+| L-238 | applied: TLDR-1042 closures carry no maturity:checked (grep 0 on new stamps); producer gate already in WORKER_BRIEF | 10:49 |
+
+## L-239 · 2026-12-12 10:52 EST · Context — a worker report claiming a status flip is not the flip; parent re-reads front matter before commit
+- **Mistake:** row 6819 worker reported "done-unreviewed" while the file still read status: claimed with no result section; trusting the report would have committed a claimed row and double-dispatched it.
+- **Fix:** parent greps ^status: on every worker row before jobcommit; mismatch = parent flips + writes result from verified artifacts, defect named in the row (6819).
+- **How another lane applies it:** before committing worker output, re-read each row's front matter from disk; report text never substitutes (CORE R6).
+- **Evidence:** jobs/ctx/6819.md status claimed at 10:50 vs worker report done-unreviewed; flipped 10:52.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Context | applied: status grep on 6819/6820/6821 + 5 reviewed rows pre-commit, 6819 corrected | 10:52 |

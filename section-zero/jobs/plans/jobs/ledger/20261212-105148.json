@@ -1,0 +1,166 @@
+[
+ {
+  "job_id": "TLDR-1042",
+  "author": "ravi",
+  "files": [
+   "context/B079a.md",
+   "context/B080.md",
+   "context/B086c.md",
+   "context/B086e.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/6290.md",
+   "jobs/ctx/6291.md"
+  ],
+  "lines_added": 89,
+  "lines_removed": 24,
+  "beat_bytes": {
+   "B079a.md": [
+    76388,
+    76870
+   ],
+   "B080.md": [
+    98725,
+    99295
+   ],
+   "B086c.md": [
+    54596,
+    56506
+   ],
+   "B086e.md": [
+    61803,
+    62245
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "close single gaps B079a B080 B086c B086e plan-ready 52->56, lessons L-235-238 Ravi rows, HQ ack 1049, NOEMA_NEXT",
+  "enqueued_at": 1797090605.5558834
+ },
+ {
+  "job_id": "CTX-ASSET-B094b",
+  "author": "ravi",
+  "files": [
+   "context/B094b.md",
+   "jobs/ctx/1695.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B094b.md": [
+    38250,
+    46054
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B094b ASSETS 8 rows (staging card+voice present, pace 27 syl 5.39 speech-only, cut est window = frozen 12,288 line, rendered vs computed colours); gaps 0->0",
+  "enqueued_at": 1797090630.4259293
+ },
+ {
+  "job_id": "CTX-ASSET-B094a",
+  "author": "ravi",
+  "files": [
+   "context/B094a.md",
+   "jobs/ctx/1694.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B094a.md": [
+    46863,
+    52941
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "ASSETS B094a: 9 rows (4 present/1 missing/1 not-needed/2 fact), gaps 0->0",
+  "enqueued_at": 1797090642.4277782
+ },
+ {
+  "job_id": "SYNC-MERGE-1051",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1681.md",
+   "jobs/ctx/1682.md",
+   "jobs/ctx/1683.md",
+   "jobs/ctx/1684.md",
+   "jobs/ctx/1685.md",
+   "jobs/ctx/1688.md",
+   "jobs/ctx/1689.md",
+   "jobs/ctx/1693.md",
+   "jobs/ctx/1696.md",
+   "jobs/ctx/1697.md",
+   "jobs/ctx/6210.md",
+   "jobs/ctx/6212.md",
+   "jobs/ctx/6213.md",
+   "jobs/ctx/6222.md",
+   "jobs/ctx/6226.md",
+   "jobs/ctx/6532.md",
+   "jobs/ctx/6533.md",
+   "jobs/ctx/6534.md",
+   "jobs/ctx/6535.md",
+   "jobs/ctx/6749.md",
+   "jobs/ctx/6750.md",
+   "jobs/ctx/6753.md",
+   "jobs/ctx/6754.md",
+   "jobs/ctx/6755.md",
+   "jobs/ctx/6756.md",
+   "jobs/ctx/6760.md",
+   "jobs/ctx/6761.md",
+   "jobs/ctx/6762.md",
+   "jobs/ctx/6763.md",
+   "jobs/ctx/6764.md",
+   "jobs/ctx/6765.md",
+   "jobs/ctx/6766.md",
+   "jobs/ctx/6767.md",
+   "jobs/ctx/6768.md",
+   "jobs/ctx/6769.md",
+   "jobs/ctx/6770.md",
+   "jobs/ctx/6771.md",
+   "jobs/ctx/6772.md",
+   "jobs/ctx/6773.md",
+   "jobs/ctx/6774.md",
+   "jobs/ctx/6775.md",
+   "jobs/ctx/6776.md",
+   "jobs/ctx/6777.md",
+   "jobs/ctx/6782.md",
+   "jobs/ctx/6783.md",
+   "jobs/ctx/6786.md",
+   "jobs/ctx/6787.md",
+   "jobs/ctx/6788.md",
+   "jobs/ctx/6789.md",
+   "jobs/ctx/6790.md",
+   "jobs/ctx/6791.md",
+   "jobs/ctx/6802.md",
+   "jobs/ctx/6803.md",
+   "jobs/ctx/6804.md",
+   "jobs/ctx/6805.md",
+   "jobs/ctx/6806.md",
+   "jobs/ctx/6807.md",
+   "jobs/ctx/6808.md",
+   "jobs/ctx/6809.md",
+   "jobs/ctx/6810.md",
+   "jobs/ctx/6811.md",
+   "jobs/ctx/6812.md",
+   "jobs/ctx/6813.md",
+   "jobs/ctx/6820.md",
+   "jobs/ctx/6822.md",
+   "jobs/ctx/6824.md",
+   "jobs/ctx/CTXREV-2340.md",
+   "jobs/ctx/REVIEW-CTX-AUD-B108.md",
+   "jobs/ctx/REVIEW-FIX-1906.md"
+  ],
+  "lines_added": 242,
+  "lines_removed": 68,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 69 files (branch+local merged / newest job state)"
+ }
+]
