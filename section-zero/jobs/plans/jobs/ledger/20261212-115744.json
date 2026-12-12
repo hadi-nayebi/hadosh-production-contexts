@@ -1,0 +1,44 @@
+[
+ {
+  "job_id": "CTX-HAND-B087>B088",
+  "author": "ravi",
+  "files": [
+   "context/B087.md",
+   "context/B088.md",
+   "jobs/ctx/1810.md"
+  ],
+  "lines_added": 84,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "B087.md": [
+    91674,
+    102404
+   ],
+   "B088.md": [
+    89741,
+    100499
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "handoff B087>B088",
+  "enqueued_at": 1797094560.8292031
+ },
+ {
+  "job_id": "SYNC-MERGE-1157",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1803.md",
+   "jobs/ctx/1804.md",
+   "jobs/ctx/1816.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]
