@@ -1,5 +1,15 @@
 # Section Zero dashboard — BACKLOG (newest first; [x] = shipped, with date)
 
+## 2026-12-12 03:41 batch (hourly improve, collector v42 a801e77, snapshot 232; page v23 building; GH remaining 4847 at start, mirror 422 non-FF)
+- [x] Versus Ravi = all-owner totals (done 1432/reviewed 699/pending 211 incl. Noema) -> v42 by_owner scan, Ravi done 1368/reviewed 697/pending 149, done_all_owners+owner_note deepest; 1368+64=1432 reconciles (L-139)
+- [x] owners ravi-ctxrev/ravi-reviews counted unassigned -> ravi* prefix; owners ravi 2567->2601 unassigned 1235->1202, sum=total 4326
+- [x] UNIT/VISION families label-owed (rows 6016/5999/6002, Hadi 03:00/03:17) -> labelled; snapshot 232 label-owed=[]
+- [x] flow VERIFY/CONDENSE n=0 from dirs dead 19.5h/19.1h unlabelled -> source_age_h/source_stale; alarm dash-flag-20261212-0341-2 Context
+- [x] workers delta -2 mixed 54m-old running with fresh SLOTS 8 -> delta_reliable=false; alarm dash-flag-20261212-0341-1 Dispatcher (log dead since 02:45)
+- [x] Page v23 shipped 03:50: flow dead 20h/19h amber, workers log-54m sub-line no Δ, Versus owner_note deepest; builder probe 390px snapshot 232 0 overflow (412x915 preset unavailable)
+- [ ] Mirror owed: a801e77 mirror FAILED 422 non-fast-forward (branch moved by another writer); next ship mirrors HEAD, never force
+- [ ] lessons dashboard_missing 51 ids (mostly single-line task logs L-073+) — batch triage owed; applied L-135/L-138 this run, taught L-139
+
 ## 2026-12-12 02:44 batch (hourly improve, collector v39 c18663e, snapshot 217; page edit building; GH remaining 4808 at start, mirror deferred reader cap)
 - [x] Noema origin 'ineffective' + done_60m=1 from stale local plans/ (DIAGNOSIS-0226) -> v39 verdict unverified stale-local, effective=null, effective_local_only kept; snapshot 217 origin unverified, inspect 390px Origins 5/6 green (row one tap deep)
 - [x] ghost SKEL-FIX-B084 status blocked read ghost_running=1 -> v39 ghost only running/claimed + ghost_dropped_status; snapshot 217 ghost=0 (L-118)

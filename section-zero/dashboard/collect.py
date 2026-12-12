@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 40
+VERSION = 44
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
@@ -890,6 +890,9 @@ SWARMS = [
  ('CTX-CODE','ChatGPT code','beat file: PICTURE (from code)','observe'),
  ('CTX-TOOLS','tooling fault','context tool fixed + verified','execute'),
  ('SWEEP','objectively-wrong practice','practice removed everywhere (SWEEP-0135)','condense'),
+ # v42: Hadi 03:00 vision + 03:17 unit narration families landed label-owed
+ ('VISION','Hadi words (Doc/walkthrough/ARC)','plans/context/VISION.md + beat HADI rows','observe'),
+ ('UNIT','cut frames + transcript, one unit','plans/context/UNITS/ unit narrative','execute'),
 ]
 
 # v9: running agents (spawns.sql emits 'run|<id>|<created>|<prompt>' rows) for ghost checks
@@ -952,7 +955,13 @@ def jobfile_review_scan():
     # owners/swarms scanned live files: 22:32 owners summed 3731 vs total
     # 3709 in the same snapshot (✅ fix job from sz-dash-refresh).
     raw_status = {}; meta = {'total': 0, 'reviewed': 0, 'effective': 0, 'wrong': 0,
-                             'last_hour': 0, 'last_updated': None, 'running_ids': []}
+                             'last_hour': 0, 'last_updated': None, 'running_ids': [],
+                             # v42: Versus Ravi column read ALL-owner totals
+                             # (done 1428 incl. Noema's, reviewed 699) beside
+                             # Noema's subset — per-owner from the same scan.
+                             'by_owner': {o: {'total': 0, 'done': 0, 'partial': 0, 'running': 0,
+                                              'reviewed': 0, 'effective': 0}
+                                          for o in ('ravi', 'noema', 'unassigned')}}
     for fp in glob.glob(P + '/jobs/ctx/*.md'):
         try:
             t = open(fp, encoding='utf-8', errors='replace').read()
@@ -990,7 +999,13 @@ def jobfile_review_scan():
               else status if status in d['counts'] else 'pending')
         d['counts'][_b] += 1
         _ow = re.search(r'^owner:[ \t]*(\S*)', fm, re.M)
-        owners[(_ow.group(1).lower() if _ow and _ow.group(1).lower() in owners else 'unassigned')] += 1
+        _own = (_ow.group(1).lower() if _ow else '')
+        _okey = 'ravi' if _own.startswith('ravi') else 'noema' if _own == 'noema' else 'unassigned'
+        owners[_okey] += 1  # v42: ravi-ctxrev/ravi-reviews are Ravi, not unassigned
+        _bo = meta['by_owner'][_okey]; _bo['total'] += 1
+        if status == 'done': _bo['done'] += 1
+        elif status == 'done-unreviewed': _bo['partial'] += 1
+        elif status in ('running', 'claimed'): _bo['running'] += 1
         if not up: continue
         try: upd = datetime.datetime.strptime(up.group(1), '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
         except Exception: continue
@@ -1007,8 +1022,8 @@ def jobfile_review_scan():
             mm = re.search(r'^  minutes:[ \t]*"?([\d.]+)', rb, re.M)
             ef = re.search(r'^  effective:[ \t]*"?([A-Za-z]+)', rb, re.M)
             if ef and ef.group(1).lower() in ('yes', 'no', 'true', 'false'):
-                d['rev'] += 1; meta['reviewed'] += 1
-                if ef.group(1).lower() in ('yes', 'true'): d['eff'] += 1; meta['effective'] += 1
+                d['rev'] += 1; meta['reviewed'] += 1; _bo['reviewed'] += 1
+                if ef.group(1).lower() in ('yes', 'true'): d['eff'] += 1; meta['effective'] += 1; _bo['effective'] += 1
                 else: meta['wrong'] += 1
                 if mm:
                     try: d['mins'].append(float(mm.group(1)))
@@ -1109,7 +1124,7 @@ def swarms():
                                  if d and d['rev'] > a['done'] + a['partial'] else None),
                     'warning': ('superseded by the 12:00 rule — context never writes scene JSON' if k0 == 'J' and a.get('skipped') else None)})
     return {'swarms': out, 'sum_total': sum(r['total'] for r in out), 'running_now': run_now, 'owners': _owners,
-            'scan': {k: _jf_meta[k] for k in ('total', 'reviewed', 'effective', 'wrong', 'last_hour', 'statuses')},
+            'scan': {k: _jf_meta[k] for k in ('total', 'reviewed', 'effective', 'wrong', 'last_hour', 'statuses', 'by_owner')},
             'dropped_view_only': dropped_view_only,
             'speed_source': 'job files front matter (updated + review blocks); STATS.csv changed ' + hm(mtime(sf)) + ' — last_hour sums to origins ctx_h',
             'source': src(f, {'also': 'STATS.csv ' + hm(mtime(sf)) + ' (mismatch check only) · swarm names from playbooks/CTX.md'})}
@@ -1120,14 +1135,20 @@ def flow(bt, lv):
     verify = glob.glob(P + '/verify/*')
     cnd = glob.glob(P + '/condensed/*.md')
     today = NOW.date()
+    def _age_h(files):
+        # v42 SOURCE-ALIVE: verify/condensed dirs dead since 12-11 ~08:xx
+        # read n=0 as 'no work' while 129 jobs/h finish — label the age.
+        if not files: return None
+        return round((NOW.timestamp() - max(os.path.getmtime(x) for x in files)) / 3600, 1)
+    _va, _ca = _age_h(verify), _age_h(cnd)
     return {'stages': [
         {'stage': 'OBSERVE', 'what': 'beat files with a pass', 'n': tally.get('pass_done', 0) + tally.get('reviewed', 0) + tally.get('plan_ready', 0), 'of': sum(tally.values()) if tally else None},
         {'stage': 'PLAN', 'what': 'plan-ready beats', 'n': tally.get('plan_ready', 0), 'of': sum(tally.values()) if tally else None, 'docs': len(plans)},
         {'stage': 'EXECUTE', 'what': 'collections live', 'n': len(lv.get('fragments', [])) if isinstance(lv, dict) and 'fragments' in lv else None},
         # v33 (L-031): bare 09:02 today is in the FUTURE after midnight —
         # n read 0 until 09:02. Most recent 09:02 reset, wrapping a day.
-        {'stage': 'VERIFY', 'what': 'verify docs since 09:02 reset', 'n': sum(mtime(x) >= (NOW.replace(hour=9, minute=2, second=0) if NOW.hour > 9 or (NOW.hour == 9 and NOW.minute >= 2) else NOW.replace(hour=9, minute=2, second=0) - datetime.timedelta(days=1)) for x in verify), 'all': len(verify)},
-        {'stage': 'CONDENSE', 'what': 'reports today', 'n': sum(datetime.datetime.fromtimestamp(os.path.getmtime(x), TZ).date() == today for x in cnd), 'all': len(cnd)}],
+        {'stage': 'VERIFY', 'what': 'verify docs since 09:02 reset', 'n': sum(mtime(x) >= (NOW.replace(hour=9, minute=2, second=0) if NOW.hour > 9 or (NOW.hour == 9 and NOW.minute >= 2) else NOW.replace(hour=9, minute=2, second=0) - datetime.timedelta(days=1)) for x in verify), 'all': len(verify), 'source_age_h': _va, 'source_stale': bool(_va is not None and _va > 2)},
+        {'stage': 'CONDENSE', 'what': 'reports today', 'n': sum(datetime.datetime.fromtimestamp(os.path.getmtime(x), TZ).date() == today for x in cnd), 'all': len(cnd), 'source_age_h': _ca, 'source_stale': bool(_ca is not None and _ca > 2)}],
         'source': {'file': 'beat grid + plans/plan + plans/verify + plans/condensed + live', 'read_at': hm(NOW)}}
 
 def lanes():
@@ -1303,7 +1324,7 @@ def origins(jl, sx, nq):
         rev_min = max(0, round((NOW - rev_last_dt).total_seconds() / 60))
         rev_h = sum(1 for t in rev_times if t >= lo)
         rows.append({'origin': 'reviews', 'label': 'Reviews side chat', 'last_activity': rev_last,
-                     'last_hour_jobs': rev_h, 'status': 'active' if rev_min < 70 else 'silent',
+                     'last_hour_jobs': rev_h, 'status': 'active' if rev_min < 30 else 'quiet' if rev_min < 70 else 'silent',  # v43: 15-min loop; <70 active hid >60 silence (FIND d), align learning
                      'detail': f"last run {rev_last} ({rev_min} min ago); {rev_h} runs last hour; sz-reviews-git-memory loop",
                      'source': src(glog, {'also': 'plans/review/obs/ (stale since 08:53)'})})
     else:
@@ -1311,7 +1332,7 @@ def origins(jl, sx, nq):
         rev_last = hm(mtime(obs[-1])) if obs else None
         rev_min = round((NOW - mtime(obs[-1])).total_seconds() / 60) if obs else None
         rows.append({'origin': 'reviews', 'label': 'Reviews side chat', 'last_activity': rev_last,
-                     'last_hour_jobs': 0, 'status': 'silent' if (rev_min is None or rev_min > 120) else 'active',
+                     'last_hour_jobs': 0, 'status': 'silent' if (rev_min is None or rev_min > 60) else 'quiet' if rev_min >= 30 else 'active',  # v43
                      'detail': f"last pass {rev_last or 'none'} ({rev_min} min ago); no observation file in the last hour",
                      'source': src(obs[-1]) if obs else {'file': 'plans/review/obs/ (none)', 'read_at': hm(NOW)}})
     # noema: from the noema panel
@@ -1488,14 +1509,17 @@ def main():
                           and str(m.get('from', '')) in ('HQ (main chat)', 'HQ (main)', 'Section Zero · Dashboard (b524f088)'))
         except Exception as e:
             errors.append(f'ravi reports: {e}'); reports = None
-        ravi = {'done': jf['done'] if jf_ok else jl['counts']['done'],
+        _bo = ((sw.get('scan') or {}).get('by_owner') or {}).get('ravi') if isinstance(sw, dict) else None
+        ravi = {'done': _bo['done'] if _bo else (jf['done'] if jf_ok else jl['counts']['done']),
+                'done_all_owners': jf['done'] if jf_ok else jl['counts']['done'],
+                'owner_note': 'done/reviewed/effective/pending_review = owner ravi* job files only (v42; was all-owner totals beside Noema subset)',
                 'joblist_done': jl['counts']['done'], 'joblist_running': jl['counts']['running'],
-                'running': (jf.get('running', 0) + jf.get('claimed', 0)) if jf_ok else jl['counts']['running'],
+                'running': _bo['running'] if _bo else ((jf.get('running', 0) + jf.get('claimed', 0)) if jf_ok else jl['counts']['running']),
                 'stats_rows': sx['rows'] - ni,
                 # v30: STATS view lagged files 219/141 vs 314/233 reviewed/effective
-                'reviewed': jf['reviewed'] if jf_ok else sx['reviewed'],
-                'effective': jf['effective'] if jf_ok else sx['effective'],
-                'pending_review': jf.get('partial') if jf_ok else sx.get('pending_review'),  # v32: done-unreviewed, not STATS 0
+                'reviewed': _bo['reviewed'] if _bo else (jf['reviewed'] if jf_ok else sx['reviewed']),
+                'effective': _bo['effective'] if _bo else (jf['effective'] if jf_ok else sx['effective']),
+                'pending_review': _bo['partial'] if _bo else (jf.get('partial') if jf_ok else sx.get('pending_review')),  # v32: done-unreviewed, not STATS 0
                 'branch_commits_today': branch_commits,
                 'branch_commits_note': 'Local git log on muse/sz-dashboard today (GitHub branch inherits main-repo history; API count unusable)',
                 'reports_today': reports,
@@ -1534,8 +1558,8 @@ def main():
             _k = ('skipped' if _s.startswith(('done-skip', 'skip-', 'skipped')) else 'partial' if _s.startswith(('done-partial', 'done-unreviewed'))
                   else 'duplicate' if _s.startswith('duplicate') else 'machine_checked' if _s.startswith('machine-checked')
                   else 'deferred' if _s.startswith('deferred') else 'waiting_context' if _s == 'waiting-context'
-                  else 'done' if _s.startswith('done') else 'running' if _s.startswith(('running', 'claimed'))
-                  else 'pending' if _s.startswith('pending') else 'other')
+                  else 'done' if _s.startswith('done') else 'running' if _s in ('running', 'claimed')
+                  else 'pending' if _s == 'pending' else 'other')  # v44: pending-redo is counts.other (exact status), startswith put it in pending
             _row = _bp.setdefault(_fam.group(1) if _fam else 'unlabelled',
                                   {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0, 'duplicate': 0, 'deferred': 0, 'waiting_context': 0, 'machine_checked': 0, 'other': 0})
             _row[_k] += 1
@@ -1545,6 +1569,16 @@ def main():
             _bps = sum(sum(v.values()) for v in _bp.values())
             jl['by_pass_sum'] = _bps; jl['by_pass_delta'] = _bps - (jl['total'] or 0)  # v39: rows landing between the two scans, named not silent (+3 at 02:39)
             jl['by_pass_note'] = 'delta = job files created between counts scan and by_pass rescan' if jl['by_pass_delta'] else None
+            # v44: total can match while a row flips status between the two
+            # scans (03:58 snapshot 236: by_pass running 5/other 33 beside
+            # counts running 4/other 34, by_pass_delta=0 silent). Name it.
+            _bpst = {}
+            for _v in _bp.values():
+                for _k2, _n2 in _v.items(): _bpst[_k2] = _bpst.get(_k2, 0) + _n2
+            jl['by_pass_status_delta'] = {_k2: _bpst.get(_k2, 0) - jl['counts'].get(_k2, 0)
+                                          for _k2 in jl['counts'] if _bpst.get(_k2, 0) != jl['counts'].get(_k2, 0)}
+            if jl['by_pass_status_delta']:
+                jl['by_pass_note'] = (jl['by_pass_note'] + '; ' if jl['by_pass_note'] else '') + 'status delta = rows flipped between counts scan and by_pass rescan'
         # v20: name the view-vs-files drift explicitly so the page can flag it
         # (17:44: files 2317 vs view 2285, lag 32 rows / 14 done; the SWEEP that
         # regenerates the view died with run|793 at ~17:32 and has not rerun).
@@ -1640,10 +1674,13 @@ def main():
     lessons = {'total': None, 'dashboard_applied': None, 'latest': None}
     try:
         _lt = open(P + '/hq/LESSONS.md').read()
-        _ids = re.findall(r'^## (L-\d+)', _lt, re.M)
+        # v41: lessons also land as single-line '- L-### (...)' (Noema lane);
+        # heading-only parse hid L-099/L-113/L-120/L-121/L-125/L-133/L-134,
+        # latest read L-132 while file ends L-134, dup L-114..L-132 hidden.
+        _ids = re.findall(r'^(?:## |- )(L-\d+)', _lt, re.M)
         # v33 (L-037/L-040): anchored counts only, and name what is MISSING
         # (applied 29 of 40 read as progress; the owed 11 were invisible).
-        _heads = list(re.finditer(r'^## (L-\d+)', _lt, re.M))
+        _heads = list(re.finditer(r'^(?:## |- )(L-\d+)', _lt, re.M))
         # duplicate lesson headings exist in LESSONS.md (e.g. L-074/L-076
         # twice); count each lesson id once, applied if ANY segment has
         # a Dashboard row — duplicates must not inflate total/missing.
@@ -1653,7 +1690,7 @@ def main():
             if re.search(r'^\| Dashboard \|', _seg, re.M):
                 _applied_ids.add(_h.group(1))
         _uniq_ids = list(dict.fromkeys(_ids))
-        _missing = [i for i in _uniq_ids if i not in _applied_ids]
+        _missing = sorted((i for i in _uniq_ids if i not in _applied_ids), key=lambda i: int(i[2:]))
         _dup_ids = sorted({i for i in _ids if _ids.count(i) > 1})
         lessons = {'total': len(_uniq_ids), 'latest': _uniq_ids[-1] if _uniq_ids else None,
                    'duplicate_ids': _dup_ids,  # v39: dedupe must not hide id collisions (L-112 x2)
@@ -1760,6 +1797,9 @@ def main():
                            'log_slots': int(_m.group(2)) if _m else None, 'log_at': _tm.group(1) if _tm else None,
                            'delta': (int(_m.group(1)) - _slots) if _m else None,
                            'agents_running_all': (snap.get('jobs') or {}).get('running_agents'),
+                           # v42: delta mixed a 52m-old running count with a
+                           # fresh SLOTS file (6/8 read as 2 idle now)
+                           'delta_reliable': not bool(_wage is not None and _wage > 15),
                            'source': 'dispatcher/LOG.md last slots line + dispatcher/SLOTS (agents_running_all = spawns, incl. side chats)'}
     except Exception as e:
         errors.append(f'workers: {type(e).__name__}: {e}')

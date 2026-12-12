@@ -84,6 +84,11 @@ Ask: artifact_status slug section-zero-dashboard lists the full request text per
 - Origins age_min beside status (amber ≥30m cadence lanes, Noema ineffective red); Live tile "stale Xm" beside recomputed staging age.
 - Builder probe 390px: FLAGS 5 red "4 escalate", WORKERS 8/8, LIVE 57m staging stale 5m, 0 overflow, EST. Lesson: stale last-good must recompute ages on serve, never freeze them.
 
+## v23 — 2026-12-12 03:50 EST (hourly improve, collector v42 a801e77)
+- Flow VERIFY/CONDENSE amber "dead 20h/19h" from source_age_h/source_stale (was n=0 reading as no work); tap detail explains.
+- Workers delta_reliable=false: amber 6/8, sub "log 54m old", no Δ as idle capacity. Versus owner_note deepest only; Ravi 1368/697/149 owner-scoped.
+- UNIT/VISION normal labelled swarm rows. Builder probe 390px snapshot 232, 0 overflow, EST. Lesson L-139: versus columns owner-scoped.
+
 ## v22 — 2026-12-12 02:56 EST (hourly improve, collector v39 c18663e)
 - FLAGS tile amber while open>0 (red escalate-due/unacked, green only 0) + "N escalated" sub; was green with 4 escalated.
 - Origins '⚠ unverified' chip (Noema stale-local, L-112); Ravi·Noema amber "⚠ Noema unverified · N/10 local", red stop only branch-truth effective=false, verdict one tap deep.
