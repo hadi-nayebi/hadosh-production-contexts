@@ -103,6 +103,12 @@ be perfect — one continuous move, no interior stop (D3).
 
 ## §3 Decisions (objective; auto-run; each cites its source)
 
+Clock rule (recipe §4, added by REVIEW 23:22): **node = film − 2.1333,
+cue = film (no conversion); cut → film by voice start.** Every J row
+states film time AND the JSON value in that clock; space3d/camera keys
+carry an explicit `clock` key, never a shifted key set. Any text kept
+from B047 (bracket) stays Noto Sans Regular; B048 adds no text.
+
 - D1 **The CRT+keyboard is a mesh, not a picture.** Intake
   `workshop/mesh.npz` (151,692 B): vertices 29184×3, triangles
   14348×3, normals 29184×3, colours 14348×3, **77 named parts**,
@@ -201,6 +207,15 @@ be perfect — one continuous move, no interior stop (D3).
   first, in chain order, before any B048 picture row. Either way,
   re-measure the join on the branch copy + ear check after landing;
   sibling MUSIC rows append keys, never a second player change.
+  REVIEW 23:22 (PLAN-B048 reviewer): SKEL-FIX-MUSIC-B048 is no longer
+  in hidden_files/stage/STAGE_QUEUE.jsonl (0 MUSIC entries) and the
+  writer landed batches d241705 (23:11) and 5fd460d (23:16) on
+  muse/sz-next after its 23:07 enqueue → treat the dip as LANDED; S0
+  only confirms the root keys exist once. Its audio.js is head+patch
+  (keeps `eng.setSpec` A/B timeline switch + `let dur`, adds one
+  gainKeys line, blob dd94c75f) — EXECUTE must never copy audio-new.js
+  over it or re-add the line — src: stage/LOG.md 23:11/23:16;
+  jobs/ctx/5307.md:51-52.
 - D11 Voice: Ravi skeleton (5.14 syll/s) plays while wording
   iterates. Clone `workshop/voice/entry.wav` (3.60 s, 24 kHz mono,
   text = cut line verbatim, words Let's .03 … way. 2.95–3.33) IS the
@@ -339,6 +354,8 @@ Music D10 lands/verifies inside S0, before J-rows touch the root.
   aud.music (23:10) still said "queued, not yet landed" while the
   23:07 stage enqueue put it in the landed chain behind B049 —
   branch copy + ear re-measure owed either way — src: D10; 5307.md.
+  REVIEW 23:22: dequeued from STAGE_QUEUE (landed by 23:16 batch) —
+  OPEN-6 reduces to the branch-copy re-measure + ear check only.
 
 ✅ Fixed: B048.md PICTURE called the room a "1280×720 pano" and older
 rows listed the flat computer/keyboard webps as the beat's assets →

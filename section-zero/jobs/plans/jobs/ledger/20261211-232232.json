@@ -1,0 +1,118 @@
+[
+ {
+  "job_id": "ALT-ADD-B053",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5259.md",
+   "jobs/ctx/5462.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "execute/ready: ALT-ADD-B053 stage-enqueued 1797049161104 fork B053 340.747541 rejoin B054 347.42002 default A validate0; ALT-SELECT-B053 parked row 5462",
+  "enqueued_at": 1797049176.926883
+ },
+ {
+  "job_id": "ALT-ADD-B055",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5261.md",
+   "jobs/ctx/5463.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "execute/ready: ALT-ADD-B055 stage-enqueued fork 354.348478 rejoin 368.063 default A, ALT-SELECT-B055 parked 5463",
+  "enqueued_at": 1797049185.221159
+ },
+ {
+  "job_id": "FIX-2310-HQ",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5454.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes; 0 open side-chat msgs (was 118), 4 acks verified, append-only diff (+4 lines), rows 5446-5453 exist",
+  "enqueued_at": 1797049283.6117117
+ },
+ {
+  "job_id": "CTX-AUD-B048",
+  "author": "ravi",
+  "files": [
+   "context/B048.md",
+   "jobs/ctx/1588.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B048.md": [
+    30971,
+    31163
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes ok5 wrong0 new5 dup5, audio row passes, B048 plan_ready yes; fixed stale line12 blocked-by-audio",
+  "enqueued_at": 1797049294.2530196
+ },
+ {
+  "job_id": "SKEL-FIX-B056",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5314.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes, gap 0.650 s, pace 5.08 (-35)/4.96 (-40) syl/s, 11 leaves, chain ab4b735c, validator 0 errors",
+  "enqueued_at": 1797049303.2120454
+ },
+ {
+  "job_id": "PLAN-B048",
+  "author": "ravi",
+  "files": [
+   "context/B048.md",
+   "jobs/ctx/5439.md",
+   "plan/PLN-B048.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes ok10 wrong2 new1 dup0; music dip landed+setSpec guard, clock rule added",
+  "enqueued_at": 1797049306.6658654
+ },
+ {
+  "job_id": "PLAN-B043",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5433.md",
+   "plan/PLN-B043.md"
+  ],
+  "lines_added": 68,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes ok10 wrong3 new4 dup6; fixed plate rule (window-plate only), Regular chips, J-row film+node",
+  "enqueued_at": 1797049337.4464397
+ }
+]

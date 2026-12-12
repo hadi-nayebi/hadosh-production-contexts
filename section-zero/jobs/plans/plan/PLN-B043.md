@@ -82,6 +82,11 @@ B033/B040 only).
    to ~26% alpha, other tags to ~30%, book top-left, tray below,
    static camera. No re-entry, re-grow, re-frame or re-blend at the
    B043 boundary — the focus blend completed inside B042.
+   **Plate: window-plate.png is the ONLY raster plate** (1280×720,
+   908,059 B, md5 75b5a7dd…); `stage.jpg` is a trap (material.py bg,
+   contributes 0 at lift=1) — never ship or key it under the flower.
+   [REVIEW-5433 fix] Src: B043 ASSETS plates row; B047
+   asset.stage-jpg-trap; PLN-B045 decision (stage.jpg trap).
    Src: `context/B043.md` visual[0], PICTURE base/camera rows;
    HANDOFF handoff.in.settled-selected-still; ending.py:11-12,120-121.
 2. **Kill the B042 ring-tail bleed.** The cutter tip ring (pair.py
@@ -168,6 +173,11 @@ render. All J rows on the B043 fragment run strictly sequentially,
 one writer; T/A rows may run in parallel. Every row: why + ARC-4 +
 source. `_why` on every touched JSON node; decisions in JSON/assets
 only, generic player abilities only in the player.
+[REVIEW-5433 fix] Every J row's EXECUTE report states film time AND
+JSON value (node = film − 2.1333, cue = film) for each key, computed
+from the E0 word anchors measured in our staging take (voice-b043
+node span [286.666, 291.7745] at sz-next 7840c14) — never from cut
+absolutes; a J row without both numbers fails review.
 
 - **E0 (T) Starting-state + word anchors.** Fetch sz-next head, diff
   fragment vs §3 (skip satisfied rows), level-scan the staging Ravi
@@ -189,11 +199,16 @@ only, generic player abilities only in the player.
   (houseboat (371,478), cutter (583,494) cut anchors, leader lines
   width 2); cutter gets arrow + tag only, no hull node anywhere;
   any vessel with a hull picture on screen gets tag opacity 0 for
-  exactly those frames (decision 4). Why: no duplicate words, and
+  exactly those frames (decision 4). **Tag chips must be Noto Sans
+  Regular** (cut namefont, flower/scene/style.py:4): the F3-A2 chips
+  are NotoSans-Bold → if the inherited B041/B042 base still keys Bold
+  chips, PLN-B041 A1 (re-render 13 chips Regular, 2× RGBA, sha256,
+  re-measured boxes/leader ends) lands first; E2 never keys Bold.
+  [REVIEW-5433 fix] Why: no duplicate words, and
   the cutter has no picture to show. ARC-4. Src: decisions 3, 4;
   B042 PICTURE tags row. Verify: per-frame census — no frame holds
   both a hull picture and its name tag; grep fragment: no cutter
-  asset reference.
+  asset reference; chip manifest font = NotoSans-Regular.
 - **E3 (J) "This cutter patrols the coast." hold + cutter pulse.**
   Picture holds; one subtle pulse on cutter ray/tag, peak −20 ms at
   measured "cutter" onset; nothing on "coast" (no on-screen object).
@@ -202,7 +217,8 @@ only, generic player abilities only in the player.
   while the eye stays on the pair. ARC-4. Src: decision 10; B043
   story[0]. Verify: pulse sync in −40..0 ms band; no camera motion
   (frame-diff outside pulse region ≈ 0).
-- **E4 (A) Font asset — OPEN, see §6.** Ship/embed Noto Sans Regular
+- **E4 (A) Font asset — face DECIDED Noto Sans Regular (not Bold); only the
+  file is OPEN, see §6.** Ship/embed Noto Sans Regular
   as a generic player font asset (licence checked) so strip/label
   widths match the cut; until it lands, measure fallback width drift
   and record it, never silently accept a different strip width.
@@ -253,7 +269,7 @@ only, generic player abilities only in the player.
   parity is measured, not asserted. ARC-4. Src: PLAN_READY_RECIPE
   §4–§5. Verify: §5 list handed to a separate VERIFY agent.
 
-Order: `E0 ‖ E4 → (B041/B042 base on fragment) → E1 → E2 → E3 → E5
+Order: `E0 ‖ E4 → (B041/B042 base on fragment, incl. PLN-B041 A1 Regular chips) → E1 → E2 → E3 → E5
 → E6 → E7 → E8 → E9 → E10 → R1 → VERIFY → Ravi phone/ear → live push`.
 
 ## §5 Verification list (separate VERIFY agent)
