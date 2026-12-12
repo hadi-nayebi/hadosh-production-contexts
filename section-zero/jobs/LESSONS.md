@@ -110,3 +110,4 @@
 | 2026-12-11 09:01:03 | J0230 | REVIEW | REVIEW: placer lesson extended in place (generic placer, no merge during a time insert, warm 5 frames/call) |
 | 2026-12-11 09:12:25 | J0243 | REVIEW | none: J0241 wt dirs are plain file copies, not git worktrees — reviewer can't confirm commit hash locally |
 | 2026-12-11 09:13:52 | J0241 | JSON-M | A film-wide deletion is a root-only edit: drop includes, move units/motifs of removed beats to *_planned, regenerate music with no anchors |
+| 2026-12-12 01:22 | N-258-R..N-283-R | W | Kill absent-primary ASSET/language rows; refill W/CODE redo rows only where computer primary voice+word-timing present, key by event not beat number, landed != finished until Ravi review |
