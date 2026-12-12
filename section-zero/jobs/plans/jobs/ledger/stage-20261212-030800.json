@@ -1,0 +1,30 @@
+[
+ {
+  "job_id": "SKEL-FIX-B075a",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "SKEL-FIX-B075a: B075a same-words Ravi re-take 5.72->5.13 syl/s; gaps B075->B075a/B075a->B076 0.596/0.596->0.289/0.289 balanced (0.650 needs B076+ shift, separate job); B076+ unchanged",
+  "files": [
+   "system/scenes/section-zero/b072-075a.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B075a_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "d672fbdbaa42ff2f39569ca2b5ca1be72efda0f2"
+ },
+ {
+  "job_id": "SKEL-FIX-B086b",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "skel-fix/done-unreviewed: B086b same-words Ravi re-take 5.41->5.26 syl/s; gaps B086a->B086b 0.784->0.650, B086b->B086c 0.581->0.645; beat/caption/B086c+ unchanged",
+  "files": [
+   "system/scenes/section-zero/b086b-087.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B086b_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "d672fbdbaa42ff2f39569ca2b5ca1be72efda0f2"
+ }
+]

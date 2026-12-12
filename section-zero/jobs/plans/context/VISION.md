@@ -1,0 +1,93 @@
+# VISION.md — Hadi's vision for Section Zero, from his own words
+
+Job VISION-0300 · written 2026-12-12 ~03:10 EST by Ravi (subagent) · read-only synthesis.
+Sources: Hadi's dated words only. Memory lines (`mem 12-10#L…` = `~/memory/2026-12-10.md` line) are Ravi's distilled records of Hadi's chat messages, so they are close paraphrase, not verbatim. Verbatim files: `HADI_WALKTHROUGH_20261211-1352.md` (WALK), `HADI_ARC_20261211-1635.md` (ARC), `HADI_ENDING_20261211-1729.md` (END), Doc comments `doc_comments.json` (DOC, 33, all Hadi, 2026-12-07 UTC = 2026-12-06 night EST).
+Lines marked **INFERRED** are Ravi's reading, not Hadi's words.
+
+**Rule for the last ~20% (Hadi, call 2026-12-12 ~03:01, relayed to this job):** ChatGPT's text-calculator/ending stretch (after ~9:24, B087→end) was useless. There, ChatGPT's cut, code and wording are never vision; only Hadi's own words below count. Earlier: Hadi 2026-12-09 "still not convinced" the text calculator lands (mem 12-09#L42).
+
+## 1. Objective
+- The video teaches "How would you turn a word into numbers?" and ends at the birth of transformers / language models as text calculators that continue their context (JSON objective, mem 12-09#L158; END 17:29).
+- Deliverable is the video SYSTEM: agnostic HTML player + JSON holding every decision + assets/; MP4 only a capture (mem 12-09#L82, #L109, #L113).
+- Make a better video than ChatGPT's cut: never copy what is objectively wrong (mem 12-10#L200). Where the cut already has the story (first ~80%), use its scenes, camera and assets and build only new material (mem 12-11#L1031, 10:23).
+- Professional best practice everywhere except the three-way split (mem 12-10#L419, 13:58).
+- Runtime: up to 20:00, expand responsibly, no garbage (MEMORY.md, Hadi 2026-12-11 22:01).
+
+## 2. Story arc, beat range by beat range
+| Range | What happens (Hadi) | Source |
+|---|---|---|
+| B001–B035 | "the first four minute it is alright" — minor polish only. Words→numbers→one number (value)→two numbers→plane/arrows/directions→speed. | WALK status line (13:52); mem 12-09#L78 |
+| B013–B030 | Values vs directions: one number brings built-in relationships (twice, bigger) that belong to numbers, not words; adding a number moves us from values to direction. Confirmed 22:51. | mem 12-10#L758, #L791 |
+| B021 | Camera lifts off the tray; stickers rise and turn into 3D forms. | mem 12-10#L681; mem 12-11#L1007 |
+| B036–B037 | Grid on the tray lifts into a neon floating grid above the tabletop; window blurs (focus on tabletop). | WALK §1 |
+| B037–B038 | Two similar arrows separate, one up one down per transcript; their tray marks stay fixed while they move in speed. | WALK §2 |
+| B039 | 13 new arrows for all boat types. | WALK §3; ARC 13-arrow rule |
+| B040 | "we take another picture of it" (shutter sound allowed here). | WALK §4; mem 12-11#L103 |
+| B041–B045 | Pick two similar (cutter + houseboat) and argue their similarity per the transcript/Doc. | WALK §5 |
+| B046–B048 | To show the difference / 4th number, step inside the computer: zoom into the computer. | WALK §6 |
+| B049 | First photo grows; plotted arrows replaced by colourful arrows in a 3D void (flat for the 2D image). | WALK §7 |
+| B050 | Rotate to 3D, overlay the second photo, photo backgrounds vanish, arrows stay. | WALK §8 |
+| B051–B053 | In the local 3D void: why all different yet all boats? | WALK §9; ARC-5 |
+| B053–B055 | Move origin far back = real origin; local origin an illusion; arrows look curved, straight in high dimensions (tangent-curve roads). Fan + 4th dimension, all perpendicular, dashed origin-to-origin lines. | WALK §10; ARC-6 |
+| B055 | Boatness introduced when the angle shows them all coming the same way; "a word you rarely hear" — made up on purpose, planted, paid off later, never lectured. | WALK §11; ARC-7; mem 12-11#L248 (00:48) |
+| B056–B062 | Back to local 3D: workshop limit of three; describe boats with more than three variables, show three at a time: slot-machine picks three properties, map reshapes, lands on PURPOSE. | WALK §12–13; mem 12-11#L313 (00:40); ARC-8 |
+| B060–B066 | Purpose points toward house; grow that direction, reveal the house, zoom into the house vector. | WALK §14 |
+| B066–B077 | House tour mirrors the boat tour (materials such as bricks; sorted by durability/price). | ARC-9; DOC "This and next few beats must update. We mention material…" (2026-12-07T05:14Z) |
+| B075a | One line: inside one category smaller directions sort things into kinds. | DIRECTION.md KINDS-LINE (arc 00:33) |
+| B078–B082 | Concepts accumulate into a high-dimensional sphere; satellite fly-over; six concept islands; only stems seen, mostly perpendicular; ~12,000 dims. Calm, not crowded. | ARC-10; mem 12-10#L774 (22:43), #L806 (23:07); mem 12-11#L156 (23:57/00:03) |
+| B079 | "Add, this is the concept space." | DOC 2026-12-07T05:22Z |
+| B082d–B083 | Drop back into a 13-arrow local view; these directions live in another space too → language space. "Let it be a discovery." | ARC-11; DOC "This reveals too bad. No surprise ? Let it be a discovery" (05:27Z) |
+| B083–B086 | Language space: directions of one language relate to another's; text calculator named there, first job translation (house→casa in one step). "language space needs richer animation and assets." | ARC-12; DOC 05:32Z, 05:34Z; mem 12-10#L806 |
+| B087–B094 | Dictionary: definitions and circular definitions land on the same direction; enough equations solve the unknowns. (Hadi words only; ChatGPT's version here is not vision.) | ARC-12; mem 12-10#L806 |
+| B094a–d | Back to sphere: it explodes into a tree of decentralized origins; clusters of semi-origins; camera travels through lighting local spaces, not too busy. | ARC-13; mem 12-11#L156 |
+| B094e–j | Reverse ness highway: boat+ness → houseness → "what makes a boat a boat" → things people make → inventions → newness → -ness "the quality of being". | ARC-14; mem 12-11#L174, #L188, #L249 |
+| B095–B102 | Phrases→sentences→paragraphs (main point)→book (one line) have directions; plant "a prompt is a direction too"; keep B102 (borrow); cut B100/B101/B103/B104. | ARC-15; arc lock 00:33 (MEMORY.md) |
+| B105–B107 | Same word, different direction (bank); attention makes clear which bank. Hadi leans "stay inside the computer" (OPEN vs river). | ARC-16 (16:35, Ravi's table; verbatim not in repo — see §7) |
+| B107a–b (new) | Callback: Google's 2017 paper and how the previous video opened; link card = recommendation spot. | END 17:29 |
+| B108 (+a–d new) | Attention = learned space of parameters for how much to attend to every word; each word's direction adjusted by its past before each prediction; one pass can be wrong, deeper passes better. | END 17:29; mem 12-11#L468 (03:30) |
+| B109 (+a–b new) | Prediction: adjusted directions combine into the next word; "the better they get at predicting the next word". | END 17:29 |
+| B109c–f (new) | "this was the birth of transformers" → language models / text-calculator autocomplete, "there are more to this"; teaser for next episode (2017 → ChatGPT, autocomplete training). | END 17:29 |
+
+## 3. Look and material progression
+- 1D: flat stickers with tight shadows → thick die-cut (≈2 poker chips, cream edge, slightly floating) (mem 12-10#L676, #L681).
+- 2D (B021 lift): 3D objects floating just above the tray (mem 12-10#L676; ARC-3).
+- 3D above the table: more refined, maybe glass-like objects; background blurred (mem 12-10#L676; ARC-4; WALK §1).
+- Inside the computer: dark void, colourful arrows, forms may alternate (wireframe) (mem 12-10#L676; WALK §7).
+- Arrows/highway: keep the video's existing clean arrow style (as B027–B035), thick 3D arrows, tangent-equation curves running to infinity and merging smoothly, seeded fabricated data; fuzzy halo optional later; not painted mock-ups (mem 12-11#L247, 00:53; #L196, 00:22 "very very ugly").
+- No duplicate boat-name words while boat pictures are on screen; prefer images/arrows over unnecessary words (mem 12-11#L1008, 10:15).
+- Text contrast by colour theory; labels readable over time (mem 12-10#L597, #L704).
+- Infographics are information AND graphic, never posters (mem 12-11#L155).
+- No sound effects except the camera shutter at photo moments (mem 12-10#L194; mem 12-11#L103). One continuous score, bar-line edits, auto-duck; music ×0.5, −14 LUFS (mem 12-10#L418, #L625).
+- Pulses on the stressed syllable, one per mention, only when narration names an on-screen thing (mem 12-10#L195, #L659).
+
+## 4. Camera language
+- Only the camera moves established by the cut and the consolidated transcript: opening onto the tray; lift off the tray to 2D (B021); lift to the space above the table with the window behind (B036); then the cut's moves. No new zoom/drift/push/wobble in consolidated parts, especially from B032; break stills with asset animation (mem 12-11#L1007, 10:14–10:21).
+- Opening and 1D are separate camera moves (ARC-1/2).
+- Moves must be smooth, never broken into parts; one shared camera carries room, computer, keyboard, book, tray (B009) (mem 12-09#L64; mem 12-10#L548; DOC "Camera movement here is very sloopy" 04:01Z, "Make sure the camera move is perfect" 03:48Z).
+- Inside the computer: zoom into the computer (B046–B048), rotate 2D→3D (B050), change the angle to reveal the far origin (B053–B055); camera eases at highway junctions but never stops (WALK; mem 12-11#L174).
+- Sphere: satellite-like fly-over, calm (mem 12-10#L774).
+- Below the cut in camera/motion = garbage, even if rendered; side-by-side every 0.5 s before live (mem 12-11#L1206, 11:04).
+
+## 5. Rules
+- THIRTEEN ARROWS: every local space is an object with 13 arrows; every local→4th-dimension switch uses 13; 2D→3D happens twice (boats, houses); labels all 13 early, 5–8 later; purpose grouping only for boats and houses (ARC 16:47).
+- Boatness: made up on purpose, planted B055, paid off in the ness ride (mem 12-11#L248).
+- Ness highway: road per word, name dangling, wagon carrying the name, ness arrow perpendicular, on-ramps in reverse, words never random (mem 12-11#L174, #L188).
+- Wording: "language models", not "transformers", except once "birth of transformers" (mem 12-10#L368; END). B007 = "…the language model that researchers at Google built" (MEMORY.md 2026-12-11 02:35).
+- Transcript may be adapted to fit visuals; alternates allowed and play as A/B without blocking Hadi (ARC; MEMORY.md 22:23, 23:02).
+- Undecided parts (no cut example): make several directions, each learning style from neighbouring beats so arrow style stays consistent (mem 12-11#L1479, ~11:47).
+- Reviews start from what Hadi knows: timecode, line before, old, new, line after (mem 12-11#L391). He can only judge what he sees in the video (mem 12-11#L438).
+
+## 6. No Hadi words found (beat files without any dated Hadi row after this job)
+- **B017, B019, B020, B035, B106, B107** — no exact Hadi quote found in Doc comments, WALK, ARC, END or memory. B019 has only a paraphrased question (Hadi ~22:00 2026-12-10 asked what the left/right "stamp" marks on the tray mean and whether movements tell the viewer something; mem 12-10#L726) — not quoted, so not written to the beat file. B035 is covered only by the general camera rule "from B032 onward" (mem 12-11#L1007, paraphrase).
+- ALT files B060-ALT-a/b, B087-ALT-a/b, B107-ALT-a/b — excluded from scoring; no Hadi words.
+- B021–B026, B028–B031 carry an explicit "none found" row already (unchanged).
+- Beats B087–B104: their dated rows are mostly ARC/arc-lock level; there are almost no beat-specific Hadi quotes after B086 (DOC comments stop at B088). This is the stretch where Hadi's exact words are thinnest and ChatGPT's material is ruled out.
+
+## 7. Contradictions and gaps found
+1. **ARC file "verbatim 16:35" section actually holds the 17:29 ending text.** The 16:35 dictation (bank, ARC-1…15) has no verbatim copy in the repo; ARC table rows are Ravi's reading. Fix: pull message f27cbd56 (Context chat) verbatim into the file.
+2. **Ending: river vs stay inside.** The cut (and the 03:30 B109 draft "step back out of the computer") leave for the river/workshop; Hadi 16:35 leans stay inside; 17:29 ending never mentions leaving. Last-20% rule → the cut's river exit is not vision. OPEN.
+3. **"Why twelve?" vs 13 arrows.** The cut shows 12 language maps / 12-arrow fans; Hadi: "Why twelve? Is this random? Random garbage?" (DOC 05:33Z) and the 13-arrow rule. The cut is wrong here.
+4. **Sphere placement:** ChatGPT's order put families/sphere later; Hadi 23:57/00:03 puts the sphere right after boats/house, before language space; ARC 16:35 orders sphere → 13 → language → sphere again. Consistent with each other, contradicts the cut.
+5. **B105 "Imagine…"** — Hadi: "Starting with imagine does not feel right" (anchored ~B052); B105 still opens with "Imagine" in the cut wording.
+6. **Callback count/placement** (one vs two; "token space" naming) — Hadi prefers the paper callback at attention; token space optional (END). OPEN.
+7. **Camera inside consolidated parts:** ChatGPT's B036 drop and Ravi's earlier added moves vs Hadi's "cut moves only" — resolved in favour of the cut's moves (mem 12-11#L1007).

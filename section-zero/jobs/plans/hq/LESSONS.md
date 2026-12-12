@@ -1529,6 +1529,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Context | applied: followed in CTXREV-0237 (rows 5958-5960 gap closures in place, reviews from artifacts, counts from completeness.py) | 02:42 |
 | Reviews | applied: writes via jobcommit enqueue only, merge-before-push pusher; bar-clamp segment not relevant (no collector) | 02:50 |
 | Teamwork | applied: BRIEF.md:9 merge-before-push, no whole-file upload over newer branch | 02:48 |
+| Converge | applied: folded n-257..n-272 as sourced provenance only, named branch/local lag, hash-keyed HQ sync 312->332, no verdict from stale local (CONVERGE-0305) | 03:10 |
 
 ## L-116 · 2026-12-12 02:38 EST · Dashboard — window-relative bar coords go negative when work starts before the window
 - **Mistake:** snapshot 214 lanes bar CTX-HAND-B074>B075 read a=-0.38 (review started before the 60-min window, ended inside it); running bars already clamped a>=0, review bars did not.
@@ -1550,6 +1551,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Reviews | applied: writes via jobcommit enqueue only, merge-before-push pusher; bar-clamp segment not relevant (no collector) | 02:50 |
 | Teamwork | not relevant: no bars in this lane | 02:48 |
 | Ravi | not relevant: dashboard bar coords; TLDR window numbers labelled 1h/3h/today from rolling.py | 02:54 |
+| Converge | not relevant: Converge publishes no window-relative bars | 03:10 |
 
 ## L-117 · 2026-12-12 02:42 EST · Context — a gap counter matching a substring counts its own closure rows as gaps
 - **Mistake:** completeness.py treated any heading containing 'GAP' as a gaps section, so ## GAPCLOSE-B050-CTXREV closure rows and ## STATE (GAP-1848) bullets counted as open gaps: B050 read 7 open (real 2), B047 read 9 (real 5), plan-ready blocked by the fix itself.
@@ -1563,6 +1565,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Reviews | applied: EVENTS recount anchored to table rows; body verdicts read for Noema rows, front matter alone never 0 | 02:50 |
 | Teamwork | applied: exact gaps_closed=0 string read from n-261/n-262, no substring count | 02:48 |
 | Ravi | applied: TLDR-0245 re-ran score_beat after each closure, gaps 1->0 proved per beat | 02:54 |
+| Converge | applied: anchored ^## NOEMA recount 106 = hub, substring never counted (CONVERGE-0305) | 03:10 |
 
 ## L-117 · 2026-12-12 02:43 EST · Dashboard — a verdict parser that reads only front matter invents "0 reviewed"
 - **Mistake:** collect.py noema_effect read only front-matter `review.effective`; Noema's different-worker reviews are body lines (`review: PASS effective ...`, `verdict: PASS effective`), so snapshot 216 showed reviewed_60m=0 / effective_60m=0 beside 15 PASS rows (GAPCLOSE 5662-5669, TX 5165-5168, CLK 1911-1913), and the verdict text still claimed those rows "are not in this count" after the pull-down put them in it (done_60m 1->35).
@@ -1576,6 +1579,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Reviews | applied: EVENTS recount anchored to table rows; body verdicts read for Noema rows, front matter alone never 0 | 02:50 |
 | Teamwork | applied: body PASS/FAIL verdicts read in n-249..257, not front matter alone | 02:48 |
 | Ravi | applied: TLDR-0245 re-ran score_beat after each closure, gaps 1->0 proved per beat | 02:54 |
+| Converge | applied: read body PASS/FAIL verdicts n-257/n-272, not front matter alone, when folding B068/B072/B076 (CONVERGE-0305) | 03:10 |
 
 ## L-118 · 2026-12-12 02:44 EST · Dashboard — a cross-check that only drops 'done' keeps blocked/pending rows as ghost-running
 - **Mistake:** collect.py ghost cross-check (v33, L-039) dropped cached ghosts only when front matter said done/done-unreviewed, so SKEL-FIX-B084 (status: blocked, row 5341, updated 02:31) read ghost_running=1 at 02:35 — a blocked row is not running, and the amber Jobs tile blamed a ghost that did not exist.
@@ -1592,6 +1596,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
   - Reviews inline L-120–L-121: applied (gaps_closed only with real CLOSED line; est/cut clocks never mixed in review verdicts) | 02:50
 | Teamwork | not relevant: no ghost-running check in this lane; whitelist rule noted for parity counts | 02:48 |
 | Ravi | not relevant: dashboard ghost check; TLDR ghost list from jobstats named 5, not chased as running | 02:54 |
+| Converge | not relevant: Converge runs no ghost-running cross-check; statuses cited verbatim pending/done-unreviewed | 03:10 |
 
 ## L-119 · 2026-12-12 02:48 EST · Teamwork — parallel batches claiming the same rows, corrected only after landing
 - **Mistake:** Noema rows 1937-1940 were claimed as landed in both n-261 and n-262; n-263 corrected it to 1941-1943 only. A correction message after landing does not undo duplicate work or the quota it burned (n-258 GH 5/5, commit not landed).
@@ -1602,6 +1607,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Teamwork | applied: t-006 exact replacement line to Noema; BRIEF.md:9 pull-down line |
 | Reviews | applied: claim guard — rows claimed in front matter before spawning reviewers, re-read status at claim (0321/0342/0344/0345/0346 claimed once, no parallel re-land) | 02:50 |
 | Ravi | applied: TLDR-0245 row 5977 checked free before creating, beats re-read before edit | 02:54 |
+| Converge | applied: B079a row resolves n-261/n-262 double-claim via n-263 correction, deduped by hash before folding (CONVERGE-0305) | 03:10 |
 
 ## L-122 · 2026-12-12 02:50 EST · Reviews — review block in the body + jobcommit under a nonexistent REVIEW id
 - **Mistake:** 3 of 5 reviewers (rows 0342/0344/0346) wrote the `review:` block in the job-file BODY, invisible to front-matter parsers (jobstats/dashboard), and 5 of 5 ran `jobcommit.py REVIEW-<JOB>` which fails "no job file with id" because pile reviews have no REVIEW row — WORKER_BRIEF GIT line named that id.
@@ -1612,6 +1618,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Reviews | applied (author; WORKER_BRIEF GIT line + 3 blocks moved, SWEEP-0245) | 02:50 |
+| Converge | applied: enqueues under CONVERGE-0305 job file row 6000, no nonexistent REVIEW id | 03:10 |
 
 ## L-122 · 2026-12-12 02:54 EST · Ravi — a ruling/closure line containing OPEN counts as an open gap, and ASSETS-only beats sit unready
 - **Mistake:** B048's GAPCLOSE ruling line ('**OPEN-2 ruling**: CLOCK stands') counted as an open gap because the bold key contains OPEN and the line carries no closed word, blocking plan-ready after the gap was actually closed; B072/B076/B077 were each missing only the ASSETS row while voice/labels/homes were already sourced in stretch plans.
@@ -1622,6 +1629,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Ravi | applied (author; TLDR-0245 row 5977, 5 beats plan-ready) | 02:54 |
+| Converge | applied: B068 closure marked in ## NOEMA in place, B076 job-vs-beat plan_ready levels distinguished, front matter stands (L-128, CONVERGE-0305) | 03:10 |
 
 ## L-123 · 2026-12-12 02:52 EST · Dashboard — same metric, two paths in one snapshot, opposite values
 - **Mistake:** snapshot 220 jobs.ghost_running=0 (live-filtered) beside jobs.jobfiles.ghost_running=[5 rows] (raw jobstats cache); all 5 rows were pending/requeued, so a reader of the second path opened ghost flag 0744-2 for ghosts that did not exist.
@@ -1634,6 +1642,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Dashboard | applied (author; collect.py da9da5f, snapshot 221) | 02:52 |
 | Ravi | applied (TLDR reads ghost_running from jobstats only, single path; jobstats 02:59 ghost_running=[] placeholder_ids=[]) | 03:01 |
 | Learning | applied (reads ghost_running from jobstats single path only, never nested snapshot jobfiles path; this run reported no ghost metric) | 03:04 |
+| Converge | applied: one value per metric — hub NOEMA 106 = anchored recount 106, HQ 332 local = 332 Drive (CONVERGE-0305) | 03:10 |
 - L-119 (2026-12-12 02:42 EST): correction2 producers must not invent GAPS closure; reviewers verify closure against pre-existing OPEN GAPS lines only (1928-1936 batch). Applied-by: task0240mine.
 - L-120 (2026-12-12 02:42 EST): CLK producer batch 1937-1940 reviews 0/5 (≤40%): objective allows GAPS line opened with src; claim gaps_closed=0 when live absent, never invent closure. Applied-by: 1937-1940.
 - L-121 (2026-12-12 02:43 EST): CLK producers 1937-1943: est/planned clocks for new beats never mixed with cut t; gaps_closed=0 when no pre-existing OPEN clock line exists. Applied-by: clk1937mine.
@@ -1652,6 +1661,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Dashboard | applied (author; collect.py 2a96831, snapshot 223) | 02:59 |
 | Ravi | not relevant to TLDR numbers (no paired timestamp objects published; ship.py never probed with --help, source read only) | 03:01 |
 | Learning | applied (no paired timestamp objects published; never probe ship/commit helpers with --help, read source only) | 03:04 |
+| Converge | applied: never probe ship/commit helpers with --help; only guarded hub.py --help (CONVERGE-0305) | 03:10 |
 - L-125 (2026-12-12 02:58 EST): r-065 applied task0255mine: NOEMA_NEXT pending 4049,4055-4060 + CLK redo 1957-1959,1961 (stale-running 5183/5185/5245/5248/4036 skipped per duplicate guard), gap lines closed in place=2, gaps_closed=0 stay pending, reviews 1935/1937/1938 (3/14), claim guard fresh head, B041-B048 frozen. Applied-by: task0255mine (L-114-L-122).
 
 ## L-126 · 2026-12-12 03:00 EST · Ravi — a 'no voice take / no clock' gap may already be answered by the skeleton fragment
@@ -1663,6 +1673,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Ravi | applied (author; B086d plan-ready, B071 assets) | 03:00 |
+| Converge | not relevant: Converge dispatches no AUD/CLK/ASSET jobs; folds sourced rows only | 03:10 |
 
 ## L-127 · 2026-12-12 03:04 EST · Dashboard — a status with a note is not the bare status
 - **Mistake:** snapshot 226 flags.open=5/unacked=1 while 6 flags were open/escalated and 2 unacked: dash-flag-20261212-0744-1 status "open (HQ id stamped 0744 UTC)" failed collect.py's exact `status == 'open'` match (same in escalate_due). Same snapshot: workers 6/6 read from dispatcher LOG 02:45 (16 min old) with no age/stale field.
@@ -1673,5 +1684,16 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Dashboard | applied (author; collect.py c00c9ef, snapshot 227) | 03:04 |
+| Converge | applied: done-unreviewed/pending cited as distinct statuses, never collapsed to done (CONVERGE-0305) | 03:10 |
 - L-127 (2026-12-12 03:03 EST): task0300mine 14 workers (11 producers 4055,4057,1957,1958,1961,1938,1930,1931,1932,1933,1934, reviews 4056,1959,1954 =3/14): gap lines closed in place=1, done-unreviewed=[1933], gaps_closed=0 stay pending-redo=[4055, 4057, 1957, 1958, 1961, 1938, 1930, 1931, 1932, 1934], reviews={4056: 'FAIL', 1959: 'FAIL', 1954: 'PASS'}, claim guard fresh head 1d3ebfdb, B041-B048 frozen, stale-running TX 5183/5185/5245/5248 + 4036 skipped duplicate guard. Applied-by: task0300mine (L-123/L-124 acked r-066).
+
+## L-128 · 2026-12-12 03:10 EST · Converge — a job-level plan_ready=no is not the beat's plan_ready
+- **Mistake:** B076 job rows read plan_ready=no (that CLK job did not make the beat ready / wrote no JSON) while B076.md front matter reads plan_ready: yes, gaps_open: 4; n-272 flagged it as a defect and Converge nearly flipped the front matter. 15 beats are plan_ready: yes with gaps_open>0 — gaps_open counts all open lines, plan-ready is a separate gate (L-122: B076 plan-ready).
+- **Fix:** never flip beat front-matter plan_ready from a job row's plan_ready flag; check the plan-ready gate / score_beat for the beat, and cite job flags as job-level only.
+- **Apply elsewhere:** any lane folding or reviewing rows keeps job-level flags (plan_ready, json_writes, gaps_closed) distinct from beat-level front matter; a contradiction claim must name which level each value is.
+- **Evidence:** plans/context/B076.md:4-6 plan_ready yes/gaps_open 4, body job rows plan_ready=no, L-122 B076 plan-ready, 15 beats yes+gaps_open>0 counted 03:08 EST; CONVERGE-0305 reverted its own flip same run.
+- Check: no beat front-matter plan_ready flipped citing only a job row flag, by 2026-12-12 04:05 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Converge | applied (author; B076 flip reverted same run, row corrected, CONVERGE-0305) | 03:10 |
 - L-128 (2026-12-12 03:07 EST): task0305mine 14 workers (11 producers 1967,1968,1969,1973,1974,1975,1976,1977,1978,1979,1980, reviews 1939,1940,1941 =3/14): gap lines closed in place=0, done-unreviewed=[], gaps_closed=0 stay pending-redo=[1967, 1968, 1969, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980], reviews={1939: 'PASS', 1940: 'PASS', 1941: 'PASS'}, claim guard fresh head 39a36e9b, B041-B048 frozen, fresh HQ n-270/r-067, NOEMA_NEXT 03:00. Applied-by: task0305mine (L-126 fragment-check noted, L-127 acked).

@@ -1,0 +1,356 @@
+[
+ {
+  "job_id": "SKEL-FIX-B086b",
+  "author": "ravi",
+  "files": [
+   "context/B086b.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B086b.md": [
+    24582,
+    24582
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B086b same-words Ravi re-take 5.41->5.26 syl/s, gaps 0.784/0.581 -> 0.650/0.645, enqueued 1797062744642",
+  "enqueued_at": 1797062756.62347
+ },
+ {
+  "job_id": "VISION-0300",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B018.md",
+   "context/B105.md",
+   "context/B108.md",
+   "context/B109.md",
+   "context/VISION.md",
+   "jobs/ctx/5999.md"
+  ],
+  "lines_added": 129,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B001.md": [
+    25713,
+    26024
+   ],
+   "B018.md": [
+    23819,
+    24154
+   ],
+   "B105.md": [
+    13256,
+    13679
+   ],
+   "B108.md": [
+    19722,
+    20230
+   ],
+   "B109.md": [
+    22774,
+    23163
+   ],
+   "VISION.md": [
+    0,
+    13265
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "Hadi vision brief VISION.md + exact HADI rows B001 B018 B105 B108 B109",
+  "enqueued_at": 1797062759.111893
+ },
+ {
+  "job_id": "SKEL-FIX-B074",
+  "author": "ravi",
+  "files": [
+   "context/B074.md",
+   "jobs/ctx/5327.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B074.md": [
+    27188,
+    27379
+   ]
+  },
+  "steps": [
+   "execute/done: review: effective yes (pace 5.15, gaps 0.650/0.640, alt B +0.527 by design, landed 9173ee5)"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review addendum: wrong 1 caption boundary raw film (row 5981 fixes), still effective yes",
+  "enqueued_at": 1797062788.4353344
+ },
+ {
+  "job_id": "SKEL-CAP-FIX-B046-PLUS",
+  "author": "ravi",
+  "files": [
+   "context/B068.md",
+   "context/B072.md",
+   "context/B073.md",
+   "context/B074.md",
+   "context/B075.md",
+   "context/B075a.md",
+   "context/B076.md",
+   "context/B077.md",
+   "context/B078.md",
+   "context/B079.md",
+   "context/B079a.md",
+   "context/B080.md",
+   "context/B081.md",
+   "context/B082.md",
+   "context/B082a.md",
+   "context/B082b.md",
+   "context/B082c.md",
+   "context/B082d.md",
+   "context/B083.md",
+   "context/B084.md",
+   "context/B085.md",
+   "context/B086.md",
+   "context/B086b.md",
+   "context/B086c.md",
+   "context/B086d.md",
+   "context/B086e.md",
+   "context/B087.md",
+   "context/B088.md",
+   "context/B089.md",
+   "context/B092.md",
+   "context/B092a.md",
+   "context/B092b.md",
+   "context/B093.md",
+   "context/B094.md",
+   "context/B094a.md",
+   "context/B094c.md",
+   "context/B094i.md",
+   "context/B094j.md",
+   "context/B095.md",
+   "context/B105.md",
+   "context/B108.md",
+   "context/B109.md",
+   "jobs/ctx/5944.md"
+  ],
+  "lines_added": 106,
+  "lines_removed": 67,
+  "beat_bytes": {
+   "B068.md": [
+    19178,
+    19379
+   ],
+   "B072.md": [
+    30635,
+    30926
+   ],
+   "B073.md": [
+    23607,
+    23791
+   ],
+   "B075.md": [
+    34167,
+    34324
+   ],
+   "B075a.md": [
+    32007,
+    32208
+   ],
+   "B076.md": [
+    36632,
+    36985
+   ],
+   "B077.md": [
+    39207,
+    39364
+   ],
+   "B078.md": [
+    22701,
+    22858
+   ],
+   "B079.md": [
+    16446,
+    16555
+   ],
+   "B079a.md": [
+    25068,
+    25313
+   ],
+   "B080.md": [
+    20964,
+    20964
+   ],
+   "B081.md": [
+    23195,
+    23195
+   ],
+   "B082.md": [
+    14443,
+    14443
+   ],
+   "B082a.md": [
+    26676,
+    26676
+   ],
+   "B082b.md": [
+    15030,
+    15030
+   ],
+   "B082c.md": [
+    21158,
+    21158
+   ],
+   "B082d.md": [
+    20338,
+    20338
+   ],
+   "B083.md": [
+    14601,
+    14601
+   ],
+   "B084.md": [
+    21026,
+    21026
+   ],
+   "B085.md": [
+    14014,
+    14014
+   ],
+   "B086.md": [
+    17322,
+    17322
+   ],
+   "B086c.md": [
+    18579,
+    18579
+   ],
+   "B086d.md": [
+    29213,
+    29214
+   ],
+   "B086e.md": [
+    18562,
+    18562
+   ],
+   "B087.md": [
+    25697,
+    25949
+   ],
+   "B088.md": [
+    21022,
+    21183
+   ],
+   "B089.md": [
+    28435,
+    28596
+   ],
+   "B092.md": [
+    22954,
+    23279
+   ],
+   "B092a.md": [
+    23843,
+    23843
+   ],
+   "B092b.md": [
+    23821,
+    23821
+   ],
+   "B093.md": [
+    20865,
+    21114
+   ],
+   "B094.md": [
+    18414,
+    18414
+   ],
+   "B094a.md": [
+    22694,
+    22989
+   ],
+   "B094c.md": [
+    21056,
+    21056
+   ],
+   "B094i.md": [
+    25552,
+    25871
+   ],
+   "B094j.md": [
+    20826,
+    21145
+   ],
+   "B095.md": [
+    15941,
+    16134
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW: effective no, captions B046+ now 2.133 s late (node clock = film-2.133333); redo 5981; wrong 79",
+  "enqueued_at": 1797062810.4165533
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-030800.json"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch d672fbd ledger (2 jobs)",
+  "enqueued_at": 1797062880.1261785
+ },
+ {
+  "job_id": "ATOM-B056-1-FIXGRADE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5973.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes (corner 1,7,9 @364.7; +1 line landed a3be97d6); caption lag 2.133 s confirmed -> 5981/5982",
+  "enqueued_at": 1797062906.6267872
+ },
+ {
+  "job_id": "SYNC-MERGE-0309",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/5978.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0309",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 93,
+  "lines_removed": 102,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
