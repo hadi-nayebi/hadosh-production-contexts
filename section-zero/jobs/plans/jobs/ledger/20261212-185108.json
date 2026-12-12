@@ -1,0 +1,150 @@
+[
+ {
+  "job_id": "TLDR-1845",
+  "author": "ravi",
+  "files": [
+   "context/B026.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/8675.md",
+   "jobs/ctx/8685.md"
+  ],
+  "lines_added": 86,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B026.md": [
+    28204,
+    29819
+   ]
+  },
+  "steps": [],
+  "stage": "work",
+  "status": "done-unreviewed",
+  "what": "B026 PICTURE chatgpt rows plan-ready 96, 5703 rewritten, 0051 duplicate, L-342",
+  "enqueued_at": 1797119258.7555141
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-184841.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch c4f0671 ledger (1 jobs)",
+  "enqueued_at": 1797119321.1643405
+ },
+ {
+  "job_id": "LAYER-B054-4",
+  "author": "ravi",
+  "files": [
+   "context/B054.md",
+   "jobs/ctx/3202.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B054.md": [
+    78676,
+    78709
+   ]
+  },
+  "steps": [
+   "execute/done: REV-1843 report-gate planted test"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "Teamwork audit37 review effective-yes, oldest done-unreviewed closed",
+  "enqueued_at": 1797119335.154985
+ },
+ {
+  "job_id": "TEAMWORK-STATUS-STALE-1815",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/8331.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Teamwork audit37 review effective-yes snapshot 18:43 workers 4/4",
+  "enqueued_at": 1797119364.5595353
+ },
+ {
+  "job_id": "TEAMWORK-STATUS-CYCLES-1847",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-STATUS-CYCLES-1847.md",
+   "jobs/ctx/8742.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TEAMWORK-STATUS-CYCLES-1847.md": [
+    0,
+    554
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "collect.py v82 status_cycles_since counter + BRIEF fold",
+  "enqueued_at": 1797119394.163875
+ },
+ {
+  "job_id": "SYNC-MERGE-1850",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3232.md",
+   "jobs/ctx/3244.md",
+   "jobs/ctx/3274.md",
+   "jobs/ctx/3280.md",
+   "jobs/ctx/3451.md",
+   "jobs/ctx/3487.md",
+   "jobs/ctx/5969.md",
+   "jobs/ctx/6010.md",
+   "jobs/ctx/8062.md",
+   "jobs/ctx/8394.md",
+   "jobs/ctx/8405.md",
+   "jobs/ctx/8406.md",
+   "jobs/ctx/8407.md",
+   "jobs/ctx/8414.md"
+  ],
+  "lines_added": 301,
+  "lines_removed": 24,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 14 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1851",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/consolidation_check.py",
+   "context/jobcommit.py",
+   "context/jobstats.py",
+   "knowledge/obs/legibility_census.py"
+  ],
+  "lines_added": 76,
+  "lines_removed": 21,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    6922,
+    7681
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

@@ -93,7 +93,7 @@ for j in jobs:
             _beat=str(j.get('beat','')).strip('f\"')
             try:
                 _bt=open(os.path.join(os.path.dirname(os.path.dirname(D.rstrip('/'))),'context',_beat+'.md')).read()  # REV-1713: was plans/jobs/context -> unlanded_stamp always 0, missed 7381
-                if ('CLOSED by '+str(j.get('id')).strip('f\"')) not in _bt: _unlanded.append(j.get('id'))
+                if not re.search(r'CLOSED (by )?'+re.escape(str(j.get('id')).strip('f\"')), _bt): _unlanded.append(j.get('id'))  # REV-1843: stamp wording variant 'CLOSED <id>' evaded gate (8405/8406 false unlanded)
             except Exception: pass
 res['unlanded_stamp']=len(_unlanded); res['unlanded_stamp_ids']=_unlanded[:20]
 # REV-1743 RETURN: alias cites (src arc.md / src src/Bxxx.md) in closure stamps recurred (8106/8045, 41 lines in 19 beat files) despite L-232 alias map -> count in code; canonical paths only.

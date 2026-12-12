@@ -10,7 +10,7 @@ cites v7-series checks; comparing check version to PDF version flagged
 Exit 1 with one line per defect; exit 0 clean.
 Usage: consolidation_check.py [unit-dir]  (default units/unit-01)
 """
-import json, re, sys
+import hashlib, json, pathlib, re, sys
 from pathlib import Path
 
 unit = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "units/unit-01"
@@ -39,6 +39,22 @@ for item in data.get("items", []):
     # citing fresh_check_v7k while fresh_check item cites v9, CTXREV-1713).
     if item.get("id") == "fresh_check" and cited and newest_check and newest_check not in cited:
         defects.append(f"{item['id']}: evidence cites {sorted(cited)} but newest check is {newest_check} (superseded evidence)")
+
+# Approved-unit gate (L-339, CTXREV-1843): an approved unit is the standard
+# only if its PDF is openable from the repo at the recorded sha. A local-only
+# or sha-drifted reference must refuse, not read as 100%.
+for uj in sorted(unit.parent.glob("unit-*/unit-*.json")):
+    try:
+        u = json.loads(uj.read_text())
+    except Exception:
+        continue
+    if u.get("approved"):
+        ap = u.get("approved_pdf") or {}
+        pdf = uj.parent / pathlib.Path(ap.get("path", "")).name
+        if not ap.get("path") or not pdf.is_file():
+            defects.append(f"{uj.parent.name}: approved but approved_pdf {ap.get('path')!r} not in repo dir {uj.parent}")
+        elif ap.get("sha256") and hashlib.sha256(pdf.read_bytes()).hexdigest() != ap["sha256"]:
+            defects.append(f"{uj.parent.name}: approved_pdf sha256 drift: file != recorded {ap['sha256'][:12]}")
 defects = list(dict.fromkeys(defects))
 for d in defects:
     print("STALE:", d)

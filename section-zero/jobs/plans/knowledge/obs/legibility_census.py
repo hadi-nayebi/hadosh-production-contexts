@@ -18,9 +18,11 @@ What the live JSON can measure, per beat B001-B040 (pipeline/wt):
 Reads pipeline/wt by default; SZ_TREE=<tree root holding system/scenes>
 measures a staging snapshot instead (Learning 2026-12-12, row 7026: the
 census silently omitted B040 because live wt has no b040-045 fragment).
-Also prints rendered-cue CPS: player cue = voice clip end + 0.25 s hold,
-clamped to the next voice clip start (live.js captions()/review.py
-build_captions, row 6219) — raw-clip CPS overstates by ~11%.
+Also prints rendered-cue CPS and longest cue: cues replicate live.js
+captions() exactly (split at >80 chars / sentence end / >0.6 s pause,
++0.25 s hold, clamp to next cue). Treating a whole beat as one cue
+invented caption_time BREACHes on B023/B025 (7.23/7.37 s claimed,
+longest real cue 4.65/4.44 s; Learning 2026-12-12 rows 8740/8741).
 A requested beat absent from the tree exits 2, never a silent empty table.
 Usage: [SZ_TREE=<tree>] python3 legibility_census.py [BEAT ...]
 """
@@ -101,20 +103,52 @@ for b in blist:
         if hi > lo:
             csec += hi - lo
     cps = nch / csec if csec > 0 else float("nan")
-    # rendered cue span: first clip start -> last clip end + 0.25, clamped
-    # to next voice clip start (player rule, row 6219)
-    inbeat = [(max(t0, b["start"]), min(t1, b["end"])) for c in clips
-              for t0, t1 in [c["time"]] if min(t1, b["end"]) > max(t0, b["start"])]
-    if inbeat:
-        cue0 = min(x[0] for x in inbeat)
-        nxt = min((c["time"][0] for c in clips if c["time"][0] > cue0), default=None)
-        cue1 = max(x[1] for x in inbeat) + 0.25
-        if nxt is not None:
-            cue1 = min(cue1, nxt)
-        cue_span = cue1 - cue0
-    else:
-        cue_span = 0.0
-    rcps = nch / cue_span if cue_span > 0 else float("nan")
+    # rendered cues, live.js captions() replicated: voice spans whose
+    # midpoint is in the beat, words shared out by length, split at
+    # >80 chars / sentence end / >0.6 s pause, +0.25 s hold, clamp to
+    # the next cue (next voice clip start for the beat's last cue).
+    spans = [c["time"] for c in clips
+             if b["start"] <= (c["time"][0] + c["time"][1]) / 2 < b["end"]]
+    if not spans:
+        spans = [[b["start"], b["end"]]]
+    words = narr.split()
+    total = sum(e - s for s, e in spans)
+    chars = sum(len(w) + 1 for w in words) or 1
+    def at(u):
+        for s, e in spans:
+            if u <= e - s: return s + u
+            u -= e - s
+        return spans[-1][1]
+    timed, acc = [], 0
+    for w in words:
+        timed.append((w, at(acc / chars * total),
+                      at((acc + len(w) + 1) / chars * total)))
+        acc += len(w) + 1
+    cues, cur = [], []
+    def flush():
+        if cur:
+            cues.append((cur[0][1], cur[-1][2] + 0.25,
+                         len(" ".join(x[0] for x in cur))))
+            cur.clear()
+    for wd in timed:
+        if cur and (wd[1] - cur[-1][2] > 0.6 or
+                    len(" ".join(x[0] for x in cur + [wd])) > 80):
+            flush()
+        cur.append(wd)
+        if wd[0][-1:] in ".?!":
+            flush()
+    flush()
+    nxt = min((c["time"][0] for c in clips
+               if cues and c["time"][0] > cues[-1][0]), default=None)
+    cue_durs = []
+    for i, (c0, c1, cn) in enumerate(cues):
+        end = c1
+        bound = cues[i + 1][0] if i + 1 < len(cues) else nxt
+        if bound is not None:
+            end = min(max(end, c0 + 1), bound)
+        cue_durs.append((end - c0, cn))
+    cue_span = max((d for d, _ in cue_durs), default=0.0)
+    rcps = max((cn / d for d, cn in cue_durs if d > 0), default=float("nan"))
     texts = [t for t in (b.get("written", {}).get("on_screen_text", []) or []) if not t.startswith("(")]
     maxw = max((len(t.split()) for t in texts), default=0)
     maxch = max((len(t) for t in texts), default=0)

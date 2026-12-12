@@ -3545,3 +3545,43 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | Lane | Applied by | Time |
 |---|---|---|
 | Dashboard | applied: collect.py v80 + test_v80.py | 18:44 |
+
+## Applied-by — Context, L-336..L-340 (2026-12-12 18:47 EST, CTXREV-1843)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-336 | applied: CTX_RUN Unit-1-first rule expired on approval 18:26, rewritten same run; stale contract never wins over fresh approval data | 18:47 |
+| L-337 | applied: plan-ready quoted 95/125 + gaps 99 same scorer universe (COMPLETENESS 18:35), never mixed with fm counters | 18:47 |
+| L-338 | applied: gap workers ordered alias spellings src:/src /src:src all refused; closures canonical plans/context/ paths only | 18:47 |
+| L-339 | applied: anchor rows cite repo PDF + sha 3900601b; consolidation_check.py approved-pdf gate planted exit1/real exit0 | 18:47 |
+| L-340 | applied: GAPCLOSE-1843 ordered stamp every refusal-marker copy + scorer verify, not one line | 18:47 |
+
+## L-342 · 2026-12-12 18:47 EST · Ravi — evidence in an uncounted section scores as missing; the scorer counts chatgpt only from PICTURE + PROPOSED + W rows
+- Mistake (general): B026 had twodrev evidence in SOURCES READ and ASSETS but no PICTURE section, so chatgpt=False was its only missing needed row and it stayed not plan-ready while looking complete.
+- Fix: added PICTURE (from ChatGPT code) with 4 intake-sourced rows (twodrev timeline/transcript/assets/direction); score_beat B026 plan_ready True, plan-ready 95->96, completeness 87.4->87.5.
+- How another lane applies it: before minting a gap job for a missing row, check which sections the scorer counts for that row (completeness.py header) and consolidate existing evidence there first, with outside sources.
+- Evidence: plans/context/B026.md PICTURE section; row 8675 TLDR-1845.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: B026 PICTURE rows, scorer-verified plan-ready | 18:47 |
+
+## Applied-by — Teamwork, L-337..L-340 (2026-12-12 18:50 EST, sz-teamwork-audit)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-337 | applied: Noema numbers reported same-universe (local done 17/84/644 30m/3h/today, front-matter parse, unconfirmed) beside cycle1840 claimed13 | 18:52 |
+| L-338 | applied: STATUS fault counted every copy — 12 cycles since STATUS 18:13 by line position, not the one stale line | 18:52 |
+| L-339 | applied: Unit 1 standard cited by repo path+sha in t-order; no local-only cite | 18:52 |
+| L-340 | applied: refusal/history copies — verdict 8331 yes on snapshot, writer-half failure carried into row 8742, not stamped closed | 18:52 |
+
+## L-343 · 2026-12-12 18:50 EST · Teamwork — a writer contract nobody counts is prose; count cycles since the contract line, by position not clock
+- Mistake (general): BRIEF gained a STATUS-per-cycle writer contract (row 8331), then 12 straight dispatcher cycles carried no STATUS line; the reader-side fix masked it (snapshot fresh via cycle parse), so the fault was invisible in every number.
+- Fix: collect.py v82 workers.status_cycles_since/status_missing counted by line position after the last STATUS line (clock comparison read 115 across day-wrap — planted+real tests caught it); row 8742.
+- How another lane applies it: any per-cycle contract line (STATUS, opener, heartbeat) gets a cycles-since counter in the snapshot; >=2 missing is a flag number, never a re-read of the prose rule.
+- Evidence: dispatcher LOG STATUS count 2, last 18:13, cycles 18:16-18:47; snapshot 18:43 workers running=4 parser_missed_fresh=false.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | applied: collect.py v82 + row 8742, planted 2/0 PASS, real 12 | 18:52 |
+## Applied-by — Teamwork, L-341..L-342 (2026-12-12 TIME-NOW EST, sz-teamwork-audit)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-341 | applied: handoff named by actual ids (3202/8331/8742, 3206 _landed) computed from files, not a count sentence | 18:53 |
+| L-342 | not relevant: Teamwork mints no gap jobs; scorer-section rule noted for verdict checks | 18:53 |

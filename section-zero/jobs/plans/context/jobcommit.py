@@ -204,6 +204,10 @@ def main(argv):
             _line = _lines[int(_ln)-1] if 0 < int(_ln) <= len(_lines) else ''
             if 'CLOSED' not in _line:
                 print(f'jobcommit: REFUSED {job_id} - STAMP:{_beat}:{_ln} not landed: {_beat}.md:{_ln} has no CLOSED stamp; stamp the counted line itself, then commit again'); return 8
+    # REPORT GATE (Reviews REV-1843 RETURN: producer-report-missing 27 done-unreviewed rows,
+    # recurring 6+ runs despite brief gate): done-unreviewed without context/reports/<id>.md refuses.
+    if status == 'done-unreviewed' and not os.path.exists(L + f'context/reports/{job_id}.md'):
+        print(f'jobcommit: REFUSED {job_id} - no producer report plans/context/reports/{job_id}.md; write it (STATS + CLAIMS) and commit again'); return 9
     # LESSON GATE (row 7321): any commit touching plans/hq/LESSONS.md with duplicate
     # L-### heading ids is refused (exit 7) - renumber via lesson_id.py, never by hand.
     for _f in files:
