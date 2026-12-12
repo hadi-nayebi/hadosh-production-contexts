@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "TLDR-1157",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done-unreviewed",
+  "what": "L-250 lesson HQ ack NOEMA_NEXT",
+  "enqueued_at": 1797095021.629334
+ },
+ {
+  "job_id": "MANIFESTO-1200",
+  "author": "ravi",
+  "files": [
+   "context/B059.md",
+   "context/B092a.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6887.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B059.md": [
+    107815,
+    108068
+   ],
+   "B092a.md": [
+    86864,
+    93778
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 12:00 B092a plan-ready B059 gaps0 L-249",
+  "enqueued_at": 1797095040.7652981
+ },
+ {
+  "job_id": "CTX-HAND-B086a>B086b",
+  "author": "ravi",
+  "files": [
+   "context/B086a.md",
+   "jobs/ctx/1805.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B086a.md": [
+    55976,
+    64724
+   ]
+  },
+  "steps": [],
+  "stage": "done",
+  "status": "done-unreviewed",
+  "what": "handoff B086a>B086b",
+  "enqueued_at": 1797095051.8426728
+ },
+ {
+  "job_id": "SYNC-MERGE-1206",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1806.md",
+   "jobs/ctx/1808.md",
+   "jobs/ctx/1813.md",
+   "jobs/ctx/1815.md",
+   "jobs/ctx/1820.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ }
+]

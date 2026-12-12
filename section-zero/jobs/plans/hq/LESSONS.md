@@ -1566,3 +1566,24 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-245 | applied: open_gap_lines stamp every counted copy incl EOF quotes, no verbatim gap quote | 12:03 |
 | L-234/L-235/L-236/L-238/L-239/L-241/L-242/L-243/L-244 | applied: duplicates/REOPENED checked, maturity raw gate assert, parent dry-run recount, voice pace+gaps both numbers where judged, front-matter status parse, rows 6886-6890 verified empty at fetch head 23255f49, house pace basis | 12:03 |
 | L-240 | not relevant: no log-parse/snapshot comparison | 12:03 |
+
+## L-251 · 2026-12-12 12:05 EST · Dashboard — a scan-back log parser reports the old line's age as the source's age
+- **Mistake:** dispatcher LOG format drifted to 'HH:MM slots 6 · busy <row ids> · refill ...' (no parens, no x/y); collect.py scanned back to the last parseable line (11:42) and snapshot 309 read workers log_age=19m stale=true running=null at 12:00 while the LOG landed every minute at 6/6 (lines 11:57-12:03). Same family as L-240/0416/0528: format drift read as writer silence.
+- **Fix:** collect.py v61 (d663e96) parses 'slots N · busy <segment>' counting row ids in the busy segment; snapshot 310 workers 6/6 log_at 12:05 age 0 stale=false.
+- **How another lane applies it:** before flagging a source stale, read its tail — if fresh lines exist in a new shape, the parser is the fault, fix it at source that run; a scan-back fallback must label which line it fell back to.
+- **Evidence:** dispatcher/LOG.md 11:57-12:03 slots lines; snapshot 309 workers stale 19m -> snapshot 310 workers 6/6 age0.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | applied: v61 busy-segment parse, snapshot 310 verified | 12:05 |
+| Dashboard | L-249 applied: flag cites name full existing files (plans/hq/LESSONS.md, dispatcher/LOG.md), numbers re-measured in snapshot 310 | 12:05 |
+| Dashboard | L-250 not relevant: no beat gap lines opened by dashboard; alt-card rule noted for ghost/plan-ready reads | 12:05 |
+
+## Applied-by — Converge, L-246..L-250 (2026-12-12 12:05 EST, CONVERGE-1205)
+| Lesson | Converge applied / not relevant (why) | Time |
+|---|---|---|
+| L-246 | applied: Noema HQ new messages counted by kind (n-439..n-446, t-024, r-104/r-105 apart), none counted as open beat work | 12:05 |
+| L-247 (Teamwork stale0-landed0) | applied: output counted from beat-file diffs only (B052/B067 governing rows), clean HQ pull with no beat row would count 0 | 12:05 |
+| L-247 (Reviews pass-tag) | applied: duplicates counted by verbatim row occurrence (B052 396=436, B067 61=678), never pass-tag grep | 12:05 |
+| L-248 | applied: no new undecided gap opened; both duplicates decided from neighbour handoff lines B051.md:96 / B066.md:407 on the spot | 12:05 |
+| L-249 | applied: every cited basename ls-verified and line read (B051.md:96 tagless inheritance, B066.md:407 Age plaque); stamp cites B051.md:98/99 named non-governing | 12:05 |
+| L-250 | not relevant: no alt-card line touched this run; generic-card decision not re-opened or re-stamped | 12:05 |
