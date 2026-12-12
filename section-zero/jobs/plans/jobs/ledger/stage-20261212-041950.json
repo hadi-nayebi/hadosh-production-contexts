@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "SKEL-FIX-B046-BLACK-HANDOFF",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "skel-fix/done-unreviewed: B046 keeps B045 picture + coords bracket: skel-black-b046-050 start node 300.045917->303.53323 (B046 end), b045-coords end 300.045917->303.53323 ('B046 extends it'), skel-cap",
+  "files": [
+   "system/scenes/section-zero/b040-045.json",
+   "system/scenes/section-zero/b046-050.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "d55c8dab0a01e422c0384800b18e4dc66bb5b16e"
+ },
+ {
+  "job_id": "SKEL-FIX-B094J-GAPS",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "skel-fix/done-unreviewed: gaps B094i->B094j 0.449396, B094j->B095 0.526146 -> 0.650 (-35 dB d=0.05, never below); chain B094j+ +0.200604, B095+ +0.123854 (B095+ total +0.324458, 9 files); captions = v",
+  "files": [
+   "system/scenes/section-zero/alt-b094i.json",
+   "system/scenes/section-zero/alt-b095.json",
+   "system/scenes/section-zero/alt-b097.json",
+   "system/scenes/section-zero/alt-b099.json",
+   "system/scenes/section-zero/alt-b105.json",
+   "system/scenes/section-zero/b094e-094j.json",
+   "system/scenes/section-zero/b095-099.json",
+   "system/scenes/section-zero/b102-109.json",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "d55c8dab0a01e422c0384800b18e4dc66bb5b16e"
+ }
+]

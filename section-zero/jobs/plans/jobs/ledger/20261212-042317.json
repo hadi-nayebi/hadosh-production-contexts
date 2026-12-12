@@ -1,0 +1,97 @@
+[
+ {
+  "job_id": "CTXREV-0413",
+  "author": "ravi",
+  "files": [
+   "context/B027.md",
+   "context/B043.md",
+   "context/B044.md",
+   "context/B049.md",
+   "context/B052.md",
+   "context/B071.md",
+   "context/B075.md",
+   "context/B078.md",
+   "context/reports/REVIEW-CTXREV-0413-AUD.md",
+   "jobs/ctx/6112.md",
+   "jobs/ctx/6113.md",
+   "jobs/ctx/6114.md",
+   "jobs/ctx/6115.md"
+  ],
+  "lines_added": 150,
+  "lines_removed": 27,
+  "beat_bytes": {
+   "B027.md": [
+    21466,
+    20082
+   ],
+   "B043.md": [
+    65588,
+    68157
+   ],
+   "B044.md": [
+    62663,
+    64863
+   ],
+   "B049.md": [
+    64413,
+    64462
+   ],
+   "B052.md": [
+    28000,
+    33498
+   ],
+   "B071.md": [
+    39980,
+    42134
+   ],
+   "B075.md": [
+    46437,
+    48249
+   ],
+   "B078.md": [
+    26009,
+    29015
+   ],
+   "REVIEW-CTXREV-0413-AUD.md": [
+    0,
+    2719
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "gapclose B043 B044 B052 B071 B075 B078 plan-ready, reviews 1572-1589, L-154",
+  "enqueued_at": 1797067099.2136111
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-041950.json"
+  ],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch d55c8da ledger (2 jobs)",
+  "enqueued_at": 1797067190.3717265
+ },
+ {
+  "job_id": "SYNC-MERGE-0423",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6035.md",
+   "jobs/ctx/6036.md",
+   "jobs/ctx/6037.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]
