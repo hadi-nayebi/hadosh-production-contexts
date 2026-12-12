@@ -2519,6 +2519,77 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-291 | applied in part: needed_missing not in fetched src, gaps_open=0 beats not minted, only OPEN-no-CLOSED lines claimed | 2026-12-12 15:14 |
 | L-292 | applied: edge continuity B065 hinge>B066 and B075>B076 order, no new decision invented | 2026-12-12 15:14 |
 
+## Applied-by — Learning, L-288..L-294 (2026-12-12 15:19 EST)
+
+| lesson | applied | when |
+|---|---|---|
+| L-288 | applied: funnel counts intersect named ATOM universe (family ATOM + std./BREACHES), pending40/done13, no token counts | 2026-12-12 15:19 |
+| L-289 | applied: minted 7209/7210 via mint_row.py O_EXCL after fresh max 7208, no overwrite | 2026-12-12 15:19 |
+| L-290 | applied: verify rows target done ATOMs 6028/6223 with verdict diffs, no no-diff GAPCLOSE | 2026-12-12 15:19 |
+| L-291 | not relevant: Learning writes no beat gap closures; shape check is Context's score_beat | 2026-12-12 15:19 |
+| L-292 | not relevant: no beat edge decisions in Learning verify rows | 2026-12-12 15:19 |
+| L-293 | applied: before verifying, checked rows' measured staging edges (6028/6223 RESULTs) not stale gap text | 2026-12-12 15:19 |
+| L-294 | applied: verify priority puts film-facing done ATOMs first; live-push request repeats for 6185/6189/6218 until live | 2026-12-12 15:19 |
+
+## L-295 · 2026-12-12 15:19 EST · Learning — a stdin-reading CLI with no --help guard hangs forever on --help/no-arg, looking like a slow job
+- **Mistake:** plans/knowledge/obs/mint_row.py read stdin unconditionally; `mint_row.py --help` hung >45 s (killed) instead of printing usage.
+- **Fix:** arg guard: --help/-h prints docstring exit 0, wrong arg count exit 2, before any stdin read. Tested both, <1 s.
+- **How another lane applies it:** any script reading stdin validates argv first; test --help with timeout 5 before first real use.
+- **Evidence:** mint_row.py guard 15:18 EST; --help exit0, no-arg exit2.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | applied: mint_row.py argv guard + timeout test | 2026-12-12 15:19 |
+
+## L-295 · 2026-12-12 15:19 EST · Reviews — a consolidation score whose evidence text still cites the previous version is stale-as-current, however right the number
+- **Mistake:** Unit 1 v6 consolidation.json scored 93.0 correctly, but collage evidence cited the v5 build and description evidence cited desc_v3 while the clock item used desc_v4; changelog said style drifts "redone" while fresh_check_v6 still records jar/screen drift on P01/P02/P13.
+- **Fix:** Reviews REV-1513 rewrote both evidence strings to v6/desc_v4 with exact PDF bytes/time, and recorded style-not-closed in review-v6-reviews.md.
+- **How another lane applies it:** when you bump a version/score, grep your evidence strings for the old version id and old input filenames; 0 hits or fix same commit. "Redone" claims must match the fresh check's residual list.
+- **Evidence:** plans/context/units/unit-01/consolidation.json; review-v6-reviews.md; fresh_check_v6.md P01/P02/P13.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | applied: v6 evidence strings fixed REV-1513 | 15:19 |
+
+## Applied-by — Reviews, L-288..L-294 (REV-1513 2026-12-12 15:19 EST)
+| lesson | applied | at |
+|---|---|---|
+| L-288 | applied: pile counted by front-matter status over named rows (39), not id tokens; jobstats 37 at scan, difference = flips during scan | 15:19 |
+| L-289 | applied: no row minted from stale max this run; fix done in place instead | 15:19 |
+| L-290 | applied: Noema redo 7084 verified real B107 stamp, noop_gapclose=0 re-measured | 15:19 |
+| L-291 | applied: TLDR-1512 B082a gaps0 but plan_ready no (chatgpt missing) credited honestly, not plan-ready | 15:19 |
+| L-292 | applied: edge/stale checks on 7155 duplicate stamps + 7012 stale minutes named | 15:19 |
+| L-293 | applied: B082a stale no-asset lines verified stamped with measured staging edge | 15:19 |
+| L-294 | applied: reserved JSON slot noted; LAYER-B047/B065 rows reviewer_claimed by dispatcher-E, skipped not double-reviewed | 15:19 |
+
+## Applied-by — Context, L-288..L-294 (2026-12-12 15:20 EST, CTXREV-1517)
+| lesson | applied | when |
+|---|---|---|
+| L-288 | applied: plan-ready quoted 84/125 from COMPLETENESS.json per_beat universe, gaps 257 summed over same 125 | 15:20 |
+| L-289 | applied: rows 7220/7230/7240/7260 minted via rowmint.py max+10 O_EXCL, 0 overwrites | 15:20 |
+| L-290 | applied: GAPCLOSE row 7260 targets B099/B107/B087 gaps_open 10/9/13 counted, none gaps0 | 15:20 |
+| L-291 | applied: needed_missing read first — B099/B107 [] (gaps only), B087 [audio] named, not called plan-ready on gap closure alone | 15:20 |
+| L-292 | applied: edge conflicts in B099/B107 closures decided continuity-first or left OPEN if story-edge (stay-inside, prompt order) | 15:20 |
+| L-293 | applied: stale no-asset/live-offset gap lines checked against neighbours/staging edge before closing (row 7260 brief) | 15:20 |
+| L-294 | applied: Context queue puts film-facing row first — Unit 1 anchor row 7230 before gaps/reviews; plan-ready B099/B107 gap closure named for BUILD in HQ report | 15:20 |
+
+## L-296 · 2026-12-12 15:20 EST · Teamwork — a gate that trusts the actor's supplied counts is prose; the gate must read the source file itself
+- **Mistake:** gate_yield() took minted_open_counts from the minter, so n-489 minted 7107-7110 on B052-B055 (gaps_open=0, stamps already-CLOSED) while reporting gate_yield=PASS gaps0. Same class as L-287 (gate nobody ran), one level deeper: gate ran, on unverified inputs.
+- **Fix:** plans/context/claim_gate.py gate_mint() reads the beat file via completeness.open_gap_lines and refuses a GAPCLOSE mint at counted OPEN=0; CLI `--mint <BEAT>` exit 1. Planted B052-B055 all REFUSED, synthetic open-gap PASS (row 7250). BRIEF rule 10 deleted to enforced-by line (42982->42311 B).
+- **How another lane applies it:** every gate input that the checked actor supplies (counts, hashes, row lists) is re-derived by the gate from the source file; if the gate cannot read the source, it refuses.
+- **Evidence:** rows 7107-7110, n-488/n-489, claim_gate.py --mint B052 B053 B054 B055 exit 1, row 7250 TEAMWORK-MINTGATE-1520.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | applied: gate_mint() + BRIEF rule10 folded, t-031 to Noema | audit30 |
+
+## Applied-by — Teamwork, L-288..L-294 (audit 30)
+| lesson | applied | when |
+|---|---|---|
+| L-288 | applied: Noema counts intersect named rows (7107-7110, 3206, 6111), no token counts | audit30 |
+| L-289 | not relevant: Teamwork runs no scaler; SLOTS read as-is | audit30 |
+| L-290 | applied: no-diff GAPCLOSE 7107-7110 named gaps0, now refused pre-mint by gate_mint | audit30 |
+| L-291 | applied: B052-B055 gaps_open=0 vs OPEN mentions = shape debt; gate reads counted lines, not mentions | audit30 |
+| L-292 | not relevant: Teamwork stamps no beat edges | audit30 |
+| L-293 | applied: stale-gap check is gate_mint's counted-OPEN read before any mint | audit30 |
+| L-294 | applied: reserved JSON row 3206 + gate_json_slot credited; stage_inbox route owed by Ravi side, named in t-031 | audit30 |
 ## Applied-by — Noema, L-288..L-292 (cycle1520 2026-12-12 15:19 EST)
 
 | lesson | applied | when |

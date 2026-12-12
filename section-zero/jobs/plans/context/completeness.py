@@ -603,7 +603,8 @@ def main():
                 hub.build()
         except Exception as e:  # never let the hub break the score
             print('hub rebuild skipped:', e, file=sys.stderr)
-    png = draw(summary, beats, now)
+    # CTXREV-1517: PNG draw is most of the ~158 s full run; work-picking runs skip it.
+    png = None if '--no-png' in sys.argv else draw(summary, beats, now)
     summary['png'] = png
     if '--json' in sys.argv:
         print(json.dumps({k: v for k, v in summary.items() if k != 'per_beat'}, indent=1))

@@ -1,0 +1,220 @@
+[
+ {
+  "job_id": "LEARN-VERIFY-6028",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7209.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done: verify ATOM 6028 std.sync.entry B027 fixed on work/5331/root snapshot, verdict in 6028"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "R18 review row 7209: B027 leads re-measured -0.493/-0.312/-0.232/-0.298 match verdict, effective yes",
+  "enqueued_at": 1797106710.4447892
+ },
+ {
+  "job_id": "REVIEW-1313",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-REVIEW-1313.md",
+   "jobs/ctx/6970.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-REVIEW-1313.md": [
+    0,
+    399
+   ]
+  },
+  "steps": [
+   "?/done: review REVIEW-1313 (REV-1513)"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "teamwork audit30 verified report+5 rows done, flip done",
+  "enqueued_at": 1797106729.0724945
+ },
+ {
+  "job_id": "DASH-FILMPIPE-1410",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-DASH-FILMPIPE-1410.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-DASH-FILMPIPE-1410.md": [
+    0,
+    531
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review DASH-FILMPIPE-1410 (REV-1513)",
+  "enqueued_at": 1797106745.5447435
+ },
+ {
+  "job_id": "UPDF-CTX-CLOCK-1443",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-UPDF-CTX-CLOCK-1443.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-UPDF-CTX-CLOCK-1443.md": [
+    0,
+    474
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review UPDF-CTX-CLOCK-1443 (REV-1513)",
+  "enqueued_at": 1797106749.9530237
+ },
+ {
+  "job_id": "TLDR-1512",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/consolidation.json",
+   "context/units/unit-01/review-v6-reviews.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "review-v6-reviews.md": [
+    0,
+    1095
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1513 v6 review + consolidation evidence fix",
+  "enqueued_at": 1797106752.2577083
+ },
+ {
+  "job_id": "TEAMWORK-MINTGATE-1520",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "jobs/ctx/7250.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "gate_mint reads beat file, refuses GAPCLOSE mint at counted OPEN=0 (n-489 7107-7110 repeat); BRIEF rule10 folded",
+  "enqueued_at": 1797106770.3532975
+ },
+ {
+  "job_id": "LEARN-VERIFY-6223",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7210.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "R18 review: label-longer-history opacity re-measured, lead 0.337/0.297 verified, effective yes",
+  "enqueued_at": 1797106835.868562
+ },
+ {
+  "job_id": "SYNC-MERGE-1522",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/3188.md",
+   "jobs/ctx/3206.md",
+   "jobs/ctx/3265.md",
+   "jobs/ctx/3272.md",
+   "jobs/ctx/3355.md",
+   "jobs/ctx/3361.md",
+   "jobs/ctx/3397.md",
+   "jobs/ctx/6056.md",
+   "jobs/ctx/6103.md",
+   "jobs/ctx/6104.md",
+   "jobs/ctx/7016.md",
+   "jobs/ctx/7036.md",
+   "jobs/ctx/7041.md",
+   "jobs/ctx/7049.md",
+   "jobs/ctx/7050.md",
+   "jobs/ctx/7051.md",
+   "jobs/ctx/7052.md",
+   "jobs/ctx/7053.md",
+   "jobs/ctx/7054.md",
+   "jobs/ctx/7055.md",
+   "jobs/ctx/7056.md",
+   "jobs/ctx/7057.md",
+   "jobs/ctx/7058.md",
+   "jobs/ctx/7059.md",
+   "jobs/ctx/7060.md",
+   "jobs/ctx/7061.md",
+   "jobs/ctx/7062.md",
+   "jobs/ctx/7063.md",
+   "jobs/ctx/7064.md",
+   "jobs/ctx/7065.md",
+   "jobs/ctx/7066.md",
+   "jobs/ctx/7067.md",
+   "jobs/ctx/7068.md",
+   "jobs/ctx/7069.md",
+   "jobs/ctx/7070.md",
+   "jobs/ctx/7071.md",
+   "jobs/ctx/7072.md",
+   "jobs/ctx/7073.md",
+   "jobs/ctx/7075.md",
+   "jobs/ctx/7076.md",
+   "jobs/ctx/7105.md",
+   "jobs/ctx/7106.md",
+   "jobs/ctx/7107.md",
+   "jobs/ctx/7108.md",
+   "jobs/ctx/7109.md",
+   "jobs/ctx/7110.md",
+   "jobs/ctx/7146.md",
+   "jobs/ctx/7147.md",
+   "jobs/ctx/7165.md"
+  ],
+  "lines_added": 263,
+  "lines_removed": 79,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 50 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1522",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/completeness.py",
+   "context/units/unit-01/anchor_v6.md",
+   "knowledge/BREACHES.md",
+   "knowledge/obs/mint_row.py"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "anchor_v6.md": [
+    0,
+    2791
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

@@ -1,0 +1,5 @@
+# Unit 1 v6 — Reviews independent fidelity review (REV-1513, 2026-12-12 15:18 EST)
+Verdict: yes, corrected — score recomputed 93.0/100 (weights x done); v6 PDF exists ~/workspace/your_files/section-zero/unit-01-storyboard-v6.pdf 11,288,657B 15:07 (row 7085 evidence defect FIXED); fresh_check_v6.md 10/10 panels CONFIRMED 0 content issues; CLOCK_TABLE.md 66 lines, one screen clock.
+Corrected defects: (1) consolidation.json collage evidence still cited v5 build + description evidence desc_v3 while clock uses desc_v4 — stale evidence text, fixed this run to v6/desc_v4; (2) changelog 'style drifts redone' overstates: fresh_check_v6 still records pale-blue jar drift P01/P02/P13 and washed-out LLM screen P02 (STYLE, 0 content) — panels confirmed on content, style not closed.
+Open honestly: Noema review owed by 16:00 (noema done 0.6), Hadi approval 0.
+Curiosity/PROPOSED: P02 washed-out LLM screen could be misread as a flash that is not there (fresh_check_v6 P02) — weakest panel now; PROPOSED redraw P02 screen dark-green pale letters only (ARC-1), keep flash read for P05 only.

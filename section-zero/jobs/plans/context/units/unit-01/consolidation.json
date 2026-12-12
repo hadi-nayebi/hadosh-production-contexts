@@ -30,7 +30,7 @@
    "label": "Every line: real spoken time + what moves",
    "weight": 15,
    "done": 1.0,
-   "evidence": "desc_v3.json: 5 fixes from fresh check (P1, P7, P8, P12, P13)"
+   "evidence": "desc_v4.json: screen-clock times (fork 19.40/19.49, CRT 22.36/dot 22.92), 5 fixes from fresh check carried from desc_v3"
   },
   {
    "id": "clock",
@@ -51,7 +51,7 @@
    "label": "Final pages as a real comic collage",
    "weight": 10,
    "done": 1.0,
-   "evidence": "v5 built with collage.py and every page viewed by Ravi (render at 70 dpi): wide P1/P10, mixed rows, P7 inset, tall P13-P14 camera-drop panel, number tags, balloons re-checked in crops"
+   "evidence": "v6 PDF unit-01-storyboard-v6.pdf built 15:07 EST (11,288,657B), collage pages from v5 layout with P12 + 9 style panels redone; fresh_check_v6.md 10/10 CONFIRMED"
   },
   {
    "id": "noema",
@@ -75,5 +75,5 @@
    "evidence": "after final"
   }
  ],
- "cover_note": "Scene = live for B001–B008: PROVEN (fragment blobs identical; HASH_PROOF.md)  ·  all times = screen clock"
+ "cover_note": "Scene = live for B001\u2013B008: PROVEN (fragment blobs identical; HASH_PROOF.md)  \u00b7  all times = screen clock"
 }

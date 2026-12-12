@@ -31,6 +31,20 @@ def gate_yield(runway, claimed_order, runway_cause, minted_open_counts, claimed,
     if claimed!=landed+held: errs.append(f"claimed {claimed}!=landed {landed}+held {held}")
     return errs
 
+def gate_mint(beat_texts):
+    """Audit 30: gate_yield trusted the minter's supplied OPEN counts, so n-489 minted
+    7107-7110 on B052-B055 (gaps_open=0, stamps already-CLOSED) while reporting
+    gate_yield=PASS gaps0. The gate now reads the beat file itself: a GAPCLOSE mint
+    is REFUSED unless completeness.open_gap_lines(beat file) >= 1."""
+    import os, sys as _s
+    _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from completeness import open_gap_lines
+    errs=[]
+    for beat, text in beat_texts.items():
+        n=len(open_gap_lines(text or ""))
+        if n<1: errs.append(f"mint-refused: {beat} counted OPEN={n} (no GAPCLOSE mint; claim a runway/JSON row)")
+    return errs
+
 def reserved_row(next_md):
     """Row id of NOEMA_NEXT's reserved JSON slot (table row 1 when the RESERVED SLOT line is present)."""
     if 'RESERVED SLOT' not in (next_md or ''): return None
@@ -58,6 +72,13 @@ if __name__=="__main__":
     print("id f-string:", "FAIL as required" if not id_ok('f"GAPCLOSE-B051-1400"') else "PASS BUG",
           "| id clean:", "PASS" if id_ok("GAPCLOSE-B051-1400") else "FAIL")
     import os
+    if len(sys.argv)>1 and sys.argv[1]=="--mint":
+        # live use: claim_gate.py --mint B052 [B053 ...]  (exit 1 = mint refused)
+        ctx=os.path.expanduser("~/workspace/section-zero/polish/plans/context")
+        bt={}
+        for b in sys.argv[2:]:
+            p=os.path.join(ctx,b+".md"); bt[b]=open(p).read() if os.path.exists(p) else ""
+        ee=gate_mint(bt); print("mint gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--json-slot":
         # live use: claim_gate.py --json-slot <claimed rows comma-separated> [json_writes]
         nm=open(os.path.expanduser("~/workspace/section-zero/polish/plans/hq/NOEMA_NEXT.md")).read()
@@ -69,4 +90,9 @@ if __name__=="__main__":
     print("json-slot planted:", "FAIL as required" if e5 else "PASS BUG", e5)
     e6=gate_json_slot(nm_bad,[3206,7107],0)
     print("json-slot claimed:", "PASS" if not e6 else f"FAIL {e6}")
-    sys.exit(0 if e and not e2 and e3 and not e4 and e5 and not e6 and e3 and not e4 and not id_ok('f"X"') else 1)
+    ctx=os.path.expanduser("~/workspace/section-zero/polish/plans/context")
+    e7=gate_mint({"B052":open(os.path.join(ctx,"B052.md")).read()})  # planted: n-489 row 7107 shape
+    print("mint planted B052:", "FAIL as required" if e7 else "PASS BUG", e7)
+    e8=gate_mint({"B999":"---\nbeat: B999\n---\n## GAPS\n- gaps[0] OPEN: camera move undecided\n"})
+    print("mint open-gap:", "PASS" if not e8 else f"FAIL {e8}")
+    sys.exit(0 if e and not e2 and e3 and not e4 and e5 and not e6 and e7 and not e8 and not id_ok('f"X"') else 1)
