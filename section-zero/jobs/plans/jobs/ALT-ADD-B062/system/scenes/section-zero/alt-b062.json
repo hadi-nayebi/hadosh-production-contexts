@@ -1,0 +1,131 @@
+{
+ "_readme": [
+  "A/B variants for B062 (ALT-ADD-B062 row 5264, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, OLD, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP ready-to-land (hub read, zero GitHub, ONE WRITER lands on muse/sz-next); lander re-reads fork/rejoin from staging beats B062/B063 starts and field names from VARIANTS.md before the single commit. Fork/rejoin here from plans/observe/cut_times.json [62,406.333,414.233] + context/B063.md ## CLOCK (414.233-421.433, refutes PLN planned 430.69/438.6)."
+ ],
+ "variants": {
+  "alt-b062": {
+   "why": "B062 wording: A = current line (\"sets it apart\"); B = \"reaches the houseboat\" — names the dashed step's on-screen destination endpoint (boatness tip -> houseboat tip, both held) instead of vague \"apart\", sets up \"Where does that direction come from?\" + B063 copy (ARC-8). Hadi picks in the video.",
+   "job": "ALT-ADD-B062",
+   "fork_beat": "B062",
+   "rejoin_beat": "B063",
+   "fork": 406.333,
+   "rejoin": 414.233,
+   "default": "a",
+   "decided": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · now",
+     "inline": true,
+     "beats": [
+      "B062"
+     ],
+     "narration": "Look at the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?",
+     "why": "The current film: B062 inline, OLD wording stays default, never silently replaced. Recount 27 syl / 6.6 s speech = 4.09 syl/s, below band 4.8-5.4 (TX row said 28/6.6=4.24; same +1 count error in both lines, delta still 1 syl)."
+    },
+    {
+     "id": "b",
+     "label": "B · “reaches the houseboat”",
+     "picture": "own",
+     "length": 7.13,
+     "why": "Exactly 1 wording change, \"sets it apart\" -> \"reaches the houseboat\"; names the dashed step's destination endpoint held on screen, so the question and B063's copy have a visible referent; keeps Hadi's \"Look at the houseboat\".",
+     "src": "src: jobs/ctx/5264.md (from TX-B062 row 5186); context/B062.md ## TX + PICTURE picture/picture_delta + HADI hadi_doc; context/B063.md ## CLOCK; plans/observe/cut_times.json [62,406.333,414.233]; hadi-chat 2026-12-11 21:10 TX + 21:29 A/B forks + 22:23 fork UI",
+     "beats": [
+      {
+       "id": "B062",
+       "unit": "U05",
+       "start": 0,
+       "end": 7.13,
+       "arc": "ARC-8",
+       "written": {
+        "narration": "Look at the houseboat. That little step from the tip of boatness reaches the houseboat. Where does that direction come from?"
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b062-b-black"
+         },
+         {
+          "layer": "alt-b062-b-cap"
+         }
+        ]
+       },
+       "audio": {
+        "voice": "voice-alt-b062-b",
+        "pace_syll_s": 4.92
+       }
+      }
+     ],
+     "nodes": [
+      {
+       "id": "alt-b062-b-black",
+       "type": "image",
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        7.13
+       ],
+       "why": "own picture: black under the caption (skeleton layer; B062 visual layer later)"
+      },
+      {
+       "id": "alt-b062-b-cap",
+       "type": "image",
+       "asset": "alt-b062-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        7.13
+       ],
+       "why": "caption card = this option's words, header version B"
+      }
+     ],
+     "audio": [
+      {
+       "id": "voice-alt-b062-b",
+       "asset": "alt-b062-b-voice",
+       "time": [
+        0.25,
+        6.93
+       ],
+       "gain": 0.891,
+       "why": "this option's line, 0.25 s lead, -1 dB gain; phrase onsets rel 0.34 / 1.32 / 5.20 (take 0.09/1.07/4.95 + lead) for caption/endpoint-ring timing",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b062-b-voice",
+        "previous": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-b062-b-voice": {
+   "src": "assets/audio/voice/alt/B062-b_ravi.wav",
+   "sha256": "97aff5abaeb647acb250113689000564c7a9dcd5e631c4f0501f6d70e601c498",
+   "note": "Ravi TTS draft for A/B (tts speak --speed 108, NEW verbatim, never fal/clone, not time-stretched; recount 28 syl / 5.69 s speech-only (10 ms scan -35 dB, pauses >=0.20 s excluded: segs 0.09-0.84, 1.07-4.43, 4.95-6.53) = 4.92 syl/s, band 4.8-5.4; -40 dB cross-check 5.77 s = 4.85, also in band; 48 kHz mono 24-bit, 6.680 s, trim speech -0.2/+0.15 clamped at 0, gain +0.95 dB, peak -2.00 dBFS, speech RMS -22.09 dBFS — peak cap binds before the ~-19.5 RMS target, lander may raise clip gain if loudness check wants it, do not re-limit). Clone swap B062-b_hadi.wav only if Hadi approves wording as final."
+  },
+  "alt-b062-b-cap": {
+   "src": "assets/alt/captions/B062-b_caption.png",
+   "sha256": "c20619a85ec269080da7a6e6fc7775b5363640f62f83f677b121811f1e63dfc4",
+   "note": "A/B option caption card on black, header version B, NEW verbatim 124 chars held whole over 7.13 s = 17.4 CPS (skeleton placeholder; final render has no burned captions)"
+  },
+  "alt-b062-a-cap": {
+   "src": "assets/alt/captions/B062-a_caption.png",
+   "sha256": "a654e047ca1625142baf0b66dcbcb12ef00eb875b69924301ad55db678911c0d",
+   "note": "reference card for OLD/default, header version A, OLD verbatim; inline option draws the film picture, no node needed"
+  }
+ }
+}

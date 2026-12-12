@@ -1,0 +1,80 @@
+{
+  "assets": {
+    "alt-b034-a-caption": {
+      "note": "reference card for OLD/default; inline option draws film picture, no node needed",
+      "sha256": "8264fcb80951332d97ca693894ca37f13b1dc96e75a0501e5cb19a367fe1914f",
+      "src": "assets/alt/captions/B034-a_caption.png"
+    },
+    "alt-b034-b-caption": {
+      "sha256": "92dad0cc9d85de302521a42a334dea17bbea76790b7036d3324925833af16a7a",
+      "src": "assets/alt/captions/B034-b_caption.png"
+    },
+    "alt-b034-b-ravi": {
+      "note": "Ravi TTS draft, speed 100, NEW verbatim; clone swap later = B034-b_hadi.wav",
+      "sha256": "a95726b19f8ee4cb77fecca50f56f4aef37c5e7b5cbcb7222b5ad515d8aa287e",
+      "src": "assets/audio/voice/alt/B034-b_ravi.wav"
+    }
+  },
+  "variants": [
+    {
+      "decided": null,
+      "default": "a",
+      "fork": 235.15,
+      "fork_beat": "B034",
+      "id": "alt-b034",
+      "options": [
+        {
+          "id": "a",
+          "inline": true,
+          "label": "version A (OLD, default)",
+          "narration": "Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster?"
+        },
+        {
+          "audio": [
+            {
+              "asset": "alt-b034-b-ravi",
+              "end": 7.28,
+              "gain": 0.891,
+              "id": "alt-b034-b-voice",
+              "start": 0.25,
+              "voices": {
+                "hadi": null,
+                "ravi": "alt-b034-b-ravi"
+              }
+            }
+          ],
+          "beats": [
+            {
+              "end": 7.48,
+              "id": "B034-b",
+              "narration": "Look at houseboat and speedboat: their arrows point almost the same way. Which would you expect to move faster?",
+              "start": 0
+            }
+          ],
+          "id": "b",
+          "inline": false,
+          "label": "version B (NEW: merged fragments, drop redundant one)",
+          "length": 7.48,
+          "nodes": [
+            {
+              "end": 7.48,
+              "id": "alt-b034-b-black",
+              "start": 0,
+              "type": "black"
+            },
+            {
+              "asset": "alt-b034-b-caption",
+              "end": 7.48,
+              "id": "alt-b034-b-caption",
+              "start": 0,
+              "type": "image"
+            }
+          ],
+          "picture": "own"
+        }
+      ],
+      "rejoin": 242.45,
+      "rejoin_beat": "B035"
+    }
+  ]
+}

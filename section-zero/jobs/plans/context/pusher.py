@@ -42,7 +42,8 @@ LOGMD = HID + 'LOG.md'
 STATE = HID + 'state.json'
 CACHE = HID + 'cache/'          # blob-sha -> content we pushed/read (for +A -D line counts, beat-bytes)
 STOP = HID + 'STOP'             # touch to pause the pusher (saved stop state)
-HOUR_CAP = 2500
+HOUR_CAP = 160                  # FIX-2235: one commit per cycle, budget pusher <=150/h
+REGIME_START = 1797047310       # 22:48:30 EST reset: calls before the batch regime do not count against the new cap
 FLOOR = 800
 MAX_COMMITS = 8                 # FIX-2220: was 40; a 19-commit chain took ~40 s to build while
                                 # the other writer moved the head, then merge failed 3x: 76 calls,
@@ -74,7 +75,7 @@ def save_state(s):
 class API:
     def __init__(self, st): self.st, self.n = st, 0
     def __call__(self, method, path, body=None):
-        if len([t for t in self.st['calls'] if t > time.time() - 3600]) >= HOUR_CAP:
+        if len([t for t in self.st['calls'] if t > max(time.time() - 3600, REGIME_START)]) >= HOUR_CAP:
             raise Stop(f'own cap {HOUR_CAP}/hr reached')
         code, res = gh.call(method, path, body)
         self.n += 1; self.st['calls'].append(time.time())
@@ -125,6 +126,8 @@ def read_branch(api):
     if code != 200 or t.get('truncated'): raise Stop('tree read failed or truncated')
     rem = {e['path']: e['sha'] for e in t['tree'] if e['type'] == 'blob' and e['path'].startswith(PRE)}
     BRC.update(head=head, tree=c['tree']['sha'], rem=rem)
+    try: json.dump(rem, open(HID + 'remote_map.json', 'w'))   # FIX-2235: local map for readers/dry-run
+    except Exception: pass
     return head, c['tree']['sha'], rem
 
 
@@ -258,148 +261,215 @@ def log_line(s):
     open(LOGMD, 'a').write(f'{now_ny():%Y-%m-%d %H:%M:%S} | {s}\n')
 
 
-def cycle():
+def parse_msg(m):
+    mm = re.match(r'^([a-z?]+)/([a-z?A-Z-]+):\s*(.*)$', m or '', re.S)
+    return (mm.group(1), mm.group(2), mm.group(3).strip()) if mm else ('?', '?', (m or '').strip())
+
+
+def plan_batch(groups, sweep, rem):
+    """FIX-2235: every queued job -> ONE tree / ONE commit. Returns (items, ledger, totals, size).
+    A path touched by several jobs is pushed once (content read at push time = latest);
+    its lines are credited to the first job listing it, the others list the file with 0 lines."""
+    items, ledger, seen, ta, td, size = {}, [], set(), 0, 0, 0
+    todo = list(groups)
+    if sweep:
+        todo.append((f'SWEEP-{now_ny():%H%M}', {'msgs': [f'sync/done: push {len(sweep)} drifted text files'],
+                                                'author': 'ravi', 'entries': []}, sweep))
+    for job_id, g, rels in todo:
+        e = {'job_id': job_id, 'author': g.get('author', 'ravi'), 'files': [], 'lines_added': 0,
+             'lines_removed': 0, 'beat_bytes': {}, 'steps': g['msgs'][:-1]}
+        e['stage'], e['status'], e['what'] = parse_msg(g['msgs'][-1] if g['msgs'] else '')
+        if g.get('entries'): e['enqueued_at'] = min(x.get('ts', 0) for x in g['entries'])
+        for rel in rels:
+            p = L + rel
+            if not os.path.exists(p): continue
+            data = open(p, 'rb').read(); rp = PRE + rel
+            if rem.get(rp) == blob_sha(data): continue
+            try: txt = data.decode()
+            except UnicodeDecodeError: continue
+            e['files'].append(rel)
+            if rp in seen: continue
+            seen.add(rp)
+            cur_sha = rem.get(rp)
+            old = open(CACHE + cur_sha, 'rb').read() if cur_sha and os.path.exists(CACHE + cur_sha) else None
+            a, d = counts(old, data) if old is not None else ((txt.count('\n'), 0) if cur_sha is None else (0, 0))
+            e['lines_added'] += a; e['lines_removed'] += d; ta += a; td += d
+            if rel.startswith('context/') and rel.endswith('.md'):
+                e['beat_bytes'][os.path.basename(rel)] = [len(old or b''), len(data)]
+            items[rp] = txt; size += len(data)
+        if e['files']: ledger.append(e)
+    return items, ledger, (ta, td), size
+
+
+def batch_message(ledger, ta, td, nfiles, ledger_rel):
+    jobs = [e for e in ledger]
+    head = f'batch {now_ny():%H:%M:%S}: {len(jobs)} jobs (+{ta} -{td} lines, {nfiles} files)'
+    lines = []
+    for e in jobs:
+        fl = ' '.join(os.path.basename(f) for f in e['files'])
+        lines.append(f"{e['job_id']} {e['stage']}/{e['status']}: {e['what'][:140]} (+{e['lines_added']} -{e['lines_removed']} {fl[:200]})")
+    trail = [f'ledger: {PRE}{ledger_rel}', 'pushed-by: gitq-pusher (FIX-2235 one commit per cycle)']
+    authors = sorted({e['author'] for e in jobs})
+    trail.append('author-agents: ' + ' '.join(authors))
+    return head + '\n\n' + '\n'.join(lines + [''] + trail)
+
+
+def land(api, head, base_tree, items, msg):
+    """ONE tree POST + ONE commit POST on head. Returns (commit_sha, tree_sha)."""
+    code, t = api('POST', R + '/git/trees', {'base_tree': base_tree, 'tree': [
+        {'path': rp, 'mode': '100644', 'type': 'blob', 'content': txt} for rp, txt in sorted(items.items())]})
+    if code not in (200, 201): raise Stop(f'tree failed {code} {str(t)[:200]}')
+    ts = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    who = {'name': SWEEP_NAME[0], 'email': SWEEP_NAME[1], 'date': ts}
+    code, c = api('POST', R + '/git/commits', {'message': msg, 'tree': t['sha'], 'parents': [head],
+                                               'author': who, 'committer': who})
+    if code not in (200, 201): raise Stop(f'commit failed {code}')
+    if 'hadi' in (c['author']['name'] + c['committer']['name']).lower(): raise Stop('AUTHOR WRONG - refusing')
+    return c['sha'], t['sha'], ts
+
+
+def cycle(dry=False):
     st = load_state()
-    if os.path.exists(STOP): return 'stopped (STOP file present)'
-    code, rl = gh.call('GET', '/rate_limit')
-    core = (rl or {}).get('resources', {}).get('core', {}) if code == 200 else {}
-    remaining, reset = core.get('remaining', 0), core.get('reset', 0)
-    if code != 200 or remaining < FLOOR:
-        st['paused_until'] = reset; save_state(st)
-        msg = f'PAUSED remaining {remaining} < {FLOOR}, reset {datetime.datetime.fromtimestamp(reset, NY):%H:%M:%S} | queue {gitq.depth()}'
-        log_line(msg); return msg
+    if os.path.exists(STOP) and not dry: return 'stopped (STOP file present)'
+    if dry:
+        remaining, reset = 5000, 0
+    else:
+        code, rl = gh.call('GET', '/rate_limit')      # free: does not count against the 5,000/h
+        core = (rl or {}).get('resources', {}).get('core', {}) if code == 200 else {}
+        remaining, reset = core.get('remaining', 0), core.get('reset', 0)
+        if code != 200 or remaining < FLOOR:
+            st['paused_until'] = reset; save_state(st)
+            msg = f'PAUSED remaining {remaining} < {FLOOR}, reset {datetime.datetime.fromtimestamp(reset, NY):%H:%M:%S} | queue {gitq.depth()}'
+            log_line(msg); return msg
     api = API(st)
-    # FIX-2220 hard burn guard (tightens FIX-2136's 1,250/15 min, which never fired while the
-    # token fell 2,907->2,286 in ~7 min): token down >600 in any 10-min window -> batch one
-    # cycle per 3 min (bigger chains amortize the per-cycle PATCH/merge overhead) and LOG it.
     hist = [h for h in st.get('rem_hist', []) if h[0] > time.time() - 600] + [[time.time(), remaining]]
     st['rem_hist'] = hist
     drop = max(h[1] for h in hist) - remaining
-    if drop > 600 and time.time() - st.get('last_burn_cycle', 0) < 180:
+    if not dry and drop > 600 and time.time() - st.get('last_burn_cycle', 0) < 180:
         msg = f'BURN-GUARD token fell {drop} in 10 min (remaining {remaining}); batching every 3 min, cycle skipped | queue {gitq.depth()}'
         log_line(msg); save_state(st); return msg
     st['last_burn_cycle'] = time.time()
+    if dry:
+        raw = [json.loads(l) for l in open(gitq.QUEUE)] if os.path.exists(gitq.QUEUE) else []
+    else:
+        raw = gitq.take_all()
     entries, held = [], []
-    for e in gitq.take_all():   # one commit per job at its end: hold entries of jobs still running
+    for e in raw:   # one commit per job at its end: hold entries of jobs still running
         jf = next((L + f for f in e.get('files', []) if f.startswith('jobs/ctx/')), None)
         stt = fmval(open(jf).read(3000), 'status') if jf and os.path.exists(jf) else ''
         if stt in ('claimed', 'running', 'RUNNING') and time.time() - e.get('ts', 0) < 1800 and not e['job_id'].startswith(('SWEEP', 'MERGE', 'HUB', 'GITQ', 'ACT', 'CONVERGE')):
             held.append(e)
         else:
             entries.append(e)
-    gitq.put_back(held)
+    if not dry: gitq.put_back(held)
     groups_d = {}
     for e in entries:
         g = groups_d.setdefault(e['job_id'], {'msgs': [], 'author': e.get('author', 'ravi'), 'files': set(), 'entries': []})
         g['msgs'].append(e.get('msg', '')); g['files'].update(e.get('files', [])); g['entries'].append(e)
         g['author'] = e.get('author', g['author'])
-    order = list(groups_d)[:MAX_COMMITS]
-    later = [e for j in list(groups_d)[MAX_COMMITS:] for e in groups_d[j]['entries']]
-    groups = [(j, groups_d[j], sorted(groups_d[j]['files'])) for j in order]
-    made, notes = [], []
+    # payload cap: one create-tree <= ~2.4 MB; jobs past it wait for the next cycle
+    groups, later, size = [], [], 0
+    for j, g in groups_d.items():
+        sz = sum(os.path.getsize(L + r) for r in g['files'] if os.path.exists(L + r))
+        if groups and size + sz > 2_400_000: later += g['entries']; continue
+        groups.append((j, g, sorted(g['files']))); size += sz
+    notes, landed, ledger, sha = [], 0, [], None
+    sweep, unowned = [], 0
     try:
-        head, tree, rem = read_branch(api)
+        if dry:
+            rem = dict(BRC.get('rem') or {})
+            try:
+                rem = json.load(open(HID + 'remote_map.json'))
+            except Exception: pass
+            head, tree = 'DRYRUN', 'DRYRUN'
+        else:
+            head, tree, rem = read_branch(api)
         skip = gitq.queued_paths() | {r for _, _, rels in groups for r in rels}
-        sweep, unowned = drift(rem, skip)
-        for attempt in range(2):
-            parent, cur_tree, overlay, made = head, tree, {}, []
-            todo = []
-            for j, g, rels in groups:          # keep each create-tree payload <= ~2.5 MB
-                parts, cur, size = [], [], 0
-                for r in rels:
-                    sz = os.path.getsize(L + r) if os.path.exists(L + r) else 0
-                    if cur and size + sz > 2_500_000: parts.append(cur); cur, size = [], 0
-                    cur.append(r); size += sz
-                if cur: parts.append(cur)
-                for k, part in enumerate(parts):
-                    m = g['msgs'] if len(parts) == 1 else g['msgs'][:-1] + [g['msgs'][-1] + f' (part {k + 1}/{len(parts)})']
-                    todo.append((j, m, g['author'], part))
-            if sweep:
-                todo.append((f'SWEEP-{now_ny():%H%M}', [f'sync/done: push {len(sweep)} drifted text files'], 'ravi', sweep))
-            for job_id, msgs, author, rels in todo:
-                r = build_commit(api, parent, cur_tree, rem, job_id, msgs, author, rels, overlay)
-                if r is None: continue
-                parent, cur_tree, changed, line, who = r
-                overlay.update(changed); made.append((job_id, parent[:7], line, who))
-            if not made: break
-            # FIX-2220: re-read ref (free pool) before the quota PATCH; if the head already
-            # moved during the chain build, skip the doomed PATCH and merge-land instead.
+        sweep, unowned = drift(rem, skip) if not dry else ([], 0)
+        items, ledger, (ta, td), psize = plan_batch(groups, sweep, rem)
+        if not items:
+            notes.append('nothing changed vs branch')
+        else:
+            stamp = now_ny().strftime('%Y%m%d-%H%M%S')
+            ledger_rel = f'jobs/ledger/{stamp}.json'
+            lj = json.dumps(ledger, indent=1) + '\n'
+            if dry:
+                msg = batch_message(ledger, ta, td, len(items) + 1, ledger_rel)
+                return (f'DRY-RUN: {len(raw)} queued, {len(held)} held, {len(groups)} jobs + sweep {len(sweep)} -> ONE commit, '
+                        f'{len(items) + 1} files ({psize // 1024} KB), {len(ledger)} ledger entries; later {len(later)}; '
+                        f'quota calls this cycle = 1 ref GET (+2 GETs if head moved) + 1 tree POST + 1 commit POST + 1 ref GET + 1 PATCH\n---\n{msg[:1500]}')
+            os.makedirs(L + 'jobs/ledger', exist_ok=True)
+            open(L + ledger_rel, 'w').write(lj)
+            items[PRE + ledger_rel] = lj
+            msg = batch_message(ledger, ta, td, len(items), ledger_rel)
+            sha, tsha, ts = land(api, head, tree, items, msg)
             code, ref = api('GET', R + '/git/ref/heads/' + BR)
-            if ref['object']['sha'] == head:
-                code, res = api('PATCH', R + '/git/refs/heads/' + BR, {'sha': parent, 'force': False})
-                if code == 200:
-                    for rp, data in overlay.items(): rem[rp] = blob_sha(data)
-                    BRC.update(head=parent, tree=cur_tree, rem=rem)
-                    break
-                notes.append(f'non-FF ({code}) attempt {attempt + 1}')
-            else:
-                notes.append('head moved during chain build; skipped doomed PATCH')
-            # FIX-2136: another writer (Noema, direct route) moved the branch. Do NOT rebuild the
-            # whole chain (2 calls/job, discarded each time: 189 orphan commits 21:22-21:34).
-            # Keep the job-attributed chain and land it with ONE merge commit on the new head.
-            # FIX-2220: no compare in the race window (quota call; 22:18 it helped the head move
-            # again -> second 422, 13 quota calls for one landing). Overlap comes from the
-            # recursive tree GET (separate remaining pool); quota cost per landing attempt is
-            # POST tree + POST commit + PATCH = 3, any queue size.
             ok = False
-            for _m in range(6):
+            if ref['object']['sha'] == head:
+                code, res = api('PATCH', R + '/git/refs/heads/' + BR, {'sha': sha, 'force': False})
+                ok = code == 200
+                if not ok: notes.append(f'non-FF ({code})')
+            else:
+                notes.append('head moved before PATCH')
+            if not ok:
+                # ONE retry on the new head: re-read once, union-merge overlapping files locally,
+                # rebuild the same batch on the new tree (tree + commit + PATCH). Never a loop.
                 code, ref = api('GET', R + '/git/ref/heads/' + BR)
                 new = ref['object']['sha']
-                new_tree, rem_new = merge_moved(api, head, new, groups, rem)
-                # FIX-2220: if the head moved again during the (free) overlap read, restart the
-                # merge on the newest head BEFORE spending quota on tree/commit/PATCH.
-                code, ref = api('GET', R + '/git/ref/heads/' + BR)
-                if ref['object']['sha'] != new:
-                    head, rem = new, rem_new
-                    continue
-                items = []
-                for rp in sorted(overlay):
+                new_tree, rem_new = merge_moved(api, head, new, [(None, None, [rp[len(PRE):] for rp in items])], rem)
+                for rp in list(items):
                     lp = L + rp[len(PRE):]
-                    if not os.path.exists(lp): continue
-                    try: items.append({'path': rp, 'mode': '100644', 'type': 'blob', 'content': open(lp, 'rb').read().decode()})
-                    except UnicodeDecodeError: pass
-                code, mt = api('POST', R + '/git/trees', {'base_tree': new_tree, 'tree': items})
-                if code not in (200, 201): raise Stop(f'merge tree failed {code}')
-                ts = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-                who = {'name': SWEEP_NAME[0], 'email': SWEEP_NAME[1], 'date': ts}
-                code, mc = api('POST', R + '/git/commits', {'message': f'GITQ-MERGE land {len(made)} job commits on moved head {new[:7]}\n\npushed-by: gitq-pusher',
-                                                            'tree': mt['sha'], 'parents': [new, parent], 'author': who, 'committer': who})
-                if code not in (200, 201): raise Stop(f'merge commit failed {code}')
-                code, res = api('PATCH', R + '/git/refs/heads/' + BR, {'sha': mc['sha'], 'force': False})
-                if code == 200:
-                    for it in items: rem_new[it['path']] = blob_sha(it['content'].encode())
-                    BRC.update(head=mc['sha'], tree=mt['sha'], rem=rem_new)
-                    ok = True; notes.append(f'landed via merge {mc["sha"][:7]}'); break
-                head, parent, rem = new, mc['sha'], rem_new
-            if ok: break
-            notes.append('merge landing failed 6x - entries back in queue')
-            gitq.put_back(entries); made = []; break
-        else:
-            gitq.put_back(entries); made = []
-            notes.append('ref update failed twice - entries back in queue')
+                    if os.path.exists(lp):
+                        try: items[rp] = open(lp, 'rb').read().decode()
+                        except UnicodeDecodeError: pass
+                sha, tsha, ts = land(api, new, new_tree, items, msg)
+                code, res = api('PATCH', R + '/git/refs/heads/' + BR, {'sha': sha, 'force': False})
+                ok = code == 200
+                if ok:
+                    head, rem = new, rem_new; notes.append(f'landed on moved head {new[:7]} (1 retry)')
+                else:
+                    notes.append(f'retry non-FF ({code}) - batch back in queue, next cycle')
+            if ok:
+                for rp, txt in items.items():
+                    d = txt.encode(); rem[rp] = blob_sha(d); cache_put(d)
+                BRC.update(head=sha, tree=tsha, rem=rem)
+                try: json.dump(rem, open(HID + 'remote_map.json', 'w'))
+                except Exception: pass
+                landed = len(ledger)
+                try:
+                    with open(HID + 'commits.jsonl', 'a') as lf:
+                        lf.write(json.dumps({'sha': sha, 'parent': head, 'msg': msg, 'date': ts, 'author': SWEEP_NAME[0],
+                                             'batch': True, 'ledger': ledger_rel, 'jobs': ledger,
+                                             'files': [[rp, 0, 0] for rp in sorted(items)]}) + '\n')
+                except Exception: pass
+            else:
+                gitq.put_back(entries); ledger = []; sha = None
+                try: os.remove(L + ledger_rel)
+                except OSError: pass
         gitq.put_back(later)
     except Stop as s:
-        gitq.put_back(entries); made = []
+        if not dry: gitq.put_back(entries)
+        ledger = []; sha = None
         notes.append(f'STOP: {s}')
-        sweep, unowned = [], 0
     except Exception as ex:
-        gitq.put_back(entries); made = []
+        if not dry: gitq.put_back(entries)
+        ledger = []; sha = None
         notes.append(f'ERROR {type(ex).__name__}: {str(ex)[:200]}')
-        sweep, unowned = [], 0
+    if dry: return 'DRY-RUN: ' + '; '.join(notes)
     gitq.done_inflight()
-    st['last'] = {'at': now_ny().isoformat(), 'commits': len(made), 'calls': api.n}
+    st['last'] = {'at': now_ny().isoformat(), 'commits': 1 if sha else 0, 'jobs': landed, 'calls': api.n, 'sha': sha}
     save_state(st)
-    hour = len([t for t in st['calls'] if t > time.time() - 3600])
-    summary = (f'commits {len(made)} ({", ".join(f"{j} {s}" for j, s, _, _ in made)[:600]}) | calls {api.n} | own last hr {hour}/{HOUR_CAP} | '
-               f'remaining ~{remaining - api.n} | queue {gitq.depth()} | unowned drift (job/beat/report, waits for its job) {unowned}'
+    hour = len([t for t in st['calls'] if t > max(time.time() - 3600, REGIME_START)])
+    summary = (f'BATCH {sha[:7] if sha else "-"} jobs {landed} ({", ".join(e["job_id"] for e in ledger)[:500]}) | calls {api.n} | '
+               f'own last hr {hour}/{HOUR_CAP} | remaining ~{remaining - api.n} | queue {gitq.depth()} | unowned drift {unowned}'
                + (f' | {"; ".join(notes)}' if notes else ''))
-    if made or notes or entries: log_line(summary)
+    if sha or notes or entries: log_line(summary)
     return summary
 
 
 def main(a):
     if '--status' in a:
-        st = load_state(); hour = len([t for t in st['calls'] if t > time.time() - 3600])
+        st = load_state(); hour = len([t for t in st['calls'] if t > max(time.time() - 3600, REGIME_START)])
         print(json.dumps({'queue': gitq.depth(), 'own_calls_last_hour': hour, 'last': st.get('last'),
                           'paused_until': st.get('paused_until'), 'stop_file': os.path.exists(STOP)}, indent=1)); return 0
     if '--loop' in a:
@@ -416,6 +486,7 @@ def main(a):
             wait = max(5, every - (time.time() - t0))
             if pu and pu > time.time(): wait = max(wait, min(pu - time.time() + 5, 900))
             time.sleep(wait)
+    if '--dry-run' in a: print(cycle(dry=True)); return 0
     print(cycle()); return 0
 
 

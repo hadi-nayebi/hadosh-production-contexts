@@ -1,0 +1,655 @@
+[
+ {
+  "job_id": "TX-B036",
+  "author": "ravi",
+  "files": [
+   "context/B036.md",
+   "jobs/ctx/5160.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 26,
+  "beat_bytes": {
+   "B036.md": [
+    0,
+    74466
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review recount: new=3 dup=3 gaps=1 ALT 5258 verified effective yes",
+  "enqueued_at": 1797046315.1035736
+ },
+ {
+  "job_id": "ALT-ADD-B036",
+  "author": "ravi",
+  "files": [
+   "context/B036.md",
+   "jobs/ALT-ADD-B036/alt-b036.spec.json",
+   "jobs/ctx/5258.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: local prep ready-to-land: Ravi TTS NEW 28 syl recount/5.33s=5.25 in band, caption 15.2 CPS, spec fork B036 250.635 rejoin B037 258.122 OLD default, zero GitHub"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review effective=yes local-prep pace 5.25 sha verified caption 15.2cps new5 dup1 landing owed",
+  "enqueued_at": 1797046601.50895
+ },
+ {
+  "job_id": "ALT-ADD-B034",
+  "author": "ravi",
+  "files": [
+   "context/B034.md",
+   "jobs/ALT-ADD-B034/LAND.md",
+   "jobs/ALT-ADD-B034/system/scenes/section-zero/alt-b034.json",
+   "jobs/ctx/5392.md"
+  ],
+  "lines_added": 132,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B034.md": [
+    0,
+    23042
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: local prep ready-to-land bundle plans/jobs/ALT-ADD-B034 (LAND.md, alt-b034.json, B034-b_ravi.wav pace 4.93, captions); zero GitHub, ONE sz-next writer lands"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review effective=yes prep verified take pace sha captions spec, landing owed ONE writer",
+  "enqueued_at": 1797046610.9185705
+ },
+ {
+  "job_id": "ALT-ADD-B038",
+  "author": "ravi",
+  "files": [
+   "context/B038.md",
+   "jobs/ctx/5257.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B038.md": [
+    0,
+    67267
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: LOCAL PREP ready-to-land alt-b038 fork264.205/rejoin273.217 OLD default, NEW tray-mark Ravi 35syl/6.87s=5.09syl/s, caption+fragment in work/alt-prep-b038, writer lands",
+   "execute/pending: review effective:no pace 5.73 net out of band, pending slower re-take",
+   "execute/done-unreviewed: REDO pace fix raw110 net 4.96 syl/s local prep ready-to-land"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW effective=yes local-prep redo: pace 4.96 syl/s speech-only -35dBFS in band, sha/spec/caption verified, landing owed to one sz-next writer",
+  "enqueued_at": 1797046623.005599
+ },
+ {
+  "job_id": "ALT-ADD-B049",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5254.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LOCAL PREP ready-to-land alt-b049 b 5.16 syl/s OLD default",
+  "enqueued_at": 1797046674.1086762
+ },
+ {
+  "job_id": "ALT-ADD-B051",
+  "author": "ravi",
+  "files": [
+   "context/reports/ALT-ADD-B051.md",
+   "jobs/ctx/5255.md"
+  ],
+  "lines_added": 78,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "ALT-ADD-B051.md": [
+    0,
+    4408
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: LOCAL PREP ready-to-land alt-b051 (zero GitHub, ONE WRITER lands): Ravi TTS speed128 NEW verbatim 26 syl/5.043s=5.16 in band, caption, fork B051 334.247 rejoin B052 341.298 OLD default, report context/reports/ALT-ADD-B051.md"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes (local-prep), pace 5.16 in band, sha/caption/spec verified, landing owed",
+  "enqueued_at": 1797046702.414948
+ },
+ {
+  "job_id": "ALT-ADD-B052",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5256.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: ALT-ADD-B052 execute/done-unreviewed: LOCAL PREP ready-to-land alt-b052 fork341.298 rejoin346.707 OLD default, NEW Ravi TTS 20syl/3.92s=5.10 in band, work/alt-prep-b052"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review effective=yes prep-ready pace5.10 sha+caption verified, landing owed sz-next writer",
+  "enqueued_at": 1797046716.0291474
+ },
+ {
+  "job_id": "STD-B016",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2156.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: STD-B016 standards into B016.md",
+  "enqueued_at": 1797046736.7985072
+ },
+ {
+  "job_id": "STD-B015",
+  "author": "ravi",
+  "files": [
+   "context/B015.md",
+   "jobs/ctx/2155.md",
+   "jobs/ctx/2156.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B015.md": [
+    0,
+    30798
+   ]
+  },
+  "steps": [
+   "observe/done: done: STD-B015 standards into B015.md"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "review effective=yes + learning COLOUR topic12 docs + HQ 2239",
+  "enqueued_at": 1797046749.2404325
+ },
+ {
+  "job_id": "ALT-ADD-B053",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5259.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: local prep ready-to-land: alt-b053 variants fork B053 341.245 rejoin B054 349.812 OLD default, Ravi TTS NEW 26 syl 5.16 syl/s in band, caption card, work/alt-b053 package; zero GitHub, ONE writer lands"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: verified 9 ok/0 wrong effective yes, pace 5.16, writer confirm skeleton clock+unit",
+  "enqueued_at": 1797046758.189393
+ },
+ {
+  "job_id": "ALT-ADD-B055",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5261.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: LOCAL PREP ready-to-land work/alt-prep-b055 alt-b055 fork360.38 rejoin368.063 default-a OLD, option-b Ravi TTS speed115 29syl/5.85s=4.96 syl/s in band, caption+variants, zero GitHub, ONE writer lands"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW 7 ok/0 wrong effective yes, pace 4.96 governing -35 (-40 4.69 disclosed), flip done",
+  "enqueued_at": 1797046843.237569
+ },
+ {
+  "job_id": "ALT-ADD-B056",
+  "author": "ravi",
+  "files": [
+   "context/reports/ALT-ADD-B056.md",
+   "jobs/ctx/5260.md"
+  ],
+  "lines_added": 83,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ALT-ADD-B056.md": [
+    0,
+    4704
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: LOCAL PREP ready-to-land: alt-b056 fork 368.063/rejoin 374.658, OLD a default, NEW b Ravi TTS speed132 recount 30 syl 5.24 syl/s in band, caption verbatim; zero GitHub, ONE WRITER lands"
+  ],
+  "stage": "execute",
+  "status": "pending",
+  "what": "review effective=no: speech-only pace 30/5.00=6.00 syl/s at -35dBFS over band 4.8-5.4 (worker 5.24 was span incl pauses; -40 5.76 disclosed), flip pending redo slower take; sha/caption/schema/fork verified",
+  "enqueued_at": 1797046872.2261612
+ },
+ {
+  "job_id": "ALT-ADD-B060",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5262.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: LOCAL PREP ready-to-land work/alt-b060: Ravi TTS NEW 31syl/5.92s=5.24syl/s, caption 15.7CPS, fork393.412/rejoin399.812 OLD default a, zero GitHub ONE WRITER lands"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes local-prep, pace corrected 30 syl 5.04 syl/s in band, writer lands sz-next",
+  "enqueued_at": 1797046896.4068828
+ },
+ {
+  "job_id": "ALT-ADD-B064",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5265.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: LOCAL PREP ready-to-land alt-b064 a(default OLD)/b(NEW Ravi 4.94 syl/s speech-only) in work/alt-prep-b064; writer lands on sz-next"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: prep-ready-to-land effective yes 9ok/0wrong pace 4.94 at -35dBFS (-40: 4.55 disclosed)",
+  "enqueued_at": 1797046951.3089318
+ },
+ {
+  "job_id": "ALT-ADD-B062",
+  "author": "ravi",
+  "files": [
+   "jobs/ALT-ADD-B062/LAND.md",
+   "jobs/ALT-ADD-B062/system/scenes/section-zero/alt-b062.json",
+   "jobs/ctx/5264.md"
+  ],
+  "lines_added": 185,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: LOCAL PREP ready-to-land bundle plans/jobs/ALT-ADD-B062: alt-b062 fork B062 406.333 rejoin B063 414.233 default a OLD inline, option b NEW Ravi TTS speed108 recount 28 syl speech-only 5.69s pace 4.92 in band, caption B viewed, zero GitHub, one writer lands sz-next"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review verified ok effective yes novelty new, status done",
+  "enqueued_at": 1797046953.1410549
+ },
+ {
+  "job_id": "ALT-ADD-B066",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5267.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: LOCAL PREP ready-to-land alt-b066 a(default OLD)/b(NEW 5.32 syl/s, fork 436.612 rejoin 443.612); writer lands on sz-next"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW effective yes 8ok/1minor pace5.32 caption14.9CPS schema=alt-b040; writer lands sz-next",
+  "enqueued_at": 1797046988.8453188
+ },
+ {
+  "job_id": "ALT-ADD-B068",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5366.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: LOCAL PREP ready-to-land work/alt-add-b068: NEW Ravi TTS 17syl/3.35s=5.07 syl/s, caption+variants fork B068 rejoin B071 OLD default, ONE writer lands sz-next"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review verified 12 ok/0 wrong effective yes; pace 5.07, fork B068 446.369 rejoin B071 451.9, default a OLD; local prep, sz-next landing owed",
+  "enqueued_at": 1797046994.8126621
+ },
+ {
+  "job_id": "FIXR-2155-3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1581.md",
+   "jobs/ctx/1582.md",
+   "jobs/ctx/1583.md",
+   "jobs/ctx/1584.md",
+   "jobs/ctx/1585.md",
+   "jobs/ctx/1586.md",
+   "jobs/ctx/1587.md",
+   "jobs/ctx/1588.md",
+   "jobs/ctx/1596.md",
+   "jobs/ctx/1597.md",
+   "jobs/ctx/1598.md",
+   "jobs/ctx/1599.md",
+   "jobs/ctx/1600.md",
+   "jobs/ctx/1601.md",
+   "jobs/ctx/1602.md",
+   "jobs/ctx/1603.md",
+   "jobs/ctx/1649.md",
+   "jobs/ctx/1651.md",
+   "jobs/ctx/1652.md",
+   "jobs/ctx/1654.md",
+   "jobs/ctx/1656.md",
+   "jobs/ctx/1657.md",
+   "jobs/ctx/1659.md",
+   "jobs/ctx/1661.md",
+   "jobs/ctx/1662.md",
+   "jobs/ctx/1663.md",
+   "jobs/ctx/1667.md",
+   "jobs/ctx/1669.md",
+   "jobs/ctx/1670.md",
+   "jobs/ctx/1671.md",
+   "jobs/ctx/1672.md",
+   "jobs/ctx/1674.md",
+   "jobs/ctx/5422.md"
+  ],
+  "lines_added": 166,
+  "lines_removed": 48,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "owner swap: B041-B048 AUD/ASSET to ravi (plan-ready closers), 16 ASSET B059-B082b to noema",
+  "enqueued_at": 1797047009.5161695
+ },
+ {
+  "job_id": "ALT-ADD-B074",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5382.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: done-unreviewed LOCAL PREP ready-to-land alt-b074 a(default OLD)/b(NEW 5.05 syl/s speech-only); ONE writer lands on sz-next"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes local-prep, pace 5.05 speech-only, sha/schema/fork exact, landing owed ONE sz-next writer",
+  "enqueued_at": 1797047052.6935596
+ },
+ {
+  "job_id": "ALT-ADD-B077",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5383.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: local prep ready-to-land work/alt-add-b077: Ravi take 27syl/5.25s speech-only=5.14, fork494.656 rejoin501.246 default a decided null"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW effective yes 5ok/1wrong local-prep; pace -35 governing 4.97 in band, -40 4.78 disclose; landing owed ONE sz-next writer",
+  "enqueued_at": 1797047159.9061692
+ },
+ {
+  "job_id": "ALT-ADD-B082",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5386.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: local prep ready-to-land work/alt-add-b082 fork 534.551 rejoin 540.502 default a decided null NEW 23syl 5.12 speech-only Ravi speed135"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW effective yes: take sha/dur/peak + speech-only pace 5.12 syl/s (-35 governing, -40 5.06) + caption verbatim 17.9CPS header unclipped + schema=alt-b040 + fork 534.551/rejoin 540.502 default a decided null re-measured; local-prep only, ONE writer lands sz-next",
+  "enqueued_at": 1797047165.7362974
+ },
+ {
+  "job_id": "ALT-ADD-B079",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5384.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: local prep ready-to-land work/alt-add-b079 pace 5.11 speech-only fork 507.516 rejoin B079a 514.846 default a decided null"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review verified 11 ok 1 wrong effective yes local-prep; governing -35 pace 5.22 in band, -40 disclose 4.79; landing owed one sz-next writer",
+  "enqueued_at": 1797047194.0239043
+ },
+ {
+  "job_id": "ALT-ADD-B082d",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5387.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: LOCAL PREP ready-to-land work/alt-add-b082d: alt-b082d fork B082d 559.546 rejoin B083 564.845 default a decided null, Ravi TTS speed125 24syl 5.30 syl/s speech-only -35 governing (5.11 at -40 disclosed) band 4.8-5.4, caption NEW verbatim; ONE writer lands on sz-next"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review effective yes 8 ok/0 wrong novelty new; pace 5.30 governing -35, 5.11 disclosed -40; flag length 6.12 vs slot 5.299 for writer",
+  "enqueued_at": 1797047326.5267947
+ },
+ {
+  "job_id": "ALT-ADD-B082b",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5385.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: local prep ready-to-land work/alt-add-b082b: Ravi take 5.22 syl/s -35 (5.03 -40), fork 548.162 rejoin 554.965 default a decided null, zero GitHub one-writer lands"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW effective=yes local prep verified pace 5.22 speech-only span 6.803 refutes stale 4.1 landing owed sz-next writer",
+  "enqueued_at": 1797047334.2983663
+ },
+ {
+  "job_id": "ALT-ADD-B084",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5388.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: LOCAL PREP ready-to-land work/alt-add-b084, NEW 27syl 5.07 syl/s -35 governing (-40 4.80 disclosed), fork 571.055 rejoin 578.185 default a decided null"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW effective yes 6 ok/0 wrong: 27syl recount, 5.07 syl/s speech-only -35 governing, caption/schema/fork verified; local prep, sz-next landing owed",
+  "enqueued_at": 1797047368.1905036
+ },
+ {
+  "job_id": "ALT-UX-2223",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5426.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "A/B UI = small corner circles (bf3a241 on sz-next)",
+  "enqueued_at": 1797047376.9647546
+ },
+ {
+  "job_id": "ALT-ADD-B086",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5390.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "local prep ready-to-land work/alt-add-b086, zero GitHub, writer lands",
+  "enqueued_at": 1797047404.93022
+ },
+ {
+  "job_id": "ALT-ADD-B086b",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5389.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: LOCAL PREP ready-to-land work/alt-add-b086b (fork 594.009 rejoin 599.193, pace 5.01 -35 governing / 4.87 -40 disclosed, default a, decided null); sz-next untouched for ONE WRITER"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review effective: take/pace/caption/schema/fork re-measured, writer gate 6.08 vs 5.184",
+  "enqueued_at": 1797047409.3799262
+ },
+ {
+  "job_id": "SKEL-FIX-B045",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5305.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "landed muse/sz-next 69b3ead518a17dafc485e9bc65eacff2018a175c parent bf3a24138429c1275fca80aacdd1f73b80afa200",
+  "enqueued_at": 1797047461.7208405
+ },
+ {
+  "job_id": "SKEL-FIX-B046",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5306.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "landed muse/sz-next d897ebe5c6e1eb80d0eaa8d83fb5cc9bd6add78a parent 69b3ead518a17dafc485e9bc65eacff2018a175c",
+  "enqueued_at": 1797047461.9170024
+ },
+ {
+  "job_id": "ALT-ADD-B086d",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5393.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: LOCAL PREP ready-to-land work/alt-add-b086d: Ravi TTS NEW 24syl 5.27 syl/s -35 governing (4.81 at -40), caption verbatim, fork 604.876 rejoin 610.244 default a decided null; ONE writer lands sz-next"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW effective=yes local prep verified, pace 5.27 governing, flag length 5.90 vs slot 5.368",
+  "enqueued_at": 1797047471.761968
+ },
+ {
+  "job_id": "ALT-ADD-B087",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5394.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LOCAL PREP ready-to-land alt-b087 (fork 616.176/rejoin B088 620.866, default a OLD, decided null, NEW 19 syl 4.99 syl/s speech-only -35 governing / 4.70 -40 disclosed, Ravi TTS speed 125); package work/alt-add-b087/ + LANDING.md; ZERO GitHub, sz-next not written, ONE writer lands",
+  "enqueued_at": 1797047502.3038185
+ },
+ {
+  "job_id": "SKEL-FIX-B047",
+  "author": "ravi",
+  "files": [
+   "context/reports/SKEL-FIX-B047.md",
+   "jobs/ctx/5427.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "SKEL-FIX-B047.md": [
+    0,
+    3435
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "gap B046->B047 5.290->0.650 JSON-only ready-to-land, pace 5.15 kept take, validator 0 errors",
+  "enqueued_at": 1797047540.854696
+ },
+ {
+  "job_id": "ALT-ADD-B089",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5395.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "local prep ready-to-land work/alt-add-b089: Ravi speed114 13syl/2.59s speech-only -35dB=5.02 (-40 4.68), caption verbatim, fork625.756/rejoin629.087 default a decided null; zero GitHub, writer lands sz-next",
+  "enqueued_at": 1797047543.9865577
+ },
+ {
+  "job_id": "SWEEP-2252",
+  "author": "ravi",
+  "files": [
+   "context/pusher.py"
+  ],
+  "lines_added": 174,
+  "lines_removed": 103,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
