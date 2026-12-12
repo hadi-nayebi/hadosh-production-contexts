@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12 15:50 EST",
+ "generated": "2026-12-12 16:03 EST",
  "beats": 125,
  "overall": 84.1,
  "schema": "v2-11rows",
@@ -93,7 +93,7 @@
   "frames",
   "handoff"
  ],
- "gaps_open": 206,
+ "gaps_open": 203,
  "checked_rows": 3483,
  "units": [
   {
@@ -134,7 +134,7 @@
    "score": 44.0,
    "live_beats": 12,
    "status": "live",
-   "gaps_open": 55,
+   "gaps_open": 52,
    "checked": 187,
    "collections": [
     "b006-010",
@@ -1579,7 +1579,7 @@
     "assets": true,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 1,
    "plan_ready": false,
    "needed_missing": [
     "frames",
@@ -1588,7 +1588,7 @@
     "style",
     "audio"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 1,
    "ceremony_missing": [
     "handoff"
    ],
@@ -1839,7 +1839,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 1,
+   "gaps_open": 0,
    "plan_ready": false,
    "needed_missing": [
     "cut",
@@ -1848,7 +1848,7 @@
     "hadi",
     "style"
    ],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "assets",
     "handoff"
