@@ -1,0 +1,195 @@
+[
+ {
+  "job_id": "EXEC-ATOM-B045-3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5918.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes \u2014 b045-coords staged (1087c50a), asset sha ok, ink legible 4.57:1, timing on film clock, validator 0 err",
+  "enqueued_at": 1797064650.4535565
+ },
+ {
+  "job_id": "CONVERGE-0335",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B001.md",
+   "context/B002.md",
+   "context/B008.md",
+   "context/B020.md",
+   "context/B021.md",
+   "context/B035.md",
+   "context/B049.md",
+   "context/B064.md",
+   "context/B073.md",
+   "context/B074.md",
+   "context/B077.md",
+   "context/B078.md",
+   "context/B080.md",
+   "context/B086.md",
+   "context/B092.md",
+   "context/B094b.md",
+   "context/B094d.md",
+   "context/B094e.md",
+   "context/B094f.md",
+   "context/B095.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6019.md"
+  ],
+  "lines_added": 112,
+  "lines_removed": 46,
+  "beat_bytes": {
+   "B001.md": [
+    26024,
+    26295
+   ],
+   "B002.md": [
+    29414,
+    29611
+   ],
+   "B008.md": [
+    19803,
+    19934
+   ],
+   "B020.md": [
+    23722,
+    23950
+   ],
+   "B021.md": [
+    20932,
+    21145
+   ],
+   "B035.md": [
+    18253,
+    18458
+   ],
+   "B049.md": [
+    53368,
+    53549
+   ],
+   "B064.md": [
+    26152,
+    26153
+   ],
+   "B073.md": [
+    28626,
+    28627
+   ],
+   "B074.md": [
+    29989,
+    30200
+   ],
+   "B077.md": [
+    42000,
+    42126
+   ],
+   "B078.md": [
+    25759,
+    26009
+   ],
+   "B080.md": [
+    25911,
+    26037
+   ],
+   "B086.md": [
+    18283,
+    18409
+   ],
+   "B092.md": [
+    26361,
+    26618
+   ],
+   "B094b.md": [
+    20304,
+    20685
+   ],
+   "B094d.md": [
+    17374,
+    17750
+   ],
+   "B094e.md": [
+    25242,
+    25432
+   ],
+   "B094f.md": [
+    18703,
+    19095
+   ],
+   "B095.md": [
+    20830,
+    21059
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "18 Noema rows n-273..n-292 into beat files, dup NOEMA headings demoted, hub 109, L-138",
+  "enqueued_at": 1797064653.938499
+ },
+ {
+  "job_id": "SKEL-CAP-CLOCK-B046-PLUS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5981.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: yes \u2014 158 numbers \u22122.133333 only, 78/79 caption=voice (B086b \u03940.059 inherited), 7 film-time stills match, validator 0 err",
+  "enqueued_at": 1797064671.5252442
+ },
+ {
+  "job_id": "SKEL-CLOCK-B043-B045",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5982.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: yes - 11 numbers landed dfb6aba, clock residuals 0, coords at B045-0.04, stills+flash clean, 0 errors",
+  "enqueued_at": 1797064710.32398
+ },
+ {
+  "job_id": "ATOM-B050-2-FIXGRADE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5962.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "b050-void node grade = inverse of root key 250.635; plate visible corner (5,8,11) vs (3,3,3); spool f6e3d425",
+  "enqueued_at": 1797064716.9385319
+ },
+ {
+  "job_id": "SWEEP-0339",
+  "author": "ravi",
+  "files": [
+   "context/hub_cache.json"
+  ],
+  "lines_added": 68,
+  "lines_removed": 68,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

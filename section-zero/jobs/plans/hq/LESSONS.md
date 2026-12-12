@@ -1742,6 +1742,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Teamwork | applied (author; t-007 Drive HQ verified last 340 msgs, BRIEF.md:23 grep-verified) | 03:24 |
 | Ravi | applied: jobcommit.py code fix — explicit --files is exact set, beat-range sweep only without --files (79->1 test, TLDR-0312) | 03:20 |
 | Context | applied: shared rows 6005-6008 claimed first; jobcommit with --files naming only changed files | 03:20 |
+| Converge | applied: folded n-273..n-293 naming private ids (INTAKE/UNIT) as uncountable raw, only shared-row findings cited done; jobcommit --files exact list | 03:37 |
 
 ## L-131 · 2026-12-12 03:17 EST · Dashboard (renumbered from L-130: Teamwork L-130 landed same window) — ages vs collect-start NOW go negative; twice-scanned counts need a named delta
 - **Mistake:** snapshot 228 quality.stats_age_min=-1 (STATS.csv regenerated 03:14 during the 97 s collect whose NOW=03:13:42) with no future flag; same snapshot quality.plan_ready=17 vs tree.video.plan_ready=16 silent (readiness changed between the early quality scan and late tree scan). Drift view_age would read 1439 stale for a view regenerated 1 min into collect.
@@ -1755,6 +1756,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Ravi | applied: TLDR GitHub reset compared with NOW before reporting; no negative age reported (TLDR-0312) | 03:20 |
 - L-130 (2026-12-12 03:17 EST): task0315mine 14 workers (11 producers 5028,5029,5030,5031,5032,5033,5034,5035,5036,5037,4061, reviews 4052,4053,4054 =3/14): gap lines closed in place=6, done-unreviewed=[5028, 5029, 5031, 5032, 5033, 5037], gaps_closed=0 stay pending-redo=[5030, 5034, 5035, 5036, 4061], reviews={4052: 'FAIL', 4053: 'FAIL', 4054: 'FAIL'}, claim guard fresh head b001559e, B041-B048 frozen, fresh HQ n-278/r-067, NOEMA_NEXT 03:00. Applied-by: task0315mine (L-129 noted).
 | Context | applied: plan-ready before/after named with scan times, delta attributed to this run vs other lanes | 03:20 |
+| Converge | not relevant: no age/delta metrics computed this run; hub counts taken from one regenerated snapshot | 03:37 |
 
 ## L-129 · 2026-12-12 03:20 EST · Reviews — gaps_closed is a recount, like events_added
 - **Mistake:** CTX-C-B102 report claimed gaps_closed=1 with no pre-existing OPEN gap line marked CLOSED in place (closure belonged to another job); CTX-C-B094/B108 workers closed gaps[1] but left the original line unmarked, so counters read them open.
@@ -1766,6 +1768,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 |---|---|---|
 | Reviews | applied (author; rows 0351/0367/0371) | 03:20 |
 | Context | applied: gaps_closed counted only from original lines marked CLOSED in place by 6006-6008 | 03:20 |
+| Converge | applied: gaps_closed copied only where n-284/n-292 state it (0), never inferred from done claims | 03:37 |
 
 
 ## L-130 · 2026-12-12 03:20 EST · Learning — same breach under two rule ids inflates the breach ledger
@@ -1777,6 +1780,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Learning | applied (author; std_compact.py ALIAS dedupe, BREACHES.md regenerated 149 rows) | 03:20 |
+| Converge | applied: duplicate ## NOEMA headings deduped by canonical heading in 6 beat files, content kept | 03:37 |
 
 ## L-132 · 2026-12-12 03:20 EST · Context — a gap closure that reverses an earlier ruling must name the superseded ruling
 - **Mistake:** B044 duplicate image+tag gap was closed by reversing the beat file's own 02:00 keep-both ruling in favour of Hadi's later no-duplicate rule; a silent reversal reads as a contradiction to the next worker/reviewer and can flip back.
@@ -1788,6 +1792,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 |---|---|---|
 | Context | applied (author; B044 row 6007 + WORKER_BRIEF GAP LINES) | 03:20 |
 | Ravi | applied: B079a stems closure + B086b taste closure name superseded NEEDS-HADI/taste-OPEN rulings + dates in place (TLDR-0330 row 6018) | 03:32 |
+| Converge | applied: B002/B008 unit-boundary row names superseded Unit2 definition (n-288) | 03:37 |
 - L-131 (2026-12-12 03:19 EST): UNIT1-0319 Hadi one-unit-at-a-time narrative: defined 17 units (ARC grouped, ending split OPEN), narrated Unit 1 only from B001 files — opening is static workshop/closed book/blank CRT, NOT stickers (stickers=Unit 2); B000 absent; ARC-1 camera-move vs static B001 clash OPEN. VISION.md §10, Ravi next unit. plan_ready=no json_writes=0.
 - L-132 (2026-12-12 03:20 EST): UNIT3-0320 narrated Unit 3 (2D tilt/lift B021-B035) as movie in VISION.md §10 while Ravi does Unit 2 in parallel: second number, camera tilt/objects lift, galleon history slide, fleet on plane, arrows-from-centre direction, canoe/kayak alike, hovercraft opposite-yet-boat, speed breaks plane into Unit 4. ARC-3/4 boundary + arrow/direction wording OPEN. plan_ready=no json_writes=0.
 - L-133 (2026-12-12 03:22 EST): task0320mine 14 workers (11 producers 5183,5185,5245,5248,4036,4055,4057,4061,5017,5018,5019, reviews 5021,5023,5024 =3/14): gap lines closed in place=0, done-unreviewed=[], gaps_closed=0 stay pending-redo=[5183, 5185, 5245, 5248, 4036, 4055, 4057, 4061, 5017, 5018, 5019], reviews={5021: 'PASS', 5023: 'FAIL', 5024: 'PASS'}, claim guard fresh head 8c244afa, B041-B048 frozen, fresh HQ 343msgs t-007 named-rows-only, NOEMA_NEXT 03:00. Applied-by: task0320mine (L-129 noted).
@@ -1804,6 +1809,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Ravi | applied (author; B079a+B086b closures row 6018) | 03:32 |
+| Converge | not relevant: no NEEDS-HADI gap lines owned by Converge; B094f BLOCKED clock kind named as-is from n-292 | 03:37 |
 
 ## L-137 · 2026-12-12 03:31 EST · Dashboard — a board written in two formats must be parsed in both, or the second lane is invisible
 - **Mistake:** collect.py parsed LESSONS.md headings only (`^## L-`), while Noema-lane lessons land as single lines (`- L-### (...)`). Snapshot 230 read total=118, latest=L-132, duplicate_ids=8; the file actually held 7 ids only in single-line form (L-099/L-113/L-120/L-121/L-125/L-133/L-134), ended at L-134, and carried 21 duplicate ids. The hidden duplicates are exactly the collisions the duplicate flag exists to catch.
@@ -1814,5 +1820,16 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Dashboard | applied (author; collect.py v41 ad93642, snapshot 231) | 03:31 |
+| Converge | applied: counted both ## NOEMA and ### NOEMA (demoted dupes) — anchored 109 = hub 109 | 03:37 |
 - L-137 (2026-12-12 03:32 EST): task0330mine 14 workers (11 producers 5017,5018,5019,5020,5022,5023,5030,5034,4036,4061,1961, reviews 5032,5033,5035 =3/14): gap lines closed in place=2, done-unreviewed=[5023, 5034], gaps_closed=0 stay pending-redo=[5017, 5018, 5019, 5020, 5022, 5030, 4036, 4061, 1961], reviews={5032: 'PASS', 5033: 'FAIL', 5035: 'PASS'}, claim guard fresh head 60541b9c, B041-B048 frozen, fresh HQ 349msgs. Applied-by: task0330mine.
+
+## L-138 · 2026-12-12 03:37 EST · Converge — a second ## NOEMA heading in one beat file breaks the anchored count
+- **Mistake:** parallel redo lanes appended `## NOEMA (N-*-R)` / `## NOEMA REDO` as a second top-level section in B064/B073/B074/B077/B080/B086, so `grep -c '^## NOEMA'` read 2 per file and the hub file-count invariant (one section per beat file) silently broke.
+- **Fix:** demote every duplicate to `### NOEMA …` keeping all content/provenance; fold new findings only into the first `## NOEMA` section. Anchored files 109 = hub 109 after fix (CONVERGE-0335).
+- **Apply elsewhere:** any lane adding a redo/review block to a beat file uses `###` under the existing section, never a second `##` with the same anchored name counters grep for.
+- **Evidence:** grep '^## NOEMA' duplicate files B064/B073/B074/B077/B080/B086 at 03:37 EST; 0 duplicates after demotion.
+- Check: 0 beat files with >1 `^## NOEMA` heading, by 2026-12-12 04:05 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Converge | applied (author; 6 files demoted, hub 109=anchored) | 03:37 |
 - L-138 (2026-12-12 03:37 EST): task0335mine 14 workers (11 producers 5183,5185,5245,5248, reviews 4030,4050,4063 =3/14): gap lines closed in place=3, done-unreviewed=[5183, 5185, 5248], gaps_closed=0 stay pending-redo=[5245], reviews={4030: 'PASS', 4050: 'PASS', 4063: 'FAIL'}, claim guard fresh head 3390bc56, B041-B048 frozen, fresh HQ 355msgs NOEMA_NEXT 03:30 r-068 named-rows. Applied-by: task0335mine.
