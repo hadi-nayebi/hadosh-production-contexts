@@ -1,0 +1,133 @@
+[
+ {
+  "job_id": "CTX-C-B082",
+  "author": "ravi",
+  "files": [
+   "context/B082.md",
+   "jobs/ctx/0330.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B082.md": [
+    30468,
+    36045
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass B082: 19 EVENTS rows (cut frames 0.5/0.1 s, live staging deltas), gaps[1] closed in place, 1 gap opened (12-arrow fan)",
+  "enqueued_at": 1797083893.51213
+ },
+ {
+  "job_id": "CTX-C-B082b",
+  "author": "ravi",
+  "files": [
+   "context/B082b.md",
+   "jobs/ctx/0332.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B082b.md": [
+    48290,
+    52680
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass B082b: insertion-point cut frames 535.0-537.5 keyed vs staging 6486, 12 arrowheads, grey splice 536.800 opened gaps[6] (1->2)",
+  "enqueued_at": 1797084024.0943818
+ },
+ {
+  "job_id": "SYNC-MERGE-0901",
+  "author": "ravi",
+  "files": [
+   "context/B062.md",
+   "jobs/ctx/0329.md",
+   "jobs/ctx/0334.md",
+   "jobs/ctx/0335.md",
+   "jobs/ctx/0336.md",
+   "jobs/ctx/3211.md",
+   "jobs/ctx/3212.md",
+   "jobs/ctx/3213.md",
+   "jobs/ctx/3214.md",
+   "jobs/ctx/3333.md",
+   "jobs/ctx/4029.md",
+   "jobs/ctx/4036.md",
+   "jobs/ctx/4046.md",
+   "jobs/ctx/4047.md",
+   "jobs/ctx/6047.md",
+   "jobs/ctx/6048.md",
+   "jobs/ctx/6055.md",
+   "jobs/ctx/6056.md",
+   "jobs/ctx/6525.md",
+   "jobs/ctx/6526.md",
+   "jobs/ctx/6527.md",
+   "jobs/ctx/6528.md",
+   "jobs/ctx/6529.md",
+   "jobs/ctx/6530.md",
+   "jobs/ctx/6531.md",
+   "jobs/ctx/6532.md",
+   "jobs/ctx/6533.md",
+   "jobs/ctx/6534.md",
+   "jobs/ctx/6535.md",
+   "jobs/ctx/6536.md",
+   "jobs/ctx/6538.md",
+   "jobs/ctx/6540.md",
+   "jobs/ctx/6543.md",
+   "jobs/ctx/6544.md",
+   "jobs/ctx/6545.md",
+   "jobs/ctx/6546.md",
+   "jobs/ctx/6567.md",
+   "jobs/ctx/6568.md",
+   "jobs/ctx/6569.md",
+   "jobs/ctx/6570.md",
+   "jobs/ctx/6571.md",
+   "jobs/ctx/6572.md",
+   "jobs/ctx/6573.md",
+   "jobs/ctx/6574.md",
+   "jobs/ctx/6575.md",
+   "jobs/ctx/6576.md",
+   "jobs/ctx/6577.md",
+   "jobs/ctx/6578.md",
+   "jobs/ctx/6579.md",
+   "jobs/ctx/6580.md",
+   "jobs/ctx/6581.md",
+   "jobs/ctx/6582.md",
+   "jobs/ctx/6583.md",
+   "jobs/ctx/6584.md",
+   "jobs/ctx/6585.md",
+   "jobs/ctx/6586.md",
+   "jobs/ctx/6587.md"
+  ],
+  "lines_added": 130,
+  "lines_removed": 35,
+  "beat_bytes": {
+   "B062.md": [
+    62912,
+    63180
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 57 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0901",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 209,
+  "lines_removed": 216,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
