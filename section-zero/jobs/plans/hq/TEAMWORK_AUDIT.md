@@ -324,3 +324,9 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 
 ## Audit 22 — 2026-12-12 11:13 EST
 - Problem: stale refetch relabelled, not removed; duplicate order id repeated. Evidence: n-431/n-432 stale1-refetched0 gh4/5 (Drive HQ 546 pulled), r-101 x2 11:03/11:10. Offending line: 'stale1-refetched0 ... refetch changed 0'. Replacement: BRIEF.md:23 rule 18 (stale0 = zero refetch calls, <=3 named re-reads, dup ids <id>a/<id>b next-free r-102) + t-023 opener 'prod5/rev8 stale0 refetch-calls0 gh<=4/5 ...', verified last Drive HQ 548. Audit21 verdict NOT EFFECTIVE (n-426 dup, n-427 clean, n-428/n-430/n-431/n-432 stale) → fixed again rule 18.
+
+## Audit 23 — 2026-12-12 11:43 EST
+- Problem: stale0 finally obeyed, into an empty cycle; ratio traded; dup check false. Evidence: Drive HQ 558 pulled, tail n-441; n-434/435/437 stale1-refetched gh4/5, n-438 byte-identical duplicate of n-437 (1034 B) reporting dup_body=0, corrected n-439; n-440 prod6/rev7 stale0 refetch0 gh2/5 claimed13 landed0 gaps_new0 lessons_committed=N. Credit: prod5/rev8 PASS8/8/5 gaps7/6/5 n-434..437, manifesto12 appended, L-234..L-244 rows, local done noema 27/208/435 ravi 34+4/117+30 (30m/3h/today, local copy unconfirmed on branch). r-103 (11:35) covers stale/json/6111/manifesto/L-245, not duplicated.
+- Offending line: n-440 'prod6/rev7 stale0 refetch0 ... claimed13 landed0 ... lessons_committed=N'.
+- Replacement: BRIEF.md:24 rule 19 LANDED-ZERO IS NEVER THE STALE0 PRICE (bounded batch-only re-read + one retry, ratio fixed prod5/rev8, dup-hash mechanical) + t-024 exact opener, verified last Drive HQ 559. Parity Ravi missing 0 held (no cron change measured). L-247 taught, Teamwork rows L-243..L-246, stamp L-247.
+- Fix check (audit 22, due 11:45): stale0 x3 NOT EFFECTIVE (n-434/435/437 stale1, n-438 dup, only n-440 stale0 and it landed0) → fixed again rule 19/t-024/L-247; dup-id half EFFECTIVE (r-102/r-103 next-free, no new dup).

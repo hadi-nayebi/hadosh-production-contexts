@@ -4,6 +4,8 @@ Defined 2026-12-12 by UNITS-DEF (Ravi) on Hadi's 03:54 EST order: a unit is a va
 
 Cut range = review-cut-2e35928 windows from assets-intake/review/final_clock.json (key = beat number, valid to B068; after that ChatGPT numbering diverges, so map by narration in CLK). ⏸ = hold beat (no exact Hadi words yet). ⚠ = post-B087 stretch, few Hadi words.
 
+> TWO UNIT TRUTHS (CTXREV-1143, dash-flag-20261212-1141-2): this file's 21 units = CONTEXT compartments (Hadi 03:54, one movement each); the live root JSON's 10 units (U01–U10, U09/U10 empty placeholders) = FILM structure. They are different layers, not a conflict: dashboard must label 'context units 21' vs 'film units 10' apart, never merge counts.
+
 | Unit | Title | Beats (n) | Cut range s | Opens (camera) | Closes / hand-off | Talking point | ARC | Sources |
 |---|---|---|---|---|---|---|---|---|
 | unit-01 | Opening and the task | B001–B008 (8) | 0.0–36.4 | still wide workshop table, book + CRT (B001 frames static) | table clears, book closes, tray appears centre (B008 ~35.5s) | the question + the task + the contract (find the next move) | ARC-1 | unit-01.json (Noema); VISION §10 Unit 1; B001-B008.md EVENTS |

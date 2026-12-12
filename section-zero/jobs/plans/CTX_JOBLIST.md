@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 16:28 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 16:45 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -1706,12 +1706,12 @@
 | 1706 | B097 | ASSET | done 11:15 CTX-ASSET-B097 |
 | 1707 | B097a | ASSET | done 11:24 CTX-ASSET-B097a |
 | 1708 | B099 | ASSET | done 11:27 CTX-ASSET-B099 |
-| 1709 | B102 | ASSET | done-partial 05:00 CTX-ASSET-B102 |
-| 1710 | B105 | ASSET | done-partial 05:00 CTX-ASSET-B105 |
-| 1711 | B106 | ASSET | done-partial 05:00 CTX-ASSET-B106 |
-| 1712 | B107 | ASSET | done-partial 05:00 CTX-ASSET-B107 |
-| 1713 | B108 | ASSET | done-partial 05:00 CTX-ASSET-B108 |
-| 1714 | B109 | ASSET | done-partial 05:00 CTX-ASSET-B109 |
+| 1709 | B102 | ASSET | done 05:00 CTX-ASSET-B102 |
+| 1710 | B105 | ASSET | done 05:00 CTX-ASSET-B105 |
+| 1711 | B106 | ASSET | done 05:00 CTX-ASSET-B106 |
+| 1712 | B107 | ASSET | done 05:00 CTX-ASSET-B107 |
+| 1713 | B108 | ASSET | review-failed 05:00 CTX-ASSET-B108 |
+| 1714 | B109 | ASSET | done 05:00 CTX-ASSET-B109 |
 | 1715 | B035>B036 | HAND | pending (12:51 HQ order) |
 | 1716 | B036>B037 | HAND | done 13:32 CTX-HAND-B036-B037 |
 | 1717 | B037>B038 | HAND | pending (12:51 HQ order) |
@@ -1789,18 +1789,18 @@
 | 1789 | B076>B077 | HAND | done 01:37 CTX-HAND-B076>B077 |
 | 1790 | B077>B078 | HAND | done 01:38 CTX-HAND-B077>B078 |
 | 1791 | B078>B079 | HAND | done-partial 05:00 CTX-HAND-B078>B079 |
-| 1792 | B079>B079a | HAND | pending (12:51 HQ order) |
+| 1792 | B079>B079a | HAND | done-partial 05:00 CTX-HAND-B079>B079a |
 | 1793 | B079a>B080 | HAND | done-partial 05:00 CTX-HAND-B079a>B080 |
-| 1794 | B080>B081 | HAND | pending (12:51 HQ order) |
-| 1795 | B081>B082 | HAND | claimed 05:00 CTX-HAND-B081>B082 |
-| 1796 | B082>B082a | HAND | pending (12:51 HQ order) |
-| 1797 | B082a>B082b | HAND | claimed 05:00 CTX-HAND-B082a>B082b |
-| 1798 | B082b>B082c | HAND | pending (12:51 HQ order) |
-| 1799 | B082c>B082d | HAND | pending (12:51 HQ order) |
-| 1800 | B082d>B083 | HAND | pending (12:51 HQ order) |
-| 1801 | B083>B084 | HAND | pending (12:51 HQ order) |
-| 1802 | B084>B085 | HAND | pending (12:51 HQ order) |
-| 1803 | B085>B086 | HAND | pending (12:51 HQ order) |
+| 1794 | B080>B081 | HAND | done-partial 05:00 CTX-HAND-B080>B081 |
+| 1795 | B081>B082 | HAND | done-partial 05:00 CTX-HAND-B081>B082 |
+| 1796 | B082>B082a | HAND | done-partial 05:00 CTX-HAND-B082>B082a |
+| 1797 | B082a>B082b | HAND | done-partial 05:00 CTX-HAND-B082a>B082b |
+| 1798 | B082b>B082c | HAND | done-partial 05:00 CTX-HAND-B082b>B082c |
+| 1799 | B082c>B082d | HAND | done-partial 05:00 CTX-HAND-B082c>B082d |
+| 1800 | B082d>B083 | HAND | done-partial 05:00 CTX-HAND-B082d>B083 |
+| 1801 | B083>B084 | HAND | done-partial 05:00 CTX-HAND-B083>B084 |
+| 1802 | B084>B085 | HAND | claimed 05:00 CTX-HAND-B084>B085 |
+| 1803 | B085>B086 | HAND | done-partial 05:00 CTX-HAND-B085>B086 |
 | 1804 | B086>B086a | HAND | pending (12:51 HQ order) |
 | 1805 | B086a>B086b | HAND | pending (12:51 HQ order) |
 | 1806 | B086b>B086c | HAND | pending (12:51 HQ order) |
@@ -4583,6 +4583,8 @@
 | 6294 | B092 | MANIFESTO | done-partial 11:10 MANIFESTO-1100 |
 | 6295 | B092a | GAPCLOSE | done-partial 11:20 TLDR-1112 |
 | 6296 | B092a | GAPCLOSE | pending 11:20 REVIEW-TLDR-1112 |
+| 6297 | B079a | GAPCLOSE | done-partial 11:32 TLDR-1127 |
+| 6298 | B079a | REVIEW | pending 11:32 REVIEW-TLDR-1127 |
 | 6401 | B079 | GAPCLOSE | done 07:32 GAPCLOSE-B079-AUDTERM-0720 |
 | 6402 | B082a | GAPCLOSE | done 07:32 GAPCLOSE-B082a-NEWKIND-0720 |
 | 6403 | B082b | GAPCLOSE | done-partial 07:51 GAPCLOSE-B082b-DURATION-0720 |
@@ -4605,7 +4607,7 @@
 | 6420 | B094e | GAPCLOSE | done 07:59 GAPCLOSE-B094e-PICTURE-0725 |
 | 6421 | B094i | GAPCLOSE | done 07:59 GAPCLOSE-B094i-CUT-0725 |
 | 6422 | B094j | GAPCLOSE | done 07:53 GAPCLOSE-B094j-PERP-0725 |
-| 6423 | B060 | GAPCLOSE | done-partial 07:32 TLDR-0730 |
+| 6423 | B060 | GAPCLOSE | done 07:32 TLDR-0730 |
 | 6424 | B082b | FIX | done 07:35 FIX-B082b-NEXT-BEAT-REF |
 | 6425 | B061 | FIX | done 07:42 FIX-B061-L66-L71-CONTRADICTION |
 | 6426 | B097a | FIX | done 07:38 FIX-B097a-GAPS2-STAMP |
@@ -4638,7 +4640,7 @@
 | 6453 | B052 | GAPCLOSE | done 07:46 GAPCLOSE-B052-0745 |
 | 6454 | B082d | GAPCLOSE | done-partial 07:52 GAPCLOSE-B082d-0745 |
 | 6455 | ALL | REVIEW | done-partial 07:48 REVIEW-0745 |
-| 6456 | B060 | GAPCLOSE | done-partial 07:45 TLDR-0742 |
+| 6456 | B060 | GAPCLOSE | done 07:45 TLDR-0742 |
 | 6457 | B073 | GAPCLOSE | duplicate-done 07:47 GAPCLOSE-B073-0745 |
 | 6458 | B080 | GAPCLOSE | done 08:08 GAPCLOSE-B080-0745 |
 | 6459 | B081 | GAPCLOSE | done 08:08 GAPCLOSE-B081-0745 |
@@ -4893,7 +4895,7 @@
 | 6818 | ALL | CTXREV | done 10:55 CTXREV-1043 |
 | 6819 | B078,B080 | GAPCLOSE | done 11:14 GAPCLOSE-B078-B080-1043 |
 | 6820 | B082,B083,B088 | GAPCLOSE | done 11:14 GAPCLOSE-B082-B083-B088-1043 |
-| 6821 | ALL | REVIEW | pending 11:23 REVIEW-1043 |
+| 6821 | ALL | REVIEW | pending 11:35 REVIEW-1043 |
 | 6822 | B004 | ATOM | pending 10:50 ATOM-B004-ENTRY-SYNC |
 | 6823 |  | LEARN | done 10:48 LEARN-1048: STD rows 6814/6815 reviewed effective=yes, ATOM 6816/6817/6822, INDEX footer 10:48 census, UPTAKE row, lessons L-231..236 applied/not-relevant, HQ learning-20261212-1048. json_writes 0. |
 | 6824 | B061 | GAPCLOSE | done 11:03 GAPCLOSE-B061-1045 |
@@ -4914,8 +4916,8 @@
 | 6839 | B057 | STD | done 11:15 STD-DEDUPE-B057 |
 | 6840 | ALL | CTXREV | done 6 EST CTXREV-1113 |
 | 6841 | B092a/B094a/B094b/B094i | GAPCLOSE | done 11:23 GAPCLOSE-PACE-1113 |
-| 6842 | B094e/B094f/B094h | GAPCLOSE | pending 11:23 GAPCLOSE-B094efh-1113 |
-| 6843 | ALL | REVIEW | done-partial 2 EST REVIEW-1113 |
+| 6842 | B094e/B094f/B094h | GAPCLOSE | pending 11:35 GAPCLOSE-B094efh-1113 |
+| 6843 | ALL | REVIEW | pending 11:35 REVIEW-1113 |
 | 6844 | B015 | ATOM | pending 11:18 ATOM-B015-CAPTION-CPS |
 | 6845 | B001 | ATOM | pending 11:18 ATOM-B001-MIN-GAP |
 | 6846 |  | LEARN | done 11:18 LEARN-1118: STD rows 6838/6839 reviewed effective=yes, ATOM 6844/6845, INDEX footer 11:18 census, UPTAKE row, lessons L-237..242 applied + L-243 taught, HQ learning-20261212-1118. json_writes 0. |
@@ -4923,8 +4925,17 @@
 | 6848 | B083 | GAPCLOSE | done 11:23 GAPCLOSE-B083-1115 |
 | 6849 | B084 | GAPCLOSE | done 11:23 GAPCLOSE-B084-1115 |
 | 6850 | B085 | GAPCLOSE | done 11:23 GAPCLOSE-B085-1115 |
-| 6851 | B087 | GAPCLOSE | done-partial 11:23 GAPCLOSE-B087-1125 |
-| 6852 | B088 | GAPCLOSE | done-partial 11:23 GAPCLOSE-B088-1125 |
-| 6853 | B089 | GAPCLOSE | done-partial 11:23 GAPCLOSE-B089-1125 |
-| 6854 | B093 | GAPCLOSE | done-partial 11:23 GAPCLOSE-B093-1125 |
-| 6855 | B095 | GAPCLOSE | done-partial 11:23 GAPCLOSE-B095-1125 |
+| 6851 | B087 | GAPCLOSE | done 11:28 GAPCLOSE-B087-1125 |
+| 6852 | B088 | GAPCLOSE | done 11:28 GAPCLOSE-B088-1125 |
+| 6853 | B089 | GAPCLOSE | done 11:28 GAPCLOSE-B089-1125 |
+| 6854 | B093 | GAPCLOSE | done 11:28 GAPCLOSE-B093-1125 |
+| 6855 | B095 | GAPCLOSE | done 11:28 GAPCLOSE-B095-1125 |
+| 6856 | B082b | GAPCLOSE | done 11:35 GAPCLOSE-B082b-1130 |
+| 6857 | B082c | GAPCLOSE | done 11:35 GAPCLOSE-B082c-1130 |
+| 6858 | B085 | GAPCLOSE | done 11:35 GAPCLOSE-B085-1130 |
+| 6859 | B086 | GAPCLOSE | done 11:35 GAPCLOSE-B086-1130 |
+| 6860 | B092b | GAPCLOSE | done 11:35 GAPCLOSE-B092b-1130 |
+| 6861 | B051 | CONVERGE | done-partial 11:35 CONVERGE-1135 |
+| 6862 | B086b | GAPCLOSE | done-partial 11:35 GAPCLOSE-B086b-1135 |
+| 6864 | B086e | GAPCLOSE | done-partial 11:35 GAPCLOSE-B086e-1135 |
+| 6865 | B092a | GAPCLOSE | done-partial 11:35 GAPCLOSE-B092a-1135 |
