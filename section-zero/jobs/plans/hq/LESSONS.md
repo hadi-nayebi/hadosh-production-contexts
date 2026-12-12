@@ -944,3 +944,6 @@ HAND1815 B092b>B093: NEW inserts must restore exact cut opening state of next cu
 
 ## L-086
 HAND1813 close + redo1814/1816: FAIL-empty HAND rows redo both edges in beat files, continuous panel B092a>B092b, held picture B093>B094, absent takes OPEN never borrow. Direct-token only, never connector push_files/Allow card.
+
+## L-087
+HAND1817 B094>B094a: calculator fade is exit, pull fan->ball with boatness anchor, cut boat-lake successor displaced by inserts; review prev 1814-1816 PASS different worker same commit. Fresh re-assert beats parallel lanes, never duplicate landed rows. Direct-token only, never connector push_files/Allow card.
