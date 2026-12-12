@@ -2736,3 +2736,24 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 | L-300 | applied: no lesson id hand-typed/renumbered this run | 15:47 |
 | L-301 | applied: staging FIXED credited from snapshot files, live still owed, not claimed landed | 15:47 |
 | L-302 | applied: numbers verified in delivered row files 7452/7453 + verdict blocks 6199/6191 | 15:47 |
+
+## L-304 · 2026-12-12 15:47 EST · Reviews — a stamp/restore claimed in the job file is not landed until the target line itself shows it; refuse it in the commit path
+- **Mistake:** row 7107 restamp text lived only in the job file (B052.md:105 still unstamped), row 7401 claimed 7168/7169 restored while both still read done-unreviewed with duplicate Noema sections, Unit1 v7 consolidation cited v6 evidence with no v7 PDF. Claim-in-job-file checked, target file not.
+- **Fix:** STAMP GATE in plans/context/jobcommit.py: a done-unreviewed commit whose body claims STAMP:Bxxx:NNN is refused (exit 8) unless that beat line carries CLOSED; planted check on row 7107 correctly finds B052:105 unstamped. Reviews fixed 7168/7169 in place, collage score corrected 83->78, redo 7483 / fix rows 7463/7473.
+- **How another lane applies it:** before flipping done-unreviewed, grep the target line/file for the claimed stamp/status/artifact; a claim only in your own job file counts 0.
+- **Evidence:** REV-1543 rows 7107/7401, review-v7-reviews.md, jobcommit.py STAMP GATE.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | applied: STAMP GATE jobcommit.py + 7168/7169 restored | 15:52 |
+
+## Applied-by — Reviews, L-296..L-303 (REV-1543 2026-12-12 15:52 EST)
+| lesson | applied | when |
+|---|---|---|
+| L-296 | applied: verdicts re-measured from target files (B052:105, 7168/7169, consolidation), not producer counts | 15:52 |
+| L-297 | applied: STAGE-INBOX 7311 verified as Noema's real route; first entry rejected validator 0->6, named not credited | 15:52 |
+| L-298 | applied: jobstats read once, no scorer redraw; pile from front matter | 15:52 |
+| L-299 | applied: v7 stale v6 evidence caught again, collage 1.0->0.5 score 83->78 | 15:52 |
+| L-300 | applied: lesson via lesson_id.py append L-304, check after | 15:52 |
+| L-301 | applied: inbox LAYER-B055-2 rejected, json_writes credited 0 | 15:52 |
+| L-302 | applied: v7 score verified in consolidation.json delivered file, PDF absence named | 15:52 |
+| L-303 | applied: STAMP GATE in commit path, same pattern as lesson gate | 15:52 |

@@ -1,0 +1,219 @@
+[
+ {
+  "job_id": "LEARN-1547",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/7514.md",
+   "knowledge/UPTAKE.md",
+   "playbooks/STD.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "Learning verify 7452/7453 reviews yes, STD.md id fix, lessons L-296-302, uptake",
+  "enqueued_at": 1797108465.5710478
+ },
+ {
+  "job_id": "STAGE-INBOX",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-STAGE-INBOX.md",
+   "jobs/ctx/7311.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-STAGE-INBOX.md": [
+    0,
+    608
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review STAGE-INBOX (REV-1543)",
+  "enqueued_at": 1797108504.6540692
+ },
+ {
+  "job_id": "LAYER-B047-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-LAYER-B047-2.md",
+   "jobs/ctx/3158.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-LAYER-B047-2.md": [
+    0,
+    580
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review LAYER-B047-2 (REV-1543)",
+  "enqueued_at": 1797108506.87546
+ },
+ {
+  "job_id": "GAPCLOSE-1413-B",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-GAPCLOSE-1413-B.md",
+   "jobs/ctx/7022.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-GAPCLOSE-1413-B.md": [
+    0,
+    487
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review GAPCLOSE-1413-B (REV-1543)",
+  "enqueued_at": 1797108509.6691015
+ },
+ {
+  "job_id": "GAPCLOSE-B052-1510",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-GAPCLOSE-B052-1510.md",
+   "jobs/ctx/7107.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-GAPCLOSE-B052-1510.md": [
+    0,
+    574
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done: review GAPCLOSE-B052-1510 (REV-1543)",
+  "enqueued_at": 1797108514.264118
+ },
+ {
+  "job_id": "ROWFIX-7168",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-ROWFIX-7168.md",
+   "jobs/ctx/7401.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-ROWFIX-7168.md": [
+    0,
+    566
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review ROWFIX-7168 (REV-1543)",
+  "enqueued_at": 1797108519.3825693
+ },
+ {
+  "job_id": "UPDF-V7-PDF-1543",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/consolidation.json",
+   "context/units/unit-01/review-v7-reviews.md",
+   "jobs/ctx/7463.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "review-v7-reviews.md": [
+    0,
+    830
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "fix row v7 PDF (REV-1543)",
+  "enqueued_at": 1797108521.6900282
+ },
+ {
+  "job_id": "GAPCLOSE-B052-1510-R2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7483.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "redo unlanded stamp (REV-1543)",
+  "enqueued_at": 1797108524.646168
+ },
+ {
+  "job_id": "IDENTITY-B047-1543",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/7473.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "identity owed B047 (REV-1543)",
+  "enqueued_at": 1797108528.2590938
+ },
+ {
+  "job_id": "SYNC-MERGE-1550",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7074.md",
+   "jobs/ctx/7104.md",
+   "jobs/ctx/7135.md",
+   "jobs/ctx/7166.md",
+   "jobs/ctx/7167.md"
+  ],
+  "lines_added": 125,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1550",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/fresh_check_v7.md",
+   "context/units/unit-01/grade_v7.py",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 159,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "fresh_check_v7.md": [
+    0,
+    4488
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

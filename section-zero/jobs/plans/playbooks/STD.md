@@ -9,7 +9,7 @@ Learning's knowledge docs (plans/knowledge/*.md) reached only 3–4 of 125 conte
 
 ## Commits (Hadi 15:44: git is the workplace; Hadi 18:47: ONE commit per job)
 ONE enqueued commit per job, at its end, through the single pusher — workers
-never call GitHub directly. Run `python3 plans/context/jobcommit.py <JOB-ID> "done: <what>"`
+never call GitHub directly. Run `python3 plans/context/jobcommit.py <JOB-ID> "done: <what>"` where JOB-ID is the row front-matter `id:` exactly (e.g. LEARN-VERIFY-6199), never the numeric row (7452 refused exit 6, 2026-12-12 15:45)
 once at end (it enqueues only; exit 0 = QUEUED, the pusher lands it when quota
 allows). Do NOT commit at claim or after each write — front-matter state is
 local until the end commit. If jobcommit reports "nothing changed" because

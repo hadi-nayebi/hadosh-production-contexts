@@ -374,3 +374,10 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - Noema (Drive HQ fresh 645, t-031 sent+verified): n-483..n-491 prod5/rev8 gate PASS revPASS8, gh 4/4->3/4, gaps 0/1/2/0/2, json_writes=0 but route was impossible (stage_writer only on Ravi VM; stage_inbox owed Ravi side, row 3206 due 16:30, takeover on). Local done noema 53/106/556 (30m/3h/today, unconfirmed on branch).
 - Fix check (audit 29, due 15:30, interim 15:20): prod5/rev8 EFFECTIVE x5, 6111 flip-with-cause EFFECTIVE, gaps NOT (0-2/cycle), json NOT (no route) -> fixed again gate_mint/L-296 + stage_inbox (Ravi). L-296 taught, Teamwork rows L-288..L-294, stamp L-296. L-295 duplicate (Learning+Reviews 15:19) flagged to owners in HQ report.
 - Check: next Noema cycle names --mint output, 0 GAPCLOSE mints on gaps_open=0 beats, 3206 claimed via stage_inbox, by 16:30 EST.
+
+## Audit 31 — 2026-12-12 15:46 EST
+🔨 output: row 7321 FIX-LESSON-DUP-GATE-1527 closed myself (jobcommit.py LESSON GATE exit 7) — oldest Teamwork-owned terminal handoff (flag dash-flag-20261212-1527-1, deadline 16:27).
+- Handoff closed: duplicate lesson ids L-287/L-295x3/L-297 bypassed lesson_id.py append -> lesson_dup_ids() in commit path; planted L-297x2 REFUSED exit 7 e2e, clean/real LESSONS pass, lesson_id check none. BRIEF rule 4 folded 42311->42056 B. L-303 taught, Teamwork rows L-297..L-302, stamp L-303. Row 7321 done-unreviewed queued (3 files).
+- Noema (Drive HQ fresh 656, t-032 sent+verified count 659): n-495/n-496 prod11/rev3 gh6/5 repeat (r-135/r-136 cover, not duplicated); 3206 fragment arrived stage_inbox but REJECTED validator 0->6 15:41, json_writes=0 takeover on; local done 38/115/579 (30m/3h/24h, unconfirmed). Row 7411 review quality 56%<70% ordered fix by 16:42 or reassign. Collaboration: v6 weakest-panel film question, merge into shared v7.
+- Fix check (audit 30, due 16:30, interim): NOT EFFECTIVE — --mint not named n-495/n-496, 3206 not landed; fixed again via t-032 deadlines 16:10/16:42.
+- Check: _landed/LAYER-B055-2.json by 16:10 EST; reviewed>=5 at >=70% or review step reassigned (row 7411) by 16:42 EST; 0 duplicate lesson ids.

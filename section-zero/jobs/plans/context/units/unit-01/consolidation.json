@@ -44,14 +44,14 @@
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
    "done": 1.0,
-   "evidence": "v6: P12 redone from frame (accepted 1st wording); style drifts redone on P01-P06, P09, P10, P13 from frames only; 0 content issues; minor style notes in fresh_check_v6.md"
+   "evidence": "v7: P01 P02 P03 P05 P06 P09 P12 P13 redone from frames (changelog_v7.txt); fresh_check_v7.md pending, look issues not yet cleared"
   },
   {
    "id": "collage",
    "label": "Final pages as a real comic collage",
    "weight": 10,
-   "done": 1.0,
-   "evidence": "v6 PDF unit-01-storyboard-v6.pdf built 15:07 EST (11,288,657B), collage pages from v5 layout with P12 + 9 style panels redone; fresh_check_v6.md 10/10 CONFIRMED"
+   "done": 0.5,
+   "evidence": "v6 PDF unit-01-storyboard-v6.pdf 15:07 exists; v7 PDF NOT built yet (8 panels redone, fresh_check_v7 pending) \u2014 Reviews REV-1543 fix row UPDF-V7-PDF-1543"
   },
   {
    "id": "noema",
@@ -75,5 +75,5 @@
    "evidence": "Hadi approval = the last 1% (Hadi 15:33)"
   }
  ],
- "cover_note": "Scene = live for B001–B008: PROVEN (fragment blobs identical; HASH_PROOF.md)  ·  all times = screen clock"
+ "cover_note": "Scene = live for B001\u2013B008: PROVEN (fragment blobs identical; HASH_PROOF.md)  \u00b7  all times = screen clock"
 }
