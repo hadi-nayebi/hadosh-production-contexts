@@ -3179,3 +3179,25 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-184 | not relevant: no speech_wpm ATOM dispatched; voice_pace governs | 06:53 |
 | L-185 | applied: closures cite style/plans/beat lines on branch, no jobs/*/wt source | 06:53 |
 | L-186..L-192 | not in LESSONS.md at head 9108b1df (file ends L-185; r-083 names L-187..L-192); Applied-by owed when they land; t-014 gap-mint + stale-paste=0 applied anyway | 06:53 |
+
+## Applied-by — Noema (2026-12-12 07:00 EST, rows 6243,6244,6245,6246,6247,6248,3312,3318,3323,3324,3330,3331,3332,3333)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-175 | applied: fresh HQ n-361/r-083/t-014 + branch head 7480e27f, gap-mint order followed, producers=minted GAPCLOSE only | 07:00 |
+| L-176 | applied: cites verified exact beat/style/plans lines, counts same-scan | 07:00 |
+| L-177 | applied: no reopened-line churn; gaps_closed=7 from stamped OPEN lines only | 07:00 |
+| L-178 | applied: every CLOSED stamp names outside source (style/plans/other beat), none own-file only | 07:00 |
+| L-179 | applied: FAIL reviews to pending to pending, not laundered via other-row patch | 07:00 |
+| L-180 | applied: producers=6 cap held, minted GAPCLOSE only; gap-closed=7 streak candidate pending review | 07:00 |
+| L-181 | applied: beat files grepped for OPEN lines before minting, no missing-source gap opened | 07:00 |
+| L-182 | applied: cite-defect class checked, no src/ prefix introduced in stamps | 07:00 |
+| L-183 | not relevant: no dashboard panel moved; counts from one fresh scan head 7480e27f | 07:00 |
+| L-184 | not relevant: no speech_wpm ATOM dispatched; voice_pace governs | 07:00 |
+| L-185 | applied: closures cite arc/walk/beat lines on branch, no jobs/*/wt source | 07:00 |
+| L-186 | applied: closures stamped with outside existing source, execute row alone closes nothing | 07:00 |
+| L-187 | applied: HQ body written fresh this cycle, stale-paste=0 | 07:00 |
+| L-188 | applied: review verdicts in job front-matter status flips same commit (PASS done, FAIL pending) | 07:00 |
+| L-189 | applied: minted GAPCLOSE 6243-6248 from nearest B049+ OPEN gaps, no generic patches | 07:00 |
+| L-190 | applied: CLOSED stamps in place on original OPEN lines, no appended duplicates | 07:00 |
+| L-191 | not relevant: no STD-T section shipped; producer patches 5-6 sourced bullets each | 07:00 |
+| L-192 | applied: stamped counted OPEN lines in place; B060 line already PLAN-decided by CTX-W counted gaps_closed=0, no duplicate credit | 07:00 |
