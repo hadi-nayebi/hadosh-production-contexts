@@ -131,6 +131,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b065-void",
+      "why": "computer void background (LAYER-B065-1; context/B065.md:437 + :62, b061-065.style.md:12 dark void throughout)"
+     },
+     {
       "layer": "skel-cap-b065",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -230,6 +234,23 @@
      424.002603
     ],
     "why": "LAYER-B064-1: computer void under B064 (context/B064.md ASSETS CTX-ASSET-B064 row 'computer void background': intake Computer-void-start.png inpainted (render.py:17-19) = assets/computer/void.png, cut bg RGB (0,4,8)@422.5, MISSING under B064 (0 void keys); PICTURE composition 'dark void'; b061-065.style.md row 12 background = dark void throughout, inherits b056-060 void). Reuses asset computer-void (registered b046-050.json), same recipe as b063-void/b062-void/b061-void. time = beat B064 film [418.733228, 426.135936] - 2.133333 (node clock); starts exactly where b063-void ends (416.599895), so the B063->B064 cut stays one continuous void. grade = inverse of root grade hold key 250.17 (still active, no later key), same as b063-void."
+   },
+   {
+    "id": "b065-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [1.002004, 0, 0, 0, 0.046593, 0, 0.995124, 0, 0, 0.043387, 0, 0, 0.983961, 0, 0.069664, 0, 0, 0, 1, 0],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     424.002603,
+     430.984916
+    ],
+    "why": "LAYER-B065-1: computer void under B065 (context/B065.md:437 ASSETS row 'computer void background': intake Computer-void-start.png inpainted (render.py:17-19) = assets/computer/void.png, MISSING under B065, sat on skel-black-b061-065; B065.md:62 PICTURE composition = dark void, no axes/labels except 'house'; b061-065.style.md:12 background = dark void throughout, inherits b056-060 void). Same asset/box/grade as b061-b064-void (identical grade matrix). Node time = film - 2.133333 (root clock): B065 film 426.135936-433.118249 -> 424.002603-430.984916; abuts b064-void end 424.002603 and b066-void start 430.984916 (b066-071.json), so the void is continuous B061->B066."
    },
    {
     "id": "skel-cap-b061",
