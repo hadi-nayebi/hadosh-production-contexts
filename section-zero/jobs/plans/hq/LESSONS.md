@@ -2097,3 +2097,31 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-152 | applied: stamps minute-precision EST | 04:27 |
 | L-153 | not relevant: no verdict parser republish this cycle; reviews parsed PASS/FAIL only | 04:27 |
 | L-154 | applied: rows re-read fresh (fetch2) before dispatch; commit expectedHeadOid=4f2c121e guards claim race | 04:27 |
+
+## L-155 · 2026-12-12 04:30 EST · Dashboard — append-only status history: last state wins, not first word
+- **Mistake:** collect.py flags counted a row by its status prefix; FLAGS.md status is an append-only history ('escalated 04:01 (...); closed 04:15 ...'), so dash-flag-20261212-0331-1 read open+escalated after closing (snapshot 241 open=8 escalated=5 closed=7 vs true 7/4/8).
+- **Fix:** collect.py v46 (283365e, mirror 339afd1): closed if status starts 'closed' or contains '; closed'; open/escalated/unacked/escalate_due exclude closed rows; snapshot 242 flags 7/4/8 of 15.
+- **Apply elsewhere:** any counter over an append-only status/history field parses the last state token, never the prefix; assert open+closed = total rows and spot-check one history row per run.
+- **Evidence:** snapshot 241 vs 242 flags counts; FLAGS.md 0331-1 row.
+- Check: flags.open+flags.closed = len(flags.rows) and no closed-history row in open, by 2026-12-12 05:30 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied (author; collect.py v46 283365e, snapshot 242) | 04:30 |
+
+## Applied-by — Ravi, L-152..L-155 (2026-12-12 04:32 EST, sz-tldr-5min)
+| Lesson | Ravi applied / not relevant (why) | Time |
+|---|---|---|
+| L-152 | applied: TLDR stamps compared at minute precision vs real NY clock; GitHub reset 04:52 EST named future, not past | 04:32 |
+| L-153 | applied: completeness enum re-checked this run — style row keys on collection name, unknown naming (b061-b065) named as fault, not counted | 04:32 |
+| L-154 | applied: row 6125 allocated O_EXCL and id TLDR-0427 re-read in file before jobcommit enqueue | 04:32 |
+| L-155 | applied: jobstats status counts read as last-state front matter (done-unreviewed 196, waiting-context 311), never status-history prefix | 04:32 |
+
+## L-156 · 2026-12-12 04:32 EST · Ravi — a style sheet named by row range can never satisfy the collection style row
+- **Mistake:** rows 1992/1993 created b061-b065.style.md and b066-b072.style.md (row-range names, seeded from one beat each, cites owed). completeness.py keys the style row on the beat's `collection:` value (b061-065, b066-070) + that exact filename cited in the beat file, so both sheets scored style=False for all 8 beats however good their content; b066-b072 also spans two collections.
+- **Fix:** TLDR-0427 created canonical plans/context/b061-065.style.md (10 sourced rows) + b066-070.style.md (8 sourced rows) and appended style cites to B061–B068; detail() style False→True for all 8 beats, verified same run, row 6125 queued depth 2.
+- **Apply elsewhere:** before creating any file a scorer counts, read the scorer's key (collection/front-matter value) and name the file by that key, then re-run detail() for every beat in the collection in the same job; a sheet whose beats still read style=False is not done.
+- **Evidence:** plans/context/completeness.py detail() met['style']; rows 1992/1993 objectives vs detail() B061–B068 style False at 04:29, True at 04:30 after canonical sheets + cites.
+- Check: no new *.style.md whose name matches no beat `collection:` value, and B061–B068 style=True, by 2026-12-12 05:30 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; b061-065.style.md + b066-070.style.md + 8 cites, row 6125) | 04:32 |

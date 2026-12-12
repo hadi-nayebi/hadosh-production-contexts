@@ -1,0 +1,115 @@
+[
+ {
+  "job_id": "SKEL-FIX-B046-BLACK-HANDOFF",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6106.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "done/done: REVIEW 6106 yes",
+   "done/done: REVIEW 6106 yes (timestamp fix)"
+  ],
+  "stage": "done",
+  "status": "done",
+  "what": "REVIEW 6106 yes (status line time)",
+  "enqueued_at": 1797067913.1234
+ },
+ {
+  "job_id": "3204",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3204.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "review: effective yes",
+  "enqueued_at": 1797067941.9323475
+ },
+ {
+  "job_id": "3210",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3210.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "review: effective yes",
+  "enqueued_at": 1797067942.6565151
+ },
+ {
+  "job_id": "ATOM-B012-PULSE-SPACING",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6035.md",
+   "jobs/ctx/6126.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "execute/pending-redo: REVIEW 6035 no (redo 6126)"
+  ],
+  "stage": "execute",
+  "status": "pending-redo",
+  "what": "REVIEW 6035 no (redo 6126) time fix",
+  "enqueued_at": 1797068000.437327
+ },
+ {
+  "job_id": "TLDR-0427",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "L-156 canonical-key lesson + L-152-155 Ravi rows + NOEMA_NEXT regen",
+  "enqueued_at": 1797068026.4319706
+ },
+ {
+  "job_id": "ATOM-B046-RETIRE-SKEL-CAP",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6120.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "B046 skel caption 1.99:1 -> retired (layer/node/asset, -28 lines), spool 1797068038436",
+  "enqueued_at": 1797068051.0190814
+ },
+ {
+  "job_id": "SWEEP-0435",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv"
+  ],
+  "lines_added": 81,
+  "lines_removed": 54,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

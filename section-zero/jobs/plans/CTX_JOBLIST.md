@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 09:13 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 09:30 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -1537,7 +1537,7 @@
 | 1537 | B032 | P | pending (12:51 HQ order, P family) |
 | 1538 | B033 | P | pending (12:51 HQ order, P family) |
 | 1539 | B034 | P | done 03:48 CTX-P-B034 |
-| 1540 | B035 | P | done-partial 21:27 CTX-P-B035 |
+| 1540 | B035 | P | done 04:20 CTX-P-B035 |
 | 1541 | B036 | AUD | done 13:20 CTX-AUD-B036-ONS |
 | 1542 | B037 | AUD | done 13:32 CTX-AUD-B037 |
 | 1543 | B038 | AUD | done 19:27 CTX-AUD-B038 |
@@ -1562,22 +1562,22 @@
 | 1562 | B017 | AUD | done 03:19 CTX-AUD-B017 |
 | 1563 | B018 | AUD | done 03:19 CTX-AUD-B018 |
 | 1564 | B019 | AUD | done 03:48 CTX-AUD-B019 |
-| 1565 | B020 | AUD | done-partial 21:28 CTX-AUD-B020 |
-| 1566 | B021 | AUD | done-partial 21:28 CTX-AUD-B021 |
+| 1565 | B020 | AUD | done 04:20 CTX-AUD-B020 |
+| 1566 | B021 | AUD | done 04:20 CTX-AUD-B021 |
 | 1567 | B022 | AUD | pending (12:51 HQ order) |
-| 1568 | B023 | AUD | done-partial 21:27 CTX-AUD-B023 |
+| 1568 | B023 | AUD | done 04:20 CTX-AUD-B023 |
 | 1569 | B024 | AUD | pending (12:51 HQ order) |
-| 1570 | B025 | AUD | done-partial 21:33 CTX-AUD-B025 |
+| 1570 | B025 | AUD | done 04:20 CTX-AUD-B025 |
 | 1571 | B026 | AUD | pending (12:51 HQ order) |
-| 1572 | B027 | AUD | done-partial 21:29 CTX-AUD-B027 |
+| 1572 | B027 | AUD | done 04:16 CTX-AUD-B027 |
 | 1573 | B028 | AUD | pending (12:51 HQ order) |
-| 1574 | B029 | AUD | done-partial 21:28 CTX-AUD-B029 |
+| 1574 | B029 | AUD | done 04:16 CTX-AUD-B029 |
 | 1575 | B030 | AUD | pending (12:51 HQ order) |
-| 1576 | B031 | AUD | done-partial 21:29 CTX-AUD-B031 |
+| 1576 | B031 | AUD | done 04:16 CTX-AUD-B031 |
 | 1577 | B032 | AUD | pending (12:51 HQ order) |
 | 1578 | B033 | AUD | pending (12:51 HQ order) |
 | 1579 | B034 | AUD | pending (12:51 HQ order) |
-| 1580 | B035 | AUD | done-partial 21:31 CTX-AUD-B035 |
+| 1580 | B035 | AUD | done 04:16 CTX-AUD-B035 |
 | 1581 | B041 | AUD | done 23:04 CTX-AUD-B041 |
 | 1582 | B042 | AUD | done 23:05 CTX-AUD-B042 |
 | 1583 | B043 | AUD | done 23:08 CTX-AUD-B043 |
@@ -1586,7 +1586,7 @@
 | 1586 | B046 | AUD | done 23:12 CTX-AUD-B046 |
 | 1587 | B047 | AUD | done 23:11 CTX-AUD-B047 |
 | 1588 | B048 | AUD | done 23:24 CTX-AUD-B048 |
-| 1589 | B049 | AUD | done-partial 21:29 CTX-AUD-B049 |
+| 1589 | B049 | AUD | done 04:16 CTX-AUD-B049 |
 | 1590 | B050 | AUD | done-partial 21:31 CTX-AUD-B050 |
 | 1591 | B036 | ASSET | done 13:06 CTX-ASSET-B036-R2 |
 | 1592 | B037 | ASSET | done 13:19 CTX-ASSET-B037-R2 |
@@ -1927,15 +1927,15 @@
 | 1927 | B071 | CLK | done 02:32 CTX-CLK-B071 |
 | 1928 | B072 | CLK | done 02:42 CTX-CLK-B072 |
 | 1929 | B073 | CLK | pending (12:51 HQ order, missing row) |
-| 1930 | B074 | CLK | pending (12:51 HQ order, missing row) |
-| 1931 | B075 | CLK | pending (12:51 HQ order, missing row) |
+| 1930 | B074 | CLK | done-partial 04:12 CTX-CLK-B074 |
+| 1931 | B075 | CLK | done-partial 04:12 CTX-CLK-B075 |
 | 1932 | B075a | CLK | done-partial 03:27 CTX-CLK-B075a |
 | 1933 | B076 | CLK | done 03:06 CTX-CLK-B076 |
 | 1934 | B077 | CLK | done 03:34 CTX-CLK-B077 |
 | 1935 | B078 | CLK | done 02:58 CTX-CLK-B078 |
 | 1936 | B079 | CLK | done 02:42 CTX-CLK-B079 |
 | 1937 | B079a | CLK | done 02:58 CTX-CLK-B079a |
-| 1938 | B080 | CLK | pending 03:03 CTX-CLK-B080 |
+| 1938 | B080 | CLK | done-partial 04:12 CTX-CLK-B080 |
 | 1939 | B081 | CLK | done 03:07 CTX-CLK-B081 |
 | 1940 | B082 | CLK | done 03:07 CTX-CLK-B082 |
 | 1941 | B082a | CLK | done 03:07 CTX-CLK-B082a |
@@ -1954,18 +1954,18 @@
 | 1954 | B087 | CLK | done 03:03 CTX-CLK-B087 |
 | 1955 | B088 | CLK | done-partial 02:53 CTX-CLK-B088 |
 | 1956 | B089 | CLK | done-partial 02:53 CTX-CLK-B089 |
-| 1957 | B092 | CLK | pending (12:51 HQ order, missing row) |
-| 1958 | B092a | CLK | pending (12:51 HQ order, missing row) |
-| 1959 | B092b | CLK | pending (12:51 HQ order, missing row) |
+| 1957 | B092 | CLK | done-partial 04:12 CTX-CLK-B092 |
+| 1958 | B092a | CLK | done-partial 04:12 CTX-CLK-B092a |
+| 1959 | B092b | CLK | done-partial 04:12 CTX-CLK-B092b |
 | 1960 | B093 | CLK | done 03:06 CTX-CLK-B093 |
-| 1961 | B094 | CLK | pending (12:51 HQ order, missing row) |
+| 1961 | B094 | CLK | done-partial 04:12 CTX-CLK-B094 |
 | 1962 | B094a | CLK | done 03:06 CTX-CLK-B094a |
-| 1963 | B094b | CLK | pending (12:51 HQ order, missing row) |
+| 1963 | B094b | CLK | done-partial 04:17 CTX-CLK-B094b |
 | 1964 | B094c | CLK | pending (12:51 HQ order, missing row) |
 | 1965 | B094d | CLK | pending (12:51 HQ order, missing row) |
-| 1966 | B094e | CLK | pending (12:51 HQ order, missing row) |
+| 1966 | B094e | CLK | done-partial 04:17 CTX-CLK-B094e |
 | 1967 | B094f | CLK | pending (12:51 HQ order, missing row) |
-| 1968 | B094g | CLK | pending (12:51 HQ order, missing row) |
+| 1968 | B094g | CLK | done-partial 04:22 CTX-CLK-B094g |
 | 1969 | B094h | CLK | pending (12:51 HQ order, missing row) |
 | 1970 | B094i | CLK | done 03:06 CTX-CLK-B094i |
 | 1971 | B094j | CLK | done 03:06 CTX-CLK-B094j |
@@ -2160,8 +2160,8 @@
 | 2166 | B026 | STD | done 03:18 STD-B026 |
 | 2167 | B027 | STD | done 03:46 STD-B027 |
 | 2168 | B028 | STD | done 03:48 STD-B028 |
-| 2169 | B029 | STD | pending 15:26 STD-B029 |
-| 2170 | B030 | STD | pending 15:26 STD-B030 |
+| 2169 | B029 | STD | done 04:15 STD-B029 |
+| 2170 | B030 | STD | done 04:15 STD-B030 |
 | 2171 | B031 | STD | pending 15:26 STD-B031 |
 | 2172 | B032 | STD | pending 15:26 STD-B032 |
 | 2173 | B033 | STD | pending 15:26 STD-B033 |
@@ -3395,7 +3395,7 @@
 | 4060 | B104 | W | done-skip 02:58 N-301-R |
 | 4061 | B107 | W | done 03:33 N-304-R |
 | 4062 | B110 | W | pending 20:22 N-307-R |
-| 4063 | B050 | CODE | pending 03:42 N-310-R |
+| 4063 | B050 | CODE | done-partial 04:12 N-310-R |
 | 4064 | ALL-REDO | LAYERED | done 23:26 LANE-D-REDO |
 | 5000 | B040 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B040-2 (camera) waits on an OPEN gap in plans/context/B040.md. Read the OPEN lines about camera for B040, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (camera): … — src: … — pass: CTX-GAP-B040-camera` line in ## STATE, or a `NEEDS HADI (camera): <one question>` line if it truly is the leading edge. Done when no OPEN line touches camera for B040; rail_scan.py then resumes ATOM-B040-2. |
 | 5001 | B040 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B040-3 (space) waits on an OPEN gap in plans/context/B040.md. Read the OPEN lines about space for B040, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B040-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B040; rail_scan.py then resumes ATOM-B040-3. |
@@ -3417,9 +3417,9 @@
 | 5017 | B049 | GAP | done 04:07 CTX-GAP-B049-camera |
 | 5018 | B049 | GAP | done 04:07 CTX-GAP-B049-space |
 | 5019 | B053 | GAP | done 03:52 CTX-GAP-B053-space |
-| 5020 | B071 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B071-1 (space) waits on an OPEN gap in plans/context/B071.md. Read the OPEN lines about space for B071, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B071-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B071; rail_scan.py then resumes ATOM-B071-1. |
+| 5020 | B071 | GAP | done 04:22 CTX-GAP-B071-space |
 | 5021 | B072 | GAP | done 03:22 CTX-GAP-B072-space |
-| 5022 | B073 | GAP | done-partial 04:03 CTX-GAP-B073-text |
+| 5022 | B073 | GAP | done 04:22 CTX-GAP-B073-text |
 | 5023 | B075a | GAP | done 03:34 CTX-GAP-B075a-space |
 | 5024 | B078 | GAP | done 03:22 CTX-GAP-B078-space |
 | 5025 | B079 | GAP | done 03:25 CTX-GAP-B079-space |
@@ -3427,7 +3427,7 @@
 | 5027 | B080 | GAP | done 03:25 CTX-GAP-B080-space |
 | 5028 | B081 | GAP | done 03:27 CTX-GAP-B081-text |
 | 5029 | B082d | GAP | done 04:03 CTX-GAP-B082d-space |
-| 5030 | B083 | GAP | done-partial 04:03 CTX-GAP-B083-text |
+| 5030 | B083 | GAP | done 04:22 CTX-GAP-B083-text |
 | 5031 | B085 | GAP | done 03:27 CTX-GAP-B085-text |
 | 5032 | B088 | GAP | done 03:32 CTX-GAP-B088-space |
 | 5033 | B094a | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B094a-1 (space) waits on an OPEN gap in plans/context/B094a.md. Read the OPEN lines about space for B094a, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B094a-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B094a; rail_scan.py then resumes ATOM-B094a-1. |
@@ -3518,25 +3518,25 @@
 | 5180 | B056 | TX | done 22:09 TX-B056 |
 | 5181 | B057 | TX | done 04:01 TX-B057 |
 | 5182 | B058 | TX | done 22:03 TX-B058 |
-| 5183 | B059 | TX | done-partial 04:03 TX-B059 |
+| 5183 | B059 | TX | pending 04:17 TX-B059 |
 | 5184 | B060 | TX | done 22:03 TX-B060 |
 | 5185 | B061 | TX | done 03:47 TX-B061 |
 | 5186 | B062 | TX | done 22:04 TX-B062 |
-| 5187 | B063 | TX | pending 03:57 TX-B063 |
+| 5187 | B063 | TX | done 04:27 TX-B063 |
 | 5188 | B064 | TX | done 22:04 TX-B064 |
-| 5189 | B065 | TX | done-partial 01:05 TX-B065 |
+| 5189 | B065 | TX | pending 04:17 TX-B065 |
 | 5190 | B066 | TX | done 22:07 TX-B066 |
-| 5191 | B067 | TX | done-partial 22:05 TX-B067 |
+| 5191 | B067 | TX | pending 04:17 TX-B067 |
 | 5192 | B068 | TX | done 22:08 TX-B068 |
-| 5193 | B071 | TX | done-partial 22:05 TX-B071 |
+| 5193 | B071 | TX | done 04:12 TX-B071 |
 | 5194 | B072 | TX | done 22:05 TX-B072 |
-| 5195 | B073 | TX | done-partial 22:05 TX-B073 |
+| 5195 | B073 | TX | done 04:17 TX-B073 |
 | 5196 | B074 | TX | done 22:18 TX-B074 |
-| 5197 | B075 | TX | done-partial 22:05 TX-B075 |
+| 5197 | B075 | TX | pending 04:17 TX-B075 |
 | 5198 | B075a | TX | done 22:18 TX-B075a |
-| 5199 | B076 | TX | done-partial 22:05 TX-B076 |
+| 5199 | B076 | TX | pending 04:27 TX-B076 |
 | 5200 | B077 | TX | done 22:18 TX-B077 (reviewed effective yes; see review block in front matter) |
-| 5201 | B078 | TX | done-partial 22:05 TX-B078 |
+| 5201 | B078 | TX | pending 04:27 TX-B078 |
 | 5202 | B079 | TX | done 22:18 TX-B079 |
 | 5203 | B079a | TX | done-partial 22:05 TX-B079a |
 | 5204 | B080 | TX | done 22:19 TX-B080 |
@@ -3580,7 +3580,7 @@
 | 5242 | B099 | TX | done 22:27 TX-B099 |
 | 5243 | B102 | TX | done-partial 22:05 TX-B102 |
 | 5244 | B105 | TX | done 22:28 TX-B105 |
-| 5245 | B106 | TX | pending 2026-12-11 21:13 TX-B106 (TX-SETUP, Hadi 21:10 "Improve the transcript. Those are also atomic jobs.") |
+| 5245 | B106 | TX | done-partial 04:12 TX-B106 |
 | 5246 | B107 | TX | done 22:27 TX-B107 |
 | 5247 | B108 | TX | done 00:17 TX-B108 |
 | 5248 | B109 | TX | done-partial 03:37 TX-B109 |
@@ -3660,10 +3660,10 @@
 | 5353 | B094 | SKEL-FIX | pending 22:05 SKEL-FIX-B094 |
 | 5354 | B094d | SKEL-FIX | pending 22:05 SKEL-FIX-B094d |
 | 5355 | B094e | SKEL-FIX | pending 22:05 SKEL-FIX-B094e |
-| 5356 | B094f | SKEL-FIX | pending 22:05 SKEL-FIX-B094f |
-| 5357 | B094g | SKEL-FIX | pending 22:05 SKEL-FIX-B094g |
+| 5356 | B094f | SKEL-FIX | duplicate-done 22:05 SKEL-FIX-B094f |
+| 5357 | B094g | SKEL-FIX | duplicate-done 22:05 SKEL-FIX-B094g |
 | 5358 | B097 | SKEL-FIX | done 02:27 SKEL-FIX-B097 |
-| 5359 | B097a | SKEL-FIX | pending 22:05 SKEL-FIX-B097a |
+| 5359 | B097a | SKEL-FIX | duplicate-done 22:05 SKEL-FIX-B097a |
 | 5360 | B107 | SKEL-FIX | pending 22:05 SKEL-FIX-B107 |
 | 5361 | B108 | SKEL-FIX | pending 22:05 SKEL-FIX-B108 |
 | 5362 | B109 | SKEL-FIX | pending 22:05 SKEL-FIX-B109 |
@@ -4022,12 +4022,12 @@
 | 5716 | B094c | REVIEW | done 00:43 REVIEW-SKEL-B094c |
 | 5717 | B099 | SKEL-FIX | done 02:18 SKEL-FIX-B099 |
 | 5718 | B094d | REVIEW | done 00:43 REVIEW-SKEL-B094d |
-| 5719 | B094j | SKEL-FIX | pending 00:41 SKEL-FIX-B094j |
+| 5719 | B094j | SKEL-FIX | duplicate-done 00:41 SKEL-FIX-B094j |
 | 5720 | B093 | REVIEW | done 00:43 REVIEW-SKEL-B093 |
 | 5721 | B094e | REVIEW | done 00:44 REVIEW-SKEL-B094e |
 | 5722 | B094a | REVIEW | done 00:43 REVIEW-SKEL-B094a |
 | 5723 | B094b | REVIEW | done 00:43 REVIEW-SKEL-B094b |
-| 5724 | B094h | SKEL-FIX | pending 00:42 SKEL-FIX-B094h |
+| 5724 | B094h | SKEL-FIX | duplicate-done 00:42 SKEL-FIX-B094h |
 | 5725 | B092b | REVIEW | done 00:44 REVIEW-SKEL-B092b |
 | 5726 | B094 | REVIEW | done 00:44 REVIEW-SKEL-B094 |
 | 5727 | B092a | REVIEW | done 00:44 REVIEW-SKEL-B092a |
@@ -4196,7 +4196,7 @@
 | 5890 | B049 | GAPCLOSE | done-partial 1 EST GAPCLOSE-B049-CTXREV |
 | 5891 | B050 | GAPCLOSE | done-partial 9 EST GAPCLOSE-B050-CTXREV |
 | 5892 | B051 | GAPCLOSE | done-partial 9 EST GAPCLOSE-B051-CTXREV |
-| 5893 | B021 | ATOM | pending 01:44 ATOM-GAP-B021 |
+| 5893 | B021 | ATOM | RUNNING 04:25 ATOM-GAP-B021 |
 | 5894 | B022 | ATOM | pending 01:44 ATOM-DENSITY-B022 |
 | 5895 | B051 | RECIPE-HADI | pending 9 EST RECIPE-HADI-B051-RECALL |
 | 5896 | B021 | ATOM | pending 01:48 ATOM-CAPTION-B021 |
@@ -4253,7 +4253,7 @@
 | 5947 | B073 | REVIEW | done 02:12 REVIEW-SKEL-FIX-B073: effective yes for row 5326 SKEL-FIX-B073 (pace 5.31 syl/s, words match, real TTS synthesis not stretch, gaps 0.650/0.596x4 <=0.8, B076 unchanged, alt-b074 re-pinned, validator 0 errors, spool!=base 3/3). Review block in jobs/ctx/5326.md. |
 | 5948 | B041-B044 | GAPCLOSE | done-partial 02:16 TLDR-0212 |
 | 5949 | B088 | SKEL-FIX | done 04:16 SKEL-FIX-B088-B092-SHIFT |
-| 5950 | B094j | SKEL-FIX | claimed 04:08 SKEL-FIX-B094J-GAPS |
+| 5950 | B094j | SKEL-FIX | done 04:19 SKEL-FIX-B094J-GAPS |
 | 5951 | B056 | VERIFY-ATOM | pending 02:23 VERIFY-ATOM for ATOM-B056-1-X (spool 1797060221499-ATOM-B056-1-X, b056-060.json sha 9957f573 base eb85ac61, void.png sha 7dcfe2c1): once landed, validator 0 errors on the landed staging root; read back node b056-void time == [360.518062, 367.374687] (or +0.779667 if row 5931 B046+ shift has landed and moved it with the fragment — state which clock) and assets["computer-void"].sha256 == sha256(system/scenes/assets/computer/void.png) == afc5c7a8; 390 px stills at film 365.0 (void, caption readable, no centre dot, corner px approx (2,6,8) +/-4, not pure 0) and 370.5 (B057 still black = node ends on time; shift both still times if 5931 landed); identity render pair framemd5 equal at 365.0. ALSO check the duplicate-registration hazard flagged in 5942: b046-050 (ATOM-B050-2-X) and b056-060 both register assets["computer-void"] and scene_include.expand raises '"computer-void" is defined twice' when both fragments are present — if the landed root fails to load, file the fix row (register once) instead of marking effective. Zero GitHub calls, nothing live. |
 | 5952 | B056 | EXEC-ATOM | done 02:32 ATOM-VOID-REGISTER-ONCE |
 | 5953 | B041 | GAPCLOSE | reviewed-ineffective 03:30 TLDR-0227 |
@@ -4322,12 +4322,12 @@
 | 6032 | B071 | GAPCLOSE | done 04:01 GAPCLOSE-B071-0345 |
 | 6033 | B075 | GAPCLOSE | done-partial 03:48 GAPCLOSE-B075-0345 |
 | 6034 | B071 | GAPCLOSE | duplicate-done 03:52 GAPCLOSE-B071-0345 |
-| 6035 | B012 | ATOM | pending 2026-12-12 03:52 ATOM-B012-PULSE-SPACING (Stage 1b breach feed) |
-| 6036 | B007 | ATOM | pending 2026-12-12 03:52 ATOM-B007-SYNC-107MS (Stage 1b breach feed) |
-| 6037 | B005 | ATOM | pending 2026-12-12 03:52 ATOM-B005-VOICE-PACE (Stage 1b breach feed) |
-| 6038 | B078,B087,B095 | SKEL-FIX | claimed 04:06 SKEL-FIX-MUSIC-CUE-B078-B087-B095 |
+| 6035 | B012 | ATOM | done-partial 04:45 ATOM-B012-PULSE-SPACING |
+| 6036 | B007 | ATOM | RUNNING 04:26 ATOM-B007-SYNC-107MS |
+| 6037 | B005 | ATOM | blocked-asset 04:40 ATOM-B005-VOICE-PACE |
+| 6038 | B078,B087,B095 | SKEL-FIX | done 04:30 SKEL-FIX-MUSIC-CUE-B078-B087-B095 |
 | 6039 | B046 | GAPCLOSE | done 04:14 GAPCLOSE-B046-0313-R |
-| 6040 | B086c-B087 | SKEL-FIX | done-partial 04:12 SKEL-FIX-B086c-B087-GAPS |
+| 6040 | B086c-B087 | SKEL-FIX | done 04:14 SKEL-FIX-B086c-B087-GAPS |
 | 6041 | B045 | ATOM | done 04:20 ATOM-B045-RETIRE-SKEL-CAP |
 | 6042 | B051 | GAPCLOSE | done-partial 04:05 TLDR-0357 |
 | 6043 | B036,B086 | SKEL-FIX | pending 04:01 SKEL-FIX-MUSIC-JOIN-LEVELS |
@@ -4338,9 +4338,24 @@
 | 6102 | B074 | PLAN | pending 03:59 PLAN-B074-executable |
 | 6103 | B092 | VERIFY | pending 03:59 VERIFY-B092-plan |
 | 6104 | B107 | CONDENSE | pending 03:59 CONDENSE-B107-lessons |
-| 6105 | B092-B094d | SKEL-FIX | pending 04:02 SKEL-FIX-B092-B094D-SUBGAPS |
-| 6106 | B046 | SKEL-FIX | claimed 04:04 SKEL-FIX-B046-BLACK-HANDOFF |
+| 6105 | B092-B094d | SKEL-FIX | done 04:31 SKEL-FIX-B092-B094D-SUBGAPS |
+| 6106 | B046 | SKEL-FIX | done-partial 04:20 SKEL-FIX-B046-BLACK-HANDOFF |
 | 6107 | ALL | TOOLS | done 04:09 CONVERGE-0405 |
-| 6108 | B042 | XCHK | claimed 04:15 XCHK-5663-GAPCLOSE-B042 |
-| 6109 | B042 | XCHK | pending 04:12 XCHK-5166-TX-B042 |
-| 6110 | B065 | GAPCLOSE | pending 04:13 MANIFESTO-0400-R |
+| 6108 | B042 | XCHK | done 04:14 XCHK-5663-GAPCLOSE-B042 |
+| 6109 | B042 | XCHK | done 04:17 XCHK-5166-TX-B042 |
+| 6110 | B065 | GAPCLOSE | done 04:22 MANIFESTO-0400-R |
+| 6111 | B042 | GAPCLOSE | pending 04:14 GAPCLOSE-B042-R |
+| 6112 | ALL | CTXREV | done 04:19 CTXREV-0413 |
+| 6113 | B043 | GAPCLOSE | done-partial 04:17 GAPCLOSE-B043-B044-0413 |
+| 6114 | B071 | GAPCLOSE | done-partial 04:17 GAPCLOSE-B071-B075-0413 |
+| 6115 | B078 | GAPCLOSE | done-partial 04:17 GAPCLOSE-B078-B052-0413 |
+| 6116 | B054 | GAPCLOSE | done-partial 04:20 TLDR-0412 |
+| 6117 | B095 | SKEL-FIX | pending 04:18 SKEL-FIX-MUSIC-CUE-TAILJOIN-B095 |
+| 6118 | B029 | ATOM | pending 04:17 ATOM-B029-DENSITY (from STD-B029 row 2169, std.pacing.density BREACH) |
+| 6119 | B030 | ATOM | pending 04:17 ATOM-B030-DENSITY (from STD-B030 row 2170, std.pacing.density BREACH) |
+| 6120 | B046 | ATOM | RUNNING 04:17 ATOM-B046-RETIRE-SKEL-CAP |
+| 6121 | B029-B030 | LEARN | done 04:19 LEARN-0419: std_compact verdict WATCH fix + alias map, STD.md canonical line, BREACHES.md regenerated (166), UPTAKE.md 04:18 row, LESSONS L-153 taught + L-146..152 applied, HQ learning-20261212-0419 + lesson-L-153. |
+| 6122 | B094e | SKEL-FIX | RUNNING 04:28 SKEL-FIX-B094E-B097A-SUBGAPS |
+| 6123 | B065 | SKEL-FIX | pending 04:26 SKEL-FIX-B065-CAPTION-END |
+| 6124 | B013 | ATOM | pending 04:29 ATOM-B013-B015-PULSE-RETIME |
+| 6125 | B061-B068 | GAPCLOSE | done-partial 04:27 TLDR-0427 |
