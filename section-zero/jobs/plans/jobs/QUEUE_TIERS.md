@@ -1,15 +1,15 @@
-# QUEUE_TIERS — generated 2026-12-11 21:14 EST by context/queue_tiers.py (do not hand-edit; regenerate each run)
+# QUEUE_TIERS — generated 2026-12-11 21:17 EST by context/queue_tiers.py (do not hand-edit; regenerate each run)
 
 Slots shared (Hadi 20:07): vertical B036–B040 ≥2 · T0/T1 build ≥2 · TX transcript ≥1 (Hadi 21:10) · T2 recipe ≥1 · T4 OBSERVE fills the rest. Claim the oldest row in a tier first.
 
 | tier | what | open | pending | waiting-context | claimed/running | ravi | noema |
 |---|---|---|---|---|---|---|---|
-| T0 | SKEL — blank beat units (film grows) | 101 | 101 | 0 | 0 | 101 | 0 |
+| T0 | SKEL — blank beat units (film grows) | 16 | 16 | 0 | 0 | 16 | 0 |
 | T1 | ATOM/LAYER/TX — build from existing context (TX = transcript line atoms, playbooks/TX.md, ≥1 slot) | 608 | 234 | 374 | 0 | 410 | 198 |
-| T2 | RECIPE — rows closing plan-ready | 189 | 189 | 0 | 0 | 100 | 89 |
+| T2 | RECIPE — rows closing plan-ready | 185 | 185 | 0 | 0 | 96 | 89 |
 | T3 | vertical PLAN/EXECUTE/VERIFY | 142 | 141 | 0 | 1 | 142 | 0 |
-| T4 | breadth OBSERVE | 693 | 691 | 0 | 2 | 278 | 415 |
-| all | | 1733 | | | | | |
+| T4 | breadth OBSERVE | 690 | 679 | 0 | 11 | 275 | 415 |
+| all | | 1641 | | | | | |
 
 waiting-context = PLAN-ATOM/LAYER rows short of context (waiting_for: names the row/gap); context/rail_scan.py resumes them each cycle when it lands.
 
@@ -17,66 +17,22 @@ waiting-context = PLAN-ATOM/LAYER rows short of context (waiting_for: names the 
 
 | row | id | beat | status | owner |
 |---|---|---|---|---|
-| 3114 | SKEL-B040 | B040 | pending | ravi |
-| 3120 | SKEL-B041 | B041 | pending | ravi |
-| 3126 | SKEL-B042 | B042 | pending | ravi |
-| 3132 | SKEL-B043 | B043 | pending | ravi |
-| 3138 | SKEL-B044 | B044 | pending | ravi |
-| 3144 | SKEL-B045 | B045 | pending | ravi |
-| 3150 | SKEL-B046 | B046 | pending | ravi |
-| 3156 | SKEL-B047 | B047 | pending | ravi |
-| 3162 | SKEL-B048 | B048 | pending | ravi |
-| 3168 | SKEL-B049 | B049 | pending | ravi |
-| 3174 | SKEL-B050 | B050 | pending | ravi |
-| 3180 | SKEL-B051 | B051 | pending | ravi |
-| 3186 | SKEL-B052 | B052 | pending | ravi |
-| 3192 | SKEL-B053 | B053 | pending | ravi |
-| 3198 | SKEL-B054 | B054 | pending | ravi |
-| 3204 | SKEL-B055 | B055 | pending | ravi |
-| 3210 | SKEL-B056 | B056 | pending | ravi |
-| 3216 | SKEL-B057 | B057 | pending | ravi |
-| 3222 | SKEL-B058 | B058 | pending | ravi |
-| 3228 | SKEL-B059 | B059 | pending | ravi |
-| 3234 | SKEL-B060 | B060 | pending | ravi |
-| 3240 | SKEL-B061 | B061 | pending | ravi |
-| 3246 | SKEL-B062 | B062 | pending | ravi |
-| 3252 | SKEL-B063 | B063 | pending | ravi |
-| 3258 | SKEL-B064 | B064 | pending | ravi |
-| 3264 | SKEL-B065 | B065 | pending | ravi |
-| 3270 | SKEL-B066 | B066 | pending | ravi |
-| 3276 | SKEL-B067 | B067 | pending | ravi |
-| 3282 | SKEL-B068 | B068 | pending | ravi |
-| 3288 | SKEL-B071 | B071 | pending | ravi |
-| 3294 | SKEL-B072 | B072 | pending | ravi |
-| 3300 | SKEL-B073 | B073 | pending | ravi |
-| 3306 | SKEL-B074 | B074 | pending | ravi |
-| 3312 | SKEL-B075 | B075 | pending | ravi |
-| 3318 | SKEL-B075a | B075a | pending | ravi |
-| 3324 | SKEL-B076 | B076 | pending | ravi |
-| 3330 | SKEL-B077 | B077 | pending | ravi |
-| 3336 | SKEL-B078 | B078 | pending | ravi |
-| 3342 | SKEL-B079 | B079 | pending | ravi |
-| 3348 | SKEL-B079a | B079a | pending | ravi |
-| 3354 | SKEL-B080 | B080 | pending | ravi |
-| 3360 | SKEL-B081 | B081 | pending | ravi |
-| 3366 | SKEL-B082 | B082 | pending | ravi |
-| 3372 | SKEL-B082a | B082a | pending | ravi |
-| 3378 | SKEL-B082b | B082b | pending | ravi |
-| 3384 | SKEL-B082c | B082c | pending | ravi |
-| 3390 | SKEL-B082d | B082d | pending | ravi |
-| 3396 | SKEL-B083 | B083 | pending | ravi |
-| 3402 | SKEL-B084 | B084 | pending | ravi |
-| 3408 | SKEL-B085 | B085 | pending | ravi |
-| 3414 | SKEL-B086 | B086 | pending | ravi |
-| 3420 | SKEL-B086a | B086a | pending | ravi |
-| 3426 | SKEL-B086b | B086b | pending | ravi |
-| 3432 | SKEL-B086c | B086c | pending | ravi |
-| 3438 | SKEL-B086d | B086d | pending | ravi |
-| 3444 | SKEL-B086e | B086e | pending | ravi |
-| 3450 | SKEL-B087 | B087 | pending | ravi |
-| 3456 | SKEL-B088 | B088 | pending | ravi |
-| 3462 | SKEL-B089 | B089 | pending | ravi |
-| 3468 | SKEL-B092 | B092 | pending | ravi |
+| 5104 | VERIFY-SKEL-b040-045 | SKEL-b040-045 | pending | ravi |
+| 5105 | VERIFY-SKEL-b046-050 | SKEL-b046-050 | pending | ravi |
+| 5106 | VERIFY-SKEL-b051-055 | SKEL-b051-055 | pending | ravi |
+| 5107 | VERIFY-SKEL-b056-060 | SKEL-b056-060 | pending | ravi |
+| 5108 | VERIFY-SKEL-b061-065 | SKEL-b061-065 | pending | ravi |
+| 5109 | VERIFY-SKEL-b066-071 | SKEL-b066-071 | pending | ravi |
+| 5110 | VERIFY-SKEL-b072-075a | SKEL-b072-075a | pending | ravi |
+| 5111 | VERIFY-SKEL-b076-080 | SKEL-b076-080 | pending | ravi |
+| 5112 | VERIFY-SKEL-b081-082d | SKEL-b081-082d | pending | ravi |
+| 5113 | VERIFY-SKEL-b083-086a | SKEL-b083-086a | pending | ravi |
+| 5114 | VERIFY-SKEL-b086b-087 | SKEL-b086b-087 | pending | ravi |
+| 5115 | VERIFY-SKEL-b088-092b | SKEL-b088-092b | pending | ravi |
+| 5116 | VERIFY-SKEL-b093-094d | SKEL-b093-094d | pending | ravi |
+| 5117 | VERIFY-SKEL-b094e-094j | SKEL-b094e-094j | pending | ravi |
+| 5118 | VERIFY-SKEL-b095-099 | SKEL-b095-099 | pending | ravi |
+| 5119 | VERIFY-SKEL-b102-109 | SKEL-b102-109 | pending | ravi |
 
 ## T1 — ATOM/LAYER/TX — build from existing context (TX = transcript line atoms, playbooks/TX.md, ≥1 slot) (first 60 by row)
 
@@ -279,4 +235,4 @@ open 124 · pending 124 · ravi 62 · noema 62 · next: 5125 TX-B001, 5126 TX-B0
 
 ## T4 by family
 
-ASSET 122 · HAND 121 · CLK 109 · C 61 · W 51 · AUD 46 · P 35 · L 35 · STD 28 · STYLE 21 · STD-T 17 · RES 11 · DOC 8 · REVIEW 8 · H 7 · CODE 5 · S 4 · TOOLS 3 · CPT 1
+ASSET 122 · HAND 121 · CLK 109 · C 58 · W 51 · AUD 46 · P 35 · L 35 · STD 28 · STYLE 21 · STD-T 17 · RES 11 · DOC 8 · REVIEW 8 · H 7 · CODE 5 · S 4 · TOOLS 3 · CPT 1
