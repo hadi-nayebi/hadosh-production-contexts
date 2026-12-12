@@ -1036,3 +1036,6 @@ Evidence: jobstats growth.done_but_no_growth 197 → 13 at 01:41.
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Dashboard | applied (author; collect.py) | 01:51 |
+
+## L-068
+HAND1795-1807 review FAIL effective 0/9 (9 different workers, sampled 5 each): zero ## HANDOFF sections in any beat B081-B086d, single-line DOC restatements dup3-5, gaps_closed0 all, 1807 empty pending body marked done-unreviewed, 1800 thirteen/TX claim unsupported. HAND counts only with HANDOFF rows in both beat files + named edge gap closed. Direct-token only, never connector push_files/Allow card.
