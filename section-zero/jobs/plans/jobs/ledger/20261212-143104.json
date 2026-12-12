@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "GAPCLOSE-1313-A",
+  "author": "ravi",
+  "files": [
+   "context/B088.md",
+   "jobs/ctx/6968.md"
+  ],
+  "lines_added": 67,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B088.md": [
+    112815,
+    119689
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review GAPCLOSE-1313-A (REV-1413)",
+  "enqueued_at": 1797103472.3350577
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-142927.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch f773f67 ledger (1 jobs)",
+  "enqueued_at": 1797103767.3584216
+ },
+ {
+  "job_id": "SYNC-MERGE-1430",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3271.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
