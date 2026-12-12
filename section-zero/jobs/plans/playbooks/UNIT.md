@@ -76,3 +76,6 @@ A unit = one talking point + its beats + its variants/alternatives: plans/contex
 
 ## Capacity
 Approved units: APPLY/VERIFY ≤1 slot until first rows reviewed effective (Unit 1: rows 7168–7208 released 18:26). Unit N+1 creation rows run at T2 while unit N iterates. APPLY/VERIFY of approved units hold at most 1 slot (learning share) until their first rows prove effective in review. ALT rows only fill idle slots (T4).
+
+## TRANSCRIPT FIRST (Hadi 2026-12-12 18:52)
+Unit consolidation order: (1) the full unit transcript read straight through, exactly as spoken in the video (every beat, every sentence, from the live/staging JSON `written.narration`, plus A/B wording variants listed separately), no notes or visual talk; consolidate it with Hadi until all prose is there; (2) only then add the visual layer.

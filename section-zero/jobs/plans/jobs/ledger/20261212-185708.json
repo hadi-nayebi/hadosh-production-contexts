@@ -1,0 +1,157 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-185337.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 1c0346b ledger (1 jobs)",
+  "enqueued_at": 1797119617.1376593
+ },
+ {
+  "job_id": "GAPCLOSE-B092-1830",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-GAPCLOSE-B092-1830.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-GAPCLOSE-B092-1830.md": [
+    0,
+    493
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review GAPCLOSE-B092-1830 (REV-1843)",
+  "enqueued_at": 1797119623.9288714
+ },
+ {
+  "job_id": "GAPCLOSE-B095-1830",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-GAPCLOSE-B095-1830.md",
+   "jobs/ctx/8406.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-GAPCLOSE-B095-1830.md": [
+    0,
+    452
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review GAPCLOSE-B095-1830 (REV-1843)",
+  "enqueued_at": 1797119661.8527186
+ },
+ {
+  "job_id": "LEARN-UNBLOCK-5969",
+  "author": "ravi",
+  "files": [
+   "context/B023.md",
+   "jobs/ctx/8740.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B023.md": [
+    20437,
+    20252
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B023 caption_time withdrawn, longest cue 4.648s, review yes",
+  "enqueued_at": 1797119689.8760395
+ },
+ {
+  "job_id": "LEARN-UNBLOCK-6010",
+  "author": "ravi",
+  "files": [
+   "context/B025.md",
+   "jobs/ctx/8741.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B025.md": [
+    17715,
+    17358
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B025 caption_time withdrawn, max cue 4.443s, review yes",
+  "enqueued_at": 1797119692.1407058
+ },
+ {
+  "job_id": "GAPCLOSE-B093-1840",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-GAPCLOSE-B093-1840.md",
+   "jobs/ctx/8407.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-GAPCLOSE-B093-1840.md": [
+    0,
+    422
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review GAPCLOSE-B093-1840 (REV-1843)",
+  "enqueued_at": 1797119699.9479625
+ },
+ {
+  "job_id": "SYNC-MERGE-1856",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3571.md",
+   "jobs/ctx/3577.md",
+   "jobs/ctx/3583.md",
+   "jobs/ctx/8062.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1857",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "knowledge/UPTAKE.md",
+   "playbooks/UNIT.md"
+  ],
+  "lines_added": 89,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

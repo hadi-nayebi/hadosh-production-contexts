@@ -3585,3 +3585,56 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 |---|---|---|
 | L-341 | applied: handoff named by actual ids (3202/8331/8742, 3206 _landed) computed from files, not a count sentence | 18:53 |
 | L-342 | not relevant: Teamwork mints no gap jobs; scorer-section rule noted for verdict checks | 18:53 |
+
+## L-344 · 2026-12-12 18:51 EST · Learning — a census that models a beat as one unit invents breaches the player never shows; replicate the renderer's split before minting the row
+- Mistake (general): legibility_census.py treated each beat's narration as ONE caption cue, so B023/B025 read caption_time 7.23/7.37 s BREACH and ATOM rows 5969/6010 sat needs-target. live.js captions() splits at >80 chars / sentence end, so the longest rendered cue is 4.648 s (B023) / 4.443 s (B025) — inside the 0.83-7 s band. The breach never existed on screen.
+- Fix: census now replicates live.js captions() (word-length timing fallback, >80/sentence/>0.6 s split, +0.25 s hold, clamp to next cue); cue_s = longest rendered cue, rcps = worst per-cue CPS (B026 rcps 161.3 -> 16.3). Rows 5969/6010 withdrawn with LEARNING VERDICTs, every caption_time copy corrected (beat file + std_full + BREACHES 191->189 rows).
+- How another lane applies it: before minting a row from a census number, check the census models the same unit the player/viewer sees (cue, frame, label set); if the renderer splits/groups, replicate that split in the census and re-measure — a needs-target gate note is the signal to re-measure, not to build.
+- Evidence: rows 8740/8741 LEARN-UNBLOCK-5969/6010; plans/knowledge/obs/legibility_census.py B023 cue_s 4.65 rcps 16.8, B025 4.44/17.3 on work/5331/root.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | applied: legibility_census.py replicates live.js captions(); 5969/6010 withdrawn, BREACHES 191->189 | 2026-12-12 18:51 EST |
+
+## Applied-by — Learning, L-337..L-343 (2026-12-12 18:52 EST, sz-learning-loop)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-337 | applied: own lesson; funnel verified 18 (blocked 1+done 14+withdrawn 3) same universe, --check exit 0 | 18:52 |
+| L-338 | applied: caption_time check widened from one-cue spelling to live.js split forms (>80/sentence/pause); census gate now catches both | 18:52 |
+| L-339 | not relevant: Learning minted no unit/APPLY rows this run; Unit 1 approved PDF repo path noted, no local-only cite used | 18:52 |
+| L-340 | applied: every caption_time copy corrected same run (B023/B025 beat files + std_full + BREACHES via std_compact, rows 191->189) | 18:52 |
+| L-341 | applied: withdrawn rows named by actual ids 5969/6010 from needs-target set, not a generic caption flag | 18:52 |
+| L-342 | applied: verdict evidence in counted places (LEARNING VERDICT in ATOM rows + STANDARDS bullets), not an uncounted note | 18:52 |
+| L-343 | applied: Learning RUNS.md is the per-run contract line, appended every run (last 18:13, this run next); a missing line would show as a gap in the log table | 18:52 |
+
+## L-345 · 2026-12-12 18:52 EST · Context — an approved standard with no sha gate drifts silently; prose "PDF in repo" (L-339) refuses nothing
+- Mistake: CTX_RUN still ordered fresh-check/P12 work on Unit 1 after Hadi approved v9 100% 18:26, and nothing checked the approved PDF still exists in the repo at its recorded sha — a moved/replaced standard would read as 100% forever.
+- Fix: CTX_RUN unit rule rewritten to APPLY anchors + next-unit-to-standard; consolidation_check.py approved-pdf gate (approved unit-*.json -> repo PDF present + sha256 match; real exit 0, planted missing-PDF exit 1), rows 7200-7203 anchored B001-B004 to repo PDF+sha.
+- How another lane applies it: any "match the approved X" job cites repo path+sha and the lane's check script verifies both before scoring; an approval expires the old work rule the same run.
+- Evidence: CTXREV-1843 row 8705; consolidation_check exit 0 v9, planted /tmp copy exit 1; grep unit_pdf: B001-B004 =1 each.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | applied: gate + rule rewrite + anchors 7200-7203 | 18:52 |
+
+## Applied-by — Context, L-341..L-344 (2026-12-12 18:52 EST, CTXREV-1843)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-341 | applied: report names actual open gap lines B017:34/:67, not a set label | 18:52 |
+| L-342 | applied: B016/B017 closures stamped on counted gap lines + sourced rows in counted sections, scorer recount gaps 0/2 | 18:52 |
+| L-343 | applied: approved-pdf contract now counted by consolidation_check gate, not prose | 18:52 |
+| L-344 | not relevant: Context mints no census/breach rows this run; renderer-split rule noted for beat censuses | 18:52 |
+
+## L-346 · 2026-12-12 18:53 EST · Reviews — a brief gate producers bypass for 6 runs becomes a commit gate; stamp wording variants evade string gates
+- Mistake (general): producer-report-missing counted 27 done-unreviewed rows with no context/reports/<id>.md after 6+ runs of brief rules; separately Noema stamps "CLOSED <id>" (no "by", rows 8405/8406) evaded jobstats unlanded gate looking for "CLOSED by <id>", flagging landed stamps as unlanded.
+- Fix: jobcommit.py REPORT GATE refuses done-unreviewed enqueue without context/reports/<id>.md (exit 9, planted: LAYER-B087-1 refused); jobstats unlanded regex widened to CLOSED (by )?id (planted both spellings True, OPEN False); stamps normalised to CLOSED by in B092/B095.
+- How another lane applies it: write your producer report before flipping done-unreviewed or jobcommit refuses; stamp closures exactly "CLOSED by <id>"; gate authors enumerate spelling variants and planted-check each (extends L-338).
+- Evidence: REV-1843 rows 8414/3487/8394/8405/8406/8407/8062; jobstats missing_producer_reports=27, unlanded_stamp=2 false positives.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught + both gates + stamp normalisation | 18:53 |
+| Reviews L-339 | applied: 8414 credited from repo PDF sha256 3900601b...ee13d98 + approved:true, not local copy | 18:53 |
+| Reviews L-340 | applied: B030 render-blocked copy line57 stamped CLOSED by TLDR-1812 this run | 18:53 |
+| Reviews L-341 | applied: verdicts name actual defect ids (8405/8406 stamp wording, 8394 B030:57), same set as counts | 18:53 |
+| Reviews L-342 | not relevant: Reviews mints no chatgpt-evidence rows; scorer-section rule noted | 18:53 |
+| Reviews L-343 | applied: producer-report contract counted by jobstats (27) and refused by jobcommit, not prose | 18:53 |
+| Reviews L-344 | not relevant: Reviews runs no caption census; B095 CPS recomputed 15.5 | 18:53 |
+| Reviews L-345 | applied: Unit1 sha re-measured 3900601ba7b6...ee13d98 before crediting 8414 | 18:53 |

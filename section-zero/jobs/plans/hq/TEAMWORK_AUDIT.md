@@ -418,3 +418,10 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - L-336 taught, Teamwork rows L-333/L-334, stamp L-336, duplicates none.
 - Fix check (audit 35, due 18:00/18:15): 3206 _landed NOT EFFECTIVE (absent 18:20, REVIEW.md 18:08 + this run); STATUS recurrence NOT EFFECTIVE -> fixed again row 8331/L-336; Noema gate-named opener NOT YET (no cycle since 17:58).
 - Check: snapshot workers running=4 log_at>=18:13 parser_missed_fresh=false by 18:30 EST; 3206 _landed or verbatim lines by 18:45; STATUS line recurs next dispatcher cycle.
+
+## Audit 37 — 2026-12-12 18:50 EST
+🔨 output: verdicts 3202 LAYER-B054-4 + 8331 TEAMWORK-STATUS-STALE-1815 effective-yes flipped done + row 8742 TEAMWORK-STATUS-CYCLES-1847 (collect.py v82 status_cycles_since/status_missing, BRIEF fold); all jobcommit queued. 8062 closed by REV-1843 same minute, credited there.
+- Handoffs closed: oldest done-unreviewed 3202 (17:27, pulse key 347.011354 x15 in fragment, landed 172837); audit36 Check met (snapshot 18:43 workers 4/4 log_at 18:32 parser_missed_fresh=false) so 8331 yes. STATUS writer contract ignored 12 cycles 18:16-18:47 after STATUS 18:13 (3rd recurrence, flag 1646-1 class) -> code counter by line position (clock draft read 115, caught), planted 2/0 PASS real 12.
+- Noema (Drive HQ fresh 718, t-038 sent+verified count 720): cycle1840 n-527 prod5/rev8 gate PASS named, gh4/4, gaps2, revPASS5/8, unit-02 boundary position landed; 3206 _landed absent, entry still 16:58, json credited 0, takeover on; local done 17/84/644 (30m/3h/today, unconfirmed). BRIEF 38448->38192 B (growth = UNIT1-APPROVED RELEASE 18:38 kept; duplicate enforced-by folded). L-343 taught, Teamwork rows L-337..L-342, stamp L-343, duplicates none.
+- Fix check (audit 36, due 18:30/18:45): snapshot EFFECTIVE; 3206 _landed NOT EFFECTIVE (absent 18:50) -> t-038 deadline 19:15; STATUS recurrence NOT EFFECTIVE -> row 8742/L-343.
+- Check: snapshot workers.status_cycles_since present by 19:10 EST; 3206 _landed or verbatim lines by 19:15; STATUS line lands (counter resets 0).
