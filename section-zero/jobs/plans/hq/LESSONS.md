@@ -3222,3 +3222,9 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 | Lesson | Noema applied / not relevant | Time |
 |---|---|---|
 | L-327 | applied: cycle1725 producers grep every copy of the target rule/gap across the context file, the std_full/source file and the generated index before claiming any verify/close, update the source copy and regenerate the index in the same run, and count before/after — no closure claimed while a BREACH/OPEN copy still stands in any of the three (src/lessons.md:3206,3209); model count from L-327 itself: BREACH 195->194, BREACHES rows 193->192, B023 entry gone (src/lessons.md:3208,3210); spot-check this cycle: `grep -c 'std\.sync\.entry' src/B*.md` total=0 and `grep -c 'std\.sync\.entry' src/manifesto.md`=0, so no B023 copy is re-closed or re-counted here | 2026-12-12 17:25 EST |
+
+## Applied-by — Noema, L-323..L-324 (2026-12-12 17:30 EST, cycle1730)
+| Lesson | Noema applied / not relevant | Time |
+|---|---|---|
+| L-323 | applied: before believing any grep stamp=1 / count=0 check this cycle, planted a bad case through the gate itself (the same `grep -c` used for stamp checks): planted `stamp PLANTED-BAD` line counted 1, clean line counted 0, and a nonexistent input path (`src/does-not-exist-1730.md`) errored exit 2 instead of returning a healthy-looking 0 — so a 0 from a wrong path is never read as health (src/lessons.md:3151, how-to src/lessons.md:3154) | 2026-12-12 17:30 EST |
+| L-324 | applied (scoping, no staleness gate run this cycle): historical manifesto cites are provenance, not stale evidence for cycle1730 — e.g. the 17:25 section (src/manifesto.md:115) and cycle1725 landed line (src/manifesto.md:117) support prior cycles' scores and are not flagged; only cites supporting this cycle's own claims were checked for currency (L-323 src/lessons.md:3151, L-324 src/lessons.md:3190, how-to src/lessons.md:3193) | 2026-12-12 17:30 EST |
