@@ -1215,7 +1215,43 @@
         "color": "#77d4ae"
        }
       },
-      "why": "13-arrow local fan ray 'canoe', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-canoe (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+      "why": "13-arrow local fan ray 'canoe', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-canoe (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous. LAYER-B056-4 pulses: ray scales 1->1.10->1 about fan origin (0.5,0.5) twice, peaks node 363.107729 (20 ms before SHAFTS /sh/ onset clip 2.045 s, film 365.261062) and 364.472729 (20 ms before PATtern /p/ onset clip 3.410 s, film 366.626062; waveform 5 ms RMS of placed B056_ravi.wav, voice film 363.216062, node=film-2.133333), attack 0.15 s release 0.20 s, peaks 1.365 s apart, no colour change (plans/knowledge/SYNC.md rules 1/9, shape check 3; narration names the shafts then their pattern, both this fan).",
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "scale": [
+        [
+         362.957729,
+         1
+        ],
+        [
+         363.107729,
+         1.1,
+         "smooth"
+        ],
+        [
+         363.307729,
+         1,
+         "smooth"
+        ],
+        [
+         364.322729,
+         1
+        ],
+        [
+         364.472729,
+         1.1,
+         "smooth"
+        ],
+        [
+         364.672729,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b056-ray-kayak",
@@ -1246,7 +1282,43 @@
         "color": "#b6a4fc"
        }
       },
-      "why": "13-arrow local fan ray 'kayak', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-kayak (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+      "why": "13-arrow local fan ray 'kayak', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-kayak (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous. LAYER-B056-4 pulses: ray scales 1->1.10->1 about fan origin (0.5,0.5) twice, peaks node 363.107729 (20 ms before SHAFTS /sh/ onset clip 2.045 s, film 365.261062) and 364.472729 (20 ms before PATtern /p/ onset clip 3.410 s, film 366.626062; waveform 5 ms RMS of placed B056_ravi.wav, voice film 363.216062, node=film-2.133333), attack 0.15 s release 0.20 s, peaks 1.365 s apart, no colour change (plans/knowledge/SYNC.md rules 1/9, shape check 3; narration names the shafts then their pattern, both this fan).",
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "scale": [
+        [
+         362.957729,
+         1
+        ],
+        [
+         363.107729,
+         1.1,
+         "smooth"
+        ],
+        [
+         363.307729,
+         1,
+         "smooth"
+        ],
+        [
+         364.322729,
+         1
+        ],
+        [
+         364.472729,
+         1.1,
+         "smooth"
+        ],
+        [
+         364.672729,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b056-ray-galleon",
@@ -1277,7 +1349,43 @@
         "color": "#efb26a"
        }
       },
-      "why": "13-arrow local fan ray 'galleon', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-galleon (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+      "why": "13-arrow local fan ray 'galleon', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-galleon (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous. LAYER-B056-4 pulses: ray scales 1->1.10->1 about fan origin (0.5,0.5) twice, peaks node 363.107729 (20 ms before SHAFTS /sh/ onset clip 2.045 s, film 365.261062) and 364.472729 (20 ms before PATtern /p/ onset clip 3.410 s, film 366.626062; waveform 5 ms RMS of placed B056_ravi.wav, voice film 363.216062, node=film-2.133333), attack 0.15 s release 0.20 s, peaks 1.365 s apart, no colour change (plans/knowledge/SYNC.md rules 1/9, shape check 3; narration names the shafts then their pattern, both this fan).",
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "scale": [
+        [
+         362.957729,
+         1
+        ],
+        [
+         363.107729,
+         1.1,
+         "smooth"
+        ],
+        [
+         363.307729,
+         1,
+         "smooth"
+        ],
+        [
+         364.322729,
+         1
+        ],
+        [
+         364.472729,
+         1.1,
+         "smooth"
+        ],
+        [
+         364.672729,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b056-ray-yacht",
@@ -1308,7 +1416,43 @@
         "color": "#70ceef"
        }
       },
-      "why": "13-arrow local fan ray 'yacht', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-yacht (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+      "why": "13-arrow local fan ray 'yacht', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-yacht (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous. LAYER-B056-4 pulses: ray scales 1->1.10->1 about fan origin (0.5,0.5) twice, peaks node 363.107729 (20 ms before SHAFTS /sh/ onset clip 2.045 s, film 365.261062) and 364.472729 (20 ms before PATtern /p/ onset clip 3.410 s, film 366.626062; waveform 5 ms RMS of placed B056_ravi.wav, voice film 363.216062, node=film-2.133333), attack 0.15 s release 0.20 s, peaks 1.365 s apart, no colour change (plans/knowledge/SYNC.md rules 1/9, shape check 3; narration names the shafts then their pattern, both this fan).",
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "scale": [
+        [
+         362.957729,
+         1
+        ],
+        [
+         363.107729,
+         1.1,
+         "smooth"
+        ],
+        [
+         363.307729,
+         1,
+         "smooth"
+        ],
+        [
+         364.322729,
+         1
+        ],
+        [
+         364.472729,
+         1.1,
+         "smooth"
+        ],
+        [
+         364.672729,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b056-ray-runabout",
@@ -1339,7 +1483,43 @@
         "color": "#f28ca7"
        }
       },
-      "why": "13-arrow local fan ray 'runabout', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-runabout (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+      "why": "13-arrow local fan ray 'runabout', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-runabout (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous. LAYER-B056-4 pulses: ray scales 1->1.10->1 about fan origin (0.5,0.5) twice, peaks node 363.107729 (20 ms before SHAFTS /sh/ onset clip 2.045 s, film 365.261062) and 364.472729 (20 ms before PATtern /p/ onset clip 3.410 s, film 366.626062; waveform 5 ms RMS of placed B056_ravi.wav, voice film 363.216062, node=film-2.133333), attack 0.15 s release 0.20 s, peaks 1.365 s apart, no colour change (plans/knowledge/SYNC.md rules 1/9, shape check 3; narration names the shafts then their pattern, both this fan).",
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "scale": [
+        [
+         362.957729,
+         1
+        ],
+        [
+         363.107729,
+         1.1,
+         "smooth"
+        ],
+        [
+         363.307729,
+         1,
+         "smooth"
+        ],
+        [
+         364.322729,
+         1
+        ],
+        [
+         364.472729,
+         1.1,
+         "smooth"
+        ],
+        [
+         364.672729,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b056-ray-coracle",
@@ -1370,7 +1550,43 @@
         "color": "#c4d981"
        }
       },
-      "why": "13-arrow local fan ray 'coracle', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-coracle (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+      "why": "13-arrow local fan ray 'coracle', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-coracle (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous. LAYER-B056-4 pulses: ray scales 1->1.10->1 about fan origin (0.5,0.5) twice, peaks node 363.107729 (20 ms before SHAFTS /sh/ onset clip 2.045 s, film 365.261062) and 364.472729 (20 ms before PATtern /p/ onset clip 3.410 s, film 366.626062; waveform 5 ms RMS of placed B056_ravi.wav, voice film 363.216062, node=film-2.133333), attack 0.15 s release 0.20 s, peaks 1.365 s apart, no colour change (plans/knowledge/SYNC.md rules 1/9, shape check 3; narration names the shafts then their pattern, both this fan).",
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "scale": [
+        [
+         362.957729,
+         1
+        ],
+        [
+         363.107729,
+         1.1,
+         "smooth"
+        ],
+        [
+         363.307729,
+         1,
+         "smooth"
+        ],
+        [
+         364.322729,
+         1
+        ],
+        [
+         364.472729,
+         1.1,
+         "smooth"
+        ],
+        [
+         364.672729,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b056-ray-longship",
@@ -1401,7 +1617,43 @@
         "color": "#8dacf5"
        }
       },
-      "why": "13-arrow local fan ray 'longship', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-longship (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+      "why": "13-arrow local fan ray 'longship', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-longship (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous. LAYER-B056-4 pulses: ray scales 1->1.10->1 about fan origin (0.5,0.5) twice, peaks node 363.107729 (20 ms before SHAFTS /sh/ onset clip 2.045 s, film 365.261062) and 364.472729 (20 ms before PATtern /p/ onset clip 3.410 s, film 366.626062; waveform 5 ms RMS of placed B056_ravi.wav, voice film 363.216062, node=film-2.133333), attack 0.15 s release 0.20 s, peaks 1.365 s apart, no colour change (plans/knowledge/SYNC.md rules 1/9, shape check 3; narration names the shafts then their pattern, both this fan).",
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "scale": [
+        [
+         362.957729,
+         1
+        ],
+        [
+         363.107729,
+         1.1,
+         "smooth"
+        ],
+        [
+         363.307729,
+         1,
+         "smooth"
+        ],
+        [
+         364.322729,
+         1
+        ],
+        [
+         364.472729,
+         1.1,
+         "smooth"
+        ],
+        [
+         364.672729,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b056-ray-carrack",
@@ -1432,7 +1684,43 @@
         "color": "#e9d584"
        }
       },
-      "why": "13-arrow local fan ray 'carrack', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-carrack (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+      "why": "13-arrow local fan ray 'carrack', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-carrack (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous. LAYER-B056-4 pulses: ray scales 1->1.10->1 about fan origin (0.5,0.5) twice, peaks node 363.107729 (20 ms before SHAFTS /sh/ onset clip 2.045 s, film 365.261062) and 364.472729 (20 ms before PATtern /p/ onset clip 3.410 s, film 366.626062; waveform 5 ms RMS of placed B056_ravi.wav, voice film 363.216062, node=film-2.133333), attack 0.15 s release 0.20 s, peaks 1.365 s apart, no colour change (plans/knowledge/SYNC.md rules 1/9, shape check 3; narration names the shafts then their pattern, both this fan).",
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "scale": [
+        [
+         362.957729,
+         1
+        ],
+        [
+         363.107729,
+         1.1,
+         "smooth"
+        ],
+        [
+         363.307729,
+         1,
+         "smooth"
+        ],
+        [
+         364.322729,
+         1
+        ],
+        [
+         364.472729,
+         1.1,
+         "smooth"
+        ],
+        [
+         364.672729,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b056-ray-trireme",
@@ -1463,7 +1751,43 @@
         "color": "#cba4d4"
        }
       },
-      "why": "13-arrow local fan ray 'trireme', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-trireme (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+      "why": "13-arrow local fan ray 'trireme', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-trireme (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous. LAYER-B056-4 pulses: ray scales 1->1.10->1 about fan origin (0.5,0.5) twice, peaks node 363.107729 (20 ms before SHAFTS /sh/ onset clip 2.045 s, film 365.261062) and 364.472729 (20 ms before PATtern /p/ onset clip 3.410 s, film 366.626062; waveform 5 ms RMS of placed B056_ravi.wav, voice film 363.216062, node=film-2.133333), attack 0.15 s release 0.20 s, peaks 1.365 s apart, no colour change (plans/knowledge/SYNC.md rules 1/9, shape check 3; narration names the shafts then their pattern, both this fan).",
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "scale": [
+        [
+         362.957729,
+         1
+        ],
+        [
+         363.107729,
+         1.1,
+         "smooth"
+        ],
+        [
+         363.307729,
+         1,
+         "smooth"
+        ],
+        [
+         364.322729,
+         1
+        ],
+        [
+         364.472729,
+         1.1,
+         "smooth"
+        ],
+        [
+         364.672729,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b056-ray-speedboat",
@@ -1494,7 +1818,43 @@
         "color": "#79e0dc"
        }
       },
-      "why": "13-arrow local fan ray 'speedboat', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-speedboat (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+      "why": "13-arrow local fan ray 'speedboat', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-speedboat (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous. LAYER-B056-4 pulses: ray scales 1->1.10->1 about fan origin (0.5,0.5) twice, peaks node 363.107729 (20 ms before SHAFTS /sh/ onset clip 2.045 s, film 365.261062) and 364.472729 (20 ms before PATtern /p/ onset clip 3.410 s, film 366.626062; waveform 5 ms RMS of placed B056_ravi.wav, voice film 363.216062, node=film-2.133333), attack 0.15 s release 0.20 s, peaks 1.365 s apart, no colour change (plans/knowledge/SYNC.md rules 1/9, shape check 3; narration names the shafts then their pattern, both this fan).",
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "scale": [
+        [
+         362.957729,
+         1
+        ],
+        [
+         363.107729,
+         1.1,
+         "smooth"
+        ],
+        [
+         363.307729,
+         1,
+         "smooth"
+        ],
+        [
+         364.322729,
+         1
+        ],
+        [
+         364.472729,
+         1.1,
+         "smooth"
+        ],
+        [
+         364.672729,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b056-ray-houseboat",
@@ -1525,7 +1885,43 @@
         "color": "#efa17e"
        }
       },
-      "why": "13-arrow local fan ray 'houseboat', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-houseboat (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+      "why": "13-arrow local fan ray 'houseboat', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-houseboat (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous. LAYER-B056-4 pulses: ray scales 1->1.10->1 about fan origin (0.5,0.5) twice, peaks node 363.107729 (20 ms before SHAFTS /sh/ onset clip 2.045 s, film 365.261062) and 364.472729 (20 ms before PATtern /p/ onset clip 3.410 s, film 366.626062; waveform 5 ms RMS of placed B056_ravi.wav, voice film 363.216062, node=film-2.133333), attack 0.15 s release 0.20 s, peaks 1.365 s apart, no colour change (plans/knowledge/SYNC.md rules 1/9, shape check 3; narration names the shafts then their pattern, both this fan).",
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "scale": [
+        [
+         362.957729,
+         1
+        ],
+        [
+         363.107729,
+         1.1,
+         "smooth"
+        ],
+        [
+         363.307729,
+         1,
+         "smooth"
+        ],
+        [
+         364.322729,
+         1
+        ],
+        [
+         364.472729,
+         1.1,
+         "smooth"
+        ],
+        [
+         364.672729,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b056-ray-hovercraft",
@@ -1556,7 +1952,43 @@
         "color": "#c9cad2"
        }
       },
-      "why": "13-arrow local fan ray 'hovercraft', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-hovercraft (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+      "why": "13-arrow local fan ray 'hovercraft', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-hovercraft (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous. LAYER-B056-4 pulses: ray scales 1->1.10->1 about fan origin (0.5,0.5) twice, peaks node 363.107729 (20 ms before SHAFTS /sh/ onset clip 2.045 s, film 365.261062) and 364.472729 (20 ms before PATtern /p/ onset clip 3.410 s, film 366.626062; waveform 5 ms RMS of placed B056_ravi.wav, voice film 363.216062, node=film-2.133333), attack 0.15 s release 0.20 s, peaks 1.365 s apart, no colour change (plans/knowledge/SYNC.md rules 1/9, shape check 3; narration names the shafts then their pattern, both this fan).",
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "scale": [
+        [
+         362.957729,
+         1
+        ],
+        [
+         363.107729,
+         1.1,
+         "smooth"
+        ],
+        [
+         363.307729,
+         1,
+         "smooth"
+        ],
+        [
+         364.322729,
+         1
+        ],
+        [
+         364.472729,
+         1.1,
+         "smooth"
+        ],
+        [
+         364.672729,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b056-ray-cutter",
@@ -1587,7 +2019,68 @@
         "color": "#bbd180"
        }
       },
-      "why": "13-arrow local fan ray 'cutter', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-cutter (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous."
+      "why": "13-arrow local fan ray 'cutter', end-on view (B056.md EVENTS: cut end-on star of coloured unlabelled arrows, no boat names; identities.py:6 palette); path identical to b057-ray-cutter (render.py local_offsets(1) x1.3 about 640,360, tips registered around their arithmetic mean = frame centre, render.py:204,206) so the B056>B057 seam is pixel-continuous. LAYER-B056-4 pulses: ray scales 1->1.10->1 about fan origin (0.5,0.5) twice, peaks node 363.107729 (20 ms before SHAFTS /sh/ onset clip 2.045 s, film 365.261062) and 364.472729 (20 ms before PATtern /p/ onset clip 3.410 s, film 366.626062; waveform 5 ms RMS of placed B056_ravi.wav, voice film 363.216062, node=film-2.133333), attack 0.15 s release 0.20 s, peaks 1.365 s apart, no colour change (plans/knowledge/SYNC.md rules 1/9, shape check 3; narration names the shafts then their pattern, both this fan).",
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "scale": [
+        [
+         362.957729,
+         1
+        ],
+        [
+         363.107729,
+         1.1,
+         "smooth"
+        ],
+        [
+         363.307729,
+         1,
+         "smooth"
+        ],
+        [
+         364.322729,
+         1
+        ],
+        [
+         364.472729,
+         1.1,
+         "smooth"
+        ],
+        [
+         364.672729,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b056-origin-glow",
+      "type": "image",
+      "asset": "computer-origin-halo",
+      "box": [
+       479,
+       199,
+       322,
+       322
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         365.266667,
+         0
+        ],
+        [
+         367.266667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "LAYER-B056-4 separate decided element, NOT a pulse: cut origin glow blooms film 367.4-369.4 (node 365.266667-367.266667, node=film-2.133333; B056.md EVENTS origin glow centre 40px luma 93.8->124.4, GAPCLOSE-B056-0930 PLAN decides glow 367.4-369.4, w.word-sync glow starts on photograph in cut), held to beat end; reused computer-origin-halo asset (b052, reveal.py glow formula) at b060 framing box 322px centred on fan origin, under origin dot. Photograph itself never re-shown (B056.md w.photo-not-reshown), so no photograph pulse; glow is its decided emphasis."
      },
      {
       "id": "b056-origin",
@@ -1605,10 +2098,32 @@
         "color": "#f8daff"
        }
       },
-      "why": "boat_origin dot = shared origin seen end-on down the average (boatness) shaft (render.py:37-38 radius 5.5, MEAN_INK (248,218,255)); the cut's 'pink origin dot' at the centre of the end-on star (B056.md EVENTS, cut 366.9-370.9); identical to b057-origin so B057 inherits it."
+      "why": "boat_origin dot = shared origin seen end-on down the average (boatness) shaft (render.py:37-38 radius 5.5, MEAN_INK (248,218,255)); the cut's 'pink origin dot' at the centre of the end-on star (B056.md EVENTS, cut 366.9-370.9); identical to b057-origin so B057 inherits it. LAYER-B056-4 pulse: origin dot (average/boatness shaft end-on) scales 1->1.10->1 about frame centre, peak node 362.007729 = 20 ms before BOATness /b/ onset clip 0.945 s (film 364.161062, node 362.027729; waveform 5 ms RMS of placed B056_ravi.wav, voice film start 363.216062, node=film-2.133333), attack 0.15 s release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1/9, shape check 3; B056.md handoff-label-pulse P1 on BOATness, label/average shaft not built so dot only).",
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "scale": [
+        [
+         361.857729,
+         1
+        ],
+        [
+         362.007729,
+         1.1,
+         "smooth"
+        ],
+        [
+         362.207729,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      }
     ],
-    "why": "LAYER-B056-2 main assets: the 13-arrow local fan the look-back lands on, end-on round the shared origin (B056.md EVENTS CTX-C-B056: cut settles end-on by film ~366.9 and holds a star of about a dozen coloured unlabelled arrows round a pink origin dot to 370.9, no photograph, no labels, no boat names; ChatGPT shot 51 'return to the registered speed projection around the arithmetic mean', assets-intake/computer/notes.py:19, render.py:197-207). Rays and origin are copies of b057-fan's rays/origin (style b056-060 rule 1: one held fan, nothing re-enters), so B057 (fan from film 369.822687) inherits exactly what B056 shows; enlarged x1.3 past the cut's 28%-width fan (style sheet D5). Code-generated paths, no asset files (B056.md asset.arrows-average: no arrow files in intake). No labels/chips/axes (cut label-free; DECIDED PLAN row 6547 labels >=34 px or dropped), no photograph print (B056.md w.photo-not-reshown, render.py:174-179), no wire procession (B053-B055 procession not built, nothing to continue), no pale average shaft drawn: end-on it lies on the view axis and collapses into the origin dot (B056.md handoff-camera 'average ends end-on as small ring at origin'). Opacity 0->1 over 0.3 s only because B055 has no fan node yet. The look-back turn (cut 363.33->366.75, B056.md EVENTS) is row 3213 LAYER-B056-3; it needs this fan as true 3D (space3d) and the root scene currently includes spaces only from b051-055.json (section-zero-b001-035.final.json spaces $include list), so 3213 must add b056-060.json#/spaces there first. Pulses (BOATness average, 'photograph' origin glow cut 367.4-369.4) are row 3214. node clock = film - 2.133333; ARC-8."
+    "why": "LAYER-B056-2 main assets: the 13-arrow local fan the look-back lands on, end-on round the shared origin (B056.md EVENTS CTX-C-B056: cut settles end-on by film ~366.9 and holds a star of about a dozen coloured unlabelled arrows round a pink origin dot to 370.9, no photograph, no labels, no boat names; ChatGPT shot 51 'return to the registered speed projection around the arithmetic mean', assets-intake/computer/notes.py:19, render.py:197-207). Rays and origin are copies of b057-fan's rays/origin (style b056-060 rule 1: one held fan, nothing re-enters), so B057 (fan from film 369.822687) inherits exactly what B056 shows; enlarged x1.3 past the cut's 28%-width fan (style sheet D5). Code-generated paths, no asset files (B056.md asset.arrows-average: no arrow files in intake). No labels/chips/axes (cut label-free; DECIDED PLAN row 6547 labels >=34 px or dropped), no photograph print (B056.md w.photo-not-reshown, render.py:174-179), no wire procession (B053-B055 procession not built, nothing to continue), no pale average shaft drawn: end-on it lies on the view axis and collapses into the origin dot (B056.md handoff-camera 'average ends end-on as small ring at origin'). Opacity 0->1 over 0.3 s only because B055 has no fan node yet. The look-back turn (cut 363.33->366.75, B056.md EVENTS) is row 3213 LAYER-B056-3; it needs this fan as true 3D (space3d) and the root scene currently includes spaces only from b051-055.json (section-zero-b001-035.final.json spaces $include list), so 3213 must add b056-060.json#/spaces there first. Pulses (BOATness average, 'photograph' origin glow cut 367.4-369.4) are row 3214. node clock = film - 2.133333; ARC-8. LAYER-B056-4: pulses on BOATness (origin dot), SHAFTS and PATtern (13 rays) per SYNC.md; plus decided cut origin-glow bloom film 367.4-369.4 as separate element (child b056-origin-glow)."
    },
    {
     "id": "b058-void",
