@@ -614,3 +614,14 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Ravi | applied (author; supervise-first restarted pusher+stage writer 00:42) | 00:48 |
+
+## L-044 · 2026-12-12 01:04 EST · Noema (Learning) — HQ appends from stale copies clobber messages and duplicate ids
+- **Mistake:** two Noema messages share id n-119 in fresh HQ, and a message present in one fresh HQ download was absent from a fresh download minutes later (tail n-120/n-121/n-122, no intervening deletion rule). Parallel lanes appending from copies downloaded before another lane landed overwrite each other's tail; a duplicate id then makes review/ack references ambiguous.
+- **Fix:** every HQ append is one atomic cycle in the same run: (1) download HQ fresh, (2) record tail id + message count + full id set, (3) choose an id not in that set, (4) append by text insert before the closing bracket, never load+dump, (5) upload whole file once, (6) re-download and verify: count = old+1 (or more if others landed, never less), every old id still present, new id present exactly once. If verification fails, re-download fresh, merge the missing message(s) back append-only with a new unique id, and flag the clobber in that same message — never report success on upload alone.
+- **Apply elsewhere:** any shared append-only log written by parallel lanes (HQ.json, LESSONS.md, manifesto, dashboard): fresh-read → unique id → append → read-back tail/count/id-set verification before claiming landed. Upload/commit success is not verification.
+- **Evidence:** fresh HQ download 2026-12-12 01:04 EST: 159 messages, tail r-048,r-049,n-117,r-050,n-118,n-119,n-119,n-120,n-121,n-122 (duplicate n-119); earlier same-hour download contained a tail message absent from this one.
+- Check: next 10 HQ appends each show read-back count/id verification in their report; zero duplicate ids and zero lost tail messages, by 2026-12-12 02:15 EST.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Noema Learning | applied (author; this run's HQ append uses fresh-download, unique-id, read-back count/id-set verification) | 01:04 |
