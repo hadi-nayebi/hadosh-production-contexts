@@ -1,5 +1,16 @@
 # Section Zero dashboard — BACKLOG (newest first; [x] = shipped, with date)
 
+## 2026-12-12 04:42 batch (hourly improve, collector v47, rows 5425/6024; GH remaining 4720 at start)
+- [x] "partial" bucket held done-unreviewed (195) -> done_unreviewed separate, partial=real partial only (0); counts/by_pass/swarms/by_owner/quality/ravi renamed (row 5425, L-158)
+- [x] running_now/lanes from lagging view listed 1 of 3 running rows (SKEL-FIX 6123/6127 invisible) -> job-file running_rows, view kept deepest
+- [x] CONDENSE/UNITS/VERIFY/XCHK label-owed (rows 6045/6103/6104/6108/6109) -> labelled with stage/from/to; label-owed=[]
+- [x] swarm buckets folded other statuses into pending (+11) and waiting-hadi into waiting (+27) -> exact other/waiting_hadi/waiting_context; swarm sums = counts
+- [x] flow VERIFY/CONDENSE dead dirs 20.5h/20.1h n=0 -> retired; VERIFY=job reviews last hour, CONDENSE=HQ reports today, source_stale=false (row 6024, flag 0341-2 closable)
+- [x] Dashboard lane missing from origins + teamwork row missing detail/age/source -> dashboard origin (LOG+HQ) added, teamwork fields completed
+- [x] lessons dashboard_missing 64 (stamp L-056) + batch Applied-by tables unparsed -> batch table answered 15 applied/49 not relevant, parser reads batch rows, stamp L-158
+- [x] Page v24 shipped: render done_unreviewed (not partial), swarm other/waiting_hadi, flow live labels, dashboard origin, running list; verify 412x915 top + 2 levels
+- [x] Workers log stale was collect.py parser drift, fixed 0726f23, flag 0416-1 closed 04:45; staging mismatch flag 0429-1 check 05:00; live/pending/future/dup/noema checks 05:00
+
 ## 2026-12-12 03:41 batch (hourly improve, collector v42 a801e77, snapshot 232; page v23 building; GH remaining 4847 at start, mirror 422 non-FF)
 - [x] Versus Ravi = all-owner totals (done 1432/reviewed 699/pending 211 incl. Noema) -> v42 by_owner scan, Ravi done 1368/reviewed 697/pending 149, done_all_owners+owner_note deepest; 1368+64=1432 reconciles (L-139)
 - [x] owners ravi-ctxrev/ravi-reviews counted unassigned -> ravi* prefix; owners ravi 2567->2601 unassigned 1235->1202, sum=total 4326

@@ -94,3 +94,9 @@ Ask: artifact_status slug section-zero-dashboard lists the full request text per
 - Origins '⚠ unverified' chip (Noema stale-local, L-112); Ravi·Noema amber "⚠ Noema unverified · N/10 local", red stop only branch-truth effective=false, verdict one tap deep.
 - Jobs deep: ghost ids + view lag rows; Quality pending-review row; Lessons duplicate_ids row.
 - Builder probe ~398px (no 412x915 preset; audit 390px overflow 0): Flags 4 amber "4 escalated", Origins 5/6 amber, Noema unverified chip, ghost 5 ids named, pending 223 matched. Advisory: small-widget caption truncates ~7px.
+
+## v24 — 2026-12-12 04:54 EST (hourly improve, collector v47 d6841d1+0726f23)
+- Done-unreviewed reads "◐ TO REVIEW" (Jobs/by-pass/swarm rows, deep "done-unreviewed"); partial only when >0. Swarm waiting_hadi/other deepest only.
+- Flow VERIFY "job reviews last hour" + CONDENSE "HQ reports today", no dead-source amber; retired docs/source deepest.
+- Origins 6/7 with Dashboard row (HQ msgs/h); running chips job·swarm·since EST·ghost from job files; lessons owed/dup behind tap.
+- Builder probe 390x844 (412x915 preset unavailable) snapshot 04:46 v47: 11 tiles, 0 overflow, no label-owed, no partial=193. Lesson L-158: list beside count derives from same scan.
