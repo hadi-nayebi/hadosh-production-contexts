@@ -28,7 +28,7 @@
   1280,
   720
  ],
- "duration": 801.987739,
+ "duration": 802.010656,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -1544,7 +1544,7 @@
     "B086e"
    ],
    "start": 502.746719,
-   "end": 615.304739,
+   "end": 615.327656,
    "theme_rules": {
     "motion_style": "calm vector motion; families regroup; language neighbourhoods grow from a shared origin",
     "entrance_ease": "smooth ease-in-out",
@@ -1809,8 +1809,8 @@
     "B087",
     "B094j"
    ],
-   "start": 615.304739,
-   "end": 718.645739,
+   "start": 615.327656,
+   "end": 718.668656,
    "theme_rules": {
     "motion_style": "panel-based: word chips combine, arrows fan and sum",
     "entrance_ease": "unspecified in sources",
@@ -1971,8 +1971,8 @@
     "B095",
     "B109"
    ],
-   "start": 718.645739,
-   "end": 801.987739,
+   "start": 718.668656,
+   "end": 802.010656,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -15327,7 +15327,7 @@
     "at": 717.92,
     "xfade_beats": 2,
     "seam": -0.253,
-    "why": "anchor: bar 45 on B095 (718.646 s, downbeat -0.726 s) - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
+    "why": "anchor: bar 45 on B095 (718.669 s, downbeat -0.749 s) - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
    },
    {
     "bars": [
@@ -15337,13 +15337,13 @@
     "at": 781.4553,
     "xfade_beats": 2,
     "seam": -0.197,
-    "why": "anchor: bar 69 on (end) (801.988 s, downbeat -20.532 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
+    "why": "anchor: bar 69 on (end) (802.011 s, downbeat -20.555 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 801.988,
+   "end_s": 802.011,
    "closing_downbeat_s": 802.634
   }
  },

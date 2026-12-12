@@ -1,14 +1,15 @@
 {
  "_readme": [
   "b086b-087: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
-  "SKEL-FIX-B086b (row 5343, 2026-12-12): B086b new Ravi take 4.672542 s (23 syl / 4.374729 s speech = 5.26 syl/s, was 5.41); voice-b086b [595.038667, 599.772375] -> [594.979605, 599.652147]; speech gaps B086a->B086b 0.784 -> 0.650 s, B086b->B086c 0.581 -> 0.645 s; beat/caption times, B086c+ and fragment end unchanged, no cross-fragment re-pin."
+  "SKEL-FIX-B086b (row 5343, 2026-12-12): B086b new Ravi take 4.672542 s (23 syl / 4.374729 s speech = 5.26 syl/s, was 5.41); voice-b086b [595.038667, 599.772375] -> [594.979605, 599.652147]; speech gaps B086a->B086b 0.784 -> 0.650 s, B086b->B086c 0.581 -> 0.645 s; beat/caption times, B086c+ and fragment end unchanged, no cross-fragment re-pin.",
+  "SKEL-FIX-B086a-B086b-SMALL (row 6020, 2026-12-12): skel-cap-b086b start 591.277323 -> 591.218261 (= voice-b086b start 593.351594 - 2.133333; was +0.059 s late after 5343 re-take). Whole fragment shifted +0.022917 s with the B086a chain (gap B086->B086a 0.627083 -> 0.650)."
  ],
  "beats": [
   {
    "id": "B086b",
    "unit": "U06",
-   "start": 593.137739,
-   "end": 598.321739,
+   "start": 593.160656,
+   "end": 598.344656,
    "arc": "ARC-12",
    "written": {
     "narration": "How does a model learn steps like this? Its training text holds millions of translated sentences."
@@ -32,8 +33,8 @@
   {
    "id": "B086c",
    "unit": "U06",
-   "start": 598.321739,
-   "end": 604.004739,
+   "start": 598.344656,
+   "end": 604.027656,
    "arc": "ARC-12",
    "written": {
     "narration": "Directions are so alike across languages that each translated pair helps line up many at once."
@@ -57,8 +58,8 @@
   {
    "id": "B086d",
    "unit": "U06",
-   "start": 604.004739,
-   "end": 609.372739,
+   "start": 604.027656,
+   "end": 609.395656,
    "arc": "ARC-12",
    "written": {
     "narration": "Keep the meaning, change the language. That's a text calculator, and translation is its first job."
@@ -82,8 +83,8 @@
   {
    "id": "B086e",
    "unit": "U06",
-   "start": 609.372739,
-   "end": 615.304739,
+   "start": 609.395656,
+   "end": 615.327656,
    "arc": "ARC-12",
    "written": {
     "narration": "Back in concept space. A model reads pieces of text called tokens, so let's call this token space."
@@ -107,8 +108,8 @@
   {
    "id": "B087",
    "unit": "U07",
-   "start": 615.304739,
-   "end": 619.994739,
+   "start": 615.327656,
+   "end": 620.017656,
    "arc": "ARC-12",
    "written": {
     "narration": "The word boat points us toward boatness. Can a phrase take us there too?"
@@ -143,8 +144,8 @@
      720
     ],
     "time": [
-     591.004406,
-     617.861406
+     591.027323,
+     617.884323
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -159,8 +160,8 @@
      720
     ],
     "time": [
-     591.254406,
-     596.438406
+     591.218261,
+     596.461323
     ],
     "why": "SKEL-B086b: caption card = the approved words, on black, until picture layers land."
    },
@@ -175,8 +176,8 @@
      720
     ],
     "time": [
-     596.438406,
-     602.121406
+     596.461323,
+     602.144323
     ],
     "why": "SKEL-B086c: caption card = the approved words, on black, until picture layers land."
    },
@@ -191,8 +192,8 @@
      720
     ],
     "time": [
-     602.121406,
-     607.489406
+     602.144323,
+     607.512323
     ],
     "why": "SKEL-B086d: caption card = the approved words, on black, until picture layers land."
    },
@@ -207,8 +208,8 @@
      720
     ],
     "time": [
-     607.489406,
-     613.421406
+     607.512323,
+     613.444323
     ],
     "why": "SKEL-B086e: caption card = the approved words, on black, until picture layers land."
    },
@@ -223,8 +224,8 @@
      720
     ],
     "time": [
-     613.421406,
-     618.111406
+     613.444323,
+     618.134323
     ],
     "why": "SKEL-B087: caption card = the approved words, on black, until picture layers land."
    }
@@ -288,8 +289,8 @@
     "id": "voice-b086b",
     "asset": "ravi-b086b",
     "time": [
-     593.328677,
-     598.001219
+     593.351594,
+     598.024136
     ],
     "gain": 0.891,
     "why": "B086b line, Ravi placeholder (SKEL-FIX-B086b row 5343: new same-words take tts --speed 128, 5.26 syl/s speech-only at -35 dB, lead/trail 0); clip start = B086a speech end 594.329605 + 0.650 s gap; clip end leaves 0.645 s to the unchanged B086c onset 600.297146. Beat, caption and B086c+ unchanged. Gain = -1 dB rule.",
@@ -303,8 +304,8 @@
     "id": "voice-b086c",
     "asset": "ravi-b086c",
     "time": [
-     598.571739,
-     603.804989
+     598.594656,
+     603.827906
     ],
     "gain": 0.891,
     "why": "B086c line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -318,8 +319,8 @@
     "id": "voice-b086d",
     "asset": "ravi-b086d",
     "time": [
-     604.254739,
-     609.172364
+     604.277656,
+     609.195281
     ],
     "gain": 0.891,
     "why": "B086d line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -333,8 +334,8 @@
     "id": "voice-b086e",
     "asset": "ravi-b086e",
     "time": [
-     609.622739,
-     615.105072
+     609.645656,
+     615.127989
     ],
     "gain": 0.891,
     "why": "B086e line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -348,8 +349,8 @@
     "id": "voice-b087",
     "asset": "ravi-b087",
     "time": [
-     615.554739,
-     619.794822
+     615.577656,
+     619.817739
     ],
     "gain": 0.891,
     "why": "B087 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",

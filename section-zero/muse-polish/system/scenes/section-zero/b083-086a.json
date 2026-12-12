@@ -2,7 +2,8 @@
  "_readme": [
   "b083-086a: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
   "SKEL-FIX-B086 (row 5751, 2026-12-12): B085 end/B086 start 584.675->584.481521, B086 end/B086a start 589.015->588.821521, voice-b086 and voice-b086a clips and caption nodes skel-cap-b085 end/b086/b086a start shifted -0.193479 s; B086a end 594.009 unchanged (B086b anchor). Gap-in B086 0.843->0.650 s, gap-out 0.627 s kept, B086a->B086b 0.590->0.784 s (<=0.8).",
-  "SKEL-FIX-B083+B084 (rows 5340/5341, 2026-12-12): new Ravi takes B083 (6.279688 s) and B084 (5.083958 s), same words, no stretch; B083 565.227135-572.068906, B084 572.068906-577.313739; speech gaps B082d->B083, B083->B084, B084->B085 = 0.650 s; B085..film end shifted -2.37198 s (all later fragments, alt fork/rejoin pins, units, duration)."
+  "SKEL-FIX-B083+B084 (rows 5340/5341, 2026-12-12): new Ravi takes B083 (6.279688 s) and B084 (5.083958 s), same words, no stretch; B083 565.227135-572.068906, B084 572.068906-577.313739; speech gaps B082d->B083, B083->B084, B084->B085 = 0.650 s; B085..film end shifted -2.37198 s (all later fragments, alt fork/rejoin pins, units, duration).",
+  "SKEL-FIX-B086a-B086b-SMALL (row 6020, 2026-12-12): gap B086->B086a 0.627083 -> 0.650 s (-35 dB d=0.05): B086a and every later timed node shifted +0.022917 s (later fragments, alts, units, duration); voice-b086a [588.223177, 592.766719]; skel-cap-b086a end 591.254406 -> 591.218261 = voice-b086b start - 2.133333."
  ],
  "beats": [
   {
@@ -84,7 +85,7 @@
    "id": "B086",
    "unit": "U06",
    "start": 583.61026,
-   "end": 587.95026,
+   "end": 587.973177,
    "arc": "ARC-12",
    "written": {
     "narration": "That gives us a way to follow one meaning from one language to another."
@@ -108,8 +109,8 @@
   {
    "id": "B086a",
    "unit": "U06",
-   "start": 587.95026,
-   "end": 593.137739,
+   "start": 587.973177,
+   "end": 593.160656,
    "arc": "ARC-12",
    "written": {
     "narration": "That step is a translation. Take the same step from house, and you land on casa."
@@ -145,7 +146,7 @@
     ],
     "time": [
      563.093802,
-     591.004406
+     591.027323
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -209,7 +210,7 @@
     ],
     "time": [
      581.726927,
-     586.066927
+     586.089844
     ],
     "why": "SKEL-B086: caption card = the approved words, on black, until picture layers land."
    },
@@ -224,8 +225,8 @@
      720
     ],
     "time": [
-     586.066927,
-     591.254406
+     586.089844,
+     591.218261
     ],
     "why": "SKEL-B086a: caption card = the approved words, on black, until picture layers land."
    }
@@ -349,8 +350,8 @@
     "id": "voice-b086a",
     "asset": "ravi-b086a",
     "time": [
-     588.20026,
-     592.743802
+     588.223177,
+     592.766719
     ],
     "gain": 0.891,
     "why": "B086a line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule. SKEL-FIX-B086 (row 5751): clip shifted -0.193479 s (JSON timing only, take untouched, not time-stretched) so B085->B086 speech gap = 0.650 s at -35 dBFS; B086a moved with it to hold B086->B086a gap at 0.627 s.",
