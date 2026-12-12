@@ -1038,7 +1038,7 @@
      443.08102,
      446.829291
     ],
-    "why": "LAYER-B068-2 main assets: homes local map, 13 rays (12 intake homes + 1 seeded, 13-arrow rule, cut's 12 is the defect), material recolour per group on its word, labels floor area/age/wood/brick/stone (5 of max 6; Price joins with the 3D tilt). Flat pre-tilt plane; tilt + price axis + tip lift need a 3D space (camera layer). Node time = film - 2.133333.",
+    "why": "LAYER-B068-2 main assets: homes local map, 13 rays (12 intake homes + 1 seeded, 13-arrow rule, cut's 12 is the defect), material recolour per group on its word, labels floor area/age/wood/brick/stone (5 of max 6; Price joins with the 3D tilt). Flat pre-tilt plane; tilt + price axis + tip lift need a 3D space (camera layer). Node time = film - 2.133333. LAYER-B068-4: one pulse, brick group (rays 05-08,13 cream+mat) peak node 443.491; wood/stone/price/how-long suppressed (see ray whys).",
     "data": {
      "homes": [
       {
@@ -1494,7 +1494,29 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 5 'brick terrace' (78 m2, 110 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+      "why": "home 5 'brick terrace' (78 m2, 110 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' — /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         443.341,
+         1
+        ],
+        [
+         443.491,
+         1.1,
+         "smooth"
+        ],
+        [
+         443.691,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b068-ray05-mat",
@@ -1525,7 +1547,7 @@
         "color": "#E392AA"
        }
       },
-      "why": "home 5 'brick terrace' (78 m2, 110 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835).",
+      "why": "home 5 'brick terrace' (78 m2, 110 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' — /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
       "tracks": {
        "opacity": [
         [
@@ -1537,8 +1559,28 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         443.341,
+         1
+        ],
+        [
+         443.491,
+         1.1,
+         "smooth"
+        ],
+        [
+         443.691,
+         1,
+         "smooth"
+        ]
        ]
-      }
+      },
+      "origin": [
+       0.5,
+       0.497222
+      ]
      },
      {
       "id": "b068-ray06-cream",
@@ -1569,7 +1611,29 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 6 'brick duplex' (152 m2, 45 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+      "why": "home 6 'brick duplex' (152 m2, 45 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' — /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         443.341,
+         1
+        ],
+        [
+         443.491,
+         1.1,
+         "smooth"
+        ],
+        [
+         443.691,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b068-ray06-mat",
@@ -1600,7 +1664,7 @@
         "color": "#E392AA"
        }
       },
-      "why": "home 6 'brick duplex' (152 m2, 45 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835).",
+      "why": "home 6 'brick duplex' (152 m2, 45 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' — /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
       "tracks": {
        "opacity": [
         [
@@ -1612,8 +1676,28 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         443.341,
+         1
+        ],
+        [
+         443.491,
+         1.1,
+         "smooth"
+        ],
+        [
+         443.691,
+         1,
+         "smooth"
+        ]
        ]
-      }
+      },
+      "origin": [
+       0.5,
+       0.497222
+      ]
      },
      {
       "id": "b068-ray07-cream",
@@ -1644,7 +1728,29 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 7 'brick villa' (227 m2, 84 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+      "why": "home 7 'brick villa' (227 m2, 84 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' — /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         443.341,
+         1
+        ],
+        [
+         443.491,
+         1.1,
+         "smooth"
+        ],
+        [
+         443.691,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b068-ray07-mat",
@@ -1675,7 +1781,7 @@
         "color": "#E392AA"
        }
       },
-      "why": "home 7 'brick villa' (227 m2, 84 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835).",
+      "why": "home 7 'brick villa' (227 m2, 84 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' — /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
       "tracks": {
        "opacity": [
         [
@@ -1687,8 +1793,28 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         443.341,
+         1
+        ],
+        [
+         443.491,
+         1.1,
+         "smooth"
+        ],
+        [
+         443.691,
+         1,
+         "smooth"
+        ]
        ]
-      }
+      },
+      "origin": [
+       0.5,
+       0.497222
+      ]
      },
      {
       "id": "b068-ray08-cream",
@@ -1719,7 +1845,29 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 8 'brick townhouse' (101 m2, 12 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+      "why": "home 8 'brick townhouse' (101 m2, 12 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' — /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         443.341,
+         1
+        ],
+        [
+         443.491,
+         1.1,
+         "smooth"
+        ],
+        [
+         443.691,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b068-ray08-mat",
@@ -1750,7 +1898,7 @@
         "color": "#E392AA"
        }
       },
-      "why": "home 8 'brick townhouse' (101 m2, 12 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835).",
+      "why": "home 8 'brick townhouse' (101 m2, 12 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' — /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
       "tracks": {
        "opacity": [
         [
@@ -1762,8 +1910,28 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         443.341,
+         1
+        ],
+        [
+         443.491,
+         1.1,
+         "smooth"
+        ],
+        [
+         443.691,
+         1,
+         "smooth"
+        ]
        ]
-      }
+      },
+      "origin": [
+       0.5,
+       0.497222
+      ]
      },
      {
       "id": "b068-ray13-cream",
@@ -1794,7 +1962,29 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 13 'brick home 13 (seeded)' (248 m2, 100 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+      "why": "home 13 'brick home 13 (seeded)' (248 m2, 100 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' — /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         443.341,
+         1
+        ],
+        [
+         443.491,
+         1.1,
+         "smooth"
+        ],
+        [
+         443.691,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b068-ray13-mat",
@@ -1825,7 +2015,7 @@
         "color": "#E392AA"
        }
       },
-      "why": "home 13 'brick home 13 (seeded)' (248 m2, 100 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835).",
+      "why": "home 13 'brick home 13 (seeded)' (248 m2, 100 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' — /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
       "tracks": {
        "opacity": [
         [
@@ -1837,8 +2027,28 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         443.341,
+         1
+        ],
+        [
+         443.491,
+         1.1,
+         "smooth"
+        ],
+        [
+         443.691,
+         1,
+         "smooth"
+        ]
        ]
-      }
+      },
+      "origin": [
+       0.5,
+       0.497222
+      ]
      },
      {
       "id": "b068-ray09-cream",
