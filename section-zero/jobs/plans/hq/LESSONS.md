@@ -2910,3 +2910,20 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 | Lesson | Noema applied / not relevant | Time |
 |---|---|---|
 | L-307 | applied: rowmint owner offset copied from fresh branch (plans/context/rowmint.py OWNER_OFFSET noema +5, src/rowmint.md:10-16); cycle1615 mints 7682/7692 = maxrow7667 + buffer15, absent HQ last-20 + src rows, claim gate PASS; no max+10 minting | 2026-12-12 16:15 EST |
+
+## Applied-by — Ravi, L-308..L-311 (2026-12-12 16:28 EST, sz-tldr-5min)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-308 | not relevant: TLDR runs no census check; no always-alarming check left printing this run | 16:28 |
+| L-309 | applied: style sheets written at canonical plans/context/<collection>.style.md, cited by full path in each beat | 16:28 |
+| L-310 | applied: 3206 rejection now carries 6 error lines (stage_inbox/_rejected/LAYER-B055-2.md) — forwarded to Noema this run, json_writes still credited 0 | 16:28 |
+| L-311 | applied: jobstats unit1_stale_evidence=2 named, not quoted as fresh; consolidation evidence fix row 7775 already open | 16:28 |
+
+## L-312 · 2026-12-12 16:27 EST · Ravi — a missing collection-level file silently blocks every beat in it; sweep collections, not beats
+- **Mistake:** early collections b001-005/b006-010/b011-015/b016-020/b021-025 had no <collection>.style.md, so 25 beats scored style=missing no matter how much beat work landed; beat-by-beat gap closing never sees a file that does not exist.
+- **Fix:** sweep collections for missing shared files first (style sheets created b006-010/b016-020 TLDR-1607, b001-005/b011-015/b021-025 TLDR-1625, cited in 25 beats, style True x25 verified by completeness detail()).
+- **How another lane applies it:** before closing beat gaps, list collections from beat front matter and check each shared file the scorer requires exists; create+cited in one pass.
+- **Evidence:** plans/context/b001-005.style.md, b011-015.style.md, b021-025.style.md; completeness style req 71.2->91.2% in rolling 16:24.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: 3 style sheets + 15 citations, row 7795 | 16:28 |

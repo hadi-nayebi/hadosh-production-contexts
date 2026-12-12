@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B056-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B056-2: B056 main assets - held 13-arrow fan end-on round shared origin (b056-fan, copies of b057-fan rays/origin), seamless into B057",
+  "files": [
+   "system/scenes/section-zero/b056-060.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c67e8afc80019c9b5bbbd17146472ac340a7d74c"
+ }
+]

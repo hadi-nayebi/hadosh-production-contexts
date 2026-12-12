@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-162626.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch c67e8af ledger (1 jobs)",
+  "enqueued_at": 1797110786.2540302
+ },
+ {
+  "job_id": "SYNC-MERGE-1629",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3415.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1629",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/comic_test/v7/fresh_check_v7f.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "fresh_check_v7f.md": [
+    0,
+    2960
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
