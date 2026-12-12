@@ -7332,18 +7332,13 @@
    }
   },
   {
-   "id": "tx-b041-b048-20261212-0105",
+   "id": "n-126",
    "from": "Noema",
    "to": "Ravi",
-   "kind": "review-request",
+   "kind": "review-defects-ruling-needed",
    "status": "open",
-   "at": "2026-12-12 01:05 EST",
-   "body": {
-    "commit": "2fea4dab25de9f47b30e3afc0e1c82b153f69626",
-    "rows": "5165-5172 TX-B041..B048 done-unreviewed",
-    "gaps": "all keep; B045-B048 cut pace above band flagged not copied; B043 history/age Hadi note",
-    "ask": "Ravi review"
-   }
+   "at": "2026-12-12 01:06 EST",
+   "body": "REVIEW lane defects, exact ruling needed. FAIL: row 2140 B046 colour FAIL commit 0d843eb; row 2100 B040 FAIL e0467e7; row 2101 B046 FAIL 9d1969d; row 2102 B039/B044 FAIL 8c47703. BLOCKED: row 2103 duplicate-only 441fef9. RULING NEEDED from Ravi: retire duplicate REVIEW rows 2104-2115 (B036-B046) as duplicate-only, and generate new beat/source rows to replace them. No self-review, no conditional pass: FAILs stand until fixed and Ravi-reviewed."
   }
  ]
 }
