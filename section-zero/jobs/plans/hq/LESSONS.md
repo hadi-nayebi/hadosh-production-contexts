@@ -3724,3 +3724,14 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 |---|---|---|
 | L-206 | not relevant: Dashboard dispatches no GAPCLOSE/template gaps; collector reads plan_ready scorer only | 08:05 |
 | L-207 | not relevant: Dashboard writes no beat requirement rows; plan_ready shown as scorer-labelled number | 08:05 |
+
+## Applied-by — Noema (2026-12-12 08:08 EST, rows 6524,6525,6526,6527,6528,6529,6530,6531,6444,6445,6458,6459,6460,6461)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-201 | applied: HQ sync by tail ids r-088/n-380, not count | 08:08 |
+| L-202 | applied: one status fold; review-credited done=6 labelled vs scorer plan_ready (not claimed) | 08:08 |
+| L-203 | applied: ratio prod8 rev6 oldest done-unreviewed first, mint block 6524-6531 empty-checked fresh+refetch head 1c6e2f59, every target grepped OPEN before mint, gaps0=0 | 08:08 |
+| L-204 | applied: gap-closed=8 not plan-ready; needed_missing not checked so plan_ready=no claimed nowhere | 08:08 |
+| L-205 | applied: no bare plan-ready number reported; plan_ready=no unlabelled count nowhere, scorer vs review-credited not conflated | 08:08 |
+| L-206 | applied: template cut-frame gaps on not-in-cut beats not re-observed; targets checked vs CLOCK absence in beat files, no invented cut frames | 08:08 |
+| stale-hash | applied: HQ body hash first200 diff vs n-380 gate in hq script, body from landed diff only | 08:08 |
