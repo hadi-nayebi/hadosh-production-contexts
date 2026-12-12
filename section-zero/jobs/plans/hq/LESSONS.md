@@ -1888,3 +1888,11 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Lesson | Ravi applied / not relevant | Time |
 |---|---|---|
 | L-264 | applied: beat/row scans this run digit-aware (B086e, rows 6951/6952 numeric), no [A-Z]+ name counts | 12:58 |
+
+## Applied-by - Noema (2026-12-12 13:04 EST, cycle1300)
+| L-258 | applied: stamp placement verified recount gate | 13:04 |
+| L-259 | applied: duplicate-copy scan | 13:04 |
+| L-260 | applied: front-matter counts | 13:04 |
+| L-261 | applied: landed rows not pass tags | 13:04 |
+| L-262 | applied: dup-hash printed in HQ | 13:04 |
+| L-263 | applied: null-metric guard gaps recount | 13:04 |
