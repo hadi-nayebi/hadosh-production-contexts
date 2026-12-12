@@ -1,0 +1,175 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-042950.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch d460da8 ledger (1 jobs)",
+  "enqueued_at": 1797067790.3204474
+ },
+ {
+  "job_id": "TLDR-0427",
+  "author": "ravi",
+  "files": [
+   "context/B061.md",
+   "context/B062.md",
+   "context/B063.md",
+   "context/B064.md",
+   "context/B065.md",
+   "context/B066.md",
+   "context/B067.md",
+   "context/B068.md",
+   "context/b061-065.style.md",
+   "context/b066-070.style.md",
+   "jobs/ctx/6125.md"
+  ],
+  "lines_added": 101,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B061.md": [
+    16010,
+    16260
+   ],
+   "B062.md": [
+    22208,
+    22458
+   ],
+   "B063.md": [
+    23803,
+    24053
+   ],
+   "B064.md": [
+    26153,
+    26403
+   ],
+   "B065.md": [
+    30549,
+    30799
+   ],
+   "B066.md": [
+    23050,
+    23300
+   ],
+   "B067.md": [
+    26663,
+    26913
+   ],
+   "B068.md": [
+    19379,
+    19629
+   ],
+   "b061-065.style.md": [
+    0,
+    3883
+   ],
+   "b066-070.style.md": [
+    0,
+    3124
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "canonical b061-065 + b066-070 style sheets + cites B061-B068, style rows 8 flipped",
+  "enqueued_at": 1797067819.334397
+ },
+ {
+  "job_id": "SKEL-FIX-B094E-B097A-SUBGAPS",
+  "author": "ravi",
+  "files": [
+   "context/RUNTIME_BUDGET.md",
+   "jobs/ctx/6122.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "RUNTIME_BUDGET.md": [
+    5135,
+    5706
+   ]
+  },
+  "steps": [
+   "pending/done-unreviewed: B094e\u2013B097a six sub-floor gaps \u2192 0.650 by chain shift; spool 1797067829533; validator 0 err; runtime 13:22.084"
+  ],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "RUNTIME_BUDGET row B094e\u2013B097a (+0.506188)",
+  "enqueued_at": 1797067848.7214594
+ },
+ {
+  "job_id": "SYNC-MERGE-0431",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1572.md",
+   "jobs/ctx/1574.md",
+   "jobs/ctx/1576.md",
+   "jobs/ctx/1580.md",
+   "jobs/ctx/1589.md",
+   "jobs/ctx/1930.md",
+   "jobs/ctx/1931.md",
+   "jobs/ctx/1938.md",
+   "jobs/ctx/1957.md",
+   "jobs/ctx/1958.md",
+   "jobs/ctx/1959.md",
+   "jobs/ctx/1961.md",
+   "jobs/ctx/1963.md",
+   "jobs/ctx/1966.md",
+   "jobs/ctx/1968.md",
+   "jobs/ctx/4063.md",
+   "jobs/ctx/5020.md",
+   "jobs/ctx/5022.md",
+   "jobs/ctx/5030.md",
+   "jobs/ctx/5183.md",
+   "jobs/ctx/5187.md",
+   "jobs/ctx/5189.md",
+   "jobs/ctx/5191.md",
+   "jobs/ctx/5193.md",
+   "jobs/ctx/5195.md",
+   "jobs/ctx/5197.md",
+   "jobs/ctx/5199.md",
+   "jobs/ctx/5201.md",
+   "jobs/ctx/5245.md",
+   "jobs/ctx/5356.md",
+   "jobs/ctx/5357.md",
+   "jobs/ctx/5359.md",
+   "jobs/ctx/5719.md",
+   "jobs/ctx/5724.md",
+   "jobs/ctx/5893.md",
+   "jobs/ctx/6036.md",
+   "jobs/ctx/6106.md",
+   "jobs/ctx/6111.md",
+   "jobs/ctx/6113.md",
+   "jobs/ctx/6114.md",
+   "jobs/ctx/6115.md"
+  ],
+  "lines_added": 63,
+  "lines_removed": 40,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 41 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0431",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 38,
+  "lines_removed": 38,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

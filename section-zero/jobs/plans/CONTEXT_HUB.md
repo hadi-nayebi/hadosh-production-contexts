@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-12 04:17 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 04:06 EST.
+Updated 2026-12-12 04:28 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 04:06 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **125** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **4365** files — done 1480 · to review 203 · running 1 · claimed 1 · pending 911 · deferred 1133 · done-skip 1 · duplicate 68 · ineffective 1 · machine-checked 16 · pending-redo 2 · review-failed 3 · reviewed-ineffective 1 · skipped 205 · waiting-context 311 · waiting-hadi 27 · withdrawn 1
+- Jobs: **4368** files — done 1490 · to review 198 · running 4 · pending 901 · deferred 1133 · blocked-asset 1 · done-skip 1 · duplicate 73 · ineffective 1 · machine-checked 16 · pending-redo 2 · review-failed 3 · reviewed-ineffective 1 · skipped 205 · waiting-context 311 · waiting-hadi 27 · withdrawn 1
 - Ready to plan: **28 / 125** beats · average completeness 64.6%
 - Noema findings folded in: 110 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -85,21 +85,21 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
-| 1 | Opening | B001–B008 | 8/8 | 50 | 0 | 48 | UNITS-DEF (04:01) |
-| 2 | 1D | B009–B020 | 12/12 | 44 | 0 | 48 | CTX-AUD-B020 (04:20) |
-| 3 | 2D | B021–B035 | 15/15 | 48 | 0 | 90 | CTX-P-B035 (04:20) |
+| 1 | Opening | B001–B008 | 8/8 | 50 | 0 | 48 | ATOM-B007-SYNC-107MS (04:26) |
+| 2 | 1D | B009–B020 | 12/12 | 44 | 0 | 48 | ATOM-B012-PULSE-SPACING (04:45) |
+| 3 | 2D | B021–B035 | 15/15 | 48 | 0 | 90 | ATOM-GAP-B021 (04:25) |
 | 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | SKEL-FIX-B046-BLACK-HANDOFF (04:20) |
 | 5 | Computer · local space | B049–B051 | 3/3 | 89 | 2 | 3 | CTX-AUD-B049 (04:16) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 93 | 2 | 7 | TLDR-0412 (04:20) |
 | 7 | Boatness | B055–B055 | 1/1 | 78 | 0 | 3 | CTX-CLK-B055 (02:12) |
 | 8 | Back to local space · purpose | B056–B064 | 9/9 | 62 | 1 | 30 | REVIEW-SKEL-FIX-B059 (04:36) |
 | 9 | House tour | B065–B077 | 12/12 | 77 | 5 | 42 | MANIFESTO-0400-R (04:22) |
-| 10 | Sphere | B078–B082c | 9/9 | 69 | 2 | 34 | GAPCLOSE-B078-B052-0413 (04:17) |
+| 10 | Sphere | B078–B082c | 9/9 | 69 | 2 | 34 | SKEL-FIX-MUSIC-CUE-B078-B087-B095 (04:30) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 62 | 0 | 2 | CTX-GAP-B082d-space (04:03) |
-| 12 | Language space | B083–B094 | 17/17 | 68 | 3 | 50 | SKEL-FIX-MUSIC-CUE-B078-B087-B095 (04:14) |
-| 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 69 | 0 | 18 | CTX-CLK-B094a (03:06) |
-| 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 58 | 0 | 27 | SKEL-FIX-B094J-GAPS (04:16) |
-| 15 | Directions keep producing | B095–B102 | 6/6 | 55 | 0 | 12 | SKEL-FIX-MUSIC-CUE-B078-B087-B095 (04:14) |
+| 12 | Language space | B083–B094 | 17/17 | 68 | 3 | 50 | SKEL-FIX-MUSIC-CUE-B078-B087-B095 (04:30) |
+| 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 69 | 0 | 24 | SKEL-FIX-B092-B094D-SUBGAPS (04:26) |
+| 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 58 | 0 | 27 | SKEL-FIX-B094E-B097A-SUBGAPS (04:28) |
+| 15 | Directions keep producing | B095–B102 | 6/6 | 55 | 0 | 12 | SKEL-FIX-MUSIC-CUE-B078-B087-B095 (04:30) |
 | 16 | Stay inside → Attention | B105–B108 | 4/4 | 49 | 0 | 17 | TX-B106 (04:12) |
 | 17 | Prediction | B109–B109 | 1/1 | 50 | 0 | 3 | UNITS-DEF (04:01) |
 
@@ -133,15 +133,15 @@ Last 20 commits on sz-jobs (cached 2026-12-12 04:06 EST):
 Recently finished locally:
 
 - 07:48 CTX-SCORER-CLOSED (ALL, done-unreviewed)
+- 04:45 ATOM-B012-PULSE-SPACING (B012, done-unreviewed)
 - 04:36 REVIEW-SKEL-FIX-B059 (B059, done)
-- 04:22 MANIFESTO-0400-R (B065, done-unreviewed)
-- 04:20 CTX-AUD-B020 (B020, done)
-- 04:20 CTX-AUD-B021 (B021, done)
-- 04:20 CTX-AUD-B023 (B023, done)
-- 04:20 CTX-AUD-B025 (B025, done)
-- 04:20 CTX-P-B035 (B035, done)
-- 04:20 SKEL-FIX-B046-BLACK-HANDOFF (B046, done-unreviewed)
-- 04:20 TLDR-0412 (B054, done-unreviewed)
+- 04:30 SKEL-FIX-MUSIC-CUE-B078-B087-B095 (B078,B087,B095, done)
+- 04:26 SKEL-FIX-B092-B094D-SUBGAPS (B092-B094d, done)
+- 04:22 CTX-GAP-B071-space (B071, done)
+- 04:22 CTX-GAP-B073-text (B073, done)
+- 04:22 CTX-GAP-B083-text (B083, done)
+- 04:22 CTX-CLK-B094g (B094g, done-unreviewed)
+- 04:22 MANIFESTO-0400-R (B065, done)
 
 ## Cross-project
 

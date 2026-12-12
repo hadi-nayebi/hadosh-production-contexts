@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ATOM-B012-PULSE-SPACING",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B012 pulses: one per mention, \u22650.5 s apart",
+  "files": [
+   "system/scenes/section-zero/b011-015.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "d460da8e90d731386ca3ed4b411d8f101138835f"
+ }
+]
