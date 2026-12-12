@@ -1,0 +1,139 @@
+[
+ {
+  "job_id": "TLDR-0857",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TLDR-0857.md",
+   "jobs/ctx/6070.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-TLDR-0857.md": [
+    0,
+    527
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review TLDR-0857 (REVIEW-TLDR-0857)",
+  "enqueued_at": 1797097672.4473443
+ },
+ {
+  "job_id": "MANIFESTO-0900",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-MANIFESTO-0900.md",
+   "jobs/ctx/6072.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-MANIFESTO-0900.md": [
+    0,
+    552
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review MANIFESTO-0900 (REVIEW-MANIFESTO-0900)",
+  "enqueued_at": 1797097678.1360857
+ },
+ {
+  "job_id": "CONVERGE-0905",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CONVERGE-0905.md",
+   "jobs/ctx/6073.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "REVIEW-CONVERGE-0905.md": [
+    0,
+    501
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review CONVERGE-0905 (REVIEW-CONVERGE-0905)",
+  "enqueued_at": 1797097682.2343802
+ },
+ {
+  "job_id": "TLDR-0912",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TLDR-0912.md",
+   "jobs/ctx/6086.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-TLDR-0912.md": [
+    0,
+    483
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review TLDR-0912 (REVIEW-TLDR-0912)",
+  "enqueued_at": 1797097685.7338176
+ },
+ {
+  "job_id": "TLDR-0927",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TLDR-0927.md",
+   "jobs/ctx/6087.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-TLDR-0927.md": [
+    0,
+    444
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review TLDR-0927 (REVIEW-TLDR-0927)",
+  "enqueued_at": 1797097689.139814
+ },
+ {
+  "job_id": "SYNC-MERGE-1249",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1821.md",
+   "jobs/ctx/3284.md",
+   "jobs/ctx/6935.md",
+   "jobs/ctx/6937.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1249",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "hq/INSTRUCTION_PARITY.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
