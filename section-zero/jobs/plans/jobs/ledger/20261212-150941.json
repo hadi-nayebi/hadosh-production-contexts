@@ -1,0 +1,102 @@
+[
+ {
+  "job_id": "LAYER-B047-1",
+  "author": "ravi",
+  "files": [
+   "context/B047.md",
+   "jobs/ctx/3157.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B047.md": [
+    48128,
+    48681
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B047 background = shared room/tray/flower, skel-black removed; stage queue 1797104425923-LAYER-B047-1; B047>B048 diff 101.6->0.0",
+  "enqueued_at": 1797106007.6733222
+ },
+ {
+  "job_id": "CONVERGE-1505",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B056.md",
+   "context/B062.md",
+   "jobs/ctx/7145.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 23,
+  "beat_bytes": {
+   "B056.md": [
+    103508,
+    103897
+   ],
+   "B062.md": [
+    84331,
+    85144
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "resolve B056 style-patch and B062 defect_label duplicates, hub regen, lessons L-287..L-292",
+  "enqueued_at": 1797106050.6822517
+ },
+ {
+  "job_id": "SYNC-MERGE-1509",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3265.md",
+   "jobs/ctx/3272.md",
+   "jobs/ctx/3355.md",
+   "jobs/ctx/3397.md",
+   "jobs/ctx/6056.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1509",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/hub_cache.json",
+   "context/units/unit-01/CLOCK_TABLE.json",
+   "context/units/unit-01/CLOCK_TABLE.md",
+   "context/units/unit-01/appendix_v4.json",
+   "context/units/unit-01/appendix_v4_v5copy.json",
+   "context/units/unit-01/build_pdf_ravi.py",
+   "context/units/unit-01/build_pdf_ravi_v5.py",
+   "context/units/unit-01/changelog_v6.txt",
+   "context/units/unit-01/consolidation_v5.json",
+   "context/units/unit-01/desc_v4.json",
+   "context/units/unit-01/fresh_check_v6.md"
+  ],
+  "lines_added": 1875,
+  "lines_removed": 62,
+  "beat_bytes": {
+   "CLOCK_TABLE.md": [
+    0,
+    4455
+   ],
+   "fresh_check_v6.md": [
+    0,
+    8900
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]

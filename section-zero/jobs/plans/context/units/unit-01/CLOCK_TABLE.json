@@ -1,0 +1,913 @@
+[
+ {
+  "screen": [
+   1.07,
+   1.9
+  ],
+  "json": [
+   1.26,
+   2.1
+  ],
+  "offset": -0.19,
+  "items": [
+   "flash1-bezel-spill",
+   "flash1-glow"
+  ],
+  "n_keys": 2
+ },
+ {
+  "screen": [
+   1.09,
+   1.76
+  ],
+  "json": [
+   1.29,
+   1.96
+  ],
+  "offset": -0.2,
+  "items": [
+   "flash1-glare"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   1.72,
+   1.81
+  ],
+  "json": [
+   2.21,
+   2.34
+  ],
+  "offset": -0.49,
+  "items": [
+   "words-dot"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   1.72,
+   2.3
+  ],
+  "json": [
+   2.21,
+   2.9
+  ],
+  "offset": -0.49,
+  "items": [
+   "words-label",
+   "words-shadow"
+  ],
+  "n_keys": 4
+ },
+ {
+  "screen": [
+   1.72,
+   2.33
+  ],
+  "json": [
+   2.21,
+   2.91
+  ],
+  "offset": -0.49,
+  "items": [
+   "words-label",
+   "words-shadow"
+  ],
+  "n_keys": 3
+ },
+ {
+  "screen": [
+   1.72,
+   2.74
+  ],
+  "json": [
+   2.21,
+   3.03
+  ],
+  "offset": -0.49,
+  "items": [
+   "words-shadow"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   2.47,
+   2.93
+  ],
+  "json": [
+   2.87,
+   3.4
+  ],
+  "offset": -0.4,
+  "items": [
+   "numbers-label",
+   "numbers-shadow"
+  ],
+  "n_keys": 4
+ },
+ {
+  "screen": [
+   2.47,
+   2.94
+  ],
+  "json": [
+   2.87,
+   3.4
+  ],
+  "offset": -0.4,
+  "items": [
+   "numbers-shadow"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   2.47,
+   3.18
+  ],
+  "json": [
+   2.87,
+   3.6
+  ],
+  "offset": -0.4,
+  "items": [
+   "numbers-shadow"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   2.47,
+   6.14
+  ],
+  "json": [
+   2.87,
+   5.77
+  ],
+  "offset": -0.4,
+  "items": [
+   "numbers-label",
+   "numbers-shadow"
+  ],
+  "n_keys": 2
+ },
+ {
+  "screen": [
+   2.51,
+   2.55
+  ],
+  "json": [
+   2.91,
+   2.95
+  ],
+  "offset": -0.4,
+  "items": [
+   "numbers-dot"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   6.16,
+   6.77
+  ],
+  "json": [
+   6.09,
+   6.57
+  ],
+  "offset": 0.07,
+  "items": [
+   "turning-page-2"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   6.27,
+   6.99
+  ],
+  "json": [
+   6.89,
+   7.56
+  ],
+  "offset": -0.62,
+  "items": [
+   "english-shadow",
+   "english-shadow-silhouette"
+  ],
+  "n_keys": 2
+ },
+ {
+  "screen": [
+   6.27,
+   7.0
+  ],
+  "json": [
+   6.89,
+   7.57
+  ],
+  "offset": -0.62,
+  "items": [
+   "english-label",
+   "english-shadow"
+  ],
+  "n_keys": 4
+ },
+ {
+  "screen": [
+   6.27,
+   7.08
+  ],
+  "json": [
+   6.89,
+   7.65
+  ],
+  "offset": -0.62,
+  "items": [
+   "english-shadow"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   6.27,
+   9.99
+  ],
+  "json": [
+   6.89,
+   10.08
+  ],
+  "offset": -0.62,
+  "items": [
+   "english-label"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   6.58,
+   7.19
+  ],
+  "json": [
+   6.42,
+   6.89
+  ],
+  "offset": 0.16,
+  "items": [
+   "turning-page-3"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   9.6,
+   10.38
+  ],
+  "json": [
+   10.33,
+   11.18
+  ],
+  "offset": -0.73,
+  "items": [
+   "count-label",
+   "count-shadow"
+  ],
+  "n_keys": 2
+ },
+ {
+  "screen": [
+   9.6,
+   10.4
+  ],
+  "json": [
+   10.33,
+   11.2
+  ],
+  "offset": -0.73,
+  "items": [
+   "count-label",
+   "count-shadow"
+  ],
+  "n_keys": 4
+ },
+ {
+  "screen": [
+   9.6,
+   10.42
+  ],
+  "json": [
+   10.33,
+   11.21
+  ],
+  "offset": -0.73,
+  "items": [
+   "count-shadow"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   9.6,
+   10.45
+  ],
+  "json": [
+   10.33,
+   11.25
+  ],
+  "offset": -0.73,
+  "items": [
+   "count-label",
+   "count-shadow-silhouette"
+  ],
+  "n_keys": 2
+ },
+ {
+  "screen": [
+   9.6,
+   10.68
+  ],
+  "json": [
+   10.33,
+   11.47
+  ],
+  "offset": -0.73,
+  "items": [
+   "count-shadow"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   9.66,
+   9.71
+  ],
+  "json": [
+   10.4,
+   10.47
+  ],
+  "offset": -0.74,
+  "items": [
+   "count-dot"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   16.52,
+   19.71
+  ],
+  "json": [
+   16.1,
+   19.6
+  ],
+  "offset": 0.42,
+  "items": [
+   "writing-angle"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   16.72,
+   18.04
+  ],
+  "json": [
+   16.26,
+   17.47
+  ],
+  "offset": 0.46,
+  "items": [
+   "junction-ring"
+  ],
+  "n_keys": 2
+ },
+ {
+  "screen": [
+   19.4,
+   19.4
+  ],
+  "json": [
+   18.83,
+   18.83
+  ],
+  "offset": 0.57,
+  "items": [
+   "option-upper"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   19.49,
+   19.49
+  ],
+  "json": [
+   18.96,
+   18.96
+  ],
+  "offset": 0.53,
+  "items": [
+   "option-lower"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   19.93,
+   21.89
+  ],
+  "json": [
+   20.29,
+   21.33
+  ],
+  "offset": -0.36,
+  "items": [
+   "junction-ring"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   22.36,
+   22.36
+  ],
+  "json": [
+   21.79,
+   21.79
+  ],
+  "offset": 0.57,
+  "items": [
+   "b7-crt-diagram"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   22.92,
+   22.92
+  ],
+  "json": [
+   22.35,
+   22.35
+  ],
+  "offset": 0.57,
+  "items": [
+   "b7-crt-step"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   23.9,
+   31.95
+  ],
+  "json": [
+   23.33,
+   29.65
+  ],
+  "offset": 0.57,
+  "items": [
+   "b8-crt-step"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   25.59,
+   26.02
+  ],
+  "json": [
+   25.02,
+   25.45
+  ],
+  "offset": 0.57,
+  "items": [
+   "b8-words"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   26.09,
+   26.66
+  ],
+  "json": [
+   25.52,
+   26.09
+  ],
+  "offset": 0.57,
+  "items": [
+   "numeral-reflection"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   26.09,
+   26.69
+  ],
+  "json": [
+   25.52,
+   26.15
+  ],
+  "offset": 0.57,
+  "items": [
+   "numeral-reflection"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   26.09,
+   26.72
+  ],
+  "json": [
+   25.52,
+   26.15
+  ],
+  "offset": 0.57,
+  "items": [
+   "b8-numbers"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   26.09,
+   26.77
+  ],
+  "json": [
+   25.52,
+   26.2
+  ],
+  "offset": 0.57,
+  "items": [
+   "b8-numbers"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   27.94,
+   33.14
+  ],
+  "json": [
+   27.37,
+   30.52
+  ],
+  "offset": 0.57,
+  "items": [
+   "title-warm-tint"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   28.71,
+   29.34
+  ],
+  "json": [
+   28.14,
+   28.77
+  ],
+  "offset": 0.57,
+  "items": [
+   "b8-rear-daylight"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   28.73,
+   29.26
+  ],
+  "json": [
+   28.16,
+   28.69
+  ],
+  "offset": 0.57,
+  "items": [
+   "b8-transformer",
+   "transformer-warm"
+  ],
+  "n_keys": 2
+ },
+ {
+  "screen": [
+   28.77,
+   29.26
+  ],
+  "json": [
+   28.2,
+   28.69
+  ],
+  "offset": 0.57,
+  "items": [
+   "b8-title-contact"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   31.46,
+   31.95
+  ],
+  "json": [
+   29.29,
+   29.65
+  ],
+  "offset": 2.17,
+  "items": [
+   "b8-crt-diagram"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   31.73,
+   32.23
+  ],
+  "json": [
+   29.49,
+   29.86
+  ],
+  "offset": 2.24,
+  "items": [
+   "b8-google"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   31.95,
+   32.23
+  ],
+  "json": [
+   29.65,
+   29.86
+  ],
+  "offset": 2.3,
+  "items": [
+   "b8-google"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   33.82,
+   34.87
+  ],
+  "json": [
+   30.92,
+   31.97
+  ],
+  "offset": 2.9,
+  "items": [
+   "handoff-writing-set"
+  ],
+  "n_keys": 2
+ },
+ {
+  "screen": [
+   34.23,
+   35.65
+  ],
+  "json": [
+   31.33,
+   32.75
+  ],
+  "offset": 2.9,
+  "items": [
+   "handoff-numbers",
+   "handoff-numbers-shadow",
+   "handoff-words",
+   "handoff-words-shadow"
+  ],
+  "n_keys": 6
+ },
+ {
+  "screen": [
+   34.68,
+   35.65
+  ],
+  "json": [
+   31.78,
+   32.75
+  ],
+  "offset": 2.9,
+  "items": [
+   "handoff-numbers",
+   "handoff-words"
+  ],
+  "n_keys": 2
+ },
+ {
+  "screen": [
+   35.12,
+   35.95
+  ],
+  "json": [
+   32.22,
+   33.05
+  ],
+  "offset": 2.9,
+  "items": [
+   "handoff-google",
+   "handoff-rear-bench-mask",
+   "handoff-title-contact"
+  ],
+  "n_keys": 3
+ },
+ {
+  "screen": [
+   35.57,
+   35.95
+  ],
+  "json": [
+   32.67,
+   33.05
+  ],
+  "offset": 2.9,
+  "items": [
+   "handoff-screen-wakes"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   36.34,
+   36.52
+  ],
+  "json": [
+   33.44,
+   33.62
+  ],
+  "offset": 2.9,
+  "items": [
+   "handoff-book-shadow",
+   "handoff-rest-shadow"
+  ],
+  "n_keys": 2
+ },
+ {
+  "screen": [
+   37.53,
+   37.66
+  ],
+  "json": [
+   34.63,
+   34.76
+  ],
+  "offset": 2.9,
+  "items": [
+   "tray-landing"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   37.53,
+   37.9
+  ],
+  "json": [
+   34.63,
+   35.0
+  ],
+  "offset": 2.9,
+  "items": [
+   "tray-landing"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   37.53,
+   37.93
+  ],
+  "json": [
+   34.63,
+   35.03
+  ],
+  "offset": 2.9,
+  "items": [
+   "tray-contact-shadow"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   37.53,
+   38.08
+  ],
+  "json": [
+   34.63,
+   35.18
+  ],
+  "offset": 2.9,
+  "items": [
+   "tray-contact-shadow",
+   "tray-landing"
+  ],
+  "n_keys": 2
+ },
+ {
+  "screen": [
+   38.74,
+   40.9
+  ],
+  "json": [
+   36.6,
+   38.77
+  ],
+  "offset": 2.14,
+  "items": [
+   "camera"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   38.74,
+   40.94
+  ],
+  "json": [
+   36.6,
+   38.8
+  ],
+  "offset": 2.14,
+  "items": [
+   "camera",
+   "tray-pass",
+   "tray-shadow-pass"
+  ],
+  "n_keys": 5
+ },
+ {
+  "screen": [
+   38.74,
+   40.97
+  ],
+  "json": [
+   36.6,
+   38.83
+  ],
+  "offset": 2.14,
+  "items": [
+   "camera"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   38.74,
+   41.1
+  ],
+  "json": [
+   36.6,
+   38.97
+  ],
+  "offset": 2.14,
+  "items": [
+   "book-pass",
+   "book-shadow-pass",
+   "book-soft-shadow-pass",
+   "room-pass",
+   "tray-pass",
+   "tray-shadow-pass"
+  ],
+  "n_keys": 6
+ },
+ {
+  "screen": [
+   38.84,
+   40.51
+  ],
+  "json": [
+   36.7,
+   38.38
+  ],
+  "offset": 2.14,
+  "items": [
+   "book-shadow-pass"
+  ],
+  "n_keys": 1
+ },
+ {
+  "screen": [
+   39.96,
+   40.51
+  ],
+  "json": [
+   37.83,
+   38.38
+  ],
+  "offset": 2.13,
+  "items": [
+   "book-soft-shadow-pass"
+  ],
+  "n_keys": 1
+ }
+]

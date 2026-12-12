@@ -67,7 +67,8 @@ def header(d, t): d.text((mar, 36), f'Section Zero · Unit 1 · {ver} · {t}', f
 pg, d = newp(); header(d, 'status')
 d.rounded_rectangle([mar, 110, W - mar, 520], 40, fill=(250, 244, 226), outline=(200, 160, 60), width=8)
 d.text((mar + 60, 140), f"Consolidated: {score:.0f}%", font=fnt(150, True), fill=(30, 30, 30))
-d.text((mar + 60, 340), f"final (100%) est. {C['eta_final_est']}  ·  {C['eta_note']}", font=fnt(66, True), fill=(120, 80, 10))
+d.text((mar + 60, 340), f"final (100%) est. {C['eta_final_est']}  ·  {C['eta_note']}", font=fnt(54, True), fill=(120, 80, 10))
+if C.get('cover_note'): d.text((mar + 60, 425), C['cover_note'], font=fnt(42, True), fill=(30, 110, 50))
 bx0, bx1 = mar + 1900, W - mar - 60
 d.rounded_rectangle([bx0, 190, bx1, 290], 30, fill=(230, 225, 210))
 d.rounded_rectangle([bx0, 190, bx0 + int((bx1 - bx0) * score / 100), 290], 30, fill=(214, 160, 40))
@@ -123,7 +124,7 @@ def draw_timeline(d, ty):
         else: d.text((X(z) - tw - 6, rows['beats'] - 46), b, font=lf, fill=INK)   # narrow window: label above, right-aligned to the bar
         d.rectangle([X(v['t0']), rows['speech'], X(v['t1']), rows['speech'] + 60], fill=(120, 150, 110))
     ev = [(1.2, 'LLM'), (1.72, 'WORDS'), (2.47, 'NUMBERS'), (6.27, 'ENGLISH'), (9.6, '1,2,3 + curl'), (12.15, 'flash'),
-          (14.71, 'card'), (18.83, 'fork'), (21.79, 'CRT fork'), (25.59, 'pulses'), (28.77, 'LANGUAGE MODELS'),
+          (14.71, 'card'), (19.40, 'fork'), (22.36, 'CRT fork'), (25.59, 'pulses'), (28.77, 'LANGUAGE MODELS'),
           (31.73, 'Google'), (34.23, 'props leave'), (37.53, 'tray'), (38.74, 'camera drop')]
     for i, (t, lab) in enumerate(ev):
         yy = rows['moves'] + (i % 4) * 75
@@ -169,10 +170,10 @@ def textpage(title, items, hw=100, bw=112):
 textpage('Written description: what is said, and what moves while it is said',
          [(f"P{p['panel']} · {p['beat']} · spoken {p['t0']:.2f}–{p['t1']:.2f} s   “{p['text']}”", 'Moving: ' + p['moves']) for p in P])
 app = [
-    "Source: frames rendered by our own player from the scene JSON (local checkout; B001–B008 believed identical to live, hash proof pending). Times are scene seconds; words and spoken times from speech-to-text on each voice file (captions.json); motion times from the JSON timeline (TIMELINE.md).",
+    "Source: frames rendered by our own player from the scene JSON (local checkout work/alt-wt). Hash proof (HASH_PROOF.md): fragments b001-005.json and b006-010.json are byte-identical to live (blobs 31f27ca, f67dce6); the root file differs only after 240 s, so B001–B008 = live, PROVEN. Words and spoken times from speech-to-text on each voice file (captions.json).",
     "B007 wording: what plays now is Hadi's 2026-12-11 02:35 revert, '...behind the language model that researchers at Google built.', in Ravi's placeholder voice until the cloned take arrives. v0/v1 balloons used an older JSON copy ('...built on the transformer that researchers at Google introduced.'); v2 fixes that.",
     "Sign: our video reads LANGUAGE MODELS (old U01 notes describing the cut said TRANSFORMER).",
-    "One clock (open): the film clock slows from 29.4 s, so every key after it shows about 2.13 s later than its JSON number (tray: JSON 34.63, seen 37.53; Google: seen 31.73, 0.76 s after the word 'Google'). The camera drop runs on its own clock (JSON 36.6–38.97, seen 38.74–41.10). To be reconciled into one clock before approval.",
+    "One clock: every time in this PDF (panel strips, description, timeline) is SCREEN time, what the viewer sees and hears. Where a JSON key time differs, the next page lists both (59 rows, CLOCK_TABLE.md). Main causes: the film clock slows 29.4–33.47 s (+2.13 s after it: camera push JSON 36.60 = screen 38.74); B008 handoff/tray group +2.90; B007 group +0.57; early label groups run 0.2–0.73 s ahead. The JSON fix is job row 7004 (UPDF-APPLY-U01), released by Hadi's approval; this PDF is the anchor.",
     "Panel moments: P6 frame is 15.9 s, after its line ends (15.39), so the pencil line (15.15–15.76) shows. P11 frame is 32.8 s, just after its line ends (31.50), because Google only appears at 31.73–32.23. P13 frame is 38.3 s, after its line ends (37.72), to show the tray landed (37.53–38.08).",
     "Layout standard (PANEL_SPEC.md): A4 landscape, 2x2, 16:9 panels; at most 2 balloons and 30 words per panel, 20 words per balloon; balloons only on still background, never on a prop or on-screen word; linked balloons continue with '...'. Sources: Dark Horse script guide; Mort Weisinger via Alan Moore.",
     "Comic test result: frame-to-comic keeps 96% of details in v3 and all 4 named effect drifts are fixed in v4 (comic_test/RETENTION.md). Variants: none in Unit 1 yet; A/B versions get their own panel row.",
@@ -180,6 +181,11 @@ app = [
     "Score (computed from consolidation.json): " + '; '.join(f"{mark(i['done'])} {i['label']} {i['weight'] * i['done']:.0f}/{i['weight']}" for i in C['items']) + f". Total {score:.0f}%.",
 ]
 textpage('Appendix: sources, open items, metadata', [(f"{i + 1}.", a) for i, a in enumerate(app)])
+ct = os.path.join(H, 'CLOCK_TABLE.json')
+if os.path.exists(ct):
+    rows = json.load(open(ct))
+    textpage('Appendix: one clock - screen time vs JSON key time (every key that differs)',
+             [(f"screen {r['screen'][0]:.2f}–{r['screen'][1]:.2f} s  ·  JSON {r['json'][0]:.2f}–{r['json'][1]:.2f} s  ·  {r['offset']:+.2f} s", ', '.join(r['items'])) for r in rows], hw=110, bw=120)
 ba = os.path.join(H, 'comic_test', 'lettering_before_after.png')
 if os.path.exists(ba):
     pg, d = newp(); header(d, 'appendix: lettering before / after')

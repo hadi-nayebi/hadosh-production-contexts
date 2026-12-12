@@ -1,0 +1,429 @@
+{
+ "version": "v4",
+ "panels": [
+  {
+   "panel": 1,
+   "beat": "B001",
+   "text": "Have you ever wondered how a language model…",
+   "words": 8,
+   "t0": 0.0,
+   "t1": 1.9,
+   "frame_t": 1.9,
+   "keepout": [
+    [
+     0.64,
+     0.34,
+     0.88,
+     0.66
+    ]
+   ],
+   "moves": "Wide, still workshop; the dictionary lies open on the big table. 1.07–1.90 the CRT flashes (glare, glow and bezel spill, peak 1.34). 1.20–1.66 LLM wipes onto the screen left to right as the screen wakes (1.27–1.70). At the panel moment (1.90 s) WORDS has just begun rising off the open book (1.72–2.33).",
+   "balloons": [
+    "Have ~you~ ever wondered ~how~ ~a~ **language** **model**…"
+   ]
+  },
+  {
+   "panel": 2,
+   "beat": "B001",
+   "text": "…turns words into numbers without losing their meaning?",
+   "words": 8,
+   "t0": 1.9,
+   "t1": 4.62,
+   "frame_t": 4.0,
+   "keepout": [
+    [
+     0.64,
+     0.34,
+     0.88,
+     0.66
+    ]
+   ],
+   "moves": "1.72–2.33 WORDS grows out of the open book and lands front-left (lands 2.30, on “words”). 2.47–2.93 NUMBERS flies out of the computer and lands centre (lands 2.93, on “numbers”). LLM stays on the screen.",
+   "balloons": [
+    "…turns **words** ~into~ numbers…",
+    "without losing ~their~ **meaning?**"
+   ]
+  },
+  {
+   "panel": 3,
+   "beat": "B002",
+   "text": "Suppose I gave you every word in English, and asked you to do one thing.",
+   "words": 15,
+   "t0": 5.3,
+   "t1": 8.88,
+   "frame_t": 8.0,
+   "keepout": [
+    [
+     0.64,
+     0.34,
+     0.88,
+     0.66
+    ]
+   ],
+   "moves": "5.44–6.14 NUMBERS shrinks and fades. 5.74–7.19 three dictionary pages turn. 6.27–7.00 ENGLISH rises out of the book and lands beside WORDS (lands 7.00, on “English”).",
+   "balloons": [
+    "Suppose ~I~ gave ~you~ every word ~in~ **English,** ~and~ asked ~you~ ~to~ do one **thing.**"
+   ]
+  },
+  {
+   "panel": 4,
+   "beat": "B003",
+   "text": "Turn each word into numbers…",
+   "words": 5,
+   "t0": 9.37,
+   "t1": 10.65,
+   "frame_t": 10.6,
+   "keepout": [
+    [
+     0.64,
+     0.34,
+     0.88,
+     0.66
+    ]
+   ],
+   "moves": "9.60–9.99 ENGLISH shrinks away. 9.60–10.45 “1, 2, 3…” flies out of the computer and lands where NUMBERS was (lands 10.40, on “numbers”). 9.60–10.40 a green curl arrow loops from WORDS toward the numbers; it fades 11.00–11.50.",
+   "balloons": [
+    "Turn each word ~into~ **numbers**…"
+   ]
+  },
+  {
+   "panel": 5,
+   "beat": "B003",
+   "text": "…in such a way that a computer could understand what they mean.",
+   "words": 12,
+   "t0": 10.65,
+   "t1": 13.99,
+   "frame_t": 12.3,
+   "keepout": [
+    [
+     0.64,
+     0.34,
+     0.88,
+     0.66
+    ]
+   ],
+   "moves": "WORDS and “1, 2, 3…” hold on the table. 12.15–12.63 second CRT flash (peak 12.31, on “computer”). LLM still on the screen.",
+   "balloons": [
+    "…~in~ such ~a~ way ~that~ ~a~ **computer** could understand what they **mean.**"
+   ]
+  },
+  {
+   "panel": 6,
+   "beat": "B004",
+   "text": "Where would you begin?",
+   "words": 4,
+   "t0": 14.57,
+   "t1": 15.39,
+   "frame_t": 15.9,
+   "keepout": [
+    [
+     0.64,
+     0.34,
+     0.88,
+     0.66
+    ]
+   ],
+   "moves": "14.71–15.01 a white card drops onto the table, front right. 14.82–15.07 a pencil arrives on it. 15.15–15.76 the pencil draws a line across the card.",
+   "balloons": [
+    "Where would ~you~ **begin?**"
+   ]
+  },
+  {
+   "panel": 7,
+   "beat": "B005",
+   "text": "At a few points, we will stop just where that idea runs into trouble.",
+   "words": 14,
+   "t0": 16.67,
+   "t1": 19.67,
+   "frame_t": 19.0,
+   "keepout": [
+    [
+     0.64,
+     0.34,
+     0.88,
+     0.66
+    ]
+   ],
+   "moves": "16.52–19.71 the pencil keeps drawing the route (its angle tilts). 19.40 the upper fork branch appears, 19.49 the lower one, at the end of “runs into trouble” (speech ends 19.67). 19.93 the junction ring begins to glow. The panel frame (19.0 s) is just before the branches appear.",
+   "balloons": [
+    "~At~ ~a~ few **points,** ~we~ ~will~ stop just where ~that~ idea runs ~into~ **trouble.**"
+   ]
+  },
+  {
+   "panel": 8,
+   "beat": "B006",
+   "text": "Before the answer appears, try to find the next move.",
+   "words": 10,
+   "t0": 20.17,
+   "t1": 23.43,
+   "frame_t": 22.8,
+   "keepout": [
+    [
+     0.64,
+     0.34,
+     0.88,
+     0.66
+    ]
+   ],
+   "moves": "Junction ring glows (19.93–21.89, peak 20.20). 22.36 the CRT trades LLM for the fork diagram; 22.92 the next-step dot appears on the screen (just after this panel's 22.8 s frame). Card with the forked route stays.",
+   "balloons": [
+    "Before ~the~ **answer** appears, try ~to~ find ~the~ next **move.**"
+   ]
+  },
+  {
+   "panel": 9,
+   "beat": "B007",
+   "text": "Starting with what you already know about words and numbers…",
+   "words": 10,
+   "t0": 23.57,
+   "t1": 26.89,
+   "frame_t": 26.26,
+   "keepout": [
+    [
+     0.64,
+     0.34,
+     0.88,
+     0.66
+    ]
+   ],
+   "moves": "25.59–26.02 WORDS pulses once (on “words”). 26.09–26.72 “1, 2, 3…” brightens with a reflection sweep (on “numbers”). The fork diagram slowly fades from the CRT (23.90–31.95).",
+   "balloons": [
+    "Starting ~with~ what ~you~ already know about **words** ~and~ **numbers**…"
+   ]
+  },
+  {
+   "panel": 10,
+   "beat": "B007",
+   "text": "…you can discover some of the reasoning behind the language model…",
+   "words": 11,
+   "t0": 26.89,
+   "t1": 29.95,
+   "frame_t": 29.5,
+   "keepout": [
+    [
+     0.64,
+     0.34,
+     0.88,
+     0.66
+    ],
+    [
+     0.38,
+     0.26,
+     0.64,
+     0.38
+    ],
+    [
+     0.65,
+     0.2,
+     0.74,
+     0.34
+    ]
+   ],
+   "moves": "27.90 the bench lamp fades up, lit at 28.50 (peak 29.03). 28.71–29.34 rear daylight brightens. 28.77–29.26 the LANGUAGE MODELS sign settles on the back bench, just before “language” (29.19).",
+   "balloons": [
+    "…~you~ ~can~ discover some ~of~ ~the~ **reasoning** behind ~the~ language model…"
+   ]
+  },
+  {
+   "panel": 11,
+   "beat": "B007",
+   "text": "…that researchers at Google built.",
+   "words": 5,
+   "t0": 29.95,
+   "t1": 31.5,
+   "frame_t": 32.8,
+   "keepout": [
+    [
+     0.64,
+     0.34,
+     0.88,
+     0.66
+    ],
+    [
+     0.38,
+     0.26,
+     0.64,
+     0.38
+    ],
+    [
+     0.65,
+     0.2,
+     0.74,
+     0.34
+    ]
+   ],
+   "moves": "31.46–31.95 the fork diagram leaves the CRT. 31.73–32.23 Google wipes down onto the screen, 0.76 s after “Google” is spoken (30.97). Lamp goes off by 33.15.",
+   "balloons": [
+    "…~that~ researchers ~at~ **Google** built."
+   ]
+  },
+  {
+   "panel": 12,
+   "beat": "B008",
+   "text": "And the picture you develop here will be one of our tools…",
+   "words": 12,
+   "t0": 33.58,
+   "t1": 36.54,
+   "frame_t": 35.0,
+   "keepout": [
+    [
+     0.64,
+     0.34,
+     0.88,
+     0.66
+    ],
+    [
+     0.38,
+     0.26,
+     0.64,
+     0.38
+    ]
+   ],
+   "moves": "34.23–35.65 WORDS and “1, 2, 3…” shrink and fade; card and pencil are gone; the book closes. 35.12–35.95 Google, the sign’s contact shadow and the lamp glow fade; the screen goes dark 35.57–35.95. At the panel moment (35.0 s) the bench lamp is already gone (off by 33.15).",
+   "balloons": [
+    "~And~ ~the~ **picture** ~you~ develop here ~will~ ~be~ one ~of~ our **tools**…"
+   ]
+  },
+  {
+   "panel": 13,
+   "beat": "B008",
+   "text": "…throughout the rest of the series.",
+   "words": 6,
+   "t0": 36.54,
+   "t1": 37.72,
+   "frame_t": 38.3,
+   "keepout": [
+    [
+     0.64,
+     0.34,
+     0.88,
+     0.66
+    ]
+   ],
+   "moves": "Empty table, dark screen, closed book at left. 37.53–38.08 a pale ceramic tray drops onto the table centre.",
+   "balloons": [
+    "…throughout ~the~ rest ~of~ ~the~ **series.**"
+   ]
+  },
+  {
+   "panel": 14,
+   "beat": "B009",
+   "text": "Let’s try the simplest thing.",
+   "words": 5,
+   "t0": 38.21,
+   "t1": 40.09,
+   "frame_t": 39.9,
+   "keepout": [
+    [
+     0,
+     0,
+     0.27,
+     0.55
+    ],
+    [
+     0.86,
+     0,
+     1,
+     0.55
+    ]
+   ],
+   "moves": "38.74–41.10 the camera pushes down from the wide room onto the tray. Unit 1 ends at 40.09, end of this line; Unit 2 continues the push.",
+   "balloons": [
+    "Let’s try ~the~ **simplest** thing."
+   ]
+  }
+ ],
+ "beats": {
+  "B001": {
+   "t0": 0.0,
+   "t1": 4.62,
+   "win": [
+    0,
+    5.267
+   ],
+   "text": "Have you ever wondered how a language model turns words into numbers without losing their meaning?",
+   "voice": "Hadi take"
+  },
+  "B002": {
+   "t0": 5.3,
+   "t1": 8.88,
+   "win": [
+    5.267,
+    9.367
+   ],
+   "text": "Suppose I gave you every word in English, and asked you to do one thing.",
+   "voice": "Hadi take"
+  },
+  "B003": {
+   "t0": 9.367,
+   "t1": 13.987,
+   "win": [
+    9.367,
+    14.1
+   ],
+   "text": "Turn each word into numbers in such a way that a computer could understand what they mean.",
+   "voice": "Hadi take"
+  },
+  "B004": {
+   "t0": 14.567,
+   "t1": 15.387,
+   "win": [
+    14.1,
+    16.267
+   ],
+   "text": "Where would you begin?",
+   "voice": "Hadi take"
+  },
+  "B005": {
+   "t0": 16.667,
+   "t1": 19.667,
+   "win": [
+    16.267,
+    20.3
+   ],
+   "text": "At a few points, we will stop just where that idea runs into trouble.",
+   "voice": "Hadi take"
+  },
+  "B006": {
+   "t0": 20.17,
+   "t1": 23.43,
+   "win": [
+    20.3,
+    23.9
+   ],
+   "text": "Before the answer appears, try to find the next move.",
+   "voice": "Hadi take"
+  },
+  "B007": {
+   "t0": 23.565,
+   "t1": 31.505,
+   "win": [
+    23.9,
+    33.478
+   ],
+   "text": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.",
+   "voice": "Ravi TTS placeholder"
+  },
+  "B008": {
+   "t0": 33.578,
+   "t1": 37.718,
+   "win": [
+    33.478,
+    38.578
+   ],
+   "text": "And the picture you develop here will be one of our tools throughout the rest of the series.",
+   "voice": "Hadi take"
+  },
+  "B009": {
+   "t0": 38.212,
+   "t1": 40.092,
+   "win": [
+    38.578,
+    46.112
+   ],
+   "text": "Let’s try the simplest thing.",
+   "voice": "Hadi take"
+  }
+ },
+ "clock": "All times are SCREEN seconds (what the viewer sees and hears). JSON key times that differ are in CLOCK_TABLE.md / the appendix table."
+}

@@ -1,0 +1,78 @@
+{
+ "unit": "unit-01",
+ "version": "v5",
+ "eta_final_est": "~15:45 EST",
+ "eta_note": "est.; open: P12, one clock, Noema review",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Frames from our own player",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "groundtruth/v1/p01-p14.jpg + INDEX.csv"
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (JSON = audio)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "captions.json speech-to-text; v2 fixed B007 balloons"
+  },
+  {
+   "id": "fresh_check",
+   "label": "Every frame checked vs its panel by a fresh look",
+   "weight": 10,
+   "done": 0.8,
+   "evidence": "fresh_check_v4.md 1/14 -> fresh_check_v4b.md 8/14 confirmed; 5 of 6 content-issue panels redone (P12 refused); third fresh check owed"
+  },
+  {
+   "id": "description",
+   "label": "Every line: real spoken time + what moves",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "desc_v3.json: 5 fixes from fresh check (P1, P7, P8, P12, P13)"
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 0.3,
+   "evidence": "documented in appendix; not yet reconciled in JSON"
+  },
+  {
+   "id": "comic",
+   "label": "Comic-style restyle tested + applied",
+   "weight": 15,
+   "done": 0.9,
+   "evidence": "4 named drifts fixed + 13 panels redone from frames only (v4h/v4i); mean edge 0.64->0.69; P12 v3 kept (refused twice)"
+  },
+  {
+   "id": "collage",
+   "label": "Final pages as a real comic collage",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "v5 built with collage.py and every page viewed by Ravi (render at 70 dpi): wide P1/P10, mixed rows, P7 inset, tall P13-P14 camera-drop panel, number tags, balloons re-checked in crops"
+  },
+  {
+   "id": "noema",
+   "label": "Noema cross-check (merged items)",
+   "weight": 5,
+   "done": 0.6,
+   "evidence": "merge_v4.md: 4 items merged from Noema v2 (lettering, keywords, B001 split, cloud/colour+cites); her review of the merged PDF still owed"
+  },
+  {
+   "id": "b007",
+   "label": "B007 wording settled by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "Hadi revert 2026-12-11 02:35 is what plays now (Ravi voice until clone take)"
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "after final"
+  }
+ ]
+}
