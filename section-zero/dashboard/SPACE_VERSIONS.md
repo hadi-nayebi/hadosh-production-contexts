@@ -2,6 +2,7 @@
 Page source is managed by the artifact builder, so its history lives here: one line per version, newest first.
 Ask: artifact_status slug section-zero-dashboard lists the full request text per version.
 
+- v17 (2026-12-11 21:57) — activity dashes for unknown median/wasted, hq-silent amber + quiet grey, Noema 6 of 74 reviewed (8%), TX normal swarm row + sum/delta footnote deep, Live tile edge from staging freshness (green 4m) not live push age. Top 9 tiles unchanged. Builder probe 390px, 0 overflow; quiet state in code, not in live data to screenshot.
 - v16 (2026-12-11 ~20:49) — Waiting/Deferred states, staging sz-next row, swarm waiting counts, owners. Builder verified 390px. (Backfilled 21:44 from git 17d162c — line was never written.)
 - v15 (2026-12-11 ~19:51) — Pipeline stale pill + Last-hour from origins, Noema per-branch error. Builder verified 390px, 0 overflow. (Backfilled 21:44 from git 8883a21.)
 - v13 (2026-12-11 evening) — nine tiles + live staleness + real Ravi counters + 22 ARC steps, no Groups; inspection verified on deployed page. (Backfilled 21:44 from git 48cfe8e.)

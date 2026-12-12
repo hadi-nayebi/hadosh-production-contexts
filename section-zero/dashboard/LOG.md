@@ -157,3 +157,6 @@
 - Problems (7): TX/ALT unlabelled; activity 100x contradiction + stale flicker; Main 'silent'/Learning 'active' 47m; Noema 6-as-score + branch 0; swarm sum delta hidden + QUEUE phantom + 'STATS frozen' text; collect >100s timeout (pull cap 90s); SPACE_VERSIONS stuck at v10.
 - Fixed: collector v28 shipped 6e3171a (all six data fixes), snapshot id 136 pushed 21:41:53, collect 25.1s ok. Page v17 edit requested (activity dashes, calm hq-silent/quiet, Noema 6/74 8%, TX+delta deep, Live edge from staging). SPACE_VERSIONS v11-v16 backfilled.
 - Carry: ghost EXEC-B038-PARITY close-out lag; page v17 verify + screenshot; mirror pollution / sz-noema-ctx 404 (Hadi/main).
+2026-12-11 21:52:31 EST ok=true errors=[] collect=105s (retry after 120s timeout) pushed_id=138
+2026-12-11 21:54:50 EST ok errors=[] collect_seconds=37 pushed_id=139
+- Page v17 shipped 21:57, builder verified 390px 0 overflow. GH calls this run ~13 of 40. Carry: ghost EXEC-B038-PARITY close-out; mirror pollution / sz-noema-ctx 404.

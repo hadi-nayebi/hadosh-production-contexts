@@ -12,7 +12,7 @@
 - [ ] SPACE_VERSIONS.md head was v10 — v11-v16 never recorded (git log had them). Backfilled 21:44; page ship step must add the line same run
 - [ ] Mirror branch pollution + sz-noema-ctx compare 404 — Hadi/main decisions (unchanged)
 ### Page (Space) — v17 building
-- [ ] 2026-12-11 21:44 page v17 requested: activity nulls as dash, hq-silent/quiet calm colours, Noema 6-of-74 (8%), TX row + swarm delta footnote deep, Live tile edge from staging freshness (3 min) not live push age (638 min)
+- [x] 2026-12-11 21:57 page v17 verified by builder probe 390px 0 overflow (top 9 tiles, Live green 4m staging, TX labelled, Noema 6/74 8%); requested: activity nulls as dash, hq-silent/quiet calm colours, Noema 6-of-74 (8%), TX row + swarm delta footnote deep, Live tile edge from staging freshness (3 min) not live push age (638 min)
 
 
 ## 2026-12-11 20:36 batch (hourly improve, collector v25 + page v16 building)
