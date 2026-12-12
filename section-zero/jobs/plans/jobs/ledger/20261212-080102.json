@@ -1,0 +1,109 @@
+[
+ {
+  "job_id": "CONVERGE-0735",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B066.md",
+   "context/B067.md",
+   "context/B079.md",
+   "context/B082d.md",
+   "context/B088.md",
+   "context/B094a.md",
+   "context/B094h.md"
+  ],
+  "lines_added": 102,
+  "lines_removed": 57,
+  "beat_bytes": {
+   "B066.md": [
+    57135,
+    59307
+   ],
+   "B067.md": [
+    60241,
+    62111
+   ],
+   "B079.md": [
+    33367,
+    33534
+   ],
+   "B082d.md": [
+    46573,
+    48578
+   ],
+   "B088.md": [
+    31640,
+    31796
+   ],
+   "B094a.md": [
+    37065,
+    37227
+   ],
+   "B094h.md": [
+    48696,
+    51899
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "35 Noema rows folded n-365..n-370, B086c/B092a/B094h NOEMA sections, HQ union 461, L-201",
+  "enqueued_at": 1797079128.3071613
+ },
+ {
+  "job_id": "SYNC-MERGE-0801",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6101.md",
+   "jobs/ctx/6189.md",
+   "jobs/ctx/6466.md",
+   "jobs/ctx/6467.md",
+   "jobs/ctx/6468.md",
+   "jobs/ctx/6474.md",
+   "jobs/ctx/6475.md",
+   "jobs/ctx/6508.md"
+  ],
+  "lines_added": 76,
+  "lines_removed": 52,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0801",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/b091-095.style.md",
+   "context/b094h-b096.style.md",
+   "context/b096-100.style.md",
+   "context/b097-b105.style.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 55,
+  "beat_bytes": {
+   "b091-095.style.md": [
+    7533,
+    10428
+   ],
+   "b094h-b096.style.md": [
+    2960,
+    410
+   ],
+   "b096-100.style.md": [
+    7864,
+    11030
+   ],
+   "b097-b105.style.md": [
+    2989,
+    455
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
