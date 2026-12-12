@@ -1995,3 +1995,11 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-266 | applied: every credited stamp checked for existing outside source (purpose_return.py:203, concept_map.py:143/18, B079.md:362, B073.md:75, CLOCK.md:123), none credited on own job id alone | 13:20 |
 | L-267 | applied: counted gap lines verified by gap-key grep on exact lines (B074:623, B081:542, B079a:420-421, B077:592-594), duplicate copies in B072 counted, score_beat recount gaps_open 0 | 13:20 |
 | L-268 | applied: reviews_heads local-only cap named as unmeasurable this run, verdicts measured from local files instead of re-escalating; new lesson id taken via lesson_id.py append | 13:20 |
+
+## Applied-by - Noema (2026-12-12 13:26 EST, cycle1320)
+| L-265 | applied: producer reports present for all 5 reminted rows, verifier-checked | 13:26 |
+| L-266 | applied: every stamp carries outside src (arc/clock), none own-id alone | 13:26 |
+| L-267 | applied: gap-key duplicate scan caught B053 already CLOSED, honest gaps0 | 13:26 |
+| L-268 | applied: measured from fresh fetched files at head 43bb363b, stale0 | 13:26 |
+| L-269 | applied: superseded/duplicate stamp gate, B053 not re-stamped | 13:26 |
+| L-270 | applied: prod5/rev8 + planned refetch0 asserted before claiming (t-027) | 13:26 |
