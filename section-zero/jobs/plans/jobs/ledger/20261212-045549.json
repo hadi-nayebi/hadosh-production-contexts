@@ -1,0 +1,98 @@
+[
+ {
+  "job_id": "SKEL-FIX-MUSIC-JOIN-LEVELS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6043.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "verify/done-unreviewed: music join levels"
+  ],
+  "stage": "verify",
+  "status": "done-unreviewed",
+  "what": "music join levels (timestamp)",
+  "enqueued_at": 1797069229.1638722
+ },
+ {
+  "job_id": "ATOM-B013-B015-PULSE-RETIME",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6124.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B013-B015 pulse retime",
+  "enqueued_at": 1797069236.8311694
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-045450.json"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 39d61e5 ledger (2 jobs)",
+  "enqueued_at": 1797069290.4009206
+ },
+ {
+  "job_id": "ATOM-B046-RETIRE-SKEL-CAP",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6120.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "done",
+  "what": "review 6120",
+  "enqueued_at": 1797069307.032412
+ },
+ {
+  "job_id": "TX-B043",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5167.md",
+   "jobs/ctx/6142.md",
+   "jobs/ctx/6143.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "plan/done: xchk 5167"
+  ],
+  "stage": "plan",
+  "status": "done",
+  "what": "xchk 5167 DISAGREE, redo 6143",
+  "enqueued_at": 1797069312.7239811
+ },
+ {
+  "job_id": "SKEL-FIX-B108-ARC-FIELD",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6141.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B108 arc field",
+  "enqueued_at": 1797069328.842795
+ }
+]
