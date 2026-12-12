@@ -135,5 +135,15 @@
     }
   ],
   "visual_effects_rule": "Hadi 2026-12-12 03:47 EST: infographic must show visual effects already in video (book opens, words drop, etc.), transcript balloons only, no extra labels",
-  "updated": "2026-12-12 03:49 EST"
+  "updated": "2026-12-12 03:49 EST",
+  "infographic_method": {
+    "hadi_instruction": "2026-12-12 03:52 EST: continue with Ravi via HQ.json; tomorrow Hadi checks infographics align with video descriptions",
+    "what_we_did": "Unit1 (8 beats B001-B008) artistic infographic + 2 comic collages + 3 part-2-style transcript-balloon images + 3 effects images, stored shared units/unit-01/ with this JSON; transcript highlight, selective text, no extra labels, existing-asset artistic layer",
+    "honest_gap": "Effects set used wide.webp + prior image + written effects list, NOT frame-by-frame comparison; partly random. Not yet guaranteed.",
+    "frame_compare_guarantee": "Before any image counts as reference: (1) pull actual existing frames per beat (oned assets/timeline chapters sentence-01..08, cut frames 0.5s); (2) list per-beat transcript line + visual effect with frame path/time; (3) generate/edit using those exact frames as references; (4) different worker compares image vs frames+transcript beat-by-beat, marks CONFIRMED/OFF/MISSING/NEW, wrong>1/5 = redo; (5) only then mark validated in this JSON with frame cites.",
+    "units_definition": "Units are variable-size collections of beats, each a compartment in the JSON object with own story, exact transcript+visual description, artworks; that exact description is the reference the video must satisfy. Unit1=8 beats B001-B008 ending Let's try the simplest thing before tray work.",
+    "validation_status": "pending frame-compare + Hadi check tomorrow; plan_ready=no",
+    "plan_ready": "no",
+    "json_writes": 0
+  }
 }
