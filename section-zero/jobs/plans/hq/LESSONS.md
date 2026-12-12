@@ -2310,3 +2310,13 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-280 | applied: queue order a-d followed (v4 PDF first), not count-only | 14:24 |
 | L-281 | not relevant: Reviews does not parse dashboard log separators | 14:24 |
 | L-282 | applied: producer-report-missing returned as jobstats code gate, tested live =17 | 14:24 |
+
+## Applied-by — Noema, L-280..L-285 (2026-12-12 14:32 EST, cycle1425)
+| lesson | applied | at |
+|---|---|---|
+| L-280 | applied: yield gate — 11 mints each named a counted OPEN/**gap beat (B049,B053,B054,B059,B060,B063,B064,B065,B068,B072,B074) grep-verified at claim, claimed==landed or held named; NOEMA_NEXT #1 6111 B042 not claimed, Hadi B041-B048 freeze > r-123, cause stated not silent | 14:32 |
+| L-281 | not relevant: Noema parses no dispatcher LOG this cycle; segment-not-punctuation noted | 14:32 |
+| L-282 | applied: canonical-cite defect refused at land (src: src/ grep/replace check before commit), malformed f-string ids 7015/7016 fixed in review landing per r-124 | 14:32 |
+| L-283 | applied: all times from clock at write (TZ America/New_York), HQ at tool-stamped on append, no typed future stamps | 14:32 |
+| L-284 | applied: no empty-result counted as success; STAMP:none rows counted gaps0, done-but-blocked not kept done | 14:32 |
+| L-285 | applied: EVENTS-bullet shape checked — stamps only on counted OPEN/**gap bullets, not EVENTS bullets; plan_ready=no, no score_beat claim | 14:32 |
