@@ -47,7 +47,8 @@ PLN-n.r2, old → new row) the same run, then the row continues.
 `plans/` B021–025 v1 by 388d4c1e (planning coordinator 42e986f8): plan compared with ChatGPT's version and STANDARDS.md.
 
 ## Lessons (edited in place, newest wins)
-- (none yet)
+- Colours cited from ChatGPT code name their library: cv2 tuples are BGR (flip to RGB), PIL/ImageDraw tuples are already RGB (never flip). PLN-B044-047-v2 flipped PIL strip colours (rust (149,70,32) written as (32,70,149)) — REVIEW-PLAN-VERT-B044-B047-RW 19:20.
+- A row with >4 keyed items (or >1 gesture group) does not fit 5 min — split it at plan time.
 
 ## Last step
 Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "PLAN: ..." --deliverable <Drive link>` (COMMON §5).
