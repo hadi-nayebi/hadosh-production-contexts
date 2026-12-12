@@ -119,6 +119,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b087-void",
+      "why": "shared computer-void space under B087 Dictionary-card/phrase-question staging, replacing skeleton black (LAYER-B087-1; plans/context/b086-090.style.md:6 void background, rule 1 :17; plans/context/B087.md:63-65 card+fan on dark void)"
+     },
+     {
       "layer": "skel-cap-b087",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -150,6 +154,44 @@
      613.622596
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
+   },
+   {
+    "id": "b087-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     609.188554,
+     613.872596
+    ],
+    "why": "LAYER-B087-1 (row 3451, taken from Noema): computer void under B087, replacing skeleton black with the settled inside-computer space. Sources: plans/context/b086-090.style.md:6 void background row (near-black teal-black constant, corners (0,4,6) at cut 555/562/575/583, no grade change across B086-B089) + rule 1 at b086-090.style.md:17 (void (0,4,6) + coloured line work throughout, Dictionary card enters at B087); plans/context/B087.md:63-65 (cut 565.4-571.4: map dims, Dictionary/boat card + dark fan/sector + bright NE arrow held on the dark void, no phrase text/second arrow); asset computer-void defined b046-050.json (assets/computer/void.png). No void existed in this fragment (B086b-B087 all on skel-black-b086b-087), so grade copied exactly from neighbouring b086-void in b083-086a.json (LAYER-B086-1 row 3415, reviewed yes; all b081-b086 voids share this grade), full-frame box [0,0,1280,720], inserted after skel-black-b086b-087 and before caption cards. time = film [611.321887, 616.005929] - 2.133333 (root picture clock) = [609.188554, 613.872596]: beat B087 start to skel-cap-b087 card end (beat end 615.755929 + 0.25 s card overrun), so the card does not step void->black under itself; entry steps black->void at beat start because B086a-B086e still sit on skeleton black (B086 void ends film 584.094177, void->black step there remains until their LAYER jobs); at B087>B088 the void ends exactly as skel-cap-b088 starts, stepping to B088's still-black skeleton until LAYER-B088-1. Dictionary card/fan/arrow/glow/labels are later LAYER jobs; no camera, wording, timing or audio change."
    },
    {
     "id": "skel-cap-b086b",
