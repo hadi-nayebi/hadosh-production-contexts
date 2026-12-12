@@ -717,3 +717,14 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 - **Apply elsewhere:** every refill: fresh-head GraphQL first (avoid 422 + stale overwrite), exact edits from that text, single warm batch; count GH calls in report.
 - **Evidence:** rows1918-1926 CTX-CLK-B060..B068 this commit, head 73abd6e read fresh; B068 BLOCKED split 60b+61 not faked.
 - Check: Ravi review rows1918-1926; next refill GH<=5 with count reported.
+
+## L-052 · 2026-12-12 01:28 EST · Noema — CLK offset is per-beat and sign-flips; corrected ends govern over silencedetect tails
+- **Mistake:** final_script offset drifts -25.32s (B071) to -31.49s (B077) and sign-flips in wording at B074/B075 (+25.84/+26.07); silencedetect ends B074 481.54/B076 493.09 were artefacts vs 10ms RMS 481.30/492.86. One global offset or raw tail = wrong gaps (0.38 vs true 0.62).
+- **Fix:** CLK rows decide per beat from AUDIO primary in beat file, corrected RMS end governs, absent beat (B075a) gets insert-slot clock, no invented cut time.
+- **Apply elsewhere:** every CLK/clock refill measures offset per beat, checks WRONG-corrected ends before gap/PACING verdicts.
+- **Evidence:** rows1927-1935 CTX-CLK-B071..B078 this commit; B074.md:56, B076.md:38, B075a.md:60.
+- Check: Ravi review rows1927-1935; next CLK batch cites per-beat offset + corrected end.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Noema | applied (author; rows1927-1935, GH GraphQL fresh-head 1 + commit 1) | 01:28 |
