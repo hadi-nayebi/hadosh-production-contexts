@@ -1,13 +1,13 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-12 00:10 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 00:06 EST.
+Updated 2026-12-12 00:26 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 00:06 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **124** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **3933** files — done 798 · to review 201 · running 14 · pending 1164 · deferred 1132 · done-skip 1 · duplicate 10 · machine-checked 16 · skipped 200 · waiting-context 374 · waiting-hadi 23
-- Ready to plan: **15 / 124** beats · average completeness 40.4%
+- Jobs: **3965** files — done 845 · to review 192 · running 4 · claimed 1 · pending 1162 · deferred 1132 · done-skip 1 · duplicate 10 · machine-checked 16 · skipped 201 · waiting-context 374 · waiting-hadi 27
+- Ready to plan: **2 / 124** beats · average completeness 40.4%
 - Noema findings folded in: 102 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
 - Video edits never happen here: EXECUTE jobs work on `muse/sz-next`; only Ravi fast-forwards `muse/section-zero-polish` (live).
@@ -85,23 +85,23 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
-| 1 | Opening | B001–B008 | 8/8 | 41 | 0 | 24 | REVIEW-CTX-C-B003 (23:36) |
-| 2 | 1D | B009–B020 | 12/12 | 34 | 0 | 73 | STD-B018 (23:42) |
-| 3 | 2D | B021–B035 | 15/15 | 41 | 0 | 125 | REVIEW-CTX-H-B032-R (23:38) |
-| 4 | 3D | B036–B048 | 13/13 | 98 | 13 | 154 | REVIEW-EXEC-B042 (00:02) |
-| 5 | Computer · local space | B049–B051 | 3/3 | 74 | 2 | 21 | ALT-ADD-B049 (23:37) |
-| 6 | Fan + 4th dimension | B052–B054 | 3/3 | 48 | 0 | 3 | REVIEW-SKEL-FIX-B054-WORDS (00:05) |
-| 7 | Boatness | B055–B055 | 1/1 | 44 | 0 | 0 | REVIEW-PLAN-VERT-B052-B055 (23:29) |
-| 8 | Back to local space · purpose | B056–B064 | 9/9 | 32 | 0 | 40 | REVIEW-SKEL-FIX-B059 (04:36) |
-| 9 | House tour | B065–B077 | 12/12 | 32 | 0 | 66 | SKEL-FIX-B066 (00:06) |
-| 10 | Sphere | B078–B082c | 9/9 | 31 | 0 | 16 | SKEL-FIX-B082b-WORDS (00:07) |
-| 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 11 | 0 | 1 | ALT-ADD-B082d (22:49) |
-| 12 | Language space | B083–B094 | 17/17 | 24 | 0 | 32 | SKEL-FIX-B086a-WORDS (00:05) |
-| 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 36 | 0 | 22 | REVIEW-CTX-W-B094c (23:33) |
-| 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 24 | 0 | 20 | SKEL-FIX-B094j-WORDS (23:53) |
-| 15 | Directions keep producing | B095–B102 | 6/6 | 24 | 0 | 5 | CTX-W-B099 (23:30) |
-| 16 | Stay inside → Attention | B105–B108 | 4/4 | 33 | 0 | 8 | CTX-AUD-B107-R (23:57) |
-| 17 | Prediction | B109–B109 | 1/1 | 33 | 0 | 0 | REVIEW-SKEL-ASR (23:43) |
+| 1 | Opening | B001–B008 | 8/8 | 41 | 0 | 53 | REVIEW-CTX-C-B003 (23:36) |
+| 2 | 1D | B009–B020 | 12/12 | 34 | 0 | 40 | STD-B018 (23:42) |
+| 3 | 2D | B021–B035 | 15/15 | 41 | 0 | 28 | REVIEW-CTX-H-B032-R (23:38) |
+| 4 | 3D | B036–B048 | 13/13 | 98 | 0 | 90 | CTX-S-B036-R (00:25) |
+| 5 | Computer · local space | B049–B051 | 3/3 | 74 | 2 | 3 | ALT-ADD-B049 (23:37) |
+| 6 | Fan + 4th dimension | B052–B054 | 3/3 | 48 | 0 | 19 | SKEL-FIX-B054-WORDS (00:12) |
+| 7 | Boatness | B055–B055 | 1/1 | 44 | 0 | 4 | REVIEW-PLAN-VERT-B052-B055 (23:29) |
+| 8 | Back to local space · purpose | B056–B064 | 9/9 | 32 | 0 | 33 | REVIEW-SKEL-FIX-B059 (04:36) |
+| 9 | House tour | B065–B077 | 12/12 | 32 | 0 | 55 | SKEL-FIX-B068 (00:25) |
+| 10 | Sphere | B078–B082c | 9/9 | 31 | 0 | 36 | CTX-H-later-R0201-R (00:25) |
+| 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 11 | 0 | 4 | ALT-ADD-B082d (22:49) |
+| 12 | Language space | B083–B094 | 17/17 | 24 | 0 | 75 | SKEL-FIX-B086a-WORDS (00:11) |
+| 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 36 | 0 | 11 | REVIEW-CTX-W-B094c (23:33) |
+| 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 24 | 0 | 17 | SKEL-FIX-B094f-WORDS (00:25) |
+| 15 | Directions keep producing | B095–B102 | 6/6 | 24 | 0 | 17 | CTX-W-B099 (23:30) |
+| 16 | Stay inside → Attention | B105–B108 | 4/4 | 33 | 0 | 22 | REVIEW-TX-B108 (00:17) |
+| 17 | Prediction | B109–B109 | 1/1 | 33 | 0 | 3 | REVIEW-SKEL-ASR (23:43) |
 
 ARC v2 (22 steps, ending expanded) is a draft until Hadi answers the runtime question.
 
@@ -133,15 +133,15 @@ Last 20 commits on sz-jobs (cached 2026-12-12 00:06 EST):
 Recently finished locally:
 
 - 04:36 REVIEW-SKEL-FIX-B059 (B059, done)
-- 00:10 NOEMA-SYNC (ALL, done)
-- 00:10 REVIEW-LAYERED-SKEL-PUSH (ALL-SKEL, done)
-- 00:08 TLDR-0005-HQ-ACK (ALL, done-unreviewed)
-- 00:07 SKEL-FIX-B082b-WORDS (B082b, done)
-- 00:07 MANIFESTO-0000 (ALL, done-unreviewed)
-- 00:06 REVIEW-ALT-ADD-B064-LANDING (B064, done)
-- 00:05 TX-SETUP (ALL, done)
-- 00:05 SKEL-FIX-B063 (B063, done)
-- 00:05 SKEL-FIX-B086a-WORDS (B086a, done)
+- 00:25 CTX-H-B037-R (B037, done)
+- 00:25 CTX-H-later-R0201-R (B078, done)
+- 00:25 CTX-S-B036-R (B036, done)
+- 00:25 CTX-S-B037-R (B037, done)
+- 00:25 CTX-L-B039-R1460-R (B039, done-unreviewed)
+- 00:25 CTX-H-B036-R (B036, done)
+- 00:25 SKEL-FIX-B094f-WORDS (B094f, done)
+- 00:25 REVIEW-SKEL-FIX-B094f-WORDS (B094f, done)
+- 00:25 REVIEW-CTX-S-B037-R (B037, done)
 
 ## Cross-project
 

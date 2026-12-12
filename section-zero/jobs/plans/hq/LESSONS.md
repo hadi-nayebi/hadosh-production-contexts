@@ -482,3 +482,14 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Reviews | applied (author; plans/AGENTS.md supersede + HQ proposal) | 00:15 |
+
+## L-036 · 2026-12-12 00:24 EST · Dispatcher — an enqueue can be a no-op: spool sha == base sha means nothing landed
+- **Mistake:** SKEL-FIX-B065 (row 5321) reported enqueue 1797052449727 as landed, but spool sha equalled base sha; the real B065 files landed only because SKEL-FIX-B066 carried them in batch a77163c. Review 5625 caught it (6 ok / 1 wrong).
+- **Fix:** every build spawn carries: hash-check spool sha != base sha for every file before claiming an enqueue; equal = fix and re-enqueue. Written into dispatcher BRIEF.md BUILD SPAWN TEMPLATE area 00:24.
+- **Apply elsewhere:** any queued/batched write (stage_writer, jobcommit, pusher) — verify the queued bytes differ from base/head before reporting landed; exit 0 alone is not evidence.
+- **Evidence:** review row 5625; batch a77163c ledger stage-20261212-001824 carries B065 files under SKEL-FIX-B066.
+- Check: next 5 build reports each state hash-check spool!=base, by 2026-12-12 01:30 EST.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; BRIEF.md + spawn template) | 00:24 |

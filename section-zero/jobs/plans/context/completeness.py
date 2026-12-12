@@ -147,11 +147,30 @@ def needed_rows(n):
     return [k for k in REQS if not (n <= BUILT_LAST and k in CEREMONY_BUILT)]
 
 
+# FIX-0026-PLANREADY (Hadi 2026-12-12 00:23 "which number is garbage"): the old gate only counted
+# lines inside '## GAPS' that said 'BLOCKS PLAN|before PLAN|needs Hadi decision', so 13 of 15
+# 'plan-ready' beats still had 4-13 open gaps[]/open_questions[]/OPEN lines elsewhere in the file,
+# and the hand-kept front-matter gaps_open (27 for B036) matched nothing. Now: every unclosed gap
+# line anywhere in the file blocks, unless it explicitly hands the choice to PLAN or says non-blocking.
+GAP_LINE_RX = re.compile(r'^\s*[-*]\s*(\*\*)?(gaps\[\d+\]|open_questions\[\d+\]|OPEN\b)', re.I)
+NONBLOCK_RX = re.compile(r'PLAN must decide|PLAN decides|non-blocking', re.I)
+
+
+def open_gap_lines(text):
+    seen, out = set(), []
+    for l in text.splitlines():
+        if GAP_LINE_RX.match(l) and not CLOSED_RX.search(l) and not NONBLOCK_RX.search(l):
+            k = l.strip()[:120]
+            if k not in seen:
+                seen.add(k); out.append(l)
+    return out
+
+
 def needed_gaps(text, sec):
-    if any(re.match(r'^-?\s*DECIDED', l.strip()) for l in sec.get('STATE', [])):
-        return 0
-    return sum(1 for l in sec.get('GAPS', []) if l.strip().startswith(('-', '*'))
-               and BLOCK_RX.search(l) and not CLOSED_RX.search(l))
+    old = 0 if any(re.match(r'^-?\s*DECIDED', l.strip()) for l in sec.get('STATE', [])) else \
+        sum(1 for l in sec.get('GAPS', []) if l.strip().startswith(('-', '*'))
+            and BLOCK_RX.search(l) and not CLOSED_RX.search(l))
+    return max(old, len(open_gap_lines(text)))
 
 
 def detail(path):
@@ -188,10 +207,7 @@ def detail(path):
     met['handoff'] = len(_rowlines(g('HANDOFF'))) >= 2
     app = [k for k in REQS if met[k] is not None]
     sc = sum(1 for k in app if met[k]) / len(app)
-    try:
-        gaps = int(fm.get('gaps_open', 0))
-    except ValueError:
-        gaps = 0
+    gaps = len(open_gap_lines(text))  # computed from the file; front-matter gaps_open was a stale hand counter
     need_missing = [k for k in needed_rows(n) if met[k] is False]
     ngaps = needed_gaps(text, sec)
     return {'beat': beat, 'n': n, 'collection': coll, 'score': round(100 * sc, 1), 'score01': round(sc, 3), 'met': met,
