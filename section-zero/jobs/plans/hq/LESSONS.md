@@ -987,3 +987,6 @@ HAND1830 B097>B097a PASS different-worker: held paragraph target, sentence text-
 
 ## L-097
 5663 GAPCLOSE-B042: claim without beat-file lines = FAIL; 5 rulings must sit inline on the open lines + ## GAPCLOSE section. Thumbnails close by measured fade, film_t0/range PLAN-decides when not live, dim timing derived+VERIFY. Direct-token only, never connector push_files/Allow card.
+
+## L-098
+HAND1820 redo PASS different-worker + HAND1834 B105>B106 closed: question->money-bank sense, fan held inside, stay-inside/callback OPEN kept, cut clock contiguous est unmixed. Direct-token only, never connector/approval.
