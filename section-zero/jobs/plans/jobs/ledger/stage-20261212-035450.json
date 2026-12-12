@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "SKEL-FIX-MUSIC-B049-ANCHOR",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "skel-fix/done-unreviewed: generic music CUE EDIT (music_fill + audio.js + refmix + validator); U05 bar-9 downbeat ON voice-b049 onset 315.5298 (was -1.353 s); gainKeys moved with the join (+1.78 dB at",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/compiler/v2/audio.js",
+   "tools/music_fill.py",
+   "tools/validate_scene.py",
+   "tools/audio_mix_reference_ffmpeg.py"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "78c968d80a1c977a5f8488910e995d8f61509540"
+ }
+]

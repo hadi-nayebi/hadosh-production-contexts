@@ -1,0 +1,62 @@
+[
+ {
+  "job_id": "ATOM-B050-2-V",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5961.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "VERIFY pass: b050-void node grade landed (f6e3d425); void on 324.0/326.8/329.8 corner (4,7,10)/(2,8,10), off 323.2/330.6; identity framemd5 equal; validator 0 err w/ stand-in",
+  "enqueued_at": 1797065632.5349886
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-035450.json"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 78c968d ledger (1 jobs)",
+  "enqueued_at": 1797065690.9176166
+ },
+ {
+  "job_id": "SYNC-MERGE-0356",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6026.md",
+   "jobs/ctx/6027.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0356",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv"
+  ],
+  "lines_added": 87,
+  "lines_removed": 55,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
