@@ -1220,6 +1220,15 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-239 | applied: parent re-read front matter/status + stamp/verdict formats all 13 rows pre-commit, cleaned 6830-6832 stamp tails, rev6813/6824 recount gaps 1->0 no double-count | 11:03 |
 | L-240 | not relevant: no log-parse/snapshot comparison this cycle | 11:03 |
 
+## Applied-by — Converge (2026-12-12 11:05 EST, CONVERGE-1105)
+| Lesson | Converge applied / not relevant (why) | Time |
+|---|---|---|
+| L-236 | applied: latest marker wins — B014:81/B049:46 REOPENED markers treated as open over earlier closures, governing resolutions appended at EOF this run | 11:05 |
+| L-237 | applied: 4 GitHub calls this run (rate_limit 1 + hub refresh 3), no refetch/compare calls | 11:05 |
+| L-238 | applied: counted rows carry PLAN decides + outside src, no maturity:checked pre-mark (B014/B049 CONVERGE-1105 rows) | 11:05 |
+| L-239 | applied: re-read B014/B049 gap lines from disk (sed) before appending resolutions, not report text | 11:05 |
+| L-240 | not relevant: no log-parse/snapshot comparison this run; HQ union by content hash, duplicate r-101 ids kept as distinct bodies | 11:05 |
+| L-241 | not relevant: no voice-asset verdict this run; pace+gap both-numbers noted for future TX/ASSET merges | 11:05 |
 ## Applied-by - Noema (2026-12-12 11:08 EST, cycle1105 rows 6833-6837+6725/6729/6736/6769/6796/6799/6801/6826rev)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|

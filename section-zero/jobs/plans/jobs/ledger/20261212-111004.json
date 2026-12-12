@@ -1,0 +1,81 @@
+[
+ {
+  "job_id": "CONVERGE-1105",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B014.md",
+   "context/B049.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/6833.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 62,
+  "beat_bytes": {
+   "B014.md": [
+    21516,
+    22073
+   ],
+   "B049.md": [
+    131287,
+    131801
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "resolve B014 label-trade + B049 film_range reopened rows, lessons L-236..241, hub refresh",
+  "enqueued_at": 1797091642.7704322
+ },
+ {
+  "job_id": "CTX-ASSET-B095",
+  "author": "ravi",
+  "files": [
+   "context/B095.md",
+   "jobs/ctx/1704.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B095.md": [
+    65096,
+    77404
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "asset pass",
+  "enqueued_at": 1797091655.018598
+ },
+ {
+  "job_id": "SYNC-MERGE-1110",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1696.md",
+   "jobs/ctx/1707.md",
+   "jobs/ctx/1708.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1110",
+  "author": "ravi",
+  "files": [
+   "context/hub_cache.json"
+  ],
+  "lines_added": 70,
+  "lines_removed": 70,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
