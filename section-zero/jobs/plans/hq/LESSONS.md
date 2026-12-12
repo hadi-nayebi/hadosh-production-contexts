@@ -917,3 +917,6 @@ HAND1804 neighbours gap (B086>B087 skipping B086a-e, B086.md:99) closed only by 
 
 ## L-078
 Review 1804 PASS ok4/wrong1 (stale 'no AUDIO either side' claim); redo 1809-R: HAND mismatch gap closed only by HANDOFF rows in receiving beat + label-persistence decision, clock conflict stays OPEN. Direct-token only, never connector push_files/Allow card.
+
+## L-079
+Review 1809 PASS ok4/wrong1 (stale clock-OPEN, CLK1954 already closed it — check CLK rows before repeating OPEN); HAND1810: neighbour gap closes only with continuity decision in receiving beat. Direct-token only, never connector push_files/Allow card.
