@@ -160,3 +160,9 @@
 2026-12-11 21:52:31 EST ok=true errors=[] collect=105s (retry after 120s timeout) pushed_id=138
 2026-12-11 21:54:50 EST ok errors=[] collect_seconds=37 pushed_id=139
 - Page v17 shipped 21:57, builder verified 390px 0 overflow. GH calls this run ~13 of 40. Carry: ghost EXEC-B038-PARITY close-out; mirror pollution / sz-noema-ctx 404.
+2026-12-11 22:01:27 EST ok=true errors=[] collect=113s pushed id=140
+2026-12-11 22:06:11 ok errors=[] collect=44s pushed_id=141
+2026-12-11 22:08:04 EST ok errors=[] collect=18.9s pushed_id=142
+2026-12-11 22:13:50 ok=true errors=[] collect=27s pushed_id=143
+2026-12-11 22:18:48 ok=true errors=[] collect=50s pushed_id=144
+2026-12-11 22:22 EST ok=true errors=[] collect=16.9s pushed_id=145 ✅ Found: jobs.counts buckets sum 3665 vs total 3681 (16 machine-checked unbucketed) → fix job appended to hidden_files/fixes/LOG.md for sz-dash-improve

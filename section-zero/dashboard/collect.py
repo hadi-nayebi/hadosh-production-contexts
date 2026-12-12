@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 28
+VERSION = 29
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
 # "no data" panels. A quota failure must never blank the page: GitHub panels
@@ -239,9 +239,17 @@ def jobfiles():
         except subprocess.TimeoutExpired:
             d = json.load(open(cache)); stale_from = hm(mtime(cache))
     st = d.get('status', {})
+    # v29: catch-all so counts ALWAYS sum to total. New statuses kept
+    # vanishing (waiting-context v25, machine-checked + waiting-hadi
+    # 22:22-22:24); anything unmapped lands in 'other', raw dict in
+    # 'statuses' names it at the deepest level.
+    _mapped = {'done', 'done-unreviewed', 'pending', 'skipped', 'duplicate',
+               'deferred', 'waiting-context', 'machine-checked', 'running', 'claimed'}
+    _other = sum(v for k, v in st.items() if k not in _mapped and isinstance(v, (int, float)))
     return {'total': d.get('total'), 'done': st.get('done'), 'partial': st.get('done-unreviewed'),
             'pending': st.get('pending'), 'skipped': st.get('skipped'), 'duplicate': st.get('duplicate'),
             'deferred': st.get('deferred', 0), 'waiting_context': st.get('waiting-context', d.get('waiting_context', 0)),
+            'machine_checked': st.get('machine-checked', 0), 'other': _other,
             'statuses': st, 'rail': d.get('rail'),
             'claimed': st.get('claimed', 0), 'running': st.get('running', 0),
             'ghost_running': d.get('ghost_running') or [],
@@ -825,14 +833,16 @@ def jobfile_review_scan():
             f = fam(idm.group(1)[4:].split('-')[0])
         d = per.setdefault(f, {'last_hour': 0, 'mins': [], 'rev': 0, 'eff': 0,
                                'counts': {'done': 0, 'partial': 0, 'running': 0, 'pending': 0,
-                                          'skipped': 0, 'duplicate': 0, 'deferred': 0, 'waiting': 0}})
+                                          'skipped': 0, 'duplicate': 0, 'deferred': 0, 'waiting': 0,
+                                          'machine_checked': 0}})
         status = (st.group(1) if st else '').strip()
         # v25: swarm status counts from job files, not the generated view —
         # the view has no deferred/waiting-context buckets, so SKEL read
         # 86 pending and every LAYER-* 85 pending while most were deferred
         # or waiting on context. Counted before the `updated` gate so a
         # file with no stamp still counts.
-        _b = ('partial' if status == 'done-unreviewed' else 'waiting' if status == 'waiting-context'
+        _b = ('partial' if status == 'done-unreviewed' else 'machine_checked' if status == 'machine-checked'
+              else 'waiting' if status in ('waiting-context', 'waiting-hadi')
               else 'skipped' if status.startswith('skip') else 'duplicate' if status.startswith('duplicate')
               else status if status in d['counts'] else 'pending')
         d['counts'][_b] += 1
@@ -1223,7 +1233,14 @@ def main():
                         'deferred': jf.get('deferred', 0),
                         # v25: waiting-context (atomic rail, Hadi 20:18) was
                         # dropped — counts summed to 3069 of 3443 total.
-                        'waiting_context': jf.get('waiting_context', 0)}
+                        'waiting_context': jf.get('waiting_context', 0),
+                        # v29: machine-checked (VERIFY-SKEL machine-only
+                        # passes, Hadi 21:52 fake-pass rule) was dropped —
+                        # counts summed 3665 of 3681 (✅ check 22:22).
+                        # 'other' catch-all: any future status (waiting-hadi
+                        # appeared 22:24) still sums to total.
+                        'machine_checked': jf.get('machine_checked', 0),
+                        'other': jf.get('other', 0)}
         jl['total'] = jf['total']; jl['counts_source'] = 'job files front matter (jobstats.py); partial = done-unreviewed'
         # v20: name the view-vs-files drift explicitly so the page can flag it
         # (17:44: files 2317 vs view 2285, lag 32 rows / 14 done; the SWEEP that
