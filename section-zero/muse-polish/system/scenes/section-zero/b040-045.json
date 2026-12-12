@@ -132,7 +132,7 @@
    "id": "B045",
    "unit": "U04",
    "start": 298.917,
-   "end": 306.677,
+   "end": 305.677,
    "arc": "ARC-4",
    "written": {
     "narration": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes."
@@ -168,7 +168,7 @@
     ],
     "time": [
      276.773667,
-     1000000000.0
+     303.543667
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -264,7 +264,7 @@
     ],
     "time": [
      296.783667,
-     304.543667
+     303.543667
     ],
     "why": "SKEL-B045: caption card = the approved words, on black, until picture layers land."
    }
