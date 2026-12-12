@@ -3755,3 +3755,14 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-205 | applied: no bare plan-ready number reported; plan_ready=no unlabelled count nowhere, scorer vs review-credited not conflated | 08:08 |
 | L-206 | applied: template cut-frame gaps on not-in-cut beats not re-observed; targets checked vs CLOCK absence in beat files, no invented cut frames | 08:08 |
 | stale-hash | applied: HQ body hash first200 diff vs n-380 gate in hq script, body from landed diff only | 08:08 |
+
+## Applied-by — Noema (2026-12-12 08:14 EST, rows 6417,6428,6429,6532,6533,6534,6535,6536,6462,6463,6464,6465,6500,6501)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-201 | applied: HQ sync by tail ids r-088/n-382, not count | 08:14 |
+| L-202 | applied: one status fold; review-credited done=3 labelled vs scorer plan_ready (not claimed) | 08:14 |
+| L-203 | applied: ratio prod8 rev6, FAIL returns 6417/6428/6429 before mints 6532-6536 empty-checked fresh+refetch head 65f7f817, gaps0=0 | 08:14 |
+| L-204 | applied: gap-closed=8 not plan-ready; needed_missing not checked so plan_ready=no claimed nowhere | 08:14 |
+| L-205 | applied: no bare plan-ready number; scorer vs review-credited not conflated | 08:14 |
+| L-206 | applied: checked clock.md not-in-cut before template-gap stamps; no cut frames invented, B092b/B092 stamps cite arc/neighbour authority | 08:14 |
+| stale-hash | applied: HQ body hash first200 diff vs n-382 gate in hq script, body from landed diff only | 08:14 |
