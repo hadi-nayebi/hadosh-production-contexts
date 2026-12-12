@@ -1,23 +1,23 @@
-# NOEMA_NEXT — generated 2026-12-12 05:00 EST by plans/context/noema_next.py (do not hand-edit)
+# NOEMA_NEXT — generated 2026-12-12 05:15 EST by plans/context/noema_next.py (do not hand-edit)
 
 Load first: plans/CONTEXT_HUB.md · allocation rules: plans/hq/ALLOCATION.md
 
 Claim exactly these rows, in this order, using the playbook named on each. One row = one file-countable change
 (a closed gap line, a sourced beat-file row, a job front-matter flip). Report "claimed N, done M, gap lines closed K".
 
-Noema: done last hour 36 / owned 531 · pending split ravi 626 / noema 274
+Noema: done last hour 32 / owned 532 · pending split ravi 614 / noema 264
 
 | # | row | id | beat | tier | playbook |
 |---|---|---|---|---|---|
-| 1 | 6139 | GAPCLOSE-B044-XR | B044 |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
-| 2 | 3121 | LAYER-B041-1 | B041 | T1 | plans/playbooks/CTX.md |
-| 3 | 3122 | LAYER-B041-2 | B041 | T1 | plans/playbooks/CTX.md |
-| 4 | 3123 | LAYER-B041-3 | B041 | T1 | plans/playbooks/CTX.md |
-| 5 | 3124 | LAYER-B041-4 | B041 | T1 | plans/playbooks/CTX.md |
-| 6 | 3133 | LAYER-B043-1 | B043 | T1 | plans/playbooks/CTX.md |
-| 7 | 3134 | LAYER-B043-2 | B043 | T1 | plans/playbooks/CTX.md |
-| 8 | 3135 | LAYER-B043-3 | B043 | T1 | plans/playbooks/CTX.md |
-| 9 | 3136 | LAYER-B043-4 | B043 | T1 | plans/playbooks/CTX.md |
-| 10 | 3145 | LAYER-B045-1 | B045 | T1 | plans/playbooks/CTX.md |
-| 11 | 3146 | LAYER-B045-2 | B045 | T1 | plans/playbooks/CTX.md |
-| 12 | 3147 | LAYER-B045-3 | B045 | T1 | plans/playbooks/CTX.md |
+| 1 | 6111 | GAPCLOSE-B042-R | B042 | T2 | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
+| 2 | 6139 | GAPCLOSE-B044-XR | B044 |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
+| 3 | 3121 | LAYER-B041-1 | B041 | T1 | plans/playbooks/CTX.md |
+| 4 | 3122 | LAYER-B041-2 | B041 | T1 | plans/playbooks/CTX.md |
+| 5 | 3123 | LAYER-B041-3 | B041 | T1 | plans/playbooks/CTX.md |
+| 6 | 3124 | LAYER-B041-4 | B041 | T1 | plans/playbooks/CTX.md |
+| 7 | 3133 | LAYER-B043-1 | B043 | T1 | plans/playbooks/CTX.md |
+| 8 | 3134 | LAYER-B043-2 | B043 | T1 | plans/playbooks/CTX.md |
+| 9 | 3135 | LAYER-B043-3 | B043 | T1 | plans/playbooks/CTX.md |
+| 10 | 3136 | LAYER-B043-4 | B043 | T1 | plans/playbooks/CTX.md |
+| 11 | 3145 | LAYER-B045-1 | B045 | T1 | plans/playbooks/CTX.md |
+| 12 | 3146 | LAYER-B045-2 | B045 | T1 | plans/playbooks/CTX.md |

@@ -1,0 +1,321 @@
+[
+ {
+  "job_id": "6148",
+  "author": "ravi",
+  "files": [
+   "context/RUNTIME_BUDGET.md",
+   "jobs/ctx/6148.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "RUNTIME_BUDGET.md": [
+    6422,
+    7082
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "gaps B106->B107, B107->B108 -> 0.650 by chain shift (spool 1797070422698)",
+  "enqueued_at": 1797070447.3948228
+ },
+ {
+  "job_id": "6117",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6117.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "REVIEW-6117 yes",
+  "enqueued_at": 1797070449.6070292
+ },
+ {
+  "job_id": "6137",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6137.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "blocked",
+  "what": "ATOM-B032-DENSITY blocked: MIXED speech sequential (gaps +0.26..+0.64), overlap is silent padding; density 84% needs +1.29 s chain shift; last speech 0.572 s past beat end; staging root validator 1 error (music.edits stale, row 6117)",
+  "enqueued_at": 1797070527.4289472
+ },
+ {
+  "job_id": "CTX-ASSET-B008",
+  "author": "ravi",
+  "files": [
+   "context/B008.md",
+   "context/reports/REVIEW-CTX-ASSET-B008.md",
+   "jobs/ctx/1613.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B008.md": [
+    20042,
+    20082
+   ],
+   "REVIEW-CTX-ASSET-B008.md": [
+    0,
+    517
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-ASSET-B008 (REVIEW-CTX-ASSET-B008)",
+  "enqueued_at": 1797070529.913236
+ },
+ {
+  "job_id": "CTX-ASSET-B009",
+  "author": "ravi",
+  "files": [
+   "context/B009.md",
+   "context/reports/REVIEW-CTX-ASSET-B009.md",
+   "jobs/ctx/1614.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "B009.md": [
+    22900,
+    23062
+   ],
+   "REVIEW-CTX-ASSET-B009.md": [
+    0,
+    738
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-ASSET-B009 (REVIEW-CTX-ASSET-B009)",
+  "enqueued_at": 1797070530.8034322
+ },
+ {
+  "job_id": "CTX-ASSET-B010",
+  "author": "ravi",
+  "files": [
+   "context/B010.md",
+   "context/reports/REVIEW-CTX-ASSET-B010.md",
+   "jobs/ctx/1615.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "B010.md": [
+    18822,
+    18858
+   ],
+   "REVIEW-CTX-ASSET-B010.md": [
+    0,
+    517
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-ASSET-B010 (REVIEW-CTX-ASSET-B010)",
+  "enqueued_at": 1797070531.6376293
+ },
+ {
+  "job_id": "CTX-ASSET-B011",
+  "author": "ravi",
+  "files": [
+   "context/B011.md",
+   "context/reports/REVIEW-CTX-ASSET-B011.md",
+   "jobs/ctx/1616.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B011.md": [
+    20868,
+    20908
+   ],
+   "REVIEW-CTX-ASSET-B011.md": [
+    0,
+    517
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-ASSET-B011 (REVIEW-CTX-ASSET-B011)",
+  "enqueued_at": 1797070532.707235
+ },
+ {
+  "job_id": "CTX-ASSET-B012",
+  "author": "ravi",
+  "files": [
+   "context/B012.md",
+   "context/reports/REVIEW-CTX-ASSET-B012.md",
+   "jobs/ctx/1617.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "B012.md": [
+    22973,
+    23009
+   ],
+   "REVIEW-CTX-ASSET-B012.md": [
+    0,
+    517
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-ASSET-B012 (REVIEW-CTX-ASSET-B012)",
+  "enqueued_at": 1797070533.6101596
+ },
+ {
+  "job_id": "6151",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6151.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-6151 yes",
+  "enqueued_at": 1797070540.729043
+ },
+ {
+  "job_id": "6152",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6152.md",
+   "knowledge/obs/sync_census.py"
+  ],
+  "lines_added": 45,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: B030 pulse: re-measured on playing Ravi take, -23 ms in band, no-change; census ONSETS B030 201.5875"
+  ],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "6152 RESULT text fix",
+  "enqueued_at": 1797070555.3273737
+ },
+ {
+  "job_id": "SKEL-B061",
+  "author": "ravi",
+  "files": [
+   "context/B061.md",
+   "jobs/ctx/3240.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B061.md": [
+    24653,
+    24653
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "review: effective yes",
+  "enqueued_at": 1797070556.39723
+ },
+ {
+  "job_id": "SKEL-B062",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3246.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "review: effective yes",
+  "enqueued_at": 1797070556.9346435
+ },
+ {
+  "job_id": "TLDR-0512",
+  "author": "ravi",
+  "files": [
+   "context/B052.md",
+   "context/B064.md",
+   "context/B094a.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/6158.md"
+  ],
+  "lines_added": 127,
+  "lines_removed": 28,
+  "beat_bytes": {
+   "B052.md": [
+    40317,
+    40718
+   ],
+   "B064.md": [
+    29168,
+    31060
+   ],
+   "B094a.md": [
+    29990,
+    30727
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "B052+B064 plan-ready, B094a gaps 3->0, L-168",
+  "enqueued_at": 1797070569.1562939
+ },
+ {
+  "job_id": "SYNC-MERGE-0516",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1618.md",
+   "jobs/ctx/1619.md",
+   "jobs/ctx/1620.md",
+   "jobs/ctx/1627.md",
+   "jobs/ctx/1629.md",
+   "jobs/ctx/2173.md",
+   "jobs/ctx/2174.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0516",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv"
+  ],
+  "lines_added": 68,
+  "lines_removed": 44,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
