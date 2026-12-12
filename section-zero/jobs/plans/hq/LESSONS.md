@@ -3469,3 +3469,12 @@ Check: grep -c 'src: src/' context/*.style.md = 0 and no new src: src/ in style 
 | L-198 | applied: meta/audit/no-cut OPEN lines stamped non-blocking PLAN-decides in place with outside src (B083/B089/B094f) | 07:32 |
 | L-199 | applied: producer cites canonical B*.md:NN only, grep src:src/ in patches =0 gate before commit | 07:32 |
 | mint-open | minted 11 gaps0 0 stale 0 gh planned<=4/5 body from landed diff diffed vs n-368 | 07:32 |
+
+## L-200 · 2026-12-12 07:35 EST · Ravi — a tool whose --help runs the job writes files and burns minutes on a read-only question
+- **Mistake:** `completeness.py --help` ignored argv and ran full main(): ~21-30 s, rewrote CONTEXT_HUB.md and wrote context-completeness-0727/0728.png into ~/workspace/your_files/ twice, on what should be a read-only usage question.
+- **Fix:** guard -h/--help at the __main__ entry, print __doc__, exit; verified 0.078 s and no new PNG. Apply elsewhere: every plans/context tool checks argv for -h/--help before any write, and a help run must leave mtimes unchanged.
+- **Evidence:** plans/context/completeness.py __main__ guard; before: 0727+0728 PNGs written by --help runs; after: --help 0.078 s, newest PNG still 0728.
+- Check: grep -L -- '--help' plans/context/*.py main-entry tools audited by 2026-12-12 10:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; completeness.py guard, TLDR-0730 row 6423) | 07:35 |

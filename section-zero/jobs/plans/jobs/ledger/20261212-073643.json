@@ -1,0 +1,198 @@
+[
+ {
+  "job_id": "LEARN-0647",
+  "author": "ravi",
+  "files": [
+   "context/B053.md",
+   "context/B061.md",
+   "context/B065.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6229.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B053.md": [
+    79352,
+    79632
+   ],
+   "B061.md": [
+    46910,
+    47861
+   ],
+   "B065.md": [
+    64655,
+    66089
+   ]
+  },
+  "steps": [
+   "observe/done: L-191 backfill B051-B065 + STD.md criterion, lessons, uptake, HQ"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "row file 6234 (6229 in previous queue was CTXREV-0643, not Learning's)",
+  "enqueued_at": 1797076081.9717634
+ },
+ {
+  "job_id": "FIX-B094d-CITE-LINES",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6413.md",
+   "jobs/ctx/6424.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: fix 3 cite line refs B094d"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-6413/6424",
+  "enqueued_at": 1797078685.8011217
+ },
+ {
+  "job_id": "CTX-W-B102",
+  "author": "ravi",
+  "files": [
+   "context/B102.md",
+   "jobs/ctx/0119.md",
+   "jobs/ctx/0123.md"
+  ],
+  "lines_added": 78,
+  "lines_removed": 37,
+  "beat_bytes": {
+   "B102.md": [
+    31334,
+    39674
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: W pass B102: ChatGPT '188' recut renderer, timing, colours, insets, clock map; gaps 14->13 (2 closed, 1 opened)"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "REVIEW-0119/0123",
+  "enqueued_at": 1797078705.425721
+ },
+ {
+  "job_id": "FIX-B082b-NEXT-BEAT-REF",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6424.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B082b: 3 wrong intake next-voice refs B085 -> B083 (INTAKE.md:269); open gaps 3=3",
+  "enqueued_at": 1797078718.451636
+ },
+ {
+  "job_id": "FIX-B097a-GAPS2-STAMP",
+  "author": "ravi",
+  "files": [
+   "context/B097a.md",
+   "jobs/ctx/6426.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B097a.md": [
+    24148,
+    24715
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: B097a gaps[2] \u2705 closed with reproduced ARC:38/:87 + walkthrough/doc 0-hit sources; :77/:87 tagged duplicate of L100; open gaps 5->4"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-6426",
+  "enqueued_at": 1797078850.0472
+ },
+ {
+  "job_id": "ATOM-B038-DENSITY",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6197.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "blocked",
+  "what": "blocked: B038 density 80.6% re-measured on c0bcb3d; fix needs +0.668 s ripple over ~22 files, no single-fragment change",
+  "enqueued_at": 1797078902.4004884
+ },
+ {
+  "job_id": "ATOM-B037-SYNC-ENTRY",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6199.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-6199",
+  "enqueued_at": 1797078955.7290483
+ },
+ {
+  "job_id": "FIX-B061-L66-L71-CONTRADICTION",
+  "author": "ravi",
+  "files": [
+   "context/B061.md",
+   "jobs/ctx/6425.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B061: L66 13-vs-14 closure re-sourced to Hadi 13-arrow rule (HADI_ARC:48-51); L71 duplicate stamp removed; producer patch labels 6255/6267 corrected",
+  "enqueued_at": 1797078969.4814157
+ },
+ {
+  "job_id": "FIX-B073-L55-REKEY",
+  "author": "ravi",
+  "files": [
+   "context/B073.md",
+   "jobs/ctx/6434.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B073.md": [
+    74226,
+    74607
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B073 L55 C-pass closure (keyed to beat 65=B074) withdrawn -> OPEN with beat-64 keys; voice64.wav 24->48 kHz measured; open gaps 37->38",
+  "enqueued_at": 1797078969.906778
+ },
+ {
+  "job_id": "SYNC-MERGE-0736",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6185.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
