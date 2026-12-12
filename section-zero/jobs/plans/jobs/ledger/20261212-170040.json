@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-165846.json"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 4b19694 ledger (1 jobs)",
+  "enqueued_at": 1797112726.7395167
+ },
+ {
+  "job_id": "SWEEP-1700",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/comic_test/v9/media-generation-last-upload-handles.json",
+   "context/units/unit-01/comic_test/v9/media-generation-p10-v9-r3-pillar-1797112654.json",
+   "context/units/unit-01/fresh_check_v9_r2.md",
+   "hq/NOEMA_NEXT.md",
+   "stage_inbox/_rejected/LAYER-B055-2.md"
+  ],
+  "lines_added": 83,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "fresh_check_v9_r2.md": [
+    0,
+    5121
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

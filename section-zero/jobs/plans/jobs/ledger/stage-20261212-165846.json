@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "LAYER-B060-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B060-2: B060 main assets - 13-ray purpose regroup, halo/origin, axes exit, riding houseboat/cutter chips, 4 category labels",
+  "files": [
+   "system/scenes/section-zero/b056-060.json",
+   "system/scenes/assets/computer/b060/label-patrol.png",
+   "system/scenes/assets/computer/b060/label-home.png",
+   "system/scenes/assets/computer/b060/label-sport.png",
+   "system/scenes/assets/computer/b060/label-transport.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4b1969425523ebff234a3021c624de2a6ce8a32c"
+ }
+]
