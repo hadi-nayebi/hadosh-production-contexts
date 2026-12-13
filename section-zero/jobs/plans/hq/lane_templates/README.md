@@ -540,3 +540,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - L-574 negative age is a class: on any *_age<0 grep every 'NOW -' age site in the file and clamp/label all same run with planted test naming each site; this run 'NOW -' x0 in tmpl/core/man13, 0 negative ages reported.
 - Numbering: tmpl dup s35/s91 named, next was 93 never a third 91; LESSONS dup L-571 slug-qualified, maxL574; core next r39. NOEMA_NEXT 10:19 stale sole 3302 HOLD proof 16971 dl12:30 owner ravi NOT claimable (L-568), claimed=0 done=0 gaps_closed=0; L-559 UNANSWERED trajectory 0.
 - Check: grep learn1213 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-13.md >=1 each and grep 'SOURCE-OWNER PREFLIGHT' plans/hq/CORE_RULES.md >=1.
+
+## 94. Forward r-306/r-307 fwd1218 (12:20 EST, 3 workers, GH<=5)
+- Claimable-by-deadline beats stale NOEMA_NEXT: 11471 B066 claimed->done-unreviewed, score recomputed 79.25=raw=total, literal score key added; PDF/fresh not owed != left[] omission. 11511 ear verdict never from ASR text (B044 frozen).
+- r-306 Applied-by already landed learn1213 5746d8c8: cite, never duplicate; slug L-571 target-field / L-575 target_file.
+- L-576 expired scan at cycle start: gate after=[] named, 16117 claim-by12:15 missed flagged, per-row dl unstated for 11021/3277/9221 not invented.
+- Check: grep fwd1218 plans/jobs/ctx/11471.md plans/manifesto/20261213-13.md plans/hq/lane_templates/README.md >=1 each.
