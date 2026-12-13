@@ -215,7 +215,7 @@ def build(shot):
             if not nP: continue
             a, az = SPEC['cands'][key]; tgt = SP(sdir(a, az)); dirv = (tgt - tip)
             for i in range(nP):
-                fr_ = (0.10 + 0.045 * i) if key == 'town' else (0.20 + 0.09 * i)
+                fr_ = (0.10 + 0.045 * i) if key == 'town' else (0.38 + 0.20 * i)
                 c = tip + dirv * fr_ + V2(rng.uniform(-0.015, 0.015), rng.uniform(-0.015, 0.015), 0.3 * i, 9.0)
                 page(c, rng.uniform(-0.6, 0.6), fa, fs)
         if shot.get('pull'):

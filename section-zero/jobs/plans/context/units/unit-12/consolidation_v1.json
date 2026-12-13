@@ -23,8 +23,8 @@
   {
    "label": "Fresh independent panel check",
    "weight": 10,
-   "done": 0.0,
-   "evidence": "pending: different fresh worker, fresh_check_v1.md"
+   "done": 1.0,
+   "evidence": "fresh_check_v1.md: different fresh worker, first pass 14 CONFIRMED / 3 OFF (P3, P9, P13); fixed + re-rendered; second fresh re-checker 07:58: 17/17 CONFIRMED."
   },
   {
    "label": "Strengths and weaknesses",
@@ -64,7 +64,8 @@
   }
  ],
  "changes": [
-  "v1 = first version: 17 NEW VISUAL panels, real 3D (Blender): bank between families, two sentences, tip-to-tail sums, borrowing threads, depth passes, paper + link card, context window, knobs flicker, language space glimpse, hide-and-guess blank."
+  "v1 = first version: 17 NEW VISUAL panels, real 3D (Blender): bank between families, two sentences, tip-to-tail sums, borrowing threads, depth passes, paper + link card, context window, knobs flicker, language space glimpse, hide-and-guess blank.",
+  "Fresh-check fixes: P3 totals drawn below the chains with matching bold bank pieces; P9 passes recede in real depth with bank turning step by step; P13 new unsure-thread look (two ghost alternatives, flicker dashes)."
  ],
  "left": [
   "Hadi reviews the visuals (cap 79 until then).",

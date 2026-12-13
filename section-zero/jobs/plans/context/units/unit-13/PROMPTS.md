@@ -43,3 +43,4 @@ From 07:37 EST every render goes through tools/render_slot.sh (heavy lane, one p
 - P10: two pages lean toward village (spaced on the bank→village line), the rest stack toward town; pull thin and dim (0.9). P11: pull brighter (3.0); village point dimmed with its label.
 - P12/P13: sequence points larger (0.10, newest 0.16) and spread, newest brightest.
 - P15: 14 guess/real pairs, guesses amber vs real words white (as P14), ordered left→right from wide gap to touching; streams kept in a band above the sphere (camera target lowered).
+- P10/P11 (07:58): village pages moved to 38% and 58% of the bank→village line so the two-page lean toward village reads separately from the town stack.

@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "CONVERGE-0805-1213",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B063.md",
+   "context/B067.md",
+   "context/reports/CONVERGE-0805-1213.md",
+   "jobs/ctx/13496.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 22,
+  "beat_bytes": {
+   "B063.md": [
+    121995,
+    122861
+   ],
+   "B067.md": [
+    137502,
+    138530
+   ],
+   "CONVERGE-0805-1213.md": [
+    0,
+    981
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "merge n-715/n-720/n-723/r-280 into B063/B065/B067, hub 08:07, lessons L-517..L-524",
+  "enqueued_at": 1797167425.0187254
+ },
+ {
+  "job_id": "SWEEP-0813",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/render/p08.proj.json",
+   "context/units/unit-05/v4work/render/p09.proj.json",
+   "context/units/unit-07/fresh_check_v2b.md",
+   "context/units/unit-12/consolidation_v1.json",
+   "context/units/unit-13/PROMPTS.md",
+   "context/units/unit-13/v1work/scene_u13_v1.py",
+   "context/units/unit-14/PROMPTS.md",
+   "context/units/unit-14/fresh_check_v1.md",
+   "context/units/unit-14/v1work/scene_u14_tray.py"
+  ],
+  "lines_added": 78,
+  "lines_removed": 27,
+  "beat_bytes": {
+   "fresh_check_v2b.md": [
+    0,
+    7059
+   ],
+   "PROMPTS.md": [
+    8337,
+    8913
+   ],
+   "fresh_check_v1.md": [
+    6819,
+    8797
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]
