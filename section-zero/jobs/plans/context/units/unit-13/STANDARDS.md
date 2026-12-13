@@ -110,7 +110,7 @@ compressing neighbouring beats.
 ## 2. Builder rules (caps: CPS ≤17 target / 20 hard, ≤7 s/card, ≤42 chars/line, ≤2 lines, ≤6 readable labels, ≤4 lit per glance, events ≥0.5 s apart, ≤3–4 new/beat)
 
 - **CPS: cards stay up through the following gap, never cut at
-  speech end.** 16/17 beats are >20 speech-only (worst B103.0a
+  speech end.** 16/17 beats are ≥20 speech-only (>20 on 15/17; B104.3 20.0 on the line — main0645 W1 re-review fix) (worst B103.0a
   23.8, B104.2 22.8, B104 22.6, B103.0b 22.3, B104.1 22.2).
   Exact card holds for ≤17 on screen (chars ÷ 17): B103 ≥4.00 s,
   B103.0a ≥1.65 s, B103.0b ≥7.47 s, B103.1 ≥3.06 s, B103.2
