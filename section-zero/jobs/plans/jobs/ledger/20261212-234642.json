@@ -1,0 +1,102 @@
+[
+ {
+  "job_id": "TLDR-2337",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-2337.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/10244.md",
+   "jobs/ctx/10254.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-2337.md": [
+    0,
+    379
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "0053/2207/2313 needs-target->pending single-beat targets, L-407",
+  "enqueued_at": 1797136696.1326246
+ },
+ {
+  "job_id": "CONVERGE-2335-1212",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B096.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/10264.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B096.md": [
+    53786,
+    55589
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B096 audit restatements stamped, hub regen, lessons L-402..L-406",
+  "enqueued_at": 1797136847.4902687
+ },
+ {
+  "job_id": "CTX-RES-B082-B105",
+  "author": "ravi",
+  "files": [
+   "context/B082.md",
+   "context/reports/CTX-RES-B082-B105.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B082.md": [
+    108418,
+    109279
+   ],
+   "CTX-RES-B082-B105.md": [
+    0,
+    819
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B082 no retained take: OPEN AUDIO GAPS line B082.md:555, HOLD doc wc/sed-verified; citegate src/ prefixes fixed; remainder listed",
+  "enqueued_at": 1797136915.5916564
+ },
+ {
+  "job_id": "REVIEW-TLDR-2337",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10254.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "done effective yes 3/3 pending+target+measurable",
+  "enqueued_at": 1797136960.1047728
+ },
+ {
+  "job_id": "SWEEP-2346",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

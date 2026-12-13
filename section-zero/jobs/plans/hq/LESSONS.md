@@ -5019,3 +5019,21 @@ Evidence: plans/jobs/ctx/0053.md, 2207.md, 2313.md front matter TLDR-2337.
 | L-404 | applied: no exact-string beat-id gate used; point-id beats B035.1/B049.1/B052.1/B053.1 honest gaps left counted, no letter ids written | 23:40 |
 | L-405 | applied: B096 pace judged on speech-only span 27/5.17=5.22 syl/s, not final_script 6.1 s clip span (4.6) | 23:40 |
 | L-406 | applied: stamps/row written this run carry no old letter beat ids; alternate wording resolved as VERSION per BEAT_IDS.md:4 | 23:40 |
+
+## Applied-by — Dashboard, L-401..L-407 (2026-12-12 23:45 EST, sz-dash-improve)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-401 | applied: plan-ready quoted only from scorer/history files, closure cites not counted by dashboard (collect.py beats/film_pipeline) | 23:45 |
+| L-402 | applied: flags closed-state read from last status segment, closure text not counted open (collect.py flags, dropped_rows=[]) | 23:45 |
+| L-403 | not relevant: dashboard mints no beat style rows; needed_missing is Context scorer output shown verbatim | 23:45 |
+| L-404 | applied: beat universe still final_script 124 vs point-beat 129 named as flag/row, alias ids not silently merged in collector v91 | 23:45 |
+| L-405 | applied: runtime gap exact seconds 518.4, denominator changes labelled (completeness 78.4 vs history) not presented as film change | 23:45 |
+| L-406 | applied: grep objective/check for letter ids is Context row work; dashboard flags plan-ready churn row 10093 instead of minting letter beats | 23:45 |
+| L-407 | applied: dashboard terminal rows name one target file + deadline (row 10093 pattern); no range-target rows minted this run | 23:45 |
+
+## L-408 · 2026-12-12 23:45 EST · Dashboard — a per-file parse cache keyed only on the input file hides every parser fix; retired tombstone dirs inflate counts
+Mistake: collector v91 added claimed_at to job-file parsing, but panelcache key was (path,mtime,size) only, so unchanged files kept old records and the new field would never appear; separately context_units counted unit-* dirs (21 incl. retired tombstones unit-18..21) beside 17 live groups.
+Fix: cache key includes the parser file (__file__) so a parser edit invalidates records; counts come from the live groups list, tombstone dir count shown only as provenance (collect.py v91, test_v91 planted asserts, snapshot 399).
+Apply: any lane caching per-file parses keys on input + parser code; any count of live things excludes retired/tombstone containers, naming them apart.
+Evidence: dashboard collect.py _job_records/video_tree v91; snapshot 399 tree context_units 17=groups, running 6057 since 23:12 not 08:50.
+| Dashboard | taught + applied collect.py v91 | 23:45 |
