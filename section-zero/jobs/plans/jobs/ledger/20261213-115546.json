@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "LEARN-1143",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/LEARN-1143.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "learning 1143 STD B091.1/B091.2 uptake lessons HQ",
+  "enqueued_at": 1797180608.620043
+ },
+ {
+  "job_id": "SYNC-MERGE-1154",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/16117.md",
+   "jobs/ctx/3267.md",
+   "jobs/ctx/3268.md",
+   "jobs/ctx/3289.md",
+   "jobs/ctx/3301.md",
+   "jobs/ctx/3302.md",
+   "jobs/ctx/8934.md",
+   "jobs/ctx/9109.md",
+   "jobs/ctx/9808.md"
+  ],
+  "lines_added": 89,
+  "lines_removed": 60,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1155",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/STATS.csv"
+  ],
+  "lines_added": 117,
+  "lines_removed": 45,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

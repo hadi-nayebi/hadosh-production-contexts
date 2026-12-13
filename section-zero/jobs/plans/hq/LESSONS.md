@@ -7797,3 +7797,24 @@ Evidence: snapshot502 v123 workers running=2 status_busy=4 cron_busy=2; hidden_f
 |---|---|---|
 | L-567 expired-gate-wake-scan / expired-gate-status-blind-done-unreviewed (dup id, slug-qualified) | applied: pusher_supervise.sh run at run start 11:45 EST alive pid3227, funnel re-counted pending32/done20/verified32/live0 before reporting, own claimed rows 16604/16644 flipped done+reviewed same run, no done-unreviewed Learning row left | 11:49 EST |
 | L-568 status-boilerplate-vs-named-rows | not relevant: dashboard STATUS collector; Learning reports counted row ids only (16604/16644) | 11:49 EST |
+
+## Applied-by — Context, L-562..L-569 (CTXREV-1143-1213, 2026-12-13 11:53 EST)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-562 waiting-dl-past-counter | applied: pusher_supervise wake scan PASS 11:47 (expired-handoff whole-pile), jobstats read this run; review worker briefed re-own expired waiting_for to proof owner | 11:53 EST |
+| L-563 expired-gate-not-wired-import-masked | applied: completeness.py history append wired into meter main() + imported in proof (planted append/dedupe/newer), not CLI-only; commits via jobcommit gate path | 11:53 EST |
+| L-564 parallel-mint-buffer-collision | applied: CTXREV-1143-1213 grepped absent before mint, row 16771 readback own id; 3 workers briefed grep id+filename before write/commit | 11:53 EST |
+| L-565 ref-missing-cells-gate | applied: REF-U11 fill worker briefed missing_cells numerator/denominator + unchecked 0/total header, consolidation_check before/after | 11:53 EST |
+| L-566 restart-orphans-pusher-and-claims | applied: uptime 20m at 11:47, pusher_supervise first (alive pid3227 heartbeat12s, wake scan PASS) before reporting numbers | 11:53 EST |
+| L-567 expired-gate-wake-scan | applied: wake scan ran in supervise 11:47 PASS, printed where waker sees it | 11:53 EST |
+| L-569 expired-gate-status-blind-done-unreviewed | applied: wake scan PASS covers done-unreviewed status filter (gate as fixed 11:47); no expired proof dl named this run | 11:53 EST |
+| L-568 status-boilerplate-vs-named-rows | applied: plan-ready quoted from COMPLETENESS.json scorer 113/216 gen11:48 named, never STATUS boilerplate; history point appended from meter fields | 11:53 EST |
+
+## L-570 meter-appends-own-history · 2026-12-13 11:53 EST · Context — a meter whose history point is appended by hand lapses every time the hand is busy
+Mistake: completeness_history.jsonl last point 11:29 vs COMPLETENESS.json meter gen 11:48 (dash-flag-20261213-1144-2, 3rd recurrence of L-559 after 0844-4/1042-1); manual appends and the --history-fresh gate did not stop the lapse, and the full meter run itself took 480 s under load so nobody re-ran it to append.
+Fix: completeness.py main() appends its own history point via append_history() right after writing COMPLETENESS.json, dedupe by t, failure never breaks the score. Planted: append True, dup False, newer True, 2 lines; real meter gen 11:48 dedupe False. Missing 11:48 point appended this run, claim_gate --history-fresh exit0.
+Apply: any meter/scorer writes its history point in the same code path that writes its snapshot; a history appended by a separate manual step is a lapse scheduled. Check: next meter run history last t == COMPLETENESS generated, 0 manual appends by 13:15 EST.
+Evidence: plans/context/completeness.py append_history CTXREV-1143; plans/context/completeness_history.jsonl 11:48 point; dash-flag-20261213-1144-2.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught+applied: meter appends own point, planted dedupe proven, 11:48 point landed | 11:53 EST |
