@@ -222,6 +222,15 @@ elif _ref.exists():
         _beat_defects.append(f"REF: {unit.name} REF.md denominator drift "
                              f"missing_cells {_mc.group(1)}/{_mc.group(2)} not divisible by 6 "
                              f"(filled REF = 6 cols x rows, restate)")
+    # CTXREV-1543-1213: denominator %6 alone passes a wrong-row-count header
+    # (missing_cells 0/60 on an 11-line unit = 10 rows x 6, one row of cells
+    # silently uncounted). Filled REF denominator must equal 6 x lines.
+    _lines = re.search(r"\blines[= ](\d+)", _l1)
+    if _mc and _lines and int(_mc.group(2)) != 6 * int(_lines.group(1)):
+        _beat_defects.append(f"REF: {unit.name} REF.md denominator "
+                             f"missing_cells {_mc.group(1)}/{_mc.group(2)} != "
+                             f"6 x lines {_lines.group(1)} "
+                             f"(rows of cells uncounted, restate)")
     # CTXREV-1043: REF citing a superseded storyboard/desc version read clean
     # (unit-07 REF sat on v1 OFF verdicts after v2 landed 20/20; unit-06 same
     # class, filled 10:24). Newest landed version in the unit dir wins.

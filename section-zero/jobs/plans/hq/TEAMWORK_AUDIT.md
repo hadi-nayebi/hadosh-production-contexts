@@ -753,3 +753,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 39670->40104 B (AUDIO LAYER FIRST Hadi 14:04 line, legitimate, no prose repeat). L-605 taught, applied L-602..L-604, stamp L-605.
 - Fix check (audit77, due 15:30): FLAGS 1344-1 closed 14:45 EFFECTIVE; expired gate PASS did not hold (REFUSED 8 at 15:17) NOT EFFECTIVE, fixed this run.
 - Check: expired gate PASS held + 12701 dl15:40 / 12314 dl15:55 flipped or re-owned by 16:10 EST; 20214 verdict.
+
+## Audit 79 — 2026-12-13 15:55 EST
+🔨 output: row21315 TEAMWORK-AUDIT79-1213 (expired gate REFUSED 11236/12560/14893 dl15:30 + 15108 governing dl15:15 + 12701 dl15:40 4th expiry; re-owned 12701 dl16:20, 12560 dl16:50, 14893 dl17:45 parent-after-redo 15753 dl17:15; REV-1543 concurrent 11236 dl17:30/15108 dl18:00 credited; gate historical-unflipped scrub planted 6179, whole-pile PASS).
+- Handoffs closed: expired pile 5. Open: r-329(2) Noema LAYER-BG claim dl16:00, staggered proofs dl16:20+.
+- Noema (Drive HQ fresh 1294 n-895, t-079 sent+verified count1297): L-608/609 rows landed, GH3-4/5, flipped=0 json_writes=0, takeover on.
+- BRIEF 40104->40104 B. L-612 taught, applied L-606..L-610, stamp readback L-612.
+- Fix check (audit78, due 16:10): gate PASS did not hold (REFUSED 4 at 15:45, 12701 dl15:40 expired) NOT EFFECTIVE, fixed this run.
+- Check: expired gate PASS held + 12701/11236 proofs flipped or re-owned by 17:00 EST; 21315 verdict.

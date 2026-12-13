@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT79-1213",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/21315.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "audit",
+  "status": "done",
+  "what": "audit79 expired5 re-owned gate unflipped-scrub L-612",
+  "enqueued_at": 1797195021.6284785
+ },
+ {
+  "job_id": "SYNC-MERGE-1554",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/20174.md",
+   "jobs/ctx/20221.md",
+   "jobs/ctx/20515.md"
+  ],
+  "lines_added": 74,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1554",
+  "author": "ravi",
+  "files": [
+   "context/LAYER1_BACKGROUND.md",
+   "context/consolidation_check.py",
+   "context/units/unit-05/v5work/render/p22.proj.json",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "LAYER1_BACKGROUND.md": [
+    5665,
+    6699
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
