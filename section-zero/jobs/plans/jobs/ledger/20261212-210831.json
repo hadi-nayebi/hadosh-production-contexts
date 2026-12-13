@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "SYNC-MERGE-2108",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3511.md",
+   "jobs/ctx/3595.md",
+   "jobs/ctx/7170.md",
+   "jobs/ctx/7178.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2108",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/UNITS.md",
+   "context/units/unit-02/grade_v2.py",
+   "context/units/unit-03/comic_v1/media-generation-u03-p07-v1-1797127425.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p09-v1-1797127428.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p10-v1-1797127426.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p11-v1-1797127427.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p12-v1-1797127458.json",
+   "context/units/unit-04/TRANSCRIPT_LOCKED.md",
+   "context/units/unit-04/unit-04.json"
+  ],
+  "lines_added": 81,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "UNITS.md": [
+    11410,
+    11415
+   ],
+   "TRANSCRIPT_LOCKED.md": [
+    0,
+    2465
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

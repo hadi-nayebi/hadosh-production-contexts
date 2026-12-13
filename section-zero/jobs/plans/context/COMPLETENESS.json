@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12 20:58 EST",
+ "generated": "2026-12-12 21:04 EST",
  "beats": 125,
  "overall": 94.1,
  "schema": "v2-11rows",
@@ -93,7 +93,7 @@
   "frames",
   "live"
  ],
- "gaps_open": 38,
+ "gaps_open": 37,
  "checked_rows": 3595,
  "units": [
   {
@@ -164,7 +164,7 @@
    "score": 80.9,
    "live_beats": 10,
    "status": "live",
-   "gaps_open": 10,
+   "gaps_open": 9,
    "checked": 207,
    "collections": [
     "b021-025",
@@ -1888,12 +1888,12 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 1,
+   "gaps_open": 0,
    "plan_ready": false,
    "needed_missing": [
     "frames"
    ],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "assets",
     "handoff"

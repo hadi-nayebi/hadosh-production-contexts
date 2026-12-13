@@ -37,6 +37,11 @@ def styled(fr):
     a = np.asarray(po, float); ink = (e > 38)[..., None]
     return Image.fromarray(np.where(ink, a * 0.35, a).clip(0, 255).astype('uint8'))
 
+def soft(fr):
+    """frame region with only a light cel flattening (no added ink), so frame text keeps its regular weight"""
+    sm = fr.filter(ImageFilter.SMOOTH_MORE)
+    return Image.blend(sm, ImageOps.posterize(sm, 5), 0.3)
+
 def tray_boxes(fa):
     r, g, b = fa[..., 0], fa[..., 1], fa[..., 2]
     green = (g > r + 2) & (g > b + 8) & (g > 100)
@@ -71,15 +76,15 @@ for a in sys.argv[3:]:
     # (3) rim from frame
     box = tray_boxes(fa)
     if box[0] < 200: box = (265, 47, 1130, 684)  # cards at left (P23-P25) fool the green detector; tray is fixed in this unit
-    m = np.asarray(ring_mask(box, *((104, 6, 20) if n in WIDE else ())), float)[..., None] / 255
-    st = np.asarray(styled(fr), float)
-    o = o * (1 - m) + st * m
+    m = np.asarray(ring_mask(box, 104, 6, 20), float)[..., None] / 255
+    st = np.asarray(styled(fr), float); so = np.asarray(soft(fr), float)
+    o = o * (1 - m) + so * m
     # (3b) exact-content patches from the frame (Unit 1 v7 method): book corner on every panel + per-panel content fixes
     from PIL import ImageDraw
     pm = Image.new('L', (W, HH), 0); dd = ImageDraw.Draw(pm)
     for bx in [(0, 0, 150, 240)] + PATCH.get(n, []): dd.rectangle(bx, fill=255)
     pm = np.asarray(pm.filter(ImageFilter.GaussianBlur(6)), float)[..., None] / 255
-    o = o * (1 - pm) + st * pm
+    o = o * (1 - pm) + so * pm
     # (4) teal ink where the frame has teal ink
     r, g, b = fa[..., 0], fa[..., 1], fa[..., 2]
     teal = (g > r + 15) & (g > b + 3) & (g < 140) & (r < 90)
