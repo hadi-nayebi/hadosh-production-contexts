@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "UPDF-FIX-U03-V4-PDF",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-FIX-U03-V4-PDF.md",
+   "jobs/ctx/11956.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-FIX-U03-V4-PDF.md": [
+    0,
+    1509
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "panels_v4 33 distinct + v4 PDF rebuilt from desc_v4/panels_v4, 17p score92.75 comic0.95",
+  "enqueued_at": 1797187363.8130915
+ },
+ {
+  "job_id": "SWEEP-1354",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/desc_v4.json",
+   "context/units/unit-05/v4work/render/p12.proj.json",
+   "knowledge/BREACHES.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
