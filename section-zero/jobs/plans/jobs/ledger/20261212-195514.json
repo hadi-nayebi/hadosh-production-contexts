@@ -1,0 +1,91 @@
+[
+ {
+  "job_id": "CTXREV-1944-1212",
+  "author": "ravi",
+  "files": [
+   "context/B009.md",
+   "context/B014.md",
+   "context/B017.md",
+   "context/CTX_RUN.md",
+   "jobs/ctx/9119.md",
+   "jobs/ctx/9166.md",
+   "jobs/ctx/9183.md",
+   "jobs/ctx/9200.md"
+  ],
+  "lines_added": 95,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B009.md": [
+    28570,
+    30260
+   ],
+   "B014.md": [
+    25958,
+    27405
+   ],
+   "B017.md": [
+    23178,
+    24016
+   ],
+   "CTX_RUN.md": [
+    8533,
+    9558
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit2 clock table 9166, B009-B016 frames 9183 plan-ready 101->106/125, reviews 9200 yes x5, transcript gate wired L-358, rowmint dup-id gate",
+  "enqueued_at": 1797123112.3952107
+ },
+ {
+  "job_id": "LAYER-B094a-1",
+  "author": "ravi",
+  "files": [
+   "context/B094a.md",
+   "jobs/ctx/3499.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B094a.md": [
+    81188,
+    81189
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B094a-1: b094a-void computer-void film 657.333452-662.201285 queued 1797123230350",
+  "enqueued_at": 1797123261.3614392
+ },
+ {
+  "job_id": "SYNC-MERGE-1955",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3481.md",
+   "jobs/ctx/3583.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1955",
+  "author": "ravi",
+  "files": [
+   "stage_inbox/_landed/LAYER-B055-2.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
