@@ -87,3 +87,23 @@ RECHECK v1c TOTAL: 1/6 CONFIRMED (P06)
 3. P12: restore x738–806, y210–266 and x840–870, y155–178 from nocap_p.
 4. P13: restore x762–836, y185–248 from nocap_p. Keep the label's "S" intact by restoring the stroke region only.
 5. P19: restore the origin with a feathered (round, soft-edged) mask, not a hard rectangle, from nocap_p x255–305, y480–532.
+
+## Recheck v1d (2026-12-13 ~02:55 EST)
+Checker: a fourth fresh subagent (did not build or fix the panels). **Method:** I scaled each `out/lettered/pNN.jpg` (1606×903) to 1280×720 and set it beside `groundtruth/v1/nocap_p/pNN.jpg`, at 1× and 3× brightness. I zoomed the v1c-flagged boxes, the origins, the leaders and the Staying-aboard shafts at 2–4× and 1.6–3× brightness. I also ran a pixel diff, tolerant to ±2 px, for "frame bright / panel dark" and the reverse. Scratch files are in /tmp/u6d. Coordinates are in the 1280×720 frame. Balloon text was checked against desc_v1.json.
+
+**Systemic finding (deterministic cel pass):** the ink-edge step turns 1-px light leader/axis lines into dark ink lines. They come out at about 45 brightness against the frame's ≈140, the source colour is lost, and they are close to invisible on a phone. Often there is a hard seam where the line switches back to the frame's colour. On P12/P13 the posterize step also bands the soft origin glow into concentric dark rings, the same defect class as the old P10/P19 rings.
+
+| Panel | Verdict | Issues |
+|---|---|---|
+| 01 | CONFIRMED | **Gone:** the sparkles and hairline axis ghosts. All 13 arrows match the frame in count, position and colour. The diff shows nothing outside the balloon. The balloon text "Our workshop map had a limit." is exact, and the balloon sits top-left, clear of the arrows. Look: a light cel look (ink-outlined, slightly hatched strokes), distinct from the raw frame. |
+| 04 | OFF (minor) | **Gone:** the ghost arrowheads and the dashed stripe. Arrows, labels and the patrol wireframe match. **New:** three leaders are darkened from the frame's light grey to a dark ink dash. These are the patrol leader (≈x580–822, y518–550, with a hard seam at x≈822 where it turns light again), the age leader (≈x411–519, y381–407) and the size leader (≈x846–937, y378–394). The diff flags all three as lost. The balloon text is exact and clear. |
+| 12 | OFF | **Gone:** the olive ghost bars beside Staying aboard. **New:** (a) concentric dark rings around the origin glow (≈x595–690, y310–405, plus a faint outer band at r≈140), visible at 1× and absent in the frame. (b) The Patrol, Sport and Transport leaders are darkened to near-black dashes, where the frame has blue, pink and green lines. (c) The Staying-aboard shaft has dark mottled bands with hard seams, plus a dark smudge just below the shaft at ≈x873–883, y157–173. The balloon text is exact and sits at the bottom-left, clear of the pink arrow tip (≈440,530). |
+| 13 | OFF | **Gone:** the olive hairlines and the notch. Ships, labels and arrow count match. **New:** (a) the same concentric dark rings at the origin (≈x595–690, y310–405). (b) The Patrol, Sport and Transport leaders are darkened to dark dashes. (c) A dark patch beside the left yellow shaft under the cruise ship (≈x873–887, y147–173), and both yellow shafts are banded with seams near x≈830. Both linked-split balloons have the exact text and are clear. |
+| 19 | OFF (minor) | **Gone:** the rectangular origin patch. The origin is now a clean soft glow that matches the frame. Arrows and labels match. **New:** the leaders are darkened. The lower half of the house leader is dark. The houseboat leader is dark (diff ≈x964–991, y272–382). The boatness leader is dark from the fan down to ≈x850, then turns light at a hard seam. The balloon text is exact and sits at the bottom-left, clear of the arrows and labels. |
+
+RECHECK v1d TOTAL: 1/5 CONFIRMED (P01)
+
+**Fixes still needed (one systemic change covers all four)**
+1. Keep the frame's thin lines: after the ink pass, composite `max(panel, frame)` wherever the frame has a thin light line (a mask of frame pixels clearly brighter than their 7-px median), or leave those lines out of the edge/ink mask. This covers the P04, P12, P13 and P19 leaders and the P12/P13 shaft banding.
+2. Don't posterize low-saturation smooth gradients (the origin glow). Restore a feathered disc of r≈60 at the origin from nocap_p on P12/P13, or posterize with more levels or dithering.
+3. P12/P13: after 1–2, recheck the dark smudges at x≈873–887, y≈147–173.

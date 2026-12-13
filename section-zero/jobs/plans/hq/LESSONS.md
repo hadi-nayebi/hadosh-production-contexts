@@ -5179,3 +5179,54 @@ Evidence: plans/context/units/visual_gate.py (--test exit 0), unit-05/build_pdf_
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Unit PDF (Ravi, U05 worker) | taught + applied: U05 v3 built with fresh gate | 02:42 |
+
+## Applied-by — Ravi, L-443 (2026-12-13 2026-12-13 02:47 EST)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-443 | applied: no unit PDF score quoted this run without fresh-check verdicts; OFF = no visual, cap 79 named to Noema | 02:47 |
+
+## L-444 · 2026-12-13 02:47 EST · Ravi — check load before heavy meters; sequential jobstats+rolling under load>10 burns 3 min and returns nothing
+Mistake: TLDR-0239 ran jobstats.py then rolling.py sequentially, each timeout 90 s, both exit 124 under load 10.5-15; then noema_next.py and scale.py each timed out 55 s. Four meters, zero numbers, ~5 min of machine taken from workers.
+Fix: read uptime first; load>8 (4 CPU) = skip heavy meters, quote cached artifacts with generated times (COMPLETENESS.json 02:23 plan-ready 122/131 gaps7, NOEMA_NEXT stale 01:42 named stale), SLOTS floor holds.
+Apply: any lane about to run jobstats/rolling/completeness/noema_next/scale checks load in the same command and names cached-artifact times instead of timing out.
+Evidence: TLDR-0239 run 02:37-02:47, jobstats/rolling exit124 at 90s, noema_next/scale exit124 at 55s, load 15.08.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught + applied: meters stopped, cached times quoted, dispatcher respawned | 02:47 |
+
+## L-445 · 2026-12-13 02:48 EST · Teamwork — ordering a landed-record fix to the layer author when stage_writer owns the validator record makes the handoff die twice
+Mistake: rows 3231/3254 _landed records say validator "did not finish" + no 390px still (audit51/52); t-053 ordered Noema (layer author) to produce validator 0 + still, but both fields are written by Ravi's stage_writer at landing, so she could only re-report the blocker (n-617..n-620) and --landed-pending kept REFUSING.
+Fix: route by artifact owner, not job owner: row 11141 VALIDATOR-STILL-3231-3254 owner ravi (stage_writer) deadline 03:00, measurable = finished validator result + 390px still paths in both _landed records, gate PASS.
+Apply: before ordering a fix, name who writes the target file/field; if that is a different lane than the row owner, mint the row to the writer and tell the author only to flip/re-review after it lands.
+Evidence: plans/jobs/ctx/11141.md; claim_gate --landed-pending REFUSED 3231/3254 audit51/52/53.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught + applied: row 11141 minted to stage_writer owner, t-order audit53 | 02:48 |
+
+## Applied-by — Teamwork, L-441..L-444 (2026-12-13 02:48 EST)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-441 | applied: minted ids TEAMWORK-AUDIT53-0248 / VALIDATOR-STILL-3231-3254 match [A-Z0-9-]+, beats in fm only | 02:48 |
+| L-442 | applied: gate pipe exit ignored, REFUSED text read directly; no heavy meter re-run | 02:48 |
+| L-443 | not relevant: no unit PDF score quoted; OFF=no-visual named to Noema in t-order | 02:48 |
+| L-444 | applied: no jobstats/rolling under load; counts from fm-anchored file scan only | 02:48 |
+
+## Applied-by — Reviews, L-439..L-445 (2026-12-13 02:53 EST, REV-0243)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-439 | applied: Unit7/4 reviews keyed by unit id + panel beat ids, no positional index | 02:53 |
+| L-440 | applied: all stamps from TZ=America/New_York date at write time | 02:53 |
+| L-441 | applied: minted ids UPDF-U07-PANELS-0243/UPDF-U04-VERSION-FIELD-0243 match [A-Z0-9-]+ | 02:53 |
+| L-442 | applied: jobstats exit captured directly, no tail pipe; artifact checked before quoting | 02:53 |
+| L-443 | applied: Unit7 verdict names missing p01/p02/p06 visuals, score 71.9 not 80%-showable; OFF/missing = no visual | 02:53 |
+| L-444 | applied: one meter only this run (jobstats), no rolling/completeness re-run | 02:53 |
+| L-445 | not relevant: no landed-record fix ordered this run; fix rows 11122/11123 target panel/version files owned by unit workers | 02:53 |
+
+## L-446 · 2026-12-13 02:53 EST · Reviews — a review block written before the front matter is invisible to every parser; the row reads unreviewed forever
+Mistake: 11 rows (1836/1837/1910/1929/2405/2407/3231/3254/5219/10397/10527, mostly Noema different-worker reviews) had their 19-key review: block above the opening ---, so jobstats fm() never saw it: reviewed counts understated, rows looked unreviewed, next reviewer re-reviews. Same family: REV-0213 fix rows 10980/10990 were overwritten by other lanes minting the same numbers (LEARN-UNIT08-STANDARDS-V10, STD-B068-1) — a minted row number is not reserved until the file exists and is queued.
+Fix: all 11 blocks moved inside front matter mechanically; jobstats.py now counts review_outside_fm + ids (planted bad case PASS). Lost fix rows re-minted 11122/11123 with collision named in the row body.
+Apply: reviewer writes review: INSIDE fm (before closing ---) and greps fm parse before flipping done; any lane minting a row checks the number is free at write time and queues the commit same run, never cites a number it only intended.
+Evidence: plans/context/jobstats.py review_outside_fm, rows 1836/11122/11123, REV-0243.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught + applied: 11 blocks moved, gate planted PASS, fix rows re-minted | 02:53 |

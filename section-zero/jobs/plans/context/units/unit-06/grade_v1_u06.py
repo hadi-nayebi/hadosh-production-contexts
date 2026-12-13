@@ -27,12 +27,18 @@ def align(fr, pa):
     return sh, s, dx, dy, sc
 def soft(fr): return np.asarray(fr.filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.SMOOTH), float)
 def styled(fr):
+    """v1d fix (fresh_check_v1.md Recheck v1d): posterize only bright strokes (lum>90; the soft origin glow is never banded),
+    soft ink outline (x0.75) only, and every thin light line / leader is put back by lighten (max) from the frame."""
     sm = fr.filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.SMOOTH)
-    po = Image.blend(sm, ImageOps.posterize(sm, 4), 0.5)
+    po = np.asarray(Image.blend(sm, ImageOps.posterize(sm, 4), 0.5), float)
+    lum = np.asarray(fr.convert('L'), float); bg = np.asarray(fr.convert('L').filter(ImageFilter.GaussianBlur(7)), float)
+    a = np.where((lum > 90)[..., None], po, soft(fr))
     e = np.asarray(fr.convert('L').filter(ImageFilter.FIND_EDGES), float)
-    a = np.asarray(po, float); ink = (e > 38)[..., None]
-    a = np.where(np.asarray(fr.convert('L'))[..., None] < 40, soft(fr), a)
-    return np.where(ink, a * 0.55, a).clip(0, 255)
+    ink = ((e > 38) & (lum < bg))[..., None]
+    a = np.where(ink, a * 0.75, a)
+    line = ((lum - bg) > 6)[..., None]
+    a = np.where(line, np.maximum(a, np.asarray(fr, float)), a)
+    return a.clip(0, 255)
 RB = json.load(open(os.path.join(H, 'restore_boxes_v1.json')))   # panel -> [[x,y,w,h], ...] (staging JSON node boxes, film px)
 def restore(o, fr, n, pad=8):
     a = np.asarray(fr, float); o = o.copy()

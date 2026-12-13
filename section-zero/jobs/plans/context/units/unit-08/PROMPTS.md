@@ -50,3 +50,12 @@ Common suffix S = " Same look as the reference image: near-black deep-navy empty
 - N11b: "Above the curved glowing dotted surface: three short straight bright white step arrows float in a row in the air, perfectly parallel, pointing the same direction, each with a faint dotted glowing trail down to its own small flat local map on the surface below, the maps far apart from each other." + S2
 - N12b: "Over the curved glowing dotted surface, two small flat local maps apart from each other: above the left one a tiny pale-teal wireframe boat, above the right one a tiny pale-teal wireframe house; in each map two short arrows from a tiny origin and one short straight bright orange step arrow joining their tips; the two orange steps are parallel and point the same direction; dark space beside the tips for small name tags." + S2
 - N13b: "The camera rises away from a huge glowing ball covered in tiny coloured points: the dotted surface curves away below and is smaller, its round edge visible, the dark void opening above, a gentle sense of upward motion." + S2
+
+### Round-2 verdicts (Ravi, /tmp/u8sheet2.jpg + panel sheets /tmp/u8p0/1.jpg)
+- KEPT: N04 (axes at right angles with corner brackets), N07b, N08b, N09b, N10b, N13b.
+- N06b: line crosses the whole ball and exits left; code fade left a grey band artifact → REJECTED, edit below.
+- N11b: steps drawn as bent turn-arrows (not straight steps) → edit. N12b: orange steps zig-zag → edit.
+## Round 3 edits (written before the calls; resume each image's own snapshot, change only what is named)
+- N06c (resume N06b): "Change only the thin glowing line: it must start at the bright orange point on the right edge of the ball and run inward, fading out completely before the middle of the ball; remove every part of the line left of the middle and everything outside the ball on the left. Keep everything else exactly as it is."
+- N11c (resume N11b): "Change only the three white arrows in the air: make each one a short straight arrow (a straight shaft with one arrowhead), all three perfectly parallel and pointing the same way, slightly up and to the right; keep their dotted trails, the maps and everything else exactly as it is."
+- N12c (resume N12b): "Change only the two orange step arrows: make each one a short straight arrow from the left arrow tip to the right arrow tip in its map, both perfectly parallel and pointing the same way; keep the boat, the house, the maps and everything else exactly as it is."

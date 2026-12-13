@@ -12,6 +12,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 
 def mint(id_, fam, beat, owner, status="claimed", d=None, buffer=10):
+    # L-441: point-beat dot in job id (STD-B068.1) refused by jobcommit ID gate
+    # after work done; refuse at mint, hyphenate point, beat id stays in source.
+    if not re.fullmatch(r"[A-Z0-9][A-Z0-9-]*", id_):
+        print(f"REFUSED id {id_} malformed: [A-Z0-9-]+ only, hyphenate point beats (STD-B068-1)", file=sys.stderr); sys.exit(8)
     try:  # BEAT-IDS-2308: new work never writes an old letter alias (B094j -> B094.10)
         import beatids
         nb = beatids.canon(beat)

@@ -6,8 +6,8 @@
    "panel": 1,
    "beat": "B048",
    "balloons": [
-    "Let's step inside the computer\u2026",
-    "\u2026and look at our map another way."
+    "Let's step inside the computer…",
+    "…and look at our map another way."
    ],
    "balloon_text": [
     "Let's step inside the computer and look at our map another way."
@@ -19,53 +19,33 @@
    "frame_t": 314.23,
    "frame": 9427,
    "audio_owed": false,
-   "moves": "Hinge-in (Unit 4's last frame): the 13-ray flower still stands over the tray in the warm room, houseboat + cutter pair green, white placeholder caption over the middle. No push into the computer: the next frame of the film (315.0 s) is black.",
+   "moves": "NEW VISUAL (not yet in film; staging still holds the arrow flower over the tray, then black at 315.0 s). Hinge-in continuing Unit 4 P18's camera move from ChatGPT's cut 300.8→305.8 s: the camera has travelled along the table to the small cream retro computer and pushes into it; the dark screen fills the frame, one small glowing dot in its middle, zoom streaks at the edges; next the screen swallows the frame and Unit 5 opens in the dark space.",
    "keepout": [
     [
-     0.0,
-     0.86,
-     1.0,
-     1.0
-    ],
-    [
-     0.0,
-     0.55,
-     0.3,
-     0.86
-    ],
-    [
-     0.15,
-     0.62,
-     0.5,
-     0.825
-    ],
-    [
-     0.34,
-     0.3,
-     0.47,
-     0.86
-    ],
-    [
      0.36,
-     0.18,
-     0.62,
-     0.58
+     0.44,
+     0.52,
+     0.66
     ],
     [
-     0.84,
-     0.17,
-     1.0,
-     0.62
+     0.76,
+     0.66,
+     0.86,
+     0.95
     ]
    ],
    "img": "p01.jpg",
    "free_below": null,
    "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v3/p01.jpg",
    "words": 12,
-   "visual": "frame",
+   "visual": "new",
    "sens_thr": 40,
-   "keepout_note": "v3: tag keep-out boxes replaced by the sensitive content mask of the panel itself (thr 40 on this photo frame, 6 px clearance); tray rim/table/stem/vase boxes kept",
-   "free_order": false
+   "keepout_note": "v3 hinge: keep the screen dot and knobs clear; content mask (thr 40) + 6 px clearance does the rest",
+   "free_order": false,
+   "source_comic": "media-generation-u05-p01-hinge-v3-0-c1c35e74-a9d9-4144-901b-0f8b4fa25a89.webp",
+   "proposed": "Build the cut's push-in in JSON: continue Unit 4's table move into the computer screen, the screen's dot becomes the dark void Unit 5 opens in.",
+   "pad": 6,
+   "frame_note": "old flower frame kept at out/superseded/p01_flower_frame_v3.jpg (staging truth)"
   },
   {
    "panel": 2,
@@ -797,7 +777,7 @@
    "status": "built",
    "audio_owed": false,
    "proposed": "(Unit 4 hinge) push into the computer: the room falls away to the void where the first photograph waits.",
-   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md \u00a76",
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §6",
    "noema_keepout": "(hinge, not in her file)",
    "win": [
     312.0,
@@ -811,7 +791,7 @@
    "status": "skeleton",
    "audio_owed": true,
    "proposed": "The first photograph grows out of the void as a small card to full frame (the cut, 309-314 s); its tray arrows are redrawn as flat colourful arrows on the photo.",
-   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md \u00a77; cutref cut_309/cut_314",
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §7; cutref cut_309/cut_314",
    "noema_keepout": "No speed/third axis yet; no boatness label; no average arrow.",
    "win": [
     315.24,
@@ -825,7 +805,7 @@
    "status": "not built",
    "audio_owed": true,
    "proposed": "Silent ~2 s: the colourful arrows lift off the photo into the void, the photo fades, arrows stay flat (2D) - picture only, no narration (Hadi 22:19).",
-   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md \u00a77; TRANSCRIPT_LOCKED.md B049.1; cutref cut_320",
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §7; TRANSCRIPT_LOCKED.md B049.1; cutref cut_320",
    "noema_keepout": "(hinge, not in her file)",
    "proposed_slot": [
     322.6,
@@ -840,8 +820,8 @@
    "status": "skeleton",
    "audio_owed": false,
    "proposed": "Rotate the flat arrows into 3D; the speed axis grows and on \"above\"/\"below\" some tips rise and some sink; the second photo overlays and its background dissolves, arrows stay.",
-   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md \u00a78; cutref cut_326",
-   "noema_keepout": "No fourth direction; tips must not spread sideways \u2014 only the new axis separates them.",
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §8; cutref cut_326",
+   "noema_keepout": "No fourth direction; tips must not spread sideways — only the new axis separates them.",
    "win": [
     323.38,
     329.64
@@ -854,8 +834,8 @@
    "status": "skeleton",
    "audio_owed": true,
    "proposed": "Boats sit at their tips (small wire boats); a light passes tip-to-tip on \"differs from the next\", then stillness on \"what makes them all boats?\".",
-   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md \u00a79; HADI_ARC_20261211-1635.md ARC-5",
-   "noema_keepout": "No average/middle arrow yet \u2014 question must hang unanswered; no boatness word.",
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §9; HADI_ARC_20261211-1635.md ARC-5",
+   "noema_keepout": "No average/middle arrow yet — question must hang unanswered; no boatness word.",
    "win": [
     330.26,
     336.06
@@ -882,7 +862,7 @@
    "status": "built (at B052 time)",
    "audio_owed": true,
    "proposed": "\"Look closer.\" then ~3 s slow hold while the camera pulls back along the arrows (today's recede, slowed); tips stay locked; the origin is revealed far, far back - a controlled climax.",
-   "proposed_src": "Hadi 22:18/22:20 (TRANSCRIPT_v9/v11 headers); HADI_WALKTHROUGH_20261211-1352.md \u00a710; ~/workspace/section-zero/assets-intake/computer/reveal.py + review-cut-2e35928.mp4 309-352 s (groundtruth/cutref)",
+   "proposed_src": "Hadi 22:18/22:20 (TRANSCRIPT_v9/v11 headers); HADI_WALKTHROUGH_20261211-1352.md §10; ~/workspace/section-zero/assets-intake/computer/reveal.py + review-cut-2e35928.mp4 309-352 s (groundtruth/cutref)",
    "noema_keepout": "(hinge, not in her file)",
    "proposed_slot": [
     340.5,
@@ -911,7 +891,7 @@
    "status": "borrowed (B054)",
    "audio_owed": true,
    "proposed": "Two forms of the same arrows: straight from the distant origin (default), then a brief local view where they curve steeply into a nearby local origin ('flower bunch', exponential curves) and differ only at the tips; back to straight.",
-   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md \u00a710 'exponential growth for the local angle'; HADI_ARC_20261211-1635.md ARC-6; Hadi 22:19",
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §10 'exponential growth for the local angle'; HADI_ARC_20261211-1635.md ARC-6; Hadi 22:19",
    "noema_keepout": "(hinge, not in her file)",
    "proposed_slot": [
     348.0,
@@ -926,8 +906,8 @@
    "status": "built",
    "audio_owed": true,
    "proposed": "On \"On the tray\" a small memory inset of the tray photo with tips far apart; cut back to the side view travelling together on \"the same way all along\".",
-   "proposed_src": "TRANSCRIPT_LOCKED.md B054; HADI_WALKTHROUGH_20261211-1352.md \u00a710",
-   "noema_keepout": "The fan itself is never drawn as/on a tray \u2014 \"tray\" is the past view only; no average highlight yet.",
+   "proposed_src": "TRANSCRIPT_LOCKED.md B054; HADI_WALKTHROUGH_20261211-1352.md §10",
+   "noema_keepout": "The fan itself is never drawn as/on a tray — \"tray\" is the past view only; no average highlight yet.",
    "win": [
     347.98,
     354.2
@@ -940,8 +920,8 @@
    "status": "skeleton",
    "audio_owed": true,
    "proposed": "The middle (average) arrow brightens on \"average\"; label \"boatness\" written by the arrow on its name; a small handwritten 'made-up word' side note (proposal); a gentle pulse on \"Hold on to that word\".",
-   "proposed_src": "HADI_ARC_20261211-1635.md ARC-7; HADI_WALKTHROUGH_20261211-1352.md \u00a711; TRANSCRIPT_LOCKED.md B055",
-   "noema_keepout": "Only the middle arrow is new; no -ness generalisation, no house/other concepts; label \u22643 words.",
+   "proposed_src": "HADI_ARC_20261211-1635.md ARC-7; HADI_WALKTHROUGH_20261211-1352.md §11; TRANSCRIPT_LOCKED.md B055",
+   "noema_keepout": "Only the middle arrow is new; no -ness generalisation, no house/other concepts; label ≤3 words.",
    "win": [
     354.9,
     362.54
@@ -954,7 +934,7 @@
    "status": "built",
    "audio_owed": true,
    "proposed": "Look back down the boatness arrow toward the local origin: shafts line up end-on and the second photograph's 13-ray pattern fades in over them (registered projection).",
-   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md \u00a712; context/B056.md (cut 366.9-370.9)",
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §12; context/B056.md (cut 366.9-370.9)",
    "noema_keepout": "No Unit 6 \"limit\" line/visual yet; do not leave the computer.",
    "win": [
     363.2,

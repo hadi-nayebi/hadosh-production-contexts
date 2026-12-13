@@ -11,17 +11,17 @@ g = lambda k: glob.glob(os.path.join(C, f'media-generation-u08-{k}-v1-0-*.webp')
 TAGF = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 40)
 P = [
  (1, 'B079.1', 'n01', ["Now add every concept we know, each with a direction of its own."], []),
- (2, 'B079.2', 'n02', ["Together, they shape a ball.", "Not an ordinary ball: a hypersphere."], []),
+ (2, 'B079.2', 'n02', ["Together, they shape a ball. Not an ordinary ball: a hypersphere."], []),
  (3, 'B079.3', 'n03', ["Remember giving every word one number?", "Language models like GPT, the model behind ChatGPT, give every word, or piece of a word, about twelve thousand."], []),
  (4, 'B079.3', 'n04', ["Each number is its own direction, and almost all of them are perpendicular."], []),
  (5, 'B079.4', 'n05', ["From out here, each arrow shows up as a single point, where it reaches the surface."], []),
- (6, 'B079.5', 'n06b', ["But every arrow is a whole path through those twelve thousand dimensions.", "Where it begins, and the local maps it passes through on the way, stay hidden."], []),
+ (6, 'B079.5', 'n06c', ["But every arrow is a whole path through those twelve thousand dimensions.", "Where it begins, and the local maps it passes through on the way, stay hidden."], []),
  (7, 'B079.6', 'n07b', ["Seeing inside takes a new way of looking, and we'll build it later.", "For now, let's stay on the surface."], []),
  (8, 'B080', 'n08b', ["Some neighborhoods up here, we can already read."], []),
  (9, 'B080.1', 'n09b', ["In one, a small step takes man to woman."], [('man', 1120, 560), ('woman', 1180, 760)]),
  (10, 'B080.1', 'n10b', ["Far across the sphere, brother to sister.", "Somewhere else, king to queen."], [('man → woman', 300, 1070), ('brother → sister', 1250, 860), ('king → queen', 1060, 560)]),
- (11, 'B082.1', 'n11b', ["Different places, the same step.", "Each one points toward the idea of gender."], []),
- (12, 'B082.2', 'n12b', ["Other steps repeat too.", "Boat to boats, house to houses: one direction, toward plurality."], [('boat → boats', 420, 960), ('house → houses', 1330, 960)]),
+ (11, 'B082.1', 'n11c', ["Different places, the same step.", "Each one points toward the idea of gender."], []),
+ (12, 'B082.2', 'n12c', ["Other steps repeat too.", "Boat to boats, house to houses: one direction, toward plurality."], [('boat → boats', 420, 960), ('house → houses', 1330, 960)]),
  (13, 'B082.4', 'n13b', [], []),
  (14, 'B082.5', 'n14', ["Look back at a few of these concepts.", "Up close, each seems to point its own way."], []),
  (15, 'B082.6', 'n15', ["But just like our boats, from far enough away, they've been leaning the same way all along."], []),
@@ -64,7 +64,7 @@ def place(img, balloons):
 log = []
 for n, b, k, bal, tags in P:
     img = Image.open(g(k)).convert('RGB')
-    if k == 'n06b':  # code fix: line must fade before the middle and never exit the ball (tease only)
+    if False:  # n06b code fade retired (left a grey band); n06c generator edit replaces it
         a = np.asarray(img).astype(float); hh, ww = a.shape[:2]; bg = np.array([14, 10, 40], float)
         cx, cy, r = 0.775 * ww, 0.505 * hh, 0.30 * ww
         X = np.arange(ww)[None, :]; Y = np.arange(hh)[:, None]

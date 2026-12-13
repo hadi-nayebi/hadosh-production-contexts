@@ -1,0 +1,237 @@
+[
+ {
+  "job_id": "CONVERGE-0235-1213",
+  "author": "ravi",
+  "files": [
+   "context/B059.md",
+   "context/B063.md",
+   "context/reports/CONVERGE-0235-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/10930.md",
+   "jobs/ctx/11041.md"
+  ],
+  "lines_added": 88,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B059.md": [
+    126174,
+    127638
+   ],
+   "B063.md": [
+    109494,
+    110071
+   ],
+   "CONVERGE-0235-1213.md": [
+    0,
+    825
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B059/B063 _landed present validator-did-not-finish rows t-053/r-233/n-617 + prior CONVERGE-0205 row 10930",
+  "enqueued_at": 1797147976.7105834
+ },
+ {
+  "job_id": "STD-B035-1",
+  "author": "ravi",
+  "files": [
+   "context/B035.1.md",
+   "jobs/ctx/11071.md",
+   "knowledge/std_full/B035.1.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B035.1.md": [
+    3303,
+    4883
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "STD-B035-1 standards targets measured",
+  "enqueued_at": 1797148161.1652272
+ },
+ {
+  "job_id": "N-179-R",
+  "author": "ravi",
+  "files": [
+   "context/B058.md",
+   "context/reports/N-179-R.md",
+   "jobs/ctx/4024.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B058.md": [
+    103951,
+    105744
+   ],
+   "N-179-R.md": [
+    0,
+    1024
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B058 NOEMA: replace duplicate/unverifiable N-179 counts with 4 sourced N-179-R bullets, gap ticked",
+  "enqueued_at": 1797148209.526776
+ },
+ {
+  "job_id": "LEARN-UNIT09-STANDARDS-V2",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-09/STANDARDS.md",
+   "jobs/ctx/11121.md"
+  ],
+  "lines_added": 143,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "STANDARDS.md": [
+    0,
+    7697
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "LEARN-UNIT09-STANDARDS-V2 unit-09 v2 standards measured",
+  "enqueued_at": 1797148225.9212918
+ },
+ {
+  "job_id": "N-175-R",
+  "author": "ravi",
+  "files": [
+   "context/B053.md",
+   "context/reports/N-175-R.md",
+   "jobs/ctx/4023.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B053.md": [
+    182277,
+    183939
+   ],
+   "N-175-R.md": [
+    0,
+    821
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "correct 3 WRONG N-175 claims, keep 2 OK, 5 sourced bullets in B053 NOEMA",
+  "enqueued_at": 1797148230.139707
+ },
+ {
+  "job_id": "N-166-R",
+  "author": "ravi",
+  "files": [
+   "context/B044.md",
+   "context/reports/N-166-R.md",
+   "jobs/ctx/4021.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B044.md": [
+    73916,
+    75980
+   ],
+   "N-166-R.md": [
+    0,
+    1106
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B044 NOEMA corrected N-166 redo: workshop cite 125-129 gap ticked, duplicates dropped, primary re-verified",
+  "enqueued_at": 1797148234.8421059
+ },
+ {
+  "job_id": "SYNC-MERGE-0251",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0022.md",
+   "jobs/ctx/0023.md",
+   "jobs/ctx/0024.md",
+   "jobs/ctx/0025.md",
+   "jobs/ctx/0026.md",
+   "jobs/ctx/10397.md",
+   "jobs/ctx/10527.md",
+   "jobs/ctx/10782.md",
+   "jobs/ctx/1836.md",
+   "jobs/ctx/1837.md",
+   "jobs/ctx/1910.md",
+   "jobs/ctx/1929.md",
+   "jobs/ctx/2405.md",
+   "jobs/ctx/2407.md",
+   "jobs/ctx/3231.md",
+   "jobs/ctx/3254.md",
+   "jobs/ctx/5219.md",
+   "jobs/ctx/5602.md"
+  ],
+  "lines_added": 279,
+  "lines_removed": 156,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 18 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0251",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/rowmint.py",
+   "context/units/unit-02/felt_v3.py",
+   "context/units/unit-02/fresh_recheck5_v3.md",
+   "context/units/unit-04/CLOCK_TABLE.md",
+   "context/units/unit-05/comic_v3/media-generation-last-upload-handles.json",
+   "context/units/unit-05/comic_v3/media-generation-u05-p01-hinge-v3-1797147981.json",
+   "context/units/unit-05/desc_v3.json",
+   "context/units/unit-06/fresh_check_v1.md",
+   "context/units/unit-06/grade_v1_u06.py",
+   "context/units/unit-08/PROMPTS.md",
+   "context/units/unit-08/comic_v1/media-generation-u08-n06c-v1-1797148040.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n11c-v1-1797148040.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n12c-v1-1797148041.json",
+   "context/units/unit-08/desc_check_0243.md",
+   "context/units/unit-08/panels_u08.py"
+  ],
+  "lines_added": 2071,
+  "lines_removed": 1473,
+  "beat_bytes": {
+   "fresh_recheck5_v3.md": [
+    0,
+    7345
+   ],
+   "CLOCK_TABLE.md": [
+    0,
+    3005
+   ],
+   "fresh_check_v1.md": [
+    17731,
+    21935
+   ],
+   "PROMPTS.md": [
+    11899,
+    13314
+   ],
+   "desc_check_0243.md": [
+    0,
+    3383
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 16 drifted text files"
+ }
+]

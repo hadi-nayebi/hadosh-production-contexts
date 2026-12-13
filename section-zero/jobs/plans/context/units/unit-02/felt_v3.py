@@ -13,6 +13,9 @@ W, HH, TOL = 1280, 720, 10
 TRAY = (285, 70, 1110, 665)          # felt interior of the fixed tray camera (rim excluded)
 TRAYS = {'p01': (395, 305, 1035, 640)}   # P1 = wide room view, tray smaller (fresh_recheck_v3: P1 tray specks)
 BAND = {'p03': [], 'p05': [(730, 385, 810, 445)], 'p10': [(600, 495, 625, 515)], 'p12': [], 'p13': [(528, 418, 558, 444)], 'p14': []}
+L_ = [(0, 616, 268, 628), (1128, 616, 1279, 628)]
+RAWBOX = {'p04': L_ + [(140, 86, 268, 96), (1128, 86, 1279, 96)], 'p09': L_ + [(124, 205, 265, 215), (1126, 205, 1279, 215)],
+          'p14': L_, 'p16': L_ + [(0, 510, 180, 519)], 'p23': [(0, 295, 128, 524)], 'p24': [(0, 295, 128, 524)], 'p25': [(0, 295, 128, 524)]}
 SHADOW = {'p22'}   # fresh_check_v3: P23 hatched shadow ovals + ghost galleon outline
 LABEL = {'p05': [(900, 345, 1075, 405)], 'p13': [(888, 334, 1082, 404)], 'p12': [(893, 228, 1082, 330)], 'p22': [(905, 360, 1035, 398)]}   # re-inked labels
 PATCH = {'p03': [(944, 462, 1022, 560)],   # fresh_check_v3 minor: the 8 is still fading in on the frame
@@ -96,6 +99,14 @@ for nm in sys.argv[3:]:
     edge &= core      # recheck4: never ink the tray box itself (solid rectangle across the rounded rim)
     o2 = np.where(edge[..., None], fa * 0.45, o2)
     print(f'  {nm}: objects raw {int((szo > 300).sum())}, inked {int((szo > 1500).sum())}')
+    # RAW BOXES (fresh_recheck5_v3): straight dark lines the v2 wood styling drew across the wood, and the recoloured
+    # leaf/key cards on the wood, take the frame's own pixels (feathered)
+    if nm in RAWBOX:
+        rm = Image.new('L', (W, HH), 0); dq = ImageDraw.Draw(rm)
+        for bx in RAWBOX[nm]: dq.rectangle(bx, fill=255)
+        rm = np.asarray(rm.filter(ImageFilter.GaussianBlur(2)), float)[..., None] / 255
+        o2 = o2 * (1 - rm) + np.asarray(fr, float) * rm
+        print(f'  {nm}: raw boxes {len(RAWBOX[nm])}')
     res = Image.fromarray(o2.clip(0, 255).astype('uint8')); dr = ImageDraw.Draw(res)
     L = np.asarray(fr.convert('L'), float)
     for (a, b, c, e) in []:          # recheck4: tilted tags got a floating flat outline; objects are now ink-traced instead. re-ink the patched label's outline like every other comic label
