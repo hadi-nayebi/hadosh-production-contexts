@@ -7,7 +7,8 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 83  # v81/v82 teamwork STATUS edits were unversioned
+VERSION = 85  # v85: any-panel last-good fallback (trend_dash SyntaxError blanked TRENDS 20:38); stamp_behind=owed not id-lag; workers corroborated; noema verdict takeover/xchk; film no-build-row note
+# v84: STATUS by file position (max() over history let 23:xx yesterday beat 20:12 today); trend_spawns from spawns.json trend rows
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
@@ -166,10 +167,15 @@ def _panel(name, fn):
         # last-good fallback, but no 30-min block (retry next refresh).
         if ('403' in str(e) or '304' in str(e)) and name in GH_PANELS + ('noema',):
             if '403' in str(e): mark_gh_blocked()
-            sp = stale_panel(name)
-            if sp is not None:
-                recovered.append(f'{name}: {type(e).__name__}: {e} — last good {sp.get("stale_since")}')
-                return sp
+        # v85: ANY panel exception serves last-good labelled stale, never a
+        # blank tile (20:38 trend_dash.py SyntaxError -> trajectories={error},
+        # TRENDS panel gone though 20:33 series existed). Error still recorded.
+        sp = stale_panel(name)
+        if sp is not None:
+            sp['stale_reason'] = f'{type(e).__name__}: {e} — last good values'
+            errors.append(f'{name}: {type(e).__name__}: {e} (serving last good {sp.get("stale_since")})')
+            recovered.append(f'{name}: {type(e).__name__}: {e} — last good {sp.get("stale_since")}')
+            return sp
         errors.append(f'{name}: {type(e).__name__}: {e}')
         return {'error': f'{type(e).__name__}: {e}'}
     # v22.1: a GitHub panel that succeeds fresh proves the quota is back
@@ -628,7 +634,7 @@ def activity():
             aw = {r.get('win'): r for r in json.load(open(OUTDIR + '/spawns.json')).get('rows', [])}
             # v68: median/avg/wasted read null beside 155 finished (13:37) though
             # spawns job| rows carry created/completed. Durations = completed
-            # spawns ending in window (job| capped at last 150, n labelled).
+            # spawns ending in window (job| capped at last 50 (v84: db 200-row cap, trend buckets ride along), n labelled).
             _jd = []
             for r in json.load(open(OUTDIR + '/spawns.json')).get('rows', []):
                 w_ = str(r.get('win', ''))
@@ -644,7 +650,7 @@ def activity():
                         'median_min': round(statistics.median(_ds), 1) if _ds else None,
                         'avg_min': round(sum(_ds) / len(_ds), 1) if _ds else None,
                         'durations_n': len(_ds),
-                        'durations_note': f'median/avg/wasted from {len(_ds)} completed spawns ending in window (job| last-150 cap)' if _ds else 'no completed spawn durations in window',
+                        'durations_note': f'median/avg/wasted from {len(_ds)} completed spawns ending in window (job| last-50 cap)' if _ds else 'no completed spawn durations in window',
                         'over5': w.get('over5'), 'over10': w.get('over10'),
                         'avg_agents': round((w.get('agent_min') or 0) / win_min, 2),
                         'wasted_h': round(sum(max(0, d - 5) for d in _ds) / 60, 1) if _ds else None,
@@ -1710,6 +1716,7 @@ def film_pipeline(bt, lv):
             'plan_ready_no_build_note': 'no_build_done includes beats already live-known (opening beats need no build row); plan_ready_no_build_not_live_ids is the real build gap',
             'chain_note': 'plan_ready -> beats_build_done -> beats_landed_staging -> beats_live_known (partial frag read; beats_live null until all frags read)',
             'plan_ready_no_build_row': len(ready_no_build), 'plan_ready_no_build_ids': ready_no_build[:40],
+            'plan_ready_no_build_row_note': 'no build ROW at all; ids already live-known need none — build_gap_count (plan-ready, no build done, not live) is the real gap',  # v85: 3 (B006/B008/B009 live) read as build gap beside build_gap 0
             'plan_ready_no_build_row_not_live_ids': [b for b in ready_no_build if b not in set(_known_live)], 'build_gap_ids': _real_gap[:40], 'build_gap_count': len(_real_gap),
             'beats_build_done': len([b for b in _all_ids if b in build_done]), 'beats_landed_staging': len([b for b in _all_ids if b in landed]),
             'build_done_tokens_raw': len(build_done), 'landed_tokens_raw': len(staged_beats),
@@ -1721,7 +1728,8 @@ def film_pipeline(bt, lv):
             'staged_read_at': (staged_at or '')[11:16] or None,
             'staging_ahead_min': ahead_min, 'last_stage_batch': hm(last_batch) if last_batch else None,
             'red': red, 'live_film_changed': (datetime.datetime.fromisoformat(fc['live_film_time']).strftime('%m-%d %H:%M') if fc.get('live_film_time') else None), 'live_frags_read': f'{live_frags_read}/{len(frags_)}',
-            'red_why': ('staged ahead of live %d min' % _ah if (staged and live_s and staged - live_s > 1 and _ah > 60) else '') + (('; ' if _ah > 60 else '') + 'build gap: ' + ','.join(_real_gap[:6]) + ' plan-ready, no build done, not live' if _real_gap else ''),  # v80
+            'runtime_gap': mmss(staged - live_s) if (staged and live_s) else None,  # v83: 1236 min wait read as runtime gap beside 13:17->4:38 (8:39)
+            'red_why': (('staging waiting %dh%02dm for promotion · live %s behind staged' % (_ah // 60, _ah % 60, mmss(staged - live_s))) if (staged and live_s and staged - live_s > 1 and _ah > 60) else '') + (('; ' if _ah > 60 else '') + 'build gap: ' + ','.join(_real_gap[:6]) + ' plan-ready, no build done, not live' if _real_gap else ''),
             'note': 'plan-ready = Context scorer (beat files); build row = SKEL/ATOM/EXEC/LAYER/ALT job file, done = status done*; landed = jobs/ledger/stage-*.json (written after ref PATCH 200); live = beat ids in live fragments at live head; staged = root JSON duration on muse/sz-next',
             'source': {'file': 'beat scorer + plans/jobs/ctx/*.md + plans/jobs/ledger/stage-*.json + GitHub live fragments / sz-next root JSON (cached by head)', 'read_at': hm(NOW)}}
 
@@ -1876,7 +1884,7 @@ def noema_effect():
         r['verdict'] = 'unverified — pusher pull-down of muse/sz-jobs not seen in the last 10 min (gitq/LOG.md), local files may be behind the branch'
         r['effective'] = None
     else:
-        r['verdict'] = ('effective' if r['effective'] else 'ineffective') + f" — branch-fresh job files (pull-down {r['branch_sync']['at']}, {r['branch_sync']['age_min']} min ago): done_60m {r['done_60m']}, reviewed_60m {r['reviewed_60m']}, effective_60m {r['effective_60m']}" + (f"; {r['xchk']['note']}" if r.get('xchk') and r['xchk'].get('note') else '')
+        r['verdict'] = ('effective' if r['effective'] else 'ineffective') + f" — branch-fresh job files (pull-down {r['branch_sync']['at']}, {r['branch_sync']['age_min']} min ago): done_60m {r['done_60m']}, reviewed_60m {r['reviewed_60m']}, effective_60m {r['effective_60m']}" + (f"; {r['xchk']['note']}" if r.get('xchk') and r['xchk'].get('note') else '') + f"; takeover {r.get('takeover')}" + (f"; Ravi xchk {r['xchk']['agree']}/{r['xchk']['n']} at {r['xchk']['at']} ({r['xchk']['age_min']}m ago, stale — not a veto, fresh xchk owed)" if r.get('xchk') and r['xchk'].get('stale') else '')  # v85: 'effective' alone hid takeover on + xchk 1/6 stale 295m
     return r
 
 def trajectories():
@@ -1886,6 +1894,26 @@ def trajectories():
     import importlib, time as _t
     _d = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/tldr/dash')
     if _d not in sys.path: sys.path.insert(0, _d)
+    # v84 (flag 1944-2 recurrence): trend_spawns.json was refreshed only by
+    # hand in TLDR runs, so trajectories workers went stale within the hour
+    # (48.3m at 20:28, 4th flag of the class). spawns.sql now carries the
+    # same 15-min buckets as trend| rows and this lane queries it every
+    # 15 min — write trend_spawns.json here, one writer, no manual step.
+    try:
+        _sp = json.load(open(OUTDIR + '/spawns.json'))
+        _tr = []
+        for _r in _sp.get('rows', []):
+            _w = str(_r.get('win', ''))
+            if _w.startswith('trend|'):
+                _p = _w.split('|')
+                _tr.append([int(_p[1]), float(_p[2]), float(_p[3]), float(_p[4]), int(float(_p[5]))])
+        if len(_tr) >= 90:
+            _qa = datetime.datetime.strptime(_sp['queried_at'], '%Y-%m-%d %H:%M:%S').replace(tzinfo=TZ)
+            _out = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/tldr/trend_spawns.json')
+            json.dump({'queried_at_epoch': int(_qa.timestamp()), 'bucket_s': 900,
+                       'cols': ['t', 'build', 'review', 'other', 'fin'], 'rows': sorted(_tr)}, open(_out, 'w'))
+    except Exception:
+        pass  # stale label in snapshot stays the alarm
     import trend_dash as TD
     importlib.reload(TD)  # NOW/GRID are module-level: reload so they are fresh each collect
     S = TD.export_series()
@@ -2333,8 +2361,9 @@ def main():
                    'stamp': (open(os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/lessons/sz-dash-improve.stamp')).read().strip() if os.path.exists(os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/lessons/sz-dash-improve.stamp')) else None),  # v80: stamp L-327 beside applied 136/136 read as 13 owed
                    'source': {'file': 'plans/hq/LESSONS.md', 'read_at': hm(NOW)}}
         _st = lessons.get('stamp') or ''
-        lessons['stamp_behind'] = (int(lessons['latest'][2:]) - int(_st[2:])) if _st.startswith('L-') and lessons.get('latest') else None
-        lessons['stamp_note'] = ('stamp file lags latest but dashboard_missing=[] — no lessons owed, stamp bookkeeping only' if lessons['stamp_behind'] and not lessons['dashboard_missing'] else None)  # v83: stamp_behind 11 beside missing=[] read as 11 owed
+        lessons['stamp_lag_ids'] = (int(lessons['latest'][2:]) - int(_st[2:])) if _st.startswith('L-') and lessons.get('latest') else None
+        lessons['stamp_behind'] = lessons['dashboard_missing_count']  # v85: was id-lag 13 beside missing=[] (0 owed) — headline must be owed count
+        lessons['stamp_note'] = (f"stamp file {_st} lags latest {lessons['latest']} by {lessons['stamp_lag_ids']} ids but dashboard_missing=[] — 0 owed, stamp bookkeeping only" if lessons['stamp_lag_ids'] and not lessons['dashboard_missing'] else None)
     except Exception:
         pass
     if isinstance(jl, dict) and isinstance(jf, dict) and jf.get('statuses'):
@@ -2388,7 +2417,7 @@ def main():
     try:
         lg = load_last_good()
         fresh = {}
-        for _nm, _p in (('live', lv), ('noema', nq), ('tree', vt)):
+        for _nm, _p in (('live', lv), ('noema', nq), ('tree', vt), ('trajectories', tj)):  # v85 trajectories last-good
             if isinstance(_p, dict) and 'error' not in _p and not _p.get('stale') and not _p.get('github_stale'):
                 fresh[_nm] = _p
         if fresh:
@@ -2489,7 +2518,15 @@ def main():
             # cycles (busy 4/4) and workers read stale/null at flag check 18:15.
             _ct = [re.match(r'-? ?(\d{2}:\d{2}) ', l) for l in _dl]
             _ct = [m.group(1) for m in _ct if m]
-            if _sm and (not _ct or _sm.group(3) >= max(_ct)):
+            # v84: max(_ct) over the whole LOG history — a 23:xx cycle from
+            # yesterday beat today's 20:12 STATUS, so STATUS never won and
+            # workers read log_at 18:32 age116 parser_missed_fresh=true at
+            # 20:28 while STATUS slots=4 busy=4 at=20:12 sat in the file.
+            # File position is the order: STATUS after the last cycle wins.
+            _allw = open(_dp + '/LOG.md').read().splitlines()
+            _st_pos = max((i for i, l in enumerate(_allw) if l.startswith('STATUS ')), default=-1)
+            _cy_pos = max((i for i, l in enumerate(_allw) if 'slots ' in l and re.match(r'-? ?\d{2}:\d{2} ', l)), default=-1)
+            if _sm and _st_pos > _cy_pos:
                 _dl = [f"{_sm.group(3)} slots {_sm.group(1)} · busy {_sm.group(2)}/{_sm.group(1)}: STATUS"]
         # dispatcher lines vary: 'HH:MM ... slots 6/6', '- HH:MM slots 8 (was 6) · running 8/8'
         # v40: some dispatcher cycles log 'slots 6 · done: ...' with no
@@ -2628,6 +2665,8 @@ def main():
                            'agents_running_all': (snap.get('jobs') or {}).get('running_agents'),
                            'agents_delta_vs_running': ((snap.get('jobs') or {}).get('running_agents') - int(_m.group(1))) if _m and (snap.get('jobs') or {}).get('running_agents') is not None else None,  # v80: agents 3 beside running 4, note claimed superset
                            'agents_note': 'agents_running_all = live spawn records (incl. side chats); running/slots = dispatcher log claim — spawn query can lag the log, so agents can read BELOW running; neither alone is over-SLOTS',
+                           'corroborated_running': ((snap.get('jobs') or {}).get('running_agents') if _m and (snap.get('jobs') or {}).get('running_agents') == int(_m.group(1)) else None),  # v85: ?/4 beside agents=4 + log 4/4 read as unknown though two sources agree
+                           'running_note': (f"running unknown: dispatcher writer stalled, last STATUS/log {_tm.group(1) if _tm else '?'} ({_wage}m ago); live spawns {(snap.get('jobs') or {}).get('running_agents')} corroborate log claim {int(_m.group(1)) if _m else '?'}/{_slots}" if _wstale else None),
                            'slots_note': (f"SLOTS file {_slots} vs dispatcher log_slots {int(_m.group(2)) if _m else None} at {_tm.group(1) if _tm else None} — scale change not yet in dispatcher log; fill owed" if _m and int(_m.group(2)) != _slots else None),  # v79: SLOTS 4->6 beside log 4/4 read as idle/over with no explanation
                            # v42: delta mixed a 52m-old running count with a
                            # fresh SLOTS file (6/8 read as 2 idle now)
