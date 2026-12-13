@@ -1,8 +1,8 @@
 diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
-index 6dc1d52..48b4736 100644
+index d197041..b043884 100644
 --- a/cut/plan/build/build_u2.py
 +++ b/cut/plan/build/build_u2.py
-@@ -634,8 +634,9 @@ assert t_o0 < L15s, 'the zoom out starts before L15'
+@@ -789,8 +789,9 @@ assert t_o0 < L15s, 'the zoom out starts before L15'
  # its edge in frame (zoom thresholds missed this: the camera sits off the region's centre, on its metro). Each fade lasts at
  # least 10 frames (skill §4: a transition runs 10-20 frames), starting earlier inside the core if needed, so it never pops.
  REG_FADE = 0.22
@@ -13,26 +13,26 @@ index 6dc1d52..48b4736 100644
      x, y, w = zoompan((CAM_O0[0], CAM_O0[1], W / CAM_O0[2]), (CAM_O1[0], CAM_O1[1], W / CAM_O1[2]), 1.42, f(q)); h = w * H / W
      return x - w / 2, x + w / 2, y - h / 2, y + h / 2
  def plate_fade(rect, fade):
-@@ -645,14 +646,42 @@ def plate_fade(rect, fade):
+@@ -800,9 +801,35 @@ def plate_fade(rect, fade):
      t_a = min(t_core, t_edge - 10 / 30)
      assert t_a >= t_o0, 'the fade starts after the landing'
      return [[o(R3(t_a)), 1], [o(R3(t_edge)), 0, 'smooth']], t_a, t_edge
 -CITY_OP, tc0, tc1 = plate_fade(AE, CITY_FADE); REG_OP, tr0, tr1 = plate_fade(RG, REG_FADE)
 -assert tc1 <= tr0, 'the region is fully opaque under the city until the city is gone'
 -tz_s = zoom_times(CAM_O0, CAM_O1, t_o0, t_scale, 'signature', [W / GD * 1.3, W / GD * 0.9])
-+# Gate 4r (s-claude-042): the three plates were 10x and 17.6x apart in resolution, so each incoming plate arrived magnified
-+# (the region 3.5x through the city's fade, the Earth 22x through the region's: the grey wash and the yellow smear at
-+# 78.1-78.9 s). Two registered detail plates sit between them, each a detail pass on a crop of its parent centred on the
-+# anchor light (plan/asset-request.json). Measured with the signature ease (MAGS, printed): the worst hand-over falls from
-+# 22x to 4.7x (West-Med at the region's fade); a 10-frame fade at the zoom's peak speed still spans about 4.5x of scale, so
-+# a gentler ease on this move takes it under 3x (reviews/r4-verify.md, 4r table). I1: plates are not upscaled.
-+MET = [R3(anchor[0] * GE - 15), R3(anchor[1] * GE - 8.4375), 30, 16.875]      # U2-region-metro-detail: 0.4785-0.8535 x 0.2005-0.5755 of the region
-+WM = [R3(anchor[0] * GE - 150), R3(anchor[1] * GE - 84.375), 300, 168.75]     # U2-earth-westmed-detail: 0.458-0.758 x 0.1786-0.3474 of the Earth
++# Gate 4r (s-claude-042/043/044; plates delivered s-codex-r3-dec07-delivery, accepted 2026-12-13): the three plates were 10x and
++# 17.6x apart in resolution, so each incoming plate arrived magnified (the region 3.5x through the city's fade, the Earth 22x
++# through the region's: the grey wash and the yellow smear at 78.1-78.9 s). Two registered detail plates sit between them, each
++# a detail pass on a crop of its parent (plan/asset-request.json; registration measured at intake: shift 0 px, correlation
++# 0.95/0.94). Their rects are the request's crop fractions of the parent's rect, so they lie on it pixel for pixel. I1: no
++# plate is upscaled at its hand-over (MAGS, printed).
++MET = [R3(RG[0] + 0.4785 * RG[2]), R3(RG[1] + 0.2005 * RG[3]), R3(0.375 * RG[2]), R3(0.375 * RG[3])]          # U2-region-metro-detail
++WM = [R3(EARTH[0] + 0.458 * EARTH[2]), R3(EARTH[1] + 0.1786 * EARTH[3]), R3(0.3 * EARTH[2]), R3(0.1688 * EARTH[3])]   # U2-earth-westmed-detail
 +MET_FADE = WM_FADE = REG_FADE
 +# Each plate's fade comes from the path (plate_fade), then the four are put in sequence from the inside out: a plate starts
 +# fading only once the plate inside it has gone (until then that plate covers the frame), and when that leaves it fewer than
 +# 10 frames before its own edge it starts 10 frames before its edge, overlapping the inner fade (the plates are registered,
-+# so the overlap blends one picture at three resolutions; recorded in FADE_OVERLAP).
++# so the overlap blends one picture at two resolutions; recorded in FADE_OVERLAP).
 +FADE_OVERLAP = {}
 +def chain_fades(rects):
 +    out, prev = [], None
@@ -51,40 +51,60 @@ index 6dc1d52..48b4736 100644
 +tz_s = zoom_times(CAM_O0, CAM_O1, t_o0, t_scale, ZOOM_EASE, [W / GD * 1.3, W / GD * 0.9])
  STARS = lambda id_, unit_dur, op: {'id': id_, 'type': 'image', 'asset': 'U2-starfield', 'space': 'frame', 'at': [0, 0], 'size': [W, H], 'z': 0, 'time': [0, unit_dur],
      'tracks': {'opacity': op}, '_why': 'r4 #52: space behind the Earth (tools/starfield.py); frame space, so it holds still while the Earth shrinks, as distant stars would'}
+ # gate 4ao: the first frame (on a 1/600 s grid) where a frame corner lies outside the globe's disc: from here space shows
+@@ -812,7 +839,9 @@ t_limb = next(t for t in (t_o0 + i / 600 for i in range(int((t_scale - t_o0) * 6
+ t_limb = R3(t_limb - 1 / 30)   # a frame early: the shutter's sub-frames reach half a frame ahead
  earth = [STARS('stars', ou.duration, [[0, 0], [o(tz_s[0]), 0], [o(tz_s[1]), 1, 'smooth']]),
           plate('earth', 'U2-earth-night', EARTH, 1, unit_dur=ou.duration),
 +         plate('westmed', 'U2-earth-westmed-detail', WM, 1.5, unit_dur=ou.duration, tracks={'opacity': WM_OP}, edgeFade={'left': WM_FADE, 'right': WM_FADE, 'top': WM_FADE, 'bottom': WM_FADE}),
           plate('region', 'U2-region-night', RG, 2, unit_dur=ou.duration, tracks={'opacity': REG_OP}, edgeFade={'left': REG_FADE, 'right': REG_FADE, 'top': REG_FADE, 'bottom': REG_FADE}),
 +         plate('metro', 'U2-region-metro-detail', MET, 2.5, unit_dur=ou.duration, tracks={'opacity': MET_OP}, edgeFade={'left': MET_FADE, 'right': MET_FADE, 'top': MET_FADE, 'bottom': MET_FADE}),
           plate('city', 'U2-city-aerial-night', AE, 3, unit_dur=ou.duration, tracks={'opacity': CITY_OP}, edgeFade={'left': CITY_FADE, 'right': CITY_FADE, 'top': CITY_FADE, 'bottom': CITY_FADE})]
- # token arcs between lit cities: 30 short hops, drawn in a wave as the Earth comes into view, then holding still ("Think about it")
- rng = random.Random(15); vis = [p for p in cities if (p[0] * GE - GC[0]) ** 2 + (p[1] * GE - GC[1]) ** 2 < (0.43 * GE) ** 2]
-@@ -677,7 +706,7 @@ for k in range(NARC):
-                   'draw': [[o(t0), 0], [o(t0 + 0.8), 1, 'out']], 'brush': {'width': R3(3 / CAM_O1[2]), 'color': 'heroAmber', 'roughness': 0, 'grain': 0, 'substrokes': 1, 'seed': k},
-                   'style': {'filter': 'drop-shadow(0px 0px 6px rgba(255,181,71,0.9))'}, 'strokeRole': 'secondary'})
+ # token traffic between lit cities: 20 routes, each a faint lifted arc laid down by its first pulse, with pulses of light that
+ # travel along them while L15 speaks, then everything freezes on the hit ("Think about it": PLAN 2.9 "the arcs freeze", P6)
+@@ -893,7 +922,7 @@ for k, pts in enumerate(routes):
+ t_arc1 = T_FREEZE
+ print(f'4ag: {NROUTE} routes ({relaxed} relaxed), {n_pulse} pulses, t_arc0 {t_arc0}, freeze {T_FREEZE}')
  cam_o = {'zoomSpace': 'log', 'x': [[0, CAM_O0[0]], [o(t_o0), CAM_O0[0]], [o(t_scale), CAM_O1[0]]], 'y': [[0, round(CAM_O0[1] + LAND_OFF, 5)], [LAND, CAM_O0[1], 'out']] + ([[o(t_o0), CAM_O0[1]]] if o(t_o0) > LAND + 1e-9 else []) + [[o(t_scale), CAM_O1[1]]],
 -         'zoom': [[0, R3(CAM_O0[2])], [o(t_o0), R3(CAM_O0[2])], [o(t_scale), R3(CAM_O1[2])]], 'paths': [{'time': [o(t_o0), o(t_scale)], 'ease': 'signature'}],
 +         'zoom': [[0, R3(CAM_O0[2])], [o(t_o0), R3(CAM_O0[2])], [o(t_scale), R3(CAM_O1[2])]], 'paths': [{'time': [o(t_o0), o(t_scale)], 'ease': ZOOM_EASE}],
           '_why': 'one log-space zoom out from the city to the whole Earth (van Wijk path), then stillness through "Think about it" (2.9: everything holds)'}
  # 2.9 "Think about it" (Hadi P6: "silence everything with a good sound effect ... Don't change it"): r2's hit, rendered
  # from its measured parameters by tools/synth_think_hit.py (correlation 1.0000 with r2's), lands as the score has cut to
-@@ -688,9 +717,9 @@ cam_o = {'zoomSpace': 'log', 'x': [[0, CAM_O0[0]], [o(t_o0), CAM_O0[0]], [o(t_sc
- THINK_HIT = {'id': 'think-hit', 'asset': 'assets/audio/sfx-think-hit.wav', 'at': o(82.50), 'gain_dB': -14, 'bus': 'fx',
+@@ -904,7 +933,7 @@ cam_o = {'zoomSpace': 'log', 'x': [[0, CAM_O0[0]], [o(t_o0), CAM_O0[0]], [o(t_sc
+ THINK_HIT = {'id': 'think-hit', 'asset': 'assets/audio/sfx-think-hit.wav', 'at': o(T_FREEZE), 'gain_dB': -14, 'bus': 'fx',
               '_rule': 'P6, A5 (gap effect), S7 (fx bus, preflight -16 dB limit)'}
  write(U / 'assets/copy-earth.json', C5)
 -write(U / 'earth.json', unit_json(ou, 'Unit 2e · the whole Earth; Think about it (PLAN 2.8-2.9)', 'copy-earth.json', ['U2-starfield', 'U2-earth-night', 'U2-region-night', 'U2-city-aerial-night'],
 +write(U / 'earth.json', unit_json(ou, 'Unit 2e · the whole Earth; Think about it (PLAN 2.8-2.9)', 'copy-earth.json', ['U2-starfield', 'U2-earth-night', 'U2-earth-westmed-detail', 'U2-region-night', 'U2-region-metro-detail', 'U2-city-aerial-night'],
-       cam_o, VOICE(ou, 'L15', 'L16') + [music_clip(ou, -15), THINK_HIT], earth, {'L15': o(L15s), 'L16': o(L16s)}))
+       cam_o, VOICE(ou, 'L15', 'L16') + [music_clip(ou, -15), THINK_HIT], earth, {'L15': o(L15s), 'L16': o(L16s)},
+       # gate 4ab (Gate run 3): the hold is designed (PLAN 2.9 "designed stillness"; r2's frozen "Think about it", which Hadi kept,
+       # P6: "That part is very nice. Don't change it."), but this unit never declared it, so qa.py failed 82.70-84.60 s. Declared
+@@ -914,7 +943,7 @@ write(U / 'earth.json', unit_json(ou, 'Unit 2e · the whole Earth; Think about i
+           # background's black under stars at part opacity: space, designed dark, nothing missing. Declared for the fade only.
+           'allowBare': [[o(t_limb), o(tz_s[1]), 'space round the Earth from the moment its limb enters the frame until the starfield is in (PLAN 2.8; gate 4ao)']],
+           '_note': "PLAN 2.9 designed stillness (gate 4ab): the last arc is drawn by t_arc1, then everything holds in silence through 'Think about it' until the descent (2.10); P6 keeps it as r2 had it"}))
 -print(f'earth {ou.duration} s ({ou.start}-{ou.end}); zoom {CAM_O0[2]:.0f} -> {CAM_O1[2]:.2f}; city fade {tc0:.3f}-{tc1:.3f}, region fade {tr0:.3f}-{tr1:.3f}')
 +print(f'earth {ou.duration} s ({ou.start}-{ou.end}); zoom {CAM_O0[2]:.0f} -> {CAM_O1[2]:.2f}; city fade {tc0:.3f}-{tc1:.3f}, metro {tm0:.3f}-{tm1:.3f}, region fade {tr0:.3f}-{tr1:.3f}, West-Med {tw0:.3f}-{tw1:.3f}; magnification ' + ', '.join(f'{k} {v:.2f}x' for k, v in MAGS.items()) + f'; fade overlaps {FADE_OVERLAP}')
  
  # ================= 2.10-2.11 (u2-power) L17: physical power, cognitive power; the library window =================
  L17s, L17e = speech('L17')
 diff --git a/cut/units/02-work/earth.json b/cut/units/02-work/earth.json
-index 85eacc2..af5ca3a 100644
+index 887d968..1c826b8 100644
 --- a/cut/units/02-work/earth.json
 +++ b/cut/units/02-work/earth.json
-@@ -12,10 +12,18 @@
+@@ -11,8 +11,8 @@
+   ],
+   "allowBare": [
+    [
+-    2.027,
+-    2.553,
++    2.758,
++    3.232,
+     "space round the Earth from the moment its limb enters the frame until the starfield is in (PLAN 2.8; gate 4ao)"
+    ]
+   ],
+@@ -31,10 +31,18 @@
     "src": "assets/img/U2-earth-night.png",
     "kind": "image"
    },
@@ -103,7 +123,7 @@ index 85eacc2..af5ca3a 100644
    "U2-city-aerial-night": {
     "src": "assets/img/U2-city-aerial-night.jpg",
     "kind": "image"
-@@ -81,7 +89,7 @@
+@@ -100,7 +108,7 @@
       0.2,
       4.17
      ],
@@ -112,7 +132,7 @@ index 85eacc2..af5ca3a 100644
     }
    ],
    "_why": "one log-space zoom out from the city to the whole Earth (van Wijk path), then stillness through \"Think about it\" (2.9: everything holds)"
-@@ -167,11 +175,11 @@
+@@ -186,11 +194,11 @@
          0
         ],
         [
@@ -126,7 +146,7 @@ index 85eacc2..af5ca3a 100644
          1,
          "smooth"
         ]
-@@ -201,6 +209,47 @@
+@@ -220,6 +228,47 @@
        7.12
       ]
      },
@@ -136,12 +156,12 @@ index 85eacc2..af5ca3a 100644
 +     "asset": "U2-earth-westmed-detail",
 +     "space": "world",
 +     "at": [
-+      458.3,
-+      178.625
++      458.0,
++      178.6
 +     ],
 +     "size": [
-+      300,
-+      168.75
++      300.0,
++      168.8
 +     ],
 +     "z": 1.5,
 +     "depth": {
@@ -174,7 +194,7 @@ index 85eacc2..af5ca3a 100644
      {
       "id": "region",
       "type": "image",
-@@ -225,11 +274,52 @@
+@@ -244,11 +293,52 @@
       "tracks": {
        "opacity": [
         [
@@ -206,7 +226,7 @@ index 85eacc2..af5ca3a 100644
 +      254.562
 +     ],
 +     "size": [
-+      30,
++      30.0,
 +      16.875
 +     ],
 +     "z": 2.5,
@@ -229,7 +249,7 @@ index 85eacc2..af5ca3a 100644
          0,
          "smooth"
         ]
-@@ -266,11 +356,11 @@
+@@ -285,11 +375,11 @@
       "tracks": {
        "opacity": [
         [
@@ -244,10 +264,10 @@ index 85eacc2..af5ca3a 100644
          "smooth"
         ]
 diff --git a/cut/video.json b/cut/video.json
-index 5b96606..eb3c27a 100644
+index 01388e8..6cba039 100644
 --- a/cut/video.json
 +++ b/cut/video.json
-@@ -201,6 +201,12 @@
+@@ -215,6 +215,12 @@
        0,
        1,
        1
