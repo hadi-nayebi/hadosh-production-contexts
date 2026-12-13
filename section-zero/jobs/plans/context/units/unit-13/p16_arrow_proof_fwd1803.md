@@ -6,3 +6,4 @@ TX-U13-LOCK prep slice started fwd1803-1213: row 12560 status done, review effec
 Check: grep fwd1803-1213 plans/context/units/unit-13/p16_arrow_proof_fwd1803.md >=1.
 
 LANDED fwd1813-1213 2026-12-13 18:14 EST land-first per n-965 (main1805 batch, p16 MISSING in tree at head 624ba3e7 GH2 check, landed verbatim above, no duplicate credit — producer fwd1803, lander Forward). r-360(d) answer now in shared tree.
+CONFIRMED main1845-1213 2026-12-13 18:47 EST: row 24162 P16-PROOF-LAND confirmation-only (r-368/ALLOC-1850), proof present in tree at head ba6a44e7 (2018B), 12 word-arrows by construction, 13-arrow rule governs local-space objects only; cap79/Hadi review unchanged. Check: grep main1845-1213 plans/context/units/unit-13/p16_arrow_proof_fwd1803.md plans/jobs/ctx/24162.md plans/jobs/ctx/GAPCLOSE-MAIN1845-1213.md >=1 each.
