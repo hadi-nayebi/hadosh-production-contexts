@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 80
+VERSION = 83  # v81/v82 teamwork STATUS edits were unversioned
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
@@ -1789,13 +1789,13 @@ def noema_effect():
         o, st, tf = g('owner').lower(), g('status'), g('taken_from')
         if tf.startswith('noema'):
             r['taken_by_ravi'] += 1
-            if st.startswith('done'): r['taken_done'] += 1
+            if st.startswith('done') or st.startswith('reviewed-'): r['taken_done'] += 1
         if o != 'noema': continue
         r['owned'] += 1
         if st == 'pending': r['pending'] += 1
         elif st == 'waiting-context': r['waiting_context'] += 1
         elif st in ('claimed', 'running'): r['claimed_running'] += 1
-        elif st.startswith('done'):
+        elif st.startswith('done') or st.startswith('reviewed-'):  # v83: reviewed-effective rows (8053/8056) were outside the done universe, so reviewed_60m stayed 3 after two verdicts
             r['done_total'] += 1
             try:
                 u = datetime.datetime.strptime(g('updated')[:16], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
@@ -1806,7 +1806,7 @@ def noema_effect():
                     # not front-matter review.effective — reading fm only gave
                     # reviewed_60m=0 beside 15 PASS rows. Last verdict wins
                     # (a FAIL of a prior claim is superseded by the later PASS).
-                    ev = (re.search(r'^\s+effective:\s*(\S+)', fm, re.M) or [None, ''])[1].lower()
+                    ev = (re.search(r'^\s+effective:\s*(\S+)', fm, re.M) or [None, ''])[1].lower().strip('\\"\'')  # v83: fm effective: \"yes\" escaped-quote form never matched yes/no
                     if ev in ('yes', 'no', 'true', 'false'):
                         r['reviewed_60m'] += 1
                         if ev in ('yes', 'true'): r['effective_60m'] += 1
@@ -1868,7 +1868,7 @@ def noema_effect():
             _a, _n = int(_x[-1][2]), int(_x[-1][3])
             _xa = round((NOW - NOW.replace(hour=int(_x[-1][0][:2]), minute=int(_x[-1][0][3:5]), second=0, microsecond=0)).total_seconds() / 60)
             r['xchk'] = {'at': _x[-1][0], 'agree': _a, 'n': _n, 'age_min': _xa, 'stale': _xa > 45, 'source': 'goal hidden_files/dispatcher/LOG.md'}
-            if _n >= 5 and _a / _n < 0.7 and r['effective']:
+            if _n >= 5 and _a / _n < 0.7 and r['effective'] and _xa <= 45:  # v83: stale xchk 1/6 at 15:39 (239m) vetoed a passing 26/9/7 at 19:41
                 r['effective'] = False
                 r['xchk']['note'] = f'self-review verdicts not confirmed: Ravi cross-check agrees {_a}/{_n} (<70%), so her yes verdicts do not count'
     except Exception: pass
@@ -2334,6 +2334,7 @@ def main():
                    'source': {'file': 'plans/hq/LESSONS.md', 'read_at': hm(NOW)}}
         _st = lessons.get('stamp') or ''
         lessons['stamp_behind'] = (int(lessons['latest'][2:]) - int(_st[2:])) if _st.startswith('L-') and lessons.get('latest') else None
+        lessons['stamp_note'] = ('stamp file lags latest but dashboard_missing=[] — no lessons owed, stamp bookkeeping only' if lessons['stamp_behind'] and not lessons['dashboard_missing'] else None)  # v83: stamp_behind 11 beside missing=[] read as 11 owed
     except Exception:
         pass
     if isinstance(jl, dict) and isinstance(jf, dict) and jf.get('statuses'):
@@ -2631,6 +2632,7 @@ def main():
                            # v42: delta mixed a 52m-old running count with a
                            # fresh SLOTS file (6/8 read as 2 idle now)
                            'delta_reliable': not bool(_wage is not None and (_wage > 15 or _wage < 0)), 'log_future_stamp': bool(_tm and _wd > NOW + datetime.timedelta(minutes=2)), 'log_future_min': round((_wd - NOW).total_seconds() / 60, 1) if _tm and _wd > NOW else 0,  # v68: 1-min rounding (log 13:38 read 13:37) flagged future + churned flags 0848/1105; >2m only
+                           'log_newest_cycle_at': (_ct[-1] if '_ct' in dir() and _ct else None), 'status_age_min': (round((NOW - NOW.replace(hour=int(_stat_at[:2]), minute=int(_stat_at[3:]), second=0, microsecond=0)).total_seconds()/60) if _stat_at else None),  # v83: log_at 18:32 beside LOG cycles to 19:14 read as dispatcher dead; newest cycle + STATUS age name the drift
                            'status_at': _stat_at, 'status_cycles_since': _stat_cycles, 'status_missing': bool(_stat_cycles is not None and _stat_cycles >= 2), 'source': 'dispatcher/LOG.md last slots line + dispatcher/SLOTS (agents_running_all = spawns, incl. side chats)'}
     except Exception as e:
         errors.append(f'workers: {type(e).__name__}: {e}')
@@ -2744,7 +2746,7 @@ def main():
             f['stuck_note'] = (f"wrong {f['wrong_for_min']}m, {f['escalations_n']} escalations moved nothing — {f['must_act']} must act, or the flag closes as wrong" if f['stuck'] else None)
         snap['flags'] = {'rows': fl, 're_escalate_due': sum(bool(f.get('re_escalate_due')) for f in fl), 'open': sum(f['state'] in ('open', 'escalated') for f in fl), 'escalated': sum(f['state'] == 'escalated' for f in fl),
                          'unacked': sum(f['state'] == 'open' and not f.get('ack') for f in fl),
-                         'escalate_due': sum(bool(f.get('escalate_due')) for f in fl),
+                         'escalate_due': sum(bool(f.get('escalate_due')) for f in fl), 'due_ids': [f['id'] for f in fl if f.get('escalate_due')],  # v83: escalate_due=1 unnamed, terminal action had no target on the tile
                          'stuck': sum(bool(f.get('stuck')) for f in fl), 'parked': sum('parked' in f['status'].lower() and f['state'] in ('open','escalated','parked') for f in fl), 'open_note': 'open = state open/escalated only; parked (Ravi phone/ear promotion) counted apart — open_total = open + parked',  # v79: note claimed open included parked while count excluded it (1 open + 1 parked read as 1)
                          'open_total': sum(f['state'] in ('open','escalated','parked') for f in fl), 'open_ids': [f['id'] for f in fl if f['state'] in ('open','escalated')], 'parked_ids': [f['id'] for f in fl if f['state']=='parked'], 'acked_by_owner': sum(bool(f.get('ack')) and f['state'] in ('open', 'escalated') for f in fl),
                          'due_note': 'escalate_due = open flag past its Check time (terminal action owed now); stuck = >=2 escalations moved nothing — due can be 1 while stuck is 0', 'ack_note': 'ack = dated HQ message from the owner naming the flag; dashboard follow-ups never count (v63)',
