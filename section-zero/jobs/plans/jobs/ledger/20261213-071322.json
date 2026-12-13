@@ -1,0 +1,43 @@
+[
+ {
+  "job_id": "SYNC-MERGE-0713",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12384.md",
+   "jobs/ctx/12766.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0713",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/units/unit-12/v1work/gen_shots_u12.py",
+   "context/units/unit-12/v1work/scene_u12_v1.py",
+   "context/units/unit-12/v1work/shots_u12_v1.json",
+   "context/units/unit-13/STRENGTHS_WEAKNESSES.md",
+   "context/units/unit-13/appendix_v1.json",
+   "context/units/unit-13/unit-13.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 1276,
+  "lines_removed": 27,
+  "beat_bytes": {
+   "STRENGTHS_WEAKNESSES.md": [
+    2178,
+    2246
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

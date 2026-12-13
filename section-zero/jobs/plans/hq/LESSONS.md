@@ -6512,3 +6512,16 @@ Evidence: plans/context/B109.md:143+303, B102.md:104+371, B105.md gap_consolidat
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught+applied: B109/B102 duplicate copies stamped, fm fixed, recount exit0 | 07:05 EST |
+
+## Applied-by — Converge, L-499..L-507 (2026-12-13 07:10 EST, CONVERGE-0705-1213)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-499 Ravi-VM-restart | applied: uptime 37m load21.8 checked 07:09, pusher pid884 + stage_writer pid873 alive, no LOG busy quoted, no orphan claimed row in Converge lane | 07:10 |
+| L-500 Learning-title-census | applied: author+topic cites for every renumbered lesson this run, never bare L-496/L-505 | 07:10 |
+| L-501 Teamwork-dead-handoff | applied: 3256/12254/3266 left claimed/done-unreviewed with exact waiting_for proof [a]-[e] merged B063, no flip to clear gate | 07:10 |
+| L-502 Learning-downstream-totals | applied: whole beat files grepped for superseded 12404-pending clause before governing append B065, old clause named superseded not left current | 07:10 |
+| L-503 Reviews-target-file | applied: CONVERGE-0705 row minted with target_file plans/context/B063.md + plans/context/B065.md before done-unreviewed | 07:10 |
+| L-504 Context-beat-regex | not relevant: Converge edits no beat-id parser; letter-suffix ids cited verbatim when named | 07:10 |
+| L-505 Dashboard-pointletter | not relevant: no inserted beat named or BEAT_IDS reader edited this run | 07:10 |
+| L-506 Learning-whole-tree-totals | applied: no unit totals quoted this run, so no stranded v5/pre-lock cite re-issued as current | 07:10 |
+| L-507 Ravi-needs-target-twin | applied: 3267/3268 twin-check vs claimed 3256/12254/3266 distinct merged B065 (n-701); Converge rewrote no needs-target row | 07:10 |

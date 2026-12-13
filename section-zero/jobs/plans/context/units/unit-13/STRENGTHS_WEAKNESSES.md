@@ -12,8 +12,8 @@
 ## Weaknesses
 - The sentence row (9–12 handwritten words) is over the ≤6-labels rule if counted word by word; it reads as one sentence, but the build should write it on word by word (Unit 11 phrase precedent).
 - B103.8 is two sentences carrying the whole bias argument; the page-sorting picture must be readable on a phone in ~5 s.
-- "every knob gets nudged" (B104.2) relies on Unit 12's knobs; if Unit 12 changes its knob wording, this line must follow (Unit 12 is NOT locked).
-- B103 recalls the Unit 12 draft river sentence; if the Unit 12 lock changes that sentence, B103's picture and words must be reconciled.
+- "every knob gets nudged" (B104.2) relies on Unit 12's knobs (B101.1/B102, locked v6 06:58); Hadi 06:58 allows transcript adjustments in the visual pass, so any knob-wording change there must follow into B104.2.
+- B103 recalls Unit 12 B099.1 "The river rose over its bank." (locked v6, matches); the visual pass must keep the two sentences identical.
 - The two silent holds (≈2 s after B103, ≈1 s after B103.1) are estimates; they need an ear check in the staging take.
 - The surface zoom (B103.5–B103.7) puts the camera close to a shell of points; at phone size the far side of the sphere must stay hidden so the cloud does not read as noise.
 - No audio yet: the clock is estimated at 5.1 syl/s (~93 s); TX-U13-LOCK row 12560 will replace it.
