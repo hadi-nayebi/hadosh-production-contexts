@@ -1,0 +1,165 @@
+[
+ {
+  "job_id": "TX-B035-BRIDGE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/9221.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review REV-1013",
+  "enqueued_at": 1797175048.1114626
+ },
+ {
+  "job_id": "ASSET-U04-CUTTER",
+  "author": "ravi",
+  "files": [
+   "context/reports/ASSET-U04-CUTTER.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ASSET-U04-CUTTER.md": [
+    0,
+    1471
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: 19-frame ceramic patrol cutter sprite enqueued 1797175429382-13148 (21 files, base null, spool!=base)",
+  "enqueued_at": 1797175461.5986571
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-102441.json"
+  ],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch a34343f ledger (1 jobs)",
+  "enqueued_at": 1797175481.5863612
+ },
+ {
+  "job_id": "REF-U08-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/REF-U08-R.md",
+   "context/units/unit-08/REF.md",
+   "jobs/ctx/13970.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 21,
+  "beat_bytes": {
+   "REF-U08-R.md": [
+    966,
+    2474
+   ],
+   "REF.md": [
+    5805,
+    15329
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "filled 75/75 unchecked REF cells ok38/missing34/mismatch18 rows ok0/missing3/mismatch12",
+  "enqueued_at": 1797175502.277706
+ },
+ {
+  "job_id": "REF-U06-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/REF-U06-R.md",
+   "context/units/unit-06/REF.md",
+   "jobs/ctx/13917.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "REF-U06-R.md": [
+    541,
+    2360
+   ],
+   "REF.md": [
+    4175,
+    9220
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "fill remaining 48 REF cells ok58/mismatch2/missing0 rows ok8/mismatch2, report updated",
+  "enqueued_at": 1797175538.4953825
+ },
+ {
+  "job_id": "LAYER-B059-1-SLOT",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B059-1-SLOT.md",
+   "jobs/ctx/11742.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "LAYER-B059-1-SLOT.md": [
+    0,
+    1139
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B059.1 slot dials enqueued 1797175552183, gaps_closed=1 json_writes=1",
+  "enqueued_at": 1797175579.4234455
+ },
+ {
+  "job_id": "SYNC-MERGE-1027",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13128.md",
+   "jobs/ctx/13811.md",
+   "jobs/ctx/13864.md",
+   "jobs/ctx/14023.md",
+   "jobs/ctx/14443.md",
+   "jobs/ctx/14893.md",
+   "jobs/ctx/3267.md",
+   "jobs/ctx/3268.md",
+   "jobs/ctx/3289.md",
+   "jobs/ctx/6176.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1027",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/make_desc_v4.py",
+   "context/units/unit-07/geom_u07_v3.py",
+   "context/units/unit-07/search_u07_v3.py",
+   "context/units/unit-12/v2work/render/p07.proj.json"
+  ],
+  "lines_added": 117,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "13148",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: ASSET-U04-CUTTER 19-frame ceramic patrol cutter sprite (P11/P12) + cutter.py + README",
+  "files": [
+   "system/scenes/assets/unit-04/asset-u04-cutter/cutter00.png",
+   "system/scenes/assets/unit-04/asset-u04-cutter/cutter01.png",
+   "system/scenes/assets/unit-04/asset-u04-cutter/cutter02.png",
+   "system/scenes/assets/unit-04/asset-u04-cutter/cutter03.png",
+   "system/scenes/assets/unit-04/asset-u04-cutter/cutter04.png",
+   "system/scenes/assets/unit-04/asset-u04-cutter/cutter05.png",
+   "system/scenes/assets/unit-04/asset-u04-cutter/cutter06.png",
+   "system/scenes/assets/unit-04/asset-u04-cutter/cutter07.png",
+   "system/scenes/assets/unit-04/asset-u04-cutter/cutter08.png",
+   "system/scenes/assets/unit-04/asset-u04-cutter/cutter09.png",
+   "system/scenes/assets/unit-04/asset-u04-cutter/cutter10.png",
+   "system/scenes/assets/unit-04/asset-u04-cutter/cutter11.png",
+   "system/scenes/assets/unit-04/asset-u04-cutter/cutter12.png",
+   "system/scenes/assets/unit-04/asset-u04-cutter/cutter13.png",
+   "system/scenes/assets/unit-04/asset-u04-cutter/cutter14.png",
+   "system/scenes/assets/unit-04/asset-u04-cutter/cutter15.png",
+   "system/scenes/assets/unit-04/asset-u04-cutter/cutter16.png",
+   "system/scenes/assets/unit-04/asset-u04-cutter/cutter17.png",
+   "system/scenes/assets/unit-04/asset-u04-cutter/cutter18.png",
+   "system/scenes/assets/unit-04/asset-u04-cutter/cutter.py",
+   "system/scenes/assets/unit-04/asset-u04-cutter/README.md"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "a34343fe91be3df9c8fbfd9bfeeb809630067f93"
+ }
+]
