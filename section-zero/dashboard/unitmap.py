@@ -164,6 +164,31 @@ def build():
         units.append({'n': n, 'label': f'Unit {n}', 'file': uid, 'transcript_dir': tdir, 'title': title,
                       'state': state, 'chips': chips, 'events': ev, 'beats': bl, 'beat_source': src,
                       '_listed': src_ids})
+    # v109: layout-only extra slots — a unit Hadi created in main chat whose
+    # transcript dir has no live json container (Unit 14, Hadi 05:38: answer +
+    # invitation as its own unit; unit-14.json is a retired tombstone and
+    # unit-18..21 are retired, so no container exists to slot into).
+    for slot in layout.get('extra_slots', []):
+        tdir = slot['transcript_dir']
+        newest = _newest_transcript(tdir)
+        ti = _transcript_ids(newest) if newest else []
+        if not ti:
+            continue
+        n += 1
+        ev = events.get(tdir, {})
+        state = 'approved' if ev.get('approved') else ('held' if ev.get('held') else 'proposed')
+        chips = [state] + ([ev['pdf']] if ev.get('pdf') else [])
+        bl = []
+        for b in ti:
+            c, part = canon(b)
+            if c in owner or not BEAT_RX.match(c):
+                continue
+            owner[c] = n
+            bl.append({'id': c, 'part': ('s' + part) if part else None})
+        units.append({'n': n, 'label': f'Unit {n}', 'file': tdir, 'transcript_dir': tdir,
+                      'title': slot.get('title') or tdir, 'state': state, 'chips': chips,
+                      'events': ev, 'beats': bl,
+                      'beat_source': os.path.relpath(newest, CTX), '_listed': ti})
     # hinge s1 entries: drop when the same beat's s2 lives in the next unit (keep as a hinge marker only)
     for u in units:
         for b in u['beats']:

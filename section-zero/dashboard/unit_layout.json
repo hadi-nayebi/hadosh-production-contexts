@@ -1,6 +1,6 @@
 {
  "note": "Display slots whose transcript dir or title differs from the json file; drop = old containers absorbed by a split (beats folded). Maintained by MAIN-CHAT SYNC.",
- "updated": "2026-12-13 04:54:02 EST",
+ "updated": "2026-12-13 06:01 EST",
  "slots": [
   {
    "json": "unit-11",
@@ -10,12 +10,12 @@
   {
    "json": "unit-16",
    "transcript_dir": "unit-12",
-   "title": "Attention: bank, looking back, borrowing (Unit 12, transcript v2 proposed, order discussion)"
+   "title": "Attention: bank, context, borrowing unequal amounts (Unit 12, transcript v4 proposed, rebuilt after Hadi 05:55 rejection)"
   },
   {
    "json": "unit-17",
-   "transcript_dir": "unit-17",
-   "title": "Prediction, birth of transformers, teaser (Unit 13, order discussion)"
+   "transcript_dir": "unit-13",
+   "title": "Prediction: guess, sphere neighbourhood, loop, knobs calibrated (Unit 13, transcript v3 proposed, rebuilt after Hadi 05:55 rejection)"
   }
  ],
  "drop": [
@@ -30,6 +30,12 @@
   {
    "json": "unit-15",
    "why": "old sentences/book container absorbed into Unit 11 v3 (B095-B098.3); B099/B102 not in locked/proposed transcript, folded"
+  }
+ ],
+ "extra_slots": [
+  {
+   "transcript_dir": "unit-14",
+   "title": "The answer + invitation: birth of transformers, Section One (Unit 14, transcript v1 proposed)"
   }
  ]
 }

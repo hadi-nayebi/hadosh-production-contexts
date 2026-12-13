@@ -18,6 +18,26 @@ _dirty = set()
 _seen = {}  # v108: keys touched this run; flush prunes unseen (83MB jobrec of dead mtime keys re-dumped every 10s = collect timeouts 05:28/05:32)
 STATS = {}     # name -> {'hit': n, 'miss': n}
 
+def _prune_newest_per_path(cache):
+    # v109: extra key parts are scorer/collector mtimes, so every collector
+    # edit minted a fresh key per file and old keys were never requested
+    # again (jobrec 137,345 keys / 5,885 paths / 83MB; load 18s, flush dump
+    # killed collect at 150s and 300s, 05:28-05:46). Keep only the newest
+    # key per path; a dropped key only ever costs a recompute.
+    best = {}
+    for k in cache:
+        try:
+            a = json.loads(k)
+            path, rank = a[0], max(x for x in a[1:] if isinstance(x, (int, float)))
+        except Exception:
+            continue
+        if path not in best or rank > best[path][0]:
+            best[path] = (rank, k)
+    keep = {k for _r, k in best.values()}
+    if len(keep) < len(cache):
+        return {k: v for k, v in cache.items() if k in keep}, True
+    return cache, False
+
 def _load(name):
     if name not in _caches:
         try:
@@ -25,6 +45,9 @@ def _load(name):
                 _caches[name] = json.load(fh)
         except Exception:
             _caches[name] = {}
+        _caches[name], pruned = _prune_newest_per_path(_caches[name])
+        if pruned:
+            _dirty.add(name)
         STATS.setdefault(name, {'hit': 0, 'miss': 0})
     return _caches[name]
 
