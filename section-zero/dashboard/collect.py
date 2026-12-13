@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 94  # v94: xchk HH:MM stamp from yesterday read as future today (age -1357 stale=false at 00:09, xchk 22:46 prev day) — negative age beyond 5m rolls back a day; v93: workers_vs_rows split by swarm — side-lane claims (STD/CTXREV/REVIEW) are not dispatcher slots, delta -6 at 23:45 was scope mismatch not ghost workers (flag 2248-2); v92: FLAGS 'not closed ... stays open' is not closed (2248-2 false-closed snapshot398, v87 last-segment 'closed' substring ignored negation); v91: context_units=len(groups) not unit dirs incl retired tombstones (21 vs 17); ghost since = latest body claimed line when fm updated stale (6057 claimed 23:12 read since 08:50 ghost); sign-aware agents/credited notes; staged runtime age/head staleness; STATS changed-live beside age-future. v90: film_pipeline notes use beats_total, not hardcoded 124 (point beats B035.1 etc. made universe 129, UNIT-ANCHOR-2303); v89: exact runtime_gap_s (page recomputed 13:17-4:38=8:39 vs exact 518.4s=8:38), origins not-active named, workers-vs-running-rows mismatch, quality pct 1dp (1311/1315=99.7 not 100), beats credited gap; v88: mtime stamps via hmd() not hm() — yesterday 23:43 TIMINGS read as future stale_since today (v39 class, 8 sites); v87: FLAGS status may contain ' | ' (refresh appends) — split first 5 pipes only, parked promotion row was dropped, FLAGS tile false 0/0; cross-panel lag/scope notes
+VERSION = 97  # v97: panel deadline — collect timed out 150s x2 at 00:59/01:02 under load 17 + VM reboot, snapshot stayed 00:44; past 110s non-essential panels serve previous snapshot panel labelled stale instead of blowing caller timeout (row 8384 recurrence). v96: trajectories plan_ready history (all-files universe, 120) vs film canonical 99 note still claimed real churn after v95 universe proof — lag now vs quality.plan_ready_all_files, universes named, never churn from cross-universe subtraction; completeness denominator-break note; lessons heading-gap/future-heading ids named apart from owed. v95: quality plan_ready counted every B*.md incl point beats (123) beside canonical 124-beat tree/film 99, scan_delta note falsely claimed mid-collect churn (only 3 beat files changed in window) — stats now intersects final_script ids, all-files count kept apart; v94: xchk HH:MM stamp from yesterday read as future today (age -1357 stale=false at 00:09, xchk 22:46 prev day) — negative age beyond 5m rolls back a day; v93: workers_vs_rows split by swarm — side-lane claims (STD/CTXREV/REVIEW) are not dispatcher slots, delta -6 at 23:45 was scope mismatch not ghost workers (flag 2248-2); v92: FLAGS 'not closed ... stays open' is not closed (2248-2 false-closed snapshot398, v87 last-segment 'closed' substring ignored negation); v91: context_units=len(groups) not unit dirs incl retired tombstones (21 vs 17); ghost since = latest body claimed line when fm updated stale (6057 claimed 23:12 read since 08:50 ghost); sign-aware agents/credited notes; staged runtime age/head staleness; STATS changed-live beside age-future. v90: film_pipeline notes use beats_total, not hardcoded 124 (point beats B035.1 etc. made universe 129, UNIT-ANCHOR-2303); v89: exact runtime_gap_s (page recomputed 13:17-4:38=8:39 vs exact 518.4s=8:38), origins not-active named, workers-vs-running-rows mismatch, quality pct 1dp (1311/1315=99.7 not 100), beats credited gap; v88: mtime stamps via hmd() not hm() — yesterday 23:43 TIMINGS read as future stale_since today (v39 class, 8 sites); v87: FLAGS status may contain ' | ' (refresh appends) — split first 5 pipes only, parked promotion row was dropped, FLAGS tile false 0/0; cross-panel lag/scope notes
 # v85: any-panel last-good fallback (trend_dash SyntaxError blanked TRENDS 20:38); stamp_behind=owed not id-lag; workers corroborated; noema verdict takeover/xchk; film no-build-row note
 # v84: STATUS by file position (max() over history let 23:xx yesterday beat 20:12 today); trend_spawns from spawns.json trend rows
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
@@ -40,7 +40,19 @@ def clear_gh_blocked():
 def stale_panel(name):
     lg = load_last_good()
     p = lg.get(name)
-    if not isinstance(p, dict) or 'error' in p: return None
+    if not isinstance(p, dict) or 'error' in p:
+        # v97: last_good only holds GH panels; previous snapshot holds every
+        # panel, so a deadline/exception fallback exists for all of them.
+        try:
+            _prev = json.load(open(os.path.join(OUTDIR, 'snapshot.json')))
+            p = _prev.get(name)
+            if isinstance(p, dict) and 'error' not in p:
+                p = dict(p); p['stale'] = True
+                p['stale_since'] = _prev.get('generated_at')
+                p['stale_reason'] = 'previous snapshot panel — last good values'
+                return p
+        except Exception: pass
+        return None
     p = dict(p)
     p['stale'] = True
     # v23: a panel's stale_since is when THAT panel was last verified fresh,
@@ -158,6 +170,15 @@ def _panel(name, fn):
         sp = stale_panel(name)
         if sp is not None:
             recovered.append(f'{name}: GitHub blocked until {open(GH_BLOCK).read().strip()} — last good {sp.get("stale_since")}')
+            return sp
+    # v97 panel deadline (row 8384): caller timeout is 150 s; a slow panel
+    # late in the run must not kill the whole snapshot. Past 110 s serve the
+    # previous panel labelled stale; essential early panels always run.
+    if name not in ('jobs', 'stats', 'beats', 'live') and _time.time() - T0 > 110:
+        sp = stale_panel(name)
+        if sp is not None:
+            sp['stale_reason'] = f'panel deadline 110s exceeded at {round(_time.time()-T0)}s — previous panel, labelled stale'
+            recovered.append(f'{name}: panel deadline — previous panel {sp.get("stale_since")}')
             return sp
     try: out = fn()
     except Exception as e:
@@ -357,7 +378,17 @@ def stats():
     mins = [num(r.get('minutes')) for r in rows if num(r.get('minutes')) is not None]
     jw_after = [r['job'] for r in rows if (r.get('json_writes') or '').strip() == '1' and hhmmss(r.get('start')) >= '12:01:00']
     jw_all = [r['job'] for r in rows if (r.get('json_writes') or '').strip() == '1']
-    pr = sorted(_computed_ready())
+    pr_all = sorted(_computed_ready())
+    # v95: _computed_ready scans every context/B*.md incl point beats
+    # (B035.1, B094.1-.10 ...); headline denominator is the canonical
+    # final_script universe (124), so intersect — 123 all-files beside
+    # tree/film 99 read as 24 beats losing readiness mid-collect.
+    try:
+        _fs = json.load(open(P + '/.sz_jobs_base/jobs/P062-full-video/final_script.json'))
+        _canon = {str(b.get('id') or b.get('beat')) for b in (_fs['beats'] if isinstance(_fs, dict) else _fs)}
+    except Exception:
+        _canon = set(pr_all)
+    pr = [b for b in pr_all if b in _canon]
     last = []
     for r in rows[-16:]:
         m = num(r.get('minutes'))
@@ -393,7 +424,7 @@ def stats():
             'median_min': round(statistics.median(mins), 2) if mins else None,
             'avg_min': round(sum(mins) / len(mins), 2) if mins else None,
             'over5': sum(m > 5 for m in mins), 'over10': sum(m > 10 for m in mins),
-            'plan_ready': len(pr), 'json_writes_since_1201': len(jw_after), 'json_writes_jobs': jw_after,
+            'plan_ready': len(pr), 'plan_ready_all_files': len(pr_all), 'plan_ready_noncanonical': len(pr_all)-len(pr), 'plan_ready_universe_note': f'plan_ready = canonical final_script beats ({len(_canon)}); all-files incl point beats = {len(pr_all)}', 'json_writes_since_1201': len(jw_after), 'json_writes_jobs': jw_after,
             'json_writes_before_rule': len(jw_all) - len(jw_after),
             'last_jobs': last, 'last_jobs_minutes_missing': sum(1 for x in last if x['minutes'] is None), 'last_jobs_minutes_note': 'minutes blank in STATS.csv for these rows — no duration recorded, not 0', 'columns': cols,
             'noema': nfile,  # v9: from STATS-NOEMA.csv (STATS.csv is context-loop only)
@@ -2383,6 +2414,8 @@ def main():
                    'missing_note': 'lessons with no Dashboard Applied-by row yet; >1h old = fault (CORE R4)',
                    'dashboard_missing_overdue_ids': [i for i in _missing if i in _head_at and (NOW-_head_at[i]).total_seconds()>3600],  # v79: owed count alone hid >1h fault age
                    'dashboard_missing_oldest_min': max([round((NOW-_head_at[i]).total_seconds()/60) for i in _missing if i in _head_at], default=None), 'headings_total': len(_ids), 'total_note': f"total = {len(_uniq_ids)} unique ids; {len(_ids)} headings in file (duplicate ids counted once)",  # v60: total 43 beside 46 headings read as missing lessons
+                   'heading_gap_ids': [f'L-{i}' for i in range(min([int(x[2:]) for x in _uniq_ids], default=0), max([int(x[2:]) for x in _uniq_ids], default=0)+1) if f'L-{i}' not in set(_uniq_ids)],  # v96: ids referenced in HQ/applied-by with no heading in file (L-402..L-417 overwritten) read as dashboard-owed; gap is a source fault, not owed
+                   'future_heading_ids': sorted([i for i,t in _head_at.items() if (t-NOW).total_seconds()>120], key=lambda i:int(i[2:])),  # v96: future-stamped headings (L-418 00:45 read 00:40) named, never aged negative
                    'stamp': (open(os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/lessons/sz-dash-improve.stamp')).read().strip() if os.path.exists(os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/lessons/sz-dash-improve.stamp')) else None),  # v80: stamp L-327 beside applied 136/136 read as 13 owed
                    'source': {'file': 'plans/hq/LESSONS.md', 'read_at': hm(NOW)}}
         _st = lessons.get('stamp') or ''
@@ -2401,7 +2434,7 @@ def main():
         if isinstance(sx, dict) and _tpr is not None and sx.get('plan_ready') is not None:
             sx['plan_ready_tree'] = _tpr
             sx['plan_ready_scan_delta'] = _tpr - sx['plan_ready']
-            sx['plan_ready_note'] = 'delta = readiness changed between quality scan and later tree scan' if sx['plan_ready_scan_delta'] else None
+            sx['plan_ready_note'] = 'delta = quality scan (canonical ids) vs later tree scan — scorer diff or readiness changed mid-collect; beat-file mtimes in window decide, never assume churn' if sx['plan_ready_scan_delta'] else None
             # v52: headline follows the later tree scan (06:13 quality 23
             # beside beats/flow/tree 25, delta named but still two truths).
             sx['plan_ready_quality_scan'] = sx['plan_ready']; sx['plan_ready'] = _tpr
@@ -2445,9 +2478,21 @@ def main():
         _fp = snap.get('film_pipeline') or {}; _tj = snap.get('trajectories') or {}
         _pr = (_tj.get('dir') or {}).get('plan_ready')
         if isinstance(_pr, dict) and _fp.get('plan_ready') is not None and _pr.get('now') is not None:
-            _pr['film_now'] = _fp['plan_ready']; _pr['lag_vs_film'] = _fp['plan_ready'] - _pr['now']
-            _lag = _pr['lag_vs_film']  # v89: lag went negative (history 124, live scorer 119 after Unit5 churn) — 'write lag, not lost beats' was false sign
-            _tj.setdefault('notes', {})['plan_ready_lag'] = (f"dir.plan_ready now = last completeness_history point ({_pr['now']}, context_age_min={(_tj.get('stale') or {}).get('context_age_min')}); film_pipeline.plan_ready = {_fp['plan_ready']} live scorer — " + (f"history lags live by {_lag}" if _lag > 0 else f"live scorer is {-_lag} BELOW history (beats lost readiness since the history point — real churn, flag 2215-2)" if _lag < 0 else "history and live agree"))
+            # v96: completeness_history plan_ready counts ALL beat files incl
+            # point beats; film_pipeline.plan_ready is canonical 124 only.
+            # Subtracting them (120 vs 99) invented 'real churn' after v95
+            # proved the universe diff — compare history to all-files count.
+            _allf = (snap.get('quality') or {}).get('plan_ready_all_files')
+            _pr['film_now'] = _fp['plan_ready']; _pr['all_files_now'] = _allf
+            _pr['lag_vs_film'] = (_allf - _pr['now']) if _allf is not None else None
+            _lag = _pr['lag_vs_film']
+            _tj.setdefault('notes', {})['plan_ready_lag'] = (f"history plan_ready {_pr['now']} = all beat files incl point beats (completeness_history, context_age_min={(_tj.get('stale') or {}).get('context_age_min')}); live all-files = {_allf}, canonical film plan_ready = {_fp['plan_ready']} of {_fp.get('beats_total')} — different universes, never subtract canonical from history" + (f"; history lags live all-files by {_lag}" if (_lag or 0) > 0 else f"; live all-files is {-_lag} below history (same-universe drop — check scorer inputs)" if (_lag or 0) < 0 else "; history and live all-files agree"))
+        _cd = (_tj.get('dir') or {}).get('completeness') if isinstance(_tj, dict) else None
+        _cser = ((_tj.get('context') or {}).get('completeness') or []) if isinstance(_tj, dict) else []
+        _steps = [round(_cser[i]-_cser[i-1],1) for i in range(1,len(_cser))]
+        if isinstance(_cd, dict) and _steps and min(_steps) <= -5:
+            _cd['denominator_break'] = min(_steps)
+            _tj.setdefault('notes', {})['completeness_break'] = f"completeness step {min(_steps)} pts in one history point = denominator change (new point beats added), not lost work; d1h {_cd.get('d1h')} mixes the break — read level {_cd.get('now')}% beside the break, never as a fall" 
         _ac = snap.get('activity') or {}
         for _w in ('h3', 'h24'):
             _v = _ac.get(_w)

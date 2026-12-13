@@ -267,3 +267,11 @@
 - [ ] Page edit (building): workers ?/slots, flags open-only, trends window/stale, % definitions, lessons red rule, Noema sample
 - [ ] ship mirror 422 non-fast-forward muse/sz-dashboard — branch re-creation decision (Hadi/main)
 - [ ] 412x915 + expanded panels capture still unavailable in harness
+
+## 2026-12-13 00:43 batch (hourly improve, collector v96 9eb5ea9 snapshot 408)
+- [x] trajectories plan-ready cross-universe churn note -> v96 lag vs all-files 123=123
+- [x] completeness denominator break -17.4 read as fall -> denominator_break note
+- [x] lessons heading gaps/future headings hid in owed -> heading_gap_ids/future_heading_ids, L-390/L-418 applied
+- [x] flags 2215-2/2248-1 closed corrected-measurement; workers stall flag 00:43 routed Dispatcher
+- [ ] page: TRENDS pill clipped, BEATS credited no-data, Δ3 plain words, mobile blank loading — repair via inspection, verify screenshot
+- [ ] ship mirror non-FF muse/sz-dashboard (9eb5ea9 local only) — branch decision owed
