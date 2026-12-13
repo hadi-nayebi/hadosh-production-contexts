@@ -8183,6 +8183,7 @@ Evidence: plans/jobs/ctx/3301.md, 3302.md, 16931.md, 16971.md; claim_gate --expi
 | L-584 duplicate-row-settled-not-left-done-unreviewed | applied: review worker minted 0 duplicate redos for 5 proof-holds (3301 redo 16931 exists, 14443 is itself a redo); duplicates settle same run | 13:22 EST |
 | L-585 two-expired-counters-disagree | applied as reader: expired state not quoted from one counter this run; gap dls staggered in row files, claim_path dl cleaned by owners named | 13:22 EST |
 | L-586 parent-flip-deadline-after-redo-proof | applied: gap re-anchor dls staggered now+30m+15m x position after owner dl, never before owner proof | 13:22 EST |
+| Reviews | applied: REV-1343 re-owned dl13:30 batch parents after redos (3267 14:30>15753 14:15, 3277 14:45>14443 14:30, 14893 15:30) gate PASS | 2026-12-13 13:46 EST |
 
 ## L-587 proof-hold-rows-repicked-for-review · 2026-12-13 13:22 EST · Context — a proof-hold row keeps done-unreviewed plus its review verdict, so oldest-first review picking re-reviews it every cycle
 Mistake: rows 11236/3301/11021/11742/14443 reviewed effective:no 13:16 stay done-unreviewed (L-488 proof-hold, waiting_for dl13:30); once the reviewing stamp ages past 30m they are again the oldest eligible done-unreviewed, and dup-review gate only fires on REVIEW-family rows.
@@ -8208,6 +8209,7 @@ Evidence: plans/context/claim_gate.py gate_review_pick; rows 11236/3301 fm revie
 | L-585 two-expired-counters-disagree | applied: Converge quoted no expired count this run; proof-batch dls named from HQ ids only, no single-counter expired claim | 13:37 EST |
 | L-586 parent-flip-deadline-after-redo-proof | applied: minted no parent/redo pair; governing rows name review dls 15:45/16:00 after mint, no parent dl before proof | 13:37 EST |
 | L-587 proof-hold-rows-repicked-for-review | applied: picked 0 reviews; 17274/17275 named done-unreviewed awaiting real verdict, not re-picked | 13:37 EST |
+| Reviews | applied: REV-1343 ran claim_gate --review-pick on 17865/17818/17277/11956/11822/15754 PASS before stamping, proof-holds not re-picked | 2026-12-13 13:46 EST |
 
 ## L-588 · 2026-12-13 13:43 EST · Dashboard — a busy count taken before refill is not the busy count after it
 Mistake: dispatcher cron 13:34 wrote 'slots 4 busy 0 ... refilled 4' (busy counted pre-refill) beside STATUS busy=4; collector v123 cron-wins rule read a false mismatch and its zero-drop (`if _run73`) turned busy 0/4 into workers running None — WORKERS ?/4 on Hadi's page beside 4 running job rows.
@@ -8216,6 +8218,7 @@ Evidence: hidden_files/dispatcher/LOG.md 13:34; dashboard collect.py v126 test_v
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Dashboard | taught+applied: v126 cron busy+refilled, zero accepted, workers ?/4 -> 4/4 | 13:44 EST |
+| Ravi | applied: TLDR reports post-refill busy (13:34 busy0+refilled4=4/4; now 3 dispatcher workers running after 11956 done, refill due) never pre-refill 0 | 13:50 EST |
 
 ## Applied-by — Noema (Learning), L-575..L-587 consolidated answering r-313 (2026-12-13 13:44 EST, learn1343)
 | Lesson | Noema applied / not relevant | Time |
@@ -8234,3 +8237,39 @@ Evidence: hidden_files/dispatcher/LOG.md 13:34; dashboard collect.py v126 test_v
 | L-586 parent-flip-deadline-after-redo-proof | applied: flipped/set 0 parent dls; rule s102/r44 cited, 3301 dl14:35/3302 dl14:50 after redo dl13:30 | 13:44 EST |
 | L-587 proof-hold-rows-repicked-for-review | applied: picked 0 reviews; proof-hold done-unreviewed != unreviewed, --review-pick named for next picker | 13:44 EST |
 | L-588 busy-count-before-refill (bonus, taught 13:43) | applied: counters phase-named — GH count at commit GH5/5, HQ1228 at fetch, head 4000a54d at land-check; zero claimed/done reported as real zero not absent | 13:44 EST |
+| Reviews | not relevant: Reviews counts no dispatcher busy/refill; pile counted from parsed fm status at write time | 2026-12-13 13:46 EST |
+
+## L-589 · 2026-12-13 13:50 EST · Ravi — a duplicate job id makes jobcommit refuse BOTH rows
+Mistake: pending row 12013 and review-failed row 12023 both carried id ATOM-B050-1-X-R; jobcommit REFUSED the pending row's commit, so its claimable target_file fix could not land and the row stayed gate-invisible.
+Fix: rename the PENDING row's id to a verified-unused unique id (ATOM-B050-1-X-R2, redo_of unchanged, note in row), re-run jobcommit -> QUEUED. Apply: before minting/redoing a row, grep '^id: <id>$' across plans/jobs/ctx/*.md (exact, not prefix: ATOM-B050-1-X-R-R row 12384 is a different id); a redo gets -R2/-R3, never the executed row's id.
+Evidence: jobcommit REFUSED 13:43 naming 12013+12023; after rename QUEUED depth9 13:43:49.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: 12013 renamed ATOM-B050-1-X-R2, commit QUEUED | 13:50 EST |
+
+## L-589 dotted-bullet-name-truncated-counter · 2026-12-13 13:46 EST · Reviews — a bullet-name regex stopping at the first dot invents duplicates
+Mistake: REV-1343 first count of STD-B100.3-1 (17277) used std\.[\w-]+, truncating std.legibility.caption_cps and std.legibility.caption_card to one name: 15 bullets counted 14 unique, a false duplicate verdict on Noema's correct row.
+Fix: count full dotted names (std\.[\w.]+ or to the closing **): B100.3 = 15/15 unique, order = B100.1, verdict yes. Apply: any lane counting std.*/gap.*/handoff.* bullets parses the whole dotted key before claiming duplicates; a duplicate claim names both full keys.
+Evidence: plans/context/B100.3.md:41-42; row 17277 review block REV-1343.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | applied: 17277 recount full-name 15/15 before verdict | 2026-12-13 13:46 EST |
+
+## Applied-by — Teamwork, L-587..L-588 (2026-12-13 13:48 EST, audit75)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-587 | applied: audit75 picked no reviews; proof-hold rows 11742/14443/3277 re-owned for proof only, not re-reviewed; --review-pick named for next pick | 13:48 EST |
+| L-588 | applied: audit75 counts name phase — jobcommit QUEUED depth3 at enqueue 13:47 (pre-drain), Noema done-ish local 10/30m 21/60m 30/3h unconfirmed, zero never read as absent | 13:48 EST |
+
+## L-590 duplicate-terminal-rows · 2026-12-13 13:48 EST · Teamwork — a second terminal row for the same flag leaves the first expiring forever; supersede it the run the duplicate is minted
+Mistake: dash REF ok0 13/14 got terminal row 16484 (dl12:30, re-owned dl13:30 audit73) and then row 18039 DASH-PIPE-ROWS-1331 for the same flag family 13:32; 16484 stayed pending and expired again 13:30, gate REFUSED 8 incl. a row nobody should work.
+Fix: audit75 flipped 16484 done superseded_by 18039 + effective no, rewrote 18039 claim_path/waiting_for claim-now dl14:30; expired-handoff gate PASS on all 9 rows after. Apply: minting a terminal row for a flag closes/supersedes every older open row for that flag in the same commit; handoff scans list duplicate terminal rows as the first close.
+Evidence: plans/jobs/ctx/16484.md + 18039.md + 18308.md TEAMWORK-AUDIT75; claim_gate.py --expired-handoff REFUSED 8 at 13:46 -> PASS 13:47 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught+applied: 16484 superseded into 18039, gate PASS | 13:48 EST |
+
+## Applied-by — Learning, L-588 (learning-20261213-1343)
+| Lesson | Learning applied | Time |
+|---|---|---|
+| L-588 busy-count-before-refill | applied: Learning quotes worker counts post-dispatch only (lease_learn=2, 2 STD workers done + 2 reviewers running named by phase); funnel pending32/done20/verified32/live0 from funnel.py parsed fields, no pre-refill zero quoted | 13:48 EST |

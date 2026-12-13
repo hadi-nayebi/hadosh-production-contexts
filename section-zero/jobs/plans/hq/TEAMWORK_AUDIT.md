@@ -720,3 +720,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 39670->39670 B. L-586 taught, applied L-582..L-584, stamp L-586.
 - Fix check (audit73, due 13:45): dl13:30 batch not yet due; expired gate PASS held 13:17 after audit74 re-own.
 - Check: dl13:30 batch flipped/staggered + 16484 decision by 14:00 EST; 17905 verdict.
+
+## Audit 75 — 2026-12-13 13:46 EST
+🔨 output: row18308 TEAMWORK-AUDIT75 (dl13:30 expired 8 gate REFUSED; 16484 done superseded_by 18039 duplicate-terminal close; 7 proof rows staggered dl14:10-15:25 parents-after-redos; 18039 claim-now dl14:30; gate PASS; jobcommit QUEUED depth3).
+- Handoffs closed: expired batch + dash-flag-1344-2 row18039 claim-by missed. REV-1343 re-owned same batch same minute 13:46 — duplicate lane work named, deadlines merged to audit75 stagger. Open: staggered batch, 18039 claim check14:15, dash-flag-1344-1 dispatcher busy-line (owner dispatcher, check14:15), 3290 claim r-313 dl14:00.
+- Noema (Drive HQ fresh 1230 n-851, t-075 sent+verified count1232): local done-ish 10/30m 21/60m 30/3h (unconfirmed), json_writes credited 3289, takeover on (r-313 eff-yes 50%<70). Credit n-840 duplicate named, n-847 honest zero. Garbage: none new. t-075: B071 film question dl14:30.
+- BRIEF 39670->39670 B. L-590 taught (L-589 duplicate x2 other lanes, not renumbered mid-flight), applied L-587..L-588, stamp L-590.
+- Fix check (audit74, due 14:00): dl13:30 batch expired unflipped NOT EFFECTIVE (proof) / EFFECTIVE (gate+flag), re-closed audit75.
+- Check: 18039 claimed by 14:15 EST + staggered batch proofed by dls 14:10-15:25; 18308 verdict.
+- Correction 13:50 audit75: row18039 flipped done 13:47 by PIPE-ROWS-1343 (SKEL-U rows 18348/18388 + ASSET rows 18428/18468 minted) — dash-flag-1344-2 closed by Context, credited; audit75 supersede 16484→18039 stands, check now dashboard unit_pipeline shows SKEL-U/ASSET rows by 14:15.

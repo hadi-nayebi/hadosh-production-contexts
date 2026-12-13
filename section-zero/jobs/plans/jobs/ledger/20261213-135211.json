@@ -1,0 +1,199 @@
+[
+ {
+  "job_id": "UNITS-B0865-OWNER",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-1326 claimable target_file dl14:00 + lessons L-575..587 Ravi rows + NOEMA_NEXT + HQ ack",
+  "enqueued_at": 1797186950.8250992
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT75",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11742.md",
+   "jobs/ctx/14443.md",
+   "jobs/ctx/14893.md",
+   "jobs/ctx/15108.md",
+   "jobs/ctx/16484.md",
+   "jobs/ctx/16931.md",
+   "jobs/ctx/16971.md",
+   "jobs/ctx/18039.md",
+   "jobs/ctx/18308.md",
+   "jobs/ctx/3277.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 27,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "audit75 close dl13:30 expired batch: 16484 superseded by 18039, 7 staggered re-own, 18039 claim-now",
+  "enqueued_at": 1797187625.512473
+ },
+ {
+  "job_id": "STD-B101-1-1",
+  "author": "ravi",
+  "files": [
+   "context/B101.1.md",
+   "jobs/ctx/18286.md"
+  ],
+  "lines_added": 67,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B101.1.md": [
+    8275,
+    16492
+   ]
+  },
+  "steps": [
+   "?/done: STD B101.1 standards targets: 15 bullets, CPS 20.5 breach hold >=9.94s, deferred caption-hold ATOM (pending cap)"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review LEARN-REV-1348-B1011 PASS ok15/wrong0 row 18286 B101.1",
+  "enqueued_at": 1797187626.596807
+ },
+ {
+  "job_id": "STD-B100-4-1",
+  "author": "ravi",
+  "files": [
+   "context/B100.4.md",
+   "jobs/ctx/18206.md"
+  ],
+  "lines_added": 67,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B100.4.md": [
+    2979,
+    10197
+   ]
+  },
+  "steps": [
+   "?/done: STD B100.4 STANDARDS TARGETS: 15 bullets, CPS 22.8 BREACH caption-hold deferred ATOM (pending>=30 cap), json_writes 0"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW LEARN-REV-1348-B1004 ok5/wrong0 effective=yes",
+  "enqueued_at": 1797187641.2344973
+ },
+ {
+  "job_id": "REV-CTX-1313",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/17865.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1343 reviews 17865/17818/17277/11956/11822/15754 + expired re-own + L-589",
+  "enqueued_at": 1797187675.7977333
+ },
+ {
+  "job_id": "PIPE-ROWS-1343",
+  "author": "ravi",
+  "files": [
+   "context/B104.1.md",
+   "context/B104.2.md",
+   "context/B104.3.md",
+   "jobs/ctx/18039.md",
+   "jobs/ctx/18260.md",
+   "jobs/ctx/18348.md",
+   "jobs/ctx/18388.md",
+   "jobs/ctx/18428.md",
+   "jobs/ctx/18468.md"
+  ],
+  "lines_added": 128,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B104.1.md": [
+    1477,
+    2589
+   ],
+   "B104.2.md": [
+    1552,
+    2664
+   ],
+   "B104.3.md": [
+    1491,
+    2603
+   ]
+  },
+  "steps": [
+   "?/done: SKEL-U01/U02 + gated ASSET-U13/U14 rows minted; 9 B104.x gaps re-anchored closed=0"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797187699.7277482
+ },
+ {
+  "job_id": "REV-1243-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/17491.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797187822.3207836
+ },
+ {
+  "job_id": "SYNC-MERGE-1351",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11021.md",
+   "jobs/ctx/11236.md",
+   "jobs/ctx/11511.md",
+   "jobs/ctx/15753.md",
+   "jobs/ctx/3267.md",
+   "jobs/ctx/3268.md",
+   "jobs/ctx/9109.md",
+   "jobs/ctx/9221.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1352",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/REF.md",
+   "context/units/unit-10/v2work/render/p05.proj.json",
+   "context/units/unit-12/v2work/render/p15.proj.json",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "REF.md": [
+    6175,
+    10883
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
