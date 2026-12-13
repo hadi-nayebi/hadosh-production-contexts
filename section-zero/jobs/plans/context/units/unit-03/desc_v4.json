@@ -12,10 +12,10 @@
     "You guessed it right."
    ],
    "words": 4,
-   "t0": 123.26,
-   "t1": 124.16,
-   "frame_t": 123.96,
-   "frame": 3719,
+   "t0": 129.26,
+   "t1": 130.16,
+   "frame_t": 129.96,
+   "frame": 3899,
    "note": "hinge-in (Unit 2 last line)",
    "keepout": [
     [
@@ -27,7 +27,7 @@
    ],
    "moves": "Top-down tray (Unit 2 end): canoe, yacht, galleon on the wooden size guide; readout [8] under the galleon. Hinge-in from Unit 2.",
    "img": "p01.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 2,
@@ -40,10 +40,10 @@
     "You can add one more number to every word."
    ],
    "words": 9,
-   "t0": 124.26,
-   "t1": 126.58,
-   "frame_t": 126.33,
-   "frame": 3790,
+   "t0": 130.26,
+   "t1": 132.58,
+   "frame_t": 132.33,
+   "frame": 3970,
    "note": "",
    "keepout": [
     [
@@ -55,7 +55,7 @@
    ],
    "moves": "Readout box grows from [8] to [8, −5]: the second number is added (B021 s2). Camera still top-down.",
    "img": "p02.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 3,
@@ -68,10 +68,10 @@
     "With two numbers, we can now place every word at a point on a plane."
    ],
    "words": 15,
-   "t0": 126.94,
-   "t1": 130.26,
-   "frame_t": 130.01,
-   "frame": 3900,
+   "t0": 132.94,
+   "t1": 136.26,
+   "frame_t": 136.01,
+   "frame": 4080,
    "note": "",
    "keepout": [
     [
@@ -83,7 +83,7 @@
    ],
    "moves": "Camera tilts down from top-down to the low tray view; the guide dissolves into a teal number line on a faint grid; the three boats stand on the line, [8, −5] under the galleon.",
    "img": "p03.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 4,
@@ -98,10 +98,10 @@
     "On our line, we had a place for it among the larger boats."
    ],
    "words": 17,
-   "t0": 131.38,
-   "t1": 135.4,
-   "frame_t": 135.15,
-   "frame": 4054,
+   "t0": 137.38,
+   "t1": 141.4,
+   "frame_t": 141.15,
+   "frame": 4234,
    "note": "",
    "keepout": [
     [
@@ -113,7 +113,7 @@
    ],
    "moves": "Canoe and yacht fade; the galleon stays on the line near \"Size\" and a brown hand-drawn loop circles its base (B022 'think about the galleon').",
    "img": "p04.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 5,
@@ -126,10 +126,10 @@
     "Where could we move it to show its history?"
    ],
    "words": 9,
-   "t0": 135.86,
-   "t1": 137.62,
-   "frame_t": 137.37,
-   "frame": 4121,
+   "t0": 141.86,
+   "t1": 143.62,
+   "frame_t": 143.37,
+   "frame": 4301,
    "note": "",
    "keepout": [
     [
@@ -141,7 +141,7 @@
    ],
    "moves": "A dashed teal vertical guide appears through the galleon: the question 'where could we move it' shows the up/down freedom.",
    "img": "p05.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 6,
@@ -156,10 +156,10 @@
     "and the space below for more recent designs."
    ],
    "words": 24,
-   "t0": 138.98,
-   "t1": 145.56,
-   "frame_t": 145.31,
-   "frame": 4359,
+   "t0": 144.98,
+   "t1": 151.56,
+   "frame_t": 151.31,
+   "frame": 4539,
    "note": "",
    "keepout": [
     [
@@ -178,7 +178,7 @@
    "moves": "The galleon lifts up the guide to the top of the tray; history axis draws through the centre; handwritten \"Longer history\" (top) and \"More recent designs\" (bottom) write on.",
    "band": 0.6,
    "img": "p06.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 7,
@@ -193,10 +193,10 @@
     "Picture one with a modern design, about as big as the galleon."
    ],
    "words": 16,
-   "t0": 146.62,
-   "t1": 150.54,
-   "frame_t": 150.29,
-   "frame": 4509,
+   "t0": 152.62,
+   "t1": 156.54,
+   "frame_t": 156.29,
+   "frame": 4689,
    "note": "",
    "keepout": [
     [
@@ -239,7 +239,7 @@
    "moves": "The yacht arrives on the axis at right below the galleon, dashed line between them (same size, modern design).",
    "band": 0.66,
    "img": "p07.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 8,
@@ -252,10 +252,10 @@
     "Where would it go?"
    ],
    "words": 4,
-   "t0": 150.86,
-   "t1": 151.52,
-   "frame_t": 151.27,
-   "frame": 4538,
+   "t0": 156.86,
+   "t1": 157.52,
+   "frame_t": 157.27,
+   "frame": 4718,
    "note": "",
    "keepout": [
     [
@@ -274,7 +274,7 @@
    "moves": "Hold on the same picture while 'Where would it go?' is asked (no motion; frame-identical to P7).",
    "band": 0.65,
    "img": "p08.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": "9a",
@@ -287,10 +287,10 @@
     "And where would you put a runabout?"
    ],
    "words": 7,
-   "t0": 152.62,
-   "t1": 154.22,
-   "frame_t": 153.97,
-   "frame": 4619,
+   "t0": 158.62,
+   "t1": 160.22,
+   "frame_t": 159.97,
+   "frame": 4799,
    "note": "",
    "keepout": [
     [
@@ -321,7 +321,7 @@
    "moves": "The runabout glides in over the tray from the centre toward its spot on the modern (lower) side; galleon and yacht hold with their dashed guide.",
    "img": "p09a.jpg",
    "band": 0.65,
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 9,
@@ -334,10 +334,10 @@
     "It's a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats."
    ],
    "words": 19,
-   "t0": 154.52,
-   "t1": 159.64,
-   "frame_t": 159.39,
-   "frame": 4782,
+   "t0": 160.52,
+   "t1": 165.64,
+   "frame_t": 165.39,
+   "frame": 4962,
    "note": "",
    "keepout": [
     [
@@ -362,7 +362,7 @@
    "moves": "Yacht settles just below the axis; the small cream runabout lands lower-left, dashed guide to the yacht (small, modern side).",
    "band": 0.65,
    "img": "p09.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": "10a",
@@ -375,10 +375,10 @@
     "On the line, we could arrange these boats by size."
    ],
    "words": 10,
-   "t0": 160.68,
-   "t1": 163.12,
-   "frame_t": 162.87,
-   "frame": 4886,
+   "t0": 166.68,
+   "t1": 169.12,
+   "frame_t": 168.87,
+   "frame": 5066,
    "note": "",
    "keepout": [
     [
@@ -409,7 +409,7 @@
    "moves": "The size line (horizontal axis) highlights warm brown: 'on the line' = size only; runabout and yacht sit below it with a dashed guide.",
    "img": "p10a.jpg",
    "band": 0.65,
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 10,
@@ -422,10 +422,10 @@
     "On the plane, we can see how they compare both size and history."
    ],
    "words": 13,
-   "t0": 163.58,
-   "t1": 166.86,
-   "frame_t": 166.61,
-   "frame": 4998,
+   "t0": 169.58,
+   "t1": 172.86,
+   "frame_t": 172.61,
+   "frame": 5178,
    "note": "",
    "keepout": [
     [
@@ -450,7 +450,7 @@
    "moves": "Dashed guides turn solid: galleon-to-yacht (history) and runabout-to-yacht (size) are compared on the plane.",
    "band": 0.65,
    "img": "p10.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 11,
@@ -463,10 +463,10 @@
     "Now draw an arrow from the center to each word."
    ],
    "words": 10,
-   "t0": 167.84,
-   "t1": 170.4,
-   "frame_t": 170.15,
-   "frame": 5104,
+   "t0": 173.84,
+   "t1": 176.4,
+   "frame_t": 176.15,
+   "frame": 5284,
    "note": "",
    "keepout": [
     [
@@ -491,7 +491,7 @@
    "moves": "Guides return to dashed; the centre dot appears where the axes cross, ready for arrows (B027 'draw an arrow').",
    "band": 0.65,
    "img": "p11.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 12,
@@ -504,10 +504,10 @@
     "Unlike a single number, two numbers start to point in a direction."
    ],
    "words": 12,
-   "t0": 170.78,
-   "t1": 174.0,
-   "frame_t": 173.75,
-   "frame": 5212,
+   "t0": 176.78,
+   "t1": 180.0,
+   "frame_t": 179.75,
+   "frame": 5392,
    "note": "",
    "keepout": [
     [
@@ -532,7 +532,7 @@
    "moves": "Three brown arrows draw from the centre to galleon, yacht and runabout, with dashed projections to the axes.",
    "band": 0.65,
    "img": "p12.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 13,
@@ -545,10 +545,10 @@
     "And a direction fits words and their meanings better than a single value."
    ],
    "words": 13,
-   "t0": 174.32,
-   "t1": 177.9,
-   "frame_t": 177.65,
-   "frame": 5330,
+   "t0": 180.32,
+   "t1": 183.9,
+   "frame_t": 183.65,
+   "frame": 5510,
    "note": "",
    "keepout": [
     [
@@ -573,7 +573,7 @@
    "moves": "Arrows hold; projections fade (direction now the subject).",
    "band": 0.65,
    "img": "p13.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 14,
@@ -588,10 +588,10 @@
     "Both are small boats with long histories."
    ],
    "words": 14,
-   "t0": 179.14,
-   "t1": 183.26,
-   "frame_t": 183.01,
-   "frame": 5490,
+   "t0": 185.14,
+   "t1": 189.26,
+   "frame_t": 189.01,
+   "frame": 5670,
    "note": "",
    "keepout": [
     [
@@ -616,7 +616,7 @@
    "moves": "Teal kayak and red-brown canoe arrive in the upper-left quarter, hovering just above the tray on dotted tethers to small pin rings (small, long histories).",
    "band": 0.6,
    "img": "p14.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 15,
@@ -629,10 +629,10 @@
     "Which way would their arrows point?"
    ],
    "words": 6,
-   "t0": 183.9,
-   "t1": 185.1,
-   "frame_t": 184.85,
-   "frame": 5546,
+   "t0": 189.9,
+   "t1": 191.1,
+   "frame_t": 190.85,
+   "frame": 5726,
    "note": "",
    "keepout": [
     [
@@ -657,7 +657,7 @@
    "moves": "The kayak and canoe lift a little higher on their dotted tethers while 'Which way would their arrows point?' is asked (v2 measured: not frame-identical to P14, max pixel diff 166/255).",
    "band": 0.6,
    "img": "p15.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 16,
@@ -672,10 +672,10 @@
     "Now look at the yacht."
    ],
    "words": 11,
-   "t0": 186.5,
-   "t1": 189.52,
-   "frame_t": 189.27,
-   "frame": 5678,
+   "t0": 192.5,
+   "t1": 195.52,
+   "frame_t": 195.27,
+   "frame": 5858,
    "note": "",
    "keepout": [
     [
@@ -700,7 +700,7 @@
    "moves": "Two arrows draw to kayak and canoe, almost the same way; the older three arrows dim.",
    "band": 0.6,
    "img": "p16.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 17,
@@ -715,10 +715,10 @@
     "Its arrow points a different way."
    ],
    "words": 14,
-   "t0": 189.84,
-   "t1": 194.68,
-   "frame_t": 194.43,
-   "frame": 5833,
+   "t0": 195.84,
+   "t1": 200.68,
+   "frame_t": 200.43,
+   "frame": 6013,
    "note": "",
    "keepout": [
     [
@@ -743,7 +743,7 @@
    "moves": "The yacht's arrow darkens and points a clearly different way (larger, more recent).",
    "band": 0.6,
    "img": "p17.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 18,
@@ -756,50 +756,7 @@
     "With one number, we could only say bigger or smaller."
    ],
    "words": 10,
-   "t0": 195.98,
-   "t1": 198.52,
-   "frame_t": 198.27,
-   "frame": 5948,
-   "note": "",
-   "keepout": [
-    [
-     0.66,
-     0.235,
-     0.82,
-     0.46
-    ],
-    [
-     0.22,
-     0.34,
-     0.45,
-     0.42
-    ],
-    [
-     0.22,
-     0.44,
-     0.46,
-     0.58
-    ]
-   ],
-   "moves": "Everything dims except dashed drops from kayak and canoe to the size axis with a small double chevron: one number only says bigger/smaller.",
-   "band": 0.6,
-   "img": "p18.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
-  },
-  {
-   "panel": 19,
-   "beat": "B030",
-   "text": "With a direction, we can see that the canoe and kayak are alike in more than one way: in size and in history.",
-   "balloons": [
-    "With a direction, we can see that the canoe and kayak are alike in more than one way:",
-    "in size and in history."
-   ],
-   "balloon_text": [
-    "With a direction, we can see that the canoe and kayak are alike in more than one way:",
-    "in size and in history."
-   ],
-   "words": 23,
-   "t0": 198.9,
+   "t0": 201.98,
    "t1": 204.52,
    "frame_t": 204.27,
    "frame": 6128,
@@ -824,10 +781,53 @@
      0.58
     ]
    ],
+   "moves": "Everything dims except dashed drops from kayak and canoe to the size axis with a small double chevron: one number only says bigger/smaller.",
+   "band": 0.6,
+   "img": "p18.jpg",
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
+  },
+  {
+   "panel": 19,
+   "beat": "B030",
+   "text": "With a direction, we can see that the canoe and kayak are alike in more than one way: in size and in history.",
+   "balloons": [
+    "With a direction, we can see that the canoe and kayak are alike in more than one way:",
+    "in size and in history."
+   ],
+   "balloon_text": [
+    "With a direction, we can see that the canoe and kayak are alike in more than one way:",
+    "in size and in history."
+   ],
+   "words": 23,
+   "t0": 204.9,
+   "t1": 210.52,
+   "frame_t": 210.27,
+   "frame": 6308,
+   "note": "",
+   "keepout": [
+    [
+     0.66,
+     0.235,
+     0.82,
+     0.46
+    ],
+    [
+     0.22,
+     0.34,
+     0.45,
+     0.42
+    ],
+    [
+     0.22,
+     0.44,
+     0.46,
+     0.58
+    ]
+   ],
    "moves": "A brown loop circles kayak+canoe; dashed drops to size and a dotted line across to history show 'alike in more than one way'.",
    "band": 0.6,
    "img": "p19.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 20,
@@ -840,10 +840,10 @@
     "Let's add a few more vessel words."
    ],
    "words": 7,
-   "t0": 205.8,
-   "t1": 207.74,
-   "frame_t": 207.49,
-   "frame": 6225,
+   "t0": 211.8,
+   "t1": 213.74,
+   "frame_t": 213.49,
+   "frame": 6405,
    "note": "",
    "keepout": [
     [
@@ -856,7 +856,7 @@
    "moves": "Boats clear; arrows become thin lines to paper word tags: coracle, kayak, canoe, longship, galleon, runabout, yacht.",
    "band": 0.34,
    "img": "p20.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 21,
@@ -871,10 +871,10 @@
     "Their direction gave us a clue to their meaning."
    ],
    "words": 18,
-   "t0": 208.78,
-   "t1": 213.6,
-   "frame_t": 213.35,
-   "frame": 6400,
+   "t0": 214.78,
+   "t1": 219.6,
+   "frame_t": 219.35,
+   "frame": 6580,
    "note": "",
    "keepout": [
     [
@@ -887,7 +887,7 @@
    "moves": "More tags join (trireme, carrack, speedboat, houseboat, hovercraft); kayak+canoe lines glow green (same way); a green line runs to hovercraft.",
    "band": 0.34,
    "img": "p21.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 22,
@@ -902,10 +902,10 @@
     "Their arrows point almost opposite ways."
    ],
    "words": 14,
-   "t0": 214.34,
-   "t1": 218.82,
-   "frame_t": 218.57,
-   "frame": 6557,
+   "t0": 220.34,
+   "t1": 224.82,
+   "frame_t": 224.57,
+   "frame": 6737,
    "note": "",
    "keepout": [
     [
@@ -918,7 +918,7 @@
    "moves": "The kayak+canoe wedge clears; one green bar now runs from 'canoe' through the centre to 'hovercraft', almost opposite ways (kayak plain). The bar is thin next to the fan.",
    "band": 0.34,
    "img": "p22.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 23,
@@ -931,10 +931,10 @@
     "Yet both are boats."
    ],
    "words": 4,
-   "t0": 219.1,
-   "t1": 220.22,
-   "frame_t": 219.97,
-   "frame": 6599,
+   "t0": 225.1,
+   "t1": 226.22,
+   "frame_t": 225.97,
+   "frame": 6779,
    "note": "",
    "keepout": [
     [
@@ -947,7 +947,7 @@
    "moves": "Hold on 'Yet both are boats.' with the canoe–hovercraft green bar still on.",
    "band": 0.34,
    "img": "p23.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 24,
@@ -960,10 +960,10 @@
     "Let's keep that picture for later."
    ],
    "words": 6,
-   "t0": 221.1,
-   "t1": 222.62,
-   "frame_t": 222.37,
-   "frame": 6671,
+   "t0": 227.1,
+   "t1": 228.62,
+   "frame_t": 228.37,
+   "frame": 6851,
    "note": "",
    "keepout": [
     [
@@ -982,7 +982,7 @@
    "moves": "Shutter sound (220.7 s): the picture is snapped and a small photo thumbnail pins at top-left 'for later'.",
    "band": 0.34,
    "img": "p24.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 25,
@@ -997,10 +997,10 @@
     "Can you spot another pair whose arrows point in similar directions?"
    ],
    "words": 16,
-   "t0": 223.46,
-   "t1": 228.48,
-   "frame_t": 228.23,
-   "frame": 6847,
+   "t0": 229.46,
+   "t1": 234.48,
+   "frame_t": 234.23,
+   "frame": 7027,
    "note": "",
    "keepout": [
     [
@@ -1019,7 +1019,7 @@
    "moves": "Thumbnail stays; back to the tray, full fan of tags, viewer invited to spot another similar pair.",
    "band": 0.34,
    "img": "p25.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 26,
@@ -1034,10 +1034,10 @@
     "Their arrows point almost the same way."
    ],
    "words": 12,
-   "t0": 230.1,
-   "t1": 234.02,
-   "frame_t": 233.77,
-   "frame": 7013,
+   "t0": 236.1,
+   "t1": 240.02,
+   "frame_t": 239.77,
+   "frame": 7193,
    "note": "",
    "keepout": [
     [
@@ -1050,7 +1050,7 @@
    "moves": "Speedboat tag tints orange, houseboat tag mint; their two short arrows draw red-orange and teal, almost side by side.",
    "band": 0.34,
    "img": "p26.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 27,
@@ -1063,10 +1063,10 @@
     "Which one would you expect to move faster?"
    ],
    "words": 8,
-   "t0": 234.76,
-   "t1": 236.32,
-   "frame_t": 236.07,
-   "frame": 7082,
+   "t0": 240.76,
+   "t1": 242.32,
+   "frame_t": 242.07,
+   "frame": 7262,
    "note": "",
    "keepout": [
     [
@@ -1079,7 +1079,7 @@
    "moves": "Hold on the pair while 'Which one would you expect to move faster?' is asked.",
    "band": 0.34,
    "img": "p27.jpg",
-   "clock": "ASR word time on staging mix (CLOCK_TABLE.md)"
+   "clock": "ASR word time on the staging mix (CLOCK_TABLE.md) + 6.0038 s (row 8954 B015 insert, staging cda80a7)"
   },
   {
    "panel": 28,
@@ -1094,10 +1094,10 @@
     "Where could that show on this map?"
    ],
    "words": 18,
-   "t0": 237.67,
-   "t1": 243.07,
-   "frame_t": 242.82,
-   "frame": 7285,
+   "t0": 243.67,
+   "t1": 249.07,
+   "frame_t": 248.82,
+   "frame": 7465,
    "note": "Ravi TTS take of the locked line (row 9221); clone swap after Hadi final",
    "keepout": [
     [
@@ -1107,10 +1107,10 @@
      0.47
     ]
    ],
-   "moves": "Hold on the houseboat/speedboat pair while the locked line plays; the JSON pulse cue on “speedboat” follows the new take (say-speedboat-b035, 239.97 s).",
+   "moves": "Hold on the houseboat/speedboat pair while the locked line plays; the JSON pulse cue on “speedboat” follows the new take (say-speedboat-b035, 245.98 s).",
    "band": 0.34,
    "img": "p28.jpg",
-   "clock": "ASR word times of the row-9221 Ravi takes placed at their audio[] start (voice-035 237.353, voice-035-1 250.37); B036 s1 = ASR of the staged Ravi take B036_ravi.wav (row 9551 TX-U04-LOCK) at 255.868 (frame 256.43 s, within the ±0.1 s ASR tolerance of t1-0.25)",
+   "clock": "ASR word times (faster-whisper small.en, exact match) of the row-9221 Ravi takes placed at their audio[] start (voice-035 243.357 s, voice-035-1 256.374 s); B036 s1 = ASR of the staged Ravi take B036_ravi.wav at 261.872 s",
    "badge": null
   },
   {
@@ -1126,11 +1126,11 @@
     "Its size or history changes."
    ],
    "words": 11,
-   "t0": 245.57,
-   "t1": 248.97,
-   "frame_t": 248.93,
-   "frame": 7468,
-   "note": "Ravi TTS take of the locked line (row 9221); frame kept at 248.93 s (stamped image, inside the spoken span; 248.72 s is mid snap-back)",
+   "t0": 251.57,
+   "t1": 254.97,
+   "frame_t": 254.93,
+   "frame": 7648,
+   "note": "Ravi TTS take of the locked line (row 9221); frame at the stamped image (inside the spoken span)",
    "keepout": [
     [
      0.21,
@@ -1142,7 +1142,7 @@
    "moves": "The speedboat tag slides up-right toward the centre; its arrow swings away from the houseboat's, showing size/history would change — then snaps back.",
    "band": 0.34,
    "img": "p29.jpg",
-   "clock": "ASR word times of the row-9221 Ravi takes placed at their audio[] start (voice-035 237.353, voice-035-1 250.37); B036 s1 = ASR of the staged Ravi take B036_ravi.wav (row 9551 TX-U04-LOCK) at 255.868 (frame 256.43 s, within the ±0.1 s ASR tolerance of t1-0.25)",
+   "clock": "ASR word times (faster-whisper small.en, exact match) of the row-9221 Ravi takes placed at their audio[] start (voice-035 243.357 s, voice-035-1 256.374 s); B036 s1 = ASR of the staged Ravi take B036_ravi.wav at 261.872 s",
    "badge": null
   },
   {
@@ -1158,10 +1158,10 @@
     "Can you find it?"
    ],
    "words": 13,
-   "t0": 250.42,
-   "t1": 254.73,
-   "frame_t": 254.48,
-   "frame": 7634,
+   "t0": 256.42,
+   "t1": 260.73,
+   "frame_t": 260.48,
+   "frame": 7814,
    "note": "NEW BEAT B035.1: Ravi TTS take in staging (row 9221); picture holds B035 end frame; motion PROPOSED",
    "keepout": [
     [
@@ -1171,10 +1171,10 @@
      0.47
     ]
    ],
-   "moves": "In the film now (staging, row 9221): the B035 end frame holds for the 5.6 s slot 250.17–255.77 s while the line plays. PROPOSED (not built, Hadi’s taste call): a faint warm shimmer lifts straight up off the speedboat tag on ‘its own direction’, axis labels glint on ‘perpendicular to both’, then a ~1 s still hold on ‘Can you find it?’.",
+   "moves": "In the film now (staging, row 9221): the B035 end frame holds for the 5.6 s slot 256.17–261.77 s while the line plays. PROPOSED (not built, Hadi’s taste call): a faint warm shimmer lifts straight up off the speedboat tag on ‘its own direction’, axis labels glint on ‘perpendicular to both’, then a ~1 s still hold on ‘Can you find it?’.",
    "band": 0.34,
    "img": "p30.jpg",
-   "clock": "ASR word times of the row-9221 Ravi takes placed at their audio[] start (voice-035 237.353, voice-035-1 250.37); B036 s1 = ASR of the staged Ravi take B036_ravi.wav (row 9551 TX-U04-LOCK) at 255.868 (frame 256.43 s, within the ±0.1 s ASR tolerance of t1-0.25)",
+   "clock": "ASR word times (faster-whisper small.en, exact match) of the row-9221 Ravi takes placed at their audio[] start (voice-035 243.357 s, voice-035-1 256.374 s); B036 s1 = ASR of the staged Ravi take B036_ravi.wav at 261.872 s",
    "new_visual": "NEW VISUAL (not yet in film): P28 frame (B035 last frame, held today) + code-drawn speed shimmer perpendicular to the tray; the film holds B035's last frame until row 9221 lands",
    "badge": "NEW MOTION PROPOSED · film holds B035 end frame"
   },
@@ -1189,11 +1189,11 @@
     "You guessed it again."
    ],
    "words": 4,
-   "t0": 255.87,
-   "t1": 256.71,
-   "frame_t": 256.43,
-   "frame": 7693,
-   "note": "hinge-out (last line of Unit 3); +5.6 s after the B035.1 insert",
+   "t0": 261.87,
+   "t1": 262.71,
+   "frame_t": 262.43,
+   "frame": 7873,
+   "note": "hinge-out (last line of Unit 3); after the B035.1 insert",
    "keepout": [
     [
      0.38,
@@ -1204,164 +1204,165 @@
    ],
    "moves": "B036 camera drop under way: low angle across a new speedboat/houseboat tray with Size and History axes and readout [6, 2]; 'You guessed it again.' lands as the drop begins.",
    "img": "p31.jpg",
-   "clock": "ASR word times of the row-9221 Ravi takes placed at their audio[] start (voice-035 237.353, voice-035-1 250.37); B036 s1 = ASR of the staged Ravi take B036_ravi.wav (row 9551 TX-U04-LOCK) at 255.868 (frame 256.43 s, within the ±0.1 s ASR tolerance of t1-0.25)",
+   "clock": "ASR word times (faster-whisper small.en, exact match) of the row-9221 Ravi takes placed at their audio[] start (voice-035 243.357 s, voice-035-1 256.374 s); B036 s1 = ASR of the staged Ravi take B036_ravi.wav at 261.872 s",
    "badge": null
   }
  ],
  "beats": {
   "B021": {
-   "t0": 123.31,
-   "t1": 130.9,
+   "t0": 129.314,
+   "t1": 136.904,
    "win": [
-    123.31,
-    130.9
+    129.314,
+    136.904
    ],
    "text": "(You guessed it right.) You can add one more number to every word. With two numbers, we can now place every word at a point on a plane."
   },
   "B022": {
-   "t0": 131.015,
-   "t1": 138.115,
+   "t0": 137.019,
+   "t1": 144.119,
    "win": [
-    131.015,
-    138.115
+    137.019,
+    144.119
    ],
    "text": "Think about the galleon. On our line, we had a place for it among the larger boats. Where could we move it to show its history?"
   },
   "B023": {
-   "t0": 138.715,
-   "t1": 146.01,
+   "t0": 144.719,
+   "t1": 152.014,
    "win": [
-    138.715,
-    146.01
+    144.719,
+    152.014
    ],
    "text": "Let's use the space above the line for boats whose designs go back a long way, and the space below for more recent designs."
   },
   "B024": {
-   "t0": 146.365,
-   "t1": 151.975,
+   "t0": 152.369,
+   "t1": 157.979,
    "win": [
-    146.365,
-    151.975
+    152.369,
+    157.979
    ],
    "text": "What about a yacht? Picture one with a modern design, about as big as the galleon. Where would it go?"
   },
   "B025": {
-   "t0": 152.275,
-   "t1": 160.25,
+   "t0": 158.279,
+   "t1": 166.254,
    "win": [
-    152.275,
-    160.25
+    158.279,
+    166.254
    ],
    "text": "And where would you put a runabout? It's a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats."
   },
   "B026": {
-   "t0": 160.36,
-   "t1": 167.325,
+   "t0": 166.364,
+   "t1": 173.329,
    "win": [
-    160.36,
-    167.325
+    166.364,
+    173.329
    ],
    "text": "On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history."
   },
   "B027": {
-   "t0": 167.781,
-   "t1": 177.991,
+   "t0": 173.785,
+   "t1": 183.995,
    "win": [
-    167.781,
-    177.991
+    173.785,
+    183.995
    ],
    "text": "Now draw an arrow from the center to each word. Unlike a single number, two numbers start to point in a direction. And a direction fits words and their meanings better than a single value."
   },
   "B028": {
-   "t0": 179.22,
-   "t1": 185.8,
+   "t0": 185.224,
+   "t1": 191.804,
    "win": [
-    179.22,
-    185.8
+    185.224,
+    191.804
    ],
    "text": "Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?"
   },
   "B029": {
-   "t0": 186.227,
-   "t1": 195.058,
+   "t0": 192.231,
+   "t1": 201.062,
    "win": [
-    186.227,
-    195.058
+    192.231,
+    201.062
    ],
    "text": "They point almost the same way. Now look at the yacht. It's larger, and its design is more recent. Its arrow points a different way."
   },
   "B030": {
-   "t0": 195.967,
-   "t1": 204.594,
+   "t0": 201.971,
+   "t1": 210.598,
    "win": [
-    195.967,
-    204.594
+    201.971,
+    210.598
    ],
    "text": "With one number, we could only say bigger or smaller. With a direction, we can see that the canoe and kayak are alike in more than one way: in size and in history."
   },
   "B031": {
-   "t0": 205.738,
-   "t1": 207.891,
+   "t0": 211.742,
+   "t1": 213.895,
    "win": [
-    205.738,
-    207.891
+    211.742,
+    213.895
    ],
    "text": "Let's add a few more vessel words."
   },
   "B032": {
-   "t0": 208.69,
-   "t1": 220.815,
+   "t0": 214.694,
+   "t1": 226.819,
    "win": [
-    208.69,
-    220.815
+    214.694,
+    226.819
    ],
    "text": "The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats."
   },
   "B033": {
-   "t0": 221.035,
-   "t1": 229.176,
+   "t0": 227.039,
+   "t1": 235.18,
    "win": [
-    221.035,
-    229.176
+    227.039,
+    235.18
    ],
    "text": "Let's keep that picture for later. Now, back to the tray. Can you spot another pair whose arrows point in similar directions?"
   },
   "B034": {
-   "t0": 229.908,
-   "t1": 236.958,
+   "t0": 235.912,
+   "t1": 242.962,
    "win": [
-    229.908,
-    236.958
+    235.912,
+    242.962
    ],
    "text": "Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster?"
   },
   "B035": {
-   "t0": 237.353,
-   "t1": 249.818,
+   "t0": 243.357,
+   "t1": 255.822,
    "win": [
-    237.353,
-    249.818
+    243.357,
+    256.174
    ],
    "text": "They're similar in size and history, but the speedboat is faster. Where could that show on this map? Slide the speedboat across the tray. Its size or history changes."
   },
   "B035.1": {
-   "t0": 250.17,
-   "t1": 255.77,
+   "t0": 256.174,
+   "t1": 261.774,
    "win": [
-    250.17,
-    255.77
+    256.174,
+    261.774
    ],
    "text": "So speed needs its own direction, perpendicular to both. Can you find it?"
   },
   "B036": {
-   "t0": 255.868,
-   "t1": 256.71,
+   "t0": 261.872,
+   "t1": 262.71,
    "win": [
-    255.868,
-    256.71
+    261.872,
+    262.71
    ],
    "text": "You guessed it again."
   }
  },
- "merge_credit": "Noema: no Unit 3 description on disk at 2026-12-13 00:20 EST (searched plans/ for unit-03 *noema*; Drive HQ has no Unit 3 description message); cross-check owed."
+ "merge_credit": "Noema: no Unit 3 description on disk at 2026-12-13 04:40 EST (plans/context/units/unit-03 has no noema file); cross-check owed.",
+ "clock_note": "v4 clock = staging screen seconds after rows 8954 (+6.0038 s after B015) and 9221 (B035.1 +5.6 s at 256.1738)."
 }

@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "TOOLS-GH-FULL-2257",
+  "author": "ravi",
+  "files": [
+   "context/reports/TOOLS-GH-FULL-2257.md",
+   "jobs/ctx/5449.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "TOOLS-GH-FULL-2257.md": [
+    0,
+    2435
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "gh.py --full/--out flag: 80324-char synthetic compare parses as JSON, no 20000 truncation (local stubbed test, no API call)",
+  "enqueued_at": 1797154493.4647393
+ },
+ {
+  "job_id": "SYNC-MERGE-0436",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10092.md",
+   "jobs/ctx/5423.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0436",
+  "author": "ravi",
+  "files": [
+   "context/jobviews.py",
+   "context/units/unit-03/build_pdf_u03_v4.py",
+   "context/units/unit-03/desc_v4.json",
+   "context/units/unit-03/make_desc_v4.py",
+   "context/units/unit-05/v4work/render/p08.proj.json",
+   "context/units/unit-05/v4work/render/p09.proj.json",
+   "context/units/unit-05/v4work/render/p13.proj.json",
+   "context/units/unit-10/v1work/data_u10_v1.json",
+   "context/units/unit-10/v1work/gen_tree_u10.py",
+   "stage_inbox/_rejected/LAYER-B065-2.md"
+  ],
+  "lines_added": 1546,
+  "lines_removed": 299,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

@@ -42,7 +42,7 @@ yy += 12; d.text((mar + 40, yy), "What's left to 99% / 100%", font=fnt(44, True)
 for c in C['left']:
     for i, l in enumerate(textwrap.wrap(c, 84)): d.text((mar + 40, yy), ('• ' if i == 0 else '   ') + l, font=fnt(27), fill=(50, 50, 50)); yy += 33
     yy += 5
-tx = W // 2 + 20; d.text((tx, y + 30), 'Transcript — LOCKED by Hadi 20:28 (screen s)', font=fnt(44, True), fill=INK); yy = y + 95
+tx = W // 2 + 20; d.text((tx, y + 30), 'Transcript — LOCKED by Hadi 20:28 (staging screen s, v4 clock)', font=fnt(44, True), fill=INK); yy = y + 95
 for b, v in D['beats'].items():
     owed = False
     txt = v['text'] + ('  [NEW beat · Ravi take]' if b == 'B035.1' else '') + ('  (s1 hinge)' if b == 'B036' else '')
@@ -62,10 +62,10 @@ def panel_at(pg, d, p, x, yv):
            font=fnt(40), fill=RED if 'owed' in tag.lower() else GREY)
 def draw_timeline(d, ty):
     d.text((mar, ty), 'Unit 3 timeline (screen seconds): beats, speech, panel moments', font=fnt(48, True), fill=INK)
-    x0, x1, T0, T1 = mar + 230, W - mar - 20, 121.0, 258.0; X = lambda t: x0 + (x1 - x0) * (t - T0) / (T1 - T0)
+    x0, x1, T0, T1 = mar + 230, W - mar - 20, 127.0, 264.0; X = lambda t: x0 + (x1 - x0) * (t - T0) / (T1 - T0)
     rows = {'beats': ty + 110, 'speech': ty + 230, 'panels': ty + 360}
     for n, ry in rows.items(): d.text((mar, ry + 12), n, font=fnt(40, True), fill=GREY)
-    for t in range(130, 258, 10): d.line([X(t), ty + 95, X(t), ty + 470], fill=(225, 225, 225), width=3); d.text((X(t) - 30, ty + 480), f"{t}s", font=fnt(32), fill=GREY)
+    for t in range(130, 264, 10): d.line([X(t), ty + 95, X(t), ty + 470], fill=(225, 225, 225), width=3); d.text((X(t) - 30, ty + 480), f"{t}s", font=fnt(32), fill=GREY)
     pal = [(238, 214, 170), (205, 225, 240)]
     for i, (b, v) in enumerate(D['beats'].items()):
         if b == 'B036': continue
@@ -73,13 +73,13 @@ def draw_timeline(d, ty):
         d.rectangle([X(a), rows['beats'], X(z), rows['beats'] + 80], fill=(250, 210, 210) if b == 'B035.1' else pal[i % 2], outline=(150, 150, 150), width=2)
         d.text((X(a) + 4, rows['beats'] + 22), b[1:], font=fnt(26, True), fill=INK)
         if b != 'B035.1': d.rectangle([X(a), rows['speech'], X(z), rows['speech'] + 60], fill=(120, 150, 110))
-        else: d.rectangle([X(a) + (250.42 - a) * 0 , rows['speech'], X(z), rows['speech'] + 60], fill=(120, 150, 110))
+        else: d.rectangle([X(a), rows['speech'], X(z), rows['speech'] + 60], fill=(120, 150, 110))
     for p in P:
         d.polygon([(X(p['frame_t']), rows['panels']), (X(p['frame_t']) - 12, rows['panels'] + 26), (X(p['frame_t']) + 12, rows['panels'] + 26)], fill=INK)
         d.text((X(p['frame_t']) - 12, rows['panels'] + 32 + (int(str(p['panel']).rstrip('a')) % 2) * 34), str(p['panel']), font=fnt(26, True), fill=INK)
-    for t in (124.26, 256.71):
+    for t in (130.26, 262.71):
         d.line([X(t), ty + 95, X(t), ty + 470], fill=RED, width=6)
-    d.text((x0, ty + 540), 'Red lines: unit starts 124.3 s (after "You guessed it right.") · ends 256.7 s ("You guessed it again."). Pink box = new beat B035.1 (5.6 s slot 250.17–255.77, row 9221; picture holds, motion proposed).', font=fnt(32), fill=GREY)
+    d.text((x0, ty + 540), 'Red lines: unit starts 130.3 s (after "You guessed it right.") · ends 262.7 s ("You guessed it again."). Pink box = new beat B035.1 (5.6 s slot 256.17–261.77, row 9221; picture holds, motion proposed).', font=fnt(32), fill=GREY)
 def place_any(im, p, band, maxfrac=0.74):
     log, best = PU.place(im, p['balloons'], p['keepout'], band=band, maxfrac=maxfrac)
     return log, [c[2] for c in best]

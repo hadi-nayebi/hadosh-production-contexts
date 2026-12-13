@@ -2,7 +2,9 @@
 """Generated views from job files (HQ order hq-20261211-1524, Hadi 15:19).
 The job FILE (plans/jobs/ctx/*.md front matter) is the only state. This script regenerates
   plans/CTX_JOBLIST.md   (one row per job file with a row number, ordered by row)
-  plans/context/STATS.csv (one row per review: block, all 19 columns)
+  plans/context/STATS.csv (one row per review: block with effective yes/no, all 19 columns;
+  the block counts wherever it sits — front matter, body, inline {..}, or review: effective: —
+  FIXR-STATS-2237: fm-only parsing dropped 81 blocks, so STATS drifted below the review count)
 so the dashboard keeps working until the Space collector reads jobstats.py --json.
 Nobody edits those two files by hand any more.
   --check  : compare with the current files, print differences, write nothing
@@ -39,6 +41,66 @@ def parse(path):
             sub = None
     return fm, (m.group(2) if m else t)
 
+def _clean(v):
+    return str(v).strip().strip(',').strip().replace('\\', '').strip('"\'').strip()
+
+def _eff(v):
+    w = _clean(v).lower().split()
+    return {'yes': 'yes', 'no': 'no', 'true': 'yes', 'false': 'no'}.get(w[0]) if w else None
+
+def _inline(inner):
+    d, parts, cur, q, depth = {}, [], '', None, 0
+    for ch in inner:
+        if q:
+            cur += ch
+            if ch == q: q = None
+        elif ch in '"\'': q = ch; cur += ch
+        elif ch in '[{': depth += 1; cur += ch
+        elif ch in ']}': depth -= 1; cur += ch
+        elif ch == ',' and depth == 0: parts.append(cur); cur = ''
+        else: cur += ch
+    if cur.strip(): parts.append(cur)
+    for part in parts:
+        k, sep, v = part.partition(':')
+        if not sep: continue
+        v = v.strip()
+        if v.startswith('['):  # wrong: [] / ["a", "b"] counts as its length downstream
+            d[_clean(k)] = re.findall(r'"[^"]*"|\'[^\']*\'', v) or ([v] if v.strip('[] ').strip() else [])
+        else: d[_clean(k)] = _clean(v)
+    return d
+
+def review_block(text):
+    """Last structured review verdict in the file, wherever it was written.
+    Forms seen in jobs/ctx: indented block under `review:` in front matter OR body
+    (60 files), inline `review: {..effective: yes..}` (21), `review: effective: yes`
+    (19), effective true / \\"yes\\" (5). Prose `## REVIEW` sections and shorthand
+    `review: yes` / top-level `effective:` are not blocks and stay out of STATS."""
+    blocks, lines = [], text.splitlines()
+    for i, l in enumerate(lines):
+        if re.match(r'^review:\s*$', l):
+            d, sub = {}, None
+            for l2 in lines[i + 1:]:
+                if not l2.strip(): continue
+                if l2[0] not in ' \t': break
+                ls = l2.strip()
+                if ls.startswith('- ') and sub is not None:
+                    if isinstance(d.get(sub), list): d[sub].append(_clean(ls[2:]))
+                    continue
+                k, sep, v = ls.partition(':')
+                if not sep: continue
+                if v.strip() == '': d[_clean(k)] = []; sub = _clean(k)
+                else: d[_clean(k)] = _clean(v); sub = None
+            if _eff(d.get('effective', '')): d['effective'] = _eff(d['effective']); blocks.append(d)
+            continue
+        m = re.match(r'^review:\s*\{(.*)\}\s*$', l)
+        if m:
+            d = _inline(m.group(1))
+            if _eff(d.get('effective', '')): d['effective'] = _eff(d['effective']); blocks.append(d)
+            continue
+        m = re.match(r'^review:\s*effective:\s*(\S+)', l)
+        if m and _eff(m.group(1)): blocks.append({'effective': _eff(m.group(1))})
+    return blocks[-1] if blocks else None
+
 def state_text(fm, body):
     note = next((l.strip() for l in body.splitlines() if l.strip()), '')
     st = fm.get('status', 'pending')
@@ -51,22 +113,22 @@ def state_text(fm, body):
     return f"{want} {hhmm} {fm.get('id', '')}".replace('  ', ' ').strip()
 
 def build():
-    jobs = [parse(p) + (os.path.basename(p),) for p in sorted(glob.glob(D + '*.md'))]
+    jobs = [parse(p) + (os.path.basename(p), open(p, errors='replace').read()) for p in sorted(glob.glob(D + '*.md'))]
     rows, stats = [], []
-    for fm, body, name in jobs:
+    for fm, body, name, text in jobs:
         if fm.get('row', 'none') not in ('', 'none'):
             if fm['row'].isdigit():
                 rows.append((int(fm['row']), f"| {fm['row'].zfill(4)} | {fm.get('beat', '')} | {fm.get('family', '')} | {state_text(fm, body)} |"))
             else:  # one malformed row must not crash the views (23:37: row=REVIEW-CTX-AUD-B108 froze STATS 53 min)
                 print(f"WARN non-numeric row {fm['row']!r} in {name} (id={fm.get('id','')}) — skipped from joblist, fix front matter")
-        r = fm.get('review')
-        if isinstance(r, dict) and r.get('effective'):
+        r = review_block(text)
+        if r:
             s = {k: (len(v) if isinstance(v, list) else v) for k, v in ((k, r.get(k, '')) for k in COLS)}
             s['job'] = r.get('job') or fm.get('id', '')
             _ok = r.get('verified_ok', r.get('ok', '')); s['verified_ok'] = len(_ok) if isinstance(_ok, list) else _ok
             _wr = r.get('verified_wrong', r.get('wrong', '')); s['verified_wrong'] = len(_wr) if isinstance(_wr, list) else _wr
             s['beat'] = s['beat'] or fm.get('beat', ''); s['pass'] = s['pass'] or fm.get('family', '')
-            stats.append(s)
+            stats.append({k: str(v) for k, v in s.items()})  # list lengths are ints; CSV round-trip is str, key compare must match
     rows.sort()
     head = ('# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py '
             f"({datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M')} UTC). Do not edit; edit the job file.\n"
@@ -84,7 +146,7 @@ def main():
     # --import-stats) is removed: it reset newer job files from stale list lines (HH:MM compare, no date)
     # and re-attached placeholder STATS rows. The views are generated FROM the files, never back into them.
     jl, sc, rows, stats = build()
-    old_rows = set(l.strip() for l in open(P + 'CTX_JOBLIST.md') if re.match(r'^\|\s*\d{3,4}\s*\|', l))
+    old_rows = set(l.strip() for l in open(P + 'CTX_JOBLIST.md') if re.match(r'^\|\s*\d+\s*\|', l))  # rows passed 9999; \d{3,4} undercounted old joblist
     old_stats = [dict(r) for r in csv.DictReader(open(P + 'context/STATS.csv'))]
     key = lambda s: (s['job'], s['effective'], s['verified_ok'], s['verified_wrong'], s['minutes'])
     so, sn = sorted(map(key, old_stats)), sorted(map(key, stats))
@@ -99,28 +161,17 @@ def main():
         if 'provisional' in str(r.get('reviewer', '')).lower(): return True  # SWEEP-0135-C removed provisional blocks; never resurrect
         return z(r.get('minutes')) and z(r.get('verified_ok')) and z(r.get('verified_wrong')) and z(r.get('new_items'))
     _phjobs = {r['job'] for r in old_stats if _ph(r)}
-    lost = [k for k in so if k[0] not in {n[0] for n in sn} and k[0] not in _phjobs]
+    _norm = lambda j: str(j).strip().strip('"\'').replace('>', '-')  # renamed id (B108>B109 -> B108-B109) is not a lost review
+    lost = [k for k in so if _norm(k[0]) not in {_norm(n[0]) for n in sn} and k[0] not in _phjobs]
     if _phjobs - {n[0] for n in sn}: print('dropping placeholder STATS rows:', sorted(_phjobs - {n[0] for n in sn})[:10])
     if lost or len(rows) < len(old_rows):
         print('REFUSING to write: STATS rows would be lost or job rows lost; fix job files first', lost[:5]); sys.exit(1)
     os.makedirs(BACK, exist_ok=True); ts = datetime.datetime.now().strftime('%H%M%S')
     shutil.copy(P + 'CTX_JOBLIST.md', f'{BACK}CTX_JOBLIST-{ts}.md'); shutil.copy(P + 'context/STATS.csv', f'{BACK}STATS-{ts}.csv')
     open(P + 'CTX_JOBLIST.md', 'w').write(jl); open(P + 'context/STATS.csv', 'w').write(sc)
-    # keep each file's body note equal to its view line, so the bridge never mistakes a stale
-    # view line for a newer state (front matter always wins)
-    for path in glob.glob(D + '*.md'):
-        t = open(path).read(); m = re.match(r'^(---\n.*?\n---\n?)(.*)$', t, re.S)
-        if not m: continue
-        fm, body = parse(path); line = state_text(fm, body)
-        lines = body.splitlines(); i = next((k for k, l in enumerate(lines) if l.strip()), None)
-        if i is None: open(path, 'w').write(m.group(1) + f'\n{line}\n'); continue
-        if lines[i].strip() == line: continue
-        # replace ONLY a status-note first line; a body that starts with an objective keeps it and gets the note prepended
-        if re.match(r'^(done|done-partial|done-skip|duplicate-done|RUNNING|claimed|pending|deferred|skip-\S+)\b', lines[i].strip()):
-            lines[i] = line
-        else:
-            lines = [line, ''] + lines
-        open(path, 'w').write(m.group(1) + '\n' + '\n'.join(lines).lstrip('\n') + '\n')
+    # FIXR-STATS-2237: no body-note rewrite loop. The views are generated FROM the job
+    # files, never back into them (FIX-OVERWRITE-0151 above); the old loop rewrote the
+    # first body line of hundreds of job files on every regeneration (attribution sweep).
     print('wrote both views')
 
 if __name__ == '__main__':
