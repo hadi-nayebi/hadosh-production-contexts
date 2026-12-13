@@ -87,6 +87,7 @@ def _place_all(img, balloons, keepout, S, iw, ih, placed, ban, pad=5):
                         fb = (xx / iw, yy / ih, (xx + w) / iw, (yy + h) / ih)
                         if any(Lt.overlap(fb, k) for k in keepout): continue
                         if bi == 0 and any(Lt.overlap((xx, yy, xx + w, yy + h), k) for k in ban): continue
+                        if bi == 0 and any(Lt.overlap(fb, k) for k in COMIC.get('ban1', [])): continue  # v4: per-panel zone balloon 1 may not use (reading order: first half on the left)
                         if any(Lt.overlap((xx - 14, yy - 14, xx + w + 14, yy + h + 14), q[2]) for q in placed): continue
                         if bi and placed and not COMIC.get('free_order') and not (yy >= placed[0][1] + 0.02 * ih or (xx >= placed[0][2][2] + 20 and yy >= placed[0][1] - 0.02 * ih)): continue  # reading order (fresh check v3): 2nd starts lower than the 1st, or level and to its right  # reading order: 2nd right of (not above) or below the 1st
                         best = (xx, yy, (xx, yy, xx + w, yy + h), L); break
@@ -124,7 +125,7 @@ GT = lambda p: p.get('occ_path') or os.path.join(H, 'groundtruth', 'v1', f"p{p.g
 def panel_at(pg, d, p, x, yv):
     im = Image.open(os.path.join(fr, p['img'])).convert('RGB').resize((pw, ph))
     COMIC['path'] = os.path.join(fr, p['img'])
-    COMIC['free_order'] = p.get('free_order', False); COMIC['new'] = p.get('visual') == 'new'
+    COMIC['free_order'] = p.get('free_order', False); COMIC['ban1'] = p.get('ban1', []); COMIC['new'] = p.get('visual') == 'new'
     base = im.copy(); tries = [p['balloons']]
     if len(p['balloons']) == 2 and p['words'] <= 20: tries.append([' '.join(p['balloons'])])
     if len(p['balloons']) == 1:  # LETTERING_STANDARD linked balloons: split one long sentence at a comma / middle, joined by "…"

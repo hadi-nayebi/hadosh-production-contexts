@@ -1,0 +1,4 @@
+# CTX-W-B035 report (row 0035, 2026-12-13 02:08 EST)
+Neighbours read first: B034 (held tray, pair highlight persists into B035) and B036 (camera drop / grid lift hinge). Sources: plans/context/INTAKE_MAP.md, plans/context/SOURCE_MAP.md:12 (B032-B035 glaze/spatial authority), assets-intake/INTAKE.md:134-135, assets-intake/glaze/scene/scene.py:63,157, assets-intake/glaze/checkpoint.json:6-12, assets-intake/glaze/spatial.py:9, assets-intake/glaze/production-notes.md:5,7.
+Wrote 4 PROPOSED rows in plans/context/B035.md (workspace.voice_files, workspace.glaze_objects, workspace.comparison_timing, workspace.camera_hold), each `- **field**: text — src: file:line — ARC-3 — pass: CTX-W-B035 — maturity: raw`, plus 1 OPEN GAPS line (glaze Beat-35 camera numbering vs our static B035 / B036 drop, with src).
+grep -c 'pass: CTX-W-B035' plans/context/B035.md: before 0, after 5 (4 PROPOSED + 1 GAPS). No JSON/assets/live/GitHub writes. json_writes=0.

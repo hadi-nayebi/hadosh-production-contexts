@@ -86,13 +86,17 @@ for nm in sys.argv[3:]:
     ring = ndimage.binary_dilation(big, iterations=7)
     rf = np.asarray(Image.fromarray((ring * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(1.5)), float)[..., None] / 255
     o2 = o2 * (1 - rf) + fa * rf
-    huge = np.isin(lab, np.where(szo > 1500)[0] + 1); huge = ndimage.binary_fill_holes(huge)
+    sl = ndimage.find_objects(lab)
+    keep = [i + 1 for i in range(nl) if szo[i] > 1500 and min(sl[i][0].stop - sl[i][0].start, sl[i][1].stop - sl[i][1].start) >= 30]  # no letters
+    huge = np.isin(lab, keep); huge = ndimage.binary_fill_holes(huge)
     edge = huge & ~ndimage.binary_erosion(huge, iterations=2)
+    core = np.zeros(edge.shape, bool); tx0, ty0, tx1, ty1 = TRAYS.get(nm, TRAY); core[ty0 + 6:ty1 - 6, tx0 + 6:tx1 - 6] = True
+    edge &= core      # recheck4: never ink the tray box itself (solid rectangle across the rounded rim)
     o2 = np.where(edge[..., None], fa * 0.45, o2)
     print(f'  {nm}: objects raw {int((szo > 300).sum())}, inked {int((szo > 1500).sum())}')
     res = Image.fromarray(o2.clip(0, 255).astype('uint8')); dr = ImageDraw.Draw(res)
     L = np.asarray(fr.convert('L'), float)
-    for (a, b, c, e) in LABEL.get(nm, []):          # re-ink the patched label's outline like every other comic label
+    for (a, b, c, e) in []:          # recheck4: tilted tags got a floating flat outline; objects are now ink-traced instead. re-ink the patched label's outline like every other comic label
         ys, xs = np.where(L[b:e, a:c] > 200)
         if len(xs) > 50:
             bb = (a + xs.min() - 1, b + ys.min() - 1, a + xs.max() + 1, b + ys.max() + 1); dr.rounded_rectangle(bb, 7, outline=(58, 44, 30), width=2)

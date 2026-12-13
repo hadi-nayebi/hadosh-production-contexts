@@ -1,0 +1,92 @@
+[
+ {
+  "job_id": "CTX-W-B034",
+  "author": "ravi",
+  "files": [
+   "context/B034.md",
+   "context/reports/CTX-W-B034.md",
+   "jobs/ctx/0034.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B034.md": [
+    32538,
+    34556
+   ],
+   "CTX-W-B034.md": [
+    0,
+    1229
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B034 workspace PROPOSED rows + gap",
+  "enqueued_at": 1797145808.9360433
+ },
+ {
+  "job_id": "CTX-W-B035",
+  "author": "ravi",
+  "files": [
+   "context/B035.md",
+   "context/reports/CTX-W-B035.md",
+   "jobs/ctx/0035.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B035.md": [
+    32114,
+    34309
+   ],
+   "CTX-W-B035.md": [
+    0,
+    954
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B035 workspace PROPOSED rows + gap",
+  "enqueued_at": 1797145851.0430398
+ },
+ {
+  "job_id": "SYNC-MERGE-0212",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0029.md",
+   "jobs/ctx/0125.md",
+   "jobs/ctx/0141.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0212",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/felt_v3.py",
+   "context/units/unit-02/fresh_recheck4_v3.md",
+   "context/units/unit-04/build_pdf_u04_v4.py",
+   "context/units/unit-04/desc_v4.json"
+  ],
+  "lines_added": 110,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "fresh_recheck4_v3.md": [
+    0,
+    8938
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
