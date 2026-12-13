@@ -66,7 +66,7 @@ def build(plans_dir, beats_panel=None):
         if fm.get("parked_reason") == "PIPELINE_V2" and fm.get("status") == "parked":
             parked += 1
         jid, status = fm.get("id", ""), fm.get("status", "")
-        m = re.match(r"REF-U(\d\d)$", jid)
+        m = re.match(r"REF-U(\d\d)(?:-|$)", jid)  # v121: redo rows REF-U02-0843/REF-U03-R were invisible
         if m and 1 <= int(m.group(1)) <= 14:
             per[int(m.group(1))]["REF"].append((jid, status)); continue
         m = re.match(r"TX-U(\d\d)-LOCK$", jid)
@@ -100,19 +100,32 @@ def build(plans_dir, beats_panel=None):
                 pass
             ref["ref_md_line1"] = (ref_line1 or "")[:200] or None
             mm = re.search(r"lines\s+(\d+).*?ok\s+(\d+)", ref_line1 or "")
-            kv = dict(re.findall(r"(?<![\w-])(rows|mismatches|gaps_closed|status)=([\w.-]+)", ref_line1 or ""))  # v117 mismatch_rows= must not overwrite rows=
+            kv = dict(re.findall(r"(?<![\w-])(rows|ok|mismatches|mismatch_rows|missing_rows|gaps_closed|status)=([\w.-]+)", ref_line1 or ""))  # v117 mismatch_rows= must not overwrite rows=; v121 ok= is the REF numerator (U02/U03 ok=0 read done-unreviewed, pct null)
+            # v121: REF done/total are REF.md ok/rows, never the job-row
+            # count (U04-U12 read pct0 beside done1/1); job rows apart.
+            ref["job_done"], ref["job_total"] = ref.get("done"), ref.get("total")
             if mm and int(mm.group(1)):
-                ref["pct"] = round(100.0 * int(mm.group(2)) / int(mm.group(1)))
-                ref["stage"] = "REF.md %s/%s ok" % (mm.group(2), mm.group(1))
+                ref["done"], ref["total"] = int(mm.group(2)), int(mm.group(1))
+                ref["pct"] = round(100.0 * ref["done"] / ref["total"])
+                ref["stage"] = "REF ok %s/%s" % (mm.group(2), mm.group(1))
+                ref["ref_rows"], ref["ref_ok"] = ref["total"], ref["done"]
             elif kv.get("rows", "").isdigit() and int(kv["rows"]):
-                # v117: REF-U02 line1 is key=value (rows=13 mismatches=8
-                # status=not_done); the lines/ok regex read it pending 0%.
                 _rows = int(kv["rows"])
-                _mis = int(kv["mismatches"]) if kv.get("mismatches", "").isdigit() else None
-                # mismatches=unknown (REF-U03) is unknown, never 0/guessed
-                ref["pct"] = round(100.0 * max(0, _rows - _mis) / _rows) if _mis is not None else None
-                ref["stage"] = ("%d mismatches" % _mis) if _mis else ("REF " + kv["status"].replace("_", " ") if kv.get("status") else "REF.md ok")
+                _mis = int(kv["mismatches"]) if kv.get("mismatches", "").isdigit() else (int(kv["mismatch_rows"]) if kv.get("mismatch_rows", "").isdigit() else None)
+                if kv.get("ok", "").isdigit():
+                    _ok = int(kv["ok"])
+                    ref["done"], ref["total"] = _ok, _rows
+                    ref["pct"] = round(100.0 * _ok / _rows)
+                    ref["stage"] = "REF ok %d/%d" % (_ok, _rows)
+                    ref["ref_ok"] = _ok
+                else:
+                    # mismatches=unknown is unknown, never 0/guessed
+                    ref["pct"] = round(100.0 * max(0, _rows - _mis) / _rows) if _mis is not None else None
+                    if _mis is not None: ref["done"], ref["total"] = max(0, _rows - _mis), _rows
+                    ref["stage"] = ("%d mismatches" % _mis) if _mis else ("REF " + kv["status"].replace("_", " ") if kv.get("status") else "REF built")
                 ref["ref_rows"], ref["ref_mismatches"] = _rows, _mis
+                if kv.get("missing_rows", "").isdigit():
+                    ref["ref_missing_rows"] = int(kv["missing_rows"])
         else:
             ref["ref_md_line1"] = None
         updf = _stage(per[n]["UPDF"])
@@ -138,5 +151,5 @@ def build(plans_dir, beats_panel=None):
         "hinge_parts": hinge,
         "parked_pipeline_v2": parked,
         "source": "plans/jobs/ctx/*.md front matter (REF-U/TX-U-LOCK/UPDF-MATCH-U/ASSET-U/UPDF-APPLY-U) + units/unit-NN/REF.md line 1; beats from unitmap panel",
-        "note": "stage % = done rows / live stage rows (duplicate/superseded/skipped excluded from denominator, counted in excluded_dead; rows capped at 6, rows_total/rows_shown name the cap); REF % = ok rows / rows from REF.md line 1 (lines/ok or rows=/mismatches= key=value) once built); 'no row' = no job row exists yet, not 0% progress; parked PIPELINE_V2 counted apart",
+        "note": "stage % = done rows / live stage rows (duplicate/superseded/skipped excluded from denominator, counted in excluded_dead; rows capped at 6, rows_total/rows_shown name the cap); REF done/total/% = ok/rows from REF.md line 1 (lines/ok or rows=/ok= key=value; job-row count apart as job_done/job_total; redo rows REF-U02-0843/REF-U03-R counted); 'no row' = no job row exists yet, not 0% progress; parked PIPELINE_V2 counted apart",
     }
