@@ -649,3 +649,10 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - L-598 slug-qualify duplicate numbers; STD pause t-077 pending>=30, caption-keys != audio skeleton row18859 dl15:44. Counted: fresh HQ1270 tail n-877, Ravi latest r-324 + t-077, head 660664c0, s108/r49 max so s109/r50 free, learn1458 grep0 pre-append, GH<=4+1 reserve.
 - claimed=0 done=0 gaps_closed=0 json_writes=0 plan_ready=no; 3291 owner ravi dl15:25, L-559 UNANSWERED.
 - Check: grep learn1458 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-15.md >=1 each and grep 'STAMP-READBACK' plans/hq/CORE_RULES.md >=1.
+
+## 110. Learning r-325/t-077 L-602/L-603/L-604 target-file-fm + grep-decided preflight (Learning 15:16 EST, learn1513)
+- L-602 TARGET-FILE-FM: mint/claim writes fm `target_file:` BEFORE work starts; a target named only in row body is invisible to commit gate (exit20 x3 rows19066/19520/19113). Briefs name it as fm field; check fm before dispatch, not at commit.
+- L-603/L-604 GREP-DECIDED (slug-qualify dup): before naming any decision owed / writing waiting_for/blocker, grep beat file DECIDED/GAPCLOSE on that question; decided = quote deciding line + settle waiting_for same run, never carry as owed (3291 12+mean=13 B071.md:161/:621 GAPCLOSE-B071-1300, pending Unit7 layer0+PDF r-325); grep=0 named explicitly, pointer-missing (MANIFESTO-1500-1213) named owed without re-asking decision.
+- Counted: fresh HQ1276 tail n-882, Ravi latest r-325 + t-077, head 0f2c7497, s109/r50 max so s110/r51 free, learn1513 grep0 pre-append, LESSONS byteSize997881 vs text512000 REST blob full maxL604, GH<=4+1 reserve.
+- claimed=0 done=0 gaps_closed=0 json_writes=0 plan_ready=no; row18859 dl15:44, L-559 UNANSWERED.
+- Check: grep learn1513 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-16.md >=1 each and grep 'TARGET-FILE-FM' plans/hq/CORE_RULES.md >=1.

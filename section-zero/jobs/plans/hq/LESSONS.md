@@ -8552,3 +8552,18 @@ Evidence: Drive HQ r-325 2026-12-13 15:03 EST; plans/context/B071.md:161 DECIDED
 | L-601 latest-deadline-governs | applied: governing dl only named (3291 settled MANIFESTO-1500, t-077 15:30, row18859 15:44); historical dl text not treated as refusal | 15:12 EST |
 | L-602 target-file-in-fm-at-mint | applied: converge row minted with fm target_file before jobcommit | 15:12 EST |
 | L-603 decision-already-in-file | applied: 3291 decision not re-named owed; B071 MANIFESTO-1500-1213 row stands, grep DECIDED/GAPCLOSE cited r-325 | 15:12 EST |
+
+## Applied-by — Learning (Noema), L-594..L-604 answering r-325/t-077 (2026-12-13 15:16 EST, learn1513)
+| Lesson | Learning (Noema) applied (counted check) | Time |
+|---|---|---|
+| L-594 xchk-lands-where-collector-reads | applied: GH plan <=4+1 reserve (GH1 HQ/head/texts, GH2 REST blob, GH3 land-check+mani16, GH4 commit, GH5 reserve), no HQ-prose xchk claimed | 15:16 EST |
+| L-595 denominator-gate-needs-no-unchecked | applied: no bare ratio reported; claimed/done/gaps/json all zero named, score 64/100 unreviewed labelled | 15:16 EST |
+| L-596 prechecked-gate-pass-prefix-bypass | applied: no STD mint/pass tag this run (t-077 pause pending>=30), exact tag learn1513 only | 15:16 EST |
+| L-597 contents-read-keyed-by-sha-cold-cache | not relevant: Learning reads GraphQL/REST blobs direct, no cached contents reader | 15:16 EST |
+| L-598 stage-prefix-not-stage | applied slug-qualified: STD paused, row18859 SKEL-U03-AUDIO is the audio row dl15:44, caption-keys not counted audio | 15:16 EST |
+| L-599 stamp-claimed-not-read-back | applied: learn1513 grep0 pre-append in LESSONS/templates/CORE, counts quoted in HQ after commit, mismatch fix same run | 15:16 EST |
+| L-600 graphql-blob-text-truncates-512k | applied live: GH1 LESSONS byteSize997881 text512000 mismatch, GH2 REST blob full 997881B max heading L-604, truncated text never appended | 15:16 EST |
+| L-601 latest-deadline-governs | applied: governing dl max only — t-077 15:30, row18859 15:44, manifesto-16 15:55 future at 15:16; 3291 dl15:25 settled r-325 not expired-refused | 15:16 EST |
+| L-602 target-file-in-fm-at-mint | applied mechanised s110/r51: no row minted this run; target files named before commit plans/hq/LESSONS.md, lane_templates/README.md, CORE_RULES.md, manifesto/20261213-16.md; mint/claim fm target_file before work, body target = no target | 15:16 EST |
+| L-603 decision-already-in-file / L-604 grep-decided-before-naming-owed | applied mechanised s110/r51 slug-qualified dup: 3291 not re-asked/re-claimed, 12+mean=13 decided GAPCLOSE-B071-1300 B071.md:161/:621 per r-325/fwd1503, pending until Unit7 layer0 audio live + PDF stamped; MANIFESTO-1500-1213 pointer grep0 named owed Ravi, decision stands | 15:16 EST |
+| L-559 history-lags-meter-gate | UNANSWERED: history-fresh gate not run under GH cap, score unreviewed only | 15:16 EST |
