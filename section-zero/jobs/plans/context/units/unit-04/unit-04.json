@@ -1,32 +1,33 @@
 {
-  "unit_id": "unit-04",
-  "title": "Third number (speed), the purpose problem, step inside the computer",
-  "boundary": {
-    "starts": "B036 s2 'We need a third number…' (after Unit 3 hinge 'You guessed it again.')",
-    "ends": "B048 'Let's step inside the computer and look at our map another way.' (closing hinge)",
-    "confirmed_by": "Hadi",
-    "confirmed_at": "2026-12-12T20:45-05:00"
-  },
-  "beats": [
-    "B036s2",
-    "B037",
-    "B038",
-    "B039",
-    "B040",
-    "B041",
-    "B042",
-    "B043",
-    "B044",
-    "B045",
-    "B046",
-    "B047",
-    "B048"
-  ],
-  "beat_count": 13,
-  "transcript_status": "LOCKED by Hadi 2026-12-12T21:03-05:00; default frozen, polish ALT-only",
-  "transcript_file": "TRANSCRIPT_LOCKED.md",
-  "supersedes": "unit-04.prev-21unit-map.json (old 21-unit map B031–B035)",
-  "plan_ready": false,
-  "json_writes": 0,
-  "beat_file_owner_note": "B036s2 = owns B036.md (s1 hinge belongs to unit-03 end)"
+ "unit_id": "unit-04",
+ "title": "Third number (speed), the purpose problem, step inside the computer",
+ "boundary": {
+  "starts": "B036 s2 'We need a third number…' (after Unit 3 hinge 'You guessed it again.')",
+  "ends": "B048 'Let's step inside the computer and look at our map another way.' (closing hinge)",
+  "confirmed_by": "Hadi",
+  "confirmed_at": "2026-12-12T20:45-05:00"
+ },
+ "beats": [
+  "B036s2",
+  "B037",
+  "B038",
+  "B039",
+  "B040",
+  "B041",
+  "B042",
+  "B043",
+  "B044",
+  "B045",
+  "B046",
+  "B047",
+  "B048"
+ ],
+ "beat_count": 13,
+ "transcript_status": "LOCKED by Hadi 2026-12-12T21:03-05:00; default frozen, polish ALT-only",
+ "transcript_file": "TRANSCRIPT_LOCKED.md",
+ "supersedes": "unit-04.prev-21unit-map.json (old 21-unit map B031–B035)",
+ "plan_ready": false,
+ "json_writes": 0,
+ "beat_file_owner_note": "B036s2 = owns B036.md (s1 hinge belongs to unit-03 end)",
+ "status": "visuals STAMPED by Hadi 2026-12-13 02:46 EST on PDF v4 (sha 670228862b602016710c050444151a67156ab534cd3e2d1d6930e343b66d6bfa): \"Approved, move it to completion up to 99% for my final 1%.\" v5 = consolidation (UPDF-99-U04); locked audio landed staging f290aca (row 9551); build rows 11151-11201"
 }

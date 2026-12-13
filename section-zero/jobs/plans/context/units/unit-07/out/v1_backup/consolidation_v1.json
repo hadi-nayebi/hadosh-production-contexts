@@ -1,0 +1,91 @@
+{
+ "unit": "unit-07",
+ "version": "v1",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Frames from our own player",
+   "weight": 15,
+   "done": 0.9,
+   "evidence": "staging player (work/u04-staging; fragments b066-071/b072-075a/b076-080/b081-082d blob-exact to muse/sz-next fc7667ab; root differs, Unit 7 picture unchanged but root unproven): film panels [1, 2, 6] rendered via capture2 --only through render_slot (nocap scratch = only skel-cap-* nodes removed). Staging has a picture only for B066-B068; every other beat is black/void on staging, so 17 panels are NEW VISUALS (P9-P15 composed on our own Unit 6 B064 frame)"
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "balloons code-lettered from TRANSCRIPT_LOCKED.md (Hadi 2026-12-13 01:00): 13 beats, 20 panels, every locked word exactly once (asserted in panels_u07.py), max 2 balloons, max 17 words per balloon, Unit 1 lettering module"
+  },
+  {
+   "id": "fresh_check",
+   "label": "Panels vs frames/transcript: 0 content, 0 look issues",
+   "weight": 14,
+   "done": 1.0,
+   "evidence": "fresh_check: fresh_check_v1.md, 3 rounds, own independent pass (could not spawn a fresh subagent at depth 2/2): latest verdict CONFIRMED 20/20 (3 film + 17 NEW VISUAL), OFF 0, MISSING 0; round 1 OFF P8/P9/P16/P17 redone and rechecked"
+  },
+  {
+   "id": "description",
+   "label": "Every line: time + what moves",
+   "weight": 15,
+   "done": 0.85,
+   "evidence": "desc_v1.json: 20 panels, moves 20/20 (film from frames + node whys; NEW VISUAL with \"film today\" on every new panel), one sourced PROPOSED per beat; times are PROPOSED slots (5.0 syl/s), not real take times: no take of the locked lines exists"
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 0.5,
+   "evidence": "clock_v1.json + CLOCK_TABLE.md: proposed back-to-back slots 433.12-502.62 s beside the staging windows of the old takes; no staging window exists yet for the locked order (B067/B068.1 none) until row 10628 lands and the fragments are re-timed"
+  },
+  {
+   "id": "comic",
+   "label": "Comic-style restyle tested + applied",
+   "weight": 15,
+   "done": 0.95,
+   "evidence": "19/20 panels comic-restyled (template T, PROMPTS.md) from their own frame or NEW VISUAL base; every word label / prop box restored pixel-exact from the panel's own base (grade_v1_u07.py RESTORE)"
+  },
+  {
+   "id": "collage",
+   "label": "Final pages as a real comic collage",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "4 collage pages (big key panel + 2 small + a row) = the storyboard; every comic image appears once; 4 collage pages viewed at 60 dpi in a dry build: 20 panels once each, balloons in clear areas, no grid set; captions clipped to panel width after the dry check"
+  },
+  {
+   "id": "noema",
+   "label": "Noema cross-check / description",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "units/unit-07/desc_noema_v1.json does not exist: no credit"
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "Hadi 2026-12-13 01:00 EST: TRANSCRIPT_LOCKED.md (A5, flipped order)"
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Hadi's last 1%"
+  }
+ ],
+ "raw": 84.5,
+ "total": 84.5,
+ "gate": "80% gate: 20/20 panels have an actual visual (3 staging frames + 17 NEW VISUALS); units/visual_gate.py passed (fresh_check_v1.md latest verdicts)",
+ "cap79": false,
+ "eta_final_est": "v2 after Hadi's visual stamp + row 10628 takes (est.)",
+ "cover_note": "Transcript LOCKED 01:00 \u00b7 film frames only for B066/B068 \u00b7 17 NEW VISUAL panels where staging is black/void",
+ "left": [
+  "Hadi: stamp the visual layer, above all the 17 NEW VISUAL panels (B067 pair glow, B068 third axis, B068.1 split/regroup, pull-back, material + purpose steps, families, 13 directions)",
+  "Audio: all 13 locked lines (row 10628 TX-U07-LOCK); then re-time every panel from the real takes (clock + description go to 1.0)",
+  "Data ATOM: intake home_space.py has the stone cottage at 65 m2 / 143 yr vs timber cabin 48 m2 / 75 yr; the locked line says \"same size, same age\" (panels place them together as proposed data)",
+  "Asset: stone-cottage ceramic (PROMPTS.md A0) is a proposal, not in assets/",
+  "Film gaps (not PDF gaps): B067-B082 in the locked order are not built (black/void on staging); B068 third axis not built",
+  "Noema: desc_noema_v1.json (independent description) for the cross-check",
+  "Hadi's last 1%"
+ ]
+}

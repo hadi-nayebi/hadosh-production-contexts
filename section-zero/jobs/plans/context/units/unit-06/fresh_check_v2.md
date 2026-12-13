@@ -64,3 +64,16 @@ Checked: Sun Dec 13 03:35 EST 2026 (`TZ=America/New_York date`) — fresh checke
 | P11 | Stub at the arrowhead gone, no patch | Intact, same as original art | 2, same pixels as P10 — match P13 | Leader to the houseboat arrow is correct, BUT the inner end of the OLD leader is still there: a thin grey line from the label corner (≈975,100) up-right through the letters "seb" to ≈(1005,85) (7 grey px in the label box at 1280×720; P10 has 0). Seen at normal size, the leader bends at the label corner and crosses the word. Most likely the inner end of the old leader (not compared visually against out/lettered/p11.jpg) | "Some boats carry goods." exact (B061); bottom-left, clear | OFF — old-leader remnant left inside the "houseboat" label (≈x 975–1005, y 85–100 @1280×720) crossing "seb"; paint it out like P10 |
 
 RECHECK v2d TOTAL: 1 CONFIRMED / 1 OFF
+
+## Recheck v2e (P11 label line removed)
+
+Date: 2026-12-13 03:41 EST. Fresh independent checker, no prior context.
+Inspected: out/lettered_v2/p11.jpg (1606×903, scaled to 1280×720) against p13.jpg and p10.jpg. PIL crops: label + arrows region (860–1200, 20–180) at 4×; label bottom/"seb" area (960–1020, 75–110) at 5× nearest-neighbour; arrowhead/stub area (895–960, 110–165) at 5×; autocontrast crop (880–1000, 95–170) at 5×; whole panel at 1280×720. Grey-pixel count inside the label box (920–1188, 38–100): P11 39 vs P10 40, and both are glyph anti-aliasing (the only hit in x960–1010, y≥80 is (982,81), present in both). P10 also has (970,100), which P11 doesn't.
+
+| Panel | Label box / "seb" | Leader | Arrows (Staying aboard) | Stub/patch x907–935, y120–133 | Balloon | Verdict |
+|---|---|---|---|---|---|---|
+| P11 | Clean at 5×: no grey line inside the box or through the letters; the old remnant is gone | One thin straight grey line from the label's bottom edge (≈978,101, the same start point as P10) down-left to ≈(946,146), just above-right of the houseboat tip; nothing goes to the cruise-ship arrow | 2 yellow: cruise-ship upper-left, tip ≈(905,130); houseboat lower-right, tip ≈(937,153); matches P13 | No stub or smear. No patch edge at normal or 5× view. Autocontrast shows only a barely visible dark-grey haze ≈(930–945,110–122) that can't be seen at normal contrast | "Some boats carry goods." exact, bottom-left, clear of the art | CONFIRMED |
+
+Note (not a fault): the leader starts on the label's bottom edge ~58 px right of the box's true lower-left corner (920,101). This matches the accepted P10.
+
+RECHECK v2e TOTAL: 1 CONFIRMED / 0 OFF

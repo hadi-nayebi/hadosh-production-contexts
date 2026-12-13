@@ -6,9 +6,10 @@ usage: build_pdf_u05.py <panels_dir> <out.pdf> <ver>"""
 import json, sys, os, math, textwrap
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'unit-01'))
 import lettering as Lt
+Lt.SWITCH_MAX = 0   # v2: no Kalam-Regular hand switches — they read as an italic/odd glyph on 'th'/'n' (independent check v1); LETTERING_STANDARD: no italics, switching optional (<=10%)
 from PIL import Image, ImageDraw, ImageFont
 fr, out, ver = sys.argv[1:4]
-D = json.load(open(os.path.join(H, 'desc_v1.json'))); C = json.load(open(os.path.join(H, 'consolidation_v1.json'))); P = D['panels']
+D = json.load(open(os.path.join(H, 'desc_v2.json'))); C = json.load(open(os.path.join(H, 'consolidation_v2.json'))); P = D['panels']
 W, HH = 3508, 2480; MM = W / 297
 F = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; FB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 fnt = lambda s, b=False: ImageFont.truetype(FB if b else F, s)
@@ -50,7 +51,7 @@ for b, v in D['beats'].items():
     yy += 3
 pages.append(pg)
 # storyboard
-def occupancy(frame_path, iw, ih, thr=34, grow=9, free_below=None):
+def occupancy(frame_path, iw, ih, thr=24, grow=21, free_below=None):   # v2: thr 34->24, grow 9->21 so balloons keep >=6 px from faint heads (P1 grazed an arrowhead, P9 touched the cluster)
     """content mask from OUR frame: sharp edges (tags, arrows, boats, tray rim, text) dilated; blurred still background = free."""
     import numpy as np
     from PIL import ImageFilter
@@ -162,12 +163,12 @@ for p in P: panel_at(_dummy, _dd, p, 0, 0)   # letters every panel once at story
 # uncropped 16:9 frames; balloons = the same code-placed lettering as the 2x2 pages, scaled with the panel)
 CM, CG, CT = 118, 26, 150; UW = W - 2 * CM
 CB = round((2 * (UW - CG) + CG * 16 / 9) / 3); CBH = round(CB * 9 / 16); CS = UW - CG - CB; CSH = round(CS * 9 / 16)
-CPAGES = [('B066-B068 · the homes map, cabin and cottage, a third number', [1, 2, 3, 4, 5], 3),
-          ('B068-B076 · materials split and regroup, pull back to house', [6, 7, 8, 9, 10], 8),
-          ('B076-B072 · material steps, boat purpose steps, one origin', [11, 12, 13, 14, 15], 15),
-          ('B078-B079 · size age speed, four families, the concept space', [16, 17, 18, 19, 20], 20)]
+CPAGES = [('B066-B068 · the homes map, cabin and cottage, a third number', [1, 2, 3, 4, 5], 1),   # v2: the big lead panel is always the FIRST panel of the page, top-left, so pages read in locked beat order
+          ('B068-B076 · materials split and regroup, pull back to house', [6, 7, 8, 9, 10], 6),
+          ('B076-B072 · material steps, boat purpose steps, one origin', [11, 12, 13, 14, 15], 11),
+          ('B078-B079 · size age speed, four families, the concept space', [16, 17, 18, 19, 20], 16)]
 def clayout(ns, big, k):
-    rest = [n for n in ns if n != big]; left = k % 2 == 0
+    rest = [n for n in ns if n != big]; left = True   # v2: big always left = read first
     bx = CM if left else CM + CS + CG; sx = CM + CB + CG if left else CM
     items = [(big, bx, CT, CB, CBH), (rest[0], sx, CT, CS, CSH), (rest[1], sx, CT + CSH + 64, CS, CSH)]
     row = rest[2:]; y2 = CT + CBH + CG + 40
@@ -228,5 +229,6 @@ textpage('Strengths & weaknesses (seed for A/B later; default unchanged)', items
 A = json.load(open(os.path.join(H, 'appendix_v1.json')))
 textpage('Appendix: boundary, sources, clock, conventions, score', [(a[0], a[1]) for a in A] +
          [("Score", '; '.join(f"{mark(i['done'])} {i['label']} {i['weight'] * i['done']:.1f}/{i['weight']} ({i['evidence']})" for i in C['items']) + f". Raw {C['raw']:.1f}; {C['gate']}. Total {score:.1f}%.")])
+json.dump({str(k): v for k, v in BOXES.items() if k != '_last'}, open(os.path.join(H, 'out', f'boxes_{ver}.json'), 'w'))
 pages[0].save(out, save_all=True, append_images=pages[1:], resolution=300)
 print('\n'.join(LOG)); print(len(pages), 'pages', f'score {score:.1f}')

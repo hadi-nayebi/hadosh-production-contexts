@@ -1,0 +1,63 @@
+[
+ {
+  "job_id": "UPDF-MATCH-U07",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/build_pdf_u07.py",
+   "context/units/unit-07/make_nocap_tree.sh",
+   "context/units/unit-07/panel_plan_v1.json",
+   "context/units/unit-07/panel_sources_v1.json",
+   "context/units/unit-07/render_film3.sh",
+   "context/units/unit-07/render_frames_v1.sh",
+   "context/units/unit-07/restore_boxes_v1.json"
+  ],
+  "lines_added": 136,
+  "lines_removed": 76,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "Unit 7 storyboard PDF v1: 15 pages, 20 panels (3 film frames P1/P2/P6 + 17 NEW VISUAL), visual_gate PASS, fresh check CONFIRMED 20/20, honest 84.5 (audio owed row 10628, no Noema desc, clock proposed); sha256 8f410352",
+  "enqueued_at": 1797150543.5312636
+ },
+ {
+  "job_id": "SWEEP-0344",
+  "author": "ravi",
+  "files": [
+   "context/UNITS.md",
+   "context/units/unit-04/unit-04.json",
+   "context/units/unit-06/consolidation_v2.json",
+   "context/units/unit-06/fresh_check_v2.md",
+   "context/units/unit-07/newvis_u07_v2.py",
+   "context/units/unit-07/out/v1_backup/build_pdf_u07.py",
+   "context/units/unit-07/out/v1_backup/consolidation_v1.json",
+   "context/units/unit-07/out/v1_backup/desc_v1.json",
+   "context/units/unit-07/out/v1_backup/newvis_u07.py",
+   "context/units/unit-07/out/v1_backup/panel_plan_v1.json",
+   "context/units/unit-07/out/v1_backup/panel_sources_v1.json",
+   "context/units/unit-07/out/v1_backup/restore_boxes_v1.json",
+   "context/units/unit-09/PROMPTS.md",
+   "context/units/unit-09/panels_u09.py"
+  ],
+  "lines_added": 2652,
+  "lines_removed": 33,
+  "beat_bytes": {
+   "UNITS.md": [
+    18999,
+    19106
+   ],
+   "fresh_check_v2.md": [
+    11862,
+    13575
+   ],
+   "PROMPTS.md": [
+    9830,
+    10083
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 14 drifted text files"
+ }
+]

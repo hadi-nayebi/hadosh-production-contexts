@@ -34,6 +34,12 @@ def norm(img, k):
     NORM[k] = (x0, y0, 2048 / tw)
     if k == 'n12b':  # code clean: isolated background specks in the empty top band (y<240) removed by a median filter so the two balloons fit (logged in PROMPTS.md)
         band = img.crop((0, 0, img.width, 260)).filter(ImageFilter.MedianFilter(41)); img.paste(band.crop((0, 0, img.width, 240)), (0, 0))
+    if k == 'n12b':  # calculator cues drawn BY CODE (fresh check round 2): display strip at top of the frame + 3x3 key grid bottom-right, thin orange glow line
+        d = ImageDraw.Draw(img); OR = (240, 150, 80)
+        d.rounded_rectangle([600, 340, 1450, 372], 10, outline=OR, width=4)
+        for r in range(3):
+            for c in range(3):
+                x0 = 1600 + c * 62; y0 = 950 + r * 54; d.rounded_rectangle([x0, y0, x0 + 46, y0 + 40], 6, outline=OR, width=4)
     return img
 NORM = {}
 def tagxy(k, x, y):
