@@ -56,15 +56,21 @@ def _stage(rows):
             "rows_total": len(rows), "rows_shown": min(6, len(rows)),
             "rows": [{"id": i, "status": s} for i, s in rows[:6]]}
 
-def _skel_cell(per_n):
+def _skel_cell(per_n, n=None, live_frags=None):
     cell = _stage(per_n["SKEL-U"])
     tx = per_n["TX"]
     cell["tx_rows"] = [{"id": i, "status": s} for i, s in tx]
     _txlab = (" · " + ("caption-keys " if tx[0][0].endswith("-CAPTION-KEYS") else "TX ") + tx[0][1]) if tx else ""
     cell["stage_label"] = cell["stage"] if per_n["SKEL-U"] else ("no skeleton row" + _txlab)
+    # v129: audio layer live whole film 2026-12-13 15:12 (v97 20:14.9):
+    # unit-04..14.json compartments are in the live root includes, so
+    # SKEL-U "no row" 13/14 was false for U04-U14. Live frag list decides.
+    if n and live_frags and ("unit-%02d.json" % n) in live_frags:
+        cell["stage"] = "audio live"; cell["stage_label"] = "audio live"
+        cell["pct"] = 100; cell["live_frag"] = "unit-%02d.json" % n
     return cell
 
-def build(plans_dir, beats_panel=None):
+def build(plans_dir, beats_panel=None, live_frags=None):
     ctx = os.path.join(plans_dir, "jobs", "ctx")
     per = {n: {"REF": [], "SKEL-U": [], "TX": [], "UPDF": [], "ASSET": [], "APPLY": []}
            for n in range(1, 15)}
@@ -167,7 +173,7 @@ def build(plans_dir, beats_panel=None):
             "unit": n, "label": meta.get("label", "Unit %d" % n),
             "title": meta.get("title"), "state": meta.get("state"),
             "beats": len(meta.get("beats", [])) or None,
-            "REF": ref, "SKEL-U": _skel_cell(per[n]), "TX": _stage(per[n]["TX"]),
+            "REF": ref, "SKEL-U": _skel_cell(per[n], n, live_frags), "TX": _stage(per[n]["TX"]),
             "UPDF": updf, "ASSET": _stage(per[n]["ASSET"]),
             "APPLY": _stage(per[n]["APPLY"]),
         })

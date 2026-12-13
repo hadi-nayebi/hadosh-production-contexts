@@ -47,3 +47,5 @@
 | 2026-12-13 12:49 | New: stage-column row-family gate test_v125 planted (TX-only SKEL-U cell = no row) L-579 | no stage cell done without a row of its own family, next 3 collects | 2026-12-13 13:49 EST |
 | 2026-12-13 13:44 | Verified 11:44 STATUS-vs-cron gate: NOT kept as-is — 13:34 cron busy0 was pre-refill, gate read false mismatch + ?/4; reverted cron-wins to busy+refilled v126 | workers running == STATUS busy when refilled named, next 3 collects | 2026-12-13 14:44 EST |
 | 2026-12-13 13:44 | New: pre-refill busy + zero-is-value + parked-promo dedupe gate test_v126 planted (L-588) | no ?/slots beside named refilled rows, parked promo ==1, next 3 collects | 2026-12-13 14:44 EST |
+| 2026-12-13 14:52 | Verified 13:44 pre-refill gate: kept — workers 4/4 mismatch=false collects 13:46/14:24/14:42, flag1344-1 closed | workers==STATUS next 3 collects | 2026-12-13 15:52 EST |
+| 2026-12-13 14:52 | New: stage-suffix + film-seconds-change gate test_v128 planted (CAPTION-KEYS != SKEL-U, ok= parse, tenths, age>=0) L-598 | no SKEL-U done without audio row; live_film_changed moves when film_seconds moves, next 3 collects | 2026-12-13 15:52 EST |
