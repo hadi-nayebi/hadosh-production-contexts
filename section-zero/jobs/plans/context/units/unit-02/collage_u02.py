@@ -43,6 +43,7 @@ def pages(P, fr, newp, header, fnt, LOG, Lt):
 
 def render(p, fr, w, h, Lt, LOG):
     im = Image.open(os.path.join(fr, p['img'])).convert('RGB').resize((w, h), Image.LANCZOS)
+    global CUR; CUR = p
     keep = [tuple(k) for k in p['keepout']]
     sc = min(1.0, w / 1600)
     for bnd in (0.30, 0.38, 0.46, 0.54):
@@ -58,8 +59,9 @@ def render(p, fr, w, h, Lt, LOG):
 def place_scaled(im, balloons, keep, band, sc, Lt):
     """lettering.place sizes balloons for a ~1600 px panel; for smaller collage panels letter at 1600 px scale on an
     upscaled copy, then scale back, so the letter size stays proportional to the panel (same look as the 2x2 pages)."""
-    if sc >= 1.0: return Lt.place(im, balloons, keep, band=band, maxfrac=0.80)
+    p = dict(CUR, balloons=balloons, keepout=keep)
+    if sc >= 1.0: return place_any(im, p, band, 0.80)
     w, h = im.size; big = im.resize((round(w / sc), round(h / sc)), Image.LANCZOS)
-    log, boxes = Lt.place(big, balloons, keep, band=band, maxfrac=0.80)
+    log, boxes = place_any(big, p, band, 0.80)
     im.paste(big.resize((w, h), Image.LANCZOS))
     return log, [tuple(round(v * sc) for v in b) for b in boxes]

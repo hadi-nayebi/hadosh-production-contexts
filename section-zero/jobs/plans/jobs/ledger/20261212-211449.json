@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "TLDR-2102",
+  "author": "ravi",
+  "files": [
+   "context/B025.md",
+   "context/B027.md",
+   "context/B028.md",
+   "context/reports/TLDR-2102.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/9561.md",
+   "jobs/ctx/9571.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B025.md": [
+    21054,
+    21883
+   ],
+   "B027.md": [
+    22915,
+    23708
+   ],
+   "B028.md": [
+    26221,
+    27351
+   ],
+   "TLDR-2102.md": [
+    0,
+    572
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B025+B027+B028 plan-ready via Unit3 groundtruth frames",
+  "enqueued_at": 1797127892.6655312
+ },
+ {
+  "job_id": "SWEEP-2114",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/collage_u02.py",
+   "context/units/unit-02/desc_v2.json",
+   "context/units/unit-02/make_desc_v2.py",
+   "context/units/unit-03/comic_v1/media-generation-u03-p19-v1-1797127820.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p20-v1-1797127820.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p21-v1-1797127831.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p24-v1-1797127818.json",
+   "hq/HQ.json"
+  ],
+  "lines_added": 52,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]
