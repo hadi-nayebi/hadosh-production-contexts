@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U04-B044",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U04-B044.md",
+   "jobs/ctx/11161.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-APPLY-U04-B044.md": [
+    0,
+    1462
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed P13 home cue+orbit enqueued spool 1797190341145",
+  "enqueued_at": 1797190403.2150478
+ },
+ {
+  "job_id": "CAPTION-HOLD-B052-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/CAPTION-HOLD-B052-1.md",
+   "jobs/ctx/18812.md"
+  ],
+  "lines_added": 68,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "CAPTION-HOLD-B052-1.md": [
+    0,
+    5267
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "blocked pending: audio base not settled/no staging base, ready word timings in report",
+  "enqueued_at": 1797190518.895796
+ },
+ {
+  "job_id": "SWEEP-1438",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/render_v3/log_r12.txt"
+  ],
+  "lines_added": 66,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
