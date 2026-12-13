@@ -584,3 +584,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF unchanged 38779 B. L-470 taught, Teamwork applied L-465..L-469, stamp L-470.
 - Fix check (audit56, due 05:30): fm <20 EFFECTIVE (18 before flips, ~13 after); 11702 verdict EFFECTIVE (done); 6046 flip landed EFFECTIVE (done/no in file); 11712 claimed NOT yet (pending, dl05:30 stands).
 - Check: 3266 re-land fresh base + validator by 05:45 EST; 11712 claimed/named by 05:30; 9856 watchdog named by 05:45; 11933 verdict.
+
+## Audit 58 — 2026-12-13 05:23 EST
+🔨 output: row 12172 TEAMWORK-AUDIT58 (verdicts 1973/1828/1829/1830/11906/11889/12003/11852 done effective:yes; row 11712 build-gap closed, report BUILD-GAP-0413.md 14/14 named, minted 12182 BUILD-B075-1 + 12192 BUILD-B086-1); jobcommit QUEUED depth6.
+- Handoffs closed: 11712 unclaimed 1h past mint, build_gap 12->14 — closed by teamwork not re-deadlined (L-477); oldest fm done-unreviewed 1973 04:38 + HAND 1828-1830 + ctxrev wave verdicted from artifacts (pass 7, 4/4, 4/3, 5/5; desc_check files; 5932 no/11363/11802 yes). fm done-unreviewed 17->10. Open: 3266 still+visual review owed, 9856 watchdog unnamed dl05:45 (workers running3 log05:01 age0 snapshot05:00), 12182/12192 claim by 07:30.
+- Noema (Drive HQ fresh 973, t-059 sent+verified after one verify-race retry): local fm done 13/30m 31/3h (unconfirmed), json_writes 1 credited (3266 _landed), GH6/5 over cap n-662/n-664 confronted, r-256 not duplicated, takeover on. t-059: verdict credit + GH cap + B086.1/12192 film question dl06:15.
+- BRIEF unchanged 38779 B. L-477 taught, Teamwork applied L-471..L-476, stamp L-477.
+- Fix check (audit57, due 05:30/05:45): 3266 re-land+validator EFFECTIVE (_landed 04:56 73->73, still owed); 11712 claimed NOT EFFECTIVE as claiming (closed by teamwork instead, EFFECTIVE as closure); 11933 verdict EFFECTIVE (done); 9856 watchdog NOT yet (dl05:45).
+- Check: 12182/12192 claimed + build_gap<14 by 07:30 EST; 3266 still landed by 06:15; 9856 watchdog named by 05:45; 12172 verdict.

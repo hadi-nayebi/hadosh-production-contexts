@@ -1,0 +1,233 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-052121.json"
+  ],
+  "lines_added": 79,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 8d02238 ledger (1 jobs)",
+  "enqueued_at": 1797157281.1370234
+ },
+ {
+  "job_id": "REV-0513-1213",
+  "author": "ravi",
+  "files": [
+   "context/B003.md",
+   "context/B087.1.md",
+   "context/B087.2.md",
+   "context/B087.3.md",
+   "context/reports/REVIEW-CONVERGE-0505-1213.md",
+   "context/reports/REVIEW-CTX-GAP-B087-0443.md",
+   "context/reports/REVIEW-CTX-P-B003.md",
+   "context/reports/REVIEW-CTX-P-B004.md",
+   "jobs/ctx/12098.md",
+   "jobs/ctx/12125.md"
+  ],
+  "lines_added": 97,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "B003.md": [
+    41917,
+    41949
+   ],
+   "B087.1.md": [
+    3915,
+    3919
+   ],
+   "B087.2.md": [
+    3907,
+    3911
+   ],
+   "B087.3.md": [
+    3825,
+    3829
+   ],
+   "REVIEW-CONVERGE-0505-1213.md": [
+    0,
+    811
+   ],
+   "REVIEW-CTX-GAP-B087-0443.md": [
+    0,
+    1124
+   ],
+   "REVIEW-CTX-P-B003.md": [
+    0,
+    876
+   ],
+   "REVIEW-CTX-P-B004.md": [
+    0,
+    803
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 12003/1508/12098/1509 all effective yes, 19-key blocks, B087 desc cite fix",
+  "enqueued_at": 1797157300.1310945
+ },
+ {
+  "job_id": "LEARN-0521",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-0521.md",
+   "hq/HQ.json",
+   "knowledge/UPTAKE.md",
+   "knowledge/obs/uptake_census.py"
+  ],
+  "lines_added": 16,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "LEARN-0521.md": [
+    0,
+    203
+   ]
+  },
+  "steps": [],
+  "stage": "condense",
+  "status": "done",
+  "what": "learning 0521 unit12/13 standards census fix lessons",
+  "enqueued_at": 1797157349.741074
+ },
+ {
+  "job_id": "REVIEW-10092",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12155.md",
+   "jobs/ctx/12193.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "effective no: measured checks pass, identity x2+ear blocks yes, redo 12193",
+  "enqueued_at": 1797157352.3557847
+ },
+ {
+  "job_id": "CTX-GAP-U10-0513",
+  "author": "ravi",
+  "files": [
+   "context/B087.4.md",
+   "context/B087.5.md",
+   "context/B088.1.md",
+   "context/B088.2.md",
+   "context/B090.1.md",
+   "context/B090.md",
+   "context/B091.1.md",
+   "context/B091.2.md",
+   "context/B091.3.md",
+   "context/B091.4.md",
+   "context/B091.5.md",
+   "context/B091.md",
+   "context/reports/CTX-GAP-U10-0513.md",
+   "jobs/ctx/12209.md"
+  ],
+  "lines_added": 147,
+  "lines_removed": 50,
+  "beat_bytes": {
+   "B087.4.md": [
+    2808,
+    3971
+   ],
+   "B087.5.md": [
+    2538,
+    3211
+   ],
+   "B088.1.md": [
+    2717,
+    3825
+   ],
+   "B088.2.md": [
+    2876,
+    4000
+   ],
+   "B090.1.md": [
+    2784,
+    3863
+   ],
+   "B090.md": [
+    2986,
+    4039
+   ],
+   "B091.1.md": [
+    2918,
+    3986
+   ],
+   "B091.2.md": [
+    2842,
+    3905
+   ],
+   "B091.3.md": [
+    2754,
+    3835
+   ],
+   "B091.4.md": [
+    3601,
+    4637
+   ],
+   "B091.5.md": [
+    2634,
+    3508
+   ],
+   "B091.md": [
+    2625,
+    3707
+   ],
+   "CTX-GAP-U10-0513.md": [
+    0,
+    888
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "close B087.5 retired gaps x3 + B091.5 silent voice; re-anchor 29 stale v6 gap lines to Unit10 lock",
+  "enqueued_at": 1797157366.7346656
+ },
+ {
+  "job_id": "SYNC-MERGE-0524",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12088.md",
+   "jobs/ctx/12145.md",
+   "jobs/ctx/1510.md"
+  ],
+  "lines_added": 78,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0525",
+  "author": "ravi",
+  "files": [
+   "context/B094.md",
+   "context/units/unit-07/render_v2/log_r01.txt",
+   "context/units/unit-07/render_v2/r03.json",
+   "context/units/unit-07/render_v2/rt01.json",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 150,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B094.md": [
+    124594,
+    124595
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

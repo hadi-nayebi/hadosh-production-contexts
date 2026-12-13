@@ -19,20 +19,21 @@ def read(p):
 _CACHE = {}
 def _texts(files):
     key = tuple(files)
-    if key not in _CACHE:  # single pass: read each file once for all docs (was 14x re-read, timed out 60s 2026-12-13 03:47)
-        _CACHE[key] = [read(p) for p in files]
+    if key not in _CACHE:  # read+lower once; substring search (regex x14 docs x1767 reports timed out 90s 2026-12-13 05:20)
+        _CACHE[key] = [read(p).lower() for p in files]
     return _CACHE[key]
 
 def count_citations(files, doc):
     """files citing the doc (by std.<doc> rule id or doc file name)."""
-    pat_rule = re.compile(r"std\." + doc.lower() + r"\b", re.I)
-    pat_name = re.compile(re.escape(doc) + r"\.md", re.I)
+    rule = "std." + doc.lower()
+    name = doc.lower() + ".md"
     n = 0
     bullets = 0
     for t in _texts(files):
-        if pat_rule.search(t) or pat_name.search(t):
+        c = t.count(rule)
+        if c or name in t:
             n += 1
-        bullets += len(pat_rule.findall(t))
+        bullets += c
     return n, bullets
 
 def main():
