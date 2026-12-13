@@ -1,0 +1,97 @@
+[
+ {
+  "job_id": "STD-B103-6-1",
+  "author": "ravi",
+  "files": [
+   "context/B103.6.md",
+   "jobs/ctx/18979.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B103.6.md": [
+    1524,
+    9138
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "STD B103.6 standards targets 15 bullets CPS20.6 breach hold>=7.59s",
+  "enqueued_at": 1797191230.023136
+ },
+ {
+  "job_id": "STD-B103-5-1",
+  "author": "ravi",
+  "files": [
+   "context/B103.5.md",
+   "jobs/ctx/18939.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B103.5.md": [
+    2112,
+    9886
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "STD B103.5 standards targets: 15 bullets, CPS20.4 breach, 2.0s zoom floor, no candidates",
+  "enqueued_at": 1797191241.4097393
+ },
+ {
+  "job_id": "SYNC-MERGE-1448",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11021.md",
+   "jobs/ctx/11161.md",
+   "jobs/ctx/11236.md",
+   "jobs/ctx/11562.md",
+   "jobs/ctx/11572.md",
+   "jobs/ctx/11762.md",
+   "jobs/ctx/11822.md",
+   "jobs/ctx/12033.md",
+   "jobs/ctx/12334.md",
+   "jobs/ctx/12560.md",
+   "jobs/ctx/12580.md",
+   "jobs/ctx/14443.md",
+   "jobs/ctx/15753.md",
+   "jobs/ctx/16931.md",
+   "jobs/ctx/18715.md",
+   "jobs/ctx/3256.md",
+   "jobs/ctx/3267.md",
+   "jobs/ctx/3301.md",
+   "jobs/ctx/9221.md"
+  ],
+  "lines_added": 140,
+  "lines_removed": 34,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 19 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1448",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-10/PROMPTS.md",
+   "context/units/unit-10/v2work/shots_u10_v2.json",
+   "context/units/unit-10/v2work/shots_u10_v2.py"
+  ],
+  "lines_added": 26,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    3707,
+    4487
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
