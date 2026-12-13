@@ -1,17 +1,18 @@
 {
  "_readme": [
   "b051-055: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
-  "VAL-CONTIG-B051 (row 12761, 2026-12-13): whole fragment retimed -4.501416s (beats, audio clip windows, node/caption times + track keys, spaces camera/point keys) so B051 start 339.927401 == B050 end; B055 end now 373.743401 (B056 edge is row 12762)."
+  "VAL-CONTIG-B051 (row 12761, 2026-12-13): whole fragment retimed -4.501416s (beats, audio clip windows, node/caption times + track keys, spaces camera/point keys) so B051 start 339.927401 == B050 end; B055 end now 373.743401 (B056 edge is row 12762).",
+  "TX-U05-LOCK (row 9946, 2026-12-13): Unit 5 LOCKED transcript (Hadi 2026-12-12 22:25, plans/context/units/unit-05/TRANSCRIPT_LOCKED.md) applied to this fragment: locked wording, Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made, beats retimed; everything after B056 shifted +51.14879 s (time_insert.py at 380.600026)."
  ],
  "beats": [
   {
    "id": "B051",
    "unit": "U05",
-   "start": 339.927401,
-   "end": 346.858758,
+   "start": 343.030254,
+   "end": 351.740962,
    "arc": "ARC-5",
    "written": {
-    "narration": "Those three properties help us tell boats apart. So where in these directions is the part they all have in common?"
+    "narration": "Here, each boat sits at the tip of its arrow. Size, history, and speed show how one differs from the next. But what makes them all boats?"
    },
    "visual": {
     "layers": [
@@ -32,11 +33,11 @@
   {
    "id": "B052",
    "unit": "U05",
-   "start": 346.858758,
-   "end": 351.446891,
+   "start": 351.740962,
+   "end": 360.080462,
    "arc": "ARC-6",
    "written": {
-    "narration": "Look at the tips. Keep them where they are, and move the shared starting point farther back."
+    "narration": "What they share needs one more direction, perpendicular to all three. In the workshop there was no room for it. In here, there is."
    },
    "visual": {
     "layers": [
@@ -59,13 +60,38 @@
    }
   },
   {
-   "id": "B053",
+   "id": "B052.1",
    "unit": "U05",
-   "start": 351.446891,
-   "end": 358.238983,
+   "start": 360.080462,
+   "end": 370.496295,
    "arc": "ARC-6",
    "written": {
-    "narration": "We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way."
+    "narration": "Look closer. Keep the tips where they are, and follow the arrows back. They don't start here. Their origin is much, much farther away."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b052.1",
+      "why": "skeleton caption card on black (placeholder); reveal beat: ~3 s hold after 'Look closer.' is in the take; distant-origin reveal picture is a later LAYER job"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U05-LOCK",
+    "context": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER distant-origin reveal"
+   }
+  },
+  {
+   "id": "B053",
+   "unit": "U05",
+   "start": 370.496295,
+   "end": 373.577253,
+   "arc": "ARC-6",
+   "written": {
+    "narration": "From the side, most of each arrow runs together."
    },
    "visual": {
     "layers": [
@@ -84,13 +110,38 @@
    }
   },
   {
-   "id": "B054",
+   "id": "B053.1",
    "unit": "U05",
-   "start": 358.238983,
-   "end": 365.291643,
+   "start": 373.577253,
+   "end": 390.899149,
    "arc": "ARC-6",
    "written": {
-    "narration": "On the workshop tile, those arrowheads looked far apart. From here, we can see how closely they travel together."
+    "narration": "There are two ways to draw these arrows. As straight lines from the distant origin. Or curving in toward a local origin, the one every three-dimensional view needs, where they differ only at their tips. We'll stay with the straight lines, and bring the local view back when we need it."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b053.1",
+      "why": "skeleton caption card on black (placeholder); two ways to draw the arrows (straight from distant origin / curving to local origin), picture is a later LAYER job"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U05-LOCK",
+    "context": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER two-ways arrows"
+   }
+  },
+  {
+   "id": "B054",
+   "unit": "U05",
+   "start": 390.899149,
+   "end": 398.924066,
+   "arc": "ARC-6",
+   "written": {
+    "narration": "On the tray, those tips looked far apart, as if each boat pointed its own way. They've been pointing the same way all along."
    },
    "visual": {
     "layers": [
@@ -115,11 +166,11 @@
   {
    "id": "B055",
    "unit": "U05",
-   "start": 365.291643,
-   "end": 373.743401,
+   "start": 398.924066,
+   "end": 423.314274,
    "arc": "ARC-7",
    "written": {
-    "narration": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness, a word you rarely hear."
+    "narration": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness. You won't find it in a typical dictionary. We made it up. Ness usually goes on qualities, like kindness or darkness, not on things like boats. Still, you can guess what it means: what makes a boat a boat. Hold on to that word. We'll come back to it."
    },
    "visual": {
     "layers": [
@@ -155,8 +206,8 @@
      720
     ],
     "time": [
-     332.194068,
-     366.010068
+     335.296921,
+     415.580941
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -171,18 +222,18 @@
      720
     ],
     "time": [
-     339.125425,
-     343.713558
+     344.007629,
+     362.762962
     ],
     "depthSort": false,
     "tracks": {
      "opacity": [
       [
-       339.125425,
+       344.007629,
        0
       ],
       [
-       339.430803,
+       345.255951,
        1,
        "smooth"
       ]
@@ -220,16 +271,16 @@
       "tracks": {
        "scale": [
         [
-         339.563133,
+         345.796888,
          1
         ],
         [
-         339.715822,
+         346.421049,
          1.1,
          "smooth"
         ],
         [
-         339.919407,
+         347.253262,
          1,
          "smooth"
         ]
@@ -267,16 +318,16 @@
       "tracks": {
        "scale": [
         [
-         339.563133,
+         345.796888,
          1
         ],
         [
-         339.715822,
+         346.421049,
          1.1,
          "smooth"
         ],
         [
-         339.919407,
+         347.253262,
          1,
          "smooth"
         ]
@@ -314,16 +365,16 @@
       "tracks": {
        "scale": [
         [
-         339.563133,
+         345.796888,
          1
         ],
         [
-         339.715822,
+         346.421049,
          1.1,
          "smooth"
         ],
         [
-         339.919407,
+         347.253262,
          1,
          "smooth"
         ]
@@ -361,16 +412,16 @@
       "tracks": {
        "scale": [
         [
-         339.563133,
+         345.796888,
          1
         ],
         [
-         339.715822,
+         346.421049,
          1.1,
          "smooth"
         ],
         [
-         339.919407,
+         347.253262,
          1,
          "smooth"
         ]
@@ -408,16 +459,16 @@
       "tracks": {
        "scale": [
         [
-         339.563133,
+         345.796888,
          1
         ],
         [
-         339.715822,
+         346.421049,
          1.1,
          "smooth"
         ],
         [
-         339.919407,
+         347.253262,
          1,
          "smooth"
         ]
@@ -455,16 +506,16 @@
       "tracks": {
        "scale": [
         [
-         339.563133,
+         345.796888,
          1
         ],
         [
-         339.715822,
+         346.421049,
          1.1,
          "smooth"
         ],
         [
-         339.919407,
+         347.253262,
          1,
          "smooth"
         ]
@@ -502,16 +553,16 @@
       "tracks": {
        "scale": [
         [
-         339.563133,
+         345.796888,
          1
         ],
         [
-         339.715822,
+         346.421049,
          1.1,
          "smooth"
         ],
         [
-         339.919407,
+         347.253262,
          1,
          "smooth"
         ]
@@ -549,16 +600,16 @@
       "tracks": {
        "scale": [
         [
-         339.563133,
+         345.796888,
          1
         ],
         [
-         339.715822,
+         346.421049,
          1.1,
          "smooth"
         ],
         [
-         339.919407,
+         347.253262,
          1,
          "smooth"
         ]
@@ -596,16 +647,16 @@
       "tracks": {
        "scale": [
         [
-         339.563133,
+         345.796888,
          1
         ],
         [
-         339.715822,
+         346.421049,
          1.1,
          "smooth"
         ],
         [
-         339.919407,
+         347.253262,
          1,
          "smooth"
         ]
@@ -643,16 +694,16 @@
       "tracks": {
        "scale": [
         [
-         339.563133,
+         345.796888,
          1
         ],
         [
-         339.715822,
+         346.421049,
          1.1,
          "smooth"
         ],
         [
-         339.919407,
+         347.253262,
          1,
          "smooth"
         ]
@@ -690,16 +741,16 @@
       "tracks": {
        "scale": [
         [
-         339.563133,
+         345.796888,
          1
         ],
         [
-         339.715822,
+         346.421049,
          1.1,
          "smooth"
         ],
         [
-         339.919407,
+         347.253262,
          1,
          "smooth"
         ]
@@ -737,16 +788,16 @@
       "tracks": {
        "scale": [
         [
-         339.563133,
+         345.796888,
          1
         ],
         [
-         339.715822,
+         346.421049,
          1.1,
          "smooth"
         ],
         [
-         339.919407,
+         347.253262,
          1,
          "smooth"
         ]
@@ -784,16 +835,16 @@
       "tracks": {
        "scale": [
         [
-         339.563133,
+         345.796888,
          1
         ],
         [
-         339.715822,
+         346.421049,
          1.1,
          "smooth"
         ],
         [
-         339.919407,
+         347.253262,
          1,
          "smooth"
         ]
@@ -813,16 +864,16 @@
       "tracks": {
        "scale": [
         [
-         341.838198,
+         355.096881,
          1
         ],
         [
-         341.990887,
+         355.721041,
          1.1,
          "smooth"
         ],
         [
-         342.194473,
+         356.553259,
          1,
          "smooth"
         ]
@@ -843,8 +894,8 @@
      720
     ],
     "time": [
-     350.50565,
-     357.55831
+     383.165816,
+     391.190733
     ],
     "depthSort": false,
     "prims": [
@@ -875,16 +926,16 @@
       "tracks": {
        "scale": [
         [
-         351.788237,
+         384.625216,
          1
         ],
         [
-         351.940926,
+         384.798955,
          1.1,
          "smooth"
         ],
         [
-         352.144511,
+         385.030605,
          1,
          "smooth"
         ]
@@ -918,16 +969,16 @@
       "tracks": {
        "scale": [
         [
-         351.788237,
+         384.625216,
          1
         ],
         [
-         351.940926,
+         384.798955,
          1.1,
          "smooth"
         ],
         [
-         352.144511,
+         385.030605,
          1,
          "smooth"
         ]
@@ -961,16 +1012,16 @@
       "tracks": {
        "scale": [
         [
-         351.788237,
+         384.625216,
          1
         ],
         [
-         351.940926,
+         384.798955,
          1.1,
          "smooth"
         ],
         [
-         352.144511,
+         385.030605,
          1,
          "smooth"
         ]
@@ -1004,16 +1055,16 @@
       "tracks": {
        "scale": [
         [
-         351.788237,
+         384.625216,
          1
         ],
         [
-         351.940926,
+         384.798955,
          1.1,
          "smooth"
         ],
         [
-         352.144511,
+         385.030605,
          1,
          "smooth"
         ]
@@ -1047,16 +1098,16 @@
       "tracks": {
        "scale": [
         [
-         351.788237,
+         384.625216,
          1
         ],
         [
-         351.940926,
+         384.798955,
          1.1,
          "smooth"
         ],
         [
-         352.144511,
+         385.030605,
          1,
          "smooth"
         ]
@@ -1090,16 +1141,16 @@
       "tracks": {
        "scale": [
         [
-         351.788237,
+         384.625216,
          1
         ],
         [
-         351.940926,
+         384.798955,
          1.1,
          "smooth"
         ],
         [
-         352.144511,
+         385.030605,
          1,
          "smooth"
         ]
@@ -1133,16 +1184,16 @@
       "tracks": {
        "scale": [
         [
-         351.788237,
+         384.625216,
          1
         ],
         [
-         351.940926,
+         384.798955,
          1.1,
          "smooth"
         ],
         [
-         352.144511,
+         385.030605,
          1,
          "smooth"
         ]
@@ -1176,16 +1227,16 @@
       "tracks": {
        "scale": [
         [
-         351.788237,
+         384.625216,
          1
         ],
         [
-         351.940926,
+         384.798955,
          1.1,
          "smooth"
         ],
         [
-         352.144511,
+         385.030605,
          1,
          "smooth"
         ]
@@ -1219,16 +1270,16 @@
       "tracks": {
        "scale": [
         [
-         351.788237,
+         384.625216,
          1
         ],
         [
-         351.940926,
+         384.798955,
          1.1,
          "smooth"
         ],
         [
-         352.144511,
+         385.030605,
          1,
          "smooth"
         ]
@@ -1262,16 +1313,16 @@
       "tracks": {
        "scale": [
         [
-         351.788237,
+         384.625216,
          1
         ],
         [
-         351.940926,
+         384.798955,
          1.1,
          "smooth"
         ],
         [
-         352.144511,
+         385.030605,
          1,
          "smooth"
         ]
@@ -1305,16 +1356,16 @@
       "tracks": {
        "scale": [
         [
-         351.788237,
+         384.625216,
          1
         ],
         [
-         351.940926,
+         384.798955,
          1.1,
          "smooth"
         ],
         [
-         352.144511,
+         385.030605,
          1,
          "smooth"
         ]
@@ -1348,16 +1399,16 @@
       "tracks": {
        "scale": [
         [
-         351.788237,
+         384.625216,
          1
         ],
         [
-         351.940926,
+         384.798955,
          1.1,
          "smooth"
         ],
         [
-         352.144511,
+         385.030605,
          1,
          "smooth"
         ]
@@ -1391,16 +1442,16 @@
       "tracks": {
        "scale": [
         [
-         351.788237,
+         384.625216,
          1
         ],
         [
-         351.940926,
+         384.798955,
          1.1,
          "smooth"
         ],
         [
-         352.144511,
+         385.030605,
          1,
          "smooth"
         ]
@@ -1431,18 +1482,18 @@
      720
     ],
     "time": [
-     357.55831,
-     366.010068
+     391.190733,
+     415.580941
     ],
     "depthSort": false,
     "tracks": {
      "opacity": [
       [
-       357.55831,
+       391.190733,
        0
       ],
       [
-       357.869162,
+       392.087794,
        1,
        "smooth"
       ]
@@ -1857,16 +1908,16 @@
       "tracks": {
        "scale": [
         [
-         358.780103,
+         394.716601,
          1
         ],
         [
-         358.932792,
+         395.157233,
          1.1,
          "smooth"
         ],
         [
-         359.136377,
+         395.744742,
          1,
          "smooth"
         ]
@@ -1887,8 +1938,8 @@
      720
     ],
     "time": [
-     332.44855,
-     339.379906
+     335.546921,
+     344.257629
     ],
     "why": "SKEL-B051: caption card = the approved words, on black, until picture layers land."
    },
@@ -1903,8 +1954,8 @@
      720
     ],
     "time": [
-     339.379906,
-     343.968039
+     344.257629,
+     352.597129
     ],
     "why": "SKEL-B052: caption card = the approved words, on black, until picture layers land."
    },
@@ -1919,8 +1970,8 @@
      720
     ],
     "time": [
-     343.968039,
-     350.760132
+     363.012962,
+     366.09392
     ],
     "why": "SKEL-B053: caption card = the approved words, on black, until picture layers land."
    },
@@ -1935,8 +1986,8 @@
      720
     ],
     "time": [
-     350.760132,
-     357.812792
+     383.415816,
+     391.440733
     ],
     "why": "SKEL-B054: caption card = the approved words, on black, until picture layers land."
    },
@@ -1951,68 +2002,120 @@
      720
     ],
     "time": [
-     357.812792,
-     366.26455
+     391.440733,
+     415.830941
     ],
     "why": "SKEL-B055: caption card = the approved words, on black, until picture layers land."
+   },
+   {
+    "id": "skel-cap-b052.1",
+    "type": "image",
+    "asset": "skel-cap-b052.1",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     352.597129,
+     363.012962
+    ],
+    "why": "skeleton caption card B052.1 (TX-U05-LOCK row 9946)"
+   },
+   {
+    "id": "skel-cap-b053.1",
+    "type": "image",
+    "asset": "skel-cap-b053.1",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     366.09392,
+     383.415816
+    ],
+    "why": "skeleton caption card B053.1 (TX-U05-LOCK row 9946)"
    }
   ]
  },
  "assets": {
   "ravi-b051": {
    "src": "assets/audio/voice/placeholder-ravi/B051_ravi.wav",
-   "sha256": "7cab6d146b58a1ab2596ae3a7c51452d73174a96d796f1b9845be6e094910b91",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B051 exactly, not time-stretched; SKEL-FIX-B051 2026-12-11: take kept, manual 27 syl pace 5.27 syl/s net speech pauses excluded at -35dB governing, 4.82 realcheck-method pauses>=0.2s only, lead 0.241/trail 0.441, -20.7 LUFS, sha unchanged). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "e245fc7f6be2ed61c518a3cd74f503534cca64145c0195640ca27b31c3c2f4f3",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B051: \"Here, each boat sits at the tip of its arrow. Size, history, and speed show how one differs from the next. But what makes them all boats?\" 8.260708 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 115, not time-stretched, 31 syl pace 4.85 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
   },
   "skel-cap-b051": {
    "src": "assets/skeleton/captions/B051.png",
-   "sha256": "fb9432bf124317fc8cb7aa15cb25cea5d63ea671bff650f12d930ac128ff6bc9",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+   "sha256": "d9cbaac51c4d9db9b15f7c3e1d820a3d7edbf62e66d73d7620bbb8fb184fd2d6",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U05-LOCK row 9946 locked words"
   },
   "ravi-b052": {
    "src": "assets/audio/voice/placeholder-ravi/B052_ravi.wav",
-   "sha256": "12f2737719d978e9f94c24990184f697d8bc45e2759b88fa9117b824bb68d29b",
-   "note": "Ravi TTS placeholder, SKEL-FIX-B052 new take speed 150, same words as final_script B052, not time-stretched, pace 4.93 syl/s speech-only (-35dB and -40dB), -20.7 LUFS. One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "4059f03b0952d4b33f70983b0b5ace0a43f743d2a2963213378639f0ea7bddd2",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B052: \"What they share needs one more direction, perpendicular to all three. In the workshop there was no room for it. In here, there is.\" 7.8895 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 107, not time-stretched, 31 syl pace 5.265 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
   },
   "skel-cap-b052": {
    "src": "assets/skeleton/captions/B052.png",
-   "sha256": "c9da0cfb43f865557dbc65539d64e052b8136314efe88827f7707d41561d0c1c",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+   "sha256": "161f1bab3ba3f20f40b68daf9a8fdb27ad1964dce4ff1e723a78c4d3441f4c3e",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U05-LOCK row 9946 locked words"
   },
   "ravi-b053": {
    "src": "assets/audio/voice/placeholder-ravi/B053_ravi.wav",
-   "sha256": "faee2d20515912e3bf444ad1c0bb47375e17360d9d9ca3ddbb00478a04aec806",
-   "note": "Ravi TTS placeholder, SKEL-FIX-B053 new take speed 115, same words as final_script B053, not time-stretched, pace 5.00 syl/s speech-only (-35dB; 4.93 at -40dB), -21.1 LUFS. One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "1af1f3950a942bffaf6ad33dd462b8db627a0748452598eb0cf50ef1570a2685",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B053: \"From the side, most of each arrow runs together.\" 2.630958 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 115, not time-stretched, 12 syl pace 4.819 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
   },
   "skel-cap-b053": {
    "src": "assets/skeleton/captions/B053.png",
-   "sha256": "5b85899d9a7e666c91931b1d88f232d00c7cae8305ca4d888eefa1944c8e44ab",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+   "sha256": "24cf7556e82a671dde3174705109e0e476f1347a449af31d95dd547f80db4f32",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U05-LOCK row 9946 locked words"
   },
   "ravi-b054": {
    "src": "assets/audio/voice/placeholder-ravi/B054_ravi.wav",
-   "sha256": "2fac46a081268ab5c349eaff1ed4ec006e272dff578201b1ec58a8397b3b2100",
-   "note": "Ravi TTS placeholder, SKEL-FIX-B054 new take speed 112, same words as final_script B054, not time-stretched, pace 5.22 syl/s speech-only (-35dB; 5.09 at -40dB), -20.6 LUFS. One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "39ee15b48c55293929880d98270d3b6df1b93656983c2b0a41833e8362a2a2ba",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B054: \"On the tray, those tips looked far apart, as if each boat pointed its own way. They've been pointing the same way all along.\" 7.574917 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 105, not time-stretched, 28 syl pace 4.814 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
   },
   "skel-cap-b054": {
    "src": "assets/skeleton/captions/B054.png",
-   "sha256": "ba5f5b1b16460eb00fb040896ee25924ead82ac5a5dd5ba88e020aa3d60ae523",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+   "sha256": "61dee578558cb394b2e591290e30d1284bbed9c707977771837d8a34a59ab289",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U05-LOCK row 9946 locked words"
   },
   "ravi-b055": {
    "src": "assets/audio/voice/placeholder-ravi/B055_ravi.wav",
-   "sha256": "13628743163c8021a0736b28f30f838c0ce3e004fb98d7deaf36eea0b1fc6947",
-   "note": "Ravi TTS placeholder, SKEL-FIX-B055 new take speed 115, same words as final_script B055 (plant line 'a word you rarely hear' kept), not time-stretched, pace 5.17 syl/s speech-only (-35dB; 4.97 at -40dB), -20.6 LUFS. One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "7ef544154c881e4d591b541a1c6c925e306e4d266947477cd48d93a18606e99a",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B055: \"This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness. You won't find it in a typical dictionary. We made it up. Ness usually goes on qualities, like kindness or darkness, not on things like boats. Still, you can guess what it means: what makes a boat a boat. Hold on to that word. We'll come back to it.\" 23.940208 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 97, not time-stretched, 88 syl pace 5.026 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
   },
   "skel-cap-b055": {
    "src": "assets/skeleton/captions/B055.png",
-   "sha256": "718bab1d5c1658957105bcd5136eb3a9276ef727582c0df6218119219d47270a",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+   "sha256": "ff554d5894373e43bf9253361053fa8a7a6de4a9a86c97d87b8dff6d5951f30e",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U05-LOCK row 9946 locked words"
   },
   "computer-origin-halo": {
    "src": "assets/computer/b052/origin-halo.png",
    "sha256": "2f82b51cc651d682634a7d273f64fa7578eae3ab59970d03031955e27a342da7",
    "note": "NOEMA-ROUTE-0030-1 (Ravi 2026-12-13 00:40 EST): restored. Defined here by row 3188 (387x387 RGBA origin halo), dropped by row 3206 because the stage-inbox validator mirror (work/alt-wt, frozen 2026-12-11 21:15) had no assets/ and reported the PNG missing; the PNG is on muse/sz-next. Used by b056/b060/b061/b062/b064 halo nodes (6 validator errors) and Noema's LAYER-B063-B065-1."
+  },
+  "ravi-b052.1": {
+   "src": "assets/audio/voice/placeholder-ravi/B052.1_ravi.wav",
+   "sha256": "6514b5a3cd2ef8610bdfb30ec5322bb6a2b74041251165122aaee73cf325b5bb",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B052.1: \"Look closer. Keep the tips where they are, and follow the arrows back. They don't start here. Their origin is much, much farther away.\" 9.965833 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 145 \"Look closer.\" + 3.0 s silent hold + speed 115 rest, spliced (no time-stretch), not time-stretched, 31 syl pace 5.109 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b052.1": {
+   "src": "assets/skeleton/captions/B052.1.png",
+   "sha256": "ce819a2e17a171c8eb7444781e7cae62756c1a2ab5e5cf32dade87755c355267",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U05-LOCK row 9946 locked words"
+  },
+  "ravi-b053.1": {
+   "src": "assets/audio/voice/placeholder-ravi/B053.1_ravi.wav",
+   "sha256": "bd30c1ff92ff280b8d7f12fead6a1e3b32b415278a59850f2486a8d3637979a6",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B053.1: \"There are two ways to draw these arrows. As straight lines from the distant origin. Or curving in toward a local origin, the one every three-dimensional view needs, where they differ only at their tips. We'll stay with the straight lines, and bring the local view back when we need it.\" 16.871896 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 100, not time-stretched, 68 syl pace 4.989 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b053.1": {
+   "src": "assets/skeleton/captions/B053.1.png",
+   "sha256": "e3f907b2eee9feb1f14c5daa913de6fb3c3dea2647f672546f46e16d2e0491f5",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U05-LOCK row 9946 locked words"
   }
  },
  "audio_runs": {
@@ -2021,11 +2124,11 @@
     "id": "voice-b051",
     "asset": "ravi-b051",
     "time": [
-     340.181883,
-     346.90079
+     343.280254,
+     351.540962
     ],
     "gain": 0.891,
-    "why": "B051 line, Ravi placeholder, SKEL-FIX-B051: existing take kept (pace in band), clip shifted earlier by 4.816083 so onset (clip start + 0.241458 lead) = 329.922375, gap after B050 speech = 0.65 s. Gain = -1 dB rule.",
+    "why": "B051 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 115, 31 syl pace 4.85 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b051",
@@ -2036,11 +2139,11 @@
     "id": "voice-b052",
     "asset": "ravi-b052",
     "time": [
-     347.113239,
-     351.03972
+     351.990962,
+     359.880462
     ],
     "gain": 0.891,
-    "why": "B052 line, Ravi placeholder SKEL-FIX-B052: onset = B051 speech end 335.840208 + 0.650 gap (lead 0). Gain = -1 dB rule.",
+    "why": "B052 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 107, 31 syl pace 5.265 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b052",
@@ -2048,14 +2151,29 @@
     }
    },
    {
+    "id": "voice-b052.1",
+    "asset": "ravi-b052.1",
+    "time": [
+     360.330462,
+     370.296295
+    ],
+    "gain": 0.891,
+    "why": "B052.1 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 145 \"Look closer.\" + 3.0 s silent hold + speed 115 rest, spliced (no time-stretch), 31 syl pace 5.109 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b052.1",
+     "previous": null
+    }
+   },
+   {
     "id": "voice-b053",
     "asset": "ravi-b053",
     "time": [
-     351.701372,
-     357.831812
+     370.746295,
+     373.377253
     ],
     "gain": 0.891,
-    "why": "B053 line, Ravi placeholder SKEL-FIX-B053: onset = B052 speech end 340.347541 + 0.650 gap (lead 0). Gain = -1 dB rule.",
+    "why": "B053 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 115, 12 syl pace 4.819 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b053",
@@ -2063,14 +2181,29 @@
     }
    },
    {
+    "id": "voice-b053.1",
+    "asset": "ravi-b053.1",
+    "time": [
+     373.827253,
+     390.699149
+    ],
+    "gain": 0.891,
+    "why": "B053.1 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 100, 68 syl pace 4.989 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b053.1",
+     "previous": null
+    }
+   },
+   {
     "id": "voice-b054",
     "asset": "ravi-b054",
     "time": [
-     358.493465,
-     364.884472
+     391.149149,
+     398.724066
     ],
     "gain": 0.891,
-    "why": "B054 line, Ravi placeholder SKEL-FIX-B054: onset = B053 speech end 347.02002 + 0.650 gap (lead 0). Gain = -1 dB rule.",
+    "why": "B054 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 105, 28 syl pace 4.814 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b054",
@@ -2081,11 +2214,11 @@
     "id": "voice-b055",
     "asset": "ravi-b055",
     "time": [
-     365.546125,
-     373.33623
+     399.174066,
+     423.114274
     ],
     "gain": 0.891,
-    "why": "B055 line, Ravi placeholder SKEL-FIX-B055: onset = B054 speech end 353.948478 + 0.650 gap (lead 0). Gain = -1 dB rule.",
+    "why": "B055 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 97, 88 syl pace 5.026 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b055",
@@ -2126,7 +2259,7 @@
     "o052": {
      "keys": [
       [
-       346.92563,
+       352.014321,
        [
         0,
         0,
@@ -2134,7 +2267,7 @@
        ]
       ],
       [
-       348.69784,
+       359.258747,
        [
         0,
         540,
@@ -2235,51 +2368,51 @@
       "interp": "spline",
       "keys": [
        [
-        358.238983,
+        390.899149,
         892.3
        ],
        [
-        358.578271,
+        391.28521,
         915.8
        ],
        [
-        359.087234,
+        391.864337,
         939.7
        ],
        [
-        359.596197,
+        392.443464,
         957.9
        ],
        [
-        360.105161,
+        393.022592,
         973.8
        ],
        [
-        360.614124,
+        393.601719,
         982.9
        ],
        [
-        361.123087,
+        394.180846,
         989.8
        ],
        [
-        361.63205,
+        394.759973,
         994.3
        ],
        [
-        362.141013,
+        395.3391,
         996.6
        ],
        [
-        362.649976,
+        395.918227,
         998.9
        ],
        [
-        362.853562,
+        396.149879,
         1000
        ],
        [
-        365.291643,
+        398.924066,
         1000
        ]
       ]
@@ -2288,84 +2421,84 @@
       "interp": "spline",
       "keys": [
        [
-        358.238983,
+        390.899149,
         [
          651.3,
          360
         ]
        ],
        [
-        358.578271,
+        391.28521,
         [
          648.8,
          360
         ]
        ],
        [
-        359.087234,
+        391.864337,
         [
          647.1,
          360
         ]
        ],
        [
-        359.596197,
+        392.443464,
         [
          644.9,
          360
         ]
        ],
        [
-        360.105161,
+        393.022592,
         [
          641.8,
          360
         ]
        ],
        [
-        360.614124,
+        393.601719,
         [
          640.7,
          360
         ]
        ],
        [
-        361.123087,
+        394.180846,
         [
          639.6,
          360
         ]
        ],
        [
-        361.63205,
+        394.759973,
         [
          639.6,
          360
         ]
        ],
        [
-        362.141013,
+        395.3391,
         [
          639.6,
          360
         ]
        ],
        [
-        362.649976,
+        395.918227,
         [
          639.6,
          360
         ]
        ],
        [
-        362.853562,
+        396.149879,
         [
          640,
          360
         ]
        ],
        [
-        365.291643,
+        398.924066,
         [
          640,
          360
@@ -2473,11 +2606,11 @@
       "interp": "spline",
       "keys": [
        [
-        365.291643,
+        398.924066,
         1000
        ],
        [
-        373.743401,
+        423.314274,
         1000
        ]
       ]
@@ -2486,14 +2619,14 @@
       "interp": "spline",
       "keys": [
        [
-        365.291643,
+        398.924066,
         [
          640,
          360
         ]
        ],
        [
-        373.743401,
+        423.314274,
         [
          640,
          360

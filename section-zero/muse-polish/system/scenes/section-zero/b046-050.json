@@ -1,6 +1,7 @@
 {
  "_readme": [
-  "b046-050: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions)."
+  "b046-050: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
+  "TX-U05-LOCK (row 9946, 2026-12-13): Unit 5 LOCKED transcript (Hadi 2026-12-12 22:25, plans/context/units/unit-05/TRANSCRIPT_LOCKED.md) applied to this fragment: locked wording, Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made, beats retimed; everything after B056 shifted +51.14879 s (time_insert.py at 380.600026)."
  ],
  "beats": [
   {
@@ -126,10 +127,10 @@
    "id": "B049",
    "unit": "U05",
    "start": 324.996588,
-   "end": 333.330026,
+   "end": 333.891421,
    "arc": "ARC-5",
    "written": {
-    "narration": "Remember this photograph? We gave each boat word two numbers. One for size, one for history. Together they gave the word a direction."
+    "narration": "Remember this photograph? We gave each boat word two numbers, one for size and one for history. Together they gave each word a direction."
    },
    "visual": {
     "layers": [
@@ -148,10 +149,35 @@
    }
   },
   {
+   "id": "B049.1",
+   "unit": "U05",
+   "start": 333.891421,
+   "end": 336.391421,
+   "arc": "ARC-5",
+   "written": {
+    "narration": "(no narration: the arrows lift out of the photo in the picture only)"
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b049.1",
+      "why": "skeleton caption card on black (placeholder); silent beat: arrows lift out of the photo in the picture only (locked transcript), picture is a later LAYER job"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U05-LOCK",
+    "context": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER arrow-lift picture"
+   }
+  },
+  {
    "id": "B050",
    "unit": "U05",
-   "start": 333.330026,
-   "end": 339.927401,
+   "start": 336.391421,
+   "end": 343.030254,
    "arc": "ARC-5",
    "written": {
     "narration": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it."
@@ -195,7 +221,7 @@
     ],
     "time": [
      317.263255,
-     332.194068
+     335.296921
     ],
     "why": "LAYER-B048-1 2026-12-12 13:48: second half of the split skel-black-b046-050, from B048 end (film 314.814771) to the old end, so B049-B050 keep exactly the skeleton black they had (node time = film - 2.133333)."
    },
@@ -203,7 +229,28 @@
     "id": "b050-void",
     "type": "image",
     "asset": "computer-void",
-    "grade": [1.002004, 0, 0, 0, 0.046593, 0, 0.995124, 0, 0, 0.043387, 0, 0, 0.983961, 0, 0.069664, 0, 0, 0, 1, 0],
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
     "box": [
      0,
      0,
@@ -211,11 +258,27 @@
      720
     ],
     "time": [
-     325.596693,
-     332.194068
+     328.658088,
+     335.296921
     ],
     "camera_turn": {
-     "turn": {"keys": [{"t": 325.85235, "k": 0}, {"t": 328.29735, "k": 1}], "yaw_to": "world.right", "tilt_deg": 85, "ease": "smoothstep", "pivot": "junction", "why": "ATOM-B050-1: render.py:91-101,174-177; shot_clock pose 10.0->13.2 = beat+0.256->+2.701 s, node clock (plan keys 320.956->323.401 shifted +2.619 with B050 node window; B035.1 insert +5.6 film leaves node clock unchanged); one eased bundle turn, no dolly, junction fixed; parked under camera_turn.turn because player node camera is a named-camera string and an object throws unknown camera (measured render fail 2026-12-13), generic arrow-bundle layer to read camera_turn; keys shifted +2.27735 by ATOM-B050-1-X-R row 12023 with the TX-B019-PROPERTY retime (node window 325.596693-332.194068) so beat-relative +0.256->+2.701 is preserved, unshifted keys would end before the node starts"}
+     "turn": {
+      "keys": [
+       {
+        "t": 325.85235,
+        "k": 0
+       },
+       {
+        "t": 328.29735,
+        "k": 1
+       }
+      ],
+      "yaw_to": "world.right",
+      "tilt_deg": 85,
+      "ease": "smoothstep",
+      "pivot": "junction",
+      "why": "ATOM-B050-1: render.py:91-101,174-177; shot_clock pose 10.0->13.2 = beat+0.256->+2.701 s, node clock (plan keys 320.956->323.401 shifted +2.619 with B050 node window; B035.1 insert +5.6 film leaves node clock unchanged); one eased bundle turn, no dolly, junction fixed; parked under camera_turn.turn because player node camera is a named-camera string and an object throws unknown camera (measured render fail 2026-12-13), generic arrow-bundle layer to read camera_turn; keys shifted +2.27735 by ATOM-B050-1-X-R row 12023 with the TX-B019-PROPERTY retime (node window 325.596693-332.194068) so beat-relative +0.256->+2.701 is preserved, unshifted keys would end before the node starts"
+     }
     },
     "why": "ATOM-B050-2: computer void under B050 (render.py:17-19; cut@317.3-320.3 arrows on dark void, B050.md visual.cut_sequence); node clock = film - 2.133333, same window as skel-cap-b050; ARC-5"
    },
@@ -230,8 +293,8 @@
      720
     ],
     "time": [
-     325.596693,
-     332.194068
+     328.658088,
+     335.296921
     ],
     "camera_turn": {
      "turn": {
@@ -255,11 +318,11 @@
     "tracks": {
      "opacity": [
       [
-       325.596693,
+       328.658088,
        0
       ],
       [
-       325.85235,
+       328.915352,
        1,
        "smooth"
       ]
@@ -645,11 +708,11 @@
       "tracks": {
        "opacity": [
         [
-         325.85235,
+         328.915352,
          0
         ],
         [
-         326.10235,
+         329.166923,
          1,
          "smooth"
         ]
@@ -919,7 +982,7 @@
     ],
     "time": [
      317.513255,
-     325.846693
+     326.158088
     ],
     "why": "SKEL-B049: caption card = the approved words, on black, until picture layers land."
    },
@@ -934,10 +997,26 @@
      720
     ],
     "time": [
-     325.846693,
-     332.444068
+     328.908088,
+     335.546921
     ],
     "why": "SKEL-B050: caption card = the approved words, on black, until picture layers land."
+   },
+   {
+    "id": "skel-cap-b049.1",
+    "type": "image",
+    "asset": "skel-cap-b049.1",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     326.158088,
+     328.908088
+    ],
+    "why": "skeleton caption card B049.1 (TX-U05-LOCK row 9946)"
    }
   ]
  },
@@ -969,13 +1048,13 @@
   },
   "ravi-b049": {
    "src": "assets/audio/voice/placeholder-ravi/B049_ravi.wav",
-   "sha256": "291bd4d05c6e3ab40040438ac04011b6ff78a7a4512d6a96620abe1688286495",
-   "note": "Ravi TTS placeholder (SKEL-FIX-B049 2026-12-11: new take speed 110, words == final_script B049 exactly, not time-stretched; pace 5.26 syl/s manual 35 syl speech-only pauses excluded at -35dB governing, 4.97 at -40dB, -20.6 LUFS). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "0c9a8ebde6931aa2fcd8d65f1a3b7724de696909d6361991e56f54dc1049156a",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B049: \"Remember this photograph? We gave each boat word two numbers, one for size and one for history. Together they gave each word a direction.\" 8.444833 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 98, not time-stretched, 35 syl pace 5.218 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
   },
   "skel-cap-b049": {
    "src": "assets/skeleton/captions/B049.png",
-   "sha256": "680e3a6659caf7fed0d7e12ae474d947b5dd44fa8d5ebeb8109658b1da8b0aff",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+   "sha256": "acb602d1d52105922a28f046d8dc95346861dd56f0bf546ea44712f6accacc55",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U05-LOCK row 9946 locked words"
   },
   "ravi-b050": {
    "src": "assets/audio/voice/placeholder-ravi/B050_ravi.wav",
@@ -985,11 +1064,16 @@
   "skel-cap-b050": {
    "src": "assets/skeleton/captions/B050.png",
    "sha256": "fc86e1c065e083767db67a67f6b5066008bb97fb96e0f9d8da9df3f946c562a8",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U05-LOCK row 9946 locked words"
   },
   "computer-void": {
    "src": "assets/computer/void.png",
    "sha256": "afc5c7a8a1a63ab3cedccf2c85ad266f529cb99475e588e247da0b6d53046d77"
+  },
+  "skel-cap-b049.1": {
+   "src": "assets/skeleton/captions/B049.1.png",
+   "sha256": "b4dc171cd2caeebcb40f480483067173b1c7c19c9e27dde53b0ea3215fe2e81b",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U05-LOCK row 9946 locked words"
   }
  },
  "audio_runs": {
@@ -1044,10 +1128,10 @@
     "asset": "ravi-b049",
     "time": [
      325.246588,
-     332.930026
+     333.691421
     ],
     "gain": 0.891,
-    "why": "B049 line, Ravi placeholder, SKEL-FIX-B049: new Ravi TTS take (speed 110, same final_script words, not time-stretched), clip shifted earlier so onset (clip start, lead 0) = 314.750104, gap after B048 speech = 0.65 s. Gain = -1 dB rule.",
+    "why": "B049 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 98, 35 syl pace 5.218 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b049",
@@ -1058,8 +1142,8 @@
     "id": "voice-b050",
     "asset": "ravi-b050",
     "time": [
-     333.580026,
-     339.768859
+     336.641421,
+     342.830254
     ],
     "gain": 0.891,
     "why": "B050 line, Ravi placeholder, SKEL-FIX-B050: new Ravi TTS take (speed 112, same final_script words, not time-stretched), clip shifted earlier so onset (clip start, lead 0) = 323.083542, gap after B049 speech = 0.65 s. Gain = -1 dB rule.",

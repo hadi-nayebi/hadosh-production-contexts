@@ -19,18 +19,19 @@
   "alt-b053": {
    "decided": null,
    "default": "a",
-   "fork": 351.446891,
+   "fork": 370.496295,
    "fork_beat": "B053",
    "job": "ALT-ADD-B053",
    "options": [
     {
      "beats": [
-      "B053"
+      "B053",
+      "B053.1"
      ],
      "id": "a",
      "inline": true,
      "label": "A · now",
-     "why": "The current film: B053 as built (skeleton on muse/sz-next), OLD wording stays default, never silently replaced. OLD recount 27 syl (7+10+10) / 5.62 s speech = 4.80 syl/s, exactly at lower band edge (context/B053.md AUDIO)."
+     "why": "The current film: B053 as built (skeleton on muse/sz-next), OLD wording stays default, never silently replaced. OLD recount 27 syl (7+10+10) / 5.62 s speech = 4.80 syl/s, exactly at lower band edge (context/B053.md AUDIO). | TX-U05-LOCK (row 9946): locked Unit 5 wording now inline incl. new B053.1; this A/B pair is pre-lock wording, stale until an ALT job re-bases it."
     },
     {
      "audio": [
@@ -118,7 +119,7 @@
      "why": "Exactly 1 phrase change, \"most of each arrow runs the same way\" -> \"their long shafts all run side by side\"; same meaning, geometry named as seen. Length 6.15 = 0.25 lead + 5.70 take + 0.2 tail, under the SKEL-B054 staging slot 6.672479 s (fork B053 340.747541, rejoin B054 347.42002), so picking B shifts nothing after the rejoin (-0.522479 s only if selected/sequenced). ALT-ADD runtime cost 0 s of the 20:00 cap until sequenced."
     }
    ],
-   "rejoin": 358.238983,
+   "rejoin": 390.899149,
    "rejoin_beat": "B054",
    "why": "B053 wording: A = current line (\"We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way.\"); B = \"We still have the same arrows. From the side, their tips spread out a little, but their long shafts all run side by side.\" — one phrase removes \"most of each arrow\" ambiguity + same/same repetition; tips-vs-shafts matches the side/orbit view of the 13 arrows continuing together (ARC-6) and hands off to B054 travel-together. Hadi picks in the video."
   }

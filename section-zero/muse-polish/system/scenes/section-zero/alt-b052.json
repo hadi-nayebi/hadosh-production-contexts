@@ -9,8 +9,8 @@
    "job": "ALT-ADD-B052",
    "fork_beat": "B052",
    "rejoin_beat": "B053",
-   "fork": 346.858758,
-   "rejoin": 351.446891,
+   "fork": 351.740962,
+   "rejoin": 370.496295,
    "default": "a",
    "decided": null,
    "options": [
@@ -19,9 +19,10 @@
      "label": "A · now",
      "inline": true,
      "beats": [
-      "B052"
+      "B052",
+      "B052.1"
      ],
-     "why": "The current film: B052 in b051-055.json, OLD wording stays default, never replaced."
+     "why": "The current film: B052 in b051-055.json, OLD wording stays default, never replaced. | TX-U05-LOCK (row 9946): locked Unit 5 wording now inline incl. new B052.1; this A/B pair is pre-lock wording, stale until an ALT job re-bases it."
     },
     {
      "id": "b",
