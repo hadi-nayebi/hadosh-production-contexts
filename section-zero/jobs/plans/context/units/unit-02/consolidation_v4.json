@@ -1,0 +1,43 @@
+{
+ "unit": "unit-02",
+ "version": "v4",
+ "clock": "live v97 (12f52f4b), mixed mode",
+ "cover_note": "Visual layer STAMPED by Hadi 23:02 · transcript LOCKED (+B019 fix 23:02) · every line timed on live v97 mixed clock + beat-local offset",
+ "items": [
+  {"id": "frames", "label": "Frames from our own player", "weight": 15, "done": 1.0,
+   "evidence": "groundtruth/v1 + v2 frames (unchanged art); each frame re-expressed on the live clock by its beat-local offset; 25/25 panel frames inside their beat's live voice window (desc_v4.json asr_log); P6+P7 pixel-identical pair now one panel"},
+  {"id": "words", "label": "Balloon words exact (locked transcript)", "weight": 10, "done": 1.0,
+   "evidence": "balloons lettered by code from TRANSCRIPT_v1.md (LOCKED 19:19 + B019 'by one property' 23:02); v4 transcript check: panel text concatenated per beat == locked text, 13/13 beats, 0 defects (transcript_check_v4.md); Noema NOEMA_XCHECK_U02.md 26/26 balloons == locked on v3"},
+  {"id": "fresh_check", "label": "Panels vs frames: 0 content, 0 look issues", "weight": 14, "done": "fresh_status.json",
+   "evidence": "fresh_status.json"},
+  {"id": "description", "label": "Every line: real spoken time + what moves", "weight": 15, "done": 1.0,
+   "evidence": "desc_v4.json: 25 panels / 26 spoken lines, every line timed from ASR word times of the take live v97 plays (groundtruth/ASR_WORDS_LIVE.json, B015 + B019 freshly transcribed), each with beat-local offset; moves 25/25 from our frames, old-player seconds converted by beat-local offset; audio-vs-locked differences listed per beat (film items, not PDF)"},
+  {"id": "clock", "label": "One clock (screen vs JSON times)", "weight": 10, "done": 1.0,
+   "evidence": "one clock = live v97 mixed-mode voice windows (work/u234-99/liveclock.json) + beat-local offsets vs live beats[].start; real file durations: 0 narration overlaps in Unit 2; P14 and P23 now timed from their own live takes (ravi-b015, ravi-b019)"},
+  {"id": "comic", "label": "Comic-style restyle tested + applied", "weight": 15, "done": 1.0,
+   "evidence": "26 comic images from their own frames (PROMPTS.md, felt_v3.py), unchanged since Hadi's stamp; 25 used once each (P7 image dropped as pixel duplicate of P6)"},
+  {"id": "collage", "label": "Final pages as a real comic collage", "weight": 10, "done": 1.0,
+   "evidence": "5 collage pages, 5 panels each, every comic image once; visual_gate.py PASS (25/25 actual visuals, 0 duplicates)"},
+  {"id": "noema", "label": "Cross-check of merged PDF", "weight": 5, "done": "noema_status.json",
+   "evidence": "noema_status.json"},
+  {"id": "transcript", "label": "Transcript locked by Hadi", "weight": 5, "done": 1.0,
+   "evidence": "Hadi 19:19 EST locked TRANSCRIPT_v1.md; 23:02 EST default fix B019 'by one property' applied"},
+  {"id": "approval", "label": "Hadi approval", "weight": 1, "done": 0.0, "evidence": "Hadi's last 1%"}
+ ],
+ "film_items": [
+  "B015 and B019 play Ravi's voice live (ravi-b015, ravi-b019; both say the locked words, ASR word-for-word). Hadi clone takes owed, one-for-one swap (B015 clone row 8988).",
+  "B010 (Hadi take voice-10-revised): ASR hears 'a four IN this list' where locked says 'AND this list'. Ear check, then clone re-take if confirmed.",
+  "B020 (Hadi take closing-voice-20): ASR hears 'the galleon size' where locked says 'the galleon's size'. Ear check, then clone re-take if confirmed.",
+  "Live visuals drift from the voice around 1:24 on: in the live root cues, size-maybe…size-vessels (80.17–83.51), era-galleon 88.63, era-earlier 90.25, era-move 93.19, recap-one…recap-aspect (104.39–110.35) and closing-build/map/size/era/cut (112.85–120.47) were NOT moved when B016–B020 voices moved +6.00 s / +8.28 s, and closing-start…closing-words moved +6.00 s while the B020 voice moved +8.28 s. Visuals keyed to them run 2.3–8.3 s ahead of the words (Hadi's 1:24 drift). The beat-local re-compartment fixes it; this PDF already gives beat-local offsets.",
+  "No narration overlap in Unit 2 with real file durations (B010 ends 50.937 vs B011 at 50.987, closest gap 0.05 s)."
+ ],
+ "changes_title": "v3 → v4",
+ "changes": [
+  "Clock: every line re-timed on the live v97 mixed-mode clock, with its beat-local offset. B009–B015 keep their times, B016–B018 move +6.00 s, B019 is timed from its new take, B020–B021 move +8.28 s.",
+  "P14 (arithmetic line) is now timed from its own live take: 83.02–86.90 s. Caption pace drops from 29.9 to 11.8 characters per second, so no balloon split is needed.",
+  "P23 ('by one property') is now timed from its own live take: 115.77–121.71 s.",
+  "P6 and P7 showed the same picture twice. They are now one panel with both B012 balloons, so each image appears once. The five collage pages were re-laid at five panels each.",
+  "Noema cross-check credited (NOEMA_XCHECK_U02.md). Her two citation slips are fixed: weakness 5 now cites P24–P26, and Appendix 1 cites P26.",
+  "Audio vs locked differences and the live visual drift are listed as film items (below), separate from the PDF."
+ ]
+}

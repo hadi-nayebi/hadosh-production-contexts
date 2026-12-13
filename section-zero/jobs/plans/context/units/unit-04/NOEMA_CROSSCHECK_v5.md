@@ -19,5 +19,5 @@ Her limits (stated in her own file): the locked transcript reached her empty, so
 | B047 | fourth direction cannot be drawn inside the three | no perpendicular left, trial arrows | AGREE |
 | B048 | camera move begins 301.07 (cut), pushes toward/into the computer | P18 = cut 300.8–305.8 s move to the computer | AGREE — independent confirmation of Hadi's 01:48 correction |
 
-Result: 8 agree, 3 partial/differ in motion where she lacked the locked text, 0 contradictions of the PDF's facts. One addition taken into v5 (B040 photo → Unit 5 link). This is an independent-description diff, NOT her review of the finished v5 PDF: order r-NEXT asks for that (deadline ~20 min); checklist item "Cross-check" scored 0.4/1 until her v5 review lands.
+Result: 9 agree, 2 partial (B039, B041), 2 differ in motion (B043, B044) where she lacked the locked text, 0 contradictions of the PDF's facts. (Tally corrected 2026-12-13 row 11572, F5: was '8 agree, 3 partial', which summed to 11 of 13.) One addition taken into v5 (B040 photo → Unit 5 link). This is an independent-description diff, NOT her review of the finished v5 PDF: order r-NEXT asks for that (deadline ~20 min); checklist item "Cross-check" scored 0.4/1 until her v5 review lands.
 Credit: Noema — Unit 4 independent description (desc_noema_v1.json), cited in PDF v5 appendix.

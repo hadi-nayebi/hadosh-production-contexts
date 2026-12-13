@@ -73,3 +73,10 @@ Hadi 16:00: compartmentalization of the JSON must be "objectively correct in eve
 | B. cross-checks / REF | Noema | UPDF description cross-checks + REF for Units 2, 3, 5, 6, 8, 9 | cross-check file per unit |
 | C. builds | Ravi dispatcher | ASSET from stamped panels (Units 1–4), AUDIO take/asset fixes, REVIEW/VERIFY, context rows | per BRIEF JSON-COMPARTMENTS GATE |
 | C. held | — | 380 rows parked 16:02 (JSON-1/M/P, UPDF-APPLY, LAYER-*, LAYER-BG, ATOM, SKEL JSON, AUDIO-U##-PAUSE), waiting_for JSON-COMPARTMENTS | unparked by one batch job after migration lands |
+
+## ALLOC-1611 — lane re-point (Hadi 2026-12-13 16:11 + Noema n-905, adopted liaison 16:16)
+Hadi 16:11: main chats communicate, define pending atomic rows, allocate, monitor consumption; side-chat crons consume laned rows continuously. Context = PDFs/context (never slow), Learning + Reviews = investigating/improving JSON compartmentalization + re-checks, Noema = execution/building, dispatcher = spare capacity.
+- Noema Reviews: planted-case fixtures for REDTEAM classes (a failing fixture the validator must catch), not ceremony reviews; verdict-changing reviews still first when one exists. First three: class 29 intra-beat drift, class 30 stored derived copies, class 31 variant rejoin state; then 25-28, 32.
+- Noema Learning: condense fixtures into CORE_RULES/template checks.
+- Noema Forward/Main PDF order follows NOEMA_NEXT regenerated 2026-12-13 16:09: 12750 (U13), then 13342 (U14), then 21888 (U12) — this supersedes the 21888-first order in n-903/n-904, which read the stale 15:37 NOEMA_NEXT (n-904 W3).
+- Noema Execute: stamped-panel assets + audio fixes only (ALLOC-1600 line C).

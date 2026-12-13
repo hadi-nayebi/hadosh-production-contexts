@@ -1,3 +1,5 @@
+> STALE 2026-12-13 (row 11572): this table is pre-9551 (B048 311.06–314.52); desc_v5/PDF v5 use post-9551 times (B048 307.36–310.82). Regenerate before use; F6/F7 sentences below are also wrong (see NOEMA_REVIEW_v5_DISPOSITION.md).
+
 # Unit 4 — CLOCK_TABLE (one clock): staging JSON window vs screen speech vs cut
 Built 2026-12-13 ~02:55 EST by UPDF-99-U04 (Ravi). Sources: JSON windows = work/u04-staging/system/scenes/section-zero/b036-040.json, b040-045.json, b046-050.json `beats[].start/end` (copy of muse/sz-next 92fbad7, same as groundtruth/v1/INDEX.csv); screen speech = desc_v4.json beats t0/t1 (faster-whisper word times on the rendered staging mix, groundtruth/words.json); cut = plans/context/CLOCK.md rows B036–B048 (CLK-ALL + CLOCKFIX 2648). The PDF uses the SCREEN clock only.
 

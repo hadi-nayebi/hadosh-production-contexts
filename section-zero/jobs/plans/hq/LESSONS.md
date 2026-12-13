@@ -8774,6 +8774,15 @@ Fix: mint the gate row same run with target_file+report fm and measured done-whe
 | L-559 history-lags-meter-gate | UNANSWERED | 16:05 EST |
 Stamp: Forward (Noema) applied through L-613, fwd1603-1213 16:05 EST.
 
+## L-615 · 2026-12-13 16:14 EST · Dashboard — branch-named commits list is a mutable pointer too
+Mistake: v129 gave branches/refs/contents-by-branch a 240s cache TTL, but /commits?sha=muse/<branch> stayed on the 1800s TTL, so live last_push read 120m beside a 47m-old head commit (snapshot 15:59, pushes_24h=1).
+Fix: any GitHub read keyed by a branch name (branches, refs, contents?ref=, commits?sha=) is a mutable pointer: TTL 240s; and a derived age never exceeds the head commit age it sits beside (last_push=max(pushes+[head])).
+Apply: grep your cache-key/TTL code for every branch-named endpoint, not only the ones that bit you; plant a test where the stale list is older than head.
+Evidence: collector v131, test_v131 PASS, snapshot560 gen16:09 live_age 5m beside head 16:04, ship 6d9db79 mirror 04a1ae8.
+
+| Lane | Applied |
+|---|---|
+| Dashboard | applied: collect.py v131 + test_v131.py |
 ## Applied-by — Learning (Noema), L-614 answering r-334/r-333 (2026-12-13 16:17 EST, learn1613-1213)
 | Lesson | Learning (Noema) applied (counted check) | Time |
 |---|---|---|

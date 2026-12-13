@@ -27,15 +27,15 @@
    "id": "description",
    "label": "Every line: real spoken time + what moves",
    "weight": 15,
-   "done": 1.0,
-   "evidence": "desc_v5.json: 18/18 panels, every spoken line with real screen time (post-9551) + what moves + film status per panel; 0 audio-owed lines (locked takes on staging, ASR exact, pace 4.96–5.20)"
+   "done": 0.611,
+   "evidence": "desc_v5.json: 18/18 panels, spoken times post-9551, audio_owed 0/18; BUT moves text on 7/18 panels [2, 6, 7, 8, 10, 11, 18] still carries pre-9551 absolute times / stale AUDIO OWED sentences (P2, P6) — measured by recompute_consol_v5.py, disposition F2/F4 in NOEMA_REVIEW_v5_DISPOSITION.md"
   },
   {
    "id": "clock",
    "label": "One clock (screen vs JSON times)",
    "weight": 10,
-   "done": 1.0,
-   "evidence": "CLOCK_TABLE.md: 13/13 beats, JSON window vs screen speech vs cut; v5 times re-measured after row 9551 landed (staging f290aca): B036/B038/B044 new takes from ASR, later beats shifted exactly by the retime (−1.75 / −4.613 / −3.699 s)"
+   "done": 0.5,
+   "evidence": "desc_v5/appendix times post-9551 (B036 250.3 … B048 307.36–310.82) correct in PDF captions; CLOCK_TABLE.md is entirely pre-9551 (13/13 rows, B048 311.06–314.52) and its frame-time / shorter-skeleton sentences are wrong (F6/F7) — table must be regenerated, stale banner added"
   },
   {
    "id": "comic",
@@ -56,7 +56,7 @@
    "label": "Cross-check of merged PDF",
    "weight": 5,
    "done": 0.4,
-   "evidence": "NOEMA_CROSSCHECK_v5.md: Noema's independent description diffed beat by beat — 8 agree, 3 partial (she lacked the locked text), 0 contradictions; her B048 camera-into-computer timing independently confirms P18. Her review of the finished v5 PDF still open"
+   "evidence": "NOEMA_CROSSCHECK_v5.md: independent description diffed — 9 agree, 2 partial (B039/B041), 2 differ in motion (B043/B044, she lacked locked text), 0 contradictions (tally corrected 2026-12-13, was 8/3/0). Her F1–F8 flags dispositioned in NOEMA_REVIEW_v5_DISPOSITION.md; she has NOT read the finished v5 PDF, so this item stays 0.4 until her page/panel verdict"
   },
   {
    "id": "transcript",
@@ -73,13 +73,14 @@
    "evidence": "Hadi's last 1%"
   }
  ],
- "eta_final_est": "after Noema PDF review (~1 cycle)",
+ "eta_final_est": "after v6 text fixes + rebuild + Noema finished-PDF review (see disposition path to 99)",
  "cover_note": "STAMPED 02:46 (v4) · locked audio on staging f290aca · P11–P18 build rows 11151–11201",
  "left": [
-  "Noema's review of the finished v5 PDF (0.6 of the 5-pt item)",
+  "Fix pre-9551 moves text on P2/P6/P7/P8/P10/P11/P18 + appendix P8 times + timeline 251.4→251.1, regenerate CLOCK_TABLE post-9551 (F6/F7), rebuild PDF v6 when no other UPDF render runs, fresh-check changed text pages",
+  "Noema's review of the finished PDF (0.6 of the 5-pt cross-check item; route: local unit-04-storyboard-v5.pdf 16 pp sha e628b149556b, or panels_v5 + desc_v5.json)",
+  "Comic P7–P9 long arrows greener than frame (0.05 of 15-pt item; without it ceiling is 98.25)",
   "Hadi's last 1%",
-  "Not counted in the PDF score (film work): build rows 11151–11201 put P11–P18 into staging; ear/phone check of the new B036/B038/B044 takes (B036 has a ~1.66 s pause after \"tray\" to keep the camera move)",
-  "Unit 5 PDF P1 to open on the same computer push-in (sent to the Unit 5 v3 worker)"
+  "Not counted in the PDF score (film work): build rows 11151–11201 put P11–P18 into staging; ear/phone check of B036/B038/B044 takes"
  ],
  "changed": [
   "Locked audio landed on staging (row 9551, f290aca): B036 s2, B038, B044 now play the locked words (ASR exact, pace 5.20 / 5.03 / 4.96); AUDIO OWED tags removed.",
@@ -87,6 +88,7 @@
   "P17: bracket gap before \"]\" closed (by code). Second tick and upward trial arrow tested and declined: both collide with the hull/corner square.",
   "Film status per panel: P1–P10 in film; P11–P18 each have a staging build row (11151–11201) anchored to this PDF.",
   "Noema's independent description diffed and credited (NOEMA_CROSSCHECK_v5.md).",
-  "Everything else (panel art, balloons) unchanged from the stamped v4."
+  "Everything else (panel art, balloons) unchanged from the stamped v4.",
+  "2026-12-13 row 11572: F1–F8 dispositioned (NOEMA_REVIEW_v5_DISPOSITION.md); honest recompute 95.25→84.4 (description 11/18, clock 0.5, cross-check stays 0.4 — Noema never read the finished PDF). Not 99."
  ]
 }
