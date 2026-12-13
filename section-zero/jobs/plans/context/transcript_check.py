@@ -87,19 +87,8 @@ def load_transcript(unit):
     return files[-1], per_beat
 
 
-def load_desc(unit):
-    # CTXREV-2143: unit-04/05 have only desc_noema_v1.json (+ panels_v1.json);
-    # globbing desc_v* alone made the gate check NOTHING there ("missing desc"
-    # on a unit whose desc covers 1/22 sentences). See every desc-shaped file:
-    # canonical desc_v* wins, else newest desc_noema_v*/panels_v* by mtime.
-    files = sorted(glob.glob(os.path.join(unit, "desc_v*.json")))
-    if not files:
-        files = sorted(glob.glob(os.path.join(unit, "desc_noema_v*.json"))
-                       + glob.glob(os.path.join(unit, "panels_v*.json")),
-                       key=os.path.getmtime)
-    if not files:
-        return None, []
-    data = json.load(open(files[-1]))
+def _panels_of(path):
+    data = json.load(open(path))
     # TLDR-0038: unit-06 desc_noema_v1 carries beats[].narration (10 beats,
     # exact locked lines) — panels-only read 0 panels / 22 false defects.
     panels = data if isinstance(data, list) else (data.get("panels") or data.get("beats") or [])
@@ -110,40 +99,63 @@ def load_desc(unit):
         if not pn.get("text"):
             pn["text"] = pn.get("transcript") or pn.get("narration") or " ".join(
                 pn.get("balloons") or pn.get("balloon_text") or [])
-    return files[-1], panels
+    return panels
+
+
+def load_descs(unit):
+    # CTXREV-2143: unit-04/05 have only desc_noema_v1.json (+ panels_v1.json);
+    # globbing desc_v* alone made the gate check NOTHING there. CTXREV-0043:
+    # unit-06 has BOTH desc_v1 (canonical) and desc_noema_v1 — canonical-wins
+    # made Noema's desc invisible again (L-418 class). Check canonical newest
+    # AND newest desc_noema_v* when it is NEWER than canonical (not yet
+    # merged); an older desc_noema is superseded input (unit-04 v1 balloons
+    # vs desc_v3) and checking it forever invents defects (CTXREV-2143).
+    canon_files = sorted(glob.glob(os.path.join(unit, "desc_v*.json")))
+    noema_files = sorted(glob.glob(os.path.join(unit, "desc_noema_v*.json")))
+    files = [canon_files[-1]] if canon_files else []
+    if noema_files and (not canon_files or
+                        os.path.getmtime(noema_files[-1]) > os.path.getmtime(canon_files[-1])):
+        files.append(noema_files[-1])
+    if not files:
+        alt = sorted(glob.glob(os.path.join(unit, "panels_v*.json")), key=os.path.getmtime)
+        files = alt[-1:] if alt else []
+    return [(f, _panels_of(f)) for f in files]
 
 
 def check(unit):
     tfile, transcript = load_transcript(unit)
-    dfile, panels = load_desc(unit)
-    if not tfile or not dfile:
+    descs = load_descs(unit)
+    if not tfile or not descs:
         print(f"transcript_check: missing {'TRANSCRIPT' if not tfile else 'desc'} in {unit}")
         return 1
     defects = []
-    if panels and not any(norm(p.get("text", "")) for p in panels):
-        defects.append("desc panels carry no text/transcript/balloons — gate checked nothing")
     if sum(len(v) for v in transcript.values()) == 0:
         defects.append("transcript parsed 0 sentences (format not recognised) — gate checked nothing")
-    panel_text = {}
-    for p in panels:
-        panel_text.setdefault(canon(p.get("beat", "?")), []).append(p)
-    for beat, sents in sorted(transcript.items()):
-        covered = " || ".join(norm(p.get("text", "")) for p in panel_text.get(beat, []))
-        for s in sents:
-            if s not in covered:
-                defects.append(f"{beat}: transcript sentence has no panel: {s!r}")
     all_sents = " || ".join(s for v in transcript.values() for s in v)
-    for p in panels:
-        if "hinge" in (p.get("note") or ""):
-            continue
-        for s in sentences(p.get("text", "")):
-            if s not in all_sents:
-                defects.append(f"{p.get('beat')} panel {p.get('panel')}: text not in transcript: {s!r}")
+    for dfile, panels in descs:
+        tag = os.path.basename(dfile)
+        if panels and not any(norm(p.get("text", "")) for p in panels):
+            defects.append(f"{tag}: panels carry no text/transcript/balloons — gate checked nothing")
+        panel_text = {}
+        for p in panels:
+            panel_text.setdefault(canon(p.get("beat", "?")), []).append(p)
+        for beat, sents in sorted(transcript.items()):
+            covered = " || ".join(norm(p.get("text", "")) for p in panel_text.get(beat, []))
+            for s in sents:
+                if s not in covered:
+                    defects.append(f"{tag} {beat}: transcript sentence has no panel: {s!r}")
+        for p in panels:
+            if "hinge" in (p.get("note") or ""):
+                continue
+            for s in sentences(p.get("text", "")):
+                if s not in all_sents:
+                    defects.append(f"{tag} {p.get('beat')} panel {p.get('panel')}: text not in transcript: {s!r}")
     for d in defects:
         print("DEFECT", d)
     print(f"transcript_check {os.path.basename(unit)}: "
-          f"{sum(len(v) for v in transcript.values())} sentences, {len(panels)} panels, "
-          f"{len(defects)} defects ({os.path.basename(tfile)} vs {os.path.basename(dfile)})")
+          f"{sum(len(v) for v in transcript.values())} sentences, "
+          + ", ".join(f"{len(p)} panels {os.path.basename(f)}" for f, p in descs)
+          + f", {len(defects)} defects ({os.path.basename(tfile)})")
     return 1 if defects else 0
 
 

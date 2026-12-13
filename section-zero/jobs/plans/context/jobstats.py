@@ -160,6 +160,19 @@ for _df in sorted(v[1] for v in _desc_by_unit.values()):
         if _e: _descempty.append(os.path.basename(os.path.dirname(_df))+'/'+os.path.basename(_df)+':'+str(_e)+'/'+str(len(_panels)))
     except Exception as _e: _descempty.append(os.path.basename(_df)+':error:'+str(_e)[:40])
 res['unit_desc_empty_moves']=len(_descempty); res['unit_desc_empty_move_ids']=_descempty[:20]
+# REV-0053 RETURN: desc panels without panel images (unit-06 desc_v1 21 panels vs panels_v1 8 images,
+# Hadi 00:23 80% actual-visual gate) + stale verdicts (row 3229 FAIL block after landing, TLDR-0038 stale count).
+_panelgap=[]
+for _u,(_v,_df) in sorted(_desc_by_unit.items()):
+    try:
+        _np=len(json.load(open(_df)).get('panels',[]))
+        _pd=os.path.join(os.path.dirname(_df),'panels_v%d'%_v)
+        _ni=len(glob.glob(os.path.join(_pd,'*.jpg'))+glob.glob(os.path.join(_pd,'*.png')))
+        if os.path.isdir(_pd) and _ni<_np: _panelgap.append(_u+':images'+str(_ni)+'/panels'+str(_np))
+    except Exception as _e: _panelgap.append(_u+':error:'+str(_e)[:40])
+res['unit_panel_image_gap']=len(_panelgap); res['unit_panel_image_gap_ids']=_panelgap[:20]
+_stalev=[j.get('id') for j in jobs if j.get('status')=='done-unreviewed' and isinstance(j.get('review'),dict) and j['review'].get('effective')=='no']
+res['stale_verdict_rows']=len(_stalev); res['stale_verdict_ids']=_stalev[:20]
 res['effective'] = sum(1 for r in rev if r['effective'] == 'yes')
 res['wrong'] = sum(num(r.get('wrong') or r.get('verified_wrong')) for r in rev)
 res['checked'] = res['wrong'] + sum(num(r.get('ok') or r.get('verified_ok')) for r in rev)

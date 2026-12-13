@@ -1,0 +1,288 @@
+[
+ {
+  "job_id": "CONVERGE-0035-1213",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B059.1.md",
+   "context/B060.md",
+   "context/B062.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/10523.md"
+  ],
+  "lines_added": 81,
+  "lines_removed": 28,
+  "beat_bytes": {
+   "B059.1.md": [
+    4809,
+    6161
+   ],
+   "B060.md": [
+    102798,
+    103901
+   ],
+   "B062.md": [
+    93821,
+    94236
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge n-577 B059.1/B060 zero-readable roll + B062 LAYER-B062-065 rejected-not-landed, lessons L-392/L-414-L-418 applied, hub regen",
+  "enqueued_at": 1797141081.4937544
+ },
+ {
+  "job_id": "CTX-S-B087-094J-MERGE",
+  "author": "ravi",
+  "files": [
+   "context/B087.md",
+   "context/reports/CTX-S-B087-094J-MERGE.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B087.md": [
+    138431,
+    141454
+   ],
+   "CTX-S-B087-094J-MERGE.md": [
+    0,
+    829
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "row 2402 B087 ness-highway merge entry: 4 sourced S/CPT rows, gaps 0->0",
+  "enqueued_at": 1797141135.8327928
+ },
+ {
+  "job_id": "CTX-CODE-B049-058-VOID",
+  "author": "ravi",
+  "files": [
+   "context/B049.md",
+   "context/reports/CTX-CODE-B049-058-VOID.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B049.md": [
+    203125,
+    207078
+   ],
+   "CTX-CODE-B049-058-VOID.md": [
+    0,
+    919
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "row 2398 B049 only: 6 sourced CODE void rows appended, gaps_open 0->0",
+  "enqueued_at": 1797141159.4311738
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-BOOK",
+  "author": "ravi",
+  "files": [
+   "context/B002.md",
+   "context/B003.md",
+   "jobs/ctx/9160.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B002.md": [
+    40152,
+    40152
+   ],
+   "B003.md": [
+    39079,
+    39079
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797141165.0413356
+ },
+ {
+  "job_id": "CTX-W-B007",
+  "author": "ravi",
+  "files": [
+   "context/B007.md",
+   "jobs/ctx/0007.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B007.md": [
+    29543,
+    32038
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797141168.301443
+ },
+ {
+  "job_id": "DASH-FUTURE-BYPASS-0051",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10618.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal row: future-stamp gate bypass, deadline 01:55",
+  "enqueued_at": 1797141171.4940383
+ },
+ {
+  "job_id": "CTX-W-B004",
+  "author": "ravi",
+  "files": [
+   "context/B004.md",
+   "jobs/ctx/0004.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B004.md": [
+    22400,
+    24565
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-W-B004 (REV-0053)",
+  "enqueued_at": 1797141199.5580084
+ },
+ {
+  "job_id": "DASH-FUTURE-GATE-0016",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10510.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review DASH-FUTURE-GATE-0016 (REV-0053)",
+  "enqueued_at": 1797141205.308758
+ },
+ {
+  "job_id": "TLDR-0021",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10511.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review TLDR-0021 (REV-0053)",
+  "enqueued_at": 1797141211.5277312
+ },
+ {
+  "job_id": "NOEMA-ROUTE-0030-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/NOEMA-ROUTE-0030-1.md",
+   "jobs/ctx/10545.md",
+   "jobs/ctx/3229.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "NOEMA-ROUTE-0030-1.md": [
+    0,
+    2240
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "fix/done: stage-inbox validator mirror synced to sz-next + queued overlay + hold-not-reject; LAYER-B059-1 + LAYER-B063-B065-1 landed in staging 1804e05 with halo asset restore; row 3229 done-unreviewed",
+  "enqueued_at": 1797141306.6057727
+ },
+ {
+  "job_id": "SYNC-MERGE-0055",
+  "author": "ravi",
+  "files": [
+   "context/B063.md",
+   "context/B065.md",
+   "jobs/ctx/2399.md",
+   "jobs/ctx/3624.md",
+   "jobs/ctx/6078.md",
+   "jobs/ctx/6136.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "B063.md": [
+    105795,
+    106227
+   ],
+   "B065.md": [
+    134453,
+    135467
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0056",
+  "author": "ravi",
+  "files": [
+   "context/completeness.py",
+   "context/jobstats.py",
+   "context/transcript_check.py",
+   "context/units/unit-03/consolidation_v3.json",
+   "context/units/unit-04/PROMPTS.md",
+   "context/units/unit-04/comic_v3/media-generation-last-upload-handles.json",
+   "context/units/unit-04/comic_v3/media-generation-u04-n17b-v3-1797141213.json",
+   "context/units/unit-06/desc_check_0043.md",
+   "context/units/unit-07/TRANSCRIPT_vA4.md",
+   "context/units/unit-07/TRANSCRIPT_vA5.md"
+  ],
+  "lines_added": 253,
+  "lines_removed": 50,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    22041,
+    22785
+   ],
+   "desc_check_0043.md": [
+    0,
+    6841
+   ],
+   "TRANSCRIPT_vA4.md": [
+    0,
+    3482
+   ],
+   "TRANSCRIPT_vA5.md": [
+    0,
+    4296
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

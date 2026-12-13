@@ -2,7 +2,7 @@
  "unit": "unit-03",
  "version": "v3",
  "eta_final_est": "= Hadi's last 1% (takes row 9221 land separately)",
- "eta_note": "open: fresh-check fixes, B035 + B035.1 takes (row 9221), collage pages, Noema cross-check",
+ "eta_note": "open: B035 + B035.1 takes (row 9221), root/audio.js proof vs staging, Noema cross-check, Hadi's last 1%",
  "cover_note": "Visual layer STAMPED by Hadi 00:10 · transcript LOCKED 20:28 · one comic set · frames proven vs staging",
  "items": [
   {
@@ -23,8 +23,8 @@
    "id": "fresh_check",
    "label": "Panels vs frames: 0 content, 0 look issues",
    "weight": 14,
-   "done": 0.758,
-   "evidence": "fresh workers, never the builder: check v2 0/33 (book double edge, wood ink) -> recheck panels_v2b 14/33 -> recheck2 of the 19 refixed 11/19 = 25/33 CONFIRMED (fresh_check_v2.md, fresh_recheck_v2.md, fresh_recheck2_v2.md). The last 8 (kayak colour p14/15/16/19, greyed tags p21/22/23, p31 lines) were fixed by exact frame patches after recheck2 and measured by me (kayak/tag colour = frame within 1, p31 mean diff 0.9) but are NOT counted until a fresh worker confirms them."
+   "done": 1.0,
+   "evidence": "fresh workers, never the builder: v2 checks 25/33 (fresh_check_v2, fresh_recheck_v2, fresh_recheck2_v2) + v3 fresh_check_v3 7/8 of the last 8 (p14 p15 p16 p19 p21 p22 p23 OK; p31 axis colour OFF) -> p31 re-patched from its frame -> fresh_recheck_v3 (labels OK, lines OFF) -> fresh_recheck2_v3 p31 OK = 33/33 CONFIRMED"
   },
   {
    "id": "description",
@@ -45,14 +45,14 @@
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
    "done": 0.95,
-   "evidence": "33/33 panels restyled from their own frame (PROMPTS.md v2) + grade_v2; visual layer STAMPED by Hadi 2026-12-13 00:10 ('visually seems okay'), so the v2 comic-feel deduction is settled; P30 shimmer PROPOSED (-0.05)"
+   "evidence": "33/33 panels restyled from their own frame + grade_v2; visual layer STAMPED by Hadi 00:10; P30 (B035.1, not in film) = real picture in the same style labelled NEW VISUAL (not yet in film), its perpendicular-speed motion stays PROPOSED for Hadi's taste call (-0.05)"
   },
   {
    "id": "collage",
    "label": "Final pages as a real comic collage",
    "weight": 10,
-   "done": 0.9,
-   "evidence": "v3: the 6 collage pages are the ONLY comic pages (2x2 repeat removed, Unit 1 v9 layout), every comic image once; fresh check of collage pages PENDING"
+   "done": 1.0,
+   "evidence": "6 collage pages are the ONLY comic pages (2x2 repeat removed), every comic image once (fresh_check_v3: 33/33 panels exactly once); P7 balloon clip and P28/P30 badge-over-tag fixed and confirmed by fresh_recheck_v3 (pg-03 OK, pg-07 OK) = 6/6"
   },
   {
    "id": "noema",
@@ -76,20 +76,21 @@
    "evidence": "Hadi gives the last 1%"
   }
  ],
- "score": 71.0,
+ "score": 91.25,
  "left": [
-  "Fresh confirm of the 8 last-fixed panels (p14 p15 p16 p19 p21 p22 p23 p31)",
-  "B035 locked-wording take + B035.1 take (row 9221), +3 s shift, re-render P28–P31, re-run ASR",
-  "Hadi's call on B035.1 PROPOSED motion",
-  "Prove later-fragment/asset shas against staging",
-  "Noema cross-check",
-  "Hadi's last 1%"
+  "Hadi's last 1%",
+  "Video side: B035 locked-wording take + B035.1 take (row 9221), then +3 s shift, re-time and re-render P28-P31",
+  "Noema cross-check (no Unit 3 description from her yet)",
+  "Prove staging root JSON + audio.js changes harmless for this window",
+  "B035.1 PROPOSED motion = Hadi's taste call (not a blocker)"
  ],
  "changes_title": "v2 → v3",
  "changes": [
   "Hadi's stamp 00:10: visual layer kept as is; v3 fills decisions, content and metadata only.",
   "One set of comic images: v2 showed every panel twice (2x2 pages + collage pages). v3 keeps only the 6 collage pages, as Unit 1 v9 and Unit 2 v3 do, plus one timeline page listing all 33 panels.",
   "Frame proof: Unit 3 fragments b021-b040, player, capture and all 1,672 assets checked blob-identical to staging today.",
-  "Bridge beat renamed B035.1 everywhere (clock table, standards, unit file); P28-P30 carry AUDIO OWED (row 9221) in the description."
+  "Bridge beat renamed B035.1 everywhere (clock table, standards, unit file); P28-P30 carry AUDIO OWED (row 9221) in the description.",
+  "Fresh check: last 8 panels confirmed (p31 after two re-patches) = 33/33; collage pages 6/6 after P7 balloon and P28/P30 badge fixes",
+  "80% gate (Hadi 00:23): every panel has a real picture; P30 labelled NEW VISUAL (not yet in film)"
  ]
 }

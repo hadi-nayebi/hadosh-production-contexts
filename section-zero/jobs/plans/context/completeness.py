@@ -195,7 +195,9 @@ def needed_rows(n):
 # TLDR-0642 lens: '**gap**: OPEN' / '**gap_c**: OPEN' / '**gap_open**: OPEN' were invisible (OPEN outside
 # the bold key), so 14 beats read plan-ready over real OPEN lines (B043 axis drift, B077 13-arrow x8).
 # gap_closed/gaps_closed keys are accounting, not gaps, and stay excluded.
-GAP_LINE_RX = re.compile(r'^\s*[-*]\s*(\[ \]\s*)?(\*\*)?(gaps\[[^\]]*\]|gaps\*{0,2}\s*:|open_questions(\[[^\]]*\])?|OPEN\b)'
+# CTXREV-0043: gaps[0..2] is a summary reference to gaps above, not a gap
+# itself — B059.1 counted 4 for 3 real gaps. Only gaps[<digit>] defines one.
+GAP_LINE_RX = re.compile(r'^\s*[-*]\s*(\[ \]\s*)?(\*\*)?(gaps\[\d+\]|gaps\*{0,2}\s*:|open_questions(\[[^\]]*\])?|OPEN\b)'
                          r'|^\s*[-*]\s*\[ \]|^\s*[-*]\s*\*\*[^*]*\bOPEN\b[^*]*\*\*'
                          r'|^\s*[-*]\s*\*\*(?:gap(?!_closed|s_closed)[^*]*|open[^*]*)\*\*\s*:\s*OPEN\b', re.I)
 # TLDR-0842 (2026-12-12): 'PLAN must pick/decide' is UNDECIDED, not a waiver — removed from NONBLOCK_RX.

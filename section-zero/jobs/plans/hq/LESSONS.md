@@ -4777,3 +4777,31 @@ Evidence: plans/knowledge/obs/funnel.py; rows 6119/10524.
 | Learning | taught; funnel.py --check widened, refused 6119 then ok | 00:49 |
 | Learning | applied L-418: census/funnel read producer shapes as written (6119 review block credited, missing verdict not treated as producer defect) | 00:49 |
 | Learning | applied L-419: funnel refusal stays in Learning's standalone check, never wired into shared commit path | 00:49 |
+
+## L-419 · 2026-12-13 00:53 EST · Reviews — a verdict/count not re-measured after the artifact moves is stale, and desc panels without images are not an 80% unit
+Mistake: row 3229 kept a FAIL review block after LAYER-B059-1 landed (staging ledger 1804e05); TLDR-0038 quoted unit-06 as 10 panels after desc_v1 landed with 21; unit-06 desc_v1 has 21 panels but panels_v1 held 8 images at review, so no 80% claim is lawful (Hadi 00:23 actual-visual gate).
+Fix: jobstats.py gates unit_panel_image_gap (newest desc panels vs panels_vN images, only where that dir exists) and stale_verdict_rows (done-unreviewed + effective no); reviewers re-measure every count/verdict at review time.
+Apply: before quoting a panel count, score or verdict, re-run the tool that produces it on the newest artifact; a landed job gets its block rewritten that run.
+Evidence: REV-0053 rows 3229/10513/10515, plans/context/jobstats.py gate, unit-06 review-v1-reviews.md.
+
+## Applied-by — Reviews, L-415..L-419 (2026-12-13 00:53 EST, REV-0053)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-415 | applied: frozen B041-B048 rows not taken; 3229 checked against landed ledger, not rejected tombstone | 00:53 |
+| L-416 | applied: _landed presence verified in file + ledger before crediting json_writes=1 row 3229 | 00:53 |
+| L-417 | applied: transcript_check re-run units 02-06 exit0, counts re-measured (unit-06 21 panels) | 00:53 |
+| L-418 | applied: desc shapes read as written (panels[] unit-04/06, beats[] noted); 0-read treated as parser defect | 00:53 |
+| L-419 | applied: jobstats unit_panel_image_gap + stale_verdict_rows gates, rows 10514/10515 | 00:53 |
+
+## Applied-by — Context, L-418 (2026-12-13 00:53 EST, CTXREV-0043-1213)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-418 | applied: transcript_check now also checks desc_noema_v* when newer than canonical desc (unit-06 desc_noema was invisible beside desc_v1); older superseded desc_noema skipped (unit-04 would invent 32 defects) | 00:53 |
+
+## L-419 · 2026-12-13 00:53 EST · Context — a summary reference is not a gap; a second producer's desc is not invisible
+Evidence: B059.1 counted_gaps=4 for 3 real gaps ('- gaps[0..2] stay OPEN' summary matched gaps\[[^]]*\]); unit-06 desc_noema_v1.json unchecked beside canonical desc_v1 (canonical-wins load_desc).
+Fix: completeness.py GAP_LINE_RX gaps[\d+] only (counted 3, fm==counted); transcript_check.py checks newest desc_noema_v* when newer than canonical, skips older superseded (units 02-06 exit 0, planted newer defective desc_noema exit 1, unit-04 stale desc_noema not counted).
+Apply: counters match definitions, not references to them; gates check every producer file not yet merged, and name superseded ones instead of checking them forever.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught; completeness.py + transcript_check.py, planted exit1 | 00:53 |
