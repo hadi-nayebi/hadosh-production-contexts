@@ -1,0 +1,288 @@
+{
+  "spec": "layer-b062-b065",
+  "kind": "JSON layer entry spec (not a staged fragment; no stage_inbox entry, no asset claimed existing)",
+  "unit": "Unit 6 (B057-B065 + B059.1), transcript LOCKED by Hadi 2026-12-12 23:53 EST",
+  "arc_step": "ARC-8 (B062-B064) -> ARC-8/9 hinge (B065 cluster/average); src: hadi-chat 2026-12-11 16:35 ARC-8/ARC-9",
+  "walkthrough_step": "step 14 (B060-B066) Purpose -> house direction: purpose-organised direction is the house direction; grow it, reveal the house, zoom at the house vector (plans/context/HADI_WALKTHROUGH_20261211-1352.md:22)",
+  "timing_status": "ESTIMATE pending CLOCK - all t_rel/durations are relative estimates keyed to cut voice windows in plans/context/B062.md..B065.md EVENTS/CLOCK sections; re-key to CLOCK.md before staging; beats must be contiguous (rejected.txt lesson)",
+  "asset_status_rule": "Every PNG this layer needs is listed in assets[] with status to-build. None is claimed to exist (rejected.txt: LAYER-B059-1 failed on 21 missing PNGs). Binary assets do not ride text sync (plans/hq/lane_templates/NOEMA_STAGE_INBOX.md) - request an asset row in Drive HQ for Ravi to land them before any stage_inbox entry referencing them.",
+  "assets": [
+    {
+      "id": "b062-boat-bundle",
+      "path": "assets/computer/b062/boat-bundle.png",
+      "status": "to-build"
+    },
+    {
+      "id": "b062-boatness-arrow",
+      "path": "assets/computer/b062/boatness-arrow.png",
+      "status": "to-build"
+    },
+    {
+      "id": "b062-houseboat-arrow",
+      "path": "assets/computer/b062/houseboat-arrow.png",
+      "status": "to-build"
+    },
+    {
+      "id": "b062-chip-houseboat",
+      "path": "assets/computer/b062/chip-houseboat.png",
+      "status": "to-build"
+    },
+    {
+      "id": "b062-dashed-step",
+      "path": "assets/computer/b062/dashed-step.png",
+      "status": "to-build"
+    },
+    {
+      "id": "b062-label-houseboat",
+      "path": "assets/computer/b062/label-houseboat.png",
+      "status": "to-build"
+    },
+    {
+      "id": "b062-label-boatness",
+      "path": "assets/computer/b062/label-boatness.png",
+      "status": "to-build"
+    },
+    {
+      "id": "b063-dashed-step-copy",
+      "path": "assets/computer/b063/dashed-step-copy.png",
+      "status": "to-build"
+    },
+    {
+      "id": "b063-origin-dot",
+      "path": "assets/computer/b063/origin-dot.png",
+      "status": "to-build"
+    },
+    {
+      "id": "b064-house-arrow",
+      "path": "assets/computer/b064/house-arrow.png",
+      "status": "to-build"
+    },
+    {
+      "id": "b064-label-house",
+      "path": "assets/computer/b064/label-house.png",
+      "status": "to-build"
+    },
+    {
+      "id": "b064-house-leader",
+      "path": "assets/computer/b064/house-leader.png",
+      "status": "to-build"
+    },
+    {
+      "id": "b065-house-average-arrow",
+      "path": "assets/computer/b065/house-average-arrow.png",
+      "status": "to-build"
+    },
+    {
+      "id": "b065-cluster-shaft",
+      "path": "assets/computer/b065/cluster-shaft.png",
+      "status": "to-build"
+    },
+    {
+      "id": "b065-cluster-centre-glow",
+      "path": "assets/computer/b065/cluster-centre-glow.png",
+      "status": "to-build"
+    },
+    {
+      "id": "b065-label-house",
+      "path": "assets/computer/b065/label-house.png",
+      "status": "to-build"
+    },
+    {
+      "id": "b065-house-leader",
+      "path": "assets/computer/b065/house-leader.png",
+      "status": "to-build"
+    }
+  ],
+  "asset_count": 17,
+  "beats": [
+    {
+      "beat": "B062",
+      "arc_step": "ARC-8",
+      "concept": "C061-065-2 step off tip of boatness",
+      "narration": "Look at the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?",
+      "duration_est_s": 7.9,
+      "visual_events": [
+        {
+          "t_rel_est_s": 0.0,
+          "t_end_rel_est_s": 0.95,
+          "event": "Purpose-grouped 13-arrow boat bundle held in local pose; houseboat isolated/highlighted on 'Look at the houseboat.'",
+          "asset_ids": [
+            "b062-boat-bundle",
+            "b062-boatness-arrow",
+            "b062-houseboat-arrow",
+            "b062-chip-houseboat"
+          ]
+        },
+        {
+          "t_rel_est_s": 0.95,
+          "t_end_rel_est_s": 3.45,
+          "event": "Short dashed step draws from tip of boatness (mean) to houseboat tip, near-white (235,245,244); both endpoints stay visible",
+          "asset_ids": [
+            "b062-dashed-step"
+          ]
+        },
+        {
+          "t_rel_est_s": 0.5,
+          "t_end_rel_est_s": 7.9,
+          "event": "Labels 'houseboat' and 'boatness' only, enter at full legibility (never grey ghost), held through the question",
+          "asset_ids": [
+            "b062-label-houseboat",
+            "b062-label-boatness"
+          ]
+        },
+        {
+          "t_rel_est_s": 4.99,
+          "t_end_rel_est_s": 7.9,
+          "event": "Hold dashed step + both labels on 'Where does that direction come from?'; no exit - handed to B063",
+          "asset_ids": [
+            "b062-dashed-step"
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "B063",
+      "arc_step": "ARC-8",
+      "concept": "C061-065-3 copy step to common origin, direction preserved",
+      "narration": "Let's take a copy of that little step back to the common origin. As the copy grows, it still points the same way.",
+      "duration_est_s": 7.2,
+      "visual_events": [
+        {
+          "t_rel_est_s": 0.0,
+          "t_end_rel_est_s": 7.2,
+          "event": "Original dashed step stays at the tips; only houseboat+boatness labels, copy unlabelled",
+          "asset_ids": [
+            "b062-dashed-step",
+            "b062-label-houseboat",
+            "b062-label-boatness"
+          ]
+        },
+        {
+          "t_rel_est_s": 1.27,
+          "t_end_rel_est_s": 3.27,
+          "event": "Parallel dashed copy appears beside original and travels back to the common origin",
+          "asset_ids": [
+            "b063-dashed-step-copy",
+            "b063-origin-dot"
+          ]
+        },
+        {
+          "t_rel_est_s": 3.27,
+          "t_end_rel_est_s": 7.2,
+          "event": "Copy anchored at common origin, solidifies near-white to pale yellow (cut wins; code blue endpoint rejected) and lengthens, pointing the same way; house recolour deferred to B064",
+          "asset_ids": [
+            "b063-dashed-step-copy"
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "B064",
+      "arc_step": "ARC-8",
+      "concept": "C061-065-4 step = house direction; houseboat = boat + house",
+      "narration": "That step points toward the idea of a house. It is part of what makes the houseboat a boat you can live on.",
+      "duration_est_s": 6.83,
+      "visual_events": [
+        {
+          "t_rel_est_s": 0.0,
+          "t_end_rel_est_s": 6.83,
+          "event": "Grown copy at common origin becomes solid house-colour arrow up-left; boat bundle + dashed delta still in frame right",
+          "asset_ids": [
+            "b064-house-arrow",
+            "b062-boat-bundle",
+            "b062-dashed-step"
+          ]
+        },
+        {
+          "t_rel_est_s": 0.07,
+          "t_end_rel_est_s": 0.57,
+          "event": "'house' label fades in at arrow tip with leader line",
+          "asset_ids": [
+            "b064-label-house",
+            "b064-house-leader"
+          ]
+        },
+        {
+          "t_rel_est_s": 0.5,
+          "t_end_rel_est_s": 1.07,
+          "event": "'boatness' label drops out, leaving houseboat+house (<=3 labels)",
+          "asset_ids": [
+            "b062-label-boatness"
+          ]
+        },
+        {
+          "t_rel_est_s": 2.07,
+          "t_end_rel_est_s": 6.83,
+          "event": "Camera pushes in along house arrow toward B065 cluster zoom; no cut",
+          "asset_ids": [
+            "b064-house-arrow"
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "B065",
+      "arc_step": "ARC-8->9 hinge (tagged ARC-9; boundary OPEN)",
+      "concept": "C061-065-5 house arrow = cluster average",
+      "narration": "As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.",
+      "duration_est_s": 6.98,
+      "visual_events": [
+        {
+          "t_rel_est_s": 0.0,
+          "t_end_rel_est_s": 0.93,
+          "event": "Single house arrow labelled 'house'; reveal starts no earlier than 'draw closer' onset (cut-early split not copied); boat bundle exits bottom-right",
+          "asset_ids": [
+            "b065-house-average-arrow",
+            "b065-label-house"
+          ]
+        },
+        {
+          "t_rel_est_s": 0.93,
+          "t_end_rel_est_s": 3.5,
+          "event": "Camera travels/orbits along arrow; it resolves into a radiating cluster of 13 shafts (thirteen-arrow rule, not cut's ~12 tips) from a glowing centre; average arrow stays brighter/thicker as distinct referent",
+          "asset_ids": [
+            "b065-cluster-shaft",
+            "b065-cluster-centre-glow",
+            "b065-house-average-arrow"
+          ],
+          "note": "b065-cluster-shaft is one sprite instanced 13x; average overlay is uncounted"
+        },
+        {
+          "t_rel_est_s": 3.5,
+          "t_end_rel_est_s": 6.98,
+          "event": "Star settles before 'average'; one pulse on average overlay at 'average' onset (peak -20ms); 'house' label fades back in, leader to average arrow tip (never a single shaft)",
+          "asset_ids": [
+            "b065-house-average-arrow",
+            "b065-label-house",
+            "b065-house-leader"
+          ]
+        },
+        {
+          "t_rel_est_s": 6.0,
+          "t_end_rel_est_s": 6.98,
+          "event": "Settled cluster holds into B066 (house local map) with no cut",
+          "asset_ids": [
+            "b065-cluster-shaft",
+            "b065-cluster-centre-glow"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md (Unit 6 locked narration B062-B065)",
+    "plans/context/B062.md EVENTS/PICTURE/AUDIO",
+    "plans/context/B063.md EVENTS/PICTURE/AUDIO",
+    "plans/context/B064.md EVENTS/PICTURE/AUDIO",
+    "plans/context/B065.md EVENTS/PICTURE/AUDIO",
+    "plans/context/HADI_WALKTHROUGH_20261211-1352.md step 14",
+    "plans/stage_inbox/_rejected/LAYER-B059-1.md (LAYER-B059-1 missing-PNG lesson)",
+    "plans/hq/lane_templates/NOEMA_STAGE_INBOX.md (binary assets need Drive HQ asset row)"
+  ],
+  "open": [
+    "Timings ESTIMATE pending CLOCK re-key and contiguity check",
+    "All 17 PNGs to-build/missing - do not stage until landed",
+    "ARC-8/9 boundary at B065 OPEN",
+    "'common origin' wording drift vs B052 'shared starting point' OPEN"
+  ]
+}
