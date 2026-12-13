@@ -1,0 +1,115 @@
+[
+ {
+  "job_id": "TLDR-0957",
+  "author": "ravi",
+  "files": [
+   "context/B068.1.md",
+   "context/B087.1.md",
+   "context/B087.2.md",
+   "context/B087.3.md",
+   "context/B087.4.md",
+   "context/B088.1.md",
+   "context/B088.2.md",
+   "context/B090.1.md",
+   "context/B090.md",
+   "context/B091.1.md",
+   "context/B091.2.md",
+   "context/B091.3.md",
+   "context/B091.4.md",
+   "context/B091.md",
+   "context/reports/TLDR-0957.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/15451.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 21,
+  "beat_bytes": {
+   "B068.1.md": [
+    14675,
+    16025
+   ],
+   "B087.1.md": [
+    5360,
+    5950
+   ],
+   "B087.2.md": [
+    4334,
+    4729
+   ],
+   "B087.3.md": [
+    3829,
+    4223
+   ],
+   "B087.4.md": [
+    3971,
+    4365
+   ],
+   "B088.1.md": [
+    3825,
+    4219
+   ],
+   "B088.2.md": [
+    4000,
+    4394
+   ],
+   "B090.1.md": [
+    3863,
+    4257
+   ],
+   "B090.md": [
+    4039,
+    4433
+   ],
+   "B091.1.md": [
+    3986,
+    4380
+   ],
+   "B091.2.md": [
+    3905,
+    4299
+   ],
+   "B091.3.md": [
+    3835,
+    4229
+   ],
+   "B091.4.md": [
+    4637,
+    5031
+   ],
+   "B091.md": [
+    3707,
+    4101
+   ],
+   "TLDR-0957.md": [
+    0,
+    466
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "17 gap lines re-anchored U10->15108 B068.1->10628, L-551, HQ ack",
+  "enqueued_at": 1797174429.2797847
+ },
+ {
+  "job_id": "SWEEP-1010",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-14/PROMPTS.md",
+   "context/units/unit-14/v2work/tray_p04.json",
+   "context/units/unit-14/v2work/tray_p13.json"
+  ],
+  "lines_added": 3,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    14533,
+    14777
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

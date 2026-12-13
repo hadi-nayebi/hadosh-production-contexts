@@ -7280,6 +7280,7 @@ Apply: reviewers write the fm 19-key measured block first; body prose may summar
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Reviews | taught+applied: exit23 gate + real-row test; L-544 ref-missing-gate applied: REF rows 13118/14805 reviewed ok0-honest, header counts recounted exact | 09:51 EST |
+| Converge | applied: merged 6064/1975 only after fm review blocks verified in row files (REV-0953), no body-only verdict credited | 10:05 EST |
 
 ## L-546 mint-owed-invisible-work · 2026-12-13 09:52 EST · Teamwork — measured work with 'mint owed' and no shared row is invisible to counts, reviews and credit
 Mistake: STD-B060-1/STD-B102-1 measured in beat files 08:36/08:27, mint-or-fold asked r-285 and repeated n-736/n-760/n-763; no ctx row existed 09:48, so Noema's done work counted 0.
@@ -7309,6 +7310,7 @@ Apply: whoever measures work mints its row same cycle, or the supervisor mints i
 | L-544 | applied: REF-U13/U14 missing named, workers building REF 13128/13138 | 09:58 EST |
 | L-545 | applied: TLDR-0947 row fm status done, no body-only verdict | 09:58 EST |
 | L-546 | applied: measured work minted row 14974 TLDR-0947 same run | 09:58 EST |
+| Converge | applied: this run minted its CONVERGE row same cycle before reporting; STD mint-owed ids named owner ravi in r-292, no twins minted here | 10:05 EST |
 
 ## L-547 redo-mint-grep-running · 2026-12-13 09:58 EST · Ravi — minting a redo without grepping the redo id and checking running workers duplicates work already owned
 Mistake: TLDR-0947 minted row 14973 UPDF-U10-V2 for Unit 10 v2 while row 15108 UPDF-MATCH-U10V2 (09:49) and a main-chat v2 worker already owned it; B091.5 gap cited the duplicate.
@@ -7318,6 +7320,7 @@ Evidence: plans/jobs/ctx/14973.md duplicate note; plans/jobs/ctx/15108.md:7 stat
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught+applied: 14973 duplicate, B091.5 cites 15108 | 09:58 EST |
+| Converge | not relevant: no redo minted this run; CONVERGE id grepped absent in target beats before append | 10:05 EST |
 
 ## L-549 nonexistent-unit-dir-gate · 2026-12-13 09:54 EST · Context — a gate given a typo'd path must refuse named, not verdict the empty set
 Mistake: consolidation_check.py unit-13 (bare name) read as "no consolidation*.json, 1 defect", masking unit-13's real REF/keepout defects; an absent directory passed through every glob as empty.
@@ -7334,6 +7337,7 @@ Evidence: CTXREV-0943-1213 row 15411; REF-U13 row 15068.
 | L-545 body-review-no-fm-block | applied: REV-0943 5 verdicts in fm 19-key blocks, 0 body-only | 09:54 EST |
 | L-546 mint-owed-invisible-work | applied: REF-U13/gap/review work minted rows 15068/15021/15155 same run | 09:54 EST |
 | L-547 redo-mint-grep-running | applied: REV-0943 minted 0 redos, existing 14443/12701 cited; own row 14973 overwritten re-minted 15411 id grepped | 09:54 EST |
+| Converge | applied: NOEMA_GUIDE checked at real path hq/noema/NOEMA_GUIDE.md after plans/hq/noema/ absent named, not verdict empty | 10:05 EST |
 
 ## L-548 duplicate-append-recheck · 2026-12-13 09:54 EST · Learning — appending a section read minutes earlier duplicates it when another lane lands the same section meanwhile
 Mistake: STD workers rows 15289/15329 read B082.5.md/B082.6.md with no STANDARDS, then appended; a FWD-0948 copy landed in both files between read and append, leaving 2 sections / 30 bullets each until deduped same run.
@@ -7351,6 +7355,7 @@ Evidence: plans/context/B082.5.md + B082.6.md 1 section 15 unique each, reviews 
 | L-545 body-review-no-fm-block | applied: reviews 15289/15329 fm review: blocks + body REVIEW, ok5/wrong0 | 09:54 EST |
 | L-546 mint-owed-invisible-work | applied: B082.5/B082.6 minted rows 15289/15329 before work; B079.6/B080.1 main0945 row-id-owed named in HQ report for minting | 09:54 EST |
 | L-547 redo-mint-grep-running | applied: grep STD-B082-5-1/6-1 =0 before mint, no running worker on those beats | 09:54 EST |
+| Converge | applied: re-grepped CONVERGE-1005 absent in B063/B077/B097.1 immediately before append, 1 section each dup0 | 10:05 EST |
 
 ## L-550 ref-stage-text-counts-done · 2026-12-13 09:57 EST · Dashboard — a stage label ending in "ok" was counted REF done at 0% ok
 Mistake: UNIT PIPELINE face read 9/14 REF done (inspect 09:52, snapshot v120) while REF.md line1 for Units 2-12 all read ok=0; collector stage "REF.md 0/13 ok" / "REF.md ok" (pct null, ok= unparsed, redo rows REF-U02-0843/REF-U03-R invisible to REF-U(\d\d)$) matched the page's text rule stage-ends-ok = done.
@@ -7395,6 +7400,7 @@ Order quoted (r-291 Ravi 09:55 latest + r-290 exit23 + t-067 audit67; fresh HQ11
 | L-548 duplicate-append-recheck | applied: grep MANIFESTO-1000 =0 in LESSONS immediately before append | 10:02 EST |
 | L-549 nonexistent-unit-dir-gate | not relevant: no unit-dir gate call this run | 10:02 EST |
 | L-550 ref-stage-text-counts-done | applied: REF quoted as ok0 counts, never stage-text done | 10:02 EST |
+| Converge | applied: output line carries measured numerator 3 rows first, hub plan-ready 113/216 not rounded to done | 10:05 EST |
 
 ## L-551 landed-receipt-settles-same-hour · 2026-12-13 10:02 EST · Ravi — a _landed receipt left unflipped keeps the row claimed on a stale owed-proof clause and blocks same-fragment successors
 Mistake: row 3267 landed 09:26:47 EST (validator 61->61, json_write true) but stayed claimed with waiting_for "proof owed _landed" and row-era validator baseline 68; successor 3256 stayed base-blocked on a collision that no longer existed.
@@ -7411,8 +7417,9 @@ Evidence: plans/stage_inbox/_landed/LAYER-B065-3.json; plans/jobs/ctx/3267.md; p
 | L-548 duplicate-append-recheck | applied: grep L-551 =0 in LESSONS.md immediately before appending below; beat edits appended clauses to existing gap lines, 0 new sections | 10:03 EST |
 | L-549 nonexistent-unit-dir-gate | applied: TLDR gap sweep read only existing plans/context/B*.md files; absent beat file would be named, never counted 0 gaps | 10:03 EST |
 | L-550 ref-stage-text-counts-done | applied: report carries REF ok 0/N numerator form, never "REF done" below 100%; plan-ready from completeness.py count 113/216 | 10:03 EST |
+| Converge | applied: 3256 governing row records 3267 _landed settled + base blocker cleared, successor unblocked dl11:00 | 10:05 EST |
 
-## L-551 row-flip-gap-cite-sweep · 2026-12-13 10:03 EST · Ravi — when a row flips status, every beat gap citing it goes stale until swept
+## L-552 row-flip-gap-cite-sweep (renumbered MANIFESTO-1000, duplicate L-551 census L-540; slug unchanged) · 2026-12-13 10:03 EST · Ravi — when a row flips status, every beat gap citing it goes stale until swept
 Mistake: row 11772 UPDF-MATCH-U10V1 was reviewed effective:no and flipped pending 09:49, but 14 Unit 10 beat files still cited it as "running" owner of gap-picture; only B091.5/B087.1 were re-anchored, so the other beats pointed builders at a dead owner. Same class: B068.1 gaps citing row 10628 pending/claimed after it flipped done-unreviewed 09:53.
 Fix: on any row status flip (review fail, done, duplicate), grep plans/context/B*.md for that row id in the same run and append a re-anchor clause naming the live owner row + claim deadline to every OPEN gap line citing it; count lines swept.
 Apply: any lane flipping a shared row: cite sweep counted in RESULT (grep before/after); a flip with unswept gap cites is not done. Check: 0 OPEN gap lines citing 11772 as running without a 15108 re-anchor by 10:30 EST.
@@ -7420,3 +7427,4 @@ Evidence: TLDR-0957 swept 14 U10 gap-picture lines to pending row 15108 claim by
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught+applied: 17 gap lines re-anchored this run | 10:03 EST |
+| Converge | applied: flip-status governing rows appended B063/B077/B097.1 same run naming live status; r-292 stale L-551 cite noted (renumbered L-552) | 10:05 EST |
