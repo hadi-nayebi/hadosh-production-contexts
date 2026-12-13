@@ -1,0 +1,92 @@
+[
+ {
+  "job_id": "TX-U11-LOCK",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11822.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "minted pending: Unit 11 locked transcript to staging (Ravi TTS, ASR exact, pace 4.8-5.4, serial after 10204/11021/11236/11762)",
+  "enqueued_at": 1797155943.452497
+ },
+ {
+  "job_id": "CTXREV-0443-1213",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/consolidation_check.py",
+   "context/reports/CTXREV-0443-1213.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/11852.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    19326,
+    19911
+   ],
+   "CTXREV-0443-1213.md": [
+    0,
+    534
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "unit10/11 anchor checks, gaps re-anchored, reviews, keepout gate L-473",
+  "enqueued_at": 1797156095.0635824
+ },
+ {
+  "job_id": "SYNC-MERGE-0503",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6136.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0503",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-03/groundtruth/CLOCK_TABLE.md",
+   "context/units/unit-03/groundtruth/CLOCK_TABLE_v3.md",
+   "context/units/unit-05/v4work/render/p21.proj.json",
+   "context/units/unit-07/compose_u07_v2.py",
+   "context/units/unit-07/restore_boxes_v1.json",
+   "context/units/unit-10/v1work/render/p10.proj.json",
+   "context/units/unit-10/v1work/render/p11.proj.json",
+   "context/units/unit-11/v1work/panels_u11.py",
+   "context/units/unit-11/v1work/scene_u11_v1.py",
+   "context/units/unit-11/v1work/shots_u11_v1.json"
+  ],
+  "lines_added": 301,
+  "lines_removed": 271,
+  "beat_bytes": {
+   "CLOCK_TABLE.md": [
+    1402,
+    1690
+   ],
+   "CLOCK_TABLE_v3.md": [
+    0,
+    1402
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

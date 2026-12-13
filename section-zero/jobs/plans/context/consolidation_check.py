@@ -109,6 +109,22 @@ if _uj.exists():
             _beat_defects.append(f"{unit.name}: TRANSCRIPT_LOCKED.md stale beside newer {_drafts2[-1].name} "
                                  f"({len(_lrows)} vs {len(_drows2)} rows differ; re-lock or remove LOCKED, "
                                  f"gates prefer LOCKED and would check superseded text)")
+# Keepout gate (CTXREV-0443): desc template for units 08-11 dropped the
+# keepout field entirely (0/17, 0/15, 0/25, 0/17 panels) while units 01-07
+# descs carry measured keepout boxes; balloon placement then has nothing
+# measured to place against and no gate named it. Newest desc only, and
+# before the no-consolidation exit so unit-10 is named too.
+_descs = sorted(unit.glob("desc_v*.json"),
+                key=lambda q: int(re.search(r"desc_v(\d+)", q.name).group(1)))
+if _descs:
+    try:
+        _panels = json.loads(_descs[-1].read_text()).get("panels") or []
+        _missing = sum(1 for p in _panels if isinstance(p, dict) and not p.get("keepout"))
+        if _panels and _missing:
+            _beat_defects.append(f"keepout: {_descs[-1].name} {_missing}/{len(_panels)} panels "
+                                 f"missing keepout (balloon placement unmeasured)")
+    except Exception:
+        pass
 _cfiles = list(unit.glob("consolidation*.json"))
 if not _cfiles:  # CTXREV-2143: unit-04/05 crashed FileNotFoundError; refuse cleanly, no score exists
     for _d in _beat_defects:

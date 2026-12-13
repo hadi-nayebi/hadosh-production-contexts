@@ -33,10 +33,9 @@ def homes(n):
         cap(pc, (cb[0] + cb[2] + 10, cb[1] + cb[3] / 2 - 12), 'timber cabin', 21, anchor='lm'); cap(pc, (cb[0] + cb[2] + 10, cb[1] + cb[3] / 2 + 14), '48 sq m, 75 yr', 19, anchor='lm')
         cap(pc, (mn[0] + mn[2] + 10, mn[1] + mn[3] / 2 - 12), 'stone manor', 21, anchor='lm'); cap(pc, (mn[0] + mn[2] + 10, mn[1] + mn[3] / 2 + 14), '284 sq m, 135 yr', 19, anchor='lm')
         if n == 1: cap(pc, (O[0] - 190, O[1] - 46), 'house', 30, col=(246, 207, 117), font=F_B)
-        if n == 2:
-            import spec_u07_v2 as S
-            for word, v, off in (('floor area', S.E1 * 1.8, (-95, 0)), ('age', S.E2 * 1.8, (30, -34))):   # label at the projected (area, age) floor direction, no axis line
-                p = proj(n, v)[0] + off; cap(pc, (min(max(p[0], 90), 1190), min(max(p[1], 40), 690)), word, 26, col=(226, 224, 232))
+        if n == 2:   # v2d: floor area = how far a home leans from plain 'house' (theta), age = which way round it turns (phi); words beside the halo, no axis lines
+            cap(pc, (O[0] - 40, O[1] + 70), 'floor area: how far it leans', 23, col=(226, 224, 232), anchor='rm')
+            cap(pc, (O[0] - 40, O[1] + 104), 'age: which way round', 23, col=(226, 224, 232), anchor='rm')
     if n in (3, 4, 5, 7):
         a, b = T['timber cabin'], T['stone cottage']
         up, lo = (a, b) if a[1] < b[1] else (b, a); cab_up = a[1] < b[1]
@@ -46,7 +45,7 @@ def homes(n):
         cap(pc, (p1[0] + p1[2] + 10, p1[1] + p1[3] / 2), 'timber cabin' if cab_up else 'stone cottage', 21, anchor='lm')
         cap(pc, (p2[0] + p2[2] + 10, p2[1] + p2[3] / 2), 'stone cottage' if cab_up else 'timber cabin', 21, anchor='lm')
         if n in (3, 4): cap(pc, (max(p1[0], p2[0]) + max(p1[2], p2[2]) + 10, (p1[1] + p1[3] + p2[1]) / 2), 'both: 48 sq m, 75 yr', 19, col=(255, 232, 186), anchor='lm')
-        if n == 4: q = 46; pc.paste(QCHIP, ((a[0] + b[0]) / 2 - q / 2 - 70 * side, (a[1] + b[1]) / 2 - q / 2, q, q))
+        if n == 4: q = 46; pc.paste(QCHIP, ((a[0] + b[0]) / 2 - q / 2 - 40 * side, (a[1] + b[1]) / 2 - q / 2 + 70, q, q))
         if n == 5: t = T['material']; cap(pc, (t[0] + 8, t[1] - 24), 'material', 26, col=(214, 232, 228))
     if n in (6, 8):
         import spec_u07_v2 as S

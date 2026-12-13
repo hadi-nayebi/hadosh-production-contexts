@@ -13,7 +13,7 @@ W, HH = 2048, 1152
 HAND = os.path.join(U, '..', 'unit-01', 'fonts', 'Kalam-Bold.ttf')
 ph = ['A', 'vessel', 'made', 'to', 'travel', 'on', 'water']; ph2 = ['A', 'vessel', 'made', 'to', 'store', 'water']
 s1 = ['The', 'boat', 'crossed', 'the', 'lake', 'before', 'dawn']; s2 = ['A', 'lantern', 'waited', 'on', 'the', 'far', 'shore']
-def words(pref, ws, dy=-46): return [(f'{pref}_w{i}', w, 0, dy) for i, w in enumerate(ws)]
+def words(pref, ws, dy=-46): return [(f'{pref}_w{i}', w, 0, dy if i % 2 == 0 else -dy) for i, w in enumerate(ws)]
 LAB = {  # key in proj, text, dx, dy (px at 2048)
  2: [('add_boat', 'boat', -10, 44), ('add_ness', 'ness', 40, 0), ('add_boatness', 'boatness', 30, -40)],
  3: words('c', ph), 4: words('c', ph) + [('leaf_boat', 'boat', 30, -30)],

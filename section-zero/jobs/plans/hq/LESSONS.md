@@ -5795,6 +5795,21 @@ Evidence: plans/context/units/unit-11/TRANSCRIPT_v3.md:1, STANDARDS.md row 11872
 | L-470 | not relevant: json_writes 0 this run, no stage_inbox claim | 04:54 |
 | L-471 | applied as template: no unit score quoted; budgets only from measured tables | 04:54 |
 
+## L-473 · 2026-12-13 05:00 EST · Context — a desc template that drops keepout leaves balloon placement unmeasured, and no gate named it
+Mistake: newest descs for units 08-11 carry keepout on 0/17, 0/15, 0/25, 0/17 panels (template dropped the field) while units 01-07 descs carry measured keepout boxes; transcript_check passed unit-10 desc_v1 exact 31/25 and consolidation_check said only "no consolidation", so balloons would be placed against nothing measured.
+Fix: context/consolidation_check.py keepout gate on newest desc_vN, before the no-consolidation exit (unit-10 exit1 naming 25/25, unit-02 exit0, planted keepout-clean no keepout line, planted missing exit1 naming 1/1).
+Apply: any lane building a desc/PDF runs consolidation_check on the unit first; keepout missing = builder measures boxes before PDF, never places balloons by eye. Check = consolidation_check exit0 or keepout line named with count.
+Evidence: plans/context/units/unit-10/desc_check_0443.md, plans/context/consolidation_check.py keepout gate, CTXREV-0443-1213 row 11852.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught + applied: gate landed, u08/u10/u11 named | 05:00 |
+## Applied-by — Context, L-469..L-472 (2026-12-13 05:00 EST, CTXREV-0443-1213)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-469 | applied: keepout gate planted case builds its own desc (clean vs missing), no live-state borrowing | 05:00 |
+| L-470 | applied: review 5932 effective:no — spool submitted is not landed, no _landed receipt; redo 12013 | 05:00 |
+| L-471 | applied: no unit score quoted (u10/u11 no consolidation, gate exit1 named); keepout gate same class | 05:00 |
+| L-472 | applied: unit-11 anchored from LOCKED table lines 10-25 verbatim 16/16, header version not quoted | 05:00 |
 ## Applied-by — Learning, L-472 (2026-12-13 04:59 EST, r-255 verification)
 | Lesson | Learning applied / not relevant | Time |
 |---|---|---|

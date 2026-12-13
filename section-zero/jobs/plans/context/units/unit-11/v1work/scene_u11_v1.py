@@ -120,7 +120,7 @@ def build(shot):
             if n == 'G': continue
             on = n in hifam
             sphere(P(n), 0.13 if on else 0.09, emis(hexrgb('#fff3c4'), 12 if on else 6)); pj('node_' + n, P(n))
-            if on: sphere(P(n), 0.9, emis(hexrgb(NODES[n]['col']), 0.9, 0.10))
+            # no halo disc (Hadi 03:47: no shaded areas)
         sphere(P('G'), 0.12, emis(hexrgb('#fffbe8'), 14)); pj('node_G', P('G'))
     # ---------------- right side ----------------
     for it in shot.get('right', []):
