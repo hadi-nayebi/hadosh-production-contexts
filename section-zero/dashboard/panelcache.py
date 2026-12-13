@@ -15,6 +15,7 @@ import atexit, json, os, signal, sys, time
 _DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.panel_cache')
 _caches = {}   # name -> {key: value}
 _dirty = set()
+_seen = {}  # v108: keys touched this run; flush prunes unseen (83MB jobrec of dead mtime keys re-dumped every 10s = collect timeouts 05:28/05:32)
 STATS = {}     # name -> {'hit': n, 'miss': n}
 
 def _load(name):
@@ -43,6 +44,11 @@ def _flush():
 
 def _flush_names(names):
     for name in names:
+        # v108: prune keys not seen this run (changed/deleted inputs) when the
+        # run touched a real working set; unseen only ever costs a recompute.
+        seen = _seen.get(name) or set()
+        if len(seen) > 1000 and name in _caches:
+            _caches[name] = {k: v for k, v in _caches[name].items() if k in seen}
         try:
             os.makedirs(_DIR, exist_ok=True)
             tmp = os.path.join(_DIR, name + '.json.tmp')
@@ -89,6 +95,7 @@ def cached(name, key, fn):
     if key is None:
         return fn()
     c = _load(name)
+    _seen.setdefault(name, set()).add(key)
     if key in c:
         STATS[name]['hit'] += 1
         return c[key]
@@ -96,7 +103,7 @@ def cached(name, key, fn):
     val = fn()
     c[key] = val
     _dirty.add(name)
-    if time.time() - _last_flush[0] > 10:
+    if time.time() - _last_flush[0] > 120:  # v108: was 10s — full 83MB dump each time; SIGTERM/atexit still flush
         _flush(); _last_flush[0] = time.time()
     return val
 
