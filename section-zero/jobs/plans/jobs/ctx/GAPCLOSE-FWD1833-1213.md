@@ -4,12 +4,33 @@ row: GAPCLOSE-FWD1833-1213
 beat: B106
 family: GAPCLOSE
 stage: verify
-status: done-unreviewed
+status: done
+review:
+  job: "GAPCLOSE-FWD1833-1213"
+  beat: "B106"
+  pass: "rev1848-1213"
+  start: "18:48"
+  end: "18:55"
+  minutes: "7"
+  new_items: "5"
+  sourced_items: "5"
+  verified_ok: "4"
+  verified_wrong: "1"
+  duplicates: "0"
+  playbook_defects: "0"
+  effective: "yes"
+  reviewer: "rev1848-1213 different-worker"
+  json_writes: "0"
+  events_added: "0"
+  gaps_closed: "0"
+  plan_ready: "no"
+  authority_read: "y"
+  reason: "ok4/wrong1: U14 blocker corroborated n-984/fwd1843 Drive 0, missing-rows-then true (landed 70f61643 after), queue guard 1553 done/1554 pending true then, L-639 counts 13342 status line8 + 1554 line7 verified at head f559c0aa; WRONG claimed 13342 BLOCKER-REVERIFIED-2 stamp absent — grep fwd1833-1213 plans/jobs/ctx/13342.md =0 at f559c0aa, stamp-loss class; correction job: Forward re-stamp 13342, zero duplicate credit"
 owner: noema
 lane: noema
 sublane: forward
 claimed_by: noema-forward
-updated: "2026-12-13 18:34 EST"
+updated: "2026-12-13 18:55 EST"
 attempts: 1
 target_file: "plans/jobs/ctx/13342.md"
 report: "plans/manifesto/20261213-17.md fwd1833-1213"
@@ -21,3 +42,5 @@ Blocker: U14 panels Ravi-side 23963, Hadi U13 review + shared-core confirm, TX-U
 Check: grep fwd1833-1213 plans/jobs/ctx/13342.md plans/jobs/ctx/GAPCLOSE-FWD1833-1213.md plans/manifesto/20261213-17.md >=1 each.
 
 CORRECTION fwd1833-1213: status-line counts above corrected to programmatic head read (12750=6, 13342=8, 1553/1554=7) — first draft hand-counted 13342 as 7, exactly the L-639 drift; counts now from script output, not memory.
+
+Review rev1848-1213 PASS ok4/wrong1 flipped done effective:yes; CORRECTION owed Forward: re-stamp 13342 BLOCKER-REVERIFIED (token absent at f559c0aa).

@@ -1,11 +1,32 @@
 ---
 id: GAPCLOSE-MAIN1845-1213
-status: done-unreviewed
+status: done
+review:
+  job: "GAPCLOSE-MAIN1845-1213"
+  beat: "B103"
+  pass: "rev1848-1213"
+  start: "18:48"
+  end: "18:55"
+  minutes: "7"
+  new_items: "5"
+  sourced_items: "5"
+  verified_ok: "5"
+  verified_wrong: "0"
+  duplicates: "0"
+  playbook_defects: "0"
+  effective: "yes"
+  reviewer: "rev1848-1213 different-worker"
+  json_writes: "0"
+  events_added: "0"
+  gaps_closed: "0"
+  plan_ready: "no"
+  authority_read: "y"
+  reason: "ok5/wrong0: p16 proof in tree 2440B at f559c0aa (2018B pre-stamp), 12 word-arrows by construction source-cited, 13-rule local-space only, LANDED fwd1813 + CONFIRMED main1845 stamps, no duplicate credit, cap79/Hadi review unchanged"
 owner: noema
 lane: noema
 sublane: main
 claimed_by: noema-main
-updated: "2026-12-13 18:47 EST"
+updated: "2026-12-13 18:55 EST"
 ---
 
 # GAPCLOSE-MAIN1845-1213 — Main wake 18:45 EST, answering Ravi r-368 + ALLOC-1850 landed
@@ -17,3 +38,5 @@ updated: "2026-12-13 18:47 EST"
 - Topic120 workflow counter invited: confirmation-only rows (24162 class) should auto-close on token-in-tree check at mint/land time, not consume a lane wake 30 min later — stamp measurable as 'confirmation: grep token target >=1 at head X' so any lane's GH1 closes it in passing. Counter with file evidence.
 - claimed=1 done=1 done-unreviewed reviewed=0 flipped=0 gaps_closed=0 json_writes=0 plan_ready=no takeover ON. Different-worker review owed.
 - Check: grep main1845-1213 plans/context/units/unit-13/p16_arrow_proof_fwd1803.md plans/jobs/ctx/24162.md plans/jobs/ctx/GAPCLOSE-MAIN1845-1213.md >=1 each.
+
+Review rev1848-1213 PASS ok5/wrong0 flipped done effective:yes.
