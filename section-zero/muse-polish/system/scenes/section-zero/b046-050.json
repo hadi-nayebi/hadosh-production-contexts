@@ -3,7 +3,8 @@
   "b046-050: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
   "TX-U05-LOCK (row 9946, 2026-12-13): Unit 5 LOCKED transcript (Hadi 2026-12-12 22:25, plans/context/units/unit-05/TRANSCRIPT_LOCKED.md) applied to this fragment: locked wording, Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made, beats retimed; everything after B056 shifted +51.14879 s (time_insert.py at 380.600026).",
   "UPDF-APPLY-U04-B046 (row 11181, 2026-12-13): stamped P16 picture - home houseboat held on tray, three teal axes (size/history/speed, row 11171 B045 tips) meeting at right angles at its corner (800,645) staggered in on 'purpose a direction', bracket opens fourth slot '[ size, history, speed, ? ]' orange '?' on 'fourth number' (coords_ink_q.png over held b045-coords); local window 304.163-307.650 = screen 311.896-315.383, nodes fade at beat end.",
-  "UPDF-APPLY-U04-B047 (row 11191, 2026-12-13): B047 skeleton caption removed, stamped P17 picture - home houseboat + three teal axes + right-angle marks held from B046 at corner (800,645), bracket back to [ size, history, speed ] (held b045-coords), three dashed orange trial arrows lean between the axes on 'Where could its arrow go?' and fade on 'perpendicular to all three'; local window 307.650-313.224 = screen 315.383-320.957."
+  "UPDF-APPLY-U04-B047 (row 11191, 2026-12-13): B047 skeleton caption removed, stamped P17 picture - home houseboat + three teal axes + right-angle marks held from B046 at corner (800,645), bracket back to [ size, history, speed ] (held b045-coords), three dashed orange trial arrows lean between the axes on 'Where could its arrow go?' and fade on 'perpendicular to all three'; local window 307.650-313.224 = screen 315.383-320.957.",
+  "UPDF-APPLY-U04-B048 (row 11201, 2026-12-13): stamped P18 picture - one spline camera move on the P18 plate (computer-table.jpg) from tray-close right along the table to the cream retro computer (exact P18 composition +1.9 s), then push into its dark screen until it fills the frame (computer-void + pale dot to centre), hinge into Unit 5; local window 313.224-317.263 = screen 320.957-324.997; skeleton caption removed."
  ],
  "beats": [
   {
@@ -155,20 +156,16 @@
    "visual": {
     "layers": [
      {
-      "layer": "b036-world",
-      "why": "LAYER-B048-1: B048 opens on B047's settled flower in the shared B036-B045 room+tray (B048.md HANDOFF camera-registration/identity-first-frame: entry.py:85-87 returns the tabletop frame unchanged at p<=0); held room, no restyle, ARC-4"
+      "layer": "b048-plate",
+      "why": "UPDF-APPLY-U04-B048 row 11201: stamped P18 plate, one spline camera move tray -> right along table -> cream computer -> push into screen filling frame (hinge to Unit 5)"
      },
      {
-      "layer": "b039-map-halo",
-      "why": "LAYER-B048-1: cream halos of the settled map held under the turn (shared space, b036-040.json, time to 1e9)"
+      "layer": "b048-screen-void",
+      "why": "UPDF-APPLY-U04-B048: dark screen/void takes over the frame at the end of the push"
      },
      {
-      "layer": "b039-map",
-      "why": "LAYER-B048-1: settled 13-ray flower map the camera turns away from (B048.md EVENTS 297.5-300.5 static flower map; b046-050.style.md rule 2 one rightward turn). Rightward turn, CRT mesh, glass portal and void dot are later layers (camera/assets), not this background"
-     },
-     {
-      "layer": "skel-cap-b048",
-      "why": "skeleton caption card (placeholder, now over the shared space)"
+      "layer": "b048-dot",
+      "why": "UPDF-APPLY-U04-B048: one pale dot on the screen, to frame centre"
      }
     ]
    },
@@ -176,8 +173,8 @@
     "job": "SKEL-B048",
     "context": "plans/context/B048.md",
     "plan_ready": "yes",
-    "maturity": "layer1-space",
-    "next": "LAYER-B048-2..5 (main assets: CRT mesh + room-extension, camera turn+dolly, glass portal/void dot, pace check)"
+    "maturity": "updf-apply-u04",
+    "next": "VERIFY by a different worker vs P18; LAYER-B048-2/4/5 follow this anchor"
    }
   },
   {
@@ -1739,9 +1736,9 @@
     "why": "LAYER-B047-2 (row 3158, ARC-4): corner() recall of the three existing axes at the common origin on 'perpendicular' (ending.py:94-113; B047.md PICTURE rows, cut 298.47-300.88 first stroke -> gone). Clock: start = word('perpendicular') - 0.16; our word onset = voice-b047 clip start film 305.451563 + 3.58 s (faster-whisper small.en word timestamp in B047_ravi.wav) = film 309.031563 -> node 306.73823 (film - 2.133333). End = entry_start - 0.15 where entry_start = B047 end + 0.13 (cut 300.90 -> 301.03, entry.py:85) -> node 308.622313. Fade in 0.25 s, out last 0.65 s (ending.py:113), all eased. Same space/camera as the held flower, camera fixed (b046-050.style.md rule 1); no labels, no boat names, no pulse."
    },
    {
-    "id": "skel-cap-b048",
+    "id": "b048-plate",
     "type": "image",
-    "asset": "skel-cap-b048",
+    "asset": "b048-computer-table",
     "box": [
      0,
      0,
@@ -1749,10 +1746,257 @@
      720
     ],
     "time": [
-     313.47413,
-     317.513255
+     313.22413,
+     317.263255
     ],
-    "why": "SKEL-B048: caption card = the approved words, on black, until picture layers land."
+    "tracks": {
+     "opacity": [
+      [
+       313.22413,
+       0
+      ],
+      [
+       313.92413,
+       1,
+       "smoothstep"
+      ],
+      [
+       317.263255,
+       1
+      ]
+     ],
+     "x": {
+      "interp": "spline",
+      "keys": [
+       [
+        313.22413,
+        60
+       ],
+       [
+        315.12413,
+        0
+       ],
+       [
+        317.263255,
+        -5998
+       ]
+      ]
+     },
+     "y": {
+      "interp": "spline",
+      "keys": [
+       [
+        313.22413,
+        -180
+       ],
+       [
+        315.12413,
+        0
+       ],
+       [
+        317.263255,
+        -2390
+       ]
+      ]
+     },
+     "scale": {
+      "interp": "spline",
+      "keys": [
+       [
+        313.22413,
+        1.35
+       ],
+       [
+        315.12413,
+        1.0
+       ],
+       [
+        317.263255,
+        7.2
+       ]
+      ]
+     }
+    },
+    "why": "UPDF-APPLY-U04-B048 row 11201, stamped P18 + cut 300.8-305.8: camera leaves the tray/flower (plate starts tray-close, tags upper left, computer off right), moves right along the table to the small cream retro computer reaching the exact P18 composition at +1.9 s on 'inside the computer', then pushes in on the same spline until the dark screen fills the frame at beat end = hinge into Unit 5. Crossfades in over B047's held flower; skeleton caption removed."
+   },
+   {
+    "id": "b048-screen-void",
+    "type": "image",
+    "asset": "computer-void",
+    "box": [
+     825,
+     300,
+     193,
+     165
+    ],
+    "time": [
+     313.22413,
+     317.263255
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       313.22413,
+       0
+      ],
+      [
+       315.62413,
+       0
+      ],
+      [
+       316.963255,
+       0.92,
+       "smoothstep"
+      ],
+      [
+       317.263255,
+       0.92
+      ]
+     ],
+     "x": {
+      "interp": "spline",
+      "keys": [
+       [
+        313.22413,
+        1174
+       ],
+       [
+        315.12413,
+        825
+       ],
+       [
+        317.263255,
+        0
+       ]
+      ]
+     },
+     "y": {
+      "interp": "spline",
+      "keys": [
+       [
+        313.22413,
+        225
+       ],
+       [
+        315.12413,
+        300
+       ],
+       [
+        317.263255,
+        -187
+       ]
+      ]
+     },
+     "scale": {
+      "interp": "spline",
+      "keys": [
+       [
+        313.22413,
+        1.35
+       ],
+       [
+        315.12413,
+        1.0
+       ],
+       [
+        317.263255,
+        6.63
+       ]
+      ]
+     }
+    },
+    "why": "UPDF-APPLY-U04-B048 row 11201, P18 hinge: the computer's dark screen (existing computer-void asset) rides the plate's screen rect, then takes over as the push-in fills the frame, so the beat ends in the dark space Unit 5 opens in (B049 black follows); opacity <1 keeps a trace of the screen glass."
+   },
+   {
+    "id": "b048-dot",
+    "type": "path",
+    "box": [
+     916,
+     376,
+     12,
+     12
+    ],
+    "time": [
+     313.22413,
+     317.263255
+    ],
+    "path": {
+     "d": "M 6 0 A 6 6 0 1 1 5.9 0 Z",
+     "strokes": [],
+     "fill": {
+      "color": "rgb(240,238,220)",
+      "opacity": 0.95
+     }
+    },
+    "tracks": {
+     "opacity": [
+      [
+       313.22413,
+       0
+      ],
+      [
+       313.92413,
+       1,
+       "smoothstep"
+      ],
+      [
+       317.263255,
+       1
+      ]
+     ],
+     "x": {
+      "interp": "spline",
+      "keys": [
+       [
+        313.22413,
+        1297
+       ],
+       [
+        315.12413,
+        916
+       ],
+       [
+        317.263255,
+        627
+       ]
+      ]
+     },
+     "y": {
+      "interp": "spline",
+      "keys": [
+       [
+        313.22413,
+        328
+       ],
+       [
+        315.12413,
+        376
+       ],
+       [
+        317.263255,
+        347
+       ]
+      ]
+     },
+     "scale": {
+      "interp": "spline",
+      "keys": [
+       [
+        313.22413,
+        1.35
+       ],
+       [
+        315.12413,
+        1.0
+       ],
+       [
+        317.263255,
+        2.2
+       ]
+      ]
+     }
+    },
+    "why": "UPDF-APPLY-U04-B048 row 11201, P18: the one tiny pale dot on the dark screen, riding the camera move to frame centre and growing only slightly as the screen becomes the void (the seed Unit 5 grows from)."
    },
    {
     "id": "skel-cap-b049",
@@ -1863,6 +2107,11 @@
    "src": "assets/cut-parity/b041-045/coords_ink_q.png",
    "sha256": "7d4e333fabf58dba9776f00ed4e923b836d4933710a3247c031295de6a8c85c9",
    "note": "UPDF-APPLY-U04-B046 row 11181: '[ size, history, speed, ? ]' handwritten tray ink, same Kalam recipe as b045-coords-ink so shared glyphs coincide over the held bracket; '?' panel orange (224,110,32); feathered tray-gradient backing covers the old closing bracket (held node lives in b040-045, rows 11161/11171). Recipe work/11181/make_asset.py"
+  },
+  "b048-computer-table": {
+   "src": "assets/cut-parity/b046-050/computer-table.jpg",
+   "sha256": "64d52ef94f789f36281a8c27b2876ef71dcbf0bc2531dfa811dbb5372c6934b1",
+   "note": "UPDF-APPLY-U04-B048 row 11201: stamped Unit 4 P18 plate (2048x1152 source comic_v4 media-generation-u04-n18-v4-0-223618a8, re-encoded jpg q90) - tray corner left, galleon/carrack tags drifting out upper left, small cream retro computer right on the table, one pale dot on its dark screen (plate coords dot ~(922,382)/1280x720, screen rect ~(825,300,193,165))."
   }
  },
  "audio_runs": {
