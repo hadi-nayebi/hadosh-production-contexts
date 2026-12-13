@@ -1,5 +1,5 @@
 # Unit 3 — STANDARDS (breaches only, for the unit PDF to carry)
-Row 9798 LEARN-UNIT03-STANDARDS, 2026-12-12 (America/New_York). Unit 3 = B021 s2–B035 + B035a + B036 s1 hinge, transcript LOCKED 20:28. Source: `plans/knowledge/BREACHES.md` (generated 2026-12-12 18:50 EST by std_compact.py), anchored grep `^| B021..B035 |` = **64 breach rows** across 15 beats (B021 5, B022 4, B023 6, B024 5, B025 3, B026 1, B027 3, B028 2, B029 3, B030 3, B031 6, B032 8, B033 4, B034 5, B035 6). Measured values below are copied from that file; truncated source strings there stay truncated — re-measure before building, do not treat a truncated value as exact beyond the number shown.
+Row 9798 LEARN-UNIT03-STANDARDS, 2026-12-12 (America/New_York). Unit 3 = B021 s2–B035 + B035.1 + B036 s1 hinge, transcript LOCKED 20:28. Source: `plans/knowledge/BREACHES.md` (generated 2026-12-12 18:50 EST by std_compact.py), anchored grep `^| B021..B035 |` = **64 breach rows** across 15 beats (B021 5, B022 4, B023 6, B024 5, B025 3, B026 1, B027 3, B028 2, B029 3, B030 3, B031 6, B032 8, B033 4, B034 5, B035 6). Measured values below are copied from that file; truncated source strings there stay truncated — re-measure before building, do not treat a truncated value as exact beyond the number shown.
 ## Hard caps first
 - **Caption time ≤7 s** (band ≥0.83 / ≤7 s): 9 breaches — B021 7.62 s, B022 7.13 s, B027 10.79 s, B029 8.83 s, B030 8.79 s, B032 12.97 s, B033 8.76 s, B034 7.05 s, B035 12.47 s. Fix shape: split into caption chunks each 0.83–7 s; do not shorten the locked wording to fit.
 - **Speech density ≤75%** of beat: 4 breaches — B023 83.7%, B025 81.6%, B030 75.2%, B032 77.2% (worse mode ravi). Fix shape: lengthen beat window / re-place clips, never time-stretch voice.
@@ -17,8 +17,8 @@ Row 9798 LEARN-UNIT03-STANDARDS, 2026-12-12 (America/New_York). Unit 3 = B021 s2
 - 6119 ATOM-B030-DENSITY — objective measures 83% clip/beat vs BREACHES 75.2% speech/beat; different measures, both over ≤75%.
 - No pending ATOM row cited here covers: caption time B021/B022/B027/B029/B030/B034, density B023/B025, voice pace B032. Those breaches remain uncovered by the six rows above — do not read this section as 'all hard caps have a fix queued'.
 
-## B035a — unmeasured
-B035a (new bridge beat, "So speed needs its own direction, perpendicular to both. Can you find it?") has **0 rows in BREACHES.md** — it is new and **unmeasured**, not breach-free. No caption-time, density or voice-pace number exists for it yet; the PDF must not carry invented numbers for B035a. B036 s1 hinge likewise has no row in this B021–B035 extract.
+## B035.1 — unmeasured
+B035.1 (new bridge beat, "So speed needs its own direction, perpendicular to both. Can you find it?") has **0 rows in BREACHES.md** — it is new and **unmeasured**, not breach-free. No caption-time, density or voice-pace number exists for it yet; the PDF must not carry invented numbers for B035.1. B036 s1 hinge likewise has no row in this B021–B035 extract.
 
 ## All 64 breaches by beat (hard caps in full above; rest rule: measured vs band)
 

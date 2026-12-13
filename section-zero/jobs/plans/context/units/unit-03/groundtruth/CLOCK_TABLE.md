@@ -17,9 +17,10 @@
 | B033 | 221.035–229.176 | 221.1 | 0.06 |
 | B034 | 229.908–236.958 | 230.1 | 0.19 |
 | B035 | 237.353–249.818 | 237.26 | -0.09 |
-| B035a | 249.9–252.9 | 249.9 | 0.0 |
+| B035.1 | 249.9–252.9 | 249.9 | 0.0 |
 | B036 | 250.268–251.2 | 250.22 | -0.05 |
 
 B021: the clip opens with Unit 2's hinge "You guessed it right." (123.26–124.16 s ASR), so the B021 lead is the hinge, not silence.
-B035a: no clip (row 9221). Proposed slot 249.9–252.9 s; B036 and everything after shifts ~+3 s when the take lands.
+B035.1: no clip (row 9221). Proposed slot 249.9–252.9 s; B036 and everything after shifts ~+3 s when the take lands.
 Unit 2's cut→film +2.145 s offset is not used: no cut time feeds this PDF.
+> B035.1 = old alias B035a (plans/context/BEAT_IDS.md, Hadi 23:08); renamed in this table by UPDF-MATCH-U03 v3, 2026-12-13.

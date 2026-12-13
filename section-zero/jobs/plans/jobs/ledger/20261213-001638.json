@@ -1,0 +1,265 @@
+[
+ {
+  "job_id": "CTX-RES-B102-2207R",
+  "author": "ravi",
+  "files": [
+   "context/B102.md",
+   "context/reports/CTX-RES-B102-2207R.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B102.md": [
+    76097,
+    78560
+   ],
+   "CTX-RES-B102-2207R.md": [
+    0,
+    1298
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "8 PROPOSED/STORY bullets B102 gaps 0->0",
+  "enqueued_at": 1797138804.5024123
+ },
+ {
+  "job_id": "CTX-RES-B099-2207R",
+  "author": "ravi",
+  "files": [
+   "context/B099.md",
+   "context/reports/CTX-RES-B099-2207R.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B099.md": [
+    67434,
+    69839
+   ],
+   "CTX-RES-B099-2207R.md": [
+    0,
+    1280
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B099 PROPOSED arc v4 bullets row 10382 done-unreviewed",
+  "enqueued_at": 1797138826.709057
+ },
+ {
+  "job_id": "TX-B086c",
+  "author": "ravi",
+  "files": [
+   "context/B086.3.md",
+   "context/reports/TX-B086c.md",
+   "jobs/ctx/5217.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B086.3.md": [
+    78153,
+    79877
+   ],
+   "TX-B086c.md": [
+    0,
+    1865
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "keep: 5.0 syl/s in band, pair-bright/fans-restore picture, ARC-12; fast staging take is retake defect not wording",
+  "enqueued_at": 1797138834.6386309
+ },
+ {
+  "job_id": "CTX-RES-B106-2207R",
+  "author": "ravi",
+  "files": [
+   "context/B106.md",
+   "context/reports/CTX-RES-B106-2207R.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "B106.md": [
+    83886,
+    86856
+   ],
+   "CTX-RES-B106-2207R.md": [
+    0,
+    1431
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B106 arc v4 PROPOSED bullets row 10385, gaps_open 0->0, fix pre-existing src/ cites",
+  "enqueued_at": 1797138847.995147
+ },
+ {
+  "job_id": "DASH-PLANREADY-DIVERGE-0013",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10398.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal row plan_ready divergence",
+  "enqueued_at": 1797138878.7388442
+ },
+ {
+  "job_id": "TX-B085",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5213.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797138889.19848
+ },
+ {
+  "job_id": "CTX-RES-B107-2207R",
+  "author": "ravi",
+  "files": [
+   "context/B107.md",
+   "context/reports/CTX-RES-B107-2207R.md",
+   "jobs/ctx/10386.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B107.md": [
+    67668,
+    70810
+   ],
+   "CTX-RES-B107-2207R.md": [
+    0,
+    1499
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B107 PROPOSED arc v4 bullets x8 src-verified gaps 0->0",
+  "enqueued_at": 1797138902.4303253
+ },
+ {
+  "job_id": "UPDF-MATCH-U05",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/render_frames_v1.sh",
+   "context/units/unit-05/render_survey_v1.sh"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "Unit 5 storyboard PDF v1: 27 panels from staging frames (+nocap scratch renders), locked-text balloons B049.1/B052.1/B053.1 ids, desc+PROPOSED per beat (Noema keep-outs credited), clock table, strengths/weaknesses, fresh checks 19/27 -> 22/27, score 87.3% (PDF binary in your_files, not committed)",
+  "enqueued_at": 1797138919.442988
+ },
+ {
+  "job_id": "RES-2313-R",
+  "author": "ravi",
+  "files": [
+   "context/B093.md",
+   "context/reports/RES-2313-R.md",
+   "jobs/ctx/10387.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B093.md": [
+    125623,
+    129291
+   ],
+   "RES-2313-R.md": [
+    0,
+    1481
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B093 S/HADI ending-revision themes vs cut, mirror gap named (no local/Drive copy, GitHub not fetched)",
+  "enqueued_at": 1797138954.7335367
+ },
+ {
+  "job_id": "SYNC-MERGE-0016",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0004.md",
+   "jobs/ctx/0007.md",
+   "jobs/ctx/0008.md",
+   "jobs/ctx/10093.md",
+   "jobs/ctx/10214.md",
+   "jobs/ctx/10244.md",
+   "jobs/ctx/10311.md",
+   "jobs/ctx/10328.md",
+   "jobs/ctx/10345.md",
+   "jobs/ctx/10373.md",
+   "jobs/ctx/10374.md",
+   "jobs/ctx/10375.md",
+   "jobs/ctx/10376.md",
+   "jobs/ctx/10377.md",
+   "jobs/ctx/2203.md",
+   "jobs/ctx/6119.md",
+   "jobs/ctx/7176.md",
+   "jobs/ctx/8534.md",
+   "jobs/ctx/9429.md"
+  ],
+  "lines_added": 181,
+  "lines_removed": 24,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 19 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0016",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-03/STANDARDS.md",
+   "context/units/unit-03/desc_v3.json",
+   "context/units/unit-03/groundtruth/CLOCK_TABLE.md",
+   "context/units/unit-03/unit-03.json",
+   "context/units/unit-06/PROMPTS.md"
+  ],
+  "lines_added": 1381,
+  "lines_removed": 30,
+  "beat_bytes": {
+   "STANDARDS.md": [
+    11789,
+    11793
+   ],
+   "CLOCK_TABLE.md": [
+    1275,
+    1402
+   ],
+   "PROMPTS.md": [
+    0,
+    2550
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
