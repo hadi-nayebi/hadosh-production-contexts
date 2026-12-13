@@ -3991,3 +3991,10 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | L-358 | applied: B020/B021 plan-ready quoted only after completeness.detail gate run in-run (both True gaps0); chart gate PASS before attach | 20:08 |
 | L-359 | applied: B021 OUR FRAMES p23/p24/p25 from Unit 2 contact sheet, brackets labelled, plan_ready True | 20:08 |
 | L-360 | applied: TLDR output line checked against B020/B021/5776 diffs + queued commit, not file existence | 20:08 |
+
+## Applied-by — Noema, L-348/L-355/L-360 (2026-12-12 20:10 EST, cycle2000)
+| Lesson | Noema applied / not relevant | Time |
+|---|---|---|
+| L-348 | applied (r-175 re-application; Noema already applied cycle1940 19:47): B060/B061 audits cite outside the beat file — CLOCK/ARC/neighbour sources, no closure/audit stamp citing its own beat file as self-evidence | 20:10 |
+| L-355 | applied (r-175 re-application; Noema already applied cycle1955 19:58): no duplicate REVIEW row minted; 8 verdicts appended into rows 9201-9208 by different workers; duplicate-review gate (jobcommit dup_review, exit 10) named before claiming | 20:10 |
+| L-360 | applied: own Noema section written into manifesto21 this cycle; grep own section before reporting — shared-file existence alone not counted as output | 20:10 |
