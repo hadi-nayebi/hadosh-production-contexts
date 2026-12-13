@@ -1,0 +1,82 @@
+[
+ {
+  "job_id": "STD-B068-1",
+  "author": "ravi",
+  "files": [
+   "context/B068.1.md",
+   "jobs/ctx/10990.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B068.1.md": [
+    3252,
+    11347
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "STD-B068.1 row10990 standards targets: 19w/105c/27syl CPS19.8 min-beat7.1s labels<=6/13",
+  "enqueued_at": 1797146653.8221745
+ },
+ {
+  "job_id": "LEARN-UNIT08-STANDARDS-V10",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-08/STANDARDS.md",
+   "jobs/ctx/10980.md"
+  ],
+  "lines_added": 179,
+  "lines_removed": 134,
+  "beat_bytes": {
+   "STANDARDS.md": [
+    13191,
+    15031
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "row 10980 Unit8 STANDARDS v10 measured: 226w/1249c/~317syl, footer wrong, ~90s budget, CPS/sentence/label/silent flags",
+  "enqueued_at": 1797146677.511908
+ },
+ {
+  "job_id": "SYNC-MERGE-0227",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/4018.md",
+   "jobs/ctx/4020.md",
+   "jobs/ctx/4022.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0227",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/units/unit-07/grade_v1_u07.py",
+   "context/units/unit-07/panel_plan_v1.json",
+   "context/units/unit-07/panel_sources_v1.json"
+  ],
+  "lines_added": 22,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    16295,
+    16863
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -1,135 +1,158 @@
 # Unit 8 — STANDARDS for the transcript, PDF and builders
 
 Row 10668 LEARN-UNIT08-STANDARDS (Learning), 2026-12-13 01:17 EST;
-measured update row 10845 LEARN-UNIT08-STANDARDS-V2, 2026-12-13
-01:48 EST. Unit 8 = concept sphere (Hadi 2026-12-13 01:00;
-`plans/context/units/unit-08/UNIT8_UNDERSTANDING.md`): 13 regrouped →
-add concepts → sphere, ~12,000 GPT dimensions, tails/stems only
-(tips hidden, cliffhanger — do NOT reveal the multi-origin plot),
-fly-over picks, thin to 13, reselected-13 reveal; language space
-opens Unit 9. **Transcript now exists: measured below is
-`TRANSCRIPT_v3.md` (01:55 EST, newest at measure time; v2 01:50
-superseded by the 4-beat ending).** Hadi 01:43: never narrate what
-the picture can show. Hadi 01:44: every pullback into another
-dimension is a thoughtful surprise, never crammed into the last
-seconds. This file never edits the PDF/JSON/beat files/transcript;
-Hadi's decisions win over every number below; no wording cuts
-proposed — holds/splits only.
+v10 measured update row 10980 LEARN-UNIT08-STANDARDS-V10,
+2026-12-13 02:20 EST. Unit 8 = concept sphere (Hadi 2026-12-13
+01:00; `plans/context/units/unit-08/UNIT8_UNDERSTANDING.md`):
+concepts added → hypersphere, ~12,000 GPT dimensions, surface
+points/paths hidden (cliffhanger — do NOT reveal the multi-origin
+plot), fly-over gender/plurality steps, silent rise, shared
+direction = English; language space opens Unit 9. **Transcript
+measured below is `TRANSCRIPT_v10.md` (02:14 EST, FINAL
+CANDIDATE, awaiting Hadi's lock at measure time; v3 section
+replaced).** Hadi 01:43: never narrate what the picture can show.
+Hadi 01:44: every pullback into another dimension is a thoughtful
+surprise, never crammed into the last seconds. Hadi 01:55: never
+say "thirteen" (13 is visual ease only). This file never edits
+the PDF/JSON/beat files/transcript; Hadi's decisions win over
+every number below; no wording cuts proposed — holds/splits only.
 
-## 1. Measured state: v3 transcript, not yet built
+## 1. Measured state: v10 transcript, not yet built
 
-- **0 BREACH rows for B079–B082** in `plans/knowledge/BREACHES.md`
-  (row 10668 grep). Nothing is built or live yet, so every flag
-  below is a design cap on the draft, not a film breach.
-- v3 structure vs Hadi's two rules: fly-over (B080.1) and thinning
-  (B082.4) are silent, no camera instruction is spoken anywhere,
-  and the ending is a 4-beat build (B082.5 thirteen/English →
-  B082.6 one way to name ideas → B082.7 silent ~3 s pullback →
-  B082.8 meaning line). The reveal is seen before it is explained
-  and does not answer Unit 9's B083 question. **That shape passes
-  01:43/01:44; the risks left are durations and label counts
-  (§2), not structure.**
+- Nothing for B079–B082 is built or live yet, so every flag below
+  is a design cap on the draft, not a film breach.
+- Structure vs Hadi's rules: the gender pairs are spoken over the
+  fly-over (B080.1, Hadi 02:05 restored them), B082.4 rise and
+  B082.7 pullback are silent, and the ending is B082.5 a few
+  concepts point their own way → B082.6 leaning the same way →
+  B082.7 silent pullback → B082.8 "What they share is English."
+  The reveal is seen before it is named and does not answer Unit
+  9's B083 question. **That shape passes 01:44; the risks are
+  total duration, B079.3's length, CPS card-holds and label
+  counts (§2), not structure.**
 
-## 2. v3 measured (script, row 10845, 2026-12-13 01:48 EST)
+## 2. v10 measured (script, row 10980, 2026-12-13 02:20 EST)
 
-Method: syllables = vowel-group count, silent-e dropped, GPT = 3
-(estimate ±5%); speech = syl ÷ 4.8–5.4 syl/s (house pace,
-`PACING.md` rule 9), mid @5.1; CPS speech-only = chars ÷ mid
-speech; CPS over min beat = chars ÷ (mid speech/0.75); cards =
-max(⌈mid speech/7⌉, ⌈chars/84⌉) (`LEGIBILITY.md` L3–L5); min
-beat = mid speech/0.75 (density ≤75%, `PACING.md` rule 7).
+Method: spoken table parsed directly; syllables = vowel-group
+count, silent-e dropped, GPT = 3, ChatGPT = 4, hypersphere = 3,
+idea = 3, every = 2 (estimate ±5%); speech = syl ÷ 4.8–5.4
+syl/s (house pace, `PACING.md` rule 9), mid @5.1; CPS
+speech-only = chars ÷ mid speech; CPS over min beat = chars ÷
+(mid speech/0.75); cards = max(⌈mid speech/7⌉, ⌈chars/84⌉)
+(`LEGIBILITY.md` L3–L5); min beat = mid speech/0.75 (density
+≤75%, `PACING.md` rule 7); sentences = terminal punctuation.
 Splitting into cards does NOT lower CPS; holding cards into the
 pauses, or fewer chars, does.
 
 | Beat | words | chars | syl | speech s @4.8–5.4 (mid) | CPS speech-only | CPS over min beat | cards | sentences | min beat s |
 |---|---|---|---|---|---|---|---|---|---|
 | B079.1 add every concept | 13 | 64 | ~17 | 3.1–3.5 (3.3) | 19.2 | 14.4 | 1 | 1 | 4.4 |
-| B079.2 twelve thousand | 12 | 81 | ~21 | 3.9–4.4 (4.1) | 19.7 | 14.8 | 1 | 1 | 5.5 |
-| B079.3 sliver / come back | 21 | 105 | ~25 | 4.6–5.2 (4.9) | **21.4** | 16.1 | 2 | **3** | 6.5 |
-| B080 no one placed them | 17 | 95 | ~22 | 4.1–4.6 (4.3) | **22.0** | 16.5 | 2 | 2 | 5.8 |
-| B082.1 man→woman…king→queen | 19 | 98 | ~24 | 4.4–5.0 (4.7) | **20.8** | 15.6 | 2 | 2 | 6.3 |
-| B082.2 boat→boats, sail→sailed | 6 | 30 | ~6 | 1.1–1.2 (1.2) | **25.5** | 19.1 | 1 | 2 | 1.6 |
-| B082.3 one direction, many pairs | 8 | 45 | ~12 | 2.2–2.5 (2.4) | 19.1 | 14.3 | 1 | 1 | 3.1 |
-| B082.5 thirteen / English | 13 | 67 | ~17 | 3.1–3.5 (3.3) | **20.1** | 15.1 | 1 | 2 | 4.4 |
-| B082.6 one way to name ideas | 10 | 48 | ~14 | 2.6–2.9 (2.7) | 17.5 | 13.1 | 1 | 1 | 3.7 |
-| B082.8 one corner / other languages | 19 | 105 | ~26 | 4.8–5.4 (5.1) | **20.6** | 15.4 | 2 | 2 | 6.8 |
+| B079.2 ball / hypersphere | 11 | 65 | ~18 | 3.3–3.8 (3.5) | 18.4 | 13.8 | 1 | 2 | 4.7 |
+| B079.3 twelve thousand / perpendicular | 38 | 226 | ~63 | 11.7–13.1 (12.4) | 18.3 | 13.7 | 3 | **3** | 16.5 |
+| B079.4 arrow as single point | 16 | 83 | ~20 | 3.7–4.2 (3.9) | **21.2** | 15.9 | 1 | 1 | 5.2 |
+| B079.5 whole path / hidden | 27 | 152 | ~37 | 6.9–7.7 (7.3) | **21.0** | 15.7 | 2 | 2 | 9.7 |
+| B079.6 seeing inside / stay on surface | 20 | 103 | ~25 | 4.6–5.2 (4.9) | **21.0** | 15.8 | 2 | 2 | 6.5 |
+| B080 neighborhoods we can read | 8 | 48 | ~12 | 2.2–2.5 (2.4) | **20.4** | 15.3 | 1 | 1 | 3.1 |
+| B080.1 man→woman…king→queen | 21 | 113 | ~28 | 5.2–5.8 (5.5) | **20.6** | 15.4 | 2 | **3** | 7.3 |
+| B082.1 same step / gender | 13 | 75 | ~20 | 3.7–4.2 (3.9) | 19.1 | 14.3 | 1 | 2 | 5.2 |
+| B082.2 boat→boats, house→houses | 14 | 88 | ~23 | 4.3–4.8 (4.5) | 19.5 | 14.6 | 2 | 2 | 6.0 |
+| B082.4 (silent) rise off surface | — | — | — | silent | — | — | 0 | — | floor §2 |
+| B082.5 a few concepts / own way | 17 | 80 | ~18 | 3.3–3.8 (3.5) | **22.7** | 17.0 | 1 | 2 | 4.7 |
+| B082.6 leaning the same way | 17 | 91 | ~21 | 3.9–4.4 (4.1) | **22.1** | 16.6 | 2 | 1 | 5.5 |
+| B082.7 (silent, ~3 s) pullback | — | — | — | silent | — | — | 0 | — | floor §2 |
+| B082.8 share is English | 11 | 61 | ~15 | 2.8–3.1 (2.9) | **20.7** | 15.6 | 1 | 2 | 3.9 |
 
-Totals: **138 words, 738 chars, ~184 syl, speech 34.1–38.3 s
-(mid 36.1 s), Σ min beats 48.1 s, 14 caption cards minimum**,
-10 spoken + 3 silent beats.
+Totals: **226 words, 1,249 chars, ~317 syl, speech 58.7–66.0 s
+(mid 62.2 s), Σ min beats 82.9 s, 20 caption cards minimum,
+13 spoken + 2 silent beats (15 rows).**
 
 ### Footer verdict
 
-v3 footer claims "~120 words spoken, ~70 s with three silent
-beats". **Words: wrong — measured 138, footer undercounts by 18
-(15%). Time: reachable only at the generous end, not the
-estimate's centre.** Σ min beats 48.1 s + silent minimums below
-(fly-over 6–9 + thinning 2.5–3 + pullback 3–5) = **~60–65 s**;
-70 s needs slow pace (4.8 syl/s) AND generous silent beats AND
-full unit-boundary gaps. Budget the unit at ~62 s, treat 70 s as
-the ceiling, and fix the footer word count when the transcript
-next iterates (flag only — this row does not edit it).
+v10 footer claims "~140 words spoken, ~75 s with three silent
+beats". **All three numbers are wrong.** Words: measured 226 —
+footer undercounts by 86 (the real count is 61% higher). Silent
+beats: the table has **2** (B082.4, B082.7), not three — the
+fly-over B080.1 is spoken in v10. Time: Σ min beats 82.9 s
+already exceeds 75 s before either silent beat; with the silent
+floors below (B082.4 ≥2.5 s + B082.7 ~4.5–5 s) the unit budgets
+at **~90 s** at the ≤75% density cap. Even speech alone (mid
+62.2 s) + silent floors = ~69 s at 100% density with zero gaps,
+so 75 s is reachable only by breaching density (62.2/75 = 83%
+speech) and cramming the pullback. Budget ~90 s, or Hadi trims
+wording — flag only, this row does not edit the transcript.
 
 ### Breaches / flags (caps: CPS ≤17 target / 20 hard, ≤7 s/card,
-≤42 chars/line, ≤2 lines, ≤2 sentences/beat)
+≤42 chars/line, ≤2 lines, ≤2 sentences/beat, ≤6 readable labels)
 
-- **CPS speech-only >20 hard cap on 6/10 lines** (B079.3 21.4,
-  B080 22.0, B082.1 20.8, B082.2 25.5, B082.5 20.1, B082.8 20.6)
-  and >17 target on all 10. All but B082.2 pass ≤16.5 over the
-  min beat: builder rule stands — cards stay up through the
-  following gap, never cut at speech end. **B082.2 is the worst
-  line in the unit** (25.5 speech-only, 19.1 even over min beat):
-  its 30-char card needs ≥1.8 s on screen for CPS ≤17 vs 1.2 s
-  speech — hold it ~0.6 s into the gap before B082.3 (the pairs
-  stay lit; no wording change).
-- **B079.3 is the only sentence-cap breach: 3 sentences** (cap
-  ≤2), and it stacks three ideas (more than we can draw /
-  sliver of each arrow / we'll come back) against §3's
-  one-idea-per-beat. Hold/split only: cue it as two sub-beats
-  ≥0.5 s apart (draw+sliver, then come-back on the cliffhanger
-  hold), 2 cards split at a sentence break. No cut proposed.
-- **12,000 line (B079.2) passes its caps**: own beat ✓, 81 chars
-  = 1 card ✓, CPS 19.7 under hard cap ✓. But the ~1.2 s key-idea
-  hold after the number (§3) consumes nearly all of its 1.4 s
-  pause allowance (min beat 5.5 − speech 4.1): budget the hold
-  explicitly in JSON or density silently exceeds 75%.
-- **2 cards on 4/10 lines** (B079.3, B080, B082.1, B082.8, all
-  >84 chars); split at the sentence break already in each line.
-  No line breaches 7 s/card once split; B082.8 unsplit at slow
-  pace (5.4 s speech, 105 chars) would breach chars/card.
-- **Silent-beat minimum durations (budget these, they are not
-  free):** B080.1 fly-over ≤6 labels one at a time — each pick
-  needs travel + ≥1 s settled + label ≥0.83–1.1 s, events
-  ≥0.5 s apart (§4): **floor 6 s for 6 picks, realistically
-  7.5–9 s**; fewer picks is the only way shorter. B082.4
-  thinning: one formation move 0.8–2.0 s + settle before the 13
-  labels are read: **floor ~2.5–3 s**. B082.7 pullback: "~3 s
-  hold" passes Hadi 01:44 **only if the 3 s is the hold after
-  the move** (total beat ~4.5–5 s: ~2 s eased dolly + 3 s
-  surprise hold, faint maps fading in during the hold). If 3 s
-  is the whole beat, the surprise is crammed — exactly what
-  01:44 forbids. Builders/PDF: write total vs hold explicitly.
-- **Labels per frame:** B082.5 visual "slow hold on the 13
-  labels" breaches ≤6 readable if all 13 are readable (§4) —
-  label ≤6, dim/unlabel the rest; B082.6 "labels soften" keeps
-  the same cap. B082.1 = 6 labels at cap: stage one pair at a
-  time, previous pair dimmed. B080.1 ≤6 one at a time ✓ if the
-  previous pick dims. B082.7/B082.8 faint maps unlabelled ✓.
-  B079.1 thousands of arrows = one texture chunk, no labels ✓.
-- **Picture-narration leaks (Hadi 01:43): no camera instruction
-  is spoken — clean.** Three mild deictic lines remain for
-  Hadi's call, none flagged as cuts: B079.3 "We're seeing only
-  a sliver of each arrow" (describes the image, but carries the
-  cliffhanger meaning), B082.5 "Here are our thirteen again"
-  (the picture shows them; it is the transition cue), B082.8
-  "Everything we've drawn sits in one corner" (describes the
-  revealed picture, but it is the meaning line after a silent
-  reveal, which is the 01:44 shape). If Hadi wants any of these
-  silent, the beats already hold without them; numbers above
-  would only improve.
-- Sentences ≤2 on 9/10 lines; pace/density caps are placement
-  rules (§3), nothing in v3 forces a breach if min beats and
-  silent floors above are budgeted.
+- **CPS speech-only >20 hard cap on 8/13 lines** (B079.4 21.2,
+  B079.5 21.0, B079.6 21.0, B080 20.4, B080.1 20.6, B082.5 22.7,
+  B082.6 22.1, B082.8 20.7) and >17 target on all 13. Every line
+  passes ≤17.0 over its min beat, so the builder rule holds the
+  fix: **cards stay up through the following gap, never cut at
+  speech end.** Worst is B082.5 (22.7; exactly 17.0 over min
+  beat — no slack, its full pause allowance must be card time).
+- **B079.3 is the length breach: 38 words / 226 chars / ~12.4 s
+  speech / 16.5 s min beat — 17% of the unit's words in one
+  beat**, 3 sentences (cap ≤2) and three ideas (recall one
+  number → ~12,000 per word/piece → each perpendicular) against
+  §3's one-idea-per-beat. It is also the only 3-card line.
+  Hold/split only, no cut: cue as three sub-beats ≥0.5 s apart
+  at the sentence breaks (one card each), and budget the ~1.2 s
+  key-idea hold after "twelve thousand" (§3) inside the 16.5 s
+  or density silently exceeds 75%. If Hadi locks v10 as-is, the
+  split-cueing is a JSON placement job, not a wording change.
+- **B080.1 is the other sentence-cap breach: 3 sentences** (one
+  per gender pair). This one is structural, not a defect to
+  merge: cue each pair as its own sub-beat as its map resolves
+  (travel + ≥1 s settled, §4), 2 cards split at a sentence
+  break. Its 7.3 s min beat must contain three map arrivals —
+  if each needs ≥0.5 s staging + settle, builders should expect
+  this beat to run over min beat, pushing the unit past ~90 s.
+- **Cards: 20 minimum** — B079.3 ×3; 2 cards on B079.5, B079.6,
+  B080.1, B082.2, B082.6 (all >84 chars, split at sentence
+  breaks); 1 card on the other seven. No card breaches 7 s once
+  split; B079.5 unsplit (7.3 s mid speech, 152 chars) would
+  breach both chars/card and s/card.
+- **Silent-beat floors (budget these, they are not free):**
+  B082.4 rise off the surface: one formation move 0.8–2.0 s +
+  settle before B082.5's concepts are read: **floor ~2.5 s**
+  (no duration is written in v10 — builders/PDF must write one).
+  B082.7 pullback "(silent, ~3 s)" passes Hadi 01:44 **only if
+  the 3 s is the hold after the move** (total ~4.5–5 s: ~2 s
+  eased dolly + 3 s surprise hold). If 3 s is the whole beat,
+  the surprise is crammed — exactly what 01:44 forbids. Write
+  total vs hold explicitly.
+- **Labels per frame ≤6 readable (§4):** B080.1 = 6 labels at
+  cap (man/woman, brother/sister, king/queen) — stage one pair
+  at a time, previous pair dimmed, never all 6 lit together.
+  B082.2 = 4 (boat/boats, house/houses), inside cap if staged
+  map by map. B082.5 "a handful of familiar arrows": label ≤6,
+  dim/unlabel the rest — the v3 "13 labels" wording is gone and
+  must not come back in the PDF. B080 neighborhoods resolving:
+  ≤6 readable map labels at once. B079.1 thousands of arrows =
+  one texture chunk, no labels ✓. B079.3 "~12,000" counter is
+  one label ✓; flashing axes stay unlabelled or ≤6 total.
+- **Never say thirteen (Hadi 01:55): PASS.** No "thirteen" and
+  no "13" anywhere in the spoken table; B082.5 says "a few of
+  these concepts". PDF/builders: keep it that way in captions
+  and on-screen labels too.
+- **Picture-narration leaks (Hadi 01:43): no camera verb is
+  spoken (no thin/pull back/fly), but deictic staging lines
+  remain, flagged for Hadi's call, none proposed as cuts:**
+  B079.6 "For now, let's stay on the surface" (a staging
+  instruction to the viewer) and B082.5 "Look back at a few of
+  these concepts" (directs the eye at what the picture shows)
+  are the two closest to the 01:43 line. Milder, meaning-
+  carrying: B079.4 "From out here, each arrow shows up as a
+  single point", B080 "Some neighborhoods up here", B082.5 "Up
+  close…", B082.6 "from far enough away" (the recall hook).
+  If Hadi locks v10, these are his approved wording and stand;
+  the beats hold without the two flagged lines if he ever wants
+  them silent, and numbers above would only improve.
+- Sentences ≤2 on 11/13 lines; pace/density caps are placement
+  rules (§3), nothing in v10 forces a breach if min beats and
+  silent floors above are budgeted — but the unit is ~90 s, not
+  the footer's ~75 s.
 
 ## 3. Hard caps for the transcript draft (new lines)
 
@@ -166,19 +189,19 @@ next iterates (flag only — this row does not edit it).
   together; 13–15 simultaneous new labels = defect**
   (`CLUTTER.md` rules 1, 3; `SPACE3D.md` std.space3d.arrows:
   13 arrows, 5–8 labels later, ≤6 readable). This binds three
-  moments: the opening 13 regrouped, the reselected-13 reveal,
+  moments: the opening 13 regrouped, the B082.5 few-concepts reveal,
   and any fly-over frame. Show 13 arrows; label at most 6, dim
   or leave the rest unlabelled, stagger arrivals ≥0.5 s apart
   in groups of ≤4 (`DENSITY.md` rule 6). PDF panels obey the
   same per-panel label cap.
-- **B082.1 is at the cap by construction:** man/woman,
+- **B080.1 is at the cap by construction:** man/woman,
   brother/sister, king/queen = 6 labels. Stage one pair at a
   time (2 labels cued, previous pair dimmed/faded) so readable
   labels never exceed 4; all 6 lit at once = breach. B082.2
-  (boat/boats, sail/sailed = 4) is inside the glance cap if it
-  arrives staged, not dumped. B082.5's visual says "slow hold on
-  the 13 labels": 13 readable labels = defect — label ≤6, dim
-  or leave the rest unlabelled (see §2 flag).
+  (boat/boats, house/houses = 4) is inside the glance cap if it
+  arrives staged, not dumped. B082.5 shows "a handful of
+  familiar arrows": label ≤6, dim or leave the rest unlabelled
+  (see §2 flag); never reintroduce a 13-label hold.
 - **Fly-over picks: one concept pick at a time.** Each pick =
   camera travel → ≥1 s settled (`MOTION.md` rule 5) → label/
   pulse; attention events ≥0.5 s apart, ≤2/s (`DENSITY.md`
@@ -191,14 +214,14 @@ next iterates (flag only — this row does not edit it).
   (`CLUTTER.md` rule 7); every labelled or separately cued stem
   counts individually. Frame total ≤8 chunks, >12 = defect
   (rule 2); simultaneously moving ≤4–5 (rule 4) — the sphere's
-  growth/thinning moves as one formation or it breaches.
+  growth/rise moves as one formation or it breaches.
   Labelled stems ≤6 (above), focal ≤4. Tips stay hidden (Hadi);
   a panel/frame showing tips breaks the cliffhanger, not just a
   number.
 - **Line weights on phone:** data rays ≥10 px at 720p, axes/
   leaders ≥4 px, <3 px = breach (`SPACE3D.md`
   std.space3d.line_weight). Thousands of arrows
-  (B079.1/B082.4 thinning) cannot each carry ray weight — they
+  (B079.1/B082.4 rise) cannot each carry ray weight — they
   are texture (one chunk); the 13 that remain carry ≥10 px.
 - **Depth + occlusion:** ≥2 depth cues per 3D view (occlusion,
   shadow, size gradient, blur, motion parallax); 0 labelled
@@ -221,11 +244,14 @@ next iterates (flag only — this row does not edit it).
 
 Placed takes (real CPS/pace/gaps, not estimates), rendered
 frames (label cap height, occlusion, chunks/frame on the
-densest sphere frame, B082.5 readable-label count), silent-beat
-durations as built vs the §2 floors (fly-over ≥6 s, thinning
-≥2.5 s, pullback hold 3 s after the move), and any transcript
-v4 against §2. Until then: 0 measured film breaches; draft
-flags = 6 CPS lines held by card-hold (B082.2 needs the extra
-hold), B079.3 3 sentences / 3 ideas, footer word count wrong
-(138 not ~120), 3 label-cap moments (B082.1, B082.5, fly-over)
-that breach if built naively.
+densest sphere frame, B080.1/B082.5 readable-label counts),
+silent-beat durations as built vs the §2 floors (B082.4 ≥2.5 s,
+B082.7 hold 3 s after the move, total ~4.5–5 s), B079.3's
+three sub-beat cueing, and any transcript v11/locked text
+against §2. Until then: 0 measured film breaches; draft flags
+= footer wrong on words/silent-count/time (226 not ~140, 2
+silent not 3, ~90 s not ~75 s), 8 CPS lines held by card-hold
+(B082.5 no slack), B079.3 38 words/3 sentences/3 ideas/3 cards,
+B080.1 3 sentences cued per pair, 3 label-cap moments (B080.1,
+B082.5, B080) that breach if built naively, 2 deictic lines
+(B079.6, B082.5) flagged under Hadi 01:43, never-thirteen pass.
