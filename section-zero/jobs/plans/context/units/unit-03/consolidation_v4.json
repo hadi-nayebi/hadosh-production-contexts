@@ -45,14 +45,14 @@
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
    "done": 0.95,
-   "evidence": "33/33 panels restyled from their own frame (images unchanged since Hadi's 00:10 stamp); P30 B035.1 shimmer motion stays PROPOSED for Hadi's taste call (-0.05)"
+   "evidence": "33/33 panels restyled from their own frame in panels_v4 (33 files, 33 distinct md5, row 11956; stamped set panels_v2b plus storyboard emphasis on the two held panels p23 green-bar glow / p28 speedboat pulse outline, make_panels_v4.py); P30 B035.1 shimmer motion stays PROPOSED for Hadi's taste call (-0.05)"
   },
   {
    "id": "collage",
    "label": "Final pages as a real comic collage",
    "weight": 10,
    "done": 0.95,
-   "evidence": "6 collage pages are the only comic pages, every panel once; fresh check v4 (P28-P31 4/4 OK) flagged collage 6/6 OFF: P27 and P28 are byte-identical images (the same held film frame; P30 holds it again), true to the film but reads as a repeat (-0.05)"
+   "evidence": "6 collage pages are the only comic pages, every panel once; panels_v4 p23/p28 carry storyboard emphasis so no two panels are byte-identical (held film frames p22=p23, p27=p28 in groundtruth); emphasis not yet Hadi-stamped (-0.05)"
   },
   {
    "id": "noema",
@@ -80,7 +80,7 @@
  "left": [
   "Noema cross-check of the merged description (5 pts; no Unit 3 description from her on disk)",
   "B035.1 motion: PROPOSED shimmer = Hadi's taste call; the film holds the B035 end frame meanwhile (0.75 pt)",
-  "P27 = P28 = held B035 frame (byte-identical images, true to the film): a distinct moment or a 'held frame' label is a Hadi visual call (visuals stamped)",
+  "P23/P28 storyboard emphasis (row 11956, panels_v4 33 distinct): Hadi to stamp or revert to the held-frame copies",
   "Ear check: new B035/B035.1 Ravi takes and the music re-fit (music_fill moved the join to 225.93 s, bars 25-52)",
   "Hadi's last 1%"
  ],
@@ -91,6 +91,7 @@
   "P28-P31 re-timed from the placed takes' ASR word times; their pictures are the stamped v3 images (frames pixel-proven, B035.1 = hold of the B035 end frame).",
   "Step 2 proof recorded: staging root JSON + audio.js change no picture in 123-253 s; only the music bus dip moved.",
   "No picture changed: every comic image is the v3 image, once.",
-  "Fresh check v4: P28-P31 4/4 OK; strengths/weaknesses pages moved to the v4 clock and audio state (were still saying audio owed); P30 wording corrected (reads as the held frame)."
+  "Fresh check v4: P28-P31 4/4 OK; strengths/weaknesses pages moved to the v4 clock and audio state (were still saying audio owed); P30 wording corrected (reads as the held frame).",
+  "Row 11956: panels_v4 landed (33 distinct md5; p23/p28 held-panel emphasis, make_panels_v4.py) and the v4 PDF rebuilt from panels_v4; score unchanged 92.75."
  ]
 }

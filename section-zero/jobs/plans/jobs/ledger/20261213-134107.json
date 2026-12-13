@@ -1,0 +1,129 @@
+[
+ {
+  "job_id": "CONVERGE-1305-1213",
+  "author": "ravi",
+  "files": [
+   "context/B095.3.md",
+   "context/B095.5.md",
+   "context/B098.1.md",
+   "context/reports/CONVERGE-1305-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/17731.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B095.3.md": [
+    12149,
+    12532
+   ],
+   "B095.5.md": [
+    11582,
+    12126
+   ],
+   "B098.1.md": [
+    11645,
+    12123
+   ],
+   "CONVERGE-1305-1213.md": [
+    0,
+    996
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "converge1305 B097.3 dedupe30-15 B095.5 B098.1 B095.3 governing HQ1208 lessons579-584",
+  "enqueued_at": 1797185387.5201375
+ },
+ {
+  "job_id": "LAYER-B065-4-R",
+  "author": "ravi",
+  "files": [
+   "context/B065.md",
+   "context/reports/LAYER-B065-4-R.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B065.md": [
+    146601,
+    149811
+   ],
+   "LAYER-B065-4-R.md": [
+    0,
+    2074
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: row15754 done-unreviewed: 390px stills 15005+clock-corrected15237 (local t500.176085=screen507.900), spacing PASS 1.287603/3.012564, unit-06 panel21 checked caption-overlap lag named, row3268 flipped done, B065 cite lines 3268.md:8->9; gaps_closed=0 json_writes=0"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row15754 supplementary files missed by first enqueue: row3268 flip done + producer report; gaps_closed=0 json_writes=0",
+  "enqueued_at": 1797185855.5000827
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT74",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/17905.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "expired dl13:00 batch staggered re-own + dash-flag-1244-2 xchk6/6 takeover-continues",
+  "enqueued_at": 1797185895.7159665
+ },
+ {
+  "job_id": "GAP-B101-B103-1313",
+  "author": "ravi",
+  "files": [
+   "context/B101.md",
+   "context/B102.md",
+   "context/reports/GAP-B101-B103-1313.md",
+   "jobs/ctx/17818.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B101.md": [
+    3079,
+    3835
+   ],
+   "B102.md": [
+    91607,
+    92363
+   ],
+   "GAP-B101-B103-1313.md": [
+    0,
+    1416
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "re-anchor 9 OPEN gaps B101-B103 to pending owners 12810/12560, staggered dls, gaps_closed=0",
+  "enqueued_at": 1797185972.295137
+ },
+ {
+  "job_id": "SWEEP-1341",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-03/appendix_v4.json",
+   "context/units/unit-03/consolidation_v4.json",
+   "context/units/unit-03/make_panels_v4.py"
+  ],
+  "lines_added": 49,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

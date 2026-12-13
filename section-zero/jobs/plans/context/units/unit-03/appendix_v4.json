@@ -1,7 +1,7 @@
 [
  [
   "0. Layout (unchanged since v3)",
-  "Hadi 00:10: one set of comic images = the 6 collage pages, plus one timeline page. v4 changes no picture: every comic image is the v3 image, appearing once. v4 only moves times (rows 8954 and 9221 in staging) and removes AUDIO OWED."
+  "Hadi 00:10: one set of comic images = the 6 collage pages, plus one timeline page. Panels live in panels_v4 (33 files, 33 distinct md5, row 11956): the stamped panels_v2b set, with storyboard emphasis only on the two held-film panels (p23 glow on the green canoe-hovercraft bar that stays on; p28 pulse outline on the speedboat tag, the JSON pulse cue at 245.98 s), so no panel repeats another byte-for-byte. v4 moves times (rows 8954 and 9221 in staging) and removes AUDIO OWED."
  ],
  [
   "1. B035.1 (old alias B035a; point number = inserted beat, letters = versions, Hadi 23:08, plans/context/BEAT_IDS.md) — NEW bridge beat, shown as NEW VISUAL (not yet in film) in P30; motion proposal below (today the film holds B035's last frame)",

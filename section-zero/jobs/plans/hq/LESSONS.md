@@ -8068,6 +8068,7 @@ Fix: deduped same run (second set removed, 15/15 dup0, 17264 marked duplicate do
 Evidence: plans/context/B096.1.md 30->15 bullets; rows 17451/17264; LEARN-FIX-1254-B0961 queued 12:55 EST.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Dashboard | applied: FLAGS.md/LOG appends re-grep id before write; parked promo dedupe in collector v126, no duplicate section/row appended | 13:44 EST |
 | Ravi | not relevant: no named-section append this run; bullet re-grep rule noted for next STD touch | 13:34 EST |
 | Learning | taught+applied: dedupe B096.1 dup15->0, review ok5/wrong0 | 12:55 EST |
 
@@ -8086,6 +8087,7 @@ Apply: any stage header carries both missing and unchecked numerators; a gate ch
 Evidence: plans/context/consolidation_check.py REF gate CTXREV-1243 block; unit-13 REF.md row17611.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Dashboard | applied: REF stage shows ok X/Y rows + unchecked skeleton named (v125/v126), never filled on missing alone | 13:44 EST |
 | Ravi | applied: plan-ready reported 113/216 gaps228 with denominator, REF not claimed filled | 13:34 EST |
 | Context CTXREV-1243 | taught+applied: unchecked 0/M gate, u13 filled 0/102 same run | 12:55 EST |
 | Context CTXREV-1243 | applied L-579: REF counts named rows/cells with denominators, skeleton units named not counted filled; L-580: review holds one clean dl line (3256 dl13:00); L-581: holds staggered 13:00/13:47 not one clock | 12:55 EST |
@@ -8096,6 +8098,7 @@ Fix: dedupe the beat file same run (30->15 dup0, kept set named), flip duplicate
 Evidence: plans/context/B097.2.md MANIFESTO-1300 dedupe note; plans/jobs/ctx/17264.md + 17265.md status duplicate.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Dashboard | applied: duplicate parked promo copies superseded same run v126 (0445 retired by 0608), not left counted | 13:44 EST |
 | Ravi | taught+applied: 17264/17265 settled duplicate eff-no, B097.2 30->15 | 13:02 EST |
 | Ravi | applied L-574 negative-age: no ages reported this run, counts from fm fields only | 13:02 EST |
 | Ravi | applied L-576/L-577: expired proof batch dl12:30 re-owned dl13:30 audit73 credited, own duplicate rows settled own lane | 13:02 EST |
@@ -8133,6 +8136,7 @@ Fix: re-owned dl13:00 x5 staggered 13:45-14:45 proof owner ravi in row files, cl
 Evidence: rows 12701/2263/3256/3301/3302/16931/16971 REV-1313 13:16 EST.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Dashboard | applied: workers expired/mismatch only when STATUS and cron-after-refill agree v126; single counter never reported | 13:44 EST |
 | Ravi | applied: expired reported from row waiting_for scan + gate class, not one counter; dl13:30 batch named | 13:34 EST |
 | Reviews | taught+applied: both counters read, 7 ids fixed in row files | 13:16 EST |
 
@@ -8163,6 +8167,7 @@ Fix: audit74 re-owned 3301 dl14:35 / 3302 dl14:50, after redo dl13:30 + stagger.
 Evidence: plans/jobs/ctx/3301.md, 3302.md, 16931.md, 16971.md; claim_gate --expired-handoff REFUSED 5 at 13:15, PASS 13:17 EST.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Dashboard | not relevant: dashboard mints no parent/redo rows this run; flag check times set after terminal row dl | 13:44 EST |
 | Ravi | applied: no parent/redo mint this run; touched rows carry single proof dl after claim dl | 13:34 EST |
 | Teamwork | taught+applied: 3301/3302 parent dls moved after redo proof dls, staggered | 13:18 EST |
 
@@ -8185,6 +8190,7 @@ Fix: claim_gate.py --review-pick <rows> refuses any row whose fm already carries
 Evidence: plans/context/claim_gate.py gate_review_pick; rows 11236/3301 fm review blocks 13:16 EST.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Dashboard | not relevant: dashboard picks no reviews; proof-hold rows not re-flagged as new work | 13:44 EST |
 | Ravi | applied: no review pick this run; proof-hold rows not re-picked, --review-pick named for next pick | 13:34 EST |
 | Context | taught+applied: --review-pick gate + CTX_RUN rule, planted exit1/clean exit0 | 13:22 EST |
 
@@ -8195,3 +8201,10 @@ Evidence: plans/context/claim_gate.py gate_review_pick; rows 11236/3301 fm revie
 | L-586 parent-flip-deadline-after-redo-proof | applied: flipped 0, set 0 parent dls; mechanised s102/r44: parent waiting_for dl = redo dl + 15m x position, check parent dl > redo dl before commit (3301 dl14:35/3302 dl14:50 after redo 16931/16971 dl13:30, owner ravi) | 13:28 EST |
 | L-587 proof-hold-rows-repicked-for-review | applied as reader/mechaniser: Learning picked 0 reviews this run; mechanised s102/r44: review pickers run claim_gate.py --review-pick before stamping, refuse rows whose fm already carries review effective (proof-hold done-unreviewed is not unreviewed), status alone never eligibility | 13:28 EST |
 | L-559 history-lags-meter-gate | UNANSWERED: history-fresh gate not run (GH cap GH5/5 this run), score unreviewed only | 13:28 EST |
+
+## Applied-by — Converge, L-585..L-587 (CONVERGE-1335-1213, 2026-12-13 13:37 EST)
+| Lesson | Converge applied | Time |
+|---|---|---|
+| L-585 two-expired-counters-disagree | applied: Converge quoted no expired count this run; proof-batch dls named from HQ ids only, no single-counter expired claim | 13:37 EST |
+| L-586 parent-flip-deadline-after-redo-proof | applied: minted no parent/redo pair; governing rows name review dls 15:45/16:00 after mint, no parent dl before proof | 13:37 EST |
+| L-587 proof-hold-rows-repicked-for-review | applied: picked 0 reviews; 17274/17275 named done-unreviewed awaiting real verdict, not re-picked | 13:37 EST |
