@@ -312,6 +312,27 @@ def gate_row_missing(text, ctx_dir=None):
     return sorted(set(out))
 
 
+def stamp_token_missing(text, base=None):
+    """REV-1743-1213 RETURN: Forward stamp-token check failed twice in 24h
+    (GAPCLOSE-FWD1723-1213 + FWD1733: Check grep fwdNNNN-1213 >=1 in
+    12750.md, actual 0; stamp used fwdNNNN-20261213). A done-unreviewed row
+    whose own Check grep token is absent from a named plans/*.md file
+    refuses. Exempt: rows already reviewed effective:no (correction owed)."""
+    if re.search(r'effective:\s*"?no"?', text): return []
+    if not re.search(r'^status:\s*done-unreviewed', text, re.M): return []
+    base = base or os.path.dirname(L.rstrip('/'))  # polish/ ; plans/ under it
+    out = []
+    for ln in text.splitlines():
+        m = re.search(r'Check:?\s+grep\s+([a-z][a-z0-9]*\d{4}-1213)\s+(.+?)>=1', ln)
+        if not m: continue
+        tok, rest = m.group(1), m.group(2)
+        for f in re.findall(r'(plans/[\w./-]+\.md)', rest):
+            p = os.path.join(base, f)
+            if os.path.exists(p) and tok not in open(p, errors='ignore').read():
+                out.append(f'{tok} absent in {f}')
+    return out
+
+
 def main(argv):
     if len(argv) < 2 or argv[0].startswith('-'):
         print(__doc__); return 1
@@ -520,6 +541,13 @@ def main(argv):
             if _gr:
                 print(f'jobcommit: REFUSED {job_id} - {_f} waits on gate(s) {", ".join(_gr)} with no plans/jobs/ctx/<GATE>.md row; mint the gate row first (L-614), then commit again')
                 return 24
+    # STAMP-TOKEN GATE (REV-1743-1213 RETURN): see stamp_token_missing.
+    for _f in files:
+        if re.search(r'jobs/ctx/[^/]+\.md$', _f):
+            _st = stamp_token_missing(open(_f, errors='ignore').read())
+            if _st:
+                print(f'jobcommit: REFUSED {job_id} - {_f} own Check fails: {"; ".join(_st)}; align stamp token/check, then commit again')
+                return 25
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)

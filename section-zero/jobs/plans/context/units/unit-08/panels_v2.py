@@ -142,11 +142,11 @@ def P3():
     s=Scene(Cam(cx=1250,cy=600,ax=0.4,ay=-0.65)); sphere(s,(0.55,0,0),1.85,380,True,True)
     hi=(0.55+1.35,1.05,0.85); s.dot(hi,(255,170,60),0.09)
     for i in range(16):  # number-slot column: 3D slabs receding up-left, cells lit
-        y=-1.9+i*0.27; z=-i*0.10; x=-2.75
+        y=-1.9+i*0.27; z=-i*0.06; x=-2.35
         for j in range(4):
             c=(255,220,150) if (i*4+j)%5==0 else (90,110,160)
-            s.tube((x+j*0.34,y,z),(x+j*0.34+0.26,y,z),c,0.045,0.95)
-    s.line(hi,(-1.55,1.35,-0.6),(255,190,90),3,0.9)
+            s.tube((x+j*0.36,y,z),(x+j*0.36+0.28,y,z),c,0.055,0.95)
+    s.line(hi,(-0.85,1.5,-0.5),(255,190,90),3,0.9)
     return s.render(),[("≈ 12,000 numbers per word",150,120)]
 def P4():
     s=Scene(Cam(cx=1150,ax=0.5,ay=-0.65))
@@ -162,10 +162,10 @@ def P5():
     s=Scene(Cam(cx=1150,ax=0.42,ay=-0.7)); sphere(s,(0,0,0),2.4,900,False,True); return s.render(),[]
 def P6():
     s=Scene(Cam(cx=1150,ax=0.42,ay=-0.7)); sphere(s,(0,0,0),2.4,700,False,True,0.55)
-    p0=(1.55,1.55,1.15); s.dot(p0,(255,200,90),0.11)
-    pts=[p0,(1.05,1.05,0.75),(0.6,0.62,0.42),(0.28,0.3,0.18)]
+    p0=(1.35,1.75,1.05); s.dot(p0,(255,200,90),0.11)
+    pts=[p0,(0.95,1.22,0.72),(0.55,0.72,0.42),(0.25,0.34,0.18)]
     for i in range(3): s.tube(pts[i],pts[i+1],(255,190,90),0.04,0.95-0.25*i)
-    local_map(s,(1.02,1.02,0.72),0.42,3,11,0.85); local_map(s,(0.55,0.58,0.4),0.3,7,12,0.55)
+    local_map(s,(0.92,1.18,0.7),0.42,3,11,0.85); local_map(s,(0.52,0.68,0.4),0.3,7,12,0.55)
     return s.render(),[]
 def horizon(s,R=5.2,cy_off=-4.4,n=800,alpha=1.0):
     c=(0,cy_off,0)

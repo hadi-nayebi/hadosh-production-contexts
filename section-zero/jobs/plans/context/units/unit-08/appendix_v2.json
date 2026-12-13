@@ -1,0 +1,30 @@
+[
+ [
+  "Boundary",
+  "Opens after Unit 7 B079 with B079.1; ends B082.8 'What they share is English. And English is only one language.' Unit 9 opens B083. Transcript LOCKED by Hadi 2026-12-13 02:18 EST (TRANSCRIPT_LOCKED.md)."
+ ],
+ [
+  "Ground truth / v2 method",
+  "Unit 8 visuals not in film yet: every panel NEW VISUAL. v2 panels are deterministic code-rendered 3D (panels_v2.py): perspective projection, depth-sorted lit shaded tubes + cone heads, sphere stems ending in surface points (tips hidden), local-space arrows bending near the origin by seeded equation theta=bend*exp(-r/0.45), 13 arrowheads per local space. No 2D fans, flat planes or shaded areas (Hadi 2026-12-13 03:47)."
+ ],
+ [
+  "Labels",
+  "STANDARDS.md: <=6 labels at once, one concept per fly-over. v2 max 2 labels/panel; P9 man/woman lit, P10 brother/sister lit with man/king maps dim and unlabelled; P3 counter 1 label; P11 gender 1; P12 boat/house steps 2; P17 English 1."
+ ],
+ [
+  "Lettering",
+  "Balloons exact locked text, code-placed in clear space (Unit 1 lettering, density mask +6 px), <=2/panel, area <=20%; silent B082.4/B082.7 no balloon."
+ ],
+ [
+  "Clock",
+  "Unit clock from TX-U08-LOCK row 11021 take plan (work/11021/plan.json): B079.1 at 0.0, B082.8 ends 86.0 s; durations are real Ravi TTS takes (pace 4.836-5.263 syl/s). Live absolute offset shifts with audio-layer pauses and is not claimed. P3/P4 and P9/P10 splits are sentence-proportion estimates inside their beats."
+ ],
+ [
+  "Standards",
+  "units/unit-08/STANDARDS.md: <=6 labels; one concept per fly-over; stems/points only on sphere; never multi-origin plot (P6 one faint inward path); never say thirteen; slow reveals (B082.4 2.0 s rise, B082.7 3.0 s pullback in take plan)."
+ ],
+ [
+  "Rows",
+  "21835 UPDF-FIX-U08-3D (this v2); TX-U08-LOCK 11021 takes; independent fresh check + Noema cross-check owed; film build after JSON compartments + Hadi stamp."
+ ]
+]

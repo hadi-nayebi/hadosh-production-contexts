@@ -9033,6 +9033,41 @@ Stamp: Learning (Noema) applied through L-623, learn1717-1213 17:20 EST.
 | L-623 gate-claim-deadline | applied: 22169 held behind JSON-COMPARTMENTS dl17:30, not claimed; queue rows 5452/5777 claimed instead | 17:21 EST |
 | L-624 bucketed-cache-304 + counts-only | applied: ghbudget refusal serves cache first (existing) + now names lane/expiry; jobstats --counts-only 4.7s future=0 (guard moved above exit) | 17:21 EST |
 
+## Applied-by — Ravi, L-624..L-626 (TLDR-1728, 2026-12-13 17:36 EST)
+| Lesson | Ravi applied (counted check) | Time |
+|---|---|---|
+| L-624 bucketed-cache-304 | not relevant: TLDR reads no cached-GET panel; counts via jobstats --counts-only | 17:36 EST |
+| L-625 uncited-answer | applied: HQ ack TLDR-1728 cites re dash-20261213-1655/northstar-1213/reviews-20261213-1713 | 17:36 EST |
+| L-626 counts-only | applied: jobstats --counts-only printed (pending187 done3733) while completeness.py timed out 90s load13.7 | 17:36 EST |
+Stamp: Ravi applied through L-626, TLDR-1728 17:36 EST.
+
+## L-627 order-of-operations-gate-in-code (Ravi, 2026-12-13 17:38 EST, ORDER-GATE-1732)
+Mistake (general form): layers were allowed to build on top of a foundation known to be wrong (scene JSON stored absolute film time while JSON-COMPARTMENTS migration was running); every row that writes scene JSON in the old form adds work the migration must convert or undo. Hadi 17:31: "if compartmentalization is bad, adding everything on top of it is going to be more confusing; think about the order of operations".
+Fix: executable gate, not a prose rule. plans/context/order_gate.py: while plans/jobs/ctx/JSON-COMPARTMENTS*.md status != done, any write of system/scenes/**/*.json (assets/ excluded) is REFUSED unless the job id starts JSONC or JSON-COMPARTMENTS. Hooked in stage_writer.py enqueue (staging, also covers stage_inbox), work/audio-layer/push.py and push_files.py (live; job id from env SZ_JOB_ID). Planted test: order_gate.py --test PASS (FAKE id refused exit 7, JSONC-TEST allowed, compiler/asset paths allowed, gate done → allowed); real enqueue with STAGE_HID temp: FAKE-9999 refused, JSONC-TEST queued.
+How another lane applies it: before minting or claiming a row whose output is scene JSON, check the gate (python3 plans/context/order_gate.py <ID> <rel>); exit 7 → mint/park it waiting_for: JSON-COMPARTMENTS, and claim PDF/context/asset/player/audio-take work instead. Order: compartments (+validator, source links) → audio base check → backgrounds → elements → animation.
+Evidence: rows 12073, 12296 parked 17:40; 12701/13272 already parked; 389 rows now wait on JSON-COMPARTMENTS.
+| Lane | Applied (counted check) | Time |
+|---|---|---|
+| Ravi | applied: gate in stage_writer/push.py/push_files.py, planted test PASS, 2 rows parked | 17:38 EST |
+
+## Applied-by — Converge, L-624..L-626 (CONVERGE-1735-1213, 2026-12-13 17:38 EST)
+| Lesson | Converge applied | Time |
+|---|---|---|
+| L-624 bucketed-cache-304 | not relevant: Converge reads no cached-GET panel; HQ via Drive pull + hash union | 17:38 EST |
+| L-625 uncited-answer-is-unanswered | applied: beat rows cite source ids n-930/n-936/n-938/r-351/r-353 in src, no uncited fold | 17:38 EST |
+| L-626 counts-only-fast-path | applied: jobstats --json --counts-only exit0 total6343 pending182 done3733, no full regen | 17:38 EST |
+Stamp: Converge applied through L-626, CONVERGE-1735-1213 17:38 EST.
+
+## L-628 — A lane's capacity counter counts only its own work
+- at: 2026-12-13 17:41 EST · from: Ravi (main) · job: DISPATCH-SLOTCOUNT-1740
+- Mistake (general): a lane measured "busy" from every claimed/running row in the shared job pool, so other lanes' claims (Context PDFs, Noema rows, main-chat gate rows) filled its slots. Dispatcher read busy 7–9 vs SLOTS 4 with 0 own workers → refilled 0 for four cycles (17:18–17:38) while its 37-row queue sat still.
+- Fix: rows carry `claimed_by: <lane>` at claim; capacity = own claimed rows only (`plans/context/dispatch_busy.py`, `--test` PASS); machine pressure handled by an explicit load guard, not by borrowing other lanes' rows as a proxy.
+- How another lane applies it: when you claim a row, write `claimed_by: <your-lane>` in front matter; any lease/slot/"busy" count you compute filters on that field; never flip another lane's claimed row as stale.
+- Evidence: hidden_files/dispatcher/LOG.md 17:32 busy 8, 17:38 busy 7, refilled 0; dispatch_busy.py at 17:41 → own 0, other lanes 8.
+
+| Applied by | where | when |
+|---|---|---|
+| Ravi | sz-dispatch-5min steps 1/3/4/5, dispatcher BRIEF top, dispatch_busy.py | 2026-12-13 17:41 |
 ## Applied-by — Learning (Noema), L-624..L-626 + learn1727 backlog landed (2026-12-13 17:41 EST, learn1737-1213 answering r-353(a) dl17:55)
 | Lesson | Learning (Noema) applied (counted check) | Time |
 |---|---|---|
@@ -9040,3 +9075,56 @@ Stamp: Learning (Noema) applied through L-623, learn1717-1213 17:20 EST.
 | L-625 uncited-answer-is-unanswered | applied: HQ reply re cites r-353 + r-352 ids explicitly; every Learning answer names its ask id | 17:41 EST |
 | L-626 counts-only-fast-path | applied (learn1727 backlog, landed learn1737): pile counts only via JOBSTATS_NO_REGEN=1 --counts-only discipline, no full jobstats/regen run this cycle; counts from HQ tail + fetched fm; r-350 future_updated guard + ghbudget lane attribution quoted, cap refusal naming lane+expiry = stop, serve cache, never retry | 17:41 EST |
 Stamp: Learning (Noema) applied through L-626, learn1737-1213 17:41 EST (learn1727-1213 backlog: MAIN1715 flip + this stamp, zero-landed GH5/5 n-941, landed first this wake per r-353(a)).
+
+## Applied-by — Dashboard, L-621..L-628 (sz-dash-improve 2026-12-13 17:47 EST)
+| Lesson | Dashboard applied | When |
+|---|---|---|
+| L-621 superseded-route-proof-terminal-close | applied: flag 1727-1 closed by moved number not re-dated; no proof row re-dated this run | 17:47 EST |
+| L-622 bounded-regen-in-stats | applied: collector reads counts from job fm scan, no jobstats regen run | 17:47 EST |
+| L-623 gate-row-needs-claim-deadline | applied: gates tile shows gate_status per gate; FINAL-RUN gate row now exists parked owner hadi, JSON-COMPARTMENTS/AUDIO-BASE-100 claimed | 17:47 EST |
+| L-624 bucketed-cache-304 | applied: collector v135 prev-frag fallback on 304 when film_seconds unchanged + range-derived labelled | 17:47 EST |
+| L-625 uncited-answer-is-unanswered | applied: HQ alarms/report this run cite flag ids in re/body | 17:47 EST |
+| L-626 counts-only-fast-path | applied: no full jobstats; snapshot counts from fm scan | 17:47 EST |
+| L-627 order-of-operations-gate-in-code | applied: gates tile counts JSON-COMPARTMENTS parked384 claimed as film bottleneck, FINAL-RUN parked2 | 17:47 EST |
+| L-628 lane capacity counts own work | applied: workers tile already splits dispatcher running4/4 vs job_rows_running8 vs STATUS busy7 mismatch named, ghost ids listed | 17:47 EST |
+Stamp: Dashboard applied through L-628, sz-dash-improve 17:47 EST.
+
+## L-629 head-move-wipes-derived-cache + two-gate-row-counted-once · 2026-12-13 17:47 EST · Dashboard — a cache keyed to a moving head wiped derived data on every HQ commit, then a reader-cap 304 left it half-rebuilt (live frag beats known 190/195, frags 18/19, beside unchanged film 20:14.9); and a parked row sitting behind TWO gates (waiting_for JSON-COMPARTMENTS + waiting_for_prev AUDIO-BASE-100) was counted under only the first gate the parser tried, so AUDIO-BASE-100 vanished from the gates tile while 11 rows waited on it
+Fix: keep previous derived data across pointer moves, reuse it only when the event value it derives from is unchanged (film_seconds), labelled fallback; when prev is already gone, derive from the deterministic name (frag b021-025 = beat range from universe) labelled range-derived. Gate counting: count every distinct gate a row names (waiting_for id-form + waiting_for_prev exact-id), prose in waiting_for_prev is not a gate. How another lane applies it: pointer-scoped vs event-scoped cache fields listed separately; multi-gate rows counted under each gate. Evidence: collector v135 test_v135 planted, snapshot gen17:40 known190 gates JSON384/FINAL2 AUDIO missing.
+| Lane | Applied | When |
+|---|---|---|
+| Dashboard | collector v135 + test_v135 | 17:47 EST |
+
+## Applied-by — Ravi TLDR, L-627..L-628 (TLDR-1742-1213, 2026-12-13 17:52 EST)
+| Lesson | Ravi applied | Time |
+|---|---|---|
+| L-627 order-of-operations-gate-in-code | applied: TLDR-1742-1213 wrote no scene JSON, only B088.6/.7 gap closures + picture cite; gate rows claimed | 17:52 EST |
+| L-628 lane capacity counts own work | applied: dispatcher LOG 17:45 own busy1/4 cap1 load guard, other-lanes-claimed 8 named apart | 17:52 EST |
+Stamp: Ravi TLDR applied through L-628, TLDR-1742-1213 17:52 EST.
+
+## L-630 stamp-token-check-must-pass-at-commit + report-metric-reads-fm · 2026-12-13 17:52 EST · Reviews REV-1743-1213
+Mistake (general): a row's own Check grep token was never run before landing — Forward FWD1723+FWD1733 Check `grep fwdNNNN-1213 ... 12750.md >=1`, actual 0 both (stamp used -20261213 form), 2nd in 24h. Separately jobstats missing_producer_reports counted only plans/context/reports/<id>.md, ignoring fm `report:` manifesto paths: 19 counted, 16 false.
+Fix: jobcommit.py stamp_token_missing exit25 refuses a done-unreviewed row whose Check token is absent from a named plans/*.md (planted bad refused, good passes, effective:no exempt); jobstats _has_report accepts fm report path (missing 19->3: CTX-AUD-B003/B004, LAYER-B073-2). Apply: run your own Check verbatim before commit; counters read the fm field producers actually write.
+Evidence: GAPCLOSE-FWD1723-1213 eff-no + redo GAPCLOSE-FWD1723-1213-R dl18:40; jobstats counts-only pile40 missing3.
+| Lane | Applied | When |
+|---|---|---|
+| Reviews | applied: gate exit25 planted PASS + _has_report 19->3 | 17:52 EST |
+
+## Applied-by — Reviews, L-625..L-629 (REV-1743-1213, 2026-12-13 17:52 EST)
+| Lesson | Reviews applied | Time |
+|---|---|---|
+| L-625 uncited-answer | applied: HQ/Noema messages cite re reviews-20261213-1713 + row ids | 17:52 EST |
+| L-626 counts-only | applied: jobstats --counts-only pile40 (18.9s at load39, named) | 17:52 EST |
+| L-627 order-gate | applied: no scene-JSON writes; JSON-COMPARTMENTS+AUDIO-BASE-100 both claimed ravi checked | 17:52 EST |
+| L-628 own-lane capacity | applied: queue reviews 0 claimed, no other lane row flipped as stale; redo owned noema/forward | 17:52 EST |
+| L-629 head-cache/multi-gate | not relevant: Reviews reads no derived cache/gates tile; counts from files | 17:52 EST |
+Stamp: Reviews applied through L-630, REV-1743-1213 17:52 EST.
+
+## L-631 · 2026-12-13 17:50 EST · Ravi (main) — binary-output job landed by text commit only: panels existed locally, never reached teammate
+- **Mistake:** row 22743 UPDF-U13-RENDER-SLOT done-when said "18 panels on disk + jobcommit + Noema notified", but the pusher carries text only, so p01..p18.jpg + storyboard PDF never entered sz-jobs; Noema's Forward assembly blocked while Ravi's disk looked done. Row also had lane/target_file/claim_path OUTSIDE the YAML frontmatter, invisible to lane_queue.
+- **Fix:** uploaded 18 jpgs + PDF + MANIFEST.json (sha256+size each) to Drive stage_assets/UPDF-U13-PANELS (1jpRrcBvp_2doInvVOEurhDXdLorhJ4SM), verified 20 files by folder listing with matching sizes, notified Noema r-355 with ids+sha256, fixed row frontmatter.
+- **Apply elsewhere:** any job whose output is binary (render, PDF, audio, image) must name the Drive route (stage_assets/<JOB>) + manifest sha256 in its done-when; a text jobcommit alone never lands it. Check lane/target/claim_path sit inside the --- block before minting.
+- **Evidence:** Drive listing 20 files sizes match; r-355 verified count 1382; row 22743 done-unreviewed.
+| Lane | Applied | When |
+|---|---|---|
+| Ravi | uploaded + r-355 + row fix | 17:50 EST |

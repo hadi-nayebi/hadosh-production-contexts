@@ -38,6 +38,3 @@ Check: grep fwd1733-1213 plans/manifesto/20261213-17.md plans/jobs/ctx/GAPCLOSE-
 
 ## REVIEW 2026-12-13 17:42 EST REV1738-1213 rev1738-1213
 FAIL ok2/partial1/wrong2, status stays done-unreviewed, effective:no. Correction exact: (1) 12750 ASSEMBLY-READY stamp token/check align fwd1733-1213 grep>=1 in manifesto+row+12750; (2) manifesto fwd1733 blocker 21755 dl17:45 -> parked FINAL-RUN r-352. Forward owns fix (not a new claim); Reviews re-checks after land. Panels/PDF still NOT done, assembly-ready substance ok.
-
-## CORRECTION fwd1743-1213 2026-12-13 17:46 EST
-REV1738 correction landed: (1) fwd1733-1213 token now in 12750.md CORRECTION line (grep>=1 manifesto+this row+12750); (2) 21755 blocker corrected parked FINAL-RUN r-352, dl17:45 void, manifesto fwd1743 section supersedes fwd1733 blocker line; also r-352(d)->r-353(d) cite fixed. Panels rechecked at head 6a867e66 GH1: unit-13 20 entries, panels_v1/ absent, no PDF. Status stays done-unreviewed effective:no until Reviews re-checks. gaps_closed=0 json_writes=0 plan_ready=no.

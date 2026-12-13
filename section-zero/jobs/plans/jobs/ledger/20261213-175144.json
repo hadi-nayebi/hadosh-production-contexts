@@ -1,0 +1,95 @@
+[
+ {
+  "job_id": "UPDF-FIX-U09-KEEPOUT",
+  "author": "ravi",
+  "files": [
+   "context/B083.md",
+   "context/B086.md",
+   "context/reports/UPDF-FIX-U09-KEEPOUT.md"
+  ],
+  "lines_added": 63,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B083.md": [
+    130140,
+    130997
+   ],
+   "B086.md": [
+    115622,
+    115754
+   ],
+   "UPDF-FIX-U09-KEEPOUT.md": [
+    0,
+    3045
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "keepout 15/15 0 overlaps, unit-09 v2 PDF gate FAIL cap79 score61 builder-check 0/15 03:47, B083/B086 cite fixes",
+  "enqueued_at": 1797201295.1989965
+ },
+ {
+  "job_id": "SYNC-MERGE-1750",
+  "author": "ravi",
+  "files": [
+   "context/B004.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/0058.md",
+   "jobs/ctx/0063.md",
+   "jobs/ctx/0299.md",
+   "jobs/ctx/0305.md",
+   "jobs/ctx/10081.md",
+   "jobs/ctx/21755.md",
+   "jobs/ctx/22576.md",
+   "jobs/ctx/22743.md",
+   "jobs/ctx/22783.md",
+   "jobs/ctx/22950.md",
+   "jobs/ctx/AUDIO-BASE-100.md",
+   "jobs/ctx/GAPCLOSE-FWD1723-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD1733-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN1558-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN1717-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN1555-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN1725-1213.md",
+   "jobs/ctx/JSON-COMPARTMENTS.md"
+  ],
+  "lines_added": 259,
+  "lines_removed": 44,
+  "beat_bytes": {
+   "B004.md": [
+    32131,
+    32135
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 20 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1751",
+  "author": "ravi",
+  "files": [
+   "context/dispatch_busy.py",
+   "context/jobcommit.py",
+   "context/units/unit-04/consolidation_v6.json",
+   "context/units/unit-08/appendix_v2.json",
+   "context/units/unit-08/consolidation_v2.json",
+   "context/units/unit-08/panels_v2.py",
+   "context/units/unit-08/panels_v2/p04.json",
+   "context/units/unit-08/panels_v2/p05.json",
+   "context/units/unit-08/panels_v2/p06.json",
+   "context/units/unit-11/v2work/render/p05.proj.json",
+   "hq/ALLOCATION.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 281,
+  "lines_removed": 35,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]

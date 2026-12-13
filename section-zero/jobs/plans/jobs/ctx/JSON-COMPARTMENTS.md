@@ -5,6 +5,7 @@ family: JSON
 beat: B001
 owner: ravi
 lane: main
+claimed_by: main
 status: claimed
 updated: "2026-12-13 17:02 EST"
 attempts: 0
