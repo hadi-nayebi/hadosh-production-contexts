@@ -1,0 +1,17 @@
+[
+ {
+  "job_id": "19233",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "audio/ready: AUDIO-U06-PAUSE retakes B059.1/B060/B065 loudness-matched -20.6 LUFS, ASR exact, pace in band; layout values proposed in row 19233 (no old-form timing edit)",
+  "files": [
+   "system/scenes/assets/audio/voice/placeholder-ravi/B059.1_ravi.wav",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B060_ravi.wav",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B065_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "0c361a45bae97ee0d391a78b6b1c12f0ae3b3bfb"
+ }
+]

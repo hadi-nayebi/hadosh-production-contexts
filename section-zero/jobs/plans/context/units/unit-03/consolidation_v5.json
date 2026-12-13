@@ -1,0 +1,92 @@
+{
+ "unit": "unit-03",
+ "version": "v5",
+ "eta_final_est": "fresh check of v5, then Hadi's 1%",
+ "cover_note": "Visual STAMPED 00:10 · transcript LOCKED 20:28 · clock = live v97 (12f52f4b) mixed mode, Unit 3 133.6-265.4 s · each image once",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Frames from our own player",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "29 panels = stamped panels_v2b frames (our player, staging; v3/v4 proofs); P30 = live v97 player frame 260.50 s (warm_png via render_slot, groundtruth/live_v97/07815.png); live frames 263.90 / 265.20 s checked for the P30 tail and P31."
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "letters placed by code from TRANSCRIPT_LOCKED.md; transcript_check_v5.md: balloon text joined per beat == locked, 0 mismatches"
+  },
+  {
+   "id": "fresh_check",
+   "label": "Panels vs frames: 0 content, 0 look issues (fresh worker on v5)",
+   "weight": 14,
+   "done": 0.0,
+   "evidence": "read from fresh_status.json at build"
+  },
+  {
+   "id": "description",
+   "label": "Every line: live spoken time + beat-local + what moves",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "desc_v5.json: 31 panels, every balloon word aligned to live ASR word times (389/391 words), moves 31/31; P30 now = what live shows (frozen frame, then B035 slide tail), proposal only as a separate note (Noema P30 fix)."
+  },
+  {
+   "id": "clock",
+   "label": "One clock (live v97 mixed + beat-local)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "live v97 12f52f4b mixed mode = liveclock.json default voice per clip; beat starts from live fragments b021-025..b036-040; beat-local offsets per line so times survive the JSON re-compartment; no voices.ravi.time read."
+  },
+  {
+   "id": "comic",
+   "label": "Comic-style set (stamped)",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "panels_v5 = stamped panels_v2b byte-for-byte for 29 panels (v4 storyboard emphasis on p23/p28 reverted = stamped visuals unchanged); P30 = live frame in the same frame-graded look (no proposal drawn on it)."
+  },
+  {
+   "id": "collage",
+   "label": "Final pages as a real comic collage, every image once",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "6 collage pages, 31 panels, 31 distinct images (visual_gate pixel hash); P23 merged into P22, P28 into P27 (identical stamped held frames; 2 balloons each)."
+  },
+  {
+   "id": "noema",
+   "label": "Noema cross-check of merged PDF",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "read from noema_status.json at build"
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript independently checked",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "desc_check_v1.md (row 9476) 44/44 sentences + transcript_check_v5.md (v5 balloons == locked) + Noema 33/33 balloons == locked"
+  },
+  {
+   "id": "approval",
+   "label": "Hadi's approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Hadi gives the last 1%"
+  }
+ ],
+ "left": [
+  "Hadi's last 1%: (a) B035.1 motion taste call (shimmer/glint/still PROPOSED, appendix 1; film today = frozen frame then B035 slide tail); (b) P31 = stamped staging B036 frame; live's pre-lock B036 drop keeps the tag fan (frame 265.20 s) - keep stamped as the target (default) or swap",
+  "FILM DEFECTS recorded for the main chat (not PDF items): live audio != locked wording by ASR (word-time run groundtruth/live_v97/words.json and Ravi's work/u234-99/asr.out agree): B025: delete locked \"and\" -> live \"\"; B026: insert locked \"\" -> live \"in\"; B032: replace locked \"yet\" -> live \"yeah\" (B025 Hadi clone drops 'And'; B026 clone says 'compare in both'; B032-05 heard 'Yeah' for 'Yet' - ear confirm; live B036 s1 exact). File overlaps (t0+dur > next t0): voice-b032-01->voice-b032-02 files 0.47 s, speech gap +0.03 s; voice-b032-02->voice-b032-03 files 0.17 s, speech gap +0.26 s; voice-b032-03->voice-b032-04 files 0.48 s, speech gap +0.12 s; voice-b032-04->voice-b032-05 files 0.64 s, speech gap +0.08 s; no speech overlap (speech gaps all >= 0, overlaps are silent file tails). B035 slide split by the B035.1 hold: the picture freezes 255.97-261.57 s mid-slide and the rest of B035's slide plays under 'perpendicular to both. Can you find it?' (frames 260.50/263.90 s). Hadi clone takes owed for B035 and B035.1 (Ravi voice live)."
+ ],
+ "changes_title": "v4 → v5",
+ "changes": [
+  "Clock: every time is now live v97 (12f52f4b) mixed mode (was staging), each line also as a beat-local offset (BRIEF 16:12); ASR word times of the live clips.",
+  "Show-once: P23 merged into P22 and P28 into P27 (identical stamped held frames; 2 balloons each, reading order) - Noema's NOEMA_XCHECK_U03.md flag; v4's p23/p28 emphasis (row 11956) reverted = stamped pictures unchanged.",
+  "P30 (B035.1) = live held frame at 260.50 s; description says what live shows (frozen 255.97-261.57 s, then the B035 slide tail); the shimmer/glint proposal is a separate labelled note only (Noema P30 fix).",
+  "P31 description = live (camera drop under way, tag fan kept, [6, 2]); stamped picture kept.",
+  "Music: live join recorded = 208.2846 s (bar 59 -> 35, seam 0.60, 1-beat crossfade, under B030), replacing the old 225.93 s staging note.",
+  "New page: live audio check per beat (clips, voice, speech span, beat-local onset, ASR vs locked, overlaps); B036 s1 hinge checked on the live take.",
+  "Noema + fresh-check items read from noema_status.json / fresh_status.json (rebuild in one command)."
+ ]
+}

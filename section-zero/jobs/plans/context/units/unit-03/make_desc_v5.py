@@ -81,6 +81,8 @@ p31['moves'] = ('LIVE (v97, frame checked 265.20 s, 07956.png): B036\'s camera d
 p27['moves'] = ('Hold on the houseboat/speedboat pair (one held picture) while "Which one would you expect to move faster?" is asked; '
                 'on B035 the speedboat chip pulses once on "SPEED-boat" (pulse-speedboat-b035) and dashed guides run from the size '
                 'axis; the slide starts in the silence after "Where could that show on this map?".')
+by[29]['moves'] = old[29]['moves'] + (' LIVE (v97): the root film clock freezes the picture at 255.97 s, inside "Its size or history changes" '
+                  '(spoken to 257.72 s), so the slide is cut mid-move and its remainder plays only after the B035.1 hold (see P30).')
 p22['moves'] = old[22]['moves'] + ' The canoe-hovercraft capsules stay lit through "Yet both are boats." and fade as B033 begins (live ~228.9 s).'
 # beats: live windows, locked text, ASR per beat
 beats = {}

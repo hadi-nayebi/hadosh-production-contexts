@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-163238.json"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 0c361a4 ledger (1 jobs)",
+  "enqueued_at": 1797197558.7951887
+ },
+ {
+  "job_id": "SYNC-MERGE-1633",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19233.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1634",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-03/appendix_v5.json",
+   "context/units/unit-03/consolidation_v5.json",
+   "context/units/unit-03/desc_v5.json",
+   "context/units/unit-03/groundtruth/live_v97/asr_words.py",
+   "context/units/unit-03/groundtruth/live_v97/beats.json",
+   "context/units/unit-03/groundtruth/live_v97/words.json",
+   "context/units/unit-03/make_desc_v5.py",
+   "context/units/unit-03/transcript_check_v5.md",
+   "context/units/unit-05/v5work/render/p25.proj.json",
+   "context/units/unit-10/v2work/render/p21.proj.json"
+  ],
+  "lines_added": 4746,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "transcript_check_v5.md": [
+    0,
+    545
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]

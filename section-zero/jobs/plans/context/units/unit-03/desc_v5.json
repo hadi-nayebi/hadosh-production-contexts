@@ -1,0 +1,1996 @@
+{
+ "version": "v5",
+ "panels": [
+  {
+   "panel": 1,
+   "beat": "B021",
+   "text": "You guessed it right.",
+   "balloons": [
+    "You guessed it right."
+   ],
+   "balloon_text": [
+    "You guessed it right."
+   ],
+   "words": 4,
+   "t0": 132.056,
+   "t1": 133.056,
+   "frame_t": 129.96,
+   "frame": 3899,
+   "note": "hinge-in (Unit 2 last line)",
+   "keepout": [
+    [
+     0.5,
+     0.12,
+     0.84,
+     0.48
+    ]
+   ],
+   "moves": "Top-down tray (Unit 2 end): canoe, yacht, galleon on the wooden size guide; readout [8] under the galleon. Hinge-in from Unit 2.",
+   "img": "p01.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "4/4",
+   "beat_start": 131.85915,
+   "beat_local": [
+    0.197,
+    1.197
+   ],
+   "clips": [
+    "voice-021"
+   ],
+   "frame_live": 132.7
+  },
+  {
+   "panel": 2,
+   "beat": "B021",
+   "text": "You can add one more number to every word.",
+   "balloons": [
+    "You can add one more number to every word."
+   ],
+   "balloon_text": [
+    "You can add one more number to every word."
+   ],
+   "words": 9,
+   "t0": 133.556,
+   "t1": 135.416,
+   "frame_t": 132.33,
+   "frame": 3970,
+   "note": "",
+   "keepout": [
+    [
+     0.5,
+     0.12,
+     0.84,
+     0.48
+    ]
+   ],
+   "moves": "Readout box grows from [8] to [8, −5]: the second number is added (B021 s2). Camera still top-down.",
+   "img": "p02.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "9/9",
+   "beat_start": 131.85915,
+   "beat_local": [
+    1.697,
+    3.557
+   ],
+   "clips": [
+    "voice-021"
+   ],
+   "frame_live": 135.07
+  },
+  {
+   "panel": 3,
+   "beat": "B021",
+   "text": "With two numbers, we can now place every word at a point on a plane.",
+   "balloons": [
+    "With two numbers, we can now place every word at a point on a plane."
+   ],
+   "balloon_text": [
+    "With two numbers, we can now place every word at a point on a plane."
+   ],
+   "words": 15,
+   "t0": 135.716,
+   "t1": 139.096,
+   "frame_t": 136.01,
+   "frame": 4080,
+   "note": "",
+   "keepout": [
+    [
+     0.2,
+     0.42,
+     0.9,
+     0.85
+    ]
+   ],
+   "moves": "Camera tilts down from top-down to the low tray view; the guide dissolves into a teal number line on a faint grid; the three boats stand on the line, [8, −5] under the galleon.",
+   "img": "p03.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "15/15",
+   "beat_start": 131.85915,
+   "beat_local": [
+    3.857,
+    7.237
+   ],
+   "clips": [
+    "voice-021"
+   ],
+   "frame_live": 138.75
+  },
+  {
+   "panel": 4,
+   "beat": "B022",
+   "text": "Think about the galleon. On our line, we had a place for it among the larger boats.",
+   "balloons": [
+    "Think about the galleon.",
+    "On our line, we had a place for it among the larger boats."
+   ],
+   "balloon_text": [
+    "Think about the galleon.",
+    "On our line, we had a place for it among the larger boats."
+   ],
+   "words": 17,
+   "t0": 139.761,
+   "t1": 144.181,
+   "frame_t": 141.15,
+   "frame": 4234,
+   "note": "",
+   "keepout": [
+    [
+     0.64,
+     0.38,
+     0.92,
+     0.7
+    ]
+   ],
+   "moves": "Canoe and yacht fade; the galleon stays on the line near \"Size\" and a brown hand-drawn loop circles its base (B022 'think about the galleon').",
+   "img": "p04.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "17/17",
+   "beat_start": 139.79315,
+   "beat_local": [
+    -0.032,
+    4.388
+   ],
+   "clips": [
+    "voice-022"
+   ],
+   "frame_live": 143.89
+  },
+  {
+   "panel": 5,
+   "beat": "B022",
+   "text": "Where could we move it to show its history?",
+   "balloons": [
+    "Where could we move it to show its history?"
+   ],
+   "balloon_text": [
+    "Where could we move it to show its history?"
+   ],
+   "words": 9,
+   "t0": 144.641,
+   "t1": 146.301,
+   "frame_t": 143.37,
+   "frame": 4301,
+   "note": "",
+   "keepout": [
+    [
+     0.64,
+     0.3,
+     0.92,
+     0.72
+    ]
+   ],
+   "moves": "A dashed teal vertical guide appears through the galleon: the question 'where could we move it' shows the up/down freedom.",
+   "img": "p05.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "9/9",
+   "beat_start": 139.79315,
+   "beat_local": [
+    4.848,
+    6.508
+   ],
+   "clips": [
+    "voice-022"
+   ],
+   "frame_live": 146.11
+  },
+  {
+   "panel": 6,
+   "beat": "B023",
+   "text": "Let's use the space above the line for boats whose designs go back a long way, and the space below for more recent designs.",
+   "balloons": [
+    "Let's use the space above the line for boats whose designs go back a long way,",
+    "and the space below for more recent designs."
+   ],
+   "balloon_text": [
+    "Let's use the space above the line for boats whose designs go back a long way,",
+    "and the space below for more recent designs."
+   ],
+   "words": 24,
+   "t0": 147.461,
+   "t1": 154.161,
+   "frame_t": 151.31,
+   "frame": 4539,
+   "note": "",
+   "keepout": [
+    [
+     0.66,
+     0.235,
+     0.82,
+     0.46
+    ],
+    [
+     0.22,
+     0.34,
+     0.45,
+     0.42
+    ]
+   ],
+   "moves": "The galleon lifts up the guide to the top of the tray; history axis draws through the centre; handwritten \"Longer history\" (top) and \"More recent designs\" (bottom) write on.",
+   "band": 0.6,
+   "img": "p06.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "24/24",
+   "beat_start": 147.52615,
+   "beat_local": [
+    -0.065,
+    6.635
+   ],
+   "clips": [
+    "voice-023"
+   ],
+   "frame_live": 154.05
+  },
+  {
+   "panel": 7,
+   "beat": "B024",
+   "text": "What about a yacht? Picture one with a modern design, about as big as the galleon.",
+   "balloons": [
+    "What about a yacht?",
+    "Picture one with a modern design, about as big as the galleon."
+   ],
+   "balloon_text": [
+    "What about a yacht?",
+    "Picture one with a modern design, about as big as the galleon."
+   ],
+   "words": 16,
+   "t0": 155.111,
+   "t1": 159.371,
+   "frame_t": 156.29,
+   "frame": 4689,
+   "note": "",
+   "keepout": [
+    [
+     0.66,
+     0.235,
+     0.82,
+     0.46
+    ],
+    [
+     0.22,
+     0.34,
+     0.45,
+     0.43
+    ],
+    [
+     0.7,
+     0.555,
+     0.84,
+     0.68
+    ],
+    [
+     0.8,
+     0.6,
+     0.9,
+     0.68
+    ],
+    [
+     0.17,
+     0.77,
+     0.5,
+     0.86
+    ],
+    [
+     0.0,
+     0.0,
+     0.13,
+     0.6
+    ]
+   ],
+   "moves": "The yacht arrives on the axis at right below the galleon, dashed line between them (same size, modern design).",
+   "band": 0.66,
+   "img": "p07.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "16/16",
+   "beat_start": 155.02615,
+   "beat_local": [
+    0.085,
+    4.345
+   ],
+   "clips": [
+    "voice-024"
+   ],
+   "frame_live": 159.03
+  },
+  {
+   "panel": 8,
+   "beat": "B024",
+   "text": "Where would it go?",
+   "balloons": [
+    "Where would it go?"
+   ],
+   "balloon_text": [
+    "Where would it go?"
+   ],
+   "words": 4,
+   "t0": 159.371,
+   "t1": 160.151,
+   "frame_t": 157.27,
+   "frame": 4718,
+   "note": "",
+   "keepout": [
+    [
+     0.66,
+     0.235,
+     0.82,
+     0.46
+    ],
+    [
+     0.22,
+     0.34,
+     0.45,
+     0.42
+    ]
+   ],
+   "moves": "Hold on the same picture while 'Where would it go?' is asked (no motion; frame-identical to P7).",
+   "band": 0.65,
+   "img": "p08.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "4/4",
+   "beat_start": 155.02615,
+   "beat_local": [
+    4.345,
+    5.125
+   ],
+   "clips": [
+    "voice-024"
+   ],
+   "frame_live": 160.01
+  },
+  {
+   "panel": "9a",
+   "beat": "B025",
+   "text": "And where would you put a runabout?",
+   "balloons": [
+    "And where would you put a runabout?"
+   ],
+   "balloon_text": [
+    "And where would you put a runabout?"
+   ],
+   "words": 7,
+   "t0": 161.021,
+   "t1": 162.601,
+   "frame_t": 159.97,
+   "frame": 4799,
+   "note": "",
+   "keepout": [
+    [
+     0.66,
+     0.235,
+     0.82,
+     0.46
+    ],
+    [
+     0.22,
+     0.34,
+     0.45,
+     0.42
+    ],
+    [
+     0.44,
+     0.5,
+     0.62,
+     0.68
+    ],
+    [
+     0.7,
+     0.62,
+     0.86,
+     0.76
+    ]
+   ],
+   "moves": "The runabout glides in over the tray from the centre toward its spot on the modern (lower) side; galleon and yacht hold with their dashed guide.",
+   "img": "p09a.jpg",
+   "band": 0.65,
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "6/7",
+   "beat_start": 160.92615,
+   "beat_local": [
+    0.095,
+    1.675
+   ],
+   "clips": [
+    "voice-025"
+   ],
+   "frame_live": 162.71
+  },
+  {
+   "panel": 9,
+   "beat": "B025",
+   "text": "It's a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.",
+   "balloons": [
+    "It's a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats."
+   ],
+   "balloon_text": [
+    "It's a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats."
+   ],
+   "words": 19,
+   "t0": 163.461,
+   "t1": 168.501,
+   "frame_t": 165.39,
+   "frame": 4962,
+   "note": "",
+   "keepout": [
+    [
+     0.66,
+     0.235,
+     0.82,
+     0.46
+    ],
+    [
+     0.22,
+     0.34,
+     0.45,
+     0.42
+    ],
+    [
+     0.24,
+     0.56,
+     0.38,
+     0.72
+    ]
+   ],
+   "moves": "Yacht settles just below the axis; the small cream runabout lands lower-left, dashed guide to the yacht (small, modern side).",
+   "band": 0.65,
+   "img": "p09.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "19/19",
+   "beat_start": 160.92615,
+   "beat_local": [
+    2.535,
+    7.575
+   ],
+   "clips": [
+    "voice-025"
+   ],
+   "frame_live": 168.13
+  },
+  {
+   "panel": "10a",
+   "beat": "B026",
+   "text": "On the line, we could arrange these boats by size.",
+   "balloons": [
+    "On the line, we could arrange these boats by size."
+   ],
+   "balloon_text": [
+    "On the line, we could arrange these boats by size."
+   ],
+   "words": 10,
+   "t0": 169.106,
+   "t1": 171.806,
+   "frame_t": 168.87,
+   "frame": 5066,
+   "note": "",
+   "keepout": [
+    [
+     0.66,
+     0.235,
+     0.82,
+     0.46
+    ],
+    [
+     0.22,
+     0.34,
+     0.45,
+     0.42
+    ],
+    [
+     0.24,
+     0.56,
+     0.38,
+     0.72
+    ],
+    [
+     0.7,
+     0.62,
+     0.86,
+     0.76
+    ]
+   ],
+   "moves": "The size line (horizontal axis) highlights warm brown: 'on the line' = size only; runabout and yacht sit below it with a dashed guide.",
+   "img": "p10a.jpg",
+   "band": 0.65,
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "10/10",
+   "beat_start": 168.39315,
+   "beat_local": [
+    0.713,
+    3.413
+   ],
+   "clips": [
+    "voice-026"
+   ],
+   "frame_live": 171.61
+  },
+  {
+   "panel": 10,
+   "beat": "B026",
+   "text": "On the plane, we can see how they compare both size and history.",
+   "balloons": [
+    "On the plane, we can see how they compare both size and history."
+   ],
+   "balloon_text": [
+    "On the plane, we can see how they compare both size and history."
+   ],
+   "words": 13,
+   "t0": 172.206,
+   "t1": 175.486,
+   "frame_t": 172.61,
+   "frame": 5178,
+   "note": "",
+   "keepout": [
+    [
+     0.66,
+     0.235,
+     0.82,
+     0.46
+    ],
+    [
+     0.22,
+     0.34,
+     0.45,
+     0.42
+    ],
+    [
+     0.24,
+     0.56,
+     0.38,
+     0.72
+    ]
+   ],
+   "moves": "Dashed guides turn solid: galleon-to-yacht (history) and runabout-to-yacht (size) are compared on the plane.",
+   "band": 0.65,
+   "img": "p10.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "13/13",
+   "beat_start": 168.39315,
+   "beat_local": [
+    3.813,
+    7.093
+   ],
+   "clips": [
+    "voice-026"
+   ],
+   "frame_live": 175.35
+  },
+  {
+   "panel": 11,
+   "beat": "B027",
+   "text": "Now draw an arrow from the center to each word.",
+   "balloons": [
+    "Now draw an arrow from the center to each word."
+   ],
+   "balloon_text": [
+    "Now draw an arrow from the center to each word."
+   ],
+   "words": 10,
+   "t0": 176.527,
+   "t1": 179.187,
+   "frame_t": 176.15,
+   "frame": 5284,
+   "note": "",
+   "keepout": [
+    [
+     0.66,
+     0.235,
+     0.82,
+     0.46
+    ],
+    [
+     0.22,
+     0.34,
+     0.45,
+     0.42
+    ],
+    [
+     0.24,
+     0.56,
+     0.38,
+     0.72
+    ]
+   ],
+   "moves": "Guides return to dashed; the centre dot appears where the axes cross, ready for arrows (B027 'draw an arrow').",
+   "band": 0.65,
+   "img": "p11.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "10/10",
+   "beat_start": 175.49315,
+   "beat_local": [
+    1.034,
+    3.694
+   ],
+   "clips": [
+    "voice-027"
+   ],
+   "frame_live": 178.89
+  },
+  {
+   "panel": 12,
+   "beat": "B027",
+   "text": "Unlike a single number, two numbers start to point in a direction.",
+   "balloons": [
+    "Unlike a single number, two numbers start to point in a direction."
+   ],
+   "balloon_text": [
+    "Unlike a single number, two numbers start to point in a direction."
+   ],
+   "words": 12,
+   "t0": 179.567,
+   "t1": 182.707,
+   "frame_t": 179.75,
+   "frame": 5392,
+   "note": "",
+   "keepout": [
+    [
+     0.66,
+     0.235,
+     0.82,
+     0.46
+    ],
+    [
+     0.22,
+     0.34,
+     0.45,
+     0.42
+    ],
+    [
+     0.24,
+     0.56,
+     0.38,
+     0.72
+    ]
+   ],
+   "moves": "Three brown arrows draw from the centre to galleon, yacht and runabout, with dashed projections to the axes.",
+   "band": 0.65,
+   "img": "p12.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "12/12",
+   "beat_start": 175.49315,
+   "beat_local": [
+    4.074,
+    7.214
+   ],
+   "clips": [
+    "voice-027"
+   ],
+   "frame_live": 182.49
+  },
+  {
+   "panel": 13,
+   "beat": "B027",
+   "text": "And a direction fits words and their meanings better than a single value.",
+   "balloons": [
+    "And a direction fits words and their meanings better than a single value."
+   ],
+   "balloon_text": [
+    "And a direction fits words and their meanings better than a single value."
+   ],
+   "words": 13,
+   "t0": 183.107,
+   "t1": 186.587,
+   "frame_t": 183.65,
+   "frame": 5510,
+   "note": "",
+   "keepout": [
+    [
+     0.66,
+     0.235,
+     0.82,
+     0.46
+    ],
+    [
+     0.22,
+     0.34,
+     0.45,
+     0.42
+    ],
+    [
+     0.24,
+     0.56,
+     0.38,
+     0.72
+    ]
+   ],
+   "moves": "Arrows hold; projections fade (direction now the subject).",
+   "band": 0.65,
+   "img": "p13.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "13/13",
+   "beat_start": 175.49315,
+   "beat_local": [
+    7.614,
+    11.094
+   ],
+   "clips": [
+    "voice-027"
+   ],
+   "frame_live": 186.39
+  },
+  {
+   "panel": 14,
+   "beat": "B028",
+   "text": "Think about a canoe and a kayak. Both are small boats with long histories.",
+   "balloons": [
+    "Think about a canoe and a kayak.",
+    "Both are small boats with long histories."
+   ],
+   "balloon_text": [
+    "Think about a canoe and a kayak.",
+    "Both are small boats with long histories."
+   ],
+   "words": 14,
+   "t0": 187.966,
+   "t1": 192.046,
+   "frame_t": 189.01,
+   "frame": 5670,
+   "note": "",
+   "keepout": [
+    [
+     0.66,
+     0.235,
+     0.82,
+     0.46
+    ],
+    [
+     0.22,
+     0.34,
+     0.45,
+     0.42
+    ],
+    [
+     0.22,
+     0.44,
+     0.46,
+     0.58
+    ]
+   ],
+   "moves": "Teal kayak and red-brown canoe arrive in the upper-left quarter, hovering just above the tray on dotted tethers to small pin rings (small, long histories).",
+   "band": 0.6,
+   "img": "p14.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "14/14",
+   "beat_start": 187.82615,
+   "beat_local": [
+    0.14,
+    4.22
+   ],
+   "clips": [
+    "voice-028"
+   ],
+   "frame_live": 191.75
+  },
+  {
+   "panel": 15,
+   "beat": "B028",
+   "text": "Which way would their arrows point?",
+   "balloons": [
+    "Which way would their arrows point?"
+   ],
+   "balloon_text": [
+    "Which way would their arrows point?"
+   ],
+   "words": 6,
+   "t0": 192.546,
+   "t1": 193.926,
+   "frame_t": 190.85,
+   "frame": 5726,
+   "note": "",
+   "keepout": [
+    [
+     0.66,
+     0.235,
+     0.82,
+     0.46
+    ],
+    [
+     0.22,
+     0.34,
+     0.45,
+     0.42
+    ],
+    [
+     0.22,
+     0.44,
+     0.46,
+     0.58
+    ]
+   ],
+   "moves": "The kayak and canoe lift a little higher on their dotted tethers while 'Which way would their arrows point?' is asked (v2 measured: not frame-identical to P14, max pixel diff 166/255).",
+   "band": 0.6,
+   "img": "p15.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "6/6",
+   "beat_start": 187.82615,
+   "beat_local": [
+    4.72,
+    6.1
+   ],
+   "clips": [
+    "voice-028"
+   ],
+   "frame_live": 193.59
+  },
+  {
+   "panel": 16,
+   "beat": "B029",
+   "text": "They point almost the same way. Now look at the yacht.",
+   "balloons": [
+    "They point almost the same way.",
+    "Now look at the yacht."
+   ],
+   "balloon_text": [
+    "They point almost the same way.",
+    "Now look at the yacht."
+   ],
+   "words": 11,
+   "t0": 194.974,
+   "t1": 198.414,
+   "frame_t": 195.27,
+   "frame": 5858,
+   "note": "",
+   "keepout": [
+    [
+     0.66,
+     0.235,
+     0.82,
+     0.46
+    ],
+    [
+     0.22,
+     0.34,
+     0.45,
+     0.42
+    ],
+    [
+     0.22,
+     0.44,
+     0.46,
+     0.58
+    ]
+   ],
+   "moves": "Two arrows draw to kayak and canoe, almost the same way; the older three arrows dim.",
+   "band": 0.6,
+   "img": "p16.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "11/11",
+   "beat_start": 194.89315,
+   "beat_local": [
+    0.081,
+    3.521
+   ],
+   "clips": [
+    "voice-029"
+   ],
+   "frame_live": 198.01
+  },
+  {
+   "panel": 17,
+   "beat": "B029",
+   "text": "It's larger, and its design is more recent. Its arrow points a different way.",
+   "balloons": [
+    "It's larger, and its design is more recent.",
+    "Its arrow points a different way."
+   ],
+   "balloon_text": [
+    "It's larger, and its design is more recent.",
+    "Its arrow points a different way."
+   ],
+   "words": 14,
+   "t0": 198.794,
+   "t1": 203.314,
+   "frame_t": 200.43,
+   "frame": 6013,
+   "note": "",
+   "keepout": [
+    [
+     0.66,
+     0.235,
+     0.82,
+     0.46
+    ],
+    [
+     0.22,
+     0.34,
+     0.45,
+     0.42
+    ],
+    [
+     0.22,
+     0.44,
+     0.46,
+     0.58
+    ]
+   ],
+   "moves": "The yacht's arrow darkens and points a clearly different way (larger, more recent).",
+   "band": 0.6,
+   "img": "p17.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "14/14",
+   "beat_start": 194.89315,
+   "beat_local": [
+    3.901,
+    8.421
+   ],
+   "clips": [
+    "voice-029"
+   ],
+   "frame_live": 203.17
+  },
+  {
+   "panel": 18,
+   "beat": "B030",
+   "text": "With one number, we could only say bigger or smaller.",
+   "balloons": [
+    "With one number, we could only say bigger or smaller."
+   ],
+   "balloon_text": [
+    "With one number, we could only say bigger or smaller."
+   ],
+   "words": 10,
+   "t0": 204.713,
+   "t1": 207.253,
+   "frame_t": 204.27,
+   "frame": 6128,
+   "note": "",
+   "keepout": [
+    [
+     0.66,
+     0.235,
+     0.82,
+     0.46
+    ],
+    [
+     0.22,
+     0.34,
+     0.45,
+     0.42
+    ],
+    [
+     0.22,
+     0.44,
+     0.46,
+     0.58
+    ]
+   ],
+   "moves": "Everything dims except dashed drops from kayak and canoe to the size axis with a small double chevron: one number only says bigger/smaller.",
+   "band": 0.6,
+   "img": "p18.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "10/10",
+   "beat_start": 204.22615,
+   "beat_local": [
+    0.487,
+    3.027
+   ],
+   "clips": [
+    "take-30"
+   ],
+   "frame_live": 207.01
+  },
+  {
+   "panel": 19,
+   "beat": "B030",
+   "text": "With a direction, we can see that the canoe and kayak are alike in more than one way: in size and in history.",
+   "balloons": [
+    "With a direction, we can see that the canoe and kayak are alike in more than one way:",
+    "in size and in history."
+   ],
+   "balloon_text": [
+    "With a direction, we can see that the canoe and kayak are alike in more than one way:",
+    "in size and in history."
+   ],
+   "words": 23,
+   "t0": 207.693,
+   "t1": 213.133,
+   "frame_t": 210.27,
+   "frame": 6308,
+   "note": "",
+   "keepout": [
+    [
+     0.66,
+     0.235,
+     0.82,
+     0.46
+    ],
+    [
+     0.22,
+     0.34,
+     0.45,
+     0.42
+    ],
+    [
+     0.22,
+     0.44,
+     0.46,
+     0.58
+    ]
+   ],
+   "moves": "A brown loop circles kayak+canoe; dashed drops to size and a dotted line across to history show 'alike in more than one way'.",
+   "band": 0.6,
+   "img": "p19.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "23/23",
+   "beat_start": 204.22615,
+   "beat_local": [
+    3.467,
+    8.907
+   ],
+   "clips": [
+    "take-30"
+   ],
+   "frame_live": 213.01
+  },
+  {
+   "panel": 20,
+   "beat": "B031",
+   "text": "Let's add a few more vessel words.",
+   "balloons": [
+    "Let's add a few more vessel words."
+   ],
+   "balloon_text": [
+    "Let's add a few more vessel words."
+   ],
+   "words": 7,
+   "t0": 214.484,
+   "t1": 216.384,
+   "frame_t": 213.49,
+   "frame": 6405,
+   "note": "",
+   "keepout": [
+    [
+     0.21,
+     0.35,
+     0.88,
+     0.47
+    ]
+   ],
+   "moves": "Boats clear; arrows become thin lines to paper word tags: coracle, kayak, canoe, longship, galleon, runabout, yacht.",
+   "band": 0.34,
+   "img": "p20.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "7/7",
+   "beat_start": 214.64915,
+   "beat_local": [
+    -0.165,
+    1.735
+   ],
+   "clips": [
+    "voice-031"
+   ],
+   "frame_live": 216.23
+  },
+  {
+   "panel": 21,
+   "beat": "B032",
+   "text": "The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning.",
+   "balloons": [
+    "The canoe and kayak pointed almost the same way.",
+    "Their direction gave us a clue to their meaning."
+   ],
+   "balloon_text": [
+    "The canoe and kayak pointed almost the same way.",
+    "Their direction gave us a clue to their meaning."
+   ],
+   "words": 18,
+   "t0": 217.436,
+   "t1": 222.266,
+   "frame_t": 219.35,
+   "frame": 6580,
+   "note": "",
+   "keepout": [
+    [
+     0.21,
+     0.35,
+     0.88,
+     0.47
+    ]
+   ],
+   "moves": "More tags join (trireme, carrack, speedboat, houseboat, hovercraft); kayak+canoe lines glow green (same way); a green line runs to hovercraft.",
+   "band": 0.34,
+   "img": "p21.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "18/18",
+   "beat_start": 217.41615,
+   "beat_local": [
+    0.02,
+    4.85
+   ],
+   "clips": [
+    "voice-b032-01",
+    "voice-b032-02"
+   ],
+   "frame_live": 222.09
+  },
+  {
+   "panel": 22,
+   "beat": "B032",
+   "text": "Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats.",
+   "balloons": [
+    "Now look at the canoe and the hovercraft.",
+    "Their arrows point almost opposite ways. Yet both are boats."
+   ],
+   "balloon_text": [
+    "Now look at the canoe and the hovercraft.",
+    "Their arrows point almost opposite ways. Yet both are boats."
+   ],
+   "words": 14,
+   "t0": 222.521,
+   "t1": 228.981,
+   "frame_t": 224.57,
+   "frame": 6737,
+   "note": "",
+   "keepout": [
+    [
+     0.21,
+     0.35,
+     0.88,
+     0.47
+    ]
+   ],
+   "moves": "The kayak+canoe wedge clears; one green bar now runs from 'canoe' through the centre to 'hovercraft', almost opposite ways (kayak plain). The bar is thin next to the fan. The canoe-hovercraft capsules stay lit through \"Yet both are boats.\" and fade as B033 begins (live ~228.9 s).",
+   "band": 0.34,
+   "img": "p22.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "merged": "P23 merged in (v5): v4 P22 and P23 were the same stamped held frame (panels_v2b p22 = p23 byte-identical); one picture, both lines.",
+   "visual": "frame",
+   "badge": null,
+   "matched": "17/18",
+   "beat_start": 217.41615,
+   "beat_local": [
+    5.105,
+    11.565
+   ],
+   "clips": [
+    "voice-b032-03",
+    "voice-b032-04",
+    "voice-b032-05"
+   ],
+   "frame_live": 227.31
+  },
+  {
+   "panel": 24,
+   "beat": "B033",
+   "text": "Let's keep that picture for later.",
+   "balloons": [
+    "Let's keep that picture for later."
+   ],
+   "balloon_text": [
+    "Let's keep that picture for later."
+   ],
+   "words": 6,
+   "t0": 229.781,
+   "t1": 231.301,
+   "frame_t": 228.37,
+   "frame": 6851,
+   "note": "",
+   "keepout": [
+    [
+     0.21,
+     0.35,
+     0.88,
+     0.47
+    ],
+    [
+     0.0,
+     0.0,
+     0.2,
+     0.18
+    ]
+   ],
+   "moves": "Shutter sound (220.7 s): the picture is snapped and a small photo thumbnail pins at top-left 'for later'.",
+   "band": 0.34,
+   "img": "p24.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "6/6",
+   "beat_start": 228.64915,
+   "beat_local": [
+    1.132,
+    2.652
+   ],
+   "clips": [
+    "voice-b033-01"
+   ],
+   "frame_live": 231.11
+  },
+  {
+   "panel": 25,
+   "beat": "B033",
+   "text": "Now, back to the tray. Can you spot another pair whose arrows point in similar directions?",
+   "balloons": [
+    "Now, back to the tray.",
+    "Can you spot another pair whose arrows point in similar directions?"
+   ],
+   "balloon_text": [
+    "Now, back to the tray.",
+    "Can you spot another pair whose arrows point in similar directions?"
+   ],
+   "words": 16,
+   "t0": 231.753,
+   "t1": 237.217,
+   "frame_t": 234.23,
+   "frame": 7027,
+   "note": "",
+   "keepout": [
+    [
+     0.21,
+     0.35,
+     0.88,
+     0.47
+    ],
+    [
+     0.0,
+     0.0,
+     0.2,
+     0.18
+    ]
+   ],
+   "moves": "Thumbnail stays; back to the tray, full fan of tags, viewer invited to spot another similar pair.",
+   "band": 0.34,
+   "img": "p25.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "16/16",
+   "beat_start": 228.64915,
+   "beat_local": [
+    3.104,
+    8.568
+   ],
+   "clips": [
+    "voice-b033-02",
+    "voice-033b"
+   ],
+   "frame_live": 236.97
+  },
+  {
+   "panel": 26,
+   "beat": "B034",
+   "text": "Look at houseboat and speedboat. Their arrows point almost the same way.",
+   "balloons": [
+    "Look at houseboat and speedboat.",
+    "Their arrows point almost the same way."
+   ],
+   "balloon_text": [
+    "Look at houseboat and speedboat.",
+    "Their arrows point almost the same way."
+   ],
+   "words": 12,
+   "t0": 238.654,
+   "t1": 242.794,
+   "frame_t": 239.77,
+   "frame": 7193,
+   "note": "",
+   "keepout": [
+    [
+     0.21,
+     0.35,
+     0.88,
+     0.47
+    ]
+   ],
+   "moves": "Speedboat tag tints orange, houseboat tag mint; their two short arrows draw red-orange and teal, almost side by side.",
+   "band": 0.34,
+   "img": "p26.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "visual": "frame",
+   "badge": null,
+   "matched": "12/12",
+   "beat_start": 238.51615,
+   "beat_local": [
+    0.138,
+    4.278
+   ],
+   "clips": [
+    "voice-034"
+   ],
+   "frame_live": 242.51
+  },
+  {
+   "panel": 27,
+   "beat": "B034/B035",
+   "text": "Which one would you expect to move faster? They're similar in size and history, but the speedboat is faster. Where could that show on this map?",
+   "balloons": [
+    "Which one would you expect to move faster?",
+    "They're similar in size and history, but the speedboat is faster. Where could that show on this map?"
+   ],
+   "balloon_text": [
+    "Which one would you expect to move faster?",
+    "They're similar in size and history, but the speedboat is faster. Where could that show on this map?"
+   ],
+   "words": 8,
+   "t0": 243.154,
+   "t1": 251.819,
+   "frame_t": 242.07,
+   "frame": 7262,
+   "note": "B034 question + B035 answer over one held picture",
+   "keepout": [
+    [
+     0.21,
+     0.35,
+     0.88,
+     0.47
+    ]
+   ],
+   "moves": "Hold on the houseboat/speedboat pair (one held picture) while \"Which one would you expect to move faster?\" is asked; on B035 the speedboat chip pulses once on \"SPEED-boat\" (pulse-speedboat-b035) and dashed guides run from the size axis; the slide starts in the silence after \"Where could that show on this map?\".",
+   "band": 0.34,
+   "img": "p27.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "merged": "P28 merged in (v5; Noema NOEMA_XCHECK_U03.md): v4 P27 and P28 were the same stamped held frame (panels_v2b p27 = p28 byte-identical); one picture, both lines in reading order.",
+   "visual": "frame",
+   "badge": null,
+   "matched": "26/26",
+   "beat_start": 238.51615,
+   "beat_local": [
+    4.638,
+    13.303
+   ],
+   "clips": [
+    "voice-034",
+    "voice-035"
+   ],
+   "frame_live": 244.81
+  },
+  {
+   "panel": 29,
+   "beat": "B035",
+   "text": "Slide the speedboat across the tray. Its size or history changes.",
+   "balloons": [
+    "Slide the speedboat across the tray.",
+    "Its size or history changes."
+   ],
+   "balloon_text": [
+    "Slide the speedboat across the tray.",
+    "Its size or history changes."
+   ],
+   "words": 11,
+   "t0": 254.279,
+   "t1": 257.719,
+   "frame_t": 254.93,
+   "frame": 7648,
+   "note": "Ravi TTS take of the locked line (row 9221); frame at the stamped image (inside the spoken span)",
+   "keepout": [
+    [
+     0.21,
+     0.35,
+     0.88,
+     0.47
+    ]
+   ],
+   "moves": "The speedboat tag slides up-right toward the centre; its arrow swings away from the houseboat's, showing size/history would change — then snaps back. LIVE (v97): the root film clock freezes the picture at 255.97 s, inside \"Its size or history changes\" (spoken to 257.72 s), so the slide is cut mid-move and its remainder plays only after the B035.1 hold (see P30).",
+   "band": 0.34,
+   "img": "p29.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "badge": null,
+   "visual": "frame",
+   "matched": "11/11",
+   "beat_start": 245.81615,
+   "beat_local": [
+    8.463,
+    11.903
+   ],
+   "clips": [
+    "voice-035"
+   ],
+   "frame_live": 257.67
+  },
+  {
+   "panel": 30,
+   "beat": "B035.1",
+   "text": "So speed needs its own direction, perpendicular to both. Can you find it?",
+   "balloons": [
+    "So speed needs its own direction, perpendicular to both.",
+    "Can you find it?"
+   ],
+   "balloon_text": [
+    "So speed needs its own direction, perpendicular to both.",
+    "Can you find it?"
+   ],
+   "words": 13,
+   "t0": 259.116,
+   "t1": 264.196,
+   "frame_t": 260.48,
+   "frame": 7814,
+   "note": "NEW BEAT B035.1 (Ravi take live): picture = live held frame",
+   "keepout": [
+    [
+     0.21,
+     0.35,
+     0.88,
+     0.47
+    ]
+   ],
+   "moves": "LIVE (v97, frame checked 260.50 s, groundtruth/live_v97/07815.png): the picture is FROZEN from 255.97 s to 261.57 s (root film clock hold, time_insert) on the frame shown: full tag fan, speedboat tag held slightly right of its home, mid-slide. \"So speed needs its own direction\" plays over the frozen frame. At 261.57 s the hold ends and the rest of B035's slide plays under \"perpendicular to both. Can you find it?\": at 263.90 s (07917.png) the speedboat tag has slid right, beside the houseboat tag, same camera. Nothing lifts or glints; no shimmer is in the film.",
+   "band": 0.34,
+   "img": "p30.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "new_visual": "In the film (row 9221): the held B035 end frame (P28 frame); the code-drawn shimmer sketch is too faint to read (fresh check v4), so the picture = what the film shows now. Shimmer motion PROPOSED in words only.",
+   "badge": null,
+   "visual": "frame",
+   "matched": "13/13",
+   "beat_start": 258.91615,
+   "beat_local": [
+    0.2,
+    5.28
+   ],
+   "clips": [
+    "voice-035-1"
+   ],
+   "frame_live": 260.5,
+   "proposal": "PROPOSED, not in the film (Hadi taste call, appendix 1): faint warm shimmer lifting off the speedboat tag on \"its own direction\", Size/History labels glint on \"perpendicular to both\", ~1 s still on \"Can you find it?\"."
+  },
+  {
+   "panel": 31,
+   "beat": "B036",
+   "text": "You guessed it again.",
+   "balloons": [
+    "You guessed it again."
+   ],
+   "balloon_text": [
+    "You guessed it again."
+   ],
+   "words": 4,
+   "t0": 264.614,
+   "t1": 265.434,
+   "frame_t": 262.43,
+   "frame": 7873,
+   "note": "hinge-out (last line of Unit 3); after the B035.1 insert",
+   "keepout": [
+    [
+     0.38,
+     0.33,
+     0.95,
+     0.95
+    ]
+   ],
+   "moves": "LIVE (v97, frame checked 265.20 s, 07956.png): B036's camera drop is under way while \"You guessed it again.\" plays: low angle across the tray, the old tag fan still on it, 3D houseboat and speedboat, readout [6, 2]. The stamped panel picture is the staging B036 frame (cleared low tray, Size/History axes, [6, 2]); live keeps the tag fan during the drop (live B036 is a pre-lock build).",
+   "img": "p31.jpg",
+   "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
+   "badge": null,
+   "visual": "frame",
+   "matched": "4/4",
+   "beat_start": 264.51615,
+   "beat_local": [
+    0.098,
+    0.918
+   ],
+   "clips": [
+    "voice-b036"
+   ],
+   "frame_live": 265.2
+  }
+ ],
+ "beats": {
+  "B021": {
+   "win": [
+    131.85915,
+    139.79315
+   ],
+   "text": "You can add one more number to every word. With two numbers, we can now place every word at a point on a plane.",
+   "clips": [
+    "voice-021"
+   ],
+   "voice": [
+    "hadi"
+   ],
+   "speech": [
+    132.056,
+    139.096
+   ],
+   "beat_local": [
+    0.197,
+    7.237
+   ],
+   "asr": "You guessed it right. You can add one more number to every word. With two numbers, we can now place every word at a point on a plane.",
+   "asr_vs_locked": [
+    "exact"
+   ]
+  },
+  "B022": {
+   "win": [
+    139.79315,
+    147.52615
+   ],
+   "text": "Think about the galleon. On our line, we had a place for it among the larger boats. Where could we move it to show its history?",
+   "clips": [
+    "voice-022"
+   ],
+   "voice": [
+    "hadi"
+   ],
+   "speech": [
+    139.761,
+    146.301
+   ],
+   "beat_local": [
+    -0.032,
+    6.508
+   ],
+   "asr": "Think about the galleon. On our line, we had a place for it among the larger boats. Where could we move it to show its history?",
+   "asr_vs_locked": [
+    "exact"
+   ]
+  },
+  "B023": {
+   "win": [
+    147.52615,
+    155.02615
+   ],
+   "text": "Let's use the space above the line for boats whose designs go back a long way, and the space below for more recent designs.",
+   "clips": [
+    "voice-023"
+   ],
+   "voice": [
+    "hadi"
+   ],
+   "speech": [
+    147.461,
+    154.161
+   ],
+   "beat_local": [
+    -0.065,
+    6.635
+   ],
+   "asr": "Let's use the space above the line for boats whose designs go back a long way and the space below for more recent designs.",
+   "asr_vs_locked": [
+    "exact"
+   ]
+  },
+  "B024": {
+   "win": [
+    155.02615,
+    160.92615
+   ],
+   "text": "What about a yacht? Picture one with a modern design, about as big as the galleon. Where would it go?",
+   "clips": [
+    "voice-024"
+   ],
+   "voice": [
+    "hadi"
+   ],
+   "speech": [
+    155.111,
+    160.151
+   ],
+   "beat_local": [
+    0.085,
+    5.125
+   ],
+   "asr": "What about a yacht picture one with a modern design about as big as the galleon where would it go?",
+   "asr_vs_locked": [
+    "exact"
+   ]
+  },
+  "B025": {
+   "win": [
+    160.92615,
+    168.39315
+   ],
+   "text": "And where would you put a runabout? It's a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.",
+   "clips": [
+    "voice-025"
+   ],
+   "voice": [
+    "hadi"
+   ],
+   "speech": [
+    161.021,
+    168.501
+   ],
+   "beat_local": [
+    0.095,
+    7.575
+   ],
+   "asr": "where would you put a runabout? It's a small motorboat so it belongs on the modern side with the yacht over toward the smaller boats.",
+   "asr_vs_locked": [
+    "delete locked \"and\" -> live \"\""
+   ]
+  },
+  "B026": {
+   "win": [
+    168.39315,
+    175.49315
+   ],
+   "text": "On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history.",
+   "clips": [
+    "voice-026"
+   ],
+   "voice": [
+    "hadi"
+   ],
+   "speech": [
+    169.106,
+    175.486
+   ],
+   "beat_local": [
+    0.713,
+    7.093
+   ],
+   "asr": "On the line, we could arrange these boats by size. On the plane, we can see how they compare in both size and history.",
+   "asr_vs_locked": [
+    "insert locked \"\" -> live \"in\""
+   ]
+  },
+  "B027": {
+   "win": [
+    175.49315,
+    187.82615
+   ],
+   "text": "Now draw an arrow from the center to each word. Unlike a single number, two numbers start to point in a direction. And a direction fits words and their meanings better than a single value.",
+   "clips": [
+    "voice-027"
+   ],
+   "voice": [
+    "ravi"
+   ],
+   "speech": [
+    176.527,
+    186.587
+   ],
+   "beat_local": [
+    1.034,
+    11.094
+   ],
+   "asr": "Now, draw an arrow from the center to each word. Unlike a single number, two numbers start to point in a direction, and a direction fits words and their meanings better than a single value.",
+   "asr_vs_locked": [
+    "exact"
+   ]
+  },
+  "B028": {
+   "win": [
+    187.82615,
+    194.89315
+   ],
+   "text": "Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?",
+   "clips": [
+    "voice-028"
+   ],
+   "voice": [
+    "hadi"
+   ],
+   "speech": [
+    187.966,
+    193.926
+   ],
+   "beat_local": [
+    0.14,
+    6.1
+   ],
+   "asr": "Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?",
+   "asr_vs_locked": [
+    "exact"
+   ]
+  },
+  "B029": {
+   "win": [
+    194.89315,
+    204.22615
+   ],
+   "text": "They point almost the same way. Now look at the yacht. It's larger, and its design is more recent. Its arrow points a different way.",
+   "clips": [
+    "voice-029"
+   ],
+   "voice": [
+    "hadi"
+   ],
+   "speech": [
+    194.974,
+    203.314
+   ],
+   "beat_local": [
+    0.081,
+    8.421
+   ],
+   "asr": "they point almost the same way. Now look at the yacht. It's larger and its design is more recent. Its arrow points a different way.",
+   "asr_vs_locked": [
+    "exact"
+   ]
+  },
+  "B030": {
+   "win": [
+    204.22615,
+    214.64915
+   ],
+   "text": "With one number, we could only say bigger or smaller. With a direction, we can see that the canoe and kayak are alike in more than one way: in size and in history.",
+   "clips": [
+    "take-30"
+   ],
+   "voice": [
+    "ravi"
+   ],
+   "speech": [
+    204.713,
+    213.133
+   ],
+   "beat_local": [
+    0.487,
+    8.907
+   ],
+   "asr": "With one number, we could only say bigger or smaller. With a direction, we can see that the canoe and kayak are alike in more than one way, in size and in history.",
+   "asr_vs_locked": [
+    "exact"
+   ]
+  },
+  "B031": {
+   "win": [
+    214.64915,
+    217.41615
+   ],
+   "text": "Let's add a few more vessel words.",
+   "clips": [
+    "voice-031"
+   ],
+   "voice": [
+    "hadi"
+   ],
+   "speech": [
+    214.484,
+    216.384
+   ],
+   "beat_local": [
+    -0.165,
+    1.735
+   ],
+   "asr": "Let's add a few more vessel words.",
+   "asr_vs_locked": [
+    "exact"
+   ]
+  },
+  "B032": {
+   "win": [
+    217.41615,
+    228.64915
+   ],
+   "text": "The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats.",
+   "clips": [
+    "voice-b032-01",
+    "voice-b032-02",
+    "voice-b032-03",
+    "voice-b032-04",
+    "voice-b032-05"
+   ],
+   "voice": [
+    "hadi",
+    "hadi",
+    "hadi",
+    "hadi",
+    "hadi"
+   ],
+   "speech": [
+    217.436,
+    228.981
+   ],
+   "beat_local": [
+    0.02,
+    11.565
+   ],
+   "asr": "The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yeah, both are boats",
+   "asr_vs_locked": [
+    "replace locked \"yet\" -> live \"yeah\""
+   ]
+  },
+  "B033": {
+   "win": [
+    228.64915,
+    238.51615
+   ],
+   "text": "Let's keep that picture for later. Now, back to the tray. Can you spot another pair whose arrows point in similar directions?",
+   "clips": [
+    "voice-b033-01",
+    "voice-b033-02",
+    "voice-033b"
+   ],
+   "voice": [
+    "ravi",
+    "hadi",
+    "hadi"
+   ],
+   "speech": [
+    229.781,
+    237.217
+   ],
+   "beat_local": [
+    1.132,
+    8.568
+   ],
+   "asr": "Let's keep that picture for later. Now back to the tray Can you spot another pair whose arrows point in similar directions?",
+   "asr_vs_locked": [
+    "exact"
+   ]
+  },
+  "B034": {
+   "win": [
+    238.51615,
+    245.81615
+   ],
+   "text": "Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster?",
+   "clips": [
+    "voice-034"
+   ],
+   "voice": [
+    "hadi"
+   ],
+   "speech": [
+    238.654,
+    245.094
+   ],
+   "beat_local": [
+    0.138,
+    6.578
+   ],
+   "asr": "Look at houseboat and speedboat their arrows point almost the same way. Which one would you expect to move faster?",
+   "asr_vs_locked": [
+    "exact"
+   ]
+  },
+  "B035": {
+   "win": [
+    245.81615,
+    258.91615
+   ],
+   "text": "They're similar in size and history, but the speedboat is faster. Where could that show on this map? Slide the speedboat across the tray. Its size or history changes.",
+   "clips": [
+    "voice-035"
+   ],
+   "voice": [
+    "ravi"
+   ],
+   "speech": [
+    246.099,
+    257.719
+   ],
+   "beat_local": [
+    0.283,
+    11.903
+   ],
+   "asr": "They're similar in size and history, but the speedboat is faster. Where could that show on this map? Slide the speedboat across the tray. Its size or history changes.",
+   "asr_vs_locked": [
+    "exact"
+   ]
+  },
+  "B035.1": {
+   "win": [
+    258.91615,
+    264.51615
+   ],
+   "text": "So speed needs its own direction, perpendicular to both. Can you find it?",
+   "clips": [
+    "voice-035-1"
+   ],
+   "voice": [
+    "ravi"
+   ],
+   "speech": [
+    259.116,
+    264.196
+   ],
+   "beat_local": [
+    0.2,
+    5.28
+   ],
+   "asr": "So speed needs its own direction, perpendicular to both. Can you find it?",
+   "asr_vs_locked": [
+    "exact"
+   ]
+  },
+  "B036": {
+   "win": [
+    264.51615,
+    272.00315
+   ],
+   "text": "You guessed it again.",
+   "clips": [
+    "voice-b036"
+   ],
+   "voice": [
+    "ravi"
+   ],
+   "speech": [
+    264.614,
+    271.674
+   ],
+   "beat_local": [
+    0.098,
+    7.158
+   ],
+   "asr": "You guessed it again. We need a third number and its direction straight up from the tray, perpendicular to the last two.",
+   "asr_vs_locked": [
+    "exact"
+   ]
+  }
+ },
+ "overlaps": [
+  {
+   "prev": "voice-b032-01",
+   "next": "voice-b032-02",
+   "file_overlap": 0.47,
+   "speech_gap": 0.03
+  },
+  {
+   "prev": "voice-b032-02",
+   "next": "voice-b032-03",
+   "file_overlap": 0.165,
+   "speech_gap": 0.255
+  },
+  {
+   "prev": "voice-b032-03",
+   "next": "voice-b032-04",
+   "file_overlap": 0.48,
+   "speech_gap": 0.12
+  },
+  {
+   "prev": "voice-b032-04",
+   "next": "voice-b032-05",
+   "file_overlap": 0.64,
+   "speech_gap": 0.08
+  }
+ ],
+ "clock_note": "live v97 (12f52f4b), mixed mode; times = clip start + ASR word time; beat_local = onset - live beat start (live fragments). Unit 3 = 133.56-265.43 s live.",
+ "merge_credit": "Noema cross-check NOEMA_XCHECK_U03.md (n-900, 16:03 EST): balloons 33/33 == locked, descriptions 32/33 (P30); P27/P28 same picture -> merged in v5."
+}
