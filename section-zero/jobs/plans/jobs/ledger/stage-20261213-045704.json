@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B065-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed redo: B065 main assets (bundle held opacity 0, 13 cluster shafts under gold house/average arrow, house tip dot) reapplied unchanged on current sz-next/queued base after 04:32:4",
+  "files": [
+   "system/scenes/section-zero/b061-065.json"
+  ],
+  "lines_added": null,
+  "author": "noema",
+  "branch": "muse/sz-next",
+  "commit": "6fb8535caf1b52fde4b91d8a83e0a570463e50f4"
+ }
+]

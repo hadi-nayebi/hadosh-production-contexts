@@ -66,3 +66,8 @@ Per-panel PROPS strings are appended below before each call.
 > v1c wording change: 'at the picture centre' -> 'in the lower middle of the picture' (the star moved down).
 ## Retry v1d (08:30 UTC, written before the calls): s16 and s20 v1c aligned badly (align 0.38 / 0.30; doubled smeared arrows after regrade). Same v1c prompt + suffix: " Do not shift, rotate or redraw the star: trace it in place, one outline per arrow."
 > P16 result: v1d still doubled every arrow (align 0.28). P16 ships as the code-built NEW VISUAL base without the comic restyle (panel_plan '16': 'code'); comic counted 19/20.
+
+## v2 (2026-12-13 ~04:00–05:00 EST) — no image-generator calls
+All v2 redraws (P1–P8, P16–P20) are real 3D Cycles renders from seeded data (spec_u07_v2.py, spec_concept_u07_v2.py, blender_u07_v2.py),
+composited with our own film props/labels (compose_u07_v2.py). No prompts were sent to any image generator in v2. The A0 stone-cottage prop
+from v1 is reused as-is (generated, not a film asset — flagged).

@@ -10,6 +10,63 @@
    "tags": [],
    "balloon_boxes": [],
    "area": 0
+  },
+  {
+   "panel": 2,
+   "beat": "B095.1",
+   "img": "p02.jpg",
+   "visual": "new",
+   "balloons": [
+    "Boat and ness added up to boatness: two pieces, one new direction.",
+    "Whole words add up the same way."
+   ],
+   "tags": [
+    "boat",
+    "ness",
+    "boatness"
+   ],
+   "balloon_boxes": [
+    [
+     0.363,
+     0.03,
+     0.773,
+     0.202
+    ],
+    [
+     0.457,
+     0.516,
+     0.844,
+     0.625
+    ]
+   ],
+   "area": 0.113
+  },
+  {
+   "panel": 3,
+   "beat": "B095.1",
+   "img": "p03.jpg",
+   "visual": "new",
+   "balloons": [
+    "Take a phrase. A vessel made to travel on water."
+   ],
+   "tags": [
+    "A",
+    "vessel",
+    "made",
+    "to",
+    "travel",
+    "on",
+    "water"
+   ],
+   "balloon_boxes": [
+    [
+     0.363,
+     0.03,
+     0.803,
+     0.202
+    ]
+   ],
+   "area": 0.076
   }
  ]
 }

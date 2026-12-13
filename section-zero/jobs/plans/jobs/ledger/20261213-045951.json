@@ -1,0 +1,236 @@
+[
+ {
+  "job_id": "REVIEW-0443-B",
+  "author": "ravi",
+  "files": [
+   "context/B031.md",
+   "context/reports/REVIEW-0443-B.md",
+   "context/reports/REVIEW-ATOM-B050-1-X.md",
+   "context/reports/REVIEW-CONVERGE-0335-1213.md",
+   "context/reports/REVIEW-CONVERGE-0435-1213.md",
+   "jobs/ctx/11906.md",
+   "jobs/ctx/12013.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B031.md": [
+    26675,
+    26675
+   ],
+   "REVIEW-0443-B.md": [
+    0,
+    577
+   ],
+   "REVIEW-ATOM-B050-1-X.md": [
+    0,
+    476
+   ],
+   "REVIEW-CONVERGE-0335-1213.md": [
+    0,
+    333
+   ],
+   "REVIEW-CONVERGE-0435-1213.md": [
+    0,
+    335
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review 5932 no, 11363 yes, 11802 yes; cite fix B031 CLOCK:36; redo 12013",
+  "enqueued_at": 1797155781.230995
+ },
+ {
+  "job_id": "CTX-GAP-B087-0443",
+  "author": "ravi",
+  "files": [
+   "context/B019.md",
+   "context/B087.1.md",
+   "context/B087.2.md",
+   "context/B087.3.md",
+   "context/reports/CTX-GAP-B087-0443.md",
+   "jobs/ctx/12003.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B019.md": [
+    40449,
+    40686
+   ],
+   "B087.1.md": [
+    2781,
+    3915
+   ],
+   "B087.2.md": [
+    2751,
+    3907
+   ],
+   "B087.3.md": [
+    2702,
+    3825
+   ],
+   "CTX-GAP-B087-0443.md": [
+    0,
+    1485
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B087.1-3 gaps re-anchored v6->locked v12, 9 NEEDS-SOURCE pointers, B019 pointer claimed",
+  "enqueued_at": 1797155788.8545113
+ },
+ {
+  "job_id": "CTX-P-B002",
+  "author": "ravi",
+  "files": [
+   "context/B002.md",
+   "context/reports/CTX-P-B002.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B002.md": [
+    40152,
+    42455
+   ],
+   "CTX-P-B002.md": [
+    0,
+    1984
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B002 EVENTS P grid cut 5.5-9.0 + render-blocked gap (render 90s timeout exit124, no retry); grep pass=6",
+  "enqueued_at": 1797155793.4538217
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-045704.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 6fb8535 ledger (1 jobs)",
+  "enqueued_at": 1797155824.2462416
+ },
+ {
+  "job_id": "UNIT11-LOCK",
+  "author": "ravi",
+  "files": [
+   "context/B095.1.md",
+   "context/B095.2.md",
+   "context/B095.3.md",
+   "context/B095.5.md",
+   "context/B096.1.md",
+   "context/B097.3.md",
+   "context/B097a.md",
+   "context/B098.1.md",
+   "context/B098.3.md",
+   "context/B098.md",
+   "context/B102.md",
+   "jobs/ctx/11812.md"
+  ],
+  "lines_added": 93,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B095.1.md": [
+    1104,
+    1805
+   ],
+   "B095.2.md": [
+    1132,
+    1767
+   ],
+   "B095.3.md": [
+    1110,
+    1719
+   ],
+   "B095.5.md": [
+    1146,
+    1791
+   ],
+   "B096.1.md": [
+    1089,
+    1677
+   ],
+   "B097.3.md": [
+    1117,
+    1733
+   ],
+   "B097a.md": [
+    191,
+    367
+   ],
+   "B098.1.md": [
+    1125,
+    1749
+   ],
+   "B098.3.md": [
+    1110,
+    1718
+   ],
+   "B098.md": [
+    1179,
+    1861
+   ],
+   "B102.md": [
+    82480,
+    82651
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit 11 transcript LOCKED by Hadi 04:37 (v3): unit-11.json 16 beats, UNITS.md row + planned units 12/13, 16 beat anchors, B102 retired (B099 note local-only: old citegate defect B099.md:163)",
+  "enqueued_at": 1797155926.7468283
+ },
+ {
+  "job_id": "SYNC-MERGE-0459",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12023.md",
+   "jobs/ctx/1508.md",
+   "jobs/ctx/6136.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0459",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/render/p18.proj.json",
+   "context/units/unit-07/PROMPTS.md",
+   "context/units/unit-10/v1work/render/p09.proj.json",
+   "context/units/unit-11/panels_v1.json",
+   "context/units/unit-11/v1work/render/p03.proj.json",
+   "stage_inbox/_landed/LAYER-B065-2.json"
+  ],
+  "lines_added": 77,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    12341,
+    12757
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
