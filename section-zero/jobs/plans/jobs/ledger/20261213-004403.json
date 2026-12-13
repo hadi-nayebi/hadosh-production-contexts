@@ -1,0 +1,42 @@
+[
+ {
+  "job_id": "SWEEP-0044",
+  "author": "ravi",
+  "files": [
+   "context/noema_next.py",
+   "context/stage_inbox.py",
+   "context/units/unit-02/tools/speck_gate.py",
+   "context/units/unit-03/desc_v3.json",
+   "context/units/unit-05/PROMPTS.md",
+   "context/units/unit-05/comic_v2/media-generation-last-upload-handles.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m15-v2-1797140357.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m17-v2-1797140358.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m17b-v2-1797140419.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m21-v2-1797140355.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m22-v2-1797140406.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m23-v2-1797140461.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m24-v2-1797140461.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m25-v2-1797140457.json",
+   "context/units/unit-06/STRENGTHS_WEAKNESSES.md",
+   "context/units/unit-06/build_pdf_u06.py",
+   "hq/NOEMA_NEXT.md",
+   "stage_inbox/_rejected/LAYER-B062-065.md"
+  ],
+  "lines_added": 580,
+  "lines_removed": 40,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    9419,
+    20931
+   ],
+   "STRENGTHS_WEAKNESSES.md": [
+    0,
+    2576
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 18 drifted text files"
+ }
+]

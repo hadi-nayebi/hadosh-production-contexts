@@ -34,6 +34,8 @@ def playbook(fam, jid):
 # because its plan_ready gate is now met), else mint one LAYER-space row. Exactly one reserved row.
 JSON_FAM = re.compile(r'^(LAYER|ATOM|EXEC|SKEL-FIX|PLAN-ATOM)', re.I)
 LAYER_ORDER = ['LAYER-space', 'LAYER-assets', 'LAYER-camera', 'LAYER-pulses']
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import beatids
 FROZEN = {f'B0{n}' for n in range(41, 49)}
 
 
@@ -108,7 +110,7 @@ def main():
         t = open(p, errors='replace').read(4000)
         if not t.startswith('---'): continue
         h = t.split('---', 2)[1]
-        rows.append({k: fm(h, k) for k in ('id', 'row', 'beat', 'family', 'stage', 'status', 'owner', 'tier', 'updated')} | {'p': p})
+        rows.append({k: fm(h, k) for k in ('id', 'row', 'beat', 'family', 'stage', 'status', 'owner', 'tier', 'updated', 'target_file')} | {'p': p})
     pend = collections.Counter(r['owner'] for r in rows if r['status'] == 'pending')
     owned = [r for r in rows if r['owner'] == 'noema']
     done_h = 0
@@ -119,7 +121,26 @@ def main():
                 done_h += (now - u).total_seconds() <= 3600
             except ValueError:
                 pass
-    cand = [r for r in owned if r['status'] == 'pending' and not os.path.exists(r['p'] + '.claim')]
+    # NOEMA-ROUTE-0030-3 (Ravi 2026-12-13 00:45 EST): never hand her a row on a frozen beat (B041–B048: she got
+    # 6111 GAPCLOSE-B042-R) or on an old letter alias / MOVED tombstone (BEAT_IDS.md) — dead rows cost a cycle.
+    skipped = collections.Counter()
+    def _dead(r):
+        b = (r['beat'] or '').strip()
+        tf = r.get('target_file') or ''
+        fam = r.get('family') or ''
+        if fam.startswith('UPDF'): skipped['main-chat unit PDF'] += 1; return True      # main-chat PDF workers own these
+        if fam == 'TX' and beatids.ID_FULL_RX.match(beatids.canon(b) or '') and int(beatids.canon(b)[1:4]) <= 65:
+            skipped['locked transcript (ALT only)'] += 1; return True                     # Units 1-6 transcripts locked
+        if b in FROZEN or (b[:4] in FROZEN and not b[4:5].isdigit()): skipped['frozen'] += 1; return True
+        if b and beatids.is_old_alias(b): skipped['alias'] += 1; return True
+        if tf:
+            full = P.replace('plans/', '') + tf if tf.startswith('plans/') else P + tf
+            m = re.search(r'context/(B\d{3}[a-z.0-9]*)\.(md|json)$', tf)
+            if m and beatids.is_old_alias(m.group(1)): skipped['alias'] += 1; return True
+            if os.path.isfile(full) and open(full, errors='replace').read(300).find('moved: true') >= 0:
+                skipped['tombstone'] += 1; return True
+        return False
+    cand = [r for r in owned if r['status'] == 'pending' and not os.path.exists(r['p'] + '.claim') and not _dead(r)]
     cand.sort(key=lambda r: (r['family'] != 'GAPCLOSE', r['tier'] or 'T9', int(r['row'] or 0)))
     dry = '--dry-run' in sys.argv
     res, act = reserve(rows, now, dry)
@@ -143,6 +164,7 @@ def main():
     if not dry: open(P + 'hq/NOEMA_NEXT.md', 'w').write('\n'.join(L) + '\n')
     if not dry: open(P + 'hq/NOEMA_NEXT.md', 'a').write('')
     print(f'RESERVED: {res["row"]} {res["id"]} {res["beat"]} ({act})' if res else f'RESERVED: none ({act})')
+    print(f'skipped dead rows: {dict(skipped)}')
     print(f'NOEMA_NEXT: {len(nxt)} rows · done last hour {done_h}/{len(owned)} owned · pending split R {pend["ravi"]} / N {pend["noema"]}')
 
 

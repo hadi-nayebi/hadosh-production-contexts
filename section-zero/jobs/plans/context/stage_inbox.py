@@ -78,7 +78,9 @@ def validate(d, meta):
     if not re.match(r'^[A-Z0-9][A-Z0-9-]*$', meta.get('job') or ''): errs.append(f"job id {meta.get('job')!r} not a clean row id")
     if meta.get('job') and meta['job'] != os.path.basename(d): errs.append(f"meta.job {meta['job']} != folder {os.path.basename(d)}")
     if not meta.get('author'): errs.append('author missing')
-    for rel, base in targets_of(meta):
+    tlist = targets_of(meta)
+    if meta.get('assets') and tlist == [(None, None)]: tlist = []      # asset-only entry (NOEMA-ROUTE-0030-2)
+    for rel, base in tlist:
         rel = (rel or '').lstrip('/')
         if rel.startswith('section-zero/muse-polish/'): rel = rel[len('section-zero/muse-polish/'):]
         if not OK_TARGET.match(rel):
@@ -108,7 +110,114 @@ def sync_mirror(tg):
     return lag
 
 
-def run_validator(tg):
+# ---- NOEMA-ROUTE-0030-2 (Ravi 2026-12-13 00:50 EST): BINARY ASSET ROUTE ----------------------------
+# Teammates cannot push binaries through the sz-jobs text pull-down. meta.json may now carry
+#   "assets": [{"path": "system/scenes/assets/computer/b059/chip-x.png", "size": 1234, "sha256": "<hex>"}]
+# and the files are uploaded to Drive folder stage_assets/<JOB-ID>/<basename of path>
+# (stage_assets = 1n0XHnPlG6y34oGvLMu0D197BoniSA-aw inside Noema's folder 1VlWgwfX2ECY0QOWWNggMv0hZlvNi4sVj).
+# Ravi's tick downloads them, checks size + sha256, overlays them for validation and enqueues them in
+# the SAME staging batch as the fragment. Paths must sit under system/scenes/assets/, max 25 MB each,
+# extensions png/jpg/jpeg/webp/svg/wav/mp3/mp4/webm/glb/json.
+STAGE_ASSETS_FOLDER = os.environ.get('STAGE_ASSETS_FOLDER', '1n0XHnPlG6y34oGvLMu0D197BoniSA-aw')
+GWS = '/opt/hatch/bin/hatch_gws_cli'
+OK_ASSET = re.compile(r'^system/scenes/assets/[A-Za-z0-9_./-]+\.(png|jpe?g|webp|svg|wav|mp3|mp4|webm|glb|json)$')
+ASSET_MAX = 25 * 1024 * 1024
+
+
+def _gws_json(args):
+    r = subprocess.run([GWS, 'drive'] + args, capture_output=True, text=True, timeout=180)
+    out = r.stdout
+    i = out.find('{')
+    return json.loads(out[i:]) if i >= 0 else {}
+
+
+def drive_child(parent, name, folder=None):
+    q = f"name = '{name}' and '{parent}' in parents and trashed = false"
+    if folder is True: q += " and mimeType = 'application/vnd.google-apps.folder'"
+    d = _gws_json(['files', 'list', '--params', json.dumps({'q': q, 'fields': 'files(id,name,size)'})])
+    f = d.get('files') or []
+    return f[0] if f else None
+
+
+def fetch_assets(job, meta, dest, fetch=None):
+    """Download + verify meta['assets'] into dest/<path>. Returns (errors, [(rel, file)]).
+    fetch(job, basename, outpath) -> bool lets tests plant files without Drive."""
+    errs, out = [], []
+    # plain strings = ids of EXISTING assets the fragment reuses (Noema's LAYER-B063-B065-1 style): informational only
+    items = [a for a in (meta.get('assets') or []) if isinstance(a, dict)]
+    if not items: return errs, out
+    jobdir = None
+    for a in items:
+        rel = (a.get('path') or '').lstrip('/')
+        if rel.startswith('section-zero/muse-polish/'): rel = rel[len('section-zero/muse-polish/'):]
+        if not OK_ASSET.match(rel) or '..' in rel:
+            errs.append(f"asset path {rel!r}: must be under system/scenes/assets/ with an allowed extension -> fix the 'path' in meta.json assets"); continue
+        if not isinstance(a.get('size'), int) or not re.match(r'^[0-9a-f]{64}$', a.get('sha256') or ''):
+            errs.append(f"asset {rel}: meta needs integer 'size' and 64-hex 'sha256' (run: sha256sum <file>; stat -c %s <file>)"); continue
+        if a['size'] > ASSET_MAX: errs.append(f'asset {rel}: {a["size"]} bytes > 25 MB limit'); continue
+        bn = os.path.basename(rel); outp = os.path.join(dest, rel)
+        os.makedirs(os.path.dirname(outp), exist_ok=True)
+        ok = False
+        if fetch: ok = fetch(job, bn, outp)
+        else:
+            if jobdir is None:
+                f = drive_child(STAGE_ASSETS_FOLDER, job, folder=True); jobdir = f['id'] if f else ''
+            if not jobdir:
+                errs.append(f'asset {rel}: Drive folder stage_assets/{job}/ not found -> create it inside stage_assets and upload {bn} there'); continue
+            f = drive_child(jobdir, bn)
+            if not f: errs.append(f'asset {rel}: file {bn} not found in Drive stage_assets/{job}/ -> upload it with exactly that name'); continue
+            subprocess.run([GWS, 'drive', 'files', 'get', '--params', json.dumps({'fileId': f['id'], 'alt': 'media'}), '-o', outp],
+                           capture_output=True, text=True, timeout=300)
+            ok = os.path.isfile(outp)
+        if not ok: errs.append(f'asset {rel}: download failed -> check the file is in stage_assets/{job}/ and shared'); continue
+        size = os.path.getsize(outp); sha = hashlib.sha256(open(outp, 'rb').read()).hexdigest()
+        if size != a['size']: errs.append(f'asset {rel}: size {size} on Drive != meta size {a["size"]} -> re-upload or fix meta'); continue
+        if sha != a['sha256']: errs.append(f'asset {rel}: sha256 {sha[:12]}.. on Drive != meta {a["sha256"][:12]}.. -> re-upload the right file or fix meta'); continue
+        out.append((rel, outp))
+    return errs, out
+
+
+def queued_overlay(tg):
+    """rel -> spool file of the newest QUEUED copy (not landed yet), excluding the entry's own targets."""
+    mine = {rel for rel, _, _ in tg}; out = {}
+    try:
+        for l in open(os.path.join(STAGE_HID, 'STAGE_QUEUE.jsonl')):
+            if not l.strip(): continue
+            q = json.loads(l)
+            for f in q.get('files', []):
+                sp = os.path.join(STAGE_HID, 'spool', q['id'], f['rel'])
+                if f['rel'] not in mine and f['rel'].endswith('.json') and os.path.isfile(sp): out[f['rel']] = sp
+    except FileNotFoundError: pass
+    return out
+
+
+def overlay_errs(errs_of, files):
+    """Validator on VAL_ROOT with files [(rel, src)] copied over (disk-backed temp, never /tmp)."""
+    os.makedirs(STAGE_HID, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=STAGE_HID) as t:
+        for n in os.listdir(VAL_ROOT):
+            if n != 'system': os.symlink(os.path.join(VAL_ROOT, n), os.path.join(t, n))
+        os.mkdir(os.path.join(t, 'system'))
+        for n in os.listdir(os.path.join(VAL_ROOT, 'system')):
+            if n != 'scenes': os.symlink(os.path.join(VAL_ROOT, 'system', n), os.path.join(t, 'system', n))
+        os.mkdir(os.path.join(t, 'system/scenes'))
+        sc = os.path.join(VAL_ROOT, 'system/scenes')
+        for n in os.listdir(sc):   # symlink assets/ (binaries), copy only the JSON tree
+            src = os.path.join(sc, n)
+            if n == 'assets' and not any(r.startswith('system/scenes/assets/') for r, _ in files):
+                os.symlink(src, os.path.join(t, 'system/scenes', n))
+            elif n == 'assets':   # entry ships binaries: hardlink tree so overlaid files never touch the mirror
+                shutil.copytree(src, os.path.join(t, 'system/scenes', n), copy_function=os.link)
+            elif os.path.isdir(src): shutil.copytree(src, os.path.join(t, 'system/scenes', n))
+            else: shutil.copyfile(src, os.path.join(t, 'system/scenes', n))
+        for rel, src in files:
+            dst = os.path.join(t, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
+            if os.path.lexists(dst): os.remove(dst)
+            shutil.copyfile(src, dst)
+        return errs_of(t)
+
+
+def run_validator(tg, extra=()):
     """Overlay the fragments on a scratch copy of the validator mirror; reject only if errors RISE
     vs the unmodified mirror (the mirror can lag staging, so absolute counts would be unfair)."""
     if not os.path.exists(os.path.join(VAL_ROOT, 'tools/validate_scene.py')): return None, 'validator mirror absent'
@@ -122,28 +231,22 @@ def run_validator(tg):
         # TLDR-1607: keep the error lines; a count alone left Noema blind on 3206 (rejected twice, 0->6, no lines)
         lines = [l.strip() for l in r.stdout.splitlines() if 'ERROR' in l or l.strip().startswith('- ')]
         return int(m.group(1)), lines
+    # NOEMA-ROUTE-0030-1: judge against staging + everything already QUEUED (spool), so a teammate's entry
+    # is not rejected for an error a queued Ravi fix already removes (LAYER-B063-B065-1 vs the halo fix).
+    queued = queued_overlay(tg)
     cache = os.path.join(STAGE_HID, 'inbox_validator_base.json')
-    key = hashlib.sha1(b''.join(open(p, 'rb').read() for p in sorted(glob.glob(os.path.join(VAL_ROOT, 'system/scenes/**/*.json'), recursive=True)))).hexdigest()
+    key = hashlib.sha1(b''.join(open(p, 'rb').read() for p in sorted(glob.glob(os.path.join(VAL_ROOT, 'system/scenes/**/*.json'), recursive=True)))
+                       + json.dumps(sorted(queued)).encode()).hexdigest()
     try: c = json.load(open(cache))
     except Exception: c = {}
     if c.get('key') != key or 'error_lines' not in c:
-        got = errs_of(VAL_ROOT)
+        got = errs_of(VAL_ROOT) if not queued else overlay_errs(errs_of, list(queued.items()))
         c = {'key': key, 'errors': got[0] if got else None, 'error_lines': got[1] if got else []}
         json.dump(c, open(cache, 'w'))
     # TEAMWORK-INBOX-TMP-1615: /tmp is a 512M tmpfs and system/scenes is 279M; copying it there
     # died ENOSPC (16:16, /tmp 84% full) so Noema got a rejection count with no error lines.
     # Overlay temp must be disk-backed under STAGE_HID.
-    os.makedirs(STAGE_HID, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=STAGE_HID) as t:
-        for n in os.listdir(VAL_ROOT):
-            if n != 'system': os.symlink(os.path.join(VAL_ROOT, n), os.path.join(t, n))
-        os.mkdir(os.path.join(t, 'system'))
-        for n in os.listdir(os.path.join(VAL_ROOT, 'system')):
-            if n != 'scenes': os.symlink(os.path.join(VAL_ROOT, 'system', n), os.path.join(t, 'system', n))
-        shutil.copytree(os.path.join(VAL_ROOT, 'system/scenes'), os.path.join(t, 'system/scenes'))
-        for rel, _, src in tg:
-            os.makedirs(os.path.dirname(os.path.join(t, rel)), exist_ok=True); shutil.copyfile(src, os.path.join(t, rel))
-        got = errs_of(t)
+    got = overlay_errs(errs_of, list(queued.items()) + [(rel, src) for rel, _, src in tg] + list(extra))
     if got is None: return None, 'validator did not finish'
     after, after_lines = got
     base = c.get('errors')
@@ -187,6 +290,7 @@ def conflict_line(job, why, dry):
         f.write(json.dumps({'at': now(), 'job_id': job, 'source': 'stage_inbox', 'why': why[:500]}) + '\n')
 
 
+FETCH = None        # tests: fetch(job, basename, outpath) -> bool instead of Drive
 REPROCESS = set()   # --reprocess JOB: re-run an entry whose rejection was OUR fault (e.g. stale mirror)
 
 
@@ -214,23 +318,29 @@ def process(d, inbox, dry=False, do_val=True):
                 errs.append(f'STALE BASE {rel}: built on {base} but current sz-next/queued copy is {cur[rel]} -> re-read sz-next, redo the edit on it, update base_blob')
         if errs: conflict_line(job, '; '.join(errs), dry)
     if errs: return job, False, write_record(inbox, job, False, h, errs, dry)
+    adir = os.path.join(STAGE_HID, 'inbox_assets', job)
+    if os.path.isdir(adir): shutil.rmtree(adir)
+    aerrs, assets = fetch_assets(job, meta, adir, FETCH)
+    if aerrs: return job, False, write_record(inbox, job, False, h, aerrs, dry)
     vnote = 'validator skipped (--no-validate)'
     if do_val:
         lag = sync_mirror(tg)
         if lag:   # our mirror is behind the teammate's base: our fault, hold and retry, never reject
             print(json.dumps({'job': job, 'held': 'validator mirror behind base for ' + ', '.join(lag)}))
             return None
-        ok, vnote = run_validator(tg)
+        ok, vnote = run_validator(tg, assets)
         if ok is False: return job, False, write_record(inbox, job, False, h, [vnote], dry)
     author = meta['author']
     msg = f"{meta.get('msg') or 'execute/done: staging change'} [inbox, author {author}]"
     cmd = [sys.executable, SW, 'enqueue', job, '--root', d + '/__root__', '--msg', msg, '--author', author]
     for rel, base, _ in tg: cmd += ['--base', f'{rel}={base}']
-    cmd += [rel for rel, _, _ in tg]
+    cmd += [rel for rel, _, _ in tg] + [rel for rel, _ in assets]
     if dry:
         return job, True, f'DRY-RUN would run: {" ".join(cmd[1:])} ({vnote})'
     with tempfile.TemporaryDirectory(dir=STAGE_HID) as t:
         for rel, _, src in tg:
+            os.makedirs(os.path.dirname(os.path.join(t, rel)), exist_ok=True); shutil.copyfile(src, os.path.join(t, rel))
+        for rel, src in assets:
             os.makedirs(os.path.dirname(os.path.join(t, rel)), exist_ok=True); shutil.copyfile(src, os.path.join(t, rel))
         cmd[cmd.index('--root') + 1] = t
         r = subprocess.run(cmd, capture_output=True, text=True)
@@ -241,6 +351,7 @@ def process(d, inbox, dry=False, do_val=True):
     try: q = json.loads(r.stdout.strip().splitlines()[-1])
     except Exception: q = {'raw': r.stdout[-300:]}
     rec = {'job': job, 'row': meta.get('row'), 'author': author, 'targets': [rel for rel, _, _ in tg],
+           'assets': [rel for rel, _ in assets],
            'base_commit': meta.get('base_commit'), 'queued': q.get('queued'), 'validator': vnote,
            'json_write': True, 'note': 'queued on muse/sz-next via stage_writer; lands in its next batch'}
     return job, True, write_record(inbox, job, True, h, rec, dry)
