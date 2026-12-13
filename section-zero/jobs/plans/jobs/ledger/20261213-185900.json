@@ -1,0 +1,90 @@
+[
+ {
+  "job_id": "NS-FAMILY-LAYER",
+  "author": "ravi",
+  "files": [
+   "context/reports/NS-FAMILY-LAYER.md",
+   "context/reports/UPDF-99-U02-1600.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "NS-FAMILY-LAYER.md": [
+    0,
+    438
+   ],
+   "UPDF-99-U02-1600.md": [
+    4786,
+    4929
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: audit83 family layers 64/64 + expired disposition + comm ack"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1813-1213 reviews 6 verdicts + L-635 + expired re-own",
+  "enqueued_at": 1797202600.4820194
+ },
+ {
+  "job_id": "TLDR-1847-1213",
+  "author": "ravi",
+  "files": [
+   "context/B095.1.md",
+   "context/B095.2.md",
+   "context/B095.3.md",
+   "context/B095.4.md",
+   "context/B095.5.md",
+   "context/reports/TLDR-1847-1213.md",
+   "jobs/ctx/24310.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "B095.1.md": [
+    10805,
+    11489
+   ],
+   "B095.2.md": [
+    10167,
+    10851
+   ],
+   "B095.3.md": [
+    12532,
+    13900
+   ],
+   "B095.4.md": [
+    10183,
+    10867
+   ],
+   "B095.5.md": [
+    12126,
+    13152
+   ],
+   "TLDR-1847-1213.md": [
+    0,
+    276
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B095.1-.5 voice+staging gaps closed 13, redos 16931/16971 unparked, expired re-owned, L-640..642 applied",
+  "enqueued_at": 1797205882.0163662
+ },
+ {
+  "job_id": "SYNC-MERGE-1858",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1547.md",
+   "jobs/ctx/GAPCLOSE-REV1708-1213.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]
