@@ -6,8 +6,8 @@
   {
    "id": "B051",
    "unit": "U05",
-   "start": 329.745584,
-   "end": 336.554875,
+   "start": 334.247,
+   "end": 341.178357,
    "arc": "ARC-5",
    "written": {
     "narration": "Those three properties help us tell boats apart. So where in these directions is the part they all have in common?"
@@ -31,22 +31,14 @@
   {
    "id": "B052",
    "unit": "U05",
-   "start": 336.554875,
-   "end": 341.062208,
+   "start": 341.178357,
+   "end": 345.76649,
    "arc": "ARC-6",
    "written": {
     "narration": "Look at the tips. Keep them where they are, and move the shared starting point farther back."
    },
    "visual": {
     "layers": [
-     {
-      "layer": "b052-void",
-      "why": "LAYER-B052-1 background/space: shared computer void (style sheet b051-055 background row)"
-     },
-     {
-      "layer": "b052-halo",
-      "why": "LAYER-B052-2 main assets: origin glow, shrinks as the shared origin recedes"
-     },
      {
       "layer": "b052-fan",
       "why": "LAYER-B052-2 main assets: tagless 13-arrow fan, tips fixed, origin recedes in depth"
@@ -68,8 +60,8 @@
   {
    "id": "B053",
    "unit": "U05",
-   "start": 341.062208,
-   "end": 347.734687,
+   "start": 345.76649,
+   "end": 352.558582,
    "arc": "ARC-6",
    "written": {
     "narration": "We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way."
@@ -93,8 +85,8 @@
   {
    "id": "B054",
    "unit": "U05",
-   "start": 347.734687,
-   "end": 354.663145,
+   "start": 352.558582,
+   "end": 359.611242,
    "arc": "ARC-6",
    "written": {
     "narration": "On the workshop tile, those arrowheads looked far apart. From here, we can see how closely they travel together."
@@ -102,64 +94,8 @@
    "visual": {
     "layers": [
      {
-      "layer": "b054-void",
-      "why": "LAYER-B054-1 background/space: shared computer void (style sheet b051-055 background row)"
-     },
-     {
-      "layer": "b054-halo",
-      "why": "LAYER-B054-2 main assets: origin halo at full retreat, radius 24.8 px at the bundle origin"
-     },
-     {
       "layer": "b054-bundle",
       "why": "LAYER-B054-2 main assets: held side-view 13-arrow bundle travelling together from the far origin, no labels + LAYER-B054-4 pulse: 13 heads 1.10x on 'arrowheads', peak node 347.011354 = onset-20 ms (SYNC.md)"
-     },
-     {
-      "layer": "b054-boat-canoe",
-      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
-     },
-     {
-      "layer": "b054-boat-galleon",
-      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
-     },
-     {
-      "layer": "b054-boat-tugboat",
-      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
-     },
-     {
-      "layer": "b054-boat-kayak",
-      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
-     },
-     {
-      "layer": "b054-boat-houseboat",
-      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
-     },
-     {
-      "layer": "b054-boat-trireme",
-      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
-     },
-     {
-      "layer": "b054-boat-ferry",
-      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
-     },
-     {
-      "layer": "b054-boat-coracle",
-      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
-     },
-     {
-      "layer": "b054-boat-yacht",
-      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
-     },
-     {
-      "layer": "b054-boat-cutter",
-      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
-     },
-     {
-      "layer": "b054-boat-longship",
-      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
-     },
-     {
-      "layer": "b054-boat-runabout",
-      "why": "LAYER-B054-2 main assets: wire-boat procession scrolling left across the top, uninterrupted from B053 into B055"
      },
      {
       "layer": "skel-cap-b054",
@@ -178,8 +114,8 @@
   {
    "id": "B055",
    "unit": "U05",
-   "start": 354.663145,
-   "end": 362.966062,
+   "start": 359.611242,
+   "end": 368.063,
    "arc": "ARC-7",
    "written": {
     "narration": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness, a word you rarely hear."
@@ -187,8 +123,8 @@
    "visual": {
     "layers": [
      {
-      "layer": "b055-void",
-      "why": "LAYER-B055-1 background/space: shared computer void (style sheet b051-055 background row)"
+      "layer": "b055-fan",
+      "why": "LAYER-B055-2 main assets: 13-arrow fan + ray-boatness (average arrow), boatness ray/label first, other 12 fade in after (PROPOSED B055.md cycle1815)"
      },
      {
       "layer": "skel-cap-b055",
@@ -218,103 +154,10 @@
      720
     ],
     "time": [
-     327.612251,
-     360.832729
+     332.113667,
+     365.929667
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
-   },
-   {
-    "id": "b052-void",
-    "type": "image",
-    "asset": "computer-void",
-    "grade": [
-     1.002004,
-     0,
-     0,
-     0,
-     0.046593,
-     0,
-     0.995124,
-     0,
-     0,
-     0.043387,
-     0,
-     0,
-     0.983961,
-     0,
-     0.069664,
-     0,
-     0,
-     0,
-     1,
-     0
-    ],
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     334.421542,
-     338.928875
-    ],
-    "why": "LAYER-B052-1: shared computer void under B052 (b051-055.style.md background row: near-black void, inherits b046-050.style.md 'void background' near-black, cut@318.5; render.py:17-19 void = inpainted Computer-void-start). Same asset + inverse grade as b050-void / b056-void (counters root grade hold, row 5962) so the void reads continuous across the B05x collection. Background only: the origin halo, 13-arrow fan and the recede are later LAYER/ATOM rows (halo is the moving origin glow, not background). node clock = film - 2.133333 (B052 beat window, same clock as skel-black-b051-055); ARC-6."
-   },
-   {
-    "id": "b052-halo",
-    "type": "image",
-    "asset": "computer-origin-halo",
-    "box": [
-     446.5,
-     166.5,
-     387,
-     387
-    ],
-    "time": [
-     334.421542,
-     338.928875
-    ],
-    "tracks": {
-     "opacity": [
-      [
-       334.421542,
-       0
-      ],
-      [
-       334.721542,
-       1,
-       "smooth"
-      ]
-     ],
-     "scale": [
-      [
-       336.583,
-       1
-      ],
-      [
-       337.086542,
-       0.837947,
-       "smooth"
-      ],
-      [
-       337.236542,
-       0.921742,
-       "smooth"
-      ],
-      [
-       337.436542,
-       0.611687,
-       "smooth"
-      ],
-      [
-       338.324,
-       0.2,
-       "smooth"
-      ]
-     ]
-    },
-    "why": "LAYER-B052-2: diffuse origin glow (code grammar: halo = origin glow, fan = shafts; notes.py:9,17). Asset rendered from the intake glow() formula (reveal.py:39-47) at radius 124x1.55 px; shrinks to 20% over the recede exactly as render.py:208 glow radius 124*(1-.8*retreat), amount held at 1. Centred on the origin (frame centre). Under the fan, over the void. LAYER-B052-4 pulse: on 'starting' (/s/ onset clip 2.585 on placed take, film 339.389875) the halo scale swells x1.10 from its recede-curve value at attack start (0.837947 at 337.086542) to 0.921742 at peak node 337.236542 (onset-20ms; attack 0.15s), then releases 0.20s back onto the recede curve (0.611687 at 337.436542), so the pulse reads as a swell against the continuing recede; SYNC.md shape 0.10/0.15/0.20, no colour/opacity change), grouped with core052 as one starting-point pulse."
    },
    {
     "id": "b052-fan",
@@ -327,18 +170,18 @@
      720
     ],
     "time": [
-     334.421542,
-     338.928875
+     339.045024,
+     343.633157
     ],
     "depthSort": false,
     "tracks": {
      "opacity": [
       [
-       334.421542,
+       339.045024,
        0
       ],
       [
-       334.721542,
+       339.350402,
        1,
        "smooth"
       ]
@@ -376,16 +219,16 @@
       "tracks": {
        "scale": [
         [
-         334.851542,
+         339.482732,
          1
         ],
         [
-         335.001542,
+         339.635421,
          1.1,
          "smooth"
         ],
         [
-         335.201542,
+         339.839006,
          1,
          "smooth"
         ]
@@ -423,16 +266,16 @@
       "tracks": {
        "scale": [
         [
-         334.851542,
+         339.482732,
          1
         ],
         [
-         335.001542,
+         339.635421,
          1.1,
          "smooth"
         ],
         [
-         335.201542,
+         339.839006,
          1,
          "smooth"
         ]
@@ -470,16 +313,16 @@
       "tracks": {
        "scale": [
         [
-         334.851542,
+         339.482732,
          1
         ],
         [
-         335.001542,
+         339.635421,
          1.1,
          "smooth"
         ],
         [
-         335.201542,
+         339.839006,
          1,
          "smooth"
         ]
@@ -517,16 +360,16 @@
       "tracks": {
        "scale": [
         [
-         334.851542,
+         339.482732,
          1
         ],
         [
-         335.001542,
+         339.635421,
          1.1,
          "smooth"
         ],
         [
-         335.201542,
+         339.839006,
          1,
          "smooth"
         ]
@@ -564,16 +407,16 @@
       "tracks": {
        "scale": [
         [
-         334.851542,
+         339.482732,
          1
         ],
         [
-         335.001542,
+         339.635421,
          1.1,
          "smooth"
         ],
         [
-         335.201542,
+         339.839006,
          1,
          "smooth"
         ]
@@ -611,16 +454,16 @@
       "tracks": {
        "scale": [
         [
-         334.851542,
+         339.482732,
          1
         ],
         [
-         335.001542,
+         339.635421,
          1.1,
          "smooth"
         ],
         [
-         335.201542,
+         339.839006,
          1,
          "smooth"
         ]
@@ -658,16 +501,16 @@
       "tracks": {
        "scale": [
         [
-         334.851542,
+         339.482732,
          1
         ],
         [
-         335.001542,
+         339.635421,
          1.1,
          "smooth"
         ],
         [
-         335.201542,
+         339.839006,
          1,
          "smooth"
         ]
@@ -705,16 +548,16 @@
       "tracks": {
        "scale": [
         [
-         334.851542,
+         339.482732,
          1
         ],
         [
-         335.001542,
+         339.635421,
          1.1,
          "smooth"
         ],
         [
-         335.201542,
+         339.839006,
          1,
          "smooth"
         ]
@@ -752,16 +595,16 @@
       "tracks": {
        "scale": [
         [
-         334.851542,
+         339.482732,
          1
         ],
         [
-         335.001542,
+         339.635421,
          1.1,
          "smooth"
         ],
         [
-         335.201542,
+         339.839006,
          1,
          "smooth"
         ]
@@ -799,16 +642,16 @@
       "tracks": {
        "scale": [
         [
-         334.851542,
+         339.482732,
          1
         ],
         [
-         335.001542,
+         339.635421,
          1.1,
          "smooth"
         ],
         [
-         335.201542,
+         339.839006,
          1,
          "smooth"
         ]
@@ -846,16 +689,16 @@
       "tracks": {
        "scale": [
         [
-         334.851542,
+         339.482732,
          1
         ],
         [
-         335.001542,
+         339.635421,
          1.1,
          "smooth"
         ],
         [
-         335.201542,
+         339.839006,
          1,
          "smooth"
         ]
@@ -893,16 +736,16 @@
       "tracks": {
        "scale": [
         [
-         334.851542,
+         339.482732,
          1
         ],
         [
-         335.001542,
+         339.635421,
          1.1,
          "smooth"
         ],
         [
-         335.201542,
+         339.839006,
          1,
          "smooth"
         ]
@@ -940,16 +783,16 @@
       "tracks": {
        "scale": [
         [
-         334.851542,
+         339.482732,
          1
         ],
         [
-         335.001542,
+         339.635421,
          1.1,
          "smooth"
         ],
         [
-         335.201542,
+         339.839006,
          1,
          "smooth"
         ]
@@ -969,16 +812,16 @@
       "tracks": {
        "scale": [
         [
-         337.086542,
+         341.757797,
          1
         ],
         [
-         337.236542,
+         341.910486,
          1.1,
          "smooth"
         ],
         [
-         337.436542,
+         342.114072,
          1,
          "smooth"
         ]
@@ -986,169 +829,7 @@
       }
      }
     ],
-    "why": "LAYER-B052-2 main assets: the tagless 13-arrow fan in identity colours (assets-intake/computer/identities.py:6 palette, render.py:27-35 arrow(): shaft faces col*.82 / col*1.11, head col*1.05, neck max(8,2.7w), head half-width w) at width 10 px (SPACE3D std rays >=10 px at 720p; code 5 px x1.55 framing ~7.75 floored up) + origin core dot (render.py:216, colour BGR(171,189,177)). The origin recedes in true depth while the 13 tips stay pixel-fixed, so the shafts taper toward the receding origin (depth cue for defect D4, B052.md PICTURE origin-move-visibility) instead of the cut's dimming-only read. No labels (DECIDED PLAN tagless, B051.md:96), no boat pictures in B052 (fleet stream starts shot 49 = B053, reveal.py:14). Opacity 0->1 over the first 0.3 s only because B051 has no fan node yet: when B051's main-assets row hands the same fan in, drop that fade (style rule 1: one held fan). node clock = film - 2.133333; ARC-6. LAYER-B052-4 pulses (SYNC.md rules 1/9, shape 0.10/0.15/0.20, no colour change; onsets waveform-measured on placed B052_ravi.wav, voice film 336.804875, node = film - 2.133333): (1) 'tips' /t/ burst clip 0.350 -> all 13 arrow prims scale 1->1.10->1, peak node 335.001542 = onset-20ms; arrow prim scale pivots at the tip (player default pivot 'tip'), so heads pulse in place and tips stay pixel-fixed. (2) 'starting' (shared starting point) /s/ clip 2.585 -> core052 dot scale 1->1.10->1, peak node 337.236542 = onset-20ms, grouped with the b052-halo pulse as one origin object. Peaks 2.235s apart, never two at once. No other word names an on-screen object ('them' = tips already pulsed, 'back' = direction of the recede already moving)."
-   },
-   {
-    "id": "b054-void",
-    "type": "image",
-    "asset": "computer-void",
-    "grade": [
-     1.002004,
-     0,
-     0,
-     0,
-     0.046593,
-     0,
-     0.995124,
-     0,
-     0,
-     0.043387,
-     0,
-     0,
-     0.983961,
-     0,
-     0.069664,
-     0,
-     0,
-     0,
-     1,
-     0
-    ],
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     345.601354,
-     352.529812
-    ],
-    "why": "LAYER-B054-1: shared computer void under B054 (b051-055.style.md background row: near-black void, inherits b046-050 void background; B054 holds the same wide side-view space, no new camera move, plans/context/B054.md PICTURE/HANDOFF hand-in-state). Same asset + inverse grade as b052-void / b055-void so the void reads continuous across the collection and abuts b055-void exactly at the B054>B055 boundary. Background only: the 13-arrow bundle, wire-boat procession and tips pulse are later LAYER/ATOM rows. node clock = film - 2.133333 (B054 beat window 347.734687-354.663145, same clock as skel-black-b051-055); ARC-6."
-   },
-   {
-    "id": "b054-halo",
-    "type": "image",
-    "asset": "computer-origin-halo",
-    "box": [
-     184.7,
-     386.0,
-     50,
-     50
-    ],
-    "time": [
-     345.601354,
-     352.529812
-    ],
-    "why": "LAYER-B054-2 main assets: origin halo at full retreat, radius 124*(1-0.8*1)=24.8 px (reveal.py glow + render.py:208), reusing the b052 halo asset scaled to a 50 px box centred on the bundle origin [209.7,411]; the small bright core seen at the origin in cut 352.5. ARC-6 fan then halo (B054.md GAPCLOSE-0345). node clock = film - 2.133333. LAYER-B054-3: halo rides the bundle origin through the camera settle (tracks x +57.7->0, y -7.3->0, same spline keys as spaces.b054.camera).",
-    "tracks": {
-     "x": {
-      "interp": "spline",
-      "keys": [
-       [
-        345.601354,
-        57.7
-       ],
-       [
-        345.934667,
-        45.0
-       ],
-       [
-        346.434667,
-        33.0
-       ],
-       [
-        346.934667,
-        23.0
-       ],
-       [
-        347.434667,
-        13.0
-       ],
-       [
-        347.934667,
-        8.0
-       ],
-       [
-        348.434667,
-        4.0
-       ],
-       [
-        348.934667,
-        2.0
-       ],
-       [
-        349.434667,
-        1.0
-       ],
-       [
-        349.934667,
-        0.0
-       ],
-       [
-        350.134667,
-        0.0
-       ],
-       [
-        352.529812,
-        0.0
-       ]
-      ]
-     },
-     "y": {
-      "interp": "spline",
-      "keys": [
-       [
-        345.601354,
-        -7.3
-       ],
-       [
-        345.934667,
-        -6.0
-       ],
-       [
-        346.434667,
-        -4.0
-       ],
-       [
-        346.934667,
-        -3.0
-       ],
-       [
-        347.434667,
-        -2.0
-       ],
-       [
-        347.934667,
-        -1.0
-       ],
-       [
-        348.434667,
-        -1.0
-       ],
-       [
-        348.934667,
-        0.0
-       ],
-       [
-        349.434667,
-        0.0
-       ],
-       [
-        349.934667,
-        0.0
-       ],
-       [
-        350.134667,
-        0.0
-       ],
-       [
-        352.529812,
-        0.0
-       ]
-      ]
-     }
-    }
+    "why": "LAYER-B052-2 main assets: the tagless 13-arrow fan in identity colours (assets-intake/computer/identities.py:6 palette, render.py:27-35 arrow(): shaft faces col*.82 / col*1.11, head col*1.05, neck max(8,2.7w), head half-width w) at width 10 px (SPACE3D std rays >=10 px at 720p; code 5 px x1.55 framing ~7.75 floored up) + origin core dot (render.py:216, colour BGR(171,189,177)). The origin recedes in true depth while the 13 tips stay pixel-fixed, so the shafts taper toward the receding origin (depth cue for defect D4, B052.md PICTURE origin-move-visibility) instead of the cut's dimming-only read. No labels (DECIDED PLAN tagless, B051.md:96), no boat pictures in B052 (fleet stream starts shot 49 = B053, reveal.py:14). Opacity 0->1 over the first 0.3 s only because B051 has no fan node yet: when B051's main-assets row hands the same fan in, drop that fade (style rule 1: one held fan). node clock = film - 2.133333; ARC-6. LAYER-B052-4 pulses (SYNC.md rules 1/9, shape 0.10/0.15/0.20, no colour change; onsets waveform-measured on placed B052_ravi.wav, voice film 336.804875, node = film - 2.133333): (1) 'tips' /t/ burst clip 0.350 -> all 13 arrow prims scale 1->1.10->1, peak node 335.001542 = onset-20ms; arrow prim scale pivots at the tip (player default pivot 'tip'), so heads pulse in place and tips stay pixel-fixed. (2) 'starting' (shared starting point) /s/ clip 2.585 -> core052 dot scale 1->1.10->1, peak node 337.236542 = onset-20ms, grouped as one origin object (halo node dropped cycle1815: missing asset). Peaks 2.235s apart, never two at once. No other word names an on-screen object ('them' = tips already pulsed, 'back' = direction of the recede already moving)."
    },
    {
     "id": "b054-bundle",
@@ -1161,8 +842,8 @@
      720
     ],
     "time": [
-     345.601354,
-     352.529812
+     350.425249,
+     357.477909
     ],
     "depthSort": false,
     "prims": [
@@ -1193,16 +874,16 @@
       "tracks": {
        "scale": [
         [
-         346.861354,
+         351.707836,
          1
         ],
         [
-         347.011354,
+         351.860525,
          1.1,
          "smooth"
         ],
         [
-         347.211354,
+         352.06411,
          1,
          "smooth"
         ]
@@ -1236,16 +917,16 @@
       "tracks": {
        "scale": [
         [
-         346.861354,
+         351.707836,
          1
         ],
         [
-         347.011354,
+         351.860525,
          1.1,
          "smooth"
         ],
         [
-         347.211354,
+         352.06411,
          1,
          "smooth"
         ]
@@ -1279,16 +960,16 @@
       "tracks": {
        "scale": [
         [
-         346.861354,
+         351.707836,
          1
         ],
         [
-         347.011354,
+         351.860525,
          1.1,
          "smooth"
         ],
         [
-         347.211354,
+         352.06411,
          1,
          "smooth"
         ]
@@ -1322,16 +1003,16 @@
       "tracks": {
        "scale": [
         [
-         346.861354,
+         351.707836,
          1
         ],
         [
-         347.011354,
+         351.860525,
          1.1,
          "smooth"
         ],
         [
-         347.211354,
+         352.06411,
          1,
          "smooth"
         ]
@@ -1365,16 +1046,16 @@
       "tracks": {
        "scale": [
         [
-         346.861354,
+         351.707836,
          1
         ],
         [
-         347.011354,
+         351.860525,
          1.1,
          "smooth"
         ],
         [
-         347.211354,
+         352.06411,
          1,
          "smooth"
         ]
@@ -1408,16 +1089,16 @@
       "tracks": {
        "scale": [
         [
-         346.861354,
+         351.707836,
          1
         ],
         [
-         347.011354,
+         351.860525,
          1.1,
          "smooth"
         ],
         [
-         347.211354,
+         352.06411,
          1,
          "smooth"
         ]
@@ -1451,16 +1132,16 @@
       "tracks": {
        "scale": [
         [
-         346.861354,
+         351.707836,
          1
         ],
         [
-         347.011354,
+         351.860525,
          1.1,
          "smooth"
         ],
         [
-         347.211354,
+         352.06411,
          1,
          "smooth"
         ]
@@ -1494,16 +1175,16 @@
       "tracks": {
        "scale": [
         [
-         346.861354,
+         351.707836,
          1
         ],
         [
-         347.011354,
+         351.860525,
          1.1,
          "smooth"
         ],
         [
-         347.211354,
+         352.06411,
          1,
          "smooth"
         ]
@@ -1537,16 +1218,16 @@
       "tracks": {
        "scale": [
         [
-         346.861354,
+         351.707836,
          1
         ],
         [
-         347.011354,
+         351.860525,
          1.1,
          "smooth"
         ],
         [
-         347.211354,
+         352.06411,
          1,
          "smooth"
         ]
@@ -1580,16 +1261,16 @@
       "tracks": {
        "scale": [
         [
-         346.861354,
+         351.707836,
          1
         ],
         [
-         347.011354,
+         351.860525,
          1.1,
          "smooth"
         ],
         [
-         347.211354,
+         352.06411,
          1,
          "smooth"
         ]
@@ -1623,16 +1304,16 @@
       "tracks": {
        "scale": [
         [
-         346.861354,
+         351.707836,
          1
         ],
         [
-         347.011354,
+         351.860525,
          1.1,
          "smooth"
         ],
         [
-         347.211354,
+         352.06411,
          1,
          "smooth"
         ]
@@ -1666,16 +1347,16 @@
       "tracks": {
        "scale": [
         [
-         346.861354,
+         351.707836,
          1
         ],
         [
-         347.011354,
+         351.860525,
          1.1,
          "smooth"
         ],
         [
-         347.211354,
+         352.06411,
          1,
          "smooth"
         ]
@@ -1709,16 +1390,16 @@
       "tracks": {
        "scale": [
         [
-         346.861354,
+         351.707836,
          1
         ],
         [
-         347.011354,
+         351.860525,
          1.1,
          "smooth"
         ],
         [
-         347.211354,
+         352.06411,
          1,
          "smooth"
         ]
@@ -1739,626 +1420,9 @@
     "why": "LAYER-B054-2 main assets: the held wide side-view 13-arrow bundle, arrowheads far apart on the tile now travelling closely together from the far origin (B054.md PICTURE/HANDOFF hand-in-state, CONCEPT C051-055-4; ARC-6 fan+halo, arrows bent-looking but straight, continuing together). Identity palette + arrow shading as b052-fan (identities.py:6, render.py:27-35 arrow()) at intake side-view width w=3.6 (render.py shaft width 5-1.4 at full travel) -> 4 px stroke, 14x10 heads, matching cut 352.5 thin bundle (not the 10 px head-on fan width: 13 shafts overlap here). No labels, no average/boatness arrow (that grows in B055 only, B054.md GAPCLOSE-1040/1305), no pulse (row 3202), no camera move (row 3201). On screen from beat start, 0.25 s before speech onset film 347.985, and in the cut it is already on screen from B053. node clock = film - 2.133333; ARC-6. LAYER-B054-4 pulses (SYNC.md rules 1/9, shape 0.10/0.15/0.20, no colour change; onset waveform-measured on placed B054_ravi.wav sha256 2fac46a0, voice film 347.984687, node = film - 2.133333): ONE pulse, the beat's only named on-screen object: 'arrowheads' stressed AR vowel onset clip 1.180 (10 ms RMS silence to 1.17, first energy 1.175-1.185, 5 ms refinement) -> all 13 ray54 arrow prims scale 1->1.10->1, peak node 347.011354 (film 349.144687) = onset-20 ms, attack from 346.861354, release to 347.211354; arrow prim scale pivots at the tip (player default pivot 'tip', head size only, shaft unchanged), so the 13 heads pulse in place while the bundle finishes its camera settle (row 3201, settles film 352.268). B054.md AUDIO pulses P3 single pulse on ARrowheads. No other word pulses: 'workshop tile' is not on screen (void + bundle only), 'far apart' is a property of the same heads, 'here' names no object (halo/origin unnamed), 'they travel together' is a pronoun re-mention whose sourced proposal is shaft brightening (B054.md tx.proposed), a colour change the SYNC pulse shape excludes, and prim scale cannot pulse shafts (tip pivot scales heads only); wire boats are never named. Peak is 9.775 s after the last B052 pulse peak (node 337.236542, row 3190); B053/B055 have no pulses in this fragment, so >=0.5 s spacing holds."
    },
    {
-    "id": "b054-boat-canoe",
-    "type": "image",
-    "asset": "b054-fleet-canoe",
-    "box": [
-     0,
-     76,
-     210,
-     105
-    ],
-    "time": [
-     345.601354,
-     352.529812
-    ],
-    "tracks": {
-     "x": [
-      [
-       345.601354,
-       127.8
-      ],
-      [
-       352.529812,
-       -1126.2,
-       "linear"
-      ]
-     ],
-     "opacity": [
-      [
-       345.601354,
-       1.0
-      ],
-      [
-       346.533951,
-       1,
-       "linear"
-      ],
-      [
-       347.467652,
-       0.15,
-       "linear"
-      ],
-      [
-       352.529812,
-       0.15,
-       "linear"
-      ]
-     ]
-    },
-    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
-   },
-   {
-    "id": "b054-boat-galleon",
-    "type": "image",
-    "asset": "b054-fleet-galleon",
-    "box": [
-     0,
-     76,
-     210,
-     105
-    ],
-    "time": [
-     345.601354,
-     352.529812
-    ],
-    "tracks": {
-     "x": [
-      [
-       345.601354,
-       337.8
-      ],
-      [
-       352.529812,
-       -916.2,
-       "linear"
-      ]
-     ],
-     "opacity": [
-      [
-       345.601354,
-       1.0
-      ],
-      [
-       347.694172,
-       1,
-       "linear"
-      ],
-      [
-       348.627873,
-       0.15,
-       "linear"
-      ],
-      [
-       352.529812,
-       0.15,
-       "linear"
-      ]
-     ]
-    },
-    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
-   },
-   {
-    "id": "b054-boat-tugboat",
-    "type": "image",
-    "asset": "b054-fleet-tugboat",
-    "box": [
-     0,
-     76,
-     210,
-     105
-    ],
-    "time": [
-     345.601354,
-     352.529812
-    ],
-    "tracks": {
-     "x": [
-      [
-       345.601354,
-       547.8
-      ],
-      [
-       352.529812,
-       -706.2,
-       "linear"
-      ]
-     ],
-     "opacity": [
-      [
-       345.601354,
-       1.0
-      ],
-      [
-       348.854393,
-       1,
-       "linear"
-      ],
-      [
-       349.788094,
-       0.15,
-       "linear"
-      ],
-      [
-       352.529812,
-       0.15,
-       "linear"
-      ]
-     ]
-    },
-    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
-   },
-   {
-    "id": "b054-boat-kayak",
-    "type": "image",
-    "asset": "b054-fleet-kayak",
-    "box": [
-     0,
-     76,
-     210,
-     105
-    ],
-    "time": [
-     345.601354,
-     352.529812
-    ],
-    "tracks": {
-     "x": [
-      [
-       345.601354,
-       757.8
-      ],
-      [
-       352.529812,
-       -496.2,
-       "linear"
-      ]
-     ],
-     "opacity": [
-      [
-       345.601354,
-       1.0
-      ],
-      [
-       350.014614,
-       1,
-       "linear"
-      ],
-      [
-       350.948315,
-       0.15,
-       "linear"
-      ],
-      [
-       352.529812,
-       0.15,
-       "linear"
-      ]
-     ]
-    },
-    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
-   },
-   {
-    "id": "b054-boat-houseboat",
-    "type": "image",
-    "asset": "b054-fleet-houseboat",
-    "box": [
-     0,
-     76,
-     210,
-     105
-    ],
-    "time": [
-     345.601354,
-     352.529812
-    ],
-    "tracks": {
-     "x": [
-      [
-       345.601354,
-       967.8
-      ],
-      [
-       352.529812,
-       -286.2,
-       "linear"
-      ]
-     ],
-     "opacity": [
-      [
-       345.601354,
-       1.0
-      ],
-      [
-       351.174835,
-       1,
-       "linear"
-      ],
-      [
-       352.108536,
-       0.15,
-       "linear"
-      ],
-      [
-       352.529812,
-       0.15,
-       "linear"
-      ]
-     ]
-    },
-    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
-   },
-   {
-    "id": "b054-boat-trireme",
-    "type": "image",
-    "asset": "b054-fleet-trireme",
-    "box": [
-     0,
-     76,
-     210,
-     105
-    ],
-    "time": [
-     345.601354,
-     352.529812
-    ],
-    "tracks": {
-     "x": [
-      [
-       345.601354,
-       1177.8
-      ],
-      [
-       352.529812,
-       -76.2,
-       "linear"
-      ]
-     ],
-     "opacity": [
-      [
-       345.601354,
-       0.15
-      ],
-      [
-       345.970415,
-       1,
-       "linear"
-      ],
-      [
-       352.335056,
-       1,
-       "linear"
-      ],
-      [
-       352.529812,
-       0.45,
-       "linear"
-      ]
-     ]
-    },
-    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
-   },
-   {
-    "id": "b054-boat-ferry",
-    "type": "image",
-    "asset": "b054-fleet-ferry",
-    "box": [
-     0,
-     76,
-     210,
-     105
-    ],
-    "time": [
-     345.601354,
-     352.529812
-    ],
-    "tracks": {
-     "x": [
-      [
-       345.601354,
-       1387.8
-      ],
-      [
-       352.529812,
-       133.8,
-       "linear"
-      ]
-     ],
-     "opacity": [
-      [
-       345.601354,
-       0.15
-      ],
-      [
-       346.196934,
-       0.2,
-       "linear"
-      ],
-      [
-       347.130636,
-       1,
-       "linear"
-      ],
-      [
-       352.529812,
-       1.0,
-       "linear"
-      ]
-     ]
-    },
-    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
-   },
-   {
-    "id": "b054-boat-coracle",
-    "type": "image",
-    "asset": "b054-fleet-coracle",
-    "box": [
-     0,
-     76,
-     210,
-     105
-    ],
-    "time": [
-     345.601354,
-     352.529812
-    ],
-    "tracks": {
-     "x": [
-      [
-       345.601354,
-       1597.8
-      ],
-      [
-       352.529812,
-       343.8,
-       "linear"
-      ]
-     ],
-     "opacity": [
-      [
-       345.601354,
-       0.15
-      ],
-      [
-       347.357155,
-       0.2,
-       "linear"
-      ],
-      [
-       348.290857,
-       1,
-       "linear"
-      ],
-      [
-       352.529812,
-       1.0,
-       "linear"
-      ]
-     ]
-    },
-    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
-   },
-   {
-    "id": "b054-boat-yacht",
-    "type": "image",
-    "asset": "b054-fleet-yacht",
-    "box": [
-     0,
-     76,
-     210,
-     105
-    ],
-    "time": [
-     345.601354,
-     352.529812
-    ],
-    "tracks": {
-     "x": [
-      [
-       345.601354,
-       1807.8
-      ],
-      [
-       352.529812,
-       553.8,
-       "linear"
-      ]
-     ],
-     "opacity": [
-      [
-       345.601354,
-       0.15
-      ],
-      [
-       348.517376,
-       0.2,
-       "linear"
-      ],
-      [
-       349.451078,
-       1,
-       "linear"
-      ],
-      [
-       352.529812,
-       1.0,
-       "linear"
-      ]
-     ]
-    },
-    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
-   },
-   {
-    "id": "b054-boat-cutter",
-    "type": "image",
-    "asset": "b054-fleet-cutter",
-    "box": [
-     0,
-     76,
-     210,
-     105
-    ],
-    "time": [
-     345.601354,
-     352.529812
-    ],
-    "tracks": {
-     "x": [
-      [
-       345.601354,
-       2017.8
-      ],
-      [
-       352.529812,
-       763.8,
-       "linear"
-      ]
-     ],
-     "opacity": [
-      [
-       345.601354,
-       0.15
-      ],
-      [
-       349.677597,
-       0.2,
-       "linear"
-      ],
-      [
-       350.611299,
-       1,
-       "linear"
-      ],
-      [
-       352.529812,
-       1.0,
-       "linear"
-      ]
-     ]
-    },
-    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
-   },
-   {
-    "id": "b054-boat-longship",
-    "type": "image",
-    "asset": "b054-fleet-longship",
-    "box": [
-     0,
-     76,
-     210,
-     105
-    ],
-    "time": [
-     345.601354,
-     352.529812
-    ],
-    "tracks": {
-     "x": [
-      [
-       345.601354,
-       2227.8
-      ],
-      [
-       352.529812,
-       973.8,
-       "linear"
-      ]
-     ],
-     "opacity": [
-      [
-       345.601354,
-       0.15
-      ],
-      [
-       350.837818,
-       0.2,
-       "linear"
-      ],
-      [
-       351.77152,
-       1,
-       "linear"
-      ],
-      [
-       352.529812,
-       1.0,
-       "linear"
-      ]
-     ]
-    },
-    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
-   },
-   {
-    "id": "b054-boat-runabout",
-    "type": "image",
-    "asset": "b054-fleet-runabout",
-    "box": [
-     0,
-     76,
-     210,
-     105
-    ],
-    "time": [
-     345.601354,
-     352.529812
-    ],
-    "tracks": {
-     "x": [
-      [
-       345.601354,
-       2437.8
-      ],
-      [
-       352.529812,
-       1183.8,
-       "linear"
-      ]
-     ],
-     "opacity": [
-      [
-       345.601354,
-       0.15
-      ],
-      [
-       351.998039,
-       0.2,
-       "linear"
-      ],
-      [
-       352.529812,
-       0.15,
-       "linear"
-      ]
-     ]
-    },
-    "why": "LAYER-B054-2 main assets: wire-boat procession across the top (reveal.py stream(): y76-181, 210x105 sprites, pitch 210, scroll -181 px/s, 64 px edge ramps approximated by node opacity). Phase measured on cut 352.5 by template match (houseboat x93, trireme 303, ferry 513, coracle 723, yacht 933, all y76, match >0.98); film = cut + 0.068 (beat window offset). Procession already moving at B054 start and continues into B055 (B054.md EVENTS/HANDOFF); no boat names while pictures on screen. node clock = film - 2.133333; ARC-6."
-   },
-   {
-    "id": "b055-void",
-    "type": "image",
-    "asset": "computer-void",
-    "grade": [
-     1.002004,
-     0,
-     0,
-     0,
-     0.046593,
-     0,
-     0.995124,
-     0,
-     0,
-     0.043387,
-     0,
-     0,
-     0.983961,
-     0,
-     0.069664,
-     0,
-     0,
-     0,
-     1,
-     0
-    ],
+    "id": "b055-fan",
+    "type": "space3d",
+    "space": "b055",
     "box": [
      0,
      0,
@@ -2366,10 +1430,432 @@
      720
     ],
     "time": [
-     352.529812,
-     360.832729
+     357.477909,
+     365.929667
     ],
-    "why": "LAYER-B055-1: shared computer void under B055 (b051-055.style.md background row: near-black void, inherits b046-050 void background; B055 holds the same side-view space as B054, no camera move at the boundary, plans/context/B055.md HANDOFF). Same asset + inverse grade as b052-void / b056-void so the void reads continuous across the collection. Background only: the 13-arrow fan, average arrow and boatness label are later LAYER/ATOM rows. node clock = film - 2.133333 (B055 beat window 354.663145-362.966062, same clock as skel-black-b051-055); ARC-7."
+    "depthSort": false,
+    "tracks": {
+     "opacity": [
+      [
+       357.477909,
+       0
+      ],
+      [
+       357.788761,
+       1,
+       "smooth"
+      ]
+     ]
+    },
+    "prims": [
+     {
+      "id": "ray-b055-canoe",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-b055-canoe",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#62ae8f",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#84ebc1",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#7ddfb7",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-b055-kayak",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-b055-kayak",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#9586cf",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#cab6ff",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#bfacff",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-b055-galleon",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-b055-galleon",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#c49257",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#ffc676",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#fbbb6f",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-b055-yacht",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-b055-yacht",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#5ca9c4",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#7ce5ff",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#76d8fb",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-b055-runabout",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-b055-runabout",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#c67389",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#ff9bb9",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#fe93af",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-b055-coracle",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-b055-coracle",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#a1b26a",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#daf18f",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#cee487",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-b055-longship",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-b055-longship",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#748dc9",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#9dbfff",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#94b5ff",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-b055-carrack",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-b055-carrack",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#bfaf6c",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#ffec93",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#f5e08b",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-b055-trireme",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-b055-trireme",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#a686ae",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#e1b6eb",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#d5acdf",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-b055-speedboat",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-b055-speedboat",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#63b8b4",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#86f9f4",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#7febe7",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-b055-houseboat",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-b055-houseboat",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#c48467",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#ffb38c",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#fba984",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-b055-hovercraft",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-b055-hovercraft",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#a5a6ac",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#dfe0e9",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#d3d4dc",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-b055-cutter",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-b055-cutter",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#99ab69",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#d0e88e",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#c4db86",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-boatness",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-average",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#e6bae6",
+        "width": 14,
+        "cap": "butt"
+       },
+       {
+        "color": "#ffffff",
+        "width": 6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 32,
+       "width": 24,
+       "fill": "#e6bae6",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     }
+    ],
+    "why": "LAYER-B055-2: B055 main assets - 13-arrow fan copied from b052-fan (from o055, receded origin held) plus ray-boatness, the pale average arrow o055->tip-average (mean of the 13 tips) = what these boats share / boatness, ARC-7. Same time window as the B055 beat (node clock), 0.3 s smooth opacity fade-in. Boatness label and pulses are later LAYER rows, not this row. Prim ids ray-b055-* and point names tip-b055-* namespaced (cycle1555 fix for validator 0->6: ray-*/tip-* duplicated b052-fan/spaces.b052 names verbatim)."
    },
    {
     "id": "skel-cap-b051",
@@ -2382,8 +1868,8 @@
      720
     ],
     "time": [
-     327.862251,
-     334.671542
+     332.368149,
+     339.299505
     ],
     "why": "SKEL-B051: caption card = the approved words, on black, until picture layers land."
    },
@@ -2398,8 +1884,8 @@
      720
     ],
     "time": [
-     334.671542,
-     339.178875
+     339.299505,
+     343.887638
     ],
     "why": "SKEL-B052: caption card = the approved words, on black, until picture layers land."
    },
@@ -2414,8 +1900,8 @@
      720
     ],
     "time": [
-     339.178875,
-     345.851354
+     343.887638,
+     350.679731
     ],
     "why": "SKEL-B053: caption card = the approved words, on black, until picture layers land."
    },
@@ -2430,8 +1916,8 @@
      720
     ],
     "time": [
-     345.851354,
-     352.779812
+     350.679731,
+     357.732391
     ],
     "why": "SKEL-B054: caption card = the approved words, on black, until picture layers land."
    },
@@ -2446,8 +1932,8 @@
      720
     ],
     "time": [
-     352.779812,
-     361.082729
+     357.732391,
+     366.184149
     ],
     "why": "SKEL-B055: caption card = the approved words, on black, until picture layers land."
    }
@@ -2503,71 +1989,6 @@
    "src": "assets/skeleton/captions/B055.png",
    "sha256": "718bab1d5c1658957105bcd5136eb3a9276ef727582c0df6218119219d47270a",
    "note": "skeleton caption card (placeholder, replaced by picture layers)"
-  },
-  "computer-origin-halo": {
-   "src": "assets/computer/b052/origin-halo.png",
-   "sha256": "2f82b51cc651d682634a7d273f64fa7578eae3ab59970d03031955e27a342da7",
-   "note": "LAYER-B052-2: origin halo, RGBA 387x387, intake glow() formula (assets-intake/computer/reveal.py:39-47: .42*exp(-12n^2)+.58*exp(-4n^2), (1-n^6)^2 edge), colour RGB(75,83,62) as alpha so it adds onto the near-black void; radius 124 px (render.py:208) x1.55 framing."
-  },
-  "b054-fleet-canoe": {
-   "src": "assets/computer/b054/fleet-canoe.png",
-   "sha256": "6a7bd4b801c3b24a97e5d15035e1ef60cb42d4c314408f57242663b79c785222",
-   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/canoe.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
-  },
-  "b054-fleet-galleon": {
-   "src": "assets/computer/b054/fleet-galleon.png",
-   "sha256": "42a9490b5f08e64d7394668d3cbe7d76bc03603689741679705ad80a779df664",
-   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/galleon.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
-  },
-  "b054-fleet-tugboat": {
-   "src": "assets/computer/b054/fleet-tugboat.png",
-   "sha256": "c235eafcde8afa1b0c46156e74c645cf08ce8e39d24e7551ea850cc79a6c6497",
-   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/tugboat.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
-  },
-  "b054-fleet-kayak": {
-   "src": "assets/computer/b054/fleet-kayak.png",
-   "sha256": "34b25b445e4583cf10d4e0fdf3f397fb571656a2877885ee7c4cd5e5a4e7ccf8",
-   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/kayak.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
-  },
-  "b054-fleet-houseboat": {
-   "src": "assets/computer/b054/fleet-houseboat.png",
-   "sha256": "2265a04b790907d1d5520f7f0b20220b82b9cfd46f2ebb750c4b1265bfca8d3d",
-   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/houseboat.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
-  },
-  "b054-fleet-trireme": {
-   "src": "assets/computer/b054/fleet-trireme.png",
-   "sha256": "97e69d424c1414e06f35514c8f82dfdbfd56b6c7498d1fbc37e1357263f08917",
-   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/trireme.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
-  },
-  "b054-fleet-ferry": {
-   "src": "assets/computer/b054/fleet-ferry.png",
-   "sha256": "6ca3caac94fb3652340a1ad372161cf7bb54a1b78ddd82b2200f52888f5d6351",
-   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/ferry.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
-  },
-  "b054-fleet-coracle": {
-   "src": "assets/computer/b054/fleet-coracle.png",
-   "sha256": "01c6f3310bf9d57cca071525e04321f1e2e447c5c3dbf4742b7c96006fd8e3e2",
-   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/coracle.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
-  },
-  "b054-fleet-yacht": {
-   "src": "assets/computer/b054/fleet-yacht.png",
-   "sha256": "8965e1d5253e037fd828232e3546c9a92773347f0a58f1e1b06ea53ac09d683a",
-   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/yacht.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
-  },
-  "b054-fleet-cutter": {
-   "src": "assets/computer/b054/fleet-cutter.png",
-   "sha256": "bd460514387e5ede20822f241ec24d50aa2ddc8d54cb705ecdfda3f4702b328d",
-   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/cutter.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
-  },
-  "b054-fleet-longship": {
-   "src": "assets/computer/b054/fleet-longship.png",
-   "sha256": "7fbe5cfa52cb5cc3b7c11e1c75352c32bbf34a182f73a09a85d18125cec86834",
-   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/longship.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
-  },
-  "b054-fleet-runabout": {
-   "src": "assets/computer/b054/fleet-runabout.png",
-   "sha256": "294e19e087d87576f180181c5f20a88b3293fff64185cf156ebea64fa8955ff9",
-   "note": "LAYER-B054-2: wire-boat procession sprite, intake fleet/runabout.png (210x105 RGBA, fleet.py wire grammar, inside-computer wireframe stage) with reveal.py stream() treatment baked: RGB x1.38+12, alpha min(1,a/205). No name label (boat pictures on screen)."
   }
  },
  "audio_runs": {
@@ -2576,8 +1997,8 @@
     "id": "voice-b051",
     "asset": "ravi-b051",
     "time": [
-     329.995584,
-     336.596167
+     334.501482,
+     341.220389
     ],
     "gain": 0.891,
     "why": "B051 line, Ravi placeholder, SKEL-FIX-B051: existing take kept (pace in band), clip shifted earlier by 4.816083 so onset (clip start + 0.241458 lead) = 329.922375, gap after B050 speech = 0.65 s. Gain = -1 dB rule.",
@@ -2591,8 +2012,8 @@
     "id": "voice-b052",
     "asset": "ravi-b052",
     "time": [
-     336.804875,
-     340.662208
+     341.432838,
+     345.359319
     ],
     "gain": 0.891,
     "why": "B052 line, Ravi placeholder SKEL-FIX-B052: onset = B051 speech end 335.840208 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -2606,8 +2027,8 @@
     "id": "voice-b053",
     "asset": "ravi-b053",
     "time": [
-     341.312208,
-     347.334687
+     346.020971,
+     352.151411
     ],
     "gain": 0.891,
     "why": "B053 line, Ravi placeholder SKEL-FIX-B053: onset = B052 speech end 340.347541 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -2621,8 +2042,8 @@
     "id": "voice-b054",
     "asset": "ravi-b054",
     "time": [
-     347.984687,
-     354.263145
+     352.813064,
+     359.204071
     ],
     "gain": 0.891,
     "why": "B054 line, Ravi placeholder SKEL-FIX-B054: onset = B053 speech end 347.02002 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -2636,8 +2057,8 @@
     "id": "voice-b055",
     "asset": "ravi-b055",
     "time": [
-     354.913145,
-     362.566062
+     359.865724,
+     367.655829
     ],
     "gain": 0.891,
     "why": "B055 line, Ravi placeholder SKEL-FIX-B055: onset = B054 speech end 353.948478 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -2681,7 +2102,7 @@
     "o052": {
      "keys": [
       [
-       336.583,
+       341.245229,
        [
         0,
         0,
@@ -2689,7 +2110,7 @@
        ]
       ],
       [
-       338.324,
+       343.017439,
        [
         0,
         540,
@@ -2790,51 +2211,51 @@
       "interp": "spline",
       "keys": [
        [
-        347.734687,
+        352.558582,
         892.3
        ],
        [
-        348.068,
+        352.89787,
         915.8
        ],
        [
-        348.568,
+        353.406833,
         939.7
        ],
        [
-        349.068,
+        353.915796,
         957.9
        ],
        [
-        349.568,
+        354.42476,
         973.8
        ],
        [
-        350.068,
+        354.933723,
         982.9
        ],
        [
-        350.568,
+        355.442686,
         989.8
        ],
        [
-        351.068,
+        355.951649,
         994.3
        ],
        [
-        351.568,
+        356.460612,
         996.6
        ],
        [
-        352.068,
+        356.969575,
         998.9
        ],
        [
-        352.268,
+        357.173161,
         1000
        ],
        [
-        354.663145,
+        359.611242,
         1000
        ]
       ]
@@ -2843,84 +2264,84 @@
       "interp": "spline",
       "keys": [
        [
-        347.734687,
+        352.558582,
         [
          651.3,
          360
         ]
        ],
        [
-        348.068,
+        352.89787,
         [
          648.8,
          360
         ]
        ],
        [
-        348.568,
+        353.406833,
         [
          647.1,
          360
         ]
        ],
        [
-        349.068,
+        353.915796,
         [
          644.9,
          360
         ]
        ],
        [
-        349.568,
+        354.42476,
         [
          641.8,
          360
         ]
        ],
        [
-        350.068,
+        354.933723,
         [
          640.7,
          360
         ]
        ],
        [
-        350.568,
+        355.442686,
         [
          639.6,
          360
         ]
        ],
        [
-        351.068,
+        355.951649,
         [
          639.6,
          360
         ]
        ],
        [
-        351.568,
+        356.460612,
         [
          639.6,
          360
         ]
        ],
        [
-        352.068,
+        356.969575,
         [
          639.6,
          360
         ]
        ],
        [
-        352.268,
+        357.173161,
         [
          640,
          360
         ]
        ],
        [
-        354.663145,
+        359.611242,
         [
          640,
          360
@@ -3004,6 +2425,112 @@
     ]
    },
    "why": "LAYER-B054-2: intake side-view pose at travel=1, retreat=1 (assets-intake/computer/reveal.py pose(): scale 1/4, angle 73 deg, span 860.7 px, origin [209.7,411]; tips from workshop_geometry offsets(names,.84,.64)[1] + world.json depth, same data as spaces.b052 tips /1.55). Tips x1059-1089 y383-444, bundle ~61 px tall at the heads: matches cut frame 352.5 (heads x~1060-1090, y380-445; B054.md EVENTS settled bundle 65-75 px incl. heads, static 352.5-354.06). 13 arrows always (Hadi 13-arrow rule), no labels while boat pictures are on screen."
+  },
+  "b055": {
+   "camera": {
+    "mode": "lookat",
+    "tracks": {
+     "eye": [
+      0,
+      -1000,
+      0
+     ],
+     "target": [
+      0,
+      0,
+      0
+     ],
+     "up": [
+      0,
+      0,
+      1
+     ],
+     "f": 1000,
+     "center": [
+      640,
+      360
+     ]
+    },
+    "why": "LAYER-B055-2: same head-on view down the fan axis as b052 (copied camera). f = eye distance (1000) so the tip plane y=0 projects 1 unit = 1 px around frame centre; no camera move in B055 (same side-view space held from B052/B054)."
+   },
+   "points": {
+    "o055": [
+     0,
+     540,
+     0
+    ],
+    "tip-b055-canoe": [
+     -38.53,
+     0,
+     -84.41
+    ],
+    "tip-b055-kayak": [
+     -71.92,
+     0,
+     -38.16
+    ],
+    "tip-b055-galleon": [
+     314.5,
+     0,
+     -41.63
+    ],
+    "tip-b055-yacht": [
+     140.12,
+     0,
+     33.39
+    ],
+    "tip-b055-runabout": [
+     -201.44,
+     0,
+     142.91
+    ],
+    "tip-b055-coracle": [
+     -47.93,
+     0,
+     -111.4
+    ],
+    "tip-b055-longship": [
+     192.56,
+     0,
+     23.42
+    ],
+    "tip-b055-carrack": [
+     349.42,
+     0,
+     -84.21
+    ],
+    "tip-b055-trireme": [
+     271.98,
+     0,
+     59.44
+    ],
+    "tip-b055-speedboat": [
+     -23.85,
+     0,
+     172.64
+    ],
+    "tip-b055-houseboat": [
+     -12.37,
+     0,
+     -205.53
+    ],
+    "tip-b055-hovercraft": [
+     62.09,
+     0,
+     141.1
+    ],
+    "tip-b055-cutter": [
+     -5.15,
+     0,
+     -200.93
+    ],
+    "tip-average": [
+     71.5,
+     0,
+     -14.87
+    ]
+   },
+   "why": "LAYER-B055-2: copy of spaces.b052 points/camera for B055 main assets; origin renamed o055 and held fixed at the receded state [0,540,0] (no keys, recession already done in B052), 13 tip points unchanged, plus tip-average [71.5,0,-14.87] = mean of the 13 tips (the middle/average arrow, ARC-7 boatness)."
   }
  }
 }
