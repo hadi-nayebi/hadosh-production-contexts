@@ -1,0 +1,374 @@
+[
+ {
+  "job_id": "CTXREV-0413-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTXREV-0413-1213.md",
+   "jobs/ctx/11602.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTXREV-0413-1213.md": [
+    0,
+    483
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "unit10/11 anchors + gaps + reviews + stale-LOCKED gate",
+  "enqueued_at": 1797154053.3624938
+ },
+ {
+  "job_id": "UNIT10-LOCK",
+  "author": "ravi",
+  "files": [
+   "context/B087-ALT-a.md",
+   "context/B087-ALT-b.md",
+   "context/B087.1.md",
+   "context/B087.2.md",
+   "context/B087.3.md",
+   "context/B087.4.md",
+   "context/B087.5.md",
+   "context/B087.md",
+   "context/B088.1.md",
+   "context/B088.2.md",
+   "context/B088.3.md",
+   "context/B088.4.md",
+   "context/B088.5.md",
+   "context/B088.6.md",
+   "context/B088.7.md",
+   "context/B088.md",
+   "context/B089.md",
+   "context/B090.1.md",
+   "context/B090.md",
+   "context/B091.1.md",
+   "context/B091.2.md",
+   "context/B091.3.md",
+   "context/B091.4.md",
+   "context/B091.5.md",
+   "context/B091.md",
+   "context/B092.1.md",
+   "context/B093.md",
+   "context/B094.1.md",
+   "context/B094.10.md",
+   "context/B094.2.md",
+   "context/B094.6.md",
+   "context/B094.7.md",
+   "context/B094.md",
+   "context/units/unit-10/unit-10.json",
+   "context/units/unit-12/unit-12.json",
+   "context/units/unit-13/unit-13.json",
+   "context/units/unit-14/unit-14.json",
+   "jobs/ctx/11752.md"
+  ],
+  "lines_added": 387,
+  "lines_removed": 80,
+  "beat_bytes": {
+   "B087-ALT-a.md": [
+    2428,
+    2830
+   ],
+   "B087-ALT-b.md": [
+    2467,
+    2869
+   ],
+   "B087.1.md": [
+    2092,
+    2781
+   ],
+   "B087.2.md": [
+    2090,
+    2751
+   ],
+   "B087.3.md": [
+    2044,
+    2702
+   ],
+   "B087.4.md": [
+    2129,
+    2808
+   ],
+   "B087.5.md": [
+    2101,
+    2538
+   ],
+   "B087.md": [
+    142494,
+    143150
+   ],
+   "B088.1.md": [
+    2055,
+    2717
+   ],
+   "B088.2.md": [
+    2169,
+    2876
+   ],
+   "B088.3.md": [
+    1672,
+    2391
+   ],
+   "B088.4.md": [
+    1116,
+    1799
+   ],
+   "B088.5.md": [
+    0,
+    1517
+   ],
+   "B088.6.md": [
+    0,
+    1530
+   ],
+   "B088.7.md": [
+    0,
+    1470
+   ],
+   "B088.md": [
+    129239,
+    129933
+   ],
+   "B089.md": [
+    161155,
+    161591
+   ],
+   "B090.1.md": [
+    2100,
+    2784
+   ],
+   "B090.md": [
+    2286,
+    2986
+   ],
+   "B091.1.md": [
+    2216,
+    2918
+   ],
+   "B091.2.md": [
+    2164,
+    2842
+   ],
+   "B091.3.md": [
+    2107,
+    2754
+   ],
+   "B091.4.md": [
+    2916,
+    3601
+   ],
+   "B091.5.md": [
+    2014,
+    2634
+   ],
+   "B091.md": [
+    2004,
+    2625
+   ],
+   "B092.1.md": [
+    98860,
+    99261
+   ],
+   "B093.md": [
+    129876,
+    130278
+   ],
+   "B094.1.md": [
+    85043,
+    85723
+   ],
+   "B094.10.md": [
+    50823,
+    51225
+   ],
+   "B094.2.md": [
+    81266,
+    81861
+   ],
+   "B094.6.md": [
+    87147,
+    87549
+   ],
+   "B094.7.md": [
+    47788,
+    48190
+   ],
+   "B094.md": [
+    123882,
+    124594
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit 10 locked v12 (Hadi 04:25): unit-10.json, UNITS.md, 25 beat anchors (B094.3 left out: legacy citegate lines), B088.5-.7 new, 15 retired-id notes",
+  "enqueued_at": 1797154261.279843
+ },
+ {
+  "job_id": "TX-U10-LOCK",
+  "author": "ravi",
+  "files": [
+   "context/B087.md",
+   "jobs/ctx/11762.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "minted pending: Unit 10 locked lines to staging (Ravi TTS, ASR, pace, serial after 10204/11021/11236)",
+  "enqueued_at": 1797154268.1606379
+ },
+ {
+  "job_id": "UPDF-MATCH-U16",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/8604.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "superseded",
+  "what": "superseded by UNIT10-LOCK row 11752",
+  "enqueued_at": 1797154272.1619074
+ },
+ {
+  "job_id": "UPDF-MATCH-U17",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/8614.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "superseded",
+  "what": "superseded by UNIT10-LOCK row 11752",
+  "enqueued_at": 1797154274.6606727
+ },
+ {
+  "job_id": "UPDF-MATCH-U18",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/8624.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "superseded",
+  "what": "superseded by UNIT10-LOCK row 11752",
+  "enqueued_at": 1797154277.0508254
+ },
+ {
+  "job_id": "GAPCLOSE-1213-B",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6903.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "superseded",
+  "what": "superseded by UNIT10-LOCK row 11752",
+  "enqueued_at": 1797154282.1491668
+ },
+ {
+  "job_id": "GAPCLOSE-B092b-1343",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6986.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "superseded",
+  "what": "superseded by UNIT10-LOCK row 11752",
+  "enqueued_at": 1797154284.632506
+ },
+ {
+  "job_id": "GAPCLOSE-B093-1710-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/8260.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "superseded",
+  "what": "superseded by UNIT10-LOCK row 11752",
+  "enqueued_at": 1797154286.7427092
+ },
+ {
+  "job_id": "OBSERVE-NARR-LOAD-B029-B032-B035",
+  "author": "ravi",
+  "files": [
+   "context/B029.md",
+   "context/reports/OBSERVE-NARR-LOAD-B029-B032-B035.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B029.md": [
+    27678,
+    30383
+   ],
+   "OBSERVE-NARR-LOAD-B029-B032-B035.md": [
+    0,
+    669
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B029 ATTENTION finding: 4 sentences/2 ideas, PROPOSED keep, grep ATTENTION 0->2",
+  "enqueued_at": 1797154290.7313764
+ },
+ {
+  "job_id": "SYNC-MERGE-0432",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5449.md",
+   "jobs/ctx/6902.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0432",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/render/p07.proj.json",
+   "context/units/unit-11/TRANSCRIPT_v3.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "TRANSCRIPT_v3.md": [
+    0,
+    3462
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -29,7 +29,7 @@
   ],
   "low_hadi_words": true,
   "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
-  "maturity": "old 21-unit map boundary, NOT discussed with Hadi (renumbered unit-16→unit-12 by UNIT-ANCHOR-2303) | CTXREV-0213 row 10920: ALT ids are versions not beats (BEAT_IDS.md), moved to versions",
+  "maturity": "RETIRED tombstone UNIT10-LOCK row 11752 (2026-12-13 04:31 EST): beats re-cut into locked unit-10 (B087–B094.1) or retired there; kept so sync never resurrects it. Was: old 21-unit map boundary, NOT discussed with Hadi (renumbered unit-16→unit-12 by UNIT-ANCHOR-2303) | CTXREV-0213 row 10920: ALT ids are versions not beats (BEAT_IDS.md), moved to versions",
   "plan_ready": false,
   "json_writes": 0,
   "note": "post-B087 stretch: few dated Hadi words (Doc comments stop at B088); hold beats wait for his exact words; raw ARC material never goes to JSON",
@@ -39,5 +39,6 @@
   "versions": [
     "B087-ALT-a",
     "B087-ALT-b"
-  ]
+  ],
+  "retired": true
 }

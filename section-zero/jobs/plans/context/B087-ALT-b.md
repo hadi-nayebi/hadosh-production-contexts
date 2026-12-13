@@ -5,11 +5,15 @@ alt_of: B087
 fork_id: FORK-2
 plan_ready: no
 gaps_open: 0
-updated: "2026-12-12 23:47"
+updated: "2026-12-13 04:31"
 ---
 # B087-ALT-b — ALTERNATE BEAT (FORK-2, path b: Ness highway ride)
 
 OBSERVE / proposal only; never the scene JSON. Created by CTX-GRAPH-1613 (Hadi 2026-12-11 16:05: "different forks ... choose two options and go one way or another, then jump back and experience the other one").
+
+## UNIT (anchor)
+
+UNIT10-LOCK row 11752 2026-12-13 04:31: this beat id is NOT in Hadi's locked Unit 10 (units/unit-10/TRANSCRIPT_LOCKED.md, v12, locked 2026-12-13 04:25 EST). Its wording/visual below is pre-lock history only (old reverse-ness-highway / phrase / definition drafts); the ideas it held are carried by the locked beats listed in units/unit-10/unit-10.json or by Unit 11. Do not build it.
 
 ## FORK NOTE
 - where: B087 "Can a phrase take us there too?" (script narration) — the video can answer with a phrase walk or with the ness highway (arc LOCK 2026-12-11 00:33, src MEMORY.md arc + memory/2026-12-11.md)
