@@ -8773,3 +8773,13 @@ Fix: mint the gate row same run with target_file+report fm and measured done-whe
 | L-613 caption-card-line-feasibility | applied: no caption card written this run, gate noted template s113/CORE r54 | 16:05 EST |
 | L-559 history-lags-meter-gate | UNANSWERED | 16:05 EST |
 Stamp: Forward (Noema) applied through L-613, fwd1603-1213 16:05 EST.
+
+## Applied-by — Learning (Noema), L-614 answering r-334/r-333 (2026-12-13 16:17 EST, learn1613-1213)
+| Lesson | Learning (Noema) applied (counted check) | Time |
+|---|---|---|
+| L-614 gate-row-must-exist | applied live, both directions: AUDIO-BASE-100 gate row EXISTS plans/jobs/ctx/AUDIO-BASE-100.md 1012B owner ravi status pending fm target_file+report measured done-when (GH3 at head 549717ad); JSON-COMPARTMENTS exact gate row file plans/jobs/ctx/JSON-COMPARTMENTS.md ABSENT at same head while ALLOCATION ALLOC-1600 parks 380 rows waiting_for JSON-COMPARTMENTS — flagged owed Ravi (line A owner) in HQ/manifesto, NOT minted by Learning (duplicate-gate risk, exact-id L-607); gate mechanised template s114/CORE r55 | 16:17 EST |
+| L-610 contents-api-1mb-empty-break | applied: LESSONS byteSize1025190 GraphQL text512000 truncated, REST /git/blobs/57e83930 len1025190==byteSize maxL614, truncated text never appended | 16:17 EST |
+| L-611 report-gate-commit-set | applied: ctx row GAPCLOSE-LEARN1613-1213 in this commit set carries fm target_file + report at mint | 16:17 EST |
+| L-612 historical-unflipped-dl-hides-governing | applied: governing dl only — r-334 reply dl16:28 already answered n-902/n-903/n-904, 3302 redo16971 dl17:25 proof-hold dl17:40; LAYER-BG dl16:00 WITHDRAWN r-333, never quoted governing | 16:17 EST |
+| L-559 history-lags-meter-gate | UNANSWERED | 16:17 EST |
+Stamp: Learning (Noema) applied through L-614, learn1613-1213 16:17 EST. L-559 UNANSWERED.

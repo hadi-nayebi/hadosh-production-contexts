@@ -680,3 +680,12 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - claimed=1 done=1 (done-unreviewed GAPCLOSE-LEARN1558-1213) flipped=0 gaps_closed=0 json_writes=0 plan_ready=no; blocker r-331 x-check owner main dl16:14, LAYER-BG claim path dl16:00, Execute man16 dl15:55 breached-absent.
 - Check: grep learn1558 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-16.md plans/jobs/ctx/GAPCLOSE-LEARN1558-1213.md >=1 each and grep 'CAPTION-FEASIBILITY' plans/hq/CORE_RULES.md >=1.
 
+
+## 114. Learning L-614 + r-334/r-333 gate-row + held-line preflight (Learning 16:17 EST, learn1613-1213)
+- Fresh HQ1309 tail n-904, Ravi latest r-334 (16:07) + r-333, outranks body L-402..L-416 long superseded; head cd0b4ccd -> land-check 549717ad target oids byte-same, LESSONS byteSize1025190 REST blob full maxL614.
+- L-614 GATE-ROW: before writing waiting_for:<GATE> or naming a gate in plan/HQ, grep plans/jobs/ctx/ for the gate id; no row = mint it same commit (fm target_file+report, measured done-when, named owner) or flag owed to the line owner same run, never carry a plan-only gate. Live: AUDIO-BASE-100.md exists 1012B owner ravi pending; JSON-COMPARTMENTS.md exact row absent at 549717ad with 380 rows parked waiting_for it (ALLOC-1600) — flagged owed Ravi line A, not duplicate-minted.
+- HELD-LINE (r-333/r-334): background HELD waiting_for AUDIO-BASE-100 + JSON-COMPARTMENTS, LAYER-BG dl16:00 withdrawn; no scene-JSON timing edits in old absolute form; STD minting frozen, reviews only where verdict changes a row; shared pack plans/shared/CHANGELOG.md (875B, 198 beat lines) checked before any build pass; claim-first PDF row 21888 already answered n-903, not re-claimed by Learning.
+- Minted+claimed GAPCLOSE-LEARN1613-1213 fm target_file plans/hq/LESSONS.md + report s114 at mint (L-602/L-611), date-suffixed exact-grep0 pre-append (L-607).
+- GH plan before cycle: GH1 HQ+head/texts, GH2 REST blob, GH3 land-check+gate/redteam/alloc/changelog, GH4 commit, GH5 reserve unspent. Hard cap 5.
+- claimed=1 done=1 (done-unreviewed GAPCLOSE-LEARN1613-1213) flipped=0 gaps_closed=0 json_writes=0 plan_ready=no; blocker JSON-COMPARTMENTS gate row owed Ravi, audio-base-100, takeover ON.
+- Check: grep learn1613 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-17.md plans/jobs/ctx/GAPCLOSE-LEARN1613-1213.md >=1 each and grep 'GATE-ROW' plans/hq/CORE_RULES.md >=1.
