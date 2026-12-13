@@ -1,0 +1,28 @@
+# CTX-CLK-B102 main0405 review 2026-12-13 04:20 EST
+STATS claimed=1 flipped=0 gaps_closed=0 json_writes=0 status=pending
+CLAIMS see worker verdict below (unique claims, duplicates, producer-report stated per r-248)
+
+# w1977 review — row 1977 CTX-CLK-B102 (B102), worker main0405, local only
+
+Sources read: `src/r1977.txt` (25 lines), `src/B102.txt` (349 lines). No GitHub/HQ.
+
+## STATS
+- Job (r1977.txt:2-13,19): id CTX-CLK-B102, row 1977, beat B102, family CLK, status `pending`, attempts 0, `report:` empty, target `plans/context/B102.md`. Done-when (r1977.txt:19): `grep -c 'pass: CTX-CLK-B102' >= 3` rows under `## CLOCK` AND >=1 GAPS line closed/opened with src; objective also: -35 dB scan, -40 dB cross-check, film/live start/end + film-cut offsets, neighbours consistency.
+- Producer report? No separate report (r1977.txt:11 empty). Only producer notes r1977.txt:21,23,25: three patches, all `gaps_closed=0 close_line=0 plan_ready=no json_writes=0`, status kept pending (t-009: done-unreviewed only with closed gap line id). In-file counts agree: B102.txt:119-120 `sourced=9 gaps_closed=0 gaps_open=1`, B102.txt:136-137 `sourced=10 gaps_closed=0`.
+- `pass: CTX-CLK-B102` total in B102.txt: **25** (grep -c). By section: `## CLOCK / EVENTS` B102.txt:59-70 = **0** (its clock row :60 is pass CTX-CLK-B051-B109); exact heading `## CLOCK` = **absent** (CLOCK headings only :59, :108, :122, :123). Rows sit in three stacked patches: `### CTX-CLK-B102 clock pass` under `## PASSES (append)` :98-104 = 6; producer task0420mine :108-117 = 9; `## CLOCK patch row 1977 task0430mine` :122-134 = 10. So grep-count passes (25>=3) but **0 rows under a `## CLOCK` section** — placement half of done-when fails.
+- GAPS: sections `## GAPS (CTX-C-B102)` :80-84 (3 gap rows), `## GAPS (CTX-W-B102)` :217-219 (1), `## GAPS (REVIEW_1709)` :246-249 (2) — **0 with pass CTX-CLK-B102**. CLK gap rows exist only inside the clock patches: :104 (now CLOSED 2026-12-12 11:20 CTX-ASSET-B102, with src), :117 and :134 (opened OPEN, later annotated CLOSED by GAPCLOSE-1543, with src). Content satisfies ">=1 gap closed/opened with src"; placement under `## GAPS` does not.
+- Duplicates: no exact-duplicate CLK lines, but heavy semantic triplication across the three patches — voice bounds :99/:110/:126, segment span :100/:130, live offset undefined :103/:116/:133, method :109/:125, RMS bounds :111/:127, start rule :112/:128, final_clock delta :113/:131, neighbours :114+:115/:132, -40 dB/live gap :117/:134. ~25 rows carry ~10 unique claims. (File-wide exact dup lines: `CLOSE_LINE: 0` x3, plus 2 unrelated style-table rows x2.)
+
+## CLAIMS (5 unique, exact lines in B102.txt; arithmetic redone)
+1. Voice span — :99/:110/:126: cut voice 687.05-694.46, 694.46-687.05=7.41 s ✓. Corroborated in-file :60 (687.05-694.46). BUT cite `B102.md:59` (:99) is stale: :59 is the `## CLOCK / EVENTS` heading; the clock row is :60. External cite CLOCK.md:166 not in packet — unverifiable here.
+2. Segment span — :100/:130: 686.467-695.233 = 8.766 s; lead 687.05-686.467=0.583, tail 695.233-694.46=0.773, 0.583+7.41+0.773=8.766 ✓. Anchors in-file :63 (686.467) and :69 (695.233); cited `B102.md:62,68` are each off by one (62=table separator, 68=hold row).
+3. RMS bounds/start rule — :111/:127 + :112/:128: -35 dB onset 687.05 / offset 694.53, span 7.48 s, tail +0.07 past ASR end ✓; ASR-RMS start 686.72-687.05=-0.33, |0.33|>0.25 so RMS onset wins ✓. Corroborated :104 (-35 dBFS scan 687.05-694.53; -40 dBFS 687.03-694.53). CLOCK.md:166/94 not in packet.
+4. final_clock delta + neighbours — :113/:131: 691.067-687.05=+4.017≈+4.02, nearest-window only, numbering diverges after B068 ✓ arithmetic; :114/:115/:132: B099 end 666.88 → 20.17 s before, B105 start 713.38 → 18.92 s after ✓ arithmetic. Sources CLOCK.md:165-167 not in packet; :60 corroborates nearest-window/no cut_times only.
+5. Gap reconciliation (the closed gap) — :104: timeline "A" 0.37 = file start, speech 0.21-7.70 in file → 686.467+0.37+0.21=687.047≈687.05 and +7.70=694.537≈694.54 ✓; -40 dB cross-check 687.03-694.53 now on file, ASR end 694.46 ~0.07 early ✓. This closes the -40 dB half of :117/:134; live half correctly stays undefined-not-zero (:103/:116/:133, B102 not in live :16 ✓ cite exact). Note :101/:129 still call 686.837 "timeline speech A" — superseded by :104's file-start reconciliation, not corrected in place.
+
+Wrong/weak in sample: 0 arithmetic errors; 2 stale internal cites (claims 1-2, off-by-one); external CLOCK.md cites unverifiable from packet; 1 superseded wording (:101). Content is sound; structure is not.
+
+## VERDICT
+Flip pending -> done-unreviewed? **NO.**
+Why: done-when as written (r1977.txt:19) requires rows under `## CLOCK` and a GAPS line; B102.txt has no `## CLOCK` heading, 0 CLK rows under `## CLOCK / EVENTS` (:59-70), and 0 CLK gap rows under any `## GAPS` section — the 25 rows are triplicated across three producer patches (:98-104, :108-117, :122-134), and producers themselves report gaps_closed=0/close_line=0 with no report file (r1977.txt:11,21,23,25).
+Exact fix (one consolidation pass, no new measurement): (1) create a single `## CLOCK` section holding one deduped set of >=3 (keep the :125-134 set, 10 rows) and delete the duplicate CLK rows at :99-104 and :109-117; (2) fold in the -40 dB cross-check 687.03-694.53 and file-start reconciliation from :104, fix stale cites B102.md:59->60, 62->63, 67->68, 68->69, and correct :101 wording; (3) move/add one gap line under `## GAPS` with src recording the :104 closure (close_line = that line); (4) set producer counts to the deduped sourced count, gaps_closed=1, and fill `report:` in the job file. Then flip.
