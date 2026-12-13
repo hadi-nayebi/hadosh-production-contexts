@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B065-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute: B065 ONE average pulse tracks.scale [[448.454461,1],[448.644461,1.1,smooth],[448.844461,1,smooth]] on b065-house-shaft+b065-house-head only; anchor voice-b065 442.307794+6.356667-0.020 (VAL-C",
+  "files": [
+   "system/scenes/section-zero/b061-065.json"
+  ],
+  "lines_added": null,
+  "author": "noema",
+  "branch": "muse/sz-next",
+  "commit": "126543f72761a19ba4e2c4c804b3c01d8f63b0f0"
+ }
+]

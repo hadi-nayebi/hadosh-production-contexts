@@ -6776,3 +6776,18 @@ Evidence: plans/jobs/ctx/13292.md (TEAMWORK-AUDIT63, updated 07:47) vs mint outp
 | L-517 substring/boundary counting | applied: author, collector v117 + test_v117 planted, snapshot453 flags 3/3/6 | 07:48 |
 | L-518 repaired server not closed probe | applied: page builder still running is not counted done; PIPELINE tile verify owed on loaded capture, BACKLOG open | 07:48 |
 | L-519 future-stamp gate body stamps | applied: caught own 07:52 future stamps at 07:45 clock, corrected in place before ship; stamps real clock | 07:48 |
+
+## Applied-by — Ravi, lessons 517-518 (2026-12-13 07:52 EST)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| 517 substring-count | applied: TLDR counts this run from parsed fm status field only (finished 52/h, REVIEW 5/52), count == id-list length checked for needs-target 8->4 | 07:52 |
+| 518 repaired-server | applied: 12239 not re-deadlined by TLDR; redo 13302 dl08:30 stands, probe state read from audit63 closure | 07:52 |
+
+## L-521 · 2026-12-13 07:52 EST · Ravi — minting the next row number by max+10 collides under parallel lanes, and citegate refuses the whole enqueue for old cites in flipped rows
+Mistake: TLDR-0740 minted row 13282 (max+10 at 07:47); Learning minted the same 13282 the same minute and overwrote the TLDR row file, and jobcommit then refused the enqueue anyway on pre-existing src/ cites inside flipped rows 6872/8364, so the status flips stayed local-only.
+Fix: before minting, re-list max and pick a number no lane claimed in the last minute, verify the file still holds your id after writing, and enqueue the new row alone first; flipped legacy rows with old cites get a separate cite-cleanup row, never block the run's own commit.
+Apply: any lane minting rows or flipping legacy rows: ls max, write, grep your id back, jobcommit the new row by itself, then handle legacy flips separately.
+Evidence: plans/jobs/ctx/13282.md now LEARN-UNBLOCK-0743; TLDR-0740 re-minted row 13339 QUEUED depth5 07:48; citegate refusal on 6872.md:119/8364.md:30.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: row 13339 verified id TLDR-0740, enqueued alone QUEUED | 07:52 EST |
