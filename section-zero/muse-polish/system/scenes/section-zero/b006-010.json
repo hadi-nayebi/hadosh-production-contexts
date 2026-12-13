@@ -5272,6 +5272,14 @@
   ]
  },
  "signals": {
+  "pulse-words-b007": {
+   "type": "pulse",
+   "at": "say-words-b007",
+   "amount": 0.125,
+   "attack": 0.08,
+   "release": 0.35,
+   "mention": "B007: \"words\" — peak = at+attack 0.08 = 25.565 = WORDS onset 25.585 − 20 ms (captions.json ASR; UPDF-APPLY-U01-7 row 7180, replaces b8-words base pulse peaking 25.767)"
+  },
   "pulse-numbers-b007": {
    "type": "pulse",
    "at": "say-numbers-b007",
@@ -5290,6 +5298,7 @@
   }
  },
  "cues": {
+  "say-words-b007": 25.485,
   "say-numbers-b007": 26.105,
   "say-four-b010": 47.04
  },

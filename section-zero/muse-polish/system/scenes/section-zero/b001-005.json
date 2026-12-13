@@ -4668,7 +4668,16 @@
              "x": 356.1700000000001,
              "y": 640,
              "opacity": 0.7,
-             "scale": 0.98
+             "scale": {
+              "base": 0.98,
+              "add": [
+               {
+                "signal": "pulse-words-b007",
+                "out": "scale",
+                "gain": 1
+               }
+              ]
+             }
             },
             "children": [
              {
@@ -4732,20 +4741,16 @@
             "tracks": {
              "x": 350.5,
              "y": 584.0,
-             "scale": [
-              [
-               25.589976636,
-               1
-              ],
-              [
-               25.766674193,
-               1.125
-              ],
-              [
-               26.016670737,
-               1
+             "scale": {
+              "base": 1,
+              "add": [
+               {
+                "signal": "pulse-words-b007",
+                "out": "scale",
+                "gain": 1
+               }
               ]
-             ]
+             }
             },
             "asset": "words20"
            }
