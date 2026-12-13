@@ -2,7 +2,7 @@
   "unit_id": "unit-04",
   "title": "Third number (speed), the purpose problem, step inside the computer",
   "boundary": {
-    "starts": "B036 s2 'We need a third number\u2026' (after Unit 3 hinge 'You guessed it again.')",
+    "starts": "B036 s2 'We need a third number…' (after Unit 3 hinge 'You guessed it again.')",
     "ends": "B048 'Let's step inside the computer and look at our map another way.' (closing hinge)",
     "confirmed_by": "Hadi",
     "confirmed_at": "2026-12-12T20:45-05:00"
@@ -25,7 +25,8 @@
   "beat_count": 13,
   "transcript_status": "LOCKED by Hadi 2026-12-12T21:03-05:00; default frozen, polish ALT-only",
   "transcript_file": "TRANSCRIPT_LOCKED.md",
-  "supersedes": "unit-04.prev-21unit-map.json (old 21-unit map B031\u2013B035)",
+  "supersedes": "unit-04.prev-21unit-map.json (old 21-unit map B031–B035)",
   "plan_ready": false,
-  "json_writes": 0
+  "json_writes": 0,
+  "beat_file_owner_note": "B036s2 = owns B036.md (s1 hinge belongs to unit-03 end)"
 }

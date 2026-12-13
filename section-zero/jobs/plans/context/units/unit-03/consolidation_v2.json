@@ -2,8 +2,8 @@
  "unit": "unit-03",
  "version": "v2",
  "eta_final_est": "~v3, est. 2 h (estimate)",
- "eta_note": "open: fresh-check fixes, B035 + B035a takes (row 9221), collage pages, Noema cross-check",
- "cover_note": "Transcript LOCKED 20:28 · our player, staging 6bc68b44 · v2: frame rims, 21 regenerated · B035a motion PROPOSED",
+ "eta_note": "open: fresh-check fixes, B035 + B035.1 takes (row 9221), collage pages, Noema cross-check",
+ "cover_note": "Transcript LOCKED 20:28 · our player, staging 6bc68b44 · v2: frame rims, 21 regenerated · B035.1 motion PROPOSED",
  "items": [
   {
    "id": "frames",
@@ -31,14 +31,14 @@
    "label": "Every line: real spoken time + what moves",
    "weight": 15,
    "done": 0.85,
-   "evidence": "desc_v2.json (33 panels, moves/keepout 33/33, balloons <=2; REV-2213): ASR word times (381 words) per line; moves read from frames (moves_v1.json); B035 times are old-take times, B035a slot proposed (−0.15)"
+   "evidence": "desc_v2.json (33 panels, moves/keepout 33/33, balloons <=2; REV-2213): ASR word times (381 words) per line; moves read from frames (moves_v1.json); B035 times are old-take times, B035.1 slot proposed (−0.15)"
   },
   {
    "id": "clock",
    "label": "One clock (screen vs JSON times)",
    "weight": 10,
    "done": 0.8,
-   "evidence": "groundtruth/CLOCK_TABLE.md: clip windows vs ASR first word, leads 0–0.37 s; B035a shift +3 s not yet in the JSON"
+   "evidence": "groundtruth/CLOCK_TABLE.md: clip windows vs ASR first word, leads 0–0.37 s; B035.1 shift +3 s not yet in the JSON"
   },
   {
    "id": "comic",
@@ -79,8 +79,8 @@
  "score": 71.0,
  "left": [
   "fresh-check v2 fixes",
-  "B035 locked-wording take + B035a take (row 9221), +3 s shift, re-render P28–P31, re-run ASR",
-  "Hadi's call on B035a PROPOSED motion",
+  "B035 locked-wording take + B035.1 take (row 9221), +3 s shift, re-render P28–P31, re-run ASR",
+  "Hadi's call on B035.1 PROPOSED motion",
   "Prove later-fragment/asset shas against staging",
   "Noema cross-check",
   "Hadi's last 1%"

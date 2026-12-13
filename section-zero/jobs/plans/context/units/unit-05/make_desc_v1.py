@@ -17,7 +17,7 @@ MOVES = {
      "No photograph appears on \"Remember this photograph?\".", K_NONE),
  3: (SK + "the same black card held, nothing moves.", K_NONE),
  4: (SK + "the same black card held to the end of B049 (323.1 s).", K_NONE),
- 5: ("NOT BUILT: B049a (silent arrow lift) has no slot on staging; at its proposed moment (322.9 s) the film still shows the B049 black card.", K_NONE),
+ 5: ("NOT BUILT: B049.1 (silent arrow lift) has no slot on staging; at its proposed moment (322.9 s) the film still shows the B049 black card.", K_NONE),
  6: (SK + "cut to the dark computer void (soft navy haze, b050-void) with the B050 placeholder caption centred; no axis, arrows or "
      "speed lift on screen.", K_NONE),
  7: (SK + "void + caption held still through \"above the plane and sent others below it\" (329.7 s).", K_NONE),
@@ -27,14 +27,14 @@ MOVES = {
       "yellow origin glow at the centre; placeholder caption over the fan. Tips are fixed from here on.", K_FAN),
  11: ("Origin glow starts to drift up-left as the shared origin recedes in depth (spaces.b052 o052 keys from 336.58 s); "
        "shafts swing slightly, tips stay put.", K_FAN),
- 12: ("Recede continues: glow smaller and further up-left, shafts lean toward it. This IS the picture B052a narrates (tips kept, "
+ 12: ("Recede continues: glow smaller and further up-left, shafts lean toward it. This IS the picture B052.1 narrates (tips kept, "
        "arrows followed back), but on staging it plays under the old B052 take with no ~3 s hold.", K_FAN),
  13: ("Glow now well up-left of the arrow crossing, shrinking (b052-halo shrinks as the origin recedes).", K_FAN),
  14: ("End of the B052 recede (340.8 s): small glow far up-left, the fan's shafts now converge toward it. The camera stays head-on: "
        "there is no pull-back reveal of a far origin.", K_FAN),
  15: (SK + "black card for B053 (341.1-347.7 s): no side view, the turn to the side is not built.", K_NONE),
  16: ("BORROWED from B054 (349.0 s): side view, the 13 shafts run left-to-right almost together from a far origin at left; a row of pale "
-       "cyan wireframe boats scrolls left across the top. Only the 'straight lines from the distant origin' half of B053a exists.", K_BUNDLE),
+       "cyan wireframe boats scrolls left across the top. Only the 'straight lines from the distant origin' half of B053.1 exists.", K_BUNDLE),
  17: ("NOT BUILT: no curved arrows into a local origin anywhere on staging; the borrowed B054 side view (same frame as P16) is shown.", K_BUNDLE),
  18: ("BORROWED from B054 (349.6 s): back on the straight side view; the boat row keeps scrolling.", K_BUNDLE),
  19: ("B054 side view: 13 shafts travel together from the far left; arrowheads pulse 1.10x on \"arrowheads\" (JSON peak 347.01 s, "
@@ -56,19 +56,19 @@ PROPOSED = {
  'B048': ("(Unit 4 hinge) push into the computer: the room falls away to the void where the first photograph waits.", f"{SRC_W} §6"),
  'B049': ("The first photograph grows out of the void as a small card to full frame (the cut, 309-314 s); its tray arrows are redrawn as "
           "flat colourful arrows on the photo.", f"{SRC_W} §7; cutref cut_309/cut_314"),
- 'B049a': ("Silent ~2 s: the colourful arrows lift off the photo into the void, the photo fades, arrows stay flat (2D) - picture only, "
-           "no narration (Hadi 22:19).", f"{SRC_W} §7; TRANSCRIPT_LOCKED.md B049a; cutref cut_320"),
+ 'B049.1': ("Silent ~2 s: the colourful arrows lift off the photo into the void, the photo fades, arrows stay flat (2D) - picture only, "
+           "no narration (Hadi 22:19).", f"{SRC_W} §7; TRANSCRIPT_LOCKED.md B049.1; cutref cut_320"),
  'B050': ("Rotate the flat arrows into 3D; the speed axis grows and on \"above\"/\"below\" some tips rise and some sink; the second photo "
           "overlays and its background dissolves, arrows stay.", f"{SRC_W} §8; cutref cut_326"),
  'B051': ("Boats sit at their tips (small wire boats); a light passes tip-to-tip on \"differs from the next\", then stillness on "
           "\"what makes them all boats?\".", f"{SRC_W} §9; {SRC_A} ARC-5"),
  'B052': ("A faint fourth axis glints perpendicular to all three on \"one more direction\"; on \"In here, there is\" the void opens up "
           "(space breathes). Pays off Unit 4 B047.", f"{SRC_A} ARC-6; TRANSCRIPT_LOCKED.md B052"),
- 'B052a': ("\"Look closer.\" then ~3 s slow hold while the camera pulls back along the arrows (today's recede, slowed); tips stay "
+ 'B052.1': ("\"Look closer.\" then ~3 s slow hold while the camera pulls back along the arrows (today's recede, slowed); tips stay "
            "locked; the origin is revealed far, far back - a controlled climax.", f"Hadi 22:18/22:20 (TRANSCRIPT_v9/v11 headers); {SRC_W} §10; {SRC_R}"),
  'B053': ("Camera orbits to the side: long near-parallel shafts fill the frame, tips spread only a little at the far end (cut 340-346 s).",
           f"{SRC_R}; cutref cut_343/cut_346"),
- 'B053a': ("Two forms of the same arrows: straight from the distant origin (default), then a brief local view where they curve steeply "
+ 'B053.1': ("Two forms of the same arrows: straight from the distant origin (default), then a brief local view where they curve steeply "
            "into a nearby local origin ('flower bunch', exponential curves) and differ only at the tips; back to straight.",
            f"{SRC_W} §10 'exponential growth for the local angle'; {SRC_A} ARC-6; Hadi 22:19"),
  'B054': ("On \"On the tray\" a small memory inset of the tray photo with tips far apart; cut back to the side view travelling together "
@@ -88,6 +88,9 @@ beats = {}
 for p in P:
     p['moves'], p['keepout'] = MOVES[p['panel']]
     p['img'] = f"p{p['panel']:02d}.jpg"
+    if p['panel'] == 1:  # hinge: same moment as Unit 4 P18 -> reuse its tag keep-outs, free_below and occupancy frame
+        u4 = json.load(open(os.path.join(H, '..', 'unit-04', 'desc_v1.json')))['panels'][-1]
+        p['keepout'], p['free_below'], p['occ_path'] = u4['keepout'], u4['free_below'], os.path.join(H, '..', 'unit-04', 'groundtruth', 'v1', 'p10.jpg')
     p['words'] = sum(len(b.split()) for b in p['balloons'])
     b = beats.setdefault(p['beat'], {'t0': p['t0'], 't1': p['t1'], 'text': [], 'status': p['status']})
     if p['t0'] is not None:
@@ -99,7 +102,7 @@ for b, v in beats.items():
     v['proposed'], v['proposed_src'] = PROPOSED[b]
     v['noema_keepout'] = NK.get(b, '(hinge, not in her file)')
 # proposed slots for beats with no take (screen clock, before the new takes shift everything)
-SLOT = {'B049a': (322.6, 324.6), 'B052a': (340.5, 349.0), 'B053a': (348.0, 362.0)}
+SLOT = {'B049.1': (322.6, 324.6), 'B052.1': (340.5, 349.0), 'B053.1': (348.0, 362.0)}
 for b, (a, z) in SLOT.items(): beats[b]['proposed_slot'] = [a, z]
 for b, v in beats.items():
     v['win'] = [v['t0'], v['t1']] if v['t0'] is not None else None

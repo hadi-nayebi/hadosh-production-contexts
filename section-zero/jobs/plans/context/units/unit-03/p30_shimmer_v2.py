@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""P30 (B035a, NEW beat, motion PROPOSED, not in the video): the graded P28 panel (frame p30 = p28 = p27, max diff
+"""P30 (B035.1, NEW beat, motion PROPOSED, not in the video): the graded P28 panel (frame p30 = p28 = p27, max diff
 6/255) + a code-drawn faint warm shimmer rising straight up off the orange speedboat tag, no arrow/line/label
 (appendix item 1b). The tag is located from the p30 frame itself (orange pixels), never guessed.
 usage: p30_shimmer_v2.py <panels_dir>"""

@@ -1,38 +1,47 @@
 {
- "unit_id": "unit-03",
- "title": "2D: a second number becomes a direction",
- "beats": [
-  "B021",
-  "B022",
-  "B023",
-  "B024",
-  "B025",
-  "B026",
-  "B027",
-  "B028",
-  "B029",
-  "B030"
- ],
- "beat_count": 17,
- "boundary": {
-  "starts": "B021 s2 \"You can add one more number to every word.\" (after Unit 2 hinge \"You guessed it right.\")",
-  "ends": "B036 s1 \"You guessed it again.\" (closing hinge, belongs to Unit 3)",
-  "status": "LOCKED by Hadi 2026-12-12 20:28 EST"
- },
- "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
- "cut_range_s": "121.4–193.7",
- "talking_point": "two numbers = point on a plane; position becomes direction; alike in more than one way",
- "arc": "ARC-3",
- "sources": "B021.md camera track; VISION §10 Unit 3; B027/B030.md",
- "hold_beats": [],
- "low_hadi_words": false,
- "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
- "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
- "plan_ready": false,
- "json_writes": 0,
- "beats_full": "B021 s2 through B035, + B035a (new bridge), + B036 s1 hinge",
- "transcript_status": "LOCKED 2026-12-12 20:28 EST; file TRANSCRIPT_LOCKED.md; default frozen, polish only as ALT-ADD (row 9109 contrast line stays ALT)",
- "default_fixes_pending": [
-  "row 9221 B035 tightened + B035a bridge: staging narration + Ravi take + ASR + pace 4.8-5.4"
- ]
+  "unit_id": "unit-03",
+  "title": "2D: a second number becomes a direction",
+  "beats": [
+    "B021",
+    "B022",
+    "B023",
+    "B024",
+    "B025",
+    "B026",
+    "B027",
+    "B028",
+    "B029",
+    "B030",
+    "B031",
+    "B032",
+    "B033",
+    "B034",
+    "B035",
+    "B035a",
+    "B036s1"
+  ],
+  "beat_count": 17,
+  "boundary": {
+    "starts": "B021 s2 \"You can add one more number to every word.\" (after Unit 2 hinge \"You guessed it right.\")",
+    "ends": "B036 s1 \"You guessed it again.\" (closing hinge, belongs to Unit 3)",
+    "status": "LOCKED by Hadi 2026-12-12 20:28 EST"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "121.4–193.7",
+  "talking_point": "two numbers = point on a plane; position becomes direction; alike in more than one way",
+  "arc": "ARC-3",
+  "sources": "B021.md camera track; VISION §10 Unit 3; B027/B030.md",
+  "hold_beats": [],
+  "low_hadi_words": false,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0,
+  "beats_full": "B021 s2 through B035, + B035a (new bridge), + B036 s1 hinge",
+  "transcript_status": "LOCKED 2026-12-12 20:28 EST; file TRANSCRIPT_LOCKED.md; default frozen, polish only as ALT-ADD (row 9109 contrast line stays ALT)",
+  "default_fixes_pending": [
+    "row 9221 B035 tightened + B035a bridge: staging narration + Ravi take + ASR + pace 4.8-5.4"
+  ],
+  "beat_file_owner_note": "B021 = s2 onward (s1 hinge spoken at end of unit-02, file owned here); B036s1 = closing hinge only, B036.md owned by unit-04",
+  "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): beats list was B021–B030 only (old 21-unit map); B031–B035 + B035a + B036s1 had no unit"
 }

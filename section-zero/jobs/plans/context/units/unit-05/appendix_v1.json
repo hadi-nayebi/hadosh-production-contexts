@@ -1,0 +1,42 @@
+[
+ [
+  "Boundary",
+  "Unit 5 = hinge-in B048 \"Let's step inside the computer and look at our map another way.\" (Unit 4 last line) + B049 … B056 incl. new B049.1 (silent), B052.1, B053.1. Boundary confirmed by Hadi 21:15; transcript LOCKED 22:25 (v12, 11 beats). Unit 6 opens at B057."
+ ],
+ [
+  "Ground truth",
+  "Our staging player only: work/u04-staging/system copy of muse/sz-next head 92fbad7. b046-050 and b056-060 blob-exact to current staging; b051-055 lacks Noema's LAYER-B055-4 (e27f304, landed 21:30, boatness-ray pulse near 360.99 s, no local copy of blob 70e5a0e9); root differs only by 22e207d (clock documentation, picture unchanged). Frames by capture2 --only through tools/render_slot.sh. Not the old cut, not generated images."
+ ],
+ [
+  "Placeholder captions (nocap)",
+  "Every Unit 5 frame carries a white skeleton caption. For restyle input and balloon placement, the same frames were rendered from a scratch copy (work/u05-pdf/nocap) with only the skel-cap-b048…b056 caption nodes removed (b046-050 7→4 nodes, b051-055 25→20, b056-060 16→15); nothing else changed and nothing was staged. Panels with a caption on screen are tagged SKELETON on screen."
+ ],
+ [
+  "Clock",
+  "Screen seconds = staging scene JSON beat windows (B049 314.81 … B056 369.82) + ASR word times on the rendered mix (faster-whisper small.en, 312-372 s). CLOCK_TABLE.md lists both per beat."
+ ],
+ [
+  "Audio owed",
+  "Staging plays the PRE-LOCK takes. Changed lines in 9 beats are AUDIO OWED (row 9946); unchanged lines: \"Remember this photograph?\", both B050 sentences, \"This middle arrow is their average.\", \"Here in concept space… We'll call it boatness.\" New beats B049.1 (silent), B052.1, B053.1 and the two new B055 sentences have no take and no slot; their panels sit at proposed moments."
+ ],
+ [
+  "Under construction (Hadi 21:15)",
+  "Panels tagged NOT BUILT (P5 B049.1, P17 local-origin curves) show what the film shows at that moment. BORROWED (P16, P18) = the B054 side view shown for B053.1's straight-line half. B052.1 panels (P12-P14) show the B052 recede, which plays under the old B052 take."
+ ],
+ [
+  "Reuse",
+  "P10-P13 reuse the P14 comic (arrows pixel-identical, only the glow moves; each panel gets its own glow back from its own frame by the low-frequency grade). P17 = P16 frame. P1 = Unit 4 P10 comic (same moment). Documented in PROMPTS.md."
+ ],
+ [
+  "Beat ids",
+  "Hadi 23:08: original beat numbers never change; inserted beats use point numbers, letters mean alternate versions. New Unit 5 beats are B049.1 (silent arrow lift), B052.1 (\"Look closer.\" reveal), B053.1 (two forms of the same arrows); TRANSCRIPT_LOCKED.md v12 still names them B049a/B052a/B053a (alias map plans/context/BEAT_IDS.md)."
+ ],
+ [
+  "Noema credit",
+  "desc_noema_v1.json (Noema, 11 beats, 21:39 EST): her per-beat picture keep-outs are carried into the PROPOSED page and checked against our frames."
+ ],
+ [
+  "Sources for PROPOSED ideas",
+  "HADI_WALKTHROUGH_20261211-1352.md §6-12, HADI_ARC_20261211-1635.md ARC-5/6/7, Hadi 21:31-22:25 (TRANSCRIPT_v3…v12 headers), ChatGPT assets-intake/computer/reveal.py, cut reference frames (groundtruth/cutref, REFERENCE page only). None of the proposed motion is in the video."
+ ]
+]

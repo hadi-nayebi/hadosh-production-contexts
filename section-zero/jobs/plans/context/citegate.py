@@ -23,7 +23,7 @@ ROOTS = [HOME + '/workspace/section-zero', HOME + '/workspace/goals/section-zero
 SRCSRC = re.compile(r'(?<![\w/`.\-])src/[A-Za-z0-9_]')  # REV-2143: any bare src/<file> cite, incl. ', src/CLOCK.md' 2nd cites
 STAMP = re.compile(r'✅\s*CLOSED by\s+\S+\s*\((.*)\)')
 FILETOK = re.compile(r'([A-Za-z0-9_][A-Za-z0-9_.\-/]*\.(?:md|py|json|mp4|txt|csv|js|blend|wav|mp3|png|jpg|yaml|yml|html))')
-BEAT = re.compile(r'^B\d{3}[a-z]?\.md$')
+BEAT = re.compile(r'^B\d{3}(?:\.\d+)?[a-z]?\.md$')  # BEAT-IDS-2308: B094.10.md point ids
 OUTSIDE_WORDS = re.compile(r'hadi-chat|ARC-|timecode|\b\d{1,3}\.\d{1,2}\s*s\b|cut\s+\d|doc[-_ ]comment', re.I)
 _names = None
 

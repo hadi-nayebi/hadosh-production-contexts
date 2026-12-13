@@ -41,6 +41,18 @@ def tier_of(fam, jid, stage):
     return 'T4'
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+
+def _canon_beats(v):
+    """BEAT-IDS-2308: show old letter aliases as their point ids (B094j -> B094.10)."""
+    try:
+        import beatids
+        return beatids.ID_RX.sub(lambda m: beatids.canon(m.group(0)), v or '')
+    except ImportError:
+        return v
+
+
 def main():
     stamp = '--stamp' in sys.argv
     rows = []
@@ -61,7 +73,7 @@ def main():
             end = t.index('\n---', 3)
             t2 = t[:end] + f'\ntier: {tier}' + t[end:]
             open(f, 'w', encoding='utf-8').write(t2)
-        rows.append((tier, st, fm(t, 'owner'), fam, jid, fm(t, 'beat'), os.path.basename(f)[:-3]))
+        rows.append((tier, st, fm(t, 'owner'), fam, jid, _canon_beats(fm(t, 'beat')), os.path.basename(f)[:-3]))
     c = collections.Counter(r[0] for r in rows)
     byst = collections.Counter((r[0], r[1]) for r in rows)
     byown = collections.Counter((r[0], r[2]) for r in rows)

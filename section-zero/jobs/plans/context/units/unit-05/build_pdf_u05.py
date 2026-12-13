@@ -64,7 +64,7 @@ def _place_all(img, balloons, keepout, S, iw, ih, placed, ban):
     free = lambda x0, y0, x1, y1: S[y1, x1] - S[y0, x1] - S[y1, x0] + S[y0, x0] == 0
     for bi, text in enumerate(balloons):
         best = None
-        for B in (Lt.B_MAIN, 48, 46):
+        for B in SIZES:
             for mw in (0.62, 0.52, 0.44, 0.36, 0.30, 0.25, 0.21, 0.75, 0.88):
                 L = Lt.layout(text, mw * iw, B); w, h = int(L['w']), int(L['h'])
                 if w > 0.9 * iw: continue
@@ -100,7 +100,12 @@ def place_zones(img, balloons, keepout, frame_path, area_max=0.20, free_below=No
     else: raise SystemExit(f'no clear balloon spot for: {balloons[-1]}')
 
     area = sum(q[3]['w'] * q[3]['h'] for q in placed) / (iw * ih)
-    assert area <= area_max, f'balloon area {area:.0%} > {area_max:.0%}'
+    global SIZES
+    if area > area_max and SIZES[0] != 46:   # LETTERING_STANDARD smallest step (46 px) before giving up
+        SIZES = (46,); 
+        try: return place_zones(img, balloons, keepout, frame_path, area_max, free_below)
+        finally: SIZES = (Lt.B_MAIN, 48, 46)
+    if area > area_max: raise SystemExit(f'balloon area {area:.0%} > {area_max:.0%}')
     BOXES['_last'] = [q[2] for q in placed]
     for xx, yy, box, L in placed:
         Lt.draw(img, L, xx, yy)
@@ -108,7 +113,8 @@ def place_zones(img, balloons, keepout, frame_path, area_max=0.20, free_below=No
     log.append(f'area {area:.0%}, keep-outs + frame content clear')
     return log
 LETTERED, BOXES = {}, {}
-GT = lambda p: os.path.join(H, 'groundtruth', 'v1', 'nocap_p', f"p{p.get('occ_frame', p['panel']):02d}.jpg")  # occupancy = picture without the placeholder caption (the comic does not draw it)
+SIZES = (Lt.B_MAIN, 48, 46)
+GT = lambda p: p.get('occ_path') or os.path.join(H, 'groundtruth', 'v1', 'nocap_p', f"p{p.get('occ_frame', p['panel']):02d}.jpg")  # occupancy = picture without the placeholder caption (the comic does not draw it)
 def panel_at(pg, d, p, x, yv):
     im = Image.open(os.path.join(fr, p['img'])).convert('RGB').resize((pw, ph))
     base = im.copy(); tries = [p['balloons']]
@@ -147,7 +153,7 @@ def draw_timeline(d, ty):
         d.polygon([(X(p['frame_t']), rows['panels']), (X(p['frame_t']) - 12, rows['panels'] + 26), (X(p['frame_t']) + 12, rows['panels'] + 26)], fill=INK)
         d.text((X(p['frame_t']) - 12, rows['panels'] + 32 + (p['panel'] % 2) * 34), str(p['panel']), font=fnt(26, True), fill=INK)
     for t in (314.81, 369.82): d.line([X(t), ty + 95, X(t), ty + 470], fill=RED, width=6)
-    d.text((x0, ty + 540), 'Red lines: Unit 5 window on staging 314.81–369.82 s (B049 start … B056 end). Pink = AUDIO OWED (pre-lock take). B049a / B052a / B053a and the two new B055 sentences have no slot yet (panels 5, 12-14, 16-18, 24-25 sit at proposed moments). Black cards: B049, B051, B053.', font=fnt(30), fill=GREY)
+    d.text((x0, ty + 540), 'Red lines: Unit 5 window on staging 314.81–369.82 s (B049 start … B056 end). Pink = AUDIO OWED (pre-lock take). B049.1 / B052.1 / B053.1 and the two new B055 sentences have no slot yet (panels 5, 12-14, 16-18, 24-25 sit at proposed moments). Black cards: B049, B051, B053.', font=fnt(30), fill=GREY)
 top = 120 + (HH - 120 - 2 * (ph + strip) - gut) // 2 - 60
 npg = math.ceil(len(P) / 4); tl_done = False
 for s in range(0, len(P), 4):
@@ -159,8 +165,8 @@ for s in range(0, len(P), 4):
 # uncropped 16:9 frames; balloons = the same code-placed lettering as the 2x2 pages, scaled with the panel)
 CM, CG, CT = 118, 26, 150; UW = W - 2 * CM
 CB = round((2 * (UW - CG) + CG * 16 / 9) / 3); CBH = round(CB * 9 / 16); CS = UW - CG - CB; CSH = round(CS * 9 / 16)
-CPAGES = [('B048-B050 · remember this photograph (skeleton)', [1, 2, 6], 1), ('B052-B052a · look closer', [10, 12, 14], 14),
-          ('B053a-B054 · from the side', [16, 19, 20], 19), ('B055-B056 · boatness, look back', [21, 26, 27], 27)]
+CPAGES = [('B048-B050 · remember this photograph (skeleton)', [1, 2, 6], 1), ('B052-B052.1 · look closer', [10, 12, 14], 14),
+          ('B053.1-B054 · from the side', [16, 19, 20], 19), ('B055-B056 · boatness, look back', [21, 26, 27], 27)]
 def clayout(ns, big, k):
     rest = [n for n in ns if n != big]; left = k % 2 == 0
     bx = CM if left else CM + CS + CG; sx = CM + CB + CG if left else CM

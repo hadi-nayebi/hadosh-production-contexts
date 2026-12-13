@@ -19,6 +19,6 @@ Evidence = frames from OUR player on the staging scene (groundtruth/v1/pNN.jpg, 
 1. **Questions on a still picture** — 146–151 s (P7=P8), 179–185 s (P14=P15), 230–243 s (P26–P28): the frames are near-identical through whole questions. Seed: pulse the named object when it's mentioned (Hadi 12-10 rule).
 2. **The key contrast is weak** — 214–220 s (P22–P23): "the canoe and the hovercraft… almost opposite ways" plays a single green bar canoe→hovercraft, small next to the fan. Seed: dim every other line and put the two arrowheads in matching colours.
 3. **Audio owed (B035)** — 237–249 s (P28–P29): the video still plays the old take ("Where could we show that difference on this map? … Its size or its history changes."). The locked wording is lettered. Row 9221.
-4. **B035a has no audio, no slot, no motion** — after 249.8 s (P30): B036 audio starts at 250.27 s, so the take needs ~+3 s inserted. Motion is PROPOSED only (appendix 1).
+4. **B035.1 has no audio, no slot, no motion** — after 249.8 s (P30): B036 audio starts at 250.27 s, so the take needs ~+3 s inserted. Motion is PROPOSED only (appendix 1).
 5. **Hard look change at the hinge** — 250.2 s (P31): the tag fan jumps to a new speedboat/houseboat chip tray with "[6, 2]" during B036's camera drop. Check it reads as the same map.
 6. **Placeholder voice** — B027 167.8–178.0 s and B030 196.0–204.6 s still play Ravi v3 placeholder takes in the mixed voice. ASR hears "Its larger" in B029. Check by ear at the clone swap.

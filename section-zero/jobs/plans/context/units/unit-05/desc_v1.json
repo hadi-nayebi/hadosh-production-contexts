@@ -21,13 +21,99 @@
    "moves": "Hinge-in (Unit 4's last frame): the 13-ray flower still stands over the tray in the warm room, houseboat + cutter pair green, white placeholder caption over the middle. No push into the computer: the next frame of the film (315.0 s) is black.",
    "keepout": [
     [
-     0.0,
-     0.0,
+     0.20500000000000002,
+     -0.02,
+     0.42000000000000004,
+     0.12000000000000001
+    ],
+    [
+     0.05499999999999999,
+     0.05,
+     0.255,
+     0.18
+    ],
+    [
+     0.355,
+     0.05,
+     0.5750000000000001,
+     0.18
+    ],
+    [
+     0.485,
+     0.15000000000000002,
+     0.635,
+     0.27
+    ],
+    [
+     0.595,
+     0.14,
+     0.775,
+     0.26
+    ],
+    [
+     0.53,
+     0.25,
+     0.72,
+     0.37
+    ],
+    [
+     0.625,
+     0.33999999999999997,
      0.8,
+     0.46
+    ],
+    [
+     0.655,
+     0.43,
+     0.8300000000000001,
+     0.55
+    ],
+    [
+     0.195,
+     0.36,
+     0.35000000000000003,
+     0.48000000000000004
+    ],
+    [
+     0.26,
+     0.44999999999999996,
+     0.41000000000000003,
+     0.5700000000000001
+    ],
+    [
+     0.23500000000000001,
+     0.5599999999999999,
+     0.405,
+     0.68
+    ],
+    [
+     0.16,
+     0.63,
+     0.38,
+     0.75
+    ],
+    [
+     0.31,
+     0.64,
+     0.46,
+     0.76
+    ],
+    [
+     0.2,
+     0.08,
+     0.62,
+     0.58
+    ],
+    [
+     0.15,
+     0.62,
+     0.5,
      0.8
     ]
    ],
    "img": "p01.jpg",
+   "free_below": 0.8,
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/../unit-04/groundtruth/v1/p10.jpg",
    "words": 12
   },
   {
@@ -95,7 +181,7 @@
   },
   {
    "panel": 5,
-   "beat": "B049a",
+   "beat": "B049.1",
    "balloons": [],
    "balloon_text": [],
    "note": "NEW (no take, no slot on staging): silent beat, arrows lift out of the photograph in the picture only; proposed slot right after B049 (staging gap 322.1-323.4 s)",
@@ -105,7 +191,7 @@
    "frame_t": 322.9,
    "frame": 9687,
    "audio_owed": true,
-   "moves": "NOT BUILT: B049a (silent arrow lift) has no slot on staging; at its proposed moment (322.9 s) the film still shows the B049 black card.",
+   "moves": "NOT BUILT: B049.1 (silent arrow lift) has no slot on staging; at its proposed moment (322.9 s) the film still shows the B049 black card.",
    "keepout": [],
    "img": "p05.jpg",
    "words": 0
@@ -256,21 +342,21 @@
   },
   {
    "panel": 12,
-   "beat": "B052a",
+   "beat": "B052.1",
    "balloons": [
     "Look closer."
    ],
    "balloon_text": [
     "Look closer."
    ],
-   "note": "NEW (no take, no slot on staging): reveal opens; ~3 s slow hold. Picture = the staging B052 recede (tips fixed, origin moves back), which is what B052a narrates",
+   "note": "NEW (no take, no slot on staging): reveal opens; ~3 s slow hold. Picture = the staging B052 recede (tips fixed, origin moves back), which is what B052.1 narrates",
    "t0": null,
    "t1": null,
    "status": "built (at B052 time)",
    "frame_t": 339.0,
    "frame": 10170,
    "audio_owed": true,
-   "moves": "Recede continues: glow smaller and further up-left, shafts lean toward it. This IS the picture B052a narrates (tips kept, arrows followed back), but on staging it plays under the old B052 take with no ~3 s hold.",
+   "moves": "Recede continues: glow smaller and further up-left, shafts lean toward it. This IS the picture B052.1 narrates (tips kept, arrows followed back), but on staging it plays under the old B052 take with no ~3 s hold.",
    "keepout": [
     [
      0.3,
@@ -284,7 +370,7 @@
   },
   {
    "panel": 13,
-   "beat": "B052a",
+   "beat": "B052.1",
    "balloons": [
     "Keep the tips where they are, and follow the arrows back."
    ],
@@ -312,7 +398,7 @@
   },
   {
    "panel": 14,
-   "beat": "B052a",
+   "beat": "B052.1",
    "balloons": [
     "They don't start here.",
     "Their origin is much, much farther away."
@@ -363,7 +449,7 @@
   },
   {
    "panel": 16,
-   "beat": "B053a",
+   "beat": "B053.1",
    "balloons": [
     "There are two ways to draw these arrows.",
     "As straight lines from the distant origin."
@@ -379,7 +465,7 @@
    "frame_t": 349.0,
    "frame": 10470,
    "audio_owed": true,
-   "moves": "BORROWED from B054 (349.0 s): side view, the 13 shafts run left-to-right almost together from a far origin at left; a row of pale cyan wireframe boats scrolls left across the top. Only the 'straight lines from the distant origin' half of B053a exists.",
+   "moves": "BORROWED from B054 (349.0 s): side view, the 13 shafts run left-to-right almost together from a far origin at left; a row of pale cyan wireframe boats scrolls left across the top. Only the 'straight lines from the distant origin' half of B053.1 exists.",
    "keepout": [
     [
      0.0,
@@ -399,7 +485,7 @@
   },
   {
    "panel": 17,
-   "beat": "B053a",
+   "beat": "B053.1",
    "balloons": [
     "Or curving in toward a local origin, the one every three-dimensional view needs, where they differ only at their tips."
    ],
@@ -433,7 +519,7 @@
   },
   {
    "panel": 18,
-   "beat": "B053a",
+   "beat": "B053.1",
    "balloons": [
     "We'll stay with the straight lines, and bring the local view back when we need it."
    ],
@@ -732,15 +818,15 @@
     322.58
    ]
   },
-  "B049a": {
+  "B049.1": {
    "t0": null,
    "t1": null,
    "text": "(silent: picture only)",
    "status": "not built",
    "audio_owed": true,
    "proposed": "Silent ~2 s: the colourful arrows lift off the photo into the void, the photo fades, arrows stay flat (2D) - picture only, no narration (Hadi 22:19).",
-   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §7; TRANSCRIPT_LOCKED.md B049a; cutref cut_320",
-   "noema_keepout": "Silent beat: no narration, no new label, no speed/third axis yet.",
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §7; TRANSCRIPT_LOCKED.md B049.1; cutref cut_320",
+   "noema_keepout": "(hinge, not in her file)",
    "proposed_slot": [
     322.6,
     324.6
@@ -789,7 +875,7 @@
     340.5
    ]
   },
-  "B052a": {
+  "B052.1": {
    "t0": null,
    "t1": null,
    "text": "Look closer. Keep the tips where they are, and follow the arrows back. They don't start here. Their origin is much, much farther away.",
@@ -797,7 +883,7 @@
    "audio_owed": true,
    "proposed": "\"Look closer.\" then ~3 s slow hold while the camera pulls back along the arrows (today's recede, slowed); tips stay locked; the origin is revealed far, far back - a controlled climax.",
    "proposed_src": "Hadi 22:18/22:20 (TRANSCRIPT_v9/v11 headers); HADI_WALKTHROUGH_20261211-1352.md §10; ~/workspace/section-zero/assets-intake/computer/reveal.py + review-cut-2e35928.mp4 309-352 s (groundtruth/cutref)",
-   "noema_keepout": "Reveal only; no boatness/concept-space naming yet, tips do not move.",
+   "noema_keepout": "(hinge, not in her file)",
    "proposed_slot": [
     340.5,
     349.0
@@ -818,7 +904,7 @@
     347.38
    ]
   },
-  "B053a": {
+  "B053.1": {
    "t0": null,
    "t1": null,
    "text": "There are two ways to draw these arrows. As straight lines from the distant origin. Or curving in toward a local origin, the one every three-dimensional view needs, where they differ only at their tips. We'll stay with the straight lines, and bring the local view back when we need it.",
@@ -826,7 +912,7 @@
    "audio_owed": true,
    "proposed": "Two forms of the same arrows: straight from the distant origin (default), then a brief local view where they curve steeply into a nearby local origin ('flower bunch', exponential curves) and differ only at the tips; back to straight.",
    "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §10 'exponential growth for the local angle'; HADI_ARC_20261211-1635.md ARC-6; Hadi 22:19",
-   "noema_keepout": "No new arrows added; locked wording only, no labels beyond the two-ways comparison.",
+   "noema_keepout": "(hinge, not in her file)",
    "proposed_slot": [
     348.0,
     362.0

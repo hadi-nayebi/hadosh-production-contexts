@@ -26,7 +26,7 @@ d.text((mar + 60, 425), C['cover_note'], font=fnt(36, True), fill=(30, 110, 50))
 bx0, bx1 = mar + 1900, W - mar - 60
 d.rounded_rectangle([bx0, 190, bx1, 290], 30, fill=(230, 225, 210)); d.rounded_rectangle([bx0, 190, bx0 + int((bx1 - bx0) * score / 100), 290], 30, fill=(214, 160, 40))
 d.text((bx0, 315), 'AUDIO OWED: B035 locked wording (old take plays)', font=fnt(36, True), fill=RED)
-d.text((bx0, 360), 'and B035a (no take yet) — row 9221', font=fnt(36, True), fill=RED)
+d.text((bx0, 360), 'and B035.1 (no take yet) — row 9221', font=fnt(36, True), fill=RED)
 y = 570; d.text((mar, y), 'Checklist (weights add to 100)', font=fnt(54, True), fill=INK); y += 85
 for k, it in enumerate(C['items']):
     cx = mar + (k % 2) * (W // 2 - mar // 2); cy = y + (k // 2) * 78; m = mark(it['done'])
@@ -40,7 +40,7 @@ for c in C['left']:
     yy += 8
 tx = W // 2 + 20; d.text((tx, y + 30), 'Transcript — LOCKED by Hadi 20:28 (screen s)', font=fnt(44, True), fill=INK); yy = y + 95
 for b, v in D['beats'].items():
-    owed = b in ('B035', 'B035a')
+    owed = b in ('B035', 'B035.1')
     txt = v['text'] + ('  [AUDIO OWED]' if owed else '') + ('  (s1 hinge)' if b == 'B036' else '')
     s = f"{v['t0']:6.1f}  {b}  {txt}"
     for i, l in enumerate(textwrap.wrap(s, 88)): d.text((tx + (0 if i == 0 else 40), yy), l, font=fnt(26), fill=RED if owed else (40, 40, 40)); yy += 31
@@ -66,16 +66,16 @@ def draw_timeline(d, ty):
     for i, (b, v) in enumerate(D['beats'].items()):
         if b == 'B036': continue
         a, z = v['win']
-        d.rectangle([X(a), rows['beats'], X(z), rows['beats'] + 80], fill=(250, 210, 210) if b == 'B035a' else pal[i % 2], outline=(150, 150, 150), width=2)
+        d.rectangle([X(a), rows['beats'], X(z), rows['beats'] + 80], fill=(250, 210, 210) if b == 'B035.1' else pal[i % 2], outline=(150, 150, 150), width=2)
         d.text((X(a) + 4, rows['beats'] + 22), b[1:], font=fnt(26, True), fill=INK)
-        if b != 'B035a': d.rectangle([X(a), rows['speech'], X(z), rows['speech'] + 60], fill=(120, 150, 110))
+        if b != 'B035.1': d.rectangle([X(a), rows['speech'], X(z), rows['speech'] + 60], fill=(120, 150, 110))
         else: d.rectangle([X(a), rows['speech'], X(z), rows['speech'] + 60], outline=RED, width=6)
     for p in P:
         d.polygon([(X(p['frame_t']), rows['panels']), (X(p['frame_t']) - 12, rows['panels'] + 26), (X(p['frame_t']) + 12, rows['panels'] + 26)], fill=INK)
         d.text((X(p['frame_t']) - 12, rows['panels'] + 32 + (int(str(p['panel']).rstrip('a')) % 2) * 34), str(p['panel']), font=fnt(26, True), fill=INK)
     for t in (124.26, 251.08):
         d.line([X(t), ty + 95, X(t), ty + 470], fill=RED, width=6)
-    d.text((x0, ty + 540), 'Red lines: unit starts 124.3 s (after "You guessed it right.") · ends ~251.1 s today; once the B035a take lands everything after B035 shifts ~+3 s. Pink box = B035a slot (proposed).', font=fnt(32), fill=GREY)
+    d.text((x0, ty + 540), 'Red lines: unit starts 124.3 s (after "You guessed it right.") · ends ~251.1 s today; once the B035.1 take lands everything after B035 shifts ~+3 s. Pink box = B035.1 slot (proposed).', font=fnt(32), fill=GREY)
 top = 120 + (HH - 120 - 2 * (ph + strip) - gut) // 2 - 60
 npg = math.ceil(len(P) / 4); tl_done = False
 for s in range(0, len(P), 4):
@@ -111,7 +111,7 @@ for l in sw:
         items.append((f"{'PROTECT' if 'lands' in sec else 'WEAK'} {n}. {h}", b))
 textpage('Strengths & weaknesses (seed for A/B later; default unchanged)', items)
 A = json.load(open(os.path.join(H, 'appendix_v2.json')))
-textpage('Appendix: B035a proposal, ALT, boundary, sources, clock, score', [(a[0], a[1]) for a in A] +
+textpage('Appendix: B035.1 proposal, ALT, boundary, sources, clock, score', [(a[0], a[1]) for a in A] +
          [("Score", '; '.join(f"{mark(i['done'])} {i['label']} {i['weight'] * i['done']:.0f}/{i['weight']} ({i['evidence']})" for i in C['items']) + f". Total {score:.0f}%.")])
 pages[0].save(out, save_all=True, append_images=pages[1:], resolution=300)
 print('\n'.join(LOG)); print(len(pages), 'pages', f'score {score:.0f}')

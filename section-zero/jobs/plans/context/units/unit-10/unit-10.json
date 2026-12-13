@@ -1,26 +1,29 @@
 {
   "unit_id": "unit-10",
-  "title": "The step points to house",
+  "title": "Reading the house map: directions everywhere → concept space",
   "beats": [
-    "B063",
-    "B064",
-    "B065"
+    "B076",
+    "B077",
+    "B078",
+    "B079"
   ],
-  "beat_count": 3,
+  "beat_count": 4,
   "boundary": {
-    "starts": "B063 camera turns, boat bundle flattens; step copy slides to origin (B063)",
-    "ends": "B065 camera pushes along the house arrow, fan swings at the tip (B065 cut 429-431)",
-    "excludes": "B062 and earlier = unit-09; B066 onward = unit-11"
+    "starts": "B076 house map again (cabin vs manor)",
+    "ends": "B079 held fan of labelled directions, no camera move (B079a cut 509.5-511.5)",
+    "excludes": "B075a and earlier = old unit-12; B079a onward = old unit-14"
   },
   "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
-  "cut_range_s": "414.2–434.5",
-  "talking_point": "copy the little step to the common origin; it grows toward the idea of a house",
-  "arc": "ARC-8→9",
-  "sources": "HADI_WALKTHROUGH §14; B063/B065.md",
+  "cut_range_s": "CLK by narration (ChatGPT numbering diverges after B068)",
+  "talking_point": "materials, size, age, location, speed have directions; \"this is our concept space\" (Doc 05:22Z)",
+  "arc": "ARC-9→10",
+  "sources": "B076-B079.md; Doc 2026-12-07T05:22Z",
   "hold_beats": [],
   "low_hadi_words": false,
   "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
-  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "maturity": "old 21-unit map boundary, NOT discussed with Hadi (renumbered unit-13→unit-10 by UNIT-ANCHOR-2303)",
   "plan_ready": false,
-  "json_writes": 0
+  "json_writes": 0,
+  "prev_unit_id_21map": "unit-13",
+  "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-13; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5"
 }

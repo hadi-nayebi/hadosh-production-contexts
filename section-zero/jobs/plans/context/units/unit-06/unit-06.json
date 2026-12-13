@@ -1,31 +1,36 @@
 {
   "unit_id": "unit-06",
-  "title": "Houseboat vs cutter: purpose needs a fourth number",
+  "title": "Three at a time: the purpose view",
   "beats": [
-    "B041",
-    "B042",
-    "B043",
-    "B044",
-    "B045",
-    "B046",
-    "B047",
-    "B048"
+    "B057",
+    "B058",
+    "B059",
+    "B060",
+    "B060-ALT-a",
+    "B060-ALT-b",
+    "B061",
+    "B062"
   ],
   "beat_count": 8,
   "boundary": {
-    "starts": "B041 camera fixed, settled flower pose (B045 visual[0])",
-    "ends": "B048 one rightward camera turn into the CRT glass (B048, cut 301.07)",
-    "excludes": "B040 and earlier = unit-05; B049 onward = unit-07"
+    "starts": "B057 'Our workshop map had a limit.' (after Unit 5 hinge B056)",
+    "ends": "B062 houseboat step from the boatness tip isolated",
+    "excludes": "B056 and earlier = unit-05 (LOCKED); B063 onward = unit-07"
   },
   "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
-  "cut_range_s": "267.7–307.9",
-  "talking_point": "two similar arrows; purpose has no room left; step inside the computer",
-  "arc": "ARC-4→5",
-  "sources": "HADI_WALKTHROUGH §5-6; B045.md; B048.md camera path",
-  "hold_beats": [],
+  "cut_range_s": "362.9–414.2",
+  "talking_point": "workshop limit of three; many properties, choose three (slot machine) → land on PURPOSE; FORK-1 purpose/motion view",
+  "arc": "ARC-8",
+  "sources": "HADI_WALKTHROUGH §12-13; B056.md; B060-ALT-a/b.md",
+  "hold_beats": [
+    "B060-ALT-a",
+    "B060-ALT-b"
+  ],
   "low_hadi_words": false,
   "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
-  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "maturity": "PROPOSED to Hadi 2026-12-12 23:05 EST (B057–B062, 6 beats) — awaiting his confirmation",
   "plan_ready": false,
-  "json_writes": 0
+  "json_writes": 0,
+  "prev_unit_id_21map": "unit-09",
+  "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-09; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5"
 }

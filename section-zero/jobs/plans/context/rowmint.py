@@ -8,7 +8,17 @@ Prints the row number. Exit 6 if readback id != requested (overwrite race)."""
 import os, sys, glob, re, datetime
 from zoneinfo import ZoneInfo
 OWNER_OFFSET = {"ravi": 0, "noema": 5}  # TLDR-1607: both lanes minted max+10 -> rows 7553/7563 overwritten
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+
 def mint(id_, fam, beat, owner, status="claimed", d=None, buffer=10):
+    try:  # BEAT-IDS-2308: new work never writes an old letter alias (B094j -> B094.10)
+        import beatids
+        nb = beatids.canon(beat)
+        if nb != beat:
+            print(f'rowmint: beat {beat} is an old alias -> {nb} (plans/context/BEAT_IDS.md)', file=sys.stderr); beat = nb
+    except ImportError:
+        pass
     buffer = buffer + OWNER_OFFSET.get(owner, 7)
     d = d or os.path.expanduser("~/workspace/section-zero/polish/plans/jobs/ctx")
     # Duplicate-id gate (CTXREV-1944-1212): HHMM ids repeat daily; row 2660

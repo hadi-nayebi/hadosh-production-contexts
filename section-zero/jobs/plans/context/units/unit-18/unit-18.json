@@ -1,30 +1,28 @@
 {
   "unit_id": "unit-18",
-  "title": "Reverse ness highway",
+  "title": "Attention, prediction, birth of transformers, teaser",
   "beats": [
-    "B094e",
-    "B094f",
-    "B094g",
-    "B094h",
-    "B094i",
-    "B094j"
+    "B108",
+    "B109"
   ],
-  "beat_count": 6,
+  "beat_count": 2,
   "boundary": {
-    "starts": "B094e camera leaves the category ball for the boat/boatness tip (B094d→B094e handoff)",
-    "ends": "B094j every ness arrow points one far way: the quality of being (B094j)",
-    "excludes": "B094d and earlier = unit-17; B095 onward = unit-19"
+    "starts": "B108 continues inside the computer (no cut picture: cut ends at B107)",
+    "ends": "B109 Section One teaser",
+    "excludes": "B107-ALT-b and earlier = old unit-20"
   },
   "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
-  "cut_range_s": "CLK by narration (ChatGPT numbering diverges after B068)",
-  "talking_point": "boat+ness → houseness → things people make → inventions → newness → -ness; camera eases, never stops",
-  "arc": "ARC-14",
-  "sources": "HADI_ARC ARC-14; MEMORY ness highway; B094e-B094j.md",
+  "cut_range_s": "not in cut (cut ends B107)",
+  "talking_point": "attention space adjusts each word's direction; deeper passes; prediction; \"birth of transformers\"; teaser — split into callback/attention/prediction/close units when B107a-b, B108a-d, B109a-f are built",
+  "arc": "ARC-17..22",
+  "sources": "END 17:29; ENDING_MAP_PROPOSAL.md; B108/B109.md",
   "hold_beats": [],
   "low_hadi_words": true,
   "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
-  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "maturity": "old 21-unit map boundary, NOT discussed with Hadi (renumbered unit-21→unit-18 by UNIT-ANCHOR-2303)",
   "plan_ready": false,
   "json_writes": 0,
-  "note": "post-B087 stretch: few dated Hadi words (Doc comments stop at B088); hold beats wait for his exact words; raw ARC material never goes to JSON"
+  "note": "post-B087 stretch: few dated Hadi words (Doc comments stop at B088); hold beats wait for his exact words; raw ARC material never goes to JSON",
+  "prev_unit_id_21map": "unit-21",
+  "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-21; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5"
 }

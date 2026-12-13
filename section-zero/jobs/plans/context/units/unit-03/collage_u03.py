@@ -38,7 +38,7 @@ def pages(P, fr, newp, header, fnt, LOG, Lt):
             try: C1.tag(im, n, fnt, keep, p, av)
             except SystemExit: C1.tag(im, n, fnt, keep, None, av); LOG.append(f'collage P{n}: short tag (number only, times on 2x2 page)')
             if p.get('audio_owed'):
-                dd = ImageDraw.Draw(im); f = fnt(30 if w > 2000 else 24, True); t = ('B035a NEW · audio owed · motion PROPOSED (row 9221)' if p['beat'] == 'B035a' else 'line LOCKED · audio owed (row 9221)')
+                dd = ImageDraw.Draw(im); f = fnt(30 if w > 2000 else 24, True); t = ('B035.1 NEW · audio owed · motion PROPOSED (row 9221)' if p['beat'] == 'B035.1' else 'line LOCKED · audio owed (row 9221)')
                 tw = dd.textlength(t, font=f); dd.rounded_rectangle([w - tw - 50, h - 70, w - 14, h - 18], 10, fill=(255, 236, 200), outline=(190, 60, 30), width=4)
                 dd.text((w - tw - 32, h - 64), t, font=f, fill=(150, 40, 20))
             pg.paste(im, (x, y)); d.rectangle([x, y, x + w, y + h], outline=INK, width=6)

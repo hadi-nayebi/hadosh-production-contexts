@@ -1,29 +1,34 @@
 {
   "unit_id": "unit-12",
-  "title": "Pull back: purposes as steps, kinds inside a category",
+  "title": "Thin out: language space and the text calculator",
   "beats": [
-    "B071",
-    "B072",
-    "B073",
-    "B074",
-    "B075",
-    "B075a"
+    "B082d",
+    "B083",
+    "B084",
+    "B085",
+    "B086",
+    "B086a",
+    "B086b",
+    "B086c",
+    "B086d"
   ],
-  "beat_count": 6,
+  "beat_count": 9,
   "boundary": {
-    "starts": "B071 camera pull-back from homes, shafts converge (B071 camera swing)",
-    "ends": "B075a one line: smaller directions sort things into kinds (B075a)",
-    "excludes": "B068 and earlier = unit-11; B076 onward = unit-13"
+    "starts": "B082d thin hundreds of thousands of arrows to a handful (B082d)",
+    "ends": "B086d \"keep the meaning, change the language: a text calculator\" (B086d)",
+    "excludes": "B082c and earlier = old unit-14; B086e onward = old unit-16"
   },
   "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
   "cut_range_s": "CLK by narration (ChatGPT numbering diverges after B068)",
-  "talking_point": "shared direction back to boats; cutter step → patrol; sport, transport; kinds",
-  "arc": "ARC-9",
-  "sources": "B071.md; B073-B075a.md; DIRECTION.md KINDS-LINE",
+  "talking_point": "13-arrow drop, same idea in another language (barco, casa), translation as a step, training text, text calculator named",
+  "arc": "ARC-11, ARC-12",
+  "sources": "HADI_ARC ARC-11/12; Doc 05:27Z/05:32Z/05:34Z; B082d/B083.md camera (2D projection)",
   "hold_beats": [],
   "low_hadi_words": false,
   "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
-  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "maturity": "old 21-unit map boundary, NOT discussed with Hadi (renumbered unit-15→unit-12 by UNIT-ANCHOR-2303)",
   "plan_ready": false,
-  "json_writes": 0
+  "json_writes": 0,
+  "prev_unit_id_21map": "unit-15",
+  "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-15; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5"
 }
