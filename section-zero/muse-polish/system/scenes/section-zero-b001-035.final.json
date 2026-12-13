@@ -28,7 +28,7 @@
   1280,
   720
  ],
- "duration": 848.145131,
+ "duration": 901.241133,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -1544,7 +1544,7 @@
     "B086.5"
    ],
    "start": 558.490897,
-   "end": 662.119108,
+   "end": 715.21511,
    "theme_rules": {
     "motion_style": "calm vector motion; families regroup; language neighbourhoods grow from a shared origin",
     "entrance_ease": "smooth ease-in-out",
@@ -1809,8 +1809,8 @@
     "B087",
     "B094.10"
    ],
-   "start": 662.119108,
-   "end": 764.886839,
+   "start": 715.21511,
+   "end": 817.982841,
    "theme_rules": {
     "motion_style": "panel-based: word chips combine, arrows fan and sum",
     "entrance_ease": "unspecified in sources",
@@ -1971,8 +1971,8 @@
     "B095",
     "B109"
    ],
-   "start": 764.886839,
-   "end": 848.145131,
+   "start": 817.982841,
+   "end": 901.241133,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -12169,6 +12169,14 @@
    [
     431.748816,
     424.015483
+   ],
+   [
+    611.895356,
+    604.162023
+   ],
+   [
+    664.991358,
+    604.162023
    ]
   ],
   "clock_why": "un-held film clock (p054bc): the P051 inserts are holds INSIDE the held-* wrappers, so the b026-030 plane groups animated by P054b/P054c can move during the new narration. ONE CLOCK (Unit 1 approved PDF v9, row 7178 UPDF-APPLY-U01-6): root film clock pairs [screen, local] = [[0,0],[29.4,29.4],[31.35,29.78],[33.466333,31.333]] are KEPT, not re-keyed (re-keying the whole film is not atomic; R9 default, revertible). The 29.4-33.466333 screen stretch is slowed (local time advances only 29.4->31.333) for the B007 sign/Google hold; after screen 33.466333 every later key plays at screen = local + 2.133333 s. Mapping rule: screen = film(clock, local), piecewise-linear through the pairs read as [screen, local]; a JSON key at local t >= 31.333 is seen at t + 2.133333. Quote both screen and local times in beat files and plans (plans/context/units/unit-01/CLOCK_TABLE.md)."
@@ -12682,6 +12690,14 @@
     [
      431.748816,
      354.095543
+    ],
+    [
+     611.895356,
+     534.242083
+    ],
+    [
+     664.991358,
+     534.242083
     ]
    ],
    "mats": [
@@ -13356,6 +13372,14 @@
     [
      431.748816,
      354.095543
+    ],
+    [
+     611.895356,
+     534.242083
+    ],
+    [
+     664.991358,
+     534.242083
     ]
    ],
    "mats": [
@@ -14030,6 +14054,14 @@
     [
      431.748816,
      354.095543
+    ],
+    [
+     611.895356,
+     534.242083
+    ],
+    [
+     664.991358,
+     534.242083
     ]
    ],
    "clock_why": "ONE CLOCK (Unit 1 approved PDF v9, row 7178 UPDF-APPLY-U01-6): cameras.push clock pairs [screen, local] start [[0,0],[29.4,29.4],[31.35,29.78],[33.466333,31.333]] (then [170.435,168.301667],[178.135,168.301667],[201.935,192.101667],[204.725,192.101667] holds), the same slow stretch as the root film clock, KEPT not re-keyed (R9 default, revertible). The 29.4-33.466333 screen stretch is slowed (local time advances only 29.4->31.333) for the B007 sign/Google hold; after screen 33.466333 camera keys play at screen = local + 2.133333 s (push keys 36.60-38.97 are seen 38.74-41.10, storyboard P14). Mapping rule: screen = film(clock, local), piecewise-linear through the pairs read as [screen, local]. Quote both screen and local times in beat files and plans (plans/context/units/unit-01/CLOCK_TABLE.md).",
@@ -15337,7 +15369,9 @@
       "clip": "voice-b087",
       "onset_s": 0.251792,
       "onset_asset": "ravi-b087",
-      "measured": "ffmpeg silencedetect noise=-35dB d=0.05 on assets/audio/voice/placeholder-ravi/B087_ravi.wav: speech from file t=0.251792 s (film 615.952679); re-measure if the clip's take changes (e.g. hadi clone)"
+      "measured": "ffmpeg silencedetect noise=-35dB d=0.05 on assets/audio/voice/placeholder-ravi/B087_ravi.wav: speech from file t=0.251792 s (film 615.952679); re-measure if the clip's take changes (e.g. hadi clone)",
+      "tail_join": true,
+      "tail_join_why": "TX-U08-LOCK row 11021: Unit 8 locked span +53.096 s makes B078->B087 fill end past last body bar 68; tail_join (same fix as B049/B095 anchors) counts fade bars in bar choice."
      }
     },
     {
@@ -15458,60 +15492,60 @@
    },
    {
     "bars": [
-     49,
-     54
+     25,
+     45
     ],
     "at": 643.6653,
     "xfade_beats": 1,
-    "seam": 0.789,
-    "why": "fill: loop seam 0.79 (bar 68 -> 49)"
+    "seam": 0.648,
+    "why": "fill: loop seam 0.65 (bar 68 -> 25)"
    },
    {
     "bars": [
      9,
      38
     ],
-    "at": 662.6209,
+    "at": 715.7169,
     "cue": {
-     "out_from": 661.314,
+     "out_from": 714.2601,
      "in_s": 0.01,
      "clip": "voice-b087",
      "onset_s": 0.251792
     },
-    "seam": -0.431,
-    "why": "cue: bar 9 downbeat ON voice-b087 voice onset (662.621 s; B087 beat start 662.119); outgoing bar 54 fades from its downbeat 661.314 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section"
+    "seam": 0.166,
+    "why": "cue: bar 9 downbeat ON voice-b087 voice onset (715.717 s; B087 beat start 715.215); outgoing bar 45 fades from its downbeat 714.260 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section"
    },
    {
     "bars": [
      45,
      62
     ],
-    "at": 765.4087,
+    "at": 818.5047,
     "cue": {
-     "out_from": 761.4536,
+     "out_from": 814.5496,
      "in_s": 0.01,
      "clip": "voice-b095",
      "onset_s": 0.271896
     },
     "seam": -0.048,
-    "why": "cue: bar 45 downbeat ON voice-b095 voice onset (765.409 s; B095 beat start 764.887); outgoing bar 38 fades from its downbeat 761.454 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
+    "why": "cue: bar 45 downbeat ON voice-b095 voice onset (818.505 s; B095 beat start 817.983); outgoing bar 38 fades from its downbeat 814.550 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
    },
    {
     "bars": [
      69,
      74
     ],
-    "at": 828.944,
+    "at": 882.04,
     "xfade_beats": 2,
     "seam": -0.197,
-    "why": "anchor: bar 69 on (end) (848.145 s, downbeat -19.201 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
+    "why": "anchor: bar 69 on (end) (901.241 s, downbeat -19.201 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 848.145,
-   "closing_downbeat_s": 850.122
+   "end_s": 901.241,
+   "closing_downbeat_s": 903.218
   }
  },
  "spaces": {

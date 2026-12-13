@@ -1,7 +1,8 @@
 {
  "_readme": [
   "A/B variants for B092a (ALT-ADD-B092a row 5396, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md (landed alt-b040). Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (zero GitHub from this worker); fork/rejoin read from local alt-wt b088-092b.json skeleton clock (B092a 636.818-644.097 U07, B092b starts 644.097), writer re-reads head, adds root variants/assets $include for alt-b092a.json, validates + identity-checks before landing.",
-  "TX-U07-LOCK row 10628: fork/rejoin shifted -16.273427 s with the Unit 7 retime."
+  "TX-U07-LOCK row 10628: fork/rejoin shifted -16.273427 s with the Unit 7 retime.",
+  "TX-U08-LOCK row 11021: fork/rejoin retimed +53.096002 s with everything after locked Unit 8 span."
  ],
  "variants": {
   "alt-b092.1": {
@@ -9,8 +10,8 @@
    "job": "ALT-ADD-B092a",
    "fork_beat": "B092.1",
    "rejoin_beat": "B092.2",
-   "fork": 681.627922,
-   "rejoin": 688.950214,
+   "fork": 734.723924,
+   "rejoin": 742.046216,
    "default": "a",
    "decided": null,
    "options": [

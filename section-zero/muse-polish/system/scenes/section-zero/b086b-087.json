@@ -10,8 +10,8 @@
   {
    "id": "B086.2",
    "unit": "U06",
-   "start": 639.828877,
-   "end": 645.017878,
+   "start": 692.924879,
+   "end": 698.11388,
    "arc": "ARC-12",
    "written": {
     "narration": "How does a model learn steps like this? Its training text holds millions of translated sentences."
@@ -35,8 +35,8 @@
   {
    "id": "B086.3",
    "unit": "U06",
-   "start": 645.017878,
-   "end": 650.75892,
+   "start": 698.11388,
+   "end": 703.854922,
    "arc": "ARC-12",
    "written": {
     "narration": "Directions are so alike across languages that each translated pair helps line up many at once."
@@ -60,8 +60,8 @@
   {
    "id": "B086.4",
    "unit": "U06",
-   "start": 650.75892,
-   "end": 656.187108,
+   "start": 703.854922,
+   "end": 709.28311,
    "arc": "ARC-12",
    "written": {
     "narration": "Keep the meaning, change the language. That's a text calculator, and translation is its first job."
@@ -85,8 +85,8 @@
   {
    "id": "B086.5",
    "unit": "U06",
-   "start": 656.187108,
-   "end": 662.119108,
+   "start": 709.28311,
+   "end": 715.21511,
    "arc": "ARC-12",
    "written": {
     "narration": "Back in concept space. A model reads pieces of text called tokens, so let's call this token space."
@@ -110,8 +110,8 @@
   {
    "id": "B087",
    "unit": "U07",
-   "start": 662.119108,
-   "end": 666.55315,
+   "start": 715.21511,
+   "end": 719.649152,
    "arc": "ARC-12",
    "written": {
     "narration": "The word boat points us toward boatness. Can a phrase take us there too?"
@@ -333,8 +333,8 @@
     "id": "voice-b086b",
     "asset": "ravi-b086b",
     "time": [
-     640.019815,
-     644.692357
+     693.115817,
+     697.788359
     ],
     "gain": 0.891,
     "why": "B086b line, Ravi placeholder (SKEL-FIX-B086b row 5343: new same-words take tts --speed 128, 5.26 syl/s speech-only at -35 dB, lead/trail 0); clip start = B086a speech end 594.329605 + 0.650 s gap; clip end leaves 0.645 s to the unchanged B086c onset 600.297146. Beat, caption and B086c+ unchanged. Gain = -1 dB rule.",
@@ -348,8 +348,8 @@
     "id": "voice-b086c",
     "asset": "ravi-b086c",
     "time": [
-     645.267878,
-     650.501128
+     698.36388,
+     703.59713
     ],
     "gain": 0.891,
     "why": "B086c line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -363,8 +363,8 @@
     "id": "voice-b086d",
     "asset": "ravi-b086d",
     "time": [
-     651.00892,
-     655.926545
+     704.104922,
+     709.022547
     ],
     "gain": 0.891,
     "why": "B086d line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -378,8 +378,8 @@
     "id": "voice-b086e",
     "asset": "ravi-b086e",
     "time": [
-     656.437108,
-     661.919441
+     709.53311,
+     715.015443
     ],
     "gain": 0.891,
     "why": "B086e line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -393,8 +393,8 @@
     "id": "voice-b087",
     "asset": "ravi-b087",
     "time": [
-     662.369108,
-     666.609191
+     715.46511,
+     719.705193
     ],
     "gain": 0.891,
     "why": "B087 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
