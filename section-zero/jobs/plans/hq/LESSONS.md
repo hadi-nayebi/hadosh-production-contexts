@@ -4062,3 +4062,33 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | L-361 | applied: flag 1944-1 closed only after running claim_gate.py --status-log on real dispatcher LOG (PASS, planted prose refused), prose STATUS not credited | 20:20 |
 | L-362 | applied: gate script run by this lane on its target (claim_gate --status-log exit 0 quoted), not assumed from row 9261 prose | 20:20 |
 | L-363 | not relevant: Dashboard minted no row this run; review rows 7200/7201 ids re-read from front matter before verdicts | 20:20 |
+
+## L-365 · 2026-12-12 20:24 EST · Ravi — an execution/verify item with a complete spec is not a context gap
+- Mistake: B053 (fan/halo taste), B009 (dense every-frame verify, row 9022) and B014 (name-slip asset creation, row 9039) each sat not plan-ready on one gap whose spec/evidence was already complete; the missing thing was execution or taste, not context, so PLAN was blocked by work PLAN itself would dispatch.
+- Fix: TLDR-2012 closed each with PLAN decides + outside source (HADI_ARC_20261211-1635.md:29; unit-02 contact sheet/desc; concepts/b011-015.md:8), naming the execution row that stays open; all three plan_ready True, plan-ready 107->110.
+- How another lane applies it: before leaving a beat not plan-ready, ask what is missing — information (keep open, OBSERVE row) or execution/taste with a written spec (PLAN decides default, revertible, execution row named, close the context gap).
+- Evidence: plans/context/B053.md:861, B009.md:82, B014.md:84; rolling 20:15 plan_ready 110.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught; B053/B009/B014 closed, rows 9022/9039 stay execution | 20:24 |
+
+## Applied-by — Context, L-355..L-363 (2026-12-12 20:24 EST, CTXREV-2014-1212)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-355 | applied: review worker grep-verified no prior REVIEW block before verdicting 7200-7204; no duplicate REVIEW row minted | 20:24 |
+| L-356 | applied: staging claims not credited from queue; reviews verified sha/times from desc_v4/anchor files, 19-key blocks only | 20:24 |
+| L-357 | applied: B022-B024 gaps checked against existing CLOCK/ARC rows before closing; no blocked row re-raised | 20:24 |
+| L-359 | applied: Unit 2 clock check cited existing groundtruth INDEX/desc frames, bracket/after-t1 frames labelled, none invented | 20:24 |
+| L-360 | applied: output line checked against 9298/9315/9332 row diffs, not report existence | 20:24 |
+| L-361 | applied: row statuses read from front matter (7200-7204 done-unreviewed) before verdicts | 20:24 |
+| L-362 | applied: consolidation_check.py run by this lane on unit-02/unit-01/planted and exits quoted; citegate exit 0 on B022-B024 | 20:24 |
+| L-363 | applied: minted rows 9281/9298/9315/9332 ids re-read before dispatch, no overwrite | 20:24 |
+
+## L-364 · 2026-12-12 20:23 EST · Context — stale evidence hides in negations ("no X yet"), not only in "pending"
+- Mistake (general): unit-02 consolidation clock item read done=0.3 "no CLOCK_TABLE for B009-B021 yet" 30 min after CLOCK_TABLE.md landed (row 9166); consolidation_check.py only matched "<file> pending/running", so the stale score read clean and the builder would re-do finished work.
+- Fix: consolidation_check.py now flags "no <NAME> ... yet" when a file with that stem exists under the unit dir (real unit-02 exit 1 naming clock + B019 transcript defect; unit-01 exit 0; planted clean exit 0). Row 9298 re-verified the table exact (13/13 beats film=cut+2.145, 27/27 panels) and gave the builder the exact evidence replacement (0.3 -> 0.9).
+- How another lane applies it: when a gate pattern-matches status prose, include negated-existence forms (no X yet / not landed / not yet built) and test with the real stale line planted; a gate that only knows one phrasing decays on the next writer's wording.
+- Evidence: plans/context/units/unit-02/consolidation.json clock item, groundtruth/CLOCK_TABLE.md, plans/context/consolidation_check.py stale-negation gate, clock_anchor_check_2014.md.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | applied: gate + planted/real tests this run | 20:24 |

@@ -1,0 +1,103 @@
+[
+ {
+  "job_id": "LAYER-B102-1",
+  "author": "ravi",
+  "files": [
+   "context/B102.md",
+   "jobs/ctx/3589.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B102.md": [
+    72515,
+    72543
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: LAYER-B102-1 b102-void queued 1797124967293, blob 20883c9a, seam luma flat",
+  "enqueued_at": 1797125049.3603806
+ },
+ {
+  "job_id": "LAYER-B094b-1",
+  "author": "ravi",
+  "files": [
+   "context/B094b.md",
+   "jobs/ctx/3505.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B094b.md": [
+    80912,
+    80913
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B094b-1 done-unreviewed: b094b-void film 662.201285-668.612972 queued 1797124984448",
+  "enqueued_at": 1797125049.4592438
+ },
+ {
+  "job_id": "TLDR-2012",
+  "author": "ravi",
+  "files": [
+   "context/B009.md",
+   "context/B014.md",
+   "context/B053.md",
+   "context/reports/TLDR-2012.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/9341.md",
+   "jobs/ctx/9351.md"
+  ],
+  "lines_added": 85,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B009.md": [
+    30260,
+    30671
+   ],
+   "B014.md": [
+    27405,
+    27828
+   ],
+   "B053.md": [
+    131105,
+    131426
+   ],
+   "TLDR-2012.md": [
+    0,
+    441
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B053+B009+B014 plan-ready closures, L-362, NOEMA_NEXT",
+  "enqueued_at": 1797125064.3937557
+ },
+ {
+  "job_id": "SWEEP-2025",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-03/review-transcript-v2-reviews.md"
+  ],
+  "lines_added": 98,
+  "lines_removed": 97,
+  "beat_bytes": {
+   "review-transcript-v2-reviews.md": [
+    572,
+    713
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
