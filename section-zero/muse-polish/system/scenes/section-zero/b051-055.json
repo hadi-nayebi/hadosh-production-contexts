@@ -2445,13 +2445,40 @@
       0,
       1
      ],
-     "f": 1000,
-     "center": [
-      640,
-      360
-     ]
+     "f": {
+      "interp": "spline",
+      "keys": [
+       [
+        359.611242,
+        1000
+       ],
+       [
+        368.063,
+        1000
+       ]
+      ]
+     },
+     "center": {
+      "interp": "spline",
+      "keys": [
+       [
+        359.611242,
+        [
+         640,
+         360
+        ]
+       ],
+       [
+        368.063,
+        [
+         640,
+         360
+        ]
+       ]
+      ]
+     }
     },
-    "why": "LAYER-B055-2: same head-on view down the fan axis as b052 (copied camera). f = eye distance (1000) so the tip plane y=0 projects 1 unit = 1 px around frame centre; no camera move in B055 (same side-view space held from B052/B054)."
+    "why": "LAYER-B055-3: camera held static through B055 — held side-view bundle, camera static (plans/context/B055.md:107); CONFIRMED static bundle, no camera move (plans/context/B055.md:109); label held, bundle static (plans/context/B055.md:111); static-camera beat (plans/context/B055.md:115). Explicit spline keys hold f=1000 and center=[640,360] from 359.611242 to 368.063, continuous with B054's settled f=1000 center=[640,360] at 359.611242; eye/target/up unchanged."
    },
    "points": {
     "o055": [
