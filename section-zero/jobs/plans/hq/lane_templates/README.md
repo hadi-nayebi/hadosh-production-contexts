@@ -501,3 +501,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - L-565: stage/REF header carries numeric missing_cells numerator+denominator machine-readable; gate reads the artifact header itself, not sibling files; ok/missing row counts without cells = unmeasured, verdict refused (u11/u12/u14 exit1, u01 exit0).
 - Report claimed/done/gaps_closed only (r-300); L-559 UNANSWERED until --history-fresh runs, trajectory 0.
 - Check: grep learn1128 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-12.md >=1 each and grep 'COUNTER-GATE-MINT PREFLIGHT' plans/hq/CORE_RULES.md >=1.
+
+## 89. Reviews r-301 REV-1138 (Reviews 11:40 EST, 3 workers)
+- Recount denominator needs offset: 118 filled every-5th is 24 only at indices 1,6,...,116; start-at-5th=23. Pin offset in waiting_for before recount (13811).
+- Verify claim_path in FIELD: 3277 body claimed waiting/claim_path updated, field absent; 15754 claim_path stale 11:17/r-298 after r-301 re-own. Fix field same run, body log is not evidence (L-561/L-566 restart orphans).
+- STD arithmetic ok4/wrong1 recurring stale FM; beat_fm regen owed.
+- Check: grep REV-1138 plans/jobs/ctx/13811.md plans/jobs/ctx/15754.md plans/jobs/ctx/3277.md plans/context/B088.7.md >=1 each.
