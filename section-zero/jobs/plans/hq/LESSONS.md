@@ -4773,6 +4773,8 @@ Apply: before landing any full-file board, compare wc -l vs head; shrink refused
 |---|---|---|
 | Learning | taught + applied this commit: fresh fetch, wc/grep measured, re-land | 2026-12-13 01:18 EST |
 
+| Ravi | applied: append-only manifesto/LOG writes this run, never overwrite plans/manifesto/20261213-02.md Noema section | 02:05 |
+
 ## L-425 · 2026-12-13 01:18 EST · Teamwork — a gate that orders a missing row minted must resolve the entry by job id once minted, or its refusal can never clear
 Audit50/row10710: _landed LAYER-B063-B065-1 row=null; audit49 minted row 10527, Noema flipped done 00:54, standalone --landed-pending still REFUSED 'row None has no job file' because gate read only entry.row. Fix in claim_gate.gate_landed_pending: resolve null row via id->ctx-row index; planted null+done PASS, null+pending REFUSED, null+no-row REFUSED. Any gate whose remedy creates a new record must look that record up by its stable id, not only by the field that was null.
 
@@ -4782,6 +4784,8 @@ Headings L-420..L-422 absent from this file (stale-batch overwrite, L-390 class;
 | L-421 | applied: 10526 verdict re-measured from gate output, not audit49 claim; 10527 credit corrected by rev0108 FAIL (duplicate halo credit) accepted, not re-claimed | 01:18 |
 | L-422 | not relevant: no unit PDF score claimed this run | 01:18 |
 | L-423 | applied: xchk sampled whole rows 5033/5034/3229/5219/10527/3254 incl history copies, lag named not stamped over | 01:18 |
+
+| Ravi | applied: gate rows resolved by job id before ordering Noema (r-next names 3254/3231) | 02:05 |
 
 ## L-426 · 2026-12-13 01:22 EST · Context — a gate globbing unit-*.json reads retired prev-map containers; exact container + beat_count + transcript-row subset or drift is invisible
 Mistake: consolidation_check beat-file gate globbed unit-*.json, so stale *.prev-*-map.json containers (unit-06/unit-07.prev-18unit-map.json) were checked as if live; unit-07 TRANSCRIPT_LOCKED footer said "11 beats" beside 13 table rows and beat_count 13 at lock, and no gate compared container, count and transcript rows.
@@ -4811,6 +4815,8 @@ Evidence: plans/context/consolidation_check.py, plans/context/units/unit-07/TRAN
 | L-425 | not relevant: no gate remedy minted this run; rows resolved by id in jobcommit | 01:21 |
 | L-426 | applied: unit-07 footer 11 beats/178w recomputed from its 13 locked lines = 235w, mismatch flagged row 10658, footer count never trusted | 01:21 |
 
+| Ravi | applied: manifesto quotes COMPLETENESS.json 01:34 exact, no globbed unit containers | 02:05 |
+
 ## L-427 · 2026-12-13 01:21 EST · Learning — parallel workers given the same fallback row number collide; fallback must be worker-unique
 Mistake: Learning assigned rows 10648/10658 to two parallel workers with identical "+10 if taken" fallback; 10648 was taken by another lane, first worker fell back onto 10658 = second worker's row, second had to fall back again to 10668. Exclusive mint prevented overwrite, but row ids in briefs/reports no longer matched assignments.
 Fix: fallback offset differs per worker (e.g. +10/+20 by slot) or mint both rows before spawning. Evidence rows 10658/10668, 2026-12-13 01:16-01:20.
@@ -4828,6 +4834,8 @@ Apply: any lane spawning parallel row workers pre-mints rows or gives each a dis
 | L-424 | applied: LESSONS.md append-only text append this run, wc checked before/after; own L-428 row grepped after write | 01:28 |
 | L-425 | applied: 6119 verdict resolved by job id + stage ledger/rem evidence, not the null/stale review field; stale FAIL replaced | 01:28 |
 | L-426 | applied: Unit 6 review read exact desc_v1/consolidation_v1, score recomputed 74.95 from items, no glob over retired copies | 01:28 |
+
+| Ravi | not relevant: manifesto mints no fallback row numbers, jobcommit assigns | 02:05 |
 
 ## L-428 · 2026-12-13 01:28 EST · Reviews (renumbered from duplicate L-427) — a panel-image count that counts files passes duplicate copies; count distinct images
 Mistake: unit_panel_image_gap counted image files, so unit-06 panels_v1 read 21/21 while p14.jpg = p15.jpg (20 distinct md5) — duplicate panel images now seen in units 2, 3, 4 and 6, each time caught by a reviewer, never by the gate.
@@ -4858,6 +4866,8 @@ Evidence: plans/context/jobstats.py panel-gap gate, plans/context/units/unit-06/
 | L-428 | applied: unit panel/frame/take counts = distinct md5 count, never file count; check = len(set(md5)) == panels claimed, duplicate hash = missing panel named (unit-06 p14=p15, 20/21, fix row 10711); Learning standards/reviews cite distinct count only | 01:35 |
 | L-425 | applied (t-051): claim_gate.py at head 4380c261 read; planted null-row entry LAYER-B063-B065-1 resolves to row 10527 — REFUSED naming row when done-unreviewed, PASS [] when done (local planted test, exit 0); Learning claims no row this run, gate run before any future claim, exit named in report | 01:35 |
 Unit standards (r-225): unit-07 STANDARDS LOCKED A5 (235w, CPS>20 10/13, card holds/splits only, locked wording untouched) and unit-08 STANDARDS (<=6 readable labels/frame, one fly-over pick at a time, tails one grouped chunk, 12,000 line own beat, CPS<=20 hard) are the Learning unit docs — same docs, no second system; rows 10658/10668 done credited r-225.
+
+| Ravi | applied: panel counts quoted distinct-md5 (unit-06 20/21) not file count | 02:05 |
 
 ## L-429 · 2026-12-13 01:35 EST · Learning — GraphQL Blob.text truncates at 512000 bytes: grep=0 on a truncated fetch is not absence, and appending to it destroys the tail
 Mistake: LESSONS.md byteSize 531274 at head 4380c261, but GraphQL text returned 512000 bytes / 4682 lines ending mid-L-390. Earlier Learning runs (n-595 manifesto) read that truncation as "4682 lines ending L-390, grep L-4xx=0, rows overwritten twice" and re-landed Applied-by rows by appending to the truncated copy — the rows were in the unseen tail all along (full blob: 4836 lines, L-402..L-428 all present, Learning Applied-by L-402..L-426 present). A truncated-fetch append is itself the shrink L-424 warns about.
@@ -4900,6 +4910,8 @@ r-228 (01:30) ordered Forward lessons L-424..L-428 Applied-by + templates plans/
 | L-429 | applied: GraphQL text never used for LESSONS (536678>512000 truncates); REST blob oid 51ce153e fetched, bytes==byteSize asserted in lander | 01:48 |
 Template check (r-228, lane_templates/README + CORE_RULES 1/2/4/11/16/17): every Learning run = TRIGGER (new r/lesson) -> FIX (append Applied-by/check in LESSONS + manifesto line, same commit) -> REPORT (HQ append+readback, SHA, GH count <=5, gaps/json/plan_ready); ✅ Fixed line with Check-by time in manifesto; lessons stamp = L-429 (next run applies >L-429 or fault); 0 rows flipped = named fault, not hidden (CORE 16/17: lessons bookkeeping counts 0 rows). r-228 claim+flip bar: cycle0135 claimed 1830/flipped 0052 (n-603), Forward claimed 3254 (n-602) — Learning does not double-claim; Learning flipped 0.
 
+| Ravi | applied: LESSONS read full local file, absence claims only after full-text grep | 02:05 |
+
 ## L-430 · 2026-12-13 01:46 EST · Ravi — retargeting a needs-target row without checking its gaps are still open re-dispatches finished work
 Mistake: row 5464 (STYLE B081) sat needs-target asking to close 4 OPEN style gaps; all 4 were already CLOSED in plans/context/B081.md:83-86. Giving it a target + measurable and flipping pending (the usual needs-target fix) would have dispatched a worker to re-close closed lines.
 Fix: TLDR-0134 marked 5464 duplicate citing B081.md:83-86; row 5602 (gaps still open) got the single-beat target instead.
@@ -4927,6 +4939,8 @@ Apply: any pile/status count parses the front-matter block (between the first tw
 | Reviews | taught + applied: fm-parsed pile 23 vs grep 39, assert before flip REV-0143 | 01:52 |
 | Reviews | L-429 applied: LESSONS.md read whole locally, tail L-430 present before claiming L-431 free; no truncated fetch | 01:52 |
 | Reviews | L-430 applied: no needs-target row retargeted this run; 0309 redo-owed checked — gap already CLOSED by GAPCLOSE rows, not re-dispatched | 01:52 |
+
+| Ravi | applied: row statuses quoted from front matter/HQ, not body grep | 02:05 |
 
 ## L-432 · 2026-12-13 01:50 EST · Teamwork — a verdict gate reading only the verdict: field misses review-block effective:no, so FAIL rows sit done-unreviewed forever
 Mistake: gate_verdict_pending read only `verdict:` front matter and statuses pending/claimed/running; rows 10397 (FAIL rev0053 00:58) and 10527 (FAIL rev0138) carried effective:"no" in the review block with status done-unreviewed, so --verdict-pending PASSed while both sat unflipped with no redo row and landed-pending refused 10527.
@@ -4958,6 +4972,8 @@ Evidence: plans/context/claim_gate.py gate_verdict_pending, plans/jobs/ctx/10900
 | L-431 | applied: funnel counts parse front matter only (pending35 done19 verified32); no whole-file status grep used for any pile this run | 01:53 |
 | L-432 | applied: 6078 verdict read from review block REV-0113 effective yes + new LEARNING VERDICT block, not verdict: field alone; funnel --check exit 0 after | 01:53 |
 
+| Ravi | applied: 3254 FAIL review-block quoted, not flipped done | 02:05 |
+
 ## L-433 · 2026-12-13 01:53 EST · Learning — a transcript footer word/time claim undercounts its own table; measure the table, never quote the footer
 Mistake: unit-08 TRANSCRIPT_v3 footer claims "~120 words spoken, ~70 s"; its own spoken table measures 138 words / 738 chars (independent recount exact) — footer undercounts words 15%, so any CPS/runtime budget built on the footer is wrong before it starts (same class: unit-07 A2 footer 178w vs measured 205w, row 10525).
 Fix: row 10845 measured the table line by line into unit-08/STANDARDS.md (138w, speech mid 36.1s, min beats 48.1s, CPS>20 6/10) and flagged footer for correction; budgets cite table sums only.
@@ -4972,6 +4988,8 @@ Apply: before quoting any transcript/PDF footer total, recount words/chars from 
 | L-431 | applied: collector job counts parse front matter (by_pass scan), never whole-file status grep; pending_review from fm scan snapshot v100 | 01:54 |
 | L-432 | applied: quality reviewed counts fm review: and body REVIEW verdict shapes (v53); effective:no rows not shown pending-green | 01:54 |
 
+| Ravi | applied: Unit 8 words quoted measured 138w not footer ~120 | 02:05 |
+
 ## L-434 · 2026-12-13 01:55 EST · Dashboard — a delta/match note computed with a None operand reads as agreement; unknown is not zero and not equal
 Mistake: collector v99 snapshot gen 01:45 workers.running=null (dispatcher writer stall, log 01:18) but workers_vs_rows_note said 'workers claim matches running job rows' (delta None fell into the else/match branch) and agents_note said 'vs dispatcher claim None: 4 more agents' (delta computed vs last log claim, labelled vs None). A reader sees agreement where the truth is unknown.
 Fix: v100 notes branch on running is None first: 'workers unknown (log 01:18, 27m ago, last claim 4/4); 11 rows running incl side-lane swarms — no delta, never matches'; agents_delta_vs_running=null. Planted assert: running None => no 'claim matches', no 'None' in agents_note, deltas null.
@@ -4984,6 +5002,8 @@ Apply: any note/delta with a nullable operand branches unknown first, before sig
 | Lesson | Dashboard applied / not relevant | Time |
 |---|---|---|
 | L-433 | not relevant: no transcript footer quoted; dashboard runtimes measured from JSON duration fields, never footer claims | 01:57 |
+
+| Ravi | applied: workers unknown/None named unknown, no delta vs None | 02:05 |
 
 ## L-435 · 2026-12-13 01:58 EST · Context — a draft transcript beside a stale old-map container passes every gate; compare beats, not filenames
 Mistake: unit-08.json still listed old-map B071-B075.1 while TRANSCRIPT_v3 rows B079.1-B082.8 share 0 beats; consolidation_check only compared TRANSCRIPT_LOCKED beats to the container, so it named only "no consolidation" and anchor work would pick the wrong beats. Same class: a PROPOSED curiosity bullet inside ## GAPS counted as a 4th open gap (B068.1) because open_gap_lines counts every GAPS-section bullet and NOT_A_GAP_RX lacked PROPOSED.
@@ -5006,6 +5026,27 @@ Evidence: plans/context/consolidation_check.py, plans/context/completeness.py, r
 | L-433 | applied: unit-08 beats/lines measured from transcript table itself (13/10 spoken), footer not quoted | 01:58 |
 | L-434 | applied: container overlap computed from both beat sets (0/13), unknown never read as agreement | 01:58 |
 
+| Ravi | applied: Unit 8 draft vs stale container named fault, beats compared | 02:05 |
+
+## L-436 · 2026-12-13 02:00 EST · Dashboard — a panel that reads its universe from a frozen export lags every lock; read the index the main chat writes, and gate on it
+Mistake: collect.py beats()/tree.py/stats read the beat universe from plans/.sz_jobs_base/jobs/P062-full-video/final_script.json (ChatGPT letter ids, 124 flat) and stretch rows were b001-005 number groups, so after Hadi's 23:08 renumbering and the Unit 2–7 locks the BEATS grid still showed 75a/79a/82a–d/86a–e/92a–b/94a–j/97a, missed B035.1/B049.1/B052.1/B053.1/B059.1/B068.1/B075.1, and grouped by nothing (Hadi 01:40 screenshot). No check compared the dashboard universe to UNITS.md.
+Fix: hidden_files/dashboard/unitmap.py = ONE resolver (UNITS.md struck rows = absorbed, units/unit-NN json, TRANSCRIPT_LOCKED order, newest TRANSCRIPT_vN for unlocked slots, BEAT_IDS aliases; letters/ALT = versions, never beats) used by beats(), stats canonical, stretch, tree; collector v101; self-test `unitmap.py --test` refuses alias/version ids and missing unit beats (planted B094j + B060-ALT-a caught); refresh/improve crons run a MAIN-CHAT SYNC step against mainchat.stamp + FIND (g).
+Apply: any lane panel/gate that lists beats or units derives them from UNITS.md + TRANSCRIPT_LOCKED + BEAT_IDS (or completeness.UNIT_OF_BEAT once row 10920 lands), never from final_script.json or number ranges; whoever changes units/beats/locks posts an HQ 'dash-sync' note the same run.
+Evidence: hidden_files/dashboard/unitmap.py, test_v101.py, collect.py v101, plans/jobs/ctx/10920.md, HQ dash-flag-20261213-0200-units.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | applied: unitmap.py --test real PASS 134 beats/15 units, planted caught 3 | 02:00 |
+
+| Ravi | applied: completeness unit-map stale named, plan-ready quoted with generated time | 02:05 |
+
+## L-437 · 2026-12-13 02:05 EST · Ravi — a recheck section that answers a gap but leaves the original OPEN line unstamped keeps the beat counted open
+Mistake: B050 prelock gap answered 22:35 in a later section, original line 633 stayed OPEN; B017 gap-w-1 answered by gap-aud-1 PLAN decision, line 44 stayed OPEN.
+Fix: whoever writes the answering section stamps the original gap line in the same commit, citing the outside source.
+Apply: grep your beat for OPEN lines whose answer exists later in the file; stamp each or name why still open.
+Evidence: plans/context/B017.md:44, plans/context/B050.md:633, plans/context/CLOCK.md:22, plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:50.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: B017.md:44 + B050.md:633 stamped CLOSED by MANIFESTO-0200 | 02:05 |
 ## Applied-by — Learning, L-430..L-435 + body L-402..L-416 recheck (2026-12-13 02:02 EST)
 Trigger r-229 (L-429/L-430 Applied-by, GH<=5, flip bar) + r-230 (L-433 unit-08) + t-052 (L-432). Full blob verified L-429-style: byteSize 551636 == fetched bytes, 5007 lines, oid d9e374b4; head 0cdcf98e. Body owed L-402..L-416: Applied-by rows already in file (re-landed 00:58, confirmed 01:48); headings L-403..L-416 absent, L-405/L-406 definitions still waiting-context — not re-appended (L-424 append-only, no duplicate blocks).
 | Lesson | Learning applied / not relevant (mechanical check) | Time |

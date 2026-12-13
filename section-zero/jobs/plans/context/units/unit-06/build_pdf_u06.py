@@ -170,7 +170,7 @@ def clayout(ns, big, k):
     rest = [n for n in ns if n != big]; left = k % 2 == 0
     bx = CM if left else CM + CS + CG; sx = CM + CB + CG if left else CM
     items = [(big, bx, CT, CB, CBH), (rest[0], sx, CT, CS, CSH), (rest[1], sx, CT + CSH + 64, CS, CSH)]
-    row = rest[2:]; y2 = CT + CBH + CG + 40
+    row = rest[2:]; y2 = CT + CBH + CG + 84
     if row:
         cw = (UW - (len(row) - 1) * CG) // max(3, len(row)); chh = round(cw * 9 / 16)
         for j, n in enumerate(row): items.append((n, CM + j * (cw + CG), y2, cw, chh))

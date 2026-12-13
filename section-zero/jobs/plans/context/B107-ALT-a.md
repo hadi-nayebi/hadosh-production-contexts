@@ -4,8 +4,8 @@ collection: b106-110
 alt_of: B107
 fork_id: FORK-3
 plan_ready: no
-gaps_open: 1
-updated: "2026-12-12 23:47"
+gaps_open: 0
+updated: "2026-12-13 01:48"
 ---
 # B107-ALT-a — ALTERNATE BEAT (FORK-3, path a: River bank (context wins))
 
@@ -29,7 +29,7 @@ OBSERVE / proposal only; never the scene JSON. Created by CTX-GRAPH-1613 (Hadi 2
 
 ## GAPS
 - No authority package read yet for this path; A job must open the cited sources and neighbour beat files before this direction can be checked. ✅ CLOSED by GAPCLOSE-POINT-2343 (plans/context/HADI_ARC_20261211-1635.md:39)
-- No authority package read yet for this path; A job must open the cited sources and neighbour beat files before this direction can be checked.
+- No authority package read yet for this path; A job must open the cited sources and neighbour beat files before this direction can be checked. ✅ CLOSED by CTXGAP-0143 row 10859 (duplicate copy of the GAPCLOSE-POINT-2343 closure directly above; authority read recorded in ## AUTHORITY READ — src: plans/context/HADI_ARC_20261211-1635.md:39; plans/context/B107.md:39)
 
 ## CYCLE2340 AUDIT B107-ALT-a (2026-12-12 23:40 EST)
 - **front matter**: beat B107-ALT-a, collection b106-110, alt_of B107, fork_id FORK-3, plan_ready no, updated "2026-12-11 16:13"; no gaps_open field present in front matter (lines 1-8) — plans/context/B107-ALT-a.md:2 — plans/context/B107-ALT-a.md:6 — maturity raw

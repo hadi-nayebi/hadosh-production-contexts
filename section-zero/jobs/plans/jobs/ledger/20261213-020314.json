@@ -1,0 +1,204 @@
+[
+ {
+  "job_id": "CTXREV-0143",
+  "author": "ravi",
+  "files": [
+   "context/B016.md",
+   "context/B036.md",
+   "context/B049.md",
+   "context/B059.1.md",
+   "context/B068.1.md",
+   "context/B082.4.md",
+   "context/B087.md",
+   "context/B107-ALT-a.md",
+   "context/reports/REVIEW-CTX-CODE-B049-058-VOID.md",
+   "context/reports/REVIEW-CTX-CS-B036-049-EDIT.md",
+   "context/reports/REVIEW-CTX-S-B087-094J-MERGE.md",
+   "context/reports/REVIEW-CTX-SC-B016-020.md",
+   "context/reports/REVIEW-RES-2318.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/10825.md",
+   "jobs/ctx/10842.md",
+   "jobs/ctx/10859.md",
+   "jobs/ctx/10876.md",
+   "jobs/ctx/10886.md"
+  ],
+  "lines_added": 197,
+  "lines_removed": 35,
+  "beat_bytes": {
+   "B016.md": [
+    32537,
+    32612
+   ],
+   "B036.md": [
+    91312,
+    91328
+   ],
+   "B049.md": [
+    207078,
+    207102
+   ],
+   "B059.1.md": [
+    8971,
+    9567
+   ],
+   "B068.1.md": [
+    2140,
+    3252
+   ],
+   "B082.4.md": [
+    111984,
+    112571
+   ],
+   "B087.md": [
+    141454,
+    141470
+   ],
+   "B107-ALT-a.md": [
+    3871,
+    4098
+   ],
+   "REVIEW-CTX-CODE-B049-058-VOID.md": [
+    0,
+    970
+   ],
+   "REVIEW-CTX-CS-B036-049-EDIT.md": [
+    0,
+    722
+   ],
+   "REVIEW-CTX-S-B087-094J-MERGE.md": [
+    0,
+    834
+   ],
+   "REVIEW-CTX-SC-B016-020.md": [
+    0,
+    786
+   ],
+   "REVIEW-RES-2318.md": [
+    0,
+    789
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "unit08 anchor+gaps+reviews+gates L-435",
+  "enqueued_at": 1797145146.6587815
+ },
+ {
+  "job_id": "CTX-W-B020",
+  "author": "ravi",
+  "files": [
+   "context/B020.md",
+   "context/reports/CTX-W-B020.md",
+   "jobs/ctx/0020.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B020.md": [
+    29027,
+    32273
+   ],
+   "CTX-W-B020.md": [
+    0,
+    1268
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B020 W: 6 PROPOSED ChatGPT workspace rows + 1 OPEN gap",
+  "enqueued_at": 1797145259.9079993
+ },
+ {
+  "job_id": "CTX-W-B019",
+  "author": "ravi",
+  "files": [
+   "context/B019.md",
+   "context/reports/CTX-W-B019.md",
+   "jobs/ctx/0019.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B019.md": [
+    29835,
+    33518
+   ],
+   "CTX-W-B019.md": [
+    0,
+    1205
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "W B019 ChatGPT word-and-order workspace: 7 PROPOSED rows + 1 OPEN gap",
+  "enqueued_at": 1797145285.9519043
+ },
+ {
+  "job_id": "CTX-W-B022",
+  "author": "ravi",
+  "files": [
+   "context/B022.md",
+   "context/reports/CTX-W-B022.md",
+   "jobs/ctx/0022.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B022.md": [
+    27231,
+    29768
+   ],
+   "CTX-W-B022.md": [
+    0,
+    1199
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B022 workspace PROPOSED rows + point-model gap",
+  "enqueued_at": 1797145346.5209465
+ },
+ {
+  "job_id": "SYNC-MERGE-0203",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0023.md",
+   "jobs/ctx/0025.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0203",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/build_pdf_u04_v4.py",
+   "context/units/unit-04/consolidation_v4.json",
+   "context/units/unit-04/desc_v4.json",
+   "context/units/unit-06/build_pdf_u06.py",
+   "context/units/unit-08/TRANSCRIPT_v5.md"
+  ],
+  "lines_added": 90,
+  "lines_removed": 104,
+  "beat_bytes": {
+   "TRANSCRIPT_v5.md": [
+    0,
+    4146
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

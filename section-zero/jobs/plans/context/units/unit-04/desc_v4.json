@@ -1589,8 +1589,8 @@
    "panel": 17,
    "beat": "B047",
    "balloons": [
-    "Where could its arrow go?",
-    "There's no direction left in this room that's perpendicular to all three."
+    "Where could its arrow go? There's no direction\u2026",
+    "\u2026left in this room that's perpendicular to all three."
    ],
    "balloon_text": [
     "Where could its arrow go?",
@@ -1602,7 +1602,7 @@
    "frame_t": 310.07,
    "frame": 9302,
    "audio_owed": false,
-   "moves": "NEW VISUAL (film: held + placeholder caption): the right-angle corner of the three axes with tick marks; three dashed orange trial arrows lean between the axes and fade = no direction left perpendicular to all three.",
+   "moves": "NEW VISUAL (film: held + placeholder caption): same camera and layout as P16 and our frames of B045\u2013B047 (tray, 13-arrow flower and tags in place): the right-angle corner of the three axes with tick marks; three dashed orange trial arrows lean between the axes and fade = no direction left perpendicular to all three.",
    "keepout": [
     [
      0.213,
@@ -1717,115 +1717,56 @@
    "balloon_text": [
     "Let's step inside the computer and look at our map another way."
    ],
-   "note": "hinge-out (Unit 4 ends; Unit 5 opens on \"Remember this photograph?\")",
+   "note": "hinge-out: the computer zoom is the hinge into Unit 5 (same pattern as B009/B021/B036); Unit 5's PDF opens on this same move",
    "t0": 311.06,
    "t1": 314.52,
    "frame_t": 314.27,
    "frame": 9428,
    "audio_owed": false,
-   "moves": "NEW VISUAL (film: held flower, no camera move; B049 opens on a black card): a round opening with a pale-green rim appears at the flower's crossing point, the dark void with one tiny glowing dot inside, the room motion-blurred outward = the camera rushes into the point (walkthrough step 6).",
+   "moves": "NEW VISUAL (not yet in film; composition from ChatGPT's cut 303.4 s, B046\u2013B048 move 300.8\u2192305.8 s): the camera leaves the tray and the arrow flower (galleon/carrack tags drifting out at upper left) and moves right along the table toward the small cream retro computer, its dark screen showing one tiny pale dot; it then pushes in until the screen fills the frame (cut 305.2 s) = HINGE into Unit 5, whose PDF opens on the same move. Our staging film at 314.3 s still holds the flower with no camera move (next frame 315.0 s black).",
    "keepout": [
     [
-     0.213,
-     -0.015,
-     0.41200000000000003,
-     0.115
+     0.0,
+     0.0,
+     0.36,
+     0.33
     ],
     [
-     0.063,
-     0.05500000000000001,
-     0.247,
-     0.175
+     0.55,
+     0.32,
+     0.9,
+     0.92
     ],
     [
-     0.363,
-     0.05500000000000001,
-     0.5670000000000001,
-     0.175
-    ],
-    [
-     0.493,
-     0.15500000000000003,
-     0.627,
-     0.265
-    ],
-    [
-     0.603,
-     0.14500000000000002,
-     0.767,
-     0.255
-    ],
-    [
-     0.538,
-     0.255,
-     0.712,
-     0.365
-    ],
-    [
-     0.633,
-     0.345,
-     0.792,
-     0.455
-    ],
-    [
-     0.663,
-     0.435,
-     0.8220000000000001,
-     0.555
-    ],
-    [
-     0.20299999999999999,
-     0.365,
-     0.342,
-     0.47500000000000003
-    ],
-    [
-     0.268,
-     0.45499999999999996,
-     0.402,
-     0.5650000000000001
-    ],
-    [
-     0.243,
-     0.565,
-     0.397,
-     0.675
-    ],
-    [
-     0.16799999999999998,
-     0.635,
-     0.372,
-     0.745
-    ],
-    [
-     0.318,
-     0.645,
-     0.452,
-     0.755
+     0.0,
+     0.42,
+     0.52,
+     0.98
     ]
    ],
    "zones": [
     [
-     0.565,
+     0.36,
      0.0,
-     0.99,
-     0.16
+     0.995,
+     0.3
     ],
     [
-     0.82,
-     0.1,
+     0.0,
+     0.0,
      0.995,
-     0.62
+     0.4
     ]
    ],
-   "free_below": 0.825,
+   "free_below": null,
    "occ_frame": 10,
    "img": "p18.jpg",
    "words": 12,
-   "proposed": "The cut's move: the camera pushes into the computer screen on the table; the warm room falls away to the dark void where the first photo starts to grow (hand-off to Unit 5).",
+   "proposed": "Build the cut's move in JSON: pan right along the table to the computer, push in to its screen, the screen's dot becomes the dark void Unit 5 opens in.",
    "pad": 10,
    "visual": "new",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-04/groundtruth/v1/p10.jpg"
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-04/comic_v4/media-generation-u04-n18-v4-0-223618a8-c7dd-4dd0-902c-d59b4e46f85d.webp",
+   "source_comic": "media-generation-u04-n18-v4-0-223618a8-c7dd-4dd0-902c-d59b4e46f85d.webp"
   }
  ],
  "beats": {

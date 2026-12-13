@@ -38,7 +38,11 @@ for k, it in enumerate(C['items']):
     d.text((cx + 80, cy + 6), f"{it['label']}  ({it['weight'] * it['done']:.0f}/{it['weight']})", font=fnt(44), fill=INK)
 y += math.ceil(len(C['items']) / 2) * 78 + 40
 d.rounded_rectangle([mar, y, W // 2 - 40, HH - 90], 24, outline=(150, 150, 150), width=4)
-d.text((mar + 40, y + 30), "What's left to 99%", font=fnt(48, True), fill=INK); yy = y + 100
+d.text((mar + 40, y + 30), "What changed v3 → v4 (Hadi 01:48)", font=fnt(44, True), fill=(30, 60, 150)); yy = y + 95
+for c in C.get('changed', []):
+    for i, l in enumerate(textwrap.wrap(c, 82)): d.text((mar + 40, yy), ('• ' if i == 0 else '   ') + l, font=fnt(30), fill=(30, 60, 150)); yy += 38
+    yy += 6
+yy += 14; d.text((mar + 40, yy), "What's left to 99%", font=fnt(44, True), fill=INK); yy += 70
 for c in C['left']:
     for i, l in enumerate(textwrap.wrap(c, 80)): d.text((mar + 40, yy), ('• ' if i == 0 else '   ') + l, font=fnt(30), fill=(50, 50, 50)); yy += 38
     yy += 8
@@ -135,7 +139,7 @@ def panel_at(pg, d, p, x, yv):
     LETTERED[p['panel']] = (im.copy(), BOXES.get(p['panel'], []))
     pg.paste(im, (x, yv)); d.rectangle([x, yv, x + pw, yv + ph], outline=(30, 60, 150) if p.get('visual') == 'new' else INK, width=7 if p.get('visual') != 'new' else 12)
     n = p['note']
-    tag = ' · hinge-in (Unit 3)' if n.startswith('hinge-in') else ' · hinge-out (Unit 4 ends)' if n.startswith('hinge-out') else \
+    tag = ' · hinge-in (Unit 3)' if n.startswith('hinge-in') else ' · hinge → Unit 5' if n.startswith('hinge-out') else \
           ' · AUDIO OWED' if n.startswith('AUDIO OWED') else ''
     NEWV = p.get('visual') == 'new'
     if NEWV: tag += ' · NEW VISUAL (not yet in film)'

@@ -42,7 +42,7 @@
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
    "done": 0.95,
-   "evidence": "12 panels restyled from their own frame (prompts in PROMPTS.md before each call, rejected calls logged) + grade_v1_u04.py colour pass + fix_v2.py exact-content patches from our frames (P4, P5, P7, P8, P9, P14-P17, from fresh_check_v1/v2 findings); reuse panels documented; fresh_check_v3/v4/v5: 18/18 CONFIRMED; left: long arrows on P7-P9 slightly greener than the frame (look note, not counted); v3: 8 NEW VISUAL panels (N11-N18) generated with prompts recorded first, 2 rejected+redone (N15 scale, N16 comma fixed by code)"
+   "evidence": "12 panels restyled from their own frame (prompts in PROMPTS.md before each call, rejected calls logged) + grade_v1_u04.py colour pass + fix_v2.py exact-content patches from our frames (P4, P5, P7, P8, P9, P14-P17, from fresh_check_v1/v2 findings); reuse panels documented; fresh_check_v3/v4/v5: 18/18 CONFIRMED; left: long arrows on P7-P9 slightly greener than the frame (look note, not counted); v3: 8 NEW VISUAL panels (N11-N18) generated with prompts recorded first, 2 rejected+redone (N15 scale, N16 comma fixed by code); v4: P17 = N17 round-1 image (layout matches P16/frames), P18 = N18v4 restyle of cut frame 303.4 s (prompt in PROMPTS.md before the call)"
   },
   {
    "id": "visuals",
@@ -73,15 +73,22 @@
    "evidence": "Hadi's last 1%"
   }
  ],
- "eta_final_est": "v2 after Hadi's visual stamp/feedback (est., not a commitment)",
- "cover_note": "Transcript LOCKED 21:03 \u00b7 frames = our staging player \u00b7 P11-P18 NEW VISUALS (film still lacks them) \u00b7 80% gate = actual visuals",
+ "eta_final_est": "99% after Hadi's visual stamp of v4 (est., not a commitment)",
+ "cover_note": "Transcript LOCKED 21:03 \u00b7 frames = our staging player \u00b7 P11-P18 NEW VISUALS (film lacks them) \u00b7 B048 computer zoom = hinge into Unit 5",
  "left": [
-  "Hadi: stamp the visual layer or give feedback (80% checkpoint, actual-visuals rule 00:23)",
+  "Hadi: visual stamp of v4 (P17/P18 fixed per 01:48 review)",
   "Audio: locked takes for B036 s2, B038 s2-3, B044 (row 9551 TX-U04-LOCK), then re-time P2/P6/P13 from the new takes",
-  "Film must catch up with the NEW VISUAL panels P11-P18 (B043 picture, B044 home cues, B045-B047 moves, B048 push into the point): staging build rows",
+  "Film must catch up with the NEW VISUAL panels P11-P18 (B043 picture, B044 home cues, B045-B047 moves, B048 camera move to the computer + zoom): staging build rows",
   "Noema cross-check of this PDF",
   "CLOCK_TABLE.md: JSON vs screen time per beat",
   "B044 placeholder wav in the measurement copy differs from staging sha (mix unproven for that line)",
-  "Hadi's last 1%"
+  "Hadi's last 1%",
+  "Unit 5 PDF P1 must open on the same computer push-in (it still shows the held flower: Unit 5 v3 worker to align)"
+ ],
+ "changed": [
+  "P17 (B047): the 3D map was shifted left and shrunk; now the tray, 13-arrow flower and tags sit exactly where they sit in our frames B045\u2013B047 and P16 (round-1 image, no new generation); right-angle ticks and failing dashed trial arrows kept; the B047 line split into two linked balloons, same as P16.",
+  "P18 (B048): removed the black glowing circle (not in our video). New panel = the real move from ChatGPT's cut (303.4 s): the camera leaves the tray and moves along the table toward the small retro computer, then zooms into its screen.",
+  "HINGE: the computer zoom is the hinge into Unit 5 (same pattern as B009/B021/B036); Unit 5's PDF opens on the same move.",
+  "Everything else unchanged from v3."
  ]
 }
