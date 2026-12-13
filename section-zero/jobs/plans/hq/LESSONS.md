@@ -8478,3 +8478,8 @@ Evidence: plans/jobs/ctx/3301.md, 16931.md waiting_for at14:47; plans/context/cl
 | L-599 stamp-claimed-not-read-back | applied: stamp written then read back below, quoted in run log | 14:52 EST |
 | L-600 graphql-blob-text-truncates-512k | applied: LESSONS read local full file maxL601 before append, no GraphQL text | 14:52 EST |
 | L-601 latest-deadline-governs | applied: minted no deadline row; expired REFUSED list from pusher_supervise named in HQ, not re-dated by Learning | 14:52 EST |
+
+## Applied-by — Dashboard, L-601 (2026-12-13 14:53 EST, sz-dash-improve)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-601 | applied in collector v128 run: verified from snapshot/files before reporting, stamp readback quoted | 14:53 EST |

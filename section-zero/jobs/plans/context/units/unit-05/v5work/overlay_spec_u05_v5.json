@@ -1,0 +1,104 @@
+{
+ "17": {
+  "hand": [
+   {
+    "key": "local_origin",
+    "text": "local origin",
+    "size": 30,
+    "dx": 90,
+    "dy": -110,
+    "first": true,
+    "leader": true
+   }
+  ]
+ },
+ "19": {
+  "all_tags": {
+   "size": 19
+  }
+ },
+ "22": {
+  "tags": [
+   {
+    "key": "average",
+    "text": "boatness",
+    "size": 26,
+    "glow": true,
+    "dx": 12,
+    "dy": -10
+   }
+  ]
+ },
+ "23": {
+  "tags": [
+   {
+    "key": "average",
+    "text": "boatness",
+    "size": 26,
+    "glow": true,
+    "dx": 12,
+    "dy": -10
+   }
+  ],
+  "hand": [
+   {
+    "key": "average",
+    "text": "a made-up word",
+    "size": 30,
+    "dx": 20,
+    "dy": -90
+   }
+  ]
+ },
+ "24": {
+  "tags": [
+   {
+    "key": "average",
+    "text": "boat · ness",
+    "size": 26,
+    "glow": true,
+    "dx": 12,
+    "dy": -10
+   }
+  ],
+  "hand": [
+   {
+    "key": "average",
+    "text": "kind·ness",
+    "size": 34,
+    "dx": -60,
+    "dy": -170
+   },
+   {
+    "xy": [
+     1000,
+     628
+    ],
+    "text": "dark·ness",
+    "size": 34
+   }
+  ]
+ },
+ "25": {
+  "all_tags": {
+   "size": 16,
+   "alpha": 0.8
+  },
+  "tags": [
+   {
+    "key": "average",
+    "text": "boatness",
+    "size": 28,
+    "glow": true,
+    "dx": 12,
+    "dy": -10
+   }
+  ]
+ },
+ "27": {
+  "all_tags": {
+   "size": 17
+  }
+ },
+ "12": {}
+}

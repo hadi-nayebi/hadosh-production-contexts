@@ -1,0 +1,117 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT77",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/19019.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "audit77 flag1344-1 closed evidence + expired gate max-dl L-601",
+  "enqueued_at": 1797191451.7031388
+ },
+ {
+  "job_id": "GAPCLOSE-1443B",
+  "author": "ravi",
+  "files": [
+   "context/B107.2.md",
+   "context/B107.3.md",
+   "context/B107.4.md",
+   "context/reports/GAPCLOSE-1443B.md",
+   "jobs/ctx/19520.md"
+  ],
+  "lines_added": 67,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B107.2.md": [
+    2370,
+    3146
+   ],
+   "B107.3.md": [
+    0,
+    2267
+   ],
+   "B107.4.md": [
+    2108,
+    2895
+   ],
+   "GAPCLOSE-1443B.md": [
+    0,
+    1498
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B107.2/B107.3/B107.4 9 gaps re-anchored OPEN owner row12840 dl16:15/16:30/16:45, closed=0 honest",
+  "enqueued_at": 1797191582.7387233
+ },
+ {
+  "job_id": "REV-1443-CTX",
+  "author": "ravi",
+  "files": [
+   "context/reports/REV-1443-CTX.md",
+   "jobs/ctx/19113.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REV-1443-CTX.md": [
+    0,
+    1580
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review 18810/18708/18086 eff-yes; 18939/18979 gate REFUSED already reviewed",
+  "enqueued_at": 1797191607.0976179
+ },
+ {
+  "job_id": "SYNC-MERGE-1455",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12840.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1455",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-03/REF.md",
+   "context/units/unit-05/desc_v5.json",
+   "context/units/unit-05/v5work/overlay_spec_u05_v5.json",
+   "context/units/unit-05/v5work/overlay_u05_v5.py",
+   "context/units/unit-05/v5work/pv/preview.json",
+   "context/units/unit-05/v5work/scene_u05_v5.py",
+   "context/units/unit-05/v5work/shots_u05_v5.json",
+   "knowledge/BREACHES.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 1957,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "REF.md": [
+    10688,
+    12444
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]
