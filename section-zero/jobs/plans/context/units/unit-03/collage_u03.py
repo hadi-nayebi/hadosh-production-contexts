@@ -38,10 +38,16 @@ def pages(P, fr, newp, header, fnt, LOG, Lt):
             try: C1.tag(im, n, fnt, keep, p, av)
             except SystemExit: C1.tag(im, n, fnt, keep, None, av); LOG.append(f'collage P{n}: short tag (number only, times on 2x2 page)')
             if p.get('audio_owed'):
-                dd = ImageDraw.Draw(im); f = fnt(30 if w > 2000 else 24, True); t = ('B035.1 NEW · audio owed · motion PROPOSED (row 9221)' if p['beat'] == 'B035.1' else 'line LOCKED · audio owed (row 9221)')
-                tw = dd.textlength(t, font=f); dd.rounded_rectangle([w - tw - 50, h - 70, w - 14, h - 18], 10, fill=(255, 236, 200), outline=(190, 60, 30), width=4)
-                dd.text((w - tw - 32, h - 64), t, font=f, fill=(150, 40, 20))
+                dd = ImageDraw.Draw(im); f = fnt(30 if w > 2000 else 24, True); t = ('NEW VISUAL (not yet in film) · audio owed (row 9221)' if p['beat'] == 'B035.1' else 'line LOCKED · audio owed (row 9221)')
+                tw = dd.textlength(t, font=f)
+                if w >= 2000:
+                    dd.rounded_rectangle([w - tw - 50, h - 70, w - 14, h - 18], 10, fill=(255, 236, 200), outline=(190, 60, 30), width=4)
+                    dd.text((w - tw - 32, h - 64), t, font=f, fill=(150, 40, 20))
             pg.paste(im, (x, y)); d.rectangle([x, y, x + w, y + h], outline=INK, width=6)
+            if p.get('audio_owed') and w < 2000:   # v3: small panels carry the badge on the page under the panel, never over tags/labels (fresh check v3)
+                f = fnt(34, True); tw = d.textlength(t, font=f)
+                d.rounded_rectangle([x, y + h + 14, x + tw + 36, y + h + 70], 10, fill=(255, 236, 200), outline=(190, 60, 30), width=4)
+                d.text((x + 18, y + h + 22), t, font=f, fill=(150, 40, 20))
         out.append(pg)
     return out
 

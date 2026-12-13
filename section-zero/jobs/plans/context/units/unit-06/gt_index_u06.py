@@ -8,7 +8,7 @@ sub = sys.argv[1] if len(sys.argv) > 1 else 'raw'
 src = os.path.join(G, sub); dst = G if sub == 'raw' else os.path.join(G, 'nocap_p')
 os.makedirs(dst, exist_ok=True)
 rows = []
-sheet = Image.new('RGB', (480 * 4, 270 * 5), 'white'); d = ImageDraw.Draw(sheet)
+sheet = Image.new('RGB', (480 * 4, 270 * 6), 'white'); d = ImageDraw.Draw(sheet)
 for i, p in enumerate(P):
     im = Image.open(os.path.join(src, f"{p['frame']:05d}.png")).convert('RGB')
     im.save(os.path.join(dst, f"p{p['panel']:02d}.jpg"), quality=94)

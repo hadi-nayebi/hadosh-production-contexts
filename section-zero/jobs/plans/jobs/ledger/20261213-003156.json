@@ -1,0 +1,65 @@
+[
+ {
+  "job_id": "CTXREV-0013",
+  "author": "ravi",
+  "files": [
+   "context/B035.1.md",
+   "context/B049.1.md",
+   "context/B052.1.md",
+   "context/B053.1.md",
+   "context/CTX_RUN.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/10407.md",
+   "jobs/ctx/10424.md",
+   "jobs/ctx/10441.md"
+  ],
+  "lines_added": 619,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B035.1.md": [
+    2200,
+    3288
+   ],
+   "B049.1.md": [
+    2285,
+    2967
+   ],
+   "B052.1.md": [
+    2441,
+    3483
+   ],
+   "B053.1.md": [
+    2632,
+    3705
+   ],
+   "CTX_RUN.md": [
+    14282,
+    14615
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "unit6 desc exact, 11 gaps, 5 reviews, transcript gate L-417",
+  "enqueued_at": 1797139875.1986146
+ },
+ {
+  "job_id": "SWEEP-0031",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-03/collage_u03.py",
+   "context/units/unit-06/groundtruth/v1/INDEX.csv",
+   "context/units/unit-06/groundtruth/v1/nocap_p/INDEX.csv",
+   "context/units/unit-06/gt_index_u06.py",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 73,
+  "lines_removed": 23,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
