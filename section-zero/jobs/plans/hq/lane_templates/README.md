@@ -121,3 +121,8 @@ Every job ends with an edit in a beat or job file that a tool can count. For gap
 - Renumber via lesson_id.py only, re-census same commit; residual duplicate heading under a renumbered lesson is still a duplicate.
 - L-491: never pre-fill review block on own row (empty effective/reviewer refused, jobcommit exit19). L-493: parse failure = named defect, never pass/empty.
 - t-060: queued probe != dead server; do not restart warm server or re-stage 12254/3266 stills until queue clears (owner ravi dl07:30).
+
+## 22. Forward Applied-by L-496 + 3256 wording fix (Forward 06:34 EST, r-266, FWD-0633)
+- L-496: at finish ls unit dir; newer transcript/lock than measured = re-measure/patch delta same run. Forward 06:34: unit-12 TRANSCRIPT_v5=measured (281w ~96.6s 9/15), unit-13 TRANSCRIPT_LOCKED delta already in STANDARDS (310w ~108.4s); nothing newer, no patch.
+- Dup-heading census ['495','496'] named (L-495); author+topic cites until renumber.
+- 3256 waiting_for plan_ready(B063)=yes corrected; gate uncleared on 12254 effective:no still/probe12239, no pulses, json_writes=0.

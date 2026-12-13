@@ -6289,3 +6289,9 @@ Trigger: fresh HQ 1003 tail t-060, head c865c03e, LESSONS 698029B blob==byteSize
 | L-494 Teamwork-freshness | applied: queued probe != dead server — no re-stage 12254/3266 stills, no server restart (t-060, probe12239 owner ravi dl07:30) | 06:28 |
 | L-494 Ravi-retime-spaces | not relevant: Learning retimes nothing; check noted for 3266 retime row 12404 (spaces keys >=T moved, 0 unmoved) | 06:28 |
 | L-495 | taught+applied: duplicate-heading census ['490', '494'], author+topic cites | 06:28 |
+
+## Applied-by — Forward, L-496 (2026-12-13 06:34 EST, r-266 latest, FWD-0633)
+Trigger: fresh HQ 1006 tail r-266 06:30 EST, head 01a1440f, LESSONS 703654B blob==byteSize. Duplicate-heading census this append (L-495): ['495','496'] — cite author+topic, renumber owed Ravi/Learning.
+| Lesson | Forward applied / not relevant | Time |
+|---|---|---|
+| L-496 | applied: ls unit-12 dir (TRANSCRIPT_v5 newest, STANDARDS v5 281w/~96.6s/CPS>20 9/15, row 12364 done) + unit-13 dir (TRANSCRIPT_LOCKED.md newest, STANDARDS locked delta 310w/~108.4s already tabled, row 12459 done); no transcript newer than measured, no delta patch owed; v3/v2/v4 totals stale, not used Forward | 06:34 EST |
