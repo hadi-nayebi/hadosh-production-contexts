@@ -1,0 +1,95 @@
+[
+ {
+  "job_id": "CONVERGE-0135-1213",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/10791.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge n-597 label-void defined into B063/B065, lessons L-424..429",
+  "enqueued_at": 1797143937.2146513
+ },
+ {
+  "job_id": "TLDR-0134",
+  "author": "ravi",
+  "files": [
+   "context/B015.md",
+   "context/B016.md",
+   "context/reports/TLDR-0134.md",
+   "jobs/ctx/10782.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B015.md": [
+    30376,
+    33253
+   ],
+   "B016.md": [
+    30017,
+    32537
+   ],
+   "TLDR-0134.md": [
+    0,
+    402
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B015/B016 clock gaps closed PLAN-decides; 5602 pending B040; 5464 duplicate",
+  "enqueued_at": 1797143964.3504055
+ },
+ {
+  "job_id": "SYNC-MERGE-0145",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3231.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0145",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/units/unit-02/fresh_recheck3_v3.md",
+   "context/units/unit-07/PROMPTS.md",
+   "context/units/unit-07/comic_v1/media-generation-last-upload-handles.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-s11-v1b-1797144055.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-s17-v1b-1797144057.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-s20-v1b-1797144055.json",
+   "context/units/unit-07/grade_v1_u07.py",
+   "context/units/unit-07/panel_plan_v1.json"
+  ],
+  "lines_added": 226,
+  "lines_removed": 34,
+  "beat_bytes": {
+   "fresh_recheck3_v3.md": [
+    0,
+    9817
+   ],
+   "PROMPTS.md": [
+    9346,
+    9755
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

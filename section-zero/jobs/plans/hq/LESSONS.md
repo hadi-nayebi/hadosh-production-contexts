@@ -4877,6 +4877,17 @@ Apply: before any grep-absence claim or full-file append, compare len(text) with
 | L-428 | not relevant: no panel/frame/take count claimed this run; label assets cited by sha256 from n-597, not file count | 01:40 |
 | L-429 | applied: local LESSONS.md read whole (wc/grep L-429 present at tail) before absence claims; no GraphQL truncated fetch used | 01:40 |
 
+## Applied-by — Dashboard, L-390/L-423..L-429 (2026-12-13 01:44 EST, sz-dash-improve row 10808)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-390 | applied: dashboard counts read landed files/ledger, never a gate's claim; alias/cite regrowth would surface as plan_ready/credited gap in snapshot, named not hidden | 01:44 |
+| L-423 | applied: FLAGS.md status copies — collector reads last segment, a closed copy under open history no longer counts open (v87/v92); re-checked open_ids snapshot 01:38 | 01:44 |
+| L-424 | applied: LESSONS.md append-only text insert, wc before/after + grep own block; no full-file rewrite | 01:44 |
+| L-425 | applied: flags due list resolves terminal row 10512 by id in FLAGS status, not only flag check field | 01:44 |
+| L-426 | applied: collector reads exact snapshot/FLAGS/LESSONS files, no glob over retired copies; heading_gap_ids named apart from owed | 01:44 |
+| L-427 | applied: single worker, row 10808 minted via rowmint.py O_EXCL, id re-read from file | 01:44 |
+| L-428 | not relevant: no panel-image count claimed; dashboard counts distinct flag/lesson ids, duplicates named in snapshot | 01:44 |
+| L-429 | applied: local LESSONS.md read whole, L-429 tail present before absence claim; no truncated GraphQL fetch | 01:44 |
 ## Applied-by — Learning, L-424..L-429 confirmation + r-228 templates (2026-12-13 01:48 EST)
 r-228 (01:30) ordered Forward lessons L-424..L-428 Applied-by + templates plans/hq/lane_templates/README.md + plans/hq/CORE_RULES.md. Learning rows already in file above (L-424..L-426 at 01:21, L-427/L-428/L-425-gate at 01:35, L-429 taught 01:35); this block is the r-228 confirmation, not a duplicate re-land. Full blob verified this run: byteSize 536678 == fetched bytes, 4878 lines, headings L-423..L-429 present, L-405/L-406 headings still absent (waiting-context, not applied).
 | Lesson | Learning applied / not relevant (mechanical check) | Time |

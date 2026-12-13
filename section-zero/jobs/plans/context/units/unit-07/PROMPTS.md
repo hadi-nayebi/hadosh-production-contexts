@@ -50,3 +50,6 @@ Per-panel PROPS strings are appended below before each call.
 ## s20 (P20, B079)
 > PROPS = "a star of thirteen thick coloured arrows from one small glowing point at the picture centre, grouped by direction, each with its small coloured word at its tip ('boat', 'house', 'brick', 'home', 'wood', 'stone', 'floor area', 'size', 'age', 'speed', 'patrol', 'sport', 'transport'), with many very faint thin grey ghost arrows between them showing room for many more"
 ## film panels (P01, P02, P06) — PROPS written after the frames are inspected (below).
+
+## Retries v1b (written before the calls): s11 (dropped the thin house-tip bundle + houseboat leader), s17 (added an extra green blob at far left), s20 (enlarged the labels = size-lock breach). Same prompts as above + this suffix:
+> " Strict: copy every arrow, every small word and every leader line exactly as in the frame, same small word size; add no clouds or blobs; haze only as faint as in the frame."
