@@ -1,19 +1,64 @@
 {
+ "unit_id": "unit-14",
+ "title": "The answer + invitation: directions carry meaning; birth of transformers; Chapter One",
+ "beats": [
+  "B106",
+  "B106.1",
+  "B106.2",
+  "B106.3",
+  "B106.4",
+  "B106.5",
+  "B107",
+  "B107.1",
+  "B107.2",
+  "B107.3",
+  "B107.4"
+ ],
+ "beat_count": 11,
+ "boundary": "Opens after Unit 13 B104.6 'So guessing, again and again, set every knob. Everything the model knows, it learned from what people wrote.' with B106 back at the workshop: 'We started with one question…'; ends B107.4 'And the picture you developed here comes with us.' (end card).",
+ "compartment": "JSON object compartment: one unit = variable beat count",
+ "cut_range_s": "CLK by narration (ChatGPT's B106/B107 were the old bank lines, superseded; est. per STANDARDS.md)",
+ "talking_point": "answer the opening question (B001): one number names a word but can't hold meaning; a direction can, alike in more than one way; more numbers = more ways to differ; a model gives each word a direction and lets the words before it adjust it; birth of transformers, the language models behind today's chatbots; next episodes: paper → ChatGPT in less than ten years; Chapter One; subscribe/follow; the picture comes with us",
+ "arc": "ARC-21/ARC-22",
+ "sources": "units/unit-14/TRANSCRIPT_LOCKED.md (v4); TRANSCRIPT_v1–v4; STANDARDS.md; hadi-chat 2026-12-13 05:38, 06:40, 06:44, 06:58",
+ "hold_beats": [],
+ "low_hadi_words": false,
+ "defined_by": "Hadi 2026-12-13 05:38 (ending answers the opening question + invitation, own unit); boundary = locked transcript",
+ "maturity": "Transcript LOCKED 2026-12-13 06:58 EST. Visual PDF v1 next (all NEW VISUAL; returns to the Unit 1 workshop look). Hadi 06:58: units without visuals may still have their transcript adjusted to fit the visual in the visual pass.",
+ "plan_ready": false,
+ "json_writes": 0,
+ "transcript_status": "LOCKED by Hadi 2026-12-13 06:58 EST ('twelve and fourteens are good so let's lock all of our transcripts now at this stage we may have other adjustments later … for the ones that we don't have visuals their transcripts are prone to be adjusted to fit with the visual'); default frozen, changes ALT only or in PDF/visual build cycles",
+ "transcript_file": "units/unit-14/TRANSCRIPT_LOCKED.md",
+ "beat_id_map": {},
+ "id_note": "B106/B107 are original ChatGPT ids (old bank lines 'Take the word bank…' / 'Meet me at the bank…', superseded by Units 12–14) reused as anchors; their beat files keep the old rows as history. B107-ALT-a/B107-ALT-b are pre-lock versions of the OLD B107 wording — stale, not versions of the locked line.",
+ "visual_gate": "80% GATE = ACTUAL VISUALS: nothing in this unit is in the film yet → every panel NEW VISUAL (not yet in film); any panel without a confirmed visual caps at 79. Hadi 2026-12-13 03:47 rules: real lit 3D tubes/cones, no 2D fans, no flat planes/shaded areas, film style of Unit 5 P10–P12; ≤79 until Hadi reviews clear visuals. Unit 14 returns to the workshop: Unit 1 look (wide workshop table, book + CRT, WORDS/NUMBERS props), tray small and glowing; Chapter One title card + subscribe/follow card + end card.",
+ "recalls": {
+  "unit-01 B001": "how a language model turns words into numbers without losing their meaning",
+  "unit-02": "one number for every word",
+  "unit-03 B027/B030": "alike in more than one way",
+  "unit-13 B104.5": "twelve thousand dimensions leave room"
+ },
+ "rows": {
+  "lock": 12830,
+  "tx": 12840,
+  "pdf": 12850
+ },
+ "prev_retired_tombstone": {
   "unit_id": "unit-14",
   "title": "Reverse ness highway",
   "beats": [
-    "B094.5",
-    "B094.6",
-    "B094.7",
-    "B094.8",
-    "B094.9",
-    "B094.10"
+   "B094.5",
+   "B094.6",
+   "B094.7",
+   "B094.8",
+   "B094.9",
+   "B094.10"
   ],
   "beat_count": 6,
   "boundary": {
-    "starts": "B094e camera leaves the category ball for the boat/boatness tip (B094d→B094e handoff)",
-    "ends": "B094j every ness arrow points one far way: the quality of being (B094j)",
-    "excludes": "B094d and earlier = old unit-17; B095 onward = old unit-19"
+   "starts": "B094e camera leaves the category ball for the boat/boatness tip (B094d→B094e handoff)",
+   "ends": "B094j every ness arrow points one far way: the quality of being (B094j)",
+   "excludes": "B094d and earlier = old unit-17; B095 onward = old unit-19"
   },
   "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
   "cut_range_s": "CLK by narration (ChatGPT numbering diverges after B068)",
@@ -31,4 +76,5 @@
   "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-18; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5 | 23:40 EST: Hadi confirmed Unit 6 = B057–B065 + B059.1 (23:29), old unit-07 (B063–B065) absorbed; renumbered unit-15→unit-14.",
   "beat_ids_note": "BEAT-IDS-2308: ids per plans/context/BEAT_IDS.md (Hadi 23:08; inserted beats = point numbers, letters = versions)",
   "retired": true
+ }
 }

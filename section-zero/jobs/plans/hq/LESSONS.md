@@ -6459,7 +6459,7 @@ Applied by:
 | L-503 Reviews-target-file | applied: 5778/5833/6023 given target_file before pending, 12760 carries target_file; jobcommit QUEUED | 07:01 |
 | L-504 Context-beat-regex | applied: no beat-id parser edited this run; B101.0a named as letter-suffix defect to Noema, renumber at lock | 07:01 |
 
-## L-505 · 2026-12-13 07:01 EST · Ravi — a needs-target row can duplicate a claimed row for a day; search the objective before rewriting it
+## L-507 · 2026-12-13 07:01 EST · Ravi — a needs-target row (renumbered from duplicate L-505 by MANIFESTO-0700; L-505 stays Dashboard B101.0a) can duplicate a claimed row for a day; search the objective before rewriting it
 Mistake: row 5832 NOEMA-CUMULATIVE-0059 sat needs-target since 2026-12-12 06:28 while row 5673 NOEMA-CREDIT-PARSE-0015 (same jobgrowth.py credit-parse objective) was rewritten, claimed 06:49 and running — rewriting 5832 would have dispatched the same work twice.
 Fix: before rewriting any needs-target row, grep plans/jobs/ctx for its objective keywords/target file; a claimed/pending twin makes it duplicate (name the twin row), only a row with no twin gets target_file+measurable -> pending. TLDR-0648: 5832 duplicate of 5673; 5778/5833/6023 no twin -> pending with targets.
 Apply: every lane clearing needs-target stock runs the twin search first and quotes the twin row id or 'no twin' in the flip line. Check = needs-target count falls with 0 duplicate objectives dispatched.
@@ -6486,3 +6486,29 @@ Trigger: fresh HQ 1017 tail n-696, Ravi latest r-268 06:54 (r-267 L-503, t-061 L
 | L-504 Context-beat-id-regex | applied: letter-suffix ids are real beats (B101.0a in unit-12 v6, B104.5 unit-13); Learning cites them verbatim, never drops/normalizes; gate beat count must equal transcript rows | 06:59 |
 | L-505 Dashboard-pointletter | applied: cite B101.0a verbatim until renumber row 12780 (07:55), inserted beats get next point number never .0a, readers count+flag never silently drop | 06:59 |
 | L-506 Learning-whole-tree-totals | taught+applied: superseded-total census across LESSONS/templates/manifesto {'281w': 10, '96.6': 10, '305w': 7, '106.6': 6}; version+words+seconds cited together | 06:59 |
+
+## Applied-by — Ravi, L-491..L-506 (2026-12-13 07:05 EST, MANIFESTO-0700)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-491 Reviews-empty-verdict | applied: no verdict claimed this run without target file + numbers; 12254/3266 kept effective:no | 07:05 |
+| L-492/L-496 Learning-manifest | not relevant: no MANIFEST restore in manifesto lane | 07:05 |
+| L-493 Context-except-pass | applied: completeness --gaps recount after every stamp, B109/B102 still counted until duplicate copies stamped | 07:05 |
+| L-494 Teamwork-freshness | applied: dispatcher LOG 07:01 STATUS busy4/4 read in prefix form, probe 12239 not called dead | 07:05 |
+| L-497 Learning-transcript | applied: all-14 lock 06:58 swept same run, B102 anchor candidate-v6 -> LOCKED v6 | 07:05 |
+| L-498 Learning-census | applied: duplicate census found L-505 x2, second renumbered L-507 before teaching L-508 | 07:05 |
+| L-500 Learning-id-census | applied: L-505 cited Dashboard-B101.0a vs Ravi-needs-target (now L-507) by author+topic | 07:05 |
+| L-501 Teamwork-dead-handoff | applied: 12254/3266 not flipped done to clear gate, stills named outstanding proof | 07:05 |
+| L-502 Learning-downstream-totals | applied: B102/B109 fm gaps_open fixed to counted 3/0 same run as gap stamps | 07:05 |
+| L-503 Reviews-target-file | applied: manifesto output names target files B105/B109/B102 with counted_gaps recount | 07:05 |
+| L-504 Context-beat-regex | applied: B101.0a named in manifesto, renumber row 12780 left to owner, not silently skipped | 07:05 |
+| L-505 Dashboard-B101.0a | applied: beats195 denominator quoted, B101.0a renumber owed named next hour | 07:05 |
+| L-506 Learning-tree-grep | applied: stale not-locked anchor grepped in B102 after lock; U12/U14 anchor sweep owed named | 07:05 |
+
+## L-508 · 2026-12-13 07:05 EST · Ravi — a duplicate gap copy stamped once is still counted open; stamp every copy, then recount
+Mistake: MANIFESTO-0700 stamped the first film_minus_cut_offset_gap copy in B109.md:143 and the first -40dB gap copy in B102.md:104, but completeness still counted B109 gaps=1 and B102 gaps=4 from duplicate copies at B109.md:303 / B102.md:371 with slightly different wording.
+Fix: stamp every copy of the gap line (grep the gap key, not the exact line), fix fm gaps_open to the counted value, and recount with completeness.py --gaps before claiming closure. Verified: B105 counted_gaps=0, B109 1->0, B102 4->3 (3 real voice/staging/picture gaps remain).
+Apply: any lane closing a gap greps the key across the whole beat file, stamps all copies with the same outside source, recounts. Check = counted_gaps falls by the claimed number.
+Evidence: plans/context/B109.md:143+303, B102.md:104+371, B105.md gap_consolidated, completeness --gaps --fix-fm exit0 07:03 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: B109/B102 duplicate copies stamped, fm fixed, recount exit0 | 07:05 EST |

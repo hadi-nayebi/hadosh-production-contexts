@@ -21,7 +21,7 @@
   "B104.6"
  ],
  "beat_count": 17,
- "boundary": "Opens after Unit 12 (attention; hinge B102.3 draft 'to guess the next word well…', Unit 12 NOT locked) with B103 'Take the river again. The river rose over its bank, and flooded the…' (~2 s silent blank hold); ends B104.6 'So guessing, again and again, set every knob. Everything the model knows, it learned from what people wrote.' → Unit 14 (answer + invitation, draft v1, not locked).",
+ "boundary": "Opens after Unit 12 (attention; hinge B102.3 'And to guess the next word well…', Unit 12 LOCKED 06:58) with B103 'Take the river again. The river rose over its bank, and flooded the…' (~2 s silent blank hold); ends B104.6 'So guessing, again and again, set every knob. Everything the model knows, it learned from what people wrote.' → Unit 14 (answer + invitation, LOCKED 06:58).",
  "compartment": "JSON object compartment: one unit = variable beat count",
  "cut_range_s": "CLK by narration (no cut picture: ChatGPT's cut ends at B107; ~108 s est. per STANDARDS.md)",
  "talking_point": "viewer guesses the blank; the last word's direction points ahead; back to the sphere surface, the guess is a point; zoom — the area shrinks but never to one word (fields, town, village); pick by closeness, this time town; bias: bank carries what the model read (town pages) — baked in from the text; loop writes word by word (every chatbot answer); training nudges knobs toward the right answer; small job needs all of language; five thousand years of writing, twelve thousand dimensions; everything learned from what people wrote",

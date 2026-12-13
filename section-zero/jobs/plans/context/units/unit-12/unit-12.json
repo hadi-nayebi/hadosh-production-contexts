@@ -1,22 +1,76 @@
 {
+ "unit_id": "unit-12",
+ "title": "Attention: same word, different meaning (bank); context, borrowing, knobs, next-word equations",
+ "beats": [
+  "B099",
+  "B099.1",
+  "B099.2",
+  "B099.3",
+  "B100",
+  "B100.1",
+  "B100.2",
+  "B100.3",
+  "B100.4",
+  "B101",
+  "B101.1",
+  "B101.2",
+  "B102",
+  "B102.1",
+  "B102.2",
+  "B102.3"
+ ],
+ "beat_count": 16,
+ "boundary": "Opens after Unit 11 hinge B098.3 'But adding has a catch. The same word doesn't always point the same way.' with B099 'Language is tricky…'; ends B102.3 'And to guess the next word well, a model has to know how every word before it shapes the meaning.' → Unit 13 (prediction, locked).",
+ "compartment": "JSON object compartment: one unit = variable beat count",
+ "cut_range_s": "CLK by narration (no cut picture: ChatGPT's cut has no matching stretch; est. per STANDARDS.md)",
+ "talking_point": "language is tricky: bank = same spelling, two meanings; on its own bank can't decide and plain adding can't tell the two banks apart; we read words in context; earlier words only have their direction, so bank borrows from them; still adding, not one simple sum; unequal amounts, looking back again and again; attention + 2017 paper; context window = how far a word looks back; knobs; translations helped but are limited; hide the next word and guess it — every page holds the answers",
+ "arc": "ARC-16..19",
+ "sources": "units/unit-12/TRANSCRIPT_LOCKED.md (v6); TRANSCRIPT_v4–v6; STANDARDS.md; hadi-chat 2026-12-13 05:55 lens, 06:03 score 90, 06:44 context window, 06:58 lock",
+ "hold_beats": [],
+ "low_hadi_words": false,
+ "defined_by": "Hadi 2026-12-13 05:55 lens (attention + knobs + next-word equation; prediction itself in Unit 13); boundary = locked transcript",
+ "maturity": "Transcript LOCKED 2026-12-13 06:58 EST. Visual PDF v1 next (all NEW VISUAL; Hadi 03:47 real-3D rules). Hadi 06:58: units without visuals may still have their transcript adjusted to fit the visual in the visual pass.",
+ "plan_ready": false,
+ "json_writes": 0,
+ "transcript_status": "LOCKED by Hadi 2026-12-13 06:58 EST ('twelve and fourteens are good so let's lock all of our transcripts now at this stage we may have other adjustments later … for the ones that we don't have visuals their transcripts are prone to be adjusted to fit with the visual'); default frozen, changes ALT only or in PDF/visual build cycles",
+ "transcript_file": "units/unit-12/TRANSCRIPT_LOCKED.md",
+ "beat_id_map": {
+  "B101.0a": "B101.1",
+  "B101.1": "B101.2"
+ },
+ "visual_gate": "80% GATE = ACTUAL VISUALS: nothing in this unit is in the film yet → every panel NEW VISUAL (not yet in film); any panel without a confirmed visual caps at 79. Hadi 2026-12-13 03:47 rules: real lit 3D tubes/cones, no 2D fans, no flat planes/shaded areas, film style of Unit 5 P10–P12; ≤79 until Hadi reviews clear visuals. Previous-video link card '3.2 Quadrillion Tokens' + 2017 paper title card at B101 (on screen, not spoken).",
+ "recalls": {
+  "unit-11 B098": "context window, everything the model is reading right now",
+  "unit-11 B098.3": "The same word doesn't always point the same way.",
+  "unit-09 B086.5": "2017 paper tested on translation"
+ },
+ "rows": {
+  "lock": 12800,
+  "tx": 12810,
+  "pdf": 12820
+ },
+ "closes_rows": [
+  12780
+ ],
+ "prev_retired_tombstone": {
   "unit_id": "unit-12",
   "title": "Back in concept space: phrases, definitions, the calculator again",
   "beats": [
-    "B086.5",
-    "B087",
-    "B088",
-    "B089",
-    "B092",
-    "B092.1",
-    "B092.2",
-    "B093",
-    "B094"
+   "B086.5",
+   "B087",
+   "B088",
+   "B089",
+   "B092",
+   "B092.1",
+   "B092.2",
+   "B093",
+   "B094"
   ],
   "beat_count": 9,
   "boundary": {
-    "starts": "B086e \"back in concept space\", token space line (B086e)",
-    "ends": "B094 \"that's the calculator again\" (B094)",
-    "excludes": "B086d and earlier = old unit-15; B094a onward = old unit-17"
+   "starts": "B086e \"back in concept space\", token space line (B086e)",
+   "ends": "B094 \"that's the calculator again\" (B094)",
+   "excludes": "B086d and earlier = old unit-15; B094a onward = old unit-17"
   },
   "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
   "cut_range_s": "CLK by narration (ChatGPT numbering diverges after B068)",
@@ -24,8 +78,8 @@
   "arc": "ARC-12",
   "sources": "HADI_ARC ARC-12; mem 12-10#L806; B086e-B094.md; B087-ALT-a/b.md",
   "hold_beats": [
-    "B087-ALT-a",
-    "B087-ALT-b"
+   "B087-ALT-a",
+   "B087-ALT-b"
   ],
   "low_hadi_words": true,
   "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
@@ -37,8 +91,9 @@
   "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-16; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5 | 23:40 EST: Hadi confirmed Unit 6 = B057–B065 + B059.1 (23:29), old unit-07 (B063–B065) absorbed; renumbered unit-13→unit-12.",
   "beat_ids_note": "BEAT-IDS-2308: ids per plans/context/BEAT_IDS.md (Hadi 23:08; inserted beats = point numbers, letters = versions)",
   "versions": [
-    "B087-ALT-a",
-    "B087-ALT-b"
+   "B087-ALT-a",
+   "B087-ALT-b"
   ],
   "retired": true
+ }
 }

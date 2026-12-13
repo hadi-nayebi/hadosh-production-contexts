@@ -1,0 +1,119 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-070333.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch dc3118c ledger (1 jobs)",
+  "enqueued_at": 1797163413.3209317
+ },
+ {
+  "job_id": "TLDR-0648-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-0648-1213.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "TLDR-0648-1213.md": [
+    329,
+    561
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "lessons L-500..505, HQ ack, chart 0702",
+  "enqueued_at": 1797163466.047582
+ },
+ {
+  "job_id": "ATOM-B036-GHOST-CHIPS-END",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B036-GHOST-CHIPS-END.md",
+   "jobs/ctx/12530.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ATOM-B036-GHOST-CHIPS-END.md": [
+    0,
+    861
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "ghost chips prims76-87 opacity 0 from film 264.149, enqueued 1797163249055 spool 4e46f943 != base 8e7907bc, validator delta0, frame render timed out 3x",
+  "enqueued_at": 1797163583.518107
+ },
+ {
+  "job_id": "SYNC-MERGE-0707",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12540.md",
+   "jobs/ctx/12766.md",
+   "jobs/ctx/12780.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0707",
+  "author": "ravi",
+  "files": [
+   "context/BEAT_IDS.md",
+   "context/UNITS.md",
+   "context/units/unit-05/v4work/shots_u05_v4.json",
+   "context/units/unit-07/out/boxes_v2.json",
+   "context/units/unit-10/v1work/render/p25.proj.json",
+   "context/units/unit-11/v1work/shots_u11_v1.json",
+   "context/units/unit-12/STANDARDS.md",
+   "context/units/unit-12/TRANSCRIPT_LOCKED.md",
+   "context/units/unit-12/lock_u12_u14.py",
+   "context/units/unit-12/unit-12.json",
+   "context/units/unit-13/unit-13.json",
+   "context/units/unit-13/v1work/render/p11.proj.json",
+   "context/units/unit-13/v1work/render/p12.proj.json",
+   "context/units/unit-14/unit-14.json"
+  ],
+  "lines_added": 375,
+  "lines_removed": 79,
+  "beat_bytes": {
+   "BEAT_IDS.md": [
+    1707,
+    2142
+   ],
+   "UNITS.md": [
+    15946,
+    18343
+   ],
+   "STANDARDS.md": [
+    15378,
+    15503
+   ],
+   "TRANSCRIPT_LOCKED.md": [
+    5750,
+    6179
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 14 drifted text files"
+ }
+]

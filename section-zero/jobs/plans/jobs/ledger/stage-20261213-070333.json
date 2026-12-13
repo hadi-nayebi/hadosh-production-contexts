@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ATOM-B036-GHOST-CHIPS-END",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: ATOM-B036-GHOST-CHIPS-END row 12530 ghost chips prims76-87 opacity 0 from film 264.149 voice start, prim28 dissolve unchanged, validator delta0",
+  "files": [
+   "system/scenes/section-zero/b036-040.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "dc3118cc714b85a5b10efa0f8bec806b42ae038e"
+ }
+]
