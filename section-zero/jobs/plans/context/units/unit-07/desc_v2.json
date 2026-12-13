@@ -16,20 +16,13 @@
    "t1": 436.57,
    "frame_t": 435.6,
    "film_frame_t": 435.6,
-   "status": "built",
+   "status": "new visual",
    "audio_owed": true,
    "words": 13,
    "note": "",
-   "moves": "Film (built, b066): the camera arrives at the house tip; the local 2D homes map opens like the boats' map did: 13 cream rays from a glowing centre (12 intake homes + a seeded 13th), 'house' label fading, ceramic timber cabin and stone manor props with name labels; floor area / age axes draw on. Old take plays (\"\u2026homes spread out\u2026\" wording differs).",
-   "keepout": [
-    [
-     0.05,
-     0.08,
-     0.86,
-     0.7
-    ]
-   ],
-   "img": "p01.jpg"
+   "moves": "Film today (435.6 s on staging) shows this moment as a flat 2D fan \u2014 replaced here by the 3D rebuild Hadi's 03:47 rule requires; staging rebuild owed. NEW VISUAL (not yet in film; real 3D render in Blender from seeded intake data \u2014 spec_u07_v2.py / blender_u07_v2.py: emissive tube arrows with cone heads, dark void, soft origin halo, no planes, no axis lines): B066 s1. Camera arrives at the tip of the house arrow: the house bundle comes in from the far origin on the left and, at the soft local-origin halo, bends into 13 home directions in 3D (12 intake homes + a seeded 13th). Ceramic timber cabin (48 sq m, 75 yr) and stone manor (284 sq m, 135 yr) props from b066 sit at their tips; 'house' word on the bundle.",
+   "img": "p01.jpg",
+   "film_flat_2d": true
   },
   {
    "panel": 2,
@@ -44,20 +37,13 @@
    "t1": 439.37,
    "frame_t": 438.9,
    "film_frame_t": 438.9,
-   "status": "built",
+   "status": "new visual",
    "audio_owed": true,
    "words": 12,
    "note": "",
-   "moves": "Film (built): axis words 'floor area' and 'age' settle at the ends of the thin grey axes on their spoken words; map holds still.",
-   "keepout": [
-    [
-     0.05,
-     0.08,
-     0.86,
-     0.66
-    ]
-   ],
-   "img": "p02.jpg"
+   "moves": "Film today (438.9 s on staging) shows this moment as a flat 2D fan \u2014 replaced here by the 3D rebuild Hadi's 03:47 rule requires; staging rebuild owed. NEW VISUAL (not yet in film; real 3D render in Blender from seeded intake data \u2014 spec_u07_v2.py / blender_u07_v2.py: emissive tube arrows with cone heads, dark void, soft origin halo, no planes, no axis lines): B066 s2. Same 13 directions, camera eased slightly closer; 'floor area' and 'age' words appear where those two numbers lean (no axis lines \u2014 directions only).",
+   "img": "p02.jpg",
+   "film_flat_2d": true
   },
   {
    "panel": 3,
@@ -78,15 +64,7 @@
    "audio_owed": true,
    "words": 14,
    "note": "",
-   "moves": "NEW VISUAL (not yet in film; drawn in code from our own film assets + intake geometry, v2 redraw \u2014 no generator pass): B067. The timber cabin and the stone cottage sit together at the left; in the data they are now the same size and age (48 sq m, 75 yr \u2014 the locked line), so their two rays land on the same spot (drawn a few px apart) and glow warm among 13 rays from one origin. Film today (439.8-445.0 s): map carried over with cabin + manor, no glow, no cottage; old line.",
-   "keepout": [
-    [
-     0.062,
-     0.158,
-     0.92,
-     0.77
-    ]
-   ],
+   "moves": "NEW VISUAL (not yet in film; real 3D render in Blender from seeded intake data \u2014 spec_u07_v2.py / blender_u07_v2.py: emissive tube arrows with cone heads, dark void, soft origin halo, no planes, no axis lines): B067. The timber cabin and the stone cottage now carry the same numbers (both 48 sq m, 75 yr \u2014 the locked 'same size, same age'), so their two arrows land side by side, both glowing brighter than the other 11.",
    "img": "p03.jpg"
   },
   {
@@ -106,15 +84,7 @@
    "audio_owed": true,
    "words": 5,
    "note": "",
-   "moves": "NEW VISUAL (not yet in film; drawn in code from our own film assets + intake geometry, v2 redraw \u2014 no generator pass): Held on the pair; the film's own '?' chip (b059-slot-question) pops beside 'age' on \"apart\". Still 13 rays, nothing moves to answer yet. Film today (440.0 s): the '?' chip is already in b066-071 at this spot.",
-   "keepout": [
-    [
-     0.062,
-     0.149,
-     0.92,
-     0.77
-    ]
-   ],
+   "moves": "NEW VISUAL (not yet in film; real 3D render in Blender from seeded intake data \u2014 spec_u07_v2.py / blender_u07_v2.py: emissive tube arrows with cone heads, dark void, soft origin halo, no planes, no axis lines): B067 s2 'What would tell them apart?': pushed in on the pair; the film's own '?' chip (b059) appears beside the two tips.",
    "img": "p04.jpg"
   },
   {
@@ -134,15 +104,7 @@
    "audio_owed": true,
    "words": 10,
    "note": "",
-   "moves": "NEW VISUAL (not yet in film; drawn in code from our own film assets + intake geometry, v2 redraw \u2014 no generator pass): B068. The map tilts back into a see-through floor (display camera yaw 35\u00b0, pitch 45\u00b0, so every head stays readable; staging b068 uses 17\u00b0/68\u00b0) and a third axis rises straight up from the centre (mirrors the speed rise, B038), word 'material'. 'age' and 'floor area' name the two floor axes; 13 rays. Film today (445.0-447.6 s): flat map, no tilt, no third axis.",
-   "keepout": [
-    [
-     0.36,
-     0.19,
-     0.982,
-     0.92
-    ]
-   ],
+   "moves": "NEW VISUAL (not yet in film; real 3D render in Blender from seeded intake data \u2014 spec_u07_v2.py / blender_u07_v2.py: emissive tube arrows with cone heads, dark void, soft origin halo, no planes, no axis lines): B068 s1. A third number arrives: a new pale 'material' arrow rises out of the local origin in its own perpendicular 3D direction; the 13 home directions hold.",
    "img": "p05.jpg"
   },
   {
@@ -158,20 +120,13 @@
    "t1": 450.17,
    "frame_t": 448.4,
    "film_frame_t": 448.4,
-   "status": "built",
+   "status": "new visual",
    "audio_owed": true,
    "words": 12,
    "note": "",
-   "moves": "Film (built, b068): rays recolour by material on the spoken words wood / brick / stone (inks from home_space.py) and the three material labels appear at the right. Still flat (the third axis of P5 is not in the film yet).",
-   "keepout": [
-    [
-     0.05,
-     0.08,
-     0.86,
-     0.72
-    ]
-   ],
-   "img": "p06.jpg"
+   "moves": "Film today (448.4 s on staging) shows this moment as a flat 2D fan \u2014 replaced here by the 3D rebuild Hadi's 03:47 rule requires; staging rebuild owed. NEW VISUAL (not yet in film; real 3D render in Blender from seeded intake data \u2014 spec_u07_v2.py / blender_u07_v2.py: emissive tube arrows with cone heads, dark void, soft origin halo, no planes, no axis lines): B068 s2. The 13 arrows take their material colours on the spoken words (wood amber, brick rose, stone blue-grey, home_space.py inks); the cabin/cottage pair is still together because material has not moved them yet. Coloured word labels by each group, no '?' chip.",
+   "img": "p06.jpg",
+   "film_flat_2d": true
   },
   {
    "panel": 7,
@@ -190,27 +145,7 @@
    "audio_owed": true,
    "words": 8,
    "note": "",
-   "moves": "NEW VISUAL (not yet in film; drawn in code from our own film assets + intake geometry, v2 redraw \u2014 no generator pass): B068.1. The homes lift to their material height (wood up / brick level / stone down): the cabin rises, the cottage drops, a white double arrow between them shows the split; the other 11 rays (dimmed) keep their material colour. 13 rays from one origin. Film today (none): no B068.1 slot on staging.",
-   "keepout": [
-    [
-     0.06,
-     0.16,
-     0.24,
-     0.72
-    ],
-    [
-     0.24,
-     0.22,
-     0.9,
-     0.9
-    ],
-    [
-     0.38,
-     0.15,
-     0.62,
-     0.24
-    ]
-   ],
+   "moves": "NEW VISUAL (not yet in film; real 3D render in Blender from seeded intake data \u2014 spec_u07_v2.py / blender_u07_v2.py: emissive tube arrows with cone heads, dark void, soft origin halo, no planes, no axis lines): B068.1 s1 'Now the cabin and the cottage pull apart.': material bends each home into a sector \u2014 the cabin (wood) swings up, the cottage (stone) swings down; a white double-headed 3D rod marks the gap opening between them. Other homes dimmed.",
    "img": "p07.jpg"
   },
   {
@@ -230,15 +165,7 @@
    "audio_owed": true,
    "words": 11,
    "note": "",
-   "moves": "NEW VISUAL (not yet in film; drawn in code from our own film assets + intake geometry, v2 redraw \u2014 no generator pass): Same-material homes point together: three faint tinted planes (wood / brick / stone), 13 rays from the local origin (4 wood, 5 brick, 4 stone), each ending on its material's plane. Film today (none): no slot.",
-   "keepout": [
-    [
-     0.272,
-     0.102,
-     0.926,
-     1
-    ]
-   ],
+   "moves": "NEW VISUAL (not yet in film; real 3D render in Blender from seeded intake data \u2014 spec_u07_v2.py / blender_u07_v2.py: emissive tube arrows with cone heads, dark void, soft origin halo, no planes, no axis lines): B068.1 s2. Homes built from the same material now point together: wood up, brick back into depth, stone down \u2014 three bundles of real 3D arrows, word labels wood / brick / stone at each bundle.",
    "img": "p08.jpg"
   },
   {
@@ -564,15 +491,7 @@
    "audio_owed": true,
    "words": 13,
    "note": "",
-   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B078. Camera re-frames on the origin as a 13-direction star; 'size', 'age', 'speed' arrive with a glow, each its own direction (13 labelled: boat, house, floor area, age, size, speed, wood, brick, stone, patrol, sport, transport, home). Film today (498.6-504.9 s): void.",
-   "keepout": [
-    [
-     0.292,
-     0.347,
-     0.725,
-     0.899
-    ]
-   ],
+   "moves": "NEW VISUAL (not yet in film; real 3D render in Blender from the v1 concept layout \u2014 spec_u07_v2.py / blender_u07_v2.py: emissive tube arrows with cone heads, dark void, soft origin halo, no planes, no axis lines): B078. The concept space: 13 straight 3D directions from one origin (concept directions do not bend), each with its own depth so they read as a sphere sector, not a fan; 'size', 'age', 'speed' arrive brighter. Labels at the tips.",
    "img": "p16.jpg"
   },
   {
@@ -594,15 +513,7 @@
    "audio_owed": true,
    "words": 10,
    "note": "",
-   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B081 s1-2. Directions start to regroup: wood and stone swing together (dashed ghosts where they were) inside a green haze, word 'nature'. Film today (525.1-530.9 s): void.",
-   "keepout": [
-    [
-     0.205,
-     0.347,
-     0.725,
-     0.899
-    ]
-   ],
+   "moves": "NEW VISUAL (not yet in film; real 3D render in Blender from the v1 concept layout \u2014 spec_u07_v2.py / blender_u07_v2.py: emissive tube arrows with cone heads, dark void, soft origin halo, no planes, no axis lines): B081 s1\u20132. Directions start to regroup: wood and stone swing together; word 'nature' by them.",
    "img": "p17.jpg"
   },
   {
@@ -624,15 +535,7 @@
    "audio_owed": true,
    "words": 17,
    "note": "",
-   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B081 s3-4. Boat / house / brick gather under 'things people make'; size / age / speed under 'how we describe'. Film today (void): ",
-   "keepout": [
-    [
-     0.205,
-     0.354,
-     0.815,
-     0.939
-    ]
-   ],
+   "moves": "NEW VISUAL (not yet in film; real 3D render in Blender from the v1 concept layout \u2014 spec_u07_v2.py / blender_u07_v2.py: emissive tube arrows with cone heads, dark void, soft origin halo, no planes, no axis lines): B081 s3\u20134. Boat / house / brick (and home) gather as 'things people make'; size / age / speed / floor area gather as 'how we describe'.",
    "img": "p18.jpg"
   },
   {
@@ -654,15 +557,7 @@
    "audio_owed": true,
    "words": 10,
    "note": "",
-   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B082. Patrol / sport / transport gather under 'things people do': four families. Film today (530.9-536.5 s): void.",
-   "keepout": [
-    [
-     0.205,
-     0.354,
-     0.815,
-     0.949
-    ]
-   ],
+   "moves": "NEW VISUAL (not yet in film; real 3D render in Blender from the v1 concept layout \u2014 spec_u07_v2.py / blender_u07_v2.py: emissive tube arrows with cone heads, dark void, soft origin halo, no planes, no axis lines): B082. Patrol / sport / transport gather as 'things people do': four families.",
    "img": "p19.jpg"
   },
   {
@@ -684,15 +579,7 @@
    "audio_owed": true,
    "words": 13,
    "note": "",
-   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B079. Family words fade; the 13 labelled directions hold as our concept space, with many faint ghost arrows between them: room for many more (the sphere opens next unit). Film today (504.9-512.2 s): void.",
-   "keepout": [
-    [
-     0.292,
-     0.376,
-     0.719,
-     0.896
-    ]
-   ],
+   "moves": "NEW VISUAL (not yet in film; real 3D render in Blender from the v1 concept layout \u2014 spec_u07_v2.py / blender_u07_v2.py: emissive tube arrows with cone heads, dark void, soft origin halo, no planes, no axis lines): B079. Family words fade; the 13 labelled directions hold as our concept space, with 44 faint thin 3D arrows on seeded sphere directions between them: room for many more (the sphere opens next unit).",
    "img": "p20.jpg"
   }
  ],

@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ATOM-B050-1-X",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B050 camera_turn.turn keys node 323.575->326.020 yaw world.right tilt85 smoothstep (plan 320.956->323.401 +2.619 node shift; camera object breaks player, parked camera_turn)",
+  "files": [
+   "system/scenes/section-zero/b046-050.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "3fb3359db78b4d7da1191a43cb86d68e3e0cc638"
+ }
+]

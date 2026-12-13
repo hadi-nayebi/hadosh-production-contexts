@@ -1,0 +1,105 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-044705.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 3fb3359 ledger (1 jobs)",
+  "enqueued_at": 1797155225.1586947
+ },
+ {
+  "job_id": "ATOM-B050-1-X",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B050-1-X.md",
+   "jobs/ctx/5932.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ATOM-B050-1-X.md": [
+    0,
+    1226
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B050 camera_turn.turn node 323.575->326.020 enqueued 1797155037968, validator delta 0, stills 390px",
+  "enqueued_at": 1797155267.853663
+ },
+ {
+  "job_id": "LEARN-UNIT11-STANDARDS-V3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-UNIT11-STANDARDS-V3.md",
+   "context/units/unit-11/STANDARDS.md",
+   "jobs/ctx/11872.md"
+  ],
+  "lines_added": 173,
+  "lines_removed": 87,
+  "beat_bytes": {
+   "LEARN-UNIT11-STANDARDS-V3.md": [
+    0,
+    1247
+   ],
+   "STANDARDS.md": [
+    11704,
+    13814
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit 11 STANDARDS re-measured on locked v3 (227w, ~87s budget, CPS>20 8/15, B095.1 4-sentence staging)",
+  "enqueued_at": 1797155329.436075
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT57",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11343.md",
+   "jobs/ctx/11531.md",
+   "jobs/ctx/11551.md",
+   "jobs/ctx/11652.md",
+   "jobs/ctx/11722.md",
+   "jobs/ctx/11933.md",
+   "jobs/ctx/9856.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "verdicts 11343/11531/11652/11551/11722 done yes, xchk 6 agree5/6 flag0427-1 closed, 9856 dl reset 05:45",
+  "enqueued_at": 1797155363.3408794
+ },
+ {
+  "job_id": "SWEEP-0451",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/render/p16.proj.json",
+   "context/units/unit-07/build_pdf_u07.py",
+   "context/units/unit-07/desc_v2.json",
+   "context/units/unit-07/panel_plan_v1.json",
+   "context/units/unit-10/v1work/render/p05.proj.json",
+   "context/units/unit-11/desc_v1.json",
+   "context/units/unit-11/v1work/make_desc_u11.py"
+  ],
+  "lines_added": 526,
+  "lines_removed": 156,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
