@@ -162,6 +162,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b094d-void",
+      "why": "shared computer-void space under B094d semi-origin sketch beat, replacing skeleton black (LAYER-B094d-1; plans/context/B094d.md:65 void ball, not beige panel; plans/context/b091-095.style.md:6 void background, rule 1 :18); grade = b094c-void; starts exactly at b094c-void end, no gap/overlap"
+     },
+     {
       "layer": "skel-cap-b094d",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -383,6 +387,44 @@
      670.864535
     ],
     "why": "LAYER-B094c-1 (row 3511): computer void under B094c, replacing skeleton black with the settled inside-computer space. Grade copied exactly from b094b-void. Root time [666.479639, 670.864535] = film [668.612972, 672.997868] - 2.133333 (starts exactly at b094b-void end film 668.612972, no gap/overlap, to skel-cap-b094c card end; B094c beat film 668.362972-672.747868, card switches 0.25 s after beat start/end by skeleton design). Sources: plans/context/B094c.md:171 (near-black teal-black void, wire/line work only, burst-ball family B094a-d, no tray/room) + plans/context/B094c.md:200 (style inherit: void + wire/line work); plans/context/b091-095.style.md:6 void background row (near-black teal-black, inherits b076-080 void family, no tray/room until B106-B107) + rule 1 at b091-095.style.md:18 (void + coloured line work throughout). Precedent rows 3505 (B094b), 3499 (B094a), 3493 (B094). B094d has no void yet, so the exit at film 672.997868 is a void-to-black step until LAYER-B094d-1."
+   },
+   {
+    "id": "b094d-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     670.864535,
+     675.895931
+    ],
+    "why": "LAYER-B094d-1 (row 3517): computer void under B094d, replacing skeleton black with the settled inside-computer space. Grade copied exactly from b094c-void. Root time [670.864535, 675.895931] = film [672.997868, 678.029264] - 2.133333 (starts exactly at b094c-void end film 672.997868, no gap/overlap, to skel-cap-b094d card end; B094d beat film 672.747868-677.779264, card switches 0.25 s after beat start/end by skeleton design). Sources: plans/context/B094d.md:65 (semi-origin sketch belongs to the new void ball, not the beige/text-calculator panel); plans/context/b091-095.style.md:6 void background row (near-black teal-black, inherits b076-080 void family, no tray/room until B106-B107) + :7 burst ball B094a-d wire/line on void + rule 1 at b091-095.style.md:18 (void + coloured line work throughout). Precedent rows 3511 (B094c), 3505 (B094b), 3499 (B094a). B094e (next fragment b094e-094j.json) has no void yet, so the exit at film 678.029264 is a void-to-black step until LAYER-B094e-1."
    },
    {
     "id": "skel-cap-b093",
