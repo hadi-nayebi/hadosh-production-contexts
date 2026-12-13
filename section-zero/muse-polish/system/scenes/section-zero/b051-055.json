@@ -1852,10 +1852,28 @@
        "fill": "#e6bae6",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         358.699702,
+         1
+        ],
+        [
+         358.852391,
+         1.1,
+         "smooth"
+        ],
+        [
+         359.055976,
+         1,
+         "smooth"
+        ]
+       ]
       }
      }
     ],
-    "why": "LAYER-B055-2: B055 main assets - 13-arrow fan copied from b052-fan (from o055, receded origin held) plus ray-boatness, the pale average arrow o055->tip-average (mean of the 13 tips) = what these boats share / boatness, ARC-7. Same time window as the B055 beat (node clock), 0.3 s smooth opacity fade-in. Boatness label and pulses are later LAYER rows, not this row. Prim ids ray-b055-* and point names tip-b055-* namespaced (cycle1555 fix for validator 0->6: ray-*/tip-* duplicated b052-fan/spaces.b052 names verbatim)."
+    "why": "LAYER-B055-2: B055 main assets - 13-arrow fan copied from b052-fan (from o055, receded origin held) plus ray-boatness, the pale average arrow o055->tip-average (mean of the 13 tips) = what these boats share / boatness, ARC-7. Same time window as the B055 beat (node clock), 0.3 s smooth opacity fade-in. Boatness label and pulses are later LAYER rows, not this row. Prim ids ray-b055-* and point names tip-b055-* namespaced (cycle1555 fix for validator 0->6: ray-*/tip-* duplicated b052-fan/spaces.b052 names verbatim). LAYER-B055-4 pulses: ONE pulse P4 on ray-boatness (average arrow; no label prim exists in this fragment yet) scale 1->1.10->1, peak node 358.852391 = film 360.985724, 20 ms before 'average' onset film 361.005724 (voice-b055 start 359.865724 + in-take 1.14, B055.md AUDIO; node = film - 2.133333 as b052/b054 pulses), attack 358.699702, release 359.055976, shape copied from b054-bundle ray54 scale tracks. P5 dropped: 'direction' absent in kept take (GAPCLOSE-B055-TAKE-0655); next pulse is B056 P1 (separate fragment). NOTE: decided-plan scene 357.60 is the old plan clock, not this fragment's node/film clock (357.60 node = film 359.733, before voice onset 359.866) - pulse placed on the actual placed take instead."
    },
    {
     "id": "skel-cap-b051",
