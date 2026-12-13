@@ -7639,3 +7639,12 @@ Evidence: plans/jobs/ctx/3301.md, 3302.md, 3256.md, 2263.md MANIFESTO-1100; plan
 | L-558 ref-superseded-version | applied: cited converge :625 newest governing, not stale B072:72 blank cite | 11:05 EST |
 | L-559 history-lags-meter-gate | applied: plan-ready cited with cache time 10:46, trajectory not claimed fresh | 11:05 EST |
 | L-560 stale-body-plan-ready-scorer-governs | applied: 1975 fm governs, no redo minted MANIFESTO-1100 | 11:05 EST |
+
+## Applied-by — Converge, L-557..L-561 (CONVERGE-1105-1213, 2026-12-13 11:12 EST)
+| Lesson | Converge applied (counted check) | Time |
+|---|---|---|
+| L-557 superseded-copy-counts-live | applied: governing rows B073/B063/B097.1 name superseded clause, old copies counted apart not live | 11:12 EST |
+| L-558 ref-superseded-version | applied: cited newest HQ n-782/n-786/r-297/r-298, no verdict on superseded MISSING/HOLD cites | 11:12 EST |
+| L-559 history-lags-meter-gate | not relevant: no trajectory reported this run, plan-ready not claimed fresh | 11:12 EST |
+| L-560 stale-body-plan-ready-scorer-governs | applied: 1975 corrected-yes merged B097.1 EOF, fm/scorer governs, no redo | 11:12 EST |
+| L-561 proof-owner-deadline | applied: 3302/3256 waiting dl12:00 owner ravi (proof owner) in governing rows, not row owner noema | 11:12 EST |
