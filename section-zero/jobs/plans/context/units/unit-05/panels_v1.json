@@ -1,0 +1,473 @@
+[
+ {
+  "panel": 1,
+  "beat": "B048",
+  "balloons": [
+   "Let's step inside the computer and look at our map another way."
+  ],
+  "balloon_text": [
+   "Let's step inside the computer and look at our map another way."
+  ],
+  "note": "hinge-in (Unit 4 last line; mix starts 312.0 s, mid-line)",
+  "t0": 312.0,
+  "t1": 314.48,
+  "status": "built",
+  "frame_t": 314.23,
+  "frame": 9427,
+  "audio_owed": false
+ },
+ {
+  "panel": 2,
+  "beat": "B049",
+  "balloons": [
+   "Remember this photograph?"
+  ],
+  "balloon_text": [
+   "Remember this photograph?"
+  ],
+  "note": "",
+  "t0": 315.24,
+  "t1": 315.92,
+  "status": "skeleton",
+  "frame_t": 315.67,
+  "frame": 9470,
+  "audio_owed": false
+ },
+ {
+  "panel": 3,
+  "beat": "B049",
+  "balloons": [
+   "We gave each boat word two numbers, one for size and one for history."
+  ],
+  "balloon_text": [
+   "We gave each boat word two numbers, one for size and one for history."
+  ],
+  "note": "AUDIO OWED: staging take says \"We gave each boat word two numbers. One for size, one for history.\"",
+  "t0": 316.26,
+  "t1": 320.02,
+  "status": "skeleton",
+  "frame_t": 319.77,
+  "frame": 9593,
+  "audio_owed": true
+ },
+ {
+  "panel": 4,
+  "beat": "B049",
+  "balloons": [
+   "Together they gave each word a direction."
+  ],
+  "balloon_text": [
+   "Together they gave each word a direction."
+  ],
+  "note": "AUDIO OWED: staging take says \"Together, they gave the word a direction.\"",
+  "t0": 320.62,
+  "t1": 322.58,
+  "status": "skeleton",
+  "frame_t": 322.33,
+  "frame": 9670,
+  "audio_owed": true
+ },
+ {
+  "panel": 5,
+  "beat": "B049a",
+  "balloons": [],
+  "balloon_text": [],
+  "note": "NEW (no take, no slot on staging): silent beat, arrows lift out of the photograph in the picture only; proposed slot right after B049 (staging gap 322.1-323.4 s)",
+  "t0": null,
+  "t1": null,
+  "status": "not built",
+  "frame_t": 322.9,
+  "frame": 9687,
+  "audio_owed": true
+ },
+ {
+  "panel": 6,
+  "beat": "B050",
+  "balloons": [
+   "Then we gave speed its own axis."
+  ],
+  "balloon_text": [
+   "Then we gave speed its own axis."
+  ],
+  "note": "",
+  "t0": 323.38,
+  "t1": 324.94,
+  "status": "skeleton",
+  "frame_t": 324.69,
+  "frame": 9741,
+  "audio_owed": false
+ },
+ {
+  "panel": 7,
+  "beat": "B050",
+  "balloons": [
+   "That third number lifted some arrows above the plane and sent others below it."
+  ],
+  "balloon_text": [
+   "That third number lifted some arrows above the plane and sent others below it."
+  ],
+  "note": "",
+  "t0": 325.42,
+  "t1": 329.64,
+  "status": "skeleton",
+  "frame_t": 329.39,
+  "frame": 9882,
+  "audio_owed": false
+ },
+ {
+  "panel": 8,
+  "beat": "B051",
+  "balloons": [
+   "Here, each boat sits at the tip of its arrow."
+  ],
+  "balloon_text": [
+   "Here, each boat sits at the tip of its arrow."
+  ],
+  "note": "AUDIO OWED: staging take says \"Those three properties help us tell boats apart,\"",
+  "t0": 330.26,
+  "t1": 332.34,
+  "status": "skeleton",
+  "frame_t": 332.09,
+  "frame": 9963,
+  "audio_owed": true
+ },
+ {
+  "panel": 9,
+  "beat": "B051",
+  "balloons": [
+   "Size, history, and speed show how one differs from the next.",
+   "But what makes them all boats?"
+  ],
+  "balloon_text": [
+   "Size, history, and speed show how one differs from the next.",
+   "But what makes them all boats?"
+  ],
+  "note": "AUDIO OWED: staging take says \"so where in these directions is the part they all have in common?\"",
+  "t0": 332.48,
+  "t1": 336.06,
+  "status": "skeleton",
+  "frame_t": 335.81,
+  "frame": 10074,
+  "audio_owed": true
+ },
+ {
+  "panel": 10,
+  "beat": "B052",
+  "balloons": [
+   "What they share needs one more direction, perpendicular to all three."
+  ],
+  "balloon_text": [
+   "What they share needs one more direction, perpendicular to all three."
+  ],
+  "note": "AUDIO OWED: staging take says \"Look at the tips, keep them where they are,\"",
+  "t0": 336.76,
+  "t1": 338.32,
+  "status": "built",
+  "frame_t": 337.2,
+  "frame": 10116,
+  "audio_owed": true
+ },
+ {
+  "panel": 11,
+  "beat": "B052",
+  "balloons": [
+   "In the workshop there was no room for it.",
+   "In here, there is."
+  ],
+  "balloon_text": [
+   "In the workshop there was no room for it.",
+   "In here, there is."
+  ],
+  "note": "AUDIO OWED: staging take says \"and move the shared starting point farther back.\"",
+  "t0": 338.42,
+  "t1": 340.5,
+  "status": "built",
+  "frame_t": 338.3,
+  "frame": 10149,
+  "audio_owed": true
+ },
+ {
+  "panel": 12,
+  "beat": "B052a",
+  "balloons": [
+   "Look closer."
+  ],
+  "balloon_text": [
+   "Look closer."
+  ],
+  "note": "NEW (no take, no slot on staging): reveal opens; ~3 s slow hold. Picture = the staging B052 recede (tips fixed, origin moves back), which is what B052a narrates",
+  "t0": null,
+  "t1": null,
+  "status": "built (at B052 time)",
+  "frame_t": 339.0,
+  "frame": 10170,
+  "audio_owed": true
+ },
+ {
+  "panel": 13,
+  "beat": "B052a",
+  "balloons": [
+   "Keep the tips where they are, and follow the arrows back."
+  ],
+  "balloon_text": [
+   "Keep the tips where they are, and follow the arrows back."
+  ],
+  "note": "NEW (no take, no slot on staging): picture = staging B052 recede",
+  "t0": null,
+  "t1": null,
+  "status": "built (at B052 time)",
+  "frame_t": 339.8,
+  "frame": 10194,
+  "audio_owed": true
+ },
+ {
+  "panel": 14,
+  "beat": "B052a",
+  "balloons": [
+   "They don't start here.",
+   "Their origin is much, much farther away."
+  ],
+  "balloon_text": [
+   "They don't start here.",
+   "Their origin is much, much farther away."
+  ],
+  "note": "NEW (no take, no slot on staging): picture = staging B052 recede end",
+  "t0": null,
+  "t1": null,
+  "status": "built (at B052 time)",
+  "frame_t": 340.8,
+  "frame": 10224,
+  "audio_owed": true
+ },
+ {
+  "panel": 15,
+  "beat": "B053",
+  "balloons": [
+   "From the side, most of each arrow runs together."
+  ],
+  "balloon_text": [
+   "From the side, most of each arrow runs together."
+  ],
+  "note": "AUDIO OWED: staging take says \"We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way.\"",
+  "t0": 342.9,
+  "t1": 347.38,
+  "status": "skeleton",
+  "frame_t": 347.13,
+  "frame": 10414,
+  "audio_owed": true
+ },
+ {
+  "panel": 16,
+  "beat": "B053a",
+  "balloons": [
+   "There are two ways to draw these arrows.",
+   "As straight lines from the distant origin."
+  ],
+  "balloon_text": [
+   "There are two ways to draw these arrows.",
+   "As straight lines from the distant origin."
+  ],
+  "note": "NEW (no take, no slot on staging): picture of straight lines from the distant origin exists only in the staging B054 side view (borrowed frame)",
+  "t0": null,
+  "t1": null,
+  "status": "borrowed (B054)",
+  "frame_t": 349.0,
+  "frame": 10470,
+  "audio_owed": true
+ },
+ {
+  "panel": 17,
+  "beat": "B053a",
+  "balloons": [
+   "Or curving in toward a local origin, the one every three-dimensional view needs, where they differ only at their tips."
+  ],
+  "balloon_text": [
+   "Or curving in toward a local origin, the one every three-dimensional view needs, where they differ only at their tips."
+  ],
+  "note": "NEW (no take, no slot on staging): curves into a local origin are NOT BUILT anywhere on staging",
+  "t0": null,
+  "t1": null,
+  "status": "not built",
+  "frame_t": 349.0,
+  "frame": 10470,
+  "audio_owed": true
+ },
+ {
+  "panel": 18,
+  "beat": "B053a",
+  "balloons": [
+   "We'll stay with the straight lines, and bring the local view back when we need it."
+  ],
+  "balloon_text": [
+   "We'll stay with the straight lines, and bring the local view back when we need it."
+  ],
+  "note": "NEW (no take, no slot on staging): back to the straight side view (staging B054 picture)",
+  "t0": null,
+  "t1": null,
+  "status": "borrowed (B054)",
+  "frame_t": 349.6,
+  "frame": 10488,
+  "audio_owed": true
+ },
+ {
+  "panel": 19,
+  "beat": "B054",
+  "balloons": [
+   "On the tray, those tips looked far apart, as if each boat pointed its own way."
+  ],
+  "balloon_text": [
+   "On the tray, those tips looked far apart, as if each boat pointed its own way."
+  ],
+  "note": "AUDIO OWED: staging take says \"On the workshop tile, those arrowheads looked far apart.\"",
+  "t0": 347.98,
+  "t1": 351.18,
+  "status": "built",
+  "frame_t": 350.93,
+  "frame": 10528,
+  "audio_owed": true
+ },
+ {
+  "panel": 20,
+  "beat": "B054",
+  "balloons": [
+   "They've been pointing the same way all along."
+  ],
+  "balloon_text": [
+   "They've been pointing the same way all along."
+  ],
+  "note": "AUDIO OWED: staging take says \"From here, we can see how closely they travel together.\"",
+  "t0": 351.68,
+  "t1": 354.2,
+  "status": "built",
+  "frame_t": 353.95,
+  "frame": 10618,
+  "audio_owed": true
+ },
+ {
+  "panel": 21,
+  "beat": "B055",
+  "balloons": [
+   "This middle arrow is their average."
+  ],
+  "balloon_text": [
+   "This middle arrow is their average."
+  ],
+  "note": "",
+  "t0": 354.9,
+  "t1": 356.42,
+  "status": "skeleton",
+  "frame_t": 356.17,
+  "frame": 10685,
+  "audio_owed": false
+ },
+ {
+  "panel": 22,
+  "beat": "B055",
+  "balloons": [
+   "Here in concept space, it stands for what these boats share.",
+   "We'll call it boatness."
+  ],
+  "balloon_text": [
+   "Here in concept space, it stands for what these boats share.",
+   "We'll call it boatness."
+  ],
+  "note": "",
+  "t0": 356.72,
+  "t1": 360.52,
+  "status": "skeleton",
+  "frame_t": 360.27,
+  "frame": 10808,
+  "audio_owed": false
+ },
+ {
+  "panel": 23,
+  "beat": "B055",
+  "balloons": [
+   "You won't find it in a typical dictionary.",
+   "We made it up."
+  ],
+  "balloon_text": [
+   "You won't find it in a typical dictionary.",
+   "We made it up."
+  ],
+  "note": "AUDIO OWED: staging take says \"a word you rarely hear.\"",
+  "t0": 361.18,
+  "t1": 362.54,
+  "status": "skeleton",
+  "frame_t": 362.29,
+  "frame": 10869,
+  "audio_owed": true
+ },
+ {
+  "panel": 24,
+  "beat": "B055",
+  "balloons": [
+   "Ness usually goes on qualities, like kindness or darkness, not on things like boats.",
+   "Still, you can guess what it means: what makes a boat a boat."
+  ],
+  "balloon_text": [
+   "Ness usually goes on qualities, like kindness or darkness, not on things like boats.",
+   "Still, you can guess what it means: what makes a boat a boat."
+  ],
+  "note": "NEW (no take, no slot on staging): no take; proposed slot after \"We made it up.\"",
+  "t0": null,
+  "t1": null,
+  "status": "skeleton",
+  "frame_t": 362.5,
+  "frame": 10875,
+  "audio_owed": true
+ },
+ {
+  "panel": 25,
+  "beat": "B055",
+  "balloons": [
+   "Hold on to that word.",
+   "We'll come back to it."
+  ],
+  "balloon_text": [
+   "Hold on to that word.",
+   "We'll come back to it."
+  ],
+  "note": "NEW (no take, no slot on staging): no take; proposed slot, end of B055",
+  "t0": null,
+  "t1": null,
+  "status": "skeleton",
+  "frame_t": 362.8,
+  "frame": 10884,
+  "audio_owed": true
+ },
+ {
+  "panel": 26,
+  "beat": "B056",
+  "balloons": [
+   "Now look back down that arrow, toward the local origin."
+  ],
+  "balloon_text": [
+   "Now look back down that arrow, toward the local origin."
+  ],
+  "note": "AUDIO OWED: staging take says \"Look back along boatness.\"",
+  "t0": 363.2,
+  "t1": 364.56,
+  "status": "built",
+  "frame_t": 364.31,
+  "frame": 10929,
+  "audio_owed": true
+ },
+ {
+  "panel": 27,
+  "beat": "B056",
+  "balloons": [
+   "As the shafts line up, the pattern from our second photograph comes back into view."
+  ],
+  "balloon_text": [
+   "As the shafts line up, the pattern from our second photograph comes back into view."
+  ],
+  "note": "AUDIO OWED: staging take says \"As the shafts line up, the pattern from our second workshop photograph comes back into view.\"",
+  "t0": 364.82,
+  "t1": 369.52,
+  "status": "built",
+  "frame_t": 369.27,
+  "frame": 11078,
+  "audio_owed": true
+ }
+]

@@ -4776,6 +4776,7 @@ Evidence: plans/context/transcript_check.py CTXREV-2213; plans/context/units/uni
 - Evidence: plans/context/B060.md audit lines, COMPLETENESS.json 22:34 plan_ready 108 gaps_open 43, rolling 22:38 plan_ready 124.
 | Lane | Applied |
 |---|---|
+| Dashboard | applied: collector audit notes never write keyed OPEN bullets into beat files; v89 plan_ready_lag note now sign-aware so phantom-gap churn (124->119) reads as real scorer drop vs history, flag 2215-2 | 2026-12-12 22:47 EST |
 | Ravi | applied: TLDR-2234 row 9987, B060-B068 stamps |
 ## Applied-by — Noema cycle2235, L-389..L-394 (2026-12-12 22:35 EST)
 | Lesson | Noema applied / not relevant | Time |

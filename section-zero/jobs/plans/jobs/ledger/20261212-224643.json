@@ -1,0 +1,94 @@
+[
+ {
+  "job_id": "MANIFESTO-2200",
+  "author": "ravi",
+  "files": [
+   "context/B056.md",
+   "hq/LESSONS.md",
+   "manifesto/20261212-22.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 22,
+  "beat_bytes": {
+   "B056.md": [
+    143236,
+    147060
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797131194.5508018
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-224424.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 43c3301 ledger (1 jobs)",
+  "enqueued_at": 1797133464.2935338
+ },
+ {
+  "job_id": "ATOM-B073-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B073-1.md",
+   "jobs/ctx/3660.md",
+   "jobs/ctx/9998.md",
+   "plan/atoms/ATOM-B073-1.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B073-1.md": [
+    0,
+    1035
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "plan + EXEC row 9998 (4 checked pulses, gated on B073 picture nodes)",
+  "enqueued_at": 1797133510.998899
+ },
+ {
+  "job_id": "SYNC-MERGE-2246",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6875.md",
+   "jobs/ctx/9442.md",
+   "jobs/ctx/9967.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2246",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/fix_v2.py",
+   "context/units/unit-05/panels_v1.json",
+   "stage_inbox/_rejected/LAYER-B059-1.md"
+  ],
+  "lines_added": 487,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
