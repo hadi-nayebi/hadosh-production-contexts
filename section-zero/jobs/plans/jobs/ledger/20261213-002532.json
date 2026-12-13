@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "SYNC-MERGE-0025",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5217.md",
+   "jobs/ctx/6119.md",
+   "jobs/ctx/8504.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0025",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/jobcommit.py",
+   "context/units/unit-07/TRANSCRIPT_v1_AB.md"
+  ],
+  "lines_added": 2234,
+  "lines_removed": 2188,
+  "beat_bytes": {
+   "TRANSCRIPT_v1_AB.md": [
+    0,
+    3299
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -199,6 +199,21 @@ def old_letter_on_pass_lines(text, job_id):
     return sorted(set(out))
 
 
+def future_updated_gate(text, now=None):
+    """FUTURE-STAMP GATE (Dashboard 2026-12-13 00:16, row 10510): 6 rows stamped
+    updated 00:20 at 00:16 collect (10373-10377, 10424) - workers typing an
+    estimated end time; 12th future-stamp flag class in FLAGS.md, each prior
+    one closed when the clock caught up. The commit path refuses a job file
+    whose updated: is >2 min ahead of America/New_York now (minute-precision
+    rounding stays legal); stamp from the clock at write, never estimate."""
+    m = re.search(r'^updated:\s*"?(\d{4}-\d{2}-\d{2} \d{2}:\d{2})', text, re.M)
+    if not m: return None
+    try: stamp = datetime.datetime.strptime(m.group(1), '%Y-%m-%d %H:%M')
+    except ValueError: return None
+    now = now or datetime.datetime.now(ZoneInfo("America/New_York")).replace(tzinfo=None)
+    return m.group(1) if (stamp - now).total_seconds() > 120 else None
+
+
 def main(argv):
     if len(argv) < 2 or argv[0].startswith('-'):
         print(__doc__); return 1
@@ -331,6 +346,10 @@ def main(argv):
             if _ol:
                 print(f'jobcommit: REFUSED {job_id} - old letter ids on own pass lines in {os.path.basename(_f)}: ' + ', '.join(f'{a}->{b}' for a,b in _ol) + '; rewrite to point ids (BEAT_IDS.md), then commit again')
                 return 15
+    # FUTURE-STAMP GATE (row 10510): see future_updated_gate.
+    _fut = future_updated_gate(jt)
+    if _fut:
+        print(f'jobcommit: REFUSED {job_id} - updated "{_fut}" is in the future (America/New_York now {datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M}); stamp from the clock at write, never an estimated end, then commit again'); return 16
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)
