@@ -272,7 +272,10 @@ if __name__ == '__main__':
         if only and n not in only: continue
         im = f(); im.save(os.path.join(NV, f'p{n:02d}.jpg'), quality=95); im.save(os.path.join(NP, f'p{n:02d}.jpg'), quality=95)
     rb_p = os.path.join(H, 'restore_boxes_v1.json'); rb = json.load(open(rb_p)) if os.path.exists(rb_p) else {}
+    B064L = [[858.5, 557.5, 253, 95], [954.0, 167.5, 292, 95], [179.5, 52.5, 177, 95]]   # house/houseboat/boatness label boxes of our B064 frame (unit-06 restore_boxes_v1.json)
     for k, v in NEWBOX.items(): rb[k] = v
+    for k in ('9', '11', '13', '14', '15'):
+        if not only or int(k) in only: rb[k] = rb.get(k, []) + [b for b in B064L if b not in rb.get(k, [])]
     json.dump(rb, open(rb_p, 'w'), indent=0)
     json.dump(sorted(MAKE), open(os.path.join(H, 'newvis_panels_v1.json'), 'w'))
     print('new visual bases', sorted(n for n in MAKE if not only or n in only), {k: len(v) for k, v in NEWBOX.items()})

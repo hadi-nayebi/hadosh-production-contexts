@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "LEARN-0153",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/10910.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "learning verify6078 unit08v3 lessons uptake hq",
+  "enqueued_at": 1797144857.8076055
+ },
+ {
+  "job_id": "CTX-W-B018",
+  "author": "ravi",
+  "files": [
+   "context/B018.md",
+   "context/reports/CTX-W-B018.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B018.md": [
+    30076,
+    32847
+   ],
+   "CTX-W-B018.md": [
+    0,
+    2219
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B018 W: 6 PROPOSED ChatGPT size-trials rows + 1 GAPS opened",
+  "enqueued_at": 1797145004.037725
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-015747.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch c021b29 ledger (1 jobs)",
+  "enqueued_at": 1797145067.611369
+ },
+ {
+  "job_id": "SYNC-MERGE-0200",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0019.md",
+   "jobs/ctx/0020.md",
+   "jobs/ctx/0022.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0200",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/completeness.py",
+   "context/units/unit-04/comic_v4/media-generation-last-upload-handles.json",
+   "context/units/unit-04/comic_v4/media-generation-u04-n18-v4-1797144981.json",
+   "context/units/unit-05/panels_v3/make_v3.py",
+   "context/units/unit-07/newvis_u07.py",
+   "context/units/unit-07/panel_sources_v1.json",
+   "context/units/unit-07/restore_boxes_v1.json",
+   "context/units/unit-08/TRANSCRIPT_v4.md",
+   "stage_inbox/_landed/LAYER-B059-3.json"
+  ],
+  "lines_added": 514,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    15766,
+    16295
+   ],
+   "TRANSCRIPT_v4.md": [
+    0,
+    3501
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

@@ -428,7 +428,7 @@ def closed_ok(line, beat=None):
     return _outside_source(_strip_self_claims(line, beat), beat)  # row 6207: beat passed for image resolution
 
 
-NOT_A_GAP_RX = re.compile(r'^[-*]\s*(\*\*)?(CORRECTED|idea\.|verdict|gaps_closed|gap_closed)', re.I)
+NOT_A_GAP_RX = re.compile(r'^[-*]\s*(\*\*)?(CORRECTED|PROPOSED|idea\.|verdict|gaps_closed|gap_closed)', re.I)  # CTXREV-0143: PROPOSED curiosity bullet inside ## GAPS counted as 4th gap B068.1
 
 
 def open_gap_lines(text):

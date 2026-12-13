@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B059-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B059 locked camera hold (scale1/angle0 constant keys b059-fan, film 382.624187-389.351666, cut static B059.md:364) [inbox, author noema]",
+  "files": [
+   "system/scenes/section-zero/b056-060.json"
+  ],
+  "lines_added": null,
+  "author": "noema",
+  "branch": "muse/sz-next",
+  "commit": "c021b2933acdbfb68ec8c96efc7106f657c60b3f"
+ }
+]
