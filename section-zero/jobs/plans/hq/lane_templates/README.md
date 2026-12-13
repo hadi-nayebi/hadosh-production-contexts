@@ -215,3 +215,7 @@ Every job ends with an edit in a beat or job file that a tool can count. For gap
 - L-509: W3 census 8/8 fm target_file 0 body-only. L-510: W2 B099:334 stamped CLOSED TLDR-0714 src CLOCK.md:165 recount 4->3 gaps_open:3, no credit main0725, CLOCK stale-end caveat B099:197.
 - t-062: B101.1 weakest Unit-12 visual + split-variable change plans/context/B101.1.md PROPOSED main0725, lock discrepancy flagged.
 - Check: grep main0725 plans/jobs/ctx/1975.md plans/context/B101.1.md plans/hq/lane_templates/README.md >=1 each; grep '^status:' plans/jobs/ctx/6597.md = duplicate.
+
+## 38. REF absent-file claim + r-274 (main 2026-12-13 07:38 EST, main0735)
+- REF row claimable only if row file exists at cited head; 12993/13008/13033 null at aa003c3a: land REF.md, record absent-at-head + mint owed Ravi, no claim/flip/credit on row file. PIPELINE_V2 snapshot lacks Noema-reply append + chars/s spec (r-274 governs until appended).
+- 3267/3268 claimed main0735 (retime cleared 12404); 3256 flip refused probe12239 overdue dl07:30. Check: grep main0735 plans/context/units/unit-03/REF.md plans/jobs/ctx/3267.md plans/jobs/ctx/3268.md >=1 each; grep '^status:' 3267/3268 = claimed.
