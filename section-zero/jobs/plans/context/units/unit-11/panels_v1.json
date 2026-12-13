@@ -146,6 +146,85 @@
     ]
    ],
    "area": 0.096
+  },
+  {
+   "panel": 7,
+   "beat": "B095.5",
+   "img": "p07.jpg",
+   "visual": "new",
+   "balloons": [
+    "Millions of them, from every dictionary and every page ever written.",
+    "Training solves them all at once."
+   ],
+   "tags": [],
+   "balloon_boxes": [
+    [
+     0.332,
+     0.724,
+     0.773,
+     0.897
+    ],
+    [
+     0.316,
+     0.03,
+     0.65,
+     0.126
+    ]
+   ],
+   "area": 0.108
+  },
+  {
+   "panel": 8,
+   "beat": "B096",
+   "img": "p08.jpg",
+   "visual": "new",
+   "balloons": [
+    "Now change one word. A vessel made to store water."
+   ],
+   "tags": [
+    "A",
+    "vessel",
+    "made",
+    "to",
+    "store",
+    "water"
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.837,
+     0.202
+    ]
+   ],
+   "area": 0.076
+  },
+  {
+   "panel": 9,
+   "beat": "B096.1",
+   "img": "p09.jpg",
+   "visual": "new",
+   "balloons": [
+    "Same vessel, same water. Now we're describing a container."
+   ],
+   "tags": [
+    "A",
+    "vessel",
+    "made",
+    "to",
+    "store",
+    "water",
+    "container"
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.799,
+     0.202
+    ]
+   ],
+   "area": 0.07
   }
  ]
 }

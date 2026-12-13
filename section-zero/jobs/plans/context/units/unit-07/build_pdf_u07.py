@@ -39,9 +39,16 @@ for k, it in enumerate(C['items']):
     d.text((cx + 80, cy + 6), f"{it['label']}  ({it['weight'] * it['done']:.0f}/{it['weight']})", font=fnt(44), fill=INK)
 y += math.ceil(len(C['items']) / 2) * 78 + 40
 d.rounded_rectangle([mar, y, W // 2 - 40, HH - 90], 24, outline=(150, 150, 150), width=4)
-d.text((mar + 40, y + 30), "What's left to 99%", font=fnt(48, True), fill=INK); yy = y + 100
+yy = y + 30
+if C.get('changes'):   # v2: what changed version to version (Hadi 13:24 page-1 rule)
+    d.text((mar + 40, yy), C.get('changes_title', 'What changed'), font=fnt(44, True), fill=(30, 110, 50)); yy += 66
+    for c in C['changes']:
+        for i, l in enumerate(textwrap.wrap(c, 86)): d.text((mar + 40, yy), ('• ' if i == 0 else '   ') + l, font=fnt(27), fill=(40, 90, 50)); yy += 34
+        yy += 4
+    yy += 16
+d.text((mar + 40, yy), "What's left to 99%", font=fnt(44, True), fill=INK); yy += 66
 for c in C['left']:
-    for i, l in enumerate(textwrap.wrap(c, 80)): d.text((mar + 40, yy), ('• ' if i == 0 else '   ') + l, font=fnt(30), fill=(50, 50, 50)); yy += 38
+    for i, l in enumerate(textwrap.wrap(c, 86)): d.text((mar + 40, yy), ('• ' if i == 0 else '   ') + l, font=fnt(27), fill=(50, 50, 50)); yy += 34
     yy += 8
 tx = W // 2 + 20; d.text((tx, y + 30), 'Transcript — LOCKED by Hadi 2026-12-13 01:00 (proposed screen s)', font=fnt(44, True), fill=INK); yy = y + 95
 for b, v in D['beats'].items():

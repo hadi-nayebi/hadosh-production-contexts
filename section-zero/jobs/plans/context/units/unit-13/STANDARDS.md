@@ -1,172 +1,301 @@
 # Unit 13 — STANDARDS for the transcript, PDF and builders
 
-Row 12284 LEARN-UNIT13-STANDARDS-V2 (Learning), 2026-12-13 05:47 EST.
-Source: `plans/context/units/unit-13/TRANSCRIPT_v2.md` (05:45 EST;
-B104–B104.6, prediction loop only — the closing lines, birth of
-transformers / language models / ChatGPT–Section One end card,
-moved to Unit 14 per Hadi 05:38). Method/format mirror this file's
-v1 (row 12128); every number below is re-measured on v2, no v1
-totals copied forward. Caps: PACING.md (density ≤75%, pace
+Row 12459 LEARN-UNIT13-STANDARDS-V5 (Learning), 2026-12-13 06:23 EST.
+Source: `plans/context/units/unit-13/TRANSCRIPT_v5.md` (06:20 EST;
+Hadi 06:16 on v4 "good half way": leave the blank to think, bank
+bias town>village, new ending; B103–B104.6, river blank → viewer
+think → sphere point → zoom → candidates → pick → bias → loop →
+training → landing). Method/format mirror the v4 version of this
+file (row 12374); every number below is re-measured on v5, no v4
+totals/rules copied forward. Caps: PACING.md (density ≤75%, pace
 4.8–5.4 syl/s, gaps 0.6–1.2 s, key-idea ~1.2 s, boundary
 1.5–2 s), LEGIBILITY.md (CPS ≤17 target / 20 hard, ≤7 s/card,
 ≤42 chars/line, ≤2 lines, label ≥1.1 s), CLUTTER.md (≤4 per
 glance, ≤6 labels/frame), DENSITY.md (events ≥0.5 s apart,
 ≤3–4 new/beat). **Hadi's decisions win; builder holds/splits
-only, no wording cuts; never edits PDF/JSON/transcript.**
-Nothing built yet: design caps on the draft, not film breaches.
-Re-check `ls unit-13/` for a newer transcript before using these
-numbers; this file measures v2 only. **Checked at start 05:45 EST
-and at finish: no transcript newer than TRANSCRIPT_v2.md**
-(unit-13/ holds only TRANSCRIPT_v2.md, STANDARDS.md,
-unit-13.json).
+only, no wording cuts; never edits PDF/JSON/transcript.** Nothing
+built yet: design caps on the draft, not film breaches.
 
-**Stale in v1, removed here:** v1 §2 "Naming beats"
-(transformers / language models held ≥1.1 s), v1 §2 end-card
-hold ≥3.0 s and its ≤4-element rule, the "text calculator"
-half of old B104.5 and its reveal-order line, the B105.1
-card-hold-past-min-beat exception, and v1 §3 candidates (e)
-naming and (f) end card — all now Unit 14's, not this unit's.
-Do not build them here; B104.6's silent pullback (§2) replaces
-the end card as this unit's closing floor.
+**Stale in v4, removed/changed here (do not build from v4):**
+B103 as one 28-word run-on beat (28 w / 164 chars / 3 sentences,
+its 3 blank-aligned cards, ≥9.65 s hold) — v5 splits it into
+B103 + B103.0a + B103.0b with a silent blank-think hold, so v4's
+"no silent beat / B103.3 zoom is the unit's one deliberate pause"
+is false; candidates fields/town/**road** (v5: fields/town/
+**village**, village required by the bias point); B104.4 as the
+landing ("knobs set; guessing taught borrowing", two bank
+sentences staged there, boundary out from B104.4) — v5 B104.4 is
+the small-job line, B104.5 the twelve-thousand-dimensions line,
+and the bank-sentence turns + boundary move to B104.6; v4 totals/
+budget (220 words, 1,199 chars, ~285 syl, 11 beats, 20 cards,
+~75.8 s / ~77.8 s with 4th loop cycle); v4 reveal order and §3
+ATOM candidates (a)–(e) as written (eleven-beat card holds, road
+candidate, landing at B104.4) — replaced below. V2/V1 stale items
+already removed in v4 (silent B104/B104.6 floors, autocomplete
+rename, naming/end-card = Unit 14's) stay removed; note v5's
+blank hold is a NEW Hadi-directed hold at B103, not the old v2
+silent B104 floor revived.
 
-## 1. Measured (script, TRANSCRIPT_v2.md parsed directly, row 12284)
+## 1. Measured (script, TRANSCRIPT_v5.md narration table parsed directly, row 12459)
 
-Method (same as v1): syllables vowel-group, silent-e dropped
-(incl. before final -s: writes 1), overrides autocomplete 5,
-direction/possible 3, nearest/likely/sentence/again/borrow/
-model/going 2, ones 1 (±5%). Speech syl ÷ 4.8–5.4, mid @5.1;
-CPS = chars ÷ mid (speech-only) and ÷ min beat; cards =
-max(⌈mid/7⌉, ⌈chars/84⌉); min beat = mid/0.75. Card splits
-don't lower CPS; holding into pauses does.
+Method: syllables vowel-group, silent-e dropped (incl. before final
+-s/-d: writes/picked/nudged/baked/learned 1), overrides
+direction(s)/borrowing/area/anyone/everything/dimensions 3,
+usually 4, again/every/surface/single/arrow/reaches/around/never/
+always/nearby/closer/likely/nearest/sometimes/beside/sentence/
+borrows/somewhere/model/answer/chatbot/during/training/lifetimes/
+guesses/guessing/before/borrow/flooded/faces/village/pages/
+leaning/bias/carries/often/river/over/thousand/people 2, toward/
+twelve 1 (±5%). Speech syl ÷ 4.8–5.4, mid @5.1; CPS = chars ÷ mid
+(speech-only) and ÷ min beat; cards = max(⌈mid/7⌉, ⌈chars/84⌉);
+min beat = mid/0.75. Card splits don't lower CPS; holding into
+pauses does. Sentences count `.`/`…`/`?` terminators.
 
 | Beat | words | chars | syl | speech s @4.8–5.4 (mid) | CPS speech-only | CPS over min beat | cards | sentences | min beat s |
 |---|---|---|---|---|---|---|---|---|---|
-| B104 (silent, ~2 s) empty slot, candidate directions gather | — | — | — | silent | — | — | 0 | — | floor §2 |
-| B104.1 direction lands among next words / nearest most likely | 14 | 85 | ~21 | 3.9–4.4 (4.1) | **20.6** | 15.5 | 2 | 2 | 5.5 |
-| B104.2 pick one, sentence grows by a word | 9 | 43 | ~10 | 1.9–2.1 (2.0) | **21.9** | 16.4 | 1 | 1 | 2.6 |
-| B104.3 look back, borrow, guess the next | 10 | 55 | ~13 | 2.4–2.7 (2.5) | **21.6** | 16.2 | 1 | 1 | 3.4 |
-| B104.4 word by word, how a model writes | 9 | 41 | ~10 | 1.9–2.1 (2.0) | **20.9** | 15.7 | 1 | 1 | 2.6 |
-| B104.5 prompt in, keeps going: autocomplete grown up | 11 | 61 | ~16 | 3.0–3.3 (3.1) | 19.4 | 14.6 | 1 | 1 | 4.2 |
-| B104.6 (silent, ~3 s) pull back out, workshop table returns | — | — | — | silent | — | — | 0 | — | floor §2 |
+| B103 river again, flooded the… (blank) | 13 | 68 | ~18 | 3.3–3.8 (3.5) | 19.3 | 14.4 | 1 | 2 | 4.71 → floor §2 |
+| B103.0a "What word came to your mind?" | 6 | 28 | ~6 | 1.1–1.2 (1.2) | **23.8** | **17.9** | 1 | 1 | 1.57 → floor §2 |
+| B103.0b model faces the same blank, direction points ahead | 21 | 127 | ~29 | 5.4–6.0 (5.7) | **22.3** | 16.8 | 2 | 2 | 7.58 |
+| B103.1 back to the surface | 11 | 52 | ~12 | 2.2–2.5 (2.4) | **22.1** | 16.6 | 1 | 1 | 3.14 |
+| B103.2 guess shows up as a single point | 16 | 85 | ~21 | 3.9–4.4 (4.1) | **20.6** | 15.5 | 2 | 1 | 5.49 |
+| B103.3 "Look closer." slow zoom, hold | 2 | 12 | ~3 | 0.6–0.6 (0.6) | **20.4** | 15.3 | 1 | 1 | 0.78 → floor §2 |
+| B103.4 area shrinks, fields/town/village nearby | 23 | 129 | ~32 | 5.9–6.7 (6.3) | **20.6** | 15.4 | 2 | 2 | 8.37 |
+| B103.5 closer = likelier; this time, town | 26 | 135 | ~34 | 6.3–7.1 (6.7) | **20.2** | 15.2 | 2 | 4 | 8.89 |
+| B103.6 why town not village; bank carries what it read | 32 | 181 | ~46 | 8.5–9.6 (9.0) | **20.1** | 15.1 | 3 | 3 | 12.03 |
+| B103.7 "It's a bias, baked in…" | 11 | 52 | ~12 | 2.2–2.5 (2.4) | **22.1** | 16.6 | 1 | 1 | 3.14 → floor §2 |
+| B104 pick one, borrow again, next guess | 24 | 133 | ~30 | 5.6–6.3 (5.9) | **22.6** | 17.0 | 2 | 2 | 7.84 |
+| B104.1 word by word; every chatbot answer | 19 | 100 | ~23 | 4.3–4.8 (4.5) | **22.2** | 16.6 | 2 | 2 | 6.01 |
+| B104.2 training: guess off, knobs nudged | 26 | 143 | ~32 | 5.9–6.7 (6.3) | **22.8** | **17.1** | 2 | 2 | 8.37 |
+| B104.3 lifetimes of text, guesses land closer | 19 | 106 | ~27 | 5.0–5.6 (5.3) | 20.0 | 15.0 | 2 | 1 | 7.06 |
+| B104.4 small job; learn how we use every word | 29 | 135 | ~33 | 6.1–6.9 (6.5) | **20.9** | 15.6 | 2 | 2 | 8.63 |
+| B104.5 twelve thousand dimensions leave room | 9 | 52 | ~12 | 2.2–2.5 (2.4) | **22.1** | 16.6 | 1 | 1 | 3.14 |
+| B104.6 guessing set every knob; learned from what people wrote | 18 | 108 | ~26 | 4.8–5.4 (5.1) | **21.2** | 15.9 | 2 | 2 | 6.80 |
 
-Totals: **53 words, 285 chars, ~70 syl, speech 13.0–14.6 s
-(mid 13.7 s), Σ min beats 18.3 s, 6 caption cards minimum,
-5 spoken + 2 silent beats. CPS speech-only >20 hard cap on
-4/5 lines, >17 target on 5/5; over min beat 0/5 stay >17.**
+Totals: **305 words, 1,646 chars, ~396 syl, speech 73.3–82.5 s
+(mid 77.6 s), Σ min beats 103.5 s, 29 caption cards minimum,
+17 spoken beats (B103 carries a silent hold inside it, §2),
+30 sentences. CPS speech-only >20 hard cap on 16/17 lines
+(B104.3 20.0 on the line, B103 19.3 the only one under), >17
+target on 17/17; over min beat only B103.0a (17.9) and B104.2
+(17.1) stay >17, B104 sits on the line (17.0).**
 
-**Unit budget ≈ 23.3 s at the §2 floors/holds** (assumptions
-stated): Σ min beats 18.3 s (already includes the ≤75% density
-pause allowance per beat) + silent B104 2.0 s + silent B104.6
-3.0 s pullback = 23.3 s, density 13.7/23.3 ≈ 59% — inside the
-≤75% cap; CPS card holds and loop pacing are the binding caps,
-not density. Every card hold fits inside its min beat (§2), so
-no hold extends the budget. B104's silent 2.0 s doubles as the
-1.5–2 s unit-boundary landing from Unit 12, and B104.6's 3.0 s
-is the boundary out to Unit 14 — do not budget second boundary
-holds on top of either. If B104 shows >4 candidates arriving,
-its floor rises to 2.5 s → **~23.8 s**. If B104.4 shows 3 full
-loop cycles inside that one beat (9 events × ≥0.5 s = ≥4.5 s
-floor vs 2.6 s min beat, §2), budget **~25.2 s** instead;
-spreading the cycles across B104.2–B104.4 as written needs no
-extension.
+**Unit budget ≈ 106.6 s at the §2 floors/holds** (assumptions
+stated): Σ min beats 103.5 s (already includes the ≤75% density
+pause allowance per beat) + B103 blank-think extension 0.82 s
+(beat floor 5.53 s = mid speech 3.53 + 2.0 s silent hold, vs
+4.71 s min beat) + B103.0a think-gap extension 0.61 s (floor
+2.18 s = speech 1.18 + ~1.0 s to answer in your head, vs 1.57 s
+min beat; this also covers its ≥1.65 s card hold) + B103.3 zoom
+extension 1.22 s (2.0 s floor vs 0.78 s min beat) + B103.7
+key-idea extension 0.41 s (~1.2 s hold after "bias" named, vs
+0.79 s pause allowance) + B104.2 caption extension 0.05 s (its
+≤17 hold 8.41 s vs 8.37 s min beat) = 106.6 s, density
+77.6/106.6 ≈ 73% — inside the ≤75% cap; the blank-think hold,
+zoom hold, CPS card holds and loop pacing are the binding caps.
+All other card holds fit inside their min beats (§2).
+Assumptions inside that number: B103.1's camera rise, B104.5's
+sphere pull-back and B104.6's boundary-out landing (1.5–2 s
+boundary) sit inside those beats' min-beat pause allowance
+(0.8 s / 0.8 s / 1.7 s) — if Unit 14 needs a separate boundary
+hold on top, add it. B104.1 shows 3 loop cycles (3 × ~2.0 s
+floor = 6.0 s ≈ its 6.01 s min beat, no slack); the visual note
+allows 3–4, and a 4th cycle inside B104.1 raises its floor to
+8.0 s → budget **~108.6 s**, density ≈72%. If the blank hold or
+the B103.3 zoom needs more than its floor to land, the budget
+rises second-for-second — Hadi's think time is not funded by
+compressing neighbouring beats.
 
 ## 2. Builder rules (caps: CPS ≤17 target / 20 hard, ≤7 s/card, ≤42 chars/line, ≤2 lines, ≤6 readable labels, ≤4 lit per glance, events ≥0.5 s apart, ≤3–4 new/beat)
 
 - **CPS: cards stay up through the following gap, never cut at
-  speech end.** All 5 spoken beats are >17 speech-only (4/5
-  >20: B104.1 20.6, B104.2 21.9, B104.3 21.6, B104.4 20.9;
-  B104.5 19.4 over target). Exact card holds for ≤17 on screen
-  (chars ÷ 17): B104.1 ≥5.00 s, B104.2 ≥2.53 s, B104.3 ≥3.24 s,
-  B104.4 ≥2.41 s, B104.5 ≥3.59 s. Every hold fits inside its
-  min beat (5.49 / 2.61 / 3.40 / 2.61 / 4.18 s) — no beat needs
-  time past its min beat for captions. B104.1 is the only
-  2-card beat (85 chars > 84 cap): split at the sentence break
-  ("…possible next words. / The nearest ones…"), each card held
-  in proportion, total ≥5.00 s. B104.5's card may run into
-  B104.6's silent pullback only if it clears before the
-  workshop table settles — caption text never sits over the
-  returning table as a competing readable element. No beat over
-  2 sentences; no card breaches 7 s once split.
-- **Silent B104 floor: 2.0 s as written, 2.5 s if more than four
-  candidates arrive in it.** The empty slot is held over from
-  Unit 12, candidate directions gather around the tip staged
-  ≥0.5 s apart (slot settles → candidates arrive → glow order
-  readable), with ≥0.5 s settled frame before B104.1 speaks; tag
-  the >1.2 s gap deliberate with a `why` in JSON (PACING rule
-  6). Do not compress it to fund later holds — it is also the
-  unit-boundary landing.
-- **Silent B104.6 floor: 3.0 s as written.** Camera pulls back
-  out through the screen and the workshop table returns, staged
-  as one continuous move (screen edge → table reappears → frame
-  settles), no new labels lettered during it, candidate/sentence
-  labels dim before the pullback starts so nothing readable
-  competes with the move, and ≥0.5 s settled workshop frame at
-  the end before Unit 14 opens; tag the deliberate gap with a
-  `why` in JSON. This is the boundary out — no extra boundary
-  hold after it, and no end-card elements (Unit 14's) staged
-  inside it.
-- **Candidate next words (B104–B104.2): ≤6 readable candidate
-  labels on frame, ≤4 lit per glance (CLUTTER).** Closeness glow
-  carries likelihood: nearest candidates glow strongest, the
-  rest dim in order — glow intensity is the ranking, so no
-  percentage or probability numbers (each would be another label
-  and a second ranking to read). Candidates beyond six stay
-  unlabelled texture or do not appear; the chosen word in
-  B104.2 is the one label that brightens and joins the sentence,
-  the other candidates dim before it moves (pick and join ≥0.5 s
-  apart).
-- **Loop iterations (B104.3–B104.4): events ≥0.5 s apart and
-  readable, never a blur.** Each cycle is pick → word joins →
-  threads redraw → next guess, staged in that order; a cycle
-  compressed under ~2 s (4 events × 0.5 s) is unreadable however
-  fast the narration feels. Cap cycles shown inside B104.4 at
-  3–4 new words (DENSITY ≤3–4 new/beat) and budget the beat to
-  the cycles shown (3 cycles ≥4.5 s, §1) or spread cycles across
-  B104.2–B104.4; the growing sentence stays readable as it grows
-  (new word lit ≥1.1 s before the next cycle starts), and
-  candidate labels from B104.1 do not stay lit through the loop
-  — ≤6 readable total including the sentence's newest words.
-  B104.4's "how a model writes" is the key-idea landing: ~1.2 s
-  hold on the writing sentence before B104.5 renames it.
-- **No naming or end-card rules in this unit (stale v1, moved to
-  Unit 14).** "Transformers", "language models", ChatGPT /
-  Section One and any end card are not lettered, held or staged
-  in B104–B104.6; if the PDF or a build shows them here, that is
-  a Unit 14 element in the wrong unit, not a cap to budget.
-  B104.5's "autocomplete" is the unit's one rename: lettered
-  once if at all, held ≥1.1 s readable, no competing new labels
-  in that frame.
+  speech end.** 16/17 beats are >20 speech-only (worst B103.0a
+  23.8, B104.2 22.8, B104 22.6, B103.0b 22.3, B104.1 22.2).
+  Exact card holds for ≤17 on screen (chars ÷ 17): B103 ≥4.00 s,
+  B103.0a ≥1.65 s, B103.0b ≥7.47 s, B103.1 ≥3.06 s, B103.2
+  ≥5.00 s, B103.3 ≥0.71 s (inside its 2.0 s zoom floor), B103.4
+  ≥7.59 s, B103.5 ≥7.94 s, B103.6 ≥10.65 s, B103.7 ≥3.06 s,
+  B104 ≥7.82 s, B104.1 ≥5.88 s, B104.2 ≥8.41 s, B104.3 ≥6.24 s,
+  B104.4 ≥7.94 s, B104.5 ≥3.06 s, B104.6 ≥6.35 s. Every hold
+  fits inside its min beat except B103.0a (+0.08 s, inside its
+  §2 think floor) and B104.2 (+0.05 s past min beat; hold into
+  the B104.3 gap or extend the beat; both budgeted in §1). Ten
+  beats are 2-card minimum and B103.6 is 3-card minimum (chars
+  >84 or mid >7 s): split at the clause/sentence break nearest
+  half — both/all parts ≤84 chars verified feasible — each card
+  held in proportion, total at the holds above, no card >7 s.
+  B103.6 exception: sentence-aligned splits need 4 cards
+  ("Why town, and not village?" 26 / "Bank still carries
+  everything the model has read about it." 58 / "If bank shows
+  up more often in pages about towns than about villages," 70 /
+  "that leaning comes along." 26; the third sentence alone is
+  95 chars, over the 84 cap) — use those 4 at the same ≥10.65 s
+  total rather than a mid-clause 3-card split. B103.5 has 4
+  sentences in 2 cards — split after "…picked." so "This time,
+  town." never shares a card edge with the pick landing.
+- **Blank-think hold (B103 → B103.0a → B103.0b): the unit's
+  deliberate silence, floor 2.0 s.** B103 stops on "flooded
+  the…" and the blank holds silent ~2 s (transcript visual;
+  beat floor 5.53 s at mid pace, §1) before B103.0a asks "What
+  word came to your mind?" — no narration, no new labels, no
+  candidate words lettered during the hold (the viewer is
+  generating their own word; showing candidates answers it for
+  them), the blank itself the one lit element (≤4 per glance
+  easily met — keep it that way). B103's caption (≥4.00 s hold)
+  clears inside the hold so the question card is not competing
+  with it. B103.0a's blank pulses once, on the question, and
+  ~1.0 s of think gap follows it (beat floor 2.18 s) before
+  B103.0b turns it to the model — a question answered by the
+  narration inside 0.4 s is not a think beat. Tag both gaps
+  >1.2 s / deliberate with a `why` in JSON (PACING rule 6:
+  Hadi 06:16, leave the blank, let the viewer think). Do not
+  fund this hold by compressing B103.0b's arrow extension or
+  B103.1's camera rise.
+- **Sphere return (B103.1–B103.2): one camera event, then one
+  point.** The rise out to the Unit 8 sphere is a single
+  continuous move with no new labels lettered during it; any
+  sphere labels carried over stay dimmed, ≤6 readable total, and
+  the frame settles ≥0.5 s before B103.2's point brightens. The
+  guess point is the one bright element in B103.2 (≤4 lit per
+  glance is easily met — keep it that way: no candidate words,
+  no axis labels, no ring yet). The point appears as the
+  narration reaches "single point", not before "guess" is named.
+- **B103.3 "Look closer." zoom hold: beat floor 2.0 s** (speech
+  only ~0.6 s; min beat 0.78 s is not buildable as written).
+  Slow zoom starts on "Look", runs as one continuous move, and
+  the last ≥0.5 s is a settled zoomed frame before B103.4
+  speaks; caption clears inside the floor (≥0.71 s hold). No
+  candidate words lettered during the zoom — they arrive in
+  B103.4, or the reveal order below breaks. Tag the deliberate
+  >1.2 s gap with a `why` in JSON (PACING rule 6). This and the
+  blank-think hold are the unit's two deliberate pauses; do not
+  fund either by compressing the other, B103.2's settle or
+  B103.4's candidate arrivals.
+- **Candidates (B103.4–B103.5): 4–5 candidate words is at the
+  clutter cap — nothing else readable joins them.** ≤6 readable
+  labels on frame means the candidates plus at most one more
+  (the point needs no label); ≤4 lit per glance means arrivals
+  stagger ≥0.5 s apart (5 arrivals ≈2.0 s span, fits the 8.37 s
+  min beat) and the unnamed 1–2 candidates stay dimmer than
+  fields/town/village, which light as named, each readable
+  ≥1.1 s. The shrinking area is one continuous motion: do not
+  pulse a ring and letter a candidate in the same instant
+  (events ≥0.5 s apart). In B103.5 closeness glow carries
+  likelihood — nearest glows strongest, rest dim in order; no
+  percentage or probability numbers (each is another label and
+  a second ranking to read). The chance pick is its own event
+  ≥0.5 s after the glow order settles, and it must visibly land
+  on town: town brightens ≥1.1 s on "This time, town.", fields
+  and the unnamed dim — but village stays readable (dimmed, not
+  cleared) into B103.6, which asks "Why town, and not village?"
+  about words the viewer must still see.
+- **Bias beat (B103.6–B103.7): three readable words, ghost
+  pages as texture, one pull.** Readable labels are bank, town
+  and village only (3 of the ≤6 cap; fields/unnamed candidates
+  cleared or fully dimmed before the ghost pages arrive, or the
+  frame is over cap). The faint ghost pages behind "bank" are
+  one chunk arriving as one event, unlabelled texture — town
+  notices / city budgets must never become readable lettering
+  competing with captions (if any page word is legible it counts
+  against ≤6 and ≤4 lit, and the beat fails clutter); town-
+  leaning pages may outnumber village-leaning ones visually,
+  that imbalance IS the point, but no counts, percentages or
+  page labels. The thin pull from bank toward town is its own
+  event ≥0.5 s after the pages settle and ≥0.5 s before B103.7
+  names it, staged as one continuous lean, not a jump; town and
+  village each readable ≥1.1 s while named ("Why town, and not
+  village?" … "towns than about villages"). B103.7 introduces
+  nothing new: hold on the pull, ~1.2 s key-idea hold after
+  "bias, baked in" (beat floor 3.55 s, §1), caption ≥3.06 s
+  inside it; the word "bias" is narration/caption only, never
+  lettered as a frame label (a fourth label plus a term to read
+  while the pull is the lesson).
+- **Loop (B104–B104.1): events ≥0.5 s apart and readable, never
+  a blur.** Each cycle is pick joins → threads redraw → new
+  point on the surface, in that order; a cycle under ~2.0 s
+  (3 events + settle) is unreadable however fast the narration
+  feels. B104 is one full cycle inside its 7.84 s min beat —
+  candidate/bias labels (bank, village, ghost pages, pull) clear
+  before the threads redraw (≤6 readable including the
+  sentence's newest word, lit ≥1.1 s). B104.1's 3 cycles
+  exactly fill its 6.01 s min beat with no slack: no extra
+  labels or pulses in that beat, each new word lit ≥1.1 s before
+  dimming for the next cycle; a 4th cycle is the DENSITY
+  ≤3–4 new/beat ceiling and costs the §1 extension to ~108.6 s
+  — budget it or show 3. "That's how a model writes" is the
+  key-idea landing: ~1.2 s hold on the writing sentence inside
+  the beat's pause allowance before the chatbot line.
+- **Training (B104.2–B104.3): two points, one flick, then
+  texture.** Guess point vs real-word point are the only two
+  lit elements; both readable ≥1.1 s (label at most these two)
+  before the nudge flick, which is one event, and threads
+  re-thicken ≥0.5 s after it, not with it — "every knob gets
+  nudged … and so do the directions" is two changes, staged as
+  two. B104.2 is also a CPS exception beat (+0.05 s, above);
+  its card must not clear during the flick. B104.3's text
+  streams are unlabelled texture, never readable words competing
+  with captions; guess points tightening onto real words stage
+  ≥0.5 s apart, ≤4 lit per glance, however many stream past.
+- **Landing (B104.4–B104.6): small job → room → knobs/people,
+  staged turns, no end card.** B104.4's pull-back (sentence into
+  a sea of text) is one continuous move, text unlabelled texture
+  as in B104.3, no new readable labels. B104.5 is one sphere,
+  dense with points: points are texture, ≤6 readable labels
+  total and preferably none new — "twelve thousand" is
+  narration/caption, not a lettered number competing with the
+  sphere (Unit 8 already lettered it; this is a recall). B104.6:
+  each bank sentence turning into its own family is one event,
+  the two turns ≥0.5 s apart, ≤6 readable labels total across
+  both sentences; family labels, if lettered, held ≥1.1 s.
+  Boundary out to Unit 14 (1.5–2 s) inside B104.6's 1.7 s
+  pause allowance as budgeted in §1. No naming (transformers /
+  language models / ChatGPT), no autocomplete rename, no
+  end-card elements staged here — stale v1/v2, Unit 14's.
 - **Reveal order: PASS in the wording, builders must keep it.**
-  Candidates gather silently before they are named possible next
-  words (B104→B104.1); closeness is shown before "most likely"
-  is spoken; one pick is shown (B104.2) before the loop repeats
-  it (B104.3–B104.4); the loop runs before "autocomplete"
-  renames it (B104.5, prompt in → continuation out, recalling
-  Unit 11's prompt); the pullback (B104.6) comes last and
-  nothing is lettered after it. Do not pre-letter autocomplete
-  during the loop.
+  Blank before the viewer is asked (B103→B103.0a); viewer's word
+  before the model's blank (B103.0a→B103.0b); direction points
+  ahead before the sphere (B103.0b→B103.1); sphere before the
+  point (B103.1→B103.2); point before zoom (B103.2→B103.3);
+  zoom before candidates (B103.3→B103.4); candidates and
+  closeness glow before the pick lands on town (B103.4→B103.5);
+  town picked before why-town/bias explains it (B103.5→
+  B103.6→B103.7); one pick shown before the loop repeats it
+  (B104→B104.1); loop before training explains the knobs
+  (B104.1→B104.2); lifetimes before the small-job landing
+  (B104.3→B104.4); room (B104.5) before knobs-set/people-wrote
+  close (B104.6). Do not pre-letter candidates during the blank
+  hold or the zoom, ghost pages during the pick, or the
+  real-word point during the loop.
 - Pace/density are placement rules — nothing forces a breach if
-  min beats, the five card holds, both silent floors and the
-  loop spacing above are budgeted (~23.3 s unit, ~59% density;
-  ~25.2 s with 3 loop cycles inside B104.4).
+  min beats, the seventeen card holds, the blank-think and zoom
+  floors and the loop spacing above are budgeted (~106.6 s
+  unit, ~73% density; ~108.6 s with a 4th B104.1 cycle).
 
 ## 3. ATOM candidates (named, NOT minted — pending Learning ATOM ≥30)
 
 Mint only when pending Learning ATOM rows drop below 30 (≥30
 per last run), one beat / one rule / one JSON change each,
 verified by re-running this measurement on placed takes/frames:
-(a) cards-through-gap holds on all five spoken beats at the
-exact §2 holds (CPS 19.4–21.9 → ≤17 on screen; B104.1 split
-2 cards, total ≥5.00 s); (b) B104 silent floor ≥2.0 s (2.5 s if
->4 candidates) and B104.6 pullback floor ≥3.0 s with ≥0.5 s
-settled workshop frame, both written into JSON with
-deliberate-gap `why` tags; (c) candidate labels ≤6 readable /
-≤4 lit with closeness-glow ranking, no probability numbers
-(B104–B104.2); (d) loop cycle spacing ≥0.5 s/event, ≤3–4 cycles
-per beat, new word lit ≥1.1 s (B104.3–B104.4, beat budgeted to
-cycles shown). V1 candidates (e) naming holds and (f) end-card
-hold are withdrawn from this unit — they belong to Unit 14 and
-must not be minted against B104–B104.6. Re-measure on real takes
-(pace, CPS, gaps) and rendered frames (candidate/label counts,
-glow order, pullback readability) before any of these is called
-a film breach.
+(a) cards-through-gap holds on all seventeen beats at the exact
+§2 holds (CPS 19.3–23.8 → ≤17 on screen; ten 2-card splits,
+B103.6 four sentence-aligned cards, B103.0a/B104.2 past min
+beat); (b) blank-think hold ≥2.0 s silent at B103 + ~1.0 s
+think gap after B103.0a, deliberate-gap `why` tags, no
+candidates lettered during either; (c) B103.3 zoom floor
+≥2.0 s with ≥0.5 s settled frame and deliberate-gap `why` tag,
+no candidates lettered during it; (d) candidate labels
+≤6 readable / ≤4 lit, staggered arrivals, closeness-glow
+ranking with no probability numbers, pick lands on town,
+village stays readable into B103.6 (B103.4–B103.5); (e) bias
+beat clutter: bank/town/village only readable, ghost pages
+unlabelled texture, pull ≥0.5 s after pages settle, ~1.2 s
+key-idea hold at B103.7 (B103.6–B103.7); (f) loop cycle spacing
+≥0.5 s/event, ~2.0 s/cycle, new word lit ≥1.1 s, B104.1 capped
+at 3 cycles or budgeted to 8.0 s (B104–B104.1); (g) training
+two-point readability ≥1.1 s before the flick, threads
+re-thicken ≥0.5 s after (B104.2). V4 candidates as written
+(eleven-beat holds, road candidate, B104.4 landing) are
+withdrawn — that structure does not exist in v5 and must not be
+minted against B103–B104.6. Re-measure on real takes (pace, CPS,
+gaps incl. the blank hold) and rendered frames (candidate/label
+counts, ghost-page legibility, glow order, zoom readability)
+before any of these is called a film breach.

@@ -61,7 +61,9 @@ STEPC = {'wood': INK['wood'], 'brick': INK['brick'], 'stone': INK['stone'], 'hom
 def b064(n):   # P9-P15: shared-origin 3D view; labels only (no haze, no planes)
     base, T = load(n); pc = Pic(base, n); O = np.array(T['_origin'])
     for w, col in GLOB.items():
-        t = np.array(T[w]); off = {'house': (-70, -40), 'houseboat': (60, -42), 'boatness': (70, 30)}[w]
+        t = np.array(T[w])
+        if w == 'house': t = O + (t - O) * 0.62; off = (-80, 0)   # beside the shaft, clear of the material steps at the tip
+        else: off = {'houseboat': (110, -10), 'boatness': (110, 22)}[w]
         cap(pc, (min(max(t[0] + off[0], 80), 1200), min(max(t[1] + off[1], 30), 690)), w, 30, col=(236, 236, 240), font=F_B)
     for st, col in STEPC.items():
         if st in T:

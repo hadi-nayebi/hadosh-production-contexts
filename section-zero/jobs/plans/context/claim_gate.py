@@ -107,7 +107,12 @@ def gate_status_age(log_text, now_hm=None, max_age=15):
     """Audit59/row9856 repeat: STATUS format gate passed while writer stalled
     22-30m (deadlines 23:05..05:45 all missed, watchdog unnamed). Refuse when
     newest 'STATUS slots= busy= at=HH:MM' is older than max_age minutes."""
-    ms=re.findall(r'\bSTATUS slots=\d+ busy=\d+ at=(\d\d):(\d\d)\b', log_text or '')
+    # Audit60 repeat: dispatcher wrote '- 06:09/06:18/06:19 STATUS slots=4 busy=4'
+    # (no at=) while alive; at=-only parsing refused a fresh writer (false stall,
+    # row 9856 class). Age from newest of at= OR the line's own '- HH:MM' prefix.
+    ms=[(m.group(1) or m.group(3), m.group(2) or m.group(4)) for m in re.finditer(
+        r'\bSTATUS slots=\d+ busy=\d+ at=(\d\d):(\d\d)\b|^- (\d\d):(\d\d) STATUS slots=\d+ busy=\d+\s*$',
+        log_text or '', re.M)]  # document order: last = newest (23:56 yesterday < 06:19 today)
     if not ms: return ["status-age REFUSED: no STATUS slots=/busy=/at= line"]
     if now_hm:
         nh,nm=[int(x) for x in now_hm.split(':')]
@@ -227,6 +232,69 @@ def gate_tombstone_target(plans=None):
     return errs
 
 
+CLAIM_CAP=18
+CLAIM_WINDOW_MIN=15
+CLAIM_BLOCKED=('running','claimed','done')  # done* prefix: done/done-unreviewed/done-partial
+def _fm(txt,key):
+    fm=txt.split('---')[1] if txt.startswith('---') and txt.count('---')>=2 else txt[:2000]
+    m=re.search(rf'^{key}:\s*"?([^\s"\n]+)',fm,re.M)
+    return m.group(1).strip() if m else ''
+def _fm_updated(txt):
+    fm=txt.split('---')[1] if txt.startswith('---') and txt.count('---')>=2 else txt[:2000]
+    m=re.search(r'^updated:\s*"?(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})',fm,re.M)
+    return f"{m.group(1)} {m.group(2)}" if m else ''
+def gate_claim(rows,lane,plans=None,now=None,recent_claims=None,cap=CLAIM_CAP,window_min=CLAIM_WINDOW_MIN):
+    """TOOLS-CLAIM-GUARD row5450 (CLAIM27 a1aa7b8/49adca0; 62 rows/7 commits
+    005c2ae..567e911): refuse a claim batch BEFORE any row is flipped when any
+    row is already running/claimed/done*, or when lane's claims in the last
+    window_min (file-derived: owner==lane, status claimed/running/done*,
+    updated inside window, requested rows excluded) + this batch exceeds cap.
+    Check-only: writes nothing, so a refusal can never leave a partial claim;
+    the caller must flip no row unless this returns []."""
+    import os,glob,datetime
+    plans=plans or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    lane=(lane or '').strip().lower()
+    rows=[str(r).strip() for r in (rows or []) if str(r).strip()]
+    errs=[]
+    if not lane: errs.append("claim REFUSED: no lane")
+    if not rows: errs.append("claim REFUSED: no rows requested")
+    dups=sorted({r for r in rows if rows.count(r)>1})
+    if dups: errs.append(f"claim REFUSED: duplicate rows in batch {dups} (no partial claim)")
+    for r in rows:
+        p=os.path.join(plans,'jobs','ctx',f'{r}.md')
+        if not os.path.isfile(p):
+            errs.append(f"claim REFUSED: row {r} has no job file (no partial claim)"); continue
+        st=_fm(open(p,errors='ignore').read(3000),'status').lower()
+        if st in CLAIM_BLOCKED or st.startswith('done'):
+            errs.append(f"claim REFUSED: row {r} already status={st} (no partial claim)")
+        elif st!='pending':
+            errs.append(f"claim REFUSED: row {r} status={st or '?'} not pending (no partial claim)")
+    if recent_claims is None:
+        if now is None:
+            try:
+                from zoneinfo import ZoneInfo
+                now=datetime.datetime.now(ZoneInfo('America/New_York')).replace(tzinfo=None)
+            except Exception:
+                now=datetime.datetime.now()
+        elif isinstance(now,str):
+            now=datetime.datetime.strptime(now,'%Y-%m-%d %H:%M')
+        recent_claims=0
+        for f in glob.glob(os.path.join(plans,'jobs','ctx','*.md')):
+            if os.path.basename(f)[:-3] in rows: continue
+            txt=open(f,errors='ignore').read(3000)
+            if _fm(txt,'owner').lower()!=lane: continue
+            st=_fm(txt,'status').lower()
+            if st not in ('claimed','running') and not st.startswith('done'): continue
+            up=_fm_updated(txt)
+            if not up: continue
+            age=(now-datetime.datetime.strptime(up,'%Y-%m-%d %H:%M')).total_seconds()/60
+            if -window_min<age<window_min: recent_claims+=1
+    total=recent_claims+len(rows)
+    if total>cap:
+        errs.append(f"claim-cap REFUSED: lane {lane} recent {recent_claims} + requested {len(rows)} = {total} >{cap}/{window_min}min (no partial claim)")
+    return errs
+
+
 def gate_xchk_age(log_text, now_hm=None):
     """Audit45 repeat (flags 2044-2, 2145-2, row 9967): Noema xchk went
     stale 103m because writing it was manual prose. Refuse when the last
@@ -289,6 +357,19 @@ if __name__=="__main__":
         cl=[int(x) for x in sys.argv[2].split(",") if x.strip()] if len(sys.argv)>2 else []
         jw=int(sys.argv[3]) if len(sys.argv)>3 else 0
         ee=gate_json_slot(nm,cl,jw); print("json-slot gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
+    if len(sys.argv)>1 and sys.argv[1]=="--claim":
+        # live use: claim_gate.py --claim <lane> <row,row,...> [--plans DIR] [--now "YYYY-MM-DD HH:MM"]
+        # exit 1 = claim refused whole batch; flip NO row (gate itself writes nothing)
+        a=sys.argv[2:]; plans_arg=None; now_arg=None
+        for flag in ("--plans","--now"):
+            if flag in a:
+                i=a.index(flag); val=a[i+1] if i+1<len(a) else None; del a[i:i+2]
+                if flag=="--plans": plans_arg=val
+                else: now_arg=val
+        lane=a[0] if a else ""
+        cl=[x for tok in a[1:] for x in tok.split(",") if x.strip()]
+        ee=gate_claim(cl,lane,plans=plans_arg,now=now_arg)
+        print("claim gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     nm_bad="RESERVED SLOT (row 1...)\n| # | row |\n|---|\n| 1 | 9998 | LAYER-B055-2 | B055 |\n| 2 | 7107 | GAPCLOSE-X | B052 |"
     e5=gate_json_slot(nm_bad,[7107,7108,7109,7110],0)  # planted: n-489 shape, context rows only, no JSON claim
     print("json-slot planted:", "FAIL as required" if e5 else "PASS BUG", e5)
@@ -326,4 +407,26 @@ if __name__=="__main__":
     e19=gate_status_age("STATUS slots=4 busy=4 at=05:13\n","05:44")
     e20=gate_status_age("STATUS slots=4 busy=4 at=05:44\n","05:52")
     print("status-age planted stale:", "FAIL as required" if e19 else "PASS BUG", e19, "| fresh:", "PASS" if not e20 else f"FAIL {e20}")
-    sys.exit(0 if e19 and not e20 and e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)
+    e19b=gate_status_age("- 06:19 STATUS slots=4 busy=4\n","06:25")
+    e19c=gate_status_age("- 05:49 STATUS slots=4 busy=4\n","06:25")
+    print("status-age prefix fresh:", "PASS" if not e19b else f"FAIL {e19b}", "| prefix stale:", "FAIL as required" if e19c else "PASS BUG", e19c)
+    with _tf.TemporaryDirectory() as _td:
+        os.makedirs(_td+"/jobs/ctx")
+        def _row(n,st,owner="ravi",up="2026-12-13 05:00"):
+            open(f"{_td}/jobs/ctx/{n}.md","w").write(f'---\nid: T-{n}\nrow: {n}\nstatus: {st}\nowner: {owner}\nupdated: "{up}"\n---\n')
+        for n in range(1001,1028): _row(n,"pending")          # 27 pending rows
+        _row(2001,"done"); _row(2002,"running"); _row(2003,"pending")
+        _now="2026-12-13 06:15"
+        e21=gate_claim(list(range(1001,1028)),"ravi",plans=_td,now=_now)  # planted CLAIM27 shape
+        e22=gate_claim([2003,2001],"ravi",plans=_td,now=_now)             # planted done-row in batch
+        e23=gate_claim([2002],"ravi",plans=_td,now=_now)                  # planted running row
+        _partial="status: pending" in open(_td+"/jobs/ctx/2003.md").read()  # refused batch flipped nothing
+        for n in range(3001,3018): _row(n,"claimed",up="2026-12-13 06:10")  # 17 recent ravi claims
+        for n in range(4001,4020): _row(n,"claimed",owner="noema",up="2026-12-13 06:10")  # other lane
+        e24=gate_claim([1001,1002],"ravi",plans=_td,now=_now)  # 17 recent + 2 = 19 > 18, per-lane/window
+        e25=gate_claim([1001],"ravi",plans=_td,now=_now)       # 17 + 1 = 18, at cap
+    print("claim planted 27-row:", "FAIL as required" if e21 else "PASS BUG", e21)
+    print("claim planted done-row:", "FAIL as required" if e22 else "PASS BUG", e22, "| no partial (2003 still pending):", "PASS" if _partial else "FAIL")
+    print("claim planted running-row:", "FAIL as required" if e23 else "PASS BUG", e23)
+    print("claim planted 17recent+2:", "FAIL as required" if e24 else "PASS BUG", e24, "| 17recent+1 at cap:", "PASS" if not e25 else f"FAIL {e25}")
+    sys.exit(0 if e21 and e22 and e23 and _partial and e24 and not e25 and e19 and not e20 and e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)

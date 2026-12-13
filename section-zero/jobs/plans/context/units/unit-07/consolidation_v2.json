@@ -1,13 +1,13 @@
 {
  "unit": "unit-07",
- "version": "v1",
+ "version": "v2",
  "items": [
   {
    "id": "frames",
    "label": "Frames from our own player",
    "weight": 15,
-   "done": 0.9,
-   "evidence": "staging player (work/u04-staging; fragments b066-071/b072-075a/b076-080/b081-082d blob-exact to muse/sz-next fc7667ab; root differs, Unit 7 picture unchanged but root unproven): film panels [1, 2, 6] rendered via capture2 --only through render_slot (nocap scratch = only skel-cap-* nodes removed). Staging has a picture only for B066-B068; every other beat is black/void on staging, so 17 panels are NEW VISUALS (P9-P15 composed on our own Unit 6 B064 frame)"
+   "done": 0.6,
+   "evidence": "v2: staging has a picture only for B066-B068 and it is a flat 2D fan (Hadi 03:47 rule: no 2D fans), so P1/P2/P6 are now 3D redraws of those moments, not staging frames; all 20 panels are Blender 3D renders from seeded data (spec_u07_v2.py, spec_b064_u07_v2.py, spec_concept_u07_v2.py). Panels match the locked transcript but no panel is a frame of our player: staging rebuild row LAYER-U07-3D"
   },
   {
    "id": "words",
@@ -20,15 +20,15 @@
    "id": "fresh_check",
    "label": "Panels vs frames/transcript: 0 content, 0 look issues",
    "weight": 14,
-   "done": 1.0,
-   "evidence": "fresh_check: fresh_check_v1.md, 3 rounds, own independent pass (could not spawn a fresh subagent at depth 2/2): latest verdict CONFIRMED 20/20 (3 film + 17 NEW VISUAL), OFF 0, MISSING 0; round 1 OFF P8/P9/P16/P17 redone and rechecked"
+   "done": 0.0,
+   "evidence": "pending v2 fresh check"
   },
   {
    "id": "description",
    "label": "Every line: time + what moves",
    "weight": 15,
    "done": 0.85,
-   "evidence": "desc_v1.json: 20 panels, moves 20/20 (film from frames + node whys; NEW VISUAL with \"film today\" on every new panel), one sourced PROPOSED per beat; times are PROPOSED slots (5.0 syl/s), not real take times: no take of the locked lines exists"
+   "evidence": "desc_v2.json: 20 panels, moves 20/20 (film from frames + node whys; NEW VISUAL with \"film today\" on every new panel), one sourced PROPOSED per beat; times are PROPOSED slots (5.0 syl/s), not real take times: no take of the locked lines exists; v2 moves rewritten for all 20 redraws (equations, seeds, cottage 48/75)"
   },
   {
    "id": "clock",
@@ -41,8 +41,8 @@
    "id": "comic",
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
-   "done": 0.95,
-   "evidence": "19/20 panels comic-restyled (template T, PROMPTS.md) from their own frame or NEW VISUAL base; every word label / prop box restored pixel-exact from the panel's own base (grade_v1_u07.py RESTORE)"
+   "done": 0.9,
+   "evidence": "v2: no comic cel restyle on the 3D panels (a posterize pass would flatten the real 3D geometry Hadi asked for); film style instead: dark void, emissive glowing arrows, soft origin halo, word labels only; props = b066 ceramics + A0 cottage"
   },
   {
    "id": "collage",
@@ -81,11 +81,20 @@
  "cover_note": "Transcript LOCKED 01:00 \u00b7 film frames only for B066/B068 \u00b7 17 NEW VISUAL panels where staging is black/void",
  "left": [
   "Hadi: stamp the visual layer, above all the 17 NEW VISUAL panels (B067 pair glow, B068 third axis, B068.1 split/regroup, pull-back, material + purpose steps, families, 13 directions)",
+  "Film: rebuild B066\u2013B068 staging as the 3D homes space shown here (row LAYER-U07-3D) and apply DATA-U07-COTTAGE",
   "Audio: all 13 locked lines (row 10628 TX-U07-LOCK); then re-time every panel from the real takes (clock + description go to 1.0)",
-  "Data ATOM: intake home_space.py has the stone cottage at 65 m2 / 143 yr vs timber cabin 48 m2 / 75 yr; the locked line says \"same size, same age\" (panels place them together as proposed data)",
   "Asset: stone-cottage ceramic (PROMPTS.md A0) is a proposal, not in assets/",
   "Film gaps (not PDF gaps): B067-B082 in the locked order are not built (black/void on staging); B068 third axis not built",
   "Noema: desc_noema_v1.json (independent description) for the cross-check",
   "Hadi's last 1%"
+ ],
+ "changes_title": "v1 \u2192 v2 (what changed)",
+ "changes": [
+  "All 20 panels redrawn as real 3D (Blender Cycles) from seeded data, per Hadi 03:47: no 2D fans, no planes or haze, no axis lines; dark void, glowing arrows, soft origin halo",
+  "Homes local space (P1\u2013P8): the house bundle arrives from the far origin and bends at the local origin into 13 home directions; equation theta = 22\u00b0 + 46\u00b0\u00b7rank(floor area)/12, phi = 360\u00b0\u00b7rank(age)/13 (+ seeded jitter); after B068.1 phi = material sector \u00b1 age rank",
+  "Exactly 13 home arrowheads in every local-space panel (v1: P3 11, P4 12, P5 8, P7 12, P8 12); P8 camera orbits so wood / brick / stone separate",
+  "Data: stone cottage = timber cabin values (48 sq m, 75 yr), matching locked B067 'same size, same age'; fix for intake + staging is row DATA-U07-COTTAGE",
+  "P6 balloon no longer covers 'wood' (colour key top right); P4 doubled 'timber cabin' text gone; balloons placed against the new pictures with wider clearance (occupancy threshold 24, grow 21)",
+  "Pages read in beat order (lead panel = first panel of each page); lettering: italic glyph switch off ('th'/'n' fixed)"
  ]
 }

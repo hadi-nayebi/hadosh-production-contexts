@@ -1,0 +1,272 @@
+[
+ {
+  "job_id": "TX-B035-BRIDGE",
+  "author": "ravi",
+  "files": [
+   "context/reports/TX-B035-BRIDGE.md",
+   "jobs/ctx/9221.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "TX-B035-BRIDGE.md": [
+    0,
+    919
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 9221 done-unreviewed: B035+B035.1 Ravi takes landed staging e190d55; evidence",
+  "enqueued_at": 1797160323.6339602
+ },
+ {
+  "job_id": "TOOLS-CLAIM-GUARD",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "context/reports/TOOLS-CLAIM-GUARD.md",
+   "jobs/ctx/5450.md"
+  ],
+  "lines_added": 120,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "TOOLS-CLAIM-GUARD.md": [
+    0,
+    911
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "claim guard: gate_claim/--claim refuses running/done rows and >18 claims/lane/15min, exit1 no partial; planted 27-row + done-row refused",
+  "enqueued_at": 1797160650.4585364
+ },
+ {
+  "job_id": "REVIEW-12023",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12023.md",
+   "jobs/ctx/12264.md",
+   "jobs/ctx/12384.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review effective:no 4ok/1wrong validator absolute17 no HQ rescope, redo 12384 minted",
+  "enqueued_at": 1797160720.3375552
+ },
+ {
+  "job_id": "LEARN-UNIT12-STANDARDS-V5",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-UNIT12-STANDARDS-V5.md",
+   "context/units/unit-12/STANDARDS.md",
+   "jobs/ctx/12364.md"
+  ],
+  "lines_added": 237,
+  "lines_removed": 190,
+  "beat_bytes": {
+   "LEARN-UNIT12-STANDARDS-V5.md": [
+    0,
+    1958
+   ],
+   "STANDARDS.md": [
+    13333,
+    11388
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 12 STANDARDS rewritten for transcript v5: 281w/369syl, budget ~96.6s, CPS holds, stale v3 rules removed, ATOM candidates named not minted",
+  "enqueued_at": 1797160785.2433944
+ },
+ {
+  "job_id": "LEARN-UNIT13-STANDARDS-V4",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-UNIT13-STANDARDS-V4.md",
+   "context/units/unit-13/STANDARDS.md",
+   "jobs/ctx/12374.md"
+  ],
+  "lines_added": 366,
+  "lines_removed": 150,
+  "beat_bytes": {
+   "LEARN-UNIT13-STANDARDS-V4.md": [
+    0,
+    1973
+   ],
+   "STANDARDS.md": [
+    10317,
+    19163
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 12374: Unit 13 STANDARDS rewritten on TRANSCRIPT_v4: 220w/1199ch/~285syl, budget ~75.8s incl B103.3 zoom hold, CPS>20 11/11 speech-only, stale v2 silent-pullback/autocomplete removed, v5 landed mid-run flagged",
+  "enqueued_at": 1797160849.8300142
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-062110.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 8dfbde1 ledger (1 jobs)",
+  "enqueued_at": 1797160870.2184155
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT59",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TEAMWORK-AUDIT59.md",
+   "jobs/ctx/12304.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-TEAMWORK-AUDIT59.md": [
+    0,
+    257
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review TEAMWORK-AUDIT59 REV-0613",
+  "enqueued_at": 1797160942.0395923
+ },
+ {
+  "job_id": "TLDR-0543",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TLDR-0543.md",
+   "jobs/ctx/12344.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-TLDR-0543.md": [
+    0,
+    197
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review TLDR-0543 REV-0613",
+  "enqueued_at": 1797160957.1573985
+ },
+ {
+  "job_id": "CONVERGE-0605-1213",
+  "author": "ravi",
+  "files": [
+   "context/B063.md",
+   "context/B065.md",
+   "context/reports/CONVERGE-0605-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/12354.md"
+  ],
+  "lines_added": 126,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B063.md": [
+    116890,
+    117899
+   ],
+   "B065.md": [
+    139779,
+    140482
+   ],
+   "CONVERGE-0605-1213.md": [
+    0,
+    1003
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge B063 12254 landed PASS effective:no + B065 3266 FAIL flip-back governing rows, lessons L-483..L-489",
+  "enqueued_at": 1797161050.3171897
+ },
+ {
+  "job_id": "SYNC-MERGE-0624",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12239.md",
+   "jobs/ctx/3266.md",
+   "jobs/ctx/5451.md",
+   "jobs/ctx/8474.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0625",
+  "author": "ravi",
+  "files": [
+   "context/consolidation_check.py",
+   "context/tests/test_time_insert_spaces.py",
+   "context/time_insert.py",
+   "context/units/unit-03/review-v4-reviews.md",
+   "context/units/unit-07/build_pdf_u07.py",
+   "context/units/unit-07/compose_u07_v2.py",
+   "context/units/unit-07/consolidation_v2.json",
+   "context/units/unit-07/desc_v2.json",
+   "context/units/unit-07/render_v2/log_r10.txt",
+   "context/units/unit-07/render_v2/log_r11.txt",
+   "context/units/unit-07/render_v2/r10.json",
+   "context/units/unit-07/render_v2/r11.json",
+   "context/units/unit-07/render_v2/r12.json",
+   "context/units/unit-07/render_v2/rt10.json",
+   "context/units/unit-07/render_v2/rt11.json",
+   "context/units/unit-07/render_v2/spec_p09.json",
+   "context/units/unit-07/render_v2/spec_p10.json",
+   "context/units/unit-07/render_v2/spec_p11.json",
+   "context/units/unit-07/render_v2/spec_p12.json",
+   "context/units/unit-07/render_v2/spec_p13.json",
+   "context/units/unit-07/render_v2/spec_p14.json",
+   "context/units/unit-07/render_v2/spec_p15.json",
+   "context/units/unit-07/restore_boxes_v1.json",
+   "context/units/unit-07/spec_b064_u07_v2.py",
+   "context/units/unit-11/panels_v1.json",
+   "context/units/unit-11/v1work/render/p10.proj.json",
+   "context/units/unit-11/v1work/render/p11.proj.json",
+   "context/units/unit-11/v1work/render/p12.proj.json",
+   "context/units/unit-11/v1work/render/p13.proj.json",
+   "context/units/unit-13/TRANSCRIPT_v5.md"
+  ],
+  "lines_added": 1862,
+  "lines_removed": 803,
+  "beat_bytes": {
+   "review-v4-reviews.md": [
+    248,
+    490
+   ],
+   "TRANSCRIPT_v5.md": [
+    0,
+    4750
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 30 drifted text files"
+ }
+]

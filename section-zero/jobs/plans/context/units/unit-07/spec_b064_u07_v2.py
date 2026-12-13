@@ -18,7 +18,7 @@ def tip(name):
     if name == 'house': return HOUSE[0] * HOUSE[1]
     for n, d, L, c, w in BOATS:
         if n == name: return d * L
-MAT = {'wood': u([-0.55, -0.35, 0.55]), 'brick': u([0.25, 0.75, 0.45]), 'stone': u([0.7, -0.45, 0.1])}
+MAT = {'wood': u([-0.95, -0.1, 0.12]), 'brick': u([0.1, -0.1, 0.99]), 'stone': u([0.6, -0.1, -0.8])}   # left / up / down-right: none along the view depth, none back along the house shaft
 PUR = {'home': ('houseboat', u([-0.1, -0.45, 0.85]), ORG), 'patrol': ('cutter', u([0.1, 0.3, 0.95]), BLU),
        'sport': ('sport boat', u([0.2, 0.2, -0.95]), PNK), 'transport': ('boatness', u([0.85, -0.3, -0.4]), GRN)}
 def base(house_w=0.045, alpha_boats=1.0):
@@ -29,8 +29,8 @@ def matsteps(sub=False, at_origin=False, dim=False):
     ex = []; H = tip('house'); g = np.random.default_rng(71)
     for m, d in MAT.items():
         for k in range(3 if sub else 1):
-            dd = u(d + (g.normal(size=3) * 0.12 if sub else 0)); ex.append({'name': m if k == 0 else f'{m}{k}', 'from': list(H), 'to': list(H + dd * 0.5), 'col': INK[m], 'w': 0.012 if dim else 0.016, 'head': 0.1})
-        if at_origin: ex.append({'name': f'{m}@o', 'from': [0, 0, 0], 'to': list(d * 0.6), 'col': INK[m], 'w': 0.018, 'head': 0.11})
+            dd = u(d + (g.normal(size=3) * 0.2 if sub else 0)); ex.append({'name': m if k == 0 else f'{m}{k}', 'from': list(H), 'to': list(H + dd * 0.75), 'col': INK[m], 'w': 0.012 if dim else 0.016, 'head': 0.1})
+        if at_origin: ex.append({'name': f'{m}@o', 'from': [0, 0, 0], 'to': list(d * 0.8), 'col': INK[m], 'w': 0.02, 'head': 0.11})
     return ex
 def pursteps(which, strong=()):
     ex = []
@@ -38,7 +38,7 @@ def pursteps(which, strong=()):
         b, d, c = PUR[p]; T = tip(b); s = p in strong
         ex.append({'name': p, 'from': list(T), 'to': list(T + d * (0.6 if s else 0.5)), 'col': c, 'w': 0.02 if s else 0.014, 'head': 0.12})
     return ex
-CAM = {'loc': [1.55, -6.6, 1.35], 'look': [1.55, 0.0, 0.95], 'lens': 33}
+CAM = {'loc': [1.45, -7.2, 1.4], 'look': [1.45, 0.0, 1.05], 'lens': 33}
 def spec(arr, ex, halo=0.09): return {'arrows': arr, 'extra': ex, 'cam': CAM, 'samples': 16, 'straight': True, 'halo_r': halo}
 def p09():
     arr = base(house_w=0.05); g = np.random.default_rng(709)   # 13 faint home shafts drawing together into the one house arrow

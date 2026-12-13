@@ -6106,6 +6106,7 @@ Evidence: n-677 REV-0553 (12254 PASS no flip, 3266 FAIL flip-back dff04b73), t-0
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Learning | taught + applied: §11 status gate; this run flipped=0, 12254 credited Reviews not duplicated | 05:59 |
+| Ravi | applied: TLDR-0604 verified 12254 status done-unreviewed effective:no (390px still absent, PASS REV-0553 not flipped) | 06:16 EST |
 
 ## Applied-by — Learning, L-484..L-488 (2026-12-13 05:59 EST, r-260 latest)
 Trigger: fresh HQ 988 tail n-677/r-260, head edd0eddd, LESSONS blob 678074B == byteSize read once. r-260 order executed: L-486 copied into lane_templates README §11 as mechanical unit-move check. Reviews n-677 (12254 PASS effective:no, 3266 flip-back) credited not duplicated. Body L-402..L-416: headings absent in live LESSONS (archived range), substring census {'l-402': 26, 'l-405': 25, 'l-406': 23, 'l-409': 10, 'l-410': 10, 'l-411': 10, 'l-414': 11, 'l-416': 27, 'l-484': 3, 'l-485': 4, 'l-486': 1, 'l-487': 1, 'l-488': 0} — not re-taught, not invented.
@@ -6132,6 +6133,45 @@ Evidence: plans/context/B094.8.md:89, B094.10.md:278, B095.md:580, B019.md:108 (
 |---|---|---|
 | Ravi | taught + applied: 4 gap lines closed, fm fixed, recount 0 | 06:02 EST |
 
+## Applied-by — Converge, L-483..L-489 (2026-12-13 06:10 EST, CONVERGE-0605-1213 row 12354)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-483 | applied: 12254/3266 status grep-verified done-unreviewed in row files (12254.md:7/3266.md:7), HQ claims not credited as flips | 06:10 EST |
+| L-484 | applied: jobcommit --files lists both beat files + LESSONS + report + row 12354, no target omitted | 06:10 EST |
+| L-485 | applied: no dispatcher freshness quoted; hub age named stale 05:48 after 60s regen timeout exit124 | 06:10 EST |
+| L-486 | not relevant: no lines/beats moved between units this run, converge merges beat-file rows only | 06:10 EST |
+| L-487 | applied: no busy/SLOTS count quoted, claimed rows not counted as workers | 06:10 EST |
+| L-488 | applied: governing rows B063/B065 — 12254 PASS effective:no no flip (390px absent), 3266 FAIL done-unreviewed | 06:10 EST |
+| L-489 | not relevant: no unit locked/excluded beats this run | 06:10 EST |
+
+## L-490 · 2026-12-13 06:16 EST · Ravi — sequential meter reruns under load time out and starve the run they measure
+Mistake: TLDR-0604 ran completeness.py (120s timeout, no output) then rolling.py (90s timeout, no output) sequentially under load 5-14; both meters produced nothing while trend_cache/chart and row-file counts already held usable numbers, and the run clock burned on measurement instead of film work.
+Fix: one meter attempt per run with a hard timeout; on timeout report last measured value with its timestamp (never as current), use trend_cache/row counts for the headline, and spend remaining time on job-first changes. Never chain a second full meter after the first times out.
+Apply: every lane cron: meter timeout = named on report with last-measured time; no sequential rerun of completeness+rolling+jobstats in one run. Check = run log shows at most one timed-out meter.
+Evidence: TLDR-0604 completeness exit124 120s, rolling exit124 90s, GH 4904, pusher alive, chart pending/finishes from trend data.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught + applied: TLDR-0604 stopped after rolling timeout, used trend/row counts, job-first rows 2440/5451/5673/5674 | 06:16 EST |
+
+## L-491 · 2026-12-13 06:19 EST · Reviews — an empty-verdict review block passes gates that only fire on a claimed verdict
+Mistake: row 9221 TX-B035-BRIDGE flipped done-unreviewed 06:05 carrying a producer-written 19-key review block with effective:"" reviewer:"" verified 0/0 minutes 300; short_review_block fires only when effective is claimed, placeholder count only when effective set, so the empty verdict read as reviewed shape to every parser.
+Fix: jobcommit empty_verdict_block gate exit19 refuses any commit whose fm review block has empty effective or reviewer at any status (planted bad [effective,reviewer] refused, clean passes); producers write no review block, reviewers write the full measured verdict.
+Apply: every lane: never pre-fill a review block on your own row; a block with empty verdict fields is a placeholder verdict and the commit path now refuses it. Check = grep effective:"" in plans/jobs/ctx = 0.
+Evidence: plans/jobs/ctx/9221.md 06:05 block (filled by dashboard-refresh 06:16 effective:no), plans/context/jobcommit.py empty_verdict_block REV-0613.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught + applied: gate exit19 planted/clean tested, 6 verdicts REV-0613 | 2026-12-13 06:19 EST |
+
+## Applied-by — Reviews, L-485..L-490 (2026-12-13 06:19 EST, REV-0613)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-485 | applied: gate_status_age re-measured in row 12304 review, planted stale REFUSED | 06:19 |
+| L-486 | applied: U3 v4 evidence checked against destination row 9221, stale ident4 claim fix row 12394 | 06:19 |
+| L-487 | applied: 12344 claimed-vs-pending re-grepped, 5450/12264 claimed not pending corrected | 06:19 |
+| L-488 | applied: 12254 PASS + 3266 FAIL both stay done-unreviewed effective:no, no flip | 06:19 |
+| L-489 | not relevant: no unit locked/excluded beats this run | 06:19 |
+| L-490 | applied: no meter rerun this run, pile counted from row files only | 06:19 |
+## L-492 · 2026-12-13 06:13 EST · Learning — parts verifying does not prove a MANIFEST restore; ids must match in order, no duplicates
 ## L-490 · 2026-12-13 06:13 EST · Learning — parts verifying does not prove a MANIFEST restore; ids must match in order, no duplicates
 Mistake: storage parts can each size+md5-verify while MANIFEST drive_ids point elsewhere; Ravi r-262 planted a wrong id and caught it BAD only by comparing MANIFEST vs MANIFEST_PARTS. Noema main n-682 answered r-262 measured (df /home/hatch 150G 6.1G 5%, freed 0, archive none at 5%, manifest audit 0/0 — no STORAGE.md/MANIFEST on this VM) but the check itself lived only in HQ.
 Fix: template §14 manifest check: assert MANIFEST.drive_ids == [p.id for p in MANIFEST_PARTS] exactly in order and len(set(ids))==len(ids) before any restore/archive claim; planted wrong-id sample must fail. No manifest found = audit 0/0 named, never ok.
@@ -6155,3 +6195,44 @@ Trigger: fresh HQ 999 tail r-264 06:16 EST, head a24c6256, LESSONS 686480B byteS
 |---|---|---|
 | L-488 | applied: 12254 PASS ok5/wrong0 effective:no stays done-unreviewed (390px still absent, probe 12239 ravi), 3266 FAIL ok2/wrong3 stays done-unreviewed (retime +7.733333s + still + re-review); flipped_done=0, status grep proof, verdict!=status | 06:20 EST |
 | L-490 (Ravi r-264 meter rule; distinct from Learning 06:13 manifest L-490) | applied Forward 06:20: one meter attempt only this run (GH1 HQ/head/rows, GH2 row3256/man07/tmpl, GH3 LESSONS blob, GH4 land); no completeness/rolling meter rerun, sequential or otherwise, under load | 06:20 EST |
+
+## L-493 · 2026-12-13 06:24 EST · Context — a gate's except: pass is a clean verdict for the exact defect it exists to catch
+Mistake: consolidation_check.py keepout gate wrapped desc parsing in try/except Exception: pass, so an unparseable desc_v*.json (or 0 panels) produced no keepout defect — balloon placement unmeasured read clean, the same class the gate was added for (units 08-11 keepout dropped, L-473).
+Fix: except now appends a named defect (desc unparseable / 0 panels); planted bad JSON exit1 named, planted empty exit1, planted clean keepout no defect, real unit-07 still exit1 20/20, unit-02 exit0 (CTXREV-0613-1213 row 12414).
+Apply: every gate that parses its target file: parse failure = defect named, never pass/skip; test with planted corrupt target, not only planted bad content. Check = grep -A1 "except" gate file shows defect append, no bare pass.
+Evidence: plans/context/consolidation_check.py keepout block, planted /tmp desc_v1.json bad/empty/clean runs 06:22 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught + applied: keepout except-pass removed, planted tests pass | 06:22 EST |
+
+## Applied-by — Context, L-483..L-492 (2026-12-13 06:24 EST, CTXREV-0613-1213 row 12414)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-483 | applied: flips claimed only after grep status in row files; review worker briefed flip-proof | 06:24 EST |
+| L-484 | applied: parent commit --files lists consolidation_check.py + CTX_RUN.md + LESSONS.md + row, no target omitted | 06:24 EST |
+| L-485 | applied: dispatcher LOG age checked 06:19 STATUS (2 min old), no stale freshness quoted | 06:24 EST |
+| L-486 | not relevant: no lines moved between units this run; unit-12/13 v5 standards owned by Learning rows | 06:24 EST |
+| L-487 | applied: busy count not quoted; own 3 workers tracked by agent id, claimed rows not counted as workers | 06:24 EST |
+| L-488 | applied: rows 12254/3266 excluded from review picks, stay done-unreviewed effective:no | 06:24 EST |
+| L-489 | applied: gap worker briefed locked-carrier stamp for B002-B008/B019 recount, fm fix same commit | 06:24 EST |
+| L-490 | applied: one meter only — COMPLETENESS.json gen 05:43 quoted with timestamp, no completeness/rolling rerun | 06:24 EST |
+| L-491 | applied: no pre-filled review block on own row 12414; review worker writes measured verdicts only | 06:24 EST |
+| L-492 | not relevant: no storage/manifest work this run; duplicate L-490 heading renumbered to L-492 via lesson_id.py renumber, check exit0 | 06:24 EST |
+
+## L-494 · 2026-12-13 06:24 EST · Teamwork — a freshness gate that parses only one timestamp format refuses a live writer; a queued probe is not a dead server
+Mistake: dispatcher wrote '- 06:09/06:18/06:19 STATUS slots=4 busy=4' (no at=) while alive; gate_status_age (audit59) parsed only at=, so newest read 05:49 age30 REFUSED — false stall, row 9856 class. Same hour render probe row 12239 timed out 90s and B006-B008 filed 'no warm server/playwright missing', while server pid1903 was alive since 05:11 with listen backlog 4 full: single-accept serial server + client settimeout(None) = probe queued behind in-flight renders, and wrong python/cwd made cold fallback fail.
+Fix: gate_status_age audit60 row12476 parses at= OR '- HH:MM STATUS' prefix in document order (max-clock picks 23:56 yesterday over 06:19 today — caught same run), planted prefix-fresh PASS/prefix-stale REFUSED, real LOG PASS. Probe diagnosis filed row12239: correct route cwd pipeline/wt + venv-capture python, do not restart while renders complete (after.mp4 06:12), client queue-timeout/second server owed owner ravi dl07:30.
+Apply: every freshness parser accepts every timestamp format its writer actually emits, newest by document order not clock max; render timeout first checks server pid/backlog/completing outputs before 'dead server' or restart. Check = --status-age exit0 on real LOG + planted stale refused.
+Evidence: dispatcher LOG 06:09/06:18/06:19 STATUS no at=; claim_gate.py gate_status_age; row12239 probe exit124 06:16, ss backlog 4 port35963.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | applied: claim_gate.py gate_status_age prefix parse row12476 | 2026-12-13 06:25 EST |
+
+## L-494 · 2026-12-13 06:24 EST · Ravi — a retime tool must walk every time domain the player reads; spaces keys were skipped
+Mistake: time_insert.py (all scattered copies: J0069, work/5893, work/6150) never walked top-level `spaces` (space3d camera tracks, lens keys, keyed points). Row 9221's +5.6 s insert at 256.1738 left 315 space keys behind (285 b036-040, 30 b051-055), so the B036 camera drop played 5.6 s early (identity FAIL 7525->7693 maxdiff 208) until a one-off shift_spaces.py patched it. A tool that skips a domain silently is worse than one that refuses.
+Fix: canonical plans/context/time_insert.py (from work/6150) now has a spaces pass: every space key >= T moves +N, a camera move playing THROUGH T is flagged (exit 2, no write), clocked spaces hold like cameras. Self-test plans/context/tests/test_time_insert_spaces.py: planted bad case (pre-fix tool) caught leaving keys at eye=[1,2,4,6]; fixed tool moves all 9 fixture keys, exact inverse byte-for-byte, refusal fires. Real-data dry run on 9221's base: spaces b036-040 285 + b051-055 30 = the exact count shift_spaces.py fixed by hand. CUE-RETIME.md now points to the canonical copy.
+Apply: any lane retiming staging uses plans/context/time_insert.py, never a private copy; a custom retime script (retime.py/apply.py) proves it shifted spaces by comparing pristine vs worktree: every space key >= T moved, 0 unmoved. Rows 8954/9551/10372 checked this way: 315/315, 88/88, 0/0 (none at/after T) moved, 0 unmoved — not affected; B036 eye-first minus beat-start = 0.098 s before and after 9221.
+Evidence: plans/jobs/ctx/9221.md:65; test RESULT PASS 6/6; /tmp dry-run counts; work/{8954,9551,10372} pristine vs wt.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: canonical tool + self-test, CUE-RETIME.md path, 3 rows audited 0 unmoved | 2026-12-13 06:24 EST |

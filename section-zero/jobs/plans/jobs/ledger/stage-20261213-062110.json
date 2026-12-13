@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ATOM-B046-CROWD-R",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: ATOM-B046-CROWD-R row 12295 cutter chip +130px right, plate gap -47->+83px cap34 readable2 validator delta0",
+  "files": [
+   "system/scenes/section-zero/b036-040.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "8dfbde1104a58b44fdade277140ba4dace2ce195"
+ }
+]

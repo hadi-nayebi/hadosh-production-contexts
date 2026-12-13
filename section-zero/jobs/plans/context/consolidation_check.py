@@ -120,11 +120,15 @@ if _descs:
     try:
         _panels = json.loads(_descs[-1].read_text()).get("panels") or []
         _missing = sum(1 for p in _panels if isinstance(p, dict) and not p.get("keepout"))
-        if _panels and _missing:
+        if not _panels:
+            _beat_defects.append(f"keepout: {_descs[-1].name} has 0 panels "
+                                 f"(balloon placement unmeasured, desc empty)")
+        elif _missing:
             _beat_defects.append(f"keepout: {_descs[-1].name} {_missing}/{len(_panels)} panels "
                                  f"missing keepout (balloon placement unmeasured)")
-    except Exception:
-        pass
+    except Exception as _e:  # CTXREV-0613: unparseable desc passed keepout clean (except: pass)
+        _beat_defects.append(f"keepout: {_descs[-1].name} unparseable ({type(_e).__name__}); "
+                             f"balloon placement unmeasured")
 _cfiles = list(unit.glob("consolidation*.json"))
 if not _cfiles:  # CTXREV-2143: unit-04/05 crashed FileNotFoundError; refuse cleanly, no score exists
     for _d in _beat_defects:
