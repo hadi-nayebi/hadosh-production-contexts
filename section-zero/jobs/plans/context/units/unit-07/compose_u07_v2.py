@@ -86,7 +86,7 @@ def concept(n):
         cap(pc, (min(max(p[0], 60), 1220), min(max(p[1], 24), 700)), name, 22, col=D13[name][0])
     for fname, mem, col in FAMS:
         if fname in SHOWF[n]:
-            c = np.mean([T[m] for m in mem], 0); d = c - O; d = d / (np.linalg.norm(d) + 1e-6); p = c + d * 120
+            c = np.mean([T[m] for m in mem], 0); d = c - O; d = d / (np.linalg.norm(d) + 1e-6); p = O + d * (np.max([np.linalg.norm(np.array(T[m]) - O) for m in mem]) + 95)   # beyond the farthest member tip + its name label
             cap(pc, (min(max(p[0], 150), 1130), min(max(p[1], 36), 690)), fname, 28, col=col, font=F_B)
     return pc.finish()
 if __name__ == '__main__':

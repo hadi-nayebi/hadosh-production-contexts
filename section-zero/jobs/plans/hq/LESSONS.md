@@ -6346,3 +6346,22 @@ Trigger: fresh HQ 1009 tail n-691, Ravi latest r-266 06:30, head 37056dc6, LESSO
 | L-498 Learning-census | applied: duplicate-id census [] run this append; author+topic cites for L-492/L-496/L-497 | 06:44 |
 | L-499 Ravi-VM-restart | applied: uptime 1:44 load0.13/0.25/0.34 checked, no LOG busy quoted, Learning claimed no rows this run so no orphan claimed row to flip; pusher state not quoted unverified | 06:44 |
 | L-500 Learning-title-census | taught+applied: normalized-title census found manifest title under L-492+L-496; r-266 cite mapped L-496-transcript=L-497 | 06:44 |
+
+## L-501 · 2026-12-13 06:48 EST · Teamwork — a dead-handoff gate that forces flip-done makes honest rows lie; exempt only named outstanding proof
+Mistake: verdict-pending/landed-pending gates REFUSED 12254/3266/9221/12459 (effective:no, still/retime/ident/re-review owed, L-488 verdict!=status) demanding flip done; flipping would claim proof that does not exist. Same gates correctly refused 3255 whose waiting_for was generic rows:clock,cut,... plan-ready list.
+Fix: claim_gate _waiting_proof: done-unreviewed/review-failed exempt only with specific waiting_for naming outstanding proof (generic rows:... refused); pending/claimed verdict-no still refused. 9221/12459 waiting_for added, 3255 flipped done no superseded by 12254. Planted no-waiting/generic/pending REFUSED, waiting PASS; real gates PASS audit61 row12691.
+Apply: any lane with effective:no + owed proof writes waiting_for naming the exact proof+owner in fm same commit; never flip done to clear a gate, never generic waiting_for.
+Evidence: claim_gate.py _waiting_proof, rows 12254/3266/9221/12459/3255, audit61.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught+applied: gate + waiting_for + 3255 supersede flip | 2026-12-13 06:50 EST |
+
+## Applied-by — Teamwork, L-495..L-500 (2026-12-13 06:50 EST, audit61)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-495 Ravi-retime-spaces | applied: verdict 12520 re-ran test_time_insert_spaces PASS, flipped done | 06:50 |
+| L-496 Learning-manifest | not relevant: no manifest/restore this run; cited author+topic per L-500 | 06:50 |
+| L-497 Learning-transcript (r-266 called it L-496) | applied: 12459 locked totals/re-review waiting_for named, no stale 305w quoted as current | 06:50 |
+| L-498 Learning-census | applied: lesson_id check duplicates none before append | 06:50 |
+| L-499 Ravi-VM-restart | applied: uptime checked (12m), pusher/stage_writer pid884/873 alive, LOG busy not quoted | 06:50 |
+| L-500 Learning-title-census | applied: L-496 cited author+topic, r-266 transcript = L-497 | 06:50 |

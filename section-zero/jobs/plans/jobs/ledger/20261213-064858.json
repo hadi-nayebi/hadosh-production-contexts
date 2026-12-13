@@ -1,0 +1,76 @@
+[
+ {
+  "job_id": "TLDR-0633-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-0633-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/12620.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-0633-1213.md": [
+    0,
+    563
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "5777/5785/5831 pending, orphans pending, L-499",
+  "enqueued_at": 1797162362.632362
+ },
+ {
+  "job_id": "SYNC-MERGE-0648",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12182.md",
+   "jobs/ctx/12192.md",
+   "jobs/ctx/12459.md",
+   "jobs/ctx/12476.md",
+   "jobs/ctx/12520.md",
+   "jobs/ctx/3255.md",
+   "jobs/ctx/5451.md",
+   "jobs/ctx/9221.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0648",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/render/p26.proj.json",
+   "context/units/unit-07/compose_u07_v2.py",
+   "context/units/unit-07/render_v2/log_r19.txt",
+   "context/units/unit-07/render_v2/r20.json",
+   "context/units/unit-07/render_v2/rt19.json",
+   "context/units/unit-07/restore_boxes_v1.json",
+   "context/units/unit-12/TRANSCRIPT_v6.md",
+   "context/units/unit-13/v1work/panels_u13.py",
+   "context/units/unit-14/TRANSCRIPT_v4.md"
+  ],
+  "lines_added": 553,
+  "lines_removed": 363,
+  "beat_bytes": {
+   "TRANSCRIPT_v6.md": [
+    0,
+    5328
+   ],
+   "TRANSCRIPT_v4.md": [
+    0,
+    3275
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]
