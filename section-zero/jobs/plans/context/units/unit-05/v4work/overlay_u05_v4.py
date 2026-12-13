@@ -77,6 +77,12 @@ for pth in sorted(glob.glob(os.path.join(R, 'p*.png'))):
         OBST.append((x - r, y - r, x + r, y + r))
         if not k.endswith('@b') and k + '@b' in P:   # the head segment between base and tip
             bx, by = px(P[k + '@b']); mx, my = (x + bx) / 2, (y + by) / 2; OBST.append((mx - 9, my - 9, mx + 9, my + 9))
+    for h in sp.get('hand', []):   # axis labels first: they belong right at their own axis head, tags make room
+        if h.get('first') and h.get('key') in P:
+            x, y = px(P[h['key']]); hand(im, (x + h.get('dx', 0), y + h.get('dy', 0)), h['text'], h.get('size', 30))
+            if h.get('leader'):   # thin leader from the label to its own axis head
+                b = PLACED[-1]; ex = min(max(x, b[0]), b[2]); ey = min(max(y, b[1]), b[3])
+                ImageDraw.Draw(im, 'RGBA').line([(ex, ey), (x, y)], fill=(236, 232, 218, 200), width=2)
     for t in sp.get('tags', []):
         if t['key'] in P:
             bk = P.get(t['key'] + '@b'); tag(im, px(P[t['key']]), t.get('text', t['key']), t.get('size', 20), t.get('alpha', 1.0), t.get('dx', 10), t.get('dy', -14), t.get('glow', False), px(bk) if bk else None)
@@ -86,6 +92,7 @@ for pth in sorted(glob.glob(os.path.join(R, 'p*.png'))):
             if k.startswith('axis-') or k.endswith('@b') or k in ('far_origin', 'local_origin', 'average'): continue
             bk = P.get(k + '@b'); tag(im, px(v), k, a.get('size', 18), a.get('alpha', 1.0), a.get('dx', 10), a.get('dy', -12), False, px(bk) if bk else None)
     for h in sp.get('hand', []):
+        if h.get('first'): continue
         if 'key' in h and h['key'] in P:
             x, y = px(P[h['key']]); hand(im, (x + h.get('dx', 0), y + h.get('dy', 0)), h['text'], h.get('size', 30))
         elif 'xy' in h: hand(im, tuple(h['xy']), h['text'], h.get('size', 30), tuple(h.get('col', (236, 232, 218, 230))))

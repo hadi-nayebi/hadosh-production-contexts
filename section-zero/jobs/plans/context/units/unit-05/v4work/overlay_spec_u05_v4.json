@@ -25,15 +25,19 @@
     "key": "axis-size",
     "text": "size",
     "size": 32,
-    "dx": -20,
-    "dy": 6
+    "dx": -30,
+    "dy": -60,
+    "first": true,
+    "leader": true
    },
    {
     "key": "axis-history",
     "text": "history",
     "size": 32,
-    "dx": 10,
-    "dy": -10
+    "dx": -150,
+    "dy": -80,
+    "first": true,
+    "leader": true
    },
    {
     "key": "axis-speed",

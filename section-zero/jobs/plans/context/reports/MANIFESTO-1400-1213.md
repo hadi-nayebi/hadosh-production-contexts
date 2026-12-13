@@ -1,0 +1,3 @@
+# MANIFESTO-1400-1213 producer report
+STATS new_items=3 sourced=3 gaps_closed=0 json_writes=0 plan_ready=no
+CLAIMS B099 re-anchored 14->15 std bullets (+std.beat_watch.caption_hold CPS~23.0 BREACH cards19/59/10 hold>=5.29s src unit-12 TRANSCRIPT_LOCKED.md:14, plans/context/B099.md); duplicate rows 17811/17992 settled duplicate eff-no duplicates:15 kept 17271/17272 (sections removed 13:48, stale eff-yes); L-593 taught HQ lesson-L593-manifesto-1400; Ravi Applied-by L-590..L-593 stamp L-593; manifesto plans/manifesto/20261213-14.md Noema sections verbatim; live 4:52.8 v95 92288528 Hadi 13:55 Ravi voice.

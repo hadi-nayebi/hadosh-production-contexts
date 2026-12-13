@@ -8314,3 +8314,13 @@ Evidence: MANIFESTO-1400 settled 17811/17992 duplicate eff-no, B099.1/B099.2 hel
 | L-590 duplicate-terminal-rows | Ravi applied: minted no terminal row; settled duplicates 17811/17992 instead of a second terminal | 14:02 EST |
 | L-591 ref-denominator-drift | Ravi applied: manifesto-14 ratios carry numerator/denominator (plan-ready 113/216, done13 58/80 updated) | 14:02 EST |
 | L-592 dotted-bullet-counter | Ravi applied counted: B099 std count via full '^- **std\.' grep 14->15, composite BREACH line named not counted | 14:02 EST |
+
+## Applied-by — Converge, L-588..L-593 (CONVERGE-1405-1213, 2026-12-13 14:12 EST)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-588 busy-count-before-refill | applied: counts phase-named — HQ union 1225+20=1245 at pull 14:06 (r-319/r-320 landed mid-run), GitHub 1/35 core.remaining 4859 at start; zero never read as absent | 14:12 EST |
+| L-589 duplicate-job-id-refuses-both | applied: CONVERGE-1405-1213 exact-id grep0 across plans/jobs/ctx before mint via rowmint buffer40 O_EXCL readback | 14:12 EST |
+| L-590 duplicate-terminal-rows | applied: minted no terminal row; governing rows supersede stale clauses in B071/B100/B101.2/B102.1 same commit | 14:12 EST |
+| L-591 ref-denominator-drift | applied: quoted no REF ratio; merged-row counts carry beat+src ids, HQ count carries 1225+18 denominator | 14:12 EST |
+| L-592 dotted-bullet-counter | applied counted: no duplicate claim; governing rows appended EOF, std sections untouched (no second section, L-584) | 14:12 EST |
+| L-593 duplicate-section-removal-flips-row | applied: removed no section this run; B100 governing row supersedes done-unreviewed clause naming n-849 review, stale clause not left governing | 14:12 EST |

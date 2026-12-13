@@ -1,0 +1,115 @@
+[
+ {
+  "job_id": "MANIFESTO-1400-1213",
+  "author": "ravi",
+  "files": [
+   "context/B099.md",
+   "context/reports/MANIFESTO-1400-1213.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/18508.md",
+   "manifesto/20261213-14.md"
+  ],
+  "lines_added": 85,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B099.md": [
+    81736,
+    82399
+   ],
+   "MANIFESTO-1400-1213.md": [
+    0,
+    608
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 14:00",
+  "enqueued_at": 1797188646.7117443
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-140732.json"
+  ],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 0f23fa4 ledger (1 jobs)",
+  "enqueued_at": 1797188852.2024615
+ },
+ {
+  "job_id": "ASSET-U04-HOUSEBOAT-HOME",
+  "author": "ravi",
+  "files": [
+   "context/reports/ASSET-U04-HOUSEBOAT-HOME.md",
+   "jobs/ctx/13158.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ASSET-U04-HOUSEBOAT-HOME.md": [
+    0,
+    1614
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: 19 frames rendered, stage_writer queued 1797188782533-13158 (21 files)",
+  "enqueued_at": 1797188857.2030444
+ },
+ {
+  "job_id": "SYNC-MERGE-1409",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11151.md",
+   "jobs/ctx/12013.md",
+   "jobs/ctx/12810.md",
+   "jobs/ctx/18348.md",
+   "jobs/ctx/18388.md",
+   "jobs/ctx/3291.md",
+   "jobs/ctx/5363.md"
+  ],
+  "lines_added": 82,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1409",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/fresh_check_v8.md",
+   "context/units/unit-05/v4work/overlay_spec_u05_v4.json",
+   "context/units/unit-05/v4work/overlay_u05_v4.py",
+   "context/units/unit-05/v4work/shots_u05_v4.json",
+   "context/units/unit-07/render_v3/log_r08.txt",
+   "context/units/unit-07/render_v3/r02.json",
+   "context/units/unit-07/render_v3/rt08.json",
+   "context/units/unit-10/v2work/render/p08.proj.json",
+   "hq/AUDIO_FIRST_STRATEGY.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 269,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "fresh_check_v8.md": [
+    0,
+    13619
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]
