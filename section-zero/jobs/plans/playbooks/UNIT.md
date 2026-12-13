@@ -82,3 +82,5 @@ Unit consolidation order: (1) the full unit transcript read straight through, ex
 
 ## STRENGTHS & WEAKNESSES (Hadi 2026-12-12 19:19)
 Every unit gets plans/context/units/unit-NN/STRENGTHS_WEAKNESSES.md, written while its PDF drafts are built: what lands (keep, protect in every variant) and what is weak (each with screen time, evidence from frames/transcript, and the ARC step it hurts). Weaknesses are the seed context for that unit's ALT/A-B variant jobs; they never change the default until Hadi has approved the unit at 100%. Row family UNIT-SW, one per unit, released when the unit's boundary is agreed.
+
+- ONE UNIT AT A TIME (Hadi 2026-12-12 20:23): never introduce the next unit until Hadi accepts the current unit after a full one-listen transcript. Units establish the transcript first so PDFs build on them as the visual reference for the rest of the video. No rushing.

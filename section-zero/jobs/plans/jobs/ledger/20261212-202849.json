@@ -1,0 +1,124 @@
+[
+ {
+  "job_id": "CTXREV-2014-1212",
+  "author": "ravi",
+  "files": [
+   "context/B019.md",
+   "context/B022.md",
+   "context/B023.md",
+   "context/B024.md",
+   "context/CTX_RUN.md",
+   "context/reports/REVIEW-UPDF-APPLY-U01-17.md",
+   "context/reports/REVIEW-UPDF-APPLY-U01-18.md",
+   "context/reports/REVIEW-UPDF-APPLY-U01-19.md",
+   "context/reports/REVIEW-UPDF-APPLY-U01-20.md",
+   "context/reports/REVIEW-UPDF-APPLY-U01-21.md",
+   "jobs/ctx/9281.md",
+   "jobs/ctx/9298.md",
+   "jobs/ctx/9315.md",
+   "jobs/ctx/9332.md"
+  ],
+  "lines_added": 132,
+  "lines_removed": 28,
+  "beat_bytes": {
+   "B019.md": [
+    27315,
+    29065
+   ],
+   "B022.md": [
+    21850,
+    23846
+   ],
+   "B023.md": [
+    20252,
+    22655
+   ],
+   "B024.md": [
+    22416,
+    23462
+   ],
+   "CTX_RUN.md": [
+    9558,
+    9952
+   ],
+   "REVIEW-UPDF-APPLY-U01-17.md": [
+    0,
+    475
+   ],
+   "REVIEW-UPDF-APPLY-U01-18.md": [
+    0,
+    389
+   ],
+   "REVIEW-UPDF-APPLY-U01-19.md": [
+    0,
+    355
+   ],
+   "REVIEW-UPDF-APPLY-U01-20.md": [
+    0,
+    376
+   ],
+   "REVIEW-UPDF-APPLY-U01-21.md": [
+    0,
+    400
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit2 clock re-verify+B019 merge spec, 12 gaps B022-B024, reviews 7200-7204 yes x5, stale-negation gate L-364, dup L-362 renumbered L-365",
+  "enqueued_at": 1797125067.2103186
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-202514.json"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 6bc68b4 ledger (2 jobs)",
+  "enqueued_at": 1797125114.7530913
+ },
+ {
+  "job_id": "SYNC-MERGE-2028",
+  "author": "ravi",
+  "files": [
+   "context/B068.md",
+   "context/B073.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 23,
+  "beat_bytes": {
+   "B068.md": [
+    100585,
+    100849
+   ],
+   "B073.md": [
+    144467,
+    144929
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2028",
+  "author": "ravi",
+  "files": [
+   "playbooks/UNIT.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
