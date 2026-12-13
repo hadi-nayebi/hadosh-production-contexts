@@ -21,12 +21,15 @@ def arrow(v, rgb):
     for prim, kw, loc in ((bpy.ops.mesh.primitive_cylinder_add, dict(radius=r, depth=L - hl), d * (L - hl) / 2),
                           (bpy.ops.mesh.primitive_cone_add, dict(radius1=r * 2.6, depth=hl), d * (L - hl / 2))):
         prim(location=loc, vertices=32, **kw); o = bpy.context.object; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = q
-        o.data.materials.append(mat(rgb, 1.3))
+        o.data.materials.append(mat(rgb, 0.25))   # re-check 2 08:30: emission 1.3 clipped to a flat fill; low emission + key/rim/fill = shaded tube (L-522)
 bpy.ops.mesh.primitive_uv_sphere_add(radius=rad * 1.6 / PX, location=(0, 0, 0)); bpy.context.object.data.materials.append(mat((1, 0.95, 0.8), 2))
 arrow((xdx / PX, 0, xdy / PX), (1.0, 0.78, 0.2))                      # front edge of the tray
 arrow((ydx / PX, DF * ydy / PX, ydy / PX), (0.35, 0.95, 0.5))   # left edge: screen-up = away from camera, screen-down = toward it (sign kept, fresh-check P4 v2)
 arrow((0, -0.15 * zl / PX, zl / PX), (0.4, 0.75, 1.0))                 # straight up: the third direction
-bpy.ops.object.light_add(type='SUN', location=(2, -3, 5)); bpy.context.object.data.energy = 3
+def sun(d, e, ang):   # d = direction the light travels (camera looks along +Y)
+    ld = bpy.data.lights.new('s', 'SUN'); ld.energy = e; ld.angle = math.radians(ang); ob = bpy.data.objects.new('s', ld); sc.collection.objects.link(ob)
+    ob.rotation_mode = 'QUATERNION'; ob.rotation_quaternion = Vector(d).normalized().to_track_quat('-Z', 'Y')
+sun((0.5, 0.6, -0.7), 4.0, 4); sun((-0.4, -1.0, -0.2), 3.0, 2); sun((-0.6, 0.4, 0.3), 0.8, 20)
 cam = bpy.data.cameras.new('c'); cam.type = 'ORTHO'; cam.ortho_scale = 1024 / PX
 co = bpy.data.objects.new('c', cam); sc.collection.objects.link(co); sc.camera = co
 co.location = Vector((0, -10, 0)); co.rotation_euler = (math.radians(90), 0, 0)

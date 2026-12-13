@@ -1,0 +1,82 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-083410.json"
+  ],
+  "lines_added": 80,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 36a31f1 ledger (1 jobs)",
+  "enqueued_at": 1797168850.9305449
+ },
+ {
+  "job_id": "TX-U05-LOCK",
+  "author": "ravi",
+  "files": [
+   "context/reports/TX-U05-LOCK.md",
+   "jobs/ctx/9946.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "TX-U05-LOCK.md": [
+    0,
+    3161
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 5 locked skeleton queued (68 files, 9 takes ASR exact), row done-unreviewed + producer report",
+  "enqueued_at": 1797168901.1433148
+ },
+ {
+  "job_id": "SYNC-MERGE-0837",
+  "author": "ravi",
+  "files": [
+   "context/B060.md",
+   "jobs/ctx/10628.md",
+   "jobs/ctx/13058.md",
+   "jobs/ctx/7171.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B060.md": [
+    108339,
+    108986
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0837",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/shots_u05_v4.json",
+   "context/units/unit-14/PROMPTS.md",
+   "context/units/unit-14/v1work/panels_u14.py",
+   "context/units/unit-14/v1work/scene_u14_tray.py"
+  ],
+  "lines_added": 21,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    8913,
+    9661
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -22,7 +22,8 @@ LAB = {8: [('transformers', 0.33, 0.85, 74)]}   # moved off the '1, 2, 3...' pro
 # tray box (u0, v0, u1, v1) from visual grounding of the empty-tray edits; arrows render/tray_arrows.png composited with origin at the near-left corner
 # arrows: render/tray_pNN.png (ortho, 256 px/unit, origin at render centre 512,512, vectors from grounded tray corners);
 # pasted 1:1 so the origin lands on the tray's front-left corner (grounded, px in 2048x1152), nudged 1.5% inward.
-TRAY = {4: ('tray_p04.png', (807, 544), (370.8, -54.3), (-1.8, 141.7)),   # v2 08:20: origin on the BACK-left corner (grounded BL 807,544 BR 1210,485 FL 805,698): yellow along back edge, green along left edge toward viewer, blue up -> the three no longer overlap on screen (fresh-check P4 OFF)
+TRAY = {4: ('tray_p04.png', (1210, 485), (-346.6, 50.7), (74.0, 119.5)),   # v3 08:36: origin on the BACK-RIGHT corner (BR 1210,485 BL 807,544 FR 1296,624): the tray's left edge is vertical on screen, so green along it was collinear with blue (re-check 2 OFF); yellow back edge leftward, green right edge toward viewer (diagonal), blue up
+          # v2 08:20: origin on the BACK-left corner (grounded BL 807,544 BR 1210,485 FL 805,698): yellow along back edge, green along left edge toward viewer, blue up -> the three no longer overlap on screen (fresh-check P4 OFF)
         13: ('tray_p13.png', (920, 896), (214.9, 4.0), (-1.8, -54.5))}
 def tray_arrows(img, t):
     f, (ox, oy), xv, yv = t; a = Image.open(os.path.join(H, 'render', f)).convert('RGBA')
