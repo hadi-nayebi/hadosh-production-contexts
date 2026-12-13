@@ -326,6 +326,23 @@ def gate_xchk_age(log_text, now_hm=None):
     return [f"xchk-age REFUSED: last xchk {m.group(0)} age {age:.0f}m >45 (refresh sample n>=5, row 9967)"] if age>45 else []
 
 
+def gate_future_stamps(text, now_str=None):
+    """Audit62 repeat (BRIEF clock prose since 12-12, still UNITS.md:15 future
+    11:33 at 07:13, dash-flag-0713-1): refuse YYYY-MM-DD HH:MM >5m ahead of
+    now; lines naming a deadline/by/due are exempt."""
+    import datetime as _dt
+    now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _dt.datetime.now()
+    errs=[]
+    for i,line in enumerate((text or "").splitlines(),1):
+        if re.search(r"deadline|\bby\b|due",line,re.I): continue
+        for m in re.finditer(r"(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})",line):
+            try: ts=_dt.datetime.strptime(m.group(1)+" "+m.group(2),"%Y-%m-%d %H:%M")
+            except ValueError: continue
+            if (ts-now).total_seconds()>300:
+                errs.append(f"future-stamp REFUSED: line {i} {m.group(0)} is {(ts-now).total_seconds()/60:.0f}m ahead of {now:%Y-%m-%d %H:%M}")
+    return errs
+
+
 if __name__=="__main__":
     # n-469 regression: gh7/5 + remint 6974-6978 over existing must FAIL
     e=gate(5,8,0,7,[6974,6975,6976,6977,6978],6978,set(range(6974,6979)),["6974 BUILD-SHARE-1322"],"prev body","this body")
@@ -340,6 +357,8 @@ if __name__=="__main__":
     print("id f-string:", "FAIL as required" if not id_ok('f"GAPCLOSE-B051-1400"') else "PASS BUG",
           "| id clean:", "PASS" if id_ok("GAPCLOSE-B051-1400") else "FAIL")
     import os
+    if len(sys.argv)>1 and sys.argv[1]=="--future-stamps":
+        ee=gate_future_stamps(open(sys.argv[2]).read(), sys.argv[3] if len(sys.argv)>3 else None); print("future-stamps gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--landed-pending":
         ee=gate_landed_pending(); print("landed-pending gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--verdict-pending":
@@ -441,4 +460,7 @@ if __name__=="__main__":
     print("claim planted done-row:", "FAIL as required" if e22 else "PASS BUG", e22, "| no partial (2003 still pending):", "PASS" if _partial else "FAIL")
     print("claim planted running-row:", "FAIL as required" if e23 else "PASS BUG", e23)
     print("claim planted 17recent+2:", "FAIL as required" if e24 else "PASS BUG", e24, "| 17recent+1 at cap:", "PASS" if not e25 else f"FAIL {e25}")
-    sys.exit(0 if e21 and e22 and e23 and _partial and e24 and not e25 and e19 and not e20 and e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)
+    e26=gate_future_stamps("> UNIT13-LOCK (2026-12-13 11:33 EST) locked\n","2026-12-13 07:13")
+    e27=gate_future_stamps("> UNIT13-LOCK (2026-12-13 06:31 EST) locked; deadline 2026-12-13 08:13\n","2026-12-13 07:13")
+    print("future-stamp planted:", "FAIL as required" if e26 else "PASS BUG", e26, "| past+deadline good:", "PASS" if not e27 else f"FAIL {e27}")
+    sys.exit(0 if e26 and not e27 and e21 and e22 and e23 and _partial and e24 and not e25 and e19 and not e20 and e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)

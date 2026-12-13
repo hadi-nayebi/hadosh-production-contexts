@@ -1,0 +1,171 @@
+[
+ {
+  "job_id": "REVIEW-0713-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-0713-1213.md",
+   "context/reports/REVIEW-ATOM-B036-GHOST-CHIPS-END.md",
+   "context/reports/REVIEW-ATOM-B036-PERP-DRAW-ANCHOR.md",
+   "context/reports/REVIEW-LEARN-0654.md",
+   "context/reports/REVIEW-UNIT12-LOCK.md",
+   "context/reports/REVIEW-UNIT14-LOCK.md",
+   "jobs/ctx/12800.md",
+   "jobs/ctx/12830.md",
+   "jobs/ctx/12941.md",
+   "jobs/ctx/13175.md",
+   "jobs/ctx/13192.md"
+  ],
+  "lines_added": 147,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-0713-1213.md": [
+    0,
+    600
+   ],
+   "REVIEW-ATOM-B036-GHOST-CHIPS-END.md": [
+    0,
+    702
+   ],
+   "REVIEW-ATOM-B036-PERP-DRAW-ANCHOR.md": [
+    0,
+    727
+   ],
+   "REVIEW-LEARN-0654.md": [
+    0,
+    452
+   ],
+   "REVIEW-UNIT12-LOCK.md": [
+    0,
+    635
+   ],
+   "REVIEW-UNIT14-LOCK.md": [
+    0,
+    539
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 5: 12530/12540 no + redos 13175/13192, 12770/12800/12830 yes (REVIEW-0713-1213)",
+  "enqueued_at": 1797164493.2483068
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT62",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "context/reports/TEAMWORK-AUDIT62.md",
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/13202.md"
+  ],
+  "lines_added": 89,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "TEAMWORK-AUDIT62.md": [
+    0,
+    575
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "gate_future_stamps refuses future stamps; BRIEF clock rule folded into gate",
+  "enqueued_at": 1797164494.524521
+ },
+ {
+  "job_id": "LEARN-UNIT12-STANDARDS-LOCKED",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12917.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "fresh review effective yes: recount 311w/1661c/410syl budget107.3 CPS>20 10/16, status done",
+  "enqueued_at": 1797164560.3438222
+ },
+ {
+  "job_id": "CTXREV-0713-1213",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/12877.md",
+   "jobs/ctx/12897.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    22206,
+    22646
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "unit14 anchor+gaps+reviews+UNITS future-stamp gate",
+  "enqueued_at": 1797164568.0143678
+ },
+ {
+  "job_id": "LAYER-B061-065-RETIME",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B061-065-RETIME.md",
+   "jobs/ctx/12404.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B061-065-RETIME.md": [
+    0,
+    642
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: fragment node retime +7.733333s landed sz-next 2d09b0f validator 90->90 still 390px",
+  "enqueued_at": 1797164647.814263
+ },
+ {
+  "job_id": "SYNC-MERGE-0724",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12763.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0724",
+  "author": "ravi",
+  "files": [
+   "context/queue_tiers.py",
+   "context/units/unit-11/panels_v1.json",
+   "context/units/unit-11/v1work/render/p11.proj.json",
+   "context/units/unit-11/v1work/render/p13.proj.json",
+   "context/units/unit-12/v1work/render/p09.proj.json",
+   "context/units/unit-12/v1work/render/p10.proj.json",
+   "hq/ALLOCATION.md",
+   "hq/PIPELINE_V2.md",
+   "playbooks/ASSET-FROM-PANEL.md"
+  ],
+  "lines_added": 139,
+  "lines_removed": 25,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

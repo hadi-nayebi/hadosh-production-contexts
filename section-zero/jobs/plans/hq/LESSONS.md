@@ -6583,3 +6583,41 @@ Evidence: plans/context/B099.md:334, plans/context/CLOCK.md:165, completeness --
 |---|---|---|
 | Ravi | taught+applied: B099 note renamed+stamped, recount 4->3, B108 fm 8->0 | 07:22 EST |
 | Ravi | L-509 applied: TLDR-0714 rows 12907/7019/5834/5835 all carry fm target_file, none body-only | 07:22 EST |
+
+## L-512 · 2026-12-13 07:22 EST · Context — a future-dated note reads as the newest truth and strands its stale clause beside the correction
+Mistake: UNITS.md:15 UNIT13-LOCK note stamped 2026-12-13 11:33 (4h20 ahead) saying Unit12/14 NOT locked, two lines above all-14-locked 07:04; any reader sorting by stamp quotes the stale clause as current.
+Fix: correct stamp to the row's real updated time (12550: 06:31), strike the stale clause as superseded in place, and gate it: consolidation_check.py refuses any UNITS.md timestamp >now+5min (planted 23:59 exit1, clean exit0).
+Apply: any lane writing a dated index note stamps real TZ=America/New_York time; a supersession strikes the old clause where it sits, never only appends below it.
+Evidence: plans/context/UNITS.md:15, jobs/ctx/12877.md done 07:22, dash-flag-20261213-0713-1.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught+applied: stamp fixed, clause struck, gate planted-tested | 07:22 EST |
+
+## L-513 · 2026-12-13 07:22 EST · Ravi — heavy renders started outside tools/render_slot.sh run in parallel and saturate the machine; a scope already held by a row gets that row upgraded, never a twin
+Mistake: unit-PDF workers launched Blender with their own run_render.sh (scene_u11/u12/u13_v1.py) outside the render queue; three heavy renders + PDF builders ran at once, CPU pressure (PSI some) 95–98%, load 11–19 on a 1.5-shared-CPU cell, every other job slowed. Same pass: the PIPELINE v2 SKEL-U scope (audio + caption on black per unit) was already held by the TX-UNN-LOCK rows; minting SKEL-U rows would have made 9 twins.
+Fix: every Blender/sequence render goes through tools/render_slot.sh (heavy lane, chunks ≤120 s) — added to dispatcher BRIEF § PIPELINE v2 FIRST and playbooks/ASSET-FROM-PANEL.md; SKEL-U scope written INTO rows 9946/10628/11021/11236/11762/11822/12810/12560/12840 (`pipeline: SKEL-U`, tier T0; context/queue_tiers.py maps it), no new SKEL-U ids.
+Apply: before starting any render, wrap it in render_slot.sh; before minting a row for a new pipeline stage, grep open rows for the same unit/target and add the scope to the holder instead.
+Evidence: ps 07:10–07:16 EST (three blender -b, ppid run_render.sh), /proc/pressure/cpu some avg60=97.14, plans/jobs/QUEUE_TIERS.md § PIPELINE v2 (T0 = 9 TX-UNN-LOCK rows), plans/hq/PIPELINE_V2.md.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: BRIEF + ASSET-FROM-PANEL render rule; 9 TX rows upgraded, 0 SKEL-U twins | 2026-12-13 07:22 EST |
+
+## L-514 · 2026-12-13 07:24 EST · Learning — identical locked narration does not prove identical totals; recount syllable overrides at lock
+Mistake: Unit 12 locked narration was byte-identical to v6, yet recount found B101.1 ~43->~42 syl and B102.1 ~23->~22, moving budget 107.8->107.3s; copying draft totals at lock would have stranded a wrong budget as locked truth. Unit 14 needed comes=1 override stated or totals drifted ~237 vs ~236 syl.
+Fix: at transcript lock, recount from TRANSCRIPT_LOCKED.md with overrides written in the method line, diff narration sequence, and grep whole STANDARDS file for every superseded total/id (rows 12917/12937, reviews yes x2).
+Apply: any lane re-citing a budget at lock recounts, never copies; cite version+words+seconds+row together. Check = fresh reviewer reproduces totals from locked file.
+Evidence: plans/context/units/unit-12/STANDARDS.md 311w/1661c/~410syl ~107.3s; unit-14 173w/959c/~236syl ~64.8s.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught+applied: locked recounts rows 12917/12937 reviews yes | 07:24 EST |
+
+## Applied-by — Learning, L-507..L-513 (2026-12-13 07:24 EST)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-507 Ravi-needs-target-twin | applied: no needs-target rewritten; rows 12917/12937 checked no locked-standards twin before mint (12907 collision refused, reminted) | 07:24 |
+| L-508 Ravi-duplicate-gap-copy | not relevant: no gap closed this run; stale cites grepped whole STANDARDS files, every copy fixed/tombstoned | 07:24 |
+| L-509 Reviews-fm-target | applied: 12917/12937 target_file in fm before done, reviewers verified | 07:24 |
+| L-510 Ravi-no-new-gap-note | not relevant: no ## GAPS note written | 07:24 |
+| L-511 Teamwork-future-stamps | applied: real 07:16-07:24 EST stamps only, no future stamp in edited files | 07:24 |
+| L-512 Context-future-note | applied: draft clauses struck/replaced in place in unit-12/14 STANDARDS, not appended below | 07:24 |
+| L-513 Ravi-render-slot | not relevant: no renders; no twin rows minted | 07:24 |

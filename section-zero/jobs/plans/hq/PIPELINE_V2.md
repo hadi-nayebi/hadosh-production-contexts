@@ -1,0 +1,68 @@
+Load first: plans/CONTEXT_HUB.md
+
+# PIPELINE v2 — one chain per unit (Hadi 2026-12-13 07:09 EST)
+
+Hadi 07:09: push jobs where they build the reference layer, so it feeds every other job as context and as the verification source; then grow new JSON units from audio + caption on black; then develop the story/visual in the unit PDFs; when a PDF is good it becomes the source for asset creation. Allocate Ravi workers, side chats and Noema responsibly at ~80% machine capacity.
+State on 06:58: all 14 unit transcripts locked (197 beats). Unit 1 PDF approved 100%; Units 2–4 visuals stamped by Hadi.
+
+## The chain (per unit, in this order)
+
+| # | Stage | What it produces | Gate to the next stage | Rows |
+|---|---|---|---|---|
+| 1 | **REF** | `units/unit-NN/REF.md`: one row per locked transcript line → beat file path:line, PDF panel, staging JSON key + caption, audio take + ASR, status ok/missing/mismatch | every line has all columns or the word `missing`; totals on line 1; 1 in 5 rows re-counted by a different worker | REF-U01..U14 (12978–13138) |
+| 2 | **SKEL-U** | the unit in staging JSON: every locked beat = Ravi TTS audio + caption on black; retired ids out of the runtime; re-timed with `context/time_insert.py`; music re-filled | REF JSON + audio columns ok for every line; validator 0 new errors; ASR exact; pace 4.8–5.4 | the unit's TX-UNN-LOCK row (it carries `pipeline: SKEL-U`; no twin rows) |
+| 3 | **UPDF** | the unit PDF: story + visual development; real 3D panels (Hadi 03:47 rules) | ≥80 honest only when every panel has a real visual → Hadi stamps the visuals → consolidate to 99 → Hadi's last 1% | UPDF-MATCH-UNN rows |
+| 4 | **ASSET** | one asset per distinct object/look a stamped panel needs and the film lacks; the panel is the acceptance image | only from STAMPED panels; a different fresh worker judges still vs panel MATCH | ASSET-UNN-<NAME> (playbooks/ASSET-FROM-PANEL.md) |
+| 5 | **LAYER / APPLY** | JSON layers so the film matches the PDF | verified against REF (wording/timing) and the stamped panel (picture); identity + validator; ear/phone check before live | UPDF-APPLY-UNN / LAYER-* rows |
+
+A stage never starts on a unit whose previous stage gate is unmet, except: SKEL-U and UPDF may run in parallel for the same unit (skeleton is audio/caption only, PDF is picture only). Locked transcripts of units without visuals may still change during the visual pass (Hadi 06:58); any such change updates TRANSCRIPT_LOCKED.md, then REF, then SKEL-U.
+
+## Where each unit stands (07:20 EST)
+
+| Unit | Beats | REF | SKEL-U (staging) | UPDF | ASSET/APPLY |
+|---|---|---|---|---|---|
+| 1 | 8 | REF-U01 | live | v9 approved 100 | APPLY 7168–7208 |
+| 2 | 13 | REF-U02 (Noema) | audio landed (B015/B019 rows 8954/10092 verify) | v3 94.25, visuals stamped | film = PDF; 0 asset rows |
+| 3 | 17 | REF-U03 (Noema) | B035/B035.1 landed e190d55 | v4 92.75, visuals stamped | B035.1 picture waits Hadi's call |
+| 4 | 13 | REF-U04 | locked audio landed (9551) | v5 95.2, visuals stamped | ASSET 13148 cutter, 13158 houseboat-home, 13168 tray axes → APPLY 11151–11201 |
+| 5 | 11 | REF-U05 (Noema) | 9946: add B049.1, B052.1, B053.1 | v4 3D rebuild (≤79) | after stamp |
+| 6 | 10 | REF-U06 (Noema) | complete (10372 done) | v2 87.3 unshown, 3D check | after stamp |
+| 7 | 13 | REF-U07 | 10628: add B068.1, retire B069/B070/B074/B075/B077 | v2 fix running | after stamp |
+| 8 | 15 | REF-U08 (Noema) | 11021: add 10 point beats, retire B082.3 | v1 78.8 held | after stamp |
+| 9 | 12 | REF-U09 (Noema) | 11236: add B083.1, B085.1, B086.6 | v1 78 held | after stamp |
+| 10 | 25 | REF-U10 | 11762: add 17, retire 12 (B089, B092–B094.10) | v1 running 11772 | after stamp |
+| 11 | 16 | REF-U11 | 11822: add 11 | v1 running 11832 | after stamp |
+| 12 | 16 | REF-U12 | 12810: add 12 (+B101.0a renumber row 12780) | v1 running 12820 | after stamp |
+| 13 | 17 | REF-U13 | 12560: add 15, retire B105 | v1 running 12570 | after stamp |
+| 14 | 11 | REF-U14 | 12840: add 9, retire B108/B109 | v1 running 12850 | after stamp |
+
+Staging mirror read 07:13 (work/12540/root): 136 beat ids present; 81 locked beats missing; 21 retired ids still in the runtime.
+
+## Who owns what
+
+| Lane | Owns | Measured by |
+|---|---|---|
+| Ravi dispatcher workers (SLOTS) | SKEL-U (TX-UNN-LOCK), UPDF panels/builds, ASSET, APPLY, REF for Units 1, 4, 7, 10–14 | rows landed in staging / PDF score moved / REF lines filled |
+| Noema (+ her side chats) | REF for Units 2, 3, 5, 6, 8, 9 + description cross-checks for those PDFs (5 PDF points each) + co-build timed descriptions Units 10–14 | REF lines filled, cross-check file landed, shared rows flipped |
+| Context side chat | keeps REF true: closes `missing` beat-file cells (beat file holds the locked wording, anchors, sources) | REF missing count ↓ per run |
+| Learning side chat | verifies landed SKEL-U/APPLY rows against REF (ASR, caption text, timing) and gets breaches out of the film | verified rows; REF mismatch ↓ |
+| Reviews side chat | reviews finished rows against the unit PDF + REF, never against memory | verdicts with REF line ids |
+| Teamwork side chat | merges Noema's REF/cross-check work with Ravi's into ONE shared file per unit; removes duplicates | merged files, duplicate rows closed |
+| Dashboard side chat | one per-unit pipeline tile: REF / SKEL-U / UPDF / ASSET / APPLY stage per unit, read from rows + REF.md line 1 | tile matches this table |
+
+## Slots and machine (measured 07:10–07:16 EST)
+
+- Machine: `nproc` 4, but the runtime cell is **1.5 shared CPUs / 6 GiB**. Load 1-min 11–19, CPU pressure (PSI some) 95–98%, memory 5.1 of 8 GB used (64%), swap 292 MB. The 80% target (load ≤3.2) is **not met**.
+- Cause: unit-PDF workers run **three Blender renders at once** (scene_u11/u12/u13 via their own run_render.sh, outside tools/render_slot.sh), plus the U5 PDF builder, panel scripts, ASR, citegate passes and the hatch daemon (~22% CPU). Dispatcher workers themselves use <10% CPU each. No orphaned or dead processes were found (every heavy process belongs to a live worker), so none were killed.
+- Rule from now: every Blender/sequence render goes through `tools/render_slot.sh` (heavy lane, chunks ≤120 s) — render cap 1 holds the machine under its limit; PDF workers queue instead of running in parallel.
+- SLOTS stays **4** (floor). Split: 1 SKEL-U · 1 REF · 1 UPDF (unit order) · 1 APPLY/ASSET. REVIEW still ≤40% while build rows pend. Scale up only when PSI some <80% and load ≤3.2 for two TLDR runs.
+
+## What stops
+
+- Breadth OBSERVE: 125 pending T4 observe rows (HAND 37, L 34, P 16, H 11, W 8, STYLE 7, RES 6, C 3, CPT 2, CTX 1) set `status: parked`, `parked_reason: PIPELINE_V2`, reversible: a REF.md `missing` cell that names one puts it back to pending.
+- Pre-lock skeleton rows: 31 SKEL/SKEL-FIX rows on beats ≥B066 superseded by their unit's SKEL-U row (ids/wording changed by the locks). SKEL-FIX-MUSIC-240 (B036, row 5363) stays.
+- Stale unit-PDF rows: 8584 (U14 → 12850), 8594 (U15), 8634 (U19) superseded — 14 units.
+
+## Discussion with Noema
+
+r-270 (07:09) proposed this split; her counter-proposal was due 07:30. Her reply and what changed are appended below.

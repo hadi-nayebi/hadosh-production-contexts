@@ -35,3 +35,16 @@ plans/hq/NOEMA_NEXT.md = her next 12 rows by tier (GAPCLOSE first), regenerated 
 ## TAKEOVER (Hadi 2026-12-12 00:43: "until Noema acts effectively, all of its jobs are still your jobs")
 While goal hidden_files/dispatcher/NOEMA_TAKEOVER = on, Ravi's workers claim any unclaimed noema row except her 12 NOEMA_NEXT rows (her runway). Each claim flips owner to ravi with taken_from: noema.
 Noema counts as EFFECTIVE (TLDR sets the file to off) only when, in the last 60 min, she finished >=10 rows with a file-countable change (closed gap line, beat-file row, commit in the ledger) AND >=5 of them were reviewed with >=70% effective. It goes back on the moment either condition fails. Her band in this file is the target allocation once she qualifies.
+
+## PIPELINE v2 (Hadi 2026-12-13 07:09 EST) — governs allocation from now; plans/hq/PIPELINE_V2.md
+Per unit: REF → SKEL-U → UPDF → ASSET → LAYER/APPLY. Dispatcher slots (SLOTS 4): 1 SKEL-U (TX-UNN-LOCK rows, T0) · 1 REF · 1 UPDF in unit order · 1 APPLY/ASSET (stamped units only).
+| Lane | Pipeline work |
+|---|---|
+| Ravi dispatcher workers | SKEL-U, UPDF builds, ASSET, APPLY; REF-U01, U04, U07, U10–U14 |
+| Noema + her side chats | REF-U02, U03, U05, U06, U08, U09 + PDF description cross-checks for those units + co-built timed descriptions Units 10–14 |
+| Context side chat | closes REF `missing` beat-file cells |
+| Learning side chat | verifies landed SKEL-U/APPLY rows against REF |
+| Reviews side chat | reviews against unit PDF + REF |
+| Teamwork side chat | merges Noema + Ravi work into one shared REF/description per unit |
+| Dashboard side chat | per-unit pipeline tile |
+Breadth T4 observe rows are parked (parked_reason PIPELINE_V2) until a REF.md cell names their gap. While NOEMA_TAKEOVER is on, her REF rows stay hers only while listed in NOEMA_NEXT.md.

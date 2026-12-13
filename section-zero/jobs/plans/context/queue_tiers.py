@@ -20,6 +20,10 @@ def fm(t, k):
 
 def tier_of(fam, jid, stage):
     f, i = fam.upper(), jid.upper()
+    if f == 'REF' or i.startswith('REF-U'):  # PIPELINE v2 (Hadi 2026-12-13 07:09): unit reference layer = verification source
+        return 'T1'
+    if i.startswith('ASSET-U'):  # PIPELINE v2: asset from a STAMPED unit-PDF panel (playbooks/ASSET-FROM-PANEL.md)
+        return 'T1'
     if f.startswith('SKEL') or i.startswith('SKEL-'):
         return 'T0'
     if f.startswith('ATOM') or i.startswith('ATOM-') or f.startswith('LAYER') or i.startswith('LAYER-'):
@@ -67,6 +71,8 @@ def main():
         tier = fm(t, 'tier') or tier_of(fam, jid, stage)
         if fam.upper() in ('TX', 'ALT'):
             tier = 'T1'
+        if fm(t, 'pipeline') == 'SKEL-U':  # PIPELINE v2: TX-UNN-LOCK row carrying the unit skeleton scope = T0
+            tier = 'T0'
         if stage == 'verify' and fam.upper().startswith('LAYER'):
             tier = 'T1'
         if stamp and not fm(t, 'tier'):
@@ -78,7 +84,7 @@ def main():
     byst = collections.Counter((r[0], r[1]) for r in rows)
     byown = collections.Counter((r[0], r[2]) for r in rows)
     now = datetime.datetime.now(ZoneInfo('America/New_York')).strftime('%Y-%m-%d %H:%M')
-    names = {'T0': 'SKEL — blank beat units (film grows)', 'T1': 'ATOM/LAYER/TX/ALT — build from existing context (TX = transcript line atoms, playbooks/TX.md, ≥1 slot; ALT = A/B versions, playbooks/ALT.md)',
+    names = {'T0': 'SKEL / SKEL-U — audio + caption on black units (film grows)', 'T1': 'ATOM/LAYER/TX/ALT — build from existing context (TX = transcript line atoms, playbooks/TX.md, ≥1 slot; ALT = A/B versions, playbooks/ALT.md)',
              'T2': 'RECIPE — rows closing plan-ready', 'T3': 'vertical PLAN/EXECUTE/VERIFY', 'T4': 'breadth OBSERVE'}
     out = [f'# QUEUE_TIERS — generated {now} EST by context/queue_tiers.py (do not hand-edit; regenerate each run)', '',
            'Slots shared (Hadi 20:07): vertical B036–B040 ≥2 · T0/T1 build ≥2 · TX transcript ≥1 (Hadi 21:10) · T2 recipe ≥1 (incl. UPDF unit-PDF creation, playbooks/UNIT.md) · UPDF-APPLY/VERIFY ≤1 slot (learning share, Hadi 13:46) · UPDF-ALT only in idle slots · T4 OBSERVE fills the rest. Claim the oldest row in a tier first.', '',
@@ -94,6 +100,12 @@ def main():
         out += ['', f'## {k} — {names[k]} (first 60 by row)', '', '| row | id | beat | status | owner |', '|---|---|---|---|---|']
         for r in sorted(sel, key=lambda r: r[6])[:60]:
             out.append(f'| {r[6]} | {r[4]} | {r[5]} | {r[1]} | {r[2]} |')
+    pv = [r for r in rows if r[4].startswith(('REF-U', 'ASSET-U')) or r[3].upper() == 'REF']
+    pv += [r for r in rows if r[0] == 'T0' and r[3].upper() == 'TX']
+    out += ['', '## PIPELINE v2 — REF → SKEL-U → UPDF → ASSET → LAYER/APPLY (Hadi 2026-12-13 07:09, plans/hq/PIPELINE_V2.md)', '',
+            'Slot order every cycle: 1 SKEL-U (T0 TX-UNN-LOCK rows) · 1 REF · 1 UPDF (unit PDF in unit order) · 1 APPLY/ASSET (stamped units only). Parked T4 observe rows return only when a REF.md names their gap.', '',
+            '| row | id | family | tier | status | owner |', '|---|---|---|---|---|---|']
+    out += [f'| {r[6]} | {r[4]} | {r[3]} | {r[0]} | {r[1]} | {r[2]} |' for r in sorted(pv, key=lambda r: int(r[6]) if r[6].isdigit() else 0)]
     fam4 = collections.Counter(r[3] for r in rows if r[0] == 'T4')
     tx = [r for r in rows if r[3].upper() == 'TX']
     out += ['', '## TX — transcript line atoms (Hadi 21:10, playbooks/TX.md; ≥1 slot every cycle)', '',

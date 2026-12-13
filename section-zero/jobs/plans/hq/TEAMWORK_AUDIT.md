@@ -616,3 +616,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF unchanged 38779 B. L-501 taught, Teamwork applied L-495..L-500, stamp L-501.
 - Fix check (audit60, due 07:30): status-age PASS held EFFECTIVE; 12476 verdict EFFECTIVE (done yes this run); 12239/12182/12192 NOT yet dl07:30.
 - Check: gates PASS held + 12239 probe/stills + 12182/12192 claimed by 07:30 EST; 12691 verdict.
+
+## Audit 62 — 2026-12-13 07:22 EST
+🔨 output: row 13202 TEAMWORK-AUDIT62 (claim_gate gate_future_stamps: planted UNITS 11:33-at-07:13 REFUSED exit1 260m ahead, fixed UNITS.md PASS, self-test exit0; BRIEF clock prose -> enforced-by line 38779->38110 B).
+- Handoffs closed: dash-flag-20261213-0713-1 repeat half — Context fixed UNITS.md:15 itself (row12877 claimed, 06:31 stamp, superseded note; credited, twin not duplicated L-507), teamwork closed the mechanism so it cannot recur silently. Open: 12239 probe + 12182/12192 waiting-context dl07:30 owner ravi; 12254/3266 effective:no waiting_for named (390px still); fm done-unreviewed 11 oldest 9221 waiting_for.
+- Noema (Drive HQ fresh 1029, n-705): local fm done 2/30m 24/3h (unconfirmed), json_writes 1 credited 12254, takeover on; r-270/r-271 07:09/07:12 not duplicated. Credit: REV-0708 honest FAILs 12254/3266, manifesto section n-705.
+- BRIEF 38779->38110 B (clock rule folded into gate). L-511 taught, Teamwork applied L-502..L-509, stamp L-511.
+- Fix check (audit61, due 07:30): gates PASS held EFFECTIVE (--verdict-pending/--status-age PASS 07:18); 12691 verdict EFFECTIVE (done, REV-0713 corrected fm target); 12239/12182/12192 NOT yet dl07:30.
+- Check: --future-stamps exit0 on UNITS.md + planted exit1 held, 12239 probe/stills + 12182/12192 claimed by 07:30 EST; 13202 verdict.
