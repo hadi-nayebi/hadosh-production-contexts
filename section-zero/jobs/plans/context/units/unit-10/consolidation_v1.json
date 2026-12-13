@@ -1,0 +1,88 @@
+{
+ "unit": "unit-10",
+ "version": "v1",
+ "eta_final_est": "v2 after Hadi's visual review (est., not a commitment)",
+ "cover_note": "Transcript LOCKED 04:25 · nothing in film yet → all 25 panels NEW VISUAL, real 3D · shown capped ≤79 until Hadi reviews",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Visual source for every panel",
+   "weight": 15,
+   "done": 0.75,
+   "evidence": "No player frames exist (Unit 10 not built). Every panel is a NEW VISUAL rendered in real 3D (Blender Cycles) from seeded data in v1work/; 0.75 because nothing is checked against a film build yet."
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "Balloons code-lettered from TRANSCRIPT_LOCKED.md (Hadi 04:25): 22 spoken beats, long lines split at a sentence break (≤2 balloons), silent B087/B091.5/B094.2 carry none."
+  },
+  {
+   "id": "fresh_check",
+   "label": "Fresh check: every panel CONFIRMED",
+   "weight": 14,
+   "done": 0.0,
+   "evidence": "FILLED_BY_CHECK"
+  },
+  {
+   "id": "description",
+   "label": "Every line: time + what moves",
+   "weight": 15,
+   "done": 0.8,
+   "evidence": "desc_v1.json: 25 panels, every locked line with its estimated unit-clock window and NEW VISUAL motion; syllable estimates (no audio yet), so 0.8."
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 0.3,
+   "evidence": "Only an estimated unit clock (~103 s). Real times wait on staging row TX-U10-LOCK (11762) Ravi TTS takes."
+  },
+  {
+   "id": "comic",
+   "label": "Film 3D style applied, prompts logged",
+   "weight": 15,
+   "done": 0.7,
+   "evidence": "PROMPTS.md written before any render: no image generation, all real 3D geometry (Hadi 03:47). Not yet comic-collage restyled like Units 1–9; 0.7."
+  },
+  {
+   "id": "visuals",
+   "label": "Every panel an actual visual, each image once",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "visual_gate.py with the fresh check decides (PASS required; any OFF caps at 79)."
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "Not done."
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "Locked 2026-12-13 04:25 EST (v12)."
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Not shown (score ≤79 until he reviews)."
+  }
+ ],
+ "changes": [
+  "First version: 25 panels, one per locked beat (22 spoken + 3 silent), all real 3D renders; boundary B087 → B094.1."
+ ],
+ "left": [
+  "Hadi: review the visual layer (score stays ≤79 until then)",
+  "Staging row TX-U10-LOCK (11762): Ravi TTS takes for 22 lines, then re-time this PDF from real audio",
+  "Film build rows for all 25 NEW VISUALS after the review (ride, halos, ness combine, skyscraper, slow reveal, phantom origins, counter, token space)",
+  "Noema cross-check (5 pts)",
+  "Optional comic restyle of the 3D renders to match Units 1–9 collage"
+ ]
+}

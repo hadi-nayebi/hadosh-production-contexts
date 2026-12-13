@@ -1,0 +1,32 @@
+# Unit 13 — image prompts / render specs log
+
+## v1 (UPDF-MATCH-U13V1, row 12570) — written 2026-12-13 06:40 EST, BEFORE any render
+No generative image calls. Every panel is a real 3D render in Blender 4.2 (Cycles CPU) from seeded specs
+(`v1work/gen_shots_u13.py` → `v1work/shots_u13_v1.json`, seed 1313), scene `v1work/scene_u13_v1.py`
+(helpers copied from units/unit-11/v1work/scene_u11_v1.py ← unit-10 ← unit-05 v4).
+Geometry: emissive tube shafts + cone heads, dark void, fog glow (film style of Unit 5 P10–P12). No 2D fans, no flat planes, no shaded areas.
+Sphere = Unit 8 concept-sphere look: thousands of small glowing points on the shell only; inside and whole paths hidden (Unit 8 B079.5).
+Rings on the surface, attention threads, the pull and the flick are tubes. Ghost pages = wireframe rectangles of tubes with tube text lines (unlabelled texture, no plane, no legible words).
+No local space is shown in Unit 13 (so the 13-arrow rule does not trigger); families in P18 are bundles of parallel arrows from staggered bases, not a fan from one origin.
+Words: sentence words, candidate names and family names are code-placed (Kalam Bold) at projected 3D positions; balloons by unit-01 lettering.
+
+| Panel | Beat | Shot spec (what the render shows) |
+|---|---|---|
+| P1 | B103 | river sentence row, each word with its own short 3D arrow; gold blank underline after "the"; faint teal thread bank→river (Unit 12 recall) |
+| P2 | B103.1 | same row dimmed; the blank alone pulses bright (no candidates, viewer thinks) |
+| P3 | B103.2 | threads from the last word back to every earlier word (thickness = amount lent); long gold arrow from the last word pointing ahead past the blank |
+| P4 | B103.3 | camera out: concept sphere of points; small dim sentence in front, its gold ahead-arrow pointing to the sphere; no point yet |
+| P5 | B103.4 | sphere from outside; one bright gold point on the surface (the guess) |
+| P6 | B103.5 | close to the surface, curved horizon of points, the guess point; no words, no ring |
+| P7 | B103.6 | closer: shrinking area as two surface rings (outer faint ghost, inner bright); fields, town, village + 2 dim unnamed points |
+| P8 | B103.7 | closeness glow (nearest brightest, thin threads), fields nearest; weighted pick: gold arc + ring lands on town; village still readable |
+| P9 | B103.8 (1/2) | bank word arrow with ghost pages around it (everything read); town and village points on the surface |
+| P10 | B103.8 (2/2) | more pages stacked toward town than toward village; thin gold pull from bank toward town |
+| P11 | B103.9 | hold on the pull (brighter); pages faint; village dimmed |
+| P12 | B104 | sentence grows by "town" (gold); threads redraw from the new word; new point on a sphere behind |
+| P13 | B104.1 | sentence writing itself (town before dawn); sequence of points on the sphere, newest brightest |
+| P14 | B104.2 | training: guess point (gold) vs real word point (white, ring), one amber flick toward the real word; small sentence with re-thickened threads |
+| P15 | B104.3 | text streams (unlabelled chains) above the sphere; many guess/real pairs on the surface, gaps tightening |
+| P16 | B104.4 | pull-back: the river sentence small in the middle of a sea of text chains (texture) |
+| P17 | B104.5 | the whole sphere, dense with points |
+| P18 | B104.6 | two bank sentences; river-bank arrow turns into the water family, cash-bank arrow into the money family |

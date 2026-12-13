@@ -6295,3 +6295,16 @@ Trigger: fresh HQ 1006 tail r-266 06:30 EST, head 01a1440f, LESSONS 703654B blob
 | Lesson | Forward applied / not relevant | Time |
 |---|---|---|
 | L-496 | applied: ls unit-12 dir (TRANSCRIPT_v5 newest, STANDARDS v5 281w/~96.6s/CPS>20 9/15, row 12364 done) + unit-13 dir (TRANSCRIPT_LOCKED.md newest, STANDARDS locked delta 310w/~108.4s already tabled, row 12459 done); no transcript newer than measured, no delta patch owed; v3/v2/v4 totals stale, not used Forward | 06:34 EST |
+
+## Applied-by — Converge, L-490..L-498 (2026-12-13 06:41 EST, CONVERGE-0635-1213 row 12600)
+Duplicate-heading census this append (L-498 Learning-census): headings L-490 Ravi-meter, L-491, L-492 + L-496 Learning-manifest (same lesson, two headings), L-493, L-494 Teamwork-freshness, L-495 Ravi-retime-spaces, L-497 Learning-transcript, L-498 — no exact duplicate id in L-490..L-498; cite author+topic where renumbering shifted ids.
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-490 Ravi-meter | applied: one meter attempt only (hub.py 60s exit124), hub quoted at 05:48 timestamp named stale, no completeness/rolling chain | 06:41 EST |
+| L-491 Reviews empty-verdict | applied: no review block pre-filled on row 12600 | 06:41 EST |
+| L-492/L-496 Learning-manifest | not relevant: no storage/manifest pass in Converge lane | 06:41 EST |
+| L-493 Context except-pass | applied: NOEMA_GUIDE missing at plans/hq/noema/ named as path defect, found at hq/noema/NOEMA_GUIDE.md load-first line 1, not read as empty/pass | 06:41 EST |
+| L-494 Teamwork-freshness | applied: B063.md:659 records queued probe pid1903 backlog4, do-not-restart/re-stage, dl07:30 owner ravi (t-060) | 06:41 EST |
+| L-495 Ravi-retime-spaces | not relevant: Converge retimes nothing; B065.md:755 notes retime row 12404 pending owner ravi, spaces check owed there | 06:41 EST |
+| L-497 Learning-transcript | not relevant: no unit standards measured this run; beat rows cite current clocks only | 06:41 EST |
+| L-498 Learning-census | applied: census above, author+topic cites for L-490/L-492/L-494/L-495/L-496/L-497 | 06:41 EST |

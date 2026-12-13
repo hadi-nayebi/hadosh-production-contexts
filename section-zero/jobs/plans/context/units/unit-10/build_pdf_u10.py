@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Unit 10 storyboard PDF (shape of Unit 3 v3 / Unit 4 v3: A4 landscape 300 dpi, page-1 status with score/ETA/changes/left,
 2x2 storyboard with each comic image ONCE, timeline, written description, appendix incl. visual_gate rows).
-usage: build_pdf_u09.py <out.pdf> <ver> <fresh_check.md>"""
+usage: build_pdf_u10.py <out.pdf> <ver> <fresh_check.md>"""
 import json, sys, os, math, textwrap
 from PIL import Image, ImageDraw, ImageFont
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..')); import visual_gate as VG
@@ -13,7 +13,7 @@ F = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; FB = '/usr/share/fonts/tr
 fnt = lambda s, b=False: ImageFont.truetype(FB if b else F, s)
 mar, gut, strip = int(10 * MM), int(5 * MM), int(8 * MM); pw = (W - 2 * mar - gut) // 2; ph = int(pw * 9 / 16)
 GREY, INK, RED, BLUE = (105, 105, 105), (25, 25, 25), (185, 40, 40), (30, 60, 150)
-GATE_OK, GATE = VG.gate(P, fr, fresh=fresh); raw = sum(i['weight'] * i['done'] for i in C['items']); score = VG.capped(raw, GATE_OK)
+GATE_OK, GATE = VG.gate(P, fr, fresh=fresh); raw = sum(i['weight'] * i['done'] for i in C['items']); score = min(VG.capped(raw, GATE_OK), 79.0)  # Hadi task 04:25: <=79 until he reviews
 mark = lambda d: '✓' if d >= 1 else ('◐' if d > 0 else '✗')
 pages = []
 def newp(): pg = Image.new('RGB', (W, HH), 'white'); return pg, ImageDraw.Draw(pg)
@@ -23,7 +23,7 @@ d.rounded_rectangle([mar, 110, W - mar, 520], 40, fill=(250, 244, 226), outline=
 d.text((mar + 60, 140), f"Consolidated: {score:.0f}%", font=fnt(150, True), fill=INK)
 d.text((mar + 60, 340), f"99% est. {C['eta_final_est']}", font=fnt(46, True), fill=(120, 80, 10))
 d.text((mar + 60, 420), C['cover_note'], font=fnt(34, True), fill=(30, 110, 50))
-d.text((mar + 60, 468), ('80% GATE (actual visuals, Hadi 00:23): PASS — all 25 panels NEW VISUAL (real 3D renders), fresh-check CONFIRMED, each image once' if GATE_OK else
+d.text((mar + 60, 468), ('80% GATE PASS (actual visuals, fresh-check CONFIRMED, each image once) — shown capped at 79 until Hadi reviews' if GATE_OK else
         f"80% GATE FAIL (capped 79): " + '; '.join(f"P{n}: {', '.join(w)}" for n, w in GATE['fails'])[:150]), font=fnt(30, True), fill=BLUE if GATE_OK else RED)
 bx0, bx1 = mar + 1900, W - mar - 60
 d.rounded_rectangle([bx0, 190, bx1, 290], 30, fill=(230, 225, 210)); d.rounded_rectangle([bx0, 190, bx0 + int((bx1 - bx0) * score / 100), 290], 30, fill=(214, 160, 40))

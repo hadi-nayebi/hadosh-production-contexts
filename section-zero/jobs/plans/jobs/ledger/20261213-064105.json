@@ -1,0 +1,99 @@
+[
+ {
+  "job_id": "CTXREV-0613-1213",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/12414.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ctxrev 0613: keepout except-pass + score-arithmetic gates, L-493, dup L-490 renumbered, ledger 04:16 effective",
+  "enqueued_at": 1797161395.8228874
+ },
+ {
+  "job_id": "PLAN-B036-PARITY",
+  "author": "ravi",
+  "files": [
+   "context/B036.md",
+   "context/reports/PLAN-B036-PARITY.md",
+   "jobs/ctx/12530.md",
+   "jobs/ctx/12540.md",
+   "jobs/ctx/2440.md"
+  ],
+  "lines_added": 93,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B036.md": [
+    91328,
+    96417
+   ],
+   "PLAN-B036-PARITY.md": [
+    0,
+    1834
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done-unreviewed",
+  "what": "verify I1-I6 vs current staging: I1/I3/I4/I5 pass, I2/I6 fail -> ATOM 12530/12540",
+  "enqueued_at": 1797161485.6488895
+ },
+ {
+  "job_id": "SYNC-MERGE-0640",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12384.md",
+   "jobs/ctx/5673.md",
+   "jobs/ctx/5777.md",
+   "jobs/ctx/5785.md",
+   "jobs/ctx/5831.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0641",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-05/v4work/render/p19.proj.json",
+   "context/units/unit-07/render_v2/log_r05.txt",
+   "context/units/unit-07/render_v2/log_r08.txt",
+   "context/units/unit-07/render_v2/r08.json",
+   "context/units/unit-07/render_v2/r16.json",
+   "context/units/unit-07/render_v2/rt05.json",
+   "context/units/unit-07/render_v2/rt08.json",
+   "context/units/unit-10/STRENGTHS_WEAKNESSES.md",
+   "context/units/unit-10/build_pdf_u10.py",
+   "context/units/unit-10/consolidation_v1.json",
+   "context/units/unit-11/panels_v1.json",
+   "context/units/unit-13/PROMPTS.md"
+  ],
+  "lines_added": 1368,
+  "lines_removed": 402,
+  "beat_bytes": {
+   "STRENGTHS_WEAKNESSES.md": [
+    0,
+    1820
+   ],
+   "PROMPTS.md": [
+    0,
+    3436
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]

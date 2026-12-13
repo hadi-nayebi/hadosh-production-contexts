@@ -225,6 +225,117 @@
     ]
    ],
    "area": 0.07
+  },
+  {
+   "panel": 10,
+   "beat": "B097",
+   "img": "p10.jpg",
+   "visual": "new",
+   "balloons": [
+    "Sentences add up the same way.",
+    "The boat crossed the lake before dawn, to bring the keeper home."
+   ],
+   "tags": [
+    "The",
+    "boat",
+    "crossed",
+    "the",
+    "lake",
+    "before",
+    "dawn",
+    "lake",
+    "keeper",
+    "dawn"
+   ],
+   "balloon_boxes": [
+    [
+     0.316,
+     0.03,
+     0.682,
+     0.139
+    ],
+    [
+     0.496,
+     0.502,
+     0.934,
+     0.674
+    ]
+   ],
+   "area": 0.116
+  },
+  {
+   "panel": 11,
+   "beat": "B097.1",
+   "img": "p11.jpg",
+   "visual": "new",
+   "balloons": [
+    "A lantern waited on the far shore."
+   ],
+   "tags": [
+    "A",
+    "lantern",
+    "waited",
+    "on",
+    "the",
+    "far",
+    "shore",
+    "lantern",
+    "shore"
+   ],
+   "balloon_boxes": [
+    [
+     0.316,
+     0.03,
+     0.708,
+     0.139
+    ]
+   ],
+   "area": 0.043
+  },
+  {
+   "panel": 12,
+   "beat": "B097.2",
+   "img": "p12.jpg",
+   "visual": "new",
+   "balloons": [
+    "Sentence by sentence, the direction carries more of the story."
+   ],
+   "tags": [
+    "story"
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.798,
+     0.202
+    ]
+   ],
+   "area": 0.07
+  },
+  {
+   "panel": 13,
+   "beat": "B097.3",
+   "img": "p13.jpg",
+   "visual": "new",
+   "balloons": [
+    "Paragraphs, chapters, a whole book: each one a direction, built from its pieces."
+   ],
+   "tags": [
+    "chapter",
+    "chapter",
+    "chapter",
+    "book"
+   ],
+   "balloon_boxes": [
+    [
+     0.363,
+     0.03,
+     0.766,
+     0.265
+    ]
+   ],
+   "area": 0.095
   }
  ]
 }
