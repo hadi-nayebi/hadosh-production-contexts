@@ -1,0 +1,22 @@
+[
+ {
+  "job_id": "SWEEP-0856",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    23816,
+    24457
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

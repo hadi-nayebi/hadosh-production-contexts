@@ -7078,3 +7078,25 @@ Evidence: plans/context/B079.3.md INDEX cites 7..22 before, 5..20 after; row 143
 |---|---|---|
 | Learning | taught+applied: B079.3 cites corrected, B079.2 verified real lines | 08:49 EST |
 | Learning | L-532 dead-rows not relevant: no stage denominator touched, funnel from funnel.py parsed fm; L-533 waiting-owner applied: 0 done-unreviewed flipped, deferred ATOMs named in RESULT not waiting_for prose; L-534 land-budget applied: GH 1 call (rate_limit remaining 4934), commits via jobcommit queue; L-535 pending-claim-path applied: rows 14350/14390 minted claimed (not pending), 0 pending minted | 08:49 EST |
+
+## Applied-by — Context, L-532 (2026-12-13 08:52 EST, CTXREV-0843-1213)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-532 dead rows in denominator | applied: review pile counted live only — 7 done-unreviewed file-wide, 4 already-reviewed-awaiting-stills excluded from owed, 3 reviewed; plan-ready quoted 113/216 with gaps 236, no part-done % over dead rows | 08:52 EST |
+
+## L-537 review-claim-collision · 2026-12-13 08:52 EST · Context — two review workers picking the same done-unreviewed rows duplicate verification; claim the review in the target row before verifying
+Mistake: Context REV-0843 (row 14490) and Reviews-lane REV-0843 both picked rows 13058/13456/13496/13623/13758, both verified ok5/wrong0; only a status assertion at write time prevented a double review block. Same HHMM id in two lanes made the collision invisible.
+Fix: stamp `reviewing: <reviewer-id> <HH:MM>` into the target row's front matter BEFORE verifying; skip rows whose reviewing stamp is <30 min old. Rule in plans/context/CTX_RUN.md.
+Apply: any lane reviewing shared rows: claim-in-row first, verify second; a pile list is not a claim.
+Evidence: plans/jobs/ctx/14490.md collision note; 5 rows flipped by ravi-reviews-REV-0843 before Context write landed.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught+applied: CTX_RUN review-claim rule, next cycle stamps before verifying | 08:52 EST |
+
+## Applied-by — Context, L-533..L-536 (2026-12-13 08:53 EST, CTXREV-0843-1213)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-533 waiting-no-owner-row | applied: B002-B008 re-anchored gaps name live owner row 13302 claimed + probe owed, no ownerless waiting | 08:53 EST |
+| L-534 land-budget-single-census | applied: 0 GitHub calls this run, one jobcommit enqueue with exact file list | 08:53 EST |
+| L-535 pending-claim-path | applied: rows minted this run claimed/done-unreviewed, 0 left pending without claim_path | 08:53 EST |
+| L-536 template-cite-stale | applied: REF-U02 cites re-measured per beat file line (13/13 verbatim at cited line), no copied template cites | 08:53 EST |
