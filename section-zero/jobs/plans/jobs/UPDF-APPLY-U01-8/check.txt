@@ -1,0 +1,9 @@
+pristine: b8-numbers scale peak 1.3066 at 26.247 s, local maxima [26.247]
+pristine: b8-numbers brightness peak 1.5500 at 26.217 s, local maxima [26.217]
+pristine: b8-numbers reflection-scale peak 1.1000 at 26.257 s, local maxima [26.257]
+  pulse-numbers-b007: cue say-numbers-b007=26.105 attack 0.08 amount 0.14 peak 26.185
+root: b8-numbers scale peak 1.1400 at 26.185 s, local maxima [26.185]
+root: b8-numbers brightness peak 1.0000 at 25.500 s, local maxima []
+root: b8-numbers reflection-scale peak 1.1000 at 26.185 s, local maxima [26.185]
+  pulse-numbers-b007: cue say-numbers-b007=26.105 attack 0.08 amount 0.14 peak 26.185
+CHECK OK

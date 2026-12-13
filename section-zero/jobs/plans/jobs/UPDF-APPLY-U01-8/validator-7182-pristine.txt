@@ -1,0 +1,40 @@
+WARN    integration.playUntil 278.442 is not a beat end
+WARN    root layer skel-black-b094e-094j: not referenced by any beat
+WARN    root layer skel-black-b056-060: not referenced by any beat
+WARN    root layer skel-black-b086b-087: not referenced by any beat
+WARN    root layer skel-black-b076-080: not referenced by any beat
+WARN    root layer skel-black-b083-086a: not referenced by any beat
+WARN    root layer skel-black-b102-109: not referenced by any beat
+WARN    root layer skel-black-b095-099: not referenced by any beat
+WARN    root layer skel-black-b043-045: not referenced by any beat
+WARN    root layer skel-black-b049-050: not referenced by any beat
+WARN    root layer skel-black-b051-055: not referenced by any beat
+WARN    root layer skel-black-b081-082d: not referenced by any beat
+WARN    root layer skel-black-b072-075a: not referenced by any beat
+WARN    root layer skel-black-b088-092b: not referenced by any beat
+WARN    root layer skel-black-b093-094d: not referenced by any beat
+WARN    root layer skel-black-b061-065: not referenced by any beat
+WARN    root layer skel-black-b066-071: not referenced by any beat
+WARN    audio voice-11: voice key hadi_held used by no mode
+WARN    audio voice-12: voice key hadi_held used by no mode
+WARN    audio voice-13: voice key hadi_held used by no mode
+WARN    audio voice-14: voice key hadi_held used by no mode
+WARN    audio voice-16: voice key hadi_held used by no mode
+WARN    audio voice-17: voice key hadi_held used by no mode
+WARN    audio voice-18: voice key hadi_held used by no mode
+WARN    audio voice-18: voices.hadi_held take 7.75s longer than its window 7.23s (end cut)
+WARN    audio voice-19: voice key hadi_held used by no mode
+WARN    audio voice-20: voice key hadi_held used by no mode
+WARN    audio voice-021: voice key hadi_held used by no mode
+WARN    audio voice-022: voice key hadi_held used by no mode
+WARN    audio voice-023: voice key hadi_held used by no mode
+WARN    audio voice-024: voice key hadi_held used by no mode
+WARN    audio voice-025: voice key hadi_held used by no mode
+WARN    audio voice-026: voice key hadi_held used by no mode
+WARN    audio voice-028: voice key hadi_held used by no mode
+WARN    audio voice-029: voice key hadi_held used by no mode
+WARN    audio voice-031: voice key hadi_held used by no mode
+WARN    voice mode mixed: 112 clip(s) have no "hadi" take yet and fall back (voice-07, voice-11, voice-12, voice-13, voice-14, voice-15, ...)
+INFO    151 fields marked "draft: needs Hadi"
+RUNTIME default-only 13:17.348 (797.348 s) | with ALT-SEQUENCE groups in full 13:17.348 (797.348 s) [no sequence groups] | cap 20:00, reserve line 17:00, reserve left 3:42.652
+SUMMARY 0 errors, 37 warnings; 124 beats, 10 units, 6 motifs, 179 root layers

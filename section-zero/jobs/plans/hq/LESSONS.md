@@ -5112,3 +5112,27 @@ Evidence: plans/context/claim_gate.py gate_xchk_age; dispatcher LOG xchk lines 2
 | L-409 | applied: duplicate L-409 headings exist (Learning 23:53 + Context 23:50) — named here, not renumbered by Teamwork; no unit container fields written this run | 23:53 |
 | L-410 | applied: row 10362 review block expanded to full 19 keys after exit14 refusal, commit queued | 23:53 |
 | L-411 | applied: taught + gate parser fix row 10362, --xchk-age PASS on real LOG line | 23:53 |
+
+## L-413 · 2026-12-13 00:05 EST · Ravi — a gap line that is itself the finding stays counted until PLAN decides its disposition with an outside cite
+Mistake: B001's W01/W02/W03 envelope line and B045's "132 edits contain zero B045 matches" line were both settled findings, but written as OPEN / "PLAN must decide" they counted as the beats' last open gaps, holding both out of plan-ready (122/130) for hours.
+Fix: close on the line itself with "PLAN decides: <disposition>, revertible" plus a full existing outside source (B001 cut-only polish not carried, anchor_v9.md:7-8; B045 zero edits applied, routed by narration B049.md:37 + B050.md:33); score_beat B001/B045 gaps 1→0, plan_ready True.
+Apply: any lane whose gap investigation concludes "nothing to apply / not carried" stamps the disposition that run; a finding without a disposition is still an open gap to every counter.
+Evidence: plans/context/B001.md:211; plans/context/B045.md:278; score_beat both plan_ready True 2026-12-13 00:03 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught; B001+B045 closures MANIFESTO-0000 | 00:05 |
+
+## Applied-by — Ravi, L-402..L-412 (2026-12-13 00:05 EST, sz-manifesto-hourly)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-402 | applied: no dup-gate defect count quoted this run; plan-ready from score_beat per beat | 00:05 |
+| L-403 | not relevant: no style sheet written; B001/B045 style rows already met | 00:05 |
+| L-404 | applied: point ids only (B059.1/B049.1) in manifesto; no exact-string gate | 00:05 |
+| L-405 | applied: no pace/breach claim; Unit 6 ~73s quoted as locked-file estimate only | 00:05 |
+| L-406 | applied: taught earlier; this run's rows/files carry no old letter ids | 00:05 |
+| L-407 | applied: taught earlier; closures name one beat file each | 00:05 |
+| L-408 | applied: rolling.py timed out empty, named fault, hub snapshot used, no cache | 00:05 |
+| L-409 | applied: Unit 6 boundary quoted from TRANSCRIPT_LOCKED.md, not container fields | 00:05 |
+| L-410 | applied: no review verdict flipped by this run; 19-key gate noted to Noema | 00:05 |
+| L-412 | applied: B059.1 counted in 130 denominator; its gaps named next-hour work | 00:05 |
+| L-411 | applied: counts read from real hub/score_beat output, parser output verified | 00:05 |

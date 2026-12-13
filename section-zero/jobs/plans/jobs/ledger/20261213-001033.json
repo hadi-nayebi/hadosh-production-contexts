@@ -1,0 +1,231 @@
+[
+ {
+  "job_id": "MANIFESTO-0000",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B045.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "manifesto/20261213-00.md"
+  ],
+  "lines_added": 77,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B001.md": [
+    38097,
+    38409
+   ],
+   "B045.md": [
+    69195,
+    69446
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797138446.309072
+ },
+ {
+  "job_id": "CTX-RES-B088-2207R",
+  "author": "ravi",
+  "files": [
+   "context/B088.md",
+   "context/reports/CTX-RES-B088-2207R.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B088.md": [
+    124818,
+    128155
+   ],
+   "CTX-RES-B088-2207R.md": [
+    0,
+    1704
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: 8 PROPOSED raw bullets B088 from B087-107+OBS, gaps 0->0, citegate pre-existing cites fixed",
+  "enqueued_at": 1797138466.9196298
+ },
+ {
+  "job_id": "ATOM-B066-GAP-MAX",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B066-GAP-MAX.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B066-GAP-MAX.md": [
+    0,
+    1659
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed already-fixed in staging: gap 1.45s cut -> 0.650s staged, no retime, json_writes=0",
+  "enqueued_at": 1797138492.6947792
+ },
+ {
+  "job_id": "CTX-RES-B093-2207R",
+  "author": "ravi",
+  "files": [
+   "context/B093.md",
+   "context/reports/CTX-RES-B093-2207R.md",
+   "jobs/ctx/10377.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B093.md": [
+    123436,
+    125623
+   ],
+   "CTX-RES-B093-2207R.md": [
+    0,
+    1412
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B093 arc v4 PROPOSED 7 sourced bullets, gaps_open 0->0, citegate pre-existing src cites fixed",
+  "enqueued_at": 1797138563.5149724
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-000924.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch d3f4424 ledger (1 jobs)",
+  "enqueued_at": 1797138564.671149
+ },
+ {
+  "job_id": "CTX-RES-B092-2207R",
+  "author": "ravi",
+  "files": [
+   "context/B092.md",
+   "context/reports/CTX-RES-B092-2207R.md",
+   "jobs/ctx/10376.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B092.md": [
+    138234,
+    141392
+   ],
+   "CTX-RES-B092-2207R.md": [
+    0,
+    1482
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "7 PROPOSED raw bullets B092 arc v4, gaps_open 0->0",
+  "enqueued_at": 1797138568.1065016
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-8",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U01-8.md",
+   "jobs/UPDF-APPLY-U01-8/check.txt",
+   "jobs/UPDF-APPLY-U01-8/check_numbers.py",
+   "jobs/UPDF-APPLY-U01-8/edit_numbers.py",
+   "jobs/UPDF-APPLY-U01-8/edit_pulse_7180.py",
+   "jobs/UPDF-APPLY-U01-8/fold_7170_writing.py",
+   "jobs/UPDF-APPLY-U01-8/fold_7176.py",
+   "jobs/UPDF-APPLY-U01-8/removed_clocks.json",
+   "jobs/UPDF-APPLY-U01-8/removed_clocks_7170.json",
+   "jobs/UPDF-APPLY-U01-8/validator-7182-pristine.txt",
+   "jobs/UPDF-APPLY-U01-8/validator-7182-root.txt",
+   "jobs/ctx/7182.md"
+  ],
+  "lines_added": 617,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "UPDF-APPLY-U01-8.md": [
+    0,
+    2208
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "B007 numbers one pulse: base scale/brightness constant 1, signal peak 1.14 at 26.185, reflection aligned; staged 1797138532217 spool 791bc7e != base 42da203",
+  "enqueued_at": 1797138598.5976274
+ },
+ {
+  "job_id": "CTX-RES-B094-2207R",
+  "author": "ravi",
+  "files": [
+   "context/B094.md",
+   "context/reports/CTX-RES-B094-2207R.md",
+   "jobs/ctx/10378.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B094.md": [
+    118620,
+    122698
+   ],
+   "CTX-RES-B094-2207R.md": [
+    0,
+    1913
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "9 PROPOSED raw bullets B094 arc v4 story points, gaps_open 0->0",
+  "enqueued_at": 1797138616.80534
+ },
+ {
+  "job_id": "SYNC-MERGE-0010",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10379.md",
+   "jobs/ctx/10380.md",
+   "jobs/ctx/10381.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0010",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/felt_v3.py",
+   "context/units/unit-06/groundtruth/words.json"
+  ],
+  "lines_added": 1161,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

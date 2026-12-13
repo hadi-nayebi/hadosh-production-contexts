@@ -11,10 +11,12 @@ from PIL import Image, ImageFilter, ImageOps, ImageDraw
 H = os.path.dirname(os.path.abspath(__file__)); src, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
 W, HH, TOL = 1280, 720, 10
 TRAY = (285, 70, 1110, 665)          # felt interior of the fixed tray camera (rim excluded)
+TRAYS = {'p01': (395, 305, 1035, 640)}   # P1 = wide room view, tray smaller (fresh_recheck_v3: P1 tray specks)
 SHADOW = {'p22'}   # fresh_check_v3: P23 hatched shadow ovals + ghost galleon outline
-LABEL = {'p05': [(900, 345, 1075, 405)], 'p13': [(888, 334, 1082, 404)], 'p12': [(893, 228, 1082, 312)]}   # re-inked labels
+LABEL = {'p05': [(900, 345, 1075, 405)], 'p13': [(888, 334, 1082, 404)], 'p12': [(893, 228, 1082, 330)]}   # re-inked labels
 PATCH = {'p03': [(944, 462, 1022, 560)],   # fresh_check_v3 minor: the 8 is still fading in on the frame
-         'p05': [(582, 262, 738, 338), (770, 405, 830, 470)],   # fresh_check_v3: yacht portholes (frame), ghost disc by the 4 marker
+         'p05': [(582, 262, 738, 338), (770, 405, 830, 470), (752, 450, 800, 474)],   # fresh_check_v3: yacht portholes (frame), ghost disc by the 4 marker
+         'p13': [(972, 424, 997, 460)],   # black diamond dots on the lines under the ruler
          'p22': [(446, 318, 494, 344), (1013, 300, 1042, 324)]}   # P23 residual hatch strokes (canoe shadow, galleon hull edge)
 def soft(fr):
     sm = fr.filter(ImageFilter.SMOOTH_MORE); return Image.blend(sm, ImageOps.posterize(sm, 5), 0.3)
@@ -24,7 +26,7 @@ for nm in sys.argv[3:]:
     # object mask: frame pixels that differ from the local felt colour (grain removed by a small blur first);
     # felt grain itself is not detail, so every felt pixel away from an object is restored from the frame
     fa = np.asarray(fr.filter(ImageFilter.GaussianBlur(1.5)), float)
-    x0, y0, x1, y1 = TRAY; reg = fa[y0:y1, x0:x1].reshape(-1, 3)
+    x0, y0, x1, y1 = TRAYS.get(nm, TRAY); reg = fa[y0:y1, x0:x1].reshape(-1, 3)
     med = np.median(reg, 0); near = reg[np.abs(reg - med).max(1) < 14]; felt = np.median(near, 0)[None, None, :]
     dist = np.abs(fa - felt).max(2)
     if nm in SHADOW:   # frame drop shadows = felt darkened evenly in R,G,B: treat as felt so the comic's hatched shadow ovals go
@@ -32,7 +34,7 @@ for nm in sys.argv[3:]:
         dist = np.where(shade, 0, dist)
     obj = Image.fromarray(((dist > 24) * 255).astype('uint8')).filter(ImageFilter.MaxFilter(3))
     plain = np.asarray(obj, float) < 128
-    inside = np.zeros(dist.shape, bool); x0, y0, x1, y1 = TRAY; inside[y0:y1, x0:x1] = True
+    inside = np.zeros(dist.shape, bool); x0, y0, x1, y1 = TRAYS.get(nm, TRAY); inside[y0:y1, x0:x1] = True
     so = np.asarray(soft(fr), float); o = np.asarray(pa, float)
     diff = np.abs(o.mean(2) - so.mean(2)); g = diff
     bad = plain & inside & (diff > TOL)
@@ -41,9 +43,22 @@ for nm in sys.argv[3:]:
     w = m[..., None]
     o2 = o * (1 - w) + so * w
     pm = Image.new('L', (W, HH), 0); dd = ImageDraw.Draw(pm)
-    for bx in LABEL.get(nm, []) + PATCH.get(nm, []): dd.rectangle(bx, fill=255)
+    for bx in PATCH.get(nm, []): dd.rectangle(bx, fill=255)
     pm = np.asarray(pm.filter(ImageFilter.GaussianBlur(4)), float)[..., None] / 255
     o2 = o2 * (1 - pm) + so * pm
+    lm = Image.new('L', (W, HH), 0); dl = ImageDraw.Draw(lm)
+    for bx in LABEL.get(nm, []): dl.rectangle(bx, fill=255)
+    lm = np.asarray(lm.filter(ImageFilter.GaussianBlur(3)), float)[..., None] / 255
+    o2 = o2 * (1 - lm) + np.asarray(fr, float) * lm      # labels: the frame itself, sharp (P13 'anything' softer than frame)
+    # small-blob despeckle (fresh_recheck_v3): comic dots >40 luma darker than the frame, under 60 px each, anywhere in
+    # the tray (incl. on lines and next to objects) take the softened frame; long ink outlines are big blobs and stay
+    from scipy import ndimage
+    dk = (so.mean(2) - o2.mean(2) > 40) & inside
+    lab, nl = ndimage.label(dk); sz = ndimage.sum(dk, lab, range(1, nl + 1))
+    small = np.isin(lab, np.where(sz < 60)[0] + 1)
+    small = ndimage.binary_dilation(small, iterations=2)[..., None]
+    o2 = np.where(small, so, o2)
+    print(f'  {nm}: despeckled blobs {int((sz < 60).sum())}')
     res = Image.fromarray(o2.clip(0, 255).astype('uint8')); dr = ImageDraw.Draw(res)
     L = np.asarray(fr.convert('L'), float)
     for (a, b, c, e) in LABEL.get(nm, []):          # re-ink the patched label's outline like every other comic label
