@@ -582,6 +582,29 @@ def colour(p):
     return '#d64541' if p < 40 else ('#f0a500' if p < 70 else '#2e9e5b')
 
 
+def append_history(summary):
+    """Append this meter run's point to completeness_history.jsonl (dedupe by t).
+
+    L-559: a meter that runs without appending leaves every trajectory stale;
+    manual appends lapsed 3x (dash-flag-0844-4, 1042-1, 1144-2), so the meter
+    itself appends. Returns True when a point was appended.
+    """
+    t = summary['generated'].replace(' EST', '')
+    hist = CTX + 'completeness_history.jsonl'
+    last_t = ''
+    if os.path.exists(hist):
+        lines = [l for l in open(hist) if l.strip()]
+        if lines:
+            last_t = json.loads(lines[-1]).get('t', '')
+    if last_t >= t:
+        return False
+    pt = {'t': t, 'overall': summary['overall'], 'req': summary['req_overall'],
+          'plan_ready': summary['plan_ready'], 'all_rows_met': summary['all_rows_met']}
+    with open(hist, 'a') as f:
+        f.write(json.dumps(pt) + '\n')
+    return True
+
+
 def main():
     now = datetime.datetime.now(ZoneInfo('America/New_York'))
     # BEAT-IDS-2308: old letter-alias files (B094j.md tombstones) never count; numeric sort (.10 after .9)
@@ -623,6 +646,12 @@ def main():
                           for i, u in enumerate(units)],
                'per_beat': [{k: v for k, v in x.items()} for x in beats]}
     json.dump(summary, open(CTX + 'COMPLETENESS.json', 'w'), indent=1)
+    # CTXREV-1143 (L-559 recurrence 3, dash-flag-1144-2): the meter appends its own
+    # history point; manual appends kept lapsing (history 11:29 vs meter 11:48).
+    try:
+        append_history(summary)
+    except Exception as e:  # never let history break the score
+        print('history append skipped:', e, file=sys.stderr)
     # CTX-PLANREADY-MOVE-2310: CONTEXT_HUB.md ("load this first") carried its own plan-ready/average
     # copy, rebuilt only when hub.py ran (23:06: 8 / 39.2% while the scorer said 13 / 40.0%). Rebuild it
     # here from local files + cached GitHub data (0 GitHub calls, ~2.5 s) so every reader sees one number.

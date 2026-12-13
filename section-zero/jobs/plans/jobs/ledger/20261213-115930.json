@@ -1,0 +1,81 @@
+[
+ {
+  "job_id": "GAPCLOSE-1143",
+  "author": "ravi",
+  "files": [
+   "context/B091.1.md",
+   "context/B091.2.md",
+   "context/B091.3.md",
+   "context/reports/GAPCLOSE-1143.md",
+   "jobs/ctx/16851.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B091.1.md": [
+    11193,
+    12727
+   ],
+   "B091.2.md": [
+    10781,
+    12319
+   ],
+   "B091.3.md": [
+    4229,
+    5906
+   ],
+   "GAPCLOSE-1143.md": [
+    0,
+    1607
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "CTXREV-1143 gap re-anchor B091.1 B091.2 B091.3: 9 counted lines touched, 0 closed, 9 re-anchored build-owed to rows 11762 pending / 15108 claimed dl12:00",
+  "enqueued_at": 1797180932.9054523
+ },
+ {
+  "job_id": "SYNC-MERGE-1158",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13158.md",
+   "jobs/ctx/15753.md",
+   "jobs/ctx/15754.md",
+   "jobs/ctx/15755.md",
+   "jobs/ctx/3267.md",
+   "jobs/ctx/3268.md",
+   "jobs/ctx/3289.md",
+   "jobs/ctx/3301.md",
+   "jobs/ctx/3302.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 27,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1159",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/CTX_RUN.md",
+   "context/completeness.py"
+  ],
+  "lines_added": 50,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    27071,
+    27998
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
