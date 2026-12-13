@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 90  # v90: film_pipeline notes use beats_total, not hardcoded 124 (point beats B035.1 etc. made universe 129, UNIT-ANCHOR-2303); v89: exact runtime_gap_s (page recomputed 13:17-4:38=8:39 vs exact 518.4s=8:38), origins not-active named, workers-vs-running-rows mismatch, quality pct 1dp (1311/1315=99.7 not 100), beats credited gap; v88: mtime stamps via hmd() not hm() — yesterday 23:43 TIMINGS read as future stale_since today (v39 class, 8 sites); v87: FLAGS status may contain ' | ' (refresh appends) — split first 5 pipes only, parked promotion row was dropped, FLAGS tile false 0/0; cross-panel lag/scope notes
+VERSION = 93  # v93: workers_vs_rows split by swarm — side-lane claims (STD/CTXREV/REVIEW) are not dispatcher slots, delta -6 at 23:45 was scope mismatch not ghost workers (flag 2248-2); v92: FLAGS 'not closed ... stays open' is not closed (2248-2 false-closed snapshot398, v87 last-segment 'closed' substring ignored negation); v91: context_units=len(groups) not unit dirs incl retired tombstones (21 vs 17); ghost since = latest body claimed line when fm updated stale (6057 claimed 23:12 read since 08:50 ghost); sign-aware agents/credited notes; staged runtime age/head staleness; STATS changed-live beside age-future. v90: film_pipeline notes use beats_total, not hardcoded 124 (point beats B035.1 etc. made universe 129, UNIT-ANCHOR-2303); v89: exact runtime_gap_s (page recomputed 13:17-4:38=8:39 vs exact 518.4s=8:38), origins not-active named, workers-vs-running-rows mismatch, quality pct 1dp (1311/1315=99.7 not 100), beats credited gap; v88: mtime stamps via hmd() not hm() — yesterday 23:43 TIMINGS read as future stale_since today (v39 class, 8 sites); v87: FLAGS status may contain ' | ' (refresh appends) — split first 5 pipes only, parked promotion row was dropped, FLAGS tile false 0/0; cross-panel lag/scope notes
 # v85: any-panel last-good fallback (trend_dash SyntaxError blanked TRENDS 20:38); stamp_behind=owed not id-lag; workers corroborated; noema verdict takeover/xchk; film no-build-row note
 # v84: STATUS by file position (max() over history let 23:xx yesterday beat 20:12 today); trend_spawns from spawns.json trend rows
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
@@ -1098,6 +1098,8 @@ def _parse_job_file(fp):
     _own = (_ow.group(1).lower() if _ow else '')
     _beat = re.search(r'^beat:[ \t]*"?([^"\n]*)', fm, re.M)
     rm = re.search(r'^review:\n((?:  .*(?:\n|$))+)', fm, re.M)
+    _claims = re.findall(r'^claimed (\d{4}-\d{2}-\d{2} \d{2}:\d{2})\b', t, re.M)
+    rec['claimed_at'] = max(_claims) if _claims else None  # v91: dispatcher refill appends claimed line, fm updated stays old -> ghost false
     rec.update({'status': (st.group(1) if st else '').strip(),
                 'updated': up.group(1) if up else None,
                 'famv': famv, 'f': f, 'id': idm.group(1) if idm else None,
@@ -1124,7 +1126,7 @@ def _parse_job_file(fp):
 def _job_records():
     global _JF_RECORDS
     if _JF_RECORDS is not None: return _JF_RECORDS
-    _JF_RECORDS = [_PC.cached('jobrec', _PC.file_key(fp), lambda fp=fp: _parse_job_file(fp))
+    _JF_RECORDS = [_PC.cached('jobrec', _PC.file_key(fp, (__file__,)), lambda fp=fp: _parse_job_file(fp))  # v91: parser code in key, else new fields never appear for unchanged files
                    for fp in sorted(glob.glob(P + '/jobs/ctx/*.md'))]
     return _JF_RECORDS
 
@@ -1193,10 +1195,14 @@ def jobfile_review_scan():
         elif status in ('partial', 'done-partial'): _bo['partial'] += 1
         elif status in ('running', 'claimed'): _bo['running'] += 1
         if status in ('running', 'claimed'):
-            _since = re.search(r'(\d{2}:\d{2})', rec['updated']) if rec.get('updated') else None
+            _cand = [x for x in (rec.get('updated'), rec.get('claimed_at')) if x]
+            _since_full = max(_cand) if _cand else None
+            _since = re.search(r'(\d{2}:\d{2})', _since_full) if _since_full else None
             meta['running_rows'].append({'row': os.path.splitext(fp)[0],
                                          'beat': rec.get('beat'),
                                          'swarm': f, 'since': (_since.group(1) if _since else None),
+                                         'since_full': _since_full, 'fm_updated': rec.get('updated'),
+                                         'claimed_at': rec.get('claimed_at'),
                                          'job': rec.get('id') or fp})
         if not rec.get('updated'): continue
         try: upd = datetime.datetime.strptime(rec['updated'].replace('T', ' '), '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
@@ -1681,7 +1687,7 @@ def film_pipeline(bt, lv):
         if st_ == 200:
             staged = round(float(json.loads(base64.b64decode(cur['content']))['duration']), 1)
             fc.update({'staged_seconds': staged, 'staged_head': stg.get('head'), 'staged_read_at': NOW.isoformat()})
-            staged_at = fc['staged_read_at']
+            staged_at = fc['staged_read_at']; age = 0  # v91: recompute, else refreshed read kept old age (57m beside 23:41)
     try: json.dump(fc, open(FILM_CACHE, 'w'))
     except Exception: pass
     live_s = (lv or {}).get('film_seconds')
@@ -1734,6 +1740,10 @@ def film_pipeline(bt, lv):
             'staged_not_live_ids': (staged_not_live or [])[:60],
             'live_seconds': live_s, 'live_len': mmss(live_s), 'staged_seconds': staged, 'staged_len': mmss(staged),
             'staged_read_at': (staged_at or '')[11:16] or None,
+            'staged_age_min': (round(age) if staged_at else None),
+            'staged_head': fc.get('staged_head'), 'staging_head': stg.get('head'),
+            'staged_stale': bool(staged_at and (age > 30 or (fc.get('staged_head') and stg.get('head') and not str(stg.get('head')).startswith(str(fc.get('staged_head'))) and not str(fc.get('staged_head')).startswith(str(stg.get('head')))))),
+            'staged_note': (f"staged runtime read {(staged_at or '')[11:16]} ({round(age)}m ago) at head {fc.get('staged_head')}; staging head {stg.get('head')} — label stale, do not present as current" if staged_at and age > 30 else None),
             'staging_ahead_min': ahead_min, 'last_stage_batch': hm(last_batch) if last_batch else None,
             'red': red, 'live_film_changed': (datetime.datetime.fromisoformat(fc['live_film_time']).strftime('%m-%d %H:%M') if fc.get('live_film_time') else None), 'live_frags_read': f'{live_frags_read}/{len(frags_)}',
             'runtime_gap': mmss(staged - live_s) if (staged and live_s) else None,  # v83: 1236 min wait read as runtime gap beside 13:17->4:38 (8:39)
@@ -1774,15 +1784,17 @@ def video_tree():
     # v75: v24 popped groups (142KB with unit_list) — that hid the 21 context
     # units Hadi asked for 14:53 (row 7115); keep slim groups, drop unit_list.
     r['groups'] = [{k: g.get(k) for k in ('id','name','units','first','last','beats','score','plan_ready','synced','rows')} for g in r.get('groups', [])]
-    r['groups_note'] = 'groups = context units U1..Un (17 since UNIT-ANCHOR-2303) (plans/context/UNITS.md via completeness.py); units = 10 live-root film units — two layers'
+    r['groups_note'] = f"groups = context units U1..Un ({len(r['groups'])} since UNIT-ANCHOR-2303) (plans/context/UNITS.md via completeness.py); units = {len(r.get('units', []))} live-root film units — two layers"
     # v60: tree units are live-root JSON units (10, U09/U10 hold 0 beats)
     # beside plans/context/UNITS.md 21 beat units — same word, two truths.
     _empty = [u.get('id') for u in r.get('units', []) if not u.get('beats')]
     r['units_empty'] = _empty
-    try: r['beat_units_total'] = len([d for d in os.listdir(C + '/units') if d.startswith('unit-')])
-    except Exception: r['beat_units_total'] = None
-    r['film_units'] = len(r.get('units', [])); r['context_units'] = r['beat_units_total']
-    r['units_note'] = f"film units {len(r.get('units', []))} (live root JSON; {', '.join(_empty) or 'none'} = empty placeholders, 0 beats) · context units {r['beat_units_total']} (plans/context/UNITS.md, Hadi 03:54) — two layers, never one count (CTXREV-1143)"
+    # v91: unit dirs include retired tombstones unit-18..21; groups is the live map (17)
+    r['context_units'] = len(r['groups']); r['beat_units_total'] = r['context_units']
+    try: r['unit_dirs_total'] = len([d for d in os.listdir(C + '/units') if d.startswith('unit-')])
+    except Exception: r['unit_dirs_total'] = None
+    r['film_units'] = len(r.get('units', []))
+    r['units_note'] = f"film units {len(r.get('units', []))} (live root JSON; {', '.join(_empty) or 'none'} = empty placeholders, 0 beats) · context units {r['context_units']} (plans/context/UNITS.md via completeness groups; {r['unit_dirs_total']} unit dirs incl. retired tombstones) — two layers, never one count (CTXREV-1143)"
     if root_stale: r['root_cached_since'] = root_stale
     return r
 
@@ -2230,6 +2242,9 @@ def main():
             _sa = None
         # v40: STATS.csv regenerated during the ~90s collect read stats_age_min=-1 unlabelled beside generated_at (03:13 snapshot, file 03:14)
         sx['stats_age_future'] = bool(_sa is not None and _sa < 0)
+        try: sx['stats_changed_live'] = hmd(mtime(C + '/STATS.csv'))
+        except Exception: sx['stats_changed_live'] = None
+        sx['stats_age_note'] = ('STATS.csv regenerated during collect: age-future vs collect start; stats_changed is the earlier scan, stats_changed_live is current mtime' if sx['stats_age_future'] else None)
         sx['stats_age_min'] = max(0, _sa) if _sa is not None else None; sx['stats_stale'] = bool(_sa is not None and _sa > 15)
     if isinstance(jl, dict) and isinstance(sw, dict):
         # v19: ghost_running from jobstats (job files), not the STATS/view
@@ -2809,7 +2824,10 @@ def main():
             f['state'] = _states[-1] if _states else ('closed' if f['closed'] else 'open')
             # v87: 'terminal fix-myself 17:16: ... — CLOSED (...)' (1452-1)
             # has no '; closed' marker, so it read open 4h after closing.
-            if 'closed' in f['status'].lower().split(';')[-1]:
+            _last = f['status'].lower().split(';')[-1]
+            # v92: negation wins — 'not closed on a flapping number, stays
+            # open' (2248-2, 23:36) false-closed in snapshot 398.
+            if 'closed' in _last and 'not closed' not in _last and 'never closed' not in _last and 'stays open' not in _last:
                 f['state'] = 'closed'; f['closed'] = True
             if f['closed']:
                 f['escalate_due'] = False
@@ -2943,6 +2961,14 @@ def main():
         _wk = snap.get('workers') or {}; _sw = snap.get('swarms') or {}
         _rr = _sw.get('running_now'); _rr_n = len(_rr) if isinstance(_rr, list) else _rr
         _wk['job_rows_running'] = _rr_n
+        # v93: claimed rows include side-lane workers (STD/CTXREV/REVIEW/
+        # GAPCLOSE) who never occupy dispatcher SLOTS; a raw delta read
+        # -6 as ghost rows (flag 2248-2, 23:45). Name the split.
+        _bysw = {}
+        if isinstance(_rr, list):
+            for _r in _rr: _bysw[str(_r.get('swarm') or '?')] = _bysw.get(str(_r.get('swarm') or '?'), 0) + 1
+        _wk['job_rows_by_swarm'] = _bysw
+        _wk['job_rows_scope_note'] = 'job_rows_running counts every claimed/running row incl. side-lane swarms ' + (', '.join(f'{k}={v}' for k, v in sorted(_bysw.items())) or 'none') + '; workers.running is dispatcher slots only — delta is scope, not ghost count'
         _wk['workers_vs_rows_delta'] = (_wk['running'] - _rr_n) if isinstance(_wk.get('running'), int) and isinstance(_rr_n, int) else None
         _d = _wk['workers_vs_rows_delta']
         _wk['workers_vs_rows_note'] = (f"dispatcher claims {_wk.get('running')} workers busy but {_rr_n} job row(s) status=running — PIPELINE counts rows, WORKERS counts dispatcher claim; " + (f"{_d} claimed worker(s) have no running row (reviews/side chats or idle claim)" if _d and _d > 0 else f"{-_d} running row(s) have no claimed worker (ghost/stale running rows or side-chat workers)" if _d else 'workers claim matches running job rows'))
@@ -2954,7 +2980,11 @@ def main():
         if isinstance(_q.get('plan_ready_credited'), int) and isinstance(_q.get('plan_ready_scorer'), int):
             _bt['credited'] = _q['plan_ready_credited']; _bt['scorer'] = _q['plan_ready_scorer']
             _bt['credited_gap'] = _q['plan_ready_scorer'] - _q['plan_ready_credited']
-            _bt['headline_note'] = f"scorer {_bt['scorer']} green is the gate only; {_bt['credited']} credited (reviewed), gap {_bt['credited_gap']} — tile colour must follow credited, not scorer"
+            _g = _bt['credited_gap']
+            _bt['headline_note'] = (f"scorer {_bt['scorer']} vs {_bt['credited']} credited (reviewed): {_g} scorer-ready beats not yet credited — tile colour must follow credited, not scorer" if _g > 0 else f"credited {_bt['credited']} exceeds scorer {_bt['scorer']} by {-_g} (reviewed beats lost scorer readiness — churn, not a green gate)" if _g < 0 else f"scorer and credited agree at {_bt['scorer']}")
+        _ad = _wk.get('agents_delta_vs_running')
+        if isinstance(_ad, int):
+            _wk['agents_note'] = (f"agents_running_all {_wk.get('agents_running_all')} live spawn records (incl. side chats) vs dispatcher claim {_wk.get('running')}: {_ad} more agents than claimed workers (side chats/reviews) — neither alone is over-SLOTS" if _ad > 0 else f"agents_running_all {_wk.get('agents_running_all')} below dispatcher claim {_wk.get('running')} by {-_ad}: spawn query can lag the log — neither alone is over-SLOTS" if _ad < 0 else 'agents_running_all matches dispatcher claim')
         _ls = snap.get('lessons') or {}
         if _ls.get('stamp_lag_ids') and _ls.get('dashboard_missing'):
             _ls['stamp_note'] = f"stamp file {_ls.get('stamp')} lags latest {_ls.get('latest')} by {_ls['stamp_lag_ids']} ids; owed = dashboard_missing {_ls['dashboard_missing']} (stamp_behind), not the id lag"
