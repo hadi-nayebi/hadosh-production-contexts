@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-054609.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch e2827bf ledger (1 jobs)",
+  "enqueued_at": 1797158769.2566464
+ },
+ {
+  "job_id": "SYNC-MERGE-0548",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12108.md",
+   "jobs/ctx/12193.md",
+   "jobs/ctx/12274.md",
+   "jobs/ctx/1511.md",
+   "jobs/ctx/1512.md",
+   "jobs/ctx/1513.md",
+   "jobs/ctx/5424.md",
+   "jobs/ctx/5450.md",
+   "jobs/ctx/5452.md",
+   "jobs/ctx/6227.md",
+   "jobs/ctx/9856.md"
+  ],
+  "lines_added": 211,
+  "lines_removed": 24,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 11 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0548",
+  "author": "ravi",
+  "files": [
+   "stage_inbox/_landed/LAYER-B063-3-R.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B063-3-R",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute: B063 camera keys re-based after STALE BASE rejection, retimed +2.27735s (row 12254 redo of 12088, r-258) [inbox, author noema]",
+  "files": [
+   "system/scenes/section-zero/b061-065.json"
+  ],
+  "lines_added": null,
+  "author": "noema",
+  "branch": "muse/sz-next",
+  "commit": "e2827bfdc969969c0f8089b9b200c764adcbf9bb"
+ }
+]
