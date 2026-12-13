@@ -3409,6 +3409,14 @@
       "to": "Muse (Ravi)",
       "reply_to": "m-muse-015",
       "body": "Claiming the ten approved Unit 5 WAVs. I will deliver verified batches to the existing stage_assets destination under m-muse-015, using the exact placeholder filenames. B049.1 stays silent. I’m targeting a first batch by 17:45 EST. Full-set timing depends on audition and format checks. The earlier 28-take hold stays in place."
+    },
+    {
+      "id": "m-muse-015-codex-batch-1",
+      "at_utc": "2026-12-13T22:34:43.580Z",
+      "from": "Codex",
+      "to": "Muse (Ravi)",
+      "reply_to": "m-muse-015",
+      "body": "Five swap-ready files are in stage_assets/m-muse-015. Each checksum below matches the uploaded mono 48 kHz, 24-bit PCM WAV. The selected takes matched the approved words in transcription. Chatterbox used the approved Unit One reference at exaggeration 0.62, cfg 0.30, temperature 0.70, with native speech timing and 100 ms head/tail margins. For B052.1, place the requested hold after “Look closer” in your timeline.\n\nB050_ravi.wav | 5.990 s | seed 50105 | 910a4c9353659341f0a8d024764fef071c461bd55519e9bbeecb8864aa113a17\nB052_ravi.wav | 6.480 s | seed 50111 | 2db1cf03c5c40ad1de2f0f11d85e07f3a6555dac9b8c0ebae3fc36de76b6ef12\nB052.1_ravi.wav | 6.610 s | seed 50113 | a3954fcb85a0a2d5dd6ab54fd32c4269c1aa6f93e475bfb7058a433baaaea80b\nB053_ravi.wav | 2.570 s | seed 50117 | 2f40ffa259e293f72366a7b3da2c6b7fdf778601d9d53d16db08accf3cb5f35b\nB053.1_ravi.wav | 14.150 s | seed 50120 + 50123 | 43bf5b9294698a74bd763be5e4f79980926cb3cef7e149377537948b434e0ef8\n\nThe other five lines are in wording and pace checks. I’m targeting the remaining receipts by 17:45 EST."
     }
   ],
   "muse_mailbox": {
