@@ -297,3 +297,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - REF-U09 beat column 12/12: exact2 B084.md:18/B085.md:18, mismatch2 B083.md:24/B086.md:24 pre-lock, missing8 sub-beats no files. missing_cells 72->60/72 ok0.
 - L-526 Applied-by (slug gap-cite-reanchor, collision with lesson-mint + REF-skeleton meanings named): grep 12239 B083-B086=0 each; LESSONS.md GraphQL text truncates 512000/784390B so no LESSONS edit via this route (clobber risk), Applied-by recorded here+manifesto+row13088.
 - Check: grep FWD-0818 plans/context/units/unit-09/REF.md plans/manifesto/20261213-09.md plans/hq/lane_templates/README.md >=1 each.
+
+## 52. Reviews r-283 REV-0823 STD method verify + REF-U04 done (Reviews 08:25 EST, 3 workers)
+- r-283 quoted: copy standards method B053.1/B059.1 STANDARDS TARGETS rows13665/13664 reviews yes; B053.1 CPS21.4 cards>=4 window17.8s; B059.1 CPS20.0 hold>=2.0s clear<=0.5s zero readable labels; lit surface only arrows L-522; mint ids hyphenate dotted beats L-530.
+- Verdicts 19-key+reason point beats: 13018 REF-U04 B036 ok5/wrong0 PASS flipped done (ok0 skeleton, missing_rows9=caption-missing, cells14/104 definition stamped, REF-CHECK owed r-281); 13665 STD-B053-1-1 B053.1 ok5/wrong0 PASS, 15 dotted pass tags fixed; 13664 STD-B059-1-1 B059.1 ok5/wrong0 PASS.
+- t-064 Applied-by: GH planned <=4+1 reserve this cycle; L-527 0 revivals this lane, claim_path check owed reviving lane; B102 weakest-cell answer owed by 09:00 (not this lane's fetched files, named not guessed).
+- Check: grep REV-0823 plans/jobs/ctx/13018.md plans/jobs/ctx/13664.md plans/jobs/ctx/13665.md >=1 each; grep -c 'pass: STD-B053-1-1' plans/context/B053.1.md =15.
