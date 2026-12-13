@@ -1,0 +1,114 @@
+[
+ {
+  "job_id": "LAYER-B092a-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3475.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "reviewed-effective",
+  "what": "review: effective yes",
+  "enqueued_at": 1797121936.2663906
+ },
+ {
+  "job_id": "GAPCLOSE-B052-1730",
+  "author": "ravi",
+  "files": [
+   "context/B052.md",
+   "jobs/ctx/8053.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B052.md": [
+    104635,
+    104734
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "reviewed-effective",
+  "what": "review: effective yes",
+  "enqueued_at": 1797121937.1612127
+ },
+ {
+  "job_id": "GAPCLOSE-B059-1730",
+  "author": "ravi",
+  "files": [
+   "context/B059.md",
+   "jobs/ctx/8056.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 22,
+  "beat_bytes": {
+   "B059.md": [
+    115447,
+    115903
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "reviewed-effective",
+  "what": "review: effective yes",
+  "enqueued_at": 1797121989.8591182
+ },
+ {
+  "job_id": "SYNC-MERGE-1934",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3583.md",
+   "jobs/ctx/5971.md",
+   "jobs/ctx/6003.md",
+   "jobs/ctx/6998.md",
+   "jobs/ctx/7204.md",
+   "jobs/ctx/7205.md",
+   "jobs/ctx/7206.md",
+   "jobs/ctx/7207.md",
+   "jobs/ctx/8655.md",
+   "jobs/ctx/8675.md",
+   "jobs/ctx/8812.md",
+   "jobs/ctx/8814.md",
+   "jobs/ctx/8815.md",
+   "jobs/ctx/8816.md",
+   "jobs/ctx/8817.md",
+   "jobs/ctx/8853.md",
+   "jobs/ctx/8870.md",
+   "jobs/ctx/8907.md",
+   "jobs/ctx/8924.md",
+   "jobs/ctx/8934.md",
+   "jobs/ctx/8944.md",
+   "jobs/ctx/8954.md",
+   "jobs/ctx/8971.md",
+   "jobs/ctx/8988.md",
+   "jobs/ctx/9005.md",
+   "jobs/ctx/9022.md",
+   "jobs/ctx/9039.md"
+  ],
+  "lines_added": 65,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 27 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1934",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

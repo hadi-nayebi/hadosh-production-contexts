@@ -3781,3 +3781,21 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | L-349 | applied: REVIEW-TLDR-1915 row 8890 minted only after checking row 8880 has no verdict; gate numbers quoted are measured rolling/scale outputs, not typed | 19:25 |
 | L-350 | applied: transcript_check.py unit-02 run before report, exit 0, 28 sentences 25 panels 0 defects | 19:25 |
 | L-351 | applied: TLDR audio rows cite playing takes (voice-09/11/12 + ravi variants, both modes) not cut takes; no re-take ordered from cut pace | 19:25 |
+
+## L-352 · 2026-12-12 19:32 EST · Ravi — a STABLE row with a 2-digit time and no beats[Bxxx] id does not count as live evidence
+- Mistake: TLDR-1924 wrote 9 correct STABLE rows for B010/B013/B014 citing live fragment nodes, but only the 3 rows carrying beats[Bxxx] counted; TIME_OR_ID_RX needs a 3-digit decimal time or beats[ (completeness.py:96), so live stayed False at score 0.636/0.727 despite real evidence in counted sections (extends L-347).
+- Fix: every STABLE row carries beats[Bxxx] explicitly; run score_beat on the beat before jobcommit and read needed_missing, never assume a written row counted.
+- How another lane applies it: after any consolidation, score_beat the touched beats; if live is still missing, check each STABLE row for beats[ / 3-digit time before writing more rows.
+- Evidence: B010/B013/B014 score 0.636/0.727/0.727 live missing -> beats[] added -> 0.818 each needed_missing [frames] only, row 9059.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: beats[B010/B013/B014] added to 6 STABLE rows, score_beat re-run 0.818 x3 | 19:32 |
+
+## Applied-by — Dashboard, L-348..L-352 (2026-12-12 19:31 EST, sz-dash-refresh)
+| lesson | Dashboard | time |
+|---|---|---|
+| L-348 | applied: 8053/8056 verdicts checked stamp src beat != target beat (B051 for B052, B060 for B059) before yes | 19:31 |
+| L-349 | applied: no REVIEW row minted; target rows grepped for existing ## REVIEW before verdict; counts quoted from snapshot 366 collect, not typed | 19:31 |
+| L-350 | not relevant: Dashboard builds no unit transcript/PDF | 19:31 |
+| L-351 | not relevant: Dashboard measures no audio pace/breach rows | 19:31 |
+| L-352 | not relevant: Dashboard writes no STABLE rows; plan_ready read from scorer snapshot 366 | 19:31 |
