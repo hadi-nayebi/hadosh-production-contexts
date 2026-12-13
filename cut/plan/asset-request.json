@@ -501,7 +501,14 @@
       "alpha": "none (opaque)",
       "added": "2026-12-06 (gate 4r)",
       "registration": "a detail pass on a crop of U2-region-night: x 0.4785-0.8535, y 0.2005-0.5755 of the plate (2160 x 1215 source px, 16:9, centred on the metro core at 0.666, 0.388); every coastline, pier, river, ring road and radial avenue stays exactly where it is in the crop, so the plate lies on U2-region-night without a seam",
-      "prompt": "The same night satellite view as this crop of U2-region-night, re-rendered at 5760 x 3240 with real detail: individual lit streets and blocks, port piers with lit edges, dark water with no noise. No new features, no moved coastline, same colour and exposure as the source crop. Nothing upscaled or smeared."
+      "prompt": "The same night satellite view as this crop of U2-region-night, re-rendered at 5760 x 3240 with real detail: individual lit streets and blocks, port piers with lit edges, dark water with no noise. No new features, no moved coastline, same colour and exposure as the source crop. Nothing upscaled or smeared.",
+      "take02": {
+        "requested": "2026-12-13 (gate 4bz; HQ s-claude-085)",
+        "deliver_as": "U2-region-metro-detail.png (same id; intake --replace)",
+        "registration": "Two registrations at once. (1) Outside the central rectangle, exactly take 01: every coastline, pier, river, ring road and radial avenue where it is now, so the plate still lies on U2-region-night without a seam (same crop: x 0.4785-0.8535, y 0.2005-0.5755 of U2-region-night). (2) Inside the central rectangle x 2112-3648 px, y 1188-2052 px (1536 x 864, the plate's central 26.7%, centred on the metro core), the content is U2-city-aerial-night scaled down exactly 3.75x (5760 x 3240 -> 1536 x 864, no rotation, no shift), so every river bend, bridge and lit avenue of the city plate lies on the same pixels. In a band about 260 px wide round that rectangle, the river city's streets and its river continue outward and join the radial avenues and ring roads of take 01; there is no visible rectangle, border or change of texture.",
+        "why": "gate 4bz (78.29-78.62 s): the city plate fades out over the metro detail as the camera pulls back; the city's river loop and the metro's radial streets are different places, so the 10-frame fade reads as a double exposure. Take 02 makes the metro core the same city at 1/3.75 scale.",
+        "prompt": "Edit of U2-region-metro-detail (take 01), keeping its whole outer area unchanged: replace the central 1536 x 864 px rectangle (x 2112-3648, y 1188-2052) with U2-city-aerial-night scaled to exactly 1536 x 864 (same orientation, same river loop, same bridges and lit streets, same amber lights), and repaint a ~260 px ring around it so the city's streets and river flow on into the existing radial avenues, ring roads and dark water. Night satellite view, same colour and exposure as take 01 outside, the city plate's colour inside, blended across the ring. No border, no vignette, no new landmarks, nothing upscaled or smeared."
+      }
     },
     {
       "id": "U2-earth-westmed-detail",
