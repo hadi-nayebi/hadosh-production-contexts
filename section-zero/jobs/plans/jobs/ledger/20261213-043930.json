@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "FIXR-STATS-2237",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/reports/FIXR-STATS-2237.md"
+  ],
+  "lines_added": 257,
+  "lines_removed": 84,
+  "beat_bytes": {
+   "FIXR-STATS-2237.md": [
+    0,
+    854
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "parser reads review blocks anywhere (body/inline/one-line), STATS 1333->1466 == 1466 review blocks, second run identical",
+  "enqueued_at": 1797154588.8520021
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-043707.json"
+  ],
+  "lines_added": 70,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch e190d55 ledger (1 jobs)",
+  "enqueued_at": 1797154627.4501867
+ },
+ {
+  "job_id": "SYNC-MERGE-0439",
+  "author": "ravi",
+  "files": [
+   "context/B094.8.md",
+   "context/B094.9.md",
+   "jobs/ctx/5447.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B094.8.md": [
+    69256,
+    69657
+   ],
+   "B094.9.md": [
+    67873,
+    68275
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0439",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-03/appendix_v4.json",
+   "context/units/unit-05/v4work/proj_check.py",
+   "context/units/unit-05/v4work/render/p14.proj.json",
+   "context/units/unit-05/v4work/render/p15.proj.json",
+   "context/units/unit-07/chk_u07_v2.json",
+   "context/units/unit-07/chk_u07_v2.py",
+   "context/units/unit-10/v1work/scene_u10_v1.py",
+   "context/units/unit-10/v1work/shots_u10_v1.json",
+   "context/units/unit-10/v1work/shots_u10_v1.py"
+  ],
+  "lines_added": 980,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]
