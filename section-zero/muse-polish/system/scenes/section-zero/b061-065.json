@@ -12058,6 +12058,16 @@
    "sha256": "ad582e335a760ca51d4458136d4c55c7d29e44210661aaf5c9cf7b8cf5d97bae",
    "note": "LAYER-B062-2: 'houseboat' void label, same STANDARDS v1.1a recipe as label-void-boatness/label-void-house (#F2EEF6 NotoSans-Bold 50 px from assets-intake/glaze/fonts, 13 px pad, 95 px tall, no plate)."
   },
+  "label-void-boatness": {
+   "src": "assets/computer/labels/void-boatness.png",
+   "sha256": "de4f9251005e0afb2712abcafc69df2bdc9f4ab9cdd6b88d3265e348e44c41db",
+   "note": "LAYER-B063-2 fwd0118: definition copied exactly from b072-075a assets dict (blob 1ee884735ccaf59b214dd80a5c6b5638d6a0e8cc, LAYER-B072-2) so b062/b063/b064/b065-label-boatness resolve in-fragment; PNG already on staging, no new binary."
+  },
+  "label-void-house": {
+   "src": "assets/computer/labels/void-house.png",
+   "sha256": "54abf171ad7ceef546a3b61794768d86dda2900a14bedf9ff0f9922db7b7ae8d",
+   "note": "LAYER-B063-2 fwd0118: definition copied exactly from b072-075a assets dict (blob 1ee884735ccaf59b214dd80a5c6b5638d6a0e8cc, LAYER-B072-2) so b064/b065-label-house resolve in-fragment; PNG already on staging, no new binary."
+  },
   "ravi-b063": {
    "src": "assets/audio/voice/placeholder-ravi/B063_ravi.wav",
    "sha256": "ff0679ef3afda559dbbec520acb77bd1717562157ddb3f10b30f061aa8ff6479",
