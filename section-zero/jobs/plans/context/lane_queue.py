@@ -4,6 +4,7 @@
   lane_queue.py <lane> [--n 10]   claimable rows for that lane, oldest tier first
   lane_queue.py --stats           per-lane pending/claimed/held/done-last-hour
   lane_queue.py --lane-of <row-file>   print derived lane (used by relabel)
+  lane_queue.py overflow          spare-capacity picks: context unit-PDF rows by approval order, then dispatcher rows
   lane_queue.py --test            planted test
 
 Claimable = status pending, lane == <lane> (front-matter `lane:`; falls back to
@@ -192,13 +193,35 @@ def claimable(lane):
         if sub and sublane_of(d) != sub:
             continue
         out.append(d)
-    # context lane: PDF line first and never starving (LANES.md) — UPDF* ahead of other families
-    def pdf_first(d):
-        i = (d.get('id') or '').upper()
-        if lane != 'context' or not i.startswith('UPDF'): return 2
-        return 1 if 'VERIFY' in i else 0   # build the PDF before verifying an approved one
-    out.sort(key=lambda d: (pdf_first(d), TIER_ORDER.get(d.get('tier', 'T4'), 5), d.get('updated', '')))
+    out.sort(key=lambda d: pdf_priority_key(d, lane))
     return out
+
+# PDF-PRIORITY-1803 (Hadi 2026-12-13 18:03, LANES.md § PDF APPROVAL PRIORITY): the PDF
+# layer runs at the same priority as the JSON layer. Unit PDF rows sort by how near the
+# unit is to Hadi's approval, ahead of GAP/REF rows; build before verify inside a unit.
+UNIT_APPROVAL_ORDER = ['02', '03', '04', '07', '05', '06', '09', '08', '10', '11']
+def unit_of(d):
+    i = (d.get('id') or '').upper(); t = d.get('target_file') or ''
+    m = re.search(r'(?:^|[-_/])U(\d{1,2})(?=$|[-_/.A-Z])', i) or re.search(r'unit-(\d{1,2})', t)
+    return m.group(1).zfill(2) if m else ''
+def is_pdf_row(d):
+    f = (d.get('family') or '').upper(); i = (d.get('id') or '').upper()
+    return (f.startswith('UPDF') or i.startswith('UPDF') or f == 'UALT') and not i.startswith('UPDF-APPLY')
+def unit_rank(d):
+    u = unit_of(d)
+    return UNIT_APPROVAL_ORDER.index(u) if u in UNIT_APPROVAL_ORDER else len(UNIT_APPROVAL_ORDER)
+def pdf_priority_key(d, lane):
+    tier = TIER_ORDER.get(d.get('tier', 'T4'), 5); upd = d.get('updated', '')
+    if lane in ('context', 'dispatcher', 'overflow') and is_pdf_row(d):
+        verify = 1 if 'VERIFY' in (d.get('id') or '').upper() else 0
+        return (0, unit_rank(d), verify, tier, upd)
+    return (2, 0, 0, tier, upd)
+
+def overflow():
+    """Spare-capacity picks (dispatcher overflow): claimable context-lane unit PDF rows in
+    approval order, then the dispatcher's own rows."""
+    pdf = [d for d in claimable('context') if is_pdf_row(d)]
+    return pdf + claimable('dispatcher')
 
 def stats():
     now = datetime.datetime.now()
@@ -238,11 +261,24 @@ def test():
     w('13', 'id: GAPCLOSE-MAIN9999-1213\nfamily: GAPCLOSE\nlane: noema\nstatus: pending\ntarget_file: "j"')
     w('14', 'id: DONE-1\nrow: 14\nfamily: UPDF\nstatus: done\ntarget_file: "k"')
     w('15', 'id: REVIEW-14\nfamily: REVIEW\nlane: noema\nstatus: pending\nreviews_row: 14\ntarget_file: "plans/jobs/ctx/14.md"')
+    # PDF-PRIORITY-1803 planted rows: U02 UPDF outranks U11 UPDF and a GAP row; held U02 stays unclaimable
+    w('16', 'id: UPDF-FIX-U11-FRESH\nfamily: UPDF\nlane: context\nstatus: pending\ntarget_file: "plans/context/units/unit-11/x.pdf"\ntier: T0\nupdated: "2026-01-01"')
+    w('17', 'id: GAP-B050-X\nfamily: GAP\nlane: context\nstatus: pending\ntarget_file: "plans/context/B050.md"\ntier: T0\nupdated: "2026-01-01"')
+    w('18', 'id: UPDF-MATCH-PRIO\nfamily: UPDF-MATCH\nlane: context\nstatus: pending\ntarget_file: "plans/context/units/unit-02/consolidation.json"\ntier: T3\nupdated: "2026-12-31"')
+    w('19', 'id: UPDF-FIX-U02-HELD\nfamily: UPDF\nlane: context\nstatus: pending\nwaiting_for: JSON-COMPARTMENTS\ntarget_file: "q"')
     allr = list(rows())
     by_id = {d['id']: d for d in allr}
+    cq = [d['id'] for d in claimable('context')]
+    ok_prio = (cq.index('UPDF-MATCH-PRIO') < cq.index('UPDF-FIX-U11-FRESH') < cq.index('GAP-B050-X')
+               and 'UPDF-FIX-U02-HELD' not in cq and unit_of(by_id['UPDF-MATCH-PRIO']) == '02'
+               and unit_of(by_id['UPDF-FIX-U11-FRESH']) == '11'
+               and [d['id'] for d in overflow()][0] == 'UPDF-MATCH-PRIO')
+    print('PDF-PRIORITY', 'PASS' if ok_prio else 'FAIL', cq)
     ok_stale = 'STALE?' in stale_flag(by_id['REVIEW-14'], allr) and stale_flag(by_id['UPDF-FIX-U99'], allr) == ''
     c = [d['id'] for d in claimable('context')]
+    c = [x for x in c if x in ('UPDF-FIX-U99', 'FIX-1')]
     ok = c == ['UPDF-FIX-U99', 'FIX-1'] or sorted(c) == ['FIX-1', 'UPDF-FIX-U99']
+    ok &= ok_prio
     ok &= sorted(d['id'] for d in claimable('noema')) == ['ASSET-X', 'GAPCLOSE-FWD9999-1213', 'GAPCLOSE-MAIN9999-1213', 'GAPCLOSE-XYZ-1213', 'REDTEAM-30', 'REVIEW-14', 'UPDF-APPLY-U04-B048', 'UPDF-FIX-U13', 'UPDF-VERIFY-U99']
     ok &= sorted(d['id'] for d in claimable('noema-forward')) == ['GAPCLOSE-FWD9999-1213', 'UPDF-FIX-U13']  # lane:noema UPDF; context UPDF-FIX-U99 not stolen
     ok &= sorted(d['id'] for d in claimable('noema-reviews')) == ['ASSET-X', 'REDTEAM-30', 'REVIEW-14', 'UPDF-VERIFY-U99']  # explicit wins; VERIFY subtype beats UPDF family
@@ -276,6 +312,12 @@ if __name__ == '__main__':
         print(lane_of(parse(a[1]))); sys.exit(0)
     lane = a[0].lower(); n = 10
     if '--n' in a: n = int(a[a.index('--n') + 1])
+    if lane == 'overflow':
+        q = overflow(); allr = list(rows())
+        print(f"# overflow (spare capacity): {len(q)} claimable (showing {min(n, len(q))})")
+        for d in q[:n]:
+            print(f"{os.path.basename(d['_path'])[:-3]:>8}  {d.get('tier','T?'):3} U{unit_of(d) or '--'} {d.get('id','?'):40} → {d.get('target_file','')[:60]}")
+        sys.exit(0)
     if lane not in LANES and not (lane.startswith('noema-') and lane[6:] in SUBLANES): print('unknown lane', lane, LANES, SUBLANES); sys.exit(2)
     q = claimable(lane); allr = list(rows())
     print(f"# lane {lane}: {len(q)} claimable (showing {min(n, len(q))})")

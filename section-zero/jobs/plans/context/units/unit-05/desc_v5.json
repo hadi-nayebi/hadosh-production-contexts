@@ -257,7 +257,7 @@
    "frame_t": 332.09,
    "frame": 9963,
    "audio_owed": true,
-   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v4work/scene_u05_v4.py, seeded data_u05_v4.json): same 3D arrows; a cream word tag (the photo's tag style) sits just past every arrowhead, placed from the data (thin leader line where tags crowd), so each boat word is readable at its arrow's tip.",
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json (v4 photo colour map kept)): same 3D arrows; a cream word tag (the photo's tag style) sits just past every arrowhead, placed from the data (thin leader line where tags crowd), so each boat word is readable at its arrow's tip.",
    "keepout": [],
    "img": "p08.jpg",
    "words": 10,
@@ -267,7 +267,7 @@
    "pad": 6,
    "free_below": null,
    "sens_thr": 12,
-   "source": "v4work/render/p08.png + overlay_u05_v4.py"
+   "source": "v5work/render/p08.png + overlay_u05_v5.py"
   },
   {
    "panel": 9,
@@ -287,7 +287,7 @@
    "frame_t": 335.81,
    "frame": 10074,
    "audio_owed": true,
-   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v4work/scene_u05_v4.py, seeded data_u05_v4.json): camera swings to a 3/4 view from the other side (no head points at the camera); three thin glowing axes (size, history, speed, handwritten labels) through the origin; tags dimmer; film style (dark void, glow), no wireframe boats, no dashed axes.",
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json (v4 photo colour map kept)): camera swings to a 3/4 view from the other side (no head points at the camera); three thin glowing axes (size, history, speed, handwritten labels) through the origin; tags dimmer; film style (dark void, glow), no wireframe boats, no dashed axes.",
    "keepout": [],
    "img": "p09.jpg",
    "words": 17,
@@ -298,7 +298,7 @@
    "free_order": true,
    "free_below": null,
    "sens_thr": 12,
-   "source": "v4work/render/p09.png + overlay_u05_v4.py"
+   "source": "v5work/render/p09.png + overlay_u05_v5.py"
   },
   {
    "panel": 10,

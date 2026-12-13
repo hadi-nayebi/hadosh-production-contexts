@@ -9173,3 +9173,16 @@ Stamp: Ravi applied through L-632, MANIFESTO-1800 18:08 EST.
 | Lane | Applied | When |
 |---|---|---|
 | Ravi | rows 1549/1550/GAPCLOSE-REV1748-1213/GAPCLOSE-LEARN1747-1213 settled done eff-yes, picture gaps left open | 18:08 EST |
+
+## Applied-by — Converge, L-627..L-634 (CONVERGE-1805-1213, 2026-12-13 18:12 EST)
+| Lesson | Converge applied | Time |
+|---|---|---|
+| L-627 order-of-operations-gate-in-code | applied: no scene-JSON write; B071 row3290 parked waiting_for JSON-COMPARTMENTS governing row B071.md:656 | 18:12 EST |
+| L-628 lane capacity counts own work | applied: row 23550 claimed_by: converge in fm, no other lane row flipped | 18:12 EST |
+| L-629 head-move-wipes-derived-cache | not relevant: Converge reads no derived cache/gates tile; HQ hash-union 1372+25=1397 from files | 18:12 EST |
+| L-630 stamp-token-check/report-metric-fm | applied: Check grep CONVERGE-1805-1213 run pre-commit, 1 each B004/B005/B006/B071; row fm target_file/report written | 18:12 EST |
+| L-631 binary-output-text-commit | not relevant: this run merges text beat rows only, no binary output claimed landed | 18:12 EST |
+| L-632 family-layer-map | applied: CONVERGE family is process, merged rows are context-layer beat files named apart in log | 18:12 EST |
+| L-633 nearest-plan-ready-gap-may-be-build-owed | applied: B004 asr-vs-level and B006 prediction-hold OPEN gaps left open, governing status only, no fake close | 18:12 EST |
+| L-634 queue-order-approval-nearness | not relevant: Converge queue is branch/HQ order, not unit-PDF queue; no UPDF row claimed | 18:12 EST |
+Stamp: Converge applied through L-634, CONVERGE-1805-1213 18:12 EST.

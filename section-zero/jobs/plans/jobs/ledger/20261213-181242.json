@@ -1,0 +1,116 @@
+[
+ {
+  "job_id": "REV-1743-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/REV-1743-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/GAPCLOSE-FWD1723-1213-R.md",
+   "jobs/ctx/REV-1743-1213.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REV-1743-1213.md": [
+    0,
+    310
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "reviews 5 verdicts stamp-token gate exit25 missing-report metric L-630",
+  "enqueued_at": 1797202404.3136003
+ },
+ {
+  "job_id": "UPDF-99-U02-1600",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-99-U02-1600.md",
+   "jobs/ctx/23350.md"
+  ],
+  "lines_added": 73,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-99-U02-1600.md": [
+    0,
+    4786
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 2 PDF v4 99.00 (sha 1698721b) fresh 25/25 after P23 re-check, Noema n-900 credited, live v97 clock; PDF binary not via text pusher",
+  "enqueued_at": 1797202905.3782332
+ },
+ {
+  "job_id": "TLDR-1805-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-NOCLIPS.md",
+   "context/reports/LAYER-B073-2.md",
+   "context/reports/TLDR-1805-1213.md",
+   "jobs/ctx/23510.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "AUDIO-NOCLIPS.md": [
+    0,
+    366
+   ],
+   "LAYER-B073-2.md": [
+    0,
+    350
+   ],
+   "TLDR-1805-1213.md": [
+    0,
+    451
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "re-own expired 11161/3302, settle AUDIO-NOCLIPS 19760",
+  "enqueued_at": 1797203278.2836373
+ },
+ {
+  "job_id": "SYNC-MERGE-1812",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10081.md",
+   "jobs/ctx/6997.md",
+   "jobs/ctx/6999.md",
+   "jobs/ctx/7000.md",
+   "jobs/ctx/7001.md",
+   "jobs/ctx/8924.md",
+   "jobs/ctx/9651.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 22,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1812",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "context/units/unit-05/consolidation_v5.json",
+   "context/units/unit-05/desc_v5.json",
+   "context/units/unit-05/v5work/render/p25.proj.json",
+   "context/units/unit-11/v2work/render/p15.proj.json",
+   "hq/LANES.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
