@@ -40,6 +40,7 @@ def spec(n):
         arr.append({'name': nm, 'dir': D[i], 'len': LEN[i], 'col': col, 'alpha': al, 'w': 0.03 if i in hi else 0.024, 'far_off': [float(JIT[i]) / 9, 0]})
     cam = dict(CAMJ)
     if n == 8: cam['loc'] = [6.217, -2.954, 1.042]   # camera orbits ~40 deg (az -30, el 10) so the three material sectors separate on screen (centres >=225 px apart, no arrow within 30 deg of the view ray)
+    if n == 7: cam['loc'] = [2.126, -5.819, -1.042]   # v2b: view from slightly below (az -80, el -10) so no head sits on another shaft (search: tips >=26 px apart, >=15 px off every shaft; was 4 px)
     if n == 2: cam['loc'] = list(np.array(cam['look']) + (np.array(cam['loc']) - np.array(cam['look'])) * 0.9)
     s = {'arrows': arr, 'cam': cam, 'samples': 16, 'bundle': list(F)}
     if n == 5: s['extra'] = [{'name': 'material', 'from': [0, 0, 0], 'to': list(np.array([-0.5, 0.25, 0.83]) * 1.75), 'col': (214, 240, 236), 'w': 0.032, 'head': 0.2}]

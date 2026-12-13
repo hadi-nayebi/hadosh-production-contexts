@@ -29,9 +29,9 @@ def homes(n):
         T = {k_: [(v[0] - x0) * k, (v[1] - y0) * k] for k_, v in T.items()}
     pc = Pic(base, n); O = T['_origin']
     if n in (1, 2):
-        cb = prop(pc, CABIN, T['timber cabin'], 92 if n == 1 else 104); mn = prop(pc, MANOR, T['stone manor'], 92 if n == 1 else 104)
+        cb = prop(pc, CABIN, T['timber cabin'], 92 if n == 1 else 104); mn = prop(pc, MANOR, T['stone manor'], 92 if n == 1 else 104, side=-1)   # v2b: manor prop left of its tip, so it never covers the timber lodge head
         cap(pc, (cb[0] + cb[2] + 10, cb[1] + cb[3] / 2 - 12), 'timber cabin', 21, anchor='lm'); cap(pc, (cb[0] + cb[2] + 10, cb[1] + cb[3] / 2 + 14), '48 sq m, 75 yr', 19, anchor='lm')
-        cap(pc, (mn[0] + mn[2] + 10, mn[1] + mn[3] / 2 - 12), 'stone manor', 21, anchor='lm'); cap(pc, (mn[0] + mn[2] + 10, mn[1] + mn[3] / 2 + 14), '284 sq m, 135 yr', 19, anchor='lm')
+        cap(pc, (mn[0] - 10, mn[1] + mn[3] / 2 - 12), 'stone manor', 21, anchor='rm'); cap(pc, (mn[0] - 10, mn[1] + mn[3] / 2 + 14), '284 sq m, 135 yr', 19, anchor='rm')
         if n == 1: cap(pc, (O[0] - 190, O[1] - 46), 'house', 30, col=(246, 207, 117), font=F_B)
         if n == 2:   # v2d: floor area = how far a home leans from plain 'house' (theta), age = which way round it turns (phi); words beside the halo, no axis lines
             cap(pc, (O[0] - 40, O[1] + 70), 'floor area: how far it leans', 23, col=(226, 224, 232), anchor='rm')
@@ -63,7 +63,7 @@ def b064(n):   # P9-P15: shared-origin 3D view; labels only (no haze, no planes)
     for w, col in GLOB.items():
         t = np.array(T[w])
         if w == 'house': t = O + (t - O) * 0.62; off = (-80, 0)   # beside the shaft, clear of the material steps at the tip
-        else: off = {'houseboat': (110, -10), 'boatness': (40, 58)}[w]
+        else: off = {'houseboat': (110, -10), 'boatness': (40, 58) if n != 14 else (-150, 52)}[w]   # v2b: P14 boatness label left, clear of the transport step
         cap(pc, (min(max(t[0] + off[0], 80), 1200), min(max(t[1] + off[1], 30), 690)), w, 30, col=(236, 236, 240), font=F_B)
     for st, col in STEPC.items():
         if st in T and not (n == 11 and st in ('wood', 'brick', 'stone')):   # P11: materials labelled once, at the origin copies
@@ -82,7 +82,7 @@ SHOWF = {16: (), 17: ('nature',), 18: ('nature', 'things people make', 'how we d
 def concept(n):
     base, T = load(n); pc = Pic(base, n); O = np.array(T['_origin']); D13 = NV0.D13
     for name in D13:
-        t = np.array(T[name]); d = t - O; d = d / (np.linalg.norm(d) + 1e-6); p = t + d * np.array([44, 24])
+        t = np.array(T[name]); d = t - O; d = d / (np.linalg.norm(d) + 1e-6); p = t + d * np.array([44, 24]) * (1.7 if name in ('floor area', 'speed') else 1.0)   # v2b: long labels clear their own heads
         cap(pc, (min(max(p[0], 60), 1220), min(max(p[1], 24), 700)), name, 22, col=D13[name][0])
     for fname, mem, col in FAMS:
         if fname in SHOWF[n]:

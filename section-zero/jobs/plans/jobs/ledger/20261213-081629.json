@@ -1,0 +1,48 @@
+[
+ {
+  "job_id": "SYNC-MERGE-0816",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/12764.md",
+   "jobs/ctx/13008.md",
+   "jobs/ctx/13018.md",
+   "jobs/ctx/13033.md",
+   "jobs/ctx/13302.md",
+   "jobs/ctx/13312.md",
+   "jobs/ctx/13376.md",
+   "jobs/ctx/13416.md",
+   "jobs/ctx/3268.md",
+   "jobs/ctx/5778.md",
+   "jobs/ctx/6064.md",
+   "jobs/ctx/7019.md"
+  ],
+  "lines_added": 174,
+  "lines_removed": 40,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 13 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0816",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/render/p13.proj.json",
+   "context/units/unit-07/compose_u07_v2.py",
+   "context/units/unit-07/spec_concept_u07_v2.py",
+   "context/units/unit-07/spec_u07_v2.py",
+   "context/units/unit-13/panels_v1.json",
+   "context/units/unit-13/v1work/render/p15.proj.json",
+   "context/units/unit-14/v1work/panels_u14.py"
+  ],
+  "lines_added": 23,
+  "lines_removed": 20,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

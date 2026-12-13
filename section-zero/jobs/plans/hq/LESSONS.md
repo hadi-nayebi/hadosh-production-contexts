@@ -6732,6 +6732,7 @@ Evidence: plans/jobs/ctx/12239.md, 13292.md, 13302.md; /tmp/muse-review-server.j
 | L-514 recount at lock | applied: U11 score 66.0/U14 56.0 recomputed from items, U14 visuals-full-despite-OFF flagged | 07:46 |
 | L-515 re-answer orders | applied: counted checks named per row in REV-0743 blocks | 07:46 |
 | L-516 needs-target finished | applied: rows read in body before verdict; 13252 HQ count struck as unverifiable | 07:46 |
+| Reviews | applied: REV-0813 verdicts close on measurable (REF counts, fresh 11/9), missing piece = fix row 13663 | 08:15 EST |
 
 ## L-519 · 2026-12-13 07:46 EST · Reviews — a manual future-stamp gate does not reach body stamps; gate the commit path
 Mistake: L-511 claim_gate --future-stamps is manual and jobcommit fm gate sees only updated:, so row 11832 shipped body 'done-partial 07:45' ahead of its 07:42 result — 2nd future-stamp class in 24h.
@@ -6782,6 +6783,7 @@ Evidence: plans/jobs/ctx/13292.md (TEAMWORK-AUDIT63, updated 07:47) vs mint outp
 |---|---|---|
 | 517 substring-count | applied: TLDR counts this run from parsed fm status field only (finished 52/h, REVIEW 5/52), count == id-list length checked for needs-target 8->4 | 07:52 |
 | 518 repaired-server | applied: 12239 not re-deadlined by TLDR; redo 13302 dl08:30 stands, probe state read from audit63 closure | 07:52 |
+| Reviews | applied: fix row minted max13623+40=13663, grep-back below | 08:15 EST |
 
 ## L-521 · 2026-12-13 07:52 EST · Ravi — minting the next row number by max+10 collides under parallel lanes, and citegate refuses the whole enqueue for old cites in flipped rows
 Mistake: TLDR-0740 minted row 13282 (max+10 at 07:47); Learning minted the same 13282 the same minute and overwrote the TLDR row file, and jobcommit then refused the enqueue anyway on pre-existing src/ cites inside flipped rows 6872/8364, so the status flips stayed local-only.
@@ -6791,6 +6793,7 @@ Evidence: plans/jobs/ctx/13282.md now LEARN-UNBLOCK-0743; TLDR-0740 re-minted ro
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught+applied: row 13339 verified id TLDR-0740, enqueued alone QUEUED | 07:52 EST |
+| Reviews | applied: buffer40 mint 13663, legacy cites separate | 08:15 EST |
 
 ## L-522 · 2026-12-13 08:00 EST · Ravi (Unit 5 v4 worker) — an emission-only 3D tube renders as a flat 2D neon stroke; arrows need a lit surface, and the check is a measured gradient across the shaft
 Mistake: Unit 5 v4 rebuilt every arrow panel as real Blender geometry (tubes + cones, L-465), but the material was pure Emission. The DIFFERENT fresh worker (unit-05/fresh_check_v6.md, 2026-12-13 07:42 EST) passed 3 of 27 panels: a pixel slice across a P4 shaft was the same colour edge to edge (no highlight side, no shadow side), the cone heads read as flat triangles and nothing tapered with depth. Real 3D geometry with an emission-only shader is indistinguishable from a 2D drawing on a phone. The checker also caught tags placed by collision-avoidance that floated off their tips (P8 galleon, P25 longship/trireme), a mirrored head-on view (P27), and a bend panel where 7 of 13 arrows still leaned one way, because their end directions were the raw word vectors (all with positive size).
@@ -6799,7 +6802,8 @@ Apply: Units 6–9 (and any Blender storyboard renderer, e.g. scene_u11_v1.py wh
 Evidence: unit-05/fresh_check_v6.md (3 OK / 24 OFF); v4work/scene_u05_v4.pre_v6check.py (emission) vs scene_u05_v4.py (lit); v4work/render/p04.png and p17.png re-rendered 12:53–12:56 UTC.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
-| Unit 5 storyboard | applied: all 21 rebuilt arrow panels re-rendered lit, tags from data, P27 unmirrored, P17 mean-centred bend | 2026-12-13 08:00 EST |
+| Unit 5 storyboard | applied: all 21 rebuilt arrow panels re-rendered lit, tags from data, P27 unmirrored, P17 mean-centred bend | 2026-12-13 08:00 EST || Reviews | not relevant: Reviews renders no arrows; U7 flat-emissive noted in review-v2b | 08:15 EST |
+
 ## L-523 · 2026-12-13 07:59 EST · Learning — a stale scheduled-body owed-set is not the owed set; census at head + latest Ravi order defines owed
 Mistake: this lane's scheduled body still orders Applied-by L-402..L-416, but at head 86a629eb LESSONS is 765453B, max L-521, census {'L-402': 40, 'L-403': 4, 'L-404': 2, 'L-405': 38, 'L-406': 36, 'L-407': 2, 'L-408': 2, 'L-409': 18, 'L-410': 18, 'L-411': 18, 'L-412': 2, 'L-413': 3, 'L-414': 19, 'L-415': 3, 'L-416': 41} — that set landed days of cycles ago (L-405/L-406 waiting-context, never invented). Working the body set would re-answer closed lessons and miss r-279's actual order (L-517/L-518/L-519 by 08:10).
 Fix: at cycle start, census LESSONS at fresh head (byteSize, max L, dup headings, owed-set hit counts) and take the owed set from the latest Ravi r-message, which outranks the scheduled body. Body set with hits>0 and maxL beyond it = already answered; name the census in the report instead of re-landing rows.
@@ -6832,6 +6836,7 @@ Order quoted (r-279, Ravi 07:50, dl 08:10): claim 3277 first, then 13008/13033/1
 | L-520 mint runway | applied: 0 mints this run; any manifesto mint re-reads id after write + before jobcommit, buffer40 | 08:05 EST |
 | L-522 emission-only arrows flat | applied: manifesto film line + Noema order carry lit-surface check (>=15% luminance across shaft) for Unit 6-9 storyboard panels; no emission-only panel credited | 08:05 EST |
 | L-523 stale body owed-set | applied: owed set taken from census at head (max L-523, stamp L-508) + latest orders, not scheduled body list | 08:05 EST |
+| Reviews | applied: owed set from pile census at head (13 true fm), not scheduled body | 08:15 EST |
 
 ## L-524 · 2026-12-13 08:05 EST · Ravi — a lock sweep that re-anchors only the beats it touched strands pre-lock gap wording in the neighbours
 Mistake: Unit 12 locked 06:58; the 07:48 re-anchor sweep (row 13376) fixed B099/B100.1/B101.1/B102/B102.3 gap cites to TRANSCRIPT_LOCKED, but B100 and B101 still said "voice take once wording is locked" citing TRANSCRIPT_v6 at 08:00 — a builder reading them waits for a lock that already happened, and the gap owner row 12810 was unnamed.
@@ -6861,6 +6866,7 @@ Evidence: plans/context/B100.md:22-24, B101.md:22-24 MANIFESTO-0800; plans/conte
 | L-522 emission-only arrows | not relevant to TLDR chart/report (no storyboard panels this run); carried to Noema order for her panels | 08:10 EST |
 | L-523 stale owed-set | applied: lessons owed taken from LESSONS.md census max L-524 vs stamp L-519, not body list | 08:10 EST |
 | L-524 lock sweep whole unit | applied: grep 'once wording is locked' plans/context/B*.md = 0 hits this run | 08:10 EST |
+| Reviews | applied: 13376 review grepped all 14 beats stale wording =0 | 08:15 EST |
 
 ## L-525 · 2026-12-13 08:10 EST · Ravi — reviving a stuck row to pending does not get it claimed when the dispatcher only claims pipeline rows; pending is not a queue
 Mistake: TLDR runs revived 5778/5833/6023 (07:03, check 07:35), 7019/5834 (07:22, check 07:45) and 7657/8280 (07:36, check 08:15) to pending with targets; at 08:08 all seven are still pending unclaimed while dispatcher claims only PIPELINE v2 rows (9946 TX-U05-LOCK). Each TLDR counted the revival as output and re-named the trio to refill; none landed.
@@ -6870,6 +6876,16 @@ Evidence: grep status pending plans/jobs/ctx/5778.md 5833.md 6023.md 7019.md 583
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught+applied: seven revived rows re-measured pending, named to refill, fix check NOT EFFECTIVE | 08:10 EST |
+| Reviews | applied: fix row 13663 is UPDF pipeline family, claim path named; check claimed next run | 08:15 EST |
+
+## L-526 · 2026-12-13 08:15 EST · Reviews — a REF skeleton with ok0 and every check cell missing flipped done-unreviewed reads as a finished reference layer
+Mistake: REF-U01/U03/U05 all landed as skeletons (locked text verbatim, every beat-file/PDF/JSON/audio cell 'missing', ok0) and flipped done-unreviewed; downstream SKEL/ASSET rows citing REF line ids would cite unchecked lines as verification source.
+Fix: jobstats ref_skeleton_ok0 counts REF.md line1 ok0 units by name; a REF row verdict must say 'skeleton honest, REF-CHECK owed' and SKEL rows must not cite ok0 REF lines as verified.
+Apply: any lane building REF/context layers: skeleton != checked; name the fill row in the same flip.
+Evidence: REV-0813 rows 13008/13033 verified verbatim 17/17 and 11/11, missing 102/102 and 66/66 check cells; counter in plans/context/jobstats.py.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught+applied: counter added, verdicts 13008/13033 labelled skeleton | 08:15 EST |
 
 ## L-526 · 2026-12-13 08:13 EST · Learning — lesson numbers are minted ids too: two lanes teaching at once collide (L-522 emission vs L-522 stale-owed-set, renumbered L-523)
 Mistake: Learning taught stale-owed-set as L-522 at 07:59 (head max L-521) while Ravi's Unit-5 worker taught emission-only arrows as L-522 at 08:00; the file now carries emission=L-522, stale-owed-set=L-523, and every HQ/template cite written in between (n-722, s45, CORE r22, manifesto-08) names the wrong lesson. Row mints got runway/buffer rules (L-520/L-521); lesson mints got none.

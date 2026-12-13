@@ -20,12 +20,13 @@ KEEP = {1: [(0.58, 0.30, 0.86, 0.62)], 2: [(0.48, 0.10, 0.92, 0.62)], 3: [(0.84,
 BAND = {9: 0.34, 10: 0.34, 11: 0.34, 12: 0.34}
 LAB = {8: [('transformers', 0.33, 0.85, 74)]}   # moved off the '1, 2, 3...' prop (grounded 0.44-0.62 x, 0.57-0.62 y) to clear table (fresh check P8)
 # tray box (u0, v0, u1, v1) from visual grounding of the empty-tray edits; arrows render/tray_arrows.png composited with origin at the near-left corner
-TRAY = {4: (0.378, 0.404, 0.648, 0.637), 13: (0.429, 0.690, 0.589, 0.814)}
-def tray_arrows(img, box):
-    a = Image.open(os.path.join(H, 'render', 'tray_arrows.png')).convert('RGBA'); a = a.crop(a.split()[3].getbbox())
-    u0, v0, u1, v1 = box; tw = (u1 - u0) * W * 0.95; sc = tw / a.width; a = a.resize((int(a.width * sc), int(a.height * sc)), Image.LANCZOS)
-    x = int(u0 * W + (u1 - u0) * W * 0.06); y = int(v1 * HH - (v1 - v0) * HH * 0.18 - a.height)
-    img.paste(a, (x, y), a)
+# arrows: render/tray_pNN.png (ortho, 256 px/unit, origin at render centre 512,512, vectors from grounded tray corners);
+# pasted 1:1 so the origin lands on the tray's front-left corner (grounded, px in 2048x1152), nudged 1.5% inward.
+TRAY = {4: ('tray_p04.png', (780, 722), (466.7, -83.2), (8.8, -163.5)), 13: ('tray_p13.png', (920, 896), (214.9, 4.0), (-1.8, -54.5))}
+def tray_arrows(img, t):
+    f, (ox, oy), xv, yv = t; a = Image.open(os.path.join(H, 'render', f)).convert('RGBA')
+    ox += 0.03 * (xv[0] + yv[0]); oy += 0.03 * (xv[1] + yv[1])
+    img.paste(a, (int(round(ox - 512)), int(round(oy - 512))), a)
 def label(img, text, u, v, size):
     d = ImageDraw.Draw(img); f = ImageFont.truetype(HAND, size); tw = d.textlength(text, font=f); x, y = u * W - tw / 2, v * HH - size / 2
     d.text((x, y), text, font=f, fill=(255, 241, 194), stroke_width=max(2, size // 14), stroke_fill=(40, 26, 12))

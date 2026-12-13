@@ -7,9 +7,10 @@ import json, math, numpy as np, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from newvis_u07 import D13
 rng = np.random.default_rng(67); DEPTH = {k: float(v) for k, v in zip(D13, rng.uniform(-1.0, 1.0, len(D13)))}   # seed 67 + camera chosen by search over P16-P20 layouts: no direction within 35 deg of the view ray, tips >= 87 px apart
+DEPTH['speed'] = -0.75; LMUL = {'speed': 1.3}   # v2b fresh check: speed head hid behind age at depth 0.63; re-aimed by search (head >=52 px clear of every other tip and shaft in P16-P20)
 CAM = {'loc': [-1.006, -5.708, 1.553], 'look': [0.0, 0.0, 0.0], 'lens': 34}   # az -100, el 15, dist 6
 def d3(name, lay):
-    c, a0, a1, L = D13[name]; a = math.radians(a1 if lay else a0); v = np.array([math.cos(a), DEPTH[name], math.sin(a)]); return list(v / np.linalg.norm(v)), L / 215 * 1.45
+    c, a0, a1, L = D13[name]; a = math.radians(a1 if lay else a0); v = np.array([math.cos(a), DEPTH[name], math.sin(a)]); return list(v / np.linalg.norm(v)), L / 215 * 1.45 * LMUL.get(name, 1.0)
 def spec(n, moved=(), new=(), ghosts=False):
     arr = []
     for name in D13:
