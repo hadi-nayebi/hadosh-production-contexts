@@ -1,0 +1,401 @@
+{
+ "_readme": [
+  "b072-075a: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
+  "SKEL-FIX-B073 (row 5326, 2026-12-12): B073 new Ravi take 6.1075 s (5.31 syl/s); B072->B073 speech gap 1.004 -> 0.650 s; B074/B075/B075a re-timed inside the fragment with equal speech gaps 0.596297 s up to the unchanged B076 onset 488.3675; fragment end 487.937 unchanged, no cross-fragment re-pin.",
+  "SKEL-FIX-B074 (row 5327, 2026-12-12): B074 new Ravi take 5.061708 s (5.15 syl/s, was 5.42); B073->B074 speech gap 0.596 -> 0.650 s, B074->B075 0.596 -> 0.640 s; B074 start 473.089443 -> 473.313354; B074 end, B075+ and fragment end unchanged, no cross-fragment re-pin.",
+  "SKEL-FIX-B075a (row 5328, 2026-12-12): B075a new Ravi take 5.063000 s (5.13 syl/s, was 5.72 at -35 dB; REALCHECK gap 0.865 already 0.596 after row 5326); B075->B075a and B075a->B076 speech gaps 0.596/0.596 -> 0.289/0.289 s balanced between fixed neighbours (0.650 each needs B076+ chain shift, separate job); B075a start 483.77662 -> 483.544693; B075a end, B076+ and fragment end unchanged, no cross-fragment re-pin.",
+  "ATOM-GAP-B071-B072 (row 6200, 2026-12-12): B071->B072 speech gap 4.314 s -> 0.650 s (-35 dB d=0.05, both voice modes; not a unit boundary: unit-12 = B071-B075a in plans/context/UNITS.md, cap 1.2 s). Silence was not intentional: staging B071/B072 are skeleton caption cards on black (no camera move, no hold, no music feature), and the cut's own B071->B072 gap is 1.02 s (plans/context/B071.md AUDIO/handoff_out); the 4.3 s came from B071's beat window outliving its re-timed take. Removed 3.664 s of film [454.660, 458.324) after the voice-b071 clip end (454.653) with time_insert.py --at 454.66 --delta -3.664; B072 and everything after moved -3.664 together (fragments, alts fork/rejoin, units, beats, captions = voice start - 2.133333, music re-filled by music_fill --write, duration); takes and wording untouched, never time-stretched.",
+  "LAYER-B072-2 (row 3296, 2026-12-12): B072 main-assets layer, labels only: new void label plaques assets/computer/labels/void-house.png + void-boatness.png (cap 36 px at 720p) placed as label-house-b072 / label-boatness-b072, keyed to the Ravi take words. Shafts, house arrow, boat rays, origin and leaders NOT placed here: decided owner-fragment build spec (b061-065/b046-050, B072.md:177-178, GAPCLOSE-B080-B072-1013), B072 consumes those ids when they land.",
+  "TX-U07-LOCK (row 10628, 2026-12-13): Unit 7 LOCKED transcript (Hadi 2026-12-13 01:00, plans/context/units/unit-07/TRANSCRIPT_LOCKED.md) applied: beats in locked flipped order B066 B067 B068 B068.1 B071 B076 B073 B075.1 B072 B078 B081 B082 B079, then retained Unit 8 beats B079.1 B080 B082.1 B082.2 B082.4; B074/B075/B077/B082.3 retired from the runtime (B069/B070 already absent); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture nodes shifted with their beat (not stretched), picture rework is later LAYER jobs."
+ ],
+ "beats": [
+  {
+   "id": "B076",
+   "unit": "U05",
+   "start": 532.983356,
+   "end": 541.667023,
+   "arc": "ARC-9",
+   "written": {
+    "narration": "But the differences we saw up close don't vanish. Each material leaves a small step of its own: a direction for wood, for brick, for stone."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b076",
+      "why": "skeleton caption card on black (placeholder)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B076",
+    "context": "plans/context/B076.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B076-1..5 (background/space, main assets, camera, pulses, pace check)"
+   }
+  },
+  {
+   "id": "B073",
+   "unit": "U05",
+   "start": 541.667023,
+   "end": 550.560231,
+   "arc": "ARC-9",
+   "written": {
+    "narration": "The boat map left steps too. The houseboat's step pointed toward house. The cutter's points toward patrol, and the others toward sport and transport."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b073",
+      "why": "skeleton caption card on black (placeholder)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B073",
+    "context": "plans/context/B073.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B073-1..5 (background/space, main assets, camera, pulses, pace check)"
+   }
+  },
+  {
+   "id": "B075.1",
+   "unit": "U05",
+   "start": 550.560231,
+   "end": 555.162439,
+   "arc": "ARC-9",
+   "written": {
+    "narration": "So inside one category, smaller directions sort things into kinds."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b075.1",
+      "why": "skeleton caption card on black (placeholder)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B075a",
+    "context": "plans/context/B075a.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B075a-1..5 (background/space, main assets, camera, pulses, pace check)"
+   }
+  },
+  {
+   "id": "B072",
+   "unit": "U05",
+   "start": 555.162439,
+   "end": 558.490897,
+   "arc": "ARC-9",
+   "written": {
+    "narration": "From here, boats and houses trace back to one origin."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b072",
+      "why": "skeleton caption card on black (placeholder)"
+     },
+     {
+      "layer": "label-house-b072",
+      "why": "names the house direction (ARC-9 house tour), legible cap 36 px"
+     },
+     {
+      "layer": "label-boatness-b072",
+      "why": "names the boats' mean direction at 'boats', held into B073 (decided bridge)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B072",
+    "context": "plans/context/B072.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B072-1..5 (background/space, main assets, camera, pulses, pace check)"
+   }
+  }
+ ],
+ "nodes": {
+  "film": [
+   {
+    "id": "skel-black-b072-075a",
+    "type": "image",
+    "asset": "computer-void",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     525.250023,
+     550.757564
+    ],
+    "why": "LAYER-B073-1 row 3301 main1005: stage-4 inside-computer void (assets/computer/void.png raw ungraded, corner RGB(2,6,8) vs cut B073 corner (0,2,4) B073.md asset.void_background) replaces skeleton black over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats; shared void for B072-B076 fragment, no tray/room/lighting. TX-U07-LOCK row 10628 window unchanged."
+   },
+   {
+    "id": "skel-cap-b076",
+    "type": "image",
+    "asset": "skel-cap-b076",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     525.500023,
+     534.18369
+    ],
+    "why": "skeleton caption card B076 = locked Unit 7 words (TX-U07-LOCK row 10628)"
+   },
+   {
+    "id": "skel-cap-b073",
+    "type": "image",
+    "asset": "skel-cap-b073",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     534.18369,
+     543.076898
+    ],
+    "why": "skeleton caption card B073 = locked Unit 7 words (TX-U07-LOCK row 10628)"
+   },
+   {
+    "id": "skel-cap-b075.1",
+    "type": "image",
+    "asset": "skel-cap-b075.1",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     543.076898,
+     547.679106
+    ],
+    "why": "skeleton caption card B075.1 = locked Unit 7 words (TX-U07-LOCK row 10628)"
+   },
+   {
+    "id": "label-house-b072",
+    "type": "image",
+    "asset": "label-void-house",
+    "box": [
+     230,
+     45,
+     177,
+     95
+    ],
+    "time": [
+     548.337439,
+     557.654293
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       548.337439,
+       0
+      ],
+      [
+       548.637439,
+       1,
+       "ease"
+      ],
+      [
+       557.254293,
+       1
+      ],
+      [
+       557.654293,
+       0,
+       "ease"
+      ]
+     ]
+    },
+    "why": "LAYER-B072-2 (row 3296): 'house' label, v1.1a void style #F2EEF6 NotoSans-Bold cap 36 px at 1280x720 (>=34 target; cut ~15 px = BREACH, B072.md:80, LEGIBILITY.md:10). Position = cut 466.0/467.6 glyph left x 247 (B072.md:590 asset.label_house), baseline lowered 99->112 to clear the skeleton header. In 0.30 s ending film 455.90 = up before 'homes' (cut shows it at 462.0, B072.md:72) and >=0.5 s before the homes pulse (DENSITY.md:9); held with boatness across the B072->B073 join (handoff: labels up at 469.0, B072.md:122) and out with it (no re-entry). No leader yet: v1.1a leader must touch a tip and no house arrow exists in staging (owner b061-065 build spec, B072.md:177/:624) - leader lands with that node. Node time = film - 2.133333."
+   },
+   {
+    "id": "label-boatness-b072",
+    "type": "image",
+    "asset": "label-void-boatness",
+    "box": [
+     947,
+     581,
+     253,
+     95
+    ],
+    "time": [
+     554.379106,
+     557.654293
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       554.379106,
+       0
+      ],
+      [
+       554.679106,
+       1,
+       "ease"
+      ],
+      [
+       557.254293,
+       1
+      ],
+      [
+       557.654293,
+       0,
+       "ease"
+      ]
+     ]
+    },
+    "why": "LAYER-B072-2 (row 3296): 'boatness' label, v1.1a void style cap 36 px (cut ~15 px BREACH, B072.md:80). Position = cut 467.6 glyph left x 964, baseline 648 (bottom-right, B072.md:77, frame review-cut-2e35928.mp4@467.6). Decided hold-extended cue (GAPCLOSE-B072-0850 row 6584, B072.md:221): in ~cut 467.0 = Ravi 'boats.' onset +0.06 s (film 461.64), held through the B072->B073 gap, out by cut 471.0 = Ravi B073 'cutter' onset (film 464.92), no re-entry; code exit q38.70-39.16 rejected. No leader: no boat mean (avg-b062) in staging yet (owner fragment). Node time = film - 2.133333."
+   },
+   {
+    "id": "skel-cap-b072",
+    "type": "image",
+    "asset": "skel-cap-b072",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     547.679106,
+     551.007564
+    ],
+    "why": "skeleton caption card B072 = locked Unit 7 words (TX-U07-LOCK row 10628)"
+   }
+  ]
+ },
+ "assets": {
+  "computer-void": {
+   "src": "assets/computer/void.png",
+   "note": "LAYER-B073-1 row 3301 main1005: stage-4 computer void background, raw ungraded (no b056 grade offsets), replaces skel-black for B072-B076 fragment"
+  },
+  "ravi-b076": {
+   "src": "assets/audio/voice/placeholder-ravi/B076_ravi.wav",
+   "sha256": "b7aea8abaa6dc1806ff0db38514e875081435c1f1761e0aeb727027a6e4b3153",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B076: \"But the differences we saw up close don't vanish. Each material leaves a small step of its own: a direction for wood, for brick, for stone.\" 8.233667 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 108, not time-stretched, 35 syl pace 5.15 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b076": {
+   "src": "assets/skeleton/captions/B076.png",
+   "sha256": "4591a1f6d8d0409059092cb6a58a0b9a20fe286f12aca012e04692dcff1030ed",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U07-LOCK row 10628 locked words"
+  },
+  "ravi-b073": {
+   "src": "assets/audio/voice/placeholder-ravi/B073_ravi.wav",
+   "sha256": "09eb80a1f080a614c5f99e2bc4c4c0f44c5b091c3b135faf904761e828c52ae5",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B073: \"The boat map left steps too. The houseboat's step pointed toward house. The cutter's points toward patrol, and the others toward sport and transport.\" 8.443208 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 112g, not time-stretched, 32 syl pace 4.811 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b073": {
+   "src": "assets/skeleton/captions/B073.png",
+   "sha256": "00ce49dbc3e9452a08e18238a9f7225ecd2c102d8ec0b0960d9b421ade819bfc",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U07-LOCK row 10628 locked words"
+  },
+  "ravi-b075.1": {
+   "src": "assets/audio/voice/placeholder-ravi/B075.1_ravi.wav",
+   "sha256": "a577e2f6136fe565dc576d0c7e4a0e6ce88ce21ac1d1271378ccc1e1e3c7b3d1",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B075.1: \"So inside one category, smaller directions sort things into kinds.\" 4.152208 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 132, not time-stretched, 18 syl pace 5.093 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b075.1": {
+   "src": "assets/skeleton/captions/B075.1.png",
+   "sha256": "20726d46bcc2509d469269bcc95de5977ba7222dcd04255a7f077c11fad2fc40",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U07-LOCK row 10628 locked words"
+  },
+  "ravi-b072": {
+   "src": "assets/audio/voice/placeholder-ravi/B072_ravi.wav",
+   "sha256": "ab660a7a7d22eea46c99013f792ada503d981b4166a86d1682863e743220dd6a",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B072: \"From here, boats and houses trace back to one origin.\" 2.878458 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 143b, not time-stretched, 13 syl pace 5.056 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b072": {
+   "src": "assets/skeleton/captions/B072.png",
+   "sha256": "4616088c428fead6b432d910bab1d70539aefcfef734a2290c0f431d0000bbc8",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U07-LOCK row 10628 locked words"
+  },
+  "label-void-house": {
+   "src": "assets/computer/labels/void-house.png",
+   "sha256": "54abf171ad7ceef546a3b61794768d86dda2900a14bedf9ff0f9922db7b7ae8d",
+   "note": "LAYER-B072-2: 'house' void label plaque, STANDARDS v1.1a (#F2EEF6 NotoSans-Bold 50 px, cap H 36 px, 0.35-cap padding, no plate: clear void). Plan id J-void-house (plans/B071-075.md:115)."
+  },
+  "label-void-boatness": {
+   "src": "assets/computer/labels/void-boatness.png",
+   "sha256": "de4f9251005e0afb2712abcafc69df2bdc9f4ab9cdd6b88d3265e348e44c41db",
+   "note": "LAYER-B072-2: 'boatness' void label plaque, same v1.1a style as label-void-house."
+  }
+ },
+ "audio_runs": {
+  "audio-skel-b072-075a": [
+   {
+    "id": "voice-b076",
+    "asset": "ravi-b076",
+    "time": [
+     533.233356,
+     541.467023
+    ],
+    "gain": 0.891,
+    "why": "B076 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 108, 35 syl pace 5.15 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b076",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b073",
+    "asset": "ravi-b073",
+    "time": [
+     541.917023,
+     550.360231
+    ],
+    "gain": 0.891,
+    "why": "B073 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 112g, 32 syl pace 4.811 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b073",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b075.1",
+    "asset": "ravi-b075.1",
+    "time": [
+     550.810231,
+     554.962439
+    ],
+    "gain": 0.891,
+    "why": "B075.1 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 132, 18 syl pace 5.093 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b075.1",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b072",
+    "asset": "ravi-b072",
+    "time": [
+     555.412439,
+     558.290897
+    ],
+    "gain": 0.891,
+    "why": "B072 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 143b, 13 syl pace 5.056 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b072",
+     "previous": null
+    }
+   }
+  ]
+ }
+}
