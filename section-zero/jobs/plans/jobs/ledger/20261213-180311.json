@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "READER-CAP-ATTRIB",
+  "author": "ravi",
+  "files": [
+   "context/reports/READER-CAP-ATTRIB.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "READER-CAP-ATTRIB.md": [
+    0,
+    284
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: 5777 cap refusal lane+expiry, lane attribution, self-test"
+  ],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "lessons L-620..626 applied + dup L-624 renumbered L-626 + citegate alias fix",
+  "enqueued_at": 1797200470.717616
+ },
+ {
+  "job_id": "NS-ENGINE-EPISODE",
+  "author": "ravi",
+  "files": [
+   "context/reports/NS-ENGINE-EPISODE.md"
+  ],
+  "lines_added": 163,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "NS-ENGINE-EPISODE.md": [
+    0,
+    35622
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "engine vs episode inventory tools63/compiler6/ctx61",
+  "enqueued_at": 1797202565.378405
+ },
+ {
+  "job_id": "SYNC-MERGE-1802",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12880.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1803",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-11/v2work/render/p13.proj.json"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
