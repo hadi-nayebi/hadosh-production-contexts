@@ -1,0 +1,108 @@
+[
+ {
+  "job_id": "REF-U04-RECOUNT-1513",
+  "author": "ravi",
+  "files": [
+   "context/B043.md",
+   "context/reports/REF-U04-RECOUNT-1513.md",
+   "jobs/ctx/20127.md",
+   "jobs/ctx/20308.md",
+   "jobs/ctx/20355.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B043.md": [
+    77887,
+    78516
+   ],
+   "REF-U04-RECOUNT-1513.md": [
+    0,
+    1488
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REF-U04 recount 78 cells ok41/mismatch20/missing17, caption/arrow owner rows, PROPOSED B043",
+  "enqueued_at": 1797193421.319393
+ },
+ {
+  "job_id": "AUDIO-U04-PAUSE",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-U04-PAUSE.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "AUDIO-U04-PAUSE.md": [
+    0,
+    452
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 04 pause tuning done-unreviewed: B041 hold restored 0.321->1.20, B043/B046/B047 gaps to 0.45 standard, spool 1797193382415-19153, validator 0 errors",
+  "enqueued_at": 1797193467.1029696
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-152641.json"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 0eb0184 ledger (2 jobs)",
+  "enqueued_at": 1797193601.123568
+ },
+ {
+  "job_id": "CTXREV-1513-1213",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "context/reports/CTXREV-1513-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/20000.md"
+  ],
+  "lines_added": 104,
+  "lines_removed": 46,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    32404,
+    33139
+   ],
+   "CTXREV-1513-1213.md": [
+    0,
+    467
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "CTXREV-1513 REF-U04 41/20/17 of78, gaps6 closed B107, reviews5 yes, stale-owner gate L-608",
+  "enqueued_at": 1797193603.9963713
+ },
+ {
+  "job_id": "SYNC-MERGE-1527",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19193.md",
+   "jobs/ctx/20395.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]

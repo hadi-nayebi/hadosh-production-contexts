@@ -8608,3 +8608,35 @@ Evidence: stage_writer pid30684 started 13:26, put_back fix file mtime 15:01 row
 | L-604 grep-decided-before-naming-owed | applied slug-qualified: same basis, blocker lines name rows/files only | 15:21 EST |
 | L-605 third-reown-is-escalation | not relevant: Learning re-owned no expired row this run; pusher REFUSED list named in HQ, not re-dated by Learning | 15:21 EST |
 | L-606 fix-in-file-not-in-process | applied: no loop script fixed; pusher_supervise.sh run (alive pid30686 heartbeat199s) before claiming queue health | 15:21 EST |
+
+## Applied-by — Ravi TLDR, L-594..L-606 (TLDR-1512-1213, 2026-12-13 15:24 EST)
+| Lesson | Ravi TLDR applied / not relevant | Time |
+|---|---|---|
+| L-594..L-600 | applied: Ravi rows already in MANIFESTO-1500-1213 applied-by; TLDR numbers from COMPLETENESS.json/fm scan local full LESSONS read maxL606, plan-ready 113/216 denominator named, exact id TLDR-1512-1213, no sha cache, enqueue not counted landed, stamp readback below | 15:24 EST |
+| L-601 latest-deadline-governs | applied: expired 11511/12073/12314/3277/3302 one governing dl each, claim_gate --expired-handoff PASS | 15:24 EST |
+| L-602 target-file-in-fm-at-mint | applied: 12493/12510/12590 fm target_file+claim_path+waiting_for, pending-no-target 8->5, row20261 fm target_file at mint | 15:24 EST |
+| L-603/L-604 decision-already-in-file | applied: no decision named owed; 3291 12+mean=13 not re-asked | 15:24 EST |
+| L-605 third-reown-is-escalation | applied: re-own count named in TLDR report for 11511/12073/12314/3277/3302 (3rd+ expiry), pending 12073/12314 claim-now dl16:15/16:30, parents after proof rows | 15:24 EST |
+| L-606 fix-in-file-not-in-process | applied: pusher_supervise.sh run first (alive pid30686); stage writer restart verified REV-1513 pid240242, queue health not claimed from file alone | 15:24 EST |
+
+## L-607 recurring-run-id-needs-date · 2026-12-13 15:24 EST · Ravi TLDR — a recurring run id built from clock time alone (TLDR-1512) collides with yesterday's same-time row (7155, 2026-12-12), so jobcommit refuses the commit as that old done row with no target_file
+Mistake: TLDR-1512 minted from HHMM only; jobcommit REFUSED (status done, no target_file) because id already existed on row7155. Same class as L-589 duplicate-id, recurring lanes hit it daily.
+Fix: recurring run ids always carry the date suffix (TLDR-1512-1213) plus fm target_file and producer report before first jobcommit; grep exact id in plans/jobs/ctx before minting.
+Evidence: plans/jobs/ctx/7155.md id TLDR-1512 2026-12-12; TLDR-1512-1213 row20261 QUEUED depth1 15:18 EST after date suffix + target_file + report.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: TLDR-1512-1213 row20261, fm target_file, report STATS+CLAIMS, QUEUED | 15:24 EST |
+
+## L-608 stale-gap-owner-status · 2026-12-13 15:25 EST · Context — a gap line citing its owner row's status goes stale the minute the owner flips (B107.2-.4 gaps said owner 12840 'claimed 14:21' after it flipped done-unreviewed 14:54 and the audio layer went live; the gaps read blocked on work already done)
+Fix: completeness.py --gaps now compares every 'owner row N (status X' cite in a counted gap line against row N's fm status and exits 1 naming STALE-OWNER on mismatch; re-anchor or close the gap same run, never quote the stale status. Apply: any lane picking gap work via --gaps.
+Evidence: plans/context/completeness.py gaps_cli CTXREV-1513; real B107.2 exit1 x3 STALE-OWNER claimed vs done-unreviewed, clean B001 exit0; gaps then closed 6/9 row20174.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught+applied: gate in completeness.py, B107.2-.4 voice/staging gaps closed row20174 | 15:26 EST |
+
+## Applied-by — Context, L-605..L-607 (CTXREV-1513-1213, 2026-12-13 15:26 EST)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-605 third-reown-is-escalation | applied: picture gaps B107.2-.4 got fresh owner rows 20395/20435/20475 first re-own, dl17:00-17:30; a third re-own will escalate, not re-date | 15:26 EST |
+| L-606 fix-in-file-not-in-process | applied: completeness.py gate run as fresh process exit1/exit0 this run, not a long-running loop; no daemon holds old code | 15:26 EST |
+| L-607 recurring-run-id-needs-date | applied: this run id CTXREV-1513-1213 date-suffixed, rowmint dup gate passed row20000 | 15:26 EST |
