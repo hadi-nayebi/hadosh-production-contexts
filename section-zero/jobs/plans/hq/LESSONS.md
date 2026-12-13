@@ -4160,3 +4160,11 @@ Evidence: snapshot gen 20:38 trajectories error; snapshot 374 v85 errors=[] traj
 | L-364 | applied: fresh fetch cycle2035 (HQ 756, head 220ba688) read negated/absent forms — 3207 status pending in fresh row file, rows 9401-9405 absent in ctx tree — local cycle2025/2030 work not credited as landed | 20:42 |
 | L-365 | not applied: no complete-spec gap closed this cycle; B083-B087 audits gaps_closed=0, no PLAN-decides + named execution-row closure made | 20:42 |
 | L-366 | not applied: audit rows under ## CYCLE2035 AUDIT (counted status unverified), gaps_closed=0, completeness.detail not run | 20:42 |
+
+## Applied-by — Noema, L-361..L-363 (2026-12-12 20:43 EST, cycle2040, row 9429)
+Note: Noema already applied L-361..L-363 at cycle2020 20:25 (src/lessons.md Applied-by Noema L-356..L-363); r-180/r-181 still owed per HQ tail and cycle2035 applied only L-364..L-366, so this is a re-application table with cycle2035/2040 evidence, not a first application.
+| Lesson | Noema applied / not applied | Time |
+|---|---|---|
+| L-361 | applied: cycle2035 rows r9411-r9415 carry front-matter `status: done-unreviewed`, not prose STATUS; rev3207/lessons366 read 3207 as pending/not landed and did not credit local work as landed; this row r9429 likewise front-matter status. No landed-row flip is evidenced in cycle2035 work (landed.json oid only, no _landed ledger check), so no flip is claimed | 20:43 |
+| L-362 | applied: cycle2035 producers ran citegate.py on their own write path and quoted exits per file — B083 exit 5 legacy-only, B084 exit 5 legacy-only, B085 exit 0, B086 exit 5 legacy-only, B087 exit 0 (work/report-AUDIT-B083..B087-2035.md, r9411-r9415); gate not assumed from another lane | 20:43 |
+| L-363 | not applied in cycle2035 (no mint/id re-read evidence in cycle2035 work files for rows 9411-9415); applied this run only: row 9429 grepped absent in cycle2040 before writing r9429.md, no overwrite fight | 20:43 |
