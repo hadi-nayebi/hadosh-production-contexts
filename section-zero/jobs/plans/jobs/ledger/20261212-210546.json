@@ -1,0 +1,138 @@
+[
+ {
+  "job_id": "UPDF-CTX-U02-CLOCK-2014",
+  "author": "ravi",
+  "files": [
+   "context/B009.md",
+   "context/B012.md",
+   "context/B013.md",
+   "context/B014.md",
+   "context/B016.md",
+   "context/B018.md",
+   "context/B021.md",
+   "jobs/ctx/9298.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 24,
+  "beat_bytes": {
+   "B009.md": [
+    30671,
+    30672
+   ],
+   "B012.md": [
+    26438,
+    26439
+   ],
+   "B013.md": [
+    23990,
+    23991
+   ],
+   "B014.md": [
+    27828,
+    27829
+   ],
+   "B016.md": [
+    25517,
+    25518
+   ],
+   "B018.md": [
+    29519,
+    29520
+   ],
+   "B021.md": [
+    25492,
+    25493
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797127442.4279296
+ },
+ {
+  "job_id": "UNIT3-DESC-STATUS-2040",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/9431.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "review: effective no",
+  "enqueued_at": 1797127443.7265263
+ },
+ {
+  "job_id": "UPDF-MATCH-U04",
+  "author": "ravi",
+  "files": [
+   "context/B033.md",
+   "jobs/ctx/8484.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B033.md": [
+    24570,
+    24571
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "Unit 4 transcript LOCKED by Hadi 21:03; row 8484 released; TX-U04-LOCK row 9551",
+  "enqueued_at": 1797127464.244463
+ },
+ {
+  "job_id": "MANIFESTO-2100",
+  "author": "ravi",
+  "files": [
+   "context/B025.md",
+   "context/B052.md",
+   "hq/LESSONS.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "manifesto/20261212-21.md"
+  ],
+  "lines_added": 78,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B025.md": [
+    20762,
+    21054
+   ],
+   "B052.md": [
+    106073,
+    106157
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797127516.4632835
+ },
+ {
+  "job_id": "SWEEP-2105",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-03/PROMPTS.md",
+   "context/units/unit-03/grade_v1_u03.py",
+   "context/units/unit-03/prompts_v1.json"
+  ],
+  "lines_added": 129,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    0,
+    7120
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

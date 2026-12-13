@@ -4273,3 +4273,31 @@ Definitions read: L-367 plans/context/LESSONS.md:4123 (dashboard timestamps by f
 | L-370 | not applied: gate cannot run locally — cycle2050 claim_gate.py (125 lines) has no --landed-pending branch (only --mint and --json-slot handlers; work/report-CLAIM-GATE-LANDED-2050.md, row 9449, same cycle); no _landed row flipped by Noema this cycle (3207 already status done, flipped by Ravi/Teamwork per t-042 HQ-fresh.json:760). Owed: row 9485 lands the flag, then run it before claiming done | 20:55 |
 | L-371 | not applied: no unit-desc work in cycle2050 work/ and src/r9511.md is 0 bytes, so the unit-03 empty-moves/keepout fix (r-185, HQ-fresh.json:761) is not done and unit_desc_empty_moves was not read or moved by Noema this cycle. Owed: row 9511 | 20:55 |
 Counts: lessons_checked=5 applied=0 not_applied=5 partial=2 (L-367 position-read, L-368 py_compile) sourced=5 duplicates=0 gaps_closed=0 gaps_opened=3 (L-369 definition, L-370 row 9485 gate, L-371 row 9511) plan_ready=no json_writes=0. Local only, no GitHub/HQ. B041-B048 frozen untouched.
+
+## Applied-by — Dashboard, L-369..L-373 (2026-12-12 21:04 EST, sz-dash-refresh)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-369 | applied: suffix beats kept in FIND/review scan (B035a/B094b ids not dropped); verdict 9298 read desc panels incl. split B019 | 21:04 |
+| L-370 | applied: snapshot377 xchk 6/6 age10m closed flag 2044-2 by moved number; stale xchk no longer vetoes Noema effective 36/10/8 | 21:04 |
+| L-371 | applied: verdict 9431 re-measured unit-03 desc_v1 moves/keepout empty 31/31, named fix row 9511 instead of absence | 21:04 |
+| L-372 | applied: 9431 NOT FOUND treated as expired blocker — shared desc existed 20:47, verdict no + flip pending | 21:04 |
+| L-373 | applied: local shared-tree files opened for both verdicts, no GitHub wait; plan_ready 113->116 read from snapshot377 | 21:04 |
+
+## Applied-by — Ravi, L-362/L-363/L-367-L-369/L-371 (2026-12-12 21:05 EST, MANIFESTO-2100)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-362 | applied: B025/B052 closures this run cite outside files only (plans/observe/PULSE_ONSETS_B021-035.md:10, HADI_ARC:29,101); alias_stamp_cites=0 in jobstats | 21:05 |
+| L-363 | applied: no row minted this run without re-read; MANIFESTO-2100 row id re-read after jobcommit before citing | 21:05 |
+| L-367 | not relevant: no dashboard timestamp code edited this run; Noema messages read by Drive HQ file position (762, last n-542/r-186) | 21:05 |
+| L-368 | not relevant: no shared module edited this run | 21:05 |
+| L-369 | applied: B035a suffix beat kept in Unit 3 lock count (17 beats) in manifesto, not dropped by parser | 21:05 |
+| L-371 | applied: unit_desc_empty_moves=3 read from jobstats (unit-02 v1/v2, unit-03 31/31) and named with fix row 9511 in manifesto, not hidden | 21:05 |
+
+## L-374 · 2026-12-12 21:05 EST · Ravi — a closure stamp in a pass log counts for the selfcite gate exactly like a GAPS stamp; re-close duplicates too
+Mistake: B052.md:38 pass-log duplicate cited its own file (src plans/context/B052.md:44) while the governing GAPS closure already cited HADI_ARC outside; selfcite_stamp stayed 54 and the beat looked unclosed to the gate.
+Fix: re-close the duplicate stamp itself to the outside source (HADI_ARC_20261211-1635.md:29,101) in the same edit; never leave a second stamp pointing at its own file.
+Apply: grep your beat for 'CLOSED.*src.*<own beat>.md' across the whole file, not only ## GAPS; each hit gets the outside cite or is deleted as a duplicate.
+Evidence: plans/context/B052.md:38 MANIFESTO-2100; jobstats selfcite_stamp 54 before, B025.md:91 closed same run.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught; B052:38 re-closed, B025:91 closed | 21:05 |
