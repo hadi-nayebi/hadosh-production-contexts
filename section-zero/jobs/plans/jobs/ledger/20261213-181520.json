@@ -1,0 +1,89 @@
+[
+ {
+  "job_id": "UPDF-U13-RENDER-SLOT",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-U13-RENDER-SLOT.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "UPDF-U13-RENDER-SLOT.md": [
+    0,
+    872
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "U13 panels+PDF landed Drive stage_assets/UPDF-U13-PANELS (20 files verified), Noema r-355, frontmatter fixed, L-631",
+  "enqueued_at": 1797202409.3904557
+ },
+ {
+  "job_id": "U04-PANELS-PROPOSED-2256",
+  "author": "ravi",
+  "files": [
+   "context/reports/U04-PANELS-PROPOSED-2256.md",
+   "context/units/unit-04/build_v6.log"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "U04-PANELS-PROPOSED-2256.md": [
+    0,
+    1618
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "unit-04 v6 PDF re-issued: panels_v5 18/18 distinct md5 NEW VISUAL P11-P18, groundtruth/v2 duplicate md5 evidence on status page+appendix, desc_v6 keepout 18/18, gate True score 93.6",
+  "enqueued_at": 1797203527.0020685
+ },
+ {
+  "job_id": "SYNC-MERGE-1814",
+  "author": "ravi",
+  "files": [
+   "context/B007.md",
+   "jobs/ctx/15108.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B007.md": [
+    42667,
+    42671
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1815",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-03/desc_v5.json",
+   "context/units/unit-03/fresh_check_v5.md",
+   "context/units/unit-03/fresh_status.json",
+   "context/units/unit-03/make_desc_v5.py",
+   "context/units/unit-11/v2work/render/p04.proj.json",
+   "context/units/unit-11/v2work/render/p17.proj.json"
+  ],
+  "lines_added": 90,
+  "lines_removed": 36,
+  "beat_bytes": {
+   "fresh_check_v5.md": [
+    8941,
+    15967
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

@@ -48,6 +48,12 @@ p27['note'] = 'B034 question + B035 answer over one held picture'
 by[6]['keepout'][1] = [0.22, 0.33, 0.45, 0.445]
 by[14]['keepout'][1] = [0.22, 0.315, 0.45, 0.43]
 by[21]['keepout'][0] = [0.21, 0.315, 0.88, 0.47]
+# re-check fresh_check_v5 (18:11): replace EVERY old label box in one pass (P9/P17/P22/P25/P30 were 2.9-5.7 px)
+for _p in P:
+    for _i, _k in enumerate(_p.get('keepout') or []):
+        _r = [round(v, 3) for v in _k]
+        if _r[:3] == [0.22, 0.34, 0.45] and _r[3] in (0.42, 0.43): _p['keepout'][_i] = [0.22, 0.315, 0.45, 0.43]
+        elif _r == [0.21, 0.35, 0.88, 0.47]: _p['keepout'][_i] = [0.21, 0.315, 0.88, 0.47]
 for p in P: p['visual'] = 'frame'; p.pop('audio_owed', None); p['badge'] = None
 # align locked panel tokens to the live word stream
 ref = []

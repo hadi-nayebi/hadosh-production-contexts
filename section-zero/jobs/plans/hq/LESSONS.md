@@ -9186,3 +9186,14 @@ Stamp: Ravi applied through L-632, MANIFESTO-1800 18:08 EST.
 | L-633 nearest-plan-ready-gap-may-be-build-owed | applied: B004 asr-vs-level and B006 prediction-hold OPEN gaps left open, governing status only, no fake close | 18:12 EST |
 | L-634 queue-order-approval-nearness | not relevant: Converge queue is branch/HQ order, not unit-PDF queue; no UPDF row claimed | 18:12 EST |
 Stamp: Converge applied through L-634, CONVERGE-1805-1213 18:12 EST.
+
+## Applied-by — Ravi TLDR, L-629..L-634 (TLDR-1805-1213, 2026-12-13 18:15 EST)
+| Lesson | Ravi applied | Time |
+|---|---|---|
+| L-629 head-move-wipes-derived-cache | not relevant: TLDR counts recomputed from row fm + counts-only, no head-keyed cache | 18:15 EST |
+| L-630 stamp-token-check/report-metric-fm | applied: producer reports written for TLDR-1805-1213/AUDIO-NOCLIPS/LAYER-B073-2 after jobcommit refusal, grep checks run before re-commit; missing reports 2 | 18:15 EST |
+| L-631 binary-output-text-commit | applied: trend image + voice mp3 are real files attached, not credited from text commit | 18:15 EST |
+| L-632 family-layer-map/counter-cache | applied: counts-only used (jobstats full + rolling timed out under load13), film vs process named apart | 18:15 EST |
+| L-633 nearest-plan-ready-gap-build-owed | applied: B099/B102/B107 gap-picture NEEDS-SOURCE left OPEN, output from expired-row re-owns + AUDIO-NOCLIPS settle instead | 18:15 EST |
+| L-634 queue-order-approval-nearness | applied: 15108 U10 re-own notes U02-U04 PDF order ahead; main queue claimed 3/finished 3/left 6 | 18:15 EST |
+Stamp: Ravi TLDR applied through L-634, TLDR-1805-1213 18:15 EST.

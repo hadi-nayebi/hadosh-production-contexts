@@ -67,3 +67,51 @@ Object: unit-03-storyboard-v5.pdf (19 pages, 31 panels; P23/P28 retired)
 - **P30:** in panel 30 `moves`, replace "the speedboat tag has slid right, beside the houseboat tag, same camera" with "the speedboat tag is back at its home spot left of the houseboat tag (same x as P26/P27: the size slide returning), same camera". Set `new_visual` to match the picture: "live v97 frame 260.50 s (07815.png), frozen mid-slide; shimmer/glint PROPOSED only (separate note)". Make the same wording change in Appendix 1.
 - **Format:** print beat-local offsets as f"{v:+.2f}" everywhere: headers, timeline page and audio page.
 - **Timeline:** wrap or shorten the caption so it stays inside the page margin.
+
+## Re-check (v5 rebuild 84ab5ae4)
+Checker: a second fresh, independent worker. I did not build v5 and did not write the check above. Run Sun 2026-12-13 ~18:10 EST.
+Object: unit-03-storyboard-v5.pdf, sha256 84ab5ae4392ea5b65967bb0f6b656aab5d33370c475135c39c1afd322e804893 (19 pages, 31 panels).
+
+### Method
+- All 19 pages rendered with `pdftoppm -r 110`. Pages 2–8 also rendered at 250 dpi.
+- Clearance: each balloon junction was cropped at 250 dpi and binarised (gray <100). The gap was taken column by column, from the balloon outline's last dark pixel to the first dark pixel of the label or plaque, then converted to native frame px. Panel width on the page maps to 1280, so the factor is 1.437 for small panels, 0.948 for medium panels and 0.709 for wide panels. Pass = 6 px native or more. This is the same rule that made P21 OFF at 5.8.
+- `pdftotext` returns 19 characters, which means the PDF has no text layer and the grep has nothing to search. Pages 1 and 9–19 were therefore read as images instead. No claim that the tag "slid right" or that it sits "beside the houseboat tag" remains. The old phrase "rest of B035's slide plays under" is gone. Pages 1, 12, 16 and 17 now say "rest of B035's move plays under … the size slide returning … back at its home spot left of the houseboat tag". Page 1 and the page-19 score still quote the previous check's OFF list ("P30 (263.90 s tail says tag slid right…)"). That is a quote of the old finding, not a description claim.
+- The other panels were glanced over at 110 dpi. Every junction under ~20 lo px was then measured at 250 dpi.
+
+### The six re-checked panels
+| Panel | Verdict | Evidence |
+|---|---|---|
+| P6 | CONFIRMED | Balloon 2 now sits below "Longer history". The label's last dark row is 113 and the balloon's first dark row is 124, giving a gap of 10 px at 250 dpi = **14.4 px native**. Words match the lock exactly ("Let's use the space above the line for boats whose designs go back a long way," / "and the space below for more recent designs."). 2 balloons. "More recent designs" stays visible. |
+| P9 | **OFF** | The ASR note is fixed: P9's description has no LIVE AUDIO line, and the B025 "and" note is now on P9a, where the word is. The balloon is not clear. Its bottom scallops sit **8 px at 250 dpi = 5.7 px native** above the ascenders of "Longer history" (column x=1643 on page 3: outline rows 475–480, label from 489). keepout[1] is still the old [0.22,0.34,0.45,0.42]. Words match the lock exactly. 1 balloon. |
+| P10a | CONFIRMED | The note is removed. The B026 "insert 'in'" note is on P10 ("compare both"). Balloon is ~37 native px clear. Words exact. |
+| P14 | CONFIRMED | Both balloons sit in the top band, about **65 px native** above "Longer history". Words exact, in order. |
+| P21 | CONFIRMED | Balloon bottom at row 137 vs label top at row 174, giving **~52 px native**. The B032 "yet→yeah" note is gone from P21 and now on P22, where the word "Yet" is. Words exact, 2 balloons. |
+| P30 | **OFF** | The description is now right. Frozen 255.97–261.57 s, tag slightly right of home, mid-slide (this matches the picture). After 261.57 s the size slide returns, and at 263.90 s the tag is back home left of the houseboat, same x as P26/P27. It also says "no shimmer is in the film", and the shimmer is a separate note labelled "PROPOSED, not in the film". Appendix 1, page 1, S&W weak 4 and the page-19 score all say the same. The balloon is not clear: balloon 2 "Can you find it?" has a bottom scallop **4 px at 250 dpi = 3.8 px native** from the top of the "L" in "Longer history" (crop x≈338). keepout is still the old [0.21,0.35,0.88,0.47]. Words exact. 2 balloons. |
+
+### Other panels: new clearance findings
+The previous check marked these panels CONFIRMED, but measured with the method above they fall under 6 px. The cause is the same in each: they still carry the old keepout top of 0.34 or 0.35.
+| Panel | Verdict | Evidence |
+|---|---|---|
+| P17 | **OFF** | Balloon 2 "Its arrow points a different way." almost touches "Longer history". Outline rows 84–86 vs label from row 89 (x=324), giving **2.9 px native**. This is visible to the eye at 250 dpi. keepout [0.22,0.34,0.45,0.42]. |
+| P22 | **OFF** (borderline) | Balloon 2's bottom scallop to the top of the carrack plaque is 8 px at 250 dpi = **5.7 px native**. The previous check measured "≈25 px". That figure was probably taken to the carrack text, not the plaque. keepout [0.21,0.35,0.88,0.47]. |
+| P25 | **OFF** (borderline) | Balloon 2 to the top of the carrack plaque is 6 px at 250 dpi = **5.7 px native**. keepout [0.21,0.35,0.88,0.47]. |
+| P7 | CONFIRMED | Balloon 2's top to the descenders of "Longer history" is 5 px at 250 dpi = **7.2 px native**. This is tight but passes, and agrees with the previous check's ≈7. |
+| P19 | CONFIRMED | Balloon 1 to "Longer history" = **8.5 px native**. |
+| P27 | CONFIRMED | ~26 px native to "Longer history" and ~30 px native to carrack. |
+| All others (P1–P5, P8, P9a, P10, P11, P12, P13, P15, P16, P18, P20, P24, P26, P29, P31) | CONFIRMED | Clearance is ≥20 lo px on visual inspection, which is ≥20 px native. Content, words and descriptions are unchanged from the previous check. |
+
+**Result: 26/31 CONFIRMED.** OFF: P9, P17, P22, P25, P30. Every one of these is a balloon clearance issue. Words, ≤2 balloons, ASR-note placement and the P30 description all pass.
+
+### Non-panel notes (do not block panels)
+- Page 1: the right-hand status tag "B035.1 picture: frozen, then the tag slides back home · motion PROPOSE…" is clipped at the right page edge.
+- Timeline page: the offset "+4.64–+13.30" uses a different separator style from the other rows ("+0.20– +1.20"). This is cosmetic. The "+-" format bug is fixed.
+- Page 1 "What's left" and the page-19 score still state the 25/31 result. Both need regenerating after this check.
+
+### Code-only fixes (desc_v5.json via make_desc_v5.py, then rebuild_v5.sh; no art change)
+- Add to make_desc_v5.py next to the existing lines 48–50:
+  - `by[9]['keepout'][1] = [0.22, 0.315, 0.45, 0.43]` (P9)
+  - `by[17]['keepout'][1] = [0.22, 0.315, 0.45, 0.43]` (P17; index [1] is the "Longer history" keepout in this panel)
+  - `by[22]['keepout'][0] = [0.21, 0.315, 0.88, 0.47]`; the same for `by[25]['keepout'][0]` and `by[30]['keepout'][0]` (use the key form the file already uses for by[6]/by[14]/by[21])
+- Better still, apply it generically: replace every keepout whose box is [0.22,0.34,0.45,0.42/0.43] with [0.22,0.315,0.45,0.43], and every [0.21,0.35,0.88,0.47] with [0.21,0.315,0.88,0.47]. That covers panels 7–13, 15–20, 22, 24–27, 29 and 30, all of which carry the old box. Then re-run the column-gap measurement on every panel, not only the flagged ones, with pass = 6 px native or more.
+- Add a placement-time assert to the collage: minimum balloon-outline-to-dark-label distance ≥6 px native. That way this defect class is refused in code instead of being found by eye.
+- Clip fix on page 1: wrap or shorten the status tag line.
