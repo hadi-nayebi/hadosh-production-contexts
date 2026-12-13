@@ -91,10 +91,10 @@
  ],
  "changes_title": "v2 → v3 (what changed)",
  "changes": [
-  "Homes local space P1–P8 re-solved in 3D: it now opens ALL ROUND the local origin (v2 opened mostly one way, like a wide fan). Same data and equation family: theta = 30° + 80°·rank(floor area)/12 (v2 22°+46°), phi = a full turn by age rank, no 0.75 depth squash (spec_u07_v3.py)",
+  "Homes local space P1–P8 re-solved in 3D: it now opens ALL ROUND the local origin (v2 opened mostly one way, like a wide fan). Same data and equation family: theta = 30° + 80°·rank(floor area)/12 (v2 22°+46°), phi = a full turn by age rank, no 0.75 depth squash (spec_u07_v3.py); after B068.1 (P7–P8) the three materials form three separate groups round the origin (wood / brick / stone), one-sidedness 0.14 (fresh v3 round 1: 0.42)",
   "Every one of the 13 heads fully visible: offsets, lengths and camera fitted on the exact projected geometry so each head is ≥25 px (P1–P6) / ≥15.8 px (P7–P8) clear of every other shaft and head (v2: one head ~50% hidden in P1–P6); no arrow within 40° of the view ray",
   "All 20 panels re-rendered with LIT, SHADED tubes and shaded cone heads (key, rim and fill light, soft same-colour glow), not emission-only (L-522); origin halo still glows (blender_u07_v3.py)",
-  "Labels re-placed for the new pictures: P1 \"house\" beside the incoming bundle, P2 axis words in the bottom-left corner, P19 \"things people do\" moved clear of \"transport\"; balloons re-placed by the same occupancy rule",
+  "Labels re-placed for the new pictures: P1 \"house\" beside the incoming bundle, P2 axis words in the bottom-left corner, P19 \"things people do\" moved clear of \"transport\"; balloons re-placed by the same occupancy rule; P7 split marker removed (it crossed the origin), cabin and cottage now sit at opposite ends",
   "Unchanged: locked beat order, exact locked balloons, cottage = cabin 48 sq m / 75 yr, P9–P20 geometry"
  ]
 }

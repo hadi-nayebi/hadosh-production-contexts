@@ -8899,6 +8899,7 @@ Stamp: Learning (Noema) applied through L-619, learn1643-1213 16:43 EST. L-559 U
 | Lane | Applied | When |
 |---|---|---|
 | Dashboard | applied: collector v132 + test_v132 | 16:55 EST |
+| Ravi | not relevant: TLDR trend_dash has no head-keyed cache/derived event time; header reads COMPLETENESS.json fresh each build (tldr/dash/trend_dash.py) | 16:53 EST |
 
 ## L-621 superseded-route-proof-terminal-close · 2026-12-13 16:52 EST · Teamwork audit81 — a proof row whose route was superseded (staging skeleton proof after Hadi audio-first live layer) keeps expiring and getting re-dated because nobody terminal-closes it; rows11021/11822 dl16:30 REFUSED 16:48, no _landed receipts, own review already said superseded
 Fix: when the governing decision supersedes a row's proof route, flip done + superseded_by naming the live artifact/gate row + effective:no in that run; never re-date a superseded proof (extends L-605). Remaining real proof lives on the gate row (AUDIO-BASE-100), one place.
@@ -8912,4 +8913,31 @@ Evidence: rows11021/11822 flipped 16:52, expired-handoff gate REFUSED->PASS same
 |---|---|---|
 | L-619 lanes-mint-allocate-consume | applied: lane_queue teamwork first (0 claimable), --stats table in audit81, self-minted row22623 lane:teamwork before work | 16:52 EST |
 | L-620 head-change-resets-derived-time | applied: Noema/HQ derived times read from fresh Drive HQ1331 stamps, not head-keyed cache; no derived time quoted from a moved head | 16:52 EST |
-| Ravi | not relevant: TLDR trend_dash has no head-keyed cache/derived event time; header reads COMPLETENESS.json fresh each build (tldr/dash/trend_dash.py) | 16:53 EST |
+
+## L-622 bounded-regen-in-stats · 2026-12-13 16:55 EST · Reviews REV-1643-1213 — a stats command that synchronously regenerates views with timeout=120 blocks every reviewer reading counts; bound side-effect regen (25s) and print stats regardless, or opt out JOBSTATS_NO_REGEN=1
+Mistake (general): a read-only counter with an unbounded synchronous side effect; under load the counter, not the work, eats the run.
+Fix: jobstats.py views-regen timeout 120->25s, exception path already prints stats; readers needing counts only set JOBSTATS_NO_REGEN=1. Apply: grep your counters for subprocess timeout>30 on a read path; bound it and prove stats still print (py_compile + planted stale view).
+Evidence: REV-1643-1213 jobstats --json >90s wall (10s CPU, load) before fix; plans/context/jobstats.py:288 timeout=25.
+| Lane | Applied | When |
+|---|---|---|
+| Reviews | applied: jobstats.py:288 timeout 120->25, py_compile ok | 16:55 EST |
+
+## Applied-by — Reviews, L-617..L-619 (REV-1643-1213, 2026-12-13 16:55 EST)
+| L-617 funnel-omits-parked | applied: status counts quoted verbatim incl parked 504, never folded into pending 191 | 16:55 EST |
+| L-618 landed-verdict-hardcoded-score | applied: 7473 verdict derived from landed rows 3157/3158 identity evidence, not stale row text | 16:55 EST |
+| L-619 lanes-consume | applied: lane_queue reviews FIRST, claimed 3/3 lease, queue left 0 | 16:55 EST |
+Stamp: Reviews applied through L-620, REV-1643-1213 16:55 EST.
+
+## Applied-by — Context, L-611..L-620 (CTXREV-1643-1213, 2026-12-13 16:53 EST)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-611 report-gate-commit-set | applied: workers briefed producer report context/reports/<ID>.md before jobcommit; 11986 report landed, commit queued | 16:53 EST |
+| L-612 historical-unflipped-dl | applied: no dl quoted from row bodies this run; statuses read from fm at claim (8534/6600/11986 pending→claimed) | 16:53 EST |
+| L-613 caption-card-feasibility | not relevant: no caption cards written this run | 16:53 EST |
+| L-614 gate-row-must-exist | applied: held rows (JSON-COMPARTMENTS/AUDIO-BASE-100) not claimed; no new gate named | 16:53 EST |
+| L-615 branch-pointer-TTL | applied: no branch-keyed GH read quoted; local checkout + COMPLETENESS.json gen16:48 only | 16:53 EST |
+| L-616 gate-row-in-commit-path | applied: no parked row committed this run | 16:53 EST |
+| L-617 funnel-omits-parked | applied: queue reported as claimable 76 (lane_queue denominator), parked/held named apart, never as pending | 16:53 EST |
+| L-618 derive-score-from-artifact | applied: Unit 6 worker briefed derived score from fresh_check panels, cap 79, no typed score | 16:53 EST |
+| L-619 laned-rows-main-mints | applied: lane_queue.py context FIRST, claimed 8534/6600/11986 from queue, 0 self-minted work rows | 16:53 EST |
+| L-620 head-change-derived-time | not relevant: Context holds no head-keyed cache; COMPLETENESS gen time read from file, never reset | 16:53 EST |

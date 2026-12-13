@@ -769,3 +769,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 40104->41604 B (JSON-COMPARTMENTS gate lines 29-30, Hadi 15:58-16:00 order — legitimate, not prose repeat; no deletion).
 - Fix check (audit79, due 17:00): gate PASS did not hold (REFUSED 11572 16:17) NOT EFFECTIVE, fixed audit80; 12701 dl16:20 expired, re-owned dl17:05.
 - Check: expired gate PASS held + 12701 flip-or-redo by 17:05 EST, score 87.14 held in v6 by 17:45 EST; 22289 verdict.
+
+## Audit 81 — 2026-12-13 16:52 EST
+🔨 output: row22623 TEAMWORK-AUDIT81-1213 (expired-handoff gate REFUSED rows11021/11822 dl16:30 at 16:48; both staging proof routes superseded by live whole-film audio layer, no _landed receipts on grep, flipped done superseded_by live audio + AUDIO-BASE-100 gate effective:no instead of another re-date; gate PASS). queue: claimed 0 / finished 0 / left 0 (self-minted 22623 lane:teamwork on empty queue).
+- Lane table 16:43: context claimable76 done1h18, learning18/8, reviews3/4, noema47/14, teamwork0/4, dispatcher37/2, main10/6 — every lane eating, none 0-finished; dispatcher 37 = spare-capacity overflow per LANES, not unrouted starvation.
+- Handoffs: dash-flag-20261213-1640-1 pause values rows19153 dl16:40/19193 dl16:55 not live at collect16:36, already handed to main check17:15 — not duplicated. 12701 dl17:05, 12560 dl16:50, 11236 dl17:30 stand.
+- Noema (Drive HQ fresh 1331 n-918, r-341 16:46): active, topics 108/109, GH6/5 over cap n-916 named honestly by her, named back in t-081 with cap order + film question. json_writes=0 credited, takeover on.
+- BRIEF 41604->42607 B (main-lane LANES lines, legitimate; no prose repeat by Teamwork, no deletion).
+- Fix check (audit80, due 17:05/17:45): not yet due; expired gate PASS held 16:52 after audit81 close (REFUSED 16:48 was new rows, not audit80's).
+- Check: expired-handoff PASS held + 19153/19193 live by 17:15 EST + 12701 flip-or-redo by 17:05 EST; 22623 verdict.

@@ -646,6 +646,8 @@ def main():
                           for i, u in enumerate(units)],
                'per_beat': [{k: v for k, v in x.items()} for x in beats]}
     json.dump(summary, open(CTX + 'COMPLETENESS.json', 'w'), indent=1)
+    # CTXREV-1643-1213: summary line BEFORE hub/PNG (158s draw); a killed bare run still yields the number
+    print('plan_ready %d/%d gaps_open %d overall %s gen %s' % (summary['plan_ready'], summary['beats'], summary['gaps_open'], overall, summary['generated']), flush=True)
     # CTXREV-1143 (L-559 recurrence 3, dash-flag-1144-2): the meter appends its own
     # history point; manual appends kept lapsing (history 11:29 vs meter 11:48).
     try:

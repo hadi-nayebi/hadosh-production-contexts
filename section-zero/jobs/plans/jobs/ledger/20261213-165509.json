@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT81-1213",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/22623.md"
+  ],
+  "lines_added": 67,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "audit",
+  "status": "done",
+  "what": "audit81 rows11021/11822 superseded-terminal gate PASS",
+  "enqueued_at": 1797198655.629599
+ },
+ {
+  "job_id": "SYNC-MERGE-1654",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5167.md",
+   "jobs/ctx/5785.md",
+   "jobs/ctx/GAPCLOSE-REV1638-1213.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1655",
+  "author": "ravi",
+  "files": [
+   "context/UNITS.md",
+   "context/completeness.py",
+   "context/units/unit-07/consolidation_v3.json",
+   "context/units/unit-07/render_v3/log_r07.txt",
+   "context/units/unit-07/render_v3/progress.txt",
+   "context/units/unit-07/render_v3/rt07.json",
+   "context/units/unit-07/restore_boxes_v1.json"
+  ],
+  "lines_added": 28,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "UNITS.md": [
+    18449,
+    19257
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
