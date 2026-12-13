@@ -2,14 +2,15 @@
  "_readme": [
   "b040-045: B040 held parity transplant (EXEC-B040-REPLACE-SKEL); B041 settled-flower still hold (EXEC-B041, PLN-B041); B042-B045 SKELETON beats (caption card on black, placeholders).",
   "EXEC-B042 (PLN-B042, ARC-4): B042 skeleton caption/black removed; selection state lives on b039-map prims in b036-040.json, end state holds into B043.",
-  "SKEL-FIX-B045-PACE (row 5856): B045 slower Ravi take speed 134, pace 5.93 -> 5.08 syl/s -35 dBFS d=0.05 (24 syl); gaps balanced 0.260/0.260 s (0.650 each unreachable, neighbours B044/B046 fixed); built on queued SKEL-FIX-B042-PACE fragment."
+  "SKEL-FIX-B045-PACE (row 5856): B045 slower Ravi take speed 134, pace 5.93 -> 5.08 syl/s -35 dBFS d=0.05 (24 syl); gaps balanced 0.260/0.260 s (0.650 each unreachable, neighbours B044/B046 fixed); built on queued SKEL-FIX-B042-PACE fragment.",
+  "TX-U04-LOCK (row 9551, 2026-12-13): B044 locked wording \"But the houseboat was designed to be a home. Where does that purpose show up?\", new Ravi take 4.3085 s (speed 120, pace 4.962, ASR exact), caption card re-made; B045+ moved -3.699333 s (B044 +0.913333 s, gap to B045 kept 0.650 s). src: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md (Hadi locked Unit 4 transcript 2026-12-12 21:03 EST)"
  ],
  "beats": [
   {
    "id": "B040",
    "unit": "U04",
-   "start": 277.772,
-   "end": 280.708,
+   "start": 273.159334,
+   "end": 276.095334,
    "arc": "ARC-4",
    "written": {
     "narration": "Let’s keep a picture of this pattern, too."
@@ -36,8 +37,8 @@
   {
    "id": "B041",
    "unit": "U04",
-   "start": 280.708,
-   "end": 283.464687,
+   "start": 276.095334,
+   "end": 278.852021,
    "arc": "ARC-4",
    "written": {
     "narration": "Which two arrows still point almost the same way?"
@@ -65,8 +66,8 @@
   {
    "id": "B042",
    "unit": "U04",
-   "start": 283.464687,
-   "end": 286.218604,
+   "start": 278.852021,
+   "end": 281.605938,
    "arc": "ARC-4",
    "written": {
     "narration": "Look at the houseboat and the cutter."
@@ -94,8 +95,8 @@
   {
    "id": "B043",
    "unit": "U04",
-   "start": 286.218604,
-   "end": 291.695,
+   "start": 281.605938,
+   "end": 287.082334,
    "arc": "ARC-4",
    "written": {
     "narration": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed."
@@ -119,11 +120,11 @@
   {
    "id": "B044",
    "unit": "U04",
-   "start": 291.695,
-   "end": 295.740167,
+   "start": 287.082334,
+   "end": 292.040834,
    "arc": "ARC-4",
    "written": {
-    "narration": "But the houseboat was designed to be a home. Where does that show up?"
+    "narration": "But the houseboat was designed to be a home. Where does that purpose show up?"
    },
    "visual": {
     "layers": [
@@ -148,8 +149,8 @@
   {
    "id": "B045",
    "unit": "U04",
-   "start": 295.740167,
-   "end": 301.71425,
+   "start": 292.040834,
+   "end": 298.014917,
    "arc": "ARC-4",
    "written": {
     "narration": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes."
@@ -188,8 +189,8 @@
      720
     ],
     "time": [
-     284.085271,
-     289.561667
+     279.472605,
+     284.949001
     ],
     "why": "skeleton black for B043-B044 only; ends at B045 onset = voice-b045.time[0] 296.205167 so B045 shows the settled selected flower (ATOM-B045-2, B045.md:191, ARC-4; B042 selection state per EXEC-B042 J1, PLN-B042 D5/D6). LAYER-B042-1 (row 3127, ARC-4): start 284.067667 -> 284.085271 = B043 start (film 286.218604, node = film - 2.133333 film clock) so no skeleton black remains inside B042; B042 space = settled b036-world + b039-map in b036-040.json, no new plate (B042.md asset.no_new_plate). LAYER-B044-1 (row 3139, ARC-4): end 293.606834 -> 289.561667 = B044 start (film 291.695 - 2.133333) so this black now covers B043 ONLY (start unchanged); B044 shows the settled shared space already under it = b036-world + b039-map in b036-040.json holding the EXEC-B042 selected-pair end state, one locked camera B043->B044->B045, overlays only, no new plate (B044.md handoff.camera-continuity, NEIGHBOURS B043->B044 'one locked flower/bed base, overlays only', asset.tabletop-plate; cut frames 280.5-284.5 static tabletop). Correction: the earlier note above said the black ended at voice-b045 296.205167; it actually ended at film 295.740167 (node 293.606834) = B045 start."
    },
@@ -204,8 +205,8 @@
      720
     ],
     "time": [
-     284.085271,
-     289.561667
+     279.472605,
+     284.949001
     ],
     "why": "SKEL-B043: caption card = the approved words, on black, until picture layers land."
    },
@@ -220,8 +221,8 @@
      720
     ],
     "time": [
-     289.561667,
-     293.606834
+     284.949001,
+     289.907501
     ],
     "why": "SKEL-B044: caption card = the approved words, on black, until picture layers land."
    },
@@ -236,26 +237,26 @@
      46
     ],
     "time": [
-     293.566834,
-     308.642313
+     289.867501,
+     304.94298
     ],
     "tracks": {
      "opacity": [
       [
-       293.566834,
+       289.867501,
        0
       ],
       [
-       294.026834,
+       290.327501,
        1,
        "smooth"
       ],
       [
-       308.022313,
+       304.32298,
        1
       ],
       [
-       308.642313,
+       304.94298,
        0,
        "smoothstep"
       ]
@@ -297,13 +298,13 @@
   },
   "ravi-b044": {
    "src": "assets/audio/voice/placeholder-ravi/B044_ravi.wav",
-   "sha256": "32a70ce1cfd09315ef40f8817c76d357721dedd60c914e188fbe4191070ca1b5",
-   "note": "Ravi TTS placeholder (SKEL-FIX-B044 2026-12-11: new take speed 125, words == final_script B044 exactly, not time-stretched; pace 5.01 syl/s, -20.1 LUFS). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "fb93ed81ab0a5d29ffe77a197071543e93528cecdd4d05c5475139923965ea18",
+   "note": "Ravi TTS placeholder for B044: \"But the houseboat was designed to be a home. Where does that purpose show up?\" 4.309 s. TX-U04-LOCK (row 9551, 2026-12-13): locked Unit 4 wording, speed 120, not time-stretched, pace 4.962 syl/s. One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b044": {
    "src": "assets/skeleton/captions/B044.png",
-   "sha256": "a50f6e78b92672072ce663992059f0f94ba5ce0f0bb8a18f0824a4c46b46d047",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+   "sha256": "47dd5d6d79638356d0355d1391fd63ac7751aac62b08e6478cd34f597ed1c8ac",
+   "note": "skeleton caption card (placeholder, replaced by picture layers) | TX-U04-LOCK (row 9551, 2026-12-13): re-made with the locked words (cap/mkcap.py: header kept, NotoSans-SemiBold 43 fitted to the old card)."
   },
   "ravi-b045": {
    "src": "assets/audio/voice/placeholder-ravi/B045_ravi.wav",
@@ -322,8 +323,8 @@
     "id": "voice-b040",
     "asset": "ravi-b040",
     "time": [
-     278.022,
-     280.05825
+     273.409334,
+     275.445584
     ],
     "gain": 0.891,
     "why": "B040 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -337,8 +338,8 @@
     "id": "voice-b041",
     "asset": "ravi-b041",
     "time": [
-     280.708,
-     283.143667
+     276.095334,
+     278.531001
     ],
     "gain": 0.891,
     "why": "B041 line, Ravi placeholder, SKEL-FIX-B041: new Ravi TTS take (speed 148, same final_script words, not time-stretched), clip at beat start so gap after B040 speech <=0.8 s. Gain = -1 dB rule.",
@@ -353,8 +354,8 @@
     "id": "voice-b042",
     "asset": "ravi-b042",
     "time": [
-     283.464687,
-     285.740395
+     278.852021,
+     281.127729
     ],
     "gain": 0.891,
     "why": "B042 line, Ravi placeholder, SKEL-FIX-B042-PACE: clip pinned so speech onset 283.998 = B041 speech end 283.348 + 0.650 gap; B043 onset 286.684 = B042 speech end 286.034 + 0.650. Gain = -1 dB rule.",
@@ -368,8 +369,8 @@
     "id": "voice-b043",
     "asset": "ravi-b043",
     "time": [
-     286.218604,
-     291.327104
+     281.605938,
+     286.714438
     ],
     "gain": 0.891,
     "why": "B043 line, Ravi placeholder, SKEL-FIX-B043: new Ravi TTS take (speed 132, same final_script words, not time-stretched), clip at beat start shifted earlier so gap after B042 speech <=0.8 s. Gain = -1 dB rule.",
@@ -383,11 +384,11 @@
     "id": "voice-b044",
     "asset": "ravi-b044",
     "time": [
-     291.695,
-     295.090167
+     287.082334,
+     291.390834
     ],
     "gain": 0.891,
-    "why": "B044 line, Ravi placeholder, SKEL-FIX-B044: new Ravi TTS take (speed 125, same final_script words, not time-stretched), clip at beat start shifted earlier so gap after B043 speech <=0.8 s. Gain = -1 dB rule.",
+    "why": "B044 line, Ravi placeholder, SKEL-FIX-B044: new Ravi TTS take (speed 125, same final_script words, not time-stretched), clip at beat start shifted earlier so gap after B043 speech <=0.8 s. Gain = -1 dB rule. TX-U04-LOCK (row 9551, 2026-12-13): new Ravi TTS take of the LOCKED words (speed 120, not time-stretched, lead/trail 0 at -35 dBFS), 4.308500 s, 18 syl, pace 4.962 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). src: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md (Hadi locked Unit 4 transcript 2026-12-12 21:03 EST).",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b044",
@@ -398,8 +399,8 @@
     "id": "voice-b045",
     "asset": "ravi-b045",
     "time": [
-     295.740167,
-     301.06425
+     292.040834,
+     297.364917
     ],
     "gain": 0.891,
     "why": "B045 line, Ravi placeholder, SKEL-FIX-B045-PACE: new Ravi TTS take (speed 134, same final_script words, not time-stretched), clip centred between fixed B044 speech end 295.555167 and B046 onset 301.399583 so gaps balance 0.260/0.260 s (0.650 each unreachable with the slower in-band take). Gain = -1 dB rule. SKEL-FIX-B045-GAPS (row 5931, 2026-12-12): clip moved +0.389833 s to [296.205167, 301.52925] so gaps B044->B045 and B045->B046 are 0.650/0.650 s (-35 dBFS d=0.05); B046+ shifted +0.779667 s across later fragments. No re-take, no stretch.",

@@ -1,20 +1,20 @@
 {
-  "_readme": "B036-B040 fragment: narration, Ravi placeholder voice, shutter (F1) + picture (F-MERGE): ChatGPT's own B036 camera move (scene.py camera(u), 4.77 s smoothstep from the B035 top-down pose to the low view of the table with the window behind) over a layered 3D world, then camera fixed; glaze boats, [6,2,3] chips, SPEED axis. F-MERGE3: B036-B038 only (B039/B040 come back as BEAT-ADD); SPEED axis on B037 \"reference speed\", lift on B038 \"Watch the speedboat rise\" (estimated from voice timing, verify by ear). BA-B039: B039 beat-add (13-ray map on the cut settled camera, speedboat group fades, green stem). | EXEC-B036-PARITY (PLAN 2440): camera keys on film time (start on voice), B035 map/chips gone by voice+0.52, scene.py grid/axes colours, History/Size ink + axis arrows, origin->boat vectors, right-angle marks on \"perpendicular\", progressive window blur. | EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; sb/sbChip lift keys on film time (+2.1333). | EXEC-B037-PARITY (PLAN PLN-B037-039-r2 J1-J4b + J6 B037 pulses): flat grid fades film 256.25-256.85, cyan lattice lifts with wave 257.29-258.29, boats ride the lift then split (speedboat z2.99 by 262.55, houseboat z1.07 by 263.95), chip 0->2->3 in B037, teal SPEED arrow to houseboat, dark SPEED label. Visual clock film=cut+12.25. | EXEC-B038-PARITY (PLN-B037-039-r2 J5a/J5b/J6-B038/J7-ray): speedboat +0.30 rise film 263.43-264.61 to z3.28977, orange foot ring/dashed pin lines/dots from 263.10, B038 pulses retimed to live voice onsets, B039 speedboat ray #6d3c0d. Visual clock film=cut+12.25. | EXEC-B039-PARITY (PLN-B037-039-r2 J7a/J7b/J6-map): both boats + SPEED axis/label fade film 272.85-273.85 (houseboat fade added), speedboat/houseboat name plates in 273.85-274.35, lattice exit 272.32-273.82 kept (held-lattice render rejected: asset far stronger than cut faint grid), carried rays full opacity from 273.217 with vec arrows fading out (no double-fade), 13 rays thinned to 8px ink / 12px halo, map pulse 274.15. Visual clock film=cut+12.25. | EXEC-B039-PARITY-R rebased on dacffb7 (SKEL-FIX-B040): B039 end 278.237 kept. | EXEC-B040-REPLACE-SKEL: held B040 print+flash+shutter transplanted (flash film 278.8333333333333 on 'picture'-0.12, shutter 278.7613); skeleton caption/black for B040 removed in b040-045; beat record stays in b040-045 (278.237-281.173, current SKEL-FIX clock). | EXEC-B041 (PLN-B041, ARC-4): B041 still hold extends this settled flower/camera/cards across the collection boundary (nodes end 1e9, no re-grow/re-frame); D2 entry colours, Regular plates (A1), \"arrows\" group pulse; skeleton black/caption removed in b040-045. | EXEC-B042 (PLN-B042, ARC-4): B042 selection state on the settled flower - one focus ease film 284.07->284.75 dims the 11 (rays 0.26/tags 0.30), pair rays green (32,95,77) 1.5x, active light-green plates crossfade, tip rings peak on the spoken names (houseboat 284.44, cutter 285.62); keepsake card departs before V; end state holds into B043.",
+  "_readme": "B036-B040 fragment: narration, Ravi placeholder voice, shutter (F1) + picture (F-MERGE): ChatGPT's own B036 camera move (scene.py camera(u), 4.77 s smoothstep from the B035 top-down pose to the low view of the table with the window behind) over a layered 3D world, then camera fixed; glaze boats, [6,2,3] chips, SPEED axis. F-MERGE3: B036-B038 only (B039/B040 come back as BEAT-ADD); SPEED axis on B037 \"reference speed\", lift on B038 \"Watch the speedboat rise\" (estimated from voice timing, verify by ear). BA-B039: B039 beat-add (13-ray map on the cut settled camera, speedboat group fades, green stem). | EXEC-B036-PARITY (PLAN 2440): camera keys on film time (start on voice), B035 map/chips gone by voice+0.52, scene.py grid/axes colours, History/Size ink + axis arrows, origin->boat vectors, right-angle marks on \"perpendicular\", progressive window blur. | EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; sb/sbChip lift keys on film time (+2.1333). | EXEC-B037-PARITY (PLAN PLN-B037-039-r2 J1-J4b + J6 B037 pulses): flat grid fades film 256.25-256.85, cyan lattice lifts with wave 257.29-258.29, boats ride the lift then split (speedboat z2.99 by 262.55, houseboat z1.07 by 263.95), chip 0->2->3 in B037, teal SPEED arrow to houseboat, dark SPEED label. Visual clock film=cut+12.25. | EXEC-B038-PARITY (PLN-B037-039-r2 J5a/J5b/J6-B038/J7-ray): speedboat +0.30 rise film 263.43-264.61 to z3.28977, orange foot ring/dashed pin lines/dots from 263.10, B038 pulses retimed to live voice onsets, B039 speedboat ray #6d3c0d. Visual clock film=cut+12.25. | EXEC-B039-PARITY (PLN-B037-039-r2 J7a/J7b/J6-map): both boats + SPEED axis/label fade film 272.85-273.85 (houseboat fade added), speedboat/houseboat name plates in 273.85-274.35, lattice exit 272.32-273.82 kept (held-lattice render rejected: asset far stronger than cut faint grid), carried rays full opacity from 273.217 with vec arrows fading out (no double-fade), 13 rays thinned to 8px ink / 12px halo, map pulse 274.15. Visual clock film=cut+12.25. | EXEC-B039-PARITY-R rebased on dacffb7 (SKEL-FIX-B040): B039 end 278.237 kept. | EXEC-B040-REPLACE-SKEL: held B040 print+flash+shutter transplanted (flash film 278.8333333333333 on 'picture'-0.12, shutter 278.7613); skeleton caption/black for B040 removed in b040-045; beat record stays in b040-045 (278.237-281.173, current SKEL-FIX clock). | EXEC-B041 (PLN-B041, ARC-4): B041 still hold extends this settled flower/camera/cards across the collection boundary (nodes end 1e9, no re-grow/re-frame); D2 entry colours, Regular plates (A1), \"arrows\" group pulse; skeleton black/caption removed in b040-045. | EXEC-B042 (PLN-B042, ARC-4): B042 selection state on the settled flower - one focus ease film 284.07->284.75 dims the 11 (rays 0.26/tags 0.30), pair rays green (32,95,77) 1.5x, active light-green plates crossfade, tip rings peak on the spoken names (houseboat 284.44, cutter 285.62); keepsake card departs before V; end state holds into B043. | TX-U04-LOCK (row 9551, 2026-12-13): Unit 4 LOCKED wording for B036 s2 and B038 with new Ravi takes (same file names); later times retimed by plans/../work/9551/retime.py (film times: <255.5 kept incl. the 4.77 s camera move; 255.5-270.0 -1.75 s; 270.0-295.2 -4.612666 s; >=295.2 -3.699333 s across all later fragments/root). B038 pulses re-anchored: axis on \"Speed\", right-angle marks on \"touching\", Size arrow on \"size\", History arrow on \"history\" (new signal pulse-history-b038). src: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md (Hadi locked Unit 4 transcript 2026-12-12 21:03 EST)",
   "beats": [
     {
       "id": "B036",
       "unit": "U04",
       "start": 250.17,
-      "end": 257.657,
+      "end": 255.907,
       "written": {
-        "narration": "You guessed it again. We need a third number, and its direction, straight up from the tray, perpendicular to the last two."
+        "narration": "You guessed it again. We need a third number, pointing straight up from the tray."
       }
     },
     {
       "id": "B037",
       "unit": "U04",
-      "start": 257.657,
-      "end": 263.74,
+      "start": 255.907,
+      "end": 261.99,
       "written": {
         "narration": "Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below."
       }
@@ -22,17 +22,17 @@
     {
       "id": "B038",
       "unit": "U04",
-      "start": 263.74,
-      "end": 272.752,
+      "start": 261.99,
+      "end": 268.139334,
       "written": {
-        "narration": "Watch the speedboat rise. Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray."
+        "narration": "Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history."
       }
     },
     {
       "id": "B039",
       "unit": "U04",
-      "start": 272.752,
-      "end": 277.772,
+      "start": 268.139334,
+      "end": 273.159334,
       "written": {
         "narration": "What would our map look like if we gave every vessel a number for speed?"
       },
@@ -991,11 +991,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.47
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1032,11 +1032,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.47
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1073,11 +1073,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.47
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1114,11 +1114,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.47
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1155,11 +1155,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.47
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1196,11 +1196,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.47
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1237,11 +1237,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.47
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1278,11 +1278,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.47
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1319,11 +1319,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.47
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1360,11 +1360,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.47
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1401,11 +1401,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.47
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1442,11 +1442,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.47
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1483,11 +1483,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.47
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1524,11 +1524,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.47
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1565,11 +1565,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.47
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1606,11 +1606,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.47
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1647,11 +1647,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.47
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1688,11 +1688,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.47
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1729,11 +1729,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.67
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1770,11 +1770,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.67
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1811,11 +1811,11 @@
                   "smooth"
                 ],
                 [
-                  253.6517,
+                  251.9017,
                   0.67
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   0,
                   "smooth"
                 ]
@@ -1837,20 +1837,20 @@
             "tracks": {
               "opacity": [
                 [
-                  254.6917,
+                  252.9417,
                   0
                 ],
                 [
-                  254.9417,
+                  253.1917,
                   1,
                   "smooth"
                 ],
                 [
-                  255.1917,
+                  253.4417,
                   1
                 ],
                 [
-                  255.4417,
+                  253.6917,
                   0,
                   "smooth"
                 ]
@@ -1872,20 +1872,20 @@
             "tracks": {
               "opacity": [
                 [
-                  254.9417,
+                  253.1917,
                   0
                 ],
                 [
-                  255.1917,
+                  253.4417,
                   1,
                   "smooth"
                 ],
                 [
-                  255.4417,
+                  253.6917,
                   1
                 ],
                 [
-                  255.6917,
+                  253.9417,
                   0,
                   "smooth"
                 ]
@@ -1907,20 +1907,20 @@
             "tracks": {
               "opacity": [
                 [
-                  255.1917,
+                  253.4417,
                   0
                 ],
                 [
-                  255.4417,
+                  253.6917,
                   1,
                   "smooth"
                 ],
                 [
-                  255.6917,
+                  253.9417,
                   1
                 ],
                 [
-                  255.9417,
+                  254.1917,
                   0,
                   "smooth"
                 ]
@@ -1942,20 +1942,20 @@
             "tracks": {
               "opacity": [
                 [
-                  255.4417,
+                  253.6917,
                   0
                 ],
                 [
-                  255.9417,
+                  254.1917,
                   1,
                   "smooth"
                 ],
                 [
-                  269.7217,
+                  265.109034,
                   1
                 ],
                 [
-                  271.2217,
+                  266.609034,
                   0,
                   "smooth"
                 ]
@@ -2026,7 +2026,7 @@
                 "base": 4,
                 "add": [
                   {
-                    "signal": "pulse-directions-b038",
+                    "signal": "pulse-history-b038",
                     "out": "scale",
                     "gain": 6
                   }
@@ -2106,11 +2106,11 @@
                   "smooth"
                 ],
                 [
-                  270.6187,
+                  266.006034,
                   0.92
                 ],
                 [
-                  271.1187,
+                  266.506034,
                   0,
                   "smooth"
                 ]
@@ -2137,22 +2137,22 @@
                   "smooth"
                 ],
                 [
-                  270.6187,
+                  266.006034,
                   1
                 ],
                 [
-                  271.1187,
+                  266.506034,
                   0,
                   "smooth"
                 ]
               ],
               "color": [
                 [
-                  253.6517,
+                  251.9017,
                   "#994d1f"
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   "#6d3c0d",
                   "smooth"
                 ]
@@ -2180,22 +2180,22 @@
                   "smooth"
                 ],
                 [
-                  270.6187,
+                  266.006034,
                   1
                 ],
                 [
-                  271.1187,
+                  266.506034,
                   0,
                   "smooth"
                 ]
               ],
               "color": [
                 [
-                  253.6517,
+                  251.9017,
                   "#994d1f"
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   "#6d3c0d",
                   "smooth"
                 ]
@@ -2222,11 +2222,11 @@
                   "smooth"
                 ],
                 [
-                  270.6187,
+                  266.006034,
                   0.92
                 ],
                 [
-                  271.1187,
+                  266.506034,
                   0,
                   "smooth"
                 ]
@@ -2253,11 +2253,11 @@
                   "smooth"
                 ],
                 [
-                  270.6187,
+                  266.006034,
                   1
                 ],
                 [
-                  271.1187,
+                  266.506034,
                   0,
                   "smooth"
                 ]
@@ -2285,11 +2285,11 @@
                   "smooth"
                 ],
                 [
-                  270.6187,
+                  266.006034,
                   1
                 ],
                 [
-                  271.1187,
+                  266.506034,
                   0,
                   "smooth"
                 ]
@@ -2311,31 +2311,31 @@
             "tracks": {
               "draw": [
                 [
-                  257.6917,
+                  255.9417,
                   0
                 ],
                 [
-                  259.1917,
+                  257.4417,
                   1,
                   "standard"
                 ]
               ],
               "opacity": [
                 [
-                  257.6917,
+                  255.9417,
                   0
                 ],
                 [
-                  257.8917,
+                  256.1417,
                   1,
                   "smooth"
                 ],
                 [
-                  269.7217,
+                  265.109034,
                   1
                 ],
                 [
-                  271.2217,
+                  266.609034,
                   0,
                   "smooth"
                 ]
@@ -2362,22 +2362,22 @@
                   "smooth"
                 ],
                 [
-                  270.6187,
+                  266.006034,
                   0.73
                 ],
                 [
-                  271.1187,
+                  266.506034,
                   0,
                   "smooth"
                 ]
               ],
               "color": [
                 [
-                  253.6517,
+                  251.9017,
                   "#994d1f"
                 ],
                 [
-                  254.2517,
+                  252.5017,
                   "#6d3c0d",
                   "smooth"
                 ]
@@ -2404,11 +2404,11 @@
                   "smooth"
                 ],
                 [
-                  270.6187,
+                  266.006034,
                   0.73
                 ],
                 [
-                  271.1187,
+                  266.506034,
                   0,
                   "smooth"
                 ]
@@ -2436,11 +2436,11 @@
                   "smooth"
                 ],
                 [
-                  270.6187,
+                  266.006034,
                   0.94
                 ],
                 [
-                  271.1187,
+                  266.506034,
                   0,
                   "smooth"
                 ]
@@ -2459,29 +2459,29 @@
             "tracks": {
               "opacity": [
                 [
-                  254.6917,
+                  252.9417,
                   0
                 ],
                 [
-                  255.1917,
+                  253.4417,
                   0.94,
                   "smooth"
                 ],
                 [
-                  269.7217,
+                  265.109034,
                   0.94
                 ],
                 [
-                  271.2217,
+                  266.609034,
                   0,
                   "smooth"
                 ],
                 [
-                  270.6187,
+                  266.006034,
                   0
                 ],
                 [
-                  271.1187,
+                  266.506034,
                   0,
                   "smooth"
                 ]
@@ -2511,30 +2511,30 @@
             "tracks": {
               "draw": [
                 [
-                  253.6517,
+                  251.9017,
                   0
                 ],
                 [
-                  254.1517,
+                  252.4017,
                   1,
                   "standard"
                 ]
               ],
               "opacity": [
                 [
-                  253.6517,
+                  251.9017,
                   0
                 ],
                 [
-                  253.7517,
+                  252.0017,
                   1
                 ],
                 [
-                  270.8427,
+                  266.230034,
                   1
                 ],
                 [
-                  271.8427,
+                  267.230034,
                   0,
                   "standard"
                 ]
@@ -2574,30 +2574,30 @@
             "tracks": {
               "draw": [
                 [
-                  253.6517,
+                  251.9017,
                   0
                 ],
                 [
-                  254.1517,
+                  252.4017,
                   1,
                   "standard"
                 ]
               ],
               "opacity": [
                 [
-                  253.6517,
+                  251.9017,
                   0
                 ],
                 [
-                  253.7517,
+                  252.0017,
                   1
                 ],
                 [
-                  270.8427,
+                  266.230034,
                   1
                 ],
                 [
-                  271.8427,
+                  267.230034,
                   0,
                   "standard"
                 ]
@@ -2770,20 +2770,20 @@
             "tracks": {
               "opacity": [
                 [
-                  260.5017,
+                  258.7517,
                   0
                 ],
                 [
-                  260.8017,
+                  259.0517,
                   0.94,
                   "smooth"
                 ],
                 [
-                  264.4017,
+                  262.6517,
                   0.94
                 ],
                 [
-                  265.0517,
+                  263.3017,
                   0,
                   "smooth"
                 ]
@@ -2815,29 +2815,29 @@
             "tracks": {
               "opacity": [
                 [
-                  260.5017,
+                  258.7517,
                   0
                 ],
                 [
-                  260.8017,
+                  259.0517,
                   0.94,
                   "smooth"
                 ],
                 [
-                  264.4017,
+                  262.6517,
                   0.94
                 ],
                 [
-                  265.0517,
+                  263.3017,
                   0.66,
                   "smooth"
                 ],
                 [
-                  269.7217,
+                  265.109034,
                   0.66
                 ],
                 [
-                  271.2217,
+                  266.609034,
                   0,
                   "smooth"
                 ]
@@ -2859,20 +2859,20 @@
             "tracks": {
               "opacity": [
                 [
-                  260.5017,
+                  258.7517,
                   0
                 ],
                 [
-                  260.8017,
+                  259.0517,
                   0.66,
                   "smooth"
                 ],
                 [
-                  269.7217,
+                  265.109034,
                   0.66
                 ],
                 [
-                  271.2217,
+                  266.609034,
                   0,
                   "smooth"
                 ]
@@ -2891,20 +2891,20 @@
             "tracks": {
               "opacity": [
                 [
-                  260.5017,
+                  258.7517,
                   0
                 ],
                 [
-                  260.8017,
+                  259.0517,
                   1,
                   "smooth"
                 ],
                 [
-                  269.7217,
+                  265.109034,
                   1
                 ],
                 [
-                  271.2217,
+                  266.609034,
                   0,
                   "smooth"
                 ]
@@ -2933,20 +2933,20 @@
             "tracks": {
               "opacity": [
                 [
-                  260.5017,
+                  258.7517,
                   0
                 ],
                 [
-                  260.8017,
+                  259.0517,
                   1,
                   "smooth"
                 ],
                 [
-                  269.7217,
+                  265.109034,
                   1
                 ],
                 [
-                  271.2217,
+                  266.609034,
                   0,
                   "smooth"
                 ]
@@ -3465,16 +3465,16 @@
                   "smooth"
                 ],
                 [
-                  256.3017,
+                  254.5517,
                   1,
                   "standard"
                 ],
                 [
-                  270.2517,
+                  265.639034,
                   1
                 ],
                 [
-                  271.2517,
+                  266.639034,
                   0,
                   "standard"
                 ]
@@ -3509,20 +3509,20 @@
             "tracks": {
               "opacity": [
                 [
-                  256.9617,
+                  255.2117,
                   0
                 ],
                 [
-                  257.2617,
+                  255.5117,
                   1,
                   "standard"
                 ],
                 [
-                  270.2517,
+                  265.639034,
                   1
                 ],
                 [
-                  271.2517,
+                  266.639034,
                   0,
                   "standard"
                 ]
@@ -3630,11 +3630,11 @@
                   "standard"
                 ],
                 [
-                  270.2517,
+                  265.639034,
                   1
                 ],
                 [
-                  271.2517,
+                  266.639034,
                   0,
                   "standard"
                 ]
@@ -3742,11 +3742,11 @@
                   "standard"
                 ],
                 [
-                  270.2517,
+                  265.639034,
                   1
                 ],
                 [
-                  271.2517,
+                  266.639034,
                   0,
                   "standard"
                 ]
@@ -3859,11 +3859,11 @@
                   "standard"
                 ],
                 [
-                  256.6917,
+                  254.9417,
                   1
                 ],
                 [
-                  256.8917,
+                  255.1417,
                   0,
                   "standard"
                 ]
@@ -3884,20 +3884,20 @@
             "tracks": {
               "opacity": [
                 [
-                  256.6917,
+                  254.9417,
                   0
                 ],
                 [
-                  256.8917,
+                  255.1417,
                   1,
                   "standard"
                 ],
                 [
-                  257.1917,
+                  255.4417,
                   1
                 ],
                 [
-                  257.3917,
+                  255.6417,
                   0,
                   "standard"
                 ]
@@ -3918,20 +3918,20 @@
             "tracks": {
               "opacity": [
                 [
-                  257.1917,
+                  255.4417,
                   0
                 ],
                 [
-                  257.3917,
+                  255.6417,
                   1,
                   "standard"
                 ],
                 [
-                  259.4217,
+                  257.6717,
                   1
                 ],
                 [
-                  259.9217,
+                  258.1717,
                   0,
                   "standard"
                 ]
@@ -3951,7 +3951,7 @@
           720
         ],
         "time": [
-          270.6187,
+          266.006034,
           1000000000.0
         ],
         "id": "b039-map-halo",
@@ -3970,21 +3970,21 @@
             "tracks": {
               "draw": [
                 [
-                  270.8688,
+                  266.256134,
                   1
                 ]
               ],
               "opacity": [
                 [
-                  270.6187,
+                  266.006034,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -4016,24 +4016,24 @@
             "tracks": {
               "draw": [
                 [
-                  270.8688,
+                  266.256134,
                   1
                 ]
               ],
               "opacity": [
                 [
-                  270.6187,
+                  266.006034,
                   1
                 ]
               ],
               "width": {
                 "base": [
                   [
-                    281.471667,
+                    276.859001,
                     15
                   ],
                   [
-                    282.151667,
+                    277.539001,
                     20,
                     "smoothstep"
                   ]
@@ -4063,30 +4063,30 @@
             "tracks": {
               "draw": [
                 [
-                  270.7688,
+                  266.156134,
                   0
                 ],
                 [
-                  271.8188,
+                  267.206134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  270.7688,
+                  266.156134,
                   0
                 ],
                 [
-                  270.8188,
+                  266.206134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -4118,30 +4118,30 @@
             "tracks": {
               "draw": [
                 [
-                  271.0838,
+                  266.471134,
                   0
                 ],
                 [
-                  272.1338,
+                  267.521134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  271.0838,
+                  266.471134,
                   0
                 ],
                 [
-                  271.1338,
+                  266.521134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -4173,30 +4173,30 @@
             "tracks": {
               "draw": [
                 [
-                  271.3988,
+                  266.786134,
                   0
                 ],
                 [
-                  272.4488,
+                  267.836134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  271.3988,
+                  266.786134,
                   0
                 ],
                 [
-                  271.4488,
+                  266.836134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -4228,30 +4228,30 @@
             "tracks": {
               "draw": [
                 [
-                  271.7138,
+                  267.101134,
                   0
                 ],
                 [
-                  272.7638,
+                  268.151134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  271.7138,
+                  267.101134,
                   0
                 ],
                 [
-                  271.7638,
+                  267.151134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -4283,30 +4283,30 @@
             "tracks": {
               "draw": [
                 [
-                  272.0288,
+                  267.416134,
                   0
                 ],
                 [
-                  273.0788,
+                  268.466134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  272.0288,
+                  267.416134,
                   0
                 ],
                 [
-                  272.0788,
+                  267.466134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -4338,30 +4338,30 @@
             "tracks": {
               "draw": [
                 [
-                  272.3438,
+                  267.731134,
                   0
                 ],
                 [
-                  273.3938,
+                  268.781134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  272.3438,
+                  267.731134,
                   0
                 ],
                 [
-                  272.3938,
+                  267.781134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -4393,30 +4393,30 @@
             "tracks": {
               "draw": [
                 [
-                  272.6588,
+                  268.046134,
                   0
                 ],
                 [
-                  273.7088,
+                  269.096134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  272.6588,
+                  268.046134,
                   0
                 ],
                 [
-                  272.7088,
+                  268.096134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -4448,30 +4448,30 @@
             "tracks": {
               "draw": [
                 [
-                  272.9738,
+                  268.361134,
                   0
                 ],
                 [
-                  274.0238,
+                  269.411134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  272.9738,
+                  268.361134,
                   0
                 ],
                 [
-                  273.0238,
+                  268.411134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -4503,30 +4503,30 @@
             "tracks": {
               "draw": [
                 [
-                  273.2888,
+                  268.676134,
                   0
                 ],
                 [
-                  274.3388,
+                  269.726134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  273.2888,
+                  268.676134,
                   0
                 ],
                 [
-                  273.3388,
+                  268.726134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -4558,30 +4558,30 @@
             "tracks": {
               "draw": [
                 [
-                  273.6038,
+                  268.991134,
                   0
                 ],
                 [
-                  274.1038,
+                  269.491134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  273.6038,
+                  268.991134,
                   0
                 ],
                 [
-                  273.6538,
+                  269.041134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -4613,33 +4613,33 @@
             "tracks": {
               "draw": [
                 [
-                  273.9188,
+                  269.306134,
                   0
                 ],
                 [
-                  274.9688,
+                  270.356134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  273.9188,
+                  269.306134,
                   0
                 ],
                 [
-                  273.9688,
+                  269.356134,
                   1
                 ]
               ],
               "width": {
                 "base": [
                   [
-                    281.471667,
+                    276.859001,
                     15
                   ],
                   [
-                    282.151667,
+                    277.539001,
                     20,
                     "smoothstep"
                   ]
@@ -4668,7 +4668,7 @@
           720
         ],
         "time": [
-          270.6187,
+          266.006034,
           1000000000.0
         ],
         "id": "b039-map",
@@ -4683,11 +4683,11 @@
             "tracks": {
               "opacity": [
                 [
-                  270.8688,
+                  266.256134,
                   0
                 ],
                 [
-                  271.2688,
+                  266.656134,
                   1,
                   "standard"
                 ]
@@ -4719,21 +4719,21 @@
             "tracks": {
               "draw": [
                 [
-                  270.8688,
+                  266.256134,
                   1
                 ]
               ],
               "opacity": [
                 [
-                  270.6187,
+                  266.006034,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -4762,15 +4762,15 @@
             "tracks": {
               "opacity": [
                 [
-                  270.6187,
+                  266.006034,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -4789,22 +4789,22 @@
             "tracks": {
               "draw": [
                 [
-                  271.2517,
+                  266.639034,
                   0
                 ],
                 [
-                  271.7517,
+                  267.139034,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.35,
                   "smoothstep"
                 ]
@@ -4825,20 +4825,20 @@
             "tracks": {
               "opacity": [
                 [
-                  271.2517,
+                  266.639034,
                   0
                 ],
                 [
-                  271.7517,
+                  267.139034,
                   1,
                   "smoothstep"
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.3,
                   "smoothstep"
                 ]
@@ -4860,24 +4860,24 @@
             "tracks": {
               "draw": [
                 [
-                  270.8688,
+                  266.256134,
                   1
                 ]
               ],
               "opacity": [
                 [
-                  270.6187,
+                  266.006034,
                   1
                 ]
               ],
               "width": {
                 "base": [
                   [
-                    281.471667,
+                    276.859001,
                     10
                   ],
                   [
-                    282.151667,
+                    277.539001,
                     15,
                     "smoothstep"
                   ]
@@ -4892,11 +4892,11 @@
               },
               "color": [
                 [
-                  281.471667,
+                  276.859001,
                   "#288055"
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   "#205f4d",
                   "smoothstep"
                 ]
@@ -4915,7 +4915,7 @@
             "tracks": {
               "opacity": [
                 [
-                  270.6187,
+                  266.006034,
                   1
                 ]
               ]
@@ -4933,11 +4933,11 @@
             "tracks": {
               "draw": [
                 [
-                  271.2517,
+                  266.639034,
                   0
                 ],
                 [
-                  271.7517,
+                  267.139034,
                   1,
                   "smoothstep"
                 ]
@@ -4958,20 +4958,20 @@
             "tracks": {
               "opacity": [
                 [
-                  271.2517,
+                  266.639034,
                   0
                 ],
                 [
-                  271.7517,
+                  267.139034,
                   1,
                   "smoothstep"
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0,
                   "smoothstep"
                 ]
@@ -4993,30 +4993,30 @@
             "tracks": {
               "draw": [
                 [
-                  270.7688,
+                  266.156134,
                   0
                 ],
                 [
-                  271.8188,
+                  267.206134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  270.7688,
+                  266.156134,
                   0
                 ],
                 [
-                  270.8188,
+                  266.206134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -5045,19 +5045,19 @@
             "tracks": {
               "opacity": [
                 [
-                  271.6688,
+                  267.056134,
                   0
                 ],
                 [
-                  271.8188,
+                  267.206134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -5075,22 +5075,22 @@
             "tracks": {
               "draw": [
                 [
-                  271.2388,
+                  266.626134,
                   0
                 ],
                 [
-                  271.8188,
+                  267.206134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.35,
                   "smoothstep"
                 ]
@@ -5111,20 +5111,20 @@
             "tracks": {
               "opacity": [
                 [
-                  271.4488,
+                  266.836134,
                   0
                 ],
                 [
-                  271.9688,
+                  267.356134,
                   1,
                   "smoothstep"
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.3,
                   "smoothstep"
                 ]
@@ -5146,30 +5146,30 @@
             "tracks": {
               "draw": [
                 [
-                  271.0838,
+                  266.471134,
                   0
                 ],
                 [
-                  272.1338,
+                  267.521134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  271.0838,
+                  266.471134,
                   0
                 ],
                 [
-                  271.1338,
+                  266.521134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -5198,19 +5198,19 @@
             "tracks": {
               "opacity": [
                 [
-                  271.9838,
+                  267.371134,
                   0
                 ],
                 [
-                  272.1338,
+                  267.521134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -5228,22 +5228,22 @@
             "tracks": {
               "draw": [
                 [
-                  271.5538,
+                  266.941134,
                   0
                 ],
                 [
-                  272.1338,
+                  267.521134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.35,
                   "smoothstep"
                 ]
@@ -5264,20 +5264,20 @@
             "tracks": {
               "opacity": [
                 [
-                  271.7638,
+                  267.151134,
                   0
                 ],
                 [
-                  272.2838,
+                  267.671134,
                   1,
                   "smoothstep"
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.3,
                   "smoothstep"
                 ]
@@ -5299,30 +5299,30 @@
             "tracks": {
               "draw": [
                 [
-                  271.3988,
+                  266.786134,
                   0
                 ],
                 [
-                  272.4488,
+                  267.836134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  271.3988,
+                  266.786134,
                   0
                 ],
                 [
-                  271.4488,
+                  266.836134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -5351,19 +5351,19 @@
             "tracks": {
               "opacity": [
                 [
-                  272.2988,
+                  267.686134,
                   0
                 ],
                 [
-                  272.4488,
+                  267.836134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -5381,22 +5381,22 @@
             "tracks": {
               "draw": [
                 [
-                  271.8688,
+                  267.256134,
                   0
                 ],
                 [
-                  272.4488,
+                  267.836134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.35,
                   "smoothstep"
                 ]
@@ -5417,20 +5417,20 @@
             "tracks": {
               "opacity": [
                 [
-                  272.0788,
+                  267.466134,
                   0
                 ],
                 [
-                  272.5988,
+                  267.986134,
                   1,
                   "smoothstep"
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.3,
                   "smoothstep"
                 ]
@@ -5452,30 +5452,30 @@
             "tracks": {
               "draw": [
                 [
-                  271.7138,
+                  267.101134,
                   0
                 ],
                 [
-                  272.7638,
+                  268.151134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  271.7138,
+                  267.101134,
                   0
                 ],
                 [
-                  271.7638,
+                  267.151134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -5504,19 +5504,19 @@
             "tracks": {
               "opacity": [
                 [
-                  272.6138,
+                  268.001134,
                   0
                 ],
                 [
-                  272.7638,
+                  268.151134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -5534,22 +5534,22 @@
             "tracks": {
               "draw": [
                 [
-                  272.1838,
+                  267.571134,
                   0
                 ],
                 [
-                  272.7638,
+                  268.151134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.35,
                   "smoothstep"
                 ]
@@ -5570,20 +5570,20 @@
             "tracks": {
               "opacity": [
                 [
-                  272.3938,
+                  267.781134,
                   0
                 ],
                 [
-                  272.9138,
+                  268.301134,
                   1,
                   "smoothstep"
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.3,
                   "smoothstep"
                 ]
@@ -5605,30 +5605,30 @@
             "tracks": {
               "draw": [
                 [
-                  272.0288,
+                  267.416134,
                   0
                 ],
                 [
-                  273.0788,
+                  268.466134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  272.0288,
+                  267.416134,
                   0
                 ],
                 [
-                  272.0788,
+                  267.466134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -5657,19 +5657,19 @@
             "tracks": {
               "opacity": [
                 [
-                  272.9288,
+                  268.316134,
                   0
                 ],
                 [
-                  273.0788,
+                  268.466134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -5687,22 +5687,22 @@
             "tracks": {
               "draw": [
                 [
-                  272.4988,
+                  267.886134,
                   0
                 ],
                 [
-                  273.0788,
+                  268.466134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.35,
                   "smoothstep"
                 ]
@@ -5723,20 +5723,20 @@
             "tracks": {
               "opacity": [
                 [
-                  272.7088,
+                  268.096134,
                   0
                 ],
                 [
-                  273.2288,
+                  268.616134,
                   1,
                   "smoothstep"
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.3,
                   "smoothstep"
                 ]
@@ -5758,30 +5758,30 @@
             "tracks": {
               "draw": [
                 [
-                  272.3438,
+                  267.731134,
                   0
                 ],
                 [
-                  273.3938,
+                  268.781134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  272.3438,
+                  267.731134,
                   0
                 ],
                 [
-                  272.3938,
+                  267.781134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -5810,19 +5810,19 @@
             "tracks": {
               "opacity": [
                 [
-                  273.2438,
+                  268.631134,
                   0
                 ],
                 [
-                  273.3938,
+                  268.781134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -5840,22 +5840,22 @@
             "tracks": {
               "draw": [
                 [
-                  272.8138,
+                  268.201134,
                   0
                 ],
                 [
-                  273.3938,
+                  268.781134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.35,
                   "smoothstep"
                 ]
@@ -5876,20 +5876,20 @@
             "tracks": {
               "opacity": [
                 [
-                  273.0238,
+                  268.411134,
                   0
                 ],
                 [
-                  273.5438,
+                  268.931134,
                   1,
                   "smoothstep"
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.3,
                   "smoothstep"
                 ]
@@ -5911,30 +5911,30 @@
             "tracks": {
               "draw": [
                 [
-                  272.6588,
+                  268.046134,
                   0
                 ],
                 [
-                  273.7088,
+                  269.096134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  272.6588,
+                  268.046134,
                   0
                 ],
                 [
-                  272.7088,
+                  268.096134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -5963,19 +5963,19 @@
             "tracks": {
               "opacity": [
                 [
-                  273.5588,
+                  268.946134,
                   0
                 ],
                 [
-                  273.7088,
+                  269.096134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -5993,22 +5993,22 @@
             "tracks": {
               "draw": [
                 [
-                  273.1288,
+                  268.516134,
                   0
                 ],
                 [
-                  273.7088,
+                  269.096134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.35,
                   "smoothstep"
                 ]
@@ -6029,20 +6029,20 @@
             "tracks": {
               "opacity": [
                 [
-                  273.3388,
+                  268.726134,
                   0
                 ],
                 [
-                  273.8588,
+                  269.246134,
                   1,
                   "smoothstep"
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.3,
                   "smoothstep"
                 ]
@@ -6064,30 +6064,30 @@
             "tracks": {
               "draw": [
                 [
-                  272.9738,
+                  268.361134,
                   0
                 ],
                 [
-                  274.0238,
+                  269.411134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  272.9738,
+                  268.361134,
                   0
                 ],
                 [
-                  273.0238,
+                  268.411134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -6116,19 +6116,19 @@
             "tracks": {
               "opacity": [
                 [
-                  273.8738,
+                  269.261134,
                   0
                 ],
                 [
-                  274.0238,
+                  269.411134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -6146,22 +6146,22 @@
             "tracks": {
               "draw": [
                 [
-                  273.4438,
+                  268.831134,
                   0
                 ],
                 [
-                  274.0238,
+                  269.411134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.35,
                   "smoothstep"
                 ]
@@ -6182,20 +6182,20 @@
             "tracks": {
               "opacity": [
                 [
-                  273.6538,
+                  269.041134,
                   0
                 ],
                 [
-                  274.1738,
+                  269.561134,
                   1,
                   "smoothstep"
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.3,
                   "smoothstep"
                 ]
@@ -6217,30 +6217,30 @@
             "tracks": {
               "draw": [
                 [
-                  273.2888,
+                  268.676134,
                   0
                 ],
                 [
-                  274.3388,
+                  269.726134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  273.2888,
+                  268.676134,
                   0
                 ],
                 [
-                  273.3388,
+                  268.726134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -6269,19 +6269,19 @@
             "tracks": {
               "opacity": [
                 [
-                  274.1888,
+                  269.576134,
                   0
                 ],
                 [
-                  274.3388,
+                  269.726134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -6299,22 +6299,22 @@
             "tracks": {
               "draw": [
                 [
-                  273.7588,
+                  269.146134,
                   0
                 ],
                 [
-                  274.3388,
+                  269.726134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.35,
                   "smoothstep"
                 ]
@@ -6335,20 +6335,20 @@
             "tracks": {
               "opacity": [
                 [
-                  273.9688,
+                  269.356134,
                   0
                 ],
                 [
-                  274.4888,
+                  269.876134,
                   1,
                   "smoothstep"
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.3,
                   "smoothstep"
                 ]
@@ -6370,30 +6370,30 @@
             "tracks": {
               "draw": [
                 [
-                  273.6038,
+                  268.991134,
                   0
                 ],
                 [
-                  274.1038,
+                  269.491134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  273.6038,
+                  268.991134,
                   0
                 ],
                 [
-                  273.6538,
+                  269.041134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -6422,19 +6422,19 @@
             "tracks": {
               "opacity": [
                 [
-                  273.9538,
+                  269.341134,
                   0
                 ],
                 [
-                  274.1038,
+                  269.491134,
                   1
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.26,
                   "smoothstep"
                 ]
@@ -6452,22 +6452,22 @@
             "tracks": {
               "draw": [
                 [
-                  273.7738,
+                  269.161134,
                   0
                 ],
                 [
-                  274.1038,
+                  269.491134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.35,
                   "smoothstep"
                 ]
@@ -6488,20 +6488,20 @@
             "tracks": {
               "opacity": [
                 [
-                  273.8038,
+                  269.191134,
                   0
                 ],
                 [
-                  274.1338,
+                  269.521134,
                   1,
                   "smoothstep"
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0.3,
                   "smoothstep"
                 ]
@@ -6523,33 +6523,33 @@
             "tracks": {
               "draw": [
                 [
-                  273.9188,
+                  269.306134,
                   0
                 ],
                 [
-                  274.9688,
+                  270.356134,
                   1,
                   "smoothstep"
                 ]
               ],
               "opacity": [
                 [
-                  273.9188,
+                  269.306134,
                   0
                 ],
                 [
-                  273.9688,
+                  269.356134,
                   1
                 ]
               ],
               "width": {
                 "base": [
                   [
-                    281.471667,
+                    276.859001,
                     10
                   ],
                   [
-                    282.151667,
+                    277.539001,
                     15,
                     "smoothstep"
                   ]
@@ -6564,11 +6564,11 @@
               },
               "color": [
                 [
-                  281.471667,
+                  276.859001,
                   "#c18324"
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   "#205f4d",
                   "smoothstep"
                 ]
@@ -6587,11 +6587,11 @@
             "tracks": {
               "opacity": [
                 [
-                  274.8188,
+                  270.206134,
                   0
                 ],
                 [
-                  274.9688,
+                  270.356134,
                   1
                 ]
               ]
@@ -6608,11 +6608,11 @@
             "tracks": {
               "draw": [
                 [
-                  274.3888,
+                  269.776134,
                   0
                 ],
                 [
-                  274.9688,
+                  270.356134,
                   1,
                   "smoothstep"
                 ]
@@ -6633,20 +6633,20 @@
             "tracks": {
               "opacity": [
                 [
-                  274.5988,
+                  269.986134,
                   0
                 ],
                 [
-                  275.1188,
+                  270.506134,
                   1,
                   "smoothstep"
                 ],
                 [
-                  281.471667,
+                  276.859001,
                   1
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   0,
                   "smoothstep"
                 ]
@@ -6689,11 +6689,11 @@
             "tracks": {
               "opacity": [
                 [
-                  281.471667,
+                  276.859001,
                   0
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   1,
                   "smoothstep"
                 ]
@@ -6751,11 +6751,11 @@
             "tracks": {
               "opacity": [
                 [
-                  281.471667,
+                  276.859001,
                   0
                 ],
                 [
-                  282.151667,
+                  277.539001,
                   1,
                   "smoothstep"
                 ]
@@ -6807,7 +6807,7 @@
         "id": "print-b040",
         "type": "group",
         "time": [
-          276.235,
+          271.622334,
           1000000000.0
         ],
         "box": [
@@ -6824,487 +6824,487 @@
         "tracks": {
           "opacity": [
             [
-              276.235,
+              271.622334,
               0.0
             ],
             [
-              276.485,
+              271.872334,
               1.0
             ],
             [
-              280.811667,
+              276.199001,
               1.0
             ],
             [
-              281.341667,
+              276.729001,
               0.0,
               "smoothstep"
             ]
           ],
           "x": [
             [
-              276.235,
+              271.622334,
               100.0
             ],
             [
-              276.5183,
+              271.905634,
               100.13407,
               "linear"
             ],
             [
-              276.5517,
+              271.939034,
               101.07259,
               "linear"
             ],
             [
-              276.585,
+              271.972334,
               103.62,
               "linear"
             ],
             [
-              276.6183,
+              272.005634,
               108.58074,
               "linear"
             ],
             [
-              276.6517,
+              272.039034,
               116.75926,
               "linear"
             ],
             [
-              276.685,
+              272.072334,
               128.96,
               "linear"
             ],
             [
-              276.7183,
+              272.105634,
               145.98741,
               "linear"
             ],
             [
-              276.7517,
+              272.139034,
               168.64593,
               "linear"
             ],
             [
-              276.785,
+              272.172334,
               197.74,
               "linear"
             ],
             [
-              276.8183,
+              272.205634,
               234.07407,
               "linear"
             ],
             [
-              276.8517,
+              272.239034,
               278.45259,
               "linear"
             ],
             [
-              276.885,
+              272.272334,
               331.68,
               "linear"
             ],
             [
-              276.9183,
+              272.305634,
               394.56074,
               "linear"
             ],
             [
-              276.9517,
+              272.339034,
               467.89926,
               "linear"
             ],
             [
-              276.985,
+              272.372334,
               552.5,
               "linear"
             ],
             [
-              277.0183,
+              272.405634,
               637.10074,
               "linear"
             ],
             [
-              277.0517,
+              272.439034,
               710.43926,
               "linear"
             ],
             [
-              277.085,
+              272.472334,
               773.32,
               "linear"
             ],
             [
-              277.1183,
+              272.505634,
               826.54741,
               "linear"
             ],
             [
-              277.1517,
+              272.539034,
               870.92593,
               "linear"
             ],
             [
-              277.185,
+              272.572334,
               907.26,
               "linear"
             ],
             [
-              277.2183,
+              272.605634,
               936.35407,
               "linear"
             ],
             [
-              277.2517,
+              272.639034,
               959.01259,
               "linear"
             ],
             [
-              277.285,
+              272.672334,
               976.04,
               "linear"
             ],
             [
-              277.3183,
+              272.705634,
               988.24074,
               "linear"
             ],
             [
-              277.3517,
+              272.739034,
               996.41926,
               "linear"
             ],
             [
-              277.385,
+              272.772334,
               1001.38,
               "linear"
             ],
             [
-              277.4183,
+              272.805634,
               1003.92741,
               "linear"
             ],
             [
-              277.4517,
+              272.839034,
               1004.86593,
               "linear"
             ],
             [
-              277.485,
+              272.872334,
               1005.0,
               "linear"
             ]
           ],
           "y": [
             [
-              276.235,
+              271.622334,
               67.5
             ],
             [
-              276.5183,
+              271.905634,
               67.55074,
               "linear"
             ],
             [
-              276.5517,
+              271.939034,
               67.90593,
               "linear"
             ],
             [
-              276.585,
+              271.972334,
               68.87,
               "linear"
             ],
             [
-              276.6183,
+              272.005634,
               70.74741,
               "linear"
             ],
             [
-              276.6517,
+              272.039034,
               73.84259,
               "linear"
             ],
             [
-              276.685,
+              272.072334,
               78.46,
               "linear"
             ],
             [
-              276.7183,
+              272.105634,
               84.90407,
               "linear"
             ],
             [
-              276.7517,
+              272.139034,
               93.47926,
               "linear"
             ],
             [
-              276.785,
+              272.172334,
               104.49,
               "linear"
             ],
             [
-              276.8183,
+              272.205634,
               118.24074,
               "linear"
             ],
             [
-              276.8517,
+              272.239034,
               135.03593,
               "linear"
             ],
             [
-              276.885,
+              272.272334,
               155.18,
               "linear"
             ],
             [
-              276.9183,
+              272.305634,
               178.97741,
               "linear"
             ],
             [
-              276.9517,
+              272.339034,
               206.73259,
               "linear"
             ],
             [
-              276.985,
+              272.372334,
               238.75,
               "linear"
             ],
             [
-              277.0183,
+              272.405634,
               270.76741,
               "linear"
             ],
             [
-              277.0517,
+              272.439034,
               298.52259,
               "linear"
             ],
             [
-              277.085,
+              272.472334,
               322.32,
               "linear"
             ],
             [
-              277.1183,
+              272.505634,
               342.46407,
               "linear"
             ],
             [
-              277.1517,
+              272.539034,
               359.25926,
               "linear"
             ],
             [
-              277.185,
+              272.572334,
               373.01,
               "linear"
             ],
             [
-              277.2183,
+              272.605634,
               384.02074,
               "linear"
             ],
             [
-              277.2517,
+              272.639034,
               392.59593,
               "linear"
             ],
             [
-              277.285,
+              272.672334,
               399.04,
               "linear"
             ],
             [
-              277.3183,
+              272.705634,
               403.65741,
               "linear"
             ],
             [
-              277.3517,
+              272.739034,
               406.75259,
               "linear"
             ],
             [
-              277.385,
+              272.772334,
               408.63,
               "linear"
             ],
             [
-              277.4183,
+              272.805634,
               409.59407,
               "linear"
             ],
             [
-              277.4517,
+              272.839034,
               409.94926,
               "linear"
             ],
             [
-              277.485,
+              272.872334,
               410.0,
               "linear"
             ]
           ],
           "scale": [
             [
-              276.235,
+              271.622334,
               0.9
             ],
             [
-              276.5183,
+              271.905634,
               0.89989,
               "linear"
             ],
             [
-              276.5517,
+              271.939034,
               0.89911,
               "linear"
             ],
             [
-              276.585,
+              271.972334,
               0.897,
               "linear"
             ],
             [
-              276.6183,
+              272.005634,
               0.89289,
               "linear"
             ],
             [
-              276.6517,
+              272.039034,
               0.88611,
               "linear"
             ],
             [
-              276.685,
+              272.072334,
               0.876,
               "linear"
             ],
             [
-              276.7183,
+              272.105634,
               0.86189,
               "linear"
             ],
             [
-              276.7517,
+              272.139034,
               0.84311,
               "linear"
             ],
             [
-              276.785,
+              272.172334,
               0.819,
               "linear"
             ],
             [
-              276.8183,
+              272.205634,
               0.78889,
               "linear"
             ],
             [
-              276.8517,
+              272.239034,
               0.75211,
               "linear"
             ],
             [
-              276.885,
+              272.272334,
               0.708,
               "linear"
             ],
             [
-              276.9183,
+              272.305634,
               0.65589,
               "linear"
             ],
             [
-              276.9517,
+              272.339034,
               0.59511,
               "linear"
             ],
             [
-              276.985,
+              272.372334,
               0.525,
               "linear"
             ],
             [
-              277.0183,
+              272.405634,
               0.45489,
               "linear"
             ],
             [
-              277.0517,
+              272.439034,
               0.39411,
               "linear"
             ],
             [
-              277.085,
+              272.472334,
               0.342,
               "linear"
             ],
             [
-              277.1183,
+              272.505634,
               0.29789,
               "linear"
             ],
             [
-              277.1517,
+              272.539034,
               0.26111,
               "linear"
             ],
             [
-              277.185,
+              272.572334,
               0.231,
               "linear"
             ],
             [
-              277.2183,
+              272.605634,
               0.20689,
               "linear"
             ],
             [
-              277.2517,
+              272.639034,
               0.18811,
               "linear"
             ],
             [
-              277.285,
+              272.672334,
               0.174,
               "linear"
             ],
             [
-              277.3183,
+              272.705634,
               0.16389,
               "linear"
             ],
             [
-              277.3517,
+              272.739034,
               0.15711,
               "linear"
             ],
             [
-              277.385,
+              272.772334,
               0.153,
               "linear"
             ],
             [
-              277.4183,
+              272.805634,
               0.15089,
               "linear"
             ],
             [
-              277.4517,
+              272.839034,
               0.15011,
               "linear"
             ],
             [
-              277.485,
+              272.872334,
               0.15,
               "linear"
             ]
@@ -7429,8 +7429,8 @@
         "id": "flash-b040",
         "type": "path",
         "time": [
-          276.135,
-          276.535
+          271.522334,
+          271.922334
         ],
         "path": {
           "d": "M 0 0 L 1280 0 L 1280 720 L 0 720 Z",
@@ -7443,51 +7443,51 @@
         "tracks": {
           "opacity": [
             [
-              276.155,
+              271.542334,
               0.0
             ],
             [
-              276.235,
+              271.622334,
               0.55,
               "linear"
             ],
             [
-              276.2663,
+              271.653634,
               0.5457,
               "linear"
             ],
             [
-              276.2975,
+              271.684834,
               0.5156,
               "linear"
             ],
             [
-              276.3288,
+              271.716134,
               0.434,
               "linear"
             ],
             [
-              276.36,
+              271.747334,
               0.275,
               "linear"
             ],
             [
-              276.3913,
+              271.778634,
               0.116,
               "linear"
             ],
             [
-              276.4225,
+              271.809834,
               0.0344,
               "linear"
             ],
             [
-              276.4538,
+              271.841134,
               0.0043,
               "linear"
             ],
             [
-              276.485,
+              271.872334,
               0.0,
               "linear"
             ]
@@ -7506,8 +7506,8 @@
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
-      "mention": "B038 \"Speed\" (SPEED /s/) stressed onset film 267.6177 (clip 3.1625s, 5 ms waveform scan of placed B038_ravi.wav, rows 6166/6169; ASR word ID only)",
-      "sync": "peak = at+attack = 267.5977 = onset -20 ms (row 6169, retimed); house shape 0.10/0.15/0.20, one pulse per mention, peaks >=0.5 s apart"
+      "mention": "B038 \"Speed\" stressed onset film 265.4777 (clip 3.2375s of placed B038_ravi.wav, TX-U04-LOCK (row 9551, 2026-12-13); SPEED /s/, HF scan 3.245 - 0.0075 calibration)",
+      "sync": "peak = at+attack = 265.4577 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object"
     },
     "pulse-axis-b038": {
       "type": "pulse",
@@ -7518,8 +7518,8 @@
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
-      "mention": "B038 \"axis\" (AX-is vowel) stressed onset film 269.9627 (clip 5.5075s, 5 ms waveform scan of placed B038_ravi.wav, rows 6166/6169; ASR word ID only)",
-      "sync": "peak = at+attack = 269.9427 = onset -20 ms (row 6169, retimed); house shape 0.10/0.15/0.20, one pulse per mention, peaks >=0.5 s apart"
+      "mention": "B038 \"Speed\" stressed onset film 265.4777 (clip 3.2375s of placed B038_ravi.wav, TX-U04-LOCK (row 9551, 2026-12-13); \"axis\" is no longer spoken: the SPEED axis pulses with its label on \"Speed\")",
+      "sync": "peak = at+attack = 265.4577 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object"
     },
     "pulse-directions-b038": {
       "type": "pulse",
@@ -7530,8 +7530,8 @@
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
-      "mention": "B038 \"directions\" (di-REC /r/ F3 dip (+-10 ms)) stressed onset film 271.9752 (clip 7.5200s, 5 ms waveform scan of placed B038_ravi.wav, rows 6166/6169; ASR word ID only)",
-      "sync": "peak = at+attack = 271.9552 = onset -20 ms (row 6169, retimed); house shape 0.10/0.15/0.20, one pulse per mention, peaks >=0.5 s apart"
+      "mention": "B038 \"size\" stressed onset film 266.7527 (clip 4.5125s of placed B038_ravi.wav, TX-U04-LOCK (row 9551, 2026-12-13); \"directions\" is no longer spoken: the Size axis arrow pulses on \"size\" (SIZE /s/, HF scan 4.520 - 0.0075))",
+      "sync": "peak = at+attack = 266.7327 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object"
     },
     "pulse-speedboat-b037": {
       "type": "pulse",
@@ -7566,8 +7566,8 @@
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
-      "mention": "B038 \"speedboat\" (SPEED-boat /s/) stressed onset film 264.9052 (clip 0.4500s, 5 ms waveform scan of placed B038_ravi.wav, rows 6166/6169; ASR word ID only)",
-      "sync": "peak = at+attack = 264.8852 = onset -20 ms (row 6169, retimed); house shape 0.10/0.15/0.20, one pulse per mention, peaks >=0.5 s apart"
+      "mention": "B038 \"speedboat\" stressed onset film 262.5752 (clip 0.335s of placed B038_ravi.wav, TX-U04-LOCK (row 9551, 2026-12-13); SPEED-boat /s/, HF scan 0.280 + old scan/HF offset 0.055)",
+      "sync": "peak = at+attack = 262.5552 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object"
     },
     "pulse-mark-b038": {
       "type": "pulse",
@@ -7578,8 +7578,8 @@
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
-      "mention": "B038 \"mark\" (MARK /m/) stressed onset film 266.2177 (clip 1.7625s, 5 ms waveform scan of placed B038_ravi.wav, rows 6166/6169; ASR word ID only)",
-      "sync": "peak = at+attack = 266.1977 = onset -20 ms (row 6169, retimed); house shape 0.10/0.15/0.20, one pulse per mention, peaks >=0.5 s apart"
+      "mention": "B038 \"mark\" stressed onset film 263.8827 (clip 1.6425s of placed B038_ravi.wav, TX-U04-LOCK (row 9551, 2026-12-13); MARK /m/, old scan 1.7625 + whisper delta -0.120)",
+      "sync": "peak = at+attack = 263.8627 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object"
     },
     "pulse-perpendicular-b038": {
       "type": "pulse",
@@ -7590,8 +7590,8 @@
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
-      "mention": "B038 \"perpendicular\" (perpen-DIC /d/ burst) stressed onset film 271.0277 (clip 6.5725s, 5 ms waveform scan of placed B038_ravi.wav, rows 6166/6169; ASR word ID only)",
-      "sync": "peak = at+attack = 271.0077 = onset -20 ms (row 6169, retimed); house shape 0.10/0.15/0.20, one pulse per mention, peaks >=0.5 s apart"
+      "mention": "B038 \"touching\" stressed onset film 266.6902 (clip 4.45s of placed B038_ravi.wav, TX-U04-LOCK (row 9551, 2026-12-13); \"perpendicular\" is no longer spoken: the right-angle marks pulse on \"touching\" (TUTCH /t/ burst, estimate +-0.08 s))",
+      "sync": "peak = at+attack = 266.6702 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object"
     },
     "pulse-map-b039": {
       "type": "pulse",
@@ -7640,28 +7640,41 @@
       "release": 0.2,
       "mention": "B042 \"cutter\" (CUT /k/ burst after closure 1.757-1.822) stressed onset 285.2897 on the voice clock of this file (voice-b042 @283.464687 + file 1.825s ±3 ms, 5 ms Hann scan of placed B042_ravi.wav, both voice modes, hadi null; rows 6166/6170; ASR word ID only)",
       "sync": "peak = at+attack = 285.2697 = onset -20 ms (row 6170, retimed +0.1147 from -134.7 ms); ring r 4->11px + alpha envelope, one pulse per mention, peaks 1.20s apart"
+    },
+    "pulse-history-b038": {
+      "type": "pulse",
+      "at": [
+        "say-history-b038",
+        -0.15
+      ],
+      "amount": 0.1,
+      "attack": 0.15,
+      "release": 0.2,
+      "mention": "B038 \"history\" stressed onset film 267.6852 (clip 5.445s of placed B038_ravi.wav, TX-U04-LOCK (row 9551, 2026-12-13); new: the History axis arrow pulses on \"history\" (HIS /h/, broadband scan))",
+      "sync": "peak = at+attack = 267.6652 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object"
     }
   },
   "cues": {
-    "say-speed-b038": 267.1327,
-    "say-axis-b038": 269.4777,
-    "say-directions-b038": 271.4902,
-    "say-speedboat-b037": 260.2549,
-    "say-houseboat-b037": 262.255,
-    "say-speedboat-b038": 264.4202,
-    "say-mark-b038": 265.7327,
-    "say-perpendicular-b038": 270.5427,
-    "say-map-b039": 273.765,
-    "say-arrows-b041": 281.2205,
-    "say-houseboat-b042": 284.0697,
-    "say-cutter-b042": 285.2697
+    "say-speed-b038": 265.457675,
+    "say-axis-b038": 265.457675,
+    "say-directions-b038": 266.732675,
+    "say-speedboat-b037": 258.5049,
+    "say-houseboat-b037": 260.505,
+    "say-speedboat-b038": 262.555175,
+    "say-mark-b038": 263.862675,
+    "say-perpendicular-b038": 266.670175,
+    "say-map-b039": 269.152334,
+    "say-arrows-b041": 276.607834,
+    "say-houseboat-b042": 279.457034,
+    "say-cutter-b042": 280.657034,
+    "say-history-b038": 267.665175
   },
   "tracks": {},
   "assets": {
     "ravi-b036": {
       "src": "assets/audio/voice/placeholder-ravi/B036_ravi.wav",
-      "sha256": "54378db6d5df5e621128d607867a6c88010dc77d43e0a0d2d8ef1b17a36ffd9b",
-      "note": "Ravi TTS placeholder (not Hadi's voice) for B036: \"You guessed it again. We need a third number, and its direction, straight up from the tray, perpendicular to the last two.\" 7.189 s. Source plans J0084-voice-ravi-full. One-for-one swap when the final clone take exists."
+      "sha256": "41f592ed7a631465fc9e82336bfe9e86c6915a1bc39e81a818ebcab59ea9a32c",
+      "note": "Ravi TTS placeholder (not Hadi's voice) for B036: \"You guessed it again. We need a third number, pointing straight up from the tray.\" 4.225 s. TX-U04-LOCK (row 9551, 2026-12-13): locked Unit 4 wording, speed 105, not time-stretched, pace 5.195 syl/s. One-for-one swap when the final clone take exists."
     },
     "ravi-b037": {
       "src": "assets/audio/voice/placeholder-ravi/B037_ravi.wav",
@@ -7670,8 +7683,8 @@
     },
     "ravi-b038": {
       "src": "assets/audio/voice/placeholder-ravi/B038_ravi.wav",
-      "sha256": "6a415bb845acb45e750ec26ee7822bc082aefe5cd41ea1d06091d595ed5baa5a",
-      "note": "Ravi TTS placeholder (not Hadi's voice) for B038: \"Watch the speedboat rise. Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray.\" 8.562 s. Source plans J0084-voice-ravi-full. One-for-one swap when the final clone take exists."
+      "sha256": "db8cebdd5b33d7f74f260f39d8177ea2a8c866def7faab919858a12d4562506f",
+      "note": "Ravi TTS placeholder (not Hadi's voice) for B038: \"Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history.\" 5.699 s. TX-U04-LOCK (row 9551, 2026-12-13): locked Unit 4 wording, speed 125, not time-stretched, pace 5.026 syl/s. One-for-one swap when the final clone take exists."
     },
     "b036-wood": {
       "src": "assets/cut-parity/b036-040/wood.png",
@@ -8121,10 +8134,10 @@
         "asset": "ravi-b036",
         "time": [
           250.268342,
-          257.457425
+          254.4938
         ],
         "gain": 0.891,
-        "why": "B036 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F1). Gain = -1 dB rule.",
+        "why": "B036 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F1). Gain = -1 dB rule. TX-U04-LOCK (row 9551, 2026-12-13): new Ravi TTS take of the LOCKED words (speed 105, not time-stretched, lead/trail 0 at -35 dBFS), 4.225458 s, 18 syl, pace 5.195 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). src: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md (Hadi locked Unit 4 transcript 2026-12-12 21:03 EST).",
         "voices": {
           "hadi": null,
           "ravi": "ravi-b036",
@@ -8135,8 +8148,8 @@
         "id": "voice-b037",
         "asset": "ravi-b037",
         "time": [
-          257.907425,
-          263.540175
+          256.157425,
+          261.790175
         ],
         "gain": 0.891,
         "why": "B037 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F1). Gain = -1 dB rule.",
@@ -8150,11 +8163,11 @@
         "id": "voice-b038",
         "asset": "ravi-b038",
         "time": [
-          263.990175,
-          272.552133
+          262.240175,
+          267.939467
         ],
         "gain": 0.891,
-        "why": "B038 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F1). Gain = -1 dB rule.",
+        "why": "B038 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F1). Gain = -1 dB rule. TX-U04-LOCK (row 9551, 2026-12-13): new Ravi TTS take of the LOCKED words (speed 125, not time-stretched, lead/trail 0 at -35 dBFS), 5.699292 s, 24 syl, pace 5.026 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). src: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md (Hadi locked Unit 4 transcript 2026-12-12 21:03 EST).",
         "voices": {
           "hadi": null,
           "ravi": "ravi-b038",
@@ -8165,8 +8178,8 @@
         "id": "voice-b039",
         "asset": "ravi-b039",
         "time": [
-          273.002133,
-          277.242466
+          268.389467,
+          272.6298
         ],
         "gain": 0.891,
         "why": "B039 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F1). Gain = -1 dB rule.",
@@ -8180,8 +8193,8 @@
         "id": "sfx-shutter-b040",
         "asset": "camera-shutter",
         "time": [
-          278.2963,
-          279.1685
+          273.683634,
+          274.555834
         ],
         "gain": 0.47,
         "why": "B040 second photograph: the one sound effect Hadi kept (2026-12-10 21:35). First click 10 ms before flash peak film 278.8333333333333 (EXEC-B040-REPLACE-SKEL, PLN-B040-043-v2 r2-J2)."
@@ -8881,790 +8894,802 @@
         }
       },
       "points": {
-        "sbBase": {"interp": "spline", "keys": [
-          [
-            250.268,
+        "sbBase": {
+          "interp": "spline",
+          "keys": [
             [
-              -0.26319,
-              -1.67449,
-              0.13
-            ]
-          ],
-          [
-            250.9136,
+              250.268,
+              [
+                -0.26319,
+                -1.67449,
+                0.13
+              ]
+            ],
             [
-              -0.26218,
-              -1.72135,
-              0.13
-            ]
-          ],
-          [
-            251.202,
+              250.9136,
+              [
+                -0.26218,
+                -1.72135,
+                0.13
+              ]
+            ],
             [
-              -0.25916,
-              -1.76811,
-              0.13
-            ]
-          ],
-          [
-            251.4338,
+              251.202,
+              [
+                -0.25916,
+                -1.76811,
+                0.13
+              ]
+            ],
             [
-              -0.25413,
-              -1.81471,
-              0.13
-            ]
-          ],
-          [
-            251.6377,
+              251.4338,
+              [
+                -0.25413,
+                -1.81471,
+                0.13
+              ]
+            ],
             [
-              -0.24711,
-              -1.86105,
-              0.13
-            ]
-          ],
-          [
-            251.8247,
+              251.6377,
+              [
+                -0.24711,
+                -1.86105,
+                0.13
+              ]
+            ],
             [
-              -0.23809,
-              -1.90704,
-              0.13
-            ]
-          ],
-          [
-            252.0007,
+              251.8247,
+              [
+                -0.23809,
+                -1.90704,
+                0.13
+              ]
+            ],
             [
-              -0.22711,
-              -1.9526,
-              0.13
-            ]
-          ],
-          [
-            252.1694,
+              252.0007,
+              [
+                -0.22711,
+                -1.9526,
+                0.13
+              ]
+            ],
             [
-              -0.21418,
-              -1.99765,
-              0.13
-            ]
-          ],
-          [
-            252.3331,
+              252.1694,
+              [
+                -0.21418,
+                -1.99765,
+                0.13
+              ]
+            ],
             [
-              -0.19933,
-              -2.0421,
-              0.13
-            ]
-          ],
-          [
-            252.4938,
+              252.3331,
+              [
+                -0.19933,
+                -2.0421,
+                0.13
+              ]
+            ],
             [
-              -0.18258,
-              -2.08587,
-              0.13
-            ]
-          ],
-          [
-            252.653,
+              252.4938,
+              [
+                -0.18258,
+                -2.08587,
+                0.13
+              ]
+            ],
             [
-              -0.16396,
-              -2.12888,
-              0.13
-            ]
-          ],
-          [
-            252.8122,
+              252.653,
+              [
+                -0.16396,
+                -2.12888,
+                0.13
+              ]
+            ],
             [
-              -0.14351,
-              -2.17105,
-              0.13
-            ]
-          ],
-          [
-            252.9729,
+              252.8122,
+              [
+                -0.14351,
+                -2.17105,
+                0.13
+              ]
+            ],
             [
-              -0.12127,
-              -2.2123,
-              0.13
-            ]
-          ],
-          [
-            253.1366,
+              252.9729,
+              [
+                -0.12127,
+                -2.2123,
+                0.13
+              ]
+            ],
             [
-              -0.09728,
-              -2.25256,
-              0.13
-            ]
-          ],
-          [
-            253.3053,
+              253.1366,
+              [
+                -0.09728,
+                -2.25256,
+                0.13
+              ]
+            ],
             [
-              -0.07157,
-              -2.29175,
-              0.13
-            ]
-          ],
-          [
-            253.4813,
+              253.3053,
+              [
+                -0.07157,
+                -2.29175,
+                0.13
+              ]
+            ],
             [
-              -0.04421,
-              -2.3298,
-              0.13
-            ]
-          ],
-          [
-            253.6683,
+              253.4813,
+              [
+                -0.04421,
+                -2.3298,
+                0.13
+              ]
+            ],
             [
-              -0.01523,
-              -2.36663,
-              0.13
-            ]
-          ],
-          [
-            253.8722,
+              253.6683,
+              [
+                -0.01523,
+                -2.36663,
+                0.13
+              ]
+            ],
             [
-              0.0153,
-              -2.40219,
-              0.13
-            ]
-          ],
-          [
-            254.104,
+              253.8722,
+              [
+                0.0153,
+                -2.40219,
+                0.13
+              ]
+            ],
             [
-              0.04733,
-              -2.4364,
-              0.13
-            ]
-          ],
-          [
-            254.3924,
+              254.104,
+              [
+                0.04733,
+                -2.4364,
+                0.13
+              ]
+            ],
             [
-              0.0808,
-              -2.4692,
-              0.13
-            ]
-          ],
-          [
-            255.038,
+              254.3924,
+              [
+                0.0808,
+                -2.4692,
+                0.13
+              ]
+            ],
             [
-              0.11565,
-              -2.50054,
-              0.13
+              255.038,
+              [
+                0.11565,
+                -2.50054,
+                0.13
+              ]
             ]
           ]
-        ]},
-        "hbBase": {"interp": "spline", "keys": [
-          [
-            250.268,
+        },
+        "hbBase": {
+          "interp": "spline",
+          "keys": [
             [
-              2.05373,
-              -1.70687,
-              0.13
-            ]
-          ],
-          [
-            250.9136,
+              250.268,
+              [
+                2.05373,
+                -1.70687,
+                0.13
+              ]
+            ],
             [
-              2.05272,
-              -1.66001,
-              0.13
-            ]
-          ],
-          [
-            251.202,
+              250.9136,
+              [
+                2.05272,
+                -1.66001,
+                0.13
+              ]
+            ],
             [
-              2.0497,
-              -1.61325,
-              0.13
-            ]
-          ],
-          [
-            251.4338,
+              251.202,
+              [
+                2.0497,
+                -1.61325,
+                0.13
+              ]
+            ],
             [
-              2.04467,
-              -1.56665,
-              0.13
-            ]
-          ],
-          [
-            251.6377,
+              251.4338,
+              [
+                2.04467,
+                -1.56665,
+                0.13
+              ]
+            ],
             [
-              2.03765,
-              -1.52031,
-              0.13
-            ]
-          ],
-          [
-            251.8247,
+              251.6377,
+              [
+                2.03765,
+                -1.52031,
+                0.13
+              ]
+            ],
             [
-              2.02863,
-              -1.47432,
-              0.13
-            ]
-          ],
-          [
-            252.0007,
+              251.8247,
+              [
+                2.02863,
+                -1.47432,
+                0.13
+              ]
+            ],
             [
-              2.01765,
-              -1.42876,
-              0.13
-            ]
-          ],
-          [
-            252.1694,
+              252.0007,
+              [
+                2.01765,
+                -1.42876,
+                0.13
+              ]
+            ],
             [
-              2.00472,
-              -1.38371,
-              0.13
-            ]
-          ],
-          [
-            252.3331,
+              252.1694,
+              [
+                2.00472,
+                -1.38371,
+                0.13
+              ]
+            ],
             [
-              1.98987,
-              -1.33926,
-              0.13
-            ]
-          ],
-          [
-            252.4938,
+              252.3331,
+              [
+                1.98987,
+                -1.33926,
+                0.13
+              ]
+            ],
             [
-              1.97312,
-              -1.29549,
-              0.13
-            ]
-          ],
-          [
-            252.653,
+              252.4938,
+              [
+                1.97312,
+                -1.29549,
+                0.13
+              ]
+            ],
             [
-              1.9545,
-              -1.25248,
-              0.13
-            ]
-          ],
-          [
-            252.8122,
+              252.653,
+              [
+                1.9545,
+                -1.25248,
+                0.13
+              ]
+            ],
             [
-              1.93405,
-              -1.21031,
-              0.13
-            ]
-          ],
-          [
-            252.9729,
+              252.8122,
+              [
+                1.93405,
+                -1.21031,
+                0.13
+              ]
+            ],
             [
-              1.91181,
-              -1.16906,
-              0.13
-            ]
-          ],
-          [
-            253.1366,
+              252.9729,
+              [
+                1.91181,
+                -1.16906,
+                0.13
+              ]
+            ],
             [
-              1.88782,
-              -1.1288,
-              0.13
-            ]
-          ],
-          [
-            253.3053,
+              253.1366,
+              [
+                1.88782,
+                -1.1288,
+                0.13
+              ]
+            ],
             [
-              1.86211,
-              -1.08961,
-              0.13
-            ]
-          ],
-          [
-            253.4813,
+              253.3053,
+              [
+                1.86211,
+                -1.08961,
+                0.13
+              ]
+            ],
             [
-              1.83475,
-              -1.05156,
-              0.13
-            ]
-          ],
-          [
-            253.6683,
+              253.4813,
+              [
+                1.83475,
+                -1.05156,
+                0.13
+              ]
+            ],
             [
-              1.80577,
-              -1.01473,
-              0.13
-            ]
-          ],
-          [
-            253.8722,
+              253.6683,
+              [
+                1.80577,
+                -1.01473,
+                0.13
+              ]
+            ],
             [
-              1.77524,
-              -0.97917,
-              0.13
-            ]
-          ],
-          [
-            254.104,
+              253.8722,
+              [
+                1.77524,
+                -0.97917,
+                0.13
+              ]
+            ],
             [
-              1.74321,
-              -0.94496,
-              0.13
-            ]
-          ],
-          [
-            254.3924,
+              254.104,
+              [
+                1.74321,
+                -0.94496,
+                0.13
+              ]
+            ],
             [
-              1.70974,
-              -0.91216,
-              0.13
-            ]
-          ],
-          [
-            255.038,
+              254.3924,
+              [
+                1.70974,
+                -0.91216,
+                0.13
+              ]
+            ],
             [
-              1.67489,
-              -0.88082,
-              0.13
+              255.038,
+              [
+                1.67489,
+                -0.88082,
+                0.13
+              ]
             ]
           ]
-        ]},
-        "sb": {"interp": "spline", "keys": [
-          [
-            250.268,
+        },
+        "sb": {
+          "interp": "spline",
+          "keys": [
             [
-              -0.26319,
-              -1.67449,
-              0.13
-            ]
-          ],
-          [
-            250.9136,
-            [
-              -0.26218,
-              -1.72135,
-              0.13
-            ]
-          ],
-          [
-            251.202,
-            [
-              -0.25916,
-              -1.76811,
-              0.13
-            ]
-          ],
-          [
-            251.4338,
-            [
-              -0.25413,
-              -1.81471,
-              0.13
-            ]
-          ],
-          [
-            251.6377,
-            [
-              -0.24711,
-              -1.86105,
-              0.13
-            ]
-          ],
-          [
-            251.8247,
-            [
-              -0.23809,
-              -1.90704,
-              0.13
-            ]
-          ],
-          [
-            252.0007,
-            [
-              -0.22711,
-              -1.9526,
-              0.13
-            ]
-          ],
-          [
-            252.1694,
-            [
-              -0.21418,
-              -1.99765,
-              0.13
-            ]
-          ],
-          [
-            252.3331,
-            [
-              -0.19933,
-              -2.0421,
-              0.13
-            ]
-          ],
-          [
-            252.4938,
-            [
-              -0.18258,
-              -2.08587,
-              0.13
-            ]
-          ],
-          [
-            252.653,
-            [
-              -0.16396,
-              -2.12888,
-              0.13
-            ]
-          ],
-          [
-            252.8122,
-            [
-              -0.14351,
-              -2.17105,
-              0.13
-            ]
-          ],
-          [
-            252.9729,
-            [
-              -0.12127,
-              -2.2123,
-              0.13
-            ]
-          ],
-          [
-            253.1366,
-            [
-              -0.09728,
-              -2.25256,
-              0.13
-            ]
-          ],
-          [
-            253.3053,
-            [
-              -0.07157,
-              -2.29175,
-              0.13
-            ]
-          ],
-          [
-            253.4813,
-            [
-              -0.04421,
-              -2.3298,
-              0.13
-            ]
-          ],
-          [
-            253.6683,
-            [
-              -0.01523,
-              -2.36663,
-              0.13
-            ]
-          ],
-          [
-            253.8722,
-            [
-              0.0153,
-              -2.40219,
-              0.13
-            ]
-          ],
-          [
-            254.104,
-            [
-              0.04733,
-              -2.4364,
-              0.13
-            ]
-          ],
-          [
-            254.3924,
-            [
-              0.0808,
-              -2.4692,
-              0.13
-            ]
-          ],
-          [
-            255.038,
-            [
-              0.11565,
-              -2.50054,
-              0.13
-            ]
-          ],
-          [
-            256.825,
-            [
-              0.11565,
-              -2.50054,
-              0.13
-            ]
-          ],
-          [
-            257.825,
-            [
-              0.11565,
-              -2.50054,
-              2.3
+              250.268,
+              [
+                -0.26319,
+                -1.67449,
+                0.13
+              ]
             ],
-            "standard"
-          ],
-          [
-            259.845,
             [
-              0.11565,
-              -2.50054,
-              2.51
+              250.9136,
+              [
+                -0.26218,
+                -1.72135,
+                0.13
+              ]
             ],
-            "standard"
-          ],
-          [
-            262.085,
             [
-              0.11565,
-              -2.50054,
-              2.99
+              251.202,
+              [
+                -0.25916,
+                -1.76811,
+                0.13
+              ]
             ],
-            "standard"
-          ],
-          [
-            262.965,
             [
-              0.11565,
-              -2.50054,
-              2.99
+              251.4338,
+              [
+                -0.25413,
+                -1.81471,
+                0.13
+              ]
+            ],
+            [
+              251.6377,
+              [
+                -0.24711,
+                -1.86105,
+                0.13
+              ]
+            ],
+            [
+              251.8247,
+              [
+                -0.23809,
+                -1.90704,
+                0.13
+              ]
+            ],
+            [
+              252.0007,
+              [
+                -0.22711,
+                -1.9526,
+                0.13
+              ]
+            ],
+            [
+              252.1694,
+              [
+                -0.21418,
+                -1.99765,
+                0.13
+              ]
+            ],
+            [
+              252.3331,
+              [
+                -0.19933,
+                -2.0421,
+                0.13
+              ]
+            ],
+            [
+              252.4938,
+              [
+                -0.18258,
+                -2.08587,
+                0.13
+              ]
+            ],
+            [
+              252.653,
+              [
+                -0.16396,
+                -2.12888,
+                0.13
+              ]
+            ],
+            [
+              252.8122,
+              [
+                -0.14351,
+                -2.17105,
+                0.13
+              ]
+            ],
+            [
+              252.9729,
+              [
+                -0.12127,
+                -2.2123,
+                0.13
+              ]
+            ],
+            [
+              253.1366,
+              [
+                -0.09728,
+                -2.25256,
+                0.13
+              ]
+            ],
+            [
+              253.3053,
+              [
+                -0.07157,
+                -2.29175,
+                0.13
+              ]
+            ],
+            [
+              253.4813,
+              [
+                -0.04421,
+                -2.3298,
+                0.13
+              ]
+            ],
+            [
+              253.6683,
+              [
+                -0.01523,
+                -2.36663,
+                0.13
+              ]
+            ],
+            [
+              253.8722,
+              [
+                0.0153,
+                -2.40219,
+                0.13
+              ]
+            ],
+            [
+              254.104,
+              [
+                0.04733,
+                -2.4364,
+                0.13
+              ]
+            ],
+            [
+              254.3924,
+              [
+                0.0808,
+                -2.4692,
+                0.13
+              ]
+            ],
+            [
+              255.038,
+              [
+                0.11565,
+                -2.50054,
+                0.13
+              ]
+            ],
+            [
+              255.075,
+              [
+                0.11565,
+                -2.50054,
+                0.13
+              ]
+            ],
+            [
+              256.075,
+              [
+                0.11565,
+                -2.50054,
+                2.3
+              ],
+              "standard"
+            ],
+            [
+              258.095,
+              [
+                0.11565,
+                -2.50054,
+                2.51
+              ],
+              "standard"
+            ],
+            [
+              260.335,
+              [
+                0.11565,
+                -2.50054,
+                2.99
+              ],
+              "standard"
+            ],
+            [
+              261.215,
+              [
+                0.11565,
+                -2.50054,
+                2.99
+              ]
+            ],
+            [
+              262.395,
+              [
+                0.11565,
+                -2.50054,
+                3.28977
+              ],
+              "standard"
             ]
-          ],
-          [
-            264.145,
-            [
-              0.11565,
-              -2.50054,
-              3.28977
-            ],
-            "standard"
           ]
-        ]},
-        "sbChip": {"interp": "spline", "keys": [
-          [
-            250.268,
+        },
+        "sbChip": {
+          "interp": "spline",
+          "keys": [
             [
-              -0.26319,
-              -1.67449,
-              0.13
-            ]
-          ],
-          [
-            250.9136,
-            [
-              -0.26218,
-              -1.72135,
-              0.13
-            ]
-          ],
-          [
-            251.202,
-            [
-              -0.25916,
-              -1.76811,
-              0.13
-            ]
-          ],
-          [
-            251.4338,
-            [
-              -0.25413,
-              -1.81471,
-              0.13
-            ]
-          ],
-          [
-            251.6377,
-            [
-              -0.24711,
-              -1.86105,
-              0.13
-            ]
-          ],
-          [
-            251.8247,
-            [
-              -0.23809,
-              -1.90704,
-              0.13
-            ]
-          ],
-          [
-            252.0007,
-            [
-              -0.22711,
-              -1.9526,
-              0.13
-            ]
-          ],
-          [
-            252.1694,
-            [
-              -0.21418,
-              -1.99765,
-              0.13
-            ]
-          ],
-          [
-            252.3331,
-            [
-              -0.19933,
-              -2.0421,
-              0.13
-            ]
-          ],
-          [
-            252.4938,
-            [
-              -0.18258,
-              -2.08587,
-              0.13
-            ]
-          ],
-          [
-            252.653,
-            [
-              -0.16396,
-              -2.12888,
-              0.13
-            ]
-          ],
-          [
-            252.8122,
-            [
-              -0.14351,
-              -2.17105,
-              0.13
-            ]
-          ],
-          [
-            252.9729,
-            [
-              -0.12127,
-              -2.2123,
-              0.13
-            ]
-          ],
-          [
-            253.1366,
-            [
-              -0.09728,
-              -2.25256,
-              0.13
-            ]
-          ],
-          [
-            253.3053,
-            [
-              -0.07157,
-              -2.29175,
-              0.13
-            ]
-          ],
-          [
-            253.4813,
-            [
-              -0.04421,
-              -2.3298,
-              0.13
-            ]
-          ],
-          [
-            253.6683,
-            [
-              -0.01523,
-              -2.36663,
-              0.13
-            ]
-          ],
-          [
-            253.8722,
-            [
-              0.0153,
-              -2.40219,
-              0.13
-            ]
-          ],
-          [
-            254.104,
-            [
-              0.04733,
-              -2.4364,
-              0.13
-            ]
-          ],
-          [
-            254.3924,
-            [
-              0.0808,
-              -2.4692,
-              0.13
-            ]
-          ],
-          [
-            255.038,
-            [
-              0.11565,
-              -2.50054,
-              0.13
-            ]
-          ],
-          [
-            256.825,
-            [
-              0.11565,
-              -2.50054,
-              0.13
-            ]
-          ],
-          [
-            257.825,
-            [
-              0.11565,
-              -2.50054,
-              2.3
+              250.268,
+              [
+                -0.26319,
+                -1.67449,
+                0.13
+              ]
             ],
-            "standard"
-          ],
-          [
-            259.845,
             [
-              0.11565,
-              -2.50054,
-              2.51
+              250.9136,
+              [
+                -0.26218,
+                -1.72135,
+                0.13
+              ]
             ],
-            "standard"
-          ],
-          [
-            262.085,
             [
-              0.11565,
-              -2.50054,
-              2.99
+              251.202,
+              [
+                -0.25916,
+                -1.76811,
+                0.13
+              ]
             ],
-            "standard"
-          ],
-          [
-            262.965,
             [
-              0.11565,
-              -2.50054,
-              2.99
+              251.4338,
+              [
+                -0.25413,
+                -1.81471,
+                0.13
+              ]
+            ],
+            [
+              251.6377,
+              [
+                -0.24711,
+                -1.86105,
+                0.13
+              ]
+            ],
+            [
+              251.8247,
+              [
+                -0.23809,
+                -1.90704,
+                0.13
+              ]
+            ],
+            [
+              252.0007,
+              [
+                -0.22711,
+                -1.9526,
+                0.13
+              ]
+            ],
+            [
+              252.1694,
+              [
+                -0.21418,
+                -1.99765,
+                0.13
+              ]
+            ],
+            [
+              252.3331,
+              [
+                -0.19933,
+                -2.0421,
+                0.13
+              ]
+            ],
+            [
+              252.4938,
+              [
+                -0.18258,
+                -2.08587,
+                0.13
+              ]
+            ],
+            [
+              252.653,
+              [
+                -0.16396,
+                -2.12888,
+                0.13
+              ]
+            ],
+            [
+              252.8122,
+              [
+                -0.14351,
+                -2.17105,
+                0.13
+              ]
+            ],
+            [
+              252.9729,
+              [
+                -0.12127,
+                -2.2123,
+                0.13
+              ]
+            ],
+            [
+              253.1366,
+              [
+                -0.09728,
+                -2.25256,
+                0.13
+              ]
+            ],
+            [
+              253.3053,
+              [
+                -0.07157,
+                -2.29175,
+                0.13
+              ]
+            ],
+            [
+              253.4813,
+              [
+                -0.04421,
+                -2.3298,
+                0.13
+              ]
+            ],
+            [
+              253.6683,
+              [
+                -0.01523,
+                -2.36663,
+                0.13
+              ]
+            ],
+            [
+              253.8722,
+              [
+                0.0153,
+                -2.40219,
+                0.13
+              ]
+            ],
+            [
+              254.104,
+              [
+                0.04733,
+                -2.4364,
+                0.13
+              ]
+            ],
+            [
+              254.3924,
+              [
+                0.0808,
+                -2.4692,
+                0.13
+              ]
+            ],
+            [
+              255.038,
+              [
+                0.11565,
+                -2.50054,
+                0.13
+              ]
+            ],
+            [
+              255.075,
+              [
+                0.11565,
+                -2.50054,
+                0.13
+              ]
+            ],
+            [
+              256.075,
+              [
+                0.11565,
+                -2.50054,
+                2.3
+              ],
+              "standard"
+            ],
+            [
+              258.095,
+              [
+                0.11565,
+                -2.50054,
+                2.51
+              ],
+              "standard"
+            ],
+            [
+              260.335,
+              [
+                0.11565,
+                -2.50054,
+                2.99
+              ],
+              "standard"
+            ],
+            [
+              261.215,
+              [
+                0.11565,
+                -2.50054,
+                2.99
+              ]
+            ],
+            [
+              262.395,
+              [
+                0.11565,
+                -2.50054,
+                3.28977
+              ],
+              "standard"
             ]
-          ],
-          [
-            264.145,
-            [
-              0.11565,
-              -2.50054,
-              3.28977
-            ],
-            "standard"
           ]
-        ]},
+        },
         "spdLbl": [
           0.63644,
           -1.20585,
@@ -9680,7 +9705,7 @@
             ]
           ],
           [
-            256.825,
+            255.075,
             [
               0.33644,
               -1.10585,
@@ -9688,7 +9713,7 @@
             ]
           ],
           [
-            257.825,
+            256.075,
             [
               0.33644,
               -1.10585,
@@ -9902,7 +9927,7 @@
             ]
           ],
           [
-            256.825,
+            255.075,
             [
               -2.842,
               0.969,
@@ -9910,7 +9935,7 @@
             ]
           ],
           [
-            257.825,
+            256.075,
             [
               -2.842,
               0.969,
@@ -9929,7 +9954,7 @@
             ]
           ],
           [
-            256.825,
+            255.075,
             [
               3.832,
               0.969,
@@ -9937,7 +9962,7 @@
             ]
           ],
           [
-            257.825,
+            256.075,
             [
               3.832,
               0.969,
@@ -9956,7 +9981,7 @@
             ]
           ],
           [
-            256.825,
+            255.075,
             [
               3.832,
               -2.039,
@@ -9964,7 +9989,7 @@
             ]
           ],
           [
-            257.825,
+            256.075,
             [
               3.832,
               -2.039,
@@ -9983,7 +10008,7 @@
             ]
           ],
           [
-            256.825,
+            255.075,
             [
               -2.842,
               -2.039,
@@ -9991,7 +10016,7 @@
             ]
           ],
           [
-            257.825,
+            256.075,
             [
               -2.842,
               -2.039,
@@ -10010,7 +10035,7 @@
             ]
           ],
           [
-            256.825,
+            255.075,
             [
               0.52,
               0.8959807949314458,
@@ -10018,7 +10043,7 @@
             ]
           ],
           [
-            257.825,
+            256.075,
             [
               0.52,
               0.8959807949314458,
@@ -10037,7 +10062,7 @@
             ]
           ],
           [
-            256.825,
+            255.075,
             [
               1.32,
               0.8959807949314458,
@@ -10045,7 +10070,7 @@
             ]
           ],
           [
-            257.825,
+            256.075,
             [
               1.32,
               0.8959807949314458,
@@ -10064,7 +10089,7 @@
             ]
           ],
           [
-            256.825,
+            255.075,
             [
               1.32,
               0.5,
@@ -10072,7 +10097,7 @@
             ]
           ],
           [
-            257.825,
+            256.075,
             [
               1.32,
               0.5,
@@ -10091,7 +10116,7 @@
             ]
           ],
           [
-            256.825,
+            255.075,
             [
               0.52,
               0.5,
@@ -10099,7 +10124,7 @@
             ]
           ],
           [
-            257.825,
+            256.075,
             [
               0.52,
               0.5,
@@ -10118,7 +10143,7 @@
             ]
           ],
           [
-            256.825,
+            255.075,
             [
               3.1,
               -1.187685763658115,
@@ -10126,7 +10151,7 @@
             ]
           ],
           [
-            257.825,
+            256.075,
             [
               3.1,
               -1.187685763658115,
@@ -10145,7 +10170,7 @@
             ]
           ],
           [
-            256.825,
+            255.075,
             [
               3.6,
               -1.187685763658115,
@@ -10153,7 +10178,7 @@
             ]
           ],
           [
-            257.825,
+            256.075,
             [
               3.6,
               -1.187685763658115,
@@ -10172,7 +10197,7 @@
             ]
           ],
           [
-            256.825,
+            255.075,
             [
               3.6,
               -1.52,
@@ -10180,7 +10205,7 @@
             ]
           ],
           [
-            257.825,
+            256.075,
             [
               3.6,
               -1.52,
@@ -10199,7 +10224,7 @@
             ]
           ],
           [
-            256.825,
+            255.075,
             [
               3.1,
               -1.52,
@@ -10207,7 +10232,7 @@
             ]
           ],
           [
-            257.825,
+            256.075,
             [
               3.1,
               -1.52,
@@ -10226,7 +10251,7 @@
             ]
           ],
           [
-            256.825,
+            255.075,
             [
               3.80485,
               -1.10954,
@@ -10234,7 +10259,7 @@
             ]
           ],
           [
-            257.825,
+            256.075,
             [
               3.80485,
               -1.10954,
@@ -10253,7 +10278,7 @@
             ]
           ],
           [
-            256.825,
+            255.075,
             [
               0.37147,
               0.96841,
@@ -10261,7 +10286,7 @@
             ]
           ],
           [
-            257.825,
+            256.075,
             [
               0.37147,
               0.96841,
@@ -10275,220 +10300,223 @@
           -1.70687,
           2.20977
         ],
-        "hb": {"interp": "spline", "keys": [
-          [
-            250.268,
+        "hb": {
+          "interp": "spline",
+          "keys": [
             [
-              2.05373,
-              -1.70687,
-              0.13
-            ]
-          ],
-          [
-            250.9136,
-            [
-              2.05272,
-              -1.66001,
-              0.13
-            ]
-          ],
-          [
-            251.202,
-            [
-              2.0497,
-              -1.61325,
-              0.13
-            ]
-          ],
-          [
-            251.4338,
-            [
-              2.04467,
-              -1.56665,
-              0.13
-            ]
-          ],
-          [
-            251.6377,
-            [
-              2.03765,
-              -1.52031,
-              0.13
-            ]
-          ],
-          [
-            251.8247,
-            [
-              2.02863,
-              -1.47432,
-              0.13
-            ]
-          ],
-          [
-            252.0007,
-            [
-              2.01765,
-              -1.42876,
-              0.13
-            ]
-          ],
-          [
-            252.1694,
-            [
-              2.00472,
-              -1.38371,
-              0.13
-            ]
-          ],
-          [
-            252.3331,
-            [
-              1.98987,
-              -1.33926,
-              0.13
-            ]
-          ],
-          [
-            252.4938,
-            [
-              1.97312,
-              -1.29549,
-              0.13
-            ]
-          ],
-          [
-            252.653,
-            [
-              1.9545,
-              -1.25248,
-              0.13
-            ]
-          ],
-          [
-            252.8122,
-            [
-              1.93405,
-              -1.21031,
-              0.13
-            ]
-          ],
-          [
-            252.9729,
-            [
-              1.91181,
-              -1.16906,
-              0.13
-            ]
-          ],
-          [
-            253.1366,
-            [
-              1.88782,
-              -1.1288,
-              0.13
-            ]
-          ],
-          [
-            253.3053,
-            [
-              1.86211,
-              -1.08961,
-              0.13
-            ]
-          ],
-          [
-            253.4813,
-            [
-              1.83475,
-              -1.05156,
-              0.13
-            ]
-          ],
-          [
-            253.6683,
-            [
-              1.80577,
-              -1.01473,
-              0.13
-            ]
-          ],
-          [
-            253.8722,
-            [
-              1.77524,
-              -0.97917,
-              0.13
-            ]
-          ],
-          [
-            254.104,
-            [
-              1.74321,
-              -0.94496,
-              0.13
-            ]
-          ],
-          [
-            254.3924,
-            [
-              1.70974,
-              -0.91216,
-              0.13
-            ]
-          ],
-          [
-            255.038,
-            [
-              1.67489,
-              -0.88082,
-              0.13
-            ]
-          ],
-          [
-            256.825,
-            [
-              1.67489,
-              -0.88082,
-              0.13
-            ]
-          ],
-          [
-            257.825,
-            [
-              1.67489,
-              -0.88082,
-              2.08
+              250.268,
+              [
+                2.05373,
+                -1.70687,
+                0.13
+              ]
             ],
-            "standard"
-          ],
-          [
-            259.845,
             [
-              1.67489,
-              -0.88082,
-              1.78
+              250.9136,
+              [
+                2.05272,
+                -1.66001,
+                0.13
+              ]
             ],
-            "standard"
-          ],
-          [
-            260.885,
             [
-              1.67489,
-              -0.88082,
-              1.78
+              251.202,
+              [
+                2.0497,
+                -1.61325,
+                0.13
+              ]
             ],
-            "standard"
-          ],
-          [
-            263.485,
             [
-              1.67489,
-              -0.88082,
-              1.07
+              251.4338,
+              [
+                2.04467,
+                -1.56665,
+                0.13
+              ]
             ],
-            "standard"
+            [
+              251.6377,
+              [
+                2.03765,
+                -1.52031,
+                0.13
+              ]
+            ],
+            [
+              251.8247,
+              [
+                2.02863,
+                -1.47432,
+                0.13
+              ]
+            ],
+            [
+              252.0007,
+              [
+                2.01765,
+                -1.42876,
+                0.13
+              ]
+            ],
+            [
+              252.1694,
+              [
+                2.00472,
+                -1.38371,
+                0.13
+              ]
+            ],
+            [
+              252.3331,
+              [
+                1.98987,
+                -1.33926,
+                0.13
+              ]
+            ],
+            [
+              252.4938,
+              [
+                1.97312,
+                -1.29549,
+                0.13
+              ]
+            ],
+            [
+              252.653,
+              [
+                1.9545,
+                -1.25248,
+                0.13
+              ]
+            ],
+            [
+              252.8122,
+              [
+                1.93405,
+                -1.21031,
+                0.13
+              ]
+            ],
+            [
+              252.9729,
+              [
+                1.91181,
+                -1.16906,
+                0.13
+              ]
+            ],
+            [
+              253.1366,
+              [
+                1.88782,
+                -1.1288,
+                0.13
+              ]
+            ],
+            [
+              253.3053,
+              [
+                1.86211,
+                -1.08961,
+                0.13
+              ]
+            ],
+            [
+              253.4813,
+              [
+                1.83475,
+                -1.05156,
+                0.13
+              ]
+            ],
+            [
+              253.6683,
+              [
+                1.80577,
+                -1.01473,
+                0.13
+              ]
+            ],
+            [
+              253.8722,
+              [
+                1.77524,
+                -0.97917,
+                0.13
+              ]
+            ],
+            [
+              254.104,
+              [
+                1.74321,
+                -0.94496,
+                0.13
+              ]
+            ],
+            [
+              254.3924,
+              [
+                1.70974,
+                -0.91216,
+                0.13
+              ]
+            ],
+            [
+              255.038,
+              [
+                1.67489,
+                -0.88082,
+                0.13
+              ]
+            ],
+            [
+              255.075,
+              [
+                1.67489,
+                -0.88082,
+                0.13
+              ]
+            ],
+            [
+              256.075,
+              [
+                1.67489,
+                -0.88082,
+                2.08
+              ],
+              "standard"
+            ],
+            [
+              258.095,
+              [
+                1.67489,
+                -0.88082,
+                1.78
+              ],
+              "standard"
+            ],
+            [
+              259.135,
+              [
+                1.67489,
+                -0.88082,
+                1.78
+              ],
+              "standard"
+            ],
+            [
+              261.735,
+              [
+                1.67489,
+                -0.88082,
+                1.07
+              ],
+              "standard"
+            ]
           ]
-        ]},
+        },
         "tipSB": [
           [
             255.038,
@@ -10499,7 +10527,7 @@
             ]
           ],
           [
-            256.825,
+            255.075,
             [
               0.82681,
               -1.67449,
@@ -10507,7 +10535,7 @@
             ]
           ],
           [
-            257.825,
+            256.075,
             [
               0.82681,
               -1.67449,
@@ -10516,7 +10544,7 @@
             "standard"
           ],
           [
-            259.845,
+            258.095,
             [
               0.82681,
               -1.67449,
@@ -10525,7 +10553,7 @@
             "standard"
           ],
           [
-            262.085,
+            260.335,
             [
               0.82681,
               -1.67449,
@@ -10534,7 +10562,7 @@
             "standard"
           ],
           [
-            262.965,
+            261.215,
             [
               0.82681,
               -1.67449,
@@ -10542,7 +10570,7 @@
             ]
           ],
           [
-            264.145,
+            262.395,
             [
               0.82681,
               -1.67449,
@@ -10561,7 +10589,7 @@
             ]
           ],
           [
-            256.825,
+            255.075,
             [
               0.96373,
               -1.70687,
@@ -10569,7 +10597,7 @@
             ]
           ],
           [
-            257.825,
+            256.075,
             [
               0.96373,
               -1.70687,
@@ -10578,7 +10606,7 @@
             "standard"
           ],
           [
-            259.845,
+            258.095,
             [
               0.96373,
               -1.70687,
@@ -10587,7 +10615,7 @@
             "standard"
           ],
           [
-            260.885,
+            259.135,
             [
               0.96373,
               -1.70687,
@@ -10596,7 +10624,7 @@
             "standard"
           ],
           [
-            263.485,
+            261.735,
             [
               0.96373,
               -1.70687,
