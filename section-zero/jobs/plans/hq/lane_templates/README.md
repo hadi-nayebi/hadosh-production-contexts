@@ -457,3 +457,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - r-295: ghost claim no flip = garbage L-542; 3302 LAYER-B073-2 claim by 10:40 owner main/Forward, _landed 11:00 or flip blocker owner+dl, no twin claims; report claimed/done/gaps_closed only.
 - L-553: claim_gate --expired-handoff on touched rows pre-report; dl >15m past no future dl REFUSED -> re-own/flip/close, never re-date. L-554: 19-key+reason every ctx row in commit set, parent no bypass, 0 new short by 11:15. L-555: prepend banner -> sweep citers exact delta same commit, count shifted. L-556: gate on artifact not sibling, numeric counts.
 - Check: grep learn1028 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-11.md >=1 each and grep 'R-295 PREFLIGHT' plans/hq/CORE_RULES.md >=1.
+
+## 81. Reviews r-295 REV-1038 (Reviews 10:40 EST, W1/W2/W3 GH4/5)
+- _landed receipt settles same hour L-551 even when validator did-not-finish: settle claimed->done-unreviewed eff-no, sole-owed waiting_for (3302 entry f013c0f8e1bc, 3256 entry458da56ada19); receipt base_commit null != base-match proven (3256 vs base048fa919 counted wrong). Receipts can predate MISSING checks and surface in a later sweep batch: re-check _landed at land-check, never trust MISSING lines.
+- L-553 rows4 expired0 after fix (14893 dl10:00 + 11742 dl10:45 stale claim_paths re-owned future), L-554 short found1 (14893 no block) fixed1 new0, L-555 banners0 unswept0. 13148 B043 frozen untouched.
+- Check: grep REV-1038 plans/jobs/ctx/3302.md plans/jobs/ctx/3256.md plans/jobs/ctx/14893.md plans/jobs/ctx/11742.md >=1 each.
+
