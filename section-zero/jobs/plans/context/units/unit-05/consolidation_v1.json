@@ -41,8 +41,8 @@
    "id": "comic",
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
-   "done": 0.62,
-   "evidence": "8/13 picture panels comic-restyled from their own frame (P14/P26/P27 generated, P10-P13 reuse P14 with own glow via grade, P1 = Unit 4 P10 comic; prompts in PROMPTS.md before each call, 5 rejected calls logged); B054 side-view panels P16-P20 rejected twice (boats filled solid) \u2192 deterministic cel pass; black cards / empty void (12 panels) have nothing to draw (cel pass of own frame)"
+   "done": 0.96,
+   "evidence": "13/13 picture panels comic-restyled from their own frame (P14/P26/P27 template T; P16/P18/P19/P20 line-art template L after T filled the wireframe boats twice; P10-P13 reuse P14, P17 = P16, P1 = Unit 4 P10 comic; every prompt in PROMPTS.md before its call, 5 rejected calls logged); fresh-check fix: ink kept only on the frame's own objects, background = the frame's soft haze/glow (no invented discs, bands, rectangles); black cards / empty void (12 panels) have nothing to draw (soft pass of own frame); P1 (Unit 4 comic) reads near-photographic"
   },
   {
    "id": "collage",

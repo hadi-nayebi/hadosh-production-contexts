@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "ATOM-B076-ENTRY-SYNC",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B076-ENTRY-SYNC.md",
+   "jobs/ctx/6057.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B076-ENTRY-SYNC.md": [
+    0,
+    1338
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "no-change done-unreviewed: cabin/manor nodes absent in staging b076-080 f9a59f76, caption-only B076, 0 enqueue",
+  "enqueued_at": 1797137238.4077623
+ },
+ {
+  "job_id": "SYNC-MERGE-2349",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10214.md",
+   "jobs/ctx/10244.md",
+   "jobs/ctx/2203.md",
+   "jobs/ctx/2205.md",
+   "jobs/ctx/6075.md",
+   "jobs/ctx/7176.md"
+  ],
+  "lines_added": 98,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2349",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-04/fresh_check_v4.md",
+   "context/units/unit-05/PROMPTS.md",
+   "context/units/unit-05/consolidation_v1.json",
+   "context/units/unit-07/STANDARDS.md"
+  ],
+  "lines_added": 219,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "fresh_check_v4.md": [
+    0,
+    5791
+   ],
+   "PROMPTS.md": [
+    8525,
+    9160
+   ],
+   "STANDARDS.md": [
+    0,
+    8788
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

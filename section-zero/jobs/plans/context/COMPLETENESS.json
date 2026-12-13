@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12 23:35 EST",
+ "generated": "2026-12-12 23:44 EST",
  "beats": 129,
  "overall": 92.9,
  "schema": "v2-11rows",
@@ -16,7 +16,7 @@
   "assets",
   "handoff"
  ],
- "plan_ready": 123,
+ "plan_ready": 124,
  "all_rows_met": 90,
  "req_overall": {
   "clock": 95.1,
@@ -93,8 +93,8 @@
   "assets",
   "clock"
  ],
- "gaps_open": 13,
- "checked_rows": 3674,
+ "gaps_open": 12,
+ "checked_rows": 3675,
  "units": [
   {
    "name": "Opening and the task",
@@ -510,8 +510,8 @@
    "score": 100.0,
    "live_beats": 0,
    "status": "not built",
-   "gaps_open": 1,
-   "checked": 77,
+   "gaps_open": 0,
+   "checked": 78,
    "collections": [
     "b091-095",
     "b096-100",
@@ -4522,12 +4522,12 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 1,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 11,
+   "checked": 12,
    "clock_note": "CLOCK.md measured row",
    "live": false,
    "built": false

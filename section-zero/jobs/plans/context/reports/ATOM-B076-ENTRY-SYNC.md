@@ -1,0 +1,6 @@
+# ATOM-B076-ENTRY-SYNC row 6057 — 2026-12-12 23:46 EST
+STATS new_items=0 sourced_items=1 events_added=0 gaps_closed=0 gaps_opened=0 duplicates=0 playbook_defects=0 json_writes=0 plan_ready=no
+CLAIMS
+1. No prior enqueue landed: stage queue 0 entries, 0 ATOM-B076-ENTRY-SYNC hits in STAGE_QUEUE.jsonl, stage LOG.md, plans/jobs/ledger/stage-*.json — src: stage_writer.py --status queue=0 head=fc85c6d10070b2b55725b14fb0f958febbacd882
+2. Cabin/manor nodes genuinely absent in staging fragment system/scenes/section-zero/b076-080.json (proven copy work/u05-pdf/nocap/system/scenes/section-zero/b076-080.json, git hash-object f9a59f76f38d00ca87625aa9f65a89a65bd86023 = stage state.json rem): grep cabin/manor hits only narration line 14 + b077-void why line 211 "cabin/manor, arrows and labels are later LAYER jobs"; 0 cabin/manor nodes/assets; 11 film nodes = skel-black, b077-b080-void, skel-cap-b076..b080; B076 [485.308719,492.027719] visual=[skel-cap-b076] only, voice-b076 [485.558719,491.828219] — src: work/u05-pdf/nocap/system/scenes/section-zero/b076-080.json:14,211
+3. sync_census.py SZ_TREE=work/u05-pdf/nocap exit 0: 29 pulse firings, 29 in house window, 0 outside, 0 unmeasured, no B076/cabin/manor lines. Entry-lead >=0.2s/spacing >=0.5s not applicable until LAYER-B076 picture nodes land; no nodes invented, enqueue=none.
