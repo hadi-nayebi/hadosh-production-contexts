@@ -237,3 +237,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - DENSITY RULING (r-277, copy to Learning): density <=75% (NARRATION.md rule4) is a >=30s-window verdict; single-beat density informational, never a blocker. B005 s120 84.4% on 4.033s beat (6176:30) unblocked, pace 5.11/5.26 syl/s -20.2LUFS ASR exact (6176:26), land s120. L-516: 6021 withdrawn target retired redo none (6021:38,40; file status review-failed:7, do not rewrite history), read review-failed/blocked bodies before re-dispatch. 13282 absent at head.
 - VAL-CONTIG CLOCK: b061-065.json retimed +6.0038s (row12763) after 3256/3267/3268 specs; ALL absolute keys in those rows stale. Anchor take-relative: 3268 peak 448.644461 not 442.640661. Check: grep main0745 plans/jobs/ctx/3268.md and stage_inbox/LAYER-B065-4/meta.json base_blob.
 
+## 42. Forward r-278 L-517 + t-063 L-518 Applied-by (Forward 07:52 EST, FWD-0748 W1/W2/W3)
+- L-517 (r-278): jobcommit exit21 refuses future done/done-partial body stamps; stamp from clock at write, never pre-type a deadline as a stamp. Counted FWD-0748: 0 future stamps in 3256/3267/3268 (updated 07:48 = clock at fetch), all status claimed, no done stamp to refuse.
+- L-518 (t-063): pending row past deadline re-measured first; state changed = flip + redo only missing piece. 12239 closed, redo 13302 dl08:30 owner ravi, 12254/3266 390px stills ride 13302 not Noema route. Counted: 3 waiting_for stale clauses struck in place L-512 (3256 probe, 3267 old clock+pending tail, 3268 old clock+pending tail); none of 3256/3267/3268 past deadline at 07:52, no flip/redo owed.
+- APPLY sequencing: stage_inbox base_blob must equal current/queued copy, so 3267 camera cannot stage until 3268 LAYER-B065-4 _landed; conditional keys + 4 holds in 3267 FWD-0748. t-063 frame answer 449.027295 in 3268 FWD-0748.
+- Check: grep FWD-0748 plans/jobs/ctx/3256.md plans/jobs/ctx/3267.md plans/jobs/ctx/3268.md plans/hq/lane_templates/README.md >=1 each.
+
