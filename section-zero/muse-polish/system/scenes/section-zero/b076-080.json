@@ -7,8 +7,8 @@
   {
    "id": "B076",
    "unit": "U05",
-   "start": 493.353227,
-   "end": 500.072227,
+   "start": 498.953227,
+   "end": 505.672227,
    "arc": "ARC-9",
    "written": {
     "narration": "We can read the house map the same way. A timber cabin and a stone manor both share the direction for house."
@@ -32,8 +32,8 @@
   {
    "id": "B077",
    "unit": "U05",
-   "start": 500.072227,
-   "end": 506.662227,
+   "start": 505.672227,
+   "end": 512.262227,
    "arc": "ARC-9",
    "written": {
     "narration": "The materials set them apart. Follow those small differences and we find directions for wood, brick, and stone."
@@ -61,8 +61,8 @@
   {
    "id": "B078",
    "unit": "U06",
-   "start": 506.662227,
-   "end": 512.932227,
+   "start": 512.262227,
+   "end": 518.532227,
    "arc": "ARC-10",
    "written": {
     "narration": "Size and age can have directions too. So can location, or speed, the third number we gave each boat."
@@ -90,8 +90,8 @@
   {
    "id": "B079",
    "unit": "U06",
-   "start": 512.932227,
-   "end": 520.262227,
+   "start": 518.532227,
+   "end": 525.862227,
    "arc": "ARC-10",
    "written": {
     "narration": "This is our concept space. We chose three directions for this view of the houses. The concept space has room for many more."
@@ -119,8 +119,8 @@
   {
    "id": "B079.1",
    "unit": "U06",
-   "start": 520.262227,
-   "end": 525.852227,
+   "start": 525.862227,
+   "end": 531.452227,
    "arc": "ARC-10",
    "written": {
     "narration": "Now add every concept we know. Keep only where each arrow points: the tips cover a ball."
@@ -148,8 +148,8 @@
   {
    "id": "B080",
    "unit": "U06",
-   "start": 525.852227,
-   "end": 533.147227,
+   "start": 531.452227,
+   "end": 538.747227,
    "arc": "ARC-10",
    "written": {
     "narration": "These are a few examples from English. A language model learns directions like these from patterns in its training text."
@@ -444,8 +444,8 @@
     "id": "voice-b076",
     "asset": "ravi-b076",
     "time": [
-     493.603227,
-     499.872727
+     499.203227,
+     505.472727
     ],
     "gain": 0.891,
     "why": "B076 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -459,8 +459,8 @@
     "id": "voice-b077",
     "asset": "ravi-b077",
     "time": [
-     500.183831,
-     506.465456
+     505.783831,
+     512.065456
     ],
     "gain": 0.891,
     "why": "B077 line, Ravi placeholder re-take (SKEL-FIX-B077: pace 5.61->4.97 syl/s speech-only), clip pinned for 0.650 s gap after B076 speech end (494.117604) and 0.657 s before B078 onset (501.706708); beat/caption unchanged. Gain = -1 dB rule.",
@@ -474,8 +474,8 @@
     "id": "voice-b078",
     "asset": "ravi-b078",
     "time": [
-     506.912227,
-     512.73206
+     512.512227,
+     518.33206
     ],
     "gain": 0.891,
     "why": "B078 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -489,8 +489,8 @@
     "id": "voice-b079",
     "asset": "ravi-b079",
     "time": [
-     513.182227,
-     520.062227
+     518.782227,
+     525.662227
     ],
     "gain": 0.891,
     "why": "B079 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -504,8 +504,8 @@
     "id": "voice-b079a",
     "asset": "ravi-b079a",
     "time": [
-     520.512227,
-     525.651935
+     526.112227,
+     531.251935
     ],
     "gain": 0.891,
     "why": "B079a line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -519,8 +519,8 @@
     "id": "voice-b080",
     "asset": "ravi-b080",
     "time": [
-     526.102227,
-     532.947352
+     531.702227,
+     538.547352
     ],
     "gain": 0.891,
     "why": "B080 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",

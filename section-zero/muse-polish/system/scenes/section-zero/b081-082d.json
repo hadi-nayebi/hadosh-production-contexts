@@ -8,8 +8,8 @@
   {
    "id": "B081",
    "unit": "U06",
-   "start": 533.147227,
-   "end": 538.91506,
+   "start": 538.747227,
+   "end": 544.51506,
    "arc": "ARC-10",
    "written": {
     "narration": "Wood and stone come from nature. We make houses and bricks. Size and speed give us ways to describe things."
@@ -37,8 +37,8 @@
   {
    "id": "B082",
    "unit": "U06",
-   "start": 538.91506,
-   "end": 544.538894,
+   "start": 544.51506,
+   "end": 550.138894,
    "arc": "ARC-10",
    "written": {
     "narration": "Patrol, sport, and transport cluster together, too. Each describes something people do."
@@ -66,8 +66,8 @@
   {
    "id": "B082.1",
    "unit": "U06",
-   "start": 544.538894,
-   "end": 552.262269,
+   "start": 550.138894,
+   "end": 557.862269,
    "arc": "ARC-10",
    "written": {
     "narration": "Some steps work all across the ball. Among people, the step from man to woman also takes brother to sister, and even king to queen."
@@ -91,8 +91,8 @@
   {
    "id": "B082.2",
    "unit": "U06",
-   "start": 552.262269,
-   "end": 559.114685,
+   "start": 557.862269,
+   "end": 564.714685,
    "arc": "ARC-10",
    "written": {
     "narration": "Other steps do the same: among things people make, boat to boats; among things people do, sail becomes sailed."
@@ -116,8 +116,8 @@
   {
    "id": "B082.3",
    "unit": "U06",
-   "start": 559.114685,
-   "end": 563.712893,
+   "start": 564.714685,
+   "end": 569.312893,
    "arc": "ARC-10",
    "written": {
     "narration": "Each step is one direction, shared by many pairs of words, all over the ball."
@@ -141,8 +141,8 @@
   {
    "id": "B082.4",
    "unit": "U06",
-   "start": 563.712893,
-   "end": 569.142643,
+   "start": 569.312893,
+   "end": 574.742643,
    "arc": "ARC-11",
    "written": {
     "narration": "Let's thin it out. Hundreds of thousands of arrows, then just a handful: boat, houseboat, house."
@@ -382,8 +382,8 @@
     "id": "voice-b081",
     "asset": "ravi-b081",
     "time": [
-     533.529623,
-     538.686581
+     539.129623,
+     544.286581
     ],
     "gain": 0.891,
     "why": "B081 line, Ravi placeholder re-take (SKEL-FIX-B081 row 5335, pace 4.19->4.95 syl/s), onset = B080 speech end + 0.650 s gap. Gain = -1 dB rule.",
@@ -397,8 +397,8 @@
     "id": "voice-b082",
     "asset": "ravi-b082",
     "time": [
-     539.16506,
-     544.665935
+     544.76506,
+     550.265935
     ],
     "gain": 0.891,
     "why": "B082 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -412,8 +412,8 @@
     "id": "voice-b082a",
     "asset": "ravi-b082a",
     "time": [
-     544.788894,
-     551.998686
+     550.388894,
+     557.598686
     ],
     "gain": 0.891,
     "why": "B082a line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -427,8 +427,8 @@
     "id": "voice-b082b",
     "asset": "ravi-b082b",
     "time": [
-     552.512269,
-     558.865144
+     558.112269,
+     564.465144
     ],
     "gain": 0.891,
     "why": "B082b line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -442,8 +442,8 @@
     "id": "voice-b082c",
     "asset": "ravi-b082c",
     "time": [
-     559.364685,
-     563.49531
+     564.964685,
+     569.09531
     ],
     "gain": 0.891,
     "why": "B082c line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -457,8 +457,8 @@
     "id": "voice-b082d",
     "asset": "ravi-b082d",
     "time": [
-     563.962893,
-     568.811935
+     569.562893,
+     574.411935
     ],
     "gain": 0.891,
     "why": "B082d line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",

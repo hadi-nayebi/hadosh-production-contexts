@@ -8,8 +8,8 @@
   {
    "id": "B088",
    "unit": "U07",
-   "start": 623.800437,
-   "end": 628.03277,
+   "start": 629.400437,
+   "end": 633.63277,
    "arc": "ARC-12",
    "written": {
     "narration": "A vessel made to travel on water. Each word brings its own direction."
@@ -37,8 +37,8 @@
   {
    "id": "B089",
    "unit": "U07",
-   "start": 628.03277,
-   "end": 631.090104,
+   "start": 633.63277,
+   "end": 636.690104,
    "arc": "ARC-12",
    "written": {
     "narration": "Together, they point back toward the same idea."
@@ -66,8 +66,8 @@
   {
    "id": "B092",
    "unit": "U07",
-   "start": 631.090104,
-   "end": 638.875209,
+   "start": 636.690104,
+   "end": 644.475209,
    "arc": "ARC-12",
    "written": {
     "narration": "The definition describes a boat. Boatness is what boats share. Their meanings are related, so the two arrows land close."
@@ -95,8 +95,8 @@
   {
    "id": "B092.1",
    "unit": "U07",
-   "start": 638.875209,
-   "end": 646.197501,
+   "start": 644.475209,
+   "end": 651.797501,
    "arc": "ARC-12",
    "written": {
     "narration": "Dictionaries go in circles. Every word is explained with other words, and each explanation should point where its word points."
@@ -124,8 +124,8 @@
   {
    "id": "B092.2",
    "unit": "U07",
-   "start": 646.197501,
-   "end": 651.510501,
+   "start": 651.797501,
+   "end": 657.110501,
    "arc": "ARC-12",
    "written": {
     "narration": "Different words, same meaning: in about twelve thousand directions, they point nearly the same way."
@@ -499,8 +499,8 @@
     "id": "voice-b088",
     "asset": "ravi-b088",
     "time": [
-     624.050437,
-     628.490229
+     629.650437,
+     634.090229
     ],
     "gain": 0.891,
     "why": "B088 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -514,8 +514,8 @@
     "id": "voice-b089",
     "asset": "ravi-b089",
     "time": [
-     628.28277,
-     631.163353
+     633.88277,
+     636.763353
     ],
     "gain": 0.891,
     "why": "B089 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -529,8 +529,8 @@
     "id": "voice-b092",
     "asset": "ravi-b092",
     "time": [
-     631.340104,
-     638.620771
+     636.940104,
+     644.220771
     ],
     "gain": 0.891,
     "why": "B092 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -544,8 +544,8 @@
     "id": "voice-b092a",
     "asset": "ravi-b092a",
     "time": [
-     639.125209,
-     645.953792
+     644.725209,
+     651.553792
     ],
     "gain": 0.891,
     "why": "B092a line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -559,8 +559,8 @@
     "id": "voice-b092b",
     "asset": "ravi-b092b",
     "time": [
-     646.447501,
-     651.310459
+     652.047501,
+     656.910459
     ],
     "gain": 0.891,
     "why": "B092b line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",

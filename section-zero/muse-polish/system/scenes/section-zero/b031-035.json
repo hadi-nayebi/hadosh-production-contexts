@@ -233,18 +233,19 @@
    "purpose": "What the plane is missing — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
-    "narration": "They’re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.",
+    "narration": "They’re similar in size and history, but the speedboat is faster. Where could that show on this map? Slide the speedboat across the tray. Its size or history changes.",
     "on_screen_text": [
      "(word map as in B031)"
     ],
-    "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
+    "on_screen_text_note": "draft: needs Hadi - read from the cut frames",
+    "narration_source": "Unit 3 LOCKED transcript (plans/context/units/unit-03/TRANSCRIPT_LOCKED.md B035; Hadi 2026-12-12 20:17 wording, locked 20:28), row 9221 TX-B035-BRIDGE"
    },
    "visual": {
     "notes": "Compare the two nearby positions in the size-and-history view. The proposed moves remain on the tray and test those existing coordinates while the view stays flat.",
     "layers": [
      {
       "layer": "word-map",
-      "why": "dashed guides from the size axis to both points, the speedboat chip pulses once on \"SPEED-boat\" (pulse-speedboat-b035), then in the 2.4 s silence after \"Where could we show that difference on this map?\" the speedboat chip slides right and back (size changes), filling the hold, and on \"Its size or its history changes\" up and back (history changes), its amber ray following",
+      "why": "dashed guides from the size axis to both points, the speedboat chip pulses once on \"SPEED-boat\" (pulse-speedboat-b035), then in the 2.4 s silence after \"Where could that show on this map?\" the speedboat chip slides right and back (size changes), filling the hold, and on \"Its size or history changes\" up and back (history changes), its amber ray following",
       "props": [
        "size-guides",
        "word-chips/speedboat-set",
@@ -254,7 +255,7 @@
     ]
    },
    "audio": {
-    "voice": "clean voice-only file(s), one per line: assets/voice/lines/B035_slide-the-speedboat.wav",
+    "voice": "Ravi TTS take of the locked wording (assets/audio/voice/placeholder-ravi/B035_ravi.wav); Hadi's clone take line-b035 (assets/voice/lines/B035_slide-the-speedboat.wav) says the OLD wording and is kept as 'previous' until a clone of the locked line exists",
     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
     "sfx": [],
     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
@@ -263,6 +264,35 @@
     ]
    },
    "status": "built in system (batch 7, section-zero-b001-035.json; awaiting Hadi review)"
+  },
+  {
+   "id": "B035.1",
+   "title": "Speed needs its own direction",
+   "unit": "U04",
+   "start": 256.1738,
+   "end": 261.7738,
+   "purpose": "Bridge question (Unit 3 LOCKED, Hadi 2026-12-12 20:01-20:17): speed needs its own direction perpendicular to size and history; B036 'You guessed it again.' answers it",
+   "motifs": [],
+   "alias": "B035a",
+   "written": {
+    "narration": "So speed needs its own direction, perpendicular to both. Can you find it?",
+    "narration_source": "Unit 3 LOCKED transcript (plans/context/units/unit-03/TRANSCRIPT_LOCKED.md B035a = B035.1, BEAT_IDS.md Hadi 23:08), row 9221",
+    "on_screen_text": []
+   },
+   "visual": {
+    "notes": "HOLD: the picture holds B035's last frame for the whole beat (time_insert exact hold, 250.17-255.77), no new motion yet. Proposed motion (NOT built, Unit 3 PDF appendix 1): speedboat tag pulse on 'So speed', faint shimmer lifting off the tray on 'its own direction', Size/History labels glint on 'perpendicular to both', still ~1 s on 'Can you find it?'; B036's camera drop answers.",
+    "layers": []
+   },
+   "audio": {
+    "voice": "Ravi TTS take assets/audio/voice/placeholder-ravi/B035.1_ravi.wav (no clone yet; clone only after final approval)",
+    "music": "the real score, continuous (music_fill re-run after the insert)",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-035-1"
+    ]
+   },
+   "status": "row 9221: narration + Ravi take + 5.6 s slot in staging; picture = hold (motion proposal pending)"
   }
  ],
  "nodes": {
@@ -23414,13 +23444,13 @@
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
-   "mention": "B035 \"but the SPEED-boat is faster\": /s/ frication onset 240.268 scene (B035_slide-the-speedboat.wav file 2.450 s ±10 ms: 3.5-8 kHz rises from -52 to -45 dB as \"the\" vowel ends; clip voice-035 at 237.818342, mixed-mode default voice). Second mention \"slide the speedboat\" has no pulse: the chip slides on it (speedboat-set x keys from 233.5 local). Replaces the old speedboat-ring-pulse (removed earlier) and pulse-speedboat-b034 (amber glaze entering). ATOM-PULSE-P4P5-B029-B035",
+   "mention": "B035 \"but the SPEED-boat is faster\": /s/ frication onset 240.268 scene (B035_slide-the-speedboat.wav file 2.450 s ±10 ms: 3.5-8 kHz rises from -52 to -45 dB as \"the\" vowel ends; clip voice-035 at 237.818342, mixed-mode default voice). Second mention \"slide the speedboat\" has no pulse: the chip slides on it (speedboat-set x keys from 233.5 local). Replaces the old speedboat-ring-pulse (removed earlier) and pulse-speedboat-b034 (amber glaze entering). ATOM-PULSE-P4P5-B029-B035 | row 9221: cue moved 239.8033 -> 239.973342 = clip 237.353342 + 2.62 s, the stressed /s/ onset of 'SPEED-boat' in the new Ravi take (16 kHz high-band energy rises 2.62 s after 'the' voiced 2.56-2.60)",
    "sync": "peak = at + attack = 240.248 = onset - 20 ms (Hadi pulse rule; PLN-PULSE-RETIME P5)"
   }
  },
  "cues": {
   "say-canoe-b032": 215.4158,
-  "say-speedboat-b035": 245.8071
+  "say-speedboat-b035": 245.977142
  },
  "tracks": {},
  "assets": {
@@ -23481,8 +23511,13 @@
   },
   "ravi-b035": {
    "src": "assets/audio/voice/placeholder-ravi/B035_ravi.wav",
-   "sha256": "6013ca3adaa390c8887b347ce0477e58913c264fcea6831fec2ed54feb584e93",
-   "note": "Ravi TTS take (not Hadi's voice) for B035: \"They’re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.\" 12.465 s (take 12.465 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+   "sha256": "693e86e359dde32bdda5bb828e32a7367d61ca75c5eabf9d539e8ce10063a999",
+   "note": "Ravi TTS take (not Hadi's voice) of the Unit 3 LOCKED B035 line: \"They’re similar in size and history, but the speedboat is faster. Where could that show on this map? Slide the speedboat across the tray. Its size or history changes.\" 12.465 s, row 9221: two TTS parts (speed 120 / 138, pace 5.04 / 4.95 syl/s over speech, -20.1 LUFS, peak -2.0 dBFS) placed on the clone's structure so the picture keeps its timing: part 1 from 0.25 s ('SPEED-boat' /s/ onset 2.62 s, question ends 5.72 s), the 2.49 s demonstration silence (5.78-8.27 s, the size slide 243.358-245.558 runs inside it), part 2 'Slide the speedboat...' from 8.20 s ('Slide' 8.30 s whisper). faster-whisper small.en: exact. Never time-stretched."
+  },
+  "ravi-b035-1": {
+   "src": "assets/audio/voice/placeholder-ravi/B035.1_ravi.wav",
+   "sha256": "b11500fecf1a8dc9d36c7c5a8fb4d54a6d651088f32c70b277588d6160a4d06b",
+   "note": "Ravi TTS take (not Hadi's voice) of the NEW beat B035.1 (Unit 3 LOCKED, alias B035a): \"So speed needs its own direction, perpendicular to both. Can you find it?\" 4.445 s, speed 112, pace 5.19 syl/s over speech, -20.1 LUFS, peak -2.0 dBFS, 50 ms head/tail; faster-whisper small.en exact; row 9221."
   }
  },
  "audio_runs": {
@@ -23634,16 +23669,31 @@
    },
    {
     "id": "voice-035",
-    "asset": "line-b035",
+    "asset": "ravi-b035",
     "time": [
      243.357142,
      255.822142
     ],
     "gain": 0.8523,
-    "why": "B035 line: clean per-line file placed at clean-dialogue time 210.45 s + offset 14.733342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "why": "B035 line: clean per-line file placed at clean-dialogue time 210.45 s + offset 14.733342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | row 9221: wording LOCKED (Unit 3); hadi=null until a clone of the locked line exists, old clone kept as 'previous'; asset = default (mixed) pick = ravi-b035. Window unchanged (take = 12.465 s).",
     "voices": {
-     "hadi": "line-b035",
+     "hadi": null,
      "ravi": "ravi-b035",
+     "previous": "line-b035"
+    }
+   },
+   {
+    "id": "voice-035-1",
+    "asset": "ravi-b035-1",
+    "time": [
+     256.3738,
+     260.818508
+    ],
+    "gain": 0.8523,
+    "why": "B035.1 (row 9221): 0.20 s after B035's window end; speech 0.05-4.41 s of the take, then ~1.0 s still for 'Can you find it?' before B036 (window 250.17-255.77, inserted 5.6 s with time_insert). Gain = voice-035's (same -20.1 LUFS Ravi take level).",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b035-1",
      "previous": null
     }
    }

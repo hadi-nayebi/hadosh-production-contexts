@@ -6,8 +6,8 @@
   {
    "id": "B051",
    "unit": "U05",
-   "start": 336.551467,
-   "end": 343.482824,
+   "start": 342.151467,
+   "end": 349.082824,
    "arc": "ARC-5",
    "written": {
     "narration": "Those three properties help us tell boats apart. So where in these directions is the part they all have in common?"
@@ -31,8 +31,8 @@
   {
    "id": "B052",
    "unit": "U05",
-   "start": 343.482824,
-   "end": 348.070957,
+   "start": 349.082824,
+   "end": 353.670957,
    "arc": "ARC-6",
    "written": {
     "narration": "Look at the tips. Keep them where they are, and move the shared starting point farther back."
@@ -60,8 +60,8 @@
   {
    "id": "B053",
    "unit": "U05",
-   "start": 348.070957,
-   "end": 354.863049,
+   "start": 353.670957,
+   "end": 360.463049,
    "arc": "ARC-6",
    "written": {
     "narration": "We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way."
@@ -85,8 +85,8 @@
   {
    "id": "B054",
    "unit": "U05",
-   "start": 354.863049,
-   "end": 361.915709,
+   "start": 360.463049,
+   "end": 367.515709,
    "arc": "ARC-6",
    "written": {
     "narration": "On the workshop tile, those arrowheads looked far apart. From here, we can see how closely they travel together."
@@ -114,8 +114,8 @@
   {
    "id": "B055",
    "unit": "U05",
-   "start": 361.915709,
-   "end": 370.367467,
+   "start": 367.515709,
+   "end": 375.967467,
    "arc": "ARC-7",
    "written": {
     "narration": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness, a word you rarely hear."
@@ -2020,8 +2020,8 @@
     "id": "voice-b051",
     "asset": "ravi-b051",
     "time": [
-     336.805949,
-     343.524856
+     342.405949,
+     349.124856
     ],
     "gain": 0.891,
     "why": "B051 line, Ravi placeholder, SKEL-FIX-B051: existing take kept (pace in band), clip shifted earlier by 4.816083 so onset (clip start + 0.241458 lead) = 329.922375, gap after B050 speech = 0.65 s. Gain = -1 dB rule.",
@@ -2035,8 +2035,8 @@
     "id": "voice-b052",
     "asset": "ravi-b052",
     "time": [
-     343.737305,
-     347.663786
+     349.337305,
+     353.263786
     ],
     "gain": 0.891,
     "why": "B052 line, Ravi placeholder SKEL-FIX-B052: onset = B051 speech end 335.840208 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -2050,8 +2050,8 @@
     "id": "voice-b053",
     "asset": "ravi-b053",
     "time": [
-     348.325438,
-     354.455878
+     353.925438,
+     360.055878
     ],
     "gain": 0.891,
     "why": "B053 line, Ravi placeholder SKEL-FIX-B053: onset = B052 speech end 340.347541 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -2065,8 +2065,8 @@
     "id": "voice-b054",
     "asset": "ravi-b054",
     "time": [
-     355.117531,
-     361.508538
+     360.717531,
+     367.108538
     ],
     "gain": 0.891,
     "why": "B054 line, Ravi placeholder SKEL-FIX-B054: onset = B053 speech end 347.02002 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -2080,8 +2080,8 @@
     "id": "voice-b055",
     "asset": "ravi-b055",
     "time": [
-     362.170191,
-     369.960296
+     367.770191,
+     375.560296
     ],
     "gain": 0.891,
     "why": "B055 line, Ravi placeholder SKEL-FIX-B055: onset = B054 speech end 353.948478 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -2125,7 +2125,7 @@
     "o052": {
      "keys": [
       [
-       343.549696,
+       349.149696,
        [
         0,
         0,
@@ -2133,7 +2133,7 @@
        ]
       ],
       [
-       345.321906,
+       350.921906,
        [
         0,
         540,
@@ -2234,51 +2234,51 @@
       "interp": "spline",
       "keys": [
        [
-        354.863049,
+        360.463049,
         892.3
        ],
        [
-        355.202337,
+        360.802337,
         915.8
        ],
        [
-        355.7113,
+        361.3113,
         939.7
        ],
        [
-        356.220263,
+        361.820263,
         957.9
        ],
        [
-        356.729227,
+        362.329227,
         973.8
        ],
        [
-        357.23819,
+        362.83819,
         982.9
        ],
        [
-        357.747153,
+        363.347153,
         989.8
        ],
        [
-        358.256116,
+        363.856116,
         994.3
        ],
        [
-        358.765079,
+        364.365079,
         996.6
        ],
        [
-        359.274042,
+        364.874042,
         998.9
        ],
        [
-        359.477628,
+        365.077628,
         1000
        ],
        [
-        361.915709,
+        367.515709,
         1000
        ]
       ]
@@ -2287,84 +2287,84 @@
       "interp": "spline",
       "keys": [
        [
-        354.863049,
+        360.463049,
         [
          651.3,
          360
         ]
        ],
        [
-        355.202337,
+        360.802337,
         [
          648.8,
          360
         ]
        ],
        [
-        355.7113,
+        361.3113,
         [
          647.1,
          360
         ]
        ],
        [
-        356.220263,
+        361.820263,
         [
          644.9,
          360
         ]
        ],
        [
-        356.729227,
+        362.329227,
         [
          641.8,
          360
         ]
        ],
        [
-        357.23819,
+        362.83819,
         [
          640.7,
          360
         ]
        ],
        [
-        357.747153,
+        363.347153,
         [
          639.6,
          360
         ]
        ],
        [
-        358.256116,
+        363.856116,
         [
          639.6,
          360
         ]
        ],
        [
-        358.765079,
+        364.365079,
         [
          639.6,
          360
         ]
        ],
        [
-        359.274042,
+        364.874042,
         [
          639.6,
          360
         ]
        ],
        [
-        359.477628,
+        365.077628,
         [
          640,
          360
         ]
        ],
        [
-        361.915709,
+        367.515709,
         [
          640,
          360
@@ -2472,11 +2472,11 @@
       "interp": "spline",
       "keys": [
        [
-        361.915709,
+        367.515709,
         1000
        ],
        [
-        370.367467,
+        375.967467,
         1000
        ]
       ]
@@ -2485,14 +2485,14 @@
       "interp": "spline",
       "keys": [
        [
-        361.915709,
+        367.515709,
         [
          640,
          360
         ]
        ],
        [
-        370.367467,
+        375.967467,
         [
          640,
          360

@@ -7,8 +7,8 @@
   {
    "id": "B056",
    "unit": "U05",
-   "start": 365.270529,
-   "end": 372.127154,
+   "start": 370.870529,
+   "end": 377.727154,
    "arc": "ARC-8",
    "written": {
     "narration": "Look back along boatness. As the shafts line up, the pattern from our second workshop photograph comes back into view."
@@ -40,8 +40,8 @@
   {
    "id": "B057",
    "unit": "U05",
-   "start": 372.127154,
-   "end": 377.855779,
+   "start": 377.727154,
+   "end": 383.455779,
    "arc": "ARC-8",
    "written": {
     "narration": "Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed."
@@ -73,8 +73,8 @@
   {
    "id": "B058",
    "unit": "U05",
-   "start": 377.855779,
-   "end": 384.928654,
+   "start": 383.455779,
+   "end": 390.528654,
    "arc": "ARC-8",
    "written": {
     "narration": "One was designed to be a home. The other was built to patrol. Where could we put that difference on our three axes?"
@@ -106,8 +106,8 @@
   {
    "id": "B059",
    "unit": "U05",
-   "start": 384.928654,
-   "end": 391.656133,
+   "start": 390.528654,
+   "end": 397.256133,
    "arc": "ARC-8",
    "written": {
     "narration": "We could describe these boats with many more properties. We chose three because we can picture three dimensions at once."
@@ -141,8 +141,8 @@
   {
    "id": "B059.1",
    "unit": "U05",
-   "start": 391.656133,
-   "end": 395.352841,
+   "start": 397.256133,
+   "end": 400.952841,
    "arc": "ARC-8",
    "written": {
     "narration": "So let's choose a different three."
@@ -174,8 +174,8 @@
   {
    "id": "B060",
    "unit": "U05",
-   "start": 395.352841,
-   "end": 404.102028,
+   "start": 400.952841,
+   "end": 409.702028,
    "arc": "ARC-8",
    "written": {
     "narration": "Try price, how much a boat can carry, and the time people spend on board. Together, they turn boats with similar uses toward similar directions."
@@ -14001,8 +14001,8 @@
     "id": "voice-b056",
     "asset": "ravi-b056",
     "time": [
-     365.520529,
-     371.866862
+     371.120529,
+     377.466862
     ],
     "gain": 0.891,
     "why": "B056 line, Ravi placeholder SKEL-FIX-B056: onset = B055 speech end 362.251395 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -14016,8 +14016,8 @@
     "id": "voice-b057",
     "asset": "ravi-b057",
     "time": [
-     372.377154,
-     377.777154
+     377.977154,
+     383.377154
     ],
     "gain": 0.891,
     "why": "B057 line, Ravi placeholder SKEL-FIX-B057: onset = B056 speech end 369.247728 + 0.650 gap (clip lead 0.139708 at -35dB, d=0.05; take unchanged, pace 4.86 syl/s in band). Gain = -1 dB rule.",
@@ -14031,8 +14031,8 @@
     "id": "voice-b058",
     "asset": "ravi-b058",
     "time": [
-     378.105779,
-     384.746112
+     383.705779,
+     390.346112
     ],
     "gain": 0.891,
     "why": "B058 line, Ravi placeholder SKEL-FIX-B058: onset = clip start (lead 0) = B057 speech end 374.836645 + 0.650 gap. Gain = -1 dB rule.",
@@ -14046,8 +14046,8 @@
     "id": "voice-b059",
     "asset": "ravi-b059",
     "time": [
-     385.178654,
-     391.558154
+     390.778654,
+     397.158154
     ],
     "gain": 0.891,
     "why": "B059 line, Ravi placeholder SKEL-FIX-B059: onset = B058 speech end 382.126978 + 0.650 gap (clip lead 0.217458 at -35dB, d=0.05; take unchanged, pace 5.37 syl/s in band). Gain = -1 dB rule.",
@@ -14061,8 +14061,8 @@
     "id": "voice-b059.1",
     "asset": "ravi-b059.1",
     "time": [
-     391.906133,
-     393.602841
+     397.506133,
+     399.202841
     ],
     "gain": 0.891,
     "why": "B059.1 line, Ravi placeholder TX-U06-LOCK (row 10372): onset = B059 speech end 385.252333 + 0.650 gap; locked wording speed 142, 8 syl pace 5.281 syl/s, ASR exact; then 2.0 s silent slot-machine roll before B060. Gain = -1 dB rule. src: plans/context/units/unit-06/TRANSCRIPT_LOCKED.md",
@@ -14076,8 +14076,8 @@
     "id": "voice-b060",
     "asset": "ravi-b060",
     "time": [
-     395.602841,
-     403.876049
+     401.202841,
+     409.476049
     ],
     "gain": 0.891,
     "why": "B060 line, Ravi placeholder TX-U06-LOCK (row 10372): onset = B059.1 speech end 387.599041 + 2.0 silent slot-machine roll; locked wording speed 109, 37 syl pace 4.935 syl/s, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-06/TRANSCRIPT_LOCKED.md",

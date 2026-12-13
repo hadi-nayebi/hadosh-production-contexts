@@ -28,7 +28,7 @@
   1280,
   720
  ],
- "duration": 805.392418,
+ "duration": 810.992418,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -912,7 +912,7 @@
     "B048"
    ],
    "start": 235.7738,
-   "end": 317.119238,
+   "end": 322.719238,
    "theme_rules": {
     "motion_style": "lift: the speed axis rises out of the tray; arrows become 3D",
     "entrance_ease": "ease-out rise for the speed axis; pulse/ripple on the reference grid (#16)",
@@ -1084,8 +1084,8 @@
     "B049",
     "B077"
    ],
-   "start": 317.119238,
-   "end": 506.662227,
+   "start": 322.719238,
+   "end": 512.262227,
    "theme_rules": {
     "motion_style": "calm, precise vector motion: origin moves back, shafts line up, copies of steps travel to the common origin",
     "entrance_ease": "smooth ease-in-out (no bounce in concept space)",
@@ -1543,8 +1543,8 @@
     "B078",
     "B086.5"
    ],
-   "start": 506.662227,
-   "end": 619.366395,
+   "start": 512.262227,
+   "end": 624.966395,
    "theme_rules": {
     "motion_style": "calm vector motion; families regroup; language neighbourhoods grow from a shared origin",
     "entrance_ease": "smooth ease-in-out",
@@ -1809,8 +1809,8 @@
     "B087",
     "B094.10"
    ],
-   "start": 619.366395,
-   "end": 722.134126,
+   "start": 624.966395,
+   "end": 727.734126,
    "theme_rules": {
     "motion_style": "panel-based: word chips combine, arrows fan and sum",
     "entrance_ease": "unspecified in sources",
@@ -1971,8 +1971,8 @@
     "B095",
     "B109"
    ],
-   "start": 722.134126,
-   "end": 805.392418,
+   "start": 727.734126,
+   "end": 810.992418,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -12157,6 +12157,14 @@
    [
     33.466333,
     31.333
+   ],
+   [
+    256.1738,
+    254.040467
+   ],
+   [
+    261.7738,
+    254.040467
    ]
   ],
   "clock_why": "un-held film clock (p054bc): the P051 inserts are holds INSIDE the held-* wrappers, so the b026-030 plane groups animated by P054b/P054c can move during the new narration. ONE CLOCK (Unit 1 approved PDF v9, row 7178 UPDF-APPLY-U01-6): root film clock pairs [screen, local] = [[0,0],[29.4,29.4],[31.35,29.78],[33.466333,31.333]] are KEPT, not re-keyed (re-keying the whole film is not atomic; R9 default, revertible). The 29.4-33.466333 screen stretch is slowed (local time advances only 29.4->31.333) for the B007 sign/Google hold; after screen 33.466333 every later key plays at screen = local + 2.133333 s. Mapping rule: screen = film(clock, local), piecewise-linear through the pairs read as [screen, local]; a JSON key at local t >= 31.333 is seen at t + 2.133333. Quote both screen and local times in beat files and plans (plans/context/units/unit-01/CLOCK_TABLE.md)."
@@ -12650,6 +12658,14 @@
     [
      210.7288,
      192.101667
+    ],
+    [
+     256.1738,
+     237.546667
+    ],
+    [
+     261.7738,
+     237.546667
     ]
    ],
    "mats": [
@@ -13308,6 +13324,14 @@
     [
      210.7288,
      192.101667
+    ],
+    [
+     256.1738,
+     237.546667
+    ],
+    [
+     261.7738,
+     237.546667
     ]
    ],
    "mats": [
@@ -13966,6 +13990,14 @@
     [
      210.7288,
      192.101667
+    ],
+    [
+     256.1738,
+     237.546667
+    ],
+    [
+     261.7738,
+     237.546667
     ]
    ],
    "clock_why": "ONE CLOCK (Unit 1 approved PDF v9, row 7178 UPDF-APPLY-U01-6): cameras.push clock pairs [screen, local] start [[0,0],[29.4,29.4],[31.35,29.78],[33.466333,31.333]] (then [170.435,168.301667],[178.135,168.301667],[201.935,192.101667],[204.725,192.101667] holds), the same slow stretch as the root film clock, KEPT not re-keyed (R9 default, revertible). The 29.4-33.466333 screen stretch is slowed (local time advances only 29.4->31.333) for the B007 sign/Google hold; after screen 33.466333 camera keys play at screen = local + 2.133333 s (push keys 36.60-38.97 are seen 38.74-41.10, storyboard P14). Mapping rule: screen = film(clock, local), piecewise-linear through the pairs read as [screen, local]. Quote both screen and local times in beat files and plans (plans/context/units/unit-01/CLOCK_TABLE.md).",
@@ -15184,42 +15216,43 @@
     1.0
    ],
    [
-    317.364267,
+    322.964267,
     1.0
    ],
    [
-    317.369267,
+    322.969267,
     0.7079
    ],
    [
-    324.428767,
+    330.028767,
     1.0
    ],
    [
-    591.831608,
+    597.431608,
     1.0
    ],
    [
-    591.836608,
+    597.436608,
     0.3548
    ],
    [
-    598.896108,
+    604.496108,
     1.0
    ],
    [
-    619.863208,
+    625.463208,
     1.0
    ],
    [
-    619.868208,
+    625.468208,
     0.7079
    ],
    [
-    626.927708,
+    632.527708,
     1.0
    ]
   ],
+  "gainKeys_why_9221": "row 9221 TX-B035-BRIDGE: B035.1 inserted 5.6 s at 256.1738 (time_insert); level-ride keys after 256.1738 moved +5.6 with the edits they ride (time_insert does not shift gainKeys)",
   "gainKeysWhy": "SKEL-FIX-MUSIC-B049-ANCHOR row6014 (supersedes SKEL-FIX-MUSIC-B048 row5307 keys at 313.7356/314.618/321.6775): the U05 bar-9 join is now a CUE edit at 315.5298 s = voice-b049 onset (B049 beat start 315.280), outgoing bar 46 fades from its downbeat 314.1768 to 0 at the cue. Incoming bar 9 enters -3.0 dB (step 5 ms before the cue, while the outgoing fade is already ~-45 dB) and recovers linearly over 2 bars under the B049 line: 1 s RMS jump at the join +1.78 dB (score bus, no duck; without the dip +5.1 dB). Keys are absolute film times = music.edits[cue].at - 0.005 / at / at + 2 bars: whenever music_fill moves this cue, move the keys with it. | SKEL-FIX-MUSIC-JOIN-LEVELS row6043: the two fill loop seams (bar 68 -> 25 at 240.0523 s, B036; bar 68 -> 45 at 587.9211 s) enter at full level right after bar 68's 2 s decay, a +10.5/+9.6 LU step (K-weighted 400 ms either side; +9.4/+9.3 LU over 1 s). Same ride as B049: incoming enters -9.0 dB (0.3548; step 5 ms before the join, mid-crossfade) and recovers linearly over 2 bars -> steps +2.1/+1.2 LU (400 ms), +1.5/+1.6 LU (1 s). Keys = edits[fill].at - 0.005 / at / at + 2 bars: if music_fill moves these joins, move the keys with them. | ATOM-MUSIC-JOIN-B087 row6209: the U07 bar-9 CUE edit at 611.8237 s (voice-b087 onset; outgoing bar 52 fades from its downbeat 608.5003 to 0 at the cue) entered +3.54 dB over the outgoing's level before its fade (music bus, 1 s RMS: [out_from-1,out_from] vs [at,at+1]; a literal 1 s either side reads the planned fade to silence, ~15.7 dB). Same ride as B049: incoming bar 9 enters -3.0 dB (0.7079; step 5 ms before the cue, outgoing fade already near silence) and recovers linearly over 2 bars under the B087 line. Keys = edits[cue].at - 0.005 / at / at + 2 bars: if music_fill moves this cue, move the keys with it. | row 5330-R: U06 bar-45 cue at 499.0784 needs no ride; stereo 1 s RMS [out_from-1,out_from] vs [at,at+1] = -0.67 dB (K -0.67 LU), inside <=3 dB.",
   "grid": {
    "bpm": 67.994,
@@ -15335,7 +15368,7 @@
    {
     "bars": [
      1,
-     68
+     64
     ],
     "at": 0.03,
     "pre_s": 0.03,
@@ -15343,35 +15376,35 @@
    },
    {
     "bars": [
-     45,
-     66
+     25,
+     52
     ],
-    "at": 240.0523,
+    "at": 225.9333,
     "xfade_beats": 1,
-    "seam": 0.497,
-    "why": "fill: loop seam 0.50 (bar 68 -> 45)"
+    "seam": 0.589,
+    "why": "fill: loop seam 0.59 (bar 64 -> 25)"
    },
    {
     "bars": [
      9,
      59
     ],
-    "at": 317.3692,
+    "at": 322.9692,
     "cue": {
-     "out_from": 314.1768,
+     "out_from": 321.2362,
      "in_s": 0.01,
      "clip": "voice-b049",
      "onset_s": 0.0
     },
-    "seam": 0.017,
-    "why": "cue: bar 9 downbeat ON voice-b049 voice onset (317.369 s; B049 beat start 317.119); outgoing bar 66 fades from its downbeat 314.177 to 0 at the cue - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset) | SKEL-FIX-MUSIC-B049-ANCHOR row6014: CUE edit (MUSIC-EXT §0.3): no grid downbeat lies near the B049 onset (snapped downbeat was -1.353 s), so bar 9's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there."
+    "seam": 0.36,
+    "why": "cue: bar 9 downbeat ON voice-b049 voice onset (322.969 s; B049 beat start 322.719); outgoing bar 52 fades from its downbeat 321.236 to 0 at the cue - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset) | SKEL-FIX-MUSIC-B049-ANCHOR row6014: CUE edit (MUSIC-EXT §0.3): no grid downbeat lies near the B049 onset (snapped downbeat was -1.353 s), so bar 9's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there."
    },
    {
     "bars": [
      43,
      45
     ],
-    "at": 497.3859,
+    "at": 502.9859,
     "xfade_beats": 1,
     "seam": 0.631,
     "why": "fill: loop seam 0.63 (bar 59 -> 43)"
@@ -15381,22 +15414,22 @@
      45,
      68
     ],
-    "at": 507.1229,
+    "at": 512.7229,
     "cue": {
-     "out_from": 504.4454,
+     "out_from": 510.0454,
      "in_s": 0.01,
      "clip": "voice-b078",
      "onset_s": 0.210708
     },
     "seam": -0.253,
-    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (507.123 s; B078 beat start 506.662); outgoing bar 45 fades from its downbeat 504.445 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
+    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (512.723 s; B078 beat start 512.262); outgoing bar 45 fades from its downbeat 510.045 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
    },
    {
     "bars": [
      45,
      52
     ],
-    "at": 591.8366,
+    "at": 597.4366,
     "xfade_beats": 1,
     "seam": 0.497,
     "why": "fill: loop seam 0.50 (bar 68 -> 45)"
@@ -15406,47 +15439,47 @@
      9,
      38
     ],
-    "at": 619.8682,
+    "at": 625.4682,
     "cue": {
-     "out_from": 616.5448,
+     "out_from": 622.1448,
      "in_s": 0.01,
      "clip": "voice-b087",
      "onset_s": 0.251792
     },
     "seam": 0.36,
-    "why": "cue: bar 9 downbeat ON voice-b087 voice onset (619.868 s; B087 beat start 619.366); outgoing bar 52 fades from its downbeat 616.545 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section"
+    "why": "cue: bar 9 downbeat ON voice-b087 voice onset (625.468 s; B087 beat start 624.966); outgoing bar 52 fades from its downbeat 622.145 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section"
    },
    {
     "bars": [
      45,
      62
     ],
-    "at": 722.656,
+    "at": 728.256,
     "cue": {
-     "out_from": 718.7009,
+     "out_from": 724.3009,
      "in_s": 0.01,
      "clip": "voice-b095",
      "onset_s": 0.271896
     },
     "seam": -0.048,
-    "why": "cue: bar 45 downbeat ON voice-b095 voice onset (722.656 s; B095 beat start 722.134); outgoing bar 38 fades from its downbeat 718.701 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
+    "why": "cue: bar 45 downbeat ON voice-b095 voice onset (728.256 s; B095 beat start 727.734); outgoing bar 38 fades from its downbeat 724.301 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
    },
    {
     "bars": [
      69,
      74
     ],
-    "at": 786.1913,
+    "at": 791.7913,
     "xfade_beats": 2,
     "seam": -0.197,
-    "why": "anchor: bar 69 on (end) (805.392 s, downbeat -19.201 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
+    "why": "anchor: bar 69 on (end) (810.992 s, downbeat -19.201 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 805.392,
-   "closing_downbeat_s": 807.37
+   "end_s": 810.992,
+   "closing_downbeat_s": 812.97
   }
  },
  "spaces": {

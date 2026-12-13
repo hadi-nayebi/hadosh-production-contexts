@@ -6,8 +6,8 @@
   {
    "id": "B046",
    "unit": "U04",
-   "start": 304.018717,
-   "end": 307.50603,
+   "start": 309.618717,
+   "end": 313.10603,
    "arc": "ARC-4",
    "written": {
     "narration": "To give purpose a direction of its own, we’d need a fourth number."
@@ -43,8 +43,8 @@
   {
    "id": "B047",
    "unit": "U04",
-   "start": 307.50603,
-   "end": 313.080113,
+   "start": 313.10603,
+   "end": 318.680113,
    "arc": "ARC-4",
    "written": {
     "narration": "Where could its arrow go? There’s no direction left in this room that’s perpendicular to all three."
@@ -88,8 +88,8 @@
   {
    "id": "B048",
    "unit": "U04",
-   "start": 313.080113,
-   "end": 317.119238,
+   "start": 318.680113,
+   "end": 322.719238,
    "arc": "ARC-4",
    "written": {
     "narration": "Let’s step inside the computer and look at our map another way."
@@ -125,8 +125,8 @@
   {
    "id": "B049",
    "unit": "U05",
-   "start": 317.119238,
-   "end": 325.452676,
+   "start": 322.719238,
+   "end": 331.052676,
    "arc": "ARC-5",
    "written": {
     "narration": "Remember this photograph? We gave each boat word two numbers. One for size, one for history. Together they gave the word a direction."
@@ -150,8 +150,8 @@
   {
    "id": "B050",
    "unit": "U05",
-   "start": 325.452676,
-   "end": 332.050051,
+   "start": 331.052676,
+   "end": 337.650051,
    "arc": "ARC-5",
    "written": {
     "narration": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it."
@@ -539,8 +539,8 @@
     "id": "voice-b046",
     "asset": "ravi-b046",
     "time": [
-     304.018717,
-     307.372467
+     309.618717,
+     312.972467
     ],
     "gain": 0.891,
     "why": "B046 line, Ravi placeholder, SKEL-FIX-B046: new Ravi TTS take (speed 122, same final_script words, not time-stretched), clip at beat start shifted earlier so gap after B045 speech = 0.65 s. Gain = -1 dB rule.",
@@ -554,8 +554,8 @@
     "id": "voice-b047",
     "asset": "ravi-b047",
     "time": [
-     307.75603,
-     312.956738
+     313.35603,
+     318.556738
     ],
     "gain": 0.891,
     "why": "B047 line, Ravi placeholder, SKEL-FIX-B047: existing take kept (pace in band), clip shifted earlier by 4.640104 so onset (clip start + 0.266437 lead) = 305.403333, gap after B046 speech = 0.65 s. Gain = -1 dB rule.",
@@ -569,8 +569,8 @@
     "id": "voice-b048",
     "asset": "ravi-b048",
     "time": [
-     313.330113,
-     316.719238
+     318.930113,
+     322.319238
     ],
     "gain": 0.891,
     "why": "B048 line, Ravi placeholder, SKEL-FIX-B048: new Ravi TTS take (speed 121, same final_script words, not time-stretched), clip shifted earlier so onset (clip start, lead 0) = 310.710979, gap after B047 speech = 0.65 s. Gain = -1 dB rule.",
@@ -584,8 +584,8 @@
     "id": "voice-b049",
     "asset": "ravi-b049",
     "time": [
-     317.369238,
-     325.052676
+     322.969238,
+     330.652676
     ],
     "gain": 0.891,
     "why": "B049 line, Ravi placeholder, SKEL-FIX-B049: new Ravi TTS take (speed 110, same final_script words, not time-stretched), clip shifted earlier so onset (clip start, lead 0) = 314.750104, gap after B048 speech = 0.65 s. Gain = -1 dB rule.",
@@ -599,8 +599,8 @@
     "id": "voice-b050",
     "asset": "ravi-b050",
     "time": [
-     325.702676,
-     331.891509
+     331.302676,
+     337.491509
     ],
     "gain": 0.891,
     "why": "B050 line, Ravi placeholder, SKEL-FIX-B050: new Ravi TTS take (speed 112, same final_script words, not time-stretched), clip shifted earlier so onset (clip start, lead 0) = 323.083542, gap after B049 speech = 0.65 s. Gain = -1 dB rule.",

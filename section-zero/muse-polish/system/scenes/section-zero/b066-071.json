@@ -6,8 +6,8 @@
   {
    "id": "B066",
    "unit": "U05",
-   "start": 441.162757,
-   "end": 447.834257,
+   "start": 446.762757,
+   "end": 453.434257,
    "arc": "ARC-9",
    "written": {
     "narration": "At the tip of the house arrow, we have a local map again. We can compare homes by floor area and age."
@@ -44,8 +44,8 @@
   {
    "id": "B067",
    "unit": "U05",
-   "start": 447.834257,
-   "end": 453.008861,
+   "start": 453.434257,
+   "end": 458.608861,
    "arc": "ARC-9",
    "written": {
     "narration": "Speed helped us tell boats apart. What third property would help us tell homes apart?"
@@ -81,8 +81,8 @@
   {
    "id": "B068",
    "unit": "U05",
-   "start": 453.008861,
-   "end": 456.757132,
+   "start": 458.608861,
+   "end": 462.357132,
    "arc": "ARC-9",
    "written": {
     "narration": "Wood, brick, and stone can be sorted by price or by how long they last."
@@ -113,8 +113,8 @@
   {
    "id": "B071",
    "unit": "U05",
-   "start": 456.757132,
-   "end": 462.736175,
+   "start": 462.357132,
+   "end": 468.336175,
    "arc": "ARC-9",
    "written": {
     "narration": "Pull back from the homes. Their arrows draw together again, and the direction they share comes back into view."
@@ -4088,8 +4088,8 @@
     "id": "voice-b066",
     "asset": "ravi-b066",
     "time": [
-     441.412757,
-     447.692632
+     447.012757,
+     453.292632
     ],
     "gain": 0.891,
     "why": "B066 line, Ravi placeholder SKEL-FIX-B066: onset = B065 speech end 432.564394 + 0.650 gap (clip lead 0.160812 at -35dB, d=0.05; take unchanged, pace 5.17 syl/s speech-only in band, 4.85 at -40dB). Clip start = beat start + 0.25. Gain = -1 dB rule.",
@@ -4103,8 +4103,8 @@
     "id": "voice-b067",
     "asset": "ravi-b067",
     "time": [
-     448.084257,
-     452.96459
+     453.684257,
+     458.56459
     ],
     "gain": 0.891,
     "why": "B067 line, Ravi placeholder SKEL-FIX-B067: onset = B066 speech end 439.268415 + 0.650 gap (clip lead 0.193333 at -35dB, d=0.05; take unchanged, pace 5.37 syl/s speech-only in band, 5.12 at -40dB). Clip start = beat start + 0.25. Gain = -1 dB rule.",
@@ -4118,8 +4118,8 @@
     "id": "voice-b068",
     "asset": "ravi-b068",
     "time": [
-     453.258861,
-     456.529278
+     458.858861,
+     462.129278
     ],
     "gain": 0.891,
     "why": "B068 line, Ravi placeholder SKEL-FIX-B068: onset = B067 speech end 444.249686 + 0.650 gap (new take lead 0 at -35dB, d=0.05; pace 4.97 syl/s speech-only in band, 4.89 at -40dB). Clip start = beat start + 0.25. Gain = -1 dB rule.",
@@ -4133,8 +4133,8 @@
     "id": "voice-b071",
     "asset": "ravi-b071",
     "time": [
-     457.007132,
-     462.697757
+     462.607132,
+     468.297757
     ],
     "gain": 0.891,
     "why": "B071 line, Ravi placeholder SKEL-FIX-B071: onset = B068 speech end 448.170103 + 0.650 gap (clip lead 0.172146 at -35dB, d=0.05; take unchanged, pace 5.29 syl/s speech-only in band, 5.21 at -40dB). Clip start = beat start + 0.25. Gain = -1 dB rule.",

@@ -8,8 +8,8 @@
   {
    "id": "B094.5",
    "unit": "U07",
-   "start": 685.823772,
-   "end": 692.26398,
+   "start": 691.423772,
+   "end": 697.86398,
    "arc": "ARC-14",
    "written": {
     "narration": "Remember boatness? A rare word. But boat is a token, ness is a token, and their directions simply add."
@@ -37,8 +37,8 @@
   {
    "id": "B094.6",
    "unit": "U07",
-   "start": 692.26398,
-   "end": 697.212709,
+   "start": 697.86398,
+   "end": 702.812709,
    "arc": "ARC-14",
    "written": {
     "narration": "Take boat away, and the ness part is left. Move that part to house: houseness."
@@ -62,8 +62,8 @@
   {
    "id": "B094.7",
    "unit": "U07",
-   "start": 697.212709,
-   "end": 702.936897,
+   "start": 702.812709,
+   "end": 708.536897,
    "arc": "ARC-14",
    "written": {
     "narration": "In plain words: what makes a boat a boat, or a house a house. Each phrase points the same way."
@@ -87,8 +87,8 @@
   {
    "id": "B094.8",
    "unit": "U07",
-   "start": 702.936897,
-   "end": 709.114668,
+   "start": 708.536897,
+   "end": 714.714668,
    "arc": "ARC-14",
    "written": {
     "narration": "The roads join: things people make. Sort them by how new the idea is, and they lean toward inventions."
@@ -112,8 +112,8 @@
   {
    "id": "B094.9",
    "unit": "U07",
-   "start": 709.114668,
-   "end": 714.943272,
+   "start": 714.714668,
+   "end": 720.543272,
    "arc": "ARC-14",
    "written": {
     "narration": "An invention is something new. One word carries it, new, and new plus ness is a real word."
@@ -137,8 +137,8 @@
   {
    "id": "B094.10",
    "unit": "U07",
-   "start": 714.943272,
-   "end": 722.134126,
+   "start": 720.543272,
+   "end": 727.734126,
    "arc": "ARC-14",
    "written": {
     "narration": "Small and quick join too. Every ness arrow points one far way: the quality of being. That's where boatness pointed all along."
@@ -382,8 +382,8 @@
     "id": "voice-b094e",
     "asset": "ravi-b094e",
     "time": [
-     686.073772,
-     692.006564
+     691.673772,
+     697.606564
     ],
     "gain": 0.891,
     "why": "B094e line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -397,8 +397,8 @@
     "id": "voice-b094f",
     "asset": "ravi-b094f",
     "time": [
-     692.51398,
-     696.991938
+     698.11398,
+     702.591938
     ],
     "gain": 0.891,
     "why": "B094f line, Ravi placeholder re-take (SKEL-FIX-B094f-WORDS: ASR heard ness as nest; comma-pause pronunciation hint, same words, speed 130, pace 5.11 syl/s at -35 dB), back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -412,8 +412,8 @@
     "id": "voice-b094g",
     "asset": "ravi-b094g",
     "time": [
-     697.462709,
-     702.719584
+     703.062709,
+     708.319584
     ],
     "gain": 0.891,
     "why": "B094g line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -427,8 +427,8 @@
     "id": "voice-b094h",
     "asset": "ravi-b094h",
     "time": [
-     703.186897,
-     708.865689
+     708.786897,
+     714.465689
     ],
     "gain": 0.891,
     "why": "B094h line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -442,8 +442,8 @@
     "id": "voice-b094i",
     "asset": "ravi-b094i",
     "time": [
-     709.364668,
-     714.610293
+     714.964668,
+     720.210293
     ],
     "gain": 0.891,
     "why": "B094i line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -457,8 +457,8 @@
     "id": "voice-b094j",
     "asset": "ravi-b094j",
     "time": [
-     715.193272,
-     722.006022
+     720.793272,
+     727.606022
     ],
     "gain": 0.891,
     "why": "B094j line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",

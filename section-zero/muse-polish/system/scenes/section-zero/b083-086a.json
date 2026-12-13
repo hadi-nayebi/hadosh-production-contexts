@@ -9,8 +9,8 @@
   {
    "id": "B083",
    "unit": "U06",
-   "start": 569.142643,
-   "end": 575.984414,
+   "start": 574.742643,
+   "end": 581.584414,
    "arc": "ARC-12",
    "written": {
     "narration": "We’ve been following the idea of a boat. If I change the word you hear, can you still find the same idea?"
@@ -38,8 +38,8 @@
   {
    "id": "B084",
    "unit": "U06",
-   "start": 575.984414,
-   "end": 581.229247,
+   "start": 581.584414,
+   "end": 586.829247,
    "arc": "ARC-12",
    "written": {
     "narration": "In English, it’s boat. In Spanish, it’s barco. See where the Spanish example lands."
@@ -67,8 +67,8 @@
   {
    "id": "B085",
    "unit": "U06",
-   "start": 581.229247,
-   "end": 587.525768,
+   "start": 586.829247,
+   "end": 593.125768,
    "arc": "ARC-12",
    "written": {
     "narration": "The name changes. The idea of a vessel that travels on water is still recognizable in both languages."
@@ -96,8 +96,8 @@
   {
    "id": "B086",
    "unit": "U06",
-   "start": 587.525768,
-   "end": 591.888685,
+   "start": 593.125768,
+   "end": 597.488685,
    "arc": "ARC-12",
    "written": {
     "narration": "That gives us a way to follow one meaning from one language to another."
@@ -125,8 +125,8 @@
   {
    "id": "B086.1",
    "unit": "U06",
-   "start": 591.888685,
-   "end": 597.076164,
+   "start": 597.488685,
+   "end": 602.676164,
    "arc": "ARC-12",
    "written": {
     "narration": "That step is a translation. Take the same step from house, and you land on casa."
@@ -458,8 +458,8 @@
     "id": "voice-b083",
     "asset": "ravi-b083",
     "time": [
-     569.392643,
-     575.672331
+     574.992643,
+     581.272331
     ],
     "gain": 0.891,
     "why": "B083 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule. SKEL-FIX-B083+B084 (rows 5340/5341, 2026-12-12): new Ravi TTS take, same words (pace 5.83->4.89 syl/s at 26 hand syl / 5.27 at 28, -35 dBFS d=0.05), clip [565.477135, 571.756823] so B082d->B083 speech gap = 0.650 s; no stretch, no clone.",
@@ -473,8 +473,8 @@
     "id": "voice-b084",
     "asset": "ravi-b084",
     "time": [
-     576.234414,
-     581.318372
+     581.834414,
+     586.918372
     ],
     "gain": 0.891,
     "why": "B084 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule. SKEL-FIX-B083+B084 (rows 5340/5341, 2026-12-12): new Ravi TTS take, same words (pace 3.94->4.86 syl/s, 20 hand syl), clip [572.318906, 577.402864] so B083->B084 and B084->B085 speech gaps = 0.650 s; B085+ shifted -2.37198 s across later fragments, alts, units, duration. No stretch, no clone.",
@@ -488,8 +488,8 @@
     "id": "voice-b085",
     "asset": "ravi-b085",
     "time": [
-     581.479247,
-     587.519372
+     587.079247,
+     593.119372
     ],
     "gain": 0.891,
     "why": "B085 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -503,8 +503,8 @@
     "id": "voice-b086",
     "asset": "ravi-b086",
     "time": [
-     587.775768,
-     591.666185
+     593.375768,
+     597.266185
     ],
     "gain": 0.891,
     "why": "B086 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule. SKEL-FIX-B086 (row 5751): clip shifted -0.193479 s (JSON timing only, take untouched, not time-stretched) so B085->B086 speech gap = 0.650 s at -35 dBFS; B086a moved with it to hold B086->B086a gap at 0.627 s.",
@@ -518,8 +518,8 @@
     "id": "voice-b086a",
     "asset": "ravi-b086a",
     "time": [
-     592.138685,
-     596.682227
+     597.738685,
+     602.282227
     ],
     "gain": 0.891,
     "why": "B086a line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule. SKEL-FIX-B086 (row 5751): clip shifted -0.193479 s (JSON timing only, take untouched, not time-stretched) so B085->B086 speech gap = 0.650 s at -35 dBFS; B086a moved with it to hold B086->B086a gap at 0.627 s.",
