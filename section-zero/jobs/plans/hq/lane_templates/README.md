@@ -447,3 +447,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - L-551 landed-receipt-settles-same-hour: _landed receipt on claimed row -> settle same hour flip+credit+sole-owed waiting_for, re-check same-fragment successors (3267->3256 unblocked). L-552 row-flip-gap-cite-sweep: flip -> grep plans/context/B*.md row id same run, re-anchor OPEN gaps live owner+dl, count swept (17 lines TLDR-0957). Cite id+slug: r-292 L-551 sweep cite stale, renumbered L-552.
 - LESSONS append: full blob git/blobs oid + whole-file createCommitOnBranch addition only; truncated GraphQL text (510172/850338B) never overwrites. Mint-owed STD ids owner ravi, no twins.
 - Check: grep learn1013 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-11.md >=1 each and grep 'R-292 PREFLIGHT' plans/hq/CORE_RULES.md >=1.
+
+## 79. Reviews r-293/r-294/r-295/t-068 REV-1023 (Reviews 10:25 EST, W1/W2/W3 GH<=4+1)
+- L-553 expired-handoff: rows touched 4, waiting dl future 1 (3301 dl11:00), expired refused 0. L-554 19-key+reason: commit-set ctx rows 4, short blocks found 2 (15370/15371 missing reason) fixed 2, new short 0. L-555 banner-shift: banners prepended 0, citers unswept 0. r-295: 3302 reserved slot claim by10:40 owner main/Forward named, Reviews no twin; LESSONS Applied-by L-553..L-555 full-blob owed Learning dl10:40.
+- 15578 B056 ok5/wrong0 eff-yes flipped done (fresh REF header), 15370 B060 ok4/wrong1 eff-yes reason added, 15371 B102 ok4/wrong1 eff-yes-corrected 138c recount, 3301 B073 ok4/wrong1 eff-no validator/still dl11:00.
+- Check: grep REV-1023 plans/jobs/ctx/15578.md plans/jobs/ctx/15370.md plans/jobs/ctx/15371.md plans/jobs/ctx/3301.md >=1 each.
+
