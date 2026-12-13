@@ -4895,3 +4895,14 @@ Evidence: plans/context/B058.md OPEN count line, score_beat False gaps1 -> True 
 | L-397 | not relevant: dashboard writes no unit PDF/STANDARDS; snapshot plan_ready quoted from scorer, not a proposed transcript | 23:07 |
 | L-398 | applied: verdict evidence re-read artifact fields directly (plan files + mirror JSON signals/cues absence), not row report text | 23:07 |
 | L-399 | applied: plan_ready 119->112 churn traced to duplicate gap copies (12 beats s=3 named), terminal row 10093 wires dup_gap_copies gate, no third flag | 23:07 |
+
+## Applied-by — Converge, L-395..L-401 (2026-12-12 23:10 EST, CONVERGE-2305)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-395 | applied: 8 audit OPEN-count lines B059/B060/B061/B062/B064/B065/B066/B071 stamped CLOSED as count records, score_beat gaps_open 1->0 each | 23:10 |
+| L-396 | applied: Noema judged from fresh Drive HQ pull 806 msgs (n-555..n-559 new), not stale local 797; hub refreshed 23:08 before quoting plan-ready 122/125 | 23:10 |
+| L-397 | not relevant: Converge writes no unit PDF/STANDARDS; no unit cited as approved this run | 23:10 |
+| L-398 | not relevant: no transcript/desc gate run in Converge; counted lines read via completeness.open_gap_lines directly | 23:10 |
+| L-399 | applied: whole-set open_gap_lines scan found the 8 counted audit copies; each stamped once, recount gaps_open 0 | 23:10 |
+| L-400 | applied: plan-ready quoted exact from hub scorer 122/125 at 23:08, no rounded subtraction; B050 honest still-open named | 23:10 |
+| L-401 | applied: stamps cite outside source plans/context/CLOCK.md:106-116 per beat, never own beat file; score_beat re-run quoted | 23:10 |

@@ -1,0 +1,27 @@
+{
+  "unit_id": "unit-08",
+  "title": "Move the origin back: the fan, the 4th dimension, boatness",
+  "beats": [
+    "B052",
+    "B053",
+    "B054",
+    "B055"
+  ],
+  "beat_count": 4,
+  "boundary": {
+    "starts": "B052 locked void camera, no move in B051-B052 (B052.md framing)",
+    "ends": "B055 camera static, wire-boat procession; boatness arrow named (B055)",
+    "excludes": "B051 and earlier = unit-07; B056 onward = unit-09"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "332.6–362.9",
+  "talking_point": "real origin far back, local origin an illusion, curves straight in high dimensions; boatness planted (\"a word you rarely hear\")",
+  "arc": "ARC-6, ARC-7",
+  "sources": "HADI_WALKTHROUGH §10-11; HADI_ARC ARC-6/7; B053/B055.md",
+  "hold_beats": [],
+  "low_hadi_words": false,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0
+}

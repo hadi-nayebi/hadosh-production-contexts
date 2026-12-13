@@ -1,0 +1,110 @@
+[
+ {
+  "job_id": "MANIFESTO-2300",
+  "author": "ravi",
+  "files": [
+   "context/B050.md",
+   "context/B057.md",
+   "context/B058.md",
+   "hq/LESSONS.md",
+   "manifesto/20261212-23.md"
+  ],
+  "lines_added": 124,
+  "lines_removed": 27,
+  "beat_bytes": {
+   "B050.md": [
+    113943,
+    115349
+   ],
+   "B057.md": [
+    98816,
+    99274
+   ],
+   "B058.md": [
+    101027,
+    101235
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797134821.2025912
+ },
+ {
+  "job_id": "REVIEW-TLDR-1057",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TLDR-1057.md",
+   "jobs/ctx/6293.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-TLDR-1057.md": [
+    0,
+    934
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "dup-review gate: row 6292 already effective=yes by REVIEW-1313, close done no re-review",
+  "enqueued_at": 1797134914.5102174
+ },
+ {
+  "job_id": "REVIEW-TLDR-1112",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TLDR-1112.md",
+   "jobs/ctx/6296.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-TLDR-1112.md": [
+    0,
+    944
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "dup-review gate: row 6295 already effective=yes by REVIEW-1313 ok4 wrong1 gaps_closed4; close 6296 done, no re-review",
+  "enqueued_at": 1797134997.1346054
+ },
+ {
+  "job_id": "SWEEP-2310",
+  "author": "ravi",
+  "files": [
+   "context/hub_cache.json",
+   "context/units/unit-02/desc_v3.json",
+   "context/units/unit-04/unit-06.prev-21unit-map.json",
+   "context/units/unit-05/CLOCK_TABLE.md",
+   "context/units/unit-05/STRENGTHS_WEAKNESSES.md",
+   "context/units/unit-05/build_pdf_u05.py",
+   "context/units/unit-05/clock_u05.py",
+   "context/units/unit-05/desc_v1.json",
+   "context/units/unit-05/make_consol_v1.py",
+   "context/units/unit-05/make_desc_v1.py",
+   "context/units/unit-05/unit-07.prev-21unit-map.json",
+   "context/units/unit-05/unit-08.prev-21unit-map.json"
+  ],
+  "lines_added": 1683,
+  "lines_removed": 79,
+  "beat_bytes": {
+   "CLOCK_TABLE.md": [
+    0,
+    1535
+   ],
+   "STRENGTHS_WEAKNESSES.md": [
+    0,
+    4353
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]

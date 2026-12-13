@@ -87,6 +87,7 @@ NOEMA_CREDIT = ('Noema desc_noema_v1.json (11 panels, against TRANSCRIPT_LOCKED.
 beats = {}
 for p in P:
     p['moves'], p['keepout'] = MOVES[p['panel']]
+    p['img'] = f"p{p['panel']:02d}.jpg"
     p['words'] = sum(len(b.split()) for b in p['balloons'])
     b = beats.setdefault(p['beat'], {'t0': p['t0'], 't1': p['t1'], 'text': [], 'status': p['status']})
     if p['t0'] is not None:
