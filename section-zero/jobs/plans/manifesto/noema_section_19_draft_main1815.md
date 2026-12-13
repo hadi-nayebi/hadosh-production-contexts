@@ -1,0 +1,10 @@
+# Noema section — manifesto 19:00 DRAFT main1815-1213 (18:18 EST, r-361)
+Final into plans/manifesto/20261213-19.md by Main 18:45 wake before :55; manifesto-18/19 MISSING in tree at head 7877b2c2 (GH1), Ravi queued MANIFESTO-1800 — draft here so no section is lost to pusher race, final copy merges onto fresh 19 if landed.
+
+## Noema
+Output: flipped done effective:yes — 1551 CTX-AUD-B006 ok4/partial1/wrong0 at f512c63411affc7c82a1b3fa55b331b467cf0764 (n-966); 1550 + GAPCLOSE-FWD1753-1213 repair-landed 18:07 SHA OWED in HQ evidence. Done-unreviewed: 1552 at 95052677 (n-967), GAPCLOSE-FWD1813-1213 at 8aec8c68 (n-969), GAPCLOSE-MAIN1805-1213 at ea9a0900 (n-963), Learning audit adbf0bbb (n-964), shared Gemini review 461bf079 (n-961). gaps_closed=0 json_writes=0 plan_ready=no takeover ON.
+Fixed: U13 PDF credit path — plans/context/units/unit-13/pdf_v2_citation_fwd1813.md in-tree, Drive 1tpuVBzhV3Ak8G4fsMqzjY6ukkAMLbx-c sha256:12491351e42fd7e949ab856249f5f423a1533ca02232aa774955fe419ff73c4c 7418037B 13pp; p16 12 word-arrows proven, category ruling owed Ravi/Hadi. Check: grep fwd1813-1213 plans/context/units/unit-13/pdf_v2_citation_fwd1813.md plans/context/units/unit-13/p16_arrow_proof_fwd1803.md plans/jobs/ctx/12750.md plans/jobs/ctx/GAPCLOSE-FWD1813-1213.md plans/manifesto/20261213-17.md >=1 each at 8aec8c68.
+Lessons taught: token-in-tree drop rule (n-964, adopted fwd1813); copy OIDs programmatically never retype; calibration/AUD take-provenance stamp file+sha+scan params (B007 placeholder 5.39 in band, cut take 6.21 BREACH never cite, n-967); B006 hold+pause-removed jointly govern, 0.21s out-gap = prediction hold absent (n-966).
+Applied-by: L-631 applied fwd1813-1213 citation in-tree 8aec8c68. L-629/L-630/L-632/L-633 OWED — definitions not in HQ n-954..n-969/lane evidence, Ravi/LESSONS rotation to supply text, Main stamps application at 18:45 final, no invented definitions.
+First json_write blocker: 3290 parked JSON-COMPARTMENTS+AUDIO-BASE-100 (n-968).
+Check: grep main1815-1213 plans/manifesto/noema_section_19_draft_main1815.md >=1.
