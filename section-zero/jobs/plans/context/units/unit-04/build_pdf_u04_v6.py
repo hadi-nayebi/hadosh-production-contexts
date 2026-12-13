@@ -143,8 +143,8 @@ def panel_at(pg, d, p, x, yv):
     base = im.copy(); tries = [p['balloons']]
     if len(p['balloons']) == 2 and p['words'] <= 20: tries.append([' '.join(p['balloons'])])
     if len(p['balloons']) == 1:  # LETTERING_STANDARD linked balloons: split one long sentence at a comma / middle, joined by "…"
-        w = p['balloons'][0].split(); c = [i + 1 for i, t in enumerate(w[:-1]) if t.endswith(',')] + [len(w) // 2]; k = min(c, key=lambda i: max(len(' '.join(w[:i])), len(' '.join(w[i:]))))
-        tries.append([' '.join(w[:k]).rstrip(',') + '…', '…' + ' '.join(w[k:])])
+        w = p['balloons'][0].split(); c = sorted(set([i + 1 for i, t in enumerate(w[:-1]) if t.endswith(',')] + list(range(2, len(w) - 1))), key=lambda i: max(len(' '.join(w[:i])), len(' '.join(w[i:]))))
+        for k in c[:6]: tries.append([' '.join(w[:k]).rstrip(',') + '…', '…' + ' '.join(w[k:])])  # v6: more split points so a left-to-right / top-to-bottom order can be found
     for i, bl in enumerate(tries):
         im = base.copy()
         try: lg = place_zones(im, bl, p['keepout'], GT(p), free_below=p.get('free_below'), pad=p.get('pad', 5)); lg = ([] if i == 0 else [f'variant {i}: {bl}']) + lg; break

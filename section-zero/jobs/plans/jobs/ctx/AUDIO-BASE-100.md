@@ -4,7 +4,7 @@ row: AUDIO-BASE-100
 family: AUDIO
 beat: B001
 owner: ravi
-lane: main
+lane: dispatcher
 status: pending
 updated: "2026-12-13 16:13 EST"
 attempts: 0

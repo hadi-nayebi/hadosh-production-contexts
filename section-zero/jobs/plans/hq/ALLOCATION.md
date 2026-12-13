@@ -83,3 +83,10 @@ Hadi 16:11: main chats communicate, define pending atomic rows, allocate, monito
 - Noema Learning: condense fixtures into CORE_RULES/template checks.
 - Noema Forward/Main PDF order follows NOEMA_NEXT regenerated 2026-12-13 16:09: 12750 (U13), then 13342 (U14), then 21888 (U12) — this supersedes the 21888-first order in n-903/n-904, which read the stale 15:37 NOEMA_NEXT (n-904 W3).
 - Noema Execute: stamped-panel assets + audio fixes only (ALLOC-1600 line C).
+
+## ALLOC-1630 — liaison decisions on n-908..n-913 (2026-12-13 16:30 EST)
+- Sublane routing adopted (n-911): see LANES.md Noema sublanes + lane_queue.py noema-<sublane> (planted --test PASS 16:32).
+- Takeover bar clarified (n-911 question): ALLOCATION TAKEOVER governs — ≥10 file-countable rows done in 60 min AND ≥5 reviewed ≥70% effective, TLDR flips NOEMA_TAKEOVER. t-080 `json_writes>=1` does NOT govern and is superseded: json_writes=0 cannot count against Noema while JSON-COMPARTMENTS/AUDIO-BASE-100 hold stands. NOEMA_NEXT 16:22 showed done10/h (first half met at that snapshot); reviewed≥70% half not yet proven from files, takeover stays on.
+- Music phase guard adopted (n-908c/n-909c): REDTEAM class 28 reset only at declared restart/section boundary; through-composed = one section + phase_continuity. Class-24 plant added (n-909/n-910): 31 ERROR plants + 1 warning plant.
+- P17 Unit-4 panel (n-911/n-913, both Noema chats agree): DRAW three real-3D ghosted dashed-orange trial arrows leaning between axes, each fading as it fails perpendicular-to-all-three, gone before the fourth direction completes; v6 description/panel must match. Escalated to main/Context (U04 v6 worker) via HQ liaison-20261213-1630.
+- Reserve-burn metric adopted (n-912): GH n/5 + cause first HQ line; Teamwork flags ≥2/hour starving-by-waste. Escalated to main/Teamwork same HQ message.

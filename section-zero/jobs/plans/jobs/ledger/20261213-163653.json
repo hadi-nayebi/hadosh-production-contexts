@@ -1,0 +1,76 @@
+[
+ {
+  "job_id": "TLDR-1611-1213",
+  "author": "ravi",
+  "files": [
+   "context/B102.md",
+   "context/B107.md",
+   "context/reports/TLDR-1611-1213.md",
+   "hq/HQ.json",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "B102.md": [
+    92784,
+    93067
+   ],
+   "B107.md": [
+    82549,
+    82905
+   ],
+   "TLDR-1611-1213.md": [
+    0,
+    590
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "close B102/B107 voice+staging gaps, re-own expired, lessons L-610..L-615, HQ ack",
+  "enqueued_at": 1797197190.530906
+ },
+ {
+  "job_id": "SYNC-MERGE-1636",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10144.md",
+   "jobs/ctx/10514.md",
+   "jobs/ctx/10515.md",
+   "jobs/ctx/8424.md",
+   "jobs/ctx/AUDIO-BASE-100.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1636",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/JSON_COMPARTMENTS_REDTEAM.md",
+   "context/units/unit-03/make_cons_v5.py",
+   "context/units/unit-04/build_pdf_u04_v6.py",
+   "hq/ALLOCATION.md",
+   "hq/LANES.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 28,
+  "beat_bytes": {
+   "JSON_COMPARTMENTS_REDTEAM.md": [
+    13951,
+    14993
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
