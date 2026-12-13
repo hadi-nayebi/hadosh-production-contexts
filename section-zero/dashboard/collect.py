@@ -2605,6 +2605,20 @@ def main():
         try: _wfile_age = max(0, round((NOW - mtime(_dp + '/LOG.md')).total_seconds() / 60))
         except Exception: pass
         _wmissed = bool(_wfile_age is not None and _wage is not None and _wage - _wfile_age > 15)
+        # v82 (row 8742, Teamwork audit 37): STATUS writer contract (BRIEF
+        # line 46, row 8331) ignored 10 straight cycles 18:16-18:42 after
+        # STATUS 18:13. Count cycles since last STATUS so the fault is a
+        # number in the snapshot, not prose nobody re-reads.
+        _stat_at = None; _stat_cycles = None
+        try:
+            _stm = re.search(r'STATUS slots=\d+ busy=\d+ at=(\d{2}:\d{2})', _st[-1]) if _st else None
+            if _stm:
+                _stat_at = _stm.group(1)
+                _all = open(_dp + '/LOG.md').read().splitlines()
+                _last_st = max(i for i, l in enumerate(_all) if l.startswith('STATUS '))
+                _stat_cycles = sum(1 for l in _all[_last_st + 1:] if 'slots ' in l and re.match(r'-? ?\d{2}:\d{2} ', l))
+        except Exception:
+            pass
         snap['workers'] = {'log_file_age_min': _wfile_age, 'parser_missed_fresh': _wmissed,
                            'parser_note': ('dispatcher LOG file is fresh but newest parseable slots line is old — format drifted; fixed key=value status line owed by Dispatcher (row created, no new regex)' if _wmissed else None), 'running': None if _wstale else (int(_m.group(1)) if _m else None), 'slots': _slots, 'log_age_min': _wage, 'stale': _wstale,
                            'log_running': int(_m.group(1)) if _m else None,
@@ -2617,7 +2631,7 @@ def main():
                            # v42: delta mixed a 52m-old running count with a
                            # fresh SLOTS file (6/8 read as 2 idle now)
                            'delta_reliable': not bool(_wage is not None and (_wage > 15 or _wage < 0)), 'log_future_stamp': bool(_tm and _wd > NOW + datetime.timedelta(minutes=2)), 'log_future_min': round((_wd - NOW).total_seconds() / 60, 1) if _tm and _wd > NOW else 0,  # v68: 1-min rounding (log 13:38 read 13:37) flagged future + churned flags 0848/1105; >2m only
-                           'source': 'dispatcher/LOG.md last slots line + dispatcher/SLOTS (agents_running_all = spawns, incl. side chats)'}
+                           'status_at': _stat_at, 'status_cycles_since': _stat_cycles, 'status_missing': bool(_stat_cycles is not None and _stat_cycles >= 2), 'source': 'dispatcher/LOG.md last slots line + dispatcher/SLOTS (agents_running_all = spawns, incl. side chats)'}
     except Exception as e:
         errors.append(f'workers: {type(e).__name__}: {e}')
     # v38: origin age explicit (teamwork 01:16 read plain 'active' though its
