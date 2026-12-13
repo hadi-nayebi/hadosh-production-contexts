@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 97  # v97: panel deadline — collect timed out 150s x2 at 00:59/01:02 under load 17 + VM reboot, snapshot stayed 00:44; past 110s non-essential panels serve previous snapshot panel labelled stale instead of blowing caller timeout (row 8384 recurrence). v96: trajectories plan_ready history (all-files universe, 120) vs film canonical 99 note still claimed real churn after v95 universe proof — lag now vs quality.plan_ready_all_files, universes named, never churn from cross-universe subtraction; completeness denominator-break note; lessons heading-gap/future-heading ids named apart from owed. v95: quality plan_ready counted every B*.md incl point beats (123) beside canonical 124-beat tree/film 99, scan_delta note falsely claimed mid-collect churn (only 3 beat files changed in window) — stats now intersects final_script ids, all-files count kept apart; v94: xchk HH:MM stamp from yesterday read as future today (age -1357 stale=false at 00:09, xchk 22:46 prev day) — negative age beyond 5m rolls back a day; v93: workers_vs_rows split by swarm — side-lane claims (STD/CTXREV/REVIEW) are not dispatcher slots, delta -6 at 23:45 was scope mismatch not ghost workers (flag 2248-2); v92: FLAGS 'not closed ... stays open' is not closed (2248-2 false-closed snapshot398, v87 last-segment 'closed' substring ignored negation); v91: context_units=len(groups) not unit dirs incl retired tombstones (21 vs 17); ghost since = latest body claimed line when fm updated stale (6057 claimed 23:12 read since 08:50 ghost); sign-aware agents/credited notes; staged runtime age/head staleness; STATS changed-live beside age-future. v90: film_pipeline notes use beats_total, not hardcoded 124 (point beats B035.1 etc. made universe 129, UNIT-ANCHOR-2303); v89: exact runtime_gap_s (page recomputed 13:17-4:38=8:39 vs exact 518.4s=8:38), origins not-active named, workers-vs-running-rows mismatch, quality pct 1dp (1311/1315=99.7 not 100), beats credited gap; v88: mtime stamps via hmd() not hm() — yesterday 23:43 TIMINGS read as future stale_since today (v39 class, 8 sites); v87: FLAGS status may contain ' | ' (refresh appends) — split first 5 pipes only, parked promotion row was dropped, FLAGS tile false 0/0; cross-panel lag/scope notes
+VERSION = 98  # v98: xchk parser missed '- HH:MM teamwork auditNN | noema xchk: 6, agree 4/6' lines (leading dash) and 'xchk: 6 agree' no-comma form — showed 22:46 age161 stale at 01:27 though fresh 01:17 agree4/6 in dispatcher LOG; optional dash + optional comma. v97: panel deadline — collect timed out 150s x2 at 00:59/01:02 under load 17 + VM reboot, snapshot stayed 00:44; past 110s non-essential panels serve previous snapshot panel labelled stale instead of blowing caller timeout (row 8384 recurrence). v96: trajectories plan_ready history (all-files universe, 120) vs film canonical 99 note still claimed real churn after v95 universe proof — lag now vs quality.plan_ready_all_files, universes named, never churn from cross-universe subtraction; completeness denominator-break note; lessons heading-gap/future-heading ids named apart from owed. v95: quality plan_ready counted every B*.md incl point beats (123) beside canonical 124-beat tree/film 99, scan_delta note falsely claimed mid-collect churn (only 3 beat files changed in window) — stats now intersects final_script ids, all-files count kept apart; v94: xchk HH:MM stamp from yesterday read as future today (age -1357 stale=false at 00:09, xchk 22:46 prev day) — negative age beyond 5m rolls back a day; v93: workers_vs_rows split by swarm — side-lane claims (STD/CTXREV/REVIEW) are not dispatcher slots, delta -6 at 23:45 was scope mismatch not ghost workers (flag 2248-2); v92: FLAGS 'not closed ... stays open' is not closed (2248-2 false-closed snapshot398, v87 last-segment 'closed' substring ignored negation); v91: context_units=len(groups) not unit dirs incl retired tombstones (21 vs 17); ghost since = latest body claimed line when fm updated stale (6057 claimed 23:12 read since 08:50 ghost); sign-aware agents/credited notes; staged runtime age/head staleness; STATS changed-live beside age-future. v90: film_pipeline notes use beats_total, not hardcoded 124 (point beats B035.1 etc. made universe 129, UNIT-ANCHOR-2303); v89: exact runtime_gap_s (page recomputed 13:17-4:38=8:39 vs exact 518.4s=8:38), origins not-active named, workers-vs-running-rows mismatch, quality pct 1dp (1311/1315=99.7 not 100), beats credited gap; v88: mtime stamps via hmd() not hm() — yesterday 23:43 TIMINGS read as future stale_since today (v39 class, 8 sites); v87: FLAGS status may contain ' | ' (refresh appends) — split first 5 pipes only, parked promotion row was dropped, FLAGS tile false 0/0; cross-panel lag/scope notes
 # v85: any-panel last-good fallback (trend_dash SyntaxError blanked TRENDS 20:38); stamp_behind=owed not id-lag; workers corroborated; noema verdict takeover/xchk; film no-build-row note
 # v84: STATUS by file position (max() over history let 23:xx yesterday beat 20:12 today); trend_spawns from spawns.json trend rows
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
@@ -73,6 +73,21 @@ sys.path.insert(0, OUTDIR)
 import panelcache as _PC  # v65 per-file parse cache (mtime-keyed, exact)
 NOW = datetime.datetime.now(TZ)
 import time as _time; T0 = _time.time()
+def _run_deadline(fn, timeout):
+    # v97: daemon thread (ThreadPoolExecutor workers are non-daemon; the
+    # interpreter joins them at exit, re-creating the 150s kill).
+    import threading as _th, queue as _q
+    _res = _q.Queue()
+    def _wrap():
+        try: _res.put((True, fn()))
+        except BaseException as _e: _res.put((False, _e))
+    _th.Thread(target=_wrap, daemon=True).start()
+    try:
+        _ok, _v = _res.get(timeout=timeout)
+    except _q.Empty:
+        raise TimeoutError(f'deadline {timeout}s exceeded')
+    if not _ok: raise _v
+    return _v
 sys.path.insert(0, HOME + '/workspace/custom-connectors/custom.github-pat/bin')
 # GHBUDGET-1849 (Hadi 18:47: stop hitting GitHub limits): every GitHub GET this collector makes is
 # served from a disk cache for 10 min, so the 5-min refresh + 15-min pipeline + ship share one fetch.
@@ -118,7 +133,13 @@ def _gh_cached(method, path, *a, **k):
             if hit: return hit['st'], hit['body']
             return 403, {'message': 'GHBUDGET: pusher paused on quota, no call made'}
     except Exception: pass
-    st, body = _GH_RAW(method, path, *a, **k)
+    # v97 GH call deadline 20s: gh.py urlopen timeout is 120s, one hung GET
+    # ate the whole 150s caller budget (00:59/01:02/01:10 timeouts, user ~14s).
+    try:
+        st, body = _run_deadline(lambda: _GH_RAW(method, path, *a, **k), 20)
+    except Exception as _e:
+        if hit: return hit['st'], hit['body']
+        return 403, {'message': f'GH call deadline 20s exceeded ({type(_e).__name__}), no body cached'}
     if st == 200:
         _GH_CACHE[path_k] = {'ts': _time.time(), 'st': st, 'body': body}
         try:
@@ -180,7 +201,25 @@ def _panel(name, fn):
             sp['stale_reason'] = f'panel deadline 110s exceeded at {round(_time.time()-T0)}s — previous panel, labelled stale'
             recovered.append(f'{name}: panel deadline — previous panel {sp.get("stale_since")}')
             return sp
-    try: out = fn()
+    try:
+        if name in ('jobs', 'stats', 'beats', 'live'):
+            out = fn()
+        else:
+            # v97 per-panel execution deadline: trajectories scan (5700 job
+            # files in trend_dash.review_verdicts) started before 110s and
+            # ran past the 150s caller kill 4x tonight. Run non-essential
+            # panels in a thread capped at the remaining budget to 125s;
+            # on timeout serve the previous panel labelled stale.
+            _budget = max(5.0, 125.0 - (_time.time() - T0))
+            try:
+                out = _run_deadline(fn, _budget)
+            except TimeoutError:
+                sp = stale_panel(name)
+                if sp is not None:
+                    sp['stale_reason'] = f'panel execution deadline {round(_budget)}s exceeded — previous panel, labelled stale'
+                    recovered.append(f'{name}: panel execution deadline — previous panel {sp.get("stale_since")}')
+                    return sp
+                raise
     except Exception as e:
         # v22: a GitHub 403 must not blank a panel — fall back to last good,
         # flagged stale, and keep the other panels (and ok) intact.
@@ -1922,7 +1961,7 @@ def noema_effect():
     # cross-check (dispatcher LOG 'noema xchk: N, agree A/N') decides whether those count.
     r['xchk'] = None
     try:
-        _x = re.findall(r'^(\d\d:\d\d)[^\n]*?noema xchk: (\d+), agree (\d+)/(\d+)', open(GOAL_HF + '/dispatcher/LOG.md', errors='ignore').read(), re.M)
+        _x = re.findall(r'^-? ?(\d\d:\d\d)[^\n]*?noema xchk: (\d+),? agree (\d+)/(\d+)', open(GOAL_HF + '/dispatcher/LOG.md', errors='ignore').read(), re.M)  # v98
         if _x:
             _a, _n = int(_x[-1][2]), int(_x[-1][3])
             _xa = round((NOW - NOW.replace(hour=int(_x[-1][0][:2]), minute=int(_x[-1][0][3:5]), second=0, microsecond=0)).total_seconds() / 60)
