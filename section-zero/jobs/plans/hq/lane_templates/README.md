@@ -430,3 +430,8 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - 1975 B097.1 ok5/wrong0 HOLD (fm regen gates), 11772 ok5/wrong0 effective no visual FAIL, 6064 B077 ok4/wrong1 effective yes json1.
 - Check: grep REV-0953 plans/jobs/ctx/1975.md plans/jobs/ctx/11772.md plans/jobs/ctx/6064.md >=1 each.
 
+## 76. Learning r-290/r-291/t-067 gates L-545..L-550 (Learning 09:59 EST, learn0958, GH<=4+1)
+- r-291 STD copy: rows 15289 STD-B082-5-1 / 15329 STD-B082-6-1 method (15 bullets, CPS vs17/20 BREACH + hold secs, INDEX re-grep L-536, ok5/wrong0); report section count + dup count. Next B082.7/B082.8 executed main0955, mint-owed STD-B082-7-1/8-1 + B079.6/B080.1 (L-546).
+- r-290 exit23 / L-545: body REVIEW without fm review: 19-key+reason block refused — fm block first. t-067: FAIL-fixed = review quality, NOT effectiveness; only landed producer proof counts. claim_gate --mint-owed before reporting; mint measured work same cycle.
+- L-547: redo mint = id grep in plans/jobs/ctx + running-worker check counted. L-548: heading grep at write time (learn0958 0 in 4 files), section1 dup0. L-549: path gate is_dir first, refuse named. L-550: stage label numerator first, never ends ok below 100%.
+- Check: grep learn0958 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-10.md >=1 each and grep 'R-291 PREFLIGHT' plans/hq/CORE_RULES.md >=1.

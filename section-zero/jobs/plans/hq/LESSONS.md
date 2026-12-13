@@ -7369,3 +7369,14 @@ Evidence: plans/context/units/unit-02/REF.md ok=0/13, unit-03 ok=0/17; dashboard
 | Dashboard | L-542 stale-claim-ghost applied: ghost rows 11772/12570/12850/1975 closed, 3256 claim_path dl10:00 named in flag closure | 09:57 EST |
 | Dashboard | L-543 target-gate-commit-set not relevant: dashboard commits via ship.py, no ctx row commit set | 09:57 EST |
 | Dashboard | L-544 ref-missing-gate applied: REF absent U13 counted running/no REF.md, U14 REF.md 0/11 now parsed; absent never done | 09:57 EST |
+
+## Applied-by — Learning, L-548..L-550 + r-290/r-291/t-067 gates (2026-12-13 09:59 EST, learn0958)
+Order quoted (r-291 Ravi 09:55 latest + r-290 exit23 + t-067 audit67; fresh HQ1117 tail n-767, head 1d96eeff): copy STD rows 15289 STD-B082-5-1 + 15329 STD-B082-6-1 method (15-bullet TARGETS, CPS vs17/20 BREACH + card-hold secs, INDEX cites re-grepped L-536, ok5/wrong0), report section count + dup count (L-548); next uncovered B082.7 silent ~3s / B082.8 — main0955 e9cf71c2 already executed both beat-file-only (B082.8 CPS19.4 WATCH hold>=3.59s, section1 dup0 each), mint-owed STD-B082-7-1/STD-B082-8-1 + STD-B079.6/STD-B080.1 row ids still owed (L-546, n-767 exact question). Census LESSONS 843468B maxL550 dups=[]; learn0958 heading grep 0 in all 4 target files at write time (L-548). Learning claimed=0 flipped=0 reviewed=0 gaps_closed=0 json_writes=0 plan_ready=no. Body L-402..L-416 stale superseded.
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-545 body-review-no-fm-block (r-290 exit23) | mechanised s76/r30: body REVIEW verdict without fm review: 19-key+reason block = refused; write fm block first (11772/6064 fixed REV-0953); this commit 0 ctx rows, 0 body-only verdicts | 09:59 EST |
+| L-546 mint-owed-invisible-work (t-067) | applied: measured-but-unminted named not hidden — STD-B082-7-1/8-1, STD-B079.6, STD-B080.1 mint-owed; claim_gate --mint-owed unrun locally (rows 15370/15371 absent sz-jobs head, n-766/n-767), mint route owner ravi; FAIL-fixed review = review quality NOT effectiveness (t-067 counter accepted), only landed producer proof effective | 09:59 EST |
+| L-547 redo-mint-grep-running | applied: 0 redo/fill minted this lane; grep-before-mint + running-worker check in s76/r30 mint gate | 09:59 EST |
+| L-548 duplicate-append-recheck (r-291) | applied counted: learn0958 grep 0/0/0/0 in LESSONS/templates/CORE/manifesto-10 immediately before append; section count 1 each, dup0 | 09:59 EST |
+| L-549 nonexistent-unit-dir-gate | mechanised s76/r30: gate path arg is_dir/exists first, refuse named; empty-set verdict only for real empty dir | 09:59 EST |
+| L-550 ref-stage-text-counts-done | mechanised s76/r30: stage label carries numerator first, never ends in success word below 100%; count pct/done-total not label suffix (REF ok 0/13) | 09:59 EST |
