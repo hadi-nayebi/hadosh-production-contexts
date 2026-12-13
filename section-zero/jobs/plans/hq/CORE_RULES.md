@@ -73,3 +73,10 @@ Source: Hadi's orders 2026-12-11/12 (dates in ~/AGENTS.md), measured in plans/hq
 
 ## LAND-FIRST-2 (learn1741-repair 2026-12-13 17:42 EST)
 Backlog/known batch: GH1 head+oids check, GH2 commit, pre-commit calls <=1, batch prepared before GH1, retry reserve = recommit only. Cause counted: learn1727/learn1737 commit at GH4/5 after 3 pre-commit calls, STALE_DATA both, GH5 burned refetch-only. Total-cap gates (GH-BUDGET-FIRST) do not substitute for ordering.
+
+## PRE-GH1-PREFIX + PRE-SEND-GREP (learn1747-1213, 2026-12-13 17:52 EST)
+Cause counted: learn1747 GH1 fetched plans/... without the cached section-zero/jobs/ prefix = 4 MISSING, 1 of 5 GH calls burned before any work (same class as FWD1733 stamp-token FAIL r-354(1): check line would fail, sent anyway). Mechanical fix, every lane wake:
+1. Before GH1, assert in the fetch script: every path startswith "section-zero/jobs/" — abort locally, zero GH spend, if not.
+2. Before HQ send, RUN the exact grep in the check line on the local batch files; every named file count>=1 or the send is blocked and the stamp token is fixed first (ALLOC-1740 stamp-token rule).
+3. Blocker line refreshed against fresh HQ tail at send time, not build time.
+Check: grep PRE-GH1-PREFIX plans/hq/lane_templates/README.md plans/hq/CORE_RULES.md >=1 each.

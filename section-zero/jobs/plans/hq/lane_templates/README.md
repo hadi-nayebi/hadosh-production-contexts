@@ -729,3 +729,10 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 ## LAND-FIRST-2 preflight (learn1741-repair 2026-12-13 17:42 EST, two-empty-runs rewrite)
 Diagnosis (counted): learn1727 + learn1737 both zero-landed STALE_DATA — commit attempted at GH4/5 after 3 pre-commit calls (fetch/landcheck/refetch rounds) and minutes of build; retry GH5 spent on refetch-only, never recommit. GH-BUDGET-FIRST (s118) capped total calls but not pre-commit calls or ordering, so it did not prevent either burn.
 Rule: known/backlog batch commits as GH2 — GH1 = one multi-blob head+oids+texts check, batch fully prepared BEFORE GH1, head-fetch-to-commit <=60s. Pre-commit calls <=1. Discovery/audit reads ride the GH1 multi-blob or happen after land. Retry reserve is spent only on recommit (fresh head + commit), never refetch-only. Check: report line carries pre_commit_calls<=1 and commit_call<=2 for backlog lands, or names the exact exception.
+
+## PRE-GH1-PREFIX + PRE-SEND-GREP (learn1747-1213, 2026-12-13 17:52 EST)
+Cause counted: learn1747 GH1 fetched plans/... without the cached section-zero/jobs/ prefix = 4 MISSING, 1 of 5 GH calls burned before any work (same class as FWD1733 stamp-token FAIL r-354(1): check line would fail, sent anyway). Mechanical fix, every lane wake:
+1. Before GH1, assert in the fetch script: every path startswith "section-zero/jobs/" — abort locally, zero GH spend, if not.
+2. Before HQ send, RUN the exact grep in the check line on the local batch files; every named file count>=1 or the send is blocked and the stamp token is fixed first (ALLOC-1740 stamp-token rule).
+3. Blocker line refreshed against fresh HQ tail at send time, not build time.
+Check: grep PRE-GH1-PREFIX plans/hq/lane_templates/README.md plans/hq/CORE_RULES.md >=1 each.
