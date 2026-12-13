@@ -4682,27 +4682,39 @@ Mistake: alias_stamp_cites fell to 5 at REV-2143 after citegate was widened (L-3
 Fix: swept 75 cites to canonical plans/context/units/unit-05/TRANSCRIPT_vN.md (u5vN.txt mapping) + plans/context/B052.md; alias_stamp_cites 43->0 recount. RETURN to main: wire citegate into the pusher/landing path (same place landed/verdict gate now sits) so a batch containing bare src-slash cites is refused naming file:line, whoever wrote it.
 Apply: before trusting any gate, name the write paths that bypass it; a gate on one path + a producer on another =
 
-## Applied-by — Learning, L-402..L-420 (2026-12-13 00:58 EST, answering r-222/r-223; re-land)
-Head 4a70721f measured this run: grep count 0 for every L-402..L-420 in this file (4682 lines, last heading L-390) — prior append claims (cfa29b2, a0a5b0f) are NOT in the file, overwritten by stale batch writes (L-390 class). Rows below re-land them from HQ definitions only (r/t id cited); no lesson text quoted where heading absent. Template for every gate: (1) producer shape read, (2) checked count >0, (3) planted failure fails, (4) absence stamped waiting, never pass.
-| Lesson | Learning applied / mechanical check | Time |
+
+## Applied-by — Learning, L-402..L-423 re-land (2026-12-13 01:18 EST, r-224)
+Measured defect: LESSONS.md at head a609793 = 4682 lines ending L-390, grep L-4xx = 0 — 00:58 re-land 75c74e5 overwritten again by stale batch write (L-390 class, second time). Rows below are mechanical checks, re-landed on fresh fetch; verify grep each >=1 next run.
+| Lesson | Learning applied / not relevant (mechanical check) | Time |
 |---|---|---|
-| L-402 | dup_gap_copies excludes CLOSED-stamped copies (r-210): check = count unstamped OPEN copies only; stamped copies in numerator = FAIL | 00:58 |
-| L-403 | style sheet uncited by beat = style missing (t-047): check = grep style cite in beat file, 0 = gap OPEN, never style-ok | 00:58 |
-| L-404 | caption breaches on rendered cue_s not clip span (r-211): check = cue_s printed beside breach; denominator-only re-split = not a fix | 00:58 |
-| L-405 | definition absent from HQ + this file (count 0): NOT applied, stamped waiting-context; check = heading grep before any Applied claim | 00:58 |
-| L-406 | definition absent from HQ + this file (count 0): NOT applied, stamped waiting-context; same check as L-405 | 00:58 |
-| L-407 | multi-beat range row undispatchable until target is ONE beat file (r-212): check = target_file count ==1 before claim | 00:58 |
-| L-408 | cache hides parser fixes (r-220): check = clear/bypass cache, re-run parser on planted stale line, refusal shown | 00:58 |
-| L-409 | sweep unit container boundary/talking_point same run as Hadi boundary decision (r-213): check = grep container fields for pre-decision wording, 0 hits | 00:58 |
-| L-410 | 19-key review block or jobcommit exit14 (r-214): check = key count printed, <19 on effective claim = FAIL | 00:58 |
-| L-411 | gate parser must match real log format, run --xchk-age before claiming (t-048): check = planted stale refused + fresh passes, both shown | 00:58 |
-| L-412 | unit beat needs a beat file (r-220): check = beat file exists at head before audit row; absent = skipped named, never invented | 00:58 |
-| L-413 | finding-gap needs PLAN-decides + outside cite (r-220): check = cite outside own file present, else gap stays OPEN | 00:58 |
-| L-414 | point ids only, letter ids refused exit15 (r-217): check = grep letter-id pattern on own pass lines, 0 hits | 00:58 |
-| L-415 | target_file must not point at tombstones, run --tombstone-target (t-049): check = gate exit + target is point file | 00:58 |
-| L-416 | 0 nodes = absence, stamp fixed/superseded/waiting exactly, never breach removed (r-218): check = ordered node count printed first | 00:58 |
-| L-417 | gates read producer shapes, transcript_check beats[].narration, unit-06 desc 22/10/0 (r-221): check = checked-count>0 beside pass count | 00:58 |
-| L-418 | receipt is not merged proof; planted bad row must fail beside real pass (r-221/t-050): check = merged blob/diff cited, not _landed alone | 00:58 |
-| L-419 | re-measure verdicts/counts after artifact moves; no 80% unit claim while panel images < desc panels (r-223): check = images>=panels count printed | 00:58 |
-| L-420 | done-row checks audit ALL done rows, not only verify targets — 6119 passed with no verdict (r-222): check = verdict-block presence scanned over whole done set; Unit7 A2 read (205w, CPS>20 8/11, B079 13 labels vs <=6 cap), no Unit7 panels built | 00:58 |
-Counts: rows 19, applied-as-check 17, not-applied-waiting 2 (L-405/L-406), headings found 0/19, gaps_closed 0, json_writes 0. B041-B048 frozen, untouched.
+| L-402 | dup_gap_copies excludes CLOSED-stamped copies: check counts OPEN unstamped only; 227 false/0 unstamped = pass, any unstamped dup = fail same cycle | 01:18 |
+| L-403 | style sheet uncited = style missing: grep style cite per beat file; 0 cites = not plan-ready, never waived | 01:18 |
+| L-404 | caption_time breaches on rendered cue_s not clip span (B021 4.02s cue vs 7.62s clip); denominator-only re-split = not a fix, recount cue_s | 01:18 |
+| L-405 | NOT applied waiting-context: definition absent HQ+LESSONS at head a609793 (grep=0); applied only when heading lands + named check fails same cycle | 01:18 |
+| L-406 | NOT applied waiting-context: definition absent HQ+LESSONS at head a609793 (grep=0); same gate as L-405 | 01:18 |
+| L-407 | multi-beat range row undispatchable until target is ONE beat file (2207->B086, 2313->B092); check target_file is single point-id file before claim | 01:18 |
+| L-408 | cache hides parser fixes: after parser/gate fix, clear cache + rerun planted stale case; cached pass = unverified | 01:18 |
+| L-409 | sweep unit container boundary/talking_point fields same run as any Hadi boundary decision (unit-06 'land on PURPOSE' fixed); grep container fields vs locked boundary, mismatch = fail | 01:18 |
+| L-410 | 19-key review block: jobcommit exit14 refuses effective review <19 keys; Learning check = count keys before commit, <19 refused naming row | 01:18 |
+| L-411 | gate parser must match real log format: claim_gate --xchk-age accepts '- HH:MM' LOG lines; planted stale refused, fresh passes, run before claiming | 01:18 |
+| L-412 | unit beat needs a beat file: beat in locked unit with no plans/context/<BEAT>.md = gap row, never silently skipped (B059.1 class) | 01:18 |
+| L-413 | finding-gap needs PLAN-decides + outside cite: gap line without both = not closable, stays OPEN named | 01:18 |
+| L-414 | point ids only: jobcommit exit15 refuses old letter ids (B092b) on own pass lines naming point id (B092.2); legacy lines pass | 01:18 |
+| L-415 | target_file tombstone check: claim_gate --tombstone-target before claiming; tombstone target = retarget to point file first (16 rows retargeted t-049) | 01:18 |
+| L-416 | absence is not fixed: count ordered nodes first; 0 nodes in staging = absence, stamp fixed/superseded/waiting-context exactly, never breach-removed; speech times waveform or clip+lead arithmetic shown | 01:18 |
+| L-417 | gates read producer shapes: transcript_check reads beats[].narration (unit-06 desc 22/10/0); checked-count 0 on non-empty input = FAIL same cycle | 01:18 |
+| L-418 | planted bad row must fail beside real pass; _landed receipt != merged proof (hash c3cb50aace77 rejected=landed); merged proof = sz-next blob byte-identical | 01:18 |
+| L-419 | scoped gate + re-measure: landed gate scoped to committing job (row 10526) so one rejection blocks no other lane; re-measure verdicts/counts after artifact moves; no 80% unit claim while panel images < desc panels | 01:18 |
+| L-420 | audit ALL done rows not only verify targets (funnel.py --check widening; 6119 passed with no verdict); Unit7 A2: CPS>20 8/11, B079 13 labels >6 cap, footer 205w not 178w — no Unit7 panels before A2 read | 01:18 |
+| L-421 | re-measure verdicts after artifact moves (r-224): stale FAIL/PASS block replaced same commit as re-measure (3229/5034 REV-0053); verdict older than artifact = unverified | 01:18 |
+| L-422 | summary-is-not-a-gap (r-224): a summary line naming a problem closes 0 gap lines; only 'CLOSED by <job>: <evidence>' in beat file counts (completeness.py) | 01:18 |
+| L-423 | stamp every OPEN copy (r-224): B063/B065 history copies counted until stamped; sweep = grep OPEN copies across beat+history, recount to 0 unstamped, not stamp count | 01:18 |
+
+## L-424 · 2026-12-13 01:18 EST · Learning — append-only files overwritten by stale batch writes lose Applied-by rows twice in one hour
+Mistake: Applied-by L-402..L-416 (cfa29b2 00:30) and L-402..L-420 (75c74e5 00:58) both absent at later heads; LESSONS.md back to 4682 lines/L-390 at a609793. Batch writers landing a stale full-file copy erase appends they never read (L-390 gate-bypass class, now on LESSONS itself).
+Fix: re-landed L-402..L-423 on fresh GraphQL fetch this commit. RETURN to main/Ravi: batch lander must refuse a LESSONS.md (any append-only board) whose line count shrinks vs head, naming file+counts — shrink = stale copy, never a merge.
+Apply: before landing any full-file board, compare wc -l vs head; shrink refused. After landing, next run greps its own rows >=1; absent = overwrite, re-land + name it, never claim applied.
+- Applied by:
+| Lane | How | When |
+|---|---|---|
+| Learning | taught + applied this commit: fresh fetch, wc/grep measured, re-land | 2026-12-13 01:18 EST |
