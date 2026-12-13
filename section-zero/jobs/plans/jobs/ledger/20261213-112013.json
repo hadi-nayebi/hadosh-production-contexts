@@ -1,0 +1,154 @@
+[
+ {
+  "job_id": "REV-1113-1213",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "context/reports/REV-1113-1213.md",
+   "jobs/ctx/16244.md",
+   "jobs/ctx/3267.md",
+   "jobs/ctx/3289.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "REV-1113-1213.md": [
+    0,
+    717
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 5 oldest done-unreviewed all effective:no proof pending dl11:30 L-488 + claim_gate os import fix",
+  "enqueued_at": 1797178669.7060578
+ },
+ {
+  "job_id": "GAPCLOSE-1113",
+  "author": "ravi",
+  "files": [
+   "context/B090.1.md",
+   "context/B090.md",
+   "context/B091.md",
+   "jobs/ctx/16338.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B090.1.md": [
+    4257,
+    5853
+   ],
+   "B090.md": [
+    10554,
+    12173
+   ],
+   "B091.md": [
+    4101,
+    5723
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "CTXREV-1113-1213 B090/B090.1/B091 9 gap lines re-anchored to 11762 pending + 15108 claimed, 0 closed build-owed",
+  "enqueued_at": 1797178670.8808153
+ },
+ {
+  "job_id": "STD-B088-1-1",
+  "author": "ravi",
+  "files": [
+   "context/B088.1.md",
+   "jobs/ctx/16437.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B088.1.md": [
+    4639,
+    10836
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "STD B088.1 STANDARDS TARGETS 15 bullets CPS20.9 card>=2.65s row16437",
+  "enqueued_at": 1797178676.3995152
+ },
+ {
+  "job_id": "STD-B088-2-1",
+  "author": "ravi",
+  "files": [
+   "context/B088.2.md",
+   "jobs/ctx/16277.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B088.2.md": [
+    4814,
+    11210
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "STD-B088-2-1 row 16277: STANDARDS TARGETS B088.2 15 bullets CPS19.7 WATCH hold>=4.76s",
+  "enqueued_at": 1797178677.4755657
+ },
+ {
+  "job_id": "REF-U07-FILL-1043",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py",
+   "context/reports/REVIEW-REV-1113.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/15976.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-REV-1113.md": [
+    0,
+    761
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-1113 15976 yes + holds + L-562",
+  "enqueued_at": 1797178688.709088
+ },
+ {
+  "job_id": "SYNC-MERGE-1119",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11772.md",
+   "jobs/ctx/13811.md",
+   "jobs/ctx/13864.md",
+   "jobs/ctx/14443.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1120",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-12/panels_v2.json"
+  ],
+  "lines_added": 221,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -32,6 +32,46 @@
    "area": 0.099
   },
   {
+   "panel": 2,
+   "beat": "B099.1",
+   "img": "p02.jpg",
+   "visual": "new",
+   "balloons": [
+    "The river rose over its bank.",
+    "She paid the cash into the bank."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank.",
+    "She",
+    "paid",
+    "the",
+    "cash",
+    "into",
+    "the",
+    "bank."
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.043,
+     0.357,
+     0.153
+    ],
+    [
+     0.395,
+     0.043,
+     0.765,
+     0.153
+    ]
+   ],
+   "area": 0.077
+  },
+  {
    "panel": 3,
    "beat": "B099.2",
    "img": "p03.jpg",
@@ -70,6 +110,187 @@
     ]
    ],
    "area": 0.149
+  },
+  {
+   "panel": 4,
+   "beat": "B099.3",
+   "img": "p04.jpg",
+   "visual": "new",
+   "balloons": [
+    "We never mix these up, because we read every word in its context."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank.",
+    "She",
+    "paid",
+    "the",
+    "cash",
+    "into",
+    "the",
+    "bank."
+   ],
+   "balloon_boxes": [
+    [
+     0.535,
+     0.043,
+     0.933,
+     0.216
+    ]
+   ],
+   "area": 0.069
+  },
+  {
+   "panel": 5,
+   "beat": "B100",
+   "img": "p05.jpg",
+   "visual": "new",
+   "balloons": [
+    "So the words before bank have to change what it means.",
+    "And the only thing they have is their direction."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank.",
+    "She",
+    "paid",
+    "the",
+    "cash",
+    "into",
+    "the",
+    "bank."
+   ],
+   "balloon_boxes": [
+    [
+     0.535,
+     0.043,
+     0.917,
+     0.216
+    ],
+    [
+     0.535,
+     0.28,
+     0.957,
+     0.452
+    ]
+   ],
+   "area": 0.139
+  },
+  {
+   "panel": 6,
+   "beat": "B100.1",
+   "img": "p06.jpg",
+   "visual": "new",
+   "balloons": [
+    "Bank borrows some of theirs.",
+    "River pulls it toward water. Cash pulls it toward money."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank.",
+    "She",
+    "paid",
+    "the",
+    "cash",
+    "into",
+    "the",
+    "bank.",
+    "water",
+    "money"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.043,
+     0.36,
+     0.153
+    ],
+    [
+     0.535,
+     0.182,
+     0.968,
+     0.355
+    ]
+   ],
+   "area": 0.112
+  },
+  {
+   "panel": 7,
+   "beat": "B100.2",
+   "img": "p07.jpg",
+   "visual": "new",
+   "balloons": [
+    "It's still adding, but not one simple sum anymore.",
+    "Every word takes a little from every word before it, and its direction keeps turning."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank."
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.043,
+     0.423,
+     0.216
+    ],
+    [
+     0.457,
+     0.043,
+     0.889,
+     0.279
+    ]
+   ],
+   "area": 0.171
+  },
+  {
+   "panel": 8,
+   "beat": "B100.3",
+   "img": "p08.jpg",
+   "visual": "new",
+   "balloons": [
+    "Not every word lends the same amount.",
+    "River lends a lot. \"The\" lends almost nothing."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank."
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.043,
+     0.462,
+     0.153
+    ],
+    [
+     0.496,
+     0.043,
+     0.913,
+     0.216
+    ]
+   ],
+   "area": 0.12
   },
   {
    "panel": 17,

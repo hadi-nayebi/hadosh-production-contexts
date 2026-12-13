@@ -229,6 +229,15 @@ res['ref_skeleton_ok0']=len(_refsk); res['ref_skeleton_ok0_ids']=_refsk[:20]
 # REV-0843 RETURN: done-unreviewed waiting_for with no owner row id (3277 still/panel, 9221 ident4/ear) = verdict-pending nobody owns
 _wno=[str(j.get('row') or j.get('id')) for j in jobs if j.get('status')=='done-unreviewed' and isinstance(j.get('waiting_for'),str) and j['waiting_for'] and not re.search(r'\b\d{4,5}\b',j['waiting_for'])]
 res['waiting_no_owner_row']=len(_wno); res['waiting_no_owner_row_ids']=_wno[:20]
+# REV-1113 RETURN: waiting_for dl in the past (14443 dl10:00 at 11:16; 3301/3302/3256 dl11:00 class L-561) = expired proof nobody re-owned; count it
+_wdp=[]
+for j in jobs:
+    if j.get('status') in ('pending','done-unreviewed','claimed') and isinstance(j.get('waiting_for'),str):
+        _m=re.search(r'dl\s*(?:2026-12-13\s*)?(\d{1,2}):(\d{2})',j['waiting_for'])
+        if _m:
+            _dl=now.replace(hour=int(_m.group(1)),minute=int(_m.group(2)),second=0,microsecond=0)
+            if _dl<now: _wdp.append(str(j.get('row') or j.get('id')))
+res['waiting_dl_past']=len(_wdp); res['waiting_dl_past_ids']=_wdp[:20]
 res['effective'] = sum(1 for r in rev if r['effective'] == 'yes')
 res['wrong'] = sum(num(r.get('wrong') or r.get('verified_wrong')) for r in rev)
 res['checked'] = res['wrong'] + sum(num(r.get('ok') or r.get('verified_ok')) for r in rev)

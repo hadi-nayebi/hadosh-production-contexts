@@ -2,7 +2,7 @@
 """Claim gate (BRIEF rule 23, t-028/r-113): assert BEFORE any claim/mint.
 prod==5 rev==8 refetch==0 planned gh<=4, minted rows > max existing and
 absent from ctx rows + last-20 HQ bodies, canonical dup-hash prev!=this."""
-import hashlib, re, sys
+import hashlib, os, re, sys
 def canon(body):
     return hashlib.sha256(re.sub(r'this [0-9a-f]{8}','this 00000000',body).encode()).hexdigest()[:8]
 def gate(prod,rev,refetch,gh_planned,minted,maxrow,existing_rows,hq_bodies,prev_body,this_body):
@@ -348,7 +348,7 @@ def gate_revived_pending(plans=None, scope_rows=None, now_str=None, max_age_min=
     claim_path strands rows (7 revived 06:55-07:29, all pending 08:08 while
     dispatcher claims pipeline rows). Refuse pending revived rows older than
     max_age_min with no claim_path: line; fresh or claim_path rows pass."""
-    import datetime as _dt, glob as _g
+    import datetime as _dt, glob as _g, os  # audit70: os was undefined on import (CLI __main__ masked it); jobcommit import would refuse all
     plans=plans or os.path.expanduser("~/workspace/section-zero/polish/plans")
     now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _dt.datetime.now()
     errs=[]
@@ -376,7 +376,7 @@ def gate_pending_claim_path(plans=None, scope_rows=None, now_str=None, max_age_m
     ctx-review-0813 said NEED dispatcher claim_path); revived-pending gate
     only reads needs-target->pending bodies, so fill rows stranded silently.
     Refuse pending fill/redo rows older than max_age_min with no claim_path."""
-    import datetime as _dt, glob as _g
+    import datetime as _dt, glob as _g, os  # audit70: os was undefined on import (CLI __main__ masked it); jobcommit import would refuse all
     plans=plans or os.path.expanduser("~/workspace/section-zero/polish/plans")
     now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _dt.datetime.now()
     errs=[]
@@ -404,7 +404,7 @@ def gate_stale_claim(plans=None, scope_rows=None, now_str=None, max_age_min=90):
     is not liveness. Refuse claimed/running rows older than max_age_min with no
     fresh reviewing stamp (<30m, L-537) and no waiting_for naming row+owner+dl
     in the future (L-533). Flip, execute, or name the owner row."""
-    import datetime as _dt, glob as _g
+    import datetime as _dt, glob as _g, os  # audit70: os was undefined on import (CLI __main__ masked it); jobcommit import would refuse all
     plans=plans or os.path.expanduser("~/workspace/section-zero/polish/plans")
     now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _dt.datetime.now()
     errs=[]
@@ -465,7 +465,7 @@ def gate_expired_handoff(plans=None, scope_rows=None, now_str=None, grace_min=15
     Refuse pending/claimed/running rows whose claim_path/waiting_for deadline
     (dl/by/check HH:MM today, or full datetime) is >grace_min past with no
     future waiting_for dl. Re-own with owner+future dl, flip, or close."""
-    import datetime as _dt, glob as _g
+    import datetime as _dt, glob as _g, os  # audit70: os was undefined on import (CLI __main__ masked it); jobcommit import would refuse all
     plans=plans or os.path.expanduser("~/workspace/section-zero/polish/plans")
     now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _dt.datetime.now()
     errs=[]
@@ -484,6 +484,7 @@ def gate_expired_handoff(plans=None, scope_rows=None, now_str=None, grace_min=15
             for dm in re.finditer(r"(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})",l):
                 deadlines.append(_dt.datetime.strptime(dm.group(1)+" "+dm.group(2),"%Y-%m-%d %H:%M"))
             scrub=re.sub(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}","",l)
+            scrub=re.sub(r"\b(?:was\s+)?dl\s*\d{2}:\d{2}\s+(?:expired|missed|wrong)\b","",scrub)  # audit70: historical dl mentions are not deadlines
             for dm in re.finditer(r"\b(?:dl|by|check(?:ed)?(?: claimed/done)? by|deadline)\s*(\d{2}:\d{2})",scrub):
                 deadlines.append(_dt.datetime.strptime(now.strftime("%Y-%m-%d ")+dm.group(1),"%Y-%m-%d %H:%M"))
         if not deadlines: continue
@@ -500,7 +501,7 @@ def gate_history_fresh(plans=None, now_str=None, max_age_min=30):
     meter COMPLETENESS.json ran 10:13 overall55.2, history last 10:00/49.5.
     Refuse when history last point lags meter generated/overall or age>30m;
     append meter point same run (row15842), never report stale trajectory."""
-    import datetime as _dt, json as _j
+    import datetime as _dt, json as _j, os  # audit70 same import fix
     plans=plans or os.path.expanduser("~/workspace/section-zero/polish/plans")
     now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _dt.datetime.now()
     try:

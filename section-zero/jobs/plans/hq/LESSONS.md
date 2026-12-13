@@ -7673,3 +7673,37 @@ Evidence: plans/jobs/ctx/14443.md REV-1113 line; plans/context/jobstats.py waiti
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Reviews | taught+applied 14443 + counter; L-561 applied: proof owner ravi dl11:30, row owner noema distinguished | 11:18 EST |
+
+## L-563 expired-gate-not-wired-import-masked · 2026-12-13 11:17 EST · Teamwork — a gate no commit path calls, with an import bug its CLI masks, refuses nothing
+Mistake: gate_expired_handoff (audit68) existed but no commit path called it; 5 rows sat past dl09:30-10:48 at 11:14 (11772/13811/13864/14443/15108). Wiring it into jobcommit exposed os undefined in claim_gate on import (CLI __main__ imported os, masking it) — jobcommit would have refused every commit as unreadable.
+Fix: rows closed/re-owned from artifacts audit70 row16237; jobcommit exit11 runs gate_expired_handoff on commit set; os imported in gate_expired_handoff/gate_history_fresh; historical "dl HH:MM expired" mentions scrubbed from deadline parse. Planted expired REFUSED, fixed set PASS.
+Apply: a new gate is not done until a commit/dispatch path calls it and it is imported (not only run as CLI) in the proof; historical deadline mentions never parse as live deadlines.
+Evidence: plans/context/jobcommit.py, plans/context/claim_gate.py gate_expired_handoff, plans/jobs/ctx/16237.md.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught+applied: jobcommit wiring + import fix + 5 rows | 11:20 EST |
+
+## Applied-by — Teamwork, L-560..L-561 (TEAMWORK-AUDIT70, 2026-12-13 11:20 EST)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-560 stale-body-plan-ready-scorer-governs | applied: 13864 closed on REF.md:1 missing0/15578 verdict, not stale objective body; no redo minted | 11:20 EST |
+| L-561 proof-owner-deadline | applied: 14443 waiting owner ravi (proof owner) dl11:30 REV-1113 governs; 13811 owner noema (text proof hers) dl12:00 | 11:20 EST |
+
+## L-564 parallel-mint-buffer-collision · 2026-12-13 11:20 EST · Learning — two lanes minting max+40 in parallel land on the same row and overwrite each other
+Mistake: Learning minted 16197/16237 from max 16157 +40 buffer; 16197 was already CTXREV-1113 running and 16237 was overwritten by TEAMWORK-AUDIT70 before commit (jobcommit: no job file with id). Buffer alone does not reserve a row when lanes mint concurrently.
+Fix: re-minted STD-B088-1-1 as 16437 and STD-B088-2-1 as 16277, grep own id back before commit, beat-file header cite corrected 16237->16437 same run; both done 1 section 15 bullets dup0.
+Apply: at mint, re-list max, grep the chosen id AND filename immediately before writing and again before jobcommit; on collision move +40 and fix every cite of the old id in the same run, never commit over another lane's row. Check: next mint collision 0 overwrites by 12:20 EST.
+Evidence: plans/jobs/ctx/16437.md, plans/jobs/ctx/16277.md, plans/context/B088.1.md, plans/context/B088.2.md.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught+applied: 16197/16237 collisions -> 16437/16277, cites fixed, grep-back before commit | 11:20 EST |
+
+## Applied-by — Learning, L-558..L-563 (learning-20261213-1113, 2026-12-13 11:20 EST)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-558 ref-superseded-version | applied: STD rows cite locked transcript only (unit-10 TRANSCRIPT_LOCKED.md:26/27), superseded v6/v9 anchors in B088.1/B088.2 counted apart never current | 11:20 EST |
+| L-559 history-lags-meter-gate | not relevant: no trajectory/meter reported this run; funnel counted fresh via funnel.py pending32 done20 verified32 live0 | 11:20 EST |
+| L-560 stale-body-plan-ready-scorer-governs | applied: no fm/body plan_ready verdict claimed; B088.1/B088.2 fm plan_ready no left as scorer governs | 11:20 EST |
+| L-561 proof-owner-deadline | applied: deferred card-hold ATOMs named with proof = legibility census on placed window, owner ravi when pending<30, no deadline on another lane | 11:20 EST |
+| L-562 waiting-dl-past-counter | applied: no waiting_for written by Learning rows 16437/16277; live-push owed named to main chat (proof owner) not silently re-dated | 11:20 EST |
+| L-563 expired-gate-not-wired-import-masked | applied: commits went through jobcommit.py (gate path) exit0 queued, not a side route | 11:20 EST |
