@@ -1,0 +1,274 @@
+[
+ {
+  "job_id": "TLDR-0239",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-0239.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/11051.md"
+  ],
+  "lines_added": 71,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "TLDR-0239.md": [
+    0,
+    753
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "4021/4023/4024 pending B044/B053/B058, L-443..L-447, HQ ack",
+  "enqueued_at": 1797148422.6117656
+ },
+ {
+  "job_id": "CTX-UNITMAP-0200",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review verdict yes: unit_of measured, 135/139 equality, 4 hinge shares; lessons L-435..L-447 dashboard rows, dup L-444 renumbered L-447",
+  "enqueued_at": 1797148425.6264534
+ },
+ {
+  "job_id": "N-169-R",
+  "author": "ravi",
+  "files": [
+   "context/B050.md",
+   "context/reports/N-169-R.md",
+   "jobs/ctx/4022.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B050.md": [
+    116376,
+    118198
+   ],
+   "N-169-R.md": [
+    0,
+    1833
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "paste 6 sourced N-169-R REVIEW bullets into B050 NOEMA, tick gap.n169-unpasted, producer report",
+  "enqueued_at": 1797148470.1580734
+ },
+ {
+  "job_id": "CTX-C-B001",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/reports/CTX-C-B001.md",
+   "jobs/ctx/0249.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B001.md": [
+    40475,
+    43332
+   ],
+   "CTX-C-B001.md": [
+    0,
+    1180
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: B001 cut-frame EVENTS rows + gap opened"
+  ],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "duplicate-dispatch check: EVENTS pass count 8 verified, stays done-unreviewed",
+  "enqueued_at": 1797148711.5348766
+ },
+ {
+  "job_id": "CTX-H-B001",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0125.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797149082.3350224
+ },
+ {
+  "job_id": "SYNC-MERGE-0317",
+  "author": "ravi",
+  "files": [
+   "context/UNITS.md",
+   "jobs/ctx/0141.md",
+   "jobs/ctx/0142.md",
+   "jobs/ctx/0143.md",
+   "jobs/ctx/0144.md",
+   "jobs/ctx/0265.md",
+   "jobs/ctx/0266.md",
+   "jobs/ctx/0267.md",
+   "jobs/ctx/0268.md",
+   "jobs/ctx/0269.md",
+   "jobs/ctx/0271.md",
+   "jobs/ctx/0273.md",
+   "jobs/ctx/0275.md",
+   "jobs/ctx/0277.md",
+   "jobs/ctx/0279.md",
+   "jobs/ctx/0283.md",
+   "jobs/ctx/10204.md",
+   "jobs/ctx/11141.md",
+   "jobs/ctx/3231.md",
+   "jobs/ctx/3254.md",
+   "jobs/ctx/4018.md",
+   "jobs/ctx/4020.md",
+   "jobs/ctx/6936.md",
+   "jobs/ctx/6938.md",
+   "jobs/ctx/6964.md",
+   "jobs/ctx/8524.md",
+   "jobs/ctx/9856.md",
+   "manifesto/20261213-03.md"
+  ],
+  "lines_added": 284,
+  "lines_removed": 93,
+  "beat_bytes": {
+   "UNITS.md": [
+    17152,
+    17358
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 28 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0317",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "context/units/unit-05/build_pdf_u05_v3.py",
+   "context/units/unit-05/consolidation_v3.json",
+   "context/units/unit-05/desc_v3.json",
+   "context/units/unit-05/fresh_check_v4.md",
+   "context/units/unit-05/panels_v3/make_v3.py",
+   "context/units/unit-06/build_pdf_u06_v2.py",
+   "context/units/unit-06/consolidation_v1.json",
+   "context/units/unit-06/consolidation_v2.json",
+   "context/units/unit-06/desc_v2.json",
+   "context/units/unit-06/fix_cruise_v2.py",
+   "context/units/unit-06/fresh_check_v1.md",
+   "context/units/unit-06/make_consol_v1.py",
+   "context/units/unit-07/PROMPTS.md",
+   "context/units/unit-07/comic_v1/media-generation-last-upload-handles.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-s01-v1-1797149013.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-s02-v1-1797149016.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-s06-v1-1797149021.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-s16-v1c-1797149208.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-s16-v1d-1797149407.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-s17-v1c-1797149214.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-s18-v1c-1797149208.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-s19-v1c-1797149242.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-s20-v1c-1797149247.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-s20-v1d-1797149409.json",
+   "context/units/unit-07/desc_v1.json",
+   "context/units/unit-07/make_desc_v1.py",
+   "context/units/unit-07/newvis_u07.py",
+   "context/units/unit-07/panel_plan_v1.json",
+   "context/units/unit-07/panel_sources_v1.json",
+   "context/units/unit-07/restore_boxes_v1.json",
+   "context/units/unit-08/PROMPTS.md",
+   "context/units/unit-08/appendix_v1.json",
+   "context/units/unit-08/build_pdf_u08.py",
+   "context/units/unit-08/comic_v1/media-generation-u08-n02b-v1-1797148828.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n03b-v1-1797148819.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n04b-v1-1797148818.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n10c-v1-1797148822.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n10d-v1-1797149135.json",
+   "context/units/unit-08/consolidation_v1.json",
+   "context/units/unit-08/desc_v1.json",
+   "context/units/unit-08/fresh_check_v1.md",
+   "context/units/unit-08/make_desc_v1.py",
+   "context/units/unit-08/panels_u08.py",
+   "context/units/unit-08/panels_v1.json",
+   "context/units/unit-09/PROMPTS.md",
+   "context/units/unit-09/TRANSCRIPT_LOCKED.md",
+   "context/units/unit-09/comic_v1/media-generation-u09-n01-v1-1797149490.json",
+   "context/units/unit-09/comic_v1/media-generation-u09-n02-v1-1797149492.json",
+   "context/units/unit-09/comic_v1/media-generation-u09-n02b-v1-1797149716.json",
+   "context/units/unit-09/comic_v1/media-generation-u09-n03-v1-1797149498.json",
+   "context/units/unit-09/comic_v1/media-generation-u09-n04-v1-1797149537.json",
+   "context/units/unit-09/comic_v1/media-generation-u09-n05-v1-1797149532.json",
+   "context/units/unit-09/comic_v1/media-generation-u09-n06-v1-1797149526.json",
+   "context/units/unit-09/comic_v1/media-generation-u09-n07-v1-1797149531.json",
+   "context/units/unit-09/comic_v1/media-generation-u09-n08-v1-1797149582.json",
+   "context/units/unit-09/comic_v1/media-generation-u09-n09-v1-1797149585.json",
+   "context/units/unit-09/comic_v1/media-generation-u09-n10-v1-1797149579.json",
+   "context/units/unit-09/comic_v1/media-generation-u09-n11-v1-1797149628.json",
+   "context/units/unit-09/comic_v1/media-generation-u09-n12-v1-1797149624.json",
+   "context/units/unit-09/comic_v1/media-generation-u09-n13-v1-1797149633.json",
+   "context/units/unit-09/comic_v1/media-generation-u09-n14-v1-1797149660.json",
+   "context/units/unit-09/comic_v1/media-generation-u09-n15-v1-1797149656.json",
+   "context/units/unit-09/unit-09.json",
+   "context/units/unit-10/BOUNDARY_AND_TRANSCRIPT_v1.md",
+   "context/units/unit-10/BOUNDARY_AND_TRANSCRIPT_v2.md",
+   "context/units/unit-10/TRANSCRIPT_v3.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "knowledge/UPTAKE.md",
+   "stage_inbox/_landed/LAYER-B059-3.json",
+   "stage_inbox/_landed/LAYER-B063-2.json"
+  ],
+  "lines_added": 3174,
+  "lines_removed": 418,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    16863,
+    17247
+   ],
+   "fresh_check_v4.md": [
+    0,
+    11913
+   ],
+   "fresh_check_v1.md": [
+    0,
+    12694
+   ],
+   "PROMPTS.md": [
+    0,
+    8242
+   ],
+   "TRANSCRIPT_LOCKED.md": [
+    0,
+    2791
+   ],
+   "BOUNDARY_AND_TRANSCRIPT_v1.md": [
+    0,
+    4908
+   ],
+   "BOUNDARY_AND_TRANSCRIPT_v2.md": [
+    0,
+    5103
+   ],
+   "TRANSCRIPT_v3.md": [
+    0,
+    3506
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 73 drifted text files"
+ }
+]

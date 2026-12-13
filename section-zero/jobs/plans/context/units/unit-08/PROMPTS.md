@@ -59,3 +59,18 @@ Common suffix S = " Same look as the reference image: near-black deep-navy empty
 - N06c (resume N06b): "Change only the thin glowing line: it must start at the bright orange point on the right edge of the ball and run inward, fading out completely before the middle of the ball; remove every part of the line left of the middle and everything outside the ball on the left. Keep everything else exactly as it is."
 - N11c (resume N11b): "Change only the three white arrows in the air: make each one a short straight arrow (a straight shaft with one arrowhead), all three perfectly parallel and pointing the same way, slightly up and to the right; keep their dotted trails, the maps and everything else exactly as it is."
 - N12c (resume N12b): "Change only the two orange step arrows: make each one a short straight arrow from the left arrow tip to the right arrow tip in its map, both perfectly parallel and pointing the same way; keep the boat, the house, the maps and everything else exactly as it is."
+
+### fresh_check_v1 (fresh worker, 2026-12-13 02:59): 11 CONFIRMED, 6 OFF (P2, P3, P4, P10, P14, P17)
+## Round 4 (written before the calls)
+- N02b (new, no reference): "Hundreds of thin glowing coloured lines all the same length leave one small glowing centre point in every direction, like a dandelion seed head; each line ends in a tiny bright dot, no arrowheads anywhere, and nothing ends inside: together the end dots outline a faint shimmering round shell. " + S2
+- N03b (new, no reference): "On the right, a large faint glowing ball of tiny coloured points turning slowly, with one point on it glowing brighter and a thin line from that point leading left; on the left, a tall narrow column of many small empty glowing rectangular slots stacked like a ladder, fading upward out of view, with an empty dark space at its top for a number; one single centre only, no axes, no arrowheads. " + S2  (the counter '≈ 12,000' is drawn BY CODE in the empty space)
+- N04b (resume N04): "Change only the ends of the axes: remove every square bracket hook at the axis ends; each axis ends in a small plain arrowhead or simply fades out. Keep the right-angle ticks at the centre and everything else exactly as it is."
+- N10c (resume N10b): "Change only the three white step arrows: each becomes one short straight white arrow from one arrow tip to the other in its map, straight shaft and one arrowhead, all three pointing exactly the same direction. Keep the maps, the surface and everything else exactly as it is."
+- P14: no call — balloon placement re-run with a larger clearance pad (14 px) against the yellow arrow tip.
+- P17: no call — image mirrored left-right BY CODE so the shared beam opens to the right as in P16; English tag re-placed.
+- All panels center-cropped to 16:9 by code before lettering (some generator outputs are 1920x1280).
+
+### Re-check round 2 (fresh worker 03:05): P2, P3, P14, P17 CONFIRMED; P4 OFF (code-drawn tick square), P10 OFF (bent steps from origin)
+## Round 5 (written before the call)
+- P4: no call — code ticks replaced by ONE small L-shaped right-angle mark in the upper-right quadrant.
+- N10d (new, no reference): "Seen from above at an angle, the curved glowing dotted surface of a huge ball. Three small flat local maps lie far apart on it: one small at lower left, one at middle right, one near the horizon at upper middle. Each map is drawn the same way: one tiny glowing origin dot, two thin coloured arrows from that dot spreading in a narrow V, and between the TWO ARROW TIPS one short straight bright white arrow going from the left tip across to the right tip. The three short white arrows are perfectly parallel and point the same way. Lots of empty dark space around each map. " + S2

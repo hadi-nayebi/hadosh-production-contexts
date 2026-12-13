@@ -107,3 +107,18 @@ RECHECK v1d TOTAL: 1/5 CONFIRMED (P01)
 1. Keep the frame's thin lines: after the ink pass, composite `max(panel, frame)` wherever the frame has a thin light line (a mask of frame pixels clearly brighter than their 7-px median), or leave those lines out of the edge/ink mask. This covers the P04, P12, P13 and P19 leaders and the P12/P13 shaft banding.
 2. Don't posterize low-saturation smooth gradients (the origin glow). Restore a feathered disc of r≈60 at the origin from nocap_p on P12/P13, or posterize with more levels or dithering.
 3. P12/P13: after 1–2, recheck the dark smudges at x≈873–887, y≈147–173.
+
+## Recheck v1e (2026-12-13 ~03:00 EST)
+Checker: a fifth fresh subagent (did not build or fix the panels). **Method:** I scaled each `out/lettered/pNN.jpg` to 1280×720 and set it beside `groundtruth/v1/nocap_p/pNN.jpg`, at 1× and 3.5× brightness. I zoomed P12/P13 at 2× (origin glow plus the Staying-aboard shafts, x560–920, y100–420) and P19 at 5×. I ran a tolerant pixel diff against the frame's 5-px min/max: panel more than 20 darker, or more than 25 brighter, in connected blobs over 15 px. Scratch files are in /tmp/u6e. Coordinates are in the 1280×720 frame.
+
+**Diff result:** no panel has a darkened region anywhere except one 20-px sliver on P19, described below. The only brighter regions are the balloons themselves. All of the v1d leader darkening is gone.
+
+| Panel | Verdict | Issues |
+|---|---|---|
+| 01 | CONFIRMED | All 13 arrows match the frame (count, position, colour). There are no ghosts or sparkles. The balloon "Our workshop map had a limit." is exact, sits top-left, is clear of the arrows and is not clipped. Look: very close to the frame. |
+| 04 | CONFIRMED | **Gone:** the darkened patrol, age and size leaders. All three are light grey lines again, with no seam (the diff is clean). The arrows, labels and patrol wireframe match. The balloon "The other was built to patrol." is exact and clear. |
+| 12 | CONFIRMED | **Gone:** the concentric origin rings. The glow is smooth, and the faint outer halo matches the frame's own halo. **Gone:** the dark Patrol, Sport and Transport leaders, now back to blue, pink and green. **Gone:** the banded/seamed Staying-aboard shaft and the smudge at x873–887, y147–173. The shaft is one clean line. The balloon "Others are built for sport or patrol." is exact, sits bottom-left and is clear of the pink tip. |
+| 13 | CONFIRMED | **Gone:** the origin rings, the dark leaders, the patch at x873–887, y147–173 and the banding on both yellow shafts. The ships, labels and arrows match. The two balloons are the exact linked split ("A cruise ship and a houseboat both…" / "…make room for people to stay aboard.") and are clear of the ships, labels and arrows. |
+| 19 | CONFIRMED | **Gone:** the darkened house, houseboat and boatness leaders. All are light again with no seam. The origin is a clean soft glow. Look note only: a 1-px dark/teal ink edge along the lower edge of the bottom white shaft at ≈x543–568, y492–499 (20 px, visible only at 5×). The balloon "It is part of what makes the houseboat a boat you can live on." is exact and clear. |
+
+RECHECK v1e TOTAL: 5/5 CONFIRMED

@@ -1,0 +1,89 @@
+{
+ "unit": "unit-06",
+ "version": "v2",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Frames from our own player",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "groundtruth/v1: 21 staging renders 371.4-432.5 s (capture2 --only via render_slot heavy lane, work/u04-staging copy; fragments b056-060/b061-065 blob-exact to muse/sz-next fc85c6d) + the same frames with only the skel-cap-b057..b065 caption nodes removed (nocap, scratch); INDEX.csv per panel = time, beat, frame, JSON path"
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "balloons code-lettered from TRANSCRIPT_LOCKED.md (Hadi 23:53): 10 beats incl. B059.1, 21 panels, max 2 balloons, Unit 1 lettering module; locked text lettered on the AUDIO OWED B059.1/B060 panels"
+  },
+  {
+   "id": "fresh_check",
+   "label": "Panels vs frames: 0 content, 0 look issues",
+   "weight": 14,
+   "done": 1.0,
+   "evidence": "fresh_check (different fresh worker): fresh_check_v1.md: v1 12/21 CONFIRMED; fixes rechecked v1b 3/9, v1c 1/6, v1d 1/5, v1e 5/5 -> 21/21 CONFIRMED (6 NEW VISUALS confirmed-new), 0 open content issues | v2: P10/P11/P12 rechecked by a fresh worker counting the two Staying-aboard arrows (fresh_check_v2.md)"
+  },
+  {
+   "id": "description",
+   "label": "Every line: real spoken time + what moves",
+   "weight": 15,
+   "done": 0.93,
+   "evidence": "desc_v1.json: 21 panels, moves 21/21 from our frames + node why cue times (built / NEW VISUAL / film-today named on every new panel); ASR take times on 20/21 panels (B059.1 has no take: proposed slot 389.35-391.35 s); B060 times are the old take"
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 0.9,
+   "evidence": "CLOCK_TABLE.md: staging JSON beat windows vs ASR speech per beat, no panel outside its window; left: B059.1 has no window until row 10372 lands"
+  },
+  {
+   "id": "comic",
+   "label": "Comic-style restyle tested + applied",
+   "weight": 15,
+   "done": 0.76,
+   "evidence": "16/21 panels comic-restyled (template T) from their own frame or NEW VISUAL base; every word label / chip / slot strip restored pixel-exact from the panel's own picture (grade_v1_u06.py RESTORE); 14 generator calls; P01/P04/P12/P13/P19 fell back to the deterministic code cel pass of their own frame after generator ghosts failed fresh checks v1b/v1c (PROMPTS.md verdicts)"
+  },
+  {
+   "id": "collage",
+   "label": "Final pages as a real comic collage",
+   "weight": 10,
+   "done": 0.9,
+   "evidence": "4 collage pages (big key panel + 2 small + a row, big side alternates, full uncropped 16:9) = the storyboard; all 21 panels; every comic image appears once (no 2x2 repeat); panel content fresh-checked 21/21; page layout self-checked (no fresh worker on page layout)"
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "Noema has not cross-checked Unit 6 v1 yet"
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "Hadi 23:53 EST: TRANSCRIPT_LOCKED.md (v3)"
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Hadi's last 1%"
+  }
+ ],
+ "raw": 87.3,
+ "gate": "80% gate: 21/21 panels have an actual visual (15 staging frames + 6 NEW VISUALS); gate passed",
+ "cap79": false,
+ "eta_final_est": "v2 after Hadi's visual stamp (est.)",
+ "cover_note": "Boundary confirmed 23:29 \u00b7 transcript LOCKED 23:53 \u00b7 frames = our staging player \u00b7 6 NEW VISUAL panels where the film has no picture yet",
+ "left": [
+  "Hadi: stamp the visual layer, including the 6 NEW VISUAL panels (slot machine, new axes, copy-and-grow, house cluster)",
+  "Audio: B059.1 new take + B060 locked take (row 10372); then re-time P8-P10 from the new takes",
+  "Film gaps (not PDF gaps): B059.1 slot + slot machine, B060 new axis names, B063 copy/grow (LAYER-B063-2), B065 cluster not built; placeholder captions everywhere",
+  "Noema cross-check of this PDF",
+  "Hadi's last 1%"
+ ],
+ "changed": "v1\u2192v2 (Hadi 03:07): cruise-ship arrow added beside the houseboat arrow in P10\u2013P12 (Staying aboard = 2 arrows). P18/P19 already show both."
+}

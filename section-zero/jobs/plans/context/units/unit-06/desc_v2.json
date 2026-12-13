@@ -1,0 +1,915 @@
+{
+ "unit": "unit-06",
+ "version": "v2",
+ "panels": [
+  {
+   "panel": 1,
+   "beat": "B057",
+   "balloons": [
+    "Our workshop map had a limit."
+   ],
+   "balloon_text": [
+    "Our workshop map had a limit."
+   ],
+   "note": "",
+   "t0": 370.07,
+   "t1": 371.45,
+   "status": "built",
+   "frame_t": 371.4,
+   "frame": 11142,
+   "audio_owed": false,
+   "words": 6,
+   "moves": "B057 opens on the held head-on 13-arrow fan from Unit 5 in the dark computer void (b057-fan); no axis words or chips yet (they cue on their words). Camera locked; white placeholder caption over the middle (removed in the panel).",
+   "keepout": [
+    [
+     0.36,
+     0.08,
+     0.66,
+     0.72
+    ]
+   ],
+   "img": "p01.jpg"
+  },
+  {
+   "panel": 2,
+   "beat": "B057",
+   "balloons": [
+    "The houseboat and the cutter came close on size, age, and speed."
+   ],
+   "balloon_text": [
+    "The houseboat and the cutter came close on size, age, and speed."
+   ],
+   "note": "",
+   "t0": 371.89,
+   "t1": 375.07,
+   "status": "built",
+   "frame_t": 375.1,
+   "frame": 11253,
+   "audio_owed": false,
+   "words": 12,
+   "moves": "Name chips pop in on their words: salmon 'houseboat' (371.95 s) and lime 'cutter' (372.93 s) under the fan, joined by thin leaders to their tips; axis words 'size' (374.17), 'age' (374.41), 'speed' (374.91) fade in at the ends of the three thin grey axes.",
+   "keepout": [
+    [
+     0.36,
+     0.08,
+     0.66,
+     0.72
+    ],
+    [
+     0.2,
+     0.7,
+     0.64,
+     0.84
+    ]
+   ],
+   "img": "p02.jpg"
+  },
+  {
+   "panel": 3,
+   "beat": "B058",
+   "balloons": [
+    "One was designed to be a home."
+   ],
+   "balloon_text": [
+    "One was designed to be a home."
+   ],
+   "note": "",
+   "t0": 375.8,
+   "t1": 377.3,
+   "status": "built",
+   "frame_t": 377.4,
+   "frame": 11322,
+   "audio_owed": false,
+   "words": 7,
+   "moves": "B058: chips step aside; on \"home\" a pale-cyan wireframe houseboat swings in at the lower left on a wire from its tip with the salmon word 'home' (peak 377.23 s). Fan and axes hold still.",
+   "keepout": [
+    [
+     0.3,
+     0.08,
+     0.7,
+     0.62
+    ],
+    [
+     0.0,
+     0.55,
+     0.4,
+     1.0
+    ]
+   ],
+   "img": "p03.jpg"
+  },
+  {
+   "panel": 4,
+   "beat": "B058",
+   "balloons": [
+    "The other was built to patrol."
+   ],
+   "balloon_text": [
+    "The other was built to patrol."
+   ],
+   "note": "",
+   "t0": 377.62,
+   "t1": 379.18,
+   "status": "built",
+   "frame_t": 379.1,
+   "frame": 11373,
+   "audio_owed": false,
+   "words": 6,
+   "moves": "On \"patrol\" the houseboat wire fades and a wireframe cutter swings in at the lower right with the lime word 'patrol' (peak 379.05 s).",
+   "keepout": [
+    [
+     0.3,
+     0.08,
+     0.7,
+     0.62
+    ],
+    [
+     0.62,
+     0.55,
+     1.0,
+     1.0
+    ]
+   ],
+   "img": "p04.jpg"
+  },
+  {
+   "panel": 5,
+   "beat": "B058",
+   "balloons": [
+    "Where could we put that difference on our three axes?"
+   ],
+   "balloon_text": [
+    "Where could we put that difference on our three axes?"
+   ],
+   "note": "",
+   "t0": 379.82,
+   "t1": 382.16,
+   "status": "built",
+   "frame_t": 382.0,
+   "frame": 11460,
+   "audio_owed": false,
+   "words": 10,
+   "moves": "Wire boats gone; chips back under the fan. The picture holds completely still through the question (no move answers it).",
+   "keepout": [
+    [
+     0.36,
+     0.08,
+     0.66,
+     0.72
+    ],
+    [
+     0.2,
+     0.7,
+     0.64,
+     0.84
+    ]
+   ],
+   "img": "p05.jpg"
+  },
+  {
+   "panel": 6,
+   "beat": "B059",
+   "balloons": [
+    "We could describe these boats with many more properties."
+   ],
+   "balloon_text": [
+    "We could describe these boats with many more properties."
+   ],
+   "note": "",
+   "t0": 382.87,
+   "t1": 385.39,
+   "status": "built",
+   "frame_t": 385.4,
+   "frame": 11562,
+   "audio_owed": false,
+   "words": 9,
+   "moves": "B059: four dark '?' slot chips appear in a row along the top either side of 'speed' and pulse once on \"properties\" (385.08 s): more properties than the picture has room for.",
+   "keepout": [
+    [
+     0.36,
+     0.08,
+     0.66,
+     0.72
+    ],
+    [
+     0.2,
+     0.7,
+     0.64,
+     0.84
+    ],
+    [
+     0.25,
+     0.08,
+     0.68,
+     0.22
+    ],
+    [
+     0.26,
+     0.08,
+     0.39,
+     0.22
+    ],
+    [
+     0.59,
+     0.08,
+     0.74,
+     0.22
+    ],
+    [
+     0.64,
+     0.44,
+     0.84,
+     0.6
+    ]
+   ],
+   "img": "p06.jpg"
+  },
+  {
+   "panel": 7,
+   "beat": "B059",
+   "balloons": [
+    "We chose three because we can picture three dimensions at once."
+   ],
+   "balloon_text": [
+    "We chose three because we can picture three dimensions at once."
+   ],
+   "note": "",
+   "t0": 385.91,
+   "t1": 388.85,
+   "status": "built",
+   "frame_t": 388.8,
+   "frame": 11664,
+   "audio_owed": false,
+   "words": 11,
+   "moves": "'?' chips gone; the three axes pulse together on \"dimensions\" (387.96 s): only three can be drawn at once.",
+   "keepout": [
+    [
+     0.36,
+     0.08,
+     0.66,
+     0.72
+    ],
+    [
+     0.2,
+     0.7,
+     0.64,
+     0.84
+    ]
+   ],
+   "img": "p07.jpg"
+  },
+  {
+   "panel": 8,
+   "beat": "B059.1",
+   "balloons": [
+    "So let's choose a different three."
+   ],
+   "balloon_text": [
+    "So let's choose a different three."
+   ],
+   "note": "NEW (no take, no slot on staging): slot machine (dials roll ~2 s through other properties) is NOT BUILT; picture = staging B060 start, axes fading under the old \"different view\" take",
+   "t0": null,
+   "t1": null,
+   "status": "new visual",
+   "frame_t": 390.8,
+   "frame": 11724,
+   "audio_owed": true,
+   "words": 6,
+   "moves": "NEW VISUAL (not yet in film; built from our own frames + staging JSON geometry): B059.1 slot machine. A dark three-window slot strip with a lever slides in along the top (where the '?' chips sat); the old axis words fade; all three dials spin for ~2 s through other properties (no narration after the line), while the 13 arrows begin to swing toward their new pose (faint ghosts). Film today: no B059.1 slot; at this moment staging shows the B060 start (axes fading, fan glow) under the old take.",
+   "keepout": [
+    [
+     0.36,
+     0.08,
+     0.66,
+     0.72
+    ],
+    [
+     0.2,
+     0.7,
+     0.64,
+     0.84
+    ],
+    [
+     0.12,
+     0.02,
+     0.92,
+     0.2
+    ]
+   ],
+   "img": "p08.jpg"
+  },
+  {
+   "panel": 9,
+   "beat": "B060",
+   "balloons": [
+    "Try price, how much a boat can carry, and the time people spend on board."
+   ],
+   "balloon_text": [
+    "Try price, how much a boat can carry, and the time people spend on board."
+   ],
+   "note": "AUDIO OWED (row 10372): staging take says \"Here we can choose a different view, group the boats by purpose,\"",
+   "t0": 389.6,
+   "t1": 392.58,
+   "status": "new visual",
+   "frame_t": 392.0,
+   "frame": 11760,
+   "audio_owed": true,
+   "words": 15,
+   "moves": "NEW VISUAL (not yet in film; built from our own frames + staging JSON geometry): B060 sentence 1. The dials stop one by one, in narration order: 'price', 'carrying', 'time on board'; the same three words replace speed/size/age at the axis ends. Purpose is never one axis: it comes out of the three together. Film today: the fan is mid-regroup with the chips overlapping, axes already faded, no new axis names.",
+   "keepout": [
+    [
+     0.36,
+     0.08,
+     0.66,
+     0.72
+    ],
+    [
+     0.2,
+     0.7,
+     0.64,
+     0.84
+    ],
+    [
+     0.12,
+     0.02,
+     0.92,
+     0.2
+    ],
+    [
+     0.3,
+     0.08,
+     0.73,
+     0.72
+    ],
+    [
+     0.16,
+     0.52,
+     0.3,
+     0.6
+    ],
+    [
+     0.76,
+     0.5,
+     0.84,
+     0.58
+    ]
+   ],
+   "img": "p09.jpg"
+  },
+  {
+   "panel": 10,
+   "beat": "B060",
+   "balloons": [
+    "Together, they turn boats with similar uses toward similar directions."
+   ],
+   "balloon_text": [
+    "Together, they turn boats with similar uses toward similar directions."
+   ],
+   "note": "AUDIO OWED (row 10372): staging take says \"and similar directions now mean similar uses.\"",
+   "t0": 392.88,
+   "t1": 395.54,
+   "status": "built",
+   "frame_t": 395.3,
+   "frame": 11859,
+   "audio_owed": true,
+   "words": 10,
+   "moves": "Film (built): the tips regroup and recolour 391.20-392.90 s into four bundles (blue up-left, pink left, green down-right, one long yellow up-right); chips ride their tips apart ('cutter' top left, 'houseboat' top right); four category words with leaders enter 393.00-393.40 s: Patrol, Staying aboard, Sport, Transport. Whole fan pulses on \"boats\", rays on \"directions\" (old take). | v2 (Hadi 2026-12-13 03:07): the Staying-aboard group shows BOTH arrows, cruise ship + houseboat (second yellow arrow added by code from our P13 frame geometry); FILM DEBT: staging shows only one yellow arrow here until B061 line 3.",
+   "keepout": [
+    [
+     0.02,
+     0.18,
+     0.97,
+     0.77
+    ],
+    [
+     0.4,
+     0.0,
+     0.8,
+     0.22
+    ]
+   ],
+   "img": "p10.jpg"
+  },
+  {
+   "panel": 11,
+   "beat": "B061",
+   "balloons": [
+    "Some boats carry goods."
+   ],
+   "balloon_text": [
+    "Some boats carry goods."
+   ],
+   "note": "",
+   "t0": 396.31,
+   "t1": 397.55,
+   "status": "built",
+   "frame_t": 397.4,
+   "frame": 11922,
+   "audio_owed": false,
+   "words": 4,
+   "moves": "B061: Transport word pulses on \"goods\" (397.21 s). Same purpose fan, chips still riding their tips. | v2 (Hadi 2026-12-13 03:07): the Staying-aboard group shows BOTH arrows, cruise ship + houseboat (second yellow arrow added by code from our P13 frame geometry); FILM DEBT: staging shows only one yellow arrow here until B061 line 3.",
+   "keepout": [
+    [
+     0.02,
+     0.18,
+     0.97,
+     0.77
+    ],
+    [
+     0.4,
+     0.0,
+     0.8,
+     0.22
+    ]
+   ],
+   "img": "p11.jpg"
+  },
+  {
+   "panel": 12,
+   "beat": "B061",
+   "balloons": [
+    "Others are built for sport or patrol."
+   ],
+   "balloon_text": [
+    "Others are built for sport or patrol."
+   ],
+   "note": "",
+   "t0": 397.95,
+   "t1": 399.69,
+   "status": "built",
+   "frame_t": 399.6,
+   "frame": 11988,
+   "audio_owed": false,
+   "words": 7,
+   "moves": "Chips exit; Sport pulses on \"sport\" (398.71), Patrol on \"patrol\" (399.42); the cruise ship swaps into the 13 for the runabout and a ceramic cruise ship starts to fade in at the top right. | v2 (Hadi 2026-12-13 03:07): the Staying-aboard group shows BOTH arrows, cruise ship + houseboat (second yellow arrow added by code from our P13 frame geometry); FILM DEBT: staging shows only one yellow arrow here until B061 line 3.",
+   "keepout": [
+    [
+     0.02,
+     0.18,
+     0.97,
+     0.77
+    ],
+    [
+     0.5,
+     0.0,
+     0.86,
+     0.2
+    ]
+   ],
+   "img": "p12.jpg"
+  },
+  {
+   "panel": 13,
+   "beat": "B061",
+   "balloons": [
+    "A cruise ship and a houseboat both make room for people to stay aboard."
+   ],
+   "balloon_text": [
+    "A cruise ship and a houseboat both make room for people to stay aboard."
+   ],
+   "note": "",
+   "t0": 400.25,
+   "t1": 403.45,
+   "status": "built",
+   "frame_t": 402.9,
+   "frame": 12087,
+   "audio_owed": false,
+   "words": 14,
+   "moves": "Ceramic cruise ship and ceramic houseboat side by side at the top right, each pulsing on its name (400.26 / 401.04 s); 'Staying aboard' pulses on \"stay\" (402.93 s); then words and ceramics dissolve and the fan morphs into the B062 fan.",
+   "keepout": [
+    [
+     0.02,
+     0.18,
+     0.97,
+     0.66
+    ],
+    [
+     0.36,
+     0.6,
+     0.97,
+     0.78
+    ],
+    [
+     0.55,
+     0.0,
+     1.0,
+     0.2
+    ]
+   ],
+   "img": "p13.jpg"
+  },
+  {
+   "panel": 14,
+   "beat": "B062",
+   "balloons": [
+    "Look at the houseboat.",
+    "That little step from the tip of boatness sets it apart."
+   ],
+   "balloon_text": [
+    "Look at the houseboat.",
+    "That little step from the tip of boatness sets it apart."
+   ],
+   "note": "",
+   "t0": 404.18,
+   "t1": 408.38,
+   "status": "built",
+   "frame_t": 408.2,
+   "frame": 12246,
+   "audio_owed": false,
+   "words": 15,
+   "moves": "B062: thicker purpose fan from a glowing origin left of centre; the white-pink boatness arrow (their average) with label 'boatness'; a white dashed step from the boatness tip to the houseboat tip, label 'houseboat'. Held still.",
+   "keepout": [
+    [
+     0.4,
+     0.18,
+     0.99,
+     0.95
+    ]
+   ],
+   "img": "p14.jpg"
+  },
+  {
+   "panel": 15,
+   "beat": "B062",
+   "balloons": [
+    "Where does that direction come from?"
+   ],
+   "balloon_text": [
+    "Where does that direction come from?"
+   ],
+   "note": "",
+   "t0": 408.98,
+   "t1": 410.6,
+   "status": "built",
+   "frame_t": 410.3,
+   "frame": 12309,
+   "audio_owed": false,
+   "words": 6,
+   "moves": "Held: nothing moves on the question.",
+   "keepout": [
+    [
+     0.4,
+     0.18,
+     0.99,
+     0.95
+    ]
+   ],
+   "img": "p15.jpg"
+  },
+  {
+   "panel": 16,
+   "beat": "B063",
+   "balloons": [
+    "Let's take a copy of that little step back to the common origin."
+   ],
+   "balloon_text": [
+    "Let's take a copy of that little step back to the common origin."
+   ],
+   "note": "",
+   "t0": 411.31,
+   "t1": 414.93,
+   "status": "new visual",
+   "frame_t": 414.6,
+   "frame": 12438,
+   "audio_owed": false,
+   "words": 13,
+   "moves": "NEW VISUAL (not yet in film; built from our own frames + staging JSON geometry): B063. A copy of the dashed step slides back from the boatness tip to the common origin (two faint in-between copies show the slide). Film today: B063 is the empty computer void (LAYER-B063-2 fan not built).",
+   "keepout": [
+    [
+     0.4,
+     0.18,
+     0.99,
+     0.95
+    ]
+   ],
+   "img": "p16.jpg"
+  },
+  {
+   "panel": 17,
+   "beat": "B063",
+   "balloons": [
+    "As the copy grows, it still points the same way."
+   ],
+   "balloon_text": [
+    "As the copy grows, it still points the same way."
+   ],
+   "note": "",
+   "t0": 415.45,
+   "t1": 418.25,
+   "status": "new visual",
+   "frame_t": 418.0,
+   "frame": 12540,
+   "audio_owed": false,
+   "words": 10,
+   "moves": "NEW VISUAL (not yet in film; built from our own frames + staging JSON geometry): The copy grows from the origin into a long cream-white arrow, parallel to the step (same direction, ~1.75x its length); a faint dashed copy marks where it started. Film today: empty void.",
+   "keepout": [
+    [
+     0.4,
+     0.18,
+     0.99,
+     0.95
+    ],
+    [
+     0.4,
+     0.0,
+     0.75,
+     0.3
+    ]
+   ],
+   "img": "p17.jpg"
+  },
+  {
+   "panel": 18,
+   "beat": "B064",
+   "balloons": [
+    "That step points toward the idea of a house."
+   ],
+   "balloon_text": [
+    "That step points toward the idea of a house."
+   ],
+   "note": "",
+   "t0": 418.98,
+   "t1": 421.7,
+   "status": "built",
+   "frame_t": 421.4,
+   "frame": 12642,
+   "audio_owed": false,
+   "words": 9,
+   "moves": "B064 (built): the camera framing changes (origin lower left, bundle nearly flat to the right); the grown copy at the common origin becomes the solid yellow house arrow, label 'house' top left; boatness / houseboat labels and the small step at the bundle's end. It fades in because B063 has no fan.",
+   "keepout": [
+    [
+     0.03,
+     0.02,
+     0.24,
+     0.75
+    ],
+    [
+     0.08,
+     0.48,
+     0.99,
+     0.76
+    ],
+    [
+     0.62,
+     0.22,
+     0.99,
+     0.38
+    ],
+    [
+     0.55,
+     0.74,
+     0.92,
+     0.93
+    ],
+    [
+     0.03,
+     0.02,
+     0.37,
+     0.75
+    ]
+   ],
+   "img": "p18.jpg"
+  },
+  {
+   "panel": 19,
+   "beat": "B064",
+   "balloons": [
+    "It is part of what makes the houseboat a boat you can live on."
+   ],
+   "balloon_text": [
+    "It is part of what makes the houseboat a boat you can live on."
+   ],
+   "note": "",
+   "t0": 422.18,
+   "t1": 425.64,
+   "status": "built",
+   "frame_t": 425.2,
+   "frame": 12756,
+   "audio_owed": false,
+   "words": 14,
+   "moves": "Held to the end of B064; the bundle fades out at 425.66-426.02 s.",
+   "keepout": [
+    [
+     0.03,
+     0.02,
+     0.24,
+     0.75
+    ],
+    [
+     0.08,
+     0.48,
+     0.99,
+     0.76
+    ],
+    [
+     0.62,
+     0.22,
+     0.99,
+     0.38
+    ],
+    [
+     0.55,
+     0.74,
+     0.92,
+     0.93
+    ],
+    [
+     0.03,
+     0.02,
+     0.37,
+     0.75
+    ]
+   ],
+   "img": "p19.jpg"
+  },
+  {
+   "panel": 20,
+   "beat": "B065",
+   "balloons": [
+    "As we draw closer, the house arrow resolves into a cluster."
+   ],
+   "balloon_text": [
+    "As we draw closer, the house arrow resolves into a cluster."
+   ],
+   "note": "",
+   "t0": 426.39,
+   "t1": 430.01,
+   "status": "new visual",
+   "frame_t": 429.9,
+   "frame": 12897,
+   "audio_owed": false,
+   "words": 11,
+   "moves": "NEW VISUAL (not yet in film; built from our own frames + staging JSON geometry): B065. Flying toward the tip of the house arrow: up close it resolves into a cluster of 13 thin house arrows around the thick one (13-arrow rule). Film today: empty void (cluster not built).",
+   "keepout": [
+    [
+     0.3,
+     0.1,
+     0.85,
+     1.0
+    ]
+   ],
+   "img": "p20.jpg"
+  },
+  {
+   "panel": 21,
+   "beat": "B065",
+   "balloons": [
+    "The direction we followed was its average."
+   ],
+   "balloon_text": [
+    "The direction we followed was its average."
+   ],
+   "note": "",
+   "t0": 430.57,
+   "t1": 432.61,
+   "status": "new visual",
+   "frame_t": 432.5,
+   "frame": 12975,
+   "audio_owed": false,
+   "words": 7,
+   "moves": "NEW VISUAL (not yet in film; built from our own frames + staging JSON geometry): The 13 house arrows spread out around the thick arrow, which sits in their middle: the direction we followed is their average (same average idea as boatness). Film today: empty void.",
+   "keepout": [
+    [
+     0.3,
+     0.1,
+     0.85,
+     1.0
+    ]
+   ],
+   "img": "p21.jpg"
+  }
+ ],
+ "beats": {
+  "B057": {
+   "t0": 370.07,
+   "t1": 375.07,
+   "text": "Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed.",
+   "status": "built",
+   "audio_owed": false,
+   "proposed": "Callback: the houseboat and cutter tips glow together on \"came close\" so the closeness is seen, not only said.",
+   "proposed_src": "context/B057.md:78 (curiosity line)",
+   "win": [
+    370.07,
+    375.07
+   ]
+  },
+  "B058": {
+   "t0": 375.8,
+   "t1": 382.16,
+   "text": "One was designed to be a home. The other was built to patrol. Where could we put that difference on our three axes?",
+   "status": "built",
+   "audio_owed": false,
+   "proposed": "The two wire boats overlap at nearly the same tip for a beat before the question, making 'no room on three axes' visible.",
+   "proposed_src": "context/B058.md:88/103",
+   "win": [
+    375.8,
+    382.16
+   ]
+  },
+  "B059": {
+   "t0": 382.87,
+   "t1": 388.85,
+   "text": "We could describe these boats with many more properties. We chose three because we can picture three dimensions at once.",
+   "status": "built",
+   "audio_owed": false,
+   "proposed": "The '?' chips become blank dial windows on \"chose three\", planting the slot machine one beat early.",
+   "proposed_src": "context/B059.md:71; HADI_WALKTHROUGH_20261211-1352.md \u00a713",
+   "win": [
+    382.87,
+    388.85
+   ]
+  },
+  "B059.1": {
+   "t0": null,
+   "t1": null,
+   "text": "So let's choose a different three.",
+   "status": "new visual",
+   "audio_owed": true,
+   "proposed": "Slot machine as drawn on P8: three dials roll ~2 s through other properties (weight, colour, crew, engine, hull, age...) while the arrows swing with every candidate trio, then land one dial at a time. Silent after the line.",
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md \u00a713 (\"scrolling three choice slot machine ... these arrows they change\"); TRANSCRIPT_LOCKED.md B059.1; context/B059.1.md:30",
+   "proposed_slot": [
+    389.35,
+    391.35
+   ],
+   "win": null
+  },
+  "B060": {
+   "t0": 389.6,
+   "t1": 395.54,
+   "text": "Try price, how much a boat can carry, and the time people spend on board. Together, they turn boats with similar uses toward similar directions.",
+   "status": "new visual",
+   "audio_owed": true,
+   "proposed": "Each dial clicks in on its spoken word (price / carry / on board) and the arrows settle into the purpose groups only after the third: similar uses, similar directions. Purpose is never a dial.",
+   "proposed_src": "assets-intake/computer/purpose_return.py (groups sport/patrol/transport/home; purpose_depth from all axes); context/B060.md:79/107; Hadi 23:29",
+   "win": [
+    389.6,
+    395.54
+   ]
+  },
+  "B061": {
+   "t0": 396.31,
+   "t1": 403.45,
+   "text": "Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard.",
+   "status": "built",
+   "audio_owed": false,
+   "proposed": "Category words pulse in narration order (already built); add the sport/patrol/transport vessels as small ceramics like the cruise ship/houseboat pair, one per word.",
+   "proposed_src": "assets-intake/computer/purpose_return.py lines 97/207-209 (cutter, speedboat, galleon per group)",
+   "win": [
+    396.31,
+    403.45
+   ]
+  },
+  "B062": {
+   "t0": 404.18,
+   "t1": 410.6,
+   "text": "Look at the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?",
+   "status": "built",
+   "audio_owed": false,
+   "proposed": "The step brightens on \"little step\" and draws itself from the boatness tip to the houseboat tip.",
+   "proposed_src": "context/B062.md:74",
+   "win": [
+    404.18,
+    410.6
+   ]
+  },
+  "B063": {
+   "t0": 411.31,
+   "t1": 418.25,
+   "text": "Let's take a copy of that little step back to the common origin. As the copy grows, it still points the same way.",
+   "status": "new visual",
+   "audio_owed": false,
+   "proposed": "Copy and grow as drawn on P16/P17, then the fan from B062 stays so B064 does not pop in.",
+   "proposed_src": "context/B063.md:67/77; LAYER-B063-2 owed",
+   "win": [
+    411.31,
+    418.25
+   ]
+  },
+  "B064": {
+   "t0": 418.98,
+   "t1": 425.64,
+   "text": "That step points toward the idea of a house. It is part of what makes the houseboat a boat you can live on.",
+   "status": "built",
+   "audio_owed": false,
+   "proposed": "The grown copy keeps one continuous camera from B063 (no re-framing), so 'toward the idea of a house' reads as the same arrow.",
+   "proposed_src": "context/B064.md:73/110; HADI_WALKTHROUGH_20261211-1352.md \u00a714",
+   "win": [
+    418.98,
+    425.64
+   ]
+  },
+  "B065": {
+   "t0": 426.39,
+   "t1": 432.61,
+   "text": "As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.",
+   "status": "new visual",
+   "audio_owed": false,
+   "proposed": "Fly-in along the house arrow (log zoom); the cluster resolves by geometry and the average arrow brightens on \"average\" (as drawn on P20/P21).",
+   "proposed_src": "context/B065.md:69/89; plans/B061-065.md flight F 430.00-434.60; assets-intake/computer/purpose_return.py house_plane spread",
+   "win": [
+    426.39,
+    432.61
+   ]
+  }
+ }
+}

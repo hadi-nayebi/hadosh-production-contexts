@@ -127,47 +127,81 @@ def _inpaint(a, mask, iters=60):
     return fill
 
 def p03():
-    """B049: grown photo; the old rays/axis-arrows removed; the same 13 flat arrows as P4 drawn on the tray from the axes'
-    crossing; Size/History are plain pencil axes; the two boats sit at the teal-green and yellow tips"""
+    """B049 (v3 r3, fresh_check_v4 P3 OFF): grown photo; the tray floor is re-laid clean (smooth floor fitted to the
+    photo's own beige + a clean perspective grid sampled to its corners), so no old rays, smears, steps or grid stubs
+    survive; Size/History plain pencil axes + the photo's own handwritten words; the same 13 flat arrows as P4 from the
+    axes' crossing; each toy boat (cut from the photo, thin lines opened away) re-placed so it sits exactly on ITS tip:
+    rowing boat on ray 9, teal boat on the yellow ray 7; no other ray runs behind a boat, every ray keeps its head"""
+    from scipy import ndimage as nd
     src = Image.open(os.path.join(V2, 'p03.jpg')).convert('RGB'); a = np.asarray(src).astype(float)
-    med = np.asarray(src.filter(ImageFilter.MedianFilter(13))).astype(float)
-    sat = a.max(2) - a.min(2); diff = np.abs(a - med).max(2)
     yy, xx = np.mgrid[0:HH, 0:W]
-    tray = (yy > 236) & (yy < 632) & (xx > 232) & (xx < 1200)
-    boat1 = ((xx - 595) / 84.) ** 2 + ((yy - 551) / 30.) ** 2 < 1; boat2 = ((xx - 938) / 76.) ** 2 + ((yy - 545) / 52.) ** 2 < 1
-    boats = boat1 | boat2
-    # the v2 rays/axis-arrows, by their own geometry (origin 685,490 -> each old tip), 8 px corridor incl. their soft glow
-    ray = np.zeros((HH, W), bool); o = np.array([685., 490.])
-    for e in ((415, 295), (695, 250), (940, 298), (258, 478), (1188, 510), (932, 614)):
-        e = np.array(e, float); dv = e - o; Lq = (dv ** 2).sum()
-        t = np.clip(((xx - o[0]) * dv[0] + (yy - o[1]) * dv[1]) / Lq, 0, 1.02)
-        dist = np.hypot(xx - (o[0] + t * dv[0]), yy - (o[1] + t * dv[1]))
-        ray |= dist < 8.5
-    words = (np.abs(xx - 765) < 52) & (np.abs(yy - 279) < 18) | (np.abs(xx - 1127) < 36) & (np.abs(yy - 541) < 22)
-    mask = ray & ~boats & ~words
-    big = _inpaint(a, ray)
-    fill = np.where(mask[..., None], big, a)
-    base = Image.fromarray(fill.clip(0, 255).astype('uint8'))
-    d = ImageDraw.Draw(base); O = (685, 490)
-    d.line([O, (693, 262)], fill=(96, 92, 84), width=2); d.line([O, (1168, 507)], fill=(96, 92, 84), width=2)
-    c = Canvas(base); c.boats = []
+    ref = a[300:330, 300:330].reshape(-1, 3).mean(0); dist = np.abs(a - ref).max(2)
+    lab, n = nd.label(dist < 38); szs = nd.sum(dist < 38, lab, range(1, n + 1)); tray = lab == (np.argmax(szs) + 1)
+    tray = nd.binary_fill_holes(nd.binary_closing(tray, iterations=6)); inner = nd.binary_erosion(tray, iterations=3)
+    # smooth floor: quadratic fit of the photo's beige over clean floor pixels
+    good = inner & (dist < 22); X = np.stack([np.ones(good.sum()), xx[good], yy[good], xx[good] ** 2, yy[good] ** 2, xx[good] * yy[good]], 1) / 1.0
+    A = np.stack([np.ones(xx.size), xx.ravel(), yy.ravel(), xx.ravel() ** 2, yy.ravel() ** 2, (xx * yy).ravel()], 1)
+    floor = np.stack([(A @ np.linalg.lstsq(X, a[good][:, ch], rcond=None)[0]).reshape(HH, W) for ch in range(3)], 2)
+    edge = (np.abs(xx - 1176) < 22) & (np.abs(yy - 509) < 14); a = _inpaint(a, edge, 40)   # old axis arrowhead on the rim
+    words = ((np.abs(xx - 765) < 52) & (np.abs(yy - 279) < 18)) | ((np.abs(xx - 1127) < 36) & (np.abs(yy - 541) < 22))
+    E1 = ((595, 551), (84, 30)); E2 = ((938, 545), (76, 52))
+    ell = lambda c, r, g=1.0: ((xx - c[0]) / (r[0] * g)) ** 2 + ((yy - c[1]) / (r[1] * g)) ** 2 < 1
+    def cut(c, r):   # boat = the region its own black ink outline encloses (largest component), old ray pixels on it repaired
+        ink = ell(c, r, 1.15) & (a.max(2) < 85)
+        m = nd.binary_fill_holes(nd.binary_closing(ink, iterations=2)); lb, k = nd.label(m)
+        if k > 1: m = lb == (np.argmax(nd.sum(m, lb, range(1, k + 1))) + 1)
+        m = nd.binary_fill_holes(m)
+        return np.asarray(Image.fromarray((nd.binary_dilation(m, iterations=1) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(0.8)))
+    m2 = cut(*E2)
+    ang = math.radians(-10.7); rx, ry = (xx - 596) * math.cos(ang) + (yy - 552) * math.sin(ang), -(xx - 596) * math.sin(ang) + (yy - 552) * math.cos(ang)
+    m1 = ((rx / 84.) ** 2 + (ry / 26.) ** 2 < 1)   # rowing boat hull (its outline is open, so a fitted tilted ellipse)
+    m1 = np.asarray(Image.fromarray((m1 * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(1.0)))
+    cyan = (a[..., 1] > 165) & (a[..., 2] > 150) & (a[..., 0] < 160) & ((m2 > 0) | (m1 > 0)) & ~ell((560, 535), (14, 22))
+    a_src = _inpaint(a, nd.binary_dilation(cyan, iterations=2), 40); src = Image.fromarray(a_src.clip(0, 255).astype('uint8'))
+    wink = words & (a.max(2) < 150) & inner
+    fill = np.where((inner & ~wink)[..., None], floor, a)
+    base = Image.fromarray(fill.clip(0, 255).astype('uint8')).convert('RGBA')
+    ov = Image.new('RGBA', (W, HH), (0, 0, 0, 0)); dg = ImageDraw.Draw(ov)
+    TL, TR, BR, BL = np.array([298., 228.]), np.array([1090., 250.]), np.array([1192., 630.]), np.array([228., 598.])
+    Q = lambda u, v: (1 - v) * ((1 - u) * TL + u * TR) + v * ((1 - u) * BL + u * BR)
+    O = (685, 490)
+    def near_axis(p, q, ax):   # skip a grid line that would run within 14 px of an axis (reads as a stepped axis)
+        A0, A1 = np.array(O, float), np.array(ax, float); dv = A1 - A0; nrm = np.array([-dv[1], dv[0]]) / np.linalg.norm(dv)
+        return all(abs(np.dot(np.array(t) - A0, nrm)) < 14 for t in (p, q)) or abs(np.dot((np.array(p) + np.array(q)) / 2 - A0, nrm)) < 10
+    for u in np.linspace(0.04, 0.96, 12):
+        p, q = tuple(Q(u, 0)), tuple(Q(u, 1))
+        if not near_axis(Q(u, 0.1), Q(u, 0.6), (693, 262)): dg.line([p, q], fill=(110, 160, 132, 150), width=1)
+    for v in np.linspace(0.06, 0.94, 8):
+        p, q = tuple(Q(0, v)), tuple(Q(1, v))
+        if not near_axis(Q(0.55, v), Q(0.95, v), (1168, 507)): dg.line([p, q], fill=(110, 160, 132, 150), width=1)
+    dg.line([O, (693, 262)], fill=(90, 86, 78, 255), width=2); dg.line([O, (1168, 507)], fill=(90, 86, 78, 255), width=2)
+    out = Image.alpha_composite(base, ov).convert('RGB')
+    wl = Image.new('L', (W, HH)); wl.paste(Image.fromarray((nd.binary_dilation(wink, iterations=1) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(0.6)))
+    out.paste(Image.fromarray(a.clip(0, 255).astype('uint8')), (0, 0), wl)
     k, vy = 1.18, 0.82
-    tips = []
+    tipv = [np.array([dx * k, dy * k * vy]) for ((dx, dy), _) in FAN]
+    unit = lambda i: tipv[i] / np.linalg.norm(tipv[i])
+    new1 = np.array(O) + unit(9) * 200; new2 = np.array(O) + unit(7) * 318
+    sh1 = tuple(int(round(v)) for v in (new1 - np.array(E1[0]))); sh2 = tuple(int(round(v)) for v in (new2 - np.array(E2[0])))
+    def shifted(m, sh): mm = Image.new('L', (W, HH)); mm.paste(Image.fromarray(m), sh); return np.asarray(mm) > 60
+    nb1, nb2 = shifted(m1, sh1), shifted(m2, sh2)
+    c = Canvas(out); c.boats = []
     for i, ((dx, dy), col) in enumerate(FAN):
-        tip = np.array([O[0] + dx * k, O[1] + dy * k * vy])
-        if i in (7, 9):   # stop at the boat's hull so the boat sits on the tip
-            bm = boat2 if i == 7 else boat1
-            for t in np.linspace(0, 1, 200):
-                p = np.array(O) + (tip - np.array(O)) * t
-                if bm[int(p[1]), int(p[0])]: tip = p + (tip - np.array(O)) / np.linalg.norm(tip - np.array(O)) * 6; break
+        tip = np.array(O) + tipv[i]
+        if i in (7, 9):
+            bm = nb2 if i == 7 else nb1; far = np.array(O) + unit(i) * 420
+            for t in np.linspace(0, 1, 840):
+                p = np.array(O) + (far - np.array(O)) * t
+                if bm[int(p[1]), int(p[0])]: tip = p + unit(i) * 3; break
         tip = tuple(tip); col2 = tuple(int(v * 0.86) for v in col)
         c.td.line([c.P(O), c.P(tip)], fill=(40, 40, 45, 190), width=int(4.4 * SS))
         c.td.line([c.P(O), c.P(tip)], fill=col2 + (255,), width=int(2.8 * SS))
         c.head(tip, O, col2, 14)
     c.dot(O, 3.4, (250, 250, 250), glow=False)
     out = c.render()
-    m = Image.fromarray(((boats) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(1.5))
-    out.paste(src, (0, 0), m)   # the two toy boats from the photo, on top of the tips
+    for m, sh in ((m1, sh1), (m2, sh2)):   # boats on top; the head that touches each hull stays visible at its edge
+        layer = Image.new('RGB', (W, HH)); layer.paste(src, sh); mm = Image.new('L', (W, HH)); mm.paste(Image.fromarray(m), sh)
+        out.paste(layer, (0, 0), mm)
     save(out, 3)
 
 def p05():
@@ -212,15 +246,30 @@ def p06():
     save(c.render(), 6)
 
 def p07():
-    """B050 second half: v2 panel kept (fresh-confirmed); only the stray white line across the plane removed"""
-    a = np.asarray(Image.open(os.path.join(V2, 'p07.jpg')).convert('RGB')).astype(int)
-    for y in (358, 359, 360, 361):
-        for x in range(340, 940):
-            if 620 <= x <= 660: continue
-            r, g, b = a[y, x]
-            ref = (a[y - 4, x] + a[y + 4, x]) / 2
-            if 80 <= r <= 150 and g - r > 35 and a[y, x].sum() > ref.sum() + 40: a[y, x] = ref
-    save(Image.fromarray(a.clip(0, 255).astype('uint8')), 7)
+    """B050 'That third number lifted some arrows above the plane and sent others below it.' (v3 r2: redrawn from the
+    SAME 13-arrow fan so the count cannot drift): low side-on view, translucent teal plane through the shared origin,
+    each arrow lifted (+) or dropped (-) by its speed number, dotted drop-line from every tip to the plane"""
+    bg = void_bg(); c = new_canvas(bg)
+    C, el, az, sc = (640, 380), 12, 18, 1.55
+    pl = [np.array(p) for p in ((-340, -260, 0), (340, -260, 0), (340, 260, 0), (-340, 260, 0))]
+    c.ud.polygon([c.P(project(p, C, el, az, sc)) for p in pl], fill=(60, 150, 150, 70), outline=(110, 200, 200, 150))
+    for gx in np.linspace(-1, 1, 15):
+        c.ud.line([c.P(project(np.array([340 * gx, -260, 0]), C, el, az, sc)), c.P(project(np.array([340 * gx, 260, 0]), C, el, az, sc))], fill=(120, 210, 210, 45), width=SS)
+    o = project(np.array([0, 0, 0]), C, el, az, sc)
+    V = fan3d(lift=1.25)
+    for v, ((_, _), col) in zip(V, FAN):
+        t = project(v, C, el, az, sc); f = project(np.array([v[0], v[1], 0]), C, el, az, sc)
+        n = 12
+        for k in range(n):
+            t0, t1 = k / n, (k + 0.45) / n
+            c.line((t[0] + (f[0] - t[0]) * t0, t[1] + (f[1] - t[1]) * t0), (t[0] + (f[0] - t[0]) * t1, t[1] + (f[1] - t[1]) * t1), (215, 220, 230), 1.1, 0.55)
+    for v, ((_, _), col) in zip(V, FAN):
+        c.arrow(o, project(v, C, el, az, sc), col, 2.6, 15)
+    top = project(np.array([0, 0, 230]), C, el, az, sc); bot = project(np.array([0, 0, -200]), C, el, az, sc)
+    c.line(bot, top, (200, 205, 215), 1.3, 0.45)
+    c.text((top[0] + 10, top[1] - 4), 'speed', 21, (220, 225, 235), 0.85)
+    c.dot(o, 3.4, (245, 245, 250))
+    save(c.render(), 7)
 
 def boats_at_tips(c, tips, lib, width=64):
     order = [0, 1, 2, 3, 4, 5, 6, 7, 2, 4, 1, 6, 3]       # 8 kinds; repeats are mirrored and sized differently

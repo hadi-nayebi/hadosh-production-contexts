@@ -28,7 +28,7 @@
    "panel": 2,
    "beat": "B079.2",
    "img": "p02.jpg",
-   "src": "media-generation-u08-n02-v1-0-41d0b78f-a489-4ef5-a418-a8abfab3d3a5.webp",
+   "src": "media-generation-u08-n02b-v1-0-addd6a9b-ac6f-42c7-b1ca-3df6f1181932.webp",
    "visual": "new",
    "balloons": [
     "Together, they shape a ball. Not an ordinary ball: a hypersphere."
@@ -37,9 +37,9 @@
    "balloon_boxes": [
     {
      "box": [
-      0.73,
+      0.02,
       0.03,
-      0.982,
+      0.271,
       0.247
      ],
      "words": 11
@@ -51,7 +51,7 @@
    "panel": 3,
    "beat": "B079.3",
    "img": "p03.jpg",
-   "src": "media-generation-u08-n03-v1-0-9ec242d0-f27e-4cee-8fe3-676f25ce09ed.webp",
+   "src": "media-generation-u08-n03b-v1-0-2b87bcc2-b81f-469a-a92b-8a1f43dd11e8.webp",
    "visual": "new",
    "balloons": [
     "Remember giving every word one number?",
@@ -61,30 +61,30 @@
    "balloon_boxes": [
     {
      "box": [
-      0.512,
+      0.59,
       0.03,
-      0.886,
+      0.964,
       0.202
      ],
      "words": 6
     },
     {
      "box": [
-      0.395,
-      0.71,
-      0.833,
-      0.945
+      0.246,
+      0.571,
+      0.574,
+      0.932
      ],
      "words": 19
     }
    ],
-   "area": 0.168
+   "area": 0.183
   },
   {
    "panel": 4,
    "beat": "B079.3",
    "img": "p04.jpg",
-   "src": "media-generation-u08-n04-v1-0-3e6a977c-637f-456a-9ec0-eb19570365c6.webp",
+   "src": "media-generation-u08-n04b-v1-0-8566d021-347d-4c4f-90d3-88fb0e166065.webp",
    "visual": "new",
    "balloons": [
     "Each number is its own direction, and almost all of them are perpendicular."
@@ -95,13 +95,13 @@
      "box": [
       0.02,
       0.03,
-      0.425,
-      0.241
+      0.444,
+      0.202
      ],
      "words": 13
     }
    ],
-   "area": 0.086
+   "area": 0.073
   },
   {
    "panel": 5,
@@ -142,22 +142,22 @@
      "box": [
       0.02,
       0.03,
-      0.278,
-      0.287
+      0.242,
+      0.377
      ],
      "words": 12
     },
     {
      "box": [
       0.02,
-      0.73,
-      0.279,
-      0.988
+      0.405,
+      0.232,
+      0.766
      ],
      "words": 15
     }
    ],
-   "area": 0.133
+   "area": 0.154
   },
   {
    "panel": 7,
@@ -175,22 +175,22 @@
      "box": [
       0.02,
       0.03,
-      0.42,
-      0.185
+      0.395,
+      0.202
      ],
      "words": 13
     },
     {
      "box": [
-      0.436,
+      0.41,
       0.03,
-      0.855,
-      0.128
+      0.803,
+      0.139
      ],
      "words": 7
     }
    ],
-   "area": 0.103
+   "area": 0.108
   },
   {
    "panel": 8,
@@ -207,13 +207,13 @@
      "box": [
       0.02,
       0.03,
-      0.456,
-      0.185
+      0.429,
+      0.202
      ],
      "words": 8
     }
    ],
-   "area": 0.068
+   "area": 0.071
   },
   {
    "panel": 9,
@@ -233,23 +233,22 @@
      "box": [
       0.02,
       0.03,
-      0.434,
-      0.185
+      0.408,
+      0.202
      ],
      "words": 9
     }
    ],
-   "area": 0.064
+   "area": 0.067
   },
   {
    "panel": 10,
    "beat": "B080.1",
    "img": "p10.jpg",
-   "src": "media-generation-u08-n10b-v1-0-115a6261-f7ea-43b7-95c1-733b0e3e4bce.webp",
+   "src": "media-generation-u08-n10d-v1-0-86fa208c-a7e1-463c-8c82-6273bf6824cc.webp",
    "visual": "new",
    "balloons": [
-    "Far across the sphere, brother to sister.",
-    "Somewhere else, king to queen."
+    "Far across the sphere, brother to sister. Somewhere else, king to queen."
    ],
    "tags": [
     "man → woman",
@@ -261,22 +260,13 @@
      "box": [
       0.02,
       0.03,
-      0.428,
-      0.185
+      0.232,
+      0.293
      ],
-     "words": 7
-    },
-    {
-     "box": [
-      0.445,
-      0.03,
-      0.828,
-      0.128
-     ],
-     "words": 5
+     "words": 12
     }
    ],
-   "area": 0.101
+   "area": 0.056
   },
   {
    "panel": 11,
@@ -330,22 +320,22 @@
      "box": [
       0.02,
       0.03,
-      0.32,
-      0.128
+      0.301,
+      0.139
      ],
      "words": 4
     },
     {
      "box": [
-      0.336,
+      0.316,
       0.03,
-      0.767,
-      0.185
+      0.72,
+      0.202
      ],
      "words": 10
     }
    ],
-   "area": 0.096
+   "area": 0.1
   },
   {
    "panel": 13,
@@ -382,9 +372,9 @@
     {
      "box": [
       0.465,
-      0.738,
+      0.752,
       0.893,
-      0.911
+      0.924
      ],
      "words": 9
     }

@@ -22,16 +22,40 @@
    "moves": "NEW VISUAL (not yet in film; staging still holds the arrow flower over the tray, then black at 315.0 s). Hinge-in continuing Unit 4 P18's camera move from ChatGPT's cut 300.8→305.8 s: the camera has travelled along the table to the small cream retro computer and pushes into it; the dark screen fills the frame, one small glowing dot in its middle, zoom streaks at the edges; next the screen swallows the frame and Unit 5 opens in the dark space.",
    "keepout": [
     [
-     0.36,
-     0.44,
-     0.52,
-     0.66
+     0.4,
+     0.5,
+     0.47,
+     0.62
     ],
     [
      0.76,
      0.66,
      0.86,
      0.95
+    ],
+    [
+     0,
+     0,
+     1,
+     0.283
+    ],
+    [
+     0,
+     0,
+     0.188,
+     1
+    ],
+    [
+     0,
+     0.782,
+     1,
+     1
+    ],
+    [
+     0.74,
+     0,
+     1,
+     1
     ]
    ],
    "img": "p01.jpg",
@@ -40,7 +64,7 @@
    "words": 12,
    "visual": "new",
    "sens_thr": 40,
-   "keepout_note": "v3 hinge: keep the screen dot and knobs clear; content mask (thr 40) + 6 px clearance does the rest",
+   "keepout_note": "v3 hinge r2 (fresh_check_v4: test boxes 3 px from the inner screen bezel): balloons confined to the screen interior with ≥8 px margin from the bezel; dot + knobs kept clear",
    "free_order": false,
    "source_comic": "media-generation-u05-p01-hinge-v3-0-c1c35e74-a9d9-4144-901b-0f8b4fa25a89.webp",
    "proposed": "Build the cut's push-in in JSON: continue Unit 4's table move into the computer screen, the screen's dot becomes the dark void Unit 5 opens in.",

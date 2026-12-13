@@ -1,6 +1,6 @@
 {
  "unit": "unit-05",
- "version": "v3-draft",
+ "version": "v3",
  "items": [
   {
    "id": "frames",
@@ -42,7 +42,7 @@
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
    "done": 0.96,
-   "evidence": "13/13 picture panels comic-restyled from their own frame (P14/P26/P27 template T; P16/P18/P19/P20 line-art template L after T filled the wireframe boats twice; P10-P13 reuse P14, P17 = P16, P1 = Unit 4 P10 comic; every prompt in PROMPTS.md before its call, 5 rejected calls logged); fresh-check fix: ink kept only on the frame's own objects, background = the frame's soft haze/glow (no invented discs, bands, rectangles); black cards / empty void (12 panels) have nothing to draw (soft pass of own frame); P1 (Unit 4 comic) reads near-photographic; v2: 17 NEW VISUAL panels generated with prompts recorded first; 4 rejected+redone (M04 thick symmetric fan, M09 identical hulls, M17 reversed, M24 stray word)"
+   "evidence": "v3: 18 NEW VISUAL panels in the established style — 13 redrawn by code from our own film elements (make_v3.py: canonical 13-arrow fan sampled from our B056 frame, wireframe boats cut from our B053.1/B054 frames), P1 hinge generated from the cut's 304.6 s frame in Unit 4 P18's comic style (prompt logged first in PROMPTS.md); frame panels comic-restyled from their own frames (v1/v2)"
   },
   {
    "id": "visuals",
@@ -73,16 +73,22 @@
    "evidence": "Hadi's last 1%"
   }
  ],
- "eta_final_est": "v2 after Hadi's stamp (est.)",
- "cover_note": "Transcript LOCKED 22:25 \u00b7 frames = our staging player \u00b7 17 NEW VISUALS (film still lacks them) \u00b7 80% gate = actual visuals",
+ "eta_final_est": "v4 after Hadi's stamp of the visual layer (est.)",
+ "cover_note": "Transcript LOCKED 22:25 · frames = our staging player · 18 NEW VISUALS incl. the Unit 4 hinge push-in (film still lacks them) · 80% gate = fresh-check CONFIRMED visuals",
  "left": [
-  "REDO 10 OFF panels per fresh_check_v3.md: P14 shafts must all run back to the far origin (arrowheads at tips); P13 one arrow set, ring at the old crossing; P6 speed axis truly perpendicular, no green halo; P17 tips all point right, one local origin, shafts arrive near-parallel; P3/P5/P8/P9 lock 13 arrows with boats at tips, P5 shared origin + turn to 3D, P9 axis lines; P24 kindness -ness glow; P25 many kinds of boats; remove P7 stray line",
-  "Balloon clearance: 8 panels touch drawn content (occupancy misses faint lines) \u2014 raise sensitivity, re-place",
-  "Hadi: stamp the visual layer or give feedback (80% checkpoint, actual-visuals rule 00:23)",
+  "Hadi: stamp the Unit 5 visual layer or give feedback (80% checkpoint)",
   "Audio: locked takes for 9 beats (row 9946), incl. the two new B055 sentences; then re-time every panel from the new takes",
-  "Film must catch up with the 17 NEW VISUAL panels (B049/B051/B053 pictures, B050 speed axis, B049.1 lift, pull-back reveal, side view, local-origin curves, boatness tag/notes): staging build rows",
+  "Film must catch up with the 18 NEW VISUAL panels (hinge push-in into the computer, B049/B051/B053 pictures, B050 speed axis, B049.1 lift, pull-back reveal, side view, local-origin curves, boatness tag/notes): staging build rows",
   "Noema cross-check of this PDF",
   "Re-render with LAYER-B055-4 (e27f304) in the measurement copy",
+  "Small: P19 balloon exactly at the 6 px limit; P17 faint seam x≈495; P10–P12 / P26–P27 pull-back barely visible between frames; caption overlap on a few pages",
   "Hadi's last 1%"
+ ],
+ "changes": [
+  "P1 now opens on the Unit 4 hinge: camera push-in on the cream retro computer (cut 300.8–305.8 s), NEW VISUAL; old held-flower frame superseded",
+  "13 OFF/flawed panels redrawn by code from our own film elements (P3 P5 P6 P7 P8 P9 P13 P14 P17 P22 P23 P24 P25): one 13-arrow fan, one origin, boats at tips, shafts back to the far origin, perpendicular speed axis, no halo, -ness glow, many boat kinds",
+  "P3 round 2: tray floor re-laid clean, boats re-placed on their tips; P7 round 2: redrawn from the same 13-arrow fan (was 11)",
+  "visual_gate.py: a panel OFF/MISSING/unconfirmed in the latest fresh check counts as no visual (cap 79); planted bad-case test",
+  "Balloon clearance: ≥6 px from any drawn content using each panel's own sensitive edge mask; all balloons re-placed"
  ]
 }

@@ -137,10 +137,10 @@
    "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B068. The map tilts back (pitch 68°, yaw 17°, home_space.py local_geometry) into a see-through floor and a third axis rises straight up from the centre (mirrors the speed rise, B038), word 'material'. Film today (445.0-447.6 s): flat map, no tilt, no third axis.",
    "keepout": [
     [
-     0.1,
-     0.04,
-     0.9,
-     0.92
+     0.28,
+     0.12,
+     0.8,
+     0.62
     ]
    ],
    "img": "p05.jpg"
@@ -193,10 +193,10 @@
    "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B068.1. The homes lift to their material height (wood +1 / brick 0 / stone -1 tier × 128 px): the cabin rises, the cottage drops, a white double arrow between them shows the split. Film today (none): no B068.1 slot on staging.",
    "keepout": [
     [
-     0.1,
-     0.04,
-     0.9,
-     0.92
+     0.05,
+     0.25,
+     0.78,
+     0.8
     ]
    ],
    "img": "p07.jpg"
@@ -221,10 +221,10 @@
    "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): Same-material homes point together: three faint tinted planes (wood / brick / stone), 13 arrows at the local origin grouped by material (13-arrow rule). Film today (none): no slot.",
    "keepout": [
     [
-     0.1,
-     0.04,
-     0.9,
-     0.92
+     0.28,
+     0.22,
+     0.95,
+     0.78
     ]
    ],
    "img": "p08.jpg"
@@ -249,10 +249,28 @@
    "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B071. Camera pulls back to the shared origin (our B064 framing): the 13 home shafts draw together into the one thick house arrow (faint dashed in-between copies show the converge). Film today (448.7-454.7 s): black + caption only.",
    "keepout": [
     [
-     0.03,
-     0.02,
+     0.13,
+     0.08,
+     0.38,
+     0.42
+    ],
+    [
+     0.2,
+     0.5,
+     0.84,
+     0.76
+    ],
+    [
+     0.74,
+     0.25,
      0.98,
-     0.78
+     0.35
+    ],
+    [
+     0.67,
+     0.8,
+     0.87,
+     0.89
     ]
    ],
    "img": "p09.jpg"
@@ -305,10 +323,28 @@
    "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B076 s2. Each material leaves a small step off the house tip; copies slide back to the common origin (like the B063 step copy) and land as short wood / brick / stone directions. Film today (void): ",
    "keepout": [
     [
-     0.03,
-     0.02,
+     0.13,
+     0.08,
+     0.38,
+     0.42
+    ],
+    [
+     0.2,
+     0.5,
+     0.84,
+     0.76
+    ],
+    [
+     0.74,
+     0.25,
      0.98,
-     0.78
+     0.35
+    ],
+    [
+     0.67,
+     0.8,
+     0.87,
+     0.89
     ]
    ],
    "img": "p11.jpg"
@@ -335,10 +371,28 @@
    "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B073 s1-2, composed on our B064 frame (unit-06 p19_film.jpg): the boat bundle stays in view nearly flat to the right; the houseboat's small dashed step brightens (soft glow both ends, small arrowhead) pointing up toward house. No re-zoom into boat space (Hadi 00:21 flip). Film today (462.4-469.2 s): void at B073's old slot.",
    "keepout": [
     [
-     0.03,
-     0.02,
+     0.13,
+     0.08,
+     0.38,
+     0.42
+    ],
+    [
+     0.2,
+     0.5,
+     0.84,
+     0.76
+    ],
+    [
+     0.74,
+     0.25,
      0.98,
-     0.78
+     0.35
+    ],
+    [
+     0.67,
+     0.8,
+     0.87,
+     0.89
     ]
    ],
    "img": "p12.jpg"
@@ -363,10 +417,28 @@
    "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B073 s3. Three more small dashed steps branch from the bundle's tips: cutter → 'patrol' (blue, up), 'sport' (pink, down), 'transport' (green). Film today (void): ",
    "keepout": [
     [
-     0.03,
-     0.02,
+     0.13,
+     0.08,
+     0.38,
+     0.42
+    ],
+    [
+     0.2,
+     0.5,
+     0.84,
+     0.76
+    ],
+    [
+     0.74,
+     0.25,
      0.98,
-     0.78
+     0.35
+    ],
+    [
+     0.67,
+     0.8,
+     0.87,
+     0.89
     ]
    ],
    "img": "p13.jpg"
@@ -391,10 +463,28 @@
    "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B075.1. Soft haze gathers each purpose group of tips (patrol / home / sport / transport, purpose_return.py groups): inside one category, small steps sort things into kinds. Film today (479.8-485.3 s): void.",
    "keepout": [
     [
-     0.03,
-     0.02,
+     0.13,
+     0.08,
+     0.38,
+     0.42
+    ],
+    [
+     0.2,
+     0.5,
+     0.84,
+     0.76
+    ],
+    [
+     0.74,
+     0.25,
      0.98,
-     0.78
+     0.35
+    ],
+    [
+     0.67,
+     0.8,
+     0.87,
+     0.89
     ]
    ],
    "img": "p14.jpg"
@@ -419,10 +509,28 @@
    "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B072. Both clusters in one shot: the house arrow with its material steps and the boat bundle with its purpose steps; dashed traces run back to the one glowing origin, which brightens. Film today (454.7-462.4 s): only 'house'/'boatness' labels on black.",
    "keepout": [
     [
-     0.03,
-     0.02,
+     0.13,
+     0.08,
+     0.38,
+     0.42
+    ],
+    [
+     0.2,
+     0.5,
+     0.84,
+     0.76
+    ],
+    [
+     0.74,
+     0.25,
      0.98,
-     0.78
+     0.35
+    ],
+    [
+     0.67,
+     0.8,
+     0.87,
+     0.89
     ]
    ],
    "img": "p15.jpg"
@@ -447,10 +555,10 @@
    "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B078. Camera re-frames on the origin as a 13-direction star; 'size', 'age', 'speed' arrive with a glow, each its own direction (13 labelled: boat, house, floor area, age, size, speed, wood, brick, stone, patrol, sport, transport, home). Film today (498.6-504.9 s): void.",
    "keepout": [
     [
-     0.1,
-     0.1,
-     0.9,
-     0.99
+     0.292,
+     0.347,
+     0.725,
+     0.899
     ]
    ],
    "img": "p16.jpg"
@@ -477,10 +585,10 @@
    "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B081 s1-2. Directions start to regroup: wood and stone swing together (dashed ghosts where they were) inside a green haze, word 'nature'. Film today (525.1-530.9 s): void.",
    "keepout": [
     [
-     0.1,
-     0.1,
-     0.9,
-     0.99
+     0.205,
+     0.347,
+     0.725,
+     0.899
     ]
    ],
    "img": "p17.jpg"
@@ -507,10 +615,10 @@
    "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B081 s3-4. Boat / house / brick gather under 'things people make'; size / age / speed under 'how we describe'. Film today (void): ",
    "keepout": [
     [
-     0.1,
-     0.1,
-     0.9,
-     0.99
+     0.205,
+     0.354,
+     0.815,
+     0.939
     ]
    ],
    "img": "p18.jpg"
@@ -537,10 +645,10 @@
    "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B082. Patrol / sport / transport gather under 'things people do': four families. Film today (530.9-536.5 s): void.",
    "keepout": [
     [
-     0.1,
-     0.1,
-     0.9,
-     0.99
+     0.205,
+     0.354,
+     0.815,
+     0.949
     ]
    ],
    "img": "p19.jpg"
@@ -567,10 +675,10 @@
    "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B079. Family words fade; the 13 labelled directions hold as our concept space, with many faint ghost arrows between them: room for many more (the sphere opens next unit). Film today (504.9-512.2 s): void.",
    "keepout": [
     [
-     0.1,
-     0.1,
-     0.9,
-     0.99
+     0.292,
+     0.376,
+     0.719,
+     0.896
     ]
    ],
    "img": "p20.jpg"

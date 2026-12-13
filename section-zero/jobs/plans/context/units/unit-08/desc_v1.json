@@ -1,0 +1,425 @@
+{
+ "version": "v1",
+ "clock": "unit clock, estimated from syllables (no audio yet)",
+ "panels": [
+  {
+   "panel": 1,
+   "beat": "B079.1",
+   "balloons": [
+    "Now add every concept we know, each with a direction of its own."
+   ],
+   "balloon_text": [
+    "Now add every concept we know, each with a direction of its own."
+   ],
+   "t0": 0.0,
+   "t1": 3.5,
+   "frame_t": 1.8,
+   "img": "p01.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): From the regrouped concept-space fan (Unit 7 end), dozens of new thin arrows sprout from the common origin in every direction, newest faintest, one after another.",
+   "src": "units/unit-08/TRANSCRIPT_LOCKED.md:34",
+   "note": ""
+  },
+  {
+   "panel": 2,
+   "beat": "B079.2",
+   "balloons": [
+    "Together, they shape a ball. Not an ordinary ball: a hypersphere."
+   ],
+   "balloon_text": [
+    "Together, they shape a ball. Not an ordinary ball: a hypersphere."
+   ],
+   "t0": 4.1,
+   "t1": 7.7,
+   "frame_t": 5.9,
+   "img": "p02.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): The arrows settle to one length; their ends outline a faint shimmering shell: the hypersphere.",
+   "src": "units/unit-08/TRANSCRIPT_LOCKED.md:35",
+   "note": ""
+  },
+  {
+   "panel": 3,
+   "beat": "B079.3",
+   "balloons": [
+    "Remember giving every word one number?",
+    "Language models like GPT, the model behind ChatGPT, give every word, or piece of a word, about twelve thousand."
+   ],
+   "balloon_text": [
+    "Remember giving every word one number?",
+    "Language models like GPT, the model behind ChatGPT, give every word, or piece of a word, about twelve thousand."
+   ],
+   "t0": 8.3,
+   "t1": 21.0,
+   "frame_t": 14.7,
+   "img": "p03.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Sphere turns slowly on the right; on the left a tall column of number slots climbs out of view (~12,000 numbers per word); a counter idea, no digits drawn.",
+   "src": "units/unit-08/TRANSCRIPT_LOCKED.md:36",
+   "note": ""
+  },
+  {
+   "panel": 4,
+   "beat": "B079.3",
+   "balloons": [
+    "Each number is its own direction, and almost all of them are perpendicular."
+   ],
+   "balloon_text": [
+    "Each number is its own direction, and almost all of them are perpendicular."
+   ],
+   "t0": 8.3,
+   "t1": 21.0,
+   "frame_t": 14.7,
+   "img": "p04.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Close on the origin: a few axes flash at clean right angles, square ticks at the corners, more axes fading out of sight.",
+   "src": "units/unit-08/TRANSCRIPT_LOCKED.md:36",
+   "note": ""
+  },
+  {
+   "panel": 5,
+   "beat": "B079.4",
+   "balloons": [
+    "From out here, each arrow shows up as a single point, where it reaches the surface."
+   ],
+   "balloon_text": [
+    "From out here, each arrow shows up as a single point, where it reaches the surface."
+   ],
+   "t0": 21.6,
+   "t1": 25.3,
+   "frame_t": 23.5,
+   "img": "p05.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Stems shrink away: from outside only a point remains where each arrow meets the surface; thousands of coloured points on the shell.",
+   "src": "units/unit-08/TRANSCRIPT_LOCKED.md:37",
+   "note": ""
+  },
+  {
+   "panel": 6,
+   "beat": "B079.5",
+   "balloons": [
+    "But every arrow is a whole path through those twelve thousand dimensions.",
+    "Where it begins, and the local maps it passes through on the way, stay hidden."
+   ],
+   "balloon_text": [
+    "But every arrow is a whole path through those twelve thousand dimensions.",
+    "Where it begins, and the local maps it passes through on the way, stay hidden."
+   ],
+   "t0": 25.9,
+   "t1": 33.2,
+   "frame_t": 29.6,
+   "img": "p06.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): One point glows; a single faint path runs inward and fades before the middle, two faint local-map patches along it, then the inside goes dark again (tease only; no origin, no other paths).",
+   "src": "units/unit-08/TRANSCRIPT_LOCKED.md:38",
+   "note": ""
+  },
+  {
+   "panel": 7,
+   "beat": "B079.6",
+   "balloons": [
+    "Seeing inside takes a new way of looking, and we'll build it later.",
+    "For now, let's stay on the surface."
+   ],
+   "balloon_text": [
+    "Seeing inside takes a new way of looking, and we'll build it later.",
+    "For now, let's stay on the surface."
+   ],
+   "t0": 33.8,
+   "t1": 38.7,
+   "frame_t": 36.2,
+   "img": "p07.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Hold, then the camera turns and glides down toward the dotted surface; the curved horizon fills the lower frame.",
+   "src": "units/unit-08/TRANSCRIPT_LOCKED.md:39",
+   "note": ""
+  },
+  {
+   "panel": 8,
+   "beat": "B080",
+   "balloons": [
+    "Some neighborhoods up here, we can already read."
+   ],
+   "balloon_text": [
+    "Some neighborhoods up here, we can already read."
+   ],
+   "t0": 39.3,
+   "t1": 41.6,
+   "frame_t": 40.5,
+   "img": "p08.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Low over the surface: in three far-apart places points resolve into small flat local maps, lit like towns at night.",
+   "src": "units/unit-08/TRANSCRIPT_LOCKED.md:40",
+   "note": ""
+  },
+  {
+   "panel": 9,
+   "beat": "B080.1",
+   "balloons": [
+    "In one, a small step takes man to woman."
+   ],
+   "balloon_text": [
+    "In one, a small step takes man to woman."
+   ],
+   "t0": 42.2,
+   "t1": 47.7,
+   "frame_t": 45.0,
+   "img": "p09.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Fly in to one map: two short arrows, tags man and woman; the short white step between their tips lights as it is named.",
+   "src": "units/unit-08/TRANSCRIPT_LOCKED.md:41",
+   "note": ""
+  },
+  {
+   "panel": 10,
+   "beat": "B080.1",
+   "balloons": [
+    "Far across the sphere, brother to sister. Somewhere else, king to queen."
+   ],
+   "balloon_text": [
+    "Far across the sphere, brother to sister. Somewhere else, king to queen."
+   ],
+   "t0": 42.2,
+   "t1": 47.7,
+   "frame_t": 45.0,
+   "img": "p10.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Rise and glide: far across the sphere a second map (brother → sister) and elsewhere a third (king → queen) light their steps as named; the first map stays visible far away.",
+   "src": "units/unit-08/TRANSCRIPT_LOCKED.md:41",
+   "note": ""
+  },
+  {
+   "panel": 11,
+   "beat": "B082.1",
+   "balloons": [
+    "Different places, the same step.",
+    "Each one points toward the idea of gender."
+   ],
+   "balloon_text": [
+    "Different places, the same step.",
+    "Each one points toward the idea of gender."
+   ],
+   "t0": 48.3,
+   "t1": 52.1,
+   "frame_t": 50.2,
+   "img": "p11.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): The three white steps lift off their maps and slide into a parallel row, dotted trails back to where each came from.",
+   "src": "units/unit-08/TRANSCRIPT_LOCKED.md:42",
+   "note": ""
+  },
+  {
+   "panel": 12,
+   "beat": "B082.2",
+   "balloons": [
+    "Other steps repeat too.",
+    "Boat to boats, house to houses: one direction, toward plurality."
+   ],
+   "balloon_text": [
+    "Other steps repeat too.",
+    "Boat to boats, house to houses: one direction, toward plurality."
+   ],
+   "t0": 52.7,
+   "t1": 57.2,
+   "frame_t": 55.0,
+   "img": "p12.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Glide to the boat map and the house map (familiar from Units 5 and 7): the same orange step joins boat → boats and house → houses, parallel.",
+   "src": "units/unit-08/TRANSCRIPT_LOCKED.md:43",
+   "note": ""
+  },
+  {
+   "panel": 13,
+   "beat": "B082.4",
+   "balloons": [],
+   "balloon_text": [],
+   "t0": 57.76470588235294,
+   "t1": 59.76470588235294,
+   "frame_t": 58.8,
+   "img": "p13.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Silent: the camera rises off the surface; the sphere shrinks below.",
+   "src": "units/unit-08/TRANSCRIPT_LOCKED.md:44",
+   "note": ""
+  },
+  {
+   "panel": 14,
+   "beat": "B082.5",
+   "balloons": [
+    "Look back at a few of these concepts.",
+    "Up close, each seems to point its own way."
+   ],
+   "balloon_text": [
+    "Look back at a few of these concepts.",
+    "Up close, each seems to point its own way."
+   ],
+   "t0": 60.2,
+   "t1": 63.7,
+   "frame_t": 62.0,
+   "img": "p14.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): A handful of familiar arrows from one origin, scattered every which way, calm; sphere a faint ring behind.",
+   "src": "units/unit-08/TRANSCRIPT_LOCKED.md:45",
+   "note": ""
+  },
+  {
+   "panel": 15,
+   "beat": "B082.6",
+   "balloons": [
+    "But just like our boats, from far enough away, they've been leaning the same way all along."
+   ],
+   "balloon_text": [
+    "But just like our boats, from far enough away, they've been leaning the same way all along."
+   ],
+   "t0": 64.3,
+   "t1": 68.4,
+   "frame_t": 66.3,
+   "img": "p15.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Stillness; a faint ghost of the Unit 5 boat bundle (long nearly parallel arrows) recalls \"same way all along\".",
+   "src": "units/unit-08/TRANSCRIPT_LOCKED.md:46",
+   "note": ""
+  },
+  {
+   "panel": 16,
+   "beat": "B082.7",
+   "balloons": [],
+   "balloon_text": [],
+   "t0": 69.01176470588236,
+   "t1": 72.01176470588236,
+   "frame_t": 70.5,
+   "img": "p16.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Silent ~3 s: slow pullback into a higher view; from far the scattered arrows lean together along one long shared beam (surprise reveal).",
+   "src": "units/unit-08/TRANSCRIPT_LOCKED.md:47",
+   "note": ""
+  },
+  {
+   "panel": 17,
+   "beat": "B082.8",
+   "balloons": [
+    "What they share is English.",
+    "And English is only one language."
+   ],
+   "balloon_text": [
+    "What they share is English.",
+    "And English is only one language."
+   ],
+   "t0": 72.4,
+   "t1": 75.4,
+   "frame_t": 73.9,
+   "img": "p17.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Hold: the shared beam is tagged English; far out, faint other beams hint at other directions (other languages), never named; unit ends, Unit 9 opens at B083.",
+   "src": "units/unit-08/TRANSCRIPT_LOCKED.md:48",
+   "note": ""
+  }
+ ],
+ "beats": {
+  "B079.1": {
+   "text": "Now add every concept we know, each with a direction of its own.",
+   "t0": 0.0,
+   "t1": 3.5,
+   "syl": 18,
+   "line": 34
+  },
+  "B079.2": {
+   "text": "Together, they shape a ball. Not an ordinary ball: a hypersphere.",
+   "t0": 4.1,
+   "t1": 7.7,
+   "syl": 18,
+   "line": 35
+  },
+  "B079.3": {
+   "text": "Remember giving every word one number? Language models like GPT, the model behind ChatGPT, give every word, or piece of a word, about twelve thousand. Each number is its own direction, and almost all of them are perpendicular.",
+   "t0": 8.3,
+   "t1": 21.0,
+   "syl": 65,
+   "line": 36
+  },
+  "B079.4": {
+   "text": "From out here, each arrow shows up as a single point, where it reaches the surface.",
+   "t0": 21.6,
+   "t1": 25.3,
+   "syl": 19,
+   "line": 37
+  },
+  "B079.5": {
+   "text": "But every arrow is a whole path through those twelve thousand dimensions. Where it begins, and the local maps it passes through on the way, stay hidden.",
+   "t0": 25.9,
+   "t1": 33.2,
+   "syl": 37,
+   "line": 38
+  },
+  "B079.6": {
+   "text": "Seeing inside takes a new way of looking, and we'll build it later. For now, let's stay on the surface.",
+   "t0": 33.8,
+   "t1": 38.7,
+   "syl": 25,
+   "line": 39
+  },
+  "B080": {
+   "text": "Some neighborhoods up here, we can already read.",
+   "t0": 39.3,
+   "t1": 41.6,
+   "syl": 12,
+   "line": 40
+  },
+  "B080.1": {
+   "text": "In one, a small step takes man to woman. Far across the sphere, brother to sister. Somewhere else, king to queen.",
+   "t0": 42.2,
+   "t1": 47.7,
+   "syl": 28,
+   "line": 41
+  },
+  "B082.1": {
+   "text": "Different places, the same step. Each one points toward the idea of gender.",
+   "t0": 48.3,
+   "t1": 52.1,
+   "syl": 19,
+   "line": 42
+  },
+  "B082.2": {
+   "text": "Other steps repeat too. Boat to boats, house to houses: one direction, toward plurality.",
+   "t0": 52.7,
+   "t1": 57.2,
+   "syl": 23,
+   "line": 43
+  },
+  "B082.4": {
+   "text": "(silent)",
+   "t0": 57.76470588235294,
+   "t1": 59.76470588235294,
+   "syl": 0,
+   "line": 44
+  },
+  "B082.5": {
+   "text": "Look back at a few of these concepts. Up close, each seems to point its own way.",
+   "t0": 60.2,
+   "t1": 63.7,
+   "syl": 18,
+   "line": 45
+  },
+  "B082.6": {
+   "text": "But just like our boats, from far enough away, they've been leaning the same way all along.",
+   "t0": 64.3,
+   "t1": 68.4,
+   "syl": 21,
+   "line": 46
+  },
+  "B082.7": {
+   "text": "(silent, ~3 s)",
+   "t0": 69.01176470588236,
+   "t1": 72.01176470588236,
+   "syl": 0,
+   "line": 47
+  },
+  "B082.8": {
+   "text": "What they share is English. And English is only one language.",
+   "t0": 72.4,
+   "t1": 75.4,
+   "syl": 15,
+   "line": 48
+  }
+ }
+}

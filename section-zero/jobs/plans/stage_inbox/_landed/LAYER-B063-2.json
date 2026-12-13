@@ -8,9 +8,11 @@
  "assets": [],
  "base_commit": "fc7667ab073bb9ee4db8719af1dd4ca274e5026d",
  "queued": "1797143144924-LAYER-B063-2",
- "validator": "validator did not finish",
+ "validator": "re-run finished 2026-12-13 03:03 EST (row 11141): as landed validator CRASHED (ValueError label-void-house defined twice, b061-065 vs b072-075a) and b059-camera dangling ref = +1 error; after queued fix 1797149312773-VALIDATOR-STILL-3231-3254: SUMMARY 9 errors, 37 warnings, error list IDENTICAL to pre-change base (0 new; all 9 pre-existing: root final.json B051:1175/B056:1241 contiguity + alt-b051.json:6/alt-b052.json:6/alt-b053.json:18/alt-b055.json:6 variant fork/rejoin). Evidence plans/work/validator-still-3231-3254/validator-after.txt (crash), plans/work/validator-still-3231-3254/validator-base.txt, plans/work/validator-still-3231-3254/validator-after-fixed.txt",
  "json_write": true,
  "note": "queued on muse/sz-next via stage_writer; lands in its next batch",
  "entry_hash": "f71a963ff133",
- "at": "2026-12-13 01:25:45 EST"
+ "at": "2026-12-13 01:25:45 EST",
+ "still_390": "plans/work/validator-still-3231-3254/b063-label-390.png (390x220, film 416.9, boatness+houseboat labels rendering)",
+ "fix_11141": "duplicate label-void-boatness/label-void-house definitions removed from b061-065 (originals b072-075a.json:393/398 kept; corrected blob c59f263ec2d8b9f07ccb71a2f7412e18c17864b7 = exact pre-3254 base, vs landed 55469e3c42ec5683be7483570414545bcc0a024f), queued 1797149312773-VALIDATOR-STILL-3231-3254 spool!=base"
 }

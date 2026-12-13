@@ -233,7 +233,7 @@ def p15():   # B072 boats and houses trace back to one origin
     pc.glow(O, 30, (255, 236, 170), 170); pc.glow(O, 10, (255, 250, 230), 240)
     return pc.finish()
 # ---------------- concept space: 13 directions (B078, B081, B082, B079) ----------------
-OC = (640, 392)
+OC0 = (640, 392); OC = (640, 452); KS = 0.80   # PDF v1 fix: star scaled 0.80 and moved down 60 px so the balloons get a clear top band (never over the picture)
 D13 = {  # name: (colour, angle L0 deg, angle L1 deg, length)
  'boat': ((244, 214, 236), 12, 18, 245), 'house': (HCOL, 64, 40, 215), 'brick': (INK['brick'], 88, 62, 175),
  'wood': (INK['wood'], 114, 142, 190), 'stone': (INK['stone'], 158, 164, 200),
@@ -243,13 +243,13 @@ D13 = {  # name: (colour, angle L0 deg, angle L1 deg, length)
 FAM = [('nature', ['wood', 'stone'], (150, 200, 120), (262, 262)), ('things people make', ['boat', 'house', 'brick'], (240, 200, 120), (930, 178)),
        ('how we describe', ['size', 'age', 'speed'], (180, 170, 240), (400, 640)), ('things people do', ['patrol', 'sport', 'transport'], (110, 190, 230), (930, 640))]
 def tip(name, lay, k=1.0):
-    c, a0, a1, L = D13[name]; a = math.radians(a1 if lay else a0); return (OC[0] + math.cos(a) * L * k, OC[1] - math.sin(a) * L * k)
+    c, a0, a1, L = D13[name]; a = math.radians(a1 if lay else a0); return (OC[0] + math.cos(a) * L * k * KS, OC[1] - math.sin(a) * L * k * KS)
 def concept(n, moved=(), fams=(), new=(), ghosts=False, labels=True):
     pc = Pic(void(), n)
     if ghosts:
         rng = np.random.default_rng(79)
         for i in range(46):
-            a = rng.uniform(0, 2 * math.pi); L = rng.uniform(90, 230); t = (OC[0] + math.cos(a) * L, OC[1] - math.sin(a) * L * .8)
+            a = rng.uniform(0, 2 * math.pi); L = rng.uniform(90, 230) * KS; t = (OC[0] + math.cos(a) * L, OC[1] - math.sin(a) * L * .8)
             pc.arrow(OC, t, (120, 140, 160), 1.3, head=7, alpha=70, rim=False)
     for fname, mem, col, _ in FAM:
         if fname in fams: pc.halo([tip(m, True, .8) for m in mem], col, 34, 34)
@@ -265,7 +265,7 @@ def concept(n, moved=(), fams=(), new=(), ghosts=False, labels=True):
             t = tip(name, name in moved); a = math.atan2(-(t[1] - OC[1]), t[0] - OC[0])
             pc.text((t[0] + math.cos(a) * 46, t[1] - math.sin(a) * 26), name, 24, col=D13[name][0])
     for fname, mem, col, at in FAM:
-        if fname in fams: pc.text(at, fname, 30, col=col, font=F_B)
+        if fname in fams: pc.text((OC[0] + (at[0] - OC0[0]) * KS, OC[1] + (at[1] - OC0[1]) * KS), fname, 30, col=col, font=F_B)
     return pc.finish()
 ALL = list(D13)
 def p16(): return concept(16, new=('size', 'age', 'speed'))

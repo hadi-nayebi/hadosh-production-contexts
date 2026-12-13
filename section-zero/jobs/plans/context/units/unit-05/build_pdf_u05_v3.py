@@ -46,7 +46,14 @@ for k, it in enumerate(C['items']):
     d.text((cx + 80, cy + 6), f"{it['label']}  ({it['weight'] * it['done']:.0f}/{it['weight']})", font=fnt(44), fill=INK)
 y += math.ceil(len(C['items']) / 2) * 78 + 40
 d.rounded_rectangle([mar, y, W // 2 - 40, HH - 90], 24, outline=(150, 150, 150), width=4)
-d.text((mar + 40, y + 30), "What's left to 99%", font=fnt(48, True), fill=INK); yy = y + 100
+yy = y + 30
+if C.get('changes'):
+    d.text((mar + 40, yy), f"Changed in {ver}", font=fnt(48, True), fill=INK); yy += 70
+    for c in C['changes']:
+        for i, l in enumerate(textwrap.wrap(c, 88)): d.text((mar + 40, yy), ('• ' if i == 0 else '   ') + l, font=fnt(27), fill=(30, 90, 40)); yy += 34
+        yy += 6
+    yy += 20
+d.text((mar + 40, yy), "What's left to 99%", font=fnt(48, True), fill=INK); yy += 70
 for c in C['left']:
     for i, l in enumerate(textwrap.wrap(c, 80)): d.text((mar + 40, yy), ('• ' if i == 0 else '   ') + l, font=fnt(30), fill=(50, 50, 50)); yy += 38
     yy += 8

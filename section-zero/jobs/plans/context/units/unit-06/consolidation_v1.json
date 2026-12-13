@@ -20,8 +20,8 @@
    "id": "fresh_check",
    "label": "Panels vs frames: 0 content, 0 look issues",
    "weight": 14,
-   "done": 0.0,
-   "evidence": "fresh_check (different fresh worker): not run yet"
+   "done": 1.0,
+   "evidence": "fresh_check (different fresh worker): fresh_check_v1.md: v1 12/21 CONFIRMED; fixes rechecked v1b 3/9, v1c 1/6, v1d 1/5, v1e 5/5 -> 21/21 CONFIRMED (6 NEW VISUALS confirmed-new), 0 open content issues"
   },
   {
    "id": "description",
@@ -41,15 +41,15 @@
    "id": "comic",
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
-   "done": 1.0,
-   "evidence": "21/21 panels comic-restyled (template T) from their own frame or NEW VISUAL base; every word label / chip / slot strip restored pixel-exact from the panel's own picture (grade_v1_u06.py RESTORE); 14 generator calls, sources shared only where the film is static (s02, s10, s14, s18), each panel graded to its own frame"
+   "done": 0.76,
+   "evidence": "16/21 panels comic-restyled (template T) from their own frame or NEW VISUAL base; every word label / chip / slot strip restored pixel-exact from the panel's own picture (grade_v1_u06.py RESTORE); 14 generator calls; P01/P04/P12/P13/P19 fell back to the deterministic code cel pass of their own frame after generator ghosts failed fresh checks v1b/v1c (PROMPTS.md verdicts)"
   },
   {
    "id": "collage",
    "label": "Final pages as a real comic collage",
    "weight": 10,
-   "done": 0.7,
-   "evidence": "7 collage pages (big key panel + 2 small, big side alternates, full uncropped 16:9) = the storyboard; every comic image appears once (no 2x2 repeat); not yet fresh-checked"
+   "done": 0.9,
+   "evidence": "4 collage pages (big key panel + 2 small + a row, big side alternates, full uncropped 16:9) = the storyboard; all 21 panels; every comic image appears once (no 2x2 repeat); panel content fresh-checked 21/21; page layout self-checked (no fresh worker on page layout)"
   },
   {
    "id": "noema",
@@ -73,7 +73,7 @@
    "evidence": "Hadi's last 1%"
   }
  ],
- "raw": 75.0,
+ "raw": 87.3,
  "gate": "80% gate: 21/21 panels have an actual visual (15 staging frames + 6 NEW VISUALS); gate passed",
  "cap79": false,
  "eta_final_est": "v2 after Hadi's visual stamp (est.)",

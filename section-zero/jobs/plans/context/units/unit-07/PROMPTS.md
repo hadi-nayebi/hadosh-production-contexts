@@ -55,3 +55,14 @@ Per-panel PROPS strings are appended below before each call.
 > " Strict: copy every arrow, every small word and every leader line exactly as in the frame, same small word size; add no clouds or blobs; haze only as faint as in the frame."
 ## s12 (P12, B073 s1-2) — written before the call; input groundtruth/v1/nocap_p/p12.jpg (B064 frame of our film + code-brightened houseboat step)
 > PROPS = "a fan of thick arrows from one small glowing point at the lower left: a thick yellow arrow steeply up-right to the word 'house' at the top left; a bundle of long blue, yellow, white-pink, pink and green arrows nearly flat to the right; the word 'houseboat' at the right and 'boatness' at the lower right, each with a thin leader; a short bright white dashed step with a small arrowhead from the white-pink arrow tip up to the yellow arrow tip, with a small soft glow at both ends" + Strict suffix (v1b).
+## Film panels — PROPS written 08:05 UTC after viewing frames 13068/13167/13452 (staging nocap scratch, make_nocap_tree.sh), before the calls. Input groundtruth/v1/nocap_p/pNN.jpg, prompt = T with PROPS + Strict suffix (v1b).
+## s01 (P01, B066 s1)
+> PROPS = "a small timber log-cabin ceramic at the left with the small text 'timber cabin / 48 sq m, 75 yr' under it; a stone manor ceramic at the top centre with the small text 'stone manor / 284 sq m, 135 yr' under it; between them a fan of about thirteen thin cream arrows radiating from one small point"
+## s02 (P02, B066 s2)
+> PROPS = s01 props plus "a thin grey vertical axis line labelled 'age' above the fan and a thin grey horizontal axis line labelled 'floor area' to its right"
+## s06 (P06, B068 s1-2)
+> PROPS = "a fan of thin arrows from one small point with thin grey axis lines labelled 'age' (up) and 'floor area' (right); the arrows coloured by material: pale teal arrows, pink arrows and tan arrows, with the small coloured words 'stone', 'brick' and 'wood' at their tips; a small dark rounded square chip with a '?' at the upper left of the 'age' label"
+## Retries v1c (08:15 UTC, written before the calls): s16–s20 regenerated because their bases changed: the star was scaled 0.80 and moved down 60 px (newvis_u07.py OC/KS), so the balloons get a clear top band. Same PROPS as s16–s20 above + the Strict suffix.
+> v1c wording change: 'at the picture centre' -> 'in the lower middle of the picture' (the star moved down).
+## Retry v1d (08:30 UTC, written before the calls): s16 and s20 v1c aligned badly (align 0.38 / 0.30; doubled smeared arrows after regrade). Same v1c prompt + suffix: " Do not shift, rotate or redraw the star: trace it in place, one outline per arrow."
+> P16 result: v1d still doubled every arrow (align 0.28). P16 ships as the code-built NEW VISUAL base without the comic restyle (panel_plan '16': 'code'); comic counted 19/20.

@@ -9,8 +9,10 @@ H = os.path.dirname(os.path.abspath(__file__))
 P = json.load(open(os.path.join(H, 'panels_v1.json'))); CL = json.load(open(os.path.join(H, 'clock_v1.json')))
 NEWV = set(json.load(open(os.path.join(H, 'newvis_panels_v1.json'))))
 K_MAP = [(0.05, 0.08, 0.86, 0.66)]                        # homes map: props + labels left, fan, axis words (B066/B067)
-K_MAP3 = [(0.10, 0.04, 0.90, 0.92)]                       # tilted 3D homes map (B068/B068.1)
-K_O = [(0.03, 0.02, 0.98, 0.78)]                          # origin view from our B064 frame: house arrow+label, bundle, houseboat/boatness
+K_MAP3 = [(0.05, 0.25, 0.78, 0.80)]                       # tilted 3D homes map (B068/B068.1)
+K_MAP3S = [(0.28, 0.12, 0.80, 0.62)]                      # P5 only: tilted floor + rising axis (compact)
+K_TIER = [(0.28, 0.22, 0.95, 0.78)]                       # P8: three material planes + labels at right
+K_O = [(0.13, 0.08, 0.38, 0.42), (0.20, 0.50, 0.84, 0.76), (0.74, 0.25, 0.98, 0.35), (0.67, 0.80, 0.87, 0.89)]   # our B064 frame: house arrow+label (+tip arrows), bundle + steps, houseboat, boatness
 K_TIP = [(0.30, 0.10, 0.80, 1.0)]
 K_C = [(0.10, 0.10, 0.90, 0.99)]                          # 13-direction star with family words
 NV = 'NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): '
@@ -26,13 +28,13 @@ MOVES = {
  4: (NV + "Held on the pair; the film's own '?' chip (b059-slot-question) pops beside 'age' on \"apart\". Nothing moves to answer yet. " +
      FT('440.0 s') + "the '?' chip is already in b066-071 at this spot.", K_MAP),
  5: (NV + "B068. The map tilts back (pitch 68°, yaw 17°, home_space.py local_geometry) into a see-through floor and a third axis rises straight "
-     "up from the centre (mirrors the speed rise, B038), word 'material'. " + FT('445.0-447.6 s') + "flat map, no tilt, no third axis.", K_MAP3),
+     "up from the centre (mirrors the speed rise, B038), word 'material'. " + FT('445.0-447.6 s') + "flat map, no tilt, no third axis.", K_MAP3S),
  6: ("Film (built, b068): rays recolour by material on the spoken words wood / brick / stone (inks from home_space.py) and the three material "
      "labels appear at the right. Still flat (the third axis of P5 is not in the film yet).", K_MAP),
  7: (NV + "B068.1. The homes lift to their material height (wood +1 / brick 0 / stone -1 tier × 128 px): the cabin rises, the cottage drops, a "
      "white double arrow between them shows the split. " + FT('none') + "no B068.1 slot on staging.", K_MAP3),
  8: (NV + "Same-material homes point together: three faint tinted planes (wood / brick / stone), 13 arrows at the local origin grouped by "
-     "material (13-arrow rule). " + FT('none') + "no slot.", K_MAP3),
+     "material (13-arrow rule). " + FT('none') + "no slot.", K_TIER),
  9: (NV + "B071. Camera pulls back to the shared origin (our B064 framing): the 13 home shafts draw together into the one thick house arrow "
      "(faint dashed in-between copies show the converge). " + FT('448.7-454.7 s') + "black + caption only.", K_O),
  10: (NV + "B076 s1. Back near the house tip: the cluster keeps three small material sub-bundles (wood / brick / stone) around the thick arrow, "
@@ -73,9 +75,17 @@ PROPOSED = {
  'B082': ("Patrol / sport / transport gather last; brief hold on all four families.", 'TRANSCRIPT_LOCKED.md B082'),
  'B079': ("Family words fade; ghost arrows fade in between the 13 on \"room for many more\" (sets up Unit 8's sphere without showing it).", 'Hadi 00:49 (keep "room for many more"); unit-08/UNIT8_UNDERSTANDING.md'),
 }
+def content_box(n, pad=0.02):
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(Image.open(os.path.join(H, 'groundtruth/v1/nocap_p', f'p{n:02d}.jpg')).convert('L'), float)
+    m = np.zeros_like(a); m[:, :-1] = np.abs(np.diff(a, axis=1)); m[:-1, :] = np.maximum(m[:-1, :], np.abs(np.diff(a, axis=0)))
+    ys, xs = np.where(m > 34); h, w = a.shape
+    return [(round(max(0, xs.min() / w - pad), 3), round(max(0, ys.min() / h - pad), 3), round(min(1, xs.max() / w + pad), 3), round(min(1, ys.max() / h + pad), 3))]
 beats = {}
 for p in P:
     p['moves'], p['keepout'] = MOVES[p['panel']]
+    if p['keepout'] is K_C: p['keepout'] = content_box(p['panel'])   # star panels: keep-out = the star's own drawn extent (+2%), not a blanket box
     p['img'] = f"p{p['panel']:02d}.jpg"
     if p['panel'] in NEWV: p['status'] = 'new visual'
     b = beats.setdefault(p['beat'], {'t0': p['t0'], 't1': p['t1'], 'text': [], 'status': p['status']})

@@ -8,9 +8,11 @@
  "assets": [],
  "base_commit": null,
  "queued": "1797144947432-LAYER-B059-3",
- "validator": "validator did not finish",
+ "validator": "re-run finished 2026-12-13 03:03 EST (row 11141): as landed validator CRASHED (ValueError label-void-house defined twice, b061-065 vs b072-075a) and b059-camera dangling ref = +1 error; after queued fix 1797149312773-VALIDATOR-STILL-3231-3254: SUMMARY 9 errors, 37 warnings, error list IDENTICAL to pre-change base (0 new; all 9 pre-existing: root final.json B051:1175/B056:1241 contiguity + alt-b051.json:6/alt-b052.json:6/alt-b053.json:18/alt-b055.json:6 variant fork/rejoin). Evidence plans/work/validator-still-3231-3254/validator-after.txt (crash), plans/work/validator-still-3231-3254/validator-base.txt, plans/work/validator-still-3231-3254/validator-after-fixed.txt",
  "json_write": true,
  "note": "queued on muse/sz-next via stage_writer; lands in its next batch",
  "entry_hash": "94f292c8cd9a",
- "at": "2026-12-13 01:55:47 EST"
+ "at": "2026-12-13 01:55:47 EST",
+ "still_390": "plans/work/validator-still-3231-3254/b059-fan-hold-390.png (390x220, film 385.9 fan hold, houseboat/cutter chips visible)",
+ "fix_11141": "dangling b059-camera visual-layer ref removed (tracks on b059-fan + camera_layer prose kept), corrected b056-060 blob 9a85b9d11df1eedfc96314549bcabf0c7b39149d vs base 04ff44385713aeef7429b629c0d2f5d7adff9bc6, queued 1797149312773-VALIDATOR-STILL-3231-3254 spool!=base"
 }

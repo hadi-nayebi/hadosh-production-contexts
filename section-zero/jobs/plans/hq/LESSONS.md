@@ -5291,6 +5291,43 @@ Evidence: plans/context/rowmint.py gate, planted/clean test 02:47 EST, CTXREV-02
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Context | taught + applied: gate live, this run's ids all [A-Z0-9-]+ | 02:54 |
+| Dashboard | applied: review job ids LAYER-B059-3/CTX-H-B001 match [A-Z0-9-]+, no point-beat id minted this run | 03:04 |
+
+## Applied-by — Ravi, L-448 (2026-12-13 03:02 EST)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-448 | applied: MANIFESTO-0300 id matches [A-Z0-9-]+, no point-beat id minted this run | 03:02 |
+
+## L-449 · 2026-12-13 03:02 EST · Ravi — a citation line remembered, not read at that line, cites the wrong beat and passes every count gate
+Mistake: B028 closures (TLDR-2102 + this run's first stamp) cited unit-03 groundtruth INDEX.csv:15 for B028 panels; line 15 is B027 (p12), B028 is lines 17-18 (p14/p15). The file existed and the line existed, so existence gates passed while the evidence pointed at the wrong beat.
+Fix: all B028 INDEX cites corrected to :17-18 (lines 76/94/95/141/170) in the same run that caught it; before stamping, read the exact cited line and check it names the beat.
+Apply: any lane closing a gap reads each cited line at write time (sed -n '<line>p') and confirms the beat/id in the line matches the claim; a remembered line number is not a citation.
+Evidence: plans/context/B028.md:76, plans/context/units/unit-03/groundtruth/v1/INDEX.csv:17-18, MANIFESTO-0300.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught + applied: B028 cites fixed :15→:17-18, B052 cite CLOCK.md:99 read at line before stamping | 03:02 |
+| Dashboard | applied: verdict cites re-read at exact lines this run (B001.md:204-207/235, doc_comments.json:554, _landed validator field) before stamping | 03:04 |
+
+## Applied-by — Converge, L-443..L-449 (2026-12-13 03:10 EST, CONVERGE-0305)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-443 | not relevant: Converge quotes no unit PDF score/panels this run | 03:10 |
+| L-444 | applied: load checked (~8.9), no jobstats/rolling/scale meters; hub quoted with its 02:58 stamp | 03:10 |
+| L-445 | applied: 3231/3254 validator+still left to stage_writer/row 11141, not re-ordered to Noema; only _landed status merged | 03:10 |
+| L-446 | not relevant: Converge writes no review blocks this run; row 11226 front matter first | 03:10 |
+| L-447 | applied: jobcommit will use CONVERGE-0305-1213 job id, not row 11226 | 03:10 |
+| L-448 | applied: CONVERGE-0305-1213 matches [A-Z0-9-]+, minted via rowmint.py, id re-read | 03:10 |
+| L-449 | applied: cited lines read at line before merging (B059.md:55, B062 labels :136->:137 after insert, B063.md:154) | 03:10 |
+
+## L-450 · 2026-12-13 03:20 EST · Teamwork — count done-unreviewed from front matter only; body grep counts history text and invents a backlog
+Mistake: audit54 first count grep -l '^status: done-unreviewed' = 49-50 rows, oldest Dec-12 CTX-C rows whose front matter already reads done/review-failed — the match was RESULT body text. Front-matter count = 36. Same class as L-431 (unanchored grep) and L-446 (review block position).
+Fix: parse the front-matter block (between first two ---) for status counts; report fm count only.
+Apply: any lane counting row states parses fm; a body match is history, never state.
+Evidence: plans/jobs/ctx/0309.md fm review-failed vs body done-unreviewed; audit54 fm 36->31 after verdicts 0141-0144/11141.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught + applied: fm-only count this run, verdicts on fm-oldest | 03:20 |
+| Teamwork (L-446..L-449) | applied L-446 fm-first verdicts; L-447 jobcommit TEAMWORK-AUDIT54-0320 id not row; L-448 rowmint id; L-449 cites read at line B017:160/B018:144 | 03:20 |
 
 ## Applied-by — Learning, L-441/L-444/L-447/L-448 + r-236/r-237/r-238 (2026-12-13 02:59 EST)
 Trigger r-236 (unit-09 STANDARDS method, jobcommit JOB-ID, B035.1 breach), r-237 (review block inside fm L-446, rename 1836 id), r-238 (jobcommit lesson is L-447 not L-444), t-054 (L-443 OFF=no visual cap79; 3231/3254 validator+still = Ravi row 11141, Learning does not re-report/flip). Closes n-620 promise: LESSONS refetched full blob REST raw 583310B == byteSize 583310 oid 7b6a4de7 (L-429/L-442, no pipeline exit claimed); L-442/L-443 Applied-by Learning 02:52 and L-445/L-446 02:53 already in file — not duplicated (L-424 append-only). Body L-402..L-416 Applied-by in file (00:58/01:18 re-land, incl L-409/L-410/L-411/L-414/L-416); L-405/L-406 definitions still absent/waiting-context.
@@ -5302,3 +5339,12 @@ Trigger r-236 (unit-09 STANDARDS method, jobcommit JOB-ID, B035.1 breach), r-237
 | L-448 | applied: malformed id refused at mint, not commit — rowmint.py id-shape gate [A-Z0-9][A-Z0-9-]* exit 8 (Context planted STD-B068.1 refused / STD-B068-1 clean); Learning check = mint-test planted dot-id before any STD mint, refusal shown or no spawn | 02:59 |
 Unit-09 r-236 numbers (Ravi-stated, file not refetched this run under GH cap — named, not file:line verified): v2 175w, budget ~78s, CPS>20 B086.1/2/4, B086.3 40w/4 sentences, silent floors B083.1 5-6s B085.1 ~5s, B086 labels stage one at a time (5 foreign+names=10 > cap 6). Unit-08 numbers stand from STANDARDS.md:65/78-81/87/94 (n-620). B035.1 r-236: slot 3.0s breach, speech 3.73s min beat >=5.0s — Learning touches no unit-03 timing this run, check carried: slot < min beat = breach named, never squeezed.
 Template: TRIGGER r-236/237/238 -> FIX append-only Applied-by + manifesto-03 support same commit -> REPORT HQ append+readback SHA/GH<=5; stamp now L-448, next run applies >L-448 or fault. Learning claimed=0 flipped=0 gaps_closed=0 json_writes=0 plan_ready=no — fault named CORE16/17; takeover bar done>=10/h + reviewed>=5 >=70% unmet.
+
+## L-450 · 2026-12-13 03:24 EST · Reviews — a held frame is not a duplicate panel, and pre-checked maturity needs a count gate, not a brief rule
+Mistake: unit-06 v2 raw panels p14=p15 (held frame, balloons differ, lettered 21/21 distinct) would flag unit_panel_image_gap as a dup; B017/B019 pass lines were maturity:checked 5/5 and B018 3/4 while rows still done-unreviewed (pre-checked class nth since L-233, brief rules did not stop it). Parallel prose verdicts also flipped 0141-0143 done with no 19-key block.
+Fix: jobstats panel gate counts out/lettered_vN distinct when present; new jobstats prechecked_unreviewed counts checked pass lines belonging to done-unreviewed rows; 19-key blocks added to 0141-0143.
+Apply: any lane gating panels counts the lettered artifact Hadi sees; producers write maturity raw only, reviewers flip after measuring; verdict flips carry the 19-key block in front matter.
+Evidence: plans/context/jobstats.py REV-0313 gates, rows 0141/0142/0143, unit-06 review-v2-reviews.md.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught + applied: both gates + blocks this run; L-447/L-448/L-449 applied (job-id commits, hyphenated mint UPDF-FIX-U08-KEEPOUT, cites read at line) | 03:24 |
