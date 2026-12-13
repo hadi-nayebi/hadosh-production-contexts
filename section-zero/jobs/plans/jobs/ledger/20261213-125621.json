@@ -1,0 +1,186 @@
+[
+ {
+  "job_id": "CTXREV-1213-1213",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/reports/CTXREV-1213-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/17091.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    28196,
+    29430
+   ],
+   "CTXREV-1213-1213.md": [
+    0,
+    471
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "CTXREV-1213 REF-U12+gaps+reviews+dl-stamp gate",
+  "enqueued_at": 1797182795.918614
+ },
+ {
+  "job_id": "STD-B097-2-1",
+  "author": "ravi",
+  "files": [
+   "context/B097.2.md",
+   "jobs/ctx/17531.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B097.2.md": [
+    9789,
+    16153
+   ]
+  },
+  "steps": [
+   "?/done: STD-B097-2-1 done: B097.2 STANDARDS TARGETS 15 bullets CPS19.8 WATCH hold>=3.65s"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "LEARN-REV-1250-B0972 review ok5 wrong0 effective yes",
+  "enqueued_at": 1797184131.921569
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT73",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/17651.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "audit73 expired batch re-owned dl13:30 gate PASS",
+  "enqueued_at": 1797184164.7064087
+ },
+ {
+  "job_id": "LAYER-B071-1-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/15755.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "clock fix enqueued, validator duplicate named, stills blocked rc124 pending dl13:30",
+  "enqueued_at": 1797184167.2208328
+ },
+ {
+  "job_id": "REV-1243-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/REV-1243-1213.md",
+   "jobs/ctx/11313.md",
+   "jobs/ctx/17331.md",
+   "jobs/ctx/17491.md"
+  ],
+  "lines_added": 122,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REV-1243-1213.md": [
+    0,
+    1325
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review 11313/9808/17211/17331 yes done, 3256 no proof-hold dl13:00",
+  "enqueued_at": 1797184241.4008832
+ },
+ {
+  "job_id": "STD-B096-1-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/17451.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "LEARN-REV-1250-B0961 review row 17451 ok5 wrong1 effective no dup15",
+  "enqueued_at": 1797184370.731341
+ },
+ {
+  "job_id": "REF-U13-FILL-1243",
+  "author": "ravi",
+  "files": [
+   "context/B104.5.md",
+   "context/reports/REF-U13-FILL-1243.md",
+   "context/units/unit-13/REF.md",
+   "jobs/ctx/17611.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 22,
+  "beat_bytes": {
+   "B104.5.md": [
+    1450,
+    2789
+   ],
+   "REF-U13-FILL-1243.md": [
+    0,
+    1456
+   ],
+   "REF.md": [
+    15404,
+    16223
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REF-U13 fill row17611 cells ok54/mismatch2/missing46 missing_cells46/102 unchecked0/102",
+  "enqueued_at": 1797184421.4354231
+ },
+ {
+  "job_id": "SYNC-MERGE-1255",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10424.md",
+   "jobs/ctx/10582.md",
+   "jobs/ctx/11511.md",
+   "jobs/ctx/15753.md",
+   "jobs/ctx/16691.md",
+   "jobs/ctx/17264.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1256",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "context/units/unit-05/v4work/render/p08.proj.json"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

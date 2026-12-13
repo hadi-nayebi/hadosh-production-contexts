@@ -491,10 +491,17 @@ def gate_expired_handoff(plans=None, scope_rows=None, now_str=None, grace_min=15
         if not lines: continue
         deadlines=[]
         for l in lines:
+            # REV-1243: only deadline-governed datetimes count. A CLAIM stamp
+            # ("CLAIM TLDR-1147 2026-12-13 11:53") and superseded/historical
+            # mentions are not deadlines (rows 9109/9808/11742 false REFUSED).
             for dm in re.finditer(r"(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})",l):
-                deadlines.append(_dt.datetime.strptime(dm.group(1)+" "+dm.group(2),"%Y-%m-%d %H:%M"))
+                pre=l[max(0,dm.start()-30):dm.start()].lower()
+                if re.search(r"(?:dl|deadline|due|claim-by|check(?:ed)?(?: claimed/done)? by|by)\s*$",pre) or re.search(r"\b(?:dl|deadline|due|claim-by)\b[^;]{0,12}$",pre):
+                    if "supersedes" in pre or "expired" in pre: continue
+                    deadlines.append(_dt.datetime.strptime(dm.group(1)+" "+dm.group(2),"%Y-%m-%d %H:%M"))
             scrub=re.sub(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}","",l)
             scrub=re.sub(r"\b(?:was\s+)?dl\s*\d{2}:\d{2}\s+(?:expired|missed|wrong)\b","",scrub)  # audit70: historical dl mentions are not deadlines
+            scrub=re.sub(r"\b(?:supersedes|stale)\b[^;]*?\bdl\s*\d{2}:\d{2}","",scrub)  # REV-1243 superseded dl
             for dm in re.finditer(r"\b(?:dl|by|check(?:ed)?(?: claimed/done)? by|deadline)\s*(\d{2}:\d{2})",scrub):
                 deadlines.append(_dt.datetime.strptime(now.strftime("%Y-%m-%d ")+dm.group(1),"%Y-%m-%d %H:%M"))
         if not deadlines: continue

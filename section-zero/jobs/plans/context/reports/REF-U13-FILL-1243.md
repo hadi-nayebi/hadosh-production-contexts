@@ -1,0 +1,7 @@
+# REF-U13-FILL-1243 (row 17611) Unit 13 REF fill 2026-12-13 12:47-12:52 EST
+STATS new_items=2 sourced_items=2 events_added=0 gaps_closed=0 duplicates=0 playbook_defects=3 json_writes=0 plan_ready=no
+CLAIMS:
+1. plans/context/units/unit-13/REF.md filled: rows17 words310 cells ok54/mismatch2/missing46 of 102, missing_cells 46/102, unchecked 0/102, rows ok0/missing15/mismatch2 (was ok0/missing17/mismatch0, missing_cells 35/136 incl. locked/status columns, caption FAILs + inferred arrow zeros unclassified); beat exact17, PDF ok17 fresh 18/18, JSON missing17, audio missing17, caption ok15/mismatch2 (2 over 20 CPS cap B103.2 20.4/B104.5 20.6, 14 over 17 target), arrow ok5/missing12 not counted (absence never inferred 0).
+2. consolidation_check.py unit-13 before exit1 3 defects (keepout desc_v1 18/18, REF unchecked absent, consolidation_v1 internal v0); after exit1 2 defects, REF defect gone, remaining keepout + internal v0 builder-owed. transcript_check.py unit-13 exit0 31 sentences 18 panels 0 defects. Hashes re-measured: TRANSCRIPT_LOCKED 891091586b0b0686, desc_v1 7903fdb4f51166a4, panels_v1 bc2fac3b85f37c84, consolidation_v1 871dff505b85b7ea, fresh_check_v1 705be6ad658a3040, storyboard-v1 00a3fae9227c1251, staging b102-109 c21138d1e94b98aa unchanged.
+3. plans/context/B104.5.md 1 PROPOSED curiosity row (ARC-20, worst CPS 20.6, dense-sphere numbers detour; writing points absorbed into sphere; question for Noema), not a gap.
+maturity: raw

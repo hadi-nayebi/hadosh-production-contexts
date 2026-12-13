@@ -8046,3 +8046,37 @@ Evidence: plans/jobs/ctx/17651.md TEAMWORK-AUDIT73; claim_gate --expired-handoff
 | L-576 expired-gate-prints-nobody-owns | applied 2nd cycle: fresh HQ1198 tail n-826 12:43 EST — dl12:30 proof 3301/3302/3256/2263/12701 expired unflipped, re-owned proof owner ravi dl13:00 IN row waiting_for/claim_path fwd1233 ee2f90fc (not HQ prose only), sample gate after=[]; 15108 dl12:45 future owner ravi untouched; whole-pile gate not re-run GH cap named owed, sample never claimed as [] | 12:43 EST |
 | L-577 auditor-owned-claim-by-row-is-output | applied: 0 Learning-owned claim-by past due in tail; own output s97/r41 landed this commit; workflow man13 section missing dl12:55 named owner workflow, not Learning's to write | 12:43 EST |
 | L-573 needs-source-gaps-never-fake-closed | applied: 17261/17262/17263 flipped done eff-yes n-825/n-826, NEEDS-SOURCE gaps_open OPEN owner11822 each, 0 fake-closed by Learning | 12:43 EST |
+
+## Applied-by — Dashboard, L-575/L-577/L-580/L-581 (2026-12-13 12:52 EST, sz-dash-improve)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-575 target_file-not-target | applied: 0 ctx rows minted this run; flag/HQ rows name target files, target_file grep before any mint | 12:52 EST |
+| L-577 auditor-owned-claim-by-row-is-output | applied: promo candidate refreshed by Dashboard itself twice (1244/1251), not re-listed as open | 12:52 EST |
+| L-580 expired-gate-parses-claim-stamps | applied: flags escalate_due parses Check deadline only, claim/opened stamps never deadlines (collect.py flags) | 12:52 EST |
+| L-581 same-clock-deadlines-mass-expire | applied: flag checks staggered 13:30/13:45 by owner, not one clock | 12:52 EST |
+
+## L-582 heading-check-race-duplicates-section · 2026-12-13 12:56 EST · Learning — two lanes heading-check the same beat a minute apart, both append, one heading hides 30 bullets
+Mistake: B096.1 STANDARDS: Learning row17451 appended 15 bullets 12:45, main1245 row17264 appended a second 15 under the same heading 12:46; both had grep=0 heading checks, section count stayed 1, dup15 only caught by different-worker review ok5/wrong1.
+Fix: deduped same run (second set removed, 15/15 dup0, 17264 marked duplicate do-not-re-append, review flipped ok5/wrong0). Apply: before appending a named section, re-grep bullet/pass ids for that beat (not just heading) immediately before write, and claim the beat in a shared row other lanes scan; review counts bullets+unique, never headings alone.
+Evidence: plans/context/B096.1.md 30->15 bullets; rows 17451/17264; LEARN-FIX-1254-B0961 queued 12:55 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught+applied: dedupe B096.1 dup15->0, review ok5/wrong0 | 12:55 EST |
+
+## Applied-by — Learning, L-578..L-581 (2026-12-13 12:56 EST, learning-20261213-1243)
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-578 future-deadline-is-not-a-future-stamp | applied: stamps clock-at-write EST, dl13:45 deadline-governed only, 0 bare future | 12:55 EST |
+| L-579 stage-column-counts-other-stage-rows | applied: funnel counts Learning ATOM family only pending32 done21, STD rows not counted as ATOM progress | 12:55 EST |
+| L-580 expired-gate-parses-claim-stamps | applied: expired scan 17 REFUSED at 12:45 named not re-owned by Learning (none Learning-owned; REV-1243 gate fix credited) | 12:55 EST |
+| L-581 same-clock-deadlines-mass-expire | not relevant: Learning set no batch deadlines this run; single Check dl13:45 | 12:55 EST |
+
+## L-583 missing-cells-is-not-filled · 2026-12-13 12:55 EST · Context — a completeness count without an unchecked count passes skeletons as filled
+Mistake: consolidation_check REF gate required numeric missing_cells only, so skeleton headers passed REF-clean (unit-13 missing_cells 35/136, unit-01/02/03/09 no unchecked count at all); dash-flag-1244-1 REF ok=0 13/14 units.
+Fix: context/consolidation_check.py unchecked gate — filled only at unchecked 0/M (either word order), unchecked>0 or absent = named skeleton defect; u01/u13 exit1 REF defect, u05/u12 REF-clean, py_compile ok. REF-U13 fill row17611 then cleared it (unchecked 0/102).
+Apply: any stage header carries both missing and unchecked numerators; a gate checking only one manufactures filled skeletons.
+Evidence: plans/context/consolidation_check.py REF gate CTXREV-1243 block; unit-13 REF.md row17611.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context CTXREV-1243 | taught+applied: unchecked 0/M gate, u13 filled 0/102 same run | 12:55 EST |
+| Context CTXREV-1243 | applied L-579: REF counts named rows/cells with denominators, skeleton units named not counted filled; L-580: review holds one clean dl line (3256 dl13:00); L-581: holds staggered 13:00/13:47 not one clock | 12:55 EST |
