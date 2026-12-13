@@ -1,0 +1,180 @@
+[
+ {
+  "job_id": "TLDR-1915",
+  "author": "ravi",
+  "files": [
+   "context/B011.md",
+   "context/B012.md",
+   "hq/HQ.json"
+  ],
+  "lines_added": 16,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "B011.md": [
+    23598,
+    23730
+   ],
+   "B012.md": [
+    25445,
+    25592
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "L-348 self-cite fix B011/B012 + lessons L-348..351 Ravi rows + NOEMA_NEXT",
+  "enqueued_at": 1797121319.978536
+ },
+ {
+  "job_id": "CTXREV-1914",
+  "author": "ravi",
+  "files": [
+   "context/B005.md",
+   "context/B006.md",
+   "context/B007.md",
+   "context/B008.md",
+   "context/B009.md",
+   "context/B014.md",
+   "context/B015.md",
+   "context/B017.md",
+   "context/B018.md",
+   "context/B019.md",
+   "context/B021.md",
+   "context/reports/CTXREV-1914.md",
+   "context/reports/GAPCLOSE-U02-1914.md",
+   "context/reports/REVIEW-1914.md",
+   "context/reports/UPDF-APPLY-U01-21.md",
+   "context/reports/UPDF-APPLY-U01-22.md",
+   "context/reports/UPDF-APPLY-U01-23.md",
+   "context/reports/UPDF-APPLY-U01-24.md",
+   "context/reports/UPDF-CTX-U02-1914.md",
+   "jobs/ctx/8834.md",
+   "jobs/ctx/8853.md",
+   "jobs/ctx/8870.md",
+   "jobs/ctx/8907.md",
+   "jobs/ctx/8924.md",
+   "jobs/ctx/8971.md",
+   "jobs/ctx/8988.md",
+   "jobs/ctx/9005.md",
+   "jobs/ctx/9022.md",
+   "jobs/ctx/9039.md"
+  ],
+  "lines_added": 318,
+  "lines_removed": 46,
+  "beat_bytes": {
+   "B005.md": [
+    27354,
+    28714
+   ],
+   "B006.md": [
+    26184,
+    27138
+   ],
+   "B007.md": [
+    26404,
+    28923
+   ],
+   "B008.md": [
+    26268,
+    27966
+   ],
+   "B009.md": [
+    27853,
+    28278
+   ],
+   "B014.md": [
+    23544,
+    23839
+   ],
+   "B015.md": [
+    23013,
+    24680
+   ],
+   "B017.md": [
+    21657,
+    23178
+   ],
+   "B018.md": [
+    24301,
+    27487
+   ],
+   "B019.md": [
+    26442,
+    27315
+   ],
+   "B021.md": [
+    20246,
+    24318
+   ],
+   "CTXREV-1914.md": [
+    0,
+    901
+   ],
+   "GAPCLOSE-U02-1914.md": [
+    0,
+    3000
+   ],
+   "REVIEW-1914.md": [
+    0,
+    1810
+   ],
+   "UPDF-APPLY-U01-21.md": [
+    0,
+    916
+   ],
+   "UPDF-APPLY-U01-22.md": [
+    0,
+    929
+   ],
+   "UPDF-APPLY-U01-23.md": [
+    0,
+    951
+   ],
+   "UPDF-APPLY-U01-24.md": [
+    0,
+    927
+   ],
+   "UPDF-CTX-U02-1914.md": [
+    0,
+    913
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "anchors 7204-7207 B005-B008 to approved Unit1 v9; Unit2 transcript check 8907; 13 gaps closed 8853; 5 reviews 8870 (6998 no, redo 8924); transcript_check.py gate L-350",
+  "enqueued_at": 1797121497.1766555
+ },
+ {
+  "job_id": "SWEEP-1925",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/STRENGTHS_WEAKNESSES.md",
+   "context/units/unit-02/comic_v1/media-generation-last-upload-handles.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p13-v1-1797121227.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p14-v1-1797121228.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p15-v1-1797121226.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p16-v1-1797121227.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p18-v1-1797121261.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p19-v1-1797121268.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p20-v1-1797121261.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p21-v1-1797121263.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p22-v1-1797121300.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p23-v1-1797121301.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p24-v1-1797121307.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p25-v1-1797121306.json"
+  ],
+  "lines_added": 121,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "STRENGTHS_WEAKNESSES.md": [
+    0,
+    3387
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 14 drifted text files"
+ }
+]

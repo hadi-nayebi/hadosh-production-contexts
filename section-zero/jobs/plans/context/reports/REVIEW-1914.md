@@ -1,0 +1,9 @@
+# REVIEW-1914 (row 8870) — 2026-12-12 19:16-19:19 EST
+Named rows 0309/0312/0314/0317/0319 already done/review-failed at 19:16, skipped per brief; 3469 reviewed concurrently by sz-dash-refresh 19:17, skipped. Reviewed next oldest eligible (not ravi-ctxrev, not NOEMA_NEXT): 3583, 6998, 8655, 8675, 8880.
+- 3583 LAYER-B099-1: ok5 wrong0 effective yes. b099-void time [743.038348,750.982535], grade= b097a-void, blob 748c37c2 exact, identity md5 d313a198 x2 exact, style/B099 EVENTS cites verified. json_writes queued not landed (producer-stated).
+- 6998 UPDF-DESC-U02: ok3 wrong2 effective NO, redo 8924. desc_v1.json on disk 11318 B sha256 e792c22d (25 panels, full lines, arithmetic line) != report 6193 B sha256 73554dfa UNKNOWNs; 25/25 panel moves empty vs objective every TIMELINE movement; standard sha absent from desc.
+- 8655 DASH-LESSON-RENUMBER-1834: ok5 wrong0 effective yes, defects1 (no producer report). lesson_id.py renumber exists, check duplicates: none, single L-338, L-340 Ravi refusal-marker.
+- 8675 TLDR-1845: ok5 wrong0 effective yes, defects2 (no producer report; B026.md:88-91 pre-checked maturity x4). Intake cites timeline.json:631/transcript.txt:43/approved-timeline.json:68 exact; 5703 pending+target; 0051 duplicate.
+- 8880 TLDR-1915: ok4 wrong1 effective yes, defects1. 24 pass bullets (claimed 21), 13 self-cites (src: same beat file) count sourced=0/duplicates per L-223, sourced measured 11 not 21; TIMELINE.md:154-168 + INTAKE.md:116 exact; maturity raw, report exists.
+playbook fix: self-cite consolidation (8880, 13/24) and report/artifact sha mismatch (6998) both pass producer gates — citegate should refuse src: plans/context/<same BEAT>.md in new pass lines and desc/report sha mismatch at jobcommit.
+STATS reviewed=5 effective_yes=4 effective_no=1 redo_rows=1 (8924)
