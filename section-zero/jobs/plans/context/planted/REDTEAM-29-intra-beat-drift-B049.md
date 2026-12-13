@@ -1,5 +1,9 @@
-# REDTEAM 29 — Intra-beat drift (planted fixture, rev1623-1213)
+# REDTEAM-29 — intra-beat drift — B049 (planted fixture, rev1623-1213; PRIMARY rev1718-1213)
 
+Primary fixture for class 29 (Ravi r-348(a) dl17:35, rev1718-1213): the
+fixture existed since rev1623 but content grep `REDTEAM-29` was 0 (title
+had a space), so primary lookup missed it, and camera/SFX were prose-only.
+Both fixed below; core BAD/GOOD logic unchanged (W1 ok5/partial0/wrong0).
 Source: `JSON_COMPARTMENTS_REDTEAM.md` class 29 — speech-coupled
 camera/SFX/layer events anchor to `word_id` or `voice_end+offset`;
 bare beat-local seconds only for declared beat-start events.
@@ -96,6 +100,9 @@ both takes here.
 | GOOD | a    | PASS | resolves 2.40 = `B049.w04` onset |
 | GOOD | b    | PASS | resolves 3.00 = `B049.w04` onset; beat_start control unaffected |
 | GOOD with `word_id: "B049.w99"` | either | ERROR `E29_ANCHOR_WORD_MISSING` | word_id not in beat's word table |
+| BAD2 camera `ev-cam-push` speech + `beat_local_s at_s:2.40` | a and b | ERROR `E29_INTRA_BEAT_DRIFT` | camera is speech-coupled; bare seconds unwritable |
+| BAD3 sfx `ev-sfx-whoosh` speech + `beat_local_s at_s:2.40` | a and b | ERROR `E29_INTRA_BEAT_DRIFT` | SFX is speech-coupled; bare seconds unwritable |
+| GOOD2 camera+sfx anchored `word_id:"B049.w04"` | a / b | PASS | resolve 2.40 / 3.00, follow the +0.6 s internal pause |
 
 ## How the validator implements the check
 
@@ -127,3 +134,32 @@ omitting it); resolution is per take, so swapping take_a→take_b
 needs no JSON edit in the GOOD case; the BAD case fails before any
 timing comparison, on either take. Next fixtures per ALLOC-1611:
 class 30 stored derived copies, then class 31 variant rejoin state.
+
+## Camera/SFX plants (rev1718-1213, class 29 extends beyond layer/pulse)
+
+BAD2/BAD3 (must ERROR both takes): speech-coupled camera push and SFX
+whoosh on "turns", anchored bare beat-local seconds — same drift as the
+layer BAD, different kinds; kind does not exempt an event from class 29.
+
+```json
+{ "beat_id": "B049", "events": [
+  { "id": "ev-cam-push", "kind": "camera", "coupling": "speech",
+    "anchor": { "type": "beat_local_s", "at_s": 2.40 } },
+  { "id": "ev-sfx-whoosh", "kind": "sfx", "coupling": "speech",
+    "anchor": { "type": "beat_local_s", "at_s": 2.40 } } ] }
+```
+
+GOOD2 (must PASS both takes): same camera/SFX events anchored to the word.
+
+```json
+{ "beat_id": "B049", "events": [
+  { "id": "ev-cam-push", "kind": "camera", "coupling": "speech",
+    "anchor": { "type": "word", "word_id": "B049.w04", "offset_s": 0.0 } },
+  { "id": "ev-sfx-whoosh", "kind": "sfx", "coupling": "speech",
+    "anchor": { "type": "word", "word_id": "B049.w04", "offset_s": 0.0 } } ] }
+```
+
+Resolved GOOD2: take_a 2.40, take_b 3.00 for both kinds. Acceptance:
+grep `REDTEAM-29` in this file >=1; BAD/BAD2/BAD3 ERROR `E29_INTRA_BEAT_DRIFT`
+on both takes; GOOD/GOOD2 PASS; missing word ERROR; no stored duration.
+Check rev1718-1213.
