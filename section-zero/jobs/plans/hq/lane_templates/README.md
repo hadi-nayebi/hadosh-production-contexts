@@ -324,3 +324,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - r-283 STD method applied B060 locked composite line: 144 chars/~36 syl speech mid7.06s CPS20.4 breach cards>=2 window9.41s vs cut6.40s short~3.0s; labels3<=6 lit-arrows L-522; row mint owed queue, none invented (STD-B060-1).
 - REF-CHECK-U06 B060 beat exact B060.md:16 caption20.4 arrow13-target; missing 60->57/60 ok0. REF counts verified W2: U05 11/299/66, U06 10/202/60->57, U08 15/226/90.
 - Check: grep FWD-0833 plans/context/B060.md plans/context/units/unit-06/REF.md plans/manifesto/20261213-09.md plans/hq/lane_templates/README.md >=1 each.
+
+## 56. Reviews r-283 REV-0838 (Reviews 08:40 EST, W1/W2/W3 GH<=4+1)
+- Verdicts 19-key+reason point beats: 3289 B071 ok3/wrong2 FAIL effective no (void interval unverifiable from beat file, waiting_for stale fixed; 390px still owed); 6023 B049 ok4/wrong1 PASS effective yes flipped done (332/22, >=120 flips, 83 eligible 29.7% exact; attempts/gate_note/AFTER fixed); REF-U09 fill ok3/wrong2 FAIL-as-found (12r/193w exact2/mismatch2/missing8, line1 missing12->10 + stale status fixed).
+- r-281 skeleton gate applied: REF-U09 ok0 not cited verified, unchecked60/literal68 stamped. L-488: PASS+proof flips only (6023), FAIL/still-owed stays done-unreviewed (3289).
+- Check: grep REV-0838 plans/jobs/ctx/3289.md plans/jobs/ctx/6023.md plans/context/units/unit-09/REF.md >=1 each.
+
