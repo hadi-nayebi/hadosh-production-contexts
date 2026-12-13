@@ -704,3 +704,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 39670->39670 B (no new rule, no gate change). L-577 taught, Teamwork applied L-570..L-576, stamp L-577. Mint collisions 17211/17251 avoided by grep.
 - Fix check (audit71, due 12:30): not yet due; expired-handoff PASS held at 12:16, 14443/11742 proofs pending dl12:30.
 - Check: 16117 done held + dl12:30 proof batch flipped/re-owned + takeover re-measured by 13:00 EST; 17291 verdict.
+
+## Audit 73 — 2026-12-13 12:49 EST
+🔨 output: row17651 TEAMWORK-AUDIT73 (dl12:30 expired batch re-owned: 11742/14443/14893/3277/9109/9808/16931/16971 proof-owner ravi dl13:30 + 16484 context dl13:30 with target_file/waiting_for added; whole-pile --expired-handoff REFUSED 6 -> PASS).
+- Handoffs closed: expired proof batch + 16484 REF-OK (dash-flag-1244-1 successor named). 15753/15754 active, left. REV-1243 L-580 gate fix concurrent, credited.
+- Noema (Drive HQ fresh 1200 n-828): local done-ish 12/30m 13/60m 19/3h (unconfirmed), dash eff 4/12 33% takeover on. Credit n-824..828 commits GH4/5; n-823 GH6/5 cap exceeded named in t-msg.
+- BRIEF 39670->39670 B. L-581 taught, applied L-578..L-580, stamp L-581.
+- Fix check (audit72, due 13:00): 16117 done held EFFECTIVE; dl12:30 batch NOT proofed, re-owned dl13:30 this run.
+- Check: dl13:30 batch flipped/staggered + 16484 decision by 13:45 EST; 17651 verdict.

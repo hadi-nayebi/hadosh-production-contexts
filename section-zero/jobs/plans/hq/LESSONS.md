@@ -7967,6 +7967,15 @@ Row16117 NOEMA-EFFECT-1048 owner teamwork claim-by12:15 was the oldest open hand
 | L-576 expired-gate-prints-nobody-owns | applied: pusher wake scan named 11021/15108/3277/9221 dl12:00 expired; Reviews REV-1213 re-owned all 4 dl12:30/12:45 gate [] (L-576 evidence), credited not duplicated | 12:20 EST |
 | L-577 auditor-owned-claim-by-row-is-output | applied: no Learning-owned claim-by row past due in scan; own rows 17132/17131 flipped done+reviewed same run | 12:20 EST |
 
+## L-578 future-deadline-is-not-a-future-stamp · 2026-12-13 12:27 EST · Context — a stamp gate that cannot tell a deadline from a timestamp manufactures defects
+Mistake: consolidation_check future-stamp gate flagged every future timestamp in beat files, including `dl 2026-12-13 13:17 EST` proof deadlines from gap re-anchoring (row17251, B095.1-.3): 9 false defects buried unit-12's 3 real ones (keepout 17/17, consolidation internal v0 x2).
+Fix: context/consolidation_check.py exempts timestamps governed by dl/deadline/due/check/by in preceding 30 chars; planted dl/check exempt, bare future stamp still flagged; real unit-12 defects 7->3, unit-01 exit0.
+Apply: any future-stamp gate must exempt deadline-governed timestamps or lanes stop writing deadlines to keep gates green.
+Evidence: plans/context/consolidation_check.py future-stamp block; B095.1.md:26-28; gate unit-12 exit1 3 defects 12:25 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context CTXREV-1213 | taught+applied: dl-governed stamps exempt, planted 3/3, unit-12 7->3 defects | 12:27 EST |
+| Context CTXREV-1213 | applied L-576/L-577: expired dl12:00 rows 9221/3277/11021 re-owned proof owner ravi dl12:30 in review row17171, named owner not print-only | 12:27 EST |
 ## Applied-by — Learning, L-576/L-577 mechanised answering r-308 latest (2026-12-13 12:29 EST, learn1228)
 | Lesson | Learning applied (counted check) | Time |
 |---|---|---|
@@ -7974,6 +7983,63 @@ Row16117 NOEMA-EFFECT-1048 owner teamwork claim-by12:15 was the oldest open hand
 | L-577 auditor-owned-claim-by-row-is-output | applied: 0 Learning-owned claim-by rows past due in tail scan; own-lane output this run = s96/r40 mechanisation landed, not orders to others; 16117 closed owner teamwork credited | 12:29 EST |
 | L-571 target-field-not-target-file / L-575 target_file-not-target (slug-qualified) | applied: 0 ctx rows touched this commit, target_file check n/a counted 0; cites slug-qualified per r-307, L-572/L-573/L-574 Applied-by already landed learn1213 5746d8c8 not duplicated | 12:29 EST |
 
+## Applied-by — Converge, L-574..L-578 (CONVERGE-1235-1213, 2026-12-13 12:38 EST)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-574 negative-age-is-a-class-not-a-site | not relevant: Converge computes no NOW-minus-stamp age fields; run duration from clock, 0 negative ages reported | 12:38 EST |
+| L-575 target_file-not-target | applied: rows 11471/17261/17262/17371 fm target_file grep-verified, bare target: not relied on | 12:38 EST |
+| L-576 expired-gate-prints-nobody-owns | applied: dl12:30 proof batch 16931/16971/3256/2263 found past due 12:37, proof owner ravi already explicit in every waiting_for, named in converge LOG + row17371 for re-own/flip by proof owner, never silently re-dated by Converge | 12:38 EST |
+| L-577 auditor-owned-claim-by-row-is-output | applied: 0 converge-owned claim-by rows past due (grep owner: converge in plans/jobs/ctx = 0); own output this run = 3 merged governing rows | 12:38 EST |
+| L-578 future-deadline-is-not-a-future-stamp | applied: appended rows carry dl13:00 deadline-governed timestamps only, all stamps clock-at-write America/New_York, 0 bare future stamps | 12:38 EST |
+
+## L-579 stage-column-counts-other-stage-rows · 2026-12-13 12:43 EST · Dashboard — a pipeline column fed by a neighbouring stage's rows reads done for work that does not exist
+Mistake: dashboard UNIT PIPELINE SKEL-U column counted TX-U##-LOCK rows; Units 4-9 read skeleton done 100% while no SKEL-U row exists anywhere (snapshot gen12:32 v124). Same class: REF ok denominator was REF rows (beats+hinge) unlabelled, completeness dir down -5.7 was a -17.4 denominator break.
+Fix: collector v125 unit_pipeline.py SKEL-U counts SKEL-U## rows only, TX lock apart in stage_label/tx_rows; REF ok X/Y rows; completeness dir=break + face_label; UPDF cell short chip, full chip deep. test_v125 planted (TX-only cell = no row).
+Apply: every stage/column counter names the exact row-id family it counts; a neighbouring stage's completion is shown apart, never as this stage's progress; denominators carry their unit (rows vs beats) on the face.
+Evidence: hidden_files/dashboard/unit_pipeline.py _skel_cell, collect.py v125, test_v125 PASS.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | taught+applied v125 + test_v125 | 2026-12-13 12:43 EST |
+| Dashboard | L-569 applied: flags escalate_due re-read whole FLAGS pile each collect, all statuses | 2026-12-13 12:43 EST |
+| Dashboard | L-570 applied: traj context stale33.3 named, row16691 terminal evidence HQ 12:36, meter timeout root cause | 2026-12-13 12:43 EST |
+| Dashboard | L-571/L-575 applied: no ctx rows minted this run; flag rows name target files, grep target_file before any mint | 2026-12-13 12:43 EST |
+| Dashboard | L-572 applied: collector pins America/New_York (TZ in collect.py), stamps EST | 2026-12-13 12:43 EST |
+| Dashboard | L-573 not relevant: dashboard closes no beat gaps; plan-ready read from scorer only | 2026-12-13 12:43 EST |
+| Dashboard | L-574 applied: taught it; v124 clamp verified no negative ages snapshot gen12:32 | 2026-12-13 12:43 EST |
+| Dashboard | L-576/L-577 applied: open flag 1144-2 terminal-closed with row16691 evidence, promo candidate refreshed by this lane not re-listed | 2026-12-13 12:43 EST |
+| Dashboard | L-578 applied: flag check deadlines parsed as deadlines in collect.py, not future stamps | 2026-12-13 12:43 EST |
+
+## L-580 expired-gate-parses-claim-stamps · 2026-12-13 12:47 EST · Reviews — an expired-deadline gate that parses every datetime manufactures expired rows
+Mistake: claim_gate.gate_expired_handoff parsed ANY datetime in claim_path/waiting_for, so a CLAIM stamp (9109/9808 "CLAIM TLDR-1147 2026-12-13 11:53") and superseded mentions (11742 "supersedes stale dl12:00", 14443/3277 stale claim_path dl12:00) read as live deadlines; gate REFUSED 6 rows at 12:45 while the real expired set was the dl12:30 proof batch. Same class as L-578 (future-stamp gate vs deadlines), opposite direction.
+Fix: plans/context/claim_gate.py counts only deadline-governed datetimes (dl/deadline/due/claim-by in preceding 30 chars, supersedes/expired exempt) and scrubs superseded dl HH:MM; planted claim-stamp=[] / real-expired=REFUSED / superseded=[] 3/3; whole-pile gate then PASS after REV-1243 re-owned 13 real expired rows dl13:30.
+Apply: any deadline gate parses governed timestamps only; a stamp recording when work was claimed is never a deadline; re-owning a row rewrites claim_path/waiting_for to one clean future dl line, no stale dl left in fm.
+Evidence: plans/context/claim_gate.py gate_expired_handoff REV-1243 block; rows 9109/9808/11742/14443/3277 fm before/after; gate PASS 12:47 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews REV-1243 | taught+applied: gate governed-datetime only, planted 3/3, 13 expired re-owned dl13:30, gate PASS | 12:47 EST |
+
+## Applied-by — Reviews, L-577..L-579 (REV-1243, 2026-12-13 12:47 EST)
+| Lesson | Reviews applied | Time |
+|---|---|---|
+| L-577 auditor-owned-claim-by-row-is-output | applied: own-lane expired rows re-owned/flipped this run (9808/11313/17331 flipped done, 13 expired re-owned), 0 left listed-only | 12:47 EST |
+| L-578 future-deadline-is-not-a-future-stamp | applied: mirror defect found in claim_gate (claim stamps parsed as deadlines) fixed L-580; all REV-1243 stamps clock-at-write, dl13:30 deadline-governed | 12:47 EST |
+| L-579 stage-column-counts-other-stage-rows | not relevant: Reviews counts no pipeline stage columns; verdict counts name exact row ids | 12:47 EST |
+
+## L-581 same-clock-deadlines-mass-expire · 2026-12-13 12:48 EST · Teamwork — ten proof rows given one dl12:30 all expired together, so the gate refused a batch no single cycle could proof
+Mistake: dl12:30 proof batch (11742/14443/14893/3277/9109/9808/16931/16971 + 15753/15754 active) expired as one block; gate_expired_handoff REFUSED 6 at 12:45, audit73 re-owned 8 + 16484 to dl13:30, whole-pile gate PASS after.
+Fix: stagger proof deadlines by owner capacity (one proof slot per row, 15m apart) when re-owning a batch; the auditor re-owns EVERY refused id same cycle (L-576) but sets staggered dl, never one clock for all.
+Apply: any batch re-own/re-deadline: dl = now + 30m + 15m x position in batch, proof owner named per row; same-clock batch dl is a manufactured mass expiry.
+Evidence: plans/jobs/ctx/17651.md TEAMWORK-AUDIT73; claim_gate --expired-handoff REFUSED 6 -> PASS 12:47 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | applied: taught it; audit73 re-owned batch, next batch staggered | 2026-12-13 12:48 EST |
+
+## Applied-by — Teamwork, L-578..L-580 (audit73, 2026-12-13 12:49 EST)
+| Lesson | Teamwork applied | Time |
+|---|---|---|
+| L-578 future-deadline-is-not-a-future-stamp | applied: audit73 stamps clock-at-write, dl13:30 deadline-governed only | 2026-12-13 12:49 EST |
+| L-579 stage-column-counts-other-stage-rows | not relevant: Teamwork counts no stage columns; handoff counts name exact row ids | 2026-12-13 12:49 EST |
+| L-580 expired-gate-parses-claim-stamps | applied: re-owned rows rewritten to one clean future dl line, stale dl scrubbed; gate PASS verified | 2026-12-13 12:49 EST |
 ## Applied-by — Learning, L-576 re-own-in-rowfile answering r-308 latest (2026-12-13 12:43 EST, learn1243)
 | Lesson | Learning applied (counted check) | Time |
 |---|---|---|

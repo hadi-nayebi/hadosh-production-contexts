@@ -4,17 +4,87 @@
  "eta_final_est": "v2 after Hadi's visual stamp/feedback (est., not a commitment)",
  "cover_note": "Transcript LOCKED 02:18 · nothing in film yet → all 17 panels NEW VISUAL · 80% gate = actual visuals",
  "items": [
-  {"id": "frames", "label": "Visual source for every panel", "weight": 15, "done": 0.7, "evidence": "No player frames exist (Unit 8 not built in live or staging). Every panel is a NEW VISUAL in the established computer-void style (ref units/unit-05/panels_v3/p27.jpg); counted 0.7 because none is checked against a real render yet."},
-  {"id": "words", "label": "Balloon words exact (locked transcript)", "weight": 10, "done": 1.0, "evidence": "Balloons code-lettered from TRANSCRIPT_LOCKED.md (Hadi 02:18), 15 spoken beats over 15 lettered panels, silent B082.4/B082.7 no balloon; fresh checks: all balloon strings match panels_v1.json word for word."},
-  {"id": "fresh_check", "label": "Fresh check: every panel CONFIRMED", "weight": 14, "done": 1.0, "evidence": "fresh_check_v1.md: round 1 11/17 CONFIRMED, 6 OFF redone; round 2 4/6 CONFIRMED; round 3 2/2 CONFIRMED → final 17/17 CONFIRMED, 0 OFF (three different fresh workers)."},
-  {"id": "description", "label": "Every line: time + what moves", "weight": 15, "done": 0.8, "evidence": "desc_v1.json: 17 panels, every locked line with its estimated unit-clock window and NEW VISUAL motion design; times are syllable estimates (no audio yet), so 0.8."},
-  {"id": "clock", "label": "One clock (screen vs JSON times)", "weight": 10, "done": 0.3, "evidence": "Only an estimated unit clock (~76 s). Film position and real times wait on staging row TX-U08-LOCK (11021) Ravi TTS takes."},
-  {"id": "comic", "label": "Comic style applied, prompts logged", "weight": 15, "done": 0.95, "evidence": "PROMPTS.md: every prompt written before its call; 5 rounds, 12 rejected/redone images recorded (stray reference fan, tips on surface, zig-zag/bent steps, hooks); tags and the ≈12,000 counter drawn by code for exact text."},
-  {"id": "visuals", "label": "Every panel an actual visual, each image once", "weight": 10, "done": 1.0, "evidence": "visual_gate.py with fresh=fresh_check_v1.md decides (PASS required; any OFF caps the score at 79)."},
-  {"id": "noema", "label": "Cross-check of merged PDF", "weight": 5, "done": 0.0, "evidence": "Noema cross-check not done."},
-  {"id": "transcript", "label": "Transcript locked by Hadi", "weight": 5, "done": 1.0, "evidence": "LOCKED 2026-12-13 02:18 EST (TRANSCRIPT_LOCKED.md = v10)."},
-  {"id": "approval", "label": "Hadi approval", "weight": 1, "done": 0.0, "evidence": "Not yet seen by Hadi."}
+  {
+   "id": "frames",
+   "label": "Visual source for every panel",
+   "weight": 15,
+   "done": 0.7,
+   "evidence": "No player frames exist (Unit 8 not built in live or staging). Every panel is a NEW VISUAL in the established computer-void style (ref units/unit-05/panels_v3/p27.jpg); counted 0.7 because none is checked against a real render yet."
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "Balloons code-lettered from TRANSCRIPT_LOCKED.md (Hadi 02:18), 15 spoken beats over 15 lettered panels, silent B082.4/B082.7 no balloon; fresh checks: all balloon strings match panels_v1.json word for word."
+  },
+  {
+   "id": "fresh_check",
+   "label": "Fresh check: every panel CONFIRMED",
+   "weight": 14,
+   "done": 1.0,
+   "evidence": "fresh_check_v1.md: round 1 11/17 CONFIRMED, 6 OFF redone; round 2 4/6 CONFIRMED; round 3 2/2 CONFIRMED → final 17/17 CONFIRMED, 0 OFF (three different fresh workers)."
+  },
+  {
+   "id": "description",
+   "label": "Every line: time + what moves",
+   "weight": 15,
+   "done": 0.8,
+   "evidence": "desc_v1.json: 17 panels, every locked line with its estimated unit-clock window and NEW VISUAL motion design; keepout content boxes 17/17 panels measured by keepouts_v1.py from panels_v1 lettered balloon placement (0 overlaps with balloon_boxes; row 11313); times are syllable estimates (no audio yet), so 0.8."
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 0.3,
+   "evidence": "Only an estimated unit clock (~76 s). Film position and real times wait on staging row TX-U08-LOCK (11021) Ravi TTS takes."
+  },
+  {
+   "id": "comic",
+   "label": "Comic style applied, prompts logged",
+   "weight": 15,
+   "done": 0.95,
+   "evidence": "PROMPTS.md: every prompt written before its call; 5 rounds, 12 rejected/redone images recorded (stray reference fan, tips on surface, zig-zag/bent steps, hooks); tags and the ≈12,000 counter drawn by code for exact text."
+  },
+  {
+   "id": "visuals",
+   "label": "Every panel an actual visual, each image once",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "visual_gate.py with fresh=fresh_check_v1.md decides (PASS required; any OFF caps the score at 79)."
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "Noema cross-check not done."
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "LOCKED 2026-12-13 02:18 EST (TRANSCRIPT_LOCKED.md = v10)."
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Not yet seen by Hadi."
+  }
  ],
- "changes": ["First version: 17 panels (15 spoken beats + 2 silent), all NEW VISUAL; 3 fresh-check rounds; boundary B079.1 → B082.8."],
- "left": ["Hadi: stamp the visual layer or give feedback (80% checkpoint)", "Staging row TX-U08-LOCK (11021): Ravi TTS takes for 15 lines, then re-time this PDF from real audio", "Film build rows for all 17 NEW VISUAL panels (hypersphere, surface points, one-path tease, neighborhoods fly-over, parallel steps, pullback to English)", "Noema cross-check", "Look notes from fresh checks: P11 thick block arrows vs thin style; P3 slot column reads like bricks; P17 cluster mirrored vs P16", "Hadi's last 1%"]
+ "changes": [
+  "First version: 17 panels (15 spoken beats + 2 silent), all NEW VISUAL; 3 fresh-check rounds; boundary B079.1 → B082.8.",
+  "Keepout fix (row 11313): desc_v1 keepout 0/17 -> 17/17 content boxes from panels_v1 balloon placement, 0 balloon overlaps; panels/fresh check unchanged 17/17; score recomputed."
+ ],
+ "left": [
+  "Hadi: stamp the visual layer or give feedback (80% checkpoint)",
+  "Staging row TX-U08-LOCK (11021): Ravi TTS takes for 15 lines, then re-time this PDF from real audio",
+  "Film build rows for all 17 NEW VISUAL panels (hypersphere, surface points, one-path tease, neighborhoods fly-over, parallel steps, pullback to English)",
+  "Noema cross-check",
+  "Look notes from fresh checks: P11 thick block arrows vs thin style; P3 slot column reads like bricks; P17 cluster mirrored vs P16",
+  "Hadi's last 1%"
+ ]
 }

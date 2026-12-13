@@ -1,0 +1,266 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT72",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/17291.md"
+  ],
+  "lines_added": 91,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "audit72: 16117 closed xchk6/6 takeover-continues, L-577, applied L-570..576",
+  "enqueued_at": 1797182353.2173443
+ },
+ {
+  "job_id": "REV-1143-CTX",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-REV-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/11021.md",
+   "jobs/ctx/11742.md",
+   "jobs/ctx/3256.md",
+   "jobs/ctx/3277.md",
+   "jobs/ctx/9221.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "REVIEW-REV-1213.md": [
+    0,
+    829
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-1143-CTX yes + REV-1213 holds/re-owns L-576",
+  "enqueued_at": 1797182364.492498
+ },
+ {
+  "job_id": "REF-U12-FILL-1213",
+  "author": "ravi",
+  "files": [
+   "context/B101.2.md",
+   "context/reports/REF-U12-FILL-1213.md",
+   "context/units/unit-12/REF.md",
+   "jobs/ctx/17211.md"
+  ],
+  "lines_added": 79,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "B101.2.md": [
+    2970,
+    4128
+   ],
+   "REF-U12-FILL-1213.md": [
+    0,
+    1094
+   ],
+   "REF.md": [
+    14741,
+    16633
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REF-U12 fill row17211: cells ok48/mismatch4/missing44 of96 missing_cells44/96 unchecked0, PROPOSED B101.2",
+  "enqueued_at": 1797182512.1277618
+ },
+ {
+  "job_id": "TX-U09-LOCK",
+  "author": "ravi",
+  "files": [
+   "context/reports/TX-U09-LOCK.md",
+   "jobs/ctx/11236.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "TX-U09-LOCK.md": [
+    0,
+    2177
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "TX-U09-LOCK done-unreviewed: Unit 9 locked skeleton enqueued 1797182400839, 12 beats, pace/ASR/validator measured",
+  "enqueued_at": 1797182641.8219564
+ },
+ {
+  "job_id": "GAP-1213-CTX",
+  "author": "ravi",
+  "files": [
+   "context/B094.3.md",
+   "context/B095.3.md",
+   "context/reports/GAP-1213-CTX.md",
+   "jobs/ctx/17251.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B094.3.md": [
+    100286,
+    101059
+   ],
+   "B095.3.md": [
+    9360,
+    12149
+   ],
+   "GAP-1213-CTX.md": [
+    0,
+    1147
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "re-anchor B095.1-B095.3 9 build-owed gaps to row11822 pending dl13:17, fix stale fm B094.3/.6/.7 + B094.3 row2001 status cites",
+  "enqueued_at": 1797182671.5976198
+ },
+ {
+  "job_id": "UNIT-SW-U01",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/8934.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797182688.1064363
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-122522.json",
+   "jobs/ledger/stage-20261213-124418.json"
+  ],
+  "lines_added": 74,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "sync/done: staging batch 1fb2cc0 ledger (1 jobs)"
+  ],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch c4c3298 ledger (1 jobs)",
+  "enqueued_at": 1797182722.6019614
+ },
+ {
+  "job_id": "TRAJ-HISTORY-FRESH-1144",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/16691.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "flag1144-2 terminal evidence: meter timeout root cause",
+  "enqueued_at": 1797183559.2412825
+ },
+ {
+  "job_id": "STD-B096-1-1",
+  "author": "ravi",
+  "files": [
+   "context/B096.1.md",
+   "jobs/ctx/17451.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B096.1.md": [
+    11037,
+    17609
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "STD-B096-1-1 B096.1 STANDARDS TARGETS 15 bullets CPS19.7 WATCH card>=3.42s min3.9s",
+  "enqueued_at": 1797184063.2280085
+ },
+ {
+  "job_id": "SYNC-MERGE-1250",
+  "author": "ravi",
+  "files": [
+   "context/B095.4.md",
+   "context/B095.5.md",
+   "jobs/ctx/11471.md",
+   "jobs/ctx/11511.md",
+   "jobs/ctx/11762.md",
+   "jobs/ctx/14443.md",
+   "jobs/ctx/14893.md",
+   "jobs/ctx/15753.md",
+   "jobs/ctx/15754.md",
+   "jobs/ctx/15755.md",
+   "jobs/ctx/16484.md",
+   "jobs/ctx/16931.md",
+   "jobs/ctx/16971.md",
+   "jobs/ctx/17171.md",
+   "jobs/ctx/3267.md",
+   "jobs/ctx/3268.md",
+   "jobs/ctx/3289.md",
+   "jobs/ctx/9109.md",
+   "jobs/ctx/9808.md"
+  ],
+  "lines_added": 151,
+  "lines_removed": 49,
+  "beat_bytes": {
+   "B095.4.md": [
+    9668,
+    10183
+   ],
+   "B095.5.md": [
+    11582,
+    12200
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 19 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1251",
+  "author": "ravi",
+  "files": [
+   "context/consolidation_check.py",
+   "context/units/unit-07/render_v3/log_r03.txt",
+   "context/units/unit-07/render_v3/progress.txt",
+   "context/units/unit-07/render_v3/r03.json",
+   "context/units/unit-08/consolidation_v1.json",
+   "context/units/unit-08/desc_v1.json",
+   "context/units/unit-08/keepouts_v1.py",
+   "context/units/unit-08/make_desc_v1.py",
+   "context/units/unit-12/fresh_check_v2.md",
+   "context/units/unit-14/fresh_check_v2.md"
+  ],
+  "lines_added": 931,
+  "lines_removed": 31,
+  "beat_bytes": {
+   "fresh_check_v2.md": [
+    0,
+    5825
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

@@ -47,6 +47,7 @@ for p in pp:
     out.append(dict(panel=p['panel'], beat=p['beat'], balloons=p['balloons'], balloon_text=p['balloons'], t0=b['t0'], t1=b['t1'],
                     frame_t=round((b['t0'] + b['t1']) / 2, 1), img=p['img'], visual='new', moves='NEW VISUAL (not yet in film): ' + MOVES[p['panel']],
                     src=f"units/unit-08/TRANSCRIPT_LOCKED.md:{b['line']}", note=''))
+import keepouts_v1; keepouts_v1.apply(out, pp)  # row 11313: keepout 17/17, measured from panels_v1
 json.dump(dict(version='v1', clock='unit clock, estimated from syllables (no audio yet)', panels=out,
                beats={k: dict(text=v['text'], t0=v['t0'], t1=v['t1'], syl=v['syl'], line=v['line']) for k, v in beats.items()}),
           open(os.path.join(H, 'desc_v1.json'), 'w'), indent=1, ensure_ascii=False)

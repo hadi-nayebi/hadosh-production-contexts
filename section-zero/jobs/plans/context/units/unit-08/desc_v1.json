@@ -18,7 +18,48 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): From the regrouped concept-space fan (Unit 7 end), dozens of new thin arrows sprout from the common origin in every direction, newest faintest, one after another.",
    "src": "units/unit-08/TRANSCRIPT_LOCKED.md:34",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.625,
+     0.2
+    ],
+    [
+     0.125,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.691,
+     0.03,
+     0.995,
+     0.265
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p01.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 2,
@@ -36,7 +77,48 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): The arrows settle to one length; their ends outline a faint shimmering shell: the hypersphere.",
    "src": "units/unit-08/TRANSCRIPT_LOCKED.md:35",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.75,
+     0.2
+    ],
+    [
+     0.375,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.271,
+     0.247
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p02.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 3,
@@ -56,7 +138,54 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Sphere turns slowly on the right; on the left a tall column of number slots climbs out of view (~12,000 numbers per word); a counter idea, no digits drawn.",
    "src": "units/unit-08/TRANSCRIPT_LOCKED.md:36",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.125,
+     0.0,
+     0.25,
+     0.2
+    ],
+    [
+     0.125,
+     0.2,
+     0.25,
+     0.4
+    ],
+    [
+     0.375,
+     0.2,
+     0.5,
+     0.4
+    ],
+    [
+     0.625,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.625,
+     0.6,
+     1.0,
+     0.8
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.59,
+     0.03,
+     0.964,
+     0.202
+    ],
+    [
+     0.246,
+     0.571,
+     0.574,
+     0.932
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p03.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 4,
@@ -74,7 +203,54 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Close on the origin: a few axes flash at clean right angles, square ticks at the corners, more axes fading out of sight.",
    "src": "units/unit-08/TRANSCRIPT_LOCKED.md:36",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.5,
+     0.0,
+     0.625,
+     0.2
+    ],
+    [
+     0.5,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.625,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.25,
+     1.0
+    ],
+    [
+     0.375,
+     0.8,
+     0.625,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.444,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p04.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 5,
@@ -92,7 +268,48 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Stems shrink away: from outside only a point remains where each arrow meets the surface; thousands of coloured points on the shell.",
    "src": "units/unit-08/TRANSCRIPT_LOCKED.md:37",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.75,
+     0.2
+    ],
+    [
+     0.375,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.25,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.278,
+     0.328
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p05.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 6,
@@ -112,7 +329,66 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): One point glows; a single faint path runs inward and fades before the middle, two faint local-map patches along it, then the inside goes dark again (tease only; no origin, no other paths).",
    "src": "units/unit-08/TRANSCRIPT_LOCKED.md:38",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.875,
+     0.2
+    ],
+    [
+     0.25,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.25,
+     0.4,
+     0.375,
+     0.6
+    ],
+    [
+     0.5,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.5,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.242,
+     0.377
+    ],
+    [
+     0.02,
+     0.405,
+     0.232,
+     0.766
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p06.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 7,
@@ -132,7 +408,42 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Hold, then the camera turns and glides down toward the dotted surface; the curved horizon fills the lower frame.",
    "src": "units/unit-08/TRANSCRIPT_LOCKED.md:39",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.395,
+     0.202
+    ],
+    [
+     0.41,
+     0.03,
+     0.803,
+     0.139
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p07.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 8,
@@ -150,7 +461,36 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Low over the surface: in three far-apart places points resolve into small flat local maps, lit like towns at night.",
    "src": "units/unit-08/TRANSCRIPT_LOCKED.md:40",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.429,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p08.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 9,
@@ -168,7 +508,36 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Fly in to one map: two short arrows, tags man and woman; the short white step between their tips lights as it is named.",
    "src": "units/unit-08/TRANSCRIPT_LOCKED.md:41",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.408,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p09.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 10,
@@ -186,7 +555,48 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Rise and glide: far across the sphere a second map (brother → sister) and elsewhere a third (king → queen) light their steps as named; the first map stays visible far away.",
    "src": "units/unit-08/TRANSCRIPT_LOCKED.md:41",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.875,
+     0.2
+    ],
+    [
+     0.25,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.232,
+     0.293
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p10.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 11,
@@ -206,7 +616,60 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): The three white steps lift off their maps and slide into a parallel row, dotted trails back to where each came from.",
    "src": "units/unit-08/TRANSCRIPT_LOCKED.md:42",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.125,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.25,
+     0.6
+    ],
+    [
+     0.375,
+     0.4,
+     0.5,
+     0.6
+    ],
+    [
+     0.625,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.39,
+     0.139
+    ],
+    [
+     0.402,
+     0.03,
+     0.878,
+     0.139
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p11.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 12,
@@ -226,7 +689,48 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Glide to the boat map and the house map (familiar from Units 5 and 7): the same orange step joins boat → boats and house → houses, parallel.",
    "src": "units/unit-08/TRANSCRIPT_LOCKED.md:43",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.125,
+     0.4,
+     0.375,
+     0.6
+    ],
+    [
+     0.625,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.301,
+     0.139
+    ],
+    [
+     0.316,
+     0.03,
+     0.72,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p12.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 13,
@@ -240,7 +744,41 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Silent: the camera rises off the surface; the sphere shrinks below.",
    "src": "units/unit-08/TRANSCRIPT_LOCKED.md:44",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.5,
+     0.0,
+     0.625,
+     0.2
+    ],
+    [
+     0.375,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.375,
+     0.4,
+     0.625,
+     0.6
+    ],
+    [
+     0.375,
+     0.6,
+     0.625,
+     0.8
+    ],
+    [
+     0.375,
+     0.8,
+     0.625,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p13.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 14,
@@ -260,7 +798,54 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): A handful of familiar arrows from one origin, scattered every which way, calm; sphere a faint ring behind.",
    "src": "units/unit-08/TRANSCRIPT_LOCKED.md:45",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.5,
+     0.2
+    ],
+    [
+     0.125,
+     0.2,
+     0.5,
+     0.4
+    ],
+    [
+     0.625,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.25,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.375,
+     0.8
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.512,
+     0.03,
+     0.938,
+     0.139
+    ],
+    [
+     0.465,
+     0.752,
+     0.893,
+     0.924
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p14.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 15,
@@ -278,7 +863,42 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Stillness; a faint ghost of the Unit 5 boat bundle (long nearly parallel arrows) recalls \"same way all along\".",
    "src": "units/unit-08/TRANSCRIPT_LOCKED.md:46",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.5,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.25,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.446,
+     0.265
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p15.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 16,
@@ -292,7 +912,23 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Silent ~3 s: slow pullback into a higher view; from far the scattered arrows lean together along one long shared beam (surprise reveal).",
    "src": "units/unit-08/TRANSCRIPT_LOCKED.md:47",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.25,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.875,
+     0.6,
+     1.0,
+     0.8
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p16.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 17,
@@ -312,7 +948,48 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Hold: the shared beam is tagged English; far out, faint other beams hint at other directions (other languages), never named; unit ends, Unit 9 opens at B083.",
    "src": "units/unit-08/TRANSCRIPT_LOCKED.md:48",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.25,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.625,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.75,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.125,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.339,
+     0.139
+    ],
+    [
+     0.355,
+     0.03,
+     0.738,
+     0.139
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p17.jpg, balloon_boxes masked out (panels_v1.json)"
   }
  ],
  "beats": {
@@ -421,5 +1098,6 @@
    "syl": 15,
    "line": 48
   }
- }
+ },
+ "keepout_method": "content boxes balloons must not cover, measured by keepouts_v1.py from panels_v1 lettered balloon placement; 0 overlaps with balloon_boxes"
 }

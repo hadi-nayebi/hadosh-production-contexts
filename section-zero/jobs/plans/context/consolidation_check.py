@@ -61,7 +61,13 @@ try:
         if not _p.exists():
             continue
         for _ln, _line in enumerate(_p.read_text(errors="ignore").splitlines(), 1):
-            for _ts in re.findall(r"2026-\d{2}-\d{2} \d{2}:\d{2}", _line):
+            for _m in re.finditer(r"2026-\d{2}-\d{2} \d{2}:\d{2}", _line):
+                _ts = _m.group(0)
+                # A future DEADLINE is not a future stamp (CTXREV-1213: dl
+                # 13:17 proof deadlines in B095.1-.3 read as 9 future-stamp
+                # defects). Skip when dl/deadline/due/check/by governs it.
+                if re.search(r"\b(dl|deadline|due|check|by)\s*$", _line[max(0, _m.start()-30):_m.start()].lower()):
+                    continue
                 if _dt.datetime.strptime(_ts, "%Y-%m-%d %H:%M") > _now + _dt.timedelta(minutes=5):
                     _hits.append(f"{_p.relative_to(_ctx)}:{_ln} future stamp {_ts}")
     for _h in _hits[:3]:
@@ -189,6 +195,16 @@ elif _ref.exists():
     if not re.search(r"\bmissing_cells[= ]\d", _l1):
         _beat_defects.append(f"REF: {unit.name} REF.md line1 lacks numeric missing_cells "
                              f"(cell completeness unmeasured): {_l1[:80]!r}")
+    # CTXREV-1243: missing_cells numeric alone passed skeleton REF headers
+    # (unit-13 35/136, unit-01/02/03/09 no unchecked count at all) as filled;
+    # dash-flag-1244-1 REF ok=0 13/14. Filled = unchecked 0/M (either order).
+    _unc = re.search(r"\bunchecked[= ](\d+)/(\d+)", _l1)
+    if _unc and int(_unc.group(1)) > 0:
+        _beat_defects.append(f"REF: {unit.name} REF.md unchecked {_unc.group(1)}/{_unc.group(2)} "
+                             f"(skeleton, fill owed)")
+    elif not _unc and not re.search(r"\bmissing_cells[= ]0/\d+ (unchecked|unfilled)\b", _l1):
+        _beat_defects.append(f"REF: {unit.name} REF.md line1 lacks unchecked 0/M "
+                             f"(skeleton-vs-filled unmeasured): {_l1[:80]!r}")
     # CTXREV-1043: REF citing a superseded storyboard/desc version read clean
     # (unit-07 REF sat on v1 OFF verdicts after v2 landed 20/20; unit-06 same
     # class, filled 10:24). Newest landed version in the unit dir wins.
