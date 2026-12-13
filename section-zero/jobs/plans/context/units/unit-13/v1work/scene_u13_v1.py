@@ -108,7 +108,7 @@ def build(shot):
             if sp.get('clear') and d.dot(G) > math.cos(sp['clear']): continue
             if 'surface_cam' in shot and d.dot((eye - C).normalized()) < 0.15: continue
             col = PAL[(int((d.x + 1) * 3) + int((d.z + 1) * 2)) % len(PAL)]
-            bmesh.ops.create_icosphere(bms[col], subdivisions=2, radius=ps * rng.uniform(0.7, 1.3), matrix=Matrix.Translation(C + d * R))
+            bmesh.ops.create_icosphere(bms[col], subdivisions=1 if sp.get('dense') else 2, radius=ps * rng.uniform(0.7, 1.3), matrix=Matrix.Translation(C + d * R))
         for c, bm in bms.items():
             me = bpy.data.meshes.new('pts'); bm.to_mesh(me); bm.free(); ob = bpy.data.objects.new('pts', me)
             bpy.context.collection.objects.link(ob); ob.data.materials.append(emis(hexrgb(c), 2.4 * sp.get('dim', 1.0)))

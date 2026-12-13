@@ -30,7 +30,7 @@ def aliases():
         _AL = {}
         try:
             for ln in open(BEAT_IDS_MD, encoding='utf-8'):
-                m = re.match(r'^\|\s*(B\d{3}[a-z])\s*\|\s*(B\d{3}\.\d+)\s*\|', ln)
+                m = re.match(r'^\|\s*(B\d{3}(?:\.\d+)?[a-z])\s*\|\s*(B\d{3}\.\d+)\s*\|', ln)   # B094j and draft B101.0a / B103.0a (UNIT12-14-LOCK)
                 if m:
                     _AL[m.group(1)] = m.group(2)
         except FileNotFoundError:
@@ -77,6 +77,9 @@ def _test():
     def eq(a, b, what):
         if a != b:
             fails.append(f'{what}: {a!r} != {b!r}')
+    eq(canon('B101.0a'), 'B101.1', 'draft point-letter alias B101.0a (Unit 12 lock)')
+    eq(canon('B103.0b'), 'B103.2', 'draft point-letter alias B103.0b (Unit 13 lock)')
+    eq(canon('B101.2'), 'B101.2', 'real point id unchanged')
     names = ['B094.10.md', 'B094.9.md', 'B094.md', 'B095.md', 'B094.1.md', 'B093.md']
     eq(sorted(names, key=sort_key), ['B093.md', 'B094.md', 'B094.1.md', 'B094.9.md', 'B094.10.md', 'B095.md'], 'sort')
     eq(canon('B094j'), 'B094.10', 'alias B094j')            # planted old cite resolves
@@ -85,7 +88,7 @@ def _test():
     eq(canon('B036s1'), 'B036s1', 'sentence part kept')
     eq(ID_RX.findall('see B094.10, B094j and B036s2 / B0941'), ['B094.10', 'B094j', 'B036'], 'ID_RX')
     eq(parse('B094j'), (94, 10, '', 0), 'parse alias')
-    eq(len(aliases()), 28, 'alias rows')
+    eq(len(aliases()), 31, 'alias rows (28 letter ids + B101.0a, B103.0a, B103.0b draft ids, UNIT12-14-LOCK)')
     print('FAIL ' + '; '.join(fails) if fails else 'PASS beatids (sort .10 after .9, B094j->B094.10, versions/parts kept, 28 aliases)')
     return 1 if fails else 0
 

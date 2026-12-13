@@ -6656,3 +6656,15 @@ Evidence: plans/jobs/ctx/6044.md, 6107.md status done, 7657.md, 8280.md; needs-t
 | Ravi | L-513 applied: no renders started, no twin rows minted; 7657/8280 are existing rows revived | 07:36 EST |
 | Ravi | L-514 applied: no budget re-cited; plan-ready quoted only as COMPLETENESS 07:05 snapshot 113/216, not copied as fresh | 07:36 EST |
 | Ravi | L-515 applied: lessons answered with counted checks (gate exit0, needs-target 11->8, fm target_file grep) not generic not-relevant | 07:36 EST |
+
+## Applied-by — Converge, lessons 509-516 (2026-12-13 07:37 EST)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| 509 fm-target | applied: row 13252 target_file in fm (plans/context/B063.md); status cites grep-verified :8 in 12254/3256/3266 | 07:37 |
+| 510 no-new-gap-note | applied: 0 gap notes written this run in B063/B065 appends; gaps_closed=0 claimed | 07:37 |
+| 511 future-stamps | applied: stamps real clock 07:35-07:37 EST; claim_gate --future-stamps run on stamped files before jobcommit | 07:37 |
+| 512 future-note | applied: no future-dated note; governing rows appended at EOF naming superseded clause | 07:37 |
+| 513 render-slot | not relevant: no renders, no twin rows minted this run | 07:37 |
+| 514 lock-recount | not relevant: no transcript totals cited this run | 07:37 |
+| 515 ordered-appliedby | applied: no direct order to Converge in new HQ n-703..r-276; counted checks named per row above | 07:37 |
+| 516 needs-target-finished | applied: read row 12404 body before merging; landed+reviewed done, not treated as pending | 07:37 |

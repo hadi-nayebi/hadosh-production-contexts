@@ -1,0 +1,578 @@
+{
+ "version": "v1",
+ "panels": [
+  {
+   "panel": 1,
+   "beat": "B099",
+   "img": "p01.jpg",
+   "visual": "new",
+   "balloons": [
+    "Language is tricky.",
+    "Some words are spelled the same, but mean different things. Take bank."
+   ],
+   "tags": [
+    "bank",
+    "river",
+    "money"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.253,
+     0.139
+    ],
+    [
+     0.199,
+     0.696,
+     0.625,
+     0.869
+    ]
+   ],
+   "area": 0.099
+  },
+  {
+   "panel": 2,
+   "beat": "B099.1",
+   "img": "p02.jpg",
+   "visual": "new",
+   "balloons": [
+    "The river rose over its bank.",
+    "She paid the cash into the bank."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank.",
+    "She",
+    "paid",
+    "the",
+    "cash",
+    "into",
+    "the",
+    "bank."
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.357,
+     0.139
+    ],
+    [
+     0.379,
+     0.03,
+     0.749,
+     0.139
+    ]
+   ],
+   "area": 0.077
+  },
+  {
+   "panel": 3,
+   "beat": "B099.2",
+   "img": "p03.jpg",
+   "visual": "new",
+   "balloons": [
+    "On its own, bank brings the same direction to both.",
+    "Add it the way we have so far, and the two sentences can't tell their banks apart."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank.",
+    "She",
+    "paid",
+    "the",
+    "cash",
+    "into",
+    "the",
+    "bank."
+   ],
+   "balloon_boxes": [
+    [
+     0.52,
+     0.293,
+     0.903,
+     0.466
+    ],
+    [
+     0.02,
+     0.752,
+     0.455,
+     0.987
+    ]
+   ],
+   "area": 0.169
+  },
+  {
+   "panel": 4,
+   "beat": "B099.3",
+   "img": "p04.jpg",
+   "visual": "new",
+   "balloons": [
+    "We never mix these up, because we read every word in its context."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank.",
+    "She",
+    "paid",
+    "the",
+    "cash",
+    "into",
+    "the",
+    "bank."
+   ],
+   "balloon_boxes": [
+    [
+     0.52,
+     0.03,
+     0.917,
+     0.202
+    ]
+   ],
+   "area": 0.069
+  },
+  {
+   "panel": 5,
+   "beat": "B100",
+   "img": "p05.jpg",
+   "visual": "new",
+   "balloons": [
+    "So the words before bank have to change what it means.",
+    "And the only thing they have is their direction."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank.",
+    "She",
+    "paid",
+    "the",
+    "cash",
+    "into",
+    "the",
+    "bank."
+   ],
+   "balloon_boxes": [
+    [
+     0.52,
+     0.03,
+     0.902,
+     0.202
+    ],
+    [
+     0.527,
+     0.238,
+     0.949,
+     0.411
+    ]
+   ],
+   "area": 0.139
+  },
+  {
+   "panel": 6,
+   "beat": "B100.1",
+   "img": "p06.jpg",
+   "visual": "new",
+   "balloons": [
+    "Bank borrows some of theirs.",
+    "River pulls it toward water. Cash pulls it toward money."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank.",
+    "She",
+    "paid",
+    "the",
+    "cash",
+    "into",
+    "the",
+    "bank.",
+    "water",
+    "money"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.36,
+     0.139
+    ],
+    [
+     0.527,
+     0.155,
+     0.96,
+     0.327
+    ]
+   ],
+   "area": 0.112
+  },
+  {
+   "panel": 7,
+   "beat": "B100.2",
+   "img": "p07.jpg",
+   "visual": "new",
+   "balloons": [
+    "It's still adding, but not one simple sum anymore.",
+    "Every word takes a little from every word before it, and its direction keeps turning."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank."
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.423,
+     0.202
+    ],
+    [
+     0.441,
+     0.03,
+     0.874,
+     0.265
+    ]
+   ],
+   "area": 0.171
+  },
+  {
+   "panel": 8,
+   "beat": "B100.3",
+   "img": "p08.jpg",
+   "visual": "new",
+   "balloons": [
+    "Not every word lends the same amount.",
+    "River lends a lot. \"The\" lends almost nothing."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank."
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.462,
+     0.139
+    ],
+    [
+     0.48,
+     0.03,
+     0.897,
+     0.202
+    ]
+   ],
+   "area": 0.12
+  },
+  {
+   "panel": 9,
+   "beat": "B100.4",
+   "img": "p09.jpg",
+   "visual": "new",
+   "balloons": [
+    "And they don't look back just once.",
+    "Again and again, each word looks back, and its meaning gets deeper."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank.",
+    "water"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.418,
+     0.139
+    ],
+    [
+     0.441,
+     0.03,
+     0.875,
+     0.202
+    ]
+   ],
+   "area": 0.118
+  },
+  {
+   "panel": 10,
+   "beat": "B101",
+   "img": "p10.jpg",
+   "visual": "new",
+   "balloons": [
+    "This looking back is called attention.",
+    "Google's 2017 paper put it right in the title: Attention Is All You Need."
+   ],
+   "tags": [
+    "ATTENTION",
+    "Attention Is All You Need",
+    "3.2 Quadrillion Tokens"
+   ],
+   "balloon_boxes": [
+    [
+     0.465,
+     0.03,
+     0.882,
+     0.139
+    ],
+    [
+     0.02,
+     0.766,
+     0.459,
+     0.938
+    ]
+   ],
+   "area": 0.122
+  },
+  {
+   "panel": 11,
+   "beat": "B101.1",
+   "img": "p11.jpg",
+   "visual": "new",
+   "balloons": [
+    "Remember the context window, everything the model is reading right now?",
+    "That's how far a word can look back."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank.",
+    "context window"
+   ],
+   "balloon_boxes": [
+    [
+     0.387,
+     0.196,
+     0.752,
+     0.431
+    ],
+    [
+     0.355,
+     0.613,
+     0.769,
+     0.722
+    ]
+   ],
+   "area": 0.131
+  },
+  {
+   "panel": 12,
+   "beat": "B101.1",
+   "img": "p12.jpg",
+   "visual": "new",
+   "balloons": [
+    "Every word in your prompt borrows from every word before it."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank.",
+    "context window"
+   ],
+   "balloon_boxes": [
+    [
+     0.496,
+     0.196,
+     0.755,
+     0.431
+    ]
+   ],
+   "area": 0.061
+  },
+  {
+   "panel": 13,
+   "beat": "B101.2",
+   "img": "p13.jpg",
+   "visual": "new",
+   "balloons": [
+    "But how much should each word lend, and to which?",
+    "That's a whole new set of knobs to set."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank."
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.434,
+     0.202
+    ],
+    [
+     0.457,
+     0.03,
+     0.899,
+     0.139
+    ]
+   ],
+   "area": 0.12
+  },
+  {
+   "panel": 14,
+   "beat": "B102",
+   "img": "p14.jpg",
+   "visual": "new",
+   "balloons": [
+    "Translations helped set the first ones.",
+    "But there are only so many translations, and there are a lot of knobs. We need far more equations."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank."
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.455,
+     0.139
+    ],
+    [
+     0.504,
+     0.03,
+     0.908,
+     0.265
+    ]
+   ],
+   "area": 0.143
+  },
+  {
+   "panel": 15,
+   "beat": "B102.1",
+   "img": "p15.jpg",
+   "visual": "new",
+   "balloons": [
+    "Luckily, there's one kind we have plenty of, and it's simple.",
+    "Hide the next word, and guess it."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank,",
+    "and",
+    "flooded",
+    "the"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.393,
+     0.202
+    ],
+    [
+     0.41,
+     0.03,
+     0.787,
+     0.139
+    ]
+   ],
+   "area": 0.106
+  },
+  {
+   "panel": 16,
+   "beat": "B102.2",
+   "img": "p16.jpg",
+   "visual": "new",
+   "balloons": [
+    "Every page ever written already holds the answers.",
+    "Each word is the answer for the words before it."
+   ],
+   "tags": [],
+   "balloon_boxes": [
+    [
+     0.316,
+     0.03,
+     0.743,
+     0.202
+    ],
+    [
+     0.379,
+     0.238,
+     0.81,
+     0.411
+    ]
+   ],
+   "area": 0.148
+  },
+  {
+   "panel": 17,
+   "beat": "B102.3",
+   "img": "p17.jpg",
+   "visual": "new",
+   "balloons": [
+    "And to guess the next word well, a model has to know how every word before it shapes the meaning."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank,",
+    "and",
+    "flooded",
+    "the"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.415,
+     0.265
+    ]
+   ],
+   "area": 0.093
+  }
+ ]
+}

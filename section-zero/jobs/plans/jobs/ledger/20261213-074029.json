@@ -1,0 +1,98 @@
+[
+ {
+  "job_id": "TLDR-0729",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/13262.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "7657/8280 pending fm target_file, 6044 duplicate, L-516",
+  "enqueued_at": 1797165480.4174504
+ },
+ {
+  "job_id": "VAL-CONTIG-B061",
+  "author": "ravi",
+  "files": [
+   "context/reports/VAL-CONTIG-B061.md",
+   "jobs/ctx/12763.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "VAL-CONTIG-B061.md": [
+    0,
+    2566
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: b061-065 retimed +6.003800s, B061 start == B060 end 411.979378, validator 17->10, enqueue 1797165411450",
+  "enqueued_at": 1797165485.0444005
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-073831.json"
+  ],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 8028f62 ledger (2 jobs)",
+  "enqueued_at": 1797165511.9129002
+ },
+ {
+  "job_id": "SYNC-MERGE-0740",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12762.md",
+   "jobs/ctx/12765.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0740",
+  "author": "ravi",
+  "files": [
+   "context/beatids.py",
+   "context/units/unit-07/render_v2/log_r06.txt",
+   "context/units/unit-07/render_v2/log_r14.txt",
+   "context/units/unit-07/render_v2/r14.json",
+   "context/units/unit-07/render_v2/rt06.json",
+   "context/units/unit-07/render_v2/rt14.json",
+   "context/units/unit-07/restore_boxes_v1.json",
+   "context/units/unit-12/panels_v1.json",
+   "context/units/unit-12/v1work/render/p03.proj.json",
+   "context/units/unit-13/PROMPTS.md",
+   "context/units/unit-13/v1work/scene_u13_v1.py"
+  ],
+  "lines_added": 1469,
+  "lines_removed": 868,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    3764,
+    4104
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]
