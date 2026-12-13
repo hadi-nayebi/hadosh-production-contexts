@@ -8208,3 +8208,11 @@ Evidence: plans/context/claim_gate.py gate_review_pick; rows 11236/3301 fm revie
 | L-585 two-expired-counters-disagree | applied: Converge quoted no expired count this run; proof-batch dls named from HQ ids only, no single-counter expired claim | 13:37 EST |
 | L-586 parent-flip-deadline-after-redo-proof | applied: minted no parent/redo pair; governing rows name review dls 15:45/16:00 after mint, no parent dl before proof | 13:37 EST |
 | L-587 proof-hold-rows-repicked-for-review | applied: picked 0 reviews; 17274/17275 named done-unreviewed awaiting real verdict, not re-picked | 13:37 EST |
+
+## L-588 · 2026-12-13 13:43 EST · Dashboard — a busy count taken before refill is not the busy count after it
+Mistake: dispatcher cron 13:34 wrote 'slots 4 busy 0 ... refilled 4' (busy counted pre-refill) beside STATUS busy=4; collector v123 cron-wins rule read a false mismatch and its zero-drop (`if _run73`) turned busy 0/4 into workers running None — WORKERS ?/4 on Hadi's page beside 4 running job rows.
+Fix: collector v126 cron effective busy = busy+refilled capped at slots, zero x/y accepted as a real zero, test_v126 planted (busy0+refilled4=4, busy2 no refill=2, 0/4 parses). Apply: any counter sampled mid-cycle names its phase (pre/post refill) or reports the end-of-cycle value; a parser treating 0 as absent manufactures unknowns.
+Evidence: hidden_files/dispatcher/LOG.md 13:34; dashboard collect.py v126 test_v126 PASS; snapshot gen13:40 workers 4/4 status_mismatch=false.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | taught+applied: v126 cron busy+refilled, zero accepted, workers ?/4 -> 4/4 | 13:44 EST |

@@ -1,0 +1,63 @@
+[
+ {
+  "job_id": "STD-B099-1-1",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/17811.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: B099.1 STANDARDS TARGETS 15 bullets CPS19.8 WATCH card>=3.65s"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review ok5/wrong0 + lessons L-583/584/585 + uptake + HQ learning-20261213-1313",
+  "enqueued_at": 1797185833.0438468
+ },
+ {
+  "job_id": "GAP-1243-1213",
+  "author": "ravi",
+  "files": [
+   "context/B098.md",
+   "context/B100.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B098.md": [
+    13348,
+    14036
+   ],
+   "B100.md": [
+    13838,
+    14152
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797186000.5211341
+ },
+ {
+  "job_id": "SWEEP-1343",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-05/v4work/overlay_spec_u05_v4.json",
+   "context/units/unit-05/v4work/render/p19.proj.json",
+   "context/units/unit-12/v2work/render/p14.proj.json"
+  ],
+  "lines_added": 7,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
