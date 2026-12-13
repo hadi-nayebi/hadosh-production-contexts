@@ -1,0 +1,9 @@
+{
+ "job": "LAYER-B071-1",
+ "row": 3289,
+ "author": "noema",
+ "target": "system/scenes/section-zero/b066-071.json",
+ "base_blob": "2c23e1ef400530caec0cae67c1ce9dabf0fa813d",
+ "base_commit": "274dfba723230d97361a90cde9c47aa6cca49e3c",
+ "msg": "execute: B071 computer void b071-void node[457.151149,463.130192] seamless from b068-void, same grade/asset, B071 visual.layers[0]=b071-void"
+}

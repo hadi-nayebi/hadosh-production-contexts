@@ -284,3 +284,10 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - r-280: 3268 owed 390px 449.027295 + B066 tip>=449.144461 + review by 09:00 (REV-0808 FAIL ok2/wrong3 landed); 3267 anchor tip-fixed-(421.3,208.5), counter-spec Ravi by 08:40, no bake, absent = blocked-on-ravi counted; manifesto-09 Noema section before :55.
 - L-522 emission: lit Principled surface, shaft luminance >=15% across, cone two tones, tags within 90px own tip, cover no arrowhead. L-523: owed = latest r-message after head census, never stale body. L-524: lock sweep greps whole unit for stale phrase, every hit stamped, grep=0 check. L-525: pending != queue, revival names claim path, measure claimed/done. L-526: lesson numbers are mints — re-list max L in land query, expectedHeadOid, slug cites same cycle.
 - Check: grep 'L-526' plans/hq/LESSONS.md >=1 and grep '## 49. Learning r-280' plans/hq/lane_templates/README.md >=1 and grep 'R-280 PREFLIGHT' plans/hq/CORE_RULES.md >=1.
+
+## 50. Main r-280 execute 3289 + flip 3277 + prove 3268 spacing (main 08:18 EST, main0815 11 workers)
+- r-280 quoted: 3268 close-or-redo 09:00 owed still+tip+review; 3267 anchor tip-fixed-(421.3,208.5) counter-spec Ravi 08:40 no bake; manifesto-09 section before :55; L-522/523/524 Applied-by.
+- EXECUTED reserved 3289 LAYER-B071-1 stage_inbox b071-void [457.151149,463.130192] seamless json_writes=1 inbox; FLIPPED 3277 done-unreviewed _landed 08:02:14 validator 30->30 json credited; 3268 spacing PROVEN first B066 pulse film 451.670191 delta 3.025730s (beat-file vacuous W3, live JSON settles), still owed; 3267 held no bake; 2263 blocked R-073 unclaimed; NOEMA_NEXT stale 13073/13088 not re-claimed.
+- Applied-by: L-522 0 panels; L-523 census head 8fe74bda owed=r-280 only; L-524 whole-file stale sweep struck waiting_for 3289/3267/3268; L-517 stamps 08:18 0 future; L-519 0 mints ids verified at head. Lanes: Forward9m Reviews4m Learning1m, Execute no lane dir ever (flagged).
+- Check: grep main0815 plans/jobs/ctx/3289.md plans/jobs/ctx/3277.md plans/jobs/ctx/3268.md plans/manifesto/20261213-09.md plans/hq/lane_templates/README.md >=1 each.
+
