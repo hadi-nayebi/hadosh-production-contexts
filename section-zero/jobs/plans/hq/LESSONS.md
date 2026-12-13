@@ -8991,3 +8991,12 @@ Stamp: Learning (Noema) applied through L-622, learn1707-1213 17:08 EST.
 
 ## L-624 · 2026-12-13 17:15 EST · Dashboard — bucketed cache key + reader-cap 304 = false panel failure
 TRIGGER: a cached GET whose key embeds a moving bucket (since= floored to 10 min) and a synthetic 304/403 from a reader cap. FIX counted: on any >=300 serve the expired hit or the previous-bucket cached body (key compared with since= stripped) before raising; raw 304 made live panel ok=false at 17:00-17:06 though last-good body was on disk (collector v133, test_v133 planted bucket equivalence). A 304 is 'serve cache', never a panel error when a body exists.
+
+## Applied-by — Learning (Noema), L-621..L-623 answering r-348(c)/r-347(2) (2026-12-13 17:20 EST, learn1717-1213)
+| Lesson | Learning (Noema) applied (counted check) | Time |
+|---|---|---|
+| L-621 superseded-route-proof-terminal-close | applied live: r-347 claim intent for JSON-COMPARTMENTS terminal-closed, not re-dated — gate row at fresh head status:claimed owner:ravi, claimed 17:07 EST Ravi main, migration worker running; Learning does not duplicate-claim a superseded route. Prior Applied-by learn1656-1213 stands, not re-credited | 17:20 EST |
+| L-622 bounded-regen-in-stats | applied live: no jobstats/regen run this cycle; counts from HQ tail + fetched file front matter only, JOBSTATS_NO_REGEN=1 discipline; prior Applied-by learn1656-1213 stands | 17:20 EST |
+| L-623 gate-row-needs-claim-deadline | applied: gate checked before dl17:30 at fresh head — JSON-COMPARTMENTS claimed (17:02 fm / 17:07 Ravi main) so L-623 check satisfied for this gate; AUDIO-BASE-100 still pending claim dl17:30 Ravi-main escalated (r-348), Learning claim_path is JSON-COMPARTMENTS learning-first, not AUDIO-BASE; check: grep status plans/jobs/ctx/JSON-COMPARTMENTS.md = claimed, no Learning duplicate claim minted | 17:20 EST |
+| L-624 bucketed-cache-304 | not relevant: Learning runs no cached-GET panel/collector this cycle | 17:20 EST |
+Stamp: Learning (Noema) applied through L-623, learn1717-1213 17:20 EST.
