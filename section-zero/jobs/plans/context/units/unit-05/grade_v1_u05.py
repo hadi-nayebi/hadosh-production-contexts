@@ -28,18 +28,32 @@ def styled(fr):
     po = Image.blend(sm, ImageOps.posterize(sm, 4), 0.5)
     e = np.asarray(fr.convert('L').filter(ImageFilter.FIND_EDGES), float)
     a = np.asarray(po, float); ink = (e > 38)[..., None]
+    a = np.where(np.asarray(fr.convert('L'))[..., None] < 40, soft(fr), a)   # dark void/background stays soft (no hard posterize ovals)
     return Image.fromarray(np.where(ink, a * 0.55, a).clip(0, 255).astype('uint8'))
+def soft(fr):
+    """background pass: median + light smooth only (no posterize) so the navy haze and glows stay soft (fresh check v1 look note)."""
+    return np.asarray(fr.filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.SMOOTH), float)
 def gen(n, src):
     fr = NC(n); f = sorted(glob.glob(os.path.join(H, 'comic_v1', f'media-generation-u05-{src}-*.jpg')), key=os.path.getmtime)[-1]
     pa = Image.open(f).convert('RGB').resize((W, HH), Image.LANCZOS); pa, s, dx, dy, sc = align(fr, pa)
     bf = np.asarray(fr.filter(ImageFilter.GaussianBlur(R)), float); bp = np.asarray(pa.filter(ImageFilter.GaussianBlur(R)), float)
     o = (np.asarray(pa, float) + bf - bp).clip(0, 255)
+    # fresh check v1 fix: the comic may only carry ink on the frame's OWN objects (arrows, boats, origin dot). Outside a dilated
+    # object mask of the nocap frame, the panel is the frame's soft background (glow, haze) -> removes invented discs/bands/rectangles.
+    e = np.asarray(fr.convert('L').filter(ImageFilter.FIND_EDGES), float)
+    m = Image.fromarray(((e > 22) * 255).astype('uint8')).filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(4))
+    m = (np.asarray(m, float) / 255)[..., None]
+    o = o * m + soft(fr) * (1 - m)
     Image.fromarray(o.astype('uint8')).save(os.path.join(OUT, f'p{n:02d}.jpg'), quality=93)
     return f'p{n:02d} GEN src={os.path.basename(f)[:44]} align s={s:.2f} dx={dx} dy={dy} scale={sc}'
-PLAN = {1: 'hinge', **{n: 'code' for n in (2, 3, 4, 5, 6, 7, 8, 9, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25)},
+PLAN = {1: 'hinge', **{n: 'code' for n in (2, 3, 4, 5, 6, 7, 8, 9, 15, 21, 22, 23, 24, 25)},
+        16: 'p16-v2l', 17: 'p16-v2l', 18: 'p18-v2l', 19: 'p19-v2l', 20: 'p20-v2l',
         10: 'p14-v1b', 11: 'p14-v1b', 12: 'p14-v1b', 13: 'p14-v1b', 14: 'p14-v1b', 26: 'p26-v1', 27: 'p27-v1'}
 LOG = []
+import sys
+ONLY = {int(x) for x in sys.argv[1:]}
 for n, how in PLAN.items():
+    if ONLY and n not in ONLY: continue
     if how == 'hinge':
         shutil.copy(os.path.join(H, '..', 'unit-04', 'panels_v1', 'p10.jpg'), os.path.join(OUT, 'p01.jpg')); LOG.append('p01 HINGE = unit-04/panels_v1/p10.jpg')
     elif how == 'code':

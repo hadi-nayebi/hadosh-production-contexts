@@ -1,0 +1,11 @@
+samples 360000 span/frame mismatches 0
+  max|diff| 8e-08 at T=35.7333 ('tray', 'tray/tray-landing-b008/tray-landing', 'y')
+  max|diff| 5.88e-09 at T=6.3417 ('book', 'book/turning-page-1', 'opacity')
+  max|diff| 4.52e-09 at T=6.2042 ('book', 'book/turning-page-2', 'opacity')
+  max|diff| 3.84e-09 at T=35.4667 ('tray', 'tray/tray-landing-b008/tray-landing', 'opacity')
+  max|diff| 3.46e-09 at T=6.6042 ('book', 'book/turning-page-3', 'opacity')
+  max|diff| 8.65e-10 at T=35.6708 ('tray', 'tray/tray-landing-b008/tray-contact-shadow', 'opacity')
+  max|diff| 1.63e-10 at T=35.6000 ('tray', 'tray/tray-landing-b008/tray-contact-shadow', 'scale')
+  max|diff| 1.17e-13 at T=35.6000 ('tray', 'tray/tray-landing-b008/tray-landing', 'pose')
+  max|diff| 1.65e-14 at T=33.5500 ('computer', 'computer/computer-b008-b009/restage-handoff-screen-wakes/handoff-screen-wakes', 'opacity')
+  max|diff| 6.66e-16 at T=1.5917 ('computer', 'computer/screen-wakes', 'opacity')

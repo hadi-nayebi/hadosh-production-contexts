@@ -61,8 +61,8 @@ def _place_all(img, balloons, keepout, S, iw, ih, placed, ban):
     free = lambda x0, y0, x1, y1: S[y1, x1] - S[y0, x1] - S[y1, x0] + S[y0, x0] == 0
     for bi, text in enumerate(balloons):
         best = None
-        for B in (Lt.B_MAIN, 48, 46):
-            for mw in (0.62, 0.52, 0.44, 0.36, 0.30, 0.25, 0.21, 0.75, 0.88):
+        for B in (Lt.B_MAIN, 48, 46, 44):  # 44 px = still above the LETTERING_STANDARD 42 px floor
+            for mw in (0.62, 0.52, 0.44, 0.36, 0.30, 0.25, 0.21, 0.185, 0.75, 0.88):
                 L = Lt.layout(text, mw * iw, B); w, h = int(L['w']), int(L['h'])
                 if w > 0.9 * iw: continue
                 for yy in range(8, ih - h - 8, 8):
@@ -73,7 +73,7 @@ def _place_all(img, balloons, keepout, S, iw, ih, placed, ban):
                         if any(Lt.overlap(fb, k) for k in keepout): continue
                         if bi == 0 and any(Lt.overlap((xx, yy, xx + w, yy + h), k) for k in ban): continue
                         if any(Lt.overlap((xx - 14, yy - 14, xx + w + 14, yy + h + 14), q[2]) for q in placed): continue
-                        if bi and placed and not (yy >= placed[0][2][3] or xx >= placed[0][2][2] + 20 or (xx >= placed[0][0] and yy >= placed[0][1] - 0.05 * ih)): continue  # reading order: 2nd below the 1st, or entirely to its right (P13: lower-left then right, the only fit)  # reading order: 2nd right of (not above) or below the 1st
+                        if bi and placed and not (yy >= placed[0][1] + 0.02 * ih or (xx >= placed[0][2][2] + 20 and yy >= placed[0][1] - 0.02 * ih)): continue  # reading order (fresh check v3): 2nd starts lower than the 1st, or level and to its right  # reading order: 2nd right of (not above) or below the 1st
                         best = (xx, yy, (xx, yy, xx + w, yy + h), L); break
                     if best and best[1] == yy: break
             if best: break

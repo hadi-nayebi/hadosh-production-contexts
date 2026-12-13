@@ -15,9 +15,9 @@ K_RISE = [(0.0, 0.0, 0.42, 0.12), (0.0, 0.26, 1.0, 0.44), (0.18, 0.44, 0.75, 1.0
 TAGS = [(0.225, 0.0, 0.40, 0.10), (0.075, 0.07, 0.235, 0.16), (0.375, 0.07, 0.555, 0.16), (0.505, 0.17, 0.615, 0.25), (0.615, 0.16, 0.755, 0.24),
         (0.55, 0.27, 0.70, 0.35), (0.645, 0.36, 0.78, 0.44), (0.675, 0.45, 0.81, 0.53), (0.215, 0.38, 0.33, 0.46), (0.28, 0.47, 0.39, 0.55),
         (0.255, 0.58, 0.385, 0.66), (0.18, 0.65, 0.36, 0.73), (0.33, 0.66, 0.44, 0.74)]   # the 13 tag boxes, measured on our frames (fresh check v1: dim tags were missed)
-TAGS = [(a - 0.02, b - 0.02, c + 0.02, d + 0.02) for a, b, c, d in TAGS]
+TAGS = [(a - 0.012, b - 0.015, c + 0.012, d + 0.015) for a, b, c, d in TAGS]
 FAN = [(0.20, 0.08, 0.62, 0.58)]   # dim arrow fan around the centre point (0.39, 0.33)
-K_FLOWER = TAGS + FAN + [(0.15, 0.62, 0.50, 0.80)]   # fresh_check_v2: houseboat/cutter tag bottoms + stem foot need clearance
+K_FLOWER = TAGS + FAN + [(0.15, 0.62, 0.50, 0.825)]   # fresh_check_v2/v3: houseboat/cutter tag bottoms + stem foot need clearance
 K_BRACKET = K_FLOWER + [(0.20, 0.72, 0.52, 0.84)]   # handwritten [ size, history, speed ] on P14-P17 frames  # bracket text; rest of the 13-tag content found from the frame itself  # 13-tag frames: content found from the frame itself (occupancy mask in build_pdf_u04.place_zones)
 K_PHOTO = TAGS + FAN + [(0.69, 0.48, 0.96, 0.76)]  # snapshot fills the frame: balloon may sit only on its blurred-window background (frame mask)
 Z_FLOWER = [(0.565, 0.0, 0.99, 0.16), (0.82, 0.10, 0.995, 0.62)]
@@ -45,8 +45,8 @@ MOVES = {
  9: ("Held still: 13-ray flower, fixed camera, keepsake card lower right; a deliberate search silence follows the question.", K_FLOWER, Z_FLOWER),
  10: ("One focus ease 284.07-284.75 s: the other 11 rays and tags dim, houseboat + cutter rays turn dark green with light-green tags "
       "(tip rings peak 284.44 / 285.62 per JSON); the keepsake card departs 283.41-283.94 s.", K_FLOWER, Z_FLOWER),
- 11: ("SKELETON: black screen with a white placeholder caption of the whole B043 line (286.2-291.7 s); no picture is built for B043 yet.", [], Z_BLACK),
- 12: ("SKELETON: same black caption card held for the second sentence.", [], Z_BLACK),
+ 11: ("SKELETON: black screen with a white placeholder caption of the whole B043 line (286.2-291.7 s); no picture is built for B043 yet.", [(0.0, 0.0, 0.46, 0.08)], Z_BLACK),
+ 12: ("SKELETON: same black caption card held for the second sentence.", [(0.0, 0.0, 0.46, 0.08)], Z_BLACK),
  13: ("The flower returns in the selected-pair state (pair green, others dim), camera fixed; a white SKELETON placeholder caption with "
       "the beat's words sits over the middle of the picture. No hull/cabin light yet. AUDIO OWED: take says \"Where does that show up?\"", K_FLOWER, Z_FLOWER),
  14: ("Handwritten dark-green \"[ size, history, speed ]\" appears on the tray under the pair (present by 298.4 s). No arrow moves on "
@@ -98,7 +98,7 @@ JOIN = set()  # two short sentences of one beat lettered as one balloon (still <
 for p in P:
     if p['panel'] in JOIN: p['balloons'] = [' '.join(p['balloons'])]
     m, k, z = MOVES[p['panel']]; p['moves'] = m; p['keepout'] = k; p['zones'] = z
-    if p['panel'] >= 7 and p['panel'] not in (11, 12): p['free_below'] = 0.80 if p['panel'] in (7, 8, 9, 10, 13, 18) else 0.76
+    if p['panel'] >= 7 and p['panel'] not in (11, 12): p['free_below'] = 0.825 if p['panel'] in (7, 8, 9, 10, 13, 18) else 0.76
     if p['panel'] in (14, 15, 16, 17): p['keepout'] = K_BRACKET
     # skeleton placeholder captions are not drawn in the comic: free space is read from the frame the comic was drawn from
     p['occ_frame'] = {13: 10, 18: 10, 17: 14}.get(p['panel'], p['panel'])

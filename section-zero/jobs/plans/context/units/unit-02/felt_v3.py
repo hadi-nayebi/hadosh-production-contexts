@@ -11,7 +11,11 @@ from PIL import Image, ImageFilter, ImageOps, ImageDraw
 H = os.path.dirname(os.path.abspath(__file__)); src, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
 W, HH, TOL = 1280, 720, 10
 TRAY = (285, 70, 1110, 665)          # felt interior of the fixed tray camera (rim excluded)
-LABEL = {'p05': [(900, 345, 1075, 405)], 'p13': [(888, 334, 1082, 404)]}
+SHADOW = {'p22'}   # fresh_check_v3: P23 hatched shadow ovals + ghost galleon outline
+LABEL = {'p05': [(900, 345, 1075, 405)], 'p13': [(888, 334, 1082, 404)], 'p12': [(893, 228, 1082, 312)]}   # re-inked labels
+PATCH = {'p03': [(944, 462, 1022, 560)],   # fresh_check_v3 minor: the 8 is still fading in on the frame
+         'p05': [(582, 262, 738, 338), (770, 405, 830, 470)],   # fresh_check_v3: yacht portholes (frame), ghost disc by the 4 marker
+         'p22': [(446, 318, 494, 344), (1013, 300, 1042, 324)]}   # P23 residual hatch strokes (canoe shadow, galleon hull edge)
 def soft(fr):
     sm = fr.filter(ImageFilter.SMOOTH_MORE); return Image.blend(sm, ImageOps.posterize(sm, 5), 0.3)
 for nm in sys.argv[3:]:
@@ -23,7 +27,10 @@ for nm in sys.argv[3:]:
     x0, y0, x1, y1 = TRAY; reg = fa[y0:y1, x0:x1].reshape(-1, 3)
     med = np.median(reg, 0); near = reg[np.abs(reg - med).max(1) < 14]; felt = np.median(near, 0)[None, None, :]
     dist = np.abs(fa - felt).max(2)
-    obj = Image.fromarray(((dist > 24) * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5))
+    if nm in SHADOW:   # frame drop shadows = felt darkened evenly in R,G,B: treat as felt so the comic's hatched shadow ovals go
+        rt = fa / felt; lum = rt.mean(2); shade = (rt.max(2) - rt.min(2) < 0.07) & (lum > 0.55) & (lum < 0.97)
+        dist = np.where(shade, 0, dist)
+    obj = Image.fromarray(((dist > 24) * 255).astype('uint8')).filter(ImageFilter.MaxFilter(3))
     plain = np.asarray(obj, float) < 128
     inside = np.zeros(dist.shape, bool); x0, y0, x1, y1 = TRAY; inside[y0:y1, x0:x1] = True
     so = np.asarray(soft(fr), float); o = np.asarray(pa, float)
@@ -34,7 +41,7 @@ for nm in sys.argv[3:]:
     w = m[..., None]
     o2 = o * (1 - w) + so * w
     pm = Image.new('L', (W, HH), 0); dd = ImageDraw.Draw(pm)
-    for bx in LABEL.get(nm, []): dd.rectangle(bx, fill=255)
+    for bx in LABEL.get(nm, []) + PATCH.get(nm, []): dd.rectangle(bx, fill=255)
     pm = np.asarray(pm.filter(ImageFilter.GaussianBlur(4)), float)[..., None] / 255
     o2 = o2 * (1 - pm) + so * pm
     res = Image.fromarray(o2.clip(0, 255).astype('uint8')); dr = ImageDraw.Draw(res)
@@ -44,4 +51,4 @@ for nm in sys.argv[3:]:
         if len(xs) > 50:
             bb = (a + xs.min() - 1, b + ys.min() - 1, a + xs.max() + 1, b + ys.max() + 1); dr.rounded_rectangle(bb, 7, outline=(58, 44, 30), width=2)
     res.save(os.path.join(out, nm + '.jpg'), quality=93)
-    print(f'{nm}: plain-felt px {int((plain & inside).sum())}, departures fixed {int(bad.sum())}, label patch {nm in LABEL}')
+    print(f'{nm}: plain-felt px {int((plain & inside).sum())}, departures fixed {int(bad.sum())}, label patch {nm in LABEL} patches {len(PATCH.get(nm, []))}')

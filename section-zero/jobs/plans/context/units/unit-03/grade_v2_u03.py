@@ -111,7 +111,7 @@ def grade(nm, comic_path, patches=(), cards=True, log=None):
     for bx in boxes:
         if bx: dd.rectangle(bx, fill=255)
     pmm = marr(pm.filter(ImageFilter.GaussianBlur(5)))[..., None]
-    o = o * (1 - pmm) + so * pmm
+    o = o * (1 - pmm) + fa * pmm   # exact frame pixels (soft frame greyed tag text, recheck2)
     # (7) teal ink where the frame has teal ink
     r, g, b = fa[..., 0], fa[..., 1], fa[..., 2]
     teal = (g > r + 15) & (g > b + 3) & (g < 140) & (r < 90)

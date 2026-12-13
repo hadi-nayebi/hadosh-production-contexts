@@ -68,9 +68,9 @@ def _place_all(img, balloons, keepout, S, iw, ih, placed, ban):
             for mw in (0.62, 0.52, 0.44, 0.36, 0.30, 0.25, 0.21, 0.75, 0.88):
                 L = Lt.layout(text, mw * iw, B); w, h = int(L['w']), int(L['h'])
                 if w > 0.9 * iw: continue
-                for yy in range(8, ih - h - 8, 8):
+                for yy in range(24, ih - h - 24, 8):
                     if best and yy >= best[1]: break
-                    for xx in range(8, iw - w - 8, 8):
+                    for xx in range(24, iw - w - 24, 8):
                         if not free(xx, yy, xx + w, yy + h): continue
                         fb = (xx / iw, yy / ih, (xx + w) / iw, (yy + h) / ih)
                         if any(Lt.overlap(fb, k) for k in keepout): continue

@@ -234,7 +234,7 @@ def main(argv):
     # until that line in the beat file itself carries CLOSED (row 7107 restamp lived only in
     # the job file, B052.md:105 unstamped; row 7401 false restore claim same class).
     if status == 'done-unreviewed':
-        for _beat, _ln in re.findall(r'STAMP:(B\d{3}[a-z]?):(\d+):', jt):
+        for _beat, _ln in re.findall(r'STAMP:(B\d{3}(?:\.\d+)?[a-z]?):(\d+):', jt):
             _bp = L + f'context/{_beat}.md'
             _lines = open(_bp, errors='ignore').read().splitlines() if os.path.exists(_bp) else []
             _line = _lines[int(_ln)-1] if 0 < int(_ln) <= len(_lines) else ''

@@ -1,0 +1,139 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U01-5",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U01-5.md",
+   "jobs/UPDF-APPLY-U01-5/after1.txt",
+   "jobs/UPDF-APPLY-U01-5/before.txt",
+   "jobs/UPDF-APPLY-U01-5/equiv.py",
+   "jobs/UPDF-APPLY-U01-5/equiv.txt",
+   "jobs/UPDF-APPLY-U01-5/fold_clocks.py",
+   "jobs/UPDF-APPLY-U01-5/identity_png.py",
+   "jobs/UPDF-APPLY-U01-5/offsets-before.txt",
+   "jobs/UPDF-APPLY-U01-5/offsets.py",
+   "jobs/UPDF-APPLY-U01-5/offsets.txt",
+   "jobs/UPDF-APPLY-U01-5/removed_clocks.json",
+   "jobs/UPDF-APPLY-U01-5/render.log",
+   "jobs/UPDF-APPLY-U01-5/validator-7176-root-pristine.txt",
+   "jobs/UPDF-APPLY-U01-5/validator-7176-root.txt",
+   "jobs/ctx/7176.md"
+  ],
+  "lines_added": 865,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "UPDF-APPLY-U01-5.md": [
+    0,
+    3877
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: fold computer/book/tray clocks, identity 155/155, offsets <=0.0034",
+  "enqueued_at": 1797136445.2965565
+ },
+ {
+  "job_id": "SYNC-MERGE-2334",
+  "author": "ravi",
+  "files": [
+   "context/B099.md",
+   "context/B102.md",
+   "jobs/ctx/10123.md",
+   "jobs/ctx/10133.md",
+   "jobs/ctx/10143.md",
+   "jobs/ctx/2203.md",
+   "jobs/ctx/2205.md",
+   "jobs/ctx/2206.md",
+   "jobs/ctx/3229.md",
+   "jobs/ctx/3318.md",
+   "jobs/ctx/3389.md",
+   "jobs/ctx/3672.md",
+   "jobs/ctx/3673.md",
+   "jobs/ctx/3675.md",
+   "jobs/ctx/3681.md",
+   "jobs/ctx/5033.md",
+   "jobs/ctx/5456.md",
+   "jobs/ctx/5458.md",
+   "jobs/ctx/5460.md",
+   "jobs/ctx/5461.md",
+   "jobs/ctx/5462.md",
+   "jobs/ctx/5463.md",
+   "jobs/ctx/5549.md",
+   "jobs/ctx/5563.md",
+   "jobs/ctx/5895.md",
+   "jobs/ctx/5896.md",
+   "jobs/ctx/6147.md",
+   "jobs/ctx/6172.md",
+   "jobs/ctx/6871.md",
+   "jobs/ctx/6872.md",
+   "jobs/ctx/6875.md",
+   "jobs/ctx/6902.md",
+   "jobs/ctx/8514.md",
+   "jobs/ctx/8524.md",
+   "jobs/ctx/8534.md",
+   "jobs/ctx/8544.md",
+   "jobs/ctx/8554.md",
+   "jobs/ctx/8564.md",
+   "jobs/ctx/8574.md",
+   "jobs/ctx/8584.md",
+   "jobs/ctx/8594.md",
+   "jobs/ctx/8604.md",
+   "jobs/ctx/8614.md",
+   "jobs/ctx/8624.md",
+   "jobs/ctx/8634.md",
+   "jobs/ctx/8644.md",
+   "jobs/ctx/8654.md",
+   "jobs/ctx/9160.md"
+  ],
+  "lines_added": 114,
+  "lines_removed": 50,
+  "beat_bytes": {
+   "B099.md": [
+    67487,
+    67434
+   ],
+   "B102.md": [
+    76155,
+    76097
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 48 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2334",
+  "author": "ravi",
+  "files": [
+   "context/citegate_baseline.txt",
+   "context/jobcommit.py",
+   "context/units/unit-02/felt_v3.py",
+   "context/units/unit-03/fresh_recheck2_v2.md",
+   "context/units/unit-03/grade_v2_u03.py",
+   "context/units/unit-03/patches_v2.json",
+   "context/units/unit-04/build_pdf_u04.py",
+   "context/units/unit-04/desc_v1.json",
+   "context/units/unit-04/make_desc_v1.py",
+   "context/units/unit-05/build_pdf_u05.py",
+   "context/units/unit-05/desc_v1.json",
+   "context/units/unit-05/grade_v1_u05.py",
+   "context/units/unit-05/make_consol_v1.py",
+   "context/units/unit-05/make_desc_v1.py",
+   "context/units/unit-05/panel_sources_v1.json"
+  ],
+  "lines_added": 1033,
+  "lines_removed": 911,
+  "beat_bytes": {
+   "fresh_recheck2_v2.md": [
+    0,
+    2449
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 15 drifted text files"
+ }
+]
