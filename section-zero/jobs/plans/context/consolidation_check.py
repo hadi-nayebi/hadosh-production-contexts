@@ -205,6 +205,16 @@ elif _ref.exists():
     elif not _unc and not re.search(r"\bmissing_cells[= ]0/\d+ (unchecked|unfilled)\b", _l1):
         _beat_defects.append(f"REF: {unit.name} REF.md line1 lacks unchecked 0/M "
                              f"(skeleton-vs-filled unmeasured): {_l1[:80]!r}")
+    # CTXREV-1343: REF denominator drift (unit-01 9/72 = 8 cols, unit-14
+    # 26/66 = 6 cols, unit-03 136 = 8x17) made missing_cells incomparable
+    # across units. Filled REF = 6 measured cols x rows: missing_cells
+    # denominator must equal unchecked denominator and divide by 6.
+    _mc = re.search(r"\bmissing_cells[= ](\d+)/(\d+)", _l1)
+    if _unc and int(_unc.group(1)) == 0 and _mc:
+        if int(_mc.group(2)) != int(_unc.group(2)) or int(_unc.group(2)) % 6:
+            _beat_defects.append(f"REF: {unit.name} REF.md denominator drift "
+                                 f"missing_cells {_mc.group(1)}/{_mc.group(2)} vs unchecked "
+                                 f"0/{_unc.group(2)} (filled REF = 6 cols x rows, restate)")
     # CTXREV-1043: REF citing a superseded storyboard/desc version read clean
     # (unit-07 REF sat on v1 OFF verdicts after v2 landed 20/20; unit-06 same
     # class, filled 10:24). Newest landed version in the unit dir wins.

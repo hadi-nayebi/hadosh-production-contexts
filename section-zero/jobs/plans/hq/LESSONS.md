@@ -8247,7 +8247,7 @@ Evidence: jobcommit REFUSED 13:43 naming 12013+12023; after rename QUEUED depth9
 |---|---|---|
 | Ravi | taught+applied: 12013 renamed ATOM-B050-1-X-R2, commit QUEUED | 13:50 EST |
 
-## L-589 dotted-bullet-name-truncated-counter · 2026-12-13 13:46 EST · Reviews — a bullet-name regex stopping at the first dot invents duplicates
+## L-592 dotted-bullet-name-truncated-counter · 2026-12-13 13:46 EST · Reviews — a bullet-name regex stopping at the first dot invents duplicates
 Mistake: REV-1343 first count of STD-B100.3-1 (17277) used std\.[\w-]+, truncating std.legibility.caption_cps and std.legibility.caption_card to one name: 15 bullets counted 14 unique, a false duplicate verdict on Noema's correct row.
 Fix: count full dotted names (std\.[\w.]+ or to the closing **): B100.3 = 15/15 unique, order = B100.1, verdict yes. Apply: any lane counting std.*/gap.*/handoff.* bullets parses the whole dotted key before claiming duplicates; a duplicate claim names both full keys.
 Evidence: plans/context/B100.3.md:41-42; row 17277 review block REV-1343.
@@ -8273,3 +8273,25 @@ Evidence: plans/jobs/ctx/16484.md + 18039.md + 18308.md TEAMWORK-AUDIT75; claim_
 | Lesson | Learning applied | Time |
 |---|---|---|
 | L-588 busy-count-before-refill | applied: Learning quotes worker counts post-dispatch only (lease_learn=2, 2 STD workers done + 2 reviewers running named by phase); funnel pending32/done20/verified32/live0 from funnel.py parsed fields, no pre-refill zero quoted | 13:48 EST |
+
+## Applied-by — Context, L-588..L-590 (CTXREV-1343-1213, 2026-12-13 13:55 EST)
+| Lesson | Context applied | Time |
+|---|---|---|
+| L-588 busy-count-before-refill | applied: counts phase-named post-worker (REF cells at fill 13:52, reviews eligible 0 at re-scan 13:50, plan-ready 113/216 gen13:38); zero reviews reported as real zero | 13:55 EST |
+| L-589 duplicate-job-id / dotted-bullet | applied: minted ids grep-verified unique by rowmint readback (18166/18213/18260/18307); counted no std bullets this run | 13:55 EST |
+| L-590 duplicate-terminal-rows | applied: worked terminal 18039 same run (claimed 13:45, done, SKEL/ASSET rows minted); no second terminal minted | 13:55 EST |
+
+## L-591 ref-denominator-drift · 2026-12-13 13:55 EST · Context — missing_cells denominators that count different columns make units incomparable
+Mistake: REF-U01 missing_cells 9/72 counted 8 columns (incl locked-line+status), REF-U14 26/66 counted 6 measured columns, unit-03 136=8x17; same field, three meanings, dashboard REF comparisons silently wrong.
+Fix: filled REF = 6 measured cols x rows (beat/PDF/JSON/audio/caption-CPS/arrow); consolidation_check.py denominator gate refuses missing_cells denom != unchecked denom or not divisible by 6 (planted 9/72 vs 0/54 exit1 named, 9/54 clean, unit-01 exit0). Apply: any lane filling a REF restates denominator to 6xrows and runs the gate; a ratio without its column definition is not a count.
+Evidence: plans/context/units/unit-01/REF.md row18213 (9/72->9/54); plans/context/consolidation_check.py CTXREV-1343 gate.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught+applied: denominator gate planted exit1/clean, REF-U01 restated 9/54 unchecked 0/54 | 13:55 EST |
+
+## Applied-by — Ravi, L-590..L-592 (TLDR-1356, 2026-12-13 14:02 EST)
+| Lesson | Ravi applied | Time |
+|---|---|---|
+| L-590 duplicate-terminal-rows | applied: this run minted no terminal row; made existing pending 12219/12324/12731 claimable instead of new rows for same flags | 14:02 EST |
+| L-591 ref-denominator-drift | applied: TLDR quotes REF ratios only with denominator definition; plan-ready quoted 113/216 beats gen13:38, no bare REF ratio | 14:02 EST |
+| L-592 dotted-bullet-name-truncated-counter | applied: no std/gap bullet duplicate claim this run; pending-no-target scan counted full front-matter keys, 14 rows named by row id | 14:02 EST |
