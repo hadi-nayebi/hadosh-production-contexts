@@ -140,7 +140,7 @@ def panel_at(pg, d, p, x, yv):
     LETTERED[p['panel']] = (im.copy(), BOXES.get(p['panel'], []))
     pg.paste(im, (x, yv)); d.rectangle([x, yv, x + pw, yv + ph], outline=(30, 60, 150) if p.get('visual') == 'new' else INK, width=7 if p.get('visual') != 'new' else 12)
     n = p['note']
-    tag = ' · hinge-in (Unit 3)' if n.startswith('hinge-in') else ' · hinge → Unit 5' if n.startswith('hinge-out') else \
+    tag = ' · hinge-in (Unit 3)' if n.startswith('hinge-in') else ' · hinge→U5' if n.startswith('hinge-out') else \
           ' · AUDIO OWED' if n.startswith('AUDIO OWED') else ''
     NEWV = p.get('visual') == 'new'
     if NEWV: tag += ' · NEW VISUAL (not yet in film)'

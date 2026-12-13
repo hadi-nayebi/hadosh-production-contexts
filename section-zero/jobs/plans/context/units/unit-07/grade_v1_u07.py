@@ -64,7 +64,7 @@ def gen(n, src):
     o = restore(o, fr, n, pad=14 if n in STRICT else 8)
     Image.fromarray(o.astype('uint8')).save(os.path.join(OUT, f'p{n:02d}.jpg'), quality=93)
     return f'p{n:02d} GEN' + (' STRICT' if n in STRICT else '') + f' src={os.path.basename(fs[-1])[:46]} align s={s:.2f} dx={dx} dy={dy} scale={sc} restored {len(RB.get(str(n), []))} boxes'
-STRICT = {8, 11, 17, 18, 19, 20}   # visual pass on comic_v1: opaque planes (s08), dropped tip bundle (s11), added haze clouds (s17-19), enlarged labels (s20) -> thin structure back from the base
+STRICT = {8, 9, 11, 16, 17, 18, 19, 20}   # +9,16 (fresh check v1: base redrawn after generation -> structure from the new base); visual pass on comic_v1: opaque planes (s08), dropped tip bundle (s11), added haze clouds (s17-19), enlarged labels (s20) -> thin structure back from the base
 PLAN = json.load(open(os.path.join(H, 'panel_plan_v1.json')))   # panel -> 'code' | '<src id>'
 ONLY = {int(x) for x in sys.argv[1:]}; LOG = []
 for k, how in PLAN.items():

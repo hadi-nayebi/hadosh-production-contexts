@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "CTX-H-B017",
+  "author": "ravi",
+  "files": [
+   "context/B017.md",
+   "context/reports/CTX-H-B017.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B017.md": [
+    30441,
+    32365
+   ],
+   "CTX-H-B017.md": [
+    0,
+    885
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B017 HADI locked wording, checked-absence, neighbours, gap-h-1",
+  "enqueued_at": 1797146258.0236301
+ },
+ {
+  "job_id": "SYNC-MERGE-0218",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/0143.md",
+   "jobs/ctx/0144.md",
+   "jobs/ctx/0159.md",
+   "jobs/ctx/10781.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0219",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/build_pdf_u04_v4.py",
+   "context/units/unit-05/desc_v3.json",
+   "context/units/unit-07/grade_v1_u07.py"
+  ],
+  "lines_added": 19,
+  "lines_removed": 95,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

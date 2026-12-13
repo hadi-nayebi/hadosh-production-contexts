@@ -21,102 +21,6 @@
    "moves": "Hinge-in (Unit 4's last frame): the 13-ray flower still stands over the tray in the warm room, houseboat + cutter pair green, white placeholder caption over the middle. No push into the computer: the next frame of the film (315.0 s) is black.",
    "keepout": [
     [
-     0.213,
-     -0.015,
-     0.41200000000000003,
-     0.115
-    ],
-    [
-     0.063,
-     0.05500000000000001,
-     0.247,
-     0.175
-    ],
-    [
-     0.363,
-     0.05500000000000001,
-     0.5670000000000001,
-     0.175
-    ],
-    [
-     0.493,
-     0.15500000000000003,
-     0.627,
-     0.265
-    ],
-    [
-     0.603,
-     0.14500000000000002,
-     0.767,
-     0.255
-    ],
-    [
-     0.538,
-     0.255,
-     0.712,
-     0.365
-    ],
-    [
-     0.633,
-     0.345,
-     0.792,
-     0.455
-    ],
-    [
-     0.663,
-     0.435,
-     0.8220000000000001,
-     0.555
-    ],
-    [
-     0.20299999999999999,
-     0.365,
-     0.342,
-     0.47500000000000003
-    ],
-    [
-     0.268,
-     0.45499999999999996,
-     0.402,
-     0.5650000000000001
-    ],
-    [
-     0.243,
-     0.565,
-     0.397,
-     0.675
-    ],
-    [
-     0.16799999999999998,
-     0.635,
-     0.372,
-     0.745
-    ],
-    [
-     0.318,
-     0.645,
-     0.452,
-     0.755
-    ],
-    [
-     0.2,
-     0.08,
-     0.62,
-     0.58
-    ],
-    [
-     0.15,
-     0.62,
-     0.5,
-     0.825
-    ],
-    [
-     0.3,
-     0.3,
-     0.47,
-     0.86
-    ],
-    [
      0.0,
      0.86,
      1.0,
@@ -129,6 +33,24 @@
      0.86
     ],
     [
+     0.15,
+     0.62,
+     0.5,
+     0.825
+    ],
+    [
+     0.34,
+     0.3,
+     0.47,
+     0.86
+    ],
+    [
+     0.36,
+     0.08,
+     0.62,
+     0.58
+    ],
+    [
      0.84,
      0.15,
      1.0,
@@ -137,9 +59,11 @@
    ],
    "img": "p01.jpg",
    "free_below": null,
-   "occ_path": "/home/hatch/workspace/section-zero/polish/work/u05-pdf/flat_occ.png",
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v3/p01.jpg",
    "words": 12,
-   "visual": "frame"
+   "visual": "frame",
+   "sens_thr": 40,
+   "keepout_note": "v3: tag keep-out boxes replaced by the sensitive content mask of the panel itself (thr 40 on this photo frame, 6 px clearance); tray rim/table/stem/vase boxes kept"
   },
   {
    "panel": 2,

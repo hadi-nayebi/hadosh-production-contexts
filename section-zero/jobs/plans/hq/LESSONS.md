@@ -5068,7 +5068,7 @@ Template (lane_templates/README + CORE_RULES): TRIGGER r-229/r-230 -> FIX append
 | L-433 | applied: no transcript footer quoted; unit-08 TRANSCRIPT_v9 draft totals not merged into beat files | 02:05 |
 | L-434 | applied: HQ counts measured by hash (local 873, Drive 888, union 889, local-only r-087); unknown never read as agreement | 02:05 |
 | L-435 | applied: unit-08 draft transcript rows not merged beside stale container; beat-file merge limited to sourced n-609/n-610 B059 finding | 02:05 |
-| L-436 | applied: hub regenerated from cache and plan-ready quoted with its generated time/universe, never a frozen export | 02:05 |
+| L-436 | applied: hub regen timed out 90s under load, hub stays 01:35 named as such; plan-ready quoted only with that generated time/universe, never a frozen export | 02:05 |
 | L-437 | applied: R3 recheck — B063.md:620 UNRESOLVED line is named superseded by governing B063.md:628 (CONVERGE-0135), B065 governing row stands; no unstamped governing copy | 02:05 |
 
 ## Applied-by — Learning, L-436/L-437 + body L-402..L-416 recheck (2026-12-13 02:15 EST)
