@@ -1,0 +1,291 @@
+{
+ "beat_count": 10,
+ "beats": [
+  {
+   "arrow_count": 13,
+   "beat": "B057",
+   "estimated_timing": {
+    "duration_s_est": 6.0,
+    "start_s_est": 0.0,
+    "status": "estimate only \u2014 not staging clock"
+   },
+   "label_count": 5,
+   "labels": [
+    "size",
+    "age",
+    "speed",
+    "houseboat",
+    "cutter"
+   ],
+   "motion": "Houseboat and cutter arrows settle near each other; slight emphasis on their small separation as the second sentence lands.",
+   "narration": "Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed.",
+   "picture": "Workshop local-space map on size/age/speed axes; houseboat and cutter arrows land close together, the closeness itself showing the limit; no extra explanatory text.",
+   "src": [
+    "TRANSCRIPT_LOCKED.md:10",
+    "STANDARDS.md:102",
+    "STANDARDS.md:105"
+   ]
+  },
+  {
+   "arrow_count": 13,
+   "beat": "B058",
+   "estimated_timing": {
+    "duration_s_est": 7.8,
+    "start_s_est": 6.0,
+    "status": "estimate only \u2014 not staging clock"
+   },
+   "label_count": 5,
+   "labels": [
+    "size",
+    "age",
+    "speed",
+    "home",
+    "patrol"
+   ],
+   "motion": "Cue shifts houseboat to cutter in spoken order, then holds on the three axes during the question.",
+   "narration": "One was designed to be a home. The other was built to patrol. Where could we put that difference on our three axes?",
+   "picture": "Same two boats, same three axes; home vs patrol contrast cued on houseboat then cutter, with no slot on size/age/speed for that difference; question held with no answer shown yet.",
+   "src": [
+    "TRANSCRIPT_LOCKED.md:11",
+    "STANDARDS.md:102"
+   ]
+  },
+  {
+   "arrow_count": 13,
+   "beat": "B059",
+   "estimated_timing": {
+    "duration_s_est": 7.3,
+    "start_s_est": 13.8,
+    "status": "estimate only \u2014 not staging clock"
+   },
+   "label_count": 3,
+   "labels": [
+    "size",
+    "age",
+    "speed"
+   ],
+   "motion": "Candidate properties hinted around the three-axis frame, then attention returns to the three dimensions pictured at once.",
+   "narration": "We could describe these boats with many more properties. We chose three because we can picture three dimensions at once.",
+   "picture": "Many further candidate properties exist beyond the frame, shown unlabelled/blurred at the edges; the three pictured dimensions remain the readable frame; no new axis lands here.",
+   "src": [
+    "TRANSCRIPT_LOCKED.md:12",
+    "STANDARDS.md:102"
+   ]
+  },
+  {
+   "arrow_count": 13,
+   "beat": "B059.1",
+   "estimated_timing": {
+    "duration_s_est": 3.6,
+    "start_s_est": 21.1,
+    "status": "estimate only \u2014 not staging clock; ~1.6 s speech + ~2 s silent roll"
+   },
+   "label_count": 0,
+   "labels": [],
+   "motion_proposed": {
+    "field": "motion",
+    "maturity": "raw",
+    "pass": "cycle0015-P1",
+    "src": [
+     "STANDARDS.md:91",
+     "STANDARDS.md:110",
+     "STANDARDS.md:116"
+    ],
+    "text": "Dials start rolling on/just after 'three.' and settle >=0.2 s before B060's 'Try price'; the roll itself is the >=0.6 s key-idea pause after 'different three.'; one caption card over speech only, clearing ~0.5 s after speech, not held across the roll."
+   },
+   "narration": "So let's choose a different three.",
+   "picture": "Slot-machine dials rolling in silence as blurred/partial faces or unlabelled ticks; motion, not text.",
+   "readable_labels_during_roll": 0,
+   "silent_visual": "Dials roll ~2 s through other properties, no narration.",
+   "src": [
+    "TRANSCRIPT_LOCKED.md:13",
+    "STANDARDS.md:82",
+    "STANDARDS.md:110"
+   ],
+   "why": "Deliberate ~2 s silence: slot machine (Hadi 2026-12-12 23:29); tagged so the untagged-gap >1.2 s rule does not flag it."
+  },
+  {
+   "arrow_count": 13,
+   "beat": "B060",
+   "composite_axes": [
+    "price",
+    "can carry",
+    "time on board"
+   ],
+   "estimated_timing": {
+    "duration_s_est": 9.7,
+    "start_s_est": 24.7,
+    "status": "estimate only \u2014 not staging clock"
+   },
+   "label_count": 3,
+   "labels": [
+    "price",
+    "can carry",
+    "time on board"
+   ],
+   "motion_proposed": {
+    "field": "motion",
+    "maturity": "raw",
+    "pass": "cycle0015-P1",
+    "src": [
+     "STANDARDS.md:69",
+     "STANDARDS.md:91",
+     "STANDARDS.md:120"
+    ],
+    "text": "Three axis arrivals staggered >=0.5 s apart in spoken order (price, can carry, time on board), each entry starting >=0.2 s before its naming words and settling before they are spoken, no other new label in the beat; >=0.6 s pause after '...on board.' before 'Together, ...' so the composite lands; boats then turn toward similar directions by similar use."
+   },
+   "narration": "Try price, how much a boat can carry, and the time people spend on board. Together, they turn boats with similar uses toward similar directions.",
+   "picture": "The three landed axes price / can carry / time on board (short labels only, never the full spoken phrase as a label); boats regroup so similar uses point in similar directions. Purpose is the composite result of the three axes, never a purpose axis; no panel, label or dial reads 'purpose' as an axis name.",
+   "purpose_is_axis": false,
+   "src": [
+    "TRANSCRIPT_LOCKED.md:14",
+    "STANDARDS.md:69",
+    "STANDARDS.md:106"
+   ]
+  },
+  {
+   "arrow_count": 13,
+   "beat": "B061",
+   "estimated_timing": {
+    "duration_s_est": 8.4,
+    "start_s_est": 34.4,
+    "status": "estimate only \u2014 not staging clock"
+   },
+   "label_count": 4,
+   "labels": [
+    "goods",
+    "sport",
+    "patrol",
+    "stay aboard"
+   ],
+   "motion": "Cue moves goods, then sport/patrol, then stay aboard in spoken order; each group entry starts >=0.2 s before its naming words.",
+   "narration": "Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard.",
+   "picture": "Four use groups emerging from the composite view: goods; sport; patrol; stay aboard, with cruise ship and houseboat together on stay-aboard. Groups staggered by sentence, one cued at a time; axis labels faded/shrunk before the fourth group label so <=6 labels/frame holds.",
+   "src": [
+    "TRANSCRIPT_LOCKED.md:15",
+    "STANDARDS.md:76",
+    "STANDARDS.md:106"
+   ]
+  },
+  {
+   "arrow_count": 13,
+   "beat": "B062",
+   "estimated_timing": {
+    "duration_s_est": 7.3,
+    "start_s_est": 42.8,
+    "status": "estimate only \u2014 not staging clock"
+   },
+   "label_count": 2,
+   "labels": [
+    "houseboat",
+    "boatness"
+   ],
+   "motion": "Focus narrows to the houseboat and its little step; ~1.2 s key-idea hold after the question.",
+   "narration": "Look at the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?",
+   "picture": "Houseboat singled out in the 13-arrow local space; the little step at the tip of boatness cued (Unit 5 callback, not re-labelled as new), setting the houseboat apart.",
+   "src": [
+    "TRANSCRIPT_LOCKED.md:16",
+    "STANDARDS.md:91"
+   ]
+  },
+  {
+   "arrow_count": 13,
+   "beat": "B063",
+   "estimated_timing": {
+    "duration_s_est": 7.6,
+    "start_s_est": 50.1,
+    "status": "estimate only \u2014 not staging clock"
+   },
+   "label_count": 1,
+   "labels": [
+    "houseboat"
+   ],
+   "motion": "Copy slides to the common origin without rotating, then grows along its own direction, pointing the same way at every length.",
+   "narration": "Let's take a copy of that little step back to the common origin. As the copy grows, it still points the same way.",
+   "picture": "A copy of the little step translated back to the common origin of the 13-arrow local space, then grown longer.",
+   "src": [
+    "TRANSCRIPT_LOCKED.md:17"
+   ]
+  },
+  {
+   "arrow_count": 13,
+   "beat": "B064",
+   "estimated_timing": {
+    "duration_s_est": 7.3,
+    "start_s_est": 57.7,
+    "status": "estimate only \u2014 not staging clock"
+   },
+   "label_count": 2,
+   "labels": [
+    "house",
+    "houseboat"
+   ],
+   "motion": "Grown step settles toward the house idea; emphasis returns briefly to the houseboat as boat-you-can-live-on.",
+   "narration": "That step points toward the idea of a house. It is part of what makes the houseboat a boat you can live on.",
+   "picture": "The grown step resolving toward 'house'; houseboat readable as boat plus a live-on part. No new axis, no purpose label.",
+   "src": [
+    "TRANSCRIPT_LOCKED.md:18",
+    "STANDARDS.md:106"
+   ]
+  },
+  {
+   "arrow_count": 13,
+   "beat": "B065",
+   "estimated_timing": {
+    "duration_s_est": 7.8,
+    "start_s_est": 65.0,
+    "status": "estimate only \u2014 not staging clock"
+   },
+   "label_count": 1,
+   "labels": [
+    "house"
+   ],
+   "motion": "Slow draw-closer move as the house arrow resolves into the cluster; unit-end hold after 'average.'.",
+   "narration": "As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.",
+   "picture": "Drawing closer, the single house arrow resolves into a cluster of arrows; the direction followed from the houseboat step is the cluster's average. Unit end; Unit 7 opens B066 house local map.",
+   "src": [
+    "TRANSCRIPT_LOCKED.md:19",
+    "TRANSCRIPT_LOCKED.md:4",
+    "STANDARDS.md:91"
+   ]
+  }
+ ],
+ "curiosity_idea": {
+  "arc_step": "ARC-8",
+  "idea": "Choose a different three: the slot-machine roll raises which three properties could replace size/age/speed before price/carry/time land as a composite that sorts boats by use.",
+  "src": "TRANSCRIPT_LOCKED.md:13"
+ },
+ "desc_version": "desc_noema_v1",
+ "estimated_total_duration_s_est": 72.8,
+ "global_picture_rules": {
+  "arrow_count_every_local_space_view": 13,
+  "composite_axes": [
+   "price",
+   "can carry",
+   "time on board"
+  ],
+  "labelled_tips_occluded": 0,
+  "labels_per_frame_max": 6,
+  "purpose_is_axis": false,
+  "purpose_note": "Composite price/carry/time sorts boats by purpose; purpose is never a purpose axis and no panel, label or dial may read 'purpose' as an axis name.",
+  "readable_labels_during_B059_1_roll": 0,
+  "src": [
+   "STANDARDS.md:102",
+   "STANDARDS.md:106",
+   "STANDARDS.md:82"
+  ]
+ },
+ "json_writes": 0,
+ "json_writes_note": "Description only (desc_noema_v1.json); json_writes 0 \u2014 no scene JSON, fragments, assets or live files written.",
+ "landed_by": "noema execute lane 2026-12-13 00:30 EST; preserved cycle0015 producer backlog, narration re-verified vs TRANSCRIPT_LOCKED",
+ "plan_ready": false,
+ "sources_read": [
+  "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md:10-19",
+  "plans/context/units/unit-06/STANDARDS.md",
+  "plans/context/B057.md-B065.md (incl B059.1)"
+ ],
+ "timing_status": "All timings are estimates only \u2014 not staging clock; per-beat minimums from STANDARDS density table, B059.1 includes ~2 s silent roll.",
+ "title": "Three at a time: the purpose view",
+ "transcript_status": "LOCKED by Hadi 2026-12-12 23:53 EST; default frozen, every further change ALT only; narration verbatim from locked transcript lines 10-19.",
+ "unit_id": "unit-06"
+}
