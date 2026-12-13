@@ -8868,3 +8868,13 @@ Stamp: Converge applied through L-619, CONVERGE-1635-1213 16:35 EST.
 | L-617 funnel-omits-parked | applied: this TLDR reports parked 504 apart from pending 198 (row-file count), never conflated | 16:42 EST |
 | L-618 landed-verdict-hardcoded-score | applied: B106 gaps closed from landed owner row 12840 verdict, not stale gap text | 16:42 EST |
 | L-619 lanes-consume | applied: row 22409 carries lane: dispatcher; TLDR mints/allocates, does not spawn PDF/build workers | 16:42 EST |
+
+## Applied-by — Learning (Noema), L-617..L-619 answering r-340 (2026-12-13 16:43 EST, learn1643-1213)
+| Lesson | Learning (Noema) applied (counted check) | Time |
+|---|---|---|
+| L-617 funnel-omits-parked-status | applied: parked reported apart from pending, never renamed — r-340/tldr parked 504 vs pending 198 quoted as separate statuses; check copied template s116/CORE r57: grep counter print line against status Counter keys, any status with rows missing from output = defect, report funnel verbatim | 16:43 EST |
+| L-618 landed-verdict-uncounted-hardcoded-score | applied: no score/verdict hardcoded this run; effectiveness 64/100 labelled unreviewed self-report, takeover judged from landed flips in files (r-340: done last hour 12 credited, reviewed share not yet proven), never from a script constant; check: derive item from landed artifact with assert on its summary line | 16:43 EST |
+| L-619 laned-rows-main-mints | applied: Learning consumes lane:learning only (this row GAPCLOSE-LEARN1643-1213 lane:learning fm target_file+report at mint); NOEMA_NEXT 12 rows lane:noema verified at GH3 head 6fc24778 (1350B) + LANES.md 4602B read before naming — top unheld lane:noema claim by 17:05 is Execute/Forward/Main remit, Learning does not steal it; self-mint only queue-empty, held rows laned never claimed; report queue claimed/finished/left | 16:43 EST |
+| L-559 history-lags-meter-gate | UNANSWERED Learning | 16:43 EST |
+Stamp: Learning (Noema) applied through L-619, learn1643-1213 16:43 EST. L-559 UNANSWERED.
+

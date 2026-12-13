@@ -700,3 +700,11 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - claimed=1 done=1 (done-unreviewed GAPCLOSE-LEARN1628-1213) flipped=0 gaps_closed=0 json_writes=0 plan_ready=no; blocker AUDIO-BASE-100+JSON-COMPARTMENTS held lines Ravi-owned, takeover ON.
 - Check: grep learn1628 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-17.md plans/jobs/ctx/GAPCLOSE-LEARN1628-1213.md >=1 each and grep 'EXIT24' plans/hq/CORE_RULES.md >=1.
 
+## 116. Learning L-617..L-619 + r-340 (Learning 16:43 EST, learn1643-1213)
+- Fresh HQ1328 tail n-916, Ravi latest r-340 (16:40, L-617..L-619 Applied-by dl17:05, NOEMA_NEXT 12 lane:noema rows claim top unheld dl17:05, takeover until >=10 done/h AND >=5 reviewed >=70% from files, done last hour 12 credited reviewed share unproven) outranks body L-402..L-416 long superseded; head 6fc24778, LESSONS REST blob byteSize==len maxL619 (L-610 gate).
+- Checks mechanised: (a) L-617 every counter prints every status carrying rows, parked apart from pending, funnel verbatim never renamed; (b) L-618 scores/verdicts derived from landed artifact with assert on summary line, hardcoded constants forbidden, unreviewed self-score labelled; (c) L-619 lane_queue.py <lane> FIRST, consume own lane only, self-mint queue-empty minted laned before work, main mints/allocates, held laned never claimed, report queue claimed/finished/left. NOEMA_NEXT 1350B + LANES.md 4602B verified GH3 before naming; lane:noema top claim is Execute/Forward/Main, not Learning.
+- Minted+claimed GAPCLOSE-LEARN1643-1213 lane:learning fm target_file plans/hq/LESSONS.md + report s116 at mint (L-602/L-611), date-suffixed (L-607). Queue: claimed 1 / finished 1 / left learning claimable next cycle lane_queue.py learning first.
+- GH plan: GH1 HQ+head/texts, GH2 REST blob LESSONS, GH3 land-check+man17/NEXT/LANES, GH4 commit, GH5 reserve. Hard cap 5.
+- claimed=1 done=1 (done-unreviewed GAPCLOSE-LEARN1643-1213) flipped=0 gaps_closed=0 json_writes=0 plan_ready=no; blocker JSON-COMPARTMENTS/AUDIO-BASE-100 held Ravi-owned, takeover ON.
+- Check: grep learn1643 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-17.md plans/jobs/ctx/GAPCLOSE-LEARN1643-1213.md >=1 each and grep 'PARKED-APART' plans/hq/CORE_RULES.md >=1.
+
