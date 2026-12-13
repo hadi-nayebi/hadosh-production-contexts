@@ -100,13 +100,15 @@ def load_desc(unit):
     if not files:
         return None, []
     data = json.load(open(files[-1]))
-    panels = data if isinstance(data, list) else data.get("panels", [])
+    # TLDR-0038: unit-06 desc_noema_v1 carries beats[].narration (10 beats,
+    # exact locked lines) — panels-only read 0 panels / 22 false defects.
+    panels = data if isinstance(data, list) else (data.get("panels") or data.get("beats") or [])
     for pn in panels:  # panels_v*.json carries balloons, desc_noema_v*
         # carries "transcript", canonical desc_v* carries "text" — read all
         # three (UPDF-CTX-U05-DESC-2243: transcript-only desc read as 11
         # empty panels, so all 33 locked sentences reported uncovered).
         if not pn.get("text"):
-            pn["text"] = pn.get("transcript") or " ".join(
+            pn["text"] = pn.get("transcript") or pn.get("narration") or " ".join(
                 pn.get("balloons") or pn.get("balloon_text") or [])
     return files[-1], panels
 

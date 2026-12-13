@@ -1,0 +1,79 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-003925.json"
+  ],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 1804e05 ledger (3 jobs)",
+  "enqueued_at": 1797140365.5143173
+ },
+ {
+  "job_id": "SYNC-MERGE-0040",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3229.md",
+   "jobs/ctx/3254.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0040",
+  "author": "ravi",
+  "files": [
+   "context/hub_cache.json",
+   "context/transcript_check.py",
+   "context/units/unit-02/fresh_recheck2_v3.md",
+   "context/units/unit-04/desc_v3.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m02-v2-1797140209.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m03-v2-1797140212.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m04-v2-1797140212.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m04b-v2-1797140312.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m05-v2-1797140211.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m06-v2-1797140251.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m07-v2-1797140252.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m08-v2-1797140246.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m09-v2-1797140246.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m09b-v2-1797140304.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m13-v2-1797140322.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m14-v2-1797140313.json",
+   "context/units/unit-06/comic_v1/media-generation-last-upload-handles.json",
+   "context/units/unit-06/comic_v1/media-generation-u06-s14-v1-1797140186.json",
+   "context/units/unit-06/comic_v1/media-generation-u06-s16-v1-1797140180.json",
+   "context/units/unit-06/comic_v1/media-generation-u06-s17-v1-1797140184.json",
+   "context/units/unit-06/comic_v1/media-generation-u06-s18-v1-1797140186.json",
+   "context/units/unit-06/comic_v1/media-generation-u06-s20-v1-1797140216.json",
+   "context/units/unit-06/comic_v1/media-generation-u06-s21-v1-1797140218.json",
+   "context/units/unit-06/desc_v1.json",
+   "context/units/unit-06/make_desc_v1.py",
+   "context/units/unit-06/newvis_u06.py",
+   "context/units/unit-06/panel_plan_v1.json",
+   "context/units/unit-06/restore_boxes_v1.json",
+   "stage_inbox/_landed/LAYER-B063-B065-1.json"
+  ],
+  "lines_added": 3205,
+  "lines_removed": 69,
+  "beat_bytes": {
+   "fresh_recheck2_v3.md": [
+    0,
+    4393
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 29 drifted text files"
+ }
+]

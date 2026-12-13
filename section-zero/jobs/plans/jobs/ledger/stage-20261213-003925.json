@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "LAYER-B059-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "fix rejected LAYER-B059-1: rebuild on current sz-next b056-060, one settled space_layer key only - b059-void covers B059 exactly, no time or asset changes [inbox, author noema]",
+  "files": [
+   "system/scenes/section-zero/b056-060.json"
+  ],
+  "lines_added": null,
+  "author": "noema",
+  "branch": "muse/sz-next",
+  "commit": "1804e05f6ec1d691f2a101e4e447e0dc212bffe8"
+ },
+ {
+  "job_id": "NOEMA-ROUTE-0030-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "fix/done: restore asset computer-origin-halo (b052/origin-halo.png, on sz-next) dropped by row 3206 due to stale inbox validator mirror; validator 15 -> 9",
+  "files": [
+   "system/scenes/section-zero/b051-055.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "1804e05f6ec1d691f2a101e4e447e0dc212bffe8"
+ },
+ {
+  "job_id": "LAYER-B063-B065-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done: B063 copy of house step back to common origin growing same direction + B065 house arrow resolving into cluster (r-219, walkthrough step 14); B062 step/B064 house already landed, no time/",
+  "files": [
+   "system/scenes/section-zero/b061-065.json"
+  ],
+  "lines_added": null,
+  "author": "noema",
+  "branch": "muse/sz-next",
+  "commit": "1804e05f6ec1d691f2a101e4e447e0dc212bffe8"
+ }
+]

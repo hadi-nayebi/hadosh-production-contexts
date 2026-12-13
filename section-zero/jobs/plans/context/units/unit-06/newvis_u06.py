@@ -143,7 +143,7 @@ for n, f in MAKE.items():
 # restore boxes: new-visual panels keep only the words placed here (+ chips still visible in the frame they were built from)
 rb = json.load(open(os.path.join(H, 'restore_boxes_v1.json')))
 rb['8'] = [[284.7, 523.9, 270, 64], [619.7, 522.0, 172, 64]] + NEWBOX.get('8', [])
-rb['9'] = [[284.7, 523.9, 270, 64], [619.7, 522.0, 172, 64]] + NEWBOX.get('9', [])
+rb['9'] = [[284.7, 523.9, 270, 64], [619.7, 522.0, 172, 64]] + NEWBOX.get('9', []); rb['8'].append([168, 24, 1000, 112]); rb['9'].append([168, 24, 1000, 112])   # slot strip + lever exact
 rb['16'] = RB['15']; rb['17'] = RB['15']; rb['20'] = NEWBOX['20']; rb['21'] = NEWBOX['21']
 json.dump(rb, open(os.path.join(H, 'restore_boxes_v1.json'), 'w'), indent=0)
 json.dump(sorted(MAKE), open(os.path.join(H, 'newvis_panels_v1.json'), 'w'))
