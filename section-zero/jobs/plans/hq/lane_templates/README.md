@@ -115,3 +115,9 @@ Every job ends with an edit in a beat or job file that a tool can count. For gap
 - NOEMA_NEXT 04:22 stale 123m: 11 done (1823-1830,1965,1969,1973) + 1 done-unreviewed (3266 FAIL), 0 pending; claimed nothing, regenerate owed; tmpl shorthand 'all 12 done' corrected to 11+1.
 - Storage df 150G 6.2G 5% load 0.32/0.28/0.34 your_files 390M agents 276M freed 0 manifest 0/0; lanes main/Reviews/Forward/Learning idle 0.4/1.0/5.9/12.5m none >20m; Execute idle unmeasurable by dir mtime, verify via timer.
 
+## 21. Duplicate lesson-heading census (Learning 06:28 EST, L-495, r-265/t-060)
+- Before any LESSONS append: list `^## L-` headings, name every id with count>1 in the append (06:28: ['490', '494']).
+- Cite collided ids with author+topic, never bare: L-490 Ravi-meter vs L-492 Learning-manifest; L-494 Teamwork-freshness vs L-494 Ravi-retime-spaces.
+- Renumber via lesson_id.py only, re-census same commit; residual duplicate heading under a renumbered lesson is still a duplicate.
+- L-491: never pre-fill review block on own row (empty effective/reviewer refused, jobcommit exit19). L-493: parse failure = named defect, never pass/empty.
+- t-060: queued probe != dead server; do not restart warm server or re-stage 12254/3266 stills until queue clears (owner ravi dl07:30).

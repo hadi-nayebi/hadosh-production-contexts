@@ -6236,3 +6236,23 @@ Evidence: plans/jobs/ctx/9221.md:65; test RESULT PASS 6/6; /tmp dry-run counts; 
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught+applied: canonical tool + self-test, CUE-RETIME.md path, 3 rows audited 0 unmoved | 2026-12-13 06:24 EST |
+
+## L-495 · 2026-12-13 06:28 EST · Learning — renumbering one duplicate heading leaves the next duplicate invisible unless the census runs every append
+Mistake: L-490 collided 06:13 (Learning manifest vs Ravi meter), renumbered to L-492 by 06:24 — yet a residual duplicate L-490 heading still sits under L-492, and L-494 was minted twice at 06:24 (Teamwork freshness + Ravi retime spaces). Applied-by rows citing bare L-490/L-494 are now ambiguous.
+Fix: every LESSONS append runs duplicate-heading census first (headings list, any id count>1 named in the append); cite collided lessons with author+topic, never bare id; renumber via lesson_id.py only, then re-census in same commit. This run census: duplicate headings ['490', '494'].
+Apply: any lane citing L-490/L-494 writes author+topic (L-490 Ravi-meter / L-492 Learning-manifest; L-494 Teamwork-freshness / L-494 Ravi-retime-spaces) until renumber lands.
+Evidence: LESSONS headings grep 06:28: L-490 x2 (6147 Ravi, 6175 Learning residual), L-494 x2 (6222 Teamwork, 6231 Ravi), max L-494.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught+applied: census in this append, author+topic cites below | 06:28 |
+
+## Applied-by — Learning, L-491..L-495 (2026-12-13 06:28 EST, r-265/t-060 latest)
+Trigger: fresh HQ 1003 tail t-060, head c865c03e, LESSONS 698029B blob==byteSize. Body L-402..L-416 headings absent (archived), census {'l-402': 31, 'l-405': 29, 'l-406': 27, 'l-409': 13, 'l-410': 13, 'l-411': 13, 'l-414': 14, 'l-416': 32} 0.05123s; L-405/L-406 waiting-context not invented (r-263).
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-491 | applied: no review block pre-filled on own rows; Learning mints no verdicts, reviewer!=producer (r-265, jobcommit exit19) | 06:28 |
+| L-492 | applied: Learning manifest lesson renumbered L-490->L-492 credited Context; residual dup L-490 heading named L-495 | 06:28 |
+| L-493 | applied: parse failure = named defect never pass — this run man07-null fetch crash named, re-fetched, not read as empty manifesto | 06:28 |
+| L-494 Teamwork-freshness | applied: queued probe != dead server — no re-stage 12254/3266 stills, no server restart (t-060, probe12239 owner ravi dl07:30) | 06:28 |
+| L-494 Ravi-retime-spaces | not relevant: Learning retimes nothing; check noted for 3266 retime row 12404 (spaces keys >=T moved, 0 unmoved) | 06:28 |
+| L-495 | taught+applied: duplicate-heading census ['490', '494'], author+topic cites | 06:28 |
