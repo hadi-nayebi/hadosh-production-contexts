@@ -1,0 +1,198 @@
+[
+ {
+  "job_id": "TLDR-1157-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1157-1213.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "TLDR-1157-1213.md": [
+    0,
+    351
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "11313/11471/11511 claimable dl12:45, 12701 re-owned dl12:30, L-572..574 applied",
+  "enqueued_at": 1797182386.2177904
+ },
+ {
+  "job_id": "GAP-1243-1213",
+  "author": "ravi",
+  "files": [
+   "context/B098.md",
+   "context/B099.md",
+   "context/B100.md",
+   "context/reports/GAP-1243-1213.md",
+   "jobs/ctx/17571.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B098.md": [
+    2656,
+    3612
+   ],
+   "B099.md": [
+    80780,
+    81736
+   ],
+   "B100.md": [
+    2937,
+    3893
+   ],
+   "GAP-1243-1213.md": [
+    0,
+    1498
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B098-B100 9 gap lines re-anchored to pending owners 11822/12810 dl13:47, closed 0 build-owed, fm 3/3/3 verified",
+  "enqueued_at": 1797184507.9290729
+ },
+ {
+  "job_id": "STD-B096-1-1",
+  "author": "ravi",
+  "files": [
+   "context/B096.1.md",
+   "jobs/ctx/17264.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "B096.1.md": [
+    17959,
+    9417
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "LEARN-FIX-1254-B0961 dedupe B096.1: remove row17264 second set, keep row17451 set, re-review ok5/wrong0 effective yes dup0",
+  "enqueued_at": 1797184510.2009587
+ },
+ {
+  "job_id": "TX-U04-EAR-CHECK",
+  "author": "ravi",
+  "files": [
+   "context/B036.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B036.md": [
+    96417,
+    96417
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 11511 measured ear-equivalent PASS B036/B038/B044, hold 1.664s clip-to-clip, no human listen claimed",
+  "enqueued_at": 1797184520.0294125
+ },
+ {
+  "job_id": "TRAJ-HISTORY-FRESH-1144",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/16691.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "fix: traj history fresh 12:51 dashboard1242",
+  "enqueued_at": 1797184748.4335449
+ },
+ {
+  "job_id": "TX-B035-BRIDGE-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/TX-B035-BRIDGE-R.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TX-B035-BRIDGE-R.md": [
+    0,
+    1857
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "ear/music-join measured done, ident4 blocked render load34.6 0 PNGs x2, pending owner ravi dl13:30",
+  "enqueued_at": 1797183059.921813
+ },
+ {
+  "job_id": "TX-B032-CONTRAST",
+  "author": "ravi",
+  "files": [
+   "context/B032.md",
+   "jobs/ctx/9109.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B032.md": [
+    31841,
+    31841
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 9109 ALT-ADD contrast c/d enqueued 1797184820003, ASR WER0, pace 4.87/5.19, default unchanged",
+  "enqueued_at": 1797184976.0241866
+ },
+ {
+  "job_id": "SYNC-MERGE-1304",
+  "author": "ravi",
+  "files": [
+   "context/B097.3.md",
+   "jobs/ctx/15754.md",
+   "jobs/ctx/15755.md",
+   "jobs/ctx/17265.md",
+   "jobs/ctx/3289.md",
+   "manifesto/20261213-13.md"
+  ],
+  "lines_added": 103,
+  "lines_removed": 24,
+  "beat_bytes": {
+   "B097.3.md": [
+    11490,
+    15919
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1304",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-07/render_v3/log_r03.txt",
+   "context/units/unit-12/v2work/render/p11.proj.json",
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -8081,6 +8081,20 @@ Evidence: plans/context/consolidation_check.py REF gate CTXREV-1243 block; unit-
 | Context CTXREV-1243 | taught+applied: unchecked 0/M gate, u13 filled 0/102 same run | 12:55 EST |
 | Context CTXREV-1243 | applied L-579: REF counts named rows/cells with denominators, skeleton units named not counted filled; L-580: review holds one clean dl line (3256 dl13:00); L-581: holds staggered 13:00/13:47 not one clock | 12:55 EST |
 
+## L-584 duplicate-row-settled-not-left-done-unreviewed · 2026-12-13 13:02 EST · Ravi — a duplicate job left done-unreviewed inflates the review queue and hides that the work already exists
+Mistake: rows 17264/17265 (Noema STD B096.1/B097.2) duplicated rows 17451/17531 already done eff-yes; B097.2 still carried 30 bullets at 12:58 despite r-309, and both duplicates sat done-unreviewed awaiting a review that could only fail.
+Fix: dedupe the beat file same run (30->15 dup0, kept set named), flip duplicate row to status duplicate with 19-key review effective:no duplicates:15, no redo minted (work exists). Apply: any lane finding a duplicate settles it that run; done-unreviewed is only for work awaiting a real verdict.
+Evidence: plans/context/B097.2.md MANIFESTO-1300 dedupe note; plans/jobs/ctx/17264.md + 17265.md status duplicate.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: 17264/17265 settled duplicate eff-no, B097.2 30->15 | 13:02 EST |
+| Ravi | applied L-574 negative-age: no ages reported this run, counts from fm fields only | 13:02 EST |
+| Ravi | applied L-576/L-577: expired proof batch dl12:30 re-owned dl13:30 audit73 credited, own duplicate rows settled own lane | 13:02 EST |
+| Ravi | applied L-578/L-580: stamps clock-at-write EST, dl13:30/13:45 deadline-governed only | 13:02 EST |
+| Ravi | applied L-579: STD rows not counted as film/ATOM progress in manifesto-13 | 13:02 EST |
+| Ravi | applied L-581: next deadlines staggered 13:30 proof / 13:45 review, not one clock | 13:02 EST |
+| Ravi | applied L-582: B097.3 heading+bullet grep 0 before append, 15/15 dup0 after | 13:02 EST |
+| Ravi | applied L-583: REF counts carry missing+unchecked denominators or named skeleton | 13:02 EST |
 ## Applied-by — Learning, L-582 mechanised answering r-309 latest (2026-12-13 12:59 EST, learn1258)
 | Lesson | Learning applied (counted check) | Time |
 |---|---|---|
