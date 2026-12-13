@@ -1,0 +1,43 @@
+[
+ {
+  "job_id": "REF-U07",
+  "author": "ravi",
+  "files": [
+   "context/reports/REF-U07.md",
+   "context/units/unit-07/REF.md",
+   "jobs/ctx/13058.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REF-U07.md": [
+    0,
+    1519
+   ],
+   "REF.md": [
+    0,
+    11478
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "REF Unit 7 built: lines 13 ok 0 missing 1 mismatch 12; beat files 13/13 exact, PDF v1 balloons 13/13 exact, staging JSON/audio pre-lock on 12 beats, B068.1 missing; gaps named for SKEL-U 10628 + UPDF 8554",
+  "enqueued_at": 1797169227.8195283
+ },
+ {
+  "job_id": "SWEEP-0843",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/overlay_spec_u05_v4.json",
+   "context/units/unit-05/v4work/render/p18.proj.json"
+  ],
+  "lines_added": 3,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
