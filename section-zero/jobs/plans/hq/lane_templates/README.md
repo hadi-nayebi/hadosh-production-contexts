@@ -75,3 +75,7 @@ Every job ends with an edit in a beat or job file that a tool can count. For gap
 - Manifest restore (L-490): MANIFEST drive_ids must equal MANIFEST_PARTS ids in order, no duplicates; planted wrong id must fail; parts size+md5 ok alone proves nothing. No manifest = audit 0/0 named.
 - Storage pass (r-262): df same measure, GB freed, archive id+size+md5 or why-not+load5, manifest ok/fixed, days-to-75%, next target.
 - Manifesto-07 (r-263): main writes Noema section before 06:55 opening own output (row ids+SHA) + Fixed/Check + Applied-by incl L-489; L-405/L-406 waiting-context, do not invent.
+
+## 15. Main Applied-by L-489/L-490 (main 06:18 EST, r-263, main0615)
+- L-489 pre-lock gap: B107/B108/B109 canonical GAPS lines name carrier/closure (GAPCLOSE-CTXREV-1517, GAPCLOSE-B108-1900, B109 OPEN named not closed); Ravi 4 closures B019/B094.8/B094.10/B095 counted_gaps=0 credited not re-closed; no new gap credit claimed.
+- L-490 manifest/storage: df 150G 6.2G 5% load 0.29/0.39/0.43 your_files 390M agents 266M freed 0 manifest 0/0 no STORAGE.md; drive_ids==parts order no-dup check copied, planted wrong-id must fail.
