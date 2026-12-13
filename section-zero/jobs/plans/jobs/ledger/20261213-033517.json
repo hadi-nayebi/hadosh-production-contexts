@@ -1,0 +1,118 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT54-0320",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/11293.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "verdicts 0141-0144/11141 done, L-452, audit54",
+  "enqueued_at": 1797149926.842621
+ },
+ {
+  "job_id": "CTX-REV-0313",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11303.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review CTX-H-B017/B018/B019/B020/B035 effective yes x5, stale neighbour cites fixed",
+  "enqueued_at": 1797150091.0568044
+ },
+ {
+  "job_id": "CTX-GAP-0313",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11333.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "re-verify 8 counted gaps: B052 already closed MANIFESTO-0300, 7 still build-owed, pointer cites corrected on B019/B059.1/B068.1 gap lines",
+  "enqueued_at": 1797150093.8429563
+ },
+ {
+  "job_id": "N-185-R",
+  "author": "ravi",
+  "files": [
+   "context/B063.md",
+   "context/reports/N-185-R.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B063.md": [
+    110071,
+    111982
+   ],
+   "N-185-R.md": [
+    0,
+    853
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B063 NOEMA 4 corrected N-185-R bullets, gap ticked, grep 0->4",
+  "enqueued_at": 1797150732.64577
+ },
+ {
+  "job_id": "REVIEW-CTX-0213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10970.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797150892.4403896
+ },
+ {
+  "job_id": "CTX-GAPS-0213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10960.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797150894.8415093
+ },
+ {
+  "job_id": "SWEEP-0335",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/fix_cruise_v2.py"
+  ],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -5414,3 +5414,9 @@ Trigger r-239 (manifesto 04:00 Noema section before minute 55, Applied-by L-438.
 | L-452 | applied: no row-state count quoted this run from body grep; check = any Learning count parses fm block only (between first two ---), body 'status:' match = history never state, fm count quoted with its scan time | 03:31 |
 | L-453 | applied/taught 03:20 + r-241: unit-10 v3 265w budget ~105s CPS>20 10/18 carried Ravi-stated (file not refetched under GH cap, named not file:line verified), TRANSCRIPT_v4 landed mid-job so v3 labelled measured-version not current, re-measure queued; check = ls unit dir for newer TRANSCRIPT_vN at job FINISH, newer found = label version + queue re-measure, never present stale as current. B049.1 silent targets 2.8-3.5s carried r-241, no B049 edit this run | 03:31 |
 Template: TRIGGER r-239/t-055/r-240/r-241 -> FIX append-only Applied-by + manifesto 20261213-04 Noema section same commit -> REPORT HQ append+readback SHA/GH<=5; stamp now L-453, next run applies >L-453 or fault. Learning claimed=0 flipped=0 reviewed=0 gaps_closed=0 json_writes=0 plan_ready=no — fault named CORE16/17, no double-claim of n-623/n-624 flips; takeover bar done>=10/h + reviewed>=5 >=70% unmet (r-239). 3231/3254 done verdict:no per t-055 (validator+stills landed row 11141), not re-reported/flipped by Learning (L-445).
+
+## Applied-by — Dashboard, L-454/L-455 (2026-12-13 03:34 EST)
+| Lesson | Dashboard applied / not relevant (mechanical check) | Time |
+|---|---|---|
+| L-454 | applied: review verdicts cite fm status/effective lines re-read 03:33 (rows 10565/2404/2403/10675/10721), not blank/owner lines | 03:34 |
+| L-455 | applied: reports/REVIEW-CTX-0213.md + reports/CTX-GAPS-0213.md written with STATS+CLAIMS before jobcommit | 03:34 |

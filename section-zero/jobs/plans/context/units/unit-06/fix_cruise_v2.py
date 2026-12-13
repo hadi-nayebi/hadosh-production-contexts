@@ -16,7 +16,10 @@ def arrow(im, a, b, w=5, head=22):
     d.line([a, (sx, sy)], fill=FILL, width=w); d.polygon(tri, fill=FILL)
 def relead(im):
     d = ImageDraw.Draw(im)
-    d.line([(974, 102), (917, 126)], fill=(8, 13, 20), width=7)      # paint out old leader (label -> cruise-ship tip), stops short of the arrowhead
+    d.line([(974, 102), (917, 126)], fill=(7, 12, 16), width=7)      # paint out old leader (label -> cruise-ship tip), stops short of the arrowhead
+    from PIL import ImageFilter                                         # recheck v2c: old-leader stub + smear off the cruise-ship head (head ends x<=911, untouched)
+    m = Image.new('L', im.size, 0); ImageDraw.Draw(m).rectangle([913, 114, 944, 138], fill=255); ImageDraw.Draw(m).polygon([(912, 132), (913, 120), (919, 120), (919, 134)], fill=255); m = m.filter(ImageFilter.GaussianBlur(1.2))
+    im.paste(Image.new('RGB', im.size, (7, 12, 16)), (0, 0), m); d = ImageDraw.Draw(im)
     d.line([(975, 102), (945, 146)], fill=(138, 149, 143), width=2)   # new leader -> houseboat tip, leader colour measured from the frame
 CH = {}
 for n in (10, 11, 12):
