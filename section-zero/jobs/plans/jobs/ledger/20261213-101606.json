@@ -1,0 +1,99 @@
+[
+ {
+  "job_id": "LIVE-PROMO-PREP-V2",
+  "author": "ravi",
+  "files": [
+   "context/reports/LIVE-PROMO-PREP-V2.md",
+   "context/reports/live-promo-v2/b351/asr.py",
+   "context/reports/live-promo-v2/b351/asr_results_b351.json",
+   "context/reports/live-promo-v2/b351/edit_stage.py",
+   "context/reports/live-promo-v2/b351/finish.py",
+   "context/reports/live-promo-v2/b351/pace_v2.py",
+   "context/reports/live-promo-v2/build_v2.py",
+   "jobs/ctx/14270.md"
+  ],
+  "lines_added": 134,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "LIVE-PROMO-PREP-V2.md": [
+    14727,
+    16762
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B035.1 slower re-take v2b: pace 5.11, ASR exact, staging queued, cand2 6bfe39d8",
+  "enqueued_at": 1797174788.689877
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-101417.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 3689fb5 ledger (1 jobs)",
+  "enqueued_at": 1797174857.3096597
+ },
+ {
+  "job_id": "UPDF-MATCH-U07",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-MATCH-U07.md",
+   "jobs/ctx/8554.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "UPDF-MATCH-U07.md": [
+    0,
+    1288
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 7 storyboard v2: 20 Blender 3D panels, fresh check 20/20, score 79.25",
+  "enqueued_at": 1797174873.8915377
+ },
+ {
+  "job_id": "SYNC-MERGE-1015",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/15370.md",
+   "jobs/ctx/15411.md",
+   "jobs/ctx/15451.md",
+   "jobs/ctx/3267.md",
+   "jobs/ctx/9221.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1016",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/overlay_spec_u05_v4.json",
+   "context/units/unit-10/v2work/render/p02.proj.json",
+   "stage_inbox/_landed/LAYER-B073-1.json"
+  ],
+  "lines_added": 17,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

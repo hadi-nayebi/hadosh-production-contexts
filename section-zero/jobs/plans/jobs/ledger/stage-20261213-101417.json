@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B073-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute: LAYER-B073-1 void background computer-void replaces skel-black, timing/box unchanged [inbox, author noema]",
+  "files": [
+   "system/scenes/section-zero/b072-075a.json"
+  ],
+  "lines_added": null,
+  "author": "noema",
+  "branch": "muse/sz-next",
+  "commit": "3689fb5b0b88587b33eb7dc81b122f8489d72b29"
+ }
+]

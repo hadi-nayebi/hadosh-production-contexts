@@ -188,3 +188,23 @@ tray" (live's slide happens earlier, inside B034/B035's start, unchanged).
   third number… perpendicular to the last two." — "perpendicular" repeats within 6 s.
 - B035.1 pace 6.07 by the stated method (above band).
 - Row 6150 (B020 −0.465 s gap) excluded; all included rows are still effective:no pending ear/phone.
+
+## Addendum 2026-12-13 10:11 EST — B035.1 slower re-take (v2b)
+- Why: B035.1 take measured 6.07 syl/s by this report's one method (above 4.8-5.4); never time-stretch.
+- New take: same route as row 9221 (`/opt/hatch/bin/tts speak --speed`, Ravi voice; row 9221 used speed 112), speed 102,
+  trimmed/levelled with row 9221's chain (-50 dB edge trim, -20.1 LUFS, limiter, 50 ms head/tail): 5.167 s, peak -2.0 dBFS,
+  sha256 1835fe243f2c843fb85e951d8aeafc05b1655a42ae72276ed806a65e8b9db3f2. Takes tried (same method): speed 96 4.75,
+  92 5.05 (5.71 s, too long for window), 88 5.08 (5.50 s), 100 5.71/5.12, 98 5.64, 104 6.22, 108 5.80, 102 5.11 chosen.
+- Pace (vowel-group syl / speech-only, silencedetect -35 dB d=0.05): **5.11** (19 syl / 3.72 s). ASR faster-whisper
+  small.en: **exact** (on the file and again on the rendered clip audio). Scripts: `live-promo-v2/b351/`.
+- Window unchanged (B035.1 5.6 s; clip start +0.20 s): clip end 263.560858 -> 264.282775 in v2 (0.33 s before voice-b036),
+  so no time_insert. Edit = clip end + asset sha/note (`b351/edit_stage.py`), take file replaced.
+- Staging: stage_writer queue `1797174223908-LIVE-PROMO-PREP-V2` (b031-035.json + B035.1_ravi.wav, based on mirror blobs
+  equal to state rem 9077d64a / 9f9ff5d2); staging-mirror validator 61 err/47 warn before and after (0 new). Landing not yet seen.
+- Candidate: `build_v2.py` applies the same edit; `run_v2.sh` rerun -> tree **6bfe39d88824fbd6c4ef6f2b6866bcb31ffd6ebc**
+  (treesha.py; live reproduces 2aa79c23), length 292.788 s unchanged, music_fill --check current (join 208.2846, ending 271.82),
+  validator 0 errors / 23 warnings.
+- Clip: s4 (245.3-267.0) re-rendered through render_slot (warm lane), others unchanged ->
+  ~/workspace/your_files/section-zero/live-candidate-v2b-1011.mp4 (58.15 s).
+- Still open: ear/phone check; "perpendicular" repeats within ~6 s (B035.1 then live pre-lock B036); live B036 take measures
+  5.45 by the same method (live, not in scope); MIXED-mode Ravi lines among clone lines; Hadi voice decision.

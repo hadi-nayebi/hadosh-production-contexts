@@ -144,9 +144,17 @@ n1['time'] = [shift_num(t, off) for t in cc1['time']]; assert abs(n1['time'][0] 
 d['audio_runs'][r].insert(d['audio_runs'][r].index(lc) + 1, n1)
 d['assets']['ravi-b035'] = copy.deepcopy(c['assets']['ravi-b035'])
 d['assets']['ravi-b035-1'] = copy.deepcopy(c['assets']['ravi-b035-1'])
+# B035.1 slower re-take (row 14270 follow-up, 2026-12-13 ~10:00 EST): v1 take 6.07 syl/s by this report's method (above
+# 4.8-5.4); new take 5.167 s / 5.11 syl/s, ASR exact, same clip start, window unchanged. Same edit as staging queue
+# 1797174223908-LIVE-PROMO-PREP-V2, applied by work/b351-retake/edit_stage.py (clip end, asset sha/note).
+sys.path.insert(0, PL + '/work/b351-retake'); import edit_stage
+d = edit_stage.fix(d)
 sv(frag('b031-035'), d)
 take('assets/audio/voice/placeholder-ravi/B035_ravi.wav')
-take('assets/audio/voice/placeholder-ravi/B035.1_ravi.wav')
+_dst = SC + '/assets/audio/voice/placeholder-ravi/B035.1_ravi.wav'
+if os.path.lexists(_dst): os.remove(_dst)
+shutil.copyfile(edit_stage.TAKE, _dst)
+LOG.append({'take': 'assets/audio/voice/placeholder-ravi/B035.1_ravi.wav (b351 re-take)', 'sha256': hashlib.sha256(open(_dst, 'rb').read()).hexdigest()})
 
 # ---------------- root provenance ----------------
 R = ld(ROOT)
