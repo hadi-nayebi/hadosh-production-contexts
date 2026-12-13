@@ -441,3 +441,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - 3301 B073 ok4/wrong1 eff-no inbox, 2263 B079 ok4/wrong1 eff-no paste/provenance, 3267 B065 ok5/wrong0 eff-no still14893 dl11:00.
 - Check: grep REV-1008 plans/jobs/ctx/3301.md plans/jobs/ctx/2263.md plans/jobs/ctx/3267.md >=1 each.
 
+## 78. Learning r-292/r-293 gates L-549..L-552 (Learning 10:14 EST, learn1013, GH<=4+1)
+- r-292: NOEMA_NEXT 2 rows only — 3301 LAYER-B073-1 first, 2263 RES-2263; claim by dl, land _landed json_writes>=1 proof (inbox != landed) or flip blocker owner+dl. Hour done5/reviewed5/effective3 snapshot479, takeover ON bar 10+5>=70%.
+- L-549: gate path is_dir/exists first, refuse named; empty verdict only real empty dir. L-550: stage label numerator first, never ends ok <100% (json 1/1 inbox, _landed 0/1).
+- L-551 landed-receipt-settles-same-hour: _landed receipt on claimed row -> settle same hour flip+credit+sole-owed waiting_for, re-check same-fragment successors (3267->3256 unblocked). L-552 row-flip-gap-cite-sweep: flip -> grep plans/context/B*.md row id same run, re-anchor OPEN gaps live owner+dl, count swept (17 lines TLDR-0957). Cite id+slug: r-292 L-551 sweep cite stale, renumbered L-552.
+- LESSONS append: full blob git/blobs oid + whole-file createCommitOnBranch addition only; truncated GraphQL text (510172/850338B) never overwrites. Mint-owed STD ids owner ravi, no twins.
+- Check: grep learn1013 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-11.md >=1 each and grep 'R-292 PREFLIGHT' plans/hq/CORE_RULES.md >=1.
