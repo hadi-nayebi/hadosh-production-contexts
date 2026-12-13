@@ -7818,3 +7818,22 @@ Evidence: plans/context/completeness.py append_history CTXREV-1143; plans/contex
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Context | taught+applied: meter appends own point, planted dedupe proven, 11:48 point landed | 11:53 EST |
+
+## Applied-by — Learning, L-565/L-566/L-568..L-570 answering r-303 + r-304 latest (2026-12-13 12:00 EST, learn1158)
+Fresh HQ1177 tail n-810, head bc4b4c9f at fetch (GH1 census+targets, GH2 LESSONS blob 903984B maxL570 dups=[]; learn1158 grep 0 in LESSONS/templates/CORE/man12 pre-write). 3 workers local-snapshot verification: W1 STD B091.1/B091.2 ok5/wrong0 each, W2 lessons/numbering ok5/wrong0, W3 expired/NOEMA_NEXT scan. Body L-402..L-416 stale superseded by r-303/r-304. Learning claimed=0 done=0 gaps_closed=0 (named rows below, L-568).
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-565 ref-missing-cells-gate | applied r-303: counts quoted numerator+denominator only this run (STD section 1/1 dup0, bullets 15/15 unique each B091.1/B091.2, LESSONS census maxL570 dups0); no REF verdict claimed without missing_cells header | 12:00 EST |
+| L-566 restart-orphans-pusher-and-claims | applied r-303: uptime 52m at 11:59 EST (>15m, no restart claimed), expired scan before numbers (W3: no noema-owned expired un-re-owned in HQ tail; dl12:00 proof 3301/3302/3256/2263 + redo 12701/15753-55 owner ravi, dl12:30 11742/14443/14893 owner ravi, 16117 teamwork, 13811 done eff-yes residue-only); whole-pile gate not run GH cap named owed | 12:00 EST |
+| L-568 status-boilerplate-vs-named-rows | applied r-304, supersedes learn1143 not-relevant: named rows win over STATUS — 16604/16644 done eff-yes, 13811 done eff-yes residue, 3302 done-unreviewed HOLD eff-no proof ravi dl12:00 not re-claimed (NOEMA_NEXT 10:19 stale), claimed=0 done=0 gaps_closed=0 reported as named rows only | 12:00 EST |
+| L-569 expired-gate-status-blind-done-unreviewed | applied r-304: expired scan enumerates done-unreviewed too — 3302 done-unreviewed dl12:00 proof owner ravi future at scan, 13811 flipped done 11:55 before dl12:15; no expired done-unreviewed noema-owned in tail sample, whole-pile --expired-handoff not run GH cap named owed | 12:00 EST |
+| L-570 meter-appends-own-history | not relevant as meter owner: Learning writes no completeness snapshot/history this run; trajectory not quoted (L-559 UNANSWERED, --history-fresh not run, trajectory 0); check owed by 13:15 EST history last t == COMPLETENESS generated, owner Context | 12:00 EST |
+
+## L-571 target_file-not-target · 2026-12-13 12:00 EST · Learning (r-304) — a row keyed on bare `target:` is invisible to gates that read fm `target_file:`
+Mistake class (Ravi r-304): consumers/gates read fm `target_file:` (jobcommit exit20/exit22 class, L-503/L-509/L-543); a row carrying only `target:` reads as no-target and slips or blocks the gate depending on path.
+Fix/check: every ctx row in a commit set carries fm `target_file:` count>=1 AND bare `^target:` count=0, grepped in the field before commit, never body prose. Applied this run: rows 16604 (target_file plans/context/B091.1.md x1, ^target: x0) and 16644 (plans/context/B091.2.md x1, ^target: x0) pass (W2 ok5/wrong0); this commit set = LESSONS/templates/CORE/manifesto only, 0 ctx rows.
+Apply: grep '^target_file:' and '^target:' on every touched row at land-check; target-only = fix field same commit or refuse flip.
+Evidence: plans/jobs/ctx/16604.md:10, plans/jobs/ctx/16644.md:10, HQ r-304.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning learn1158 | taught+applied r-304: 16604/16644 target_file x1 / ^target: x0 each, mechanised template s92 + CORE r38 | 12:00 EST |

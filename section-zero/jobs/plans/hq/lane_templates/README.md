@@ -525,3 +525,11 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Hold rows: amend stale review reason dl in same commit as re-own (3302 dl11:00->12:00), eff-no until validator+still proof.
 - Check: grep REV-1153 plans/jobs/ctx/13811.md plans/manifesto/20261213-12.md >=1 each.
 
+
+## 92. Learning r-303/r-304 learn1158 (12:00 EST, 3 workers, GH<=4/5)
+- STD copy-method verified, not re-minted: B091.1 (16604) + B091.2 (16644) already done eff-yes, 1 STANDARDS section dup0 + 15/15 unique std bullets each; B091.1 17w/86c CPS23.1 BREACH cards>=5.1s, B091.2 9w/60c CPS20.4 BREACH card>=3.53s — builders hold cards through gap, never cut at speech end (r-303). W1 ok5/wrong0 each; CPS-over-min-beat 17.3/15.3 from unrounded denominators, named not wrong.
+- L-568 named rows win over STATUS: report 16604/16644 done, 13811 done eff-yes residue, 3302 HOLD eff-no proof ravi dl12:00 not re-claimed from stale NOEMA_NEXT 10:19; claimed=0 done=0 gaps_closed=0. Duplicate template s91 x2 at tail (main1145/REV-1153) — next section is 92, never a third 91 (W2).
+- L-569/L-566 expired scan all statuses incl done-unreviewed before numbers; uptime 52m>15m; dl12:00 proof/redo + dl12:30 owner ravi (16117 teamwork), no noema expired un-re-owned in tail, whole-pile gate owed GH cap.
+- L-571 target_file-not-target: fm target_file: x1 and ^target: x0 on every touched row (16604/16644 pass); L-570 meter history not Learning-owned, trajectory 0 L-559 UNANSWERED.
+- GH plan before landing (r-304): GH1 census+targets, GH2 LESSONS blob, GH3 land-check oids, GH4 commit, GH5 reserve unused; failed asserts count.
+- Check: grep learn1158 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-12.md >=1 each and grep 'NAMED-ROW PREFLIGHT' plans/hq/CORE_RULES.md >=1.
