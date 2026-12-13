@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "CONVERGE-0535-1213",
+  "author": "ravi",
+  "files": [
+   "context/B063.md",
+   "context/B065.md",
+   "context/reports/CONVERGE-0535-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/12274.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B063.md": [
+    115177,
+    116890
+   ],
+   "B065.md": [
+    138967,
+    139779
+   ],
+   "CONVERGE-0535-1213.md": [
+    0,
+    993
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "merge B063 camera redo + B065 retime blocker from Drive HQ n-660..n-671",
+  "enqueued_at": 1797158607.43909
+ },
+ {
+  "job_id": "SWEEP-0546",
+  "author": "ravi",
+  "files": [
+   "context/UNITS.md",
+   "context/units/unit-07/render_v2/log_r06.txt",
+   "context/units/unit-07/render_v2/r17.json",
+   "context/units/unit-07/render_v2/rt06.json",
+   "context/units/unit-07/render_v2/spec_p08.json",
+   "context/units/unit-07/spec_u07_v2.py",
+   "context/units/unit-11/unit-11.json"
+  ],
+  "lines_added": 208,
+  "lines_removed": 67,
+  "beat_bytes": {
+   "UNITS.md": [
+    30057,
+    30253
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

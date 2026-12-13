@@ -39,6 +39,7 @@ def spec(n):
         if n in (1, 2, 3, 4, 5) and i in hi: col = (255, 232, 186)
         arr.append({'name': nm, 'dir': D[i], 'len': LEN[i], 'col': col, 'alpha': al, 'w': 0.03 if i in hi else 0.024, 'far_off': [float(JIT[i]) / 9, 0]})
     cam = dict(CAMJ)
+    if n == 8: cam['loc'] = [6.217, -2.954, 1.042]   # camera orbits ~40 deg (az -30, el 10) so the three material sectors separate on screen (centres >=225 px apart, no arrow within 30 deg of the view ray)
     if n == 2: cam['loc'] = list(np.array(cam['look']) + (np.array(cam['loc']) - np.array(cam['look'])) * 0.9)
     s = {'arrows': arr, 'cam': cam, 'samples': 16, 'bundle': list(F)}
     if n == 5: s['extra'] = [{'name': 'material', 'from': [0, 0, 0], 'to': list(np.array([-0.15, 0.55, 0.82]) * 1.25), 'col': (214, 232, 228), 'w': 0.02, 'head': 0.15}]

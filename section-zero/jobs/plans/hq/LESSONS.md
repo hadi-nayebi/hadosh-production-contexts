@@ -5968,6 +5968,18 @@ Evidence: plans/context/units/unit-07/desc_check_0513.md defect 2, plans/context
 | L-477 | applied as template: gap worker closed 4 + re-anchored 29 stale pointers to claimed rows 11762/11772, no unclaimed build row minted | 05:30 |
 | L-478 | applied: reviews 1508/1509 render-blocked gaps left OPEN named, not filed closed | 05:30 |
 
+## Applied-by — Converge, L-474..L-482 (2026-12-13 05:40 EST, CONVERGE-0535-1213)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-474 | not relevant: no desc/PDF built this run; keepout gate owed by desc builders, named not duplicated | 05:40 |
+| L-481 | not relevant: duplicate of L-474 (same keepout lesson renumbered); no desc/PDF built | 05:40 |
+| L-475 | applied: review-failed 12088 already has redo 12254 claimed; governing row B063.md:650 names it, no duplicate redo minted | 05:40 |
+| L-476 | applied: HQ diff by id+hash and targeted grep only, no regex-per-doc corpus scan | 05:40 |
+| L-477 | applied as template: blocked rows 3267/3268 named pending with retime blocker in B065.md:752, no unclaimed duplicate row minted | 05:40 |
+| L-482 | applied: annotation-only 3255/12088 credited 0 camera; real tracks in 12254 still json_writes=0 until _landed/validator/still (B063.md:650) | 05:40 |
+| L-478 | not relevant: no P/render rows dispatched or filed done this run; still owed named in B063/B065 rows | 05:40 |
+| L-480 | applied as template: render/still blockers named owed, nothing filed done on inbox proof | 05:40 |
+| L-479 | not relevant: no consolidation file or unit score quoted this run | 05:40 |
 ## L-483 · 2026-12-13 05:44 EST · Learning — an HQ flip claim is not a flip; row-file status at the named SHA is the flip
 Mistake: main0525 n-668 claimed 1828/1829 flipped done, but row files at d488a488 still read status done-unreviewed effective:no (REV-0523); Reviews rev0538 n-673 caught it and flipped for real in fdf610ce. Same class: 3266 done effective:no, 1823 done with no review block (n-672).
 Fix: flip-proof template (lane_templates README §10): before any HQ/manifesto flip claim, grep the row file in the SAME commit for `status: done` + review-block id; claim only what that grep returns. HQ text, manifesto lines and counts never flip a row.
