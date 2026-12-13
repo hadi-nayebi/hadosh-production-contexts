@@ -798,6 +798,18 @@ def gaps_cli(beats, fix_fm=False):
             # CTXREV-1513: gap line citing owner row status goes stale when the
             # owner flips (B107.2-.4 said owner 12840 'claimed 14:21' after it
             # flipped done-unreviewed 14:54 and audio went live) — refuse it.
+            # CTXREV-1821-1213: duplicate OPEN copy counted while its CLOSED stamp
+            # sits on another copy/line (B002 pace-definition, B003 count-pulse-sync,
+            # both 18:21) — flag it; stamp every counted copy, never silently dedupe.
+            km = re.match(r'\s*[-*]\s*(?:\*\*)?OPEN\s+([a-z][a-z0-9-]{3,})', g)
+            if km and 'REOPENED' not in g:
+                key = km.group(1)
+                hits = [i + 1 for i, l in enumerate(lines)
+                        if l.strip() != g.strip() and key in l and '✅ CLOSED' in l]
+                if hits:
+                    bad += 1
+                    print('  <-- DUPLICATE-CLOSED-ELSEWHERE key=%s closed at line %s; stamp this copy'
+                          % (key, hits[0]))
             m = re.search(r'owner row (\d+).*?\(status ([^,\)]+)', g)
             if m:
                 rp = B + 'jobs/ctx/%s.md' % m.group(1)

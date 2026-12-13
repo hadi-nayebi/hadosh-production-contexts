@@ -85,6 +85,8 @@ D['red_lines'] = [beats['B036']['t0'], beats['B048']['t1']]
 D['timeline_note'] = (f"Clock: live v97 (12f52f4b), mixed mode. Red lines: unit speech {beats['B036']['t0']:.1f}–{beats['B048']['t1']:.1f} s "
                       f"(B036 clip opens with the hinge \"You guessed it again.\"). Bars = live beat windows; green = spoken span (word times); "
                       f"pink beat / red outline = live take says pre-lock words (film defect). B040–B048 are audio-only in live (no picture).")
+for _p in D['panels']:  # fresh_check_v9 (18:20): with the comic's own content protected, P17 only has the right column free -> split at the sentence break (short question first, top-to-bottom)
+    if _p['panel'] == 17: _p['balloons'] = ["Where could its arrow go?", "There's no direction left in this room that's perpendicular to all three."]
 json.dump(D, open(H + '/desc_v6.json', 'w'), indent=1)
 for b, v in beats.items(): print(b, v['t0'], v['t1'], 'local', v['local'], 'gap', v['gap_to_next'], 'MISMATCH' if v['heard_mismatch'] else 'ok', v['heard_diff'])
 for p in P: print('P%d' % p['panel'], p['beat'], p['t0'], p['t1'], p['local0'], p['frame_t'], '|', p['heard'])

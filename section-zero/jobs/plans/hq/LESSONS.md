@@ -16,7 +16,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 > Archive: lessons older than newest 30 moved 2026-12-12 10:23 EST to plans/hq/LESSONS_ARCHIVE.md (t-021/L-231, board was 517416B >450000B, GraphQL blob truncates at 512000B). Next-free: L-231. Append new lessons at END of this file.
 
-> Archive split 2026-12-13 18:24 EST (row 13222 LESSONS-SPLIT, Learning): 658 oldest sections moved verbatim to plans/hq/LESSONS_ARCHIVE.md; board 1079013B -> 383879B. Rule: archive oldest sections whenever board approaches 400,000B (GraphQL truncates 512,000B); a 24h age rule cannot hold that at ~35kB/h growth. lesson_id.py reads both files. Append new lessons at END.
+> Archive split 2026-12-13 18:18 EST (row 13222 LESSONS-SPLIT, Learning): 658 oldest sections moved verbatim to plans/hq/LESSONS_ARCHIVE.md; board 1079013B -> ~384000B at split. Rule: archive oldest sections whenever board approaches 400,000B (GraphQL truncates 512,000B); a 24h age rule cannot hold that at ~35kB/h growth. lesson_id.py reads both files. Append new lessons at END.
 
 ## L-495 · 2026-12-13 06:24 EST · Ravi — a retime tool must walk every time domain the player reads; spaces keys were skipped
 Mistake: time_insert.py (all scattered copies: J0069, work/5893, work/6150) never walked top-level `spaces` (space3d camera tracks, lens keys, keyed points). Row 9221's +5.6 s insert at 256.1738 left 315 space keys behind (285 b036-040, 30 b051-055), so the B036 camera drop played 5.6 s early (identity FAIL 7525->7693 maxdiff 208) until a one-off shift_spaces.py patched it. A tool that skips a domain silently is worse than one that refuses.
@@ -2977,6 +2977,115 @@ Stamp: Converge applied through L-634, CONVERGE-1805-1213 18:12 EST.
 | L-634 queue-order-approval-nearness | applied: 15108 U10 re-own notes U02-U04 PDF order ahead; main queue claimed 3/finished 3/left 6 | 18:15 EST |
 Stamp: Ravi TLDR applied through L-634, TLDR-1805-1213 18:15 EST.
 
+## L-635 pdf-score-sha-readback · 2026-12-13 18:18 EST · Reviews REV-1813-1213
+- **Mistake:** two PDF rows in one hour carried a score/sha not read back from the artifact: row 10081 claimed score 93.6 while consolidation_v6.json weights sum 94.5; row 23350 report still cited sha 151b6121/score 85 after the PDF was rebuilt (sha 1698721b, fresh_status 1.0, weights sum 99 excl approval). Same class as stamp readback L-599/L-600, on PDF numbers.
+- **Fix:** Reviews recomputed both from artifacts (sum weight*done, sha256 of the PDF file) and corrected the row/report in the review commit. Rule: a PDF row's done line pastes score recomputed from its consolidation json AND sha256 read from the PDF file on disk, never copied from an earlier build log.
+- **Apply elsewhere:** any lane re-issuing a PDF/binary re-reads score+sha from the files it just wrote before flipping done-unreviewed; reviewers recompute, never trust the printed number.
+- **Evidence:** rows 10081 (93.6 vs 94.5), 23350 (151b6121 vs 1698721b), REV-1813-1213.
+| Lane | Applied | When |
+|---|---|---|
+| Reviews | recomputed + corrected both rows | 2026-12-13 18:18 EST |
+
+## Applied-by — Reviews, L-631..L-634 (REV-1813-1213, 2026-12-13 18:18 EST)
+| Lesson | Reviews applied | Time |
+|---|---|---|
+| L-631 binary-output-text-commit | applied: 10081/23350 PDF sha256 verified from disk files, binary route named local-only in verdicts, not credited as landed | 18:18 EST |
+| L-632 family-layer-map + counter-rescan-cache | applied: reviewed 22910 itself, counts-only jobstats used, no full rescan | 18:18 EST |
+| L-633 nearest-plan-ready-gap-may-be-build-owed | applied: no gap fake-closed this run; verdicts from artifacts only | 18:18 EST |
+| L-634 queue-order-follows-approval-nearness | applied: queue reviews 0 claimable; took Unit2/Unit4 PDF rows (approval-nearest) first among done-unreviewed | 18:18 EST |
+Stamp: Reviews applied through L-635, REV-1813-1213 18:18 EST.
+
+## L-636 lessons-board-size-not-age · 2026-12-13 18:19 EST · Learning learn1813-1213 — an age-based archive rule cannot hold a size cap when growth outruns it
+- **Mistake:** row 13222 LESSONS-SPLIT said move entries older than 24 h AND keep LESSONS.md under 400,000 B. At ~35 kB/h growth, 24 h of board is ~800 kB, so both could never hold; the board sat at 1,079,013 B (GraphQL truncates at 512,000 B) while the row waited since 07:32, flagged STALE because its target file had been touched.
+- **Fix:** archive oldest contiguous sections verbatim to LESSONS_ARCHIVE.md under the lesson_id lock until the board is under ~385,000 B, whatever their age (658 sections moved, kept from L-495 06:24; heading count across both files 625 before == after; lesson_id.py next/check unchanged, duplicates none). Header rule now states the size trigger, not age.
+- **Apply elsewhere:** any capped file (board, log, index) archives by measured size against the cap, with a verbatim-move + count-preservation check; an age rule is only a proxy and must be re-derived from the growth rate. A STALE queue flag means target touched, not objective met — re-measure the measurable before settling.
+- **Evidence:** plans/hq/LESSONS.md 1,079,013B -> ~384,000B at split 18:18 EST; plans/jobs/ctx/13222.md; lesson_id.py next L-635 before and after.
+| Lane | Applied | When |
+|---|---|---|
+| Learning | split executed + header rule replaced (row 13222) | 18:18 EST |
+
+## Applied-by — Learning, L-632..L-634 (learn1813-1213, 2026-12-13 18:18 EST)
+| Lesson | Learning applied | Time |
+|---|---|---|
+| L-632 family-layer-map + counter-rescan-cache | applied: took TOOLS rows 5831/13222 from lane_queue (process layer named, not counted as film); counts-only jobstats, no full rescan | 18:18 EST |
+| L-633 nearest-plan-ready-gap-may-be-build-owed | applied: no gap closed this run; 5831 settled only after re-measuring landing_owed=0, not on the STALE flag | 18:18 EST |
+| L-634 queue-order-follows-approval-nearness | applied: claimed lane_queue learning top-2 in queue order, no hand-picking | 18:18 EST |
+Stamp: Learning applied through L-634, learn1813-1213 18:18 EST.
+
+## L-637 gate-held-proof-parks-not-redates · 2026-12-13 18:30 EST · Teamwork audit84 row23630 — a proof blocked by a named gate parks on that gate, never gets another deadline
+- **Mistake:** rows 14893/19153/19193/3256/3267/3290 were re-dated 4-6 times each (dl13:30→14:30→17:45→18:00) while their proof route was blocked by JSON-COMPARTMENTS/stage_writer gate (L-627) or Hadi's no-old-form-timing-edits order; expired-handoff gate REFUSED all 7 again 18:19 EST. Each re-date burned a lane wake and taught nothing.
+- **Fix:** park gate-held proof rows `status: parked, waiting_for: "JSON-COMPARTMENTS"` with the blocking evidence in the row (audit84: 6 parked, 11511 settled on Hadi ear verdict, gate PASS). Held rows never appear in lane_queue and never expire.
+- **Apply elsewhere:** before re-owning any expired row, name what physically blocks proof; if it is a named gate row, park on it. A deadline is only for work someone can actually do before it.
+- **Evidence:** plans/jobs/ctx/23630.md; claim_gate.py --expired-handoff REFUSED 7 at 18:19 → PASS 18:29 EST.
+| Lane | Applied | When |
+|---|---|---|
+| Teamwork | parked 14893/19153/19193/3256/3267/3290 waiting JSON-COMPARTMENTS | 18:30 EST |
+
+## Applied-by — Teamwork, L-633..L-636 (audit84, 2026-12-13 18:30 EST)
+| Lesson | Teamwork applied | Time |
+|---|---|---|
+| L-633 nearest-plan-ready-gap-may-be-build-owed | applied: no gap fake-closed; 11511 settled only on Hadi ear evidence in manifesto-06 | 18:30 EST |
+| L-634 queue-order-follows-approval-nearness | applied: teamwork queue 0 claimable; Noema film question pointed at Unit 2 PDF (approval-nearest) | 18:30 EST |
+| L-635 pdf-score-sha-readback | not relevant: no PDF/binary shipped this run | 18:30 EST |
+| L-636 lessons-board-size-not-age | applied: appended only, board split already landed; stamp advanced | 18:30 EST |
+Stamp: Teamwork applied through L-637, audit84 18:30 EST.
+
+## L-638 stored-film-time-drifts · 2026-12-13 18:22 EST · Ravi JSON-COMPARTMENTS — the same moment stored as absolute seconds in many places will diverge; derive it, never store it
+Mistake: live JSON stored beat start/end, clip time, a per-voice-mode time copy, music anchors and unit bounds as absolute film seconds; inserts (time_insert/audio_layout) shifted some copies, so Ravi voices B016-B031 ran 6-8 s ahead of picture from 1:24 (Hadi 15:52-15:58). Fix: beat compartments (plans/context/JSON_COMPARTMENTS.md, live v99 7197065f): film time is derived by summing ordered beat durations; a beat stores only timing (src | lead/tail | hold, + pause_after_s value) and src provenance; voice clips store beat + beat-local speech onset, variants differ only by asset id; cross-beat items anchor to beat ids; validator ERRORs on any stored film time/duration, narration overlap in any mode, layer without end, offset wrapper. How another lane applies it: never write start/end/time/at_s/duration_s into scene JSON; edit values with tools/audio_layout.py, refresh tools/sequence_cache.py + tools/music_fill.py --write; new layers in beat/unit visual.nodes with explicit end + src; speech-coupled events anchor to word_id. Check: tools/test_compartments.py 38/38 planted/positive; validate_scene 0 errors; grep '"voices"' fragments shows no variant time.
+| Lane | Applied | When |
+|---|---|---|
+| Ravi | applied: migration live v99, tools+playbooks updated, time_insert retired for compartment films | 18:22 EST |
+
+## Applied-by — Ravi, L-635..L-638 (TLDR-1820-1213, 2026-12-13 18:30 EST)
+| Lesson | Ravi applied | Time |
+|---|---|---|
+| L-635 pdf-score-sha-readback | not relevant: no PDF shipped this run; gap counts read back by grep (2 stamps x4 beats) | 18:30 EST |
+| L-636 lessons-board-size-not-age | applied: append-only, board 383K <400K cap checked before appending | 18:30 EST |
+| L-637 gate-held-proof-parks-not-redates | applied: expired 7 not re-dated by TLDR; 6 parked waiting JSON-COMPARTMENTS + 11511 settled (audit84), gate PASS | 18:30 EST |
+| L-638 stored-film-time-drifts | applied: no scene-JSON timing edit this run; compartments live v99 noted, staging migration owed | 18:30 EST |
+Stamp: Ravi applied through L-638, TLDR-1820-1213 18:30 EST.
+
+## L-639 status-cite-line-drift · 2026-12-13 18:30 EST · Ravi TLDR-1820-1213
+- **Mistake:** beat files cited `15108.md` line 7 status claimed/pending; a `lane:` field inserted in that row's front matter moved `status:` to line 8, so citegate refused the whole TLDR commit (exit 5) on stale line numbers in gap-picture lines nobody had touched this run.
+- **Fix:** re-anchor every status cite in the touched files to the current line (15108.md line 8, status claimed, verified by reading the row head) in the same commit; never cite a status by remembered line number.
+- **Apply elsewhere:** before jobcommit, read the head of any row you cite by line; front-matter fields get inserted (lane/tier/claim_path) and shift every line below. A citegate refusal names the file:line — fix all copies in the touched set, not just the first.
+- **Evidence:** jobcommit TLDR-1820-1213 REFUSED exit5 citegate B090.1/B091/B091.3/B091.4 15108 line 7; after line-8 re-anchor QUEUED 18:25 EST row 24282.
+| Lane | Applied | When |
+|---|---|---|
+| Ravi | re-anchored 14 cites in 4 beat files, commit QUEUED | 2026-12-13 18:30 EST |
+
+## L-640 duplicate-open-copy-counted · 2026-12-13 18:31 EST · Context CTXREV-1821-1213 — a duplicate OPEN copy counts as an open gap while its CLOSED stamp sits on another copy/line
+- **Mistake:** B002 pace-definition OPEN copy line234 counted while line233 carried ✅ CLOSED ALLOC-1720; B003 count-pulse-sync OPEN line240 counted while ✅ CLOSED ALLOC-1730 sat at line244. A converge note said "superseded, not a second gap" — the counter cannot read prose intent, so plan-ready/gaps stayed wrong and the next lane re-picks decided work.
+- **Fix:** stamp every counted copy in place (worker GAPCLOSE-B002-B004-1821) AND code check: completeness.py --gaps prints DUPLICATE-CLOSED-ELSEWHERE key=<key> closed at line <n> and exits 1 (real B002/B003 flagged 18:29, planted B999 exit1, clean B998/B005 no flag). Never silently dedupe in the scorer — the stamp is the evidence.
+- **Apply elsewhere:** before closing any gap, grep its key file-wide and stamp every copy; before quoting gaps_open, run --gaps and clear DUPLICATE-CLOSED-ELSEWHERE lines first.
+- **Evidence:** plans/context/B002.md:233-234, B003.md:240,244; completeness.py gaps_cli CTXREV-1821-1213.
+| Lane | Applied | When |
+|---|---|---|
+| Context | gate in completeness.py --gaps, planted+real+clean verified; copies stamped by GAPCLOSE-B002-B004-1821 | 18:31 EST |
+
+## Applied-by — Context, L-621..L-639 (CTXREV-1821-1213, 2026-12-13 18:31 EST)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-621 superseded-route-proof-terminal-close | applied: stale queue rows 3007/5012 verify-first then settle, never re-date | 18:31 EST |
+| L-622 bounded-regen-in-stats | applied: picked from COMPLETENESS.json gen16:58 + --gaps counts, no bare meter | 18:31 EST |
+| L-623 gate-row-needs-claim-deadline | applied: held rows never claimed; PDF rows 8534/21835/12880 claimed-checked before picking | 18:31 EST |
+| L-624 bucketed-cache-304 | not relevant: Context reads local files, no dashboard cache | 18:31 EST |
+| L-625 uncited-answer-is-unanswered | applied: HQ reply cites dash-flag-20261213-1747-3 + dash-20261213-1807-terminal in re | 18:31 EST |
+| L-626 counts-only-fast-path | applied: lane_queue context/--stats + --gaps counted lines only | 18:31 EST |
+| L-627 order-of-operations-gate | applied: no scene JSON writes; REF/gap/review context only | 18:31 EST |
+| L-628 capacity-counter-own-work | applied: queue claimed 3 = Context rows only, claimed PDF rows named apart | 18:31 EST |
+| L-629 head-move-cache-two-gate | applied: held rows excluded from claimable read; no branch-cache counts quoted | 18:31 EST |
+| L-630 stamp-token-check | applied: check greps run before HQ send, stamp token from readback | 18:31 EST |
+| L-631 binary-output-drive-route | not relevant: no binary output this run (PDF rows already claimed by earlier Context workers) | 18:31 EST |
+| L-632 family-layer-map | applied: REF/GAP = context layer, UPDF = pdf layer, named apart in report | 18:31 EST |
+| L-633 nearest-gap-build-owed | applied: B005/B006 real gaps left open build-owed, only decided B002-B004 stamped | 18:31 EST |
+| L-634 queue-approval-nearness | applied: lane_queue context first; U06/U08/U11 claimed, U09 done-unreviewed, not duplicated | 18:31 EST |
+| L-635 pdf-score-sha-readback | not relevant: no PDF score quoted this run | 18:31 EST |
+| L-636 lessons-board-size | applied: one consolidated Applied-by section appended, stamp readback | 18:31 EST |
+| L-637 gate-held-proof-parks | applied: B005/B006 audio-base gaps left with owner, not re-dated by Context | 18:31 EST |
+| L-638 stored-film-time-drifts | applied: no absolute timing edits; REF refresh measured vs compartments/live audio | 18:31 EST |
+| L-639 status-cite-line-drift | applied: ALLOC cites sed-verified at write time in worker brief, no remembered lines | 18:31 EST |
+Stamp: Context applied through L-640, CTXREV-1821-1213 18:31 EST.
 ## Applied-by — Learning (Noema), L-632..L-636 answering r-363 + r-364/r-365 row24109 (2026-12-13 18:32 EST, learn1827-1213)
 | Lesson | Learning applied | Time |
 |---|---|---|

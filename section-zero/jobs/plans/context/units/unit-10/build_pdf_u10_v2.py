@@ -23,7 +23,7 @@ d.rounded_rectangle([mar, 110, W - mar, 520], 40, fill=(250, 244, 226), outline=
 d.text((mar + 60, 140), f"Consolidated: {score:.0f}%", font=fnt(150, True), fill=INK)
 d.text((mar + 60, 340), f"99% est. {C['eta_final_est']}", font=fnt(46, True), fill=(120, 80, 10))
 d.text((mar + 60, 420), C['cover_note'], font=fnt(34, True), fill=(30, 110, 50))
-d.text((mar + 60, 468), ('80% GATE PASS (actual visuals, fresh-check CONFIRMED, each image once) — shown capped at 79 until Hadi reviews' if GATE_OK else
+d.text((mar + 60, 468), ('80% GATE PASS (actual visuals, fresh-check CONFIRMED, each image once) — capped 79 until Hadi reviews' if GATE_OK else
         f"80% GATE FAIL (capped 79): " + '; '.join(f"P{n}: {', '.join(w)}" for n, w in GATE['fails'])[:150]), font=fnt(30, True), fill=BLUE if GATE_OK else RED)
 bx0, bx1 = mar + 1900, W - mar - 60
 d.rounded_rectangle([bx0, 190, bx1, 290], 30, fill=(230, 225, 210)); d.rounded_rectangle([bx0, 190, bx0 + int((bx1 - bx0) * score / 100), 290], 30, fill=(214, 160, 40))
@@ -33,10 +33,11 @@ for i in C['items']:
     for l in textwrap.wrap(i['evidence'], 150)[:2]: d.text((mar + 70, y), l, font=fnt(32), fill=(70, 70, 70)); y += 40
     y += 8
 y += 20; d.text((mar, y), C.get('changes_title', 'What changed (v1 = first version)'), font=fnt(46, True), fill=INK); y += 62
-for l in C['changes']: d.text((mar + 40, y), '• ' + l, font=fnt(34), fill=(45, 45, 45)); y += 46
+for l in C['changes']:
+    for k, w in enumerate(textwrap.wrap(l, 155)): d.text((mar + 40, y), ('• ' if k == 0 else '  ') + w, font=fnt(34), fill=(45, 45, 45)); y += 38
 y += 16; d.text((mar, y), 'Left to 99%', font=fnt(46, True), fill=INK); y += 62
 for l in C['left']:
-    for k, w in enumerate(textwrap.wrap(l, 160)): d.text((mar + 40, y), ('• ' if k == 0 else '  ') + w, font=fnt(34), fill=(45, 45, 45)); y += 44
+    for k, w in enumerate(textwrap.wrap(l, 160)): d.text((mar + 40, y), ('• ' if k == 0 else '  ') + w, font=fnt(32), fill=(45, 45, 45)); y += 38
 pages.append(pg)
 def panel_at(pg, d, p, x, yv):
     im = Image.open(os.path.join(fr, p['img'])).convert('RGB').resize((pw, ph)); pg.paste(im, (x, yv))

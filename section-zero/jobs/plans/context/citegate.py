@@ -121,7 +121,10 @@ def main(argv):
         if not f.endswith('.md') or not os.path.exists(f):
             continue
         for n, why, line in check_text(open(f, errors='replace').read()):
-            if key(f, line) in base:
+            # LESSONS-SPLIT 13222: sections moved verbatim LESSONS.md -> LESSONS_ARCHIVE.md
+            # keep their legacy baseline entries (keyed by old basename).
+            if key(f, line) in base or (os.path.basename(f) == 'LESSONS_ARCHIVE.md'
+                                        and 'LESSONS.md\t' + line.strip() in base):
                 continue  # legacy defect, listed for the sweep row; only NEW defects refuse
             refused += 1
             print(f'citegate: {f}:{n}: {why}\n    {line.strip()[:200]}')

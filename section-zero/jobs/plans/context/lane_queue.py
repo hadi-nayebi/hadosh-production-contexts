@@ -192,6 +192,8 @@ def claimable(lane):
             continue
         if sub and sublane_of(d) != sub:
             continue
+        if lane == 'context' and main99_skip(d):
+            continue
         out.append(d)
     out.sort(key=lambda d: pdf_priority_key(d, lane))
     return out
@@ -216,6 +218,30 @@ def pdf_priority_key(d, lane):
         verify = 1 if 'VERIFY' in (d.get('id') or '').upper() else 0
         return (0, unit_rank(d), verify, tier, upd)
     return (2, 0, 0, tier, upd)
+
+# PDF-PRIORITY-1815: units a main-chat worker is taking to 99% (ALLOCATION.md section
+# "MAIN-CHAT 99% WORKERS", line "- U02, U03, U04: ...") are skipped by every context/overflow
+# consumer, so lane crons never duplicate that worker. Remove a unit from the list when shown to Hadi.
+ALLOC = os.path.join(HERE, '..', 'hq', 'ALLOCATION.md')
+_M99 = {}
+def main99_units():
+    if ALLOC in _M99: return _M99[ALLOC]
+    units = set()
+    try:
+        txt = open(ALLOC).read()
+        i = txt.find('## MAIN-CHAT 99% WORKERS')
+        if i >= 0:
+            sec = txt[i:i+3] + txt[i+3:].split('\n## ', 1)[0]
+            for line in sec.splitlines()[1:]:
+                if line.startswith('- ') and ':' in line:
+                    units |= {u.zfill(2) for u in re.findall(r'\bU(\d{1,2})\b', line.split(':', 1)[0])}
+    except OSError:
+        pass
+    _M99[ALLOC] = units
+    return units
+def main99_skip(d):
+    u = unit_of(d)
+    return bool(u) and u in main99_units() and (is_pdf_row(d) or 'units/unit-' in (d.get('target_file') or ''))
 
 def overflow():
     """Spare-capacity picks (dispatcher overflow): claimable context-lane unit PDF rows in
@@ -266,19 +292,27 @@ def test():
     w('17', 'id: GAP-B050-X\nfamily: GAP\nlane: context\nstatus: pending\ntarget_file: "plans/context/B050.md"\ntier: T0\nupdated: "2026-01-01"')
     w('18', 'id: UPDF-MATCH-PRIO\nfamily: UPDF-MATCH\nlane: context\nstatus: pending\ntarget_file: "plans/context/units/unit-02/consolidation.json"\ntier: T3\nupdated: "2026-12-31"')
     w('19', 'id: UPDF-FIX-U02-HELD\nfamily: UPDF\nlane: context\nstatus: pending\nwaiting_for: JSON-COMPARTMENTS\ntarget_file: "q"')
+    global ALLOC
+    oldA = ALLOC; ALLOC = os.path.join(tmp, 'ALLOC.md'); _M99.clear()
+    open(ALLOC, 'w').write('# x\n## MAIN-CHAT 99% WORKERS (test)\n- U03: main worker\n## NEXT\n- U02: not this section\n')
+    w('20', 'id: UPDF-DESC-U03-OLD\nfamily: UPDF\nlane: context\nstatus: pending\ntarget_file: "plans/context/units/unit-03/desc_v1.json"\ntier: T0')
     allr = list(rows())
     by_id = {d['id']: d for d in allr}
     cq = [d['id'] for d in claimable('context')]
+    ok_m99 = (main99_units() == {'03'} and 'UPDF-DESC-U03-OLD' not in cq
+              and 'UPDF-DESC-U03-OLD' not in [d['id'] for d in overflow()] and 'UPDF-MATCH-PRIO' in cq)
+    print('MAIN99-SKIP', 'PASS' if ok_m99 else 'FAIL', sorted(main99_units()))
     ok_prio = (cq.index('UPDF-MATCH-PRIO') < cq.index('UPDF-FIX-U11-FRESH') < cq.index('GAP-B050-X')
                and 'UPDF-FIX-U02-HELD' not in cq and unit_of(by_id['UPDF-MATCH-PRIO']) == '02'
                and unit_of(by_id['UPDF-FIX-U11-FRESH']) == '11'
                and [d['id'] for d in overflow()][0] == 'UPDF-MATCH-PRIO')
     print('PDF-PRIORITY', 'PASS' if ok_prio else 'FAIL', cq)
+    ALLOC = oldA; _M99.clear()
     ok_stale = 'STALE?' in stale_flag(by_id['REVIEW-14'], allr) and stale_flag(by_id['UPDF-FIX-U99'], allr) == ''
     c = [d['id'] for d in claimable('context')]
     c = [x for x in c if x in ('UPDF-FIX-U99', 'FIX-1')]
     ok = c == ['UPDF-FIX-U99', 'FIX-1'] or sorted(c) == ['FIX-1', 'UPDF-FIX-U99']
-    ok &= ok_prio
+    ok &= ok_prio and ok_m99
     ok &= sorted(d['id'] for d in claimable('noema')) == ['ASSET-X', 'GAPCLOSE-FWD9999-1213', 'GAPCLOSE-MAIN9999-1213', 'GAPCLOSE-XYZ-1213', 'REDTEAM-30', 'REVIEW-14', 'UPDF-APPLY-U04-B048', 'UPDF-FIX-U13', 'UPDF-VERIFY-U99']
     ok &= sorted(d['id'] for d in claimable('noema-forward')) == ['GAPCLOSE-FWD9999-1213', 'UPDF-FIX-U13']  # lane:noema UPDF; context UPDF-FIX-U99 not stolen
     ok &= sorted(d['id'] for d in claimable('noema-reviews')) == ['ASSET-X', 'REDTEAM-30', 'REVIEW-14', 'UPDF-VERIFY-U99']  # explicit wins; VERIFY subtype beats UPDF family

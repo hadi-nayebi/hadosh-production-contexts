@@ -796,3 +796,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 42607->43344 B (main L-628 slot-count lines, legitimate; no teamwork prose repeat, no deletion).
 - Fix check audit82 (due18:00): expired PASS did not hold (REFUSED 11236/12590 17:48) NOT EFFECTIVE, fixed audit83; comm open 29->24 EFFECTIVE; 3290 dl18:00 not yet due.
 - Check: expired PASS held + comm oldest falls + 22910 verdict + 11236 dl18:30/12590 dl18:45 proofs by 18:45 EST.
+
+## Audit 84 — 2026-12-13 18:32 EST
+🔨 output: row23630 TEAMWORK-AUDIT84-1213 (expired pile 7 dispositioned: 14893/19153/19193/3256/3267/3290 parked waiting JSON-COMPARTMENTS, 11511 settled done eff-yes Hadi ear; gate REFUSED7 18:19 -> PASS 18:29) + 12314 dl19:00 claim-now. queue: claimed 0 / finished 0 / left 0.
+- Lane table 18:13: context claimable69 done1h12, learning12/7, reviews0/3, noema38/40, teamwork0/2, dispatcher36/4, main8/16 — no lane >3x lease with 0 finished, no idle lane starved.
+- 💬 comm_audit 18:15: open asks 23 (24 audit83), faults>30m 18, oldest dash-promo-20261213-1244 332m; one-way dashboard->dispatcher/context, liaison->main, teamwork->noema. Cause repeat: dashboard alarms never acked citing id. Fix: acked dash-promo-1244 + dash-flag-1244-1 citing ids with terminal evidence (live v97/v99 whole film); t-084 citing n-968.
+- Noema (Drive fresh 1407 n-970, t-084 sent count1413): lanes landing n-963..n-970, json_writes=0 shared, takeover on (gate-blocked, named). Film question: weakest Unit 2 PDF panel + one visual change.
+- BRIEF 43344->44232 B (other lanes' lines, not teamwork prose; no deletion).
+- Fix check audit83: expired PASS did not hold (REFUSED7 18:19) NOT EFFECTIVE, fixed audit84 by parking not re-dating (L-637); comm 24->23 EFFECTIVE; 22910 verdict eff-yes 18:18 EFFECTIVE.
+- Check: expired PASS held + 12314 by 19:00 + comm oldest falls + 23630 verdict by 19:15 EST.

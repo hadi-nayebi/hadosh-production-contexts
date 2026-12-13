@@ -1,0 +1,276 @@
+[
+ {
+  "job_id": "PDF-PRIORITY-1803",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/23470.md"
+  ],
+  "lines_added": 184,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "lane_queue orders unit-PDF rows by approval nearness (U02\u2192U11) ahead of GAP/REF + overflow mode + planted test; LANES.md PDF APPROVAL PRIORITY; L-634",
+  "enqueued_at": 1797203253.1086786
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: ALLOC-1820 liaison n-957..n-965 topic117/118 Gemini Q1-Q6 P16 category U14/storage"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-1830 liaison n-969..971 + r-362 resend note",
+  "enqueued_at": 1797203580.3184683
+ },
+ {
+  "job_id": "PDF-PRIORITY-1810",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/23590.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "U02 stale ctx rows settled vs v4 (6997/9651 done dup, 6999/7000/7001/8924 superseded); dispatcher overflow = PDF first; ALLOCATION 99% list",
+  "enqueued_at": 1797203651.6060984
+ },
+ {
+  "job_id": "LIAISON-1816",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/23670.md",
+   "jobs/ctx/23710.md",
+   "jobs/ctx/23750.md",
+   "jobs/ctx/23790.md",
+   "jobs/ctx/23830.md",
+   "jobs/ctx/23870.md",
+   "jobs/ctx/23910.md",
+   "jobs/ctx/23963.md",
+   "jobs/ctx/24003.md",
+   "jobs/ctx/24056.md",
+   "jobs/ctx/24109.md",
+   "jobs/ctx/24162.md",
+   "jobs/ctx/24202.md",
+   "jobs/ctx/24242.md",
+   "jobs/ctx/HADI-SHARED-CORE.md"
+  ],
+  "lines_added": 278,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "verify ALLOC-1820 vs Hadi orders; hold shared-core expansion behind HADI-SHARED-CORE; mint escalation rows",
+  "enqueued_at": 1797204260.5095873
+ },
+ {
+  "job_id": "LANDING-OWED-0059",
+  "author": "ravi",
+  "files": [
+   "context/reports/LANDING-OWED-0059.md",
+   "jobs/ctx/5831.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "LANDING-OWED-0059.md": [
+    0,
+    640
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "settled stale landing_owed 20/20->0/0 re-measured learn1813",
+  "enqueued_at": 1797204276.6911407
+ },
+ {
+  "job_id": "PDF-PRIORITY-1815",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "jobs/ctx/11123.md",
+   "jobs/ctx/12394.md",
+   "jobs/ctx/24362.md",
+   "jobs/ctx/8484.md",
+   "jobs/ctx/8494.md",
+   "jobs/ctx/9511.md",
+   "jobs/ctx/9799.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "settle U03/U04 stale UPDF rows vs U3 v5/U4 v6; 8484/8494 claimed_by main; lane_queue skips MAIN-CHAT 99% units (+test)",
+  "enqueued_at": 1797204306.0206907
+ },
+ {
+  "job_id": "TLDR-1820-1213",
+  "author": "ravi",
+  "files": [
+   "context/B090.1.md",
+   "context/B091.3.md",
+   "context/B091.4.md",
+   "context/B091.md",
+   "context/reports/TLDR-1820-1213.md",
+   "jobs/ctx/24282.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B090.1.md": [
+    12829,
+    13781
+   ],
+   "B091.3.md": [
+    12838,
+    13790
+   ],
+   "B091.4.md": [
+    12300,
+    13252
+   ],
+   "B091.md": [
+    12597,
+    13549
+   ],
+   "TLDR-1820-1213.md": [
+    0,
+    575
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "close B090.1/B091/B091.3/B091.4 voice+staging gaps (8) landed-ledger cite, picture stays open, 15108 cite re-anchored :8",
+  "enqueued_at": 1797204331.586466
+ },
+ {
+  "job_id": "UPDF-U13-RENDER-SLOT",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/22743.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797204744.919414
+ },
+ {
+  "job_id": "SYNC-MERGE-1836",
+  "author": "ravi",
+  "files": [
+   "context/B008.md",
+   "jobs/ctx/10081.md",
+   "jobs/ctx/10398.md",
+   "jobs/ctx/10512.md",
+   "jobs/ctx/10618.md",
+   "jobs/ctx/11511.md",
+   "jobs/ctx/11642.md",
+   "jobs/ctx/12314.md",
+   "jobs/ctx/12750.md",
+   "jobs/ctx/13222.md",
+   "jobs/ctx/13342.md",
+   "jobs/ctx/14893.md",
+   "jobs/ctx/15108.md",
+   "jobs/ctx/19153.md",
+   "jobs/ctx/19193.md",
+   "jobs/ctx/21235.md",
+   "jobs/ctx/22910.md",
+   "jobs/ctx/22950.md",
+   "jobs/ctx/23350.md",
+   "jobs/ctx/3007.md",
+   "jobs/ctx/3256.md",
+   "jobs/ctx/3267.md",
+   "jobs/ctx/3290.md",
+   "jobs/ctx/5012.md",
+   "jobs/ctx/5776.md",
+   "jobs/ctx/GAPCLOSE-FWD1703-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD1713-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN1656-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1808-1213.md",
+   "jobs/ctx/JSON-COMPARTMENTS.md"
+  ],
+  "lines_added": 358,
+  "lines_removed": 76,
+  "beat_bytes": {
+   "B008.md": [
+    39916,
+    39920
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 30 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1837",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "context/STATS.csv",
+   "context/b001-005.style.md",
+   "context/citegate.py",
+   "context/citegate_baseline.txt",
+   "context/completeness.py",
+   "context/units/unit-04/desc_v6.json",
+   "context/units/unit-04/make_desc_v6.py",
+   "context/units/unit-10/appendix_v2.json",
+   "context/units/unit-10/build_pdf_u10_v2.py",
+   "context/units/unit-10/consolidation_v2.json",
+   "context/units/unit-10/v2work/shots_u10_v2.json",
+   "context/units/unit-11/v2work/render/p02.proj.json",
+   "context/units/unit-11/v2work/render/p03.proj.json",
+   "context/units/unit-11/v2work/render/p06.proj.json",
+   "context/units/unit-11/v2work/render/p08.proj.json",
+   "context/units/unit-11/v2work/render/p09.proj.json",
+   "context/units/unit-11/v2work/render/p10.proj.json",
+   "context/units/unit-11/v2work/render/p11.proj.json",
+   "hq/TEAMWORK_AUDIT.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 346,
+  "lines_removed": 256,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    33573,
+    34404
+   ],
+   "b001-005.style.md": [
+    848,
+    1835
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 24 drifted text files"
+ }
+]
