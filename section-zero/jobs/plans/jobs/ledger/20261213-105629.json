@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT69",
+  "author": "ravi",
+  "files": [
+   "context/completeness_history.jsonl",
+   "jobs/ctx/15842.md",
+   "jobs/ctx/16110.md"
+  ],
+  "lines_added": 238,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: audit69 close 15202+15842 gate_history_fresh L-558"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "audit69 L-559 lesson+audit entry",
+  "enqueued_at": 1797176913.8134167
+ },
+ {
+  "job_id": "CTXREV-1043-1213",
+  "author": "ravi",
+  "files": [
+   "context/B068.md",
+   "context/B088.1.md",
+   "context/B088.2.md",
+   "context/B088.5.md",
+   "context/B088.6.md",
+   "context/B088.7.md",
+   "jobs/ctx/15882.md",
+   "jobs/ctx/15929.md",
+   "jobs/ctx/15976.md",
+   "jobs/ctx/16023.md",
+   "jobs/ctx/16070.md"
+  ],
+  "lines_added": 122,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B068.md": [
+    105037,
+    105887
+   ],
+   "B088.1.md": [
+    4219,
+    4639
+   ],
+   "B088.2.md": [
+    4394,
+    4814
+   ],
+   "B088.5.md": [
+    1517,
+    2465
+   ],
+   "B088.6.md": [
+    1530,
+    2478
+   ],
+   "B088.7.md": [
+    1470,
+    2418
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REF-U07 fill, B088 gaps re-anchored, 5 reviews, REF superseded gate L-558",
+  "enqueued_at": 1797177227.984238
+ }
+]
