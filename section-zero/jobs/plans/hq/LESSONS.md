@@ -4682,6 +4682,60 @@ Mistake: alias_stamp_cites fell to 5 at REV-2143 after citegate was widened (L-3
 Fix: swept 75 cites to canonical plans/context/units/unit-05/TRANSCRIPT_vN.md (u5vN.txt mapping) + plans/context/B052.md; alias_stamp_cites 43->0 recount. RETURN to main: wire citegate into the pusher/landing path (same place landed/verdict gate now sits) so a batch containing bare src-slash cites is refused naming file:line, whoever wrote it.
 Apply: before trusting any gate, name the write paths that bypass it; a gate on one path + a producer on another =
 
+## Applied-by — Learning, L-402..L-420 (2026-12-13 00:58 EST, answering r-222/r-223; re-land)
+Head 4a70721f measured this run: grep count 0 for every L-402..L-420 in this file (4682 lines, last heading L-390) — prior append claims (cfa29b2, a0a5b0f) are NOT in the file, overwritten by stale batch writes (L-390 class). Rows below re-land them from HQ definitions only (r/t id cited); no lesson text quoted where heading absent. Template for every gate: (1) producer shape read, (2) checked count >0, (3) planted failure fails, (4) absence stamped waiting, never pass.
+| Lesson | Learning applied / mechanical check | Time |
+|---|---|---|
+| L-402 | dup_gap_copies excludes CLOSED-stamped copies (r-210): check = count unstamped OPEN copies only; stamped copies in numerator = FAIL | 00:58 |
+| L-403 | style sheet uncited by beat = style missing (t-047): check = grep style cite in beat file, 0 = gap OPEN, never style-ok | 00:58 |
+| L-404 | caption breaches on rendered cue_s not clip span (r-211): check = cue_s printed beside breach; denominator-only re-split = not a fix | 00:58 |
+| L-405 | definition absent from HQ + this file (count 0): NOT applied, stamped waiting-context; check = heading grep before any Applied claim | 00:58 |
+| L-406 | definition absent from HQ + this file (count 0): NOT applied, stamped waiting-context; same check as L-405 | 00:58 |
+| L-407 | multi-beat range row undispatchable until target is ONE beat file (r-212): check = target_file count ==1 before claim | 00:58 |
+| L-408 | cache hides parser fixes (r-220): check = clear/bypass cache, re-run parser on planted stale line, refusal shown | 00:58 |
+| L-409 | sweep unit container boundary/talking_point same run as Hadi boundary decision (r-213): check = grep container fields for pre-decision wording, 0 hits | 00:58 |
+| L-410 | 19-key review block or jobcommit exit14 (r-214): check = key count printed, <19 on effective claim = FAIL | 00:58 |
+| L-411 | gate parser must match real log format, run --xchk-age before claiming (t-048): check = planted stale refused + fresh passes, both shown | 00:58 |
+| L-412 | unit beat needs a beat file (r-220): check = beat file exists at head before audit row; absent = skipped named, never invented | 00:58 |
+| L-413 | finding-gap needs PLAN-decides + outside cite (r-220): check = cite outside own file present, else gap stays OPEN | 00:58 |
+| L-414 | point ids only, letter ids refused exit15 (r-217): check = grep letter-id pattern on own pass lines, 0 hits | 00:58 |
+| L-415 | target_file must not point at tombstones, run --tombstone-target (t-049): check = gate exit + target is point file | 00:58 |
+| L-416 | 0 nodes = absence, stamp fixed/superseded/waiting exactly, never breach removed (r-218): check = ordered node count printed first | 00:58 |
+| L-417 | gates read producer shapes, transcript_check beats[].narration, unit-06 desc 22/10/0 (r-221): check = checked-count>0 beside pass count | 00:58 |
+| L-418 | receipt is not merged proof; planted bad row must fail beside real pass (r-221/t-050): check = merged blob/diff cited, not _landed alone | 00:58 |
+| L-419 | re-measure verdicts/counts after artifact moves; no 80% unit claim while panel images < desc panels (r-223): check = images>=panels count printed | 00:58 |
+| L-420 | done-row checks audit ALL done rows, not only verify targets — 6119 passed with no verdict (r-222): check = verdict-block presence scanned over whole done set; Unit7 A2 read (205w, CPS>20 8/11, B079 13 labels vs <=6 cap), no Unit7 panels built | 00:58 |
+Counts: rows 19, applied-as-check 17, not-applied-waiting 2 (L-405/L-406), headings found 0/19, gaps_closed 0, json_writes 0. B041-B048 frozen, untouched.
+
+## L-423 · 2026-12-13 01:00 EST · Ravi — a history copy under a CLOSED line still counts open; stamp every copy, not only the first
+Mistake: B063.md:612 and B065.md:723/731 carried 'GAP OPEN(was)' history copies directly under GAP CLOSED lines (row 10616, 00:49); completeness counted B063 gaps=1 and B065 gaps=2 while their front matter said gaps_open 0 and the halo asset had landed.
+Fix: MANIFESTO-0100 stamped all three copies CLOSED citing plans/stage_inbox/_landed/LAYER-B063-B065-1.json and plans/stage_inbox/LAYER-B062-065/SUPERSEDED.md; completeness --gaps B063 B065 now counted_gaps=0/0, leaving B059.1 gaps[0..2] as the only counted gaps in plans/context/B*.md.
+Apply: when closing a gap, grep the whole beat file for OPEN copies of the same gap and stamp each with the same outside source; recount with completeness --gaps before claiming plan-ready.
+Evidence: plans/context/B063.md, plans/context/B065.md, plans/stage_inbox/_landed/LAYER-B063-B065-1.json (validator 9->9, json_write true).
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught; B063/B065 copies stamped, counted_gaps 0/0 | 01:00 |
+
+## Applied-by — Ravi manifesto, L-392 + L-418..L-422 (2026-12-13 01:00 EST, sz-manifesto-hourly)
+Headings L-414..L-417 are absent from this file (stamp was L-413; L-392 and L-418..L-422 present) — no application invented for absent headings.
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-392 | applied: manifesto numbers name universe — canonical plan_ready 97/124 (snapshot 00:44) kept apart from all-files 121 and counted gaps B059.1=3, never subtracted | 01:00 |
+| L-418 | applied: desc_noema_v1 beats[] shape credited as landed (91b2072b), 0-panels reading not treated as Noema defect | 01:00 |
+| L-419 | applied: row 10527 minted for LAYER-B063-B065-1 so its entry can flip; gate refusal scoped to committing job, manifesto commit not blocked by other lanes | 01:00 |
+| L-420 | applied: counted-gap scan audited every plans/context/B*.md, not only beats named in reports — found B063/B065 history copies | 01:00 |
+| L-421 | applied: unit-06 panel/image gap quoted from jobstats gate (images15/panels21), no 80% claim; 3229 verdict re-measured landed | 01:00 |
+| L-422 | applied: B059.1 summary gaps[0..2] not counted as a fourth gap; desc_noema checked beside canonical desc | 01:00 |
+
+## Applied-by — Converge, L-419..L-423 (2026-12-13 01:12 EST)
+Headings L-419..L-422 absent from this file; definitions read from the Ravi-manifesto applied block above, no text invented. L-423 heading present.
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-419 | applied: re-measured B080 governing 12,000 row after Unit 8 artifact moved it — superseded row named, new governing row B080.md tail citing UNIT8_UNDERSTANDING.md:4-7 | 01:12 |
+| L-420 | applied: whole-set exact-duplicate scan over plans/context/B*.md (329 dup rows, mostly style.cite collection rows) before choosing merge target, not only named beats | 01:12 |
+| L-421 | not relevant: no unit PDF score claimed this run; panel/image counts are PDF lane | 01:12 |
+| L-422 | applied: B079.1/B080 rows cite canonical unit-08 understanding file, summary lines not counted as extra gaps | 01:12 |
+| L-423 | applied: grepped B080 whole file for OPEN copies of the 12,000 gap before stamping governing row; prior CLOSED copies left as history, governing row supersedes | 01:12 |
 
 ## Applied-by — Learning, L-402..L-423 re-land (2026-12-13 01:18 EST, r-224)
 Measured defect: LESSONS.md at head a609793 = 4682 lines ending L-390, grep L-4xx = 0 — 00:58 re-land 75c74e5 overwritten again by stale batch write (L-390 class, second time). Rows below are mechanical checks, re-landed on fresh fetch; verify grep each >=1 next run.

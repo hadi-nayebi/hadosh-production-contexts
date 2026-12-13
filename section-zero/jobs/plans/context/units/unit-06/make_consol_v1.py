@@ -6,7 +6,7 @@ import json, sys, os
 H = os.path.dirname(os.path.abspath(__file__))
 conf, tot, fc_ev = (int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]) if len(sys.argv) > 3 else (0, 21, 'not run yet')
 COL, COLEV = (float(sys.argv[4]), sys.argv[5]) if len(sys.argv) > 5 else (0.7, 'not yet fresh-checked')
-P = json.load(open(os.path.join(H, 'panels_v1.json'))); S = json.load(open(os.path.join(H, 'panel_sources_v1.json')))
+P = json.load(open(os.path.join(H, 'panels_v1.json'))); S = json.load(open(os.path.join(H, 'panel_plan_v1.json')))
 NEWV = json.load(open(os.path.join(H, 'newvis_panels_v1.json')))
 visual = [p['panel'] for p in P if os.path.exists(os.path.join(H, 'panels_v1', f"p{p['panel']:02d}.jpg"))]
 no_visual = [p['panel'] for p in P if p['panel'] not in visual]

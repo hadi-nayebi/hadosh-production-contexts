@@ -1,0 +1,38 @@
+[
+ [
+  "Boundary",
+  "Unit 6 = B057 \"Our workshop map had a limit.\" … B065 \"The direction we followed was its average.\" incl. new B059.1 (\"So let's choose a different three.\" + ~2 s dial roll). Boundary confirmed by Hadi 23:29; transcript LOCKED 23:53 (v3, 10 beats). Unit 7 opens at B066 (433.12 s)."
+ ],
+ [
+  "Ground truth",
+  "Our staging player only: work/u04-staging/system; fragments b056-060.json and b061-065.json blob-exact to muse/sz-next head fc85c6d (goal hidden_files/stage/state.json); the root differs only by Unit 1 clock/cue rows, so the Unit 6 picture is unchanged."
+ ],
+ [
+  "Placeholder captions (nocap)",
+  "Every Unit 6 frame carries a white skeleton caption. For restyle input and balloon placement the same frames were rendered from a scratch copy (work/u06-pdf/nocap) with only the skel-cap-b057…b065 nodes removed (b056-060 16→12 nodes, b061-065 14→9). Never staged."
+ ],
+ [
+  "NEW VISUAL panels (Hadi 00:23)",
+  "P8 (B059.1 slot machine rolling), P9 (B060 dials landed, axes renamed price / carrying / time on board), P16-P17 (B063 copy of the step to the common origin, then growing), P20-P21 (B065 house arrow resolving into a 13-arrow cluster, the followed direction = its average). Built by code (newvis_u06.py) from our own frames (P7, P11, P15, P19 and the void) and staging JSON geometry (fan origin 551.2/396.8, boatness tip 717.2/378.6, houseboat tip 928.4/194.2, house arrow 278.0/510.1 → 421.3/208.5), then comic-restyled like every panel. Sources: HADI_WALKTHROUGH_20261211-1352.md §13-14, assets-intake/computer/purpose_return.py (groups sport/patrol/transport/home; house cluster spread), TRANSCRIPT_LOCKED.md. Labelled on every page; the description says what the film shows today."
+ ],
+ [
+  "Clock",
+  "Screen seconds = staging scene JSON beat windows (B057 369.82 … B065 433.12) + ASR word times of the placed Ravi takes (faster-whisper, groundtruth/words.json). Fragment node time = film − 2.133333. CLOCK_TABLE.md lists both per beat."
+ ],
+ [
+  "Audio owed",
+  "Every staging take matches the locked text word for word except B060 (old line: \"Here we can choose a different view, group the boats by purpose, and similar directions now mean similar uses.\") and B059.1 (no take). Row 10372 TX-U06-LOCK."
+ ],
+ [
+  "Words never redrawn",
+  "The generator may not change a word: after grading, every label / chip / ceramic / slot-strip box (staging JSON node boxes, +8 px) is copied back pixel-exact from the panel's own picture (restore_boxes_v1.json)."
+ ],
+ [
+  "Beat ids",
+  "Point numbers for inserted beats (B059.1), never letters (Hadi 23:08, BEAT_IDS.md)."
+ ],
+ [
+  "Sources for PROPOSED ideas",
+  "context/B057…B065.md curiosity / proposed lines, HADI_WALKTHROUGH_20261211-1352.md §13-14, purpose_return.py, plans/B061-065.md. None of the proposed motion is in the video."
+ ]
+]

@@ -1,0 +1,292 @@
+[
+ {
+  "job_id": "REVIEW-TLDR-1657",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7978.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "effective=yes B001/B002 plan_ready gaps0 B019 style True cites verified",
+  "enqueued_at": 1797142105.035389
+ },
+ {
+  "job_id": "CTX-AUD-B036-SCORE",
+  "author": "ravi",
+  "files": [
+   "context/B036.md",
+   "context/reports/CTX-AUD-B036-SCORE.md",
+   "jobs/ctx/2403.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B036.md": [
+    88241,
+    91312
+   ],
+   "CTX-AUD-B036-SCORE.md": [
+    0,
+    1489
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B036 score joins: 4 AUD rows, no join in-beat, P067 not in hand outside sources",
+  "enqueued_at": 1797142188.909485
+ },
+ {
+  "job_id": "REVIEW-TLDR-1712",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/8151.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "effective=yes 3ok/0wrong B026 live gaps0 B030 audio+live gaps0 5896 target_file done",
+  "enqueued_at": 1797142316.7342064
+ },
+ {
+  "job_id": "MANIFESTO-0100",
+  "author": "ravi",
+  "files": [
+   "context/B063.md",
+   "context/B065.md",
+   "hq/LESSONS.md",
+   "manifesto/20261213-01.md"
+  ],
+  "lines_added": 112,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B063.md": [
+    108009,
+    108621
+   ],
+   "B065.md": [
+    135873,
+    136701
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797142318.6074243
+ },
+ {
+  "job_id": "TX-B076-R",
+  "author": "ravi",
+  "files": [
+   "context/B076.md",
+   "context/reports/TX-B076-R.md",
+   "jobs/ctx/6096.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 58,
+  "beat_bytes": {
+   "B076.md": [
+    123571,
+    120518
+   ],
+   "TX-B076-R.md": [
+    0,
+    1837
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "keep: one consolidated TX-B076 keep decision, 0 self-cites, outside sources verified",
+  "enqueued_at": 1797142318.9387293
+ },
+ {
+  "job_id": "CTX-W-B012",
+  "author": "ravi",
+  "files": [
+   "context/B012.md",
+   "context/reports/CTX-W-B012.md",
+   "jobs/ctx/0012.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B012.md": [
+    27667,
+    30545
+   ],
+   "CTX-W-B012.md": [
+    0,
+    1069
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B012 W workspace: 4 PROPOSED alignment/shot/verification/neighbours + clock-bases gap",
+  "enqueued_at": 1797142485.1321418
+ },
+ {
+  "job_id": "CONVERGE-0105-1213",
+  "author": "ravi",
+  "files": [
+   "context/B079.1.md",
+   "context/B080.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/10638.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "B079.1.md": [
+    92707,
+    93064
+   ],
+   "B080.md": [
+    141819,
+    142607
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit8 sphere governing rows B079.1/B080 superseding B092b-first 12000; lessons L-419..L-423 applied; B080 alias cites canonicalised",
+  "enqueued_at": 1797142506.7633855
+ },
+ {
+  "job_id": "REVIEW-TLDR-2324",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10224.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "effective yes 5 ok/1 wrong: 9946 old ids 0/0/0 point 5/6/5, 2203/2205/2206 targets B082/B001/B045 now done, L-406 HQ taught but no LESSONS definition",
+  "enqueued_at": 1797142516.7263255
+ },
+ {
+  "job_id": "REVIEW-6980",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6981.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "duplicate",
+  "what": "duplicate: row 6980 already reviewed PASS ok4 wrong0",
+  "enqueued_at": 1797142561.8464406
+ },
+ {
+  "job_id": "CTX-W-B013",
+  "author": "ravi",
+  "files": [
+   "context/B013.md",
+   "context/reports/CTX-W-B013.md",
+   "jobs/ctx/0013.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B013.md": [
+    24528,
+    28382
+   ],
+   "CTX-W-B013.md": [
+    0,
+    1886
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B013 workspace twice-four: 5 PROPOSED rows + 1 gap opened",
+  "enqueued_at": 1797142568.714063
+ },
+ {
+  "job_id": "SYNC-MERGE-0118",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0008.md",
+   "jobs/ctx/0010.md",
+   "jobs/ctx/0011.md",
+   "jobs/ctx/0014.md",
+   "jobs/ctx/0015.md",
+   "jobs/ctx/0016.md",
+   "jobs/ctx/10000.md",
+   "jobs/ctx/10545.md",
+   "jobs/ctx/3306.md",
+   "jobs/ctx/3312.md",
+   "jobs/ctx/3330.md",
+   "jobs/ctx/5336.md",
+   "jobs/ctx/5629.md",
+   "jobs/ctx/5632.md",
+   "jobs/ctx/5645.md",
+   "jobs/ctx/6078.md",
+   "jobs/ctx/6097.md",
+   "jobs/ctx/6119.md",
+   "jobs/ctx/6178.md",
+   "jobs/ctx/6267.md",
+   "jobs/ctx/6899.md",
+   "jobs/ctx/8554.md",
+   "jobs/ctx/8564.md",
+   "jobs/ctx/8574.md"
+  ],
+  "lines_added": 99,
+  "lines_removed": 43,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 24 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0118",
+  "author": "ravi",
+  "files": [
+   "context/UNITS.md",
+   "context/hub_cache.json",
+   "context/units/unit-04/consolidation_v3.json",
+   "context/units/unit-04/fresh_check_v6.md",
+   "context/units/unit-06/appendix_v1.json",
+   "context/units/unit-06/consolidation_v1.json",
+   "context/units/unit-06/make_consol_v1.py",
+   "context/units/unit-06/panel_sources_v1.json",
+   "context/units/unit-07/clock_v1.json",
+   "context/units/unit-07/panels_u07.py",
+   "context/units/unit-07/panels_v1.json",
+   "context/units/unit-07/unit-07.json",
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 889,
+  "lines_removed": 84,
+  "beat_bytes": {
+   "UNITS.md": [
+    11351,
+    11630
+   ],
+   "fresh_check_v6.md": [
+    0,
+    3047
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]

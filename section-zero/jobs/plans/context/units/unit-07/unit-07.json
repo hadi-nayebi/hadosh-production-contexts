@@ -1,28 +1,41 @@
 {
   "unit_id": "unit-07",
-  "title": "House local map (mirrors the boats)",
+  "title": "House local map → concept space (flipped, mirrors the boats)",
   "beats": [
     "B066",
     "B067",
-    "B068"
+    "B068",
+    "B068.1",
+    "B071",
+    "B076",
+    "B073",
+    "B075.1",
+    "B072",
+    "B078",
+    "B081",
+    "B082",
+    "B079"
   ],
-  "beat_count": 3,
-  "boundary": {
-    "starts": "B066 local map at the tip of the house arrow (B066)",
-    "ends": "B068 materials sorted by price/durability (B068)",
-    "excludes": "B065 and earlier = old unit-10; B071 onward = old unit-12"
-  },
+  "beat_count": 13,
+  "boundary": "B066,B067,B068,B068.1,B071,B076,B073,B075.1,B072,B078,B081,B082,B079 (flipped order; B074/B075/B077 merged into rewritten lines)",
   "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
   "cut_range_s": "434.5–452.5",
-  "talking_point": "compare homes like boats: floor area, age, then a third property = material",
+  "talking_point": "house map repeats the boat story (2D, two alike, third number splits them); pulling back, material and purpose differences become directions; families regroup into the 13-direction concept space",
   "arc": "ARC-9",
   "sources": "HADI_ARC ARC-9; Doc 2026-12-07T05:14Z [sic \"uodate\"]; B066-B068.md",
   "hold_beats": [],
   "low_hadi_words": false,
   "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
-  "maturity": "old 21-unit map boundary, NOT discussed with Hadi (renumbered unit-11→unit-07 by UNIT-ANCHOR-2303)",
+  "maturity": "boundary confirmed + transcript locked by Hadi 2026-12-13 01:00 EST",
   "plan_ready": false,
   "json_writes": 0,
   "prev_unit_id_21map": "unit-11",
-  "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-11; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5 | 23:40 EST: Hadi confirmed Unit 6 = B057–B065 + B059.1 (23:29), old unit-07 (B063–B065) absorbed; renumbered unit-08→unit-07."
+  "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-11; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5 | 23:40 EST: Hadi confirmed Unit 6 = B057–B065 + B059.1 (23:29), old unit-07 (B063–B065) absorbed; renumbered unit-08→unit-07.",
+  "transcript_status": "locked",
+  "locked_at": "2026-12-13 01:00 EST",
+  "transcript_file": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md",
+  "boundary_status": "confirmed by Hadi 2026-12-13 01:00 EST",
+  "visual_gate": "80% only with actual visuals for every panel (Hadi 00:23)",
+  "pdf_row": 8554,
+  "staging_row": "TX-U07-LOCK"
 }

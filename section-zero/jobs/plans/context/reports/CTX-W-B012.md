@@ -1,0 +1,5 @@
+# CTX-W-B012 producer report (row 0012, 2026-12-13 01:11 EST)
+- Read: row 0012, playbooks/CTX.md, B011/B012/B013, INTAKE_MAP.md:8 + SOURCE_MAP.md:8 (oned numbers-only authority, B010-B020 no script), assets-intake/oned/direction/numbers-only/{alignment,shot,verification}.json, oned/timeline.json cues, review/spec.json:61.
+- Rows added to plans/context/B012.md ## PROPOSED: 4 with pass: CTX-W-B012 (grep count in file = 5 incl. GAPS line): workspace.alignment_word_onsets (alignment.json:3 + timeline.json:315), workspace.shot_action_objects (shot.json:13), workspace.verification_hold (verification.json:2 + alignment.json:122), workspace.neighbours_edge NEIGHBOURS both edges (shot.json:14,35). All ARC-2, maturity raw.
+- GAPS: 1 opened (real): workspace clock bases disagree — shot preceding-edition cues vs timeline/alignment exactly +0.6333s, currentEditionClock/spec/final_clock all differ; marked non-blocking (CLOCK.md authority, alignment+timeline agree). src shot.json:16 + timeline.json:315 + spec.json:61.
+- json_writes=0, no GitHub/JSON/assets touched.
