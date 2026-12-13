@@ -1,4 +1,5 @@
 # Unit 2 consolidated transcript v1 — LOCKED by Hadi 2026-12-12 19:19 EST (TRANSCRIPT FIRST, Hadi 2026-12-12 18:52/18:59)
+> 2026-12-12 23:03 EST Hadi default fix (Unit 2 visual stamp): B019 "by size" → "by one property" (pairs one property → one aspect; sets up B020 size+era and B059 many properties).
 Boundary AGREED Hadi 18:59. Hinge in (Unit 1): "Let's try the simplest thing."
 Source: live/staging JSON written.narration (identical), + B015 arithmetic line from ChatGPT voice-15 (ASR 18:59) restored per Hadi 18:59. B021 s1 from b021-025.json.
 
@@ -12,7 +13,7 @@ B015  We could give anything twice yacht's number by putting its name over eight
 B016  Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger.
 B017  But a galleon also brings to mind an earlier era. Where on this size line could you move it to show that?
 B018  Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we're saying about size.
-B019  So one number can identify a word. And if we assign the numbers by size, their order can express one aspect of meaning.
+B019  So one number can identify a word. And if we assign the numbers by one property, their order can express one aspect of meaning.
 B020  We want to build a map of meaning for all words. What could we add to represent the galleon's size and era independently?
 B021s1  You guessed it right.
 

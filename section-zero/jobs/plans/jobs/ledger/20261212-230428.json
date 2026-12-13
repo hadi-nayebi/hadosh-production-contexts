@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "ATOM-B086-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B086-1.md",
+   "jobs/ctx/10003.md",
+   "jobs/ctx/3675.md",
+   "plan/atoms/ATOM-B086-1.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "ATOM-B086-1.md": [
+    0,
+    1594
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "plan 10 lines B086 labels+callouts (src B086.md:39), EXEC row 10003 pending depends_on picture nodes, report filed",
+  "enqueued_at": 1797134519.7964122
+ },
+ {
+  "job_id": "TX-B019-PROPERTY",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/TRANSCRIPT_v1.md",
+   "jobs/ctx/10092.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "TRANSCRIPT_v1.md": [
+    1978,
+    2171
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "Hadi 23:02: B019 by size -> by one property (Unit 2 default fix)",
+  "enqueued_at": 1797134612.6310844
+ },
+ {
+  "job_id": "SYNC-MERGE-2304",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3681.md",
+   "jobs/ctx/7169.md",
+   "jobs/ctx/7176.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2304",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-05/PROMPTS.md",
+   "context/units/unit-05/comic_v1/media-generation-last-upload-handles.json",
+   "context/units/unit-05/comic_v1/media-generation-u05-p14-v1b-1797134426.json",
+   "context/units/unit-05/comic_v1/media-generation-u05-p16-v1b-1797134422.json",
+   "context/units/unit-05/comic_v1/media-generation-u05-p19-v1b-1797134430.json",
+   "context/units/unit-05/comic_v1/media-generation-u05-p27-v1-1797134427.json",
+   "context/units/unit-05/grade_v1_u05.py"
+  ],
+  "lines_added": 133,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    0,
+    7353
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]
