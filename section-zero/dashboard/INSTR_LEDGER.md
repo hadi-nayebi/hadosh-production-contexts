@@ -53,3 +53,7 @@
 | 2026-12-13 15:47 | New: >1MB frag blob+continue gate test_v130 planted (empty content, mmss sign, SKEL U01-03, tree dedupe) L-610 | beats_live_known rises to 19/19 frags, no break-hidden frags next 3 collects | 2026-12-13 16:47 EST |
 | 2026-12-13 16:51 | Verified 14:52 pre-refill gate: kept — workers 4/4 log16:38/16:43 stale=false snapshot568 | workers==STATUS next 3 collects | 2026-12-13 17:51 EST |
 | 2026-12-13 16:51 | New: head-change invalidation gate test_v132 planted (live_film_time never resets on head move; gates incl waiting_for_prev; REF stale labelled) L-620 | live_film_changed never 12-11 beside live>5:00 next 3 collects; gates non-empty while parked>0 | 2026-12-13 17:51 EST |
+| 2026-12-13 17:47 | Verified 16:51 head-change gate: NOT kept as-is — frag beats still wiped on head move, known190; v135 prev/range fallback | known195 or labelled fallback next 3 collects | 2026-12-13 18:47 EST |
+| 2026-12-13 17:47 | New: two-gate + prose-gate + range-derived gate test_v135 planted (L-629); test_v134 version assert >= not == | AUDIO gate present, no prose gate, next 3 collects | 2026-12-13 18:47 EST |
+| 2026-12-13 18:47 | Verified 17:47 two-gate gate: kept — AUDIO-BASE-100 gate present 11 parked snapshot593, no prose gate | AUDIO gate present next 3 collects | 2026-12-13 19:47 EST |
+| 2026-12-13 18:47 | New: done-gate retarget-debt gate test_v136 planted (done+parked387 != blocking, claimed11 blocking) L-641 | gates_retarget_debt falls to 0 by row24929 dl19:50, never reads blocking | 2026-12-13 19:47 EST |

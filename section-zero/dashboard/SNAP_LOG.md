@@ -76,3 +76,15 @@
 17:04 ok=false collect_s=198.6 generated=17:00 stale_panels=2 pushed=570 err=live:GitHub-304
 17:09 ok=false collect_s=116.6 generated=17:06 stale_panels=2 pushed=571 err=live:GitHub-304+collect-syntax
 17:13 ok=true collect_s=98.6 generated=17:10 stale_panels=8 pushed=573 err=-
+17:21 ok=true collect_s=109.0 generated=17:19 stale_panels=1 pushed=574 err=-
+17:30 ok=true collect_s=122.9 generated=17:28 stale_panels=1 pushed=576 err=-
+17:37 ok=true collect_s=85.1 generated=17:34 stale_panels=1 pushed=578 err=-
+17:51 ok=false collect_s=135.2 generated=17:47 stale_panels=2 pushed=579 err=live:GitHub-304
+18:01 ok=false collect_s=80.8 generated=17:57 stale_panels=2 pushed=582 err=live:GitHub-304
+18:09 ok=false collect_s=89.2 generated=18:06 stale_panels=2 pushed=584 err=live:GitHub-304
+18:15 ok=false collect_s=88.1 generated=18:11 stale_panels=2 pushed=585 err=live:GitHub-304
+18:20 ok=false collect_s=84.2 generated=18:17 stale_panels=3 pushed=586 err=live:GitHub-304+noema:drive_fresh-missing
+18:28 ok=false collect_s=89.0 generated=18:25 stale_panels=2 pushed=588 err=live:GitHub-304
+18:38 ok=false collect_s=301.1 generated=18:31 stale_panels=11 pushed=590 err=live:GitHub-304
+18:46 ok=false collect_s=284.8 generated=18:40 stale_panels=9 pushed=592 err=live:GitHub-304
+18:51 ok=false collect_s=73.2 generated=18:49 stale_panels=3 pushed=594 err=live:GitHub-304+noema:drive_fresh-missing

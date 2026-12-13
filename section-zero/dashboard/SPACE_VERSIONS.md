@@ -127,3 +127,4 @@ Ask: artifact_status slug section-zero-dashboard lists the full request text per
 - FILM closed foot = chain line only; counts-overlap/held/red_why deep. STRETCHES renamed UNITS LIVE.
 - WORKERS 2/4 + amber STATUS busy=4 ≠ cron busy 2; FLAGS promo-stale sub (candidate refreshed 73b32e0 14:24).
 - Builder probe 390px overflow 0, expanded UNIT PIPELINE/FILM/FLAGS verified. Lesson L-568.
+- v131 2026-12-13 17:16 EST page edit (collector v132 snapshot568): FILM gates line (JSON-COMPARTMENTS parked368, AUDIO-BASE-100 11, LAYER-B076 no-gate-row red) + changed 12-13 16:34 marker + trimmed chain, UNIT chips U02 v4 85/U03 v5 80/U04 v6 face + REF stale Nm deep, FLAGS zero dedupe, LIVE FILM head/pushes not duplicate runtime. Builder audit mobile overflow0; FLAGS zero-state source-confirmed not rendered (live flags=3).

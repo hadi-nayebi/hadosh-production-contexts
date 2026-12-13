@@ -8,19 +8,19 @@
  "unit-02": {
   "locked": "2026-12-12 19:19",
   "visuals_stamped": "2026-12-12 23:02",
-  "pdf": "PDF v4 85 rebuilt 16:46 · fresh 24/25, P23 re-lettered 16:45 · v2 visuals stamped",
-  "src": "units/unit-02/unit-02-storyboard-v4.pdf 16:46 + fresh_status.json 24/25 P23 OFF + CHANGELOG_v4.md item10 P23 fix 16:45"
+  "pdf": "PDF v4 99 · shown Hadi 18:44 for last 1% · fresh 25/25 · sha ea65e12316d2",
+  "src": "main chat 2026-12-13 18:44 Unit2 real 99 + units/unit-02/unit-02-storyboard-v4.pdf 18:42"
  },
  "unit-03": {
   "locked": "2026-12-12 20:28",
   "visuals_stamped": "2026-12-13 00:10",
-  "pdf": "PDF v5 80 built 16:35 · fresh check pending · visuals stamped 00:10",
-  "src": "units/unit-03/unit-03-storyboard-v5.pdf 16:35 + consolidation_v5.json items sum 80.0/100 (fresh_check 0, noema 0)"
+  "pdf": "PDF v5 80 · fresh 26/31, OFF P9/P17/P22/P25/P30 · visuals stamped 00:10",
+  "src": "units/unit-03/fresh_status.json done0.839 fresh_check_v5.md rebuild 84ab5ae4"
  },
  "unit-04": {
   "locked": "2026-12-12 21:03",
-  "pdf": "PDF v6 building 16:32 · consol 84.41 (87.14 with Noema verdict, teamwork 16:26) · visuals APPROVED 02:46-47 · to 99%",
-  "src": "units/unit-04/build_pdf_u04_v6.py 16:32 + consolidation_v6.json sum 84.41 + HQ teamwork-audit80 16:26 / L-618"
+  "pdf": "PDF v6 consol 84.41 · fresh 13/18 OFF P12-P17 · visuals APPROVED 02:46 · to 99%",
+  "src": "units/unit-04/fresh_status.json done0.722 fresh_check_v9.md + consolidation_v6.json 84.41"
  },
  "unit-05": {
   "locked": "2026-12-12 22:25",
@@ -34,8 +34,8 @@
  },
  "unit-07": {
   "locked": "2026-12-13 01:00",
-  "pdf": "PDF v2 79.25 fresh 20/20 · v3 render retry 13:19 (run3 log empty) · audio owed row10628",
-  "src": "units/unit-07/consolidation_v2.json + render_v3_run3.log 13:19"
+  "pdf": "PDF v3 79.25 built 17:32 · fresh 20/20 · held, not shown to Hadi · audio owed row10628",
+  "src": "main chat 17:32 unit-07-storyboard-v3.pdf sha4233e804 fresh_check_v3b 20/20"
  },
  "unit-08": {
   "locked": "2026-12-13 02:18",
