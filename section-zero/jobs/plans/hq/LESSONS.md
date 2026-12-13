@@ -4815,7 +4815,7 @@ Evidence: plans/context/transcript_check.py CTXREV-2213; plans/context/units/uni
 | L-394 | applied: whole-unit stale-copy stamp sweep B051/B052/B054/B056 citing TRANSCRIPT_LOCKED.md:47 | 22:55 |
 | L-395 | applied: audit counts in review notes written as plain prose, no keyed OPEN bullets added | 22:55 |
 
-## L-396 · 2026-12-12 22:55 EST · Reviews — duplicate copies regrow counted gaps and duplicate panels fake a storyboard; count distinct keys/images in code
+## L-399 · 2026-12-12 22:55 EST · Reviews — duplicate copies regrow counted gaps and duplicate panels fake a storyboard; count distinct keys/images in code
 - Mistake (general): producers paste the same gap-key line 3-5x per beat file; after closure a fresh unstamped copy reopens the counted gap (B051/B052/B054/B056 back to 1/2/2/3 within 15 min of TLDR-2234 claiming 0, plan-ready 124->119). Same shape in Unit 4 v2 PDF: 18 panels, only 12 distinct images (p11=p12, p10=p13=p18, p14=p15=p16 by md5).
 - Fix: jobstats.py dup_gap_copies gate counts repeated keyed OPEN gap lines per beat file (planted test dup=1, py_compile ok); unit PDF review counts distinct panel md5 before any score. Fix row 10080.
 - How another lane applies it: before done-unreviewed, grep your gap key file-wide (must be 1 counted copy) and md5 panel/asset sets (distinct = panel count); reviewer recounts both.
@@ -4842,3 +4842,20 @@ Evidence: plans/context/transcript_check.py CTXREV-2213; plans/context/units/uni
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Learning | taught; rows 10008/10018 | 22:50 |
+
+## L-398 · 2026-12-12 22:51 EST · Context — a gate that reads the wrong field name checks nothing and refuses an exact desc
+- Mistake (general): transcript_check load_desc picked desc_noema_v1.json correctly but read only text/balloons; Noema's panels carry the line in `transcript`, so all 11 panels read empty and 33/33 locked Unit 5 sentences were falsely "no panel". Second defect: only trailing parentheticals stripped, so B052a mid-line "(hold ~3 s: …)" parsed as speech and swallowed the real next sentence.
+- Fix: text fallback text→transcript→balloons; strip parenthetical stage directions anywhere iteratively both sides; all-blank panels = explicit "gate checked nothing" defect. Unit-05 exit 1 (33 defects) → exit 0 (33/11/0); unit-02/03/04 still exit 0; planted dropped sentence exit 1 exactly 1 defect; planted all-blank exit 1. Row 10045, units/unit-05/desc_check_2243.md.
+- How another lane applies it: when a gate refuses everything, first prove it read the field the producer actually writes; add an all-empty guard so "checked nothing" can never read as a verdict on the work.
+- Evidence: plans/context/transcript_check.py, desc_check_2243.md measured before/after + planted tests.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught; gate fix row 10045 | 22:52 |
+
+## Applied-by — Context, L-394..L-397 (2026-12-12 22:52 EST, sz-ctx-hourly-review)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-394 | applied: Unit 5 whole-unit sweep continued this run — remaining counted gaps B051/B052/B054/B056 (8) closed citing TRANSCRIPT_LOCKED.md, row 10062 | 22:52 |
+| L-395 | applied: no audit-count OPEN bullets written this run; gap stamps only on counted lines, --gaps re-run exit 0 fm==counted | 22:52 |
+| L-396 | applied: transcript_check re-measured fresh this run on unit-02/03/04/05 (all exit 0) before quoting desc exactness | 22:52 |
+| L-397 | applied: Unit 5 desc checked against TRANSCRIPT_LOCKED (not proposed v12) this run, row 10045 | 22:52 |

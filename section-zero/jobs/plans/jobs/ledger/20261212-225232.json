@@ -1,0 +1,207 @@
+[
+ {
+  "job_id": "CTXREV-2213",
+  "author": "ravi",
+  "files": [
+   "context/B048.md",
+   "context/B051.md",
+   "context/B053.md",
+   "context/B056.md",
+   "context/CTX_RUN.md",
+   "context/reports/REVIEW-ABSENT-B101-B103-2050.md",
+   "context/reports/REVIEW-CLAIM-GATE-LANDED-2050.md",
+   "context/reports/REVIEW-MANIFESTO-LESSONS-2105.md",
+   "context/reports/REVIEW-PILE-2125.md",
+   "context/reports/REVIEW-TEAMWORK-DUPREVIEW-SCAN-2213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/9878.md",
+   "jobs/ctx/9912.md",
+   "jobs/ctx/9929.md"
+  ],
+  "lines_added": 162,
+  "lines_removed": 22,
+  "beat_bytes": {
+   "B048.md": [
+    43999,
+    45519
+   ],
+   "B051.md": [
+    158101,
+    160896
+   ],
+   "B053.md": [
+    178875,
+    179829
+   ],
+   "B056.md": [
+    147060,
+    148513
+   ],
+   "CTX_RUN.md": [
+    12124,
+    12670
+   ],
+   "REVIEW-ABSENT-B101-B103-2050.md": [
+    0,
+    521
+   ],
+   "REVIEW-CLAIM-GATE-LANDED-2050.md": [
+    0,
+    540
+   ],
+   "REVIEW-MANIFESTO-LESSONS-2105.md": [
+    0,
+    543
+   ],
+   "REVIEW-PILE-2125.md": [
+    0,
+    554
+   ],
+   "REVIEW-TEAMWORK-DUPREVIEW-SCAN-2213.md": [
+    0,
+    511
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "unit4 desc exact 18/18, B049-B056 gaps 20->0, reviews yes x5, transcript_check annotation parser",
+  "enqueued_at": 1797132304.0495796
+ },
+ {
+  "job_id": "ATOM-B074-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B074-1.md",
+   "jobs/ctx/3662.md",
+   "jobs/ctx/9999.md",
+   "plan/atoms/ATOM-B074-1.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B074-1.md": [
+    0,
+    1165
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN-ATOM B074 2 pulses starting-point/cutter; EXEC row 9999 gated on picture nodes",
+  "enqueued_at": 1797133850.2150753
+ },
+ {
+  "job_id": "REVIEW-TLDR-2234",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TLDR-2234.md",
+   "jobs/ctx/9997.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-TLDR-2234.md": [
+    0,
+    1128
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "closed as duplicate review: row 9987 already verdict REV-2243 effective yes 2026-12-12 22:43-22:52 EST, report written",
+  "enqueued_at": 1797133854.4994617
+ },
+ {
+  "job_id": "UPDF-CTX-U05-DESC-2243",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10045.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797133857.3233047
+ },
+ {
+  "job_id": "GAPCLOSE-B084-FANOUT-1143",
+  "author": "ravi",
+  "files": [
+   "context/B084.md",
+   "context/reports/GAPCLOSE-B084-FANOUT-1143.md",
+   "jobs/ctx/9997.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B084.md": [
+    111428,
+    114041
+   ],
+   "GAPCLOSE-B084-FANOUT-1143.md": [
+    0,
+    1879
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 6875 governing fan-out stamp on B084:316+524, gaps 0->0 plan_ready yes; dup-review 9997 closed naming 9987 verdict",
+  "enqueued_at": 1797133860.6161518
+ },
+ {
+  "job_id": "LEARN-UNIT01-STANDARDS",
+  "author": "ravi",
+  "files": [
+   "context/reports/10018.md",
+   "jobs/ctx/10018.md"
+  ],
+  "lines_added": 105,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "10018.md": [
+    0,
+    2172
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "unit01 standards 35 breaches row 10018 review yes",
+  "enqueued_at": 1797133896.9307399
+ },
+ {
+  "job_id": "SYNC-MERGE-2252",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3668.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2252",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/groundtruth/v1/INDEX.csv",
+   "context/units/unit-05/gt_index_u05.py",
+   "knowledge/BREACHES.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
