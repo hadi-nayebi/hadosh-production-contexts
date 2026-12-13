@@ -1,0 +1,37 @@
+# Unit 8 PDF v1 — generator prompts (written BEFORE each call)
+Row UPDF-MATCH-U08 (Ravi subagent, 2026-12-13 ~02:30 EST). Nothing in Unit 8 is in the film yet → every panel is NEW VISUAL (not yet in film).
+Style reference for every call = units/unit-05/panels_v3/p27.jpg (our approved computer-void look: near-black deep navy void, thin glowing coloured arrows with small heads, soft glow at the common origin). Words/labels are NEVER drawn by the generator: name tags (cream tags like the film's 'boatness' tag) and balloons are placed BY CODE afterwards, so spelling is exact and ≤6 labels per panel (Unit 8 STANDARDS).
+Common suffix S = " Same look as the reference image: near-black deep-navy empty void, thin glowing arrows in soft teal, pink, yellow, lilac, orange, green and white with small arrowheads, gentle glow, clean comic-book ink-and-cel finish, no letters, no words, no numbers, no labels, no speech balloons, 16:9 wide frame, keep the upper-left and upper-right corners calm and empty."
+
+## N01 (P1, B079.1 "Now add every concept we know, each with a direction of its own.")
+> "The arrow fan from the reference grows: from one small glowing origin point in the middle, dozens more thin coloured arrows sprout outward in every direction, newer ones fainter, as if concepts are being added one after another." + S
+## N02 (P2, B079.2 "Together, they shape a ball. Not an ordinary ball: a hypersphere.")
+> "Hundreds of thin coloured arrows from one central glowing origin point outward in every direction, all the same length, so their tips together outline a faint glowing round ball shell; the shell is suggested only by the arrow tips and a very faint rim, slightly shimmering as if it has more dimensions than a normal ball." + S
+## N03 (P3+P4, B079.3 "Remember giving every word one number? … about twelve thousand. Each number is its own direction, and almost all of them are perpendicular.")
+> "The glowing ball of arrow tips seen a little smaller on the right half of the frame; on the left half, a tall faint column of many tiny glowing tick marks like a long stack of number slots fading upward out of view; in front of the ball, three to five bright thin axes meet at the origin at clear right angles, each with a small square right-angle tick at the corner." + S
+## N05 (P5, B079.4 "From out here, each arrow shows up as a single point, where it reaches the surface.")
+> "A large glowing ball seen from outside, filling the middle of the frame: its surface is dotted with thousands of tiny bright coloured points, each point the end of an arrow; the arrows themselves are not visible, only the points on the faint translucent shell." + S
+## N06 (P6, B079.5 "But every arrow is a whole path… the local maps it passes through on the way, stay hidden.")
+> "The same dotted glowing ball from outside; one single point on its surface glows brighter, and from it one faint glowing line runs inward into the dark interior, fading into darkness; along that faint line three very faint small flat square grid patches float like tiny maps, barely visible, the inside otherwise dark and hidden. Only one line, no centre point shown, no other lines inside." + S
+## N07 (P7, B079.6 "Seeing inside takes a new way of looking… For now, let's stay on the surface.")
+> "The camera has moved close to the glowing dotted surface of the ball, the curved horizon of the shell sweeping across the lower half of the frame, thousands of tiny coloured points on it receding into the distance, the dark void above." + S
+## N08 (P8, B080 "Some neighborhoods up here, we can already read.")
+> "Low over the curved glowing surface of the ball: in three places far apart on the surface, small clusters of points have resolved into tiny flat local maps, each a small group of short arrows from a little glowing origin, softly lit like neighbourhoods seen from a plane at night; everything else on the surface stays as faint points." + S
+## N09 (P9, B080.1 "In one, a small step takes man to woman.")
+> "Close to one small local map on the curved glowing surface: two short arrows from one tiny glowing origin with their tips close together, and one short bright white step arrow joining the first tip to the second tip, glowing; two empty small rectangles near the two tips left blank for name tags; the rest of the surface faint points." + S
+## N10 (P10, B080.1 "Far across the sphere, brother to sister. Somewhere else, king to queen.")
+> "Higher over the curved glowing surface: the first small local map is far away at the lower left, tiny; two other small local maps far apart on the surface, one at the middle right and one at the upper middle, each with two short arrows from a tiny origin and one short bright white step arrow joining their tips; all three white steps point the same way; blank space near each pair of tips for small name tags." + S
+## N11 (P11, B082.1 "Different places, the same step. Each one points toward the idea of gender.")
+> "Above the curved glowing surface, three short bright white step arrows have lifted off their three small local maps (seen faintly below) and float in a row, perfectly parallel, pointing the same way, with faint glowing dotted trails back down to where each came from." + S
+## N12 (P12, B082.2 "Other steps repeat too. Boat to boats, house to houses: one direction, toward plurality.")
+> "Over the curved glowing surface, two small local maps side by side but apart: on the left a tiny wireframe boat floating above a little map, on the right a tiny wireframe house above another little map; in each map a short bright orange step arrow joins two close arrow tips, and the two orange steps are parallel, pointing the same way; blank space near the tips for small name tags." + S
+## N13 (P13, B082.4 silent — rise off the surface)
+> "The camera rising away from the curved glowing surface of the ball, the dotted shell curving away below and getting smaller, the dark void opening above, a gentle sense of upward motion." + S
+## N14 (P14, B082.5 "Look back at a few of these concepts. Up close, each seems to point its own way.")
+> "In the dark void, a handful of about eight thin coloured arrows from one small glowing origin, pointing in clearly different directions, scattered like a loose star, calm and uncrowded, the ball only a faint ring far behind." + S
+## N15 (P15, B082.6 "But just like our boats, from far enough away, they've been leaning the same way all along.")
+> "The same handful of scattered coloured arrows from one glowing origin on the right, still and calm; at the lower left, very faint like a memory, a ghost of a bundle of long nearly parallel coloured arrows with tiny wireframe boats above them, as in the reference's earlier boat scene." + S
+## N16 (P16, B082.7 silent ~3 s pullback reveal)
+> "Pulled far back into a higher view: the handful of scattered arrows is now small in the middle, and seen from this distance all of them lean together toward one shared direction, which is shown by one long soft glowing white beam running from them across the frame to the right; a surprise reveal, quiet and wide." + S
+## N17 (P17, B082.8 "What they share is English. And English is only one language.")
+> "Very wide view: the small group of arrows with its one long glowing white shared beam on the left side; further out across the dark void, several very faint, barely visible other glowing beams pointing in other directions, suggested only, like other possible directions waiting; calm hold, lots of empty space." + S

@@ -536,3 +536,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF unchanged 38779 B. L-432 taught, Teamwork applied L-426..L-431, stamp L-432.
 - Fix check (audit50, due 01:50): --xchk-age PASS EFFECTIVE; 10710 verdict EFFECTIVE (this run); --landed-pending exit0 NOT EFFECTIVE on state (3254/10527 new landed entries; resolver code EFFECTIVE, no null-row refusal).
 - Check: --verdict-pending exit0 + --landed-pending names only 3254 by 02:20 EST; Noema redo 10893 flip by 02:30; 10900 verdict.
+
+## Audit 52 — 2026-12-13 02:28 EST
+🔨 output: row 11000 TEAMWORK-AUDIT52-0224 (verdicts 10565/2404/2405 flipped done from artifacts; xchk 6/6 agree refreshed); jobcommit queued depth5.
+- Handoffs closed: oldest done-unreviewed 10565 (noema_next.py:125-143 dead filter, NOEMA_NEXT 01:42) + 2404 (B041.md:284-291 7 STYLE rows); verdict-NO 2405 re-reviewed corrected (B105.md:286-289). Row 2407 closed by Noema rev0208 02:16 credited. Gates: verdict-pending PASS, xchk-age PASS (after fixing own future-stamped 02:24 line -> 02:22, L-440), dup-review/tombstone PASS. Open: landed-pending 3231+3254 validator "did not finish" + 390px still (t-053, 03:00); done-unreviewed 25->22.
+- Noema (Drive HQ fresh 890->894, n-614): local done 1/30m 6/3h (owner noema, unconfirmed), json_writes 1 credited (3231/3254 landed), takeover on. t-053 sent+verified: validator/still order + B062/B063 boatness-label plant film question.
+- BRIEF unchanged 38779 B. L-440 taught, Teamwork applied L-433..L-439, stamp L-440.
+- Fix check (audit51, due 02:20/02:30): verdict-pending PASS EFFECTIVE; redo10893 done 02:02 EFFECTIVE; 10900 verdict EFFECTIVE; landed-only-3254 NOT EFFECTIVE (3231 joined).
+- Check: --landed-pending clear or validator error text by 03:00 EST (t-053); 11000 verdict; done-unreviewed <20.

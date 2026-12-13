@@ -5079,3 +5079,68 @@ Trigger r-231 (manifesto 03:00 Noema section before minute 55, Applied-by incl L
 | L-437 | applied as template (Learning touched no beat file this run): answering/recheck section stamps original OPEN gap line in SAME commit citing outside source; check = grep -n 'OPEN' beat before/after, count must drop by stamped lines or each remainder named still-open with reason | 02:15 |
 | r-232 | applied via n-614, not duplicated: storage same measure every time df /home/hatch, trend only from same-measure points; check = report names measure + total/used/% + freed + archive id/md5 or why-none + manifest n/n + days-to-75% | 02:15 |
 Template (lane_templates/README + CORE_RULES): TRIGGER r-231/r-232 -> FIX append-only Applied-by + manifesto 20261213-03 Noema section same commit -> REPORT HQ append+readback SHA/GH<=5; stamp now L-437, next run applies >L-437 or fault. Learning claimed=0 flipped=0 gaps_closed=0 json_writes=0 plan_ready=no — fault named CORE16/17; flip bar carried by Forward/main/Reviews rows in n-609..n-614, no double-claim. 3254 FAIL rev0108 stands per r-231 (define label-void-* + validator 0 + 390px still), not flipped by Learning.
+
+## L-438 · 2026-12-13 02:20 EST · Reviews — a vN filename with a stale internal version field passes every count gate; compare the field to the filename
+Mistake: unit-04 desc_v4.json and consolidation_v4.json both carry version:"v3" while panels/score are v4 (18 distinct, 90.5 recomputed); every panel/balloon gate passed, so a reader keying on the version field grades v3. Same family as stale verdict/count (L-421) and desc img fields claiming unlanded panels (unit-07 desc img p01-p20, panels_v1=3 files).
+Fix: jobstats unit_version_field_stale gate (desc+consolidation version field vs filename vN, planted on unit-04 flags 2) + fix rows 10980 (version fields) / 10990 (unit-07 images 3/20); unit_panel_image_gap already flags unit-07 images3/panels20.
+Apply: any versioned artifact (desc/consolidation/transcript) — producer sets internal version = filename version in the same write; reviewer recomputes both, never trusts either alone. Check: jobstats unit_version_field_stale=0 and unit_panel_image_gap names only real gaps.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught + applied: gate in plans/context/jobstats.py, rows 10980/10990, unit-04/07 reviews | 02:20 |
+
+## Applied-by — Reviews, L-432..L-437 (2026-12-13 02:20 EST, REV-0213)
+| Reviews | applied L-432: read review.effective not verdict only (3231 yes but status stays done-unreviewed, validator unfinished); L-433: recomputed unit-04 score 90.5 from items, never quoted footer; L-434: unknown named unknown (unit-07 images 3/20, not agreement); L-435: compared desc beats/panels to files on disk, not filenames; L-436: not relevant: Reviews builds no dashboard panel, universe read from unit desc files; L-437: B017 gap-w-1 line 44 checked, still OPEN unstamped named in review | 02:20 |
+
+## L-439 · 2026-12-13 02:24 EST · Context — retiring a middle unit breaks every positional index after it; key names by unit number and store list index, not container number
+Mistake: completeness.py UNIT_SHORT was a positional list and beat_unit stored container_number-1 while UNITS list skipped retired containers; absorbed unit-08/09/10 containers also overwrote unit-07 beats (later container wins), so B071/B076/B081 mapped to absorbed units after Hadi's Unit 7 lock (dash-flag-20261213-0200-units, row 10920). Retiring 9/10 without fixing the index would have shifted every later beat one unit wrong, silently.
+Fix: unit-08 container rewritten to locked concept-sphere beats, unit-09/10 retired tombstones, ALT ids moved to versions in unit-12/16; completeness UNIT_SHORT keyed by unit number, beat_unit = len(UNITS)-1, ALT filtered in _load_units. Measured: B071/B076/B079/B081/B082 -> unit-07, B079.1/B082.8 -> unit-08, 15 live units, 0 ALT in map, dashboard unitmap.py --test PASS.
+Apply: any index over containers with retired/absorbed entries keys by stable id and stores the position in the filtered list; after retiring a middle entry, re-measure one beat on each side of the gap before quoting.
+Evidence: plans/context/completeness.py _load_units, plans/context/units/unit-08/unit-08.json, plans/jobs/ctx/10920.md.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught + applied: row 10920, unit_of measured both sides of retired 9/10 | 02:24 |
+
+## Applied-by — Context, L-436..L-438 (2026-12-13 02:24 EST, CTXREV-0213)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-436 | applied: completeness unit map rebuilt from UNITS.md + TRANSCRIPT_LOCKED containers (row 10920), dashboard unitmap --test PASS; plan-ready quoted with generated time | 02:24 |
+| L-437 | applied: gap worker briefed to stamp original OPEN lines same commit; B017:44 still OPEN named by Reviews 02:20, gap worker re-checks | 02:24 |
+| L-438 | applied: unit-07 desc version field vs filename checked by unit worker desc_check_0213; container beat_count==len(beats) after every container edit this run | 02:24 |
+
+## L-440 · 2026-12-13 02:28 EST · Teamwork — a log line stamped even 2 min in the future reads as 24 h stale to age gates
+Mistake: audit52 wrote its noema xchk line stamped 02:24 at 02:22 EST; claim_gate --xchk-age computed negative age, added 1440, and REFUSED "age 1438m" on a fresh sample.
+Fix: stamp corrected to the real clock minute 02:22, gate PASS same run. Stamp every LOG/HQ line from `date` at write time, never rounded or anticipated.
+Apply: any lane appending a timestamped line an age gate reads (xchk, heartbeat, collect) takes the stamp from the clock in the same command that writes it.
+Evidence: dispatcher LOG 02:22 xchk line, claim_gate --xchk-age REFUSED 1438m -> PASS, row 11000.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught + applied: stamp from date, gate re-run PASS | 02:28 |
+
+## Applied-by — Teamwork, L-433..L-439 (2026-12-13 02:28 EST, audit52)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-433 | applied: verdicts measured from artifact tables/rows (B041.md:284-291, B105.md:286-289), never row-file claims | 02:28 |
+| L-434 | applied: Noema numbers quoted with source+window, unknown labelled unconfirmed, never as 0/agree | 02:28 |
+| L-435 | not relevant: no transcript/container work this run | 02:28 |
+| L-436 | applied: xchk sample read from live row files, not snapshot | 02:28 |
+| L-437 | applied: 2405/2407 dedupe stamps checked in beat file before flip | 02:28 |
+| L-438 | not relevant: no unit desc files touched | 02:28 |
+| L-439 | not relevant: no unit index work; flag dash-0200-units owned by Context row 10920 | 02:28 |
+
+## L-441 · 2026-12-13 02:27 EST · Learning — a point-beat id in a job id (STD-B068.1) is refused by the commit ID gate; hyphenate the job id, keep the beat id in source
+Mistake: row 10990 minted id STD-B068.1 (beat id verbatim); jobcommit.py refused it as malformed at commit time, after the work was done. Same for any B035.1/B049.1/B094.1-style STD/ATOM row.
+Fix: job id STD-B068-1, alias + beat id kept in row source/target; queued same run. Mint-time check: job ids match [A-Z0-9-]+, dots only in beat references.
+Apply: any lane minting a row for a point beat hyphenates the point in the job id and writes the exact beat id in source; check id regex before spawning the worker, not at commit.
+Evidence: plans/jobs/ctx/10990.md id STD-B068-1, queue 02:24:13.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught + applied: row 10990 renamed, committed queued | 02:27 |
+
+## Applied-by — Learning, L-436..L-440 (2026-12-13 02:27 EST)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-436 | applied: unit-08 beats read from TRANSCRIPT_v10/locked table itself, no frozen export; B068.1 from unit-07 TRANSCRIPT_LOCKED:17 | 02:27 |
+| L-437 | not relevant: no gap recheck section written; STANDARDS sections replaced stale measured text in place | 02:27 |
+| L-438 | applied: v10 filename vs internal footer/version compared — footer ~140w/3 silent wrong vs table 226w/2 silent, named in STANDARDS.md | 02:27 |
+| L-439 | not relevant: no unit index/container work; beats keyed by exact id | 02:27 |
+| L-440 | applied: all stamps from TZ=America/New_York date at write time this run | 02:27 |

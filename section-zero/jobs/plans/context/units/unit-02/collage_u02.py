@@ -80,11 +80,20 @@ def short_tag(im, n, fnt, keep, p, avoid):
                 d.rounded_rectangle([x, y, x + tw + 24, y + bh], 8, fill=(255, 255, 255), outline=(25, 25, 25), width=3)
                 d.text((x + 12, y + 5), t, font=f, fill=(25, 25, 25)); return True
     l1, l2 = f"P{n} · {p['beat']}", f"spoken {p['t0']:.2f}–{p['t1']:.2f} s · frame {p['frame_t']:.2f} s"   # two-line strip
-    for sz in (24, 22, 19):
+    for sz in (24, 22, 19, 17):
         f = fnt(sz, True); tw = max(d.textlength(l1, font=f), d.textlength(l2, font=f)); bh = 2 * sz + 20
-        for (x, y) in [(10, ih - bh - 10), (iw - tw - 34, ih - bh - 10), (10, 10), (iw - tw - 34, 10)]:
+        for (x, y) in [(10, ih - bh - 10), (iw - tw - 34, ih - bh - 10), (10, 10), (iw - tw - 34, 10)] + [(round((iw - tw - 24) * q), yy) for yy in (10, ih - bh - 10) for q in (0.5, 0.25, 0.75)]:
             fb = (x / iw, y / ih, (x + tw + 24) / iw, (y + bh) / ih)
             if not any(not (fb[2] <= k[0] or k[2] <= fb[0] or fb[3] <= k[1] or k[3] <= fb[1]) for k in ks):
                 d.rounded_rectangle([x, y, x + tw + 24, y + bh], 8, fill=(255, 255, 255), outline=(25, 25, 25), width=3)
                 d.text((x + 12, y + 5), l1, font=f, fill=(25, 25, 25)); d.text((x + 12, y + 9 + sz), l2, font=f, fill=(25, 25, 25)); return True
+    ls3 = [f"P{n} · {p['beat']}", f"spoken {p['t0']:.2f}–{p['t1']:.2f} s", f"frame {p['frame_t']:.2f} s"]   # three-line strip (small wide panels, recheck4)
+    for sz in (20, 18, 16):
+        f = fnt(sz, True); tw = max(d.textlength(l, font=f) for l in ls3); bh = 3 * (sz + 4) + 12
+        for (x, y) in [(10, ih - bh - 10), (iw - tw - 34, ih - bh - 10), (10, 10), (iw - tw - 34, 10)]:
+            fb = (x / iw, y / ih, (x + tw + 24) / iw, (y + bh) / ih)
+            if not any(not (fb[2] <= k[0] or k[2] <= fb[0] or fb[3] <= k[1] or k[3] <= fb[1]) for k in ks):
+                d.rounded_rectangle([x, y, x + tw + 24, y + bh], 8, fill=(255, 255, 255), outline=(25, 25, 25), width=3)
+                for i, l in enumerate(ls3): d.text((x + 12, y + 6 + i * (sz + 4)), l, font=f, fill=(25, 25, 25))
+                return True
     raise SystemExit(f"P{n}: no clear spot for compact strip")

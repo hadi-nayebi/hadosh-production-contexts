@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13 02:14 EST",
+ "generated": "2026-12-13 02:23 EST",
  "beats": 131,
  "overall": 91.5,
  "schema": "v2-11rows",
@@ -16,7 +16,7 @@
   "assets",
   "handoff"
  ],
- "plan_ready": 113,
+ "plan_ready": 122,
  "all_rows_met": 90,
  "req_overall": {
   "clock": 93.3,
@@ -93,8 +93,8 @@
   "assets",
   "clock"
  ],
- "gaps_open": 17,
- "checked_rows": 3844,
+ "gaps_open": 7,
+ "checked_rows": 3891,
  "units": [
   {
    "name": "Opening and the task",
@@ -105,7 +105,7 @@
    "score": 89.8,
    "live_beats": 8,
    "status": "live",
-   "gaps_open": 1,
+   "gaps_open": 0,
    "checked": 189,
    "collections": [
     "b001-005",
@@ -134,8 +134,8 @@
    "score": 88.6,
    "live_beats": 12,
    "status": "live",
-   "gaps_open": 4,
-   "checked": 266,
+   "gaps_open": 1,
+   "checked": 306,
    "collections": [
     "b006-010",
     "b011-015",
@@ -164,8 +164,8 @@
    "score": 82.9,
    "live_beats": 16,
    "status": "live",
-   "gaps_open": 6,
-   "checked": 303,
+   "gaps_open": 0,
+   "checked": 310,
    "collections": [
     "b021-025",
     "b026-030",
@@ -279,96 +279,43 @@
    "json_units": "unit-07",
    "first": "B066",
    "last": "B079",
-   "beats": 4,
-   "score": 75.0,
+   "beats": 17,
+   "score": 94.1,
    "live_beats": 0,
    "status": "not built",
    "gaps_open": 3,
-   "checked": 92,
+   "checked": 670,
    "collections": [
-    "b066-070"
+    "b066-070",
+    "b071-075",
+    "b076-080",
+    "b081-085"
    ],
    "req": {
-    "clock": 75,
-    "cut": 75,
+    "clock": 93,
+    "cut": 94,
     "frames": null,
     "live": null,
-    "chatgpt": 75,
-    "hadi": 75,
-    "style": 75,
-    "concepts": 75,
-    "audio": 75,
-    "assets": 75,
-    "handoff": 75
+    "chatgpt": 94,
+    "hadi": 94,
+    "style": 94,
+    "concepts": 94,
+    "audio": 94,
+    "assets": 94,
+    "handoff": 94
    }
   },
   {
-   "name": "Pull back: purposes",
+   "name": "Concept sphere",
    "json_units": "unit-08",
-   "first": "B071",
-   "last": "B075.1",
-   "beats": 6,
-   "score": 100.0,
-   "live_beats": 0,
-   "status": "not built",
-   "gaps_open": 0,
-   "checked": 241,
-   "collections": [
-    "b071-075"
-   ],
-   "req": {
-    "clock": 100,
-    "cut": 100,
-    "frames": null,
-    "live": null,
-    "chatgpt": 100,
-    "hadi": 100,
-    "style": 100,
-    "concepts": 100,
-    "audio": 100,
-    "assets": 100,
-    "handoff": 100
-   }
-  },
-  {
-   "name": "Concept space",
-   "json_units": "unit-09",
-   "first": "B076",
-   "last": "B079",
+   "first": "B079.1",
+   "last": "B082.8",
    "beats": 4,
    "score": 100.0,
    "live_beats": 0,
    "status": "not built",
    "gaps_open": 0,
-   "checked": 199,
-   "collections": [
-    "b076-080"
-   ],
-   "req": {
-    "clock": 100,
-    "cut": 100,
-    "frames": null,
-    "live": null,
-    "chatgpt": 100,
-    "hadi": 100,
-    "style": 100,
-    "concepts": 100,
-    "audio": 100,
-    "assets": 100,
-    "handoff": 100
-   }
-  },
-  {
-   "name": "The ball: islands",
-   "json_units": "unit-10",
-   "first": "B079.1",
-   "last": "B082.3",
-   "beats": 7,
-   "score": 100.0,
-   "live_beats": 0,
-   "status": "not built",
-   "gaps_open": 0,
-   "checked": 276,
+   "checked": 138,
    "collections": [
     "b076-080",
     "b081-085"
@@ -535,7 +482,7 @@
    "name": "Bank",
    "json_units": "unit-16",
    "first": "B105",
-   "last": "B107-ALT-b",
+   "last": "B107",
    "beats": 3,
    "score": 100.0,
    "live_beats": 0,
@@ -756,27 +703,38 @@
     "B066",
     "B067",
     "B068",
-    "B068.1"
-   ],
-   "score": 0.75,
-   "score_pct": 75.0,
-   "status": "not built"
-  },
-  {
-   "id": "U8",
-   "name": "Pull back: purposes",
-   "units": [
-    "unit-08"
-   ],
-   "first": "B071",
-   "last": "B075.1",
-   "beats": [
+    "B068.1",
     "B071",
     "B072",
     "B073",
     "B074",
     "B075",
-    "B075.1"
+    "B075.1",
+    "B076",
+    "B077",
+    "B078",
+    "B079",
+    "B081",
+    "B082",
+    "B082.3"
+   ],
+   "score": 0.941,
+   "score_pct": 94.1,
+   "status": "not built"
+  },
+  {
+   "id": "U8",
+   "name": "Concept sphere",
+   "units": [
+    "unit-08"
+   ],
+   "first": "B079.1",
+   "last": "B082.8",
+   "beats": [
+    "B079.1",
+    "B080",
+    "B082.1",
+    "B082.2"
    ],
    "score": 1.0,
    "score_pct": 100.0,
@@ -784,45 +742,6 @@
   },
   {
    "id": "U9",
-   "name": "Concept space",
-   "units": [
-    "unit-09"
-   ],
-   "first": "B076",
-   "last": "B079",
-   "beats": [
-    "B076",
-    "B077",
-    "B078",
-    "B079"
-   ],
-   "score": 1.0,
-   "score_pct": 100.0,
-   "status": "not built"
-  },
-  {
-   "id": "U10",
-   "name": "The ball: islands",
-   "units": [
-    "unit-10"
-   ],
-   "first": "B079.1",
-   "last": "B082.3",
-   "beats": [
-    "B079.1",
-    "B080",
-    "B081",
-    "B082",
-    "B082.1",
-    "B082.2",
-    "B082.3"
-   ],
-   "score": 1.0,
-   "score_pct": 100.0,
-   "status": "not built"
-  },
-  {
-   "id": "U11",
    "name": "Language space",
    "units": [
     "unit-11"
@@ -845,7 +764,7 @@
    "status": "not built"
   },
   {
-   "id": "U12",
+   "id": "U10",
    "name": "Phrases, definitions",
    "units": [
     "unit-12"
@@ -868,7 +787,7 @@
    "status": "not built"
   },
   {
-   "id": "U13",
+   "id": "U11",
    "name": "Ball bursts",
    "units": [
     "unit-13"
@@ -886,7 +805,7 @@
    "status": "not built"
   },
   {
-   "id": "U14",
+   "id": "U12",
    "name": "Reverse ness highway",
    "units": [
     "unit-14"
@@ -906,7 +825,7 @@
    "status": "not built"
   },
   {
-   "id": "U15",
+   "id": "U13",
    "name": "Sentences to book",
    "units": [
     "unit-15"
@@ -926,13 +845,13 @@
    "status": "not built"
   },
   {
-   "id": "U16",
+   "id": "U14",
    "name": "Bank",
    "units": [
     "unit-16"
    ],
    "first": "B105",
-   "last": "B107-ALT-b",
+   "last": "B107",
    "beats": [
     "B105",
     "B106",
@@ -943,7 +862,7 @@
    "status": "not built"
   },
   {
-   "id": "U17",
+   "id": "U15",
    "name": "Attention, prediction",
    "units": [
     "unit-17"
@@ -980,10 +899,10 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 1,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "assets",
     "handoff"
@@ -1483,7 +1402,7 @@
     "assets",
     "handoff"
    ],
-   "checked": 16,
+   "checked": 24,
    "clock_note": "CLOCK.md measured row",
    "live": true,
    "built": true
@@ -1507,15 +1426,15 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 2,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 2,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "assets",
     "handoff"
    ],
-   "checked": 26,
+   "checked": 33,
    "clock_note": "CLOCK.md measured row",
    "live": true,
    "built": true
@@ -1547,7 +1466,7 @@
     "assets",
     "handoff"
    ],
-   "checked": 4,
+   "checked": 17,
    "clock_note": "CLOCK.md measured row",
    "live": true,
    "built": true
@@ -1571,15 +1490,15 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 1,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "assets",
     "handoff"
    ],
-   "checked": 36,
+   "checked": 48,
    "clock_note": "CLOCK.md measured row",
    "live": true,
    "built": true
@@ -1635,10 +1554,10 @@
     "assets": true,
     "handoff": false
    },
-   "gaps_open": 1,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "handoff"
    ],
@@ -1698,10 +1617,10 @@
     "assets": true,
     "handoff": false
    },
-   "gaps_open": 1,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "handoff"
    ],
@@ -1761,10 +1680,10 @@
     "assets": true,
     "handoff": false
    },
-   "gaps_open": 1,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "handoff"
    ],
@@ -1792,10 +1711,10 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 1,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "assets",
     "handoff"
@@ -1855,10 +1774,10 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 1,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "assets",
     "handoff"
@@ -2041,12 +1960,12 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 1,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 8,
+   "checked": 15,
    "clock_note": "CLOCK.md measured row",
    "live": true,
    "built": true

@@ -1,0 +1,62 @@
+[
+ {
+  "job_id": "LEARN-UNIT08-STANDARDS-V10",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "knowledge/BREACHES.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 74,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "learning 0227 reviews lessons L-441 uptake HQ",
+  "enqueued_at": 1797146929.4328816
+ },
+ {
+  "job_id": "SWEEP-0230",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/UNITS.md",
+   "context/units/unit-02/collage_u02.py",
+   "context/units/unit-07/fresh_check_v1.md",
+   "context/units/unit-08/PROMPTS.md",
+   "context/units/unit-08/comic_v1/media-generation-u08-n01-v1-1797146874.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n02-v1-1797146885.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n03-v1-1797146875.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n05-v1-1797146878.json",
+   "context/units/unit-08/unit-08.json",
+   "context/units/unit-09/TRANSCRIPT_v1.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 302,
+  "lines_removed": 243,
+  "beat_bytes": {
+   "UNITS.md": [
+    11723,
+    11965
+   ],
+   "fresh_check_v1.md": [
+    0,
+    4288
+   ],
+   "PROMPTS.md": [
+    0,
+    7512
+   ],
+   "TRANSCRIPT_v1.md": [
+    0,
+    2792
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]

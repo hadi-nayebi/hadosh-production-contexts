@@ -1,4 +1,4 @@
-# BREACHES — open standards breaches in the live film (generated 2026-12-13 01:51 EST by plans/knowledge/obs/std_compact.py)
+# BREACHES — open standards breaches in the live film (generated 2026-12-13 02:25 EST by plans/knowledge/obs/std_compact.py)
 
 One row per BREACH an STD job measured. Learning turns top breaches into ATOM rows itself (Stage 1b, next free numeric row, never waits for HQ ack); a fixed breach disappears on the STD re-run. WATCH lines stay in the beat files only.
 
@@ -193,3 +193,5 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B040 | std.clutter.labels | 13 name plates (speedboat..carrack) | <=6 labels | B040.md style.labels/clutter_labels_13 + staging b039-map chip-* sprit |
 | B040 | std.legibility.caption_cps | 20.6 CPS (42 chars / 2.036 s voice clip) | <=17 target / 20 cap | legibility_census.py method (chars/voice-clip s) on staging b040-045.j |
 | B040 | std.narration.speech_wpm | 259 wpm (8 words / 1.850 s speech, monosyllable-heavy line) | 140-170 wpm | density.py B040 speech 1.850 s + staging narration 8 words |
+| B068.1 | std.pacing.density | ≤75% ⇒ beat ≥7.1 s at mid pace; proposed slot 450.42–456.32 s (5.9 s, B068.1.md  |  |  |
+| B068.1 | std.clutter.labels | 13 arrows at local origin vs ≤6 readable labels at once (5–8 labelled of 13, thi |  |  |

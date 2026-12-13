@@ -1,6 +1,6 @@
 {
   "unit_id": "unit-08",
-  "title": "Concept sphere: hypersphere, shared steps, English reveal",
+  "title": "Concept sphere",
   "beats": [
     "B079.1",
     "B079.2",
@@ -19,19 +19,22 @@
     "B082.8"
   ],
   "beat_count": 15,
-  "boundary": "B079.1-B082.8 per TRANSCRIPT_LOCKED.md (Hadi lock 2026-12-13 02:18); B082.4 silent rise hinge into language space",
+  "boundary": "Opens after Unit 7 B079 'Together, these directions make our concept space. And there's room for many more.' with B079.1 'Now add every concept we know, each with a direction of its own.'; ends B082.8 'What they share is English. And English is only one language.' → Unit 9 (language space) opens B083. Silent beats B082.4 (rise off surface) and B082.7 (~3 s pullback).",
   "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
   "cut_range_s": "CLK by narration (ChatGPT numbering diverges after B068)",
-  "talking_point": "add every concept, tips cover a hypersphere; ~12,000 dims; shared steps; English is one language",
-  "arc": "ARC-10",
-  "sources": "units/unit-08/TRANSCRIPT_v10.md; units/unit-07/TRANSCRIPT_LOCKED.md",
+  "talking_point": "every concept → hypersphere; ~12,000 numbers per word or piece of word, almost all perpendicular directions; arrows seen only where they reach the surface (inside hidden, built later); neighborhoods: man→woman / brother→sister / king→queen same step = idea of gender; boat→boats, house→houses = toward plurality; up close each points its own way, from far they lean the same way = English; English is only one language",
+  "arc": "ARC-10/ARC-11",
+  "sources": "units/unit-08/TRANSCRIPT_LOCKED.md; units/unit-07/TRANSCRIPT_LOCKED.md; units/unit-08/STANDARDS.md; UNIT8_UNDERSTANDING.md",
   "hold_beats": [],
   "low_hadi_words": false,
   "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
-  "maturity": "NEW Unit 8 concept sphere; transcript LOCKED by Hadi 2026-12-13 02:18 (=v10, TRANSCRIPT_LOCKED.md); old unit-08 absorbed into unit-07.",
+  "maturity": "Transcript LOCKED 2026-12-13 02:18 EST. Old unit-08 (pull back purposes, B071–B075.1) absorbed into unit-07 by the Unit 7 lock 01:00. Visual PDF v1 next.",
   "plan_ready": false,
   "json_writes": 0,
   "prev_unit_id_21map": "unit-12",
   "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-12; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5 | 23:40 EST: Hadi confirmed Unit 6 = B057–B065 + B059.1 (23:29), old unit-07 (B063–B065) absorbed; renumbered unit-09→unit-08.",
-  "beat_ids_note": "BEAT-IDS-2308: ids per plans/context/BEAT_IDS.md (Hadi 23:08; inserted beats = point numbers, letters = versions)"
+  "beat_ids_note": "BEAT-IDS-2308: ids per plans/context/BEAT_IDS.md (Hadi 23:08; inserted beats = point numbers, letters = versions)",
+  "transcript_status": "LOCKED by Hadi 2026-12-13 02:18 EST ('with gender… lock the last version that I heard'); default frozen, changes ALT only",
+  "transcript_file": "units/unit-08/TRANSCRIPT_LOCKED.md (= TRANSCRIPT_v10.md)",
+  "visual_gate": "80% GATE = ACTUAL VISUALS (plans/playbooks/UNIT.md): nothing in Unit 8 is in the film yet, so every panel is a NEW VISUAL (not yet in film) in the established computer-void style; any panel without a confirmed visual caps the score at 79. Unit 8 STANDARDS.md: ≤6 labels at once, one concept per fly-over moment, stems/tails only, never the multi-origin plot."
 }
