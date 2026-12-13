@@ -27,7 +27,7 @@ def srgb2lin(c):
     c = c / 255; return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
 def emis(col, strength, name):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
-    e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (*[srgb2lin(c) for c in col], 1); e.inputs[1].default_value = strength
+    e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (*[srgb2lin(c) for c in col], 1); e.inputs[1].default_value = strength * 0.55
     o = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(e.outputs[0], o.inputs[0]); return m
 def srgb2lin(c):
     c = c / 255; return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
@@ -49,6 +49,9 @@ for i, a in enumerate(spec['arrows']):
     col = a['col']; mat = emis(col, 2.2 * a.get('alpha', 1.0), f"m{i}")
     d = Vector(a['dir']).normalized(); T = L + d * a['len']; off = Vector((0, *a.get('far_off', [0, 0]))) * 0.02
     start = L - F * FAR + off * FAR
+    if spec.get('straight') or a.get('straight'):
+        curve([L + d * 0.02, T - d * a.get('head', 0.16)], a.get('w', 0.018), mat, f"a{i}"); cone(T, d, a.get('w', 0.018) * 2.6, a.get('head', 0.16), mat, f"h{i}")
+        tips[a['name']] = list(T); continue
     # straight bundle into the local origin, then the bend happens AT the origin: tangent F at L, ends along d_i (cubic Bezier)
     curvepts = [start] + bez(L, L + F * a['len'] * BEND * 0.3, L + d * a['len'] * 0.25, L + d * a['len'] * 0.6, 22) + [T - d * a.get('head', 0.16)]
     curve(curvepts, a.get('w', 0.018), mat, f"a{i}")
@@ -69,7 +72,7 @@ co.rotation_quaternion = (Vector(spec['cam']['look']) - Vector(spec['cam']['loc'
 bpy.context.view_layer.update()
 # bloom = compositor fog glow (film look)
 sc.use_nodes = True; nt = sc.node_tree; nt.nodes.clear()
-rl = nt.nodes.new('CompositorNodeRLayers'); gl = nt.nodes.new('CompositorNodeGlare'); gl.glare_type = 'FOG_GLOW'; gl.quality = 'HIGH'; gl.size = 7; gl.threshold = 0.6; gl.mix = 0.15
+rl = nt.nodes.new('CompositorNodeRLayers'); gl = nt.nodes.new('CompositorNodeGlare'); gl.glare_type = 'FOG_GLOW'; gl.quality = 'HIGH'; gl.size = 7; gl.threshold = 0.9; gl.mix = 0.0
 cp = nt.nodes.new('CompositorNodeComposite'); nt.links.new(rl.outputs['Image'], gl.inputs['Image']); nt.links.new(gl.outputs['Image'], cp.inputs['Image'])
 sc.render.filepath = OUT; sc.render.image_settings.file_format = 'PNG'
 bpy.ops.render.render(write_still=True)
