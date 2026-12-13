@@ -387,14 +387,17 @@ def serve_forever():
         print('review server REFUSED: started holding render lock fd(s) ' + ', '.join(f'{fd}->{t}' for fd, t in held)
               + ' (closed). Start it OUTSIDE render_slot: bash plans/jobs/J0067-warm-activate/restart.sh', file=sys.stderr, flush=True)
         sys.exit(3)
-    r = Renderer(); lock = threading.Lock()          # render lock: one job on the warm page at a time
+    r = Renderer()                                   # Playwright sync API: bound to THIS (main) thread
     state = {'running': 0, 'waiting': 0}; state_lock = threading.Lock()
+    import queue as queue_mod; jobs_q = queue_mod.Queue()
     srv = socket.socket(); srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); srv.bind(('127.0.0.1', 0)); srv.listen(16)
     PORTFILE.write_text(json.dumps({'port': srv.getsockname()[1], 'pid': os.getpid(), 'root': str(ROOT)}))   # root: warm_png compares players
     print('review server ready on port', srv.getsockname()[1], flush=True)
     def handle(c):
         # Accept + reply in a thread per client: a queued client hears busy/queue_depth AT ONCE and can
         # time out and render cold, instead of sitting in the listen backlog behind a long render.
+        # The render itself runs on the main thread (below): Playwright's sync greenlet cannot switch
+        # threads ("Cannot switch to a different thread", measured 2026-12-13).
         with c:
             f = c.makefile('rw')
             try: job = json.loads(f.readline())
@@ -408,23 +411,28 @@ def serve_forever():
             except Exception:
                 with state_lock: state['waiting'] -= 1
                 return
-            with lock:
-                with state_lock: state['waiting'] -= 1; state['running'] += 1
-                try:
-                    try: send({'started': True, 'queue_depth': 0})
-                    except Exception: return   # client queue-timed-out and went cold: never render its job
-                    info = (r.png if job.get('kind') == 'png' else r.render)(job, lambda s: send({'log': s}))
-                    send({'done': True, 'info': info})
-                except (BrokenPipeError, ConnectionResetError):
-                    pass                        # client left mid-render; the next job still runs
-                except Exception as e:
-                    try: send({'done': False, 'error': repr(e)})
-                    except Exception: pass
-                finally:
-                    with state_lock: state['running'] -= 1
+            done = threading.Event(); jobs_q.put((job, send, done)); done.wait()
+    def accept_loop():
+        while True:
+            c, _ = srv.accept()
+            threading.Thread(target=handle, args=(c,), daemon=True).start()
+    threading.Thread(target=accept_loop, daemon=True).start()
     while True:
-        c, _ = srv.accept()
-        threading.Thread(target=handle, args=(c,), daemon=True).start()
+        job, send, done = jobs_q.get()
+        with state_lock: state['waiting'] -= 1; state['running'] += 1
+        try:
+            try: send({'started': True, 'queue_depth': 0})
+            except Exception: continue   # client queue-timed-out and went cold: never render its job
+            info = (r.png if job.get('kind') == 'png' else r.render)(job, lambda s: send({'log': s}))
+            send({'done': True, 'info': info})
+        except (BrokenPipeError, ConnectionResetError):
+            pass                        # client left mid-render; the next job still runs
+        except Exception as e:
+            try: send({'done': False, 'error': repr(e)})
+            except Exception: pass
+        finally:
+            with state_lock: state['running'] -= 1
+            done.set()
 
 def main():
     if len(sys.argv) > 1 and sys.argv[1] == 'serve': return serve_forever()
