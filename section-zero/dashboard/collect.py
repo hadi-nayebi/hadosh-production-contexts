@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 86  # v86: noema future-stamp >2m grace (collect-start NOW; n-545 21:14 in 21:13 collect) — recurrence class, workers v68 precedent
+VERSION = 87  # v87: FLAGS status may contain ' | ' (refresh appends) — split first 5 pipes only, parked promotion row was dropped, FLAGS tile false 0/0; cross-panel lag/scope notes
 # v85: any-panel last-good fallback (trend_dash SyntaxError blanked TRENDS 20:38); stamp_behind=owed not id-lag; workers corroborated; noema verdict takeover/xchk; film no-build-row note
 # v84: STATUS by file position (max() over history let 23:xx yesterday beat 20:12 today); trend_spawns from spawns.json trend rows
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
@@ -1859,7 +1859,7 @@ def noema_effect():
             _l = _gl[-1]
             _t = datetime.datetime.strptime(_l[:19], '%Y-%m-%d %H:%M:%S').replace(tzinfo=TZ)
             _age = int((NOW - _t).total_seconds() // 60)
-            _m = re.search(r'sync snap (\S+) pulled (\d+) created (\d+) merged (\d+) localwins (\d+) conflicts (\d+)', _l)
+            _m = re.search(r'sync snap (?:fail (\S+)|(\S+)) pulled (\d+) created (\d+) merged (\d+) localwins (\d+) conflicts (\d+)', _l)  # v87: 'sync snap fail IncompleteRead pulled 5...' broke the old regex -> pulled/conflicts null, verdict said 'not seen in 10 min' for a 1m-old failed pull
             # v64: gitq line stamped 12:34 read at generated 12:33 gave age=-1
             # and ok=False, so a fresh pull-down read unverified (L-226 clamp).
             # v74: NOW is captured at collect start and panels take ~60s, so a
@@ -1867,9 +1867,9 @@ def noema_effect():
             # flag only >2 min ahead (recurrence class: future stamps).
             _future = (NOW - _t).total_seconds() < -120
             if -10 <= _age < 0: _age = 0
-            _ok = bool(_m) and _m.group(1).isdigit() and 0 <= _age <= 10
+            _ok = bool(_m) and not _m.group(1) and bool(_m.group(2)) and _m.group(2).isdigit() and 0 <= _age <= 10
             r['branch_sync'] = {'at': _l[11:16], 'age_min': _age, 'future_stamp': _future, 'ok': _ok,
-                                'pulled': int(_m.group(2)) if _m else None, 'conflicts': int(_m.group(6)) if _m else None,
+                                'pulled': int(_m.group(3)) if _m else None, 'conflicts': int(_m.group(7)) if _m else None, 'fail_reason': (_m.group(1) if _m else None),
                                 'source': 'goal hidden_files/gitq/LOG.md (pusher pull-down of muse/sz-jobs each cycle)'}
             r['stale_local'] = not _ok
     except Exception as _e:
@@ -1889,7 +1889,8 @@ def noema_effect():
                 r['xchk']['note'] = f'self-review verdicts not confirmed: Ravi cross-check agrees {_a}/{_n} (<70%), so her yes verdicts do not count'
     except Exception: pass
     if r['stale_local']:
-        r['verdict'] = 'unverified — pusher pull-down of muse/sz-jobs not seen in the last 10 min (gitq/LOG.md), local files may be behind the branch'
+        _bs = r.get('branch_sync') or {}
+        r['verdict'] = (f"unverified — pusher pull-down FAILED at {_bs.get('at')} ({_bs.get('fail_reason')}, gitq/LOG.md), local files may be behind the branch" if _bs.get('fail_reason') else 'unverified — pusher pull-down of muse/sz-jobs not seen in the last 10 min (gitq/LOG.md), local files may be behind the branch')
         r['effective'] = None
     else:
         r['verdict'] = ('effective' if r['effective'] else 'ineffective') + f" — branch-fresh job files (pull-down {r['branch_sync']['at']}, {r['branch_sync']['age_min']} min ago): done_60m {r['done_60m']}, reviewed_60m {r['reviewed_60m']}, effective_60m {r['effective_60m']}" + (f"; {r['xchk']['note']}" if r.get('xchk') and r['xchk'].get('note') else '') + f"; takeover {r.get('takeover')}" + (f"; Ravi xchk {r['xchk']['agree']}/{r['xchk']['n']} at {r['xchk']['at']} ({r['xchk']['age_min']}m ago, stale — not a veto, fresh xchk owed)" if r.get('xchk') and r['xchk'].get('stale') else '')  # v85: 'effective' alone hid takeover on + xchk 1/6 stale 295m
@@ -2420,6 +2421,34 @@ def main():
             'errors': errors, 'recovered': recovered, 'runtime_s': round(_time.time() - T0, 1),
             'panel_times_s': PANEL_TIMES, 'cache': _PC.stats(),
             'cache_note': 'v65 per-file parse cache keyed by input mtime+size (jobrec/ready/beatscore); changed input = miss, never stale; aggregations live'}
+    # v87 cross-panel definitions (21:37 five problems): neighbour panels
+    # disagreed with no label — TRENDS plan-ready 122 vs FILM 124 (history
+    # lag), activity 3h/24h identical avg (last-50 cap), STRETCHES live
+    # B021-B040 vs live-known 20, LIVE fragments 8 vs frags read 4/8.
+    try:
+        _fp = snap.get('film_pipeline') or {}; _tj = snap.get('trajectories') or {}
+        _pr = (_tj.get('dir') or {}).get('plan_ready')
+        if isinstance(_pr, dict) and _fp.get('plan_ready') is not None and _pr.get('now') is not None:
+            _pr['film_now'] = _fp['plan_ready']; _pr['lag_vs_film'] = _fp['plan_ready'] - _pr['now']
+            _tj.setdefault('notes', {})['plan_ready_lag'] = (f"dir.plan_ready now = last completeness_history point ({_pr['now']}, context_age_min={(_tj.get('stale') or {}).get('context_age_min')}); film_pipeline.plan_ready = {_fp['plan_ready']} live scorer — lag {_pr['lag_vs_film']} is history write lag, not lost beats")
+        _ac = snap.get('activity') or {}
+        for _w in ('h3', 'h24'):
+            _v = _ac.get(_w)
+            if isinstance(_v, dict) and _v.get('durations_n'):
+                _v['durations_scope'] = f"median/avg/wasted from last {_v['durations_n']} completed spawns ending in window (cap 50) — 3h and 24h can read identical; jobs/over5 counts are full-window"
+        _known = set(_fp.get('beats_live_known_ids') or [])
+        for _r in (snap.get('stretch') or {}).get('rows', []):
+            _m = re.match(r'B(\d+)-(\d+)', str(_r.get('group', '')))
+            if _m:
+                _ids = [f"B{i:03d}" for i in range(int(_m.group(1)), int(_m.group(2)) + 1)]
+                _r['live_known_count'] = sum(i in _known for i in _ids)
+                _r['live_known'] = bool(_ids) and _r['live_known_count'] == len(_ids)
+        if isinstance(snap.get('stretch'), dict):
+            snap['stretch']['live_note'] = f"live = group in live root fragment include list; live_known = beat ids read in live frag files ({_fp.get('live_frags_read')} frags read, {_fp.get('beats_live_known')} beats) — B021-B040 groups can read live with live_known=false until frags are read"
+        if isinstance(snap.get('live'), dict):
+            snap['live']['fragments_note'] = f"fragments = live root JSON include list ({len(snap['live'].get('fragments') or [])}); frag files actually read {_fp.get('live_frags_read')}, missing {_fp.get('live_frag_missing')} — include list alone does not prove those beats are in the live film"
+    except Exception as e:
+        errors.append(f'v87 cross-panel: {type(e).__name__}: {e}')
     # v22: only fresh GitHub panels refresh the last-good cache — a stale
     # fallback must never overwrite the good values it fell back to.
     try:
@@ -2706,10 +2735,18 @@ def main():
     # v36: routed flags register (D/FLAGS.md) so the page can show open/escalated flags (Hadi 01:15/01:17).
     try:
         fl = []
+        _dropped = []
         for l in open(OUTDIR + '/FLAGS.md'):
-            cs = [x.strip() for x in l.strip().strip('|').split('|')]
+            # v87: status history appends may contain ' | ' (refresh runs:
+            # '... parked Ravi phone/ear | ; moved 21:33 ...'); splitting on
+            # every pipe made 7 cells and the row vanished silently —
+            # dash-flag-20261212-1944-3 (parked promotion) + 2044-1 dropped,
+            # FLAGS tile read open 0 / parked 0 / closed 57 at 21:37.
+            cs = [x.strip() for x in l.strip().strip('|').split('|', 5)]
             if len(cs) == 6 and cs[0].startswith('dash-'):
                 fl.append(dict(zip(['id', 'owner', 'opened', 'what', 'check', 'status'], cs)))
+            elif cs and cs[0].startswith('dash-'):
+                _dropped.append(cs[0])
         # v37: prove HQ delivery per flag from HQ.json (message with that id) and any ack/reply naming it.
         try:
             _hq = json.load(open(P + '/hq/HQ.json')).get('messages', [])
@@ -2769,6 +2806,10 @@ def main():
             # open6/escalated3 vs rows 5 escalated + 1 open at 08:40).
             _states = re.findall(r'(?:^|;)\s*(?:terminal\s+)?(closed|escalated|open|parked)\b', f['status'].lower())  # v71 terminal closed  # v64: parked = handed to a dated ready-to-check item, never re-escalated
             f['state'] = _states[-1] if _states else ('closed' if f['closed'] else 'open')
+            # v87: 'terminal fix-myself 17:16: ... — CLOSED (...)' (1452-1)
+            # has no '; closed' marker, so it read open 4h after closing.
+            if 'closed' in f['status'].lower().split(';')[-1]:
+                f['state'] = 'closed'; f['closed'] = True
             if f['closed']:
                 f['escalate_due'] = False
         for f in fl:  # v56: escalate_due only counted open rows; 4 escalated flags past check read due=0
@@ -2797,7 +2838,7 @@ def main():
                          'stuck': sum(bool(f.get('stuck')) for f in fl), 'parked': sum('parked' in f['status'].lower() and f['state'] in ('open','escalated','parked') for f in fl), 'open_note': 'open = state open/escalated only; parked (Ravi phone/ear promotion) counted apart — open_total = open + parked',  # v79: note claimed open included parked while count excluded it (1 open + 1 parked read as 1)
                          'open_total': sum(f['state'] in ('open','escalated','parked') for f in fl), 'open_ids': [f['id'] for f in fl if f['state'] in ('open','escalated')], 'parked_ids': [f['id'] for f in fl if f['state']=='parked'], 'acked_by_owner': sum(bool(f.get('ack')) and f['state'] in ('open', 'escalated') for f in fl),
                          'due_note': 'escalate_due = open flag past its Check time (terminal action owed now); stuck = >=2 escalations moved nothing — due can be 1 while stuck is 0', 'ack_note': 'ack = dated HQ message from the owner naming the flag; dashboard follow-ups never count (v63)',
-                         'closed': sum(f['closed'] for f in fl), 'source': 'dashboard/FLAGS.md (each flag also an HQ.json message to its owner)'}
+                         'closed': sum(f['closed'] for f in fl), 'dropped_rows': _dropped, 'dropped_note': 'flag rows in FLAGS.md the parser could not read (must be []); a dropped parked/open row reads as false green', 'source': 'dashboard/FLAGS.md (each flag also an HQ.json message to its owner)'}
     except Exception as e:
         errors.append(f'flags: {type(e).__name__}: {e}')
     # v63: minutes-per-job chart fed from agent spawn records (created/completed),
