@@ -737,3 +737,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 39670->39670 B. L-594 taught, applied L-591..L-593, stamp L-594.
 - Fix check (audit75, due 14:15): 18039 done13:47 EFFECTIVE; staggered batch not yet due, gate PASS 14:16.
 - Check: snapshot xchk age<45m + 12701 proofed by 15:05 EST; 18708 verdict.
+
+## Audit 77 — 2026-12-13 14:48 EST
+🔨 output: row19019 TEAMWORK-AUDIT77 (dash-flag-1344-1 condition met 3 collects mismatch=false 13:46/14:24/14:42, closed by evidence; gate_expired_handoff governing dl=max(deadlines), planted historical PASS / truly-expired REFUSED / whole-pile PASS).
+- Handoffs closed: flag1344-1 + gate false-refusal 3301/16931 (repeat historical-dl -> code, L-601). REV-1443 re-owned expired x14 14:46 mid-scan, credited not duplicated. Open: dash-flag-1445-1/2 context check15:44/15:30, 3291 decision dl15:25, 12701 dl15:05, brainstorm D1-D8 unanswered.
+- Noema (Drive HQ fresh 1264 n-874): local done-ish 0/30m 4/60m 30/3h 86/today (local lag), commits n-863..874, GH6/5 over n-867/n-871 named in t-msg, takeover on.
+- BRIEF 39670->39670 B. L-601 taught, applied L-595..L-600, stamp L-601.
+- Fix check (audit76, due 15:05): xchk gate PASS [] at14:47 EFFECTIVE (age<45m); 12701 dl15:05 not yet due.
+- Check: FLAGS 1344-1 closed + expired gate PASS held by 15:30 EST; 19019 verdict.

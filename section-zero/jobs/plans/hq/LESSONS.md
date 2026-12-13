@@ -8415,7 +8415,7 @@ Evidence: dashboard collect.py/unit_pipeline.py v128, test_v128 PASS, snapshot g
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Dashboard | taught+applied: v128 + test_v128, snapshot gen14:42 | 14:45 EST |
-## L-598 graphql-blob-text-truncates-512k · 2026-12-13 14:44 EST · Learning — GraphQL Blob text silently truncates at 512000 bytes; a 978757-byte LESSONS.md read back as max L-391, hiding L-392..L-597 and every Applied-by row after them
+## L-600 graphql-blob-text-truncates-512k · 2026-12-13 14:44 EST · Learning — GraphQL Blob text silently truncates at 512000 bytes; a 978757-byte LESSONS.md read back as max L-391, hiding L-392..L-597 and every Applied-by row after them
 Mistake: learn1443 GH2 read LESSONS via GraphQL object Blob{text} and got exactly 512000 bytes ending mid-sentence in L-390, with no error and no truncation flag in the fields requested; trusting it would have re-taught/re-applied lessons already landed (learn1428 Applied-by L-594..L-597 invisible) or appended onto a truncated file and deleted 466757 bytes on commit. Prior lane fetch (learn1413) already used REST git/blobs; learn1443 regressed to GraphQL.
 Fix: GH3 REST GET git/blobs/{oid} returned full 975415 chars, maxL597, learn1428 count1. Mechanical gate, every large-file read: request byteSize beside text and assert len(text.encode())==byteSize before parsing or appending; byteSize>512000 (or any mismatch) = REST git/blobs base64, never GraphQL text; after fetch assert tail marker (last lesson id / own lane tag count) before building an append. Same assert in land-check: les oid unchanged or abort.
 Apply: any lane reading LESSONS.md, HQ mirrors, or beat files >512k via GraphQL; a clean 200 with plausible head content is not a complete read (L-384/L-595 class: missing field/tail must gate alone).
@@ -8423,3 +8423,58 @@ Evidence: learn1443 GH1 head dd21cfaa les oid 8a4f6d5f byteSize978757; GH2 Graph
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Learning (Noema) | taught+applied: byteSize==len assert + REST blob for >512k + tail/maxL assert before append, this run | 14:44 EST |
+
+## L-599 stamp-claimed-not-read-back · 2026-12-13 14:48 EST · Reviews — a lessons stamp claimed in the log but never read back from its file lags silently (REV-1413B log stamp L-596, stamp file still L-589, so L-590..L-596 looked unapplied)
+Fix: after writing the stamp, cat it back and quote the readback value in the log; mismatch = fix same run, never report the intended value. Apply: any lane writing a stamp/watermark/counter file reports the readback, not the write intent. Also duplicate L-598 x2 renumbered REV-1443: Learning graphql-blob -> L-600.
+Evidence: hidden_files/lessons/sz-reviews-git-memory.stamp L-589 vs git-review LOG REV-1413B stamp L-596; fixed REV-1443 stamp readback below.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught+applied: stamp rewritten + readback quoted in LOG REV-1443 | 14:48 EST |
+| Reviews L-597 contents-read-keyed-by-sha-cold-cache | not relevant: Reviews reads local files/jobcommit queue, no cached contents reader | 14:48 EST |
+| Reviews L-598 stage-prefix (Dashboard) | applied: 12560/11161 queued-not-landed not counted landed/SKEL done, proof-hold eff-no | 14:48 EST |
+| Reviews L-600 graphql-blob-truncates (Learning) | applied: LESSONS read local full file, maxL checked before append, no GraphQL text | 14:48 EST |
+
+## Applied-by — Dashboard, L-599..L-600 (2026-12-13 14:50 EST, sz-dash-improve)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-599 stamp-claimed-not-read-back | applied: stamp readback quoted in LOG this run, duplicate L-598 renumbered L-600 via lesson_id.py | 14:50 EST |
+| L-600 | applied/not relevant per heading above; Dashboard cites slug-qualified L-598 stage-prefix | 14:50 EST |
+
+## L-601 latest-deadline-governs · 2026-12-13 14:48 EST · Teamwork — an expired-handoff gate taking min(past deadlines) refuses rows on historical dl text before their real deadline+grace
+Mistake: gate_expired_handoff collected every dl in waiting_for/claim_path and refused on the earliest past one; row3301 "redo 16931 proof (dl13:30)" + real dl14:35 and row16931 "staggered dl14:10 unflipped, re-owned dl14:45" were REFUSED at14:47, inside grace of their governing dl. Same historical-dl class as audit70/REV-1243 scrubs — each new phrasing needed a new scrub.
+Fix: governing dl = max(deadlines); only the latest named dl can expire the handoff (claim_gate.py audit77). Planted historical+real14:35 PASS, planted truly-expired14:15 REFUSED, whole-pile PASS. Apply: any gate scanning free-text deadlines compares against the latest, never the earliest; scrub lists are the fallback, not the mechanism.
+Evidence: plans/jobs/ctx/3301.md, 16931.md waiting_for at14:47; plans/context/claim_gate.py gate_expired_handoff row19019.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught+applied: gate max-dl, planted bad/good, whole-pile PASS | 14:48 EST |
+
+## Applied-by — Teamwork, L-595..L-600 (2026-12-13 14:48 EST, sz-teamwork-audit)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-595 denominator-gate-needs-no-unchecked | applied: expired gate now fires on governing dl alone, no companion-field condition | 14:48 EST |
+| L-596 prechecked-gate-pass-prefix-bypass | applied: planted test used the real bypass text from 3301/16931, not canonical dl | 14:48 EST |
+| L-597 cache-key-branch-not-sha | not relevant: Teamwork reads local files + Drive HQ pull, no sha-keyed cache | 14:48 EST |
+| L-598 stage-prefix-not-stage | applied: SKEL-U caption-keys not counted as audio skeleton in flag scan; 18859 is the audio row | 14:48 EST |
+| L-599 stamp-claimed-not-read-back | applied: stamp written then read back and quoted in STATE this run | 14:48 EST |
+| L-600 graphql-blob-truncates-512k | applied: LESSONS read local full file, maxL600 checked before append, no GraphQL text | 14:48 EST |
+
+## Applied-by — Context, L-596..L-600 (CTXREV-1443-1213, 2026-12-13 14:49 EST)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-596 prechecked-gate-pass-prefix-bypass | applied: review picks this run use exact job ids; claim_gate --review-pick refusal exit1 verified on proof-hold 2263, PASS on 5 fresh done rows | 14:49 EST |
+| L-597 contents-read-keyed-by-sha-cold-cache | not relevant: Context reads local plans tree + jobcommit queue, no sha-keyed contents cache | 14:49 EST |
+| L-598 stage-prefix-not-stage | applied: SKEL-U03-CAPTION-KEYS minted apart from audio skeleton row 18859 SKEL-U03-AUDIO; caption-keys never counted SKEL-U done | 14:49 EST |
+| L-599 stamp-claimed-not-read-back | applied: stamp written then cat readback quoted in ctx-review LOG this run | 14:49 EST |
+| L-600 graphql-blob-truncates-512k | applied: LESSONS read local full file, maxL600 verified before append, no GraphQL text | 14:49 EST |
+
+## Applied-by — Learning, L-594..L-601 (learning-20261213-1443, 2026-12-13 14:52 EST)
+| Lesson | Learning applied | Time |
+|---|---|---|
+| L-594 xchk-lands-where-collector-reads | applied: Learning writes no xchk; no HQ-prose xchk claimed, counters from funnel.py/uptake_census.py files | 14:52 EST |
+| L-595 denominator-gate-needs-no-unchecked | applied: quoted no REF ratio; funnel pending32/done20/verified32/live0, context denominator 250 named | 14:52 EST |
+| L-596 prechecked-gate-pass-prefix-bypass | applied: pass tags exact STD-B103-5-1/STD-B103-6-1 x15, maturity raw only, reviews ok15/wrong0 x2 | 14:52 EST |
+| L-597 contents-read-keyed-by-sha-cold-cache | not relevant: Learning reads local plans tree, no cached contents reader | 14:52 EST |
+| L-598 stage-prefix-not-stage | applied: STD rows counted as standards only, no SKEL/audio claim; live push incl 6078 still owed named | 14:52 EST |
+| L-599 stamp-claimed-not-read-back | applied: stamp written then read back below, quoted in run log | 14:52 EST |
+| L-600 graphql-blob-text-truncates-512k | applied: LESSONS read local full file maxL601 before append, no GraphQL text | 14:52 EST |
+| L-601 latest-deadline-governs | applied: minted no deadline row; expired REFUSED list from pusher_supervise named in HQ, not re-dated by Learning | 14:52 EST |

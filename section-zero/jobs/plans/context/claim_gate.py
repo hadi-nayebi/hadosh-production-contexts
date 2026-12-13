@@ -526,9 +526,12 @@ def gate_expired_handoff(plans=None, scope_rows=None, now_str=None, grace_min=15
                 deadlines.append(_dt.datetime.strptime(now.strftime("%Y-%m-%d ")+dm.group(1),"%Y-%m-%d %H:%M"))
         if not deadlines: continue
         if any(d>now for d in deadlines): continue
-        past=[d for d in deadlines if (now-d).total_seconds()/60>grace_min]
-        if past:
-            d=min(past)
+        # audit77: governing dl = LATEST deadline named. Historical dl text
+        # ("redo 16931 proof (dl13:30)", "staggered dl14:10 unflipped, re-owned
+        # dl14:45") made min(past) refuse rows 3301/16931 before their real
+        # dl+grace. Only the latest dl can expire the handoff.
+        d=max(deadlines)
+        if (now-d).total_seconds()/60>grace_min:
             errs.append(f"expired-handoff REFUSED: row {rid} deadline {d.strftime('%H:%M')} {(now-d).total_seconds()/60:.0f}m past, status unflipped, no future waiting owner (re-own owner+dl, flip, or close; audit68)")
     return errs
 

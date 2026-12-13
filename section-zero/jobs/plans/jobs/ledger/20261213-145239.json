@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "REV-1413",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1443 reviews 12560/11161/12580/12334/18715 expired reown L-599",
+  "enqueued_at": 1797191307.2187638
+ },
+ {
+  "job_id": "STD-B103-6-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/18979.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review LEARN-REV-1449-B1036 PASS ok15/wrong0 effective yes",
+  "enqueued_at": 1797191344.3266666
+ },
+ {
+  "job_id": "STD-B103-5-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/18939.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review LEARN-REV-1449-B1035 PASS ok15/wrong0 dup0 effective yes",
+  "enqueued_at": 1797191368.8950584
+ },
+ {
+  "job_id": "SYNC-MERGE-1452",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/18086.md",
+   "jobs/ctx/18708.md",
+   "jobs/ctx/18810.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1452",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "context/units/unit-05/v5work/data_u05_v5.json",
+   "context/units/unit-05/v5work/preview.py",
+   "context/units/unit-07/render_v3/log_r14.txt",
+   "context/units/unit-07/render_v3/log_r15.txt",
+   "context/units/unit-07/render_v3/progress.txt",
+   "context/units/unit-07/render_v3/r15.json",
+   "context/units/unit-07/render_v3/rt14.json",
+   "context/units/unit-10/v2work/render/p12.proj.json",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 479,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]
