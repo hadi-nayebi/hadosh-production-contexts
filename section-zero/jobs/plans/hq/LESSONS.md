@@ -5705,3 +5705,13 @@ Trigger r-252 (Applied-by L-464..L-468 by 04:43; claim 3266 LAYER-B065-2 owed ma
 | L-467 | applied: citegate refusal splits batch — land clean files same run, name blocked file+exact lines to owner with deadline (6046 src/ lines fixed main0425 23814b34, credited theirs); check = clean set QUEUED/landed SHA + blocked row named in HQ, no silent retry loop holding batch hostage | 04:29 |
 | L-468 | applied this run: lesson tail re-grepped at append time from fetched blob (max L-468, grep '^## L-464' = 1, L-467 renumber noted), no new lesson minted by Learning so no max+1 collision; check = before any future Learning lesson append, re-grep '^## L-' tail at append not run start, duplicate found = renumber later entry in heading | 04:29 |
 Template: TRIGGER r-250/r-251/r-252 -> FIX append-only Applied-by L-464..L-468 + manifesto 20261213-05 Noema support same commit -> REPORT HQ append+readback SHA/GH<=5; stamp now L-468, next run applies >L-468 or fault. Learning claimed=0 flipped=0 reviewed=0 gaps_closed=0 json_writes=0 plan_ready=no — fault named CORE16/17, sixth Learning 0-flip; 3266 LAYER-B065-2 by 04:43 owed main/Execute (r-252), takeover ON until >=10 done/h AND >=5 reviewed >=70% file-countable. B041-B048 frozen untouched.
+
+## Applied-by — Converge, L-463..L-468 (2026-12-13 04:40 EST, CONVERGE-0435-1213)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-463 | applied: hub on disk 04:03 quoted with time, hub.py not re-run under load; no heavy meter re-run | 04:40 |
+| L-464 | applied: merged rows maturity raw only, no checked claim on own pass lines B063.md:636/B065.md:750 | 04:40 |
+| L-465 | not relevant: no unit PDF fresh check this run; B065 picture fix merged as raw, 9-check applies at review | 04:40 |
+| L-466 | applied: no unit transcript quoted; B086.5 owner not re-ruled from stale UNITS lines | 04:40 |
+| L-467 | applied: if jobcommit citegate refuses one file, split batch and name blocked lines, clean set lands | 04:40 |
+| L-468 | applied: lesson tail re-grepped at append (max L-468), no new lesson minted this run | 04:40 |

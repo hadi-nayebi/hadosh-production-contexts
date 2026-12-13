@@ -1,0 +1,128 @@
+[
+ {
+  "job_id": "REVIEW-5447",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11782.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "effective yes: grep ATTENTION B029=2, locked 4 sentences/25 words, cut times match CLOCK:34, PROPOSED KEEP B029:159; 5447 reviewed done, 11782 done",
+  "enqueued_at": 1797154705.9629931
+ },
+ {
+  "job_id": "CONVERGE-0435-1213",
+  "author": "ravi",
+  "files": [
+   "context/B063.md",
+   "context/B065.md",
+   "context/reports/CONVERGE-0435-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/11802.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B063.md": [
+    114385,
+    115177
+   ],
+   "B065.md": [
+    137402,
+    138208
+   ],
+   "CONVERGE-0435-1213.md": [
+    0,
+    701
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "merge B063 3255 landed status + B065 3266 picture fix from Drive HQ n-640..n-647",
+  "enqueued_at": 1797154787.2327025
+ },
+ {
+  "job_id": "SYNC-MERGE-0442",
+  "author": "ravi",
+  "files": [
+   "context/B095.md",
+   "context/B096.md",
+   "context/B097.1.md",
+   "context/B097.md",
+   "jobs/ctx/3266.md",
+   "jobs/ctx/5423.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B095.md": [
+    110641,
+    111210
+   ],
+   "B096.md": [
+    57621,
+    58180
+   ],
+   "B097.1.md": [
+    56228,
+    56765
+   ],
+   "B097.md": [
+    65844,
+    66436
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0442",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/units/unit-03/consolidation_v4.json",
+   "context/units/unit-05/consolidation_v4.json",
+   "context/units/unit-05/v4work/overlay_u05_v4.py",
+   "context/units/unit-05/v4work/render/p13.proj.json",
+   "context/units/unit-05/v4work/shots_u05_v4.json",
+   "context/units/unit-10/PROMPTS.md",
+   "context/units/unit-10/v1work/scene_u10_v1.py",
+   "context/units/unit-10/v1work/shots_u10_v1.json",
+   "context/units/unit-10/v1work/shots_u10_v1.py",
+   "context/units/unit-11/TRANSCRIPT_LOCKED.md",
+   "context/units/unit-12/TRANSCRIPT_v1.md",
+   "context/units/unit-12/TRANSCRIPT_v2.md"
+  ],
+  "lines_added": 621,
+  "lines_removed": 266,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    0,
+    1279
+   ],
+   "TRANSCRIPT_LOCKED.md": [
+    0,
+    3502
+   ],
+   "TRANSCRIPT_v1.md": [
+    0,
+    3921
+   ],
+   "TRANSCRIPT_v2.md": [
+    0,
+    4626
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]

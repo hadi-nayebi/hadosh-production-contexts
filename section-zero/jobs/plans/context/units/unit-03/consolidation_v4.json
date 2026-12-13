@@ -1,0 +1,94 @@
+{
+ "unit": "unit-03",
+ "version": "v4",
+ "eta_final_est": "Hadi's last 1% after Noema's cross-check (5 pts) and the B035.1 motion call",
+ "eta_note": "open: B035 + B035.1 takes (row 9221), root/audio.js proof vs staging, Noema cross-check, Hadi's last 1%",
+ "cover_note": "Visual layer STAMPED 00:10 · transcript LOCKED 20:28 · B035 + B035.1 takes IN STAGING (row 9221) · one comic set",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Frames from our own player (staging)",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "v4 proof on staging head e190d55 (row 9221 landed 04:37:07 EST, conflicts 0): root4 = staging 485d1d3 + row 9221 rendered by our player; frames before 256.17 s pixel-identical to staging, B035.1 hold = B035 end frame, after-insert frames = staging 168 frames earlier (ident4). Root JSON + audio.js question answered: picture unchanged in 123-253 s; only the music bus dip moved audibly (step 2). Staging moved under the row 3 times (f290aca, f5600f5, cda80a7 +6.0038 s, 485d1d3): rebased each time."
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "letters placed by code from TRANSCRIPT_LOCKED.md (Hadi 20:28)"
+  },
+  {
+   "id": "fresh_check",
+   "label": "Panels vs frames: 0 content, 0 look issues",
+   "weight": 14,
+   "done": 1.0,
+   "evidence": "fresh workers, never the builder: v2 checks 25/33 (fresh_check_v2, fresh_recheck_v2, fresh_recheck2_v2) + v3 fresh_check_v3 7/8 of the last 8 (p14 p15 p16 p19 p21 p22 p23 OK; p31 axis colour OFF) -> p31 re-patched from its frame -> fresh_recheck_v3 (labels OK, lines OFF) -> fresh_recheck2_v3 p31 OK = 33/33 CONFIRMED"
+  },
+  {
+   "id": "description",
+   "label": "Every line: real spoken time + what moves",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "desc_v4.json: 33 panels, moves 33/33, ASR word times 33/33 (P28-P31 from the placed row-9221 takes, exact ASR), no audio owed; all times on the staging clock after rows 8954 and 9221."
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "one clock = staging screen seconds after row 8954 (+6.0038 s after B015) and row 9221 (B035.1 5.6 s at 256.1738); Unit 3 = 130.26-262.71 s; CLOCK_TABLE.md v4 rows."
+  },
+  {
+   "id": "comic",
+   "label": "Comic-style restyle tested + applied",
+   "weight": 15,
+   "done": 0.95,
+   "evidence": "33/33 panels restyled from their own frame (images unchanged since Hadi's 00:10 stamp); P30 B035.1 shimmer motion stays PROPOSED for Hadi's taste call (-0.05)"
+  },
+  {
+   "id": "collage",
+   "label": "Final pages as a real comic collage",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "6 collage pages are the ONLY comic pages (2x2 repeat removed), every comic image once (fresh_check_v3: 33/33 panels exactly once); P7 balloon clip and P28/P30 badge-over-tag fixed and confirmed by fresh_recheck_v3 (pg-03 OK, pg-07 OK) = 6/6"
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "no Unit 3 description from Noema on disk (plans/context/units/unit-03, 04:40 EST); cross-check owed"
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript independently checked",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "desc_check_v1.md (row 9476): 44 locked sentences, 0 dropped, 0 defects"
+  },
+  {
+   "id": "approval",
+   "label": "Hadi's approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Hadi gives the last 1%"
+  }
+ ],
+ "score": 93.25,
+ "left": [
+  "Noema cross-check of the merged description (5 pts; no Unit 3 description from her on disk)",
+  "B035.1 motion: PROPOSED shimmer = Hadi's taste call; the film holds the B035 end frame meanwhile (0.75 pt)",
+  "Ear check: new B035/B035.1 Ravi takes and the music re-fit (music_fill moved the join to 225.93 s, bars 25-52)",
+  "Hadi's last 1%"
+ ],
+ "changes_title": "v3 → v4",
+ "changes": [
+  "Row 9221 landed in staging (e190d55, 04:37 EST): B035 locked wording + new beat B035.1 as Ravi TTS takes, ASR exact, pace 5.04/4.95/5.19 syl/s; AUDIO OWED removed from page 1, P28-P30 and the timeline.",
+  "Clock: staging moved Unit 3 +6.0038 s at 04:17 (row 8954, B015 arithmetic sentence); every time in v4 is on the current staging clock; Unit 3 now 130.26-262.71 s.",
+  "P28-P31 re-timed from the placed takes' ASR word times; their pictures are the stamped v3 images (frames pixel-proven, B035.1 = hold of the B035 end frame).",
+  "Step 2 proof recorded: staging root JSON + audio.js change no picture in 123-253 s; only the music bus dip moved.",
+  "No picture changed: every comic image is the v3 image, once."
+ ]
+}

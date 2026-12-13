@@ -12,7 +12,8 @@
    0,
    0,
    0.1
-  ]
+  ],
+  "samples": 14
  },
  {
   "panel": 2,
@@ -29,7 +30,8 @@
    0.081
   ],
   "strength": 0.8,
-  "alpha": 0.75
+  "alpha": 0.75,
+  "samples": 14
  },
  {
   "panel": 3,
@@ -47,7 +49,8 @@
   ],
   "strength": 0.55,
   "alpha": 0.6,
-  "hi_strength": 5
+  "hi_strength": 5,
+  "samples": 14
  },
  {
   "panel": 4,
@@ -68,7 +71,8 @@
    1.058,
    -0.13,
    0.065
-  ]
+  ],
+  "samples": 14
  },
  {
   "panel": 5,
@@ -84,21 +88,31 @@
    0,
    0
   ],
-  "lens": 40
+  "lens": 40,
+  "samples": 14
  },
  {
   "panel": 6,
   "beat": "B090",
   "kind": "tree",
+  "hide": [
+   "house",
+   "car",
+   "wheel",
+   "bridge",
+   "phone",
+   "lamp"
+  ],
+  "boatpath": true,
   "eye": [
-   9.729,
-   1.455,
-   1.455
+   10.684,
+   1.329,
+   1.746
   ],
   "target": [
-   8.482,
-   1.729,
-   1.037
+   8.21,
+   1.747,
+   0.997
   ],
   "ness": [
    "boat"
@@ -106,12 +120,21 @@
   "ness_len": 0.3,
   "ness_r": 0.014,
   "dim": 0.5,
-  "lens": 28
+  "lens": 28,
+  "samples": 14
  },
  {
   "panel": 7,
   "beat": "B090.1",
   "kind": "tree",
+  "hide": [
+   "house",
+   "car",
+   "wheel",
+   "bridge",
+   "phone",
+   "lamp"
+  ],
   "eye": [
    8.706,
    1.552,
@@ -133,7 +156,8 @@
   "halo_r": 0.7,
   "dim": 0.5,
   "lens": 28,
-  "boatpath": true
+  "boatpath": true,
+  "samples": 14
  },
  {
   "panel": 8,
@@ -164,7 +188,8 @@
    "boat"
   ],
   "ness_len": 0.35,
-  "ness_r": 0.016
+  "ness_r": 0.016,
+  "samples": 14
  },
  {
   "panel": 9,
@@ -194,7 +219,8 @@
    "inventions"
   ],
   "halo_r": 0.6,
-  "dim": 0.45
+  "dim": 0.45,
+  "samples": 14
  },
  {
   "panel": 10,
@@ -229,7 +255,8 @@
   "phantoms": [
    "inventions"
   ],
-  "dim": 0.4
+  "dim": 0.4,
+  "samples": 14
  },
  {
   "panel": 11,
@@ -257,7 +284,8 @@
    ]
   ],
   "dim": 0.45,
-  "lens": 26
+  "lens": 26,
+  "samples": 14
  },
  {
   "panel": 12,
@@ -289,7 +317,8 @@
    "ideas"
   ],
   "halo_r": 0.7,
-  "dim": 0.45
+  "dim": 0.45,
+  "samples": 14
  },
  {
   "panel": 13,
@@ -326,7 +355,8 @@
    "ideas"
   ],
   "boatpath": true,
-  "dim": 0.4
+  "dim": 0.4,
+  "samples": 14
  },
  {
   "panel": 14,
@@ -346,6 +376,7 @@
   "dim_alpha": 0.5,
   "lens": 22,
   "ness_center": {
+   "strength": 1.8,
    "arrows": [
     [
      0,
@@ -376,7 +407,8 @@
    "r": 0.05,
    "hl": 0.4,
    "hr": 0.13
-  }
+  },
+  "samples": 14
  },
  {
   "panel": 15,
@@ -417,7 +449,8 @@
    "inventions",
    "G"
   ],
-  "lens": 32
+  "lens": 32,
+  "samples": 14
  },
  {
   "panel": 16,
@@ -442,7 +475,8 @@
    "feelings",
    "places"
   ],
-  "lens": 32
+  "lens": 32,
+  "samples": 14
  },
  {
   "panel": 17,
@@ -460,7 +494,8 @@
   ],
   "dim": 0.35,
   "boatpath": true,
-  "lens": 32
+  "lens": 32,
+  "samples": 14
  },
  {
   "panel": 18,
@@ -480,7 +515,8 @@
   "dim_alpha": 0.5,
   "boatpath": true,
   "hi_strength": 6,
-  "lens": 30
+  "lens": 30,
+  "samples": 14
  },
  {
   "panel": 19,
@@ -503,7 +539,8 @@
    0.3,
    0.62
   ],
-  "lens": 30
+  "lens": 30,
+  "samples": 14
  },
  {
   "panel": 20,
@@ -531,7 +568,8 @@
    "feelings"
   ],
   "ph_r": 0.13,
-  "lens": 32
+  "lens": 32,
+  "samples": 14
  },
  {
   "panel": 21,
@@ -563,21 +601,22 @@
   "phantoms": [
    "inventions"
   ],
-  "ph_r": 0.12
+  "ph_r": 0.12,
+  "samples": 14
  },
  {
   "panel": 22,
   "beat": "B088.5",
   "kind": "tree",
   "eye": [
-   2.6,
-   -16.5,
-   7.0
+   2.4,
+   -19.5,
+   6.0
   ],
   "target": [
    2.8,
    0.2,
-   0.3
+   -0.4
   ],
   "dim": 0.9,
   "dim_alpha": 1.0,
@@ -592,7 +631,8 @@
    "feelings"
   ],
   "ph_r": 0.11,
-  "lens": 32
+  "lens": 32,
+  "samples": 14
  },
  {
   "panel": 23,
@@ -617,7 +657,8 @@
    "inventions"
   ],
   "hi_strength": 6,
-  "lens": 32
+  "lens": 32,
+  "samples": 14
  },
  {
   "panel": 24,
@@ -654,7 +695,8 @@
    "time",
    "feelings"
   ],
-  "lens": 30
+  "lens": 30,
+  "samples": 14
  },
  {
   "panel": 25,
@@ -682,6 +724,7 @@
    "time",
    "feelings"
   ],
-  "lens": 30
+  "lens": 30,
+  "samples": 14
  }
 ]

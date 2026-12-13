@@ -129,7 +129,7 @@ def build(shot):
             tube(arrowless, r * (1.3 if on else 1.0), emis(HI if on else hexrgb(v['col']), shot.get('hi_strength', 4.0) if on else dim * 1.3, 1.0 if on else dal))
         cnt = 0
         for l in D['leaves']:
-            if l['node'] not in show: continue
+            if l['node'] not in show or l['name'] in shot.get('hide', []): continue
             on = l['name'] in hi or (shot.get('boatpath') and l['name'] == 'boat')
             pts = leafcurve(l)
             arrow(pts, HI if on else hexrgb(l['col']), r=0.03 if on else shot.get('r', 0.022), strength=shot.get('hi_strength', 4.0) if on else dim,
@@ -147,13 +147,13 @@ def build(shot):
                 sphere(q, 0.07, emis(hexrgb('#fff3c4'), 6, 0.8))
         for nm in shot.get('ness', []):
             l = next(x for x in D['leaves'] if x['name'] == nm); tip = Vector(l['tip']); L = shot.get('ness_len', 0.45)
-            arrow([tip, tip + N * L], hexrgb('#7fe6e0'), r=shot.get('ness_r', 0.022), strength=4.0); pj('ness_' + nm, tip + N * L)
+            arrow([tip, tip + N * L], hexrgb('#5fe0d6'), r=shot.get('ness_r', 0.022), strength=shot.get('ness_strength', 2.2)); pj('ness_' + nm, tip + N * L)
         for n, L in shot.get('ness_nodes', []):
-            b = P(n); arrow([b, b + N * L], hexrgb('#a8fff6'), r=shot.get('ness_r', 0.022) * 1.6, strength=5.0); pj('nessnode_' + n, b + N * L)
+            b = P(n); arrow([b, b + N * L], hexrgb('#8ff5ec'), r=shot.get('ness_r', 0.022) * 1.6, strength=2.6); pj('nessnode_' + n, b + N * L)
         if shot.get('ness_center'):
             nc = shot['ness_center']; base = P('G') + Vector(nc.get('offset', (0, 0, 0)))
             for k, (dx, dy, L) in enumerate(nc['arrows']):
-                b = base + Vector((dx, dy, 0)); arrow([b, b + N * L], hexrgb('#7fe6e0'), r=nc.get('r', 0.06), strength=5.0, head=(nc.get('hl', 0.5), nc.get('hr', 0.16)))
+                b = base + Vector((dx, dy, 0)); arrow([b, b + N * L], hexrgb('#5fe0d6'), r=nc.get('r', 0.06), strength=nc.get('strength', 2.0), head=(nc.get('hl', 0.5), nc.get('hr', 0.16)))
                 pj('ness_c%d' % k, b + N * L)
         if shot.get('straight'):
             b = next(x for x in D['leaves'] if x['name'] == 'boat'); tip = Vector(b['tip'])

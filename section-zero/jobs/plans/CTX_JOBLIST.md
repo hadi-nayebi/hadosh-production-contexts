@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-13 09:34 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-13 09:39 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -1820,10 +1820,10 @@
 | 1820 | B094c>B094d | HAND | review-failed 05:00 CTX-HAND-B094c>B094d |
 | 1821 | B094d>B094e | HAND | review-failed 05:00 CTX-HAND-B094d>B094e |
 | 1822 | B094e>B094f | HAND | review-failed 05:00 CTX-HAND-B094e>B094f |
-| 1823 | B094.6>B094.7 | HAND | pending 01:55 CTX-HAND-B094f>B094g |
-| 1824 | B094.7>B094.8 | HAND | pending 01:55 CTX-HAND-B094g>B094h |
-| 1825 | B094.8>B094.9 | HAND | pending 01:55 CTX-HAND-B094h>B094i |
-| 1826 | B094.9>B094.10 | HAND | pending 01:55 CTX-HAND-B094i>B094j |
+| 1823 | B094.6>B094.7 | HAND | done-partial 04:43 CTX-HAND-B094f>B094g |
+| 1824 | B094.7>B094.8 | HAND | done-partial 04:43 CTX-HAND-B094g>B094h |
+| 1825 | B094.8>B094.9 | HAND | done-partial 04:43 CTX-HAND-B094h>B094i |
+| 1826 | B094.9>B094.10 | HAND | done-partial 04:43 CTX-HAND-B094i>B094j |
 | 1827 | B094.10>B095 | HAND | pending 01:55 CTX-HAND-B094j>B095 |
 | 1828 | B095>B096 | HAND | pending 01:55 CTX-HAND-B095>B096 |
 | 1829 | B096>B097 | HAND | pending 01:44 CTX-HAND-B096>B097 |
@@ -1970,7 +1970,7 @@
 | 1970 | B094i | CLK | done 03:06 CTX-CLK-B094i |
 | 1971 | B094j | CLK | done 03:06 CTX-CLK-B094j |
 | 1972 | B095 | CLK | done 03:06 CTX-CLK-B095 |
-| 1973 | B096 | CLK | pending (12:51 HQ order, missing row) |
+| 1973 | B096 | CLK | done-partial 04:38 CTX-CLK-B096 |
 | 1974 | B097 | CLK | done 04:58 CTX-CLK-B097 |
 | 1975 | B097.1 | CLK | pending (12:51 HQ order, missing row) |
 | 1976 | B099 | CLK | pending (12:51 HQ order, missing row) |
@@ -3727,7 +3727,7 @@
 | 5420 | B022 | ALT | done 22:36 ALT-ADD-B022 |
 | 5421 | B028 | ALT | done 22:35 ALT-ADD-B028 |
 | 5422 |  | FIX | done 23:42 FIXR-2155-3 |
-| 5423 |  | FIX | claimed 04:25 FIXR-STATS-2237 |
+| 5423 |  | FIX | done-partial 04:34 FIXR-STATS-2237 |
 | 5424 |  | FIX | needs-target 21:28 FIXR-2155-6 |
 | 5425 |  | FIX | done 04:47 FIXR-DASH-PARTIAL |
 | 5426 | ALL | ALT | done 22:58 ALT-UX-2223 |
@@ -3751,7 +3751,7 @@
 | 5444 | B032 | ALT | waiting-hadi 2026-12-11 23:15 EST ALT-SELECT-B032 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "Their arrows point almost opposite ways.") or B (NEW "Their arrows point in almost opposite directions.") in the video (player circles, ?pick=alt-b032:<a|b>). Group alt-b032 fork B032 209.135 / rejoin B033 220.368, default A, landed via stage-enqueue 1797048908901-ALT-ADD-B032 (row 5391; picture base, caption PNG not landed). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B032&alt=alt-b032:b&full=1 |
 | 5445 | B028 | ALT | waiting-hadi 2026-12-11 23:15 EST ALT-SELECT-B028 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?") or B (NEW "Think about a canoe and a kayak. Both are small boats, and both have long histories. Which way would their arrows point?") in the video (player circles, ?pick=alt-b028:<a|b>). Group alt-b028 fork B028 179.545 / rejoin B029 186.612, default A, landed via stage-enqueue 1797048927301-ALT-ADD-B028 (row 5421). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B028&alt=alt-b028:b&full=1 |
 | 5446 | B029-B035 | ATOM | done 23:36 ATOM-PULSE-P4P5-B029-B035 |
-| 5447 | B029 | OBSERVE | done-partial 04:28 OBSERVE-NARR-LOAD-B029-B032-B035 |
+| 5447 | B029 | OBSERVE | done 04:37 OBSERVE-NARR-LOAD-B029-B032-B035 |
 | 5448 | B036-B040 | ATOM | done 23:46 ATOM-SPACE3D-LINES-B036-B040 |
 | 5449 |  | TOOLS | done-partial 04:33 TOOLS-GH-FULL-2257 |
 | 5450 |  | TOOLS | needs-target 21:28 TOOLS-CLAIM-GUARD |
@@ -5644,7 +5644,7 @@
 | 10080 | B036-B056 | FIX | done-partial 22:56 REV-FIX-2243 |
 | 10081 | B043-B048 | FIX | pending 22:56 U04-PANELS-PROPOSED-2256 split from REV-FIX-2243 row 10080 part 1 |
 | 10082 | B063-B067 | GAPCLOSE | done 23:20 GAPCLOSE-DUP-B063-B067-2257 |
-| 10092 | B019 | TX | pending 23:03 TX-B019-PROPERTY |
+| 10092 | B019 | TX | claimed 04:35 TX-B019-PROPERTY |
 | 10093 |  | FIX | done 23:49 DASH-PLANREADY-CHURN-2300 |
 | 10103 | B059-B071 | CONVERGE | done 23:09 CONVERGE-2305-1212 |
 | 10113 | ALL | CTXREV | done 23:15 CTXREV-2313 |
@@ -5826,3 +5826,9 @@
 | 11752 | B087 | UNIT | done 04:27 UNIT10-LOCK |
 | 11762 | B087 | TX | pending 04:27 TX-U10-LOCK |
 | 11772 | B087-B094.1 | UPDF-MATCH | RUNNING 04:27 UPDF-MATCH-U10V1 |
+| 11782 | B029 | REVIEW | done 04:37 REVIEW-5447 |
+| 11792 | ALL | REVIEW | claimed 04:39 REVIEW-5423 |
+| 11802 | B063 | CONVERGE | done-partial 04:39 CONVERGE-0435-1213 |
+| 11812 | B095 | UNIT | done 04:39 UNIT11-LOCK |
+| 11822 | B095 | TX | pending 04:39 TX-U11-LOCK |
+| 11832 | B095 | UPDF | claimed 04:39 UPDF-MATCH-U11V1 |

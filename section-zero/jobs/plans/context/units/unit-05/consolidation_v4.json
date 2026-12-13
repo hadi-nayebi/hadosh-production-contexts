@@ -1,0 +1,91 @@
+{
+ "unit": "unit-05",
+ "version": "v4",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Frames from our own player",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "groundtruth/v1: 26 staging renders 314.2-369.3 s (capture2 --only via render_slot, work/u04-staging copy of muse/sz-next 92fbad7) + the same frames with only the skel-cap nodes removed (nocap, scratch); INDEX.csv; every panel frame inside its beat window or at its proposed moment (CLOCK_TABLE.md check: none outside)"
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "balloons code-lettered from TRANSCRIPT_LOCKED.md (Hadi 22:25): 11 beats + hinge-in, 27 panels, max 2 balloons, Unit 1 lettering; B049.1 silent (no balloon); locked text lettered on all audio-owed and new lines"
+  },
+  {
+   "id": "fresh_check",
+   "label": "Panels vs frames: 0 content, 0 look issues",
+   "weight": 14,
+   "done": 0.0,
+   "evidence": "PENDING: v4 fresh check with FRESH_CHECK_PROMPT_v4.md (9 named checks) by a different worker"
+  },
+  {
+   "id": "description",
+   "label": "Every line: real spoken time + what moves",
+   "weight": 15,
+   "done": 0.9,
+   "evidence": "desc_v1.json: 27 panels, moves 27/27 from our frames (skeleton cards, void, recede, side view named; not-built named), ASR old-take times on 19/27 panels; 8 new-line panels carry proposed moments only (no take exists); one PROPOSED idea per beat 12/12 sourced + labelled; Noema keep-outs 11/11 carried; v2: moves text for the 17 new panels names what the film lacks"
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 0.9,
+   "evidence": "CLOCK_TABLE.md: staging JSON beat windows vs ASR speech per beat, lead/tail 0.08-0.57 s, no panel outside its window; left: new beats have no window until row 9946 lands"
+  },
+  {
+   "id": "comic",
+   "label": "Real 3D visuals (Hadi rules 03:47)",
+   "weight": 15,
+   "done": 0.6,
+   "evidence": "v4: 23 panels re-rendered as real 3D (Blender Cycles tube+cone arrows, seeded data_u05_v4.json, scene_u05_v4.py); P2/P3 = the film's B033 photograph; no fans/planes; P17 equation bend. Not yet re-reviewed by Hadi; P1 hinge + P10-P12 film frames unchanged; film-style match of thicker tubes vs film's thin arrows to be judged"
+  },
+  {
+   "id": "visuals",
+   "label": "Every panel an actual visual, each image once",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "visual_gate.py v3 + v4 fresh check; HARD CAP 79 (L-465) until Hadi re-review"
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF",
+   "weight": 5,
+   "done": 0.2,
+   "evidence": "Noema's desc_noema_v1.json (11 beat keep-out rules, against TRANSCRIPT_LOCKED.md) merged into the description and checked against our frames (all 11 hold); her cross-check of this PDF itself still open"
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "Hadi 22:25 EST: TRANSCRIPT_LOCKED.md (v12)"
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Hadi's last 1%"
+  }
+ ],
+ "eta_final_est": "v4 after Hadi's stamp of the visual layer (est.)",
+ "cover_note": "visuals under rework after Hadi review 03:47, not approved — score capped at 79 until Hadi re-reviews",
+ "left": [
+  "Hadi re-review of the 3D visual layer (score stays <=79 until then)",
+  "fresh check v4 OFF panels fixed",
+  "audio rows for new lines (unchanged from v3)",
+  "Noema cross-check of the merged PDF"
+ ],
+ "changes": [
+  "Hadi REJECTED v3 visuals 03:47 (\"not visually good\"): every arrow panel rebuilt as real lit 3D geometry in Blender from seeded data; no 2D fans, no planes/boards/shaded areas, no stray rectangle",
+  "P2/P3: the actual B033 photograph from our film (J0065-snapshot-6322) replaces the wrong image",
+  "P8/P9/P19/P25/P27: cream word tags (photo style) at the 3D tips; P9 in film style (no wireframe boats, no dashed axes)",
+  "P13-P16: slow reveal in 4 camera steps from the tips back to the distant origin; P17: bundle bends near the local origin into 3D directions (Hermite tangent blend), no fan",
+  "P19/P20 and P21-P27 also re-rendered in 3D (same issues as P9: thin lines, wireframe boats); score hard-capped at 79"
+ ]
+}
