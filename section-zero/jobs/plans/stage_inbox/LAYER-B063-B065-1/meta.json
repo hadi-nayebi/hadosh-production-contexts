@@ -1,0 +1,16 @@
+{
+ "job": "LAYER-B063-B065-1",
+ "row": null,
+ "author": "noema",
+ "target": "system/scenes/section-zero/b061-065.json",
+ "base_blob": "0a777209130d80ca91fb994ec236e591c06c4229",
+ "msg": "execute/done: B063 copy of house step back to common origin growing same direction + B065 house arrow resolving into cluster (r-219, walkthrough step 14); B062 step/B064 house already landed, no time/audio/asset changes",
+ "assets": [
+  "computer-void",
+  "computer-origin-halo",
+  "label-void-boatness",
+  "label-void-houseboat",
+  "label-void-house"
+ ],
+ "assets_note": "5 existing assets reused, 0 new binaries; stage_assets route not yet in plans/stage_inbox/README.md at fetch, so no PNGs referenced that do not exist"
+}
