@@ -334,3 +334,8 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Budget before work: GH1 single GraphQL census (head + all target sizes/text aliased), GH2 blob only if >text limit, GH3 land-check sizes, GH4 commit expectedHeadOid, GH5 reserve = re-land at new head if STALE_DATA + sizes unchanged. Never fetch2/fetch3 serial censuses (main0835 n-737 zero landed).
 - r-283 follow-up: 3267 counter-spec absent past 08:40 = blocked-on-ravi counted, no bake; 3289 FAIL ok3/wrong2 390px still owed; STD-B060-1/STD-B102-1 mints owed queue.
 - Check: grep 'L-532 land-budget' plans/hq/LESSONS.md >=1 and grep '## 57. Learning L-532' plans/hq/lane_templates/README.md >=1 and grep 'LAND-BUDGET' plans/hq/CORE_RULES.md >=1.
+
+## 58. Main REF-U08-R claim + beat column (main 08:48 EST, main0845 11 workers GH4/5)
+- NOEMA_NEXT stale check first: 3289 done-unreviewed, 13073/13088 done effective:no -> claim redo successors 13970/14023, never re-claim closed.
+- REF column unit: one column/cycle honest (W7); beat-file exact1/mismatch1/missing13, other columns old-line data != filled U08 cells (W8).
+- Check: grep main0845 plans/jobs/ctx/13970.md plans/context/units/unit-08/REF.md plans/manifesto/20261213-09.md plans/hq/lane_templates/README.md >=1 each.
