@@ -19,10 +19,13 @@ TH0, TH1 = P.get('th0', 30), P.get('th1', 80); SEED = P.get('seed', 1307); LSEED
 SECTOR = P.get('sector', {'wood': 345, 'brick': 95, 'stone': 185})
 rng = np.random.default_rng(SEED); JIT = rng.uniform(-12, 12, 13); JIT[8] = JIT[0] + P.get('cott', 30)   # cottage = cabin numbers; seeded turn keeps two visible heads
 LEN = list(np.random.default_rng(LSEED).uniform(1.35, 2.0, 13)); LEN[8] = LEN[0]
+if 'jit0' in P: JIT = np.array(P['jit0'], float)   # fitted offsets (opt_u07_v3.py), bounded +-24 deg round the age-rank angle
+if 'len' in P: LEN = list(P['len'])
+JIT1 = np.array(P.get('jit1', [0.0] * 13), float)   # fitted offsets after B068.1, bounded +-14 deg inside each material sector
 def phi(i, h):
     if not h: return 360 * RG[i] / 13 + JIT[i]
     m = HOMES[i][3]; same = [j for j in range(13) if HOMES[j][3] == m]; k = sorted(same, key=lambda j: (HOMES[j][2], j)).index(i)
-    return SECTOR[m] + SPREAD * (k - (len(same) - 1) / 2)
+    return SECTOR[m] + SPREAD * (k - (len(same) - 1) / 2) + JIT1[i]
 def d3(i, h):
     t = math.radians(TH0 + TH1 * RA[i] / 12); p = math.radians(phi(i, h))
     v = math.cos(t) * F + math.sin(t) * (math.cos(p) * U + math.sin(p) * V); return list(v / np.linalg.norm(v))
@@ -34,7 +37,7 @@ def arrows(n):
         if n in (1, 2, 3, 4, 5): al = 1.6 if i in hi else 1.1
         if n == 7: al = 1.6 if i in hi else 0.6
         if n in (1, 2, 3, 4, 5) and i in hi: col = (255, 232, 186)
-        arr.append({'name': nm, 'dir': D[i], 'len': LEN[i], 'col': col, 'alpha': al, 'w': 0.03 if i in hi else 0.024, 'far_off': [float(JIT[i]) / 12, 0]})
+        arr.append({'name': nm, 'dir': D[i], 'len': LEN[i], 'col': col, 'alpha': al, 'w': 0.03 if i in hi else 0.024, 'far_off': [float(np.clip(JIT[i], -24, 54)) / 24, 0]})
     return arr
 def cam(n):
     key = 'cam1' if n in (7, 8) else 'cam0'; c = dict(P.get(key, S2.CAMJ))

@@ -1,0 +1,93 @@
+[
+ {
+  "job_id": "STD-B083-1-1",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "lines_added": 8,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "learning 1013: unit09 locked banner, L-555, uptake, HQ, cite sweep",
+  "enqueued_at": 1797175133.6044142
+ },
+ {
+  "job_id": "REF-U09-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/REF-U09-R.md",
+   "context/units/unit-09/REF.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "REF-U09-R.md": [
+    886,
+    2093
+   ],
+   "REF.md": [
+    6250,
+    15106
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "filled 60/60 cells ok32/missing17/mismatch23 rows ok0/missing2/mismatch10",
+  "enqueued_at": 1797175635.6044924
+ },
+ {
+  "job_id": "LAYER-B059-1-SLOT",
+  "author": "ravi",
+  "files": [
+   "context/B059.1.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B059.1.md": [
+    21297,
+    22603
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B059.1 beat file gaps[2] closure (point-beat not auto-swept by jobcommit)",
+  "enqueued_at": 1797175646.016504
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-102918.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch aeb746e ledger (1 jobs)",
+  "enqueued_at": 1797175758.779038
+ },
+ {
+  "job_id": "SWEEP-1031",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/chk_u07_v3.json",
+   "context/units/unit-07/opt_u07_v3.py",
+   "context/units/unit-07/spec_u07_v3.py"
+  ],
+  "lines_added": 169,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

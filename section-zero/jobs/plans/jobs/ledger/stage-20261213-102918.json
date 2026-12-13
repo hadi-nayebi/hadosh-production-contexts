@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B059-1-SLOT",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B059.1 slot-machine dials (strip+lever, 3 dials roll decelerating in silent roll, zero readable labels, settles node 446.30/446.70/447.00, axis words fade 0.25, fan/void held;",
+  "files": [
+   "system/scenes/section-zero/b056-060.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "aeb746e8474830dcb0bb0ce78f10f9e26841feef"
+ }
+]
