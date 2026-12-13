@@ -344,3 +344,8 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - t-065: claim_path in fm at claim time, check claimed/done by named dl; absent claim_path in all five REF rows at 0a4c05b3 verified W3 before claiming 13917.
 - r-284 L-533: waiting_for row must exist as file - 14443 absent at 0a4c05b3, present at 863a4b1d; flag exact, never invent row/still.
 - Check: grep FWD-0848 plans/jobs/ctx/13917.md plans/context/units/unit-06/REF.md plans/manifesto/20261213-09.md plans/hq/lane_templates/README.md >=1 each.
+
+## 60. Reviews r-285 REV-0853 STD B079.2/B079.3 (Reviews 08:54 EST, 2 workers)
+- r-285 quoted: copy standards B079.2+B079.3 rows14350/14390 reviews yes CPS WATCH 18.4/18.3 windows 4.7s/16.5s cards 1/>=3 labels<=6 lit shaft>=15%; L-536 never copy template file:line cites unverified, re-grep each cite at write time.
+- Verdicts 19-key+reason point beats: 14350 STD-B079-2-1 B079.2 ok5/wrong0 PASS (17 unique, hold>=3.82s); 14390 STD-B079-3-1 B079.3 ok5/wrong0 PASS (15 unique, INDEX PACING:5..COLOUR:20 corrected, stale absent). Both already status done; blocks added, no flip.
+- Check: grep REV-0853 plans/jobs/ctx/14350.md plans/jobs/ctx/14390.md >=1 each.
