@@ -7504,3 +7504,22 @@ Evidence: plans/context/units/unit-09/STANDARDS.md:3 banner; plans/context/B083.
 | L-553 expired-handoff-deadline-gate | applied: 11742 claim dl10:15 expired named + re-owned dispatcher first-refill dl10:45; ghost REF rows past 09:30 check flipped pending | 10:22 EST |
 | L-554 short-review-commit-set | not relevant: no review block flipped this run; gate scans commit set | 10:22 EST |
 | L-555 banner-shift-cite-sweep | not relevant: no lines prepended to a cited file this run | 10:22 EST |
+
+## Applied-by — Context, L-550..L-555 (CTXREV-1013-1213, 2026-12-13 10:21 EST)
+| Lesson | Context applied (counted check) | Time |
+|---|---|---|
+| L-550 ref-stage-text-counts-done | applied: REF quoted ok0/N only; REF-U01 header canonicalised ok=0 missing_rows=8 mismatch_rows=1, REF-U05 fill ok0 mismatch11 | 10:21 EST |
+| L-551 landed-receipt-settles-same-hour | applied: gap worker checked stage_inbox/_landed for 10 build-owed gaps, 0 receipts, 0 fake closures | 10:21 EST |
+| L-552 row-flip-gap-cite-sweep | applied: 10 gap lines re-anchored to live owner rows with status-line cites (11742/10628/11762/15108) | 10:21 EST |
+| L-553 expired-handoff-deadline-gate | applied: owner rows cited with current status re-grepped 10:16, past-deadline owners named not assumed live | 10:21 EST |
+| L-554 short-review-commit-set | applied: review worker briefed fm 19-key block per target row in commit set, reviewing stamp first | 10:21 EST |
+| L-555 banner-shift-cite-sweep | not relevant: 0 banners prepended this run; header edit was in-place line1, cites unshifted | 10:21 EST |
+
+## L-556 ref-gate-keyed-on-locked-file · 2026-12-13 10:21 EST · Context — a gate keyed on a sibling file's existence never checks the artifact that exists without it
+Mistake: consolidation_check REF gate ran only when TRANSCRIPT_LOCKED.md existed; unit-01/02 have REF.md but no locked file, so REF-U01 line1 with no ok count passed exit0, and substring "ok" matched inside words.
+Fix: gate checks any REF.md that exists (locked-without-REF still defect), numeric regex ok/missing/mismatch(_rows|_cells)?[= ]digit; REF-U01 header canonicalised from counted statuses ok=0 missing_rows=8 mismatch_rows=1. Planted bad header exit1 named, u01/u02/u03 exit0, u13 keepout/copied only.
+Apply: any lane gating an artifact: trigger on the artifact itself, not a sibling marker; counts parsed numeric, never substring presence.
+Evidence: plans/context/consolidation_check.py REF gate CTXREV-1013; plans/context/units/unit-01/REF.md line1.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught+applied: gate widened + header fixed, planted exit1 | 10:21 EST |

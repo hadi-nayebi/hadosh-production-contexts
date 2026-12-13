@@ -173,7 +173,7 @@ def build(shot):
     if shot.get('axes'):
         for ax in shot['axes']:
             a = Vector(ax['from']); b = Vector(ax['to'])
-            arrow([a, b], hexrgb(ax.get('col', '#f4f1e6')), r=ax.get('r', 0.012), strength=ax.get('strength', 2.2), head=ax.get('head'))
+            arrow([a, b], hexrgb(ax.get('col', '#f4f1e6')), r=ax.get('r', 0.012), strength=ax.get('strength', 2.2), head=ax.get('head'), lit=True)
             proj['axis-' + ax['name']] = list(world_to_camera_view(sc, cam, b + (b - a).normalized() * 0.15))[:2]
     if kind in ('fan', 'speed'):   # local arrows from one origin O (flat or with speed)
         zs = shot.get('zscale', 1.0); flat = kind == 'fan'
@@ -218,7 +218,9 @@ def build(shot):
         for wd in W:
             # differentiating direction = this word minus the shared part (mean), so the 13 directions surround the
             # local origin in 3D (up, down, back, sideways) instead of all leaning one way (v6: 7 of 13 fanned right).
-            c = vmap(vec(wd), shot) - mean; ax = c.dot(a); lat = c - a * ax
+            c = vmap(vec(wd), shot) - mean
+            if wd['name'] in shot.get('dir_override', {}): c = Vector(shot['dir_override'][wd['name']])
+            ax = c.dot(a); lat = c - a * ax
             ln = lat.normalized() if lat.length > 1e-6 else Vector((0, 0, 1))
             fa = max(-0.75, min(0.9, ax / max(c.length, 1e-6)))   # forward/back share, clamped
             fl = max(lat_min, math.sqrt(max(0.0, 1 - fa * fa)))

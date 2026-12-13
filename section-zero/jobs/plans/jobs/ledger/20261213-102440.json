@@ -1,0 +1,95 @@
+[
+ {
+  "job_id": "STD-B102-1",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-1013",
+  "enqueued_at": 1797175036.4036753
+ },
+ {
+  "job_id": "LAYER-B065-3",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "review REV-1013",
+  "enqueued_at": 1797175041.1299434
+ },
+ {
+  "job_id": "REV-1013-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/15672.md",
+   "jobs/ctx/3277.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 5 done-unreviewed: 9221 no, 3267 no, 15451 yes done, 8554 yes done, 3277 no; redos 12701/14443 exist, 14893 still",
+  "enqueued_at": 1797175421.596779
+ },
+ {
+  "job_id": "SYNC-MERGE-1024",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11742.md",
+   "jobs/ctx/13148.md",
+   "jobs/ctx/13917.md",
+   "jobs/ctx/13970.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1024",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/units/unit-05/fresh_check_v7.md",
+   "context/units/unit-05/v4work/overlay_spec_u05_v4.json",
+   "context/units/unit-05/v4work/scene_u05_v4.py",
+   "context/units/unit-05/v4work/shots_u05_v4.json",
+   "context/units/unit-07/spec_u07_v3.py",
+   "context/units/unit-10/v2work/render/p03.proj.json",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 264,
+  "lines_removed": 94,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    25563,
+    26296
+   ],
+   "fresh_check_v7.md": [
+    0,
+    16690
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

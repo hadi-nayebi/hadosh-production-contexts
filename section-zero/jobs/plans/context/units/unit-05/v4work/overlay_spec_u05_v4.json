@@ -32,8 +32,8 @@
     "key": "axis-history",
     "text": "history",
     "size": 32,
-    "dx": 6,
-    "dy": -40
+    "dx": 10,
+    "dy": -10
    },
    {
     "key": "axis-speed",
@@ -50,8 +50,8 @@
     "key": "local_origin",
     "text": "local origin",
     "size": 30,
-    "dx": 90,
-    "dy": -110
+    "dx": 110,
+    "dy": -150
    }
   ]
  },
@@ -152,5 +152,6 @@
     "dy": 10
    }
   ]
- }
+ },
+ "12": {}
 }
