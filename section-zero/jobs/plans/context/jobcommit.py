@@ -224,6 +224,16 @@ def stale_version_field(path, text):
     except Exception: return None
     return ver if ver and ver != 'v' + m.group(1) else None
 
+def prechecked_gate(text, job_id, status):
+    """REV-0413 RETURN: producer pre-checked maturity recurred nth time since
+    L-233 (B019 9/9 lines, B018 2, produced 03:00-03:03); jobstats counted it
+    after the fact (REV-0313), nothing refused the producer commit. A commit
+    flipping own row to done-unreviewed may not carry maturity: checked on its
+    own pass lines - checked is the reviewer's flip, in the done commit."""
+    if status != 'done-unreviewed': return 0
+    return sum(1 for ln in text.splitlines()
+               if 'maturity: checked' in ln and re.search(r'pass:\s*' + re.escape(job_id) + r'\b', ln))
+
 def main(argv):
     if len(argv) < 2 or argv[0].startswith('-'):
         print(__doc__); return 1
@@ -370,6 +380,13 @@ def main(argv):
             print(f'jobcommit: REFUSED {job_id} - {_f} internal version {_sv} != filename version; '
                   'recompute the file for this version (never copy the previous version), then commit again')
             return 17
+    # PRECHECKED GATE (REV-0413): see prechecked_gate.
+    for _f in files:
+        if _f.endswith('.md'):
+            _pc = prechecked_gate(open(_f, errors='ignore').read(), job_id, status)
+            if _pc:
+                print(f'jobcommit: REFUSED {job_id} - {_pc} own pass lines pre-marked maturity: checked in {os.path.basename(_f)}; producers write maturity: raw only, checked is the reviewer flip, then commit again')
+                return 18
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)

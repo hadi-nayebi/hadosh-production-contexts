@@ -1,0 +1,8 @@
+# LEARN-UNIT10-STANDARDS-V9 report (row 11582, 2026-12-13 04:18 EST)
+STATS: words 234 chars 1300 syl ~323 speech_mid_s 63.3 speech_range_s 59.8-67.3 sum_min_beats_s 84.4 cards_min 22 spoken 18 silent 3 cps_over_20 10/18 cps_over_17 16/18 cps_over_17_over_min_beat 2 unit_budget_s ~92_as_written/~94_at_floors reveal_B094.2-B088.4_s 25.8 json_writes 0
+CLAIMS: rewrote plans/context/units/unit-10/STANDARDS.md measuring TRANSCRIPT_v9.md by script-parsed table (previous §1 method, caps PACING/LEGIBILITY/CLUTTER/DENSITY); supersedes v6 row 11383 (264 words/~102 s); builder holds/splits only, no wording cuts, ATOM candidates named not minted (pending ≥30)
+- CPS speech-only >20 hard on 10/18, >17 target on 16/18 (only B091 16.8, B091.3 16.1 pass); cards held through gaps → 16/18 pass ≤17 over min beat; 2 holds beyond min beat: B087.2 ≥4.6 s, B091.1 ≥5.1 s (+~0.2 s)
+- sentences PASS 0/18 over 2; cards 22 min, 2-card beats B087.4/B091.1/B088.2/B094.1
+- silent floors: B087 ≥4.0 s (13 directions = dim texture, boatness one lit label; v6 ~6 s sphere floor gone), B091.5 ≥2.0 s (2.5 with zoom), B094.2 ≥2.0 s (2.5 preferred, pull-back continues under B088–B088.4); B090.1 ride floor superseded by 5.8 s min beat
+- labels ≤6 readable/≤4 glance: B091.4 staging rule (dim boat/house/inventions, 3 lines ≥0.5 s apart into sentence 2, ness arrows unlabelled, held frame 4); reveal origins unlabelled texture, one lit readable per reveal beat; token space named only B088.4, bend before straight in B088.2
+- NEWER TRANSCRIPT at finish: TRANSCRIPT_v10.md appeared 04:16 EST (B088.2–B088.5 reveal rewritten, local origins explained) — v9 numbers for B088.2–B088.4 + totals stale for v10, re-measure row needed; up to B088.1 unchanged. Noted in STANDARDS.md header.

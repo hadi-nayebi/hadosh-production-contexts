@@ -1,0 +1,295 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-041707.json"
+  ],
+  "lines_added": 82,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch cda80a7 ledger (1 jobs)",
+  "enqueued_at": 1797153427.3597689
+ },
+ {
+  "job_id": "LEARN-UNIT11-STANDARDS-V2",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-UNIT11-STANDARDS-V2.md",
+   "context/units/unit-11/STANDARDS.md",
+   "jobs/ctx/11592.md"
+  ],
+  "lines_added": 250,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LEARN-UNIT11-STANDARDS-V2.md": [
+    0,
+    2470
+   ],
+   "STANDARDS.md": [
+    0,
+    11704
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit 11 v2 standards: 209w speech mid 56.5s budget ~81s, CPS>20 8/15, two card holds, two-sided label budget",
+  "enqueued_at": 1797153488.0634675
+ },
+ {
+  "job_id": "CTX-C-B001",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/reports/REVIEW-CTX-C-B001.md",
+   "jobs/ctx/0249.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B001.md": [
+    43332,
+    43490
+   ],
+   "REVIEW-CTX-C-B001.md": [
+    0,
+    520
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-C-B001 (REV-0413)",
+  "enqueued_at": 1797153515.4716427
+ },
+ {
+  "job_id": "CTX-C-B017",
+  "author": "ravi",
+  "files": [
+   "context/B017.md",
+   "context/reports/REVIEW-CTX-C-B017.md",
+   "jobs/ctx/0265.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B017.md": [
+    35175,
+    35333
+   ],
+   "REVIEW-CTX-C-B017.md": [
+    0,
+    495
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-C-B017 (REV-0413)",
+  "enqueued_at": 1797153524.24154
+ },
+ {
+  "job_id": "CTX-C-B018",
+  "author": "ravi",
+  "files": [
+   "context/B018.md",
+   "context/reports/REVIEW-CTX-C-B018.md",
+   "jobs/ctx/0266.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B018.md": [
+    38131,
+    38308
+   ],
+   "REVIEW-CTX-C-B018.md": [
+    0,
+    554
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-C-B018 (REV-0413)",
+  "enqueued_at": 1797153530.24975
+ },
+ {
+  "job_id": "CTX-C-B019",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-C-B019.md",
+   "jobs/ctx/0267.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-CTX-C-B019.md": [
+    0,
+    568
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-C-B019 (REV-0413)",
+  "enqueued_at": 1797153536.6403255
+ },
+ {
+  "job_id": "LEARN-UNIT10-STANDARDS-V9",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-UNIT10-STANDARDS-V9.md",
+   "context/units/unit-10/STANDARDS.md",
+   "jobs/ctx/11582.md"
+  ],
+  "lines_added": 273,
+  "lines_removed": 176,
+  "beat_bytes": {
+   "LEARN-UNIT10-STANDARDS-V9.md": [
+    0,
+    1788
+   ],
+   "STANDARDS.md": [
+    12610,
+    15266
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit 10 STANDARDS rewritten for TRANSCRIPT_v9: 234 words, speech mid 63.3s, CPS>20 10/18, 2 card holds, silent floors, 25.8s reveal; v10 appeared, re-measure needed",
+  "enqueued_at": 1797153540.3438468
+ },
+ {
+  "job_id": "CTX-C-B020",
+  "author": "ravi",
+  "files": [
+   "context/B020.md",
+   "context/reports/REVIEW-CTX-C-B020.md",
+   "jobs/ctx/0268.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B020.md": [
+    38074,
+    38229
+   ],
+   "REVIEW-CTX-C-B020.md": [
+    0,
+    481
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-C-B020 (REV-0413)",
+  "enqueued_at": 1797153543.8437095
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT56",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0269.md",
+   "jobs/ctx/0271.md",
+   "jobs/ctx/0273.md",
+   "jobs/ctx/0275.md",
+   "jobs/ctx/0277.md",
+   "jobs/ctx/0279.md",
+   "jobs/ctx/0283.md",
+   "jobs/ctx/11702.md",
+   "jobs/ctx/11712.md",
+   "jobs/ctx/11722.md"
+  ],
+  "lines_added": 76,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "verdicts 0269/0271/0273/0277/0275/0279/0283 done yes, redo 11722, build-gap row 11712; 6046 flip local blocked citegate old src lines",
+  "enqueued_at": 1797153545.2674298
+ },
+ {
+  "job_id": "UPDF-FIX-U09-KEEPOUT",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "context/units/unit-09/review-v1-reviews.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/11642.md"
+  ],
+  "lines_added": 99,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "review-v1-reviews.md": [
+    0,
+    808
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "REV-0413 unit09 keepout fix row",
+  "enqueued_at": 1797153558.4661508
+ },
+ {
+  "job_id": "SYNC-MERGE-0420",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10204.md",
+   "jobs/ctx/11226.md",
+   "jobs/ctx/4019.md",
+   "jobs/ctx/4025.md",
+   "jobs/ctx/4037.md",
+   "jobs/ctx/4038.md",
+   "jobs/ctx/5932.md",
+   "jobs/ctx/6046.md",
+   "jobs/ctx/6111.md",
+   "jobs/ctx/6139.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0420",
+  "author": "ravi",
+  "files": [
+   "context/consolidation_check.py",
+   "context/units/unit-05/v4work/overlay_spec_u05_v4.json",
+   "context/units/unit-05/v4work/render/p09.proj.json",
+   "context/units/unit-05/v4work/shots_u05_v4.json",
+   "context/units/unit-07/camfit_u07_v2.py",
+   "context/units/unit-07/spec_concept_u07_v2.py",
+   "context/units/unit-07/spec_u07_v2.py",
+   "context/units/unit-10/TRANSCRIPT_v10.md",
+   "context/units/unit-10/TRANSCRIPT_v11.md"
+  ],
+  "lines_added": 333,
+  "lines_removed": 40,
+  "beat_bytes": {
+   "TRANSCRIPT_v10.md": [
+    0,
+    4209
+   ],
+   "TRANSCRIPT_v11.md": [
+    0,
+    4874
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

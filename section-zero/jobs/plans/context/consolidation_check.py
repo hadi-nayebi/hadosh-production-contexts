@@ -92,6 +92,23 @@ if _uj.exists():
             _canon = _alias.get(_r, re.sub(r"s\d+$", "", _r))
             if not (_ctx / f"{_canon}.md").exists():
                 _beat_defects.append(f"{unit.name}: {_tfile.name} beat {_r} has no beat file context/{_canon}.md")
+    # Stale LOCKED beside a newer draft (CTXREV-0413): unit-10
+    # TRANSCRIPT_LOCKED.md is v7 "LOCK ON HOLD" while TRANSCRIPT_v9
+    # (04:11, slow reveal) restructured beats; gates prefer LOCKED, so
+    # they checked superseded text and read clean. A draft newer than
+    # LOCKED whose table rows differ = LOCKED is stale, named until
+    # re-locked; identical rows (re-save) stay clean.
+    _locked2 = unit / "TRANSCRIPT_LOCKED.md"
+    _drafts2 = sorted(unit.glob("TRANSCRIPT_v*.md"),
+                      key=lambda p: int(re.search(r"_v(\d+)", p.name).group(1)) if re.search(r"_v(\d+)", p.name) else -1)
+    if _locked2.exists() and _drafts2 and _drafts2[-1].stat().st_mtime > _locked2.stat().st_mtime:
+        _rowrx = r"^\|\s*B\d{3}(?:\.\d+)?(?:s\d+)?\s*\|.*$"
+        _lrows = [re.sub(r"\s+", " ", l.strip()) for l in re.findall(_rowrx, _locked2.read_text(), re.M)]
+        _drows2 = [re.sub(r"\s+", " ", l.strip()) for l in re.findall(_rowrx, _drafts2[-1].read_text(), re.M)]
+        if _lrows != _drows2:
+            _beat_defects.append(f"{unit.name}: TRANSCRIPT_LOCKED.md stale beside newer {_drafts2[-1].name} "
+                                 f"({len(_lrows)} vs {len(_drows2)} rows differ; re-lock or remove LOCKED, "
+                                 f"gates prefer LOCKED and would check superseded text)")
 _cfiles = list(unit.glob("consolidation*.json"))
 if not _cfiles:  # CTXREV-2143: unit-04/05 crashed FileNotFoundError; refuse cleanly, no score exists
     for _d in _beat_defects:

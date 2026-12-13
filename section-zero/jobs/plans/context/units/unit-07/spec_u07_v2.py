@@ -9,37 +9,53 @@ HOMES = [('timber cabin', 48, 75, 'wood'), ('wood bungalow', 92, 32, 'wood'), ('
          ('stone cottage', 48, 75, 'stone'), ('stone farmhouse', 174, 94, 'stone'), ('stone manor', 284, 135, 'stone'), ('stone courtyard house', 135, 56, 'stone'),
          ('brick home 13', 248, 100, 'brick')]
 INK = {'wood': (237, 197, 136), 'brick': (227, 146, 170), 'stone': (148, 199, 204)}; CREAM = (226, 196, 146)
-F = np.array([1.0, 0, 0]); E1 = np.array([0.45, -0.89, 0]); E2 = np.array([0.89, 0.45, 0]); E3 = np.array([0, 0, 1.0])
+F = np.array([1.0, 0, 0]); E3 = np.array([0.15, -0.8, 0.58]); E3 /= np.linalg.norm(E3)   # third number (material) = normal of the local (area, age) floor
+E1 = np.array([0, 0, 1.0]) - E3[2] * E3; E1 /= np.linalg.norm(E1); E2 = np.cross(E3, E1)
 a = np.array([h[1] for h in HOMES], float); g = np.array([h[2] for h in HOMES], float)
 az = (a - a[:12].mean()) / a[:12].std(); gz = (g - g[:12].mean()) / g[:12].std()
-rng = np.random.default_rng(1307); J = rng.normal(0, 0.07, (13, 3)); J[8] = J[0] + [0, 0, 0.13]   # cottage = cabin data; tiny lift so both heads read ("land close together")
+az, gz = np.tanh(az * 0.8) * 1.4, np.tanh(gz * 0.8) * 1.4   # soft-clip extremes so close homes stay readable
+rng = np.random.default_rng(1307); J = rng.normal(0, 0.13, (13, 3)); J[8] = J[0] + [0, 0, 0.2]   # cottage = cabin data; tiny lift so both heads read ("land close together")
+LEN = [1.45 + 0.55 * ((i * 5) % 13) / 12 for i in range(13)]; LEN[8] = LEN[0]   # seeded per-home length (price); cottage = cabin
 MZ = {'wood': 1, 'brick': 0, 'stone': -1}
-CAM = {'loc': [1.3, -5.0, 4.3], 'look': [1.1, 0.15, -0.05], 'lens': 38}
+CAM = {'loc': [1.3, -5.0, 4.3], 'look': [1.1, 0.15, -0.05], 'lens': 30}
 def fwd(v):
     v = np.array(v, float); v[0] = max(v[0], 0.25 * np.linalg.norm(v)); return v   # every home keeps a forward share of the house direction (no arrow turns back)
 def dirs(h):
-    return [list(fwd(0.6 * F + 0.55 * az[i] * E1 + 0.55 * gz[i] * E2 + MZ[HOMES[i][3]] * h * 0.62 * E3 + J[i])) for i in range(13)]
+    return [list(fwd(0.75 * F + 0.62 * az[i] * E1 + 0.62 * gz[i] * E2 + MZ[HOMES[i][3]] * h * 0.6 * E3 + J[i])) for i in range(13)]
 def spec(n):
-    hi = {0, 8}; h = {3: 0, 4: 0, 5: 0, 7: 1, 8: 1}[n]; D = dirs(h)
+    hi = {0, 10} if n in (1, 2) else ({0, 8} if n in (3, 4, 5, 7) else set()); h = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 1, 8: 1}[n]; D = dirs(h)
     if n == 7:   # B068.1: only the pair lifts first (the others already tinted, dim)
         pass
     arr = []
     for i, (nm, *_ , m) in enumerate(HOMES):
-        col = INK[m] if n in (7, 8) else CREAM
+        col = INK[m] if n in (6, 7, 8) else CREAM
         al = 1.0
-        if n in (3, 4): al = 1.45 if i in hi else 0.75
+        if n in (1, 2, 3, 4, 5): al = 1.45 if i in hi else 0.8
         if n == 7: al = 1.6 if i in hi else 0.6
-        if n in (3, 4, 7) and i in hi: col = (255, 232, 186) if n != 7 else col
-        arr.append({'name': nm, 'dir': D[i], 'len': 1.75 + 0.12 * math.tanh(az[i]), 'col': col, 'alpha': al, 'w': 0.03 if i in hi else 0.024,
+        if n in (1, 2, 3, 4, 5) and i in hi: col = (255, 232, 186)
+        arr.append({'name': nm, 'dir': D[i], 'len': LEN[i], 'col': col, 'alpha': al, 'w': 0.03 if i in hi else 0.024,
                     'far_off': [float(J[i][1]) * 4, float(J[i][2]) * 4]})
-    tips = np.array([np.array(D[i]) / np.linalg.norm(D[i]) * arr[i]['len'] for i in range(13)]); c = (tips.max(0) + tips.min(0)) / 2; c[0] -= 0.35
-    cam = dict(CAM, look=list(c), loc=list(c + np.array([0.3, -5.6, 2.1])))
+    cam = CAMJ
+    if n == 2: cam = dict(cam, loc=list(np.array(cam['look']) + (np.array(cam['loc']) - np.array(cam['look'])) * 0.88))
     s = {'arrows': arr, 'cam': cam, 'samples': 28, 'bundle': list(F)}
-    if n == 5: s['extra'] = [{'name': 'material', 'from': [0, 0, 0], 'to': [0, 0, 1.25], 'col': (214, 232, 228), 'w': 0.02, 'head': 0.15}]
+    if n == 5: s['extra'] = [{'name': 'material', 'from': [0, 0, 0], 'to': list(E3 * 1.3), 'col': (214, 232, 228), 'w': 0.02, 'head': 0.15}]
     if n == 7:
         A = np.array(D[0]); A = A / np.linalg.norm(A) * arr[0]['len']; B = np.array(D[8]); B = B / np.linalg.norm(B) * arr[8]['len']
-        x = (A + B) / 2 + np.array([-0.25, -0.1, 0]); s['extra'] = [{'name': 'split', 'from': list(x + [0, 0, (B - A)[2] / 2 * 0.8]), 'to': list(x - [0, 0, (B - A)[2] / 2 * 0.8]) , 'col': (240, 240, 246), 'w': 0.009, 'head': 0.09, 'double': True}]
+        x = (A + B) / 2 + np.array([-0.25, -0.1, 0]); s['extra'] = [{'name': 'split', 'from': list(x + (B - A) / 2 * 0.8), 'to': list(x - (B - A) / 2 * 0.8), 'col': (240, 240, 246), 'w': 0.009, 'head': 0.09, 'double': True}]
     return s
+import camfit_u07_v2 as CF
+def joint():
+    L = LEN; D0 = [np.array(x) for x in dirs(0)]; D1 = [np.array(x) for x in dirs(1)]
+    tips = np.array([d / np.linalg.norm(d) * l for d, l in zip(D0 + D1, L + L)]); c = (tips.max(0) + tips.min(0)) / 2 * 0.8; best = (-9, None)
+    for azd in range(-125, -54, 7):
+        for el in range(-20, 56, 8):
+            for dist in (4.2, 4.8, 5.6, 6.4, 7.4):
+                for lens in (32, 38, 46, 54):
+                    a, e = np.radians(azd), np.radians(el); loc = c + dist * np.array([np.cos(e) * np.cos(a), np.cos(e) * np.sin(a), np.sin(e)])
+                    s0, _ = CF.score(D0, L, lens, loc, c, [list(E3 * 1.3)]); s1, _ = CF.score(D1, L, lens, loc, c)
+                    if min(s0, s1) > best[0]: best = (min(s0, s1), dict(loc=list(loc), look=list(c), lens=lens))
+    print('joint camfit', round(best[0], 3)); return best[1]
+CAMJ = joint()
 os.makedirs('/tmp/u07v2', exist_ok=True)
-for n in (3, 4, 5, 7, 8): json.dump(spec(n), open(f'/tmp/u07v2/spec_p{n:02d}.json', 'w'))
+for n in (1, 2, 3, 4, 5, 6, 7, 8): json.dump(spec(n), open(f'/tmp/u07v2/spec_p{n:02d}.json', 'w'))
 print('specs ok')

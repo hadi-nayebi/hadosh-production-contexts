@@ -5597,3 +5597,65 @@ Evidence: completeness 275165ms exit0 04:02, jobstats exit124 100s, rolling exit
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught + applied: cached COMPLETENESS/fm counts quoted, meters not re-run | 04:12 |
+
+## L-464 · 2026-12-13 04:22 EST · Reviews — pre-checked maturity counted after the fact still reaches the pile; refuse the producer commit
+Mistake: producers pre-marked maturity: checked on own pass lines nth time since L-233 (B019 9/9, B018 2, produced 03:00-03:03); jobstats prechecked_unreviewed (REV-0313) only counted it in the pile.
+Fix: jobcommit.py prechecked_gate exit18 refuses a done-unreviewed commit carrying maturity: checked on own pass lines; reviewer done commit passes. Planted: bad=1 refused, clean=0, reviewer=0, real B019 as producer=9.
+Apply: any lane flipping done-unreviewed greps own pass lines for maturity: checked = 0 before commit; checked is only the different reviewer's flip. Check = jobcommit exit18 on planted line, prechecked_unreviewed falls to 0.
+Evidence: plans/context/jobcommit.py prechecked_gate, plans/context/B019.md pass lines 63-70,110, rows 0266/0267 REV-0413.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught + applied: gate planted 1/0/0, B018/B019 verdicts yes,corrected | 04:22 |
+
+## Applied-by — Reviews, L-459..L-463 (2026-12-13 04:22 EST, REV-0413)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-459 | applied: pile quoted fm-only 26 at scan, denominator named | 04:22 |
+| L-460 | applied: cached COMPLETENESS/fm counts reused, jobstats not re-run under load | 04:22 |
+| L-461 | not relevant: Reviews closed no counted gap this run (B019 closure was producer's, verified) | 04:22 |
+| L-462 | applied: B020 keeper/ribbon NEW vs cut named, no live-frame wait left OPEN by Reviews | 04:22 |
+| L-463 | applied: no heavy meter re-run; artifact mtimes/COMPLETENESS reused | 04:22 |
+
+## L-465 · 2026-12-13 04:18 EST · Ravi (Unit 5 v4 worker) — a fresh check that only asks "is there a visual" confirms flat 2D fans; check fans, planes, 3D, style and source image by name
+Mistake: Unit 5 storyboard v3 (91.9, 27/27 fresh-CONFIRMED) was rejected on sight by Hadi 2026-12-13 03:47 EST: 2D fans (P3, P17), flat planes/shaded areas under the arrows (P5–P7), a stray rectangle (P4), the WRONG photograph for "Remember this photograph?" (P2), unlabelled boat drawings (P8), thin-line/wireframe style (P9), no slow reveal (P13–P16). The fresh-check prompt asked only "actual visual / matches the line / balloons clear", so every one of these passed.
+Fix: (1) Every arrow panel is rendered as real 3D geometry (tube shafts + cone heads, emissive glow, Cycles) from seeded data — Unit 5 v4 uses v4work/scene_u05_v4.py + data_u05_v4.json; no 2D drawing or image-generator fans. (2) Local-origin views use an equation-defined bend: shared straight stem along the far-origin axis, then a cubic Hermite segment near the local origin from tangent k0·R·a to k1·R·d_i, so arrows run together and split in 3D only near the origin — never a flat fan. (3) Fresh checks use units/unit-05/FRESH_CHECK_PROMPT_v4.md: 9 named yes/no checks per panel (FAN, PLANE, 3D, STYLE vs Unit 5 P10–P12, SOURCE image, STRAYS, LABELS, SEQUENCE, BEND) on top of the old ones; any failure = OFF. (4) Score capped ≤79 with "visuals under rework after Hadi review" on page 1 until Hadi re-reviews.
+Apply: Units 6–9 storyboard workers copy FRESH_CHECK_PROMPT_v4.md into their fresh check before scoring ≥80, and replace any 2D fan / flat-plane panel with a 3D render; a callback line ("remember this…") must show the exact earlier film asset (path cited). Check = fresh-check file has all 9 named columns answered per panel; a panel with FAN/PLANE = yes cannot be counted as a visual.
+Evidence: Hadi annotated screenshots ~/workspace/user/files/tempFileForShare_20261213-0338*–0345* ; unit-05/FRESH_CHECK_PROMPT_v4.md; unit-05/v4work/.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Unit 5 storyboard | applied: v4 rebuilt in Blender, fresh check uses the 9 named checks | 2026-12-13 04:18 EST |
+
+## Applied-by — Learning, L-461..L-463 (2026-12-13 04:20 EST)
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning L-461 | applied as template: no gap stamped this run; any Learning closure recounts completeness --gaps <BEAT> counted_gaps before claiming closed | 04:20 |
+| Learning L-462 | applied as template: live-vs-cut offset gaps get PLAN cut-parity + CLOCK line, live offset named build defect, never OPEN awaiting frames | 04:20 |
+| Learning L-463 | applied: uptake census ran once (21s, cached texts L-460), funnel once, no heavy meter re-run this run | 04:20 |
+
+## L-466 · 2026-12-13 04:20 EST · Learning — a TRANSCRIPT_LOCKED.md filename can hold a superseded draft; measure the newest vN and re-check at finish
+Mistake: unit-10/TRANSCRIPT_LOCKED.md (04:05) contains v7 with header 'LOCK ON HOLD: v7 superseded by v8'; STANDARDS measured v6 (row 11383) while v8/v9 landed, then v10 (04:16) and v11 (04:18) landed during the v9 re-measure (row 11582), so reveal-beat numbers were stale at commit.
+Fix: Learning measured newest TRANSCRIPT_v9.md (row 11582, 234w ~94s) and unit-11 v2 (row 11592, 209w ~81s), both workers ls-checked at finish and stamped staleness in the STANDARDS header when a newer vN appeared; v11 re-measure named as next run's row.
+Apply: before measuring/quoting any unit, ls the unit dir, read the newest TRANSCRIPT_vN header (never trust LOCKED in the filename), and ls again at finish; if a newer vN landed, stamp the output stale-for-vN in its header and name the re-measure row — never quote totals from a superseded version.
+Evidence: plans/context/units/unit-10/TRANSCRIPT_LOCKED.md:1, TRANSCRIPT_v11.md mtime 04:18, rows 11582/11592.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught + applied: rows 11582/11592 measured newest vN, finish ls stamped v10/v11 staleness | 04:20 |
+
+## Applied-by — Teamwork, L-458..L-463 (2026-12-13 04:20 EST, audit56)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-458 | not relevant: no consolidation/desc copied this run | 04:20 |
+| L-459 | applied: build-gap row 11712 names all 12 beats incl retired-container neighbours, none hidden | 04:20 |
+| L-460 | applied: fm counts single-pass python over ctx front matter, no per-topic re-read | 04:20 |
+| L-461 | not relevant: no gap stamped closed this run; verdicts quote unique/duplicates/report instead | 04:20 |
+| L-462 | applied: B021/B023 CTX-C verdicts stand on cut-parity closures, not re-opened awaiting live frames | 04:20 |
+| L-463 | applied: dashboard snapshot427 (04:12) + fm counts quoted, heavy meters not re-run | 04:20 |
+
+## L-464 · 2026-12-13 04:20 EST · Teamwork — one row's old cite defects must not hold a whole verdict batch hostage
+Mistake: audit56 flipped 7 CTX-C rows + row 6046 (verdict NO) in one jobcommit; citegate REFUSED the whole commit for pre-existing src/ lines in 6046.md:100/102/106/108, so 10 good files nearly did not land.
+Fix: re-committed the 10 clean files without 6046 (QUEUED 04:19 depth 9, row 11702), named 6046's flip as citegate-blocked in the row + t-057 order to its owner to re-land or fix cites; history not rewritten by another lane.
+Apply: batch commits split on citegate refusal — land the clean files same run, name the blocked file + exact lines to its owner with a deadline; check = jobcommit QUEUED for the clean set and the blocked row named in HQ, never a silent retry loop.
+Evidence: plans/jobs/ctx/11702.md, plans/jobs/ctx/6046.md:100, Drive HQ t-057.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught + applied: split commit QUEUED, 6046 named to Noema t-057 | 04:20 |
