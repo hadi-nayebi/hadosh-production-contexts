@@ -142,7 +142,35 @@
    "t1": 4.0,
    "frame_t": 2.0,
    "moves": "Silent zoom out from ness to the whole token-space tree (global origin, phantom origins of every family, bending leaves); the map slides left and the right of frame opens, empty and dark.",
-   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:10"
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:10",
+   "keepout": [
+    [
+     0.125,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.625,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p01.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 2,
@@ -161,7 +189,60 @@
    "t1": 7.9,
    "frame_t": 5.95,
    "moves": "Right: boat arrow (amber) and ness arrow (teal) placed head to tail; the gold boatness arrow closes the triangle from the shared start. Map: inventions family and the boat leaf glow.",
-   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:11"
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:11",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.875,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.375,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.804,
+     0.202
+    ],
+    [
+     0.496,
+     0.516,
+     0.883,
+     0.625
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p02.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 3,
@@ -178,7 +259,60 @@
    "t1": 11.8,
    "frame_t": 9.85,
    "moves": "Right: the phrase appears word by word, each word with its own short coloured 3D arrow beneath it, laid head to tail.",
-   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:11"
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:11",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.625,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.875,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.834,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p03.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 4,
@@ -195,7 +329,54 @@
    "t1": 15.68,
    "frame_t": 13.74,
    "moves": "Right: the gold total arrow draws from the first tail to the last head; a dotted gold line carries its direction across to the boat leaf on the map, which lights with the inventions family.",
-   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:12"
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:12",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.625,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.827,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p04.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 5,
@@ -212,7 +393,60 @@
    "t1": 19.95,
    "frame_t": 17.81,
    "moves": "Right: three definitions stack (short arrow chains), each summing to its own gold total; map: boat, house, lantern leaves lit in inventions.",
-   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:13"
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:13",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.875,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.625,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.805,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p05.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 6,
@@ -229,7 +463,54 @@
    "t1": 25.6,
    "frame_t": 22.77,
    "moves": "Right: the phrase chain again; its total brightens and the dotted line lands exactly on the boat leaf (the equation); two more definition chains, above and below, send their dotted lines to the lantern and shore leaves: one equation per definition.",
-   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:14"
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:14",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ],
+    [
+     0.625,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.932,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p06.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 7,
@@ -248,7 +529,60 @@
    "t1": 31.63,
    "frame_t": 28.62,
    "moves": "Right: many tiny arrow chains with gold totals flicker at different depths; the map settles, every family a little brighter.",
-   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:15"
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:15",
+   "keepout": [
+    [
+     0.625,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.375,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.25,
+     0.8
+    ],
+    [
+     0.75,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.25,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.289,
+     0.207
+    ],
+    [
+     0.332,
+     0.71,
+     0.711,
+     0.819
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p07.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 8,
@@ -265,7 +599,60 @@
    "t1": 34.53,
    "frame_t": 33.08,
    "moves": "Right: \"travel on\" leaves, \"store\" arrives with a brighter orange arrow; the old total stays as a faint ghost while the new total swings away.",
-   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:16"
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:16",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.875,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.625,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.837,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p08.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 9,
@@ -282,7 +669,60 @@
    "t1": 37.82,
    "frame_t": 36.17,
    "moves": "Right: new total; dotted line lands on the container leaf in inventions, which lights; boat leaf back to dim.",
-   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:17"
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:17",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.875,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.625,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.799,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p09.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 10,
@@ -301,7 +741,48 @@
    "t1": 42.68,
    "frame_t": 40.25,
    "moves": "Right: a longer word chain for the sentence with its total; map: boat (inventions), lake (places), keeper (people), dawn (time) light up across four families.",
-   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:18"
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:18",
+   "keepout": [
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.375,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.316,
+     0.03,
+     0.682,
+     0.139
+    ],
+    [
+     0.496,
+     0.516,
+     0.934,
+     0.688
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p10.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 11,
@@ -318,7 +799,48 @@
    "t1": 44.8,
    "frame_t": 43.74,
    "moves": "Right: the first sentence total dims; the second sentence chain joins below with its own total; map: lantern and shore light.",
-   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:19"
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:19",
+   "keepout": [
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.75,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.316,
+     0.03,
+     0.708,
+     0.139
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p11.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 12,
@@ -335,7 +857,48 @@
    "t1": 48.28,
    "frame_t": 46.54,
    "moves": "Right: sentence totals now laid head to tail as bigger arrows, one long gold total; map: story (ideas), keeper, lantern lit.",
-   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:20"
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:20",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.798,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p12.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 13,
@@ -352,7 +915,54 @@
    "t1": 52.56,
    "frame_t": 50.42,
    "moves": "Camera pulls further back; right: sentence arrows (blue) → paragraph totals (green) → chapter totals (amber) → one thick gold book arrow.",
-   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:21"
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:21",
+   "keepout": [
+    [
+     0.625,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.125,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.5,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.375,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.25,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.441,
+     0.53,
+     0.844,
+     0.765
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p13.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 14,
@@ -371,7 +981,54 @@
    "t1": 61.14,
    "frame_t": 56.85,
    "moves": "Right: a wireframe box of glowing tubes (the context window) holds many small word chains; a teal prompt chain sits inside it.",
-   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:22"
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:22",
+   "keepout": [
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.25,
+     0.8
+    ],
+    [
+     0.875,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.25,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.316,
+     0.03,
+     0.645,
+     0.139
+    ],
+    [
+     0.332,
+     0.738,
+     0.844,
+     0.973
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p14.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 15,
@@ -390,7 +1047,54 @@
    "t1": 66.59,
    "frame_t": 63.87,
    "moves": "Right: one teal piece enters the window; the window total tilts away from its faint ghost; map: story leaf lights.",
-   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:23"
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:23",
+   "keepout": [
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.25,
+     0.8
+    ],
+    [
+     0.875,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.25,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.316,
+     0.03,
+     0.99,
+     0.135
+    ],
+    [
+     0.332,
+     0.738,
+     0.761,
+     0.911
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p15.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 16,
@@ -407,7 +1111,48 @@
    "t1": 69.88,
    "frame_t": 68.23,
    "moves": "Right: the window total alone, its dotted line reaching far across to the map (ideas/story); map dims to the background.",
-   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:24"
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:24",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.818,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p16.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 17,
@@ -424,8 +1169,56 @@
    "t1": 73.37,
    "frame_t": 71.62,
    "moves": "Right: one word arrow (lilac) with two possible continuations, one bright gold, one faint; hold → Unit 12 (attention).",
-   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:25"
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:25",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.875,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.831,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p17.jpg, balloon_boxes masked out (panels_v1.json)"
   }
  ],
- "total_s": 73.4
+ "total_s": 73.4,
+ "keepout_method": "content boxes balloons must not cover, measured by keepouts_v1.py from panels_v1 lettered balloon placement; 0 overlaps with balloon_boxes"
 }

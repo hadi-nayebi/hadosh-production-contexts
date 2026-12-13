@@ -1,0 +1,151 @@
+[
+ {
+  "job_id": "ATOM-B050-1-X-R2",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B050-1-X-R.md",
+   "context/reports/ATOM-B050-1-X-R2.md",
+   "jobs/ctx/12013.md"
+  ],
+  "lines_added": 81,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B050-1-X-R.md": [
+    0,
+    2630
+   ],
+   "ATOM-B050-1-X-R2.md": [
+    0,
+    2630
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B050 camera_turn keys re-timed +3.061395 enqueued 1797189107703 spool!=base, validator delta 0, stills y-span 11->81->114, report ATOM-B050-1-X-R.md",
+  "enqueued_at": 1797189338.7059088
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-141705.json"
+  ],
+  "lines_added": 70,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 30d5898 ledger (5 jobs)",
+  "enqueued_at": 1797189425.3062615
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT76",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/12701.md",
+   "jobs/ctx/18086.md",
+   "jobs/ctx/18708.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "audit76 close 18086 xchk5/6 dispatcher LOG, re-own 12701 dl15:05, L-594",
+  "enqueued_at": 1797189466.90145
+ },
+ {
+  "job_id": "SKEL-U02-CAPTION-KEYS",
+  "author": "ravi",
+  "files": [
+   "context/reports/SKEL-U02-CAPTION-KEYS.md",
+   "context/units/unit-02/REF.md",
+   "jobs/ctx/18388.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "SKEL-U02-CAPTION-KEYS.md": [
+    0,
+    1533
+   ],
+   "REF.md": [
+    7848,
+    11627
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed caption keys 13/13 spool 1797189384411 REF missing_cells 13->0",
+  "enqueued_at": 1797189466.9953392
+ },
+ {
+  "job_id": "STD-B102-3-1",
+  "author": "ravi",
+  "files": [
+   "context/B102.3.md",
+   "jobs/ctx/18628.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B102.3.md": [
+    2989,
+    10607
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "STD-B102-3-1 B102.3 standards targets",
+  "enqueued_at": 1797189468.733801
+ },
+ {
+  "job_id": "SYNC-MERGE-1418",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12219.md",
+   "jobs/ctx/12324.md",
+   "jobs/ctx/12731.md",
+   "jobs/ctx/13158.md",
+   "jobs/ctx/18348.md",
+   "jobs/ctx/18508.md",
+   "jobs/ctx/5363.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1418",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/units/unit-05/v4work/shots_u05_v4.json",
+   "context/units/unit-07/render_v3/log_r10.txt",
+   "context/units/unit-07/render_v3/r11.json",
+   "context/units/unit-07/render_v3/rt10.json",
+   "context/units/unit-10/v2work/render/p10.proj.json",
+   "context/units/unit-11/desc_v1.json",
+   "context/units/unit-11/keepouts_v1.py"
+  ],
+  "lines_added": 1162,
+  "lines_removed": 54,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

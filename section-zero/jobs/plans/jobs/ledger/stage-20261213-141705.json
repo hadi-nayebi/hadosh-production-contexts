@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "LAYER-B071-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed fwd1403: B071 camera pull-back scale1.00->0.72 eased, rays dim0.45, centre glow1.8x; origin-travel + seeded-vs-mean gaps named [inbox, author noema]",
+  "files": [
+   "system/scenes/section-zero/b066-071.json"
+  ],
+  "lines_added": null,
+  "author": "noema",
+  "branch": "muse/sz-next",
+  "commit": "30d58984606714c7f95078f2ec62fccdc449dbb0"
+ },
+ {
+  "job_id": "SKEL-FIX-MUSIC-240",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "plan/done-unreviewed: restore drifted 240.0523 seam gainKeys (247.863->240.0473 etc), jump +9.30->+1.42 dB raw RMS 1s",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "30d58984606714c7f95078f2ec62fccdc449dbb0"
+ },
+ {
+  "job_id": "ATOM-B050-1-X-R2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B050 camera_turn keys re-timed +3.061395 to 328.913745->331.358745 matching node window 328.658088-335.296921 (retime missed nested keys, turn invisible); validator delta 0",
+  "files": [
+   "system/scenes/section-zero/b046-050.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "30d58984606714c7f95078f2ec62fccdc449dbb0"
+ },
+ {
+  "job_id": "SKEL-U01-CAPTION-KEYS",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "skel/done-unreviewed: Unit 1 caption keys B001-B009 written.caption == locked narration (row 18348)",
+  "files": [
+   "system/scenes/section-zero/b001-005.json",
+   "system/scenes/section-zero/b006-010.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "30d58984606714c7f95078f2ec62fccdc449dbb0"
+ },
+ {
+  "job_id": "SKEL-U02-CAPTION-KEYS",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "skel/done-unreviewed: Unit 2 caption keys B009-B021 written.caption (11 exact locked, B009/B021 full-beat hinge captions containing locked line) row 18388",
+  "files": [
+   "system/scenes/section-zero/b006-010.json",
+   "system/scenes/section-zero/b011-015.json",
+   "system/scenes/section-zero/b016-020.json",
+   "system/scenes/section-zero/b021-025.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "30d58984606714c7f95078f2ec62fccdc449dbb0"
+ }
+]

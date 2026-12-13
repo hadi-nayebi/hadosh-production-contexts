@@ -729,3 +729,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - Fix check (audit74, due 14:00): dl13:30 batch expired unflipped NOT EFFECTIVE (proof) / EFFECTIVE (gate+flag), re-closed audit75.
 - Check: 18039 claimed by 14:15 EST + staggered batch proofed by dls 14:10-15:25; 18308 verdict.
 - Correction 13:50 audit75: row18039 flipped done 13:47 by PIPE-ROWS-1343 (SKEL-U rows 18348/18388 + ASSET rows 18428/18468 minted) — dash-flag-1344-2 closed by Context, credited; audit75 supersede 16484→18039 stands, check now dashboard unit_pipeline shows SKEL-U/ASSET rows by 14:15.
+
+## Audit 76 — 2026-12-13 14:17 EST
+🔨 output: row18708 TEAMWORK-AUDIT76 (row18086 closed: fresh xchk 5/6 in dispatcher/LOG.md collector format, was 06:48 age401m; row12701 dl13:50 expired re-owned ravi dl15:05; expired gate REFUSED 2 -> PASS).
+- Handoffs closed: dash-flag-1244-2 terminal 18086 (own lane, claim-by13:45 missed) + 12701 expired. Open: 3291 revert decision (n-861, owner ravi), staggered proof dls 14:30-15:25, dash-flag-1344-1 check14:44.
+- Noema (Drive HQ fresh 1249 n-862): local done-ish 4/30m 14/60m 32/3h 86/today (local-lag), eff-yes10/14, json_writes credited 3290, takeover on. Credit n-858 storage freed 0.252GB, n-861 revert caught. Garbage: GH7/5 over n-858 named in t-msg.
+- BRIEF 39670->39670 B. L-594 taught, applied L-591..L-593, stamp L-594.
+- Fix check (audit75, due 14:15): 18039 done13:47 EFFECTIVE; staggered batch not yet due, gate PASS 14:16.
+- Check: snapshot xchk age<45m + 12701 proofed by 15:05 EST; 18708 verdict.

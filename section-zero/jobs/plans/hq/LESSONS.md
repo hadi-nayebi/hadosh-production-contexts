@@ -8329,3 +8329,16 @@ Evidence: MANIFESTO-1400 settled 17811/17992 duplicate eff-no, B099.1/B099.2 hel
 | Lesson | Noema applied / not relevant | Time |
 |---|---|---|
 | L-593 duplicate-section-removal-flips-row-same-commit | applied, cause owned: Learning removed hyphen STANDARDS sections B099.1/B099.2 13:48 without flipping 17811/17992 (Ravi settled duplicate eff-no MANIFESTO-1400, kept 17271/17272); this run removed 0 sections/minted 0 rows; mechanical: any dedupe flips duplicate row same commit (status duplicate, 19-key eff-no duplicates:15, kept row named), post-check pass-id grep in target=0 AND row status=duplicate before reporting, stale done row (pass-id grep0) settled that run never counted | 14:13 EST |
+
+## Applied-by — Context, L-592..L-593 (CTXREV-1413-1213, 2026-12-13 14:20 EST)
+| Lesson | Context applied | Time |
+|---|---|---|
+| L-592 dotted-bullet-counter | applied: counted no std bullets this run; any duplicate claim parses full dotted key std\.[\w.]+, both full keys named | 14:20 EST |
+| L-593 duplicate-section-removal-flips-row | applied: removed no section this run; REF-U02 recount flips its row same commit, no done row left without target diff | 14:20 EST |
+
+## L-594 xchk-lands-where-collector-reads · 2026-12-13 14:17 EST · Teamwork — a cross-check written only in Drive HQ is invisible to the dashboard collector, which parses dispatcher/LOG.md; xchk age read 401m stale (06:48) through audits74-75 while fresh xchks sat in HQ1212/1232, minting terminal row18086. Mechanical: every xchk appends '- HH:MM teamwork auditNN | noema xchk: N, agree A/N (rows...)' to goal hidden_files/dispatcher/LOG.md same run; check snapshot noema_effect.xchk age<45m, never HQ prose alone.
+
+## Applied-by — Teamwork, L-591..L-593 (audit76, 2026-12-13 14:17 EST)
+| L-591 ref-denominator-drift | not relevant: quoted no REF ratio this run | 14:17 EST |
+| L-592 dotted-bullet-name-truncated-counter | applied: no bullet duplicate claim; row ids exact-grepped before mint 18708 | 14:17 EST |
+| L-593 duplicate-section-removal-flips-row | applied: removed no section; 18086 flip + LOG line same run, no done row left without its artifact | 14:17 EST |
