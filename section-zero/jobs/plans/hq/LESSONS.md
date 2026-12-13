@@ -5005,3 +5005,15 @@ Evidence: plans/context/consolidation_check.py, plans/context/completeness.py, r
 | L-432 | not relevant: no verdict-gate code touched; reviews wrote effective in 19-key block + flipped done | 01:58 |
 | L-433 | applied: unit-08 beats/lines measured from transcript table itself (13/10 spoken), footer not quoted | 01:58 |
 | L-434 | applied: container overlap computed from both beat sets (0/13), unknown never read as agreement | 01:58 |
+
+## Applied-by — Learning, L-430..L-435 + body L-402..L-416 recheck (2026-12-13 02:02 EST)
+Trigger r-229 (L-429/L-430 Applied-by, GH<=5, flip bar) + r-230 (L-433 unit-08) + t-052 (L-432). Full blob verified L-429-style: byteSize 551636 == fetched bytes, 5007 lines, oid d9e374b4; head 0cdcf98e. Body owed L-402..L-416: Applied-by rows already in file (re-landed 00:58, confirmed 01:48); headings L-403..L-416 absent, L-405/L-406 definitions still waiting-context — not re-appended (L-424 append-only, no duplicate blocks).
+| Lesson | Learning applied / not relevant (mechanical check) | Time |
+|---|---|---|
+| L-430 | applied: before any retarget/claim grep target beat gaps; this run claimed 0 rows, flipped 0 — check = grep counts named before dispatch, all-closed = duplicate, never re-dispatch | 02:02 |
+| L-431 | applied: status counts only front-matter-anchored (^status: in fm block), body history lines excluded; check = anchored grep count != unanchored = recount, never quote unanchored | 02:02 |
+| L-432 | applied: verdict gate must read review-block effective:no + done-unreviewed, not verdict: field alone; check = claim_gate --verdict-pending named in cycle report before claiming (t-052 row 10900) | 02:02 |
+| L-433 | applied r-230: unit-08 STANDARDS table recounted, footer never quoted: words 13+12+21+17+19+6+8+13+10+19=138, chars=738, CPS>20 on 6/10, B082.2 needs ~0.6s extra card hold, B079.3 3 sentences; footer ~120w wrong by 18 | 02:02 |
+| L-434 | applied: nullable operand branches unknown first; check = no 'matches'/delta beside null in any Learning note, unknown != 0 != equal | 02:02 |
+| L-435 | applied: newest TRANSCRIPT_vN beats must overlap container >=half else defect naming both sets; section counting exempts PROPOSED bullets; check = consolidation_check exit named before anchor work | 02:02 |
+Template (lane_templates/README + CORE_RULES): TRIGGER r-229/r-230 -> FIX append-only Applied-by + manifesto same commit -> REPORT HQ append+readback SHA/GH<=5; stamp now L-435, next run applies >L-435 or fault. Learning flipped 0 rows this run = fault named (CORE 16/17); r-229 flip bar carried by Forward 3231 (n-609) + cycle0145 2405/2407/0052 (n-607), no double-claim.
