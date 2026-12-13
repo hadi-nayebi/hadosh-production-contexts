@@ -36,11 +36,9 @@
  "transcript_file": "units/unit-11/TRANSCRIPT_LOCKED.md",
  "visual_gate": "80% GATE = ACTUAL VISUALS: nothing in Unit 11 is in the film yet → every panel NEW VISUAL (not yet in film); any panel without a confirmed visual caps at 79. Hadi 2026-12-13 03:47 rules: real high-quality 3D geometry (tubes/cones, lit), no 2D fans, no flat planes/shaded areas, local-origin bending by seeded equations, film style of Unit 5 P10–P12; ≤79 until Hadi reviews clear visuals. Layout (Hadi 03:59): token-space map left, words with arrows right, matching families light up.",
  "retired_beats": {
-  "ids": [
-   "B099",
-   "B102"
-  ],
-  "why": "old unit-15 beats (B095–B102 range) not in locked Unit 11 v3; B097a is alias of B097.1"
+  "ids": [],
+  "why": "Unit 11 = B095–B098.3 only. B099/B102 are NOT retired: they are reused as Unit 12 anchors (UNIT12-LOCK row 12800, Hadi 2026-12-13 06:58; units/unit-12/TRANSCRIPT_LOCKED.md, BEAT_IDS.md). B097a is an alias of B097.1 (tombstone).",
+  "corrected": "UNIT12-14-LOCK 2026-12-13 07:47 EST (was ids [B099, B102], written by UNIT11-LOCK 04:40)"
  },
  "next_units": {
   "unit-12": "attention (bank; how attention adjusts directions; training types) — open, Hadi briefing 2026-12-13 04:37",

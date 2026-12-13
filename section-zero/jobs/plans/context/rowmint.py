@@ -7,11 +7,11 @@ O_EXCL, readback-verify own id. Usage:
 Prints the row number. Exit 6 if readback id != requested (overwrite race)."""
 import os, sys, glob, re, datetime
 from zoneinfo import ZoneInfo
-OWNER_OFFSET = {"ravi": 0, "noema": 5}  # TLDR-1607: both lanes minted max+10 -> rows 7553/7563 overwritten
+OWNER_OFFSET = {"ravi": 0, "noema": 13}  # TLDR-1607 + CTXREV-0743-1213: max+10/15 runway overwritten at current mint rate (row 13292 minted 07:45, TEAMWORK-AUDIT63 by 07:47); runway 40 + spread offsets
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 
-def mint(id_, fam, beat, owner, status="claimed", d=None, buffer=10):
+def mint(id_, fam, beat, owner, status="claimed", d=None, buffer=40):
     # L-441: point-beat dot in job id (STD-B068.1) refused by jobcommit ID gate
     # after work done; refuse at mint, hyphenate point, beat id stays in source.
     if not re.fullmatch(r"[A-Z0-9][A-Z0-9-]*", id_):
@@ -55,7 +55,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if not a or a[0] in ("--help", "-h") or len(a) < 4:
         print(__doc__); sys.exit(0 if a and a[0] in ("--help", "-h") else 2)
-    d = None; buffer = 10
+    d = None; buffer = 40
     if "--dir" in a: i = a.index("--dir"); d = a[i+1]; del a[i:i+2]
     if "--buffer" in a: i = a.index("--buffer"); buffer = int(a[i+1]); del a[i:i+2]
     print(mint(a[0], a[1], a[2], a[3], a[4] if len(a) > 4 else "claimed", d, buffer))

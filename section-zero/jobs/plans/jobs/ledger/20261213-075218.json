@@ -1,0 +1,253 @@
+[
+ {
+  "job_id": "UPDF-MATCH-U11V1",
+  "author": "ravi",
+  "files": [
+   "context/B095.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B095.md": [
+    113593,
+    113870
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0743 review/fix",
+  "enqueued_at": 1797166116.1349392
+ },
+ {
+  "job_id": "PIPELINE-V2",
+  "author": "ravi",
+  "files": [
+   "context/B001.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B001.md": [
+    43490,
+    43490
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REV-0743 review/fix",
+  "enqueued_at": 1797166123.2343545
+ },
+ {
+  "job_id": "TLDR-0740",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13339.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "7731 done 6871/6872/8364 review-failed needs-target 8->4",
+  "enqueued_at": 1797166139.7138288
+ },
+ {
+  "job_id": "CTXREV-0743-1213-REV",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTXREV-0743-1213-REV.md",
+   "jobs/ctx/13329.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTXREV-0743-1213-REV.md": [
+    0,
+    780
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review 3266 yes, 9221 no redo12701, 12254 no redo12711, 13292 yes",
+  "enqueued_at": 1797166142.947418
+ },
+ {
+  "job_id": "REF-U01",
+  "author": "ravi",
+  "files": [
+   "context/B009.md",
+   "context/reports/REF-U01.md",
+   "context/units/unit-01/REF.md",
+   "jobs/ctx/12978.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B009.md": [
+    31663,
+    31665
+   ],
+   "REF-U01.md": [
+    0,
+    957
+   ],
+   "REF.md": [
+    0,
+    6051
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "REF-U01 Unit 1 REF.md 9 rows 125w missing 9/72 mismatch 1 (B007 placeholder) B009 apostrophe fixed",
+  "enqueued_at": 1797166237.5494878
+ },
+ {
+  "job_id": "CTX-GAP-0743-B",
+  "author": "ravi",
+  "files": [
+   "context/B095.3.md",
+   "context/B095.4.md",
+   "context/B095.5.md",
+   "context/B096.1.md",
+   "context/B097.2.md",
+   "context/B097.3.md",
+   "context/B098.3.md",
+   "context/B098.md",
+   "context/B099.1.md",
+   "context/B099.md",
+   "context/B100.1.md",
+   "context/B101.1.md",
+   "context/B102.3.md",
+   "context/B102.md",
+   "context/reports/CTX-GAP-0743-B.md",
+   "jobs/ctx/13376.md"
+  ],
+  "lines_added": 102,
+  "lines_removed": 51,
+  "beat_bytes": {
+   "B095.3.md": [
+    1719,
+    2514
+   ],
+   "B095.4.md": [
+    1770,
+    2565
+   ],
+   "B095.5.md": [
+    1791,
+    2586
+   ],
+   "B096.1.md": [
+    1677,
+    2472
+   ],
+   "B097.2.md": [
+    1702,
+    2497
+   ],
+   "B097.3.md": [
+    1733,
+    2528
+   ],
+   "B098.3.md": [
+    1718,
+    2513
+   ],
+   "B098.md": [
+    1861,
+    2656
+   ],
+   "B099.1.md": [
+    1549,
+    2930
+   ],
+   "B099.md": [
+    79541,
+    80780
+   ],
+   "B100.1.md": [
+    1596,
+    3017
+   ],
+   "B101.1.md": [
+    4888,
+    7446
+   ],
+   "B102.3.md": [
+    1582,
+    2989
+   ],
+   "B102.md": [
+    87707,
+    89970
+   ],
+   "CTX-GAP-0743-B.md": [
+    0,
+    839
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "re-anchor 45 stale pre-lock gap lines B095.3-B102.3 to locked U11/U12 transcripts, 0 closed build-owed rows 11822/12810",
+  "enqueued_at": 1797166245.6435502
+ },
+ {
+  "job_id": "SYNC-MERGE-0751",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12761.md",
+   "jobs/ctx/3277.md",
+   "jobs/ctx/9946.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0752",
+  "author": "ravi",
+  "files": [
+   "context/BEAT_IDS.md",
+   "context/CTX_RUN.md",
+   "context/rowmint.py",
+   "context/units/unit-05/v4work/overlay_spec_u05_v4.json",
+   "context/units/unit-05/v4work/overlay_u05_v4.py",
+   "context/units/unit-05/v4work/proj_check2.py",
+   "context/units/unit-05/v4work/shots_u05_v4.json",
+   "context/units/unit-11/unit-11.json",
+   "context/units/unit-12/v1work/render/p03.proj.json",
+   "context/units/unit-14/review-v1-reviews.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 689,
+  "lines_removed": 481,
+  "beat_bytes": {
+   "BEAT_IDS.md": [
+    2142,
+    2606
+   ],
+   "CTX_RUN.md": [
+    22646,
+    23226
+   ],
+   "review-v1-reviews.md": [
+    889,
+    889
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]

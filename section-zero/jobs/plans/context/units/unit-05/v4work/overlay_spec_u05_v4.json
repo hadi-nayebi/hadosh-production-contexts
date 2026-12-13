@@ -1,19 +1,156 @@
 {
- "6": {"hand": [{"key": "axis-speed", "text": "speed", "size": 34, "dx": 14, "dy": 10}]},
- "8": {"all_tags": {"size": 19}},
- "9": {"all_tags": {"size": 16, "alpha": 0.75},
-       "hand": [{"key": "axis-size", "text": "size", "size": 32, "dx": -20, "dy": 6},
-                {"key": "axis-history", "text": "history", "size": 32, "dx": 6, "dy": -40},
-                {"key": "axis-speed", "text": "speed", "size": 32, "dx": 12, "dy": 0}]},
- "17": {"hand": [{"key": "local_origin", "text": "local origin", "size": 30, "dx": -150, "dy": 30}]},
- "19": {"all_tags": {"size": 19}},
- "22": {"tags": [{"key": "average", "text": "boatness", "size": 26, "glow": true, "dx": 14, "dy": -26}]},
- "23": {"tags": [{"key": "average", "text": "boatness", "size": 26, "glow": true, "dx": 14, "dy": -26}],
-        "hand": [{"key": "average", "text": "a made-up word", "size": 30, "dx": 20, "dy": -90}]},
- "24": {"tags": [{"key": "average", "text": "boat · ness", "size": 26, "glow": true, "dx": 14, "dy": -26}],
-        "hand": [{"key": "average", "text": "kind·ness", "size": 34, "dx": -60, "dy": -170},
-                 {"key": "average", "text": "dark·ness", "size": 34, "dx": -40, "dy": 110}]},
- "25": {"all_tags": {"size": 16, "alpha": 0.8},
-        "tags": [{"key": "average", "text": "boatness", "size": 28, "glow": true, "dx": 14, "dy": -30}]},
- "27": {"all_tags": {"size": 17}}
+ "6": {
+  "hand": [
+   {
+    "key": "axis-speed",
+    "text": "speed",
+    "size": 34,
+    "dx": 14,
+    "dy": 10
+   }
+  ]
+ },
+ "8": {
+  "all_tags": {
+   "size": 19
+  }
+ },
+ "9": {
+  "all_tags": {
+   "size": 16,
+   "alpha": 0.75
+  },
+  "hand": [
+   {
+    "key": "axis-size",
+    "text": "size",
+    "size": 32,
+    "dx": -20,
+    "dy": 6
+   },
+   {
+    "key": "axis-history",
+    "text": "history",
+    "size": 32,
+    "dx": 6,
+    "dy": -40
+   },
+   {
+    "key": "axis-speed",
+    "text": "speed",
+    "size": 32,
+    "dx": 12,
+    "dy": 0
+   }
+  ]
+ },
+ "17": {
+  "hand": [
+   {
+    "key": "local_origin",
+    "text": "local origin",
+    "size": 30,
+    "dx": -150,
+    "dy": 30
+   }
+  ]
+ },
+ "19": {
+  "all_tags": {
+   "size": 19
+  }
+ },
+ "22": {
+  "tags": [
+   {
+    "key": "average",
+    "text": "boatness",
+    "size": 26,
+    "glow": true,
+    "dx": 12,
+    "dy": -10
+   }
+  ]
+ },
+ "23": {
+  "tags": [
+   {
+    "key": "average",
+    "text": "boatness",
+    "size": 26,
+    "glow": true,
+    "dx": 12,
+    "dy": -10
+   }
+  ],
+  "hand": [
+   {
+    "key": "average",
+    "text": "a made-up word",
+    "size": 30,
+    "dx": 20,
+    "dy": -90
+   }
+  ]
+ },
+ "24": {
+  "tags": [
+   {
+    "key": "average",
+    "text": "boat \u00b7 ness",
+    "size": 26,
+    "glow": true,
+    "dx": 12,
+    "dy": -10
+   }
+  ],
+  "hand": [
+   {
+    "key": "average",
+    "text": "kind\u00b7ness",
+    "size": 34,
+    "dx": -60,
+    "dy": -170
+   },
+   {
+    "key": "average",
+    "text": "dark\u00b7ness",
+    "size": 34,
+    "dx": -40,
+    "dy": 110
+   }
+  ]
+ },
+ "25": {
+  "all_tags": {
+   "size": 16,
+   "alpha": 0.8
+  },
+  "tags": [
+   {
+    "key": "average",
+    "text": "boatness",
+    "size": 28,
+    "glow": true,
+    "dx": 12,
+    "dy": -10
+   }
+  ]
+ },
+ "27": {
+  "all_tags": {
+   "size": 17
+  }
+ },
+ "7": {
+  "hand": [
+   {
+    "key": "axis-speed",
+    "text": "speed",
+    "size": 34,
+    "dx": 14,
+    "dy": 10
+   }
+  ]
+ }
 }
