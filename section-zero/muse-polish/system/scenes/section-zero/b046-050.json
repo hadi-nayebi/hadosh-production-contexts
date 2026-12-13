@@ -1,7 +1,9 @@
 {
  "_readme": [
   "b046-050: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
-  "TX-U05-LOCK (row 9946, 2026-12-13): Unit 5 LOCKED transcript (Hadi 2026-12-12 22:25, plans/context/units/unit-05/TRANSCRIPT_LOCKED.md) applied to this fragment: locked wording, Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made, beats retimed; everything after B056 shifted +51.14879 s (time_insert.py at 380.600026)."
+  "TX-U05-LOCK (row 9946, 2026-12-13): Unit 5 LOCKED transcript (Hadi 2026-12-12 22:25, plans/context/units/unit-05/TRANSCRIPT_LOCKED.md) applied to this fragment: locked wording, Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made, beats retimed; everything after B056 shifted +51.14879 s (time_insert.py at 380.600026).",
+  "UPDF-APPLY-U04-B046 (row 11181, 2026-12-13): stamped P16 picture - home houseboat held on tray, three teal axes (size/history/speed, row 11171 B045 tips) meeting at right angles at its corner (800,645) staggered in on 'purpose a direction', bracket opens fourth slot '[ size, history, speed, ? ]' orange '?' on 'fourth number' (coords_ink_q.png over held b045-coords); local window 304.163-307.650 = screen 311.896-315.383, nodes fade at beat end.",
+  "UPDF-APPLY-U04-B047 (row 11191, 2026-12-13): B047 skeleton caption removed, stamped P17 picture - home houseboat + three teal axes + right-angle marks held from B046 at corner (800,645), bracket back to [ size, history, speed ] (held b045-coords), three dashed orange trial arrows lean between the axes on 'Where could its arrow go?' and fade on 'perpendicular to all three'; local window 307.650-313.224 = screen 315.383-320.957."
  ],
  "beats": [
   {
@@ -30,15 +32,43 @@
      {
       "layer": "b045-coords",
       "why": "LAYER-B046-1: B045's tray-ink bracket [ size, history, speed ] continues unbroken through B046 at opacity 1 (ending.py:131-133 vis; b045-coords node ends 303.06823 = B046 end); the fourth-slot slide on the heard 'fourth' is LAYER-B046-2 (main asset), not this layer."
+     },
+     {
+      "layer": "b046-houseboat",
+      "why": "UPDF-APPLY-U04-B046 P16: home houseboat held on tray at B044/B045 position"
+     },
+     {
+      "layer": "b046-corner-glow",
+      "why": "P16 orange corner glow on 'fourth number'"
+     },
+     {
+      "layer": "b046-axis-size",
+      "why": "P16 teal size axis from houseboat corner"
+     },
+     {
+      "layer": "b046-axis-history",
+      "why": "P16 teal history axis from same corner"
+     },
+     {
+      "layer": "b046-axis-speed",
+      "why": "P16 teal speed axis up from same corner"
+     },
+     {
+      "layer": "b046-right-angles",
+      "why": "P16 right-angle marks at the corner"
+     },
+     {
+      "layer": "b046-coords-q",
+      "why": "P16 bracket opens fourth slot '[ size, history, speed, ? ]', orange '?', on 'fourth number'"
      }
     ]
    },
    "skeleton": {
-    "job": "SKEL-B046",
-    "context": "plans/context/B046.md",
+    "job": "UPDF-APPLY-U04-B046 row 11181",
+    "context": "plans/context/units/unit-04 panels_v5 p16 (Hadi stamp 2026-12-13 02:46 v4, art unchanged v5) + desc_v5.json",
     "plan_ready": "yes",
-    "maturity": "layer1-space",
-    "next": "LAYER-B046-2..5 (main asset: fourth slot + rust '?' on heard 'fourth'; camera stays fixed; no pulse on '?'; pace check)"
+    "maturity": "apply-picture",
+    "next": "VERIFY by a different worker vs P16; B047 trial arrows row 11191"
    }
   },
   {
@@ -54,36 +84,63 @@
     "layers": [
      {
       "layer": "b036-world",
-      "why": "LAYER-B047-1 (ARC-4): background/space = the shared B036-B045 3D room + tray held unchanged from B046 into B048; camera still, no move (B047.md PROPOSED '295.5-298.5 static ... camera still' + 'no camera move; B048 turn starts after 301.0', cut@295.0-298.37 pixel-identical held frame across the B046/B047 edge; b046-050.style.md rule 1 camera fixed, flower held; B048.md entry.py:85-87 first frame = B047's settled tabletop). skel-black-b046-050 removed (it only covered B047 after LAYER-B048-1's split), closing the B047>B048 black-to-map cut."
+      "why": "shared B036-B045 room + tray held unchanged, camera still (kept)"
      },
      {
       "layer": "b039-map-halo",
-      "why": "LAYER-B047-1: cream ray halos of the settled map held under the ink, same shared space as B046/B048 (ending.py:88,130 identity hand-off; b036-040.json node, time to 1e9)."
+      "why": "cream ray halos held under the ink (kept)"
      },
      {
       "layer": "b039-map",
-      "why": "LAYER-B047-1: settled 13-ray flower, houseboat+cutter selection held (B047.md PROPOSED 'flower, houseboat+cutter green, others dimmed', cut@295.5-298.5); 13 arrows kept (13-arrow rule); no boat pictures. Bracket [ size, history, speed, ? ] (b045-coords ends at B046 end) and the corner() axis strokes on 'perpendicular' (ending.py:94-113) are main-asset layers LAYER-B047-2+, not this background."
+      "why": "settled 13-ray flower held, houseboat+cutter selection (kept)"
      },
      {
       "layer": "b045-coords",
-      "why": "LAYER-B047-2: coordinate bracket held through B047 (node in b040-045.json, end moved from B046 end to B047 end with the cut's exit fade; ending.py:41-71,130-132 vis until entry_start-.13; cut keeps it to ~300.87, B047.md C-PASS). The '?' slot is LAYER-B046-2 (not built yet), so it reads [ size, history, speed ] here."
+      "why": "UPDF-APPLY-U04-B047 P17: bracket back to '[ size, history, speed ]' - the held b045-coords ink (node in b040-045.json, runs to B047 end 313.224) shows through again once B046's '[ ..., ? ]' overlay fades at the beat edge; no fourth slot exists in this room"
+     },
+     {
+      "layer": "b047-houseboat",
+      "why": "P17 home houseboat held at its B046 corner pose"
+     },
+     {
+      "layer": "b047-axis-size",
+      "why": "P17 size axis held from B046"
+     },
+     {
+      "layer": "b047-axis-history",
+      "why": "P17 history axis held from B046"
+     },
+     {
+      "layer": "b047-axis-speed",
+      "why": "P17 speed axis held from B046"
+     },
+     {
+      "layer": "b047-right-angles",
+      "why": "P17 right-angle marks at the corner, held from B046"
+     },
+     {
+      "layer": "b047-trial-1",
+      "why": "P17 dashed orange trial arrow between size and history, fades on 'perpendicular to all three'"
+     },
+     {
+      "layer": "b047-trial-2",
+      "why": "P17 dashed orange trial arrow between history and speed, fades on 'perpendicular to all three'"
+     },
+     {
+      "layer": "b047-trial-3",
+      "why": "P17 dashed orange trial arrow across the tray, fades on 'perpendicular to all three'"
      },
      {
       "layer": "b047-corner",
-      "why": "LAYER-B047-2: three muted-green axis strokes + two right-angle marks drawn from the common origin on 'perpendicular', faded out before B048 (ending.py:94-113)"
-     },
-     {
-      "layer": "skel-cap-b047",
-      "why": "skeleton caption card (placeholder, now over the shared space)"
+      "why": "existing space3d corner strokes + right-angle marks drawn on 'perpendicular' (kept, ending.py:94-113)"
      }
     ]
    },
-   "skeleton": {
-    "job": "SKEL-B047",
-    "context": "plans/context/B047.md",
-    "plan_ready": "yes",
-    "maturity": "layer1-space",
-    "next": "LAYER-B047-2..5 (main assets: bracket [ size, history, speed, ? ] held from B046 + corner() axis strokes/right-angle marks on 'perpendicular' ending.py:94-113, both fading on one entry_start envelope; camera stays still; pace check)"
+   "built": {
+    "job": "UPDF-APPLY-U04-B047 row 11191",
+    "source": "plans/context/units/unit-04 panels_v5 p17 (Hadi stamp 2026-12-13 02:46 v4, art unchanged v5) + desc_v5.json",
+    "maturity": "apply-picture",
+    "next": "VERIFY by a different worker vs P17"
    }
   },
   {
@@ -735,6 +792,749 @@
     "why": "ATOM-B050-1-X-R row 12023: B050 arrow bundle on the void (B050.md visual.cut_sequence cut@317.3-320.3: 13 coloured arrows from one glowing junction, NO name tags, bundle turns about fixed junction, arrows swing up/down; render.py:91-101,174-177). Reuses space b052 (same 13 tip points + o052 junction + identity colours as b052-fan prims, copied without its B052 pulse tracks) so the fan is continuous into B051/B052; o052 samples its first key [0,0,0] until the B052 recede, so the junction is fixed through B050. Node window retimed +2.27735 with TX-B019-PROPERTY (325.596693-332.194068, same window as b050-void); ARC-5"
    },
    {
+    "id": "b046-houseboat",
+    "type": "image",
+    "asset": "b044-houseboat-home",
+    "box": [
+     610,
+     505,
+     230,
+     153
+    ],
+    "time": [
+     304.162734,
+     307.650047
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       304.162734,
+       0
+      ],
+      [
+       304.562734,
+       1,
+       "smoothstep"
+      ],
+      [
+       307.35004699999996,
+       1
+      ],
+      [
+       307.650047,
+       0,
+       "smoothstep"
+      ]
+     ],
+     "x": [
+      [
+       304.162734,
+       568
+      ],
+      [
+       307.650047,
+       568
+      ]
+     ],
+     "y": [
+      [
+       304.162734,
+       516
+      ],
+      [
+       307.650047,
+       516
+      ]
+     ],
+     "scale": [
+      [
+       304.162734,
+       1.22
+      ],
+      [
+       307.650047,
+       1.22
+      ]
+     ]
+    },
+    "why": "UPDF-APPLY-U04-B046 row 11181, P16: home houseboat held on the tray at its B044/B045 tray position (row 11171 start x568/y516/scale1.07, asset b044-houseboat-home from b040-045) so the three axes meet at its corner; fades in as B045's lifted boat fades out, out at beat end (B047 held flower)."
+   },
+   {
+    "id": "b046-corner-glow",
+    "type": "path",
+    "time": [
+     304.162734,
+     307.650047
+    ],
+    "path": {
+     "d": "M 690 645 a 110 42 0 1 0 220 0 a 110 42 0 1 0 -220 0",
+     "strokes": [],
+     "fill": {
+      "color": "rgba(255,140,40,0.30)"
+     }
+    },
+    "tracks": {
+     "opacity": [
+      [
+       304.162734,
+       0
+      ],
+      [
+       306.612734,
+       0
+      ],
+      [
+       307.062734,
+       1,
+       "smoothstep"
+      ],
+      [
+       307.35004699999996,
+       0.85
+      ],
+      [
+       307.650047,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "UPDF-APPLY-U04-B046 row 11181, P16: warm glow blooms at the houseboat corner on 'fourth number', same orange as the bracket '?', marking where the missing fourth direction would go."
+   },
+   {
+    "id": "b046-axis-size",
+    "type": "path",
+    "time": [
+     304.162734,
+     307.650047
+    ],
+    "path": {
+     "d": "M 800 645 L 1085 655 M 1085 655 L 1056 640 M 1085 655 L 1056 670",
+     "strokes": [
+      {
+       "color": "#0e7a6d",
+       "width": 9,
+       "opacity": 0.95
+      },
+      {
+       "color": "#bfe3dd",
+       "width": 1.8,
+       "opacity": 0.9
+      }
+     ],
+     "fill": null
+    },
+    "tracks": {
+     "opacity": [
+      [
+       304.162734,
+       0
+      ],
+      [
+       304.662734,
+       0
+      ],
+      [
+       305.112734,
+       1,
+       "smoothstep"
+      ],
+      [
+       307.35004699999996,
+       1
+      ],
+      [
+       307.650047,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "UPDF-APPLY-U04-B046 row 11181, stamped P16: size axis from the common houseboat corner (800,645) to row 11171's B045 size tip (1005,652), first of the three teal right-angle axes, in on 'purpose a direction' (onsets estimated from the 3.354 s Ravi take proportions)."
+   },
+   {
+    "id": "b046-axis-history",
+    "type": "path",
+    "time": [
+     304.162734,
+     307.650047
+    ],
+    "path": {
+     "d": "M 800 645 L 962 468 M 962 468 L 928 474 M 962 468 L 946 502",
+     "strokes": [
+      {
+       "color": "#0e7a6d",
+       "width": 9,
+       "opacity": 0.95
+      },
+      {
+       "color": "#bfe3dd",
+       "width": 1.8,
+       "opacity": 0.9
+      }
+     ],
+     "fill": null
+    },
+    "tracks": {
+     "opacity": [
+      [
+       304.162734,
+       0
+      ],
+      [
+       304.812734,
+       0
+      ],
+      [
+       305.26273399999997,
+       1,
+       "smoothstep"
+      ],
+      [
+       307.35004699999996,
+       1
+      ],
+      [
+       307.650047,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "UPDF-APPLY-U04-B046 row 11181, P16: history axis from the same corner (800,645) to row 11171's B045 history tip (908,502), second teal axis, staggered in."
+   },
+   {
+    "id": "b046-axis-speed",
+    "type": "path",
+    "time": [
+     304.162734,
+     307.650047
+    ],
+    "path": {
+     "d": "M 800 645 L 800 398 M 800 398 L 785 428 M 800 398 L 815 428",
+     "strokes": [
+      {
+       "color": "#0e7a6d",
+       "width": 9,
+       "opacity": 0.95
+      },
+      {
+       "color": "#bfe3dd",
+       "width": 1.8,
+       "opacity": 0.9
+      }
+     ],
+     "fill": null
+    },
+    "tracks": {
+     "opacity": [
+      [
+       304.162734,
+       0
+      ],
+      [
+       304.962734,
+       0
+      ],
+      [
+       305.412734,
+       1,
+       "smoothstep"
+      ],
+      [
+       307.35004699999996,
+       1
+      ],
+      [
+       307.650047,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "UPDF-APPLY-U04-B046 row 11181, P16: speed axis straight up from the same corner (800,645) to row 11171's B045 speed tip (800,432), third teal axis; no fourth direction exists in the room, which B047 then tests."
+   },
+   {
+    "id": "b046-right-angles",
+    "type": "path",
+    "time": [
+     304.162734,
+     307.650047
+    ],
+    "path": {
+     "d": "M 800 613 L 832 614 L 832 646 M 819 620 L 819 588 L 800 588",
+     "strokes": [
+      {
+       "color": "#5e8d87",
+       "width": 3,
+       "opacity": 0.95
+      }
+     ],
+     "fill": null
+    },
+    "tracks": {
+     "opacity": [
+      [
+       304.162734,
+       0
+      ],
+      [
+       305.362734,
+       0
+      ],
+      [
+       305.862734,
+       1,
+       "smoothstep"
+      ],
+      [
+       307.35004699999996,
+       1
+      ],
+      [
+       307.650047,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "UPDF-APPLY-U04-B046 row 11181, P16: right-angle marks at the corner between size/speed and history/speed once the three axes meet."
+   },
+   {
+    "id": "b046-coords-q",
+    "type": "image",
+    "asset": "b046-coords-q",
+    "box": [
+     292,
+     546,
+     395,
+     46
+    ],
+    "time": [
+     304.162734,
+     307.650047
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       304.162734,
+       0
+      ],
+      [
+       306.612734,
+       0
+      ],
+      [
+       307.012734,
+       1,
+       "smoothstep"
+      ],
+      [
+       307.35004699999996,
+       1
+      ],
+      [
+       307.650047,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "UPDF-APPLY-U04-B046 row 11181, P16 + desc_v5 proposed: bracket opens a fourth slot '[ size, history, speed, ? ]' with orange '?' on 'fourth number' (onset estimated +2.55 from take proportions, crossfade +2.45..+2.85 over the held b045-coords at the same box left/height, shared glyphs coincident, no pulse on '?' per B046 next-layer note); fades at beat end, held bracket continues into B047."
+   },
+   {
+    "id": "b047-houseboat",
+    "type": "image",
+    "asset": "b044-houseboat-home",
+    "box": [
+     610,
+     505,
+     230,
+     153
+    ],
+    "time": [
+     307.350047,
+     313.22413
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       307.350047,
+       0
+      ],
+      [
+       307.650047,
+       1,
+       "smoothstep"
+      ],
+      [
+       312.840047,
+       1
+      ],
+      [
+       313.224047,
+       0,
+       "smoothstep"
+      ]
+     ],
+     "x": [
+      [
+       307.350047,
+       568
+      ]
+     ],
+     "y": [
+      [
+       307.350047,
+       516
+      ]
+     ],
+     "scale": [
+      [
+       307.350047,
+       1.07
+      ]
+     ]
+    },
+    "why": "UPDF-APPLY-U04-B047 row 11191, stamped P17: home houseboat held on the tray at its B046 corner pose (crossfade over B046's fade-out, same box/pose as b046-houseboat) while its would-be fourth arrow is tried; fades at beat end into B048's held flower."
+   },
+   {
+    "id": "b047-axis-size",
+    "type": "path",
+    "time": [
+     307.350047,
+     313.22413
+    ],
+    "path": {
+     "d": "M 800 645 L 1005 652 M 1005 652 L 978 638 M 1005 652 L 978 666",
+     "strokes": [
+      {
+       "color": "#0e7a6d",
+       "width": 7,
+       "opacity": 0.95
+      },
+      {
+       "color": "#bfe3dd",
+       "width": 1.8,
+       "opacity": 0.9
+      }
+     ],
+     "fill": null
+    },
+    "tracks": {
+     "opacity": [
+      [
+       307.350047,
+       0
+      ],
+      [
+       307.650047,
+       1,
+       "smoothstep"
+      ],
+      [
+       312.840047,
+       1
+      ],
+      [
+       313.224047,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "UPDF-APPLY-U04-B047 P17: size axis held from B046 (same corner 800,645 and tip 1005,652 as b046-axis-size), crossfaded so the three axes never blink at the beat edge."
+   },
+   {
+    "id": "b047-axis-history",
+    "type": "path",
+    "time": [
+     307.350047,
+     313.22413
+    ],
+    "path": {
+     "d": "M 800 645 L 908 502 M 908 502 L 876 506 M 908 502 L 894 532",
+     "strokes": [
+      {
+       "color": "#0e7a6d",
+       "width": 7,
+       "opacity": 0.95
+      },
+      {
+       "color": "#bfe3dd",
+       "width": 1.8,
+       "opacity": 0.9
+      }
+     ],
+     "fill": null
+    },
+    "tracks": {
+     "opacity": [
+      [
+       307.350047,
+       0
+      ],
+      [
+       307.650047,
+       1,
+       "smoothstep"
+      ],
+      [
+       312.840047,
+       1
+      ],
+      [
+       313.224047,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "UPDF-APPLY-U04-B047 P17: history axis held from B046 (same corner/tip as b046-axis-history)."
+   },
+   {
+    "id": "b047-axis-speed",
+    "type": "path",
+    "time": [
+     307.350047,
+     313.22413
+    ],
+    "path": {
+     "d": "M 800 645 L 800 432 M 800 432 L 786 460 M 800 432 L 814 460",
+     "strokes": [
+      {
+       "color": "#0e7a6d",
+       "width": 7,
+       "opacity": 0.95
+      },
+      {
+       "color": "#bfe3dd",
+       "width": 1.8,
+       "opacity": 0.9
+      }
+     ],
+     "fill": null
+    },
+    "tracks": {
+     "opacity": [
+      [
+       307.350047,
+       0
+      ],
+      [
+       307.650047,
+       1,
+       "smoothstep"
+      ],
+      [
+       312.840047,
+       1
+      ],
+      [
+       313.224047,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "UPDF-APPLY-U04-B047 P17: speed axis held from B046 (same corner/tip as b046-axis-speed); the three held axes are what the trial arrows must be perpendicular to."
+   },
+   {
+    "id": "b047-right-angles",
+    "type": "path",
+    "time": [
+     307.350047,
+     313.22413
+    ],
+    "path": {
+     "d": "M 800 613 L 832 614 L 832 646 M 819 620 L 819 588 L 800 588",
+     "strokes": [
+      {
+       "color": "#5e8d87",
+       "width": 3,
+       "opacity": 0.95
+      }
+     ],
+     "fill": null
+    },
+    "tracks": {
+     "opacity": [
+      [
+       307.350047,
+       0
+      ],
+      [
+       307.650047,
+       1,
+       "smoothstep"
+      ],
+      [
+       312.840047,
+       1
+      ],
+      [
+       313.224047,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "UPDF-APPLY-U04-B047 P17: right-angle marks at the corner held from B046 (identical geometry to b046-right-angles) = the three axes already meet at right angles, leaving no room for a fourth."
+   },
+   {
+    "id": "b047-trial-1",
+    "type": "path",
+    "time": [
+     307.650047,
+     313.22413
+    ],
+    "path": {
+     "d": "M 800 645 L 1048 562 M 1048 562 L 1012 562 M 1048 562 L 1030 592",
+     "strokes": [
+      {
+       "color": "#e06e20",
+       "width": 5,
+       "opacity": 0.95,
+       "dash": "12 9"
+      }
+     ],
+     "fill": null
+    },
+    "tracks": {
+     "opacity": [
+      [
+       307.650047,
+       0
+      ],
+      [
+       308.200047,
+       0
+      ],
+      [
+       308.650047,
+       1,
+       "smoothstep"
+      ],
+      [
+       311.500047,
+       1
+      ],
+      [
+       312.300047,
+       0,
+       "smoothstep"
+      ],
+      [
+       313.224047,
+       0
+      ]
+     ]
+    },
+    "why": "UPDF-APPLY-U04-B047 P17: first dashed orange trial arrow leans between the size and history axes on 'Where could its arrow go?', then fades on 'perpendicular to all three' = that direction fails the test."
+   },
+   {
+    "id": "b047-trial-2",
+    "type": "path",
+    "time": [
+     307.650047,
+     313.22413
+    ],
+    "path": {
+     "d": "M 800 645 L 922 442 M 922 442 L 890 450 M 922 442 L 906 474",
+     "strokes": [
+      {
+       "color": "#e06e20",
+       "width": 5,
+       "opacity": 0.95,
+       "dash": "12 9"
+      }
+     ],
+     "fill": null
+    },
+    "tracks": {
+     "opacity": [
+      [
+       307.650047,
+       0
+      ],
+      [
+       308.800047,
+       0
+      ],
+      [
+       309.250047,
+       1,
+       "smoothstep"
+      ],
+      [
+       311.500047,
+       1
+      ],
+      [
+       312.300047,
+       0,
+       "smoothstep"
+      ],
+      [
+       313.224047,
+       0
+      ]
+     ]
+    },
+    "why": "UPDF-APPLY-U04-B047 P17: second dashed orange trial arrow leans between the history and speed axes, fades with the others on 'perpendicular to all three'."
+   },
+   {
+    "id": "b047-trial-3",
+    "type": "path",
+    "time": [
+     307.650047,
+     313.22413
+    ],
+    "path": {
+     "d": "M 800 645 L 648 708 M 648 708 L 684 702 M 648 708 L 664 678",
+     "strokes": [
+      {
+       "color": "#e06e20",
+       "width": 5,
+       "opacity": 0.95,
+       "dash": "12 9"
+      }
+     ],
+     "fill": null
+    },
+    "tracks": {
+     "opacity": [
+      [
+       307.650047,
+       0
+      ],
+      [
+       309.400047,
+       0
+      ],
+      [
+       309.850047,
+       1,
+       "smoothstep"
+      ],
+      [
+       311.500047,
+       1
+      ],
+      [
+       312.300047,
+       0,
+       "smoothstep"
+      ],
+      [
+       313.224047,
+       0
+      ]
+     ]
+    },
+    "why": "UPDF-APPLY-U04-B047 P17: third dashed orange trial arrow leans away across the tray between speed and size, fades with the others on 'perpendicular to all three' = no direction left in this room."
+   },
+   {
     "id": "b047-corner",
     "type": "space3d",
     "space": "b036",
@@ -939,22 +1739,6 @@
     "why": "LAYER-B047-2 (row 3158, ARC-4): corner() recall of the three existing axes at the common origin on 'perpendicular' (ending.py:94-113; B047.md PICTURE rows, cut 298.47-300.88 first stroke -> gone). Clock: start = word('perpendicular') - 0.16; our word onset = voice-b047 clip start film 305.451563 + 3.58 s (faster-whisper small.en word timestamp in B047_ravi.wav) = film 309.031563 -> node 306.73823 (film - 2.133333). End = entry_start - 0.15 where entry_start = B047 end + 0.13 (cut 300.90 -> 301.03, entry.py:85) -> node 308.622313. Fade in 0.25 s, out last 0.65 s (ending.py:113), all eased. Same space/camera as the held flower, camera fixed (b046-050.style.md rule 1); no labels, no boat names, no pulse."
    },
    {
-    "id": "skel-cap-b047",
-    "type": "image",
-    "asset": "skel-cap-b047",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     307.900047,
-     313.47413
-    ],
-    "why": "SKEL-B047: caption card = the approved words, on black, until picture layers land."
-   },
-   {
     "id": "skel-cap-b048",
     "type": "image",
     "asset": "skel-cap-b048",
@@ -1074,6 +1858,11 @@
    "src": "assets/skeleton/captions/B049.1.png",
    "sha256": "b4dc171cd2caeebcb40f480483067173b1c7c19c9e27dde53b0ea3215fe2e81b",
    "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U05-LOCK row 9946 locked words"
+  },
+  "b046-coords-q": {
+   "src": "assets/cut-parity/b041-045/coords_ink_q.png",
+   "sha256": "7d4e333fabf58dba9776f00ed4e923b836d4933710a3247c031295de6a8c85c9",
+   "note": "UPDF-APPLY-U04-B046 row 11181: '[ size, history, speed, ? ]' handwritten tray ink, same Kalam recipe as b045-coords-ink so shared glyphs coincide over the held bracket; '?' panel orange (224,110,32); feathered tray-gradient backing covers the old closing bracket (held node lives in b040-045, rows 11161/11171). Recipe work/11181/make_asset.py"
   }
  },
  "audio_runs": {
