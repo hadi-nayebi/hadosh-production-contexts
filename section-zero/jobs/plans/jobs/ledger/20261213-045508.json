@@ -1,0 +1,157 @@
+[
+ {
+  "job_id": "UPDF-CTX-U10U11-0443",
+  "author": "ravi",
+  "files": [
+   "context/B095.4.md",
+   "context/B097.2.md",
+   "context/B098.2.md",
+   "context/reports/UPDF-CTX-U10U11-0443.md",
+   "context/units/unit-10/desc_check_0443.md",
+   "context/units/unit-11/desc_check_0443.md",
+   "jobs/ctx/11889.md"
+  ],
+  "lines_added": 145,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B095.4.md": [
+    1132,
+    1770
+   ],
+   "B097.2.md": [
+    1098,
+    1702
+   ],
+   "B098.2.md": [
+    1097,
+    2387
+   ],
+   "UPDF-CTX-U10U11-0443.md": [
+    0,
+    1234
+   ],
+   "desc_check_0443.md": [
+    0,
+    4811
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "unit10 desc_v1 check + unit11 locked anchor verify, fix invented picture lines, curiosity B098.2",
+  "enqueued_at": 1797155489.2706277
+ },
+ {
+  "job_id": "LEARN-UNIT10-STANDARDS-V12",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-UNIT10-STANDARDS-V12.md",
+   "context/units/unit-10/STANDARDS.md",
+   "jobs/ctx/11862.md"
+  ],
+  "lines_added": 223,
+  "lines_removed": 130,
+  "beat_bytes": {
+   "LEARN-UNIT10-STANDARDS-V12.md": [
+    0,
+    1847
+   ],
+   "STANDARDS.md": [
+    15266,
+    17944
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "unit-10 STANDARDS measured on TRANSCRIPT_v12: 299w budget ~117s CPS>20 13/22",
+  "enqueued_at": 1797155509.5484693
+ },
+ {
+  "job_id": "REVIEW-5932",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11916.md",
+   "jobs/ctx/12023.md",
+   "jobs/ctx/5932.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "effective no: camera_turn parked no consumer/arrow node, validator 9/14 not 0, stills void-only; redo 12023 pending",
+  "enqueued_at": 1797155549.0570462
+ },
+ {
+  "job_id": "SYNC-MERGE-0454",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11343.md",
+   "jobs/ctx/11353.md",
+   "jobs/ctx/11363.md",
+   "jobs/ctx/11521.md",
+   "jobs/ctx/11802.md",
+   "jobs/ctx/11872.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0455",
+  "author": "ravi",
+  "files": [
+   "context/B027.md",
+   "context/B095.md",
+   "context/jobstats.py",
+   "context/units/unit-03/review-v4-reviews.md",
+   "context/units/unit-05/review-v4-reviews.md",
+   "context/units/unit-05/v4work/render/p17.proj.json",
+   "context/units/unit-10/review-v1-reviews.md",
+   "context/units/unit-10/v1work/render/p06.proj.json",
+   "context/units/unit-10/v1work/render/p07.proj.json",
+   "context/units/unit-11/STRENGTHS_WEAKNESSES.md",
+   "context/units/unit-11/appendix_v1.json",
+   "context/units/unit-11/build_pdf_u11.py",
+   "context/units/unit-11/consolidation_v1.json",
+   "context/units/unit-11/panels_v1.json",
+   "context/units/unit-11/v1work/panels_u11.py",
+   "context/units/unit-11/v1work/render/p02.proj.json",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 262,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B027.md": [
+    30710,
+    30711
+   ],
+   "B095.md": [
+    112696,
+    112696
+   ],
+   "review-v4-reviews.md": [
+    0,
+    233
+   ],
+   "review-v1-reviews.md": [
+    0,
+    228
+   ],
+   "STRENGTHS_WEAKNESSES.md": [
+    0,
+    1806
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 17 drifted text files"
+ }
+]
