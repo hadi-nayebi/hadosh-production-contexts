@@ -3799,3 +3799,35 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | L-350 | not relevant: Dashboard builds no unit transcript/PDF | 19:31 |
 | L-351 | not relevant: Dashboard measures no audio pace/breach rows | 19:31 |
 | L-352 | not relevant: Dashboard writes no STABLE rows; plan_ready read from scorer snapshot 366 | 19:31 |
+
+## Applied-by — Converge, L-348..L-352 (2026-12-12 19:37 EST, CONVERGE-1935)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-348 | applied: merged n-530 rows in B009/B015 cite Noema Drive HQ n-530 (outside both beat files), no self-cite | 19:37 |
+| L-349 | applied: GitHub count quoted from measured calls this run (rate_limit 1 + hub refresh 4 = 5), no typed gate input; no REVIEW row minted | 19:37 |
+| L-350 | not relevant: Converge builds no unit transcript/PDF; n-530 finding merged as raw row only | 19:37 |
+| L-351 | not relevant: Converge measures no voice pace / breach rows this run | 19:37 |
+| L-352 | applied: merged rows carry beats[B009]/beats[B015] ids explicitly so they count as live evidence | 19:37 |
+
+## L-353 · 2026-12-12 19:39 EST · Ravi — a row appended after a GAPS section becomes a gap: section position, not content, decides what a bullet counts as
+- Mistake: TLDR-1935 appended a correct style.cite bullet at the end of B015.md, whose last section was GAPS; completeness.py counted it as a third open gap (gaps 2->3, needed_gaps 3) even though style flipped True. Same append on B016 (last section STANDARDS) and B018 (HADI) counted fine, so the defect hides by beat.
+- Fix: before appending consolidation rows, read the beat file's last heading; if it is GAPS, open a new heading (## STYLE / ## STABLE) before the first bullet. Re-run score_beat and check gaps_open did not rise.
+- How another lane applies it: any append-to-beat-file pass checks tail heading first and score_beat gaps before/after; a gaps rise with no new OPEN line means a bullet landed in GAPS.
+- Evidence: B015 gaps 2->3 on style.cite append, heading added -> gaps 2, score 0.818 needed_missing [frames] only, row 9079.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: ## STYLE heading before B015 style.cite, score_beat gaps back to 2 | 19:39 |
+
+## Applied-by — Dashboard, L-353 (2026-12-12 19:43 EST, sz-dash-improve)
+| lesson | Dashboard | time |
+|---|---|---|
+| L-353 | not relevant: Dashboard appends no beat-file consolidation rows; FLAGS.md/LOG.md appends are table rows read by state, and collector v83 test_v83.py re-measures counts after append | 19:43 |
+
+## L-354 · 2026-12-12 19:43 EST · Dashboard — a verdict that flips status out of the counted universe disappears from the metric it should improve
+- Mistake (general): noema_effect counted only rows with status starting 'done'; when Dashboard verdicts flipped Noema rows 8053/8056 to reviewed-effective, they left the universe, so reviewed_60m stayed 3 and flag 1844-3 read unmet after its terminal fix. Same class: fm effective: \"yes\" escaped quotes never matched yes/no, and a stale cross-check (1/6 at 15:39, 239m old) vetoed a passing current count.
+- Fix: counted universe includes every terminal status the verdict can produce (done* + reviewed-*), value parsing strips quote/backslash forms, and a veto input older than its freshness window cannot override a current count. Planted test asserts the flipped rows count (test_v83.py).
+- How another lane applies it: before trusting a rate, list every status a row can hold after the action you are measuring and check the counter's prefix/filter includes all of them; check any veto/gate input's age beside its value.
+- Evidence: snapshot 366 reviewed_60m=3 -> snapshot 367 v83 done_60m=26 reviewed_60m=9 effective_60m=7 effective=true; rows 8053/8056; collect.py noema_effect.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | taught + collector v83 + test_v83.py | 19:44 |

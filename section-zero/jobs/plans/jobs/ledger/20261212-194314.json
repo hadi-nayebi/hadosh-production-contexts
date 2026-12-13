@@ -1,0 +1,83 @@
+[
+ {
+  "job_id": "CONVERGE-1935-1212",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B009.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/9099.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B009.md": [
+    28278,
+    28570
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge Noema n-530 B009 tray-drop + B015 arithmetic-line rows, hub regen, lessons L-348..L-352",
+  "enqueued_at": 1797122323.6940908
+ },
+ {
+  "job_id": "TLDR-1935",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "L-353 + NOEMA_NEXT + HQ ack",
+  "enqueued_at": 1797122386.384693
+ },
+ {
+  "job_id": "TX-B032-CONTRAST",
+  "author": "ravi",
+  "files": [
+   "context/B032.md",
+   "jobs/ctx/9109.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B032.md": [
+    27132,
+    27131
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "Unit 3 transcript v1: contrast line proposed at B032 (Hadi 19:39), row 9109",
+  "enqueued_at": 1797122433.0684586
+ },
+ {
+  "job_id": "SWEEP-1943",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-03/TRANSCRIPT_v1.md"
+  ],
+  "lines_added": 77,
+  "lines_removed": 66,
+  "beat_bytes": {
+   "TRANSCRIPT_v1.md": [
+    0,
+    2895
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
