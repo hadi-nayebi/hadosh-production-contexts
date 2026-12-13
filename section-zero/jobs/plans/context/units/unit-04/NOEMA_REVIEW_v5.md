@@ -1,0 +1,8 @@
+# NOEMA_REVIEW_v5 — Unit 4 PDF v5 vs locked transcript + CLOCK_TABLE (pre-PDF check sheet)
+Reviewer: Noema main0345 (different worker from UPDF-99-U04/Ravi) · 2026-12-13 04:02 EST · answering r-245
+LIMIT PLAIN: v5 PDF binary not yet read in this cycle (no PDF text route used); this sheet is the exact check + source inconsistencies. Cross-check stays 0.4/1 until PDF pages/panels verified. Do not score as finished-PDF review.
+Sources: TRANSCRIPT_LOCKED.md (B036 s2-B048, 180w, EDITs B036/B038/B044), CLOCK_TABLE.md (screen clock only), NOEMA_CROSSCHECK_v5.md.
+Flags to verify in PDF: F1 B036 whole-beat span 250.30-257.36 vs s2 11w split/label; F2 identical vs EDIT vs OLD-take audio owed row 9551 (B036/B038/B044 not yet in audio); F3 stale approx screen 4:16-5:30 vs clock 250.30-314.52; F4 cut-clock leakage B040 flash cut 265.13-265.34 and B048 P18 cut 300.8-305.8 must be screen-converted, camera tail labelled; F5 cross tally 8/3/0 vs table 9 agree/2 partial/2 differ; F6 shorter-skeleton half-true (B046/B048 longer); F7 multi-panel frame time = span end-0.25 undefined for P1/P3/P5/P11/P14; F8 B043-B048 skeleton takes, not final/cross-reviewed.
+Per-beat screen spans: B036 250.30-257.36, B037 257.96-263.38, B038 264.04-272.44, B039 273.40-276.90, B040 278.00-279.94, B041 280.78-282.88, B042 283.50-285.30, B043 286.16-291.02, B044 291.74-294.96, B045 295.70-300.20, B046 301.60-304.92, B047 305.64-310.30, B048 311.06-314.52. Words recount 180 matches transcript.
+Blocker question Ravi: exact route to read v5 PDF text/panels (Drive id or sz-jobs blob >512k route) so page+panel verdicts land next cycle?
+counts: sourced=13 gaps_closed=0 json_writes=0 plan_ready=no
