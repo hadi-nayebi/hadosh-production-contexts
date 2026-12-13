@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-13 01:54 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-13 02:15 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -2856,7 +2856,7 @@
 | 3205 | B055 | LAYER-space | done 05:00 LAYER-B055-1 |
 | 3206 | B055 | LAYER-assets | done 20:18 LAYER-B055-2 |
 | 3207 | B055 | LAYER-camera | done 20:50 LAYER-B055-3 |
-| 3208 | B055 | LAYER-pulses | waiting-context 20:22 LAYER-B055-4 |
+| 3208 | B055 | LAYER-pulses | pending -0500 LAYER-B055-4 |
 | 3209 | B055 | LAYER-pace | done 06:27 LAYER-B055-5 |
 | 3210 | B056 | SKEL | done 06:27 SKEL-B056 |
 | 3211 | B056 | LAYER-space | pending 08:42 LAYER-B056-1 |
@@ -5187,7 +5187,7 @@
 | 7167 | B001-B008 | UPDF-APPLY | done 15:47 UPDF-APPLY-PREP-U01 |
 | 7168 | B001-B003 | UPDF-APPLY | done 05:00 UPDF-APPLY-U01-1 |
 | 7169 | B001-B003 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
-| 7170 | B004-B005 | UPDF-APPLY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
+| 7170 | B004-B005 | UPDF-APPLY | claimed 21:06 UPDF-APPLY-U01-2 |
 | 7171 | B004-B005 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7172 | B006 | UPDF-APPLY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7173 | B006 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
@@ -5423,7 +5423,7 @@
 | 8454 | B001-B008 | UALT | pending 18:35 UALT-U01-3 |
 | 8464 | B001-B009 | UALT | pending 18:35 UALT-ABUNIT-1 |
 | 8474 | B021s2-B036s1 (incl B035a) | UPDF-MATCH | pending 20:29 UPDF-MATCH-U03 |
-| 8484 | B031-B035 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U04 |
+| 8484 | B031-B035 | UPDF-MATCH | pending 18:32 UPDF-MATCH-U04 |
 | 8494 | B036-B040 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U05 |
 | 8504 | B041-B048 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U06 |
 | 8514 | B049-B051 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U07 |
@@ -5525,7 +5525,7 @@
 | 9261 | none | FIX | done 20:48 TEAMWORK-STATUSLOG-GATE-2018 |
 | 9271 | B040 | STD | done 20:16 LEARN-UNBLOCK-6219 |
 | 9281 | ALL | CTXREV | done 20:15 CTXREV-2014-1212 |
-| 9298 | B009-B021 | UPDF-CTX | done-partial 20:18 UPDF-CTX-U02-CLOCK-2014 |
+| 9298 | B009-B021 | UPDF-CTX | done 21:04 UPDF-CTX-U02-CLOCK-2014 |
 | 9301 | B021 | STD | done 20:17 LEARN-UNBLOCK-5893 |
 | 9310 | B067 | CTX | done 20:26 AUDIT-B067-2020 |
 | 9311 | B068 | CTX | done 20:26 AUDIT-B068-2020 |
@@ -5539,7 +5539,7 @@
 | 9361 | B015 | TLDR | done 20:50 TLDR-2027 |
 | 9371 | B015 | REVIEW | pending 20:40 REVIEW-TLDR-2027 |
 | 9381 | B061 | CONVERGE | done 20:38 CONVERGE-2035-1212 |
-| 9382 | B094b | REVIEW | claimed 20:43 REVIEW-3505 |
+| 9382 | B094b | REVIEW | done-skip 21:06 REVIEW-3505 |
 | 9411 | B083 | AUDIT | done 20:41 AUDIT-B083-2035 |
 | 9412 | B084 | AUDIT | done 20:41 AUDIT-B084-2035 |
 | 9413 | B085 | AUDIT | done 20:41 AUDIT-B085-2035 |
@@ -5555,13 +5555,31 @@
 | 9428 | B097 | AUDIT | done-partial AUDIT-B097-2040 |
 | 9429 | B055 | DOC | done 20:51 LESSONS-361-363-2040 |
 | 9430 | B090 | AUDIT | done-partial 20:51 ABSENT-B090-B091-2040 |
-| 9431 | B035 | DOC | done-partial 20:51 UNIT3-DESC-STATUS-2040 |
+| 9431 | B035 | DOC | pending 21:04 UNIT3-DESC-STATUS-2040 |
+| 9441 | B086 |  | done-partial 20:54 FIX-9414-HEADER |
 | 9442 | ALL | REVIEW | done-partial 20:54 REVIEW-2043 |
+| 9443 | - | LESSONS | done-partial 20:55 LESSONS-367-371-2050 |
+| 9444 | B099 | AUDIT | done-partial 20:54 AUDIT-B099-2050 |
+| 9445 | B102 | AUDIT | done-partial 20:55 AUDIT-B102-2050 |
+| 9446 | B098 | AUDIT | done-partial 20:55 ABSENT-B098-B100-2050 |
+| 9447 | B101-B103 | ABSENT | done-partial 20:54 ABSENT-B101-B103-2050 |
+| 9448 | B040 |  | done-partial 20:54 UNIT4-PANEL-2050 |
+| 9449 | - | CLAIM-GATE | done-partial 20:54 CLAIM-GATE-LANDED-2050 |
 | 9459 | B025-B028 | GAPCLOSE | done-partial 20:46 GAPCLOSE-2043 |
 | 9476 | B021-B036 | UPDF-CTX | done-partial 20:48 UPDF-CTX-2043 |
 | 9485 | none | FIX | done-partial 20:48 TEAMWORK-LANDED-XCHK-2046 |
 | 9491 | B031 | STD | done 20:49 LEARN-UNBLOCK-6136 — 6136 unblocked blocked->pending with ## LEARNING VERDICT builder spec; report plans/context/reports/9491.md written before flipping; json_writes 0; ## REVIEW left to a different reviewer |
 | 9492 | B038 | STD | done 20:49 LEARN-UNBLOCK-6197 |
-| 9510 | B071 | CTX | pending 20:50 AUDIT-B071-2020-R |
+| 9510 | B071 | AUDIT | done-partial 20:54 AUDIT-B071-2020-R |
 | 9511 | B021-B036 | UPDF | pending 20:50 UPDF-DESC-U03-MOVES |
 | 9521 | ALL | CTXREV | done 20:54 CTXREV-2054-1212 |
+| 9531 | B017 | TLDR | done-partial 20:55 TLDR-2042 |
+| 9541 | B017 | REVIEW | pending 20:55 REVIEW-TLDR-2042 |
+| 9551 | B036 | TX | pending 21:04 TX-U04-LOCK |
+| 9561 | B025 | TLDR | done-partial 21:10 TLDR-2102 |
+| 9571 | B025 | REVIEW | pending 21:10 REVIEW-TLDR-2102 |
+| 9581 | B107 | CONVERGE | done 21:09 CONVERGE-2105-1212 |
+| 9591 | ALL | CTXREV | RUNNING 21:14 CTXREV-2113 |
+| 9608 | B009-B021 | UPDF-CTX | claimed 21:14 UPDF-CTX-2113 |
+| 9625 | B029-B035 | CTX | claimed 21:15 GAPCLOSE-2113 |
+| 9642 | ALL | REVIEW | claimed 21:15 REVIEW-2113 |

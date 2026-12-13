@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "SYNC-MERGE-2117",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3208.md",
+   "jobs/ctx/6137.md",
+   "jobs/ctx/6227.md",
+   "jobs/ctx/7170.md",
+   "jobs/ctx/9241.md",
+   "jobs/ctx/9341.md",
+   "jobs/ctx/9351.md",
+   "jobs/ctx/9431.md",
+   "jobs/ctx/9441.md",
+   "jobs/ctx/9443.md",
+   "jobs/ctx/9444.md",
+   "jobs/ctx/9445.md",
+   "jobs/ctx/9446.md",
+   "jobs/ctx/9447.md",
+   "jobs/ctx/9448.md",
+   "jobs/ctx/9449.md",
+   "jobs/ctx/9485.md",
+   "jobs/ctx/9510.md",
+   "jobs/ctx/9541.md",
+   "jobs/ctx/9571.md"
+  ],
+  "lines_added": 228,
+  "lines_removed": 22,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 20 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2117",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/units/unit-03/comic_v1/media-generation-last-upload-handles.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p26-v1-1797128032.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p29-v1-1797128033.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p30-v1-1797128042.json",
+   "context/units/unit-04/asr_u04.py"
+  ],
+  "lines_added": 65,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
