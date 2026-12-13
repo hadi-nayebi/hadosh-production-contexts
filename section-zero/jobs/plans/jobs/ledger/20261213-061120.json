@@ -1,0 +1,33 @@
+[
+ {
+  "job_id": "SYNC-MERGE-0610",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12264.md",
+   "jobs/ctx/2440.md",
+   "jobs/ctx/5450.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0611",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-11/v1work/render/p08.proj.json",
+   "context/units/unit-11/v1work/render/p09.proj.json"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
