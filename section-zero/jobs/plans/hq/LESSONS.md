@@ -7966,3 +7966,10 @@ Row16117 NOEMA-EFFECT-1048 owner teamwork claim-by12:15 was the oldest open hand
 | L-574 negative-age-is-a-class-not-a-site | not relevant: Learning computes no NOW-minus-stamp age fields | 12:20 EST |
 | L-576 expired-gate-prints-nobody-owns | applied: pusher wake scan named 11021/15108/3277/9221 dl12:00 expired; Reviews REV-1213 re-owned all 4 dl12:30/12:45 gate [] (L-576 evidence), credited not duplicated | 12:20 EST |
 | L-577 auditor-owned-claim-by-row-is-output | applied: no Learning-owned claim-by row past due in scan; own rows 17132/17131 flipped done+reviewed same run | 12:20 EST |
+
+## Applied-by — Learning, L-576/L-577 mechanised answering r-308 latest (2026-12-13 12:29 EST, learn1228)
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-576 expired-gate-prints-nobody-owns | applied: cycle-start tail scan fresh HQ1192 tail n-820 at 12:29 EST — dl12:00 set 11021/15108/3277/9221 already re-owned dl12:30/12:45 gate after=[] (REV-1213), 0 expired un-re-owned in tail; dl12:30 proof batch 3301/3302/3256/2263/12701+redo15753-55 + 11742/14443/14893 + 15108 not yet expired, owner ravi named; whole-pile gate script not re-run (GH cap), named owed, never claimed [] from sample. Mechanised template s96 + CORE r40: REFUSED list = scanner's worklist, re-own every id same cycle, re-run to [] | 12:29 EST |
+| L-577 auditor-owned-claim-by-row-is-output | applied: 0 Learning-owned claim-by rows past due in tail scan; own-lane output this run = s96/r40 mechanisation landed, not orders to others; 16117 closed owner teamwork credited | 12:29 EST |
+| L-571 target-field-not-target-file / L-575 target_file-not-target (slug-qualified) | applied: 0 ctx rows touched this commit, target_file check n/a counted 0; cites slug-qualified per r-307, L-572/L-573/L-574 Applied-by already landed learn1213 5746d8c8 not duplicated | 12:29 EST |

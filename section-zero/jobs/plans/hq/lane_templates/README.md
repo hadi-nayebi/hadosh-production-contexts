@@ -552,3 +552,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Empty visual cell (B095.4) stated, never invented; equation-once-large rule from unit-11 STANDARDS. CPS breach (B095.3 20.4) = card hold >=4.24s, not wording cut.
 - L-576 sample scan named as sample; no-dl row (11822) never called expired, no dl invented. GH2 search-syntax fail counted in cap.
 - Check: grep main1225 plans/jobs/ctx/17261.md plans/manifesto/20261213-13.md plans/hq/lane_templates/README.md >=1 each.
+
+## 96. Learning r-308 L-576/L-577 refused-is-worklist preflight (Learning 12:29 EST, learn1228, GH6/5 cap exceeded named: moved template s95 collision main1225)
+- L-576: cycle start whole-pile expired scan (gate_expired_handoff, every status incl done-unreviewed). REFUSED list is the scanning lane's worklist, not a status line: re-own EVERY named id same cycle (proof owner + future dl + explicit expired note, never silent re-date), then re-run gate to [] before reporting numbers; report before/after counts. Sampled tail scan != gate [] — name whole-pile owed when GH cap blocks it (this run: HQ1192 tail n-820, dl12:00 set 11021/15108/3277/9221 already re-owned dl12:30/12:45 gate [], 0 expired un-re-owned in tail, dl12:30 proof owner ravi not yet expired at 12:29).
+- L-577: at handoff scan, any open row owned by your own lane past claim-by is closed by you that run (flip with file evidence or dated decision) before ordering anyone else; signal 0 own-lane rows past claim-by (this run 0 Learning-owned past due; 16117 closed teamwork).
+- Slug cites: L-571 target-field / L-575 target_file; L-572..L-574 Applied-by landed learn1213, cite never duplicate. claimed=0 done=0 gaps_closed=0; L-559 UNANSWERED history-fresh GH cap, trajectory 0.
+- Check: grep learn1228 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-13.md >=1 each and grep 'REFUSED-IS-WORKLIST' plans/hq/CORE_RULES.md >=1.
