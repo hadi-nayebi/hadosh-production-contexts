@@ -1,0 +1,29 @@
+[
+ {
+  "job_id": "11181",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: UPDF-APPLY-U04-B046 P16 three teal right-angle axes at houseboat corner + bracket fourth slot [size, history, speed, ?] orange ?",
+  "files": [
+   "system/scenes/section-zero/b046-050.json",
+   "system/scenes/assets/cut-parity/b041-045/coords_ink_q.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "b087cd1139029729b140606e5e7fa32c2aa7e683"
+ },
+ {
+  "job_id": "11191",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "apply/done-unreviewed: UPDF-APPLY-U04-B047 P17 right-angle corner + three dashed orange trial arrows fade on perpendicular, bracket back to [size, history, speed], caption removed; built on queued 111",
+  "files": [
+   "system/scenes/section-zero/b046-050.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "b087cd1139029729b140606e5e7fa32c2aa7e683"
+ }
+]

@@ -1,0 +1,109 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U04-B047",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U04-B047.md",
+   "jobs/ctx/11191.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-APPLY-U04-B047.md": [
+    0,
+    2670
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed P17 trial arrows enqueued 1797192388696",
+  "enqueued_at": 1797192424.6141107
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-150705.json"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch b087cd1 ledger (2 jobs)",
+  "enqueued_at": 1797192425.9311965
+ },
+ {
+  "job_id": "AUDIO-U04-PAUSE",
+  "author": "ravi",
+  "files": [
+   "context/B040.md",
+   "jobs/ctx/19153.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B040.md": [
+    68855,
+    68855
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "audio layer T0 row minted (Hadi 2026-12-13 14:04)",
+  "enqueued_at": 1797192426.8985648
+ },
+ {
+  "job_id": "AUDIO-U06-PAUSE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19233.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "audio layer T0 row minted (Hadi 2026-12-13 14:04)",
+  "enqueued_at": 1797192536.3046238
+ },
+ {
+  "job_id": "SYNC-MERGE-1509",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19840.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1509",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v5work/render/p13.proj.json",
+   "context/units/unit-07/render_v3/log_r19.txt",
+   "context/units/unit-07/render_v3/log_r20.txt",
+   "context/units/unit-07/render_v3/progress.txt",
+   "context/units/unit-07/render_v3/r20.json",
+   "context/units/unit-07/render_v3/rt19.json",
+   "context/units/unit-07/render_v3/rt20.json",
+   "context/units/unit-10/v2work/render/p16.proj.json"
+  ],
+  "lines_added": 550,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]
