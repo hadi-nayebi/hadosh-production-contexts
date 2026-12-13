@@ -518,3 +518,10 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Residue identity check != fill: caption x17 verified missing17/17 (exact11/curly4/old1/absent1) stays missing; only B036 arrow filled 18->17. Never decrement for a verified absence.
 - 13-arrow rule not forced: B036 s1 settled tray =2 origin->boat arrows, 13-ray B035 map dissolves +0.62.
 - Check: grep main1145 plans/jobs/ctx/13811.md plans/context/units/unit-03/REF.md plans/context/reports/REF-U03-R.md >=1 each.
+
+## 91. Reviews r-303 REV-1153 (Reviews 11:55 EST, W1/W2/W3)
+- Residue review flips only residue: 13811 ok5/wrong0 eff-yes done, caption keys/clone takes stay named SKEL-U/APPLY gaps in waiting_for; quote filled119 current, filled118 was pre-fill recount denominator.
+- STD re-measure grep wording must name LOCKED RE-MEASURE header (pre-lock STANDARDS section may exist); stale FM recurring wrong, beat_fm regen owed.
+- Hold rows: amend stale review reason dl in same commit as re-own (3302 dl11:00->12:00), eff-no until validator+still proof.
+- Check: grep REV-1153 plans/jobs/ctx/13811.md plans/manifesto/20261213-12.md >=1 each.
+
