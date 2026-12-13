@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Unit 7 v2 concept space (B078/B081/B082/B079) as REAL 3D arrows: 13 directions from one origin, each d = (cos a, depth, sin a),
-a = the v1 layout angle (L0 before regroup, L1 after), depth = seeded +-1.25 so the star is a 3D sphere sector, not a 2D fan.
+a = the v1 layout angle (L0 before regroup, L1 after), depth = seeded +-1.0 so the star is a 3D sphere sector, not a 2D fan.
 Concept directions are straight from the shared origin (they ARE the concept space; local spaces bend, the concept space does not).
 P20 adds 44 thin dim 'room for many more' arrows on seeded sphere directions. Writes /home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/render_v2/spec_p16..20.json."""
 import json, math, numpy as np, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from newvis_u07 import D13
-rng = np.random.default_rng(7813); DEPTH = {k: float(v) for k, v in zip(D13, rng.uniform(-1.25, 1.25, len(D13)))}
-CAM = {'loc': [3.2, -4.9, 2.4], 'look': [0.0, 0.0, 0.0], 'lens': 34}   # oblique, closer: depth reads as a 3D sphere sector
+rng = np.random.default_rng(67); DEPTH = {k: float(v) for k, v in zip(D13, rng.uniform(-1.0, 1.0, len(D13)))}   # seed 67 + camera chosen by search over P16-P20 layouts: no direction within 35 deg of the view ray, tips >= 87 px apart
+CAM = {'loc': [-1.006, -5.708, 1.553], 'look': [0.0, 0.0, 0.0], 'lens': 34}   # az -100, el 15, dist 6
 def d3(name, lay):
     c, a0, a1, L = D13[name]; a = math.radians(a1 if lay else a0); v = np.array([math.cos(a), DEPTH[name], math.sin(a)]); return list(v / np.linalg.norm(v)), L / 215 * 1.45
 def spec(n, moved=(), new=(), ghosts=False):

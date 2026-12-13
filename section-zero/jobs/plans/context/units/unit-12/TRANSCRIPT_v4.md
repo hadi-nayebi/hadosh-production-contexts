@@ -1,0 +1,22 @@
+# Unit 12 — Attention — transcript v4 (Ravi, 2026-12-13 06:05 EST)
+Rebuilt on Hadi's lens 05:55 (v3/merged plan rejected: "very bad", Unit 13 ~20 s, prediction used up in Unit 12).
+Flow: Unit 11 catch → language is tricky: same spelling, different meaning (bank) → on its own bank's direction can't decide → we understand words in context → previous words must change the meaning, and all they have is their direction → each word borrows direction from every word before it → still adding, but no longer one simple sum (visual carries the complexity: arrows from every earlier word) → not equal amounts, and again pass after pass → attention + 2017 paper → new knobs → translation got directions close but can't set the knobs → a different kind of equation: next-word guessing, free in all text → hinge to Unit 13 (prediction itself is Unit 13).
+Rules: deciding words before "bank" (look back only); no coefficient/weight/layer; no made-up terms; narration never describes the picture.
+
+| Beat | Narration | Visual (not spoken) |
+|---|---|---|
+| B099 | Language is tricky. Some words are spelled the same, but mean different things. Take bank. | token space left; "bank" appears right, its arrow sitting between the money family and the river family, both faintly lit |
+| B099.1 | The river rose over its bank. She paid the cash into the bank. | the two sentences build one above the other, each word with its own arrow |
+| B099.2 | On its own, bank brings the same direction to both. Add it the way we have so far, and the river sentence drifts toward money. | plain tip-to-tail sums; both "bank" arrows identical; river total tilts toward money and wobbles |
+| B099.3 | We never mix these up, because we read every word in its context. | hold; the river sentence glows as a whole |
+| B100 | So the words before bank have to change what it means. And the only thing they have is their direction. | earlier words' arrows brighten; nothing connects yet |
+| B100.1 | So bank borrows some of theirs. River pulls it toward water. Cash pulls it toward money. | threads run back from "bank" to every earlier word; each bank arrow turns into its own family |
+| B100.2 | It's still adding, but not one simple sum anymore. Every word takes a little from every word before it, and its direction keeps turning. | threads from every word to every earlier word; whole sentence re-points at once |
+| B100.3 | Not every word lends the same amount. River lends a lot. "The" lends almost nothing. | thread thickness shows how much is borrowed, never labelled |
+| B100.4 | And they don't look back just once. Again and again, each word looks back, and its meaning gets deeper. | stacked copies of the sentence, threads redrawn on each; bank's arrow settles further into the river family |
+| B101 | This looking back is called attention. Google's 2017 paper put it right in the title: Attention Is All You Need. | ATTENTION lettered once; paper title card + link card to "3.2 Quadrillion Tokens" (callback on screen, not spoken) |
+| B101.1 | But how much should each word lend, and to which? That's a whole new set of knobs to set. | threads flicker, unsure |
+| B102 | Translation got the directions close. It couldn't set these knobs. For that, we need a different kind of equation. | language space glimpse (Unit 9), then back to the sentence |
+| B102.1 | Luckily, there's plenty of it, and it's simple. Hide the next word, and guess it. | sentence with a blank at the end |
+| B102.2 | Every page ever written already holds the answers. Each word is the answer for the words before it. | text streams past, each next word lighting as its own answer |
+| B102.3 | And to guess the next word well, a model has to know how every word before it shapes the meaning. | the blank waits; threads from every word lean toward it → Unit 13 |
