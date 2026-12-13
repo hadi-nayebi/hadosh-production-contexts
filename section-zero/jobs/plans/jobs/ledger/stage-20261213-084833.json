@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "RENDER-QUEUE-TIMEOUT-R",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "FIX/done-unreviewed: review.py render on server main thread (Playwright greenlet), accept threads only queue",
+  "files": [
+   "system/capture/review.py"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "673461b098dc3653562bc8c1636778cd6a98a15f"
+ }
+]

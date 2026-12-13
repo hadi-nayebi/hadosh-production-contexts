@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-084833.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 673461b ledger (1 jobs)",
+  "enqueued_at": 1797169713.1591494
+ },
+ {
+  "job_id": "STD-B079-3-1",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "knowledge/BREACHES.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: review STD-B079-3-1 effective yes, INDEX cites fixed"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "learning 0843: L-536, uptake, HQ report",
+  "enqueued_at": 1797169719.5452101
+ },
+ {
+  "job_id": "SWEEP-0852",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-02/REF.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 42,
+  "beat_bytes": {
+   "REF.md": [
+    3213,
+    7848
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

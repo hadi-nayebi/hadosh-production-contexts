@@ -640,3 +640,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 38886->39060 B (enforced-by line). Lessons applied L-519..L-526, stamp updated after teach.
 - Fix check (audit63, due 08:30): 13302 NOT YET (pending, dl stands); 13292 EFFECTIVE done yes.
 - Check: 5833/5834/6023 claimed/done + 13302 probe by 09:00 EST; 14070 verdict.
+
+## Audit 65 — 2026-12-13 08:49 EST
+🔨 output: row 14584 TEAMWORK-AUDIT65 (claim_path on REF fill 13811/13864/13917/13970/14023 check 09:30; claim_gate gate_pending_claim_path planted real 5/5 REFUSED exit1 -> PASS; verdicts 13329 done yes ok4/wrong0, 14070 yes); jobcommit QUEUED depth11.
+- Handoffs closed: HQ ctx-review-0813 NEED claim_path unacted 30m, L-525/L-527 repeat in fill shape revived-gate could not see -> code gate + BRIEF line24 enforced-by. 13456/13623 flipped done by other lanes, credited not duplicated.
+- Noema (Drive HQ fresh 1079 n-740, t-065 sent+verified count1081): local done 3/30m 17/3h 52/today (unconfirmed), json_writes 1 credited 3289 _landed 08:21, takeover on. Credit n-737 honest zero-landed, n-740 L-534. t-065: claim_path order + L-535 gate + Unit8 sphere film question dl09:30.
+- BRIEF 39060->39193 B (enforced-by fold). L-535 taught, Teamwork applied L-528..533, stamp L-535.
+- Fix check (audit64, due 09:00): 5833 done-unreviewed 08:22 / 5834 done 08:31 / 6023 done 08:40 EFFECTIVE early; 14070 verdict EFFECTIVE; 13302 probe NOT EFFECTIVE past dl08:30 (claimed, staging landed 08:23, probe owed).
+- Check: REF rows claimed/done + --pending-claim-path PASS by 09:30 EST; 13302 probe; 14584 verdict.
