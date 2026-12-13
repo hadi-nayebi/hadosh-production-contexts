@@ -22,7 +22,8 @@ def layout(ns, big, k):
     bx = MAR if left else MAR + S + GUT; sx = MAR + B + GUT if left else MAR
     items = [(big, bx, TOP, B, BH), (rest[0], sx, TOP, S, SH), (rest[1], sx, TOP + SH + GUT, S, SH)]
     y2 = TOP + BH + GUT + 40
-    for j, n in enumerate(rest[2:5]): items.append((n, MAR + j * (T3 + GUT), y2, T3, T3H))
+    row = rest[2:5]; cw = T3 if len(row) == 3 else (UW - GUT) // 2; chh = round(cw * 9 / 16)
+    for j, n in enumerate(row): items.append((n, MAR + j * (cw + GUT), y2, cw, chh))
     return items
 
 def pages(P, fr, newp, header, fnt, LOG, Lt):

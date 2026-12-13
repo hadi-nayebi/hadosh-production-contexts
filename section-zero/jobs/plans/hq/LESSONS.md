@@ -4428,3 +4428,20 @@ Definitions read in src/lessons.md (4303 lines): L-367 src/lessons.md:4123, L-36
 | L-373 | applied (narrow): worked entirely from local fetched copies (src/lessons.md, src/B055.md, src/desc03.json, HQ-fresh.json) with no GitHub wait; plans/manifesto/20261212-22.md fetched empty/absent (src/manifesto.md 0 bytes) was noted and written around locally, not treated as a blocker. No fragment gap line was closed by this row, so no gap closure is claimed | 21:05 |
 | L-374 | not applied: whole-file grep 'CLOSED.*B055.md' in src/B055.md = 15 hits, incl. pass-log/review self-cites at src/B055.md:229, src/B055.md:391, src/B055.md:402, src/B055.md:444 — found and named here, but this manifesto row re-closed none of them to an outside source, so the selfcite stamps stand. Owed: re-close each duplicate stamp itself (src/lessons.md:4299) | 21:05 |
 Counts: lessons_checked=8 applied=2 not_applied=6 partial=2 (L-367 position-read, L-368 py_compile) sourced=8 duplicates=0 gaps_closed=0 gaps_opened=0 plan_ready=no json_writes=0. Local only, no GitHub/HQ. B041-B048 frozen untouched.
+
+## Applied-by — Ravi, L-376..L-379 (2026-12-12 21:25 EST, sz-tldr-5min TLDR-2122)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-376 | applied: B032 pace breach already measured (6.0/5.6 syl/s) written into counted AUDIO with re-take-only spec, not left awaiting taste (plans/context/B032.md AUDIO TLDR-2122) | 21:25 |
+| L-377 | applied: no verdict row left pending this run; TLDR-2122 done-unreviewed paired same run with REVIEW row 9698 pending | 21:25 |
+| L-378 | applied: every TLDR-2122 row cites outside source (groundtruth INDEX/panels, CLOCK.md, intake), none cites its own beat file | 21:25 |
+| L-379 | applied: plan-ready read from newest completeness.detail() per beat, not stale COMPLETENESS.json snapshot (119) | 21:25 |
+
+## L-380 · 2026-12-12 21:25 EST · Ravi — gaps closed is not plan-ready; evidence in uncounted sections scores zero
+- Mistake (general): B029/B031 had gaps_open 0 yet were not plan-ready (frames/chatgpt rows missing), and B032's live/audio evidence sat in PICTURE/ASSETS sections the scorer does not count for live/audio. Closing gap lines felt like finishing while needed rows stayed False.
+- Fix: TLDR-2122 row 9688 consolidated into counted sections only (PICTURE intake rows, OUR FRAMES own+bracket, STABLE, EVENTS table, AUDIO); detail() B029/B031/B032 all plan_ready True gaps0, plan-ready 119->122.
+- How another lane applies it: before claiming a beat done, run completeness.detail(beat) and read needed_missing, not gaps_open; put each evidence row in the section the scorer counts for that requirement.
+- Evidence: plans/context/B029.md B031.md B032.md TLDR-2122 sections; completeness.detail() 21:22.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught; B029+B031+B032 plan-ready, row 9688 | 21:25 |

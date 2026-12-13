@@ -59,7 +59,9 @@ def ring_mask(box, inset=40, outset=6, blur=6):
 R = 16
 WIDE = {2, 6, 8, 15}  # panels with nothing near the rim: wide frame band removes the comic's invented inner felt border
 TAG = (636, 88, 896, 168); CARDS = (14, 310, 262, 556); EIGHT = (944, 1004, 560, 620)
-PATCH = {8: [(300, 230, 1060, 442)], 19: [(330, 440, 1070, 522), TAG], 3: [(946, 466, 1020, 560)], 4: [(612, 552, 700, 628)],
+BOARD = (290, 405, 1110, 555)
+FELT = {5, 10, 12, 14, 22}  # fresh_check_v2: v1 panels with invented inner bands / speckled felt
+PATCH = {20: [BOARD], 22: [BOARD], 8: [(300, 230, 1060, 442)], 19: [(330, 440, 1070, 522), TAG], 3: [(946, 466, 1020, 560), (900, 345, 1075, 405)], 4: [(612, 552, 700, 628)],
          17: [TAG], 18: [TAG], '20a': [TAG], 21: [TAG], '21a': [TAG], 23: [TAG, CARDS], 24: [TAG, CARDS], 25: [TAG, CARDS, (896, 548, 1004, 628)]}
 # exact-content frame patches (Unit 1 v7 method): p08 rule-arm angle, p19 marker position, p03 fading 8, p04 '4' counter,
 # 'c. 1600' tag (regular weight, dark green), the leaf/key cards (open trefoil key bow), the '[8]' box
@@ -79,6 +81,14 @@ for a in sys.argv[3:]:
     m = np.asarray(ring_mask(box, 104, 6, 20), float)[..., None] / 255
     st = np.asarray(styled(fr), float); so = np.asarray(soft(fr), float)
     o = o * (1 - m) + so * m
+    # (3a) plain felt from the frame where the frame itself is plain felt (low local detail), objects stay comic
+    if n in FELT:
+        g = np.asarray(fr.convert('L'), float); gb = np.asarray(fr.convert('L').filter(ImageFilter.GaussianBlur(3)), float)
+        det = np.asarray(Image.fromarray((np.abs(g - gb) * 8).clip(0, 255).astype('uint8')).filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(4)), float)
+        x0, y0, x1, y1 = box; inside = np.zeros_like(g); inside[y0 + 20:y1 - 20, x0 + 20:x1 - 20] = 1
+        fm = (inside * (det < 60)).astype('uint8') * 255
+        fm = np.asarray(Image.fromarray(fm).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(5)), float)[..., None] / 255
+        o = o * (1 - fm) + so * fm
     # (3b) exact-content patches from the frame (Unit 1 v7 method): book corner on every panel + per-panel content fixes
     from PIL import ImageDraw
     pm = Image.new('L', (W, HH), 0); dd = ImageDraw.Draw(pm)

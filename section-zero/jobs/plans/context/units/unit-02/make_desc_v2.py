@@ -77,6 +77,6 @@ D['merge_credit'] = ("Noema: boundary position (noema_boundary_position.md, r-16
                      "REVIEW-1914 recorded it as UNKNOWN for B010-B019 moves, so frames settle every move here.")
 D['asr_log'] = asr_log
 for p in D["panels"]:
-    if p["panel"] == 23 and "low_band" not in p: p["low_band"] = [0.64, 0.97]; p["keepout"].append([0.36, 0.05, 0.48, 0.19])  # recap counter; top band blocked
+    if p["panel"] == 23 and True: p["low_band"] = [0.77, 0.985]; p["keepout"].append([0.36, 0.05, 0.48, 0.19])  # recap counter; top band blocked
 json.dump(D, open(os.path.join(H, 'desc_v2.json'), 'w'), indent=1, ensure_ascii=False)
 print('\n'.join(asr_log)); print(len(P), 'panels')

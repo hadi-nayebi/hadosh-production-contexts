@@ -1,0 +1,201 @@
+[
+ {
+  "job_id": "CTXREV-2113",
+  "author": "ravi",
+  "files": [
+   "context/B012.md",
+   "context/B029.md",
+   "context/B031.md",
+   "context/B032.md",
+   "context/B072.md",
+   "context/B073.md",
+   "context/B089.md",
+   "context/B092.md",
+   "context/CTX_RUN.md",
+   "context/reports/REVIEW-AUDIT-B072-2020.md",
+   "context/reports/REVIEW-AUDIT-B073-2020.md",
+   "context/reports/REVIEW-REVIEW-2014.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/9591.md",
+   "jobs/ctx/9608.md",
+   "jobs/ctx/9625.md",
+   "jobs/ctx/9642.md",
+   "jobs/ctx/9661.md"
+  ],
+  "lines_added": 238,
+  "lines_removed": 49,
+  "beat_bytes": {
+   "B012.md": [
+    26439,
+    27145
+   ],
+   "B029.md": [
+    15570,
+    19912
+   ],
+   "B031.md": [
+    17326,
+    20846
+   ],
+   "B032.md": [
+    27131,
+    31071
+   ],
+   "B072.md": [
+    143443,
+    143455
+   ],
+   "B073.md": [
+    144929,
+    144941
+   ],
+   "B089.md": [
+    156065,
+    156077
+   ],
+   "B092.md": [
+    133650,
+    133662
+   ],
+   "CTX_RUN.md": [
+    10311,
+    10804
+   ],
+   "REVIEW-AUDIT-B072-2020.md": [
+    0,
+    380
+   ],
+   "REVIEW-AUDIT-B073-2020.md": [
+    0,
+    376
+   ],
+   "REVIEW-REVIEW-2014.md": [
+    0,
+    388
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "desc_v2 check 28/28 B019 P23; 16 gaps B029-B032->0; reviews yes x5; desc gate newest-only",
+  "enqueued_at": 1797128615.128481
+ },
+ {
+  "job_id": "UPDF-CTX-2043",
+  "author": "ravi",
+  "files": [
+   "context/B022.md",
+   "context/B023.md",
+   "context/B024.md",
+   "context/B027.md",
+   "context/B028.md",
+   "context/B029.md",
+   "context/B030.md",
+   "context/B031.md",
+   "context/B032.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 21,
+  "beat_bytes": {
+   "B022.md": [
+    26671,
+    26672
+   ],
+   "B023.md": [
+    25204,
+    25205
+   ],
+   "B024.md": [
+    26315,
+    26316
+   ],
+   "B027.md": [
+    23708,
+    23709
+   ],
+   "B028.md": [
+    27351,
+    27352
+   ],
+   "B030.md": [
+    25708,
+    25709
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797128617.7460637
+ },
+ {
+  "job_id": "TLDR-2122",
+  "author": "ravi",
+  "files": [
+   "context/B029.md",
+   "context/B031.md",
+   "context/B032.md",
+   "context/reports/TLDR-2122.md",
+   "jobs/ctx/9688.md",
+   "jobs/ctx/9698.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-2122.md": [
+    0,
+    856
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B029+B031+B032 plan-ready 119->122 counted-section consolidation",
+  "enqueued_at": 1797128630.7524207
+ },
+ {
+  "job_id": "SYNC-MERGE-2126",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3208.md",
+   "jobs/ctx/9441.md",
+   "jobs/ctx/9443.md",
+   "jobs/ctx/9444.md",
+   "jobs/ctx/9445.md",
+   "jobs/ctx/9446.md",
+   "jobs/ctx/9447.md",
+   "jobs/ctx/9510.md",
+   "jobs/ctx/9511.md"
+  ],
+  "lines_added": 96,
+  "lines_removed": 158,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2127",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/collage_u02.py",
+   "context/units/unit-02/desc_v2.json",
+   "context/units/unit-02/fresh_check_v2.md",
+   "context/units/unit-02/grade_v2.py",
+   "context/units/unit-02/make_desc_v2.py"
+  ],
+  "lines_added": 63,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "fresh_check_v2.md": [
+    0,
+    4747
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
