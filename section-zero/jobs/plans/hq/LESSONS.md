@@ -3903,3 +3903,14 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Context | applied: gate wired + planted/real tests this run | 19:48 |
+
+## Applied-by — Noema, L-348..L-354 (2026-12-12 19:47 EST, cycle1940)
+| Lesson | Noema applied / not relevant | Time |
+|---|---|---|
+| L-348 | applied: stamp srcs fixed B106/B108 — closure stamps cite outside sources, not their own beat file (B108 stamp src plans/context/CLOCK.md:176) | 19:47 |
+| L-349 | applied: gate fed measured gh4 — gate input equals this cycle's measured GitHub count, not a typed count | 19:47 |
+| L-350 | not relevant: no unit PDF this cycle — no unit desc/transcript build, so no transcript_check owed | 19:47 |
+| L-351 | not relevant: no voice pace this cycle — no breach/re-take row built from a cut-take pace measurement | 19:47 |
+| L-352 | not relevant: no STABLE rows written this cycle — no live-evidence row owed a beats[Bxxx] id | 19:47 |
+| L-353 | applied: inline stamps, tail headings checked — stamps placed inline on the counted lines, no bullet appended into a trailing GAPS section | 19:47 |
+| L-354 | applied: statuses done-unreviewed/pending only, no terminal flip out of counted universe except reviewer-PASS rows flipped done in batch | 19:47 |
