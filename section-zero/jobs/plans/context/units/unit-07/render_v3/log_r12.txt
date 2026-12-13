@@ -64,3 +64,20 @@ Fra:1 Mem:12.91M (Peak 13.96M) | Time:00:05.51 | Mem:0.56M, Peak:0.56M | Scene, 
 Fra:1 Mem:12.91M (Peak 13.96M) | Time:00:05.51 | Mem:0.56M, Peak:0.56M | Scene, ViewLayer | Sample 0/16
 Fra:1 Mem:79.72M (Peak 79.72M) | Time:00:21.60 | Remaining:04:01.35 | Mem:67.35M, Peak:67.35M | Scene, ViewLayer | Sample 1/16
 Fra:1 Mem:79.72M (Peak 79.72M) | Time:02:01.60 | Remaining:01:30.29 | Mem:67.35M, Peak:67.35M | Scene, ViewLayer | Sample 9/16
+Fra:1 Mem:107.85M (Peak 150.04M) | Time:08:11.44 | Mem:67.35M, Peak:67.35M | Scene, ViewLayer | Sample 16/16
+Fra:1 Mem:107.85M (Peak 150.04M) | Time:08:11.70 | Mem:67.35M, Peak:67.35M | Scene, ViewLayer | Finished
+Fra:1 Mem:40.49M (Peak 150.04M) | Time:08:14.21 | Compositing
+Fra:1 Mem:40.49M (Peak 150.04M) | Time:08:14.52 | Compositing | Initializing execution
+Fra:1 Mem:54.62M (Peak 150.04M) | Time:08:16.50 | Compositing | Operation 2-7
+Fra:1 Mem:68.68M (Peak 150.04M) | Time:08:18.40 | Compositing | Operation 3-7
+Fra:1 Mem:68.68M (Peak 150.04M) | Time:08:33.39 | Compositing | Operation 4-7
+Fra:1 Mem:68.68M (Peak 150.04M) | Time:08:33.39 | Compositing | Operation 5-7
+Fra:1 Mem:68.68M (Peak 150.04M) | Time:08:33.39 | Compositing | Operation 6-7
+Fra:1 Mem:54.62M (Peak 150.04M) | Time:08:33.73 | Compositing | Operation 7-7
+Fra:1 Mem:54.62M (Peak 150.04M) | Time:08:34.39 | Compositing | Operation 8-7
+Saved: 'r12.png'
+Time: 08:44.29 (Saving: 00:09.69)
+
+RENDERED r12.png [1.4500000476837158, -7.199999809265137, 1.399999976158142] r12.png
+
+Blender quit

@@ -20,3 +20,9 @@ Next: P6–P9 (speed, ghosts, tags), P13–P18 slow reveal + 3D bend, P21–P25 
 - Fixes: shafts 1.45x thicker, 32 samples (noise); P3 axes lit grey tubes, history axis shortened under the tag; P8 camera raised 13 deg; P9 axes positive halves only, thin grey lit, "history" label at its head; P12 NEW 3D head-on render (same layout P13 continues; P11 stays the held film frame); P16 low view from behind/below the far origin; P17 trireme given its own direction (dir_override), camera higher for depth, label moved off shafts; P19 head-on from the other side; P24 lettering moved off shafts.
 - All 23 render panels re-rendered through render_slot.sh (one hold per batch, queue waits ~20-35 min; two runtime restarts killed the chain, relaunched from the last RENDERED panel).
 - Pre-check PDF v4work/test_v8.pdf (21 pages, raw 72.5). Fresh check v8 by a different worker running -> fresh_check_v8.md.
+
+## FINAL (2026-12-13 14:41 EST)
+- Fresh check v8 (agent fa40a718): 23/27; OFF P8 P9 P12 P24. After v8: P8 camera re-fit (min head separation 44 px, all heads distinct), P24 reframed (head clear of balloon, runabout head in frame), P9 axis labels at their own axis heads with leaders. Not re-checked by a fresh worker.
+- Open: P11->P12 layout jump (film frame vs photograph layout) - decision owed.
+- Final PDF unit-05-storyboard-v4.pdf: 21 pages, raw 85.9, gate FAIL -> score 79 (cap), cover note on page 1. sha256 be51dd71ca4b1f5c3797d69cfc8a2c368ae8a41013a2f320973256ff59d2ccf2. Copy in ~/workspace/your_files/section-zero/.
+- jobcommit UPDF-MATCH-U05 queued 14:41 (37 text files); landing not yet seen.

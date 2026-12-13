@@ -2,13 +2,14 @@
  "version": "v2",
  "panels": [
   {
-   "panel": 2,
-   "beat": "B087.1",
-   "img": "p02.jpg",
-   "src": "v2work/render/p02.png",
+   "panel": 3,
+   "beat": "B087.2",
+   "img": "p03.jpg",
+   "src": "v2work/render/p03.png",
    "visual": "new",
    "balloons": [
-    "When we started building this concept space, the first idea we named was boatness."
+    "We made that word up.",
+    "We could have simply used boat for what all boats share."
    ],
    "tags": [
     "boatness"
@@ -22,13 +23,19 @@
    ],
    "balloon_boxes": [
     [
-     0.441,
-     0.724,
-     0.769,
-     0.95
+     0.02,
+     0.03,
+     0.291,
+     0.139
+    ],
+    [
+     0.582,
+     0.516,
+     0.984,
+     0.688
     ]
    ],
-   "area": 0.074
+   "area": 0.099
   }
  ],
  "dimension_count": null

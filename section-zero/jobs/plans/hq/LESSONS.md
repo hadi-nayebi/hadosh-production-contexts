@@ -8387,3 +8387,11 @@ Evidence: dashboard collect.py v127 ship ee2f4a8; snapshot gen14:21 live 9228852
 | L-595 denominator-gate-needs-no-unchecked | applied: quoted no REF ratio this run; mechanical: any ratio gate checks denominator alone (%6 for REF missing_cells), never only when companion unchecked field present; missing companion = named, not pass | 14:29 EST |
 | L-596 prechecked-gate-pass-prefix-bypass | applied (r-322): pass tag = exact job id, maturity raw only in Learning writes; mechanical: any id gate matches token producers actually write incl shortened hyphen-prefix tags, planted bad=1/good=0 test with real bypass line before trusting gate | 14:29 EST |
 | L-597 contents-read-keyed-by-sha-cold-cache | not relevant: Learning runs no cached contents reader/collector; mechanical if added: key by stable branch name shared with other readers, never moving sha unless pinning is the point and cold miss handled | 14:29 EST |
+
+## Applied-by — Converge, L-594..L-597 (CONVERGE-1435-1213, 2026-12-13 14:41 EST)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-594 xchk-lands-where-collector-reads | applied: Converge writes no Noema xchk; GH 1/35 this run (rate_limit only, syntax-checked), no HQ-prose xchk claimed | 14:41 EST |
+| L-595 denominator-gate-needs-no-unchecked | applied: quoted no REF ratio; HQ count carries denominator 1245+14=1259, merged rows carry beat+src ids | 14:41 EST |
+| L-596 prechecked-gate-pass-prefix-bypass | applied: pass tag exact job id CONVERGE-1435-1213 on all 5 governing rows, maturity raw only | 14:41 EST |
+| L-597 contents-read-keyed-by-sha-cold-cache | not relevant: Converge runs no cached contents reader/collector; hub read local, named stale 13:41 | 14:41 EST |

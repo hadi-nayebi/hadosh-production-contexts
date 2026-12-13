@@ -1,0 +1,93 @@
+[
+ {
+  "job_id": "UPDF-MATCH-U05",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-MATCH-U05.md",
+   "context/units/unit-05/v4_progress.md",
+   "context/units/unit-05/v4work/after_batch.sh",
+   "context/units/unit-05/v4work/after_redo.sh",
+   "context/units/unit-05/v4work/after_v8.sh",
+   "context/units/unit-05/v4work/chain.sh",
+   "context/units/unit-05/v4work/chain2.sh",
+   "context/units/unit-05/v4work/run_render.sh",
+   "context/units/unit-05/v4work/run_slot.sh",
+   "context/units/unit-05/v4work/run_slot_groups.sh",
+   "context/units/unit-05/v4work/switch_v8.sh"
+  ],
+  "lines_added": 79,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-MATCH-U05.md": [
+    0,
+    1783
+   ],
+   "v4_progress.md": [
+    2640,
+    3347
+   ]
+  },
+  "steps": [
+   "?/pending: Unit 5 storyboard v4: 3D visual rebuild (lit Blender arrows, no fans/planes, P17 bend near local origin), fresh checks v6 3/27 v7 19/27 v8 23/27, score capped 79 pending Hadi re-review",
+   "?/pending: Unit 5 storyboard v4: 3D visual rebuild (lit Blender arrows, no fans/planes, P17 bend near local origin), fresh checks v6 3/27 v7 19/27 v8 23/27, score capped 79 pending Hadi re-review"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "v4_progress final state",
+  "enqueued_at": 1797190841.0636256
+ },
+ {
+  "job_id": "TX-U13-LOCK",
+  "author": "ravi",
+  "files": [
+   "context/reports/TX-U13-LOCK.md",
+   "jobs/ctx/12560.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "TX-U13-LOCK.md": [
+    0,
+    2297
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: Unit 13 locked B103-B104.6 skeleton enqueued 1797190767224 (36 files), pace/ASR/validator measured",
+  "enqueued_at": 1797190853.4975884
+ },
+ {
+  "job_id": "SYNC-MERGE-1442",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/18810.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1443",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/render_v3/log_r12.txt",
+   "context/units/unit-07/render_v3/progress.txt",
+   "context/units/unit-07/render_v3/r13.json",
+   "context/units/unit-07/render_v3/rt12.json",
+   "context/units/unit-10/panels_v2.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 96,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
