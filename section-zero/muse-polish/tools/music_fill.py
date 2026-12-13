@@ -9,6 +9,8 @@ a beat time or the duration changes; `--check` fails when the stored edits are s
   music.plan = {
     "analysis": "<asset id of the score's analysis JSON>"   (grid, reserved bars, bar self-similarity S),
     "anchors":  [{"beat": "B036", "bar": 65, "why": "..."}, ...]   bar `bar` of the score starts on the downbeat
+                 (or {"at_s": 208.2846, "bar": 35, "as_fill": true}: by film time; as_fill = crossfade/why as a fill join,
+                  used to keep a join that is already live while the film grows)
                  nearest the beat's start (film time); first anchor implied: bar `start_bar` (default 1) at t=0,
     "ending":   {"bars": [69, 74], "why": "..."}   last segment; placed so its closing downbeat is the first one
                  at or after the film end,
@@ -107,8 +109,10 @@ def fill(first, n, nxt):
 # ---- anchors -> film bar index K (bar K+1 of the film grid starts at d0 + K*bar)
 anchors = [{'beat': None, 'bar': P.get('start_bar', 1), 'K': 0, 't': 0.0, 'why': 'film start'}]
 for x in P['anchors']:
-    if x['beat'] not in times: sys.exit(f"music_fill: anchor beat {x['beat']} has no time ({src})")
-    t = times[x['beat']]; K = round((t - d0) / bar)
+    if 'at_s' in x: t = float(x['at_s']); x = {'beat': f"t={x['at_s']}", **x}   # anchor by film time (e.g. keep a join that is already live)
+    elif x['beat'] not in times: sys.exit(f"music_fill: anchor beat {x['beat']} has no time ({src})")
+    else: t = times[x['beat']]
+    K = round((t - d0) / bar)
     if K <= anchors[-1]['K']: sys.exit(f"music_fill: anchor {x['beat']} not after the previous one")
     anchors.append({**x, 'K': K, 't': t})
 eb = P['ending']['bars']; nend = eb[1] - eb[0] + 1
@@ -137,6 +141,7 @@ for k in range(1, len(seq) + 1):
         sm = seam(bars[0], edits[-1]['bars'][1]); ax = anchorK.get(s0)
         if ax is None:                        # anchor met inside this segment by playing on
             pass
+        if ax and ax.get('as_fill'): ax = None        # anchor that keeps a fill join: crossfade/why by the fill rule
         xb = xr['beats'][2] if ax else (xr['beats'][0] if sm >= xr['seam_hi'] else xr['beats'][1] if sm >= xr['seam_lo'] else xr['beats'][2])
         e['xfade_beats'] = xb; e['seam'] = round(sm, 3)
         why = (f"anchor: bar {bars[0]} on {ax['beat']} ({ax['t']:.3f} s, downbeat {at - ax['t']:+.3f} s) - {ax.get('why', '')}" if ax

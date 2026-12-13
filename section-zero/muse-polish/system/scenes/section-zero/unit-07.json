@@ -1,0 +1,651 @@
+{
+ "_readme": [
+  "unit-07 AUDIO LAYER compartment (Hadi 2026-12-13 14:04 EST): Unit 7: house local map, materials, the concept space grows.",
+  "Every beat = its own audio take + values for the pauses around it (layout.beats: lead_s before the voice, tail_s after it, silent_s for a beat with no narration; layout.pause_after_s after the unit). Times in beats/audio_runs/units are GENERATED from those values by tools/audio_layout.py --write (then tools/music_fill.py --write). Change spacing by editing a value, never a time.",
+  "No picture yet: beats carry no layers and no background image (the film background colour shows), so this unit plays as a podcast-style explainer. Visual layers are later atomic jobs from the approved unit PDF, one element at a time.",
+  "Takes: Ravi TTS placeholders of the LOCKED wording (pace 4.8-5.4 syl/s speech-only, never time-stretched, never clone); one-for-one swap when Hadi clone takes exist."
+ ],
+ "units": [
+  {
+   "id": "unit-07",
+   "name": "Unit 7: house local map, materials, the concept space grows",
+   "purpose": "locked transcript unit-07, audio layer",
+   "beats": [
+    "B066",
+    "B079"
+   ],
+   "start": 511.200648,
+   "end": 590.016566,
+   "theme_rules": {
+    "look": "no picture yet (audio layer)"
+   },
+   "scope": "audio layer first; visuals from the approved unit PDF",
+   "source": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md"
+  }
+ ],
+ "layout": {
+  "run": "audio-unit-07",
+  "pause_after_s": 0.0,
+  "beats": [
+   {
+    "id": "B066",
+    "clip": "voice-b066",
+    "take": "ravi-b066",
+    "take_s": 6.840667,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B067",
+    "clip": "voice-b067",
+    "take": "ravi-b067",
+    "take_s": 6.104208,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B068",
+    "clip": "voice-b068",
+    "take": "ravi-b068",
+    "take_s": 6.068917,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B068.1",
+    "clip": "voice-b068.1",
+    "take": "ravi-b068.1",
+    "take_s": 6.1015,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B071",
+    "clip": "voice-b071",
+    "take": "ravi-b071",
+    "take_s": 5.429167,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B076",
+    "clip": "voice-b076",
+    "take": "ravi-b076",
+    "take_s": 8.233667,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B073",
+    "clip": "voice-b073",
+    "take": "ravi-b073",
+    "take_s": 8.443208,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B075.1",
+    "clip": "voice-b075.1",
+    "take": "ravi-b075.1",
+    "take_s": 4.152208,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B072",
+    "clip": "voice-b072",
+    "take": "ravi-b072",
+    "take_s": 2.878458,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B078",
+    "clip": "voice-b078",
+    "take": "ravi-b078",
+    "take_s": 3.619042,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B081",
+    "clip": "voice-b081",
+    "take": "ravi-b081",
+    "take_s": 7.683167,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B082",
+    "clip": "voice-b082",
+    "take": "ravi-b082",
+    "take_s": 3.319542,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B079",
+    "clip": "voice-b079",
+    "take": "ravi-b079",
+    "take_s": 4.092167,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "B066",
+   "unit": "unit-07",
+   "start": 511.200648,
+   "end": 518.491315,
+   "arc": "ARC-9",
+   "written": {
+    "narration": "At the tip of the house arrow, we have a local map again. Just like the boats, homes spread out by floor area and age."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B066 from the approved unit-07 PDF"
+   }
+  },
+  {
+   "id": "B067",
+   "unit": "unit-07",
+   "start": 518.491315,
+   "end": 525.045523,
+   "arc": "ARC-9",
+   "written": {
+    "narration": "A timber cabin and a stone cottage land close together. Same size, same age. What would tell them apart?"
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B067 from the approved unit-07 PDF"
+   }
+  },
+  {
+   "id": "B068",
+   "unit": "unit-07",
+   "start": 525.045523,
+   "end": 531.56444,
+   "arc": "ARC-9",
+   "written": {
+    "narration": "Give each home a third number: what it's built from. Wood, brick, or stone changes its price and how long it lasts."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B068 from the approved unit-07 PDF"
+   }
+  },
+  {
+   "id": "B068.1",
+   "unit": "unit-07",
+   "start": 531.56444,
+   "end": 538.11594,
+   "arc": "ARC-9",
+   "written": {
+    "narration": "Now the cabin and the cottage pull apart. And homes built from the same material start to point together."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B068.1 from the approved unit-07 PDF"
+   }
+  },
+  {
+   "id": "B071",
+   "unit": "unit-07",
+   "start": 538.11594,
+   "end": 543.995107,
+   "arc": "ARC-9",
+   "written": {
+    "narration": "Pulling back from the house local space, the arrows draw together into the shared direction for house."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B071 from the approved unit-07 PDF"
+   }
+  },
+  {
+   "id": "B076",
+   "unit": "unit-07",
+   "start": 543.995107,
+   "end": 552.678774,
+   "arc": "ARC-9",
+   "written": {
+    "narration": "But the differences we saw up close don't vanish. Each material leaves a small step of its own: a direction for wood, for brick, for stone."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B076 from the approved unit-07 PDF"
+   }
+  },
+  {
+   "id": "B073",
+   "unit": "unit-07",
+   "start": 552.678774,
+   "end": 561.571982,
+   "arc": "ARC-9",
+   "written": {
+    "narration": "The boat map left steps too. The houseboat's step pointed toward house. The cutter's points toward patrol, and the others toward sport and transport."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B073 from the approved unit-07 PDF"
+   }
+  },
+  {
+   "id": "B075.1",
+   "unit": "unit-07",
+   "start": 561.571982,
+   "end": 566.17419,
+   "arc": "ARC-9",
+   "written": {
+    "narration": "So inside one category, smaller directions sort things into kinds."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B075.1 from the approved unit-07 PDF"
+   }
+  },
+  {
+   "id": "B072",
+   "unit": "unit-07",
+   "start": 566.17419,
+   "end": 569.502648,
+   "arc": "ARC-9",
+   "written": {
+    "narration": "From here, boats and houses trace back to one origin."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B072 from the approved unit-07 PDF"
+   }
+  },
+  {
+   "id": "B078",
+   "unit": "unit-07",
+   "start": 569.502648,
+   "end": 573.57169,
+   "arc": "ARC-10",
+   "written": {
+    "narration": "Size, age, and speed join them, each with a direction of its own."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B078 from the approved unit-07 PDF"
+   }
+  },
+  {
+   "id": "B081",
+   "unit": "unit-07",
+   "start": 573.57169,
+   "end": 581.704857,
+   "arc": "ARC-10",
+   "written": {
+    "narration": "Now the directions regroup. Wood and stone come from nature. Boats, houses, and bricks are things people make. Size, age, and speed are how we describe them."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B081 from the approved unit-07 PDF"
+   }
+  },
+  {
+   "id": "B082",
+   "unit": "unit-07",
+   "start": 581.704857,
+   "end": 585.474399,
+   "arc": "ARC-10",
+   "written": {
+    "narration": "Patrol, sport, and transport gather too. They're things people do."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B082 from the approved unit-07 PDF"
+   }
+  },
+  {
+   "id": "B079",
+   "unit": "unit-07",
+   "start": 585.474399,
+   "end": 590.016566,
+   "arc": "ARC-10",
+   "written": {
+    "narration": "Together, these directions make our concept space. And there's room for many more."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B079 from the approved unit-07 PDF"
+   }
+  }
+ ],
+ "assets": {
+  "ravi-b066": {
+   "src": "assets/audio/voice/placeholder-ravi/B066_ravi.wav",
+   "sha256": "cc0f13dadcd7af1c0c423d4e008e0dc1d05ee653fe8be6238233d90e202562bb",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B066: \"At the tip of the house arrow, we have a local map again. Just like the boats, homes spread out by floor area and age.\" 6.840667 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 111, not time-stretched, 30 syl pace 5.114 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "ravi-b067": {
+   "src": "assets/audio/voice/placeholder-ravi/B067_ravi.wav",
+   "sha256": "baf661eea1ff6f031389e0e04046129e767cd4423085c8b8464f99728452b7dc",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B067: \"A timber cabin and a stone cottage land close together. Same size, same age. What would tell them apart?\" 6.104208 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 118, not time-stretched, 25 syl pace 5.01 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "ravi-b068": {
+   "src": "assets/audio/voice/placeholder-ravi/B068_ravi.wav",
+   "sha256": "1f6bedfdf3af6510a06d10e8e173aaad5a0a0c3e24b30b18ff56c408e6ed4ad7",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B068: \"Give each home a third number: what it's built from. Wood, brick, or stone changes its price and how long it lasts.\" 6.068917 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 133, not time-stretched, 24 syl pace 4.904 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "ravi-b068.1": {
+   "src": "assets/audio/voice/placeholder-ravi/B068.1_ravi.wav",
+   "sha256": "928ed5e09c13424647036406d3c0d0177d2a5e0a3d467b3bbd157050dca2744b",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B068.1: \"Now the cabin and the cottage pull apart. And homes built from the same material start to point together.\" 6.1015 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 110, not time-stretched, 27 syl pace 5.286 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "ravi-b071": {
+   "src": "assets/audio/voice/placeholder-ravi/B071_ravi.wav",
+   "sha256": "c7b0367930c4b6e1b98a18e81646af5e6480b8794d2b2ba5c3577d5034508330",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B071: \"Pulling back from the house local space, the arrows draw together into the shared direction for house.\" 5.429167 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 118, not time-stretched, 25 syl pace 5.063 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "ravi-b076": {
+   "src": "assets/audio/voice/placeholder-ravi/B076_ravi.wav",
+   "sha256": "b7aea8abaa6dc1806ff0db38514e875081435c1f1761e0aeb727027a6e4b3153",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B076: \"But the differences we saw up close don't vanish. Each material leaves a small step of its own: a direction for wood, for brick, for stone.\" 8.233667 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 108, not time-stretched, 35 syl pace 5.15 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "ravi-b073": {
+   "src": "assets/audio/voice/placeholder-ravi/B073_ravi.wav",
+   "sha256": "09eb80a1f080a614c5f99e2bc4c4c0f44c5b091c3b135faf904761e828c52ae5",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B073: \"The boat map left steps too. The houseboat's step pointed toward house. The cutter's points toward patrol, and the others toward sport and transport.\" 8.443208 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 112g, not time-stretched, 32 syl pace 4.811 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "ravi-b075.1": {
+   "src": "assets/audio/voice/placeholder-ravi/B075.1_ravi.wav",
+   "sha256": "a577e2f6136fe565dc576d0c7e4a0e6ce88ce21ac1d1271378ccc1e1e3c7b3d1",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B075.1: \"So inside one category, smaller directions sort things into kinds.\" 4.152208 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 132, not time-stretched, 18 syl pace 5.093 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "ravi-b072": {
+   "src": "assets/audio/voice/placeholder-ravi/B072_ravi.wav",
+   "sha256": "ab660a7a7d22eea46c99013f792ada503d981b4166a86d1682863e743220dd6a",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B072: \"From here, boats and houses trace back to one origin.\" 2.878458 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 143b, not time-stretched, 13 syl pace 5.056 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "ravi-b078": {
+   "src": "assets/audio/voice/placeholder-ravi/B078_ravi.wav",
+   "sha256": "629a1362020ca974ec974f896cfca672e236f3b7ada502f4cdb0d3335d83d2ae",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B078: \"Size, age, and speed join them, each with a direction of its own.\" 3.619042 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 139, not time-stretched, 15 syl pace 4.856 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "ravi-b081": {
+   "src": "assets/audio/voice/placeholder-ravi/B081_ravi.wav",
+   "sha256": "75eb3dd2eab68e17ec052803a4d2d92bc80530712bbcc6a817375028217dedcd",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B081: \"Now the directions regroup. Wood and stone come from nature. Boats, houses, and bricks are things people make. Size, age, and speed are how we describe them.\" 7.683167 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 125, not time-stretched, 35 syl pace 5.177 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "ravi-b082": {
+   "src": "assets/audio/voice/placeholder-ravi/B082_ravi.wav",
+   "sha256": "4ff82622da3c277ea5fb44d0eb4e779500b2c76f1599217fc0fb8e505af5c685",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B082: \"Patrol, sport, and transport gather too. They're things people do.\" 3.319542 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 138b, not time-stretched, 14 syl pace 5.035 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "ravi-b079": {
+   "src": "assets/audio/voice/placeholder-ravi/B079_ravi.wav",
+   "sha256": "700fb54fba630aa17a3bdc2ed160fc9f28cfcabb990349ee3a3206e7aae680b7",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B079: \"Together, these directions make our concept space. And there's room for many more.\" 4.092167 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 122, not time-stretched, 19 syl pace 5.216 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  }
+ },
+ "audio_runs": {
+  "audio-unit-07": [
+   {
+    "id": "voice-b066",
+    "asset": "ravi-b066",
+    "time": [
+     511.450648,
+     518.291315
+    ],
+    "gain": 0.891,
+    "why": "B066 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 111, 30 syl pace 5.114 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b066",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b067",
+    "asset": "ravi-b067",
+    "time": [
+     518.741315,
+     524.845523
+    ],
+    "gain": 0.891,
+    "why": "B067 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 118, 25 syl pace 5.01 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b067",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b068",
+    "asset": "ravi-b068",
+    "time": [
+     525.295523,
+     531.36444
+    ],
+    "gain": 0.891,
+    "why": "B068 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 133, 24 syl pace 4.904 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b068",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b068.1",
+    "asset": "ravi-b068.1",
+    "time": [
+     531.81444,
+     537.91594
+    ],
+    "gain": 0.891,
+    "why": "B068.1 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 110, 27 syl pace 5.286 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b068.1",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b071",
+    "asset": "ravi-b071",
+    "time": [
+     538.36594,
+     543.795107
+    ],
+    "gain": 0.891,
+    "why": "B071 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 118, 25 syl pace 5.063 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b071",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b076",
+    "asset": "ravi-b076",
+    "time": [
+     544.245107,
+     552.478774
+    ],
+    "gain": 0.891,
+    "why": "B076 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 108, 35 syl pace 5.15 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b076",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b073",
+    "asset": "ravi-b073",
+    "time": [
+     552.928774,
+     561.371982
+    ],
+    "gain": 0.891,
+    "why": "B073 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 112g, 32 syl pace 4.811 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b073",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b075.1",
+    "asset": "ravi-b075.1",
+    "time": [
+     561.821982,
+     565.97419
+    ],
+    "gain": 0.891,
+    "why": "B075.1 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 132, 18 syl pace 5.093 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b075.1",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b072",
+    "asset": "ravi-b072",
+    "time": [
+     566.42419,
+     569.302648
+    ],
+    "gain": 0.891,
+    "why": "B072 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 143b, 13 syl pace 5.056 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b072",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b078",
+    "asset": "ravi-b078",
+    "time": [
+     569.752648,
+     573.37169
+    ],
+    "gain": 0.891,
+    "why": "B078 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 139, 15 syl pace 4.856 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b078",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b081",
+    "asset": "ravi-b081",
+    "time": [
+     573.82169,
+     581.504857
+    ],
+    "gain": 0.891,
+    "why": "B081 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 125, 35 syl pace 5.177 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b081",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b082",
+    "asset": "ravi-b082",
+    "time": [
+     581.954857,
+     585.274399
+    ],
+    "gain": 0.891,
+    "why": "B082 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 138b, 14 syl pace 5.035 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b082",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b079",
+    "asset": "ravi-b079",
+    "time": [
+     585.724399,
+     589.816566
+    ],
+    "gain": 0.891,
+    "why": "B079 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 122, 19 syl pace 5.216 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b079",
+     "previous": null
+    }
+   }
+  ]
+ }
+}
