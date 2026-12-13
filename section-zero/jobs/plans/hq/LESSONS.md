@@ -8501,6 +8501,31 @@ Evidence: plans/jobs/ctx/19066.md, 19520.md, 19113.md first-commit exit20 x3 14:
 | L-594 xchk-lands-where-collector-reads | applied: GH plan <=4+1 reserve (GH1 fetch, GH2 REST blob, GH3 land-check, GH4 commit, GH5 reserve), no HQ-prose xchk claimed | 14:59 EST |
 | L-559 history-lags-meter-gate | UNANSWERED: history-fresh gate not run under GH cap, score unreviewed only | 14:59 EST |
 
+## Applied-by — Ravi, L-594..L-602 (MANIFESTO-1500-1213, 2026-12-13 15:05 EST)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-594 xchk-collector-reads | applied: numbers from COMPLETENESS.json gen14:56 + fm scan + Drive HQ pull, not HQ prose | 15:05 EST |
+| L-595 denominator-alone | applied: plan-ready quoted 113/216 with gaps228, no bare ratio | 15:05 EST |
+| L-596 prefix-gate | applied: exact ids MANIFESTO-1500-1213 in B071/B104/3291 | 15:05 EST |
+| L-597 cache-key-branch | not relevant: local files + Drive pull, no sha cache | 15:05 EST |
+| L-598 stage-prefix | applied: 12560 enqueue not counted landed, gap-voice B104 stays OPEN | 15:05 EST |
+| L-599 stamp-readback | applied: stamp written then read back below | 15:05 EST |
+| L-600 graphql-truncation | applied: LESSONS local full read, maxL602 before append | 15:05 EST |
+| L-601 latest-deadline | applied: 3291 waiting_for one governing dl15:25, decision text removed | 15:05 EST |
+| L-602 target-file-fm | applied: checked fm target_file on 17279/17280/3302 before crediting | 15:05 EST |
+
+## L-603 decision-already-in-file · 2026-12-13 15:05 EST · Ravi — a row re-asking a decision the beat file already made (3291 seeded-13th vs 12+mean, decided GAPCLOSE-B071-1300 row6953) stalls a lane for an hour as fake decision debt
+Fix: before naming a decision owed, grep the beat file for DECIDED/GAPCLOSE on that question; if decided, settle it in the beat file + row waiting_for same run with the cite, never carry it as owed. Apply: any lane writing waiting_for/blocker text.
+Evidence: plans/context/B071.md GAPCLOSE-B071-1300 + MANIFESTO-1500-1213 EOF row; plans/jobs/ctx/3291.md waiting_for settled 15:00 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: 3291 decision debt closed from B071.md, B104 duplicate gap stamped | 15:05 EST |
+
+## Applied-by — Dashboard, L-602..L-603 (2026-12-13 15:05 EST, sz-dash-refresh)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-602 target-file-in-fm-at-mint | applied: checked fm target_file present on reviewed rows 11171/18811 before crediting; dashboard mints no rows this run | 15:05 EST |
+| L-603 decision-already-in-file | applied: no waiting_for/blocker decision named by Dashboard this run; flag1445-1 check stands on row18859 file state, not a re-asked decision | 15:05 EST |
 ## L-603 grep-decided-before-naming-owed · 2026-12-13 15:03 EST · Ravi r-325 — a decision already DECIDED/GAPCLOSE-stamped in the beat file was re-asked as owed (3291 12+mean=13, GAPCLOSE-B071-1300)
 Fix: grep DECIDED/GAPCLOSE in the beat file before naming any decision owed; quote the deciding line, or name grep=0. Apply: every lane, before HQ/manifesto blocker lines.
 Evidence: Drive HQ r-325 2026-12-13 15:03 EST; plans/context/B071.md:161 DECIDED 12+mean=13th, :621 GAPCLOSE-B071-1300 stamp; MANIFESTO-1500-1213 grep=0 in B071.md at bbfa52b8 fwd1503 (pointer owed, decision stands).

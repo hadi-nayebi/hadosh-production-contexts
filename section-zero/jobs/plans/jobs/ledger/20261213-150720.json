@@ -1,0 +1,94 @@
+[
+ {
+  "job_id": "FIX-STAGEWRITER-PUTBACK",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-STAGEWRITER-PUTBACK.md",
+   "jobs/ctx/18813.md"
+  ],
+  "lines_added": 129,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FIX-STAGEWRITER-PUTBACK.md": [
+    0,
+    4509
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: generic exception after take_all put_backs taken entries, planted RemoteDisconnected test queue restored 2/2 (4/4 pass), report FIX-STAGEWRITER-PUTBACK.md; running loop pid 30684 needs HQ restart to load fix",
+  "enqueued_at": 1797192220.7184346
+ },
+ {
+  "job_id": "UPDF-APPLY-U04-B046",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U04-B046.md",
+   "jobs/ctx/11181.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-APPLY-U04-B046.md": [
+    0,
+    2604
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed",
+  "enqueued_at": 1797192275.5086584
+ },
+ {
+  "job_id": "UPDF-APPLY-U04-B045",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11171.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797192292.417689
+ },
+ {
+  "job_id": "SYNC-MERGE-1507",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/18811.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1507",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/build_pdf_u05_v5.py",
+   "context/units/unit-05/consolidation_v5.json",
+   "context/units/unit-05/v5work/render/p12.proj.json",
+   "context/units/unit-07/render_v3/log_r18.txt",
+   "context/units/unit-07/render_v3/r19.json",
+   "context/units/unit-07/render_v3/rt18.json",
+   "hq/LESSONS.md",
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 512,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

@@ -1,0 +1,91 @@
+{
+ "unit": "unit-05",
+ "version": "v5",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Frames from our own player",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "groundtruth/v1: 26 staging renders 314.2-369.3 s (capture2 --only via render_slot, work/u04-staging copy of muse/sz-next 92fbad7) + the same frames with only the skel-cap nodes removed (nocap, scratch); INDEX.csv; every panel frame inside its beat window or at its proposed moment (CLOCK_TABLE.md check: none outside)"
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "balloons code-lettered from TRANSCRIPT_LOCKED.md (Hadi 22:25): 11 beats + hinge-in, 27 panels, max 2 balloons, Unit 1 lettering; B049.1 silent (no balloon); locked text lettered on all audio-owed and new lines"
+  },
+  {
+   "id": "fresh_check",
+   "label": "Panels vs frames: 0 content, 0 look issues",
+   "weight": 14,
+   "done": 0.85,
+   "evidence": "three independent fresh checks by different workers (none built panels): fresh_check_v6.md 3/27 (emission-only flat strokes) -> lit-material rebuild; fresh_check_v7.md 19/27 (OFF P3 P8 P9 P13 P16 P17 P19 P24) -> all 8 fixed; fresh_check_v8.md 23/27 (OFF P8 P9 P12 P24); P8 camera + P24 reframe re-rendered and P9 axis labels moved to their own axis heads after v8; P11->P12 layout jump still open (film's held frame and the photograph use different arrangements)"
+  },
+  {
+   "id": "description",
+   "label": "Every line: real spoken time + what moves",
+   "weight": 15,
+   "done": 0.9,
+   "evidence": "desc_v1.json: 27 panels, moves 27/27 from our frames (skeleton cards, void, recede, side view named; not-built named), ASR old-take times on 19/27 panels; 8 new-line panels carry proposed moments only (no take exists); one PROPOSED idea per beat 12/12 sourced + labelled; Noema keep-outs 11/11 carried; v2: moves text for the 17 new panels names what the film lacks"
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 0.9,
+   "evidence": "CLOCK_TABLE.md: staging JSON beat windows vs ASR speech per beat, lead/tail 0.08-0.57 s, no panel outside its window; left: new beats have no window until row 9946 lands"
+  },
+  {
+   "id": "comic",
+   "label": "Real 3D visuals (Hadi rules 03:47)",
+   "weight": 15,
+   "done": 0.7,
+   "evidence": "v4: 23 panels are real 3D (Blender Cycles lit tube+cone arrows, Principled coat material + camera-relative key/rim/fill, measured shaft luminance gradient 23-50% in v7/v8 checks), seeded data_u05_v4.json, scene_u05_v4.py; P2/P3 = the film's B033 photograph; no fans/planes; P17 equation bend with 13 visible arrows; P12 new head-on render. Not re-reviewed by Hadi; P1 hinge + P10/P11 film frames kept; shafts 2-3 px at phone size (checker: still close to neon lines) and end-on heads read as balls on pins"
+  },
+  {
+   "id": "visuals",
+   "label": "Every panel an actual visual, each image once",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "visual_gate.py v3 + v4 fresh check; HARD CAP 79 (L-465) until Hadi re-review"
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF",
+   "weight": 5,
+   "done": 0.2,
+   "evidence": "Noema's desc_noema_v1.json (11 beat keep-out rules, against TRANSCRIPT_LOCKED.md) merged into the description and checked against our frames (all 11 hold); her cross-check of this PDF itself still open"
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "Hadi 22:25 EST: TRANSCRIPT_LOCKED.md (v12)"
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Hadi's last 1%"
+  }
+ ],
+ "eta_final_est": "v4 after Hadi's stamp of the visual layer (est.)",
+ "cover_note": "visuals under rework after Hadi review 03:47, not approved — score capped at 79 until Hadi re-reviews",
+ "left": [
+  "Hadi re-review of the 3D visual layer (score stays <=79 until then)",
+  "runabout colour: orange in P4-P9 (photo/tag map), lime from P12 on (film slot) - tag text keeps the word identifiable",
+  "shaft thickness another ~1.3-1.5x and end-on head shading (checker v8 suggestions; matches/departs from film's thin arrows = Hadi's call)",
+  "audio rows for new lines (unchanged from v3)",
+  "Noema cross-check of the merged PDF"
+ ],
+ "changes": [
+  "P12-P27 re-rendered on the FILM's held-frame arrangement (staging b052 tips, head-on f=1000): P12 is a pure push-in on P10/P11, so nothing jumps at 'Look closer'; P27 returns to the same pattern",
+  "every word keeps its v4 colour and sits where that colour's arrow sat in the film frame; runabout takes the film's lime (coracle slot) from P12 on",
+  "P22-P24: coloured arrows visibly dim (alpha 0.45) under the white average arrow; P17 'local origin' label gets a leader to the knot",
+  "kept all v4 rules: lit tube + cone arrows, v4 thickness (not thickened, Hadi's call), 13 arrows, equation bend at the local origin (P17), slow reveal P13-P16; P1-P11 unchanged from v4 (P8/P9 fixes re-checked)"
+ ]
+}
