@@ -1,0 +1,127 @@
+[
+ {
+  "job_id": "LAYER-BG-U05",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-BG-U05.md",
+   "jobs/QUEUE_TIERS.md",
+   "jobs/ctx/20555.md",
+   "jobs/ctx/20595.md",
+   "jobs/ctx/20635.md",
+   "jobs/ctx/20675.md",
+   "jobs/ctx/20715.md",
+   "jobs/ctx/20755.md",
+   "jobs/ctx/20795.md",
+   "jobs/ctx/20835.md",
+   "jobs/ctx/20875.md",
+   "jobs/ctx/20915.md",
+   "jobs/ctx/20955.md",
+   "jobs/ctx/21195.md"
+  ],
+  "lines_added": 394,
+  "lines_removed": 23,
+  "beat_bytes": {
+   "LAYER-BG-U05.md": [
+    0,
+    2307
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "waiting",
+  "what": "LAYER 1 BACKGROUND plan + 11 LAYER-BG rows (Units 4-14), all waiting on AUDIO-BASE-100 (Hadi 15:49); U05 prototype report (not pushed); 21195 duplicate; queue_tiers LAYER-BG=T0",
+  "enqueued_at": 1797195128.6035182
+ },
+ {
+  "job_id": "LEARN-1543-1213",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/21635.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "learning 1543: L-613 + applied, uptake, HQ",
+  "enqueued_at": 1797195133.0061839
+ },
+ {
+  "job_id": "REV-1543-1213",
+  "author": "ravi",
+  "files": [
+   "context/B107.2.md",
+   "context/reports/REV-1543-1213.md",
+   "jobs/ctx/20995.md",
+   "jobs/ctx/21235.md"
+  ],
+  "lines_added": 72,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B107.2.md": [
+    3315,
+    3315
+   ],
+   "REV-1543-1213.md": [
+    0,
+    2426
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review 5 rows yes ok22/wrong3 (REV-1543-1213 row21235)",
+  "enqueued_at": 1797195328.3879507
+ },
+ {
+  "job_id": "UNITS-B0865-OWNER",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11481.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797195377.9046438
+ },
+ {
+  "job_id": "SYNC-MERGE-1557",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10893.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1557",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/REF.md",
+   "context/units/unit-10/v2work/render/p24.proj.json"
+  ],
+  "lines_added": 16,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "REF.md": [
+    11052,
+    12099
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -1,25 +1,23 @@
-# QUEUE_TIERS — generated 2026-12-13 15:06 EST by context/queue_tiers.py (do not hand-edit; regenerate each run)
+# QUEUE_TIERS — generated 2026-12-13 15:51 EST by context/queue_tiers.py (do not hand-edit; regenerate each run)
 
 Slots shared (Hadi 20:07): vertical B036–B040 ≥2 · T0/T1 build ≥2 · TX transcript ≥1 (Hadi 21:10) · T2 recipe ≥1 (incl. UPDF unit-PDF creation, playbooks/UNIT.md) · UPDF-APPLY/VERIFY ≤1 slot (learning share, Hadi 13:46) · UPDF-ALT only in idle slots · T4 OBSERVE fills the rest. Claim the oldest row in a tier first.
 
 | tier | what | open | pending | waiting-context | claimed/running | ravi | noema |
 |---|---|---|---|---|---|---|---|
-| T0 | AUDIO-U##/AUDIO-B### + SKEL / SKEL-U — audio layer first: unit compartments, one take per beat, pause values, one music bed, pushed LIVE (Hadi 2026-12-13 14:04) | 18 | 18 | 0 | 0 | 17 | 0 |
-| T1 | ATOM/LAYER/TX/ALT — build from existing context (TX = transcript line atoms, playbooks/TX.md, ≥1 slot; ALT = A/B versions, playbooks/ALT.md) | 403 | 186 | 213 | 2 | 330 | 71 |
+| T0 | AUDIO-U##/AUDIO-B### + LAYER-BG-U## (layer 1 background, LAYER1_BACKGROUND.md) + SKEL / SKEL-U — audio layer first: unit compartments, one take per beat, pause values, one music bed, pushed LIVE (Hadi 2026-12-13 14:04) | 15 | 15 | 0 | 0 | 13 | 0 |
+| T1 | ATOM/LAYER/TX/ALT — build from existing context (TX = transcript line atoms, playbooks/TX.md, ≥1 slot; ALT = A/B versions, playbooks/ALT.md) | 411 | 194 | 213 | 2 | 338 | 71 |
 | T2 | RECIPE — rows closing plan-ready | 42 | 42 | 0 | 0 | 40 | 1 |
 | T3 | vertical PLAN/EXECUTE/VERIFY | 3 | 3 | 0 | 0 | 3 | 0 |
-| T4 | breadth OBSERVE | 103 | 101 | 2 | 0 | 85 | 1 |
-| all | | 569 | | | | | |
+| T4 | breadth OBSERVE | 106 | 101 | 2 | 3 | 88 | 1 |
+| all | | 577 | | | | | |
 
 waiting-context = PLAN-ATOM/LAYER rows short of context (waiting_for: names the row/gap); context/rail_scan.py resumes them each cycle when it lands.
 
-## T0 — AUDIO-U##/AUDIO-B### + SKEL / SKEL-U — audio layer first: unit compartments, one take per beat, pause values, one music bed, pushed LIVE (Hadi 2026-12-13 14:04) (first 60 by row)
+## T0 — AUDIO-U##/AUDIO-B### + LAYER-BG-U## (layer 1 background, LAYER1_BACKGROUND.md) + SKEL / SKEL-U — audio layer first: unit compartments, one take per beat, pause values, one music bed, pushed LIVE (Hadi 2026-12-13 14:04) (first 60 by row)
 
 | row | id | beat | status | owner |
 |---|---|---|---|---|
 | 18859 | SKEL-U03-AUDIO | B036 | pending | context |
-| 19153 | AUDIO-U04-PAUSE | B040 | pending | ravi |
-| 19193 | AUDIO-U05-PAUSE | B049 | pending | ravi |
 | 19233 | AUDIO-U06-PAUSE | B057 | pending | ravi |
 | 19273 | AUDIO-U07-PAUSE | B066 | pending | ravi |
 | 19313 | AUDIO-U08-PAUSE | B079.1 | pending | ravi |
@@ -30,11 +28,10 @@ waiting-context = PLAN-ATOM/LAYER rows short of context (waiting_for: names the 
 | 19560 | AUDIO-U13-PAUSE | B103 | pending | ravi |
 | 19600 | AUDIO-U14-PAUSE | B106 | pending | ravi |
 | 19640 | AUDIO-LOAD | B040 | pending | ravi |
-| 19680 | AUDIO-RUNTIME | B049 | pending | ravi |
 | 19720 | AUDIO-MUSIC | B049 | pending | ravi |
 | 19760 | AUDIO-NOCLIPS | B040 | pending | ravi |
 | 19800 | AUDIO-B103-4 | B103.4 | pending | ravi |
-| 19840 | SKEL-U03-CAPTION-KEYS | B021 | pending | ravi |
+| 20308 | SKEL-U04-CAPTION-KEYS | B037-B048 | pending | ravi-ctxrev |
 
 ## T1 — ATOM/LAYER/TX/ALT — build from existing context (TX = transcript line atoms, playbooks/TX.md, ≥1 slot; ALT = A/B versions, playbooks/ALT.md) (first 60 by row)
 
@@ -49,8 +46,6 @@ waiting-context = PLAN-ATOM/LAYER rows short of context (waiting_for: names the 
 | 10360 | REV-FIX-2343 | B039-B047 | pending | ravi |
 | 10514 | UPDF-U04-V3-BALLOON-0053 | B047 | pending | ravi |
 | 10515 | UPDF-U06-V1-VISUALS-0053 | B057-B065 | pending | ravi |
-| 11191 | UPDF-APPLY-U04-B047 | B047 | running | ravi |
-| 11201 | UPDF-APPLY-U04-B048 | B048 | running | ravi |
 | 11552 | ATOM-B056-1-V-R | B056 | pending | ravi |
 | 11562 | TX-U06-EAR-CHECK | B059.1 | pending | ravi |
 | 11966 | UPDF-FIX-U05-V4-KEEPOUT | B048 | pending | ravi |
@@ -73,6 +68,16 @@ waiting-context = PLAN-ATOM/LAYER rows short of context (waiting_for: names the 
 | 16971 | LAYER-B073-2-R | B073 | pending | ravi |
 | 18428 | ASSET-U13-SPHERE-POINTS | B104.5 | waiting-context | ravi |
 | 18468 | ASSET-U14-GLOWING-TRAY | B107.4 | waiting-context | ravi |
+| 20395 | LAYER-B1072-PIC-1513 | B107.2 | claimed | ravi |
+| 20435 | LAYER-B1073-PIC-1513 | B107.3 | pending | ravi |
+| 20475 | LAYER-B1074-PIC-1513 | B107.4 | pending | ravi |
+| 21275 | REF-U05-1543 | B049-B056 | claimed | ravi |
+| 21395 | LAYER-B0681-PIC-1543 | B068.1 | pending | ravi |
+| 21435 | LAYER-B0871-PIC-1543 | B087.1 | pending | ravi |
+| 21475 | LAYER-B0872-PIC-1543 | B087.2 | pending | ravi |
+| 21515 | LAYER-B0873-PIC-1543 | B087.3 | pending | ravi |
+| 21555 | LAYER-B0874-PIC-1543 | B087.4 | pending | ravi |
+| 21595 | LAYER-B099-PIC-1543 | B099 | pending | ravi |
 | 3115 | LAYER-B040-1 | B040 | pending | ravi |
 | 3116 | LAYER-B040-2 | B040 | pending | ravi |
 | 3117 | LAYER-B040-3 | B040 | pending | ravi |
@@ -92,14 +97,6 @@ waiting-context = PLAN-ATOM/LAYER rows short of context (waiting_for: names the 
 | 3135 | LAYER-B043-3 | B043 | pending | noema |
 | 3136 | LAYER-B043-4 | B043 | pending | noema |
 | 3137 | LAYER-B043-5 | B043 | pending | ravi |
-| 3140 | LAYER-B044-2 | B044 | pending | ravi |
-| 3141 | LAYER-B044-3 | B044 | pending | ravi |
-| 3142 | LAYER-B044-4 | B044 | pending | ravi |
-| 3143 | LAYER-B044-5 | B044 | pending | ravi |
-| 3146 | LAYER-B045-2 | B045 | pending | noema |
-| 3147 | LAYER-B045-3 | B045 | pending | noema |
-| 3148 | LAYER-B045-4 | B045 | pending | noema |
-| 3149 | LAYER-B045-5 | B045 | pending | ravi |
 
 ## T2 — RECIPE — rows closing plan-ready (first 60 by row)
 
@@ -165,6 +162,7 @@ Slot order every cycle: 1 SKEL-U (T0 TX-UNN-LOCK rows) · 1 REF · 1 UPDF (unit 
 | 13168 | ASSET-U04-TRAY-AXES | ASSET | T1 | pending | ravi |
 | 18428 | ASSET-U13-SPHERE-POINTS | ASSET | T1 | waiting-context | ravi |
 | 18468 | ASSET-U14-GLOWING-TRAY | ASSET | T1 | waiting-context | ravi |
+| 21275 | REF-U05-1543 | REF | T1 | claimed | ravi |
 
 ## TX — transcript line atoms (Hadi 21:10, playbooks/TX.md; ≥1 slot every cycle)
 
@@ -178,8 +176,6 @@ open 0 · pending 0 · next: —
 
 | row | id | family | tier | status | owner |
 |---|---|---|---|---|---|
-| 11191 | UPDF-APPLY-U04-B047 | UPDF-APPLY | T1 | running | ravi |
-| 11201 | UPDF-APPLY-U04-B048 | UPDF-APPLY | T1 | running | ravi |
 | 11572 | UPDF-99-U04-R | UPDF-99 | T2 | pending | ravi |
 | 11642 | UPDF-FIX-U09-KEEPOUT | UPDF | T4 | pending | ravi |
 | 11966 | UPDF-FIX-U05-V4-KEEPOUT | UPDF-FIX | T1 | pending | ravi |
@@ -229,4 +225,4 @@ open 0 · pending 0 · next: —
 
 ## T4 by family
 
-AUD 23 · CLK 23 · ASSET 13 · FIX 11 · UPDF 9 · OBSERVE 5 · C 3 · TOOLS 3 · UALT 3 · BUILD 2 · GAPCLOSE 2 · DATA 1 · EXEC-ATOM 1 · DASH 1 · TLDR 1 · DOC 1 · AUD-STEM 1
+AUD 23 · CLK 23 · ASSET 13 · FIX 11 · UPDF 9 · OBSERVE 5 · C 3 · TOOLS 3 · UALT 3 · BUILD 2 · GAPCLOSE 2 · DATA 1 · EXEC-ATOM 1 · DASH 1 · TLDR 1 · CTXREV 1 · REVIEW 1 · GAP 1 · DOC 1 · AUD-STEM 1
