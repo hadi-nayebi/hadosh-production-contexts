@@ -6,7 +6,8 @@
   "SKEL-FIX-B075a (row 5328, 2026-12-12): B075a new Ravi take 5.063000 s (5.13 syl/s, was 5.72 at -35 dB; REALCHECK gap 0.865 already 0.596 after row 5326); B075->B075a and B075a->B076 speech gaps 0.596/0.596 -> 0.289/0.289 s balanced between fixed neighbours (0.650 each needs B076+ chain shift, separate job); B075a start 483.77662 -> 483.544693; B075a end, B076+ and fragment end unchanged, no cross-fragment re-pin.",
   "ATOM-GAP-B071-B072 (row 6200, 2026-12-12): B071->B072 speech gap 4.314 s -> 0.650 s (-35 dB d=0.05, both voice modes; not a unit boundary: unit-12 = B071-B075a in plans/context/UNITS.md, cap 1.2 s). Silence was not intentional: staging B071/B072 are skeleton caption cards on black (no camera move, no hold, no music feature), and the cut's own B071->B072 gap is 1.02 s (plans/context/B071.md AUDIO/handoff_out); the 4.3 s came from B071's beat window outliving its re-timed take. Removed 3.664 s of film [454.660, 458.324) after the voice-b071 clip end (454.653) with time_insert.py --at 454.66 --delta -3.664; B072 and everything after moved -3.664 together (fragments, alts fork/rejoin, units, beats, captions = voice start - 2.133333, music re-filled by music_fill --write, duration); takes and wording untouched, never time-stretched.",
   "LAYER-B072-2 (row 3296, 2026-12-12): B072 main-assets layer, labels only: new void label plaques assets/computer/labels/void-house.png + void-boatness.png (cap 36 px at 720p) placed as label-house-b072 / label-boatness-b072, keyed to the Ravi take words. Shafts, house arrow, boat rays, origin and leaders NOT placed here: decided owner-fragment build spec (b061-065/b046-050, B072.md:177-178, GAPCLOSE-B080-B072-1013), B072 consumes those ids when they land.",
-  "TX-U07-LOCK (row 10628, 2026-12-13): Unit 7 LOCKED transcript (Hadi 2026-12-13 01:00, plans/context/units/unit-07/TRANSCRIPT_LOCKED.md) applied: beats in locked flipped order B066 B067 B068 B068.1 B071 B076 B073 B075.1 B072 B078 B081 B082 B079, then retained Unit 8 beats B079.1 B080 B082.1 B082.2 B082.4; B074/B075/B077/B082.3 retired from the runtime (B069/B070 already absent); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture nodes shifted with their beat (not stretched), picture rework is later LAYER jobs."
+  "TX-U07-LOCK (row 10628, 2026-12-13): Unit 7 LOCKED transcript (Hadi 2026-12-13 01:00, plans/context/units/unit-07/TRANSCRIPT_LOCKED.md) applied: beats in locked flipped order B066 B067 B068 B068.1 B071 B076 B073 B075.1 B072 B078 B081 B082 B079, then retained Unit 8 beats B079.1 B080 B082.1 B082.2 B082.4; B074/B075/B077/B082.3 retired from the runtime (B069/B070 already absent); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture nodes shifted with their beat (not stretched), picture rework is later LAYER jobs.",
+  "LAYER-B073-2 (row 3302, main1025): B073 main-assets labels boatness+house placed reusing LAYER-B072-2 void plaques cap36, node=film-7.483333; cutter label plaque binary asset owed Ravi (no text schema)."
  ],
  "beats": [
   {
@@ -48,6 +49,14 @@
      {
       "layer": "skel-cap-b073",
       "why": "skeleton caption card on black (placeholder)"
+     },
+     {
+      "layer": "label-boatness-b073",
+      "why": "names the boats' mean, cap 36px white"
+     },
+     {
+      "layer": "label-house-b073",
+      "why": "names house direction, cap 36px"
      }
     ]
    },
@@ -167,6 +176,82 @@
      543.076898
     ],
     "why": "skeleton caption card B073 = locked Unit 7 words (TX-U07-LOCK row 10628)"
+   },
+   {
+    "id": "label-boatness-b073",
+    "type": "image",
+    "asset": "label-void-boatness",
+    "box": [
+     947,
+     581,
+     253,
+     95
+    ],
+    "time": [
+     534.71669,
+     542.876898
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       534.71669,
+       0
+      ],
+      [
+       535.01669,
+       1,
+       "ease"
+      ],
+      [
+       542.576898,
+       1
+      ],
+      [
+       542.876898,
+       0,
+       "ease"
+      ]
+     ]
+    },
+    "why": "LAYER-B073-2 row 3302 main1025: 'boatness' white void plaque cap36 reused from LAYER-B072-2 (no text-node schema in fragment, W1 grep0), in film 542.20-542.50 on 'boat map left steps' (syllable-share est +-0.3s, re-time if ASR differs), held to voice end film 550.36. Node time = film - 7.483333 (cap nodes prove; stale -2.133333 why texts wrong). Cutter plaque absent binary route owed Ravi, not invented."
+   },
+   {
+    "id": "label-house-b073",
+    "type": "image",
+    "asset": "label-void-house",
+    "box": [
+     230,
+     45,
+     177,
+     95
+    ],
+    "time": [
+     537.41669,
+     542.876898
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       537.41669,
+       0
+      ],
+      [
+       537.71669,
+       1,
+       "ease"
+      ],
+      [
+       542.576898,
+       1
+      ],
+      [
+       542.876898,
+       0,
+       "ease"
+      ]
+     ]
+    },
+    "why": "LAYER-B073-2 row 3302 main1025: 'house' void plaque cap36 reused LAYER-B072-2 asset (#F2EEF6 v1.1a; #F9DDA0 recolour needs new binary plaque, owed Ravi asset route, shared B072 plaque not recoloured in place), in film 544.90-545.20 before 'house' ~545.63 est, out voice end. Node=film-7.483333."
    },
    {
     "id": "skel-cap-b075.1",

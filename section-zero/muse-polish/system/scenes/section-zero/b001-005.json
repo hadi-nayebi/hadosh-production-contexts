@@ -12304,8 +12304,8 @@
   },
   "ravi-b005": {
    "src": "assets/audio/voice/placeholder-ravi/B005_ravi.wav",
-   "sha256": "0fb49165a37240edba7f9a5c3bc65b8534aada69deeabeed2626060e61dd2819",
-   "note": "Ravi TTS take (not Hadi's voice) for B005: \"At a few points, we will stop just where that idea runs into trouble.\" 3.176 s (take 3.176 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+   "sha256": "52830ced211a7831bb380af81ec3b5c67a24e45f0cb7252f7d3779fb70b9d79d",
+   "note": "Ravi TTS take (not Hadi's voice) for B005: \"At a few points, we will stop just where that idea runs into trouble.\" 3.603 s (take 3.603 s). Row 6176 re-take (tts speed 120, pace 5.11/5.26 syl/s, -20.2 LUFS) replacing 3.176 s take at 5.81/6.10 syl/s; ravi-only clip time override [16.18, 19.783] keeps gaps 0.733/0.730 s; mixed/Hadi voice-05 unchanged."
   },
   "ravi-b006": {
    "src": "assets/audio/voice/placeholder-ravi/B006_ravi.wav",
@@ -12396,7 +12396,13 @@
     "why": "Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": "voice-05",
-     "ravi": "ravi-b005",
+     "ravi": {
+      "asset": "ravi-b005",
+      "time": [
+       16.18,
+       19.783125
+      ]
+     },
      "previous": null
     }
    },

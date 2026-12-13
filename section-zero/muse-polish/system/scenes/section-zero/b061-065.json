@@ -593,7 +593,7 @@
    "end": 485.803876,
    "arc": "ARC-8",
    "written": {
-    "narration": "Let’s take a copy of that little step back to the common origin. As the copy grows, it still points the same way."
+    "narration": "Let\u2019s take a copy of that little step back to the common origin. As the copy grows, it still points the same way."
    },
    "visual": {
     "layers": [
@@ -6597,7 +6597,25 @@
        102.8,
        102.8
       ],
-      "why": "origin glow at the shared tail: purpose_return.py:116-117 glow radius 124*(1-.8*retreat) = 39 px at code t 90.66 (cut 410.333) x1.3 framing = 51 px; reuses B052 halo asset (reveal.py:39-47 formula, radius 192 px in 387 px image)."
+      "why": "origin glow at the shared tail: purpose_return.py:116-117 glow radius 124*(1-.8*retreat) = 39 px at code t 90.66 (cut 410.333) x1.3 framing = 51 px; reuses B052 halo asset (reveal.py:39-47 formula, radius 192 px in 387 px image). Pulse row 3256 LAYER-B063-4 FWD-1018 on 'origin' (SYNC 1->1.10->1 attack0.15 release0.20 no colour): peak 480.765772 = inferred onset 480.785772-0.020 (review-word-timing beat56 origin116.40 voice113.99 offset+364.385772, main1015); INFERRED not current-take measured, re-time owed if Ravi supplies B063 wav.",
+      "tracks": {
+       "scale": [
+        [
+         480.615772,
+         1
+        ],
+        [
+         480.765772,
+         1.1,
+         "smooth"
+        ],
+        [
+         480.965772,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b063-ray-canoe-shaft",
@@ -7296,7 +7314,29 @@
         "color": "#b1bdab"
        }
       },
-      "why": "shared origin dot (purpose_return.py:181 circle r 3.6 ink (171,189,177) BGR) x1.3."
+      "why": "shared origin dot (purpose_return.py:181 circle r 3.6 ink (171,189,177) BGR) x1.3. Pulse row 3256 FWD-1018 on 'origin' peak 480.765772 inferred onset480.785772-0.020; origin pivot [0.430625,0.551111]=551.2/1280,396.8/720 so dot scales in place.",
+      "origin": [
+       0.430625,
+       0.551111
+      ],
+      "tracks": {
+       "scale": [
+        [
+         480.615772,
+         1
+        ],
+        [
+         480.765772,
+         1.1,
+         "smooth"
+        ],
+        [
+         480.965772,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      },
      {
       "id": "b063-boatness",
@@ -8362,7 +8402,29 @@
         "why": "copy head lands at origin+step as 'still points the same way' completes"
        }
       ],
-      "why": "dashed copy of house step at common origin, growing same direction (B063 teach)"
+      "why": "dashed copy of house step at common origin, growing same direction (B063 teach) Pulse row 3256 FWD-1018 on 'same' peak 483.955772 = inferred onset483.975772-0.020 (beat56 same119.59 offset+364.385772); group pulse about common origin pivot [0.430625,0.551111] direction preserved (head-only invisible until ~484.924, W1 deviation flagged); INFERRED timing, spacing origin->same 3.190s >=0.5; no step pulse FWD-0933.",
+      "origin": [
+       0.430625,
+       0.551111
+      ],
+      "tracks": {
+       "scale": [
+        [
+         483.805772,
+         1
+        ],
+        [
+         483.955772,
+         1.1,
+         "smooth"
+        ],
+        [
+         484.155772,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      }
     ]
    },
@@ -11112,7 +11174,7 @@
         "why": "houseboat label (asset void-houseboat.png from row 3248), lit for \"the HOUSEboat\" (film 423.42) and held to the bundle exit; cut dims it 426.0-427.0 right as it is spoken = defect not copied (GAPCLOSE-0843-A). No boat pictures on screen in B064 (B064.md CTX-ASSET-B064 ceramic row: not needed), so the name breaks no rule."
        }
       ],
-      "why": "boat bundle (13 rays, boatness mean + label, original step, houseboat label) exits together film 425.66-426.02: after speech ends (on. 425.58), before B064 ends 426.14, so B065 inherits only origin + house arrow + \"house\" label (B064.md HANDOFF OUT; GAPCLOSE-B064-1055 row 6826: the cut carries it off bottom-right by the camera push = separate camera row; this opacity is the asset side of that exit). LAYER-B065-2 (row 3266): bundle held at opacity 0 for all of B065 — no boat picture on screen in cut 428.0-434.567, B065 inherits only origin + house arrow + house label (plans/context/B065.md ASSETS boat bundle row); the earlier dim-to-0.35 track resurrected the bundle b064-bundle had already faded out at node 425.93.",
+      "why": "boat bundle (13 rays, boatness mean + label, original step, houseboat label) exits together film 425.66-426.02: after speech ends (on. 425.58), before B064 ends 426.14, so B065 inherits only origin + house arrow + \"house\" label (B064.md HANDOFF OUT; GAPCLOSE-B064-1055 row 6826: the cut carries it off bottom-right by the camera push = separate camera row; this opacity is the asset side of that exit). LAYER-B065-2 (row 3266): bundle held at opacity 0 for all of B065 \u2014 no boat picture on screen in cut 428.0-434.567, B065 inherits only origin + house arrow + house label (plans/context/B065.md ASSETS boat bundle row); the earlier dim-to-0.35 track resurrected the bundle b064-bundle had already faded out at node 425.93.",
       "tracks": {
        "opacity": [
         [
