@@ -243,3 +243,10 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - APPLY sequencing: stage_inbox base_blob must equal current/queued copy, so 3267 camera cannot stage until 3268 LAYER-B065-4 _landed; conditional keys + 4 holds in 3267 FWD-0748. t-063 frame answer 449.027295 in 3268 FWD-0748.
 - Check: grep FWD-0748 plans/jobs/ctx/3256.md plans/jobs/ctx/3267.md plans/jobs/ctx/3268.md plans/hq/lane_templates/README.md >=1 each.
 
+
+## 43. Reviews r-279 L-517/L-518/L-519 Applied-by (Reviews 07:56 EST, REV-0753 W1/W2/W3)
+- L-517: stamp from clock at write, count parsed state only. Counted REV-0753: 0 future stamps in 3277/3268/13008 (updated 07:56 = clock), no done stamp written, no flip to clear gate.
+- L-518: past-deadline/pending rows re-measured first. 13008 re-measured: REF.md 17 rows/387w, 102/102 check cells missing (not 102/119), locked-text absent -> flip pending->claimed only, redo missing pieces owed executor; 13033/13048 REF absent, stay pending until skeleton starts (claiming all = theatre W3). 12254 stills ride 13302 dl08:30 ravi (t-063), unchanged.
+- L-519: verify minted row id after writing, enqueue new row alone. Counted: 0 mints REV-0753; ids verified at head b209ae9d (3277 LAYER-B067-1, 3268 LAYER-B065-4, 13008 REF-U03) before editing.
+- r-279 order: 3277 claimed first (target_file named UNVERIFIED b066-070.json, 3283 void check first), 13008 claimed; 3268 review ok3/wrong2 NO-FLIP _landed absent, B066 tip >=449.144461 unverified.
+- Check: grep REV-0753 plans/jobs/ctx/3277.md plans/jobs/ctx/3268.md plans/jobs/ctx/13008.md plans/hq/lane_templates/README.md >=1 each.
