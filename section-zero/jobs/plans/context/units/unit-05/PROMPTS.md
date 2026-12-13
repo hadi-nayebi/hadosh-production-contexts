@@ -103,3 +103,15 @@ E5 = "Edit this comic-book panel, keeping its exact look: a near-black deep-navy
 - M24c kept (kindness 'ness' not glowing as strongly as darkness'; minor, fresh check notes).
 - M09b REJECTED for layout: the faint axis lines run edge to edge, so the two B051 balloons find no clear spot (0 spots, any order). M09c = resume M09b snapshot (dcd2a206-…:ylf1ff) CHANGE "keep every boat, arrow and the three faint axis lines exactly as they are, but shrink the whole arrangement to about two thirds of its size and centre it slightly lower; the axis lines stop just past the outermost boats; the upper left and upper right corners become plain empty dark void". No text.
 - M09c kept: arrangement smaller and lower, corners empty; the faint axis lines dropped out in the edit (moves text updated; boats of different kinds at their tips still carry 'how one differs from the next').
+
+# v3 — redo of the 10 OFF panels (fresh_check_v3.md), Ravi subagent 2026-12-13 ~01:55 EST, row UPDF-MATCH-U05
+Method change: the generator cannot hold an exact arrow count, a shared origin or tip-to-origin geometry (v2: 6/11/8 arrows, reversed heads, ghost halos).
+So the geometric panels are DRAWN BY CODE (panels_v3/make_v3.py) from our own film elements: the 13-arrow fan of our B056 frame (panels_v2/p26 = film,
+directions + colours sampled), the void background of that frame (arrows removed by median filter), and the hollow pale-cyan wireframe boats cut from our
+B053.1/B054 frames (panels_v2/p16, p20). One canonical 3D fan (13 arrows, one origin) is projected for every view, so the count and origin cannot drift.
+Code recipes (no generator): P5 lift, P6 speed axis, P8/P9 boats at tips + axes, P13/P14 pull-back to the far origin, P17 local-origin bunch,
+P24 kindness 'ness' lit like darkness, P25 six boat kinds along boatness, P7 stray line removed, P22/P23/P25 tag enlarged.
+Only P3 uses the generator, to clear the old rays off the grown photo; the 13 rays and the two boats are then placed by code.
+
+## M03v3 (P3 B049) canvas panels_v2/p03.jpg — called after this line is written
+> "Edit this comic-book panel, keeping its exact look, framing and tray: remove every coloured arrow and line drawn on the tray, and remove the two small toy boats, leaving the empty pale tray with its faint grid, its cream and green rim, and the handwritten words \"Size\" and \"History\" exactly where they are. Add two thin plain dark pencil axis lines, one along the bottom toward \"Size\" and one up the left side toward \"History\", meeting at a corner, with no arrowheads. Nothing else; no new text."

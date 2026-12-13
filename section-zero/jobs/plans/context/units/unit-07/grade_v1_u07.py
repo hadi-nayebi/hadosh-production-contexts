@@ -14,11 +14,11 @@ NC = lambda n: Image.open(os.path.join(H, 'groundtruth/v1/nocap_p', f'p{n:02d}.j
 def edges(im): return np.asarray(im.convert('L').filter(ImageFilter.FIND_EDGES).filter(ImageFilter.GaussianBlur(2)), float)
 def align(fr, pa):
     fe, pe = edges(fr), edges(pa); A = fe[60:660, 60:1220]; best = (-9, 0, 0, 1.0, None)
-    for sc in (1.0, 0.97, 0.94, 0.9, 0.87):
+    for sc in (1.0, 0.97):   # u07: comics are restyles of our own code bases (near 1:1); coarse search keeps it within CPU budget
         ps = pa.resize((round(W * sc), round(HH * sc)), Image.LANCZOS); can = Image.new('RGB', (W, HH), (6, 10, 16))
         ox, oy = (W - ps.size[0]) // 2, (HH - ps.size[1]) // 2; can.paste(ps, (ox, oy)); ce = edges(can)
-        for dy in range(-30, 31, 3):
-            for dx in range(-30, 31, 3):
+        for dy in range(-12, 13, 4):
+            for dx in range(-12, 13, 4):
                 B = ce[60 + dy:660 + dy, 60 + dx:1220 + dx]
                 s = ((A - A.mean()) * (B - B.mean())).sum() / (A.std() * B.std() * A.size + 1e-9)
                 if s > best[0]: best = (s, dx, dy, sc, can)

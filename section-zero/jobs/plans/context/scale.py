@@ -14,7 +14,11 @@ def arg(n,d):
     return int(sys.argv[sys.argv.index(n)+1]) if n in sys.argv else d
 gh=arg('--gh-remaining',5000); to=arg('--timeouts',0)
 sys.path.insert(0,HERE); import rolling
-out=json.loads(subprocess.check_output([sys.executable,os.path.join(HERE,'rolling.py'),'--json']))
+# TLDR-0134: rolling.py is the expensive half (full job scan); a caller that just ran it
+# passes --rolling-json <file> and scale reuses it instead of re-scanning under load
+# (scale timed out at 60s two TLDRs running while rolling output already existed).
+_rj=sys.argv[sys.argv.index('--rolling-json')+1] if '--rolling-json' in sys.argv else None
+out=json.load(open(_rj)) if _rj else json.loads(subprocess.check_output([sys.executable,os.path.join(HERE,'rolling.py'),'--json']))
 # 30-min finished rate from rolling internals
 import glob
 # FIX-2136 (Hadi 21:33 "are we more or less effective"): speed 111->351 was 85 SKEL jobs landing at once,

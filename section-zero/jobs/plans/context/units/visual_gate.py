@@ -7,6 +7,9 @@ A unit PDF may score >= 80 only if EVERY panel has an actual visual:
   - every comic image appears ONCE in the PDF: no two panels may use byte-identical or pixel-identical images
     (Hadi 23:02 / 00:10 one-copy rule);
   - a panel whose only picture is a proposal (p['visual'] == 'proposal' or missing) fails.
+  - FRESH CHECK DECIDES CORRECTNESS (2026-12-13 01:45, Unit 5 v2 lesson): existence is not correctness. A panel the
+    latest fresh check marks OFF / MISSING / REDO counts as NO visual; a NEW VISUAL panel with no CONFIRMED verdict in that
+    check is unverified and also fails. Pass fresh=<path to fresh_check_*.md> (or a dict panel->verdict).
 Any failure caps the unit score at 79.
 usage: visual_gate.py --test   (planted bad cases must fail, good case must pass)
        from visual_gate import gate; ok, report = gate(panels, panels_dir)
@@ -29,8 +32,24 @@ def is_empty(path):
 def pixhash(path):
     return hashlib.sha1(np.asarray(Image.open(path).convert('RGB').resize((320, 180))).tobytes()).hexdigest()
 
-def gate(panels, panels_dir):
+import re
+def parse_fresh(src):
+    """fresh_check_*.md -> {panel: 'CONFIRMED'|'OFF'|'MISSING'|...}. Reads table rows '| P3 | B049 | OFF ... |'.
+    Later rows for the same panel (re-check sections) override earlier ones."""
+    if src is None: return None
+    if isinstance(src, dict): return {int(k): str(v).upper() for k, v in src.items()}
+    out = {}
+    for line in open(src, encoding='utf-8'):
+        m = re.match(r'\s*\|\s*\**P(\d+)\**\s*\|[^|]*\|\s*\**([A-Za-z\- ]+?)\**\s*(\(|\|)', line)
+        if m:
+            v = m.group(2).strip().upper()
+            if v.startswith(('CONFIRMED', 'OFF', 'MISSING', 'REDO', 'OK')): out[int(m.group(1))] = v
+    return out
+BAD = ('OFF', 'MISSING', 'REDO')
+
+def gate(panels, panels_dir, fresh=None):
     fails, rows, seen = [], [], {}
+    FV = parse_fresh(fresh)
     for p in panels:
         f = os.path.join(panels_dir, p['img']); n = p['panel']
         v = p.get('visual')
@@ -40,6 +59,10 @@ def gate(panels, panels_dir):
         if v not in ('frame', 'new'): why.append(f'no actual visual (visual={v})')
         if empty: why.append(f'black/empty picture {st}')
         if h in seen: why.append(f'duplicate image of P{seen[h]} (one-copy rule)')
+        if FV is not None:
+            fv = FV.get(n)
+            if fv and fv.startswith(BAD): why.append(f'fresh check {fv}: OFF = no visual')
+            elif v == 'new' and not (fv and fv.startswith(('CONFIRMED', 'OK'))): why.append('NEW VISUAL not CONFIRMED by the fresh check (unverified = no visual)')
         seen.setdefault(h, n)
         rows.append((n, v, st, why))
         if why: fails.append((n, why))
@@ -64,6 +87,27 @@ if __name__ == '__main__' and '--test' in sys.argv:
     ok3, r3 = gate([{'panel': 1, 'img': 'void.jpg', 'visual': 'frame'}], t)
     ok4, r4 = gate([{'panel': 1, 'img': 'good.jpg', 'visual': 'proposal'}], t)
     ok5, r5 = gate([{'panel': 1, 'img': 'good.jpg', 'visual': 'new'}, {'panel': 2, 'img': 'dup.jpg', 'visual': 'new'}], t)
-    res = dict(good_passes=ok1, black_card_fails=not ok2, empty_void_fails=not ok3, proposal_only_fails=not ok4, duplicate_fails=not ok5,
+    # planted bad case (Unit 5 v2, 2026-12-13): a real, non-empty picture that the fresh check marked OFF must FAIL
+    fc = os.path.join(t, 'fresh.md')
+    open(fc, 'w').write('| Panel | Beat | Verdict |\n|---|---|---|\n| P1 | B049 | CONFIRMED | ok |\n| P2 | B049.1 | OFF | arrows on 11 bases |\n| P3 | B055 | OFF (minor) | ness unlit |\n')
+    g2 = Image.new('RGB', (1280, 720), (10, 14, 24)); d2 = ImageDraw.Draw(g2)
+    for k in range(13): d2.line([600, 300, 600 + 280 * np.cos(k / 1.7), 300 + 220 * np.sin(k / 1.7)], fill=(120 + 8 * k, 200, 160), width=4)
+    g2.save(os.path.join(t, 'g2.jpg'))
+    g3 = Image.new('RGB', (1280, 720), (12, 10, 30)); d3 = ImageDraw.Draw(g3)
+    for k in range(9): d3.line([300, 500, 1100, 200 + 40 * k], fill=(230, 220 - 10 * k, 120), width=3)
+    g3.save(os.path.join(t, 'g3.jpg'))
+    g4 = Image.new('RGB', (1280, 720), (20, 10, 10)); d4 = ImageDraw.Draw(g4)
+    for k in range(9): d4.line([100, 100 + 50 * k, 1200, 600], fill=(120, 220, 240), width=3)
+    g4.save(os.path.join(t, 'g4.jpg'))
+    PL = [{'panel': 1, 'img': 'good.jpg', 'visual': 'new'}, {'panel': 2, 'img': 'g2.jpg', 'visual': 'new'}, {'panel': 3, 'img': 'g3.jpg', 'visual': 'new'}]
+    ok6, r6 = gate(PL, t)                    # without the fresh check the old gate passes it: that was the hole
+    ok7, r7 = gate(PL, t, fresh=fc)          # with it, P2 and P3 fail
+    ok8, _ = gate([{'panel': 1, 'img': 'good.jpg', 'visual': 'new'}], t, fresh=fc)        # CONFIRMED passes
+    ok9, _ = gate([{'panel': 4, 'img': 'g4.jpg', 'visual': 'new'}], t, fresh=fc)          # new panel never checked fails
+    ok10, _ = gate([{'panel': 4, 'img': 'g4.jpg', 'visual': 'frame'}], t, fresh=fc)       # frame panel w/o verdict passes
+    res = dict(off_passed_old_gate=ok6, off_fails_with_fresh=(not ok7 and sorted(n for n, _ in r7['fails']) == [2, 3]),
+               confirmed_passes=ok8, unchecked_new_fails=not ok9, unverdicted_frame_passes=ok10,
+               parse=parse_fresh(fc) == {1: 'CONFIRMED', 2: 'OFF', 3: 'OFF'})
+    res.update(good_passes=ok1, black_card_fails=not ok2, empty_void_fails=not ok3, proposal_only_fails=not ok4, duplicate_fails=not ok5,
                cap=capped(87.3, False) == 79.0)
     print(res); sys.exit(0 if all(res.values()) else 1)

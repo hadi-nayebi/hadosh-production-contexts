@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "UPDF-MATCH-U05",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/PROMPTS.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    22048,
+    23756
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "Unit 5 storyboard v2: 80% gate = actual visuals, 17 NEW VISUAL panels, collage removed; fresh_check_v3 7/17 CONFIRMED, 10 OFF + 8 balloon touches listed for v3; honest score",
+  "enqueued_at": 1797144052.923903
+ },
+ {
+  "job_id": "SYNC-MERGE-0148",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6078.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0148",
+  "author": "ravi",
+  "files": [
+   "context/scale.py",
+   "context/units/unit-02/felt_v3.py",
+   "context/units/unit-07/grade_v1_u07.py",
+   "context/units/unit-07/make_desc_v1.py",
+   "context/units/unit-08/TRANSCRIPT_v2.md",
+   "context/units/unit-08/TRANSCRIPT_v3.md",
+   "context/units/visual_gate.py",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 225,
+  "lines_removed": 24,
+  "beat_bytes": {
+   "TRANSCRIPT_v2.md": [
+    0,
+    2239
+   ],
+   "TRANSCRIPT_v3.md": [
+    0,
+    2423
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

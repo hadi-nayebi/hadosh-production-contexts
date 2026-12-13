@@ -22,7 +22,8 @@ PATCH = {'p03': [(944, 462, 1022, 560)],   # fresh_check_v3 minor: the 8 is stil
 def soft(fr):
     sm = fr.filter(ImageFilter.SMOOTH_MORE); return Image.blend(sm, ImageOps.posterize(sm, 5), 0.3)
 for nm in sys.argv[3:]:
-    fr = Image.open(os.path.join(H, 'groundtruth/v1', nm + '.jpg')).convert('RGB').resize((W, HH))
+    gt = 'groundtruth/v2' if nm.endswith('a') and os.path.exists(os.path.join(H, 'groundtruth/v2', nm + '.jpg')) else 'groundtruth/v1'   # MAP: p20a/p21a frames live in v2
+    fr = Image.open(os.path.join(H, gt, nm + '.jpg')).convert('RGB').resize((W, HH))
     pa = Image.open(os.path.join(src, nm + '.jpg')).convert('RGB').resize((W, HH))
     # object mask: frame pixels that differ from the local felt colour (grain removed by a small blur first);
     # felt grain itself is not detail, so every felt pixel away from an object is restored from the frame
@@ -64,17 +65,31 @@ for nm in sys.argv[3:]:
     print(f'  {nm}: gated blobs {int((sz < 80).sum())}')
     # RAW BAND (fresh_recheck2_v3): on panels whose ruler/axis/'4' disc came out speckled or uneven in the cel pass,
     # the axis + ruler rows (found from the frame's own green/gold pixels) and named boxes take the raw frame.
-    if nm in BAND:
+    fa0 = np.asarray(fr, float); _x0, _y0, _x1, _y1 = TRAYS.get(nm, TRAY); _d = (fa0.mean(2)[:, _x0:_x1] < 110).sum(1); _d[:_y0 + 70] = 0; _d[_y1 - 70:] = 0
+    if nm in BAND or _d.max() > 500:   # recheck3: every panel that has the axis gets the raw band, not a hand list
         fa = np.asarray(fr, float); r, g, bb = fa[..., 0], fa[..., 1], fa[..., 2]
         green = (g > r + 15) & (g < 110) & (bb < 110); gold = (r > 150) & (g > 100) & (bb < 90) & (r - bb > 80)
         bm = np.zeros(green.shape, bool); x0, y0, x1, y1 = TRAYS.get(nm, TRAY)
         dkr = (fa.mean(2)[:, x0:x1] < 110).sum(1); dkr[:y0 + 70] = 0; dkr[y1 - 70:] = 0; ax = int(dkr.argmax())   # the axis = the longest dark row (measured: y 453-456)
         allr = [ax - 41, ax + 1]                                   # ruler + pins sit in the 40 rows above the axis
         if allr: bm[min(allr) - 9:max(allr) + 10, x0:x1] = True     # one contiguous span: ruler, pins and axis together
-        for bx in BAND[nm]: bm[bx[1]:bx[3], bx[0]:bx[2]] = True
+        for bx in BAND.get(nm, []): bm[bx[1]:bx[3], bx[0]:bx[2]] = True
         bmf = np.asarray(Image.fromarray((bm * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(2)), float)[..., None] / 255
         o2 = o2 * (1 - bmf) + fa * bmf
         print(f'  {nm}: raw band rows {int(bm.any(1).sum())} axis y {ax}')
+    # OBJECTS RAW (fresh_recheck3_v3): boats, tags, discs, clips keep the frame's own pixels (the cel pass added specks,
+    # halos, blotches, doubled clip outlines); a 7 px ring around each object also takes the frame (halos).
+    # The comic look stays as one deterministic ink outline traced from the frame's own object edge.
+    fa = np.asarray(fr, float); ob = (np.asarray(obj) > 127) & inside
+    lab, nl = ndimage.label(ob); szo = ndimage.sum(ob, lab, range(1, nl + 1)) if nl else np.array([])
+    big = np.isin(lab, np.where(szo > 300)[0] + 1)
+    ring = ndimage.binary_dilation(big, iterations=7)
+    rf = np.asarray(Image.fromarray((ring * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(1.5)), float)[..., None] / 255
+    o2 = o2 * (1 - rf) + fa * rf
+    huge = np.isin(lab, np.where(szo > 1500)[0] + 1); huge = ndimage.binary_fill_holes(huge)
+    edge = huge & ~ndimage.binary_erosion(huge, iterations=2)
+    o2 = np.where(edge[..., None], fa * 0.45, o2)
+    print(f'  {nm}: objects raw {int((szo > 300).sum())}, inked {int((szo > 1500).sum())}')
     res = Image.fromarray(o2.clip(0, 255).astype('uint8')); dr = ImageDraw.Draw(res)
     L = np.asarray(fr.convert('L'), float)
     for (a, b, c, e) in LABEL.get(nm, []):          # re-ink the patched label's outline like every other comic label
