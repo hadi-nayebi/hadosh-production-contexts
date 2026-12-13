@@ -1,3 +1,6 @@
+- [ ] 2026-12-13 11:44 page edit building: UPDF chip in cell, FILM foot trim, STRETCHES->UNITS LIVE, workers mismatch + promo_stale subs; verify screenshot after build
+- [ ] 2026-12-13 11:44 traj context stale50.1 recurrence3rd row16691 dl12:45; workers STATUS mismatch flag1144-1 check12:30; Noema row16117 flag1144-3 check12:30; REF ok0 13/14 row16484 dl12:30
+- [x] 2026-12-13 11:44 collector v123 workers 2/4 (was STATUS 4/4), UPDF stage_label, promo_stale, snapshot502 pushed; ship commit 23105d4 message '--help' (ship.py --help shipped instead of printing help — never probe ship.py with --help, it commits)
 ## 2026-12-13 10:42 batch (collector v122, snapshot488)
 - [x] FLAGS parked 3/open_total 5 = superseded promo copies counted live -> v122 supersede parse, parked1 total3 superseded2, test_v122 planted
 - [x] FLAGS rows shipped 91/114KB closed history bloating first paint -> open/parked rows only rows_total91 rows_shown3, snapshot 780->676KB

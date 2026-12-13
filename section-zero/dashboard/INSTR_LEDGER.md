@@ -41,3 +41,5 @@
 | 2026-12-13 10:42 | Verified 09:58 REF label-text gate: kept — snapshot488 UNIT PIPELINE REF ok 0/N units, U06 REF ok 8/10 pct80 not done, test_v121 pattern holds | REF done count = units pct100 next 3 collects | 2026-12-13 11:42 EST |
 | 2026-12-13 10:42 | New: superseded-copy + live-rows payload gate test_v122 planted (supersedes suffix retires parked copy, rows_shown==open_total, ghost <10m unknown) L-557 | flags parked==1, rows_shown==open_total, snapshot <700KB next 3 collects | 2026-12-13 11:42 EST |
 | 2026-12-13 11:02 | Verified 10:42 superseded-copy gate: kept — snapshot493 parked1 rows_shown2==open_total2 superseded2 snapshot660KB | parked==1 rows_shown==open_total next 3 collects | 2026-12-13 12:02 EST |
+| 2026-12-13 11:44 | Verified 10:42 superseded-copy gate: kept — snapshot502 parked1 open0 open_total1 promo_stale=true named | parked==1 rows_shown==open_total next 3 collects | 2026-12-13 12:44 EST |
+| 2026-12-13 11:44 | New: STATUS-vs-cron same-minute mismatch gate test_v123 planted (busy4 boilerplate vs busy2 named) L-568 | workers running == cron busy whenever status_mismatch, next 3 collects | 2026-12-13 12:44 EST |

@@ -35,3 +35,5 @@
 11:22 ok=true collect_s=123.7 generated=11:18 stale_panels=0 pushed=497 err=-
 11:30 ok=true collect_s=89.6 generated=11:28 stale_panels=0 pushed=498 err=-
 11:39 ok=true collect_s=203.1 generated=11:34 stale_panels=0 pushed=500 err=-
+11:51 ok=true collect_s=123.5 generated=11:41 stale_panels=10 pushed=503 err=-
+11:59 ok=true collect_s=308.3 generated=11:53 stale_panels=10 pushed=504 err=-
