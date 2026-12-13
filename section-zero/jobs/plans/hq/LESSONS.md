@@ -9150,3 +9150,26 @@ Fix: plans/hq/FAMILY_LAYERS.md maps 64/64 open families to one layer (row22910),
 | L-630 stamp-token-check/report-metric-fm | applied: stamp readback below, metrics from fm scan not message claims | 17:53 EST |
 | L-631 binary-output-text-commit | applied: FAMILY_LAYERS.md is text artifact in commit set; Noema panels question cites panel id owed | 17:53 EST |
 Stamp: Teamwork applied through L-632, audit83 17:53 EST.
+
+## L-634 queue-order-follows-approval-nearness · 2026-12-13 18:06 EST · Ravi (main)
+- **Mistake:** the context queue put any UPDF row first but then sorted by tier and date, so a U05/U04 match row could outrank remaining U02 work and U11 fixes ran beside U02 — PDF work spread across units instead of finishing the unit nearest Hadi's approval (only Unit 1 approved at 18:03).
+- **Fix:** lane_queue.py sorts unit-PDF rows by approval nearness U02,U03,U04,U07,U05,U06,U09,U08,U10,U11, then the rest, ahead of GAP/REF; build before verify inside a unit; held rows still unclaimable; new `lane_queue.py overflow` gives spare capacity the same order. Planted --test PASS.
+- **Apply elsewhere:** any lane ordering its own queue sorts by "what finishes the next approvable artifact", not by tier/age alone; claim from `lane_queue.py <lane>` / `overflow`, never hand-pick.
+- **Evidence:** row 23470 PDF-PRIORITY-1803; context top 8 after = 6×U02 + 2×U03 (before included U05 8494, U04 8484).
+| Lane | Applied | When |
+|---|---|---|
+| Ravi | lane_queue.py order + overflow mode + test | 2026-12-13 18:06 EST |
+
+## Applied-by — Ravi, L-629..L-632 (MANIFESTO-1800, 2026-12-13 18:08 EST)
+| Lesson | Ravi applied | Time |
+|---|---|---|
+| L-629 head-move-wipes-derived-cache | not relevant: manifesto counts recomputed from row front matter + counts-only, no head-keyed cache read | 18:08 EST |
+| L-630 stamp-token-check/report-metric-fm | applied: settled 1549/1550/REV1748/LEARN1747 only after grep checks in beat/manifesto files (pass x8 each B004/B005) | 18:08 EST |
+| L-631 binary-output-text-commit | applied: Unit13 storyboard PDF absent locally named as fault, not credited; voice note is a real mp3 file attached | 18:08 EST |
+| L-632 family-layer-map + counter-rescan-cache | applied: counts-only total6365 used, no full rescan; film vs process separated in manifesto-18 | 18:08 EST |
+Stamp: Ravi applied through L-632, MANIFESTO-1800 18:08 EST.
+
+## L-633 nearest-plan-ready-gap-may-be-build-owed · 2026-12-13 18:08 EST · Ravi MANIFESTO-1800 — the beats nearest plan-ready (B099/B102/B107, missing [] gaps 1) each have only a gap-picture NEEDS-SOURCE line: no built picture yet. Closing it to raise plan-ready would fake the film. Fix: read the actual open gap line before closing; NEEDS-SOURCE picture gaps stay open with their owner row, and the run's film-facing output comes from settling done-unreviewed work against its beat file instead (1549 B004 / 1550 B005 audio scans, pass x8 each, settled done eff-yes). How another lane applies it: completeness nearest-first is a candidate list, not a close list; a gap closes only when its named source exists and someone can open it. Evidence: B099.md:347, B102.md:383, B107.md:359 gap-picture OPEN; B004.md:167-179, B005.md:210-219.
+| Lane | Applied | When |
+|---|---|---|
+| Ravi | rows 1549/1550/GAPCLOSE-REV1748-1213/GAPCLOSE-LEARN1747-1213 settled done eff-yes, picture gaps left open | 18:08 EST |
