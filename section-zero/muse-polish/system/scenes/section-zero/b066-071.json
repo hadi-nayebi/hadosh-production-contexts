@@ -53,6 +53,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b067-void",
+      "why": "LAYER-B067-1: computer void background split from b068-void, seamless held homes map (B067.md:60)"
+     },
+     {
       "layer": "skel-cap-b067",
       "why": "skeleton caption card on black (placeholder)"
      },
@@ -193,7 +197,7 @@
     "why": "LAYER-B066-1: computer void under B066 (plans/context/b066-070.style.md background row: dark void, inherits b061-065 void; plans/context/B066.md ASSETS void background row: vignetted blue-black, cut 440.5 px (500,640)=(4,14,19), asset computer-void PRESENT as a file but NOT used in B066, b066-071 paints skel-black). Reuses asset computer-void (registered b046-050.json), same recipe as b061/b062/b063-void. time = beat B066 film [433.118249, 439.789749] - 2.133333 (node clock), starting where skel-black-b066-071 starts 430.984916 and ending at the B066/B067 boundary; B067/B068 background is their own LAYER-1 rows, B068 fan nodes untouched. grade = inverse of root grade hold key 250.17 (still active), same as b061/b062/b063-void."
    },
    {
-    "id": "b068-void",
+    "id": "b067-void",
     "type": "image",
     "asset": "computer-void",
     "grade": [
@@ -226,9 +230,47 @@
     ],
     "time": [
      447.978274,
+     453.152878
+    ],
+    "why": "LAYER-B067-1 main0755: computer void under B067, split from b068-void at node 453.152878 (B067/B068 beat boundary film 460.886211-7.733333) per row3283 dispatcher note; same asset computer-void, grade/box identical to b066/b068-void, seamless B066>B067>B068 (B067.md:60 one continuous scene, b066-070.style.md:12 dark void inherit b061-065, B067.md:562/590 lit void carried). Identity picture: b067+b068 void union = former b068-void [447.978274,457.151149]."
+   },
+   {
+    "id": "b068-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     453.152878,
      457.151149
     ],
-    "why": "LAYER-B068-1: computer void under B068 (plans/context/b066-070.style.md:12 background row: dark void, inherit b061-065 void; :25 copy the cut look (void), never its defects; plans/context/B068.md:427 ASSETS void row: cut near-black px corner RGB(2,8,14) at cut 452.5, staging assets/computer/void.png, B068 was on skel-black). Reuses asset computer-void (registered b046-050.json), same recipe and grade as b061-b066-void. time: starts at b066-void's end 437.656416 so the void runs seamless through B067 (no void->black->void flash; B067.md:60 PLAN decides one continuous scene, no vanish to black at the B066/B067 splice; B067.md:555 void MISSING for B067) and ends at B068 beat end + 0.25 s = film 448.962624 - 2.133333 = 446.829291 (end of b068-house-fan / caption slot); B071 keeps skel-black until its own LAYER row. If LAYER-B067-1 (row 3277) later needs its own node, split this one at 442.83102 (B068 start), grade unchanged."
+    "why": "LAYER-B068-1: computer void under B068 (plans/context/b066-070.style.md:12 background row: dark void, inherit b061-065 void; :25 copy the cut look (void), never its defects; plans/context/B068.md:427 ASSETS void row: cut near-black px corner RGB(2,8,14) at cut 452.5, staging assets/computer/void.png, B068 was on skel-black). Reuses asset computer-void (registered b046-050.json), same recipe and grade as b061-b066-void. time: starts at b066-void's end 437.656416 so the void runs seamless through B067 (no void->black->void flash; B067.md:60 PLAN decides one continuous scene, no vanish to black at the B066/B067 splice; B067.md:555 void MISSING for B067) and ends at B068 beat end + 0.25 s = film 448.962624 - 2.133333 = 446.829291 (end of b068-house-fan / caption slot); B071 keeps skel-black until its own LAYER row. If LAYER-B067-1 (row 3277) later needs its own node, split this one at 442.83102 (B068 start), grade unchanged. LAYER-B067-1 main0755 split: start 447.978274->453.152878, B067 span now b067-void, identity picture."
    },
    {
     "id": "skel-cap-b066",
