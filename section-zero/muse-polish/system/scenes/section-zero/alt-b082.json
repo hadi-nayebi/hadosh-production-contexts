@@ -1,16 +1,18 @@
 {
  "_readme": [
   "A/B variants for B082 (ALT-ADD-B082 landing row 5644, prep row 5386, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage queue 2026-12-12: fork/rejoin re-pinned at current staging skeleton clock (B082 start 534.551 / B082a start 540.502, b081-082d fc0256e5; prep/manifest times 534.551/540.502); option-b beat unit U06; slot 5.951 s, option b length 5.52 s (-0.431 s vs slot if B picked, default A +0). NOTE SKEL-FIX-B068 in flight at landing: B082 downstream, re-pin fork/rejoin if B068 duration moves the clock.",
-  "SKEL-FIX-B081 (row 5335, 2026-12-12): fork/rejoin re-pinned to re-timed beat starts 533.498833/539.122667 (validator alt pin check)."
+  "SKEL-FIX-B081 (row 5335, 2026-12-12): fork/rejoin re-pinned to re-timed beat starts 533.498833/539.122667 (validator alt pin check).",
+  "TX-U07-LOCK row 10628: fork/rejoin re-pinned to locked-order B082 [570.693106, 574.462648]; option A is now the locked wording, option B is a pre-lock alternate (stale, ALT rework later).",
+  "TX-U07-LOCK row 10628: rejoin_beat -> B079 (next beat in locked order; validator)."
  ],
  "variants": {
   "alt-b082": {
    "why": "B082 wording: A = current line (20 syl recount); B inserts \"on the ball\" (23 syl recount, Ravi take 5.07 syl/s speech-only (silencedetect -35 dBFS d=0.05), band 4.8-5.4) naming what is on screen (the patrol/sport/transport island, ARC-10 Sphere) and planting \"the ball\" for B082a (\"Some steps work all across the ball\"). Hadi picks in the video.",
    "job": "ALT-ADD-B082",
    "fork_beat": "B082",
-   "rejoin_beat": "B082.1",
-   "fork": 597.9412,
-   "rejoin": 603.565034,
+   "rejoin_beat": "B079",
+   "fork": 570.693106,
+   "rejoin": 574.462648,
    "default": "a",
    "decided": null,
    "options": [

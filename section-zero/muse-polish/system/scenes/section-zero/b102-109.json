@@ -10,8 +10,8 @@
   {
    "id": "B102",
    "unit": "U08",
-   "start": 819.936516,
-   "end": 828.533578,
+   "start": 803.663089,
+   "end": 812.260151,
    "arc": "ARC-15",
    "written": {
     "narration": "A wooden boat shares something with other boats and something with other things made of wood. Its arrow can borrow a little from both directions."
@@ -39,8 +39,8 @@
   {
    "id": "B105",
    "unit": "U08",
-   "start": 828.533578,
-   "end": 833.233641,
+   "start": 812.260151,
+   "end": 816.960214,
    "arc": "ARC-16",
    "written": {
     "narration": "Hear the same word twice. If the words around it change, could its direction change too?"
@@ -68,8 +68,8 @@
   {
    "id": "B106",
    "unit": "U08",
-   "start": 833.233641,
-   "end": 838.01485,
+   "start": 816.960214,
+   "end": 821.741423,
    "arc": "ARC-16",
    "written": {
     "narration": "Take the word bank. On its own, you might picture a place where you keep your money."
@@ -93,8 +93,8 @@
   {
    "id": "B107",
    "unit": "U08",
-   "start": 838.01485,
-   "end": 843.036725,
+   "start": 821.741423,
+   "end": 826.763298,
    "arc": "ARC-16",
    "written": {
     "narration": "Meet me at the bank. If you heard that here by the river, where would you go?"
@@ -118,8 +118,8 @@
   {
    "id": "B108",
    "unit": "U08",
-   "start": 843.036725,
-   "end": 852.488558,
+   "start": 826.763298,
+   "end": 836.215131,
    "arc": "ARC-18",
    "written": {
     "narration": "So a word's direction is never quite pure. The model has also learned an attention space: how much of every earlier word each new word should carry."
@@ -143,8 +143,8 @@
   {
    "id": "B109",
    "unit": "U08",
-   "start": 852.488558,
-   "end": 864.418558,
+   "start": 836.215131,
+   "end": 848.145131,
    "arc": "ARC-20",
    "written": {
     "narration": "It learned that the same way it learned everything else, by getting a little better, again and again, at predicting the next word. To see how, let's step back out of the computer."
@@ -179,8 +179,8 @@
      720
     ],
     "time": [
-     812.203183,
-     1000000000.0
+     795.929756,
+     999999983.726573
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -217,8 +217,8 @@
      720
     ],
     "time": [
-     812.203183,
-     821.092725
+     795.929756,
+     804.819298
     ],
     "why": "LAYER-B102-1 (row 3589): computer void under B102 (wooden boat borrows from boat and wood directions; fan in dark void), replacing skeleton black with the settled inside-computer space. Node time = film - 2.133333 (root clock): root [750.732535, 759.622077] = film [752.865868, 761.75541] = B102 beat start to skel-cap-b102 card end (0.29248 s past B102 end 761.46293). Seam: starts exactly at B102 start, when skel-black-b102-109 begins, and is drawn after it, so no black frame; it overlaps b099-void's tail (root ends 750.982535 = film 753.115868, skel-cap-b099 end) by 0.25 s, but both are the same opaque computer-void asset with identical grade, so the top copy replaces the lower pixel-for-pixel with no double-darkening and no gap. Grade copied exactly from b099-void. Sources: plans/context/B102.md cut_picture row (dark void, central fan of ~13 arrows left-of-centre, present unchanged whole beat, cut frames t=686.5,693.5, maturity checked) + NEIGHBOURS B099->B102 (cut picture jumps from sentence panels+fan to fan+insets with no transition inside B102); plans/context/b101-105.style.md void + fan layout row (dark void, fan-in-void is the B102 stage); plans/context/B099.md EVENTS exit eased fade old->void (recut.py:125), so B102 continues inside the void. Asset computer-void defined b046-050.json (assets/computer/void.png). Next beat B105 has no void yet, so a void->black step at film 761.75541 remains until LAYER-B105-1 lands."
    },
@@ -255,8 +255,8 @@
      720
     ],
     "time": [
-     820.800245,
-     825.750308
+     804.526818,
+     809.476881
     ],
     "why": "LAYER-B105-1 (row 3595): computer void under B105 (same word twice, could its direction change), replacing skeleton black with the settled inside-computer space. Node time = film - 2.133333 (root clock): root [759.329597, 764.27966] = film [761.46293, 766.412993] = B105 beat start to skel-cap-b105 card end (0.25 s past B105 end 766.162993). Seam: starts exactly at B105 start and is drawn after skel-black-b102-109, so no black frame; it overlaps b102-void's tail (root ends 759.622077 = film 761.75541, skel-cap-b102 end) by 0.29248 s, but both are the same opaque computer-void asset with identical grade, so the top copy replaces the lower pixel-for-pixel with no double-darkening and no gap. Grade copied exactly from b102-void. Sources: plans/context/B105.md picture_in_cut (B105 still inside the computer in ChatGPT's cut, window exit after the beat, maturity checked) + DECIDED space rows (B105 stays inside computer/geometric workshop, river reserved for B106/B107 bank pair, attention space not entered yet) + ASSETS static map_environment hold (concept map under B102-B105, material stage inside the computer); plans/context/b101-105.style.md space/material stage row (inside-computer stage for B105, no through-window/river exit). Asset computer-void defined b046-050.json (assets/computer/void.png). Next beat B106 has no void yet, so a void->black step at film 766.412993 remains until LAYER-B106-1 lands."
    },
@@ -271,8 +271,8 @@
      720
     ],
     "time": [
-     812.453183,
-     821.092725
+     796.179756,
+     804.819298
     ],
     "why": "SKEL-B102: caption card = the approved words, on black, until picture layers land."
    },
@@ -287,8 +287,8 @@
      720
     ],
     "time": [
-     821.092725,
-     825.750308
+     804.819298,
+     809.476881
     ],
     "why": "SKEL-B105: caption card = the approved words, on black, until picture layers land."
    },
@@ -303,8 +303,8 @@
      720
     ],
     "time": [
-     825.750308,
-     830.531517
+     809.476881,
+     814.25809
     ],
     "why": "SKEL-B106: caption card = the approved words, on black, until picture layers land."
    },
@@ -319,8 +319,8 @@
      720
     ],
     "time": [
-     830.531517,
-     835.553392
+     814.25809,
+     819.279965
     ],
     "why": "SKEL-B107: caption card = the approved words, on black, until picture layers land."
    },
@@ -335,8 +335,8 @@
      720
     ],
     "time": [
-     835.553392,
-     845.005225
+     819.279965,
+     828.731798
     ],
     "why": "SKEL-B108: caption card = the approved words, on black, until picture layers land."
    },
@@ -351,8 +351,8 @@
      720
     ],
     "time": [
-     845.005225,
-     856.685225
+     828.731798,
+     840.411798
     ],
     "why": "SKEL-B109: caption card = the approved words, on black, until picture layers land."
    }
@@ -426,8 +426,8 @@
     "id": "voice-b102",
     "asset": "ravi-b102",
     "time": [
-     820.186516,
-     828.244349
+     803.913089,
+     811.970922
     ],
     "gain": 0.891,
     "why": "B102 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -441,8 +441,8 @@
     "id": "voice-b105",
     "asset": "ravi-b105",
     "time": [
-     828.826058,
-     833.091058
+     812.552631,
+     816.817631
     ],
     "gain": 0.891,
     "why": "B105 line, Ravi placeholder re-take (SKEL-FIX-B105 row 5684, speed 130, pace 5.21 syl/s -35 dBFS d=0.05, lead/trail 0); clip onset = B102 speech end 766.225542 + 0.560938, speech end 771.05148 = B106 onset 771.612417 - 0.560937 (gaps balanced vs 0.650 target, neighbours fixed). Gain = -1 dB rule.",
@@ -456,8 +456,8 @@
     "id": "voice-b106",
     "asset": "ravi-b106",
     "time": [
-     833.483641,
-     838.232474
+     817.210214,
+     821.959047
     ],
     "gain": 0.891,
     "why": "B106 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -471,8 +471,8 @@
     "id": "voice-b107",
     "asset": "ravi-b107",
     "time": [
-     838.26485,
-     843.065225
+     821.991423,
+     826.791798
     ],
     "gain": 0.891,
     "why": "B107 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -486,8 +486,8 @@
     "id": "voice-b108",
     "asset": "ravi-b108",
     "time": [
-     843.286725,
-     852.280558
+     827.013298,
+     836.007131
     ],
     "gain": 0.891,
     "why": "B108 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -501,8 +501,8 @@
     "id": "voice-b109",
     "asset": "ravi-b109",
     "time": [
-     852.738558,
-     863.218266
+     836.465131,
+     846.944839
     ],
     "gain": 0.891,
     "why": "B109 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",

@@ -1,6 +1,7 @@
 {
  "_readme": [
-  "A/B variants for B097 (ALT-ADD-B097 row 5410, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md, landed alt-b040 shape. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (zero GitHub from this worker); fork/rejoin read from local alt-wt b095-099.json skeleton clock (B097 733.177-741.627 U08 ARC-15, B097a starts 741.627), writer re-reads head, adds root variants/assets $include for alt-b097.json, validates + identity-checks before landing."
+  "A/B variants for B097 (ALT-ADD-B097 row 5410, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md, landed alt-b040 shape. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (zero GitHub from this worker); fork/rejoin read from local alt-wt b095-099.json skeleton clock (B097 733.177-741.627 U08 ARC-15, B097a starts 741.627), writer re-reads head, adds root variants/assets $include for alt-b097.json, validates + identity-checks before landing.",
+  "TX-U07-LOCK row 10628: fork/rejoin shifted -16.273427 s with the Unit 7 retime."
  ],
  "assets": {
   "alt-b097-b-cap": {
@@ -18,7 +19,7 @@
   "alt-b097": {
    "decided": null,
    "default": "a",
-   "fork": 794.956411,
+   "fork": 778.682984,
    "fork_beat": "B097",
    "job": "ALT-ADD-B097",
    "options": [
@@ -117,7 +118,7 @@
      "why": "Exactly one phrase, third sentence 'The three sentences together tell us' -> 'Together, the three sentences form one paragraph direction:' (+6 syl, 36->42), naming what is on screen as the bracket closes and the aqua paragraph arrow beams to PARA_TIP (three sentence arrows combine into ONE paragraph direction) and planting B097a ('lands in the same place... your prompt, becomes a direction'); pace in band on the Ravi ALT take, never time-stretched. Option length 10.13 (0.25 lead + 9.68 take + 0.2 tail) exceeds the 8.45 s fork-rejoin slot because sentence pauses are excluded from the governing speech-only pace; the player shifts everything after the rejoin when B is active, default runtime unchanged."
     }
    ],
-   "rejoin": 803.542558,
+   "rejoin": 787.269131,
    "rejoin_beat": "B097.1",
    "why": "B097 wording: A = current line (36 syl); B rewrites the third sentence to 'Together, the three sentences form one paragraph direction: how the keeper got home.' (42 syl manual recount 10+10+22, Ravi take 5.20 syl/s speech-only at -35 dB governing, 4.98 at -40 dB, band 4.8-5.4) naming the on-screen paragraph direction (bracket closes, aqua arrow to PARA_TIP) and setting up B097a. Hadi picks in the video."
   }

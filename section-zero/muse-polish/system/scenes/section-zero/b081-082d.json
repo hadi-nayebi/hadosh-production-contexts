@@ -2,72 +2,15 @@
  "_readme": [
   "b081-082d: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
   "SKEL-FIX-B081 (row 5335, 2026-12-12): B081 pace 4.19->4.95 syl/s (new Ravi take, same words); B081-B082d re-timed inside fragment, speech gaps 0.650 s; outer beat boundaries held then; alt-b082/b082b/b082d fork/rejoin re-pinned in the same job.",
-  "SKEL-FIX-B083+B084 (rows 5340/5341, 2026-12-12): B082d end/B083 start 566.345719->565.227135, skel-cap-b082d end -> 563.343802; B082d->B083 speech gap 1.998792->0.650 s."
+  "SKEL-FIX-B083+B084 (rows 5340/5341, 2026-12-12): B082d end/B083 start 566.345719->565.227135, skel-cap-b082d end -> 563.343802; B082d->B083 speech gap 1.998792->0.650 s.",
+  "TX-U07-LOCK (row 10628, 2026-12-13): Unit 7 LOCKED transcript (Hadi 2026-12-13 01:00, plans/context/units/unit-07/TRANSCRIPT_LOCKED.md) applied: beats in locked flipped order B066 B067 B068 B068.1 B071 B076 B073 B075.1 B072 B078 B081 B082 B079, then retained Unit 8 beats B079.1 B080 B082.1 B082.2 B082.4; B074/B075/B077/B082.3 retired from the runtime (B069/B070 already absent); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture nodes shifted with their beat (not stretched), picture rework is later LAYER jobs."
  ],
  "beats": [
   {
-   "id": "B081",
-   "unit": "U06",
-   "start": 592.173367,
-   "end": 597.9412,
-   "arc": "ARC-10",
-   "written": {
-    "narration": "Wood and stone come from nature. We make houses and bricks. Size and speed give us ways to describe things."
-   },
-   "visual": {
-    "layers": [
-     {
-      "layer": "skel-cap-b081",
-      "why": "skeleton caption card on black (placeholder)"
-     },
-     {
-      "layer": "b081-void",
-      "why": "shared computer-void space, black void continuous with neighbours, beige retired (LAYER-B081-1)"
-     }
-    ]
-   },
-   "skeleton": {
-    "job": "SKEL-B081",
-    "context": "plans/context/B081.md",
-    "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B081-1..5 (background/space, main assets, camera, pulses, pace check)"
-   }
-  },
-  {
-   "id": "B082",
-   "unit": "U06",
-   "start": 597.9412,
-   "end": 603.565034,
-   "arc": "ARC-10",
-   "written": {
-    "narration": "Patrol, sport, and transport cluster together, too. Each describes something people do."
-   },
-   "visual": {
-    "layers": [
-     {
-      "layer": "b082-void",
-      "why": "shared computer-void space under B082, continuous with b081-void (LAYER-B082-1; B082.md:278 void_background MISSING for B082; B082.md:502 cut carries the black void unchanged across B081>B082; b081-085.style.md:6 + :20 void plate rule; B081.md:247 stage = black computer void, beige retired)"
-     },
-     {
-      "layer": "skel-cap-b082",
-      "why": "skeleton caption card on black (placeholder)"
-     }
-    ]
-   },
-   "skeleton": {
-    "job": "SKEL-B082",
-    "context": "plans/context/B082.md",
-    "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B082-1..5 (background/space, main assets, camera, pulses, pace check)"
-   }
-  },
-  {
    "id": "B082.1",
    "unit": "U06",
-   "start": 603.565034,
-   "end": 611.288409,
+   "start": 591.889815,
+   "end": 599.61319,
    "arc": "ARC-10",
    "written": {
     "narration": "Some steps work all across the ball. Among people, the step from man to woman also takes brother to sister, and even king to queen."
@@ -91,8 +34,8 @@
   {
    "id": "B082.2",
    "unit": "U06",
-   "start": 611.288409,
-   "end": 618.140825,
+   "start": 599.61319,
+   "end": 606.465606,
    "arc": "ARC-10",
    "written": {
     "narration": "Other steps do the same: among things people make, boat to boats; among things people do, sail becomes sailed."
@@ -114,35 +57,10 @@
    }
   },
   {
-   "id": "B082.3",
-   "unit": "U06",
-   "start": 618.140825,
-   "end": 622.739033,
-   "arc": "ARC-10",
-   "written": {
-    "narration": "Each step is one direction, shared by many pairs of words, all over the ball."
-   },
-   "visual": {
-    "layers": [
-     {
-      "layer": "skel-cap-b082c",
-      "why": "skeleton caption card on black (placeholder)"
-     }
-    ]
-   },
-   "skeleton": {
-    "job": "SKEL-B082c",
-    "context": "plans/context/B082c.md",
-    "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B082c-1..5 (background/space, main assets, camera, pulses, pace check)"
-   }
-  },
-  {
    "id": "B082.4",
    "unit": "U06",
-   "start": 622.739033,
-   "end": 628.168783,
+   "start": 606.465606,
+   "end": 611.895356,
    "arc": "ARC-11",
    "written": {
     "narration": "Let's thin it out. Hundreds of thousands of arrows, then just a handful: boat, houseboat, house."
@@ -177,76 +95,10 @@
      720
     ],
     "time": [
-     584.440034,
-     620.43545
+     584.156482,
+     604.162023
     ],
-    "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
-   },
-   {
-    "id": "b081-void",
-    "type": "image",
-    "asset": "computer-void",
-    "grade": [1.002004, 0, 0, 0, 0.046593, 0, 0.995124, 0, 0, 0.043387, 0, 0, 0.983961, 0, 0.069664, 0, 0, 0, 1, 0],
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     584.440034,
-     590.457867
-    ],
-    "why": "LAYER-B081-1: computer void under B081, replacing skeleton black (context/B081.md STYLE GAPS closed: B081-B082c stage = black computer void continuous with neighbours, beige retired; default void/wireframe-structure with clean thick arrows, no D-glass; b081-085.style.md void plate rule; ARC-10 sphere category examples on the ball, no new local space). No void node existed in this fragment (only skel-black + caption cards), so added following b056-void/b059-void/b077-void precedent: asset computer-void (registered b046-050.json), full-frame box, same grade matrix (inverse of root grade hold), after skel-black and before caption cards. time = film [525.102719, 531.120552] - 2.133333 (node clock): beat B081 start to skel-cap-b081 card end, so the 0.25 s caption overrun past beat end does not step void->black under the same card, and the pre-voice gap (already blank black: later-fragment skel-black covers skel-cap-b080 tail) shows void instead of black. Fan arrows, family tags and labels are later LAYER jobs; no camera move, no wording/timing/audio change."
-   },
-   {
-    "id": "b082-void",
-    "type": "image",
-    "asset": "computer-void",
-    "grade": [1.002004, 0, 0, 0, 0.046593, 0, 0.995124, 0, 0, 0.043387, 0, 0, 0.983961, 0, 0.069664, 0, 0, 0, 1, 0],
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     590.457867,
-     596.081701
-    ],
-    "why": "LAYER-B082-1: computer void under B082, replacing skeleton black so B081>B082 no longer steps void->black. Sources: B082.md:278 (void_background assets/computer/void.png, MISSING for B082: 0 void refs in this fragment), B082.md:502 (cut carries the black void, fixed camera, unchanged across the B081>B082 edge), b081-085.style.md:6 + rule 1 (:20) inside-computer void plate, not beige; B081.md:247 GAPCLOSE-B081-STAGE-0725 B081-B082c stage = black computer void continuous with neighbours. Copies b081-void exactly: asset computer-void, full-frame box, identical grade matrix, after skel-black and before caption cards. time = film [531.120552, 536.744386] - 2.133333 (node clock): starts exactly where b081-void ends (= skel-cap-b082 start / voice-b082 clip start) and runs to skel-cap-b082 end (beat end 536.494386 + 0.25 s card overrun), so the void never steps to black under the same card. B082a stays skeleton black (its LAYER-B082a-1 moves the remaining step). Fan rays, family tags and the tan 'Things we do' trio are later LAYER jobs; no camera, wording, timing or audio change."
-   },
-   {
-    "id": "skel-cap-b081",
-    "type": "image",
-    "asset": "skel-cap-b081",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     584.82243,
-     590.457867
-    ],
-    "why": "SKEL-B081: caption card = the approved words, on black, until picture layers land."
-   },
-   {
-    "id": "skel-cap-b082",
-    "type": "image",
-    "asset": "skel-cap-b082",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     590.457867,
-     596.081701
-    ],
-    "why": "SKEL-B082: caption card = the approved words, on black, until picture layers land."
+    "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats. TX-U07-LOCK row 10628: window re-pinned to the locked-order beats in this fragment."
    },
    {
     "id": "skel-cap-b082a",
@@ -259,8 +111,8 @@
      720
     ],
     "time": [
-     596.081701,
-     603.805076
+     584.406482,
+     592.129857
     ],
     "why": "SKEL-B082a: caption card = the approved words, on black, until picture layers land."
    },
@@ -275,26 +127,10 @@
      720
     ],
     "time": [
-     603.805076,
-     610.657492
+     592.129857,
+     598.982273
     ],
     "why": "SKEL-B082b: caption card = the approved words, on black, until picture layers land."
-   },
-   {
-    "id": "skel-cap-b082c",
-    "type": "image",
-    "asset": "skel-cap-b082c",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     610.657492,
-     615.2557
-    ],
-    "why": "SKEL-B082c: caption card = the approved words, on black, until picture layers land."
    },
    {
     "id": "skel-cap-b082d",
@@ -307,34 +143,14 @@
      720
     ],
     "time": [
-     615.2557,
-     620.68545
+     598.982273,
+     604.412023
     ],
     "why": "SKEL-B082d: caption card = the approved words, on black, until picture layers land."
    }
   ]
  },
  "assets": {
-  "ravi-b081": {
-   "src": "assets/audio/voice/placeholder-ravi/B081_ravi.wav",
-   "sha256": "b6d07ccc3b29f925c5c9819fddc11099097550af98440fbed3007749302dd4cb",
-   "note": "Ravi TTS placeholder (SKEL-FIX-B081 row 5335 re-take: tts speak --speed 150, -50 dB end trim, two-pass loudnorm -20.6 LUFS TP -1.5, words == final_script B081 exactly, not time-stretched, ASR small.en exact). One-for-one swap when the Hadi clone take of this wording exists."
-  },
-  "skel-cap-b081": {
-   "src": "assets/skeleton/captions/B081.png",
-   "sha256": "c17ffe877248edd5ba9aa7e0a68ea6536f9c195a48531b26756c3197d76efc43",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
-  },
-  "ravi-b082": {
-   "src": "assets/audio/voice/placeholder-ravi/B082_ravi.wav",
-   "sha256": "9c1d3fe4de278187727b4a4c7bc6f9a1cc507662335025cd8bfafda279d566ce",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B082 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
-  },
-  "skel-cap-b082": {
-   "src": "assets/skeleton/captions/B082.png",
-   "sha256": "3122aa278aef8aee81683c481a0075f9648f1ce312cccd735771c36a48cc374f",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
-  },
   "ravi-b082a": {
    "src": "assets/audio/voice/placeholder-ravi/B082a_ravi.wav",
    "sha256": "810c17f753a10859f5aa7073718f158f7412e63058e27eb1e03e468e989c7e67",
@@ -355,16 +171,6 @@
    "sha256": "2160a3d07da649ecab189b926b9b3cf57801dbe72d111fdd705b590057500365",
    "note": "skeleton caption card (placeholder, replaced by picture layers)"
   },
-  "ravi-b082c": {
-   "src": "assets/audio/voice/placeholder-ravi/B082c_ravi.wav",
-   "sha256": "949fce94c9d633d683d6177c9b5df07e5aa084f3c42d62f799294f648cde0817",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B082c exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
-  },
-  "skel-cap-b082c": {
-   "src": "assets/skeleton/captions/B082c.png",
-   "sha256": "958ed2a10fa051c640b89fee4e94e12a6dac675b18fe22c08b674acbf2d654d6",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
-  },
   "ravi-b082d": {
    "src": "assets/audio/voice/placeholder-ravi/B082d_ravi.wav",
    "sha256": "87e8b21224cf66a1e899bd3b99847cc47f6702b257ce555c03fe4a8cbc474e8f",
@@ -379,41 +185,11 @@
  "audio_runs": {
   "audio-skel-b081-082d": [
    {
-    "id": "voice-b081",
-    "asset": "ravi-b081",
-    "time": [
-     592.555763,
-     597.712721
-    ],
-    "gain": 0.891,
-    "why": "B081 line, Ravi placeholder re-take (SKEL-FIX-B081 row 5335, pace 4.19->4.95 syl/s), onset = B080 speech end + 0.650 s gap. Gain = -1 dB rule.",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b081",
-     "previous": null
-    }
-   },
-   {
-    "id": "voice-b082",
-    "asset": "ravi-b082",
-    "time": [
-     598.1912,
-     603.692075
-    ],
-    "gain": 0.891,
-    "why": "B082 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b082",
-     "previous": null
-    }
-   },
-   {
     "id": "voice-b082a",
     "asset": "ravi-b082a",
     "time": [
-     603.815034,
-     611.024826
+     592.139815,
+     599.349607
     ],
     "gain": 0.891,
     "why": "B082a line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -427,8 +203,8 @@
     "id": "voice-b082b",
     "asset": "ravi-b082b",
     "time": [
-     611.538409,
-     617.891284
+     599.86319,
+     606.216065
     ],
     "gain": 0.891,
     "why": "B082b line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -439,26 +215,11 @@
     }
    },
    {
-    "id": "voice-b082c",
-    "asset": "ravi-b082c",
-    "time": [
-     618.390825,
-     622.52145
-    ],
-    "gain": 0.891,
-    "why": "B082c line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b082c",
-     "previous": null
-    }
-   },
-   {
     "id": "voice-b082d",
     "asset": "ravi-b082d",
     "time": [
-     622.989033,
-     627.838075
+     606.715606,
+     611.564648
     ],
     "gain": 0.891,
     "why": "B082d line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",

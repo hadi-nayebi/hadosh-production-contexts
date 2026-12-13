@@ -28,7 +28,7 @@
   1280,
   720
  ],
- "duration": 864.418558,
+ "duration": 848.145131,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -394,7 +394,7 @@
       "how": "Where does the cutter's step point?"
      },
      {
-      "beat": "B074",
+      "beat": "B073",
       "how": "Toward patrol."
      }
     ],
@@ -1082,10 +1082,10 @@
    "serves_objective": "Shows that shared meaning is a direction and differences are small steps toward other concepts.",
    "beats": [
     "B049",
-    "B077"
+    "B072"
    ],
    "start": 324.996588,
-   "end": 565.688367,
+   "end": 558.490897,
    "theme_rules": {
     "motion_style": "calm, precise vector motion: origin moves back, shafts line up, copies of steps travel to the common origin",
     "entrance_ease": "smooth ease-in-out (no bounce in concept space)",
@@ -1098,7 +1098,7 @@
    "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
    "beats_planned": [
     "B049",
-    "B077"
+    "B072"
    ],
    "status": "Hadi 09:02: removed for rebuild from ChatGPT's original assets (matched to the cut).",
    "visual_story": {
@@ -1543,8 +1543,8 @@
     "B078",
     "B086.5"
    ],
-   "start": 565.688367,
-   "end": 678.392535,
+   "start": 558.490897,
+   "end": 662.119108,
    "theme_rules": {
     "motion_style": "calm vector motion; families regroup; language neighbourhoods grow from a shared origin",
     "entrance_ease": "smooth ease-in-out",
@@ -1809,8 +1809,8 @@
     "B087",
     "B094.10"
    ],
-   "start": 678.392535,
-   "end": 781.160266,
+   "start": 662.119108,
+   "end": 764.886839,
    "theme_rules": {
     "motion_style": "panel-based: word chips combine, arrows fan and sum",
     "entrance_ease": "unspecified in sources",
@@ -1971,8 +1971,8 @@
     "B095",
     "B109"
    ],
-   "start": 781.160266,
-   "end": 864.418558,
+   "start": 764.886839,
+   "end": 848.145131,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -11334,7 +11334,7 @@
     "type": "group",
     "time": [
      125.418333,
-     1000000000.0
+     999999983.726573
     ],
     "grade": [
      1.0142,
@@ -12057,7 +12057,7 @@
         ],
         "time": [
          38.96666666666667,
-         1000000000.0
+         999999983.726573
         ],
         "why": "The overhead tray as a teaching surface: equal-unit rule, canoe/yacht/galleon with plaques, numerals 2/4/8, then the counter \"4\" that looks up yacht (B009-B010).",
         "children": [
@@ -12618,7 +12618,11 @@
    "B100",
    "B101",
    "B103",
-   "B104"
+   "B104",
+   "B074",
+   "B075",
+   "B077",
+   "B082.3"
   ],
   "fragments": "B001-B035: original five-beat fragments. Later stretches will return as new fragments when rebuilt.",
   "playUntil_note_v6": "P051 V6: film runs to the end of the score's outro bar 69 (closing downbeat 254.171) so the music resolves instead of a hard stop at 251.442"
@@ -15415,7 +15419,7 @@
    {
     "bars": [
      9,
-     46
+     62
     ],
     "at": 325.2466,
     "cue": {
@@ -15429,85 +15433,85 @@
    },
    {
     "bars": [
-     16,
+     34,
      46
     ],
-    "at": 459.3767,
+    "at": 515.8525,
     "xfade_beats": 2,
-    "seam": 0.35,
-    "why": "fill: loop seam 0.35 (bar 46 -> 16)"
+    "seam": 0.22,
+    "why": "fill: loop seam 0.22 (bar 62 -> 34)"
    },
    {
     "bars": [
      45,
      68
     ],
-    "at": 566.1491,
+    "at": 558.9516,
     "cue": {
-     "out_from": 561.7391,
+     "out_from": 554.6796,
      "in_s": 0.01,
      "clip": "voice-b078",
      "onset_s": 0.210708
     },
     "seam": 0.282,
-    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (566.149 s; B078 beat start 565.688); outgoing bar 46 fades from its downbeat 561.739 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
+    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (558.952 s; B078 beat start 558.491); outgoing bar 46 fades from its downbeat 554.680 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
    },
    {
     "bars": [
-     45,
-     52
+     49,
+     54
     ],
-    "at": 650.8628,
+    "at": 643.6653,
     "xfade_beats": 1,
-    "seam": 0.497,
-    "why": "fill: loop seam 0.50 (bar 68 -> 45)"
+    "seam": 0.789,
+    "why": "fill: loop seam 0.79 (bar 68 -> 49)"
    },
    {
     "bars": [
      9,
      38
     ],
-    "at": 678.8943,
+    "at": 662.6209,
     "cue": {
-     "out_from": 675.571,
+     "out_from": 661.314,
      "in_s": 0.01,
      "clip": "voice-b087",
      "onset_s": 0.251792
     },
-    "seam": 0.36,
-    "why": "cue: bar 9 downbeat ON voice-b087 voice onset (678.894 s; B087 beat start 678.393); outgoing bar 52 fades from its downbeat 675.571 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section"
+    "seam": -0.431,
+    "why": "cue: bar 9 downbeat ON voice-b087 voice onset (662.621 s; B087 beat start 662.119); outgoing bar 54 fades from its downbeat 661.314 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section"
    },
    {
     "bars": [
      45,
      62
     ],
-    "at": 781.6822,
+    "at": 765.4087,
     "cue": {
-     "out_from": 777.727,
+     "out_from": 761.4536,
      "in_s": 0.01,
      "clip": "voice-b095",
      "onset_s": 0.271896
     },
     "seam": -0.048,
-    "why": "cue: bar 45 downbeat ON voice-b095 voice onset (781.682 s; B095 beat start 781.160); outgoing bar 38 fades from its downbeat 777.727 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
+    "why": "cue: bar 45 downbeat ON voice-b095 voice onset (765.409 s; B095 beat start 764.887); outgoing bar 38 fades from its downbeat 761.454 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
    },
    {
     "bars": [
      69,
      74
     ],
-    "at": 845.2175,
+    "at": 828.944,
     "xfade_beats": 2,
     "seam": -0.197,
-    "why": "anchor: bar 69 on (end) (864.419 s, downbeat -19.201 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
+    "why": "anchor: bar 69 on (end) (848.145 s, downbeat -19.201 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 864.419,
-   "closing_downbeat_s": 866.396
+   "end_s": 848.145,
+   "closing_downbeat_s": 850.122
   }
  },
  "spaces": {

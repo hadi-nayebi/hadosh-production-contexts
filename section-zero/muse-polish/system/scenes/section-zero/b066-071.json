@@ -1,16 +1,17 @@
 {
  "_readme": [
-  "b066-071: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions)."
+  "b066-071: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
+  "TX-U07-LOCK (row 10628, 2026-12-13): Unit 7 LOCKED transcript (Hadi 2026-12-13 01:00, plans/context/units/unit-07/TRANSCRIPT_LOCKED.md) applied: beats in locked flipped order B066 B067 B068 B068.1 B071 B076 B073 B075.1 B072 B078 B081 B082 B079, then retained Unit 8 beats B079.1 B080 B082.1 B082.2 B082.4; B074/B075/B077/B082.3 retired from the runtime (B069/B070 already absent); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture nodes shifted with their beat (not stretched), picture rework is later LAYER jobs."
  ],
  "beats": [
   {
    "id": "B066",
    "unit": "U05",
    "start": 500.188897,
-   "end": 506.860397,
+   "end": 507.479564,
    "arc": "ARC-9",
    "written": {
-    "narration": "At the tip of the house arrow, we have a local map again. We can compare homes by floor area and age."
+    "narration": "At the tip of the house arrow, we have a local map again. Just like the boats, homes spread out by floor area and age."
    },
    "visual": {
     "layers": [
@@ -44,11 +45,11 @@
   {
    "id": "B067",
    "unit": "U05",
-   "start": 506.860397,
-   "end": 512.035001,
+   "start": 507.479564,
+   "end": 514.033772,
    "arc": "ARC-9",
    "written": {
-    "narration": "Speed helped us tell boats apart. What third property would help us tell homes apart?"
+    "narration": "A timber cabin and a stone cottage land close together. Same size, same age. What would tell them apart?"
    },
    "visual": {
     "layers": [
@@ -85,11 +86,11 @@
   {
    "id": "B068",
    "unit": "U05",
-   "start": 512.035001,
-   "end": 515.783272,
+   "start": 514.033772,
+   "end": 520.552689,
    "arc": "ARC-9",
    "written": {
-    "narration": "Wood, brick, and stone can be sorted by price or by how long they last."
+    "narration": "Give each home a third number: what it's built from. Wood, brick, or stone changes its price and how long it lasts."
    },
    "visual": {
     "layers": [
@@ -100,6 +101,10 @@
      {
       "layer": "b068-house-fan",
       "why": "homes local map, 13 rays recoloured wood/brick/stone on their words; axis labels floor area/age; material labels at tips"
+     },
+     {
+      "layer": "skel-cap-b068",
+      "why": "skeleton caption card, locked Unit 7 words (TX-U07-LOCK row 10628)"
      }
     ]
    },
@@ -115,13 +120,38 @@
    }
   },
   {
-   "id": "B071",
+   "id": "B068.1",
    "unit": "U05",
-   "start": 515.783272,
-   "end": 521.762315,
+   "start": 520.552689,
+   "end": 527.104189,
    "arc": "ARC-9",
    "written": {
-    "narration": "Pull back from the homes. Their arrows draw together again, and the direction they share comes back into view."
+    "narration": "Now the cabin and the cottage pull apart. And homes built from the same material start to point together."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b068.1",
+      "why": "skeleton caption card on black (placeholder); cabin/cottage pull apart, same-material homes point together (locked Unit 7), picture is a later LAYER job"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U07-LOCK",
+    "context": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B068.1 picture"
+   }
+  },
+  {
+   "id": "B071",
+   "unit": "U05",
+   "start": 527.104189,
+   "end": 532.983356,
+   "arc": "ARC-9",
+   "written": {
+    "narration": "Pulling back from the house local space, the arrows draw together into the shared direction for house."
    },
    "visual": {
     "layers": [
@@ -158,9 +188,9 @@
     ],
     "time": [
      492.455564,
-     514.028982
+     525.250023
     ],
-    "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
+    "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats. TX-U07-LOCK row 10628: window re-pinned to the locked-order beats in this fragment."
    },
    {
     "id": "b066-void",
@@ -199,98 +229,6 @@
      499.127064
     ],
     "why": "LAYER-B066-1: computer void under B066 (plans/context/b066-070.style.md background row: dark void, inherits b061-065 void; plans/context/B066.md ASSETS void background row: vignetted blue-black, cut 440.5 px (500,640)=(4,14,19), asset computer-void PRESENT as a file but NOT used in B066, b066-071 paints skel-black). Reuses asset computer-void (registered b046-050.json), same recipe as b061/b062/b063-void. time = beat B066 film [433.118249, 439.789749] - 2.133333 (node clock), starting where skel-black-b066-071 starts 430.984916 and ending at the B066/B067 boundary; B067/B068 background is their own LAYER-1 rows, B068 fan nodes untouched. grade = inverse of root grade hold key 250.17 (still active), same as b061/b062/b063-void."
-   },
-   {
-    "id": "b067-void",
-    "type": "image",
-    "asset": "computer-void",
-    "grade": [
-     1.002004,
-     0,
-     0,
-     0,
-     0.046593,
-     0,
-     0.995124,
-     0,
-     0,
-     0.043387,
-     0,
-     0,
-     0.983961,
-     0,
-     0.069664,
-     0,
-     0,
-     0,
-     1,
-     0
-    ],
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     499.127064,
-     504.301668
-    ],
-    "why": "LAYER-B067-1 main0755: computer void under B067, split from b068-void at node 453.152878 (B067/B068 beat boundary film 460.886211-7.733333) per row3283 dispatcher note; same asset computer-void, grade/box identical to b066/b068-void, seamless B066>B067>B068 (B067.md:60 one continuous scene, b066-070.style.md:12 dark void inherit b061-065, B067.md:562/590 lit void carried). Identity picture: b067+b068 void union = former b068-void [447.978274,457.151149]."
-   },
-   {
-    "id": "b068-void",
-    "type": "image",
-    "asset": "computer-void",
-    "grade": [
-     1.002004,
-     0,
-     0,
-     0,
-     0.046593,
-     0,
-     0.995124,
-     0,
-     0,
-     0.043387,
-     0,
-     0,
-     0.983961,
-     0,
-     0.069664,
-     0,
-     0,
-     0,
-     1,
-     0
-    ],
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     504.301668,
-     508.299939
-    ],
-    "why": "LAYER-B068-1: computer void under B068 (plans/context/b066-070.style.md:12 background row: dark void, inherit b061-065 void; :25 copy the cut look (void), never its defects; plans/context/B068.md:427 ASSETS void row: cut near-black px corner RGB(2,8,14) at cut 452.5, staging assets/computer/void.png, B068 was on skel-black). Reuses asset computer-void (registered b046-050.json), same recipe and grade as b061-b066-void. time: starts at b066-void's end 437.656416 so the void runs seamless through B067 (no void->black->void flash; B067.md:60 PLAN decides one continuous scene, no vanish to black at the B066/B067 splice; B067.md:555 void MISSING for B067) and ends at B068 beat end + 0.25 s = film 448.962624 - 2.133333 = 446.829291 (end of b068-house-fan / caption slot); B071 keeps skel-black until its own LAYER row. If LAYER-B067-1 (row 3277) later needs its own node, split this one at 442.83102 (B068 start), grade unchanged. LAYER-B067-1 main0755 split: start 447.978274->453.152878, B067 span now b067-void, identity picture."
-   },
-   {
-    "id": "skel-cap-b066",
-    "type": "image",
-    "asset": "skel-cap-b066",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     492.705564,
-     499.377064
-    ],
-    "why": "SKEL-B066: caption card = the approved words, on black, until picture layers land."
    },
    {
     "id": "b066-house-map",
@@ -1653,9 +1591,9 @@
     ]
    },
    {
-    "id": "skel-cap-b067",
+    "id": "skel-cap-b066",
     "type": "image",
-    "asset": "skel-cap-b067",
+    "asset": "skel-cap-b066",
     "box": [
      0,
      0,
@@ -1663,10 +1601,48 @@
      720
     ],
     "time": [
-     499.377064,
-     504.551668
+     492.705564,
+     499.996231
     ],
-    "why": "SKEL-B067: caption card = the approved words, on black, until picture layers land."
+    "why": "skeleton caption card B066 = locked Unit 7 words (TX-U07-LOCK row 10628)"
+   },
+   {
+    "id": "b067-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     499.746231,
+     504.920835
+    ],
+    "why": "LAYER-B067-1 main0755: computer void under B067, split from b068-void at node 453.152878 (B067/B068 beat boundary film 460.886211-7.733333) per row3283 dispatcher note; same asset computer-void, grade/box identical to b066/b068-void, seamless B066>B067>B068 (B067.md:60 one continuous scene, b066-070.style.md:12 dark void inherit b061-065, B067.md:562/590 lit void carried). Identity picture: b067+b068 void union = former b068-void [447.978274,457.151149]."
    },
    {
     "id": "b067-house-map",
@@ -1678,8 +1654,8 @@
      720
     ],
     "time": [
-     499.127064,
-     504.551668
+     499.746231,
+     505.170835
     ],
     "why": "LAYER-B067-2 main assets: the B066 homes local map carried unchanged into B067 (one continuous scene, no splice-A vanish/teal-to-black/label restyle: B067.md:60 GAPCLOSE-B067-1435, B067.md:61 GAPCLOSE-B067-1100; b066-070.style.md rule 1 one held homes map, defects row) - 13 cream rays (12 home_space.py:7-13 + seeded 13th, 13-arrow rule HADI_ARC_20261211-1635.md:49, B067.md:85), floor-area/age axes + plaques, centre glow, timber-cabin/stone-manor props. Geometry/strokes/heads copied byte-exact from b066-house-map end pose (all B066 scale pulses resolved to 1, opacities at their final values; ray shadow stroke + head live in the same path so they cannot separate). No reaction on 'boats' (B067.md:63 GAPCLOSE-B067-1015), no Speed plaque/boat inset, no materials (B068). Clutter cap: example labels dim 1->0.45 before 'Speed' (B067.md:207 GAPCLOSE-B067-0840). Hand-off: B068's fan (b068-house-fan, starts 443.08102) holds only rays/axes/axis plaques, so props, example labels and centre glow ease out in the question hold after 'apart?' (node 442.58-443.08102, speech ends node 442.116) and the seam frame equals b068's first frame (rays identical paths, axes/plaques identical box/asset). '?' slot = separate node b067-question-slot. Node time = B067 film [439.789749,444.964353] - 2.133333. Camera tilt row LAYER-B067-3, pulses LAYER-B067-4, voids row 3277/3283 untouched. LAYER-B067-4 pulses: cabin+manor props one grouped 1.10x pulse on 'homes' (node peak 441.756); rays/axes/labels/glow not pulsed in B067 (axes/labels not named; rays already pulsed on 'homes' in B066, props are the house pictures; example labels are dimmed 0.45 context, not named).",
     "data": {
@@ -2303,15 +2279,15 @@
       "tracks": {
        "opacity": [
         [
-         499.127064,
+         499.746231,
          1
         ],
         [
-         504.050648,
+         504.669815,
          1
         ],
         [
-         504.551668,
+         505.170835,
          0,
          "smooth"
         ]
@@ -2332,31 +2308,31 @@
       "tracks": {
        "opacity": [
         [
-         499.127064,
+         499.746231,
          0.96
         ],
         [
-         504.050648,
+         504.669815,
          0.96
         ],
         [
-         504.551668,
+         505.170835,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         503.076648,
+         503.695815,
          1
         ],
         [
-         503.226648,
+         503.845815,
          1.1,
          "smooth"
         ],
         [
-         503.426648,
+         504.045815,
          1,
          "smooth"
         ]
@@ -2381,31 +2357,31 @@
       "tracks": {
        "opacity": [
         [
-         499.127064,
+         499.746231,
          0.96
         ],
         [
-         504.050648,
+         504.669815,
          0.96
         ],
         [
-         504.551668,
+         505.170835,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         503.076648,
+         503.695815,
          1
         ],
         [
-         503.226648,
+         503.845815,
          1.1,
          "smooth"
         ],
         [
-         503.426648,
+         504.045815,
          1,
          "smooth"
         ]
@@ -2430,24 +2406,24 @@
       "tracks": {
        "opacity": [
         [
-         499.127064,
+         499.746231,
          1
         ],
         [
-         499.220648,
+         499.839815,
          1
         ],
         [
-         499.520648,
+         500.139815,
          0.45,
          "smooth"
         ],
         [
-         504.050648,
+         504.669815,
          0.45
         ],
         [
-         504.551668,
+         505.170835,
          0,
          "smooth"
         ]
@@ -2468,24 +2444,24 @@
       "tracks": {
        "opacity": [
         [
-         499.127064,
+         499.746231,
          1
         ],
         [
-         499.220648,
+         499.839815,
          1
         ],
         [
-         499.520648,
+         500.139815,
          0.45,
          "smooth"
         ],
         [
-         504.050648,
+         504.669815,
          0.45
         ],
         [
-         504.551668,
+         505.170835,
          0,
          "smooth"
         ]
@@ -2527,6 +2503,131 @@
     ]
    },
    {
+    "id": "b067-question-slot",
+    "type": "group",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     502.129815,
+     508.919106
+    ],
+    "why": "LAYER-B067-2 '?' slot for the unnamed third property (B067.md:65 GAPCLOSE-B067-1735, B067.md:228 asset.question-slot; plans/B066-070.md:257-258): reused b059-slot-question chip (the film's one picture for 'another property', same as B059; asset registered b056-060.json), entering node 440.04-440.265 (225 ms decelerate) = 0.23 s before 'third' (RMS onset 10 ms/-35 dB on placed B067_ravi.wav clip 2.59 s = film 442.630 = node 440.496; whisper word 2.60 s agrees), held unchanged through 'third property' and the question hold. B068 inherits the same chip (B067.md:65 'B068 inherits that same stub'; B067.md HANDOFF), so the node runs to b068-house-fan's end 446.829291 - no pop at the B067>B068 seam; its exit/price conversion is B068's later row (plans/B066-070.md:271). DASHED STUB DEFERRED to the camera row LAYER-B067-3: on the untilted 2D plane a vertical stub lies on the age axis and an oblique one would teach a non-perpendicular extra direction (the reason B059 replaced ghost-axis stubs with chips, plans/B056-060.md:51-55); the stub lands with the tilt (plans/B066-070.md:253 yaw 18/pitch 61). Placed left of the Age plaque, clear of rays (nearest tip ray09 496,253) and labels. Node time = film - 2.133333. LAYER-B067-4: chip pulses on 'property' node peak 440.716 (see child).",
+    "children": [
+     {
+      "id": "b067-slot-question",
+      "type": "image",
+      "asset": "b059-slot-question",
+      "box": [
+       540,
+       156,
+       52,
+       52
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "why": "'?' chip (assets/computer/b059/slot-question.png, sha in b056-060.json): enters 440.04-440.265 decelerate (opacity 0->1, scale 0.85->1), full >=0.2 s before 'third' node 440.496, held to 446.829291 for B068 to inherit. LAYER-B067-4 pulse: swells 1.10x about its own centre on spoken 'PROperty' (the chip IS the 'third property' slot) - /p/ burst on placed B067_ravi.wav clip +2.830 s (10 ms RMS -61->-49 dB in 5 ms) = node 440.736, peak 440.716 = onset -20 ms; attack 0.15 / release 0.20, no colour change; starts 0.30 s after the entry settles (440.265). Not on 'third': its /th/ frication (clip ~2.41-2.47) puts the attack start inside the still-decelerating entry = two scale moves at once (plans/knowledge/SYNC.md rules 1, 6, 9, shape check 3; plans/context/B067.md std.sync.pulse_entry).",
+      "tracks": {
+       "opacity": [
+        [
+         502.129815,
+         0
+        ],
+        [
+         502.354815,
+         1,
+         "decelerate"
+        ]
+       ],
+       "scale": [
+        [
+         502.129815,
+         0.85
+        ],
+        [
+         502.354815,
+         1,
+         "decelerate"
+        ],
+        [
+         502.655815,
+         1
+        ],
+        [
+         502.805815,
+         1.1,
+         "smooth"
+        ],
+        [
+         503.005815,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "skel-cap-b067",
+    "type": "image",
+    "asset": "skel-cap-b067",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     499.996231,
+     506.550439
+    ],
+    "why": "skeleton caption card B067 = locked Unit 7 words (TX-U07-LOCK row 10628)"
+   },
+   {
+    "id": "b068-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     506.300439,
+     510.29871
+    ],
+    "why": "LAYER-B068-1: computer void under B068 (plans/context/b066-070.style.md:12 background row: dark void, inherit b061-065 void; :25 copy the cut look (void), never its defects; plans/context/B068.md:427 ASSETS void row: cut near-black px corner RGB(2,8,14) at cut 452.5, staging assets/computer/void.png, B068 was on skel-black). Reuses asset computer-void (registered b046-050.json), same recipe and grade as b061-b066-void. time: starts at b066-void's end 437.656416 so the void runs seamless through B067 (no void->black->void flash; B067.md:60 PLAN decides one continuous scene, no vanish to black at the B066/B067 splice; B067.md:555 void MISSING for B067) and ends at B068 beat end + 0.25 s = film 448.962624 - 2.133333 = 446.829291 (end of b068-house-fan / caption slot); B071 keeps skel-black until its own LAYER row. If LAYER-B067-1 (row 3277) later needs its own node, split this one at 442.83102 (B068 start), grade unchanged. LAYER-B067-1 main0755 split: start 447.978274->453.152878, B067 span now b067-void, identity picture."
+   },
+   {
     "id": "b068-house-fan",
     "type": "group",
     "box": [
@@ -2536,8 +2637,8 @@
      720
     ],
     "time": [
-     504.551668,
-     508.299939
+     506.550439,
+     510.29871
     ],
     "why": "LAYER-B068-2 main assets: homes local map, 13 rays (12 intake homes + 1 seeded, 13-arrow rule, cut's 12 is the defect), material recolour per group on its word, labels floor area/age/wood/brick/stone (5 of max 6; Price joins with the 3D tilt). Flat pre-tilt plane; tilt + price axis + tip lift need a 3D space (camera layer). Node time = film - 2.133333. LAYER-B068-4: one pulse, brick group (rays 05-08,13 cream+mat) peak node 443.491; wood/stone/price/how-long suppressed (see ray whys).",
     "data": {
@@ -2730,11 +2831,11 @@
       "tracks": {
        "opacity": [
         [
-         504.561648,
+         506.560419,
          0
         ],
         [
-         504.861648,
+         506.860419,
          1,
          "smooth"
         ]
@@ -2805,11 +2906,11 @@
       "tracks": {
        "opacity": [
         [
-         504.561648,
+         506.560419,
          0
         ],
         [
-         504.861648,
+         506.860419,
          1,
          "smooth"
         ]
@@ -2880,11 +2981,11 @@
       "tracks": {
        "opacity": [
         [
-         504.561648,
+         506.560419,
          0
         ],
         [
-         504.861648,
+         506.860419,
          1,
          "smooth"
         ]
@@ -2955,11 +3056,11 @@
       "tracks": {
        "opacity": [
         [
-         504.561648,
+         506.560419,
          0
         ],
         [
-         504.861648,
+         506.860419,
          1,
          "smooth"
         ]
@@ -3003,16 +3104,16 @@
       "tracks": {
        "scale": [
         [
-         504.811648,
+         506.810419,
          1
         ],
         [
-         504.961648,
+         506.960419,
          1.1,
          "smooth"
         ],
         [
-         505.161648,
+         507.160419,
          1,
          "smooth"
         ]
@@ -3052,27 +3153,27 @@
       "tracks": {
        "opacity": [
         [
-         504.991648,
+         506.990419,
          0
         ],
         [
-         505.291648,
+         507.290419,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         504.811648,
+         506.810419,
          1
         ],
         [
-         504.961648,
+         506.960419,
          1.1,
          "smooth"
         ],
         [
-         505.161648,
+         507.160419,
          1,
          "smooth"
         ]
@@ -3120,16 +3221,16 @@
       "tracks": {
        "scale": [
         [
-         504.811648,
+         506.810419,
          1
         ],
         [
-         504.961648,
+         506.960419,
          1.1,
          "smooth"
         ],
         [
-         505.161648,
+         507.160419,
          1,
          "smooth"
         ]
@@ -3169,27 +3270,27 @@
       "tracks": {
        "opacity": [
         [
-         504.991648,
+         506.990419,
          0
         ],
         [
-         505.291648,
+         507.290419,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         504.811648,
+         506.810419,
          1
         ],
         [
-         504.961648,
+         506.960419,
          1.1,
          "smooth"
         ],
         [
-         505.161648,
+         507.160419,
          1,
          "smooth"
         ]
@@ -3237,16 +3338,16 @@
       "tracks": {
        "scale": [
         [
-         504.811648,
+         506.810419,
          1
         ],
         [
-         504.961648,
+         506.960419,
          1.1,
          "smooth"
         ],
         [
-         505.161648,
+         507.160419,
          1,
          "smooth"
         ]
@@ -3286,27 +3387,27 @@
       "tracks": {
        "opacity": [
         [
-         504.991648,
+         506.990419,
          0
         ],
         [
-         505.291648,
+         507.290419,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         504.811648,
+         506.810419,
          1
         ],
         [
-         504.961648,
+         506.960419,
          1.1,
          "smooth"
         ],
         [
-         505.161648,
+         507.160419,
          1,
          "smooth"
         ]
@@ -3354,16 +3455,16 @@
       "tracks": {
        "scale": [
         [
-         504.811648,
+         506.810419,
          1
         ],
         [
-         504.961648,
+         506.960419,
          1.1,
          "smooth"
         ],
         [
-         505.161648,
+         507.160419,
          1,
          "smooth"
         ]
@@ -3403,27 +3504,27 @@
       "tracks": {
        "opacity": [
         [
-         504.991648,
+         506.990419,
          0
         ],
         [
-         505.291648,
+         507.290419,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         504.811648,
+         506.810419,
          1
         ],
         [
-         504.961648,
+         506.960419,
          1.1,
          "smooth"
         ],
         [
-         505.161648,
+         507.160419,
          1,
          "smooth"
         ]
@@ -3471,16 +3572,16 @@
       "tracks": {
        "scale": [
         [
-         504.811648,
+         506.810419,
          1
         ],
         [
-         504.961648,
+         506.960419,
          1.1,
          "smooth"
         ],
         [
-         505.161648,
+         507.160419,
          1,
          "smooth"
         ]
@@ -3520,27 +3621,27 @@
       "tracks": {
        "opacity": [
         [
-         504.991648,
+         506.990419,
          0
         ],
         [
-         505.291648,
+         507.290419,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         504.811648,
+         506.810419,
          1
         ],
         [
-         504.961648,
+         506.960419,
          1.1,
          "smooth"
         ],
         [
-         505.161648,
+         507.160419,
          1,
          "smooth"
         ]
@@ -3615,11 +3716,11 @@
       "tracks": {
        "opacity": [
         [
-         505.411648,
+         507.410419,
          0
         ],
         [
-         505.711648,
+         507.710419,
          1,
          "smooth"
         ]
@@ -3690,11 +3791,11 @@
       "tracks": {
        "opacity": [
         [
-         505.411648,
+         507.410419,
          0
         ],
         [
-         505.711648,
+         507.710419,
          1,
          "smooth"
         ]
@@ -3765,11 +3866,11 @@
       "tracks": {
        "opacity": [
         [
-         505.411648,
+         507.410419,
          0
         ],
         [
-         505.711648,
+         507.710419,
          1,
          "smooth"
         ]
@@ -3840,11 +3941,11 @@
       "tracks": {
        "opacity": [
         [
-         505.411648,
+         507.410419,
          0
         ],
         [
-         505.711648,
+         507.710419,
          1,
          "smooth"
         ]
@@ -3889,11 +3990,11 @@
       "tracks": {
        "opacity": [
         [
-         504.561648,
+         506.560419,
          0
         ],
         [
-         504.861648,
+         506.860419,
          1,
          "smooth"
         ]
@@ -3914,11 +4015,11 @@
       "tracks": {
        "opacity": [
         [
-         504.991648,
+         506.990419,
          0
         ],
         [
-         505.291648,
+         507.290419,
          1,
          "smooth"
         ]
@@ -3939,11 +4040,11 @@
       "tracks": {
        "opacity": [
         [
-         505.411648,
+         507.410419,
          0
         ],
         [
-         505.711648,
+         507.710419,
          1,
          "smooth"
         ]
@@ -3953,8 +4054,9 @@
     ]
    },
    {
-    "id": "b067-question-slot",
-    "type": "group",
+    "id": "skel-cap-b068",
+    "type": "image",
+    "asset": "skel-cap-b068",
     "box": [
      0,
      0,
@@ -3962,66 +4064,26 @@
      720
     ],
     "time": [
-     501.510648,
-     508.299939
+     506.550439,
+     513.069356
     ],
-    "why": "LAYER-B067-2 '?' slot for the unnamed third property (B067.md:65 GAPCLOSE-B067-1735, B067.md:228 asset.question-slot; plans/B066-070.md:257-258): reused b059-slot-question chip (the film's one picture for 'another property', same as B059; asset registered b056-060.json), entering node 440.04-440.265 (225 ms decelerate) = 0.23 s before 'third' (RMS onset 10 ms/-35 dB on placed B067_ravi.wav clip 2.59 s = film 442.630 = node 440.496; whisper word 2.60 s agrees), held unchanged through 'third property' and the question hold. B068 inherits the same chip (B067.md:65 'B068 inherits that same stub'; B067.md HANDOFF), so the node runs to b068-house-fan's end 446.829291 - no pop at the B067>B068 seam; its exit/price conversion is B068's later row (plans/B066-070.md:271). DASHED STUB DEFERRED to the camera row LAYER-B067-3: on the untilted 2D plane a vertical stub lies on the age axis and an oblique one would teach a non-perpendicular extra direction (the reason B059 replaced ghost-axis stubs with chips, plans/B056-060.md:51-55); the stub lands with the tilt (plans/B066-070.md:253 yaw 18/pitch 61). Placed left of the Age plaque, clear of rays (nearest tip ray09 496,253) and labels. Node time = film - 2.133333. LAYER-B067-4: chip pulses on 'property' node peak 440.716 (see child).",
-    "children": [
-     {
-      "id": "b067-slot-question",
-      "type": "image",
-      "asset": "b059-slot-question",
-      "box": [
-       540,
-       156,
-       52,
-       52
-      ],
-      "origin": [
-       0.5,
-       0.5
-      ],
-      "why": "'?' chip (assets/computer/b059/slot-question.png, sha in b056-060.json): enters 440.04-440.265 decelerate (opacity 0->1, scale 0.85->1), full >=0.2 s before 'third' node 440.496, held to 446.829291 for B068 to inherit. LAYER-B067-4 pulse: swells 1.10x about its own centre on spoken 'PROperty' (the chip IS the 'third property' slot) - /p/ burst on placed B067_ravi.wav clip +2.830 s (10 ms RMS -61->-49 dB in 5 ms) = node 440.736, peak 440.716 = onset -20 ms; attack 0.15 / release 0.20, no colour change; starts 0.30 s after the entry settles (440.265). Not on 'third': its /th/ frication (clip ~2.41-2.47) puts the attack start inside the still-decelerating entry = two scale moves at once (plans/knowledge/SYNC.md rules 1, 6, 9, shape check 3; plans/context/B067.md std.sync.pulse_entry).",
-      "tracks": {
-       "opacity": [
-        [
-         501.510648,
-         0
-        ],
-        [
-         501.735648,
-         1,
-         "decelerate"
-        ]
-       ],
-       "scale": [
-        [
-         501.510648,
-         0.85
-        ],
-        [
-         501.735648,
-         1,
-         "decelerate"
-        ],
-        [
-         502.036648,
-         1
-        ],
-        [
-         502.186648,
-         1.1,
-         "smooth"
-        ],
-        [
-         502.386648,
-         1,
-         "smooth"
-        ]
-       ]
-      }
-     }
-    ]
+    "why": "skeleton caption card B068 = locked Unit 7 words (TX-U07-LOCK row 10628)"
+   },
+   {
+    "id": "skel-cap-b068.1",
+    "type": "image",
+    "asset": "skel-cap-b068.1",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     513.069356,
+     519.620856
+    ],
+    "why": "skeleton caption card B068.1 = locked Unit 7 words (TX-U07-LOCK row 10628)"
    },
    {
     "id": "b071-void",
@@ -4056,8 +4118,8 @@
      720
     ],
     "time": [
-     508.299939,
-     514.278982
+     519.620856,
+     525.599899
     ],
     "why": "LAYER-B071-1 main0815: computer void under B071 pull-back, seamless from b068-void end 457.151149 to skel-cap-b071 end 463.130192 (node clock), same asset computer-void grade/box as b066/b067/b068-void; B071.md:451 keep void.png through beat never copy cut splice drop 457.23-457.40, :465 void missing in staging caption-on-black. ARC-9 re-basing not new local space B071.md:161."
    },
@@ -4072,48 +4134,68 @@
      720
     ],
     "time": [
-     508.299939,
-     514.278982
+     519.620856,
+     525.500023
     ],
-    "why": "SKEL-B071: caption card = the approved words, on black, until picture layers land."
+    "why": "skeleton caption card B071 = locked Unit 7 words (TX-U07-LOCK row 10628)"
    }
   ]
  },
  "assets": {
   "ravi-b066": {
    "src": "assets/audio/voice/placeholder-ravi/B066_ravi.wav",
-   "sha256": "5db6b64ccf7ae06a5e556c1debdceb2a422b65f2502e2b26e2feba79f1c6a96b",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B066 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "cc0f13dadcd7af1c0c423d4e008e0dc1d05ee653fe8be6238233d90e202562bb",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B066: \"At the tip of the house arrow, we have a local map again. Just like the boats, homes spread out by floor area and age.\" 6.840667 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 111, not time-stretched, 30 syl pace 5.114 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
   },
   "skel-cap-b066": {
    "src": "assets/skeleton/captions/B066.png",
-   "sha256": "06d6e97ee71063edc878fc8cf46c374de0c88590472d627dd8b53644582b93b3",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+   "sha256": "9fd61a566b0b0174d9bccae9c30acf78c5a3d410c15c028b5296e1c25ab652d8",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U07-LOCK row 10628 locked words"
+  },
+  "b066-timber-cabin": {
+   "src": "assets/computer/b066/timber-cabin.png",
+   "sha256": "9ea29186118af0777f5f70a73ac6bac505a660deb7b4a0560957094febcca89d",
+   "note": "LAYER-B066-2: cut ceramic prop, copied unchanged from assets-intake/computer/ceramics/timber-cabin.png (home_space.py:94 centre (264,346) width 145; MATERIAL_PROGRESSION ceramic returns inside computer, GAPCLOSE TLDR-1000 keep cut ceramics)."
+  },
+  "b066-stone-manor": {
+   "src": "assets/computer/b066/stone-manor.png",
+   "sha256": "74a21792d7bba9d613e86b3bd029a1e2affc3313bb70b4a21c8be872e41fb7b3",
+   "note": "LAYER-B066-2: cut ceramic prop, copied unchanged from assets-intake/computer/ceramics/stone-manor.png (home_space.py:95 centre (962,95) width 138)."
+  },
+  "b066-label-house": {
+   "src": "assets/computer/b066/label-house.png",
+   "sha256": "924d6d6ba13bcfa6ae5361f49339fa4d917f7a4b04d6fad122f7349cf0ed4fd4",
+   "note": "LAYER-B066-2 label (NotoSans-Regular, transparent, ink #F9DDA0 = purpose_return.py:196 BGR(160,221,249))."
+  },
+  "b066-label-timber-cabin": {
+   "src": "assets/computer/b066/label-timber-cabin.png",
+   "sha256": "109d88b459894b36a68c3c41e57c0c5b71d114c67ad077e10edce654f5b49a9f",
+   "note": "LAYER-B066-2 example label (NotoSans-Regular, transparent, ink #D1CCC4 = home_space.py:101 BGR(196,204,209)); text home_space.py:99-101."
+  },
+  "b066-label-stone-manor": {
+   "src": "assets/computer/b066/label-stone-manor.png",
+   "sha256": "c4ff3550b0f530a0b3233f850e9a3e303f63666a63b5012e6d60f8aac2deaec4",
+   "note": "LAYER-B066-2 example label (NotoSans-Regular, transparent, ink #D1CCC4); text home_space.py:99-101."
   },
   "ravi-b067": {
    "src": "assets/audio/voice/placeholder-ravi/B067_ravi.wav",
-   "sha256": "838f99a3fa8bcade6639c41bd0b3bc41c63141b0546693fcc2c20af7fa9e51ca",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B067 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "baf661eea1ff6f031389e0e04046129e767cd4423085c8b8464f99728452b7dc",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B067: \"A timber cabin and a stone cottage land close together. Same size, same age. What would tell them apart?\" 6.104208 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 118, not time-stretched, 25 syl pace 5.01 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
   },
   "skel-cap-b067": {
    "src": "assets/skeleton/captions/B067.png",
-   "sha256": "ac6c7a742237c4cc37d1f096cfdede54176ad245c3faf19ddec4548675c63615",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+   "sha256": "ae2091d842533c84ef7f0ccf5afa1756d22686fea2cf2ed78a07b606d660493c",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U07-LOCK row 10628 locked words"
   },
   "ravi-b068": {
    "src": "assets/audio/voice/placeholder-ravi/B068_ravi.wav",
-   "sha256": "2546d876f1be9c4bfd87ad560b1085ae0917fb1146103bf24b8cf01eab13f80c",
-   "note": "Ravi TTS placeholder, re-take SKEL-FIX-B068 2026-12-12 (tts speak --speed 150, words == final_script B068 exactly, ASR-checked; trimmed -50 dB, loudnorm two-pass I=-20.6 TP=-1.5, -20.60 LUFS, peak -2.0 dBFS, 48 kHz s24 mono, 3.270417 s; 16 syl / 3.217021 s speech = 4.97 syl/s at -35 dB, 4.89 at -40 dB; old take 3.55 syl/s out of band; never time-stretched, no fal/clone). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "1f6bedfdf3af6510a06d10e8e173aaad5a0a0c3e24b30b18ff56c408e6ed4ad7",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B068: \"Give each home a third number: what it's built from. Wood, brick, or stone changes its price and how long it lasts.\" 6.068917 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 133, not time-stretched, 24 syl pace 4.904 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
   },
-  "ravi-b071": {
-   "src": "assets/audio/voice/placeholder-ravi/B071_ravi.wav",
-   "sha256": "960326434bdc7247e06532ef41f10f206f965b7133ec342f436f6726573b4d76",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B071 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
-  },
-  "skel-cap-b071": {
-   "src": "assets/skeleton/captions/B071.png",
-   "sha256": "0d57276258d548152d2e526ac6fd3e60dd7cc21a25206a6cacad5e26e21b8bfc",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  "skel-cap-b068": {
+   "src": "assets/skeleton/captions/B068.png",
+   "sha256": "cfc52140cbce5d9cd7b4dcf7fe8a6b1065d52dcfbb1b8fdea8b2f153ca34d37d",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U07-LOCK row 10628 locked words"
   },
   "b068-label-floor-area": {
    "src": "assets/computer/b068/label-floor-area.png",
@@ -4140,30 +4222,25 @@
    "sha256": "0dcb181b62a034cb77c422f0b442be25d61a17253d0400471e3a7c8a9f1008d6",
    "note": "LAYER-B068-2 label plaque (NotoSans-Regular from assets-intake/glaze/fonts, transparent, no plaque box)."
   },
-  "b066-timber-cabin": {
-   "src": "assets/computer/b066/timber-cabin.png",
-   "sha256": "9ea29186118af0777f5f70a73ac6bac505a660deb7b4a0560957094febcca89d",
-   "note": "LAYER-B066-2: cut ceramic prop, copied unchanged from assets-intake/computer/ceramics/timber-cabin.png (home_space.py:94 centre (264,346) width 145; MATERIAL_PROGRESSION ceramic returns inside computer, GAPCLOSE TLDR-1000 keep cut ceramics)."
+  "ravi-b068.1": {
+   "src": "assets/audio/voice/placeholder-ravi/B068.1_ravi.wav",
+   "sha256": "928ed5e09c13424647036406d3c0d0177d2a5e0a3d467b3bbd157050dca2744b",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B068.1: \"Now the cabin and the cottage pull apart. And homes built from the same material start to point together.\" 6.1015 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 110, not time-stretched, 27 syl pace 5.286 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
   },
-  "b066-stone-manor": {
-   "src": "assets/computer/b066/stone-manor.png",
-   "sha256": "74a21792d7bba9d613e86b3bd029a1e2affc3313bb70b4a21c8be872e41fb7b3",
-   "note": "LAYER-B066-2: cut ceramic prop, copied unchanged from assets-intake/computer/ceramics/stone-manor.png (home_space.py:95 centre (962,95) width 138)."
+  "skel-cap-b068.1": {
+   "src": "assets/skeleton/captions/B068.1.png",
+   "sha256": "309d8477d3b38e9e086cb2e32071fd7c91dedfa30725a244cc0c261548c6ac3c",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U07-LOCK row 10628 locked words"
   },
-  "b066-label-house": {
-   "src": "assets/computer/b066/label-house.png",
-   "sha256": "924d6d6ba13bcfa6ae5361f49339fa4d917f7a4b04d6fad122f7349cf0ed4fd4",
-   "note": "LAYER-B066-2 label (NotoSans-Regular, transparent, ink #F9DDA0 = purpose_return.py:196 BGR(160,221,249))."
+  "ravi-b071": {
+   "src": "assets/audio/voice/placeholder-ravi/B071_ravi.wav",
+   "sha256": "c7b0367930c4b6e1b98a18e81646af5e6480b8794d2b2ba5c3577d5034508330",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B071: \"Pulling back from the house local space, the arrows draw together into the shared direction for house.\" 5.429167 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 118, not time-stretched, 25 syl pace 5.063 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
   },
-  "b066-label-timber-cabin": {
-   "src": "assets/computer/b066/label-timber-cabin.png",
-   "sha256": "109d88b459894b36a68c3c41e57c0c5b71d114c67ad077e10edce654f5b49a9f",
-   "note": "LAYER-B066-2 example label (NotoSans-Regular, transparent, ink #D1CCC4 = home_space.py:101 BGR(196,204,209)); text home_space.py:99-101."
-  },
-  "b066-label-stone-manor": {
-   "src": "assets/computer/b066/label-stone-manor.png",
-   "sha256": "c4ff3550b0f530a0b3233f850e9a3e303f63666a63b5012e6d60f8aac2deaec4",
-   "note": "LAYER-B066-2 example label (NotoSans-Regular, transparent, ink #D1CCC4); text home_space.py:99-101."
+  "skel-cap-b071": {
+   "src": "assets/skeleton/captions/B071.png",
+   "sha256": "b1c46f12a35def321d7cba248a80756f73cad67d955625c861d2e33f7fa2269e",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U07-LOCK row 10628 locked words"
   }
  },
  "audio_runs": {
@@ -4173,10 +4250,10 @@
     "asset": "ravi-b066",
     "time": [
      500.438897,
-     506.718772
+     507.279564
     ],
     "gain": 0.891,
-    "why": "B066 line, Ravi placeholder SKEL-FIX-B066: onset = B065 speech end 432.564394 + 0.650 gap (clip lead 0.160812 at -35dB, d=0.05; take unchanged, pace 5.17 syl/s speech-only in band, 4.85 at -40dB). Clip start = beat start + 0.25. Gain = -1 dB rule.",
+    "why": "B066 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 111, 30 syl pace 5.114 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b066",
@@ -4187,11 +4264,11 @@
     "id": "voice-b067",
     "asset": "ravi-b067",
     "time": [
-     507.110397,
-     511.99073
+     507.729564,
+     513.833772
     ],
     "gain": 0.891,
-    "why": "B067 line, Ravi placeholder SKEL-FIX-B067: onset = B066 speech end 439.268415 + 0.650 gap (clip lead 0.193333 at -35dB, d=0.05; take unchanged, pace 5.37 syl/s speech-only in band, 5.12 at -40dB). Clip start = beat start + 0.25. Gain = -1 dB rule.",
+    "why": "B067 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 118, 25 syl pace 5.01 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b067",
@@ -4202,11 +4279,11 @@
     "id": "voice-b068",
     "asset": "ravi-b068",
     "time": [
-     512.285001,
-     515.555418
+     514.283772,
+     520.352689
     ],
     "gain": 0.891,
-    "why": "B068 line, Ravi placeholder SKEL-FIX-B068: onset = B067 speech end 444.249686 + 0.650 gap (new take lead 0 at -35dB, d=0.05; pace 4.97 syl/s speech-only in band, 4.89 at -40dB). Clip start = beat start + 0.25. Gain = -1 dB rule.",
+    "why": "B068 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 133, 24 syl pace 4.904 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b068",
@@ -4214,14 +4291,29 @@
     }
    },
    {
+    "id": "voice-b068.1",
+    "asset": "ravi-b068.1",
+    "time": [
+     520.802689,
+     526.904189
+    ],
+    "gain": 0.891,
+    "why": "B068.1 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 110, 27 syl pace 5.286 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b068.1",
+     "previous": null
+    }
+   },
+   {
     "id": "voice-b071",
     "asset": "ravi-b071",
     "time": [
-     516.033272,
-     521.723897
+     527.354189,
+     532.783356
     ],
     "gain": 0.891,
-    "why": "B071 line, Ravi placeholder SKEL-FIX-B071: onset = B068 speech end 448.170103 + 0.650 gap (clip lead 0.172146 at -35dB, d=0.05; take unchanged, pace 5.29 syl/s speech-only in band, 5.21 at -40dB). Clip start = beat start + 0.25. Gain = -1 dB rule.",
+    "why": "B071 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 118, 25 syl pace 5.063 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b071",

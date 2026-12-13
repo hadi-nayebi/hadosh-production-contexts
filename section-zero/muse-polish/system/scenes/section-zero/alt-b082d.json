@@ -2,7 +2,8 @@
  "_readme": [
   "A/B variants for B082d (ALT-ADD-B082d row 5387, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md, as landed alt-b040.json. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (ZERO GitHub from this worker); fork/rejoin read from local alt-wt skeleton clock (b081-082d.json B082d 559.546-564.845 U06 ARC-11, b083-086a.json B083 starts 564.845), writer re-reads head, adds root variants/assets $include for alt-b082d.json, validates + identity-checks before landing.",
   "SKEL-FIX-B081 (row 5335, 2026-12-12): fork/rejoin re-pinned to re-timed beat starts 558.296666/564.845 (validator alt pin check).",
-  "SKEL-FIX-B083+B084 (rows 5340/5341, 2026-12-12): fork/rejoin re-pinned to re-timed beat starts (559.797385/565.227135)."
+  "SKEL-FIX-B083+B084 (rows 5340/5341, 2026-12-12): fork/rejoin re-pinned to re-timed beat starts (559.797385/565.227135).",
+  "TX-U07-LOCK row 10628: fork/rejoin re-pinned to locked-order B082.4 [606.465606, 611.895356]; option A is now the locked wording, option B is a pre-lock alternate (stale, ALT rework later)."
  ],
  "variants": {
   "alt-b082.4": {
@@ -10,8 +11,8 @@
    "job": "ALT-ADD-B082d",
    "fork_beat": "B082.4",
    "rejoin_beat": "B083",
-   "fork": 622.739033,
-   "rejoin": 628.168783,
+   "fork": 606.465606,
+   "rejoin": 611.895356,
    "default": "a",
    "decided": null,
    "options": [

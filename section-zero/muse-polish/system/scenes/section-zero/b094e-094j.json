@@ -8,8 +8,8 @@
   {
    "id": "B094.5",
    "unit": "U07",
-   "start": 744.849912,
-   "end": 751.29012,
+   "start": 728.576485,
+   "end": 735.016693,
    "arc": "ARC-14",
    "written": {
     "narration": "Remember boatness? A rare word. But boat is a token, ness is a token, and their directions simply add."
@@ -37,8 +37,8 @@
   {
    "id": "B094.6",
    "unit": "U07",
-   "start": 751.29012,
-   "end": 756.238849,
+   "start": 735.016693,
+   "end": 739.965422,
    "arc": "ARC-14",
    "written": {
     "narration": "Take boat away, and the ness part is left. Move that part to house: houseness."
@@ -62,8 +62,8 @@
   {
    "id": "B094.7",
    "unit": "U07",
-   "start": 756.238849,
-   "end": 761.963037,
+   "start": 739.965422,
+   "end": 745.68961,
    "arc": "ARC-14",
    "written": {
     "narration": "In plain words: what makes a boat a boat, or a house a house. Each phrase points the same way."
@@ -87,8 +87,8 @@
   {
    "id": "B094.8",
    "unit": "U07",
-   "start": 761.963037,
-   "end": 768.140808,
+   "start": 745.68961,
+   "end": 751.867381,
    "arc": "ARC-14",
    "written": {
     "narration": "The roads join: things people make. Sort them by how new the idea is, and they lean toward inventions."
@@ -112,8 +112,8 @@
   {
    "id": "B094.9",
    "unit": "U07",
-   "start": 768.140808,
-   "end": 773.969412,
+   "start": 751.867381,
+   "end": 757.695985,
    "arc": "ARC-14",
    "written": {
     "narration": "An invention is something new. One word carries it, new, and new plus ness is a real word."
@@ -137,8 +137,8 @@
   {
    "id": "B094.10",
    "unit": "U07",
-   "start": 773.969412,
-   "end": 781.160266,
+   "start": 757.695985,
+   "end": 764.886839,
    "arc": "ARC-14",
    "written": {
     "narration": "Small and quick join too. Every ness arrow points one far way: the quality of being. That's where boatness pointed all along."
@@ -173,8 +173,8 @@
      720
     ],
     "time": [
-     737.116579,
-     773.426933
+     720.843152,
+     757.153506
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -211,8 +211,8 @@
      720
     ],
     "time": [
-     737.116579,
-     743.806787
+     720.843152,
+     727.53336
     ],
     "why": "LAYER-B094e-1 (row 3523): computer void under B094e, replacing skeleton black with the settled inside-computer space. Grade copied exactly from b094d-void. Root time [675.645931, 682.336139] = film [677.779264, 684.469472] - 2.133333 (starts at B094e beat start / skel-black-b094e-094j start, 0.25 s identical overlap with b094d-void tail to film 678.029264 covering the cross-fragment seam and closing the void-to-black exit step left by LAYER-B094d-1, to skel-cap-b094e card end; B094e beat film 677.779264-684.219472, card switches 0.25 s after beat start/end by skeleton design; first-in-fragment precedent b093-void/b088-void). Sources: plans/context/B094e.md:66 (void style for the B094e-j ride: boat road, token chips boat|ness, wagon boatness); plans/context/b091-095.style.md:6 void background row (near-black teal-black, inherits b076-080 void family, no tray/room until B106-B107) + :7 roads+wagons B094e-j wire/line on void + rule 1 at b091-095.style.md:18 (void + coloured line work throughout). Precedent rows 3517 (B094d), 3511 (B094c), 3505 (B094b). B094f (same fragment) has no void yet, so the exit at film 684.469472 is a void-to-black step until LAYER-B094f-1."
    },
@@ -227,8 +227,8 @@
      720
     ],
     "time": [
-     737.366579,
-     743.806787
+     721.093152,
+     727.53336
     ],
     "why": "SKEL-B094e: caption card = the approved words, on black, until picture layers land."
    },
@@ -243,8 +243,8 @@
      720
     ],
     "time": [
-     743.806787,
-     748.755516
+     727.53336,
+     732.482089
     ],
     "why": "SKEL-B094f: caption card = the approved words, on black, until picture layers land."
    },
@@ -259,8 +259,8 @@
      720
     ],
     "time": [
-     748.755516,
-     754.479704
+     732.482089,
+     738.206277
     ],
     "why": "SKEL-B094g: caption card = the approved words, on black, until picture layers land."
    },
@@ -275,8 +275,8 @@
      720
     ],
     "time": [
-     754.479704,
-     760.657475
+     738.206277,
+     744.384048
     ],
     "why": "SKEL-B094h: caption card = the approved words, on black, until picture layers land."
    },
@@ -291,8 +291,8 @@
      720
     ],
     "time": [
-     760.657475,
-     766.486079
+     744.384048,
+     750.212652
     ],
     "why": "SKEL-B094i: caption card = the approved words, on black, until picture layers land."
    },
@@ -307,8 +307,8 @@
      720
     ],
     "time": [
-     766.486079,
-     773.676933
+     750.212652,
+     757.403506
     ],
     "why": "SKEL-B094j: caption card = the approved words, on black, until picture layers land."
    }
@@ -382,8 +382,8 @@
     "id": "voice-b094e",
     "asset": "ravi-b094e",
     "time": [
-     745.099912,
-     751.032704
+     728.826485,
+     734.759277
     ],
     "gain": 0.891,
     "why": "B094e line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -397,8 +397,8 @@
     "id": "voice-b094f",
     "asset": "ravi-b094f",
     "time": [
-     751.54012,
-     756.018078
+     735.266693,
+     739.744651
     ],
     "gain": 0.891,
     "why": "B094f line, Ravi placeholder re-take (SKEL-FIX-B094f-WORDS: ASR heard ness as nest; comma-pause pronunciation hint, same words, speed 130, pace 5.11 syl/s at -35 dB), back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -412,8 +412,8 @@
     "id": "voice-b094g",
     "asset": "ravi-b094g",
     "time": [
-     756.488849,
-     761.745724
+     740.215422,
+     745.472297
     ],
     "gain": 0.891,
     "why": "B094g line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -427,8 +427,8 @@
     "id": "voice-b094h",
     "asset": "ravi-b094h",
     "time": [
-     762.213037,
-     767.891829
+     745.93961,
+     751.618402
     ],
     "gain": 0.891,
     "why": "B094h line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -442,8 +442,8 @@
     "id": "voice-b094i",
     "asset": "ravi-b094i",
     "time": [
-     768.390808,
-     773.636433
+     752.117381,
+     757.363006
     ],
     "gain": 0.891,
     "why": "B094i line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -457,8 +457,8 @@
     "id": "voice-b094j",
     "asset": "ravi-b094j",
     "time": [
-     774.219412,
-     781.032162
+     757.945985,
+     764.758735
     ],
     "gain": 0.891,
     "why": "B094j line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
