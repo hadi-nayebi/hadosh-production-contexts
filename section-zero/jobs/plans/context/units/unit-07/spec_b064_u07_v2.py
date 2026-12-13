@@ -48,7 +48,7 @@ def p09():
 S = {9: p09(), 10: spec(base(), matsteps(sub=True)), 11: spec(base(), matsteps(at_origin=True, dim=True)),
      12: spec(base(), matsteps(dim=True) + pursteps(['home'], strong=['home'])),
      13: spec(base(), matsteps(dim=True) + pursteps(['home', 'patrol', 'sport', 'transport'], strong=['patrol', 'sport', 'transport'])),
-     14: dict(spec(base(alpha_boats=0.4), matsteps(sub=True) + pursteps(['home', 'patrol', 'sport', 'transport'], strong=['home', 'patrol', 'sport', 'transport'])), cam={'loc': [2.5, -6.0, 1.45], 'look': [2.5, 0.0, 1.35], 'lens': 36}),   # B075.1: closer on the small steps, big arrows dimmed: kinds inside a category
+     14: dict(spec(base(alpha_boats=0.4), matsteps(sub=True) + pursteps(['home', 'patrol', 'sport', 'transport'], strong=['home', 'patrol', 'sport', 'transport'])), cam={'loc': [2.45, -7.1, 1.55], 'look': [2.45, 0.0, 1.38], 'lens': 36}),   # B075.1: closer on the small steps, big arrows dimmed: kinds inside a category
      15: spec(base(), matsteps() + pursteps(['home', 'patrol', 'sport', 'transport']), halo=0.16)}
 if __name__ == '__main__':
     os.makedirs(R, exist_ok=True)

@@ -190,14 +190,16 @@ for k, (title, ns, big) in enumerate(CPAGES):
         p = byn[n]; im0, bx = LETTERED[n]; im = im0.resize((w, h), Image.LANCZOS); dd = ImageDraw.Draw(im)
         sc = w / im0.size[0]; f = fnt(max(22, round(34 * w / 2000)), True)
         t = f"{n} · {p['beat']} · {p['frame_t']:.1f} s" + (' · audio owed' if p.get('audio_owed') else '') + (' · NEW VISUAL (not yet in film)' if p['status'] == 'new visual' else ' · skeleton' if p['status'] == 'skeleton' else '')
-        tw = dd.textlength(t, font=f); th = f.size + 16
         S0 = occupancy(GT(p), w, h, free_below=p.get('free_below'))
-        cands = [(10, h - th - 10), (w - tw - 34, h - th - 10), (10, 10), (w - tw - 34, 10)] + [(xx, yy) for yy in (h - th - 10, 10) for xx in range(10, int(w - tw - 34), 40)]   # PDF v1 fix: slide along top/bottom rows so the tag never covers a picture label
-        def cost(c):
+        for t in (t, f"{n} · {p['beat']}"):   # v2b: no clear spot for the long tag -> short badge (number + beat); the caption under the panel carries the rest
+          tw = dd.textlength(t, font=f); th = f.size + 16
+          cands = [(10, h - th - 10), (w - tw - 34, h - th - 10), (10, 10), (w - tw - 34, 10)] + [(xx, yy) for yy in (h - th - 10, 10) for xx in range(10, int(w - tw - 34), 40)]   # PDF v1 fix: slide along top/bottom rows so the tag never covers a picture label
+          def cost(c, tw=tw, th=th):
             x0, y0 = int(c[0]), int(c[1]); x1, y1 = int(x0 + tw + 24), int(y0 + th)
             hit = any(Lt.overlap((x0, y0, x1, y1), tuple(v * sc for v in b)) for b in bx)
             return (hit, S0[y1, x1] - S0[y0, x1] - S0[y1, x0] + S0[y0, x0])
-        cx, cy = min(cands, key=cost)
+          cx, cy = min(cands, key=cost)
+          if cost((cx, cy))[1] <= 300: break
         if cost((cx, cy))[1] > 300:   # PDF v1 fix: no clear spot -> no in-picture tag (it would cover a label); the caption under the panel carries beat/time/NEW VISUAL
             LOG.append(f'collage P{n} tag skipped (cost {cost((cx, cy))})')
         else:

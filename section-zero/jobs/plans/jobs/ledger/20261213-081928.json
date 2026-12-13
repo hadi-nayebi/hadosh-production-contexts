@@ -1,0 +1,89 @@
+[
+ {
+  "job_id": "STD-B059-1-1",
+  "author": "ravi",
+  "files": [
+   "context/B059.1.md",
+   "jobs/ctx/13664.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B059.1.md": [
+    13284,
+    20285
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "done: STANDARDS TARGETS 17 unique std bullets B059.1, caption CPS breach 20.0 speech-only -> hold >=2.0s, density 45.9% incl roll",
+  "enqueued_at": 1797167827.7136898
+ },
+ {
+  "job_id": "SYNC-MERGE-0819",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13008.md",
+   "jobs/ctx/13018.md",
+   "jobs/ctx/13033.md",
+   "jobs/ctx/13048.md",
+   "jobs/ctx/13073.md",
+   "jobs/ctx/13088.md",
+   "jobs/ctx/13302.md",
+   "jobs/ctx/13312.md",
+   "jobs/ctx/13376.md",
+   "jobs/ctx/13416.md",
+   "jobs/ctx/5778.md",
+   "jobs/ctx/5833.md",
+   "jobs/ctx/5834.md",
+   "jobs/ctx/6023.md",
+   "jobs/ctx/7657.md",
+   "jobs/ctx/8280.md"
+  ],
+  "lines_added": 92,
+  "lines_removed": 40,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 16 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0819",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py",
+   "context/units/unit-05/v4work/shots_u05_v4.json",
+   "context/units/unit-07/build_pdf_u07.py",
+   "context/units/unit-07/render_v2/log_r07.txt",
+   "context/units/unit-07/render_v2/log_r14.txt",
+   "context/units/unit-07/render_v2/r07.json",
+   "context/units/unit-07/render_v2/r14.json",
+   "context/units/unit-07/render_v2/r16.json",
+   "context/units/unit-07/render_v2/rt07.json",
+   "context/units/unit-07/render_v2/rt14.json",
+   "context/units/unit-07/render_v2/spec_p07.json",
+   "context/units/unit-07/render_v2/spec_p14.json",
+   "context/units/unit-07/render_v2/spec_p16.json",
+   "context/units/unit-07/render_v2/spec_p17.json",
+   "context/units/unit-07/render_v2/spec_p18.json",
+   "context/units/unit-07/render_v2/spec_p19.json",
+   "context/units/unit-07/render_v2/spec_p20.json",
+   "context/units/unit-07/review-v2b-reviews.md",
+   "context/units/unit-07/spec_b064_u07_v2.py"
+  ],
+  "lines_added": 267,
+  "lines_removed": 249,
+  "beat_bytes": {
+   "review-v2b-reviews.md": [
+    0,
+    840
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 19 drifted text files"
+ }
+]
