@@ -10,11 +10,16 @@ Claimable = status pending, lane == <lane> (front-matter `lane:`; falls back to
 FAMILY_LANE map when absent), not held (waiting_for names JSON-COMPARTMENTS or
 AUDIO-BASE-100, or a hold file is active), target_file present.
 Lanes: context, learning, reviews, noema, teamwork, dispatcher, main. Table: plans/hq/LANES.md.
+Noema sublanes (n-911, adopted liaison 16:30): lane_queue.py noema-execute|noema-forward|
+noema-reviews|noema-learning filters lane:noema rows by explicit `sublane:` or family
+fallback, so her four chats do not race the head row. New lane:noema rows carry sublane:.
+Compound lane (learning+reviews) = primary lane first token, never family fallback.
 """
 import glob, os, re, sys, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 CTX = os.path.join(HERE, '..', 'jobs', 'ctx')
 LANES = ['context', 'learning', 'reviews', 'noema', 'teamwork', 'dispatcher', 'main']
+SUBLANES = ['execute', 'forward', 'reviews', 'learning']
 HOLD_KEYS = ('JSON-COMPARTMENTS', 'AUDIO-BASE-100')
 TIER_ORDER = {'T0': 0, 'T1': 1, 'T2': 2, 'T3': 3, 'T4': 4}
 
@@ -51,10 +56,29 @@ def parse(path):
     d['_path'] = path
     return d
 
+def sublane_of(d):
+    s = (d.get('sublane') or '').strip().lower()
+    if s in SUBLANES:
+        return s
+    fam = (d.get('family') or '').upper(); rid = (d.get('id') or '').upper()
+    if rid.startswith('UPDF-APPLY') or fam.startswith('UPDF-APPLY'):
+        return 'execute'
+    if fam.startswith('UPDF') or rid.startswith('UPDF'):
+        return 'forward'
+    if fam in ('REVIEW', 'VERIFY', 'REV', 'GAPCLOSE') or rid.startswith(('REVIEW', 'VERIFY', 'REDTEAM', 'GAPCLOSE')) or 'planted' in (d.get('target_file') or ''):
+        return 'reviews'
+    if fam in ('OBSERVE', 'TOOLS', 'CODE', 'STD', 'LEARN', 'JSONC') or rid.startswith(('OBSERVE', 'TOOLS', 'JSONC')):
+        return 'learning'
+    return 'execute'  # ASSET/AUD/AUDIO/TX/SKEL/LAYER/ATOM/APPLY/CTX-ASSET/CTX-AUD and rest
+
 def lane_of(d):
     l = (d.get('lane') or '').strip().lower()
     if l in LANES:
         return l
+    if '+' in l and l.split('+')[0] in LANES:
+        return l.split('+')[0]
+    if l.startswith('noema-') and l[6:] in SUBLANES:
+        return 'noema'
     # UPDF-APPLY is a build row (JSON) → noema; checked before generic UPDF
     if (d.get('id') or '').upper().startswith('UPDF-APPLY'):
         return 'noema'
@@ -71,12 +95,22 @@ def rows():
             yield d
 
 def claimable(lane):
+    sub = None
+    if lane.startswith('noema-') and lane[6:] in SUBLANES:
+        sub = lane[6:]; lane = 'noema'
     out = []
     for d in rows():
         if d.get('status') != 'pending' or lane_of(d) != lane or held(d) or not d.get('target_file'):
             continue
+        if sub and sublane_of(d) != sub:
+            continue
         out.append(d)
-    out.sort(key=lambda d: (TIER_ORDER.get(d.get('tier', 'T4'), 5), d.get('updated', '')))
+    # context lane: PDF line first and never starving (LANES.md) — UPDF* ahead of other families
+    def pdf_first(d):
+        i = (d.get('id') or '').upper()
+        if lane != 'context' or not i.startswith('UPDF'): return 2
+        return 1 if 'VERIFY' in i else 0   # build the PDF before verifying an approved one
+    out.sort(key=lambda d: (pdf_first(d), TIER_ORDER.get(d.get('tier', 'T4'), 5), d.get('updated', '')))
     return out
 
 def stats():
@@ -107,9 +141,17 @@ def test():
     w('3', 'id: GAP-B001\nfamily: GAP\nstatus: pending')                      # no target → not claimable
     w('4', 'id: FIX-1\nfamily: FIX\nlane: context\nstatus: pending\ntarget_file: "y"')  # explicit lane wins
     w('5', 'id: UPDF-APPLY-U04-B048\nfamily: UPDF-APPLY\nstatus: pending\ntarget_file: "z"')
+    w('6', 'id: UPDF-FIX-U13\nfamily: UPDF\nlane: noema\nstatus: pending\ntarget_file: "p"')
+    w('7', 'id: ASSET-X\nfamily: ASSET\nlane: noema\nsublane: reviews\nstatus: pending\ntarget_file: "q"')
+    w('8', 'id: JSON-COMPARTMENTS\nfamily: JSON\nlane: learning+reviews\nstatus: pending\ntarget_file: "r"')
+    w('9', 'id: REDTEAM-30\nfamily: REDTEAM\nlane: noema\nstatus: pending\ntarget_file: "plans/context/planted/x.md"')
     c = [d['id'] for d in claimable('context')]
     ok = c == ['UPDF-FIX-U99', 'FIX-1'] or sorted(c) == ['FIX-1', 'UPDF-FIX-U99']
-    ok &= [d['id'] for d in claimable('noema')] == ['UPDF-APPLY-U04-B048']   # held LAYER excluded
+    ok &= sorted(d['id'] for d in claimable('noema')) == ['ASSET-X', 'REDTEAM-30', 'UPDF-APPLY-U04-B048', 'UPDF-FIX-U13']
+    ok &= [d['id'] for d in claimable('noema-forward')] == ['UPDF-FIX-U13']  # UPDF not context when lane:noema
+    ok &= sorted(d['id'] for d in claimable('noema-reviews')) == ['ASSET-X', 'REDTEAM-30']  # explicit sublane wins
+    ok &= [d['id'] for d in claimable('noema-execute')] == ['UPDF-APPLY-U04-B048']
+    ok &= 'JSON-COMPARTMENTS' in [d['id'] for d in claimable('learning')]  # compound lane, not noema fallback
     CTX = old; shutil.rmtree(tmp)
     print('TEST', 'PASS' if ok else 'FAIL', c); sys.exit(0 if ok else 1)
 
@@ -122,12 +164,14 @@ if __name__ == '__main__':
         print(f"{'lane':11}{'pending':>8}{'claimable':>10}{'held':>6}{'claimed':>8}{'done1h':>7}")
         for l, s in S.items():
             print(f"{l:11}{s['pending']:>8}{s['claimable']:>10}{s['held']:>6}{s['claimed']:>8}{s['done_1h']:>7}")
+        for sub in SUBLANES:
+            print(f"{'noema-'+sub:16}claimable {len(claimable('noema-'+sub))}")
         sys.exit(0)
     if a[0] == '--lane-of':
         print(lane_of(parse(a[1]))); sys.exit(0)
     lane = a[0].lower(); n = 10
     if '--n' in a: n = int(a[a.index('--n') + 1])
-    if lane not in LANES: print('unknown lane', lane, LANES); sys.exit(2)
+    if lane not in LANES and not (lane.startswith('noema-') and lane[6:] in SUBLANES): print('unknown lane', lane, LANES, SUBLANES); sys.exit(2)
     q = claimable(lane)
     print(f"# lane {lane}: {len(q)} claimable (showing {min(n, len(q))})")
     for d in q[:n]:

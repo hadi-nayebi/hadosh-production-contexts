@@ -37,8 +37,8 @@ C = {
  "left": [
   "Hadi's last 1%: (a) B035.1 motion taste call (shimmer/glint/still PROPOSED, appendix 1; film today = frozen frame then B035 slide tail); (b) P31 = stamped staging B036 frame; live's pre-lock B036 drop keeps the tag fan (frame 265.20 s) - keep stamped as the target (default) or swap",
   "FILM DEFECTS recorded for the main chat (not PDF items): " +
-  (f"live audio != locked wording by ASR (word-time run groundtruth/live_v97/words.json and Ravi's work/u234-99/asr.out agree): {diff_txt} (B025 Hadi clone drops 'And'; B026 clone says 'compare in both'; B032-05 heard 'Yeah' for 'Yet' - ear confirm; live B036 s1 exact). " if diffs else "live audio == locked wording by ASR in every Unit 3 beat. ") +
-  (f"File overlaps (t0+dur > next t0): {ovs}" + (f"; SPEECH overlaps: {len(speech_ov)}" if speech_ov else "; no speech overlap (speech gaps all >= 0, overlaps are silent file tails)") + ". " if ov else "No clip overlaps. ") +
+  (f"live audio != locked wording by ASR (two ASR runs agree: B025 Hadi clone drops 'And'; B026 clone says 'compare in both'; B032-05 heard 'Yeah' for 'Yet' - ear confirm; live B036 s1 exact). " if diffs else "live audio == locked wording by ASR in every Unit 3 beat. ") +
+  (f"File overlaps (t0+dur > next t0): {len(ov)}, all in B032 (file tails {min(o['file_overlap'] for o in ov):.2f}-{max(o['file_overlap'] for o in ov):.2f} s)" + (f"; SPEECH overlaps: {len(speech_ov)}" if speech_ov else "; no speech overlap") + ". " if ov else "No clip overlaps. ") +
   "B032 speech gaps between its clips are only 0.03-0.26 s (B032-01->02 0.03 s); B032-05 'Yet both are boats' speech runs 0.33 s past B032's window end into B033 (228.98 vs 228.65 s). " +
   "B035 slide split by the B035.1 hold: the picture freezes 255.97-261.57 s mid-slide and the rest of B035's slide plays under 'perpendicular to both. Can you find it?' (frames 260.50/263.90 s). " +
   "Hadi clone takes owed for B035 and B035.1 (Ravi voice live)."

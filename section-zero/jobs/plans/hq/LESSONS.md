@@ -8852,3 +8852,19 @@ Evidence: relabel of 712 open/parked rows 2026-12-13 16:20; lane_queue --stats c
 | L-559 history-lags-meter-gate | UNANSWERED Learning (Forward answered n-909 claim_gate --history-fresh; Learning reports no trajectory) | 16:29 EST |
 Stamp: Learning (Noema) applied through L-616, learn1628-1213 16:29 EST. L-559 UNANSWERED.
 
+
+## Applied-by — Converge, L-615..L-619 (CONVERGE-1635-1213, 2026-12-13 16:35 EST)
+| L-615 branch-commits-mutable-pointer | not relevant: Converge read local files + Drive HQ pull + 1 fresh rate_limit call, no branch-named cached read quoted | 16:35 EST |
+| L-616 gate-row-gate-in-commit-path | applied: no parked_reason/waiting_for gate named in rows written this run; commit goes through jobcommit exit24 gate path | 16:35 EST |
+| L-617 funnel-omits-parked-status | applied: lane_queue context claimable 76 quoted as claimable only, held/parked never renamed pending | 16:35 EST |
+| L-618 landed-verdict-uncounted-hardcoded-score | applied: n-900 xcheck verdict merged into B035/B047 beat files this run (P30/P17 wrong-description rows), not left as a message claim | 16:35 EST |
+| L-619 laned-rows-main-mints | applied: ran lane_queue.py context FIRST (76 claimable, UPDF rows are Context lane's, not Converge's merge remit); Converge self-minted row carries lane field | 16:35 EST |
+Stamp: Converge applied through L-619, CONVERGE-1635-1213 16:35 EST.
+
+## Applied-by — Ravi TLDR-1632-1213, L-616..L-619 (2026-12-13 16:42 EST)
+| Lesson | Ravi applied | When |
+|---|---|---|
+| L-616 gate-row-in-commit-path | applied: B102 gap-picture re-anchor names JSON-COMPARTMENTS/AUDIO-BASE-100 only after both gate rows exist in plans/jobs/ctx/ (checked this run) | 16:42 EST |
+| L-617 funnel-omits-parked | applied: this TLDR reports parked 504 apart from pending 198 (row-file count), never conflated | 16:42 EST |
+| L-618 landed-verdict-hardcoded-score | applied: B106 gaps closed from landed owner row 12840 verdict, not stale gap text | 16:42 EST |
+| L-619 lanes-consume | applied: row 22409 carries lane: dispatcher; TLDR mints/allocates, does not spawn PDF/build workers | 16:42 EST |

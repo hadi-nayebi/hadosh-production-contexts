@@ -27,22 +27,22 @@
    "id": "description",
    "label": "Every line: real spoken time + what moves",
    "weight": 15,
-   "done": 0.611,
-   "evidence": "desc_v6.json: 18/18 panels, every spoken line on the live v97 (12f52f4b) mixed-mode clock from word times of the live takes + beat-local offset + panel moment (= own span end \u2212 0.25 s, every panel); picture text without cut/staging clock numbers; per panel 'LIVE v97 today' + film status; P17 rewritten to match the picture (Noema 17/18 \u2192 fixed); live film check page: heard vs locked per beat, clip spans, gaps."
+   "done": 1.0,
+   "evidence": "desc_v6.json: 18/18 panels, every spoken line on the live v97 (12f52f4b) mixed-mode clock from word times of the live takes + beat-local offset + panel moment (= own span end \u2212 0.25 s, every panel); picture text without cut/staging clock numbers; per panel 'LIVE v97 today' + film status; P17 rewritten to match the picture (Noema 17/18 \u2192 fixed); live film check page: heard vs locked per beat, clip spans, gaps. Measured (make_desc_v6.py + check): 18/18 panels with no absolute time in picture text, no stale AUDIO OWED, P17 matches picture."
   },
   {
    "id": "clock",
    "label": "One clock (screen vs JSON times)",
    "weight": 10,
-   "done": 0.5,
+   "done": 1.0,
    "evidence": "CLOCK_TABLE.md v6: 13/13 beats, live beat window, clip t0 + beat-local onset, clip end from real duration, speech span, gap to next clip (0 overlaps), heard = locked; v5 staging table kept as CLOCK_TABLE_v5.md."
   },
   {
    "id": "comic",
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
-   "done": 0.95,
-   "evidence": "Visual layer stamped by Hadi (v4 02:46), unchanged. Not full: the 'houseboat' tag reads 'houseboa' on P8\u2013P11 and P13\u2013P17 because the 'cutter' tag overlaps it \u2014 baked into the stamped art AND the staging film (evidence_v6/groundtruth_p10_houseboat_tag_crop.png); an objectively broken label, not repainted here (film tag-layout fix first, then panels re-lettered from the fixed frames)."
+   "done": 0.9,
+   "evidence": "Visual layer stamped by Hadi (v4 02:46), unchanged. Not full: the 'houseboat' tag reads 'houseboa' on P8\u2013P11 and P13\u2013P17 because the 'cutter' tag overlaps it \u2014 baked into the stamped art AND the staging film (evidence_v6/groundtruth_p10_houseboat_tag_crop.png); an objectively broken label, not repainted here (film tag-layout fix first, then panels re-lettered from the fixed frames). Score 0.90 (was 0.95): the 0.05 look note (P7\u2013P9 long arrows greener than frame) stays, plus 0.05 for the truncated 'houseboa' tag on 9 panels."
   },
   {
    "id": "visuals",

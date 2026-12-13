@@ -35,8 +35,8 @@ d.text((mar + 60, 340), f"99% est. {C['eta_final_est']}", font=fnt(50, True), fi
 d.text((mar + 60, 425), C['cover_note'], font=fnt(36, True), fill=(30, 110, 50))
 bx0, bx1 = mar + 1900, W - mar - 60
 d.rounded_rectangle([bx0, 190, bx1, 290], 30, fill=(230, 225, 210)); d.rounded_rectangle([bx0, 190, bx0 + int((bx1 - bx0) * score / 100), 290], 30, fill=(214, 160, 40))
-d.text((bx0, 315), 'B035 + B035.1: Ravi TTS takes of the LOCKED words (row 9221)', font=fnt(36, True), fill=(30, 110, 50))
-d.text((bx0, 360), 'B035.1 motion: PROPOSED (picture holds) — Hadi taste call', font=fnt(36, True), fill=(190, 110, 20))
+d.text((bx0, 315), 'B035 + B035.1: Ravi takes of the LOCKED words, live v97', font=fnt(36, True), fill=(30, 110, 50))
+d.text((bx0, 360), 'B035.1 picture: frozen, then B035 slide tail · motion PROPOSED', font=fnt(36, True), fill=(190, 110, 20))
 y = 570; d.text((mar, y), 'Checklist (weights add to 100)', font=fnt(54, True), fill=INK); y += 85
 for k, it in enumerate(C['items']):
     cx = mar + (k % 2) * (W // 2 - mar // 2); cy = y + (k // 2) * 78; m = mark(it['done'])
@@ -52,7 +52,7 @@ yy += 12; d.text((mar + 40, yy), "What's left to 99% / 100%", font=fnt(44, True)
 for c in C['left']:
     for i, l in enumerate(textwrap.wrap(c, 84)): d.text((mar + 40, yy), ('• ' if i == 0 else '   ') + l, font=fnt(27), fill=(50, 50, 50)); yy += 33
     yy += 5
-tx = W // 2 + 20; d.text((tx, y + 30), 'Transcript LOCKED 20:28 · live v97 (12f52f4b) mixed mode · s / +beat-local', font=fnt(42, True), fill=INK); yy = y + 95
+tx = W // 2 + 20; d.text((tx, y + 30), 'Transcript LOCKED · live v97 mixed · s, +beat-local', font=fnt(42, True), fill=INK); yy = y + 95
 for b, v in D['beats'].items():
     owed = False
     txt = v['text'] + ('  [NEW beat · Ravi take]' if b == 'B035.1' else '') + ('  (s1 hinge)' if b == 'B036' else '')
@@ -125,7 +125,7 @@ textpage('Live audio check (v97 mixed mode): clips, speech span, beat-local onse
          [(f"{b} · window {v['win'][0]:.2f}–{v['win'][1]:.2f} · speech {v['speech'][0]:.2f}–{v['speech'][1]:.2f} (beat-local +{v['beat_local'][0]:.2f}) · {', '.join(c + '/' + vv for c, vv in zip(v['clips'], v['voice']))}",
            'ASR: ' + v['asr'] + '  ⇒ vs locked: ' + '; '.join(v['asr_vs_locked'])) for b, v in D['beats'].items()] +
          [('Overlaps (file span t0+dur > next t0)', '; '.join(f"{o['prev']} -> {o['next']}: files overlap {o['file_overlap']:.3f} s, speech gap {o['speech_gap']:.3f} s" for o in D['overlaps']) or 'none')])
-sw = open(os.path.join(H, 'STRENGTHS_WEAKNESSES_v4.md')).read().split('\n')
+sw = open(os.path.join(H, 'STRENGTHS_WEAKNESSES_v5.md')).read().split('\n')
 items, sec = [], ''
 for l in sw:
     if l.startswith('## '): sec = l[3:]

@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "context/reports/LANES-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/10360.md",
+   "jobs/ctx/10711.md",
+   "jobs/ctx/11966.md",
+   "jobs/ctx/11976.md",
+   "jobs/ctx/11986.md",
+   "jobs/ctx/13222.md",
+   "jobs/ctx/13272.md",
+   "jobs/ctx/13543.md",
+   "jobs/ctx/13663.md",
+   "jobs/ctx/15752.md",
+   "jobs/ctx/21075.md",
+   "jobs/ctx/22169.md",
+   "jobs/ctx/22209.md",
+   "jobs/ctx/22249.md",
+   "jobs/ctx/22369.md",
+   "jobs/ctx/6600.md",
+   "jobs/ctx/9651.md",
+   "jobs/ctx/9799.md"
+  ],
+  "lines_added": 410,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "LANES-1213.md": [
+    0,
+    119
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: lane model: LANES.md routing, lane: on 712 open/parked rows, lane_queue.py, NOEMA_NEXT from lane noema, cite fixes 3121/3317/3389/6891/6982",
+   "?/done-unreviewed: lane_queue: context queue UPDF build rows before UPDF-VERIFY"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "liaison n-911/n-912: noema sublane routing in lane_queue.py + LANES/ALLOCATION ALLOC-1630 decisions",
+  "enqueued_at": 1797197441.1105616
+ },
+ {
+  "job_id": "SWEEP-1640",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-03/STRENGTHS_WEAKNESSES_v5.md",
+   "context/units/unit-03/build_pdf_u03_v5.py",
+   "context/units/unit-03/consolidation_v5.json",
+   "context/units/unit-03/make_cons_v5.py",
+   "context/units/unit-04/balloons_drawn_v6.json",
+   "context/units/unit-04/consolidation_v6.json",
+   "context/units/unit-04/fresh_status.json",
+   "context/units/unit-07/render_v3/log_r07.txt",
+   "context/units/unit-07/render_v3/progress.txt",
+   "context/units/unit-07/render_v3/r08.json",
+   "context/units/unit-07/render_v3/rt07.json"
+  ],
+  "lines_added": 181,
+  "lines_removed": 46,
+  "beat_bytes": {
+   "STRENGTHS_WEAKNESSES_v5.md": [
+    0,
+    3793
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]
