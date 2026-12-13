@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-2027",
+  "author": "ravi",
+  "files": [
+   "context/B015.md",
+   "context/B022.md",
+   "context/B024.md",
+   "context/reports/TLDR-2027.md",
+   "jobs/ctx/0052.md",
+   "jobs/ctx/9361.md",
+   "jobs/ctx/9371.md"
+  ],
+  "lines_added": 85,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B015.md": [
+    29045,
+    29739
+   ],
+   "B022.md": [
+    23846,
+    26671
+   ],
+   "B024.md": [
+    23462,
+    26315
+   ],
+   "TLDR-2027.md": [
+    0,
+    474
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B015+B022+B024 plan-ready 110->113, 0052 rewritten pending, REVIEW 9371 queued",
+  "enqueued_at": 1797125644.967794
+ },
+ {
+  "job_id": "SYNC-MERGE-2034",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7168.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2034",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
