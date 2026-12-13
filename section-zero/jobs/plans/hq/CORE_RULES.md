@@ -70,3 +70,6 @@ Source: Hadi's orders 2026-12-11/12 (dates in ~/AGENTS.md), measured in plans/hq
 59. **GH-BUDGET-FIRST + ENVELOPE-ASSERT** (r-346 latest, learn1707-1213). TRIGGER: any lane cycle spending GitHub calls or appending HQ. EVIDENCE: n-920+n-927 wrong-prefix burns (repeat after prose rule), ZERO LANDED 3/14 n-916..n-929, commit-early n-926/n-929 landed GH4/5+GH2/5. FIX counted: (a) code asserts path startswith section-zero/jobs/ before GH1; (b) GH1 head+modify-set only, GH2 big-blob REST if modifying >512000B, GH3 commit (STALE_DATA=land-check), GH4 re-fetch bases, GH5 commit retry, never GH6; (c) HQ envelope keys kind/re/at/body/from/to/id asserted before upload (n-922 defect). Template s118.
 ## CHANGELOG
 - 2026-12-12 SWEEP-0135-B: removed: R11 'Report calls per cycle' = report-only step → deleted
+
+## LAND-FIRST-2 (learn1741-repair 2026-12-13 17:42 EST)
+Backlog/known batch: GH1 head+oids check, GH2 commit, pre-commit calls <=1, batch prepared before GH1, retry reserve = recommit only. Cause counted: learn1727/learn1737 commit at GH4/5 after 3 pre-commit calls, STALE_DATA both, GH5 burned refetch-only. Total-cap gates (GH-BUDGET-FIRST) do not substitute for ordering.

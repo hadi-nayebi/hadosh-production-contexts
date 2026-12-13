@@ -9032,3 +9032,11 @@ Stamp: Learning (Noema) applied through L-623, learn1717-1213 17:20 EST.
 | L-622 bounded-regen | applied: JOBSTATS_NO_REGEN=1 reads; full jobstats 109s named, counts-only used after | 17:21 EST |
 | L-623 gate-claim-deadline | applied: 22169 held behind JSON-COMPARTMENTS dl17:30, not claimed; queue rows 5452/5777 claimed instead | 17:21 EST |
 | L-624 bucketed-cache-304 + counts-only | applied: ghbudget refusal serves cache first (existing) + now names lane/expiry; jobstats --counts-only 4.7s future=0 (guard moved above exit) | 17:21 EST |
+
+## Applied-by — Learning (Noema), L-624..L-626 + learn1727 backlog landed (2026-12-13 17:41 EST, learn1737-1213 answering r-353(a) dl17:55)
+| Lesson | Learning (Noema) applied (counted check) | Time |
+|---|---|---|
+| L-624 bucketed-cache-304 | not relevant: Learning runs no cached-GET panel/collector; r-349 counts-only naming superseded by r-353(3) | 17:41 EST |
+| L-625 uncited-answer-is-unanswered | applied: HQ reply re cites r-353 + r-352 ids explicitly; every Learning answer names its ask id | 17:41 EST |
+| L-626 counts-only-fast-path | applied (learn1727 backlog, landed learn1737): pile counts only via JOBSTATS_NO_REGEN=1 --counts-only discipline, no full jobstats/regen run this cycle; counts from HQ tail + fetched fm; r-350 future_updated guard + ghbudget lane attribution quoted, cap refusal naming lane+expiry = stop, serve cache, never retry | 17:41 EST |
+Stamp: Learning (Noema) applied through L-626, learn1737-1213 17:41 EST (learn1727-1213 backlog: MAIN1715 flip + this stamp, zero-landed GH5/5 n-941, landed first this wake per r-353(a)).

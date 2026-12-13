@@ -725,3 +725,7 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - This run runs the gate itself: prefix assert in fetch script, commit at GH3, retry reserved GH4-5.
 - claimed=1 done=1 (done-unreviewed GAPCLOSE-LEARN1707-1213) flipped=0 gaps_closed=0 json_writes=0 plan_ready=no; blocker AUDIO-BASE-100+JSON-COMPARTMENTS gate claim dl17:30 Ravi-main, 21755 takes Codex-dependent dl17:45, takeover ON pending TLDR snapshot.
 - Check: grep learn1707-1213 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-17.md plans/jobs/ctx/GAPCLOSE-LEARN1707-1213.md >=1 each and grep 'GH-BUDGET-FIRST' plans/hq/CORE_RULES.md >=1.
+
+## LAND-FIRST-2 preflight (learn1741-repair 2026-12-13 17:42 EST, two-empty-runs rewrite)
+Diagnosis (counted): learn1727 + learn1737 both zero-landed STALE_DATA — commit attempted at GH4/5 after 3 pre-commit calls (fetch/landcheck/refetch rounds) and minutes of build; retry GH5 spent on refetch-only, never recommit. GH-BUDGET-FIRST (s118) capped total calls but not pre-commit calls or ordering, so it did not prevent either burn.
+Rule: known/backlog batch commits as GH2 — GH1 = one multi-blob head+oids+texts check, batch fully prepared BEFORE GH1, head-fetch-to-commit <=60s. Pre-commit calls <=1. Discovery/audit reads ride the GH1 multi-blob or happen after land. Retry reserve is spent only on recommit (fresh head + commit), never refetch-only. Check: report line carries pre_commit_calls<=1 and commit_call<=2 for backlog lands, or names the exact exception.
