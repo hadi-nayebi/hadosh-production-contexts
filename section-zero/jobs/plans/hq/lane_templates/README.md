@@ -55,3 +55,10 @@ Every job ends with an edit in a beat or job file that a tool can count. For gap
 - Unit-move standards (L-486, r-260): lines/beats moved between units = re-measure STANDARDS/desc for source AND destination same run, flag removed rules stale in source (unit-13 v2 53w ~23.3s, unit-14 v1 131w ~50.5s, rows 12284/12294). Check = both STANDARDS cite current transcript version.
 - Busy != claimed (L-487): busy/SLOTS counts cross-checked against live worker list; claimed row with cancelled/absent worker flips pending same run.
 - Verdict != status (L-488): done only with review PASS + _landed + validator no-new-errors + 390px still in-row; PASS missing proof = flipped=0 named owner (12254), FAIL = flip back same run (3266 dff04b73).
+
+## 12. Forward Applied-by L-484..L-487 (Forward 06:05 EST, r-261, FWD-0603)
+- L-484 scan-set applied: this commit's file set derived from rows 12254/3266 target+waiting fields unfiltered (row files + templates + manifesto), not a narrowed --files list.
+- L-485 freshness applied: HQ tail r-261 06:00 EST + head 63f7b2ea fetched this run; NOEMA_NEXT 04:22 EST stale (>1h, all rows done) claimed nothing from it, regenerate owed.
+- L-486 unit-move: not relevant this run (no lines moved between units in Forward); check stands for any future Forward desc/standards edit: re-measure source+destination same run.
+- L-487 busy!=claimed applied: Forward rows at head checked in-file — 12254 done-unreviewed, 3266 done-unreviewed, 3267/3268 pending; no claimed+cancelled Forward row to flip pending. Report row ids + status grep, not busy counts.
+- LESSONS.md blob truncates at 512000B via GraphQL (byteSize 682495): census L-484..L-488 = 0 is invalid, never rewrite LESSONS from truncated fetch; Applied-by recorded here instead.
