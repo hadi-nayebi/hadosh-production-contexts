@@ -1,0 +1,81 @@
+[
+ {
+  "job_id": "LEARN-UNIT05-STANDARDS-LOCKED",
+  "author": "ravi",
+  "files": [
+   "context/reports/10008.md",
+   "jobs/ctx/10008.md"
+  ],
+  "lines_added": 110,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "10008.md": [
+    0,
+    2702
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "unit05 locked v12 standards row 10008 review yes L-397 uptake HQ",
+  "enqueued_at": 1797133921.9252567
+ },
+ {
+  "job_id": "ATOM-B085-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B085-1.md",
+   "jobs/ctx/10002.md",
+   "jobs/ctx/3673.md",
+   "plan/atoms/ATOM-B085-1.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "ATOM-B085-1.md": [
+    0,
+    1635
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN-ATOM B085 boat/barco callout pulses: plan 10 lines (source B085.md:38 verified), EXEC row 10002 pending depends_on picture nodes (fragment caption-only), report written, done-unreviewed",
+  "enqueued_at": 1797134371.0933678
+ },
+ {
+  "job_id": "SYNC-MERGE-2301",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3675.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2301",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/desc_v1.json",
+   "context/units/unit-04/make_desc_v1.py",
+   "context/units/unit-05/comic_v1/media-generation-u05-p14-v1-1797134344.json",
+   "context/units/unit-05/comic_v1/media-generation-u05-p16-v1-1797134351.json",
+   "context/units/unit-05/comic_v1/media-generation-u05-p19-v1-1797134345.json",
+   "context/units/unit-05/comic_v1/media-generation-u05-p26-v1-1797134344.json",
+   "context/units/unit-05/groundtruth/v1/nocap_p/INDEX.csv",
+   "stage_inbox/_rejected/LAYER-B059-1.md"
+  ],
+  "lines_added": 67,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

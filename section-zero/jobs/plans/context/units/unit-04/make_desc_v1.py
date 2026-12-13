@@ -98,7 +98,7 @@ JOIN = set()  # two short sentences of one beat lettered as one balloon (still <
 for p in P:
     if p['panel'] in JOIN: p['balloons'] = [' '.join(p['balloons'])]
     m, k, z = MOVES[p['panel']]; p['moves'] = m; p['keepout'] = k; p['zones'] = z
-    if p['panel'] >= 7 and p['panel'] not in (11, 12): p['free_below'] = 0.80
+    if p['panel'] >= 7 and p['panel'] not in (11, 12): p['free_below'] = 0.80 if p['panel'] in (7, 8, 9, 10, 13, 18) else 0.76
     if p['panel'] in (14, 15, 16, 17): p['keepout'] = K_BRACKET
     # skeleton placeholder captions are not drawn in the comic: free space is read from the frame the comic was drawn from
     p['occ_frame'] = {13: 10, 18: 10, 17: 14}.get(p['panel'], p['panel'])
