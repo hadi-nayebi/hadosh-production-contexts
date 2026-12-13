@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "LIVE-PROMO-PREP-V2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "TX-EXEC/done-unreviewed: B035.1 slower Ravi re-take 5.167 s pace 5.11 (was 6.07), ASR exact, window unchanged, validator 61->61",
+  "files": [
+   "system/scenes/section-zero/b031-035.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B035.1_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "73f26bd17f86c8c7dc5ef79f1b78ff5e0a9eb4e3"
+ }
+]
