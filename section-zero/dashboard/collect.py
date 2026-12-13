@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 88  # v88: mtime stamps via hmd() not hm() — yesterday 23:43 TIMINGS read as future stale_since today (v39 class, 8 sites); v87: FLAGS status may contain ' | ' (refresh appends) — split first 5 pipes only, parked promotion row was dropped, FLAGS tile false 0/0; cross-panel lag/scope notes
+VERSION = 89  # v89: exact runtime_gap_s (page recomputed 13:17-4:38=8:39 vs exact 518.4s=8:38), origins not-active named, workers-vs-running-rows mismatch, quality pct 1dp (1311/1315=99.7 not 100), beats credited gap; v88: mtime stamps via hmd() not hm() — yesterday 23:43 TIMINGS read as future stale_since today (v39 class, 8 sites); v87: FLAGS status may contain ' | ' (refresh appends) — split first 5 pipes only, parked promotion row was dropped, FLAGS tile false 0/0; cross-panel lag/scope notes
 # v85: any-panel last-good fallback (trend_dash SyntaxError blanked TRENDS 20:38); stamp_behind=owed not id-lag; workers corroborated; noema verdict takeover/xchk; film no-build-row note
 # v84: STATUS by file position (max() over history let 23:xx yesterday beat 20:12 today); trend_spawns from spawns.json trend rows
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
@@ -2430,7 +2430,8 @@ def main():
         _pr = (_tj.get('dir') or {}).get('plan_ready')
         if isinstance(_pr, dict) and _fp.get('plan_ready') is not None and _pr.get('now') is not None:
             _pr['film_now'] = _fp['plan_ready']; _pr['lag_vs_film'] = _fp['plan_ready'] - _pr['now']
-            _tj.setdefault('notes', {})['plan_ready_lag'] = (f"dir.plan_ready now = last completeness_history point ({_pr['now']}, context_age_min={(_tj.get('stale') or {}).get('context_age_min')}); film_pipeline.plan_ready = {_fp['plan_ready']} live scorer — lag {_pr['lag_vs_film']} is history write lag, not lost beats")
+            _lag = _pr['lag_vs_film']  # v89: lag went negative (history 124, live scorer 119 after Unit5 churn) — 'write lag, not lost beats' was false sign
+            _tj.setdefault('notes', {})['plan_ready_lag'] = (f"dir.plan_ready now = last completeness_history point ({_pr['now']}, context_age_min={(_tj.get('stale') or {}).get('context_age_min')}); film_pipeline.plan_ready = {_fp['plan_ready']} live scorer — " + (f"history lags live by {_lag}" if _lag > 0 else f"live scorer is {-_lag} BELOW history (beats lost readiness since the history point — real churn, flag 2215-2)" if _lag < 0 else "history and live agree"))
         _ac = snap.get('activity') or {}
         for _w in ('h3', 'h24'):
             _v = _ac.get(_w)
@@ -2923,6 +2924,42 @@ def main():
         q['json_writes_label'] = 'jobs that wrote scene JSON since 12:01 rule'
     except Exception as e:
         errors.append(f'quality labels: {type(e).__name__}: {e}')
+
+    # v89 five problems (22:42 inspection, snapshot 390): FILM foot 8:39 vs
+    # red_why 8:38 (rounded-mmss subtraction), ORIGINS 6/7 red unnamed,
+    # PIPELINE 1 red edge vs WORKERS 4/4 unexplained, QUALITY 1311/1315
+    # shown 100%, BEATS green 124 scorer masking 101 credited.
+    try:
+        _fp = snap.get('film_pipeline') or {}
+        if _fp.get('staged_seconds') and _fp.get('live_seconds'):
+            _gap_s = round(_fp['staged_seconds'] - _fp['live_seconds'], 1)
+            _fp['runtime_gap_s'] = _gap_s
+            _fp['runtime_gap_note'] = f"exact {_gap_s}s = {_fp.get('runtime_gap')}; subtracting rounded {_fp.get('staged_len')}-{_fp.get('live_len')} overstates by 1s — page must use runtime_gap/red_why, never recompute"
+        _og = snap.get('origins') or {}; _rows = _og.get('rows') or []
+        _na = [{'origin': r.get('origin'), 'status': r.get('status')} for r in _rows if r.get('status') != 'active']
+        _og['active_count'] = len(_rows) - len(_na); _og['total_count'] = len(_rows)
+        _og['not_active'] = _na
+        _og['headline_note'] = ('not active: ' + ', '.join(f"{x['origin']} ({x['status']})" for x in _na)) if _na else 'all origins active'
+        _wk = snap.get('workers') or {}; _sw = snap.get('swarms') or {}
+        _rr = _sw.get('running_now'); _rr_n = len(_rr) if isinstance(_rr, list) else _rr
+        _wk['job_rows_running'] = _rr_n
+        _wk['workers_vs_rows_delta'] = (_wk['running'] - _rr_n) if isinstance(_wk.get('running'), int) and isinstance(_rr_n, int) else None
+        _d = _wk['workers_vs_rows_delta']
+        _wk['workers_vs_rows_note'] = (f"dispatcher claims {_wk.get('running')} workers busy but {_rr_n} job row(s) status=running — PIPELINE counts rows, WORKERS counts dispatcher claim; " + (f"{_d} claimed worker(s) have no running row (reviews/side chats or idle claim)" if _d and _d > 0 else f"{-_d} running row(s) have no claimed worker (ghost/stale running rows or side-chat workers)" if _d else 'workers claim matches running job rows'))
+        _q = snap.get('quality') or {}
+        if _q.get('rows'): _q['reviewed_pct'] = round(100 * _q['reviewed'] / _q['rows'], 1)
+        if _q.get('reviewed'): _q['effective_pct'] = round(100 * _q['effective'] / _q['reviewed'], 1)
+        _q['pct_note'] = 'percentages to 1dp: 1311/1315 = 99.7%, never rounded to 100% while pending_review > 0'
+        _bt = snap.get('beats') or {}
+        if isinstance(_q.get('plan_ready_credited'), int) and isinstance(_q.get('plan_ready_scorer'), int):
+            _bt['credited'] = _q['plan_ready_credited']; _bt['scorer'] = _q['plan_ready_scorer']
+            _bt['credited_gap'] = _q['plan_ready_scorer'] - _q['plan_ready_credited']
+            _bt['headline_note'] = f"scorer {_bt['scorer']} green is the gate only; {_bt['credited']} credited (reviewed), gap {_bt['credited_gap']} — tile colour must follow credited, not scorer"
+        _ls = snap.get('lessons') or {}
+        if _ls.get('stamp_lag_ids') and _ls.get('dashboard_missing'):
+            _ls['stamp_note'] = f"stamp file {_ls.get('stamp')} lags latest {_ls.get('latest')} by {_ls['stamp_lag_ids']} ids; owed = dashboard_missing {_ls['dashboard_missing']} (stamp_behind), not the id lag"
+    except Exception as e:
+        errors.append(f'v89 labels: {type(e).__name__}: {e}')
     out = OUTDIR + '/snapshot.json'
     json.dump(snap, open(out + '.tmp', 'w'), indent=1); os.replace(out + '.tmp', out)
     with open(OUTDIR + '/collector_runs.log', 'a') as f:
