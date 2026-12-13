@@ -1,0 +1,189 @@
+[
+ {
+  "job_id": "STD-B102-2-1",
+  "author": "ravi",
+  "files": [
+   "context/B102.2.md",
+   "jobs/ctx/18668.md"
+  ],
+  "lines_added": 68,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B102.2.md": [
+    2877,
+    10753
+   ]
+  },
+  "steps": [
+   "?/done: STD-B102-2-1 B102.2 standards targets"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review STD-B102-2-1",
+  "enqueued_at": 1797189515.6161983
+ },
+ {
+  "job_id": "REF-U02-1413",
+  "author": "ravi",
+  "files": [
+   "context/B015.md",
+   "context/reports/REF-U02-1413.md",
+   "jobs/ctx/18762.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B015.md": [
+    33916,
+    34630
+   ],
+   "REF-U02-1413.md": [
+    0,
+    1666
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REF-U02 recount 78 cells ok73/mismatch5/missing0 unchecked0/78 gate0 curiosity B015",
+  "enqueued_at": 1797189517.6973145
+ },
+ {
+  "job_id": "ATOM-B046-PLATE-GAP",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B046-PLATE-GAP.md",
+   "jobs/ctx/12324.md"
+  ],
+  "lines_added": 63,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B046-PLATE-GAP.md": [
+    0,
+    2637
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed duplicate/already-fixed row12295 gap+82.6px json_writes0 report",
+  "enqueued_at": 1797189566.4226024
+ },
+ {
+  "job_id": "LAYER-B065-2-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B065-2-R.md",
+   "jobs/ctx/12731.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "LAYER-B065-2-R.md": [
+    0,
+    2679
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed retime already landed row12404 no re-stage",
+  "enqueued_at": 1797189621.0373907
+ },
+ {
+  "job_id": "REV-1413",
+  "author": "ravi",
+  "files": [
+   "context/B099.md",
+   "context/reports/REV-1413.md",
+   "jobs/ctx/18508.md",
+   "jobs/ctx/18715.md"
+  ],
+  "lines_added": 65,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B099.md": [
+    82399,
+    82403
+   ],
+   "REV-1413.md": [
+    0,
+    2655
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review 5 rows 5363/12013/13158/18348/18508 all effective yes ok5/wrong0 (REV-1413)",
+  "enqueued_at": 1797189633.7123663
+ },
+ {
+  "job_id": "GAPS-1413",
+  "author": "ravi",
+  "files": [
+   "context/B106.md",
+   "context/B107.1.md",
+   "context/B107.md",
+   "context/reports/GAPS-1413.md",
+   "jobs/ctx/18809.md"
+  ],
+  "lines_added": 78,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "B106.md": [
+    95835,
+    99067
+   ],
+   "B107.1.md": [
+    0,
+    3065
+   ],
+   "B107.md": [
+    80928,
+    82549
+   ],
+   "GAPS-1413.md": [
+    0,
+    2020
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B106/B107/B107.1: 10 gaps re-anchored OPEN build-owed owner 12840 pending, 0 fake-closed, cite fixes",
+  "enqueued_at": 1797189697.6337736
+ },
+ {
+  "job_id": "SYNC-MERGE-1424",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12219.md",
+   "jobs/ctx/12334.md",
+   "jobs/ctx/12840.md",
+   "jobs/ctx/18388.md",
+   "jobs/ctx/2263.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1424",
+  "author": "ravi",
+  "files": [
+   "knowledge/BREACHES.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
