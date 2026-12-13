@@ -1,0 +1,851 @@
+{
+ "unit": "unit-07",
+ "version": "v1",
+ "clock_note": "Screen seconds. Locked order has no staging slots yet: proposed slots back to back from 433.12 s at 5.0 syl/s; stg_win = window of the old (pre-lock) take on staging.",
+ "panels": [
+  {
+   "panel": 1,
+   "beat": "B066",
+   "balloons": [
+    "At the tip of the house arrow, we have a local map again."
+   ],
+   "balloon_text": [
+    "At the tip of the house arrow, we have a local map again."
+   ],
+   "t0": 433.37,
+   "t1": 436.57,
+   "frame_t": 435.6,
+   "film_frame_t": 435.6,
+   "status": "built",
+   "audio_owed": true,
+   "words": 13,
+   "note": "",
+   "moves": "Film (built, b066): the camera arrives at the house tip; the local 2D homes map opens like the boats' map did: 13 cream rays from a glowing centre (12 intake homes + a seeded 13th), 'house' label fading, ceramic timber cabin and stone manor props with name labels; floor area / age axes draw on. Old take plays (\"…homes spread out…\" wording differs).",
+   "keepout": [
+    [
+     0.05,
+     0.08,
+     0.86,
+     0.66
+    ]
+   ],
+   "img": "p01.jpg"
+  },
+  {
+   "panel": 2,
+   "beat": "B066",
+   "balloons": [
+    "Just like the boats, homes spread out by floor area and age."
+   ],
+   "balloon_text": [
+    "Just like the boats, homes spread out by floor area and age."
+   ],
+   "t0": 436.57,
+   "t1": 439.37,
+   "frame_t": 438.9,
+   "film_frame_t": 438.9,
+   "status": "built",
+   "audio_owed": true,
+   "words": 12,
+   "note": "",
+   "moves": "Film (built): axis words 'floor area' and 'age' settle at the ends of the thin grey axes on their spoken words; map holds still.",
+   "keepout": [
+    [
+     0.05,
+     0.08,
+     0.86,
+     0.66
+    ]
+   ],
+   "img": "p02.jpg"
+  },
+  {
+   "panel": 3,
+   "beat": "B067",
+   "balloons": [
+    "A timber cabin and a stone cottage land close together.",
+    "Same size, same age."
+   ],
+   "balloon_text": [
+    "A timber cabin and a stone cottage land close together.",
+    "Same size, same age."
+   ],
+   "t0": 439.87,
+   "t1": 443.67,
+   "frame_t": 441.8,
+   "film_frame_t": null,
+   "status": "new visual",
+   "audio_owed": true,
+   "words": 14,
+   "note": "",
+   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B067. The timber cabin and the stone cottage (new ceramic, same glaze as the film's cabin/manor) sit together at the left; their two rays land almost on top of each other and glow warm, the other 11 dim (mirrors houseboat/cutter, B042-B043). Film today (439.8-445.0 s): map carried over with cabin + manor, no glow, no cottage; old line \"Speed helped us tell boats apart…\".",
+   "keepout": [
+    [
+     0.05,
+     0.08,
+     0.86,
+     0.66
+    ]
+   ],
+   "img": "p03.jpg"
+  },
+  {
+   "panel": 4,
+   "beat": "B067",
+   "balloons": [
+    "What would tell them apart?"
+   ],
+   "balloon_text": [
+    "What would tell them apart?"
+   ],
+   "t0": 443.67,
+   "t1": 444.87,
+   "frame_t": 444.3,
+   "film_frame_t": null,
+   "status": "new visual",
+   "audio_owed": true,
+   "words": 5,
+   "note": "",
+   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): Held on the pair; the film's own '?' chip (b059-slot-question) pops beside 'age' on \"apart\". Nothing moves to answer yet. Film today (440.0 s): the '?' chip is already in b066-071 at this spot.",
+   "keepout": [
+    [
+     0.05,
+     0.08,
+     0.86,
+     0.66
+    ]
+   ],
+   "img": "p04.jpg"
+  },
+  {
+   "panel": 5,
+   "beat": "B068",
+   "balloons": [
+    "Give each home a third number: what it's built from."
+   ],
+   "balloon_text": [
+    "Give each home a third number: what it's built from."
+   ],
+   "t0": 445.37,
+   "t1": 447.57,
+   "frame_t": 446.5,
+   "film_frame_t": null,
+   "status": "new visual",
+   "audio_owed": true,
+   "words": 10,
+   "note": "",
+   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B068. The map tilts back (pitch 68°, yaw 17°, home_space.py local_geometry) into a see-through floor and a third axis rises straight up from the centre (mirrors the speed rise, B038), word 'material'. Film today (445.0-447.6 s): flat map, no tilt, no third axis.",
+   "keepout": [
+    [
+     0.1,
+     0.04,
+     0.9,
+     0.92
+    ]
+   ],
+   "img": "p05.jpg"
+  },
+  {
+   "panel": 6,
+   "beat": "B068",
+   "balloons": [
+    "Wood, brick, or stone changes its price and how long it lasts."
+   ],
+   "balloon_text": [
+    "Wood, brick, or stone changes its price and how long it lasts."
+   ],
+   "t0": 447.57,
+   "t1": 450.17,
+   "frame_t": 448.4,
+   "film_frame_t": 448.4,
+   "status": "built",
+   "audio_owed": true,
+   "words": 12,
+   "note": "",
+   "moves": "Film (built, b068): rays recolour by material on the spoken words wood / brick / stone (inks from home_space.py) and the three material labels appear at the right. Still flat (the third axis of P5 is not in the film yet).",
+   "keepout": [
+    [
+     0.05,
+     0.08,
+     0.86,
+     0.66
+    ]
+   ],
+   "img": "p06.jpg"
+  },
+  {
+   "panel": 7,
+   "beat": "B068.1",
+   "balloons": [
+    "Now the cabin and the cottage pull apart."
+   ],
+   "balloon_text": [
+    "Now the cabin and the cottage pull apart."
+   ],
+   "t0": 450.67,
+   "t1": 452.87,
+   "frame_t": 451.8,
+   "film_frame_t": null,
+   "status": "new visual",
+   "audio_owed": true,
+   "words": 8,
+   "note": "",
+   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B068.1. The homes lift to their material height (wood +1 / brick 0 / stone -1 tier × 128 px): the cabin rises, the cottage drops, a white double arrow between them shows the split. Film today (none): no B068.1 slot on staging.",
+   "keepout": [
+    [
+     0.1,
+     0.04,
+     0.9,
+     0.92
+    ]
+   ],
+   "img": "p07.jpg"
+  },
+  {
+   "panel": 8,
+   "beat": "B068.1",
+   "balloons": [
+    "And homes built from the same material start to point together."
+   ],
+   "balloon_text": [
+    "And homes built from the same material start to point together."
+   ],
+   "t0": 452.87,
+   "t1": 456.07,
+   "frame_t": 454.5,
+   "film_frame_t": null,
+   "status": "new visual",
+   "audio_owed": true,
+   "words": 11,
+   "note": "",
+   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): Same-material homes point together: three faint tinted planes (wood / brick / stone), 13 arrows at the local origin grouped by material (13-arrow rule). Film today (none): no slot.",
+   "keepout": [
+    [
+     0.1,
+     0.04,
+     0.9,
+     0.92
+    ]
+   ],
+   "img": "p08.jpg"
+  },
+  {
+   "panel": 9,
+   "beat": "B071",
+   "balloons": [
+    "Pulling back from the house local space, the arrows draw together into the shared direction for house."
+   ],
+   "balloon_text": [
+    "Pulling back from the house local space, the arrows draw together into the shared direction for house."
+   ],
+   "t0": 456.57,
+   "t1": 461.77,
+   "frame_t": 459.2,
+   "film_frame_t": null,
+   "status": "new visual",
+   "audio_owed": true,
+   "words": 17,
+   "note": "",
+   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B071. Camera pulls back to the shared origin (our B064 framing): the 13 home shafts draw together into the one thick house arrow (faint dashed in-between copies show the converge). Film today (448.7-454.7 s): black + caption only.",
+   "keepout": [
+    [
+     0.03,
+     0.02,
+     0.98,
+     0.78
+    ]
+   ],
+   "img": "p09.jpg"
+  },
+  {
+   "panel": 10,
+   "beat": "B076",
+   "balloons": [
+    "But the differences we saw up close don't vanish."
+   ],
+   "balloon_text": [
+    "But the differences we saw up close don't vanish."
+   ],
+   "t0": 462.27,
+   "t1": 464.87,
+   "frame_t": 463.6,
+   "film_frame_t": null,
+   "status": "new visual",
+   "audio_owed": true,
+   "words": 9,
+   "note": "",
+   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B076 s1. Back near the house tip: the cluster keeps three small material sub-bundles (wood / brick / stone) around the thick arrow, each with a faint tinted haze: the differences don't vanish. Film today (485.3-492.0 s): void.",
+   "keepout": [
+    [
+     0.3,
+     0.1,
+     0.8,
+     1.0
+    ]
+   ],
+   "img": "p10.jpg"
+  },
+  {
+   "panel": 11,
+   "beat": "B076",
+   "balloons": [
+    "Each material leaves a small step of its own: a direction for wood, for brick, for stone."
+   ],
+   "balloon_text": [
+    "Each material leaves a small step of its own: a direction for wood, for brick, for stone."
+   ],
+   "t0": 464.87,
+   "t1": 469.27,
+   "frame_t": 467.1,
+   "film_frame_t": null,
+   "status": "new visual",
+   "audio_owed": true,
+   "words": 17,
+   "note": "",
+   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B076 s2. Each material leaves a small step off the house tip; copies slide back to the common origin (like the B063 step copy) and land as short wood / brick / stone directions. Film today (void): ",
+   "keepout": [
+    [
+     0.03,
+     0.02,
+     0.98,
+     0.78
+    ]
+   ],
+   "img": "p11.jpg"
+  },
+  {
+   "panel": 12,
+   "beat": "B073",
+   "balloons": [
+    "The boat map left steps too.",
+    "The houseboat's step pointed toward house."
+   ],
+   "balloon_text": [
+    "The boat map left steps too.",
+    "The houseboat's step pointed toward house."
+   ],
+   "t0": 469.77,
+   "t1": 472.97,
+   "frame_t": 471.4,
+   "film_frame_t": null,
+   "status": "borrowed (B064)",
+   "audio_owed": true,
+   "words": 12,
+   "note": "",
+   "moves": "Picture BORROWED from B064 (our film, unit-06 p19_film.jpg): the boat bundle nearly flat to the right, the houseboat's dashed step at its tip pointing toward house. No re-zoom into boat space (Hadi 00:21 flip). Film today (462.4-469.2 s): void at B073's old slot.",
+   "keepout": [
+    [
+     0.03,
+     0.02,
+     0.98,
+     0.78
+    ]
+   ],
+   "img": "p12.jpg"
+  },
+  {
+   "panel": 13,
+   "beat": "B073",
+   "balloons": [
+    "The cutter's points toward patrol, and the others toward sport and transport."
+   ],
+   "balloon_text": [
+    "The cutter's points toward patrol, and the others toward sport and transport."
+   ],
+   "t0": 472.97,
+   "t1": 476.57,
+   "frame_t": 474.8,
+   "film_frame_t": null,
+   "status": "new visual",
+   "audio_owed": true,
+   "words": 12,
+   "note": "",
+   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B073 s3. Three more small dashed steps branch from the bundle's tips: cutter → 'patrol' (blue, up), 'sport' (pink, down), 'transport' (green). Film today (void): ",
+   "keepout": [
+    [
+     0.03,
+     0.02,
+     0.98,
+     0.78
+    ]
+   ],
+   "img": "p13.jpg"
+  },
+  {
+   "panel": 14,
+   "beat": "B075.1",
+   "balloons": [
+    "So inside one category, smaller directions sort things into kinds."
+   ],
+   "balloon_text": [
+    "So inside one category, smaller directions sort things into kinds."
+   ],
+   "t0": 477.07,
+   "t1": 480.67,
+   "frame_t": 478.9,
+   "film_frame_t": null,
+   "status": "new visual",
+   "audio_owed": true,
+   "words": 10,
+   "note": "",
+   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B075.1. Soft haze gathers each purpose group of tips (patrol / home / sport / transport, purpose_return.py groups): inside one category, small steps sort things into kinds. Film today (479.8-485.3 s): void.",
+   "keepout": [
+    [
+     0.03,
+     0.02,
+     0.98,
+     0.78
+    ]
+   ],
+   "img": "p14.jpg"
+  },
+  {
+   "panel": 15,
+   "beat": "B072",
+   "balloons": [
+    "From here, boats and houses trace back to one origin."
+   ],
+   "balloon_text": [
+    "From here, boats and houses trace back to one origin."
+   ],
+   "t0": 481.17,
+   "t1": 483.77,
+   "frame_t": 482.5,
+   "film_frame_t": null,
+   "status": "new visual",
+   "audio_owed": true,
+   "words": 10,
+   "note": "",
+   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B072. Both clusters in one shot: the house arrow with its material steps and the boat bundle with its purpose steps; dashed traces run back to the one glowing origin, which brightens. Film today (454.7-462.4 s): only 'house'/'boatness' labels on black.",
+   "keepout": [
+    [
+     0.03,
+     0.02,
+     0.98,
+     0.78
+    ]
+   ],
+   "img": "p15.jpg"
+  },
+  {
+   "panel": 16,
+   "beat": "B078",
+   "balloons": [
+    "Size, age, and speed join them, each with a direction of its own."
+   ],
+   "balloon_text": [
+    "Size, age, and speed join them, each with a direction of its own."
+   ],
+   "t0": 484.27,
+   "t1": 487.27,
+   "frame_t": 485.8,
+   "film_frame_t": null,
+   "status": "new visual",
+   "audio_owed": true,
+   "words": 13,
+   "note": "",
+   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B078. Camera re-frames on the origin as a 13-direction star; 'size', 'age', 'speed' arrive with a glow, each its own direction (13 labelled: boat, house, floor area, age, size, speed, wood, brick, stone, patrol, sport, transport, home). Film today (498.6-504.9 s): void.",
+   "keepout": [
+    [
+     0.1,
+     0.1,
+     0.9,
+     0.99
+    ]
+   ],
+   "img": "p16.jpg"
+  },
+  {
+   "panel": 17,
+   "beat": "B081",
+   "balloons": [
+    "Now the directions regroup.",
+    "Wood and stone come from nature."
+   ],
+   "balloon_text": [
+    "Now the directions regroup.",
+    "Wood and stone come from nature."
+   ],
+   "t0": 487.77,
+   "t1": 490.57,
+   "frame_t": 489.2,
+   "film_frame_t": null,
+   "status": "new visual",
+   "audio_owed": true,
+   "words": 10,
+   "note": "",
+   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B081 s1-2. Directions start to regroup: wood and stone swing together (dashed ghosts where they were) inside a green haze, word 'nature'. Film today (525.1-530.9 s): void.",
+   "keepout": [
+    [
+     0.1,
+     0.1,
+     0.9,
+     0.99
+    ]
+   ],
+   "img": "p17.jpg"
+  },
+  {
+   "panel": 18,
+   "beat": "B081",
+   "balloons": [
+    "Boats, houses, and bricks are things people make.",
+    "Size, age, and speed are how we describe them."
+   ],
+   "balloon_text": [
+    "Boats, houses, and bricks are things people make.",
+    "Size, age, and speed are how we describe them."
+   ],
+   "t0": 490.57,
+   "t1": 494.57,
+   "frame_t": 492.6,
+   "film_frame_t": null,
+   "status": "new visual",
+   "audio_owed": true,
+   "words": 17,
+   "note": "",
+   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B081 s3-4. Boat / house / brick gather under 'things people make'; size / age / speed under 'how we describe'. Film today (void): ",
+   "keepout": [
+    [
+     0.1,
+     0.1,
+     0.9,
+     0.99
+    ]
+   ],
+   "img": "p18.jpg"
+  },
+  {
+   "panel": 19,
+   "beat": "B082",
+   "balloons": [
+    "Patrol, sport, and transport gather too.",
+    "They're things people do."
+   ],
+   "balloon_text": [
+    "Patrol, sport, and transport gather too.",
+    "They're things people do."
+   ],
+   "t0": 495.07,
+   "t1": 497.87,
+   "frame_t": 496.5,
+   "film_frame_t": null,
+   "status": "new visual",
+   "audio_owed": true,
+   "words": 10,
+   "note": "",
+   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B082. Patrol / sport / transport gather under 'things people do': four families. Film today (530.9-536.5 s): void.",
+   "keepout": [
+    [
+     0.1,
+     0.1,
+     0.9,
+     0.99
+    ]
+   ],
+   "img": "p19.jpg"
+  },
+  {
+   "panel": 20,
+   "beat": "B079",
+   "balloons": [
+    "Together, these directions make our concept space.",
+    "And there's room for many more."
+   ],
+   "balloon_text": [
+    "Together, these directions make our concept space.",
+    "And there's room for many more."
+   ],
+   "t0": 498.37,
+   "t1": 502.37,
+   "frame_t": 500.4,
+   "film_frame_t": null,
+   "status": "new visual",
+   "audio_owed": true,
+   "words": 13,
+   "note": "",
+   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B079. Family words fade; the 13 labelled directions hold as our concept space, with many faint ghost arrows between them: room for many more (the sphere opens next unit). Film today (504.9-512.2 s): void.",
+   "keepout": [
+    [
+     0.1,
+     0.1,
+     0.9,
+     0.99
+    ]
+   ],
+   "img": "p20.jpg"
+  }
+ ],
+ "beats": {
+  "B066": {
+   "t0": 433.37,
+   "t1": 439.37,
+   "text": "At the tip of the house arrow, we have a local map again. Just like the boats, homes spread out by floor area and age.",
+   "status": "built",
+   "audio_owed": true,
+   "proposed": "Keep one continuous camera from B065's fly-in so the map opens out of the house tip (no cut).",
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §14; unit-06 B065 NEW VISUAL",
+   "proposed_slot": [
+    433.12,
+    439.62
+   ],
+   "stg_win": [
+    433.118249,
+    439.789749
+   ],
+   "win": [
+    433.12,
+    439.62
+   ]
+  },
+  "B067": {
+   "t0": 439.87,
+   "t1": 444.87,
+   "text": "A timber cabin and a stone cottage land close together. Same size, same age. What would tell them apart?",
+   "status": "new visual",
+   "audio_owed": true,
+   "proposed": "Glow the two rays on \"close together\" and pop the '?' on \"apart\", exactly mirroring the houseboat/cutter pair (B042-B043).",
+   "proposed_src": "TRANSCRIPT_LOCKED.md visual note B067; context/B042.md",
+   "proposed_slot": [
+    439.62,
+    445.12
+   ],
+   "stg_win": [
+    439.789749,
+    444.964353
+   ],
+   "win": [
+    439.62,
+    445.12
+   ]
+  },
+  "B068": {
+   "t0": 445.37,
+   "t1": 450.17,
+   "text": "Give each home a third number: what it's built from. Wood, brick, or stone changes its price and how long it lasts.",
+   "status": "new visual",
+   "audio_owed": true,
+   "proposed": "Third axis rises on \"third number\"; the map tilts while it rises (one smooth move, like the speed rise at B038).",
+   "proposed_src": "TRANSCRIPT_LOCKED.md B068; assets-intake/computer/home_space.py local_geometry",
+   "proposed_slot": [
+    445.12,
+    450.42
+   ],
+   "stg_win": [
+    444.964353,
+    448.712624
+   ],
+   "win": [
+    445.12,
+    450.42
+   ]
+  },
+  "B068.1": {
+   "t0": 450.67,
+   "t1": 456.07,
+   "text": "Now the cabin and the cottage pull apart. And homes built from the same material start to point together.",
+   "status": "new visual",
+   "audio_owed": true,
+   "proposed": "Homes lift/drop to their tier on \"pull apart\"; same-material arrows tighten into three bundles on \"point together\".",
+   "proposed_src": "Hadi 00:42 (split and regroup); assets-intake/computer/home_space.py",
+   "proposed_slot": [
+    450.42,
+    456.32
+   ],
+   "stg_win": null,
+   "win": [
+    450.42,
+    456.32
+   ]
+  },
+  "B071": {
+   "t0": 456.57,
+   "t1": 461.77,
+   "text": "Pulling back from the house local space, the arrows draw together into the shared direction for house.",
+   "status": "new visual",
+   "audio_owed": true,
+   "proposed": "One pull-back: the 13 shafts converge as the camera retreats, ending on our B064 framing (shared with B072).",
+   "proposed_src": "TRANSCRIPT_LOCKED.md B071; HADI_WALKTHROUGH_20261211-1352.md §14",
+   "proposed_slot": [
+    456.32,
+    462.02
+   ],
+   "stg_win": [
+    448.712624,
+    454.691667
+   ],
+   "win": [
+    456.32,
+    462.02
+   ]
+  },
+  "B076": {
+   "t0": 462.27,
+   "t1": 469.27,
+   "text": "But the differences we saw up close don't vanish. Each material leaves a small step of its own: a direction for wood, for brick, for stone.",
+   "status": "new visual",
+   "audio_owed": true,
+   "proposed": "Material steps copy back to the origin exactly as the B063 step copy did (same slide, same timing): the viewer recognises the move.",
+   "proposed_src": "TRANSCRIPT_LOCKED.md B076 visual note; unit-06 B063 NEW VISUAL",
+   "proposed_slot": [
+    462.02,
+    469.52
+   ],
+   "stg_win": [
+    485.308719,
+    492.027719
+   ],
+   "win": [
+    462.02,
+    469.52
+   ]
+  },
+  "B073": {
+   "t0": 469.77,
+   "t1": 476.57,
+   "text": "The boat map left steps too. The houseboat's step pointed toward house. The cutter's points toward patrol, and the others toward sport and transport.",
+   "status": "borrowed (B064)",
+   "audio_owed": true,
+   "proposed": "Stay at the origin framing; the purpose steps draw on their words (house, patrol, sport, transport) without zooming into the boat map.",
+   "proposed_src": "Hadi 00:21 flip; assets-intake/computer/purpose_return.py",
+   "proposed_slot": [
+    469.52,
+    476.82
+   ],
+   "stg_win": [
+    462.426854,
+    469.184354
+   ],
+   "win": [
+    469.52,
+    476.82
+   ]
+  },
+  "B075.1": {
+   "t0": 477.07,
+   "t1": 480.67,
+   "text": "So inside one category, smaller directions sort things into kinds.",
+   "status": "new visual",
+   "audio_owed": true,
+   "proposed": "Halos pulse once per group on \"kinds\"; nothing else moves.",
+   "proposed_src": "assets-intake/computer/purpose_return.py groups",
+   "proposed_slot": [
+    476.82,
+    480.92
+   ],
+   "stg_win": [
+    479.776219,
+    485.308719
+   ],
+   "win": [
+    476.82,
+    480.92
+   ]
+  },
+  "B072": {
+   "t0": 481.17,
+   "t1": 483.77,
+   "text": "From here, boats and houses trace back to one origin.",
+   "status": "new visual",
+   "audio_owed": true,
+   "proposed": "Both traces run back to the origin together and it flashes once on \"one origin\".",
+   "proposed_src": "TRANSCRIPT_LOCKED.md B072",
+   "proposed_slot": [
+    480.92,
+    484.02
+   ],
+   "stg_win": [
+    454.691667,
+    462.426854
+   ],
+   "win": [
+    480.92,
+    484.02
+   ]
+  },
+  "B078": {
+   "t0": 484.27,
+   "t1": 487.27,
+   "text": "Size, age, and speed join them, each with a direction of its own.",
+   "status": "new visual",
+   "audio_owed": true,
+   "proposed": "Size / age / speed fly in from the homes and boats maps they came from (callback), then settle in the star.",
+   "proposed_src": "HADI_ARC_20261211-1635.md ARC-9",
+   "proposed_slot": [
+    484.02,
+    487.52
+   ],
+   "stg_win": [
+    498.617719,
+    504.887719
+   ],
+   "win": [
+    484.02,
+    487.52
+   ]
+  },
+  "B081": {
+   "t0": 487.77,
+   "t1": 494.57,
+   "text": "Now the directions regroup. Wood and stone come from nature. Boats, houses, and bricks are things people make. Size, age, and speed are how we describe them.",
+   "status": "new visual",
+   "audio_owed": true,
+   "proposed": "Family words write on in narration order; arrows swing (not jump) into their families with dashed ghosts.",
+   "proposed_src": "TRANSCRIPT_LOCKED.md B081; ChatGPT family lines (vA5)",
+   "proposed_slot": [
+    487.52,
+    494.82
+   ],
+   "stg_win": [
+    525.102719,
+    530.870552
+   ],
+   "win": [
+    487.52,
+    494.82
+   ]
+  },
+  "B082": {
+   "t0": 495.07,
+   "t1": 497.87,
+   "text": "Patrol, sport, and transport gather too. They're things people do.",
+   "status": "new visual",
+   "audio_owed": true,
+   "proposed": "Patrol / sport / transport gather last; brief hold on all four families.",
+   "proposed_src": "TRANSCRIPT_LOCKED.md B082",
+   "proposed_slot": [
+    494.82,
+    498.12
+   ],
+   "stg_win": [
+    530.870552,
+    536.494386
+   ],
+   "win": [
+    494.82,
+    498.12
+   ]
+  },
+  "B079": {
+   "t0": 498.37,
+   "t1": 502.37,
+   "text": "Together, these directions make our concept space. And there's room for many more.",
+   "status": "new visual",
+   "audio_owed": true,
+   "proposed": "Family words fade; ghost arrows fade in between the 13 on \"room for many more\" (sets up Unit 8's sphere without showing it).",
+   "proposed_src": "Hadi 00:49 (keep \"room for many more\"); unit-08/UNIT8_UNDERSTANDING.md",
+   "proposed_slot": [
+    498.12,
+    502.62
+   ],
+   "stg_win": [
+    504.887719,
+    512.217719
+   ],
+   "win": [
+    498.12,
+    502.62
+   ]
+  }
+ }
+}

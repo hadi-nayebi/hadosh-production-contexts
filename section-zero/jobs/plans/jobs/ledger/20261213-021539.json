@@ -1,0 +1,119 @@
+[
+ {
+  "job_id": "CTX-W-B029",
+  "author": "ravi",
+  "files": [
+   "context/B029.md",
+   "context/reports/CTX-W-B029.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B029.md": [
+    20476,
+    22980
+   ],
+   "CTX-W-B029.md": [
+    0,
+    1025
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B029 ChatGPT workspace PROPOSED rows + gap",
+  "enqueued_at": 1797145985.7095783
+ },
+ {
+  "job_id": "CTX-H-B001",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/reports/CTX-H-B001.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B001.md": [
+    38426,
+    40253
+   ],
+   "CTX-H-B001.md": [
+    0,
+    1179
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B001 HADI: 3 dated verbatim Hadi quotes + checked-absence + 1 non-blocking GAPS line",
+  "enqueued_at": 1797146063.3081644
+ },
+ {
+  "job_id": "CTX-H-B018",
+  "author": "ravi",
+  "files": [
+   "context/B018.md",
+   "context/reports/CTX-H-B018.md",
+   "jobs/ctx/0142.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B018.md": [
+    32847,
+    34420
+   ],
+   "CTX-H-B018.md": [
+    0,
+    662
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B018 HADI locked line + checked-absence + gap",
+  "enqueued_at": 1797146071.9215364
+ },
+ {
+  "job_id": "SYNC-MERGE-0215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0141.md",
+   "jobs/ctx/10555.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0215",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/PROMPTS.md",
+   "context/units/unit-04/desc_v4.json",
+   "context/units/unit-07/desc_v1.json",
+   "context/units/unit-08/TRANSCRIPT_v10.md"
+  ],
+  "lines_added": 903,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    26155,
+    27140
+   ],
+   "TRANSCRIPT_v10.md": [
+    0,
+    6374
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
