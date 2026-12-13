@@ -27,3 +27,6 @@ Language colour key (kept constant across panels): English = warm white-gold, Sp
 - N02: travelling arrow came out as a big flat filled cartoon arrow (breaks the thin glowing arrow style) → edit below.
 ## Round 2 (written before the call)
 - N02b (resume N02): "Change only the big flat yellow arrow on the beam: replace it with a thin glowing bright yellow arrow (thin shaft, small arrowhead, same style as the other thin arrows) lying along the beam and pointing down toward the big glowing origin, with a tiny pale-teal wireframe boat just above its tip; keep the beam, the origin, the dotted trail and everything else exactly as it is."
+### Round-1 lettering check (panels_u09.py): P9 found no balloon spot with ≥6 px clearance (beams fill the whole frame); P10/P11 same layout risk.
+## Round 3 (written before the calls) — same descriptions, composition constraint added: C = " Composition: keep everything in the lower two thirds of the frame and smaller, the whole top third of the frame is empty dark void with nothing in it."
+- N09b = N09 text + C + S2; N10b = N10 text + C + S2; N11b = N11 text + C + S2.

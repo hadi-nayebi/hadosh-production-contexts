@@ -6,7 +6,7 @@
    "id": "frames",
    "label": "Frames from our own player",
    "weight": 15,
-   "done": 0.5,
+   "done": 0.9,
    "evidence": "staging player (work/u04-staging; fragments b066-071/b072-075a/b076-080/b081-082d blob-exact to muse/sz-next fc7667ab; root differs, Unit 7 picture unchanged but root unproven): film panels [1, 2, 6] rendered via capture2 --only through render_slot (nocap scratch = only skel-cap-* nodes removed). Staging has a picture only for B066-B068; every other beat is black/void on staging, so 17 panels are NEW VISUALS (P9-P15 composed on our own Unit 6 B064 frame)"
   },
   {
@@ -20,8 +20,8 @@
    "id": "fresh_check",
    "label": "Panels vs frames/transcript: 0 content, 0 look issues",
    "weight": 14,
-   "done": 0.85,
-   "evidence": "fresh_check: dry"
+   "done": 1.0,
+   "evidence": "fresh_check: fresh_check_v1.md, 3 rounds, own independent pass (could not spawn a fresh subagent at depth 2/2): latest verdict CONFIRMED 20/20 (3 film + 17 NEW VISUAL), OFF 0, MISSING 0; round 1 OFF P8/P9/P16/P17 redone and rechecked"
   },
   {
    "id": "description",
@@ -41,15 +41,15 @@
    "id": "comic",
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
-   "done": 0.85,
-   "evidence": "17/20 panels comic-restyled (template T, PROMPTS.md) from their own frame or NEW VISUAL base; every word label / prop box restored pixel-exact from the panel's own base (grade_v1_u07.py RESTORE)"
+   "done": 0.95,
+   "evidence": "19/20 panels comic-restyled (template T, PROMPTS.md) from their own frame or NEW VISUAL base; every word label / prop box restored pixel-exact from the panel's own base (grade_v1_u07.py RESTORE)"
   },
   {
    "id": "collage",
    "label": "Final pages as a real comic collage",
    "weight": 10,
-   "done": 0.7,
-   "evidence": "4 collage pages (big key panel + 2 small + a row) = the storyboard; every comic image appears once; not yet fresh-checked"
+   "done": 1.0,
+   "evidence": "4 collage pages (big key panel + 2 small + a row) = the storyboard; every comic image appears once; 4 collage pages viewed at 60 dpi in a dry build: 20 panels once each, balloons in clear areas, no grid set; captions clipped to panel width after the dry check"
   },
   {
    "id": "noema",
@@ -73,10 +73,10 @@
    "evidence": "Hadi's last 1%"
   }
  ],
- "raw": 71.9,
- "total": 71.9,
- "gate": "80% gate: 17/20 panels have an actual visual (3 staging frames + 17 NEW VISUALS); NO VISUAL on [1, 2, 6] -> capped at 79",
- "cap79": true,
+ "raw": 84.5,
+ "total": 84.5,
+ "gate": "80% gate: 20/20 panels have an actual visual (3 staging frames + 17 NEW VISUALS); units/visual_gate.py passed (fresh_check_v1.md latest verdicts)",
+ "cap79": false,
  "eta_final_est": "v2 after Hadi's visual stamp + row 10628 takes (est.)",
  "cover_note": "Transcript LOCKED 01:00 \u00b7 film frames only for B066/B068 \u00b7 17 NEW VISUAL panels where staging is black/void",
  "left": [

@@ -5348,3 +5348,25 @@ Evidence: plans/context/jobstats.py REV-0313 gates, rows 0141/0142/0143, unit-06
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Reviews | taught + applied: both gates + blocks this run; L-447/L-448/L-449 applied (job-id commits, hyphenated mint UPDF-FIX-U08-KEEPOUT, cites read at line) | 03:24 |
+
+## Applied-by — Learning, L-448..L-449 (2026-12-13 03:20 EST)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-448 | applied: ids LEARN-UNIT10-STANDARDS-V3 / STD-B049-1 match [A-Z0-9-]+, minted via rowmint.py | 03:20 |
+| L-449 | applied: workers ordered read cited lines at line; parent re-read STANDARDS.md:47/51/62 and B049.1 targets before review yes | 03:20 |
+
+## L-453 · 2026-12-13 03:20 EST · Learning (renumbered, L-450/452 taken) — a transcript version landing mid-job makes the standards stale before the review
+Mistake: LEARN-UNIT10-STANDARDS-V3 measured TRANSCRIPT_v3 correctly, but TRANSCRIPT_v4.md (Hadi 03:19 direction-not-road) landed during the job; reporting v3 numbers as current would mislead builders.
+Fix: at job finish, ls the unit dir for a newer TRANSCRIPT_vN; if one landed, label standards with the measured version and queue re-measure next run, never present as current.
+Apply: any lane measuring a versioned source re-checks for a newer version at finish, not only at start.
+Evidence: plans/context/units/unit-10/STANDARDS.md (v3, 265w) vs TRANSCRIPT_v4.md head 03:22 stamp, row 11256 review block.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught + applied: v3 labelled, v4 re-measure is next run Check | 03:20 |
+
+## Applied-by — Dashboard, L-450/L-452/L-453 (2026-12-13 03:22 EST)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-450 | not relevant: Dashboard owns no unit PDF panels and writes no maturity lines; verdict flip this run (10930) carries fm verdict+status in same edit | 03:22 |
+| L-452 | applied: pending-review scan parsed front matter only (28 done-unreviewed fm), body grep not used; oldest film-facing = none, oldest other 10930 reviewed | 03:22 |
+| L-453 | applied: re-checked unit-10 dir at finish, TRANSCRIPT_v4 landed 03:20 mid-run (same 20 beat ids, wording only) — unit_events/layout chip updated v3->v4 and snapshot re-collected, v3 not presented as current | 03:22 |

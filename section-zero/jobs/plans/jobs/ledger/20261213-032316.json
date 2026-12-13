@@ -1,0 +1,197 @@
+[
+ {
+  "job_id": "CTXREV-0243-1213",
+  "author": "ravi",
+  "files": [
+   "context/B019.md",
+   "context/B028.md",
+   "context/B034.md",
+   "context/B035.md",
+   "context/B059.1.md",
+   "context/B068.1.md",
+   "context/B082.2.md",
+   "context/B082.4.md",
+   "context/reports/REVIEW-CTX-W-B027.md",
+   "context/reports/REVIEW-CTX-W-B028.md",
+   "context/reports/REVIEW-CTX-W-B029.md",
+   "context/reports/REVIEW-CTX-W-B034.md",
+   "context/reports/REVIEW-CTX-W-B035.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/11061.md",
+   "jobs/ctx/11078.md",
+   "jobs/ctx/11095.md",
+   "jobs/ctx/11112.md"
+  ],
+  "lines_added": 181,
+  "lines_removed": 38,
+  "beat_bytes": {
+   "B019.md": [
+    40224,
+    40224
+   ],
+   "B028.md": [
+    30505,
+    30944
+   ],
+   "B034.md": [
+    34556,
+    34576
+   ],
+   "B035.md": [
+    38753,
+    42098
+   ],
+   "B059.1.md": [
+    10068,
+    11678
+   ],
+   "B068.1.md": [
+    11347,
+    12552
+   ],
+   "B082.2.md": [
+    99633,
+    99954
+   ],
+   "B082.4.md": [
+    113039,
+    113666
+   ],
+   "REVIEW-CTX-W-B027.md": [
+    0,
+    665
+   ],
+   "REVIEW-CTX-W-B028.md": [
+    0,
+    603
+   ],
+   "REVIEW-CTX-W-B029.md": [
+    0,
+    724
+   ],
+   "REVIEW-CTX-W-B034.md": [
+    0,
+    628
+   ],
+   "REVIEW-CTX-W-B035.md": [
+    0,
+    649
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "unit08 anchor 15/15, gaps verified, reviews x5, rowmint id gate L-448",
+  "enqueued_at": 1797148631.5433946
+ },
+ {
+  "job_id": "CTX-H-B019",
+  "author": "ravi",
+  "files": [
+   "context/B019.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "REV-0313 review/gate",
+  "enqueued_at": 1797149928.7573729
+ },
+ {
+  "job_id": "LEARN-UNIT10-STANDARDS-V3",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-10/STANDARDS.md",
+   "jobs/ctx/11256.md"
+  ],
+  "lines_added": 187,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "STANDARDS.md": [
+    0,
+    10917
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit 10 v3 standards: 265w/~371syl, budget ~108s at silent floors, CPS>20 on 10/18, B091 3 sentences, label/reveal flags; ATOM candidates named not minted",
+  "enqueued_at": 1797149991.6620746
+ },
+ {
+  "job_id": "CTX-C-B035",
+  "author": "ravi",
+  "files": [
+   "context/B035.md",
+   "context/reports/CTX-C-B035.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTX-C-B035.md": [
+    0,
+    1554
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: --help"
+  ],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "EVENTS 7 rows slide right-then-up + 1 OPEN gap, grep pass 0->8",
+  "enqueued_at": 1797150090.9664278
+ },
+ {
+  "job_id": "SYNC-MERGE-0323",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10930.md",
+   "jobs/ctx/11266.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0323",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/desc_v3.json",
+   "context/units/unit-07/consolidation_v1.json",
+   "context/units/unit-07/make_consol_v1.py",
+   "context/units/unit-09/PROMPTS.md",
+   "context/units/unit-09/comic_v1/media-generation-u09-n09b-v1-1797149943.json",
+   "context/units/unit-09/comic_v1/media-generation-u09-n10b-v1-1797149940.json",
+   "context/units/unit-09/comic_v1/media-generation-u09-n11b-v1-1797149940.json",
+   "context/units/unit-09/desc_check_0313.md",
+   "context/units/unit-10/TRANSCRIPT_v4.md"
+  ],
+  "lines_added": 105,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    8242,
+    8720
+   ],
+   "desc_check_0313.md": [
+    0,
+    2964
+   ],
+   "TRANSCRIPT_v4.md": [
+    0,
+    3677
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

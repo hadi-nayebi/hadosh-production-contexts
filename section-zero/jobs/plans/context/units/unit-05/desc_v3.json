@@ -56,6 +56,12 @@
      0,
      1,
      1
+    ],
+    [
+     0.17,
+     0.425,
+     0.75,
+     0.475
     ]
    ],
    "img": "p01.jpg",
@@ -64,7 +70,7 @@
    "words": 12,
    "visual": "new",
    "sens_thr": 40,
-   "keepout_note": "v3 hinge r2 (fresh_check_v4: test boxes 3 px from the inner screen bezel): balloons confined to the screen interior with ≥8 px margin from the bezel; dot + knobs kept clear",
+   "keepout_note": "v3 hinge r2 (fresh_check_v4: test boxes 3 px from the inner screen bezel): balloons confined to the screen interior with ≥8 px margin from the bezel; dot + knobs kept clear; r3 (fresh_check_v5): band 0.425–0.475 kept empty so the drawn cloud scallops of balloon 1 and 2 never meet",
    "free_order": false,
    "source_comic": "media-generation-u05-p01-hinge-v3-0-c1c35e74-a9d9-4144-901b-0f8b4fa25a89.webp",
    "proposed": "Build the cut's push-in in JSON: continue Unit 4's table move into the computer screen, the screen's dot becomes the dark void Unit 5 opens in.",

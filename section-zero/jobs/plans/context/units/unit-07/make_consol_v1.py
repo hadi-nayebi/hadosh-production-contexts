@@ -11,6 +11,10 @@ P = json.load(open(os.path.join(H, 'panels_v1.json'))); S = json.load(open(os.pa
 NEWV = json.load(open(os.path.join(H, 'newvis_panels_v1.json')))
 visual = [p['panel'] for p in P if os.path.exists(os.path.join(H, 'panels_v1', f"p{p['panel']:02d}.jpg"))]
 no_visual = [p['panel'] for p in P if p['panel'] not in visual]
+# executable 80% gate (units/visual_gate.py): visual tag + not empty + one-copy + latest fresh verdict
+sys.path.insert(0, os.path.dirname(H)); from visual_gate import gate as vgate
+_ok, _rep = vgate([dict(panel=p['panel'], img=f"p{p['panel']:02d}.jpg", visual='new' if p['panel'] in NEWV else 'frame') for p in P if p['panel'] in visual], os.path.join(H, 'panels_v1'), fresh=os.path.join(H, 'fresh_check_v1.md'))
+no_visual = sorted(set(no_visual) | {n for n, _ in _rep['fails']})
 gen = [n for n in visual if S.get(str(n), 'code') != 'code']
 comic_done = round(len(gen) / len(P), 2)
 film = [p['panel'] for p in P if p['panel'] not in NEWV]
@@ -30,7 +34,7 @@ items = [
  dict(id='approval', label='Hadi approval', weight=1, done=0.0, evidence="Hadi's last 1%"),
 ]
 raw = sum(i['weight'] * i['done'] for i in items)
-gate = f'80% gate: {len(visual)}/{len(P)} panels have an actual visual ({len(film)} staging frames + {len(NEWV)} NEW VISUALS)' + (f'; NO VISUAL on {no_visual} -> capped at 79' if no_visual else '; gate passed')
+gate = f'80% gate: {len(visual)}/{len(P)} panels have an actual visual ({len(film)} staging frames + {len(NEWV)} NEW VISUALS)' + (f'; NO VISUAL on {no_visual} -> capped at 79' if no_visual else '; units/visual_gate.py passed (fresh_check_v1.md latest verdicts)')
 total = round(min(raw, 79.0) if no_visual else raw, 1)
 C = dict(unit='unit-07', version='v1', items=items, raw=round(raw, 1), total=total, gate=gate, cap79=bool(no_visual),
  eta_final_est="v2 after Hadi's visual stamp + row 10628 takes (est.)",
