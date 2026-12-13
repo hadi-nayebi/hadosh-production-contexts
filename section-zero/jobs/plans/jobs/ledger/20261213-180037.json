@@ -1,0 +1,46 @@
+[
+ {
+  "job_id": "ORDER-GATE-1732",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/23270.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Hadi 17:31 order of operations gate (L-627)",
+  "enqueued_at": 1797201544.7986343
+ },
+ {
+  "job_id": "SWEEP-1800",
+  "author": "ravi",
+  "files": [
+   "context/JSON_COMPARTMENTS.md",
+   "context/units/unit-04/fresh_check_v9.md",
+   "context/units/unit-04/fresh_status.json",
+   "hq/FAMILY_LAYERS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 199,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "JSON_COMPARTMENTS.md": [
+    14058,
+    16057
+   ],
+   "fresh_check_v9.md": [
+    0,
+    7844
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

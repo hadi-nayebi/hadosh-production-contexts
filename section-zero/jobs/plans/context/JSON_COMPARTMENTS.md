@@ -77,6 +77,40 @@ until that unit is migrated. All 15 units are src_complete at landing. The legac
 composition predates this and is counted as INFO, not errored; new layers inside beats/units must
 carry `src` from their first commit.
 
+## Source links (NS-SOURCE-LINK)
+
+Learning, 2026-12-13 17:52 EST, row 22783. Implemented form (migration tree
+`work/compartments/wt`, measured this run) is a single string `src`, not the
+`src.line/src.panel/src.row` object the row proposed:
+
+```json
+{"id": "B049", "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B049"}
+{"id": "x", "time": [0, 1.0], "src": "unit-05 PDF v3 panel 12"}
+```
+
+- Beat compartment: `src` = `<unit transcript path>#<beat id>` (units 1-3:
+  `transcript-beats.md#<beat>`, units 4-14: `TRANSCRIPT_LOCKED.md#<beat>`).
+- Visual layer node: `src` = PDF panel / context row / beat-file line, free text.
+- Validator rule (`tools/validate_compartments.py`): beat or layer without
+  `src` in a `src_complete` unit = ERROR, elsewhere WARN with count; legacy
+  picture composition counted INFO. All 15 units `src_complete` at landing.
+- Planted bad cases (`tools/test_compartments.py`): `NS beat src removed`,
+  `NS layer src missing`. Re-run by hand this run on a hardlink copy:
+  baseline 0 errors/0 warnings → planting both gave exactly 2 ERRORs
+  (`beat B050: no src`, `beat B049 /x: layer has no src`).
+- Coverage vs NORTHSTAR-GAP baseline (0/195 beats line-linked, 0/98 layers
+  panel-linked): beats now **195/195** carry `src`; new-form visual nodes
+  **0** exist yet (legacy composition still carries the picture), so layer
+  coverage is unproven in the film, only planted-case proven.
+- Gap the migration worker must close (HQ note this run): the validator
+  checks `src` **presence only** — a typo'd path, a panel that does not
+  exist, or `#B999` all pass; and the anchor is the beat id, not a transcript
+  line id, so two beats sharing one locked line are indistinguishable.
+  Presence is not traceability: resolve `src` (file exists, anchor/panel/row
+  exists) in the validator before calling North-Star (a) done. Also
+  `test_compartments.py` does not put `system/capture` on `sys.path`, so a
+  bare run dies on `import scene_include` before any case runs.
+
 ## Music
 
 Anchors and generated edits anchor to beats, never seconds:

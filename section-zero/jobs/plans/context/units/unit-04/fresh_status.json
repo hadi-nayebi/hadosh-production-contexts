@@ -1,5 +1,6 @@
 {
  "done": 0.722,
- "evidence": "CARRY-OVER until Ravi's fresh check of v6: 13/18 panels unchanged since fresh_check_v6/v7/v8 (CONFIRMED, balloons clear); the 5 panels with re-placed split balloons (P12, P13, P14, P16, P17) are unchecked. Ravi: check those 5 (reading order left-to-right / top-to-bottom, clearance), set done 1.0 with the check file, re-run the build.",
- "file": "fresh_check_v8.md"
+ "evidence": "fresh_check_v9.md: 13/18 CONFIRMED, OFF P12/P13/P14/P16/P17 (balloons cover or touch the drawn content their line is about; root cause build_pdf_u04_v6.py line 142 COMIC['new'] assignment swallowed by a comment), independent fresh worker 2026-12-13",
+ "file": "fresh_check_v9.md",
+ "off": ["P12", "P13", "P14", "P16", "P17"]
 }

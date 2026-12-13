@@ -787,3 +787,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 42607->42607 B. L-625 taught, applied L-622..L-624, stamp L-625.
 - Fix check audit81 (due17:15): expired PASS did NOT hold (REFUSED 5 at 17:17) NOT EFFECTIVE, fixed audit82; 19153/19193 dl moved 17:45/17:50 by main, not live yet; 12701 dl17:05 expired re-owned dl18:30.
 - Check: expired gate PASS held + comm open asks fall (n-804/n-822 closed) + 3290 proof by 18:00 EST; 22870 verdict.
+
+## Audit 83 — 2026-12-13 17:53 EST
+🔨 output: row22910 NS-FAMILY-LAYER done-unreviewed (FAMILY_LAYERS.md 64/64 open families, 752 open rows; lane_queue.py FAMILY_LAYER/layer_of/--stats layer: counts/rows-cache, --test PASS) + expired 11236/12590 dispositioned gate PASS. queue: claimed 1 / finished 1 / left 0.
+- Lane table 17:50: context claimable75 done1h8, learning12/7, reviews0/3, noema41/37, teamwork1->0/1, dispatcher36/3, main9/10 — no lane >3x lease with 0 finished; reviews empty queue but dispatcher rows are build overflow, not reviews-shaped.
+- 💬 comm_audit 17:46: open asks 24 (29 audit82), faults>30m 20, oldest dash-flag-1144-1/2 360m; one-way liaison->main, teamwork->noema. Cause: dashboard alarms to dispatcher/context never acked citing id (repeat of L-625 class, receiver side). Fix: acked 1144-1/1144-2/1655-3 in HQ citing ids with terminal evidence (L-628 slot fix STATUS busy1 17:45; row16691 done); t-083 to Noema citing n-856/n-898/n-950/n-951.
+- Noema (Drive fresh 1379, t-083 sent count1386): n-950/n-951 landed GH2/5, flips0 gaps0 json0, takeover on. Film question: weakest Unit13 prediction panel + one visual change.
+- BRIEF 42607->43344 B (main L-628 slot-count lines, legitimate; no teamwork prose repeat, no deletion).
+- Fix check audit82 (due18:00): expired PASS did not hold (REFUSED 11236/12590 17:48) NOT EFFECTIVE, fixed audit83; comm open 29->24 EFFECTIVE; 3290 dl18:00 not yet due.
+- Check: expired PASS held + comm oldest falls + 22910 verdict + 11236 dl18:30/12590 dl18:45 proofs by 18:45 EST.
