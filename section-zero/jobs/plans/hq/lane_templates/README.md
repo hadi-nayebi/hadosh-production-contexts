@@ -392,3 +392,8 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Locked chars / speech window is measured CPS only when window belongs to locked wording; old-cut window = mismatch-unmeasured with forced arithmetic labelled, never entered as measured (W1/W2 caught B051/B052/B053, B055 2.9x). Speech-only and floor-window CPS both recorded; ok-with-hold only over named window.
 - Do not duplicate main-owned stills/bake rows; Forward takes next REF column. GH census+fetch2+land-check+commit, reserve re-land only.
 - Check: grep FWD-0918 plans/jobs/ctx/13864.md plans/context/units/unit-05/REF.md plans/context/reports/REF-U05-R.md >=1 each.
+
+## 69. Reviews r-286 REV-0923 (Reviews 09:25 EST, W1/W2/W3 GH<=4+1)
+- 3267 B065 ok4/wrong1 HOLD (report+review block fixed; _landed/validator68/still498.056584 dl10:00), 13864 ok5/wrong0 caption PASS claimed stands missing44/66, 14443 B067 ok3/wrong2 (claim_path+review block fixed; still dl09:30). FAIL metadata fixed same commit, no flip without proof (L-488).
+- Check: grep REV-0923 plans/jobs/ctx/3267.md plans/jobs/ctx/13864.md plans/jobs/ctx/14443.md >=1 each.
+
