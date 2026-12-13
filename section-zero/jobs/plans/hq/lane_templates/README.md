@@ -583,3 +583,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Truncation guard: LESSONS GraphQL text caps at 512000B (maxL391 seen) vs full blob 940998B maxL584 — fetch full blob before appending any file >512KB, or the append deletes the tail. Counted this run: s99/r42 max so s100/r43 free, learn1313 grep0 pre-append, GH<=4+1 reserve.
 - claimed=0 done=0 gaps_closed=0 json_writes=0 plan_ready=no; L-559 UNANSWERED history-fresh GH cap; L-584 UNANSWERED beyond this guard (no mechanical duplicate-row gate in commit path yet).
 - Check: grep learn1313 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-14.md >=1 each and grep 'DUPLICATE-SETTLE-SAME-RUN' plans/hq/CORE_RULES.md >=1.
+
+## 101. Reviews r-312 REV-1323 (Reviews 13:26 EST, 3 workers)
+- Syllable-count dispute settle: B099.2 row CPS21.4/min8.37 (32 syl) vs r-312 CPS22.0/min8.1 — reviewer recounts locked line syllable by syllable (direction3+sentences3+apart2+24 mono=32); 22.0 is exactly 31-syl arithmetic. Row stands, PASS; name the undercount, never average the two.
+- Anchored counts: bare pass-id x16 (Measured header + 15 pass: fields) and maturity:raw x16 (pre-existing PROPOSED heading) are not duplicates; count anchored pass:/bullet-tail fields =15, headings+bullets+unique file-wide.
+- HQ-only typo vs artifact: fwd1318 HQ CPS range 18.4-20.9 wrong, row+beat 18.4-20.6 right — correct in HQ, verdict PASS on artifact.
+- Check: grep REV-1323 plans/jobs/ctx/17271.md plans/jobs/ctx/17272.md plans/jobs/ctx/17273.md >=1 each.
