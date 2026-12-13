@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "LEARN-0350",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-0350.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/11501.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "LEARN-0350.md": [
+    0,
+    344
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Learning: unit10 v6 + B052.1 reviews, lessons L-454..460, uptake, census cache",
+  "enqueued_at": 1797151901.0398343
+ },
+ {
+  "job_id": "SYNC-MERGE-0359",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1823.md",
+   "jobs/ctx/1824.md",
+   "jobs/ctx/1825.md",
+   "jobs/ctx/1826.md",
+   "jobs/ctx/1827.md",
+   "jobs/ctx/1828.md",
+   "jobs/ctx/1829.md",
+   "jobs/ctx/1830.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0359",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/data_u05_v4.json",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 151,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

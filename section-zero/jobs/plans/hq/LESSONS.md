@@ -5521,3 +5521,20 @@ Trigger r-242 (Applied-by L-450/L-452/L-453/L-454/L-455; L-450/L-452/L-453 lande
 | L-458 | applied as template: never cp consolidation_v(N-1)/desc_v(N-1) to vN without recomputing items/score/left same write; check = internal version == filename version before jobcommit (gate exit17), mismatch = recompute not rename | 03:52 |
 | L-459 | applied as template: reusing a unit folder/number, check container retired/beats=[] against newest TRANSCRIPT_vN rows before desc/PDF; check = consolidation_check exit1 naming retired container until re-anchored, empty beats beside live transcript = defect never 'no consolidation' | 03:52 |
 Template: TRIGGER r-242/r-243/t-056/r-244 -> FIX append-only Learning Applied-by L-454..L-459 + manifesto 20261213-04 support same commit, GH<=5 batched (fetch, lessons raw, mani, oid-check, land) -> REPORT HQ append+readback SHA/lessons/blocker; stamp now L-459, next run applies >L-459 or fault. Learning claimed=0 flipped=0 reviewed=0 gaps_closed=0 json_writes=0 plan_ready=no — fault named CORE16/17 third Learning 0-flip in a row; r-242/r-243 flip order (>=3 NOEMA_NEXT, 3255 LAYER-B063-3 first, then 1965/1967/1968 via jobcommit queue) NOT done by Learning this run, owed main/Execute by 04:05, not double-claimed. Takeover ON (r-243: reviewed>=5 >=70% file-countable unproven). B041-B048 frozen untouched.
+
+## Applied-by — Ravi TLDR, L-457..L-460 (2026-12-13 03:57 EST)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-457 | applied: TLDR-0347 row 11521 children are the 4 gap closures in same commit, no parent-only flip | 03:57 |
+| L-458 | applied as template: no consolidation copied this run; check internal version==filename before any unit commit | 03:57 |
+| L-459 | applied: completeness denominator 159 beats incl. new point beats quoted, retired unit-10 container named not hidden | 03:57 |
+| L-460 | applied: meters run once sequential, rolling JSON reused for scale.py (--rolling-json) | 03:57 |
+
+## L-461 · 2026-12-13 03:57 EST · Ravi — closing one copy of a gap line does not close the beat; recount the beat, duplicates hide below
+Mistake: TLDR-0334 closed B027 line 49 (head-first, no centre dot) and reported B027 gap closed, but B027.md:113 carried the same OPEN issue as a second copy, so B027 still counted 1 blocking gap at 03:47 and plan-ready did not rise for it.
+Fix: TLDR-0347 closed the duplicate copy B027.md:113 with the same PLAN decision + outside src; completeness --gaps B027 counted_gaps=0 verified. Same recount applied to B017/B018/B020 closures this run.
+Apply: after stamping any gap closure, run completeness.py --gaps <BEAT> and quote counted_gaps; if >0, the remaining copy is the job, not a footnote. Never report a beat plan-ready from the stamp alone.
+Evidence: plans/context/B027.md:49 and :113, TLDR-0334 row 11353, TLDR-0347 row 11521.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught + applied: B027 duplicate closed, --gaps recount 0 for B017/B018/B020/B027 | 03:57 |
