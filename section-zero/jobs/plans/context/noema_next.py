@@ -37,6 +37,8 @@ LAYER_ORDER = ['LAYER-space', 'LAYER-assets', 'LAYER-camera', 'LAYER-pulses']
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import beatids
 FROZEN = {f'B0{n}' for n in range(41, 49)}
+_GATE = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/dispatcher/JSON_COMPARTMENTS_GATE')
+JSON_GATE_ON = os.path.exists(_GATE) and open(_GATE).read().strip().lower().startswith('on')
 
 
 def _bnum(b):
@@ -110,7 +112,7 @@ def main():
         t = open(p, errors='replace').read(4000)
         if not t.startswith('---'): continue
         h = t.split('---', 2)[1]
-        rows.append({k: fm(h, k) for k in ('id', 'row', 'beat', 'family', 'stage', 'status', 'owner', 'tier', 'updated', 'target_file')} | {'p': p})
+        rows.append({k: fm(h, k) for k in ('id', 'row', 'beat', 'family', 'stage', 'status', 'owner', 'tier', 'updated', 'target_file', 'alloc')} | {'p': p})
     pend = collections.Counter(r['owner'] for r in rows if r['status'] == 'pending')
     owned = [r for r in rows if r['owner'] == 'noema']
     done_h = 0
@@ -128,7 +130,8 @@ def main():
         b = (r['beat'] or '').strip()
         tf = r.get('target_file') or ''
         fam = r.get('family') or ''
-        if fam.startswith('UPDF'): skipped['main-chat unit PDF'] += 1; return True      # main-chat PDF workers own these
+        if fam.startswith('UPDF') and r.get('alloc') != 'ALLOC-1600': skipped['main-chat unit PDF'] += 1; return True      # main-chat PDF workers own these; ALLOC-1600 (Hadi 16:00) gives Noema UPDF rows 21888/12750/13342
+        if JSON_GATE_ON and JSON_FAM.match(fam): skipped['JSON-COMPARTMENTS gate'] += 1; return True
         if fam == 'TX' and beatids.ID_FULL_RX.match(beatids.canon(b) or '') and int(beatids.canon(b)[1:4]) <= 65:
             skipped['locked transcript (ALT only)'] += 1; return True                     # Units 1-6 transcripts locked
         if b in FROZEN or (b[:4] in FROZEN and not b[4:5].isdigit()): skipped['frozen'] += 1; return True
@@ -143,7 +146,9 @@ def main():
     cand = [r for r in owned if r['status'] == 'pending' and not os.path.exists(r['p'] + '.claim') and not _dead(r)]
     cand.sort(key=lambda r: (r['family'] != 'GAPCLOSE', r['tier'] or 'T9', int(r['row'] or 0)))
     dry = '--dry-run' in sys.argv
-    res, act = reserve(rows, now, dry)
+    # ALLOC-1600 (Hadi 2026-12-13 16:00): no JSON-timing row is minted or reserved while the
+    # JSON-COMPARTMENTS gate is on (goal hidden_files/dispatcher/JSON_COMPARTMENTS_GATE).
+    res, act = (None, 'held: JSON-COMPARTMENTS gate on') if JSON_GATE_ON else reserve(rows, now, dry)
     if res:
         cand = [r for r in cand if r['p'] != res['p']]
     nxt = ([res] if res else []) + cand[:12 - (1 if res else 0)]
