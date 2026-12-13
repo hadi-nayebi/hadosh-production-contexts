@@ -19,6 +19,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b102-void",
+      "why": "LAYER-B102-1: dark computer void under the whole beat (fan-in-void stage) - plans/context/B102.md cut_picture (dark void, fan left-of-centre, cut t=686.5,693.5, checked) + plans/context/b101-105.style.md void + fan layout row; identical grade to b099-void so the B099->B102 seam is flat, no black frame, no double-darken."
+     },
+     {
       "layer": "skel-cap-b102",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -175,6 +179,44 @@
      1000000000.0
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
+   },
+   {
+    "id": "b102-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     750.732535,
+     759.622077
+    ],
+    "why": "LAYER-B102-1 (row 3589): computer void under B102 (wooden boat borrows from boat and wood directions; fan in dark void), replacing skeleton black with the settled inside-computer space. Node time = film - 2.133333 (root clock): root [750.732535, 759.622077] = film [752.865868, 761.75541] = B102 beat start to skel-cap-b102 card end (0.29248 s past B102 end 761.46293). Seam: starts exactly at B102 start, when skel-black-b102-109 begins, and is drawn after it, so no black frame; it overlaps b099-void's tail (root ends 750.982535 = film 753.115868, skel-cap-b099 end) by 0.25 s, but both are the same opaque computer-void asset with identical grade, so the top copy replaces the lower pixel-for-pixel with no double-darkening and no gap. Grade copied exactly from b099-void. Sources: plans/context/B102.md cut_picture row (dark void, central fan of ~13 arrows left-of-centre, present unchanged whole beat, cut frames t=686.5,693.5, maturity checked) + NEIGHBOURS B099->B102 (cut picture jumps from sentence panels+fan to fan+insets with no transition inside B102); plans/context/b101-105.style.md void + fan layout row (dark void, fan-in-void is the B102 stage); plans/context/B099.md EVENTS exit eased fade old->void (recut.py:125), so B102 continues inside the void. Asset computer-void defined b046-050.json (assets/computer/void.png). Next beat B105 has no void yet, so a void->black step at film 761.75541 remains until LAYER-B105-1 lands."
    },
    {
     "id": "skel-cap-b102",
