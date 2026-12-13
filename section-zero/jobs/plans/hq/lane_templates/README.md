@@ -571,3 +571,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - L-579/L-583 counted denominators: every stage/REF counter names exact row-id family + missing AND unchecked numerators; neighbouring-stage completion and skeleton headers never read as this stage filled.
 - L-581 stagger: batch re-own dl = now+30m+15m x position, proof owner per row, never one clock (dl12:30 batch mass-expired). GH plan <=4+1 reserve (t-073); this run GH4/5 planned. claimed=0 done=0 gaps_closed=0; L-559 UNANSWERED.
 - Check: grep learn1258 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-13.md >=1 each and grep 'BULLET-ID-RE-GREP' plans/hq/CORE_RULES.md >=1.
+
+## 99. Reviews r-310 REV-1308 (Reviews 13:10 EST, 3 workers)
+- Duplicate race across lanes: B097.3 gained STD-B097-3-1 MANIFESTO-1300 section after STD-B097.3-1 (12:57), file 30 bullets/2 headings at review; row check =15 failed. Reviewer dedupes same commit (keep detailed point-id pass, delete dup section), verdict ok3/wrong2 eff-no L-584, never PASS on section-scoped count.
+- Literal pass grep: escape dots (STD-B097\.3-1) or STD-B097-3-1 false-matches; count headings+bullets+raw file-wide.
+- PASS flips: 17267 B098.1 + 17268 B098 ok5/wrong0 eff-yes 19-key+reason point beats.
+- Check: grep REV-1308 plans/jobs/ctx/17266.md plans/jobs/ctx/17267.md plans/jobs/ctx/17268.md plans/context/B097.3.md >=1 each and grep -c '^- \*\*std\.' plans/context/B097.3.md =15.
