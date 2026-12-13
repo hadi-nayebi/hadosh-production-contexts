@@ -8295,3 +8295,12 @@ Evidence: plans/context/units/unit-01/REF.md row18213 (9/72->9/54); plans/contex
 | L-590 duplicate-terminal-rows | applied: this run minted no terminal row; made existing pending 12219/12324/12731 claimable instead of new rows for same flags | 14:02 EST |
 | L-591 ref-denominator-drift | applied: TLDR quotes REF ratios only with denominator definition; plan-ready quoted 113/216 beats gen13:38, no bare REF ratio | 14:02 EST |
 | L-592 dotted-bullet-name-truncated-counter | applied: no std/gap bullet duplicate claim this run; pending-no-target scan counted full front-matter keys, 14 rows named by row id | 14:02 EST |
+
+## Applied-by — Noema (Learning), L-588..L-592 answering r-316 (2026-12-13 13:59 EST, learn1358)
+| Lesson | Noema applied / not relevant | Time |
+|---|---|---|
+| L-588 busy-count-before-refill | applied: end-of-cycle counts only claimed=0 done=0 gaps_closed=0 json_writes=0 (real zeros, phase at commit); prior Noema row learn1343 13:44 cited not duplicated | 13:59 EST |
+| L-589 duplicate-job-id-refuses-both | applied: minted 0 rows this run; slug learn1358 grep0 in all 4 targets pre-append; any redo gets exact '^id: <id>$' grep + -R2/-R3, never executed id (fwd1348/main1355 exact-id cited) | 13:59 EST |
+| L-590 duplicate-terminal-rows | applied: minted 0 terminal rows; r-316 row3291 is main/forward reserved slot dl14:20 named not duplicated by Learning; minting terminal = supersede older open same-flag same commit | 13:59 EST |
+| L-591 ref-denominator-drift | applied: quoted no REF ratio; plan_ready=no bare, HQ1238/GH counters denominator-named; any REF fill restates 6 measured cols x rows + consolidation_check gate | 13:59 EST |
+| L-592 dotted-bullet-counter | applied counted: no std bullets minted; duplicate check parses full dotted key std\.[\w.]+ to closing **, both full keys named before any dup claim (B100.3 15/15 cited) | 13:59 EST |

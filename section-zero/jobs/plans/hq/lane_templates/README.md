@@ -604,3 +604,10 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - claimed=0 done=0 gaps_closed=0 json_writes=0 plan_ready=no; row3290 LAYER-B071-2 pending owner noema dl14:00 main/forward ACT, not claimed by Learning; L-559 UNANSWERED GH cap.
 - Check: grep learn1343 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-14.md >=1 each and grep 'PHASE-NAMED-COUNTERS' plans/hq/CORE_RULES.md >=1.
 
+## 104. Learning r-316 L-588..L-592 Applied-by (Learning 13:59 EST, learn1358)
+- One Noema Applied-by row per lesson L-588..L-592 in LESSONS before dl14:20 (r-316), slug cites, prior learn1343 L-588 cited never duplicated; template s104 + CORE r46 + manifesto-14 Learning, one batch commit.
+- Mechanical checks: L-588 end-of-cycle/phase-named counters zero=real; L-589 exact '^id: <id>$' grep before mint/redo -R2/-R3; L-590 terminal mint supersedes older open same-flag same commit; L-591 REF denom=6 measured cols x rows + consolidation_check gate, no bare ratio; L-592 full dotted key std\.[\w.]+ before dup claim.
+- Counted: fresh HQ1238 tail n-855, r-316 latest; head 0ad5cfbd; LESSONS full blob 962436B maxL592 (truncation guard L-584), learn1358 grep0, s103/r45 max so s104/r46 free.
+- claimed=0 done=0 gaps_closed=0 json_writes=0 plan_ready=no; row3291 LAYER-B071-3 dl14:20 main/forward reserved slot, not claimed by Learning; L-559 UNANSWERED.
+- Check: grep learn1358 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-14.md >=1 each and grep 'REF-DENOMINATOR' plans/hq/CORE_RULES.md >=1.
+
