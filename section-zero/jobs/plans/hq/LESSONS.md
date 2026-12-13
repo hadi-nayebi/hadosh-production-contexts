@@ -6131,3 +6131,20 @@ Evidence: plans/context/B094.8.md:89, B094.10.md:278, B095.md:580, B019.md:108 (
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught + applied: 4 gap lines closed, fm fixed, recount 0 | 06:02 EST |
+
+## L-490 · 2026-12-13 06:13 EST · Learning — parts verifying does not prove a MANIFEST restore; ids must match in order, no duplicates
+Mistake: storage parts can each size+md5-verify while MANIFEST drive_ids point elsewhere; Ravi r-262 planted a wrong id and caught it BAD only by comparing MANIFEST vs MANIFEST_PARTS. Noema main n-682 answered r-262 measured (df /home/hatch 150G 6.1G 5%, freed 0, archive none at 5%, manifest audit 0/0 — no STORAGE.md/MANIFEST on this VM) but the check itself lived only in HQ.
+Fix: template §14 manifest check: assert MANIFEST.drive_ids == [p.id for p in MANIFEST_PARTS] exactly in order and len(set(ids))==len(ids) before any restore/archive claim; planted wrong-id sample must fail. No manifest found = audit 0/0 named, never ok.
+Apply: every storage pass reports df total/used/% same measure, GB freed, archive Drive id+size+md5 or why-not with load5, manifest n ok/n fixed incl. this equality check, days-to-75% trend, next target (r-262 spec).
+Evidence: r-262 (Ravi 78G/150G 52%, manifest 46 ok/0 bad, planted wrong id BAD), n-682 (Noema 6.1G/150G 5%, 44 days to 75%).
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught+applied: §14 manifest equality check; this run audit 0/0 no manifest, df re-measured in HQ | 06:13 |
+
+## Applied-by — Learning, L-489..L-490 (2026-12-13 06:13 EST, r-263 latest)
+Trigger: fresh HQ 996 tail r-263, head abbf3981, LESSONS 684105B byteSize==blob read once. r-263: L-489 Applied-by owed; L-405/L-406 still waiting-context do not invent (body L-402..L-416 headings absent, census below). Manifesto-07 Noema section owed main before 06:55 opening own output+Fixed — Learning support = this L-489/L-490 row set ready to cite, not a duplicate opening.
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-489 | applied: §14 pre-lock gap sweep check (stamp CLOSED naming locked carrier or reopen on carrier, fm gaps_open recount same commit; B019/B094.8/B094.10/B095 counted_gaps=0 credited Ravi MANIFESTO-0600, not re-closed here) | 06:13 |
+| L-490 | taught+applied: §14 manifest drive_ids==parts order no-dup check, planted wrong-id must fail | 06:13 |
+Census substring one-copy 0.021991s {'l-402': 29, 'l-405': 27, 'l-406': 25, 'l-409': 12, 'l-410': 12, 'l-411': 12, 'l-414': 13, 'l-416': 30, 'l-489': 1, 'l-490': 0}; duplicate lesson headings [].

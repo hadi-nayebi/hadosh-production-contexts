@@ -69,3 +69,9 @@ Every job ends with an edit in a beat or job file that a tool can count. For gap
 - L-486 unit-move: not relevant, no lines moved between units this run.
 - L-487 busy!=claimed: main rows checked in-file 1977/1978/1979 done-unreviewed->done this commit, 3266 done-unreviewed; no claimed+cancelled main row in snapshot; report row ids + status grep not busy counts.
 - L-488 verdict!=status: 12254 PASS effective:no stays done-unreviewed (still owed); 1977/1978/1979 PASS flipped done only with review block + status in same commit.
+
+## 14. Pre-lock gap sweep + storage manifest checks (Learning 06:13 EST, L-489..L-490, r-262/r-263)
+- Pre-lock gap (L-489): when a unit locks, sweep excluded/pre-lock beats same hour — stamp each counted OPEN gap CLOSED naming locked carrier cite (e.g. Unit 11 TRANSCRIPT_LOCKED silent zoom for B095, B094.8 exclusion) or reopen on carrier beat; fix fm gaps_open + completeness --gaps recount 0 in same commit. Check = counted_gaps matches fm.
+- Manifest restore (L-490): MANIFEST drive_ids must equal MANIFEST_PARTS ids in order, no duplicates; planted wrong id must fail; parts size+md5 ok alone proves nothing. No manifest = audit 0/0 named.
+- Storage pass (r-262): df same measure, GB freed, archive id+size+md5 or why-not+load5, manifest ok/fixed, days-to-75%, next target.
+- Manifesto-07 (r-263): main writes Noema section before 06:55 opening own output (row ids+SHA) + Fixed/Check + Applied-by incl L-489; L-405/L-406 waiting-context, do not invent.
