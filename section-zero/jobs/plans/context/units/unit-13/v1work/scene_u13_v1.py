@@ -105,6 +105,7 @@ def build(shot):
             d = Vector((rr * math.cos(t) + rng.gauss(0, 0.012), rr * math.sin(t) + rng.gauss(0, 0.012), z + rng.gauss(0, 0.012))).normalized()
             if not sp.get('dense') and any(d.dot(k) > math.cos(0.06) for k in keep): continue
             if sp.get('clear') and d.dot(G) > math.cos(sp['clear']): continue
+            if 'surface_cam' in shot and d.dot((eye - C).normalized()) < 0.15: continue
             col = PAL[(int((d.x + 1) * 3) + int((d.z + 1) * 2)) % len(PAL)]
             bmesh.ops.create_icosphere(bms[col], subdivisions=2, radius=ps * rng.uniform(0.7, 1.3), matrix=Matrix.Translation(C + d * R))
         for c, bm in bms.items():
@@ -148,13 +149,13 @@ def build(shot):
                     tube([S(uu - 0.03, v - 0.03, dep), S(uu + 0.03, v - 0.03, dep)], 0.03 if spec.get('blank_pulse') else 0.018, emis(hexrgb(GOLD), st))
                     pj('blank', S(uu, v - 0.03, dep))
                 bases.append(None); continue
-            b = S(uu, v - 0.075 * k, dep); bases.append(b)
+            b = S(uu, v - 0.05 * k, dep); bases.append(b)
             if not spec.get('arrows', True): continue
             newest = spec.get('newest'); nn = 1 if newest is True else (newest or 0)
             isnew = nn and i >= len([x for x in words if x[0] != '____']) - nn
             col = LILAC if w.startswith('bank') else PAL[i % len(PAL)]
             if isnew: col = GOLD
-            ang = math.radians(rng.uniform(-55, 55)); L = 0.07 * k * rng.uniform(0.8, 1.1)
+            ang = math.radians(rng.uniform(-55, 55)); L = 0.10 * k * rng.uniform(0.8, 1.1)
             vec = V2(L * math.sin(ang) * 0.6, -L * math.cos(ang), rng.uniform(-0.8, 0.8), dep)
             arrow([b, b + vec], hexrgb(col), r=0.03 * k, strength=(2.2 if not isnew else 4.5) * dim)
             bases[-1] = (b, b + vec)
@@ -177,7 +178,9 @@ def build(shot):
             pj('ahead_tip', end)
         return bases
     if shot.get('sentence'):
-        sp_ = dict(shot['sentence'])
+        sp_ = dict(shot['sentence']); sp_.setdefault('v', shot.get('v', 0.80))
+        if sp_.get('small') and 'u0' in sp_:
+            u_first = sp_['words'][0][1]; sp_['words'] = [[w, sp_['u0'] + (uu - u_first) * 0.5] for w, uu in sp_['words']]
         if shot['panel'] == 4: sp_['ahead'] = True
         bases = sentence(sp_)
         if shot.get('seq_points') and sp:

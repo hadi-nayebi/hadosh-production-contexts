@@ -1,0 +1,328 @@
+[
+ {
+  "job_id": "LEARN-UNIT13-STANDARDS-LOCK-REVIEW",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-UNIT13-STANDARDS-LOCK-REVIEW.md",
+   "context/units/unit-13/STANDARDS.md",
+   "jobs/ctx/12630.md"
+  ],
+  "lines_added": 124,
+  "lines_removed": 57,
+  "beat_bytes": {
+   "LEARN-UNIT13-STANDARDS-LOCK-REVIEW.md": [
+    0,
+    1696
+   ],
+   "STANDARDS.md": [
+    19829,
+    20181
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit13 STANDARDS lock re-review ok8/wrong2 fixed: s2 CPS >=20 wording, s1-s3 locked beat ids; 310w/1678c/~403syl/~108.4s verified",
+  "enqueued_at": 1797162519.3302567
+ },
+ {
+  "job_id": "GAPCLOSE-0643",
+  "author": "ravi",
+  "files": [
+   "context/B059.1.md",
+   "context/B068.1.md",
+   "context/B087.1.md",
+   "context/B087.2.md",
+   "jobs/ctx/12647.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B059.1.md": [
+    12842,
+    13284
+   ],
+   "B068.1.md": [
+    13293,
+    13711
+   ],
+   "B087.1.md": [
+    3919,
+    4342
+   ],
+   "B087.2.md": [
+    3911,
+    4334
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "recheck nearest 10 counted gaps B059.1/B068.1/B087.1/B087.2: all build-owed, owners pending, 0 fake closures",
+  "enqueued_at": 1797162557.7411036
+ },
+ {
+  "job_id": "LEARN-UNIT14-STANDARDS-V3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-UNIT14-STANDARDS-V3.md",
+   "context/units/unit-14/STANDARDS.md",
+   "jobs/ctx/12640.md"
+  ],
+  "lines_added": 330,
+  "lines_removed": 158,
+  "beat_bytes": {
+   "LEARN-UNIT14-STANDARDS-V3.md": [
+    0,
+    2772
+   ],
+   "STANDARDS.md": [
+    11104,
+    15923
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 14 STANDARDS v4 measured on TRANSCRIPT_v4 (Chapter One, v4 superseded v3 mid-run): 173w budget ~64.8s, invitation speech 15.0-16.9s, stale v1/v3 rules flagged, ATOM candidates named not minted",
+  "enqueued_at": 1797162561.3554022
+ },
+ {
+  "job_id": "REV-0643",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12254.md",
+   "jobs/ctx/12295.md",
+   "jobs/ctx/12681.md",
+   "jobs/ctx/12701.md",
+   "jobs/ctx/12711.md",
+   "jobs/ctx/12731.md",
+   "jobs/ctx/3266.md",
+   "jobs/ctx/9221.md"
+  ],
+  "lines_added": 105,
+  "lines_removed": 20,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 3266 no, 9221 no, 12254 no, 12295 yes, 12459 yes; redo 12731/12701/12711",
+  "enqueued_at": 1797162596.7280316
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT61",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "context/reports/TEAMWORK-AUDIT61.md",
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/12600.md",
+   "jobs/ctx/12691.md",
+   "jobs/ctx/9221.md"
+  ],
+  "lines_added": 99,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "TEAMWORK-AUDIT61.md": [
+    0,
+    517
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit61 waiting-proof gates + verdicts done, 3255 superseded, waiting_for 9221/12459, xchk6/6",
+  "enqueued_at": 1797162602.2485323
+ },
+ {
+  "job_id": "UPDFCTX-U12-0643",
+  "author": "ravi",
+  "files": [
+   "context/B099.1.md",
+   "context/B099.2.md",
+   "context/B099.3.md",
+   "context/B099.md",
+   "context/B100.1.md",
+   "context/B100.2.md",
+   "context/B100.3.md",
+   "context/B100.4.md",
+   "context/B100.md",
+   "context/B101.0a.md",
+   "context/B101.1.md",
+   "context/B101.md",
+   "context/B102.1.md",
+   "context/B102.2.md",
+   "context/B102.3.md",
+   "context/B102.md",
+   "jobs/ctx/12664.md"
+  ],
+  "lines_added": 399,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B099.1.md": [
+    0,
+    1549
+   ],
+   "B099.2.md": [
+    0,
+    1648
+   ],
+   "B099.3.md": [
+    0,
+    2243
+   ],
+   "B099.md": [
+    77468,
+    78721
+   ],
+   "B100.1.md": [
+    0,
+    1596
+   ],
+   "B100.2.md": [
+    0,
+    1633
+   ],
+   "B100.3.md": [
+    0,
+    1561
+   ],
+   "B100.4.md": [
+    0,
+    1628
+   ],
+   "B100.md": [
+    0,
+    1569
+   ],
+   "B101.0a.md": [
+    0,
+    2110
+   ],
+   "B101.1.md": [
+    0,
+    1530
+   ],
+   "B101.md": [
+    0,
+    1640
+   ],
+   "B102.1.md": [
+    0,
+    1545
+   ],
+   "B102.2.md": [
+    0,
+    1577
+   ],
+   "B102.3.md": [
+    0,
+    1582
+   ],
+   "B102.md": [
+    86462,
+    87707
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit12 v6 beat anchoring: 14 new beat files + B099/B102 anchors, u12 16/16 u13 17/17 exact",
+  "enqueued_at": 1797162617.5518644
+ },
+ {
+  "job_id": "BUILD-B075-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12182.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "waiting-context",
+  "what": "parked waiting-context: unit PDF visuals unstamped (DASH-FIX-0634)",
+  "enqueued_at": 1797162642.1561162
+ },
+ {
+  "job_id": "BUILD-B086-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12192.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/waiting-context: parked waiting-context: unit PDF visuals unstamped (DASH-FIX-0634)"
+  ],
+  "stage": "?",
+  "status": "waiting-context",
+  "what": "parked waiting-context: Unit 9 PDF visuals unstamped (DASH-FIX-0634) \u2014 12192.md",
+  "enqueued_at": 1797162651.2624998
+ },
+ {
+  "job_id": "REVIEW-12295",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12721.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "duplicate",
+  "what": "duplicate: REV-0643 already reviewed 12295 effective yes 06:50",
+  "enqueued_at": 1797162682.7412953
+ },
+ {
+  "job_id": "SYNC-MERGE-0652",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12384.md",
+   "jobs/ctx/12530.md",
+   "jobs/ctx/5673.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0652",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-05/v4work/render/p27.proj.json",
+   "context/units/unit-07/render_v2/log_r20.txt",
+   "context/units/unit-07/render_v2/rt20.json",
+   "context/units/unit-07/restore_boxes_v1.json",
+   "context/units/unit-11/v1work/render/p13.proj.json",
+   "context/units/unit-13/STRENGTHS_WEAKNESSES.md",
+   "context/units/unit-13/build_pdf_u13.py",
+   "context/units/unit-13/v1work/gen_shots_u13.py",
+   "context/units/unit-13/v1work/render/p01.proj.json",
+   "context/units/unit-13/v1work/render/p02.proj.json",
+   "context/units/unit-13/v1work/scene_u13_v1.py",
+   "context/units/unit-13/v1work/shots_u13_v1.json"
+  ],
+  "lines_added": 1303,
+  "lines_removed": 626,
+  "beat_bytes": {
+   "STRENGTHS_WEAKNESSES.md": [
+    0,
+    2178
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]

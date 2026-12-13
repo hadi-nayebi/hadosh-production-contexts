@@ -5,21 +5,21 @@ Candidate geometry: guess point G; fields nearest (0.16 rad), town second (0.21)
 Pick = town (not the nearest), per locked B103.7."""
 import json, math, os
 H = os.path.dirname(os.path.abspath(__file__))
-def row(words, u0=0.08, v=0.80, cw=0.0118, gap=0.022):
+def row(words, u0=0.08, v=0.80, cw=0.0145, gap=0.024):
     out = []; u = u0
     for w in words:
         wd = len(w) * cw; out.append([w, round(u + wd / 2, 4)]); u += wd + gap
     return out
 S1 = 'The river rose over its bank, and flooded the'.split()
-S1B = row(S1 + ['____'])
+S1B = row(S1 + ['____'], u0=0.06, v=0.62)
 GD = [0.55, -0.62, 0.56]            # guess direction (unit vector computed in scene)
 cands = {'fields': (0.16, 20), 'town': (0.21, 150), 'village': (0.27, 255), 'u1': (0.24, 80), 'u2': (0.30, 320)}
 EYE_FAR = [16.0, -19.0, 9.0]
 def surf_eye(back=4.6, up=4.2, ahead=0.0): return dict(surface_cam=dict(dir=GD, back=back, up=up, ahead=ahead))
 shots = [
- dict(panel=1, beat='B103', sentence=dict(words=S1B, blank=True, arrows=True, threads='faint_bank'), eye=[0, -20, 0], target=[0, 0, 0], sphere=None),
- dict(panel=2, beat='B103.1', sentence=dict(words=S1B, blank=True, arrows=True, dim=0.45, blank_pulse=True), eye=[0, -20, 0], target=[0, 0, 0], sphere=None),
- dict(panel=3, beat='B103.2', sentence=dict(words=S1B, blank=True, arrows=True, threads='last_all', ahead=True), eye=[0, -20, 0], target=[0, 0, 0], sphere=None),
+ dict(panel=1, beat='B103', sentence=dict(words=S1B, blank=True, arrows=True, threads='faint_bank'), eye=[0, -20, 0], target=[0, 0, 0], sphere=None, v=0.62),
+ dict(panel=2, beat='B103.1', sentence=dict(words=S1B, blank=True, arrows=True, dim=0.45, blank_pulse=True), eye=[0, -20, 0], target=[0, 0, 0], sphere=None, v=0.62),
+ dict(panel=3, beat='B103.2', sentence=dict(words=S1B, blank=True, arrows=True, threads='last_all', ahead=True), eye=[0, -20, 0], target=[0, 0, 0], sphere=None, v=0.62),
  dict(panel=4, beat='B103.3', sphere=dict(n=1600, dim=0.9), guess_arrow=dict(frac=0.82), eye=EYE_FAR, target=[0, 0, 0], lens=35,
       sentence=dict(words=S1B, small=True, dim=0.5, v=0.12, u0=0.30)),
  dict(panel=5, beat='B103.4', sphere=dict(n=1600, dim=0.85), guess_point=dict(size=0.16, strength=16), eye=EYE_FAR, target=[0, 0, 0], lens=35),

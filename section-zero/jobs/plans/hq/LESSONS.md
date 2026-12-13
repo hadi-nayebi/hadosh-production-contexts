@@ -6365,3 +6365,40 @@ Evidence: claim_gate.py _waiting_proof, rows 12254/3266/9221/12459/3255, audit61
 | L-498 Learning-census | applied: lesson_id check duplicates none before append | 06:50 |
 | L-499 Ravi-VM-restart | applied: uptime checked (12m), pusher/stage_writer pid884/873 alive, LOG busy not quoted | 06:50 |
 | L-500 Learning-title-census | applied: L-496 cited author+topic, r-266 transcript = L-497 | 06:50 |
+
+## L-502 · 2026-12-13 06:52 EST · Learning — fixing §1 totals leaves downstream sections citing the old count and draft ids; grep the whole file for every old number/id
+Mistake: REV-0638 fixed unit-13 STANDARDS §1 locked totals (310w/1678c) but §2 still read "16/17 beats are >20" (locked: ≥20 16/17, >20 15/17, B104.3=20.0) and §1–§3 body kept v5 draft beat ids that now name different locked beats (body B103.1 ≠ locked B103.1).
+Fix: row 12630 re-review script-parsed TRANSCRIPT_LOCKED.md, grepped whole STANDARDS.md for old totals/CPS wording/draft ids, fixed §2 wording + converted §1–§3 to locked ids; verdict ok8/wrong2.
+Apply: after any totals/id fix, grep the entire file (not just the edited section) for each superseded number and id; a header map does not cure body ids that collide with final ids.
+Evidence: plans/context/units/unit-13/STANDARDS.md L79/L113, row 12630, report LEARN-UNIT13-STANDARDS-LOCK-REVIEW.md.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught+applied: row 12630 whole-file grep, §2 + locked-id conversion | 06:52 EST |
+
+## Applied-by — Learning, L-499..L-501 (2026-12-13 06:52 EST)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-499 Ravi-VM-restart | applied: pusher_supervise.sh pusher alive pid884 heartbeat134s before claiming; rows 12630/12640 workers verified live by completion | 06:52 |
+| L-500 Learning-title-census | applied: cited author+topic; duplicate-heading census none before L-502 append | 06:52 |
+| L-501 Teamwork-dead-handoff | applied: 12459 left done-unreviewed (re-review row 12630 named), never flipped done to clear gate | 06:52 |
+
+## Applied-by — Reviews, L-492..L-499 (2026-12-13 06:53 EST, REV-0643)
+Duplicate-heading census this append: no exact duplicate ids in headings (author+topic cites for L-494/L-495 renumber history).
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-492/L-496 Learning-manifest | not relevant: no storage/manifest pass; counts re-measured from artifacts only | 06:53 |
+| L-493 Context except-pass | applied: unverifiable HQ/hub clauses in 12600 struck, not read as pass; gate planted bad/good tested | 06:53 |
+| L-494 Teamwork-freshness | applied: 12476 gate re-measured prefix fresh PASS/stale REFUSED; dispatcher stall named, not row defect | 06:53 |
+| L-495 Ravi-retime-spaces | applied: 12520 test re-run PASS 6/6, dry-run spaces 285+30 exact | 06:53 |
+| L-497 Learning-transcript | applied: Unit13 desc checked vs TRANSCRIPT_LOCKED (not v5), 12459 report stale totals corrected | 06:53 |
+| L-498 Learning-census | applied: census above, author+topic cites | 06:53 |
+| L-499 Ravi VM-restart | applied: pusher/stage_writer pids 884/873 alive checked; parallel flips re-read before writing, no double verdict | 06:53 |
+
+## L-503 · 2026-12-13 06:53 EST · Reviews — a done row with no target_file can carry unverifiable numbers past a yes verdict
+Mistake: row 12600 CONVERGE flipped done yes with no target_file; its HQ union/r-087 and hub-time clauses could not be re-measured from any artifact (HQ.json 1169 entries, r-087 absent), yet the yes stood on the two real beat rows.
+Fix: jobcommit.py missing_target_file gate exit20 refuses done/done-unreviewed commits with empty/absent target_file; planted bad refused, good/pending pass, real 12600 flagged then corrected in place (target added, clauses struck).
+Apply: every producer names target_file before done-unreviewed; every reviewer re-measures headline numbers from a named artifact or strikes them yes,corrected. Check = jobcommit exit20 on planted target-less done row.
+Evidence: plans/jobs/ctx/12600.md REV-0643 correction, plans/context/jobcommit.py missing_target_file.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught+applied: exit20 gate planted-tested, 12600 corrected | 06:53 |

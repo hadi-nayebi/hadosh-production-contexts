@@ -123,6 +123,15 @@ def gate_status_age(log_text, now_hm=None, max_age=15):
     if age<0: age+=1440
     return [f"status-age REFUSED: newest STATUS at={sh:02d}:{sm:02d} age {age}m >{max_age} (writer stalled, row 9856)"] if age>max_age else []
 
+def _waiting_proof(fm):
+    """Audit61/L-488: done-unreviewed + effective:no with a SPECIFIC waiting_for
+    naming outstanding proof (390px still, retime, ident render, re-review) is an
+    alive handoff, not a dead one; forcing flip-done would lie. Generic
+    waiting_for ('rows:clock,cut,...' plan-ready list, row 3255) is not proof."""
+    m=re.search(r'^waiting_for:\s*"?([^"\n]+)',fm,re.M)
+    return bool(m and len(m.group(1).strip())>12 and not m.group(1).strip().startswith('rows:'))
+
+
 def gate_landed_pending(plans=None, scope_rows=None, scope_jobs=None):
     """Audit41/L-361 repeat: 3206 landed 19:53 left pending (audit40 flip), 3207
     landed 20:44 left done-unreviewed. A _landed entry whose shared row is not
@@ -151,8 +160,10 @@ def gate_landed_pending(plans=None, scope_rows=None, scope_jobs=None):
         if scope_rows is not None and str(row) not in {str(r) for r in scope_rows} and e.get('job') not in (scope_jobs or set()): continue
         jf=os.path.join(plans,'jobs','ctx',f'{row}.md')
         if not os.path.exists(jf): errs.append(f"landed-pending REFUSED: {e.get('job')} row {row} has no job file"); continue
-        m=re.search(r'^status:\s*(\S+)',open(jf,errors='ignore').read(2000),re.M)
+        _txt=open(jf,errors='ignore').read(3000); _fm=_txt.split('---')[1] if _txt.startswith('---') and _txt.count('---')>=2 else _txt[:2000]
+        m=re.search(r'^status:\s*(\S+)',_fm,re.M)
         st=m.group(1) if m else '?'
+        if st in ('done-unreviewed','review-failed') and _waiting_proof(_fm): continue
         if st!='done': errs.append(f"landed-pending REFUSED: {e.get('job')} row {row} _landed {e.get('entry_hash')} but status={st} (flip done with verdict same run, L-361)")
     return errs
 
@@ -178,7 +189,8 @@ def gate_verdict_pending(plans=None, scope_rows=None):
         st=re.search(r'^status:\s*(\S+)',fm,re.M); v=re.search(r'^verdict:\s*(.+)',fm,re.M|re.I)
         no = bool(re.search(r'^\s+effective:\s*"?no\b',fm,re.M)) or bool(v and re.search(r'effective:\s*no|^\s*NO\b',v.group(1),re.I))
         if st and no and st.group(1) in ('pending','claimed','done-unreviewed'):
-            errs.append(f"verdict-pending REFUSED: row {row} verdict NO but status={st.group(1)} (flip done + redo/supersede cite same run)")
+            if st.group(1)=='done-unreviewed' and _waiting_proof(fm): continue
+            errs.append(f"verdict-pending REFUSED: row {row} verdict NO but status={st.group(1)} (flip done + redo/supersede cite, or done-unreviewed + specific waiting_for naming outstanding proof, L-488)")
     return errs
 
 

@@ -608,3 +608,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF unchanged 38779 B. L-494 taught, Teamwork applied L-486..L-493, stamp L-494.
 - Fix check (audit59, due 06:30): status-age NOT EFFECTIVE as shipped (format), fixed audit60; probe NOT (exit124 queued, diagnosis filed); 12304 verdict EFFECTIVE (done yes REV-0613).
 - Check: --status-age exit0 held + 12239 queue fix/stills by 07:30 EST; 12182/12192 claimed by 07:30; 12476 verdict.
+
+## Audit 61 — 2026-12-13 06:50 EST
+🔨 output: row 12691 TEAMWORK-AUDIT61 (claim_gate _waiting_proof: verdict/landed gates exempt done-unreviewed only with specific waiting_for proof, planted no-waiting/generic/pending REFUSED waiting PASS, real gates PASS; verdicts 12476/12520/5451/12600 done yes, 3255 done no superseded by 12254, waiting_for 9221/12459, xchk 6 agree6/6).
+- Handoffs closed: gates forced flip-done on honest effective:no rows 12254/3266/9221/12459 (L-488) — code fix not prose; xchk stale 116m refreshed LOG 06:48 PASS. Open: 12239 probe + 12182/12192 build dl07:30 owner ravi, 12254/3266 stills behind probe, 12459 re-review.
+- Noema (Drive HQ fresh 1011 n-693, t-061 sent+verified count1013): local fm done 4/30m 28/3h 44/today (unconfirmed), json_writes1 credited 12254, GH6/5 n-690/n-693 + HQ overwrite loss n-692 confronted, takeover on. t-061: GH<=5, HQ append tail-verify, L-501 copy, B065 fan last-second film question dl07:30.
+- BRIEF unchanged 38779 B. L-501 taught, Teamwork applied L-495..L-500, stamp L-501.
+- Fix check (audit60, due 07:30): status-age PASS held EFFECTIVE; 12476 verdict EFFECTIVE (done yes this run); 12239/12182/12192 NOT yet dl07:30.
+- Check: gates PASS held + 12239 probe/stills + 12182/12192 claimed by 07:30 EST; 12691 verdict.
