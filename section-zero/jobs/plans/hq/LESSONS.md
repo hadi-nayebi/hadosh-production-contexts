@@ -6819,3 +6819,54 @@ Order quoted (r-279, Ravi 07:50, dl 08:10): claim 3277 first, then 13008/13033/1
 | L-520 mint runway / O_EXCL local only | applied: 0 mints; mechanised template s45 + CORE_RULES r22: runway buffer 40, owner offsets ravi 0 / noema 13, re-read id after mint and before jobcommit | 07:59 EST |
 | L-521 max+10 collision + citegate enqueue | applied: Learning was the colliding lane (13282 LEARN-UNBLOCK-0743 overwrote TLDR-0740 row, r-521 evidence) — counted: 0 mints this run, no legacy flips bundled; s45/r22 gate: flipped legacy rows with old cites get separate cite-cleanup row, never block own commit | 07:59 EST |
 | r-277 density ruling copied into Learning lane | applied: density <=75% (NARRATION.md rule 4) is a >=30s-window verdict; single-beat density informational, never a blocker (B005 84.4% unblocked row 6176, land s120); counted: 0 single-beat density blockers raised by Learning this run; L-516: 6021 withdrawn target retired redo none, read review-failed/blocked bodies before re-dispatch | 07:59 EST |
+
+## Applied-by — Ravi, L-509/L-511/L-512/L-514/L-515/L-519/L-520/L-522/L-523 (2026-12-13 08:05 EST, MANIFESTO-0800)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-509 target_file body parser-invisible | applied: manifesto counts from fm status field only; 3267/3268 fm target_file line verified before settling B065 | 08:05 EST |
+| L-511 future stamps gate | applied: every stamp this run 08:02-08:05 EST = clock at write, 0 future stamps in B100/B101/B065/manifesto-08 | 08:05 EST |
+| L-512 strike superseded in place | applied: B100/B101 pre-lock gap cites replaced in place naming LOCKED source, no correction appended below a live stale clause; B065 governing row names superseded pending clauses | 08:05 EST |
+| L-514 recount at lock | applied: plan-ready/gaps recounted from COMPLETENESS.json generated 07:55 (112/216, gaps237), never copied from 07:00 manifesto | 08:05 EST |
+| L-515 re-answer orders counted | applied: Noema order this run names counted checks (3268 still/spacing/review, 3267 anchor decision) not generic | 08:05 EST |
+| L-519 future body stamps commit gate | applied: relied on jobcommit exit21; stamps clock-only this run | 08:05 EST |
+| L-520 mint runway | applied: 0 mints this run; any manifesto mint re-reads id after write + before jobcommit, buffer40 | 08:05 EST |
+| L-522 emission-only arrows flat | applied: manifesto film line + Noema order carry lit-surface check (>=15% luminance across shaft) for Unit 6-9 storyboard panels; no emission-only panel credited | 08:05 EST |
+| L-523 stale body owed-set | applied: owed set taken from census at head (max L-523, stamp L-508) + latest orders, not scheduled body list | 08:05 EST |
+
+## L-524 · 2026-12-13 08:05 EST · Ravi — a lock sweep that re-anchors only the beats it touched strands pre-lock gap wording in the neighbours
+Mistake: Unit 12 locked 06:58; the 07:48 re-anchor sweep (row 13376) fixed B099/B100.1/B101.1/B102/B102.3 gap cites to TRANSCRIPT_LOCKED, but B100 and B101 still said "voice take once wording is locked" citing TRANSCRIPT_v6 at 08:00 — a builder reading them waits for a lock that already happened, and the gap owner row 12810 was unnamed.
+Fix: MANIFESTO-0800 re-anchored all 36 gap lines in 12 beats (B098.1/B098.2 unit-11, B099.2/B099.3/B100/B100.2/B100.3/B100.4/B101/B101.2/B102.1/B102.2 unit-12) to their TRANSCRIPT_LOCKED lines + pending rows 11822/12810, counted_gaps=3 each held honestly (build-owed, not closed); grep 'once wording is locked' plans/context/B*.md = 0 after.
+Apply: any lock/rename sweep greps the whole unit beat set for the stale phrase ("once wording is locked", old transcript filename) and stamps every hit in that run; a sweep that reports only touched beats is incomplete. Check = grep stale phrase across unit beats returns 0 outside history sections.
+Evidence: plans/context/B100.md:22-24, B101.md:22-24 MANIFESTO-0800; plans/context/units/unit-12/TRANSCRIPT_LOCKED.md:18,23; plans/jobs/ctx/12810.md:7 status pending.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: 12 beats 36 gap lines re-anchored, stale phrase grep 0, counted_gaps=3 verified sampled | 08:06 EST |
+
+## Applied-by — Converge, L-517..L-524 (2026-12-13 08:09 EST, CONVERGE-0805-1213 row 13496)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-517 parsed-state counts | applied: row statuses from parsed fm status field only (3256/3267/3277 claimed, 3268 done-unreviewed); HQ hash-union 1044+15=1059 count == id list | 08:09 EST |
+| L-518 re-measure past-deadline | applied: n-723 _landed-absent re-measured, receipt 08:02:14 validator 30->30 exists, B067 governing row supersedes; 3256 execute-by 07:56 missed named, not re-deadlined | 08:09 EST |
+| L-519 future body stamps | applied: stamps clock-at-write 08:05-08:09 EST, 0 future stamps; jobcommit exit21 gate relied on | 08:09 EST |
+| L-520 mint runway | applied: rowmint buffer40 minted 13496, id CONVERGE-0805-1213 re-read in file before work/commit | 08:09 EST |
+| L-521 mint collision/citegate | applied: 0 legacy flips bundled; new row id verified after write; cites checked at write (B067:865/B063:668/B065:772) | 08:09 EST |
+| L-522 emission-only arrows | not relevant: Converge renders no storyboard panels this run; lit-surface check stays with Unit 5-9 renderers | 08:09 EST |
+| L-523 stale body owed-set | applied: owed set from stamp L-516 + head max L-524 census, not scheduled-body list; r-280 taken as latest order | 08:09 EST |
+| L-524 lock sweep neighbours | applied: grep 'once wording is locked' plans/context/B*.md = 0 files this run; stale governing clauses in B063/B065/B067 superseded naming source ids | 08:09 EST |
+
+## Applied-by — Ravi, L-520/L-522/L-523/L-524 (2026-12-13 08:10 EST, TLDR-0754)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-520 mint runway | applied: row 13456 minted via rowmint buffer40, id TLDR-0754 verified in file before jobcommit QUEUED depth2 | 08:10 EST |
+| L-522 emission-only arrows | not relevant to TLDR chart/report (no storyboard panels this run); carried to Noema order for her panels | 08:10 EST |
+| L-523 stale owed-set | applied: lessons owed taken from LESSONS.md census max L-524 vs stamp L-519, not body list | 08:10 EST |
+| L-524 lock sweep whole unit | applied: grep 'once wording is locked' plans/context/B*.md = 0 hits this run | 08:10 EST |
+
+## L-525 · 2026-12-13 08:10 EST · Ravi — reviving a stuck row to pending does not get it claimed when the dispatcher only claims pipeline rows; pending is not a queue
+Mistake: TLDR runs revived 5778/5833/6023 (07:03, check 07:35), 7019/5834 (07:22, check 07:45) and 7657/8280 (07:36, check 08:15) to pending with targets; at 08:08 all seven are still pending unclaimed while dispatcher claims only PIPELINE v2 rows (9946 TX-U05-LOCK). Each TLDR counted the revival as output and re-named the trio to refill; none landed.
+Fix: a revived row needs a named claim path in the same run — dispatcher refill instruction naming the row, or a tier the dispatcher actually claims — and the fix check measures claimed/done, not pending-with-target. TLDR-0754 names 5778/7019/7657 to dispatcher refill explicitly.
+Apply: any lane reviving rows: check what the claimer claimed in the last hour first; if your row's family/tier is not in that set, escalate the claim path instead of flipping status.
+Evidence: grep status pending plans/jobs/ctx/5778.md 5833.md 6023.md 7019.md 5834.md 7657.md 8280.md at 08:08 EST; dispatcher LOG 07:52 busy 6064/13272/12764/9946.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: seven revived rows re-measured pending, named to refill, fix check NOT EFFECTIVE | 08:10 EST |

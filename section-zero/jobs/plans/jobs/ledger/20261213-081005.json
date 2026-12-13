@@ -1,0 +1,137 @@
+[
+ {
+  "job_id": "MANIFESTO-0800",
+  "author": "ravi",
+  "files": [
+   "context/B065.md",
+   "context/B098.1.md",
+   "context/B098.2.md",
+   "context/B099.2.md",
+   "context/B099.3.md",
+   "context/B100.2.md",
+   "context/B100.3.md",
+   "context/B100.4.md",
+   "context/B100.md",
+   "context/B101.2.md",
+   "context/B101.md",
+   "context/B102.1.md",
+   "context/B102.2.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "manifesto/20261213-08.md"
+  ],
+  "lines_added": 252,
+  "lines_removed": 39,
+  "beat_bytes": {
+   "B065.md": [
+    144932,
+    146601
+   ],
+   "B098.1.md": [
+    1749,
+    2484
+   ],
+   "B098.2.md": [
+    2387,
+    3122
+   ],
+   "B099.2.md": [
+    1648,
+    3019
+   ],
+   "B099.3.md": [
+    2243,
+    3490
+   ],
+   "B100.2.md": [
+    1633,
+    2989
+   ],
+   "B100.3.md": [
+    1561,
+    2845
+   ],
+   "B100.4.md": [
+    1628,
+    2979
+   ],
+   "B100.md": [
+    1569,
+    2937
+   ],
+   "B101.2.md": [
+    0,
+    2970
+   ],
+   "B101.md": [
+    1640,
+    3079
+   ],
+   "B102.1.md": [
+    1545,
+    2813
+   ],
+   "B102.2.md": [
+    1577,
+    2877
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797167288.818244
+ },
+ {
+  "job_id": "VAL-CONTIG-B051",
+  "author": "ravi",
+  "files": [
+   "context/B051.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B051.md": [
+    161465,
+    161486
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797167304.2149053
+ },
+ {
+  "job_id": "SYNC-MERGE-0810",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3289.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0810",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/render/p07.proj.json",
+   "context/units/unit-13/v1work/render/p13.proj.json",
+   "context/units/unit-14/panels_v1.json",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
