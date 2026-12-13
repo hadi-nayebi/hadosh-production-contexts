@@ -62,6 +62,84 @@ def parse_batch_message_ids(msg):
     return out
 
 
+NONBATCH_SIGNAL_RE = re.compile(r'\b(done|done-unreviewed|claim|claimed|observe|closed|appends|owner:|review|fail|pass|producers?|rows?\s?\d|\d+ jobs)\b', re.I)
+NONBATCH_ID_RE = re.compile(r'\b([A-Z][A-Z0-9]*(?:[-_][A-Za-z0-9]+)+(?:>[A-Za-z0-9]+)?)\b')
+NONBATCH_EXCLUDE_RE = re.compile(r'^(GITQ-MERGE|SWEEP\b|CTX sync\b|HQ\b|batch \d|staging batch \d)', re.I)
+
+
+def parse_nonbatch_message(msg):
+    """Row 5673 NOEMA-CREDIT-PARSE-0015 (L-035): credit from a non-batch sz-jobs commit.
+
+    Noema's direct commits (a426f41 'noema U5 12 jobs B041-B048 cumulative 72/100',
+    b971208 'noema ultimatum U8 12 jobs cumulative 108/100 B041-B048') are neither
+    pusher batch-ledger commits nor solo 'job:' commits, so their work read as
+    0-commit. Parse what the message actually names, nothing invented:
+      job_ids  id tokens / comma lists, slash chains (CTX-C-B080/B081 -> both,
+               bare B082b/B082d inherits the last prefix), id ranges
+               (CTX-W-B051..B059); caller intersects with known job ids.
+      rows     comma row lists and row ranges; a range wider than the claimed
+               job count credits only the parity subset when that matches the
+               claim exactly ('27 done rows 3062-3110,5125,5127' = evens + 2),
+               else the range credits nothing (rows0328-0339 for 9 claims).
+      beats + jobs_claimed  'N jobs ... B041-B048' names no ids, so the commit
+               is credited at commit level (beats + claimed count), never as
+               invented per-job credit.
+    kind='claim' commits are named in the output but never count as growth.
+    No work signal in the first line, a batch/staging header (row 5451 owns
+    those), GITQ-MERGE/SWEEP/CTX-sync/HQ-stats -> credit nothing.
+    Pure function of the message text: no GitHub call."""
+    empty = {'job_ids': set(), 'rows': set(), 'beats': [], 'jobs_claimed': None, 'kind': 'work'}
+    lines = (msg or '').splitlines()
+    if not lines or NONBATCH_EXCLUDE_RE.match(lines[0]) or not NONBATCH_SIGNAL_RE.search(lines[0]):
+        return empty
+    text = '\n'.join(l for l in lines if not l.startswith(('author-agent:', 'ledger:', 'written-by:')))
+    kind = 'claim' if re.match(r'claim\b', lines[0], re.I) else 'work'
+    m = re.search(r'(?<![\d-])(\d+) jobs\b', text) or re.search(r'(?<![\d-])(\d+) done', text) or re.match(r'CLAIM (\d+)\b', lines[0])
+    claimed = int(m.group(1)) if m else None
+    ids, last_prefix = set(), ''
+    for rm in re.finditer(r'\b([A-Z][A-Z0-9]*(?:[-_][A-Za-z0-9]+)*[-_])B(\d{3})\.\.B(\d{3})\b', text):
+        pre, a, b = rm.group(1), int(rm.group(2)), int(rm.group(3))
+        if 0 <= b - a <= 40:
+            ids.update(f'{pre}B{n:03d}' for n in range(a, b + 1)); last_prefix = pre
+    for chain in re.finditer(r'\b([A-Z][A-Za-z0-9_.-]*?(?:/[A-Za-z0-9]+)+)\b', text):
+        parts = chain.group(1).split('/')
+        head = parts[0]
+        if '-' in head and not re.fullmatch(r'B\d{3}[a-z]?', head):
+            ids.add(head); last_prefix = head.rsplit('-', 1)[0] + '-'
+            ids.update(last_prefix + p for p in parts[1:])
+        elif last_prefix and all(re.fullmatch(r'B\d{3}[a-z]?', p) for p in parts):
+            ids.update(last_prefix + p for p in parts)
+    for tm in NONBATCH_ID_RE.finditer(text):
+        tok = tm.group(1)
+        if re.fullmatch(r'B\d{3}[a-z]?-B\d{3}[a-z]?', tok) or tok.startswith(('owner', 'plan')):
+            continue
+        ids.add(tok)
+        if '-' in tok:
+            last_prefix = tok.rsplit('-', 1)[0] + '-'
+    rows = set()
+    for lm in re.finditer(r'(?<![A-Za-z0-9-])(\d{3,5}(?:,\s?\d{3,5})+)', text):
+        rows.update(int(x) for x in lm.group(1).split(','))
+    singles = [int(x) for x in re.findall(r'\b(?:rows?|claim|producers?|rev)\s?(\d{3,5})(?![\d-])', text, re.I)]
+    rows.update(singles)
+    for rm in re.finditer(r'(?<![A-Za-z0-9-])(\d{3,5})-(\d{3,5})(?![\d-])', text):
+        a, b = int(rm.group(1)), int(rm.group(2))
+        if not (0 < b - a <= 200):
+            continue
+        full = set(range(a, b + 1))
+        if claimed is None or len(full) + len(rows) == claimed:
+            rows |= full
+        else:  # parity subset only when it makes the claimed count exact
+            for par in (0, 1):
+                sub = {n for n in full if n % 2 == par}
+                if len(sub) + len(rows) == claimed:
+                    rows |= sub; break
+    beats = []
+    bm = re.search(r'\bB(\d{3})-B(\d{3})\b', text)
+    if bm and claimed and 0 <= int(bm.group(2)) - int(bm.group(1)) <= 40:
+        beats = [f'B{n:03d}' for n in range(int(bm.group(1)), int(bm.group(2)) + 1)]
+    return {'job_ids': ids, 'rows': rows, 'beats': beats, 'jobs_claimed': claimed, 'kind': kind}
+
+
 def self_test():
     """Planted batch-message test (row 5451): parses ids, credits no prose, no GitHub."""
     staging = ('staging batch 21:12:03: 3 jobs, 9 files\n\n'
@@ -78,8 +156,27 @@ def self_test():
     assert parse_batch_message_ids('SKEL-B040 mentioned in prose, no batch header') == set()
     assert parse_batch_message_ids('staging batch soon: SKEL-B040 SKEL-B041') == set()
     assert parse_batch_message_ids('') == set()
+    # Row 5673 planted non-batch messages: the two named Noema commits name beats +
+    # a job count, no ids -> commit-level credit, no invented job ids.
+    for msg in ('noema U5 12 jobs B041-B048 cumulative 72/100',          # a426f41
+                'noema ultimatum U8 12 jobs cumulative 108/100 B041-B048'):  # b971208
+        p = parse_nonbatch_message(msg)
+        assert p['jobs_claimed'] == 12 and p['beats'] == [f'B{n:03d}' for n in range(41, 49)] and not p['job_ids'], (msg, p)
+    p = parse_nonbatch_message('W/CODE 22:14 done-unreviewed CTX-ASSET-B041,CTX-ASSET-B042 appends (noema)')
+    assert p['job_ids'] == {'CTX-ASSET-B041', 'CTX-ASSET-B042'} and p['kind'] == 'work', p
+    p = parse_nonbatch_message('CLAIM CTX-W-B051..B059 owner:noema running (9 workers)')
+    assert p['kind'] == 'claim' and len(p['job_ids']) == 9 and 'CTX-W-B059' in p['job_ids'], p
+    p = parse_nonbatch_message('DONE CTX-C-B080/B081/B082 gaps[1] CLOSED + B082b/B082d BLOCKED rows0328-0339 done-unreviewed')
+    assert {'CTX-C-B080', 'CTX-C-B081', 'CTX-C-B082', 'CTX-C-B082b', 'CTX-C-B082d'} <= p['job_ids'] and not p['rows'], p
+    p = parse_nonbatch_message('RECIPE+TX 27 done-unreviewed rows 3062-3110,5125,5127 appends+HQ stats')
+    assert len(p['rows']) == 27 and 3062 in p['rows'] and 3063 not in p['rows'] and 5127 in p['rows'], p
+    assert parse_nonbatch_message('notes about CTX-W-B051 tomorrow')['job_ids'] == set()
+    assert parse_nonbatch_message('GITQ-MERGE land 41 job commits on moved head 703bf2c')['jobs_claimed'] is None
+    assert parse_nonbatch_message('CTX sync context/B060.md')['beats'] == []
+    assert parse_nonbatch_message(jobs)['job_ids'] == set()   # batch header: row 5451 owns it
     print('jobgrowth self-test OK: staging batch ids parsed (SKEL-B040, SKEL-B041, LAYER-B042-1); '
-          'sz-jobs +0/-0 line not credited; prose/bad-header credit nothing')
+          'sz-jobs +0/-0 line not credited; prose/bad-header credit nothing; '
+          'non-batch a426f41/b971208 shape = 12 jobs claimed over B041-B048, named ids/rows credited, claims named not growth')
     return 0
 
 
@@ -212,6 +309,14 @@ def build(offline=False):
     now = datetime.datetime.now(datetime.timezone.utc)
     per = collections.defaultdict(lambda: {'commits': 0, 'added': 0, 'removed': 0, 'files': set(),
                                            'beat_bytes': {}, 'first': None, 'last': None, 'authors': set(), 'steps': [], 'shas': []})
+    # Row 5673: non-batch commits (Noema direct) parsed from cached messages only.
+    nonbatch_by_sha = {}
+    for s, c in cache.items():
+        if c.get('jobs') or JOBRE.match(c.get('msg', '')) or re.search(r'^job: (\S+)', c.get('msg', ''), re.M):
+            continue
+        p = parse_nonbatch_message(c.get('msg', ''))
+        if p['job_ids'] or p['rows'] or p['beats']:
+            nonbatch_by_sha[s] = p
     unattributed = 0
     for s in shas:
         c = cache.get(s)
@@ -235,7 +340,9 @@ def build(offline=False):
             continue
         m = JOBRE.match(c['msg']); tr = re.search(r'^job: (\S+)', c['msg'], re.M)
         jid = tr.group(1) if tr else (m.group(1) if m else None)
-        if not jid: unattributed += 1; continue
+        if not jid:
+            if s not in nonbatch_by_sha: unattributed += 1
+            continue
         p = per[jid]; p['commits'] += 1; p['authors'].add(c['author']); p['shas'].append(s[:7] + ' ' + c['date'] + ' ' + c['msg'].splitlines()[0][:80])
         if c['files'] is None: p['unknown'] = True        # list-only commit (other writer): lines unknown
         for fn, a, d in (c['files'] or []):
@@ -311,8 +418,25 @@ def build(offline=False):
     batch_credited = set()
     for c in cache.values():
         batch_credited |= parse_batch_message_ids(c.get('msg', ''))
+    # Row 5673: work-kind non-batch commits credit the jobs/rows they name (known
+    # ids only); beat-range commits with no named ids are listed per commit below
+    # with their claimed count, so that work is counted, not read as 0-commit.
+    row_to_id = {}
+    for jid, j in jobs.items():
+        try: row_to_id[int(j.get('row'))] = jid
+        except (TypeError, ValueError): pass
+    nonbatch_credited, nonbatch_commits = set(), []
+    for s, p in sorted(nonbatch_by_sha.items(), key=lambda kv: cache[kv[0]].get('date', '')):
+        named = sorted(i for i in p['job_ids'] if i in jobs)
+        named_rows = sorted(r for r in p['rows'] if r in row_to_id)
+        if p['kind'] == 'work':
+            nonbatch_credited.update(named)
+            nonbatch_credited.update(row_to_id[r] for r in named_rows)
+        nonbatch_commits.append({'sha': s[:7], 'date': cache[s].get('date'), 'author': cache[s].get('author'),
+                                 'kind': p['kind'], 'jobs_claimed': p['jobs_claimed'], 'beats': p['beats'],
+                                 'job_ids': named, 'rows': named_rows})
     def _credited(jid):
-        if jid in batch_credited: return True
+        if jid in batch_credited or jid in nonbatch_credited: return True
         c = ledger_credit.get(jid)
         if c and (c['added'] > 0 or c['staging']): return True
         j = jobs.get(jid, {})   # SKEL/EXEC built directly on staging carry branch: muse/sz-next + commit: <sha>
@@ -328,6 +452,9 @@ def build(offline=False):
             'jobs_with_commits': len(out), 'family_expected_min': fexp, 'global_expected_min': gexp,
             'running_no_commit_flags': flags, 'done_but_no_growth': sorted(set(notdone)), 'done_queued_not_pushed': queued_owed,
             'ledger_credited_jobs': len(ledger_credit), 'batch_message_credited_jobs': len(batch_credited),
+            'nonbatch_credited_jobs': len(nonbatch_credited), 'nonbatch_credited_commits': nonbatch_commits,
+            'nonbatch_jobs_claimed_unnamed': sum(c['jobs_claimed'] or 0 for c in nonbatch_commits
+                                                 if c['kind'] == 'work' and not c['job_ids'] and not c['rows']),
             'last_finished': [dict(job=k, **out[k]) for _, k in fin[:5]], 'per_job': out, 'error': err}
 
 
@@ -347,5 +474,10 @@ if __name__ == '__main__':
     print('RUNNING WITH NO COMMIT PAST FAMILY TIME:')
     for f in res['running_no_commit_flags']:
         print(f"  {f['job']:<28} {f['owner']} {f['status']} {f['min_no_commit']} min (expected {f['expected_min']}) -> {f['action']}")
+    print(f"NON-BATCH CREDITED: {len(res['nonbatch_credited_commits'])} commits, {res['nonbatch_credited_jobs']} named jobs, "
+          f"{res['nonbatch_jobs_claimed_unnamed']} jobs claimed unnamed (beat-range commits):")
+    for c in res['nonbatch_credited_commits']:
+        if c['beats'] and not c['job_ids'] and not c['rows']:
+            print(f"  {c['sha']} {c['author']} {c['kind']}: {c['jobs_claimed']} jobs over {c['beats'][0]}-{c['beats'][-1]}")
     print('DONE BUT NO GROWTH (= not done):', res['done_but_no_growth'])
     if res['error']: print('ERROR:', res['error'])

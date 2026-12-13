@@ -75,8 +75,8 @@ def load_transcript(unit):
         # column; greedy (.+)\|$ swallowed it as speech ("kept verbatim"
         # x8) and B059.1 point id never parsed (panel orphan). Narration =
         # first cell after beat; beat ids may be point numbers.
-        m = re.match(r"^(B\d{3}(?:\.\d+|[a-z])?)(?:\s*s\d)?\s{2,}(.+)$", line.strip()) or \
-            re.match(r"^\|\s*(B\d{3}(?:\.\d+|[a-z])?)(?:\s+[^|]*)?\|\s*([^|]+?)\s*\|", line.strip())
+        m = re.match(r"^(B\d{3}(?:\.\d+[a-z]?|[a-z])?)(?:\s*s\d)?\s{2,}(.+)$", line.strip()) or \
+            re.match(r"^\|\s*(B\d{3}(?:\.\d+[a-z]?|[a-z])?)(?:\s+[^|]*)?\|\s*([^|]+?)\s*\|", line.strip())
         if m:
             # CTXREV-2213: trailing EDIT (...)/hinge parentheticals are meta,
             # not speech (unit-04 LOCKED: 5/5 defects were annotations, and

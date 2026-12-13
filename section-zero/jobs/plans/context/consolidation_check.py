@@ -57,7 +57,7 @@ if _uj.exists():
             _beat_defects.append(f"{unit.name}: beat {_b} in {_uj.name} has no beat file context/{_canon}.md")
     _locked = unit / "TRANSCRIPT_LOCKED.md"
     if _locked.exists() and _beats:
-        _rows = re.findall(r"^\|\s*(B\d{3}(?:\.\d+)?(?:s\d+)?)\s*\|", _locked.read_text(), re.M)
+        _rows = re.findall(r"^\|\s*(B\d{3}(?:\.\d+[a-z]?)?(?:s\d+)?)\s*\|", _locked.read_text(), re.M)
         for _r in _rows:
             if _r not in _beats:
                 _beat_defects.append(f"{unit.name}: TRANSCRIPT_LOCKED beat {_r} not in {_uj.name} beats (container drift)")
@@ -69,7 +69,7 @@ if _uj.exists():
     _drafts = sorted(unit.glob("TRANSCRIPT_v*.md"),
                      key=lambda p: int(re.search(r"_v(\d+)", p.name).group(1)) if re.search(r"_v(\d+)", p.name) else -1)
     if _drafts and _beats and not _locked.exists():
-        _drows = re.findall(r"^\|\s*(B\d{3}(?:\.\d+)?(?:s\d+)?)\s*\|", _drafts[-1].read_text(), re.M)
+        _drows = re.findall(r"^\|\s*(B\d{3}(?:\.\d+[a-z]?)?(?:s\d+)?)\s*\|", _drafts[-1].read_text(), re.M)
         if _drows and len(set(_drows) & set(_beats)) * 2 < len(set(_drows)):
             _beat_defects.append(f"{unit.name}: {_drafts[-1].name} beats {sorted(set(_drows))} barely overlap "
                                  f"{_uj.name} beats {_beats} (stale container, re-anchor before desc/PDF)")
@@ -83,12 +83,14 @@ if _uj.exists():
     # lists it (12 point beats had none, invisible to completeness).
     _tfile = _locked if _locked.exists() else (_drafts[-1] if _drafts else None)
     if _tfile is not None:
-        _trows = re.findall(r"^\|\s*(B\d{3}(?:\.\d+)?(?:s\d+)?)\s*\|", _tfile.read_text(), re.M)
+        _trows = re.findall(r"^\|\s*(B\d{3}(?:\.\d+[a-z]?)?(?:s\d+)?)\s*\|", _tfile.read_text(), re.M)
         if _trows and (_ud.get("retired") or not _beats):
             _beat_defects.append(f"{unit.name}: {_uj.name} is {'retired' if _ud.get('retired') else 'empty'} "
                                  f"(beats={_beats}) beside live {_tfile.name} rows {sorted(set(_trows))} "
                                  f"(re-anchor container before desc/PDF)")
         for _r in sorted(set(_trows)):
+            if re.fullmatch(r"B\d{3}\.\d+[a-z]", _r):
+                _beat_defects.append(f"{unit.name}: {_tfile.name} beat {_r} letter suffix breaks BEAT_IDS.md (letters = versions); renumber to point id at lock")
             _canon = _alias.get(_r, re.sub(r"s\d+$", "", _r))
             if not (_ctx / f"{_canon}.md").exists():
                 _beat_defects.append(f"{unit.name}: {_tfile.name} beat {_r} has no beat file context/{_canon}.md")
@@ -102,7 +104,7 @@ if _uj.exists():
     _drafts2 = sorted(unit.glob("TRANSCRIPT_v*.md"),
                       key=lambda p: int(re.search(r"_v(\d+)", p.name).group(1)) if re.search(r"_v(\d+)", p.name) else -1)
     if _locked2.exists() and _drafts2 and _drafts2[-1].stat().st_mtime > _locked2.stat().st_mtime:
-        _rowrx = r"^\|\s*B\d{3}(?:\.\d+)?(?:s\d+)?\s*\|.*$"
+        _rowrx = r"^\|\s*B\d{3}(?:\.\d+[a-z]?)?(?:s\d+)?\s*\|.*$"
         _lrows = [re.sub(r"\s+", " ", l.strip()) for l in re.findall(_rowrx, _locked2.read_text(), re.M)]
         _drows2 = [re.sub(r"\s+", " ", l.strip()) for l in re.findall(_rowrx, _drafts2[-1].read_text(), re.M)]
         if _lrows != _drows2:

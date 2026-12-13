@@ -1,0 +1,95 @@
+[
+ {
+  "job_id": "TLDR-0648-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-0648-1213.md",
+   "jobs/ctx/12760.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-0648-1213.md": [
+    0,
+    329
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "5778/5833/6023 pending targets, 5832 duplicate 5673",
+  "enqueued_at": 1797162890.333823
+ },
+ {
+  "job_id": "CTXREV-0643-1213",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/consolidation_check.py",
+   "context/transcript_check.py",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/12610.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    21494,
+    22206
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "u12 v6 anchored 16/16 via 12664, reviews 12681, gaps honest 0 12647, letter-suffix gate L-504, ledger verdicts",
+  "enqueued_at": 1797162925.447989
+ },
+ {
+  "job_id": "SYNC-MERGE-0658",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12620.md",
+   "jobs/ctx/5673.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0658",
+  "author": "ravi",
+  "files": [
+   "context/jobgrowth.py",
+   "context/units/unit-05/v4work/render/p26.proj.json",
+   "context/units/unit-10/v1work/render/p18.proj.json",
+   "context/units/unit-10/v1work/render/p19.proj.json",
+   "context/units/unit-10/v1work/render/p20.proj.json",
+   "context/units/unit-10/v1work/scene_u10_v1.py",
+   "context/units/unit-10/v1work/shots_u10_v1.json",
+   "context/units/unit-10/v1work/shots_u10_v1.py",
+   "context/units/unit-11/desc_v1.json",
+   "context/units/unit-11/v1work/make_desc_u11.py",
+   "context/units/unit-11/v1work/render/p05.proj.json",
+   "context/units/unit-11/v1work/render/p06.proj.json",
+   "context/units/unit-11/v1work/render/p14.proj.json",
+   "context/units/unit-11/v1work/render/p15.proj.json",
+   "context/units/unit-13/v1work/render/p01.proj.json",
+   "context/units/unit-13/v1work/render/p02.proj.json",
+   "context/units/unit-13/v1work/render/p03.proj.json",
+   "context/units/unit-13/v1work/scene_u13_v1.py",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 157,
+  "lines_removed": 23,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 19 drifted text files"
+ }
+]

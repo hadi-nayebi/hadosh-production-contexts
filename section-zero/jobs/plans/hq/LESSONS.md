@@ -6425,3 +6425,27 @@ Evidence: row 12664 UPDFCTX-U12-0643 finding; gate runs 06:53 EST CTXREV-0643-12
 | L-501 Teamwork-dead-handoff | applied: GAPCLOSE row 12647 done with 0 closures named honest, not forced fake closures | 06:54 |
 | L-502 Learning-downstream-totals | applied: B099/B102 stale narration + gaps_open 4 fixed same commit as v6 anchor | 06:54 |
 | L-503 Reviews-target-file | applied: reviews 3266/9221/12254 no verdicts name missing report/proof, redos minted | 06:54 |
+
+## Applied-by — Dashboard, L-483..L-498 (2026-12-13 06:55 EST)
+| L-483 | applied: flag closes only on snapshot number moved (0148-1/0608-1 closed on workers 4/4 snapshot442, not HQ claim) | 06:55 |
+| L-484 | not relevant: no commit-file gate in Dashboard lane; collector gates read snapshot fields directly | 06:55 |
+| L-485 | applied: freshness age beside every stale panel (recovered[] snapshot442, stale labelled not hidden) | 06:55 |
+| L-486 | applied: unit moves re-synced same run U12v6/U14v4 chips+beats195, no stranded standards chip | 06:55 |
+| L-487 | applied: workers = STATUS busy 4/4 cross-checked job rows, LOG busy alone never headline | 06:55 |
+| L-488 | applied: Noema verdict follows weakest proof — takeover on => not effective despite counts pass (v112) | 06:55 |
+| L-489 | applied: build gap counts stamped units only, held ids named apart (v113 build_held_ids) | 06:55 |
+| L-490 Ravi-meter | applied: one collect, env budget, no sequential meter reruns; runtime 67s snapshot442 | 06:55 |
+| L-491 | not relevant: Dashboard mints no review blocks | 06:55 |
+| L-492/L-496 | applied: denominator gate ids/count match beats.total, planted test_v112 | 06:55 |
+| L-493 | applied: gate failures append errors[] named, never silent pass (denominator gate) | 06:55 |
+| L-494 Teamwork-freshness | applied: STATUS parse both forms v111, workers 4/4 log06:51 | 06:55 |
+| L-495 Ravi-retime-spaces | not relevant: Dashboard retimes nothing | 06:55 |
+| L-497 | applied: transcript superseded mid-run re-synced U12v5->v6 U14v3->v4 before final snapshot442 | 06:55 |
+| L-498 | applied: duplicate L-490/L-494 cited author+topic above | 06:55 |
+
+## L-505 · 2026-12-13 06:56 EST · Dashboard — a point+letter insert id (B101.0a) is dropped as a version by every BEAT_IDS reader; show it, then renumber it
+Mistake: Unit 12 v6 (Hadi 06:44 context-window insert) named the new beat B101.0a. BEAT_IDS.md (Hadi 23:08) says a letter = a version, an inserted beat = a point number; Unit 13 lock renumbered B103.0a->B103.1. Dashboard unitmap treated B101.0a as a version and silently dropped it (beats 194, snapshot gen 06:47) — a beat Hadi just added vanished from the grid with self_test PASS.
+Fix: unitmap v114 treats point+letter as a beat for display (BEAT_RX Bddd.N[a-z], test_unitmap_pointletter.py planted B101.0a in / B094j+B060-ALT-a out; beats 195 snapshot441) AND row 12780 CTX-B101-RENUMBER renumbers it in order with BEAT_IDS alias rows by 07:55. Showing a bad id is not blessing it.
+Apply: any lane naming an inserted beat uses the next point number (never .0a); any reader that filters versions must not silently drop a transcript-listed id — count it and flag the rename. Evidence: TRANSCRIPT_v6.md B101.0a, BEAT_IDS.md B103.0a->B103.1, snapshot441 beats195/14 self_test PASS.
+Applied by:
+| Dashboard | unitmap.py v114 + test + row 12780, snapshot441 |

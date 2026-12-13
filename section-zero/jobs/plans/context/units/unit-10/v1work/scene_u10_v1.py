@@ -153,7 +153,7 @@ def build(shot):
         for n in shot.get('phantoms', []):
             sphere(P(n), shot.get('ph_r', 0.09), emis(hexrgb('#fff3c4'), 10)); pj('node_' + n, P(n))
         for n in shot.get('halos', []):
-            halo(P(n), shot.get('halo_r', 0.8), hexrgb(NODES[n].get('col', '#fff3c4')), shot.get('halo_k', 0.3)); pj('node_' + n, P(n))
+            halo(P(n), shot.get('halo_r', 0.8), hexrgb(NODES[n].get('col', '#fff3c4')), shot.get('halo_k', 0.07)); pj('node_' + n, P(n))
         sphere(P('G'), shot.get('g_r', 0.12), emis(hexrgb('#fffbe8'), shot.get('g_strength', 14))); pj('node_G', P('G'))
         for f in shot.get('ghosts', []):
             for n in ('ideas', 'inventions', 'nature', 'people', 'places', 'actions', 'time', 'feelings'):

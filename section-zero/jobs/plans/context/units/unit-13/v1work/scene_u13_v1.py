@@ -69,6 +69,7 @@ def setup(shot):
     x = f.cross(u).normalized(); y = x.cross(f).normalized()
     co.rotation_mode = 'QUATERNION'; co.rotation_quaternion = Matrix((x, y, -f)).transposed().to_quaternion()
     cam.clip_start = 0.01; cam.clip_end = 1000
+    bpy.context.view_layer.update()   # camera matrix must be current before the first projection (w0 bug)
     return sc, co
 GOLD = '#fff1c2'; AMBER = '#ffc46b'; TEAL = '#5fe0d6'; LILAC = '#c9a8ff'; WHITE = '#f4f7ff'
 PAL = ['#9dc0ff', '#ffc46b', '#8fe39a', '#c9a8ff', '#7fe6e0', '#ffa78a', '#ffd27a']
