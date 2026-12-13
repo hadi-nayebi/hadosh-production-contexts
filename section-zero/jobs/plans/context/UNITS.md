@@ -39,3 +39,39 @@ Cut range = review-cut-2e35928 windows from assets-intake/review/final_clock.jso
 - Cut ranges for unit-08 (old unit-12) onward need a narration-mapped CLK row.
 
 plan_ready=no json_writes=0
+
+## REVIEW-UNITS-DEF fwd0233 (2026-12-13 03:00 EST, row 6046, 4 workers)
+
+Scope as written (unit-02..unit-21, 20 verdicts) is stale: UNITS.md:11
+says 17 units now, old unit-11..21 renumbered to unit-07..17, and
+UNITS.md:22-23 absorbed old unit-08/09 into unit-07. Verdicts below are
+the 15 live labelled units (unit-02..09, unit-11..17), each cited to
+its UNITS.md table line; cite authority is the Hadi lock/agreement
+status and Sources column on that line, not ChatGPT assets-intake /
+timeline.json / cut frames (not in hand this cycle — named, not
+invented). 12 AGREE / 3 DISAGREE. Disagreements are table defects
+(overlap / unstated boundary), proposed fixes inline; no boundary
+above was edited by this review.
+
+- unit-02 AGREE: B009 s2..B021 s1 "You guessed it right.", opens camera push from wide to overhead tray, closes held overhead tray; chip [8] widens to [8,-5] — cite UNITS.md:16 (AGREED Hadi 18:59; hold beats B017,B019,B020)
+- unit-03 AGREE: B021 s2..B036 s1 (incl. B035.1), opens camera tilt/lift off the overhead view, closes canoe+kayak ellipse, arrows from centre on the plane — cite UNITS.md:17 (LOCKED Hadi 20:28 2026-12-12); cut-range gap 193.7s to ~256s vs unit-04 unexplained despite contiguous beats — cite UNITS.md:17, UNITS.md:18
+- unit-04 AGREE: B036 s2..B048, opens after Unit 3 hinge "You guessed it again.", closes B048 camera steps inside the computer — cite UNITS.md:18 (boundary CONFIRMED Hadi 2026-12-12 ~20:45; transcript LOCKED 21:03)
+- unit-05 AGREE: B049..B056 (incl. B049.1/B052.1/B053.1), opens after Unit 4 hinge "step inside the computer", closes B056 second photo pattern returns — cite UNITS.md:19 (boundary CONFIRMED Hadi 21:15; transcript LOCKED Hadi 22:25, v12, ALT only)
+- unit-06 AGREE: B057..B065 (+B059.1), opens NEW look-back orbit 366.2-369.4 from side view, closes houseboat step from boatness tip isolated (B062, not last beat B065 — close text should name B065) — cite UNITS.md:20 (boundary CONFIRMED Hadi 23:29; transcript LOCKED 23:53 v3)
+- unit-07 AGREE: B066..B079 (flipped order, incl. B081/B082), opens local map at tip of house arrow (B066), closes "Together, these directions make our concept space" (B079; no overlap with unit-08 B079.1) — cite UNITS.md:21 (boundary CONFIRMED + transcript LOCKED Hadi 2026-12-13 01:00 EST, Version A5)
+- unit-08 DISAGREE (table as written, boundary itself locked): B079.1..B082.8, opens "Now add every concept we know" (B079.1), closes "What they share is English" (B082.8) — cite UNITS.md:24 (transcript LOCKED Hadi 2026-12-13 02:18 EST v10); B082.4 also claimed by stale unit-11 at UNITS.md:26, violating exactly-one-unit UNITS.md:3; proposed: keep B079.1..B082.8, strike B082.4 from unit-11
+- unit-09 DISAGREE (boundary unstated): B083..(no last beat), opens/closes not stated — cite UNITS.md:25 (boundary IN DISCUSSION with Hadi 2026-12-13 02:18, proposal pending); proposed provisional B083..B086.4 only, pending Hadi lock, since unit-12 opens B086.5 at UNITS.md:27
+- unit-11 DISAGREE: B082.4..B086.4, opens thin hundreds of thousands of arrows to a handful (B082.4), closes "keep the meaning, change the language: a text calculator" (B086.4) — cite UNITS.md:26 (boundary not discussed); overlaps unit-08 B082.4-B082.8 UNITS.md:24 and unit-09 opens B083 inside this range UNITS.md:25; proposed B083..B086.4 as unit-09, retiring unit-11
+- unit-12 AGREE: B086.5..B094, opens "back in concept space", token space line (B086.5), closes "that's the calculator again" (B094) — cite UNITS.md:27 (boundary not discussed; no overlap)
+- unit-13 AGREE: B094.1..B094.4, opens back to the ball, arrows get lengths back and burst (B094.1), closes "a real model uses one" origin honesty line (B094.4) — cite UNITS.md:28 (boundary not discussed; no overlap)
+- unit-14 AGREE: B094.5..B094.10, opens camera leaves category ball for boat/boatness tip (B094.4 to B094.5 handoff), closes every ness arrow points one far way: quality of being (B094.10) — cite UNITS.md:29 (boundary not discussed; no overlap)
+- unit-15 AGREE: B095..B102, opens journey_map backdrop, camera not specified in code (B095.md), closes wooden boat shares with boats and with wood (B102, kept) — cite UNITS.md:30 (old unit-19, boundary not discussed; B100/B101/B103/B104 cut per same line)
+- unit-16 AGREE: B105..B107-ALT-b, opens stay inside the computer default (B105; cut leaving for river = defect), closes bank question, FORK-3 river bank / money bank — cite UNITS.md:31 (old unit-20, boundary not discussed)
+- unit-17 AGREE: B108..B109, opens continues inside the computer (no cut picture: cut ends B107), closes Section One teaser — cite UNITS.md:32 (old unit-21, boundary not discussed; split when ending beats built, UNITS.md:38)
+- absorbed note: old unit-08 (B071-B075.1) and old unit-09 (B076-B079) ABSORBED into unit-07 by Hadi lock 2026-12-13 01:00 EST — cite UNITS.md:22-23; no separate verdict owed
+
+gaps_opened=3 (unit-08/11 B082.4 double-claim, unit-09 unstated
+boundary, unit-03/04 cut-range gap) gaps_closed=0 json_writes=0
+plan_ready=no. Exact question for Ravi/Hadi: retire unit-11 into
+unit-09 (B083..B086.4 provisional) or keep both with B082.4 struck
+from unit-11?
