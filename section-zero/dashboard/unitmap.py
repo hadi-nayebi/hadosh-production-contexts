@@ -93,6 +93,8 @@ def build():
     # held by ANOTHER unit's TRANSCRIPT_LOCKED; a re-filled container is a live unit again.
     lock_ids = {}
     for lf in glob.glob(f'{CTX}/units/unit-*/TRANSCRIPT_LOCKED.md'):
+        if 'LOCK ON HOLD' in open(lf, encoding='utf-8', errors='replace').read(400):
+            continue  # v107: lock paused (Unit 10 v7, Hadi 04:04) — newest TRANSCRIPT_vN is truth
         lock_ids[os.path.basename(os.path.dirname(lf))] = {canon(x)[0] for x in _transcript_ids(lf)}
     n = 0
     for i in range(1, 100):
@@ -118,7 +120,7 @@ def build():
         tdir = (slot or {}).get('transcript_dir', uid)
         lockf = f'{CTX}/units/{tdir}/TRANSCRIPT_LOCKED.md'
         src_ids, src = listed, f'units/{uid}/{uid}.json'
-        lock = os.path.exists(lockf)
+        lock = os.path.exists(lockf) and 'LOCK ON HOLD' not in open(lockf, encoding='utf-8', errors='replace').read(400)
         if not lock:
             # Unit 2's lock lives in TRANSCRIPT_v1.md header ('LOCKED by Hadi')
             for f in glob.glob(f'{CTX}/units/{tdir}/TRANSCRIPT_v*.md'):
@@ -215,6 +217,10 @@ def self_test(um=None, planted=False):
         for u in um['units']:
             if 'TRANSCRIPT_v' in (u.get('beat_source') or ''):
                 u['title'] = u['title'] + ' transcript v1 proposed'; break
+        for u in um['units']:  # planted on-hold shown locked (Unit 10 v7 class)
+            lf = f"{CTX}/units/{u.get('transcript_dir')}/TRANSCRIPT_LOCKED.md"
+            if os.path.exists(lf) and 'LOCK ON HOLD' in open(lf, encoding='utf-8', errors='replace').read(400):
+                u['state'] = 'locked'; break
     for b in ids:
         if b in al:
             errs.append(f'alias as beat: {b} (= {al[b]})')
@@ -228,6 +234,11 @@ def self_test(um=None, planted=False):
             named = re.findall(r'transcript v(\d+)', (u.get('title') or '') + ' ' + ' '.join(u.get('chips') or []), re.I)
             if named and any(x != m.group(1) for x in named):
                 errs.append(f"stale transcript version: {u['label']} title/chips name v{named} but source is v{m.group(1)}")
+    for u in um['units']:
+        lf = f"{CTX}/units/{u.get('transcript_dir')}/TRANSCRIPT_LOCKED.md"
+        if os.path.exists(lf) and 'LOCK ON HOLD' in open(lf, encoding='utf-8', errors='replace').read(400):
+            if u['state'] == 'locked' or 'TRANSCRIPT_LOCKED' in (u.get('beat_source') or ''):
+                errs.append(f"lock on hold shown locked: {u['label']} state={u['state']} source={u.get('beat_source')}")
     seen = set(ids)
     for u in um['units']:
         if not [b for b in u['beats'] if not b.get('hinge')]:

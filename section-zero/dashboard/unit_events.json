@@ -43,9 +43,9 @@
   "src": "units/unit-08/TRANSCRIPT_LOCKED.md + main chat 02:18"
  },
  "unit-11": {
-  "locked": "2026-12-13 03:59",
-  "pdf": "transcript v7 LOCKED by Hadi 03:59 (adjustments only in PDF build cycles)",
-  "src": "units/unit-10/TRANSCRIPT_LOCKED.md + main chat 03:59"
+  "proposed": "2026-12-13 04:18",
+  "pdf": "transcript v11 proposed · v7 lock ON HOLD (Hadi 04:04 reveal-at-end restructure)",
+  "src": "units/unit-10/TRANSCRIPT_LOCKED.md LOCK ON HOLD header + TRANSCRIPT_v11.md + main chat 04:04-04:18"
  },
  "unit-09": {
   "locked": "2026-12-13 03:03",
@@ -54,7 +54,8 @@
  },
  "unit-12": {
   "proposed": "2026-12-13 04:00",
-  "pdf": "transcript v2 proposed (opened by Hadi 03:59 after Unit 10 lock; held state lifted)",
-  "src": "main chat 03:59 + units/unit-11/TRANSCRIPT_v2.md"
+  "held": "2026-12-13 04:01",
+  "pdf": "transcript v2 proposed · held pending Unit 10 lock",
+  "src": "main chat 03:59 open / 04:01 pause + units/unit-11/TRANSCRIPT_v2.md"
  }
 }
