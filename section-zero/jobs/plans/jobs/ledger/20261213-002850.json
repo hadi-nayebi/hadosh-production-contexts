@@ -1,0 +1,99 @@
+[
+ {
+  "job_id": "LEARN-0022",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10509.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Learning verify 6075/6076 reviews, lessons L-410..L-416, uptake, HQ report",
+  "enqueued_at": 1797139277.9426606
+ },
+ {
+  "job_id": "DASH-FUTURE-GATE-0016",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-FUTURE-GATE-0016.md",
+   "jobs/ctx/10510.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "DASH-FUTURE-GATE-0016.md": [
+    0,
+    459
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "future-stamp gate exit16 in jobcommit.py",
+  "enqueued_at": 1797139442.6251543
+ },
+ {
+  "job_id": "TLDR-0021",
+  "author": "ravi",
+  "files": [
+   "context/B008.md",
+   "context/B010.md",
+   "context/B011.md",
+   "context/reports/TLDR-0021.md",
+   "jobs/ctx/10511.md",
+   "jobs/ctx/2399.md",
+   "jobs/ctx/2401.md",
+   "jobs/ctx/2403.md"
+  ],
+  "lines_added": 80,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B008.md": [
+    31095,
+    31429
+   ],
+   "B010.md": [
+    25682,
+    28956
+   ],
+   "B011.md": [
+    25119,
+    30917
+   ],
+   "TLDR-0021.md": [
+    0,
+    495
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "close B008/B010/B011 gaps plan-ready True x3; 2399/2401/2403 pending single-beat targets",
+  "enqueued_at": 1797139678.9224622
+ },
+ {
+  "job_id": "SWEEP-0028",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-03/appendix_v3.json",
+   "context/units/unit-03/desc_v3.json",
+   "context/units/unit-03/fresh_check_v3.md",
+   "playbooks/UNIT.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "fresh_check_v3.md": [
+    0,
+    3367
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -4,7 +4,7 @@
   "Hadi 00:10: the same comic images appeared twice in v2 (2×2 storyboard pages + collage pages). v3 keeps ONE set: the 6 collage pages (Unit 1 approved v9 shows its panels once, as collage; Unit 2 v3 made the same choice), plus one timeline page listing every panel with its spoken window and frame time. Every comic image appears once. Visual layer unchanged since Hadi's stamp (00:10); v3 only fills decisions, content and metadata."
  ],
  [
-  "1. B035.1 (old alias B035a; point number = inserted beat, letters = versions, Hadi 23:08, plans/context/BEAT_IDS.md) — NEW bridge beat, motion PROPOSED (not built; today B035's last frame simply holds)",
+  "1. B035.1 (old alias B035a; point number = inserted beat, letters = versions, Hadi 23:08, plans/context/BEAT_IDS.md) — NEW bridge beat, shown as NEW VISUAL (not yet in film) in P30; motion proposal below (today the film holds B035's last frame)",
   "Locked line: \"So speed needs its own direction, perpendicular to both. Can you find it?\" (TRANSCRIPT_LOCKED.md, Hadi 20:28). The proposal uses the cut's language and adds no camera move; the only camera move stays B036's drop on \"You guessed it again.\" (a) On \"So speed\", the orange speedboat tag (back beside the mint houseboat tag after the slide) pulses once, in the same style as B034's pair highlight. (b) On \"its own direction\", a faint warm shimmer lifts straight up off the speedboat tag, off the tray plane, with no arrow, line or label (sketched on P30). (c) On \"perpendicular to both\", the Size and Longer-history labels glint one after the other. (d) On \"Can you find it?\", the tray holds still for ~1 s while the viewer searches; B036's camera drop and grid answer the question. Nothing is revealed before \"You guessed it again.\" Everything lives in JSON (pulse, shimmer and glint keys on existing nodes) with no new asset. Audio: Ravi TTS take owed (row 9221), ~3.0 s at 4.8–5.4 syl/s. When it lands, everything after B035 shifts ~+3 s."
  ],
  [
@@ -26,5 +26,9 @@
  [
   "6. Audio owed (marked red on page 1 and under P28–P30)",
   "B035: the video still plays the old take \"Where could we show that difference on this map? … Its size or its history changes.\" (ASR-checked); balloons show the locked wording. B035.1: no take yet. Both are row 9221 (staging narration + Ravi take + ASR + pace check)."
+ ],
+ [
+  "7. 80% gate = actual visuals (Hadi 00:23, UNIT.md)",
+  "Every panel has a real picture: 32 panels are restyles of our own player frames; P30 (B035.1, not in the film yet) is a real picture in the same style (P28's frame + code-drawn speed shimmer), labelled NEW VISUAL (not yet in film). Proposals appear only beside pictures (appendix item 1). No proposal-only panel."
  ]
 ]

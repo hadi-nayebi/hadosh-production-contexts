@@ -86,3 +86,6 @@ Every unit gets plans/context/units/unit-NN/STRENGTHS_WEAKNESSES.md, written whi
 - ONE UNIT AT A TIME (Hadi 2026-12-12 20:23): never introduce the next unit until Hadi accepts the current unit after a full one-listen transcript. Units establish the transcript first so PDFs build on them as the visual reference for the rest of the video. No rushing.
 
 - 80% VISUAL CHECKPOINT (Hadi 2026-12-12 20:36): when any unit PDF computed score passes 80%, stop polishing and show it to Hadi; he stamps the visual layer (accept as final) or gives feedback before more polish. Description = existing video motion per line; only new beats get new intentional motion design, labelled proposed.
+
+## 80% GATE = ACTUAL VISUALS (Hadi 2026-12-13 00:23, binding)
+A unit PDF cannot score 80 or above unless EVERY beat/panel has an actual visual: a frame from our player, or — where the film is a black card, empty void, placeholder, missing slot or not built yet — a NEW panel created in the established style (extended from our established shots/assets, consistent with the walkthrough/ARC), labelled "NEW VISUAL (not yet in film)". Proposals may sit beside visuals, never instead of them. Scoring rule: any panel without an actual visual caps the total at 79. Hadi only stamps visual layers that are fully visual.
