@@ -142,6 +142,9 @@ def panel_at(pg, d, p, x, yv):
     COMIC['free_order'] = p.get('free_order', False); COMIC['ban1'] = p.get('ban1', []); COMIC['new'] = p.get('visual') == 'new'
     base = im.copy(); tries = [p['balloons']]
     if len(p['balloons']) == 2 and p['words'] <= 20: tries.append([' '.join(p['balloons'])])
+    if len(p['balloons']) == 2:  # v6: other split points of the same words, so a left-to-right / top-to-bottom order can be found (P17)
+        w = ' '.join(p['balloons']).replace('… …', ' ').split(); c = sorted(range(3, len(w) - 2), key=lambda i: max(len(' '.join(w[:i])), len(' '.join(w[i:]))))
+        for k in c[:8]: tries.append([' '.join(w[:k]).rstrip(',') + '…', '…' + ' '.join(w[k:])])
     if len(p['balloons']) == 1:  # LETTERING_STANDARD linked balloons: split one long sentence at a comma / middle, joined by "…"
         w = p['balloons'][0].split(); c = sorted(set([i + 1 for i, t in enumerate(w[:-1]) if t.endswith(',')] + list(range(2, len(w) - 1))), key=lambda i: max(len(' '.join(w[:i])), len(' '.join(w[i:]))))
         for k in c[:6]: tries.append([' '.join(w[:k]).rstrip(',') + '…', '…' + ' '.join(w[k:])])  # v6: more split points so a left-to-right / top-to-bottom order can be found

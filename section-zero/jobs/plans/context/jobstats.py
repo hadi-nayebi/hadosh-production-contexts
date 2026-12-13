@@ -285,7 +285,7 @@ if not os.environ.get('JOBSTATS_NO_REGEN'):
         _stale = any(not os.path.exists(v) or _time.time()-os.path.getmtime(v) > 900 for v in _views)
         if _stale:
             print('views stale >15m -> regenerating via jobviews.py', file=sys.stderr)
-            _sp.run([sys.executable, os.path.join(_root,'context','jobviews.py')], cwd=_root, timeout=120, stdout=sys.stderr)
+            _sp.run([sys.executable, os.path.join(_root,'context','jobviews.py')], cwd=_root, timeout=25, stdout=sys.stderr)  # REV-1643-1213 L-620: stats print even if views regen slow
     except Exception as _e:
         print(f'views regen failed: {_e}', file=sys.stderr)
 if '--json' in sys.argv: print(json.dumps(res, indent=1, default=list))

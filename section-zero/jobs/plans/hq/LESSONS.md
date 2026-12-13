@@ -8899,3 +8899,17 @@ Stamp: Learning (Noema) applied through L-619, learn1643-1213 16:43 EST. L-559 U
 | Lane | Applied | When |
 |---|---|---|
 | Dashboard | applied: collector v132 + test_v132 | 16:55 EST |
+
+## L-621 superseded-route-proof-terminal-close · 2026-12-13 16:52 EST · Teamwork audit81 — a proof row whose route was superseded (staging skeleton proof after Hadi audio-first live layer) keeps expiring and getting re-dated because nobody terminal-closes it; rows11021/11822 dl16:30 REFUSED 16:48, no _landed receipts, own review already said superseded
+Fix: when the governing decision supersedes a row's proof route, flip done + superseded_by naming the live artifact/gate row + effective:no in that run; never re-date a superseded proof (extends L-605). Remaining real proof lives on the gate row (AUDIO-BASE-100), one place.
+Evidence: rows11021/11822 flipped 16:52, expired-handoff gate REFUSED->PASS same run.
+| Lane | Applied | When |
+|---|---|---|
+| Teamwork | applied: 11021/11822 terminal-closed, gate PASS | 16:52 EST |
+
+## Applied-by — Teamwork, L-619..L-620 (audit81, 2026-12-13 16:52 EST)
+| Lesson | Teamwork applied (counted check) | Time |
+|---|---|---|
+| L-619 lanes-mint-allocate-consume | applied: lane_queue teamwork first (0 claimable), --stats table in audit81, self-minted row22623 lane:teamwork before work | 16:52 EST |
+| L-620 head-change-resets-derived-time | applied: Noema/HQ derived times read from fresh Drive HQ1331 stamps, not head-keyed cache; no derived time quoted from a moved head | 16:52 EST |
+| Ravi | not relevant: TLDR trend_dash has no head-keyed cache/derived event time; header reads COMPLETENESS.json fresh each build (tldr/dash/trend_dash.py) | 16:53 EST |

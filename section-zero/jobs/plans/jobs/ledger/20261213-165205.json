@@ -1,0 +1,173 @@
+[
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: ALLOC-1640 n-915 fallback correction: GAPCLOSE producer sublane, UPDF-VERIFY reviews, claimable denominator, takeover flip-share definition",
+   "?/done: ALLOC-1640 topic109: render cap 1+atomic prep, sublane+reviewer routing, takeover denominator fm fields"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "Dashboard review effective:yes wrong1 unlaned waiting-hadi/done-unreviewed 42",
+  "enqueued_at": 1797198338.1143258
+ },
+ {
+  "job_id": "FIX-PUSHER-QUEUE-DRAIN",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-PUSHER-QUEUE-DRAIN.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FIX-PUSHER-QUEUE-DRAIN.md": [
+    0,
+    1902
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "closed done: defect gone, queue 2 oldest 1.55min own_calls 145, sustained max queue 7/69min blobGET 0, no code change",
+  "enqueued_at": 1797198339.429682
+ },
+ {
+  "job_id": "TLDR-1643-1213",
+  "author": "ravi",
+  "files": [
+   "context/B099.md",
+   "context/B107.md",
+   "context/reports/TLDR-1643-1213.md",
+   "jobs/ctx/22489.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B099.md": [
+    81588,
+    81902
+   ],
+   "B107.md": [
+    82905,
+    83175
+   ],
+   "TLDR-1643-1213.md": [
+    0,
+    392
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B099/B106/B107 gaps closed; 11762/12590 re-owned",
+  "enqueued_at": 1797198361.1230717
+ },
+ {
+  "job_id": "JSONC-STUDY-STRUCTURE",
+  "author": "ravi",
+  "files": [
+   "context/JSON_COMPARTMENTS.md",
+   "context/reports/JSONC-STUDY-STRUCTURE.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 122,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "JSON_COMPARTMENTS.md": [
+    6742,
+    13381
+   ],
+   "JSONC-STUDY-STRUCTURE.md": [
+    0,
+    198
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: findings 32/32 prevents19 allows13"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "lessons L-618 L-619 applied",
+  "enqueued_at": 1797198391.7928941
+ },
+ {
+  "job_id": "GHBUDGET-SINCE-KEY",
+  "author": "ravi",
+  "files": [
+   "context/reports/GHBUDGET-SINCE-KEY.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "GHBUDGET-SINCE-KEY.md": [
+    0,
+    163
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "norm buckets since 600s test PASS",
+  "enqueued_at": 1797198395.0070522
+ },
+ {
+  "job_id": "AUDIO-U06-PAUSE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19233.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797198667.6882553
+ },
+ {
+  "job_id": "SYNC-MERGE-1651",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11021.md",
+   "jobs/ctx/11562.md",
+   "jobs/ctx/11822.md",
+   "jobs/ctx/11986.md",
+   "jobs/ctx/21755.md",
+   "jobs/ctx/22449.md",
+   "jobs/ctx/5167.md",
+   "jobs/ctx/5785.md",
+   "jobs/ctx/6600.md",
+   "jobs/ctx/7473.md"
+  ],
+  "lines_added": 179,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1652",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/jobstats.py",
+   "context/units/unit-04/build_pdf_u04_v6.py"
+  ],
+  "lines_added": 11,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

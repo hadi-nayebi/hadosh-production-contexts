@@ -1,5 +1,110 @@
-# JSON COMPARTMENTS — spec (migration worker owns the schema body; do not edit it here)
+# JSON COMPARTMENTS — the scene timing schema (beat-compartments/1, landed 2026-12-13)
 
+Hadi 2026-12-13 15:58: *"is there an objectively correct way of compartmentalizing the JSON so these
+problems are impossible?"* The problem: the same moment was stored many times as absolute film
+seconds (beat start/end, clip time, a second per-voice-mode copy, music anchors…), inserts shifted
+some copies and not others, and from 1:24 the Ravi voices ran 6–8 s ahead of the picture. This schema
+makes that state **unwritable**: no field below the root can hold a film time.
+Red-team classes 1–32: `JSON_COMPARTMENTS_REDTEAM.md`. Planted proof: `tools/test_compartments.py`.
+Learning-lane structure study below (§ Findings) — its two "do not copy" warnings are honoured:
+no stored duration (contra OTIO), no per-beat `from`/`playbackRate`/infinite layer (contra Remotion).
+
+## The model (an edit decision list, like every NLE)
+
+```
+film  = ordered units     (root "units": order is the decision; no unit start is stored)
+unit  = ordered beats     (beats [first, last]; ranges tile the film, checked)
+beat  = a closed compartment (everything inside is beat-local seconds from 0)
+```
+
+**Film time is derived, never stored.** Beat start = sum of the durations of the beats before it.
+The compiler derives it at load (`MuseScene.resolveSequence` in `compiler/v2/player.js`, Python twin
+`system/capture/scene_sequence.py`, hooked into `resolveIncludes` / `scene_include.load`, so the live
+launcher, audio pages and every tool see the same numbers). The only stored derived value is the root
+`duration` cache, refreshed by `tools/sequence_cache.py`; the validator ERRORs if it disagrees.
+
+## Beat timing — exactly one of three forms, duration always derived
+
+```jsonc
+"timing": { "src": [89.4158, 97.7818] }     // picture beat: legacy picture composition at
+                                            // src[0] + local time, held at src[1]; dur = out − in
+"timing": { "lead_s": 0.25, "tail_s": 0.2 } // spoken beat: dur = lead + longest-mode take + tail
+"timing": { "hold_s": 2.5 }                 // silent beat
+"timing": { …, "pause_after_s": 2.0 }       // a pause is a VALUE on the beat before it
+```
+
+No `start`/`end`/`duration_s`/`take_s` may be stored (validator ERROR). Swap in a longer clone take
+and the beat grows; everything after it moves together — voice, picture, music anchors.
+
+## Voice — one onset for every mode
+
+```jsonc
+{ "id": "voice-16", "beat": "B016", "at": 0.29,   // at = beat-local SPEECH onset (sync point)
+  "asset": "size-voice",
+  "voices": { "hadi_held": "size-voice",          // modes differ ONLY by asset id
+              "ravi": { "asset": "ravi-b016", "gain": 0.871 } } }  // gain/fades/sourceStart/len ok
+```
+
+Every variant file is placed so its first spoken word lands on `at`:
+`file start = beat start + at − (variant speech onset − sourceStart)`. In a lead/tail beat `at` is
+derived (`lead_s + onset`) and must not be stored. A variant `time` field does not exist in the
+schema — that copy was the 1:24 bug. Sound effects: `{beat, at}`, `at` = beat-local file start,
+asset must be in root `sequence.sfx_approved`. Clip audio assets carry measured file properties
+(`tools/audio_meta.py --write`): `dur_s`, `speech_s`, `sha256`; change the file without
+re-measuring and the validator ERRORs. Takes are never stretched (`rate` ≠ 1 is an ERROR).
+
+## Picture
+
+- **Legacy composition** (root tree, cues, tracks, cameras, warps, signals, grade, spaces): a source
+  composition on its own timecode, reached per beat via `timing.src`. Its internal times are source
+  time, never film time; a pause in B016 holds the picture and shifts voice + picture together.
+  Beats without `src` show **no** legacy picture (background only) — leftover visuals cannot bleed
+  past their beat (frozen B039 is structural now). Its 6 legacy `clock` hold-wrappers are counted
+  by the validator (INFO); new work never adds one.
+- **New visuals** live in the compartment: `beat.visual.nodes` (beat-local, drawn only during the
+  beat) or `unit.visual.nodes` (unit-local; cross-beat spans anchored to beats:
+  `"time": [["@B036", 0.4], ["@B037", 1.2]]`). Every layer needs an explicit end inside its
+  compartment; `offset`/`time_shift` wrappers are ERRORs. Speech-coupled events anchor to `word_id`
+  in the beat's word table, never to bare seconds.
+
+## Music
+
+Anchors and generated edits anchor to beats, never seconds:
+`plan.anchors: [{beat: "B049", bar: 9}, {at: ["B030", 0.0], bar: 35, as_fill: true}]`,
+`edits: [{bars: [35, 67], at: ["B030", 0.0], …}]`. Ducking derives from resolved voice spans at
+load. After any pause/take change: `tools/music_fill.py ROOT --write` (validator ERRORs on stale
+edits). `integration.playUntil` is a beat id. Deep links `?t=B037` resolve through the same timeline.
+
+## Writing tools (none can emit an absolute time)
+
+| tool | job |
+|---|---|
+| `tools/audio_layout.py ROOT --pause B016 2.0 / --lead / --tail / --hold / --check` | edit values |
+| `tools/sequence_cache.py ROOT` | refresh the root duration cache |
+| `tools/music_fill.py ROOT --write` | regenerate beat-anchored music edits |
+| `tools/audio_meta.py ROOT --write` | measure take files after a swap |
+| `tools/compartments_migrate.py <tree> --write` | one-way migration from absolute form (done) |
+| `tools/validate_compartments.py ROOT [--manifest]` | schema + red-team checks; film manifest hash |
+| `plans/context/time_insert.py` | RETIRED for compartment films: an insert is a `pause_after_s` |
+
+## Validator (deterministic ERRORs; planted cases in `tools/test_compartments.py`)
+
+Stored film time/duration below root · variant time copies · narration speech overlap in any voice
+mode · speech/window outside its beat (strict for lead/tail beats) · anchors to missing beats ·
+layers without end or outside their compartment · offset wrappers · duplicate beat ids, fragment
+included twice, units not tiling in order · missing asset/file, stale dur/speech/sha · silent beat
+with voice, sfx not approved · music in seconds or without a beat anchor · root cache disagreeing
+with the derived total · declared pause bounds breached · variant fork/rejoin/default/end-state
+contract broken. `validate_scene.py` runs these whenever the root has `"sequence"`.
+
+## Identity at migration (2026-12-13, vs the v98 interim fix)
+
+195 beat windows, film duration, 11 music joins, B001–B039 picture clock: **exact** (0 ms).
+Narration identical except variant takes moving from file-start to speech-onset alignment
+(mixed 19 clips −20…+290 ms; ravi 35 clips): B011–B031 Ravi first words now land exactly where the
+Hadi takes' do. RAVI-mode onsets equal MIXED-mode onsets by construction.
+
+---
 ## Findings (JSONC-STUDY-STRUCTURE)
 
 Learning, 2026-12-13 16:50 EST, row 22129. Spec body absent at study time, so the
