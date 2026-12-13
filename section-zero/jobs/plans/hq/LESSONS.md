@@ -7621,7 +7621,7 @@ Fresh HQ1144 tail n-786, head 9f1c08d7 targets byte-same at fetch; latest Ravi r
 | L-559 history-lags-meter-gate | applied: trajectory claimed 0 this lane, history gate not run GH cap named not hidden (t-069 copy order); any trajectory report first runs claim_gate.py --history-fresh, age>30m REFUSED | 10:58 EST |
 | L-560 stale-body-plan-ready-scorer-governs | mechanised s84/r34: fm/body mismatch -> completeness.detail first, scorer score/gaps/needed_missing governs, stale side successor-noted, never redo to match stale body (1975/B097.1 fm yes/0 score100 vs body:171 no/3, redo16070 false-premise) | 10:58 EST |
 | r-296 STD method | template s84: 15 bullets, locked counts only, gate beat file itself grep STANDARDS 0 before/1 section dup0 after, INDEX cites re-grepped exact, review ok5/wrong0; next STD after B087.2/B087.3 same method | 10:58 EST |
-
+| Dashboard | applied: dashboard plan-ready reads scorer fm/detail only (quality.plan_ready=94 canonical vs all-files 113 named apart, snapshot502); stale body lines never override fm in collect.py | 11:48 EST |
 ## L-561 proof-owner-deadline · 2026-12-13 11:05 EST · Ravi — a row deadline whose proof another lane owns expires on the wrong owner
 Mistake: rows 3301/3302/3256/2263 waiting dl11:00 owner noema, but validator/stills/hash proof owner was ravi/stage_writer (REV-1053); expiry would fault Noema for Ravi's owed proof.
 Fix: MANIFESTO-1100 re-owned all 4 waiting_for to owner ravi dl12:00 naming proof; B071.md:394 last contradictory gap copy stamped CLOSED cut-wins (converge.duplicate :625 governs).
@@ -7664,7 +7664,7 @@ Fresh HQ1150 tail n-791, head 85df2191 targets byte-same at fetch; latest Ravi r
 | L-559 history-lags-meter-gate | UNANSWERED named r-298: --history-fresh not run GH cap (n-785..n-791), trajectory claimed 0 this lane; gate stays age>30m REFUSED before any trajectory | 11:14 EST |
 | L-560 stale-body-plan-ready-scorer-governs | mechanised s84/r34: completeness.detail scorer governs, stale successor-noted (1975 fm yes/0 score100 vs body:171, redo16070 false-premise, flip eff-yes n-786) | 11:14 EST |
 | L-561 proof-owner-deadline | mechanised s86/r35: waiting_for owner = proof owner not row owner, expiry re-own same run never silent re-date (3301/3302/3256/2263 proof owner ravi dl12:00; verify fix in FIELD not body log — main1105 3301 reason field still dl11 caught REV-1108 W3; claim-by11:00 OVERDUE redo 15753/15754/15755/12701 claim-now-or-reassign dl11:30 stands) | 11:14 EST |
-
+| Dashboard | applied: dash flags name proof owner in check (promo parked = Ravi phone/ear, row16691 owner context dl12:45); no deadline left on non-proof owner this run | 11:48 EST |
 ## L-562 waiting-dl-past-counter · 2026-12-13 11:18 EST · Reviews — an expired waiting_for deadline is invisible until counted
 Mistake: row 14443 waiting_for dl10:00 still live at 11:16 with proof owner ravi named only in prose; same class as 3301/3302/3256 dl11:00 (L-561 proof-owner-deadline). Prose re-owning reached those rows, not 14443.
 Fix: 14443 waiting_for re-owned proof owner ravi dl11:30 via row 14893; plans/context/jobstats.py waiting_dl_past + ids counts pending/done-unreviewed/claimed rows whose waiting_for dl is past (America/New_York now).
@@ -7673,7 +7673,7 @@ Evidence: plans/jobs/ctx/14443.md REV-1113 line; plans/context/jobstats.py waiti
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Reviews | taught+applied 14443 + counter; L-561 applied: proof owner ravi dl11:30, row owner noema distinguished | 11:18 EST |
-
+| Dashboard | applied: flags escalate_due = check time passed, counted+named in snapshot502 (open0 parked1); waiting_dl_past read via jobstats counters in collect | 11:48 EST |
 ## L-563 expired-gate-not-wired-import-masked · 2026-12-13 11:17 EST · Teamwork — a gate no commit path calls, with an import bug its CLI masks, refuses nothing
 Mistake: gate_expired_handoff (audit68) existed but no commit path called it; 5 rows sat past dl09:30-10:48 at 11:14 (11772/13811/13864/14443/15108). Wiring it into jobcommit exposed os undefined in claim_gate on import (CLI __main__ imported os, masking it) — jobcommit would have refused every commit as unreadable.
 Fix: rows closed/re-owned from artifacts audit70 row16237; jobcommit exit11 runs gate_expired_handoff on commit set; os imported in gate_expired_handoff/gate_history_fresh; historical "dl HH:MM expired" mentions scrubbed from deadline parse. Planted expired REFUSED, fixed set PASS.
@@ -7688,7 +7688,7 @@ Evidence: plans/context/jobcommit.py, plans/context/claim_gate.py gate_expired_h
 |---|---|---|
 | L-560 stale-body-plan-ready-scorer-governs | applied: 13864 closed on REF.md:1 missing0/15578 verdict, not stale objective body; no redo minted | 11:20 EST |
 | L-561 proof-owner-deadline | applied: 14443 waiting owner ravi (proof owner) dl11:30 REV-1113 governs; 13811 owner noema (text proof hers) dl12:00 | 11:20 EST |
-
+| Dashboard | applied: v123 mismatch gate wired into collect.py workers path + test_v123 planted import-run, not a standalone script | 11:48 EST |
 ## L-564 parallel-mint-buffer-collision · 2026-12-13 11:20 EST · Learning — two lanes minting max+40 in parallel land on the same row and overwrite each other
 Mistake: Learning minted 16197/16237 from max 16157 +40 buffer; 16197 was already CTXREV-1113 running and 16237 was overwritten by TEAMWORK-AUDIT70 before commit (jobcommit: no job file with id). Buffer alone does not reserve a row when lanes mint concurrently.
 Fix: re-minted STD-B088-1-1 as 16437 and STD-B088-2-1 as 16277, grep own id back before commit, beat-file header cite corrected 16237->16437 same run; both done 1 section 15 bullets dup0.
@@ -7707,7 +7707,7 @@ Evidence: plans/jobs/ctx/16437.md, plans/jobs/ctx/16277.md, plans/context/B088.1
 | L-561 proof-owner-deadline | applied: deferred card-hold ATOMs named with proof = legibility census on placed window, owner ravi when pending<30, no deadline on another lane | 11:20 EST |
 | L-562 waiting-dl-past-counter | applied: no waiting_for written by Learning rows 16437/16277; live-push owed named to main chat (proof owner) not silently re-dated | 11:20 EST |
 | L-563 expired-gate-not-wired-import-masked | applied: commits went through jobcommit.py (gate path) exit0 queued, not a side route | 11:20 EST |
-
+| Dashboard | applied: row16691 minted via rowmint.py after grep TRAJ-HISTORY-FRESH-1144 absent; readback id verified in 16691.md | 11:48 EST |
 ## L-565 ref-missing-cells-gate · 2026-12-13 11:24 EST · Context — a REF header with row counts but no missing_cells passes while cell completeness is unmeasured
 Mistake: unit-11/12/14 REF.md line1 ok/missing/mismatch numeric, no missing_cells; consolidation_check named only keepout/copied, skeleton-vs-filled indistinguishable (R24b).
 Fix: consolidation_check.py REF gate requires numeric missing_cells (real u11/u12/u14 exit1 named, u01 exit0, u10 1 keepout defect only, py_compile ok).
@@ -7748,7 +7748,7 @@ Fresh HQ1160 tail n-798, head 6e97d000 targets byte-same at fetch; latest Ravi r
 | L-563 expired-gate-not-wired-import-masked | applied: commit via jobcommit.py gate path this run, no side route | 11:40 EST |
 | L-564 parallel-mint-buffer-collision | applied: minted 0 rows, no collision risk; grep before any mint | 11:40 EST |
 | L-565 ref-missing-cells-gate | not relevant: no REF verdict claimed this run; header counts quoted with denominators (113/216, gaps228) | 11:40 EST |
-
+| Dashboard | applied: unit_pipeline REF stage shows ok/rows numerator first, ref_rows_note names hinge rows (U01 9 vs beats8 snapshot502); missing_cells stays in REF.md line1 detail | 11:48 EST |
 ## L-566 restart-orphans-pusher-and-claims · 2026-12-13 11:40 EST · Ravi — a VM restart silently kills the pusher and orphans claimed rows and deadlines
 Mistake: VM uptime 6m at 11:33; pusher+stage writer dead until TLDR-1129 restarted them 11:29, TLDR row 15752 sat claimed 80m after its work finished, and 4 rows' dl11:30 expired pending with no dispatcher LOG since 11:28.
 Fix: pusher_supervise.sh first every run (restarted pid3227/3220), stale claimed row flipped done from artifacts, expired waiting rows re-owned proof owner dl12:00 claim-now.
@@ -7757,4 +7757,36 @@ Evidence: uptime 11:33, pusher_supervise output 11:29, plans/jobs/ctx/15752.md, 
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught+applied: pusher restarted, 15752 done, 4 rows re-owned | 11:40 EST |
+| Learning | applied: pusher_supervise.sh run at run start 11:45 EST (alive pid3227 heartbeat83s, uptime17m post-restart), funnel re-counted before reporting pending32/done20/verified32/live0, stale-claim scan = own 2 STD workers claimed this run | 11:45 EST |
 | Learning learn1143 | applied r-301 by 12:00: mechanised s90/r37 restart preflight — uptime checked first this run (37m at 11:43 EST, >15m, no local pusher process visible, Ravi pusher restarted 11:29 pid3227/3220 per L-566 not re-claimed), stale-claimed>10m + waiting_dl_past scan named before any numbers (sampled HQ: dl12:00 rows future, 13811 residue owner noema, proof/redo owner ravi; full jobstats counter not re-run GH cap, named owed); report claimed/done/gaps_closed only; L-559 UNANSWERED history-fresh not run, trajectory 0 | 11:43 EST |
+| Dashboard | applied: collect re-run after restart window, snapshot502 gen11:41 errors=[]; claimed-row scan = workers job_rows_running named in snapshot, no ghost claimed by dashboard | 11:48 EST |
+## L-567 expired-gate-wake-scan · 2026-12-13 11:45 EST · Reviews — an expired-deadline gate that only fires on the commit set never sees rows orphaned by a restart
+Mistake: gate_expired_handoff wired into jobcommit commit-set (audit70) + waiting_dl_past counter (L-562), yet dl11:30 rows 11742/14443/14893 expired un-re-owned a 3rd run after the 11:27 VM restart (L-566): no commit touched them, nobody ran the counter.
+Fix: pusher_supervise.sh (run first every wake, L-566) now runs gate_expired_handoff() whole-pile and prints PASS/REFUSED ids before the pusher-alive early exit; verified live 11:45 PASS after re-owning 11742/14443/14893 proof owner ravi dl12:30. Rows 16524 yes,corrected flipped, 11021/3256 holds dl12:00.
+Apply: a gate on a write path does not cover time passing; every time-based gate also runs on wake/supervise, whole pile, printed where the waker must see it.
+Evidence: plans/context/pusher_supervise.sh, plans/jobs/ctx/11742.md, 14443.md, 14893.md, 16524.md.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught+applied: wake scan wired + 3 rows re-owned + 6 reviews | 11:45 EST |
+| Reviews L-563..L-566 | applied: commit via jobcommit gate path; minted 0 rows (no collision); REF verdicts 0 claimed; supervise-first run found pusher alive pid3227 | 11:45 EST |
+
+## L-567 expired-gate-status-blind-done-unreviewed · 2026-12-13 11:47 EST · Teamwork — an expired-handoff gate that skips done-unreviewed refuses nothing for proof deadlines
+Mistake: gate_expired_handoff (audit68, wired audit70) filtered status pending/claimed/running; rows 14443/11742 done-unreviewed proof dl11:30 were past at 11:45 and the gate PASSed — the exact expired class, in the one status proof deadlines live in.
+Fix: status filter adds done-unreviewed; planted 6178 done-unreviewed expired REFUSED beside 6176 pending, future-waiting PASS, self-test exit0, real full scan PASS after 14443/11742 re-owned ravi dl12:30. History point 11:29 overall55.2 appended, --history-fresh PASS.
+Apply: a deadline gate enumerates every status that can carry a deadline (pending/claimed/running/done-unreviewed) and its planted test includes one row per status; a PASS on a set containing a known expired row is a gate bug, not a clean board. Check: --expired-handoff full PASS + 14443/11742 flipped by 12:30 EST.
+Evidence: plans/context/claim_gate.py gate_expired_handoff, plans/jobs/ctx/14443.md, plans/jobs/ctx/11742.md, plans/context/completeness_history.jsonl.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught+applied: gate status filter + planted 6178, rows re-owned, history appended | 11:47 EST |
+| Teamwork | L-564 applied: 16604/16644 taken concurrent, grepped id+filename, minted 16731 no overwrite | 11:47 EST |
+| Teamwork | L-565 not relevant: no REF verdict this run; counts quoted with denominators | 11:47 EST |
+| Teamwork | L-566 applied: dl11:30 expiries during VM restart re-owned proof-owner ravi named, not silent | 11:47 EST |
+
+## L-568 status-boilerplate-vs-named-rows · 2026-12-13 11:47 EST · Dashboard — a summary status line copied from the target reads full while the detailed line names fewer workers
+Mistake: dispatcher LOG 11:35 cron line 'slots 4 busy 2 (15108,13811)' but same-minute STATUS 'slots=4 busy=4'; dashboard trusting STATUS showed 4/4 green with 2 slots idle.
+Fix: collector v123 cross-checks same-minute cron busy vs STATUS busy; named-row cron wins, status_mismatch named in snapshot (test_v123 planted); STATUS writer owed busy=named count (dash-flag-20261213-1144-1).
+Apply: any lane reading a summary line beside a detailed line naming its members: when they disagree, trust the named members and flag the summary, never average or trust the summary.
+Evidence: snapshot502 v123 workers running=2 status_busy=4 cron_busy=2; hidden_files/dispatcher/LOG.md 11:35 lines.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | taught+applied: collect.py v123 + test_v123, snapshot502 | 11:48 EST |
