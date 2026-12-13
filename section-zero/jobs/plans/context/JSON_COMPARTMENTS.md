@@ -67,6 +67,16 @@ re-measuring and the validator ERRORs. Takes are never stretched (`rate` ≠ 1 i
   compartment; `offset`/`time_shift` wrappers are ERRORs. Speech-coupled events anchor to `word_id`
   in the beat's word table, never to bare seconds.
 
+## Provenance — every compartment and layer carries `src` (North Star, Hadi 17:09)
+
+Each beat and each new layer node points at the decision that made it:
+`"src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B049"` (transcript line), a PDF panel
+(`unit-05 PDF v3 panel 12`), or a context/job row id. Units whose compartments all carry `src` are
+marked `"src_complete": true`; there a missing `src` is a validator **ERROR**, elsewhere a warning
+until that unit is migrated. All 15 units are src_complete at landing. The legacy picture
+composition predates this and is counted as INFO, not errored; new layers inside beats/units must
+carry `src` from their first commit.
+
 ## Music
 
 Anchors and generated edits anchor to beats, never seconds:

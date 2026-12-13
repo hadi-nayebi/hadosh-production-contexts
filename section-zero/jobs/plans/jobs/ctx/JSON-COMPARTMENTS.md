@@ -11,7 +11,7 @@ attempts: 0
 target_file: plans/context/JSON_COMPARTMENTS.md
 report: plans/context/JSON_COMPARTMENTS_REDTEAM.md
 tier: T0
-waiting_for: "manifesto 17:00 claim deadline: lane learning+reviews claim by 2026-12-13 17:30 EST or main reassigns same hour; gate row pending unclaimed since mint while parked rows wait behind it"
+waiting_for: "claimed 17:07 EST by Ravi main migration worker (ALLOC-1720, n-935 stale-fm fix); 380 parked rows unpark on migration land + validator proof"
 claim_path: "lane_queue.py learning first; gate row is the bottleneck, claim before self-minted work"
 measurable: "spec plans/context/JSON_COMPARTMENTS.md exists; all 32 REDTEAM classes (24 + 25-28 n-902 + 29-32 n-904) prevented by structure with planted bad case failing; migration live, validator 0 errors, narration overlap impossible in every voice mode, beat duration derived never stored, word-ID anchoring; only then 380 parked rows unpark by one batch job"
 rules: "Hadi 2026-12-13 15:58-16:00 objectively correct from every angle; no absolute film time below root; no old-form timing edits until migration lands; Hadi 16:11 Learning+Reviews investigate/improve, Ravi main defines rows and monitors"

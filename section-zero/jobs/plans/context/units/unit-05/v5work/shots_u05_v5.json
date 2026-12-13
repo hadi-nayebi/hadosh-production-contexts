@@ -1,5 +1,107 @@
 [
  {
+  "panel": 8,
+  "kind": "speed",
+  "eye": [
+   -1.967,
+   -2.372,
+   6.15
+  ],
+  "target": [
+   0.283,
+   0.309,
+   0.088
+  ],
+  "samples": 32,
+  "lens": 35,
+  "r": 0.0261,
+  "col_v4": true,
+  "why": "v5 fresh v9: raised to el 60 same side (az -130) so every arrow shows a side-on cone (min 38 deg vs 19.7 in v4)"
+ },
+ {
+  "panel": 9,
+  "kind": "speed",
+  "eye": [
+   5.253,
+   3.92,
+   4.39
+  ],
+  "target": [
+   0.283,
+   0.309,
+   0.088
+  ],
+  "dim": {},
+  "axes": [
+   {
+    "name": "size",
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     2.6,
+     0,
+     0
+    ],
+    "col": "#7d7a72",
+    "r": 0.007,
+    "strength": 0.3,
+    "head": [
+     0.09,
+     0.022
+    ]
+   },
+   {
+    "name": "history",
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     2.0,
+     0
+    ],
+    "col": "#7d7a72",
+    "r": 0.007,
+    "strength": 0.3,
+    "head": [
+     0.09,
+     0.022
+    ]
+   },
+   {
+    "name": "speed",
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     0,
+     2.0
+    ],
+    "col": "#7d7a72",
+    "r": 0.007,
+    "strength": 0.3,
+    "head": [
+     0.09,
+     0.022
+    ]
+   }
+  ],
+  "samples": 32,
+  "lens": 35,
+  "r": 0.0232,
+  "col_v4": true,
+  "why": "v5 fresh v9: real 3/4 view from the OTHER side (az 36, el 35), every head side-on (min 41.7 deg)",
+  "axes_note": "axes thinner/dimmer grey with small heads so they don't read as boat arrows"
+ },
+ {
   "kind": "straight",
   "axis": [
    1,
@@ -425,14 +527,14 @@
   "R": 1.6,
   "samples": 32,
   "eye": [
-   5.247,
-   -5.991,
-   2.364
+   4.5,
+   -5.75,
+   2.0
   ],
   "target": [
-   -0.941,
-   -1.66,
-   -0.421
+   -0.9,
+   -1.4,
+   -0.3
   ],
   "lens": 30,
   "average": {
@@ -441,7 +543,8 @@
   },
   "strength": 0.8,
   "panel": 25,
-  "r": 0.029
+  "r": 0.029,
+  "why": "v5 fresh v9: carrack head was hidden under the speedboat shaft (tip-to-other-shaft clearance 1.7 px) -> camera search, clearance 10.9 px"
  },
  {
   "kind": "straight",

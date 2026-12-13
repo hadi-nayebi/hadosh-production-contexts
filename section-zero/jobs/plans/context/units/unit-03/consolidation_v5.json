@@ -30,7 +30,7 @@
    "label": "Every line: live spoken time + beat-local + what moves",
    "weight": 15,
    "done": 1.0,
-   "evidence": "desc_v5.json: 31 panels, every balloon word aligned to live ASR word times (389/391 words), moves 31/31; P30 now = what live shows (frozen frame, then B035 slide tail), proposal only as a separate note (Noema P30 fix)."
+   "evidence": "desc_v5.json: 31 panels, every balloon word aligned to live ASR word times (389/391 words), moves 31/31; P30 now = what live shows (frozen frame, then B035's slide returning the tag home), proposal only as a separate note (Noema P30 fix)."
   },
   {
    "id": "clock",
@@ -76,14 +76,14 @@
   }
  ],
  "left": [
-  "Hadi's last 1%: (a) B035.1 motion taste call (shimmer/glint/still PROPOSED, appendix 1; film today = frozen frame then B035 slide tail); (b) P31 = stamped staging B036 frame; live's pre-lock B036 drop keeps the tag fan (frame 265.20 s) - keep stamped as the target (default) or swap",
-  "FILM DEFECTS recorded for the main chat (not PDF items): live audio != locked wording by ASR (two ASR runs agree: B025 Hadi clone drops 'And'; B026 clone says 'compare in both'; B032-05 heard 'Yeah' for 'Yet' - ear confirm; live B036 s1 exact). File overlaps (t0+dur > next t0): 4, all in B032 (file tails 0.17-0.64 s); no speech overlap. B032 speech gaps between its clips are only 0.03-0.26 s (B032-01->02 0.03 s); B032-05 'Yet both are boats' speech runs 0.33 s past B032's window end into B033 (228.98 vs 228.65 s). B035 slide split by the B035.1 hold: the picture freezes 255.97-261.57 s mid-slide and the rest of B035's slide plays under 'perpendicular to both. Can you find it?' (frames 260.50/263.90 s). Hadi clone takes owed for B035 and B035.1 (Ravi voice live)."
+  "Hadi's last 1%: (a) B035.1 motion taste call (shimmer/glint/still PROPOSED, appendix 1; film today = frozen frame, then B035's slide returning the tag to its home spot); (b) P31 = stamped staging B036 frame; live's pre-lock B036 drop keeps the tag fan (frame 265.20 s) - keep stamped as the target (default) or swap",
+  "FILM DEFECTS recorded for the main chat (not PDF items): live audio != locked wording by ASR (two ASR runs agree: B025 Hadi clone drops 'And'; B026 clone says 'compare in both'; B032-05 heard 'Yeah' for 'Yet' - ear confirm; live B036 s1 exact). File overlaps (t0+dur > next t0): 4, all in B032 (file tails 0.17-0.64 s); no speech overlap. B032 speech gaps between its clips are only 0.03-0.26 s (B032-01->02 0.03 s); B032-05 'Yet both are boats' speech runs 0.33 s past B032's window end into B033 (228.98 vs 228.65 s). B035 slide split by the B035.1 hold: the picture freezes 255.97-261.57 s mid-slide (speedboat tag right of home), then the rest of B035's move - the size slide returning - plays under 'perpendicular to both. Can you find it?': at 263.90 s the tag is back at its home spot left of the houseboat tag (frames 260.50/263.90 s; x 685 -> 636.8 px = P26/P27, fresh_check_v5). Hadi clone takes owed for B035 and B035.1 (Ravi voice live)."
  ],
  "changes_title": "v4 → v5",
  "changes": [
   "Clock: every time is now live v97 (12f52f4b) mixed mode (was staging), each line also as a beat-local offset (BRIEF 16:12); ASR word times of the live clips.",
   "Show-once: P23 merged into P22 and P28 into P27 (identical stamped held frames; 2 balloons each, reading order) - Noema's NOEMA_XCHECK_U03.md flag; v4's p23/p28 emphasis (row 11956) reverted = stamped pictures unchanged.",
-  "P30 (B035.1) = live held frame at 260.50 s; description says what live shows (frozen 255.97-261.57 s, then the B035 slide tail); the shimmer/glint proposal is a separate labelled note only (Noema P30 fix).",
+  "P30 (B035.1) = live held frame at 260.50 s; description says what live shows (frozen 255.97-261.57 s, then B035's size slide returning: tag back at its home spot by 263.90 s); the shimmer/glint proposal is a separate labelled note only (Noema P30 fix).",
   "P31 description = live (camera drop under way, tag fan kept, [6, 2]); stamped picture kept.",
   "Music: live join recorded = 208.2846 s (bar 59 -> 35, seam 0.60, 1-beat crossfade, under B030), replacing the old 225.93 s staging note.",
   "New page: live audio check per beat (clips, voice, speech span, beat-local onset, ASR vs locked, overlaps); B036 s1 hinge checked on the live take.",

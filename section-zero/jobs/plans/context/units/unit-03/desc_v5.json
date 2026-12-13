@@ -235,9 +235,9 @@
     ],
     [
      0.22,
-     0.34,
+     0.33,
      0.45,
-     0.42
+     0.445
     ]
    ],
    "moves": "The galleon lifts up the guide to the top of the tray; history axis draws through the centre; handwritten \"Longer history\" (top) and \"More recent designs\" (bottom) write on.",
@@ -438,7 +438,10 @@
     "voice-025"
    ],
    "frame_live": 162.71,
-   "frame_t_staging": 159.97
+   "frame_t_staging": 159.97,
+   "asr_notes": [
+    "delete locked \"and\" -> live \"\""
+   ]
   },
   {
    "panel": 9,
@@ -606,7 +609,10 @@
     "voice-026"
    ],
    "frame_live": 175.35,
-   "frame_t_staging": 172.61
+   "frame_t_staging": 172.61,
+   "asr_notes": [
+    "insert locked \"\" -> live \"in\""
+   ]
   },
   {
    "panel": 11,
@@ -797,9 +803,9 @@
     ],
     [
      0.22,
-     0.34,
+     0.315,
      0.45,
-     0.42
+     0.43
     ],
     [
      0.22,
@@ -1165,7 +1171,7 @@
    "keepout": [
     [
      0.21,
-     0.35,
+     0.315,
      0.88,
      0.47
     ]
@@ -1234,7 +1240,10 @@
     "voice-b032-05"
    ],
    "frame_live": 227.31,
-   "frame_t_staging": 224.57
+   "frame_t_staging": 224.57,
+   "asr_notes": [
+    "replace locked \"yet\" -> live \"yeah\""
+   ]
   },
   {
    "panel": 24,
@@ -1495,11 +1504,11 @@
      0.47
     ]
    ],
-   "moves": "LIVE (v97, frame checked 260.50 s, groundtruth/live_v97/07815.png): the picture is FROZEN from 255.97 s to 261.57 s (root film clock hold, time_insert) on the frame shown: full tag fan, speedboat tag held slightly right of its home, mid-slide. \"So speed needs its own direction\" plays over the frozen frame. At 261.57 s the hold ends and the rest of B035's slide plays under \"perpendicular to both. Can you find it?\": at 263.90 s (07917.png) the speedboat tag has slid right, beside the houseboat tag, same camera. Nothing lifts or glints; no shimmer is in the film.",
+   "moves": "LIVE (v97, frame checked 260.50 s, groundtruth/live_v97/07815.png): the picture is FROZEN from 255.97 s to 261.57 s (root film clock hold, time_insert) on the frame shown: full tag fan, speedboat tag held slightly right of its home, mid-slide. \"So speed needs its own direction\" plays over the frozen frame. At 261.57 s the hold ends and the rest of B035's move plays under \"perpendicular to both. Can you find it?\": at 263.90 s (07917.png) the speedboat tag is back at its home spot left of the houseboat tag (same x as P26/P27: the size slide returning), same camera. Nothing lifts or glints; no shimmer is in the film.",
    "band": 0.34,
    "img": "p30.jpg",
    "clock": "live v97 (12f52f4b), mixed mode: clip start (liveclock.json) + faster-whisper word time; beat-local = t0 - live beat start",
-   "new_visual": "In the film (row 9221): the held B035 end frame (P28 frame); the code-drawn shimmer sketch is too faint to read (fresh check v4), so the picture = what the film shows now. Shimmer motion PROPOSED in words only.",
+   "new_visual": "live v97 frame 260.50 s (07815.png), frozen mid-slide; shimmer/glint PROPOSED only (separate note)",
    "badge": null,
    "visual": "frame",
    "matched": "13/13",

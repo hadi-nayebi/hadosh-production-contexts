@@ -18,7 +18,48 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Opens where Unit 8 ended (English beam tagged): camera settles in English local space at the beam tip; the yellow boat arrow (the idea we started with) lifts out of its cluster, tag boat, small wireframe boat at its tip.",
    "src": "units/unit-09/TRANSCRIPT_LOCKED.md:6",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.5,
+     0.0,
+     0.625,
+     0.2
+    ],
+    [
+     0.5,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.375,
+     0.4,
+     0.625,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.625,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.5,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.462,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p01.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 2,
@@ -36,7 +77,48 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): The carry, first half (~2 s, faster than the Unit 7 house move): the boat arrow slides down the English shared direction toward the one shared origin, dotted trail behind; spoken line fills the travel.",
    "src": "units/unit-09/TRANSCRIPT_LOCKED.md:7",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.625,
+     0.0,
+     0.875,
+     0.2
+    ],
+    [
+     0.5,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.5,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.155,
+     0.313,
+     0.264
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p02.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 3,
@@ -54,7 +136,72 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): The carry, second half (~2 s): through the shared origin and out along the Spanish (orange) direction toward its local cluster; English and Spanish tags on the two directions.",
    "src": "units/unit-09/TRANSCRIPT_LOCKED.md:7",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     0.125,
+     0.2
+    ],
+    [
+     0.375,
+     0.0,
+     0.5,
+     0.2
+    ],
+    [
+     0.75,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.125,
+     0.4
+    ],
+    [
+     0.25,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.5,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.625,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.625,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.5,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.637,
+     0.46,
+     0.967,
+     0.633
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p03.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 4,
@@ -74,7 +221,42 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Lands in Spanish local space: the yellow arrow settles onto the Spanish word arrow and they glow as one; tag barco appears at the shared tip.",
    "src": "units/unit-09/TRANSCRIPT_LOCKED.md:8",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.375,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.5,
+     0.8,
+     0.625,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.125,
+     0.139
+    ],
+    [
+     0.145,
+     0.03,
+     0.573,
+     0.139
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p04.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 5,
@@ -92,7 +274,60 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Hold: both local spaces (English left, Spanish right) glow on their directions from the shared origin, a soft arc links boat and barco: that trip = translation.",
    "src": "units/unit-09/TRANSCRIPT_LOCKED.md:9",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.875,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.625,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.5,
+     0.6
+    ],
+    [
+     0.625,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.326,
+     0.139
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p05.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 6,
@@ -106,7 +341,41 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Silent ~3 s pullback: both local clusters fade into single averaged points at their tips; new language directions fade in around the origin (teal, lilac, pink, green), words pop at their tips, beams settle into loose families (picture only, never narrated).",
    "src": "units/unit-09/TRANSCRIPT_LOCKED.md:10",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.625,
+     0.2
+    ],
+    [
+     0.25,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p06.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 7,
@@ -126,7 +395,54 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): The boat idea lights at each language tip as it is named: bateau (French, teal), Boot (German, lilac), fune (Japanese, pink), ghayegh (Persian, green), with barco and boat already lit; each tip gets a tiny wireframe boat.",
    "src": "units/unit-09/TRANSCRIPT_LOCKED.md:11",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.875,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.375,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.375,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.766,
+     0.276,
+     0.938
+    ],
+    [
+     0.762,
+     0.682,
+     0.99,
+     0.969
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p07.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 8,
@@ -144,7 +460,48 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Wide reveal: dozens of language directions in families from one origin; the naming line lands on the whole picture.",
    "src": "units/unit-09/TRANSCRIPT_LOCKED.md:12",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.5,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.676,
+     0.03,
+     0.952,
+     0.139
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p08.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 9,
@@ -164,7 +521,42 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Sentence pairs stream as strings of beads between language tips (books, laws, websites, subtitles): the training data, no hand-drawn directions.",
    "src": "units/unit-09/TRANSCRIPT_LOCKED.md:13",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.125,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.45,
+     0.265
+    ],
+    [
+     0.465,
+     0.03,
+     0.895,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p09.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 10,
@@ -184,7 +576,42 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Every direction wobbles (ghost copies at nearby angles): each streamed pair becomes a thread pulling two directions; one thread cannot fix them.",
    "src": "units/unit-09/TRANSCRIPT_LOCKED.md:14",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.125,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.399,
+     0.202
+    ],
+    [
+     0.418,
+     0.03,
+     0.849,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p10.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 11,
@@ -202,7 +629,36 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Millions of threads pull taut: ghosts collapse, each direction becomes one crisp line; because languages lean alike, one pair tightens several directions at once.",
    "src": "units/unit-09/TRANSCRIPT_LOCKED.md:14",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.125,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.435,
+     0.265
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p11.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 12,
@@ -222,7 +678,72 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): A faint chat-bubble outline (how most people met language models) gives way to a calculator outline: a sentence (bead string) is carried from the English tip to the Spanish tip — keep the meaning, change the language.",
    "src": "units/unit-09/TRANSCRIPT_LOCKED.md:15",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.875,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.375,
+     0.6
+    ],
+    [
+     0.5,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.125,
+     0.8
+    ],
+    [
+     0.25,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.875,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.25,
+     1.0
+    ],
+    [
+     0.375,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.458,
+     0.202
+    ],
+    [
+     0.48,
+     0.03,
+     0.803,
+     0.247
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p12.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 13,
@@ -240,7 +761,42 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Brief card: a glowing paper page, Attention Is All You Need · Google · 2017, with the translation arc behind it (the paper was first tested on translation). Card is code-lettered; it leaves within the beat.",
    "src": "units/unit-09/TRANSCRIPT_LOCKED.md:16",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.375,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.099,
+     0.251,
+     0.325
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p13.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 14,
@@ -260,7 +816,42 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): New pins and threads are added around the origin, including in directions that are not translation pairs: every relationship pins the directions down further.",
    "src": "units/unit-09/TRANSCRIPT_LOCKED.md:17",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.414,
+     0.202
+    ],
+    [
+     0.434,
+     0.03,
+     0.824,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p14.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 15,
@@ -278,7 +869,42 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Push forward along the English direction to its local cluster; all other languages fade into the dark → next unit opens back in English.",
    "src": "units/unit-09/TRANSCRIPT_LOCKED.md:17",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.625,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.446,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p15.jpg, balloon_boxes masked out (panels_v1.json)"
   }
  ],
  "beats": {
@@ -366,5 +992,6 @@
    "syl": 47,
    "line": 17
   }
- }
+ },
+ "keepout_method": "content boxes balloons must not cover, measured by keepouts_v1.py from panels_v1 lettered balloon placement; 0 overlaps with balloon_boxes"
 }

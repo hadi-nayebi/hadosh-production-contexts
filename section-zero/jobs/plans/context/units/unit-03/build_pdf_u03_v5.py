@@ -36,7 +36,7 @@ d.text((mar + 60, 425), C['cover_note'], font=fnt(36, True), fill=(30, 110, 50))
 bx0, bx1 = mar + 1900, W - mar - 60
 d.rounded_rectangle([bx0, 190, bx1, 290], 30, fill=(230, 225, 210)); d.rounded_rectangle([bx0, 190, bx0 + int((bx1 - bx0) * score / 100), 290], 30, fill=(214, 160, 40))
 d.text((bx0, 315), 'B035 + B035.1: Ravi takes of the LOCKED words, live v97', font=fnt(36, True), fill=(30, 110, 50))
-d.text((bx0, 360), 'B035.1 picture: frozen, then B035 slide tail · motion PROPOSED', font=fnt(36, True), fill=(190, 110, 20))
+d.text((bx0, 360), 'B035.1 picture: frozen, then the tag slides back home · motion PROPOSED', font=fnt(36, True), fill=(190, 110, 20))
 y = 570; d.text((mar, y), 'Checklist (weights add to 100)', font=fnt(54, True), fill=INK); y += 85
 for k, it in enumerate(C['items']):
     cx = mar + (k % 2) * (W // 2 - mar // 2); cy = y + (k // 2) * 78; m = mark(it['done'])
@@ -56,7 +56,7 @@ tx = W // 2 + 20; d.text((tx, y + 30), 'Transcript LOCKED · live v97 mixed · s
 for b, v in D['beats'].items():
     owed = False
     txt = v['text'] + ('  [NEW beat · Ravi take]' if b == 'B035.1' else '') + ('  (s1 hinge)' if b == 'B036' else '')
-    s = f"{v['speech'][0]:6.1f} +{v['beat_local'][0]:.2f}  {b}  {txt}"
+    s = f"{v['speech'][0]:6.1f} {v['beat_local'][0]:+.2f}  {b}  {txt}"
     for i, l in enumerate(textwrap.wrap(s, 88)): d.text((tx + (0 if i == 0 else 40), yy), l, font=fnt(26), fill=RED if owed else (40, 40, 40)); yy += 31
     yy += 3
 pages.append(pg)
@@ -68,7 +68,7 @@ def panel_at(pg, d, p, x, yv):
     n = p['note']
     tag = ' · hinge-in (Unit 2)' if n.startswith('hinge-in') else ' · hinge-out (Unit 3 ends)' if n.startswith('hinge-out') else \
           ' · NEW beat · motion PROPOSED' if n.startswith('NEW BEAT') else ''
-    d.text((x + 4, yv + ph + 16), f"P{p['panel']} · {p['beat']} · live {p['t0']:.1f}–{p['t1']:.1f} s · beat-local +{p['beat_local'][0]:.2f}{tag}",
+    d.text((x + 4, yv + ph + 16), f"P{p['panel']} · {p['beat']} · live {p['t0']:.1f}–{p['t1']:.1f} s · beat-local {p['beat_local'][0]:+.2f}{tag}",
            font=fnt(40), fill=RED if 'owed' in tag.lower() else GREY)
 def draw_timeline(d, ty):
     d.text((mar, ty), 'Unit 3 timeline (screen seconds): beats, speech, panel moments', font=fnt(48, True), fill=INK)
@@ -89,7 +89,11 @@ def draw_timeline(d, ty):
         d.text((X(fx) - 12, rows['panels'] + 32 + (int(str(p['panel']).rstrip('a')) % 2) * 34), str(p['panel']), font=fnt(26, True), fill=INK)
     for t in (UA, UB):
         d.line([X(t), ty + 95, X(t), ty + 470], fill=RED, width=6)
-    d.text((x0, ty + 540), f'Clock: live v97 (12f52f4b), mixed mode. Red lines: unit speech starts {UA:.1f} s ("You can add one more number…") · ends {UB:.1f} s ("You guessed it again."). Pink box = B035.1 window 258.92–264.52 (picture frozen 255.97–261.57). Green = speech (ASR word times).', font=fnt(32), fill=GREY)
+    cap = (f'Clock: live v97 (12f52f4b), mixed mode. Red lines: unit speech starts {UA:.1f} s ("You can add one more number…") · ends {UB:.1f} s ("You guessed it again.").',
+           'Pink box = B035.1 window 258.92–264.52 s (picture frozen 255.97–261.57 s). Green = speech (ASR word times).')
+    for k, l in enumerate(cap):
+        assert d.textlength(l, font=fnt(32)) < W - x0 - 60, 'timeline caption too wide'
+        d.text((x0, ty + 540 + k * 42), l, font=fnt(32), fill=GREY)
 def place_any(im, p, band, maxfrac=0.74):
     log, best = PU.place(im, p['balloons'], p['keepout'], band=band, maxfrac=maxfrac)
     return log, [c[2] for c in best]
@@ -101,7 +105,7 @@ ty = 860; d.text((mar, ty), 'Panels on the timeline (live v97 mixed mode, ASR wo
 for k, p in enumerate(P):
     cx = mar + (k // 16) * ((W - 2 * mar) // 2); cy = ty + (k % 16) * 86
     owed = p.get('audio_owed'); col = RED if owed else INK
-    d.text((cx, cy), f"P{str(p['panel']):<4}{p['beat']:<10} live {p['t0']:6.2f}–{p['t1']:6.2f} s  beat-local +{p['beat_local'][0]:5.2f}–{p['beat_local'][1]:5.2f}", font=fnt(32, True), fill=col)
+    d.text((cx, cy), f"P{str(p['panel']):<4}{p['beat']:<10} live {p['t0']:6.2f}–{p['t1']:6.2f} s  beat-local {p['beat_local'][0]:+6.2f}–{p['beat_local'][1]:+6.2f}", font=fnt(32, True), fill=col)
     t = ' '.join(p['balloon_text']); t = t if len(t) < 84 else t[:81] + '…'
     d.text((cx + 40, cy + 40), '“' + t + '”', font=fnt(28), fill=(70, 70, 70))
 pages.append(pg)
@@ -115,14 +119,14 @@ def textpage(title, items, hw=100, bw=112):
         y += 30
     pages.append(pg)
 def _bl(p):
-    bb = D['beats'][p['beat'].split('/')[0]]
-    return '' if bb['asr_vs_locked'] == ['exact'] else ' LIVE AUDIO vs LOCKED (ASR, beat ' + p['beat'] + '): ' + '; '.join(bb['asr_vs_locked']) + '.'
+    n = p.get('asr_notes')
+    return ' LIVE AUDIO vs LOCKED (ASR, beat ' + p['beat'] + ', this line): ' + '; '.join(n) + '.' if n else ''
 textpage('Written description: what is said (live v97, mixed mode), and what moves while it is said',
-         [(f"P{p['panel']} · {p['beat']} · live {p['t0']:.2f}–{p['t1']:.2f} s · beat-local +{p['beat_local'][0]:.2f}–{p['beat_local'][1]:.2f} s ({', '.join(p['clips'])})   “{' '.join(p['balloon_text'])}”",
+         [(f"P{p['panel']} · {p['beat']} · live {p['t0']:.2f}–{p['t1']:.2f} s · beat-local {p['beat_local'][0]:+.2f}–{p['beat_local'][1]:+.2f} s ({', '.join(p['clips'])})   “{' '.join(p['balloon_text'])}”",
            'On screen / moving (our video): ' + p['moves'] + (' [' + p['merged'] + ']' if p.get('merged') else '') + _bl(p)
            + ('   ▶ SEPARATE NOTE — ' + p['proposal'] if p.get('proposal') else '')) for p in P])
 textpage('Live audio check (v97 mixed mode): clips, speech span, beat-local onset, ASR vs locked, overlaps',
-         [(f"{b} · window {v['win'][0]:.2f}–{v['win'][1]:.2f} · speech {v['speech'][0]:.2f}–{v['speech'][1]:.2f} (beat-local +{v['beat_local'][0]:.2f}) · {', '.join(c + '/' + vv for c, vv in zip(v['clips'], v['voice']))}",
+         [(f"{b} · window {v['win'][0]:.2f}–{v['win'][1]:.2f} · speech {v['speech'][0]:.2f}–{v['speech'][1]:.2f} (beat-local {v['beat_local'][0]:+.2f}) · {', '.join(c + '/' + vv for c, vv in zip(v['clips'], v['voice']))}",
            'ASR: ' + v['asr'] + '  ⇒ vs locked: ' + '; '.join(v['asr_vs_locked'])) for b, v in D['beats'].items()] +
          [('Overlaps (file span t0+dur > next t0)', '; '.join(f"{o['prev']} -> {o['next']}: files overlap {o['file_overlap']:.3f} s, speech gap {o['speech_gap']:.3f} s" for o in D['overlaps']) or 'none')])
 sw = open(os.path.join(H, 'STRENGTHS_WEAKNESSES_v5.md')).read().split('\n')

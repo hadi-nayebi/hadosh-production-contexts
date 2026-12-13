@@ -49,7 +49,8 @@ for p in pp:
     out.append(dict(panel=p['panel'], beat=p['beat'], balloons=p['balloons'], balloon_text=p['balloons'], t0=t0, t1=t1,
                     frame_t=round((t0 + t1) / 2, 1), img=p['img'], visual='new', moves='NEW VISUAL (not yet in film): ' + MOVES[p['panel']],
                     src=f"units/unit-09/TRANSCRIPT_LOCKED.md:{b['line']}", note=''))
-json.dump(dict(version='v1', clock='unit clock, estimated from syllables (no audio yet)', panels=out,
+import keepouts_v1 as KO; KO.apply(out, pp)
+json.dump(dict(version='v1', keepout_method='content boxes balloons must not cover, measured by keepouts_v1.py from panels_v1 lettered balloon placement; 0 overlaps with balloon_boxes', clock='unit clock, estimated from syllables (no audio yet)', panels=out,
                beats={k: dict(text=v['text'], t0=v['t0'], t1=v['t1'], syl=v['syl'], line=v['line']) for k, v in beats.items()}),
           open(os.path.join(H, 'desc_v1.json'), 'w'), indent=1, ensure_ascii=False)
 print('total est', round(t, 1), 's;', len(out), 'panels')

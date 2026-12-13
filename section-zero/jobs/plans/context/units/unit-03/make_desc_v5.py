@@ -44,6 +44,10 @@ p27['balloon_text'] = [old[27]['balloon_text'][0], ' '.join(old[28]['balloon_tex
 p27['balloons'] = list(p27['balloon_text']); p27['text'] = ' '.join(p27['balloon_text'])
 p27['merged'] = 'P28 merged in (v5; Noema NOEMA_XCHECK_U03.md): v4 P27 and P28 were the same stamped held frame (panels_v2b p27 = p28 byte-identical); one picture, both lines in reading order.'
 p27['note'] = 'B034 question + B035 answer over one held picture'
+# balloon clearance fixes (fresh_check_v5.md: gap to 'Longer history' must be >= 6 px native)
+by[6]['keepout'][1] = [0.22, 0.33, 0.45, 0.445]
+by[14]['keepout'][1] = [0.22, 0.315, 0.45, 0.43]
+by[21]['keepout'][0] = [0.21, 0.315, 0.88, 0.47]
 for p in P: p['visual'] = 'frame'; p.pop('audio_owed', None); p['badge'] = None
 # align locked panel tokens to the live word stream
 ref = []
@@ -69,8 +73,10 @@ p30['note'] = 'NEW BEAT B035.1 (Ravi take live): picture = live held frame'
 p30['moves'] = ('LIVE (v97, frame checked 260.50 s, groundtruth/live_v97/07815.png): the picture is FROZEN from 255.97 s to 261.57 s '
                 '(root film clock hold, time_insert) on the frame shown: full tag fan, speedboat tag held slightly right of its home, '
                 'mid-slide. "So speed needs its own direction" plays over the frozen frame. At 261.57 s the hold ends and the rest of '
-                'B035\'s slide plays under "perpendicular to both. Can you find it?": at 263.90 s (07917.png) the speedboat tag has slid '
-                'right, beside the houseboat tag, same camera. Nothing lifts or glints; no shimmer is in the film.')
+                'B035\'s move plays under "perpendicular to both. Can you find it?": at 263.90 s (07917.png) the speedboat tag is back '
+                'at its home spot left of the houseboat tag (same x as P26/P27: the size slide returning), same camera. '
+                'Nothing lifts or glints; no shimmer is in the film.')
+p30['new_visual'] = 'live v97 frame 260.50 s (07815.png), frozen mid-slide; shimmer/glint PROPOSED only (separate note)'
 p30['proposal'] = ('PROPOSED, not in the film (Hadi taste call, appendix 1): faint warm shimmer lifting off the speedboat tag on '
                    '"its own direction", Size/History labels glint on "perpendicular to both", ~1 s still on "Can you find it?".')
 p31 = by[31]; p31['frame_live'] = 265.20
@@ -96,6 +102,13 @@ for b in ['B021', 'B022', 'B023', 'B024', 'B025', 'B026', 'B027', 'B028', 'B029'
     if b == 'B036': a_t = a_t[:len(l_t)]
     ops = [o for o in difflib.SequenceMatcher(a=l_t, b=a_t, autojunk=False).get_opcodes() if o[0] != 'equal']
     diff = ['%s locked "%s" -> live "%s"' % (o[0], ' '.join(l_t[o[1]:o[2]]), ' '.join(a_t[o[3]:o[4]])) for o in ops]
+    # attach each diff only to the panel whose balloon holds the diffed locked word(s) (fresh_check_v5: P9a/P10/P22)
+    for o, dtxt in zip(ops, diff):
+        anchor = l_t[o[1]:o[2]] if o[0] != 'insert' else l_t[max(o[1] - 1, 0):o[1] + 1]
+        own = [p for p in P if p['beat'].split('/')[0] == b and
+               any(norm(' '.join(p['balloon_text']))[k:k + len(anchor)] == anchor for k in range(len(norm(' '.join(p['balloon_text'])))))]
+        assert len(own) == 1, (b, dtxt, [p['panel'] for p in own])
+        own[0].setdefault('asr_notes', []).append(dtxt)
     sp = [(c['t0'] + c['words'][0][1], c['t0'] + c['words'][-1][2]) for c in cl if c['words']]
     beats[b] = dict(win=BT[b][:2], text=lock, clips=[c['clip'] for c in cl], voice=[c['default_voice'] for c in cl],
                     speech=[round(sp[0][0], 3), round(sp[-1][1], 3)] if sp else None,

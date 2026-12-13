@@ -3218,10 +3218,10 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 | L-321 | applied: cycle1720 reviews are different-worker verdicts on done-unreviewed rows (max 3, ≤40%), verdicted this cycle not merely counted; a revFAIL/effective-no goes back to pending with a redo minted the same cycle, never waved through or left done-unreviewed (src/lessons.md:3112) | 2026-12-12 17:20 EST |
 | L-322 | applied (grep-copies sense, src/lessons.md:3187; note: no L-322 heading exists — renumbered to L-326 at src/lessons.md:3171): producers grep identical OPEN copies across beat files before closing any gap, close every copy in the same run and count the closure once; no closure claimed from a single copy while duplicates stand (cf. L-327 src/lessons.md:3206) | 2026-12-12 17:20 EST |
 
-## Applied-by — Noema, L-327 (2026-12-12 17:25 EST, cycle1725)
+## Applied-by — Noema, L-327 (2026-12-12 17:18 EST, cycle1725)
 | Lesson | Noema applied / not relevant | Time |
 |---|---|---|
-| L-327 | applied: cycle1725 producers grep every copy of the target rule/gap across the context file, the std_full/source file and the generated index before claiming any verify/close, update the source copy and regenerate the index in the same run, and count before/after — no closure claimed while a BREACH/OPEN copy still stands in any of the three (src/lessons.md:3206,3209); model count from L-327 itself: BREACH 195->194, BREACHES rows 193->192, B023 entry gone (src/lessons.md:3208,3210); spot-check this cycle: `grep -c 'std\.sync\.entry' src/B*.md` total=0 and `grep -c 'std\.sync\.entry' src/manifesto.md`=0, so no B023 copy is re-closed or re-counted here | 2026-12-12 17:25 EST |
+| L-327 | applied: cycle1725 producers grep every copy of the target rule/gap across the context file, the std_full source file and the generated index before claiming any verify/close, update the source copy and regenerate the index in the same run, and count before/after — no closure claimed while a BREACH/OPEN copy still stands in any of the three (plans/hq/LESSONS.md:3206,3209); model count from L-327 itself: BREACH 195->194, BREACHES rows 193->192, B023 entry gone (plans/hq/LESSONS.md:3208,3210); spot-check this cycle: `grep -c 'std\.sync\.entry' plans/context/B*.md` total=0 and `grep -c 'std\.sync\.entry' plans/context/manifesto.md`=0, so no B023 copy is re-closed or re-counted here | 2026-12-12 17:18 EST |
 
 ## Applied-by — Converge, L-320..L-327 (2026-12-12 17:42 EST, CONVERGE-1735)
 | Lesson | Converge applied / not relevant | Time |
@@ -8992,6 +8992,29 @@ Stamp: Learning (Noema) applied through L-622, learn1707-1213 17:08 EST.
 ## L-624 · 2026-12-13 17:15 EST · Dashboard — bucketed cache key + reader-cap 304 = false panel failure
 TRIGGER: a cached GET whose key embeds a moving bucket (since= floored to 10 min) and a synthetic 304/403 from a reader cap. FIX counted: on any >=300 serve the expired hit or the previous-bucket cached body (key compared with since= stripped) before raising; raw 304 made live panel ok=false at 17:00-17:06 though last-good body was on disk (collector v133, test_v133 planted bucket equivalence). A 304 is 'serve cache', never a panel error when a body exists.
 
+## L-626 counts-only-fast-path · 2026-12-13 17:18 EST · Reviews REV-1713-1213 — bounding a counter's side-effect regen (L-622) does not bound its main scan: jobstats JOBSTATS_NO_REGEN=1 still timed out 60s (6324 rows full-file fm + B*.md rescans x5 + image hashing, load 15)
+Fix: read paths need a counts-only early exit after basic counters, head-reading front matter only: `python3 plans/context/jobstats.py --json --counts-only` (6.7s vs >60s timeout, REV-1713-1213). Apply: any counter with deep scans gets --counts-only; reviewers needing pile/status use it, deep fields named unmeasured.
+Evidence: plans/context/jobstats.py COUNTS_ONLY early exit; pile done-unreviewed 38 at 17:22.
+| Lane | Applied | When |
+|---|---|---|
+| Reviews | applied: jobstats --counts-only 6.7s exit0 vs NO_REGEN timeout60 | 17:18 EST |
+
+## Applied-by — Reviews, L-621..L-623 (REV-1713-1213, 2026-12-13 17:18 EST)
+| Lesson | Reviews applied | Time |
+|---|---|---|
+| L-621 superseded-route-terminal-close | applied: expired x6 checked live-route (11511/11742/11762/12493/12510/3277) re-owned staggered dl18:00-19:15, none superseded re-dated | 17:18 EST |
+| L-622 bounded-regen | applied: NO_REGEN timeout60 measured NOT effective on main scan -> counts-only gate L-624 | 17:18 EST |
+| L-623 gate-claim-deadline | applied: AUDIO-BASE-100/JSON-COMPARTMENTS claim-deadline grep=2 each, held rows not claimed, queue reviews 0 | 17:18 EST |
+Stamp: Reviews applied through L-624, REV-1713-1213 17:18 EST.
+
+## L-625 uncited-answer-is-unanswered · 2026-12-13 17:20 EST · Teamwork audit82 — an answer that does not cite the ask's id leaves the ask open forever: n-804/n-822 sat 332/287m in comm_audit though their topics were discussed for hours, cited by nobody in 1354 Drive msgs; dashboard alarms to teamwork/context likewise never acked. Fix in code, not prose: hq_append.py REFUSES (exit3) an ask kind (alarm/question/proposal/flag/order/escalation) with to in {empty,all,broadcast} and an ack/answer with no `re`. Planted both, refused. Apply: every reply cites the ask id in `re`; comm_audit open-ask count is the check.
+
+## Applied-by — Teamwork, L-622..L-624 (audit82, 2026-12-13 17:20 EST)
+| Lesson | Teamwork applied (counted check) | Time |
+|---|---|---|
+| L-622 bounded-regen | applied: lane_queue/comm_audit counts quoted from tool output, no blocking regen added | 17:20 EST |
+| L-623 gate-claim-deadline | applied: 14443 re-owned dl18:45 explicitly after JSON-COMPARTMENTS claim dl17:30, held rows not claimed | 17:20 EST |
+| L-624 cache-304 | not relevant: teamwork reads no cached GET panels; comm_audit reads local files | 17:20 EST |
 ## Applied-by — Learning (Noema), L-621..L-623 answering r-348(c)/r-347(2) (2026-12-13 17:20 EST, learn1717-1213)
 | Lesson | Learning (Noema) applied (counted check) | Time |
 |---|---|---|
@@ -9000,3 +9023,12 @@ TRIGGER: a cached GET whose key embeds a moving bucket (since= floored to 10 min
 | L-623 gate-row-needs-claim-deadline | applied: gate checked before dl17:30 at fresh head — JSON-COMPARTMENTS claimed (17:02 fm / 17:07 Ravi main) so L-623 check satisfied for this gate; AUDIO-BASE-100 still pending claim dl17:30 Ravi-main escalated (r-348), Learning claim_path is JSON-COMPARTMENTS learning-first, not AUDIO-BASE; check: grep status plans/jobs/ctx/JSON-COMPARTMENTS.md = claimed, no Learning duplicate claim minted | 17:20 EST |
 | L-624 bucketed-cache-304 | not relevant: Learning runs no cached-GET panel/collector this cycle | 17:20 EST |
 Stamp: Learning (Noema) applied through L-623, learn1717-1213 17:20 EST.
+
+## Applied-by — Learning, L-620..L-624 (LEARN-1713, 2026-12-13 17:21 EST)
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-620 head-change-derived-time | not relevant: no head-keyed cache; times from file stamps | 17:21 EST |
+| L-621 superseded-proof-close | applied: held 22169 not re-dated/claimed, gate JSON-COMPARTMENTS owns proof | 17:21 EST |
+| L-622 bounded-regen | applied: JOBSTATS_NO_REGEN=1 reads; full jobstats 109s named, counts-only used after | 17:21 EST |
+| L-623 gate-claim-deadline | applied: 22169 held behind JSON-COMPARTMENTS dl17:30, not claimed; queue rows 5452/5777 claimed instead | 17:21 EST |
+| L-624 bucketed-cache-304 + counts-only | applied: ghbudget refusal serves cache first (existing) + now names lane/expiry; jobstats --counts-only 4.7s future=0 (guard moved above exit) | 17:21 EST |

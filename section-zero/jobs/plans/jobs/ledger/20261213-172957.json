@@ -1,0 +1,248 @@
+[
+ {
+  "job_id": "TLDR-1657-1213",
+  "author": "ravi",
+  "files": [
+   "context/B088.1.md",
+   "context/B088.2.md",
+   "context/reports/TLDR-1657-1213.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/22703.md"
+  ],
+  "lines_added": 104,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B088.1.md": [
+    11061,
+    11712
+   ],
+   "B088.2.md": [
+    11436,
+    12087
+   ],
+   "TLDR-1657-1213.md": [
+    0,
+    562
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B088.1/B088.2 voice+staging gaps closed (4), expired 11161/12073/19153/19193 re-owned, L-621..623 applied",
+  "enqueued_at": 1797199856.6878142
+ },
+ {
+  "job_id": "UPDF-U13-RENDER-SLOT",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/22743.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint U13 render row (Noema n-927 blocker)",
+  "enqueued_at": 1797200227.3047488
+ },
+ {
+  "job_id": "JSONC-STUDY-STRUCTURE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/22129.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797200289.2892241
+ },
+ {
+  "job_id": "TOOLS-UPDATED-TZ-GUARD",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py",
+   "context/reports/TOOLS-UPDATED-TZ-GUARD.md",
+   "jobs/ctx/5452.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "TOOLS-UPDATED-TZ-GUARD.md": [
+    0,
+    270
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "5452 future_updated guard above counts-only exit",
+  "enqueued_at": 1797200468.3193312
+ },
+ {
+  "job_id": "AUDIO-LOAD",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19640.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "19640 done: live v99 839f00d0 generic sound streaming; phone check owed",
+  "enqueued_at": 1797200894.211652
+ },
+ {
+  "job_id": "SYNC-MERGE-1729",
+  "author": "ravi",
+  "files": [
+   "context/B002.md",
+   "context/B003.md",
+   "jobs/ctx/11511.md",
+   "jobs/ctx/11642.md",
+   "jobs/ctx/11742.md",
+   "jobs/ctx/11762.md",
+   "jobs/ctx/11986.md",
+   "jobs/ctx/12314.md",
+   "jobs/ctx/12493.md",
+   "jobs/ctx/12510.md",
+   "jobs/ctx/12560.md",
+   "jobs/ctx/12701.md",
+   "jobs/ctx/12880.md",
+   "jobs/ctx/14443.md",
+   "jobs/ctx/1547.md",
+   "jobs/ctx/21835.md",
+   "jobs/ctx/22409.md",
+   "jobs/ctx/22489.md",
+   "jobs/ctx/2263.md",
+   "jobs/ctx/3277.md",
+   "jobs/ctx/3290.md",
+   "jobs/ctx/5777.md",
+   "jobs/ctx/6600.md",
+   "jobs/ctx/8534.md",
+   "jobs/ctx/AUDIO-BASE-100.md",
+   "jobs/ctx/GAPCLOSE-EXEC1711-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD1703-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD1713-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN1707-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1708-1213.md",
+   "jobs/ctx/JSON-COMPARTMENTS.md",
+   "jobs/ctx/MANIFESTO-1700-1213.md"
+  ],
+  "lines_added": 245,
+  "lines_removed": 69,
+  "beat_bytes": {
+   "B002.md": [
+    46817,
+    47395
+   ],
+   "B003.md": [
+    46923,
+    46923
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 32 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1729",
+  "author": "ravi",
+  "files": [
+   "context/BRAINSTORM_NOEMA_RAVI_20261213.md",
+   "context/JSON_COMPARTMENTS.md",
+   "context/ghbudget.py",
+   "context/hq_append.py",
+   "context/units/unit-03/CHANGELOG_v5.md",
+   "context/units/unit-03/STRENGTHS_WEAKNESSES_v5.md",
+   "context/units/unit-03/appendix_v5.json",
+   "context/units/unit-03/build_pdf_u03_v5.py",
+   "context/units/unit-03/consolidation_v5.json",
+   "context/units/unit-03/desc_v5.json",
+   "context/units/unit-03/fresh_check_v5.md",
+   "context/units/unit-03/fresh_status.json",
+   "context/units/unit-03/make_cons_v5.py",
+   "context/units/unit-03/make_desc_v5.py",
+   "context/units/unit-04/balloons_drawn_v6.json",
+   "context/units/unit-04/build_pdf_u04_v6.py",
+   "context/units/unit-04/consolidation_v6.json",
+   "context/units/unit-05/desc_v5.json",
+   "context/units/unit-05/fresh_check_v9.md",
+   "context/units/unit-05/v5work/camfit_speed.py",
+   "context/units/unit-05/v5work/overlay_spec_u05_v5.json",
+   "context/units/unit-05/v5work/overlay_u05_v5.py",
+   "context/units/unit-05/v5work/render/p08.proj.json",
+   "context/units/unit-05/v5work/scene_u05_v5.py",
+   "context/units/unit-05/v5work/shots_u05_v5.json",
+   "context/units/unit-07/out/boxes_v3.json",
+   "context/units/unit-08/build_pdf_u08_v2.py",
+   "context/units/unit-08/desc_v2.json",
+   "context/units/unit-09/build_pdf_u09.py",
+   "context/units/unit-09/consolidation_v2.json",
+   "context/units/unit-09/desc_v1.json",
+   "context/units/unit-09/fresh_check_v2.md",
+   "context/units/unit-09/keepouts_v1.py",
+   "context/units/unit-09/make_desc_v1.py",
+   "context/units/unit-10/v2work/render/p07.proj.json",
+   "context/units/unit-10/v2work/render/p08.proj.json",
+   "context/units/unit-10/v2work/render/p11.proj.json",
+   "context/units/unit-11/appendix_v2.json",
+   "context/units/unit-11/build_pdf_u11_v2.py",
+   "context/units/unit-11/consolidation_v2.json",
+   "context/units/unit-11/desc_v2.json",
+   "context/units/unit-11/v2work/data_u11_v2.json",
+   "context/units/unit-11/v2work/panels_u11_v2.py",
+   "context/units/unit-11/v2work/scene_u11_v2.py",
+   "context/units/unit-11/v2work/shots_u11_v2.json",
+   "hq/ALLOCATION.md",
+   "hq/NORTH_STAR.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "hq/build_shared_instructions.py"
+  ],
+  "lines_added": 6589,
+  "lines_removed": 95,
+  "beat_bytes": {
+   "BRAINSTORM_NOEMA_RAVI_20261213.md": [
+    11238,
+    11442
+   ],
+   "JSON_COMPARTMENTS.md": [
+    13381,
+    14058
+   ],
+   "CHANGELOG_v5.md": [
+    2354,
+    3477
+   ],
+   "STRENGTHS_WEAKNESSES_v5.md": [
+    3793,
+    3897
+   ],
+   "fresh_check_v5.md": [
+    0,
+    8941
+   ],
+   "fresh_check_v9.md": [
+    0,
+    15109
+   ],
+   "fresh_check_v2.md": [
+    0,
+    2810
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 50 drifted text files"
+ }
+]

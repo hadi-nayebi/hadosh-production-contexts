@@ -98,7 +98,7 @@ def allow(caller, pointer=False):
         if (mine >= CAPS.get(g, 8) and not pointer) or len(s['calls']) >= TOTAL:
             json.dump(s, open(STATE, 'w'))
             return False, mine, len(s['calls'])
-        s['calls'].append([time.time(), g])
+        s['calls'].append([time.time(), g, bool(pointer)])  # 5777: pointer-exempt split, else collect 51/20 reads as cap breach
         json.dump(s, open(STATE, 'w'))
         return True, mine + 1, len(s['calls'])
 
@@ -109,6 +109,29 @@ def pusher_paused():
     except Exception:
         return False
 
+
+def _expiry(calls, g=None):
+    """Epoch when the oldest in-window call (for lane g, else all) leaves the sliding hour."""
+    ts=[c[0] for c in calls if g is None or c[1]==g]
+    return min(ts)+3600 if ts else None
+
+def refusal_message(g, mine, tot, calls):
+    """READER-CAP-ATTRIB 5777: a cap refusal names the lane, its count/cap and when a slot frees."""
+    import datetime
+    exp=_expiry(calls, g if mine>=CAPS.get(g,8) else None)
+    when=datetime.datetime.fromtimestamp(exp).strftime('%H:%M:%S') if exp else '?'
+    return (f'GHBUDGET: reader cap reached (lane={g} {mine}/{CAPS.get(g)}/h, '
+            f'all readers {tot}/{TOTAL}/h, slot frees {when}); no call made, '
+            f'use local plans/ or the pusher cache')
+
+def _self_test():
+    now=time.time()
+    calls=[[now-3500,'cli']]*15+[[now-100,'collect.py']]*5
+    m=refusal_message('cli',15,20,calls)
+    assert 'lane=cli 15/15/h' in m and 'slot frees' in m, m
+    assert _expiry(calls,'cli')==now-3500+3600
+    assert group('REVIEW-X')=='worker' and group('collect.py')=='collect.py'
+    print('ghbudget self-test PASS:',m)
 
 def gated(raw, caller, ttl=None):
     g = group(caller)
@@ -133,7 +156,7 @@ def gated(raw, caller, ttl=None):
             return (hit[1], hit[2]) if hit else (304, {'message': 'GHBUDGET: quota floor, pusher paused; no call made, use local data'})
         ok, mine, tot = allow(caller, pointer=pointer)
         if not ok:
-            return (hit[1], hit[2]) if hit else (304, {'message': f'GHBUDGET: reader cap reached ({g} {mine}/{CAPS.get(g)}/h, all readers {tot}/{TOTAL}/h); no call made, use local plans/ or the pusher cache'})
+            return (hit[1], hit[2]) if hit else (304, {'message': refusal_message(g, mine, tot, _load()['calls'])})
         st, b = raw(method, path, body, *a, **k)
         if st == 200: cache_put(key, st, b)
         return st, b
@@ -154,7 +177,11 @@ def install(caller, ttl=None):
 
 
 if __name__ == '__main__':
+    import sys
+    if '--self-test' in sys.argv: _self_test(); sys.exit(0)
     s = _load()
     import collections
     c = collections.Counter(x[1] for x in s['calls'])
-    print(json.dumps({'last_hour_total': len(s['calls']), 'cap_total': TOTAL, 'by_group': dict(c), 'caps': CAPS}, indent=1))
+    import datetime as _dt
+    lanes={g:{'calls':c.get(g,0),'pointer_calls':sum(1 for x in s['calls'] if x[1]==g and len(x)>2 and x[2]),'cap':CAPS[g],'slot_frees':(_dt.datetime.fromtimestamp(_expiry(s['calls'],g)).strftime('%H:%M:%S') if _expiry(s['calls'],g) else None)} for g in CAPS}
+    print(json.dumps({'last_hour_total': len(s['calls']), 'cap_total': TOTAL, 'by_group': dict(c), 'caps': CAPS, 'lanes': lanes}, indent=1))

@@ -1,4 +1,172 @@
 {
+ "1": {
+  "beat": "B036",
+  "balloons": [
+   "You guessed it again."
+  ],
+  "boxes": [
+   [
+    384,
+    8,
+    906,
+    134
+   ]
+  ]
+ },
+ "2": {
+  "beat": "B036",
+  "balloons": [
+   "We need a third number, pointing straight up from the tray."
+  ],
+  "boxes": [
+   [
+    8,
+    8,
+    1035,
+    207
+   ]
+  ]
+ },
+ "3": {
+  "beat": "B037",
+  "balloons": [
+   "Let this grid mark a reference speed."
+  ],
+  "boxes": [
+   [
+    8,
+    8,
+    878,
+    134
+   ]
+  ]
+ },
+ "4": {
+  "beat": "B037",
+  "balloons": [
+   "The speedboat points above it. The slower houseboat points below."
+  ],
+  "boxes": [
+   [
+    680,
+    8,
+    1485,
+    207
+   ]
+  ]
+ },
+ "5": {
+  "beat": "B038",
+  "balloons": [
+   "Watch the speedboat rise."
+  ],
+  "boxes": [
+   [
+    680,
+    8,
+    1297,
+    134
+   ]
+  ]
+ },
+ "6": {
+  "beat": "B038",
+  "balloons": [
+   "Its mark on the tray stays put. Speed changes without touching size or history."
+  ],
+  "boxes": [
+   [
+    680,
+    8,
+    1582,
+    199
+   ]
+  ]
+ },
+ "7": {
+  "beat": "B039",
+  "balloons": [
+   "What would our map look like if we gave every vessel a number for speed?"
+  ],
+  "boxes": [
+   [
+    8,
+    760,
+    1451,
+    871
+   ]
+  ]
+ },
+ "8": {
+  "beat": "B040",
+  "balloons": [
+   "Let's keep a picture of this pattern, too."
+  ],
+  "boxes": [
+   [
+    8,
+    760,
+    943,
+    886
+   ]
+  ]
+ },
+ "9": {
+  "beat": "B041",
+  "balloons": [
+   "Which two arrows still point almost the same way?"
+  ],
+  "boxes": [
+   [
+    8,
+    760,
+    1148,
+    886
+   ]
+  ]
+ },
+ "10": {
+  "beat": "B042",
+  "balloons": [
+   "Look at the houseboat and the cutter."
+  ],
+  "boxes": [
+   [
+    1272,
+    8,
+    1594,
+    352
+   ]
+  ]
+ },
+ "11": {
+  "beat": "B043",
+  "balloons": [
+   "This cutter patrols the coast."
+  ],
+  "boxes": [
+   [
+    1232,
+    8,
+    1550,
+    279
+   ]
+  ]
+ },
+ "12": {
+  "beat": "B043",
+  "balloons": [
+   "On our map, it comes close to the houseboat in size, history, and speed."
+  ],
+  "boxes": [
+   [
+    8,
+    760,
+    1411,
+    871
+   ]
+  ]
+ },
  "13": {
   "beat": "B044",
   "balloons": [
@@ -20,6 +188,55 @@
    ]
   ]
  },
+ "14": {
+  "beat": "B045",
+  "balloons": [
+   "Move it this way, and its size changes.",
+   "This way changes its history."
+  ],
+  "boxes": [
+   [
+    1232,
+    8,
+    1592,
+    279
+   ],
+   [
+    1328,
+    296,
+    1590,
+    640
+   ]
+  ]
+ },
+ "15": {
+  "beat": "B045",
+  "balloons": [
+   "Lift it, and its speed changes."
+  ],
+  "boxes": [
+   [
+    1232,
+    8,
+    1547,
+    279
+   ]
+  ]
+ },
+ "16": {
+  "beat": "B046",
+  "balloons": [
+   "To give purpose a direction of its own, we'd need a fourth number."
+  ],
+  "boxes": [
+   [
+    8,
+    696,
+    1066,
+    887
+   ]
+  ]
+ },
  "17": {
   "beat": "B047",
   "balloons": [
@@ -38,6 +255,20 @@
     504,
     1594,
     848
+   ]
+  ]
+ },
+ "18": {
+  "beat": "B048",
+  "balloons": [
+   "Let's step inside the computer and look at our map another way."
+  ],
+  "boxes": [
+   [
+    584,
+    8,
+    1051,
+    247
    ]
   ]
  }

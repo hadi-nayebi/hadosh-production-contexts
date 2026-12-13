@@ -4,8 +4,9 @@ Prints counts by stage/status/family/owner, effectiveness of reviewed jobs, ghos
 (status running but updated > 5 min ago). --json for machine output."""
 import glob, os, re, sys, json, statistics, datetime, collections
 D = os.path.expanduser('~/workspace/section-zero/polish/plans/jobs/ctx/')
+COUNTS_ONLY = '--counts-only' in sys.argv or bool(os.environ.get('JOBSTATS_COUNTS_ONLY'))  # REV-1713-1213: NO_REGEN still >60s full-file scan; counts path head-reads fm only
 def fm(path):
-    t = open(path).read()
+    t = open(path).read(16384) if COUNTS_ONLY else open(path).read()
     m = re.match(r'^---\n(.*?)\n---', t, re.S)
     out, cur, sub = {}, None, None
     for l in (m.group(1).splitlines() if m else []):
@@ -88,6 +89,18 @@ res['missing_producer_report_ids'] = _missing_rep[:20]
 # REV-1443 RETURN: no-diff GAPCLOSE (row 7035 Target: none, gaps_open already 0) counted, never credited.
 _noop=[j.get('id') for j in jobs if j.get('status')=='done-unreviewed' and str(j.get('id','')).startswith('GAPCLOSE') and j.get('_target_none')]
 res['noop_gapclose']=len(_noop); res['noop_gapclose_ids']=_noop[:20]
+# TOOLS-UPDATED-TZ-GUARD 5452: rows stamped in UTC read 5h future in EST (5403-5409);
+# flag any updated: >5min ahead of NY now, count+ids, so TZ slips are a number not a ghost hunt.
+_future=[]
+for j in jobs:
+    _u=str(j.get('updated','')).strip()
+    try:
+        _dt=datetime.datetime.strptime(_u.replace(' EST','').replace(' EDT','').strip()[:16],'%Y-%m-%d %H:%M')
+        if (_dt-now).total_seconds()>300: _future.append(str(j.get('row') or j.get('id'))+':'+_u)
+    except Exception: pass
+res['future_updated']=len(_future); res['future_updated_ids']=_future[:20]
+if COUNTS_ONLY:  # REV-1713-1213: skip B*.md rescans/image hashing below; counts print fast under load
+    print(json.dumps(res, indent=1, default=str) if '--json' in sys.argv else res); sys.exit(0)
 # REV-1643 RETURN: unlanded stamp recurred 3x Noema (7107/7109/7391) despite STAMP GATE in jobcommit (her rows bypass it) -> count in jobstats.
 _unlanded=[]
 for j in jobs:
@@ -290,5 +303,5 @@ if not os.environ.get('JOBSTATS_NO_REGEN'):
         print(f'views regen failed: {_e}', file=sys.stderr)
 if '--json' in sys.argv: print(json.dumps(res, indent=1, default=list))
 else:
-    for k in ('total','status','stage','owner','reviewed','effective','wrong','checked','median_min','ghost_running','unit_desc_empty_moves','unit_desc_empty_move_ids','plan_ready'):
+    for k in ('total','status','stage','owner','reviewed','effective','wrong','checked','median_min','ghost_running','future_updated','future_updated_ids','unit_desc_empty_moves','unit_desc_empty_move_ids','plan_ready'):
         print(f'{k}: {res[k]}')

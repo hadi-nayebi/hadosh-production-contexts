@@ -6,7 +6,7 @@ import json, sys, os, math, textwrap
 from PIL import Image, ImageDraw, ImageFont
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..')); import visual_gate as VG
 out, ver, fresh = sys.argv[1:4]
-D = json.load(open(os.path.join(H, 'desc_v1.json'))); C = json.load(open(os.path.join(H, 'consolidation_v1.json'))); P = D['panels']
+D = json.load(open(os.path.join(H, 'desc_v1.json'))); C = json.load(open(os.path.join(H, 'consolidation_' + ver + '.json'))); P = D['panels']
 fr = os.path.join(H, 'panels_v1')
 W, HH = 3508, 2480; MM = W / 297
 F = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; FB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
@@ -23,7 +23,7 @@ d.rounded_rectangle([mar, 110, W - mar, 520], 40, fill=(250, 244, 226), outline=
 d.text((mar + 60, 140), f"Consolidated: {score:.0f}%", font=fnt(150, True), fill=INK)
 d.text((mar + 60, 340), f"99% est. {C['eta_final_est']}", font=fnt(46, True), fill=(120, 80, 10))
 d.text((mar + 60, 420), C['cover_note'], font=fnt(34, True), fill=(30, 110, 50))
-d.text((mar + 60, 468), ('80% GATE (actual visuals, Hadi 00:23): PASS — all 15 panels NEW VISUAL, fresh-check CONFIRMED, each image once' if GATE_OK else
+d.text((mar + 60, 468), ('80% GATE (actual visuals, Hadi 00:23): PASS — all 15 panels NEW VISUAL, check CONFIRMED, each image once' if GATE_OK else
         f"80% GATE FAIL (capped 79): " + '; '.join(f"P{n}: {', '.join(w)}" for n, w in GATE['fails'])[:150]), font=fnt(30, True), fill=BLUE if GATE_OK else RED)
 bx0, bx1 = mar + 1900, W - mar - 60
 d.rounded_rectangle([bx0, 190, bx1, 290], 30, fill=(230, 225, 210)); d.rounded_rectangle([bx0, 190, bx0 + int((bx1 - bx0) * score / 100), 290], 30, fill=(214, 160, 40))
@@ -32,7 +32,7 @@ for i in C['items']:
     d.text((mar, y), f"{mark(i['done'])}  {i['label']}  ({i['weight']}, {int(i['done']*100)}%)", font=fnt(40, True), fill=INK); y += 52
     for l in textwrap.wrap(i['evidence'], 150)[:2]: d.text((mar + 70, y), l, font=fnt(32), fill=(70, 70, 70)); y += 40
     y += 8
-y += 20; d.text((mar, y), 'What changed (v1 = first version)', font=fnt(46, True), fill=INK); y += 62
+y += 20; d.text((mar, y), f'What changed ({ver})', font=fnt(46, True), fill=INK); y += 62
 for l in C['changes']: d.text((mar + 40, y), '• ' + l, font=fnt(34), fill=(45, 45, 45)); y += 46
 y += 16; d.text((mar, y), 'Left to 99%', font=fnt(46, True), fill=INK); y += 62
 for l in C['left']:
@@ -80,7 +80,7 @@ SW = open(os.path.join(H, 'STRENGTHS_WEAKNESSES.md')).read().split('\n'); cur = 
 for l in SW:
     if l.startswith('## '): cur = l[3:]
     elif l.startswith('- ') and cur: sw.append((cur, l[2:]))
-textpage('Strengths and weaknesses (v1)', sw)
+textpage(f'Strengths and weaknesses ({ver})', sw)
 A = json.load(open(os.path.join(H, 'appendix_v1.json')))
 textpage('Appendix: boundary, sources, clock, standards, gate, score', [(a[0], a[1]) for a in A] +
          [("80% gate (visual_gate.py, fresh=" + os.path.basename(fresh) + ")", ('PASS' if GATE_OK else 'FAIL') + ': ' + '; '.join(f"P{n} {v} {st}" + (' FAIL ' + ', '.join(w) if w else '') for n, v, st, w in GATE['rows'])),

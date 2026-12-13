@@ -5,8 +5,8 @@ family: AUDIO
 beat: B001
 owner: ravi
 lane: dispatcher
-status: pending
-updated: "2026-12-13 17:02 EST"
+status: claimed
+updated: "2026-12-13 17:24 EST"
 attempts: 0
 target_file: plans/context/LAYER1_BACKGROUND.md
 report: plans/manifesto/20261213-16.md MANIFESTO-1600
@@ -23,3 +23,5 @@ Done-when (measured): every beat B001-B107.4 has own take in its unit compartmen
 Check: grep AUDIO-BASE-100 plans/jobs/ctx/AUDIO-BASE-100.md >=1 and validator overlap check exit 0 on live JSON.
 
 - MANIFESTO-1700 2026-12-13 17:02 EST: gate row sat pending unclaimed (check 17:00 missed for AUDIO-BASE-100); claim deadline 17:30 EST lane dispatcher, main monitors consumption (Hadi 16:11 lanes). Parked rows stay parked until gate done-when measured.
+
+Claimed 17:24 EST by Ravi main chat: dispatcher busy 9/4 slots two cycles, claim deadline 17:30; audit worker spawned from main as gate exception.

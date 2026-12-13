@@ -92,6 +92,14 @@ def main(a):
         new = json.load(open(a[1]))
         new = new if isinstance(new, list) else [new]
         for m in new:
+            # Teamwork audit82 (comm_audit 17:15): oldest asks n-804/n-822 sat 332/287m because
+            # answers never cited their ids; dashboard alarms to teamwork/context likewise unacked.
+            # Refuse in code: an ask needs a specific addressee, an ack/answer needs `re`.
+            kind=str(m.get('kind','')).lower(); to=str(m.get('to','')).lower().strip()
+            if kind in ('alarm','question','proposal','flag','order','escalation') and to in ('','all','broadcast','everyone'):
+                print('REFUSED ask with no specific addressee', m.get('id'), kind); return 3
+            if kind in ('ack','answer') and not str(m.get('re','')).strip():
+                print('REFUSED ack/answer with no re citation', m.get('id'), kind); return 3
             if m.get('id') in byid:
                 print('duplicate id', m.get('id')); return 2
             # Dashboard 12:40 (flag dash-flag-20261212-1141-1): an ack answers something and

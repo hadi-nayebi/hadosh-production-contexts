@@ -1,0 +1,1225 @@
+{
+ "version": "v2",
+ "beats": {
+  "B095": {
+   "t0": 0.0,
+   "t1": 4.0,
+   "syl": 0,
+   "text": "(silent, ~4 s)",
+   "vis": "zoom out from ness to the whole exploded token space; map slides left, space opens right",
+   "line": 10
+  },
+  "B095.1": {
+   "t0": 4.0,
+   "t1": 13.57,
+   "syl": 38,
+   "text": "Boat and ness added up to boatness: two pieces, one new direction. Whole words add up the same way. Take a phrase. A vessel made to travel on water.",
+   "vis": "words appear right, each with its own arrow beneath",
+   "line": 11
+  },
+  "B095.2": {
+   "t0": 13.57,
+   "t1": 18.53,
+   "syl": 18,
+   "text": "Each word has its own direction. Added together, they point toward boat.",
+   "vis": "arrows add into one total; boat's family lights up on the map",
+   "line": 12
+  },
+  "B095.3": {
+   "t0": 18.53,
+   "t1": 22.91,
+   "syl": 20,
+   "text": "That's how a dictionary works. Every word is explained with other words.",
+   "vis": "definitions stack beside the phrase",
+   "line": 13
+  },
+  "B095.4": {
+   "t0": 22.91,
+   "t1": 28.93,
+   "syl": 27,
+   "text": "And every definition is one more equation: these directions, added up, should land on that word.",
+   "vis": "",
+   "line": 14
+  },
+  "B095.5": {
+   "t0": 28.93,
+   "t1": 35.59,
+   "syl": 29,
+   "text": "Millions of them, from every dictionary and every page ever written. Training solves them all at once.",
+   "vis": "many small equations flicker; map settles",
+   "line": 15
+  },
+  "B096": {
+   "t0": 35.59,
+   "t1": 38.53,
+   "syl": 13,
+   "text": "Now change one word. A vessel made to store water.",
+   "vis": "\"travel on\" swaps to \"store\"; total swings",
+   "line": 16
+  },
+  "B096.1": {
+   "t0": 38.53,
+   "t1": 42.28,
+   "syl": 15,
+   "text": "Same vessel, same water. Now we're describing a container.",
+   "vis": "container's family lights up",
+   "line": 17
+  },
+  "B097": {
+   "t0": 42.28,
+   "t1": 48.13,
+   "syl": 23,
+   "text": "Sentences add up the same way. The boat crossed the lake before dawn, to bring the keeper home.",
+   "vis": "sentence arrows stack into one",
+   "line": 18
+  },
+  "B097.1": {
+   "t0": 48.13,
+   "t1": 50.45,
+   "syl": 9,
+   "text": "A lantern waited on the far shore.",
+   "vis": "one more sentence joins; total turns",
+   "line": 19
+  },
+  "B097.2": {
+   "t0": 50.45,
+   "t1": 54.09,
+   "syl": 16,
+   "text": "Sentence by sentence, the direction carries more of the story.",
+   "vis": "",
+   "line": 20
+  },
+  "B097.3": {
+   "t0": 54.09,
+   "t1": 59.32,
+   "syl": 20,
+   "text": "Paragraphs, chapters, a whole book: each one a direction, built from its pieces.",
+   "vis": "stacks grow; map zooms further out",
+   "line": 21
+  },
+  "B098": {
+   "t0": 59.32,
+   "t1": 69.17,
+   "syl": 42,
+   "text": "A prompt is a direction too. When you give one to an AI assistant, it lands in the model's context window, everything the model is reading right now.",
+   "vis": "prompt joins the window's total",
+   "line": 22
+  },
+  "B098.1": {
+   "t0": 69.17,
+   "t1": 75.27,
+   "syl": 26,
+   "text": "Add one more piece, and the whole window points somewhere new. That's how a prompt changes what the model does.",
+   "vis": "total tilts",
+   "line": 23
+  },
+  "B098.2": {
+   "t0": 75.27,
+   "t1": 78.77,
+   "syl": 15,
+   "text": "Later in this series, we'll see how far that steering can go.",
+   "vis": "",
+   "line": 24
+  },
+  "B098.3": {
+   "t0": 78.77,
+   "t1": 83.49,
+   "syl": 16,
+   "text": "But adding has a catch. The same word doesn't always point the same way.",
+   "vis": "hold → Unit 12 (attention, bank)",
+   "line": 25
+  }
+ },
+ "panels": [
+  {
+   "panel": 1,
+   "beat": "B095",
+   "img": "p01.jpg",
+   "visual": "new",
+   "balloons": [],
+   "balloon_text": [],
+   "t0": 0.0,
+   "t1": 4.0,
+   "frame_t": 2.0,
+   "moves": "Silent zoom out from ness to the whole token-space tree (global origin, phantom origins of every family, bending leaves); the map slides left and the right of frame opens, empty and dark.",
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:10",
+   "keepout": [
+    [
+     0.125,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.625,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p01.jpg, balloon_boxes masked out (panels_v1.json)"
+  },
+  {
+   "panel": 2,
+   "beat": "B095.1",
+   "img": "p02.jpg",
+   "visual": "new",
+   "balloons": [
+    "Boat and ness added up to boatness: two pieces, one new direction.",
+    "Whole words add up the same way."
+   ],
+   "balloon_text": [
+    "Boat and ness added up to boatness: two pieces, one new direction.",
+    "Whole words add up the same way."
+   ],
+   "t0": 4.0,
+   "t1": 8.78,
+   "frame_t": 6.39,
+   "moves": "Right: boat arrow (amber) and ness arrow (teal) placed head to tail; the gold boatness arrow closes the triangle from the shared start. Map: inventions family and the boat leaf glow.",
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:11",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.875,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.375,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.804,
+     0.202
+    ],
+    [
+     0.496,
+     0.516,
+     0.883,
+     0.625
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p02.jpg, balloon_boxes masked out (panels_v1.json)"
+  },
+  {
+   "panel": 3,
+   "beat": "B095.1",
+   "img": "p03.jpg",
+   "visual": "new",
+   "balloons": [
+    "Take a phrase. A vessel made to travel on water."
+   ],
+   "balloon_text": [
+    "Take a phrase. A vessel made to travel on water."
+   ],
+   "t0": 8.78,
+   "t1": 13.57,
+   "frame_t": 11.18,
+   "moves": "Right: the phrase appears word by word, each word with its own short coloured 3D arrow beneath it, laid head to tail.",
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:11",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.625,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.875,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.834,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p03.jpg, balloon_boxes masked out (panels_v1.json)"
+  },
+  {
+   "panel": 4,
+   "beat": "B095.2",
+   "img": "p04.jpg",
+   "visual": "new",
+   "balloons": [
+    "Each word has its own direction. Added together, they point toward boat."
+   ],
+   "balloon_text": [
+    "Each word has its own direction. Added together, they point toward boat."
+   ],
+   "t0": 13.57,
+   "t1": 18.53,
+   "frame_t": 16.05,
+   "moves": "Right: the gold total arrow draws from the first tail to the last head; a dotted gold line carries its direction across to the boat leaf on the map, which lights with the inventions family.",
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:12",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.625,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.827,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p04.jpg, balloon_boxes masked out (panels_v1.json)"
+  },
+  {
+   "panel": 5,
+   "beat": "B095.3",
+   "img": "p05.jpg",
+   "visual": "new",
+   "balloons": [
+    "That's how a dictionary works. Every word is explained with other words."
+   ],
+   "balloon_text": [
+    "That's how a dictionary works. Every word is explained with other words."
+   ],
+   "t0": 18.53,
+   "t1": 22.91,
+   "frame_t": 20.72,
+   "moves": "Right: three definitions stack (short arrow chains), each summing to its own gold total; map: boat, house, lantern leaves lit in inventions.",
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:13",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.875,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.625,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.805,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p05.jpg, balloon_boxes masked out (panels_v1.json)"
+  },
+  {
+   "panel": 6,
+   "beat": "B095.4",
+   "img": "p06.jpg",
+   "visual": "new",
+   "balloons": [
+    "And every definition is one more equation: these directions, added up, should land on that word."
+   ],
+   "balloon_text": [
+    "And every definition is one more equation: these directions, added up, should land on that word."
+   ],
+   "t0": 22.91,
+   "t1": 28.93,
+   "frame_t": 25.92,
+   "moves": "Right: the phrase chain again; its total brightens and the dotted line lands exactly on the boat leaf (the equation); two more definition chains, above and below, send their dotted lines to the lantern and shore leaves: one equation per definition.",
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:14",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ],
+    [
+     0.625,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.932,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p06.jpg, balloon_boxes masked out (panels_v1.json)"
+  },
+  {
+   "panel": 7,
+   "beat": "B095.5",
+   "img": "p07.jpg",
+   "visual": "new",
+   "balloons": [
+    "Millions of them, from every dictionary and every page ever written.",
+    "Training solves them all at once."
+   ],
+   "balloon_text": [
+    "Millions of them, from every dictionary and every page ever written.",
+    "Training solves them all at once."
+   ],
+   "t0": 28.93,
+   "t1": 35.59,
+   "frame_t": 32.27,
+   "moves": "Right: many tiny arrow chains with gold totals flicker at different depths; the map settles, every family a little brighter.",
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:15",
+   "keepout": [
+    [
+     0.625,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.375,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.25,
+     0.8
+    ],
+    [
+     0.75,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.25,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.289,
+     0.207
+    ],
+    [
+     0.332,
+     0.71,
+     0.711,
+     0.819
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p07.jpg, balloon_boxes masked out (panels_v1.json)"
+  },
+  {
+   "panel": 8,
+   "beat": "B096",
+   "img": "p08.jpg",
+   "visual": "new",
+   "balloons": [
+    "Now change one word. A vessel made to store water."
+   ],
+   "balloon_text": [
+    "Now change one word. A vessel made to store water."
+   ],
+   "t0": 35.59,
+   "t1": 38.53,
+   "frame_t": 37.06,
+   "moves": "Right: \"travel on\" leaves, \"store\" arrives with a brighter orange arrow; the old total stays as a faint ghost while the new total swings away.",
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:16",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.875,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.625,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.837,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p08.jpg, balloon_boxes masked out (panels_v1.json)"
+  },
+  {
+   "panel": 9,
+   "beat": "B096.1",
+   "img": "p09.jpg",
+   "visual": "new",
+   "balloons": [
+    "Same vessel, same water. Now we're describing a container."
+   ],
+   "balloon_text": [
+    "Same vessel, same water. Now we're describing a container."
+   ],
+   "t0": 38.53,
+   "t1": 42.28,
+   "frame_t": 40.4,
+   "moves": "Right: new total; dotted line lands on the container leaf in inventions, which lights; boat leaf back to dim.",
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:17",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.875,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.625,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.799,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p09.jpg, balloon_boxes masked out (panels_v1.json)"
+  },
+  {
+   "panel": 10,
+   "beat": "B097",
+   "img": "p10.jpg",
+   "visual": "new",
+   "balloons": [
+    "Sentences add up the same way.",
+    "The boat crossed the lake before dawn, to bring the keeper home."
+   ],
+   "balloon_text": [
+    "Sentences add up the same way.",
+    "The boat crossed the lake before dawn, to bring the keeper home."
+   ],
+   "t0": 42.28,
+   "t1": 48.13,
+   "frame_t": 45.2,
+   "moves": "Right: a longer word chain for the sentence with its total; map: boat (inventions), lake (places), keeper (people), dawn (time) light up across four families.",
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:18",
+   "keepout": [
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.375,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.316,
+     0.03,
+     0.682,
+     0.139
+    ],
+    [
+     0.496,
+     0.516,
+     0.934,
+     0.688
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p10.jpg, balloon_boxes masked out (panels_v1.json)"
+  },
+  {
+   "panel": 11,
+   "beat": "B097.1",
+   "img": "p11.jpg",
+   "visual": "new",
+   "balloons": [
+    "A lantern waited on the far shore."
+   ],
+   "balloon_text": [
+    "A lantern waited on the far shore."
+   ],
+   "t0": 48.13,
+   "t1": 50.45,
+   "frame_t": 49.29,
+   "moves": "Right: the first sentence total dims; the second sentence chain joins below with its own total; map: lantern and shore light.",
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:19",
+   "keepout": [
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.75,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.316,
+     0.03,
+     0.708,
+     0.139
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p11.jpg, balloon_boxes masked out (panels_v1.json)"
+  },
+  {
+   "panel": 12,
+   "beat": "B097.2",
+   "img": "p12.jpg",
+   "visual": "new",
+   "balloons": [
+    "Sentence by sentence, the direction carries more of the story."
+   ],
+   "balloon_text": [
+    "Sentence by sentence, the direction carries more of the story."
+   ],
+   "t0": 50.45,
+   "t1": 54.09,
+   "frame_t": 52.27,
+   "moves": "Right: sentence totals now laid head to tail as bigger arrows, one long gold total; map: story (ideas), keeper, lantern lit.",
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:20",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.798,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p12.jpg, balloon_boxes masked out (panels_v1.json)"
+  },
+  {
+   "panel": 13,
+   "beat": "B097.3",
+   "img": "p13.jpg",
+   "visual": "new",
+   "balloons": [
+    "Paragraphs, chapters, a whole book: each one a direction, built from its pieces."
+   ],
+   "balloon_text": [
+    "Paragraphs, chapters, a whole book: each one a direction, built from its pieces."
+   ],
+   "t0": 54.09,
+   "t1": 59.32,
+   "frame_t": 56.7,
+   "moves": "Camera pulls further back; right: sentence arrows (blue) → paragraph totals (green) → chapter totals (amber) → one thick gold book arrow.",
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:21",
+   "keepout": [
+    [
+     0.625,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.125,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.5,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.375,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.25,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.441,
+     0.53,
+     0.844,
+     0.765
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p13.jpg, balloon_boxes masked out (panels_v1.json)"
+  },
+  {
+   "panel": 14,
+   "beat": "B098",
+   "img": "p14.jpg",
+   "visual": "new",
+   "balloons": [
+    "A prompt is a direction too.",
+    "When you give one to an AI assistant, it lands in the model's context window, everything the model is reading right now."
+   ],
+   "balloon_text": [
+    "A prompt is a direction too.",
+    "When you give one to an AI assistant, it lands in the model's context window, everything the model is reading right now."
+   ],
+   "t0": 59.32,
+   "t1": 69.17,
+   "frame_t": 64.24,
+   "moves": "Right: a wireframe box of glowing tubes (the context window) holds many small word chains; a teal prompt chain sits inside it.",
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:22",
+   "keepout": [
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.25,
+     0.8
+    ],
+    [
+     0.875,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.25,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.316,
+     0.03,
+     0.645,
+     0.139
+    ],
+    [
+     0.332,
+     0.738,
+     0.844,
+     0.973
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p14.jpg, balloon_boxes masked out (panels_v1.json)"
+  },
+  {
+   "panel": 15,
+   "beat": "B098.1",
+   "img": "p15.jpg",
+   "visual": "new",
+   "balloons": [
+    "Add one more piece, and the whole window points somewhere new.",
+    "That's how a prompt changes what the model does."
+   ],
+   "balloon_text": [
+    "Add one more piece, and the whole window points somewhere new.",
+    "That's how a prompt changes what the model does."
+   ],
+   "t0": 69.17,
+   "t1": 75.27,
+   "frame_t": 72.23,
+   "moves": "Right: one teal piece enters the window; the window total tilts away from its faint ghost; map: story leaf lights.",
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:23",
+   "keepout": [
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.25,
+     0.8
+    ],
+    [
+     0.875,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.25,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.316,
+     0.03,
+     0.99,
+     0.135
+    ],
+    [
+     0.332,
+     0.738,
+     0.761,
+     0.911
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p15.jpg, balloon_boxes masked out (panels_v1.json)"
+  },
+  {
+   "panel": 16,
+   "beat": "B098.2",
+   "img": "p16.jpg",
+   "visual": "new",
+   "balloons": [
+    "Later in this series, we'll see how far that steering can go."
+   ],
+   "balloon_text": [
+    "Later in this series, we'll see how far that steering can go."
+   ],
+   "t0": 75.27,
+   "t1": 78.77,
+   "frame_t": 77.02,
+   "moves": "Right: the window total alone, its dotted line reaching far across to the map (ideas/story); map dims to the background.",
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:24",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.818,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p16.jpg, balloon_boxes masked out (panels_v1.json)"
+  },
+  {
+   "panel": 17,
+   "beat": "B098.3",
+   "img": "p17.jpg",
+   "visual": "new",
+   "balloons": [
+    "But adding has a catch. The same word doesn't always point the same way."
+   ],
+   "balloon_text": [
+    "But adding has a catch. The same word doesn't always point the same way."
+   ],
+   "t0": 78.77,
+   "t1": 83.49,
+   "frame_t": 81.12,
+   "moves": "Right: one word arrow (lilac) with two possible continuations, one bright gold, one faint; hold → Unit 12 (attention).",
+   "src": "units/unit-11/TRANSCRIPT_LOCKED.md:25",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.875,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.831,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p17.jpg, balloon_boxes masked out (panels_v1.json)"
+  }
+ ],
+ "total_s": 83.49,
+ "keepout_method": "content boxes balloons must not cover, measured by keepouts_v1.py from panels_v1 lettered balloon placement; 0 overlaps with balloon_boxes",
+ "clock": "live audio layer work/audio-layer/live/system/scenes/section-zero/unit-11.json: unit film 867.9-951.4s, unit clock 0-83.49s; beat times generated by audio_layout from take+lead/tail values; panel splits keep v1 fraction within beat"
+}

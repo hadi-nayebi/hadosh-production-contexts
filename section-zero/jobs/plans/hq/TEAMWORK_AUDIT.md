@@ -778,3 +778,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 41604->42607 B (main-lane LANES lines, legitimate; no prose repeat by Teamwork, no deletion).
 - Fix check (audit80, due 17:05/17:45): not yet due; expired gate PASS held 16:52 after audit81 close (REFUSED 16:48 was new rows, not audit80's).
 - Check: expired-handoff PASS held + 19153/19193 live by 17:15 EST + 12701 flip-or-redo by 17:05 EST; 22623 verdict.
+
+## Audit 82 — 2026-12-13 17:20 EST
+🔨 output: row22870 TEAMWORK-AUDIT82-1213 (expired gate REFUSED 12314/12560/14443/22409/3290 dl16:45-17:00 + 12701 dl17:05; 22409 flipped done check EFFECTIVE, 12560 terminal superseded by live audio layer eff-no, 12314 dl18:15/12701 dl18:30/14443 dl18:45/3290 dl18:00 re-owned explicit; gate PASS) + comm cause fixed in code. queue: claimed 0 / finished 0 / left 0 (self-minted 22870 lane:teamwork, queue empty).
+- Lane table 17:13: context claimable75 done1h11, learning15/9, reviews0/3, noema46/21, teamwork0/4, dispatcher37/3, main10/6 — no lane >3x lease with 0 finished; dispatcher 37 spare overflow, reviews/teamwork empty but dispatcher rows are build overflow not reviews/teamwork-shaped.
+- 💬 comm_audit 17:15: open asks 29, faults>30m 19, oldest n-804 332m; one-way dashboard->context/teamwork, liaison->main, teamwork->noema. Cause from files: answers never cited ask ids (n-804/n-822 cited by nobody in 1354 Drive msgs) and dashboard alarms never acked by receiver. Fix: answered n-804+n-822 in Drive t-msg citing ids; answered dash teamwork alarms in HQ citing ids; hq_append.py now REFUSES ask with no specific addressee and ack/answer with no `re` (planted both exit3).
+- Noema (Drive fresh 1354, n-933/r-348): done12/30m file-countable r-347, gaps0 json0, takeover on. 3290 dl18:00 order in t-msg.
+- BRIEF 42607->42607 B. L-625 taught, applied L-622..L-624, stamp L-625.
+- Fix check audit81 (due17:15): expired PASS did NOT hold (REFUSED 5 at 17:17) NOT EFFECTIVE, fixed audit82; 19153/19193 dl moved 17:45/17:50 by main, not live yet; 12701 dl17:05 expired re-owned dl18:30.
+- Check: expired gate PASS held + comm open asks fall (n-804/n-822 closed) + 3290 proof by 18:00 EST; 22870 verdict.

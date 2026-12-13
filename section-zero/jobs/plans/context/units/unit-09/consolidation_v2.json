@@ -1,0 +1,88 @@
+{
+ "unit": "unit-09",
+ "version": "v2",
+ "eta_final_est": "after real-3D panel rebuild (03:47) + independent fresh check; est. only",
+ "cover_note": "Transcript LOCKED 03:03 · keepout 15/15 (row 11642) · panels are flat fans/lines, NOT 03:47 real 3D -> capped 79, builder-check only",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Visual source for every panel",
+   "weight": 15,
+   "done": 0.5,
+   "evidence": "15 NEW VISUAL panels exist; builder-check v2: 0/15 clear real 3D (flat fans/lines/shaded cones)."
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "Balloons code-lettered from TRANSCRIPT_LOCKED.md; silent B085.1 none."
+  },
+  {
+   "id": "fresh_check",
+   "label": "Fresh check: every panel CONFIRMED (03:47 3D)",
+   "weight": 14,
+   "done": 0.5,
+   "evidence": "v1 independent content 15/15; v2 builder-check only, 0/15 under 03:47 3D, 15 OFF."
+  },
+  {
+   "id": "description",
+   "label": "Every line: time + what moves",
+   "weight": 15,
+   "done": 0.8,
+   "evidence": "desc_v1: 15 panels, locked lines + est. times + moves; keepout 15/15, 0 overlaps."
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 0.3,
+   "evidence": "Estimated unit clock only; real times wait TX-U09-LOCK row 11236 takes."
+  },
+  {
+   "id": "comic",
+   "label": "Comic style applied, prompts logged",
+   "weight": 15,
+   "done": 0.7,
+   "evidence": "Prompts logged, each image once; neon flat style rejected 03:47 for geometry."
+  },
+  {
+   "id": "visuals",
+   "label": "Every panel an actual visual, each image once",
+   "weight": 10,
+   "done": 0.6,
+   "evidence": "visual_gate fresh_check_v2 FAILS (15 OFF), cap 79; panels distinct/non-empty."
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "Noema cross-check not done."
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "LOCKED 2026-12-13 03:03 EST."
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Not yet seen by Hadi."
+  }
+ ],
+ "changes": [
+  "v2 row 11642: keepout 0/15 -> 15/15, 0 overlaps; PDF rebuilt, no render; 03:47 re-score."
+ ],
+ "left": [
+  "Real-3D rebuild (03:47) + independent fresh check",
+  "Hadi stamp after >=80 gate",
+  "TX-U09-LOCK 11236 takes, re-time desc",
+  "Noema cross-check",
+  "Film build after stamp"
+ ]
+}

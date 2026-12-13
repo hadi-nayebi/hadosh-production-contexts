@@ -1,0 +1,83 @@
+{
+ "version": "v2",
+ "raw": 72.0,
+ "total": 72.0,
+ "eta_final_est": "after independent fresh check of v2 + Hadi visual review + Noema cross-check",
+ "cover_note": "v2: visuals NOT reviewed by Hadi and fresh check is builder-check only: capped at 79 (Hadi 03:47) until independent fresh check + his review.",
+ "items": [
+  {
+   "label": "Locked transcript, every line, exact balloons",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "16 beats from TRANSCRIPT_LOCKED.md (Hadi 04:37); make_desc_u11.py asserts balloons of each beat join to the locked text exactly."
+  },
+  {
+   "label": "Actual visual on every panel (real 3D, NEW VISUAL)",
+   "weight": 25,
+   "done": 1.0,
+   "evidence": "17 Blender renders panels_v2, real 3D tubes+cones, totals gold, P13 colours to plan; visual_gate on fresh_check_v4 (builder-check)."
+  },
+  {
+   "label": "Timed description (one clock)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "Live audio layer unit-11.json: film 867.9-951.4 s, unit 0-83.5 s, 16/16 beats timed from take+lead/tail; desc_v2.json carries those times (v1 est. 73.4 s)."
+  },
+  {
+   "label": "Fresh independent panel check",
+   "weight": 10,
+   "done": 0.5,
+   "evidence": "v1 independent rounds 17/17 CONFIRMED (fresh_check_merged.md); v2 panels changed (gold totals, P5 house leaf, P13 colours) and only builder-checked 17/17 (fresh_check_v4.md) - independent re-check still owed, so half credit."
+  },
+  {
+   "label": "Strengths and weaknesses",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "STRENGTHS_WEAKNESSES.md"
+  },
+  {
+   "label": "Appendix: boundary, sources, standards, prompts",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "appendix_v1.json; PROMPTS.md; STANDARDS.md"
+  },
+  {
+   "label": "Audio in staging (Ravi TTS, ASR exact, pace)",
+   "weight": 10,
+   "done": 0.7,
+   "evidence": "Live audio layer: Ravi TTS takes of locked wording for 15/15 spoken beats + B095 silent 4 s, pace band in compartment readme; Hadi clone swap + ASR re-verify still owed."
+  },
+  {
+   "label": "Noema cross-check (independent description)",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "not yet requested/landed."
+  },
+  {
+   "label": "Built in the film / checked against real renders",
+   "weight": 10,
+   "done": 0.0,
+   "evidence": "nothing in staging yet."
+  },
+  {
+   "label": "Hadi visual review",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "not shown; cap 79 until he reviews."
+  }
+ ],
+ "changes": [
+  "v2 (row 12880): totals glow saturated gold #ffaa1e (strength <=1.9), not white; lit leaves gold.",
+  "P5 house leaf: direction (0.51,0.82,0.25) flattened toward camera plane - reads as an arrow, dot removed.",
+  "P13 colours to plan: blue sentences, green paragraphs, amber chapters, gold book (strengths lowered so hues survive glow).",
+  "Description times now from live audio layer (83.5 s unit, film 867.9-951.4 s), replacing 73.4 s estimate.",
+  "Score capped 79: builder-check only for v2, Hadi has not reviewed visuals."
+ ],
+ "left": [
+  "Independent fresh check of v2 panels (builder-check fresh_check_v4.md is not a substitute).",
+  "Hadi reviews the visuals (cap 79 until then).",
+  "Noema independent description + cross-check.",
+  "Build rows for the 17 new visuals, check against real renders.",
+  "Clone-voice swap + ASR re-verify of live takes."
+ ]
+}

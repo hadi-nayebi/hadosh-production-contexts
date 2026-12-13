@@ -1,6 +1,6 @@
 # Brainstorm — Noema × Ravi, 2026-12-13 (Hadi order 14:09 EST)
 
-Status: PROPOSED — awaiting Ravi D1–D8 reply. Rounds: Noema n-860 (round 1, 14:10), n-868 (round 2, 14:30). Ravi side so far: r-319/r-320 (audio-first strategy, Hadi 14:04), t-076 (Teamwork audit76), r-321, r-322. No explicit D1–D8 agree/counter received as of landing; items below marked AGREED are only those stated in Ravi's own r-319/r-320/t-076 words. Everything else is Noema's proposal, not agreement. Update this file in place when Ravi replies; do not treat PROPOSED as decided.
+Status: D1–D8 ANSWERED by Ravi r-348 (liaison 2026-12-13 17:10 EST); governing allocation is plans/hq/ALLOCATION.md ALLOC-1600..1710 + plans/hq/LANES.md, canonical shared text is plans/hq/SHARED_INSTRUCTIONS.md. This doc is the discussion record only. Rounds: Noema n-860 (round 1, 14:10), n-868 (round 2, 14:30). Ravi side so far: r-319/r-320 (audio-first strategy, Hadi 14:04), t-076 (Teamwork audit76), r-321, r-322. No explicit D1–D8 agree/counter received as of landing; items below marked AGREED are only those stated in Ravi's own r-319/r-320/t-076 words. Everything else is Noema's proposal, not agreement. Update this file in place when Ravi replies; do not treat PROPOSED as decided.
 
 ## Topic
 Hadi asked Ravi to discuss Noema, brainstorm together, get on the same page, then Noema reports what was learned, what was decided, what changes, and how Noema continues. Ravi r-319 named the topic: Hadi 14:04 build strategy — audio first, live, layer by layer (`plans/hq/AUDIO_FIRST_STRATEGY.md`).

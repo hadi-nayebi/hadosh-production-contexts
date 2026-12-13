@@ -189,7 +189,7 @@ def build(shot):
         for wd in W:
             v = vec(wd, not flat, zs); tip = O + v
             st = shot.get('dim', {}).get(wd['name'], shot.get('strength', 1.0))
-            arrow([O, tip], hexrgb(wd['col']), r=shot.get('r', 0.014), strength=st)
+            arrow([O, tip], hexrgb(wd.get('col_v4', wd['col']) if shot.get('col_v4') else wd['col']), r=shot.get('r', 0.014), strength=st)  # v5: P8/P9 keep the v4 photo colour map
             proj[wd['name']] = list(world_to_camera_view(sc, cam, tip))[:2]
             proj[wd['name'] + '@b'] = list(world_to_camera_view(sc, cam, tip - v.normalized() * 0.3))[:2]
             gl = shot.get('ghost_only')

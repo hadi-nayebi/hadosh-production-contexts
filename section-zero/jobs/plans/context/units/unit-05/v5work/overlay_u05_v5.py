@@ -17,7 +17,7 @@ def px(p): return (p[0] * W, (1 - p[1]) * H)
 OBST = []   # tip / head pixel boxes of the current panel (tags must not cover any arrowhead)
 def hit(b, boxes): return any(b[0] < q[2] and q[0] < b[2] and b[1] < q[3] and q[1] < b[3] for q in boxes)
 
-def tag(im, xy, text, size=22, alpha=1.0, dx=10, dy=-14, glow=False, back=None):
+def tag(im, xy, text, size=22, alpha=1.0, dx=10, dy=-14, glow=False, back=None, pin=None):
     """v6 fix: the tag sits just past ITS OWN arrowhead, along the arrow's screen direction (back = projected point
     behind the head), never on another head; if it has to move, a thin leader line ties it to its tip."""
     f = font(SANS, size); d = ImageDraw.Draw(im, 'RGBA')
@@ -27,7 +27,8 @@ def tag(im, xy, text, size=22, alpha=1.0, dx=10, dy=-14, glow=False, back=None):
         ux, uy = xy[0] - back[0], xy[1] - back[1]; n = math.hypot(ux, uy) or 1; ux, uy = ux / n, uy / n
     else: ux, uy = 0.7, -0.7
     base = math.atan2(uy, ux); best = None
-    for dist in (14, 26, 42, 62, 86):
+    if pin is not None: best = (xy[0] + pin[0], xy[1] + pin[1], 99)   # v5: fixed spot (fresh v9 P25: auto leaders crossed)
+    for dist in (() if best else (14, 26, 42, 62, 86)):
         for da in (0, 0.35, -0.35, 0.7, -0.7, 1.1, -1.1, 1.6, -1.6, 2.2, -2.2, 3.14):
             ang = base + da; cx, cy = xy[0] + math.cos(ang) * (dist + bw / 2), xy[1] + math.sin(ang) * (dist + bh / 2)
             x, y = cx - bw / 2, cy - bh / 2
@@ -88,9 +89,9 @@ for pth in sorted(glob.glob(os.path.join(R, 'p*.png'))):
             bk = P.get(t['key'] + '@b'); tag(im, px(P[t['key']]), t.get('text', t['key']), t.get('size', 20), t.get('alpha', 1.0), t.get('dx', 10), t.get('dy', -14), t.get('glow', False), px(bk) if bk else None)
     if sp.get('all_tags'):
         a = sp['all_tags']
-        for k, v in P.items():
+        for k, v in sorted(P.items(), key=lambda kv: kv[0] not in a.get('pins', {})):
             if k.startswith('axis-') or k.endswith('@b') or k in ('far_origin', 'local_origin', 'average'): continue
-            bk = P.get(k + '@b'); tag(im, px(v), k, a.get('size', 18), a.get('alpha', 1.0), a.get('dx', 10), a.get('dy', -12), False, px(bk) if bk else None)
+            bk = P.get(k + '@b'); tag(im, px(v), k, a.get('size', 18), a.get('alpha', 1.0), a.get('dx', 10), a.get('dy', -12), False, px(bk) if bk else None, a.get('pins', {}).get(k))
     for h in sp.get('hand', []):
         if h.get('first'): continue
         if 'key' in h and h['key'] in P:
