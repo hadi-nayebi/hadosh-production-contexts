@@ -44,19 +44,25 @@ def tray_boxes(fa):
     ox0, oy0, ox1, oy1 = np.percentile(xs, 0.5), np.percentile(ys, 0.5), np.percentile(xs, 99.5), np.percentile(ys, 99.5)
     return int(ox0), int(oy0), int(ox1), int(oy1)
 
-def ring_mask(box, inset=110, outset=6):
+def ring_mask(box, inset=40, outset=6, blur=6):
     from PIL import ImageDraw
     x0, y0, x1, y1 = box; m = Image.new('L', (W, HH), 0); d = ImageDraw.Draw(m)
     d.rounded_rectangle([x0 - outset, y0 - outset, x1 + outset, y1 + outset], 34, fill=255)
     d.rounded_rectangle([x0 + inset, y0 + inset, x1 - inset, y1 - inset], 18, fill=0)
-    return m.filter(ImageFilter.GaussianBlur(2))
+    return m.filter(ImageFilter.GaussianBlur(blur))
 
 R = 16
-PATCH = {8: [(300, 230, 1060, 442)], 19: [(330, 440, 1070, 522)]}  # p08 rule-arm angle, p19 marker position (fresh_check_v1 content items)
+WIDE = {2, 6, 8, 15}  # panels with nothing near the rim: wide frame band removes the comic's invented inner felt border
+TAG = (636, 88, 896, 168); CARDS = (14, 310, 262, 556); EIGHT = (944, 1004, 560, 620)
+PATCH = {8: [(300, 230, 1060, 442)], 19: [(330, 440, 1070, 522), TAG], 3: [(946, 466, 1020, 560)], 4: [(612, 552, 700, 628)],
+         17: [TAG], 18: [TAG], '20a': [TAG], 21: [TAG], '21a': [TAG], 23: [TAG, CARDS], 24: [TAG, CARDS], 25: [TAG, CARDS, (896, 548, 1004, 628)]}
+# exact-content frame patches (Unit 1 v7 method): p08 rule-arm angle, p19 marker position, p03 fading 8, p04 '4' counter,
+# 'c. 1600' tag (regular weight, dark green), the leaf/key cards (open trefoil key bow), the '[8]' box
 LOG = []
-for n in [int(v) for v in sys.argv[3:]]:
-    fr = Image.open(os.path.join(H, 'groundtruth/v1', f'p{n:02d}.jpg')).convert('RGB').resize((W, HH))
-    f = sorted(glob.glob(os.path.join(src, f'media-generation-u02-p{n:02d}-v2-*.jpg')))[-1]
+for a in sys.argv[3:]:
+    n = int(a) if a.isdigit() else a; nm = f'p{n:02d}' if isinstance(n, int) else f'p{n}'
+    fr = Image.open(os.path.join(H, 'groundtruth/v1' if isinstance(n, int) else 'groundtruth/v2', nm + '.jpg')).convert('RGB').resize((W, HH))
+    f = sorted(glob.glob(os.path.join(src, f'media-generation-u02-{nm}-v2-*.jpg')))[-1]
     pa = Image.open(f).convert('RGB').resize((W, HH), Image.LANCZOS)
     pa, s, dx, dy = align(fr, pa)
     fa, pa_ = np.asarray(fr, float), np.asarray(pa, float)
@@ -65,7 +71,7 @@ for n in [int(v) for v in sys.argv[3:]]:
     # (3) rim from frame
     box = tray_boxes(fa)
     if box[0] < 200: box = (265, 47, 1130, 684)  # cards at left (P23-P25) fool the green detector; tray is fixed in this unit
-    m = np.asarray(ring_mask(box), float)[..., None] / 255
+    m = np.asarray(ring_mask(box, *((104, 6, 20) if n in WIDE else ())), float)[..., None] / 255
     st = np.asarray(styled(fr), float)
     o = o * (1 - m) + st * m
     # (3b) exact-content patches from the frame (Unit 1 v7 method): book corner on every panel + per-panel content fixes
@@ -82,6 +88,6 @@ for n in [int(v) for v in sys.argv[3:]]:
     tealcol = np.array([29, 75, 54], float) * (0.6 + 0.4 * lum / 110)
     w = tm * dark
     o = o * (1 - w) + tealcol * w
-    Image.fromarray(o.clip(0, 255).astype('uint8')).save(os.path.join(out, f'p{n:02d}.jpg'), quality=93)
-    LOG.append(f'p{n:02d} align s={s:.2f} dx={dx} dy={dy} tray={box} teal_px={int(teal.sum())}')
+    Image.fromarray(o.clip(0, 255).astype('uint8')).save(os.path.join(out, nm + '.jpg'), quality=93)
+    LOG.append(f'{nm} align s={s:.2f} dx={dx} dy={dy} tray={box} teal_px={int(teal.sum())}')
 print('\n'.join(LOG))

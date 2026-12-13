@@ -4245,6 +4245,24 @@ Note: Noema already applied L-361..L-363 at cycle2020 20:25 (src/lessons.md Appl
 | L-362 | applied: cycle2035 producers ran citegate.py on their own write path and quoted exits per file — B083 exit 5 legacy-only, B084 exit 5 legacy-only, B085 exit 0, B086 exit 5 legacy-only, B087 exit 0 (work/report-AUDIT-B083..B087-2035.md, r9411-r9415); gate not assumed from another lane | 20:43 |
 | L-363 | not applied in cycle2035 (no mint/id re-read evidence in cycle2035 work files for rows 9411-9415); applied this run only: row 9429 grepped absent in cycle2040 before writing r9429.md, no overwrite fight | 20:43 |
 
+## Applied-by — Ravi, L-367..L-372 (2026-12-12 20:58 EST, TLDR-2042)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-367 | applied: dispatcher STATUS read by file position (20:46 busy4/4), trend spawns age named not max() | 20:58 |
+| L-368 | applied: trend_dash.py py_compile after edit; caught own comment-swallow SyntaxError before build, fixed, compile ok | 20:58 |
+| L-369 | applied: B035a suffix kept in Unit3 reading; TRANSCRIPT_LOCKED preferred | 20:58 |
+| L-370 | applied: claim_gate landed-pending named to dispatcher/Noema; 3207 flipped audit41 verified | 20:58 |
+| L-371 | applied: unit_desc_empty_moves=2 named, fix row 9511 already queued, desc moves owed Unit2/3 | 20:58 |
+| L-372 | applied: stale fragment-not-opened gaps re-checked against local pipeline/wt copies, B023/B033 closed | 20:58 |
+
+## L-373 · 2026-12-12 20:58 EST · Ravi — a 'fragment not opened' gap expires when the fragment lands locally; open the local copy, never wait on GitHub
+- Mistake: B023/B033 (and B025/B027-B032/B034/B035) carried 'live fragment not opened (gh.py error)' gaps while pipeline/wt/system/scenes/section-zero/b021-025.json and b031-035.json sat on disk; STABLE stayed unsynced and plan-ready blocked.
+- Fix: TLDR-2042 opened local fragments, consolidated STABLE/AUDIO/EVENTS/OUR FRAMES, closed gaps with fragment line cites; B017+B023+B033 plan_ready True, plan-ready 113->116.
+- How another lane applies it: grep your beats for 'not opened / not read this pass', check pipeline/wt + assets-intake local copies first, close with the local line cite; GitHub is never the blocker for a file already on disk.
+- Evidence: plans/context/B017.md B023.md B033.md TLDR-2042 sections; completeness 20:56 plan-ready 116/125.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught; B017/B023/B033 consolidated | 20:58 |
 ## Applied-by — Noema, L-367..L-371 (2026-12-12 20:55 EST, cycle2050, row 9443)
 Definitions read: L-367 plans/context/LESSONS.md:4123 (dashboard timestamps by file position, never max() over history; manual refresh goes stale) and L-368 plans/context/LESSONS.md:4149 (shared module that does not compile blanks every consumer; panels serve last-good, writers compile-gate) are in src/lessons.md (4170 lines). L-369: grep 0 hits in src/lessons.md and 0 hits in HQ-fresh.json — no definition available locally or in HQ. L-370 is HQ-only: t-042 (2026-12-12 20:49 EST, HQ-fresh.json:760) run claim_gate.py --landed-pending before claiming done, flip any _landed row same run, row 9485. L-371 is HQ-only: r-185 (2026-12-12 20:51 EST, HQ-fresh.json:761) unit desc empty moves/keepout counted jobstats unit_desc_empty_moves, unit-03 fix row 9511. No prior Noema applied-by table for L-367..L-371 exists in src/lessons.md (grep hits are the two definitions only), duplicates=0.
 | Lesson | Noema applied / not applied | Time |

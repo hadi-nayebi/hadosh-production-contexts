@@ -576,8 +576,8 @@
    "words": 7,
    "t0": 102.178,
    "t1": 103.698,
-   "frame_t": 105.8,
-   "frame": 3174,
+   "frame_t": 103.0,
+   "frame": 3090,
    "note": "",
    "keepout": [
     [
@@ -599,12 +599,12 @@
      0.62
     ]
    ],
-   "moves": "The galleon slides back to the right end on its carriage (size gets larger); same frame as the next panel (105.8 s, galleon already back at right).",
+   "moves": "The galleon slides back to the right on its carriage; the brass marker runs right along the guide with a short teal arrow pointing right (size gets larger). New in-window frame 103.0 s (v1 frame 105.8 s was after the line).",
    "balloon_text": [
     "Move it right and it gets larger."
    ],
    "band": 0.36,
-   "img": "p20.jpg",
+   "img": "p20a.jpg",
    "t0_wordprop": 102.04,
    "t1_wordprop": 104.34,
    "clock": "ASR word times (7/7 words matched, clip voice-18-revised)"
@@ -662,8 +662,8 @@
    "words": 7,
    "t0": 106.812,
    "t1": 108.812,
-   "frame_t": 110.0,
-   "frame": 3300,
+   "frame_t": 108.0,
+   "frame": 3240,
    "note": "",
    "keepout": [
     [
@@ -691,12 +691,12 @@
      0.2
     ]
    ],
-   "moves": "Recap: the dark-green '4' counter sits at the top of the tray immediately left of the 'c. 1600' tag, its cord and key pointing toward that tag; the guide below keeps its marker at right.",
+   "moves": "Recap: the yacht's tag turns dark green and the small '4' counter sits tied beside it: the number identifies the word (frame 108.0 s). By 110 s the counter moves up beside the 'c. 1600' tag. Guide below keeps its marker at right.",
    "balloon_text": [
     "So one number can identify a word."
    ],
    "band": 0.36,
-   "img": "p21.jpg",
+   "img": "p21a.jpg",
    "t0_wordprop": 106.81,
    "t1_wordprop": 109.09,
    "clock": "ASR word times (7/7 words matched, clip recap-voice-19)"
@@ -1033,9 +1033,9 @@
   "P17 B017 1.00 91.81-94.47 frame 94.0 IN",
   "P18 B017 1.00 95.15-97.55 frame 97.5 IN",
   "P19 B018 1.00 99.08-101.48 frame 102.0 IN",
-  "P20 B018 1.00 102.18-103.70 frame 105.8 OUT",
+  "P20 B018 1.00 102.18-103.70 frame 103.0 IN",
   "P21 B018 1.00 104.34-106.34 frame 105.8 IN",
-  "P22 B019 1.00 106.81-108.81 frame 110.0 OUT",
+  "P22 B019 1.00 106.81-108.81 frame 108.0 IN",
   "P23 B019 1.00 109.55-113.87 frame 114.0 IN",
   "P24 B020 1.00 114.75-117.19 frame 117.0 IN",
   "P25 B020 0.92 117.92-121.22 frame 121.5 IN",

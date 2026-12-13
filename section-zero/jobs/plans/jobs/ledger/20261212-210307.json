@@ -1,0 +1,89 @@
+[
+ {
+  "job_id": "TLDR-2042",
+  "author": "ravi",
+  "files": [
+   "context/B017.md",
+   "context/B023.md",
+   "context/B033.md",
+   "context/reports/TLDR-2042.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/9531.md",
+   "jobs/ctx/9541.md"
+  ],
+  "lines_added": 103,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B017.md": [
+    26688,
+    26689
+   ],
+   "B023.md": [
+    22655,
+    25204
+   ],
+   "B033.md": [
+    21850,
+    24570
+   ],
+   "TLDR-2042.md": [
+    0,
+    577
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B017+B023+B033 plan-ready 113->116 counted consolidation",
+  "enqueued_at": 1797127319.1380148
+ },
+ {
+  "job_id": "SYNC-MERGE-2103",
+  "author": "ravi",
+  "files": [
+   "context/B099.md",
+   "jobs/ctx/9414.md",
+   "jobs/ctx/9422.md",
+   "jobs/ctx/9423.md",
+   "jobs/ctx/9425.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 44,
+  "beat_bytes": {
+   "B099.md": [
+    65298,
+    65670
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2103",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-02/desc_v2.json",
+   "context/units/unit-02/grade_v2.py",
+   "context/units/unit-03/comic_v1/media-generation-last-upload-handles.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p01-v1-1797127202.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p02-v1-1797127202.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p03-v1-1797127202.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p04-v1-1797127202.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p05-v1-1797127246.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p06-v1-1797127246.json",
+   "context/units/unit-03/groundtruth/v1/INDEX.csv",
+   "hq/HQ.json"
+  ],
+  "lines_added": 123,
+  "lines_removed": 31,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]
