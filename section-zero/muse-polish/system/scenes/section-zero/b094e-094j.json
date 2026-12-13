@@ -17,6 +17,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b094e-void",
+      "why": "shared computer-void space under B094e boatness-token-add beat, replacing skeleton black (LAYER-B094e-1; plans/context/B094e.md:66 void style for the B094e-j ride; plans/context/b091-095.style.md:6 void background, rule 1 :18); grade = b094d-void; starts at beat start with 0.25 s identical overlap over b094d-void tail, covering the cross-fragment seam"
+     },
+     {
       "layer": "skel-cap-b094e",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -173,6 +177,44 @@
      711.956285
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
+   },
+   {
+    "id": "b094e-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     675.645931,
+     682.336139
+    ],
+    "why": "LAYER-B094e-1 (row 3523): computer void under B094e, replacing skeleton black with the settled inside-computer space. Grade copied exactly from b094d-void. Root time [675.645931, 682.336139] = film [677.779264, 684.469472] - 2.133333 (starts at B094e beat start / skel-black-b094e-094j start, 0.25 s identical overlap with b094d-void tail to film 678.029264 covering the cross-fragment seam and closing the void-to-black exit step left by LAYER-B094d-1, to skel-cap-b094e card end; B094e beat film 677.779264-684.219472, card switches 0.25 s after beat start/end by skeleton design; first-in-fragment precedent b093-void/b088-void). Sources: plans/context/B094e.md:66 (void style for the B094e-j ride: boat road, token chips boat|ness, wagon boatness); plans/context/b091-095.style.md:6 void background row (near-black teal-black, inherits b076-080 void family, no tray/room until B106-B107) + :7 roads+wagons B094e-j wire/line on void + rule 1 at b091-095.style.md:18 (void + coloured line work throughout). Precedent rows 3517 (B094d), 3511 (B094c), 3505 (B094b). B094f (same fragment) has no void yet, so the exit at film 684.469472 is a void-to-black step until LAYER-B094f-1."
    },
    {
     "id": "skel-cap-b094e",
