@@ -1,0 +1,46 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT70",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "context/reports/LAYER-B067-1-R.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/15108.md",
+   "jobs/ctx/16237.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "LAYER-B067-1-R.md": [
+    0,
+    440
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "expired-handoff 5 rows closed/re-owned, jobcommit gate wiring L-563",
+  "enqueued_at": 1797178715.0127625
+ },
+ {
+  "job_id": "SWEEP-1123",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/render/p03.proj.json",
+   "context/units/unit-10/REF.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 30,
+  "beat_bytes": {
+   "REF.md": [
+    18777,
+    26442
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

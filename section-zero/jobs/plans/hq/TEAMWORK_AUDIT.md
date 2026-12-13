@@ -680,3 +680,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 39526->39613 B (enforced-by history-fresh fold). L-559 taught (L-558 taken same minute), Teamwork applied L-554..L-558, stamp L-559.
 - Fix check (audit68, due 11:00): expired-handoff EFFECTIVE early (6176 done-unreviewed 10:32, 3268/3289 verdicts 10:35-40, 15712 done yes); 14893 stills redo dl11:30.
 - Check: --history-fresh PASS held + 15202/15842 done held by 11:30 EST; 16110 verdict.
+
+## Audit 70 — 2026-12-13 11:16 EST
+🔨 output: row16237 TEAMWORK-AUDIT70 (expired-handoff 5 rows closed/re-owned: 11772 done eff-no successor15108, 13864 duplicate-closed done via15578, 13811 noema dl12:00, 14443 ravi dl11:30, 15108 ravi dl12:00; jobcommit exit11 now calls gate_expired_handoff on commit set, claim_gate os-import + historical-dl scrub fixed, planted REFUSED/real PASS).
+- Handoffs closed: gate existed audit68 but no commit path called it (repeat -> wiring, L-563); dash-flag-1042-1 history age31m>30 at 11:17, meter generated10:46 overall55.2 — not falsified with a copied point, Context meter rerun owed dl11:45 via HQ. Open: 15753-55/14443/11742 dl11:30, 13811 claim11:45, 3256/3301/3302/15108 dl12:00.
+- Noema (Drive HQ fresh 1152 n-793): local done 4/30m 14/3h 60/today (unconfirmed), json_writes credited 3256/3301/3302 _landed, takeover on. Credit n-789..793 commits GH3-4/5, REV-1108 honest FAIL-fixed. Garbage: none new; 13811 residue hers dl12:00 named in t-msg.
+- BRIEF 39613->39654 B (enforced-by jobcommit fold). L-563 taught, Teamwork applied L-560..L-561, stamp L-563.
+- Fix check (audit69, due 11:30): history-fresh NOT EFFECTIVE age31m (meter stale, gate correctly refuses); 15202/15842 done held EFFECTIVE; 16110 done yes.
+- Check: --expired-handoff PASS held + 13811 claimed by 11:45 + 14443/15108 proofs by 12:00 EST; 16237 verdict.

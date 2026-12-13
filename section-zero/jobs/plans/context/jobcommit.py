@@ -383,7 +383,7 @@ def main(argv):
     try:
         import claim_gate as _cg
         _scope_rows={int(os.path.basename(_f)[:-3]) for _f in files if re.match(r'\d+\.md$',os.path.basename(_f))}
-        _pend = _cg.gate_landed_pending(scope_rows=_scope_rows, scope_jobs={job_id}) + _cg.gate_verdict_pending(scope_rows=_scope_rows) + _cg.gate_dup_review()
+        _pend = _cg.gate_landed_pending(scope_rows=_scope_rows, scope_jobs={job_id}) + _cg.gate_verdict_pending(scope_rows=_scope_rows) + _cg.gate_dup_review() + _cg.gate_expired_handoff(scope_rows=_scope_rows)  # audit70: expired dl in commit set refuses (gate existed audit68, no commit path called it; 11772/13811/13864/14443/15108)
     except Exception as _e:
         _pend = [f'landed/verdict-pending gate unreadable: {_e}']
     if _pend:
