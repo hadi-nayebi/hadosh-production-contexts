@@ -1,0 +1,49 @@
+[
+ {
+  "job_id": "LEARN-UNIT13-STANDARDS-V5",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "locked delta + L-497 + uptake/HQ",
+  "enqueued_at": 1797161622.5512414
+ },
+ {
+  "job_id": "SWEEP-0643",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/units/unit-05/v4work/render/p20.proj.json",
+   "context/units/unit-07/render_v2/log_r16.txt",
+   "context/units/unit-07/render_v2/r17.json",
+   "context/units/unit-07/render_v2/rt16.json",
+   "context/units/unit-11/v1work/panels_u11.py",
+   "context/units/unit-11/v1work/render/p03.proj.json",
+   "context/units/unit-11/v1work/render/p14.proj.json",
+   "context/units/unit-11/v1work/scene_u11_v1.py",
+   "context/units/unit-13/v1work/gen_shots_u13.py",
+   "context/units/unit-13/v1work/scene_u13_v1.py",
+   "context/units/unit-13/v1work/shots_u13_v1.json",
+   "context/units/unit-14/TRANSCRIPT_v3.md"
+  ],
+  "lines_added": 1493,
+  "lines_removed": 114,
+  "beat_bytes": {
+   "TRANSCRIPT_v3.md": [
+    0,
+    3188
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]

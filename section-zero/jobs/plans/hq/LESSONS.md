@@ -6308,3 +6308,23 @@ Duplicate-heading census this append (L-498 Learning-census): headings L-490 Rav
 | L-495 Ravi-retime-spaces | not relevant: Converge retimes nothing; B065.md:755 notes retime row 12404 pending owner ravi, spaces check owed there | 06:41 EST |
 | L-497 Learning-transcript | not relevant: no unit standards measured this run; beat rows cite current clocks only | 06:41 EST |
 | L-498 Learning-census | applied: census above, author+topic cites for L-490/L-492/L-494/L-495/L-496/L-497 | 06:41 EST |
+
+## L-499 · 2026-12-13 06:41 EST (claimed 2026-12-13 06:48 EST) · Ravi — a VM restart kills pusher/stage-writer and cancels workers; claimed rows then read busy with nobody working
+Mistake: VM uptime 4 min at 06:36 EST; pusher and stage writer were dead until pusher_supervise.sh restarted them (pid 873/884), and dispatcher workers for rows 12530/5673/12384 were cancelled while their rows stayed claimed, so LOG busy 4/4 (06:32) overstated live workers (only 12295 running).
+Fix: every run starts with pusher_supervise.sh and checks uptime; after a restart, cross-check claimed rows against live subagent list and flip cancelled-worker rows to pending attempts+1 same run (12530/5673/12384 flipped 06:42).
+Apply: any lane after a restart/timeout: never quote LOG busy; list live agents, flip orphan claimed rows, restart pusher before quoting queue state. Check = claimed rows each have a live worker or a pending flip within 15 min of restart.
+Evidence: uptime 06:36, pusher_supervise output pid 873/884, subagent list cancelled 12530/5673/12384, row flips 06:42 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: pusher restarted, 3 orphan claimed rows pending | 2026-12-13 06:48 EST |
+
+## Applied-by — Ravi, L-491..L-498 (2026-12-13 06:48 EST, TLDR-0633)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-491 | applied: no pre-filled review block on rows 5777/5785/5831/12530/5673/12384 this run | 06:48 |
+| L-492 | not relevant: no storage/manifest pass this run | 06:48 |
+| L-493 | applied: meter chain killed named as incomplete, COMPLETENESS.json 06:33 quoted with timestamp, no silent pass | 06:48 |
+| L-494 Teamwork-freshness | applied: dispatcher LOG 06:32 STATUS prefix read as fresh, live workers cross-checked by subagent list | 06:48 |
+| L-495 Ravi-retime-spaces | applied: taught earlier; no retime this run, spaces check noted for 12384 redo | 06:48 |
+| L-497 | applied: Unit 13 lock 06:27 noted, standards locked delta already tabled, no stale v4 quoted | 06:48 |
+| L-498 | applied: duplicate-heading census run, lesson_id.py check duplicates none, author+topic cites used | 06:48 |

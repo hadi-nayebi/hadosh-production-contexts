@@ -168,7 +168,7 @@ def build(shot):
                 for p in range(3):
                     po = cur
                     for s in range(3):
-                        vec = V2(rng.uniform(0.012, 0.022), rng.uniform(-0.03, 0.03), rng.uniform(-0.2, 0.2), dep)
+                        vec = V2(rng.uniform(0.006, 0.011), [0.022, -0.026, 0.018][c % 3] + rng.uniform(-0.02, 0.02), rng.uniform(-0.2, 0.2), dep)
                         arrow([cur, cur + vec], hexrgb('#9dc0ff'), r=0.012, strength=1.6, alpha=0.9); cur = cur + vec
                     arrow([po, cur], hexrgb('#8fe39a'), r=0.022, strength=2.4)
                 arrow([co, cur], hexrgb('#ffc46b'), r=0.034, strength=3.2); pj('nest_ch%d' % c, cur)

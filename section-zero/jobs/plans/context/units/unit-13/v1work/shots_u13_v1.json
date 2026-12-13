@@ -1,0 +1,1033 @@
+{
+ "guess_dir": [
+  0.55,
+  -0.62,
+  0.56
+ ],
+ "cands": {
+  "fields": [
+   0.16,
+   20
+  ],
+  "town": [
+   0.21,
+   150
+  ],
+  "village": [
+   0.27,
+   255
+  ],
+  "u1": [
+   0.24,
+   80
+  ],
+  "u2": [
+   0.3,
+   320
+  ]
+ },
+ "shots": [
+  {
+   "panel": 1,
+   "beat": "B103",
+   "sentence": {
+    "words": [
+     [
+      "The",
+      0.0977
+     ],
+     [
+      "river",
+      0.1669
+     ],
+     [
+      "rose",
+      0.242
+     ],
+     [
+      "over",
+      0.3112
+     ],
+     [
+      "its",
+      0.3745
+     ],
+     [
+      "bank,",
+      0.4437
+     ],
+     [
+      "and",
+      0.5129
+     ],
+     [
+      "flooded",
+      0.5939
+     ],
+     [
+      "the",
+      0.6749
+     ],
+     [
+      "____",
+      0.7382
+     ]
+    ],
+    "blank": true,
+    "arrows": true,
+    "threads": "faint_bank"
+   },
+   "eye": [
+    0,
+    -20,
+    0
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "sphere": null,
+   "samples": 16,
+   "lens": 35
+  },
+  {
+   "panel": 2,
+   "beat": "B103.1",
+   "sentence": {
+    "words": [
+     [
+      "The",
+      0.0977
+     ],
+     [
+      "river",
+      0.1669
+     ],
+     [
+      "rose",
+      0.242
+     ],
+     [
+      "over",
+      0.3112
+     ],
+     [
+      "its",
+      0.3745
+     ],
+     [
+      "bank,",
+      0.4437
+     ],
+     [
+      "and",
+      0.5129
+     ],
+     [
+      "flooded",
+      0.5939
+     ],
+     [
+      "the",
+      0.6749
+     ],
+     [
+      "____",
+      0.7382
+     ]
+    ],
+    "blank": true,
+    "arrows": true,
+    "dim": 0.45,
+    "blank_pulse": true
+   },
+   "eye": [
+    0,
+    -20,
+    0
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "sphere": null,
+   "samples": 16,
+   "lens": 35
+  },
+  {
+   "panel": 3,
+   "beat": "B103.2",
+   "sentence": {
+    "words": [
+     [
+      "The",
+      0.0977
+     ],
+     [
+      "river",
+      0.1669
+     ],
+     [
+      "rose",
+      0.242
+     ],
+     [
+      "over",
+      0.3112
+     ],
+     [
+      "its",
+      0.3745
+     ],
+     [
+      "bank,",
+      0.4437
+     ],
+     [
+      "and",
+      0.5129
+     ],
+     [
+      "flooded",
+      0.5939
+     ],
+     [
+      "the",
+      0.6749
+     ],
+     [
+      "____",
+      0.7382
+     ]
+    ],
+    "blank": true,
+    "arrows": true,
+    "threads": "last_all",
+    "ahead": true
+   },
+   "eye": [
+    0,
+    -20,
+    0
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "sphere": null,
+   "samples": 16,
+   "lens": 35
+  },
+  {
+   "panel": 4,
+   "beat": "B103.3",
+   "sphere": {
+    "n": 1600,
+    "dim": 0.9
+   },
+   "guess_arrow": {
+    "frac": 0.82
+   },
+   "eye": [
+    16.0,
+    -19.0,
+    9.0
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "lens": 35,
+   "sentence": {
+    "words": [
+     [
+      "The",
+      0.0977
+     ],
+     [
+      "river",
+      0.1669
+     ],
+     [
+      "rose",
+      0.242
+     ],
+     [
+      "over",
+      0.3112
+     ],
+     [
+      "its",
+      0.3745
+     ],
+     [
+      "bank,",
+      0.4437
+     ],
+     [
+      "and",
+      0.5129
+     ],
+     [
+      "flooded",
+      0.5939
+     ],
+     [
+      "the",
+      0.6749
+     ],
+     [
+      "____",
+      0.7382
+     ]
+    ],
+    "small": true,
+    "dim": 0.5,
+    "v": 0.12,
+    "u0": 0.3
+   },
+   "samples": 16
+  },
+  {
+   "panel": 5,
+   "beat": "B103.4",
+   "sphere": {
+    "n": 1600,
+    "dim": 0.85
+   },
+   "guess_point": {
+    "size": 0.16,
+    "strength": 16
+   },
+   "eye": [
+    16.0,
+    -19.0,
+    9.0
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "lens": 35,
+   "samples": 16
+  },
+  {
+   "panel": 6,
+   "beat": "B103.5",
+   "sphere": {
+    "n": 1600,
+    "dim": 0.9
+   },
+   "guess_point": {
+    "size": 0.07,
+    "strength": 14
+   },
+   "lens": 30,
+   "surface_cam": {
+    "dir": [
+     0.55,
+     -0.62,
+     0.56
+    ],
+    "back": 2.2,
+    "up": 1.5,
+    "ahead": 1.2
+   },
+   "samples": 16
+  },
+  {
+   "panel": 7,
+   "beat": "B103.6",
+   "sphere": {
+    "n": 1600,
+    "dim": 0.7,
+    "clear": 0.33
+   },
+   "guess_point": {
+    "size": 0.06,
+    "strength": 14
+   },
+   "rings": [
+    [
+     0.42,
+     0.3
+    ],
+    [
+     0.33,
+     1.0
+    ]
+   ],
+   "cands": {
+    "c": {
+     "fields": [
+      0.16,
+      20
+     ],
+     "town": [
+      0.21,
+      150
+     ],
+     "village": [
+      0.27,
+      255
+     ],
+     "u1": [
+      0.24,
+      80
+     ],
+     "u2": [
+      0.3,
+      320
+     ]
+    },
+    "glow": "even"
+   },
+   "lens": 30,
+   "surface_cam": {
+    "dir": [
+     0.55,
+     -0.62,
+     0.56
+    ],
+    "back": 4.6,
+    "up": 4.2,
+    "ahead": 0.0
+   },
+   "samples": 16
+  },
+  {
+   "panel": 8,
+   "beat": "B103.7",
+   "sphere": {
+    "n": 1600,
+    "dim": 0.55,
+    "clear": 0.33
+   },
+   "guess_point": {
+    "size": 0.06,
+    "strength": 12
+   },
+   "rings": [
+    [
+     0.33,
+     0.6
+    ]
+   ],
+   "cands": {
+    "c": {
+     "fields": [
+      0.16,
+      20
+     ],
+     "town": [
+      0.21,
+      150
+     ],
+     "village": [
+      0.27,
+      255
+     ],
+     "u1": [
+      0.24,
+      80
+     ],
+     "u2": [
+      0.3,
+      320
+     ]
+    },
+    "glow": "closeness",
+    "pick": "town"
+   },
+   "lens": 30,
+   "surface_cam": {
+    "dir": [
+     0.55,
+     -0.62,
+     0.56
+    ],
+    "back": 4.6,
+    "up": 4.2,
+    "ahead": 0.0
+   },
+   "samples": 16
+  },
+  {
+   "panel": 9,
+   "beat": "B103.8",
+   "sphere": {
+    "n": 1600,
+    "dim": 0.5,
+    "clear": 0.36
+   },
+   "guess_point": {
+    "size": 0.05,
+    "strength": 8
+   },
+   "cands": {
+    "c": {
+     "fields": [
+      0.16,
+      20
+     ],
+     "town": [
+      0.21,
+      150
+     ],
+     "village": [
+      0.27,
+      255
+     ],
+     "u1": [
+      0.24,
+      80
+     ],
+     "u2": [
+      0.3,
+      320
+     ]
+    },
+    "glow": "bias",
+    "only": [
+     "town",
+     "village"
+    ],
+    "pick": "town"
+   },
+   "lens": 30,
+   "surface_cam": {
+    "dir": [
+     0.55,
+     -0.62,
+     0.56
+    ],
+    "back": 4.6,
+    "up": 4.2,
+    "ahead": 0.0
+   },
+   "bank": {
+    "u": 0.16,
+    "v": 0.28
+   },
+   "pages": {
+    "town": 0,
+    "village": 0,
+    "around": 6
+   },
+   "samples": 16
+  },
+  {
+   "panel": 10,
+   "beat": "B103.8",
+   "sphere": {
+    "n": 1600,
+    "dim": 0.5,
+    "clear": 0.36
+   },
+   "guess_point": {
+    "size": 0.05,
+    "strength": 8
+   },
+   "cands": {
+    "c": {
+     "fields": [
+      0.16,
+      20
+     ],
+     "town": [
+      0.21,
+      150
+     ],
+     "village": [
+      0.27,
+      255
+     ],
+     "u1": [
+      0.24,
+      80
+     ],
+     "u2": [
+      0.3,
+      320
+     ]
+    },
+    "glow": "bias",
+    "only": [
+     "town",
+     "village"
+    ],
+    "pick": "town"
+   },
+   "lens": 30,
+   "surface_cam": {
+    "dir": [
+     0.55,
+     -0.62,
+     0.56
+    ],
+    "back": 4.6,
+    "up": 4.2,
+    "ahead": 0.0
+   },
+   "bank": {
+    "u": 0.16,
+    "v": 0.28
+   },
+   "pages": {
+    "town": 7,
+    "village": 2
+   },
+   "pull": {
+    "to": "town",
+    "strength": 2.2
+   },
+   "samples": 16
+  },
+  {
+   "panel": 11,
+   "beat": "B103.9",
+   "sphere": {
+    "n": 1600,
+    "dim": 0.45,
+    "clear": 0.36
+   },
+   "guess_point": {
+    "size": 0.05,
+    "strength": 6
+   },
+   "cands": {
+    "c": {
+     "fields": [
+      0.16,
+      20
+     ],
+     "town": [
+      0.21,
+      150
+     ],
+     "village": [
+      0.27,
+      255
+     ],
+     "u1": [
+      0.24,
+      80
+     ],
+     "u2": [
+      0.3,
+      320
+     ]
+    },
+    "glow": "bias",
+    "only": [
+     "town",
+     "village"
+    ],
+    "pick": "town",
+    "village_dim": true
+   },
+   "lens": 30,
+   "surface_cam": {
+    "dir": [
+     0.55,
+     -0.62,
+     0.56
+    ],
+    "back": 4.6,
+    "up": 4.2,
+    "ahead": 0.0
+   },
+   "bank": {
+    "u": 0.16,
+    "v": 0.28
+   },
+   "pages": {
+    "town": 7,
+    "village": 2,
+    "faint": true
+   },
+   "pull": {
+    "to": "town",
+    "strength": 5.0
+   },
+   "samples": 16
+  },
+  {
+   "panel": 12,
+   "beat": "B104",
+   "sentence": {
+    "words": [
+     [
+      "The",
+      0.0977
+     ],
+     [
+      "river",
+      0.1669
+     ],
+     [
+      "rose",
+      0.242
+     ],
+     [
+      "over",
+      0.3112
+     ],
+     [
+      "its",
+      0.3745
+     ],
+     [
+      "bank,",
+      0.4437
+     ],
+     [
+      "and",
+      0.5129
+     ],
+     [
+      "flooded",
+      0.5939
+     ],
+     [
+      "the",
+      0.6749
+     ],
+     [
+      "town",
+      0.7382
+     ]
+    ],
+    "arrows": true,
+    "threads": "last_all",
+    "newest": true,
+    "v": 0.8
+   },
+   "sphere": {
+    "n": 1600,
+    "dim": 0.6,
+    "center": [
+     2.5,
+     14,
+     -3.2
+    ],
+    "r": 3.2
+   },
+   "seq_points": 1,
+   "eye": [
+    0,
+    -20,
+    0
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "samples": 16,
+   "lens": 35
+  },
+  {
+   "panel": 13,
+   "beat": "B104.1",
+   "sentence": {
+    "words": [
+     [
+      "The",
+      0.0662
+     ],
+     [
+      "river",
+      0.1314
+     ],
+     [
+      "rose",
+      0.202
+     ],
+     [
+      "over",
+      0.2672
+     ],
+     [
+      "its",
+      0.327
+     ],
+     [
+      "bank,",
+      0.3922
+     ],
+     [
+      "and",
+      0.4574
+     ],
+     [
+      "flooded",
+      0.5334
+     ],
+     [
+      "the",
+      0.6094
+     ],
+     [
+      "town",
+      0.6692
+     ],
+     [
+      "before",
+      0.7452
+     ],
+     [
+      "dawn",
+      0.8212
+     ]
+    ],
+    "arrows": true,
+    "threads": "last_all",
+    "newest": 3,
+    "v": 0.8
+   },
+   "sphere": {
+    "n": 1600,
+    "dim": 0.6,
+    "center": [
+     2.5,
+     14,
+     -3.2
+    ],
+    "r": 3.2
+   },
+   "seq_points": 4,
+   "eye": [
+    0,
+    -20,
+    0
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "samples": 16,
+   "lens": 35
+  },
+  {
+   "panel": 14,
+   "beat": "B104.2",
+   "sphere": {
+    "n": 1600,
+    "dim": 0.55,
+    "clear": 0.36
+   },
+   "train": {
+    "guess_off": 0.3
+   },
+   "lens": 30,
+   "surface_cam": {
+    "dir": [
+     0.55,
+     -0.62,
+     0.56
+    ],
+    "back": 4.6,
+    "up": 4.2,
+    "ahead": 0.0
+   },
+   "samples": 16
+  },
+  {
+   "panel": 15,
+   "beat": "B104.3",
+   "sphere": {
+    "n": 2600,
+    "dim": 0.6
+   },
+   "pairs": {
+    "n": 26,
+    "seed": 7
+   },
+   "streams": {
+    "n": 90,
+    "seed": 31
+   },
+   "eye": [
+    13.0,
+    -17.0,
+    8.0
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "lens": 35,
+   "samples": 16
+  },
+  {
+   "panel": 16,
+   "beat": "B104.4",
+   "sea": {
+    "n": 420,
+    "seed": 44
+   },
+   "sentence": {
+    "words": [
+     [
+      "The",
+      0.3693
+     ],
+     [
+      "river",
+      0.4051
+     ],
+     [
+      "rose",
+      0.444
+     ],
+     [
+      "over",
+      0.4798
+     ],
+     [
+      "its",
+      0.5125
+     ],
+     [
+      "bank,",
+      0.5483
+     ],
+     [
+      "and",
+      0.5841
+     ],
+     [
+      "flooded",
+      0.6261
+     ],
+     [
+      "the",
+      0.6681
+     ],
+     [
+      "town",
+      0.7008
+     ]
+    ],
+    "arrows": true,
+    "small": true,
+    "v": 0.52,
+    "u0": 0.36
+   },
+   "eye": [
+    0,
+    -20,
+    0
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "samples": 16,
+   "lens": 35
+  },
+  {
+   "panel": 17,
+   "beat": "B104.5",
+   "sphere": {
+    "n": 6500,
+    "dim": 1.0,
+    "dense": true
+   },
+   "eye": [
+    15.0,
+    -18.0,
+    8.0
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "lens": 40,
+   "samples": 16
+  },
+  {
+   "panel": 18,
+   "beat": "B104.6",
+   "families": true,
+   "eye": [
+    0,
+    -20,
+    0
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "s_river": [
+    [
+     "The",
+     0.0777
+    ],
+    [
+     "river",
+     0.1469
+    ],
+    [
+     "rose",
+     0.222
+    ],
+    [
+     "over",
+     0.2912
+    ],
+    [
+     "its",
+     0.3545
+    ],
+    [
+     "bank.",
+     0.4237
+    ]
+   ],
+   "s_cash": [
+    [
+     "She",
+     0.0777
+    ],
+    [
+     "paid",
+     0.141
+    ],
+    [
+     "the",
+     0.2043
+    ],
+    [
+     "cash",
+     0.2676
+    ],
+    [
+     "into",
+     0.3368
+    ],
+    [
+     "the",
+     0.4001
+    ],
+    [
+     "bank.",
+     0.4693
+    ]
+   ],
+   "samples": 16,
+   "lens": 35
+  }
+ ]
+}

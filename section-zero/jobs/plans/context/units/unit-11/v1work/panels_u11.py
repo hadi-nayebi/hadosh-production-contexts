@@ -23,7 +23,7 @@ LAB = {  # key in proj, text, dx, dy (px at 2048)
  10: words('s1', s1, -40) + [('leaf_lake', 'lake', 20, 30), ('leaf_keeper', 'keeper', -40, 30), ('leaf_dawn', 'dawn', -40, -30)],
  11: words('s2', s2, -40) + [('leaf_lantern', 'lantern', 30, -40), ('leaf_shore', 'shore', 20, 30)],
  12: [('leaf_story', 'story', 20, -30)],
- 13: [('nest_ch0', 'chapter', 10, -50), ('nest_ch1', 'chapter', 10, -50), ('nest_ch2', 'chapter', 10, -50), ('nest_book', 'book', 30, -10)],
+ 13: [('nest_ch0', 'chapter', -20, -60), ('nest_ch1', 'chapter', 10, 60), ('nest_ch2', 'chapter', 10, -60), ('nest_book', 'book', 80, 40)],
  14: [('window_top', 'context window', -120, -50), ('pr_total', 'prompt', 20, 30)],
  15: [('window_top', 'context window', -120, -50), ('pr_w0', 'prompt', 20, -40)],
  17: [('split_word', 'same word', -60, 50)],
