@@ -651,7 +651,14 @@ PLAN-VERT-B044-B047,"B044,B045,B046,B047",PLAN,19:06,19:20,14,11,11,5,5,0,1,yes,
 CTX-CPT-B046-B050,"B046,B047,B049,B050",CPT,19:07,19:11,4,12,12,5,0,1,1,yes,REVIEW-CTX-CPT-B046-B050-RW,0,0,5,no,y
 CTX-AUD-B038,B038,AUD,19:11,19:17,6,13,13,5,0,0,0,yes,REVIEW-CTX-AUD-B038-RW,0,6,1,no,y
 CTX-AUD-B039,B039,AUD,19:11,19:21,10,14,14,5,0,0,0,yes,REVIEW-CTX-AUD-B039-RW,0,0,1,no,y
+GAPCLOSE-1843,B016,REVIEW-1913,19:13,19:17,9,9,9,5,0,0,1,yes,REVIEW-1913,0,0,9,no,y
+TLDR-1855,B003,REVIEW-1913,19:13,19:17,9,16,16,5,0,0,1,yes,REVIEW-1913,0,0,0,yes,y
 CTX-AUD-B037-PASTE,B037,AUD,19:16,19:28,12,14,14,4,1,0,1,yes,REVIEW-CTX-AUD-B037-PASTE-RW,0,0,1,yes,y
+DASH-LESSON-RENUMBER-1834,none,FIX,19:16,19:18,2,1,1,5,0,0,1,yes,REVIEW-1914,0,0,0,no,y
+LAYER-B099-1,B099,LAYER-space,19:16,19:18,2,1,1,5,0,0,0,yes,REVIEW-1914,0,0,0,yes,y
+TLDR-1845,B026,TLDR,19:16,19:18,2,4,4,5,0,0,2,yes,REVIEW-1914,0,0,0,yes,y
+TLDR-1915,B009,TLDR,19:16,19:18,2,24,11,4,1,13,1,yes,REVIEW-1914,0,0,0,no,y
+UPDF-DESC-U02,B009-B020,UPDF-DESC,19:16,19:18,2,25,0,3,2,0,2,no,REVIEW-1914,0,0,0,no,y
 CTX-P-B038,B038,P,19:17,19:20,3,13,13,5,0,0,1,yes,REVIEW-CTX-P-B038-RW,0,10,1,no,y
 CTX-AUD-B040,B040,AUD,19:18,19:19,6,22,22,5,0,0,1,yes,REVIEW-CTX-AUD-B040-RW,0,11,1,yes,y
 CTX-P-B039,B039,P,19:18,19:20,2,10,10,3,2,0,1,yes,REVIEW-CTX-P-B039-RW,0,8,1,no,na
@@ -1005,6 +1012,8 @@ GAPCLOSE-1243-A,B094e+B082,GAPCLOSE,,,,,,5,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-1243-B,B086c+B086b,GAPCLOSE,,,,,,7,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B043-B044-0413,B043,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B050-B074-0943,"B050,B074",CTXREV,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
+GAPCLOSE-B052-1730,B052,GAPCLOSE,,"\""19:31",,,,"\""1\","\""0\",,,"\""yes\","\""sz-dash-refresh\",,,,,
+GAPCLOSE-B059-1730,B059,GAPCLOSE,,"\""19:31",,,,"\""1\","\""0\",,,"\""yes\","\""sz-dash-refresh\",,,,,
 GAPCLOSE-B064-1240,B064,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B065-1240,B065,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B065-HINGE-0650,B065,GAPCLOSE,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
@@ -1058,6 +1067,8 @@ LAYER-B082-1,B082,LAYER-space,,,,,,,,,,yes,fresh R18,,,,,
 LAYER-B084-1,B084,LAYER-space,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
 LAYER-B085-1,B085,LAYER-space,,,,,,1,0,,,yes,fresh R18,,,,,
 LAYER-B089-1,B089,LAYER-space,,19:07,,,,1,0,,,yes,sz-dash-refresh,,,,,
+LAYER-B092-1,B092,LAYER-space,,19:17,,,,1,0,,,yes,sz-dash-refresh,,,,,
+LAYER-B092a-1,B092a,LAYER-space,,"\""19:31",,,,"\""1\","\""0\",,,"\""yes\","\""sz-dash-refresh\",,,,,
 LAYER-B094-1,B094,LAYER-space,,18:51,,,,1,0,,,yes,sz-dash-refresh,,,,,
 LAYER-B096-1,B096,LAYER-space,,18:51,,,,1,0,,,yes,sz-dash-refresh,,,,,
 LEARN-0855,ALL,LEARN,,,,,,3,0,,,yes,sz-dash-refresh,,,,,

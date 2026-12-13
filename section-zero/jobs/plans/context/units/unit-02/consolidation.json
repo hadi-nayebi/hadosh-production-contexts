@@ -3,7 +3,7 @@
  "version": "v1",
  "eta_final_est": "~v4, est. 2\u20133 h of iteration (est., not a commitment)",
  "eta_note": "open: fresh check fixes, ASR word times, collage pages, Noema cross-check, audio swap 8954",
- "cover_note": "Boundary agreed 18:59 \u00b7 transcript LOCKED 19:19 \u00b7 frames = our player (work/alt-wt) \u00b7 times = screen clock",
+ "cover_note": "Boundary agreed 18:59 \u00b7 transcript LOCKED 19:19 \u00b7 frames = our player \u00b7 fresh check 7/25 confirmed (v2 fixes listed)",
  "items": [
   {
    "id": "frames",
@@ -23,15 +23,15 @@
    "id": "fresh_check",
    "label": "Panels vs frames: 0 content, 0 look issues",
    "weight": 14,
-   "done": 0.0,
-   "evidence": "pending fresh check"
+   "done": 0.28,
+   "evidence": "fresh_check_v1.md (fresh worker 19:33): 7/25 CONFIRMED, 9 content + 20 look issues, 0 transcript word errors, 2 balloon-cover (P11/P13 fixed in build)"
   },
   {
    "id": "description",
    "label": "Every line: real spoken time + what moves",
    "weight": 15,
-   "done": 0.6,
-   "evidence": "desc_v1.json: clip windows exact from audio[]; in-clip splits word-proportional (APPROX, no ASR yet); moves read from frames"
+   "done": 0.7,
+   "evidence": "desc_v1.json: clip windows exact from audio[]; in-clip splits word-proportional (APPROX, no ASR yet); moves read from frames; 5 moves corrected from fresh check (P5,P10,P19,P22,P23)"
   },
   {
    "id": "clock",
@@ -77,6 +77,7 @@
   }
  ],
  "left": [
+  "Redo 18 OFF comic panels per fresh_check_v1.md fix list (teal numerals, plain tray rim, key ring, p19 marker, p08 rule angle, pale guide wood\u2026), then re-check",
   "Fresh-worker panel check (CONFIRMED/OFF/MISSING) and fixes",
   "ASR word timings for every line (replace word-proportional splits)",
   "One clock table B009\u2013B021 (JSON key vs screen)",

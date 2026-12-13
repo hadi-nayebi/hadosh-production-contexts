@@ -1,0 +1,93 @@
+[
+ {
+  "job_id": "UNIT-SW-U02",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/8944.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit 2 strengths & weaknesses (7 protect / 7 weak, evidence = player frames)",
+  "enqueued_at": 1797122090.1700082
+ },
+ {
+  "job_id": "TLDR-1935",
+  "author": "ravi",
+  "files": [
+   "context/B015.md",
+   "context/B016.md",
+   "context/B018.md",
+   "context/reports/TLDR-1935.md",
+   "jobs/ctx/9079.md",
+   "jobs/ctx/9089.md"
+  ],
+  "lines_added": 91,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B015.md": [
+    24680,
+    27440
+   ],
+   "B016.md": [
+    22465,
+    24641
+   ],
+   "B018.md": [
+    27487,
+    29519
+   ],
+   "TLDR-1935.md": [
+    0,
+    561
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B015/B016 frames-only, B018 plan-ready consolidation",
+  "enqueued_at": 1797122229.972698
+ },
+ {
+  "job_id": "SYNC-MERGE-1937",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7002.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1937",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/STATS.csv",
+   "context/units/unit-02/consolidation.json",
+   "context/units/unit-02/desc_v1.json",
+   "context/units/unit-02/fresh_check_v1.md"
+  ],
+  "lines_added": 230,
+  "lines_removed": 107,
+  "beat_bytes": {
+   "fresh_check_v1.md": [
+    0,
+    8739
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

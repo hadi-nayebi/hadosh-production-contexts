@@ -121,7 +121,7 @@
    "frame": 1584,
    "note": "",
    "keepout": [],
-   "moves": "The 4 counter slides up beside the line and the yacht label turns dark green with cream letters: the number as a name tag.",
+   "moves": "The 4 counter now sits on the line just right of the 4, and the yacht label turns dark green with cream letters: the number as a name tag.",
    "balloon_text": [
     "So one number can serve as a name tag."
    ],
@@ -228,7 +228,7 @@
      0.34
     ]
    ],
-   "moves": "The canoe card joins; galleon lifts high above while canoe and yacht overlap at 4 \u2014 mid-trade (69.0 s).",
+   "moves": "The canoe card joins left of 4; galleon lifts high above while the yacht stays at 4 \u2014 mid-trade (69.0 s).",
    "balloon_text": [
     "Watch what happens if we trade two labels."
    ],
@@ -247,7 +247,14 @@
    "frame_t": 73.5,
    "frame": 2205,
    "note": "",
-   "keepout": [],
+   "keepout": [
+    [
+     0.17,
+     0.14,
+     0.36,
+     0.52
+    ]
+   ],
    "moves": "Trade done: galleon over 2, yacht over 4, canoe over 8. The numbers never moved. (Picture is still while 'Now a canoe is twice a yacht' is spoken.)",
    "balloon_text": [
     "Now a canoe is twice a yacht.",
@@ -308,7 +315,14 @@
    "frame_t": 80.7,
    "frame": 2421,
    "note": "",
-   "keepout": [],
+   "keepout": [
+    [
+     0.17,
+     0.14,
+     0.36,
+     0.52
+    ]
+   ],
    "moves": "'anything' sits over 8; galleon over 2, yacht over 4; rule and numbers unchanged.",
    "balloon_text": [
     "That \"twice\" belongs to the numbers, not to the words."
@@ -489,7 +503,7 @@
      0.62
     ]
    ],
-   "moves": "The galleon and its label slid left next to the yacht; the marker moved left (size gets smaller).",
+   "moves": "The galleon's label slides left on its carriage (impression stamped) toward the yacht; the galleon sticker itself stays at the right end; the marker sits between the yacht and galleon stops.",
    "balloon_text": [
     "Move it left and the size number gets smaller."
    ],
@@ -615,7 +629,7 @@
      0.2
     ]
    ],
-   "moves": "Recap: the 4 counter with its cord reappears top-left, tagging the yacht again; guide below.",
+   "moves": "Recap: the dark-green 4 counter with its cord reappears top-left, beside the 'c. 1600' tag (cord toward the tag); guide below with its marker at right.",
    "balloon_text": [
     "So one number can identify a word."
    ],
@@ -655,7 +669,7 @@
      0.62
     ]
    ],
-   "moves": "The guide is replaced by an order register with three teal keys; a brass keeper latches on the galleon's key.",
+   "moves": "An order register with three teal keys is set into the wooden guide; a brass keeper latches on the galleon's key.",
    "balloon_text": [
     "And if we assign the numbers by size, --"
    ],
