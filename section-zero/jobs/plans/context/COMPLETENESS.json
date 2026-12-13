@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13 09:24 EST",
+ "generated": "2026-12-13 09:38 EST",
  "beats": 216,
  "overall": 55.2,
  "schema": "v2-11rows",
@@ -93,7 +93,7 @@
   "clock",
   "assets"
  ],
- "gaps_open": 234,
+ "gaps_open": 229,
  "checked_rows": 4080,
  "units": [
   {
@@ -105,7 +105,7 @@
    "score": 81.8,
    "live_beats": 8,
    "status": "live",
-   "gaps_open": 5,
+   "gaps_open": 0,
    "checked": 246,
    "collections": [
     "b001-005",
@@ -1168,12 +1168,12 @@
     "assets": true,
     "handoff": false
    },
-   "gaps_open": 1,
+   "gaps_open": 0,
    "plan_ready": false,
    "needed_missing": [
     "frames"
    ],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "handoff"
    ],
@@ -1201,12 +1201,12 @@
     "assets": true,
     "handoff": false
    },
-   "gaps_open": 1,
+   "gaps_open": 0,
    "plan_ready": false,
    "needed_missing": [
     "frames"
    ],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "handoff"
    ],
@@ -1234,12 +1234,12 @@
     "assets": true,
     "handoff": false
    },
-   "gaps_open": 1,
+   "gaps_open": 0,
    "plan_ready": false,
    "needed_missing": [
     "frames"
    ],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "handoff"
    ],
@@ -1267,12 +1267,12 @@
     "assets": true,
     "handoff": false
    },
-   "gaps_open": 1,
+   "gaps_open": 0,
    "plan_ready": false,
    "needed_missing": [
     "frames"
    ],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "handoff"
    ],
@@ -1300,12 +1300,12 @@
     "assets": true,
     "handoff": false
    },
-   "gaps_open": 1,
+   "gaps_open": 0,
    "plan_ready": false,
    "needed_missing": [
     "frames"
    ],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "handoff"
    ],
