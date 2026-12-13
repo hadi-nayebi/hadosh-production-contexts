@@ -624,3 +624,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 38779->38110 B (clock rule folded into gate). L-511 taught, Teamwork applied L-502..L-509, stamp L-511.
 - Fix check (audit61, due 07:30): gates PASS held EFFECTIVE (--verdict-pending/--status-age PASS 07:18); 12691 verdict EFFECTIVE (done, REV-0713 corrected fm target); 12239/12182/12192 NOT yet dl07:30.
 - Check: --future-stamps exit0 on UNITS.md + planted exit1 held, 12239 probe/stills + 12182/12192 claimed by 07:30 EST; 13202 verdict.
+
+## Audit 63 — 2026-12-13 07:47 EST
+🔨 output: row 13292 TEAMWORK-AUDIT63 (12239 closed done effective:no from artifacts + redo 13302 dl08:30; verdict 13202 done effective:yes planted REFUSED/good+UNITS PASS).
+- Handoffs closed: 12239 pending since 05:21 past dl07:30 — server pid1806 since 06:33 port42285, after.mp4 07:38/07:39/07:41/07:42/07:44, but probe.mp4 + queue-timeout fix never landed; closed not re-deadlined, redo 13302 owner ravi. 12182/12192 waiting-context held (unit PDF unstamped) dl superseded, not faults. fm done-unreviewed 9, oldest 9221 waiting_for named.
+- Noema (Drive HQ fresh 1046, n-716): local fm done 2/30m 22/3h 45/today (unconfirmed), json_writes 1 credited 12254, takeover on; r-275/r-276 07:36 not duplicated. Credit: REV-0738 honest FAILs 12254/3266 updated 07:40.
+- BRIEF 38110->38886 B = PIPELINE v2 section (Hadi 07:09), legitimate. L-518 taught, Teamwork applied L-512..L-516, stamp L-518.
+- Fix check (audit62, due 07:30): future-stamps EFFECTIVE (planted exit1, UNITS exit0); 13202 verdict EFFECTIVE (done yes); 12239 NOT EFFECTIVE as pending work, closed this run; 12182/12192 held legitimately.
+- Check: 13302 claimed/probe by 08:30 EST; 13292 verdict.

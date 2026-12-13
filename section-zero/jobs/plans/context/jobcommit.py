@@ -261,6 +261,22 @@ def missing_target_file(text):
     tf=re.search(r'^target_file:\s*"?([^"\n]*)"?\s*$',fm,re.M)
     return not (tf and tf.group(1).strip())
 
+def future_body_stamp(text):
+    """REV-0743 RETURN: row 11832 body 'done-partial 07:45' stamped 3m ahead of
+    its 07:42 result (2nd future-stamp class in 24h after UNITS.md 11:33, L-511;
+    claim_gate --future-stamps is manual and fm gate sees only updated:).
+    A done/done-partial/done-unreviewed HH:MM body stamp >5m ahead of NY now
+    refuses the commit. Deadline/by lines never match this pattern."""
+    import datetime as _dt
+    from zoneinfo import ZoneInfo as _ZI
+    now=_dt.datetime.now(_ZI("America/New_York"))
+    for ln in text.splitlines():
+        m=re.match(r'\s*done(?:-partial|-unreviewed)?\s+(\d{2}):(\d{2})\b',ln)
+        if m:
+            t=now.replace(hour=int(m.group(1)),minute=int(m.group(2)),second=0,microsecond=0)
+            if (t-now).total_seconds()>300: return ln.strip()[:60]
+    return None
+
 def main(argv):
     if len(argv) < 2 or argv[0].startswith('-'):
         print(__doc__); return 1
@@ -422,6 +438,9 @@ def main(argv):
     # TARGET-FILE GATE (REV-0643): see missing_target_file.
     if missing_target_file(jt):
         print(f'jobcommit: REFUSED {job_id} - status {status} with no target_file; name the file this row changed (CORE R17), then commit again'); return 20
+    _fb = future_body_stamp(jt)
+    if _fb:
+        print(f'jobcommit: REFUSED {job_id} - body stamp "{_fb}" is in the future (America/New_York now {datetime.datetime.now(ZoneInfo("America/New_York")):%H:%M}); stamp from the clock at write, then commit again'); return 21
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)

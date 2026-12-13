@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT63",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-AUDIT63.md",
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/13202.md",
+   "jobs/ctx/13292.md",
+   "jobs/ctx/13302.md"
+  ],
+  "lines_added": 104,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "TEAMWORK-AUDIT63.md": [
+    0,
+    796
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit63: 12239 closed done/no + redo13302, verdict13202 yes, L-518",
+  "enqueued_at": 1797166062.573893
+ },
+ {
+  "job_id": "SYNC-MERGE-0749",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12254.md",
+   "jobs/ctx/12763.md",
+   "jobs/ctx/12765.md",
+   "jobs/ctx/12968.md",
+   "jobs/ctx/12978.md",
+   "jobs/ctx/13252.md",
+   "jobs/ctx/3266.md",
+   "jobs/ctx/9221.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 34,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0749",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "context/units/unit-05/v4work/overlay_spec_u05_v4.pre_v6check.json",
+   "context/units/unit-05/v4work/overlay_u05_v4.pre_v6check.py",
+   "context/units/unit-05/v4work/scene_u05_v4.pre_v6check.py",
+   "context/units/unit-05/v4work/scene_u05_v4.py",
+   "context/units/unit-05/v4work/shots_u05_v4.pre_v6check.json",
+   "context/units/unit-14/review-v1-reviews.md"
+  ],
+  "lines_added": 1109,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "review-v1-reviews.md": [
+    0,
+    889
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

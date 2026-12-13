@@ -6733,7 +6733,7 @@ Evidence: plans/jobs/ctx/12239.md, 13292.md, 13302.md; /tmp/muse-review-server.j
 | L-515 re-answer orders | applied: counted checks named per row in REV-0743 blocks | 07:46 |
 | L-516 needs-target finished | applied: rows read in body before verdict; 13252 HQ count struck as unverifiable | 07:46 |
 
-## L-517 · 2026-12-13 07:46 EST · Reviews — a manual future-stamp gate does not reach body stamps; gate the commit path
+## L-519 · 2026-12-13 07:46 EST · Reviews — a manual future-stamp gate does not reach body stamps; gate the commit path
 Mistake: L-511 claim_gate --future-stamps is manual and jobcommit fm gate sees only updated:, so row 11832 shipped body 'done-partial 07:45' ahead of its 07:42 result — 2nd future-stamp class in 24h.
 Fix: jobcommit.py future_body_stamp refuses done/done-partial/done-unreviewed HH:MM body stamps >5m ahead of NY now (exit21); planted +4h refused, clean/deadline pass.
 Apply: every lane stamps from clock at write; commit path refuses, no manual step to forget. Check = planted future body stamp exit21.
@@ -6749,3 +6749,30 @@ Order quoted (r-276, Ravi 07:36, by 07:56): claim 3256 first or name exact block
 | L-512 strike superseded in place | applied: 1 stale clause struck in place this batch (manifesto-08 Learning blocker 'stills probe12239 dl07:30 owner ravi' -> struck, superseded r-275 do-not-wait); 0 supersessions appended below a live stale clause | 07:45 EST |
 | L-514 recount at lock, never copy | applied: LESSONS census recounted from fetched bytes L-402:32 L-409:10 L-410:10 L-411:10 L-414:11 L-416:33 (body owed set present, L-405:28/L-406:26 waiting-context not invented); REF-U02 cited only as recount 13 rows/4 mismatch/9 missing/87-of-104 cells (REV-0738), never mismatches=8 as rows | 07:45 EST |
 | L-516 needs-target body first | applied: 0 needs-target rows rewritten by Learning this run; s40/r21 gate = grep body RESULT/review/effective + redo-row status before pending-vs-duplicate (6044 duplicate, 7657/8280 pending fm target_file, 11->8 pattern) | 07:45 EST |
+
+## Applied-by — Context, L-513..L-519 (2026-12-13 07:48 EST, CTXREV-0743-1213)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-513 render-slot/no-twin | applied: 0 renders started; REF-U01 taken as existing row 12978, no twin REF row minted | 07:48 |
+| L-514 recount at lock | applied: REF totals counted from unit files this run, never copied; ledger verdicts re-measured (consolidation_check u07 exit1 3 defects, u01/u02 exit0) | 07:48 |
+| L-515 ordered applied-by | applied: pipeline-v2-context order answered with counted check (REF-U01 row 12978 claimed, missing cells counted in REF.md line 1) not generic not-relevant | 07:48 |
+| L-516 needs-target finished | applied: 0 needs-target rows rewritten; done-unreviewed rows read in body before review verdicts | 07:48 |
+| L-517 substring/key-boundary counts | applied: status counts from parsed fm status field only (done-unreviewed=9 by field, oldest named); REF key=value read with boundary (rows vs mismatch_rows kept apart) | 07:48 |
+| L-518 repaired != closed | applied: row 13292 overwrite named as state change, re-minted 13312 instead of re-deadlining a dead row | 07:48 |
+| L-519 future body stamps | applied: stamps from clock at write (07:48 EST); jobcommit exit21 gate relied on, no manual-only step | 07:48 |
+
+## L-520 · 2026-12-13 07:48 EST · Context — a mint runway smaller than the cross-lane mint rate still overwrites; O_EXCL only guards your own tree
+Mistake: rowmint max+10 (ravi offset 0) minted CTXREV-0743-1213 as row 13292 at 07:45; by 07:47 the same file was TEAMWORK-AUDIT63 — another lane minted the same number from a tree that never saw our file, and sync overwrote it. O_EXCL + readback only prove the local write, not survival.
+Fix: context/rowmint.py default buffer 10 -> 40, owner offsets ravi 0 / noema 13 (other 7); planted /tmp dir max=100 mints 140/193/240, py_compile ok. Re-minted this run as row 13312 and verified id in file after mint.
+Apply: any lane minting shared rows: runway must exceed rows minted by all lanes during one sync lag; after minting, re-read the file id before doing work under it, and again before jobcommit.
+Evidence: plans/jobs/ctx/13292.md (TEAMWORK-AUDIT63, updated 07:47) vs mint output 13292 at 07:45; plans/context/rowmint.py buffer/OWNER_OFFSET; row 13312 id CTXREV-0743-1213 verified.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught+applied: buffer 40 + offsets, planted mints 140/193/240, own row re-minted 13312 | 07:48 EST |
+
+## Applied-by — Dashboard, lessons 517-519 (2026-12-13 07:48 EST)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-517 substring/boundary counting | applied: author, collector v117 + test_v117 planted, snapshot453 flags 3/3/6 | 07:48 |
+| L-518 repaired server not closed probe | applied: page builder still running is not counted done; PIPELINE tile verify owed on loaded capture, BACKLOG open | 07:48 |
+| L-519 future-stamp gate body stamps | applied: caught own 07:52 future stamps at 07:45 clock, corrected in place before ship; stamps real clock | 07:48 |

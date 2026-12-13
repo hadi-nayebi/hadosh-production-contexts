@@ -34,12 +34,22 @@ def hexrgb(h):
     return [((x + 0.055) / 1.055) ** 2.4 if x > 0.04045 else x / 12.92 for x in c] + [1]
 
 MATS = {}
-def emis(col, strength=3.0, alpha=1.0):
-    key = (tuple(col), strength, alpha)
+def emis(col, strength=3.0, alpha=1.0, lit=False):
+    """lit=True (fresh check v6, 2026-12-13): shaded Principled surface (key + rim light give a highlight side and a
+    shadow side across every shaft) with a small emission so the film glow/halo stays. lit=False: pure emission
+    (origin cores, photo)."""
+    key = (tuple(col), strength, alpha, lit)
     if key in MATS: return MATS[key]
     m = bpy.data.materials.new('m%d' % len(MATS)); m.use_nodes = True
     nt = m.node_tree; nt.nodes.clear()
-    e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = col; e.inputs[1].default_value = strength
+    if lit:
+        e = nt.nodes.new('ShaderNodeBsdfPrincipled')
+        e.inputs['Base Color'].default_value = col; e.inputs['Roughness'].default_value = 0.28
+        e.inputs['Metallic'].default_value = 0.0
+        e.inputs['Emission Color'].default_value = col; e.inputs['Emission Strength'].default_value = 0.22 * strength
+        e.inputs['Coat Weight'].default_value = 0.6; e.inputs['Coat Roughness'].default_value = 0.08
+    else:
+        e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = col; e.inputs[1].default_value = strength
     o = nt.nodes.new('ShaderNodeOutputMaterial')
     if alpha < 1:
         t = nt.nodes.new('ShaderNodeBsdfTransparent'); mx = nt.nodes.new('ShaderNodeMixShader')
@@ -49,8 +59,21 @@ def emis(col, strength=3.0, alpha=1.0):
         nt.links.new(e.outputs[0], o.inputs[0])
     MATS[key] = m; return m
 
+def lights(cam, target, shot):
+    """Camera-relative key (upper-left, in front) + rim (behind the subject) + soft fill, so tubes read round."""
+    f = (Vector(target) - cam.location).normalized(); up = Vector((0, 0, 1)) if abs(f.z) < 0.9 else Vector((0, 1, 0))
+    x = f.cross(up).normalized(); y = x.cross(f).normalized()
+    def sun(name, d, e, ang=4.0):
+        ld = bpy.data.lights.new(name, 'SUN'); ld.energy = e; ld.angle = math.radians(ang)
+        ob = bpy.data.objects.new(name, ld); bpy.context.collection.objects.link(ob)
+        ob.rotation_mode = 'QUATERNION'; ob.rotation_quaternion = (-d.normalized()).to_track_quat('-Z', 'Y'); return ob
+    k = shot.get('light', 1.0)
+    sun('key', (-x * 0.7 + y * 0.8 + f * 0.6), 3.2 * k)      # light travels from upper-left-front into the scene
+    sun('rim', (x * 0.5 + y * 0.3 - f * 1.0), 2.4 * k, 2.0)  # from behind -> bright edge
+    sun('fill', (x * 0.8 - y * 0.4 + f * 0.5), 0.6 * k, 20.0)
+
 def tube(points, radius, mat):
-    cu = bpy.data.curves.new('c', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = radius; cu.bevel_resolution = 4
+    cu = bpy.data.curves.new('c', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = radius; cu.bevel_resolution = 6
     cu.use_fill_caps = True
     sp = cu.splines.new('POLY'); sp.points.add(len(points) - 1)
     for p, q in zip(sp.points, points): p.co = (q[0], q[1], q[2], 1)
@@ -58,7 +81,7 @@ def tube(points, radius, mat):
 
 def cone(base, tip, radius, mat):
     base, tip = Vector(base), Vector(tip); d = tip - base; L = d.length
-    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=radius, radius2=0, depth=L, location=(base + tip) / 2)
+    bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=radius, radius2=0, depth=L, location=(base + tip) / 2)
     ob = bpy.context.object; ob.rotation_mode = 'QUATERNION'; ob.rotation_quaternion = d.to_track_quat('Z', 'Y')
     ob.data.materials.append(mat); return ob
 
@@ -66,9 +89,9 @@ def sphere(c, r, mat):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=c, segments=24, ring_count=12)
     bpy.context.object.data.materials.append(mat); return bpy.context.object
 
-def arrow(points, col, r=0.014, strength=1.0, head=None, alpha=1.0):
+def arrow(points, col, r=0.014, strength=1.0, head=None, alpha=1.0, lit=True):
     """points: polyline (3D). head: (length, radius) of the cone at the last point."""
-    m = emis(col, strength, alpha)
+    m = emis(col, strength, alpha, lit)
     pts = [Vector(p) for p in points]
     hl, hr = head or (r * 9, r * 3.2)
     end = pts[-1]; dirv = (pts[-1] - pts[-2]).normalized()
@@ -95,6 +118,7 @@ def plane_img(path, center, w, h, rot, strength=1.0, alpha=1.0):
 def setup(shot):
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
     for c in list(bpy.data.curves): bpy.data.curves.remove(c)
+    for l in list(bpy.data.lights): bpy.data.lights.remove(l)
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'
     sc.cycles.samples = shot.get('samples', 48); sc.cycles.use_denoising = True
     sc.render.resolution_x, sc.render.resolution_y = 1280, 720; sc.render.film_transparent = False
@@ -118,12 +142,21 @@ def setup(shot):
     co.rotation_mode = 'QUATERNION'; co.rotation_quaternion = M.to_quaternion()
     if shot.get('roll'): co.rotation_quaternion = co.rotation_quaternion @ Matrix.Rotation(math.radians(shot['roll']), 4, 'Z').to_quaternion()
     cam.clip_end = 1000
+    lights(co, shot['target'], shot)
     return sc, co
 
 W = DATA['words']
 def vec(wd, speed_on=True, zscale=1.0):
     s = DATA['scale']
     return Vector((wd['size'] * s, wd['history'] * s, (wd['speed'] * s * zscale) if speed_on else 0))
+
+def vmap(v, shot):
+    """Straight/bend panels: the shared axis is +X, so the local differences (size, history, speed) are laid in the
+    plane facing the axis: size -> +Y, history -> +Z, speed -> +X (along the axis). Seen head-on from +X (camera
+    beyond the tips looking back to the far origin) this shows size to the right and history up = the photograph's
+    pattern, unmirrored (fresh check v6: P13 must continue P12's head-on layout, P27 was mirrored)."""
+    if not shot.get('remap', True): return v
+    return Vector((v.z, v.x, v.y))
 
 def hermite(P0, m0, P1, m1, n=40):
     out = []
@@ -149,40 +182,53 @@ def build(shot):
             st = shot.get('dim', {}).get(wd['name'], shot.get('strength', 1.0))
             arrow([O, tip], hexrgb(wd['col']), r=shot.get('r', 0.014), strength=st)
             proj[wd['name']] = list(world_to_camera_view(sc, cam, tip))[:2]
-            if shot.get('ghost') and not flat and abs(v.z) > 0.05:   # faint flat position = where it was before speed
-                g = O + vec(wd, False); arrow([O, g], hexrgb(wd['col']), r=0.008, strength=0.5, alpha=0.6)
+            proj[wd['name'] + '@b'] = list(world_to_camera_view(sc, cam, tip - v.normalized() * 0.3))[:2]
+            gl = shot.get('ghost_only')
+            if shot.get('ghost') and not flat and abs(v.z) > 0.05 and (gl is None or wd['name'] in gl):   # faint flat position = where it was before speed
+                g = O + vec(wd, False); arrow([O, g], hexrgb(wd['col']), r=0.008, strength=0.5, alpha=0.35)
                 # faint vertical link from the flat tip to the lifted tip
                 n = 14
                 for k in range(n):
                     if k % 2: continue
-                    p0 = g.lerp(tip, k / n); p1 = g.lerp(tip, (k + 1) / n); tube([p0, p1], 0.004, emis(hexrgb(wd['col']), 0.8))
+                    p0 = g.lerp(tip, k / n); p1 = g.lerp(tip, (k + 1) / n); tube([p0, p1], 0.005, emis(hexrgb(wd['col']), 0.8, 0.6, True))
         sphere(O, shot.get('core', 0.05), emis(hexrgb('#fff3c4'), 12))
     if kind == 'straight':   # far origin F, arrows straight to tips around T0 (local ball seen from far)
         a = Vector(shot['axis']).normalized(); T0 = Vector(shot.get('T0', (0, 0, 0))); D = shot['D']; R = shot['R']
         F = T0 - a * D
         for wd in W:
-            d = vec(wd).normalized(); tip = T0 + d * R * vec(wd).length / DATA['scale']
+            tip = T0 + vmap(vec(wd), shot) * R / DATA['scale']
             st = shot.get('dim', {}).get(wd['name'], shot.get('strength', 1.0))
             arrow([F, tip], hexrgb(wd['col']), r=shot.get('r', 0.014), strength=st, head=shot.get('head'))
             proj[wd['name']] = list(world_to_camera_view(sc, cam, tip))[:2]
+            proj[wd['name'] + '@b'] = list(world_to_camera_view(sc, cam, tip - (tip - F).normalized() * 0.3))[:2]
         if shot.get('average'):
-            avg = sum((vec(w).normalized() * vec(w).length / DATA['scale'] for w in W), Vector()) / len(W)
+            avg = sum((vmap(vec(w), shot) / DATA['scale'] for w in W), Vector()) / len(W)
             tip = T0 + avg * R
             av = shot['average']
             arrow([F, tip], hexrgb(av.get('col', '#fff6dc')), r=av.get('r', 0.05), strength=av.get('strength', 6), head=av.get('head'))
             proj['average'] = list(world_to_camera_view(sc, cam, tip))[:2]
+            proj['average@b'] = list(world_to_camera_view(sc, cam, tip - (tip - F).normalized() * 0.3))[:2]
         sphere(F, shot.get('core', 0.12), emis(hexrgb('#fff3c4'), 14))
         proj['far_origin'] = list(world_to_camera_view(sc, cam, F))[:2]
     if kind == 'bend':
         a = Vector(shot['axis']).normalized(); L = shot['L']; R = shot['R']; eps = shot.get('eps', 0.025)
         k0, k1 = shot.get('k0', 0.35), shot.get('k1', 0.9)
+        mean = sum((vmap(vec(w), shot) for w in W), Vector()) / len(W)
+        lat_min = shot.get('lat_min', 0.5)
         for wd in W:
-            d = vec(wd).normalized(); perp = (d - a * d.dot(a)); perp = perp.normalized() if perp.length > 1e-6 else Vector((0, 0, 0))
+            # differentiating direction = this word minus the shared part (mean), so the 13 directions surround the
+            # local origin in 3D (up, down, back, sideways) instead of all leaning one way (v6: 7 of 13 fanned right).
+            c = vmap(vec(wd), shot) - mean; ax = c.dot(a); lat = c - a * ax
+            ln = lat.normalized() if lat.length > 1e-6 else Vector((0, 0, 1))
+            fa = max(-0.75, min(0.9, ax / max(c.length, 1e-6)))   # forward/back share, clamped
+            fl = max(lat_min, math.sqrt(max(0.0, 1 - fa * fa)))
+            d = (ln * fl + a * fa).normalized(); perp = ln
             delta = perp * eps
             stem = [O - a * L + delta, O + delta]
             bend = hermite(O + delta, a * k0 * R, O + d * R, d * k1 * R)
             arrow(stem + bend[1:], hexrgb(wd['col']), r=shot.get('r', 0.014), strength=shot.get('strength', 1.0))
             proj[wd['name']] = list(world_to_camera_view(sc, cam, O + d * R))[:2]
+            proj[wd['name'] + '@b'] = list(world_to_camera_view(sc, cam, bend[-6]))[:2]
         sphere(O, shot.get('core', 0.05), emis(hexrgb('#fff3c4'), 12))
         proj['local_origin'] = list(world_to_camera_view(sc, cam, O))[:2]
     sc.render.filepath = os.path.join(OUT, 'p%02d.png' % shot['panel'])
