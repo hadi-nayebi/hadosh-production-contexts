@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12 23:50 EST",
+ "generated": "2026-12-12 23:58 EST",
  "beats": 130,
  "overall": 92.2,
  "schema": "v2-11rows",
@@ -16,7 +16,7 @@
   "assets",
   "handoff"
  ],
- "plan_ready": 124,
+ "plan_ready": 122,
  "all_rows_met": 90,
  "req_overall": {
   "clock": 94.2,
@@ -93,7 +93,7 @@
   "assets",
   "clock"
  ],
- "gaps_open": 14,
+ "gaps_open": 17,
  "checked_rows": 3675,
  "units": [
   {
@@ -105,7 +105,7 @@
    "score": 89.8,
    "live_beats": 8,
    "status": "live",
-   "gaps_open": 0,
+   "gaps_open": 1,
    "checked": 174,
    "collections": [
     "b001-005",
@@ -194,7 +194,7 @@
    "score": 98.5,
    "live_beats": 4,
    "status": "part live",
-   "gaps_open": 0,
+   "gaps_open": 1,
    "checked": 554,
    "collections": [
     "b036-040",
@@ -569,7 +569,7 @@
    "score": 66.7,
    "live_beats": 0,
    "status": "not built",
-   "gaps_open": 0,
+   "gaps_open": 1,
    "checked": 41,
    "collections": [
     "b106-110"
@@ -979,10 +979,10 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 0,
-   "plan_ready": true,
+   "gaps_open": 1,
+   "plan_ready": false,
    "needed_missing": [],
-   "needed_gaps": 0,
+   "needed_gaps": 1,
    "ceremony_missing": [
     "assets",
     "handoff"
@@ -2376,10 +2376,10 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 0,
-   "plan_ready": true,
+   "gaps_open": 1,
+   "plan_ready": false,
    "needed_missing": [],
-   "needed_gaps": 0,
+   "needed_gaps": 1,
    "ceremony_missing": [],
    "checked": 48,
    "clock_note": "CLOCK.md measured row",
@@ -4852,7 +4852,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 0,
+   "gaps_open": 1,
    "plan_ready": false,
    "needed_missing": [
     "clock",
@@ -4865,7 +4865,7 @@
     "assets",
     "handoff"
    ],
-   "needed_gaps": 0,
+   "needed_gaps": 1,
    "ceremony_missing": [],
    "checked": 0,
    "clock_note": "no measured row in CLOCK.md",

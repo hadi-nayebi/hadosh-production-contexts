@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U01-7",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "UPDF-APPLY-U01-7/done-unreviewed: B007 WORDS pulse peak 25.767->25.565 signal pulse-words-b007 (row 7180)",
+  "files": [
+   "system/scenes/section-zero/b001-005.json",
+   "system/scenes/section-zero/b006-010.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "457a7a39f1e67175f0d4ea88e88233fb0ac8f9cb"
+ }
+]

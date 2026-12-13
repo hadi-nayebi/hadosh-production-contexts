@@ -1,0 +1,6 @@
+pristine: b8-words scale peak 1.1249 at 25.77 s (samples at peak: 1)
+root: b8-words scale peak 1.1249 at 25.57 s (samples at peak: 1)
+  pulse-words-b007: cue say-words-b007=25.485 attack 0.08 amount 0.125 peak 25.565
+  pulse-numbers-b007: cue say-numbers-b007=26.105 attack 0.08 amount 0.14 peak 26.185
+  numbers peak - words peak = 0.615 s (>=0.5 required)
+CHECK OK

@@ -1,0 +1,112 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U01-7",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U01-7.md",
+   "jobs/UPDF-APPLY-U01-7/check.txt",
+   "jobs/UPDF-APPLY-U01-7/check_pulse.py",
+   "jobs/UPDF-APPLY-U01-7/edit_pulse.py",
+   "jobs/UPDF-APPLY-U01-7/fold_7170_writing.py",
+   "jobs/UPDF-APPLY-U01-7/fold_7176.py",
+   "jobs/UPDF-APPLY-U01-7/removed_clocks.json",
+   "jobs/UPDF-APPLY-U01-7/removed_clocks_7170.json",
+   "jobs/UPDF-APPLY-U01-7/validator-7180-pristine.txt",
+   "jobs/UPDF-APPLY-U01-7/validator-7180-root.txt",
+   "jobs/ctx/7180.md"
+  ],
+  "lines_added": 547,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "UPDF-APPLY-U01-7.md": [
+    0,
+    2143
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "B007 WORDS pulse peak 25.767->25.565 via signal pulse-words-b007, enqueued 1797137766992",
+  "enqueued_at": 1797137939.9029999
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-235923.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 457a7a3 ledger (1 jobs)",
+  "enqueued_at": 1797137963.6914601
+ },
+ {
+  "job_id": "RES-2313",
+  "author": "ravi",
+  "files": [
+   "context/B092.md",
+   "context/reports/RES-2313.md",
+   "jobs/ctx/10387.md",
+   "jobs/ctx/2313.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B092.md": [
+    134987,
+    138234
+   ],
+   "RES-2313.md": [
+    0,
+    1247
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B092 S/HADI ending-revision rows, gaps 0->0, remainder 10387",
+  "enqueued_at": 1797138052.4114058
+ },
+ {
+  "job_id": "SYNC-MERGE-0001",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2207.md",
+   "jobs/ctx/5213.md",
+   "jobs/ctx/6076.md",
+   "jobs/ctx/7182.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0001",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-05/fresh_check_v2.md"
+  ],
+  "lines_added": 70,
+  "lines_removed": 23,
+  "beat_bytes": {
+   "fresh_check_v2.md": [
+    0,
+    4770
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
