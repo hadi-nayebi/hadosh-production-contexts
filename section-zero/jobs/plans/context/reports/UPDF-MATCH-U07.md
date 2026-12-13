@@ -1,3 +1,15 @@
+# UPDF-MATCH-U07 — Unit 7 storyboard v2 -> v3, 2026-12-13 17:32 EST (row 8554)
+
+## STATS
+panels=20 rerendered=20 heads_per_local_space=13 heads_fully_visible=13 one_sidedness_P1_6=0.24 one_sidedness_P7_8=0.16
+fresh_rounds=2 fresh_final_confirmed=20 fresh_final_off=0 visual_gate=PASS score_total=79.25 cap79=false json_writes=0
+min_clearance_px=9.0 pdf_sha256=4233e80488bcfcc8ab857f41bdcf92c6840d3c46f1a3eec7a61940eff15bc0c1
+
+## CLAIMS
+- Final independent check context/units/unit-07/fresh_check_v3b.md: 20 CONFIRMED (round 1 context/units/unit-07/fresh_check_v3.md 18/2).
+- Specs in context/units/unit-07/PROMPTS.md (v3, v3b) written before the renders; parameters in context/units/unit-07/chk_u07_v3.json.
+- Score unchanged at 79.25: frames 0.6 (staging still a flat 2D fan, row 12033), clock 0.5 (row 10628), Noema 0.
+
 # UPDF-MATCH-U07 — Unit 7 storyboard v1 -> v2, 2026-12-13 10:15 EST (row 8554)
 
 ## STATS

@@ -1,0 +1,111 @@
+[
+ {
+  "job_id": "NORTHSTAR-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/NORTHSTAR-GAP.md",
+   "hq/HQ.json",
+   "jobs/ctx/22783.md",
+   "jobs/ctx/22823.md",
+   "jobs/ctx/22910.md",
+   "jobs/ctx/22950.md",
+   "jobs/ctx/22990.md",
+   "jobs/ctx/23070.md"
+  ],
+  "lines_added": 195,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "NORTHSTAR-GAP.md": [
+    0,
+    5747
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "North Star page, NORTHSTAR-GAP measurement, 5 laned NS rows, HQ northstar-1213, SHARED_INSTRUCTIONS section 0",
+  "enqueued_at": 1797200380.9890883
+ },
+ {
+  "job_id": "UPDF-MATCH-U07",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-MATCH-U07.md",
+   "context/units/unit-07/consolidation_v3.json",
+   "context/units/unit-07/fresh_check_v3b.md",
+   "context/units/unit-07/render_u07_v3.sh"
+  ],
+  "lines_added": 89,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "UPDF-MATCH-U07.md": [
+    1288,
+    2112
+   ],
+   "fresh_check_v3b.md": [
+    0,
+    7041
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit 7 storyboard v3: homes space opens all round, 13 heads fully visible, lit shaded arrows; fresh 20/20 (v3b), gate PASS, 79.25",
+  "enqueued_at": 1797201100.62141
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "context/B003.md",
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B003.md": [
+    46923,
+    47251
+   ]
+  },
+  "steps": [
+   "?/done: ALLOC-1730 liaison n-936..n-942: onset-governs topic112, fresh_check_v2 trap, L-626 correction"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-1735 Hadi 17:31/17:32 orders + topic113 cold-wake constants (n-943)",
+  "enqueued_at": 1797201175.5885067
+ },
+ {
+  "job_id": "SYNC-MERGE-1735",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12701.md",
+   "jobs/ctx/13272.md",
+   "jobs/ctx/21755.md",
+   "jobs/ctx/8988.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1736",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/consolidation_v6.json",
+   "context/units/unit-05/v5work/render/p09.proj.json"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

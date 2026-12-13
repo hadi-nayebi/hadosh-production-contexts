@@ -21,7 +21,7 @@
    "label": "Panels vs frames/transcript: 0 content, 0 look issues",
    "weight": 14,
    "done": 1.0,
-   "evidence": "v3: fresh check by a different fresh worker on out/u07_v3.pdf (fresh_check_v3*.md); see report"
+   "evidence": "v3: fresh_check_v3.md (different fresh worker) 18/2 (P7/P8 one-sided 0.42, brick/stone mixed) -> P7/P8 re-fit (opt1_u07_v3.py); fresh_check_v3b.md (another fresh worker) 20 CONFIRMED / 0 OFF / 0 MISSING, all 13 heads fully visible in every local space, min clearance 9.0 px (P12/P15)"
   },
   {
    "id": "description",
@@ -76,7 +76,7 @@
  "raw": 79.25,
  "total": 79.25,
  "score": 79.25,
- "gate": "80% gate: units/visual_gate.py PASSED on fresh_check_v2d.md (20/20 NEW VISUAL panels CONFIRMED, no empty or duplicate panel); 3D rule (Hadi 03:47) met on all 20 per the fresh check, so no 79 cap; total is below 80 on its own (frames 0.6: no player frame; clock 0.5; Noema 0)",
+ "gate": "80% gate: visual_gate.py PASSED on fresh_check_v3b.md (20/20 CONFIRMED); no 79 cap; total below 80 on its own (frames 0.6, clock 0.5, Noema 0)",
  "cap79": false,
  "eta_final_est": "staging 3D rebuild + row 10628 takes, Noema, Hadi 1% (est.)",
  "cover_note": "Transcript LOCKED 01:00 · all 20 panels lit 3D (13 bending arrows per local space, opening all round) · not yet in film (LAYER-U07-3D) · audio owed (row 10628)",
