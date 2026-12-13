@@ -1,22 +1,43 @@
 {
- "12": {
-  "beat": "B043",
+ "13": {
+  "beat": "B044",
   "balloons": [
-   "On our map, it comes close to the houseboat\u2026",
-   "\u2026in size, history, and speed."
+   "But the houseboat was designed to be a home.",
+   "Where does that purpose show up?"
   ],
   "boxes": [
    [
+    1272,
     8,
-    160,
-    322,
-    476
+    1591,
+    391
    ],
    [
+    8,
+    760,
+    801,
+    886
+   ]
+  ]
+ },
+ "17": {
+  "beat": "B047",
+  "balloons": [
+   "Where could its arrow go? There's no direction\u2026",
+   "\u2026left in this room that's perpendicular to all three."
+  ],
+  "boxes": [
+   [
     1272,
-    144,
-    1563,
-    383
+    8,
+    1577,
+    391
+   ],
+   [
+    1232,
+    504,
+    1594,
+    848
    ]
   ]
  }

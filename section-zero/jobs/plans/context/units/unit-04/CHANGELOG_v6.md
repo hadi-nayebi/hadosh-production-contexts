@@ -1,0 +1,11 @@
+# Unit 4 storyboard — v5 → v6 (UPDF-99-U04, 2026-12-13 EST)
+Art unchanged (stamped by Hadi on v4, 02:46). Consolidation only.
+
+1. **One clock = live v97 (12f52f4b), mixed mode** (was staging). Every line is timed from word timestamps of the live take files (asr_live_u04_words.py → live_words_u04.json) placed at their liveclock.json clip t0, plus a **beat-local offset** (voice onset − live beat start) so the PDF survives the JSON re-compartment (BRIEF UPDATE 16:12). voices.ravi.time not read. CLOCK_TABLE.md rebuilt (v5 staging table kept as CLOCK_TABLE_v5.md). Timeline axis 263–336 s, red lines 264.6 / 334.3 s.
+2. **Live film check page (new)**: heard vs locked per beat. Live B036 and B038 still play PRE-LOCK takes (film defect). 0 narration overlaps (min gap +0.321 s, B041→B042). Live B036–B039 picture = older live build (5 live frames, evidence_v6/live_v97_frames_263.5-289.5.png); B040–B048 audio-only.
+3. **P17 description matches the picture** (Noema NOEMA_XCHECK_U04.md P17 WRONG): faint dashed orange trial lines on the tray floor at the houseboat corner (crop evidence_v6/p17_corner_crop_2x.png); the fade is PROPOSED, not in the panel.
+4. **Split-balloon reading order** P12/P13/P14/P16/P17: placement code now requires balloon 2 fully below balloon 1 or to its right at the same height (Unit 1 v9 order); P17 uses a left-half ban for balloon 1 and more split points; drawn text logged to balloons_drawn_v6.json. Art unchanged.
+5. **Noema F1–F8** fixed (see appendix): P1/P2 timed per sentence; no cut/staging seconds in picture text (P2/P6/P7/P8/P10/P11/P18); stale 4:16–5:30 not used; tally recounted 9/2/2; panel moment defined for every panel (own span end − 0.25 s); skeleton-take claims removed.
+6. **Appendix**: real status of build rows 11151–11201 and asset rows 13148/13158/13168; Noema credited by file; her minor notes (P11 wake, P18 dot) recorded.
+7. **Score inputs** read at build time: noema_status.json, fresh_status.json (fresh = 13/18 carry-over until Ravi checks the 5 re-lettered panels). Comic item 0.95 → 0.90 for the truncated "houseboa" tag (baked into stamped art + staging film; not repainted).
+8. New check: transcript_check_u04.py (drawn balloons vs TRANSCRIPT_LOCKED.md, planted-case --test).

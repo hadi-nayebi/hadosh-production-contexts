@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "GAPCLOSE-REV1638-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/IDENTITY-B047-1543.md",
+   "jobs/ctx/7473-R.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "IDENTITY-B047-1543.md": [
+    0,
+    337
+   ]
+  },
+  "steps": [],
+  "stage": "context",
+  "status": "done",
+  "what": "REV-1643-1213 reviews queue + L-620",
+  "enqueued_at": 1797198807.8242865
+ },
+ {
+  "job_id": "UPDF-FIX-U14V1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13342.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "dispatcher stale>25m requeue row13342 claimed16:28 dl16:45 missed",
+  "enqueued_at": 1797199165.6091828
+ },
+ {
+  "job_id": "SYNC-MERGE-1701",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/21755.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1701",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/CHANGELOG_v6.md",
+   "context/units/unit-04/balloons_drawn_v6.json",
+   "context/units/unit-04/build_pdf_u04_v6.py",
+   "context/units/unit-06/desc_v3.json"
+  ],
+  "lines_added": 958,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "CHANGELOG_v6.md": [
+    0,
+    2268
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

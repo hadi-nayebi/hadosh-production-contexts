@@ -139,7 +139,7 @@ GT = lambda p: p.get('occ_path') or os.path.join(H, 'groundtruth', 'v1', f"p{p.g
 def panel_at(pg, d, p, x, yv):
     im = Image.open(os.path.join(fr, p['img'])).convert('RGB').resize((pw, ph))
     COMIC['path'] = os.path.join(fr, p['img'])
-    COMIC['free_order'] = p.get('free_order', False); COMIC['ban1'] = p.get('ban1', []); COMIC['new'] = p.get('visual') == 'new'
+    COMIC['free_order'] = p.get('free_order', False); COMIC['ban1'] = p.get('ban1', []) or ([(int(im.size[0] * 0.5), 0, im.size[0], im.size[1])] if p['panel'] in (12, 13, 14, 16, 17) else []);  # v6 reading order (Noema NOEMA_XCHECK_U04.md): ban zone for balloon 1 so the split reads left-to-right / top-to-bottom; result verified per panel in build_v6.log COMIC['new'] = p.get('visual') == 'new'
     base = im.copy(); tries = [p['balloons']]
     if len(p['balloons']) == 2 and p['words'] <= 20: tries.append([' '.join(p['balloons'])])
     if len(p['balloons']) == 2:  # v6: other split points of the same words, so a left-to-right / top-to-bottom order can be found (P17)
@@ -180,7 +180,8 @@ def draw_timeline(d, ty):
         d.polygon([(X(p['frame_t']), rows['panels']), (X(p['frame_t']) - 12, rows['panels'] + 26), (X(p['frame_t']) + 12, rows['panels'] + 26)], fill=INK)
         d.text((X(p['frame_t']) - 12, rows['panels'] + 32 + (p['panel'] % 2) * 34), str(p['panel']), font=fnt(26, True), fill=INK)
     for t in D['red_lines']: d.line([X(t), ty + 95, X(t), ty + 470], fill=RED, width=6)
-    d.text((x0, ty + 540), D['timeline_note'], font=fnt(30), fill=GREY)
+    import textwrap
+    for li, ln in enumerate(textwrap.wrap(D['timeline_note'], 150)): d.text((x0, ty + 540 + li * 40), ln, font=fnt(30), fill=GREY)
     if 0: d.text((x0, ty + 540), 'Red lines: unit speech starts 251.4 s (after "You guessed it again." 250.3–251.1) · ends 310.8 s ("…another way."). Pink beat / red outline = AUDIO OWED (old take). B043 281.6–287.1 s = black skeleton card in film (P11/P12 NEW VISUAL).', font=fnt(30), fill=GREY)
 top = 120 + (HH - 120 - 2 * (ph + strip) - gut) // 2 - 60
 npg = math.ceil(len(P) / 4); tl_done = False
