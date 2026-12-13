@@ -70,5 +70,7 @@ for b, a in A.items():
     if a.get('overlap_s'): D4['overlaps'].append(f"{b} ends {a['real_end']} > next t0 {a['next_t0']} by {a['overlap_s']} s")
 for p in D4['panels']:
     for x, y in p['asr_diff']: D4['audio_vs_locked'].append(f"{p['beat']} P{p['panel']}: locked '{x}' / ASR hears '{y}'")
+p15 = next(p for p in D4['panels'] if p['panel'] == 15)  # Noema t-084 adopted ALLOC-1840: motion direction for the weakest panel
+p15['moves'] += ' Adopted motion (Noema t-084, ALLOC-1840): the size guide slides in ON "choose the numbers more carefully" and is fully in by "in order by size"; no new label.'
 json.dump(D4, open(H + '/desc_v4.json', 'w'), indent=1)
 print('\n'.join(D4['asr_log'])); print('audio vs locked:', D4['audio_vs_locked']); print('overlaps:', D4['overlaps'] or 'none')

@@ -1,0 +1,166 @@
+[
+ {
+  "job_id": "MANIFESTO-1800-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-1800-1213.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/MANIFESTO-1800-1213.md",
+   "manifesto/20261213-18.md"
+  ],
+  "lines_added": 92,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "MANIFESTO-1800-1213.md": [
+    0,
+    392
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 18:00",
+  "enqueued_at": 1797203466.6883113
+ },
+ {
+  "job_id": "REF-STALE-1655",
+  "author": "ravi",
+  "files": [
+   "context/reports/REF-STALE-1655.md",
+   "context/units/unit-06/REF.md",
+   "context/units/unit-07/REF.md",
+   "context/units/unit-08/REF.md",
+   "context/units/unit-09/REF.md",
+   "context/units/unit-10/REF.md",
+   "context/units/unit-11/REF.md",
+   "context/units/unit-12/REF.md",
+   "context/units/unit-13/REF.md",
+   "context/units/unit-14/REF.md",
+   "jobs/ctx/22536.md"
+  ],
+  "lines_added": 115,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "REF-STALE-1655.md": [
+    0,
+    7703
+   ],
+   "REF.md": [
+    14039,
+    15637
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REF U06-U14 headers recounted vs v99 compartments, JSON/audio ok all beats, arrow/PDF/caption non-ok named",
+  "enqueued_at": 1797204981.9791589
+ },
+ {
+  "job_id": "UPDF-MATCH-U10V2",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-10/fresh_check_v2.md",
+   "context/units/unit-10/v2work/shots_u10_v2.json"
+  ],
+  "lines_added": 80,
+  "lines_removed": 29,
+  "beat_bytes": {
+   "fresh_check_v2.md": [
+    0,
+    12343
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "Unit10 storyboard v2 PDF built 14pp score73.8 fresh_check_v2 23/2 gate FAIL P6+P21, camera shots updated renders queued, row pending with blocker",
+  "enqueued_at": 1797205001.286756
+ },
+ {
+  "job_id": "RECIPE-STYLE-B001-B005",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B002.md",
+   "context/B003.md",
+   "context/B004.md",
+   "context/B005.md",
+   "context/reports/RECIPE-STYLE-B001-B005.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B001.md": [
+    44790,
+    44944
+   ],
+   "B002.md": [
+    47784,
+    48142
+   ],
+   "B003.md": [
+    47668,
+    48712
+   ],
+   "B004.md": [
+    32135,
+    33013
+   ],
+   "B005.md": [
+    37665,
+    38541
+   ],
+   "RECIPE-STYLE-B001-B005.md": [
+    0,
+    1191
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "style sheet cite verified :19/:14, exact style cite B001-B005, style True 5/5",
+  "enqueued_at": 1797205083.1151042
+ },
+ {
+  "job_id": "SYNC-MERGE-1841",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5012.md",
+   "jobs/ctx/GAPCLOSE-MAIN1655-1213.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1842",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/desc_v4.json",
+   "context/units/unit-02/make_desc_v4.py",
+   "context/units/unit-04/build_pdf_u04_v6.py",
+   "context/units/unit-05/v5work/CHECKER_TASK_v10.md",
+   "context/units/unit-10/v2work/check/camsearch.py",
+   "context/units/unit-10/v2work/check/p21search.py",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 112,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "CHECKER_TASK_v10.md": [
+    0,
+    6188
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

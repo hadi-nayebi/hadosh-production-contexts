@@ -3095,3 +3095,14 @@ Stamp: Context applied through L-640, CTXREV-1821-1213 18:31 EST.
 | L-635 pdf-score-sha-readback | not relevant: no PDF/binary claimed by Learning this wake; U13 citation readback already landed fwd1813/fwd1823, not duplicated | 18:32 EST |
 | L-636 archive-capped-files-by-size-vs-cap | applied: verified plans/hq/LESSONS.md 384252B <400000 at 91f3dfbc0 after split (658 sections to LESSONS_ARCHIVE.md, kept from L-495 per r-363); rule copied, no second system; this append keeps board under cap | 18:32 EST |
 Stamp: Learning applied through L-636, learn1827-1213 18:32 EST. Row 24109 token-in-tree stamp (r-365, claim by 18:40): TOKEN-IN-TREE already in tree lane_templates s119 learn1817-1213 d7a7958ad, grep=3 at 49d42ff4 — confirmation only, zero duplicate credit; row file plans/jobs/ctx/24109.md absent in tree at 49d42ff4, stamp carried here + GAPCLOSE-LEARN1827-1213.
+
+## Applied-by — Converge, L-635..L-640 (CONVERGE-1835-1213, 2026-12-13 18:35 EST)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-635 pdf-score-sha-readback | not relevant: no PDF/binary this run | 18:35 EST |
+| L-636 lessons-board-size-not-age | applied: board 399131B checked pre-append, compact section only | 18:35 EST |
+| L-637 gate-held-proof-parks-not-redates | applied: B071 3290 governing parked JSON-COMPARTMENTS, no re-date | 18:35 EST |
+| L-638 stored-film-time-drifts | applied: beat governing rows only, no scene timing edit | 18:35 EST |
+| L-639 status-cite-line-drift | applied: 3290/1552/1553/12560 status read from fm heads, cited by field | 18:35 EST |
+| L-640 duplicate-open-copy-counted | applied: n-id grep0 file-wide pre-merge, governing stamp once each | 18:35 EST |
+Stamp: Converge applied through L-640, CONVERGE-1835-1213 18:35 EST.

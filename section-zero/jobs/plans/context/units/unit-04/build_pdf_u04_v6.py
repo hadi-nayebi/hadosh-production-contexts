@@ -143,8 +143,8 @@ def panel_at(pg, d, p, x, yv):
     COMIC['free_order'] = p.get('free_order', False); COMIC['ban1'] = p.get('ban1', []) or ([(int(im.size[0] * 0.5), 0, im.size[0], im.size[1])] if p['panel'] in (12, 13, 14, 16, 17) else []);  # v6 reading order (Noema NOEMA_XCHECK_U04.md): ban zone for balloon 1 so the split reads left-to-right / top-to-bottom; result verified per panel in build_v6.log
     COMIC['new'] = p.get('visual') == 'new'  # restored v6 fix (fresh_check_v9: was swallowed by the comment)
     base = im.copy(); tries = [p['balloons']]
-    if len(p['balloons']) == 2 and p['words'] <= 20: tries.append([' '.join(p['balloons'])])
-    if len(p['balloons']) == 2:  # v6: other split points of the same words, so a left-to-right / top-to-bottom order can be found (P17)
+    if len(p['balloons']) == 2 and p['words'] <= 20 and p['panel'] != 17: tries.append([' '.join(p['balloons'])])
+    if len(p['balloons']) == 2 and p['panel'] != 17:  # v6: other split points (P17 keeps its authored sentence split, fresh_check_v9) of the same words, so a left-to-right / top-to-bottom order can be found (P17)
         w = ' '.join(p['balloons']).replace('… …', ' ').split(); c = sorted(range(3, len(w) - 2), key=lambda i: max(len(' '.join(w[:i])), len(' '.join(w[i:]))))
         for k in c[:8]: tries.append([' '.join(w[:k]).rstrip(',') + '…', '…' + ' '.join(w[k:])])
     if len(p['balloons']) == 1:  # LETTERING_STANDARD linked balloons: split one long sentence at a comma / middle, joined by "…"
