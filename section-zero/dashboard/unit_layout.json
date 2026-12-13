@@ -1,6 +1,6 @@
 {
  "note": "Display slots whose transcript dir or title differs from the json file; drop = old containers absorbed by a split (beats folded). Maintained by MAIN-CHAT SYNC.",
- "updated": "2026-12-13 04:42 EST",
+ "updated": "2026-12-13 04:54:02 EST",
  "slots": [
   {
    "json": "unit-11",
@@ -9,13 +9,13 @@
   },
   {
    "json": "unit-16",
-   "transcript_dir": "unit-16",
-   "title": "Same word, different direction: bank / attention (Unit 12, not discussed)"
+   "transcript_dir": "unit-12",
+   "title": "Attention: bank, looking back, borrowing (Unit 12, transcript v2 proposed, order discussion)"
   },
   {
    "json": "unit-17",
    "transcript_dir": "unit-17",
-   "title": "Attention, prediction, birth of transformers, teaser (Unit 13, not discussed)"
+   "title": "Prediction, birth of transformers, teaser (Unit 13, order discussion)"
   }
  ],
  "drop": [
