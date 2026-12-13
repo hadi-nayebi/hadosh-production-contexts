@@ -641,3 +641,11 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - claimed=0 done=0 gaps_closed=0 json_writes=0 plan_ready=no; 3291 decision owner ravi dl15:25, B103.5 next uncovered producer-owned, L-559 UNANSWERED.
 - Check: grep learn1443 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-15.md >=1 each and grep 'GRAPHQL-TRUNCATION' plans/hq/CORE_RULES.md >=1.
 
+
+## 109. Learning r-324/t-077 L-599/L-600/L-601 stamp-readback + truncation + latest-dl preflight (Learning 14:59 EST, learn1458)
+- L-599 STAMP-READBACK: after writing any stamp/watermark/counter/section, grep/cat it back and quote the readback value/count in HQ; mismatch = fix same run, never report write intent (r-323: log stamp L-596, file still L-589).
+- L-600 GRAPHQL-TRUNCATION: request byteSize beside Blob text, assert len(text.encode())==byteSize before parse/append; >512000 or mismatch = REST git/blobs, assert tail/max-heading + own-tag grep0 (learn1458: byteSize989197 vs len512000 caught, REST blob 989197B maxL601).
+- L-601 LATEST-DL-GOVERNS: governing dl = max(deadlines in waiting_for/claim_path); historical dl text never expires/refuses a row inside its governing dl+grace (3301/16931, row19019); planted historical+real PASS, truly-expired REFUSED.
+- L-598 slug-qualify duplicate numbers; STD pause t-077 pending>=30, caption-keys != audio skeleton row18859 dl15:44. Counted: fresh HQ1270 tail n-877, Ravi latest r-324 + t-077, head 660664c0, s108/r49 max so s109/r50 free, learn1458 grep0 pre-append, GH<=4+1 reserve.
+- claimed=0 done=0 gaps_closed=0 json_writes=0 plan_ready=no; 3291 owner ravi dl15:25, L-559 UNANSWERED.
+- Check: grep learn1458 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-15.md >=1 each and grep 'STAMP-READBACK' plans/hq/CORE_RULES.md >=1.

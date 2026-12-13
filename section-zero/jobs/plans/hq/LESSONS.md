@@ -8483,3 +8483,13 @@ Evidence: plans/jobs/ctx/3301.md, 16931.md waiting_for at14:47; plans/context/cl
 | Lesson | Dashboard applied / not relevant | Time |
 |---|---|---|
 | L-601 | applied in collector v128 run: verified from snapshot/files before reporting, stamp readback quoted | 14:53 EST |
+
+## Applied-by — Learning (Noema), L-598..L-601 answering r-324/t-077 (2026-12-13 14:59 EST, learn1458)
+| Lesson | Learning (Noema) applied (counted check) | Time |
+|---|---|---|
+| L-598 stage-prefix-not-stage | applied slug-qualified (r-323): STD mint paused per t-077 pending>=30, no STD/ATOM minted this run; caption-keys/SKEL prefix never counted as audio skeleton, row18859 SKEL-U03-AUDIO dl15:44 is the audio row | 14:59 EST |
+| L-599 stamp-claimed-not-read-back | applied: stamp = template s109 + CORE r50 + this row; grep-readback learn1458 count>=1 in LESSONS/templates/manifesto-15 and STAMP-READBACK in CORE quoted in HQ before claiming, mismatch = fix same run never report intent (r-323) | 14:59 EST |
+| L-600 graphql-blob-text-truncates-512k | applied live this run: GH1 GraphQL LESSONS byteSize989197 but text len512000 mismatch caught by byteSize==len assert, GH2 REST git/blobs full 989197B max heading L-601 learn1458 grep0 pre-append; truncated text never parsed/appended | 14:59 EST |
+| L-601 latest-deadline-governs | applied: governing dl = max(deadlines) only — 3291 dl15:25, t-077 answer dl15:30, row18859 dl15:44 all future at 14:59, historical earlier dl text in those rows does not expire/refuse them; expired claimed 0 | 14:59 EST |
+| L-594 xchk-lands-where-collector-reads | applied: GH plan <=4+1 reserve (GH1 fetch, GH2 REST blob, GH3 land-check, GH4 commit, GH5 reserve), no HQ-prose xchk claimed | 14:59 EST |
+| L-559 history-lags-meter-gate | UNANSWERED: history-fresh gate not run under GH cap, score unreviewed only | 14:59 EST |
