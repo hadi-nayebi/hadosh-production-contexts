@@ -29,6 +29,15 @@ for item in data.get("items", []):
     for name in re.findall(r"([\w.-]+\.(?:md|json|pdf|txt))\s+(?:pending|running)", ev):
         if name in existing:
             defects.append(f"{item['id']}: evidence says {name} pending/running but it exists under {unit}")
+    # Negated-existence evidence (CTXREV-2014): unit-02 clock item said
+    # "no CLOCK_TABLE for B009-B021 yet" 30 min after CLOCK_TABLE.md landed
+    # (row 9166); the pending/running pattern above never matched "no X yet",
+    # so the stale 0.3 score read clean. Flag "no <NAME> ... yet" when a
+    # file with that stem exists under the unit dir.
+    for stem in re.findall(r"\bno\s+([A-Z][A-Z0-9_]{2,})\b[^.;]*\byet\b", ev):
+        hit = [n for n in existing if n.rsplit(".", 1)[0] == stem]
+        if hit:
+            defects.append(f"{item['id']}: evidence says no {stem} yet but {hit[0]} exists under {unit} (stale negation)")
     for name in re.findall(r"(fresh_check[\w.-]*\.md)", ev):
         if name in existing and name not in canonical:
             defects.append(f"{item['id']}: {name} exists only in a subdir, no canonical copy at {unit}/{name} (buried check, CTXREV-1613)")

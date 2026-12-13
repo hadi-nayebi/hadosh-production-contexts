@@ -1,4 +1,4 @@
-# Unit 3 transcript v0 — PROPOSED boundary, for Hadi (TRANSCRIPT FIRST)
+# Unit 3 transcript v2 — PROPOSED boundary, for Hadi (TRANSCRIPT FIRST)
 Hinge in (Unit 2): "You guessed it right."
 Proposed boundary (Ravi 19:22, mirrors Hadi's Unit 2 rule): opens on B021 s2 "You can add one more number to every word." (second number + camera lift) and ends on B036 s1 "You guessed it again." Unit 4 opens on "We need a third number…" (third number + camera rises).
 Alternative: split after B030 (plane + direction) and make B031–B036s1 its own unit.

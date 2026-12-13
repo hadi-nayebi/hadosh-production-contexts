@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-13 00:58 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-13 01:14 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -3129,7 +3129,7 @@
 | 3478 | B092a | LAYER-pulses | waiting-context 20:22 LAYER-B092a-4 |
 | 3479 | B092a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B092a (pace). Claim only when the gate holds (SKEL-B092a is on muse/sz-next). |
 | 3480 | B092b | SKEL | done 00:44 SKEL-B092b |
-| 3481 | B092b | LAYER-space | done-partial 05:00 LAYER-B092b-1 |
+| 3481 | B092b | LAYER-space | done 20:02 LAYER-B092b-1 |
 | 3482 | B092b | LAYER-assets | waiting-context 20:22 LAYER-B092b-2 |
 | 3483 | B092b | LAYER-camera | waiting-context 20:22 LAYER-B092b-3 |
 | 3484 | B092b | LAYER-pulses | waiting-context 20:22 LAYER-B092b-4 |
@@ -3147,13 +3147,13 @@
 | 3496 | B094 | LAYER-pulses | waiting-context 20:22 LAYER-B094-4 |
 | 3497 | B094 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094 (pace). Claim only when the gate holds (SKEL-B094 is on muse/sz-next). |
 | 3498 | B094a | SKEL | done 00:43 SKEL-B094a |
-| 3499 | B094a | LAYER-space | done-partial 05:00 LAYER-B094a-1 |
+| 3499 | B094a | LAYER-space | done 20:02 LAYER-B094a-1 |
 | 3500 | B094a | LAYER-assets | waiting-context 20:22 LAYER-B094a-2 |
 | 3501 | B094a | LAYER-camera | waiting-context 20:22 LAYER-B094a-3 |
 | 3502 | B094a | LAYER-pulses | waiting-context 20:22 LAYER-B094a-4 |
 | 3503 | B094a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094a (pace). Claim only when the gate holds (SKEL-B094a is on muse/sz-next). |
 | 3504 | B094b | SKEL | done 00:43 SKEL-B094b |
-| 3505 | B094b | LAYER-space | waiting-context 20:22 LAYER-B094b-1 |
+| 3505 | B094b | LAYER-space | claimed 05:00 LAYER-B094b-1 |
 | 3506 | B094b | LAYER-assets | waiting-context 20:22 LAYER-B094b-2 |
 | 3507 | B094b | LAYER-camera | waiting-context 20:22 LAYER-B094b-3 |
 | 3508 | B094b | LAYER-pulses | waiting-context 20:22 LAYER-B094b-4 |
@@ -3237,7 +3237,7 @@
 | 3586 | B099 | LAYER-pulses | waiting-context 20:22 LAYER-B099-4 |
 | 3587 | B099 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B099 (pace). Claim only when the gate holds (SKEL-B099 is on muse/sz-next). |
 | 3588 | B102 | SKEL | done 00:37 SKEL-B102 |
-| 3589 | B102 | LAYER-space | waiting-context 20:22 LAYER-B102-1 |
+| 3589 | B102 | LAYER-space | claimed 05:00 LAYER-B102-1 |
 | 3590 | B102 | LAYER-assets | waiting-context 20:22 LAYER-B102-2 |
 | 3591 | B102 | LAYER-camera | waiting-context 20:22 LAYER-B102-3 |
 | 3592 | B102 | LAYER-pulses | waiting-context 20:22 LAYER-B102-4 |
@@ -4079,7 +4079,7 @@
 | 5773 | B078 | REVIEW | done 00:59 REVIEW-RECIPE-HADI-B078 |
 | 5774 | B068 | REVIEW | done 01:00 REVIEW-RECIPE-HADI-B068 |
 | 5775 | B071 | REVIEW | done 01:00 REVIEW-RECIPE-HADI-B071 |
-| 5776 |  | TOOLS | needs-target 06:28 GHBUDGET-SINCE-KEY |
+| 5776 |  | TOOLS | pending 06:28 GHBUDGET-SINCE-KEY |
 | 5777 |  | TOOLS | needs-target 06:28 READER-CAP-ATTRIB |
 | 5778 |  | TOOLS | needs-target 06:28 DASH-STAGE-HEAD |
 | 5779 | B075a | REVIEW | done 01:00 REVIEW-RECIPE-HADI-B075a |
@@ -5191,7 +5191,7 @@
 | 7171 | B004-B005 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7172 | B006 | UPDF-APPLY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7173 | B006 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
-| 7174 | B007 | UPDF-APPLY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
+| 7174 | B007 | UPDF-APPLY | claimed 05:00 UPDF-APPLY-U01-4 |
 | 7175 | B007 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7176 | B008 | UPDF-APPLY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7177 | B008 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
@@ -5500,4 +5500,18 @@
 | 9166 | B009-B021 | UPDF-CTX | done-partial 19:52 UPDF-CTX-U02CLOCK-1944 |
 | 9183 | B009-B016 | GAPCLOSE | done-partial 19:45 GAPCLOSE-U02FRAMES-1944 |
 | 9200 | ALL | REVIEW | done-partial 19:45 REVIEW-CTX-1944 |
+| 9201 | B049 | CTX | done-partial 20:00 AUDIT-B049-1955 |
+| 9202 | B050 | CTX | done-partial 20:00 AUDIT-B050-1955 |
+| 9203 | B051 | CTX | done-partial 20:00 AUDIT-B051-1955 |
+| 9204 | B052 | CTX | done-partial 20:00 AUDIT-B052-1955 |
+| 9205 | B053 | CTX | done-partial 20:00 AUDIT-B053-1955 |
+| 9206 | B054 | CTX | done-partial 20:00 AUDIT-B054-1955 |
+| 9207 | B055 | CTX | done-partial 20:00 AUDIT-B055-1955 |
+| 9208 | B056 | CTX | done-partial 20:00 AUDIT-B056-1955 |
+| 9209 | B057 | CTX | done-partial 20:00 AUDIT-B057-1955 |
 | 9210 | none | FIX | done-partial 19:56 FIX-1957 |
+| 9211 | B059 | CTX | done-partial 20:00 AUDIT-B059-1955 |
+| 9221 | B035 | TX | pending 20:01 TX-B035-BRIDGE |
+| 9231 | B020 | TLDR | done-partial 20:01 TLDR-2005 |
+| 9241 | B049-B050 | MANIFESTO | done-partial 20:05 MANIFESTO-2000 |
+| 9251 | B072-B080 | CONVERGE | done 20:07 CONVERGE-2005-1212 |

@@ -78,6 +78,17 @@ def gate_json_slot(next_md, claimed_order, json_writes=0):
     if r not in (claimed_order or []):
         return [f"json-slot: reserved JSON row {r} not claimed this cycle (json_writes={json_writes})"]
     return []
+def gate_status_log(log_text):
+    """Audit40/row8774: STATUS prose rule failed 19 cycles (last key=value 18:13,
+    cycles 19:45/20:12 wrote 'STATUS: resumed...' prose). Refuse unless the newest
+    dispatcher cycle line is followed by 'STATUS slots=<n> busy=<n> at=<HH:MM>'."""
+    lines=[l for l in (log_text or '').splitlines() if l.strip()]
+    cyc=[i for i,l in enumerate(lines) if re.match(r'^\d\d:\d\d dispatcher',l)]
+    if not cyc: return ["status-log: no dispatcher cycle line"]
+    tail=lines[cyc[-1]:]
+    if any(re.search(r'\bSTATUS slots=\d+ busy=\d+ at=\d\d:\d\d\b',l) for l in tail): return []
+    return [f"status-log REFUSED: newest cycle '{tail[0][:40]}' has no STATUS slots=/busy=/at= line after it"]
+
 if __name__=="__main__":
     # n-469 regression: gh7/5 + remint 6974-6978 over existing must FAIL
     e=gate(5,8,0,7,[6974,6975,6976,6977,6978],6978,set(range(6974,6979)),["6974 BUILD-SHARE-1322"],"prev body","this body")
@@ -92,6 +103,8 @@ if __name__=="__main__":
     print("id f-string:", "FAIL as required" if not id_ok('f"GAPCLOSE-B051-1400"') else "PASS BUG",
           "| id clean:", "PASS" if id_ok("GAPCLOSE-B051-1400") else "FAIL")
     import os
+    if len(sys.argv)>1 and sys.argv[1]=="--status-log":
+        ee=gate_status_log(open(sys.argv[2]).read()); print("status-log gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--mint":
         # live use: claim_gate.py --mint B052 [B053 ...]  (exit 1 = mint refused)
         ctx=os.path.expanduser("~/workspace/section-zero/polish/plans/context")
@@ -122,4 +135,8 @@ if __name__=="__main__":
     print("mint planted B052:", "FAIL as required" if e7 else "PASS BUG", e7)
     e8=gate_mint({"B999":"---\nbeat: B999\n---\n## GAPS\n- gaps[0] OPEN: camera move undecided\n"})
     print("mint open-gap:", "PASS" if not e8 else f"FAIL {e8}")
-    sys.exit(0 if e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)
+    e11=gate_status_log("20:12 dispatcher E | STATUS: resumed, slots 4 busy 4\n")
+    print("status-log planted prose:", "FAIL as required" if e11 else "PASS BUG", e11)
+    e12=gate_status_log("20:12 dispatcher E | busy 4\nSTATUS slots=4 busy=4 at=20:12\n")
+    print("status-log good:", "PASS" if not e12 else f"FAIL {e12}")
+    sys.exit(0 if e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)

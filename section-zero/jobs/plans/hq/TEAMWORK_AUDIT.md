@@ -441,3 +441,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - L-355 taught, Teamwork rows L-350..L-354, stamp L-355, duplicates none.
 - Fix check (audit 38, due 19:40/19:45): 3206 _landed/new hash NOT EFFECTIVE (entry unchanged 19:11); 8300/8742 out of pending EFFECTIVE (both done); STATUS gate row 8774 pending, deadline 20:07.
 - Check: 3206 _landed or new entry hash by 19:55 EST (r-172); 0 open duplicate REVIEW rows at next audit; STATUS gate row 8774 by 20:07.
+
+## Audit 40 — 2026-12-12 20:18 EST
+🔨 output: row 3206 LAYER-B055-2 verdict effective-yes flipped pending->done (_landed 19:53 entry 55d56e28eb9f validator 0->0 json_write true; json_writes landed=1 first) + row 9261 TEAMWORK-STATUSLOG-GATE-2018 (claim_gate.py gate_status_log/--status-log) + row 8774 done-unreviewed; jobcommit queued.
+- Handoffs closed: landing-owed 3206 (25m pending after _landed); STATUS gate 8774 past 20:07 deadline — prose 'STATUS: resumed' 19:45/20:12 never parsed, cycles_since=19 snapshot 19:58. Gate planted prose REFUSED exit1, key=value PASS, real LOG PASS after STATUS slots=4 busy=4 at=20:12 appended from 20:12 cycle (rev7168/3505/3589/7174). BRIEF 38578->38532 (growth was NEVER BLOCK 20:12, kept; STATUS prose folded to enforced-by).
+- Noema (Drive HQ fresh 744, last n-536 20:00, r-175/r-176 Ravi): cycle1955 prod11/rev0 relapse (r-175 already confronts, not duplicated), json landed=1 via 3206, takeover on (flip Ravi call: band collapsed), local done 14/76/667 (30m/3h/today, unconfirmed).
+- L-361 taught, Teamwork rows L-356..L-360, stamp L-361, duplicates none.
+- Fix check (audit39): dup-REVIEW EFFECTIVE, 3206 _landed EFFECTIVE (late, flipped this run), STATUS gate NOT->fixed row 9261.
+- Check: snapshot parser_missed_fresh=false status_cycles_since=0 by 20:45 EST; Noema prod5/rev8 next cycle; 9261 verdict.

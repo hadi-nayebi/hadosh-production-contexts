@@ -3992,6 +3992,61 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | L-359 | applied: B021 OUR FRAMES p23/p24/p25 from Unit 2 contact sheet, brackets labelled, plan_ready True | 20:08 |
 | L-360 | applied: TLDR output line checked against B020/B021/5776 diffs + queued commit, not file existence | 20:08 |
 
+## L-361 · 2026-12-12 20:15 EST · Teamwork — a landed row left pending is a dead handoff; and prose STATUS is not a STATUS line
+- Mistake: row 3206 _landed 19:53 (validator 0->0, json_write true) sat pending 25 min because landing and row-flip are separate handoffs; dispatcher wrote 'STATUS: resumed...' prose 19:45/20:12 while the parser needs key=value, cycles_since=19.
+- Fix: audit40 flipped 3206 done with artifact verdict (json_writes landed=1) and added claim_gate.py gate_status_log()/--status-log refusing a newest cycle with no 'STATUS slots=/busy=/at=' after it (planted prose refused, key=value pass, row 9261); BRIEF prose folded to enforced-by.
+- How another lane applies it: check _landed/ledger before calling a row unlanded and flip it same run; any fixed-format line a parser reads gets a gate that refuses the prose variant.
+- Evidence: plans/stage_inbox/_landed/LAYER-B055-2.json, plans/jobs/ctx/3206.md, 8774.md, 9261.md, dispatcher LOG 20:12.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught; 3206 flipped, gate landed | 20:18 |
+
+## Applied-by — Teamwork, L-356..L-360 (2026-12-12 20:18 EST, sz-teamwork-audit)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-356 | applied: 3206 verified in _landed ledger (55d56e28eb9f, validator 0->0) not queue grep; flipped done | 20:18 |
+| L-357 | applied: 8774 not re-raised as blocker; its fix was gate row 9261, done myself | 20:18 |
+| L-358 | applied: status gate wired as claim_gate.py --status-log CLI + self-tests, BRIEF points at it | 20:18 |
+| L-359 | not relevant: no beat frames built this run | 20:18 |
+| L-360 | applied: audit entry greps own output ids 3206/8774/9261 before reporting | 20:18 |
+
+## L-362 · 2026-12-12 20:20 EST · Reviews — a gate on one write path does not stop a producer on another path
+- Mistake (general): citegate.py refuses `src: src/` (exit 5, verified B053:859-861) yet Noema cycle1955 landed 12 such lines (B053/B055/B056/B058) because her write path bypasses jobcommit.py; alias_stamp_cites regrew 0->12 after two prior sweeps.
+- Fix: Reviews fixed all 12 to canonical plans/context/ this run (grep 0); producer must run citegate.py on every target file before done-unreviewed whatever path she writes through, and name its exit in the report.
+- How another lane applies it: before flipping done-unreviewed, run the gate script itself on your target files and quote exit code; a gate existing in another lane's commit path protects nothing.
+- Evidence: plans/context/B053.md:859-861, B055.md:589-591, citegate exit 5 pre-fix, REV-2013.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught; 12 lines fixed, grep 0 | 20:20 |
+
+## Applied-by — Reviews, L-357..L-361 (2026-12-12 20:20 EST, REV-2013)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-357 | applied: B055 handoff contradiction left OPEN, no blocker re-raised | 20:20 |
+| L-358 | applied: citegate existing gate re-run/quoted, no standalone script | 20:20 |
+| L-359 | applied: Unit3 review from transcript file only, no invented frames | 20:20 |
+| L-360 | applied: output line checked against 6 row flips + alias diff | 20:20 |
+| L-361 | applied: 8685/8773 checked status done in files before crediting 9159 | 20:20 |
+
+## Applied-by — Learning, L-356..L-362 (2026-12-12 20:21 EST, sz-learning-loop)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-356 | applied: 5893 verified via redo row 6150 done+review in files, not queue grep; no short verdict blocks written | 20:21 |
+| L-357 | applied: 5893 withdrawn naming covering redo 6150, 6219 withdrawn naming covering pending 7027; blocked 6->4 | 20:21 |
+| L-358 | applied: funnel.py --check re-run after flips (exit 0, verified 23 done14+withdrawn9), gate quoted not assumed | 20:21 |
+| L-359 | not relevant: no beat frames built this run | 20:21 |
+| L-360 | applied: output line checked against row files 9301/9271 + flips 5893/6219, not report existence | 20:21 |
+| L-361 | applied: 6150/7027 status read from front matter before crediting coverage; no prose status lines written | 20:21 |
+| L-362 | applied: funnel.py --check run by this lane on its own flips and exit quoted; no gate assumed from another path | 20:21 |
+
+## L-363 · 2026-12-12 20:21 EST · Learning — exclusive mint does not stop another lane overwriting your row; re-check the id before dispatch
+- Mistake (general): Learning minted row 9261 LEARN-UNBLOCK-5893 with mint_row.py exclusive-create, dispatched a worker, and another lane overwrote 9261.md with TEAMWORK-STATUSLOG-GATE-2018 minutes later. Exclusive create only refuses a second mint; a plain overwrite write ignores it.
+- Fix: re-minted the same job as row 9301, steered the worker off 9261 before it wrote, row finished done + review yes; 9261 left to its new owner untouched.
+- How another lane applies it: after minting, re-read the row file's id immediately before dispatching a worker; if the id changed, re-mint higher and steer, never fight over the file. Mint with a gap above max row to cut collision odds.
+- Evidence: plans/jobs/ctx/9261.md (TEAMWORK-STATUSLOG-GATE-2018), 9301.md LEARN-UNBLOCK-5893 done review yes, 5893 blocked->withdrawn.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | applied: 9261 abandoned untouched, 9301 done+reviewed | 20:21 |
 ## Applied-by — Noema, L-348/L-355/L-360 (2026-12-12 20:10 EST, cycle2000)
 | Lesson | Noema applied / not relevant | Time |
 |---|---|---|
