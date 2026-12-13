@@ -6435,7 +6435,8 @@
      413.239849,
      420.917953
     ],
-    "why": "LAYER-B063-1: computer void under B063 (context/B063.md ASSETS CTX-ASSET-B063 row 'computer void background': intake Computer-void-start.png inpainted (render.py:17-19) = assets/computer/void.png, cut 414.133-421.533 near-black void, MISSING under B063; PICTURE composition 'dark void'; b061-065.style.md background = dark void throughout). Reuses asset computer-void (registered b046-050.json), same recipe as b061-void/b060-void. time = beat B063 film [411.055124, 418.733228] - 2.133333 (node clock). B062 has no background yet (LAYER-B062-1 row 3247 waiting-context), so the B062 window stays skeleton black. grade = inverse of root grade hold key 250.17 (still active), same as b061-void."
+    "why": "LAYER-B063-1: computer void under B063 (context/B063.md ASSETS CTX-ASSET-B063 row 'computer void background': intake Computer-void-start.png inpainted (render.py:17-19) = assets/computer/void.png, cut 414.133-421.533 near-black void, MISSING under B063; PICTURE composition 'dark void'; b061-065.style.md background = dark void throughout). Reuses asset computer-void (registered b046-050.json), same recipe as b061-void/b060-void. time = beat B063 film [411.055124, 418.733228] - 2.133333 (node clock). B062 has no background yet (LAYER-B062-1 row 3247 waiting-context), so the B062 window stays skeleton black. grade = inverse of root grade hold key 250.17 (still active), same as b061-void.",
+    "tracks": {"x": [[413.239849, 0], [420.917953, -160.3, "smooth"]], "y": [[413.239849, 0], [420.917953, 66.5, "smooth"]], "scale": [[413.239849, 1], [420.917953, 0.7986, "smooth"]]}
    },
    {
     "id": "b063-fan",
@@ -6451,6 +6452,7 @@
      420.917953
     ],
     "why": "LAYER-B063-B065-1 (Noema, r-219): B063 copy-back-to-common-origin. Carries the exact B062 fan/boatness/step/labels across the seam at full opacity (no pop), then a dashed copy of the house step grows from the common origin (551.2,396.8) in the SAME direction as the original step (boatness tip 717.2,378.6 -> houseboat tip 928.4,194.2; copy end 762.4,212.4), dashes revealing in sequence over the B063 voice (film 411.305-418.333, node clock -2.133333). Narration: 'Let us take a copy of that little step back to the common origin. As the copy grows, it still points the same way.' Walkthrough step 14 (purpose -> house direction, grow that direction, reveal house). Growth is dash reveal, not retimed to sentence 2. Pose morph to the B064 pose remains the B064 fade/crossfade; camera turn landed LAYER-B063-3 row 3255: one continuous outward move, poses 56@94.6 -> 56a@99.85, simultaneous with copy travel/growth, 0 interior stops (data.camera). No new binary assets: paths + existing computer-void/halo/labels.",
+    "tracks": {"x": [[413.239849, 0], [420.917953, -160.3, "smooth"]], "y": [[413.239849, 0], [420.917953, 66.5, "smooth"]], "scale": [[413.239849, 1], [420.917953, 0.7986, "smooth"]]},
     "data": {
      "pose_src": "clone of b062-fan geometry (purpose_return scene, cut 410.333) carried across seam",
      "copy_origin": [
@@ -6465,7 +6467,7 @@
       211.2,
       -184.4
      ],
-     "camera": {"job": "LAYER-B063-3", "row": 3255, "move": "one continuous outward camera move spanning B062 step -> B063 copy growth, retraces to boat pivot before opening out; 0 interior stops, spline", "poses": [{"pose": "56", "code_t": 94.6}, {"pose": "56a", "code_t": 99.85, "note": "camera turn, copy travels to common origin and lengthens during the turn, simultaneous not sequential"}, {"pose": "57", "code_t": 103.55, "note": "B064 house landing, next beat"}], "film_window": [410.962499, 418.640603], "src": "plans/context/B063.md:61,305-307; assets-intake/computer/notes.py:51-52; shot_clock.py:15; purpose_return.py:49-50"},
+     "camera": {"job": "LAYER-B063-3-R", "row": 12254, "redo_of": "LAYER-B063-3 row 3255 review-failed annotation-only; 12088 stale-base rejected 2026-12-13 05:22 EST, reapplied on retimed base +2.27735s (row 12254)", "move": "one continuous outward camera move, poses 56@94.6 -> 56a@99.85, simultaneous with copy travel/growth, 0 interior stops, spline (smooth tracks on b063-fan + b063-void)", "keys": {"x": [[413.239849, 0], [420.917953, -160.3, "smooth"]], "y": [[413.239849, 0], [420.917953, 66.5, "smooth"]], "scale": [[413.239849, 1], [420.917953, 0.7986, "smooth"]]}, "derivation": "pose56->57 measured from halo geometry in this fragment: b062/b063 halo center (551.2,396.8) size 102.8 -> b064/b065 halo center (277.95,510.15) size 67.5 (scale 0.6566); B063 spans code_t 94.6->99.85 of 94.6->103.55 = 0.5866 of the move, so scale 1->0.7986, pan dx -160.3 dy +66.5 over node window; no eye/target/FOV invented, maturity raw, different-worker review + 390px still owed", "src": "plans/context/B063.md:61,305-307; assets-intake/computer/notes.py:51-52; shot_clock.py:15; purpose_return.py:49-50"},
         "assets_reused": [
       "computer-void",
       "computer-origin-halo",
