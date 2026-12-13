@@ -45,10 +45,20 @@ def arrow(points, col, r=0.03, strength=1.0, head=None, alpha=1.0):
     shaft = pts[:cut] + [end - dirv * hl * 0.9]
     if len(shaft) >= 2: tube(shaft, r, m)
     cone(end - dirv * hl, end, hr, m)
+def halo(c, r, col, k):
+    # soft 3D glow ball: emission-only VOLUME (brighter where the ray passes through more of the ball), no surface, no flat disc
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=c, segments=32, ring_count=16); ob = bpy.context.object
+    m = bpy.data.materials.new('halo'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = col; e.inputs[1].default_value = k / r
+    o = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(e.outputs[0], o.inputs['Volume'])
+    ob.data.materials.append(m); return ob
 def cube(c, s, col, strength):
     bpy.ops.mesh.primitive_cube_add(size=s, location=c); ob = bpy.context.object
     mod = ob.modifiers.new('b', 'BEVEL'); mod.width = s * 0.12; mod.segments = 4
-    ob.data.materials.append(emis(col, strength)); return ob
+    m = bpy.data.materials.new('cube'); m.use_nodes = True; b = m.node_tree.nodes.get('Principled BSDF')
+    b.inputs['Base Color'].default_value = col; b.inputs['Roughness'].default_value = 0.35
+    b.inputs['Emission Color'].default_value = col; b.inputs['Emission Strength'].default_value = strength * 0.25
+    ob.data.materials.append(m); ob.rotation_euler = (math.radians(18), math.radians(-12), math.radians(32)); return ob
 def setup(shot):
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
     for c in list(bpy.data.curves): bpy.data.curves.remove(c)
@@ -111,6 +121,10 @@ def build(shot):
     if kind == 'tokens':
         for nm, c, col in (('boat', (-0.75, 0, 0), '#ffc46b'), ('ness', (0.75, 0, 0), '#7fe6e0')):
             cube(c, 0.9, hexrgb(col), shot.get('cube_strength', 0.9)); pj(nm, (c[0], c[1], c[2] - 0.75))
+        bpy.ops.object.light_add(type='AREA', location=(-1.5, -3.0, 3.0)); L1 = bpy.context.object; L1.data.energy = 900; L1.data.size = 3
+        L1.rotation_euler = (math.radians(50), 0, math.radians(-25))
+        bpy.ops.object.light_add(type='AREA', location=(2.5, -1.0, -1.0)); L2 = bpy.context.object; L2.data.energy = 150; L2.data.size = 2
+        L2.rotation_euler = (math.radians(100), 0, math.radians(60))
         # plus sign built from two short tubes
         m = emis(hexrgb('#fff3c4'), 3); tube([(-0.12, 0, 0), (0.12, 0, 0)], 0.025, m); tube([(0, 0, -0.12), (0, 0, 0.12)], 0.025, m)
         for c in D['concept13']:
@@ -139,7 +153,7 @@ def build(shot):
         for n in shot.get('phantoms', []):
             sphere(P(n), shot.get('ph_r', 0.09), emis(hexrgb('#fff3c4'), 10)); pj('node_' + n, P(n))
         for n in shot.get('halos', []):
-            sphere(P(n), shot.get('halo_r', 0.8), emis(hexrgb(NODES[n].get('col', '#fff3c4')), 0.8, 0.12)); pj('node_' + n, P(n))
+            halo(P(n), shot.get('halo_r', 0.8), hexrgb(NODES[n].get('col', '#fff3c4')), shot.get('halo_k', 0.3)); pj('node_' + n, P(n))
         sphere(P('G'), shot.get('g_r', 0.12), emis(hexrgb('#fffbe8'), shot.get('g_strength', 14))); pj('node_G', P('G'))
         for f in shot.get('ghosts', []):
             for n in ('ideas', 'inventions', 'nature', 'people', 'places', 'actions', 'time', 'feelings'):

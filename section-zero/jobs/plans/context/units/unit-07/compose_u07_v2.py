@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit 7 v2: composite the Blender 3D renders (/tmp/u07v2/rNN.png + rtNN.json tip pixels) into panel bases.
+"""Unit 7 v2: composite the Blender 3D renders (/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/render_v2/rNN.png + rtNN.json tip pixels) into panel bases.
 Only film elements are added: b066 ceramic props (timber cabin, stone manor), the A0 stone-cottage prop (PROMPTS.md A0), b059 '?' chip,
 and plain word labels (no axes, no planes, no 2D fan). Writes groundtruth/v1/newvis/pNN.jpg + nocap_p/pNN.jpg and restore boxes.
 usage: compose_u07_v2.py [panel numbers]"""
@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import newvis_u07 as NV0
 from newvis_u07 import Pic, CABIN, COTT, QCHIP, NEWBOX, A, NV, NP, H, INK, F_B
 import camfit_u07_v2 as CF
-R = '/tmp/u07v2'
+R = '/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/render_v2'
 MANOR = Image.open(A + 'b066/stone-manor.png').convert('RGBA')
 def load(n):
     return Image.open(f'{R}/r{n:02d}.png').convert('RGB'), json.load(open(f'{R}/rt{n:02d}.json'))
@@ -47,12 +47,31 @@ def homes(n):
         if n in (3, 4): cap(pc, (max(p1[0], p2[0]) + max(p1[2], p2[2]) + 10, (p1[1] + p1[3] + p2[1]) / 2), 'both: 48 sq m, 75 yr', 19, col=(255, 232, 186), anchor='lm')
         if n == 4: q = 46; pc.paste(QCHIP, ((a[0] + b[0]) / 2 - q / 2 - 40 * side, (a[1] + b[1]) / 2 - q / 2 + 70, q, q))
         if n == 5: t = T['material']; cap(pc, (t[0] + 8, t[1] - 24), 'material', 26, col=(214, 232, 228))
-    if n in (6, 8):
+    if n == 6:   # materials not yet sorted: a colour key at the top right instead of labels at mixed group centres
+        for k, m in enumerate(('wood', 'brick', 'stone')): cap(pc, (1080, 90 + k * 44), m, 30, col=INK[m], font=F_B, anchor='lm')
+    if n == 8:
         import spec_u07_v2 as S
         for m in ('wood', 'brick', 'stone'):
             pts = np.array([T[h[0]] for h in S.HOMES if h[3] == m]); c = pts.mean(0); d = c - np.array(O); d = d / (np.linalg.norm(d) + 1e-6)
             far = pts[np.argmax((pts - np.array(O)) @ d)]; p = far + d * 52
             cap(pc, (min(max(p[0], 70), 1210), min(max(p[1], 30), 690)), m, 28, col=INK[m], font=F_B)
+    return pc.finish()
+GLOB = {'house': (246, 207, 117), 'houseboat': (240, 190, 90), 'boatness': (120, 214, 150)}
+STEPC = {'wood': INK['wood'], 'brick': INK['brick'], 'stone': INK['stone'], 'home': (244, 160, 92), 'patrol': (110, 172, 232), 'sport': (232, 140, 182), 'transport': (120, 214, 150)}
+def b064(n):   # P9-P15: shared-origin 3D view; labels only (no haze, no planes)
+    base, T = load(n); pc = Pic(base, n); O = np.array(T['_origin'])
+    for w, col in GLOB.items():
+        t = np.array(T[w]); off = {'house': (-70, -40), 'houseboat': (60, -42), 'boatness': (70, 30)}[w]
+        cap(pc, (min(max(t[0] + off[0], 80), 1200), min(max(t[1] + off[1], 30), 690)), w, 30, col=(236, 236, 240), font=F_B)
+    for st, col in STEPC.items():
+        if st in T:
+            t = np.array(T[st]); src = np.array(T['house'] if st in ('wood', 'brick', 'stone') else T[{'home': 'houseboat', 'patrol': 'cutter', 'sport': 'sport boat', 'transport': 'boatness'}[st]])
+            d = t - src; d = d / (np.linalg.norm(d) + 1e-6); p = t + d * 34
+            cap(pc, (min(max(p[0], 60), 1220), min(max(p[1], 24), 700)), 'toward house' if st == 'home' else st, 22, col=col)   # B073: 'the houseboat's step pointed toward house'
+    if n == 9: cap(pc, (O[0] + 30, O[1] + 46), 'the shared origin', 22, col=(255, 226, 150), anchor='lm')
+    if n == 11:
+        for m in ('wood', 'brick', 'stone'):
+            if f'{m}@o' in T: t = np.array(T[f'{m}@o']); d = t - O; d = d / (np.linalg.norm(d) + 1e-6); p = t + d * 30; cap(pc, (p[0], p[1]), m, 20, col=INK[m])
     return pc.finish()
 FAMS = [('nature', ['wood', 'stone'], (150, 200, 120)), ('things people make', ['boat', 'house', 'brick', 'home'], (240, 200, 120)),
         ('how we describe', ['size', 'age', 'speed', 'floor area'], (180, 170, 240)), ('things people do', ['patrol', 'sport', 'transport'], (110, 190, 230))]
@@ -71,7 +90,7 @@ if __name__ == '__main__':
     only = [int(x) for x in sys.argv[1:]] or [1, 2, 3, 4, 5, 6, 7, 8, 16, 17, 18, 19, 20]
     for n in only:
         NEWBOX.pop(str(n), None)
-        im = homes(n) if n <= 8 else concept(n)
+        im = homes(n) if n <= 8 else b064(n) if n <= 15 else concept(n)
         im.save(os.path.join(NV, f'p{n:02d}.jpg'), quality=95); im.save(os.path.join(NP, f'p{n:02d}.jpg'), quality=95)
     rb_p = os.path.join(H, 'restore_boxes_v1.json'); rb = json.load(open(rb_p))
     for n in only: rb[str(n)] = NEWBOX.get(str(n), [])

@@ -71,3 +71,4 @@ Per-panel PROPS strings are appended below before each call.
 All v2 redraws (P1–P8, P16–P20) are real 3D Cycles renders from seeded data (spec_u07_v2.py, spec_concept_u07_v2.py, blender_u07_v2.py),
 composited with our own film props/labels (compose_u07_v2.py). No prompts were sent to any image generator in v2. The A0 stone-cottage prop
 from v1 is reused as-is (generated, not a film asset — flagged).
+P9–P15 also redrawn as Blender 3D renders (spec_b064_u07_v2.py), no generator calls.

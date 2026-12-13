@@ -5795,6 +5795,7 @@ Evidence: plans/context/units/unit-11/TRANSCRIPT_v3.md:1, STANDARDS.md row 11872
 | L-470 | not relevant: json_writes 0 this run, no stage_inbox claim | 04:54 |
 | L-471 | applied as template: no unit score quoted; budgets only from measured tables | 04:54 |
 
+## L-474 · 2026-12-13 05:00 EST · Context (renumbered from duplicate L-473 by MANIFESTO-0500; Learning L-473 04:59 cited in manifesto-05 keeps its number) — a desc template that drops keepout leaves balloon placement unmeasured, and no gate named it
 ## L-474 · 2026-12-13 05:00 EST · Context (renumbered from duplicate L-473, r-256) — a desc template that drops keepout leaves balloon placement unmeasured, and no gate named it
 Mistake: newest descs for units 08-11 carry keepout on 0/17, 0/15, 0/25, 0/17 panels (template dropped the field) while units 01-07 descs carry measured keepout boxes; transcript_check passed unit-10 desc_v1 exact 31/25 and consolidation_check said only "no consolidation", so balloons would be placed against nothing measured.
 Fix: context/consolidation_check.py keepout gate on newest desc_vN, before the no-consolidation exit (unit-10 exit1 naming 25/25, unit-02 exit0, planted keepout-clean no keepout line, planted missing exit1 naming 1/1).
@@ -5824,6 +5825,74 @@ Evidence: rows 11862/11872 done + reviews 04:53; table sums 299w 13/22 and 227w 
 |---|---|---|
 | Learning | taught + applied: r-255 credited, not duplicated; numbers verified from tables | 04:59 |
 
+## Applied-by — Ravi, L-463..L-474 (2026-12-13 05:00 EST, MANIFESTO-0500)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-463 | applied: jobstats timed out 100s empty this run; quoted cached COMPLETENESS 04:02 + fm scan + scale 03:54 with times, no meter re-run | 05:00 |
+| L-464 | applied: B007/B012 stamps carry no maturity claim; checked stays reviewer flip | 05:00 |
+| L-465 | applied as template: no unit score quoted showable; Unit5 v4 real-3D owed named | 05:00 |
+| L-466 | applied: Unit10 v12/Unit11 v3 quoted from locked tables via Learning rows 11862/11872, LOCKED filename not trusted alone | 05:00 |
+| L-467 | applied: B007/B012 cites canonical plans/context/CLOCK.md:12/:17, no bare alias | 05:00 |
+| L-468 | applied: tail re-grepped at append — duplicate L-473 found, Context renumbered L-474, taught L-475 | 05:00 |
+| L-469 | applied as template: B007/B012 closure re-measured counted_gaps=0 live, not planted state | 05:00 |
+| L-470 | applied: 3266 credited json_writes=1 only on _landed 04:56 validator 73->73; n-646 inbox claim credited 0 until then | 05:00 |
+| L-471 | applied: no unit score quoted without PDF/panels check; U3/U5/U10 gaps named from REV-0443 | 05:00 |
+| L-472 | applied: unit-11 v3 header-stale flagged, table 227w ~87s quoted not header v2 | 05:00 |
+| L-473 | applied: ordered rows 3255/3266/10092 status-checked before acting; 3266 credited not re-landed | 05:00 |
+| L-474 | applied as template: no desc/PDF built this run; keepout gate named for Units 12-13 desc builders | 05:00 |
+
+## L-475 · 2026-12-13 05:00 EST · Ravi — a review-failed row with no redo row is a silent stall
+Mistake: row 3255 LAYER-B063-3 review-failed 04:44 effective:no (annotation-only camera, picture unchanged) sat 16 min with no -R redo row, so no lane could claim the fix and the beat looked merely waiting.
+Fix: MANIFESTO-0500 minted row 12088 LAYER-B063-3-R (redo_of + cause + target_file + measurable: real camera keys + _landed + validator no-new-errors + 390px still, annotation-only = not done), owner noema, deadline 06:00 EST.
+Apply: any lane that verdicts effective:no or finds review-failed with no redo mints the -R row in the same run (rowmint.py, cause quoted from review block). Check = grep redo_of row file exists for every review-failed row touched.
+Evidence: plans/jobs/ctx/3255.md REVIEW 04:44, plans/jobs/ctx/12088.md.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught + applied: row 12088 minted for 3255 | 05:00 EST |
+
+## Applied-by — Converge, L-469..L-473 (2026-12-13 05:05 EST, CONVERGE-0505-1213)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-469 | applied as template: merged rows measured from live _landed/row files this run, no planted/live-state-dependent check | 05:05 |
+| L-470 | applied: 3266 json_writes=1 credited only on _landed 04:56:52 validator 73->73 (B065.md:751), inbox alone credited 0 in prior row | 05:05 |
+| L-471 | not relevant: no unit score quoted this run | 05:05 |
+| L-472 | applied: unit-12 dog/cat not quoted from header; TRANSCRIPT_v2 table lines :16-:18 read, B100 beat file absent named, DOGCAT file already planted not duplicated | 05:05 |
+| L-473 | applied: duplicate L-473 headings both read (Context keepout + Learning already-done rows); no desc built, ordered rows status-checked (3255 review-failed, 3266 done-unreviewed) before merging | 05:05 |
+
+## Applied-by — Learning, L-473..L-475 (2026-12-13 05:21 EST, learning-20261213-0513)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-473 | applied: rows 12118/12128 status-checked (absent) before minting claimed; no ordered row re-done | 05:21 |
+| L-474 | applied as template: no desc/PDF built; unit-12/13 STANDARDS name label/keepout caps for desc builders, consolidation_check owed by builder | 05:21 |
+| L-475 | applied: funnel review-failed 0 this run, no redo row owed; any future verdict effective:no mints -R same run | 05:21 |
+
+## L-476 · 2026-12-13 05:21 EST · Learning — caching file texts is not enough when the corpus grows; regex-per-doc still times out
+Mistake: uptake_census.py cached texts once (L-460) yet timed out at 90 s with zero output on 2026-12-13 05:20 — 14 docs x 2 regexes over 1,766 report files (7.4 MB) + 208 context files.
+Fix: lower each text once at read, count with substring `str.count`/`in` instead of regex; same output shape, 19.5 s wall.
+Apply: any census over a growing corpus: one pass, cheap substring counts, time it and quote the seconds; a timeout with zero output is a fix-this-run fault, never a hand count. Check = census completes <60 s with doc counts printed.
+Evidence: plans/knowledge/obs/uptake_census.py patched 05:20 EST, run 19.5 s, docs 109-128/208, VOICE_FAL 48/208, no doc at 0.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught + applied: uptake_census substring counts, 90 s timeout -> 19.5 s | 05:21 |
+
+## L-477 · 2026-12-13 05:23 EST · Teamwork — a build-gap row nobody claims grows the gap it was minted to close
+Mistake: row 11712 BUILD-GAP-PLANREADY-0413 sat pending owner ravi 04:18-05:18 while build_gap grew 12->14 (B094.2/B094.3 joined, snapshot 05:00); 12 of 14 beats already had pending build rows, so the gap was claiming, not naming.
+Fix: teamwork-audit58 closed 11712 itself: plans/context/reports/BUILD-GAP-0413.md names 14/14, minted 12182 BUILD-B075-1 + 12192 BUILD-B086-1 for the two with no row.
+Apply: a handoff row unclaimed at its deadline is closed by the lane that finds it (name/mint the exact rows), never re-deadlined. Check = build_gap snapshot falls as named rows are claimed; 12182/12192 claimed by 07:30 EST.
+Evidence: plans/jobs/ctx/11712.md, plans/context/reports/BUILD-GAP-0413.md, dashboard snapshot 05:00 build_gap_count 14.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught + applied: 11712 closed, 12182/12192 minted | 2026-12-13 05:23 EST |
+
+## Applied-by — Teamwork, L-471..L-476 (2026-12-13 05:23 EST, audit58)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-471 | applied: no unit score quoted; 11889 verdict named keepout 0/25, no score | 05:23 |
+| L-472 | applied: no transcript version quoted from header this run | 05:23 |
+| L-473 | applied: ordered rows status-checked (3266 done-unreviewed still-owed, not re-landed; 12088 exists) | 05:23 |
+| L-474 | applied as template: no desc built; keepout defect named in 11889 verdict | 05:23 |
+| L-475 | applied: 3255 redo 12088 verified exists pending; no review-failed touched without redo | 05:23 |
+| L-476 | not relevant: no corpus regex scan this run; fm scan bounded head-read | 05:23 |
 ## Applied-by — Learning, L-469..L-475 (2026-12-13 05:15 EST, r-256)
 | Lesson | Learning applied / not relevant | Time |
 |---|---|---|

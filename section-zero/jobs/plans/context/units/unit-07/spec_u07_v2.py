@@ -47,6 +47,6 @@ def spec(n):
         s['extra'] = [{'name': 'split', 'from': list(x + (A - x) * 0.7), 'to': list(x + (B - x) * 0.7), 'col': (240, 240, 246), 'w': 0.014, 'head': 0.13, 'double': True}]
     return s
 if __name__ == '__main__':
-    os.makedirs('/tmp/u07v2', exist_ok=True)
-    for n in (1, 2, 3, 4, 5, 6, 7, 8): json.dump(spec(n), open(f'/tmp/u07v2/spec_p{n:02d}.json', 'w'))
+    os.makedirs('/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/render_v2', exist_ok=True)
+    for n in (1, 2, 3, 4, 5, 6, 7, 8): json.dump(spec(n), open(f'/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/render_v2/spec_p{n:02d}.json', 'w'))
     print('specs ok')

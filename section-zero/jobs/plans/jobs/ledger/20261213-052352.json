@@ -1,0 +1,277 @@
+[
+ {
+  "job_id": "UNIT2-LOCK",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/9049.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "review-failed",
+  "what": "review: effective no",
+  "enqueued_at": 1797156511.7525678
+ },
+ {
+  "job_id": "TX-B019-PROPERTY",
+  "author": "ravi",
+  "files": [
+   "context/reports/TX-B019-PROPERTY.md",
+   "jobs/ctx/10092.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "TX-B019-PROPERTY.md": [
+    0,
+    1159
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B019 by one property, Ravi take ASR exact pace 5.219, queued 1797156713826 66 files",
+  "enqueued_at": 1797156980.5424442
+ },
+ {
+  "job_id": "CTX-P-B004",
+  "author": "ravi",
+  "files": [
+   "context/B004.md",
+   "context/reports/CTX-P-B004.md",
+   "jobs/ctx/1509.md"
+  ],
+  "lines_added": 63,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B004.md": [
+    24565,
+    27473
+   ],
+   "CTX-P-B004.md": [
+    0,
+    2104
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "P B004 render-blocked probe timeout, cut grid EVENTS + gap",
+  "enqueued_at": 1797157127.1520166
+ },
+ {
+  "job_id": "LEARN-UNIT12-STANDARDS-V3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-UNIT12-STANDARDS-V3.md",
+   "context/units/unit-12/STANDARDS.md",
+   "jobs/ctx/12118.md"
+  ],
+  "lines_added": 269,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LEARN-UNIT12-STANDARDS-V3.md": [
+    0,
+    1083
+   ],
+   "STANDARDS.md": [
+    0,
+    13333
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "LEARN-UNIT12-STANDARDS-V3 unit12 v3 standards",
+  "enqueued_at": 1797157170.9610748
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT58",
+  "author": "ravi",
+  "files": [
+   "context/reports/BUILD-GAP-0413.md",
+   "jobs/ctx/11712.md",
+   "jobs/ctx/11852.md",
+   "jobs/ctx/11889.md",
+   "jobs/ctx/11906.md",
+   "jobs/ctx/12003.md",
+   "jobs/ctx/12172.md",
+   "jobs/ctx/12182.md",
+   "jobs/ctx/12192.md"
+  ],
+  "lines_added": 110,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "BUILD-GAP-0413.md": [
+    0,
+    1257
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "verdicts 1973/1828/1829/1830/11906/11889/12003/11852 done yes; 11712 build-gap 14/14 named, minted 12182/12192",
+  "enqueued_at": 1797157174.5495968
+ },
+ {
+  "job_id": "LEARN-UNIT13-STANDARDS-V1",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-UNIT13-STANDARDS-V1.md",
+   "context/units/unit-13/STANDARDS.md",
+   "jobs/ctx/12128.md"
+  ],
+  "lines_added": 229,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LEARN-UNIT13-STANDARDS-V1.md": [
+    0,
+    1407
+   ],
+   "STANDARDS.md": [
+    0,
+    10842
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "LEARN-UNIT13-STANDARDS-V1 unit13 v1 standards",
+  "enqueued_at": 1797157217.9387028
+ },
+ {
+  "job_id": "UPDF-CTX-U07-0513",
+  "author": "ravi",
+  "files": [
+   "context/B075.1.md",
+   "context/reports/UPDF-CTX-U07-0513.md",
+   "context/units/unit-07/desc_check_0513.md",
+   "jobs/ctx/12145.md"
+  ],
+  "lines_added": 111,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B075.1.md": [
+    79331,
+    80255
+   ],
+   "UPDF-CTX-U07-0513.md": [
+    0,
+    837
+   ],
+   "desc_check_0513.md": [
+    0,
+    4441
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "unit-07 desc_v2 fresh check: transcript exact 26/20, keepout regressed 0/20, 6 defects named + curiosity P14",
+  "enqueued_at": 1797157236.5482526
+ },
+ {
+  "job_id": "SYNC-MERGE-0522",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/1507.md",
+   "jobs/ctx/1508.md",
+   "jobs/ctx/1510.md",
+   "jobs/ctx/1824.md",
+   "jobs/ctx/3208.md",
+   "jobs/ctx/3266.md",
+   "jobs/ctx/6136.md",
+   "jobs/ctx/6227.md"
+  ],
+  "lines_added": 135,
+  "lines_removed": 40,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0523",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/CHECKER_TASK.md",
+   "context/units/unit-05/v4work/render/p07.proj.json",
+   "context/units/unit-05/v4work/render/p23.proj.json",
+   "context/units/unit-05/v4work/render/p24.proj.json",
+   "context/units/unit-05/v4work/shots_u05_v4.json",
+   "context/units/unit-07/PROMPTS.md",
+   "context/units/unit-07/compose_u07_v2.py",
+   "context/units/unit-07/desc_v2.json",
+   "context/units/unit-07/panel_plan_v1.json",
+   "context/units/unit-07/render_v2/log_r16.txt",
+   "context/units/unit-07/render_v2/log_r20.txt",
+   "context/units/unit-07/render_v2/r01.json",
+   "context/units/unit-07/render_v2/r16.json",
+   "context/units/unit-07/render_v2/r20.json",
+   "context/units/unit-07/render_v2/rt16.json",
+   "context/units/unit-07/render_v2/rt20.json",
+   "context/units/unit-07/render_v2/spec_p01.json",
+   "context/units/unit-07/render_v2/spec_p02.json",
+   "context/units/unit-07/render_v2/spec_p03.json",
+   "context/units/unit-07/render_v2/spec_p04.json",
+   "context/units/unit-07/render_v2/spec_p05.json",
+   "context/units/unit-07/render_v2/spec_p06.json",
+   "context/units/unit-07/render_v2/spec_p07.json",
+   "context/units/unit-07/render_v2/spec_p08.json",
+   "context/units/unit-07/render_v2/spec_p09.json",
+   "context/units/unit-07/render_v2/spec_p10.json",
+   "context/units/unit-07/render_v2/spec_p11.json",
+   "context/units/unit-07/render_v2/spec_p12.json",
+   "context/units/unit-07/render_v2/spec_p13.json",
+   "context/units/unit-07/render_v2/spec_p14.json",
+   "context/units/unit-07/render_v2/spec_p15.json",
+   "context/units/unit-07/render_v2/spec_p16.json",
+   "context/units/unit-07/render_v2/spec_p17.json",
+   "context/units/unit-07/render_v2/spec_p18.json",
+   "context/units/unit-07/render_v2/spec_p19.json",
+   "context/units/unit-07/render_v2/spec_p20.json",
+   "context/units/unit-07/restore_boxes_v1.json",
+   "context/units/unit-07/spec_b064_u07_v2.py",
+   "context/units/unit-07/spec_concept_u07_v2.py",
+   "context/units/unit-07/spec_u07_v2.py",
+   "context/units/unit-10/v1work/render/p14.proj.json",
+   "context/units/unit-10/v1work/render/p15.proj.json",
+   "context/units/unit-10/v1work/render/p16.proj.json",
+   "context/units/unit-10/v1work/render/p17.proj.json",
+   "context/units/unit-10/v1work/scene_u10_v1.py",
+   "context/units/unit-10/v1work/shots_u10_v1.json",
+   "context/units/unit-10/v1work/shots_u10_v1.py",
+   "context/units/unit-11/panels_v1.json",
+   "context/units/unit-11/v1work/render/p02.proj.json",
+   "context/units/unit-11/v1work/render/p03.proj.json",
+   "context/units/unit-11/v1work/render/p04.proj.json",
+   "context/units/unit-11/v1work/shots_u11_v1.json",
+   "context/units/unit-12/PLAN_U12_U13_v1.md",
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 1402,
+  "lines_removed": 786,
+  "beat_bytes": {
+   "CHECKER_TASK.md": [
+    0,
+    3344
+   ],
+   "PROMPTS.md": [
+    12757,
+    12844
+   ],
+   "PLAN_U12_U13_v1.md": [
+    0,
+    7511
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 54 drifted text files"
+ }
+]

@@ -27,15 +27,15 @@
    ],
    "balloon_boxes": [
     [
-     0.363,
+     0.395,
      0.03,
-     0.773,
+     0.804,
      0.202
     ],
     [
-     0.457,
+     0.496,
      0.516,
-     0.844,
+     0.883,
      0.625
     ]
    ],
@@ -60,13 +60,41 @@
    ],
    "balloon_boxes": [
     [
-     0.363,
+     0.395,
      0.03,
-     0.803,
+     0.834,
      0.202
     ]
    ],
    "area": 0.076
+  },
+  {
+   "panel": 4,
+   "beat": "B095.2",
+   "img": "p04.jpg",
+   "visual": "new",
+   "balloons": [
+    "Each word has its own direction. Added together, they point toward boat."
+   ],
+   "tags": [
+    "A",
+    "vessel",
+    "made",
+    "to",
+    "travel",
+    "on",
+    "water",
+    "boat"
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.827,
+     0.202
+    ]
+   ],
+   "area": 0.075
   }
  ]
 }
