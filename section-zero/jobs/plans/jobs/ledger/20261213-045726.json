@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "LEARN-UNIT10-STANDARDS-V12",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 89,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "reviews+L-472+HQ",
+  "enqueued_at": 1797155692.5571518
+ },
+ {
+  "job_id": "SYNC-MERGE-0456",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1507.md",
+   "jobs/ctx/6136.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0457",
+  "author": "ravi",
+  "files": [
+   "context/B021.md",
+   "context/units/unit-05/v4_progress.md",
+   "context/units/unit-10/v1work/render/p08.proj.json"
+  ],
+  "lines_added": 3,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B021.md": [
+    31365,
+    31366
+   ],
+   "v4_progress.md": [
+    568,
+    825
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

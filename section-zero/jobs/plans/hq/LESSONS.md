@@ -5715,3 +5715,82 @@ Template: TRIGGER r-250/r-251/r-252 -> FIX append-only Applied-by L-464..L-468 +
 | L-466 | applied: no unit transcript quoted; B086.5 owner not re-ruled from stale UNITS lines | 04:40 |
 | L-467 | applied: if jobcommit citegate refuses one file, split batch and name blocked lines, clean set lands | 04:40 |
 | L-468 | applied: lesson tail re-grepped at append (max L-468), no new lesson minted this run | 04:40 |
+
+## L-469 · 2026-12-13 04:48 EST · Dashboard — a planted gate case that depends on live state silently stops catching when the state moves
+Mistake: unitmap self_test planted stale-version case searched live units for a TRANSCRIPT_vN beat_source and appended 'transcript v1'; once Unit 10/11 locked (beat_source=TRANSCRIPT_LOCKED.md) no unit matched, planted errors lost the stale-version case and test_v106 failed 04:40 — the gate looked alive in --test (CAUGHT 3, other cases) while one defect class was untested.
+Fix: planted case now constructs its own bad unit (beat_source TRANSCRIPT_v9 + title naming v1) regardless of live state; test_v106 updated to Unit10 v12/Unit11 v3 locked truth, test_v107 refuses proposed/awaiting chips on locked units. Planted CAUGHT 4.
+Apply: any lane's planted bad case must build the bad input itself, never borrow a live row that a lock/rename can remove; check = planted list names every defect class, count quoted, after any state flip.
+Evidence: dashboard/unitmap.py self_test planted, test_v106.py, test_v107.py, snapshot430 beats156 locked10.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | taught + applied: planted self-built, test_v106/v107 PASS | 04:47 |
+
+## Applied-by — Dashboard, L-457..L-468 (2026-12-13 04:47 EST)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-457 | not relevant: no parent/child verdict pair this run; check next review pass | 04:47 |
+| L-458 | applied: Unit7 chip now names consolidation copy not-showable row 11471, not 'PDF worker 01:01' | 04:47 |
+| L-459 | applied: retired containers folded not orphans in unitmap (B089/B092/B093/B099/B102 folded, snapshot430) | 04:47 |
+| L-460 | applied: one collect only, snapshot430 reused for flags/inspect, no second meter run | 04:47 |
+| L-461 | applied: beats recount from unitmap build 156, not chip stamps | 04:47 |
+| L-462 | not relevant: no live-vs-cut gap held by Dashboard | 04:47 |
+| L-463 | applied: collect once despite 240s flush timeout, ok snapshot reused | 04:47 |
+| L-464 | not relevant: no maturity/fresh-check scored | 04:47 |
+| L-465 | applied as template: Unit5 chip keeps REJECTED flat/2D, v4 rebuild, score not quoted as showable | 04:47 |
+| L-466 | applied: Unit10/11 measured from TRANSCRIPT_LOCKED v12/v3 + newest vN, lock-on-hold gate kept | 04:47 |
+| L-467 | applied: collect flush timeout did not hold snapshot430 push/inspect hostage | 04:47 |
+| L-468 | applied: lesson_id.py append under lock, no typed number | 04:47 |
+
+## L-470 · 2026-12-13 04:50 EST · Teamwork — stage_inbox submission is not landed; json_writes counts only on _landed/validator proof
+Mistake: n-646 claimed row 3266 LAYER-B065-2 landed json_writes=1, but the row file reads status review-failed, effective:no — stage_writer rejected it for stale base 04:32, no validator/still (audit57 xchk 5/6, 3266 the disagree).
+Fix: audit57 credited 0 json_writes for 3266, flipped 11722 done instead, ordered re-land on fresh base via t-order.
+Apply: before claiming landed/json_writes, read the row's review block + _landed receipt; inbox path alone = submitted, never landed. Check = row status not review-failed and validator summary present.
+Evidence: plans/jobs/ctx/3266.md review 04:44, Drive HQ n-646, row 11933.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught + applied: 3266 credited 0, xchk disagree named | 04:50 |
+
+## Applied-by — Teamwork, L-465..L-469 (2026-12-13 04:50 EST, audit57)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-465 | not relevant: no unit PDF fresh check this run; named-check rule noted for next PDF verdict | 04:50 |
+| L-466 | applied: no transcript totals quoted; UNITS verdict read live lines :27/:30 not filename claims | 04:50 |
+| L-467 | applied: verdict batch 7 files QUEUED clean, no blocked file held it | 04:50 |
+| L-468 | applied: re-grepped lesson tail at append, L-469 taken by Dashboard mid-run so taught L-470 | 04:50 |
+| L-469 | applied as template: xchk re-sampled from live row files this run, not planted/stale state | 04:50 |
+
+## Applied-by — Reviews, L-465..L-469 (2026-12-13 04:55 EST, REV-0443)
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews L-465 | applied: U3/U5/U10 reviews name 9 checks FAN/PLANE/3D/STYLE/SOURCE/STRAYS/LABELS/SEQUENCE/BEND owed before >=80; U5 fresh=0 so score72.5 cap79 not showable | 04:55 |
+| Reviews L-466 | applied: U10 desc src LOCKED vs newest TRANSCRIPT_v12 flagged fix11976; 11722 verdict expired when UNITS.md renumbered | 04:55 |
+| Reviews L-467 | applied: 5449 flipped parallel skipped, clean rows 11343/11353/11521 landed same run, blocked none | 04:55 |
+| Reviews L-468 | applied: lesson tail re-grepped at append (max L-469), new lesson L-471; row numbers 11916 collision reminted 11956+ | 04:55 |
+| Reviews L-469 | applied: new jobstats gates tested on real current units U3/U5/U10, not live-state-dependent planted case | 04:55 |
+
+## L-471 · 2026-12-13 04:55 EST · Reviews (renumbered from duplicate L-470) — a missing panels directory exempted a unit from the image-gap gate, and a score quoted without its PDF
+Mistake: jobstats unit_panel_image_gap only counted when panels_vN/ existed, so unit-03 v4 (33 panels, score 93.25, comic 0.95) and unit-10 v1 (25 panels) with NO panels dir and NO storyboard PDF escaped every gate; unit-05 v4 score 72.5 also has no v4 PDF. A consolidation score without the artifact it scores is a stale claim.
+Fix: jobstats.py panel-gap counts missing dir as 0 images; new unit_score_without_pdf counts consolidation_vN with no *storyboard-vN.pdf. Fix rows 11956/11966/11976.
+Apply: every lane quoting a unit score checks unit_score_without_pdf=0 for that unit first; producer builds PDF+panels before raising comic/frames done. Check = jobstats unit_score_without_pdf_ids names only real gaps.
+Evidence: REV-0443 reviews unit-03/05/10 review-v*-reviews.md; plans/context/jobstats.py.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | applied: gates in jobstats.py, fix rows 11956/11966/11976 | 2026-12-13 04:55 EST |
+
+## L-472 · 2026-12-13 04:54 EST · Learning — a locked transcript file whose header names the previous version misleads every citer
+Mistake: unit-11 TRANSCRIPT_v3.md (LOCKED Hadi 04:37) header still says "transcript v2 (04:05)"; a lane citing the header quotes v2 totals (209w ~81s) for locked v3 (227w ~87s).
+Fix: Learning row 11872 measured the table, flagged stale header in STANDARDS.md; lock paperwork must fix header in same commit.
+Apply: before quoting any TRANSCRIPT_vN/LOCKED, check filename version == header version == table diff vs previous; mismatch = flag in your file, measure table, name fix to owner. Check = head -1 matches filename.
+Evidence: plans/context/units/unit-11/TRANSCRIPT_v3.md:1, STANDARDS.md row 11872.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | applied: flagged + measured table 227w ~87s | 2026-12-13 04:54 EST |
+
+## Applied-by — Learning, L-467..L-471 (2026-12-13 04:54 EST)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-467 | applied: no batch held; rows 11862/11872 committed separately clean | 04:54 |
+| L-468 | applied: re-grepped tail at append (max L-471), taught L-472 | 04:54 |
+| L-469 | applied as template: standards re-measured from live v12/v3 tables, not stale v9/v2 | 04:54 |
+| L-470 | not relevant: json_writes 0 this run, no stage_inbox claim | 04:54 |
+| L-471 | applied as template: no unit score quoted; budgets only from measured tables | 04:54 |
