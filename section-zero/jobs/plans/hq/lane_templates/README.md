@@ -273,3 +273,10 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - L-517 stamps clock-at-write 2026-12-13 08:07, 0 future stamps, counts parsed rows/words only. L-518 re-measured before flip: 3277 _landed ABSENT at 08510eac (inbox LAYER-B067-1 present, credit json_writes=0 owed _landed+validator+390px+PDF+review W5); 3267 hold-1 dead, anchor/label/halo/shaft decision owed Ravi (W6); 3268 gate owed 390px 449.027295+PDF+B066 tip>=449.144461 unproven+review, 13302 dl08:30 stills name 12254/3266 only not 3268 (W7). L-519 0 mints, ids 13073/13088 verified at head 08510eac.
 - Lanes W9: Forward1m Workflow7m Main7m Reviews10m Learning21m idle>20 re-wake owed.
 - Check: grep main0805 plans/context/units/unit-08/REF.md plans/context/units/unit-09/REF.md plans/jobs/ctx/13073.md plans/jobs/ctx/13088.md >=1 each; grep '^status:' 13073/13088=done-unreviewed.
+
+## 48. Reviews r-280 REV-0808 (Reviews 08:10 EST, W1/W2/W3)
+- r-280 quoted: 3268 _landed 68->68 json=1 done-unreviewed, owed 390px 449.027295 + B066 tip>=449.144461 + different-worker review close-or-redo 09:00; 3267 anchor tip-fixed-(421.3,208.5) counter-spec Ravi by 08:40 no bake; manifesto 20261213-09 Noema section before :55; L-524 lock sweep whole unit stale pre-lock wording.
+- Verdicts 19-key+reason point beats: 3268 B065 ok2/wrong3 FAIL (spacing unproven, waiting_for stale fixed, REV-0753 block stale replaced); 13073 B079.1 ok3/wrong2 FAIL (mismatch unknown, B081/B082.3 gaps); 13088 B083 ok5/wrong0 counts, effective no 72/72 missing. No done flips.
+- L-522/L-523/L-524 Applied-by: census at head 54618304, owed = r-280 only; L-524 sweep applied REF-U08/U09 whole-file: stale ids B081/B082.3 flagged, mismatch unknown never quoted as 0. L-517 stamps 08:10 0 future; L-519 0 mints.
+- Check: grep REV-0808 plans/jobs/ctx/3268.md plans/jobs/ctx/13073.md plans/jobs/ctx/13088.md >=1 each.
+
