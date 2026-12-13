@@ -18,3 +18,6 @@ CLAIMS see worker verdict below (unique claims, duplicates, producer-report stat
 ## Verdict
 - Flip: NO (stay pending-redo, do not flip to done-unreviewed yet).
 - Exact fix: move governing L95-101 (7 rows) under canonical `## CLOCK` L15 (replace/keep L16), delete or tombstone duplicate blocks L72-91, retarget cites B097a.md:19/64/65/69 -> B097.1.md:20/65/66/70, add CLOCK.md:165 to L97, note 36-vs-37 syl; then gaps: cite L101 ASSET-closed stamp as close_line (not CLK-closed) and flip done-unreviewed. json_writes=0.
+
+## FWD-0933 09:35 EST row1975 done-unreviewed
+Objective met: 7 CLOCK rows B097.1.md:23-29, GAPS :174, tombstone :85, arithmetic exact (W1 ok5/wrong0). Flipped claimed->done-unreviewed answering r-287/t-066; fm stale governing plan_ready=no, beat_fm regen + different-worker re-review owed dl10:00. gaps_closed=0 json_writes=0 plan_ready=no.

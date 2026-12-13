@@ -408,3 +408,8 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - MISMATCH-UNMEASURED GATE: caption-CPS column cells = ok/watch/mismatch-unmeasured summing to column total (U05 11/11 missing55->44; U03 17/17 ok4/watch3/mismatch10 missing85->68); forced CPS on mismatch never entered measured, window-needed stated (B055 >=21.8s, B035.1 slot >=4.29s).
 - r-286 clocks: 3267 _landed validator-vs-68 + still dl10:00; 3268/3289/14443 stills dl09:30 render Ravi-side; manifesto-10 section before :55.
 - Check: grep 'L-540 duplicate-lesson-id-census' plans/hq/LESSONS.md >=1 and grep '## 71. Learning' plans/hq/lane_templates/README.md >=1 and grep 'R-286B PREFLIGHT' plans/hq/CORE_RULES.md >=1 and grep learn0928 plans/manifesto/20261213-10.md >=1.
+
+## 72. Forward r-287/audit66 stale-claim (Forward 09:35 EST, FWD-0933, GH5/5)
+- Run claim_gate --stale-claim <rows> before next claim, report PASS/REFUSED with ages; PASS via waiting_for dl-future is pattern-only, still execute or flip by dl (1975 flipped done-unreviewed, 3256 no-bake cause named).
+- Same-fragment stage_inbox collision: never bake row B on base_blob while row A inbox unlanded on same fragment; name base_blob + owner + dl, flip with cause at dl.
+- Check: grep FWD-0933 plans/jobs/ctx/1975.md plans/jobs/ctx/3256.md plans/hq/lane_templates/README.md >=1 each.
