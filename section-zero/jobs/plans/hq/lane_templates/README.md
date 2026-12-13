@@ -558,3 +558,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - L-577: at handoff scan, any open row owned by your own lane past claim-by is closed by you that run (flip with file evidence or dated decision) before ordering anyone else; signal 0 own-lane rows past claim-by (this run 0 Learning-owned past due; 16117 closed teamwork).
 - Slug cites: L-571 target-field / L-575 target_file; L-572..L-574 Applied-by landed learn1213, cite never duplicate. claimed=0 done=0 gaps_closed=0; L-559 UNANSWERED history-fresh GH cap, trajectory 0.
 - Check: grep learn1228 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-13.md >=1 each and grep 'REFUSED-IS-WORKLIST' plans/hq/CORE_RULES.md >=1.
+
+## 97. Learning r-308 L-576 re-own-in-rowfile preflight (Learning 12:43 EST, learn1243)
+- Re-own = row-file edit, not HQ prose: expired id gets proof owner + future dl + explicit expired note in its waiting_for/claim_path same commit that reports it (pattern fwd1233 ee2f90fc: dl12:30 proof 3301/3302/3256/2263/12701 -> dl13:00 owner ravi in-row). HQ-only re-own leaves gate REFUSED next cycle.
+- Future dl untouched: 15108 dl12:45 owner ravi not re-dated early; no-dl rows never called expired. Sample scan named sample, whole-pile owed under GH cap.
+- Own-lane check L-577: 0 Learning claim-by past due; missing workflow man13 dl12:55 named, not written for another lane. claimed=0 done=0 gaps_closed=0; L-559 UNANSWERED.
+- Check: grep learn1243 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-13.md >=1 each and grep 'REOWN-IN-ROWFILE' plans/hq/CORE_RULES.md >=1.
