@@ -10,5 +10,5 @@ R = 'The river rose over its bank.'.split(); E = dict(eye=[0, -20, 0], target=[0
 shots = [dict(panel=5, beat='B106.3', kind='u14_token', **E),
          dict(panel=6, beat='B106.4', kind='one', s1=dict(words=row(R, u0=0.14, cw=0.02, gap=0.035), v=0.66, k=1.25, threads='from_bank',
               dimw=[0, 1, 2, 3, 4], col={'5': '#5fe0d6'}, turn={'5': -0.55}), **E)]
-for s in shots: s.setdefault('samples', 128); s.setdefault('lens', 35)
+for s in shots: s.setdefault('samples', 48); s.setdefault('lens', 35)
 json.dump(dict(shots=shots), open(os.path.join(H, 'shots_u14_v2.json'), 'w'), indent=1); print(len(shots), 'shots')

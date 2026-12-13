@@ -293,6 +293,70 @@
    "area": 0.12
   },
   {
+   "panel": 9,
+   "beat": "B100.4",
+   "img": "p09.jpg",
+   "visual": "new",
+   "balloons": [
+    "And they don't look back just once.",
+    "Again and again, each word looks back, and its meaning gets deeper."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank.",
+    "water"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.043,
+     0.418,
+     0.153
+    ],
+    [
+     0.457,
+     0.043,
+     0.89,
+     0.216
+    ]
+   ],
+   "area": 0.118
+  },
+  {
+   "panel": 10,
+   "beat": "B101",
+   "img": "p10.jpg",
+   "visual": "new",
+   "balloons": [
+    "This looking back is called attention.",
+    "Google's 2017 paper put it right in the title: Attention Is All You Need."
+   ],
+   "tags": [
+    "ATTENTION",
+    "Attention Is All You Need",
+    "3.2 Quadrillion Tokens"
+   ],
+   "balloon_boxes": [
+    [
+     0.48,
+     0.043,
+     0.898,
+     0.153
+    ],
+    [
+     0.645,
+     0.21,
+     0.969,
+     0.445
+    ]
+   ],
+   "area": 0.122
+  },
+  {
    "panel": 17,
    "beat": "B102.3",
    "img": "p17.jpg",

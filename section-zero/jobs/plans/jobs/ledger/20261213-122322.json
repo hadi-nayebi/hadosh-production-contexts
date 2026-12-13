@@ -1,0 +1,206 @@
+[
+ {
+  "job_id": "GAPCLOSE-1143",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/16851.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797182115.7941244
+ },
+ {
+  "job_id": "STD-B095-2-1",
+  "author": "ravi",
+  "files": [
+   "context/B095.2.md",
+   "hq/HQ.json",
+   "jobs/ctx/17131.md"
+  ],
+  "lines_added": 86,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B095.2.md": [
+    2565,
+    10167
+   ]
+  },
+  "steps": [
+   "?/done: STD-B095-2-1 B095.2 STANDARDS TARGETS 15 bullets CPS21.6 breach card hold >=4.24s"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "Learning 1213 HQ report",
+  "enqueued_at": 1797182218.1169508
+ },
+ {
+  "job_id": "STD-B095-1-1",
+  "author": "ravi",
+  "files": [
+   "context/B095.1.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/17131.md",
+   "jobs/ctx/17132.md",
+   "knowledge/BREACHES.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 127,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B095.1.md": [
+    2603,
+    10805
+   ]
+  },
+  "steps": [
+   "?/done: STD B095.1 standards targets 15 bullets row 17132"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "Learning 1213 reviews B095.1/B095.2 ok5/wrong0 x2, lessons L-571..577, uptake",
+  "enqueued_at": 1797182271.3932688
+ },
+ {
+  "job_id": "REV-1213-CTX",
+  "author": "ravi",
+  "files": [
+   "context/reports/REV-1213-CTX.md",
+   "jobs/ctx/11021.md",
+   "jobs/ctx/11742.md",
+   "jobs/ctx/14443.md",
+   "jobs/ctx/17171.md",
+   "jobs/ctx/3277.md",
+   "jobs/ctx/9221.md"
+  ],
+  "lines_added": 75,
+  "lines_removed": 40,
+  "beat_bytes": {
+   "REV-1213-CTX.md": [
+    0,
+    1230
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review 5 done-unreviewed eff-no proof-holds 9221/3277/11021/11742/14443 dl12:00 re-owned dl12:30",
+  "enqueued_at": 1797182320.9293184
+ },
+ {
+  "job_id": "UNIT-SW-U01",
+  "author": "ravi",
+  "files": [
+   "context/reports/UNIT-SW-U01.md",
+   "context/units/unit-01/STRENGTHS_WEAKNESSES.md",
+   "jobs/ctx/8934.md"
+  ],
+  "lines_added": 203,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "UNIT-SW-U01.md": [
+    0,
+    997
+   ],
+   "STRENGTHS_WEAKNESSES.md": [
+    0,
+    12038
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 1 strengths/weaknesses from approved v9: 6 strengths, 6 weaknesses with screen time+evidence+ARC, ALT 8434/8444/8454 mapping",
+  "enqueued_at": 1797182360.5177135
+ },
+ {
+  "job_id": "FIX-9414-HEADER-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-9414-HEADER-R.md",
+   "jobs/ctx/9414.md",
+   "jobs/ctx/9808.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "FIX-9414-HEADER-R.md": [
+    0,
+    1441
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 9808 done-unreviewed: 9414 header status done verdict PASS wrong 0/5 matching tail, PENDING grep=0, legacy cites canonicalized + target_file added, citegate exit 0, report written, gaps_closed=0",
+  "enqueued_at": 1797182389.5079396
+ },
+ {
+  "job_id": "SYNC-MERGE-1222",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12701.md",
+   "jobs/ctx/15108.md",
+   "jobs/ctx/15753.md",
+   "jobs/ctx/15754.md",
+   "jobs/ctx/16117.md",
+   "jobs/ctx/16811.md",
+   "jobs/ctx/16891.md",
+   "jobs/ctx/3256.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 22,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1223",
+  "author": "ravi",
+  "files": [
+   "context/B094.6.md",
+   "context/B094.7.md",
+   "context/B096.md",
+   "context/B097a.md",
+   "context/units/unit-12/panels_v2.json",
+   "context/units/unit-14/PROMPTS.md",
+   "context/units/unit-14/v2work/gen_shots_u14_v2.py",
+   "context/units/unit-14/v2work/shots_u14_v2.json",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 87,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B094.6.md": [
+    89461,
+    89461
+   ],
+   "B094.7.md": [
+    51956,
+    51956
+   ],
+   "B096.md": [
+    59086,
+    59086
+   ],
+   "B097a.md": [
+    367,
+    458
+   ],
+   "PROMPTS.md": [
+    14777,
+    14909
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

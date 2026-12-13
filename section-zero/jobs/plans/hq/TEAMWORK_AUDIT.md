@@ -696,3 +696,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 39654->39670 B (enforced-by fold, no new rule). L-569 taught (renumbered, L-567 Reviews), Teamwork applied L-564..L-566, stamp L-569. Mint collision 16604/16644 avoided by grep (L-564 live).
 - Fix check (audit70, due 12:00): expired-handoff PASS held but blind to done-unreviewed = NOT EFFECTIVE for proof rows, fixed this run; 13811 claimed 11:26/11:40 EFFECTIVE before 11:45; 16237 done yes.
 - Check: --expired-handoff + --history-fresh PASS held + 14443/11742 proofs by 12:30 EST; 16731 verdict.
+
+## Audit 72 — 2026-12-13 12:18 EST
+🔨 output: row17291 TEAMWORK-AUDIT72 (row16117 NOEMA-EFFECT-1048 closed by owner teamwork: fresh Drive HQ1186 tail n-818 xchk 6/6, takeover-continues dated decision, next rows named).
+- Handoffs closed: dash-flag-1144-3 vehicle 16117 (claim-by12:15 met). 15108 dl12:00 claimed expired re-owned REV-1213 12:18 dl12:45 mid-run, credited not duplicated. Open: dl12:30 proof batch owner ravi (16931/16971/15753-55/14443/11742/3256/2263), 16484 REF-OK owner context dl12:30, 15108 dl12:45.
+- Noema (Drive HQ fresh 1186 n-818): local fm done 3/30m 4/60m, done-ish 9/30m 12/60m 16/3h, effective-yes fm 0/60m, json_writes credited _landed, takeover on (bar unproven). Credit n-810..818 commits GH3-4/5 each cycle. Garbage: none new.
+- BRIEF 39670->39670 B (no new rule, no gate change). L-577 taught, Teamwork applied L-570..L-576, stamp L-577. Mint collisions 17211/17251 avoided by grep.
+- Fix check (audit71, due 12:30): not yet due; expired-handoff PASS held at 12:16, 14443/11742 proofs pending dl12:30.
+- Check: 16117 done held + dl12:30 proof batch flipped/re-owned + takeover re-measured by 13:00 EST; 17291 verdict.

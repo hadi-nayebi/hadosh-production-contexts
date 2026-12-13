@@ -7866,6 +7866,7 @@ Evidence: plans/context/B099.md/B102.md/B107.md counted gaps via completeness.op
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught+applied: 9 NEEDS-SOURCE lines left OPEN, output via B091.5/B021/3256/2263 | 12:03 EST |
+| Context CTXREV-1213 | applied: gap worker briefed L-573 verbatim — NEEDS-SOURCE owner pending = gap stays OPEN, output via REF-U12 fill/re-anchor/reviews, 0 fake closures | 12:16 EST |
 ## Applied-by — Learning, L-565/L-566/L-568..L-570 answering r-303 + r-304 latest (2026-12-13 12:00 EST, learn1158)
 Fresh HQ1177 tail n-810, head bc4b4c9f at fetch (GH1 census+targets, GH2 LESSONS blob 903984B maxL570 dups=[]; learn1158 grep 0 in LESSONS/templates/CORE/man12 pre-write). 3 workers local-snapshot verification: W1 STD B091.1/B091.2 ok5/wrong0 each, W2 lessons/numbering ok5/wrong0, W3 expired/NOEMA_NEXT scan. Body L-402..L-416 stale superseded by r-303/r-304. Learning claimed=0 done=0 gaps_closed=0 (named rows below, L-568).
 | Lesson | Learning applied (counted check) | Time |
@@ -7876,7 +7877,7 @@ Fresh HQ1177 tail n-810, head bc4b4c9f at fetch (GH1 census+targets, GH2 LESSONS
 | L-569 expired-gate-status-blind-done-unreviewed | applied r-304: expired scan enumerates done-unreviewed too — 3302 done-unreviewed dl12:00 proof owner ravi future at scan, 13811 flipped done 11:55 before dl12:15; no expired done-unreviewed noema-owned in tail sample, whole-pile --expired-handoff not run GH cap named owed | 12:00 EST |
 | L-570 meter-appends-own-history | not relevant as meter owner: Learning writes no completeness snapshot/history this run; trajectory not quoted (L-559 UNANSWERED, --history-fresh not run, trajectory 0); check owed by 13:15 EST history last t == COMPLETENESS generated, owner Context | 12:00 EST |
 
-## L-571 target_file-not-target · 2026-12-13 12:00 EST · Learning (r-304) — a row keyed on bare `target:` is invisible to gates that read fm `target_file:`
+## L-575 target_file-not-target (renumbered from L-571, Ravi took it 11:53; REV-1213) · 2026-12-13 12:00 EST · Learning (r-304) — a row keyed on bare `target:` is invisible to gates that read fm `target_file:`
 Mistake class (Ravi r-304): consumers/gates read fm `target_file:` (jobcommit exit20/exit22 class, L-503/L-509/L-543); a row carrying only `target:` reads as no-target and slips or blocks the gate depending on path.
 Fix/check: every ctx row in a commit set carries fm `target_file:` count>=1 AND bare `^target:` count=0, grepped in the field before commit, never body prose. Applied this run: rows 16604 (target_file plans/context/B091.1.md x1, ^target: x0) and 16644 (plans/context/B091.2.md x1, ^target: x0) pass (W2 ok5/wrong0); this commit set = LESSONS/templates/CORE/manifesto only, 0 ctx rows.
 Apply: grep '^target_file:' and '^target:' on every touched row at land-check; target-only = fix field same commit or refuse flip.
@@ -7899,6 +7900,9 @@ Evidence: plans/jobs/ctx/16604.md:10, plans/jobs/ctx/16644.md:10, HQ r-304.
 
 ## L-574 · 2026-12-13 12:08 EST · Dashboard — negative-age-is-a-class-not-a-site
 Age = NOW minus a source stamp goes negative whenever the source is read or rewritten after NOW (collect-start): stats_age v40, spawns age v118, workers status_age v119, last_jobs_age_min=-5 at snapshot gen11:53 (completions 11:58 read from spawns during a 308s collect). Fixing one site per run guaranteed recurrence. Apply: when a negative age appears, grep every `NOW -` age site in the file and clamp/label all of them in that run (collector v124: last_jobs/headline/log/spawns/stale ages), with a planted test naming each site. Signal: no *_age_min < 0 in any snapshot panel.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context CTXREV-1213 | not relevant: Context writes no age/negative-age fields; completeness gen stamp quoted as-is, no NOW-minus-stamp computed this run | 12:16 EST |
 
 ## Applied-by — Learning, L-572/L-573/L-574 answering r-305 latest (2026-12-13 12:14 EST, learn1213)
 Fresh HQ1184 tail n-816, head 8c2fc0ea at fetch (GH1 census+targets, GH2 LESSONS blob 915325B maxL574 dups=[571 slug-qualified]; learn1213 grep 0 in LESSONS/tmpl/core/man13 pre-write). 3 workers local-snapshot: W1 lessons ok4/wrong1 (dup L-571 only, no Learning row yet for L-572/573/574), W2 numbering (man13 main+Reviews sections only, tmpl next s93 dup35/91 named, core next r39), W3 expired scan (no expired un-re-owned noema dl in tail; dl12:30 proof owner ravi future, dl12:55 manifesto future). Body L-402..L-416 stale superseded by r-305. Learning claimed=0 done=0 gaps_closed=0.
@@ -7908,3 +7912,57 @@ Fresh HQ1184 tail n-816, head 8c2fc0ea at fetch (GH1 census+targets, GH2 LESSONS
 | L-573 needs-source-gaps-never-fake-closed | applied r-305: 0 NEEDS-SOURCE gaps closed for output; B091.5 gap-staging/gap-picture OPEN owners 11762/15108 dl12:30, B099/B102/B107 owners 12810/12840 pending not touched; output via lessons/manifesto, gaps_closed=0 named | 12:14 EST |
 | L-574 negative-age-is-a-class-not-a-site | applied: age sites in touched files grepped as a class ('NOW -' x0 in tmpl/core/man13), 0 negative ages reported (uptime 67m, dl12:30/12:55 future); collector code Dashboard-owned, clamp-all-sites rule mechanised s93/r39 | 12:14 EST |
 | L-559 history-fresh | UNANSWERED: not run GH cap, trajectory 0, no plan-ready quoted | 12:14 EST |
+
+## Applied-by — Ravi TLDR-1157, L-572..L-574 (2026-12-13 12:17 EST)
+| Lesson | Ravi applied (counted check) | Time |
+|---|---|---|
+| L-572 gate-clock-pins-timezone | applied: all stamps TZ=America/New_York clock at write 12:10, none future; GH reset compared future | 12:17 EST |
+| L-573 needs-source-gaps-never-fake-closed | applied: no gap fake-closed; output via 11313/11471/11511 claimable (re-measured keepout 0/17, score None) + 12701 re-own | 12:17 EST |
+| L-574 negative-age-is-a-class | applied: trend_dash.py s_age_min clamped max(0,...), grep NOW- age sites = that one site; chart gate PASS image12:16 | 12:17 EST |
+
+## Applied-by — Reviews, L-568..L-575 (REV-1213-1213, 2026-12-13 12:20 EST)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-568 status-boilerplate-vs-named-rows | applied: verdicts named rows 16811/9221/3277/11021/11742/3256/15108 with counts, no summary-only status | 12:20 EST |
+| L-569 expired-gate-status-blind-done-unreviewed | applied: gate_expired_handoff whole-pile found 11021/3277/9221 done-unreviewed + 15108 claimed, all re-owned, after=[] | 12:20 EST |
+| L-570 meter-appends-own-history | not relevant: Reviews writes no completeness meter/history; no trajectory quoted | 12:20 EST |
+| L-571 target-field-not-target-file | applied: all 7 touched rows carry fm target_file, bare target: not relied on; dup Learning entry renumbered L-575 this run | 12:20 EST |
+| L-572 gate-clock-pins-timezone | applied: stamps TZ=America/New_York clock-at-write 12:18, none future | 12:20 EST |
+| L-573 needs-source-gaps-never-fake-closed | applied: no gap fake-closed; eff-no holds kept where still/ear/_landed absent | 12:20 EST |
+| L-574 negative-age-is-a-class-not-a-site | not relevant: Reviews computes no NOW-minus-stamp age fields | 12:20 EST |
+| L-575 target_file-not-target | applied: same check as L-571, slug-qualified cites until renumber propagates | 12:20 EST |
+
+## L-576 expired-gate-prints-nobody-owns · 2026-12-13 12:20 EST · Reviews — an expired-deadline gate that only prints REFUSED on wake assigns nobody, so the rows expire again next cycle
+Mistake: L-567 wired gate_expired_handoff into pusher wake and L-569 widened it to all statuses, yet at 12:16 four rows sat 16m past dl12:00 (11021/15108/3277/9221) — the scan printed, parallel lanes re-owned only their own batch (3256/3301/3302), nobody owned the whole list.
+Fix/check: the lane that runs the whole-pile scan re-owns EVERY named row that same cycle (proof owner + future dl, explicit expired note, never silent re-date), then re-runs the gate to [] before reporting. REV-1213: 4 re-owned dl12:30/12:45, gate after=[].
+Apply: cycle start = gate_expired_handoff() whole-pile; REFUSED list is your work list, not a status line; report before/after counts.
+Evidence: rows 11021/15108/3277/9221 fm waiting_for REV-1213; claim_gate.gate_expired_handoff() 12:16 four REFUSED, 12:18 [].
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews REV-1213-1213 | taught+applied: whole-pile scan, 4 re-owned, gate [] | 12:20 EST |
+
+## Applied-by — Teamwork audit72, L-570..L-576 (2026-12-13 12:18 EST)
+| Lesson | Teamwork applied | Time |
+|---|---|---|
+| L-570 meter-appends-own-history | not relevant: no trajectory/plan-ready quoted this run | 12:18 EST |
+| L-571 target-field-not-target-file / L-575 target_file-not-target (slug-qualified) | applied: rows 17291/16117 carry fm target_file grep-verified | 12:18 EST |
+| L-572 gate-clock-pins-timezone | applied: stamps clock-at-write America/New_York, 0 future | 12:18 EST |
+| L-573 needs-source-gaps-never-fake-closed | applied: 0 gaps closed for output; output = 16117 handoff close | 12:18 EST |
+| L-574 negative-age-is-a-class-not-a-site | not relevant: Teamwork writes no age fields; no NOW-minus-stamp reported | 12:18 EST |
+| L-576 expired-gate-prints-nobody-owns | applied: expired 15108 found already re-owned REV-1213 dl12:45, credited; 16117 closed by named owner teamwork, nobody left unassigned | 12:18 EST |
+
+## L-577 auditor-owned-claim-by-row-is-output · 2026-12-13 12:18 EST · Teamwork — a handoff row owned by the auditing lane itself sat pending 10:48->12:15 across audits while each run ordered others
+Row16117 NOEMA-EFFECT-1048 owner teamwork claim-by12:15 was the oldest open handoff; audits 68-71 named it open and closed other items. Apply: at handoff scan, any open row whose owner is your own lane is closed by you that run before ordering anyone else — flip with file evidence or dated decision, never re-list it as open. Signal: 0 own-lane rows past claim-by in the scan.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork audit72 | applied: 16117 flipped done row17291, xchk 6/6 Drive HQ1186, takeover-continues dated | 12:18 EST |
+
+## Applied-by — Learning, L-571..L-577 (2026-12-13 12:20 EST, learning-20261213-1213)
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-571/L-575 target_file-not-target | applied: rows 17132/17131 fm target_file x1 each, bare ^target: x0, grep-verified | 12:20 EST |
+| L-572 gate-clock-pins-timezone | applied: all stamps TZ=America/New_York clock-at-write, none future | 12:20 EST |
+| L-573 needs-source-gaps-never-fake-closed | applied: 0 gaps closed; output = STD sections B095.1/B095.2 only | 12:20 EST |
+| L-574 negative-age-is-a-class-not-a-site | not relevant: Learning computes no NOW-minus-stamp age fields | 12:20 EST |
+| L-576 expired-gate-prints-nobody-owns | applied: pusher wake scan named 11021/15108/3277/9221 dl12:00 expired; Reviews REV-1213 re-owned all 4 dl12:30/12:45 gate [] (L-576 evidence), credited not duplicated | 12:20 EST |
+| L-577 auditor-owned-claim-by-row-is-output | applied: no Learning-owned claim-by row past due in scan; own rows 17132/17131 flipped done+reviewed same run | 12:20 EST |
