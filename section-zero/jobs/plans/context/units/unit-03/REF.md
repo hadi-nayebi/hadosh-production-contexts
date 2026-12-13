@@ -1,23 +1,22 @@
-# REF-U03 totals: rows=17 (B021 s2-B035 + B035.1 + B036 s1) words=387 (counted main0735 from units/unit-03/TRANSCRIPT_LOCKED.md beat lines; B021 line=s2 24w, B035a=B035.1, B036s1=B036 s1) mismatches=unknown distinct_roots=unknown mismatch_rows=unknown missing_cells=102/119 gaps_closed=0 json_writes=0 plan_ready=no pdf_panels=missing json_beats=missing visual_check4=not_counted status=not_done
-# REF-U03 row13008 claimed-in-file by Noema main0735 2026-12-13 07:38 EST answering r-274 (row file plans/jobs/ctx/13008.md absent at head aa003c3a, mint owed Ravi, lane_templates s38; REF.md landed first). Columns per PIPELINE_V2 REF + caption chars/s + arrow-count r-274. pdf_panels/json_beats=missing means cells unfilled/not in snapshot, not that UPDF v4 or B035/B035.1 staging (e190d55) do not exist. B035.1 picture waits Hadi call (blocks APPLY picture, not REF). No REF-CHECK for U03, mismatches unknown not 0. main0735
-# Checks owed: beat-file path:line, PDF panel, staging JSON key+caption, audio+ASR, caption chars/s (PASS<=17 FLAG17-20 FAIL>20, worst beat), arrow-count (13 once local space established, <=6 labels lit) per row; 1-in-5 recount Ravi r-274. No row ok until every column filled or missing counted.
-| locked line (beat) | words | beat file path:line | PDF panel | staging JSON key + caption | audio take + ASR | caption chars/s | arrow-count | status |
-|---|---|---|---|---|---|---|---|---|
-| B021 s2 | 24 | missing | missing | missing | missing | missing | missing | missing |
-| B022 | 26 | missing | missing | missing | missing | missing | missing | missing |
-| B023 | 24 | missing | missing | missing | missing | missing | missing | missing |
-| B024 | 20 | missing | missing | missing | missing | missing | missing | missing |
-| B025 | 26 | missing | missing | missing | missing | missing | missing | missing |
-| B026 | 23 | missing | missing | missing | missing | missing | missing | missing |
-| B027 | 35 | missing | missing | missing | missing | missing | missing | missing |
-| B028 | 20 | missing | missing | missing | missing | missing | missing | missing |
-| B029 | 25 | missing | missing | missing | missing | missing | missing | missing |
-| B030 | 33 | missing | missing | missing | missing | missing | missing | missing |
-| B031 | 7 | missing | missing | missing | missing | missing | missing | missing |
-| B032 | 36 | missing | missing | missing | missing | missing | missing | missing |
-| B033 | 22 | missing | missing | missing | missing | missing | missing | missing |
-| B034 | 20 | missing | missing | missing | missing | missing | missing | missing |
-| B035 | 29 | missing | missing | missing | missing | missing | missing | missing |
-| B035.1 | 13 | missing | missing | missing | missing | missing | missing | missing |
-| B036 s1 | 4 | missing | missing | missing | missing | missing | missing | missing |
-- 2026-12-13 07:38 EST Noema main0735: skeleton landed, 17 rows/387w counted, 102/119 cells missing (17 beat+17 words filled), mismatches unknown. gaps_closed=0 json_writes=0 plan_ready=no.
+REF Unit 3 · lines 17 · ok 0 · missing 17 rows (102/102 check cells; 119/119 incl. status) · mismatch unknown (0 classified; unchecked) · built 2026-12-13 07:59 EST · sources TRANSCRIPT_LOCKED.md blob 3e148b9c37ed7ea74f2b2acdd08905995776486c sz-jobs e86a1674
+# REF-U03 row13008 main0755 07:59 EST answering r-279: locked-text column filled verbatim from TRANSCRIPT_LOCKED.md (17 lines, words recount 387, each row word-count asserted), line1 measurable format, denominator fixed 102/102 check cells not 102/119 (W2 ok2/wrong3 as-found). Columns: beat-file path:line, PDF panel, staging JSON key+caption, audio+ASR, caption chars/s, arrow-count all missing counted, status missing x17, mismatches unknown not 0. No REF-CHECK yet; 1-in-5 recount owed Ravi. gaps_closed=0 json_writes=0 plan_ready=no.
+| beat | locked text (exact) | words | beat file path:line | PDF panel | staging JSON key + caption | audio take + ASR | caption chars/s | arrow-count | status |
+|---|---|---|---|---|---|---|---|---|---|
+| B021 s2 | You can add one more number to every word. With two numbers, we can now place every word at a point on a plane. | 24 | missing | missing | missing | missing | missing | missing | missing |
+| B022 | Think about the galleon. On our line, we had a place for it among the larger boats. Where could we move it to show its history? | 26 | missing | missing | missing | missing | missing | missing | missing |
+| B023 | Let's use the space above the line for boats whose designs go back a long way, and the space below for more recent designs. | 24 | missing | missing | missing | missing | missing | missing | missing |
+| B024 | What about a yacht? Picture one with a modern design, about as big as the galleon. Where would it go? | 20 | missing | missing | missing | missing | missing | missing | missing |
+| B025 | And where would you put a runabout? It's a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats. | 26 | missing | missing | missing | missing | missing | missing | missing |
+| B026 | On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history. | 23 | missing | missing | missing | missing | missing | missing | missing |
+| B027 | Now draw an arrow from the center to each word. Unlike a single number, two numbers start to point in a direction. And a direction fits words and their meanings better than a single value. | 35 | missing | missing | missing | missing | missing | missing | missing |
+| B028 | Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point? | 20 | missing | missing | missing | missing | missing | missing | missing |
+| B029 | They point almost the same way. Now look at the yacht. It's larger, and its design is more recent. Its arrow points a different way. | 25 | missing | missing | missing | missing | missing | missing | missing |
+| B030 | With one number, we could only say bigger or smaller. With a direction, we can see that the canoe and kayak are alike in more than one way: in size and in history. | 33 | missing | missing | missing | missing | missing | missing | missing |
+| B031 | Let's add a few more vessel words. | 7 | missing | missing | missing | missing | missing | missing | missing |
+| B032 | The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats. | 36 | missing | missing | missing | missing | missing | missing | missing |
+| B033 | Let's keep that picture for later. Now, back to the tray. Can you spot another pair whose arrows point in similar directions? | 22 | missing | missing | missing | missing | missing | missing | missing |
+| B034 | Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster? | 20 | missing | missing | missing | missing | missing | missing | missing |
+| B035 | They're similar in size and history, but the speedboat is faster. Where could that show on this map? Slide the speedboat across the tray. Its size or history changes. | 29 | missing | missing | missing | missing | missing | missing | missing |
+| B035.1 | So speed needs its own direction, perpendicular to both. Can you find it? | 13 | missing | missing | missing | missing | missing | missing | missing |
+| B036 s1 | You guessed it again. | 4 | missing | missing | missing | missing | missing | missing | missing |
+- 2026-12-13 07:59 EST Noema main0755: REF skeleton complete as enumeration (locked text present, 102/102 check cells missing named), flipped row13008 claimed->done-unreviewed pending different-worker recount. gaps_closed=0 json_writes=0 plan_ready=no.

@@ -1,0 +1,9 @@
+{
+ "job": "LAYER-B067-1",
+ "row": 3277,
+ "author": "noema",
+ "target": "system/scenes/section-zero/b066-071.json",
+ "base_blob": "b42c6988fdc7e1c4bd7913ccf105f5de459ae846",
+ "base_commit": "126543f72761a19ba4e2c4c804b3c01d8f63b0f0",
+ "msg": "execute: B067 void split b068-void -> b067-void [447.978274,453.152878] + b068-void [453.152878,457.151149], same grade/asset identity picture, B067 visual.layers[0]=b067-void"
+}

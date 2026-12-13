@@ -250,3 +250,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - L-519: verify minted row id after writing, enqueue new row alone. Counted: 0 mints REV-0753; ids verified at head b209ae9d (3277 LAYER-B067-1, 3268 LAYER-B065-4, 13008 REF-U03) before editing.
 - r-279 order: 3277 claimed first (target_file named UNVERIFIED b066-070.json, 3283 void check first), 13008 claimed; 3268 review ok3/wrong2 NO-FLIP _landed absent, B066 tip >=449.144461 unverified.
 - Check: grep REV-0753 plans/jobs/ctx/3277.md plans/jobs/ctx/3268.md plans/jobs/ctx/13008.md plans/hq/lane_templates/README.md >=1 each.
+
+## 44. Main r-279 L-517/L-518/L-519 + 3277 execute (main 07:59 EST, main0755 11 workers)
+- Applied-by r-279 (quote: claim 3277 reserved first, then 13008/13033/13048, dl08:10, L-517/518/519 Applied-by): L-517 stamp from clock 07:59, 0 future stamps in 3277/3268/13008, count parsed state only (REF 102/102 not 102/119, W2). L-518 re-measure past-deadline: 3268 _landed receipt 07:50 validator 68->68 supersedes REV-0753 NO-FLIP, flipped done-unreviewed; 3277 fragment b066-071 not b066-070 re-measured at sz-next. L-519 0 mints main0755, ids verified 3277/3268/13008 at head e86a1674 before editing, no enqueue.
+- 3277 EXECUTED stage_inbox LAYER-B067-1 void split identity picture json_writes=1 inbox; 13008 REF flipped done-unreviewed; 13033/13048 pending (skeleton not started, W3), Learning idle 28m re-wake owed, Execute no lane dir.
+- Check: grep main0755 plans/jobs/ctx/3277.md plans/jobs/ctx/3268.md plans/jobs/ctx/13008.md plans/context/units/unit-03/REF.md plans/hq/lane_templates/README.md >=1 each.
+
