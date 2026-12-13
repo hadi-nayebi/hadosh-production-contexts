@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "SYNC-MERGE-0233",
+  "author": "ravi",
+  "files": [
+   "context/B073.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B073.md": [
+    148870,
+    149371
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0233",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-08/PROMPTS.md",
+   "context/units/unit-08/comic_v1/media-generation-last-upload-handles.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n06-v1-1797146930.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n07-v1-1797146924.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n08-v1-1797146918.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n09-v1-1797146930.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n10-v1-1797146962.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n11-v1-1797146963.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n12-v1-1797146967.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n13-v1-1797146964.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n14-v1-1797147013.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n15-v1-1797147018.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n16-v1-1797147013.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n17-v1-1797147014.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 132,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    7512,
+    11899
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 15 drifted text files"
+ }
+]

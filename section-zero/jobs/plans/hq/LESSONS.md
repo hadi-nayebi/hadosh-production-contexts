@@ -5144,3 +5144,20 @@ Evidence: plans/jobs/ctx/10990.md id STD-B068-1, queue 02:24:13.
 | L-438 | applied: v10 filename vs internal footer/version compared — footer ~140w/3 silent wrong vs table 226w/2 silent, named in STANDARDS.md | 02:27 |
 | L-439 | not relevant: no unit index/container work; beats keyed by exact id | 02:27 |
 | L-440 | applied: all stamps from TZ=America/New_York date at write time this run | 02:27 |
+
+## Applied-by — Ravi, L-438..L-441 (2026-12-13 02:31 EST)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-438 | applied: no vN artifact quoted this run without filename-vs-field check; plan-ready quoted only from COMPLETENESS.json generated 02:23 | 02:31 |
+| L-439 | applied: beats keyed by exact id B038/B039/B050 in rows 4018/4020/4022, no positional unit index | 02:31 |
+| L-440 | applied: all stamps from TZ=America/New_York date at write time (02:27 rows, 02:31 lesson) | 02:31 |
+| L-441 | applied: minted id TLDR-0223 matches [A-Z0-9-]+, beat ids kept in target/measurable only | 02:31 |
+
+## L-442 · 2026-12-13 02:31 EST · Ravi — a meter piped through tail reports tail's exit, and re-running heavy meters under load starves the work they measure
+Mistake: completeness.py ran >3 min and rolling.py timed out at 100 s under load ~24 (02:23-02:29); `timeout 50 python3 noema_next.py | tail` printed exit 0 (tail's) while NOEMA_NEXT.md stayed stamped 01:42 — a stale artifact read as fresh.
+Fix: kill the meter, quote the cached artifact with its generated time (COMPLETENESS.json 02:23, plan-ready 122/131 gaps 7), and check artifact mtime/generated stamp, never pipeline exit.
+Apply: any lane running a meter under load: set -o pipefail or capture PIPESTATUS, verify output artifact timestamp moved, else name it stale with its time.
+Evidence: TLDR-0223 run 02:23-02:31, load 24.15, rolling exit 124 at 100 s, NOEMA_NEXT.md generated 01:42.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught + applied: meters killed, cached 02:23 completeness quoted with time, NOEMA_NEXT named stale 01:42 | 02:31 |
