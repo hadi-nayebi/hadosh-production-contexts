@@ -1,0 +1,30 @@
+[
+ [
+  "Boundary",
+  "Opens after Unit 11 (B098.2 'Later in this series, we'll see how far that steering can go.') with B099 'Language is tricky…'; ends B102.3 '…how every word before it shapes the meaning.' (~1.5 s boundary hold) -> Unit 13 B103 'Take the river again.' (locked 06:27)."
+ ],
+ [
+  "Lock",
+  "Hadi 2026-12-13 06:58 EST: 'twelve and fourteens are good so let's lock all of our transcripts now…'; units without visuals may still be adjusted in the visual pass. TRANSCRIPT_LOCKED.md = v6."
+ ],
+ [
+  "Beat ids",
+  "Reconciled at lock (UNIT12-LOCK row 12800; BEAT_IDS.md letters = versions): B101.0a -> B101.1, v6 B101.1 -> B101.2; B101.0a.md is a MOVED tombstone; beatids.canon('B101.0a') == 'B101.1' (alias parser fixed). 16 beats: B099, B099.1–.3, B100, B100.1–.4, B101, B101.1, B101.2, B102, B102.1–.3."
+ ],
+ [
+  "Sources",
+  "units/unit-12/TRANSCRIPT_LOCKED.md (wording); STANDARDS.md (row 12741, clock/CPS caps); Unit 11 v1 context window look (unit-11/v1work/scene_u11_v1.py); Unit 9 language space (unit-09/desc_v1.json); Unit 4 tip-to-tail sums."
+ ],
+ [
+  "Clock",
+  "Estimated only (no audio): per beat = speech syl/5.1/0.75 (≤75% density) + 1.5 s boundary hold = 110.3 s; replaced by TX-U12-LOCK row 12810 takes."
+ ],
+ [
+  "Real-3D rules",
+  "Hadi 03:47: tubes + cones, no 2D fans, no planes/shaded areas, Unit 5 P10–P12 film style; no local space shown (13-arrow rule not triggered); same word -> same seeded arrow."
+ ],
+ [
+  "Rows",
+  "UNIT12-LOCK 12800, TX-U12-LOCK 12810, UPDF-MATCH-U12V1 12820; closes CTX-B101-RENUMBER 12780; PIPELINE v2 REF-U12 13118."
+ ]
+]

@@ -1,0 +1,84 @@
+[
+ {
+  "job_id": "REVIEW-12762",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13242.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "R18 review effective yes ok8 wrong0, 12762 done, ordering caveat resolved (12761 landed before 12762)",
+  "enqueued_at": 1797165614.749238
+ },
+ {
+  "job_id": "CONVERGE-0735-1213",
+  "author": "ravi",
+  "files": [
+   "context/B063.md",
+   "context/B065.md",
+   "context/reports/CONVERGE-0735-1213.md",
+   "jobs/ctx/13252.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B063.md": [
+    121326,
+    121995
+   ],
+   "B065.md": [
+    143892,
+    144932
+   ],
+   "CONVERGE-0735-1213.md": [
+    0,
+    894
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "merge REV-0708 n-703 + 12404 landed into B063/B065, lessons 509-516",
+  "enqueued_at": 1797165736.5285566
+ },
+ {
+  "job_id": "SYNC-MERGE-0743",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12765.md",
+   "jobs/ctx/3267.md",
+   "jobs/ctx/3268.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0743",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/build_pdf_u07.py",
+   "context/units/unit-12/appendix_v1.json",
+   "context/units/unit-12/consolidation_v1.json",
+   "context/units/unit-14/appendix_v1.json",
+   "context/units/unit-14/consolidation_v1.json",
+   "context/units/unit-14/panels_v1.json",
+   "context/units/unit-14/v1work/panels_u14.py"
+  ],
+  "lines_added": 275,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

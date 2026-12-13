@@ -58,7 +58,7 @@ for b, v in D['beats'].items():
     yy += 3
 pages.append(pg)
 # storyboard
-def occupancy(frame_path, iw, ih, thr=24, grow=40, free_below=None):   # v2: thr 34->24, grow 9->21 so balloons keep >=6 px from faint heads (P1 grazed an arrowhead, P9 touched the cluster)
+def occupancy(frame_path, iw, ih, thr=24, grow=41, free_below=None):   # v2: thr 34->24, grow 9->21 so balloons keep >=6 px from faint heads (P1 grazed an arrowhead, P9 touched the cluster)
     """content mask from OUR frame: sharp edges (tags, arrows, boats, tray rim, text) dilated; blurred still background = free."""
     import numpy as np
     from PIL import ImageFilter

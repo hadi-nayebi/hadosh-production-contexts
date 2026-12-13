@@ -1,0 +1,76 @@
+{
+ "eta_final_est": "after Hadi's visual review + TX-U14-LOCK row 12840 audio + Noema cross-check",
+ "cover_note": "v1 = first version. Visuals NOT reviewed by Hadi: capped at 79 until he reviews clear visuals (Hadi 03:47).",
+ "items": [
+  {
+   "label": "Locked transcript, every line, exact balloons",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "11 beats from TRANSCRIPT_LOCKED.md (Hadi 06:58); make_desc asserts each beat's balloons join to the locked text exactly."
+  },
+  {
+   "label": "Actual visual on every panel (NEW VISUAL)",
+   "weight": 25,
+   "done": 1.0,
+   "evidence": "13 panels; fresh-check verdicts decide via visual_gate (any OFF/unconfirmed caps at 79)."
+  },
+  {
+   "label": "Timed description (one clock)",
+   "weight": 10,
+   "done": 0.6,
+   "evidence": "Estimated: STANDARDS min beat = syl/5.1/0.75 + holds (66.5 s); no audio yet (TX-U14-LOCK row 12840)."
+  },
+  {
+   "label": "Fresh independent panel check",
+   "weight": 10,
+   "done": 0.0,
+   "evidence": "pending: different fresh worker, fresh_check_v1.md"
+  },
+  {
+   "label": "Strengths and weaknesses",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "STRENGTHS_WEAKNESSES.md"
+  },
+  {
+   "label": "Appendix: boundary, sources, standards, prompts",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "appendix_v1.json; PROMPTS.md; STANDARDS.md"
+  },
+  {
+   "label": "Audio in staging (Ravi TTS, ASR exact, pace)",
+   "weight": 10,
+   "done": 0.0,
+   "evidence": "TX-U14-LOCK row 12840 pending."
+  },
+  {
+   "label": "Noema cross-check (independent description)",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "not yet requested/landed."
+  },
+  {
+   "label": "Built in the film / checked against real renders",
+   "weight": 10,
+   "done": 0.0,
+   "evidence": "nothing in staging yet."
+  },
+  {
+   "label": "Hadi visual review",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "not shown; cap 79 until he reviews."
+  }
+ ],
+ "changes": [
+  "v1 = first version: 13 NEW VISUAL panels: 11 workshop comic panels (image edit of our Unit 1/2 player frames, Unit 1 recipe) + 2 Blender recalls (token space flash, one word with threads)."
+ ],
+ "left": [
+  "Hadi reviews the visuals (cap 79 until then).",
+  "TX-U14-LOCK row 12840: Ravi TTS (never the clone), ASR exact, pace 4.8-5.4, retime the clock.",
+  "Noema independent description + cross-check.",
+  "Build rows for the new visuals, check against real renders.",
+  "Workshop panels are image edits of our Unit 1/2 player frames: the build must remake them with real assets and real 3D tray arrows from one origin."
+ ]
+}

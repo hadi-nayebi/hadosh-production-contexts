@@ -36,10 +36,14 @@ for p in D['panels']:
         for i, (w, _) in enumerate(SH[6]['s1']['words']):
             k = 's1%d' % i
             if k in pj: label(img, w, pj[k][0], 1 - pj[k][1] - 0.01, 52); tags.append(w)
-    try:
+    if n == 6:   # sentence row sits in the top band: balloons go below the threads (labels stay readable)
+        bl, boxes = Lt.place(img, p['balloons'][:1], [], band=0.99, start_y=0.64)
+        y1 = boxes[0][3] / HH + 0.015; bl2, boxes2 = Lt.place(img, p['balloons'][1:], [], band=0.99, start_y=y1); bl, boxes = bl + bl2, boxes + boxes2
+    else:
+      try:
         probe = img.copy(); Lt.place(probe, p['balloons'], KEEP.get(n, []), band=BAND.get(n, 0.30))
         bl, boxes = Lt.place(img, p['balloons'], KEEP.get(n, []), band=BAND.get(n, 0.30))
-    except SystemExit:   # two long balloons: second one goes on its own row below the first (unit-02 v3 recipe)
+      except SystemExit:   # two long balloons: second one goes on its own row below the first (unit-02 v3 recipe)
         bl, boxes = Lt.place(img, p['balloons'][:1], KEEP.get(n, []), band=0.30)
         b0 = boxes[0]; y1 = b0[3] / HH + 0.015
         bl2, boxes2 = Lt.place(img, p['balloons'][1:], KEEP.get(n, []) + [(b0[0] / W, b0[1] / HH, b0[2] / W, b0[3] / HH)], band=y1 + 0.22, start_y=y1)

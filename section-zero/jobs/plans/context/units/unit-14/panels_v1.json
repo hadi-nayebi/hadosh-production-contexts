@@ -114,6 +114,70 @@
    ]
   },
   {
+   "panel": 5,
+   "beat": "B106.3",
+   "img": "p05.jpg",
+   "visual": "new",
+   "source": "v1work/render/p05.png",
+   "balloons": [
+    "until they could tell apart almost anything we say."
+   ],
+   "tags": [],
+   "balloon_boxes": [
+    [
+     0.03,
+     0.035,
+     0.59,
+     0.144
+    ]
+   ],
+   "area": 0.061,
+   "lettering": [
+    "B 50px, min 50px, keywords 0, words 9, box (0.03, 0.03, 0.59, 0.14), hand-switch 2/43",
+    "area 6%, keep-outs clear"
+   ]
+  },
+  {
+   "panel": 6,
+   "beat": "B106.4",
+   "img": "p06.jpg",
+   "visual": "new",
+   "source": "v1work/render/p06.png",
+   "balloons": [
+    "So a language model doesn't give a word one number.",
+    "It gives it a direction, and lets the words before it adjust that direction."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank."
+   ],
+   "balloon_boxes": [
+    [
+     0.03,
+     0.64,
+     0.613,
+     0.749
+    ],
+    [
+     0.03,
+     0.764,
+     0.661,
+     0.937
+    ]
+   ],
+   "area": 0.173,
+   "lettering": [
+    "B 50px, min 50px, keywords 0, words 10, box (0.03, 0.64, 0.61, 0.75), hand-switch 3/42",
+    "area 6%, keep-outs clear",
+    "B 50px, min 50px, keywords 0, words 14, box (0.03, 0.76, 0.66, 0.94), hand-switch 2/63",
+    "area 11%, keep-outs clear"
+   ]
+  },
+  {
    "panel": 7,
    "beat": "B106.5",
    "img": "p07.jpg",
