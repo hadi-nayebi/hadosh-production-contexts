@@ -183,6 +183,12 @@ elif _ref.exists():
     if not all(re.search(rf"\b{k}(_rows|_cells)?[= ]\d", _l1) for k in ("ok", "missing", "mismatch")):
         _beat_defects.append(f"REF: {unit.name} REF.md line1 lacks numeric ok/missing/mismatch counts "
                              f"(header not machine-readable): {_l1[:80]!r}")
+    # CTXREV-1113: REF headers u11/u12/u14 carried ok/missing/mismatch rows
+    # but no missing_cells, so cell completeness was unmachine-readable and
+    # skeleton-vs-filled indistinguishable (R24b); require numeric count.
+    if not re.search(r"\bmissing_cells[= ]\d", _l1):
+        _beat_defects.append(f"REF: {unit.name} REF.md line1 lacks numeric missing_cells "
+                             f"(cell completeness unmeasured): {_l1[:80]!r}")
     # CTXREV-1043: REF citing a superseded storyboard/desc version read clean
     # (unit-07 REF sat on v1 OFF verdicts after v2 landed 20/20; unit-06 same
     # class, filled 10:24). Newest landed version in the unit dir wins.
