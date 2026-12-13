@@ -4,130 +4,415 @@
   "SKEL-FIX-B094E-B097A-SUBGAPS (row 6122, 2026-12-12): sub-floor gaps (-35 dB d=0.05) B094e->B094f 0.592792 / B094f->B094g 0.539271 / B094g->B094h 0.632812 / B094h->B094i 0.601229 / B096->B097 0.513855 / B097->B097a 0.513853 -> 0.650 each; chain shifts B094f+ +0.057208, B094g+ +0.110729, B094h+ +0.017188, B094i+ +0.048771, B097+ +0.136145, B097a+ +0.136147 (total +0.506188 on B099 and every later fragment, alt, unit, duration); captions = voice start - 2.133333; takes unchanged, never time-stretched.",
   "SKEL-FIX-B099-B109-SUBGAPS (row 6127, 2026-12-12): sub-floor gaps (-35 dB d=0.05) B099->B102 0.615042 / B102->B105 0.560938 / B105->B106 0.560937 / B108->B109 0.642167 -> 0.650 each; chain shifts B102+ +0.034958, B105+ +0.089062, B106+ +0.089063, B109+ +0.007833 (total +0.220916 on B109 end, alts, U08 end, duration); captions = voice start - 2.133333; takes unchanged, never time-stretched.",
   "TX-U09-LOCK row 11236: 11 node local times +28.773621 s with the Unit 9 insert (film clock hold removed; local = global - 60.829333).",
-  "TX-U10-LOCK row 11762: 11 node local times +10.147478 s with the Unit 10 retime (film clock hold removed; local = global - 60.829333)."
+  "TX-U10-LOCK row 11762: 11 node local times +10.147478 s with the Unit 10 retime (film clock hold removed; local = global - 60.829333).",
+  "TX-U11-LOCK (row 11822, 2026-12-13): Unit 11 LOCKED transcript (Hadi 2026-12-13 04:37, plans/context/units/unit-11/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B095 B095.1 B095.2 B095.3 B095.4 B095.5 B096 B096.1 B097 B097.1 B097.2 B097.3 B098 B098.1 B098.2 B098.3 as audio+caption on black (B095 silent ~4 s); pre-lock B095-B097.1 wording and the b095/b096/b097/b097a void nodes removed from the runtime (picture is later LAYER jobs per Unit 11 PDF row 11832); B099 stays as the Unit 12 anchor, shifted +52.780918 s (BEAT_IDS.md: B099/B102 not retired); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards re-made."
  ],
  "beats": [
   {
    "id": "B095",
    "unit": "U08",
    "start": 856.90394,
-   "end": 863.87394,
+   "end": 860.90394,
    "arc": "ARC-15",
    "written": {
-    "narration": "The boat crossed the lake. Now the boat has done something. A direction for that sentence has to carry the crossing too."
+    "narration": "(no narration: silent ~4 s, zoom out to the exploded token space; map slides left)"
    },
    "visual": {
     "layers": [
      {
-      "layer": "b095-void",
-      "why": "shared computer-void space under B095 sentence page/journey map, replacing skeleton black (LAYER-B095-1; plans/context/b091-095.style.md void background + material stage rows; plans/context/B095.md asset.page_panel over void (0,2,4)); meets b096-void at root 718.926285 with identical grade"
-     },
-     {
       "layer": "skel-cap-b095",
-      "why": "skeleton caption card on black (placeholder)"
+      "why": "skeleton caption card on black (placeholder); locked Unit 11 adding/dictionary/prompt beat, picture is a later LAYER job (TX-U11-LOCK row 11822)"
      }
     ]
    },
    "skeleton": {
-    "job": "SKEL-B095",
-    "context": "plans/context/B095.md",
+    "job": "TX-U11-LOCK",
+    "context": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md",
     "plan_ready": "no",
     "maturity": "skeleton",
-    "next": "LAYER-B095-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "next": "LAYER B095 picture"
+   }
+  },
+  {
+   "id": "B095.1",
+   "unit": "U08",
+   "start": 860.90394,
+   "end": 870.47319,
+   "arc": "ARC-15",
+   "written": {
+    "narration": "Boat and ness added up to boatness: two pieces, one new direction. Whole words add up the same way. Take a phrase. A vessel made to travel on water."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b095.1",
+      "why": "skeleton caption card on black (placeholder); locked Unit 11 adding/dictionary/prompt beat, picture is a later LAYER job (TX-U11-LOCK row 11822)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U11-LOCK",
+    "context": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B095.1 picture"
+   }
+  },
+  {
+   "id": "B095.2",
+   "unit": "U08",
+   "start": 870.47319,
+   "end": 875.437857,
+   "arc": "ARC-15",
+   "written": {
+    "narration": "Each word has its own direction. Added together, they point toward boat."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b095.2",
+      "why": "skeleton caption card on black (placeholder); locked Unit 11 adding/dictionary/prompt beat, picture is a later LAYER job (TX-U11-LOCK row 11822)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U11-LOCK",
+    "context": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B095.2 picture"
+   }
+  },
+  {
+   "id": "B095.3",
+   "unit": "U08",
+   "start": 875.437857,
+   "end": 879.81819,
+   "arc": "ARC-15",
+   "written": {
+    "narration": "That's how a dictionary works. Every word is explained with other words."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b095.3",
+      "why": "skeleton caption card on black (placeholder); locked Unit 11 adding/dictionary/prompt beat, picture is a later LAYER job (TX-U11-LOCK row 11822)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U11-LOCK",
+    "context": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B095.3 picture"
+   }
+  },
+  {
+   "id": "B095.4",
+   "unit": "U08",
+   "start": 879.81819,
+   "end": 885.830482,
+   "arc": "ARC-15",
+   "written": {
+    "narration": "And every definition is one more equation: these directions, added up, should land on that word."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b095.4",
+      "why": "skeleton caption card on black (placeholder); locked Unit 11 adding/dictionary/prompt beat, picture is a later LAYER job (TX-U11-LOCK row 11822)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U11-LOCK",
+    "context": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B095.4 picture"
+   }
+  },
+  {
+   "id": "B095.5",
+   "unit": "U08",
+   "start": 885.830482,
+   "end": 892.496524,
+   "arc": "ARC-15",
+   "written": {
+    "narration": "Millions of them, from every dictionary and every page ever written. Training solves them all at once."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b095.5",
+      "why": "skeleton caption card on black (placeholder); locked Unit 11 adding/dictionary/prompt beat, picture is a later LAYER job (TX-U11-LOCK row 11822)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U11-LOCK",
+    "context": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B095.5 picture"
    }
   },
   {
    "id": "B096",
    "unit": "U08",
-   "start": 863.87394,
-   "end": 870.700085,
+   "start": 892.496524,
+   "end": 895.434024,
    "arc": "ARC-15",
    "written": {
-    "narration": "Add a few words and we learn it crossed before dawn to bring the keeper home. That one crossing now has a purpose."
+    "narration": "Now change one word. A vessel made to store water."
    },
    "visual": {
     "layers": [
      {
-      "layer": "b096-void",
-      "why": "shared computer-void space under B096 sentence-direction card/fan staging, replacing skeleton black (LAYER-B096-1; plans/context/b096-100.style.md void background row + rule 1; plans/context/B096.md asset.page_card over void (0,2,4))"
-     },
-     {
       "layer": "skel-cap-b096",
-      "why": "skeleton caption card on black (placeholder)"
+      "why": "skeleton caption card on black (placeholder); locked Unit 11 adding/dictionary/prompt beat, picture is a later LAYER job (TX-U11-LOCK row 11822)"
      }
     ]
    },
    "skeleton": {
-    "job": "SKEL-B096",
-    "context": "plans/context/B096.md",
+    "job": "TX-U11-LOCK",
+    "context": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md",
     "plan_ready": "no",
     "maturity": "skeleton",
-    "next": "LAYER-B096-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "next": "LAYER B096 picture"
+   }
+  },
+  {
+   "id": "B096.1",
+   "unit": "U08",
+   "start": 895.434024,
+   "end": 899.185816,
+   "arc": "ARC-15",
+   "written": {
+    "narration": "Same vessel, same water. Now we're describing a container."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b096.1",
+      "why": "skeleton caption card on black (placeholder); locked Unit 11 adding/dictionary/prompt beat, picture is a later LAYER job (TX-U11-LOCK row 11822)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U11-LOCK",
+    "context": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B096.1 picture"
    }
   },
   {
    "id": "B097",
    "unit": "U08",
-   "start": 870.700085,
-   "end": 879.286232,
+   "start": 899.185816,
+   "end": 905.031483,
    "arc": "ARC-15",
    "written": {
-    "narration": "A lantern was waiting on the far shore. The keeper saw it and knew where to land. The three sentences together tell us how the keeper got home."
+    "narration": "Sentences add up the same way. The boat crossed the lake before dawn, to bring the keeper home."
    },
    "visual": {
     "layers": [
      {
-      "layer": "b097-void",
-      "why": "LAYER-B097-1: computer void under the whole beat (b096-100.style.md rule 1), seamless from b096-void at film 728.247493 to card end 736.72191."
-     },
-     {
       "layer": "skel-cap-b097",
-      "why": "skeleton caption card on black (placeholder)"
+      "why": "skeleton caption card on black (placeholder); locked Unit 11 adding/dictionary/prompt beat, picture is a later LAYER job (TX-U11-LOCK row 11822)"
      }
     ]
    },
    "skeleton": {
-    "job": "SKEL-B097",
-    "context": "plans/context/B097.md",
+    "job": "TX-U11-LOCK",
+    "context": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md",
     "plan_ready": "no",
     "maturity": "skeleton",
-    "next": "LAYER-B097-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "next": "LAYER B097 picture"
    }
   },
   {
    "id": "B097.1",
    "unit": "U08",
-   "start": 879.286232,
-   "end": 887.610232,
+   "start": 905.031483,
+   "end": 907.358275,
    "arc": "ARC-15",
    "written": {
-    "narration": "Tell the same story with different sentences, and it lands in the same place. Even what you type to a model, your prompt, becomes a direction."
+    "narration": "A lantern waited on the far shore."
    },
    "visual": {
     "layers": [
      {
-      "layer": "b097a-void",
-      "why": "LAYER-B097a-1: computer void under the whole beat (b096-100.style.md rules 1+4), seamless from b097-void at film 736.72191 to card end 745.171681."
-     },
-     {
-      "layer": "skel-cap-b097a",
-      "why": "skeleton caption card on black (placeholder)"
+      "layer": "skel-cap-b097.1",
+      "why": "skeleton caption card on black (placeholder); locked Unit 11 adding/dictionary/prompt beat, picture is a later LAYER job (TX-U11-LOCK row 11822)"
      }
     ]
    },
    "skeleton": {
-    "job": "SKEL-B097a",
-    "context": "plans/context/B097a.md",
+    "job": "TX-U11-LOCK",
+    "context": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md",
     "plan_ready": "no",
     "maturity": "skeleton",
-    "next": "LAYER-B097a-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "next": "LAYER B097.1 picture"
+   }
+  },
+  {
+   "id": "B097.2",
+   "unit": "U08",
+   "start": 907.358275,
+   "end": 910.995442,
+   "arc": "ARC-15",
+   "written": {
+    "narration": "Sentence by sentence, the direction carries more of the story."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b097.2",
+      "why": "skeleton caption card on black (placeholder); locked Unit 11 adding/dictionary/prompt beat, picture is a later LAYER job (TX-U11-LOCK row 11822)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U11-LOCK",
+    "context": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B097.2 picture"
+   }
+  },
+  {
+   "id": "B097.3",
+   "unit": "U08",
+   "start": 910.995442,
+   "end": 916.22065,
+   "arc": "ARC-15",
+   "written": {
+    "narration": "Paragraphs, chapters, a whole book: each one a direction, built from its pieces."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b097.3",
+      "why": "skeleton caption card on black (placeholder); locked Unit 11 adding/dictionary/prompt beat, picture is a later LAYER job (TX-U11-LOCK row 11822)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U11-LOCK",
+    "context": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B097.3 picture"
+   }
+  },
+  {
+   "id": "B098",
+   "unit": "U08",
+   "start": 916.22065,
+   "end": 926.075025,
+   "arc": "ARC-15",
+   "written": {
+    "narration": "A prompt is a direction too. When you give one to an AI assistant, it lands in the model's context window, everything the model is reading right now."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b098",
+      "why": "skeleton caption card on black (placeholder); locked Unit 11 adding/dictionary/prompt beat, picture is a later LAYER job (TX-U11-LOCK row 11822)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U11-LOCK",
+    "context": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B098 picture"
+   }
+  },
+  {
+   "id": "B098.1",
+   "unit": "U08",
+   "start": 926.075025,
+   "end": 932.17365,
+   "arc": "ARC-15",
+   "written": {
+    "narration": "Add one more piece, and the whole window points somewhere new. That's how a prompt changes what the model does."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b098.1",
+      "why": "skeleton caption card on black (placeholder); locked Unit 11 adding/dictionary/prompt beat, picture is a later LAYER job (TX-U11-LOCK row 11822)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U11-LOCK",
+    "context": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B098.1 picture"
+   }
+  },
+  {
+   "id": "B098.2",
+   "unit": "U08",
+   "start": 932.17365,
+   "end": 935.677358,
+   "arc": "ARC-15",
+   "written": {
+    "narration": "Later in this series, we'll see how far that steering can go."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b098.2",
+      "why": "skeleton caption card on black (placeholder); locked Unit 11 adding/dictionary/prompt beat, picture is a later LAYER job (TX-U11-LOCK row 11822)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U11-LOCK",
+    "context": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B098.2 picture"
+   }
+  },
+  {
+   "id": "B098.3",
+   "unit": "U08",
+   "start": 935.677358,
+   "end": 940.39115,
+   "arc": "ARC-15",
+   "written": {
+    "narration": "But adding has a catch. The same word doesn't always point the same way."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b098.3",
+      "why": "skeleton caption card on black (placeholder); locked Unit 11 adding/dictionary/prompt beat, picture is a later LAYER job (TX-U11-LOCK row 11822)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U11-LOCK",
+    "context": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B098.3 picture"
    }
   },
   {
    "id": "B099",
    "unit": "U08",
-   "start": 887.610232,
-   "end": 895.68019,
+   "start": 940.39115,
+   "end": 948.461108,
    "arc": "ARC-15",
    "written": {
     "narration": "In one line, the book is about somebody finding the way home. Each sentence adds a direction, and together they carry the whole journey."
@@ -166,37 +451,15 @@
      720
     ],
     "time": [
-     796.074605,
-     834.850855
+     796.074607,
+     887.631775
     ],
-    "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
+    "why": "SKEL background: black over everything behind (TX-U11-LOCK row 11822: window re-pinned to the locked Unit 11 beats + B099 in this fragment; node local = global - 60.829333)."
    },
    {
-    "id": "b095-void",
+    "id": "skel-cap-b095",
     "type": "image",
-    "asset": "computer-void",
-    "grade": [
-     1.002004,
-     0,
-     0,
-     0,
-     0.046593,
-     0,
-     0.995124,
-     0,
-     0,
-     0.043387,
-     0,
-     0,
-     0.983961,
-     0,
-     0.069664,
-     0,
-     0,
-     0,
-     1,
-     0
-    ],
+    "asset": "skel-cap-b095",
     "box": [
      0,
      0,
@@ -204,37 +467,15 @@
      720
     ],
     "time": [
-     796.074605,
-     803.044605
+     796.074607,
+     800.324607
     ],
-    "why": "LAYER-B095-1 (row 3559): computer void under B095 (sentence page lifting from DEF_TIP over the journey map), replacing skeleton black with the settled inside-computer space. Node time = film - 2.133333 (root clock): B095 start film 714.089618 to B096 start film 721.059618 = root 711.956285-718.926285; ends exactly where b096-void starts (no gap, no overlap), so the tail of the B095 caption card (root 718.926285-719.276243) sits over b096-void with the identical grade. Grade copied exactly from b096-void (= b087-void in b086b-087.json). Sources: plans/context/b091-095.style.md void background row (teal-black corners (0,2,4), void family, no tray/room returns until B106-B107) + material stage row (sentence page over journey map on void, B095); plans/context/B095.md asset.page_panel (cut 631.5/634.5 page panel measured over void (0,2,4), x749/y570 void); camera static whole beat (B095.md camera row)."
+    "why": "skeleton caption card B095 = locked Unit 11 words (TX-U11-LOCK row 11822)"
    },
    {
-    "id": "b096-void",
+    "id": "skel-cap-b095.1",
     "type": "image",
-    "asset": "computer-void",
-    "grade": [
-     1.002004,
-     0,
-     0,
-     0,
-     0.046593,
-     0,
-     0.995124,
-     0,
-     0,
-     0.043387,
-     0,
-     0,
-     0.983961,
-     0,
-     0.069664,
-     0,
-     0,
-     0,
-     1,
-     0
-    ],
+    "asset": "skel-cap-b095.1",
     "box": [
      0,
      0,
@@ -242,37 +483,15 @@
      720
     ],
     "time": [
-     803.044605,
-     810.23248
+     800.324607,
+     809.893857
     ],
-    "why": "LAYER-B096-1 (row 3565): computer void under B096 (sentence-direction card + fan staging), replacing skeleton black with the settled inside-computer space. Sources: plans/context/b096-100.style.md void background row (teaching_map() starts from old.void; void family of earlier collections, no tray/room returns) + rule 1 (void + dark card left + fan right throughout B096-B099); plans/context/B096.md asset.page_card row (cut 639.0/643.0 page card measured over void (0,2,4)); camera row: static pose B096->B099. Asset computer-void defined b046-050.json (assets/computer/void.png). No void in this fragment or in b093-094d.json/b094e-094j.json, so grade copied exactly from nearest existing void b087-void in b086b-087.json (LAYER-B087-1 row 3451; same grade as b081-b086 voids). Node time = film - 2.133333 (root clock): film [721.059618, 728.247493] = B096 start to skel-cap-b096 card end. Inserted after skel-black-b095-099, before caption cards. Entry/exit black<->void steps at B095/B097 seams expected until those beats get voids."
+    "why": "skeleton caption card B095.1 = locked Unit 11 words (TX-U11-LOCK row 11822)"
    },
    {
-    "id": "b097-void",
+    "id": "skel-cap-b095.2",
     "type": "image",
-    "asset": "computer-void",
-    "grade": [
-     1.002004,
-     0,
-     0,
-     0,
-     0.046593,
-     0,
-     0.995124,
-     0,
-     0,
-     0.043387,
-     0,
-     0,
-     0.983961,
-     0,
-     0.069664,
-     0,
-     0,
-     0,
-     1,
-     0
-    ],
+    "asset": "skel-cap-b095.2",
     "box": [
      0,
      0,
@@ -280,37 +499,15 @@
      720
     ],
     "time": [
-     810.23248,
-     818.706897
+     809.893857,
+     814.858524
     ],
-    "why": "LAYER-B097-1 (row 3571): computer void under B097 (lantern/arrival sentences + bracket assembling the paragraph direction, dark card left + fan right), replacing skeleton black with the settled inside-computer space. Node time = film - 2.133333 (root clock): root [726.11416, 734.588577] = film [728.247493, 736.72191] = exactly where b096-void ends (its card end, 0.36 s past B096 end) to skel-cap-b097 card end (0.25 s past B097 end 736.47191); no gap, no overlap with b096-void, so no double darkening. Grade copied exactly from b096-void. Sources: plans/context/b096-100.style.md void background row (teaching_map() starts from old.void; void family, no tray/room returns) + rule 1 (void + dark card left + fan right throughout B096-B099); plans/context/B097.md PICTURE layout row (one dark card left, fan right, cut frame 647.0) + style_camera_handoff_B097 (held card+fan frame, no pan/zoom) + ASSETS picture row (code-drawn panels over void). Exit void->black step at B097a seam expected until LAYER-B097a-1 lands."
+    "why": "skeleton caption card B095.2 = locked Unit 11 words (TX-U11-LOCK row 11822)"
    },
    {
-    "id": "b097a-void",
+    "id": "skel-cap-b095.3",
     "type": "image",
-    "asset": "computer-void",
-    "grade": [
-     1.002004,
-     0,
-     0,
-     0,
-     0.046593,
-     0,
-     0.995124,
-     0,
-     0,
-     0.043387,
-     0,
-     0,
-     0.983961,
-     0,
-     0.069664,
-     0,
-     0,
-     0,
-     1,
-     0
-    ],
+    "asset": "skel-cap-b095.3",
     "box": [
      0,
      0,
@@ -318,10 +515,202 @@
      720
     ],
     "time": [
-     818.706897,
-     827.156668
+     814.858524,
+     819.238857
     ],
-    "why": "LAYER-B097a-1 (row 3577): computer void under B097a (same story, different sentences -> same place; prompt becomes a direction), replacing skeleton black with the settled inside-computer space. Node time = film - 2.133333 (root clock): root [734.588577, 743.038348] = film [736.72191, 745.171681] = exactly where b097-void ends (skel-cap-b097 card end, 0.25 s past B097 end 736.47191) to skel-cap-b097a card end (0.375771 s past B097a end 744.79591); no gap, no overlap with b097-void, so no double darkening. Grade copied exactly from b097-void (= b096-void). Sources: plans/context/b096-100.style.md rule 4 (B097a, new with no cut picture, inherits this sheet whole: opens on B097's PARA_TIP, same void/palette/fan) + void background row (teaching_map() starts from old.void; void family, no tray/room returns) + rule 1 (void + dark card left + fan right throughout); plans/context/B097a.md ASSETS row 'reused card + fan' (rendered over void, cut 655.0 void region (1.1,7.1,9.8)) and OPEN GAP closure (picture starts from B097 PARA_TIP lantern-journey direction, src plans/context/B097.md:34). Asset computer-void defined b046-050.json (assets/computer/void.png). Next beat B099 has no void node yet, so a void->black step at film 745.17 remains until LAYER-B099-1 lands."
+    "why": "skeleton caption card B095.3 = locked Unit 11 words (TX-U11-LOCK row 11822)"
+   },
+   {
+    "id": "skel-cap-b095.4",
+    "type": "image",
+    "asset": "skel-cap-b095.4",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     819.238857,
+     825.251149
+    ],
+    "why": "skeleton caption card B095.4 = locked Unit 11 words (TX-U11-LOCK row 11822)"
+   },
+   {
+    "id": "skel-cap-b095.5",
+    "type": "image",
+    "asset": "skel-cap-b095.5",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     825.251149,
+     831.917191
+    ],
+    "why": "skeleton caption card B095.5 = locked Unit 11 words (TX-U11-LOCK row 11822)"
+   },
+   {
+    "id": "skel-cap-b096",
+    "type": "image",
+    "asset": "skel-cap-b096",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     831.917191,
+     834.854691
+    ],
+    "why": "skeleton caption card B096 = locked Unit 11 words (TX-U11-LOCK row 11822)"
+   },
+   {
+    "id": "skel-cap-b096.1",
+    "type": "image",
+    "asset": "skel-cap-b096.1",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     834.854691,
+     838.606483
+    ],
+    "why": "skeleton caption card B096.1 = locked Unit 11 words (TX-U11-LOCK row 11822)"
+   },
+   {
+    "id": "skel-cap-b097",
+    "type": "image",
+    "asset": "skel-cap-b097",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     838.606483,
+     844.45215
+    ],
+    "why": "skeleton caption card B097 = locked Unit 11 words (TX-U11-LOCK row 11822)"
+   },
+   {
+    "id": "skel-cap-b097.1",
+    "type": "image",
+    "asset": "skel-cap-b097.1",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     844.45215,
+     846.778942
+    ],
+    "why": "skeleton caption card B097.1 = locked Unit 11 words (TX-U11-LOCK row 11822)"
+   },
+   {
+    "id": "skel-cap-b097.2",
+    "type": "image",
+    "asset": "skel-cap-b097.2",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     846.778942,
+     850.416109
+    ],
+    "why": "skeleton caption card B097.2 = locked Unit 11 words (TX-U11-LOCK row 11822)"
+   },
+   {
+    "id": "skel-cap-b097.3",
+    "type": "image",
+    "asset": "skel-cap-b097.3",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     850.416109,
+     855.641317
+    ],
+    "why": "skeleton caption card B097.3 = locked Unit 11 words (TX-U11-LOCK row 11822)"
+   },
+   {
+    "id": "skel-cap-b098",
+    "type": "image",
+    "asset": "skel-cap-b098",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     855.641317,
+     865.495692
+    ],
+    "why": "skeleton caption card B098 = locked Unit 11 words (TX-U11-LOCK row 11822)"
+   },
+   {
+    "id": "skel-cap-b098.1",
+    "type": "image",
+    "asset": "skel-cap-b098.1",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     865.495692,
+     871.594317
+    ],
+    "why": "skeleton caption card B098.1 = locked Unit 11 words (TX-U11-LOCK row 11822)"
+   },
+   {
+    "id": "skel-cap-b098.2",
+    "type": "image",
+    "asset": "skel-cap-b098.2",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     871.594317,
+     875.098025
+    ],
+    "why": "skeleton caption card B098.2 = locked Unit 11 words (TX-U11-LOCK row 11822)"
+   },
+   {
+    "id": "skel-cap-b098.3",
+    "type": "image",
+    "asset": "skel-cap-b098.3",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     875.098025,
+     879.561817
+    ],
+    "why": "skeleton caption card B098.3 = locked Unit 11 words (TX-U11-LOCK row 11822)"
    },
    {
     "id": "b099-void",
@@ -356,74 +745,10 @@
      720
     ],
     "time": [
-     827.156668,
-     835.100855
+     879.937586,
+     887.881773
     ],
     "why": "LAYER-B099-1 (row 3583): computer void under B099 (book in one line: sentence directions add up to one book direction, dark card left + fan right), replacing skeleton black with the settled inside-computer space. Node time = film - 2.133333 (root clock): root [743.038348, 750.982535] = film [745.171681, 753.115868] = exactly where b097a-void ends (skel-cap-b097a card end) to skel-cap-b099 card end (0.25 s past B099 end 752.865868); no gap, no overlap with b097a-void, so no double darkening. Grade copied exactly from b097a-void (= b097-void = b096-void). Sources: plans/context/b096-100.style.md rule 1 (void + dark card left + fan right throughout B096-B099) + void background row (teaching_map() starts from old.void; void family, no tray/room returns) + camera row (static pose B096->B099); plans/context/B099.md EVENTS (CTX-C-B099): cut B099 opens on the held article view over void (frames 660.5-665.5 mean grey 20.6, no splice from B098) and its exit is an eased fade old->void at cut 670.24-671.08 (recut.py:125), so B099 sits inside the void the whole beat. Asset computer-void defined b046-050.json (assets/computer/void.png). Next beat B102 (b102-109.json) has no void, so a void->black step at film ~752.87-753.12 remains until B102 gets its own space layer."
-   },
-   {
-    "id": "skel-cap-b095",
-    "type": "image",
-    "asset": "skel-cap-b095",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     796.324605,
-     803.394563
-    ],
-    "why": "SKEL-B095: caption card = the approved words, on black, until picture layers land."
-   },
-   {
-    "id": "skel-cap-b096",
-    "type": "image",
-    "asset": "skel-cap-b096",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     803.394563,
-     810.23248
-    ],
-    "why": "SKEL-B096: caption card = the approved words, on black, until picture layers land."
-   },
-   {
-    "id": "skel-cap-b097",
-    "type": "image",
-    "asset": "skel-cap-b097",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     810.23248,
-     818.706897
-    ],
-    "why": "SKEL-B097: caption card = the approved words, on black, until picture layers land."
-   },
-   {
-    "id": "skel-cap-b097a",
-    "type": "image",
-    "asset": "skel-cap-b097a",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     818.706897,
-     827.156668
-    ],
-    "why": "SKEL-B097a: caption card = the approved words, on black, until picture layers land."
    },
    {
     "id": "skel-cap-b099",
@@ -436,53 +761,168 @@
      720
     ],
     "time": [
-     827.156668,
-     835.100855
+     879.937586,
+     887.881773
     ],
     "why": "SKEL-B099: caption card = the approved words, on black, until picture layers land."
    }
   ]
  },
  "assets": {
-  "ravi-b095": {
-   "src": "assets/audio/voice/placeholder-ravi/B095_ravi.wav",
-   "sha256": "3b9dc44895a839617102971308b0aebc227d0cdf89679d3d06cdd445533d020a",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B095 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
-  },
   "skel-cap-b095": {
    "src": "assets/skeleton/captions/B095.png",
-   "sha256": "44ed776c83716f6da766707cac05eb94f028d28ceceab62b86ecb9e80f32335e",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+   "sha256": "99ed2c88c90170505a6b4f2ab74bd30b108b6e11acab84c35cf9a309f2689ed9",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U11-LOCK row 11822 locked words"
+  },
+  "ravi-b095.1": {
+   "src": "assets/audio/voice/placeholder-ravi/B095.1_ravi.wav",
+   "sha256": "aab67f44983dc97bf1270184d93bf65a5678ca561386d18cb5a942159437a355",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B095.1: \"Boat and ness added up to boatness: two pieces, one new direction. Whole words add up the same way. Take a phrase. A vessel made to travel on water.\" 9.11925 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 37 syl pace 5.276 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b095.1": {
+   "src": "assets/skeleton/captions/B095.1.png",
+   "sha256": "85d74d4227c95a80621535fc72b1a5de97037be672f1cff1bd714d3eaf5a1698",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U11-LOCK row 11822 locked words"
+  },
+  "ravi-b095.2": {
+   "src": "assets/audio/voice/placeholder-ravi/B095.2_ravi.wav",
+   "sha256": "af0585416c9439523fcfbe0b513d7d7ebf36144b28ca20358e385ab3a56c95a7",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B095.2: \"Each word has its own direction. Added together, they point toward boat.\" 4.514667 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 112, not time-stretched, 17 syl pace 5.01 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b095.2": {
+   "src": "assets/skeleton/captions/B095.2.png",
+   "sha256": "b1d10bd8f7d867188818bb56b4a57f908ff492bbc96e8854c2e0bd0fd007bac1",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U11-LOCK row 11822 locked words"
+  },
+  "ravi-b095.3": {
+   "src": "assets/audio/voice/placeholder-ravi/B095.3_ravi.wav",
+   "sha256": "d24a9bd6fef3cc7e0c904a390cebcdb2febcb8231bfe0105c8ae0ac3270e26cd",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B095.3: \"That's how a dictionary works. Every word is explained with other words.\" 3.930333 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 18 syl pace 5.09 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b095.3": {
+   "src": "assets/skeleton/captions/B095.3.png",
+   "sha256": "0a1a1614e53b6be25609275fc50b7a3407c2137e63259549bd4dc5d90b8da8d2",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U11-LOCK row 11822 locked words"
+  },
+  "ravi-b095.4": {
+   "src": "assets/audio/voice/placeholder-ravi/B095.4_ravi.wav",
+   "sha256": "e0df71ac2d49e22636185096e23f289bf2e72d01cf8952e70577c0d09667d031",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B095.4: \"And every definition is one more equation: these directions, added up, should land on that word.\" 5.562292 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 25 syl pace 5.332 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b095.4": {
+   "src": "assets/skeleton/captions/B095.4.png",
+   "sha256": "715586193db4674bc226ab75eec6fa5bd4337c919e209750458269f8cec70a6b",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U11-LOCK row 11822 locked words"
+  },
+  "ravi-b095.5": {
+   "src": "assets/audio/voice/placeholder-ravi/B095.5_ravi.wav",
+   "sha256": "ffbcc1155909e4837a992d4139f7b92d21374f8a1088fccb42dc20774bc9695a",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B095.5: \"Millions of them, from every dictionary and every page ever written. Training solves them all at once.\" 6.216042 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 103, not time-stretched, 26 syl pace 5.362 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b095.5": {
+   "src": "assets/skeleton/captions/B095.5.png",
+   "sha256": "fe8c7e83449fd79d78fc5ef17c11567aeb2cb703b4915c03f6e9b9ddc83ba245",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U11-LOCK row 11822 locked words"
   },
   "ravi-b096": {
    "src": "assets/audio/voice/placeholder-ravi/B096_ravi.wav",
-   "sha256": "7793e4a99c96a6d20a7db6f8ea4ff0935d88966a4426f1c67ae06bd9ed7f90f8",
-   "note": "Ravi TTS placeholder (SKEL-FIX-B096 new take tts speed 114, words == final_script B096 exactly, pace 5.23 syl/s speech-only, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "9490f13914fdd54b8f9621ec6b7204a96c5878cdff59b1de08f03ba2643415cd",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B096: \"Now change one word. A vessel made to store water.\" 2.4875 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 145, not time-stretched, 12 syl pace 5.171 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
   },
   "skel-cap-b096": {
    "src": "assets/skeleton/captions/B096.png",
-   "sha256": "74f76c2988d77fb611e18327db8344e8e3ae839c435366fb444302ddec794c49",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+   "sha256": "a16987409be1898f69b59d4c47ecf04331ebc61b4376a89243ee06edb497786f",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U11-LOCK row 11822 locked words"
+  },
+  "ravi-b096.1": {
+   "src": "assets/audio/voice/placeholder-ravi/B096.1_ravi.wav",
+   "sha256": "e63ebe097831ce82e6a0ee174d11ca844da842c2e15a688d906fd33da30f1aa5",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B096.1: \"Same vessel, same water. Now we're describing a container.\" 3.301792 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 124, not time-stretched, 15 syl pace 5.024 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b096.1": {
+   "src": "assets/skeleton/captions/B096.1.png",
+   "sha256": "81d75d1d2bfacd2573aff0c3aca52bb43fdd4b7a06dbadd0059c396b9867bf5f",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U11-LOCK row 11822 locked words"
   },
   "ravi-b097": {
    "src": "assets/audio/voice/placeholder-ravi/B097_ravi.wav",
-   "sha256": "eb81e74d626990a4e51818ab1beef57faef71708b521ccfdf60136ec9c7b5cbd",
-   "note": "Ravi TTS placeholder (SKEL-FIX-B097 new take tts speed 103, words == final_script B097 exactly, pace 5.20 syl/s speech-only, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "3402d4379798d9aabba055595d96e3405af0cb0c1ffdf87e31564da6c7279fac",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B097: \"Sentences add up the same way. The boat crossed the lake before dawn, to bring the keeper home.\" 5.395667 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 108, not time-stretched, 22 syl pace 5.262 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
   },
   "skel-cap-b097": {
    "src": "assets/skeleton/captions/B097.png",
-   "sha256": "651de4a58ff267ba6235aa20c8317d69dac2c964bd222048dcfb6285ff615ab6",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+   "sha256": "f4fb69475db45ef290e504feea36ed7c737d2fbf681b5a53af497ed550fe0753",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U11-LOCK row 11822 locked words"
   },
-  "ravi-b097a": {
-   "src": "assets/audio/voice/placeholder-ravi/B097a_ravi.wav",
-   "sha256": "d496a59c05f69b165b5af95740ba2e05fdd2ece73e2e83fb8caf25ea492f784d",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B097a exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+  "ravi-b097.1": {
+   "src": "assets/audio/voice/placeholder-ravi/B097.1_ravi.wav",
+   "sha256": "f048632cfb025c1421762ced636dc34a47ee5b0cd0acce21079bc759fb54a684",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B097.1: \"A lantern waited on the far shore.\" 1.876792 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 145, not time-stretched, 9 syl pace 5.146 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
   },
-  "skel-cap-b097a": {
-   "src": "assets/skeleton/captions/B097a.png",
-   "sha256": "0eb3e445108859f6c2f245e8d06ce5a5f54566d33e983107b3c948d9d9640f4a",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  "skel-cap-b097.1": {
+   "src": "assets/skeleton/captions/B097.1.png",
+   "sha256": "f81a7c8d0813900acbe4a9ce95e0b40872a06ecdf5c72ff89eaee715e66af603",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U11-LOCK row 11822 locked words"
+  },
+  "ravi-b097.2": {
+   "src": "assets/audio/voice/placeholder-ravi/B097.2_ravi.wav",
+   "sha256": "7056d03cfffd64b8ecedaac436377a74c9625e4c00d02e7ecc34f81e8f1b6231",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B097.2: \"Sentence by sentence, the direction carries more of the story.\" 3.187167 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 16 syl pace 5.02 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b097.2": {
+   "src": "assets/skeleton/captions/B097.2.png",
+   "sha256": "3952a688ec14945759c7a2d09e31a438dc6b9e82f69ff68fa045ee75038989d5",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U11-LOCK row 11822 locked words"
+  },
+  "ravi-b097.3": {
+   "src": "assets/audio/voice/placeholder-ravi/B097.3_ravi.wav",
+   "sha256": "23dcdac2a8e90f01a53c7702943e6f7a83ae9500d5315ed18b489491ab8dd9e6",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B097.3: \"Paragraphs, chapters, a whole book: each one a direction, built from its pieces.\" 4.775208 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 19 syl pace 5.103 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b097.3": {
+   "src": "assets/skeleton/captions/B097.3.png",
+   "sha256": "eb871c9a35647b45c82515e2f3f2ca99362ecdf86d8bd2448a4055fc55ee695b",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U11-LOCK row 11822 locked words"
+  },
+  "ravi-b098": {
+   "src": "assets/audio/voice/placeholder-ravi/B098_ravi.wav",
+   "sha256": "9a3d5b17712b41981fc41ea4b60fe2f18c05963fd813d665a149232895f328c9",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B098: \"A prompt is a direction too. When you give one to an AI assistant, it lands in the model's context window, everything the model is reading right now.\" 9.404375 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 100, not time-stretched, 40 syl pace 4.894 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b098": {
+   "src": "assets/skeleton/captions/B098.png",
+   "sha256": "1a0121c9fada2e2f5c78817109786d27e2025a5b3b6e224731ea37776111027f",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U11-LOCK row 11822 locked words"
+  },
+  "ravi-b098.1": {
+   "src": "assets/audio/voice/placeholder-ravi/B098.1_ravi.wav",
+   "sha256": "a4e168cd2201125803ec7a20926e683df01278e3bf29da640f98d70d493454ff",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B098.1: \"Add one more piece, and the whole window points somewhere new. That's how a prompt changes what the model does.\" 5.648625 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 24 syl pace 5.066 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b098.1": {
+   "src": "assets/skeleton/captions/B098.1.png",
+   "sha256": "ef31b35141bb9f86753a368587c44ac26173c61fdc8a4599c4148621724a3a7a",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U11-LOCK row 11822 locked words"
+  },
+  "ravi-b098.2": {
+   "src": "assets/audio/voice/placeholder-ravi/B098.2_ravi.wav",
+   "sha256": "6e54b290d2664003e71a7f9910626da4ec7b7d6188057ccab385c2167c210c91",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B098.2: \"Later in this series, we'll see how far that steering can go.\" 3.053708 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 15 syl pace 4.912 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b098.2": {
+   "src": "assets/skeleton/captions/B098.2.png",
+   "sha256": "40292c189ac9d2c4128c6490b1e534719d9856d171d6aa9a561513246761ec69",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U11-LOCK row 11822 locked words"
+  },
+  "ravi-b098.3": {
+   "src": "assets/audio/voice/placeholder-ravi/B098.3_ravi.wav",
+   "sha256": "007d3b1acf983a6bd94a28279ea4859ddd75ab7c1a66da78d4aeae759601de2a",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B098.3: \"But adding has a catch. The same word doesn't always point the same way.\" 4.263792 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 108, not time-stretched, 17 syl pace 5.103 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b098.3": {
+   "src": "assets/skeleton/captions/B098.3.png",
+   "sha256": "86ed8c13fc76a7179f03ff1d8cd68e814f1838ec582a18a33ef3feede7dfa465",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U11-LOCK row 11822 locked words"
   },
   "ravi-b099": {
    "src": "assets/audio/voice/placeholder-ravi/B099_ravi.wav",
@@ -498,17 +938,77 @@
  "audio_runs": {
   "audio-skel-b095-099": [
    {
-    "id": "voice-b095",
-    "asset": "ravi-b095",
+    "id": "voice-b095.1",
+    "asset": "ravi-b095.1",
     "time": [
-     857.15394,
-     863.673565
+     861.15394,
+     870.27319
     ],
     "gain": 0.891,
-    "why": "B095 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B095.1 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 115, 37 syl pace 5.276 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
-     "ravi": "ravi-b095",
+     "ravi": "ravi-b095.1",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b095.2",
+    "asset": "ravi-b095.2",
+    "time": [
+     870.72319,
+     875.237857
+    ],
+    "gain": 0.891,
+    "why": "B095.2 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 112, 17 syl pace 5.01 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b095.2",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b095.3",
+    "asset": "ravi-b095.3",
+    "time": [
+     875.687857,
+     879.61819
+    ],
+    "gain": 0.891,
+    "why": "B095.3 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 115, 18 syl pace 5.09 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b095.3",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b095.4",
+    "asset": "ravi-b095.4",
+    "time": [
+     880.06819,
+     885.630482
+    ],
+    "gain": 0.891,
+    "why": "B095.4 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 115, 25 syl pace 5.332 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b095.4",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b095.5",
+    "asset": "ravi-b095.5",
+    "time": [
+     886.080482,
+     892.296524
+    ],
+    "gain": 0.891,
+    "why": "B095.5 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 103, 26 syl pace 5.362 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b095.5",
      "previous": null
     }
    },
@@ -516,11 +1016,11 @@
     "id": "voice-b096",
     "asset": "ravi-b096",
     "time": [
-     864.223898,
-     870.411815
+     892.746524,
+     895.234024
     ],
     "gain": 0.891,
-    "why": "B096 line, Ravi placeholder, SKEL-FIX-B096: onset = B095 speech end 726.186958 + 0.650 gap (new take lead 0). Gain = -1 dB rule.",
+    "why": "B096 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 145, 12 syl pace 5.171 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b096",
@@ -528,14 +1028,29 @@
     }
    },
    {
+    "id": "voice-b096.1",
+    "asset": "ravi-b096.1",
+    "time": [
+     895.684024,
+     898.985816
+    ],
+    "gain": 0.891,
+    "why": "B096.1 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 124, 15 syl pace 5.024 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b096.1",
+     "previous": null
+    }
+   },
+   {
     "id": "voice-b097",
     "asset": "ravi-b097",
     "time": [
-     871.061815,
-     879.010523
+     899.435816,
+     904.831483
     ],
     "gain": 0.891,
-    "why": "B097 line, Ravi placeholder, SKEL-FIX-B097 re-pin: new take lead 0, onset 733.538730 = B096 speech end 733.024875 + 0.514 gap, speech end 741.434458 leaves 0.514 gap to B097a onset 741.948313 (B096/B097a/B099 window fixed, gaps balanced, both <=0.8). Gain = -1 dB rule.",
+    "why": "B097 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 108, 22 syl pace 5.262 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b097",
@@ -543,17 +1058,107 @@
     }
    },
    {
-    "id": "voice-b097a",
-    "asset": "ravi-b097a",
+    "id": "voice-b097.1",
+    "asset": "ravi-b097.1",
     "time": [
-     879.536232,
-     887.410065
+     905.281483,
+     907.158275
     ],
     "gain": 0.891,
-    "why": "B097a line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B097.1 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 145, 9 syl pace 5.146 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
-     "ravi": "ravi-b097a",
+     "ravi": "ravi-b097.1",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b097.2",
+    "asset": "ravi-b097.2",
+    "time": [
+     907.608275,
+     910.795442
+    ],
+    "gain": 0.891,
+    "why": "B097.2 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 115, 16 syl pace 5.02 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b097.2",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b097.3",
+    "asset": "ravi-b097.3",
+    "time": [
+     911.245442,
+     916.02065
+    ],
+    "gain": 0.891,
+    "why": "B097.3 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 115, 19 syl pace 5.103 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b097.3",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b098",
+    "asset": "ravi-b098",
+    "time": [
+     916.47065,
+     925.875025
+    ],
+    "gain": 0.891,
+    "why": "B098 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 100, 40 syl pace 4.894 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b098",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b098.1",
+    "asset": "ravi-b098.1",
+    "time": [
+     926.325025,
+     931.97365
+    ],
+    "gain": 0.891,
+    "why": "B098.1 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 115, 24 syl pace 5.066 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b098.1",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b098.2",
+    "asset": "ravi-b098.2",
+    "time": [
+     932.42365,
+     935.477358
+    ],
+    "gain": 0.891,
+    "why": "B098.2 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 115, 15 syl pace 4.912 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b098.2",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b098.3",
+    "asset": "ravi-b098.3",
+    "time": [
+     935.927358,
+     940.19115
+    ],
+    "gain": 0.891,
+    "why": "B098.3 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 108, 17 syl pace 5.103 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b098.3",
      "previous": null
     }
    },
@@ -561,8 +1166,8 @@
     "id": "voice-b099",
     "asset": "ravi-b099",
     "time": [
-     887.986003,
-     895.495378
+     940.766921,
+     948.276296
     ],
     "gain": 0.891,
     "why": "B099 line, Ravi placeholder, SKEL-FIX-B099 re-pin: onset = B097a speech end 749.676771 + 0.650 gap, speech end 757.836146 leaves 0.615 gap to B102 onset 758.451188. Gain = -1 dB rule.",
