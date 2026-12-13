@@ -365,3 +365,8 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Claim the pending REF row whose claim_path dl is nearest and beats are B049+ (13864 U05 before 13811 U03/14023 U09 this cycle); beat-file column first, exact cites re-grepped at write time L-536 (:16 main beats, :18 sub-beats), missing_cells recomputed, ok0 until other columns filled.
 - GH: census (head+job/manifesto/templates) + one fetch2 (REF+beat files) + land-check + commit, reserve re-land only. No serial fetch3 (FWD-0848 GH6/5 breach, L-534 land-budget).
 - Check: grep FWD-0903 plans/jobs/ctx/13864.md plans/context/units/unit-05/REF.md plans/context/reports/REF-U05-R.md >=1 each.
+
+## 64. Main REF-U03-R+U09-R claim (main 09:08 EST, main0905, GH<=4+1)
+- Claim BOTH remaining pending t-065 REF rows in one cycle when beat columns are landable: U03 fill 17/17 exact (B021:16, B022-B031:15, B032-B035:16, B035.1:18, B036:16), U09 re-verify existing column at fresh head instead of refilling. All five claim_path rows claimed before dl.
+- Wave size from measurement: 6 workers (lease), not stale body 11 — 11-worker orchestration timed out 8x at 900s. Name deviation in HQ/manifesto.
+- Check: grep main0905 plans/jobs/ctx/13811.md plans/jobs/ctx/14023.md plans/context/reports/REF-U03-R.md plans/context/reports/REF-U09-R.md >=1 each.
