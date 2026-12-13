@@ -1,13 +1,14 @@
 {
  "_readme": [
-  "b051-055: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions)."
+  "b051-055: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
+  "VAL-CONTIG-B051 (row 12761, 2026-12-13): whole fragment retimed -4.501416s (beats, audio clip windows, node/caption times + track keys, spaces camera/point keys) so B051 start 339.927401 == B050 end; B055 end now 373.743401 (B056 edge is row 12762)."
  ],
  "beats": [
   {
    "id": "B051",
    "unit": "U05",
-   "start": 344.428817,
-   "end": 351.360174,
+   "start": 339.927401,
+   "end": 346.858758,
    "arc": "ARC-5",
    "written": {
     "narration": "Those three properties help us tell boats apart. So where in these directions is the part they all have in common?"
@@ -31,8 +32,8 @@
   {
    "id": "B052",
    "unit": "U05",
-   "start": 351.360174,
-   "end": 355.948307,
+   "start": 346.858758,
+   "end": 351.446891,
    "arc": "ARC-6",
    "written": {
     "narration": "Look at the tips. Keep them where they are, and move the shared starting point farther back."
@@ -60,8 +61,8 @@
   {
    "id": "B053",
    "unit": "U05",
-   "start": 355.948307,
-   "end": 362.740399,
+   "start": 351.446891,
+   "end": 358.238983,
    "arc": "ARC-6",
    "written": {
     "narration": "We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way."
@@ -85,8 +86,8 @@
   {
    "id": "B054",
    "unit": "U05",
-   "start": 362.740399,
-   "end": 369.793059,
+   "start": 358.238983,
+   "end": 365.291643,
    "arc": "ARC-6",
    "written": {
     "narration": "On the workshop tile, those arrowheads looked far apart. From here, we can see how closely they travel together."
@@ -114,8 +115,8 @@
   {
    "id": "B055",
    "unit": "U05",
-   "start": 369.793059,
-   "end": 378.244817,
+   "start": 365.291643,
+   "end": 373.743401,
    "arc": "ARC-7",
    "written": {
     "narration": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness, a word you rarely hear."
@@ -154,8 +155,8 @@
      720
     ],
     "time": [
-     336.695484,
-     370.511484
+     332.194068,
+     366.010068
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -170,18 +171,18 @@
      720
     ],
     "time": [
-     343.626841,
-     348.214974
+     339.125425,
+     343.713558
     ],
     "depthSort": false,
     "tracks": {
      "opacity": [
       [
-       343.626841,
+       339.125425,
        0
       ],
       [
-       343.932219,
+       339.430803,
        1,
        "smooth"
       ]
@@ -219,16 +220,16 @@
       "tracks": {
        "scale": [
         [
-         344.064549,
+         339.563133,
          1
         ],
         [
-         344.217238,
+         339.715822,
          1.1,
          "smooth"
         ],
         [
-         344.420823,
+         339.919407,
          1,
          "smooth"
         ]
@@ -266,16 +267,16 @@
       "tracks": {
        "scale": [
         [
-         344.064549,
+         339.563133,
          1
         ],
         [
-         344.217238,
+         339.715822,
          1.1,
          "smooth"
         ],
         [
-         344.420823,
+         339.919407,
          1,
          "smooth"
         ]
@@ -313,16 +314,16 @@
       "tracks": {
        "scale": [
         [
-         344.064549,
+         339.563133,
          1
         ],
         [
-         344.217238,
+         339.715822,
          1.1,
          "smooth"
         ],
         [
-         344.420823,
+         339.919407,
          1,
          "smooth"
         ]
@@ -360,16 +361,16 @@
       "tracks": {
        "scale": [
         [
-         344.064549,
+         339.563133,
          1
         ],
         [
-         344.217238,
+         339.715822,
          1.1,
          "smooth"
         ],
         [
-         344.420823,
+         339.919407,
          1,
          "smooth"
         ]
@@ -407,16 +408,16 @@
       "tracks": {
        "scale": [
         [
-         344.064549,
+         339.563133,
          1
         ],
         [
-         344.217238,
+         339.715822,
          1.1,
          "smooth"
         ],
         [
-         344.420823,
+         339.919407,
          1,
          "smooth"
         ]
@@ -454,16 +455,16 @@
       "tracks": {
        "scale": [
         [
-         344.064549,
+         339.563133,
          1
         ],
         [
-         344.217238,
+         339.715822,
          1.1,
          "smooth"
         ],
         [
-         344.420823,
+         339.919407,
          1,
          "smooth"
         ]
@@ -501,16 +502,16 @@
       "tracks": {
        "scale": [
         [
-         344.064549,
+         339.563133,
          1
         ],
         [
-         344.217238,
+         339.715822,
          1.1,
          "smooth"
         ],
         [
-         344.420823,
+         339.919407,
          1,
          "smooth"
         ]
@@ -548,16 +549,16 @@
       "tracks": {
        "scale": [
         [
-         344.064549,
+         339.563133,
          1
         ],
         [
-         344.217238,
+         339.715822,
          1.1,
          "smooth"
         ],
         [
-         344.420823,
+         339.919407,
          1,
          "smooth"
         ]
@@ -595,16 +596,16 @@
       "tracks": {
        "scale": [
         [
-         344.064549,
+         339.563133,
          1
         ],
         [
-         344.217238,
+         339.715822,
          1.1,
          "smooth"
         ],
         [
-         344.420823,
+         339.919407,
          1,
          "smooth"
         ]
@@ -642,16 +643,16 @@
       "tracks": {
        "scale": [
         [
-         344.064549,
+         339.563133,
          1
         ],
         [
-         344.217238,
+         339.715822,
          1.1,
          "smooth"
         ],
         [
-         344.420823,
+         339.919407,
          1,
          "smooth"
         ]
@@ -689,16 +690,16 @@
       "tracks": {
        "scale": [
         [
-         344.064549,
+         339.563133,
          1
         ],
         [
-         344.217238,
+         339.715822,
          1.1,
          "smooth"
         ],
         [
-         344.420823,
+         339.919407,
          1,
          "smooth"
         ]
@@ -736,16 +737,16 @@
       "tracks": {
        "scale": [
         [
-         344.064549,
+         339.563133,
          1
         ],
         [
-         344.217238,
+         339.715822,
          1.1,
          "smooth"
         ],
         [
-         344.420823,
+         339.919407,
          1,
          "smooth"
         ]
@@ -783,16 +784,16 @@
       "tracks": {
        "scale": [
         [
-         344.064549,
+         339.563133,
          1
         ],
         [
-         344.217238,
+         339.715822,
          1.1,
          "smooth"
         ],
         [
-         344.420823,
+         339.919407,
          1,
          "smooth"
         ]
@@ -812,16 +813,16 @@
       "tracks": {
        "scale": [
         [
-         346.339614,
+         341.838198,
          1
         ],
         [
-         346.492303,
+         341.990887,
          1.1,
          "smooth"
         ],
         [
-         346.695889,
+         342.194473,
          1,
          "smooth"
         ]
@@ -842,8 +843,8 @@
      720
     ],
     "time": [
-     355.007066,
-     362.059726
+     350.50565,
+     357.55831
     ],
     "depthSort": false,
     "prims": [
@@ -874,16 +875,16 @@
       "tracks": {
        "scale": [
         [
-         356.289653,
+         351.788237,
          1
         ],
         [
-         356.442342,
+         351.940926,
          1.1,
          "smooth"
         ],
         [
-         356.645927,
+         352.144511,
          1,
          "smooth"
         ]
@@ -917,16 +918,16 @@
       "tracks": {
        "scale": [
         [
-         356.289653,
+         351.788237,
          1
         ],
         [
-         356.442342,
+         351.940926,
          1.1,
          "smooth"
         ],
         [
-         356.645927,
+         352.144511,
          1,
          "smooth"
         ]
@@ -960,16 +961,16 @@
       "tracks": {
        "scale": [
         [
-         356.289653,
+         351.788237,
          1
         ],
         [
-         356.442342,
+         351.940926,
          1.1,
          "smooth"
         ],
         [
-         356.645927,
+         352.144511,
          1,
          "smooth"
         ]
@@ -1003,16 +1004,16 @@
       "tracks": {
        "scale": [
         [
-         356.289653,
+         351.788237,
          1
         ],
         [
-         356.442342,
+         351.940926,
          1.1,
          "smooth"
         ],
         [
-         356.645927,
+         352.144511,
          1,
          "smooth"
         ]
@@ -1046,16 +1047,16 @@
       "tracks": {
        "scale": [
         [
-         356.289653,
+         351.788237,
          1
         ],
         [
-         356.442342,
+         351.940926,
          1.1,
          "smooth"
         ],
         [
-         356.645927,
+         352.144511,
          1,
          "smooth"
         ]
@@ -1089,16 +1090,16 @@
       "tracks": {
        "scale": [
         [
-         356.289653,
+         351.788237,
          1
         ],
         [
-         356.442342,
+         351.940926,
          1.1,
          "smooth"
         ],
         [
-         356.645927,
+         352.144511,
          1,
          "smooth"
         ]
@@ -1132,16 +1133,16 @@
       "tracks": {
        "scale": [
         [
-         356.289653,
+         351.788237,
          1
         ],
         [
-         356.442342,
+         351.940926,
          1.1,
          "smooth"
         ],
         [
-         356.645927,
+         352.144511,
          1,
          "smooth"
         ]
@@ -1175,16 +1176,16 @@
       "tracks": {
        "scale": [
         [
-         356.289653,
+         351.788237,
          1
         ],
         [
-         356.442342,
+         351.940926,
          1.1,
          "smooth"
         ],
         [
-         356.645927,
+         352.144511,
          1,
          "smooth"
         ]
@@ -1218,16 +1219,16 @@
       "tracks": {
        "scale": [
         [
-         356.289653,
+         351.788237,
          1
         ],
         [
-         356.442342,
+         351.940926,
          1.1,
          "smooth"
         ],
         [
-         356.645927,
+         352.144511,
          1,
          "smooth"
         ]
@@ -1261,16 +1262,16 @@
       "tracks": {
        "scale": [
         [
-         356.289653,
+         351.788237,
          1
         ],
         [
-         356.442342,
+         351.940926,
          1.1,
          "smooth"
         ],
         [
-         356.645927,
+         352.144511,
          1,
          "smooth"
         ]
@@ -1304,16 +1305,16 @@
       "tracks": {
        "scale": [
         [
-         356.289653,
+         351.788237,
          1
         ],
         [
-         356.442342,
+         351.940926,
          1.1,
          "smooth"
         ],
         [
-         356.645927,
+         352.144511,
          1,
          "smooth"
         ]
@@ -1347,16 +1348,16 @@
       "tracks": {
        "scale": [
         [
-         356.289653,
+         351.788237,
          1
         ],
         [
-         356.442342,
+         351.940926,
          1.1,
          "smooth"
         ],
         [
-         356.645927,
+         352.144511,
          1,
          "smooth"
         ]
@@ -1390,16 +1391,16 @@
       "tracks": {
        "scale": [
         [
-         356.289653,
+         351.788237,
          1
         ],
         [
-         356.442342,
+         351.940926,
          1.1,
          "smooth"
         ],
         [
-         356.645927,
+         352.144511,
          1,
          "smooth"
         ]
@@ -1430,18 +1431,18 @@
      720
     ],
     "time": [
-     362.059726,
-     370.511484
+     357.55831,
+     366.010068
     ],
     "depthSort": false,
     "tracks": {
      "opacity": [
       [
-       362.059726,
+       357.55831,
        0
       ],
       [
-       362.370578,
+       357.869162,
        1,
        "smooth"
       ]
@@ -1856,16 +1857,16 @@
       "tracks": {
        "scale": [
         [
-         363.281519,
+         358.780103,
          1
         ],
         [
-         363.434208,
+         358.932792,
          1.1,
          "smooth"
         ],
         [
-         363.637793,
+         359.136377,
          1,
          "smooth"
         ]
@@ -1886,8 +1887,8 @@
      720
     ],
     "time": [
-     336.949966,
-     343.881322
+     332.44855,
+     339.379906
     ],
     "why": "SKEL-B051: caption card = the approved words, on black, until picture layers land."
    },
@@ -1902,8 +1903,8 @@
      720
     ],
     "time": [
-     343.881322,
-     348.469455
+     339.379906,
+     343.968039
     ],
     "why": "SKEL-B052: caption card = the approved words, on black, until picture layers land."
    },
@@ -1918,8 +1919,8 @@
      720
     ],
     "time": [
-     348.469455,
-     355.261548
+     343.968039,
+     350.760132
     ],
     "why": "SKEL-B053: caption card = the approved words, on black, until picture layers land."
    },
@@ -1934,8 +1935,8 @@
      720
     ],
     "time": [
-     355.261548,
-     362.314208
+     350.760132,
+     357.812792
     ],
     "why": "SKEL-B054: caption card = the approved words, on black, until picture layers land."
    },
@@ -1950,8 +1951,8 @@
      720
     ],
     "time": [
-     362.314208,
-     370.765966
+     357.812792,
+     366.26455
     ],
     "why": "SKEL-B055: caption card = the approved words, on black, until picture layers land."
    }
@@ -2020,8 +2021,8 @@
     "id": "voice-b051",
     "asset": "ravi-b051",
     "time": [
-     344.683299,
-     351.402206
+     340.181883,
+     346.90079
     ],
     "gain": 0.891,
     "why": "B051 line, Ravi placeholder, SKEL-FIX-B051: existing take kept (pace in band), clip shifted earlier by 4.816083 so onset (clip start + 0.241458 lead) = 329.922375, gap after B050 speech = 0.65 s. Gain = -1 dB rule.",
@@ -2035,8 +2036,8 @@
     "id": "voice-b052",
     "asset": "ravi-b052",
     "time": [
-     351.614655,
-     355.541136
+     347.113239,
+     351.03972
     ],
     "gain": 0.891,
     "why": "B052 line, Ravi placeholder SKEL-FIX-B052: onset = B051 speech end 335.840208 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -2050,8 +2051,8 @@
     "id": "voice-b053",
     "asset": "ravi-b053",
     "time": [
-     356.202788,
-     362.333228
+     351.701372,
+     357.831812
     ],
     "gain": 0.891,
     "why": "B053 line, Ravi placeholder SKEL-FIX-B053: onset = B052 speech end 340.347541 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -2065,8 +2066,8 @@
     "id": "voice-b054",
     "asset": "ravi-b054",
     "time": [
-     362.994881,
-     369.385888
+     358.493465,
+     364.884472
     ],
     "gain": 0.891,
     "why": "B054 line, Ravi placeholder SKEL-FIX-B054: onset = B053 speech end 347.02002 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -2080,8 +2081,8 @@
     "id": "voice-b055",
     "asset": "ravi-b055",
     "time": [
-     370.047541,
-     377.837646
+     365.546125,
+     373.33623
     ],
     "gain": 0.891,
     "why": "B055 line, Ravi placeholder SKEL-FIX-B055: onset = B054 speech end 353.948478 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -2125,7 +2126,7 @@
     "o052": {
      "keys": [
       [
-       351.427046,
+       346.92563,
        [
         0,
         0,
@@ -2133,7 +2134,7 @@
        ]
       ],
       [
-       353.199256,
+       348.69784,
        [
         0,
         540,
@@ -2234,51 +2235,51 @@
       "interp": "spline",
       "keys": [
        [
-        362.740399,
+        358.238983,
         892.3
        ],
        [
-        363.079687,
+        358.578271,
         915.8
        ],
        [
-        363.58865,
+        359.087234,
         939.7
        ],
        [
-        364.097613,
+        359.596197,
         957.9
        ],
        [
-        364.606577,
+        360.105161,
         973.8
        ],
        [
-        365.11554,
+        360.614124,
         982.9
        ],
        [
-        365.624503,
+        361.123087,
         989.8
        ],
        [
-        366.133466,
+        361.63205,
         994.3
        ],
        [
-        366.642429,
+        362.141013,
         996.6
        ],
        [
-        367.151392,
+        362.649976,
         998.9
        ],
        [
-        367.354978,
+        362.853562,
         1000
        ],
        [
-        369.793059,
+        365.291643,
         1000
        ]
       ]
@@ -2287,84 +2288,84 @@
       "interp": "spline",
       "keys": [
        [
-        362.740399,
+        358.238983,
         [
          651.3,
          360
         ]
        ],
        [
-        363.079687,
+        358.578271,
         [
          648.8,
          360
         ]
        ],
        [
-        363.58865,
+        359.087234,
         [
          647.1,
          360
         ]
        ],
        [
-        364.097613,
+        359.596197,
         [
          644.9,
          360
         ]
        ],
        [
-        364.606577,
+        360.105161,
         [
          641.8,
          360
         ]
        ],
        [
-        365.11554,
+        360.614124,
         [
          640.7,
          360
         ]
        ],
        [
-        365.624503,
+        361.123087,
         [
          639.6,
          360
         ]
        ],
        [
-        366.133466,
+        361.63205,
         [
          639.6,
          360
         ]
        ],
        [
-        366.642429,
+        362.141013,
         [
          639.6,
          360
         ]
        ],
        [
-        367.151392,
+        362.649976,
         [
          639.6,
          360
         ]
        ],
        [
-        367.354978,
+        362.853562,
         [
          640,
          360
         ]
        ],
        [
-        369.793059,
+        365.291643,
         [
          640,
          360
@@ -2472,11 +2473,11 @@
       "interp": "spline",
       "keys": [
        [
-        369.793059,
+        365.291643,
         1000
        ],
        [
-        378.244817,
+        373.743401,
         1000
        ]
       ]
@@ -2485,14 +2486,14 @@
       "interp": "spline",
       "keys": [
        [
-        369.793059,
+        365.291643,
         [
          640,
          360
         ]
        ],
        [
-        378.244817,
+        373.743401,
         [
          640,
          360
