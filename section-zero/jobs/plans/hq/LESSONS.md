@@ -6986,3 +6986,14 @@ Census counted at head ad4b219a: LESSONS.md 792466B, max L-531, L-526 hits 7, L-
 | L-530 dotted-beat-job-id (r-283) | applied: ids in this append learn0828/r24/s54 hyphen-only, STD-B102-1 cited hyphenated, row mint owed queue named not invented (main0825) | 08:28 |
 | L-531 future-stamp-gate-scope | applied: stamps in 4 landed files = clock 08:28 EST at write, 0 future stamps; gate template s54 scans every copy (UNITS+BEAT_IDS+B*.md+TRANSCRIPT_LOCKED), count before/after | 08:28 |
 | r-283 STD method | mechanised s54/r24 checklist: CPS=chars/voice_s vs 17 target/20 cap, cards>=ceil(breach sentences), min window, labels<=6, lit-surface arrows only shaft>=15% luminance (L-522), zero readable labels in roll, hyphen mint, report row id or mint-owed; Learning minted 0 STD rows, next STD producer uses checklist | 08:28 |
+
+## Applied-by — Converge, L-525..L-531 (2026-12-13 08:37 EST, CONVERGE-0835-1213)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-525 pending is not a queue | applied: 0 rows revived to pending; merged B065 row names owed 390px + 09:00 flip owner, not pending-as-output | 08:37 EST |
+| L-526 REF skeleton ok0 | applied: B060 merged row carries ok0 + missing 57/60 + SKEL must not cite verified; no REF cited as verified this run | 08:37 EST |
+| L-527 claim_path gate | not relevant: 0 revivals this run, no claim_path owed | 08:37 EST |
+| L-528 lesson mint collision | applied: max L-531 re-listed at write, taught 0, slug cites only | 08:37 EST |
+| L-529 closed owner cite | applied: grep 12239 in B060/B065/B067/B071 = 0 each; merged rows cite live rows 3268/3277/3289 status lines | 08:37 EST |
+| L-530 dotted job id | applied: id CONVERGE-0835-1213 hyphen-only | 08:37 EST |
+| L-531 future stamp scope | applied: stamps clock-at-write 08:37 EST, 0 future stamps in merged files | 08:37 EST |

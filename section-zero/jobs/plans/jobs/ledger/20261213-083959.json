@@ -1,0 +1,131 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-083830.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch e2a9bb7 ledger (1 jobs)",
+  "enqueued_at": 1797169110.8501275
+ },
+ {
+  "job_id": "CTX-CITESWEEP-1415",
+  "author": "ravi",
+  "files": [
+   "context/B068.md",
+   "context/B074.md",
+   "context/B075.1.md",
+   "context/B075.md",
+   "context/B077.md",
+   "context/B079.1.md",
+   "context/B081.md",
+   "context/B082.1.md",
+   "context/B082.2.md",
+   "context/B086.2.md",
+   "context/B086.5.md",
+   "context/B092.1.md",
+   "context/B094.6.md",
+   "context/reports/CTX-CITESWEEP-1415.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 51,
+  "beat_bytes": {
+   "B068.md": [
+    104953,
+    105037
+   ],
+   "B074.md": [
+    144571,
+    144630
+   ],
+   "B075.1.md": [
+    80255,
+    80285
+   ],
+   "B075.md": [
+    114381,
+    114471
+   ],
+   "B077.md": [
+    143564,
+    143624
+   ],
+   "B079.1.md": [
+    93606,
+    93616
+   ],
+   "B081.md": [
+    129246,
+    129574
+   ],
+   "B082.1.md": [
+    90994,
+    91004
+   ],
+   "B082.2.md": [
+    99954,
+    99964
+   ],
+   "B086.2.md": [
+    88296,
+    88350
+   ],
+   "B086.5.md": [
+    87505,
+    87535
+   ],
+   "B092.1.md": [
+    99261,
+    99301
+   ],
+   "B094.6.md": [
+    89333,
+    89461
+   ],
+   "CTX-CITESWEEP-1415.md": [
+    0,
+    2301
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "OBSERVE/done-unreviewed: citegate scan 317->261: src/ alias normalisation in 14 files (96->40 defects), plan-ready 113->113, remaining 261 named in row",
+  "enqueued_at": 1797169111.3471217
+ },
+ {
+  "job_id": "SYNC-MERGE-0839",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12764.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0839",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-13/panels_v1.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
