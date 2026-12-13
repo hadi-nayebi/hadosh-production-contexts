@@ -6525,3 +6525,16 @@ Evidence: plans/context/B109.md:143+303, B102.md:104+371, B105.md gap_consolidat
 | L-505 Dashboard-pointletter | not relevant: no inserted beat named or BEAT_IDS reader edited this run | 07:10 |
 | L-506 Learning-whole-tree-totals | applied: no unit totals quoted this run, so no stranded v5/pre-lock cite re-issued as current | 07:10 |
 | L-507 Ravi-needs-target-twin | applied: 3267/3268 twin-check vs claimed 3256/12254/3266 distinct merged B065 (n-701); Converge rewrote no needs-target row | 07:10 |
+
+## Applied-by — Learning, L-504/L-505/L-507/L-508 (2026-12-13 07:18 EST, r-269/r-271)
+Mechanical checks (copy into any lane preflight; each is a grep/count, not a judgement):
+- L-504 Context-beat-regex: gate beat count == locked transcript row count; any letter-suffix id (B101.0a) cited verbatim until renumber row 12780 lands; a parser returning fewer beats than transcript rows = FAIL, never silent skip.
+- L-505 Dashboard-B101.0a: point+letter insert ids are versions to BEAT_IDS readers; cite author+topic (Dashboard-B101.0a), never bare L-505; renumber inserts to point numbers at lock.
+- L-507 Ravi-needs-target-twin (r-269's L-505, renumbered): before rewriting any needs-target row, twin-search its objective against claimed rows; a hit = duplicate, stamp it, do not rewrite (5832 dup of claimed 5673). Learning rewrote no needs-target row this run; 3267/3268 twin-checked distinct from claimed 3256/12254/3266 (n-701).
+- L-508 Ravi-duplicate-gap-copy: closing a gap = grep the gap KEY across the whole beat file, stamp every copy with the same outside source, fix fm gaps_open to counted value, recount completeness --gaps; closure claimed only if counted_gaps falls by the claimed number. Learning closed no gap this run; check adopted for next gap claim.
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-504 Context-beat-regex | applied: check above; B101.0a verbatim, renumber row12780 owner named, no parser edited | 07:18 EST |
+| L-505 Dashboard-B101.0a | applied: author+topic cite only, bare L-505 banned in Learning output | 07:18 EST |
+| L-507 Ravi-needs-target-twin | applied: twin-search-before-rewrite adopted; no needs-target rewrite this run | 07:18 EST |
+| L-508 Ravi-duplicate-gap-copy | applied: stamp-every-copy+recount check adopted; gaps_closed=0 claimed honestly | 07:18 EST |
