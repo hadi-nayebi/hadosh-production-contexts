@@ -110,8 +110,12 @@ def setup(shot):
     # camera
     cam = bpy.data.cameras.new('cam'); cam.lens = shot.get('lens', 50); co = bpy.data.objects.new('cam', cam)
     bpy.context.collection.objects.link(co); sc.camera = co
-    co.location = shot['eye']; d = Vector(shot['target']) - Vector(shot['eye'])
-    co.rotation_mode = 'QUATERNION'; co.rotation_quaternion = d.to_track_quat('-Z', 'Y')
+    co.location = shot['eye']; f = (Vector(shot['target']) - Vector(shot['eye'])).normalized()
+    u = Vector(shot.get('up', (0, 0, 1)))
+    if abs(f.dot(u.normalized())) > 0.9: u = Vector((0, 1, 0))
+    x = f.cross(u).normalized(); y = x.cross(f).normalized()
+    M = Matrix((x, y, -f)).transposed()
+    co.rotation_mode = 'QUATERNION'; co.rotation_quaternion = M.to_quaternion()
     if shot.get('roll'): co.rotation_quaternion = co.rotation_quaternion @ Matrix.Rotation(math.radians(shot['roll']), 4, 'Z').to_quaternion()
     cam.clip_end = 1000
     return sc, co
