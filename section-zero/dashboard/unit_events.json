@@ -1,0 +1,44 @@
+{
+ "_note": "Dated Hadi stamps per unit, each with its source. Updated by the MAIN-CHAT SYNC step when the main chat/HQ reports an approval, lock or stamp. Lock state itself is read from TRANSCRIPT_LOCKED.md, not here.",
+ "unit-01": {
+  "approved": "2026-12-12 18:26",
+  "pdf": "PDF v9 100%",
+  "src": "UNITS.md UNIT-01 APPROVED (sha 3900601b)"
+ },
+ "unit-02": {
+  "locked": "2026-12-12 19:19",
+  "visuals_stamped": "2026-12-12 23:02",
+  "pdf": "PDF v2 89% · v3 building",
+  "src": "units/unit-02/TRANSCRIPT_v1.md header + MEMORY Unit 2 stamp"
+ },
+ "unit-03": {
+  "locked": "2026-12-12 20:28",
+  "visuals_stamped": "2026-12-13 00:10",
+  "pdf": "PDF v3 91% (not shown)",
+  "src": "TRANSCRIPT_LOCKED.md + MEMORY Unit 3 stamp 00:10"
+ },
+ "unit-04": {
+  "locked": "2026-12-12 21:03",
+  "pdf": "PDF v3 90.5 · Hadi 01:48: fix P17/P18, v4 building, stamps next",
+  "src": "TRANSCRIPT_LOCKED.md + main chat 01:42/01:48"
+ },
+ "unit-05": {
+  "locked": "2026-12-12 22:25",
+  "pdf": "PDF v2 not shown (10/17 new panels OFF) · v3 building",
+  "src": "TRANSCRIPT_LOCKED.md + main chat 01:42"
+ },
+ "unit-06": {
+  "locked": "2026-12-12 23:53",
+  "pdf": "PDF row 8534",
+  "src": "TRANSCRIPT_LOCKED.md"
+ },
+ "unit-07": {
+  "locked": "2026-12-13 01:00",
+  "pdf": "PDF worker 01:01",
+  "src": "TRANSCRIPT_LOCKED.md (A5)"
+ },
+ "unit-10": {
+  "pdf": "transcript v7 02:15, awaiting Hadi's full listen",
+  "src": "units/unit-08/TRANSCRIPT_v7.md + main chat 02:15"
+ }
+}

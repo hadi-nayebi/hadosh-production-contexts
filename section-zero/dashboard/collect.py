@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 98  # v98: xchk parser missed '- HH:MM teamwork auditNN | noema xchk: 6, agree 4/6' lines (leading dash) and 'xchk: 6 agree' no-comma form — showed 22:46 age161 stale at 01:27 though fresh 01:17 agree4/6 in dispatcher LOG; optional dash + optional comma. v97: panel deadline — collect timed out 150s x2 at 00:59/01:02 under load 17 + VM reboot, snapshot stayed 00:44; past 110s non-essential panels serve previous snapshot panel labelled stale instead of blowing caller timeout (row 8384 recurrence). v96: trajectories plan_ready history (all-files universe, 120) vs film canonical 99 note still claimed real churn after v95 universe proof — lag now vs quality.plan_ready_all_files, universes named, never churn from cross-universe subtraction; completeness denominator-break note; lessons heading-gap/future-heading ids named apart from owed. v95: quality plan_ready counted every B*.md incl point beats (123) beside canonical 124-beat tree/film 99, scan_delta note falsely claimed mid-collect churn (only 3 beat files changed in window) — stats now intersects final_script ids, all-files count kept apart; v94: xchk HH:MM stamp from yesterday read as future today (age -1357 stale=false at 00:09, xchk 22:46 prev day) — negative age beyond 5m rolls back a day; v93: workers_vs_rows split by swarm — side-lane claims (STD/CTXREV/REVIEW) are not dispatcher slots, delta -6 at 23:45 was scope mismatch not ghost workers (flag 2248-2); v92: FLAGS 'not closed ... stays open' is not closed (2248-2 false-closed snapshot398, v87 last-segment 'closed' substring ignored negation); v91: context_units=len(groups) not unit dirs incl retired tombstones (21 vs 17); ghost since = latest body claimed line when fm updated stale (6057 claimed 23:12 read since 08:50 ghost); sign-aware agents/credited notes; staged runtime age/head staleness; STATS changed-live beside age-future. v90: film_pipeline notes use beats_total, not hardcoded 124 (point beats B035.1 etc. made universe 129, UNIT-ANCHOR-2303); v89: exact runtime_gap_s (page recomputed 13:17-4:38=8:39 vs exact 518.4s=8:38), origins not-active named, workers-vs-running-rows mismatch, quality pct 1dp (1311/1315=99.7 not 100), beats credited gap; v88: mtime stamps via hmd() not hm() — yesterday 23:43 TIMINGS read as future stale_since today (v39 class, 8 sites); v87: FLAGS status may contain ' | ' (refresh appends) — split first 5 pipes only, parked promotion row was dropped, FLAGS tile false 0/0; cross-panel lag/scope notes
+VERSION = 102  # v102: panelcache atexit flush (64MB jobrec) outlived timeout150 after ok printed 01:58, SIGTERM re-entered _flush re-dumping all — flush guard + dirty cleared up front + term handler exits during flush (test_v102 planted). v101: ONE beat universe = unitmap.py (UNITS.md + TRANSCRIPT_LOCKED + BEAT_IDS aliases), BEATS grouped by unit with state chips, stretch rows = units, tree groups = unitmap units, stats canonical = unit universe; was final_script.json letter ids 124 flat (Hadi 01:40 screenshot: 75a/94a-j shown, B035.1/B068.1 missing); self-test refuses alias/version ids (test_v100.py planted). v100: workers running=None (writer stall, log 01:18) notes claimed 'matches running job rows' + 'vs dispatcher claim None: 4 more' — None is unknown, notes name last log claim + scope split, never match/delta; staged_stale with staged_note=null now names heads; lessons heading_gap_ids get a note (definitions absent, applied rows exist — not owed); flags due_ids get due_note naming terminal row. v99: v97 deadline stale panel sets trajectories.stale=true (bool); v87 cross-panel (_tj.get('stale') or {}).get crashed ok=false 01:38 — guard isinstance dict, age None when bool. v98: xchk parser missed '- HH:MM teamwork auditNN | noema xchk: 6, agree 4/6' lines (leading dash) and 'xchk: 6 agree' no-comma form — showed 22:46 age161 stale at 01:27 though fresh 01:17 agree4/6 in dispatcher LOG; optional dash + optional comma. v97: panel deadline — collect timed out 150s x2 at 00:59/01:02 under load 17 + VM reboot, snapshot stayed 00:44; past 110s non-essential panels serve previous snapshot panel labelled stale instead of blowing caller timeout (row 8384 recurrence). v96: trajectories plan_ready history (all-files universe, 120) vs film canonical 99 note still claimed real churn after v95 universe proof — lag now vs quality.plan_ready_all_files, universes named, never churn from cross-universe subtraction; completeness denominator-break note; lessons heading-gap/future-heading ids named apart from owed. v95: quality plan_ready counted every B*.md incl point beats (123) beside canonical 124-beat tree/film 99, scan_delta note falsely claimed mid-collect churn (only 3 beat files changed in window) — stats now intersects final_script ids, all-files count kept apart; v94: xchk HH:MM stamp from yesterday read as future today (age -1357 stale=false at 00:09, xchk 22:46 prev day) — negative age beyond 5m rolls back a day; v93: workers_vs_rows split by swarm — side-lane claims (STD/CTXREV/REVIEW) are not dispatcher slots, delta -6 at 23:45 was scope mismatch not ghost workers (flag 2248-2); v92: FLAGS 'not closed ... stays open' is not closed (2248-2 false-closed snapshot398, v87 last-segment 'closed' substring ignored negation); v91: context_units=len(groups) not unit dirs incl retired tombstones (21 vs 17); ghost since = latest body claimed line when fm updated stale (6057 claimed 23:12 read since 08:50 ghost); sign-aware agents/credited notes; staged runtime age/head staleness; STATS changed-live beside age-future. v90: film_pipeline notes use beats_total, not hardcoded 124 (point beats B035.1 etc. made universe 129, UNIT-ANCHOR-2303); v89: exact runtime_gap_s (page recomputed 13:17-4:38=8:39 vs exact 518.4s=8:38), origins not-active named, workers-vs-running-rows mismatch, quality pct 1dp (1311/1315=99.7 not 100), beats credited gap; v88: mtime stamps via hmd() not hm() — yesterday 23:43 TIMINGS read as future stale_since today (v39 class, 8 sites); v87: FLAGS status may contain ' | ' (refresh appends) — split first 5 pipes only, parked promotion row was dropped, FLAGS tile false 0/0; cross-panel lag/scope notes
 # v85: any-panel last-good fallback (trend_dash SyntaxError blanked TRENDS 20:38); stamp_behind=owed not id-lag; workers corroborated; noema verdict takeover/xchk; film no-build-row note
 # v84: STATUS by file position (max() over history let 23:xx yesterday beat 20:12 today); trend_spawns from spawns.json trend rows
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
@@ -63,6 +63,8 @@ def stale_panel(name):
 HOME = os.path.expanduser('~')
 POL = HOME + '/workspace/section-zero/polish'
 P = POL + '/plans'; C = P + '/context'
+CTX_UNITS_MD = C + '/UNITS.md'
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 OUTDIR = os.path.dirname(os.path.abspath(__file__))
 REPO = 'hadi-nayebi/hadosh-production-contexts'
 VIDEO = 'muse/section-zero-polish'
@@ -423,8 +425,8 @@ def stats():
     # final_script universe (124), so intersect — 123 all-files beside
     # tree/film 99 read as 24 beats losing readiness mid-collect.
     try:
-        _fs = json.load(open(P + '/.sz_jobs_base/jobs/P062-full-video/final_script.json'))
-        _canon = {str(b.get('id') or b.get('beat')) for b in (_fs['beats'] if isinstance(_fs, dict) else _fs)}
+        import unitmap as _UM  # v100: canonical = unit universe (UNITS.md + locks), not final_script
+        _canon = set(_UM.build()['beats'])
     except Exception:
         _canon = set(pr_all)
     pr = [b for b in pr_all if b in _canon]
@@ -463,7 +465,7 @@ def stats():
             'median_min': round(statistics.median(mins), 2) if mins else None,
             'avg_min': round(sum(mins) / len(mins), 2) if mins else None,
             'over5': sum(m > 5 for m in mins), 'over10': sum(m > 10 for m in mins),
-            'plan_ready': len(pr), 'plan_ready_all_files': len(pr_all), 'plan_ready_noncanonical': len(pr_all)-len(pr), 'plan_ready_universe_note': f'plan_ready = canonical final_script beats ({len(_canon)}); all-files incl point beats = {len(pr_all)}', 'json_writes_since_1201': len(jw_after), 'json_writes_jobs': jw_after,
+            'plan_ready': len(pr), 'plan_ready_all_files': len(pr_all), 'plan_ready_noncanonical': len(pr_all)-len(pr), 'plan_ready_universe_note': f'plan_ready = unit-universe beats ({len(_canon)}, UNITS.md + locked transcripts); all-files incl point beats = {len(pr_all)}', 'json_writes_since_1201': len(jw_after), 'json_writes_jobs': jw_after,
             'json_writes_before_rule': len(jw_all) - len(jw_after),
             'last_jobs': last, 'last_jobs_minutes_missing': sum(1 for x in last if x['minutes'] is None), 'last_jobs_minutes_note': 'minutes blank in STATS.csv for these rows — no duration recorded, not 0', 'columns': cols,
             'noema': nfile,  # v9: from STATS-NOEMA.csv (STATS.csv is context-loop only)
@@ -475,29 +477,48 @@ def stats():
 
 # ---------------- beats ----------------
 def beats(jl, sx):
-    fs_path = P + '/.sz_jobs_base/jobs/P062-full-video/final_script.json'
-    fs = json.load(open(fs_path))
-    ids = [b.get('id') or b.get('beat') for b in (fs['beats'] if isinstance(fs, dict) else fs)]
-    ids = [str(b) if str(b).startswith('B') else 'B%03d' % int(b) for b in ids]
+    # v100 (Hadi 01:40): universe = unitmap (UNITS.md + locked transcripts + BEAT_IDS aliases), grouped by
+    # unit in locked order. Was final_script.json (old ChatGPT letter ids, 124, flat) — 75a/94a-j shown,
+    # B035.1/B049.1/B059.1/B068.1 missing.
+    import unitmap as UM
+    um = UM.build()
+    _errs = UM.self_test(um)
+    ids = um['beats']
     rows = sx.get('_rows', []) if isinstance(sx, dict) else []
     rev = sx.get('_rev', []) if isinstance(sx, dict) else []
     jdone = set(jl.get('_done_beats', [])) if isinstance(jl, dict) else set()
     jrun = set(jl.get('_running_beats', [])) if isinstance(jl, dict) else set()
-    wdone = {r['beat'] for r in rows} | jdone
-    revd = {r['beat'] for r in rev}
-    ready = _computed_ready()
-    out = []; tally = [0] * 5
+    _c = lambda b: UM.canon(b or '')[0]
+    wdone = {_c(r['beat']) for r in rows} | {_c(b) for b in jdone}
+    revd = {_c(r['beat']) for r in rev}
+    jrun = {_c(b) for b in jrun}
+    ready = {_c(b) for b in _computed_ready()}
+    st = {}; tally = [0] * 5
     for b in ids:
-        s = 4 if b in ready else 3 if b in revd else 2 if b in wdone else 1 if os.path.exists(f'{C}/{b}.md') else 0
-        tally[s] += 1
-        out.append({'id': b, 's': s, 'run': b in jrun})
+        s_ = 4 if b in ready else 3 if b in revd else 2 if b in wdone else 1 if os.path.exists(f'{C}/{b}.md') else 0
+        tally[s_] += 1; st[b] = s_
+    out = []; units_out = []
+    for u in um['units']:
+        ub = []
+        for b in u['beats']:
+            if b.get('hinge'):
+                continue
+            e = {'id': b['id'], 's': st[b['id']], 'run': b['id'] in jrun, 'unit': u['n']}
+            if b.get('versions'): e['v'] = b['versions']
+            if b.get('part'): e['part'] = b['part']
+            out.append(e); ub.append(b['id'])
+        units_out.append({'n': u['n'], 'label': u['label'], 'file': u['file'], 'title': u['title'], 'state': u['state'],
+                          'chips': u['chips'], 'beats': ub, 'beat_source': u['beat_source'],
+                          'plan_ready': sum(1 for x in ub if st[x] == 4), 'reviewed_or_ready': sum(1 for x in ub if st[x] >= 3)})
     _tally = dict(zip(['none', 'file_only', 'pass_done', 'reviewed', 'plan_ready'], tally))
-    # v57: tally is highest-state-only — reviewed 73 excludes the 51
-    # plan-ready beats, reading as 73/124 reviewed. Carry the union.
-    return {'beats': out, 'tally': _tally, 'reviewed_or_ready': _tally['reviewed'] + _tally['plan_ready'],
+    return {'beats': out, 'units': units_out, 'tally': _tally, 'reviewed_or_ready': _tally['reviewed'] + _tally['plan_ready'],
+            'total': len(ids), 'units_total': um['units_total'], 'units_by_state': um['units_by_state'],
+            'folded': um['folded'], 'alias_files': len(um['alias_files']), 'orphan_files': um['orphan_files'],
+            'self_test': 'PASS' if not _errs else _errs[:6],
             'tally_note': 'highest state only: reviewed excludes plan-ready; reviewed_or_ready = both',
+            'universe_note': f"{len(ids)} beats in {um['units_total']} units (UNITS.md + locked transcripts; point ids = inserted beats; letters = versions; {len(um['alias_files'])} old letter files are aliases, not beats; folded {', '.join(um['folded']) or 'none'})",
             'legend': ['none', 'file only', 'pass done', 'reviewed', 'plan-ready'],
-            'source': src(fs_path, {'also': 'context/B*.md, STATS.csv, CTX_JOBLIST.md'})}
+            'source': src(CTX_UNITS_MD, {'also': 'units/unit-NN json + TRANSCRIPT_LOCKED.md, BEAT_IDS.md, context/B*.md, STATS.csv, CTX_JOBLIST.md'})}
 
 # ---------------- live film ----------------
 def live():
@@ -747,46 +768,32 @@ def activity():
                        'file_changed': hmd(log_changed)}}
 # ---------------- stretch board ----------------
 def stretch(lv, bt, jl):
+    # v100: rows = real units (unitmap via beats panel), not b001-005 number groups (old ChatGPT stretches,
+    # Hadi 01:40: dashboard not grouped by the unit category). Live = a live fragment covers the unit's beats.
     live_frags = lv.get('fragments') if isinstance(lv, dict) and 'fragments' in lv else None
-    ids = [b['id'] for b in bt.get('beats', [])] if isinstance(bt, dict) else []
     bstate = {b['id']: b for b in bt.get('beats', [])} if isinstance(bt, dict) else {}
-    groups = []
-    if live_frags:
-        for fn in live_frags:
-            m = re.match(r'b(\d{3})-(\d{3})\.json', fn)
-            if m: groups.append((int(m.group(1)), int(m.group(2)), fn))
-    last = max([g[1] for g in groups], default=0)
-    maxn = max([int(re.match(r'B(\d+)', i).group(1)) for i in ids], default=last)
-    n = last + 1
-    while n <= maxn:
-        groups.append((n, min(n + 4, maxn), None)); n += 5
-    okf = HOME + '/workspace/goals/section-zero-polish-through-language-space/hidden_files/dashboard/HADI_OK.md'
-    hadi_ok = set()
-    try:
-        for l in open(okf):
-            m = re.match(r'^- (b\d{3}-\d{3})\b', l.strip())
-            if m: hadi_ok.add(m.group(1))
-    except Exception: pass
-    plan_docs = {os.path.basename(p).lower() for p in glob.glob(P + '/plan/PLN-*.md')}
+    fr = []
+    for fn in (live_frags or []):
+        m = re.match(r'b(\d{3})-(\d{3})\.json', fn)
+        if m: fr.append((int(m.group(1)), int(m.group(2))))
+    _n = lambda i: int(re.match(r'B(\d+)', i).group(1))
     verify_dir = P + '/verify'
     rows = []
-    for a, b, fn in groups:
-        name = 'b%03d-%03d' % (a, b)
-        gb = [i for i in ids if a <= int(re.match(r'B(\d+)', i).group(1)) <= b]
+    for u in (bt.get('units') or []) if isinstance(bt, dict) else []:
+        gb = u['beats']
         ss = [bstate[i]['s'] for i in gb if i in bstate]
         run = any(bstate[i].get('run') for i in gb if i in bstate)
-        if ss and min(ss) >= 2: obs = 'done'
-        elif run or (ss and max(ss) >= 2): obs = 'partial'
-        else: obs = 'missing'
-        plan = 'done' if f'pln-{name}.md' in plan_docs or f'pln-b{name[1:]}.md' in plan_docs else 'missing'
-        ex = 'done' if fn else 'missing'
-        ver = 'done' if glob.glob(f'{verify_dir}/{name}*') else 'missing'
-        ok = 'done' if name in hadi_ok else 'missing'
-        rows.append({'group': name.upper().replace('B', 'B', 1), 'beats': len(gb), 'live': bool(fn),
-                     'stages': {'observe': obs, 'plan': plan, 'execute': ex, 'verify': ver, 'hadi': ok}})
-    return {'rows': rows, 'stages': ['Observe', 'Plan', 'Live', 'Verify 0.5s', 'Hadi OK'],
-            'rules': 'Observe = every beat has a context pass (some = running) · Plan = plans/plan/PLN-<group>.md · Live = fragment on live branch · Verify = plans/verify/<group>* sheet · Hadi OK = listed in HADI_OK.md from his words · unknown = missing',
-            'source': {'file': 'live fragments + context + plans/plan + plans/verify + HADI_OK.md', 'read_at': hm(NOW)}}
+        obs = 'done' if ss and min(ss) >= 2 else 'partial' if (run or (ss and max(ss) >= 2)) else 'missing'
+        tx = 'done' if u['state'] in ('approved', 'locked') else 'partial' if u['state'] == 'proposed' else 'missing'
+        nlive = sum(1 for i in gb if '.' not in i and any(a <= _n(i) <= z for a, z in fr))
+        ex = 'done' if gb and nlive == len(gb) else 'partial' if nlive else 'missing'
+        ver = 'done' if any(glob.glob(f'{verify_dir}/*{i.lower()}*') for i in gb[:1]) else 'missing'
+        ok = 'done' if u['state'] == 'approved' else 'partial' if 'visuals stamped' in u.get('chips', []) else 'missing'
+        rows.append({'group': u['label'], 'title': u['title'], 'state': u['state'], 'beats': len(gb), 'beat_ids': list(gb), 'live_beats': nlive,
+                     'live': ex == 'done', 'stages': {'transcript': tx, 'observe': obs, 'execute': ex, 'verify': ver, 'hadi': ok}})
+    return {'rows': rows, 'stages': ['Transcript', 'Observe', 'Live', 'Verify', 'Hadi OK'],
+            'rules': 'rows = units (UNITS.md + locked transcripts) · Transcript = locked/approved (partial = proposed) · Observe = every beat has a context pass · Live = live fragments cover every beat (point beats are new, not in live yet) · Verify = plans/verify sheet · Hadi OK = unit approved (partial = visuals stamped)',
+            'source': {'file': 'beats.units (unitmap) + live fragments + plans/verify + unit_events.json', 'read_at': hm(NOW)}}
 
 # ---------------- Noema ----------------
 def noema(jl, sx):
@@ -1838,7 +1845,14 @@ def video_tree():
                 root_stale = datetime.datetime.fromtimestamp(_v['ts'], TZ).strftime('%H:%M')
                 break
         if root is None: raise
-    fs = json.load(open(P + '/.sz_jobs_base/jobs/P062-full-video/final_script.json'))
+    _fs0 = json.load(open(P + '/.sz_jobs_base/jobs/P062-full-video/final_script.json'))
+    _fs0 = _fs0['beats'] if isinstance(_fs0, dict) else _fs0
+    # v100: tree universe = unitmap (point ids, locked order); final_script only lends start/text (alias-resolved)
+    import unitmap as _UM
+    _bymap = {}
+    for _b in _fs0:
+        _bymap[_UM.canon(str(_b.get('id') or ''))[0]] = _b
+    fs = [{'id': b, 'start': (_bymap.get(b) or {}).get('start'), 'text': (_bymap.get(b) or {}).get('text') or ''} for b in _UM.build()['beats']]
     rt = None
     try:
         ref = gh('GET', f'/repos/{REPO}/git/ref/heads/muse/sz-jobs')
@@ -1853,8 +1867,8 @@ def video_tree():
     r = TR.build(C, root, fs, rt, hm(NOW))
     # v75: v24 popped groups (142KB with unit_list) — that hid the 21 context
     # units Hadi asked for 14:53 (row 7115); keep slim groups, drop unit_list.
-    r['groups'] = [{k: g.get(k) for k in ('id','name','units','first','last','beats','score','plan_ready','synced','rows')} for g in r.get('groups', [])]
-    r['groups_note'] = f"groups = context units U1..Un ({len(r['groups'])} since UNIT-ANCHOR-2303) (plans/context/UNITS.md via completeness.py); units = {len(r.get('units', []))} live-root film units — two layers"
+    r['groups'] = [{k: g.get(k) for k in ('id','name','units','state','chips','first','last','beats','score','plan_ready','synced','rows')} for g in r.get('groups', [])]
+    r['groups_note'] = f"groups = context units U1..Un ({len(r['groups'])} since UNIT-ANCHOR-2303) (unitmap: UNITS.md + locked transcripts, absorbed units dropped); units = {len(r.get('units', []))} live-root film units — two layers"
     # v60: tree units are live-root JSON units (10, U09/U10 hold 0 beats)
     # beside plans/context/UNITS.md 21 beat units — same word, two truths.
     _empty = [u.get('id') for u in r.get('units', []) if not u.get('beats')]
@@ -2525,7 +2539,7 @@ def main():
             _pr['film_now'] = _fp['plan_ready']; _pr['all_files_now'] = _allf
             _pr['lag_vs_film'] = (_allf - _pr['now']) if _allf is not None else None
             _lag = _pr['lag_vs_film']
-            _tj.setdefault('notes', {})['plan_ready_lag'] = (f"history plan_ready {_pr['now']} = all beat files incl point beats (completeness_history, context_age_min={(_tj.get('stale') or {}).get('context_age_min')}); live all-files = {_allf}, canonical film plan_ready = {_fp['plan_ready']} of {_fp.get('beats_total')} — different universes, never subtract canonical from history" + (f"; history lags live all-files by {_lag}" if (_lag or 0) > 0 else f"; live all-files is {-_lag} below history (same-universe drop — check scorer inputs)" if (_lag or 0) < 0 else "; history and live all-files agree"))
+            _tj.setdefault('notes', {})['plan_ready_lag'] = (f"history plan_ready {_pr['now']} = all beat files incl point beats (completeness_history, context_age_min={(_tj.get('stale') if isinstance(_tj.get('stale'), dict) else {}).get('context_age_min')}); live all-files = {_allf}, canonical film plan_ready = {_fp['plan_ready']} of {_fp.get('beats_total')} — different universes, never subtract canonical from history" + (f"; history lags live all-files by {_lag}" if (_lag or 0) > 0 else f"; live all-files is {-_lag} below history (same-universe drop — check scorer inputs)" if (_lag or 0) < 0 else "; history and live all-files agree"))
         _cd = (_tj.get('dir') or {}).get('completeness') if isinstance(_tj, dict) else None
         _cser = ((_tj.get('context') or {}).get('completeness') or []) if isinstance(_tj, dict) else []
         _steps = [round(_cser[i]-_cser[i-1],1) for i in range(1,len(_cser))]
@@ -2539,9 +2553,12 @@ def main():
                 _v['durations_scope'] = f"median/avg/wasted from last {_v['durations_n']} completed spawns ending in window (cap 50) — 3h and 24h can read identical; jobs/over5 counts are full-window"
         _known = set(_fp.get('beats_live_known_ids') or [])
         for _r in (snap.get('stretch') or {}).get('rows', []):
-            _m = re.match(r'B(\d+)-(\d+)', str(_r.get('group', '')))
+            # v101: stretch rows are units with their own beat list (point ids)
+            _ids = [str(x.get('id') if isinstance(x, dict) else x) for x in (_r.get('beat_ids') or _r.get('beats_list') or [])]
+            _m = None if _ids else re.match(r'B(\d+)-(\d+)', str(_r.get('group', '')))
             if _m:
                 _ids = [f"B{i:03d}" for i in range(int(_m.group(1)), int(_m.group(2)) + 1)]
+            if _ids:
                 _r['live_known_count'] = sum(i in _known for i in _ids)
                 _r['live_known'] = bool(_ids) and _r['live_known_count'] == len(_ids)
         if isinstance(snap.get('stretch'), dict):
@@ -3056,7 +3073,7 @@ def main():
         _wk['job_rows_scope_note'] = 'job_rows_running counts every claimed/running row incl. side-lane swarms ' + (', '.join(f'{k}={v}' for k, v in sorted(_bysw.items())) or 'none') + '; workers.running is dispatcher slots only — delta is scope, not ghost count'
         _wk['workers_vs_rows_delta'] = (_wk['running'] - _rr_n) if isinstance(_wk.get('running'), int) and isinstance(_rr_n, int) else None
         _d = _wk['workers_vs_rows_delta']
-        _wk['workers_vs_rows_note'] = (f"dispatcher claims {_wk.get('running')} workers busy but {_rr_n} job row(s) status=running — PIPELINE counts rows, WORKERS counts dispatcher claim; " + (f"{_d} claimed worker(s) have no running row (reviews/side chats or idle claim)" if _d and _d > 0 else f"{-_d} running row(s) have no claimed worker (ghost/stale running rows or side-chat workers)" if _d else 'workers claim matches running job rows'))
+        _wk['workers_vs_rows_note'] = (f"workers unknown (dispatcher log {_wk.get('log_at')}, {_wk.get('log_age_min')}m ago, last claim {_wk.get('log_running')}/{_wk.get('log_slots')}); {_rr_n} job row(s) status=running incl side-lane swarms — no delta, never 'matches', until writer resumes" if _wk.get('running') is None else f"dispatcher claims {_wk.get('running')} workers busy but {_rr_n} job row(s) status=running — PIPELINE counts rows, WORKERS counts dispatcher claim; " + (f"{_d} claimed worker(s) have no running row (reviews/side chats or idle claim)" if _d and _d > 0 else f"{-_d} running row(s) have no claimed worker (ghost/stale running rows or side-chat workers)" if _d else 'workers claim matches running job rows'))
         _q = snap.get('quality') or {}
         if _q.get('rows'): _q['reviewed_pct'] = round(100 * _q['reviewed'] / _q['rows'], 1)
         if _q.get('reviewed'): _q['effective_pct'] = round(100 * _q['effective'] / _q['reviewed'], 1)
@@ -3068,9 +3085,19 @@ def main():
             _g = _bt['credited_gap']
             _bt['headline_note'] = (f"scorer {_bt['scorer']} vs {_bt['credited']} credited (reviewed): {_g} scorer-ready beats not yet credited — tile colour must follow credited, not scorer" if _g > 0 else f"credited {_bt['credited']} exceeds scorer {_bt['scorer']} by {-_g} (reviewed beats lost scorer readiness — churn, not a green gate)" if _g < 0 else f"scorer and credited agree at {_bt['scorer']}")
         _ad = _wk.get('agents_delta_vs_running')
-        if isinstance(_ad, int):
+        if _wk.get('running') is None:
+            _wk['agents_delta_vs_running'] = None
+            _wk['agents_note'] = f"agents_running_all {_wk.get('agents_running_all')} live spawn records (incl. side chats); dispatcher claim unknown (log {_wk.get('log_at')}, last {_wk.get('log_running')}/{_wk.get('log_slots')}) — no delta vs unknown"
+        elif isinstance(_ad, int):
             _wk['agents_note'] = (f"agents_running_all {_wk.get('agents_running_all')} live spawn records (incl. side chats) vs dispatcher claim {_wk.get('running')}: {_ad} more agents than claimed workers (side chats/reviews) — neither alone is over-SLOTS" if _ad > 0 else f"agents_running_all {_wk.get('agents_running_all')} below dispatcher claim {_wk.get('running')} by {-_ad}: spawn query can lag the log — neither alone is over-SLOTS" if _ad < 0 else 'agents_running_all matches dispatcher claim')
+        if _fp.get('staged_stale') and not _fp.get('staged_note'):
+            _fp['staged_note'] = f"staged runtime read at {_fp.get('staged_read_at')} from head {_fp.get('staged_head')}, staging head {_fp.get('staging_head')} — staged_len may lag the newest batch"
+        _fl = snap.get('flags') or {}
+        if _fl.get('due_ids'):
+            _fl['due_note'] = 'past Check, terminal action owed (fix/park/row/close, never re-escalate): ' + ', '.join(_fl['due_ids'])
         _ls = snap.get('lessons') or {}
+        if _ls.get('heading_gap_ids'):
+            _ls['heading_gap_note'] = f"{len(_ls['heading_gap_ids'])} lesson ids have Applied-by rows but no heading in LESSONS.md (definitions lost to stale-batch overwrites, L-424/L-429) — not owed by Dashboard; owed = dashboard_missing only"
         if _ls.get('stamp_lag_ids') and _ls.get('dashboard_missing'):
             _ls['stamp_note'] = f"stamp file {_ls.get('stamp')} lags latest {_ls.get('latest')} by {_ls['stamp_lag_ids']} ids; owed = dashboard_missing {_ls['dashboard_missing']} (stamp_behind), not the id lag"
     except Exception as e:

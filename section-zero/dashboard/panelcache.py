@@ -27,8 +27,22 @@ def _load(name):
         STATS.setdefault(name, {'hit': 0, 'miss': 0})
     return _caches[name]
 
+_flushing = [False]
 def _flush():
-    for name in list(_dirty):
+    # v102: atexit flush of the 64MB jobrec cache outlived timeout 150 (collect
+    # printed ok 01:58 runtime129.7, SIGTERM at 150s re-entered _flush and
+    # re-dumped everything). One flush at a time; dirty cleared up front.
+    if _flushing[0]:
+        return
+    _flushing[0] = True
+    names = list(_dirty); _dirty.clear()
+    try:
+        _flush_names(names)
+    finally:
+        _flushing[0] = False
+
+def _flush_names(names):
+    for name in names:
         try:
             os.makedirs(_DIR, exist_ok=True)
             tmp = os.path.join(_DIR, name + '.json.tmp')
@@ -37,7 +51,6 @@ def _flush():
             os.replace(tmp, os.path.join(_DIR, name + '.json'))
         except Exception:
             pass
-    _dirty.clear()
 
 atexit.register(_flush)
 
@@ -48,7 +61,8 @@ atexit.register(_flush)
 _last_flush = [time.time()]
 
 def _on_term(signum, frame):
-    _flush()
+    if not _flushing[0]:
+        _flush()
     sys.exit(128 + signum)
 
 try:

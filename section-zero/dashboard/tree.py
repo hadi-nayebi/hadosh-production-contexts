@@ -112,20 +112,24 @@ def build(ctx_dir, root_json, final_script, remote_tree, now_hm):
                           'collections': cl})
     allb = list(beats_out)
     groups = []
-    for gi, (gname, gunits, gfirst, glast) in enumerate(UNITS):
-        gids = [i for i in allb if gfirst <= int(re.match(r'B(\d+)', i).group(1)) <= glast]
-        # unit_list: units clipped to this group's beat range (a unit straddling a boundary shows only its beats here)
+    # v100: groups = unitmap units (UNITS.md + locked transcripts, locked order), not completeness number ranges
+    # (completeness UNITS still had absorbed unit-08/09 and put B071/B076/B079/B081/B082 outside Unit 7).
+    import unitmap as UM
+    _um = UM.build()
+    for u in _um['units']:
+        gids = [b['id'] for b in u['beats'] if not b.get('hinge') and b['id'] in beats_out]
         ul = []
-        for u in unit_rows:
-            gb = [b for c in u['collections'] for b in c['beat_list'] if b['id'] in gids]
+        for un in unit_rows:
+            gb = [b for c in un['collections'] for b in c['beat_list'] if b['id'] in gids]
             if not gb: continue
-            u2 = dict(u); u2['collections'] = []
-            for c in u['collections']:
+            u2 = dict(un); u2['collections'] = []
+            for c in un['collections']:
                 cc = dict(c); cc['beat_list'] = [b for b in c['beat_list'] if b['id'] in gids]
                 if cc['beat_list']: u2['collections'].append(cc)
             u2.update(agg([b['id'] for b in gb])); u2['beats'] = len(gb)
             ul.append(u2)
-        groups.append({'id': f'U{gi+1}', 'name': gname, 'units': gunits, 'first': gfirst, 'last': glast,
+        groups.append({'id': f"U{u['n']}", 'name': u['title'], 'units': u['file'], 'state': u['state'], 'chips': u['chips'],
+                       'first': gids[0] if gids else None, 'last': gids[-1] if gids else None,
                        **agg(gids), 'unit_list': ul})
     try:
         import arc as ARC
@@ -134,6 +138,6 @@ def build(ctx_dir, root_json, final_script, remote_tree, now_hm):
         arcl = {'error': f'arc: {e}'}
     return {'units': unit_rows, 'groups': groups, 'arc': arcl, 'video': agg(allb), 'requirements': [{'key': k, 'label': REQ_LABEL[k]} for k in REQS], 'decision_keys': [{'key': k, 'label': _DL[k]} for k in _DK],
             'sync_branch': 'muse/sz-jobs', 'sync_checked': tree_ok,
-            'source': {'file': 'root JSON units (muse/section-zero-polish) + final_script.json + plans/context/B*.md + muse/sz-jobs tree',
+            'source': {'file': 'unitmap (UNITS.md + locked transcripts + BEAT_IDS) beats; root JSON film units; final_script.json start times only; plans/context/B*.md; muse/sz-jobs tree',
                        'read_at': now_hm,
                        'rule': "ONE scorer: completeness.score_beat (heading alone never counts; None = not applicable); synced = same bytes as muse/sz-jobs"}}
