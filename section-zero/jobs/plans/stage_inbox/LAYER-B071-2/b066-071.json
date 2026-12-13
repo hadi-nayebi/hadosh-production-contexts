@@ -1,0 +1,4887 @@
+{
+ "_readme": [
+  "b066-071: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
+  "TX-U07-LOCK (row 10628, 2026-12-13): Unit 7 LOCKED transcript (Hadi 2026-12-13 01:00, plans/context/units/unit-07/TRANSCRIPT_LOCKED.md) applied: beats in locked flipped order B066 B067 B068 B068.1 B071 B076 B073 B075.1 B072 B078 B081 B082 B079, then retained Unit 8 beats B079.1 B080 B082.1 B082.2 B082.4; B074/B075/B077/B082.3 retired from the runtime (B069/B070 already absent); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture nodes shifted with their beat (not stretched), picture rework is later LAYER jobs.",
+  "LAYER-B071-2 (row 3290, main1345): b071-house-cluster placed - 13 cream rays carried from b068-house-fan tips + centre glow; no axes/legend/labels, no second ray set, no invented mean-arrow direction (centred tips mean 0.4px). Camera pull-back/re-base and pulses remain LAYER-B071-3/4."
+ ],
+ "beats": [
+  {
+   "id": "B066",
+   "unit": "U05",
+   "start": 500.188897,
+   "end": 507.479564,
+   "arc": "ARC-9",
+   "written": {
+    "narration": "At the tip of the house arrow, we have a local map again. Just like the boats, homes spread out by floor area and age."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b066",
+      "why": "skeleton caption card on black (placeholder)"
+     },
+     {
+      "layer": "b066-void",
+      "why": "computer void background (LAYER-B066-1)"
+     },
+     {
+      "layer": "b066-house-map",
+      "why": "homes local map: 13 cream rays, props, example + axis labels (LAYER-B066-2)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B066",
+    "context": "plans/context/B066.md",
+    "plan_ready": "no",
+    "maturity": "layer-assets",
+    "next": "LAYER-B066-1..5 (background/space, main assets, camera, pulses, pace check)",
+    "layers_done": [
+     "LAYER-B066-1 background (b066-void)",
+     "LAYER-B066-2 main assets (13-ray homes map, flat)",
+     "LAYER-B066-4 pulses (tip/map/homes/floor/age, explicit scale keys)"
+    ]
+   }
+  },
+  {
+   "id": "B067",
+   "unit": "U05",
+   "start": 507.479564,
+   "end": 514.033772,
+   "arc": "ARC-9",
+   "written": {
+    "narration": "A timber cabin and a stone cottage land close together. Same size, same age. What would tell them apart?"
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "b067-void",
+      "why": "LAYER-B067-1: computer void background split from b068-void, seamless held homes map (B067.md:60)"
+     },
+     {
+      "layer": "skel-cap-b067",
+      "why": "skeleton caption card on black (placeholder)"
+     },
+     {
+      "layer": "b067-house-map",
+      "why": "LAYER-B067-2: B066 homes map carried unchanged (13 rays, axes, plaques, props), example labels dimmed, props/labels/glow out in the question hold for a clean B068 seam"
+     },
+     {
+      "layer": "b067-question-slot",
+      "why": "LAYER-B067-2: '?' chip >=0.2 s before 'third', inherited by B068 (stub with the camera tilt row)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B067",
+    "context": "plans/context/B067.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B067-1..5 (background/space, main assets, camera, pulses, pace check)",
+    "layers_done": [
+     "LAYER-B067-2 main assets (carried 13-ray homes map + '?' chip)",
+     "LAYER-B067-4 pulses ('property' chip 440.716, 'homes' cabin+manor 441.756; Speed/boats off-screen, third = chip still entering; explicit scale keys)"
+    ]
+   }
+  },
+  {
+   "id": "B068",
+   "unit": "U05",
+   "start": 514.033772,
+   "end": 520.552689,
+   "arc": "ARC-9",
+   "written": {
+    "narration": "Give each home a third number: what it's built from. Wood, brick, or stone changes its price and how long it lasts."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "b068-void",
+      "why": "computer void background (LAYER-B068-1): dark void per plans/context/b066-070.style.md:12,25 and plans/context/B068.md:427; seamless from b066-void through B067"
+     },
+     {
+      "layer": "b068-house-fan",
+      "why": "homes local map, 13 rays recoloured wood/brick/stone on their words; axis labels floor area/age; material labels at tips"
+     },
+     {
+      "layer": "skel-cap-b068",
+      "why": "skeleton caption card, locked Unit 7 words (TX-U07-LOCK row 10628)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B068",
+    "context": "plans/context/B068.md",
+    "plan_ready": "no",
+    "maturity": "layer-assets",
+    "next": "LAYER-B068-1..5 (background/space, main assets, camera, pulses, pace check)",
+    "layers_done": [
+     "LAYER-B068-2 main assets (13-ray fan, flat)"
+    ]
+   }
+  },
+  {
+   "id": "B068.1",
+   "unit": "U05",
+   "start": 520.552689,
+   "end": 527.104189,
+   "arc": "ARC-9",
+   "written": {
+    "narration": "Now the cabin and the cottage pull apart. And homes built from the same material start to point together."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b068.1",
+      "why": "skeleton caption card on black (placeholder); cabin/cottage pull apart, same-material homes point together (locked Unit 7), picture is a later LAYER job"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "TX-U07-LOCK",
+    "context": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER B068.1 picture"
+   }
+  },
+  {
+   "id": "B071",
+   "unit": "U05",
+   "start": 527.104189,
+   "end": 532.983356,
+   "arc": "ARC-9",
+   "written": {
+    "narration": "Pulling back from the house local space, the arrows draw together into the shared direction for house."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "b071-void",
+      "why": "LAYER-B071-1 main0815: computer void background seamless B068>B071, replaces skeleton black under caption (B071.md:451)"
+     },
+     {
+      "layer": "b071-house-cluster",
+      "why": "LAYER-B071-2 main1345 row3290: 13 cream home rays at B068 tips + centre glow (shared direction end-on); axes/legend/labels out, material drained (B071.md:52-62)"
+     },
+     {
+      "layer": "skel-cap-b071",
+      "why": "skeleton caption card on black (placeholder)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B071",
+    "context": "plans/context/B071.md",
+    "plan_ready": "no",
+    "maturity": "layer-assets",
+    "next": "LAYER-B071-1..5 (background/space, main assets, camera, pulses, pace check)",
+    "layers_done": [
+     "LAYER-B071-1 background (b071-void)",
+     "LAYER-B071-2 main assets (13 cream rays + centre glow, static; camera/re-base shared arrow, pulses, house label owed LAYER-B071-3/4)"
+    ]
+   }
+  }
+ ],
+ "nodes": {
+  "film": [
+   {
+    "id": "skel-black-b066-071",
+    "type": "image",
+    "asset": "skel-black",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     492.455564,
+     525.250023
+    ],
+    "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats. TX-U07-LOCK row 10628: window re-pinned to the locked-order beats in this fragment."
+   },
+   {
+    "id": "b066-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     492.455564,
+     499.127064
+    ],
+    "why": "LAYER-B066-1: computer void under B066 (plans/context/b066-070.style.md background row: dark void, inherits b061-065 void; plans/context/B066.md ASSETS void background row: vignetted blue-black, cut 440.5 px (500,640)=(4,14,19), asset computer-void PRESENT as a file but NOT used in B066, b066-071 paints skel-black). Reuses asset computer-void (registered b046-050.json), same recipe as b061/b062/b063-void. time = beat B066 film [433.118249, 439.789749] - 2.133333 (node clock), starting where skel-black-b066-071 starts 430.984916 and ending at the B066/B067 boundary; B067/B068 background is their own LAYER-1 rows, B068 fan nodes untouched. grade = inverse of root grade hold key 250.17 (still active), same as b061/b062/b063-void."
+   },
+   {
+    "id": "b066-house-map",
+    "type": "group",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     492.455564,
+     499.127064
+    ],
+    "why": "LAYER-B066-2 main assets: homes local map at house arrow tip - 13 cream rays (12 intake HOMES + seeded 13th, same data/geometry as b068-house-fan so ray identity persists), glowing centre, house label fading, timber-cabin/stone-manor ceramic props + example labels, floor-area/age axis lines+labels arriving on their words. Flat 2D plane, no materials yet (B068). Node time = film - 2.133333; event times = cut - 3.482 (beat-boundary mapping, cut beat 434.467 = film 433.118249). Carry into B067 (no splice-A vanish) is B067 layer row; group ends at B066/B067 boundary like b068 fan ends at its boundary. LAYER-B066-4 pulses: tip centre 431.795, map rays+centre 433.615, homes rays 435.165, floor-area axis+label 435.815, age axis+label 437.035 (node peaks, each onset-20 ms on placed Ravi take, gaps 1.82/1.55/0.65/1.22 s and 6.46 s to B068 brick peak 443.491; SYNC.md rules 1, 9). House skipped (spacing + label gone).",
+    "data": {
+     "homes": [
+      {
+       "name": "timber cabin",
+       "floor_area_m2": 48,
+       "age_yr": 75,
+       "material": "wood"
+      },
+      {
+       "name": "wood bungalow",
+       "floor_area_m2": 92,
+       "age_yr": 32,
+       "material": "wood"
+      },
+      {
+       "name": "frame farmhouse",
+       "floor_area_m2": 185,
+       "age_yr": 115,
+       "material": "wood"
+      },
+      {
+       "name": "timber lodge",
+       "floor_area_m2": 260,
+       "age_yr": 22,
+       "material": "wood"
+      },
+      {
+       "name": "brick terrace",
+       "floor_area_m2": 78,
+       "age_yr": 110,
+       "material": "brick"
+      },
+      {
+       "name": "brick duplex",
+       "floor_area_m2": 152,
+       "age_yr": 45,
+       "material": "brick"
+      },
+      {
+       "name": "brick villa",
+       "floor_area_m2": 227,
+       "age_yr": 84,
+       "material": "brick"
+      },
+      {
+       "name": "brick townhouse",
+       "floor_area_m2": 101,
+       "age_yr": 12,
+       "material": "brick"
+      },
+      {
+       "name": "stone cottage",
+       "floor_area_m2": 65,
+       "age_yr": 143,
+       "material": "stone"
+      },
+      {
+       "name": "stone farmhouse",
+       "floor_area_m2": 174,
+       "age_yr": 94,
+       "material": "stone"
+      },
+      {
+       "name": "stone manor",
+       "floor_area_m2": 284,
+       "age_yr": 135,
+       "material": "stone"
+      },
+      {
+       "name": "stone courtyard house",
+       "floor_area_m2": 135,
+       "age_yr": 56,
+       "material": "stone"
+      },
+      {
+       "name": "brick home 13 (seeded)",
+       "floor_area_m2": 248,
+       "age_yr": 100,
+       "material": "brick"
+      }
+     ],
+     "src": "assets-intake/computer/home_space.py:7-13 (12) + seeded 13th (numpy default_rng(68), ranges of the 12)"
+    },
+    "children": [
+     {
+      "id": "b066-axis-floor-area",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 887.0 358.0",
+       "strokes": [
+        {
+         "color": "#596366",
+         "width": 1.5,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "floor-area axis line arrives with its label (cut 439.07-440.0, B066.md EVENTS; node=cut-3.482 beat-boundary mapping); same geometry/ink as b068 axis so the pair carries unchanged (style sheet rule 1). LAYER-B066-4 pulse: swells 1.10x on spoken 'floor' \u2014 /f/ frication onset clip +4.600 s = node 435.835, peak 435.815 = onset -20 ms; attack 0.15 / release 0.20, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; plans/context/B066.md:283 pulse-on-axis proposal).",
+      "tracks": {
+       "opacity": [
+        [
+         497.060648,
+         0
+        ],
+        [
+         497.990648,
+         1,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         497.135648,
+         1
+        ],
+        [
+         497.285648,
+         1.1,
+         "smooth"
+        ],
+        [
+         497.485648,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b066-axis-age",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 640.0 208.0",
+       "strokes": [
+        {
+         "color": "#596366",
+         "width": 1.5,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "age axis line arrives with its label (cut 440.1-440.3); same geometry/ink as b068 axis. LAYER-B066-4 pulse: swells 1.10x on spoken 'age' \u2014 vowel onset after silence clip +5.820 s = node 437.055, peak 437.035 = onset -20 ms; attack 0.15 / release 0.20, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; plans/context/B066.md:283 pulse-on-axis proposal).",
+      "tracks": {
+       "opacity": [
+        [
+         498.090648,
+         0
+        ],
+        [
+         498.290648,
+         1,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         498.355648,
+         1
+        ],
+        [
+         498.505648,
+         1.1,
+         "smooth"
+        ],
+        [
+         498.705648,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b066-ray01",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 482.089 363.594 M 481.929 359.096 L 470.096 364.018 L 482.248 368.091 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 1 'timber cabin' (48 m2, 75 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         494.935648,
+         1
+        ],
+        [
+         495.085648,
+         1.1,
+         "smooth"
+        ],
+        [
+         495.285648,
+         1,
+         "smooth"
+        ],
+        [
+         496.485648,
+         1
+        ],
+        [
+         496.635648,
+         1.1,
+         "smooth"
+        ],
+        [
+         496.835648,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b066-ray02",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 547.904 426.919 M 545.208 423.316 L 538.296 434.108 L 550.6 430.522 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 2 'wood bungalow' (92 m2, 32 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         494.935648,
+         1
+        ],
+        [
+         495.085648,
+         1.1,
+         "smooth"
+        ],
+        [
+         495.285648,
+         1,
+         "smooth"
+        ],
+        [
+         496.485648,
+         1
+        ],
+        [
+         496.635648,
+         1.1,
+         "smooth"
+        ],
+        [
+         496.835648,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b066-ray03",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 675.452 308.57 M 679.109 311.192 L 682.446 298.818 L 671.796 305.947 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 3 'frame farmhouse' (185 m2, 115 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         494.935648,
+         1
+        ],
+        [
+         495.085648,
+         1.1,
+         "smooth"
+        ],
+        [
+         495.285648,
+         1,
+         "smooth"
+        ],
+        [
+         496.485648,
+         1
+        ],
+        [
+         496.635648,
+         1.1,
+         "smooth"
+        ],
+        [
+         496.835648,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b066-ray04",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 788.326 444.37 M 786.062 448.259 L 798.696 450.408 L 790.591 440.481 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 4 'timber lodge' (260 m2, 22 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         494.935648,
+         1
+        ],
+        [
+         495.085648,
+         1.1,
+         "smooth"
+        ],
+        [
+         495.285648,
+         1,
+         "smooth"
+        ],
+        [
+         496.485648,
+         1
+        ],
+        [
+         496.635648,
+         1.1,
+         "smooth"
+        ],
+        [
+         496.835648,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b066-ray05",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 527.685 311.554 M 529.405 307.396 L 516.596 306.968 L 525.966 315.713 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 5 'brick terrace' (78 m2, 110 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         494.935648,
+         1
+        ],
+        [
+         495.085648,
+         1.1,
+         "smooth"
+        ],
+        [
+         495.285648,
+         1,
+         "smooth"
+        ],
+        [
+         496.485648,
+         1
+        ],
+        [
+         496.635648,
+         1.1,
+         "smooth"
+        ],
+        [
+         496.835648,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b066-ray06",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 633.175 401.066 M 628.73 400.362 L 631.296 412.918 L 637.619 401.771 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 6 'brick duplex' (152 m2, 45 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         494.935648,
+         1
+        ],
+        [
+         495.085648,
+         1.1,
+         "smooth"
+        ],
+        [
+         495.285648,
+         1,
+         "smooth"
+        ],
+        [
+         496.485648,
+         1
+        ],
+        [
+         496.635648,
+         1.1,
+         "smooth"
+        ],
+        [
+         496.835648,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b066-ray07",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 735.585 350.311 M 735.946 354.796 L 747.546 349.348 L 735.224 345.825 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 7 'brick villa' (227 m2, 84 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         494.935648,
+         1
+        ],
+        [
+         495.085648,
+         1.1,
+         "smooth"
+        ],
+        [
+         495.285648,
+         1,
+         "smooth"
+        ],
+        [
+         496.485648,
+         1
+        ],
+        [
+         496.635648,
+         1.1,
+         "smooth"
+        ],
+        [
+         496.835648,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b066-ray08",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 559.784 457.371 M 556.282 454.545 L 552.246 466.708 L 563.285 460.198 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 8 'brick townhouse' (101 m2, 12 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         494.935648,
+         1
+        ],
+        [
+         495.085648,
+         1.1,
+         "smooth"
+        ],
+        [
+         495.285648,
+         1,
+         "smooth"
+        ],
+        [
+         496.485648,
+         1
+        ],
+        [
+         496.635648,
+         1.1,
+         "smooth"
+        ],
+        [
+         496.835648,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b066-ray13",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 768.449 326.156 M 769.532 330.524 L 780.096 323.268 L 767.366 321.788 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 13 'brick home 13 (seeded)' (248 m2, 100 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         494.935648,
+         1
+        ],
+        [
+         495.085648,
+         1.1,
+         "smooth"
+        ],
+        [
+         495.285648,
+         1,
+         "smooth"
+        ],
+        [
+         496.485648,
+         1
+        ],
+        [
+         496.635648,
+         1.1,
+         "smooth"
+        ],
+        [
+         496.835648,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b066-ray09",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 506.138 260.255 M 508.791 256.621 L 496.446 253.178 L 503.484 263.889 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 9 'stone cottage' (65 m2, 143 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         494.935648,
+         1
+        ],
+        [
+         495.085648,
+         1.1,
+         "smooth"
+        ],
+        [
+         495.285648,
+         1,
+         "smooth"
+        ],
+        [
+         496.485648,
+         1
+        ],
+        [
+         496.635648,
+         1.1,
+         "smooth"
+        ],
+        [
+         496.835648,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b066-ray10",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 656.836 341.458 M 659.99 344.668 L 665.396 333.048 L 653.683 338.249 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 10 'stone farmhouse' (174 m2, 94 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         494.935648,
+         1
+        ],
+        [
+         495.085648,
+         1.1,
+         "smooth"
+        ],
+        [
+         495.285648,
+         1,
+         "smooth"
+        ],
+        [
+         496.485648,
+         1
+        ],
+        [
+         496.635648,
+         1.1,
+         "smooth"
+        ],
+        [
+         496.835648,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b066-ray11",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 825.03 271.31 M 826.939 275.385 L 835.896 266.218 L 823.121 267.235 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 11 'stone manor' (284 m2, 135 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         494.935648,
+         1
+        ],
+        [
+         495.085648,
+         1.1,
+         "smooth"
+        ],
+        [
+         495.285648,
+         1,
+         "smooth"
+        ],
+        [
+         496.485648,
+         1
+        ],
+        [
+         496.635648,
+         1.1,
+         "smooth"
+        ],
+        [
+         496.835648,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b066-ray12",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 613.201 386.278 M 609.934 383.183 L 604.946 394.988 L 616.467 389.374 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 12 'stone courtyard house' (135 m2, 56 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         494.935648,
+         1
+        ],
+        [
+         495.085648,
+         1.1,
+         "smooth"
+        ],
+        [
+         495.285648,
+         1,
+         "smooth"
+        ],
+        [
+         496.485648,
+         1
+        ],
+        [
+         496.635648,
+         1.1,
+         "smooth"
+        ],
+        [
+         496.835648,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b066-centre-glow",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 634.0 358.0 A 6 6 0 1 0 646.0 358.0 A 6 6 0 1 0 634.0 358.0 Z",
+       "strokes": [
+        {
+         "color": "#F9D274",
+         "width": 10.0,
+         "opacity": 0.45,
+         "blur": 6.0,
+         "cap": "butt"
+        }
+       ]
+      },
+      "fill": {
+       "color": "#F9D274"
+      },
+      "why": "house mean arrow seen end-on = glowing centre (purpose_return.py:191-193 width 5.5 BGR(116,210,249)=#F9D274; cut centre px #E3D09D glow-blended, B066.md ASSETS). LAYER-B066-4 pulses: centre glow (house-arrow tip seen end-on) swells 1.10x on spoken 'tip' \u2014 /t/ burst clip +0.580 s = node 431.815, peak 431.795 = onset -20 ms (plans/context/B066.md:65 tip-pulse proposal); and with the rays on 'map' peak 433.615; attack 0.15 / release 0.20, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3). 'house' gets no pulse: peak would be node 432.225, 0.43 s after tip (<0.5 s, SYNC rule 9) and the house label has faded out by 432.12.",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         493.115648,
+         1
+        ],
+        [
+         493.265648,
+         1.1,
+         "smooth"
+        ],
+        [
+         493.465648,
+         1,
+         "smooth"
+        ],
+        [
+         494.935648,
+         1
+        ],
+        [
+         495.085648,
+         1.1,
+         "smooth"
+        ],
+        [
+         495.285648,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b066-label-house",
+      "type": "image",
+      "asset": "b066-label-house",
+      "box": [
+       306.5,
+       131.0,
+       77,
+       28
+      ],
+      "why": "house local title held from B065, fades out (purpose_return.py local_title ease(q,.1,1.0), place (345,145); cut gone by 435.6).",
+      "tracks": {
+       "opacity": [
+        [
+         492.455648,
+         1
+        ],
+        [
+         492.590648,
+         1
+        ],
+        [
+         493.590648,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b066-prop-timber-cabin",
+      "type": "image",
+      "asset": "b066-timber-cabin",
+      "box": [
+       191.5,
+       295.4,
+       145,
+       101.2
+      ],
+      "why": "timber-cabin ceramic prop left, outside diagram (home_space.py:94; cut in 435.2-435.53). Opacity .96 = code window peak.",
+      "tracks": {
+       "opacity": [
+        [
+         493.190648,
+         0
+        ],
+        [
+         493.520648,
+         0.96,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b066-prop-stone-manor",
+      "type": "image",
+      "asset": "b066-stone-manor",
+      "box": [
+       893,
+       38.15,
+       138,
+       113.7
+      ],
+      "why": "stone-manor ceramic prop top right (home_space.py:95; cut in 435.63-436.08).",
+      "tracks": {
+       "opacity": [
+        [
+         493.620648,
+         0
+        ],
+        [
+         494.070648,
+         0.96,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b066-label-timber-cabin",
+      "type": "image",
+      "asset": "b066-label-timber-cabin",
+      "box": [
+       111.0,
+       427.0,
+       342,
+       34
+      ],
+      "why": "example label at home_space.py:99-101 place (282,444), fades in q1.15-1.8 (cut 435.98-437.01).",
+      "tracks": {
+       "opacity": [
+        [
+         493.970648,
+         0
+        ],
+        [
+         495.000648,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b066-label-stone-manor",
+      "type": "image",
+      "asset": "b066-label-stone-manor",
+      "box": [
+       739.5,
+       157.5,
+       371,
+       33
+      ],
+      "why": "example label at home_space.py:99-101 place (925,174), fades in q1.15-1.8 (cut 435.98-437.01).",
+      "tracks": {
+       "opacity": [
+        [
+         493.970648,
+         0
+        ],
+        [
+         495.000648,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b066-label-floor-area",
+      "type": "image",
+      "asset": "b068-label-floor-area",
+      "box": [
+       895.0,
+       342.5,
+       131,
+       31
+      ],
+      "why": "axis label, no units (Age decided GAPCLOSE-0843-A, not History; floor area exact term Doc B066); same asset/box as B068 so it carries unchanged (style rule 1). Fades in with its axis line on the spoken word (cut timing, node=cut-3.482). LAYER-B066-4 pulse: swells 1.10x on spoken 'floor' \u2014 /f/ frication onset clip +4.600 s = node 435.835, peak 435.815 = onset -20 ms; attack 0.15 / release 0.20, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; plans/context/B066.md:283 pulse-on-axis proposal).",
+      "tracks": {
+       "opacity": [
+        [
+         497.060648,
+         0
+        ],
+        [
+         497.990648,
+         1,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         497.135648,
+         1
+        ],
+        [
+         497.285648,
+         1.1,
+         "smooth"
+        ],
+        [
+         497.485648,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "origin": [
+       0.5,
+       0.5
+      ]
+     },
+     {
+      "id": "b066-label-age",
+      "type": "image",
+      "asset": "b068-label-age",
+      "box": [
+       611.5,
+       172.0,
+       57,
+       32
+      ],
+      "why": "axis label, no units (Age decided GAPCLOSE-0843-A, not History; floor area exact term Doc B066); same asset/box as B068 so it carries unchanged (style rule 1). Fades in with its axis line on the spoken word (cut timing, node=cut-3.482). LAYER-B066-4 pulse: swells 1.10x on spoken 'age' \u2014 vowel onset after silence clip +5.820 s = node 437.055, peak 437.035 = onset -20 ms; attack 0.15 / release 0.20, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; plans/context/B066.md:283 pulse-on-axis proposal).",
+      "tracks": {
+       "opacity": [
+        [
+         498.090648,
+         0
+        ],
+        [
+         498.290648,
+         1,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         498.355648,
+         1
+        ],
+        [
+         498.505648,
+         1.1,
+         "smooth"
+        ],
+        [
+         498.705648,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "origin": [
+       0.5,
+       0.5
+      ]
+     }
+    ]
+   },
+   {
+    "id": "skel-cap-b066",
+    "type": "image",
+    "asset": "skel-cap-b066",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     492.705564,
+     499.996231
+    ],
+    "why": "skeleton caption card B066 = locked Unit 7 words (TX-U07-LOCK row 10628)"
+   },
+   {
+    "id": "b067-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     499.746231,
+     504.920835
+    ],
+    "why": "LAYER-B067-1 main0755: computer void under B067, split from b068-void at node 453.152878 (B067/B068 beat boundary film 460.886211-7.733333) per row3283 dispatcher note; same asset computer-void, grade/box identical to b066/b068-void, seamless B066>B067>B068 (B067.md:60 one continuous scene, b066-070.style.md:12 dark void inherit b061-065, B067.md:562/590 lit void carried). Identity picture: b067+b068 void union = former b068-void [447.978274,457.151149]."
+   },
+   {
+    "id": "b067-house-map",
+    "type": "group",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     499.746231,
+     505.170835
+    ],
+    "why": "LAYER-B067-2 main assets: the B066 homes local map carried unchanged into B067 (one continuous scene, no splice-A vanish/teal-to-black/label restyle: B067.md:60 GAPCLOSE-B067-1435, B067.md:61 GAPCLOSE-B067-1100; b066-070.style.md rule 1 one held homes map, defects row) - 13 cream rays (12 home_space.py:7-13 + seeded 13th, 13-arrow rule HADI_ARC_20261211-1635.md:49, B067.md:85), floor-area/age axes + plaques, centre glow, timber-cabin/stone-manor props. Geometry/strokes/heads copied byte-exact from b066-house-map end pose (all B066 scale pulses resolved to 1, opacities at their final values; ray shadow stroke + head live in the same path so they cannot separate). No reaction on 'boats' (B067.md:63 GAPCLOSE-B067-1015), no Speed plaque/boat inset, no materials (B068). Clutter cap: example labels dim 1->0.45 before 'Speed' (B067.md:207 GAPCLOSE-B067-0840). Hand-off: B068's fan (b068-house-fan, starts 443.08102) holds only rays/axes/axis plaques, so props, example labels and centre glow ease out in the question hold after 'apart?' (node 442.58-443.08102, speech ends node 442.116) and the seam frame equals b068's first frame (rays identical paths, axes/plaques identical box/asset). '?' slot = separate node b067-question-slot. Node time = B067 film [439.789749,444.964353] - 2.133333. Camera tilt row LAYER-B067-3, pulses LAYER-B067-4, voids row 3277/3283 untouched. LAYER-B067-4 pulses: cabin+manor props one grouped 1.10x pulse on 'homes' (node peak 441.756); rays/axes/labels/glow not pulsed in B067 (axes/labels not named; rays already pulsed on 'homes' in B066, props are the house pictures; example labels are dimmed 0.45 context, not named).",
+    "data": {
+     "homes": [
+      {
+       "name": "timber cabin",
+       "floor_area_m2": 48,
+       "age_yr": 75,
+       "material": "wood"
+      },
+      {
+       "name": "wood bungalow",
+       "floor_area_m2": 92,
+       "age_yr": 32,
+       "material": "wood"
+      },
+      {
+       "name": "frame farmhouse",
+       "floor_area_m2": 185,
+       "age_yr": 115,
+       "material": "wood"
+      },
+      {
+       "name": "timber lodge",
+       "floor_area_m2": 260,
+       "age_yr": 22,
+       "material": "wood"
+      },
+      {
+       "name": "brick terrace",
+       "floor_area_m2": 78,
+       "age_yr": 110,
+       "material": "brick"
+      },
+      {
+       "name": "brick duplex",
+       "floor_area_m2": 152,
+       "age_yr": 45,
+       "material": "brick"
+      },
+      {
+       "name": "brick villa",
+       "floor_area_m2": 227,
+       "age_yr": 84,
+       "material": "brick"
+      },
+      {
+       "name": "brick townhouse",
+       "floor_area_m2": 101,
+       "age_yr": 12,
+       "material": "brick"
+      },
+      {
+       "name": "stone cottage",
+       "floor_area_m2": 65,
+       "age_yr": 143,
+       "material": "stone"
+      },
+      {
+       "name": "stone farmhouse",
+       "floor_area_m2": 174,
+       "age_yr": 94,
+       "material": "stone"
+      },
+      {
+       "name": "stone manor",
+       "floor_area_m2": 284,
+       "age_yr": 135,
+       "material": "stone"
+      },
+      {
+       "name": "stone courtyard house",
+       "floor_area_m2": 135,
+       "age_yr": 56,
+       "material": "stone"
+      },
+      {
+       "name": "brick home 13 (seeded)",
+       "floor_area_m2": 248,
+       "age_yr": 100,
+       "material": "brick"
+      }
+     ],
+     "src": "assets-intake/computer/home_space.py:7-13 (12) + seeded 13th (numpy default_rng(68), ranges of the 12)"
+    },
+    "children": [
+     {
+      "id": "b067-axis-floor-area",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 887.0 358.0",
+       "strokes": [
+        {
+         "color": "#596366",
+         "width": 1.5,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "floor-area axis line arrives with its label (cut 439.07-440.0, B066.md EVENTS; node=cut-3.482 beat-boundary mapping); same geometry/ink as b068 axis so the pair carries unchanged (style sheet rule 1). Carried from b066-axis-floor-area end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Static (no pulse in this layer).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b067-axis-age",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 640.0 208.0",
+       "strokes": [
+        {
+         "color": "#596366",
+         "width": 1.5,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "age axis line arrives with its label (cut 440.1-440.3); same geometry/ink as b068 axis. Carried from b066-axis-age end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Static (no pulse in this layer).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b067-ray01",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 482.089 363.594 M 481.929 359.096 L 470.096 364.018 L 482.248 368.091 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 1 'timber cabin' (48 m2, 75 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). Carried from b066-ray01 end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Static (no pulse in this layer).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b067-ray02",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 547.904 426.919 M 545.208 423.316 L 538.296 434.108 L 550.6 430.522 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 2 'wood bungalow' (92 m2, 32 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). Carried from b066-ray02 end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Static (no pulse in this layer).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b067-ray03",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 675.452 308.57 M 679.109 311.192 L 682.446 298.818 L 671.796 305.947 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 3 'frame farmhouse' (185 m2, 115 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). Carried from b066-ray03 end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Static (no pulse in this layer).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b067-ray04",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 788.326 444.37 M 786.062 448.259 L 798.696 450.408 L 790.591 440.481 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 4 'timber lodge' (260 m2, 22 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). Carried from b066-ray04 end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Static (no pulse in this layer).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b067-ray05",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 527.685 311.554 M 529.405 307.396 L 516.596 306.968 L 525.966 315.713 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 5 'brick terrace' (78 m2, 110 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). Carried from b066-ray05 end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Static (no pulse in this layer).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b067-ray06",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 633.175 401.066 M 628.73 400.362 L 631.296 412.918 L 637.619 401.771 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 6 'brick duplex' (152 m2, 45 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). Carried from b066-ray06 end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Static (no pulse in this layer).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b067-ray07",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 735.585 350.311 M 735.946 354.796 L 747.546 349.348 L 735.224 345.825 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 7 'brick villa' (227 m2, 84 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). Carried from b066-ray07 end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Static (no pulse in this layer).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b067-ray08",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 559.784 457.371 M 556.282 454.545 L 552.246 466.708 L 563.285 460.198 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 8 'brick townhouse' (101 m2, 12 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). Carried from b066-ray08 end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Static (no pulse in this layer).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b067-ray13",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 768.449 326.156 M 769.532 330.524 L 780.096 323.268 L 767.366 321.788 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 13 'brick home 13 (seeded)' (248 m2, 100 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). Carried from b066-ray13 end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Static (no pulse in this layer).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b067-ray09",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 506.138 260.255 M 508.791 256.621 L 496.446 253.178 L 503.484 263.889 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 9 'stone cottage' (65 m2, 143 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). Carried from b066-ray09 end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Static (no pulse in this layer).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b067-ray10",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 656.836 341.458 M 659.99 344.668 L 665.396 333.048 L 653.683 338.249 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 10 'stone farmhouse' (174 m2, 94 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). Carried from b066-ray10 end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Static (no pulse in this layer).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b067-ray11",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 825.03 271.31 M 826.939 275.385 L 835.896 266.218 L 823.121 267.235 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 11 'stone manor' (284 m2, 135 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). Carried from b066-ray11 end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Static (no pulse in this layer).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b067-ray12",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 613.201 386.278 M 609.934 383.183 L 604.946 394.988 L 616.467 389.374 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 12 'stone courtyard house' (135 m2, 56 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). Carried from b066-ray12 end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Static (no pulse in this layer).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b067-centre-glow",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 634.0 358.0 A 6 6 0 1 0 646.0 358.0 A 6 6 0 1 0 634.0 358.0 Z",
+       "strokes": [
+        {
+         "color": "#F9D274",
+         "width": 10.0,
+         "opacity": 0.45,
+         "blur": 6.0,
+         "cap": "butt"
+        }
+       ]
+      },
+      "fill": {
+       "color": "#F9D274"
+      },
+      "why": "house mean arrow seen end-on = glowing centre (purpose_return.py:191-193 width 5.5 BGR(116,210,249)=#F9D274; cut centre px #E3D09D glow-blended, B066.md ASSETS). Carried from b066-centre-glow end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Eases out node 442.58-443.08102: b068-house-fan has no centre glow, so it leaves in the question hold, not at the seam.",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         499.746231,
+         1
+        ],
+        [
+         504.669815,
+         1
+        ],
+        [
+         505.170835,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b067-prop-timber-cabin",
+      "type": "image",
+      "asset": "b066-timber-cabin",
+      "box": [
+       191.5,
+       295.4,
+       145,
+       101.2
+      ],
+      "why": "timber-cabin ceramic prop left, outside diagram (home_space.py:94; cut in 435.2-435.53). Opacity .96 = code window peak. Carried from b066-prop-timber-cabin end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Opacity .96 held; eases out in the question hold node 442.58-443.08102 because b068-house-fan carries no props (clean seam, no pop). LAYER-B067-4 pulse (cabin + manor as ONE grouped event): swells 1.10x about its own centre on spoken 'HOMES' - /h/ onset on placed B067_ravi.wav clip +3.870 s (high/low band ratio -21->-1 dB, 5 ms refinement) = node 441.776, peak 441.756 = onset -20 ms; attack 0.15 / release 0.20, no colour change; fully visible (.96) until the hold fade at 442.58. Gaps: 1.04 s after the 'property' chip peak, 4.72 s after B066's last peak (437.035 'age'), 1.735 s before B068's brick peak 443.491 (plans/B066-070.md:260 'pulse cabin+manor on homes'; plans/context/B067.md:66 GAPCLOSE-B067-0955 grouped homes pulse; SYNC.md rules 1, 9).",
+      "tracks": {
+       "opacity": [
+        [
+         499.746231,
+         0.96
+        ],
+        [
+         504.669815,
+         0.96
+        ],
+        [
+         505.170835,
+         0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         503.695815,
+         1
+        ],
+        [
+         503.845815,
+         1.1,
+         "smooth"
+        ],
+        [
+         504.045815,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "origin": [
+       0.5,
+       0.5
+      ]
+     },
+     {
+      "id": "b067-prop-stone-manor",
+      "type": "image",
+      "asset": "b066-stone-manor",
+      "box": [
+       893,
+       38.15,
+       138,
+       113.7
+      ],
+      "why": "stone-manor ceramic prop top right (home_space.py:95; cut in 435.63-436.08). Carried from b066-prop-stone-manor end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Opacity .96 held; eases out in the question hold node 442.58-443.08102 because b068-house-fan carries no props (clean seam, no pop). LAYER-B067-4 pulse (cabin + manor as ONE grouped event): swells 1.10x about its own centre on spoken 'HOMES' - /h/ onset on placed B067_ravi.wav clip +3.870 s (high/low band ratio -21->-1 dB, 5 ms refinement) = node 441.776, peak 441.756 = onset -20 ms; attack 0.15 / release 0.20, no colour change; fully visible (.96) until the hold fade at 442.58. Gaps: 1.04 s after the 'property' chip peak, 4.72 s after B066's last peak (437.035 'age'), 1.735 s before B068's brick peak 443.491 (plans/B066-070.md:260 'pulse cabin+manor on homes'; plans/context/B067.md:66 GAPCLOSE-B067-0955 grouped homes pulse; SYNC.md rules 1, 9).",
+      "tracks": {
+       "opacity": [
+        [
+         499.746231,
+         0.96
+        ],
+        [
+         504.669815,
+         0.96
+        ],
+        [
+         505.170835,
+         0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         503.695815,
+         1
+        ],
+        [
+         503.845815,
+         1.1,
+         "smooth"
+        ],
+        [
+         504.045815,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "origin": [
+       0.5,
+       0.5
+      ]
+     },
+     {
+      "id": "b067-label-timber-cabin",
+      "type": "image",
+      "asset": "b066-label-timber-cabin",
+      "box": [
+       111.0,
+       427.0,
+       342,
+       34
+      ],
+      "why": "example label at home_space.py:99-101 place (282,444), fades in q1.15-1.8 (cut 435.98-437.01). Carried from b066-label-timber-cabin end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Dimmed 1->0.45 node 437.75-438.05, before 'Speed' node 438.116 (B067.md:207 GAPCLOSE-B067-0840 dim example labels, <=4 glance chunks); out in the question hold with the props (b068 fan has no example labels).",
+      "tracks": {
+       "opacity": [
+        [
+         499.746231,
+         1
+        ],
+        [
+         499.839815,
+         1
+        ],
+        [
+         500.139815,
+         0.45,
+         "smooth"
+        ],
+        [
+         504.669815,
+         0.45
+        ],
+        [
+         505.170835,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b067-label-stone-manor",
+      "type": "image",
+      "asset": "b066-label-stone-manor",
+      "box": [
+       739.5,
+       157.5,
+       371,
+       33
+      ],
+      "why": "example label at home_space.py:99-101 place (925,174), fades in q1.15-1.8 (cut 435.98-437.01). Carried from b066-label-stone-manor end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Dimmed 1->0.45 node 437.75-438.05, before 'Speed' node 438.116 (B067.md:207 GAPCLOSE-B067-0840 dim example labels, <=4 glance chunks); out in the question hold with the props (b068 fan has no example labels).",
+      "tracks": {
+       "opacity": [
+        [
+         499.746231,
+         1
+        ],
+        [
+         499.839815,
+         1
+        ],
+        [
+         500.139815,
+         0.45,
+         "smooth"
+        ],
+        [
+         504.669815,
+         0.45
+        ],
+        [
+         505.170835,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b067-label-floor-area",
+      "type": "image",
+      "asset": "b068-label-floor-area",
+      "box": [
+       895.0,
+       342.5,
+       131,
+       31
+      ],
+      "why": "axis label, no units (Age decided GAPCLOSE-0843-A, not History; floor area exact term Doc B066); same asset/box as B068 so it carries unchanged (style rule 1). Fades in with its axis line on the spoken word (cut timing, node=cut-3.482). Carried from b066-label-floor-area end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Static (no pulse in this layer).",
+      "origin": [
+       0.5,
+       0.5
+      ]
+     },
+     {
+      "id": "b067-label-age",
+      "type": "image",
+      "asset": "b068-label-age",
+      "box": [
+       611.5,
+       172.0,
+       57,
+       32
+      ],
+      "why": "axis label, no units (Age decided GAPCLOSE-0843-A, not History; floor area exact term Doc B066); same asset/box as B068 so it carries unchanged (style rule 1). Fades in with its axis line on the spoken word (cut timing, node=cut-3.482). Carried from b066-label-age end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Static (no pulse in this layer).",
+      "origin": [
+       0.5,
+       0.5
+      ]
+     }
+    ]
+   },
+   {
+    "id": "b067-question-slot",
+    "type": "group",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     502.129815,
+     508.919106
+    ],
+    "why": "LAYER-B067-2 '?' slot for the unnamed third property (B067.md:65 GAPCLOSE-B067-1735, B067.md:228 asset.question-slot; plans/B066-070.md:257-258): reused b059-slot-question chip (the film's one picture for 'another property', same as B059; asset registered b056-060.json), entering node 440.04-440.265 (225 ms decelerate) = 0.23 s before 'third' (RMS onset 10 ms/-35 dB on placed B067_ravi.wav clip 2.59 s = film 442.630 = node 440.496; whisper word 2.60 s agrees), held unchanged through 'third property' and the question hold. B068 inherits the same chip (B067.md:65 'B068 inherits that same stub'; B067.md HANDOFF), so the node runs to b068-house-fan's end 446.829291 - no pop at the B067>B068 seam; its exit/price conversion is B068's later row (plans/B066-070.md:271). DASHED STUB DEFERRED to the camera row LAYER-B067-3: on the untilted 2D plane a vertical stub lies on the age axis and an oblique one would teach a non-perpendicular extra direction (the reason B059 replaced ghost-axis stubs with chips, plans/B056-060.md:51-55); the stub lands with the tilt (plans/B066-070.md:253 yaw 18/pitch 61). Placed left of the Age plaque, clear of rays (nearest tip ray09 496,253) and labels. Node time = film - 2.133333. LAYER-B067-4: chip pulses on 'property' node peak 440.716 (see child).",
+    "children": [
+     {
+      "id": "b067-slot-question",
+      "type": "image",
+      "asset": "b059-slot-question",
+      "box": [
+       540,
+       156,
+       52,
+       52
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "why": "'?' chip (assets/computer/b059/slot-question.png, sha in b056-060.json): enters 440.04-440.265 decelerate (opacity 0->1, scale 0.85->1), full >=0.2 s before 'third' node 440.496, held to 446.829291 for B068 to inherit. LAYER-B067-4 pulse: swells 1.10x about its own centre on spoken 'PROperty' (the chip IS the 'third property' slot) - /p/ burst on placed B067_ravi.wav clip +2.830 s (10 ms RMS -61->-49 dB in 5 ms) = node 440.736, peak 440.716 = onset -20 ms; attack 0.15 / release 0.20, no colour change; starts 0.30 s after the entry settles (440.265). Not on 'third': its /th/ frication (clip ~2.41-2.47) puts the attack start inside the still-decelerating entry = two scale moves at once (plans/knowledge/SYNC.md rules 1, 6, 9, shape check 3; plans/context/B067.md std.sync.pulse_entry).",
+      "tracks": {
+       "opacity": [
+        [
+         502.129815,
+         0
+        ],
+        [
+         502.354815,
+         1,
+         "decelerate"
+        ]
+       ],
+       "scale": [
+        [
+         502.129815,
+         0.85
+        ],
+        [
+         502.354815,
+         1,
+         "decelerate"
+        ],
+        [
+         502.655815,
+         1
+        ],
+        [
+         502.805815,
+         1.1,
+         "smooth"
+        ],
+        [
+         503.005815,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "skel-cap-b067",
+    "type": "image",
+    "asset": "skel-cap-b067",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     499.996231,
+     506.550439
+    ],
+    "why": "skeleton caption card B067 = locked Unit 7 words (TX-U07-LOCK row 10628)"
+   },
+   {
+    "id": "b068-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     506.300439,
+     510.29871
+    ],
+    "why": "LAYER-B068-1: computer void under B068 (plans/context/b066-070.style.md:12 background row: dark void, inherit b061-065 void; :25 copy the cut look (void), never its defects; plans/context/B068.md:427 ASSETS void row: cut near-black px corner RGB(2,8,14) at cut 452.5, staging assets/computer/void.png, B068 was on skel-black). Reuses asset computer-void (registered b046-050.json), same recipe and grade as b061-b066-void. time: starts at b066-void's end 437.656416 so the void runs seamless through B067 (no void->black->void flash; B067.md:60 PLAN decides one continuous scene, no vanish to black at the B066/B067 splice; B067.md:555 void MISSING for B067) and ends at B068 beat end + 0.25 s = film 448.962624 - 2.133333 = 446.829291 (end of b068-house-fan / caption slot); B071 keeps skel-black until its own LAYER row. If LAYER-B067-1 (row 3277) later needs its own node, split this one at 442.83102 (B068 start), grade unchanged. LAYER-B067-1 main0755 split: start 447.978274->453.152878, B067 span now b067-void, identity picture."
+   },
+   {
+    "id": "b068-house-fan",
+    "type": "group",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     506.550439,
+     510.29871
+    ],
+    "why": "LAYER-B068-2 main assets: homes local map, 13 rays (12 intake homes + 1 seeded, 13-arrow rule, cut's 12 is the defect), material recolour per group on its word, labels floor area/age/wood/brick/stone (5 of max 6; Price joins with the 3D tilt). Flat pre-tilt plane; tilt + price axis + tip lift need a 3D space (camera layer). Node time = film - 2.133333. LAYER-B068-4: one pulse, brick group (rays 05-08,13 cream+mat) peak node 443.491; wood/stone/price/how-long suppressed (see ray whys).",
+    "data": {
+     "homes": [
+      {
+       "name": "timber cabin",
+       "floor_area_m2": 48,
+       "age_yr": 75,
+       "material": "wood"
+      },
+      {
+       "name": "wood bungalow",
+       "floor_area_m2": 92,
+       "age_yr": 32,
+       "material": "wood"
+      },
+      {
+       "name": "frame farmhouse",
+       "floor_area_m2": 185,
+       "age_yr": 115,
+       "material": "wood"
+      },
+      {
+       "name": "timber lodge",
+       "floor_area_m2": 260,
+       "age_yr": 22,
+       "material": "wood"
+      },
+      {
+       "name": "brick terrace",
+       "floor_area_m2": 78,
+       "age_yr": 110,
+       "material": "brick"
+      },
+      {
+       "name": "brick duplex",
+       "floor_area_m2": 152,
+       "age_yr": 45,
+       "material": "brick"
+      },
+      {
+       "name": "brick villa",
+       "floor_area_m2": 227,
+       "age_yr": 84,
+       "material": "brick"
+      },
+      {
+       "name": "brick townhouse",
+       "floor_area_m2": 101,
+       "age_yr": 12,
+       "material": "brick"
+      },
+      {
+       "name": "stone cottage",
+       "floor_area_m2": 65,
+       "age_yr": 143,
+       "material": "stone"
+      },
+      {
+       "name": "stone farmhouse",
+       "floor_area_m2": 174,
+       "age_yr": 94,
+       "material": "stone"
+      },
+      {
+       "name": "stone manor",
+       "floor_area_m2": 284,
+       "age_yr": 135,
+       "material": "stone"
+      },
+      {
+       "name": "stone courtyard house",
+       "floor_area_m2": 135,
+       "age_yr": 56,
+       "material": "stone"
+      },
+      {
+       "name": "brick home 13 (seeded)",
+       "floor_area_m2": 248,
+       "age_yr": 100,
+       "material": "brick"
+      }
+     ],
+     "src": "assets-intake/computer/home_space.py:7-13 (12) + seeded 13th (numpy default_rng(68), ranges of the 12)"
+    },
+    "children": [
+     {
+      "id": "b068-axis-floor-area",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 887.0 358.0",
+       "strokes": [
+        {
+         "color": "#596366",
+         "width": 1.5,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "floor-area axis line of the homes local map, held through B068 (one continuous pair, GAPCLOSE-B068-1015); cut axis ink px (89,99,102)."
+     },
+     {
+      "id": "b068-axis-age",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 640.0 208.0",
+       "strokes": [
+        {
+         "color": "#596366",
+         "width": 1.5,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "age axis line of the homes local map, held through B068 (one continuous pair, GAPCLOSE-B068-1015); cut axis ink px (89,99,102)."
+     },
+     {
+      "id": "b068-ray01-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 482.089 363.594 M 481.929 359.096 L 470.096 364.018 L 482.248 368.091 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 1 'timber cabin' (48 m2, 75 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray01-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 482.089 363.594 M 481.929 359.096 L 470.096 364.018 L 482.248 368.091 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#EDC588",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#EDC588"
+       }
+      },
+      "why": "home 1 'timber cabin' (48 m2, 75 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. wood ink fades in over 0.3 s from the spoken 'wood' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         506.560419,
+         0
+        ],
+        [
+         506.860419,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray02-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 547.904 426.919 M 545.208 423.316 L 538.296 434.108 L 550.6 430.522 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 2 'wood bungalow' (92 m2, 32 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray02-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 547.904 426.919 M 545.208 423.316 L 538.296 434.108 L 550.6 430.522 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#EDC588",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#EDC588"
+       }
+      },
+      "why": "home 2 'wood bungalow' (92 m2, 32 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. wood ink fades in over 0.3 s from the spoken 'wood' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         506.560419,
+         0
+        ],
+        [
+         506.860419,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray03-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 675.452 308.57 M 679.109 311.192 L 682.446 298.818 L 671.796 305.947 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 3 'frame farmhouse' (185 m2, 115 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray03-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 675.452 308.57 M 679.109 311.192 L 682.446 298.818 L 671.796 305.947 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#EDC588",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#EDC588"
+       }
+      },
+      "why": "home 3 'frame farmhouse' (185 m2, 115 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. wood ink fades in over 0.3 s from the spoken 'wood' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         506.560419,
+         0
+        ],
+        [
+         506.860419,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray04-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 788.326 444.37 M 786.062 448.259 L 798.696 450.408 L 790.591 440.481 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 4 'timber lodge' (260 m2, 22 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray04-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 788.326 444.37 M 786.062 448.259 L 798.696 450.408 L 790.591 440.481 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#EDC588",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#EDC588"
+       }
+      },
+      "why": "home 4 'timber lodge' (260 m2, 22 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. wood ink fades in over 0.3 s from the spoken 'wood' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         506.560419,
+         0
+        ],
+        [
+         506.860419,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray05-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 527.685 311.554 M 529.405 307.396 L 516.596 306.968 L 525.966 315.713 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 5 'brick terrace' (78 m2, 110 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' \u2014 /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         506.810419,
+         1
+        ],
+        [
+         506.960419,
+         1.1,
+         "smooth"
+        ],
+        [
+         507.160419,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray05-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 527.685 311.554 M 529.405 307.396 L 516.596 306.968 L 525.966 315.713 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#E392AA",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#E392AA"
+       }
+      },
+      "why": "home 5 'brick terrace' (78 m2, 110 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' \u2014 /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "tracks": {
+       "opacity": [
+        [
+         506.990419,
+         0
+        ],
+        [
+         507.290419,
+         1,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         506.810419,
+         1
+        ],
+        [
+         506.960419,
+         1.1,
+         "smooth"
+        ],
+        [
+         507.160419,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b068-ray06-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 633.175 401.066 M 628.73 400.362 L 631.296 412.918 L 637.619 401.771 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 6 'brick duplex' (152 m2, 45 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' \u2014 /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         506.810419,
+         1
+        ],
+        [
+         506.960419,
+         1.1,
+         "smooth"
+        ],
+        [
+         507.160419,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray06-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 633.175 401.066 M 628.73 400.362 L 631.296 412.918 L 637.619 401.771 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#E392AA",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#E392AA"
+       }
+      },
+      "why": "home 6 'brick duplex' (152 m2, 45 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' \u2014 /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "tracks": {
+       "opacity": [
+        [
+         506.990419,
+         0
+        ],
+        [
+         507.290419,
+         1,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         506.810419,
+         1
+        ],
+        [
+         506.960419,
+         1.1,
+         "smooth"
+        ],
+        [
+         507.160419,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b068-ray07-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 735.585 350.311 M 735.946 354.796 L 747.546 349.348 L 735.224 345.825 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 7 'brick villa' (227 m2, 84 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' \u2014 /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         506.810419,
+         1
+        ],
+        [
+         506.960419,
+         1.1,
+         "smooth"
+        ],
+        [
+         507.160419,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray07-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 735.585 350.311 M 735.946 354.796 L 747.546 349.348 L 735.224 345.825 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#E392AA",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#E392AA"
+       }
+      },
+      "why": "home 7 'brick villa' (227 m2, 84 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' \u2014 /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "tracks": {
+       "opacity": [
+        [
+         506.990419,
+         0
+        ],
+        [
+         507.290419,
+         1,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         506.810419,
+         1
+        ],
+        [
+         506.960419,
+         1.1,
+         "smooth"
+        ],
+        [
+         507.160419,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b068-ray08-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 559.784 457.371 M 556.282 454.545 L 552.246 466.708 L 563.285 460.198 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 8 'brick townhouse' (101 m2, 12 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' \u2014 /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         506.810419,
+         1
+        ],
+        [
+         506.960419,
+         1.1,
+         "smooth"
+        ],
+        [
+         507.160419,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray08-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 559.784 457.371 M 556.282 454.545 L 552.246 466.708 L 563.285 460.198 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#E392AA",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#E392AA"
+       }
+      },
+      "why": "home 8 'brick townhouse' (101 m2, 12 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' \u2014 /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "tracks": {
+       "opacity": [
+        [
+         506.990419,
+         0
+        ],
+        [
+         507.290419,
+         1,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         506.810419,
+         1
+        ],
+        [
+         506.960419,
+         1.1,
+         "smooth"
+        ],
+        [
+         507.160419,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b068-ray13-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 768.449 326.156 M 769.532 330.524 L 780.096 323.268 L 767.366 321.788 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 13 'brick home 13 (seeded)' (248 m2, 100 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' \u2014 /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "origin": [
+       0.5,
+       0.497222
+      ],
+      "tracks": {
+       "scale": [
+        [
+         506.810419,
+         1
+        ],
+        [
+         506.960419,
+         1.1,
+         "smooth"
+        ],
+        [
+         507.160419,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray13-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 768.449 326.156 M 769.532 330.524 L 780.096 323.268 L 767.366 321.788 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#E392AA",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#E392AA"
+       }
+      },
+      "why": "home 13 'brick home 13 (seeded)' (248 m2, 100 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' \u2014 /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "tracks": {
+       "opacity": [
+        [
+         506.990419,
+         0
+        ],
+        [
+         507.290419,
+         1,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         506.810419,
+         1
+        ],
+        [
+         506.960419,
+         1.1,
+         "smooth"
+        ],
+        [
+         507.160419,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b068-ray09-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 506.138 260.255 M 508.791 256.621 L 496.446 253.178 L 503.484 263.889 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 9 'stone cottage' (65 m2, 143 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray09-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 506.138 260.255 M 508.791 256.621 L 496.446 253.178 L 503.484 263.889 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#94C7CC",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#94C7CC"
+       }
+      },
+      "why": "home 9 'stone cottage' (65 m2, 143 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. stone ink fades in over 0.3 s from the spoken 'stone' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         507.410419,
+         0
+        ],
+        [
+         507.710419,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray10-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 656.836 341.458 M 659.99 344.668 L 665.396 333.048 L 653.683 338.249 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 10 'stone farmhouse' (174 m2, 94 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray10-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 656.836 341.458 M 659.99 344.668 L 665.396 333.048 L 653.683 338.249 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#94C7CC",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#94C7CC"
+       }
+      },
+      "why": "home 10 'stone farmhouse' (174 m2, 94 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. stone ink fades in over 0.3 s from the spoken 'stone' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         507.410419,
+         0
+        ],
+        [
+         507.710419,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray11-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 825.03 271.31 M 826.939 275.385 L 835.896 266.218 L 823.121 267.235 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 11 'stone manor' (284 m2, 135 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray11-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 825.03 271.31 M 826.939 275.385 L 835.896 266.218 L 823.121 267.235 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#94C7CC",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#94C7CC"
+       }
+      },
+      "why": "home 11 'stone manor' (284 m2, 135 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. stone ink fades in over 0.3 s from the spoken 'stone' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         507.410419,
+         0
+        ],
+        [
+         507.710419,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-ray12-cream",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 613.201 386.278 M 609.934 383.183 L 604.946 394.988 L 616.467 389.374 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "home 12 'stone courtyard house' (135 m2, 56 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+     },
+     {
+      "id": "b068-ray12-mat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 613.201 386.278 M 609.934 383.183 L 604.946 394.988 L 616.467 389.374 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#94C7CC",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#94C7CC"
+       }
+      },
+      "why": "home 12 'stone courtyard house' (135 m2, 56 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. stone ink fades in over 0.3 s from the spoken 'stone' onset (grouped set, GAPCLOSE-B068-0835).",
+      "tracks": {
+       "opacity": [
+        [
+         507.410419,
+         0
+        ],
+        [
+         507.710419,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-label-floor-area",
+      "type": "image",
+      "asset": "b068-label-floor-area",
+      "box": [
+       895.0,
+       342.5,
+       131,
+       31
+      ],
+      "why": "axis label, no units, held all of B068 (GAPCLOSE-B068-1015)"
+     },
+     {
+      "id": "b068-label-age",
+      "type": "image",
+      "asset": "b068-label-age",
+      "box": [
+       611.5,
+       172.0,
+       57,
+       32
+      ],
+      "why": "axis label, no units, held all of B068 (GAPCLOSE-B068-1015)"
+     },
+     {
+      "id": "b068-label-wood",
+      "type": "image",
+      "asset": "b068-label-wood",
+      "box": [
+       801.905,
+       446.734,
+       80,
+       31
+      ],
+      "why": "wood label at the group's outermost tip (no legend box = cut defect D10 not copied), on its word",
+      "tracks": {
+       "opacity": [
+        [
+         506.560419,
+         0
+        ],
+        [
+         506.860419,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-label-brick",
+      "type": "image",
+      "asset": "b068-label-brick",
+      "box": [
+       788.745,
+       302.114,
+       72,
+       31
+      ],
+      "why": "brick label at the group's outermost tip (no legend box = cut defect D10 not copied), on its word",
+      "tracks": {
+       "opacity": [
+        [
+         506.990419,
+         0
+        ],
+        [
+         507.290419,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b068-label-stone",
+      "type": "image",
+      "asset": "b068-label-stone",
+      "box": [
+       841.173,
+       242.173,
+       80,
+       29
+      ],
+      "why": "stone label at the group's outermost tip (no legend box = cut defect D10 not copied), on its word",
+      "tracks": {
+       "opacity": [
+        [
+         507.410419,
+         0
+        ],
+        [
+         507.710419,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "skel-cap-b068",
+    "type": "image",
+    "asset": "skel-cap-b068",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     506.550439,
+     513.069356
+    ],
+    "why": "skeleton caption card B068 = locked Unit 7 words (TX-U07-LOCK row 10628)"
+   },
+   {
+    "id": "skel-cap-b068.1",
+    "type": "image",
+    "asset": "skel-cap-b068.1",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     513.069356,
+     519.620856
+    ],
+    "why": "skeleton caption card B068.1 = locked Unit 7 words (TX-U07-LOCK row 10628)"
+   },
+   {
+    "id": "b071-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     519.370856,
+     525.349899
+    ],
+    "why": "LAYER-B071-1-R row 15755 clock fix: node [519.370856,525.349899] + root film clock offset 7.733333 = film [527.104189,533.083232], covering B071 beat [527.104189,532.983356] from beat start (was node start at caption/voice onset, film beat+0.25, first 0.25 s on skel-black); tail +0.099876 past beat end kept. LAYER-B071-1 main0815: computer void under B071 pull-back, seamless from b068-void end 457.151149 to skel-cap-b071 end 463.130192 (node clock), same asset computer-void grade/box as b066/b067/b068-void; B071.md:451 keep void.png through beat never copy cut splice drop 457.23-457.40, :465 void missing in staging caption-on-black. ARC-9 re-basing not new local space B071.md:161."
+   },
+   {
+    "id": "b071-house-cluster",
+    "type": "group",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     519.370856,
+     525.349899
+    ],
+    "why": "LAYER-B071-2 main1345 row3290: main assets for ARC-9 pull-back - 13 cream home rays carried at B068 tips (material colours drained, axes/legend/labels exited per B071.md:52,60; no second ray set B071.md:62) + centre glow (shared direction end-on). Static placement only: pull-back/convergence camera = LAYER-B071-3, pulses = LAYER-B071-4, house label re-entry owned b061-065 (B071.md:61). Node time = b071-void window (film beat 527.104189-532.983356).",
+    "data": {
+     "homes": [
+      {
+       "name": "timber cabin",
+       "floor_area_m2": 48,
+       "age_yr": 75,
+       "material": "wood"
+      },
+      {
+       "name": "wood bungalow",
+       "floor_area_m2": 92,
+       "age_yr": 32,
+       "material": "wood"
+      },
+      {
+       "name": "frame farmhouse",
+       "floor_area_m2": 185,
+       "age_yr": 115,
+       "material": "wood"
+      },
+      {
+       "name": "timber lodge",
+       "floor_area_m2": 260,
+       "age_yr": 22,
+       "material": "wood"
+      },
+      {
+       "name": "brick terrace",
+       "floor_area_m2": 78,
+       "age_yr": 110,
+       "material": "brick"
+      },
+      {
+       "name": "brick duplex",
+       "floor_area_m2": 152,
+       "age_yr": 45,
+       "material": "brick"
+      },
+      {
+       "name": "brick villa",
+       "floor_area_m2": 227,
+       "age_yr": 84,
+       "material": "brick"
+      },
+      {
+       "name": "brick townhouse",
+       "floor_area_m2": 101,
+       "age_yr": 12,
+       "material": "brick"
+      },
+      {
+       "name": "stone cottage",
+       "floor_area_m2": 65,
+       "age_yr": 143,
+       "material": "stone"
+      },
+      {
+       "name": "stone farmhouse",
+       "floor_area_m2": 174,
+       "age_yr": 94,
+       "material": "stone"
+      },
+      {
+       "name": "stone manor",
+       "floor_area_m2": 284,
+       "age_yr": 135,
+       "material": "stone"
+      },
+      {
+       "name": "stone courtyard house",
+       "floor_area_m2": 135,
+       "age_yr": 56,
+       "material": "stone"
+      },
+      {
+       "name": "brick home 13 (seeded)",
+       "floor_area_m2": 248,
+       "age_yr": 100,
+       "material": "brick"
+      }
+     ],
+     "src": "assets-intake/computer/home_space.py:7-13 (12) + seeded 13th (numpy default_rng(68), ranges of the 12) carried via b068-house-fan cream rays"
+    },
+    "children": [
+     {
+      "id": "b071-ray01",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 482.089 363.594 M 481.929 359.096 L 470.096 364.018 L 482.248 368.091 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "LAYER-B071-2 main1345: home 1 'timber cabin' (48 m2, 75 yr, wood); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62)."
+     },
+     {
+      "id": "b071-ray02",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 547.904 426.919 M 545.208 423.316 L 538.296 434.108 L 550.6 430.522 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "LAYER-B071-2 main1345: home 2 'wood bungalow' (92 m2, 32 yr, wood); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62)."
+     },
+     {
+      "id": "b071-ray03",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 675.452 308.57 M 679.109 311.192 L 682.446 298.818 L 671.796 305.947 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "LAYER-B071-2 main1345: home 3 'frame farmhouse' (185 m2, 115 yr, wood); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62)."
+     },
+     {
+      "id": "b071-ray04",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 788.326 444.37 M 786.062 448.259 L 798.696 450.408 L 790.591 440.481 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "LAYER-B071-2 main1345: home 4 'timber lodge' (260 m2, 22 yr, wood); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62)."
+     },
+     {
+      "id": "b071-ray05",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 527.685 311.554 M 529.405 307.396 L 516.596 306.968 L 525.966 315.713 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "LAYER-B071-2 main1345: home 5 'brick terrace' (78 m2, 110 yr, brick); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b071-ray06",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 633.175 401.066 M 628.73 400.362 L 631.296 412.918 L 637.619 401.771 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "LAYER-B071-2 main1345: home 6 'brick duplex' (152 m2, 45 yr, brick); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b071-ray07",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 735.585 350.311 M 735.946 354.796 L 747.546 349.348 L 735.224 345.825 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "LAYER-B071-2 main1345: home 7 'brick villa' (227 m2, 84 yr, brick); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b071-ray08",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 559.784 457.371 M 556.282 454.545 L 552.246 466.708 L 563.285 460.198 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "LAYER-B071-2 main1345: home 8 'brick townhouse' (101 m2, 12 yr, brick); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b071-ray13",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 768.449 326.156 M 769.532 330.524 L 780.096 323.268 L 767.366 321.788 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "LAYER-B071-2 main1345: home 13 'brick home 13 (seeded)' (248 m2, 100 yr, brick); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     },
+     {
+      "id": "b071-ray09",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 506.138 260.255 M 508.791 256.621 L 496.446 253.178 L 503.484 263.889 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "LAYER-B071-2 main1345: home 9 'stone cottage' (65 m2, 143 yr, stone); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62)."
+     },
+     {
+      "id": "b071-ray10",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 656.836 341.458 M 659.99 344.668 L 665.396 333.048 L 653.683 338.249 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "LAYER-B071-2 main1345: home 10 'stone farmhouse' (174 m2, 94 yr, stone); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62)."
+     },
+     {
+      "id": "b071-ray11",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 825.03 271.31 M 826.939 275.385 L 835.896 266.218 L 823.121 267.235 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "LAYER-B071-2 main1345: home 11 'stone manor' (284 m2, 135 yr, stone); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62)."
+     },
+     {
+      "id": "b071-ray12",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 358.0 L 613.201 386.278 M 609.934 383.183 L 604.946 394.988 L 616.467 389.374 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#D8B986",
+         "width": 4.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#D8B986"
+       }
+      },
+      "why": "LAYER-B071-2 main1345: home 12 'stone courtyard house' (135 m2, 56 yr, stone); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62)."
+     },
+     {
+      "id": "b071-centre-glow",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 634.0 358.0 A 6 6 0 1 0 646.0 358.0 A 6 6 0 1 0 634.0 358.0 Z",
+       "strokes": [
+        {
+         "color": "#F9D274",
+         "width": 10.0,
+         "opacity": 0.45,
+         "blur": 6.0,
+         "cap": "butt"
+        }
+       ]
+      },
+      "fill": {
+       "color": "#F9D274"
+      },
+      "why": "LAYER-B071-2 main1345: shared/mean house direction seen end-on at local origin (cloned b066-centre-glow geometry/ink #F9D274; centred B068 tips mean vector measured 0.4px, so no invented mean-arrow direction - re-based shared arrow geometry is LAYER-B071-3 camera/re-base, cut 459.4 brighter yellow centre B071.md:56).",
+      "origin": [
+       0.5,
+       0.497222
+      ]
+     }
+    ]
+   },
+   {
+    "id": "skel-cap-b071",
+    "type": "image",
+    "asset": "skel-cap-b071",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     519.620856,
+     525.500023
+    ],
+    "why": "skeleton caption card B071 = locked Unit 7 words (TX-U07-LOCK row 10628)"
+   }
+  ]
+ },
+ "assets": {
+  "ravi-b066": {
+   "src": "assets/audio/voice/placeholder-ravi/B066_ravi.wav",
+   "sha256": "cc0f13dadcd7af1c0c423d4e008e0dc1d05ee653fe8be6238233d90e202562bb",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B066: \"At the tip of the house arrow, we have a local map again. Just like the boats, homes spread out by floor area and age.\" 6.840667 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 111, not time-stretched, 30 syl pace 5.114 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b066": {
+   "src": "assets/skeleton/captions/B066.png",
+   "sha256": "9fd61a566b0b0174d9bccae9c30acf78c5a3d410c15c028b5296e1c25ab652d8",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U07-LOCK row 10628 locked words"
+  },
+  "b066-timber-cabin": {
+   "src": "assets/computer/b066/timber-cabin.png",
+   "sha256": "9ea29186118af0777f5f70a73ac6bac505a660deb7b4a0560957094febcca89d",
+   "note": "LAYER-B066-2: cut ceramic prop, copied unchanged from assets-intake/computer/ceramics/timber-cabin.png (home_space.py:94 centre (264,346) width 145; MATERIAL_PROGRESSION ceramic returns inside computer, GAPCLOSE TLDR-1000 keep cut ceramics)."
+  },
+  "b066-stone-manor": {
+   "src": "assets/computer/b066/stone-manor.png",
+   "sha256": "74a21792d7bba9d613e86b3bd029a1e2affc3313bb70b4a21c8be872e41fb7b3",
+   "note": "LAYER-B066-2: cut ceramic prop, copied unchanged from assets-intake/computer/ceramics/stone-manor.png (home_space.py:95 centre (962,95) width 138)."
+  },
+  "b066-label-house": {
+   "src": "assets/computer/b066/label-house.png",
+   "sha256": "924d6d6ba13bcfa6ae5361f49339fa4d917f7a4b04d6fad122f7349cf0ed4fd4",
+   "note": "LAYER-B066-2 label (NotoSans-Regular, transparent, ink #F9DDA0 = purpose_return.py:196 BGR(160,221,249))."
+  },
+  "b066-label-timber-cabin": {
+   "src": "assets/computer/b066/label-timber-cabin.png",
+   "sha256": "109d88b459894b36a68c3c41e57c0c5b71d114c67ad077e10edce654f5b49a9f",
+   "note": "LAYER-B066-2 example label (NotoSans-Regular, transparent, ink #D1CCC4 = home_space.py:101 BGR(196,204,209)); text home_space.py:99-101."
+  },
+  "b066-label-stone-manor": {
+   "src": "assets/computer/b066/label-stone-manor.png",
+   "sha256": "c4ff3550b0f530a0b3233f850e9a3e303f63666a63b5012e6d60f8aac2deaec4",
+   "note": "LAYER-B066-2 example label (NotoSans-Regular, transparent, ink #D1CCC4); text home_space.py:99-101."
+  },
+  "ravi-b067": {
+   "src": "assets/audio/voice/placeholder-ravi/B067_ravi.wav",
+   "sha256": "baf661eea1ff6f031389e0e04046129e767cd4423085c8b8464f99728452b7dc",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B067: \"A timber cabin and a stone cottage land close together. Same size, same age. What would tell them apart?\" 6.104208 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 118, not time-stretched, 25 syl pace 5.01 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b067": {
+   "src": "assets/skeleton/captions/B067.png",
+   "sha256": "ae2091d842533c84ef7f0ccf5afa1756d22686fea2cf2ed78a07b606d660493c",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U07-LOCK row 10628 locked words"
+  },
+  "ravi-b068": {
+   "src": "assets/audio/voice/placeholder-ravi/B068_ravi.wav",
+   "sha256": "1f6bedfdf3af6510a06d10e8e173aaad5a0a0c3e24b30b18ff56c408e6ed4ad7",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B068: \"Give each home a third number: what it's built from. Wood, brick, or stone changes its price and how long it lasts.\" 6.068917 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 133, not time-stretched, 24 syl pace 4.904 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b068": {
+   "src": "assets/skeleton/captions/B068.png",
+   "sha256": "cfc52140cbce5d9cd7b4dcf7fe8a6b1065d52dcfbb1b8fdea8b2f153ca34d37d",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U07-LOCK row 10628 locked words"
+  },
+  "b068-label-floor-area": {
+   "src": "assets/computer/b068/label-floor-area.png",
+   "sha256": "b716a545dd4ecb3e5f7ab75fb18aba2ed10c83c66276fc87cee268664cac8796",
+   "note": "LAYER-B068-2 label plaque (NotoSans-Regular from assets-intake/glaze/fonts, transparent, no plaque box)."
+  },
+  "b068-label-age": {
+   "src": "assets/computer/b068/label-age.png",
+   "sha256": "e864ee25f64e7ff56626ec5ac7e63759179fe70c50ccaaae040d59a67d64234e",
+   "note": "LAYER-B068-2 label plaque (NotoSans-Regular from assets-intake/glaze/fonts, transparent, no plaque box)."
+  },
+  "b068-label-wood": {
+   "src": "assets/computer/b068/label-wood.png",
+   "sha256": "5c12c627c429d4c65087cf577a28d3005517bba539d68da48334b5fc0cdee806",
+   "note": "LAYER-B068-2 label plaque (NotoSans-Regular from assets-intake/glaze/fonts, transparent, no plaque box)."
+  },
+  "b068-label-brick": {
+   "src": "assets/computer/b068/label-brick.png",
+   "sha256": "7633b42f8ab236c7aa73764a48b90885e90bd3ebc1d601814abbbe4af938a48d",
+   "note": "LAYER-B068-2 label plaque (NotoSans-Regular from assets-intake/glaze/fonts, transparent, no plaque box)."
+  },
+  "b068-label-stone": {
+   "src": "assets/computer/b068/label-stone.png",
+   "sha256": "0dcb181b62a034cb77c422f0b442be25d61a17253d0400471e3a7c8a9f1008d6",
+   "note": "LAYER-B068-2 label plaque (NotoSans-Regular from assets-intake/glaze/fonts, transparent, no plaque box)."
+  },
+  "ravi-b068.1": {
+   "src": "assets/audio/voice/placeholder-ravi/B068.1_ravi.wav",
+   "sha256": "928ed5e09c13424647036406d3c0d0177d2a5e0a3d467b3bbd157050dca2744b",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B068.1: \"Now the cabin and the cottage pull apart. And homes built from the same material start to point together.\" 6.1015 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 110, not time-stretched, 27 syl pace 5.286 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b068.1": {
+   "src": "assets/skeleton/captions/B068.1.png",
+   "sha256": "309d8477d3b38e9e086cb2e32071fd7c91dedfa30725a244cc0c261548c6ac3c",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U07-LOCK row 10628 locked words"
+  },
+  "ravi-b071": {
+   "src": "assets/audio/voice/placeholder-ravi/B071_ravi.wav",
+   "sha256": "c7b0367930c4b6e1b98a18e81646af5e6480b8794d2b2ba5c3577d5034508330",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B071: \"Pulling back from the house local space, the arrows draw together into the shared direction for house.\" 5.429167 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 118, not time-stretched, 25 syl pace 5.063 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "skel-cap-b071": {
+   "src": "assets/skeleton/captions/B071.png",
+   "sha256": "b1c46f12a35def321d7cba248a80756f73cad67d955625c861d2e33f7fa2269e",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U07-LOCK row 10628 locked words"
+  }
+ },
+ "audio_runs": {
+  "audio-skel-b066-071": [
+   {
+    "id": "voice-b066",
+    "asset": "ravi-b066",
+    "time": [
+     500.438897,
+     507.279564
+    ],
+    "gain": 0.891,
+    "why": "B066 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 111, 30 syl pace 5.114 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b066",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b067",
+    "asset": "ravi-b067",
+    "time": [
+     507.729564,
+     513.833772
+    ],
+    "gain": 0.891,
+    "why": "B067 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 118, 25 syl pace 5.01 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b067",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b068",
+    "asset": "ravi-b068",
+    "time": [
+     514.283772,
+     520.352689
+    ],
+    "gain": 0.891,
+    "why": "B068 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 133, 24 syl pace 4.904 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b068",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b068.1",
+    "asset": "ravi-b068.1",
+    "time": [
+     520.802689,
+     526.904189
+    ],
+    "gain": 0.891,
+    "why": "B068.1 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 110, 27 syl pace 5.286 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b068.1",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b071",
+    "asset": "ravi-b071",
+    "time": [
+     527.354189,
+     532.783356
+    ],
+    "gain": 0.891,
+    "why": "B071 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 118, 25 syl pace 5.063 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b071",
+     "previous": null
+    }
+   }
+  ]
+ }
+}
