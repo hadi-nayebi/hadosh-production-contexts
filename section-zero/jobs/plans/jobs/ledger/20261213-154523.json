@@ -1,0 +1,26 @@
+[
+ {
+  "job_id": "TLDR-1532-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1532-1213.md",
+   "hq/HQ.json",
+   "jobs/ctx/11021.md",
+   "jobs/ctx/18859.md",
+   "jobs/ctx/21035.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "TLDR-1532-1213.md": [
+    0,
+    398
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "13175/13192/18859 claimable, 11021 escalated, HQ ack, Noema r-329",
+  "enqueued_at": 1797194614.0218165
+ }
+]
