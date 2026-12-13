@@ -546,3 +546,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - r-306 Applied-by already landed learn1213 5746d8c8: cite, never duplicate; slug L-571 target-field / L-575 target_file.
 - L-576 expired scan at cycle start: gate after=[] named, 16117 claim-by12:15 missed flagged, per-row dl unstated for 11021/3277/9221 not invented.
 - Check: grep fwd1218 plans/jobs/ctx/11471.md plans/manifesto/20261213-13.md plans/hq/lane_templates/README.md >=1 each.
+
+## 95. Main r-308 main1225 (12:30 EST, 3 workers, GH<=5)
+- Mint exclusive: candidate row files absent at fresh head (GH check null) + heading grep0 before append; 17261 STD-B095-3-1 / 17262 STD-B095-4-1, target_file fm, 15/15 std bullets dup0 each, done-unreviewed review dl13:00.
+- Empty visual cell (B095.4) stated, never invented; equation-once-large rule from unit-11 STANDARDS. CPS breach (B095.3 20.4) = card hold >=4.24s, not wording cut.
+- L-576 sample scan named as sample; no-dl row (11822) never called expired, no dl invented. GH2 search-syntax fail counted in cap.
+- Check: grep main1225 plans/jobs/ctx/17261.md plans/manifesto/20261213-13.md plans/hq/lane_templates/README.md >=1 each.
