@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-070832.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 2d09b0f ledger (1 jobs)",
+  "enqueued_at": 1797163712.0318367
+ },
+ {
+  "job_id": "SYNC-MERGE-0710",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12254.md",
+   "jobs/ctx/12630.md",
+   "jobs/ctx/3266.md",
+   "manifesto/20261213-07.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0710",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-05/v4work/render/p03.proj.json",
+   "context/units/unit-11/panels_v1.json",
+   "context/units/unit-13/panels_v1.json",
+   "context/units/unit-13/v1work/render/p13.proj.json",
+   "context/units/unit-13/v1work/render/p14.proj.json",
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 885,
+  "lines_removed": 171,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

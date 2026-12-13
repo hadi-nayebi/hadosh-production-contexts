@@ -149,6 +149,244 @@
     ]
    ],
    "area": 0.077
+  },
+  {
+   "panel": 6,
+   "beat": "B103.5",
+   "img": "p06.jpg",
+   "visual": "new",
+   "balloons": [
+    "Look closer."
+   ],
+   "tags": [],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.182,
+     0.139
+    ]
+   ],
+   "area": 0.018
+  },
+  {
+   "panel": 7,
+   "beat": "B103.6",
+   "img": "p07.jpg",
+   "visual": "new",
+   "balloons": [
+    "The area around the point keeps shrinking, but it never narrows to just one word.",
+    "Fields, town, village: a few always sit nearby."
+   ],
+   "tags": [
+    "fields",
+    "town",
+    "village"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.538,
+     0.202
+    ],
+    [
+     0.559,
+     0.03,
+     0.977,
+     0.202
+    ]
+   ],
+   "area": 0.162
+  },
+  {
+   "panel": 8,
+   "beat": "B103.7",
+   "img": "p08.jpg",
+   "visual": "new",
+   "balloons": [
+    "The closer a word is, the more likely it is to be picked.",
+    "Usually it's the nearest. Sometimes, the one just beside it. This time, town."
+   ],
+   "tags": [
+    "fields",
+    "town",
+    "village"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.438,
+     0.202
+    ],
+    [
+     0.457,
+     0.03,
+     0.894,
+     0.202
+    ]
+   ],
+   "area": 0.148
+  },
+  {
+   "panel": 9,
+   "beat": "B103.8",
+   "img": "p09.jpg",
+   "visual": "new",
+   "balloons": [
+    "Why town, and not village?",
+    "Bank still carries everything the model has read about it."
+   ],
+   "tags": [
+    "bank",
+    "town",
+    "village"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.332,
+     0.139
+    ],
+    [
+     0.355,
+     0.03,
+     0.798,
+     0.202
+    ]
+   ],
+   "area": 0.111
+  },
+  {
+   "panel": 10,
+   "beat": "B103.8",
+   "img": "p10.jpg",
+   "visual": "new",
+   "balloons": [
+    "If bank shows up more often in pages about towns than about villages,",
+    "that leaning comes along."
+   ],
+   "tags": [
+    "bank",
+    "town",
+    "village"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.445,
+     0.202
+    ],
+    [
+     0.465,
+     0.03,
+     0.768,
+     0.139
+    ]
+   ],
+   "area": 0.107
+  },
+  {
+   "panel": 11,
+   "beat": "B103.9",
+   "img": "p11.jpg",
+   "visual": "new",
+   "balloons": [
+    "It's a bias, baked in from the text it learned from."
+   ],
+   "tags": [
+    "bank",
+    "town",
+    "village"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.437,
+     0.202
+    ]
+   ],
+   "area": 0.072
+  },
+  {
+   "panel": 12,
+   "beat": "B104",
+   "img": "p12.jpg",
+   "visual": "new",
+   "balloons": [
+    "Pick one, and the sentence grows by a word.",
+    "Then every word looks back again, borrows again, and the next guess points somewhere new."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank,",
+    "and",
+    "flooded",
+    "the",
+    "town"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.418,
+     0.451,
+     0.591
+    ],
+    [
+     0.02,
+     0.627,
+     0.408,
+     0.862
+    ]
+   ],
+   "area": 0.166
+  },
+  {
+   "panel": 13,
+   "beat": "B104.1",
+   "img": "p13.jpg",
+   "visual": "new",
+   "balloons": [
+    "Word by word, that's how a model writes.",
+    "Every answer you've read from a chatbot was built this way."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank,",
+    "and",
+    "flooded",
+    "the",
+    "town",
+    "before",
+    "dawn"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.446,
+     0.399,
+     0.619
+    ],
+    [
+     0.02,
+     0.655,
+     0.394,
+     0.827
+    ]
+   ],
+   "area": 0.13
   }
  ]
 }

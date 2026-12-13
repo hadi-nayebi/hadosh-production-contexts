@@ -111,10 +111,10 @@
    ],
    "balloon_boxes": [
     [
-     0.332,
-     0.724,
-     0.743,
-     0.897
+     0.395,
+     0.03,
+     0.805,
+     0.202
     ]
    ],
    "area": 0.071
@@ -135,17 +135,19 @@
     "travel",
     "on",
     "water",
-    "boat"
+    "boat",
+    "lantern",
+    "shore"
    ],
    "balloon_boxes": [
     [
-     0.402,
+     0.395,
      0.03,
-     0.811,
-     0.265
+     0.932,
+     0.202
     ]
    ],
-   "area": 0.096
+   "area": 0.093
   },
   {
    "panel": 7,
@@ -338,6 +340,35 @@
    "area": 0.095
   },
   {
+   "panel": 14,
+   "beat": "B098",
+   "img": "p14.jpg",
+   "visual": "new",
+   "balloons": [
+    "A prompt is a direction too.",
+    "When you give one to an AI assistant, it lands in the model's context window, everything the model is reading right now."
+   ],
+   "tags": [
+    "context window",
+    "prompt"
+   ],
+   "balloon_boxes": [
+    [
+     0.316,
+     0.03,
+     0.645,
+     0.139
+    ],
+    [
+     0.332,
+     0.738,
+     0.844,
+     0.973
+    ]
+   ],
+   "area": 0.156
+  },
+  {
    "panel": 15,
    "beat": "B098.1",
    "img": "p15.jpg",
@@ -353,18 +384,18 @@
    "balloon_boxes": [
     [
      0.332,
-     0.78,
+     0.738,
      0.724,
-     0.952
+     0.911
     ],
     [
-     0.02,
+     0.316,
      0.03,
-     0.29,
-     0.255
+     0.871,
+     0.139
     ]
    ],
-   "area": 0.129
+   "area": 0.128
   },
   {
    "panel": 16,
