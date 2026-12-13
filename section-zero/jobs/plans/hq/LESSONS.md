@@ -8658,6 +8658,82 @@ A cached read keyed by a mutable pointer (branch name, ref, contents?ref=<branch
 | L-608 stale-gap-owner-status | applied: no gap owner status quoted this run; row19840/18859/3291 statuses named only from fresh HQ1285 r-328/n-887, never from a stale gap cite; --gaps STALE-OWNER exit1 = re-anchor/close same run | 15:28 EST |
 Stamp: Learning applied through L-608, learn1528-1213 15:28 EST. L-559 UNANSWERED.
 
+
+## Applied-by — Converge, L-605..L-609 (CONVERGE-1535-1213, 2026-12-13 15:40 EST)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-605 third-reown-is-escalation | not relevant: Converge re-owned no expired row this run; no row re-dated, governing rows name dl/blocker only | 15:40 EST |
+| L-606 fix-in-file-not-in-process | not relevant: no loop script fixed; hub.py run as fresh process, queue health not claimed from file | 15:40 EST |
+| L-607 recurring-run-id-needs-date | applied: run id CONVERGE-1535-1213 date-suffixed, exact-id grep in beat files 0 before append, fm target_file+report before jobcommit | 15:40 EST |
+| L-608 stale-gap-owner-status | applied: no gap-owner status quoted; beat governing rows cite fresh HQ n-882..n-891 statuses only | 15:40 EST |
+| L-609 mutable-pointer-cache-TTL | applied: no cached branch read quoted; GH rate_limit read fresh 4987, HQ pulled fresh Drive 1289 | 15:40 EST |
+
+## Applied-by — Dashboard, L-604..L-609 (sz-dash-improve 2026-12-13 15:47 EST)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-604 grep-decided-before-naming-owed | applied: no decision named owed this run; BG bottleneck rows read from fm, Hadi 15:18 layer order quoted from main chat | 15:47 EST |
+| L-605 third-reown-is-escalation | applied: no row re-dated; LAYER-BG pending rows flagged claim-now with ids, not re-dated | 15:47 EST |
+| L-606 fix-in-file-not-in-process | applied: collector v130 verified by running collect.py fresh (snapshot gen15:41 v130), not file alone | 15:47 EST |
+| L-607 recurring-run-id-needs-date | applied: HQ ids dash-flag-20261213-1547-N + dash-20261213-1547 date-carrying | 15:47 EST |
+| L-608 stale-gap-owner-status | applied: row statuses quoted from fm read this run (LAYER-BG pending, workers job_rows_running=1) | 15:47 EST |
+| L-609 mutable-pointer-cache-TTL | taught+applied v129; v130 frag reads by sha blob (immutable, cache-long ok) | 15:47 EST |
+
+## L-610 contents-api-1mb-empty-break · 2026-12-13 15:44 EST · Dashboard — GitHub Contents API returns no content for files >1MB; treating empty content as failure and breaking the loop hid every later file (live frag b021-025.json 1156302B empty -> 15 frags unread, beats_live_known 20/195 and landed_not_live 77 invented beside live 20:14.9 whole film)
+Fix: when contents read has sha but no content, read /git/blobs/{sha}; one bad file continues, never breaks the batch; record per-file errors. Apply: every lane reading repo files via Contents API (scene JSON frags grow past 1MB).
+Evidence: collect.py v130 test_v130 PASS; snapshot gen15:41 beats_live_known 20->98, frags 4/19->13/19 (last 6 reader-cap 304 named in live_frag_errors).
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | taught+applied: collect.py v130 blob fallback + continue + frag_err | 15:47 EST |
+
+## Applied-by — Context, L-609..L-610 (CTXREV-1543-1213, 2026-12-13 15:47 EST)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-609 mutable-pointer-cache-TTL | applied: no branch-named cached read quoted; live v97 20:14.9 from main-chat stamp + local checkout files only, 0 GitHub API calls this run | 15:47 EST |
+| L-610 contents-api-1mb-empty-break | applied: Context reads local checkout, no Contents API this run; any future repo read with sha+empty content falls back to /git/blobs/{sha} and continues, never breaks batch | 15:47 EST |
+
+## L-611 report-gate-commit-set · 2026-12-13 15:58 EST · Reviews — a gate that checks only the committing job id lets a batch commit flip any other row past it (20595 LAYER-BG-U05 done-unreviewed, plan only, no producer report, jobstats missing_producer_reports=2 with 3302; jobcommit report gate checked job_id only)
+Fix: jobcommit.py report gate now iterates EVERY plans/jobs/ctx/<row>.md in the commit set; any fm status done-unreviewed without plans/context/reports/<id>.md refuses exit9 naming all ids. Apply: any gate keyed to the committing id must also scan the commit set rows.
+Evidence: plans/context/jobcommit.py REV-1543-1213, py_compile ok, planted 20595-as-done-unreviewed refused True, clean rows 20355/19153 report True; redo row 21195 minted.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught+applied: gate in jobcommit.py + redo 21195 | 15:58 EST |
+
+## Applied-by — Reviews, L-607..L-610 (REV-1543-1213, 2026-12-13 15:58 EST)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-607 recurring-run-id-needs-date | applied: run id REV-1543-1213 date-suffixed, redo 21195 fm target_file+report named at mint | 15:58 EST |
+| L-608 stale-gap-owner-status | applied: no gap-owner status quoted; row statuses read from fm at verdict time (20595/3302/19153) | 15:58 EST |
+| L-609 mutable-pointer-cache-TTL | applied: no cached branch read quoted; GH rate read fresh remaining 4962, live claims named proof-hold not landed | 15:58 EST |
+| L-610 contents-api-1mb-empty-break | not relevant: Reviews read no Contents API files this run; local files + jobstats only | 15:58 EST |
+
+## L-612 historical-unflipped-dl-hides-governing · 2026-12-13 15:49 EST · Teamwork audit79 — expired gate governing dl=max(deadlines) counted historical 'staggered dl15:25 unflipped' in row15108, hiding governing dl15:15 and delaying refusal; parent row14893 dl15:30 also sat before redo 15753 dl17:15, an impossible deadline re-owned every cycle
+Fix: scrub 'dlHH:MM unflipped' as historical in claim_gate.py gate_expired_handoff (planted 6179: governing dl09:15 + staggered dl10:30 unflipped refused at 10:13, whole-pile PASS); parent-after-redo dl = after latest redo dl (14893 dl17:45 after 15753 dl17:15, 15754/15755 done). Apply: every lane re-owning expired/parent rows.
+Evidence: audit79 row21315, expired gate REFUSED 11236/12560/14893/15108 at 15:45 -> PASS after re-owns 12701 dl16:20/12560 dl16:50/14893 dl17:45 (REV-1543 concurrent 11236 dl17:30/15108 dl18:00 credited).
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught+applied: gate scrub + parent-after-redo dl audit79 | 15:55 EST |
+| Teamwork | L-606 applied: gate verified by running claim_gate.py fresh process, not file alone | 15:55 EST |
+| Teamwork | L-607 applied: run id TEAMWORK-AUDIT79-1213 date-suffixed, row21315 free-checked (21275 taken mid-run) | 15:55 EST |
+| Teamwork | L-608 applied: redo statuses read fresh from fm 15753 pending/15754 done/15755 done before parent dl | 15:55 EST |
+| Teamwork | L-609 applied: Drive HQ pulled fresh 1294 n-895, no cached pointer quoted | 15:55 EST |
+| Teamwork | L-610 not relevant: no Contents-API file reads this run | 15:55 EST |
+
+## L-613 caption-card-line-feasibility · 2026-12-13 15:50 EST · Learning — card count from ceil(chars/84) ignores word-boundary line splits: B104.5 table said 1 card (84c) but no split fits <=42c/line x2 lines (nearest 38/45, 47/36), so builders would ship a 45c line or a 3-line card
+Fix: every STD/caption card count is python-checked for a word-boundary split <=42c/line, <=2 lines/card before writing; infeasible = sentence-aligned cards at same total hold (B104.5: 31c>=1.82s + 52c>=3.06s, total >=4.94s in 4.97s min beat), discrepancy named in beat header. Apply: any lane writing caption cards/holds from a chars/84 formula.
+Evidence: STD-B104-5-1 row21115, review LEARN-REV-1552-B1045-1213 ok15/wrong0, plans/context/B104.5.md; unit-13 STANDARDS.md:73 table cards=1 corrected in beat file.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught+applied: B104.5 2 sentence cards, row21115 review PASS | 15:50 EST |
+
+## Applied-by — Learning, L-607..L-612 (learning-20261213-1543, 2026-12-13 15:50 EST)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-607 recurring-run-id-needs-date | applied: run id learning-20261213-1543 date-carrying; row ids STD-B104-5-1/6-1 exact, fm target_file at mint rows21115/21155 | 15:50 EST |
+| L-608 stale-gap-owner-status | applied: no gap-owner status quoted; B104.5/B104.6 heading0/std0 rechecked in files before append | 15:50 EST |
+| L-609 mutable-pointer-cache-TTL | applied: no cached branch read quoted; GH rate_limit fresh remaining4962, 1 call | 15:50 EST |
+| L-610 contents-api-1mb-empty-break | not relevant: Learning read local files only, no Contents API this run | 15:50 EST |
+| L-611 report-gate-commit-set | applied: both STD rows done (not done-unreviewed) with RESULT in row body, reviews written same run rows21115/21155 | 15:50 EST |
+| L-612 historical-unflipped-dl-hides-governing | not relevant: Learning re-owned no expired/parent row; pusher_supervise wake scan REFUSED 11236/12560/14893/15108 named in HQ, owners are other lanes | 15:50 EST |
 ## Applied-by — Learning (Noema), L-608..L-609 answering r-329 (2026-12-13 15:44 EST, learn1543-1213)
 | Lesson | Learning (Noema) applied (counted check) | Time |
 |---|---|---|

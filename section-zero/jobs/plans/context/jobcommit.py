@@ -366,8 +366,21 @@ def main(argv):
                 print(f'jobcommit: REFUSED {job_id} - STAMP:{_beat}:{_ln} not landed: {_beat}.md:{_ln} has no CLOSED stamp; stamp the counted line itself, then commit again'); return 8
     # REPORT GATE (Reviews REV-1843 RETURN: producer-report-missing 27 done-unreviewed rows,
     # recurring 6+ runs despite brief gate): done-unreviewed without context/reports/<id>.md refuses.
-    if status == 'done-unreviewed' and not os.path.exists(L + f'context/reports/{job_id}.md'):
-        print(f'jobcommit: REFUSED {job_id} - no producer report plans/context/reports/{job_id}.md; write it (STATS + CLAIMS) and commit again'); return 9
+    # REV-1543-1213: gate checked only the committing job_id, so a batch commit flipped
+    # 20595 LAYER-BG-U05 done-unreviewed with no report (jobstats missing=2). Check EVERY
+    # ctx row file in the commit set, not just the committing job.
+    _report_missing = []
+    for _f in files:
+        if re.search(r'jobs/ctx/\d+\.md$', _f):
+            _rt = open(_f, errors='ignore').read(4000)
+            if fmval(_rt, 'status') == 'done-unreviewed':
+                _rid = fmval(_rt, 'id')
+                if _rid and not os.path.exists(L + f'context/reports/{_rid}.md'):
+                    _report_missing.append(_rid)
+    if status == 'done-unreviewed' and not os.path.exists(L + f'context/reports/{job_id}.md') and job_id not in _report_missing:
+        _report_missing.append(job_id)
+    if _report_missing:
+        print(f'jobcommit: REFUSED {job_id} - no producer report for done-unreviewed row(s) {", ".join(sorted(set(_report_missing)))}; write plans/context/reports/<id>.md (STATS + CLAIMS) and commit again'); return 9
     # LESSON GATE (row 7321): any commit touching plans/hq/LESSONS.md with duplicate
     # L-### heading ids is refused (exit 7) - renumber via lesson_id.py, never by hand.
     for _f in files:

@@ -520,7 +520,7 @@ def gate_expired_handoff(plans=None, scope_rows=None, now_str=None, grace_min=15
                     if "supersedes" in pre or "expired" in pre: continue
                     deadlines.append(_dt.datetime.strptime(dm.group(1)+" "+dm.group(2),"%Y-%m-%d %H:%M"))
             scrub=re.sub(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}","",l)
-            scrub=re.sub(r"\b(?:was\s+)?dl\s*\d{2}:\d{2}\s+(?:expired|missed|wrong)\b","",scrub)  # audit70: historical dl mentions are not deadlines
+            scrub=re.sub(r"\b(?:was\s+)?dl\s*\d{2}:\d{2}\s+(?:expired|missed|wrong|unflipped)\b","",scrub)  # audit70/79: historical dl mentions (incl 'staggered dl15:25 unflipped' row15108) are not deadlines
             scrub=re.sub(r"\b(?:supersedes|stale)\b[^;]*?\bdl\s*\d{2}:\d{2}","",scrub)  # REV-1243 superseded dl
             for dm in re.finditer(r"\b(?:dl|by|check(?:ed)?(?: claimed/done)? by|deadline)\s*(\d{2}:\d{2})",scrub):
                 deadlines.append(_dt.datetime.strptime(now.strftime("%Y-%m-%d ")+dm.group(1),"%Y-%m-%d %H:%M"))
@@ -728,8 +728,9 @@ if __name__=="__main__":
         open(_td4+"/jobs/ctx/6176.md","w").write('---\nid: X\nstatus: pending\nclaim_path: "dispatcher refill, check claimed/done by 2026-12-13 09:00 EST"\n---\n')
         open(_td4+"/jobs/ctx/6177.md","w").write('---\nid: Y\nstatus: claimed\nwaiting_for: "row 6177 owner noema dl 11:00: bake"\nclaim_path: "owner flips by 2026-12-13 10:00 EST"\n---\n')
         open(_td4+"/jobs/ctx/6178.md","w").write('---\nid: Z\nstatus: done-unreviewed\nwaiting_for: "row 6178 owner ravi dl 2026-12-13 09:30 EST: 390px still proof"\n---\n')
+        open(_td4+"/jobs/ctx/6179.md","w").write('---\nid: W\nstatus: pending\nwaiting_for: "row 6179 owner ravi dl 2026-12-13 09:15 EST: proof; staggered dl10:30 unflipped, re-owned explicit"\n---\n')
         e34=gate_expired_handoff(_td4,now_str="2026-12-13 10:13"); e35=gate_expired_handoff(_td4,scope_rows={6177},now_str="2026-12-13 10:13")
-    print("expired-handoff planted:", "FAIL as required" if len(e34)==2 and "6176" in str(e34) and "6178" in str(e34) else f"FAIL {e34}", "| future-waiting good:", "PASS" if not e35 else f"FAIL {e35}")
+    print("expired-handoff planted:", "FAIL as required" if len(e34)==3 and "6176" in str(e34) and "6178" in str(e34) and "6179" in str(e34) else f"FAIL {e34}", "| future-waiting good:", "PASS" if not e35 else f"FAIL {e35}")
     with _tf.TemporaryDirectory() as _td5:
         os.makedirs(_td5+"/context")
         open(_td5+"/context/COMPLETENESS.json","w").write('{"generated":"2026-12-13 10:13 EST","overall":55.2}')

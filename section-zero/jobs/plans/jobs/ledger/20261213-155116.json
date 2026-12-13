@@ -1,0 +1,122 @@
+[
+ {
+  "job_id": "STD-B104-5-1",
+  "author": "ravi",
+  "files": [
+   "context/B104.5.md",
+   "jobs/ctx/21115.md"
+  ],
+  "lines_added": 63,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B104.5.md": [
+    2789,
+    11521
+   ]
+  },
+  "steps": [
+   "?/done: done: STD B104.5 standards targets"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review STD-B104-5-1",
+  "enqueued_at": 1797194849.831286
+ },
+ {
+  "job_id": "TX-U11-LOCK",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11822.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review: effective no",
+  "enqueued_at": 1797194860.610185
+ },
+ {
+  "job_id": "TX-U13-LOCK",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12560.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review: effective no, proof re-owned dl16:30",
+  "enqueued_at": 1797194872.1902003
+ },
+ {
+  "job_id": "STD-B104-6-1",
+  "author": "ravi",
+  "files": [
+   "context/B104.6.md",
+   "jobs/ctx/21155.md"
+  ],
+  "lines_added": 65,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B104.6.md": [
+    1529,
+    9924
+   ]
+  },
+  "steps": [
+   "?/done: done: STD B104.6 standards targets"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review STD-B104-6-1",
+  "enqueued_at": 1797194873.5386143
+ },
+ {
+  "job_id": "SYNC-MERGE-1551",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/11236.md",
+   "jobs/ctx/12701.md",
+   "jobs/ctx/12820.md",
+   "jobs/ctx/14893.md",
+   "jobs/ctx/15108.md",
+   "jobs/ctx/19153.md",
+   "jobs/ctx/19193.md",
+   "jobs/ctx/20221.md",
+   "jobs/ctx/20355.md",
+   "jobs/ctx/21035.md",
+   "jobs/ctx/3302.md"
+  ],
+  "lines_added": 215,
+  "lines_removed": 29,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 12 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1551",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/claim_gate.py",
+   "context/jobcommit.py",
+   "context/units/unit-10/v2work/render/p23.proj.json",
+   "knowledge/BREACHES.md"
+  ],
+  "lines_added": 80,
+  "lines_removed": 27,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
