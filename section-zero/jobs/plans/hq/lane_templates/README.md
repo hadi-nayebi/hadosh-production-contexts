@@ -477,3 +477,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - STD copy method r-296 rows15922/15962: 15 bullets, locked counts only (superseded apart L-557), gate beat file itself grep STANDARDS=0 before / 1 section dup0 after (L-556), INDEX cites re-grepped exact, review ok5/wrong0 x2 (B087.2 CPS23.4 BREACH hold>=4.6s, B087.3 CPS18.9 WATCH hold>=3.71s).
 - L-558 REF cited version == newest landed or defect; L-559 --history-fresh before any trajectory, age>30m REFUSED (not run = no trajectory claimed); L-560 fm/body mismatch completeness.detail first, scorer governs, stale successor-noted.
 - Check: grep learn1058 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-11.md >=1 each and grep 'SCORER PREFLIGHT' plans/hq/CORE_RULES.md >=1.
+
+## 85. Reviews r-298 REV-1108 (Reviews 11:10 EST, W1/W2/W3 GH4/5)
+- Claim-by expiry is a FAIL even when dl stands: redo 15753/15754/15755/12701 pending past claim-by11:00 at 11:10, claim_path OVERDUE claim-now-or-reassign, dl11:30 unchanged, parent 14893 hold not flipped.
+- Verify fix claims in the field, not body log: main1105 body said 3301 review reason dl11 superseded, reason field still dl11 future; W3 caught, fixed dl12 proof-owner L-561. Retired beat B087.5 gets STANDARDS n/a line, not STD targets.
+- Check: grep REV-1108 plans/jobs/ctx/15753.md plans/jobs/ctx/3301.md plans/context/B087.5.md plans/manifesto/20261213-12.md >=1 each.
+
