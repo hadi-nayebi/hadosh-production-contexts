@@ -1,0 +1,38 @@
+[
+ [
+  "Boundary",
+  "Opens after Unit 12 (attention; draft hinge B102.3, Unit 12 NOT locked) with B103 'Take the river again. The river rose over its bank, and flooded the…' (~2 s silent blank hold); ends B104.6 'So guessing, again and again, set every knob. Everything the model knows, it learned from what people wrote.' -> Unit 14 (answer + invitation, draft, not locked)."
+ ],
+ [
+  "Lock",
+  "Hadi 2026-12-13 06:27 EST: 'Okay, this is a very good version for unit 13 and one decision make and you can lock it…' Ravi declined '12,000 years' as false (writing ≈ 5,000 years): B104.5 = 'Five thousand years of writing. Twelve thousand dimensions leave room for all of it.' TRANSCRIPT_LOCKED.md = v5 + B104.5."
+ ],
+ [
+  "Beat ids",
+  "Reconciled at lock (BEAT_IDS.md: letters = versions): B103.0a→B103.1, B103.0b→B103.2, draft B103.1–B103.7 → B103.3–B103.9; B103, B104, B104.1–B104.6 unchanged. 17 beats. No collision with Unit 14 drafts (B106–B107.2) or B105."
+ ],
+ [
+  "Rows",
+  "UNIT13-LOCK 12550 (done), TX-U13-LOCK 12560 (pending), UPDF-MATCH-U13V1 12570 (this PDF; id UPDF-MATCH-U13 already held by old row 8574)."
+ ],
+ [
+  "Visual rules",
+  "Hadi 2026-12-13 03:47: real high-quality 3D geometry (tubes/cones, lit), no 2D fans, no flat planes/shaded areas, film style of Unit 5 P10-P12 (dark void, glowing coloured arrows, soft halo). Unit 8 sphere look: points on the shell only. No local space is shown, so the 13-arrow rule does not trigger."
+ ],
+ [
+  "Unit 13 standards applied",
+  "STANDARDS.md §2 (Learning row 12459, draft ids): no candidate words during the blank hold or the zoom; at the guess point only the point is bright; fields, town, village + ≤2 dim unnamed; closeness by glow, no numbers; town picked, fields nearest; bias = bank, town, village only, pages unlabelled, 'bias' never lettered; training = two points + one flick, threads re-thicken separately; streams/sea unlabelled; 'twelve thousand' never lettered; landing ≤6 labels, no end card."
+ ],
+ [
+  "Sources",
+  "units/unit-13/TRANSCRIPT_LOCKED.md; v1work/gen_shots_u13.py (seed 1313) → shots_u13_v1.json; v1work/scene_u13_v1.py (helpers from unit-11/unit-10/unit-05 v4); PROMPTS.md (written before rendering); v1work/make_desc_u13.py → desc_v1.json; v1work/panels_u13.py → panels_v1/."
+ ],
+ [
+  "Clock",
+  "Estimated 5.1 syl/s + 0.35 s per beat, plus holds B103 +2.0 s and B103.1 +1.0 s, B103.5 floor 2.0 s: total ~93.1 s. Replaced by ASR times once row 12560 lands."
+ ],
+ [
+  "Recalls",
+  "Unit 8 B079.3 ('about twelve thousand'), B079.4 (each arrow shows up as a single point where it reaches the surface); Unit 12 draft river/cash sentences and knobs (NOT locked); Unit 9 chatbots."
+ ]
+]

@@ -18,7 +18,7 @@ LAB = {  # key in proj, text, dx, dy (px at 2048)
  2: [('add_boat', 'boat', -10, 44), ('add_ness', 'ness', 40, 0), ('add_boatness', 'boatness', 30, -40)],
  3: words('c', ph), 4: words('c', ph) + [('leaf_boat', 'boat', 30, -30)],
  5: [('d0_start', 'boat =', -110, 0), ('d1_start', 'house =', -130, 0), ('d2_start', 'lantern =', -150, 0)],
- 6: words('c', ph) + [('leaf_boat', 'boat', 30, -30)],
+ 6: words('c', ph) + [('leaf_boat', 'boat', 30, -30), ('leaf_lantern', 'lantern', 30, -40), ('leaf_shore', 'shore', 20, 30)],
  8: words('c', ph2), 9: words('c', ph2) + [('leaf_container', 'container', 30, 30)],
  10: words('s1', s1, -40) + [('leaf_lake', 'lake', 20, 30), ('leaf_keeper', 'keeper', -40, 30), ('leaf_dawn', 'dawn', -40, -30)],
  11: words('s2', s2, -40) + [('leaf_lantern', 'lantern', 30, -40), ('leaf_shore', 'shore', 20, 30)],

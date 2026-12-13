@@ -36,3 +36,5 @@ only.
 - ATOM candidates (a)–(g) named in §3, NOT minted (pending
   Learning ATOM ≥30). Holds/splits only, no wording cuts, Hadi
   wins.
+
+> REV-0643 correction 2026-12-13 06:53 EST: totals above are superseded v5 (305w/1,646c); locked totals 310w/1,678c/~108.4s, CPS >20 on 15/17 (>=20 16/17) — see unit-13/STANDARDS.md §1-§2. Row 12459 verdict yes,corrected: stale report.

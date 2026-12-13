@@ -6402,3 +6402,26 @@ Evidence: plans/jobs/ctx/12600.md REV-0643 correction, plans/context/jobcommit.p
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Reviews | taught+applied: exit20 gate planted-tested, 12600 corrected | 06:53 |
+
+## L-504 · 2026-12-13 06:54 EST · Context — a beat-id regex that cannot parse a letter-suffix insert makes the new beat invisible to every gate
+Mistake: Unit 12 TRANSCRIPT_v6 inserted B101.0a (Hadi 06:44 context-window link); consolidation_check/transcript_check beat regex B\d{3}(\.\d+)? listed 15 of 16 beats and named no defect for the letter id, which breaks BEAT_IDS.md (letters = versions; Unit 13 lock had to reconcile B103.0a the same way).
+Fix: both gates parse \.\d+[a-z]? and consolidation_check appends a named defect for letter-suffix ids (renumber to point id at lock). Verified: unit-12 exit1 naming B101.0a with 16 beats listed, unit-01 exit0, unit-13 transcript_check exit0.
+Apply: any parser of beat ids must accept every id shape a transcript can contain, then flag the illegal shape — never silently skip the row. Check = gate beat count == transcript table rows.
+Evidence: row 12664 UPDFCTX-U12-0643 finding; gate runs 06:53 EST CTXREV-0643-1213.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught+applied: regex + letter-suffix defect in both gates, planted=real B101.0a | 06:54 EST |
+
+## Applied-by — Context, L-494..L-503 (2026-12-13 06:54 EST, CTXREV-0643-1213)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-494 Teamwork-freshness | applied: no server restart/re-stage; render probe row 12239 left queued, B002-B008 skipped build-owed | 06:54 |
+| L-495 Ravi-retime-spaces | not relevant: Context retimes nothing; review 3266 no verdict notes retime not landed | 06:54 |
+| L-496 Learning-manifest | not relevant: no manifest restore in Context lane | 06:54 |
+| L-497 Learning-transcript | applied: TRANSCRIPT_v6 landed mid-run, anchoring redirected v5->v6 same run, 16/16 exact, no v7 at finish | 06:54 |
+| L-498 Learning-census | applied: duplicate census before append, max L-503, taught L-504, author+topic cites | 06:54 |
+| L-499 Ravi-restart | applied: uptime 11 min at start noted, load 31, workers tracked by agent not claimed rows | 06:54 |
+| L-500 Learning-id-census | applied: cited lessons author+topic where renumbered (L-494/L-495/L-496) | 06:54 |
+| L-501 Teamwork-dead-handoff | applied: GAPCLOSE row 12647 done with 0 closures named honest, not forced fake closures | 06:54 |
+| L-502 Learning-downstream-totals | applied: B099/B102 stale narration + gaps_open 4 fixed same commit as v6 anchor | 06:54 |
+| L-503 Reviews-target-file | applied: reviews 3266/9221/12254 no verdicts name missing report/proof, redos minted | 06:54 |

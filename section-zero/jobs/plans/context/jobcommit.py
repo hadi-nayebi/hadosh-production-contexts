@@ -249,6 +249,18 @@ def empty_verdict_block(text):
         if v is not None and not v.group(1).strip(): out.append(k)
     return out
 
+def missing_target_file(text):
+    """REV-0643 RETURN: row 12600 CONVERGE flipped done with no target_file and
+    unverifiable HQ/hub numbers in its claim (HQ.json 1169 entries, r-087 absent);
+    a done/done-unreviewed row must name the file it changed (CORE R17)."""
+    m=re.match(r'---\n(.*?)\n---',text,re.S)
+    if not m: return False
+    fm=m.group(1)
+    st=re.search(r'^status:\s*(\S+)',fm,re.M)
+    if not st or st.group(1) not in ('done','done-unreviewed'): return False
+    tf=re.search(r'^target_file:\s*"?([^"\n]*)"?\s*$',fm,re.M)
+    return not (tf and tf.group(1).strip())
+
 def main(argv):
     if len(argv) < 2 or argv[0].startswith('-'):
         print(__doc__); return 1
@@ -407,6 +419,9 @@ def main(argv):
     _ev = empty_verdict_block(jt)
     if _ev:
         print(f'jobcommit: REFUSED {job_id} - review block has empty {", ".join(_ev)}; producers write no review block, reviewers write the full measured verdict, then commit again'); return 19
+    # TARGET-FILE GATE (REV-0643): see missing_target_file.
+    if missing_target_file(jt):
+        print(f'jobcommit: REFUSED {job_id} - status {status} with no target_file; name the file this row changed (CORE R17), then commit again'); return 20
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)

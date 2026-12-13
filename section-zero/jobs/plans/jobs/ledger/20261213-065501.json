@@ -1,0 +1,131 @@
+[
+ {
+  "job_id": "TX-B035-BRIDGE",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "context/reports/LEARN-UNIT13-STANDARDS-V5.md",
+   "context/units/unit-13/review-v1-reviews.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LEARN-UNIT13-STANDARDS-V5.md": [
+    2061,
+    2302
+   ],
+   "review-v1-reviews.md": [
+    0,
+    1111
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REV-0643 review correction/gate",
+  "enqueued_at": 1797162798.6344328
+ },
+ {
+  "job_id": "LEARN-UNIT12-STANDARDS-V6",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-UNIT12-STANDARDS-V6.md",
+   "context/units/unit-12/STANDARDS.md",
+   "jobs/ctx/12741.md"
+  ],
+  "lines_added": 203,
+  "lines_removed": 90,
+  "beat_bytes": {
+   "LEARN-UNIT12-STANDARDS-V6.md": [
+    0,
+    1689
+   ],
+   "STANDARDS.md": [
+    11388,
+    15378
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "unit-12 STANDARDS v6: 311w budget ~107.8s CPS>20 10/16, B101.0a context-window recall rules",
+  "enqueued_at": 1797162809.3268406
+ },
+ {
+  "job_id": "CONVERGE-0635-1213",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "context/reports/LEARN-UNIT13-STANDARDS-V5.md",
+   "context/units/unit-13/review-v1-reviews.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/12600.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0643 review correction/gate",
+  "enqueued_at": 1797162810.3335946
+ },
+ {
+  "job_id": "UPDF-FIX-U13-PANELS",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "context/reports/LEARN-UNIT13-STANDARDS-V5.md",
+   "context/units/unit-13/review-v1-reviews.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/12750.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "REV-0643 review correction/gate",
+  "enqueued_at": 1797162816.7535672
+ },
+ {
+  "job_id": "SYNC-MERGE-0654",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5778.md",
+   "jobs/ctx/5832.md",
+   "jobs/ctx/5833.md",
+   "jobs/ctx/6023.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0655",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/units/unit-05/v4work/shots_u05_v4.json",
+   "context/units/unit-10/v1work/render/p14.proj.json",
+   "context/units/unit-11/panels_v1.json",
+   "context/units/unit-11/v1work/panels_u11.py",
+   "context/units/unit-11/v1work/shots_u11_v1.json",
+   "context/units/unit-13/appendix_v1.json",
+   "context/units/unit-13/consolidation_v1.json"
+  ],
+  "lines_added": 197,
+  "lines_removed": 51,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

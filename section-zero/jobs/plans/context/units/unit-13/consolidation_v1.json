@@ -1,0 +1,77 @@
+{
+ "eta_final_est": "after Hadi's visual review + TX-U13-LOCK audio (row 12560) + Noema cross-check",
+ "cover_note": "v1 = first version. Visuals NOT reviewed by Hadi: capped at 79 until he reviews clear visuals (Hadi 03:47).",
+ "items": [
+  {
+   "label": "Locked transcript, every line, exact balloons",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "17 beats from TRANSCRIPT_LOCKED.md (Hadi 06:27); make_desc_u13.py asserts the balloons of each beat join to the locked text exactly."
+  },
+  {
+   "label": "Actual visual on every panel (real 3D, NEW VISUAL)",
+   "weight": 25,
+   "done": 1.0,
+   "evidence": "18 Blender renders from seeded specs (tubes + cones + point shell, no planes, no fans); fresh-check verdicts decide via visual_gate."
+  },
+  {
+   "label": "Timed description (one clock)",
+   "weight": 10,
+   "done": 0.6,
+   "evidence": "Estimated at 5.1 syl/s + holds (93.1 s); no audio yet (row 12560)."
+  },
+  {
+   "label": "Fresh independent panel check",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "Different fresh worker; verdict table in fresh_check_v1.md."
+  },
+  {
+   "label": "Strengths and weaknesses",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "STRENGTHS_WEAKNESSES.md"
+  },
+  {
+   "label": "Appendix: boundary, sources, standards, prompts",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "appendix_v1.json; PROMPTS.md; STANDARDS.md"
+  },
+  {
+   "label": "Audio in staging (Ravi TTS, ASR exact, pace)",
+   "weight": 10,
+   "done": 0.0,
+   "evidence": "TX-U13-LOCK row 12560 pending."
+  },
+  {
+   "label": "Noema cross-check (independent description)",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "not yet requested/landed."
+  },
+  {
+   "label": "Built in the film / checked against real renders",
+   "weight": 10,
+   "done": 0.0,
+   "evidence": "nothing in staging yet."
+  },
+  {
+   "label": "Hadi visual review",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "not shown; cap 79 until he reviews."
+  }
+ ],
+ "changes": [
+  "v1 = first version: 18 NEW VISUAL panels, real 3D (Blender): river sentence + blank, concept-sphere surface zoom, weighted pick, bias pages, loop, training, landing."
+ ],
+ "left": [
+  "Hadi reviews the visuals (cap 79 until then).",
+  "TX-U13-LOCK row 12560: Ravi TTS, ASR exact, pace 4.8-5.4, the two silent holds by ear, retime the clock.",
+  "Noema independent description + cross-check.",
+  "Build rows for the 18 new visuals, check against real renders.",
+  "Unit 12 lock may change the river sentence / knob wording that B103 and B104.2 recall.",
+  "Weaknesses in STRENGTHS_WEAKNESSES.md (sentence word count vs label budget, bias beat readability at phone size)."
+ ]
+}
