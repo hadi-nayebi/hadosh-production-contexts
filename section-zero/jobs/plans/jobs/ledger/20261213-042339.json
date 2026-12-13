@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "LEARN-0420",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/11732.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "learning reviews lessons uptake HQ",
+  "enqueued_at": 1797153694.6464803
+ },
+ {
+  "job_id": "SYNC-MERGE-0423",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10204.md",
+   "jobs/ctx/11226.md",
+   "jobs/ctx/3266.md",
+   "jobs/ctx/4025.md",
+   "jobs/ctx/6111.md",
+   "jobs/ctx/6139.md"
+  ],
+  "lines_added": 125,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0423",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/build_pdf_u05_v4.py",
+   "context/units/unit-05/desc_v4.json",
+   "context/units/unit-05/v4work/make_desc_v4.py",
+   "context/units/unit-05/v4work/render/p06.proj.json",
+   "context/units/unit-05/v4work/render/p07.proj.json",
+   "context/units/unit-07/compose_u07_v2.py",
+   "context/units/unit-07/restore_boxes_v1.json",
+   "context/units/unit-10/TRANSCRIPT_v12.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 1573,
+  "lines_removed": 122,
+  "beat_bytes": {
+   "TRANSCRIPT_v12.md": [
+    0,
+    5362
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

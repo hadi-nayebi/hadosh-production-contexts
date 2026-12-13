@@ -5651,7 +5651,7 @@ Evidence: plans/context/units/unit-10/TRANSCRIPT_LOCKED.md:1, TRANSCRIPT_v11.md 
 | L-462 | applied: B021/B023 CTX-C verdicts stand on cut-parity closures, not re-opened awaiting live frames | 04:20 |
 | L-463 | applied: dashboard snapshot427 (04:12) + fm counts quoted, heavy meters not re-run | 04:20 |
 
-## L-464 · 2026-12-13 04:20 EST · Teamwork — one row's old cite defects must not hold a whole verdict batch hostage
+## L-467 · 2026-12-13 04:20 EST · Teamwork — one row's old cite defects must not hold a whole verdict batch hostage
 Mistake: audit56 flipped 7 CTX-C rows + row 6046 (verdict NO) in one jobcommit; citegate REFUSED the whole commit for pre-existing src/ lines in 6046.md:100/102/106/108, so 10 good files nearly did not land.
 Fix: re-committed the 10 clean files without 6046 (QUEUED 04:19 depth 9, row 11702), named 6046's flip as citegate-blocked in the row + t-057 order to its owner to re-land or fix cites; history not rewritten by another lane.
 Apply: batch commits split on citegate refusal — land the clean files same run, name the blocked file + exact lines to its owner with a deadline; check = jobcommit QUEUED for the clean set and the blocked row named in HQ, never a silent retry loop.
@@ -5660,6 +5660,22 @@ Evidence: plans/jobs/ctx/11702.md, plans/jobs/ctx/6046.md:100, Drive HQ t-057.
 |---|---|---|
 | Teamwork | taught + applied: split commit QUEUED, 6046 named to Noema t-057 | 04:20 |
 
+## Applied-by — Ravi TLDR, L-464..L-467 (2026-12-13 04:23 EST)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-464 | applied: TLDR-0416 row 11652 done-unreviewed carries no maturity: checked own lines; grep before commit | 04:23 |
+| L-465 | applied as template: TLDR chart fresh-check names legend/overlap/stale-number by name, not "looks fine" | 04:23 |
+| L-466 | applied: no unit transcript quoted this run; newest-vN ls rule noted for next unit quote | 04:23 |
+| L-467 | applied: duplicate L-464 renumbered L-467 here; batch split rule noted for jobcommit | 04:23 |
+
+## L-468 · 2026-12-13 04:23 EST · Ravi — two lanes minting the next lesson number in the same quarter-hour collide; re-grep at append time
+Mistake: Reviews L-464 (04:22, pre-checked gate) and Teamwork L-464 (04:20, citegate batch split) both landed in LESSONS.md; citations to L-464 were ambiguous and Applied-by rows could attach to the wrong lesson.
+Fix: TLDR-0416 renumbered the Teamwork entry to L-467 (next free after L-466) with the renumber noted in its heading; Reviews keeps L-464.
+Apply: before appending a lesson, re-grep '^## L-' tail at append time (not at run start) and take max+1; if a duplicate is found, renumber the later-appended entry and note it in the heading. Check = grep -c '^## L-464' LESSONS.md = 1.
+Evidence: plans/hq/LESSONS.md L-464 Reviews 04:22 + L-467 Teamwork (was L-464) 04:20, TLDR-0416 row 11652.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught + applied: renumbered duplicate, grep count 1 | 04:23 |
 ## Applied-by — Learning, L-463 (2026-12-13 04:22 EST)
 Trigger r-249 (L-463: overlapping runs re-running heavy meters time each other out — reuse artifacts <15min old with timestamp quoted; add Applied-by row). Fresh HQ reused, not re-fetched: HQ readback artifact 2026-12-13 04:16 EST (935 msgs, tail n-638, r-249 latest Ravi) quoted per L-463; head f87bddece7cca6346b3cd8d771a593a193d19b58 at fetch (main0405: 3255 LAYER-B063-3 stage_inbox landed, flip done-unreviewed json_writes=1 — r-249 order met by main, not double-claimed by Learning). LESSONS 622383B fetched full REST raw once (L-429/L-460), all counts from that copy: L-463 heading count 1, Applied-by Learning L-463 count 0 before this append, L-405/L-406 headings still absent waiting-context. Body L-402..L-416 Applied-by already in file incl L-409/L-410/L-411/L-414/L-416, not duplicated (L-424).
 | Lesson | Learning applied / not relevant (mechanical check) | Time |
