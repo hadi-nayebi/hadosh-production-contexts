@@ -27,7 +27,7 @@ def phi(i, h):
     m = HOMES[i][3]; same = [j for j in range(13) if HOMES[j][3] == m]; k = sorted(same, key=lambda j: (HOMES[j][2], j)).index(i)
     return SECTOR[m] + SPREAD * (k - (len(same) - 1) / 2) + JIT1[i]
 def d3(i, h):
-    t = math.radians(TH0 + TH1 * RA[i] / 12); p = math.radians(phi(i, h))
+    t = math.radians((TH0 + TH1 * RA[i] / 12) if not h else (P.get('th0b', TH0) + P.get('th1b', TH1) * RA[i] / 12)); p = math.radians(phi(i, h))   # v3b: after B068.1 the lean from 'house' narrows to th0b..th0b+th1b so material (phi) decides the direction
     v = math.cos(t) * F + math.sin(t) * (math.cos(p) * U + math.sin(p) * V); return list(v / np.linalg.norm(v))
 def dirs(h): return [d3(i, h) for i in range(13)]
 def arrows(n):
