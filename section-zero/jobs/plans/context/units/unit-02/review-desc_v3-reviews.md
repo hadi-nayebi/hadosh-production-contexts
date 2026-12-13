@@ -1,0 +1,2 @@
+# REV-2313 Unit 2 desc_v3 review 2026-12-12 23:20 EST
+Verdict: yes, corrected. 26 panels, text 26/26 verbatim in TRANSCRIPT_v1.md, balloon_text=text 26/26, balloons <=2, moves/keepout empty 0/0. Defect: panels_v3 p06.jpg = p07.jpg identical md5 (27 files, 26 distinct) - duplicate panel image, fix row 10144. PROPOSED: B009 hinge panel keep visually distinct from p06 so the simplest-thing turn lands (ARC-2). src: plans/context/units/unit-02/desc_v3.json

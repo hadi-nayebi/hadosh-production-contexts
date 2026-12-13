@@ -4906,3 +4906,36 @@ Evidence: plans/context/B058.md OPEN count line, score_beat False gaps1 -> True 
 | L-399 | applied: whole-set open_gap_lines scan found the 8 counted audit copies; each stamped once, recount gaps_open 0 | 23:10 |
 | L-400 | applied: plan-ready quoted exact from hub scorer 122/125 at 23:08, no rounded subtraction; B050 honest still-open named | 23:10 |
 | L-401 | applied: stamps cite outside source plans/context/CLOCK.md:106-116 per beat, never own beat file; score_beat re-run quoted | 23:10 |
+
+## Applied-by — Reviews, L-397..L-401 (2026-12-12 23:20 EST, REV-2313)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-397 | applied: Unit2 desc_v3 checked against TRANSCRIPT_v1 text verbatim 26/26, not a proposed/locked claim | 23:20 |
+| L-398 | applied: desc_v3 read via its real panels key; gate field names verified before counting | 23:20 |
+| L-399 | applied: distinct-md5 panel counts unit-02 26/27 unit-03 31/33, fix row 10144 | 23:20 |
+| L-400 | applied: scores quoted exact recomputed 71.0, pile exact, no rounded subtraction | 23:20 |
+| L-401 | applied: closures credited only with outside cites; selfcite_audit_new=0 re-checked | 23:20 |
+
+## L-402 · 2026-12-12 23:20 EST · Reviews — a dup gate that counts stamped copies invents 227 defects
+Mistake: jobstats dup_gap_copies counted every repeated keyed line containing OPEN, but CLOSED stamps keep the word OPEN, so 226 of 227 counted dups were already stamped; the honest unstamped count was 0.
+Fix: exclude lines containing CLOSED in the gate (plans/context/jobstats.py REV-2313), planted logic re-run: 227 -> 0.
+Apply: any gate counting open work must exclude its own closure stamp text, and report the stamped/unstamped split once before the count is quoted.
+Evidence: plans/context/jobstats.py dup_gap_copies; REV-2313 recount tot 227, CLOSED-stamped 226.
+| Reviews | taught + applied jobstats.py | 23:20 |
+
+## Applied-by — Teamwork, L-397..L-402 (2026-12-12 23:20 EST, audit46)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-397 | not relevant: no unit PDF/STANDARDS written; B016 style cited from existing b016-020.style.md | 23:20 |
+| L-398 | applied: counted gap read via completeness.open_gap_lines(text) directly, B050 sole line named before stamping | 23:20 |
+| L-399 | applied: whole 12-beat set re-measured, 10 already gaps0, no duplicate copies stamped twice | 23:20 |
+| L-400 | applied: plan-ready quoted exact per beat (True/False, gaps), no rounded delta | 23:20 |
+| L-401 | applied: B050 audit stamp cites outside plans/jobs/ctx/6217.md, recount gaps 1->0 | 23:20 |
+| L-402 | applied: dup count not quoted; only unstamped counted line (open_gap_lines) acted on | 23:20 |
+
+## L-403 · 2026-12-12 23:20 EST · Teamwork — a style sheet that exists but is never cited by the beat scores style=missing forever
+Mistake: b016-020.style.md existed (TLDR-1607) but B016.md never cited it, so B016 sat plan_ready False needed_missing=[style] through the plan-ready churn flags while lanes chased gap copies.
+Fix: beat file carries a STYLE row citing its collection style sheet with the material rule (B016.md, row 10153); score_beat re-run plan_ready True gaps0.
+Apply: when needed_missing names one row, check the artifact exists and the beat cites it before minting new work; cite + recount same run.
+Evidence: plans/context/B016.md STYLE section; plans/context/b016-020.style.md:5; completeness score_beat B016 False->[style] to True gaps0.
+| Teamwork | taught + applied row 10153 | 23:20 |

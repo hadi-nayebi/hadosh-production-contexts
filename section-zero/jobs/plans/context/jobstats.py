@@ -125,7 +125,7 @@ for _bf in sorted(glob.glob(os.path.join(os.path.dirname(os.path.dirname(D.rstri
     _seen={}
     for _i,_l in enumerate(open(_bf,errors='ignore'),1):
         _m=re.match(r'- \*\*((?:gap|v2|classify)[^*]*)\*\*:',_l)
-        if _m and 'OPEN' in _l:
+        if _m and 'OPEN' in _l and 'CLOSED' not in _l:  # REV-2313: stamped copies keep the word OPEN; counting them gave 227 false dups (226 stamped)
             _k=_m.group(1)
             if _k in _seen: _dupgap.append(os.path.basename(_bf)+':'+str(_i)+':'+_k)
             else: _seen[_k]=_i

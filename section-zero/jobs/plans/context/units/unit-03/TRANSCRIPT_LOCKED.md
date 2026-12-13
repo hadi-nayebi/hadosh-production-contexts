@@ -1,4 +1,5 @@
 # Unit 3 transcript — LOCKED by Hadi 2026-12-12 20:28 EST ("unit three is complete… not changing anything after this on the transcript for the stable version; any other changes are A/B options"). 17 beats incl. closing hinge. Default frozen; changes only as ALT-ADD.
+> BEAT IDS (Hadi 2026-12-12 23:08, plans/context/BEAT_IDS.md): inserted beats use point numbers; letter ids below are aliases only: B035a = B035.1. Text unchanged.
 
 # Unit 3 transcript v2 — PROPOSED boundary, for Hadi (TRANSCRIPT FIRST)
 Hinge in (Unit 2): "You guessed it right."

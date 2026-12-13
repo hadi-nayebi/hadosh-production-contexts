@@ -1,4 +1,5 @@
 # Unit 5 transcript — LOCKED by Hadi 2026-12-12 22:25 EST ("this transcript… is good. Let's keep that as our consolidated one")
+> BEAT IDS (Hadi 2026-12-12 23:08, plans/context/BEAT_IDS.md): inserted beats use point numbers; letter ids below are aliases only: B049a = B049.1, B052a = B052.1, B053a = B053.1 (B055a merged in v7, no id). Text unchanged.
 Source: TRANSCRIPT_v12.md (identical text). Default frozen; every further wording change is ALT (A/B) only.
 
 # Unit 5 transcript v12 — proposed (Ravi, 2026-12-12 22:23 EST)

@@ -42,8 +42,8 @@ P = [
  ('B055', ["This middle arrow is their average."], '', None, None, 'skeleton'),
  ('B055', ["Here in concept space, it stands for what these boats share.", "We'll call it boatness."], '', 'Here in concept space it stands for what these boats share We\'ll call it', None, 'skeleton'),
  ('B055', ["You won't find it in a typical dictionary.", "We made it up."], OW.format('a word you rarely hear.'), 'a word you rarely hear', None, 'skeleton'),
- ('B055', ["Ness usually goes on qualities, like kindness or darkness, not on things like boats.", "Still, you can guess what it means: what makes a boat a boat."], NEW.format('no take; proposed slot after "We made it up."'), None, 362.5, 'skeleton'),
- ('B055', ["Hold on to that word.", "We'll come back to it."], NEW.format('no take; proposed slot, end of B055'), None, 362.8, 'skeleton'),
+ ('B055', ["Ness usually goes on qualities, like kindness or darkness, not on things like boats."], NEW.format('no take; proposed slot after "We made it up."'), None, 362.5, 'skeleton'),
+ ('B055', ["Still, you can guess what it means: what makes a boat a boat.", "Hold on to that word. We'll come back to it."], NEW.format('no take; proposed slot, end of B055'), None, 362.8, 'skeleton'),
  ('B056', ["Now look back down that arrow, toward the local origin."], OW.format('Look back along boatness.'), 'Look back along boatness', None, 'built'),
  ('B056', ["As the shafts line up, the pattern from our second photograph comes back into view."], OW.format('As the shafts line up, the pattern from our second workshop photograph comes back into view.'), 'As the shafts line up the pattern from our second workshop photograph comes back into view', None, 'built'),
 ]

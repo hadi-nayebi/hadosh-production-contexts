@@ -46,6 +46,8 @@ UNITS: the 21 context units of plans/context/UNITS.md (units/unit-NN/unit-NN.jso
   Live film = B001-B039 (muse/section-zero-polish cc698c6); B040 built and held.
 """
 import os, re, sys, glob, json, datetime, statistics
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import beatids  # BEAT-IDS-2308: B###.N point ids, letters = versions, old aliases via BEAT_IDS.md
 from zoneinfo import ZoneInfo
 
 B = os.path.expanduser('~/workspace/section-zero/polish/plans/')
@@ -57,11 +59,11 @@ BUILT_LAST = 40
 # UNITS = the 21 context units in plans/context/UNITS.md (units/unit-NN/unit-NN.json, Hadi 2026-12-12 03:54;
 # Hadi 14:53: "why are you still grouping them in six"). Boundaries still to be agreed with Hadi.
 # Tuple shape kept for importers: (short name, unit id, first beat number, last beat number).
-UNIT_SHORT = ['Opening and the task', '1D: one number', '2D: a direction', 'More vessels, photo, speed',
-              '3D: lift into space', 'Purpose: 4th number', 'Photos in the void', 'Fan, 4th dim, boatness',
-              'Three at a time: purpose', 'Step points to house', 'House local map', 'Pull back: purposes',
-              'Concept space', 'The ball: islands', 'Language space', 'Phrases, definitions',
+UNIT_SHORT = ['Opening and the task', '1D: one number', '2D: direction to speed', '3D: speed, purpose, step inside',
+              'Inside: distant origin, boatness', 'Three at a time: purpose', 'Step points to house', 'House local map',
+              'Pull back: purposes', 'Concept space', 'The ball: islands', 'Language space', 'Phrases, definitions',
               'Ball bursts', 'Reverse ness highway', 'Sentences to book', 'Bank', 'Attention, prediction']
+# UNIT-ANCHOR-2303: 18 units after Hadi locked units 1-5 (old unit-06/07/08 absorbed into 4/5, later ones renumbered -3)
 
 
 UNIT_RANGE = []  # (first beat id, last beat id) per unit, as written in unit-NN.json
@@ -75,12 +77,24 @@ def _load_units():
         if not os.path.exists(f):
             break
         d = json.load(open(f))
+        if d.get('retired') or not d.get('beats'):  # UNIT-ANCHOR-2303: retired old-map unit tombstone (kept so sync never resurrects it)
+            continue
         bs = [b for b in d.get('beats', []) if re.match(r'B\d', b)]
         nums = [int(re.match(r'B(\d+)', b).group(1)) for b in bs]
+        # UNIT-ANCHOR-2303: sentence-split entries. 'B036s1' / 'B021(s1)' = a closing hinge sentence only; the beat
+        # FILE belongs to the unit holding s2 ('B036s2' -> B036). Hinge entries never own a file.
+        own = []
+        for b in bs:
+            m = re.match(r'^(B\d{3}(?:\.\d+)?[a-z]?)\(?s(\d)\)?$', beatids.canon(b))
+            if m:
+                if m.group(2) != '1':
+                    own.append(m.group(1))
+            else:
+                own.append(beatids.canon(b))
         name = UNIT_SHORT[i - 1] if i <= len(UNIT_SHORT) else d.get('title', 'Unit %d' % i)
         units.append((name, d.get('unit_id', 'unit-%02d' % i), min(nums), max(nums)))
         UNIT_RANGE.append((bs[0], bs[-1]))
-        for b in bs:
+        for b in own:
             beat_unit[b] = i - 1
     return units, beat_unit
 
@@ -423,7 +437,7 @@ def open_gap_lines(text):
     while their own reviews said FAIL. AUDIO 'gaps' = silence measurements, not open items, so skipped there."""
     seen, out, in_gaps, in_audio = set(), [], False, False
     _set_file_hadi_times(text)  # row 6207: dated Hadi message times of this file (rule e)
-    _bm = re.search(r'^beat:\s*(B\d{3}[a-z]?)\s*$', text[:600], re.M)  # row 6174: own-file refs are not waiver sources
+    _bm = re.search(r'^beat:\s*(B\d{3}(?:\.\d+)?[a-z]?)\s*$', text[:600], re.M)  # row 6174: own-file refs are not waiver sources
     beat = _bm.group(1) if _bm else None
     for l in text.splitlines():
         if l.startswith('## '):
@@ -466,10 +480,10 @@ def clock_authority():
         except OSError:
             lines = []
         for l in lines:
-            m = re.match(r'^\|\s*(B\d{3}[a-z]?)\s*\|([^|]*)\|([^|]*)\|', l.strip())
+            m = re.match(r'^\|\s*(B\d{3}(?:\.\d+)?[a-z]?)\s*\|([^|]*)\|([^|]*)\|', l.strip())
             if not m:
                 continue
-            bid, start, end = m.group(1), m.group(2), m.group(3)
+            bid, start, end = beatids.canon(m.group(1)), m.group(2), m.group(3)
             if re.search(r'not in cut', start, re.I):
                 _CLOCK_AUTH.setdefault(bid, 'na')
             elif re.search(r'\b\d{1,3}\.\d+', re.sub(r'~~[^~]*~~', '', start)) and re.search(r'\b\d{1,3}\.\d+', end):  # 1-3 digits: B001-B003 cut times are < 10 s (CTX-CLK-B001-B035)
@@ -547,8 +561,10 @@ def score_beat(path):
 
 
 def unit_of(n, beat=None):
-    if beat is not None and beat in UNIT_OF_BEAT:
-        return UNIT_OF_BEAT[beat]
+    if beat is not None:
+        beat = beatids.canon(beat)
+        if beat in UNIT_OF_BEAT:
+            return UNIT_OF_BEAT[beat]
     for i, u in enumerate(UNITS):
         if u[2] <= n <= u[3]:
             return i
@@ -561,8 +577,10 @@ def colour(p):
 
 def main():
     now = datetime.datetime.now(ZoneInfo('America/New_York'))
-    files = sorted((f for f in glob.glob(CTX + 'B*.md') if re.match(r'B\d', os.path.basename(f)) and '-ALT-' not in f),
-                   key=lambda f: (num(os.path.basename(f)), os.path.basename(f)))
+    # BEAT-IDS-2308: old letter-alias files (B094j.md tombstones) never count; numeric sort (.10 after .9)
+    files = sorted((f for f in glob.glob(CTX + 'B*.md') if re.match(r'B\d', os.path.basename(f)) and '-ALT-' not in f
+                    and not beatids.is_old_alias(os.path.basename(f)[:-3])),
+                   key=beatids.sort_key)
     beats = [detail(f) for f in files]
     units = []
     for i, (name, ids, a, b) in enumerate(UNITS):

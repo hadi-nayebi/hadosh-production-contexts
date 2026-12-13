@@ -278,6 +278,19 @@ def main(argv):
                       f'{os.path.basename(_f)}: ' + '; '.join(f'{k} lines {ls}' for k, ls in _dups)
                       + '; stamp every counted copy on its own line (or drop the copy), then commit again')
                 return 12
+    # DESC GATE (CTXREV-2313): a desc dropping locked sentences recurred three times
+    # (unit-02 B019 19:52, unit-03 desc_v2 B035a + unit-05 desc_v1 B052a/B053a 23:13)
+    # because transcript_check existed but no commit path forced running it. Committing
+    # any unit desc*.json now runs the gate on that unit; defects refuse the commit.
+    for _unit in sorted({os.path.dirname(_f) for _f in files
+                         if re.search(r'/units/unit-\d+/desc[^/]*\.json$', _f)}):
+        _tc = subprocess.run([sys.executable, os.path.join(L, 'context/transcript_check.py'), _unit],
+                             capture_output=True, text=True)
+        if _tc.returncode != 0:
+            print(_tc.stdout.rstrip())
+            print(f'jobcommit: REFUSED {job_id} - desc in {os.path.basename(_unit)} does not cover '
+                  'the locked transcript; add the missing panels (exact locked lines) and commit again')
+            return 13
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)
