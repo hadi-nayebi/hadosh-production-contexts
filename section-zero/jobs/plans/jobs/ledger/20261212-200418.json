@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "LAYER-B094a-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3499.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797123741.5599809
+ },
+ {
+  "job_id": "LAYER-B092b-1",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/3481.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done: review: effective yes"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "lessons: Dashboard Applied-by L-355..L-359",
+  "enqueued_at": 1797123741.8656018
+ },
+ {
+  "job_id": "TLDR-2005",
+  "author": "ravi",
+  "files": [
+   "context/B020.md",
+   "context/B021.md",
+   "context/reports/TLDR-2005.md",
+   "jobs/ctx/5776.md",
+   "jobs/ctx/9231.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B020.md": [
+    25707,
+    28478
+   ],
+   "B021.md": [
+    24318,
+    25492
+   ],
+   "TLDR-2005.md": [
+    0,
+    379
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B020+B021 plan-ready consolidation, row5776 needs-target rewrite",
+  "enqueued_at": 1797123781.996152
+ }
+]

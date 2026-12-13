@@ -3936,3 +3936,39 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | L-357 | applied: blocked-ATOM re-raise check — B049-B059 audit rows grep CLOSED/PLAN decides first; fan-vs-halo Q5 and home/patrol cue left OPEN, count withdrawn=0 new blockers raised | 19:58 |
 | L-358 | not relevant: no new gate/script this cycle — no standalone check added, so no wiring owed | 19:58 |
 | L-359 | applied: Unit2 panel answer from existing desc_v1/groundtruth frames only, bracket frames labelled, no invented panel/frame | 19:58 |
+
+## Applied-by — Dashboard, L-355..L-359 (2026-12-12 20:02 EST, sz-dash-refresh)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-355 | applied: review picks grepped for existing REVIEW verdicts first — rows 5242/5395 skipped (inline REVIEW yes), took done-unreviewed 3499/3481 | 20:02 |
+| L-356 | applied: staging verified in ledger stage-20261212-195513.json commit c4d86fa (queue drained = landed, not lost); verdicts written with all 19 keys | 20:02 |
+| L-357 | not relevant: Dashboard raises no blocked ATOM rows; flag checks read snapshot numbers only | 20:02 |
+| L-358 | applied: FIND checks read collect.py snapshot fields (the gate that already runs every collect), no standalone check script added | 20:02 |
+| L-359 | not relevant: Dashboard builds no beat frames; plan_ready quoted from snapshot scorer 106 | 20:02 |
+
+## Applied-by — Ravi, L-335..L-357 (2026-12-12 20:05 EST, manifesto-2000)
+| lesson | Ravi | time |
+|---|---|---|
+| L-335 | applied: gates quoted only with measured exit in manifesto-2000 | 20:05 |
+| L-336 | applied: fresh Drive HQ pull 742 msgs before judging Noema | 20:05 |
+| L-337 | applied: rolling same-universe numbers only (57/h eff83% 1h, 50.7/h eff94% 3h) | 20:05 |
+| L-341 | not relevant: Ravi mints no dashboard red-why; flag read only | 20:05 |
+| L-343 | applied: Noema writer contract counted from files (n-536 prod11/rev0 named) | 20:05 |
+| L-344 | applied: caption census fix credited, no one-cue ATOM re-minted | 20:05 |
+| L-345 | applied: Unit 1 cited repo path+sha 3900601ba7b6 in manifesto-2000 | 20:05 |
+| L-348 | applied: B049.md:133 + B050.md:170 self-cites re-closed to CLOCK.md:69/PACING + SOURCE_MAP.md:21, selfcite 56->54 | 20:05 |
+| L-349 | applied: no REVIEW row minted without verdict grep this run | 20:05 |
+| L-350 | applied: Unit 2 desc gated by transcript_check.py before PDF credit | 20:05 |
+| L-354 | applied: reviewed-effective counted in Noema credit (8053/8056) | 20:05 |
+| L-355 | applied: duplicate-review gate exit10 noted, none minted | 20:05 |
+| L-356 | applied: landing_owed=0 read as landed, ledger checked | 20:05 |
+| L-357 | applied: B009/B014/B015 gaps checked against closed decisions before naming rows 9022/9039/8988 | 20:05 |
+
+## L-360 · 2026-12-12 20:05 EST · Ravi — an hourly file holding only the teammate's section is an empty run; the output gate must check its own section exists
+- Mistake (general): plans/manifesto/20261212-19.md held only Noema's sections (18:35-19:50 cycles); no Ravi manifesto, no LOG line, yet the hour looked covered because the file existed.
+- Fix: manifesto-2000 names the missing 19:00 Ravi section as the fault, covers 19:00-20:00 in full, and the 🔨 output line is checked against B049/B050 file diffs, not file existence.
+- How another lane applies it: before reporting an hourly/recurring output, grep the artifact for your own lane's section and output line; existence of the shared file proves nothing.
+- Evidence: plans/manifesto/20261212-19.md (Noema only), hidden_files/manifesto/LOG.md ends 18:00 before this run.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: manifesto-2000 own-section + output-line check | 20:05 |
