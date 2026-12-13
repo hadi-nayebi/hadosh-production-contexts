@@ -1,0 +1,97 @@
+[
+ {
+  "job_id": "CTXREV-1413-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTXREV-1413-1213.md",
+   "jobs/ctx/18588.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTXREV-1413-1213.md": [
+    0,
+    507
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REF-U02 true, gaps10 re-anchored, reviews5 yes, denominator gate L-595",
+  "enqueued_at": 1797189969.8164678
+ },
+ {
+  "job_id": "CAPTION-HOLD-B052-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/18812.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "created redo from row 12580",
+  "enqueued_at": 1797190021.305502
+ },
+ {
+  "job_id": "CONVERGE-TARGET-DIFF",
+  "author": "ravi",
+  "files": [
+   "context/reports/CONVERGE-TARGET-DIFF.md",
+   "jobs/ctx/18811.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "CONVERGE-TARGET-DIFF.md": [
+    0,
+    2807
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: next converge 18810 target+diff pre-written; void-dup fix 18811 minted; report",
+  "enqueued_at": 1797190046.5474918
+ },
+ {
+  "job_id": "VALIDATOR-SEAM-B051-B055",
+  "author": "ravi",
+  "files": [
+   "context/reports/VALIDATOR-SEAM-B051-B055.md",
+   "jobs/ctx/12580.md"
+  ],
+  "lines_added": 71,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "VALIDATOR-SEAM-B051-B055.md": [
+    0,
+    5001
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "seams PASS 0/0.45, caption-hold defect redo 18812",
+  "enqueued_at": 1797190141.9998019
+ },
+ {
+  "job_id": "SWEEP-1431",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/render/p08.proj.json",
+   "context/units/unit-10/v2work/render/p11.proj.json",
+   "context/units/unit-12/build_pdf_u12_v2.py",
+   "context/units/unit-14/build_pdf_u14_v2.py"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

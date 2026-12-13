@@ -33,7 +33,8 @@ for i in C['items']:
     for l in textwrap.wrap(i['evidence'], 150)[:2]: d.text((mar + 70, y), l, font=fnt(32), fill=(70, 70, 70)); y += 40
     y += 8
 y += 20; d.text((mar, y), 'What changed v1 → v2', font=fnt(46, True), fill=INK); y += 62
-for l in C['changes']: d.text((mar + 40, y), '• ' + l, font=fnt(34), fill=(45, 45, 45)); y += 46
+for l in C['changes']:
+    for k, w in enumerate(textwrap.wrap(l, 160)): d.text((mar + 40, y), ('• ' if k == 0 else '  ') + w, font=fnt(32), fill=(45, 45, 45)); y += 42
 y += 16; d.text((mar, y), 'Left to 99%', font=fnt(46, True), fill=INK); y += 62
 for l in C['left']:
     for k, w in enumerate(textwrap.wrap(l, 160)): d.text((mar + 40, y), ('• ' if k == 0 else '  ') + w, font=fnt(34), fill=(45, 45, 45)); y += 44
