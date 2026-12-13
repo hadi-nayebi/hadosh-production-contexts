@@ -587,7 +587,7 @@
    },
    "pull": {
     "to": "town",
-    "strength": 2.2
+    "strength": 0.9
    },
    "samples": 16
   },
@@ -656,7 +656,7 @@
    },
    "pull": {
     "to": "town",
-    "strength": 5.0
+    "strength": 3.0
    },
    "samples": 16
   },
@@ -850,11 +850,11 @@
     "dim": 0.6
    },
    "pairs": {
-    "n": 26,
+    "n": 14,
     "seed": 7
    },
    "streams": {
-    "n": 90,
+    "n": 70,
     "seed": 31
    },
    "eye": [
@@ -865,7 +865,7 @@
    "target": [
     0,
     0,
-    0
+    2.6
    ],
    "lens": 35,
    "samples": 16

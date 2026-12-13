@@ -1,0 +1,26 @@
+# Unit 13 storyboard v1: independent fresh check (row 12570 UPDF-MATCH-U13V1)
+
+Checker: fresh subagent (did not build the panels), 2026-12-13 07:40 EST. Independent fresh check.
+Scope: P1–P15 only (panels_v1/p01.jpg … p15.jpg). P16–P18 were still rendering and are checked separately; no rows for them here.
+Method: opened every image; compared to desc_v1.json `moves` and balloons, TRANSCRIPT_LOCKED.md, and FRESH_CHECK_BRIEF_v1.md rules 1–6. All 15 balloon texts match the locked transcript exactly (punctuation included), ≤2 balloons each. md5 shows all 15 images are distinct (rule 6). Sentence rows count as one sentence element (rule 4).
+
+| Panel | Beat | Verdict | Reason / fix |
+|---|---|---|---|
+| P1 | B103 | CONFIRMED | Sentence row with per-word glowing arrows, teal thread bank→river, glowing blank at end; no candidate words; balloons clear of the picture. (Note: blank reads cream-white, not gold; fine.) |
+| P2 | B103.1 | CONFIRMED | Words dimmed, only the blank glows/pulses; no candidate words anywhere; one balloon. |
+| P3 | B103.2 | OFF | Threads run from "the" back to every earlier word (good), but the forward arrow is short: it dips under the blank and stops at its right edge (~x1800) with a tiny diamond tip, so it does not read as "pointing ahead past the blank and on out of the row". Fix: extend the last word's gold arrow clearly through/past the blank at row height to near the frame edge (~x1980), with a proper cone head. |
+| P4 | B103.3 | CONFIRMED | Sphere of small glowing surface points only (no shell); sentence shrunk to a small row in front; gold arrow from "the" reaching the sphere; only the sentence row lettered. |
+| P5 | B103.4 | CONFIRMED | One bright gold point on the sphere is the only standout element; no ring, no words. |
+| P6 | B103.5 | CONFIRMED | Camera close to the curved band of surface points, gold point near middle; no words. |
+| P7 | B103.6 | OFF | Tightening ring + wider ring, fields/town/village readable (good), but (a) the two unnamed points inside the ring are as bright as the named words, not dim; (b) the outer "ghost" ring is nearly as bright as the inner ring, so it does not read as the earlier fading position. Fix: drop the two unnamed points to ~40% brightness, and fade the outer ring to a faint ghost (~25–30% opacity). |
+| P8 | B103.7 | OFF | Pick arc to town, ring at town, fields nearer than town (in perspective), village readable, no numbers (good). Defects: (a) the thread to the lower-left unnamed point stops short of the point (gap at ~650,835 vs point ~607,870); (b) glow does not follow closeness: village and the unnamed points glow as bright as fields, and village's thread is as thin as the unnamed ones; (c) the ring around town is a faint small halo, barely visible as "the pick". Fix: connect the thread to the point; set glow/thread thickness by closeness (fields brightest/thickest > town > village > unnamed dim); make the closing ring around town a clear tube ring. |
+| P9 | B103.8 | CONFIRMED | Only bank, town, village readable; ghost pages are unlabelled wireframe texture around bank with its lilac arrow; town still ringed. (Minor: "bank" label overlaps one page outline; nudge it.) |
+| P10 | B103.8 | OFF | All pages line up along the pull toward town; NO pages lean toward village, so the town-vs-village imbalance the line describes is not shown. The pull is also a bright, fairly thick line rather than a thin pull. Fix: keep the taller stack toward town and add two pages leaning toward village; render the bank→town pull as a thin, dimmer gold line (it brightens in P11). |
+| P11 | B103.9 | CONFIRMED | Pull measurably brighter than P10, pages faded to texture, village label dimmed, nothing new added, "bias" not lettered. (Minor: village point itself is still full brightness; dim it with its label.) |
+| P12 | B104 | CONFIRMED | "town" joins the sentence with its arrow; threads redraw from town back to every earlier word; new point lit on the points-only sphere, linked by a faint gold line; bias labels cleared. (Minor: the new point is small; brighten it so it reads at phone size.) |
+| P13 | B104.1 | CONFIRMED | Sentence grown to "town before dawn", threads redraw from "dawn", line to a small trail of brighter points on the sphere. (Minor: the trail is hard to see; make the 3 points visibly distinct, newest brightest.) |
+| P14 | B104.2 | CONFIRMED | Gold guess point (unlabelled) and real word "fields" ringed white = at most one label; one amber flick from guess toward fields; small sentence's threads glow thick. Balloon sits just below the guess point without covering it. |
+| P15 | B104.3 | OFF | Text streams are unlabelled texture (good), but the guess/real pairs are all white, so guess vs real word cannot be told apart, and gaps vary at random instead of visibly shrinking pair to pair. Streams also pile over the top third of the sphere. Fix: colour guesses gold and real words white (as in P14); arrange pairs so gaps shrink step by step (wide → touching) along a readable path; keep the streams above the sphere top so the pairs stay clear. |
+
+Summary: 15 checked: 10 CONFIRMED, 5 OFF (P3, P7, P8, P10, P15), 0 MISSING. P16–P18 not checked (still rendering).
+General note (not counted as OFF): the sentence arrows in P1–P3/P12–P13 have flat-looking triangle heads; real cone heads would match rule 2 better.

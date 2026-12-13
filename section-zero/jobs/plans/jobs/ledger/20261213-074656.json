@@ -1,0 +1,158 @@
+[
+ {
+  "job_id": "UPDF-MATCH-U11V1",
+  "author": "ravi",
+  "files": [
+   "context/UNITS.md",
+   "context/reports/UPDF-MATCH-U11V1.md",
+   "context/units/unit-11/build_pdf_u11.py",
+   "context/units/unit-11/consolidation_v1.json",
+   "context/units/unit-11/fresh_check_merged.md",
+   "context/units/unit-11/fresh_check_v3.md",
+   "context/units/unit-11/v1work/run_render.sh",
+   "jobs/ctx/11832.md"
+  ],
+  "lines_added": 101,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "UNITS.md": [
+    18333,
+    18449
+   ],
+   "UPDF-MATCH-U11V1.md": [
+    0,
+    703
+   ],
+   "fresh_check_merged.md": [
+    0,
+    6910
+   ],
+   "fresh_check_v3.md": [
+    0,
+    3741
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 11 storyboard PDF v1: 17 real-3D panels, 3 fresh-check rounds -> 17/17 CONFIRMED, visual_gate PASS, honest 66 (PDF sha 7af40a83, binary not committed); UNITS.md/unit-11.json note planned Unit 14",
+  "enqueued_at": 1797165790.7466915
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-074331.json"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch c517899 ledger (1 jobs)",
+  "enqueued_at": 1797165811.7474892
+ },
+ {
+  "job_id": "VAL-ALT-REPIN-B051-B064",
+  "author": "ravi",
+  "files": [
+   "context/reports/VAL-ALT-REPIN-B051-B064.md",
+   "jobs/ctx/12765.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "VAL-ALT-REPIN-B051-B064.md": [
+    0,
+    2693
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: re-pin alt-b051/052/053/055 fork/rejoin to combined 12761+12762+12763 clock, validator 8->2 errors, enqueue 1797165746952",
+  "enqueued_at": 1797165835.0355031
+ },
+ {
+  "job_id": "LEARN-UNBLOCK-0743",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/13282.md",
+   "jobs/ctx/6021.md",
+   "jobs/ctx/6176.md"
+  ],
+  "lines_added": 99,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "6021 withdrawn target retired; 6176 pending density-window ruling land s120; lessons 515-516",
+  "enqueued_at": 1797165921.3312051
+ },
+ {
+  "job_id": "SYNC-MERGE-0746",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12239.md",
+   "jobs/ctx/12763.md",
+   "jobs/ctx/12764.md",
+   "jobs/ctx/12968.md",
+   "jobs/ctx/13202.md",
+   "jobs/ctx/13252.md",
+   "jobs/ctx/6871.md",
+   "jobs/ctx/6872.md",
+   "jobs/ctx/7731.md",
+   "jobs/ctx/8364.md"
+  ],
+  "lines_added": 126,
+  "lines_removed": 20,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0746",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-05/fresh_check_v6.md",
+   "context/units/unit-12/PROMPTS.md",
+   "context/units/unit-12/fresh_check_v1.md",
+   "context/units/unit-12/v1work/gen_shots_u12.py",
+   "context/units/unit-12/v1work/scene_u12_v1.py",
+   "context/units/unit-12/v1work/shots_u12_v1.json",
+   "context/units/unit-13/PROMPTS.md",
+   "context/units/unit-13/fresh_check_v1.md",
+   "context/units/unit-13/v1work/gen_shots_u13.py",
+   "context/units/unit-13/v1work/scene_u13_v1.py",
+   "context/units/unit-13/v1work/shots_u13_v1.json",
+   "context/units/unit-14/fresh_check_v1.md"
+  ],
+  "lines_added": 263,
+  "lines_removed": 83,
+  "beat_bytes": {
+   "fresh_check_v6.md": [
+    0,
+    13937
+   ],
+   "PROMPTS.md": [
+    4104,
+    5073
+   ],
+   "fresh_check_v1.md": [
+    0,
+    6819
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 14 drifted text files"
+ }
+]

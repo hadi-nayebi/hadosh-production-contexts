@@ -93,16 +93,16 @@ def build(shot):
         return V2(L * math.sin(ang) * 0.6, -L * math.cos(ang), dd, depth)
     # ---------------- sentence row ----------------
     def sentence(sp, key='w'):
-        words = sp['words']; v = sp['v']; k = sp.get('k', 1.0); dep = sp.get('depth', 12.0); dim = sp.get('dim', 1.0)
+        words = sp['words']; v = sp['v']; k = sp.get('k', 1.0); dep = sp.get('depth', 12.0); dzz = sp.get('dz', 0.0); dim = sp.get('dim', 1.0)
         bright = set(sp.get('bright', [])); dimw = set(sp.get('dimw', [])); col_over = sp.get('col', {})
         bases = []
         for i, (w, uu) in enumerate(words):
-            pj('%s%d' % (key, i), S(uu, v, dep))
+            pj('%s%d' % (key, i), S(uu, v, dep, dzz))
             if w == '____':
                 st = 9.0 if sp.get('blank_pulse') else 4.0
-                tube([S(uu - 0.03 * k, v - 0.03 * k, dep), S(uu + 0.03 * k, v - 0.03 * k, dep)], 0.024 * k, emis(hexrgb(GOLD), st))
-                pj(key + '_blank', S(uu, v - 0.03 * k, dep)); bases.append((S(uu, v - 0.05 * k, dep), S(uu, v - 0.05 * k, dep))); continue
-            b = S(uu, v - 0.05 * k, dep); vec = wvec(w, k, dep, sp.get('turn', {}).get(str(i), 0.0))
+                tube([S(uu - 0.03 * k, v - 0.03 * k, dep, dzz), S(uu + 0.03 * k, v - 0.03 * k, dep, dzz)], 0.024 * k, emis(hexrgb(GOLD), st))
+                pj(key + '_blank', S(uu, v - 0.03 * k, dep, dzz)); bases.append((S(uu, v - 0.05 * k, dep, dzz), S(uu, v - 0.05 * k, dep, dzz))); continue
+            b = S(uu, v - 0.05 * k, dep, dzz); vec = wvec(w, k, dep, sp.get('turn', {}).get(str(i), 0.0))
             col = col_over.get(str(i)) or (LILAC if w.startswith('bank') else PAL[i % len(PAL)])
             st = 2.2 * dim
             if i in bright: st = 5.0
@@ -112,7 +112,7 @@ def build(shot):
             bases.append((b, b + vec)); pj('%s_tip%d' % (key, i), b + vec)
         if sp.get('underline'):
             us = [uu for w, uu in words if w != '____']
-            tube([S(us[0] - 0.03, v - 0.16 * k, dep), S(us[-1] + 0.03, v - 0.16 * k, dep)], 0.03 * k, emis(hexrgb(GOLD), 5.0, 0.9))
+            tube([S(us[0] - 0.03, v - 0.16 * k, dep, dzz), S(us[-1] + 0.03, v - 0.16 * k, dep, dzz)], 0.03 * k, emis(hexrgb(GOLD), 5.0, 0.9))
             pj(key + '_glow', S((us[0] + us[-1]) / 2, v - 0.16 * k, dep))
         def thread(j, i, al=0.85, colh=GOLD, mult=1.0, lift=0.0):
             a, b = bases[j][1], bases[i][1]; wgt = WEIGHT.get(words[i][0], 0.3) if sp.get('weighted', True) else 0.5
@@ -139,6 +139,18 @@ def build(shot):
                         for q in range(2):
                             a, b = bases[j][1], bases[i][1]; mid = (a + b) / 2 + V2(rng.uniform(-0.01, 0.01), -0.03 - 0.012 * abs(j - i) - rng.uniform(0, 0.03), 0, dep)
                             tube(bez(a, mid, b), rng.uniform(0.003, 0.016) * k, emis(hexrgb(GOLD), rng.uniform(0.6, 2.6), rng.uniform(0.25, 0.6)))
+        elif th_ == 'unsure':
+            for j in real:
+                for i in real:
+                    if i < j:
+                        a, b = bases[j][1], bases[i][1]
+                        for lift, rad, st, al, col in ((0.015, 0.018, 3.2, 0.85, GOLD), (0.075, 0.004, 1.2, 0.45, '#9dc0ff')):
+                            mid = (a + b) / 2 + V2(0, -0.03 - lift - 0.01 * abs(j - i), 0, dep)
+                            pts = bez(a, mid, b, 40)
+                            for q in range(0, 40, 4): tube(pts[q:q + 3], rad * k * (1.0 if (q // 4) % 2 == 0 else 0.6), emis(hexrgb(col), st, al))   # broken = flicker
+            for i in real:
+                b0, tip = bases[i]; vec2 = Matrix.Rotation(0.45 if i % 2 else -0.45, 3, f) @ (tip - b0)
+                arrow([b0, b0 + vec2], hexrgb(PAL[i % len(PAL)]), r=0.02 * k, strength=0.9, alpha=0.4)
         elif th_ == 'to_blank':
             j = [i for i, (w, _) in enumerate(words) if w == '____'][0]; tgt = bases[j][0]
             for i in real:
@@ -186,24 +198,26 @@ def build(shot):
         if key in shot: sentence(shot[key], key)
     if K == 'p3_sums':
         for key, v0, ghost in (('s1', 0.80, True), ('s2', 0.40, False)):
-            ws = [w for w, _ in shot[key]['words']]; cur = S(0.55, v0 - 0.06, 12.0); start = cur
+            ws = [w for w, _ in shot[key]['words']]; cur = S(0.64, v0 + 0.02, 12.0); start = cur
             for i, w in enumerate(ws):
                 ang, L, dd = wdir(w); L *= 0.10 * 0.55   # same arrow per word, turned 90 deg so the chain runs left->right (identity kept)
                 vec = V2(L * math.cos(ang) * 0.9, L * math.sin(ang) * 0.9, dd * 0.6); col = LILAC if w.startswith('bank') else PAL[i % len(PAL)]
-                arrow([cur, cur + vec], hexrgb(col), r=0.024, strength=3.0 if w.startswith('bank') else 1.8); cur = cur + vec
+                isb = w.startswith('bank')
+                arrow([cur, cur + vec], hexrgb(col), r=0.036 if isb else 0.022, strength=6.0 if isb else 1.8); cur = cur + vec
                 if w.startswith('bank'): pj(key + '_sumbank', cur - vec * 0.5)
-            arrow([start, cur], hexrgb(GOLD), r=0.03, strength=5.0); pj(key + '_total', cur)
+            off = V2(0, -0.075, 0)   # total drawn as its own parallel arrow below the chain, never on top of the pieces
+            arrow([start + off, cur + off], hexrgb('#ffcf4a'), r=0.026, strength=4.0); pj(key + '_total', cur + off)
             if ghost:
                 for tw in (-0.10, 0.10):
-                    d = cur - start; rot = Matrix.Rotation(tw, 3, f); arrow([start, start + rot @ d], hexrgb(GOLD), r=0.018, strength=1.6, alpha=0.4)
+                    d = cur - start; rot = Matrix.Rotation(tw, 3, f); arrow([start + off, start + off + rot @ d], hexrgb('#ffcf4a'), r=0.016, strength=1.4, alpha=0.4)
     if K == 'p6_borrow':
         for key, col, tu, tv, seed, name in (('s1', TEAL, 0.86, 0.88, 3, 'water'), ('s2', AMBER, 0.86, 0.48, 4, 'money')):
             fam(tu, tv, col, name, seed, n=4, st=1.6)
     if K == 'p9_stack':
         ws = shot['stack_words']
-        for li, (dep, dimv, vv) in enumerate(((22.0, 0.45, 0.70), (17.0, 0.7, 0.58), (12.0, 1.0, 0.40))):
-            sp = dict(words=ws, v=vv, depth=dep, dim=dimv, threads='from_bank', k=1.0, col={'5': TEAL} if li == 2 else {},
-                      turn={'5': -0.25 * li})
+        for li, (dz, dimv, vv, uo, bcol) in enumerate(((14.0, 0.45, 0.86, 0.10, LILAC), (7.0, 0.7, 0.66, 0.05, '#93c4e6'), (0.0, 1.0, 0.40, 0.0, TEAL))):
+            sp = dict(words=[[w, uu + uo] for w, uu in ws], v=vv, depth=12.0, dz=dz, dim=dimv, threads='from_bank', k=1.0, col={'5': bcol},
+                      turn={'5': -0.25 * li})   # passes recede in depth (perspective); bank lilac -> lilac-teal -> teal
             sentence(sp, 'L%d' % li)
         fam(0.86, 0.30, TEAL, 'water', 3, n=4, st=2.2)
     if K == 'p10_paper':

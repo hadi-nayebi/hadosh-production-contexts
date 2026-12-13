@@ -118,24 +118,25 @@ def build(shot):
         g = shot['guess_point']; sphere(SP(G), g['size'], emis(hexrgb(GOLD), g['strength'])); pj('guess', SP(G))
     for a, al in shot.get('rings', []):
         pts = [SP(sdir(a, az)) + sdir(a, az) * 0.01 for az in range(0, 361, 6)]
-        tube(pts, 0.010 if al < 1 else 0.014, emis(hexrgb(GOLD), 2.4 if al < 1 else 4.0, al))
+        tube(pts, 0.007 if al < 1 else 0.014, emis(hexrgb(GOLD), 0.35 if al < 1 else 4.0, al))
     cd = shot.get('cands')
     if cd:
         order = {'fields': 9, 'town': 7, 'village': 5.5, 'u1': 4, 'u2': 3}
         for name, (a, az) in cd['c'].items():
             if cd.get('only') and name not in cd['only']: continue
             p = SP(sdir(a, az)); unnamed = name.startswith('u')
-            if cd['glow'] == 'even': st, sz = (2.5 if unnamed else 6.0), 0.05
-            elif cd['glow'] == 'closeness': st, sz = order[name] * (0.8 if unnamed else 1.0), 0.035 + 0.004 * order[name]
-            else: st, sz = 6.0, 0.055
-            if name == cd.get('pick'): st, sz = st * 1.8, sz * 1.25
-            if name == 'village' and cd.get('village_dim'): st *= 0.45
+            LV = {'fields': 3.0, 'town': 1.6, 'village': 0.75, 'u1': 0.32, 'u2': 0.26}
+            if cd['glow'] == 'even': st, sz = (0.35 if unnamed else 3.0), (0.032 if unnamed else 0.05)
+            elif cd['glow'] == 'closeness': st, sz = LV[name], 0.026 + 0.006 * order[name]
+            else: st, sz = 3.0, 0.055
+            if name == cd.get('pick'): st, sz = max(st, 2.5), sz * 1.25
+            if name == 'village' and cd.get('village_dim'): st, sz = 0.45, sz * 0.8
             sphere(p, sz, emis(hexrgb(WHITE if name != cd.get('pick') else GOLD), st)); pj('c_' + name, p)
             if cd['glow'] == 'closeness' and name != cd.get('pick'):
-                tube([SP(G).lerp(p, k / 20) + sdir(a * k / 20, az) * 0.02 for k in range(2, 19)], 0.004 + 0.0012 * order[name], emis(hexrgb(GOLD), 0.6 + 0.15 * order[name], 0.55))
+                dd = sdir(a, az); tube([C + (G * (1 - t) + dd * t).normalized() * R * 1.004 for t in (k / 24 for k in range(2, 23))], 0.002 + 0.0011 * order[name], emis(hexrgb(GOLD), LV[name] * 0.6, 0.8))
             if name == cd.get('pick'):
-                ring = [p + (T1 * math.cos(math.radians(k)) + T2 * math.sin(math.radians(k))) * 0.14 for k in range(0, 361, 10)]
-                tube(ring, 0.009, emis(hexrgb(GOLD), 5.0))
+                ring = [p + sdir(a, az) * 0.02 + (T1 * math.cos(math.radians(k)) + T2 * math.sin(math.radians(k))) * 0.22 for k in range(0, 361, 8)]
+                tube(ring, 0.016, emis(hexrgb(AMBER), 4.0))
                 if cd['glow'] == 'closeness':
                     mid = (SP(G) + p) / 2 + G * 0.35; arrow(bez(SP(G), mid, p - (p - mid).normalized() * 0.1), hexrgb(GOLD), r=0.014, strength=6.0)
     # ---------------- sentence row (screen anchored) ----------------
@@ -174,8 +175,9 @@ def build(shot):
                 tube(bez(a, mid, b), (0.004 + 0.02 * wgt) * k, emis(hexrgb(TEAL if spec['threads'] == 'faint_bank' else GOLD), (1.0 + 3.0 * wgt) * dim, al))
         if spec.get('ahead') and real:
             j = [i for i, x in enumerate(bases) if x][-1]; a = bases[j][1]
-            end = S(0.97, v - 0.20 * k, dep, 2.5) if not small else S(0.85, 0.55, dep, 6.0)
-            arrow(bez(a, a + (end - a) * 0.35 + V2(0, -0.03 * k, 0, dep), end), hexrgb(GOLD), r=0.03 * k, strength=6.0)
+            end = S(0.975, v - 0.035, dep) if not small else S(0.85, 0.55, dep, 6.0)
+            ctl = S(0.80, v - 0.11, dep) if not small else a + (end - a) * 0.35
+            arrow(bez(a, ctl, end), hexrgb(GOLD), r=0.03 * k, strength=6.0, head=(0.42 * k, 0.13 * k))
             pj('ahead_tip', end)
         return bases
     if shot.get('sentence'):
@@ -187,8 +189,8 @@ def build(shot):
         if shot.get('seq_points') and sp:
             n = shot['seq_points']; last = None
             for q in range(n):
-                d = sdir(0.12 * q, 40 + 50 * q); p = SP(d)
-                sphere(p, 0.05 if q == n - 1 else 0.035, emis(hexrgb(GOLD), 12 if q == n - 1 else 3 + q)); last = p
+                d = sdir(0.28 * q, 40 + 50 * q); p = SP(d)
+                sphere(p, 0.16 if q == n - 1 else 0.10, emis(hexrgb(GOLD if q == n - 1 else AMBER), 12 if q == n - 1 else 1.0 + 0.6 * q)); last = p
             pj('seq_last', last)
             a = [x for x in bases if x][-1][1]; mid = (a + last) / 2 + Vector((0, 0, 1.5))
             tube(bez(a, mid, last), 0.012, emis(hexrgb(GOLD), 3.0, 0.8))
@@ -213,11 +215,12 @@ def build(shot):
             if not nP: continue
             a, az = SPEC['cands'][key]; tgt = SP(sdir(a, az)); dirv = (tgt - tip)
             for i in range(nP):
-                c = tip + dirv * (0.10 + 0.045 * i) + V2(rng.uniform(-0.02, 0.02), rng.uniform(-0.02, 0.02), 0.3 * i, 9.0)
+                fr_ = (0.10 + 0.045 * i) if key == 'town' else (0.20 + 0.09 * i)
+                c = tip + dirv * fr_ + V2(rng.uniform(-0.015, 0.015), rng.uniform(-0.015, 0.015), 0.3 * i, 9.0)
                 page(c, rng.uniform(-0.6, 0.6), fa, fs)
         if shot.get('pull'):
             a, az = SPEC['cands'][shot['pull']['to']]; tgt = SP(sdir(a, az)); mid = (tip + tgt) / 2 + G * 0.6
-            arrow(bez(tip, mid, tgt - (tgt - mid).normalized() * 0.12), hexrgb(GOLD), r=0.012, strength=shot['pull']['strength'])
+            pst = shot['pull']['strength']; arrow(bez(tip, mid, tgt - (tgt - mid).normalized() * 0.12), hexrgb(GOLD), r=0.006 if pst < 1.5 else 0.011, strength=pst, alpha=0.7 if pst < 1.5 else 1.0)
     # ---------------- training: guess vs real, one flick ----------------
     if shot.get('train'):
         tr = shot['train']; rp = SP(sdir(tr['guess_off'], 30)); gp = SP(G)
@@ -230,14 +233,16 @@ def build(shot):
     # ---------------- pairs + streams (training at scale) ----------------
     if shot.get('pairs'):
         pr = shot['pairs']; rng = random.Random(pr['seed']); camdir = (eye - C).normalized()
-        for i in range(pr['n']):
-            while True:
-                d = Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))).normalized()
-                if d.dot(camdir) > 0.35: break
-            off = 0.10 * (1 - i / pr['n']) + 0.01
+        ds = []
+        while len(ds) < pr['n']:
+            d = Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))).normalized()
+            if d.dot(camdir) > 0.45 and all(d.dot(e) < math.cos(0.22) for e in ds): ds.append(d)
+        ds.sort(key=lambda d: world_to_camera_view(sc, cam, SP(d))[0])
+        for i, d in enumerate(ds):
+            off = 0.16 * (1 - i / (pr['n'] - 1)) + 0.012
             t1 = d.cross(Vector((0, 0, 1))).normalized(); d2 = (d * math.cos(off) + t1 * math.sin(off)).normalized()
-            sphere(SP(d), 0.06, emis(hexrgb(WHITE), 7)); sphere(SP(d2), 0.06, emis(hexrgb(GOLD), 9))
-            tube([SP(d), SP(d2)], 0.01, emis(hexrgb(GOLD), 3.0, 0.8))
+            sphere(SP(d), 0.075, emis(hexrgb(WHITE), 4)); sphere(SP(d2), 0.075, emis(hexrgb(AMBER), 2.2))
+            if off > 0.02: tube([C + (d * (1 - t) + d2 * t).normalized() * R * 1.004 for t in (0.15, 0.5, 0.85)], 0.008, emis(hexrgb(AMBER), 1.2, 0.8))
     def swarm(n, seed, urange, vrange, depth, sc_=1.0, al=0.8, stg=(0.6, 2.0), dz=(-3, 3)):
         rng = random.Random(seed)
         for j in range(n):
@@ -246,7 +251,7 @@ def build(shot):
                 vec = V2(rng.uniform(0.006, 0.02) * sc_, rng.uniform(-0.012, 0.012) * sc_, rng.uniform(-0.2, 0.2), depth)
                 arrow([cur, cur + vec], hexrgb(rng.choice(PAL)), r=0.008 * sc_, strength=rng.uniform(*stg), alpha=al); cur = cur + vec
     if shot.get('streams'):
-        st = shot['streams']; swarm(st['n'], st['seed'], (0.02, 0.98), (0.80, 0.97), 10.0, 1.2, 0.85)
+        st = shot['streams']; swarm(st['n'], st['seed'], (0.02, 0.98), (0.88, 0.975), 10.0, 1.0, 0.85, dz=(-1, 1))
     if shot.get('sea'):
         se = shot['sea']; swarm(se['n'], se['seed'], (0.0, 1.0), (0.05, 0.98), 14.0, 1.0, 0.7, (0.4, 1.4), (-4, 8))
     # ---------------- landing: two bank sentences, each bank joins its family ----------------

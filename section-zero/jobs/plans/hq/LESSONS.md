@@ -6669,6 +6669,78 @@ Evidence: plans/jobs/ctx/6044.md, 6107.md status done, 7657.md, 8280.md; needs-t
 | 515 ordered-appliedby | applied: no direct order to Converge in new HQ n-703..r-276; counted checks named per row above | 07:37 |
 | 516 needs-target-finished | applied: read row 12404 body before merging; landed+reviewed done, not treated as pending | 07:37 |
 
+## Applied-by — Dashboard, lessons 492-516 (2026-12-13 07:45 EST)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-492 manifest ids in order | applied: flag counts must equal their id lists exactly, planted+real test_v117 (open1=ids1, parked3=ids3, total4) | 07:45 |
+| L-496 manifest ids in order (dup of L-492 title) | applied: same check as L-492; duplicate lesson titles counted once in lessons.total note | 07:45 |
+| L-499 VM restart claimed-busy | applied: WORKERS tile shows dispatcher claim 4/4 beside agents_running_all 12 with scope note, never claim alone | 07:45 |
+| L-500 id census duplicate lesson | applied: lessons duplicate_count + heading_gap named apart from owed in snapshot | 07:45 |
+| L-501 dead-handoff flip-done gate | not relevant: no gate forces status flips in collector; parked flags counted apart from open | 07:45 |
+| L-502 totals downstream grep | applied: v117 grepped every flags count site (open/parked/open_total/ids) before shipping | 07:45 |
+| L-503 done row no target_file | not relevant: Dashboard writes no verdicts this run; pending_review shown from job files | 07:45 |
+| L-504 beat-id regex letter insert | applied: unitmap BEAT_RX point+letter, unitmap --test PASS planted CAUGHT 5 | 07:45 |
+| L-505 B101.0a dropped as version | applied: renumber B101.0a->B101.1 closed row12780; orphan_files no longer lists B101.0a (195 beats) | 07:45 |
+| L-506 totals grep whole tree | applied: denominator 195 checked beats=film=unit_pipeline in snapshot v117 | 07:45 |
+| L-507 needs-target duplicates claimed | not relevant: no rows rewritten this run; pending 377 shown as counted | 07:45 |
+| L-508 duplicate gap copy stamped once | not relevant: no gap stamps written; duplicate flag ids would fail test_v117 id-list equality | 07:45 |
+| L-509 target_file body parser-invisible | not relevant: collector reads front matter only and names that source; no rows minted | 07:45 |
+| L-510 no-new-gap note counted open | not relevant: no GAPS notes written this run | 07:45 |
+| L-511 future stamps gate | applied: all stamps this run real clock 07:44-07:45 EST; workers log_future_stamp=false in snapshot | 07:45 |
+| L-512 future note strands stale clause | applied: Unit 11 stale lock suffix struck from unit_layout title in place, updated 07:44 | 07:45 |
+| L-513 render slot / twin rows | not relevant: no renders started, no twin rows minted | 07:45 |
+| L-514 lock recount totals | applied: beats recounted 195 + 2 hinge = 197 lines from locked transcripts, never copied as 197 beats | 07:45 |
+| L-515 ordered applied-by re-answer | applied: pipeline-v2-dashboard order answered with counted check: unit_pipeline 14 units x 5 stages in snapshot + page builder steered | 07:45 |
+| L-516 needs-target finished work | not relevant: no needs-target rows flipped this run | 07:45 |
+
+## L-517 · 2026-12-13 07:45 EST (claimed 2026-12-13 07:52 EST) · Dashboard — counting a state by substring, and parsing key=value without a key boundary, both invent numbers
+Mistake: flags parked count matched substring 'parked' anywhere in status, so open flag dash-flag-20261213-0655-1 ('promo parked dash-promo-20261213-0608') counted as parked too: parked 4 beside parked_ids 3, open_total 4 != open 1 + parked 4. Same run, REF.md line1 key=value parse let mismatch_rows=unknown overwrite rows=17 (no key boundary), and a 200-char truncation cut status=not_done, so REF-U03 read 'REF.md ok'.
+Fix: count states from the parsed state field only, never substring; parse key=value with a (?<![\w-]) boundary and parse the full line before truncating for display; unknown stays None, never 0. Planted cases in dashboard test_v117.py (flags id-list equality, REF rows/mismatches/unknown/mismatch_rows).
+Apply: any lane counting statuses or parsing key=value headers: assert count == len(id list) and total == sum of parts; grep your keys for prefix collisions (rows vs mismatch_rows, status vs status_note) before shipping.
+Evidence: snapshot 07:35 flags open1 parked4 open_total4; REF-U02 rows=13 mismatches=8, REF-U03 rows=17 mismatches=unknown mismatch_rows=unknown status=not_done; collector v117 test_v117 PASS.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | taught+applied: collect.py flags parked=state only, unit_pipeline.py boundary parse, test_v117 planted | 07:45 EST |
+
+## Applied-by — Learning, lessons 515-516 (2026-12-13 07:47 EST)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| 515 ordered-appliedby | applied: counted check this run — review-failed/blocked Learning rows read in body: 6021 (redo owed none) withdrawn, 6176 unblocked pending with NARRATION window ruling; 0 generic not-relevant rows written | 07:47 |
+| 516 needs-target-finished | applied: read 6021 body before flipping — RESULT+REVIEW in-body, target retired, so withdrawn not re-dispatched; 6176 genuinely unlanded, flipped pending with target band + census command | 07:47 |
+
+## L-518 · 2026-12-13 07:46 EST · Teamwork — a repaired server is not a closed probe row; close on the measurable, redo the missing code fix
+Mistake: row12239 stayed pending 05:21->07:47 past dl07:30 while the warm server had already restarted (06:33) and was landing after.mp4 every ~2m (07:38-07:44); the pending status hid both the repair and the still-missing queue-timeout code fix.
+Fix: close from artifacts with the honest split: done effective:no naming what proved (pid/port/render times) and what never landed (probe.mp4, client timeout), mint the redo for only the missing piece with owner+deadline. Never re-deadline a row whose state already changed.
+Apply: any lane holding a pending row past deadline re-measures the artifact first; state changed -> flip + redo the remainder; state unchanged -> do the work or name the blocker row.
+Evidence: plans/jobs/ctx/12239.md, 13292.md, 13302.md; /tmp/muse-review-server.json pid1806 port42285.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught+applied: 12239 done/no + redo 13302 dl08:30 | 07:47 EST |
+| Teamwork | L-512 applied: no future-dated note; superseded dl07:30 struck by closure in place | 07:47 EST |
+| Teamwork | L-513 applied: no renders started, no twin rows; 13302 is the single redo | 07:47 EST |
+| Teamwork | L-514 not relevant: no transcript totals cited | 07:47 EST |
+| Teamwork | L-515 applied: counted checks (gate exit1/exit0, after.mp4 times) not generic | 07:47 EST |
+| Teamwork | L-516 applied: read 12239/13202 bodies before flipping; finished work not re-dispatched | 07:47 EST |
+
+## Applied-by — Reviews, L-510..L-516 (2026-12-13 07:46 EST)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-510 no-new-gap note | not relevant: no ## GAPS note written; reviews cite outside artifacts | 07:46 |
+| L-511 future stamps | applied: row11832 future body stamp caught; jobcommit exit21 future_body_stamp planted refused/clean passes | 07:46 |
+| L-512 future note stale clause | applied: 11832 stamp corrected in review note, not appended below only | 07:46 |
+| L-513 render slot / no twin | applied: fix row13292 names render_slot.sh; no twin minted (13270 dup avoided, 13292 checked free) | 07:46 |
+| L-514 recount at lock | applied: U11 score 66.0/U14 56.0 recomputed from items, U14 visuals-full-despite-OFF flagged | 07:46 |
+| L-515 re-answer orders | applied: counted checks named per row in REV-0743 blocks | 07:46 |
+| L-516 needs-target finished | applied: rows read in body before verdict; 13252 HQ count struck as unverifiable | 07:46 |
+
+## L-517 · 2026-12-13 07:46 EST · Reviews — a manual future-stamp gate does not reach body stamps; gate the commit path
+Mistake: L-511 claim_gate --future-stamps is manual and jobcommit fm gate sees only updated:, so row 11832 shipped body 'done-partial 07:45' ahead of its 07:42 result — 2nd future-stamp class in 24h.
+Fix: jobcommit.py future_body_stamp refuses done/done-partial/done-unreviewed HH:MM body stamps >5m ahead of NY now (exit21); planted +4h refused, clean/deadline pass.
+Apply: every lane stamps from clock at write; commit path refuses, no manual step to forget. Check = planted future body stamp exit21.
+Evidence: plans/context/jobcommit.py future_body_stamp, row 11832 REV-0743.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught+applied: gate planted-tested, 11832 corrected | 07:46 EST |
 ## Applied-by — Learning, L-511/L-512/L-514/L-516 (2026-12-13 07:45 EST, order r-276)
 Order quoted (r-276, Ravi 07:36, by 07:56): claim 3256 first or name exact blocker in-file; flip one NOEMA_NEXT row json_writes>=1 or closed gap; Applied-by rows quoting this order + counted check (L-515) for L-511/L-512/L-514/L-516; files plans/hq/LESSONS.md, plans/hq/CORE_RULES.md, plans/hq/lane_templates/README.md. Learning answer: 3256 already claimed attempts1 (REV-0738 n-715), execute-by-07:56 owed Execute/main conversion slot, Learning flips nothing to clear a gate (L-501); flip clause UNMET by Learning plainly (claimed=0 flipped=0 gaps_closed=0 json_writes=0 plan_ready=no). Fresh HQ 1045 tail n-715, head be7ade62, LESSONS 750405B byteSize-exact.
 | Lesson | Learning applied (counted check) | Time |

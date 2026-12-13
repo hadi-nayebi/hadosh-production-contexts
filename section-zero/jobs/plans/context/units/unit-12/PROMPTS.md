@@ -32,3 +32,8 @@ No local space is shown in Unit 12 (13-arrow rule does not trigger). Families = 
 
 ### v1 render revision (07:27 EST, before re-render): own look-check of the first renders — P3 tip-to-tail chains ran off the bottom of the frame (word arrows point down; chain now turned 90° so it runs left→right, every word keeps its own identical arrow, scale 0.75); P4 'glows as a whole' was not visible (added one gold tube underline beneath the river sentence; cash sentence stays dim). Re-render P3, P4.
 - P3 second revision (07:34 EST): cash chain total ran past the right edge; chain scale 0.75→0.55.
+
+### v1 fixes after fresh check (07:42 EST, before re-render; fresh_check_v1.md OFF on P3, P9, P13)
+- P3: totals drawn as separate gold (#ffcf4a) parallel arrows below each chain (never over the pieces); both lilac bank pieces bold (r 0.036, strength 6); chains start at u 0.64 clear of the word rows.
+- P9: the three passes recede in real depth (dz 14 / 7 / 0 → perspective, smaller and fainter at the back), offset up-right; labels on the front copy only; bank turns lilac → lilac-teal → teal pass by pass.
+- P13: new 'unsure' thread mode: every pair drawn as two ghost alternatives (bright thick gold low arc vs faint thin blue high arc), both broken into flicker dashes; each word also has a faint ghost second arrow at another angle. Visibly different from P7.

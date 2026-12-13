@@ -35,3 +35,11 @@ Words: sentence words, candidate names and family names are code-placed (Kalam B
 P16 sea of text reduced from 420 to 150 text chains before its final render: 420 chains (~2,000 cone objects) had not finished building after >1 min of CPU on the loaded machine. Same look (unlabelled chains at every depth), fewer chains. Re-rendered as its own call after the batch.
 P17 dense sphere: point meshes use icosphere subdivision 1 (instead of 2) for the 6,500-point dense shell only (points are ~6 px at that distance; shape unchanged); first attempt ran >13 min outside the queue and was stopped.
 From 07:37 EST every render goes through tools/render_slot.sh (heavy lane, one panel per call), per Ravi's order.
+
+### v1 fixes after fresh check (fresh_check_v1.md, 2026-12-13 07:42 EST) — specs changed BEFORE re-render
+- P3: ahead arrow stays at row height, passes the blank and ends near the right frame edge with a full cone head.
+- P7: unnamed points ~0.35 strength (dim); outer ghost ring faint (0.35 strength, 30% alpha).
+- P8: glow + thread thickness ordered fields > town > village > unnamed (strengths 3.0/1.6/0.75/0.3); threads follow the surface and reach each point; pick = clear amber tube ring around town.
+- P10: two pages lean toward village (spaced on the bank→village line), the rest stack toward town; pull thin and dim (0.9). P11: pull brighter (3.0); village point dimmed with its label.
+- P12/P13: sequence points larger (0.10, newest 0.16) and spread, newest brightest.
+- P15: 14 guess/real pairs, guesses amber vs real words white (as P14), ordered left→right from wide gap to touching; streams kept in a band above the sphere (camera target lowered).
