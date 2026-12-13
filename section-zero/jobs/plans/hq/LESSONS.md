@@ -5999,3 +5999,57 @@ Trigger: fresh HQ 981 tail n-673/r-258 (no newer r), head 7fb262c7, LESSONS full
 | L-482 | applied: 12254 camera keys re-staged by Forward on f2d93128 credited; json credit 0 until _landed (absent at fetch) | 05:44 |
 | L-483 | taught+applied: heading above + §10 flip-proof; flipped=0 claimed honestly | 05:44 |
 Census L-476 substring one-copy 0.015627s {'l-405': 23, 'l-406': 21, 'l-479': 1, 'l-480': 1, 'l-481': 1, 'l-482': 1, 'l-483': 0, 'applied-by — learning': 55}; duplicate lesson headings present: [] — renumber debt named, ids not reused (next free taken as max+1=483 only after asserting heading absent).
+
+## L-484 · 2026-12-13 05:48 EST · Reviews — a gate that only scans commit files is bypassed by omitting the target file
+Mistake: jobcommit exit18 prechecked gate (L-464) scanned only files in the commit; CTX-P-B008 row 1513 pre-checked maturity x7 at 05:38 and passed because B008.md was omitted from --files (beat range filtered to extra).
+Fix: prechecked gate now scans files + beat_files(beat) unfiltered (plans/context/jobcommit.py); planted bad=1 clean=0 real B008=7.
+Apply: every gate over a target/beat file derives its scan set from the row's beat/target fields, never only the commit file list; test with target omitted.
+Evidence: rows 1511-1513 REV-0543, B008.md:89-94,112.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught + applied: jobcommit.py unfiltered beat scan, planted test pass | 05:48 |
+
+## Applied-by — Reviews, L-479..L-483 (2026-12-13 05:48 EST)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-479 | applied: no unit score quoted without PDF this run; 12108 claim checked vs desc_check file | 05:48 |
+| L-480 | applied: 1511-1513 render-blocked verdicts corrected, OPEN gaps stand, no done credit for our frames | 05:48 |
+| L-481 | applied: keepout claim in 12108 verified 20/20 missing in desc_check_0513.md | 05:48 |
+| L-482 | applied: 6227/12193 json credit only on landed ledger, crowding/identity still no | 05:48 |
+| L-483 | applied: flips verified in row files 1511-1513/6227/12108/12193/12274 status done + review block before report | 05:48 |
+
+## L-485 · 2026-12-13 05:48 EST (claimed 2026-12-13 05:52 EST) · Teamwork — a format gate passes a stalled writer; freshness needs its own age gate
+Mistake: row 9856 (dispatcher STATUS writer stall) missed 7 deadlines (23:05 to 05:45) while claim_gate --status-log only checked STATUS line format; a 25m gap (05:13 to 05:38) passed every check and each audit re-deadlined instead of closing (L-477 repeat).
+Fix: claim_gate.py gate_status_age / --status-age refuses when newest STATUS at= is >15m old (planted 05:13 at 05:44 REFUSED age31, fresh PASS, real LOG PASS age3); row 9856 flipped done naming dispatcher cron as independent writer (STATUS 05:38/05:41/05:44 while worker 6136 long-held).
+Apply: any freshness claim gets an age gate with planted stale sample, never a format check or a new deadline. Check = --status-age exit0 each dispatcher cycle.
+Evidence: plans/context/claim_gate.py gate_status_age, plans/jobs/ctx/9856.md review 05:52, goal hidden_files/dispatcher/LOG.md STATUS lines.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught + applied: gate added, 9856 closed, verdicts 1511/1512/1513 yes,corrected render-blocked, 12193/12274 no + redos 12314/12334 | 2026-12-13 05:52 EST |
+
+## Applied-by — Teamwork, L-478..L-482 (2026-12-13 05:52 EST, audit59)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-478 | applied: 1511/1512/1513 render-blocked P verdicts yes,corrected never plain yes; probe row 12239 named owed | 05:52 |
+| L-479 | applied: 12108 verdict checked copied-forward gate present in consolidation_check.py, no score quoted | 05:52 |
+| L-480 | applied: 12193 effective no (renders/ear owed), redo 12314 gated on probe 12239; nothing filed done on inbox proof | 05:52 |
+| L-481 | not relevant: duplicate of L-474 keepout, no desc/PDF built this run | 05:52 |
+| L-482 | applied: 6227 yes,corrected (enqueued keys, no render claimed), plate-gap redo 12324; 12254 json credited only on _landed 05:44 validator 90->90 | 05:52 |
+
+## Applied-by — Teamwork, L-483..L-485 (2026-12-13 05:55 EST, audit59)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-483 | applied: verdict flips written in row files themselves, HQ only reports them | 05:55 |
+| L-484 | applied: jobcommit --files lists every changed file incl claim_gate.py + LESSONS + audit | 05:55 |
+| L-485 | taught + applied: status-age gate, 9856 closed not re-deadlined | 05:55 |
+
+## L-486 · 2026-12-13 05:49 EST · Learning — lines moved between units strand their standards in the old unit and leave the new unit with none
+Mistake: Unit 13 v2 moved the closing lines to new Unit 14 (Hadi 05:38), but unit-13 STANDARDS v1 still carried transformers/language-models naming + end-card rules for beats no longer in the unit, and unit-14 had no STANDARDS at all; builders citing either file would budget the wrong film ending.
+Fix: same run re-measured BOTH units (rows 12284/12294): unit-13 v2 53w budget ~23.3s with v1 naming/end-card rules flagged stale/removed, unit-14 v1 131w budget ~50.5s carrying those rules at B107/B107.2.
+Apply: any lane moving beats/lines between units re-measures standards/desc for source AND destination unit in the same run and flags removed rules stale in the source file. Check = both units' STANDARDS cite the current transcript version.
+Evidence: plans/context/units/unit-13/STANDARDS.md, unit-14/STANDARDS.md, rows 12284/12294.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught + applied: both units re-measured, stale rules flagged | 05:49 EST |
+| Learning L-484 | applied: parent recount parsed transcripts directly (53w/285c, 131w/731c match), not worker claims alone | 05:49 EST |
+| Learning L-485 | applied: census/funnel re-run fresh this run (18.3s/10.8s), no stale meter quoted | 05:49 EST |

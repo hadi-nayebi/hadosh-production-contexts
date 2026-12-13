@@ -103,6 +103,21 @@ def gate_status_log(log_text):
     if any(re.search(r'\bSTATUS slots=\d+ busy=\d+ at=\d\d:\d\d\b',l) for l in tail): return []
     return [f"status-log REFUSED: newest cycle '{tail[0][:40]}' has no STATUS slots=/busy=/at= line after it"]
 
+def gate_status_age(log_text, now_hm=None, max_age=15):
+    """Audit59/row9856 repeat: STATUS format gate passed while writer stalled
+    22-30m (deadlines 23:05..05:45 all missed, watchdog unnamed). Refuse when
+    newest 'STATUS slots= busy= at=HH:MM' is older than max_age minutes."""
+    ms=re.findall(r'\bSTATUS slots=\d+ busy=\d+ at=(\d\d):(\d\d)\b', log_text or '')
+    if not ms: return ["status-age REFUSED: no STATUS slots=/busy=/at= line"]
+    if now_hm:
+        nh,nm=[int(x) for x in now_hm.split(':')]
+    else:
+        import datetime; d=datetime.datetime.now(); nh,nm=d.hour,d.minute
+    sh,sm=[int(x) for x in ms[-1]]
+    age=(nh*60+nm)-(sh*60+sm)
+    if age<0: age+=1440
+    return [f"status-age REFUSED: newest STATUS at={sh:02d}:{sm:02d} age {age}m >{max_age} (writer stalled, row 9856)"] if age>max_age else []
+
 def gate_landed_pending(plans=None, scope_rows=None, scope_jobs=None):
     """Audit41/L-361 repeat: 3206 landed 19:53 left pending (audit40 flip), 3207
     landed 20:44 left done-unreviewed. A _landed entry whose shared row is not
@@ -258,6 +273,9 @@ if __name__=="__main__":
         ee=gate_dup_review(); print("dup-review gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--status-log":
         ee=gate_status_log(open(sys.argv[2]).read()); print("status-log gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
+    if len(sys.argv)>1 and sys.argv[1]=="--status-age":
+        lp=sys.argv[2] if len(sys.argv)>2 else os.path.expanduser("~/workspace/goals/section-zero-polish-through-language-space/hidden_files/dispatcher/LOG.md")
+        ee=gate_status_age(open(lp).read(), sys.argv[3] if len(sys.argv)>3 else None); print("status-age gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--mint":
         # live use: claim_gate.py --mint B052 [B053 ...]  (exit 1 = mint refused)
         ctx=os.path.expanduser("~/workspace/section-zero/polish/plans/context")
@@ -305,4 +323,7 @@ if __name__=="__main__":
         open(_td+"/jobs/ctx/10527.md","w").write('review:\n  effective: "no"\n---\nid: X\nstatus: done-unreviewed\n---\n')
         e17=gate_verdict_pending(_td); e18=gate_verdict_pending(_td,scope_rows={99999})
     print("verdict-pending planted:", "FAIL as required" if e15 else "PASS BUG", e15, "| flipped good:", "PASS" if not e16 else f"FAIL {e16}", "| review-block done-unreviewed:", "FAIL as required" if e17 else "PASS BUG", e17, "| scoped unrelated:", "PASS" if not e18 else f"FAIL {e18}")
-    sys.exit(0 if e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)
+    e19=gate_status_age("STATUS slots=4 busy=4 at=05:13\n","05:44")
+    e20=gate_status_age("STATUS slots=4 busy=4 at=05:44\n","05:52")
+    print("status-age planted stale:", "FAIL as required" if e19 else "PASS BUG", e19, "| fresh:", "PASS" if not e20 else f"FAIL {e20}")
+    sys.exit(0 if e19 and not e20 and e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)

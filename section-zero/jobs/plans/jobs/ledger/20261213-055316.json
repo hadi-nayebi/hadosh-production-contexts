@@ -1,0 +1,190 @@
+[
+ {
+  "job_id": "LEARN-UNIT14-STANDARDS-V1",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-UNIT14-STANDARDS-V1.md",
+   "context/units/unit-14/STANDARDS.md",
+   "jobs/ctx/12294.md"
+  ],
+  "lines_added": 224,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LEARN-UNIT14-STANDARDS-V1.md": [
+    0,
+    1212
+   ],
+   "STANDARDS.md": [
+    0,
+    11104
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit 14 STANDARDS.md v1 (row 12294): B106-B107.2 measured, budget ~50.5s, CPS>20 6/9, ATOM candidates named not minted",
+  "enqueued_at": 1797158927.5426328
+ },
+ {
+  "job_id": "LEARN-UNIT13-STANDARDS-V2",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-UNIT13-STANDARDS-V2.md",
+   "context/units/unit-13/STANDARDS.md",
+   "jobs/ctx/12284.md"
+  ],
+  "lines_added": 174,
+  "lines_removed": 129,
+  "beat_bytes": {
+   "LEARN-UNIT13-STANDARDS-V2.md": [
+    0,
+    1141
+   ],
+   "STANDARDS.md": [
+    10842,
+    10317
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "unit-13 STANDARDS v2 on TRANSCRIPT_v2 B104-B104.6: 53w/285c/~70syl, budget ~23.3s, CPS>20 4/5, v1 naming/end-card stale-removed to Unit 14, ATOM named not minted",
+  "enqueued_at": 1797158963.2213545
+ },
+ {
+  "job_id": "CTX-P-B006",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "context/reports/REVIEW-CTX-P-B006.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/1511.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-CTX-P-B006.md": [
+    0,
+    334
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review REV-0543",
+  "enqueued_at": 1797159027.0140157
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT59",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "context/reports/TEAMWORK-AUDIT59.md",
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/12108.md",
+   "jobs/ctx/12193.md",
+   "jobs/ctx/12274.md",
+   "jobs/ctx/12304.md",
+   "jobs/ctx/12314.md",
+   "jobs/ctx/12324.md",
+   "jobs/ctx/12334.md",
+   "jobs/ctx/1511.md",
+   "jobs/ctx/1512.md",
+   "jobs/ctx/1513.md",
+   "jobs/ctx/6227.md",
+   "jobs/ctx/9856.md"
+  ],
+  "lines_added": 97,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "TEAMWORK-AUDIT59.md": [
+    0,
+    520
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit59 status-age gate 9856 closed verdicts redos",
+  "enqueued_at": 1797159027.3382869
+ },
+ {
+  "job_id": "CTX-P-B007",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "context/reports/REVIEW-CTX-P-B007.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/1512.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-CTX-P-B007.md": [
+    0,
+    317
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review REV-0543",
+  "enqueued_at": 1797159056.9241943
+ },
+ {
+  "job_id": "SYNC-MERGE-0552",
+  "author": "ravi",
+  "files": [
+   "context/B099.md",
+   "jobs/ctx/12182.md",
+   "jobs/ctx/12192.md",
+   "jobs/ctx/1514.md",
+   "jobs/ctx/1515.md",
+   "jobs/ctx/6136.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B099.md": [
+    77298,
+    77468
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0553",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-03/STRENGTHS_WEAKNESSES_v4.md",
+   "context/units/unit-03/appendix_v4.json",
+   "context/units/unit-03/build_pdf_u03_v4.py",
+   "context/units/unit-03/consolidation_v4.json",
+   "context/units/unit-03/desc_v4.json",
+   "context/units/unit-03/make_desc_v4.py",
+   "context/units/unit-07/render_v2/log_r17.txt",
+   "context/units/unit-07/render_v2/r18.json",
+   "context/units/unit-07/render_v2/rt17.json",
+   "context/units/unit-07/render_v2/spec_p05.json",
+   "context/units/unit-07/restore_boxes_v1.json",
+   "context/units/unit-07/spec_u07_v2.py"
+  ],
+  "lines_added": 3474,
+  "lines_removed": 2699,
+  "beat_bytes": {
+   "STRENGTHS_WEAKNESSES_v4.md": [
+    0,
+    3348
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]

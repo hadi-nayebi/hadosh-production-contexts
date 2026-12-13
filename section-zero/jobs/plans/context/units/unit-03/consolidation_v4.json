@@ -24,7 +24,7 @@
    "label": "Panels vs frames: 0 content, 0 look issues",
    "weight": 14,
    "done": 1.0,
-   "evidence": "fresh workers, never the builder: v2 checks 25/33 (fresh_check_v2, fresh_recheck_v2, fresh_recheck2_v2) + v3 fresh_check_v3 7/8 of the last 8 (p14 p15 p16 p19 p21 p22 p23 OK; p31 axis colour OFF) -> p31 re-patched from its frame -> fresh_recheck_v3 (labels OK, lines OFF) -> fresh_recheck2_v3 p31 OK = 33/33 CONFIRMED"
+   "evidence": "fresh workers, never the builder: v2 checks 25/33 (fresh_check_v2, fresh_recheck_v2, fresh_recheck2_v2) + v3 fresh_check_v3 7/8 of the last 8 (p14 p15 p16 p19 p21 p22 p23 OK; p31 axis colour OFF) -> p31 re-patched from its frame -> fresh_recheck_v3 (labels OK, lines OFF) -> fresh_recheck2_v3 p31 OK = 33/33 CONFIRMED | v4 fresh check (new worker, 2026-12-13 05:46 EST): P28-P31 4/4 OK on words, balloons, image, caption times, timeline, description"
   },
   {
    "id": "description",
@@ -51,8 +51,8 @@
    "id": "collage",
    "label": "Final pages as a real comic collage",
    "weight": 10,
-   "done": 1.0,
-   "evidence": "6 collage pages are the ONLY comic pages (2x2 repeat removed), every comic image once (fresh_check_v3: 33/33 panels exactly once); P7 balloon clip and P28/P30 badge-over-tag fixed and confirmed by fresh_recheck_v3 (pg-03 OK, pg-07 OK) = 6/6"
+   "done": 0.95,
+   "evidence": "6 collage pages are the only comic pages, every panel once; fresh check v4 (P28-P31 4/4 OK) flagged collage 6/6 OFF: P27 and P28 are byte-identical images (the same held film frame; P30 holds it again), true to the film but reads as a repeat (-0.05)"
   },
   {
    "id": "noema",
@@ -76,10 +76,11 @@
    "evidence": "Hadi gives the last 1%"
   }
  ],
- "score": 93.25,
+ "score": 92.75,
  "left": [
   "Noema cross-check of the merged description (5 pts; no Unit 3 description from her on disk)",
   "B035.1 motion: PROPOSED shimmer = Hadi's taste call; the film holds the B035 end frame meanwhile (0.75 pt)",
+  "P27 = P28 = held B035 frame (byte-identical images, true to the film): a distinct moment or a 'held frame' label is a Hadi visual call (visuals stamped)",
   "Ear check: new B035/B035.1 Ravi takes and the music re-fit (music_fill moved the join to 225.93 s, bars 25-52)",
   "Hadi's last 1%"
  ],
@@ -89,6 +90,7 @@
   "Clock: staging moved Unit 3 +6.0038 s at 04:17 (row 8954, B015 arithmetic sentence); every time in v4 is on the current staging clock; Unit 3 now 130.26-262.71 s.",
   "P28-P31 re-timed from the placed takes' ASR word times; their pictures are the stamped v3 images (frames pixel-proven, B035.1 = hold of the B035 end frame).",
   "Step 2 proof recorded: staging root JSON + audio.js change no picture in 123-253 s; only the music bus dip moved.",
-  "No picture changed: every comic image is the v3 image, once."
+  "No picture changed: every comic image is the v3 image, once.",
+  "Fresh check v4: P28-P31 4/4 OK; strengths/weaknesses pages moved to the v4 clock and audio state (were still saying audio owed); P30 wording corrected (reads as the held frame)."
  ]
 }

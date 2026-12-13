@@ -42,7 +42,7 @@ def spec(n):
     if n == 8: cam['loc'] = [6.217, -2.954, 1.042]   # camera orbits ~40 deg (az -30, el 10) so the three material sectors separate on screen (centres >=225 px apart, no arrow within 30 deg of the view ray)
     if n == 2: cam['loc'] = list(np.array(cam['look']) + (np.array(cam['loc']) - np.array(cam['look'])) * 0.9)
     s = {'arrows': arr, 'cam': cam, 'samples': 16, 'bundle': list(F)}
-    if n == 5: s['extra'] = [{'name': 'material', 'from': [0, 0, 0], 'to': list(np.array([-0.15, 0.55, 0.82]) * 1.25), 'col': (214, 232, 228), 'w': 0.02, 'head': 0.15}]
+    if n == 5: s['extra'] = [{'name': 'material', 'from': [0, 0, 0], 'to': list(np.array([-0.5, 0.25, 0.83]) * 1.75), 'col': (214, 240, 236), 'w': 0.032, 'head': 0.2}]
     if n == 7:
         A = np.array(D[0]) * LEN[0]; B = np.array(D[8]) * LEN[8]; x = (A + B) / 2 + np.array([0.35, 0, 0])
         s['extra'] = [{'name': 'split', 'from': list(x + (A - x) * 0.7), 'to': list(x + (B - x) * 0.7), 'col': (240, 240, 246), 'w': 0.014, 'head': 0.13, 'double': True}]

@@ -380,8 +380,9 @@ def main(argv):
             print(f'jobcommit: REFUSED {job_id} - {_f} internal version {_sv} != filename version; '
                   'recompute the file for this version (never copy the previous version), then commit again')
             return 17
-    # PRECHECKED GATE (REV-0413): see prechecked_gate.
-    for _f in files:
+    # PRECHECKED GATE (REV-0413, REV-0543: B008 pre-checked x7 bypassed by
+    # omitting beat file from --files; scan beat files unfiltered too).
+    for _f in list(dict.fromkeys(files + beat_files(fmval(jt, 'beat'), job_id))):
         if _f.endswith('.md'):
             _pc = prechecked_gate(open(_f, errors='ignore').read(), job_id, status)
             if _pc:

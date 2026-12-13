@@ -79,7 +79,7 @@ def draw_timeline(d, ty):
         d.text((X(p['frame_t']) - 12, rows['panels'] + 32 + (int(str(p['panel']).rstrip('a')) % 2) * 34), str(p['panel']), font=fnt(26, True), fill=INK)
     for t in (130.26, 262.71):
         d.line([X(t), ty + 95, X(t), ty + 470], fill=RED, width=6)
-    d.text((x0, ty + 540), 'Red lines: unit starts 130.3 s (after "You guessed it right.") · ends 262.7 s ("You guessed it again."). Pink box = new beat B035.1 (5.6 s slot 256.17–261.77, row 9221; picture holds, motion proposed).', font=fnt(32), fill=GREY)
+    d.text((x0, ty + 540), 'Red lines: unit starts 130.3 s (after "You guessed it right.") · ends 262.7 s ("You guessed it again."). Pink box = new beat B035.1 (5.6 s slot 256.17–261.77, row 9221; picture holds).', font=fnt(32), fill=GREY)
 def place_any(im, p, band, maxfrac=0.74):
     log, best = PU.place(im, p['balloons'], p['keepout'], band=band, maxfrac=maxfrac)
     return log, [c[2] for c in best]
@@ -106,7 +106,7 @@ def textpage(title, items, hw=100, bw=112):
     pages.append(pg)
 textpage('Written description: what is said, and what moves while it is said',
          [(f"P{p['panel']} · {p['beat']} · spoken ~{p['t0']:.1f}–{p['t1']:.1f} s · frame {p['frame_t']:.1f} s   “{' '.join(p['balloon_text'])}”", ('AUDIO OWED: ' + p['audio_owed'] + '. ' if p.get('audio_owed') else '') + 'On screen / moving (our video): ' + p['moves']) for p in P])
-sw = open(os.path.join(H, 'STRENGTHS_WEAKNESSES.md')).read().split('\n')
+sw = open(os.path.join(H, 'STRENGTHS_WEAKNESSES_v4.md')).read().split('\n')
 items, sec = [], ''
 for l in sw:
     if l.startswith('## '): sec = l[3:]

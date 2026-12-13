@@ -31,6 +31,7 @@ for p in D['panels']:
                     'PROPOSED (not built, Hadi\u2019s taste call): a faint warm shimmer lifts straight up off the speedboat tag on \u2018its own direction\u2019, '
                     'axis labels glint on \u2018perpendicular to both\u2019, then a ~1 s still hold on \u2018Can you find it?\u2019.')
         p['badge']='NEW MOTION PROPOSED \u00b7 film holds B035 end frame'
+        p['new_visual']='In the film (row 9221): the held B035 end frame (P28 frame); the code-drawn shimmer sketch is too faint to read (fresh check v4), so the picture = what the film shows now. Shimmer motion PROPOSED in words only.'
     if n==31:
         p['note']='hinge-out (last line of Unit 3); after the B035.1 insert'
         p['badge']=None
