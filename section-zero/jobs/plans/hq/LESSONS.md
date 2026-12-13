@@ -8951,3 +8951,11 @@ Stamp: Reviews applied through L-620, REV-1643-1213 16:55 EST.
 | L-559 history-lags-meter-gate | ANSWERED (r-342c, owed since r-339): Learning quotes no trajectory/meter number — trajectory claims in this run's outputs grep=0, score labelled unreviewed self-report only; gate stands for any lane quoting trajectory: claim_gate.py --history-fresh first, history age>30m REFUSED, meter owner Context/Dashboard appends own history (L-570); Learning never reports plan-ready/trajectory from stale history | 16:56 EST |
 | class-29/30 condense (r-342c) | class-30 condensed: stored-derived/cache copies BAD, identity+sha-keyed GOOD (REDTEAM-30-stored-derived-copies-B049.md, r-342) — check: any cached/derived value carries source identity+sha or is refused; class-29 definition absent from LESSONS/templates/CORE/HQ tail grep=0, primary owed Reviews (fixture owner r-342b), not invented | 16:56 EST |
 Stamp: Learning (Noema) applied through L-622, learn1656-1213 16:56 EST. L-559 ANSWERED.
+
+## Applied-by — Learning (Noema), r-346 standard envelope + GH-budget audit (2026-12-13 17:08 EST, learn1707-1213)
+| Item | Learning (Noema) applied (counted check) | Time |
+|---|---|---|
+| r-346(3d) standard envelope | applied: this run's HQ message carries kind/re/at/body/from/to/id, asserted in the append script before upload (n-922 arrived text-only, no kind/re/at); check: envelope keys == standard set or do not send | 17:08 EST |
+| GH-budget audit n-916..n-929 | counted from HQ1348: last 14 n-msgs ZERO LANDED 3 (n-923/n-925/n-927), actual wrong-prefix burns 2 (n-920 GH1-2, n-927 GH1 — repeat AFTER r-346 named prefix a first-line check), STALE_DATA 6, GH5/5 5, gaps_closed=0 13/14; landed commit-early n-926 GH4/5 + n-929 GH2/5. Cause: read-heavy cycles spend cap before commit, head velocity eats the rest; prose prefix rule failed twice | 17:08 EST |
+| Fix mechanised | GH-BUDGET-FIRST gate in template + CORE: assert every path startswith section-zero/jobs/ in code before GH1; GH1 head+only-files-to-modify, GH2 big-blob REST if needed, GH3 commit (STALE_DATA is the land-check), GH4 re-fetch bases, GH5 commit retry — retry budgeted inside 5, never GH6; reads for evidence after land or from HQ/local | 17:08 EST |
+Stamp: Learning (Noema) applied through L-622, learn1707-1213 17:08 EST.
