@@ -1,0 +1,93 @@
+[
+ {
+  "job_id": "TLDR-0021",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "lessons L-408..L-416 applied, NOEMA_NEXT regen, HQ ack",
+  "enqueued_at": 1797139918.3120453
+ },
+ {
+  "job_id": "SYNC-MERGE-0035",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0051.md",
+   "jobs/ctx/0052.md",
+   "jobs/ctx/0053.md",
+   "jobs/ctx/0054.md",
+   "jobs/ctx/0055.md",
+   "jobs/ctx/0056.md",
+   "jobs/ctx/0057.md",
+   "jobs/ctx/0058.md",
+   "jobs/ctx/0059.md",
+   "jobs/ctx/10311.md",
+   "jobs/ctx/10328.md",
+   "jobs/ctx/10345.md",
+   "jobs/ctx/10424.md",
+   "jobs/ctx/10441.md",
+   "jobs/ctx/10488.md",
+   "jobs/ctx/10498.md",
+   "jobs/ctx/2205.md",
+   "jobs/ctx/2206.md",
+   "jobs/ctx/2207.md",
+   "jobs/ctx/2313.md",
+   "jobs/ctx/2399.md",
+   "jobs/ctx/2401.md",
+   "jobs/ctx/2403.md",
+   "jobs/ctx/5033.md",
+   "jobs/ctx/5034.md",
+   "jobs/ctx/6076.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 38,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 26 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0035",
+  "author": "ravi",
+  "files": [
+   "context/inbox_val_mirror.py",
+   "context/stage_inbox.py",
+   "context/units/unit-03/desc_v3.json",
+   "context/units/unit-04/PROMPTS.md",
+   "context/units/unit-04/comic_v3/media-generation-last-upload-handles.json",
+   "context/units/unit-04/comic_v3/media-generation-u04-n11-v3-1797139803.json",
+   "context/units/unit-04/comic_v3/media-generation-u04-n12-v3-1797139811.json",
+   "context/units/unit-04/comic_v3/media-generation-u04-n13-v3-1797139808.json",
+   "context/units/unit-04/comic_v3/media-generation-u04-n14-v3-1797139813.json",
+   "context/units/unit-04/comic_v3/media-generation-u04-n15-v3-1797139845.json",
+   "context/units/unit-04/comic_v3/media-generation-u04-n15b-v3-1797139898.json",
+   "context/units/unit-04/comic_v3/media-generation-u04-n16-v3-1797139843.json",
+   "context/units/unit-04/comic_v3/media-generation-u04-n16b-v3-1797139892.json",
+   "context/units/unit-04/comic_v3/media-generation-u04-n17-v3-1797139854.json",
+   "context/units/unit-04/comic_v3/media-generation-u04-n18-v3-1797139850.json",
+   "context/units/unit-06/newvis_panels_v1.json",
+   "context/units/unit-06/newvis_u06.py",
+   "context/units/unit-06/restore_boxes_v1.json",
+   "stage_inbox/_rejected/LAYER-B063-B065-1.md"
+  ],
+  "lines_added": 486,
+  "lines_removed": 38,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    14786,
+    22041
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 19 drifted text files"
+ }
+]

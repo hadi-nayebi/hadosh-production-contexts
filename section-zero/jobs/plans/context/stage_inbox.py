@@ -34,7 +34,12 @@ PLANS = os.path.dirname(HERE)
 INBOX = os.path.join(PLANS, 'stage_inbox')
 SW = os.path.join(HERE, 'stage_writer.py')
 STAGE_HID = os.environ.get('STAGE_HID') or os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/stage/')
-VAL_ROOT = os.path.expanduser('~/workspace/section-zero/polish/work/alt-wt')   # validator mirror (read-only use)
+# NOEMA-ROUTE-0030-1 (2026-12-13 00:45 EST): the old mirror work/alt-wt was frozen at 2026-12-11 21:15
+# (b056-060 9,974 B vs 362,894 B on staging, no assets/) so every fragment built on CURRENT staging got
+# false 'new' errors (PNGs that exist on sz-next, stale contiguity) and was rejected — LAYER-B055-2 19:11,
+# LAYER-B059-1 22:59. Now: work/inbox-val, synced to the staging blob map by inbox_val_mirror.py before
+# each validation, and a target whose mirror copy != base_blob is HELD (retry next tick), never rejected.
+VAL_ROOT = os.path.expanduser('~/workspace/section-zero/polish/work/inbox-val')   # validator mirror (read-only use)
 ROOT_JSON = 'system/scenes/section-zero-b001-035.final.json'
 OK_TARGET = re.compile(r'^system/scenes/(section-zero/[a-z0-9-]+\.json|section-zero-b001-035\.final\.json)$')
 try:
@@ -87,6 +92,20 @@ def validate(d, meta):
         if gsha(open(src, 'rb').read()) == base: errs.append(f'{os.path.basename(rel)} equals its base (no change)')
         out.append((rel, base, src))
     return errs, out
+
+
+def sync_mirror(tg):
+    """Bring the mirror to staging; return list of targets whose mirror copy still != base (lag)."""
+    try:
+        sys.path.insert(0, HERE); import inbox_val_mirror
+        inbox_val_mirror.sync(maxcalls=20)
+    except Exception as ex:
+        print(json.dumps({'mirror_sync_error': str(ex)[:200]}), file=sys.stderr)
+    lag = []
+    for rel, base, _ in tg:
+        p = os.path.join(VAL_ROOT, rel)
+        if not os.path.isfile(p) or gsha(open(p, 'rb').read()) != base: lag.append(rel)
+    return lag
 
 
 def run_validator(tg):
@@ -168,11 +187,14 @@ def conflict_line(job, why, dry):
         f.write(json.dumps({'at': now(), 'job_id': job, 'source': 'stage_inbox', 'why': why[:500]}) + '\n')
 
 
+REPROCESS = set()   # --reprocess JOB: re-run an entry whose rejection was OUR fault (e.g. stale mirror)
+
+
 def process(d, inbox, dry=False, do_val=True):
     job = os.path.basename(d)
     h = entry_hash(d)
     rh, rpath = record_hash(inbox, job)
-    if rh == h:
+    if rh == h and job not in REPROCESS:
         # TEAMWORK-INBOX-TMP-1615: a rejection written before error lines were captured
         # (validator count, no 'new:' lines) is not a usable answer; reprocess once so the
         # record is rewritten with the actual lines instead of leaving the author blind.
@@ -194,6 +216,10 @@ def process(d, inbox, dry=False, do_val=True):
     if errs: return job, False, write_record(inbox, job, False, h, errs, dry)
     vnote = 'validator skipped (--no-validate)'
     if do_val:
+        lag = sync_mirror(tg)
+        if lag:   # our mirror is behind the teammate's base: our fault, hold and retry, never reject
+            print(json.dumps({'job': job, 'held': 'validator mirror behind base for ' + ', '.join(lag)}))
+            return None
         ok, vnote = run_validator(tg)
         if ok is False: return job, False, write_record(inbox, job, False, h, [vnote], dry)
     author = meta['author']
@@ -247,6 +273,7 @@ if __name__ == '__main__':
         print(json.dumps({'pending_dirs': len([d for d in glob.glob(inbox + '/*') if os.path.isdir(d) and not os.path.basename(d).startswith('_')]),
                           'landed': len(glob.glob(inbox + '/_landed/*.json')), 'rejected': len(glob.glob(inbox + '/_rejected/*.md'))}))
     elif '--once' in a:
+        REPROCESS.update(a[i + 1] for i, x in enumerate(a) if x == '--reprocess')
         once(inbox, dry='--dry-run' in a, do_val='--no-validate' not in a)
     else:
         print(__doc__)
