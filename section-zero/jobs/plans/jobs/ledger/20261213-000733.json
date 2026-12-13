@@ -1,0 +1,112 @@
+[
+ {
+  "job_id": "TX-B085",
+  "author": "ravi",
+  "files": [
+   "context/B085.md",
+   "context/reports/TX-B085.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B085.md": [
+    122482,
+    123984
+   ],
+   "TX-B085.md": [
+    0,
+    1572
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "keep: Ravi take 5.27 syl/s in band + boat/barco picture ARC-12, FAIL clock corrected, no ALT-ADD; fix citegate line464",
+  "enqueued_at": 1797138410.1919591
+ },
+ {
+  "job_id": "CTX-RES-B089-2207R",
+  "author": "ravi",
+  "files": [
+   "context/B089.md",
+   "context/reports/CTX-RES-B089-2207R.md",
+   "jobs/ctx/10375.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B089.md": [
+    157908,
+    160161
+   ],
+   "CTX-RES-B089-2207R.md": [
+    0,
+    1022
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: 6 PROPOSED raw bullets B089 from B087-107+OBS, gaps_open 0->0, citegate src-prefix fix",
+  "enqueued_at": 1797138410.924299
+ },
+ {
+  "job_id": "CTX-RES-B087-2207R",
+  "author": "ravi",
+  "files": [
+   "context/B087.md",
+   "context/reports/CTX-RES-B087-2207R.md",
+   "jobs/ctx/10373.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "B087.md": [
+    135091,
+    138430
+   ],
+   "CTX-RES-B087-2207R.md": [
+    0,
+    1701
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B087 PROPOSED raw arc-v4 story points sourced=8 gaps_open 0->0 citegate-clean",
+  "enqueued_at": 1797138430.4079328
+ },
+ {
+  "job_id": "SYNC-MERGE-0007",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10374.md",
+   "jobs/ctx/10376.md",
+   "jobs/ctx/10377.md",
+   "jobs/ctx/10378.md",
+   "jobs/ctx/6076.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0007",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 11,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
