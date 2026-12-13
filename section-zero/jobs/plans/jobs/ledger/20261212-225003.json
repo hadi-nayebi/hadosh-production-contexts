@@ -1,0 +1,199 @@
+[
+ {
+  "job_id": "LEARN-UNIT05-STANDARDS",
+  "author": "ravi",
+  "files": [
+   "context/reports/9868.md",
+   "context/units/unit-05/STANDARDS.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/9868.md"
+  ],
+  "lines_added": 220,
+  "lines_removed": 76,
+  "beat_bytes": {
+   "9868.md": [
+    0,
+    1691
+   ],
+   "STANDARDS.md": [
+    6935,
+    8355
+   ]
+  },
+  "steps": [
+   "?/done: LEARN-UNIT05-STANDARDS unit-05 STANDARDS.md",
+   "?/done: review 9868",
+   "?/done: learning 2220 uptake HQ report (LESSONS citegate-blocked by L-391 src/ lines)"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "learning 2222 lessons L386-391 renumber citegate unblock",
+  "enqueued_at": 1797131858.851723
+ },
+ {
+  "job_id": "ABSENT-B098-B100-2050",
+  "author": "ravi",
+  "files": [
+   "context/B050.md",
+   "context/B052.md",
+   "context/B054.md",
+   "context/B055.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 47,
+  "beat_bytes": {
+   "B050.md": [
+    113624,
+    113943
+   ],
+   "B052.md": [
+    148203,
+    149083
+   ],
+   "B054.md": [
+    115730,
+    120855
+   ],
+   "B055.md": [
+    171019,
+    171371
+   ]
+  },
+  "steps": [
+   "producer/done: REV-2213 review verdict yes 19-key block"
+  ],
+  "stage": "producer",
+  "status": "done",
+  "what": "REV-2213 alias sweep 43->0 B049-B055, Unit3 v2 review score 71.0",
+  "enqueued_at": 1797131967.7631333
+ },
+ {
+  "job_id": "DASH-XCHK-STALE-2230",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "audit45 xchk 6/6 + gate_xchk_age + 9442 verdict",
+  "enqueued_at": 1797133597.2923965
+ },
+ {
+  "job_id": "SYNC-MERGE-2249",
+  "author": "ravi",
+  "files": [
+   "context/B058.md",
+   "context/B059.md",
+   "context/B060.md",
+   "context/B061.md",
+   "context/B062.md",
+   "context/B063.md",
+   "context/B064.md",
+   "context/B065.md",
+   "context/B066.md",
+   "jobs/ctx/3229.md",
+   "jobs/ctx/3660.md",
+   "jobs/ctx/3662.md",
+   "jobs/ctx/6071.md",
+   "jobs/ctx/6088.md",
+   "jobs/ctx/6286.md",
+   "jobs/ctx/6952.md",
+   "jobs/ctx/7165.md",
+   "jobs/ctx/7172.md",
+   "jobs/ctx/8028.md",
+   "jobs/ctx/8404.md",
+   "jobs/ctx/9459.md",
+   "jobs/ctx/9563.md"
+  ],
+  "lines_added": 185,
+  "lines_removed": 115,
+  "beat_bytes": {
+   "B058.md": [
+    100858,
+    101027
+   ],
+   "B059.md": [
+    120042,
+    120162
+   ],
+   "B060.md": [
+    98531,
+    98967
+   ],
+   "B061.md": [
+    129240,
+    129736
+   ],
+   "B062.md": [
+    91121,
+    91537
+   ],
+   "B063.md": [
+    99566,
+    100262
+   ],
+   "B064.md": [
+    108948,
+    109594
+   ],
+   "B065.md": [
+    128525,
+    129121
+   ],
+   "B066.md": [
+    102845,
+    103261
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 22 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2250",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/jobstats.py",
+   "context/transcript_check.py",
+   "context/units/unit-01/STANDARDS.md",
+   "context/units/unit-03/fresh_check_v2.md",
+   "context/units/unit-03/grade_v2_u03.py",
+   "context/units/unit-03/patches_v2.json",
+   "context/units/unit-04/review-v2-reviews.md",
+   "context/units/unit-05/desc_check_2243.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 390,
+  "lines_removed": 80,
+  "beat_bytes": {
+   "STANDARDS.md": [
+    0,
+    9885
+   ],
+   "fresh_check_v2.md": [
+    0,
+    6846
+   ],
+   "review-v2-reviews.md": [
+    0,
+    719
+   ],
+   "desc_check_2243.md": [
+    0,
+    2783
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]

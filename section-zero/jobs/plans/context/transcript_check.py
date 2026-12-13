@@ -26,6 +26,16 @@ def norm(s):
 
 def sentences(text):
     text = re.sub(r"\[[^\]]*\]", " ", text)
+    # UPDF-CTX-U05-DESC-2243: parentheticals in transcript/desc lines are
+    # stage directions, never speech (B049a "(no narration: ...)", B052a
+    # mid-line "(hold ~3 s: slow reveal ...)", B055 "(picture, proposed:
+    # ...)"). Trailing-only stripping parsed the B052a hold as a sentence
+    # no panel could cover. Strip anywhere, both sides, iteratively.
+    while True:
+        stripped = re.sub(r"\([^()]*\)", " ", text)
+        if stripped == text:
+            break
+        text = stripped
     parts = re.split(r"(?<=[.?!])\s+", text.strip())
     return [p for p in (norm(x) for x in parts) if len(p.split()) >= 2]
 
@@ -66,9 +76,13 @@ def load_desc(unit):
         return None, []
     data = json.load(open(files[-1]))
     panels = data if isinstance(data, list) else data.get("panels", [])
-    for pn in panels:  # panels_v*.json carries balloons, no text field
+    for pn in panels:  # panels_v*.json carries balloons, desc_noema_v*
+        # carries "transcript", canonical desc_v* carries "text" — read all
+        # three (UPDF-CTX-U05-DESC-2243: transcript-only desc read as 11
+        # empty panels, so all 33 locked sentences reported uncovered).
         if not pn.get("text"):
-            pn["text"] = " ".join(pn.get("balloons") or pn.get("balloon_text") or [])
+            pn["text"] = pn.get("transcript") or " ".join(
+                pn.get("balloons") or pn.get("balloon_text") or [])
     return files[-1], panels
 
 
@@ -79,6 +93,8 @@ def check(unit):
         print(f"transcript_check: missing {'TRANSCRIPT' if not tfile else 'desc'} in {unit}")
         return 1
     defects = []
+    if panels and not any(norm(p.get("text", "")) for p in panels):
+        defects.append("desc panels carry no text/transcript/balloons — gate checked nothing")
     if sum(len(v) for v in transcript.values()) == 0:
         defects.append("transcript parsed 0 sentences (format not recognised) — gate checked nothing")
     panel_text = {}

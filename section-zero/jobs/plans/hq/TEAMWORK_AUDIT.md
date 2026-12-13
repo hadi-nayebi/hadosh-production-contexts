@@ -481,3 +481,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF unchanged 38779 B. L-389 taught, Teamwork rows L-385..L-388, stamp L-389, duplicates none.
 - Fix check (audit43, due 22:03/22:20): --landed-pending + --verdict-pending exit0 EFFECTIVE; Noema prod5/rev8 EFFECTIVE (cycle2205, late vs 22:03); 9825 verdict EFFECTIVE (this run).
 - Check: --dup-review exit0 + 0 duplicate open REVIEW by 22:50 EST; Noema rev8 second cycle + manifesto file by 22:55; 9876 verdict.
+
+## Audit 45 — 2026-12-12 22:47 EST
+🔨 output: row 9967 DASH-XCHK-STALE-2230 closed (fresh Noema xchk agree 6/6 rows 9443/9446/9447/9449/9563/9564 + claim_gate.py gate_xchk_age/--xchk-age) + row 9442 REVIEW-2043 verdict yes; jobcommit queued.
+- Handoffs closed: flag dash-flag-20261212-2145-2 terminal row 9967 (mine, deadline 23:37) — xchk stale since 20:48, repeat of 2044-2, so code not prose: gate REFUSED real stale age118m exit1 before refresh, PASS after xchk line in dispatcher LOG 22:46. Sample re-measured: reports present, B098/B100/B101/B103 files absent as claimed, verdicts yes wrong0. 9442 done-unreviewed since 20:54 verdicted yes (targets 3589/8870/9166/9200/9231 done yes). Open: flag 2215-2 plan-ready churn check 23:00 (124->117->124), 9459 done-unreviewed since 20:46.
+- Noema (Drive HQ fresh 798, t-046 sent+verified count 800): cycle2235 prod11/rev3 claimed14 done14 gaps0 json1 gh4/5 commit 8b57b749 (n-555) — band relapse; manifesto 20261212-23-noema.md + desc_noema_v1.json rebuilt credited; local done 4/54/703 (30m/3h/today, unconfirmed, tree lags 8b57b749), json landed=3+1 claimed, takeover on. t-046: prod5/rev8 + --xchk-age gate by 23:15, Unit5 weakest-panel film question for shared desc merge.
+- BRIEF unchanged 38779 B. L-396 taught, Teamwork rows L-390..L-395, stamp L-396, duplicates none.
+- Fix check (audit44, due 22:50/22:55): --dup-review exit0 EFFECTIVE; manifesto EFFECTIVE; 9876 verdict EFFECTIVE; Noema rev8 2nd cycle NOT EFFECTIVE (cycle2235 rev3) -> t-046.
+- Check: --xchk-age exit0 + snapshot xchk age<45 by 23:20 EST; Noema prod5/rev8 by 23:15; 9967/9442 landed.

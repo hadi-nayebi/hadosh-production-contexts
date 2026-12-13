@@ -145,6 +145,25 @@ def gate_dup_review(plans=None):
     return errs
 
 
+def gate_xchk_age(log_text, now_hm=None):
+    """Audit45 repeat (flags 2044-2, 2145-2, row 9967): Noema xchk went
+    stale 103m because writing it was manual prose. Refuse when the last
+    'noema xchk' line in dispatcher LOG is >45m old or sample n<5, so any
+    lane running the gate hourly while takeover is on must refresh it."""
+    import datetime as _dt
+    lines=[l for l in log_text.splitlines() if 'noema xchk' in l]
+    if not lines: return ["xchk-age REFUSED: no 'noema xchk' line in dispatcher LOG"]
+    last=lines[-1]; m=re.match(r'^(\d{2}):(\d{2})',last)
+    n=re.search(r'noema xchk:?\s*(\d+)',last)
+    if not m: return [f"xchk-age REFUSED: unparseable xchk line {last[:80]}"]
+    if not n or int(n.group(1))<5: return [f"xchk-age REFUSED: xchk sample n={n.group(1) if n else '?'} <5"]
+    now=_dt.datetime.now() if not now_hm else _dt.datetime.strptime(now_hm,'%H:%M')
+    then=now.replace(hour=int(m.group(1)),minute=int(m.group(2)),second=0,microsecond=0)
+    age=(now-then).total_seconds()/60
+    if age<0: age+=1440
+    return [f"xchk-age REFUSED: last xchk {m.group(0)} age {age:.0f}m >45 (refresh sample n>=5, row 9967)"] if age>45 else []
+
+
 if __name__=="__main__":
     # n-469 regression: gh7/5 + remint 6974-6978 over existing must FAIL
     e=gate(5,8,0,7,[6974,6975,6976,6977,6978],6978,set(range(6974,6979)),["6974 BUILD-SHARE-1322"],"prev body","this body")
@@ -163,6 +182,9 @@ if __name__=="__main__":
         ee=gate_landed_pending(); print("landed-pending gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--verdict-pending":
         ee=gate_verdict_pending(); print("verdict-pending gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
+    if len(sys.argv)>1 and sys.argv[1]=="--xchk-age":
+        lp=sys.argv[2] if len(sys.argv)>2 else os.path.expanduser("~/workspace/goals/section-zero-polish-through-language-space/hidden_files/dispatcher/LOG.md")
+        ee=gate_xchk_age(open(lp).read(), sys.argv[3] if len(sys.argv)>3 else None); print("xchk-age gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--dup-review":
         ee=gate_dup_review(); print("dup-review gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--status-log":

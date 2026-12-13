@@ -100,6 +100,10 @@ def grade(nm, comic_path, patches=(), cards=True, log=None):
     dl = fa.mean(axis=2) - o.mean(axis=2)
     wm = marr(mimg(nd.binary_dilation((dl > 28) * outside > 0, iterations=1).astype(float)).filter(ImageFilter.GaussianBlur(1.5)))[..., None]
     o = o * (1 - wm) + so * wm
+    # (5b) v2 fresh-check fix: everything off the tray (wood, book, cards, inset photo) is the frame itself; the
+    # generator redraws the book with a second cover and inks black grain strokes, which no blend removes
+    offt = marr(mimg((1 - nd.binary_dilation(tm, iterations=6)).astype(float)).filter(ImageFilter.GaussianBlur(3)))[..., None]
+    o = o * (1 - offt) + fa * offt
     # (6) exact-content patches
     pm = Image.new('L', (W, HH), 0); dd = ImageDraw.Draw(pm)
     boxes = list(patches)

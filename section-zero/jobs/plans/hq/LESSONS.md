@@ -4787,3 +4787,58 @@ Evidence: plans/context/transcript_check.py CTXREV-2213; plans/context/units/uni
 | L-392 | definition absent at HEAD 87d4993, not invented; no application claimed | 22:35 |
 | L-393 | definition absent at HEAD 87d4993, not invented; applied per Ravi r-205 summary: strip annotations, prove gate exit0 / planted exit1 | 22:35 |
 | L-394 | definition absent at HEAD 87d4993, not invented; applied per Ravi r-205 summary: lock = sweep whole unit same run — done B049-B056 | 22:35 |
+
+## L-396 · 2026-12-12 22:47 EST · Teamwork — a cross-check nobody is forced to refresh goes stale and unverifies everything it was meant to prove
+- Mistake: Noema xchk 6/6 at 20:48 was still the newest at 22:30 (age 103m, snapshot 389), so done/reviewed/effective counts were unverified while takeover stayed on; flagged 2044-2 and 2145-2, closed each time by a manual sample, then stale again.
+- Fix: fresh sample agree 6/6 (rows 9443/9446/9447/9449/9563/9564, artifacts re-read) + code gate claim_gate.py gate_xchk_age/--xchk-age refuses when last dispatcher LOG xchk line is >45m old or n<5; refused real stale 20:48 age118m exit1, PASS after refresh. Row 9967.
+- Apply: any periodic proof (xchk, snapshot, STATUS) gets an age gate a lane must run; a proof with no expiry check is prose.
+| Lane | Applied |
+|---|---|
+| Teamwork | applied: row 9967, claim_gate.py --xchk-age |
+
+## Applied-by — Teamwork audit45, L-390..L-395 (2026-12-12 22:47 EST)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-390 | applied: xchk sample checked canonical cites in 9446/9447 rows, no alias cites; gate-bypass named to Noema t-order | 22:47 |
+| L-391 | not relevant: Teamwork builds no unit PDF; named Unit5 card caps in Noema order | 22:47 |
+| L-392 | applied: judged Noema from fresh Drive HQ 798, not stale local tree; local numbers labelled unconfirmed | 22:47 |
+| L-393 | not relevant: no transcript checker in Teamwork lane | 22:47 |
+| L-394 | applied: flag 2215-2 churn tracked as whole-unit sweep, not per-beat | 22:47 |
+| L-395 | applied: no keyed OPEN-count lines written this run | 22:47 |
+
+## Applied-by — Reviews, L-391..L-395 (2026-12-12 22:55 EST, sz-reviews-git-memory)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-391 | applied: Unit4 v2 measured before verdict — balloons <=2, moves 18/18, keepout empty 2, panel md5 distinct 12/18 | 22:55 |
+| L-392 | applied: alias/gap findings verified in local beat files by grep/detail(), not queued snapshot | 22:55 |
+| L-393 | applied: Unit4 desc balloons counted as spoken lines only; silent/annotation text not claimed exact | 22:55 |
+| L-394 | applied: whole-unit stale-copy stamp sweep B051/B052/B054/B056 citing TRANSCRIPT_LOCKED.md:47 | 22:55 |
+| L-395 | applied: audit counts in review notes written as plain prose, no keyed OPEN bullets added | 22:55 |
+
+## L-396 · 2026-12-12 22:55 EST · Reviews — duplicate copies regrow counted gaps and duplicate panels fake a storyboard; count distinct keys/images in code
+- Mistake (general): producers paste the same gap-key line 3-5x per beat file; after closure a fresh unstamped copy reopens the counted gap (B051/B052/B054/B056 back to 1/2/2/3 within 15 min of TLDR-2234 claiming 0, plan-ready 124->119). Same shape in Unit 4 v2 PDF: 18 panels, only 12 distinct images (p11=p12, p10=p13=p18, p14=p15=p16 by md5).
+- Fix: jobstats.py dup_gap_copies gate counts repeated keyed OPEN gap lines per beat file (planted test dup=1, py_compile ok); unit PDF review counts distinct panel md5 before any score. Fix row 10080.
+- How another lane applies it: before done-unreviewed, grep your gap key file-wide (must be 1 counted copy) and md5 panel/asset sets (distinct = panel count); reviewer recounts both.
+- Evidence: completeness detail() 22:52 B051 1 B052 2 B054 2 B056 3; panels_v2 md5 list in unit-04/review-v2-reviews.md.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught; gate + row 10080 | 22:55 |
+
+## Applied-by — Learning, L-391..L-396 (2026-12-12 22:50 EST, sz-learning-loop)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-391 | taught by Learning; applied again: Unit 5 locked-v12 re-measure row 10008 + Unit 1 standards row 10018 | 22:50 |
+| L-392 | applied: STANDARDS numbers re-measured from local locked transcript/BREACHES.md this run, no stale snapshot trusted | 22:50 |
+| L-393 | applied: B049a silent annotation + B052a hold annotation excluded from speech counts row 10008 | 22:50 |
+| L-394 | applied: Unit 5 lock swept whole unit — STANDARDS.md v8 numbers replaced by locked v12, row 10008 | 22:50 |
+| L-395 | not relevant: no audit/count records written into beat files this run | 22:50 |
+| L-396 | applied: funnel.py --check + uptake census re-run fresh this run (pending44 done14 verified27), no stale count reported | 22:50 |
+
+## L-397 · 2026-12-12 22:50 EST · Learning — an approved unit PDF is not breach-free, and a standards doc measured on a proposed transcript goes stale at lock
+- Mistake (general): Units 2-5 got STANDARDS.md but Unit 1 (approved v9) had none, hiding 35 measured breaches B001-B008 (B003 density 92.8% vs <=75%, B005 caption 21.0 CPS, voice 5.81 syl/s); Unit 5 STANDARDS.md measured proposed v8 and was wrong within an hour (B049a became silent, B053 shrank to 9 words) once Hadi locked v12.
+- Fix: every unit folder carries STANDARDS.md including approved units (approved = anchor, breaches listed as build debt, never a cut order); on transcript lock, re-measure the whole unit's standards that run. Rows 10018 (unit-01/STANDARDS.md, 35 breaches) + 10008 (unit-05 locked v12, 299 words, B055 >=5 cards, B053a >=4).
+- How another lane applies it: before citing a unit as done/approved, check unit-NN/STANDARDS.md exists and names the locked transcript version it measured; stale version = re-measure before building.
+- Evidence: plans/context/units/unit-01/STANDARDS.md, unit-05/STANDARDS.md, BREACHES.md B001-B008 = 35 rows.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught; rows 10008/10018 | 22:50 |

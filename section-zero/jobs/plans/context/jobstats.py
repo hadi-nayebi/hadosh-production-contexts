@@ -117,6 +117,19 @@ for _bf in sorted(glob.glob(os.path.join(os.path.dirname(os.path.dirname(D.rstri
         _m=re.search(r'pass: AUDIT-\S+-(\d{4})\b',_l)
         if _m and int(_m.group(1))>=2050 and re.search(r'src[: ].*plans/context/'+_bn+r'\.md',_l): _sca.append(os.path.basename(_bf)+':'+str(_i))
 res['selfcite_audit_new']=len(_sca); res['selfcite_audit_new_ids']=_sca[:20]
+# REV-2243 RETURN: duplicate gap-key copies pasted after closure regrew counted gaps
+# (B051/B052/B054/B056 gaps 1/2/2/3 after TLDR-2234 claimed 0; same class L-219/L-394).
+# Count keyed gap lines whose key repeats in the same beat file with an OPEN marker.
+_dupgap=[]
+for _bf in sorted(glob.glob(os.path.join(os.path.dirname(os.path.dirname(D.rstrip('/'))),'context','B*.md'))):
+    _seen={}
+    for _i,_l in enumerate(open(_bf,errors='ignore'),1):
+        _m=re.match(r'- \*\*((?:gap|v2|classify)[^*]*)\*\*:',_l)
+        if _m and 'OPEN' in _l:
+            _k=_m.group(1)
+            if _k in _seen: _dupgap.append(os.path.basename(_bf)+':'+str(_i)+':'+_k)
+            else: _seen[_k]=_i
+res['dup_gap_copies']=len(_dupgap); res['dup_gap_copy_ids']=_dupgap[:20]
 # REV-1613 RETURN: stale-evidence in Unit1 consolidation recurred 4 runs (L-286/L-295/L-299/L-304 class):
 # evidence saying a check is "running" when its file already exists, or citing a superseded fresh_check.
 import glob as _glob
