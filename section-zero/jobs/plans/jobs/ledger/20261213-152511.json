@@ -1,0 +1,112 @@
+[
+ {
+  "job_id": "GAPCLOSE-B107-1513",
+  "author": "ravi",
+  "files": [
+   "context/B107.2.md",
+   "context/B107.3.md",
+   "context/B107.4.md",
+   "context/reports/GAPCLOSE-B107-1513.md",
+   "jobs/ctx/20174.md",
+   "jobs/ctx/20395.md",
+   "jobs/ctx/20435.md",
+   "jobs/ctx/20475.md"
+  ],
+  "lines_added": 91,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B107.2.md": [
+    3146,
+    3315
+   ],
+   "B107.3.md": [
+    2267,
+    2437
+   ],
+   "B107.4.md": [
+    2895,
+    3065
+   ],
+   "GAPCLOSE-B107-1513.md": [
+    0,
+    1884
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "close gap-voice+gap-staging-window B107.2-B107.4 (6/9), re-anchor gap-picture to rows 20395/20435/20475",
+  "enqueued_at": 1797193349.7193868
+ },
+ {
+  "job_id": "LEARN-1513",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/20515.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "learning 1513 lessons uptake HQ",
+  "enqueued_at": 1797193371.4379272
+ },
+ {
+  "job_id": "AUDIO-RUNTIME",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19680.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "deferred",
+  "what": "19680 deferred (Hadi 15:18) + validator runtime check -> warning",
+  "enqueued_at": 1797193399.9203503
+ },
+ {
+  "job_id": "SYNC-MERGE-1524",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11161.md",
+   "jobs/ctx/19153.md",
+   "jobs/ctx/3290.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1525",
+  "author": "ravi",
+  "files": [
+   "context/ghbudget.py",
+   "context/units/unit-04/REF.md",
+   "context/units/unit-05/v5work/render/p17.proj.json",
+   "context/units/unit-10/v2work/render/p19.proj.json",
+   "knowledge/BREACHES.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "REF.md": [
+    11568,
+    12390
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

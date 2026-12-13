@@ -73,13 +73,17 @@ def group(caller):
     return 'cli'
 
 
-def allow(caller):
-    """Reserve one call slot for this caller group, or refuse."""
+def allow(caller, pointer=False):
+    """Reserve one call slot for this caller group, or refuse.
+    pointer=True (mutable branch/ref/contents-by-branch, dash v129 2026-12-13):
+    exempt from the per-caller cap, still counts toward TOTAL — a pointer read
+    is the freshness check itself; serving it from cache hid live v97
+    20:14.9 behind the 14:46 root (4:52.8) at snapshot 15:14."""
     g = group(caller)
     with _locked():
         s = _load()
         mine = sum(1 for c in s['calls'] if c[1] == g)
-        if mine >= CAPS.get(g, 8) or len(s['calls']) >= TOTAL:
+        if (mine >= CAPS.get(g, 8) and not pointer) or len(s['calls']) >= TOTAL:
             json.dump(s, open(STATE, 'w'))
             return False, mine, len(s['calls'])
         s['calls'].append([time.time(), g])
@@ -108,11 +112,14 @@ def gated(raw, caller, ttl=None):
             rl.update(ts=time.time(), st=st, body=b); return st, b
         key = norm(path)
         hit = cache_get(key)
-        if hit and time.time() - hit[0] < ttl:
+        pointer = ('/branches/' in path or '/git/ref/' in path
+                   or ('/contents/' in path and 'ref=muse/' in path))
+        ttl_eff = min(ttl, 240) if pointer else ttl  # v129 mutable pointer
+        if hit and time.time() - hit[0] < ttl_eff:
             return hit[1], hit[2]
         if pusher_paused():
             return (hit[1], hit[2]) if hit else (304, {'message': 'GHBUDGET: quota floor, pusher paused; no call made, use local data'})
-        ok, mine, tot = allow(caller)
+        ok, mine, tot = allow(caller, pointer=pointer)
         if not ok:
             return (hit[1], hit[2]) if hit else (304, {'message': f'GHBUDGET: reader cap reached ({g} {mine}/{CAPS.get(g)}/h, all readers {tot}/{TOTAL}/h); no call made, use local plans/ or the pusher cache'})
         st, b = raw(method, path, body, *a, **k)
