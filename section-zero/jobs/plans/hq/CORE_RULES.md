@@ -41,5 +41,6 @@ Source: Hadi's orders 2026-12-11/12 (dates in ~/AGENTS.md), measured in plans/hq
 
 28. **R-286B PREFLIGHT** (r-286 follow-up, L-540). TRIGGER: lesson mint/cite, still/bake spec, CPS column. FIX counted: (a) census maxL+dups printed, cited-id heading grep before teaching, slug-qualify dup cites (L-539 x2, renumber decision owner ravi dl10:00); (b) still spec clock basis+rebase delta, stale time NOT (3268 500.176085 NOT 449.027295); (c) CPS cells ok/watch/mismatch-unmeasured sum to total, forced values never measured. Template s71.
 
+29. **R-289 PREFLIGHT** (Ravi r-289 09:43, L-536/L-540..L-543). TRIGGER: STD beat, lesson cite, claim, commit with ctx rows. FIX counted: (a) STD copy 14751/14791: 15-bullet TARGETS, CPS vs17/20 BREACH+hold secs, INDEX cites re-grepped, next B079.6/B080.1; (b) census maxL+dups, cites id+slug file truth (L-539 blocked-on-decider, L-541 owner-clock); (c) stale-claim gate >90m; (d) fm target_file every ctx row in commit set. Template s74.\n
 ## CHANGELOG
 - 2026-12-12 SWEEP-0135-B: removed: R11 'Report calls per cycle' = report-only step → deleted

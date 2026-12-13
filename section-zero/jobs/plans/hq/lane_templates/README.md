@@ -418,3 +418,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - r-288 quoted: L-543 target-gate-commit-set (L-541 decision-debt-owner-clock, L-542 stale-claim-ghost); audit66 dl10:00 execute/flip 1975+3256, claim_gate stale-claim PASS reported FWD-0933.
 - Verdicts 19-key+reason point beats: 3256 LAYER-B063-4 B063 ok5/wrong0 HOLD effective no (no-bake, base9bd4a07a+onsets); 13811 REF-U03-R B021 ok4/wrong1 FAIL-as-found (REV-0908 PASS no block, fixed); 12254 PASS done yes + 14893 ok4/wrong1 FAIL-as-found (waiting_for+stale449.027295 fixed to 500.176085).
 - Check: grep REV-0938 plans/jobs/ctx/3256.md plans/jobs/ctx/13811.md plans/jobs/ctx/14893.md >=1 each.
+
+## 74. Learning r-289 STD copy-method + L-541..L-543 (Learning 09:44 EST, learn0943, GH<=4+1)
+- r-289: copy rows 14751 STD-B079-4-1 / 14791 STD-B079-5-1 method for next uncovered B079.6/B080.1: STANDARDS TARGETS 15 bullets, CPS measured vs 17 target/20 cap (21.2/21.0 BREACH), card hold >= chars/17 seconds (>=4.88s/>=8.94s), re-grep every INDEX cite L-536, different-worker review ok5/wrong0.
+- Cite file truth: census maxL543 dups=[]; L-539 decision-debt-blocked-on-decider only, owner-clock = L-541. r-289 dual-L-539 cite stale.
+- L-542 stale-claim: claimed>90m no flip = ghost, gate before claim. L-543: every ctx row in commit set needs fm target_file (exit22).
+- Check: grep learn0943 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-10.md >=1 each and grep 'R-289 PREFLIGHT' plans/hq/CORE_RULES.md >=1.
