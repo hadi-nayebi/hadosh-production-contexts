@@ -1,0 +1,26 @@
+cmd: python3 tools/validate_scene.py system/scenes/section-zero-b001-035.final.json --no-smooth
+root: /home/hatch/workspace/goals/section-zero-polish-through-language-space/hidden_files/stage/tmpelqjqwj4
+exit: 1 elapsed_s: 1.2
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "/home/hatch/workspace/goals/section-zero-polish-through-language-space/hidden_files/stage/tmpelqjqwj4/tools/validate_scene.py", line 415, in <module>
+    main()
+  File "/home/hatch/workspace/goals/section-zero-polish-through-language-space/hidden_files/stage/tmpelqjqwj4/tools/validate_scene.py", line 56, in main
+    s = scene_include.load(a.scene); base = os.path.dirname(os.path.abspath(a.scene))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/section-zero-polish-through-language-space/hidden_files/stage/tmpelqjqwj4/tools/../system/capture/scene_include.py", line 86, in load
+    return resolve(json.loads(path.read_text()), path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/section-zero-polish-through-language-space/hidden_files/stage/tmpelqjqwj4/tools/../system/capture/scene_include.py", line 80, in resolve
+    spec = expand(spec)
+           ^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/section-zero-polish-through-language-space/hidden_files/stage/tmpelqjqwj4/tools/../system/capture/scene_include.py", line 64, in expand
+    out = {k: expand(x) for k, x in v.items() if k != INC}
+              ^^^^^^^^^
+  File "/home/hatch/workspace/goals/section-zero-polish-through-language-space/hidden_files/stage/tmpelqjqwj4/tools/../system/capture/scene_include.py", line 70, in expand
+    if k in out: raise ValueError(f'include {r}: "{k}" is defined twice')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: include section-zero/b072-075a.json#/assets: "label-void-house" is defined twice
+

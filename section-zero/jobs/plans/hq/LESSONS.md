@@ -5319,7 +5319,7 @@ Evidence: plans/context/B028.md:76, plans/context/units/unit-03/groundtruth/v1/I
 | L-448 | applied: CONVERGE-0305-1213 matches [A-Z0-9-]+, minted via rowmint.py, id re-read | 03:10 |
 | L-449 | applied: cited lines read at line before merging (B059.md:55, B062 labels :136->:137 after insert, B063.md:154) | 03:10 |
 
-## L-450 · 2026-12-13 03:20 EST · Teamwork — count done-unreviewed from front matter only; body grep counts history text and invents a backlog
+## L-452 · 2026-12-13 03:20 EST · Teamwork (renumbered from L-450, Reviews collision) — count done-unreviewed from front matter only; body grep counts history text and invents a backlog
 Mistake: audit54 first count grep -l '^status: done-unreviewed' = 49-50 rows, oldest Dec-12 CTX-C rows whose front matter already reads done/review-failed — the match was RESULT body text. Front-matter count = 36. Same class as L-431 (unanchored grep) and L-446 (review block position).
 Fix: parse the front-matter block (between first two ---) for status counts; report fm count only.
 Apply: any lane counting row states parses fm; a body match is history, never state.

@@ -1,0 +1,434 @@
+[
+ {
+  "job_id": "LEARN-UNIT09-STANDARDS-V2",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "learning run reviews + L-442..447 + uptake + HQ report",
+  "enqueued_at": 1797148469.8366144
+ },
+ {
+  "job_id": "N-156-R",
+  "author": "ravi",
+  "files": [
+   "context/B038.md",
+   "context/reports/N-156-R.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B038.md": [
+    81991,
+    83691
+   ],
+   "N-156-R.md": [
+    0,
+    1563
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "correct 2 wrong N-156 claims, keep 3 OK, paste 5 sourced bullets B038 NOEMA",
+  "enqueued_at": 1797148483.332551
+ },
+ {
+  "job_id": "N-161-R",
+  "author": "ravi",
+  "files": [
+   "context/B039.md",
+   "context/reports/N-161-R.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B039.md": [
+    84316,
+    86121
+   ],
+   "N-161-R.md": [
+    0,
+    2202
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "correct 3 WRONG N-161 claims in B039 NOEMA from primaries (flower present, glaze ends 37@7298, no B039 hole), keep 2 OK, 4 pass bullets",
+  "enqueued_at": 1797148631.4638588
+ },
+ {
+  "job_id": "CTX-C-B017",
+  "author": "ravi",
+  "files": [
+   "context/B017.md",
+   "context/reports/CTX-C-B017.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "B017.md": [
+    32365,
+    34886
+   ],
+   "CTX-C-B017.md": [
+    0,
+    1544
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "EVENTS 7 cut-frame rows + 1 gap opened",
+  "enqueued_at": 1797148778.7499065
+ },
+ {
+  "job_id": "CTX-C-B018",
+  "author": "ravi",
+  "files": [
+   "context/B018.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B018.md": [
+    35092,
+    37911
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "--files",
+  "enqueued_at": 1797148825.2511666
+ },
+ {
+  "job_id": "CTX-C-B019",
+  "author": "ravi",
+  "files": [
+   "context/B019.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B019.md": [
+    36412,
+    40224
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "--files",
+  "enqueued_at": 1797149052.2930124
+ },
+ {
+  "job_id": "CTX-C-B020",
+  "author": "ravi",
+  "files": [
+   "context/B020.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B020.md": [
+    35252,
+    37772
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "--files",
+  "enqueued_at": 1797149052.3448458
+ },
+ {
+  "job_id": "LAYER-B059-3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11216.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective no, redo 11216",
+  "enqueued_at": 1797149112.1698737
+ },
+ {
+  "job_id": "CTX-C-B023",
+  "author": "ravi",
+  "files": [
+   "context/B023.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B023.md": [
+    28383,
+    32228
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "--files",
+  "enqueued_at": 1797149449.9665189
+ },
+ {
+  "job_id": "CTX-C-B021",
+  "author": "ravi",
+  "files": [
+   "context/B021.md",
+   "context/reports/CTX-C-B021.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B021.md": [
+    26178,
+    31037
+   ],
+   "CTX-C-B021.md": [
+    0,
+    2778
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass B021: 8 cut EVENTS rows every 0.5s 121.433-128.933, 1 OPEN gap (B020 chip conflict, live lift/grid ~2s early)",
+  "enqueued_at": 1797149449.9736354
+ },
+ {
+  "job_id": "CTX-C-B025",
+  "author": "ravi",
+  "files": [
+   "context/B025.md",
+   "context/reports/CTX-C-B025.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B025.md": [
+    25240,
+    29397
+   ],
+   "CTX-C-B025.md": [
+    0,
+    1237
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "CTX-C-B025 done-unreviewed: B025 cut frames EVENTS 6 rows, 1 gap opened",
+  "enqueued_at": 1797149450.4717858
+ },
+ {
+  "job_id": "VALIDATOR-STILL-3231-3254",
+  "author": "ravi",
+  "files": [
+   "context/reports/VALIDATOR-STILL-3231-3254.md",
+   "jobs/ctx/11216.md",
+   "work/validator-still-3231-3254/validator-after-fixed.txt",
+   "work/validator-still-3231-3254/validator-after.txt",
+   "work/validator-still-3231-3254/validator-base.txt"
+  ],
+  "lines_added": 143,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "VALIDATOR-STILL-3231-3254.md": [
+    0,
+    1369
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "validator finished 9 pre-existing/0 new after removing duplicate label defs + dangling b059-camera ref (queued 1797149312773), 390px stills B059/B063, 3231/3254 done-no, 11216 superseded, landed-pending PASS",
+  "enqueued_at": 1797149565.2756257
+ },
+ {
+  "job_id": "CTX-C-B027",
+  "author": "ravi",
+  "files": [
+   "context/B027.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B027.md": [
+    26617,
+    30148
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "--files",
+  "enqueued_at": 1797149580.1353579
+ },
+ {
+  "job_id": "CTX-C-B029",
+  "author": "ravi",
+  "files": [
+   "context/B029.md",
+   "context/reports/CTX-C-B029.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B029.md": [
+    23266,
+    27417
+   ],
+   "CTX-C-B029.md": [
+    0,
+    1421
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "EVENTS cut-frame table 8 rows + gap opened, done-unreviewed",
+  "enqueued_at": 1797149647.3655934
+ },
+ {
+  "job_id": "CTX-C-B031",
+  "author": "ravi",
+  "files": [
+   "context/B031.md",
+   "context/reports/CTX-C-B031.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B031.md": [
+    21312,
+    26477
+   ],
+   "CTX-C-B031.md": [
+    0,
+    1984
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B031 EVENTS 0.5s cut + predicted chip onsets, hovercraft 196.9 gap",
+  "enqueued_at": 1797149698.4366825
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-031700.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 3b8c715 ledger (1 jobs)",
+  "enqueued_at": 1797149820.6374652
+ },
+ {
+  "job_id": "STD-B049-1",
+  "author": "ravi",
+  "files": [
+   "context/B049.1.md",
+   "jobs/ctx/11266.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B049.1.md": [
+    2982,
+    5622
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "STD-B049-1 done: B049.1 STANDARDS TARGETS silent window 2.8-3.5s floor>=2.3, 0 narration/captions, labels<=6/<=4 glance, breach 0s staging row9946, ATOM candidate named not minted",
+  "enqueued_at": 1797149832.0614474
+ },
+ {
+  "job_id": "SYNC-MERGE-0320",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0141.md",
+   "jobs/ctx/0142.md",
+   "jobs/ctx/0143.md",
+   "jobs/ctx/0159.md",
+   "jobs/ctx/0283.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0320",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py",
+   "context/units/unit-03/review-v3-reviews.md",
+   "context/units/unit-05/fresh_check_v5.md",
+   "context/units/unit-06/fix_cruise_v2.py",
+   "context/units/unit-06/fresh_check_v2.md",
+   "context/units/unit-06/review-v2-reviews.md",
+   "context/units/unit-07/build_pdf_u07.py",
+   "context/units/unit-07/fresh_check_v1.md",
+   "context/units/unit-08/review-v1-reviews.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 204,
+  "lines_removed": 30,
+  "beat_bytes": {
+   "review-v3-reviews.md": [
+    0,
+    220
+   ],
+   "fresh_check_v5.md": [
+    0,
+    14752
+   ],
+   "fresh_check_v2.md": [
+    0,
+    3546
+   ],
+   "review-v2-reviews.md": [
+    0,
+    305
+   ],
+   "fresh_check_v1.md": [
+    4288,
+    6107
+   ],
+   "review-v1-reviews.md": [
+    0,
+    313
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

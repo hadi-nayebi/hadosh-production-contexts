@@ -171,7 +171,9 @@ for _u,(_v,_df) in sorted(_desc_by_unit.items()):
         _np=len(json.load(open(_df)).get('panels',[]))
         _pd=os.path.join(os.path.dirname(_df),'panels_v%d'%_v)
         import hashlib as _hl
-        _ni=len({_hl.md5(open(_f,'rb').read()).hexdigest() for _f in glob.glob(os.path.join(_pd,'*.jpg'))+glob.glob(os.path.join(_pd,'*.png'))})  # REV-0113: distinct images, dup copies (unit-06 p14=p15) do not count
+        _ld=os.path.join(os.path.dirname(_df),'out','lettered_v%d'%_v)
+        _src=_ld if os.path.isdir(_ld) and glob.glob(os.path.join(_ld,'*.jpg')) else _pd  # REV-0313: held raw frame (unit-06 p14=p15, balloons differ) is not a dup panel; lettered distinct decides
+        _ni=len({_hl.md5(open(_f,'rb').read()).hexdigest() for _f in glob.glob(os.path.join(_src,'*.jpg'))+glob.glob(os.path.join(_src,'*.png'))})  # REV-0113: distinct images, dup copies do not count
         if os.path.isdir(_pd) and _ni<_np: _panelgap.append(_u+':images'+str(_ni)+'/panels'+str(_np))
     except Exception as _e: _panelgap.append(_u+':error:'+str(_e)[:40])
 res['unit_panel_image_gap']=len(_panelgap); res['unit_panel_image_gap_ids']=_panelgap[:20]
@@ -186,6 +188,17 @@ for _u,(_v,_df) in sorted(_desc_by_unit.items()):
 res['unit_version_field_stale']=len(_vstale); res['unit_version_field_stale_ids']=_vstale[:20]
 _stalev=[j.get('id') for j in jobs if j.get('status')=='done-unreviewed' and isinstance(j.get('review'),dict) and j['review'].get('effective')=='no']
 res['stale_verdict_rows']=len(_stalev); res['stale_verdict_ids']=_stalev[:20]
+# REV-0313 RETURN: maturity:checked on pass lines of a done-unreviewed row = pre-checked self-verdict (B017/B019 5/5, B018 3/4, nth since L-233)
+_unrev={j.get('id') for j in jobs if j.get('status')=='done-unreviewed'}
+_pre=[]
+for _bf in glob.glob(os.path.join(os.path.dirname(__file__),'B*.md')):
+    try:
+        for _ln in open(_bf,errors='ignore'):
+            if 'maturity: checked' in _ln:
+                _m=re.search(r'pass:\s*(\S+)',_ln)
+                if _m and _m.group(1) in _unrev: _pre.append(_m.group(1))
+    except Exception: pass
+res['prechecked_unreviewed']=len(set(_pre)); res['prechecked_unreviewed_ids']=sorted(set(_pre))[:20]
 res['effective'] = sum(1 for r in rev if r['effective'] == 'yes')
 res['wrong'] = sum(num(r.get('wrong') or r.get('verified_wrong')) for r in rev)
 res['checked'] = res['wrong'] + sum(num(r.get('ok') or r.get('verified_ok')) for r in rev)

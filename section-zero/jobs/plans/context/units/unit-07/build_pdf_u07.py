@@ -184,7 +184,7 @@ for k, (title, ns, big) in enumerate(CPAGES):
         t = f"{n} · {p['beat']} · {p['frame_t']:.1f} s" + (' · audio owed' if p.get('audio_owed') else '') + (' · NEW VISUAL (not yet in film)' if p['status'] == 'new visual' else ' · skeleton' if p['status'] == 'skeleton' else '')
         tw = dd.textlength(t, font=f); th = f.size + 16
         S0 = occupancy(GT(p), w, h, free_below=p.get('free_below'))
-        cands = [(10, h - th - 10), (w - tw - 34, h - th - 10), (10, 10), (w - tw - 34, 10)]
+        cands = [(10, h - th - 10), (w - tw - 34, h - th - 10), (10, 10), (w - tw - 34, 10)] + [(xx, yy) for yy in (h - th - 10, 10) for xx in range(10, int(w - tw - 34), 40)]   # PDF v1 fix: slide along top/bottom rows so the tag never covers a picture label
         def cost(c):
             x0, y0 = int(c[0]), int(c[1]); x1, y1 = int(x0 + tw + 24), int(y0 + th)
             hit = any(Lt.overlap((x0, y0, x1, y1), tuple(v * sc for v in b)) for b in bx)
@@ -194,7 +194,10 @@ for k, (title, ns, big) in enumerate(CPAGES):
         dd.text((cx + 12, cy + 6), t, font=f, fill=RED if ('owed' in t or 'skeleton' in t or 'NEW VISUAL' in t) else INK)
         LOG.append(f'collage P{n} {w}x{h} tag at {cx},{cy} cost {cost((cx, cy))}')
         pg.paste(im, (x, y)); d.rectangle([x, y, x + w, y + h], outline=INK, width=6)
-        d.text((x + 4, y + h + 8), f"P{n} · {p['beat']} · {sp(p)}" + STAT.get(p['status'], '') + (' · AUDIO OWED (row 10628)' if p.get('audio_owed') else ''), font=fnt(28), fill=RED if (p.get('audio_owed') or p['status'] in ('new visual', 'skeleton')) else GREY)
+        cap = f"P{n} · {p['beat']} · {p['t0']:.1f}–{p['t1']:.1f} s (proposed) · " + {'built': 'film frame', 'new visual': 'NEW VISUAL (not yet in film)'}.get(p['status'], p['status']) + (' · audio owed' if p.get('audio_owed') else '')
+        f28 = fnt(28); cut = False
+        while d.textlength(cap + ('…' if cut else ''), font=f28) > w - 8: cap = cap[:-1]; cut = True   # PDF v1 fix: caption fits its own panel width
+        d.text((x + 4, y + h + 8), cap + ('…' if cut else ''), font=f28, fill=RED if (p.get('audio_owed') or p['status'] in ('new visual', 'skeleton')) else GREY)
     pages.append(pg)
 if not tl_done:
     pg, d = newp(); header(d, 'timeline'); draw_timeline(d, 300); pages.append(pg)

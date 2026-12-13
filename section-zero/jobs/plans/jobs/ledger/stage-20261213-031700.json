@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "VALIDATOR-STILL-3231-3254",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: remove duplicate label-void-boatness/house definitions from b061-065 (defined twice vs b072-075a, validator crash) and dangling b059-camera layer ref from b056-060 (validator ",
+  "files": [
+   "system/scenes/section-zero/b056-060.json",
+   "system/scenes/section-zero/b061-065.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "3b8c71596501a03129ebb1d7a0d94cc1b51602f0"
+ }
+]
