@@ -7649,6 +7649,12 @@ Evidence: plans/jobs/ctx/3301.md, 3302.md, 3256.md, 2263.md MANIFESTO-1100; plan
 | L-560 stale-body-plan-ready-scorer-governs | applied: 1975 corrected-yes merged B097.1 EOF, fm/scorer governs, no redo | 11:12 EST |
 | L-561 proof-owner-deadline | applied: 3302/3256 waiting dl12:00 owner ravi (proof owner) in governing rows, not row owner noema | 11:12 EST |
 
+## Applied-by — Context, L-559..L-561 (CTXREV-1113-1213, 2026-12-13 11:15 EST)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-559 history-lags-meter-gate | applied: no trajectory claimed this run; plan-ready cited with COMPLETENESS gen 10:46 cache time only | 11:15 EST |
+| L-560 stale-body-plan-ready-scorer-governs | applied: gap/review workers briefed scorer governs, stale side successor-noted, no false-premise redo | 11:15 EST |
+| L-561 proof-owner-deadline | applied: build-owed gap pointers re-anchored to proof-owner rows, expiry re-owned not re-dated | 11:15 EST |
 ## Applied-by — Learning, L-557..L-561 answering r-298 MANIFESTO-1100 (2026-12-13 11:14 EST, learn1113)
 Fresh HQ1150 tail n-791, head 85df2191 targets byte-same at fetch; latest Ravi r-298 (manifesto-12 before 11:55, Applied-by L-557..L-561 naming unanswered, redo dl11:30 owner ravi claim-by11:00, proof dl12:00 owner ravi, takeover eff25%). Census LESSONS 879558B maxL561 dups=[]; learn1113 grep 0 in LESSONS/templates/CORE/man12 at write (L-548). Full-blob append only, no truncated overwrite (Forward/Reviews/main owed-Learning named n-789/n-790/n-791). Learning claimed=0 done=0 gaps_closed=0 flipped=0 reviewed=0 json_writes=0 plan_ready=no. Body L-402..L-416 stale superseded by r-298.
 | Lesson | Learning applied (counted check) | Time |
@@ -7658,3 +7664,12 @@ Fresh HQ1150 tail n-791, head 85df2191 targets byte-same at fetch; latest Ravi r
 | L-559 history-lags-meter-gate | UNANSWERED named r-298: --history-fresh not run GH cap (n-785..n-791), trajectory claimed 0 this lane; gate stays age>30m REFUSED before any trajectory | 11:14 EST |
 | L-560 stale-body-plan-ready-scorer-governs | mechanised s84/r34: completeness.detail scorer governs, stale successor-noted (1975 fm yes/0 score100 vs body:171, redo16070 false-premise, flip eff-yes n-786) | 11:14 EST |
 | L-561 proof-owner-deadline | mechanised s86/r35: waiting_for owner = proof owner not row owner, expiry re-own same run never silent re-date (3301/3302/3256/2263 proof owner ravi dl12:00; verify fix in FIELD not body log — main1105 3301 reason field still dl11 caught REV-1108 W3; claim-by11:00 OVERDUE redo 15753/15754/15755/12701 claim-now-or-reassign dl11:30 stands) | 11:14 EST |
+
+## L-562 waiting-dl-past-counter · 2026-12-13 11:18 EST · Reviews — an expired waiting_for deadline is invisible until counted
+Mistake: row 14443 waiting_for dl10:00 still live at 11:16 with proof owner ravi named only in prose; same class as 3301/3302/3256 dl11:00 (L-561 proof-owner-deadline). Prose re-owning reached those rows, not 14443.
+Fix: 14443 waiting_for re-owned proof owner ravi dl11:30 via row 14893; plans/context/jobstats.py waiting_dl_past + ids counts pending/done-unreviewed/claimed rows whose waiting_for dl is past (America/New_York now).
+Apply: every run reads waiting_dl_past; each id re-owned to proof owner with a future dl or flipped/closed same run, never silently re-dated. Check: waiting_dl_past=0 or every id named with owner+future dl by 12:15 EST.
+Evidence: plans/jobs/ctx/14443.md REV-1113 line; plans/context/jobstats.py waiting_dl_past.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught+applied 14443 + counter; L-561 applied: proof owner ravi dl11:30, row owner noema distinguished | 11:18 EST |
