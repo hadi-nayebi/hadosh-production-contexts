@@ -1,0 +1,125 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U01-24",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7207.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797126531.4687128
+ },
+ {
+  "job_id": "UPDF-MATCH-U04",
+  "author": "ravi",
+  "files": [
+   "context/B031.md",
+   "context/B033.md",
+   "context/B034.md",
+   "context/B035.md",
+   "jobs/ctx/8484.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B031.md": [
+    17327,
+    17326
+   ],
+   "B033.md": [
+    21851,
+    21850
+   ],
+   "B034.md": [
+    27154,
+    27153
+   ],
+   "B035.md": [
+    22450,
+    23075
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "waiting-boundary",
+  "what": "Unit 4 boundary confirmed by Hadi; transcript v1 proposed; UNITS.md + unit-04.json updated",
+  "enqueued_at": 1797126565.3335383
+ },
+ {
+  "job_id": "SYNC-MERGE-2050",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3207.md",
+   "jobs/ctx/3505.md",
+   "jobs/ctx/3511.md",
+   "jobs/ctx/3589.md",
+   "jobs/ctx/3595.md",
+   "jobs/ctx/6136.md",
+   "jobs/ctx/6197.md",
+   "jobs/ctx/7170.md",
+   "jobs/ctx/7174.md",
+   "jobs/ctx/7178.md",
+   "jobs/ctx/8774.md",
+   "jobs/ctx/8870.md",
+   "jobs/ctx/9166.md",
+   "jobs/ctx/9200.md",
+   "jobs/ctx/9261.md",
+   "jobs/ctx/9312.md",
+   "jobs/ctx/9315.md",
+   "jobs/ctx/9361.md"
+  ],
+  "lines_added": 251,
+  "lines_removed": 30,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 18 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2050",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/UNITS.md",
+   "context/claim_gate.py",
+   "context/transcript_check.py",
+   "context/units/unit-02/asr_u02.py",
+   "context/units/unit-02/make_desc_v2.py",
+   "context/units/unit-03/desc_check_v1.md",
+   "context/units/unit-03/desc_v1.json",
+   "context/units/unit-03/groundtruth/words.json",
+   "context/units/unit-03/make_desc_v1.py",
+   "context/units/unit-04/TRANSCRIPT_v1.md",
+   "context/units/unit-04/unit-04.json",
+   "context/units/unit-04/unit-04.prev-21unit-map.json",
+   "stage_inbox/_landed/LAYER-B055-3.json"
+  ],
+  "lines_added": 1201,
+  "lines_removed": 102,
+  "beat_bytes": {
+   "UNITS.md": [
+    11371,
+    11410
+   ],
+   "desc_check_v1.md": [
+    0,
+    7861
+   ],
+   "TRANSCRIPT_v1.md": [
+    0,
+    2342
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 15 drifted text files"
+ }
+]

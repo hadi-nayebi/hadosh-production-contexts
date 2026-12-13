@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-12 20:38 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 20:36 EST.
+Updated 2026-12-12 20:43 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 20:36 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **125** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **5563** files — done 2896 · to review 19 · claimed 1 · pending 773 · deferred 1133 · blocked 8 · blocked-asset 2 · blocked-design 1 · done-skip 1 · duplicate 100 · ineffective 1 · machine-checked 16 · needs-target 13 · no-change 1 · pending-redo 1 · redo 3 · review-failed 82 · reviewed-effective 11 · reviewed-ineffective 9 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 205 · waiting-boundary 18 · waiting-context 229 · waiting-hadi 29 · withdrawn 10
+- Jobs: **5569** files — done 2901 · to review 21 · claimed 3 · pending 772 · deferred 1133 · blocked 8 · blocked-asset 2 · blocked-design 1 · done-skip 1 · duplicate 100 · ineffective 1 · machine-checked 16 · needs-target 13 · no-change 1 · pending-redo 1 · redo 3 · review-failed 82 · reviewed-effective 11 · reviewed-ineffective 9 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 205 · waiting-boundary 18 · waiting-context 227 · waiting-hadi 29 · withdrawn 10
 - Ready to plan: **113 / 125** beats · average completeness 92.5%
 - Noema findings folded in: 122 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -85,7 +85,7 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
-| 1 | Opening | B001–B008 | 8/8 | 90 | 8 | 0 | UPDF-APPLY-U01-1 (20:30) |
+| 1 | Opening | B001–B008 | 8/8 | 90 | 8 | 0 | UPDF-APPLY-U01-4 (20:40) |
 | 2 | 1D | B009–B020 | 12/12 | 84 | 11 | 1 | TLDR-2027 (20:40) |
 | 3 | 2D | B021–B035 | 15/15 | 64 | 5 | 58 | GAPCLOSE-2014 (20:21) |
 | 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | LAYER-B047-2 (15:37) |
@@ -132,6 +132,7 @@ Last 20 commits on sz-jobs (cached 2026-12-12 20:36 EST):
 
 Recently finished locally:
 
+- 20:40 UPDF-APPLY-U01-4 (B007, done-unreviewed)
 - 20:30 UPDF-APPLY-U01-1 (B001-B003, done)
 - 20:23 LAYER-B102-1 (B102, done-unreviewed)
 - 20:23 LAYER-B094b-1 (B094b, done-unreviewed)
@@ -141,7 +142,6 @@ Recently finished locally:
 - 18:44 LAYER-B095-1 (B095, done)
 - 18:26 LAYER-B067-4 (B067, done)
 - 18:11 LAYER-B088-1 (B088, done)
-- 18:04 LAYER-B059-4 (B059, done)
 
 ## Cross-project
 

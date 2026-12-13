@@ -1,0 +1,30 @@
+{
+  "unit_id": "unit-04",
+  "title": "More vessels, the photo, and the speed problem",
+  "beats": [
+    "B031",
+    "B032",
+    "B033",
+    "B034",
+    "B035"
+  ],
+  "beat_count": 5,
+  "boundary": {
+    "starts": "B031 tilted 2D tray holds (glaze/spatial.py: B034 plan view held)",
+    "ends": "B035 B035 the only camera move of the stretch: slide fails, speed needs a perpendicular",
+    "excludes": "B030 and earlier = unit-03; B036 onward = unit-05"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "193.7–238.0",
+  "talking_point": "more words; opposite arrows yet both boats; first photo (shutter B033); houseboat vs speedboat",
+  "arc": "ARC-3→4",
+  "sources": "B033.md (glaze/spatial.py:9, shutter); B035.md handoff; final_script B031-B035",
+  "hold_beats": [
+    "B035"
+  ],
+  "low_hadi_words": false,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0
+}

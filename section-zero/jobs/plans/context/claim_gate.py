@@ -83,11 +83,28 @@ def gate_status_log(log_text):
     cycles 19:45/20:12 wrote 'STATUS: resumed...' prose). Refuse unless the newest
     dispatcher cycle line is followed by 'STATUS slots=<n> busy=<n> at=<HH:MM>'."""
     lines=[l for l in (log_text or '').splitlines() if l.strip()]
-    cyc=[i for i,l in enumerate(lines) if re.match(r'^\d\d:\d\d dispatcher',l)]
+    cyc=[i for i,l in enumerate(lines) if re.match(r'^-? ?\d\d:\d\d (dispatcher|watchdog[^|]*dispatcher)',l)]
     if not cyc: return ["status-log: no dispatcher cycle line"]
     tail=lines[cyc[-1]:]
     if any(re.search(r'\bSTATUS slots=\d+ busy=\d+ at=\d\d:\d\d\b',l) for l in tail): return []
     return [f"status-log REFUSED: newest cycle '{tail[0][:40]}' has no STATUS slots=/busy=/at= line after it"]
+
+def gate_landed_pending(plans=None):
+    """Audit41/L-361 repeat: 3206 landed 19:53 left pending (audit40 flip), 3207
+    landed 20:44 left done-unreviewed. A _landed entry whose shared row is not
+    status done is a dead handoff; refuse until flipped with a verdict."""
+    import os, json, glob
+    plans = plans or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    errs=[]
+    for f in sorted(glob.glob(os.path.join(plans,'stage_inbox','_landed','*.json'))):
+        try: e=json.load(open(f))
+        except Exception: continue
+        row=e.get('row'); jf=os.path.join(plans,'jobs','ctx',f'{row}.md')
+        if not os.path.exists(jf): errs.append(f"landed-pending REFUSED: {e.get('job')} row {row} has no job file"); continue
+        m=re.search(r'^status:\s*(\S+)',open(jf,errors='ignore').read(2000),re.M)
+        st=m.group(1) if m else '?'
+        if st!='done': errs.append(f"landed-pending REFUSED: {e.get('job')} row {row} _landed {e.get('entry_hash')} but status={st} (flip done with verdict same run, L-361)")
+    return errs
 
 if __name__=="__main__":
     # n-469 regression: gh7/5 + remint 6974-6978 over existing must FAIL
@@ -103,6 +120,8 @@ if __name__=="__main__":
     print("id f-string:", "FAIL as required" if not id_ok('f"GAPCLOSE-B051-1400"') else "PASS BUG",
           "| id clean:", "PASS" if id_ok("GAPCLOSE-B051-1400") else "FAIL")
     import os
+    if len(sys.argv)>1 and sys.argv[1]=="--landed-pending":
+        ee=gate_landed_pending(); print("landed-pending gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--status-log":
         ee=gate_status_log(open(sys.argv[2]).read()); print("status-log gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--mint":
@@ -118,10 +137,10 @@ if __name__=="__main__":
         cl=[int(x) for x in sys.argv[2].split(",") if x.strip()] if len(sys.argv)>2 else []
         jw=int(sys.argv[3]) if len(sys.argv)>3 else 0
         ee=gate_json_slot(nm,cl,jw); print("json-slot gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
-    nm_bad="RESERVED SLOT (row 1...)\n| # | row |\n|---|\n| 1 | 3206 | LAYER-B055-2 | B055 |\n| 2 | 7107 | GAPCLOSE-X | B052 |"
+    nm_bad="RESERVED SLOT (row 1...)\n| # | row |\n|---|\n| 1 | 9998 | LAYER-B055-2 | B055 |\n| 2 | 7107 | GAPCLOSE-X | B052 |"
     e5=gate_json_slot(nm_bad,[7107,7108,7109,7110],0)  # planted: n-489 shape, context rows only, no JSON claim
     print("json-slot planted:", "FAIL as required" if e5 else "PASS BUG", e5)
-    e6=gate_json_slot(nm_bad,[3206,7107],0)
+    e6=gate_json_slot(nm_bad,[9998,7107],0)
     print("json-slot claimed:", "PASS" if not e6 else f"FAIL {e6}")
     import tempfile, json as _j
     with tempfile.TemporaryDirectory() as tdir:
@@ -139,4 +158,8 @@ if __name__=="__main__":
     print("status-log planted prose:", "FAIL as required" if e11 else "PASS BUG", e11)
     e12=gate_status_log("20:12 dispatcher E | busy 4\nSTATUS slots=4 busy=4 at=20:12\n")
     print("status-log good:", "PASS" if not e12 else f"FAIL {e12}")
-    sys.exit(0 if e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)
+    e13=gate_status_log("- 20:43 watchdog-replacement dispatcher | busy 4\n")
+    print("status-log watchdog planted:", "FAIL as required" if e13 else "PASS BUG", e13)
+    e14=gate_status_log("- 20:43 watchdog-replacement dispatcher | busy 4\nSTATUS slots=4 busy=4 at=20:43\n")
+    print("status-log watchdog good:", "PASS" if not e14 else f"FAIL {e14}")
+    sys.exit(0 if e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)

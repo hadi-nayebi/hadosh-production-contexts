@@ -31,12 +31,13 @@ def sentences(text):
 
 
 def load_transcript(unit):
-    files = sorted(glob.glob(os.path.join(unit, "TRANSCRIPT_v*.md")))
+    locked = os.path.join(unit, "TRANSCRIPT_LOCKED.md")
+    files = [locked] if os.path.exists(locked) else sorted(glob.glob(os.path.join(unit, "TRANSCRIPT_v*.md")))
     if not files:
         return None, {}
     per_beat = {}
     for line in open(files[-1]):
-        m = re.match(r"^(B\d{3})(?:s\d)?\s{2,}(.+)$", line.strip())
+        m = re.match(r"^(B\d{3}[a-z]?)(?:s\d)?\s{2,}(.+)$", line.strip())
         if m:
             per_beat.setdefault(m.group(1), []).extend(sentences(m.group(2)))
     return files[-1], per_beat
