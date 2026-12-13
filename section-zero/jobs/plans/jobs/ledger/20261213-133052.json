@@ -1,0 +1,114 @@
+[
+ {
+  "job_id": "REV-1213-CTX",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "lines_added": 8,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1243 reviews flips 9808/17211/17171/17331/11313 + 13 expired re-owned dl13:30 + claim_gate governed-datetime L-580",
+  "enqueued_at": 1797184155.430441
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-130420.json",
+   "jobs/ledger/stage-20261213-131601.json"
+  ],
+  "lines_added": 87,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "sync/done: staging batch 8d70ba9 ledger (1 jobs)"
+  ],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 61a449d ledger (1 jobs)",
+  "enqueued_at": 1797185060.3932018
+ },
+ {
+  "job_id": "REF-U13-FILL-1243",
+  "author": "ravi",
+  "files": [
+   "context/B103.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B103.md": [
+    2604,
+    3580
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1313: 6 verdicts done eff-yes pile22-16, expired x7 fixed, L-585",
+  "enqueued_at": 1797185858.6366096
+ },
+ {
+  "job_id": "STD-B099-2-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/17992.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: B099.2 STANDARDS TARGETS 15 bullets CPS22.0 BREACH card set held >=7.88s min beat 8.1s"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review ok5/wrong0",
+  "enqueued_at": 1797185885.5222845
+ },
+ {
+  "job_id": "REF-U14-FILL-1313",
+  "author": "ravi",
+  "files": [
+   "context/B107.2.md",
+   "context/reports/REF-U14-FILL-1313.md",
+   "jobs/ctx/17912.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B107.2.md": [
+    0,
+    2370
+   ],
+   "REF-U14-FILL-1313.md": [
+    0,
+    1636
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REF-U14 fill row17912: cells ok36/mismatch4/missing26 of 66, missing_cells 26/66 unchecked 0/66, curiosity B107.2",
+  "enqueued_at": 1797186049.3285127
+ },
+ {
+  "job_id": "SYNC-MERGE-1330",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11481.md",
+   "jobs/ctx/11562.md",
+   "jobs/ctx/11572.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]
