@@ -5,7 +5,8 @@
   "TX-U08-LOCK row 11021: fork/rejoin retimed +53.096002 s with everything after locked Unit 8 span.",
   "TX-U09-LOCK row 11236: fork/rejoin +28.773621 s with the Unit 9 insert.",
   "TX-U10-LOCK row 11762: fork/rejoin +10.147478 s with the Unit 10 retime.",
-  "TX-U11-LOCK row 11822: fork/rejoin +52.780918 s with the Unit 11 retime."
+  "TX-U11-LOCK row 11822: fork/rejoin +52.780918 s with the Unit 11 retime.",
+  "TX-U12-LOCK row 12810: fork/rejoin +84.56748 s with the Unit 12 retime."
  ],
  "variants": {
   "alt-b105": {
@@ -13,8 +14,8 @@
    "job": "ALT-ADD-B105",
    "fork_beat": "B105",
    "rejoin_beat": "B106",
-   "fork": 957.05817,
-   "rejoin": 961.758233,
+   "fork": 1041.62565,
+   "rejoin": 1046.325713,
    "default": "a",
    "decided": null,
    "options": [
