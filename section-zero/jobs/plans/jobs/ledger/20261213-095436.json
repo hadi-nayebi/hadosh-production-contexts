@@ -1,0 +1,376 @@
+[
+ {
+  "job_id": "CONVERGE-0935-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/14933.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0943 review yes,corrected target 3 beat files",
+  "enqueued_at": 1797173533.3023322
+ },
+ {
+  "job_id": "CTXREV-0913-1213",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "hq/LESSONS.md",
+   "jobs/ctx/14711.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: REV-0943 review yes,corrected stale updated stamp"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0943 exit23 body-review gate + L-545",
+  "enqueued_at": 1797173536.6958864
+ },
+ {
+  "job_id": "REF-U13-BUILD-0943",
+  "author": "ravi",
+  "files": [
+   "context/B103.5.md",
+   "context/reports/REF-U13-BUILD-0943.md",
+   "context/units/unit-13/REF.md",
+   "jobs/ctx/15068.md"
+  ],
+  "lines_added": 78,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B103.5.md": [
+    1358,
+    2112
+   ],
+   "REF-U13-BUILD-0943.md": [
+    0,
+    1393
+   ],
+   "REF.md": [
+    0,
+    11383
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REF-U13 built: rows=17 words=310 ok=0 missing=17 mismatch=0 cells=36/136 fixed=0 gaps=0 json=0; PROPOSED curiosity B103.5",
+  "enqueued_at": 1797173540.5807807
+ },
+ {
+  "job_id": "REV-0913-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/14758.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0943 review yes 3done 2no-stands",
+  "enqueued_at": 1797173541.187198
+ },
+ {
+  "job_id": "STD-B082-5-1",
+  "author": "ravi",
+  "files": [
+   "context/B082.5.md",
+   "jobs/ctx/15289.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "B082.5.md": [
+    7319,
+    8554
+   ]
+  },
+  "steps": [
+   "?/done: done STD-B082-5-1 B082.5 standards"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review STD-B082-5-1",
+  "enqueued_at": 1797173570.8031874
+ },
+ {
+  "job_id": "STD-B082-6-1",
+  "author": "ravi",
+  "files": [
+   "context/B082.6.md",
+   "jobs/ctx/15329.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B082.6.md": [
+    14381,
+    8006
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "done STD-B082-6-1 B082.6 standards",
+  "enqueued_at": 1797173585.205163
+ },
+ {
+  "job_id": "GAP-0943",
+  "author": "ravi",
+  "files": [
+   "context/B059.1.md",
+   "context/B068.1.md",
+   "context/B087.1.md",
+   "context/reports/GAP-0943.md",
+   "jobs/ctx/15021.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B059.1.md": [
+    20285,
+    20943
+   ],
+   "B068.1.md": [
+    13711,
+    14675
+   ],
+   "B087.1.md": [
+    4342,
+    5360
+   ],
+   "GAP-0943.md": [
+    0,
+    1143
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "re-anchor 7 build-owed gaps B059.1/B068.1/B087.1 to live owner rows; closed 0, none fake-closed",
+  "enqueued_at": 1797173603.6772363
+ },
+ {
+  "job_id": "PIPE-ASSET-SKEL-0948",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "jobs/ctx/15202.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B001.md": [
+    43881,
+    43881
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "review/terminal: sz-dash-refresh 09:49",
+  "enqueued_at": 1797173633.9793987
+ },
+ {
+  "job_id": "NOEMA-EFFECT-0948",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "jobs/ctx/15249.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "review/terminal: sz-dash-refresh 09:49",
+  "enqueued_at": 1797173638.116697
+ },
+ {
+  "job_id": "REV-0943",
+  "author": "ravi",
+  "files": [
+   "context/reports/REV-0943.md",
+   "jobs/ctx/13138.md",
+   "jobs/ctx/15068.md",
+   "jobs/ctx/15155.md",
+   "jobs/ctx/1975.md",
+   "jobs/ctx/3277.md",
+   "jobs/ctx/9221.md"
+  ],
+  "lines_added": 78,
+  "lines_removed": 23,
+  "beat_bytes": {
+   "REV-0943.md": [
+    0,
+    1717
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 5 rows yes2 no3 (13138,15068 yes; 1975,3277,9221 no held L-488 redos exist)",
+  "enqueued_at": 1797173645.9238305
+ },
+ {
+  "job_id": "TLDR-0947",
+  "author": "ravi",
+  "files": [
+   "context/B059.1.md",
+   "context/B091.5.md",
+   "context/B101.1.md",
+   "jobs/ctx/14973.md",
+   "jobs/ctx/14974.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B091.5.md": [
+    3508,
+    3865
+   ],
+   "B101.1.md": [
+    7446,
+    8275
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B101.1 dup gaps x3, B091.5 re-anchor to 15108, B059.1 converge fix, 11742 claim_path, 14973 duplicate",
+  "enqueued_at": 1797173650.8939064
+ },
+ {
+  "job_id": "SYNC-MERGE-0954",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10628.md",
+   "jobs/ctx/3301.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0954",
+  "author": "ravi",
+  "files": [
+   "context/B088.md",
+   "context/B089.md",
+   "context/B090.md",
+   "context/B091.md",
+   "context/B092a.md",
+   "context/B092b.md",
+   "context/B093.md",
+   "context/B094a.md",
+   "context/B094b.md",
+   "context/B094c.md",
+   "context/B094d.md",
+   "context/B094e.md",
+   "context/B094f.md",
+   "context/B094g.md",
+   "context/B094h.md",
+   "context/B094i.md",
+   "context/B094j.md",
+   "context/consolidation_check.py",
+   "context/units/unit-12/consolidation_v2.json",
+   "context/units/unit-14/PROMPTS.md",
+   "context/units/unit-14/consolidation_v2.json",
+   "context/units/unit-14/v2work/scene_u14_tray_v2.py"
+  ],
+  "lines_added": 264,
+  "lines_removed": 36,
+  "beat_bytes": {
+   "B088.md": [
+    129933,
+    129934
+   ],
+   "B089.md": [
+    161591,
+    161592
+   ],
+   "B090.md": [
+    4039,
+    4039
+   ],
+   "B091.md": [
+    3707,
+    3707
+   ],
+   "B092a.md": [
+    191,
+    282
+   ],
+   "B092b.md": [
+    191,
+    282
+   ],
+   "B093.md": [
+    130278,
+    130279
+   ],
+   "B094a.md": [
+    191,
+    282
+   ],
+   "B094b.md": [
+    191,
+    282
+   ],
+   "B094c.md": [
+    191,
+    282
+   ],
+   "B094d.md": [
+    191,
+    282
+   ],
+   "B094e.md": [
+    191,
+    282
+   ],
+   "B094f.md": [
+    191,
+    282
+   ],
+   "B094g.md": [
+    191,
+    282
+   ],
+   "B094h.md": [
+    191,
+    282
+   ],
+   "B094i.md": [
+    191,
+    282
+   ],
+   "B094j.md": [
+    194,
+    284
+   ],
+   "PROMPTS.md": [
+    14310,
+    14533
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 22 drifted text files"
+ }
+]

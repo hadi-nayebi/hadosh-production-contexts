@@ -6,8 +6,8 @@ import bpy, sys, math, json
 from mathutils import Vector
 a = sys.argv[sys.argv.index('--') + 1:]; out = a[0]; spec = json.load(open(a[1])); PX = 256.0; RES = 2048; rad = spec['rad']
 bpy.ops.wm.read_factory_settings(use_empty=True)
-sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.samples = 128; sc.cycles.device = 'CPU'
-sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
+sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.samples = 192; sc.cycles.device = 'CPU'; sc.cycles.use_auto_tile = True; sc.cycles.tile_size = 256
+sc.cycles.use_denoising = False   # 09:52: 2048² + OIDN was SIGKILLed (rc 137, OOM at 1.9 GB free); 192 samples + 256 tiles instead
 sc.render.resolution_x = sc.render.resolution_y = RES; sc.render.film_transparent = True; sc.view_settings.view_transform = 'Standard'
 sc.render.image_settings.color_mode = 'RGBA'
 def mat(rgb, st):

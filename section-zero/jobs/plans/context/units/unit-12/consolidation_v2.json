@@ -1,0 +1,80 @@
+{
+ "eta_final_est": "after Hadi's visual review + TX-U12-LOCK row 12810 audio + Noema cross-check",
+ "cover_note": "v2 = defect fixes on v1 (not shown to Hadi). Visuals NOT reviewed by Hadi: capped at 79 until he reviews clear visuals (Hadi 03:47).",
+ "items": [
+  {
+   "label": "Locked transcript, every line, exact balloons",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "16 beats from TRANSCRIPT_LOCKED.md (Hadi 06:58); make_desc asserts each beat's balloons join to the locked text exactly."
+  },
+  {
+   "label": "Actual visual on every panel (NEW VISUAL)",
+   "weight": 25,
+   "done": 1.0,
+   "evidence": "17 panels; fresh-check verdicts decide via visual_gate (any OFF/unconfirmed caps at 79)."
+  },
+  {
+   "label": "Timed description (one clock)",
+   "weight": 10,
+   "done": 0.6,
+   "evidence": "Estimated: STANDARDS min beat = syl/5.1/0.75 + holds (110.3 s); no audio yet (TX-U12-LOCK row 12810)."
+  },
+  {
+   "label": "Fresh independent panel check",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "fresh_check_v1.md: different fresh worker, first pass 14 CONFIRMED / 3 OFF (P3, P9, P13); fixed + re-rendered; second fresh re-checker 07:58: 17/17 CONFIRMED."
+  },
+  {
+   "label": "Strengths and weaknesses",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "STRENGTHS_WEAKNESSES.md"
+  },
+  {
+   "label": "Appendix: boundary, sources, standards, prompts",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "appendix_v1.json; PROMPTS.md; STANDARDS.md"
+  },
+  {
+   "label": "Audio in staging (Ravi TTS, ASR exact, pace)",
+   "weight": 10,
+   "done": 0.0,
+   "evidence": "TX-U12-LOCK row 12810 pending."
+  },
+  {
+   "label": "Noema cross-check (independent description)",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "not yet requested/landed."
+  },
+  {
+   "label": "Built in the film / checked against real renders",
+   "weight": 10,
+   "done": 0.0,
+   "evidence": "nothing in staging yet."
+  },
+  {
+   "label": "Hadi visual review",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "not shown; cap 79 until he reviews."
+  }
+ ],
+ "changes": [
+  "v1 → v2 (09:35–10:30 EST, review of v1 at 66): every arrow in all 17 panels re-rendered as lit 3D tubes + cones (Principled + key/rim/fill, L-522; v1 was emission-only and read flat); 96 samples + denoiser.",
+  "Balloons re-placed with a 40 px clearance and a stricter picture mask: no balloon touches an arrow tip (v1: P1, P3, P5, P10).",
+  "P11/P12: unplanned 'context window' label removed (the balloon speaks it).",
+  "P13: unsure threads split into a gold low arc and a blue high arc with spaced dashes, so each pair can be traced; bank's arrow lilac.",
+  "P15/P16: blank and answer arrows real gold (v1 read cream). P17: every thread ends in its own gold cone head on a half-ring, pointing at the blank."
+ ],
+ "left": [
+  "Hadi reviews the visuals (cap 79 until then).",
+  "TX-U12-LOCK row 12810: Ravi TTS (never the clone), ASR exact, pace 4.8-5.4, retime the clock.",
+  "Noema independent description + cross-check.",
+  "Build rows for the new visuals, check against real renders.",
+  "Weaknesses in STRENGTHS_WEAKNESSES.md (sentence label budget, dense all-to-all threads, B102 language colours vs Unit 9)."
+ ]
+}

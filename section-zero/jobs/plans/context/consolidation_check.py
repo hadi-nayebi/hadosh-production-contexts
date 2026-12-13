@@ -14,6 +14,15 @@ import hashlib, json, pathlib, re, sys
 from pathlib import Path
 
 unit = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "units/unit-01"
+# Nonexistent-unit gate (CTXREV-0943): `consolidation_check.py unit-13`
+# (bare name, cwd elsewhere) read as "no consolidation*.json, 1 defect",
+# masking REF/keepout defects of the real unit. A path that is not a
+# directory is a caller error, refused named, never a unit verdict.
+if not unit.is_dir():
+    print(f"STALE: unit dir does not exist: {unit} "
+          f"(pass plans/context/units/unit-NN); no verdict for a missing path")
+    print("consolidation_check: 1 defect(s), unit dir missing")
+    sys.exit(1)
 # Newest consolidation wins, by INTERNAL version (CTXREV-2143): unit-02
 # consolidation_v2.json (89.3) sat beside v1 consolidation.json, so reading
 # only the unversioned name flagged 2 already-fixed v1 defects; unit-01 is

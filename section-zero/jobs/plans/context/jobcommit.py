@@ -249,6 +249,16 @@ def empty_verdict_block(text):
         if v is not None and not v.group(1).strip(): out.append(k)
     return out
 
+def body_review_no_fm_block(text):
+    """REV-0943 RETURN: rows 11772/6064 flipped pending/done at 09:49 on a body
+    '## REVIEW ... effective:' prose verdict with NO fm 19-key review block;
+    short_review_block only fires when an fm block exists, so prose verdicts
+    bypass every parser. A body REVIEW verdict requires the fm block."""
+    m=re.match(r'---\n(.*?)\n---\n?(.*)',text,re.S)
+    if not m: return False
+    if re.search(r'^review:\n',m.group(1),re.M): return False
+    return bool(re.search(r'^## REVIEW .*effective:',m.group(2),re.M))
+
 def missing_target_file(text):
     """REV-0643 RETURN: row 12600 CONVERGE flipped done with no target_file and
     unverifiable HQ/hub numbers in its claim (HQ.json 1169 entries, r-087 absent);
@@ -444,6 +454,10 @@ def main(argv):
     for _f in files:
         if re.search(r'jobs/ctx/\d+\.md$', _f) and missing_target_file(open(_f, errors='ignore').read()):
             print(f'jobcommit: REFUSED {job_id} - {_f} status done/done-unreviewed with no fm target_file; name the file that row changed (CORE R17), then commit again'); return 22
+    # BODY-REVIEW GATE (REV-0943 RETURN): see body_review_no_fm_block.
+    for _f in files:
+        if re.search(r'jobs/ctx/\d+\.md$', _f) and body_review_no_fm_block(open(_f, errors='ignore').read()):
+            print(f'jobcommit: REFUSED {job_id} - {_f} carries a body REVIEW verdict with no fm 19-key review block; write the measured block, then commit again'); return 23
     _fb = future_body_stamp(jt)
     if _fb:
         print(f'jobcommit: REFUSED {job_id} - body stamp "{_fb}" is in the future (America/New_York now {datetime.datetime.now(ZoneInfo("America/New_York")):%H:%M}); stamp from the clock at write, then commit again'); return 21

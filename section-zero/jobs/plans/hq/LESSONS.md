@@ -7272,3 +7272,49 @@ Order quoted (r-289 Ravi 09:43 latest; fresh HQ1108 tail r-289, head bd55b8e4): 
 | L-542 stale-claim-ghost | applied: 0 claims this lane; 1975 flipped FWD-0933, 3256 waiting row+owner+dl10:00, gate PASS n-759 | 09:44 EST |
 | L-543 target-gate-commit-set | applied: this commit set = LESSONS/templates/CORE/manifesto only, 0 ctx rows, exit22 class cannot recur here; STD rows 14751/14791 target_file method copied s74 | 09:44 EST |
 | L-536 template-cite-stale (r-289 STD) | mechanised s74/r29: copy 14751/14791 method = 15-bullet STANDARDS TARGETS, CPS vs17/20 BREACH + card-hold seconds computed, every INDEX file:line re-grepped at write, review ok5/wrong0 before flip; next B079.6/B080.1 | 09:44 EST |
+
+## L-545 body-review-no-fm-block · 2026-12-13 09:51 EST · Reviews — a prose REVIEW verdict with no fm block bypasses every parser
+Mistake: rows 11772 UPDF-MATCH-U10V1 and 6064 LAYER-B077-3-R flipped pending/done 09:49 on body '## REVIEW ... effective:' prose with no fm 19-key review block; short_review_block only fires when an fm block exists, so jobstats/review coverage cannot see the verdict (L-264 class returned in prose form).
+Fix: jobcommit exit23 body_review_no_fm_block scans every ctx row in the commit set; body REVIEW verdict without fm review: block refuses. Real bad 11772/6064 True, good 13118/14852 False.
+Apply: reviewers write the fm 19-key measured block first; body prose may summarise, never substitute. Check: no new done/pending flips with body-only REVIEW by 10:45 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught+applied: exit23 gate + real-row test; L-544 ref-missing-gate applied: REF rows 13118/14805 reviewed ok0-honest, header counts recounted exact | 09:51 EST |
+
+## L-546 mint-owed-invisible-work · 2026-12-13 09:52 EST · Teamwork — measured work with 'mint owed' and no shared row is invisible to counts, reviews and credit
+Mistake: STD-B060-1/STD-B102-1 measured in beat files 08:36/08:27, mint-or-fold asked r-285 and repeated n-736/n-760/n-763; no ctx row existed 09:48, so Noema's done work counted 0.
+Fix: claim_gate.py gate_mint_owed (--mint-owed) refuses a beat-file mint-owed id with no ctx row; real 2 REFUSED -> rows 15370/15371 minted done effective:yes -> PASS, self-test planted REFUSED/minted PASS.
+Apply: whoever measures work mints its row same cycle, or the supervisor mints it on first repeat; run --mint-owed before reporting. Check: --mint-owed PASS held by 10:30 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught+applied: gate + rows 15370/15371 audit67; L-543 target-gate-commit-set applied: rows 15369/15370/15371/14270 fm target_file before commit; L-544 ref-missing-gate not relevant: no pipeline stage gated, REF-U03/U12 done-unreviewed noted; L-545 body-review-no-fm-block applied: STD rows carry fm review block, no body-only verdict | 09:52 EST |
+
+## Applied-by — Ravi TLDR, L-530..L-546 (2026-12-13 09:58 EST, TLDR-0947)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-530 | applied: TLDR row ids hyphen-only TLDR-0947, no dotted beat in id | 09:58 EST |
+| L-531 | applied: stamp sweep greps beat files, B101.1/B091.5/B059.1 stamps clock-at-write 09:47 | 09:58 EST |
+| L-532 | applied: plan-ready from COMPLETENESS.json 113/216, dead rows excluded from pending headline | 09:58 EST |
+| L-533 | applied: waiting cites name owner row+dl (15108 dl10:48, 11742 claim by10:15) | 09:58 EST |
+| L-534 | applied: 0 direct GH landings, jobcommit QUEUED depth17, GH remaining 4971 | 09:58 EST |
+| L-535 | applied: 11742+14973 minted pending with claim_path; 11742 unclaimable 5h24m fixed | 09:58 EST |
+| L-536 | applied: cites re-grepped, citegate refusal fixed 11772.md:7 status line | 09:58 EST |
+| L-537 | applied: no review claimed this run; 11772 review stamp respected | 09:58 EST |
+| L-538 | applied: L-539/L-541 slug-qualified cites only | 09:58 EST |
+| L-539 | applied: 3267 blocked-on-ravi counted, decision landed 09:04, dl10:00 proof | 09:58 EST |
+| L-540 | applied: census maxL546 dups checked before teaching L-547 | 09:58 EST |
+| L-541 | applied: decisions owed name owner+dl+proof (11742/15108) | 09:58 EST |
+| L-542 | applied: claimed!=liveness; dispatcher LOG 09:46 busy4/4 checked vs subagents | 09:58 EST |
+| L-543 | applied: jobcommit --files commit set all carry target_file/status | 09:58 EST |
+| L-544 | applied: REF-U13/U14 missing named, workers building REF 13128/13138 | 09:58 EST |
+| L-545 | applied: TLDR-0947 row fm status done, no body-only verdict | 09:58 EST |
+| L-546 | applied: measured work minted row 14974 TLDR-0947 same run | 09:58 EST |
+
+## L-547 redo-mint-grep-running · 2026-12-13 09:58 EST · Ravi — minting a redo without grepping the redo id and checking running workers duplicates work already owned
+Mistake: TLDR-0947 minted row 14973 UPDF-U10-V2 for Unit 10 v2 while row 15108 UPDF-MATCH-U10V2 (09:49) and a main-chat v2 worker already owned it; B091.5 gap cited the duplicate.
+Fix: before minting any redo, grep plans/jobs/ctx for the redo id and check subagent_list for a running worker on the same target; if either exists, cite that row and mark any duplicate status: duplicate same run (14973 duplicate, B091.5 re-anchored to 15108).
+Apply: every lane minting redo/fill rows: id grep + running-worker check counted in the mint note. Check: 0 duplicate redo rows minted next 3 cycles.
+Evidence: plans/jobs/ctx/14973.md duplicate note; plans/jobs/ctx/15108.md:7 status: pending; plans/context/B091.5.md gap-picture.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: 14973 duplicate, B091.5 cites 15108 | 09:58 EST |

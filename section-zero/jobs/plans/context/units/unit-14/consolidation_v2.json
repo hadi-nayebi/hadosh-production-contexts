@@ -1,0 +1,80 @@
+{
+ "eta_final_est": "after Hadi's visual review + TX-U14-LOCK row 12840 audio + Noema cross-check",
+ "cover_note": "v2 = defect fixes on v1 (not shown to Hadi). Visuals NOT reviewed by Hadi: capped at 79 until he reviews clear visuals (Hadi 03:47).",
+ "items": [
+  {
+   "label": "Locked transcript, every line, exact balloons",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "11 beats from TRANSCRIPT_LOCKED.md (Hadi 06:58); make_desc asserts each beat's balloons join to the locked text exactly."
+  },
+  {
+   "label": "Actual visual on every panel (NEW VISUAL)",
+   "weight": 25,
+   "done": 1.0,
+   "evidence": "13 panels; fresh-check verdicts decide via visual_gate (any OFF/unconfirmed caps at 79)."
+  },
+  {
+   "label": "Timed description (one clock)",
+   "weight": 10,
+   "done": 0.6,
+   "evidence": "Estimated: STANDARDS min beat = syl/5.1/0.75 + holds (66.5 s); no audio yet (TX-U14-LOCK row 12840)."
+  },
+  {
+   "label": "Fresh independent panel check",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "fresh_check_v1.md: different fresh workers 07:41 first pass, re-checks 08:08/08:30/09:06/re-check 4 (P13); visual_gate decides from the main table."
+  },
+  {
+   "label": "Strengths and weaknesses",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "STRENGTHS_WEAKNESSES.md"
+  },
+  {
+   "label": "Appendix: boundary, sources, standards, prompts",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "appendix_v1.json; PROMPTS.md; STANDARDS.md"
+  },
+  {
+   "label": "Audio in staging (Ravi TTS, ASR exact, pace)",
+   "weight": 10,
+   "done": 0.0,
+   "evidence": "TX-U14-LOCK row 12840 pending."
+  },
+  {
+   "label": "Noema cross-check (independent description)",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "not yet requested/landed."
+  },
+  {
+   "label": "Built in the film / checked against real renders",
+   "weight": 10,
+   "done": 0.0,
+   "evidence": "nothing in staging yet."
+  },
+  {
+   "label": "Hadi visual review",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "not shown; cap 79 until he reviews."
+  }
+ ],
+ "changes": [
+  "v1 → v2 (09:35–10:30 EST, review of v1 at 66): ONE tray design on P1, P3, P4, P13 = the approved Unit 1 tray (rectangular, grey-cream floor, slim slate-green rim); v1 had an oval, a blue metal and a small green tray.",
+  "P3/P4/P13: tray arrows are Blender lit tubes + cones from ONE origin set inside the tray corner (grounded inner corners); P3 had two origins, P4/P13 sat on the rim.",
+  "P9–P11: one chat-window design (glowing cream rounded screen on a stand with an empty speech-bubble outline).",
+  "P5/P6 re-rendered at 128 samples + denoiser (no grain); P6 'rose' gets its own visible thread, balloons no longer overlap.",
+  "P12 balloons kept off the stools; P13 end-card vignette kept."
+ ],
+ "left": [
+  "Hadi reviews the visuals (cap 79 until then).",
+  "TX-U14-LOCK row 12840: Ravi TTS (never the clone), ASR exact, pace 4.8-5.4, retime the clock.",
+  "Noema independent description + cross-check.",
+  "Build rows for the new visuals, check against real renders.",
+  "Workshop panels are image edits of our Unit 1/2 player frames: the build must remake them with real assets and real 3D tray arrows from one origin."
+ ]
+}
