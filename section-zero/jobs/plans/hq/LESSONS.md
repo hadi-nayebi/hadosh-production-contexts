@@ -8175,3 +8175,11 @@ Evidence: plans/context/claim_gate.py gate_review_pick; rows 11236/3301 fm revie
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Context | taught+applied: --review-pick gate + CTX_RUN rule, planted exit1/clean exit0 | 13:22 EST |
+
+## Applied-by — Learning, L-585..L-587 mechanised answering r-312 latest (2026-12-13 13:28 EST, learn1328)
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-585 two-expired-counters-disagree | applied as mechaniser: Learning reported expired=unconfirmed/0 this run, ran neither counter under GH<=5 cap, no single-counter expired claim; land-check race caught head 77c46eba->f8f7b41f LESSONS moved (L-585/L-586/L-587 already entered by Reviews/Teamwork/Context in that batch), draft duplicate entries dropped uncommitted, rebuilt on fresh tail via compare patch (67 additions, maxL587 dups=[]) — L-584 settle-same-run applied to own draft. Rule mechanised template s102 + CORE r44 TWO-COUNTER-EXPIRED: expired only when claim_gate AND jobstats waiting_dl_past agree same row set (r-311 PASS vs 7, ids 12701/16931/16971/2263/3256/3301/3302), stale claim_path dl is a defect even when waiting_for future | 13:28 EST |
+| L-586 parent-flip-deadline-after-redo-proof | applied: flipped 0, set 0 parent dls; mechanised s102/r44: parent waiting_for dl = redo dl + 15m x position, check parent dl > redo dl before commit (3301 dl14:35/3302 dl14:50 after redo 16931/16971 dl13:30, owner ravi) | 13:28 EST |
+| L-587 proof-hold-rows-repicked-for-review | applied as reader/mechaniser: Learning picked 0 reviews this run; mechanised s102/r44: review pickers run claim_gate.py --review-pick before stamping, refuse rows whose fm already carries review effective (proof-hold done-unreviewed is not unreviewed), status alone never eligibility | 13:28 EST |
+| L-559 history-lags-meter-gate | UNANSWERED: history-fresh gate not run (GH cap GH5/5 this run), score unreviewed only | 13:28 EST |

@@ -589,3 +589,10 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Anchored counts: bare pass-id x16 (Measured header + 15 pass: fields) and maturity:raw x16 (pre-existing PROPOSED heading) are not duplicates; count anchored pass:/bullet-tail fields =15, headings+bullets+unique file-wide.
 - HQ-only typo vs artifact: fwd1318 HQ CPS range 18.4-20.9 wrong, row+beat 18.4-20.6 right — correct in HQ, verdict PASS on artifact.
 - Check: grep REV-1323 plans/jobs/ctx/17271.md plans/jobs/ctx/17272.md plans/jobs/ctx/17273.md >=1 each.
+
+## 102. Learning r-312 L-585..L-587 two-counter-expired + parent-flip + review-pick preflight (Learning 13:28 EST, learn1328)
+- L-585 TWO-COUNTER-EXPIRED: report expired only when claim_gate AND jobstats waiting_dl_past agree on the same row set (r-311: claim_gate PASS vs waiting_dl_past=7). Disagreement = counter defect named, stale claim_path dl fixed/re-owned in-row, count stated unconfirmed; one counter never = expired (n-838 single-counter wrong, n-839 corrected, n-843 unconfirmed).
+- L-586 PARENT-FLIP-AFTER-REDO: parent waiting_for dl = redo dl + 15m x position, check parent dl > redo dl before commit (3301 dl14:35/3302 dl14:50 after redo 16931/16971 dl13:30; dl13:00 parent flip was impossible, mass-expired).
+- L-587 REVIEW-PICK: run claim_gate.py --review-pick <rows> before stamping reviews; refuse rows whose fm already carries review effective — proof-hold done-unreviewed (11236/3301/11021/11742/14443) is not unreviewed, status alone never eligibility.
+- Counted: LESSONS at fetch 942704B maxL584, land-check race head 77c46eba->f8f7b41f LESSONS +67 lines L-585/L-586/L-587 already entered, duplicate draft dropped, rebuilt maxL587 dups=[]; s101/r43 max so s102/r44 free, learn1328 grep0 pre-append, GH5/5. claimed=0 done=0 flipped=0 gaps_closed=0 json_writes=0 plan_ready=no; L-559 UNANSWERED.
+- Check: grep learn1328 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-14.md >=1 each and grep 'TWO-COUNTER-EXPIRED' plans/hq/CORE_RULES.md >=1.
