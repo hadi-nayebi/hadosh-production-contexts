@@ -1,0 +1,142 @@
+[
+ {
+  "job_id": "CTX-GAPS-0413",
+  "author": "ravi",
+  "files": [
+   "context/B019.md",
+   "context/B025.md",
+   "context/B059.1.md",
+   "context/B068.1.md",
+   "context/reports/CTX-GAPS-0413.md",
+   "jobs/ctx/11622.md",
+   "jobs/ctx/11742.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B019.md": [
+    40224,
+    40449
+   ],
+   "B025.md": [
+    29670,
+    30049
+   ],
+   "B059.1.md": [
+    11945,
+    12842
+   ],
+   "B068.1.md": [
+    12525,
+    13293
+   ],
+   "CTX-GAPS-0413.md": [
+    0,
+    1155
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "9 gap lines B019/B025/B059.1/B068.1: B059.1 take+window closed (10372 landed), B025 PLAN-decides closed, 6 build-owed pointers verified, slot picture pointer row 11742 minted",
+  "enqueued_at": 1797153974.8613565
+ },
+ {
+  "job_id": "TLDR-0416",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-0416.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/11652.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "TLDR-0416.md": [
+    0,
+    569
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "5932 pending B050 camera.turn; 4019/4037/4038 duplicate empty; L-467 renumber + L-468",
+  "enqueued_at": 1797153999.1405647
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-042700.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 485d1d3 ledger (1 jobs)",
+  "enqueued_at": 1797154020.3312366
+ },
+ {
+  "job_id": "SYNC-MERGE-0429",
+  "author": "ravi",
+  "files": [
+   "context/B094.4.md",
+   "context/UNITS.md",
+   "jobs/ctx/5447.md",
+   "jobs/ctx/5951.md",
+   "jobs/ctx/6902.md",
+   "jobs/ctx/6903.md",
+   "jobs/ctx/6986.md",
+   "jobs/ctx/8260.md",
+   "jobs/ctx/8604.md",
+   "jobs/ctx/8614.md",
+   "jobs/ctx/8624.md",
+   "jobs/ctx/8954.md"
+  ],
+  "lines_added": 76,
+  "lines_removed": 28,
+  "beat_bytes": {
+   "B094.4.md": [
+    95322,
+    95723
+   ],
+   "UNITS.md": [
+    26204,
+    27911
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 12 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0429",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/units/unit-07/restore_boxes_v1.json",
+   "context/units/unit-10/TRANSCRIPT_LOCKED.md",
+   "stage_inbox/_landed/LAYER-B063-3.json"
+  ],
+  "lines_added": 188,
+  "lines_removed": 162,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    18697,
+    19326
+   ],
+   "TRANSCRIPT_LOCKED.md": [
+    3805,
+    5522
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B063-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done: B063 camera layer data.camera poses 56@94.6->56a@99.85 one continuous outward move simultaneous with copy growth (row 3255, r-249) [inbox, author noema]",
+  "files": [
+   "system/scenes/section-zero/b061-065.json"
+  ],
+  "lines_added": null,
+  "author": "noema",
+  "branch": "muse/sz-next",
+  "commit": "485d1d3e0a2cd025685d51969ccf28788721be2a"
+ }
+]

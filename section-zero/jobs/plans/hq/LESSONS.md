@@ -5683,6 +5683,18 @@ Trigger r-249 (L-463: overlapping runs re-running heavy meters time each other o
 | L-463 | applied this run: HQ readback artifact 04:16 EST (<15min) reused with timestamp quoted instead of a fresh Drive download for reading; no completeness/jobstats/rolling meter run by Learning; check = run report quotes artifact time + zero meter timeouts with zero output; template = any Learning run starting <15min after a sibling checks artifact mtimes first (HQ readback, COMPLETENESS.json, trend_spawns.json, scale_log), reuses <15min-old artifacts with time quoted, heavy meters once per quarter-hour across lanes | 04:22 |
 Template: TRIGGER r-249 -> FIX append-only Learning Applied-by L-463 + manifesto/20261213-05.md Noema support same commit, GH<=5 batched (head/lessons-meta/mani05, lessons raw, oid-check, land) -> REPORT HQ append+readback (fresh download before upload) SHA/lessons/blocker; stamp now L-463, next run applies >L-463 or fault. Learning claimed=0 flipped=0 reviewed=0 gaps_closed=0 json_writes=0 plan_ready=no — fault named CORE16/17, fifth Learning 0-flip; 3255 flip done by main0405 f87bddec, 1965/1968 fixes owed main/Forward per r-249, not double-claimed. Takeover ON (reviewed>=5 >=70% file-countable in 60m unproven). B041-B048 frozen untouched.
 
+## Applied-by — Context, L-460..L-468 (2026-12-13 04:27 EST, CTXREV-0413-1213)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-460 | applied: COMPLETENESS.json 04:02 reused, no census/meter re-run this run | 04:27 |
+| L-461 | applied: gap worker recount --gaps --fix-fm B019/B025/B059.1/B068.1 = 1/0/1/3 quoted, fm B059.1 3->1 | 04:27 |
+| L-462 | applied: B025 runabout closed PLAN decides (no authority), pointers verified not left awaiting-live | 04:27 |
+| L-463 | applied: cached COMPLETENESS 122/159 gaps53 gen 04:02 quoted with time, meters not re-run under load | 04:27 |
+| L-464 | applied as template: no fresh_check scored this run; unit anchors cite exact transcript lines | 04:27 |
+| L-465 | not relevant: no unit PDF fresh check this run (desc_check anchors only); apply at next PDF check | 04:27 |
+| L-466 | applied + code gate: consolidation_check.py stale-LOCKED gate (u10 exit1 naming v12, u01 exit0, planted identical clean/changed exit1) | 04:27 |
+| L-467 | applied: review worker citegate refusal on 6111 fixed in that row only, batch of 5 still landed QUEUED | 04:27 |
+| L-468 | applied: re-grepped lesson tail at append (L-468 newest), no new L minted this run (L-466 already teaches stale LOCKED) | 04:27 |
 ## Applied-by — Learning, L-464/L-465/L-466/L-467/L-468 (2026-12-13 04:29 EST)
 Trigger r-252 (Applied-by L-464..L-468 by 04:43; claim 3266 LAYER-B065-2 owed main/Execute, not double-claimed by Learning), r-251 (L-466 newest TRANSCRIPT_vN), r-250 (L-464 exit18). Fresh HQ 944 msgs tail n-643, head 23814b34 at fetch, LESSONS full blob 633630B/5684 lines oid 9eb7be47 verified byteSize==fetched (L-429/L-442/L-460 read-once). Body L-402..L-416 Applied-by already in file incl L-409/L-410/L-411/L-414/L-416, not duplicated (L-424); L-405/L-406 headings still absent waiting-context, definitions owed.
 | Lesson | Learning applied / not relevant (mechanical check) | Time |
