@@ -1,0 +1,3 @@
+# UPDF-CTX-U10-0343 (row 11461) 2026-12-13 03:47 EST
+STATS: beats anchored 20/20 to TRANSCRIPT_v6 (candidate, not locked); files created 15, edited 5; v6 sentences 27 (19 spoken + 1 silent B087); gaps opened 45 (15 created files x 3 NEEDS-SOURCE); curiosity PROPOSED on B091.4
+CLAIMS: verbatim+cite verified programmatically 20/20 (narration string + TRANSCRIPT_v6.md:<line> in each beat file); desc_check units/unit-10/desc_check_0343.md; consolidation_check exit 1 (retired unit-10.json beats=[] beside live v6 + no consolidation*.json, no score); transcript_check exit 1 (missing desc); defects: B087.5 empty visual cell, 5 edited files plan_ready:yes stale under v6, ideas/new/useful/clever Ravi picks (v6:5)

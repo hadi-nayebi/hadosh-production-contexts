@@ -1,0 +1,187 @@
+[
+ {
+  "job_id": "CTXREV-0343-1213",
+  "author": "ravi",
+  "files": [
+   "context/B059.1.md",
+   "context/B068.1.md",
+   "context/B087.1.md",
+   "context/B087.2.md",
+   "context/B087.3.md",
+   "context/B087.4.md",
+   "context/B087.5.md",
+   "context/B087.md",
+   "context/B088.1.md",
+   "context/B088.2.md",
+   "context/B088.md",
+   "context/B089.md",
+   "context/B090.1.md",
+   "context/B090.md",
+   "context/B091.1.md",
+   "context/B091.2.md",
+   "context/B091.3.md",
+   "context/B091.4.md",
+   "context/B091.5.md",
+   "context/B091.md",
+   "context/B094.1.md",
+   "context/reports/CTX-GAPS-0343.md",
+   "context/reports/CTXREV-0343-1213.md",
+   "context/reports/REVIEW-CTX-0343.md",
+   "context/reports/UPDF-CTX-U10-0343.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/11373.md",
+   "jobs/ctx/11427.md",
+   "jobs/ctx/11444.md",
+   "jobs/ctx/11461.md"
+  ],
+  "lines_added": 490,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B059.1.md": [
+    11678,
+    11945
+   ],
+   "B068.1.md": [
+    12552,
+    12525
+   ],
+   "B087.1.md": [
+    0,
+    1711
+   ],
+   "B087.2.md": [
+    0,
+    1707
+   ],
+   "B087.3.md": [
+    0,
+    1694
+   ],
+   "B087.4.md": [
+    0,
+    1727
+   ],
+   "B087.5.md": [
+    0,
+    1780
+   ],
+   "B087.md": [
+    141470,
+    142145
+   ],
+   "B088.1.md": [
+    0,
+    1700
+   ],
+   "B088.2.md": [
+    0,
+    1725
+   ],
+   "B088.md": [
+    128156,
+    128851
+   ],
+   "B089.md": [
+    160162,
+    160882
+   ],
+   "B090.1.md": [
+    0,
+    1723
+   ],
+   "B090.md": [
+    0,
+    1893
+   ],
+   "B091.1.md": [
+    0,
+    1821
+   ],
+   "B091.2.md": [
+    0,
+    1793
+   ],
+   "B091.3.md": [
+    0,
+    1767
+   ],
+   "B091.4.md": [
+    0,
+    2538
+   ],
+   "B091.5.md": [
+    0,
+    1701
+   ],
+   "B091.md": [
+    0,
+    1690
+   ],
+   "B094.1.md": [
+    83885,
+    84616
+   ],
+   "CTX-GAPS-0343.md": [
+    0,
+    1072
+   ],
+   "CTXREV-0343-1213.md": [
+    0,
+    394
+   ],
+   "REVIEW-CTX-0343.md": [
+    0,
+    2864
+   ],
+   "UPDF-CTX-U10-0343.md": [
+    0,
+    713
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "unit-10 v6 anchor 20/20 +15 beat files, gaps 0/7 pointers, reviews 4yes/1no, retired-container gate L-459",
+  "enqueued_at": 1797151929.1470509
+ },
+ {
+  "job_id": "SYNC-MERGE-0402",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6139.md"
+  ],
+  "lines_added": 164,
+  "lines_removed": 159,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0402",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-03/desc_v4.json",
+   "context/units/unit-03/make_desc_v4.py",
+   "context/units/unit-05/v4work/dbg.py",
+   "context/units/unit-05/v4work/render/p04.proj.json",
+   "context/units/unit-05/v4work/rtest/p04.proj.json",
+   "context/units/unit-05/v4work/scene_u05_v4.py",
+   "context/units/unit-07/blender_u07_v2.py",
+   "context/units/unit-11/TRANSCRIPT_v2.md"
+  ],
+  "lines_added": 302,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "TRANSCRIPT_v2.md": [
+    0,
+    3152
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

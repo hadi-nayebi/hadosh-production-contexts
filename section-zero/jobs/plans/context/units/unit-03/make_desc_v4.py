@@ -1,7 +1,7 @@
 import json,copy
 D=json.load(open('desc_v3.json')); D=copy.deepcopy(D); D['version']='v4'
 S=5.6  # B035.1 slot inserted at 250.17 (row 9221)
-new={28:dict(t0=237.67,t1=243.07,frame_t=242.82),29:dict(t0=245.57,t1=248.97,frame_t=248.72),
+new={28:dict(t0=237.67,t1=243.07,frame_t=242.82),29:dict(t0=245.57,t1=248.97,frame_t=248.93),
      30:dict(t0=250.42,t1=254.73,frame_t=254.48),31:dict(t0=255.87,t1=256.71,frame_t=256.43)}
 for p in D['panels']:
     n=p['panel']
@@ -14,7 +14,7 @@ for p in D['panels']:
         p['moves']='Hold on the houseboat/speedboat pair while the locked line plays; the JSON pulse cue on \u201cspeedboat\u201d follows the new take (say-speedboat-b035, 239.97 s).'
         p['badge']=None
     if n==29:
-        p['note']='Ravi TTS take of the locked line (row 9221)'
+        p['note']='Ravi TTS take of the locked line (row 9221); frame kept at 248.93 s (stamped image, inside the spoken span; 248.72 s is mid snap-back)'
         p['badge']=None
     if n==30:
         p['note']='NEW BEAT B035.1: Ravi TTS take in staging (row 9221); picture holds B035 end frame; motion PROPOSED'

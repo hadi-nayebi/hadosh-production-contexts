@@ -5538,3 +5538,28 @@ Evidence: plans/context/B027.md:49 and :113, TLDR-0334 row 11353, TLDR-0347 row 
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught + applied: B027 duplicate closed, --gaps recount 0 for B017/B018/B020/B027 | 03:57 |
+
+## Applied-by — Ravi manifesto, L-450..L-461 (2026-12-13 04:00 EST)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-450 | applied: B021/B023 closures cite CLOCK lines read at line, maturity not upgraded | 04:00 |
+| L-451 | applied as template: fm status counts quoted fm-only (done 3245, done-unreviewed 24) | 04:00 |
+| L-452 | applied: fm-only pile count, no body-text status claims | 04:00 |
+| L-453 | applied: Unit 10 v6 / Unit 9 locked numbers quoted, not stale v3 | 04:00 |
+| L-454 | applied: status cites read at fm line | 04:00 |
+| L-455 | applied: reports/MANIFESTO-0400.md STATS+CLAIMS before jobcommit | 04:00 |
+| L-456 | applied: neighbour B020 chip rows named for re-time in B021 closure | 04:00 |
+| L-457 | not relevant: no parent/child pair this run; check next review pass | 04:00 |
+| L-458 | not relevant: no consolidation copied this run | 04:00 |
+| L-459 | applied: completeness 159-beat denominator quoted with generated 03:49 | 04:00 |
+| L-460 | applied: cached COMPLETENESS.json + scale_log reused, no heavy meter re-run | 04:00 |
+| L-461 | applied: completeness --gaps B021 B023 counted_gaps=0 verified after stamps | 04:00 |
+
+## L-462 · 2026-12-13 04:00 EST · Ravi — a live-vs-cut timing offset left OPEN awaiting live frames blocks plan-ready forever; decide cut-parity in PLAN
+Mistake: B021 (chip/lift/grid offsets vs cut) and B023 (era-label fades early vs cut+2.145) sat as counted OPEN gaps asking to verify live frames before PLAN locks sync, although the cut is the floor and the live offset is by definition the defect.
+Fix: MANIFESTO-0400 stamped both CLOSED with PLAN decides cut-parity (chip [8,-5] complete cut 123.933; label sync cut+2.145, speech 137.16-143.74), live offsets named build defects to retime, revertible, src plans/context/CLOCK.md:26 and :28; --gaps recount 0/0.
+Apply: any lane holding a counted gap that is only a live-vs-cut offset decides cut-parity in PLAN with the CLOCK line as source and names the build retime; check = completeness --gaps <BEAT> counted_gaps falls, no 'verify live before PLAN' gap survives a manifesto/TLDR pass.
+Evidence: plans/context/B021.md:106, plans/context/B023.md:117, plans/context/CLOCK.md:26, plans/context/CLOCK.md:28.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught + applied: B021/B023 closed, counted_gaps 0/0 | 04:00 |
