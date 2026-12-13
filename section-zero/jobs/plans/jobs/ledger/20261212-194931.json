@@ -1,0 +1,223 @@
+[
+ {
+  "job_id": "GAPCLOSE-1743",
+  "author": "ravi",
+  "files": [
+   "context/B010.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B010.md": [
+    25218,
+    25181
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797122789.0775654
+ },
+ {
+  "job_id": "UPDF-CTX-1743",
+  "author": "ravi",
+  "files": [
+   "context/B004.md",
+   "context/B007.md",
+   "context/B008.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B004.md": [
+    21918,
+    21919
+   ],
+   "B007.md": [
+    28923,
+    28924
+   ],
+   "B008.md": [
+    27966,
+    27967
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797122792.359665
+ },
+ {
+  "job_id": "TX-B032-CONTRAST",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/9109.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "contrast line -> ALT-ADD only, default unchanged (Hadi 19:46)",
+  "enqueued_at": 1797122843.271393
+ },
+ {
+  "job_id": "TEAMWORK-DUPREVIEW-GATE-1944",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "context/reports/TEAMWORK-DUPREVIEW-GATE-1944.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/8685.md",
+   "jobs/ctx/8773.md",
+   "jobs/ctx/8890.md",
+   "jobs/ctx/9159.md"
+  ],
+  "lines_added": 117,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "TEAMWORK-DUPREVIEW-GATE-1944.md": [
+    0,
+    374
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "DUP-REVIEW GATE exit10 + close duplicate REVIEW 8685/8773/8890 + L-355",
+  "enqueued_at": 1797122858.801329
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7168.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "done",
+  "what": "review REV-1943",
+  "enqueued_at": 1797122935.194093
+ },
+ {
+  "job_id": "TLDR-1924",
+  "author": "ravi",
+  "files": [
+   "context/B010.md",
+   "jobs/ctx/9059.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-1943",
+  "enqueued_at": 1797122936.4477448
+ },
+ {
+  "job_id": "TLDR-1935",
+  "author": "ravi",
+  "files": [
+   "context/B015.md",
+   "jobs/ctx/9079.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B015.md": [
+    27440,
+    29045
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-1943",
+  "enqueued_at": 1797122937.8746977
+ },
+ {
+  "job_id": "LEARN-1950",
+  "author": "ravi",
+  "files": [
+   "context/reports/9129.md",
+   "context/reports/9139.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/9129.md",
+   "jobs/ctx/9139.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 75,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "9129.md": [
+    0,
+    1430
+   ],
+   "9139.md": [
+    0,
+    1145
+   ]
+  },
+  "steps": [],
+  "stage": "condense",
+  "status": "done",
+  "what": "Learning unblock 6012/6228 withdrawn, L-357, uptake 19:50",
+  "enqueued_at": 1797122950.289052
+ },
+ {
+  "job_id": "SYNC-MERGE-1949",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/8061.md",
+   "jobs/ctx/8243.md",
+   "jobs/ctx/8739.md",
+   "jobs/ctx/8853.md",
+   "jobs/ctx/8907.md"
+  ],
+  "lines_added": 154,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1949",
+  "author": "ravi",
+  "files": [
+   "context/consolidation_check.py",
+   "context/units/unit-02/groundtruth/CLOCK_TABLE.md",
+   "context/units/unit-02/review-v1-reviews.md",
+   "context/units/unit-03/TRANSCRIPT_v1.md"
+  ],
+  "lines_added": 122,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "CLOCK_TABLE.md": [
+    0,
+    9463
+   ],
+   "review-v1-reviews.md": [
+    0,
+    817
+   ],
+   "TRANSCRIPT_v1.md": [
+    2895,
+    2871
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

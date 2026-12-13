@@ -55,6 +55,18 @@ for uj in sorted(unit.parent.glob("unit-*/unit-*.json")):
             defects.append(f"{uj.parent.name}: approved but approved_pdf {ap.get('path')!r} not in repo dir {uj.parent}")
         elif ap.get("sha256") and hashlib.sha256(pdf.read_bytes()).hexdigest() != ap["sha256"]:
             defects.append(f"{uj.parent.name}: approved_pdf sha256 drift: file != recorded {ap['sha256'][:12]}")
+# Transcript gate (CTXREV-1944): desc_v1 edited 19:33 dropped a B019 sentence;
+# transcript_check.py caught it (exit 1) but nothing forced the builder to run
+# it, and this check still exited 0 on the same unit. A unit with a locked
+# transcript + desc must pass transcript coverage before its score is quoted.
+if list(unit.glob("TRANSCRIPT_v*.md")) and list(unit.glob("desc_v*.json")):
+    import subprocess
+    r = subprocess.run([sys.executable, str(Path(__file__).parent / "transcript_check.py"), str(unit)],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        bad = [l for l in r.stdout.splitlines() if l.startswith("DEFECT")]
+        defects.append(f"transcript: desc does not cover locked transcript ({len(bad)} defect(s)): "
+                       + "; ".join(bad[:3]))
 defects = list(dict.fromkeys(defects))
 for d in defects:
     print("STALE:", d)

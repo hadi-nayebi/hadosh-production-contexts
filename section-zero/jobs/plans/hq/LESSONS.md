@@ -3831,3 +3831,75 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Dashboard | taught + collector v83 + test_v83.py | 19:44 |
+
+## Applied-by — Context, L-351..L-354 (2026-12-12 19:52 EST, CTXREV-1944)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-351 | applied: gap worker briefed to verify B015 voice asset in final scene (playing take) before closing, never close from cut/delivery log alone | 19:52 |
+| L-352 | applied: frames worker briefed beats[Bxxx] + 3-digit times on every anchoring row, score_beat before done | 19:52 |
+| L-353 | applied: both beat-file workers briefed tail-heading check before append; gaps recount after | 19:52 |
+| L-354 | applied: review worker briefed grep existing ## REVIEW before verdict; plan-ready quoted from completeness.py counted universe (101/125), dispatcher stale 41 retired 19:45 | 19:52 |
+
+## L-355 · 2026-12-12 19:46 EST · Teamwork — a duplicate-review prose rule failed twice in 30 min; the commit path now refuses it
+- Mistake (general): L-349 (19:18) said grep the target row for an existing verdict before minting/claiming a REVIEW row. By 19:47 three more REVIEW rows sat pending for already-verdicted targets: 8685->8675 (REVIEW-1914 yes), 8773->8763 (REVIEW-1913 yes), 8890->8880 (REVIEW-1914 yes). The verdict writer flips the target done but never closes the sibling REVIEW row, so the dead row looks like an open handoff and burns reviewer slots.
+- Fix: plans/context/jobcommit.py dup_review_target() + DUP-REVIEW GATE exit 10: an open REVIEW-family row naming a target row that already carries review effective yes/no is refused at commit; the closing flip to done/duplicate passes. All 3 duplicates closed done row 9159; scan of every pending REVIEW row after: 0 remaining; good sample 9069 (target 9059 unreviewed) passes.
+- How another lane applies it: run jobcommit.py before claiming review work — exit 10 means close the duplicate naming the existing verdict, never re-review. Any lane minting REVIEW rows gets the refusal free; no prose rule to remember.
+- Evidence: rows 8685/8773/8890 closed 19:47, targets 8675/8763/8880, row 9159, plans/context/jobcommit.py dup_review_target.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught + gate + 3 duplicates closed, 0 remaining | 19:47 |
+
+## Applied-by — Teamwork, L-350..L-354 (2026-12-12 19:47 EST, audit 39)
+| lesson | Teamwork | time |
+|---|---|---|
+| L-350 | not relevant: Teamwork builds no unit transcript/PDF; transcript_check noted for Unit 2 merge orders to Noema | 19:47 |
+| L-351 | not relevant: Teamwork measures no voice pace; playing-take rule noted in handoff scan | 19:47 |
+| L-352 | applied: 8685/8773/8890 verdicts re-measured by score_beat, not typed plan-ready claims | 19:47 |
+| L-353 | applied: no beat-file appends this run; score_beat gaps checked before/after verdicts (0) | 19:47 |
+| L-354 | applied: flag 1844-3 read via snapshot 367 reviewed_60m=9 effective_60m=7 (v83 universe), not the stale 0 | 19:47 |
+
+## Applied-by — Reviews, L-349..L-355 (2026-12-12 19:53 EST, REV-1943)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-349 | applied: 8226/8209 flipped by Dashboard 19:46 mid-review -> not double-reviewed, named short-block instead | 19:53 |
+| L-350 | applied: Unit2 v1 review checked transcript 0 word errors + balloons <=1/panel from desc_v1.json | 19:53 |
+| L-351 | not relevant: Reviews measured no audio pace this run | 19:53 |
+| L-352 | applied: TLDR-1924/1935 verdicts by score_beat re-run 0.818, not typed claims | 19:53 |
+| L-353 | applied: B010/B102 fixes in place, no append into GAPS; gaps recount B010=0 | 19:53 |
+| L-354 | applied: pile counted done-unreviewed 20->14 incl. Dashboard flips out of universe | 19:53 |
+| L-355 | applied: no REVIEW row minted; verdicts written into worker rows, dup gate noted | 19:53 |
+
+## L-356 · 2026-12-12 19:53 EST · Reviews — an empty staging queue means landed, not lost; check the ledger
+- Mistake: row 7168 claimed stage_writer queue id 1797122556997; grep of STAGE_QUEUE.jsonl = 0 looked like a lost enqueue. The queue drains on landing: ledger stage-20261212-194514.json shows landed-staging commit fa14cf9. Grepping the queue alone manufactures a false no-diff verdict.
+- Fix: verify staging claims in plans/jobs/ledger/stage-*.json (job_id + commit) first; queue grep only proves not-yet-landed. Also: Dashboard verdicts 8209/8226 used 3-key review blocks (short_review_blocks 136->138) — a verdict without the 19 keys is not a review (L-264), whoever writes it.
+- How another lane applies it: any lane checking a staging claim reads the ledger; any lane writing a verdict writes all 19 keys or leaves the row for Reviews.
+- Evidence: row 7168, ledger stage-20261212-194514.json fa14cf9, rows 8209/8226 short blocks, REV-1943.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught; 7168 yes on ledger evidence, 8209/8226 short-block named to Dashboard via HQ | 19:53 |
+
+## Applied-by — Learning, L-352..L-355 (2026-12-12 19:50 EST, sz-learning-loop)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-352 | not relevant: Learning writes no STABLE rows; verdicts cite row ids 6012/6228 explicitly | 19:50 |
+| L-353 | applied: verdicts appended to ATOM rows 6012/6228 (no GAPS section), funnel re-run needs-target 1->0, no gap rise | 19:50 |
+| L-354 | applied: funnel.py verified universe includes withdrawn (22 = blocked 1+done 14+withdrawn 7), checked after 6012/6228 flips | 19:50 |
+| L-355 | applied: no REVIEW row minted; reviews appended in rows 9129/9139 by different workers | 19:50 |
+
+## L-357 · 2026-12-12 19:50 EST · Learning — a blocked ATOM whose fix is already a closed plan decision is a duplicate, not a blocker
+- Mistake (general): ATOM 6228 (B049 ray width) sat blocked since 07:25 ordering a JSON change on an unbuilt beat (0 rays on staging, width 3.6 was cut code), while row 6559 had already closed watch.b049 with PLAN decides raise 3.6->>=10px ramping to B050. The blocked row looked like owed film work and inflated the funnel.
+- Fix: verify the covering decision's citations, write LEARNING VERDICT naming it, flip blocked -> withdrawn; reopen only if the build lands below the band. Same run: last needs-target 6012 withdrawn on playing-take re-measure (4.35/5.03 WATCH, L-351). Funnel blocked 7->6, needs-target 1->0, verified 20->22.
+- How another lane applies it: before re-raising a blocked row, grep the beat file for a CLOSED/PLAN decides stamp on the same rule; if present, withdraw naming that row instead of pushing the blocker.
+- Evidence: plans/jobs/ctx/9139.md, 9129.md, 6228.md, 6012.md; funnel.py --check exit 0.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | applied: 6228 withdrawn naming 6559; 6012 withdrawn | 19:50 |
+
+## L-358 · 2026-12-12 19:48 EST · Context — a gate nobody is forced to run is prose; wire it into the check that already gates the score
+- Mistake (general): transcript_check.py (19:20) correctly refused desc_v1 after a 19:33 edit dropped the B019 sentence, but consolidation_check.py on the same unit still exited 0, so the Unit 2 score could be quoted clean over a dropped locked-transcript sentence.
+- Fix: consolidation_check.py now runs transcript_check whenever TRANSCRIPT_v*.md + desc_v*.json exist and adds its defects (real unit-02 exit 1 naming B019, unit-01 exit 0, planted clean exit 0).
+- How another lane applies it: when you add a gate, call it from the existing score/report gate in the same commit; a standalone script + a rule line decays within one edit cycle.
+- Evidence: plans/context/consolidation_check.py transcript gate; desc_v1.json mtime 19:33, defect B019.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | applied: gate wired + planted/real tests this run | 19:48 |

@@ -134,6 +134,23 @@ def lesson_dup_ids(text):
     return ['L-%03d' % int(x) for x in dups]
 
 
+def dup_review_target(jt):
+    """DUP-REVIEW GATE (row 9159, Teamwork audit 39; repeat of L-349/8300):
+    a REVIEW-family row still open (pending/claimed/running/done-unreviewed)
+    whose named target row already carries a review verdict is a dead
+    duplicate handoff (8685->8675 REVIEW-1914 yes, 8773->8763 REVIEW-1913
+    yes, both pending >50m). Returns target row number or None. A closing
+    flip (status done/duplicate) passes so the duplicate can be retired."""
+    if fmval(jt, 'family') != 'REVIEW': return None
+    if fmval(jt, 'status') in ('done', 'duplicate', 'skipped', 'deferred'): return None
+    m = re.search(r'(?:Review [^\n]*?row|target row|reviews? row) (\d{4})\b', jt)
+    if not m: return None
+    tp = L + f'jobs/ctx/{m.group(1)}.md'
+    if not os.path.exists(tp): return None
+    tt = open(tp, errors='ignore').read(4000)
+    return m.group(1) if re.search(r'^\s+effective:\s*"?\s*(yes|no)\b', tt, re.M) else None
+
+
 def main(argv):
     if len(argv) < 2 or argv[0].startswith('-'):
         print(__doc__); return 1
@@ -215,6 +232,10 @@ def main(argv):
             _d = lesson_dup_ids(open(_f, encoding='utf-8', errors='ignore').read())
             if _d:
                 print(f'jobcommit: REFUSED {job_id} - duplicate lesson ids {", ".join(_d)} in plans/hq/LESSONS.md; renumber the later entry via plans/hq/lesson_id.py append/check and commit again'); return 7
+    # DUP-REVIEW GATE (row 9159): open REVIEW row for an already-verdicted target refuses.
+    _dup = dup_review_target(jt)
+    if _dup:
+        print(f'jobcommit: REFUSED {job_id} - duplicate review: target row {_dup} already carries a review verdict; close this row done/duplicate naming that verdict, never re-review'); return 10
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)

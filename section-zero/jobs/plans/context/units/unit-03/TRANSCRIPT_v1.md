@@ -16,7 +16,7 @@ B028  Think about a canoe and a kayak. Both are small boats with long histories.
 B029  They point almost the same way. Now look at the yacht. It's larger, and its design is more recent. Its arrow points a different way.
 B030  With one number, we could only say bigger or smaller. With a direction, we can see that the canoe and kayak are alike in more than one way: in size and in history.
 B031  Let's add a few more vessel words.
-B032  The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats. [NEW, proposed 19:40, row 9109: "So how can two boats point opposite ways?" | alt B "Isn't that strange?"]
+B032  The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats. [ALT-ADD only, default unchanged (Hadi 19:46), row 9109: contrast-line alternates]
 B033  Let's keep that picture for later. Now, back to the tray. Can you spot another pair whose arrows point in similar directions?
 B034  Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster?
 B035  They're similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.
