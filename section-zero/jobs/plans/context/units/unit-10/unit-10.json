@@ -1,29 +1,33 @@
 {
   "unit_id": "unit-10",
-  "title": "Reading the house map: directions everywhere → concept space",
+  "title": "The ball: every concept, islands and shared steps",
   "beats": [
-    "B076",
-    "B077",
-    "B078",
-    "B079"
+    "B079.1",
+    "B080",
+    "B081",
+    "B082",
+    "B082.1",
+    "B082.2",
+    "B082.3"
   ],
-  "beat_count": 4,
+  "beat_count": 7,
   "boundary": {
-    "starts": "B076 house map again (cabin vs manor)",
-    "ends": "B079 held fan of labelled directions, no camera move (B079a cut 509.5-511.5)",
-    "excludes": "B075a and earlier = old unit-12; B079a onward = old unit-14"
+    "starts": "B079a held fan grows into the tips-only ball (B079a)",
+    "ends": "B082c shared steps all over the ball (B082c)",
+    "excludes": "B079 and earlier = old unit-13; B082d onward = old unit-15"
   },
   "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
   "cut_range_s": "CLK by narration (ChatGPT numbering diverges after B068)",
-  "talking_point": "materials, size, age, location, speed have directions; \"this is our concept space\" (Doc 05:22Z)",
-  "arc": "ARC-9→10",
-  "sources": "B076-B079.md; Doc 2026-12-07T05:22Z",
+  "talking_point": "add every concept, tips cover a ball; nature / made / do clusters; man→woman-type steps everywhere; ~12,000 dims, calm",
+  "arc": "ARC-10",
+  "sources": "HADI_ARC ARC-10; B079a-B082c.md",
   "hold_beats": [],
   "low_hadi_words": false,
   "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
-  "maturity": "old 21-unit map boundary, NOT discussed with Hadi (renumbered unit-13→unit-10 by UNIT-ANCHOR-2303)",
+  "maturity": "old 21-unit map boundary, NOT discussed with Hadi (renumbered unit-14→unit-10 by UNIT-ANCHOR-2303)",
   "plan_ready": false,
   "json_writes": 0,
-  "prev_unit_id_21map": "unit-13",
-  "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-13; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5"
+  "prev_unit_id_21map": "unit-14",
+  "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-14; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5 | 23:40 EST: Hadi confirmed Unit 6 = B057–B065 + B059.1 (23:29), old unit-07 (B063–B065) absorbed; renumbered unit-11→unit-10.",
+  "beat_ids_note": "BEAT-IDS-2308: ids per plans/context/BEAT_IDS.md (Hadi 23:08; inserted beats = point numbers, letters = versions)"
 }

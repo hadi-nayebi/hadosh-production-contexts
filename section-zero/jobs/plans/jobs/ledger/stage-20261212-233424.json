@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U01-5",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: UPDF-APPLY-U01-5 fold computer/book/tray group clocks (B008 handoff/tray one clock, row 7176)",
+  "files": [
+   "system/scenes/section-zero/b001-005.json",
+   "system/scenes/section-zero/b006-010.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "fc85c6d10070b2b55725b14fb0f958febbacd882"
+ }
+]

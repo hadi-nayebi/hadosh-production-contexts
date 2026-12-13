@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-13 04:14 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-13 04:34 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -92,11 +92,11 @@
 | 0088 | B084 | W | deferred 18:20 CTX-W-B084 |
 | 0089 | B085 | W | deferred 18:20 CTX-W-B085 |
 | 0090 | B086 | W | deferred 18:20 CTX-W-B086 |
-| 0091 | B086a | W | deferred 18:20 CTX-W-B086a |
-| 0092 | B086b | W | deferred 18:20 CTX-W-B086b |
-| 0093 | B086c | W | deferred 18:20 CTX-W-B086c |
-| 0094 | B086d | W | deferred 18:20 CTX-W-B086d |
-| 0095 | B086e | W | deferred 18:20 CTX-W-B086e |
+| 0091 | B086.1 | W | deferred 18:20 CTX-W-B086a |
+| 0092 | B086.2 | W | deferred 18:20 CTX-W-B086b |
+| 0093 | B086.3 | W | deferred 18:20 CTX-W-B086c |
+| 0094 | B086.4 | W | deferred 18:20 CTX-W-B086d |
+| 0095 | B086.5 | W | deferred 18:20 CTX-W-B086e |
 | 0096 | B087 | W | deferred 18:20 CTX-W-B087 |
 | 0097 | B088 | W | done 18:30 CTX-W-B088 |
 | 0098 | B089 | W | done 23:26 CTX-W-B089 |
@@ -447,50 +447,50 @@
 | 0443 | B073 | S | deferred 18:20 CTX-S-B073 |
 | 0444 | B074 | S | deferred 18:20 CTX-S-B074 |
 | 0445 | B075 | S | deferred 18:20 CTX-S-B075 |
-| 0446 | B075a | S | deferred 18:20 CTX-S-B075a |
+| 0446 | B075.1 | S | deferred 18:20 CTX-S-B075a |
 | 0447 | B076 | S | deferred 18:20 CTX-S-B076 |
 | 0448 | B077 | S | deferred 18:20 CTX-S-B077 |
 | 0449 | B078 | S | deferred 18:20 CTX-S-B078 |
 | 0450 | B079 | S | deferred 18:20 CTX-S-B079 |
-| 0451 | B079a | S | deferred 18:20 CTX-S-B079a |
+| 0451 | B079.1 | S | deferred 18:20 CTX-S-B079a |
 | 0452 | B080 | S | deferred 18:20 CTX-S-B080 |
 | 0453 | B081 | S | deferred 18:20 CTX-S-B081 |
 | 0454 | B082 | S | deferred 18:20 CTX-S-B082 |
-| 0455 | B082a | S | deferred 18:20 CTX-S-B082a |
-| 0456 | B082b | S | deferred 18:20 CTX-S-B082b |
-| 0457 | B082c | S | deferred 18:20 CTX-S-B082c |
-| 0458 | B082d | S | deferred 18:20 CTX-S-B082d |
+| 0455 | B082.1 | S | deferred 18:20 CTX-S-B082a |
+| 0456 | B082.2 | S | deferred 18:20 CTX-S-B082b |
+| 0457 | B082.3 | S | deferred 18:20 CTX-S-B082c |
+| 0458 | B082.4 | S | deferred 18:20 CTX-S-B082d |
 | 0459 | B083 | S | deferred 18:20 CTX-S-B083 |
 | 0460 | B084 | S | deferred 18:20 CTX-S-B084 |
 | 0461 | B085 | S | deferred 18:20 CTX-S-B085 |
 | 0462 | B086 | S | deferred 18:20 CTX-S-B086 |
-| 0463 | B086a | S | deferred 18:20 CTX-S-B086a |
-| 0464 | B086b | S | deferred 18:20 CTX-S-B086b |
-| 0465 | B086c | S | deferred 18:20 CTX-S-B086c |
-| 0466 | B086d | S | deferred 18:20 CTX-S-B086d |
-| 0467 | B086e | S | deferred 18:20 CTX-S-B086e |
+| 0463 | B086.1 | S | deferred 18:20 CTX-S-B086a |
+| 0464 | B086.2 | S | deferred 18:20 CTX-S-B086b |
+| 0465 | B086.3 | S | deferred 18:20 CTX-S-B086c |
+| 0466 | B086.4 | S | deferred 18:20 CTX-S-B086d |
+| 0467 | B086.5 | S | deferred 18:20 CTX-S-B086e |
 | 0468 | B087 | S | deferred 18:20 CTX-S-B087 |
 | 0469 | B088 | S | deferred 18:20 CTX-S-B088 |
 | 0470 | B089 | S | deferred 18:20 CTX-S-B089 |
 | 0471 | B092 | S | deferred 18:20 CTX-S-B092 |
-| 0472 | B092a | S | deferred 18:20 CTX-S-B092a |
-| 0473 | B092b | S | deferred 18:20 CTX-S-B092b |
+| 0472 | B092.1 | S | deferred 18:20 CTX-S-B092a |
+| 0473 | B092.2 | S | deferred 18:20 CTX-S-B092b |
 | 0474 | B093 | S | deferred 18:20 CTX-S-B093 |
 | 0475 | B094 | S | deferred 18:20 CTX-S-B094 |
-| 0476 | B094a | S | deferred 18:20 CTX-S-B094a |
-| 0477 | B094b | S | deferred 18:20 CTX-S-B094b |
-| 0478 | B094c | S | deferred 18:20 CTX-S-B094c |
-| 0479 | B094d | S | deferred 18:20 CTX-S-B094d |
-| 0480 | B094e | S | deferred 18:20 CTX-S-B094e |
-| 0481 | B094f | S | deferred 18:20 CTX-S-B094f |
-| 0482 | B094g | S | deferred 18:20 CTX-S-B094g |
-| 0483 | B094h | S | deferred 18:20 CTX-S-B094h |
-| 0484 | B094i | S | deferred 18:20 CTX-S-B094i |
-| 0485 | B094j | S | deferred 18:20 CTX-S-B094j |
+| 0476 | B094.1 | S | deferred 18:20 CTX-S-B094a |
+| 0477 | B094.2 | S | deferred 18:20 CTX-S-B094b |
+| 0478 | B094.3 | S | deferred 18:20 CTX-S-B094c |
+| 0479 | B094.4 | S | deferred 18:20 CTX-S-B094d |
+| 0480 | B094.5 | S | deferred 18:20 CTX-S-B094e |
+| 0481 | B094.6 | S | deferred 18:20 CTX-S-B094f |
+| 0482 | B094.7 | S | deferred 18:20 CTX-S-B094g |
+| 0483 | B094.8 | S | deferred 18:20 CTX-S-B094h |
+| 0484 | B094.9 | S | deferred 18:20 CTX-S-B094i |
+| 0485 | B094.10 | S | deferred 18:20 CTX-S-B094j |
 | 0486 | B095 | S | deferred 18:20 CTX-S-B095 |
 | 0487 | B096 | S | deferred 18:20 CTX-S-B096 |
 | 0488 | B097 | S | deferred 18:20 CTX-S-B097 |
-| 0489 | B097a | S | deferred 18:20 CTX-S-B097a |
+| 0489 | B097.1 | S | deferred 18:20 CTX-S-B097a |
 | 0490 | B099 | S | deferred 18:20 CTX-S-B099 |
 | 0491 | B102 | S | deferred 18:20 CTX-S-B102 |
 | 0492 | B105 | S | deferred 18:20 CTX-S-B105 |
@@ -571,50 +571,50 @@
 | 0567 | B073 | R | deferred 18:20 CTX-R-B073 |
 | 0568 | B074 | R | deferred 18:20 CTX-R-B074 |
 | 0569 | B075 | R | deferred 18:20 CTX-R-B075 |
-| 0570 | B075a | R | deferred 18:20 CTX-R-B075a |
+| 0570 | B075.1 | R | deferred 18:20 CTX-R-B075a |
 | 0571 | B076 | R | deferred 18:20 CTX-R-B076 |
 | 0572 | B077 | R | deferred 18:20 CTX-R-B077 |
 | 0573 | B078 | R | deferred 18:20 CTX-R-B078 |
 | 0574 | B079 | R | deferred 18:20 CTX-R-B079 |
-| 0575 | B079a | R | deferred 18:20 CTX-R-B079a |
+| 0575 | B079.1 | R | deferred 18:20 CTX-R-B079a |
 | 0576 | B080 | R | deferred 18:20 CTX-R-B080 |
 | 0577 | B081 | R | deferred 18:20 CTX-R-B081 |
 | 0578 | B082 | R | deferred 18:20 CTX-R-B082 |
-| 0579 | B082a | R | deferred 18:20 CTX-R-B082a |
-| 0580 | B082b | R | deferred 18:20 CTX-R-B082b |
-| 0581 | B082c | R | deferred 18:20 CTX-R-B082c |
-| 0582 | B082d | R | deferred 18:20 CTX-R-B082d |
+| 0579 | B082.1 | R | deferred 18:20 CTX-R-B082a |
+| 0580 | B082.2 | R | deferred 18:20 CTX-R-B082b |
+| 0581 | B082.3 | R | deferred 18:20 CTX-R-B082c |
+| 0582 | B082.4 | R | deferred 18:20 CTX-R-B082d |
 | 0583 | B083 | R | deferred 18:20 CTX-R-B083 |
 | 0584 | B084 | R | deferred 18:20 CTX-R-B084 |
 | 0585 | B085 | R | deferred 18:20 CTX-R-B085 |
 | 0586 | B086 | R | deferred 18:20 CTX-R-B086 |
-| 0587 | B086a | R | deferred 18:20 CTX-R-B086a |
-| 0588 | B086b | R | deferred 18:20 CTX-R-B086b |
-| 0589 | B086c | R | deferred 18:20 CTX-R-B086c |
-| 0590 | B086d | R | deferred 18:20 CTX-R-B086d |
-| 0591 | B086e | R | deferred 18:20 CTX-R-B086e |
+| 0587 | B086.1 | R | deferred 18:20 CTX-R-B086a |
+| 0588 | B086.2 | R | deferred 18:20 CTX-R-B086b |
+| 0589 | B086.3 | R | deferred 18:20 CTX-R-B086c |
+| 0590 | B086.4 | R | deferred 18:20 CTX-R-B086d |
+| 0591 | B086.5 | R | deferred 18:20 CTX-R-B086e |
 | 0592 | B087 | R | deferred 18:20 CTX-R-B087 |
 | 0593 | B088 | R | deferred 18:20 CTX-R-B088 |
 | 0594 | B089 | R | deferred 18:20 CTX-R-B089 |
 | 0595 | B092 | R | deferred 18:20 CTX-R-B092 |
-| 0596 | B092a | R | deferred 18:20 CTX-R-B092a |
-| 0597 | B092b | R | deferred 18:20 CTX-R-B092b |
+| 0596 | B092.1 | R | deferred 18:20 CTX-R-B092a |
+| 0597 | B092.2 | R | deferred 18:20 CTX-R-B092b |
 | 0598 | B093 | R | deferred 18:20 CTX-R-B093 |
 | 0599 | B094 | R | deferred 18:20 CTX-R-B094 |
-| 0600 | B094a | R | deferred 18:20 CTX-R-B094a |
-| 0601 | B094b | R | deferred 18:20 CTX-R-B094b |
-| 0602 | B094c | R | deferred 18:20 CTX-R-B094c |
-| 0603 | B094d | R | deferred 18:20 CTX-R-B094d |
-| 0604 | B094e | R | deferred 18:20 CTX-R-B094e |
-| 0605 | B094f | R | deferred 18:20 CTX-R-B094f |
-| 0606 | B094g | R | deferred 18:20 CTX-R-B094g |
-| 0607 | B094h | R | deferred 18:20 CTX-R-B094h |
-| 0608 | B094i | R | deferred 18:20 CTX-R-B094i |
-| 0609 | B094j | R | deferred 18:20 CTX-R-B094j |
+| 0600 | B094.1 | R | deferred 18:20 CTX-R-B094a |
+| 0601 | B094.2 | R | deferred 18:20 CTX-R-B094b |
+| 0602 | B094.3 | R | deferred 18:20 CTX-R-B094c |
+| 0603 | B094.4 | R | deferred 18:20 CTX-R-B094d |
+| 0604 | B094.5 | R | deferred 18:20 CTX-R-B094e |
+| 0605 | B094.6 | R | deferred 18:20 CTX-R-B094f |
+| 0606 | B094.7 | R | deferred 18:20 CTX-R-B094g |
+| 0607 | B094.8 | R | deferred 18:20 CTX-R-B094h |
+| 0608 | B094.9 | R | deferred 18:20 CTX-R-B094i |
+| 0609 | B094.10 | R | deferred 18:20 CTX-R-B094j |
 | 0610 | B095 | R | deferred 18:20 CTX-R-B095 |
 | 0611 | B096 | R | deferred 18:20 CTX-R-B096 |
 | 0612 | B097 | R | deferred 18:20 CTX-R-B097 |
-| 0613 | B097a | R | deferred 18:20 CTX-R-B097a |
+| 0613 | B097.1 | R | deferred 18:20 CTX-R-B097a |
 | 0614 | B099 | R | deferred 18:20 CTX-R-B099 |
 | 0615 | B102 | R | deferred 18:20 CTX-R-B102 |
 | 0616 | B105 | R | deferred 18:20 CTX-R-B105 |
@@ -695,50 +695,50 @@
 | 0691 | B073 | W2 | deferred 18:20 CTX-W2-B073 |
 | 0692 | B074 | W2 | deferred 18:20 CTX-W2-B074 |
 | 0693 | B075 | W2 | deferred 18:20 CTX-W2-B075 |
-| 0694 | B075a | W2 | deferred 18:20 CTX-W2-B075a |
+| 0694 | B075.1 | W2 | deferred 18:20 CTX-W2-B075a |
 | 0695 | B076 | W2 | deferred 18:20 CTX-W2-B076 |
 | 0696 | B077 | W2 | deferred 18:20 CTX-W2-B077 |
 | 0697 | B078 | W2 | deferred 18:20 CTX-W2-B078 |
 | 0698 | B079 | W2 | deferred 18:20 CTX-W2-B079 |
-| 0699 | B079a | W2 | deferred 18:20 CTX-W2-B079a |
+| 0699 | B079.1 | W2 | deferred 18:20 CTX-W2-B079a |
 | 0700 | B080 | W2 | deferred 18:20 CTX-W2-B080 |
 | 0701 | B081 | W2 | deferred 18:20 CTX-W2-B081 |
 | 0702 | B082 | W2 | deferred 18:20 CTX-W2-B082 |
-| 0703 | B082a | W2 | deferred 18:20 CTX-W2-B082a |
-| 0704 | B082b | W2 | deferred 18:20 CTX-W2-B082b |
-| 0705 | B082c | W2 | deferred 18:20 CTX-W2-B082c |
-| 0706 | B082d | W2 | deferred 18:20 CTX-W2-B082d |
+| 0703 | B082.1 | W2 | deferred 18:20 CTX-W2-B082a |
+| 0704 | B082.2 | W2 | deferred 18:20 CTX-W2-B082b |
+| 0705 | B082.3 | W2 | deferred 18:20 CTX-W2-B082c |
+| 0706 | B082.4 | W2 | deferred 18:20 CTX-W2-B082d |
 | 0707 | B083 | W2 | deferred 18:20 CTX-W2-B083 |
 | 0708 | B084 | W2 | deferred 18:20 CTX-W2-B084 |
 | 0709 | B085 | W2 | deferred 18:20 CTX-W2-B085 |
 | 0710 | B086 | W2 | deferred 18:20 CTX-W2-B086 |
-| 0711 | B086a | W2 | deferred 18:20 CTX-W2-B086a |
-| 0712 | B086b | W2 | deferred 18:20 CTX-W2-B086b |
-| 0713 | B086c | W2 | deferred 18:20 CTX-W2-B086c |
-| 0714 | B086d | W2 | deferred 18:20 CTX-W2-B086d |
-| 0715 | B086e | W2 | deferred 18:20 CTX-W2-B086e |
+| 0711 | B086.1 | W2 | deferred 18:20 CTX-W2-B086a |
+| 0712 | B086.2 | W2 | deferred 18:20 CTX-W2-B086b |
+| 0713 | B086.3 | W2 | deferred 18:20 CTX-W2-B086c |
+| 0714 | B086.4 | W2 | deferred 18:20 CTX-W2-B086d |
+| 0715 | B086.5 | W2 | deferred 18:20 CTX-W2-B086e |
 | 0716 | B087 | W2 | deferred 18:20 CTX-W2-B087 |
 | 0717 | B088 | W2 | deferred 18:20 CTX-W2-B088 |
 | 0718 | B089 | W2 | deferred 18:20 CTX-W2-B089 |
 | 0719 | B092 | W2 | deferred 18:20 CTX-W2-B092 |
-| 0720 | B092a | W2 | deferred 18:20 CTX-W2-B092a |
-| 0721 | B092b | W2 | deferred 18:20 CTX-W2-B092b |
+| 0720 | B092.1 | W2 | deferred 18:20 CTX-W2-B092a |
+| 0721 | B092.2 | W2 | deferred 18:20 CTX-W2-B092b |
 | 0722 | B093 | W2 | deferred 18:20 CTX-W2-B093 |
 | 0723 | B094 | W2 | deferred 18:20 CTX-W2-B094 |
-| 0724 | B094a | W2 | deferred 18:20 CTX-W2-B094a |
-| 0725 | B094b | W2 | deferred 18:20 CTX-W2-B094b |
-| 0726 | B094c | W2 | deferred 18:20 CTX-W2-B094c |
-| 0727 | B094d | W2 | deferred 18:20 CTX-W2-B094d |
-| 0728 | B094e | W2 | deferred 18:20 CTX-W2-B094e |
-| 0729 | B094f | W2 | deferred 18:20 CTX-W2-B094f |
-| 0730 | B094g | W2 | deferred 18:20 CTX-W2-B094g |
-| 0731 | B094h | W2 | deferred 18:20 CTX-W2-B094h |
-| 0732 | B094i | W2 | deferred 18:20 CTX-W2-B094i |
-| 0733 | B094j | W2 | deferred 18:20 CTX-W2-B094j |
+| 0724 | B094.1 | W2 | deferred 18:20 CTX-W2-B094a |
+| 0725 | B094.2 | W2 | deferred 18:20 CTX-W2-B094b |
+| 0726 | B094.3 | W2 | deferred 18:20 CTX-W2-B094c |
+| 0727 | B094.4 | W2 | deferred 18:20 CTX-W2-B094d |
+| 0728 | B094.5 | W2 | deferred 18:20 CTX-W2-B094e |
+| 0729 | B094.6 | W2 | deferred 18:20 CTX-W2-B094f |
+| 0730 | B094.7 | W2 | deferred 18:20 CTX-W2-B094g |
+| 0731 | B094.8 | W2 | deferred 18:20 CTX-W2-B094h |
+| 0732 | B094.9 | W2 | deferred 18:20 CTX-W2-B094i |
+| 0733 | B094.10 | W2 | deferred 18:20 CTX-W2-B094j |
 | 0734 | B095 | W2 | deferred 18:20 CTX-W2-B095 |
 | 0735 | B096 | W2 | deferred 18:20 CTX-W2-B096 |
 | 0736 | B097 | W2 | deferred 18:20 CTX-W2-B097 |
-| 0737 | B097a | W2 | deferred 18:20 CTX-W2-B097a |
+| 0737 | B097.1 | W2 | deferred 18:20 CTX-W2-B097a |
 | 0738 | B099 | W2 | deferred 18:20 CTX-W2-B099 |
 | 0739 | B102 | W2 | deferred 18:20 CTX-W2-B102 |
 | 0740 | B105 | W2 | deferred 18:20 CTX-W2-B105 |
@@ -819,50 +819,50 @@
 | 0815 | B073 | H2 | deferred 18:20 CTX-H2-B073 |
 | 0816 | B074 | H2 | deferred 18:20 CTX-H2-B074 |
 | 0817 | B075 | H2 | deferred 18:20 CTX-H2-B075 |
-| 0818 | B075a | H2 | deferred 18:20 CTX-H2-B075a |
+| 0818 | B075.1 | H2 | deferred 18:20 CTX-H2-B075a |
 | 0819 | B076 | H2 | deferred 18:20 CTX-H2-B076 |
 | 0820 | B077 | H2 | deferred 18:20 CTX-H2-B077 |
 | 0821 | B078 | H2 | deferred 18:20 CTX-H2-B078 |
 | 0822 | B079 | H2 | deferred 18:20 CTX-H2-B079 |
-| 0823 | B079a | H2 | deferred 18:20 CTX-H2-B079a |
+| 0823 | B079.1 | H2 | deferred 18:20 CTX-H2-B079a |
 | 0824 | B080 | H2 | deferred 18:20 CTX-H2-B080 |
 | 0825 | B081 | H2 | deferred 18:20 CTX-H2-B081 |
 | 0826 | B082 | H2 | deferred 18:20 CTX-H2-B082 |
-| 0827 | B082a | H2 | deferred 18:20 CTX-H2-B082a |
-| 0828 | B082b | H2 | deferred 18:20 CTX-H2-B082b |
-| 0829 | B082c | H2 | deferred 18:20 CTX-H2-B082c |
-| 0830 | B082d | H2 | deferred 18:20 CTX-H2-B082d |
+| 0827 | B082.1 | H2 | deferred 18:20 CTX-H2-B082a |
+| 0828 | B082.2 | H2 | deferred 18:20 CTX-H2-B082b |
+| 0829 | B082.3 | H2 | deferred 18:20 CTX-H2-B082c |
+| 0830 | B082.4 | H2 | deferred 18:20 CTX-H2-B082d |
 | 0831 | B083 | H2 | deferred 18:20 CTX-H2-B083 |
 | 0832 | B084 | H2 | deferred 18:20 CTX-H2-B084 |
 | 0833 | B085 | H2 | deferred 18:20 CTX-H2-B085 |
 | 0834 | B086 | H2 | deferred 18:20 CTX-H2-B086 |
-| 0835 | B086a | H2 | deferred 18:20 CTX-H2-B086a |
-| 0836 | B086b | H2 | deferred 18:20 CTX-H2-B086b |
-| 0837 | B086c | H2 | deferred 18:20 CTX-H2-B086c |
-| 0838 | B086d | H2 | deferred 18:20 CTX-H2-B086d |
-| 0839 | B086e | H2 | deferred 18:20 CTX-H2-B086e |
+| 0835 | B086.1 | H2 | deferred 18:20 CTX-H2-B086a |
+| 0836 | B086.2 | H2 | deferred 18:20 CTX-H2-B086b |
+| 0837 | B086.3 | H2 | deferred 18:20 CTX-H2-B086c |
+| 0838 | B086.4 | H2 | deferred 18:20 CTX-H2-B086d |
+| 0839 | B086.5 | H2 | deferred 18:20 CTX-H2-B086e |
 | 0840 | B087 | H2 | deferred 18:20 CTX-H2-B087 |
 | 0841 | B088 | H2 | deferred 18:20 CTX-H2-B088 |
 | 0842 | B089 | H2 | deferred 18:20 CTX-H2-B089 |
 | 0843 | B092 | H2 | deferred 18:20 CTX-H2-B092 |
-| 0844 | B092a | H2 | deferred 18:20 CTX-H2-B092a |
-| 0845 | B092b | H2 | deferred 18:20 CTX-H2-B092b |
+| 0844 | B092.1 | H2 | deferred 18:20 CTX-H2-B092a |
+| 0845 | B092.2 | H2 | deferred 18:20 CTX-H2-B092b |
 | 0846 | B093 | H2 | deferred 18:20 CTX-H2-B093 |
 | 0847 | B094 | H2 | deferred 18:20 CTX-H2-B094 |
-| 0848 | B094a | H2 | deferred 18:20 CTX-H2-B094a |
-| 0849 | B094b | H2 | deferred 18:20 CTX-H2-B094b |
-| 0850 | B094c | H2 | deferred 18:20 CTX-H2-B094c |
-| 0851 | B094d | H2 | deferred 18:20 CTX-H2-B094d |
-| 0852 | B094e | H2 | deferred 18:20 CTX-H2-B094e |
-| 0853 | B094f | H2 | deferred 18:20 CTX-H2-B094f |
-| 0854 | B094g | H2 | deferred 18:20 CTX-H2-B094g |
-| 0855 | B094h | H2 | deferred 18:20 CTX-H2-B094h |
-| 0856 | B094i | H2 | deferred 18:20 CTX-H2-B094i |
-| 0857 | B094j | H2 | deferred 18:20 CTX-H2-B094j |
+| 0848 | B094.1 | H2 | deferred 18:20 CTX-H2-B094a |
+| 0849 | B094.2 | H2 | deferred 18:20 CTX-H2-B094b |
+| 0850 | B094.3 | H2 | deferred 18:20 CTX-H2-B094c |
+| 0851 | B094.4 | H2 | deferred 18:20 CTX-H2-B094d |
+| 0852 | B094.5 | H2 | deferred 18:20 CTX-H2-B094e |
+| 0853 | B094.6 | H2 | deferred 18:20 CTX-H2-B094f |
+| 0854 | B094.7 | H2 | deferred 18:20 CTX-H2-B094g |
+| 0855 | B094.8 | H2 | deferred 18:20 CTX-H2-B094h |
+| 0856 | B094.9 | H2 | deferred 18:20 CTX-H2-B094i |
+| 0857 | B094.10 | H2 | deferred 18:20 CTX-H2-B094j |
 | 0858 | B095 | H2 | deferred 18:20 CTX-H2-B095 |
 | 0859 | B096 | H2 | deferred 18:20 CTX-H2-B096 |
 | 0860 | B097 | H2 | deferred 18:20 CTX-H2-B097 |
-| 0861 | B097a | H2 | deferred 18:20 CTX-H2-B097a |
+| 0861 | B097.1 | H2 | deferred 18:20 CTX-H2-B097a |
 | 0862 | B099 | H2 | deferred 18:20 CTX-H2-B099 |
 | 0863 | B102 | H2 | deferred 18:20 CTX-H2-B102 |
 | 0864 | B105 | H2 | deferred 18:20 CTX-H2-B105 |
@@ -943,50 +943,50 @@
 | 0939 | B073 | S2 | deferred 18:20 CTX-S2-B073 |
 | 0940 | B074 | S2 | deferred 18:20 CTX-S2-B074 |
 | 0941 | B075 | S2 | deferred 18:20 CTX-S2-B075 |
-| 0942 | B075a | S2 | deferred 18:20 CTX-S2-B075a |
+| 0942 | B075.1 | S2 | deferred 18:20 CTX-S2-B075a |
 | 0943 | B076 | S2 | deferred 18:20 CTX-S2-B076 |
 | 0944 | B077 | S2 | deferred 18:20 CTX-S2-B077 |
 | 0945 | B078 | S2 | deferred 18:20 CTX-S2-B078 |
 | 0946 | B079 | S2 | deferred 18:20 CTX-S2-B079 |
-| 0947 | B079a | S2 | deferred 18:20 CTX-S2-B079a |
+| 0947 | B079.1 | S2 | deferred 18:20 CTX-S2-B079a |
 | 0948 | B080 | S2 | deferred 18:20 CTX-S2-B080 |
 | 0949 | B081 | S2 | deferred 18:20 CTX-S2-B081 |
 | 0950 | B082 | S2 | deferred 18:20 CTX-S2-B082 |
-| 0951 | B082a | S2 | deferred 18:20 CTX-S2-B082a |
-| 0952 | B082b | S2 | deferred 18:20 CTX-S2-B082b |
-| 0953 | B082c | S2 | deferred 18:20 CTX-S2-B082c |
-| 0954 | B082d | S2 | deferred 18:20 CTX-S2-B082d |
+| 0951 | B082.1 | S2 | deferred 18:20 CTX-S2-B082a |
+| 0952 | B082.2 | S2 | deferred 18:20 CTX-S2-B082b |
+| 0953 | B082.3 | S2 | deferred 18:20 CTX-S2-B082c |
+| 0954 | B082.4 | S2 | deferred 18:20 CTX-S2-B082d |
 | 0955 | B083 | S2 | deferred 18:20 CTX-S2-B083 |
 | 0956 | B084 | S2 | deferred 18:20 CTX-S2-B084 |
 | 0957 | B085 | S2 | deferred 18:20 CTX-S2-B085 |
 | 0958 | B086 | S2 | deferred 18:20 CTX-S2-B086 |
-| 0959 | B086a | S2 | deferred 18:20 CTX-S2-B086a |
-| 0960 | B086b | S2 | deferred 18:20 CTX-S2-B086b |
-| 0961 | B086c | S2 | deferred 18:20 CTX-S2-B086c |
-| 0962 | B086d | S2 | deferred 18:20 CTX-S2-B086d |
-| 0963 | B086e | S2 | deferred 18:20 CTX-S2-B086e |
+| 0959 | B086.1 | S2 | deferred 18:20 CTX-S2-B086a |
+| 0960 | B086.2 | S2 | deferred 18:20 CTX-S2-B086b |
+| 0961 | B086.3 | S2 | deferred 18:20 CTX-S2-B086c |
+| 0962 | B086.4 | S2 | deferred 18:20 CTX-S2-B086d |
+| 0963 | B086.5 | S2 | deferred 18:20 CTX-S2-B086e |
 | 0964 | B087 | S2 | deferred 18:20 CTX-S2-B087 |
 | 0965 | B088 | S2 | deferred 18:20 CTX-S2-B088 |
 | 0966 | B089 | S2 | deferred 18:20 CTX-S2-B089 |
 | 0967 | B092 | S2 | deferred 18:20 CTX-S2-B092 |
-| 0968 | B092a | S2 | deferred 18:20 CTX-S2-B092a |
-| 0969 | B092b | S2 | deferred 18:20 CTX-S2-B092b |
+| 0968 | B092.1 | S2 | deferred 18:20 CTX-S2-B092a |
+| 0969 | B092.2 | S2 | deferred 18:20 CTX-S2-B092b |
 | 0970 | B093 | S2 | deferred 18:20 CTX-S2-B093 |
 | 0971 | B094 | S2 | deferred 18:20 CTX-S2-B094 |
-| 0972 | B094a | S2 | deferred 18:20 CTX-S2-B094a |
-| 0973 | B094b | S2 | deferred 18:20 CTX-S2-B094b |
-| 0974 | B094c | S2 | deferred 18:20 CTX-S2-B094c |
-| 0975 | B094d | S2 | deferred 18:20 CTX-S2-B094d |
-| 0976 | B094e | S2 | deferred 18:20 CTX-S2-B094e |
-| 0977 | B094f | S2 | deferred 18:20 CTX-S2-B094f |
-| 0978 | B094g | S2 | deferred 18:20 CTX-S2-B094g |
-| 0979 | B094h | S2 | deferred 18:20 CTX-S2-B094h |
-| 0980 | B094i | S2 | deferred 18:20 CTX-S2-B094i |
-| 0981 | B094j | S2 | deferred 18:20 CTX-S2-B094j |
+| 0972 | B094.1 | S2 | deferred 18:20 CTX-S2-B094a |
+| 0973 | B094.2 | S2 | deferred 18:20 CTX-S2-B094b |
+| 0974 | B094.3 | S2 | deferred 18:20 CTX-S2-B094c |
+| 0975 | B094.4 | S2 | deferred 18:20 CTX-S2-B094d |
+| 0976 | B094.5 | S2 | deferred 18:20 CTX-S2-B094e |
+| 0977 | B094.6 | S2 | deferred 18:20 CTX-S2-B094f |
+| 0978 | B094.7 | S2 | deferred 18:20 CTX-S2-B094g |
+| 0979 | B094.8 | S2 | deferred 18:20 CTX-S2-B094h |
+| 0980 | B094.9 | S2 | deferred 18:20 CTX-S2-B094i |
+| 0981 | B094.10 | S2 | deferred 18:20 CTX-S2-B094j |
 | 0982 | B095 | S2 | deferred 18:20 CTX-S2-B095 |
 | 0983 | B096 | S2 | deferred 18:20 CTX-S2-B096 |
 | 0984 | B097 | S2 | deferred 18:20 CTX-S2-B097 |
-| 0985 | B097a | S2 | deferred 18:20 CTX-S2-B097a |
+| 0985 | B097.1 | S2 | deferred 18:20 CTX-S2-B097a |
 | 0986 | B099 | S2 | deferred 18:20 CTX-S2-B099 |
 | 0987 | B102 | S2 | deferred 18:20 CTX-S2-B102 |
 | 0988 | B105 | S2 | deferred 18:20 CTX-S2-B105 |
@@ -1152,50 +1152,50 @@
 | 1148 | B073 | N | deferred 18:20 CTX-N-B073 |
 | 1149 | B074 | N | deferred 18:20 CTX-N-B074 |
 | 1150 | B075 | N | deferred 18:20 CTX-N-B075 |
-| 1151 | B075a | N | deferred 18:20 CTX-N-B075a |
+| 1151 | B075.1 | N | deferred 18:20 CTX-N-B075a |
 | 1152 | B076 | N | deferred 18:20 CTX-N-B076 |
 | 1153 | B077 | N | deferred 18:20 CTX-N-B077 |
 | 1154 | B078 | N | deferred 18:20 CTX-N-B078 |
 | 1155 | B079 | N | deferred 18:20 CTX-N-B079 |
-| 1156 | B079a | N | deferred 18:20 CTX-N-B079a |
+| 1156 | B079.1 | N | deferred 18:20 CTX-N-B079a |
 | 1157 | B080 | N | deferred 18:20 CTX-N-B080 |
 | 1158 | B081 | N | deferred 18:20 CTX-N-B081 |
 | 1159 | B082 | N | deferred 18:20 CTX-N-B082 |
-| 1160 | B082a | N | deferred 18:20 CTX-N-B082a |
-| 1161 | B082b | N | deferred 18:20 CTX-N-B082b |
-| 1162 | B082c | N | deferred 18:20 CTX-N-B082c |
-| 1163 | B082d | N | deferred 18:20 CTX-N-B082d |
+| 1160 | B082.1 | N | deferred 18:20 CTX-N-B082a |
+| 1161 | B082.2 | N | deferred 18:20 CTX-N-B082b |
+| 1162 | B082.3 | N | deferred 18:20 CTX-N-B082c |
+| 1163 | B082.4 | N | deferred 18:20 CTX-N-B082d |
 | 1164 | B083 | N | deferred 18:20 CTX-N-B083 |
 | 1165 | B084 | N | deferred 18:20 CTX-N-B084 |
 | 1166 | B085 | N | deferred 18:20 CTX-N-B085 |
 | 1167 | B086 | N | deferred 18:20 CTX-N-B086 |
-| 1168 | B086a | N | deferred 18:20 CTX-N-B086a |
-| 1169 | B086b | N | deferred 18:20 CTX-N-B086b |
-| 1170 | B086c | N | deferred 18:20 CTX-N-B086c |
-| 1171 | B086d | N | deferred 18:20 CTX-N-B086d |
-| 1172 | B086e | N | deferred 18:20 CTX-N-B086e |
+| 1168 | B086.1 | N | deferred 18:20 CTX-N-B086a |
+| 1169 | B086.2 | N | deferred 18:20 CTX-N-B086b |
+| 1170 | B086.3 | N | deferred 18:20 CTX-N-B086c |
+| 1171 | B086.4 | N | deferred 18:20 CTX-N-B086d |
+| 1172 | B086.5 | N | deferred 18:20 CTX-N-B086e |
 | 1173 | B087 | N | deferred 18:20 CTX-N-B087 |
 | 1174 | B088 | N | deferred 18:20 CTX-N-B088 |
 | 1175 | B089 | N | deferred 18:20 CTX-N-B089 |
 | 1176 | B092 | N | deferred 18:20 CTX-N-B092 |
-| 1177 | B092a | N | deferred 18:20 CTX-N-B092a |
-| 1178 | B092b | N | deferred 18:20 CTX-N-B092b |
+| 1177 | B092.1 | N | deferred 18:20 CTX-N-B092a |
+| 1178 | B092.2 | N | deferred 18:20 CTX-N-B092b |
 | 1179 | B093 | N | deferred 18:20 CTX-N-B093 |
 | 1180 | B094 | N | deferred 18:20 CTX-N-B094 |
-| 1181 | B094a | N | deferred 18:20 CTX-N-B094a |
-| 1182 | B094b | N | deferred 18:20 CTX-N-B094b |
-| 1183 | B094c | N | deferred 18:20 CTX-N-B094c |
-| 1184 | B094d | N | deferred 18:20 CTX-N-B094d |
-| 1185 | B094e | N | deferred 18:20 CTX-N-B094e |
-| 1186 | B094f | N | deferred 18:20 CTX-N-B094f |
-| 1187 | B094g | N | deferred 18:20 CTX-N-B094g |
-| 1188 | B094h | N | deferred 18:20 CTX-N-B094h |
-| 1189 | B094i | N | deferred 18:20 CTX-N-B094i |
-| 1190 | B094j | N | deferred 18:20 CTX-N-B094j |
+| 1181 | B094.1 | N | deferred 18:20 CTX-N-B094a |
+| 1182 | B094.2 | N | deferred 18:20 CTX-N-B094b |
+| 1183 | B094.3 | N | deferred 18:20 CTX-N-B094c |
+| 1184 | B094.4 | N | deferred 18:20 CTX-N-B094d |
+| 1185 | B094.5 | N | deferred 18:20 CTX-N-B094e |
+| 1186 | B094.6 | N | deferred 18:20 CTX-N-B094f |
+| 1187 | B094.7 | N | deferred 18:20 CTX-N-B094g |
+| 1188 | B094.8 | N | deferred 18:20 CTX-N-B094h |
+| 1189 | B094.9 | N | deferred 18:20 CTX-N-B094i |
+| 1190 | B094.10 | N | deferred 18:20 CTX-N-B094j |
 | 1191 | B095 | N | deferred 18:20 CTX-N-B095 |
 | 1192 | B096 | N | deferred 18:20 CTX-N-B096 |
 | 1193 | B097 | N | deferred 18:20 CTX-N-B097 |
-| 1194 | B097a | N | deferred 18:20 CTX-N-B097a |
+| 1194 | B097.1 | N | deferred 18:20 CTX-N-B097a |
 | 1195 | B099 | N | deferred 18:20 CTX-N-B099 |
 | 1196 | B102 | N | deferred 18:20 CTX-N-B102 |
 | 1197 | B105 | N | deferred 18:20 CTX-N-B105 |
@@ -1237,50 +1237,50 @@
 | 1233 | B073 | A | deferred 18:20 CTX-A-B073 |
 | 1234 | B074 | A | deferred 18:20 CTX-A-B074 |
 | 1235 | B075 | A | deferred 18:20 CTX-A-B075 |
-| 1236 | B075a | A | deferred 18:20 CTX-A-B075a |
+| 1236 | B075.1 | A | deferred 18:20 CTX-A-B075a |
 | 1237 | B076 | A | deferred 18:20 CTX-A-B076 |
 | 1238 | B077 | A | deferred 18:20 CTX-A-B077 |
 | 1239 | B078 | A | deferred 18:20 CTX-A-B078 |
 | 1240 | B079 | A | deferred 18:20 CTX-A-B079 |
-| 1241 | B079a | A | deferred 18:20 CTX-A-B079a |
+| 1241 | B079.1 | A | deferred 18:20 CTX-A-B079a |
 | 1242 | B080 | A | deferred 18:20 CTX-A-B080 |
 | 1243 | B081 | A | deferred 18:20 CTX-A-B081 |
 | 1244 | B082 | A | deferred 18:20 CTX-A-B082 |
-| 1245 | B082a | A | deferred 18:20 CTX-A-B082a |
-| 1246 | B082b | A | deferred 18:20 CTX-A-B082b |
-| 1247 | B082c | A | deferred 18:20 CTX-A-B082c |
-| 1248 | B082d | A | deferred 18:20 CTX-A-B082d |
+| 1245 | B082.1 | A | deferred 18:20 CTX-A-B082a |
+| 1246 | B082.2 | A | deferred 18:20 CTX-A-B082b |
+| 1247 | B082.3 | A | deferred 18:20 CTX-A-B082c |
+| 1248 | B082.4 | A | deferred 18:20 CTX-A-B082d |
 | 1249 | B083 | A | deferred 18:20 CTX-A-B083 |
 | 1250 | B084 | A | deferred 18:20 CTX-A-B084 |
 | 1251 | B085 | A | deferred 18:20 CTX-A-B085 |
 | 1252 | B086 | A | deferred 18:20 CTX-A-B086 |
-| 1253 | B086a | A | deferred 18:20 CTX-A-B086a |
-| 1254 | B086b | A | deferred 18:20 CTX-A-B086b |
-| 1255 | B086c | A | deferred 18:20 CTX-A-B086c |
-| 1256 | B086d | A | deferred 18:20 CTX-A-B086d |
-| 1257 | B086e | A | deferred 18:20 CTX-A-B086e |
+| 1253 | B086.1 | A | deferred 18:20 CTX-A-B086a |
+| 1254 | B086.2 | A | deferred 18:20 CTX-A-B086b |
+| 1255 | B086.3 | A | deferred 18:20 CTX-A-B086c |
+| 1256 | B086.4 | A | deferred 18:20 CTX-A-B086d |
+| 1257 | B086.5 | A | deferred 18:20 CTX-A-B086e |
 | 1258 | B087 | A | deferred 18:20 CTX-A-B087 |
 | 1259 | B088 | A | deferred 18:20 CTX-A-B088 |
 | 1260 | B089 | A | deferred 18:20 CTX-A-B089 |
 | 1261 | B092 | A | deferred 18:20 CTX-A-B092 |
-| 1262 | B092a | A | deferred 18:20 CTX-A-B092a |
-| 1263 | B092b | A | deferred 18:20 CTX-A-B092b |
+| 1262 | B092.1 | A | deferred 18:20 CTX-A-B092a |
+| 1263 | B092.2 | A | deferred 18:20 CTX-A-B092b |
 | 1264 | B093 | A | deferred 18:20 CTX-A-B093 |
 | 1265 | B094 | A | deferred 18:20 CTX-A-B094 |
-| 1266 | B094a | A | deferred 18:20 CTX-A-B094a |
-| 1267 | B094b | A | deferred 18:20 CTX-A-B094b |
-| 1268 | B094c | A | deferred 18:20 CTX-A-B094c |
-| 1269 | B094d | A | deferred 18:20 CTX-A-B094d |
-| 1270 | B094e | A | deferred 18:20 CTX-A-B094e |
-| 1271 | B094f | A | deferred 18:20 CTX-A-B094f |
-| 1272 | B094g | A | deferred 18:20 CTX-A-B094g |
-| 1273 | B094h | A | deferred 18:20 CTX-A-B094h |
-| 1274 | B094i | A | deferred 18:20 CTX-A-B094i |
-| 1275 | B094j | A | deferred 18:20 CTX-A-B094j |
+| 1266 | B094.1 | A | deferred 18:20 CTX-A-B094a |
+| 1267 | B094.2 | A | deferred 18:20 CTX-A-B094b |
+| 1268 | B094.3 | A | deferred 18:20 CTX-A-B094c |
+| 1269 | B094.4 | A | deferred 18:20 CTX-A-B094d |
+| 1270 | B094.5 | A | deferred 18:20 CTX-A-B094e |
+| 1271 | B094.6 | A | deferred 18:20 CTX-A-B094f |
+| 1272 | B094.7 | A | deferred 18:20 CTX-A-B094g |
+| 1273 | B094.8 | A | deferred 18:20 CTX-A-B094h |
+| 1274 | B094.9 | A | deferred 18:20 CTX-A-B094i |
+| 1275 | B094.10 | A | deferred 18:20 CTX-A-B094j |
 | 1276 | B095 | A | deferred 18:20 CTX-A-B095 |
 | 1277 | B096 | A | deferred 18:20 CTX-A-B096 |
 | 1278 | B097 | A | deferred 18:20 CTX-A-B097 |
-| 1279 | B097a | A | deferred 18:20 CTX-A-B097a |
+| 1279 | B097.1 | A | deferred 18:20 CTX-A-B097a |
 | 1280 | B099 | A | deferred 18:20 CTX-A-B099 |
 | 1281 | B102 | A | deferred 18:20 CTX-A-B102 |
 | 1282 | B105 | A | deferred 18:20 CTX-A-B105 |
@@ -1322,50 +1322,50 @@
 | 1318 | B073 | N2 | deferred 18:20 CTX-N2-B073 |
 | 1319 | B074 | N2 | deferred 18:20 CTX-N2-B074 |
 | 1320 | B075 | N2 | deferred 18:20 CTX-N2-B075 |
-| 1321 | B075a | N2 | deferred 18:20 CTX-N2-B075a |
+| 1321 | B075.1 | N2 | deferred 18:20 CTX-N2-B075a |
 | 1322 | B076 | N2 | deferred 18:20 CTX-N2-B076 |
 | 1323 | B077 | N2 | deferred 18:20 CTX-N2-B077 |
 | 1324 | B078 | N2 | deferred 18:20 CTX-N2-B078 |
 | 1325 | B079 | N2 | deferred 18:20 CTX-N2-B079 |
-| 1326 | B079a | N2 | deferred 18:20 CTX-N2-B079a |
+| 1326 | B079.1 | N2 | deferred 18:20 CTX-N2-B079a |
 | 1327 | B080 | N2 | deferred 18:20 CTX-N2-B080 |
 | 1328 | B081 | N2 | deferred 18:20 CTX-N2-B081 |
 | 1329 | B082 | N2 | deferred 18:20 CTX-N2-B082 |
-| 1330 | B082a | N2 | deferred 18:20 CTX-N2-B082a |
-| 1331 | B082b | N2 | deferred 18:20 CTX-N2-B082b |
-| 1332 | B082c | N2 | deferred 18:20 CTX-N2-B082c |
-| 1333 | B082d | N2 | deferred 18:20 CTX-N2-B082d |
+| 1330 | B082.1 | N2 | deferred 18:20 CTX-N2-B082a |
+| 1331 | B082.2 | N2 | deferred 18:20 CTX-N2-B082b |
+| 1332 | B082.3 | N2 | deferred 18:20 CTX-N2-B082c |
+| 1333 | B082.4 | N2 | deferred 18:20 CTX-N2-B082d |
 | 1334 | B083 | N2 | deferred 18:20 CTX-N2-B083 |
 | 1335 | B084 | N2 | deferred 18:20 CTX-N2-B084 |
 | 1336 | B085 | N2 | deferred 18:20 CTX-N2-B085 |
 | 1337 | B086 | N2 | deferred 18:20 CTX-N2-B086 |
-| 1338 | B086a | N2 | deferred 18:20 CTX-N2-B086a |
-| 1339 | B086b | N2 | deferred 18:20 CTX-N2-B086b |
-| 1340 | B086c | N2 | deferred 18:20 CTX-N2-B086c |
-| 1341 | B086d | N2 | deferred 18:20 CTX-N2-B086d |
-| 1342 | B086e | N2 | deferred 18:20 CTX-N2-B086e |
+| 1338 | B086.1 | N2 | deferred 18:20 CTX-N2-B086a |
+| 1339 | B086.2 | N2 | deferred 18:20 CTX-N2-B086b |
+| 1340 | B086.3 | N2 | deferred 18:20 CTX-N2-B086c |
+| 1341 | B086.4 | N2 | deferred 18:20 CTX-N2-B086d |
+| 1342 | B086.5 | N2 | deferred 18:20 CTX-N2-B086e |
 | 1343 | B087 | N2 | deferred 18:20 CTX-N2-B087 |
 | 1344 | B088 | N2 | deferred 18:20 CTX-N2-B088 |
 | 1345 | B089 | N2 | deferred 18:20 CTX-N2-B089 |
 | 1346 | B092 | N2 | deferred 18:20 CTX-N2-B092 |
-| 1347 | B092a | N2 | deferred 18:20 CTX-N2-B092a |
-| 1348 | B092b | N2 | deferred 18:20 CTX-N2-B092b |
+| 1347 | B092.1 | N2 | deferred 18:20 CTX-N2-B092a |
+| 1348 | B092.2 | N2 | deferred 18:20 CTX-N2-B092b |
 | 1349 | B093 | N2 | deferred 18:20 CTX-N2-B093 |
 | 1350 | B094 | N2 | deferred 18:20 CTX-N2-B094 |
-| 1351 | B094a | N2 | deferred 18:20 CTX-N2-B094a |
-| 1352 | B094b | N2 | deferred 18:20 CTX-N2-B094b |
-| 1353 | B094c | N2 | deferred 18:20 CTX-N2-B094c |
-| 1354 | B094d | N2 | deferred 18:20 CTX-N2-B094d |
-| 1355 | B094e | N2 | deferred 18:20 CTX-N2-B094e |
-| 1356 | B094f | N2 | deferred 18:20 CTX-N2-B094f |
-| 1357 | B094g | N2 | deferred 18:20 CTX-N2-B094g |
-| 1358 | B094h | N2 | deferred 18:20 CTX-N2-B094h |
-| 1359 | B094i | N2 | deferred 18:20 CTX-N2-B094i |
-| 1360 | B094j | N2 | deferred 18:20 CTX-N2-B094j |
+| 1351 | B094.1 | N2 | deferred 18:20 CTX-N2-B094a |
+| 1352 | B094.2 | N2 | deferred 18:20 CTX-N2-B094b |
+| 1353 | B094.3 | N2 | deferred 18:20 CTX-N2-B094c |
+| 1354 | B094.4 | N2 | deferred 18:20 CTX-N2-B094d |
+| 1355 | B094.5 | N2 | deferred 18:20 CTX-N2-B094e |
+| 1356 | B094.6 | N2 | deferred 18:20 CTX-N2-B094f |
+| 1357 | B094.7 | N2 | deferred 18:20 CTX-N2-B094g |
+| 1358 | B094.8 | N2 | deferred 18:20 CTX-N2-B094h |
+| 1359 | B094.9 | N2 | deferred 18:20 CTX-N2-B094i |
+| 1360 | B094.10 | N2 | deferred 18:20 CTX-N2-B094j |
 | 1361 | B095 | N2 | deferred 18:20 CTX-N2-B095 |
 | 1362 | B096 | N2 | deferred 18:20 CTX-N2-B096 |
 | 1363 | B097 | N2 | deferred 18:20 CTX-N2-B097 |
-| 1364 | B097a | N2 | deferred 18:20 CTX-N2-B097a |
+| 1364 | B097.1 | N2 | deferred 18:20 CTX-N2-B097a |
 | 1365 | B099 | N2 | deferred 18:20 CTX-N2-B099 |
 | 1366 | B102 | N2 | deferred 18:20 CTX-N2-B102 |
 | 1367 | B105 | N2 | deferred 18:20 CTX-N2-B105 |
@@ -1407,50 +1407,50 @@
 | 1403 | B073 | A2 | deferred 18:20 CTX-A2-B073 |
 | 1404 | B074 | A2 | deferred 18:20 CTX-A2-B074 |
 | 1405 | B075 | A2 | deferred 18:20 CTX-A2-B075 |
-| 1406 | B075a | A2 | deferred 18:20 CTX-A2-B075a |
+| 1406 | B075.1 | A2 | deferred 18:20 CTX-A2-B075a |
 | 1407 | B076 | A2 | deferred 18:20 CTX-A2-B076 |
 | 1408 | B077 | A2 | deferred 18:20 CTX-A2-B077 |
 | 1409 | B078 | A2 | deferred 18:20 CTX-A2-B078 |
 | 1410 | B079 | A2 | deferred 18:20 CTX-A2-B079 |
-| 1411 | B079a | A2 | deferred 18:20 CTX-A2-B079a |
+| 1411 | B079.1 | A2 | deferred 18:20 CTX-A2-B079a |
 | 1412 | B080 | A2 | deferred 18:20 CTX-A2-B080 |
 | 1413 | B081 | A2 | deferred 18:20 CTX-A2-B081 |
 | 1414 | B082 | A2 | deferred 18:20 CTX-A2-B082 |
-| 1415 | B082a | A2 | deferred 18:20 CTX-A2-B082a |
-| 1416 | B082b | A2 | deferred 18:20 CTX-A2-B082b |
-| 1417 | B082c | A2 | deferred 18:20 CTX-A2-B082c |
-| 1418 | B082d | A2 | deferred 18:20 CTX-A2-B082d |
+| 1415 | B082.1 | A2 | deferred 18:20 CTX-A2-B082a |
+| 1416 | B082.2 | A2 | deferred 18:20 CTX-A2-B082b |
+| 1417 | B082.3 | A2 | deferred 18:20 CTX-A2-B082c |
+| 1418 | B082.4 | A2 | deferred 18:20 CTX-A2-B082d |
 | 1419 | B083 | A2 | deferred 18:20 CTX-A2-B083 |
 | 1420 | B084 | A2 | deferred 18:20 CTX-A2-B084 |
 | 1421 | B085 | A2 | deferred 18:20 CTX-A2-B085 |
 | 1422 | B086 | A2 | deferred 18:20 CTX-A2-B086 |
-| 1423 | B086a | A2 | deferred 18:20 CTX-A2-B086a |
-| 1424 | B086b | A2 | deferred 18:20 CTX-A2-B086b |
-| 1425 | B086c | A2 | deferred 18:20 CTX-A2-B086c |
-| 1426 | B086d | A2 | deferred 18:20 CTX-A2-B086d |
-| 1427 | B086e | A2 | deferred 18:20 CTX-A2-B086e |
+| 1423 | B086.1 | A2 | deferred 18:20 CTX-A2-B086a |
+| 1424 | B086.2 | A2 | deferred 18:20 CTX-A2-B086b |
+| 1425 | B086.3 | A2 | deferred 18:20 CTX-A2-B086c |
+| 1426 | B086.4 | A2 | deferred 18:20 CTX-A2-B086d |
+| 1427 | B086.5 | A2 | deferred 18:20 CTX-A2-B086e |
 | 1428 | B087 | A2 | deferred 18:20 CTX-A2-B087 |
 | 1429 | B088 | A2 | deferred 18:20 CTX-A2-B088 |
 | 1430 | B089 | A2 | deferred 18:20 CTX-A2-B089 |
 | 1431 | B092 | A2 | deferred 18:20 CTX-A2-B092 |
-| 1432 | B092a | A2 | deferred 18:20 CTX-A2-B092a |
-| 1433 | B092b | A2 | deferred 18:20 CTX-A2-B092b |
+| 1432 | B092.1 | A2 | deferred 18:20 CTX-A2-B092a |
+| 1433 | B092.2 | A2 | deferred 18:20 CTX-A2-B092b |
 | 1434 | B093 | A2 | deferred 18:20 CTX-A2-B093 |
 | 1435 | B094 | A2 | deferred 18:20 CTX-A2-B094 |
-| 1436 | B094a | A2 | deferred 18:20 CTX-A2-B094a |
-| 1437 | B094b | A2 | deferred 18:20 CTX-A2-B094b |
-| 1438 | B094c | A2 | deferred 18:20 CTX-A2-B094c |
-| 1439 | B094d | A2 | deferred 18:20 CTX-A2-B094d |
-| 1440 | B094e | A2 | deferred 18:20 CTX-A2-B094e |
-| 1441 | B094f | A2 | deferred 18:20 CTX-A2-B094f |
-| 1442 | B094g | A2 | deferred 18:20 CTX-A2-B094g |
-| 1443 | B094h | A2 | deferred 18:20 CTX-A2-B094h |
-| 1444 | B094i | A2 | deferred 18:20 CTX-A2-B094i |
-| 1445 | B094j | A2 | deferred 18:20 CTX-A2-B094j |
+| 1436 | B094.1 | A2 | deferred 18:20 CTX-A2-B094a |
+| 1437 | B094.2 | A2 | deferred 18:20 CTX-A2-B094b |
+| 1438 | B094.3 | A2 | deferred 18:20 CTX-A2-B094c |
+| 1439 | B094.4 | A2 | deferred 18:20 CTX-A2-B094d |
+| 1440 | B094.5 | A2 | deferred 18:20 CTX-A2-B094e |
+| 1441 | B094.6 | A2 | deferred 18:20 CTX-A2-B094f |
+| 1442 | B094.7 | A2 | deferred 18:20 CTX-A2-B094g |
+| 1443 | B094.8 | A2 | deferred 18:20 CTX-A2-B094h |
+| 1444 | B094.9 | A2 | deferred 18:20 CTX-A2-B094i |
+| 1445 | B094.10 | A2 | deferred 18:20 CTX-A2-B094j |
 | 1446 | B095 | A2 | deferred 18:20 CTX-A2-B095 |
 | 1447 | B096 | A2 | deferred 18:20 CTX-A2-B096 |
 | 1448 | B097 | A2 | deferred 18:20 CTX-A2-B097 |
-| 1449 | B097a | A2 | deferred 18:20 CTX-A2-B097a |
+| 1449 | B097.1 | A2 | deferred 18:20 CTX-A2-B097a |
 | 1450 | B099 | A2 | deferred 18:20 CTX-A2-B099 |
 | 1451 | B102 | A2 | deferred 18:20 CTX-A2-B102 |
 | 1452 | B105 | A2 | deferred 18:20 CTX-A2-B105 |
@@ -1820,15 +1820,15 @@
 | 1820 | B094c>B094d | HAND | review-failed 05:00 CTX-HAND-B094c>B094d |
 | 1821 | B094d>B094e | HAND | review-failed 05:00 CTX-HAND-B094d>B094e |
 | 1822 | B094e>B094f | HAND | review-failed 05:00 CTX-HAND-B094e>B094f |
-| 1823 | B094f>B094g | HAND | pending (12:51 HQ order) |
-| 1824 | B094g>B094h | HAND | pending (12:51 HQ order) |
-| 1825 | B094h>B094i | HAND | pending (12:51 HQ order) |
-| 1826 | B094i>B094j | HAND | pending (12:51 HQ order) |
-| 1827 | B094j>B095 | HAND | pending (12:51 HQ order) |
+| 1823 | B094.6>B094.7 | HAND | pending (12:51 HQ order) |
+| 1824 | B094.7>B094.8 | HAND | pending (12:51 HQ order) |
+| 1825 | B094.8>B094.9 | HAND | pending (12:51 HQ order) |
+| 1826 | B094.9>B094.10 | HAND | pending (12:51 HQ order) |
+| 1827 | B094.10>B095 | HAND | pending (12:51 HQ order) |
 | 1828 | B095>B096 | HAND | pending (12:51 HQ order) |
 | 1829 | B096>B097 | HAND | pending (12:51 HQ order) |
-| 1830 | B097>B097a | HAND | pending (12:51 HQ order) |
-| 1831 | B097a>B099 | HAND | pending (12:51 HQ order) |
+| 1830 | B097>B097.1 | HAND | pending (12:51 HQ order) |
+| 1831 | B097.1>B099 | HAND | pending (12:51 HQ order) |
 | 1832 | B099>B102 | HAND | pending (12:51 HQ order) |
 | 1833 | B102>B105 | HAND | pending (12:51 HQ order) |
 | 1834 | B105>B106 | HAND | pending (12:51 HQ order) |
@@ -1961,18 +1961,18 @@
 | 1961 | B094 | CLK | done 06:48 CTX-CLK-B094 |
 | 1962 | B094a | CLK | done 03:06 CTX-CLK-B094a |
 | 1963 | B094b | CLK | done 07:20 CTX-CLK-B094b |
-| 1964 | B094c | CLK | pending (12:51 HQ order, missing row) |
-| 1965 | B094d | CLK | pending (12:51 HQ order, missing row) |
+| 1964 | B094.3 | CLK | pending (12:51 HQ order, missing row) |
+| 1965 | B094.4 | CLK | pending (12:51 HQ order, missing row) |
 | 1966 | B094e | CLK | done 07:20 CTX-CLK-B094e |
-| 1967 | B094f | CLK | pending (12:51 HQ order, missing row) |
-| 1968 | B094g | CLK | pending 04:58 CTX-CLK-B094g |
-| 1969 | B094h | CLK | pending (12:51 HQ order, missing row) |
+| 1967 | B094.6 | CLK | pending (12:51 HQ order, missing row) |
+| 1968 | B094.7 | CLK | pending 04:58 CTX-CLK-B094g |
+| 1969 | B094.8 | CLK | pending (12:51 HQ order, missing row) |
 | 1970 | B094i | CLK | done 03:06 CTX-CLK-B094i |
 | 1971 | B094j | CLK | done 03:06 CTX-CLK-B094j |
 | 1972 | B095 | CLK | done 03:06 CTX-CLK-B095 |
 | 1973 | B096 | CLK | pending (12:51 HQ order, missing row) |
 | 1974 | B097 | CLK | done 04:58 CTX-CLK-B097 |
-| 1975 | B097a | CLK | pending (12:51 HQ order, missing row) |
+| 1975 | B097.1 | CLK | pending (12:51 HQ order, missing row) |
 | 1976 | B099 | CLK | pending (12:51 HQ order, missing row) |
 | 1977 | B102 | CLK | pending (12:51 HQ order, missing row) |
 | 1978 | B105 | CLK | pending (12:51 HQ order, missing row) |
@@ -1995,7 +1995,7 @@
 | 1995 | B077-B080 | STYLE | done 07:20 CTX-STYLE-B077-B080 |
 | 1996 | B081-B082c | STYLE | done 23:22 CTX-STYLE-B081-B082c |
 | 1997 | B082d-B086 | STYLE | done 04:58 CTX-STYLE-B082d-B086 |
-| 1998 | B086a-B086e | STYLE | deferred 18:20 CTX-STYLE-B086a-B086e |
+| 1998 | B086.1-B086.5 | STYLE | deferred 18:20 CTX-STYLE-B086a-B086e |
 | 1999 | B087-B092a | STYLE | done 04:58 CTX-STYLE-B087-B092a |
 | 2000 | B092b-B094b | STYLE | done 04:58 CTX-STYLE-B092b-B094b |
 | 2001 | B094c-B094g | STYLE | done 04:58 CTX-STYLE-B094c-B094g |
@@ -2194,10 +2194,10 @@
 | 2200 | B092-B107 | CODE | deferred 18:20 CTX-CODE-B092-B107 |
 | 2201 | B001 | AUD | deferred 18:20 CTX-AUD-B001-R2201 |
 | 2202 | B068-B070 | DOC | deferred 18:20 CTX-DOC-B068-B070 |
-| 2203 | B082-B105 | RES | needs-target 21:28 CTX-RES-B082-B105 |
+| 2203 | B082-B105 | RES | pending 23:24 CTX-RES-B082-B105 |
 | 2204 | B001-B107 | RES | deferred 18:20 CTX-RES-B001-B107 |
-| 2205 | B001-B035 | RES | needs-target 21:28 CTX-RES-B001-B035 |
-| 2206 | B045-B068 | RES | needs-target 21:28 CTX-RES-B045-B068 |
+| 2205 | B001-B035 | RES | pending 23:24 CTX-RES-B001-B035 |
+| 2206 | B045-B068 | RES | pending 23:24 CTX-RES-B045-B068 |
 | 2207 | B086-B107 | RES | needs-target 21:28 CTX-RES-B086-B107 |
 | 2208 | B001-B035 | RES | deferred 18:20 CTX-RES-B001-B035-R2208 |
 | 2209 | ALL | TOOLS | done 15:57 CTX-TOOLS-1557 |
@@ -2318,7 +2318,7 @@
 | 2324 | ALL | TOOLS | pending 17:48 CTX-TOOLS-CREATE |
 | 2325 | ALL | RES | done 08:28 RES-SCOUT-1743 |
 | 2326 | B083-B087 | CODE | done 18:21 CTX-CODE-B083-087-LANG |
-| 2327 | B094a-B094d | CODE | deferred 18:20 CTX-CODE-B094-CONCEPT |
+| 2327 | B094.1-B094.4 | CODE | deferred 18:20 CTX-CODE-B094-CONCEPT |
 | 2328 | B055-B060 | CODE | deferred 18:20 CTX-CODE-B055-060-DIR |
 | 2329 | B039 | CODE | deferred 18:20 CTX-CODE-B039-PDF |
 | 2330 | B038 | C | deferred 18:20 CTX-C-B038-SHEET |
@@ -2393,7 +2393,7 @@
 | 2399 | B036-B049 | C | needs-target 21:28 CTX-CS-B036-049-EDIT |
 | 2400 | B041 | C | pending 18:35 CTX-C-B041-TILT |
 | 2401 | B016-B020 | S | needs-target 21:28 CTX-SC-B016-020 |
-| 2402 | B087-B094j | S | needs-target 21:28 CTX-S-B087-094J-MERGE |
+| 2402 | B087-B094.10 | S | needs-target 21:28 CTX-S-B087-094J-MERGE |
 | 2403 | B036-B109 | AUD | needs-target 21:28 CTX-AUD-B036-SCORE |
 | 2404 | B041-B045 | STYLE | needs-target 21:28 CTX-STYLE-B041-045 |
 | 2405 | B105-B109 | S | needs-target 21:28 CTX-S-B105-109-END |
@@ -2967,10 +2967,10 @@
 | 3316 | B075 | LAYER-pulses | waiting-context 20:22 LAYER-B075-4 |
 | 3317 | B075 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B075 (pace). Claim only when the gate holds (SKEL-B075 is on muse/sz-next). |
 | 3318 | B075a | SKEL | pending 07:00 SKEL-B075a |
-| 3319 | B075a | LAYER-space | waiting-context 20:22 LAYER-B075a-1 |
-| 3320 | B075a | LAYER-assets | waiting-context 20:22 LAYER-B075a-2 |
-| 3321 | B075a | LAYER-camera | waiting-context 20:22 LAYER-B075a-3 |
-| 3322 | B075a | LAYER-pulses | waiting-context 20:22 LAYER-B075a-4 |
+| 3319 | B075.1 | LAYER-space | waiting-context 20:22 LAYER-B075a-1 |
+| 3320 | B075.1 | LAYER-assets | waiting-context 20:22 LAYER-B075a-2 |
+| 3321 | B075.1 | LAYER-camera | waiting-context 20:22 LAYER-B075a-3 |
+| 3322 | B075.1 | LAYER-pulses | waiting-context 20:22 LAYER-B075a-4 |
 | 3323 | B075a | LAYER-pace | review-failed 06:08 LAYER-B075a-5 |
 | 3324 | B076 | SKEL | pending 07:00 SKEL-B076 |
 | 3325 | B076 | LAYER-space | done 06:53 LAYER-B076-1 |
@@ -2996,11 +2996,11 @@
 | 3345 | B079 | LAYER-camera | waiting-context 20:22 LAYER-B079-3 |
 | 3346 | B079 | LAYER-pulses | waiting-context 20:22 LAYER-B079-4 |
 | 3347 | B079 | LAYER-pace | done 07:04 LAYER-B079-5 |
-| 3348 | B079a | SKEL | pending 07:04 SKEL-B079a |
+| 3348 | B079.1 | SKEL | pending 07:04 SKEL-B079a |
 | 3349 | B079a | LAYER-space | done 05:00 LAYER-B079a-1 |
-| 3350 | B079a | LAYER-assets | waiting-context 20:22 LAYER-B079a-2 |
-| 3351 | B079a | LAYER-camera | waiting-context 20:22 LAYER-B079a-3 |
-| 3352 | B079a | LAYER-pulses | waiting-context 20:22 LAYER-B079a-4 |
+| 3350 | B079.1 | LAYER-assets | waiting-context 20:22 LAYER-B079a-2 |
+| 3351 | B079.1 | LAYER-camera | waiting-context 20:22 LAYER-B079a-3 |
+| 3352 | B079.1 | LAYER-pulses | waiting-context 20:22 LAYER-B079a-4 |
 | 3353 | B079a | LAYER-pace | done 07:04 LAYER-B079a-5 |
 | 3354 | B080 | SKEL | pending 07:04 SKEL-B080 |
 | 3355 | B080 | LAYER-space | done 05:00 LAYER-B080-1 |
@@ -3021,28 +3021,28 @@
 | 3370 | B082 | LAYER-pulses | waiting-context 20:22 LAYER-B082-4 |
 | 3371 | B082 | LAYER-pace | review-failed 06:32 LAYER-B082-5 |
 | 3372 | B082a | SKEL | done 07:30 SKEL-B082a |
-| 3373 | B082a | LAYER-space | waiting-context 20:22 LAYER-B082a-1 |
-| 3374 | B082a | LAYER-assets | waiting-context 20:22 LAYER-B082a-2 |
-| 3375 | B082a | LAYER-camera | waiting-context 20:22 LAYER-B082a-3 |
-| 3376 | B082a | LAYER-pulses | waiting-context 20:22 LAYER-B082a-4 |
+| 3373 | B082.1 | LAYER-space | waiting-context 20:22 LAYER-B082a-1 |
+| 3374 | B082.1 | LAYER-assets | waiting-context 20:22 LAYER-B082a-2 |
+| 3375 | B082.1 | LAYER-camera | waiting-context 20:22 LAYER-B082a-3 |
+| 3376 | B082.1 | LAYER-pulses | waiting-context 20:22 LAYER-B082a-4 |
 | 3377 | B082a | LAYER-pace | review-failed 06:32 LAYER-B082a-5 |
 | 3378 | B082b | SKEL | done 07:30 SKEL-B082b |
-| 3379 | B082b | LAYER-space | waiting-context 20:22 LAYER-B082b-1 |
-| 3380 | B082b | LAYER-assets | waiting-context 20:22 LAYER-B082b-2 |
-| 3381 | B082b | LAYER-camera | waiting-context 20:22 LAYER-B082b-3 |
-| 3382 | B082b | LAYER-pulses | waiting-context 20:22 LAYER-B082b-4 |
+| 3379 | B082.2 | LAYER-space | waiting-context 20:22 LAYER-B082b-1 |
+| 3380 | B082.2 | LAYER-assets | waiting-context 20:22 LAYER-B082b-2 |
+| 3381 | B082.2 | LAYER-camera | waiting-context 20:22 LAYER-B082b-3 |
+| 3382 | B082.2 | LAYER-pulses | waiting-context 20:22 LAYER-B082b-4 |
 | 3383 | B082b | LAYER-pace | review-failed 06:32 LAYER-B082b-5 |
 | 3384 | B082c | SKEL | done 07:46 SKEL-B082c |
-| 3385 | B082c | LAYER-space | waiting-context 20:22 LAYER-B082c-1 |
-| 3386 | B082c | LAYER-assets | waiting-context 20:22 LAYER-B082c-2 |
-| 3387 | B082c | LAYER-camera | waiting-context 20:22 LAYER-B082c-3 |
-| 3388 | B082c | LAYER-pulses | waiting-context 20:22 LAYER-B082c-4 |
+| 3385 | B082.3 | LAYER-space | waiting-context 20:22 LAYER-B082c-1 |
+| 3386 | B082.3 | LAYER-assets | waiting-context 20:22 LAYER-B082c-2 |
+| 3387 | B082.3 | LAYER-camera | waiting-context 20:22 LAYER-B082c-3 |
+| 3388 | B082.3 | LAYER-pulses | waiting-context 20:22 LAYER-B082c-4 |
 | 3389 | B082c | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B082c (pace). Claim only when the gate holds (SKEL-B082c is on muse/sz-next). |
 | 3390 | B082d | SKEL | done 07:46 SKEL-B082d |
-| 3391 | B082d | LAYER-space | waiting-context 20:22 LAYER-B082d-1 |
-| 3392 | B082d | LAYER-assets | waiting-context 20:22 LAYER-B082d-2 |
-| 3393 | B082d | LAYER-camera | waiting-context 20:22 LAYER-B082d-3 |
-| 3394 | B082d | LAYER-pulses | waiting-context 20:22 LAYER-B082d-4 |
+| 3391 | B082.4 | LAYER-space | waiting-context 20:22 LAYER-B082d-1 |
+| 3392 | B082.4 | LAYER-assets | waiting-context 20:22 LAYER-B082d-2 |
+| 3393 | B082.4 | LAYER-camera | waiting-context 20:22 LAYER-B082d-3 |
+| 3394 | B082.4 | LAYER-pulses | waiting-context 20:22 LAYER-B082d-4 |
 | 3395 | B082d | LAYER-pace | done 06:42 LAYER-B082d-5 |
 | 3396 | B083 | SKEL | done 08:02 SKEL-B083 |
 | 3397 | B083 | LAYER-space | done 05:00 LAYER-B083-1 |
@@ -3069,35 +3069,35 @@
 | 3418 | B086 | LAYER-pulses | waiting-context 20:22 LAYER-B086-4 |
 | 3419 | B086 | LAYER-pace | review-failed 06:42 LAYER-B086-5 |
 | 3420 | B086a | SKEL | done 00:49 SKEL-B086a |
-| 3421 | B086a | LAYER-space | waiting-context 20:22 LAYER-B086a-1 |
-| 3422 | B086a | LAYER-assets | waiting-context 20:22 LAYER-B086a-2 |
-| 3423 | B086a | LAYER-camera | waiting-context 20:22 LAYER-B086a-3 |
-| 3424 | B086a | LAYER-pulses | waiting-context 20:22 LAYER-B086a-4 |
+| 3421 | B086.1 | LAYER-space | waiting-context 20:22 LAYER-B086a-1 |
+| 3422 | B086.1 | LAYER-assets | waiting-context 20:22 LAYER-B086a-2 |
+| 3423 | B086.1 | LAYER-camera | waiting-context 20:22 LAYER-B086a-3 |
+| 3424 | B086.1 | LAYER-pulses | waiting-context 20:22 LAYER-B086a-4 |
 | 3425 | B086a | LAYER-pace | done 03:40 LAYER-B086a-5 |
 | 3426 | B086b | SKEL | done 00:51 SKEL-B086b |
 | 3427 | B086b | LAYER-space | review-failed 06:42 LAYER-B086b-1 |
-| 3428 | B086b | LAYER-assets | pending 03:48 LAYER-B086b-2 |
-| 3429 | B086b | LAYER-camera | pending 03:48 LAYER-B086b-3 |
-| 3430 | B086b | LAYER-pulses | pending 03:48 LAYER-B086b-4 |
-| 3431 | B086b | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086b (pace). Claim only when the gate holds (SKEL-B086b is on muse/sz-next). |
+| 3428 | B086.2 | LAYER-assets | pending 03:48 LAYER-B086b-2 |
+| 3429 | B086.2 | LAYER-camera | pending 03:48 LAYER-B086b-3 |
+| 3430 | B086.2 | LAYER-pulses | pending 03:48 LAYER-B086b-4 |
+| 3431 | B086.2 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086b (pace). Claim only when the gate holds (SKEL-B086b is on muse/sz-next). |
 | 3432 | B086c | SKEL | done 00:48 SKEL-B086c |
-| 3433 | B086c | LAYER-space | waiting-context 20:22 LAYER-B086c-1 |
-| 3434 | B086c | LAYER-assets | waiting-context 20:22 LAYER-B086c-2 |
-| 3435 | B086c | LAYER-camera | waiting-context 20:22 LAYER-B086c-3 |
-| 3436 | B086c | LAYER-pulses | waiting-context 20:22 LAYER-B086c-4 |
-| 3437 | B086c | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086c (pace). Claim only when the gate holds (SKEL-B086c is on muse/sz-next). |
+| 3433 | B086.3 | LAYER-space | waiting-context 20:22 LAYER-B086c-1 |
+| 3434 | B086.3 | LAYER-assets | waiting-context 20:22 LAYER-B086c-2 |
+| 3435 | B086.3 | LAYER-camera | waiting-context 20:22 LAYER-B086c-3 |
+| 3436 | B086.3 | LAYER-pulses | waiting-context 20:22 LAYER-B086c-4 |
+| 3437 | B086.3 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086c (pace). Claim only when the gate holds (SKEL-B086c is on muse/sz-next). |
 | 3438 | B086d | SKEL | done 00:46 SKEL-B086d |
-| 3439 | B086d | LAYER-space | pending 03:20 LAYER-B086d-1 |
-| 3440 | B086d | LAYER-assets | pending 03:20 LAYER-B086d-2 |
-| 3441 | B086d | LAYER-camera | pending 03:20 LAYER-B086d-3 |
-| 3442 | B086d | LAYER-pulses | pending 03:20 LAYER-B086d-4 |
-| 3443 | B086d | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086d (pace). Claim only when the gate holds (SKEL-B086d is on muse/sz-next). |
+| 3439 | B086.4 | LAYER-space | pending 03:20 LAYER-B086d-1 |
+| 3440 | B086.4 | LAYER-assets | pending 03:20 LAYER-B086d-2 |
+| 3441 | B086.4 | LAYER-camera | pending 03:20 LAYER-B086d-3 |
+| 3442 | B086.4 | LAYER-pulses | pending 03:20 LAYER-B086d-4 |
+| 3443 | B086.4 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086d (pace). Claim only when the gate holds (SKEL-B086d is on muse/sz-next). |
 | 3444 | B086e | SKEL | done 00:46 SKEL-B086e |
-| 3445 | B086e | LAYER-space | waiting-context 20:22 LAYER-B086e-1 |
-| 3446 | B086e | LAYER-assets | waiting-context 20:22 LAYER-B086e-2 |
-| 3447 | B086e | LAYER-camera | waiting-context 20:22 LAYER-B086e-3 |
-| 3448 | B086e | LAYER-pulses | waiting-context 20:22 LAYER-B086e-4 |
-| 3449 | B086e | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086e (pace). Claim only when the gate holds (SKEL-B086e is on muse/sz-next). |
+| 3445 | B086.5 | LAYER-space | waiting-context 20:22 LAYER-B086e-1 |
+| 3446 | B086.5 | LAYER-assets | waiting-context 20:22 LAYER-B086e-2 |
+| 3447 | B086.5 | LAYER-camera | waiting-context 20:22 LAYER-B086e-3 |
+| 3448 | B086.5 | LAYER-pulses | waiting-context 20:22 LAYER-B086e-4 |
+| 3449 | B086.5 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086e (pace). Claim only when the gate holds (SKEL-B086e is on muse/sz-next). |
 | 3450 | B087 | SKEL | done 00:46 SKEL-B087 |
 | 3451 | B087 | LAYER-space | done 05:00 LAYER-B087-1 |
 | 3452 | B087 | LAYER-assets | waiting-context 20:22 LAYER-B087-2 |
@@ -3124,16 +3124,16 @@
 | 3473 | B092 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B092 (pace). Claim only when the gate holds (SKEL-B092 is on muse/sz-next). |
 | 3474 | B092a | SKEL | done 00:44 SKEL-B092a |
 | 3475 | B092a | LAYER-space | reviewed-effective 19:31 LAYER-B092a-1 |
-| 3476 | B092a | LAYER-assets | waiting-context 20:22 LAYER-B092a-2 |
-| 3477 | B092a | LAYER-camera | waiting-context 20:22 LAYER-B092a-3 |
-| 3478 | B092a | LAYER-pulses | waiting-context 20:22 LAYER-B092a-4 |
-| 3479 | B092a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B092a (pace). Claim only when the gate holds (SKEL-B092a is on muse/sz-next). |
+| 3476 | B092.1 | LAYER-assets | waiting-context 20:22 LAYER-B092a-2 |
+| 3477 | B092.1 | LAYER-camera | waiting-context 20:22 LAYER-B092a-3 |
+| 3478 | B092.1 | LAYER-pulses | waiting-context 20:22 LAYER-B092a-4 |
+| 3479 | B092.1 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B092a (pace). Claim only when the gate holds (SKEL-B092a is on muse/sz-next). |
 | 3480 | B092b | SKEL | done 00:44 SKEL-B092b |
 | 3481 | B092b | LAYER-space | done 20:02 LAYER-B092b-1 |
-| 3482 | B092b | LAYER-assets | waiting-context 20:22 LAYER-B092b-2 |
-| 3483 | B092b | LAYER-camera | waiting-context 20:22 LAYER-B092b-3 |
-| 3484 | B092b | LAYER-pulses | waiting-context 20:22 LAYER-B092b-4 |
-| 3485 | B092b | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B092b (pace). Claim only when the gate holds (SKEL-B092b is on muse/sz-next). |
+| 3482 | B092.2 | LAYER-assets | waiting-context 20:22 LAYER-B092b-2 |
+| 3483 | B092.2 | LAYER-camera | waiting-context 20:22 LAYER-B092b-3 |
+| 3484 | B092.2 | LAYER-pulses | waiting-context 20:22 LAYER-B092b-4 |
+| 3485 | B092.2 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B092b (pace). Claim only when the gate holds (SKEL-B092b is on muse/sz-next). |
 | 3486 | B093 | SKEL | done 00:43 SKEL-B093 |
 | 3487 | B093 | LAYER-space | done 18:47 LAYER-B093-1 |
 | 3488 | B093 | LAYER-assets | waiting-context 20:22 LAYER-B093-2 |
@@ -3148,64 +3148,64 @@
 | 3497 | B094 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094 (pace). Claim only when the gate holds (SKEL-B094 is on muse/sz-next). |
 | 3498 | B094a | SKEL | done 00:43 SKEL-B094a |
 | 3499 | B094a | LAYER-space | done 20:02 LAYER-B094a-1 |
-| 3500 | B094a | LAYER-assets | waiting-context 20:22 LAYER-B094a-2 |
-| 3501 | B094a | LAYER-camera | waiting-context 20:22 LAYER-B094a-3 |
-| 3502 | B094a | LAYER-pulses | waiting-context 20:22 LAYER-B094a-4 |
-| 3503 | B094a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094a (pace). Claim only when the gate holds (SKEL-B094a is on muse/sz-next). |
+| 3500 | B094.1 | LAYER-assets | waiting-context 20:22 LAYER-B094a-2 |
+| 3501 | B094.1 | LAYER-camera | waiting-context 20:22 LAYER-B094a-3 |
+| 3502 | B094.1 | LAYER-pulses | waiting-context 20:22 LAYER-B094a-4 |
+| 3503 | B094.1 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094a (pace). Claim only when the gate holds (SKEL-B094a is on muse/sz-next). |
 | 3504 | B094b | SKEL | done 00:43 SKEL-B094b |
 | 3505 | B094b | LAYER-space | done 20:48 LAYER-B094b-1 |
-| 3506 | B094b | LAYER-assets | waiting-context 20:22 LAYER-B094b-2 |
-| 3507 | B094b | LAYER-camera | waiting-context 20:22 LAYER-B094b-3 |
-| 3508 | B094b | LAYER-pulses | waiting-context 20:22 LAYER-B094b-4 |
-| 3509 | B094b | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094b (pace). Claim only when the gate holds (SKEL-B094b is on muse/sz-next). |
+| 3506 | B094.2 | LAYER-assets | waiting-context 20:22 LAYER-B094b-2 |
+| 3507 | B094.2 | LAYER-camera | waiting-context 20:22 LAYER-B094b-3 |
+| 3508 | B094.2 | LAYER-pulses | waiting-context 20:22 LAYER-B094b-4 |
+| 3509 | B094.2 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094b (pace). Claim only when the gate holds (SKEL-B094b is on muse/sz-next). |
 | 3510 | B094c | SKEL | done 00:43 SKEL-B094c |
 | 3511 | B094c | LAYER-space | done 21:32 LAYER-B094c-1 |
-| 3512 | B094c | LAYER-assets | waiting-context 20:22 LAYER-B094c-2 |
-| 3513 | B094c | LAYER-camera | waiting-context 20:22 LAYER-B094c-3 |
-| 3514 | B094c | LAYER-pulses | waiting-context 20:22 LAYER-B094c-4 |
-| 3515 | B094c | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094c (pace). Claim only when the gate holds (SKEL-B094c is on muse/sz-next). |
+| 3512 | B094.3 | LAYER-assets | waiting-context 20:22 LAYER-B094c-2 |
+| 3513 | B094.3 | LAYER-camera | waiting-context 20:22 LAYER-B094c-3 |
+| 3514 | B094.3 | LAYER-pulses | waiting-context 20:22 LAYER-B094c-4 |
+| 3515 | B094.3 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094c (pace). Claim only when the gate holds (SKEL-B094c is on muse/sz-next). |
 | 3516 | B094d | SKEL | done 00:43 SKEL-B094d |
 | 3517 | B094d | LAYER-space | done 21:46 LAYER-B094d-1 |
-| 3518 | B094d | LAYER-assets | waiting-context 20:22 LAYER-B094d-2 |
-| 3519 | B094d | LAYER-camera | waiting-context 20:22 LAYER-B094d-3 |
-| 3520 | B094d | LAYER-pulses | waiting-context 20:22 LAYER-B094d-4 |
-| 3521 | B094d | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094d (pace). Claim only when the gate holds (SKEL-B094d is on muse/sz-next). |
+| 3518 | B094.4 | LAYER-assets | waiting-context 20:22 LAYER-B094d-2 |
+| 3519 | B094.4 | LAYER-camera | waiting-context 20:22 LAYER-B094d-3 |
+| 3520 | B094.4 | LAYER-pulses | waiting-context 20:22 LAYER-B094d-4 |
+| 3521 | B094.4 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094d (pace). Claim only when the gate holds (SKEL-B094d is on muse/sz-next). |
 | 3522 | B094e | SKEL | done 00:44 SKEL-B094e |
 | 3523 | B094e | LAYER-space | done 22:17 LAYER-B094e-1 |
-| 3524 | B094e | LAYER-assets | waiting-context 20:22 LAYER-B094e-2 |
-| 3525 | B094e | LAYER-camera | waiting-context 20:22 LAYER-B094e-3 |
-| 3526 | B094e | LAYER-pulses | waiting-context 20:22 LAYER-B094e-4 |
-| 3527 | B094e | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094e (pace). Claim only when the gate holds (SKEL-B094e is on muse/sz-next). |
+| 3524 | B094.5 | LAYER-assets | waiting-context 20:22 LAYER-B094e-2 |
+| 3525 | B094.5 | LAYER-camera | waiting-context 20:22 LAYER-B094e-3 |
+| 3526 | B094.5 | LAYER-pulses | waiting-context 20:22 LAYER-B094e-4 |
+| 3527 | B094.5 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094e (pace). Claim only when the gate holds (SKEL-B094e is on muse/sz-next). |
 | 3528 | B094f | SKEL | done 00:44 SKEL-B094f |
-| 3529 | B094f | LAYER-space | waiting-context 20:22 LAYER-B094f-1 |
-| 3530 | B094f | LAYER-assets | waiting-context 20:22 LAYER-B094f-2 |
-| 3531 | B094f | LAYER-camera | waiting-context 20:22 LAYER-B094f-3 |
-| 3532 | B094f | LAYER-pulses | waiting-context 20:22 LAYER-B094f-4 |
-| 3533 | B094f | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094f (pace). Claim only when the gate holds (SKEL-B094f is on muse/sz-next). |
+| 3529 | B094.6 | LAYER-space | waiting-context 20:22 LAYER-B094f-1 |
+| 3530 | B094.6 | LAYER-assets | waiting-context 20:22 LAYER-B094f-2 |
+| 3531 | B094.6 | LAYER-camera | waiting-context 20:22 LAYER-B094f-3 |
+| 3532 | B094.6 | LAYER-pulses | waiting-context 20:22 LAYER-B094f-4 |
+| 3533 | B094.6 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094f (pace). Claim only when the gate holds (SKEL-B094f is on muse/sz-next). |
 | 3534 | B094g | SKEL | done 00:41 SKEL-B094g |
-| 3535 | B094g | LAYER-space | waiting-context 20:22 LAYER-B094g-1 |
-| 3536 | B094g | LAYER-assets | waiting-context 20:22 LAYER-B094g-2 |
-| 3537 | B094g | LAYER-camera | waiting-context 20:22 LAYER-B094g-3 |
-| 3538 | B094g | LAYER-pulses | waiting-context 20:22 LAYER-B094g-4 |
-| 3539 | B094g | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094g (pace). Claim only when the gate holds (SKEL-B094g is on muse/sz-next). |
+| 3535 | B094.7 | LAYER-space | waiting-context 20:22 LAYER-B094g-1 |
+| 3536 | B094.7 | LAYER-assets | waiting-context 20:22 LAYER-B094g-2 |
+| 3537 | B094.7 | LAYER-camera | waiting-context 20:22 LAYER-B094g-3 |
+| 3538 | B094.7 | LAYER-pulses | waiting-context 20:22 LAYER-B094g-4 |
+| 3539 | B094.7 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094g (pace). Claim only when the gate holds (SKEL-B094g is on muse/sz-next). |
 | 3540 | B094h | SKEL | done 00:42 SKEL-B094h |
-| 3541 | B094h | LAYER-space | waiting-context 20:22 LAYER-B094h-1 |
-| 3542 | B094h | LAYER-assets | waiting-context 20:22 LAYER-B094h-2 |
-| 3543 | B094h | LAYER-camera | waiting-context 20:22 LAYER-B094h-3 |
-| 3544 | B094h | LAYER-pulses | waiting-context 20:22 LAYER-B094h-4 |
-| 3545 | B094h | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094h (pace). Claim only when the gate holds (SKEL-B094h is on muse/sz-next). |
+| 3541 | B094.8 | LAYER-space | waiting-context 20:22 LAYER-B094h-1 |
+| 3542 | B094.8 | LAYER-assets | waiting-context 20:22 LAYER-B094h-2 |
+| 3543 | B094.8 | LAYER-camera | waiting-context 20:22 LAYER-B094h-3 |
+| 3544 | B094.8 | LAYER-pulses | waiting-context 20:22 LAYER-B094h-4 |
+| 3545 | B094.8 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094h (pace). Claim only when the gate holds (SKEL-B094h is on muse/sz-next). |
 | 3546 | B094i | SKEL | done 00:42 SKEL-B094i |
-| 3547 | B094i | LAYER-space | waiting-context 20:22 LAYER-B094i-1 |
-| 3548 | B094i | LAYER-assets | waiting-context 20:22 LAYER-B094i-2 |
-| 3549 | B094i | LAYER-camera | waiting-context 20:22 LAYER-B094i-3 |
-| 3550 | B094i | LAYER-pulses | waiting-context 20:22 LAYER-B094i-4 |
-| 3551 | B094i | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094i (pace). Claim only when the gate holds (SKEL-B094i is on muse/sz-next). |
+| 3547 | B094.9 | LAYER-space | waiting-context 20:22 LAYER-B094i-1 |
+| 3548 | B094.9 | LAYER-assets | waiting-context 20:22 LAYER-B094i-2 |
+| 3549 | B094.9 | LAYER-camera | waiting-context 20:22 LAYER-B094i-3 |
+| 3550 | B094.9 | LAYER-pulses | waiting-context 20:22 LAYER-B094i-4 |
+| 3551 | B094.9 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094i (pace). Claim only when the gate holds (SKEL-B094i is on muse/sz-next). |
 | 3552 | B094j | SKEL | done 00:41 SKEL-B094j |
-| 3553 | B094j | LAYER-space | waiting-context 20:22 LAYER-B094j-1 |
-| 3554 | B094j | LAYER-assets | waiting-context 20:22 LAYER-B094j-2 |
-| 3555 | B094j | LAYER-camera | waiting-context 20:22 LAYER-B094j-3 |
-| 3556 | B094j | LAYER-pulses | waiting-context 20:22 LAYER-B094j-4 |
-| 3557 | B094j | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094j (pace). Claim only when the gate holds (SKEL-B094j is on muse/sz-next). |
+| 3553 | B094.10 | LAYER-space | waiting-context 20:22 LAYER-B094j-1 |
+| 3554 | B094.10 | LAYER-assets | waiting-context 20:22 LAYER-B094j-2 |
+| 3555 | B094.10 | LAYER-camera | waiting-context 20:22 LAYER-B094j-3 |
+| 3556 | B094.10 | LAYER-pulses | waiting-context 20:22 LAYER-B094j-4 |
+| 3557 | B094.10 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094j (pace). Claim only when the gate holds (SKEL-B094j is on muse/sz-next). |
 | 3558 | B095 | SKEL | done 00:43 SKEL-B095 |
 | 3559 | B095 | LAYER-space | done 05:00 LAYER-B095-1 |
 | 3560 | B095 | LAYER-assets | waiting-context 20:22 LAYER-B095-2 |
@@ -3226,10 +3226,10 @@
 | 3575 | B097 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B097 (pace). Claim only when the gate holds (SKEL-B097 is on muse/sz-next). |
 | 3576 | B097a | SKEL | review-failed 08:24 SKEL-B097a |
 | 3577 | B097a | LAYER-space | done 05:00 LAYER-B097a-1 |
-| 3578 | B097a | LAYER-assets | waiting-context 20:22 LAYER-B097a-2 |
-| 3579 | B097a | LAYER-camera | waiting-context 20:22 LAYER-B097a-3 |
-| 3580 | B097a | LAYER-pulses | waiting-context 20:22 LAYER-B097a-4 |
-| 3581 | B097a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B097a (pace). Claim only when the gate holds (SKEL-B097a is on muse/sz-next). |
+| 3578 | B097.1 | LAYER-assets | waiting-context 20:22 LAYER-B097a-2 |
+| 3579 | B097.1 | LAYER-camera | waiting-context 20:22 LAYER-B097a-3 |
+| 3580 | B097.1 | LAYER-pulses | waiting-context 20:22 LAYER-B097a-4 |
+| 3581 | B097.1 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B097a (pace). Claim only when the gate holds (SKEL-B097a is on muse/sz-next). |
 | 3582 | B099 | SKEL | done 00:41 SKEL-B099 |
 | 3583 | B099 | LAYER-space | done 05:00 LAYER-B099-1 |
 | 3584 | B099 | LAYER-assets | waiting-context 20:22 LAYER-B099-2 |
@@ -3311,25 +3311,25 @@
 | 3660 | B073 | PLAN-ATOM-pulse | done 22:50 ATOM-B073-1 |
 | 3661 | B073 | PLAN-ATOM-text | waiting-context 20:22 ATOM-B073-2 |
 | 3662 | B074 | PLAN-ATOM-pulse | done 23:05 ATOM-B074-1 |
-| 3663 | B075a | PLAN-ATOM-space | waiting-context 20:22 ATOM-B075a-1 |
+| 3663 | B075.1 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B075a-1 |
 | 3664 | B078 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B078-1 |
 | 3665 | B079 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B079-1 |
-| 3666 | B079a | PLAN-ATOM-space | waiting-context 20:22 ATOM-B079a-1 |
+| 3666 | B079.1 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B079a-1 |
 | 3667 | B080 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B080-1 |
 | 3668 | B081 | PLAN-ATOM-pulse | done 23:05 ATOM-B081-1 |
 | 3669 | B081 | PLAN-ATOM-text | waiting-context 20:22 ATOM-B081-2 |
-| 3670 | B082d | PLAN-ATOM-space | waiting-context 20:22 ATOM-B082d-1 |
+| 3670 | B082.4 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B082d-1 |
 | 3671 | B083 | PLAN-ATOM-text | waiting-context 20:22 ATOM-B083-1 |
-| 3672 | B084 | PLAN-ATOM-text | done-partial 22:55 ATOM-B084-1 |
-| 3673 | B085 | PLAN-ATOM-pulse | done-partial 22:58 ATOM-B085-1 |
+| 3672 | B084 | PLAN-ATOM-text | done 22:55 ATOM-B084-1 |
+| 3673 | B085 | PLAN-ATOM-pulse | done 22:58 ATOM-B085-1 |
 | 3674 | B085 | PLAN-ATOM-text | waiting-context 20:22 ATOM-B085-2 |
-| 3675 | B086 | PLAN-ATOM-text | done-partial 23:01 ATOM-B086-1 |
+| 3675 | B086 | PLAN-ATOM-text | done 23:01 ATOM-B086-1 |
 | 3676 | B088 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B088-1 |
-| 3677 | B094a | PLAN-ATOM-space | waiting-context 20:22 ATOM-B094a-1 |
+| 3677 | B094.1 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B094a-1 |
 | 3678 | B095 | PLAN-ATOM-text | waiting-context 20:22 ATOM-B095-1 |
 | 3679 | B105 | PLAN-ATOM-camera | waiting-context 20:22 ATOM-B105-1 |
 | 3680 | B105 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B105-2 |
-| 3681 | B106 | PLAN-ATOM-pulse | done-partial 23:04 ATOM-B106-1 |
+| 3681 | B106 | PLAN-ATOM-pulse | done 23:04 ATOM-B106-1 |
 | 3682 | B109 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B109-1 |
 | 3683 | B040-B109 | LAYERED | done 23:26 LAYERED-BC-JOBS |
 | 4000 | B036 | H | done 00:25 CTX-H-B036-R |
@@ -3552,9 +3552,9 @@
 | 5214 | B086 | TX | done 22:22 TX-B086 |
 | 5215 | B086a | TX | done 04:42 TX-B086a |
 | 5216 | B086b | TX | done 22:21 TX-B086b |
-| 5217 | B086c | TX | pending 04:42 TX-B086c |
+| 5217 | B086.3 | TX | pending 04:42 TX-B086c |
 | 5218 | B086d | TX | done 22:22 TX-B086d |
-| 5219 | B086e | TX | pending 04:42 TX-B086e |
+| 5219 | B086.5 | TX | pending 04:42 TX-B086e |
 | 5220 | B087 | TX | done 22:23 TX-B087 |
 | 5221 | B088 | TX | done 05:18 TX-B088 |
 | 5222 | B089 | TX | done 22:24 TX-B089 (reviewed REVIEW-TX-B089: effective yes, 5 ok/1 wrong caption count, new 2, dup 0) |
@@ -3637,29 +3637,29 @@
 | 5330 | B078 | SKEL-FIX | review-failed 08:06 SKEL-FIX-MUSIC-B078 |
 | 5331 | B078 | SKEL-FIX | done 08:30 SKEL-FIX-B078 |
 | 5332 | B079 | SKEL-FIX | pending 22:05 SKEL-FIX-B079 |
-| 5333 | B079a | SKEL-FIX | pending 22:05 SKEL-FIX-B079a |
+| 5333 | B079.1 | SKEL-FIX | pending 22:05 SKEL-FIX-B079a |
 | 5334 | B080 | SKEL-FIX | pending 22:05 SKEL-FIX-B080 |
 | 5335 | B081 | SKEL-FIX | done 02:31 SKEL-FIX-B081 |
 | 5336 | B082 | SKEL-FIX | pending 22:05 SKEL-FIX-B082 |
-| 5337 | B082a | SKEL-FIX | pending 22:05 SKEL-FIX-B082a |
-| 5338 | B082b | SKEL-FIX | pending 22:05 SKEL-FIX-B082b |
-| 5339 | B082c | SKEL-FIX | pending 22:05 SKEL-FIX-B082c |
+| 5337 | B082.1 | SKEL-FIX | pending 22:05 SKEL-FIX-B082a |
+| 5338 | B082.2 | SKEL-FIX | pending 22:05 SKEL-FIX-B082b |
+| 5339 | B082.3 | SKEL-FIX | pending 22:05 SKEL-FIX-B082c |
 | 5340 | B083 | SKEL-FIX | done 03:53 SKEL-FIX-B083 |
 | 5341 | B084 | SKEL-FIX | done 03:53 SKEL-FIX-B084 |
 | 5342 | B086 | SKEL-FIX | pending 22:05 SKEL-FIX-MUSIC-B086 |
 | 5343 | B086b | SKEL-FIX | done 03:17 SKEL-FIX-B086b |
-| 5344 | B086c | SKEL-FIX | pending 22:05 SKEL-FIX-B086c |
-| 5345 | B086d | SKEL-FIX | pending 22:05 SKEL-FIX-B086d |
-| 5346 | B086e | SKEL-FIX | pending 22:05 SKEL-FIX-B086e |
+| 5344 | B086.3 | SKEL-FIX | pending 22:05 SKEL-FIX-B086c |
+| 5345 | B086.4 | SKEL-FIX | pending 22:05 SKEL-FIX-B086d |
+| 5346 | B086.5 | SKEL-FIX | pending 22:05 SKEL-FIX-B086e |
 | 5347 | B087 | SKEL-FIX | pending 22:05 SKEL-FIX-MUSIC-B087 |
 | 5348 | B088 | SKEL-FIX | pending 22:05 SKEL-FIX-B088 |
 | 5349 | B089 | SKEL-FIX | deferred 02:22 SKEL-FIX-B089 |
 | 5350 | B092 | SKEL-FIX | pending 22:05 SKEL-FIX-B092 |
-| 5351 | B092a | SKEL-FIX | pending 22:05 SKEL-FIX-B092a |
-| 5352 | B092b | SKEL-FIX | pending 22:05 SKEL-FIX-B092b |
+| 5351 | B092.1 | SKEL-FIX | pending 22:05 SKEL-FIX-B092a |
+| 5352 | B092.2 | SKEL-FIX | pending 22:05 SKEL-FIX-B092b |
 | 5353 | B094 | SKEL-FIX | pending 22:05 SKEL-FIX-B094 |
-| 5354 | B094d | SKEL-FIX | pending 22:05 SKEL-FIX-B094d |
-| 5355 | B094e | SKEL-FIX | pending 22:05 SKEL-FIX-B094e |
+| 5354 | B094.4 | SKEL-FIX | pending 22:05 SKEL-FIX-B094d |
+| 5355 | B094.5 | SKEL-FIX | pending 22:05 SKEL-FIX-B094e |
 | 5356 | B094f | SKEL-FIX | duplicate-done 22:05 SKEL-FIX-B094f |
 | 5357 | B094g | SKEL-FIX | duplicate-done 22:05 SKEL-FIX-B094g |
 | 5358 | B097 | SKEL-FIX | done 02:27 SKEL-FIX-B097 |
@@ -3760,15 +3760,15 @@
 | 5453 | B041-B042 | CTX | done 23:35 CTX-PLANREADY-MOVE-2310 |
 | 5454 |  | FIX | done 23:24 FIX-2310-HQ |
 | 5455 | B026 | ALT | waiting-hadi 2026-12-11 23:15 EST ALT-SELECT-B026 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history.") or B (NEW "On the line, we could arrange these boats by size. On the plane, we can see how they compare in both size and history.") in the video (player circles, ?pick=alt-b026:<a|b>). Group alt-b026 fork B026 160.112 / rejoin B027 167.212, default A, option b length 6.70 s vs slot 7.10 s (-0.40 s only if selected/sequenced), landed via stage-enqueue 1797048928757-ALT-ADD-B026 (row 5418). Listening check: option b plays ~1-2 dB quiet (review RMS note, gain 0.891) - judge wording, level fix at SELECT if B kept. Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B026&alt=alt-b026:b&full=1 |
-| 5456 | B036 | ALT | waiting-hadi 2026-12-11 23:15 EST ALT-SELECT-B036 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "You guessed it again. We need a third number, and its direction, straight up from the tray, perpendicular to the last two.") or B (NEW "You guessed it again. We need a third number, and its direction, straight up from the tray, perpendicular to both.") in the video (player circles, ?pick=alt-b036:<a|b>). Group alt-b036 fork B036 250.635 / rejoin B037 258.122, default A, option b length 7.487 s = slot (zero rejoin shift), landed via stage-enqueue 1797048952290-ALT-ADD-B036 (row 5258). At SELECT if B: retime right-angle mark draw +0.07 s to cue rel 5.71 (base mark at rel 5.638), clone take only after his approval. Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B036&alt=alt-b036:b&full=1 |
+| 5456 | B036 | ALT | done-skip 23:16 ALT-SELECT-B036 |
 | 5457 | B034 | ALT | waiting-hadi 2026-12-11 23:16 ALT-SELECT-B034 (parked, A/B picks never block Hadi 23:02): Hadi picks A (OLD "Which one would you expect to move faster?") or B (NEW "Which would you expect to move faster?") in the video, group alt-b034 fork B034 230.235 rejoin B035 237.535 default a (skeleton clock; bundle 235.15/242.45 was final_script clock). Option b length 7.48 s vs slot 7.30 s = +0.18 s excess only if selected/sequenced: at SELECT re-check music_fill before splice. Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B034&alt=alt-b034:b&full=1 |
-| 5458 | B038 | ALT | waiting-hadi 2026-12-11 23:17 EST ALT-SELECT-B038 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "Watch the speedboat rise. Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray.") or B (NEW "Watch the speedboat rise. Its tray mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray.") in the video (player circles, ?pick=alt-b038:<a|b>). Group alt-b038 fork B038 264.205 / rejoin B039 273.217, default A, option b length 8.38 s vs slot 9.012 s (-0.632 s only if selected/sequenced), landed via stage-enqueue 1797049014284-ALT-ADD-B038 (row 5257). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B038&alt=alt-b038:b&full=1 |
+| 5458 | B038 | ALT | done-skip 23:16 ALT-SELECT-B038 |
 | 5459 | B022 | ALT | waiting-hadi 2026-12-11 23:18 EST ALT-SELECT-B022 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "Think about the galleon. On our line, we had a place for it among the larger boats. Where could we move it to show its history?") or B (NEW "Think about the galleon. On our line, it sits among the larger boats. Where could we move it to show its history?") in the video (player circles, ?pick=alt-b022:<a|b>). Group alt-b022 fork B022 131.512 / rejoin B023 139.245, default A, option b length 6.85 s vs slot 7.733 s (-0.883 s only if selected/sequenced), landed via stage-enqueue 1797049110502-ALT-ADD-B022 (row 5420). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B022&alt=alt-b022:b&full=1 |
-| 5460 | B052 | ALT | waiting-hadi 2026-12-11 23:19 ALT-SELECT-B052 (parked, A/B picks never block Hadi 23:02): Hadi picks A (OLD "...move the shared starting point farther back.") or B (NEW "...move the shared starting point much farther back.") in the video, group alt-b052 fork B052 336.240208 rejoin B053 340.747541 default a (staging clock after SKEL through B054; prep clock 341.298/346.707). Option b length 4.60 s vs slot 4.507333 s = +0.093 s excess only if selected/sequenced. Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B052&alt=alt-b052:b&full=1 |
-| 5461 | B051 | ALT | waiting-hadi 2026-12-11 23:19 EST ALT-SELECT-B051 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "Those three properties help us tell boats apart. So where in these directions is the part they all have in common?") or B (NEW "Those three properties help us tell boats apart. But where in these directions is what they all have in common?") in the video (player circles, ?pick=alt-b051:<a|b>). Group alt-b051 fork B051 329.430917 / rejoin B052 336.240208 (re-pinned at staging clock after SKEL chain through B054; skeleton was 334.247/341.298), default A, option b length 7.051 s vs slot 6.809291 s (+0.242 s only if selected/sequenced), landed via stage-enqueue 1797049143732-ALT-ADD-B051 (row 5255; supersedes 1797049116897 root-union fix). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B051&alt=alt-b051:b&full=1 |
-| 5462 | B053 | ALT | waiting-hadi 2026-12-11 23:19 EST ALT-SELECT-B053 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way.") or B (NEW "We still have the same arrows. From the side, their tips spread out a little, but their long shafts all run side by side.") in the video (player circles, ?pick=alt-b053:<a|b>). Group alt-b053 fork B053 340.747541 / rejoin B054 347.42002 (staging clock after SKEL chain through B054; bundle scene times 341.245/349.812 re-pinned at landing), default A, option b length 6.15 s vs slot 6.672479 s (-0.522479 s only if selected/sequenced), landed via stage-enqueue 1797049161104-ALT-ADD-B053 (row 5259). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B053&alt=alt-b053:b&full=1 |
-| 5463 | B055 | ALT | waiting-hadi 2026-12-11 23:19 EST ALT-SELECT-B055 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness, a word you rarely hear.") or B (NEW "This middle arrow is their average. Here, it stands for what these boats share. We'll call it boatness, a word you rarely hear.") in the video (player circles, ?pick=alt-b055:<a|b>). Group alt-b055 fork B055 354.348478 (SKEL-FIX-B055 prep clock, onset 354.598478) / rejoin B056 368.063, default A, option b length 7.37 s vs slot 13.714522 s, landed via stage-enqueue 1797049173002-ALT-ADD-B055 (row 5261). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B055&alt=alt-b055:b&full=1 |
-| 5464 | B081-B082c | STYLE | needs-target 21:28 CTX-STYLE-B081-B082c-R |
+| 5460 | B052 | ALT | done-skip 23:16 ALT-SELECT-B052 |
+| 5461 | B051 | ALT | done-skip 23:16 ALT-SELECT-B051 |
+| 5462 | B053 | ALT | done-skip 23:16 ALT-SELECT-B053 |
+| 5463 | B055 | ALT | done-skip 23:16 ALT-SELECT-B055 |
+| 5464 | B081-B082.3 | STYLE | needs-target 21:28 CTX-STYLE-B081-B082c-R |
 | 5465 | B021 | W | pending 23:21 CTX-W-B021-R |
 | 5466 | B036-B039 | TOOLS | pending 23:24 GAP-1848-R |
 | 5467 | none | TOOLS | pending 23:25 NOEMA-5050-1906-R |
@@ -3853,7 +3853,7 @@
 | 5546 | ALL | REVIEW | done 23:39 REVIEW-ALT-UX-2223 |
 | 5547 | B032 | REVIEW | done 23:38 REVIEW-CTX-H-B032-R |
 | 5548 | ALL | REVIEW | done 23:40 REVIEW-MANIFESTO-2300 |
-| 5549 | B049 | ALT | waiting-hadi 2026-12-11 23:37 EST ALT-SELECT-B049 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "Remember this photograph? We gave each boat word two numbers. One for size, one for history. Together they gave the word a direction.") or B (NEW "Remember this photograph? We gave each boat two numbers. One for size, one for history. Together they gave the word a direction.") in the video (player circles, ?pick=alt-b049:<a|b>). Group alt-b049 fork B049 314.500104 / rejoin B050 322.833542, default A, option b length 8.25 s vs slot 8.333438 s, landed via stage-enqueue 1797050278095-ALT-ADD-B049 (row 5254). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B049&alt=alt-b049:b&full=1 |
+| 5549 | B049 | ALT | done-skip 23:16 ALT-SELECT-B049 |
 | 5550 | B040-B109 | REVIEW | done 23:43 REVIEW-SKEL-ASR |
 | 5551 | B045 | REVIEW | done 23:43 REVIEW-FIX-ORPHAN-WORKER-2227 |
 | 5552 | ALL | TOOLS | done 23:40 LESSONS-L018-HQ |
@@ -3867,7 +3867,7 @@
 | 5560 | ALL | FIX | done 23:47 FIX-2235 |
 | 5561 | SKEL-b040-109 | REVIEW | done 23:46 REVIEW-SKEL-FIX-SETUP |
 | 5562 | ALL | REVIEW | done 23:45 REVIEW-CONVERGE-2205 |
-| 5563 | B056 | ALT | waiting-hadi 2026-12-11 23:44 EST ALT-SELECT-B056 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "Look back along boatness. As the shafts line up, the pattern from our second workshop photograph comes back into view.") or B (NEW "Look back along boatness. As all the arrows line up, the pattern from our second workshop photograph comes back into view.") in the video (player circles, ?pick=alt-b056:<a|b>). Group alt-b056 fork B056 362.651395 / rejoin B057 369.50802, default A, option b length 7.56 s vs slot 6.856625 s (+0.703375 s rejoin shift if B picked), landed via stage-enqueue 1797050636507-ALT-ADD-B056 (row 5260). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B056&alt=alt-b056:b&full=1 |
+| 5563 | B056 | ALT | done-skip 23:16 ALT-SELECT-B056 |
 | 5564 | B036-B040 | REVIEW | done 23:56 REVIEW-ATOM-SPACE3D-LINES-B036-B040 |
 | 5565 | B045 | REVIEW | done 23:51 REVIEW-FIX-ORPHAN-WORKER-2227-R |
 | 5566 |  | TOOLS | done 23:49 STAGE-WRITER-BASE-GUARD |
@@ -4198,8 +4198,8 @@
 | 5892 | B051 | GAPCLOSE | done 9 EST GAPCLOSE-B051-CTXREV |
 | 5893 | B021 | ATOM | withdrawn 20:17 ATOM-GAP-B021 |
 | 5894 | B022 | ATOM | duplicate-done 05:42 ATOM-DENSITY-B022 |
-| 5895 | B051 | RECIPE-HADI | pending 9 EST RECIPE-HADI-B051-RECALL |
-| 5896 | B021 | ATOM | done-partial 23:10 ATOM-CAPTION-B021 |
+| 5895 | B051 | RECIPE-HADI | done-skip 23:16 RECIPE-HADI-B051-RECALL |
+| 5896 | B021 | ATOM | done 23:18 ATOM-CAPTION-B021 |
 | 5897 | B021 | LEARN | done 01:50 LEARN-0148 uptake/lessons/HQ for STD-B021 (2161) + STD-B022 (2162) |
 | 5898 | B042 | REVIEW | done 01:48 REVIEW-SKEL-FIX-B042-PACE |
 | 5899 | ALL | FIX | review-failed 08:24 FIX-0140-GROWTH-CREDIT |
@@ -4434,7 +4434,7 @@
 | 6144 | B024,B025 | ATOM | done 05:16 ATOM-B024-B025-PULSE-SYNC |
 | 6145 | B064,B082c | GAPCLOSE | review-failed 09:26 TLDR-0502 |
 | 6146 |  | MANIFESTO | done 10:20 MANIFESTO-0500 |
-| 6147 | B044 | TX | blocked-asset 06:54 TX-B044-XR |
+| 6147 | B044 | TX | done-skip 23:16 TX-B044-XR |
 | 6148 | B107 | ATOM | done 05:18 ATOM-GAP-B107-B108 |
 | 6149 | ALL | TOOLS | done 05:08 CONVERGE-0505 |
 | 6150 | B021 | ATOM | done 06:07 ATOM-GAP-B021-R |
@@ -4459,7 +4459,7 @@
 | 6169 | B038 | ATOM | done 05:38 ATOM-B037-B038-PULSE-RETIME |
 | 6170 | B041 | ATOM | done 07:02 ATOM-B041-B042-PULSE-RETIME |
 | 6171 | B097,B086a,B086c | GAPCLOSE | done 10:20 TLDR-0527 |
-| 6172 | B023 | ATOM | blocked-design 05:37 ATOM-B023-DENSITY |
+| 6172 | B023 | ATOM | withdrawn 23:18 ATOM-B023-DENSITY |
 | 6173 | ALL | TOOLS | done 05:39 CONVERGE-0535 |
 | 6174 | B041-B048 | FIX | done 05:46 FIX-COMPLETENESS-NONBLOCK |
 | 6175 |  | STD | done 05:52 STD-STALE-PULSE-SWEEP |
@@ -4479,7 +4479,7 @@
 | 6190 | ALL | CTXREV | done 05:48 CTXREV-0543 |
 | 6191 | B038 | ATOM | done 06:05 ATOM-B038-PERP-FADE-START |
 | 6192 |  | FIX | done 05:51 FIX-DENSITY-FRAME-PAUSE |
-| 6193 | B094a | SKEL-FIX | pending 05:50 SKEL-FIX-B094a-GAP-R |
+| 6193 | B094.1 | SKEL-FIX | pending 05:50 SKEL-FIX-B094a-GAP-R |
 | 6194 | B093 | SKEL-FIX | pending 05:50 SKEL-FIX-B093-GAP-R |
 | 6195 | B087 | SKEL-FIX | pending 05:50 SKEL-FIX-B087-GAP-R |
 | 6196 | B085 | SKEL-FIX | pending 05:50 SKEL-FIX-B085-GAP-R |
@@ -4553,8 +4553,8 @@
 | 6264 | B066-B072 | REVIEW-REDO | done 07:51 CTX-STYLE-B066-B072-R |
 | 6265 | B075a | STD | done 07:18 STD-B075a |
 | 6266 | B079a | STD | done 07:18 STD-B079a |
-| 6267 | B075a | ATOM | pending 07:18 ATOM-B075A-PACE |
-| 6268 | B079a | ATOM | pending 07:18 ATOM-B079A-PACE |
+| 6267 | B075.1 | ATOM | pending 07:18 ATOM-B075A-PACE |
+| 6268 | B079.1 | ATOM | pending 07:18 ATOM-B079A-PACE |
 | 6269 | B053 | GAPCLOSE | done 11:20 TLDR-0712 |
 | 6270 | B086b | GAPCLOSE | done 07:50 GAPCLOSE-B086b-NEWKIND-0715 |
 | 6271 | B086b+B086c+B086d | GAPCLOSE | done 07:19 GAPCLOSE-B086bcd-0713 |
@@ -4637,8 +4637,8 @@
 | 6447 | B036 | ATOM | done 07:53 ATOM-B036-HB-INTERIOR-STOPS |
 | 6448 | B082a | STD | done 2026-12-12 07:45 STD-B082a: 16 std.* bullets, density BREACH 89.6% -> ATOM row 6450; review re-measured 6.9/7.7=89.6%, 32/6.9=4.64; sub-beat missed by STD-T-b081-085; json_writes 0. |
 | 6449 | B082b | STD | done 2026-12-12 07:45 STD-B082b: 16 std.* bullets, voice_pace BREACH 4.03 + density 90.6% -> ATOM row 6451; review re-measured 25/6.205=4.03, 6.205/6.852=90.6%; sub-beat missed by STD-T-b081-085; json_writes 0. |
-| 6450 | B082a | ATOM | pending 2026-12-12 07:45 ATOM-B082A-DENSITY |
-| 6451 | B082b | ATOM | pending 2026-12-12 07:45 ATOM-B082B-PACE |
+| 6450 | B082.1 | ATOM | pending 2026-12-12 07:45 ATOM-B082A-DENSITY |
+| 6451 | B082.2 | ATOM | pending 2026-12-12 07:45 ATOM-B082B-PACE |
 | 6452 | ALL | CTXREV | done 07:49 CTXREV-0745 |
 | 6453 | B052 | GAPCLOSE | done 07:46 GAPCLOSE-B052-0745 |
 | 6454 | B082d | GAPCLOSE | done 11:46 GAPCLOSE-B082d-0745 |
@@ -4675,8 +4675,8 @@
 | 6491 | B092 | REVIEW | done-skip 21:28 REVIEW-TLDR-0812 |
 | 6492 | B082c | STD | done 2026-12-12 08:17 STD-B082c: 16 std.* bullets, density BREACH 98.0% (19 syl, 3.73/3.8) -> ATOM row 6494, wave spacing 0.25 s BREACH noted; review re-measured 19/5.1=3.73, 3.73/3.8=98.0%, dur needed 4.97 s; lettered sub-beat missed by STD-T-b081-085; json_writes 0. |
 | 6493 | B082d | STD | done 2026-12-12 08:17 STD-B082d: 16 std.* bullets, pulse spacing BREACH 0.39 s -> ATOM row 6495, voice_pace corrected 4.87 span -> 5.47 pauses-removed WATCH; review re-measured segments 4.02 s, 22/4.02=5.47, density 4.02/6.2=64.8%; lettered sub-beat missed by STD-T-b081-085; json_writes 0. |
-| 6494 | B082c | ATOM | pending 2026-12-12 08:17 ATOM-B082C-DENSITY |
-| 6495 | B082d | ATOM | pending 2026-12-12 08:17 ATOM-B082D-PULSE |
+| 6494 | B082.3 | ATOM | pending 2026-12-12 08:17 ATOM-B082C-DENSITY |
+| 6495 | B082.4 | ATOM | pending 2026-12-12 08:17 ATOM-B082D-PULSE |
 | 6496 | B082c-B082d | LEARN | done 08:17 LEARN-0817 |
 | 6497 | b076-080 | STD-T | done 08:46 STD-T-b076-080-R |
 | 6498 | b081-085 | STD-T | done 08:46 STD-T-b081-085-R |
@@ -4857,8 +4857,8 @@
 | 6777 | B092 | GAPCLOSE | done 10:43 GAPCLOSE-B092-1005 |
 | 6778 | b094a-e | STD-T | done 10:15 STD-T-b094a-e-R |
 | 6779 | b094f-j | STD-T | done 10:15 STD-T-b094f-j-R |
-| 6780 | B094j | ATOM | pending 2026-12-12 10:15 ATOM-B094J-DENSITY |
-| 6781 | B094e | ATOM | pending 2026-12-12 10:15 ATOM-B094E-DENSITY |
+| 6780 | B094.10 | ATOM | pending 2026-12-12 10:15 ATOM-B094J-DENSITY |
+| 6781 | B094.5 | ATOM | pending 2026-12-12 10:15 ATOM-B094E-DENSITY |
 | 6782 | B060 | GAPCLOSE | done 10:48 GAPCLOSE-B060-1010 |
 | 6783 | B062 | GAPCLOSE | done 10:48 GAPCLOSE-B062-1010 |
 | 6784 | B001 | ATOM | pending 2026-12-12 10:18 ATOM-B001-DENSITY |
@@ -4951,7 +4951,7 @@
 | 6872 | B082d+B083 | GAPCLOSE | needs-target 21:28 GAPCLOSE-1143-B |
 | 6873 | ALL | REVIEW | done 11:58 REVIEW-1143 |
 | 6874 |  | LEARN | done 11:58 LEARN-1158 uptake row, lessons L-244..L-246 applied stamp L-246, STD.md one-stamp gate, HQ learning-20261212-1158. STD rows 6866/6867 done reviewed effective=yes; ATOM 6868/6869 pending. |
-| 6875 | B084 | GAPCLOSE | done-partial 22:43 GAPCLOSE-B084-FANOUT-1143 |
+| 6875 | B084 | GAPCLOSE | done 23:20 GAPCLOSE-B084-FANOUT-1143 |
 | 6876 | B056 | GAPCLOSE | done 11:58 GAPCLOSE-B056-1155 |
 | 6877 | B058 | GAPCLOSE | done 11:58 GAPCLOSE-B058-1155 |
 | 6878 | B059 | GAPCLOSE | done 11:58 GAPCLOSE-B059-1155 |
@@ -4963,7 +4963,7 @@
 | 6884 | B054 | GAPCLOSE | done 12:03 GAPCLOSE-B054-1200 |
 | 6885 | B060 | GAPCLOSE | done 12:03 GAPCLOSE-B060-1200 |
 | 6886 | B061 | GAPCLOSE | done 12:10 GAPCLOSE-B061-1205 |
-| 6887 | B092a | MANIFESTO | pending 12:19 MANIFESTO-1200 |
+| 6887 | B092.1 | MANIFESTO | pending 12:19 MANIFESTO-1200 |
 | 6888 | B063 | GAPCLOSE | done 12:10 GAPCLOSE-B063-1205 |
 | 6889 | B064 | GAPCLOSE | done 12:10 GAPCLOSE-B064-1205 |
 | 6890 | B065 | GAPCLOSE | done 12:10 GAPCLOSE-B065-1205 |
@@ -4979,7 +4979,7 @@
 | 6900 | B005 | ATOM | pending 12:24 ATOM-B005-CAPTION-CPS |
 | 6901 | ALL | CTXREV | done 1 EST CTXREV-1213 |
 | 6902 | B093+B094f | GAPCLOSE | needs-target 21:28 GAPCLOSE-1213-A |
-| 6903 | B094a+B092 | GAPCLOSE | needs-target 21:28 GAPCLOSE-1213-B |
+| 6903 | B094.1+B092 | GAPCLOSE | needs-target 21:28 GAPCLOSE-1213-B |
 | 6904 | ALL | REVIEW | needs-target 21:28 REVIEW-1213 |
 | 6905 | B092a | GAPCLOSE | done 12:24 TLDR-1217 |
 | 6906 | B086 | GAPCLOSE | done 12:24 GAPCLOSE-B086-1215 |
@@ -5054,12 +5054,12 @@
 | 6977 | B054 | GAPCLOSE | done 14:22 GAPCLOSE-B054-1320 |
 | 6978 | B059 | GAPCLOSE | done 14:22 GAPCLOSE-B059-1320 |
 | 6980 | B094i | GAPCLOSE | done 14:10 TLDR-1313 |
-| 6981 | B094i | REVIEW | pending 13:26 REVIEW-6980 |
+| 6981 | B094.9 | REVIEW | pending 13:26 REVIEW-6980 |
 | 6982 | B052 | CONVERGE | pending 14:10 CONVERGE-1335 |
 | 6983 | B094 | GAPCLOSE | done 14:10 TLDR-1340 |
 | 6984 | B094 | REVIEW | pending 13:45 REVIEW-6983 |
 | 6985 | ALL | CTXREV | done 13:54 CTXREV-1343 |
-| 6986 | B092b | GAPCLOSE | pending 14:21 GAPCLOSE-B092b-1343 |
+| 6986 | B092.2 | GAPCLOSE | pending 14:21 GAPCLOSE-B092b-1343 |
 | 6987 | B094c | GAPCLOSE | done 14:21 GAPCLOSE-B094c-1343 |
 | 6988 | B073 | GAPCLOSE | done 14:21 GAPCLOSE-B073-1343 |
 | 6989 | ALL | REVIEW | done-skip 21:28 REVIEW-1343 |
@@ -5186,14 +5186,14 @@
 | 7166 |  | TOOL | done 15:47 NOEMA-RESERVED-SLOT |
 | 7167 | B001-B008 | UPDF-APPLY | done 15:47 UPDF-APPLY-PREP-U01 |
 | 7168 | B001-B003 | UPDF-APPLY | done 05:00 UPDF-APPLY-U01-1 |
-| 7169 | B001-B003 | UPDF-VERIFY | done-partial 23:03 UPDF-VERIFY-U01-1 |
+| 7169 | B001-B003 | UPDF-VERIFY | done 23:20 UPDF-VERIFY-U01-1 |
 | 7170 | B004-B005 | UPDF-APPLY | done 22:17 UPDF-APPLY-U01-2 |
 | 7171 | B004-B005 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7172 | B006 | UPDF-APPLY | done 22:40 UPDF-APPLY-U01-3 |
 | 7173 | B006 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7174 | B007 | UPDF-APPLY | done 20:52 UPDF-APPLY-U01-4 |
 | 7175 | B007 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
-| 7176 | B008 | UPDF-APPLY | claimed 23:03 UPDF-APPLY-U01-5 |
+| 7176 | B008 | UPDF-APPLY | done-partial 23:03 UPDF-APPLY-U01-5 |
 | 7177 | B008 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7178 | B007-B009 | UPDF-APPLY | done 22:37 UPDF-APPLY-U01-6 |
 | 7179 | B007-B009 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
@@ -5246,7 +5246,7 @@
 | 7305 | B067 | GAPCLOSE | done 15:48 GAPCLOSE-B067-1530 |
 | 7306 | B072 | GAPCLOSE | done 15:48 GAPCLOSE-B072-1530 |
 | 7307 | B080 | GAPCLOSE | done 15:48 GAPCLOSE-B080-1530 |
-| 7310 | B008+B019 | REVIEW | pending 15:23 REVIEW-TLDR-1523 |
+| 7310 | B008+B019 | REVIEW | done 23:17 REVIEW-TLDR-1523 |
 | 7311 |  | TOOLS | done -0500 STAGE-INBOX |
 | 7321 | none | FIX | done 16:49 FIX-LESSON-DUP-GATE-1527 |
 | 7322 | B049 | GAPCLOSE | done 15:44 GAPCLOSE-B049-1540 |
@@ -5422,22 +5422,22 @@
 | 8444 | B001-B008 | UALT | pending 18:35 UALT-U01-2 |
 | 8454 | B001-B008 | UALT | pending 18:35 UALT-U01-3 |
 | 8464 | B001-B009 | UALT | pending 18:35 UALT-ABUNIT-1 |
-| 8474 | B021s2-B036s1 (incl B035a) | UPDF-MATCH | pending 20:29 UPDF-MATCH-U03 |
-| 8484 | B031-B035 | UPDF-MATCH | pending 18:32 UPDF-MATCH-U04 |
+| 8474 | B021s2-B036s1 (incl B035.1) | UPDF-MATCH | pending 20:29 UPDF-MATCH-U03 |
+| 8484 | B036s2-B048 | UPDF-MATCH | pending 18:32 UPDF-MATCH-U04 |
 | 8494 | B049-B056 | UPDF-MATCH | pending 22:27 UPDF-MATCH-U05 |
-| 8504 | B041-B048 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U06 |
-| 8514 | B049-B051 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U07 |
-| 8524 | B052-B055 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U08 |
-| 8534 | B056-B062 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U09 |
-| 8544 | B063-B065 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U10 |
+| 8504 | B041-B048 | UPDF-MATCH | duplicate-done 23:16 UPDF-MATCH-U06 |
+| 8514 | B049-B051 | UPDF-MATCH | duplicate-done 23:16 UPDF-MATCH-U07 |
+| 8524 | B052-B055 | UPDF-MATCH | duplicate-done 23:16 UPDF-MATCH-U08 |
+| 8534 | B057-B065 (incl B059.1) | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U09 |
+| 8544 | B063-B065 | UPDF-MATCH | duplicate-done 23:16 UPDF-MATCH-U10 |
 | 8554 | B066-B068 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U11 |
-| 8564 | B071-B075a | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U12 |
+| 8564 | B071-B075.1 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U12 |
 | 8574 | B076-B079 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U13 |
-| 8584 | B079a-B082c | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U14 |
-| 8594 | B082d-B086d | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U15 |
-| 8604 | B086e-B094 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U16 |
-| 8614 | B094a-B094d | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U17 |
-| 8624 | B094e-B094j | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U18 |
+| 8584 | B079.1-B082.3 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U14 |
+| 8594 | B082.4-B086.4 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U15 |
+| 8604 | B086.5-B094 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U16 |
+| 8614 | B094.1-B094.4 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U17 |
+| 8624 | B094.5-B094.10 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U18 |
 | 8634 | B095-B102 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U19 |
 | 8644 | B105-B107 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U20 |
 | 8654 | B108-B109 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U21 |
@@ -5496,7 +5496,7 @@
 | 9139 | B049 | STD | done 19:45 LEARN-UNBLOCK-6228 |
 | 9149 | B010 | TLDR | done 19:47 TLDR-1947 |
 | 9159 | none | FIX | done 19:47 TEAMWORK-DUPREVIEW-GATE-1944 |
-| 9160 | B001-B003 | UPDF-APPLY | pending 19:47 UPDF-APPLY-U01-BOOK |
+| 9160 | B001-B003 | UPDF-APPLY | claimed 19:47 UPDF-APPLY-U01-BOOK |
 | 9166 | B009-B021 | UPDF-CTX | done 19:52 UPDF-CTX-U02CLOCK-1944 |
 | 9183 | B009-B016 | GAPCLOSE | done 19:45 GAPCLOSE-U02FRAMES-1944 |
 | 9200 | ALL | REVIEW | done 19:45 REVIEW-CTX-1944 |
@@ -5639,11 +5639,26 @@
 | 10018 | B001-B008 | STD | done 22:49 LEARN-UNIT01-STANDARDS |
 | 10028 | ALL | CTXREV | done 22:44 CTXREV-2243 |
 | 10045 | B049-B056 | UPDF-CTX | done 22:50 UPDF-CTX-U05-DESC-2243 |
-| 10062 | B051-B056 | GAPCLOSE | done-partial 22:47 GAPCLOSE-U05-2243 |
-| 10079 | ALL | REVIEW | done-partial 22:49 REVIEW-CTX-2243 |
+| 10062 | B051-B056 | GAPCLOSE | done 23:20 GAPCLOSE-U05-2243 |
+| 10079 | ALL | REVIEW | done 23:20 REVIEW-CTX-2243 |
 | 10080 | B036-B056 | FIX | done-partial 22:56 REV-FIX-2243 |
 | 10081 | B043-B048 | FIX | pending 22:56 U04-PANELS-PROPOSED-2256 split from REV-FIX-2243 row 10080 part 1 |
-| 10082 | B063-B067 | GAPCLOSE | done-partial 23:00 GAPCLOSE-DUP-B063-B067-2257 |
+| 10082 | B063-B067 | GAPCLOSE | done 23:20 GAPCLOSE-DUP-B063-B067-2257 |
 | 10092 | B019 | TX | pending 23:03 TX-B019-PROPERTY |
 | 10093 |  | FIX | pending 23:05 DASH-PLANREADY-CHURN-2300 |
 | 10103 | B059-B071 | CONVERGE | done 23:09 CONVERGE-2305-1212 |
+| 10113 | ALL | CTXREV | done 23:15 CTXREV-2313 |
+| 10123 | B035-B056 | UPDF-CTX | done 23:18 UPDFCTX-2313 |
+| 10133 | B016-B050 | GAPCLOSE | done 23:18 GAPCLOSE-2313 |
+| 10143 | ALL | REVIEW | done 23:18 REVIEW-2313 |
+| 10144 | B009-B035 | FIX | pending 23:20 UPDF-DUP-PANELS-2313 |
+| 10153 | B016-B050 | FIX | done 2026-12-12 23:20 TEAMWORK-PLANREADY-B016-B050-2320 |
+| 10163 | B023 | STD | done 23:20 LEARN-UNBLOCK-6172 |
+| 10173 | B021 | STD | done 23:20 LEARN-VERIFY-5896 |
+| 10174 | B008-B019 | GAPCLOSE | done-partial 23:21 TLDR-1523-R |
+| 10184 | ALL | GATE | done 23:18 GATE-DESC-2313 |
+| 10194 | B001-B056 + B035.1 B049.1 B052.1 B053.1 | CTX | done-partial 23:31 UNIT-ANCHOR-2303 |
+| 10204 | B035.1-B097.1 | APPLY | pending 23:19 BEAT-ID-RENAME |
+| 10214 | B049-B056 | TLDR | done-partial 23:32 TLDR-2324 |
+| 10224 | B049-B056 | REVIEW | pending 23:32 REVIEW-TLDR-2324 |
+| 10234 | B075.1-B097.1 | CTX | pending 23:30 CITE-SWEEP-RENAMED |

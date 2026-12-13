@@ -1,0 +1,101 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-233424.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch fc85c6d ledger (1 jobs)",
+  "enqueued_at": 1797136464.6001432
+ },
+ {
+  "job_id": "UPDF-MATCH-U06",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/TRANSCRIPT_v2.md",
+   "context/units/unit-06/TRANSCRIPT_v3.md",
+   "context/units/unit-06/unit-06.json"
+  ],
+  "lines_added": 47,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "TRANSCRIPT_v2.md": [
+    0,
+    3142
+   ],
+   "TRANSCRIPT_v3.md": [
+    0,
+    3209
+   ]
+  },
+  "steps": [
+   "?/duplicate: Unit 6 v2: established B057/B058/B063 restored verbatim (Hadi 23:34)"
+  ],
+  "stage": "?",
+  "status": "duplicate",
+  "what": "Unit 6 v3: over-explaining cut in B059.1/B060 (Hadi 23:35)",
+  "enqueued_at": 1797136499.2186368
+ },
+ {
+  "job_id": "SYNC-MERGE-2337",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0053.md",
+   "jobs/ctx/10174.md",
+   "jobs/ctx/2207.md",
+   "jobs/ctx/2313.md",
+   "jobs/ctx/6075.md",
+   "jobs/ctx/7180.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2337",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/UNITS.md",
+   "context/completeness.py",
+   "context/units/unit-02/collage_u02.py",
+   "context/units/unit-03/consolidation_v2.json",
+   "context/units/unit-06/unit-07.prev-18unit-map.json",
+   "context/units/unit-07/unit-07.json",
+   "context/units/unit-08/unit-08.json",
+   "context/units/unit-09/unit-09.json",
+   "context/units/unit-10/unit-10.json",
+   "context/units/unit-11/unit-11.json",
+   "context/units/unit-12/unit-12.json",
+   "context/units/unit-13/unit-13.json",
+   "context/units/unit-14/unit-14.json",
+   "context/units/unit-15/unit-15.json",
+   "context/units/unit-16/unit-16.json",
+   "context/units/unit-17/unit-17.json",
+   "context/units/unit-18/unit-18.json"
+  ],
+  "lines_added": 700,
+  "lines_removed": 659,
+  "beat_bytes": {
+   "UNITS.md": [
+    11625,
+    11340
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 19 drifted text files"
+ }
+]

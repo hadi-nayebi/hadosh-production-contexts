@@ -1,31 +1,33 @@
 {
   "unit_id": "unit-14",
-  "title": "The ball bursts: semi-origins",
+  "title": "Reverse ness highway",
   "beats": [
-    "B094.1",
-    "B094.2",
-    "B094.3",
-    "B094.4"
+    "B094.5",
+    "B094.6",
+    "B094.7",
+    "B094.8",
+    "B094.9",
+    "B094.10"
   ],
-  "beat_count": 4,
+  "beat_count": 6,
   "boundary": {
-    "starts": "B094a back to the ball; arrows get their lengths back and burst (B094a)",
-    "ends": "B094d \"a real model uses one\" origin honesty line (B094d)",
-    "excludes": "B094 and earlier = old unit-16; B094e onward = old unit-18"
+    "starts": "B094e camera leaves the category ball for the boat/boatness tip (B094d→B094e handoff)",
+    "ends": "B094j every ness arrow points one far way: the quality of being (B094j)",
+    "excludes": "B094d and earlier = old unit-17; B095 onward = old unit-19"
   },
   "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
   "cut_range_s": "CLK by narration (ChatGPT numbering diverges after B068)",
-  "talking_point": "categories hold finer directions; deeper = more directions; camera through lit local spaces, not busy",
-  "arc": "ARC-13",
-  "sources": "HADI_ARC ARC-13; mem 12-11#L156; B094a-B094d.md",
+  "talking_point": "boat+ness → houseness → things people make → inventions → newness → -ness; camera eases, never stops",
+  "arc": "ARC-14",
+  "sources": "HADI_ARC ARC-14; MEMORY ness highway; B094e-B094j.md",
   "hold_beats": [],
   "low_hadi_words": true,
   "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
-  "maturity": "old 21-unit map boundary, NOT discussed with Hadi (renumbered unit-17→unit-14 by UNIT-ANCHOR-2303)",
+  "maturity": "old 21-unit map boundary, NOT discussed with Hadi (renumbered unit-18→unit-14 by UNIT-ANCHOR-2303)",
   "plan_ready": false,
   "json_writes": 0,
   "note": "post-B087 stretch: few dated Hadi words (Doc comments stop at B088); hold beats wait for his exact words; raw ARC material never goes to JSON",
-  "prev_unit_id_21map": "unit-17",
-  "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-17; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5",
+  "prev_unit_id_21map": "unit-18",
+  "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-18; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5 | 23:40 EST: Hadi confirmed Unit 6 = B057–B065 + B059.1 (23:29), old unit-07 (B063–B065) absorbed; renumbered unit-15→unit-14.",
   "beat_ids_note": "BEAT-IDS-2308: ids per plans/context/BEAT_IDS.md (Hadi 23:08; inserted beats = point numbers, letters = versions)"
 }

@@ -23,8 +23,8 @@
    "id": "fresh_check",
    "label": "Panels vs frames: 0 content, 0 look issues",
    "weight": 14,
-   "done": 0.0,
-   "evidence": "pending fresh check v2"
+   "done": 0.758,
+   "evidence": "fresh workers, never the builder: check v2 0/33 (book double edge, wood ink) -> recheck panels_v2b 14/33 -> recheck2 of the 19 refixed 11/19 = 25/33 CONFIRMED (fresh_check_v2.md, fresh_recheck_v2.md, fresh_recheck2_v2.md). The last 8 (kayak colour p14/15/16/19, greyed tags p21/22/23, p31 lines) were fixed by exact frame patches after recheck2 and measured by me (kayak/tag colour = frame within 1, p31 mean diff 0.9) but are NOT counted until a fresh worker confirms them."
   },
   {
    "id": "description",
@@ -45,7 +45,7 @@
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
    "done": 0.85,
-   "evidence": "v2: 21 panels regenerated from their own frame (PROMPTS.md v2), 8 re-graded; grade_v2_u03.py frame rim/felt/wood/teal + frame patches (yacht p03,p07–p19; p21 tags); P30 = P28 + code shimmer (PROPOSED). Pending fresh check."
+   "evidence": "v2: 21 panels regenerated from their own frame (PROMPTS.md v2, recorded before each call), 8 re-graded, P08/P23/P28 graded on their own frames; grade_v2_u03.py: off-tray area, rim, felt from each own frame, exact frame patches (patches_v2.json); P30 = P28 + code shimmer (PROPOSED). Comic restyle now mostly on boats/arrows/tags; heavy patching lowers the comic feel (-0.15)."
   },
   {
    "id": "collage",
@@ -78,7 +78,7 @@
  ],
  "score": 71.0,
  "left": [
-  "fresh-check v2 fixes",
+  "Fresh confirm of the 8 last-fixed panels (p14 p15 p16 p19 p21 p22 p23 p31)",
   "B035 locked-wording take + B035.1 take (row 9221), +3 s shift, re-render P28–P31, re-run ASR",
   "Hadi's call on B035.1 PROPOSED motion",
   "Prove later-fragment/asset shas against staging",

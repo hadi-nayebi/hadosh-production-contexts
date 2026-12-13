@@ -30,12 +30,12 @@
   ],
   "low_hadi_words": false,
   "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
-  "maturity": "PROPOSED to Hadi 2026-12-12 23:05 EST as B057–B062, revised by Ravi 23:12 to B057–B065 (9 beats, ends on house arrow resolving into a cluster; Unit 7 would open B066). Awaiting Hadi; beats list holds the 23:05 version until he confirms.",
+  "maturity": "Boundary CONFIRMED by Hadi 2026-12-12 23:29 EST: B057–B065 + new B059.1 slot machine (10 beats); Unit 7 opens B066. Transcript v1 proposed 23:35 (TRANSCRIPT_v1.md), not locked.",
   "plan_ready": false,
   "json_writes": 0,
   "prev_unit_id_21map": "unit-09",
   "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-09; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5",
   "boundary_status": "CONFIRMED by Hadi 2026-12-12 23:29 EST",
-  "transcript_status": "v1 proposed 23:35, awaiting Hadi lock",
-  "transcript_file": "TRANSCRIPT_v1.md"
+  "transcript_status": "v3 23:37 (established restored, over-explaining cut), awaiting Hadi lock",
+  "transcript_file": "TRANSCRIPT_v3.md"
 }

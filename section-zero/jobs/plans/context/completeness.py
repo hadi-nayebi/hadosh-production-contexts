@@ -60,10 +60,10 @@ BUILT_LAST = 40
 # Hadi 14:53: "why are you still grouping them in six"). Boundaries still to be agreed with Hadi.
 # Tuple shape kept for importers: (short name, unit id, first beat number, last beat number).
 UNIT_SHORT = ['Opening and the task', '1D: one number', '2D: direction to speed', '3D: speed, purpose, step inside',
-              'Inside: distant origin, boatness', 'Three at a time: purpose', 'Step points to house', 'House local map',
+              'Inside: distant origin, boatness', 'Three at a time: purpose', 'House local map',
               'Pull back: purposes', 'Concept space', 'The ball: islands', 'Language space', 'Phrases, definitions',
               'Ball bursts', 'Reverse ness highway', 'Sentences to book', 'Bank', 'Attention, prediction']
-# UNIT-ANCHOR-2303: 18 units after Hadi locked units 1-5 (old unit-06/07/08 absorbed into 4/5, later ones renumbered -3)
+# UNIT-ANCHOR-2303: 17 units — Hadi locked units 1-5 (old unit-06/07/08 absorbed), confirmed Unit 6 = B057–B065 + B059.1 at 23:29 (old unit-10 absorbed); later old units renumbered -4
 
 
 UNIT_RANGE = []  # (first beat id, last beat id) per unit, as written in unit-NN.json
