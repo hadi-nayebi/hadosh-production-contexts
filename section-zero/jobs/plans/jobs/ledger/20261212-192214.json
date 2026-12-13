@@ -1,0 +1,170 @@
+[
+ {
+  "job_id": "UNIT2-LOCK",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/TRANSCRIPT_v1.md",
+   "context/units/unit-02/unit-02.json",
+   "context/units/unit-03/TRANSCRIPT_v0.md",
+   "jobs/ctx/6998.md",
+   "jobs/ctx/8934.md",
+   "jobs/ctx/8944.md",
+   "jobs/ctx/8954.md",
+   "jobs/ctx/9049.md",
+   "playbooks/UNIT.md"
+  ],
+  "lines_added": 112,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "TRANSCRIPT_v1.md": [
+    1977,
+    1978
+   ],
+   "TRANSCRIPT_v0.md": [
+    0,
+    2646
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit 2 transcript LOCKED by Hadi 19:19; boundary agreed 18:59; UNIT-SW rows 8934/8944; TX-B015-ARITH 8954; Unit 3 transcript v0 proposed; UNIT.md transcript-first + strengths/weaknesses",
+  "enqueued_at": 1797121268.6397834
+ },
+ {
+  "job_id": "LAYER-B092a-1",
+  "author": "ravi",
+  "files": [
+   "context/B092a.md",
+   "jobs/ctx/3475.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B092a.md": [
+    98569,
+    98701
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B092a-1: computer void under B092a (b092a-void, grade = b092-void) film 631.080701-638.402993; queued 1797121258003; blob 5220e867->0ef2e39c",
+  "enqueued_at": 1797121275.2578876
+ },
+ {
+  "job_id": "LEARN-UNBLOCK-5971",
+  "author": "ravi",
+  "files": [
+   "context/reports/8835.md",
+   "jobs/ctx/8835.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "8835.md": [
+    0,
+    1815
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B024 voice pace withdrawn WATCH 5.49/6.49",
+  "enqueued_at": 1797121283.0591655
+ },
+ {
+  "job_id": "LEARN-UNBLOCK-6003",
+  "author": "ravi",
+  "files": [
+   "context/reports/8836.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/8836.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 87,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "8836.md": [
+    0,
+    2013
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B025 voice pace withdrawn WATCH 5.01/5.73, L-351, uptake, HQ",
+  "enqueued_at": 1797121283.677209
+ },
+ {
+  "job_id": "SYNC-MERGE-1922",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3583.md",
+   "jobs/ctx/7204.md",
+   "jobs/ctx/7205.md",
+   "jobs/ctx/7206.md",
+   "jobs/ctx/7207.md",
+   "jobs/ctx/8655.md",
+   "jobs/ctx/8675.md",
+   "jobs/ctx/8880.md"
+  ],
+  "lines_added": 105,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1922",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/transcript_check.py",
+   "context/units/unit-02/PROMPTS.md",
+   "context/units/unit-02/comic_v1/media-generation-u02-p01-v1-1797121154.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p02-v1-1797121155.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p03-v1-1797121106.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p04-v1-1797121154.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p05-v1-1797121154.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p06-v1-1797121189.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p08-v1-1797121107.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p09-v1-1797121188.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p10-v1-1797121187.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p11-v1-1797121188.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p12-v1-1797121106.json",
+   "context/units/unit-02/comic_v1/media-generation-u02-p17-v1-1797121107.json",
+   "context/units/unit-02/prompts_v1.json",
+   "context/units/unit-02/review-desc_v1-reviews.md",
+   "context/units/unit-02/transcript_check_v1.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 336,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    7681,
+    8533
+   ],
+   "PROMPTS.md": [
+    0,
+    23504
+   ],
+   "review-desc_v1-reviews.md": [
+    0,
+    439
+   ],
+   "transcript_check_v1.md": [
+    0,
+    5970
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 19 drifted text files"
+ }
+]

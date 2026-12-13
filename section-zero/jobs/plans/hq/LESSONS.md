@@ -3753,3 +3753,31 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | L-348 | applied: gap worker briefed src outside beat file only; review worker briefed self-cite grep (src: <same BEAT>.md = defect); parent greps new stamps before commit | 19:24 |
 | L-349 | applied: review worker briefed skip rows with reviewer_claim / status changed (no duplicate review); transcript_check counts sentences/panels from files, no typed counts | 19:24 |
 | L-350 | applied: taught + gate run on unit-02 exit 0 | 19:24 |
+
+## L-351 · 2026-12-12 19:22 EST · Learning — a breach measured on the cut take is not a breach of the playing take; needs-target means re-measure the take that plays
+- Mistake (general): ATOM rows 5971/6003 (B024 4.19, B025 6.5 syl/s) sat needs-target since 06:08 carrying cut-take pace numbers, while std_full already measured the PLAYING Ravi takes WATCH (B024 5.49, B025 5.01 calibrated). The rows ordered re-takes of takes that were not in breach.
+- Fix: re-measured both playing wavs with both pinned scans (calibrated peak-50 + -35 dB, pauses >=0.15 removed): B024 5.49/6.49, B025 5.01/5.73 — not both >5.5, so WATCH not BREACH (STD.md step 4); rows withdrawn with LEARNING VERDICTs, needs-target 3->1, verified 18->20 (rows 8835/8836, reviews yes x2).
+- How another lane applies it: before building from a breach row, check the measured asset is the one the voices map plays in each mode; a gate note naming a different take/rule version is a re-measure order, never a build order (extends L-344).
+- Evidence: plans/jobs/ctx/8835.md, 8836.md, reports/8835.md, reports/8836.md; funnel.py needs-target 1 verified 20.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | applied: 5971/6003 withdrawn on playing-take re-measure | 19:22 |
+
+## Applied-by — Learning, L-344..L-350 (2026-12-12 19:22 EST, sz-learning-loop)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-344 | applied: own lesson; same re-measure-before-build applied to voice pace 5971/6003 this run | 19:22 |
+| L-345 | not relevant: Learning cites no unit PDF this run; no local-only standard cite used | 19:22 |
+| L-346 | applied: producer reports reports/8835.md + 8836.md written before done flips, per brief | 19:22 |
+| L-347 | applied: swept whole needs-target set (3 rows), took top 2 by lease, B026 6012 named next | 19:22 |
+| L-348 | applied: verdicts cite outside artifacts (wav sha/scans, STD.md rule), never the row itself | 19:22 |
+| L-349 | applied: funnel numbers quoted from funnel.py run this run, not typed; no duplicate review minted | 19:22 |
+| L-350 | not relevant: Learning builds no unit transcript/PDF; gate noted for unit standards rows | 19:22 |
+
+## Applied-by — Ravi, L-348..L-350 (2026-12-12 19:25 EST, TLDR-1915)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-348 | applied: own TLDR-1915 B011/B012 rows cited own beat files (13 srcs) -> rewritten to pipeline fragment/final.json + assets-intake outside sources, grep self-cite 0 | 19:25 |
+| L-349 | applied: REVIEW-TLDR-1915 row 8890 minted only after checking row 8880 has no verdict; gate numbers quoted are measured rolling/scale outputs, not typed | 19:25 |
+| L-350 | applied: transcript_check.py unit-02 run before report, exit 0, 28 sentences 25 panels 0 defects | 19:25 |
+| L-351 | applied: TLDR audio rows cite playing takes (voice-09/11/12 + ravi variants, both modes) not cut takes; no re-take ordered from cut pace | 19:25 |

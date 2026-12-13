@@ -37,7 +37,7 @@
   ],
   "low_hadi_words": false,
   "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
-  "maturity": "boundary agreed 18:59; transcript consolidating (TRANSCRIPT FIRST)",
+  "maturity": "boundary agreed 18:59; transcript LOCKED 19:19; PDF v1 building (visual layer)",
   "plan_ready": false,
   "json_writes": 0,
   "match_rows": [
@@ -50,5 +50,10 @@
     8424
   ],
   "standard": "plans/context/units/unit-01/unit-01-APPROVED-v9.pdf",
-  "transcript_note": "Hadi 18:59: the arithmetic-relationship line is missing from the consolidated transcript. Old B015 s2 'The arithmetic relationship was there before we put a single word on the line.' (ChatGPT voice-15, ASR-verified 18:59) is restored into the consolidated transcript after 'That \"twice\" belongs to the numbers, not to the words.' pending Hadi confirm in PDF v1."
+  "transcript_note": "Hadi 18:59: the arithmetic-relationship line is missing from the consolidated transcript. Old B015 s2 'The arithmetic relationship was there before we put a single word on the line.' (ChatGPT voice-15, ASR-verified 18:59) is restored into the consolidated transcript after 'That \"twice\" belongs to the numbers, not to the words.' pending Hadi confirm in PDF v1.",
+  "transcript": {
+    "status": "LOCKED by Hadi 2026-12-12 19:19 EST",
+    "file": "plans/context/units/unit-02/TRANSCRIPT_v1.md",
+    "arithmetic_line": "B015 s3 restored, placement after the 'twice' sentence confirmed"
+  }
 }

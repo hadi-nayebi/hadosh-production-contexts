@@ -79,3 +79,6 @@ Approved units: APPLY/VERIFY ≤1 slot until first rows reviewed effective (Unit
 
 ## TRANSCRIPT FIRST (Hadi 2026-12-12 18:52)
 Unit consolidation order: (1) the full unit transcript read straight through, exactly as spoken in the video (every beat, every sentence, from the live/staging JSON `written.narration`, plus A/B wording variants listed separately), no notes or visual talk; consolidate it with Hadi until all prose is there; (2) only then add the visual layer.
+
+## STRENGTHS & WEAKNESSES (Hadi 2026-12-12 19:19)
+Every unit gets plans/context/units/unit-NN/STRENGTHS_WEAKNESSES.md, written while its PDF drafts are built: what lands (keep, protect in every variant) and what is weak (each with screen time, evidence from frames/transcript, and the ARC step it hurts). Weaknesses are the seed context for that unit's ALT/A-B variant jobs; they never change the default until Hadi has approved the unit at 100%. Row family UNIT-SW, one per unit, released when the unit's boundary is agreed.
