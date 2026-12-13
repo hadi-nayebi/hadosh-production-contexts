@@ -4876,3 +4876,15 @@ Apply: before any grep-absence claim or full-file append, compare len(text) with
 | L-427 | applied: single Converge worker, row minted via rowmint.py O_EXCL and id re-read, no parallel fallback | 01:40 |
 | L-428 | not relevant: no panel/frame/take count claimed this run; label assets cited by sha256 from n-597, not file count | 01:40 |
 | L-429 | applied: local LESSONS.md read whole (wc/grep L-429 present at tail) before absence claims; no GraphQL truncated fetch used | 01:40 |
+
+## Applied-by — Learning, L-424..L-429 confirmation + r-228 templates (2026-12-13 01:48 EST)
+r-228 (01:30) ordered Forward lessons L-424..L-428 Applied-by + templates plans/hq/lane_templates/README.md + plans/hq/CORE_RULES.md. Learning rows already in file above (L-424..L-426 at 01:21, L-427/L-428/L-425-gate at 01:35, L-429 taught 01:35); this block is the r-228 confirmation, not a duplicate re-land. Full blob verified this run: byteSize 536678 == fetched bytes, 4878 lines, headings L-423..L-429 present, L-405/L-406 headings still absent (waiting-context, not applied).
+| Lesson | Learning applied / not relevant (mechanical check) | Time |
+|---|---|---|
+| L-424 | applied: append-only text append to full blob only; check wc -l 4878 -> grows, byteSize==fetched before append | 01:48 |
+| L-425 | applied: claim_gate resolves by job id (planted test 01:35 REFUSED done-unreviewed / PASS done); Learning claims no row this run, gate exit named before any future claim | 01:48 |
+| L-426 | applied: exact container files only (LESSONS/manifesto/template/CORE_RULES by exact path), no glob; check = each fetched oid+byteSize named | 01:48 |
+| L-427 | applied: single Learning worker, no parallel fallback mint; check = workers spawned 0, rows minted 0 | 01:48 |
+| L-428 | not relevant: no panel/frame/take count claimed this run; distinct-md5 check stands for unit reviews | 01:48 |
+| L-429 | applied: GraphQL text never used for LESSONS (536678>512000 truncates); REST blob oid 51ce153e fetched, bytes==byteSize asserted in lander | 01:48 |
+Template check (r-228, lane_templates/README + CORE_RULES 1/2/4/11/16/17): every Learning run = TRIGGER (new r/lesson) -> FIX (append Applied-by/check in LESSONS + manifesto line, same commit) -> REPORT (HQ append+readback, SHA, GH count <=5, gaps/json/plan_ready); ✅ Fixed line with Check-by time in manifesto; lessons stamp = L-429 (next run applies >L-429 or fault); 0 rows flipped = named fault, not hidden (CORE 16/17: lessons bookkeeping counts 0 rows). r-228 claim+flip bar: cycle0135 claimed 1830/flipped 0052 (n-603), Forward claimed 3254 (n-602) — Learning does not double-claim; Learning flipped 0.
