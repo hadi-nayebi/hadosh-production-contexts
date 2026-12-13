@@ -1,0 +1,117 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U01-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7168.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "UPDF-APPLY-U01-1 done-unreviewed: B001-B003 one clock, 5 group clocks folded into keys (key=screen), identity 424/424 frames pixel-equal, queued 1797122556997-UPDF-APPLY-U01-1",
+  "enqueued_at": 1797122641.318768
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-194514.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch fa14cf9 ledger (1 jobs)",
+  "enqueued_at": 1797122714.251237
+ },
+ {
+  "job_id": "TLDR-1947",
+  "author": "ravi",
+  "files": [
+   "context/B010.md",
+   "context/B011.md",
+   "context/B012.md",
+   "context/B013.md",
+   "context/B016.md",
+   "context/reports/TLDR-1947.md",
+   "jobs/ctx/9149.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B010.md": [
+    24276,
+    25218
+   ],
+   "B011.md": [
+    23730,
+    24654
+   ],
+   "B012.md": [
+    25592,
+    26438
+   ],
+   "B013.md": [
+    23137,
+    23990
+   ],
+   "B016.md": [
+    24641,
+    25517
+   ],
+   "TLDR-1947.md": [
+    0,
+    385
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "OUR FRAMES B010 B011 B012 B013 B016 plan-ready",
+  "enqueued_at": 1797122736.0948334
+ },
+ {
+  "job_id": "SYNC-MERGE-1946",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3481.md",
+   "jobs/ctx/3499.md",
+   "jobs/ctx/3583.md",
+   "jobs/ctx/6012.md",
+   "jobs/ctx/6228.md",
+   "jobs/ctx/8209.md",
+   "jobs/ctx/8226.md",
+   "jobs/ctx/8685.md",
+   "jobs/ctx/8773.md",
+   "jobs/ctx/8890.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 20,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1946",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "hq/HQ.json"
+  ],
+  "lines_added": 9,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
