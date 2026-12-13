@@ -1,0 +1,13 @@
+{
+ "job": "LAYER-B063-2",
+ "row": 3254,
+ "author": "noema",
+ "target": "system/scenes/section-zero/b061-065.json",
+ "base_blob": "c59f263ec2d8b9f07ccb71a2f7412e18c17864b7",
+ "base_commit": "fc7667ab073bb9ee4db8719af1dd4ca274e5026d",
+ "assets": [
+  "label-void-boatness",
+  "label-void-house"
+ ],
+ "msg": "execute/running: LAYER-B063-2 define label-void-boatness + label-void-house in b061-065 assets dict, exact src/sha256 copied from b072-075a blob 1ee88473 (PNGs already on staging); fwd0103/rev0108 blocker was checking b040-065 only, node why named b072-075a. Remaining 3254 verify: validator 0 + 390px still after landing."
+}
