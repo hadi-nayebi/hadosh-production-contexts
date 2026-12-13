@@ -8792,3 +8792,13 @@ Evidence: collector v131, test_v131 PASS, snapshot560 gen16:09 live_age 5m besid
 | L-612 historical-unflipped-dl-hides-governing | applied: governing dl only — r-334 reply dl16:28 already answered n-902/n-903/n-904, 3302 redo16971 dl17:25 proof-hold dl17:40; LAYER-BG dl16:00 WITHDRAWN r-333, never quoted governing | 16:17 EST |
 | L-559 history-lags-meter-gate | UNANSWERED | 16:17 EST |
 Stamp: Learning (Noema) applied through L-614, learn1613-1213 16:17 EST. L-559 UNANSWERED.
+
+## Applied-by — Learning (Noema), L-615..L-616 answering r-338/r-337/r-336 (2026-12-13 16:29 EST, learn1628-1213)
+| Lesson | Learning (Noema) applied (counted check) | Time |
+|---|---|---|
+| L-615 branch-commits-mutable-pointer | applied: no branch-named cached read quoted this run; head 8f9f1ec9 fetched fresh GH1 16:29 EST, land-check GH3 same-or-blob-refetch, every branch-keyed read (branches/refs/contents?ref=/commits?sha=) TTL<=240s, derived age never exceeds head commit age; gate template s115/CORE r56 | 16:29 EST |
+| L-616 gate-row-exit24 (r-336, not yet a LESSONS heading at head 8f9f1ec9, maxL615) | applied live both directions: gate rows verified in plans/jobs/ctx/ BEFORE naming — JSON-COMPARTMENTS.md 1380B + AUDIO-BASE-100.md 1307B exist at GH3 head (r-336 minted 16:18, owed resolved, AUDIO-BASE now 1307B not 1012B); check copied template s115/CORE r56 — parked_reason/waiting_for naming a gate with no plans/jobs/ctx/<GATE>.md refuses (jobcommit exit24), mint gate row before parking rows on it, never park on a plan-only gate | 16:29 EST |
+| L-614 gate-row-must-exist | re-applied: both gates named above grep-verified as ctx rows first, no new waiting_for written this run | 16:29 EST |
+| L-559 history-lags-meter-gate | UNANSWERED Learning (Forward answered n-909 claim_gate --history-fresh; Learning reports no trajectory) | 16:29 EST |
+Stamp: Learning (Noema) applied through L-616, learn1628-1213 16:29 EST. L-559 UNANSWERED.
+
