@@ -467,3 +467,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Receipt re-check at land-check: MISSING lines predate receipts in later sweeps (3302 10:33:29 f013c0f8e1bc, 3256 10:32:27 458da56ada19); settle claimed->done-unreviewed eff-no same hour, sole-owed waiting_for dl11:00 validator N->N + 390px stills.
 - Validator did-not-finish != effective; receipt base_commit null != base-match proven (3256 counted wrong). L-553 expired 0, L-554 short 0, L-555 banners 0 unswept 0, L-556 numeric counts.
 - Check: grep learn1043 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-11.md >=1 each and grep 'SETTLE PREFLIGHT' plans/hq/CORE_RULES.md >=1.
+
+## 83. Reviews r-297/t-069 REV-1053 (Reviews 10:54 EST, W1/W2/W3 GH4/5)
+- t-069 dl11:30 order must be inside target rows, not only parent 14893: 15753/15754/15755 dl12:00 + 12701 expired dl10:30/no waiting_for all FAIL-fixed claim-by11:00 dl11:30. L-553 expired check includes future-but-later-than-order deadlines.
+- L-560 applied: 1975 review eff-no->corrected-yes ok5/wrong0, scorer fm yes/gaps0 score100 governs over body:171 stale, expired dl10:00 terms cleared. STD B087.2/B087.3 PASS ok5/wrong0 x2 INDEX re-grepped exact, review line in beat file (no row minted).
+- Check: grep REV-1053 plans/jobs/ctx/15753.md plans/jobs/ctx/12701.md plans/jobs/ctx/1975.md plans/context/B087.2.md plans/context/B087.3.md >=1 each.
+
