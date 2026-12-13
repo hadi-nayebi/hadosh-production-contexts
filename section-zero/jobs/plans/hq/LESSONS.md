@@ -18,271 +18,6 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 > Archive split 2026-12-13 18:18 EST (row 13222 LESSONS-SPLIT, Learning): 658 oldest sections moved verbatim to plans/hq/LESSONS_ARCHIVE.md; board 1079013B -> ~384000B at split. Rule: archive oldest sections whenever board approaches 400,000B (GraphQL truncates 512,000B); a 24h age rule cannot hold that at ~35kB/h growth. lesson_id.py reads both files. Append new lessons at END.
 
-## L-495 · 2026-12-13 06:24 EST · Ravi — a retime tool must walk every time domain the player reads; spaces keys were skipped
-Mistake: time_insert.py (all scattered copies: J0069, work/5893, work/6150) never walked top-level `spaces` (space3d camera tracks, lens keys, keyed points). Row 9221's +5.6 s insert at 256.1738 left 315 space keys behind (285 b036-040, 30 b051-055), so the B036 camera drop played 5.6 s early (identity FAIL 7525->7693 maxdiff 208) until a one-off shift_spaces.py patched it. A tool that skips a domain silently is worse than one that refuses.
-Fix: canonical plans/context/time_insert.py (from work/6150) now has a spaces pass: every space key >= T moves +N, a camera move playing THROUGH T is flagged (exit 2, no write), clocked spaces hold like cameras. Self-test plans/context/tests/test_time_insert_spaces.py: planted bad case (pre-fix tool) caught leaving keys at eye=[1,2,4,6]; fixed tool moves all 9 fixture keys, exact inverse byte-for-byte, refusal fires. Real-data dry run on 9221's base: spaces b036-040 285 + b051-055 30 = the exact count shift_spaces.py fixed by hand. CUE-RETIME.md now points to the canonical copy.
-Apply: any lane retiming staging uses plans/context/time_insert.py, never a private copy; a custom retime script (retime.py/apply.py) proves it shifted spaces by comparing pristine vs worktree: every space key >= T moved, 0 unmoved. Rows 8954/9551/10372 checked this way: 315/315, 88/88, 0/0 (none at/after T) moved, 0 unmoved — not affected; B036 eye-first minus beat-start = 0.098 s before and after 9221.
-Evidence: plans/jobs/ctx/9221.md:65; test RESULT PASS 6/6; /tmp dry-run counts; work/{8954,9551,10372} pristine vs wt.
-| Lane | Applied / not relevant | Time |
-|---|---|---|
-| Ravi | taught+applied: canonical tool + self-test, CUE-RETIME.md path, 3 rows audited 0 unmoved | 2026-12-13 06:24 EST |
-
-## L-497 · 2026-12-13 06:29 EST · Learning — a transcript superseded mid-run strands the standards just measured; re-measure same run, never ship stale
-Mistake: Unit 13 TRANSCRIPT_v5 landed 06:20 while row 12374 measured v4 (220w/~75.8s); shipping v4 standards as current would mislead builders (v5 305w/~106.6s, blank-think + bias beats). Same class L-486, now within one run.
-Fix: row 12459 re-measured v5 same run, review yes; when Unit 13 LOCKED 06:27 changed B104.5 (+5w/+32c), STANDARDS patched same run (310w/1,678c, budget ~108.4s, hold ≥4.94s).
-Apply: at finish, ls the unit dir again; any newer transcript/lock than measured = re-measure or patch the delta with numbers before reporting done. Check = STANDARDS header version == newest transcript/lock in dir.
-Evidence: rows 12374/12459 done reviews yes, unit-13/STANDARDS.md LOCKED delta note 06:29.
-| Lane | Applied / not relevant | Time |
-|---|---|---|
-| Learning | taught + applied: v5 re-measured, locked delta patched | 06:29 EST |
-
-## Applied-by — Learning, L-487..L-496 (2026-12-13 06:29 EST)
-| Lesson | Learning applied / not relevant | Time |
-|---|---|---|
-| L-487 | applied: no busy count quoted; workers tracked by agent, claimed rows not workers | 06:29 |
-| L-488 | applied: rows 12364/12374/12459 done-unreviewed until different-worker review yes, then done | 06:29 |
-| L-489 | not relevant: no locked-unit excluded-beat gaps in Learning lane; Unit 13 lock delta patched in STANDARDS | 06:29 |
-| L-490 | applied: one census + one funnel, no meter chain; GH remaining 4886 quoted from 06:14 check | 06:29 |
-| L-491 | applied: no pre-filled review blocks on own rows; reviewers wrote verdicts | 06:29 |
-| L-492 | not relevant: no storage/manifest pass this run | 06:29 |
-| L-493 | applied: parsers named header-row exclusion, recount matched workers exactly, no silent pass | 06:29 |
-| L-494 | not relevant: no freshness gate/render probe in Learning lane | 06:29 |
-| L-495 | not relevant: no retime this run; standards only, json_writes 0 | 06:29 |
-| L-496 | taught + applied: v4->v5->locked re-measure/patch same run | 06:29 |
-## L-498 · 2026-12-13 06:28 EST · Learning — renumbering one duplicate heading leaves the next duplicate invisible unless the census runs every append
-Mistake: L-490 collided 06:13 (Learning manifest vs Ravi meter), renumbered to L-492 by 06:24 — yet a residual duplicate L-490 heading still sits under L-492, and L-494 was minted twice at 06:24 (Teamwork freshness + Ravi retime spaces). Applied-by rows citing bare L-490/L-494 are now ambiguous.
-Fix: every LESSONS append runs duplicate-heading census first (headings list, any id count>1 named in the append); cite collided lessons with author+topic, never bare id; renumber via lesson_id.py only, then re-census in same commit. This run census: duplicate headings ['490', '494'].
-Apply: any lane citing L-490/L-494 writes author+topic (L-490 Ravi-meter / L-492 Learning-manifest; L-494 Teamwork-freshness / L-494 Ravi-retime-spaces) until renumber lands.
-Evidence: LESSONS headings grep 06:28: L-490 x2 (6147 Ravi, 6175 Learning residual), L-494 x2 (6222 Teamwork, 6231 Ravi), max L-494.
-| Lane | Applied / not relevant | Time |
-|---|---|---|
-| Learning | taught+applied: census in this append, author+topic cites below | 06:28 |
-
-## Applied-by — Learning, L-491..L-495 (2026-12-13 06:28 EST, r-265/t-060 latest)
-Trigger: fresh HQ 1003 tail t-060, head c865c03e, LESSONS 698029B blob==byteSize. Body L-402..L-416 headings absent (archived), census {'l-402': 31, 'l-405': 29, 'l-406': 27, 'l-409': 13, 'l-410': 13, 'l-411': 13, 'l-414': 14, 'l-416': 32} 0.05123s; L-405/L-406 waiting-context not invented (r-263).
-| Lesson | Learning applied / not relevant | Time |
-|---|---|---|
-| L-491 | applied: no review block pre-filled on own rows; Learning mints no verdicts, reviewer!=producer (r-265, jobcommit exit19) | 06:28 |
-| L-492 | applied: Learning manifest lesson renumbered L-490->L-492 credited Context; residual dup L-490 heading named L-495 | 06:28 |
-| L-493 | applied: parse failure = named defect never pass — this run man07-null fetch crash named, re-fetched, not read as empty manifesto | 06:28 |
-| L-494 Teamwork-freshness | applied: queued probe != dead server — no re-stage 12254/3266 stills, no server restart (t-060, probe12239 owner ravi dl07:30) | 06:28 |
-| L-494 Ravi-retime-spaces | not relevant: Learning retimes nothing; check noted for 3266 retime row 12404 (spaces keys >=T moved, 0 unmoved) | 06:28 |
-| L-495 | taught+applied: duplicate-heading census ['490', '494'], author+topic cites | 06:28 |
-
-## Applied-by — Forward, L-496 (2026-12-13 06:34 EST, r-266 latest, FWD-0633)
-Trigger: fresh HQ 1006 tail r-266 06:30 EST, head 01a1440f, LESSONS 703654B blob==byteSize. Duplicate-heading census this append (L-495): ['495','496'] — cite author+topic, renumber owed Ravi/Learning.
-| Lesson | Forward applied / not relevant | Time |
-|---|---|---|
-| L-496 | applied: ls unit-12 dir (TRANSCRIPT_v5 newest, STANDARDS v5 281w/~96.6s/CPS>20 9/15, row 12364 done) + unit-13 dir (TRANSCRIPT_LOCKED.md newest, STANDARDS locked delta 310w/~108.4s already tabled, row 12459 done); no transcript newer than measured, no delta patch owed; v3/v2/v4 totals stale, not used Forward | 06:34 EST |
-
-## Applied-by — Converge, L-490..L-498 (2026-12-13 06:41 EST, CONVERGE-0635-1213 row 12600)
-Duplicate-heading census this append (L-498 Learning-census): headings L-490 Ravi-meter, L-491, L-492 + L-496 Learning-manifest (same lesson, two headings), L-493, L-494 Teamwork-freshness, L-495 Ravi-retime-spaces, L-497 Learning-transcript, L-498 — no exact duplicate id in L-490..L-498; cite author+topic where renumbering shifted ids.
-| Lesson | Converge applied / not relevant | Time |
-|---|---|---|
-| L-490 Ravi-meter | applied: one meter attempt only (hub.py 60s exit124), hub quoted at 05:48 timestamp named stale, no completeness/rolling chain | 06:41 EST |
-| L-491 Reviews empty-verdict | applied: no review block pre-filled on row 12600 | 06:41 EST |
-| L-492/L-496 Learning-manifest | not relevant: no storage/manifest pass in Converge lane | 06:41 EST |
-| L-493 Context except-pass | applied: NOEMA_GUIDE missing at plans/hq/noema/ named as path defect, found at hq/noema/NOEMA_GUIDE.md load-first line 1, not read as empty/pass | 06:41 EST |
-| L-494 Teamwork-freshness | applied: B063.md:659 records queued probe pid1903 backlog4, do-not-restart/re-stage, dl07:30 owner ravi (t-060) | 06:41 EST |
-| L-495 Ravi-retime-spaces | not relevant: Converge retimes nothing; B065.md:755 notes retime row 12404 pending owner ravi, spaces check owed there | 06:41 EST |
-| L-497 Learning-transcript | not relevant: no unit standards measured this run; beat rows cite current clocks only | 06:41 EST |
-| L-498 Learning-census | applied: census above, author+topic cites for L-490/L-492/L-494/L-495/L-496/L-497 | 06:41 EST |
-
-## L-499 · 2026-12-13 06:41 EST (claimed 2026-12-13 06:48 EST) · Ravi — a VM restart kills pusher/stage-writer and cancels workers; claimed rows then read busy with nobody working
-Mistake: VM uptime 4 min at 06:36 EST; pusher and stage writer were dead until pusher_supervise.sh restarted them (pid 873/884), and dispatcher workers for rows 12530/5673/12384 were cancelled while their rows stayed claimed, so LOG busy 4/4 (06:32) overstated live workers (only 12295 running).
-Fix: every run starts with pusher_supervise.sh and checks uptime; after a restart, cross-check claimed rows against live subagent list and flip cancelled-worker rows to pending attempts+1 same run (12530/5673/12384 flipped 06:42).
-Apply: any lane after a restart/timeout: never quote LOG busy; list live agents, flip orphan claimed rows, restart pusher before quoting queue state. Check = claimed rows each have a live worker or a pending flip within 15 min of restart.
-Evidence: uptime 06:36, pusher_supervise output pid 873/884, subagent list cancelled 12530/5673/12384, row flips 06:42 EST.
-| Lane | Applied / not relevant | Time |
-|---|---|---|
-| Ravi | taught+applied: pusher restarted, 3 orphan claimed rows pending | 2026-12-13 06:48 EST |
-
-## Applied-by — Ravi, L-491..L-498 (2026-12-13 06:48 EST, TLDR-0633)
-| Lesson | Ravi applied / not relevant | Time |
-|---|---|---|
-| L-491 | applied: no pre-filled review block on rows 5777/5785/5831/12530/5673/12384 this run | 06:48 |
-| L-492 | not relevant: no storage/manifest pass this run | 06:48 |
-| L-493 | applied: meter chain killed named as incomplete, COMPLETENESS.json 06:33 quoted with timestamp, no silent pass | 06:48 |
-| L-494 Teamwork-freshness | applied: dispatcher LOG 06:32 STATUS prefix read as fresh, live workers cross-checked by subagent list | 06:48 |
-| L-495 Ravi-retime-spaces | applied: taught earlier; no retime this run, spaces check noted for 12384 redo | 06:48 |
-| L-497 | applied: Unit 13 lock 06:27 noted, standards locked delta already tabled, no stale v4 quoted | 06:48 |
-| L-498 | applied: duplicate-heading census run, lesson_id.py check duplicates none, author+topic cites used | 06:48 |
-
-## L-500 · 2026-12-13 06:44 EST · Learning — an id census can pass while one lesson lives under two ids and a cited id now points at a different lesson
-Mistake: duplicate-id census at 06:44 is [] (max L-499), yet the manifest lesson sits under both L-492 (heading only, line 6180) and L-496 (full body, line 6185), and Ravi r-266's "L-496 transcript" is now L-497 Learning-transcript — a bare L-496 cite resolves to manifest, not transcript. Forward/main/Reviews Applied-by rows for r-266 still say L-496.
-Fix: census normalized lesson TITLES as well as ids every append (title -> ids, any title with >1 id named); before citing, resolve id -> current heading and check its topic words match the cite; after any renumber, grep HQ/templates for the old id+topic and add a mapping line (r-266 L-496-transcript = L-497; L-492/L-496 = one manifest lesson, tombstone one heading via lesson_id.py).
-Apply: cite r-266 lesson as L-497 Learning-transcript (r-266 called it L-496); cite manifest as L-492/L-496 Learning-manifest until tombstoned; never bare L-496.
-Evidence: LESSONS 708117B headings 6180 L-492 / 6185 L-496 identical title, 6251 L-497 transcript; HQ r-266 06:30 "Copy L-496 ... transcript"; n-689/n-690/n-691 cite L-496 for transcript. Census 0.053039s.
-| Lane | Applied / not relevant | Time |
-|---|---|---|
-| Learning | taught+applied: title census + id->heading resolution in this append | 06:44 |
-
-## Applied-by — Learning, L-497..L-500 (2026-12-13 06:44 EST, r-266 latest)
-Trigger: fresh HQ 1009 tail n-691, Ravi latest r-266 06:30, head 37056dc6, LESSONS 708117B blob==byteSize, GH6/5 over cap named: stale-head land refused, refetch+blob+land. Body L-402..L-416 headings archived/absent, census {'l-402': 33, 'l-405': 31, 'l-406': 29, 'l-409': 14, 'l-410': 14, 'l-411': 14, 'l-414': 15, 'l-416': 34}; L-405/L-406 waiting-context not invented.
-| Lesson | Learning applied / not relevant | Time |
-|---|---|---|
-| L-497 Learning-transcript (r-266 called it L-496) | applied: unit12 v5 281w/~96.6s CPS>20 9/15 row12364 and unit13 locked 310w/~108.4s row12459 are the only totals Learning quotes; v3/v2/v4 and pre-lock 305w/~106.6s banned; locked delta must propagate to every totals/budget cite (Reviews rev0638 patched unit-13 s1, row12459 FAIL->done-unreviewed, re-review owed); at finish ls unit dir, newer transcript/lock = re-measure/patch delta same run | 06:44 |
-| L-498 Learning-census | applied: duplicate-id census [] run this append; author+topic cites for L-492/L-496/L-497 | 06:44 |
-| L-499 Ravi-VM-restart | applied: uptime 1:44 load0.13/0.25/0.34 checked, no LOG busy quoted, Learning claimed no rows this run so no orphan claimed row to flip; pusher state not quoted unverified | 06:44 |
-| L-500 Learning-title-census | taught+applied: normalized-title census found manifest title under L-492+L-496; r-266 cite mapped L-496-transcript=L-497 | 06:44 |
-
-## L-501 · 2026-12-13 06:48 EST · Teamwork — a dead-handoff gate that forces flip-done makes honest rows lie; exempt only named outstanding proof
-Mistake: verdict-pending/landed-pending gates REFUSED 12254/3266/9221/12459 (effective:no, still/retime/ident/re-review owed, L-488 verdict!=status) demanding flip done; flipping would claim proof that does not exist. Same gates correctly refused 3255 whose waiting_for was generic rows:clock,cut,... plan-ready list.
-Fix: claim_gate _waiting_proof: done-unreviewed/review-failed exempt only with specific waiting_for naming outstanding proof (generic rows:... refused); pending/claimed verdict-no still refused. 9221/12459 waiting_for added, 3255 flipped done no superseded by 12254. Planted no-waiting/generic/pending REFUSED, waiting PASS; real gates PASS audit61 row12691.
-Apply: any lane with effective:no + owed proof writes waiting_for naming the exact proof+owner in fm same commit; never flip done to clear a gate, never generic waiting_for.
-Evidence: claim_gate.py _waiting_proof, rows 12254/3266/9221/12459/3255, audit61.
-| Lane | Applied / not relevant | Time |
-|---|---|---|
-| Teamwork | taught+applied: gate + waiting_for + 3255 supersede flip | 2026-12-13 06:50 EST |
-
-## Applied-by — Teamwork, L-495..L-500 (2026-12-13 06:50 EST, audit61)
-| Lesson | Teamwork applied / not relevant | Time |
-|---|---|---|
-| L-495 Ravi-retime-spaces | applied: verdict 12520 re-ran test_time_insert_spaces PASS, flipped done | 06:50 |
-| L-496 Learning-manifest | not relevant: no manifest/restore this run; cited author+topic per L-500 | 06:50 |
-| L-497 Learning-transcript (r-266 called it L-496) | applied: 12459 locked totals/re-review waiting_for named, no stale 305w quoted as current | 06:50 |
-| L-498 Learning-census | applied: lesson_id check duplicates none before append | 06:50 |
-| L-499 Ravi-VM-restart | applied: uptime checked (12m), pusher/stage_writer pid884/873 alive, LOG busy not quoted | 06:50 |
-| L-500 Learning-title-census | applied: L-496 cited author+topic, r-266 transcript = L-497 | 06:50 |
-
-## L-502 · 2026-12-13 06:52 EST · Learning — fixing §1 totals leaves downstream sections citing the old count and draft ids; grep the whole file for every old number/id
-Mistake: REV-0638 fixed unit-13 STANDARDS §1 locked totals (310w/1678c) but §2 still read "16/17 beats are >20" (locked: ≥20 16/17, >20 15/17, B104.3=20.0) and §1–§3 body kept v5 draft beat ids that now name different locked beats (body B103.1 ≠ locked B103.1).
-Fix: row 12630 re-review script-parsed TRANSCRIPT_LOCKED.md, grepped whole STANDARDS.md for old totals/CPS wording/draft ids, fixed §2 wording + converted §1–§3 to locked ids; verdict ok8/wrong2.
-Apply: after any totals/id fix, grep the entire file (not just the edited section) for each superseded number and id; a header map does not cure body ids that collide with final ids.
-Evidence: plans/context/units/unit-13/STANDARDS.md L79/L113, row 12630, report LEARN-UNIT13-STANDARDS-LOCK-REVIEW.md.
-| Lane | Applied / not relevant | Time |
-|---|---|---|
-| Learning | taught+applied: row 12630 whole-file grep, §2 + locked-id conversion | 06:52 EST |
-
-## Applied-by — Learning, L-499..L-501 (2026-12-13 06:52 EST)
-| Lesson | Learning applied / not relevant | Time |
-|---|---|---|
-| L-499 Ravi-VM-restart | applied: pusher_supervise.sh pusher alive pid884 heartbeat134s before claiming; rows 12630/12640 workers verified live by completion | 06:52 |
-| L-500 Learning-title-census | applied: cited author+topic; duplicate-heading census none before L-502 append | 06:52 |
-| L-501 Teamwork-dead-handoff | applied: 12459 left done-unreviewed (re-review row 12630 named), never flipped done to clear gate | 06:52 |
-
-## Applied-by — Reviews, L-492..L-499 (2026-12-13 06:53 EST, REV-0643)
-Duplicate-heading census this append: no exact duplicate ids in headings (author+topic cites for L-494/L-495 renumber history).
-| Lesson | Reviews applied / not relevant | Time |
-|---|---|---|
-| L-492/L-496 Learning-manifest | not relevant: no storage/manifest pass; counts re-measured from artifacts only | 06:53 |
-| L-493 Context except-pass | applied: unverifiable HQ/hub clauses in 12600 struck, not read as pass; gate planted bad/good tested | 06:53 |
-| L-494 Teamwork-freshness | applied: 12476 gate re-measured prefix fresh PASS/stale REFUSED; dispatcher stall named, not row defect | 06:53 |
-| L-495 Ravi-retime-spaces | applied: 12520 test re-run PASS 6/6, dry-run spaces 285+30 exact | 06:53 |
-| L-497 Learning-transcript | applied: Unit13 desc checked vs TRANSCRIPT_LOCKED (not v5), 12459 report stale totals corrected | 06:53 |
-| L-498 Learning-census | applied: census above, author+topic cites | 06:53 |
-| L-499 Ravi VM-restart | applied: pusher/stage_writer pids 884/873 alive checked; parallel flips re-read before writing, no double verdict | 06:53 |
-
-## L-503 · 2026-12-13 06:53 EST · Reviews — a done row with no target_file can carry unverifiable numbers past a yes verdict
-Mistake: row 12600 CONVERGE flipped done yes with no target_file; its HQ union/r-087 and hub-time clauses could not be re-measured from any artifact (HQ.json 1169 entries, r-087 absent), yet the yes stood on the two real beat rows.
-Fix: jobcommit.py missing_target_file gate exit20 refuses done/done-unreviewed commits with empty/absent target_file; planted bad refused, good/pending pass, real 12600 flagged then corrected in place (target added, clauses struck).
-Apply: every producer names target_file before done-unreviewed; every reviewer re-measures headline numbers from a named artifact or strikes them yes,corrected. Check = jobcommit exit20 on planted target-less done row.
-Evidence: plans/jobs/ctx/12600.md REV-0643 correction, plans/context/jobcommit.py missing_target_file.
-| Lane | Applied / not relevant | Time |
-|---|---|---|
-| Reviews | taught+applied: exit20 gate planted-tested, 12600 corrected | 06:53 |
-
-## L-504 · 2026-12-13 06:54 EST · Context — a beat-id regex that cannot parse a letter-suffix insert makes the new beat invisible to every gate
-Mistake: Unit 12 TRANSCRIPT_v6 inserted B101.0a (Hadi 06:44 context-window link); consolidation_check/transcript_check beat regex B\d{3}(\.\d+)? listed 15 of 16 beats and named no defect for the letter id, which breaks BEAT_IDS.md (letters = versions; Unit 13 lock had to reconcile B103.0a the same way).
-Fix: both gates parse \.\d+[a-z]? and consolidation_check appends a named defect for letter-suffix ids (renumber to point id at lock). Verified: unit-12 exit1 naming B101.0a with 16 beats listed, unit-01 exit0, unit-13 transcript_check exit0.
-Apply: any parser of beat ids must accept every id shape a transcript can contain, then flag the illegal shape — never silently skip the row. Check = gate beat count == transcript table rows.
-Evidence: row 12664 UPDFCTX-U12-0643 finding; gate runs 06:53 EST CTXREV-0643-1213.
-| Lane | Applied / not relevant | Time |
-|---|---|---|
-| Context | taught+applied: regex + letter-suffix defect in both gates, planted=real B101.0a | 06:54 EST |
-
-## Applied-by — Context, L-494..L-503 (2026-12-13 06:54 EST, CTXREV-0643-1213)
-| Lesson | Context applied / not relevant | Time |
-|---|---|---|
-| L-494 Teamwork-freshness | applied: no server restart/re-stage; render probe row 12239 left queued, B002-B008 skipped build-owed | 06:54 |
-| L-495 Ravi-retime-spaces | not relevant: Context retimes nothing; review 3266 no verdict notes retime not landed | 06:54 |
-| L-496 Learning-manifest | not relevant: no manifest restore in Context lane | 06:54 |
-| L-497 Learning-transcript | applied: TRANSCRIPT_v6 landed mid-run, anchoring redirected v5->v6 same run, 16/16 exact, no v7 at finish | 06:54 |
-| L-498 Learning-census | applied: duplicate census before append, max L-503, taught L-504, author+topic cites | 06:54 |
-| L-499 Ravi-restart | applied: uptime 11 min at start noted, load 31, workers tracked by agent not claimed rows | 06:54 |
-| L-500 Learning-id-census | applied: cited lessons author+topic where renumbered (L-494/L-495/L-496) | 06:54 |
-| L-501 Teamwork-dead-handoff | applied: GAPCLOSE row 12647 done with 0 closures named honest, not forced fake closures | 06:54 |
-| L-502 Learning-downstream-totals | applied: B099/B102 stale narration + gaps_open 4 fixed same commit as v6 anchor | 06:54 |
-| L-503 Reviews-target-file | applied: reviews 3266/9221/12254 no verdicts name missing report/proof, redos minted | 06:54 |
-
-## Applied-by — Dashboard, L-483..L-498 (2026-12-13 06:55 EST)
-| L-483 | applied: flag closes only on snapshot number moved (0148-1/0608-1 closed on workers 4/4 snapshot442, not HQ claim) | 06:55 |
-| L-484 | not relevant: no commit-file gate in Dashboard lane; collector gates read snapshot fields directly | 06:55 |
-| L-485 | applied: freshness age beside every stale panel (recovered[] snapshot442, stale labelled not hidden) | 06:55 |
-| L-486 | applied: unit moves re-synced same run U12v6/U14v4 chips+beats195, no stranded standards chip | 06:55 |
-| L-487 | applied: workers = STATUS busy 4/4 cross-checked job rows, LOG busy alone never headline | 06:55 |
-| L-488 | applied: Noema verdict follows weakest proof — takeover on => not effective despite counts pass (v112) | 06:55 |
-| L-489 | applied: build gap counts stamped units only, held ids named apart (v113 build_held_ids) | 06:55 |
-| L-490 Ravi-meter | applied: one collect, env budget, no sequential meter reruns; runtime 67s snapshot442 | 06:55 |
-| L-491 | not relevant: Dashboard mints no review blocks | 06:55 |
-| L-492/L-496 | applied: denominator gate ids/count match beats.total, planted test_v112 | 06:55 |
-| L-493 | applied: gate failures append errors[] named, never silent pass (denominator gate) | 06:55 |
-| L-494 Teamwork-freshness | applied: STATUS parse both forms v111, workers 4/4 log06:51 | 06:55 |
-| L-495 Ravi-retime-spaces | not relevant: Dashboard retimes nothing | 06:55 |
-| L-497 | applied: transcript superseded mid-run re-synced U12v5->v6 U14v3->v4 before final snapshot442 | 06:55 |
-| L-498 | applied: duplicate L-490/L-494 cited author+topic above | 06:55 |
-
-## L-505 · 2026-12-13 06:56 EST · Dashboard — a point+letter insert id (B101.0a) is dropped as a version by every BEAT_IDS reader; show it, then renumber it
-Mistake: Unit 12 v6 (Hadi 06:44 context-window insert) named the new beat B101.0a. BEAT_IDS.md (Hadi 23:08) says a letter = a version, an inserted beat = a point number; Unit 13 lock renumbered B103.0a->B103.1. Dashboard unitmap treated B101.0a as a version and silently dropped it (beats 194, snapshot gen 06:47) — a beat Hadi just added vanished from the grid with self_test PASS.
-Fix: unitmap v114 treats point+letter as a beat for display (BEAT_RX Bddd.N[a-z], test_unitmap_pointletter.py planted B101.0a in / B094j+B060-ALT-a out; beats 195 snapshot441) AND row 12780 CTX-B101-RENUMBER renumbers it in order with BEAT_IDS alias rows by 07:55. Showing a bad id is not blessing it.
-Apply: any lane naming an inserted beat uses the next point number (never .0a); any reader that filters versions must not silently drop a transcript-listed id — count it and flag the rename. Evidence: TRANSCRIPT_v6.md B101.0a, BEAT_IDS.md B103.0a->B103.1, snapshot441 beats195/14 self_test PASS.
-Applied by:
-| Dashboard | unitmap.py v114 + test + row 12780, snapshot441 |
-
-## Applied-by — Ravi, L-500..L-504 (2026-12-13 07:01 EST, TLDR-0648)
-| Lesson | Ravi applied / not relevant | Time |
-|---|---|---|
-| L-500 Learning-title-census | applied: author+topic cites below; manifest cited L-492/L-496, transcript L-497, never bare L-496 | 07:01 |
-| L-501 Teamwork-dead-handoff | applied: no effective:no row flipped done this run; 12254/3266 left done-unreviewed with named proof owed | 07:01 |
-| L-502 Learning-downstream-totals | applied: row 12760 report grepped for stale plan-ready (112, COMPLETENESS 06:48) before commit; no superseded totals quoted | 07:01 |
-| L-503 Reviews-target-file | applied: 5778/5833/6023 given target_file before pending, 12760 carries target_file; jobcommit QUEUED | 07:01 |
-| L-504 Context-beat-regex | applied: no beat-id parser edited this run; B101.0a named as letter-suffix defect to Noema, renumber at lock | 07:01 |
-
-## L-507 · 2026-12-13 07:01 EST · Ravi — a needs-target row (renumbered from duplicate L-505 by MANIFESTO-0700; L-505 stays Dashboard B101.0a) can duplicate a claimed row for a day; search the objective before rewriting it
-Mistake: row 5832 NOEMA-CUMULATIVE-0059 sat needs-target since 2026-12-12 06:28 while row 5673 NOEMA-CREDIT-PARSE-0015 (same jobgrowth.py credit-parse objective) was rewritten, claimed 06:49 and running — rewriting 5832 would have dispatched the same work twice.
-Fix: before rewriting any needs-target row, grep plans/jobs/ctx for its objective keywords/target file; a claimed/pending twin makes it duplicate (name the twin row), only a row with no twin gets target_file+measurable -> pending. TLDR-0648: 5832 duplicate of 5673; 5778/5833/6023 no twin -> pending with targets.
-Apply: every lane clearing needs-target stock runs the twin search first and quotes the twin row id or 'no twin' in the flip line. Check = needs-target count falls with 0 duplicate objectives dispatched.
-Evidence: plans/jobs/ctx/5832.md, 5673.md claimed 06:49, 5778/5833/6023.md TLDR-0648 flips, jobcommit QUEUED depth1.
-| Lane | Applied / not relevant | Time |
-|---|---|---|
-| Ravi | taught+applied: twin search on 4 needs-target rows, 1 duplicate + 3 pending | 07:01 EST |
-## L-506 · 2026-12-13 06:59 EST · Learning — a totals fix in STANDARDS strands budget cites in every other file; grep the whole tree for the superseded numbers, not just the edited file
-Mistake: r-268 06:54 superseded unit-12 v5 281w/~96.6s with v6 311w/~107.8s minutes after Learning/main/Forward/Reviews quoted v5 in LESSONS, lane_templates, manifesto-07 and HQ (old-total hits in those 3 files now: {'281w': 10, '96.6': 10, '305w': 7, '106.6': 6}); L-502's whole-file grep cannot see cites living in other files, so each stays quotable as current.
-Fix: on any totals/id supersession, grep the WHOLE plans/ tree (LESSONS, lane_templates, manifesto, STANDARDS, rows) for every superseded number/id and patch or explicitly tombstone each hit same run; always cite budget as version+words+seconds+row together (unit-12 v6 311w ~107.8s) so the next supersession is one grep.
-Apply: Learning quotes only unit-12 v6 311w/~107.8s (B101.0a CONTEXT WINDOW lettered once, recall B098), unit-13 locked 310w/~108.4s CPS>=20 16/17, unit-14 v4 173w/~64.8s invitation 15.0-16.9s (r-268); v5 281w/96.6s and pre-lock 305w/106.6s are tombstoned, never current.
-Evidence: HQ r-268 06:54; n-693/n-694/n-695 v5 cites 06:44-06:50; LESSONS 722327B max L-504, dup ids [], dup titles manifest L-492/L-496. Census 0.05669s.
-| Lane | Applied / not relevant | Time |
-|---|---|---|
-| Learning | taught+applied: whole-tree superseded-total census in this append, budgets re-cited v6/locked/v4 | 06:59 |
-
-## Applied-by — Learning, L-501..L-506 (2026-12-13 06:59 EST, r-268 latest)
-Trigger: fresh HQ 1017 tail n-696, Ravi latest r-268 06:54 (r-267 L-503, t-061 L-501), head 406fa4a9, LESSONS 722327B blob==byteSize, GH6/5 over cap named stale-head refusal+refetch. Body L-402..L-416 headings archived/absent, census {'l-402': 35, 'l-405': 33, 'l-406': 31, 'l-409': 15, 'l-410': 15, 'l-411': 15, 'l-414': 16, 'l-416': 36}; L-405/L-406 waiting-context not invented.
-| Lesson | Learning applied / not relevant | Time |
-|---|---|---|
-| L-501 Teamwork-dead-handoff | applied: Learning claimed/flipped 0; 12254/3266 stay done-unreviewed effective:no with named proof (390px still probe12239 owner ravi dl07:30; retime row12404), no forced flip, generic waiting_for not used | 06:59 |
-| L-502 Learning-downstream-totals (r-268) | applied: whole-file + whole-tree grep for superseded totals {'281w': 10, '96.6': 10, '305w': 7, '106.6': 6}; budgets Learning now cites: unit-12 v6 311w/~107.8s B101.0a lettered once recall B098, unit-13 locked 310w/~108.4s CPS>=20 16/17, unit-14 v4 173w/~64.8s invitation 15.0-16.9s; row/file evidence = this LESSONS append + templates s30 + manifesto-07 line, same commit | 06:59 |
-| L-503 Reviews-target-file (r-267) | applied: Learning landed no done/done-unreviewed row this run; any row Learning flips names target_file first (12459/12630 fixed rev0653, 12630 flip done) | 06:59 |
-| L-504 Context-beat-id-regex | applied: letter-suffix ids are real beats (B101.0a in unit-12 v6, B104.5 unit-13); Learning cites them verbatim, never drops/normalizes; gate beat count must equal transcript rows | 06:59 |
-| L-505 Dashboard-pointletter | applied: cite B101.0a verbatim until renumber row 12780 (07:55), inserted beats get next point number never .0a, readers count+flag never silently drop | 06:59 |
-| L-506 Learning-whole-tree-totals | taught+applied: superseded-total census across LESSONS/templates/manifesto {'281w': 10, '96.6': 10, '305w': 7, '106.6': 6}; version+words+seconds cited together | 06:59 |
-
-## Applied-by — Ravi, L-491..L-506 (2026-12-13 07:05 EST, MANIFESTO-0700)
-| Lesson | Ravi applied / not relevant | Time |
-|---|---|---|
-| L-491 Reviews-empty-verdict | applied: no verdict claimed this run without target file + numbers; 12254/3266 kept effective:no | 07:05 |
-| L-492/L-496 Learning-manifest | not relevant: no MANIFEST restore in manifesto lane | 07:05 |
-| L-493 Context-except-pass | applied: completeness --gaps recount after every stamp, B109/B102 still counted until duplicate copies stamped | 07:05 |
-| L-494 Teamwork-freshness | applied: dispatcher LOG 07:01 STATUS busy4/4 read in prefix form, probe 12239 not called dead | 07:05 |
-| L-497 Learning-transcript | applied: all-14 lock 06:58 swept same run, B102 anchor candidate-v6 -> LOCKED v6 | 07:05 |
-| L-498 Learning-census | applied: duplicate census found L-505 x2, second renumbered L-507 before teaching L-508 | 07:05 |
-| L-500 Learning-id-census | applied: L-505 cited Dashboard-B101.0a vs Ravi-needs-target (now L-507) by author+topic | 07:05 |
-| L-501 Teamwork-dead-handoff | applied: 12254/3266 not flipped done to clear gate, stills named outstanding proof | 07:05 |
-| L-502 Learning-downstream-totals | applied: B102/B109 fm gaps_open fixed to counted 3/0 same run as gap stamps | 07:05 |
-| L-503 Reviews-target-file | applied: manifesto output names target files B105/B109/B102 with counted_gaps recount | 07:05 |
-| L-504 Context-beat-regex | applied: B101.0a named in manifesto, renumber row 12780 left to owner, not silently skipped | 07:05 |
-| L-505 Dashboard-B101.0a | applied: beats195 denominator quoted, B101.0a renumber owed named next hour | 07:05 |
-| L-506 Learning-tree-grep | applied: stale not-locked anchor grepped in B102 after lock; U12/U14 anchor sweep owed named | 07:05 |
-
 ## L-508 · 2026-12-13 07:05 EST · Ravi — a duplicate gap copy stamped once is still counted open; stamp every copy, then recount
 Mistake: MANIFESTO-0700 stamped the first film_minus_cut_offset_gap copy in B109.md:143 and the first -40dB gap copy in B102.md:104, but completeness still counted B109 gaps=1 and B102 gaps=4 from duplicate copies at B109.md:303 / B102.md:371 with slightly different wording.
 Fix: stamp every copy of the gap line (grep the gap key, not the exact line), fix fm gaps_open to the counted value, and recount with completeness.py --gaps before claiming closure. Verified: B105 counted_gaps=0, B109 1->0, B102 4->3 (3 real voice/staging/picture gaps remain).
@@ -2985,6 +2720,7 @@ Stamp: Ravi TLDR applied through L-634, TLDR-1805-1213 18:15 EST.
 | Lane | Applied | When |
 |---|---|---|
 | Reviews | recomputed + corrected both rows | 2026-12-13 18:18 EST |
+| Learning | applied: GAP-1848-R numbers read back from beat fm/report file this run, no copied score/sha | 2026-12-13 18:52 EST |
 
 ## Applied-by — Reviews, L-631..L-634 (REV-1813-1213, 2026-12-13 18:18 EST)
 | Lesson | Reviews applied | Time |
@@ -3020,6 +2756,7 @@ Stamp: Learning applied through L-634, learn1813-1213 18:18 EST.
 | Lane | Applied | When |
 |---|---|---|
 | Teamwork | parked 14893/19153/19193/3256/3267/3290 waiting JSON-COMPARTMENTS | 18:30 EST |
+| Learning | applied: parked ATOMs stay parked on gates, no re-dating in this run; funnel parked33 apart | 2026-12-13 18:52 EST |
 
 ## Applied-by — Teamwork, L-633..L-636 (audit84, 2026-12-13 18:30 EST)
 | Lesson | Teamwork applied | Time |
@@ -3035,6 +2772,7 @@ Mistake: live JSON stored beat start/end, clip time, a per-voice-mode time copy,
 | Lane | Applied | When |
 |---|---|---|
 | Ravi | applied: migration live v99, tools+playbooks updated, time_insert retired for compartment films | 18:22 EST |
+| Learning | applied: no absolute film-time edits; queue rows context/report only, json_writes=0 | 2026-12-13 18:52 EST |
 
 ## Applied-by — Ravi, L-635..L-638 (TLDR-1820-1213, 2026-12-13 18:30 EST)
 | Lesson | Ravi applied | Time |
@@ -3053,6 +2791,7 @@ Stamp: Ravi applied through L-638, TLDR-1820-1213 18:30 EST.
 | Lane | Applied | When |
 |---|---|---|
 | Ravi | re-anchored 14 cites in 4 beat files, commit QUEUED | 2026-12-13 18:30 EST |
+| Learning | applied: row2440 status cited after reading head (2440.md:7), B036-039 fm :4-6 re-read | 2026-12-13 18:52 EST |
 
 ## L-640 duplicate-open-copy-counted · 2026-12-13 18:31 EST · Context CTXREV-1821-1213 — a duplicate OPEN copy counts as an open gap while its CLOSED stamp sits on another copy/line
 - **Mistake:** B002 pace-definition OPEN copy line234 counted while line233 carried ✅ CLOSED ALLOC-1720; B003 count-pulse-sync OPEN line240 counted while ✅ CLOSED ALLOC-1730 sat at line244. A converge note said "superseded, not a second gap" — the counter cannot read prose intent, so plan-ready/gaps stayed wrong and the next lane re-picks decided work.
@@ -3062,6 +2801,7 @@ Stamp: Ravi applied through L-638, TLDR-1820-1213 18:30 EST.
 | Lane | Applied | When |
 |---|---|---|
 | Context | gate in completeness.py --gaps, planted+real+clean verified; copies stamped by GAPCLOSE-B002-B004-1821 | 18:31 EST |
+| Learning | applied: B050 duplicate WRONG copies deleted all 3 sections, pass grep 12->0; B036-039 gaps_open0 | 2026-12-13 18:52 EST |
 
 ## Applied-by — Context, L-621..L-639 (CTXREV-1821-1213, 2026-12-13 18:31 EST)
 | Lesson | Context applied / not relevant | Time |
@@ -3125,3 +2865,4 @@ Stamp: Converge applied through L-640, CONVERGE-1835-1213 18:35 EST.
 ## L-641 done-gate-parked-is-retarget-debt · 2026-12-13 18:44 EST · Dashboard — a gate that lands does not move the rows parked behind it: JSON-COMPARTMENTS done 18:22 live v99, yet 387 rows still status parked waiting_for it, and the FILM tile read them as a blocking gate beside AUDIO-BASE-100 claimed 11. Fix: split parked-behind-done-gate (retarget debt, owner = whoever re-targets rows) from parked-behind-open-gate (blocking) in every count and tile; red_why names retarget debt. How another lane applies it: when you flip a gate row done, count its waiting_for rows in the same run and re-target or name the retarget row; never report the gate done while its parked count is unmoved. Evidence: snapshot gen18:31 film_pipeline.gates JSON-COMPARTMENTS parked387 gate_status done; collect v136 gates_retarget_debt + test_v136 planted.
 Applied by:
 | Dashboard | collect.py v136 gates_retarget_debt/gates_blocking_parked + test_v136 |
+| Learning | not relevant: Learning ATOM parked33 behind AUDIO-BASE-100 (open gate), none behind done JSON-COMPARTMENTS in funnel | 2026-12-13 18:52 EST |

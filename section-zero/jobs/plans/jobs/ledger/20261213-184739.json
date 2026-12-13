@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "LESSONS-SPLIT",
+  "author": "ravi",
+  "files": [
+   "context/reports/LESSONS-SPLIT.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/LESSONS_ARCHIVE.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 6515,
+  "lines_removed": 266,
+  "beat_bytes": {
+   "LESSONS-SPLIT.md": [
+    0,
+    854
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LESSONS.md 1079013->~384000B 658 sections verbatim to archive L-636 learn1813",
+  "enqueued_at": 1797204315.6952827
+ },
+ {
+  "job_id": "SYNC-MERGE-1847",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13342.md",
+   "jobs/ctx/5466.md",
+   "jobs/ctx/6077.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1847",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-11/v2work/render/p07.proj.json"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
