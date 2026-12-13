@@ -35,6 +35,6 @@ shots = [
  dict(panel=17, beat='B102.3', kind='one', s1=dict(words=row(R[:-1] + ['bank,', 'and', 'flooded', 'the', '____'], u0=0.08, cw=0.0150, gap=0.026), v=0.62, k=1.1,
       threads='to_blank', blank_pulse=True), **E),
 ]
-for s in shots: s.setdefault('samples', 96); s.setdefault('lens', 35)
+for s in shots: s.setdefault('samples', 40); s.setdefault('lens', 35)
 json.dump(dict(shots=shots), open(os.path.join(H, 'shots_u12_v2.json'), 'w'), indent=1)
 print(len(shots), 'shots')
