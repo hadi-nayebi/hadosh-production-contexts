@@ -6699,7 +6699,7 @@
                 ]
               ]
             },
-            "_why": "EXEC-B042 J3/J6 (PLN-B042 D3/D4/D8, ARC-4): active plate (cut-measured light green 171,201,169, Regular cap34) crossfades in on the focus ease and holds into B043; no boat picture on screen, tag stands (Hadi no-duplicate-words)"
+            "_why": "EXEC-B042 J3/J6 (PLN-B042 D3/D4/D8, ARC-4): active plate (cut-measured light green 171,201,169, Regular cap34) crossfades in on the focus ease and holds into B043; no boat picture on screen, tag stands (Hadi no-duplicate-words) | ATOM-B046-CROWD-R (row 12295, redo of 6227): chip-cutter point moved +130px screen-right at the held b036 camera (chipedge-cutter same delta, leader preserved) so the active cutter plate clears houseboat by >=1 cap-height (plate-edge gap -47px -> +83px at 720p) and coracle by +40px; cap/size/opacity unchanged, houseboat unmoved"
           },
           {
             "id": "ring-cutter",
@@ -9838,8 +9838,8 @@
           1.09977
         ],
         "chip-cutter": [
-          1.02418,
-          -1.71001,
+          1.51908,
+          -1.13515,
           0.65725
         ],
         "chipedge-canoe": [
@@ -9893,8 +9893,8 @@
           3.14977
         ],
         "chipedge-cutter": [
-          1.01671,
-          -1.69532,
+          1.51161,
+          -1.12046,
           0.83156
         ],
         "originBase": [
