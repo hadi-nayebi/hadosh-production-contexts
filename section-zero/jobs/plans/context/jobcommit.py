@@ -234,6 +234,21 @@ def prechecked_gate(text, job_id, status):
     return sum(1 for ln in text.splitlines()
                if 'maturity: checked' in ln and re.search(r'pass:\s*' + re.escape(job_id) + r'\b', ln))
 
+def empty_verdict_block(text):
+    """REV-0613 RETURN: producer-written review block with empty effective/reviewer
+    (row 9221 TX-B035-BRIDGE 06:05, verified 0/0 minutes 300) passed every gate;
+    short_review_block only fires when effective is claimed. A review block is a
+    verdict: empty effective or reviewer refuses the commit at any status."""
+    m = re.match(r'---\n(.*?)\n---', text, re.S)
+    if not m: return []
+    rm = re.search(r'^review:\n((?:  .*\n?)+)', m.group(1), re.M)
+    if not rm: return []
+    out = []
+    for k in ('effective', 'reviewer'):
+        v = re.search(rf'^  {k}:\s*"?([^"\n]*)"?\s*$', rm.group(1), re.M)
+        if v is not None and not v.group(1).strip(): out.append(k)
+    return out
+
 def main(argv):
     if len(argv) < 2 or argv[0].startswith('-'):
         print(__doc__); return 1
@@ -388,6 +403,10 @@ def main(argv):
             if _pc:
                 print(f'jobcommit: REFUSED {job_id} - {_pc} own pass lines pre-marked maturity: checked in {os.path.basename(_f)}; producers write maturity: raw only, checked is the reviewer flip, then commit again')
                 return 18
+    # EMPTY-VERDICT GATE (REV-0613): see empty_verdict_block.
+    _ev = empty_verdict_block(jt)
+    if _ev:
+        print(f'jobcommit: REFUSED {job_id} - review block has empty {", ".join(_ev)}; producers write no review block, reviewers write the full measured verdict, then commit again'); return 19
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)

@@ -1,0 +1,78 @@
+[
+ {
+  "job_id": "UPDF-MATCH-U03",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-UPDF-MATCH-U03.md",
+   "context/reports/UPDF-MATCH-U03.md",
+   "jobs/ctx/12394.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-UPDF-MATCH-U03.md": [
+    0,
+    260
+   ],
+   "UPDF-MATCH-U03.md": [
+    0,
+    665
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: Unit 3 PDF v4 92.75: B035.1 slot + row 8954 clock, P28-P31 retimed, fresh check 4/4"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review UPDF-MATCH-U03 REV-0613",
+  "enqueued_at": 1797160353.942864
+ },
+ {
+  "job_id": "SYNC-MERGE-0628",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0309.md",
+   "jobs/ctx/0317.md",
+   "jobs/ctx/0319.md",
+   "jobs/ctx/0320.md",
+   "jobs/ctx/0322.md",
+   "jobs/ctx/0325.md"
+  ],
+  "lines_added": 150,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0629",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/jobcommit.py",
+   "context/jobgrowth.py",
+   "context/units/unit-07/desc_check_0613.md",
+   "context/units/unit-07/render_v2/log_r12.txt",
+   "context/units/unit-07/render_v2/r13.json",
+   "context/units/unit-07/render_v2/rt12.json"
+  ],
+  "lines_added": 302,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    20552,
+    21494
+   ],
+   "desc_check_0613.md": [
+    0,
+    4940
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

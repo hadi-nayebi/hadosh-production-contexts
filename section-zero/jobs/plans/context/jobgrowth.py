@@ -26,6 +26,61 @@ CACHE = L + 'context/.jobgrowth_cache.json'
 SINCE = '2026-12-11T20:47:00Z'   # jobcommit.py went live 15:48 EST (4cf91ac); earlier commits are batch mirrors
 EST = ZoneInfo('America/New_York')
 JOBRE = re.compile(r'^([A-Z][A-Za-z0-9_.-]*[A-Za-z0-9])\s+([a-z?]+)/([a-z?-]+):')
+STAGING_BATCH_RE = re.compile(r'^staging batch \d\d:\d\d:\d\d: \d+ jobs, \d+ files$')
+JOBS_BATCH_RE = re.compile(r'^batch \d\d:\d\d:\d\d: \d+ jobs \(\+\d+ -\d+ lines, \d+ files\)$')
+BATCH_LINE_RE = re.compile(r'^([A-Z][A-Za-z0-9_.-]*[A-Za-z0-9])\s')
+
+
+def parse_batch_message_ids(msg):
+    """Row 5451 TOOLS-SKEL-CREDIT-SZNEXT: job ids credited by a batch commit message.
+
+    Staging (muse/sz-next, stage_writer.py): header 'staging batch HH:MM:SS: N jobs, M files',
+    then one '<JOB-ID> <msg> (<files>)' line per landed job. Presence in that batch = files
+    landed on sz-next, so every listed id is credited (the original 85 SKEL beats landed this
+    way and read as done-no-growth because only sz-jobs solo commits were parsed).
+    Jobs (muse/sz-jobs, pusher): header 'batch HH:MM:SS: N jobs (+A -B lines, F files)', then
+    '<JOB-ID> <stage>/<status>: ... (+a -b <files>)' lines; credit only a>0, so a +0/-0 flip
+    line never counts as growth. Strict header required: a prose mention credits nothing.
+    Pure function of the message text: no GitHub call."""
+    lines = (msg or '').splitlines()
+    if not lines:
+        return set()
+    staging = bool(STAGING_BATCH_RE.match(lines[0]))
+    if not staging and not JOBS_BATCH_RE.match(lines[0]):
+        return set()
+    out = set()
+    for ln in lines[1:]:
+        if not ln.strip():
+            if out:
+                break
+            continue
+        m = BATCH_LINE_RE.match(ln)
+        if not m or ln.startswith(('ledger:', 'written-by:', 'job:')):
+            break
+        if staging or re.search(r'\(\+[1-9]\d* -', ln):
+            out.add(m.group(1))
+    return out
+
+
+def self_test():
+    """Planted batch-message test (row 5451): parses ids, credits no prose, no GitHub."""
+    staging = ('staging batch 21:12:03: 3 jobs, 9 files\n\n'
+               'SKEL-B040 execute/done: skeleton unit (b040.json B040_ravi.wav)\n'
+               'SKEL-B041 execute/done: skeleton unit (b041.json B041_ravi.wav)\n'
+               'LAYER-B042-1 execute/done: pulse (b042.json)\n\n'
+               'written-by: stage_writer.py (FIX-2235, the one staging writer)')
+    assert parse_batch_message_ids(staging) == {'SKEL-B040', 'SKEL-B041', 'LAYER-B042-1'}, parse_batch_message_ids(staging)
+    jobs = ('batch 21:12:03: 2 jobs (+10 -1 lines, 3 files)\n\n'
+            'CTX-A-B001 observe/done: rows (+9 -1 B001.md)\n'
+            'CTX-A-B002 observe/done: flip only (+0 -0 0123.md)\n\n'
+            'ledger: section-zero/jobs/plans/jobs/ledger/x.json')
+    assert parse_batch_message_ids(jobs) == {'CTX-A-B001'}, parse_batch_message_ids(jobs)
+    assert parse_batch_message_ids('SKEL-B040 mentioned in prose, no batch header') == set()
+    assert parse_batch_message_ids('staging batch soon: SKEL-B040 SKEL-B041') == set()
+    assert parse_batch_message_ids('') == set()
+    print('jobgrowth self-test OK: staging batch ids parsed (SKEL-B040, SKEL-B041, LAYER-B042-1); '
+          'sz-jobs +0/-0 line not credited; prose/bad-header credit nothing')
+    return 0
 
 
 def fm(path):
@@ -249,7 +304,15 @@ def build(offline=False):
         if j.get('status') in ('done', 'done-unreviewed') and jid not in out:
             u = j.get('updated', '')
             if u >= '2026-12-11 15:48': notdone.append(jid)
+    # Row 5451: ids named in a batch commit message (staging batch on muse/sz-next, or a
+    # pusher batch line with added lines) are credited even when no ledger entry / branch+
+    # commit field exists for them. Messages come from the local commit cache + pusher
+    # ledger seed only; no GitHub call.
+    batch_credited = set()
+    for c in cache.values():
+        batch_credited |= parse_batch_message_ids(c.get('msg', ''))
     def _credited(jid):
+        if jid in batch_credited: return True
         c = ledger_credit.get(jid)
         if c and (c['added'] > 0 or c['staging']): return True
         j = jobs.get(jid, {})   # SKEL/EXEC built directly on staging carry branch: muse/sz-next + commit: <sha>
@@ -264,11 +327,13 @@ def build(offline=False):
     return {'since': SINCE, 'commits_seen': len(shas), 'new_fetched': new, 'unattributed_commits': unattributed,
             'jobs_with_commits': len(out), 'family_expected_min': fexp, 'global_expected_min': gexp,
             'running_no_commit_flags': flags, 'done_but_no_growth': sorted(set(notdone)), 'done_queued_not_pushed': queued_owed,
-            'ledger_credited_jobs': len(ledger_credit),
+            'ledger_credited_jobs': len(ledger_credit), 'batch_message_credited_jobs': len(batch_credited),
             'last_finished': [dict(job=k, **out[k]) for _, k in fin[:5]], 'per_job': out, 'error': err}
 
 
 if __name__ == '__main__':
+    if '--self-test' in sys.argv:
+        sys.exit(self_test())
     res = build('--offline' in sys.argv)
     if '--job' in sys.argv:
         print(json.dumps(res['per_job'].get(sys.argv[sys.argv.index('--job') + 1]), indent=1)); sys.exit()
