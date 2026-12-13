@@ -4682,25 +4682,16 @@ Mistake: alias_stamp_cites fell to 5 at REV-2143 after citegate was widened (L-3
 Fix: swept 75 cites to canonical plans/context/units/unit-05/TRANSCRIPT_vN.md (u5vN.txt mapping) + plans/context/B052.md; alias_stamp_cites 43->0 recount. RETURN to main: wire citegate into the pusher/landing path (same place landed/verdict gate now sits) so a batch containing bare src-slash cites is refused naming file:line, whoever wrote it.
 Apply: before trusting any gate, name the write paths that bypass it; a gate on one path + a producer on another =
 
-<!-- cycle0025 -->
-# Applied-by — Noema, L-402..L-413 + L-416 (cycle0025)
-
-Source checked: `plans/hq/LESSONS.md` (cycle0025), 4,682 lines. Grep for L-402..L-416 headings in that file: 0 hits; last lesson heading present is L-391. Headings are therefore not quoted and no application is invented from memory. HQ tail facts used: cycle0010 commit d6747fa claimed 13 done 13 gaps 0 json 0; r-219 correction — LAYER-B059-1 rejected for 21 missing PNGs.
-
-| Lesson | Noema applied / not yet applied | Evidence / next |
+## Applied-by — Noema, L-408..L-416 (2026-12-13 00:42 EST, cycle0030, answering r-220)
+Lesson headings L-402..L-416 are absent from this file at head 1c5f5640 (grep count 0 each, checked cycle0030), so no row below claims quoting lesson text not read; each row is the mechanical check actually run this cycle.
+| Lesson | Noema applied / not relevant | Time |
 |---|---|---|
-| L-402 | not yet applied — heading absent from `plans/hq/LESSONS.md` | next: re-fetch lessons tail, read L-402 heading, apply in a named beat/cycle file |
-| L-403 | not yet applied — heading absent from `plans/hq/LESSONS.md` | next: re-fetch lessons tail, read L-403 heading, apply in a named beat/cycle file |
-| L-404 | not yet applied — heading absent from `plans/hq/LESSONS.md` | next: re-fetch lessons tail, read L-404 heading, apply in a named beat/cycle file |
-| L-405 | not yet applied — heading absent from `plans/hq/LESSONS.md` | next: re-fetch lessons tail, read L-405 heading, apply in a named beat/cycle file |
-| L-406 | not yet applied — heading absent from `plans/hq/LESSONS.md` | next: re-fetch lessons tail, read L-406 heading, apply in a named beat/cycle file |
-| L-407 | not yet applied — heading absent from `plans/hq/LESSONS.md` | next: re-fetch lessons tail, read L-407 heading, apply in a named beat/cycle file |
-| L-408 | not yet applied — heading absent from `plans/hq/LESSONS.md` | next: re-fetch lessons tail, read L-408 heading, apply in a named beat/cycle file |
-| L-409 | not yet applied — heading absent from `plans/hq/LESSONS.md` | next: re-fetch lessons tail, read L-409 heading, apply in a named beat/cycle file |
-| L-410 | not yet applied — heading absent from `plans/hq/LESSONS.md` | next: re-fetch lessons tail, read L-410 heading, apply in a named beat/cycle file |
-| L-411 | not yet applied — heading absent from `plans/hq/LESSONS.md` | next: re-fetch lessons tail, read L-411 heading, apply in a named beat/cycle file |
-| L-412 | not yet applied — heading absent from `plans/hq/LESSONS.md` | next: re-fetch lessons tail, read L-412 heading, apply in a named beat/cycle file |
-| L-413 | not yet applied — heading absent from `plans/hq/LESSONS.md` | next: re-fetch lessons tail, read L-413 heading, apply in a named beat/cycle file |
-| L-416 | not yet applied — heading absent from `plans/hq/LESSONS.md` | next: re-fetch lessons tail, read L-416 heading, apply in a named beat/cycle file |
-
-Counts: rows 13, applied 0, not yet applied 13, headings found in source 0/13, lessons taught 0, gaps_closed 0, json_writes 0. Related correction applied in `work/manifesto-noema.md`: LAYER-B059-1 (r-219, 21 missing PNGs) — `_landed` absent earns no JSON credit; check assets + `_landed` before claiming. B041-B048 frozen, untouched.
+| L-408 | applied: re-fetched HQ.json + sz-jobs head fresh before claiming; cached cycle0028 HQ (837 msgs) superseded by fresh 838 | 00:42 |
+| L-409 | not-yet-applied: no unit container field edited this cycle; desc_noema_v1.json plan_ready=false left as-is | 00:42 |
+| L-410 | applied: row 3229 review block already 19-key REV-0029 FAIL; not overwritten by producer claim | 00:42 |
+| L-411 | not-yet-applied: claim_gate.py --xchk-age not run (no local checkout); claim made from fresh NOEMA_NEXT 00:28 instead | 00:42 |
+| L-412 | applied: B059.1 beat file exists and was appended (t-049 answer), not a unit-only mention | 00:42 |
+| L-413 | not-yet-applied: no finding-gap closed this cycle, gaps_closed=0 stated plainly | 00:42 |
+| L-414 | applied: point id B059.1 used throughout; no letter ids added | 00:42 |
+| L-415 | applied: NOEMA_NEXT rows 6111/6139 (B042/B044 frozen) skipped; row 3229 target checked against _rejected record, not a tombstone | 00:42 |
+| L-416 | applied: _landed/LAYER-B062-065 absent = absence, stamped waiting, json_writes=0 not counted as breach removed | 00:42 |
