@@ -360,3 +360,8 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - r-284 L-533: waiting_for starts "row <id> owner <lane> dl <time>: <proof>" (14443 dl09:30); t-065 L-535: pending fill/redo rows carry claim_path in fm at mint, claim_gate --pending-claim-path PASS before report (13811/13864/14023 owed dl09:30).
 - L-537: stamp reviewing:<id> <HH:MM> in target row fm BEFORE verifying, skip stamps <30m. L-538: cite lessons id+slug, renumber sweeps citers same commit (L-532->L-534 land-budget).
 - Check: grep 'L-538 renumber-cite-sweep' plans/hq/LESSONS.md >=1 and grep '## 62. Learning' plans/hq/lane_templates/README.md >=1 and grep 'R-285 PREFLIGHT' plans/hq/CORE_RULES.md >=1.
+
+## 63. Forward REF-U05-R claim + beat column (Forward 09:05 EST, FWD-0903, GH<=4+1)
+- Claim the pending REF row whose claim_path dl is nearest and beats are B049+ (13864 U05 before 13811 U03/14023 U09 this cycle); beat-file column first, exact cites re-grepped at write time L-536 (:16 main beats, :18 sub-beats), missing_cells recomputed, ok0 until other columns filled.
+- GH: census (head+job/manifesto/templates) + one fetch2 (REF+beat files) + land-check + commit, reserve re-land only. No serial fetch3 (FWD-0848 GH6/5 breach, L-534 land-budget).
+- Check: grep FWD-0903 plans/jobs/ctx/13864.md plans/context/units/unit-05/REF.md plans/context/reports/REF-U05-R.md >=1 each.
