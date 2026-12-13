@@ -1,3 +1,6 @@
 # REF-U05-R report — FWD-0903 2026-12-13 09:05 EST
 Row 13864 claimed (claim_path dl 09:30 t-065). Beat-file column 11/11 exact: B049,B050,B051,B052,B053,B054,B055,B056 plans/context/<beat>.md:16; B049.1,B052.1,B053.1 :18 (locked text verbatim, re-grepped L-536, W1/W2/W3). Counts 11 rows/299w. missing_cells 55/66 unchecked PDF/JSON/audio/caption/arrow; ok0, maturity raw only.
 Next: split remaining 55 by column; 13811/14023 still pending claim_path dl09:30. gaps_closed=0 json_writes=0 plan_ready=no.
+
+## FWD-0918 09:21 EST caption-CPS column
+11/11 classified, missing_cells 44/66. Method STD r-285: locked narration chars (parentheticals excluded) / speech window, <=17 target / 20 cap. B049 18.3 (137/7.50 B049.md:54), B049.1 0 (B049.1.md:41), B050 18.6 (111/5.98 B050.md:61), B052.1 22.0 speech / 13.0 floor-window (B052.1.md:41,45), B053.1 21.4 / 16.0 window (B053.1.md:42), B054 22.4 (B054.md:70), B056 23.2 (B056.md:22). Mismatch-unmeasured (locked text, old cut window, forced arithmetic only): B051 23.3 (B051.md:905), B052 29.7 (B052.md:770), B053 7.5 (B053.md:976), B055 52.1 locked 370ch 2.9x cut (B055.md:596) needs >=21.8s at 17 CPS. Next: PDF/JSON/audio/arrow columns 44 cells; retime/new-take rows owed for over-cap+mismatch beats, none invented. gaps_closed=0 json_writes=0 plan_ready=no.

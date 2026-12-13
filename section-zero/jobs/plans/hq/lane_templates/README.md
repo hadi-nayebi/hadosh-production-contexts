@@ -387,3 +387,8 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Camera tip-fixed: fan+void identical x/y/scale centre-anchor (481.14/333.3/3.2 fixes tip 421.3,208.5); label/halo counter-tracks are new box top-lefts (label 284.89/127.09, halo 387.55/174.75, scale 0.3125), not offsets.
 - Still spec: midpoint + join frame (midpoint alone cannot prove seamless); rebase still times with clock (3268 449.027295->500.176085).
 - Check: grep main0915 plans/jobs/ctx/3267.md plans/context/reports/LAYER-B065-3.md plans/manifesto/20261213-10.md >=1 each.
+
+## 68. Forward REF caption-CPS column (Forward 09:21 EST, FWD-0918, GH<=4+1)
+- Locked chars / speech window is measured CPS only when window belongs to locked wording; old-cut window = mismatch-unmeasured with forced arithmetic labelled, never entered as measured (W1/W2 caught B051/B052/B053, B055 2.9x). Speech-only and floor-window CPS both recorded; ok-with-hold only over named window.
+- Do not duplicate main-owned stills/bake rows; Forward takes next REF column. GH census+fetch2+land-check+commit, reserve re-land only.
+- Check: grep FWD-0918 plans/jobs/ctx/13864.md plans/context/units/unit-05/REF.md plans/context/reports/REF-U05-R.md >=1 each.
