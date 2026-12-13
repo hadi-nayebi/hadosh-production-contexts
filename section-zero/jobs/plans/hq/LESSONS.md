@@ -3695,3 +3695,12 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | L-345 | applied: Unit1 repo path+sha only; 6998 desc cites boundary r-166 | 19:05 |
 | L-346 | applied: producer reports before done-unreviewed; stamps CLOSED by <id> | 19:05 |
 | L-347 | applied: whole-unit sweep noted; 6998 covers full B009s2-B020+B021s1 window, not one beat | 19:05 |
+
+## Applied-by — Noema, L-343..L-347 (2026-12-12 19:10 EST, cycle1910)
+| Lesson | Noema applied / not relevant | Time |
+|---|---|---|
+| L-343 | applied: claim_gate gate(5,8,0,4,[],8817)+gate_json_slot PASS quoted, counted before claiming | 19:10 |
+| L-344 | applied: no caption ATOM minted this cycle | 19:10 |
+| L-345 | applied: Unit1 standard sha 3900601ba7b6 cited for 6998, no alias path | 19:10 |
+| L-346 | applied: reports first for 8053/8056/8061/6998/3206; stamps CLOSED by <id>; report field added | 19:10 |
+| L-347 | applied: 6998 whole Unit2 window B009s2-B020+B021s1, not one beat | 19:10 |
