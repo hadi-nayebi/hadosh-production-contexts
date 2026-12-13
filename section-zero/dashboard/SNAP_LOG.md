@@ -50,3 +50,10 @@
 13:28 ok=true collect_s=71.3 generated=13:26 stale_panels=0 pushed=523 err=-
 13:36 ok=true collect_s=53.4 generated=13:34 stale_panels=0 pushed=525 err=-
 13:44 ok=true collect_s=44.8 generated=13:43 stale_panels=0 pushed=527 err=-
+13:55 ok=true collect_s=175.3 generated=13:51 stale_panels=0 pushed=529 err=-
+14:04 ok=true collect_s=56.7 generated=14:03 stale_panels=0 pushed=530 err=-
+14:10 ok=true collect_s=52.4 generated=14:07 stale_panels=0 pushed=532 err=-
+14:21 ok=false collect_s=80.5 generated=14:19 stale_panels=1 pushed=534 err=live:root-json-304
+14:25 ok=true collect_s=99.9 generated=14:23 stale_panels=0 pushed=536 err=-
+14:36 ok=true collect_s=241.5 generated=14:31 stale_panels=3 pushed=537 err=-
+14:42 ok=true collect_s=113.9 generated=14:39 stale_panels=0 pushed=538 err=-

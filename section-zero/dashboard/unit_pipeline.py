@@ -60,8 +60,8 @@ def _skel_cell(per_n):
     cell = _stage(per_n["SKEL-U"])
     tx = per_n["TX"]
     cell["tx_rows"] = [{"id": i, "status": s} for i, s in tx]
-    cell["stage_label"] = cell["stage"] if per_n["SKEL-U"] else (
-        "no skeleton row · TX " + tx[0][1] if tx else "no skeleton row")
+    _txlab = (" · " + ("caption-keys " if tx[0][0].endswith("-CAPTION-KEYS") else "TX ") + tx[0][1]) if tx else ""
+    cell["stage_label"] = cell["stage"] if per_n["SKEL-U"] else ("no skeleton row" + _txlab)
     return cell
 
 def build(plans_dir, beats_panel=None):
@@ -84,7 +84,14 @@ def build(plans_dir, beats_panel=None):
             per[int(m.group(1))]["TX"].append((jid, status)); continue
         m = re.match(r"SKEL-U(\d\d)(?:-|$)", jid)
         if m and 1 <= int(m.group(1)) <= 14:
-            per[int(m.group(1))]["SKEL-U"].append((jid, status)); continue
+            # v128: SKEL-U01/U02-CAPTION-KEYS are caption-key writes, not the
+            # audio skeleton (Hadi 14:04 audio layer first); counting them
+            # read SKEL-U done 2/14 with no audio compartment built.
+            if jid.endswith("-CAPTION-KEYS"):
+                per[int(m.group(1))]["TX"].append((jid, status))
+            else:
+                per[int(m.group(1))]["SKEL-U"].append((jid, status))
+            continue
         m = re.match(r"UPDF-MATCH-U(\d\d)", jid)
         if m and 1 <= int(m.group(1)) <= 14:
             per[int(m.group(1))]["UPDF"].append((jid, status)); continue
@@ -112,7 +119,7 @@ def build(plans_dir, beats_panel=None):
             except OSError:
                 pass
             ref["ref_md_line1"] = (ref_line1 or "")[:200] or None
-            mm = re.search(r"lines\s+(\d+).*?ok\s+(\d+)", ref_line1 or "")
+            mm = re.search(r"lines\s+(\d+).*?ok[=\s](\d+)", ref_line1 or "")  # v128: U02 'lines 13 · ok=9 mismatch=4' missed ok\\s, REF read job-done 100% beside mismatch4
             kv = dict(re.findall(r"(?<![\w-])(rows|ok|mismatches|mismatch_rows|missing_rows|gaps_closed|status)=([\w.-]+)", ref_line1 or ""))  # v117 mismatch_rows= must not overwrite rows=; v121 ok= is the REF numerator (U02/U03 ok=0 read done-unreviewed, pct null)
             # v121: REF done/total are REF.md ok/rows, never the job-row
             # count (U04-U12 read pct0 beside done1/1); job rows apart.
