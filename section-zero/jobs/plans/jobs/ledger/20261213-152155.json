@@ -1,0 +1,133 @@
+[
+ {
+  "job_id": "TLDR-1512-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1512-1213.md",
+   "jobs/ctx/12590.md",
+   "jobs/ctx/20261.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-1512-1213.md": [
+    0,
+    380
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "12493/12510/12590 claimable dl15:50/16:05/16:20; expired 11511/12073/12314/3277/3302 re-owned dl16:35-17:35 gate PASS",
+  "enqueued_at": 1797193104.0337172
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT78",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/20214.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "audit",
+  "status": "done",
+  "what": "expired pile 9 re-owned staggered gate PASS, L-605",
+  "enqueued_at": 1797193119.1297727
+ },
+ {
+  "job_id": "FIX-STAGEWRITER-PUTBACK",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/18813.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1513 reviews 18813/19066/19113 yes 19520/19880 yes-corrected, writer restart stale-code gate L-606, expired x5 re-owned",
+  "enqueued_at": 1797193173.818204
+ },
+ {
+  "job_id": "STD-B103-9-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/20040.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review STD-B103-9-1",
+  "enqueued_at": 1797193205.1127927
+ },
+ {
+  "job_id": "STD-B103-8-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/20080.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review STD-B103-8-1",
+  "enqueued_at": 1797193234.3302693
+ },
+ {
+  "job_id": "REV-CTX-1513",
+  "author": "ravi",
+  "files": [
+   "context/reports/REV-CTX-1513.md",
+   "jobs/ctx/11181.md",
+   "jobs/ctx/11201.md",
+   "jobs/ctx/12840.md",
+   "jobs/ctx/19840.md",
+   "jobs/ctx/20221.md",
+   "jobs/ctx/20261.md"
+  ],
+  "lines_added": 125,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "REV-CTX-1513.md": [
+    0,
+    1913
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 5 rows yes ok24/wrong1 (12840,11181,11201,19840,20261); collisions 18813/19880 REV-1513",
+  "enqueued_at": 1797193241.3254204
+ },
+ {
+  "job_id": "SWEEP-1521",
+  "author": "ravi",
+  "files": [
+   "context/completeness.py",
+   "context/units/unit-04/REF.md",
+   "context/units/unit-05/v5work/render/p16.proj.json"
+  ],
+  "lines_added": 27,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "REF.md": [
+    9031,
+    11568
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

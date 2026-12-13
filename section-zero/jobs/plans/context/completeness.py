@@ -793,6 +793,17 @@ def gaps_cli(beats, fix_fm=False):
         for g in gaps:
             ln = [i + 1 for i, l in enumerate(lines) if l.strip() == g.strip()]
             print('  %s %s' % (ln[0] if ln else '?', g.strip()[:160]))
+            # CTXREV-1513: gap line citing owner row status goes stale when the
+            # owner flips (B107.2-.4 said owner 12840 'claimed 14:21' after it
+            # flipped done-unreviewed 14:54 and audio went live) — refuse it.
+            m = re.search(r'owner row (\d+).*?\(status ([^,\)]+)', g)
+            if m:
+                rp = B + 'jobs/ctx/%s.md' % m.group(1)
+                real = frontmatter(open(rp).read()).get('status', '?') if os.path.exists(rp) else 'MISSING'
+                if real != m.group(2).strip():
+                    bad += 1
+                    print('  <-- STALE-OWNER row %s gap says status=%s, row fm status=%s'
+                          % (m.group(1), m.group(2).strip(), real))
     return 1 if bad else 0
 
 

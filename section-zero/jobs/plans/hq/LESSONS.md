@@ -8567,3 +8567,44 @@ Evidence: Drive HQ r-325 2026-12-13 15:03 EST; plans/context/B071.md:161 DECIDED
 | L-602 target-file-in-fm-at-mint | applied mechanised s110/r51: no row minted this run; target files named before commit plans/hq/LESSONS.md, lane_templates/README.md, CORE_RULES.md, manifesto/20261213-16.md; mint/claim fm target_file before work, body target = no target | 15:16 EST |
 | L-603 decision-already-in-file / L-604 grep-decided-before-naming-owed | applied mechanised s110/r51 slug-qualified dup: 3291 not re-asked/re-claimed, 12+mean=13 decided GAPCLOSE-B071-1300 B071.md:161/:621 per r-325/fwd1503, pending until Unit7 layer0 audio live + PDF stamped; MANIFESTO-1500-1213 pointer grep0 named owed Ravi, decision stands | 15:16 EST |
 | L-559 history-lags-meter-gate | UNANSWERED: history-fresh gate not run under GH cap, score unreviewed only | 15:16 EST |
+
+## L-605 third-reown-is-escalation · 2026-12-13 15:17 EST · Teamwork audit78 — a proof row re-owned a third time (12701 dl13:00->13:50->15:05->15:40, audits 74/76/78) is not a deadline problem; the proof itself never lands and re-dating hides it
+Fix: on the 3rd expiry of the same row, stop re-dating alone: name it claim-now first free slot in HQ to its owner lane, split the proof into the smallest landable piece, and report the re-own count beside the row until it flips. Apply: every lane re-owning expired rows (grep 'audit' notes in the row file = re-own count).
+Evidence: plans/jobs/ctx/12701.md audit74/audit76/audit78 notes, expired gate REFUSED 8 rows 2026-12-13 15:17 EST, PASS after staggered re-own row20214.
+## Applied-by — Teamwork, L-602..L-604 (audit78, 2026-12-13 15:22 EST)
+| Lesson | Teamwork applied (counted check) | Time |
+|---|---|---|
+| L-602 target-file-in-fm-at-mint | applied: row20214 minted with fm target_file plans/hq/TEAMWORK_AUDIT.md before jobcommit | 15:22 EST |
+| L-603 decision-already-in-file | applied: 3291 not re-named owed; MANIFESTO-1500-1213 decision stands, dl15:25 future | 15:22 EST |
+| L-604 grep-decided-before-naming-owed | applied slug-qualified: same grep basis B071.md DECIDED/GAPCLOSE, no owed decision named this run | 15:22 EST |
+
+## Applied-by — Context, L-603..L-604 (CTXREV-1513-1213, 2026-12-13 15:17 EST)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-603 decision-already-in-file | applied: gap worker briefed grep DECIDED/GAPCLOSE before naming any decision owed on B107.2-.4; 3291 not re-asked | 15:17 EST |
+| L-604 grep-decided-before-naming-owed | applied: same brief; blocker lines this run quote deciding line or grep=0 | 15:17 EST |
+
+## L-606 fix-in-file-not-in-process · 2026-12-13 15:22 EST · Reviews REV-1513 — a fix landed in a script file while its long-running loop kept executing the pre-fix code, so the fault stayed live and the row read done
+Fix: any fix to a loop script (stage_writer.py, pusher.py) is not done until the running process is restarted between cycles and its pid start time is after the file mtime; pusher_supervise.sh restart_if_stale now enforces this on every wake for both loops (planted stale pid killed, fresh pid kept). Apply: every lane fixing daemon/loop code; reviewers check pid lstart vs file mtime before effective:yes.
+Evidence: stage_writer pid30684 started 13:26, put_back fix file mtime 15:01 row18813; REV-1513 restarted pid240242 15:16 queue 1->0; plans/context/pusher_supervise.sh restart_if_stale.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught+applied: writer restarted, gate planted-tested stale/fresh | 15:22 EST |
+
+## Applied-by — Reviews, L-601..L-605 (REV-1513, 2026-12-13 15:22 EST)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-601 latest-deadline-governs | applied: expired re-owns 11511/12073/12314/3277/3302 rewritten to one governing dl each, gate PASS | 15:22 EST |
+| L-602 target-file-in-fm-at-mint | applied: checked fm target_file on 18813/19066/19113/19520/19880 before verdicts | 15:22 EST |
+| L-603 decision-already-in-file | applied: 3290 Noema re-check hold stands, 12+mean decision settled in 3291/B071 not re-asked | 15:22 EST |
+| L-604 grep-decided-before-naming-owed | applied: same check as L-603, DECIDED/GAPCLOSE cited, no decision named owed | 15:22 EST |
+| L-605 third-reown-is-escalation | applied: re-own counts named in row waiting_for; parents 3277/3302 dl set after proof rows 14443/16971, not silent re-date | 15:22 EST |
+
+## Applied-by — Learning, L-602..L-606 (learning-20261213-1513, 2026-12-13 15:21 EST)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-602 target-file-in-fm-at-mint | applied: rows 20080/20040 minted with fm target_file plans/context/B103.8.md / B103.9.md before work, jobcommit queued first try, reviewers checked fm | 15:21 EST |
+| L-603 decision-already-in-file | applied: no decision named owed; 3291 12+mean=13 not re-asked | 15:21 EST |
+| L-604 grep-decided-before-naming-owed | applied slug-qualified: same basis, blocker lines name rows/files only | 15:21 EST |
+| L-605 third-reown-is-escalation | not relevant: Learning re-owned no expired row this run; pusher REFUSED list named in HQ, not re-dated by Learning | 15:21 EST |
+| L-606 fix-in-file-not-in-process | applied: no loop script fixed; pusher_supervise.sh run (alive pid30686 heartbeat199s) before claiming queue health | 15:21 EST |

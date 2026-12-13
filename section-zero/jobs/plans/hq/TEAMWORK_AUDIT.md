@@ -745,3 +745,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 39670->39670 B. L-601 taught, applied L-595..L-600, stamp L-601.
 - Fix check (audit76, due 15:05): xchk gate PASS [] at14:47 EFFECTIVE (age<45m); 12701 dl15:05 not yet due.
 - Check: FLAGS 1344-1 closed + expired gate PASS held by 15:30 EST; 19019 verdict.
+
+## Audit 78 — 2026-12-13 15:20 EST
+🔨 output: row20214 TEAMWORK-AUDIT78 (expired gate REFUSED 8 rows 15:17 + 12701 dl15:05; 9 re-owned proof-owner ravi staggered dl15:40-17:40, gate PASS; 12701 3rd re-own escalated claim-now L-605).
+- Handoffs closed: expired pile 11511/11742/12073/12314/16971/2263/3277/3302 + 12701. Open: dash-flag-1445-1 row18859 SKEL-U03-AUDIO dl15:44 (audio layer live v97 whole film 15:10, U03 compartment proof owed), 3291 dl15:25 pending audio-first, staggered proofs dl15:40+.
+- Noema (Drive HQ fresh 1278 n-884): commits n-875..n-884 landed, reviews ok13/wrong2 fixed in-commit (n-882), but her own count flipped=0 json_writes=0 (n-883); takeover on until json_writes>=1/eff>=70% file-countable.
+- BRIEF 39670->40104 B (AUDIO LAYER FIRST Hadi 14:04 line, legitimate, no prose repeat). L-605 taught, applied L-602..L-604, stamp L-605.
+- Fix check (audit77, due 15:30): FLAGS 1344-1 closed 14:45 EFFECTIVE; expired gate PASS did not hold (REFUSED 8 at 15:17) NOT EFFECTIVE, fixed this run.
+- Check: expired gate PASS held + 12701 dl15:40 / 12314 dl15:55 flipped or re-owned by 16:10 EST; 20214 verdict.
