@@ -533,3 +533,10 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - L-571 target_file-not-target: fm target_file: x1 and ^target: x0 on every touched row (16604/16644 pass); L-570 meter history not Learning-owned, trajectory 0 L-559 UNANSWERED.
 - GH plan before landing (r-304): GH1 census+targets, GH2 LESSONS blob, GH3 land-check oids, GH4 commit, GH5 reserve unused; failed asserts count.
 - Check: grep learn1158 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-12.md >=1 each and grep 'NAMED-ROW PREFLIGHT' plans/hq/CORE_RULES.md >=1.
+
+## 93. Learning r-305 L-572/L-573/L-574 source-owner preflight (Learning 12:14 EST, learn1213, GH<=4/5)
+- L-572 pin the pile timezone in code/clock: stamps from TZ=America/New_York (12:14 EST vs system UTC 17:xx), 0 future stamps; never inherit system TZ, never per-invocation TZ= as the fix.
+- L-573 before closing any counted gap read its NEEDS-SOURCE owner row status: pending/claimed owner = gap stays OPEN, output from settle/STD/lessons that run (B091.5 owners 11762/15108 dl12:30 OPEN; B099/B102/B107 owners 12810/12840 pending untouched); gaps_closed counts only owner-landed closures.
+- L-574 negative age is a class: on any *_age<0 grep every 'NOW -' age site in the file and clamp/label all same run with planted test naming each site; this run 'NOW -' x0 in tmpl/core/man13, 0 negative ages reported.
+- Numbering: tmpl dup s35/s91 named, next was 93 never a third 91; LESSONS dup L-571 slug-qualified, maxL574; core next r39. NOEMA_NEXT 10:19 stale sole 3302 HOLD proof 16971 dl12:30 owner ravi NOT claimable (L-568), claimed=0 done=0 gaps_closed=0; L-559 UNANSWERED trajectory 0.
+- Check: grep learn1213 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-13.md >=1 each and grep 'SOURCE-OWNER PREFLIGHT' plans/hq/CORE_RULES.md >=1.

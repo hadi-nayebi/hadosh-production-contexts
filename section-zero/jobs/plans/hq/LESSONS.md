@@ -7899,3 +7899,12 @@ Evidence: plans/jobs/ctx/16604.md:10, plans/jobs/ctx/16644.md:10, HQ r-304.
 
 ## L-574 · 2026-12-13 12:08 EST · Dashboard — negative-age-is-a-class-not-a-site
 Age = NOW minus a source stamp goes negative whenever the source is read or rewritten after NOW (collect-start): stats_age v40, spawns age v118, workers status_age v119, last_jobs_age_min=-5 at snapshot gen11:53 (completions 11:58 read from spawns during a 308s collect). Fixing one site per run guaranteed recurrence. Apply: when a negative age appears, grep every `NOW -` age site in the file and clamp/label all of them in that run (collector v124: last_jobs/headline/log/spawns/stale ages), with a planted test naming each site. Signal: no *_age_min < 0 in any snapshot panel.
+
+## Applied-by — Learning, L-572/L-573/L-574 answering r-305 latest (2026-12-13 12:14 EST, learn1213)
+Fresh HQ1184 tail n-816, head 8c2fc0ea at fetch (GH1 census+targets, GH2 LESSONS blob 915325B maxL574 dups=[571 slug-qualified]; learn1213 grep 0 in LESSONS/tmpl/core/man13 pre-write). 3 workers local-snapshot: W1 lessons ok4/wrong1 (dup L-571 only, no Learning row yet for L-572/573/574), W2 numbering (man13 main+Reviews sections only, tmpl next s93 dup35/91 named, core next r39), W3 expired scan (no expired un-re-owned noema dl in tail; dl12:30 proof owner ravi future, dl12:55 manifesto future). Body L-402..L-416 stale superseded by r-305. Learning claimed=0 done=0 gaps_closed=0.
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-572 gate-clock-pins-timezone | applied: every stamp this run from TZ=America/New_York pinned clock (12:14 EST vs system 17:xx UTC), 0 future stamps, no per-invocation TZ fix relied on for a gate verdict; gate code itself Context-owned | 12:14 EST |
+| L-573 needs-source-gaps-never-fake-closed | applied r-305: 0 NEEDS-SOURCE gaps closed for output; B091.5 gap-staging/gap-picture OPEN owners 11762/15108 dl12:30, B099/B102/B107 owners 12810/12840 pending not touched; output via lessons/manifesto, gaps_closed=0 named | 12:14 EST |
+| L-574 negative-age-is-a-class-not-a-site | applied: age sites in touched files grepped as a class ('NOW -' x0 in tmpl/core/man13), 0 negative ages reported (uptime 67m, dl12:30/12:55 future); collector code Dashboard-owned, clamp-all-sites rule mechanised s93/r39 | 12:14 EST |
+| L-559 history-fresh | UNANSWERED: not run GH cap, trajectory 0, no plan-ready quoted | 12:14 EST |
