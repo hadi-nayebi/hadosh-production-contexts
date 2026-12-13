@@ -1,18 +1,18 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-13 05:14 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-13 05:34 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
 | 0001 | B001 | W | done 11:54 CTX-W-B001 |
 | 0002 | B002 | W | done 11:54 CTX-W-B002 |
 | 0003 | B003 | W | done 11:54 CTX-W-B003 |
-| 0004 | B004 | W | pending (timed-out 13:48, no report, research only — retry needed) |
+| 0004 | B004 | W | done-partial 00:17 CTX-W-B004 |
 | 0005 | B005 | W | deferred 18:20 CTX-W-B005 |
 | 0006 | B006 | W | deferred 18:20 CTX-W-B006 |
-| 0007 | B007 | W | pending |
-| 0008 | B008 | W | pending |
+| 0007 | B007 | W | done-partial 00:16 CTX-W-B007 |
+| 0008 | B008 | W | done-partial 00:19 CTX-W-B008 |
 | 0009 | B009 | W | done 23:22 CTX-W-B009 |
-| 0010 | B010 | W | pending |
-| 0011 | B011 | W | pending |
+| 0010 | B010 | W | done-partial 00:20 CTX-W-B010 |
+| 0011 | B011 | W | done-partial 00:20 CTX-W-B011 |
 | 0012 | B012 | W | pending |
 | 0013 | B013 | W | pending |
 | 0014 | B014 | W | pending |
@@ -54,7 +54,7 @@
 | 0050 | B050 | W | done 12:05 CTX-W-B050 (md, no json write) |
 | 0051 | B051 | W | duplicate-done 18:41 CTX-W-B051 |
 | 0052 | B052 | W | pending 20:40 CTX-W-B052 |
-| 0053 | B053 | W | done-partial 23:55 CTX-W-B053 |
+| 0053 | B053 | W | done 00:17 CTX-W-B053 |
 | 0054 | B054 | W | done 23:28 CTX-W-B054 |
 | 0055 | B055 | W | done 06:56 CTX-W-B055 |
 | 0056 | B056 | W | done 07:01 CTX-W-B056 |
@@ -2196,9 +2196,9 @@
 | 2202 | B068-B070 | DOC | deferred 18:20 CTX-DOC-B068-B070 |
 | 2203 | B082-B105 | RES | done 23:41 CTX-RES-B082-B105 |
 | 2204 | B001-B107 | RES | deferred 18:20 CTX-RES-B001-B107 |
-| 2205 | B001-B035 | RES | done-partial 23:52 CTX-RES-B001-B035 |
-| 2206 | B045-B068 | RES | done-partial 23:55 CTX-RES-B045-B068 |
-| 2207 | B086-B107 | RES | done-partial 23:59 CTX-RES-B086-B107 |
+| 2205 | B001-B035 | RES | done 00:17 CTX-RES-B001-B035 |
+| 2206 | B045-B068 | RES | done 00:17 CTX-RES-B045-B068 |
+| 2207 | B086-B107 | RES | done 00:17 CTX-RES-B086-B107 |
 | 2208 | B001-B035 | RES | deferred 18:20 CTX-RES-B001-B035-R2208 |
 | 2209 | ALL | TOOLS | done 15:57 CTX-TOOLS-1557 |
 | 2210 | B036 | AUD | done 17:34 CTX-AUD-B036-PASTE |
@@ -2304,7 +2304,7 @@
 | 2310 | B015-B051 | RES | deferred 18:20 RES-2310 |
 | 2311 | B007-B035 | RES | deferred 18:20 RES-2311 |
 | 2312 | B078-B087 | RES | deferred 18:20 RES-2312 |
-| 2313 | B092-B107 | RES | done-partial 23:59 RES-2313 |
+| 2313 | B092-B107 | RES | done 00:17 RES-2313 |
 | 2314 | B045-B058 | RES | deferred 18:20 RES-2314 |
 | 2315 | B049-B077 | RES | deferred 18:20 RES-2315 |
 | 2316 | B068-B089 | RES | deferred 18:20 RES-2316 |
@@ -2390,11 +2390,11 @@
 | 2396 | B071 | REVIEW | done 18:42 REVIEW-CTX-AUD-B071-RW |
 | 2397 | B051,B052,B053,B054,B055 | REVIEW | done 18:43 REVIEW-CTX-CPT-B051-B055-RW |
 | 2398 | B049-B058 | CODE | needs-target 21:28 CTX-CODE-B049-058-VOID |
-| 2399 | B036-B049 | C | needs-target 21:28 CTX-CS-B036-049-EDIT |
+| 2399 | B036-B049 | C | pending 21:28 CTX-CS-B036-049-EDIT |
 | 2400 | B041 | C | pending 18:35 CTX-C-B041-TILT |
-| 2401 | B016-B020 | S | needs-target 21:28 CTX-SC-B016-020 |
+| 2401 | B016-B020 | S | pending 21:28 CTX-SC-B016-020 |
 | 2402 | B087-B094.10 | S | needs-target 21:28 CTX-S-B087-094J-MERGE |
-| 2403 | B036-B109 | AUD | needs-target 21:28 CTX-AUD-B036-SCORE |
+| 2403 | B036-B109 | AUD | pending 21:28 CTX-AUD-B036-SCORE |
 | 2404 | B041-B045 | STYLE | needs-target 21:28 CTX-STYLE-B041-045 |
 | 2405 | B105-B109 | S | needs-target 21:28 CTX-S-B105-109-END |
 | 2406 | ALL | DOC | pending 18:35 CTX-DOC-ALL-AGENTS |
@@ -3430,8 +3430,8 @@
 | 5030 | B083 | GAP | done 04:22 CTX-GAP-B083-text |
 | 5031 | B085 | GAP | done 03:27 CTX-GAP-B085-text |
 | 5032 | B088 | GAP | done 03:32 CTX-GAP-B088-space |
-| 5033 | B094a | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B094a-1 (space) waits on an OPEN gap in plans/context/B094a.md. Read the OPEN lines about space for B094a, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B094a-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B094a; rail_scan.py then resumes ATOM-B094a-1. |
-| 5034 | B095 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B095-1 (text) waits on an OPEN gap in plans/context/B095.md. Read the OPEN lines about text for B095, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (text): … — src: … — pass: CTX-GAP-B095-text` line in ## STATE, or a `NEEDS HADI (text): <one question>` line if it truly is the leading edge. Done when no OPEN line touches text for B095; rail_scan.py then resumes ATOM-B095-1. |
+| 5033 | B094.1 | GAP | done 00:32 CTX-GAP-B094a-space |
+| 5034 | B095 | GAP | done-partial 00:32 CTX-GAP-B095-text |
 | 5035 | B105 | GAP | done 03:32 CTX-GAP-B105-camera |
 | 5036 | B105 | GAP | done 03:42 CTX-GAP-B105-space |
 | 5037 | B109 | GAP | done 03:42 CTX-GAP-B109-space |
@@ -3552,7 +3552,7 @@
 | 5214 | B086 | TX | done 22:22 TX-B086 |
 | 5215 | B086a | TX | done 04:42 TX-B086a |
 | 5216 | B086b | TX | done 22:21 TX-B086b |
-| 5217 | B086.3 | TX | done-partial 00:13 TX-B086c |
+| 5217 | B086.3 | TX | done 00:23 TX-B086c |
 | 5218 | B086d | TX | done 22:22 TX-B086d |
 | 5219 | B086.5 | TX | pending 04:42 TX-B086e |
 | 5220 | B087 | TX | done 22:23 TX-B087 |
@@ -4363,7 +4363,7 @@
 | 6073 | B055 | CONVERGE | done 12:52 CONVERGE-0905 |
 | 6074 | b066-070 | STD-T | done 09:17 STD-T-b066-070-R |
 | 6075 | B086 | ATOM | done 23:54 ATOM-B086-LABEL-CAP |
-| 6076 | B066 | ATOM | done-partial 00:06 ATOM-B066-GAP-MAX |
+| 6076 | B066 | ATOM | done 00:17 ATOM-B066-GAP-MAX |
 | 6077 | B050 | CODE | pending 09:20 N-310-R-R |
 | 6078 | B012 | ATOM | pending 09:18 ATOM-B012-EASE-KIND |
 | 6079 |  | LEARN | done 09:19 LEARN-0918 bookkeeping for learning-20261212-0918: STD-T rows 6499+6074 done reviewed effective=yes, ATOM 6075/6076/6078, lessons L-218..L-222 applied stamp L-222, uptake 09:18 row, INDEX census fix. json_writes 0. |
@@ -4406,7 +4406,7 @@
 | 6116 | B054 | GAPCLOSE | done 10:02 TLDR-0412 |
 | 6117 | B095 | SKEL-FIX | done 05:13 SKEL-FIX-MUSIC-CUE-TAILJOIN-B095 |
 | 6118 | B029 | ATOM | done 05:38 ATOM-B029-DENSITY |
-| 6119 | B030 | ATOM | claimed 00:12 ATOM-B030-DENSITY |
+| 6119 | B030 | ATOM | done 00:23 ATOM-B030-DENSITY |
 | 6120 | B046 | ATOM | done 04:58 ATOM-B046-RETIRE-SKEL-CAP |
 | 6121 | B029-B030 | LEARN | done 04:19 LEARN-0419: std_compact verdict WATCH fix + alias map, STD.md canonical line, BREACHES.md regenerated (166), UPTAKE.md 04:18 row, LESSONS L-153 taught + L-146..152 applied, HQ learning-20261212-0419 + lesson-L-153. |
 | 6122 | B094e | SKEL-FIX | done 04:45 SKEL-FIX-B094E-B097A-SUBGAPS |
@@ -5668,17 +5668,17 @@
 | 10274 | B057-B065 | STD | done 23:52 LEARN-UNIT06-STANDARDS |
 | 10284 | B066-B068 | STD | done 23:52 LEARN-UNIT07-STANDARDS |
 | 10294 | ALL | CTXREV | done 23:50 CTXREV-2343 |
-| 10311 | B057-B065 | UPDF-CTX | done-partial 23:47 UPDF-CTX-U06-2343 |
-| 10328 | B035.1 | GAPCLOSE | done-partial 23:47 GAPCLOSE-POINT-2343 |
-| 10345 | ALL | REVIEW | done-partial 23:48 REVIEW-2343 |
+| 10311 | B057-B065 | UPDF-CTX | done 00:18 UPDF-CTX-U06-2343 |
+| 10328 | B035.1 | GAPCLOSE | done 00:18 GAPCLOSE-POINT-2343 |
+| 10345 | ALL | REVIEW | done 00:18 REVIEW-2343 |
 | 10360 | B039-B047 | FIX | pending 23:52 REV-FIX-2343 |
 | 10362 |  | FIX | done 2026-12-12 23:49 TEAMWORK-AUDIT47-2349 |
 | 10372 | B057 | TX | pending 23:53 TX-U06-LOCK |
-| 10373 | B087 | RES | done-partial 00:02 CTX-RES-B087-2207R |
-| 10374 | B088 | RES | done-partial 00:05 CTX-RES-B088-2207R |
-| 10375 | B089 | RES | done-partial 00:02 CTX-RES-B089-2207R |
-| 10376 | B092 | RES | done-partial 00:08 CTX-RES-B092-2207R |
-| 10377 | B093 | RES | done-partial 00:08 CTX-RES-B093-2207R |
+| 10373 | B087 | RES | done 00:20 CTX-RES-B087-2207R |
+| 10374 | B088 | RES | done 00:20 CTX-RES-B088-2207R |
+| 10375 | B089 | RES | done 00:20 CTX-RES-B089-2207R |
+| 10376 | B092 | RES | done 00:20 CTX-RES-B092-2207R |
+| 10377 | B093 | RES | done 00:20 CTX-RES-B093-2207R |
 | 10378 | B094 | RES | done-partial 00:08 CTX-RES-B094-2207R |
 | 10379 | B095 | RES | done-partial 00:10 CTX-RES-B095-2207R |
 | 10380 | B096 | RES | done-partial 00:11 CTX-RES-B096-2207R |
@@ -5688,10 +5688,18 @@
 | 10384 | B105 | RES | done-partial 00:12 CTX-RES-B105-2207R |
 | 10385 | B106 | RES | done-partial 00:14 CTX-RES-B106-2207R |
 | 10386 | B107 | RES | done-partial 00:14 CTX-RES-B107-2207R |
-| 10387 | B093-B107 | RES | claimed 00:13 RES-2313-R |
+| 10387 | B093-B107 | RES | done-partial 00:16 RES-2313-R |
 | 10397 | B059.1 | CONVERGE | done 00:11 CONVERGE-0005-1213 |
 | 10398 |  | FIX | pending 00:13 DASH-PLANREADY-DIVERGE-0013 |
-| 10407 | ALL | CTXREV | RUNNING 00:14 CTXREV-0013 |
-| 10424 | B057-B065 | UPDF-CTX | claimed 00:14 UPDF-CTX-0013 |
-| 10441 | ALL | CTXGAP | claimed 00:14 CTXGAP-0013 |
-| 10458 | ALL | REVIEW | claimed 00:14 CTXREVREV-0013 |
+| 10407 | ALL | CTXREV | done 00:14 CTXREV-0013 |
+| 10424 | B057-B065 | UPDF-CTX | done 00:20 UPDF-CTX-0013 |
+| 10441 | ALL | CTXGAP | done 00:17 CTXGAP-0013 |
+| 10458 | ALL | REVIEW | done 00:17 CTXREVREV-0013 |
+| 10468 | B086 | STD | done 00:16 LEARN-VERIFY-6075 |
+| 10478 | B066 | STD | done 00:17 LEARN-VERIFY-6076 |
+| 10488 | B002-B035 | RES | pending 00:17 CTX-RES-B001-B035-R |
+| 10498 | B049-B073 | RES | pending 00:17 CTX-RES-B045-B068-R |
+| 10499 |  | FIX | done 2026-12-13 00:20 TEAMWORK-AUDIT48-0020 |
+| 10509 | B066 | STD | done 00:21 LEARN-0022 Learning run bookkeeping commit: reviews on 10468/10478, lessons L-410..L-415 applied + L-416 taught, UPTAKE row, HQ report learning-20261213-0022, Noema order r-218. Film-facing rows are 10468/10478, not this row. |
+| 10510 |  | FIX | done-partial 00:23 DASH-FUTURE-GATE-0016 |
+| 10511 | B008 | TLDR | done-partial 7 EST TLDR-0021 |

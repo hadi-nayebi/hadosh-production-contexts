@@ -1,0 +1,87 @@
+{
+ "unit": "unit-04",
+ "version": "v3",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Frames from our own player",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "groundtruth/v1: 24 staging renders 250.9-316.0 s (capture2 --only, work/u04-staging, fragments blob-exact to muse/sz-next 92fbad7), INDEX.csv time/beat/JSON path; every panel frame inside its spoken window"
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "balloons code-lettered from TRANSCRIPT_LOCKED.md (Hadi 21:03): 13 beats + hinge-in, 18 panels, max 2 balloons, Unit 1 lettering; locked text lettered on the 3 audio-owed panels"
+  },
+  {
+   "id": "fresh_check",
+   "label": "Panels vs frames: 0 content, 0 look issues",
+   "weight": 14,
+   "done": 0.0,
+   "evidence": "PENDING fresh check v6 of the 8 NEW VISUAL panels + clearance"
+  },
+  {
+   "id": "description",
+   "label": "Every line: real spoken time + what moves",
+   "weight": 15,
+   "done": 0.95,
+   "evidence": "desc_v1.json: 18 panels, moves 18/18 from our frames (existing motion incl. skeleton cards named), ASR word times 18/18 (faster-whisper small.en on the staging mix, groundtruth/words.json), keepouts 18/18, one PROPOSED motion idea per beat (13/13) sourced and labelled; left: old audio on 3 lines means 3 spans will move when row 9551 lands"
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 0.8,
+   "evidence": "screen clock = staging scene JSON beat windows + ASR words on the rendered mix; panel frames from the same clock; left: no CLOCK_TABLE.md row-by-row JSON vs screen diff yet (final_script.json times are NOT the screen clock: noted)"
+  },
+  {
+   "id": "comic",
+   "label": "Comic-style restyle tested + applied",
+   "weight": 15,
+   "done": 0.95,
+   "evidence": "12 panels restyled from their own frame (prompts in PROMPTS.md before each call, rejected calls logged) + grade_v1_u04.py colour pass + fix_v2.py exact-content patches from our frames (P4, P5, P7, P8, P9, P14-P17, from fresh_check_v1/v2 findings); reuse panels documented; fresh_check_v3/v4/v5: 18/18 CONFIRMED; left: long arrows on P7-P9 slightly greener than the frame (look note, not counted); v3: 8 NEW VISUAL panels (N11-N18) generated with prompts recorded first, 2 rejected+redone (N15 scale, N16 comma fixed by code)"
+  },
+  {
+   "id": "visuals",
+   "label": "Every panel an actual visual, each image once",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "visual_gate.py (planted test passes: black card, empty void, proposal-only and duplicate all refused): 18/18 panels have a visual, 0 duplicate images; P11-P18 are NEW VISUAL panels (not yet in film) created in the established comic look from P10/P14 + toy boats P2-P6 (PROMPTS.md v3); one layout (2x2), collage pages removed"
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "Noema cross-check of this PDF still open"
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "Hadi 21:03 EST: TRANSCRIPT_LOCKED.md"
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Hadi's last 1%"
+  }
+ ],
+ "eta_final_est": "v2 after Hadi's visual stamp/feedback (est., not a commitment)",
+ "cover_note": "Transcript LOCKED 21:03 \u00b7 frames = our staging player \u00b7 P11-P18 NEW VISUALS (film still lacks them) \u00b7 80% gate = actual visuals",
+ "left": [
+  "Hadi: stamp the visual layer or give feedback (80% checkpoint, actual-visuals rule 00:23)",
+  "Audio: locked takes for B036 s2, B038 s2-3, B044 (row 9551 TX-U04-LOCK), then re-time P2/P6/P13 from the new takes",
+  "Film must catch up with the NEW VISUAL panels P11-P18 (B043 picture, B044 home cues, B045-B047 moves, B048 push into the point): staging build rows",
+  "Noema cross-check of this PDF",
+  "CLOCK_TABLE.md: JSON vs screen time per beat",
+  "B044 placeholder wav in the measurement copy differs from staging sha (mix unproven for that line)",
+  "Hadi's last 1%"
+ ]
+}

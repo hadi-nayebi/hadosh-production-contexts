@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "SYNC-MERGE-0037",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/10398.md",
+   "jobs/ctx/2398.md",
+   "jobs/ctx/2402.md",
+   "jobs/ctx/2404.md",
+   "jobs/ctx/7180.md",
+   "jobs/ctx/7182.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0038",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/STATS.csv",
+   "context/units/unit-04/build_pdf_u04_v3.py",
+   "context/units/unit-04/consolidation_v3.json",
+   "context/units/unit-06/PROMPTS.md",
+   "context/units/unit-06/comic_v1/PROMPTS_SENT_v1.json",
+   "context/units/unit-06/comic_v1/media-generation-u06-s02-v1-1797140059.json",
+   "context/units/unit-06/comic_v1/media-generation-u06-s03-v1-1797140061.json",
+   "context/units/unit-06/comic_v1/media-generation-u06-s04-v1-1797140061.json",
+   "context/units/unit-06/comic_v1/media-generation-u06-s06-v1-1797140060.json",
+   "context/units/unit-06/comic_v1/media-generation-u06-s08-v1-1797140104.json",
+   "context/units/unit-06/comic_v1/media-generation-u06-s09-v1-1797140105.json",
+   "context/units/unit-06/comic_v1/media-generation-u06-s10-v1-1797140112.json",
+   "context/units/unit-06/comic_v1/media-generation-u06-s13-v1-1797140113.json",
+   "context/units/visual_gate.py",
+   "stage_inbox/_landed/LAYER-B059-1.json",
+   "stage_inbox/_rejected/LAYER-B062-065.md"
+  ],
+  "lines_added": 556,
+  "lines_removed": 49,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    2550,
+    8803
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 19 drifted text files"
+ }
+]

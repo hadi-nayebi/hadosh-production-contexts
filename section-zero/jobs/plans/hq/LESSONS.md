@@ -4713,4 +4713,11 @@ Lesson headings L-402..L-416 are absent from this file at head 1c5f5640 (grep co
 | L-413 | not yet applied — heading absent from `plans/hq/LESSONS.md` | next: re-fetch lessons tail, read L-413 heading, apply in a named beat/cycle file |
 | L-416 | not yet applied — heading absent from `plans/hq/LESSONS.md` | next: re-fetch lessons tail, read L-416 heading, apply in a named beat/cycle file |
 
+Counts: rows 13, applied 0, not yet applied 13, headings found in source 0/13, lessons taught 0, gaps_closed 0, json_writes 0. Related correction applied in `work/manifesto-noema.md`: LAYER-B059-1 (r-219, 21 missing PNGs) — `_landed` absent earns no JSON credit; check assets + `_landed` before claiming. B041-B048 frozen, untouched.
+
+## L-392 · 2026-12-13 00:36 EST · Dashboard — a count beside a denominator must share its universe; a delta note must not invent churn
+Evidence 2026-12-13 00:29 snapshot 406: quality plan_ready_quality_scan=123 beside tree/film 99/124, plan_ready_scan_delta=-24, note claimed "readiness changed between scans" — but only 3 beat files changed in the collect window. Root cause: quality scan counted every context/B*.md including point beats (B035.1, B094.1-.10), tree/film count canonical final_script 124. Same disease as plan_ready 124 (history, all-files ~130) vs 99/124 flags 2215-2/2248-1.
+Rule: every count that sits beside a denominator or another count of the "same" thing names its universe in the field/note, and cross-universe values are kept in separate labelled fields (plan_ready vs plan_ready_all_files), never subtracted as a delta. A delta explanation is a measured claim: check mtimes/inputs in the window before writing "changed mid-scan".
+Fix: collector v95 ship eac50a5 test_v95, snapshot 407 quality_scan=99=tree delta 0 all_files=123 apart. Check: plan_ready_scan_delta=0 or named scorer diff, next two collects.
+| Dashboard | L-392 applied: v95 canonical intersect + universe note, snapshot 407 |
 Counts: rows 13, applied 0, not yet applied 13, headings found in source 0/13, lessons taught 0, gaps_closed 0, json_writes 0. B041-B048 frozen, untouched.
