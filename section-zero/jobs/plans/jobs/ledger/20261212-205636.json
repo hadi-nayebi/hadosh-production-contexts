@@ -1,0 +1,191 @@
+[
+ {
+  "job_id": "LEARN-UNBLOCK-6136",
+  "author": "ravi",
+  "files": [
+   "context/reports/9491.md",
+   "context/reports/9492.md",
+   "hq/HQ.json",
+   "jobs/ctx/9491.md",
+   "jobs/ctx/9492.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 138,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "9491.md": [
+    0,
+    4953
+   ],
+   "9492.md": [
+    0,
+    2835
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "unblocked pending +0.70s time_insert spec review yes L-372 uptake HQ",
+  "enqueued_at": 1797126825.4342635
+ },
+ {
+  "job_id": "CTXREV-2054-1212",
+  "author": "ravi",
+  "files": [
+   "context/B017.md",
+   "context/B025.md",
+   "context/B027.md",
+   "context/B028.md",
+   "context/CTX_RUN.md",
+   "context/reports/LAYER-B102-1.md",
+   "context/reports/REVIEW-LAYER-B102-1.md",
+   "context/reports/REVIEW-REVIEW-1914.md",
+   "context/reports/REVIEW-REVIEW-CTX-1944.md",
+   "context/reports/REVIEW-TLDR-2005.md",
+   "context/reports/REVIEW-UPDF-CTX-U02CLOCK-1944.md",
+   "jobs/ctx/3589.md",
+   "jobs/ctx/8870.md",
+   "jobs/ctx/9166.md",
+   "jobs/ctx/9200.md",
+   "jobs/ctx/9231.md",
+   "jobs/ctx/9442.md",
+   "jobs/ctx/9459.md",
+   "jobs/ctx/9476.md",
+   "jobs/ctx/9521.md"
+  ],
+  "lines_added": 204,
+  "lines_removed": 35,
+  "beat_bytes": {
+   "B017.md": [
+    24016,
+    26688
+   ],
+   "B025.md": [
+    17358,
+    20762
+   ],
+   "B027.md": [
+    19987,
+    22915
+   ],
+   "B028.md": [
+    23057,
+    26221
+   ],
+   "CTX_RUN.md": [
+    9952,
+    10311
+   ],
+   "LAYER-B102-1.md": [
+    0,
+    2676
+   ],
+   "REVIEW-LAYER-B102-1.md": [
+    0,
+    912
+   ],
+   "REVIEW-REVIEW-1914.md": [
+    0,
+    591
+   ],
+   "REVIEW-REVIEW-CTX-1944.md": [
+    0,
+    617
+   ],
+   "REVIEW-TLDR-2005.md": [
+    0,
+    791
+   ],
+   "REVIEW-UPDF-CTX-U02CLOCK-1944.md": [
+    0,
+    754
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit3 desc exact 44/31 + 15 gaps B025/B027/B028 + 5 reviews yes + transcript_check suffix/LOCKED fix L-369",
+  "enqueued_at": 1797126974.343531
+ },
+ {
+  "job_id": "SYNC-MERGE-2056",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0052.md",
+   "jobs/ctx/3208.md",
+   "jobs/ctx/3511.md",
+   "jobs/ctx/3595.md",
+   "jobs/ctx/5893.md",
+   "jobs/ctx/6219.md",
+   "jobs/ctx/7178.md",
+   "jobs/ctx/7202.md",
+   "jobs/ctx/7203.md",
+   "jobs/ctx/7204.md",
+   "jobs/ctx/8774.md",
+   "jobs/ctx/9201.md",
+   "jobs/ctx/9202.md",
+   "jobs/ctx/9203.md",
+   "jobs/ctx/9204.md",
+   "jobs/ctx/9205.md",
+   "jobs/ctx/9206.md",
+   "jobs/ctx/9207.md",
+   "jobs/ctx/9208.md",
+   "jobs/ctx/9209.md",
+   "jobs/ctx/9210.md",
+   "jobs/ctx/9211.md",
+   "jobs/ctx/9252.md",
+   "jobs/ctx/9253.md",
+   "jobs/ctx/9254.md",
+   "jobs/ctx/9255.md",
+   "jobs/ctx/9256.md",
+   "jobs/ctx/9257.md",
+   "jobs/ctx/9258.md",
+   "jobs/ctx/9261.md",
+   "jobs/ctx/9298.md",
+   "jobs/ctx/9310.md",
+   "jobs/ctx/9311.md",
+   "jobs/ctx/9313.md",
+   "jobs/ctx/9314.md",
+   "jobs/ctx/9332.md",
+   "jobs/ctx/9411.md",
+   "jobs/ctx/9412.md",
+   "jobs/ctx/9413.md",
+   "jobs/ctx/9414.md",
+   "jobs/ctx/9415.md",
+   "jobs/ctx/9421.md",
+   "jobs/ctx/9422.md",
+   "jobs/ctx/9423.md",
+   "jobs/ctx/9424.md",
+   "jobs/ctx/9425.md",
+   "jobs/ctx/9426.md",
+   "jobs/ctx/9427.md",
+   "jobs/ctx/9428.md",
+   "jobs/ctx/9429.md",
+   "jobs/ctx/9430.md",
+   "jobs/ctx/9431.md"
+  ],
+  "lines_added": 124,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 52 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2056",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/STATS.csv"
+  ],
+  "lines_added": 296,
+  "lines_removed": 249,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
