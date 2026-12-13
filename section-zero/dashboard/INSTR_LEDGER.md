@@ -30,3 +30,5 @@
 | 2026-12-13 04:45 | New: locked-unit chip gate test_v107 (locked/approved never proposed/awaiting chip, planted by construction) + L-469 taught | no locked unit proposed chip next collect; test_v107 exit0 | 2026-12-13 05:45 EST |
 | 2026-12-13 06:03 | Verified 04:45 locked-chip gate: kept — test_v107 pattern, snapshot435 locked units no proposed chip, self_test PASS | test exit 0 next collect | 2026-12-13 07:03 EST |
 | 2026-12-13 06:03 | New: cache load-prune newest-per-path gate test_v109 (extra-mtime keys multiply per collector edit; seen-prune at flush too late) | jobrec keys <= paths*1.2 and collect <150s next 3 collects | 2026-12-13 07:03 EST |
+| 2026-12-13 06:55 | Verified 06:03 cache load-prune: kept — collect runtime 67-92s, recovered [] snapshot442, no timeout kill | collect <150s next 3 | 2026-12-13 07:55 EST |
+| 2026-12-13 06:55 | New: denominator gate test_v112 planted 186->190 + takeover-effective gate; cross-panel denominator mismatch now corrected+labelled, never shown | film beats_total == beats.total next 3 collects | 2026-12-13 07:55 EST |

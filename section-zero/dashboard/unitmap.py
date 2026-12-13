@@ -172,13 +172,17 @@ def build():
     # unit-18..21 are retired, so no container exists to slot into).
     for slot in layout.get('extra_slots', []):
         tdir = slot['transcript_dir']
-        newest = _newest_transcript(tdir)
+        # v115 (2026-12-13 06:58 all 14 locked): extra slot must read TRANSCRIPT_LOCKED
+        # first — Unit 14 stayed 'proposed' from TRANSCRIPT_v4 after Hadi locked it.
+        lockf = f'{CTX}/units/{tdir}/TRANSCRIPT_LOCKED.md'
+        lock = os.path.exists(lockf) and 'LOCK ON HOLD' not in open(lockf, encoding='utf-8', errors='replace').read(400)
+        newest = lockf if lock else _newest_transcript(tdir)
         ti = _transcript_ids(newest) if newest else []
         if not ti:
             continue
         n += 1
         ev = events.get(tdir, {})
-        state = 'approved' if ev.get('approved') else ('held' if ev.get('held') else 'proposed')
+        state = 'approved' if ev.get('approved') else ('locked' if lock else 'held' if ev.get('held') else 'proposed')
         chips = [state] + ([ev['pdf']] if ev.get('pdf') else [])
         bl = []
         for b in ti:
@@ -220,7 +224,9 @@ def build():
             b['versions'] = versions.get(b['id'], [])
             b['file'] = os.path.exists(f"{CTX}/{b['id']}.md")
         u.pop('_listed', None)
-    return {'units': units, 'beats': beats, 'beats_total': len(beats), 'folded': folded,
+    hinge_parts = [b['id'] + 's1' for u in units for b in u['beats'] if b.get('hinge')]
+    return {'units': units, 'beats': beats, 'beats_total': len(beats), 'hinge_parts': hinge_parts,
+            'transcript_lines_total': len(beats) + len(hinge_parts), 'folded': folded,
             'versions': versions, 'alias_files': alias_files, 'orphan_files': orphan,
             'units_total': len(units),
             'units_by_state': {s: sum(1 for u in units if u['state'] == s) for s in ('approved', 'locked', 'proposed', 'held', 'not discussed')},
@@ -244,6 +250,10 @@ def self_test(um=None, planted=False):
         um = copy.deepcopy(um)
         u0 = um['units'][0]  # planted stale version: source v9, title names v1 (works even when all units locked)
         u0['beat_source'] = 'units/unit-01/TRANSCRIPT_v9.md'; u0['title'] += ' transcript v1 proposed'
+        for u in um['units']:  # planted locked shown proposed (Unit 14 extra-slot v115 class)
+            lf = f"{CTX}/units/{u.get('transcript_dir')}/TRANSCRIPT_LOCKED.md"
+            if os.path.exists(lf) and 'LOCK ON HOLD' not in open(lf, encoding='utf-8', errors='replace').read(400):
+                u['state'] = 'proposed'; break
         for u in um['units']:  # planted on-hold shown locked (Unit 10 v7 class)
             lf = f"{CTX}/units/{u.get('transcript_dir')}/TRANSCRIPT_LOCKED.md"
             if os.path.exists(lf) and 'LOCK ON HOLD' in open(lf, encoding='utf-8', errors='replace').read(400):
@@ -266,6 +276,8 @@ def self_test(um=None, planted=False):
         if os.path.exists(lf) and 'LOCK ON HOLD' in open(lf, encoding='utf-8', errors='replace').read(400):
             if u['state'] == 'locked' or 'TRANSCRIPT_LOCKED' in (u.get('beat_source') or ''):
                 errs.append(f"lock on hold shown locked: {u['label']} state={u['state']} source={u.get('beat_source')}")
+        elif os.path.exists(lf) and u['state'] not in ('locked', 'approved'):
+            errs.append(f"locked transcript shown {u['state']}: {u['label']} source={u.get('beat_source')}")
     seen = set(ids)
     for u in um['units']:
         if not [b for b in u['beats'] if not b.get('hinge')]:

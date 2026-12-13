@@ -1,41 +1,26 @@
 {
  "note": "Display slots whose transcript dir or title differs from the json file; drop = old containers absorbed by a split (beats folded). Maintained by MAIN-CHAT SYNC.",
- "updated": "2026-12-13 06:48 EST",
+ "updated": "2026-12-13 07:07 EST",
  "slots": [
   {
    "json": "unit-11",
    "transcript_dir": "unit-11",
    "title": "Words add up: definitions, training, sentences, books, prompt (Unit 11, transcript v3 LOCKED 04:37)"
-  },
-  {
-   "json": "unit-16",
-   "transcript_dir": "unit-12",
-   "title": "Attention: bank, context, borrowing unequal amounts (Unit 12, transcript v6 proposed)"
-  },
-  {
-   "json": "unit-17",
-   "transcript_dir": "unit-13",
-   "title": "Prediction: blank, guess, sphere neighbourhood, bias, loop, knobs calibrated (Unit 13, transcript LOCKED 06:27)"
   }
  ],
  "drop": [
   {
-   "json": "unit-13",
-   "why": "old burst container; beats renumbered into Unit 10 v12 locked 04:25"
-  },
-  {
-   "json": "unit-14",
-   "why": "old reverse-highway container; beats renumbered into Unit 10 v12 locked 04:25"
-  },
-  {
    "json": "unit-15",
    "why": "old sentences/book container absorbed into Unit 11 v3 (B095-B098.3); B099/B102 not in locked/proposed transcript, folded"
+  },
+  {
+   "json": "unit-16",
+   "why": "old bank container; Unit 12 now units/unit-12/unit-12.json LOCKED 06:58 (07:04), B101.0a->B101.1 renumber row12780 closed"
+  },
+  {
+   "json": "unit-17",
+   "why": "old attention/prediction container; Unit 13 now units/unit-13/unit-13.json LOCKED 06:27"
   }
  ],
- "extra_slots": [
-  {
-   "transcript_dir": "unit-14",
-   "title": "The answer + invitation: birth of transformers, Chapter One (Unit 14, transcript v4 proposed, Hadi: good)"
-  }
- ]
+ "extra_slots": []
 }
