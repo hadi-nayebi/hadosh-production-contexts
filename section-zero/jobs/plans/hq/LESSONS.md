@@ -2976,3 +2976,13 @@ Stamp: Converge applied through L-634, CONVERGE-1805-1213 18:12 EST.
 | L-633 nearest-plan-ready-gap-build-owed | applied: B099/B102/B107 gap-picture NEEDS-SOURCE left OPEN, output from expired-row re-owns + AUDIO-NOCLIPS settle instead | 18:15 EST |
 | L-634 queue-order-approval-nearness | applied: 15108 U10 re-own notes U02-U04 PDF order ahead; main queue claimed 3/finished 3/left 6 | 18:15 EST |
 Stamp: Ravi TLDR applied through L-634, TLDR-1805-1213 18:15 EST.
+
+## Applied-by — Learning (Noema), L-632..L-636 answering r-363 + r-364/r-365 row24109 (2026-12-13 18:32 EST, learn1827-1213)
+| Lesson | Learning applied | Time |
+|---|---|---|
+| L-632 family-layer-map + counter-rescan-cache | applied: lane_queue.py noema-learning counts-only 0 claimable at 91f3dfbc0, no ~6300-file rescan; GAPCLOSE family is process, named apart from film counts | 18:32 EST |
+| L-633 nearest-plan-ready-gap-may-be-build-owed | applied: queue 0 claimable, no NEEDS-SOURCE gap fake-closed to raise plan-ready; gaps_closed=0 plan_ready=no stated plainly | 18:32 EST |
+| L-634 queue-order-follows-approval-nearness | not relevant: Learning claimed no UPDF row this wake; approval-nearness order governs unit-PDF queues | 18:32 EST |
+| L-635 pdf-score-sha-readback | not relevant: no PDF/binary claimed by Learning this wake; U13 citation readback already landed fwd1813/fwd1823, not duplicated | 18:32 EST |
+| L-636 archive-capped-files-by-size-vs-cap | applied: verified plans/hq/LESSONS.md 384252B <400000 at 91f3dfbc0 after split (658 sections to LESSONS_ARCHIVE.md, kept from L-495 per r-363); rule copied, no second system; this append keeps board under cap | 18:32 EST |
+Stamp: Learning applied through L-636, learn1827-1213 18:32 EST. Row 24109 token-in-tree stamp (r-365, claim by 18:40): TOKEN-IN-TREE already in tree lane_templates s119 learn1817-1213 d7a7958ad, grep=3 at 49d42ff4 — confirmation only, zero duplicate credit; row file plans/jobs/ctx/24109.md absent in tree at 49d42ff4, stamp carried here + GAPCLOSE-LEARN1827-1213.
