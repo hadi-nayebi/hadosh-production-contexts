@@ -1,5 +1,5 @@
 {
- "refreshed": "2026-12-12 19:36 EST",
+ "refreshed": "2026-12-12 20:07 EST",
  "branches": [
   "archer-stage3d",
   "archer-video-study",
@@ -180,6 +180,72 @@
  },
  "recent_jobs": [
   {
+   "sha": "d3e54df",
+   "date": "2026-12-13T01:07:16Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 20:07:15: 2 jobs (+79 -12 lines, 6 files)"
+  },
+  {
+   "sha": "19ae824",
+   "date": "2026-12-13T01:04:20Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 20:04:18: 3 jobs (+153 -11 lines, 9 files)"
+  },
+  {
+   "sha": "d08c21b",
+   "date": "2026-12-13T01:01:30Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 20:01:28: 2 jobs (+155 -103 lines, 31 files)"
+  },
+  {
+   "sha": "8b4eae2",
+   "date": "2026-12-13T00:58:14Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 19:58:12: 4 jobs (+78 -20 lines, 5 files)"
+  },
+  {
+   "sha": "e8a4977",
+   "date": "2026-12-13T00:55:16Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 19:55:14: 4 jobs (+161 -14 lines, 14 files)"
+  },
+  {
+   "sha": "93c394a",
+   "date": "2026-12-13T00:52:37Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 19:52:35: 4 jobs (+129 -92 lines, 11 files)"
+  },
+  {
+   "sha": "ed6d9be",
+   "date": "2026-12-13T00:49:34Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 19:49:31: 10 jobs (+579 -33 lines, 32 files)"
+  },
+  {
+   "sha": "02c75cb",
+   "date": "2026-12-13T00:46:24Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 19:46:22: 5 jobs (+137 -34 lines, 23 files)"
+  },
+  {
+   "sha": "e1f3ba8",
+   "date": "2026-12-13T00:43:16Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 19:43:14: 4 jobs (+156 -74 lines, 11 files)"
+  },
+  {
+   "sha": "1b71604",
+   "date": "2026-12-13T00:40:17Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 19:40:16: 1 jobs (+81 -81 lines, 3 files)"
+  },
+  {
+   "sha": "88fd760",
+   "date": "2026-12-13T00:37:32Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 19:37:30: 4 jobs (+331 -113 lines, 16 files)"
+  },
+  {
    "sha": "d499a8b",
    "date": "2026-12-13T00:34:27Z",
    "who": "Muse (Ravi)",
@@ -232,72 +298,6 @@
    "date": "2026-12-13T00:11:53Z",
    "who": "Muse (Ravi)",
    "msg": "batch 19:11:38: 4 jobs (+521 -249 lines, 36 files)"
-  },
-  {
-   "sha": "6941cc6",
-   "date": "2026-12-12T23:57:11Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 18:57:08: 8 jobs (+197 -31 lines, 21 files)"
-  },
-  {
-   "sha": "8e109e7",
-   "date": "2026-12-12T23:53:48Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 18:53:46: 9 jobs (+137 -64 lines, 20 files)"
-  },
-  {
-   "sha": "1e79fb3",
-   "date": "2026-12-12T23:51:10Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 18:51:08: 7 jobs (+510 -56 lines, 31 files)"
-  },
-  {
-   "sha": "dea1f5c",
-   "date": "2026-12-12T23:48:05Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 18:48:03: 3 jobs (+61 -17 lines, 8 files)"
-  },
-  {
-   "sha": "3f7a840",
-   "date": "2026-12-12T23:45:36Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 18:45:33: 5 jobs (+121 -45 lines, 15 files)"
-  },
-  {
-   "sha": "659c08f",
-   "date": "2026-12-12T23:41:58Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 18:41:56: 2 jobs (+33 -0 lines, 3 files)"
-  },
-  {
-   "sha": "b8ded87",
-   "date": "2026-12-12T23:40:03Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 18:39:59: 3 jobs (+799 -157 lines, 51 files)"
-  },
-  {
-   "sha": "af67cfc",
-   "date": "2026-12-12T23:35:38Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 18:35:36: 7 jobs (+281 -104 lines, 18 files)"
-  },
-  {
-   "sha": "ac4fd56",
-   "date": "2026-12-12T23:32:36Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 18:32:35: 3 jobs (+389 -124 lines, 53 files)"
-  },
-  {
-   "sha": "5a77a84",
-   "date": "2026-12-12T23:29:48Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 18:29:45: 7 jobs (+312 -78 lines, 26 files)"
-  },
-  {
-   "sha": "6576ada",
-   "date": "2026-12-12T23:26:51Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 18:26:48: 9 jobs (+125 -55 lines, 14 files)"
   }
  ],
  "merge": {
@@ -453,5 +453,5 @@
   "wordanim/eo-trailer-v2": "d53f790b5edb25d3ed157dfa03221c7b322a8b4d",
   "wordanim/intro-v3": "b6d8eb34f6a77f0aeaf9dac368192517fbe29861"
  },
- "calls": 4
+ "calls": 2
 }

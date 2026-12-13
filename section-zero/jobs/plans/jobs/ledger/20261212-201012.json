@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "TLDR-2005",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "lessons L-358..360 applied, NOEMA_NEXT regen",
+  "enqueued_at": 1797124070.601232
+ },
+ {
+  "job_id": "CONVERGE-2005-1212",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B072.md",
+   "context/B080.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/9251.md"
+  ],
+  "lines_added": 75,
+  "lines_removed": 56,
+  "beat_bytes": {
+   "B072.md": [
+    141953,
+    142635
+   ],
+   "B080.md": [
+    138891,
+    140030
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "resolve B072 gap_boat_ray_entry + B080 gap.asset_palette duplicates counted once, fix r6593 cite, lessons L-353..L-360, hub regen",
+  "enqueued_at": 1797124101.8018615
+ },
+ {
+  "job_id": "SWEEP-2010",
+  "author": "ravi",
+  "files": [
+   "context/hub_cache.json",
+   "hq/HQ.json"
+  ],
+  "lines_added": 75,
+  "lines_removed": 74,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

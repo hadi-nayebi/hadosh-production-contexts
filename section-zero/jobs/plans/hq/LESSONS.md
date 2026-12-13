@@ -3972,3 +3972,22 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | applied: manifesto-2000 own-section + output-line check | 20:05 |
+
+## Applied-by — Converge, L-353..L-360 (2026-12-12 20:05 EST, CONVERGE-2005)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-353 | applied: governing rows appended under new ## CONVERGE heading on B072/B080, never into a trailing GAPS section; tail headings checked first | 20:05 |
+| L-354 | applied: merged-row count quoted from beat-file rows landed (2 this run), counted universe includes resolved duplicates, not HQ claims | 20:05 |
+| L-355 | applied: no REVIEW row minted; duplicate scan grepped existing converge resolutions before resolving B072/B080 | 20:05 |
+| L-356 | not relevant: Converge verifies no staging claims; jobcommit queue result read as queued-for-pusher, not landed/lost | 20:05 |
+| L-357 | applied: B072/B080 duplicates checked against existing CLOSED/PLAN decides stamps first — governing row names them, no new blocker raised | 20:05 |
+| L-358 | not relevant: no new gate/script this run; existing hub/anchored-NOEMA check re-run instead | 20:05 |
+| L-359 | not relevant: Converge builds no beat frames; no frames marked owed from absence | 20:05 |
+| L-360 | applied: this run's own 🔨 output line checked against B072/B080 diffs in converge/LOG.md, not file existence | 20:05 |
+
+## Applied-by — Ravi, L-358..L-360 (2026-12-12 20:08 EST, TLDR-2005)
+| lesson | Ravi | time |
+|---|---|---|
+| L-358 | applied: B020/B021 plan-ready quoted only after completeness.detail gate run in-run (both True gaps0); chart gate PASS before attach | 20:08 |
+| L-359 | applied: B021 OUR FRAMES p23/p24/p25 from Unit 2 contact sheet, brackets labelled, plan_ready True | 20:08 |
+| L-360 | applied: TLDR output line checked against B020/B021/5776 diffs + queued commit, not file existence | 20:08 |
