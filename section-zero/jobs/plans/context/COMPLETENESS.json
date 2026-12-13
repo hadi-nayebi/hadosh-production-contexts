@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13 00:48 EST",
+ "generated": "2026-12-13 00:58 EST",
  "beats": 130,
  "overall": 92.2,
  "schema": "v2-11rows",
@@ -16,7 +16,7 @@
   "assets",
   "handoff"
  ],
- "plan_ready": 121,
+ "plan_ready": 122,
  "all_rows_met": 90,
  "req_overall": {
   "clock": 94.2,
@@ -93,8 +93,8 @@
   "assets",
   "clock"
  ],
- "gaps_open": 8,
- "checked_rows": 3753,
+ "gaps_open": 6,
+ "checked_rows": 3763,
  "units": [
   {
    "name": "Opening and the task",
@@ -106,7 +106,7 @@
    "live_beats": 8,
    "status": "live",
    "gaps_open": 0,
-   "checked": 178,
+   "checked": 184,
    "collections": [
     "b001-005",
     "b006-010"
@@ -254,8 +254,8 @@
    "score": 90.0,
    "live_beats": 0,
    "status": "not built",
-   "gaps_open": 7,
-   "checked": 283,
+   "gaps_open": 6,
+   "checked": 287,
    "collections": [
     "b056-060",
     "b061-065"
@@ -425,7 +425,7 @@
    "score": 100.0,
    "live_beats": 0,
    "status": "not built",
-   "gaps_open": 1,
+   "gaps_open": 0,
    "checked": 380,
    "collections": [
     "b086-090",
@@ -1080,7 +1080,7 @@
    "ceremony_missing": [
     "handoff"
    ],
-   "checked": 19,
+   "checked": 25,
    "clock_note": "CLOCK.md measured row",
    "live": true,
    "built": true
@@ -2928,7 +2928,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 4,
+   "gaps_open": 3,
    "plan_ready": false,
    "needed_missing": [
     "clock",
@@ -2941,7 +2941,7 @@
     "assets",
     "handoff"
    ],
-   "needed_gaps": 4,
+   "needed_gaps": 3,
    "ceremony_missing": [],
    "checked": 4,
    "clock_note": "no measured row in CLOCK.md",
@@ -3059,7 +3059,7 @@
    "needed_missing": [],
    "needed_gaps": 1,
    "ceremony_missing": [],
-   "checked": 21,
+   "checked": 23,
    "clock_note": "CLOCK.md measured row",
    "live": false,
    "built": false
@@ -3117,7 +3117,7 @@
    "needed_missing": [],
    "needed_gaps": 2,
    "ceremony_missing": [],
-   "checked": 31,
+   "checked": 33,
    "clock_note": "CLOCK.md measured row",
    "live": false,
    "built": false
@@ -4185,10 +4185,10 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 1,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [],
    "checked": 39,
    "clock_note": "CLOCK.md measured row",

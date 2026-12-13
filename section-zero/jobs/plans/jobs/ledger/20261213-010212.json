@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "SYNC-MERGE-0102",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0052.md",
+   "jobs/ctx/10378.md",
+   "jobs/ctx/10379.md",
+   "jobs/ctx/10380.md",
+   "jobs/ctx/10381.md",
+   "jobs/ctx/10382.md",
+   "jobs/ctx/10514.md",
+   "jobs/ctx/10515.md",
+   "jobs/ctx/10527.md",
+   "jobs/ctx/10582.md",
+   "jobs/ctx/10599.md",
+   "jobs/ctx/10616.md",
+   "jobs/ctx/1823.md",
+   "jobs/ctx/2401.md",
+   "jobs/ctx/3254.md",
+   "jobs/ctx/3624.md",
+   "jobs/ctx/5034.md",
+   "jobs/ctx/5219.md",
+   "jobs/ctx/6046.md",
+   "jobs/ctx/6078.md",
+   "jobs/ctx/6085.md",
+   "jobs/ctx/6119.md",
+   "jobs/ctx/6136.md",
+   "jobs/ctx/7948.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 24,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 24 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0102",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 17,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
