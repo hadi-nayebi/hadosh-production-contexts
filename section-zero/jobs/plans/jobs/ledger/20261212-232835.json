@@ -1,0 +1,42 @@
+[
+ {
+  "job_id": "CTXREV-2313",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10113.md",
+   "jobs/ctx/10123.md",
+   "jobs/ctx/10133.md",
+   "jobs/ctx/10143.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "unit desc alias fix, B016/B050, reviews x5, L-404",
+  "enqueued_at": 1797135769.5973027
+ },
+ {
+  "job_id": "SWEEP-2328",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-04/fresh_check_v3.md",
+   "context/units/unit-05/comic_v1/media-generation-u05-p19-v2l-1797135988.json"
+  ],
+  "lines_added": 3174,
+  "lines_removed": 3052,
+  "beat_bytes": {
+   "fresh_check_v3.md": [
+    0,
+    7497
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
