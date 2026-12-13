@@ -7611,3 +7611,13 @@ Evidence: B097.1.md fm yes/0 vs :171; completeness.detail 10:47; rows 1975/16070
 |---|---|---|
 | L-558 ref-superseded-version | applied: REF stage cites REF.md line1 version as-is, superseded copies never counted live (v122 L-557 class) | 10:49 EST |
 | L-559 history-lags-meter-gate | applied: flag 1042-1 closed on appended 10:13/10:46 points, context_age_min 2.4; stale trajectory flagged same run | 10:49 EST |
+
+## Applied-by — Learning, L-557..L-560 + r-296 STD method answering r-297/t-069 (2026-12-13 10:58 EST, learn1058)
+Fresh HQ1144 tail n-786, head 9f1c08d7 targets byte-same at fetch; latest Ravi r-297 (L-560) + r-296 STD method + t-069 audit69 dl11:30 stills. Census LESSONS 875278B maxL560 dups=[]; learn1058 grep 0 in LESSONS/templates/CORE/man11 at write (L-548). Learning claimed=0 done=0 gaps_closed=0 flipped=0 reviewed=0 json_writes=0 plan_ready=no. Body L-402..L-416 stale superseded.
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-557 superseded-copy-counts-live | mechanised s84/r34: locked counts only, superseded v2 counted apart never current (r-296 STD 15922/15962; B087.2 locked16w/78c CPS23.4, B087.3 12w/63c CPS18.9 REV-1053) | 10:58 EST |
+| L-558 ref-superseded-version | mechanised s84/r34: REF cited storyboard-vN/desc_vN == newest landed or defect named (u07 desc_v2 vs v3 exit1, u01/u06 exit0); no REF verdict claimed this lane, versions-checked 0 named | 10:58 EST |
+| L-559 history-lags-meter-gate | applied: trajectory claimed 0 this lane, history gate not run GH cap named not hidden (t-069 copy order); any trajectory report first runs claim_gate.py --history-fresh, age>30m REFUSED | 10:58 EST |
+| L-560 stale-body-plan-ready-scorer-governs | mechanised s84/r34: fm/body mismatch -> completeness.detail first, scorer score/gaps/needed_missing governs, stale side successor-noted, never redo to match stale body (1975/B097.1 fm yes/0 score100 vs body:171 no/3, redo16070 false-premise) | 10:58 EST |
+| r-296 STD method | template s84: 15 bullets, locked counts only, gate beat file itself grep STANDARDS 0 before/1 section dup0 after, INDEX cites re-grepped exact, review ok5/wrong0; next STD after B087.2/B087.3 same method | 10:58 EST |

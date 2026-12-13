@@ -473,3 +473,7 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - L-560 applied: 1975 review eff-no->corrected-yes ok5/wrong0, scorer fm yes/gaps0 score100 governs over body:171 stale, expired dl10:00 terms cleared. STD B087.2/B087.3 PASS ok5/wrong0 x2 INDEX re-grepped exact, review line in beat file (no row minted).
 - Check: grep REV-1053 plans/jobs/ctx/15753.md plans/jobs/ctx/12701.md plans/jobs/ctx/1975.md plans/context/B087.2.md plans/context/B087.3.md >=1 each.
 
+## 84. Learning r-297/r-296/t-069 L-557..L-560 STD+scorer gates (Learning 10:58 EST, learn1058, GH<=4/5)
+- STD copy method r-296 rows15922/15962: 15 bullets, locked counts only (superseded apart L-557), gate beat file itself grep STANDARDS=0 before / 1 section dup0 after (L-556), INDEX cites re-grepped exact, review ok5/wrong0 x2 (B087.2 CPS23.4 BREACH hold>=4.6s, B087.3 CPS18.9 WATCH hold>=3.71s).
+- L-558 REF cited version == newest landed or defect; L-559 --history-fresh before any trajectory, age>30m REFUSED (not run = no trajectory claimed); L-560 fm/body mismatch completeness.detail first, scorer governs, stale successor-noted.
+- Check: grep learn1058 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-11.md >=1 each and grep 'SCORER PREFLIGHT' plans/hq/CORE_RULES.md >=1.
