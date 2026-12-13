@@ -4,7 +4,8 @@ collection: b086-090
 alt_of: B087
 fork_id: FORK-2
 plan_ready: no
-updated: "2026-12-11 16:13"
+gaps_open: 0
+updated: "2026-12-12 23:47"
 ---
 # B087-ALT-a — ALTERNATE BEAT (FORK-2, path a: Phrase walk (the script path))
 
@@ -22,5 +23,9 @@ OBSERVE / proposal only; never the scene JSON. Created by CTX-GRAPH-1613 (Hadi 2
 ## STYLE
 - Keep neighbouring beats' look: existing clean thick arrow style (Hadi 2026-12-11 00:53), material progression (inside the computer = wireframe/glow), camera eases, never stops. — src: MEMORY.md (LOOK, material progression) — pass: CTX-GRAPH-1613 — maturity: raw
 
+## AUTHORITY READ (GAPCLOSE-POINT-2343)
+- **authority_read (GAPCLOSE-POINT-2343)**: LIVE, main path — neighbour B087 records DECIDED: main path ALT-a phrase walk for B087, ALT-b parked at ARC-14 — src: plans/context/B087.md:46 — maturity: checked
+- **authority_read.phrase**: B088 supplies the phrase "A vessel made to travel on water. Each word brings its own direction." and ARC-12 frames dictionary definitions as defining directions — src: plans/context/B088.md:24; plans/context/HADI_ARC_20261211-1635.md:35 — maturity: checked
+
 ## GAPS
-- No authority package read yet for this path; A job must open the cited sources and neighbour beat files before this direction can be checked.
+- No authority package read yet for this path; A job must open the cited sources and neighbour beat files before this direction can be checked. ✅ CLOSED by GAPCLOSE-POINT-2343 (plans/context/HADI_ARC_20261211-1635.md:35)

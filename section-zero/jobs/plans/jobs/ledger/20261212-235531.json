@@ -1,0 +1,150 @@
+[
+ {
+  "job_id": "CTXREV-2343",
+  "author": "ravi",
+  "files": [
+   "context/B049.1.md",
+   "context/B059.1.md",
+   "context/B060-ALT-a.md",
+   "context/B060-ALT-b.md",
+   "context/B060.md",
+   "context/B087-ALT-a.md",
+   "context/B087-ALT-b.md",
+   "context/B107-ALT-b.md",
+   "context/units/unit-06/unit-06.json",
+   "jobs/ctx/10294.md",
+   "jobs/ctx/10311.md",
+   "jobs/ctx/10328.md",
+   "jobs/ctx/10345.md"
+  ],
+  "lines_added": 140,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B049.1.md": [
+    2139,
+    2285
+   ],
+   "B059.1.md": [
+    0,
+    3504
+   ],
+   "B060-ALT-a.md": [
+    1735,
+    2599
+   ],
+   "B060-ALT-b.md": [
+    1868,
+    2655
+   ],
+   "B060.md": [
+    99244,
+    99928
+   ],
+   "B087-ALT-a.md": [
+    1792,
+    2428
+   ],
+   "B087-ALT-b.md": [
+    1829,
+    2467
+   ],
+   "B107-ALT-b.md": [
+    1619,
+    2253
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "unit-06 anchor B059.1 + 7 gaps closed + reviews 4/4 + beat-file gate",
+  "enqueued_at": 1797137583.6147673
+ },
+ {
+  "job_id": "CTX-RES-B001-B035",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/reports/CTX-RES-B001-B035.md",
+   "jobs/ctx/2205.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B001.md": [
+    35158,
+    38097
+   ],
+   "CTX-RES-B001-B035.md": [
+    0,
+    984
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B001 register rows W01/W02/W03/WA01 PROPOSED raw + 1 OPEN gap; B002-B035 remainder 51 rows listed, none minted",
+  "enqueued_at": 1797137620.144164
+ },
+ {
+  "job_id": "TX-U06-LOCK",
+  "author": "ravi",
+  "files": [
+   "context/UNITS.md",
+   "context/units/unit-06/TRANSCRIPT_LOCKED.md",
+   "context/units/unit-06/unit-06.json",
+   "jobs/ctx/10372.md",
+   "jobs/ctx/8534.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "UNITS.md": [
+    11340,
+    11351
+   ],
+   "TRANSCRIPT_LOCKED.md": [
+    0,
+    3078
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "Unit 6 transcript LOCKED by Hadi 23:53; PDF row 8534 released; staging row 10372",
+  "enqueued_at": 1797137632.5556443
+ },
+ {
+  "job_id": "SYNC-MERGE-2355",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0053.md",
+   "jobs/ctx/2206.md",
+   "jobs/ctx/6057.md",
+   "jobs/ctx/6075.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2355",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-04/build_pdf_u04.py",
+   "context/units/unit-05/build_pdf_u05.py",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 345,
+  "lines_removed": 297,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

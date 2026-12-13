@@ -4,7 +4,8 @@ collection: b086-090
 alt_of: B087
 fork_id: FORK-2
 plan_ready: no
-updated: "2026-12-11 16:13"
+gaps_open: 0
+updated: "2026-12-12 23:47"
 ---
 # B087-ALT-b — ALTERNATE BEAT (FORK-2, path b: Ness highway ride)
 
@@ -22,5 +23,9 @@ OBSERVE / proposal only; never the scene JSON. Created by CTX-GRAPH-1613 (Hadi 2
 ## STYLE
 - Keep neighbouring beats' look: existing clean thick arrow style (Hadi 2026-12-11 00:53), material progression (inside the computer = wireframe/glow), camera eases, never stops. — src: MEMORY.md (LOOK, material progression) — pass: CTX-GRAPH-1613 — maturity: raw
 
+## AUTHORITY READ (GAPCLOSE-POINT-2343)
+- **authority_read (GAPCLOSE-POINT-2343)**: PARKED, not deleted — neighbour B087 records ALT-b ness highway parked at ARC-14 b094e–j, revert only on Hadi/Ravi pick — src: plans/context/B087.md:46 — maturity: checked
+- **authority_read.arc14**: ARC-14 is the reverse highway: boat vs boatness point almost the same way, -ness vector perpendicular to boatness, at b094e–j — so this direction's home is later, not at B087 — src: plans/context/HADI_ARC_20261211-1635.md:37 — maturity: checked
+
 ## GAPS
-- No authority package read yet for this path; A job must open the cited sources and neighbour beat files before this direction can be checked.
+- No authority package read yet for this path; A job must open the cited sources and neighbour beat files before this direction can be checked. ✅ CLOSED by GAPCLOSE-POINT-2343 (plans/context/HADI_ARC_20261211-1635.md:37)

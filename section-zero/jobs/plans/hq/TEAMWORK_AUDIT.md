@@ -497,3 +497,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF unchanged 38779 B. L-403 taught, Teamwork rows L-397..L-402, stamp L-403.
 - Fix check (audit45, due 23:15/23:20): --xchk-age exit0 EFFECTIVE; Noema prod5/rev8 EFFECTIVE (cycle2255+2300); 9967/9442 done EFFECTIVE.
 - Check: plan_ready >=122 two collects by 23:30 EST (flag 2248-1); Noema json_writes>=1 + prod5/rev8 next cycle; 10153 verdict.
+
+## Audit 47 — 2026-12-12 23:49 EST
+🔨 output: row 10362 TEAMWORK-AUDIT47-2349 (row 10093 flipped done: plan_ready 124 collects 23:26/23:38/23:39, 12/12 churn beats True gaps0, dup gate exit12; xchk refreshed 6/6 cycle2330 rev1-5,rev7; claim_gate xchk parser dash-format fix planted stale REFUSED/fresh PASS) + 7176 verdict yes agree (REVIEW-2343 flip); jobcommit queued x2.
+- Handoffs closed: flag 2248-1 terminal row 10093 past 23:30 check closed by number; xchk stale 62m repeat (2044-2/2145-2) — root cause parser `^HH:MM` never matched `- HH:MM` LOG lines, fixed in code. Open: row 9160 claimed 23:41 but 7176 book fold already closes its turning-page offsets — dispatcher flips/verifies, named in row 10362 + HQ. Gates dup-review/landed-pending/verdict-pending/xchk-age all PASS.
+- Noema (Drive HQ fresh 819, n-568): cycle2325+2330 prod5/rev8 gaps0 json0, cycle2335 prod5/rev3 nothing landed; row 3229 _landed absent, local done 0/23/704 (30m/3h/today, unconfirmed), takeover on, r-212 order 6111/5033/5034+3229 by 00:05 not duplicated.
+- BRIEF unchanged 38779 B. L-411 taught, Teamwork rows L-404..L-411, stamp L-411. Duplicate L-409 headings noted.
+- Fix check (audit46, due 23:30): plan_ready >=122 two collects EFFECTIVE (124 x3); 10153 verdict EFFECTIVE (done yes); Noema json>=1 NOT EFFECTIVE (3229 _landed absent, json0 cycles2325-2335) -> r-212 deadline 00:05.
+- Check: --xchk-age exit0 + xchk age<45 by 00:20 EST; Noema 6111/3229 file-countable by 00:05 (r-212); 9160 flipped/verified by dispatcher; 10362 landed.

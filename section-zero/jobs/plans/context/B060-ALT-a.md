@@ -4,7 +4,8 @@ collection: b056-060
 alt_of: B060
 fork_id: FORK-1
 plan_ready: no
-updated: "2026-12-11 16:13"
+gaps_open: 0
+updated: "2026-12-12 23:47"
 ---
 # B060-ALT-a — ALTERNATE BEAT (FORK-1, path a: Purpose view (the script path))
 
@@ -22,5 +23,9 @@ OBSERVE / proposal only; never the scene JSON. Created by CTX-GRAPH-1613 (Hadi 2
 ## STYLE
 - Keep neighbouring beats' look: existing clean thick arrow style (Hadi 2026-12-11 00:53), material progression (inside the computer = wireframe/glow), camera eases, never stops. — src: MEMORY.md (LOOK, material progression) — pass: CTX-GRAPH-1613 — maturity: raw
 
+## AUTHORITY READ (GAPCLOSE-POINT-2343)
+- **authority_read (GAPCLOSE-POINT-2343)**: SUPERSEDED in mechanism, live in outcome — Unit 6 v3 (Hadi 2026-12-12 23:29) says the slot machine does NOT land on a "purpose" axis; it lands on three ordinary properties that together sort boats by purpose (composite, purpose ≠ one axis) — src: plans/context/units/unit-06/TRANSCRIPT_v3.md:6 — maturity: checked
+- **authority_read.default**: default B060 now reads "Try price, how much a boat can carry, and the time people spend on board. Together, they turn boats with similar uses toward similar directions." — ALT-a's regroup-by-use outcome survives, its single PURPOSE landing does not — src: plans/context/units/unit-06/TRANSCRIPT_v3.md:15 — maturity: checked
+
 ## GAPS
-- No authority package read yet for this path; A job must open the cited sources and neighbour beat files before this direction can be checked.
+- No authority package read yet for this path; A job must open the cited sources and neighbour beat files before this direction can be checked. ✅ CLOSED by GAPCLOSE-POINT-2343 (plans/context/units/unit-06/TRANSCRIPT_v3.md:15)

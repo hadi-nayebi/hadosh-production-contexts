@@ -57,18 +57,18 @@ def occupancy(frame_path, iw, ih, thr=34, grow=9, free_below=None):
     o = (np.asarray(occ) > 0).astype('int64')
     if free_below: o[int(free_below * ih):, :] = 0   # tray front rim + table wood below the content: still setting, never content
     return np.pad(o.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
-def _place_all(img, balloons, keepout, S, iw, ih, placed, ban):
+def _place_all(img, balloons, keepout, S, iw, ih, placed, ban, pad=5):
     free = lambda x0, y0, x1, y1: S[y1, x1] - S[y0, x1] - S[y1, x0] + S[y0, x0] == 0
     for bi, text in enumerate(balloons):
         best = None
         for B in (Lt.B_MAIN, 48, 46, 44):  # 44 px = still above the LETTERING_STANDARD 42 px floor
-            for mw in (0.62, 0.52, 0.44, 0.36, 0.30, 0.25, 0.21, 0.185, 0.75, 0.88):
+            for mw in (0.62, 0.52, 0.44, 0.36, 0.30, 0.25, 0.21, 0.185, 0.16, 0.14, 0.75, 0.88):
                 L = Lt.layout(text, mw * iw, B); w, h = int(L['w']), int(L['h'])
                 if w > 0.9 * iw: continue
                 for yy in range(8, ih - h - 8, 8):
                     if best and yy >= best[1]: break
                     for xx in range(8, iw - w - 8, 8):
-                        if not free(xx, yy, xx + w, yy + h): continue
+                        if not free(max(0, xx - pad), max(0, yy - pad), min(iw - 1, xx + w + pad), min(ih - 1, yy + h + pad)): continue  # fresh check v4: >=5 px clearance from frame content
                         fb = (xx / iw, yy / ih, (xx + w) / iw, (yy + h) / ih)
                         if any(Lt.overlap(fb, k) for k in keepout): continue
                         if bi == 0 and any(Lt.overlap((xx, yy, xx + w, yy + h), k) for k in ban): continue
@@ -80,7 +80,7 @@ def _place_all(img, balloons, keepout, S, iw, ih, placed, ban):
         if not best: raise SystemExit(f'no clear balloon spot for: {text}')
         placed.append(best)
 
-def place_zones(img, balloons, keepout, frame_path, area_max=0.20, free_below=None):
+def place_zones(img, balloons, keepout, frame_path, area_max=0.20, free_below=None, pad=5):
     """Unit 1 lettering (Lt.layout/Lt.draw, LETTERING_STANDARD sizes) placed by code where OUR frame is still, empty background:
     a balloon may not touch any sharp content in the frame (occupancy mask) nor a keep-out box, nor the other balloon.
     Top-most then left-most spot wins (reading order: balloon 2 right of / below balloon 1). Raises if impossible."""
@@ -90,7 +90,7 @@ def place_zones(img, balloons, keepout, frame_path, area_max=0.20, free_below=No
     for attempt in range(40):  # backtrack: if balloon 2 finds no spot, balloon 1 may not reuse that spot
       placed = []
       try:
-        _place_all(img, balloons, keepout, S, iw, ih, placed, ban); break
+        _place_all(img, balloons, keepout, S, iw, ih, placed, ban, pad); break
       except SystemExit:
         if len(placed) == 1 and len(balloons) == 2: ban.append(placed[0][2]); continue
         raise
@@ -115,7 +115,7 @@ def panel_at(pg, d, p, x, yv):
         tries.append([' '.join(w[:k]).rstrip(',') + '…', '…' + ' '.join(w[k:])])
     for i, bl in enumerate(tries):
         im = base.copy()
-        try: lg = place_zones(im, bl, p['keepout'], GT(p), free_below=p.get('free_below')); lg = ([] if i == 0 else [f'variant {i}: {bl}']) + lg; break
+        try: lg = place_zones(im, bl, p['keepout'], GT(p), free_below=p.get('free_below'), pad=p.get('pad', 5)); lg = ([] if i == 0 else [f'variant {i}: {bl}']) + lg; break
         except SystemExit as e:
             if i == len(tries) - 1: raise
     BOXES[p['panel']] = BOXES.get('_last', []); LOG.append(f"P{p['panel']}: " + ' | '.join(lg))
@@ -175,7 +175,7 @@ for k, (title, ns, big) in enumerate(CPAGES):
         sc = w / im0.size[0]; f = fnt(max(22, round(34 * w / 2000)), True)
         t = f"{n} · {p['beat']} · {p['t0']:.1f} s" + (' · audio owed' if p.get('audio_owed') else '') + (' · skeleton' if n in (11, 12, 13, 17, 18) else '')
         tw = dd.textlength(t, font=f); th = f.size + 16
-        S0 = occupancy(GT(p), w, h, free_below=p.get('free_below'))
+        S0 = occupancy(GT(p), w, h, free_below=p.get('free_below'), pad=p.get('pad', 5))
         cands = [(10, h - th - 10), (w - tw - 34, h - th - 10), (10, 10), (w - tw - 34, 10)]
         def cost(c):
             x0, y0 = int(c[0]), int(c[1]); x1, y1 = int(x0 + tw + 24), int(y0 + th)

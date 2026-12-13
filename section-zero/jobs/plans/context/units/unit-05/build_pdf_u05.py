@@ -65,7 +65,7 @@ def _place_all(img, balloons, keepout, S, iw, ih, placed, ban):
     for bi, text in enumerate(balloons):
         best = None
         for B in SIZES:
-            for mw in (0.62, 0.52, 0.44, 0.36, 0.30, 0.25, 0.21, 0.75, 0.88):
+            for mw in ((0.88, 0.75, 0.62, 0.52) if SIZES == (46,) else (0.62, 0.52, 0.44, 0.36, 0.30, 0.25, 0.21, 0.75, 0.88)):  # small-size fallback: widest first = least area
                 L = Lt.layout(text, mw * iw, B); w, h = int(L['w']), int(L['h'])
                 if w > 0.9 * iw: continue
                 for yy in range(24, ih - h - 24, 8):
