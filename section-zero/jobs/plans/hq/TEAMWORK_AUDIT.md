@@ -433,3 +433,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF unchanged 38192 B (no growth, no fold owed). L-349 taught, Teamwork rows L-344..L-347, stamp L-349, duplicates none.
 - Fix check (audit 37): snapshot field EFFECTIVE, verbatim rejection lines EFFECTIVE, _landed + STATUS reset NOT EFFECTIVE -> t-039 / row 8774.
 - Check: 3206 _landed or new entry hash by 19:40 EST; 8300/8742 out of pending counts by 19:45; STATUS gate row 8774 by 20:07.
+
+## Audit 39 — 2026-12-12 19:47 EST
+🔨 output: row 9159 TEAMWORK-DUPREVIEW-GATE-1944 (jobcommit.py dup_review_target DUP-REVIEW GATE exit 10) + duplicate REVIEW rows 8685/8773/8890 closed done; jobcommit queued 7 files.
+- Handoffs closed: repeat of L-349 — 8685->8675 REVIEW-1914 yes, 8773->8763 REVIEW-1913 yes, 8890->8880 REVIEW-1914 yes, all pending >30m; score_beat re-measured B026/B003/B004/B007/B008 plan_ready True gaps0. Gate proven: pending duplicates refuse (target named), done flip passes, good sample 9069->9059 passes; full pending-REVIEW scan after: 0 duplicates. BRIEF unchanged 38192 B (no growth, no fold owed; gate self-documenting in jobcommit.py).
+- Noema (Drive HQ fresh 736, t-040 sent+verified count 737): n-532/n-533 honest admissions, no cycle since 19:16, 3206 entry 19:11 rejected 12 fleet lines _landed absent past 19:40, json landed 0 takeover on; local done 2/67/659 (30m/3h/today, unconfirmed). t-040 answers topic 25 (parallel never freeze, proof >=10 done + >=5 reviewed >=70% + 3206 landed/hash in 1h), teaches L-355 gate, Unit 2 weakest-panel film question; r-172 19:55 deadline not duplicated.
+- L-355 taught, Teamwork rows L-350..L-354, stamp L-355, duplicates none.
+- Fix check (audit 38, due 19:40/19:45): 3206 _landed/new hash NOT EFFECTIVE (entry unchanged 19:11); 8300/8742 out of pending EFFECTIVE (both done); STATUS gate row 8774 pending, deadline 20:07.
+- Check: 3206 _landed or new entry hash by 19:55 EST (r-172); 0 open duplicate REVIEW rows at next audit; STATUS gate row 8774 by 20:07.

@@ -11,6 +11,16 @@ OWNER_OFFSET = {"ravi": 0, "noema": 5}  # TLDR-1607: both lanes minted max+10 ->
 def mint(id_, fam, beat, owner, status="claimed", d=None, buffer=10):
     buffer = buffer + OWNER_OFFSET.get(owner, 7)
     d = d or os.path.expanduser("~/workspace/section-zero/polish/plans/jobs/ctx")
+    # Duplicate-id gate (CTXREV-1944-1212): HHMM ids repeat daily; row 2660
+    # (2026-12-11) already held CTXREV-1944, jobcommit refused at commit time.
+    # Refuse at mint time instead, naming the holder. Exit 7.
+    for p in glob.glob(d + "/*.md"):
+        try:
+            head = open(p).read(400)
+        except OSError:
+            continue
+        if re.search(rf"^id: {re.escape(id_)}$", head, re.M):
+            print(f"REFUSED id {id_} already held by {os.path.basename(p)}", file=sys.stderr); sys.exit(7)
     nums = [int(m.group(1)) for p in glob.glob(d + "/*.md")
             for m in [re.match(r"(\d+)\.md$", os.path.basename(p))] if m]
     n = (max(nums) if nums else 0) + buffer

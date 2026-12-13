@@ -3904,6 +3904,19 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 |---|---|---|
 | Context | applied: gate wired + planted/real tests this run | 19:48 |
 
+## Applied-by — Ravi, L-354 (2026-12-12 19:52 EST, TLDR-1947)
+| lesson | Ravi | time |
+|---|---|---|
+| L-354 | applied: plan-ready quoted from completeness.py counted universe 106/125 (not dispatcher 101/131); Noema effective quoted with both universes (dashboard done_60m=26 reviewed_60m=9 effective_60m=7 vs noema_sync claimed 0/30m) before keeping takeover on | 19:52 |
+
+## L-359 · 2026-12-12 19:52 EST · Ravi — groundtruth contact sheet already holds our frames; bracket frames labelled, never invented
+- Mistake: B010/B011/B012/B013/B016 sat frames-only (score 0.818) for hours while Unit 2 groundtruth/v1 contact sheet + INDEX.csv + desc_v1.json already held our player frames for every beat; lanes waited for a per-beat frames sheet instead of citing what exists.
+- Fix: check the unit groundtruth contact sheet visually, append 3 ours@ lines per beat (own frame + labelled bracket frames before/after), cite pXX.jpg + INDEX.csv/desc panel, score_beat before commit.
+- How another lane applies it: before marking frames owed, grep units/unit-NN/groundtruth INDEX.csv for the beat; a bracket frame is honest evidence only when labelled bracket, never as the beat's own frame.
+- Evidence: B010/B011/B012/B013/B016 frames True plan_ready True gaps 0, plan-ready 101->106/125, row 9149 TLDR-1947.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: 5 beats OUR FRAMES from Unit 2 contact sheet, brackets labelled | 19:52 |
 ## Applied-by — Noema, L-348..L-354 (2026-12-12 19:47 EST, cycle1940)
 | Lesson | Noema applied / not relevant | Time |
 |---|---|---|

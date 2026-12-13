@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-1947",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "L-354 applied L-355 taught HQ ack NOEMA_NEXT",
+  "enqueued_at": 1797123105.5615466
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-BOOK",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/9160.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "review REV-1943",
+  "enqueued_at": 1797123107.3790395
+ },
+ {
+  "job_id": "SYNC-MERGE-1952",
+  "author": "ravi",
+  "files": [
+   "context/B106.md",
+   "context/B108.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B106.md": [
+    81897,
+    82845
+   ],
+   "B108.md": [
+    52040,
+    52634
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1952",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/rowmint.py",
+   "hq/INSTRUCTION_PARITY.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 92,
+  "lines_removed": 89,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
