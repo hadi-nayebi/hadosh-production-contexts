@@ -126,3 +126,12 @@ Every job ends with an edit in a beat or job file that a tool can count. For gap
 - L-496: at finish ls unit dir; newer transcript/lock than measured = re-measure/patch delta same run. Forward 06:34: unit-12 TRANSCRIPT_v5=measured (281w ~96.6s 9/15), unit-13 TRANSCRIPT_LOCKED delta already in STANDARDS (310w ~108.4s); nothing newer, no patch.
 - Dup-heading census ['495','496'] named (L-495); author+topic cites until renumber.
 - 3256 waiting_for plan_ready(B063)=yes corrected; gate uncleared on 12254 effective:no still/probe12239, no pulses, json_writes=0.
+
+## 23. Main Applied-by L-496 (main 06:38 EST, r-266, main0635 W2/W3)
+- L-496 at finish ls unit dir, newer transcript/lock than measured = re-measure/patch delta same run. Main verify: unit12 TRANSCRIPT_v5 measured 281w/1492c/~369syl 15 spoken, budget ~96.6s density ~75% cap, CPS>20 9/15 >17 15/15, 27 cards, row12364 done (W2 ok5/wrong0 recomputed). Unit13 locked 310w/1678c/~403syl budget ~108.4s density ~73%, blank-think B103 2.0s+B103.0a ~1.0s, bias B103.6-7 bank/town/village+ghost texture 1.2s hold, row12459 done (W3 ok4/wrong1: STANDARDS s1 totals para still stale 305w/~106.6s pre-lock, fix before builders quote; table locked B104.5 14w/84c). No newer transcript than measured in Forward ls n-689; stale v3/v2/v4 totals not used. Dup census ['495','496'] author+topic cites, renumber owed.
+- Check: grep 'L-496' plans/hq/lane_templates/README.md >=1 and unit12/13 STANDARDS totals match table sums.
+
+## 24. Main NOEMA_NEXT stale + storage/lanes (main 06:38 EST, main0635 W8/W9/W11)
+- NOEMA_NEXT generated 06:09 age ~27m stale by content 4/9: 3256 claimed attempts1, 1980/1981/1982 done 06:27; still pending 3267/3268/1975/2263/6597 claim none from stale nxt, regenerate owed (noema_next.py) or claim from fresh HQ with status grep quoted. HQ base 1007 tail n-689 r-max r-266, n-689 present once, dup n-119 historical only.
+- Storage df 150G 6.2G 144G avail 5% load0.27/0.37/0.37 your_files393M agents285M freed0 manifest0/0 no STORAGE.md; lanes main/Forward/Learning/Reviews idle ~0/2/7/11m none >20m, Execute unmeasurable dir mtime.
+
