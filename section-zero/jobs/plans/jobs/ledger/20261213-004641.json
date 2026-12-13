@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "SYNC-MERGE-0046",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3229.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0046",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/desc_v3.json",
+   "context/units/unit-05/comic_v2/media-generation-u05-m24c-v2-1797140587.json",
+   "context/units/unit-06/make_consol_v1.py",
+   "context/units/unit-07/TRANSCRIPT_vA2.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 111,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "TRANSCRIPT_vA2.md": [
+    0,
+    2991
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
