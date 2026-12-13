@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-13 09:39 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-13 12:13 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -1504,13 +1504,13 @@
 | 1504 | B038 | P | done 19:20 CTX-P-B038 |
 | 1505 | B039 | P | done 19:20 CTX-P-B039 |
 | 1506 | B001 | P | done 03:45 CTX-P-B001 |
-| 1507 | B002 | P | pending (12:51 HQ order, P family) |
-| 1508 | B003 | P | pending (12:51 HQ order, P family) |
-| 1509 | B004 | P | pending (12:51 HQ order, P family) |
-| 1510 | B005 | P | pending (12:51 HQ order, P family) |
-| 1511 | B006 | P | pending (12:51 HQ order, P family) |
-| 1512 | B007 | P | pending (12:51 HQ order, P family) |
-| 1513 | B008 | P | pending (12:51 HQ order, P family) |
+| 1507 | B002 | P | done 05:26 CTX-P-B002 |
+| 1508 | B003 | P | done 05:21 CTX-P-B003 |
+| 1509 | B004 | P | done 05:21 CTX-P-B004 |
+| 1510 | B005 | P | done 05:26 CTX-P-B005 |
+| 1511 | B006 | P | done 05:52 CTX-P-B006 |
+| 1512 | B007 | P | done 05:52 CTX-P-B007 |
+| 1513 | B008 | P | done 05:52 CTX-P-B008 |
 | 1514 | B009 | P | pending (12:51 HQ order, P family) |
 | 1515 | B010 | P | pending (12:51 HQ order, P family) |
 | 1516 | B011 | P | pending (12:51 HQ order, P family) |
@@ -1820,14 +1820,14 @@
 | 1820 | B094c>B094d | HAND | review-failed 05:00 CTX-HAND-B094c>B094d |
 | 1821 | B094d>B094e | HAND | review-failed 05:00 CTX-HAND-B094d>B094e |
 | 1822 | B094e>B094f | HAND | review-failed 05:00 CTX-HAND-B094e>B094f |
-| 1823 | B094.6>B094.7 | HAND | done-partial 04:43 CTX-HAND-B094f>B094g |
-| 1824 | B094.7>B094.8 | HAND | done-partial 04:43 CTX-HAND-B094g>B094h |
-| 1825 | B094.8>B094.9 | HAND | done-partial 04:43 CTX-HAND-B094h>B094i |
-| 1826 | B094.9>B094.10 | HAND | done-partial 04:43 CTX-HAND-B094i>B094j |
-| 1827 | B094.10>B095 | HAND | pending 01:55 CTX-HAND-B094j>B095 |
-| 1828 | B095>B096 | HAND | pending 01:55 CTX-HAND-B095>B096 |
-| 1829 | B096>B097 | HAND | pending 01:44 CTX-HAND-B096>B097 |
-| 1830 | B097>B097.1 | HAND | pending 01:44 CTX-HAND-B097>B097a |
+| 1823 | B094.6>B094.7 | HAND | done 05:40 CTX-HAND-B094f>B094g |
+| 1824 | B094.7>B094.8 | HAND | done 05:22 CTX-HAND-B094g>B094h |
+| 1825 | B094.8>B094.9 | HAND | done 05:16 CTX-HAND-B094h>B094i |
+| 1826 | B094.9>B094.10 | HAND | done 05:16 CTX-HAND-B094i>B094j |
+| 1827 | B094.10>B095 | HAND | done 04:56 CTX-HAND-B094j>B095 |
+| 1828 | B095>B096 | HAND | done 05:45 CTX-HAND-B095>B096 |
+| 1829 | B096>B097 | HAND | done 05:45 CTX-HAND-B096>B097 |
+| 1830 | B097>B097.1 | HAND | done 05:30 CTX-HAND-B097>B097a |
 | 1831 | B097.1>B099 | HAND | done 03:30 CTX-HAND-B097a-B099 |
 | 1832 | B099>B102 | HAND | done 03:30 CTX-HAND-B099-B102 |
 | 1833 | B102>B105 | HAND | done 03:30 CTX-HAND-B102-B105 |
@@ -1962,24 +1962,24 @@
 | 1962 | B094a | CLK | done 03:06 CTX-CLK-B094a |
 | 1963 | B094b | CLK | done 07:20 CTX-CLK-B094b |
 | 1964 | B094.3 | CLK | done 04:12 CTX-CLK-B094-3 |
-| 1965 | B094.4 | CLK | pending (12:51 HQ order, missing row) |
+| 1965 | B094.4 | CLK | done 05:40 CTX-CLK-B094d |
 | 1966 | B094e | CLK | done 07:20 CTX-CLK-B094e |
 | 1967 | B094.6 | CLK | done 04:02 CTX-CLK-B094f |
 | 1968 | B094.7 | CLK | done 04:33 CTX-CLK-B094g |
-| 1969 | B094.8 | CLK | pending (12:51 HQ order, missing row) |
+| 1969 | B094.8 | CLK | done 05:02 CTX-CLK-B094h |
 | 1970 | B094i | CLK | done 03:06 CTX-CLK-B094i |
 | 1971 | B094j | CLK | done 03:06 CTX-CLK-B094j |
 | 1972 | B095 | CLK | done 03:06 CTX-CLK-B095 |
-| 1973 | B096 | CLK | done-partial 04:38 CTX-CLK-B096 |
+| 1973 | B096 | CLK | done 05:45 CTX-CLK-B096 |
 | 1974 | B097 | CLK | done 04:58 CTX-CLK-B097 |
-| 1975 | B097.1 | CLK | pending (12:51 HQ order, missing row) |
-| 1976 | B099 | CLK | pending (12:51 HQ order, missing row) |
-| 1977 | B102 | CLK | pending (12:51 HQ order, missing row) |
-| 1978 | B105 | CLK | pending (12:51 HQ order, missing row) |
-| 1979 | B106 | CLK | pending (12:51 HQ order, missing row) |
-| 1980 | B107 | CLK | pending (12:51 HQ order, missing row) |
-| 1981 | B108 | CLK | pending (12:51 HQ order, missing row) |
-| 1982 | B109 | CLK | pending (12:51 HQ order, missing row) |
+| 1975 | B097.1 | CLK | claimed claim-for-fix (REV-0708; was pending 12:51 HQ order) |
+| 1976 | B099 | CLK | done 06:02 CTX-CLK-B099 |
+| 1977 | B102 | CLK | done 06:12 CTX-CLK-B102 |
+| 1978 | B105 | CLK | done 06:12 CTX-CLK-B105 |
+| 1979 | B106 | CLK | done 06:12 CTX-CLK-B106 |
+| 1980 | B107 | CLK | done 06:27 CTX-CLK-B107 |
+| 1981 | B108 | CLK | done 06:27 CTX-CLK-B108 |
+| 1982 | B109 | CLK | done 06:27 CTX-CLK-B109 |
 | 1983 | b001-005 | STYLE | pending (12:51 HQ order, no style sheet) |
 | 1984 | b006-010 | STYLE | pending (12:51 HQ order, no style sheet) |
 | 1985 | b011-015 | STYLE | pending (12:51 HQ order, no style sheet) |
@@ -2420,7 +2420,7 @@
 | 2426 | B040 | REVIEW | done 18:56 REVIEW-CTX-CPT-B036-B040-RW |
 | 2427 | B077 | REVIEW | done 18:59 REVIEW-CTX-AUD-B077-RW |
 | 2428 | B040,B041,B042,B043 | PLAN | done 19:03 PLAN-VERT-B040-B043 |
-| 2440 | B036 | PLAN | needs-target 21:28 PLAN-B036-PARITY |
+| 2440 | B036 | PLAN | done 06:41 PLAN-B036-PARITY |
 | 2441 | B036-B039 | TOOLS | done 23:23 GAP-1848 |
 | 2442 | ALL | TOOLS | done 23:23 GHBUDGET-1849 |
 | 2443 | B061,B062,B063,B064,B065 | REVIEW | done 18:59 REVIEW-CTX-CPT-B061-B065-RW |
@@ -2903,8 +2903,8 @@
 | 3252 | B063 | SKEL | done 06:38 SKEL-B063 |
 | 3253 | B063 | LAYER-space | done 13:46 LAYER-B063-1 |
 | 3254 | B063 | LAYER-assets | done 03:10 LAYER-B063-2 |
-| 3255 | B063 | LAYER-camera | done-partial 04:28 LAYER-B063-3 |
-| 3256 | B063 | LAYER-pulses | waiting-context 20:22 LAYER-B063-4 |
+| 3255 | B063 | LAYER-camera | done 06:48 LAYER-B063-3 |
+| 3256 | B063 | LAYER-pulses | claimed 07:08 LAYER-B063-4 |
 | 3257 | B063 | LAYER-pace | done 06:27 LAYER-B063-5 |
 | 3258 | B064 | SKEL | done 06:38 SKEL-B064 |
 | 3259 | B064 | LAYER-space | done 14:20 LAYER-B064-1 |
@@ -2914,9 +2914,9 @@
 | 3263 | B064 | LAYER-pace | done 06:32 LAYER-B064-5 |
 | 3264 | B065 | SKEL | done 06:42 SKEL-B065 |
 | 3265 | B065 | LAYER-space | done 05:00 LAYER-B065-1 |
-| 3266 | B065 | LAYER-assets | done-partial -0500 LAYER-B065-2 |
-| 3267 | B065 | LAYER-camera | waiting-context 20:22 LAYER-B065-3 |
-| 3268 | B065 | LAYER-pulses | waiting-context 20:22 LAYER-B065-4 |
+| 3266 | B065 | LAYER-assets | done-partial 06:18 LAYER-B065-2 |
+| 3267 | B065 | LAYER-camera | pending 07:02 LAYER-B065-3 |
+| 3268 | B065 | LAYER-pulses | pending 07:02 LAYER-B065-4 |
 | 3269 | B065 | LAYER-pace | done 06:32 LAYER-B065-5 |
 | 3270 | B066 | SKEL | done 06:42 SKEL-B066 |
 | 3271 | B066 | LAYER-space | done 14:39 LAYER-B066-1 |
@@ -3727,8 +3727,8 @@
 | 5420 | B022 | ALT | done 22:36 ALT-ADD-B022 |
 | 5421 | B028 | ALT | done 22:35 ALT-ADD-B028 |
 | 5422 |  | FIX | done 23:42 FIXR-2155-3 |
-| 5423 |  | FIX | done-partial 04:34 FIXR-STATS-2237 |
-| 5424 |  | FIX | needs-target 21:28 FIXR-2155-6 |
+| 5423 |  | FIX | done 04:41 FIXR-STATS-2237 |
+| 5424 |  | FIX | pending 05:48 FIXR-2155-6 |
 | 5425 |  | FIX | done 04:47 FIXR-DASH-PARTIAL |
 | 5426 | ALL | ALT | done 22:58 ALT-UX-2223 |
 | 5427 | B047 | SKEL-FIX | done 22:53 SKEL-FIX-B047 |
@@ -3753,10 +3753,10 @@
 | 5446 | B029-B035 | ATOM | done 23:36 ATOM-PULSE-P4P5-B029-B035 |
 | 5447 | B029 | OBSERVE | done 04:37 OBSERVE-NARR-LOAD-B029-B032-B035 |
 | 5448 | B036-B040 | ATOM | done 23:46 ATOM-SPACE3D-LINES-B036-B040 |
-| 5449 |  | TOOLS | done-partial 04:33 TOOLS-GH-FULL-2257 |
-| 5450 |  | TOOLS | needs-target 21:28 TOOLS-CLAIM-GUARD |
-| 5451 |  | TOOLS | needs-target 21:28 TOOLS-SKEL-CREDIT-SZNEXT |
-| 5452 |  | TOOLS | needs-target 21:28 TOOLS-UPDATED-TZ-GUARD |
+| 5449 |  | TOOLS | done 04:45 TOOLS-GH-FULL-2257 |
+| 5450 |  | TOOLS | done 06:25 TOOLS-CLAIM-GUARD |
+| 5451 |  | TOOLS | done 06:48 TOOLS-SKEL-CREDIT-SZNEXT |
+| 5452 |  | TOOLS | pending 05:48 TOOLS-UPDATED-TZ-GUARD |
 | 5453 | B041-B042 | CTX | done 23:35 CTX-PLANREADY-MOVE-2310 |
 | 5454 |  | FIX | done 23:24 FIX-2310-HQ |
 | 5455 | B026 | ALT | waiting-hadi 2026-12-11 23:15 EST ALT-SELECT-B026 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history.") or B (NEW "On the line, we could arrange these boats by size. On the plane, we can see how they compare in both size and history.") in the video (player circles, ?pick=alt-b026:<a|b>). Group alt-b026 fork B026 160.112 / rejoin B027 167.212, default A, option b length 6.70 s vs slot 7.10 s (-0.40 s only if selected/sequenced), landed via stage-enqueue 1797048928757-ALT-ADD-B026 (row 5418). Listening check: option b plays ~1-2 dB quiet (review RMS note, gain 0.891) - judge wording, level fix at SELECT if B kept. Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B026&alt=alt-b026:b&full=1 |
@@ -3976,8 +3976,8 @@
 | 5670 | B109 | REVIEW | done 00:33 REVIEW-SKEL-B109 |
 | 5671 | B108 | REVIEW | done 00:32 REVIEW-SKEL-B108 |
 | 5672 |  | FIX | done 00:30 FIX-L-ORIGIN-0028 |
-| 5673 | ALL | FIX | needs-target 21:28 NOEMA-CREDIT-PARSE-0015 |
-| 5674 | ALL | FIX | needs-target 21:28 GHOST-ACTIVITY-0015 |
+| 5673 | ALL | FIX | done 07:02 NOEMA-CREDIT-PARSE-0015 |
+| 5674 | ALL | FIX | pending 06:07 GHOST-ACTIVITY-0015 |
 | 5675 | - | DOCS | done 00:34 LANE-TEMPLATES-0030 |
 | 5676 | B041-B048 | REVIEW | review-failed 08:20 REVIEW-N-CLOSURES-0030 |
 | 5677 | B068 | REVIEW | done 00:33 REVIEW-SKEL-FIX-B068 |
@@ -4080,15 +4080,15 @@
 | 5774 | B068 | REVIEW | done 01:00 REVIEW-RECIPE-HADI-B068 |
 | 5775 | B071 | REVIEW | done 01:00 REVIEW-RECIPE-HADI-B071 |
 | 5776 |  | TOOLS | pending 06:28 GHBUDGET-SINCE-KEY |
-| 5777 |  | TOOLS | needs-target 06:28 READER-CAP-ATTRIB |
-| 5778 |  | TOOLS | needs-target 06:28 DASH-STAGE-HEAD |
+| 5777 |  | TOOLS | pending 06:40 READER-CAP-ATTRIB |
+| 5778 |  | TOOLS | pending 06:55 DASH-STAGE-HEAD |
 | 5779 | B075a | REVIEW | done 01:00 REVIEW-RECIPE-HADI-B075a |
 | 5780 | B072 | REVIEW | done 01:00 REVIEW-RECIPE-HADI-B072 |
 | 5781 | B076 | REVIEW | done 01:01 REVIEW-RECIPE-HADI-B076 |
 | 5782 | B074 | REVIEW | done 01:00 REVIEW-RECIPE-HADI-B074 |
 | 5783 | B073 | REVIEW | done 01:01 REVIEW-RECIPE-HADI-B073 |
 | 5784 | B075 | REVIEW | done 01:01 REVIEW-RECIPE-HADI-B075 |
-| 5785 | B041-B052 | REVIEW | needs-target 06:28 REVIEW-N-CLOSURES-0103 |
+| 5785 | B041-B052 | REVIEW | pending 06:40 REVIEW-N-CLOSURES-0103 |
 | 5786 | B081 | REVIEW | done 01:01 REVIEW-RECIPE-HADI-B081 |
 | 5787 | B079 | REVIEW | done 01:02 REVIEW-RECIPE-HADI-B079 |
 | 5788 | B082a | REVIEW | done 01:02 REVIEW-RECIPE-HADI-B082a |
@@ -4134,9 +4134,9 @@
 | 5828 | B082d | REVIEW | done 01:14 REVIEW-RECIPE-AUDIO-B082d |
 | 5829 | B094c | REVIEW | done 01:14 REVIEW-RECIPE-AUDIO-B094c |
 | 5830 | B086d | REVIEW | done 01:14 REVIEW-RECIPE-AUDIO-B086d: effective yes, 5 ok / 0 wrong, 4 new / 1 dup, 5 sourced, gaps_closed=1; status revert on 3096 fixed pending->done. See review block in plans/jobs/ctx/3096.md. |
-| 5831 | B036-B109 | TOOLS | needs-target 06:28 LANDING-OWED-0059 |
-| 5832 | B041-B048 | TOOLS | needs-target 06:28 NOEMA-CUMULATIVE-0059 |
-| 5833 | B041-B076 | TOOLS | needs-target 06:28 NOEMA-ROW-SYNC-0108 |
+| 5831 | B036-B109 | TOOLS | pending 06:40 LANDING-OWED-0059 |
+| 5832 | B041-B048 | TOOLS | duplicate-done 06:55 NOEMA-CUMULATIVE-0059 |
+| 5833 | B041-B076 | TOOLS | pending 06:55 NOEMA-ROW-SYNC-0108 |
 | 5834 | B041-B052 | REVIEW | needs-target 06:28 REVIEW-N-U12-U15-0108 |
 | 5835 | B082-B094 | TOOLS | needs-target 06:28 TLDR-0112-FLIPLAG |
 | 5836 | B094d | REVIEW | done 01:14 REVIEW-RECIPE-AUDIO-B094d |
@@ -4235,7 +4235,7 @@
 | 5929 | B055>B056 | REVIEW | done 01:57 REVIEW-CTX-HAND-B055-B056 |
 | 5930 | B045 | REVIEW | done 01:56 REVIEW-SKEL-FIX-B045-PACE |
 | 5931 | B045 | SKEL-FIX | done 02:45 SKEL-FIX-B045-GAPS |
-| 5932 | B050 | EXEC-ATOM | claimed 04:25 ATOM-B050-1-X |
+| 5932 | B050 | EXEC-ATOM | done 04:52 ATOM-B050-1-X |
 | 5933 | B076 | REVIEW | done 01:58 REVIEW-CTX-ASSET-B076 |
 | 5934 | B001 | REVIEW | done 01:59 REVIEW-CTX-L-B001: reviewed row 1838 CTX-L-B001 -> effective no. 0 rows with pass CTX-L-B001 in context/B001.md; the 4 sweep-counted lines are CTX-CLK-B001 rows citing plans/jobs/CTX-L-B001/b001-005.live.json. No redo (B001-B035 frozen). Zero GitHub, json_writes=0. |
 | 5935 | none | TOOLS | review-failed 08:22 FIX-OVERWRITE-0151 |
@@ -4310,7 +4310,7 @@
 | 6020 | B086a-B086b | SKEL-FIX | done 04:06 SKEL-FIX-B086a-B086b-SMALL |
 | 6021 | B045 | ATOM | review-failed 08:30 ATOM-B045-CAPTION-LEGIBILITY |
 | 6022 | B093 | GAPCLOSE | review-failed 03:48 TLDR-0342 |
-| 6023 | B049 | ALLOC | needs-target 06:28 ALLOC-REBAL-0345 |
+| 6023 | B049 | ALLOC | pending 06:55 ALLOC-REBAL-0345 |
 | 6024 | B093 | FIX | done 04:47 FLOW-SOURCE-0345 |
 | 6025 | B054 | GAPCLOSE | done 04:01 GAPCLOSE-B054-0345 |
 | 6026 | B043 | GAPCLOSE | done 04:05 GAPCLOSE-B043-0313-R |
@@ -4423,7 +4423,7 @@
 | 6133 | B062-B063 | GAPCLOSE | done 04:52 GAPCLOSE-B062-B063-0444 |
 | 6134 | B053-B055 | GAPCLOSE | done 04:47 GAPCLOSE-B053-B055-0444 |
 | 6135 | B053,B065 | GAPCLOSE | review-failed 09:19 TLDR-0442 |
-| 6136 | B031 | ATOM | claimed 03:54 ATOM-B031-EVENT-SPACING |
+| 6136 | B031 | ATOM | pending 05:49 ATOM-B031-EVENT-SPACING |
 | 6137 | B032 | ATOM | pending 21:16 ATOM-B032-DENSITY |
 | 6138 |  | LEARN | done 04:52 LEARN-0452 |
 | 6139 | B044 | GAPCLOSE | done 04:21 GAPCLOSE-B044-XR |
@@ -4513,7 +4513,7 @@
 | 6224 | ALL | TOOLS | done 06:38 CONVERGE-0635 |
 | 6225 | B026 | ATOM | done 06:48 ATOM-B026-SYNC-ENTRY-R |
 | 6226 | B057 | GAPCLOSE | done 10:49 TLDR-0642 |
-| 6227 | B046 | ATOM | pending 21:16 ATOM-B046-LABEL-CAP |
+| 6227 | B046 | ATOM | done 05:52 ATOM-B046-LABEL-CAP |
 | 6228 | B049 | ATOM | withdrawn 19:45 ATOM-B049-RAY-WIDTH |
 | 6229 | ALL | CTXREV | done 06:51 CTXREV-0643 |
 | 6230 | B077 | GAPCLOSE | done 11:03 GAPCLOSE-B077-B053-0643 |
@@ -5422,7 +5422,7 @@
 | 8444 | B001-B008 | UALT | pending 18:35 UALT-U01-2 |
 | 8454 | B001-B008 | UALT | pending 18:35 UALT-U01-3 |
 | 8464 | B001-B009 | UALT | pending 18:35 UALT-ABUNIT-1 |
-| 8474 | B021s2-B036s1 (incl B035.1) | UPDF-MATCH | pending 20:29 UPDF-MATCH-U03 |
+| 8474 | B021s2-B036s1 (incl B035.1) | UPDF-MATCH | done 06:17 UPDF-MATCH-U03 |
 | 8484 | B036s2-B048 | UPDF-MATCH | pending 18:32 UPDF-MATCH-U04 |
 | 8494 | B049-B056 | UPDF-MATCH | pending 22:27 UPDF-MATCH-U05 |
 | 8504 | B041-B048 | UPDF-MATCH | duplicate-done 23:16 UPDF-MATCH-U06 |
@@ -5484,7 +5484,7 @@
 | 9005 | B015 | OBSERVE | pending 19:20 NEEDS-B015-TWICE-1914 |
 | 9022 | B009 | OBSERVE | pending 19:20 NEEDS-B009-FRAMES-1914 |
 | 9039 | B014 | OBSERVE | pending 19:20 NEEDS-B014-SLIPS-1914 |
-| 9049 | unit-02 | UNIT | done 19:21 UNIT2-LOCK |
+| 9049 | unit-02 | UNIT | review-failed 05:07 UNIT2-LOCK |
 | 9059 | B010 | TLDR | done 19:30 TLDR-1924 |
 | 9069 | B010 | REVIEW | done 22:20 REVIEW-TLDR-1924 |
 | 9079 | B015 | TLDR | done 19:36 TLDR-1935 |
@@ -5511,7 +5511,7 @@
 | 9209 | B057 | CTX | done 20:19 AUDIT-B057-1955 |
 | 9210 | none | FIX | done 20:19 FIX-1957 |
 | 9211 | B059 | CTX | done 20:19 AUDIT-B059-1955 |
-| 9221 | B035 | TX | RUNNING 01:27 TX-B035-BRIDGE |
+| 9221 | B035 | TX | done-partial 06:05 TX-B035-BRIDGE |
 | 9231 | B020 | TLDR | done 20:01 TLDR-2005 |
 | 9241 | B049-B050 | MANIFESTO | done 21:18 MANIFESTO-2000 |
 | 9251 | B072-B080 | CONVERGE | done 20:07 CONVERGE-2005-1212 |
@@ -5610,7 +5610,7 @@
 | 9835 |  | STD | done 21:53 LEARN-2152 bookkeeping: LESSONS L-376..L-385, HQ report+lesson, UPTAKE 21:52 |
 | 9845 | B053 | TLDR | done 21:59 TLDR-2155 |
 | 9855 | B053 | REVIEW | done 22:20 REVIEW-TLDR-2155 |
-| 9856 | none | FIX | pending 22:05 DASH-WORKERS-WRITER-STALL-2205 |
+| 9856 | none | FIX | done 05:49 DASH-WORKERS-WRITER-STALL-2205 |
 | 9866 | B053 | CONVERGE | done 22:09 CONVERGE-2205-1212 |
 | 9867 | B009-B021 | STD | done 22:17 LEARN-UNIT02-STANDARDS |
 | 9868 | B049-B056 | STD | done 22:17 LEARN-UNIT05-STANDARDS |
@@ -5644,7 +5644,7 @@
 | 10080 | B036-B056 | FIX | done-partial 22:56 REV-FIX-2243 |
 | 10081 | B043-B048 | FIX | pending 22:56 U04-PANELS-PROPOSED-2256 split from REV-FIX-2243 row 10080 part 1 |
 | 10082 | B063-B067 | GAPCLOSE | done 23:20 GAPCLOSE-DUP-B063-B067-2257 |
-| 10092 | B019 | TX | claimed 04:35 TX-B019-PROPERTY |
+| 10092 | B019 | TX | done 05:21 TX-B019-PROPERTY |
 | 10093 |  | FIX | done 23:49 DASH-PLANREADY-CHURN-2300 |
 | 10103 | B059-B071 | CONVERGE | done 23:09 CONVERGE-2305-1212 |
 | 10113 | ALL | CTXREV | done 23:15 CTXREV-2313 |
@@ -5788,9 +5788,9 @@
 | 11313 | B079 | UPDF | pending 03:16 UPDF-FIX-U08-KEEPOUT |
 | 11323 | B083-B086 | UPDF-CTX | done 03:19 UPDF-CTX-U09-0313 |
 | 11333 | B019-B068 | CTX | done 03:20 CTX-GAP-0313 |
-| 11343 | B063 | TLDR | done-partial 03:26 TLDR-0323 |
-| 11353 | B027 | TLDR | done-partial 03:40 TLDR-0334 |
-| 11363 | B063 | CONVERGE | done-partial 03:38 CONVERGE-0335-1213 |
+| 11343 | B063 | TLDR | done 04:48 TLDR-0323 |
+| 11353 | B027 | TLDR | done 03:40 TLDR-0334 |
+| 11363 | B063 | CONVERGE | done 04:52 CONVERGE-0335-1213 |
 | 11373 | ALL | CTXREV | done 03:44 CTXREV-0343-1213 |
 | 11383 | B087-B094 | STD | done 03:48 LEARN-UNIT10-STANDARDS-V6 |
 | 11393 | B052.1 | STD | done 03:46 STD-B052-1 |
@@ -5803,10 +5803,10 @@
 | 11491 | B036 | UPDF-99 | done 04:15 UPDF-99-U04 |
 | 11501 | B087-B094 | STD | done 03:51 LEARN-0350 |
 | 11511 | B036 | VERIFY | pending 03:51 TX-U04-EAR-CHECK |
-| 11521 | B017 | TLDR | done-partial 03:56 TLDR-0347 |
-| 11531 | B025 | TLDR | done-partial 04:03 TLDR-0403 |
+| 11521 | B017 | TLDR | done 03:56 TLDR-0347 |
+| 11531 | B025 | TLDR | done 04:48 TLDR-0403 |
 | 11541 | B083-B086.6 | UPDF-MATCH | done 04:05 UPDF-MATCH-U09 |
-| 11551 | B063 | CONVERGE | done-partial 04:07 CONVERGE-0405-1213 |
+| 11551 | B063 | CONVERGE | done 04:48 CONVERGE-0405-1213 |
 | 11552 | B056 | VERIFY-ATOM | pending 04:12 ATOM-B056-1-V-R (5951-R) |
 | 11562 | B059.1 | VERIFY | pending 04:15 TX-U06-EAR-CHECK |
 | 11572 | B036 | UPDF-99 | pending 04:15 UPDF-99-U04-R |
@@ -5817,18 +5817,118 @@
 | 11622 | B001-B086 | CTX | done 04:16 CTX-GAPS-0413 |
 | 11632 | B087-B098 | UPDF-CTX | done 04:17 UPDF-CTX-U10V9-0413 |
 | 11642 | B083 | UPDF | pending 2026-12-13 04:19 UPDF-FIX-U09-KEEPOUT |
-| 11652 | B050 | TLDR | done-partial 04:16 TLDR-0416 |
+| 11652 | B050 | TLDR | done 04:48 TLDR-0416 |
 | 11702 | B021-B035 | FIX | done 2026-12-13 04:18 TEAMWORK-AUDIT56 |
-| 11712 | B075.1-B097.1 | BUILD | pending 2026-12-13 04:18 BUILD-GAP-PLANREADY-0413 |
-| 11722 | B086.5 | REVIEW | done-partial 04:33 REVIEW-UNITS-DEF-R |
+| 11712 | B075.1-B097.1 | BUILD | done 05:18 BUILD-GAP-PLANREADY-0413 |
+| 11722 | B086.5 | REVIEW | review-failed 04:48 REVIEW-UNITS-DEF-R |
 | 11732 | B087-B098 | STD | done 04:20 LEARN-0420 |
 | 11742 | B059.1 | LAYER | pending 04:23 LAYER-B059-1-SLOT |
 | 11752 | B087 | UNIT | done 04:27 UNIT10-LOCK |
 | 11762 | B087 | TX | pending 04:27 TX-U10-LOCK |
 | 11772 | B087-B094.1 | UPDF-MATCH | RUNNING 04:27 UPDF-MATCH-U10V1 |
 | 11782 | B029 | REVIEW | done 04:37 REVIEW-5447 |
-| 11792 | ALL | REVIEW | claimed 04:39 REVIEW-5423 |
-| 11802 | B063 | CONVERGE | done-partial 04:39 CONVERGE-0435-1213 |
+| 11792 | ALL | REVIEW | done 04:41 REVIEW-5423 |
+| 11802 | B063 | CONVERGE | done 04:52 CONVERGE-0435-1213 |
 | 11812 | B095 | UNIT | done 04:39 UNIT11-LOCK |
 | 11822 | B095 | TX | pending 04:39 TX-U11-LOCK |
-| 11832 | B095 | UPDF | claimed 04:39 UPDF-MATCH-U11V1 |
+| 11832 | B095 | UPDF | RUNNING 04:39 UPDF-MATCH-U11V1 |
+| 11842 | ALL | REVIEW | done 04:45 REVIEW-5449 |
+| 11852 | ALL | CTXREV | done 05:18 CTXREV-0443-1213 |
+| 11862 | B087-B094 | STD | done 04:50 LEARN-UNIT10-STANDARDS-V12 |
+| 11872 | B095-B098 | STD | done 04:47 LEARN-UNIT11-STANDARDS-V3 |
+| 11889 | B095-B098 | UPDF-CTX | done 05:18 UPDF-CTX-U10U11-0443 |
+| 11906 | ALL | CTX-REVIEW | done 05:18 REVIEW-0443-B |
+| 11916 | B050 | REVIEW | done 04:52 REVIEW-5932 |
+| 11933 | B063 | FIX | done 04:48 TEAMWORK-AUDIT57 |
+| 11956 | B021 | UPDF-FIX | pending REV-0443 UPDF-FIX-U03-V4-PDF |
+| 11966 | B048 | UPDF-FIX | pending REV-0443 UPDF-FIX-U05-V4-KEEPOUT |
+| 11976 | B087 | UPDF-FIX | pending REV-0443 UPDF-FIX-U10-V1-KEEPOUT |
+| 11986 | B086.5 | UPDF-FIX | pending REV-0443 REVIEW-UNITS-DEF-R2 |
+| 12003 | B087.1 | CTX-GAP | done 05:21 CTX-GAP-B087-0443 |
+| 12013 | B050 | CTX-REVIEW | pending 04:51 ATOM-B050-1-X-R |
+| 12023 | B050 | EXEC-ATOM | review-failed 06:16 ATOM-B050-1-X-R |
+| 12033 | B066 | LAYER | pending 04:51 LAYER-U07-3D |
+| 12073 | B067 | DATA | pending 04:55 DATA-U07-COTTAGE |
+| 12088 | B063 | LAYER-camera | review-failed 05:26 LAYER-B063-3-R |
+| 12098 | ALL | CONVERGE | done 05:21 CONVERGE-0505-1213 |
+| 12108 | ALL | CTXREV | done 05:49 CTXREV-0513-1213 |
+| 12118 | B099-B103 | STD | done 05:18 LEARN-UNIT12-STANDARDS-V3 |
+| 12125 | ALL | REVIEW | done 05:21 REV-0513-1213 |
+| 12128 | B104-B105 | STD | done 05:19 LEARN-UNIT13-STANDARDS-V1 |
+| 12145 | B066-B078 | UPDF-CTX | done 05:26 UPDF-CTX-U07-0513 |
+| 12155 | B019 | REVIEW | done 05:21 REVIEW-10092 |
+| 12172 | B086 | FIX | done 05:17 TEAMWORK-AUDIT58 |
+| 12182 | B075.1 | BUILD | waiting-context 06:48 BUILD-B075-1 |
+| 12192 | B086.1 | BUILD | waiting-context 06:48 BUILD-B086-1 |
+| 12193 | B019 | TX | done 05:52 TX-B019-PROPERTY-R |
+| 12209 | B087.5 | CTX-GAP | done 05:26 CTX-GAP-U10-0513 |
+| 12219 | B095 | UPDF | pending 05:21 UPDF-FIX-U11V1 |
+| 12229 | B019 | TX | done-skip 05:30 TX-B019-PROPERTY-R-DUP0513-DUP12229 |
+| 12239 | ALL | FIX | pending 05:21 RENDER-SERVER-PROBE-0513 |
+| 12254 | B063 | LAYER-camera | done-partial 07:13 LAYER-B063-3-R2 |
+| 12264 | B050 | REVIEW | done 06:16 REVIEW-12023 |
+| 12274 | ALL | CONVERGE | done 05:49 CONVERGE-0535-1213 |
+| 12284 | B104-B104.6 | STD | done 05:48 LEARN-UNIT13-STANDARDS-V2 |
+| 12294 | B106-B107.2 | STD | done 05:48 LEARN-UNIT14-STANDARDS-V1 |
+| 12295 | B046 | EXEC | done 06:50 ATOM-B046-CROWD-R |
+| 12296 | B019 | EXEC | pending 05:46 TX-B019-IDENT-R2 |
+| 12304 | ALL | FIX | done 06:17 TEAMWORK-AUDIT59 |
+| 12314 | B019 | TX | pending 05:52 TX-B019-IDENTITY-R2 |
+| 12324 | B046 | ATOM | pending 05:52 ATOM-B046-PLATE-GAP |
+| 12334 | ALL | CONVERGE | pending 05:52 CONVERGE-TARGET-DIFF |
+| 12344 | ALL | TLDR | done 06:17 TLDR-0543 |
+| 12354 | ALL | CONVERGE | done 06:17 CONVERGE-0605-1213 |
+| 12364 | B099 | STD | done 06:16 LEARN-UNIT12-STANDARDS-V5 |
+| 12374 | B103 | STD | done 06:20 LEARN-UNIT13-STANDARDS-V4 |
+| 12384 | B050 | EXEC-ATOM | review-failed 07:13 ATOM-B050-1-X-R-R |
+| 12394 | B035.1 | UPDF | pending 06:18 UPDF-U03-EVIDENCE-FIX redo of 8474 evidence (REV-0613): consolidation_v4 frames done=1.0 cites ident4, row 9221 says ident4 NOT DONE final base + ear owed. Correct evidence/done, recompute score, rebuild PDF page1. Deadline 2026-12-13 07:30 EST. |
+| 12404 | B065 | LAYER | claimed 06:51 LAYER-B061-065-RETIME |
+| 12414 | ALL | CTXREV | done 06:19 CTXREV-0613-1213 |
+| 12431 | B002-B019 | GAP | done 06:25 GAP-0613-1213 |
+| 12432 | ALL | REVIEW | done 06:26 REV-0613-1213 |
+| 12449 | B066-B072 | UPDF-CTX | done 06:21 UPDFCTX-U07-0613 |
+| 12459 | B103 | STD | done 06:27 LEARN-UNIT13-STANDARDS-V5 |
+| 12476 | ALL | FIX | done 06:48 TEAMWORK-AUDIT60 |
+| 12493 | B074 | C | pending 06:25 CTX-C-B074-R |
+| 12510 | B078 | C | pending 06:25 CTX-C-B078-R |
+| 12520 | B036 | FIX | done 06:48 TIMEINSERT-SPACES-FIX |
+| 12530 | B036 | ATOM | done-partial 07:05 ATOM-B036-GHOST-CHIPS-END |
+| 12540 | B036 | ATOM | claimed 07:07 ATOM-B036-PERP-DRAW-ANCHOR |
+| 12550 | B103 | UNIT | done 06:31 UNIT13-LOCK |
+| 12560 | B103 | TX | pending 06:31 TX-U13-LOCK |
+| 12570 | B103 | UPDF | RUNNING 06:31 UPDF-MATCH-U13V1 |
+| 12580 | B051 | FIX | pending 06:32 VALIDATOR-SEAM-B051-B055 |
+| 12590 | B061 | FIX | pending 06:32 VALIDATOR-SEAM-B061-B065 |
+| 12600 | B063 | CONVERGE | done 06:48 CONVERGE-0635-1213 |
+| 12610 | ALL | CTXREV | done 06:44 CTXREV-0643-1213 |
+| 12620 | B036 | TLDR | done 06:56 TLDR-0633-1213 |
+| 12630 | B103 | STD | done 06:58 LEARN-UNIT13-STANDARDS-LOCK-REVIEW |
+| 12640 | B106 | STD | done-partial 06:49 LEARN-UNIT14-STANDARDS-V3 |
+| 12647 | ALL | CTX-GAP | done 06:45 GAPCLOSE-0643 |
+| 12664 | B099-B102 | UPDF-CTX | done 06:47 UPDFCTX-U12-0643 |
+| 12681 | ALL | CTX-REV | done 06:50 REV-0643 |
+| 12691 | ALL | FIX | done-partial 06:50 TEAMWORK-AUDIT61 |
+| 12701 | B035 | TX | pending 06:48 TX-B035-BRIDGE-R |
+| 12711 | B063 | LAYER-camera | pending 06:48 LAYER-B063-3-R2-R |
+| 12721 | B046 | REVIEW | duplicate-done 06:51 REVIEW-12295 |
+| 12731 | B065 | LAYER-assets | pending 06:49 LAYER-B065-2-R |
+| 12741 | B099 | STD | done-partial 06:52 LEARN-UNIT12-STANDARDS-V6 |
+| 12750 | B103 | UPDF | pending 06:53 UPDF-FIX-U13-PANELS |
+| 12760 | B036 | TLDR | done-partial 06:56 TLDR-0648-1213 |
+| 12761 | B051 | EXEC-ATOM | claimed 07:00 VAL-CONTIG-B051 |
+| 12762 | B056 | EXEC-ATOM | pending 06:57 VAL-CONTIG-B056 |
+| 12763 | B061 | EXEC-ATOM | pending 06:57 VAL-CONTIG-B061 |
+| 12764 | B066 | EXEC-ATOM | pending 06:57 VAL-CONTIG-B066 |
+| 12765 | B051 | EXEC-ATOM | pending 06:57 VAL-ALT-REPIN-B051-B064 |
+| 12766 | B036 | EXEC-ATOM | done-partial 07:12 VAL-MUSIC-FILL-STALE |
+| 12770 | B099 | STD | done-partial 06:56 LEARN-0654 |
+| 12780 | B101 | CTX | done 07:06 CTX-B101-RENUMBER |
+| 12790 | ALL | REVIEW | done 07:02 REVIEW-5673 |
+| 12800 | B099 | UNIT | done-partial 07:02 UNIT12-LOCK |
+| 12810 | B099 | TX | pending 07:02 TX-U12-LOCK |
+| 12820 | B099 | UPDF | RUNNING 07:02 UPDF-MATCH-U12V1 |
+| 12830 | B106 | UNIT | done-partial 07:02 UNIT14-LOCK |
+| 12840 | B106 | TX | pending 07:02 TX-U14-LOCK |
+| 12850 | B106 | UPDF | RUNNING 07:02 UPDF-MATCH-U14V1 |
+| 12860 | B063 | CONVERGE | done-partial 07:10 CONVERGE-0705-1213 |
+| 12877 | B103 | CTX | pending 07:13 CTX-UNITS-FUTURE-STAMP-0712 |

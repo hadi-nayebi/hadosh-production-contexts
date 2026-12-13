@@ -1,0 +1,105 @@
+[
+ {
+  "job_id": "VAL-MUSIC-FILL-STALE",
+  "author": "ravi",
+  "files": [
+   "context/reports/VAL-MUSIC-FILL-STALE.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "VAL-MUSIC-FILL-STALE.md": [
+    0,
+    1226
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: music.edits stale=0 on shipped head 2d09b0f7, music_fill --check exit 0, --write byte-identical cb927a8a, validator 15/36 before=after, no enqueue (no-op)",
+  "enqueued_at": 1797163972.5671096
+ },
+ {
+  "job_id": "ATOM-B050-1-X-R-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12384.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "review-failed",
+  "what": "review: effective no",
+  "enqueued_at": 1797164088.8638859
+ },
+ {
+  "job_id": "CTX-UNITS-FUTURE-STAMP-0712",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12877.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "create: UNITS future stamp fix row12877",
+  "enqueued_at": 1797164094.4368734
+ },
+ {
+  "job_id": "SYNC-MERGE-0716",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12540.md",
+   "jobs/ctx/12640.md",
+   "jobs/ctx/12691.md",
+   "jobs/ctx/12741.md",
+   "jobs/ctx/12760.md",
+   "jobs/ctx/5834.md",
+   "jobs/ctx/5835.md",
+   "jobs/ctx/7019.md"
+  ],
+  "lines_added": 119,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0716",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/units/unit-11/fresh_check_v1.md",
+   "context/units/unit-12/PROMPTS.md",
+   "context/units/unit-12/v1work/render/p01.proj.json",
+   "context/units/unit-12/v1work/render/p02.proj.json",
+   "context/units/unit-12/v1work/render/p06.proj.json",
+   "context/units/unit-13/v1work/render/p15.proj.json",
+   "context/units/unit-14/PROMPTS.md",
+   "context/units/unit-14/v1work/prompts_u14_v1.json"
+  ],
+  "lines_added": 403,
+  "lines_removed": 68,
+  "beat_bytes": {
+   "fresh_check_v1.md": [
+    0,
+    8487
+   ],
+   "PROMPTS.md": [
+    0,
+    6028
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

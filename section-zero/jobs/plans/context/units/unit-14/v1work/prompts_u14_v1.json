@@ -1,0 +1,75 @@
+{
+ "base": "Restyle this exact video frame as a comic-book panel (modern graphic-novel look: clean black ink outlines, flat cel shading with two or three tone steps, warm palette kept). Keep the same camera angle and composition. Do not add any speech balloons, captions or sound effects. Not newspaper style, no halftone dots. Same 16:9 framing. Keep the frame's own warm, dim amber lighting and its dark brown wood tones exactly: same brightness, same shadows, walls stay as dark and warm as in the frame. The computer's shell is brown on top and back with a cream bezel; the left wall is plaster, not stone.",
+ "panels": [
+  {
+   "panel": 1,
+   "beat": "B106",
+   "canvas": "unit-01/groundtruth/v1/p02.jpg",
+   "line": "Keep the WORDS and NUMBERS props exactly where they are, with the exact words \"WORDS\" and \"NUMBERS\", the open book, the computer with \"LLM\" on its screen. Add only one thing: the cream-and-green tray from the opening now rests on the table in the right foreground, empty, softly glowing at its edges (we have come back to the workshop). No other new objects or text.",
+   "prompt": "Restyle this exact video frame as a comic-book panel (modern graphic-novel look: clean black ink outlines, flat cel shading with two or three tone steps, warm palette kept). Keep the same camera angle and composition. Do not add any speech balloons, captions or sound effects. Not newspaper style, no halftone dots. Same 16:9 framing. Keep the frame's own warm, dim amber lighting and its dark brown wood tones exactly: same brightness, same shadows, walls stay as dark and warm as in the frame. The computer's shell is brown on top and back with a cream bezel; the left wall is plaster, not stone. Keep the WORDS and NUMBERS props exactly where they are, with the exact words \"WORDS\" and \"NUMBERS\", the open book, the computer with \"LLM\" on its screen. Add only one thing: the cream-and-green tray from the opening now rests on the table in the right foreground, empty, softly glowing at its edges (we have come back to the workshop). No other new objects or text."
+  },
+  {
+   "panel": 2,
+   "beat": "B106.1",
+   "canvas": "unit-02/groundtruth/v2/p21a.jpg",
+   "line": "Keep the tray card exactly: the three boats with tags \"canoe\", \"yacht\", \"galleon\", the tag \"c. 1600\", the slider track below. Remove the round \"4\" badge. Do not add any other text.",
+   "prompt": "Restyle this exact video frame as a comic-book panel (modern graphic-novel look: clean black ink outlines, flat cel shading with two or three tone steps, warm palette kept). Keep the same camera angle and composition. Do not add any speech balloons, captions or sound effects. Not newspaper style, no halftone dots. Same 16:9 framing. Keep the frame's own warm, dim amber lighting and its dark brown wood tones exactly: same brightness, same shadows, walls stay as dark and warm as in the frame. The computer's shell is brown on top and back with a cream bezel; the left wall is plaster, not stone. Keep the tray card exactly: the three boats with tags \"canoe\", \"yacht\", \"galleon\", the tag \"c. 1600\", the slider track below. Remove the round \"4\" badge. Do not add any other text."
+  },
+  {
+   "panel": 3,
+   "beat": "B106.2",
+   "canvas": "unit-01/groundtruth/v1/p14.jpg",
+   "line": "Inside the empty tray, add two glowing 3D tube arrows with cone heads, both starting from the same small origin dot at the tray's lower-left corner and pointing up-right almost the same way, one teal and one amber, close together but not identical. Every arrow is a real lit 3D glowing tube with a cone head (like neon glass), never a flat drawn line, never a flat fan or shaded area. No labels, no text.",
+   "prompt": "Restyle this exact video frame as a comic-book panel (modern graphic-novel look: clean black ink outlines, flat cel shading with two or three tone steps, warm palette kept). Keep the same camera angle and composition. Do not add any speech balloons, captions or sound effects. Not newspaper style, no halftone dots. Same 16:9 framing. Keep the frame's own warm, dim amber lighting and its dark brown wood tones exactly: same brightness, same shadows, walls stay as dark and warm as in the frame. The computer's shell is brown on top and back with a cream bezel; the left wall is plaster, not stone. Inside the empty tray, add two glowing 3D tube arrows with cone heads, both starting from the same small origin dot at the tray's lower-left corner and pointing up-right almost the same way, one teal and one amber, close together but not identical. Every arrow is a real lit 3D glowing tube with a cone head (like neon glass), never a flat drawn line, never a flat fan or shaded area. No labels, no text."
+  },
+  {
+   "panel": 4,
+   "beat": "B106.3",
+   "canvas": "unit-01/groundtruth/v1/p13.jpg",
+   "line": "The tray on the table is lifting off the table and tilting toward the camera, hovering a little above the wood; from its corner origin three glowing 3D tube arrows rise, one of them pointing straight up out of the tray into the air (a third direction). Every arrow is a real lit 3D glowing tube with a cone head (like neon glass), never a flat drawn line, never a flat fan or shaded area. No labels, no text.",
+   "prompt": "Restyle this exact video frame as a comic-book panel (modern graphic-novel look: clean black ink outlines, flat cel shading with two or three tone steps, warm palette kept). Keep the same camera angle and composition. Do not add any speech balloons, captions or sound effects. Not newspaper style, no halftone dots. Same 16:9 framing. Keep the frame's own warm, dim amber lighting and its dark brown wood tones exactly: same brightness, same shadows, walls stay as dark and warm as in the frame. The computer's shell is brown on top and back with a cream bezel; the left wall is plaster, not stone. The tray on the table is lifting off the table and tilting toward the camera, hovering a little above the wood; from its corner origin three glowing 3D tube arrows rise, one of them pointing straight up out of the tray into the air (a third direction). Every arrow is a real lit 3D glowing tube with a cone head (like neon glass), never a flat drawn line, never a flat fan or shaded area. No labels, no text."
+  },
+  {
+   "panel": 7,
+   "beat": "B106.5",
+   "canvas": "unit-01/groundtruth/v1/p01.jpg",
+   "line": "The computer screen no longer shows letters: it shows one glowing 3D tube arrow with a cone head on its green screen, softly lighting the bezel. Keep everything else in the room. No text anywhere.",
+   "prompt": "Restyle this exact video frame as a comic-book panel (modern graphic-novel look: clean black ink outlines, flat cel shading with two or three tone steps, warm palette kept). Keep the same camera angle and composition. Do not add any speech balloons, captions or sound effects. Not newspaper style, no halftone dots. Same 16:9 framing. Keep the frame's own warm, dim amber lighting and its dark brown wood tones exactly: same brightness, same shadows, walls stay as dark and warm as in the frame. The computer's shell is brown on top and back with a cream bezel; the left wall is plaster, not stone. The computer screen no longer shows letters: it shows one glowing 3D tube arrow with a cone head on its green screen, softly lighting the bezel. Keep everything else in the room. No text anywhere."
+  },
+  {
+   "panel": 8,
+   "beat": "B107",
+   "canvas": "unit-01/groundtruth/v1/p11.jpg",
+   "line": "Keep the wooden sign \"LANGUAGE MODELS\" on the back table exactly as it is. The computer screen now shows a pale cream paper page with the title \"Attention Is All You Need\" in two lines and grey text lines beneath (unreadable). Remove the word \"Google\". Keep the WORDS prop, the \"1, 2, 3...\" prop and the card on the table. No other text.",
+   "prompt": "Restyle this exact video frame as a comic-book panel (modern graphic-novel look: clean black ink outlines, flat cel shading with two or three tone steps, warm palette kept). Keep the same camera angle and composition. Do not add any speech balloons, captions or sound effects. Not newspaper style, no halftone dots. Same 16:9 framing. Keep the frame's own warm, dim amber lighting and its dark brown wood tones exactly: same brightness, same shadows, walls stay as dark and warm as in the frame. The computer's shell is brown on top and back with a cream bezel; the left wall is plaster, not stone. Keep the wooden sign \"LANGUAGE MODELS\" on the back table exactly as it is. The computer screen now shows a pale cream paper page with the title \"Attention Is All You Need\" in two lines and grey text lines beneath (unreadable). Remove the word \"Google\". Keep the WORDS prop, the \"1, 2, 3...\" prop and the card on the table. No other text."
+  },
+  {
+   "panel": 9,
+   "beat": "B107.1",
+   "canvas": "unit-01/groundtruth/v1/p06.jpg",
+   "line": "Replace the card and pencil on the right of the table with a long thin wooden ruler-like timeline track running across the table from left to right, with a small cream paper page sliding along it from the left end, and at the far right end a small blank glowing chat window frame (a rounded screen with an empty speech-box shape, no words). Keep WORDS and \"1, 2, 3...\" props. No other text, no numbers on the track.",
+   "prompt": "Restyle this exact video frame as a comic-book panel (modern graphic-novel look: clean black ink outlines, flat cel shading with two or three tone steps, warm palette kept). Keep the same camera angle and composition. Do not add any speech balloons, captions or sound effects. Not newspaper style, no halftone dots. Same 16:9 framing. Keep the frame's own warm, dim amber lighting and its dark brown wood tones exactly: same brightness, same shadows, walls stay as dark and warm as in the frame. The computer's shell is brown on top and back with a cream bezel; the left wall is plaster, not stone. Replace the card and pencil on the right of the table with a long thin wooden ruler-like timeline track running across the table from left to right, with a small cream paper page sliding along it from the left end, and at the far right end a small blank glowing chat window frame (a rounded screen with an empty speech-box shape, no words). Keep WORDS and \"1, 2, 3...\" props. No other text, no numbers on the track."
+  },
+  {
+   "panel": 10,
+   "beat": "B107.2",
+   "canvas": "unit-01/groundtruth/v1/p07.jpg",
+   "line": "Replace the card and pencil with the same long thin wooden timeline track across the table; along it, four small round brass markers glow warm amber one after another (the left two brightest), unlabelled; a small cream paper page sits near the middle of the track and a small blank glowing chat window frame at the right end. Keep WORDS and \"1, 2, 3...\" props. No text or numbers on the track.",
+   "prompt": "Restyle this exact video frame as a comic-book panel (modern graphic-novel look: clean black ink outlines, flat cel shading with two or three tone steps, warm palette kept). Keep the same camera angle and composition. Do not add any speech balloons, captions or sound effects. Not newspaper style, no halftone dots. Same 16:9 framing. Keep the frame's own warm, dim amber lighting and its dark brown wood tones exactly: same brightness, same shadows, walls stay as dark and warm as in the frame. The computer's shell is brown on top and back with a cream bezel; the left wall is plaster, not stone. Replace the card and pencil with the same long thin wooden timeline track across the table; along it, four small round brass markers glow warm amber one after another (the left two brightest), unlabelled; a small cream paper page sits near the middle of the track and a small blank glowing chat window frame at the right end. Keep WORDS and \"1, 2, 3...\" props. No text or numbers on the track."
+  },
+  {
+   "panel": 11,
+   "beat": "B107.3",
+   "canvas": "unit-01/groundtruth/v1/p10.jpg",
+   "line": "The computer screen shows a title card with the exact words \"CHAPTER ONE\" in clean capitals. Beside the computer on the table stands a small upright red card with a white play-triangle and the exact word \"SUBSCRIBE\". Keep the wooden sign \"LANGUAGE MODELS\", the WORDS prop and the \"1, 2, 3...\" prop. No other new text.",
+   "prompt": "Restyle this exact video frame as a comic-book panel (modern graphic-novel look: clean black ink outlines, flat cel shading with two or three tone steps, warm palette kept). Keep the same camera angle and composition. Do not add any speech balloons, captions or sound effects. Not newspaper style, no halftone dots. Same 16:9 framing. Keep the frame's own warm, dim amber lighting and its dark brown wood tones exactly: same brightness, same shadows, walls stay as dark and warm as in the frame. The computer's shell is brown on top and back with a cream bezel; the left wall is plaster, not stone. The computer screen shows a title card with the exact words \"CHAPTER ONE\" in clean capitals. Beside the computer on the table stands a small upright red card with a white play-triangle and the exact word \"SUBSCRIBE\". Keep the wooden sign \"LANGUAGE MODELS\", the WORDS prop and the \"1, 2, 3...\" prop. No other new text."
+  },
+  {
+   "panel": 12,
+   "beat": "B107.4",
+   "canvas": "unit-01/groundtruth/v1/p12.jpg",
+   "line": "Remove the WORDS and \"1, 2, 3...\" props and the card. In the middle of the table, the small cream-and-green tray rests on the wood glowing softly, with three small glowing 3D tube arrows standing in it from one corner. Every arrow is a real lit 3D glowing tube with a cone head (like neon glass), never a flat drawn line, never a flat fan or shaded area. The edges of the whole picture fall into a soft dark vignette like an end card. Keep the book and the computer (screen dark). No text.",
+   "prompt": "Restyle this exact video frame as a comic-book panel (modern graphic-novel look: clean black ink outlines, flat cel shading with two or three tone steps, warm palette kept). Keep the same camera angle and composition. Do not add any speech balloons, captions or sound effects. Not newspaper style, no halftone dots. Same 16:9 framing. Keep the frame's own warm, dim amber lighting and its dark brown wood tones exactly: same brightness, same shadows, walls stay as dark and warm as in the frame. The computer's shell is brown on top and back with a cream bezel; the left wall is plaster, not stone. Remove the WORDS and \"1, 2, 3...\" props and the card. In the middle of the table, the small cream-and-green tray rests on the wood glowing softly, with three small glowing 3D tube arrows standing in it from one corner. Every arrow is a real lit 3D glowing tube with a cone head (like neon glass), never a flat drawn line, never a flat fan or shaded area. The edges of the whole picture fall into a soft dark vignette like an end card. Keep the book and the computer (screen dark). No text."
+  }
+ ]
+}
