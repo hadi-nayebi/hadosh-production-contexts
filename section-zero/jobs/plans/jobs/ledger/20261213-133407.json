@@ -1,0 +1,145 @@
+[
+ {
+  "job_id": "CTXREV-1243-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTXREV-1243-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/17411.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTXREV-1243-1213.md": [
+    0,
+    232
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REF-U13 fill, gaps B098-B100 re-anchored, reviews5, unchecked gate L-583",
+  "enqueued_at": 1797184594.536038
+ },
+ {
+  "job_id": "MANIFESTO-1300-1213",
+  "author": "ravi",
+  "files": [
+   "context/B097.2.md",
+   "context/reports/MANIFESTO-1300-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/17691.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "B097.2.md": [
+    16153,
+    9121
+   ],
+   "MANIFESTO-1300-1213.md": [
+    0,
+    471
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 2026-12-13 13:00",
+  "enqueued_at": 1797185003.124424
+ },
+ {
+  "job_id": "LAYER-B071-1-R",
+  "author": "ravi",
+  "files": [
+   "context/B071.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B071.md": [
+    116776,
+    119062
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row15755 retry landed c4c3298 json_writes=1, 390px stills 15814/15903, flip 3289 done, 15755 done-unreviewed gaps_closed=0, producer report + citegate fixes",
+  "enqueued_at": 1797185486.312616
+ },
+ {
+  "job_id": "REV-CTX-1313",
+  "author": "ravi",
+  "files": [
+   "context/reports/REV-CTX-1313.md",
+   "jobs/ctx/17865.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REV-CTX-1313.md": [
+    0,
+    2202
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review 5 proof-hold rows all effective:no HOLD L-488 (REV-CTX-1313)",
+  "enqueued_at": 1797185960.0097864
+ },
+ {
+  "job_id": "TX-U11-LOCK",
+  "author": "ravi",
+  "files": [
+   "context/reports/TX-U11-LOCK.md",
+   "jobs/ctx/11822.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "TX-U11-LOCK.md": [
+    0,
+    2176
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "TX-U11-LOCK done-unreviewed: Unit 11 locked skeleton B095-B098.3 enqueued 1797186483410, pace 4.894-5.362, ASR 15/15, validator 2=2, identity render owed (queue timeout)",
+  "enqueued_at": 1797186709.800156
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-133254.json"
+  ],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch cf841c0 ledger (1 jobs)",
+  "enqueued_at": 1797186774.2116385
+ },
+ {
+  "job_id": "SYNC-MERGE-1333",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12810.md",
+   "jobs/ctx/13158.md",
+   "jobs/ctx/17912.md",
+   "jobs/ctx/3290.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ }
+]

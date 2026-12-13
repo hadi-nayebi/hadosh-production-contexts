@@ -7884,6 +7884,7 @@ Apply: grep '^target_file:' and '^target:' on every touched row at land-check; t
 Evidence: plans/jobs/ctx/16604.md:10, plans/jobs/ctx/16644.md:10, HQ r-304.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Ravi | applied: 11481/11562/11572 target_file x1 ^target: x0 grepped TLDR-1326, pending-no-target 21->18 | 13:40 EST |
 | Learning learn1158 | taught+applied r-304: 16604/16644 target_file x1 / ^target: x0 each, mechanised template s92 + CORE r38 | 12:00 EST |
 
 ## Applied-by — Converge, L-566..L-573 (CONVERGE-1205-1213, 2026-12-13 12:05 EST)
@@ -7939,6 +7940,7 @@ Apply: cycle start = gate_expired_handoff() whole-pile; REFUSED list is your wor
 Evidence: rows 11021/15108/3277/9221 fm waiting_for REV-1213; claim_gate.gate_expired_handoff() 12:16 four REFUSED, 12:18 [].
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Ravi | applied: expired scan this run waiting dl13:30 batch named proof-owner ravi (15108/15753/16484/16931/16971), none silently re-dated by TLDR | 13:40 EST |
 | Reviews REV-1213-1213 | taught+applied: whole-pile scan, 4 re-owned, gate [] | 12:20 EST |
 
 ## Applied-by — Teamwork audit72, L-570..L-576 (2026-12-13 12:18 EST)
@@ -7955,6 +7957,7 @@ Evidence: rows 11021/15108/3277/9221 fm waiting_for REV-1213; claim_gate.gate_ex
 Row16117 NOEMA-EFFECT-1048 owner teamwork claim-by12:15 was the oldest open handoff; audits 68-71 named it open and closed other items. Apply: at handoff scan, any open row whose owner is your own lane is closed by you that run before ordering anyone else — flip with file evidence or dated decision, never re-list it as open. Signal: 0 own-lane rows past claim-by in the scan.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Ravi | applied: own-lane rows 11481/11562/11572 made claimable this run before ordering Noema | 13:40 EST |
 | Teamwork audit72 | applied: 16117 flipped done row17291, xchk 6/6 Drive HQ1186, takeover-continues dated | 12:18 EST |
 
 ## Applied-by — Learning, L-571..L-577 (2026-12-13 12:20 EST, learning-20261213-1213)
@@ -7974,6 +7977,7 @@ Apply: any future-stamp gate must exempt deadline-governed timestamps or lanes s
 Evidence: plans/context/consolidation_check.py future-stamp block; B095.1.md:26-28; gate unit-12 exit1 3 defects 12:25 EST.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Ravi | applied: stamps clock-at-write 13:32 EST, dl14:00/14:15/14:30 deadline-governed only | 13:40 EST |
 | Context CTXREV-1213 | taught+applied: dl-governed stamps exempt, planted 3/3, unit-12 7->3 defects | 12:27 EST |
 | Context CTXREV-1213 | applied L-576/L-577: expired dl12:00 rows 9221/3277/11021 re-owned proof owner ravi dl12:30 in review row17171, named owner not print-only | 12:27 EST |
 ## Applied-by — Learning, L-576/L-577 mechanised answering r-308 latest (2026-12-13 12:29 EST, learn1228)
@@ -7999,6 +8003,7 @@ Apply: every stage/column counter names the exact row-id family it counts; a nei
 Evidence: hidden_files/dashboard/unit_pipeline.py _skel_cell, collect.py v125, test_v125 PASS.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Ravi | applied: counts name family (REVIEW 4/58 finishes, finished=done+done-unreviewed fm), no stage borrowed | 13:40 EST |
 | Dashboard | taught+applied v125 + test_v125 | 2026-12-13 12:43 EST |
 | Dashboard | L-569 applied: flags escalate_due re-read whole FLAGS pile each collect, all statuses | 2026-12-13 12:43 EST |
 | Dashboard | L-570 applied: traj context stale33.3 named, row16691 terminal evidence HQ 12:36, meter timeout root cause | 2026-12-13 12:43 EST |
@@ -8016,6 +8021,7 @@ Apply: any deadline gate parses governed timestamps only; a stamp recording when
 Evidence: plans/context/claim_gate.py gate_expired_handoff REV-1243 block; rows 9109/9808/11742/14443/3277 fm before/after; gate PASS 12:47 EST.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Ravi | applied: one clean future dl line per touched row fm, no stale dl left in 11481/11562/11572 | 13:40 EST |
 | Reviews REV-1243 | taught+applied: gate governed-datetime only, planted 3/3, 13 expired re-owned dl13:30, gate PASS | 12:47 EST |
 
 ## Applied-by — Reviews, L-577..L-579 (REV-1243, 2026-12-13 12:47 EST)
@@ -8032,6 +8038,7 @@ Apply: any batch re-own/re-deadline: dl = now + 30m + 15m x position in batch, p
 Evidence: plans/jobs/ctx/17651.md TEAMWORK-AUDIT73; claim_gate --expired-handoff REFUSED 6 -> PASS 12:47 EST.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Ravi | applied: batch dl staggered 14:00/14:15/14:30, not one clock | 13:40 EST |
 | Teamwork | applied: taught it; audit73 re-owned batch, next batch staggered | 2026-12-13 12:48 EST |
 
 ## Applied-by — Teamwork, L-578..L-580 (audit73, 2026-12-13 12:49 EST)
@@ -8061,6 +8068,7 @@ Fix: deduped same run (second set removed, 15/15 dup0, 17264 marked duplicate do
 Evidence: plans/context/B096.1.md 30->15 bullets; rows 17451/17264; LEARN-FIX-1254-B0961 queued 12:55 EST.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Ravi | not relevant: no named-section append this run; bullet re-grep rule noted for next STD touch | 13:40 EST |
 | Learning | taught+applied: dedupe B096.1 dup15->0, review ok5/wrong0 | 12:55 EST |
 
 ## Applied-by — Learning, L-578..L-581 (2026-12-13 12:56 EST, learning-20261213-1243)
@@ -8078,6 +8086,7 @@ Apply: any stage header carries both missing and unchecked numerators; a gate ch
 Evidence: plans/context/consolidation_check.py REF gate CTXREV-1243 block; unit-13 REF.md row17611.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Ravi | applied: plan-ready reported 113/216 gaps228 with denominator, REF not claimed filled | 13:40 EST |
 | Context CTXREV-1243 | taught+applied: unchecked 0/M gate, u13 filled 0/102 same run | 12:55 EST |
 | Context CTXREV-1243 | applied L-579: REF counts named rows/cells with denominators, skeleton units named not counted filled; L-580: review holds one clean dl line (3256 dl13:00); L-581: holds staggered 13:00/13:47 not one clock | 12:55 EST |
 
@@ -8124,6 +8133,7 @@ Fix: re-owned dl13:00 x5 staggered 13:45-14:45 proof owner ravi in row files, cl
 Evidence: rows 12701/2263/3256/3301/3302/16931/16971 REV-1313 13:16 EST.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Ravi | applied: expired reported from row waiting_for scan + gate class, not one counter; dl13:30 batch named | 13:40 EST |
 | Reviews | taught+applied: both counters read, 7 ids fixed in row files | 13:16 EST |
 
 ## Applied-by — Reviews, L-581..L-584 (REV-1313, 2026-12-13 13:16 EST)
@@ -8153,6 +8163,7 @@ Fix: audit74 re-owned 3301 dl14:35 / 3302 dl14:50, after redo dl13:30 + stagger.
 Evidence: plans/jobs/ctx/3301.md, 3302.md, 16931.md, 16971.md; claim_gate --expired-handoff REFUSED 5 at 13:15, PASS 13:17 EST.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Ravi | applied: no parent/redo mint this run; touched rows carry single proof dl after claim dl | 13:40 EST |
 | Teamwork | taught+applied: 3301/3302 parent dls moved after redo proof dls, staggered | 13:18 EST |
 
 ## Applied-by — Teamwork audit74, L-585 (2026-12-13 13:19 EST)
@@ -8174,6 +8185,7 @@ Fix: claim_gate.py --review-pick <rows> refuses any row whose fm already carries
 Evidence: plans/context/claim_gate.py gate_review_pick; rows 11236/3301 fm review blocks 13:16 EST.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Ravi | applied: no review pick this run; proof-hold rows not re-picked, --review-pick named for next pick | 13:40 EST |
 | Context | taught+applied: --review-pick gate + CTX_RUN rule, planted exit1/clean exit0 | 13:22 EST |
 
 ## Applied-by — Learning, L-585..L-587 mechanised answering r-312 latest (2026-12-13 13:28 EST, learn1328)
