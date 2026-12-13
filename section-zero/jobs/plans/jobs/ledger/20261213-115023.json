@@ -1,0 +1,89 @@
+[
+ {
+  "job_id": "STD-B091-2-1",
+  "author": "ravi",
+  "files": [
+   "context/B091.2.md",
+   "jobs/ctx/16644.md"
+  ],
+  "lines_added": 63,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B091.2.md": [
+    4299,
+    10781
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "STD-B091-2-1 done: B091.2 STANDARDS TARGETS 15 bullets, CPS 20.4 BREACH card hold >=3.53s",
+  "enqueued_at": 1797180382.2067666
+ },
+ {
+  "job_id": "STD-B091-1-1",
+  "author": "ravi",
+  "files": [
+   "context/B091.1.md",
+   "jobs/ctx/16604.md"
+  ],
+  "lines_added": 63,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B091.1.md": [
+    4380,
+    11193
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "STD B091.1 STANDARDS TARGETS 15 bullets CPS23.1 breach card hold >=5.1s",
+  "enqueued_at": 1797180399.3994575
+ },
+ {
+  "job_id": "CONVERGE-1135-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/16524.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1143 reviews 16524/11742/14443/14893/11021/3256 + L-567 wake scan",
+  "enqueued_at": 1797180450.0187464
+ },
+ {
+  "job_id": "SYNC-MERGE-1149",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5165.md",
+   "jobs/ctx/5166.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1150",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "knowledge/BREACHES.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

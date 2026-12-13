@@ -462,7 +462,7 @@ def gate_expired_handoff(plans=None, scope_rows=None, now_str=None, grace_min=15
     """Audit68 repeat expired handoff: 6176 claim_path check 09:00 pending at
     10:13, 3268/3289 waiting dl10:00 claimed, 14893 claim check 10:00 pending.
     pending-claim-path checks presence only; stale-claim fires at 90m age.
-    Refuse pending/claimed/running rows whose claim_path/waiting_for deadline
+    Refuse pending/claimed/running/done-unreviewed rows whose (audit71: done-unreviewed proof dl11:30 on 14443/11742 passed invisibly) claim_path/waiting_for deadline
     (dl/by/check HH:MM today, or full datetime) is >grace_min past with no
     future waiting_for dl. Re-own with owner+future dl, flip, or close."""
     import datetime as _dt, glob as _g, os  # audit70: os was undefined on import (CLI __main__ masked it); jobcommit import would refuse all
@@ -476,7 +476,7 @@ def gate_expired_handoff(plans=None, scope_rows=None, now_str=None, grace_min=15
         if scope_rows is not None and rid not in scope_rows: continue
         txt=open(jf,errors="ignore").read()
         fm=txt.split("---")[1] if txt.startswith("---") and txt.count("---")>=2 else txt[:2500]
-        if not re.search(r"^status:\s*\"?(pending|claimed|running)\"?\s*$",fm,re.M): continue
+        if not re.search(r"^status:\s*\"?(pending|claimed|running|done-unreviewed)\"?\s*$",fm,re.M): continue
         lines=[l for l in fm.splitlines() if re.match(r"^(claim_path|waiting_for):",l)]
         if not lines: continue
         deadlines=[]
@@ -684,8 +684,9 @@ if __name__=="__main__":
         os.makedirs(_td4+"/jobs/ctx")
         open(_td4+"/jobs/ctx/6176.md","w").write('---\nid: X\nstatus: pending\nclaim_path: "dispatcher refill, check claimed/done by 2026-12-13 09:00 EST"\n---\n')
         open(_td4+"/jobs/ctx/6177.md","w").write('---\nid: Y\nstatus: claimed\nwaiting_for: "row 6177 owner noema dl 11:00: bake"\nclaim_path: "owner flips by 2026-12-13 10:00 EST"\n---\n')
+        open(_td4+"/jobs/ctx/6178.md","w").write('---\nid: Z\nstatus: done-unreviewed\nwaiting_for: "row 6178 owner ravi dl 2026-12-13 09:30 EST: 390px still proof"\n---\n')
         e34=gate_expired_handoff(_td4,now_str="2026-12-13 10:13"); e35=gate_expired_handoff(_td4,scope_rows={6177},now_str="2026-12-13 10:13")
-    print("expired-handoff planted:", "FAIL as required" if len(e34)==1 and "6176" in e34[0] else f"FAIL {e34}", "| future-waiting good:", "PASS" if not e35 else f"FAIL {e35}")
+    print("expired-handoff planted:", "FAIL as required" if len(e34)==2 and "6176" in str(e34) and "6178" in str(e34) else f"FAIL {e34}", "| future-waiting good:", "PASS" if not e35 else f"FAIL {e35}")
     with _tf.TemporaryDirectory() as _td5:
         os.makedirs(_td5+"/context")
         open(_td5+"/context/COMPLETENESS.json","w").write('{"generated":"2026-12-13 10:13 EST","overall":55.2}')
@@ -694,4 +695,4 @@ if __name__=="__main__":
         open(_td5+"/context/completeness_history.jsonl","a").write('{"t":"2026-12-13 10:13","overall":55.2}\n')
         e37=gate_history_fresh(_td5,now_str="2026-12-13 10:42")
     print("history-fresh planted stale:", "FAIL as required" if e36 else "PASS BUG", e36, "| appended good:", "PASS" if not e37 else f"FAIL {e37}")
-    sys.exit(0 if e36 and not e37 and len(e34)==1 and not e35 and len(e32)==1 and not e33 and e30 and not e31 and e28 and not e29 and e26 and not e27 and e21 and e22 and e23 and _partial and e24 and not e25 and e19 and not e20 and e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)
+    sys.exit(0 if e36 and not e37 and len(e34)==2 and not e35 and len(e32)==1 and not e33 and e30 and not e31 and e28 and not e29 and e26 and not e27 and e21 and e22 and e23 and _partial and e24 and not e25 and e19 and not e20 and e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)
