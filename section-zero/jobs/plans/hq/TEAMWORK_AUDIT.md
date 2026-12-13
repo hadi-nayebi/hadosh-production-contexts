@@ -528,3 +528,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF unchanged 38779 B. L-425 taught, Teamwork applied L-420..L-424, stamp L-425.
 - Fix check (audit49, due 01:15/01:30): unrelated-lane block gone EFFECTIVE; 10527 flip EFFECTIVE, gaps credit NOT (rev0108 duplicate); 10526 verdict EFFECTIVE (this run).
 - Check: --landed-pending + --xchk-age exit0 by 01:50 EST; Noema gate pull + manifesto by 01:55; 10710 verdict.
+
+## Audit 51 — 2026-12-13 01:52 EST
+🔨 output: row 10900 TEAMWORK-AUDIT51 (claim_gate gate_verdict_pending reads review-block effective:no + done-unreviewed open + scope_rows, jobcommit scoped; planted REFUSED/scoped PASS/self-test exit0) + verdicts 10383/10384/10385/10386 yes, 10387 yes,corrected, 10397/10527 done verdict-no + redo 10893 minted owner noema + 10710 independent verdict yes; jobcommit queued.
+- Handoffs closed: oldest done-unreviewed 10383-10387 since 00:12 (bullets 8/7/8/8, cites 11/11/9/13 in-range nonempty, B087-107.md 230 + OBS 164 lines; 10387 gap.ending_revision_mirror OPEN named). Repeat fault: FAIL rows 10397 (00:58) + 10527 (rev0138) invisible to verdict gate (verdict: field only) — code fix, not prose. Open: 3254 running landed f71a963ff133 validator "did not finish" + no 390px still (landed-pending names only it); promotion 0397972 vs live 4:38 (Ravi phone/ear, dash-promo-0134).
+- Noema (Drive HQ fresh 877, n-606): local done 3/30m 6/3h 6/today (unconfirmed), json_writes 1 credited 3254 fwd0133, GH over cap n-598 6/5 + n-601 7/5 then 5/5,4/5,4/5; r-228 01:50 claim met (3254 claimed), flip honestly withheld (validator/still owed). Takeover on. t-order audit51: redo 10893 proof by 02:30, 3254 validator 0 + still, gate pull; film question B063 boatness label defined b072-075a vs first use B063.
+- BRIEF unchanged 38779 B. L-432 taught, Teamwork applied L-426..L-431, stamp L-432.
+- Fix check (audit50, due 01:50): --xchk-age PASS EFFECTIVE; 10710 verdict EFFECTIVE (this run); --landed-pending exit0 NOT EFFECTIVE on state (3254/10527 new landed entries; resolver code EFFECTIVE, no null-row refusal).
+- Check: --verdict-pending exit0 + --landed-pending names only 3254 by 02:20 EST; Noema redo 10893 flip by 02:30; 10900 verdict.

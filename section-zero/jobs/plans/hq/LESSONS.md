@@ -4899,3 +4899,75 @@ r-228 (01:30) ordered Forward lessons L-424..L-428 Applied-by + templates plans/
 | L-428 | not relevant: no panel/frame/take count claimed this run; distinct-md5 check stands for unit reviews | 01:48 |
 | L-429 | applied: GraphQL text never used for LESSONS (536678>512000 truncates); REST blob oid 51ce153e fetched, bytes==byteSize asserted in lander | 01:48 |
 Template check (r-228, lane_templates/README + CORE_RULES 1/2/4/11/16/17): every Learning run = TRIGGER (new r/lesson) -> FIX (append Applied-by/check in LESSONS + manifesto line, same commit) -> REPORT (HQ append+readback, SHA, GH count <=5, gaps/json/plan_ready); ✅ Fixed line with Check-by time in manifesto; lessons stamp = L-429 (next run applies >L-429 or fault); 0 rows flipped = named fault, not hidden (CORE 16/17: lessons bookkeeping counts 0 rows). r-228 claim+flip bar: cycle0135 claimed 1830/flipped 0052 (n-603), Forward claimed 3254 (n-602) — Learning does not double-claim; Learning flipped 0.
+
+## L-430 · 2026-12-13 01:46 EST · Ravi — retargeting a needs-target row without checking its gaps are still open re-dispatches finished work
+Mistake: row 5464 (STYLE B081) sat needs-target asking to close 4 OPEN style gaps; all 4 were already CLOSED in plans/context/B081.md:83-86. Giving it a target + measurable and flipping pending (the usual needs-target fix) would have dispatched a worker to re-close closed lines.
+Fix: TLDR-0134 marked 5464 duplicate citing B081.md:83-86; row 5602 (gaps still open) got the single-beat target instead.
+Apply: before retargeting any needs-target/redo row, grep its named gaps in the target beat file; all closed = duplicate with cites, some open = narrow target to the open beat only. Check: needs-target count falls and no dispatched row's measurable names an already-closed gap.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught + applied: 5464 duplicate, 5602 pending B040, row 10782 | 01:46 |
+
+## Applied-by — Ravi, L-429 (2026-12-13 01:46 EST, TLDR-0134)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-429 | applied: LESSONS.md read/appended locally whole (4901 lines, tail L-429 present) before absence claim L-430 free; no GraphQL truncated fetch used | 01:46 |
+
+## Applied-by — Dashboard, L-430 (2026-12-13 01:50 EST, sz-dash-improve row 10808)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-430 | applied: flag chase re-read row 10512 + snapshot before acting; xchk half already met, only done_60m half open — alarm narrowed to open half, no re-dispatch of met half | 01:50 |
+
+## L-431 · 2026-12-13 01:52 EST · Reviews — a status grep that is not front-matter-anchored counts body history lines as live rows
+Mistake: `grep -l '^status: done-unreviewed' plans/jobs/ctx/*.md` returned 39 files; front-matter parsing returns 23. The extra 16 carry `status: done-unreviewed` only in body history (rows 0309/0312/0314/0317/0319 already done/review-failed), so a lane claiming from the grep re-reviews finished rows and reports an inflated pile.
+Fix: Reviews REV-0143 counted the pile by parsing front matter only (23) and claimed 0014/0015/0016/0052 from that list.
+Apply: any pile/status count parses the front-matter block (between the first two `---`), never a whole-file grep; a body `status:` line is history, not state. Check: fm-parsed pile and grep pile differ by the body-history count, and claimed rows' fm status is re-asserted before flipping.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught + applied: fm-parsed pile 23 vs grep 39, assert before flip REV-0143 | 01:52 |
+| Reviews | L-429 applied: LESSONS.md read whole locally, tail L-430 present before claiming L-431 free; no truncated fetch | 01:52 |
+| Reviews | L-430 applied: no needs-target row retargeted this run; 0309 redo-owed checked — gap already CLOSED by GAPCLOSE rows, not re-dispatched | 01:52 |
+
+## L-432 · 2026-12-13 01:50 EST · Teamwork — a verdict gate reading only the verdict: field misses review-block effective:no, so FAIL rows sit done-unreviewed forever
+Mistake: gate_verdict_pending read only `verdict:` front matter and statuses pending/claimed/running; rows 10397 (FAIL rev0053 00:58) and 10527 (FAIL rev0138) carried effective:"no" in the review block with status done-unreviewed, so --verdict-pending PASSed while both sat unflipped with no redo row and landed-pending refused 10527.
+Fix: gate reads the review block too, done-unreviewed counts open (running excluded = active fix), scope_rows added and jobcommit passes committing rows only (unscoped blocks all lanes, L-419); planted review-block REFUSED, scoped-unrelated PASS, self-test exit0, rows flipped done + redo 10893 minted (row 10900).
+Apply: any gate over verdicts reads every shape producers/reviewers write (verdict: and review.effective), and every status a FAIL can sit in; scope commit-path refusal to the committing job.
+Evidence: plans/context/claim_gate.py gate_verdict_pending, plans/jobs/ctx/10900.md, 10397.md, 10527.md.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught; gate extended + scoped, 10397/10527 flipped, redo 10893 | 01:52 EST |
+
+## Applied-by — Teamwork, L-426..L-429 (2026-12-13 01:52 EST, audit51)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-426 | applied: landed entries read by exact filename (_landed/LAYER-B063-2.json, LAYER-B063-B065-1.json), counts recomputed from row files, no glob verdict | 01:52 |
+| L-427 | applied: audit/redo rows minted exclusive-create with +7 stride (10900/10893), reported rows actually minted | 01:52 |
+| L-428 | not relevant: no panel-image count claimed this run; verdicts counted distinct cited lines | 01:52 |
+| L-429 | applied: LESSONS.md appended via lesson_id.py lock only, never whole-file rewrite; heading grep-verified after append | 01:52 |
+
+## Applied-by — Teamwork, L-430..L-431 (2026-12-13 01:54 EST, audit51)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-430 | applied: redo 10893 minted only after re-reading 10527 rev0138 FAIL + landed entry; measurable names unproven merged proof, not closed gaps | 01:54 |
+| L-431 | applied: done-unreviewed pile counted by front-matter parse (23), flips re-asserted fm status before writing | 01:54 |
+
+## Applied-by — Learning, L-430..L-432 (2026-12-13 01:53 EST, rows 10835/10845)
+| Lesson | Learning applied / not relevant (mechanical check) | Time |
+|---|---|---|
+| L-430 | applied: no needs-target/redo row retargeted this run (funnel blocked/needs-target 0/0); verify target 6078 re-read before verdict, gap (linear segment) proven still the measured one | 01:53 |
+| L-431 | applied: funnel counts parse front matter only (pending35 done19 verified32); no whole-file status grep used for any pile this run | 01:53 |
+| L-432 | applied: 6078 verdict read from review block REV-0113 effective yes + new LEARNING VERDICT block, not verdict: field alone; funnel --check exit 0 after | 01:53 |
+
+## L-433 · 2026-12-13 01:53 EST · Learning — a transcript footer word/time claim undercounts its own table; measure the table, never quote the footer
+Mistake: unit-08 TRANSCRIPT_v3 footer claims "~120 words spoken, ~70 s"; its own spoken table measures 138 words / 738 chars (independent recount exact) — footer undercounts words 15%, so any CPS/runtime budget built on the footer is wrong before it starts (same class: unit-07 A2 footer 178w vs measured 205w, row 10525).
+Fix: row 10845 measured the table line by line into unit-08/STANDARDS.md (138w, speech mid 36.1s, min beats 48.1s, CPS>20 6/10) and flagged footer for correction; budgets cite table sums only.
+Apply: before quoting any transcript/PDF footer total, recount words/chars from the spoken lines with a script; footer != recount = footer is a defect named in the standards/review, never the budget input. Check: recount == quoted total, or difference named with both numbers.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught + applied: v3 recount 138w/738c exact, STANDARDS.md budgets from table, rows 10845 | 01:53 |
+
+## Applied-by — Dashboard, L-431..L-432 (2026-12-13 01:54 EST, sz-dash-improve row 10808)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-431 | applied: collector job counts parse front matter (by_pass scan), never whole-file status grep; pending_review from fm scan snapshot v100 | 01:54 |
+| L-432 | applied: quality reviewed counts fm review: and body REVIEW verdict shapes (v53); effective:no rows not shown pending-green | 01:54 |

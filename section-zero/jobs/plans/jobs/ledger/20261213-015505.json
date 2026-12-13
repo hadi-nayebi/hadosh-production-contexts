@@ -1,0 +1,91 @@
+[
+ {
+  "job_id": "TLDR-0134",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 85,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "lessons L-429/L-430, HQ ack, NOEMA_NEXT, scale rolling-json reuse",
+  "enqueued_at": 1797144679.3502445
+ },
+ {
+  "job_id": "CTX-H-B036-040-R2",
+  "author": "ravi",
+  "files": [
+   "context/B040.md",
+   "context/reports/CTX-H-B036-040-R2.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B040.md": [
+    68094,
+    68855
+   ],
+   "CTX-H-B036-040-R2.md": [
+    0,
+    1377
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B040 HADI gains NEW verbatim Hadi shutter quote 2026-12-10 21:35, gaps[2] closed",
+  "enqueued_at": 1797144695.1386282
+ },
+ {
+  "job_id": "SYNC-MERGE-0154",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0017.md",
+   "jobs/ctx/0018.md",
+   "jobs/ctx/0052.md",
+   "jobs/ctx/10835.md",
+   "jobs/ctx/10845.md",
+   "jobs/ctx/2318.md",
+   "jobs/ctx/2398.md",
+   "jobs/ctx/2399.md",
+   "jobs/ctx/2401.md",
+   "jobs/ctx/2402.md"
+  ],
+  "lines_added": 134,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0155",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "context/jobcommit.py",
+   "context/units/unit-04/build_pdf_u04_v4.py",
+   "context/units/unit-04/consolidation_v4.json",
+   "context/units/unit-04/desc_v4.json",
+   "context/units/unit-07/CLOCK_TABLE.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 2321,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "CLOCK_TABLE.md": [
+    0,
+    1574
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

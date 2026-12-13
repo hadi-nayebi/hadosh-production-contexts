@@ -136,19 +136,29 @@ def gate_landed_pending(plans=None, scope_rows=None, scope_jobs=None):
         if st!='done': errs.append(f"landed-pending REFUSED: {e.get('job')} row {row} _landed {e.get('entry_hash')} but status={st} (flip done with verdict same run, L-361)")
     return errs
 
-def gate_verdict_pending(plans=None):
+def gate_verdict_pending(plans=None, scope_rows=None):
     """Audit42/row9678: verdict effective:no left status pending (9431, 21:04,
     redo 9511 already minted) = dead handoff another lane re-claims. Refuse any
-    row whose front-matter verdict is NO but status is still open."""
+    row whose front-matter verdict is NO but status is still open.
+    Audit51 repeat: review-block effective:"no" (not verdict:) on
+    done-unreviewed rows 10397 (00:58) + 10527 (rev0138) was invisible to this
+    gate, so FAIL rows sat unflipped with no redo row while --verdict-pending
+    PASSed. Read the review block too; done-unreviewed counts open (running is
+    an active fix, excluded). scope_rows (audit49 lesson): jobcommit refuses
+    only rows the committing job owns; standalone CLI stays unscoped."""
     import os, glob
     plans = plans or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     errs=[]
     for f in sorted(glob.glob(os.path.join(plans,'jobs','ctx','*.md'))):
-        txt=open(f,errors='ignore').read(2500)
-        fm=txt.split('---')[1] if txt.startswith('---') and txt.count('---')>=2 else ''
+        row=os.path.basename(f)[:-3]
+        if scope_rows is not None and row not in {str(r) for r in scope_rows}: continue
+        txt=open(f,errors='ignore').read(3000)
+        parts=txt.split('---')
+        fm='---'.join(parts[1:3]) if txt.startswith('---') and len(parts)>=3 else '---'.join(parts[:2])
         st=re.search(r'^status:\s*(\S+)',fm,re.M); v=re.search(r'^verdict:\s*(.+)',fm,re.M|re.I)
-        if st and v and st.group(1) in ('pending','claimed','running') and re.search(r'effective:\s*no|^\s*NO\b',v.group(1),re.I):
-            errs.append(f"verdict-pending REFUSED: row {os.path.basename(f)[:-3]} verdict NO but status={st.group(1)} (flip done + redo/supersede cite same run)")
+        no = bool(re.search(r'^\s+effective:\s*"?no\b',fm,re.M)) or bool(v and re.search(r'effective:\s*no|^\s*NO\b',v.group(1),re.I))
+        if st and no and st.group(1) in ('pending','claimed','done-unreviewed'):
+            errs.append(f"verdict-pending REFUSED: row {row} verdict NO but status={st.group(1)} (flip done + redo/supersede cite same run)")
     return errs
 
 
@@ -292,5 +302,7 @@ if __name__=="__main__":
         e15=gate_verdict_pending(_td)
         open(_td+"/jobs/ctx/9431.md","w").write("---\nstatus: done\nverdict: NO \u2014 effective: no\n---\n")
         e16=gate_verdict_pending(_td)
-    print("verdict-pending planted:", "FAIL as required" if e15 else "PASS BUG", e15, "| flipped good:", "PASS" if not e16 else f"FAIL {e16}")
-    sys.exit(0 if e15 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)
+        open(_td+"/jobs/ctx/10527.md","w").write('review:\n  effective: "no"\n---\nid: X\nstatus: done-unreviewed\n---\n')
+        e17=gate_verdict_pending(_td); e18=gate_verdict_pending(_td,scope_rows={99999})
+    print("verdict-pending planted:", "FAIL as required" if e15 else "PASS BUG", e15, "| flipped good:", "PASS" if not e16 else f"FAIL {e16}", "| review-block done-unreviewed:", "FAIL as required" if e17 else "PASS BUG", e17, "| scoped unrelated:", "PASS" if not e18 else f"FAIL {e18}")
+    sys.exit(0 if e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)
