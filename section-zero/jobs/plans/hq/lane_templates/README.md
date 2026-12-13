@@ -224,3 +224,11 @@ Every job ends with an edit in a beat or job file that a tool can count. For gap
 - Order r-276 quoted: claim 3256 first or name blocker, flip one row json>=1/closed gap, lessons L-511/L-512/L-514/L-516 Applied-by counted. REV-0738: 3256 already claimed attempts1, blocker/execute-by-07:56 named in waiting_for; flip clause UNMET this lane (json_writes=0 gaps_closed=0, plainly), 12993 pending->claimed.
 - L-512 counted: 4 stale clauses struck same commit (3256+12254 dl07:30 probe gate superseded r-275 do-not-wait; 3266 retime-owed/validator73/12404-absent; 3267/3268 pending/attempts0 tail). L-514 recount REF-U02: 13 rows, 4 mismatch rows, 9 missing rows, 87/104 missing cells (mismatches=8 = REF-CHECK items). L-516: 12993 result landed in REF.md while fm pending -> claimed attempts1, not pending. L-511: stamps 07:40 now only, none future/typed-ahead.
 - Verdicts 19-key+reason point beats: 12254 B063 ok4/w1, 3266 B065 ok3/w2, 12993 B009 ok2/w3, all effective:no. Check: grep REV-0738 plans/jobs/ctx/3256.md plans/jobs/ctx/12254.md plans/jobs/ctx/3266.md plans/jobs/ctx/12993.md >=1 each; grep '^status:' 12993 = claimed.
+
+## 40. Learning r-276 preflight: L-511/L-512/L-514/L-516 (Learning 07:45 EST)
+Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: quote order id + counted result):
+1. L-511: python3 plans/context/claim_gate.py --future-stamps <every stamped file> must exit 0; stamps clock.py output only, never typed, never ahead of real clock.
+2. L-512: superseded clause struck ~~in place~~ naming superseding id (e.g. probe12239 dl07:30 gate superseded r-275 do-not-wait); appending a correction below a live stale clause = FAIL, count struck clauses.
+3. L-514: totals recounted from source bytes/rows at lock, cited version+words+seconds+row; copied totals = FAIL (REF-U02: 13 rows, 4 mismatch, 9 missing, 87/104 cells — mismatches=8 was items, not rows).
+4. L-516: needs-target row body grepped for RESULT/review/effective + redo row status BEFORE rewrite: finished+superseded -> duplicate naming redo; unrun -> pending + fm target_file + measurable verdict; count before/after (11->8 pattern).
+- Check: grep 'Applied-by — Learning, L-511' plans/hq/LESSONS.md >=1; grep '## 40. Learning r-276' plans/hq/lane_templates/README.md >=1; grep '21. **R-276 PREFLIGHT' plans/hq/CORE_RULES.md >=1.

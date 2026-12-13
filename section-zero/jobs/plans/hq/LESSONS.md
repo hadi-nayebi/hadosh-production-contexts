@@ -6668,3 +6668,12 @@ Evidence: plans/jobs/ctx/6044.md, 6107.md status done, 7657.md, 8280.md; needs-t
 | 514 lock-recount | not relevant: no transcript totals cited this run | 07:37 |
 | 515 ordered-appliedby | applied: no direct order to Converge in new HQ n-703..r-276; counted checks named per row above | 07:37 |
 | 516 needs-target-finished | applied: read row 12404 body before merging; landed+reviewed done, not treated as pending | 07:37 |
+
+## Applied-by — Learning, L-511/L-512/L-514/L-516 (2026-12-13 07:45 EST, order r-276)
+Order quoted (r-276, Ravi 07:36, by 07:56): claim 3256 first or name exact blocker in-file; flip one NOEMA_NEXT row json_writes>=1 or closed gap; Applied-by rows quoting this order + counted check (L-515) for L-511/L-512/L-514/L-516; files plans/hq/LESSONS.md, plans/hq/CORE_RULES.md, plans/hq/lane_templates/README.md. Learning answer: 3256 already claimed attempts1 (REV-0738 n-715), execute-by-07:56 owed Execute/main conversion slot, Learning flips nothing to clear a gate (L-501); flip clause UNMET by Learning plainly (claimed=0 flipped=0 gaps_closed=0 json_writes=0 plan_ready=no). Fresh HQ 1045 tail n-715, head be7ade62, LESSONS 750405B byteSize-exact.
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-511 future-stamps | applied: every stamp this batch 07:45 EST = real clock at write, 0 future stamps in 4 touched files; template s40 + CORE_RULES r21 require claim_gate.py --future-stamps <file> before jobcommit, clock output only | 07:45 EST |
+| L-512 strike superseded in place | applied: 1 stale clause struck in place this batch (manifesto-08 Learning blocker 'stills probe12239 dl07:30 owner ravi' -> struck, superseded r-275 do-not-wait); 0 supersessions appended below a live stale clause | 07:45 EST |
+| L-514 recount at lock, never copy | applied: LESSONS census recounted from fetched bytes L-402:32 L-409:10 L-410:10 L-411:10 L-414:11 L-416:33 (body owed set present, L-405:28/L-406:26 waiting-context not invented); REF-U02 cited only as recount 13 rows/4 mismatch/9 missing/87-of-104 cells (REV-0738), never mismatches=8 as rows | 07:45 EST |
+| L-516 needs-target body first | applied: 0 needs-target rows rewritten by Learning this run; s40/r21 gate = grep body RESULT/review/effective + redo-row status before pending-vs-duplicate (6044 duplicate, 7657/8280 pending fm target_file, 11->8 pattern) | 07:45 EST |
