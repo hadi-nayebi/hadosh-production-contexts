@@ -13,8 +13,8 @@ Overruns are CPU load (4 validators in parallel: one run took 7:45) and lock wai
 Check JSON first (P099 rule), render only flagged spots. Log each check row.
 
 ## Scope (PIPELINE_LESSONS §3.6)
-- **Per change** (one EXECUTE commit): owner's-eye check = the changed beats rendered and played at 412×915 (proxy or live
-  player), as Hadi will see them, **plus** only the checks the change touches (e.g. a JSON-P job: sync + pulse rule; a label
+- **Per change** (one EXECUTE commit): owner's-eye check = the changed beats seen at 412×915 (warm PNG frames or the live
+  player; never a review clip, Hadi 2026-12-13), as Hadi will see them, **plus** only the checks the change touches (e.g. a JSON-P job: sync + pulse rule; a label
   job: legibility over time; a motion job: motion f-by-f + rim) + validator + identity outside the range.
 - **Full panel** (steps 3–10 all) once per finished unit (a whole stretch before it is called done).
 - Grade against the professional reference / standard, never against our own previous version.

@@ -23,7 +23,7 @@ asks you to. Anything you cannot do as written: stop that row and write why to P
    local minimum); stress=2 for second-syllable stress. Scene time = clip time[0] + onset.
 4. Write signals named `pulse-<object>-bNNN` (into YOUR fragment's `signals`), `at` = onset − attack − 0.02, plus
    `mention` and `sync` fields; add `{"signal":..., "out":"scale","gain":1}` to the object's scale track `add` list.
-5. Check spacing (≥0.5 s, no overlap across objects) with a script; validator; proxy; listen+watch at 1×.
+5. Check spacing (≥0.5 s, no overlap across objects) with a script; validator; warm PNG frames + listen to the range audio.
 
 ## Verification before done
 Every pulse has a matching spoken word in the transcript; peak within 45 ms of the onset (print table); no overlaps.

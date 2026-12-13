@@ -19,7 +19,7 @@ progression rule: 1D = flat sticker print, 2D/3D = object), size in scene px, wh
    premultiplied-safe edges; save as WebP lossless or PNG under `system/scenes/assets/opening/muse/<stretch>/<J>-<name>.png`.
 3. Register it in YOUR fragment `assets` (`{"<id>": {"src": "assets/opening/muse/<stretch>/...", "w":..,"h":..,"sha256":..}}`)
    and point the node at it (JSON-1 style edit). Never overwrite a shared asset file in place.
-4. Validator; proxy; zoom crop at 100 % and at phone size (412 px wide) for legibility; compare with the reference side by side.
+4. Validator; warm PNG frame; zoom crop at 100 % and at phone size (412 px wide) for legibility; compare with the reference side by side.
 
 ## Verification before done
 Text spelled exactly as the instruction; legible at 412×915; matches the material stage; contrast ≥ 4.5:1 against its

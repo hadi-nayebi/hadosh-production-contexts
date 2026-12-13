@@ -17,7 +17,7 @@ baked text, wrong crop/perspective), target asset id.
 2. Fix by geometry or pixel ops with a script (PIL/numpy): rectify through the camera model (`b009-assets/cam.py`),
    alpha-matte cleanup, colour match. No generative fill unless the plan says so (and then label it in the asset `why`).
 3. Save new file namespaced (`<stretch>/<J>-<name>.webp`), register in your fragment's `assets` (new id or new src for
-   the id your stretch owns), validator, proxy, before/after crop pair.
+   the id your stretch owns), validator, warm PNG frame, before/after crop pair.
 
 ## Verification before done
 Before/after crop at 100 % shows the defect gone and nothing new (no seams, halos, mirrored strips); same placement.

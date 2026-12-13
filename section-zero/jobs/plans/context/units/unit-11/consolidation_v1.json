@@ -1,4 +1,7 @@
 {
+ "version": "v1",
+ "raw": 66.0,
+ "total": 66.0,
  "eta_final_est": "after Hadi's visual review + TX-U11-LOCK audio (row 11822) + Noema cross-check",
  "cover_note": "v1 = first version. Visuals NOT reviewed by Hadi: capped at 79 until he reviews clear visuals (Hadi 03:47).",
  "items": [
@@ -12,7 +15,7 @@
    "label": "Actual visual on every panel (real 3D, NEW VISUAL)",
    "weight": 25,
    "done": 1.0,
-   "evidence": "17 Blender renders from seeded data (tubes + cones, no planes, no fans); fresh-check verdicts decide via visual_gate."
+   "evidence": "17 Blender renders, panels_v1 17/17 distinct md5, desc_v1 keepout 17/17 measured by keepouts_v1.py (0 balloon overlaps, row 12219); fresh-check verdicts decide via visual_gate."
   },
   {
    "label": "Timed description (one clock)",
@@ -24,7 +27,7 @@
    "label": "Fresh independent panel check",
    "weight": 10,
    "done": 1.0,
-   "evidence": "3 rounds by 3 different fresh checkers: v1 4/17, v2 14/17, v3 3/3 re-check -> 17/17 CONFIRMED (fresh_check_merged.md). Cosmetic notes left: totals glow white not gold; P5 house leaf reads as a dot; P13 colour plan."
+   "evidence": "3 rounds by 3 different fresh checkers: fresh_check_v1.md 4/17, fresh_check_v2.md 14/17, fresh_check_v3.md 3/3 re-check -> 17/17 CONFIRMED (fresh_check_merged.md). Cosmetic notes left: totals glow white not gold; P5 house leaf reads as a dot; P13 colour plan."
   },
   {
    "label": "Strengths and weaknesses",
@@ -66,7 +69,8 @@
  "changes": [
   "v1 = first version: 17 NEW VISUAL panels, real 3D tubes+cones (Blender), map left / words with arrows right (Hadi 03:59).",
   "Round-1 fresh check (fresh_check_v1.md) found 13 OFF: balloon order P7/P15, labels on totals P4/P6/P8/P9/P10/P11, P10 missing 'to bring the keeper home', P11 first total not dimmed, P12 not two sentence arrows, P13 no paragraph layer, P14 prompt blob/spill, P17 both branches bright, P5 crushed house chain.",
-  "All 13 fixed and re-rendered; round 2 (fresh_check_v2.md, different checker): 14/17 CONFIRMED, P5/P6/P12 map-label OFF; fixed; round 3 (fresh_check_v3.md, third checker): P5/P6/P12 CONFIRMED -> 17/17 (fresh_check_merged.md)."
+  "All 13 fixed and re-rendered; round 2 (fresh_check_v2.md, different checker): 14/17 CONFIRMED, P5/P6/P12 map-label OFF; fixed; round 3 (fresh_check_v3.md, third checker): P5/P6/P12 CONFIRMED -> 17/17 (fresh_check_merged.md).",
+  "Row 12219 fix: desc_v1 keepout measured 17/17 (keepouts_v1.py, 0 balloon overlaps), consolidation internal version v1 + raw/total 66.0 stated; panels/PDF/fresh artifacts verified landed."
  ],
  "left": [
   "Hadi reviews the visuals (cap 79 until then).",

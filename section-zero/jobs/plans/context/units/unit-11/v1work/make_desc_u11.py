@@ -49,5 +49,11 @@ for b, bb in beats.items():
     if bb['syl'] == 0: continue
     j = ' '.join(x for p in P if p['beat'] == b for x in p['balloons'])
     assert j == bb['text'], (b, j, bb['text'])
-json.dump(dict(version='v1', beats=beats, panels=P, total_s=round(t, 1)), open(os.path.join(H, '..', 'desc_v1.json'), 'w'), indent=1, ensure_ascii=False)
+import sys; sys.path.insert(0, os.path.join(H, '..'))
+import keepouts_v1 as KO
+_pv = json.load(open(os.path.join(H, '..', 'panels_v1.json')))['panels']
+KO.apply(P, _pv)
+_d = dict(version='v1', beats=beats, panels=P, total_s=round(t, 1),
+          keepout_method='content boxes balloons must not cover, measured by keepouts_v1.py; 0 overlaps with balloon_boxes')
+json.dump(_d, open(os.path.join(H, '..', 'desc_v1.json'), 'w'), indent=1, ensure_ascii=False)
 print('total est', round(t, 1), 's', len(P), 'panels')

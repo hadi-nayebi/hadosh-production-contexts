@@ -3,7 +3,7 @@ Family: FIX (EXECUTE). Output doc: execution log `EXE-<J>`. Land via `plans/cont
 
 ## Target
 Edit + validator **≤ 0:35** (measured median 0:34, n=4, p25–p75 0:27–0:35). Standalone: + one warm PNG frame (8 s hold);
-a review proxy (RND-R 1:23) only when it ends a composite or the plan asks.
+no review proxy, ever (Hadi 2026-12-13 14:04: no review clips; frames + live link).
 
 ## Scope
 Run only your execution-list row(s) from the PLAN, exactly as written; record the plan's effectiveness metric if the row
@@ -17,15 +17,15 @@ Instruction doc row: node id (or clip / signal id), track/key, old value, new va
 2. Find the owner fragment: `grep -l '"id": "<node>"' system/scenes/section-zero/*.json` (or root for set/grade/master).
 3. Edit with a small script, never by hand-typing JSON: load the fragment, find the node, assert the OLD value equals the
    instruction's old value (stops if someone changed it), set the new value and its `why`, dump with `indent=1`.
-4. Universal verification (COMMON §3): validator 0/0/0, proxy of the beat ±1 s, look at it.
+4. Universal verification (COMMON §3): validator 0/0/0, warm PNG frames of the beat ±1 s, look at them.
 5. `stage_writer.py enqueue $J --root <wt> --base-from <pristine> --msg "execute/ready: <beat> <node>.<track> old→new (<PLN id>)" <rel>`.
-6. Execution log: old/new values, validator line, proxy link (Drive review-clips), commit link.
+6. Execution log: old/new values, validator line, frame sheet link, commit link.
 
 ## Verification before done
-Old value asserted, validator `0 errors, 0 warnings`, smoothness 0, proxy watched, untouched beats identical.
+Old value asserted, validator `0 errors, 0 warnings`, smoothness 0, frames looked at, untouched beats identical.
 
 ## Timing rows
-Written by `sz_job.py job end` (category JSON-1). If you also render, log the RND-R separately (own start/end).
+Written by `sz_job.py job end` (category JSON-1). No renders (no review clips).
 
 ## Worked example (real)
 v10, 19:07–19:09 ravi: music ×0.5 on 7 score clips. `audio-fix/apply.py IN OUT GAIN_DB` asserted

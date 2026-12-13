@@ -2,6 +2,64 @@
  "version": "v2",
  "panels": [
   {
+   "panel": 3,
+   "beat": "B106.2",
+   "img": "p03.jpg",
+   "visual": "new",
+   "source": "v2work/gen/media-generation-u14v2-p03-empty-0-c1b33b93-2ee3-4bc5-922f-6e0f09d5f877.webp",
+   "balloons": [
+    "A direction could.",
+    "Two words can point alike in more than one way."
+   ],
+   "tags": [
+    "3D arrows (Blender) from one origin inside the tray corner"
+   ],
+   "balloon_boxes": [
+    [
+     0.03,
+     0.035,
+     0.249,
+     0.144
+    ],
+    [
+     0.255,
+     0.035,
+     0.791,
+     0.144
+    ]
+   ],
+   "area": 0.083,
+   "lettering": [
+    "B 50px, min 50px, keywords 0, words 3, box (0.03, 0.03, 0.25, 0.14), hand-switch 0/16",
+    "B 50px, min 50px, keywords 0, words 10, box (0.25, 0.03, 0.79, 0.14), hand-switch 0/38",
+    "area 8%, keep-outs clear"
+   ]
+  },
+  {
+   "panel": 5,
+   "beat": "B106.3",
+   "img": "p05.jpg",
+   "visual": "new",
+   "source": "v2work/render/p05.png",
+   "balloons": [
+    "until they could tell apart almost anything we say."
+   ],
+   "tags": [],
+   "balloon_boxes": [
+    [
+     0.03,
+     0.035,
+     0.59,
+     0.144
+    ]
+   ],
+   "area": 0.061,
+   "lettering": [
+    "B 50px, min 50px, keywords 0, words 9, box (0.03, 0.03, 0.59, 0.14), hand-switch 2/43",
+    "area 6%, keep-outs clear"
+   ]
+  },
+  {
    "panel": 12,
    "beat": "B107.3",
    "img": "p12.jpg",

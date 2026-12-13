@@ -18,7 +18,7 @@ Model, the move (frames or scene times, easing), camera poses per frame, frame r
 2. Separate shadow sequence if the object moves over a surface.
 3. Assemble frames as an image-sequence asset (or atlas) in your stretch folder; JSON node plays it with a frame clock
    (see `b008-close/apply_close.py`: replaces 2D approximation with the real 3D move inside the renders).
-4. Validator; 30 fps motion check (frame-to-frame centroid steps smooth, no repeated frames); proxy.
+4. Validator; 30 fps motion check (frame-to-frame centroid steps smooth, no repeated frames) from warm PNG frames; no proxy clip.
 
 ## Verification before done
 Every frame present (count = frames planned), no duplicated consecutive frames, motion steps smooth, object locked to

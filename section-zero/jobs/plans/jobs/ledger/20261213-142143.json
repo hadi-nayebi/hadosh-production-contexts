@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "UPDF-FIX-U11V1",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-FIX-U11V1.md",
+   "context/units/unit-11/consolidation_v1.json",
+   "context/units/unit-11/fresh_check_v1.md",
+   "context/units/unit-11/v1work/make_desc_u11.py"
+  ],
+  "lines_added": 56,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "UPDF-FIX-U11V1.md": [
+    0,
+    1916
+   ],
+   "fresh_check_v1.md": [
+    8487,
+    9181
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed keepout 17/17 consolidation_check exit0 PDF rebuilt",
+  "enqueued_at": 1797189478.2078211
+ },
+ {
+  "job_id": "SYNC-MERGE-1421",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12013.md",
+   "jobs/ctx/12314.md",
+   "jobs/ctx/12324.md",
+   "jobs/ctx/12580.md",
+   "jobs/ctx/12731.md",
+   "jobs/ctx/13158.md",
+   "jobs/ctx/18348.md",
+   "jobs/ctx/18508.md",
+   "jobs/ctx/18628.md",
+   "jobs/ctx/5363.md"
+  ],
+  "lines_added": 177,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1421",
+  "author": "ravi",
+  "files": [
+   "context/queue_tiers.py",
+   "context/units/unit-07/render_v3/log_r11.txt",
+   "context/units/unit-07/render_v3/log_r12.txt",
+   "context/units/unit-07/render_v3/progress.txt",
+   "context/units/unit-07/render_v3/r12.json",
+   "context/units/unit-07/render_v3/rt11.json",
+   "context/units/unit-12/panels_v2.json",
+   "context/units/unit-14/panels_v2.json",
+   "playbooks/ASSET-REMOVE.md",
+   "playbooks/ATOMIC_MEDIANS.md",
+   "playbooks/BL-S.md",
+   "playbooks/BL-SEQ.md",
+   "playbooks/COMMON.md",
+   "playbooks/COMPOSITE.md",
+   "playbooks/IMG-C.md",
+   "playbooks/IMG-T.md",
+   "playbooks/JSON-1.md",
+   "playbooks/JSON-M.md",
+   "playbooks/JSON-P.md",
+   "playbooks/OBSERVE.md",
+   "playbooks/REVIEW.md",
+   "playbooks/RND-R.md"
+  ],
+  "lines_added": 406,
+  "lines_removed": 32,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 22 drifted text files"
+ }
+]

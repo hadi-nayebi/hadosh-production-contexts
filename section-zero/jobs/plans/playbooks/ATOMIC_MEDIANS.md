@@ -18,7 +18,7 @@ n < 5 = provisional; every new run logs its own TIMINGS row under the playbook n
 |---|---|---|---|
 | warm PNG, ≤ 5 frames (hold) | 0:08 | 5 | J0067 proof; first after server start ~0:50 |
 | fast-lane queue WAIT tonight | 0:49–7:37 | 6 | P057 49–111 s/frame, P054a 155 s, J0096 457 s: the real bottleneck |
-| RND-R review proxy | 1:23 (0:54–5:07) | 53 | only at the end of a composite |
+| RND-R review proxy | RETIRED | 53 | Hadi 2026-12-13 14:04: no review clips, ever |
 | PUSH / integrate | 0:42 (0:22–1:17) | 22 | |
 
 What this says: the atomic edits are seconds; a standalone atomic job is minutes only because of queue waits and proxies.

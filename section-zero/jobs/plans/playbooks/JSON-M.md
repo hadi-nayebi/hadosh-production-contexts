@@ -2,7 +2,7 @@
 Family: FIX (EXECUTE). Output: `EXE-<J>`. Land via `plans/context/stage_writer.py enqueue` on muse/sz-next (no stretch branch).
 
 ## Expected duration
-Edit median **0:22** (n=4, IQR 0:11–0:33); plus a proxy RND-R 1:06 and a motion check (CHK median 1:29, n=16).
+Edit median **0:22** (n=4, IQR 0:11–0:33); plus a motion check (CHK median 1:29, n=16).
 Real jobs including the look: 2–5 min. CND-4: the 7 jobs logged as JSON-M tonight took median **67:59** (16:54–127:32)
 because whole stretch builds and merges were filed here. A stretch build or merge is a COMPOSITE job (COMPOSITE.md), not
 JSON-M; JSON-M is one motion rewrite. A JSON-M job that waits >2 min on a render pauses (COMMON).
@@ -48,7 +48,7 @@ easing/arcs/follow-through; one continuous move, no stop-start; everything on a 
    `python3 tools/render_runner.py start`, J0192/P133)
    (a job worktree's player always differs from the warm server's, so warm_png falls back to a COLD capture: ~150 s for 17 frames + any lock wait — batch ALL frames in one call, render once after the audit is clean; J0189),
    track the prop centre vs its surface (must move together), and rim crossings (exits must not slide over the tray rim).
-6. RND-R proxy of the range ±1 s; watch it. Commit; execution log with sheet + proxy links.
+6. Warm PNG frames of the range ±1 s (no proxy clip, Hadi 2026-12-13); look at them. Commit; execution log with sheet link.
 
 ## Verification before done
 Validator 0/0/0 incl. smoothness; frame-by-frame sheet shows one continuous move, no pops, no rim crossing, labels on the

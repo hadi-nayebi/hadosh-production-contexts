@@ -3,7 +3,7 @@ Family: FIX. Output: `EXE-<J>`. Land via `plans/context/stage_writer.py enqueue`
 
 ## Target
 Edit **≤ 0:30** (measured median 0:13, n=3: <0:01 dim keys removed, 0:13 nine glints removed, 0:34 B012 slip hidden).
-Self-check: validator + one warm PNG frame (8 s hold); a proxy only when it is the last step of a composite.
+Self-check: validator + one warm PNG frame (8 s hold); no proxy clip (Hadi 2026-12-13).
 
 ## Scope
 Run only your execution-list row(s) from the PLAN, exactly as written; record the plan's effectiveness metric if the row
@@ -15,7 +15,7 @@ asks you to. Anything you cannot do as written: stop that row and write why to P
 3. If no node references the asset any more: delete its entry from `assets` (the owning file). Delete the binary only if
    no other entry anywhere uses the same src (`grep` the src) and it is in your stretch folder; shared/intake files stay.
    `sz_job.py commit` records deletions automatically.
-4. Validator (catches dangling references), proxy of the beats where it appeared.
+4. Validator (catches dangling references), warm PNG frames of the beats where it appeared.
 
 ## Verification before done
 No dangling ids, validator 0/0/0, frames show the asset gone and nothing else changed (identity outside the range).

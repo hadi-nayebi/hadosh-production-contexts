@@ -36,3 +36,20 @@ Global notes: all balloon text is verbatim to TRANSCRIPT_LOCKED.md; no banned wo
 7. P14: make the teal prompt chain distinct with its tag beside it, not over it. Keep all chains inside the box. P15: keep the window's contents consistent with P14.
 8. P17: dim one continuation (for example ~35% brightness) so one way is bright and one is faint.
 9. Optional: make totals gold where the desc says gold (P2, P4–P6, P13), and give map leaves a little more tube thickness and lit-edge shading.
+
+
+## Row 12219 verification (9-check, worker-measured 2026-12-13, not a fresh-checker verdict)
+
+| # | Check | Measured |
+|---|---|---|
+| 1 | keepout non-empty | 17/17 |
+| 2 | keepout/balloon overlaps | 0 |
+| 3 | panels_v1 distinct md5 | 17/17 |
+| 4 | balloons <=2/panel | 17/17 |
+| 5 | balloon area <=0.20 | 17/17 max=0.156 |
+| 6 | moves present | 17/17 |
+| 7 | fresh merged CONFIRMED | 17 mentions; tally in file |
+| 8 | consolidation_check exit | 0 (0 defects, version v1) |
+| 9 | storyboard PDF | unit-11-storyboard-v1.pdf rebuilt row 12219 (see report sha256) |
+
+Round-1 verdicts above stand (4/17); rounds 2-3 in fresh_check_v2.md/fresh_check_v3.md, merged 17/17 in fresh_check_merged.md.

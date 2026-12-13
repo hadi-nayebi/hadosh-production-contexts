@@ -1,4 +1,9 @@
-# RND-R: review proxy render of a section
+# RND-R: RETIRED 2026-12-13 14:04 EST
+
+NO REVIEW CLIPS (Hadi 2026-12-13 14:04): never render an MP4 review proxy/clip. Look = warm PNG frames (tools/warm_png.py … --only) + motion stats from frames; listen = the take files / live link once pushed. Hadi watches the live link only.
+Do not dispatch RND-R jobs; any job step that names RND-R or a proxy uses warm PNG frames instead. History below is kept for reference only.
+
+## (retired) RND-R: review proxy render of a section
 Family: used inside FIX / REVIEW / OBSERVE jobs (log it as its own timing row). RENDER-HEAVY (render slot).
 
 ## Expected duration

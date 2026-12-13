@@ -390,6 +390,160 @@
    "area": 0.14
   },
   {
+   "panel": 12,
+   "beat": "B101.1",
+   "img": "p12.jpg",
+   "visual": "new",
+   "balloons": [
+    "Every word in your prompt borrows from every word before it."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank."
+   ],
+   "balloon_boxes": [
+    [
+     0.527,
+     0.224,
+     0.754,
+     0.431
+    ]
+   ],
+   "area": 0.047
+  },
+  {
+   "panel": 13,
+   "beat": "B101.2",
+   "img": "p13.jpg",
+   "visual": "new",
+   "balloons": [
+    "But how much should each word lend, and to which?",
+    "That's a whole new set of knobs to set."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank."
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.043,
+     0.434,
+     0.216
+    ],
+    [
+     0.473,
+     0.043,
+     0.915,
+     0.153
+    ]
+   ],
+   "area": 0.12
+  },
+  {
+   "panel": 14,
+   "beat": "B102",
+   "img": "p14.jpg",
+   "visual": "new",
+   "balloons": [
+    "Translations helped set the first ones.",
+    "But there are only so many translations, and there are a lot of knobs. We need far more equations."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank."
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.043,
+     0.83,
+     0.153
+    ],
+    [
+     0.598,
+     0.502,
+     0.971,
+     0.8
+    ]
+   ],
+   "area": 0.159
+  },
+  {
+   "panel": 15,
+   "beat": "B102.1",
+   "img": "p15.jpg",
+   "visual": "new",
+   "balloons": [
+    "Luckily, there's one kind we have plenty of, and it's simple.",
+    "Hide the next word, and guess it."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank,",
+    "and",
+    "flooded",
+    "the"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.043,
+     0.393,
+     0.216
+    ],
+    [
+     0.426,
+     0.043,
+     0.802,
+     0.153
+    ]
+   ],
+   "area": 0.106
+  },
+  {
+   "panel": 16,
+   "beat": "B102.2",
+   "img": "p16.jpg",
+   "visual": "new",
+   "balloons": [
+    "Every page ever written already holds the answers.",
+    "Each word is the answer for the words before it."
+   ],
+   "tags": [],
+   "balloon_boxes": [
+    [
+     0.324,
+     0.043,
+     0.751,
+     0.216
+    ],
+    [
+     0.395,
+     0.28,
+     0.826,
+     0.452
+    ]
+   ],
+   "area": 0.148
+  },
+  {
    "panel": 17,
    "beat": "B102.3",
    "img": "p17.jpg",

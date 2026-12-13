@@ -19,7 +19,7 @@ JSON camera), variants list, output size, material stage (sticker / 3D / refined
    (`-s A -e B`), chunk = 120 s ÷ measured s/frame, so fast checks slip in between (DISPATCH §3).
 2. Render face + separate shadow pass (shadow catcher) as in `sticker/build/sticker_blender.py`, transparent film.
 3. Post (crop, premultiply, WebP) with a script; register in your fragment `assets`; JSON edit to place.
-4. Validator, proxy, side-by-side with the asset it replaces.
+4. Validator, warm PNG frames, side-by-side with the asset it replaces.
 
 ## Verification before done
 Edges clean at 100 %; lighting direction matches the set (sun az/elev in script header); shadow consistent; scale matches

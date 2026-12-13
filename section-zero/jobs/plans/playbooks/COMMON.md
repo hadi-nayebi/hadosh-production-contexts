@@ -49,8 +49,8 @@ python3 $T/sz_job.py job end $J --status done|pass|fail|blocked --deliverable "<
 
 ## 3. Universal verification (every FIX job, before commit)
 1. `python3 tools/validate_scene.py system/scenes/section-zero-b001-035.final.json` → `0 errors, 0 warnings`, smoothness hits 0.
-2. Look at the result: RND-R proxy of the changed beats (+1 s each side) and a contact sheet; motion props checked
-   against their surface frame by frame (AGENTS: "WATCH EVERY CLIP BEFORE SENDING").
+2. Look at the result: warm PNG frames of the changed beats (+1 s each side, every 0.5 s) as a contact sheet; motion props checked
+   against their surface frame by frame; audio changes listened on the take files. NO REVIEW CLIPS (Hadi 2026-12-13 14:04): never render an MP4 review proxy/clip. Look = warm PNG frames (tools/warm_png.py … --only) + motion stats from frames; listen = the take files / live link once pushed. Hadi watches the live link only.
 3. Label legibility across the changed range (AGENTS 21:33): every text/label readable at every sampled frame.
 4. Untouched ranges unchanged: identity frames outside your range (`tools/warm_png.py … --only` before vs after on the fast lane, md5 equal — DISPATCH §3).
 The REVIEW job repeats all of this independently; your own check is not the verdict.
@@ -81,7 +81,7 @@ this, plus validator + identity outside the range; EXECUTE never writes its own 
 instruction (or the PLAN writes a short per-job instruction `PLN-<n>-<step>`).
 
 **EXECUTE (execution log)**: instruction followed (link) → what was done, per step with real timestamps → files changed
-(paths, blob sha7) and commit link → self-check results (validator line, proxy link, sheets) → deviations from the
+(paths, blob sha7) and commit link → self-check results (validator line, frame sheets) → deviations from the
 instruction and why (none allowed silently) → open issues.
 
 **VERIFY (verdict)**: commit reviewed (sha) + instruction + execution log links → effectiveness metric BEFORE / AFTER (same

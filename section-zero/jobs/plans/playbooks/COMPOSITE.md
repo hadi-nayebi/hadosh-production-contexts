@@ -4,7 +4,7 @@ Family: EXECUTE. Output: `EXE-<J>` (one log for the whole composite). One `stage
 Workers are generic. A worker takes ONE job doc. If the doc is a composite, the worker walks its step list in order and,
 for each step, opens that step's playbook and follows it exactly (atomic playbooks: `JSON-1`, `ASSET-ADD`, `ASSET-SWAP`,
 `ASSET-REMOVE`, `ASSET-FLIP`, `PULSE-ADD`, `LABEL-EDIT`, `CUE-RETIME`; bigger ones: `JSON-M`, `IMG-T`, `IMG-C`, `BL-S`,
-`BL-SEQ`, `AUD-V`, `AUD-M`, `RND-R`). A composite can list another composite as a step.
+`BL-SEQ`, `AUD-V`, `AUD-M`; RND-R retired 2026-12-13). A composite can list another composite as a step.
 
 ## Job types (where each one comes from)
 | type | does | written by | output |
@@ -28,7 +28,7 @@ for each step, opens that step's playbook and follows it exactly (atomic playboo
 | S2 | ASSET-ADD | S1 output | register 3 assets in b021-025 | asset ids `yacht-v0..2` | 0:23 |
 | S3 | JSON-M | S2 ids | views node keys … | node `yacht-views` | 4:30 |
 | S4 | PULSE-ADD | S3 node + word times | pulse on "yacht" | signal id | 1:11 |
-| S5 | CHECK (end of composite) | all | validator + warm PNG frames f1,f2,… + one RND-R proxy | evidence links | 1:23 |
+| S5 | CHECK (end of composite) | all | validator + warm PNG frames f1,f2,… (no proxy clip) | evidence links | — |
 ## Verification (VERIFY runs this, not the worker)
 | check | method | pass |
 ```
@@ -36,7 +36,7 @@ Rules:
 - **Outputs hand forward by name.** Each step writes its output (asset id, node id, file path, cue time) into the EXE log
   table before the next step starts; the next step's input cell names it. No step re-derives what an earlier one made.
 - **Check once, at the end.** Inside a composite, atomic steps run only their 1-line self-check (validator, or one warm PNG
-  frame for picture steps). The composite's last step runs the full COMMON §3 check once (validator, proxy, legibility,
+  frame for picture steps). The composite's last step runs the full COMMON §3 check once (validator, frames, legibility,
   identity outside range). Standalone single jobs run their own short check.
 - **Locks:** the composite takes every fragment lock its steps need at `job start --lock`, releases at `job end`.
 - **Timing:** `sz_job.py job start/end` for the composite; one TIMINGS row per step with real `date` start/end and the
