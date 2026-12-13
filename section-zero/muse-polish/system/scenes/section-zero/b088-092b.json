@@ -104,6 +104,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b092a-void",
+      "why": "shared computer-void space under B092a dictionary-loop staging, replacing skeleton black (LAYER-B092a-1; plans/context/b091-095.style.md:6 void background, rule 1 :18; plans/context/B092a.md:53 panel material continuous B092->B092a->B092b, :303 void.png matches cut seam void); grade = b092-void, continuous from film 631.080701"
+     },
+     {
       "layer": "skel-cap-b092a",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -274,6 +278,44 @@
      628.947368
     ],
     "why": "LAYER-B092-1 (row 3469): computer void under B092, replacing skeleton black with the settled inside-computer space; continues b089-void unbroken across the B089>B092 seam (this fragment has no B090/B091; B092 follows B089). Grade copied exactly from b089-void (= b088-void). Root time [621.162263, 628.947368] = film [623.295596, 631.080701] - 2.133333: starts exactly at b089-void end (no gap, no overlap), runs to skel-cap-b092 card end (B092 beat end 630.830701 + 0.25); no later void node exists in this fragment, so B092a/B092b stay on skeleton black until their own LAYER rows. Sources: plans/context/b091-095.style.md:6 void background row (near-black teal-black, corners (0,2,4) at cut 607.0/625.0, inherit b076-080 void family, no tray/room until B106-B107) + rule 1 at b091-095.style.md:18 (void + coloured line work throughout); plans/context/B092.md:477 asset.void_bg (assets/computer/void.png MISSING for B092, beat on skel-black; cut corner (0,2,4) 603.7-612.0); plans/context/B092.md:462 PLAN (build B092 directly after B089, stays inside language space)."
+   },
+   {
+    "id": "b092a-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     628.947368,
+     636.26966
+    ],
+    "why": "LAYER-B092a-1 (row 3475): computer void under B092a, replacing skeleton black with the settled inside-computer space; continues b092-void unbroken across the B092>B092a seam. Grade copied exactly from b092-void (= b089-void = b088-void). Root time [628.947368, 636.26966] = film [631.080701, 638.402993] - 2.133333: starts exactly at b092-void end (no gap, no overlap), runs to skel-cap-b092a card end (swap at B092b voice start). Sources: plans/context/b091-095.style.md:6 void background (cut corners (0,2,4) at 607.0/625.0), rule 1 :18 void + line work throughout; plans/context/B092a.md:53 same panel material B092->B092a->B092b, no material break; plans/context/B092a.md:303 assets/computer/void.png within 5/channel of cut seam void; plans/context/B092a.md:309 stage 4 inside the computer."
    },
    {
     "id": "skel-cap-b088",
