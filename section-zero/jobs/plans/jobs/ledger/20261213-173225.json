@@ -1,0 +1,117 @@
+[
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: ALLOC-1710 liaison n-924..n-930: v19/D1-D8 answered, topic110 stale-flag in lane_queue, U13 render owner Ravi"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-1720 liaison n-931..n-935 pace speech-only + gate fm fix",
+  "enqueued_at": 1797200049.725639
+ },
+ {
+  "job_id": "CTXREV-1643-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTXREV-1643-1213.md",
+   "jobs/ctx/22576.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTXREV-1643-1213.md": [
+    0,
+    314
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ctx queue 8534/6600/11986 lessons L611-620 completeness early-print",
+  "enqueued_at": 1797200193.9170537
+ },
+ {
+  "job_id": "REV-1713-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/REV-1713-1213.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "reviews 6 yes + jobstats counts-only L-624",
+  "enqueued_at": 1797200414.726157
+ },
+ {
+  "job_id": "PLAYER-IMG-WINDOW",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/23110.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint",
+  "enqueued_at": 1797200963.80037
+ },
+ {
+  "job_id": "RENDER-SLOT-FIFO",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/23150.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint",
+  "enqueued_at": 1797200972.716007
+ },
+ {
+  "job_id": "SYNC-MERGE-1732",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1548.md",
+   "jobs/ctx/8554.md",
+   "jobs/ctx/GAPCLOSE-FWD1723-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN1725-1213.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1732",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-08/panels_v2.py",
+   "context/units/unit-10/panels_v2.json"
+  ],
+  "lines_added": 390,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
