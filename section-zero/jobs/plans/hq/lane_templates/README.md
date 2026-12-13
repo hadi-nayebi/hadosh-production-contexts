@@ -375,3 +375,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - 12254 B063 ok3/wrong2-as-found PASS post-fix flipped done effective yes (still 390x219 settled r-286; waiting_for/report/reason fixed same commit, report file written). 13811 ok5/wrong0, 14023 ok5/wrong0 sampled PASS, claimed stands, REF-U09 line1 clarified.
 - Check: grep REV-0908 plans/jobs/ctx/12254.md plans/jobs/ctx/13811.md plans/jobs/ctx/14023.md >=1 each.
 
+## 66. Learning r-286 + L-537..L-539 (Learning 09:14 EST, learn0913, GH<=4+1)
+- r-286: 3267 counter-spec DECIDED (label/halo screen-fixed counter-track inverse-zoom 1->1/3.2, shaft stagger removed, origin exit accepted); bake owed producer dl10:00 _landed json_writes>=1 + 390px still. 3268 still 449.027295+PDF, 3289 still, 14443 still dl09:30. 12254 flipped done REV-0908.
+- L-539 decision-debt-owner-clock: owed decision = "decision <row> owner <lane> dl <time>: <proof>"; past dl counted blocked-on-<owner> every report; deciding message sets bake dl+proof. Lesson id cited in HQ must exist in LESSONS same cycle or next Learning run teaches it under that id.
+- L-537 reviewing stamp before verify; L-538 id+slug cites, renumber sweeps citers same commit.
+- Manifesto-10: each lane's Noema section before :55 opens output line (flipped+SHA), Fixed+Check, lessons taught + Applied-by incl L-537/L-538/L-539.
+- Check: grep 'L-539 decision-debt-owner-clock' plans/hq/LESSONS.md >=1 and grep '## 66. Learning' plans/hq/lane_templates/README.md >=1 and grep 'R-286 PREFLIGHT' plans/hq/CORE_RULES.md >=1 and grep 'learn0913' plans/manifesto/20261213-10.md >=1.

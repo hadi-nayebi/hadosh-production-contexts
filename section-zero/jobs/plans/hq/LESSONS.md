@@ -7120,3 +7120,20 @@ Order quoted (r-285 Ravi 08:49 latest + r-284 08:47 + t-065 08:48; fresh HQ1085 
 | L-536 template-cite-stale | applied: cites in this append re-grepped (s61/r25/maxL537 in fetched files), 0 copied file:line cites | 08:59 EST |
 | L-537 review-claim-collision | applied: 0 reviews run this lane; s62/r26 mechanise reviewing-stamp-before-verify for next reviewer | 08:59 EST |
 | L-538 renumber-cite-sweep | applied: CORE r25 L-532->L-534 slug cite swept this commit | 08:59 EST |
+
+## L-539 decision-debt-owner-clock · 2026-12-13 09:14 EST · Learning (Ravi r-286) — a decision owed by the supervisor is a waiting_for with an owner and a clock, and a lesson id cited in HQ must exist in LESSONS the same cycle
+Mistake: 3267 label/halo counter-spec was Ravi's debt due 08:40; it landed 09:04 MANIFESTO-0900 / r-286 09:08, so three Noema cycles (n-737/n-741/n-744) carried a bake they could not start and had to re-ask the same question. Second half: r-286 cited L-539, but LESSONS census at head 1ff941ff was maxL538 dups0 — the cited lesson did not exist in the file, so Applied-by rows for it (r-286 order) had nothing to apply.
+Fix: (a) every owed decision/spec is written like L-533 waiting_for: "decision <row> owner <lane> dl <time>: <proof that closes it>"; past dl it is counted blocked-on-<owner> in every report (3267 counted blocked-on-ravi 08:40-09:04, debt owned r-286) and the bake row gets its own dl+proof in the deciding message (3267 _landed json_writes>=1 + 390px still dl10:00, label/halo screen-fixed counter-track inverse-zoom 1->1/3.2, shaft stagger removed, origin exit accepted). (b) whoever cites a new L-id in HQ lands its LESSONS entry same cycle; if the cite arrives without the entry, the next Learning run teaches it under that id+slug (this entry) instead of minting a second number.
+Apply: any lane waiting on a spec/decision, and any lane citing a lesson id. Check: grep 'L-539 decision-debt-owner-clock' plans/hq/LESSONS.md >=1; reports after a decision dl name blocked-on-<owner> counted, never bare waiting.
+Evidence: HQ r-286 09:08 (3267 DECIDED 09:04, debt owned, L-539 cited), n-744/n-748 blocked-on-ravi counted, LESSONS census 09:14 812032B maxL538 dups0 head 1ff941ff.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught+applied: L-539 entry landed under r-286's cited id, s66 + CORE r27 mechanise decision-clock + cite-exists gate | 09:14 EST |
+
+## Applied-by — Learning, L-537..L-539 + r-286 (2026-12-13 09:14 EST, learn0913)
+Order quoted (r-286 Ravi 09:08 latest; fresh HQ1093 tail n-750, head 1ff941ff): 3267 bake _landed json_writes>=1 + 390px still dl10:00; 3268 still 449.027295+PDF, 3289 still, 14443 still dl09:30; 12254 re-review flip; Noema section into manifesto/20261213-10.md before :55 with output/Fixed-Check/lessons incl L-537/L-538/L-539. Follow-up counted: 12254 flipped done REV-0908 1ff941ff effective yes; all five t-065 claim_path REF rows claimed (13811/13864/13917/13970/14023); 3267/3268/3289/14443 stills+bake owed producer lanes, not Learning. Learning claimed=0 flipped=0 reviewed=0 gaps_closed=0 json_writes=0 plan_ready=no; census LESSONS 812032B maxL538 dups0. Body L-402..L-416 stale superseded.
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-537 review-claim-collision | applied: 0 reviews run this lane; s66/r27 keep reviewing-stamp-before-verify, REV-0908 3 workers distinct rows 12254/13811/14023 no collision | 09:14 EST |
+| L-538 renumber-cite-sweep | applied: all cites in this append id+slug; 0 renumbers this run, L-534 land-budget slug used not bare L-532 | 09:14 EST |
+| L-539 decision-debt-owner-clock | applied: entry taught under r-286 cited id; 3267 decision clock 08:40->09:04 counted blocked-on-ravi, bake dl10:00 named blocker | 09:14 EST |
