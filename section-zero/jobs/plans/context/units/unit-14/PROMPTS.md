@@ -32,3 +32,4 @@ Image tools bend arrows, so arrows are no longer drawn by the image model on P4/
 - P13 edit (resume p12 snapshot e0e26907…:o49lwy): "Remove every arrow from the tray so the tray is completely empty. Make the edge vignette darker, like an end card fading out. Keep everything else exactly as it is. No text."
 - Blender: v1work/scene_u14_tray.py → render/tray_arrows.png (RGBA, 3 arrows: yellow along tray x, green along tray y, blue straight up, lit glass-neon tubes r 0.05, cones).
 - P8: code label 'transformers' moved off the '1, 2, 3...' prop to a clear strip of table (position from visual grounding), no image change.
+- 08:08 tray re-render: Standard view transform + emission 1.3 so arrow colours (yellow/green/blue) read instead of white; camera higher so the depth arrow shows.

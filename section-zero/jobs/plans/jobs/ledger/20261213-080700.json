@@ -1,0 +1,83 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-080331.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 274dfba ledger (1 jobs)",
+  "enqueued_at": 1797167011.928701
+ },
+ {
+  "job_id": "TLDR-0754",
+  "author": "ravi",
+  "files": [
+   "context/B097.1.md",
+   "context/reports/TLDR-0754.md",
+   "jobs/ctx/13456.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B097.1.md": [
+    55098,
+    55425
+   ],
+   "TLDR-0754.md": [
+    0,
+    693
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B097.1 gap closed plan-ready",
+  "enqueued_at": 1797167087.9392993
+ },
+ {
+  "job_id": "SYNC-MERGE-0806",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12761.md",
+   "jobs/ctx/12978.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0807",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/render/p05.proj.json",
+   "context/units/unit-05/v4work/render/p06.proj.json",
+   "context/units/unit-05/v4work/shots_u05_v4.json",
+   "context/units/unit-14/PROMPTS.md",
+   "context/units/unit-14/v1work/panels_u14.py",
+   "context/units/unit-14/v1work/scene_u14_tray.py",
+   "stage_inbox/_landed/LAYER-B067-1.json"
+  ],
+  "lines_added": 36,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    8174,
+    8337
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

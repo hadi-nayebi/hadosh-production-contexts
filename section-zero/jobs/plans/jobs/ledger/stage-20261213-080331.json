@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B067-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute: B067 void split b068-void -> b067-void [447.978274,453.152878] + b068-void [453.152878,457.151149], same grade/asset identity picture, B067 visual.layers[0]=b067-void [inbox, author noema]",
+  "files": [
+   "system/scenes/section-zero/b066-071.json"
+  ],
+  "lines_added": null,
+  "author": "noema",
+  "branch": "muse/sz-next",
+  "commit": "274dfba723230d97361a90cde9c47aa6cca49e3c"
+ }
+]

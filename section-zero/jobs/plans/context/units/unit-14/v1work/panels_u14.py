@@ -11,13 +11,21 @@ D = json.load(open(os.path.join(U, 'desc_v1.json'))); W, HH = 2048, 1152
 HAND = os.path.join(U, '..', 'unit-01', 'fonts', 'Kalam-Bold.ttf')
 def src(n):
     stem = {1: 'p01', 2: 'p02', 3: 'p03', 4: 'p04', 7: 'p07', 8: 'p08', 9: 'p09', 10: 'p09b', 11: 'p10', 12: 'p11', 13: 'p12'}.get(n)
-    g = glob.glob(os.path.join(H, 'gen', 'media-generation-u14-%s-*.webp' % stem)) if stem else []
+    if n in TRAY: stem += '-empty'   # fresh-check fix: empty-tray edit + Blender arrows composited
+    g = sorted(glob.glob(os.path.join(H, 'gen', 'media-generation-u14-%s-0-*.webp' % stem))) if stem else []
     return g[0] if g else os.path.join(H, 'render', 'p%02d.png' % n)
 KEEP = {1: [(0.58, 0.30, 0.86, 0.62)], 2: [(0.48, 0.10, 0.92, 0.62)], 3: [(0.84, 0.0, 1.0, 0.40), (0.0, 0.25, 0.30, 0.75)],
         4: [(0.42, 0.06, 0.70, 0.70)], 5: [], 6: [], 7: [(0.62, 0.30, 0.84, 0.62)], 8: [(0.38, 0.26, 0.86, 0.60)],
         9: [(0.62, 0.30, 0.95, 0.75)], 10: [(0.62, 0.30, 0.95, 0.75)], 11: [(0.62, 0.30, 0.95, 0.75)], 12: [(0.60, 0.12, 0.86, 0.62), (0.20, 0.27, 0.60, 0.40)], 13: [(0.30, 0.45, 0.80, 0.80)]}
 BAND = {9: 0.34, 10: 0.34, 11: 0.34, 12: 0.34}
-LAB = {8: [('transformers', 0.57, 0.62, 74)]}
+LAB = {8: [('transformers', 0.33, 0.85, 74)]}   # moved off the '1, 2, 3...' prop (grounded 0.44-0.62 x, 0.57-0.62 y) to clear table (fresh check P8)
+# tray box (u0, v0, u1, v1) from visual grounding of the empty-tray edits; arrows render/tray_arrows.png composited with origin at the near-left corner
+TRAY = {4: (0.378, 0.404, 0.648, 0.637), 13: (0.429, 0.690, 0.589, 0.814)}
+def tray_arrows(img, box):
+    a = Image.open(os.path.join(H, 'render', 'tray_arrows.png')).convert('RGBA'); a = a.crop(a.split()[3].getbbox())
+    u0, v0, u1, v1 = box; tw = (u1 - u0) * W * 0.95; sc = tw / a.width; a = a.resize((int(a.width * sc), int(a.height * sc)), Image.LANCZOS)
+    x = int(u0 * W + (u1 - u0) * W * 0.06); y = int(v1 * HH - (v1 - v0) * HH * 0.18 - a.height)
+    img.paste(a, (x, y), a)
 def label(img, text, u, v, size):
     d = ImageDraw.Draw(img); f = ImageFont.truetype(HAND, size); tw = d.textlength(text, font=f); x, y = u * W - tw / 2, v * HH - size / 2
     d.text((x, y), text, font=f, fill=(255, 241, 194), stroke_width=max(2, size // 14), stroke_fill=(40, 26, 12))
@@ -29,6 +37,7 @@ for p in D['panels']:
     s = src(n)
     if not os.path.exists(s): print('missing', n); continue
     img = Image.open(s).convert('RGB').resize((W, HH), Image.LANCZOS); tags = []
+    if n in TRAY: tray_arrows(img, TRAY[n]); tags.append('3D arrows (Blender) from one origin')
     for t, u, v, sz in LAB.get(n, []): label(img, t, u, v, sz); tags.append(t)
     pjf = os.path.join(H, 'render', 'p%02d.proj.json' % n)
     if n == 6 and os.path.exists(pjf):   # sentence words at their projected 3D positions (unit-12 panels recipe)
