@@ -53,3 +53,14 @@ Measurements (identical in P10/P11/P12): original (cruise-ship) arrow y=150 → 
 Not blocking: the original cruise-ship arrowhead's doubled/ghosted look with dark speckles is in the earlier lettered panel too (comic art, not new).
 
 RECHECK v2c TOTAL: 1 CONFIRMED / 2 OFF
+
+## Recheck v2d (old leader stub painted out)
+
+Checked: Sun Dec 13 03:35 EST 2026 (`TZ=America/New_York date`) — fresh checker (did not build panels). Source: out/lettered_v2/p10.jpg, p11.jpg (files 08:32 UTC) scaled → 1280×720; 5× crops of x 840–1000 / y 80–180, 5× nearest-neighbour crop of the cruise-ship head (880–960 × 100–160), crop of the label area (840–1280 × 40–200); compared with out/lettered/p10.jpg, p11.jpg (old leader) and out/lettered_v2/p13.jpg (film frame). Grey-pixel count in the old stub box (x 907–935, y 120–133): P10 10 px, P11 9 px — only the arrowhead's own dark/speckled edge, no line; box mean/std identical in both (21.7 / 32.5), no flat rectangle. Balloons checked against TRANSCRIPT_LOCKED.md B060/B061.
+
+| Panel | Old stub + smear | Cruise-ship head | Yellow heads vs P13 | Houseboat leader | Balloon | Verdict |
+|---|---|---|---|---|---|---|
+| P10 | Gone; background is smooth dark, no visible patch or edge | Intact; doubled/speckled look same as out/lettered/p10.jpg (original art) | 2 — upper-left cruise-ship (tip ≈(905,131)) + lower-right houseboat (tip ≈(937,154)), matching P13 (≈(905,135) / ≈(936,151)) | One straight grey leader from the label's lower-left corner (≈975,100) down to just above the houseboat tip (≈946,145); nothing reaches the cruise-ship arrow; no leftover line inside the label | "Together, they turn boats with similar uses toward similar directions." exact (B060 second sentence); bottom, clear of arrows | CONFIRMED |
+| P11 | Stub at the arrowhead gone, no patch | Intact, same as original art | 2, same pixels as P10 — match P13 | Leader to the houseboat arrow is correct, BUT the inner end of the OLD leader is still there: a thin grey line from the label corner (≈975,100) up-right through the letters "seb" to ≈(1005,85) (7 grey px in the label box at 1280×720; P10 has 0). Seen at normal size, the leader bends at the label corner and crosses the word. Most likely the inner end of the old leader (not compared visually against out/lettered/p11.jpg) | "Some boats carry goods." exact (B061); bottom-left, clear | OFF — old-leader remnant left inside the "houseboat" label (≈x 975–1005, y 85–100 @1280×720) crossing "seb"; paint it out like P10 |
+
+RECHECK v2d TOTAL: 1 CONFIRMED / 1 OFF

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13 03:23 EST",
+ "generated": "2026-12-13 03:34 EST",
  "beats": 144,
  "overall": 83.3,
  "schema": "v2-11rows",
@@ -94,7 +94,7 @@
   "clock"
  ],
  "gaps_open": 17,
- "checked_rows": 3966,
+ "checked_rows": 3965,
  "units": [
   {
    "name": "Opening and the task",
@@ -546,7 +546,7 @@
    "live_beats": 0,
    "status": "not built",
    "gaps_open": 0,
-   "checked": 41,
+   "checked": 40,
    "collections": [
     "b106-110"
    ],
@@ -5321,7 +5321,7 @@
    "needed_missing": [],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 19,
+   "checked": 18,
    "clock_note": "not in cut (CLOCK.md) - clock n/a",
    "live": false,
    "built": false

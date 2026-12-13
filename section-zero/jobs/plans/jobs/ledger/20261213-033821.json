@@ -1,0 +1,98 @@
+[
+ {
+  "job_id": "LEARN-0320",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "unit10 v3 standards + B049.1 reviews, lessons L-453, uptake",
+  "enqueued_at": 1797150116.1672764
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-033710.json"
+  ],
+  "lines_added": 71,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch f290aca ledger (1 jobs)",
+  "enqueued_at": 1797151030.1454659
+ },
+ {
+  "job_id": "TX-U04-LOCK",
+  "author": "ravi",
+  "files": [
+   "context/B036.md",
+   "jobs/ctx/9551.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B036.md": [
+    91328,
+    91328
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "TX-U04-LOCK done-unreviewed: Unit 4 locked wording B036/B038/B044 queued to staging 1797150972949-TX-U04-LOCK (58 files), ASR exact x3, pace 5.195/5.026/4.962, later beats retimed",
+  "enqueued_at": 1797151046.8571594
+ },
+ {
+  "job_id": "SYNC-MERGE-0338",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6111.md"
+  ],
+  "lines_added": 174,
+  "lines_removed": 165,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0338",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-02/fresh_recheck7_v3.md",
+   "context/units/unit-06/fresh_check_v2.md",
+   "context/units/unit-09/PROMPTS.md",
+   "context/units/unit-09/panels_u09.py"
+  ],
+  "lines_added": 63,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "fresh_recheck7_v3.md": [
+    0,
+    3833
+   ],
+   "fresh_check_v2.md": [
+    9548,
+    11862
+   ],
+   "PROMPTS.md": [
+    9569,
+    9830
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

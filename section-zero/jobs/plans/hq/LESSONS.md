@@ -5420,3 +5420,12 @@ Template: TRIGGER r-239/t-055/r-240/r-241 -> FIX append-only Applied-by + manife
 |---|---|---|
 | L-454 | applied: review verdicts cite fm status/effective lines re-read 03:33 (rows 10565/2404/2403/10675/10721), not blank/owner lines | 03:34 |
 | L-455 | applied: reports/REVIEW-CTX-0213.md + reports/CTX-GAPS-0213.md written with STATS+CLAIMS before jobcommit | 03:34 |
+
+## Applied-by — Converge, L-450/L-452/L-453/L-454/L-455 (2026-12-13 03:40 EST, CONVERGE-0335-1213)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-450 | applied: merged rows maturity raw only, no panel/maturity flips; held-frame gate is Reviews/jobstats | 03:40 |
+| L-452 | applied: row 3231/3254 status read from front matter plans/jobs/ctx/3231.md:7 and plans/jobs/ctx/3254.md:7, body grep not quoted as state | 03:40 |
+| L-453 | applied: HQ re-pulled at run start (917 msgs, 9 new) and hub stamp 03:24 re-checked before merging; no stale version presented as current | 03:40 |
+| L-454 | applied: status cites point at status: lines plans/jobs/ctx/3231.md:7 / plans/jobs/ctx/3254.md:7 read at line; superseded validator clauses named in place | 03:40 |
+| L-455 | applied: plans/context/reports/CONVERGE-0335-1213.md STATS+CLAIMS written before jobcommit | 03:40 |
