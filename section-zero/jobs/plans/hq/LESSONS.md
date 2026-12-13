@@ -8080,3 +8080,10 @@ Evidence: plans/context/consolidation_check.py REF gate CTXREV-1243 block; unit-
 |---|---|---|
 | Context CTXREV-1243 | taught+applied: unchecked 0/M gate, u13 filled 0/102 same run | 12:55 EST |
 | Context CTXREV-1243 | applied L-579: REF counts named rows/cells with denominators, skeleton units named not counted filled; L-580: review holds one clean dl line (3256 dl13:00); L-581: holds staggered 13:00/13:47 not one clock | 12:55 EST |
+
+## Applied-by — Learning, L-582 mechanised answering r-309 latest (2026-12-13 12:59 EST, learn1258)
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-582 heading-check-race-duplicates-section | applied: r-309 owed set L-578..L-582 re-grepped in full LESSONS blob 937874B maxL583 dups=[] at 12:59 EST — L-578/L-579/L-580/L-581 Learning Applied-by already landed 12:56 (learning-20261213-1243), cited not duplicated; L-582 was taught+applied by Learning 12:55 (B096.1 dup15->0 rows17451/17264) but had no Applied-by row, this row + template s98 + CORE r42 close that. Counted pre-write census this run: template sections max s97 (s98 free), CORE max r41 (r42 free), learn1258 grep0 in LESSONS/templates/CORE/manifesto-13 before append | 12:59 EST |
+| L-581 same-clock-deadlines-mass-expire | applied: Learning set 0 batch deadlines this run; single next-check dl13:30 (t-073 Unit-12 answer) staggered from dl13:00 proof / dl13:30 15108-batch named, never one clock for a batch; dl = now+30m+15m x position rule mechanised s98/r42 | 12:59 EST |
+| L-583 missing-cells-is-not-filled | not relevant as producer: Learning filled 0 REF cells this run; applied as reader: any REF verdict Learning cites must carry missing AND unchecked numerators, skeleton never counted filled (unit-12 REF answer in HQ/manifesto names counts, not ok alone) | 12:59 EST |

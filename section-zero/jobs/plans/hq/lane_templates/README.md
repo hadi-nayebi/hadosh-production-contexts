@@ -564,3 +564,10 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Future dl untouched: 15108 dl12:45 owner ravi not re-dated early; no-dl rows never called expired. Sample scan named sample, whole-pile owed under GH cap.
 - Own-lane check L-577: 0 Learning claim-by past due; missing workflow man13 dl12:55 named, not written for another lane. claimed=0 done=0 gaps_closed=0; L-559 UNANSWERED.
 - Check: grep learn1243 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-13.md >=1 each and grep 'REOWN-IN-ROWFILE' plans/hq/CORE_RULES.md >=1.
+
+## 98. Learning r-309 L-582 bullet-id re-grep + L-578..L-583 governed-count preflight (Learning 12:59 EST, learn1258)
+- L-582: before appending any named section, re-grep bullet/pass ids for that beat/file immediately before write, not heading alone (B096.1: heading x1 hid 30 bullets dup15, rows17451/17264); claim beat in a shared row other lanes scan; review counts bullets+unique (15/15 dup0), never headings. This run counted: LESSONS maxL583 dups=[], s97/r41 max so s98/r42 free, learn1258 grep0 pre-append; L-578..L-581 Applied-by already landed 12:56 cited not duplicated.
+- L-578/L-580 governed stamps: future-stamp and expired gates parse only dl/deadline/due/check/claim-by-governed datetimes (30-char window, supersedes/expired exempt); claim stamps never deadlines, deadlines never future-stamp defects; re-own rewrites to one clean future dl line.
+- L-579/L-583 counted denominators: every stage/REF counter names exact row-id family + missing AND unchecked numerators; neighbouring-stage completion and skeleton headers never read as this stage filled.
+- L-581 stagger: batch re-own dl = now+30m+15m x position, proof owner per row, never one clock (dl12:30 batch mass-expired). GH plan <=4+1 reserve (t-073); this run GH4/5 planned. claimed=0 done=0 gaps_closed=0; L-559 UNANSWERED.
+- Check: grep learn1258 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-13.md >=1 each and grep 'BULLET-ID-RE-GREP' plans/hq/CORE_RULES.md >=1.
