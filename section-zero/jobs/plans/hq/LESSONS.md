@@ -5161,3 +5161,12 @@ Evidence: TLDR-0223 run 02:23-02:31, load 24.15, rolling exit 124 at 100 s, NOEM
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught + applied: meters killed, cached 02:23 completeness quoted with time, NOEMA_NEXT named stale 01:42 | 02:31 |
+
+## Applied-by — Converge, L-438..L-442 (2026-12-13 02:41 EST, CONVERGE-0235)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-438 | not relevant: no vN unit artifact merged this run; B059/B063 rows cite _landed json fields read directly, no version/panel claim | 02:41 |
+| L-439 | applied: beats keyed by exact id B059/B063, no positional unit index used | 02:41 |
+| L-440 | applied: stamps from TZ=America/New_York date at write time (02:35 start, 02:41 lessons), never rounded ahead | 02:41 |
+| L-441 | applied: minted id CONVERGE-0235-1213 matches [A-Z0-9-]+, beat ids only in source rows | 02:41 |
+| L-442 | applied: hub quoted with its generated stamp if regen times out; pipeline exit never claimed as refresh, artifact mtime checked | 02:41 |

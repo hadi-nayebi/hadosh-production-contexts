@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "BEAT-ID-RENAME",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "APPLY/done-unreviewed: BEAT-ID-RENAME row 10204 letter beat ids >=B075 to point ids (78 exact + 9 alt keys + 4 structured refs, 23 files)",
+  "files": [
+   "system/scenes/section-zero/b072-075a.json",
+   "system/scenes/section-zero/b076-080.json",
+   "system/scenes/section-zero/b081-082d.json",
+   "system/scenes/section-zero/b083-086a.json",
+   "system/scenes/section-zero/b086b-087.json",
+   "system/scenes/section-zero/b088-092b.json",
+   "system/scenes/section-zero/b093-094d.json",
+   "system/scenes/section-zero/b094e-094j.json",
+   "system/scenes/section-zero/b095-099.json",
+   "system/scenes/section-zero/alt-b079.json",
+   "system/scenes/section-zero/alt-b082.json",
+   "system/scenes/section-zero/alt-b082b.json",
+   "system/scenes/section-zero/alt-b082d.json",
+   "system/scenes/section-zero/alt-b086.json",
+   "system/scenes/section-zero/alt-b086b.json",
+   "system/scenes/section-zero/alt-b086d.json",
+   "system/scenes/section-zero/alt-b092a.json",
+   "system/scenes/section-zero/alt-b094a.json",
+   "system/scenes/section-zero/alt-b094e.json",
+   "system/scenes/section-zero/alt-b094g.json",
+   "system/scenes/section-zero/alt-b094i.json",
+   "system/scenes/section-zero/alt-b097.json",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "b9aef9a0e78b5fce1d14e16247243eff86eb0b44"
+ }
+]

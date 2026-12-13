@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "TLDR-0223",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-0223.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/11011.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "TLDR-0223.md": [
+    0,
+    633
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "4018/4020/4022 pending B038/B039/B050, L-438..442, HQ ack",
+  "enqueued_at": 1797147346.4144125
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-023750.json"
+  ],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch b9aef9a ledger (1 jobs)",
+  "enqueued_at": 1797147470.1254392
+ },
+ {
+  "job_id": "SWEEP-0239",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/consolidation_v4.json",
+   "context/units/unit-06/fresh_check_v1.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "fresh_check_v1.md": [
+    12742,
+    17731
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
