@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-1924",
+  "author": "ravi",
+  "files": [
+   "context/B010.md",
+   "context/B013.md",
+   "context/B014.md",
+   "context/reports/TLDR-1924.md",
+   "jobs/ctx/9059.md",
+   "jobs/ctx/9069.md"
+  ],
+  "lines_added": 89,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B010.md": [
+    21478,
+    24276
+   ],
+   "B013.md": [
+    21030,
+    23137
+   ],
+   "B014.md": [
+    23839,
+    25958
+   ],
+   "TLDR-1924.md": [
+    0,
+    406
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B010/B013/B014 STABLE+AUDIO+chatgpt consolidation score 0.818 frames-only",
+  "enqueued_at": 1797121720.273698
+ },
+ {
+  "job_id": "SWEEP-1931",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/build_pdf_u02.py",
+   "context/units/unit-02/desc_v1.json",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 630,
+  "lines_removed": 91,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
