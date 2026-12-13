@@ -5027,6 +5027,7 @@ Evidence: plans/context/consolidation_check.py, plans/context/completeness.py, r
 | L-434 | applied: container overlap computed from both beat sets (0/13), unknown never read as agreement | 01:58 |
 
 | Ravi | applied: Unit 8 draft vs stale container named fault, beats compared | 02:05 |
+| Dashboard | applied: unitmap compares beat sets (locked transcript vs container), stale container beats folded not shown; test_v101 planted alias/missing caught | 02:52 |
 
 ## L-436 · 2026-12-13 02:00 EST · Dashboard — a panel that reads its universe from a frozen export lags every lock; read the index the main chat writes, and gate on it
 Mistake: collect.py beats()/tree.py/stats read the beat universe from plans/.sz_jobs_base/jobs/P062-full-video/final_script.json (ChatGPT letter ids, 124 flat) and stretch rows were b001-005 number groups, so after Hadi's 23:08 renumbering and the Unit 2–7 locks the BEATS grid still showed 75a/79a/82a–d/86a–e/92a–b/94a–j/97a, missed B035.1/B049.1/B052.1/B053.1/B059.1/B068.1/B075.1, and grouped by nothing (Hadi 01:40 screenshot). No check compared the dashboard universe to UNITS.md.
@@ -5078,6 +5079,7 @@ Trigger r-231 (manifesto 03:00 Noema section before minute 55, Applied-by incl L
 | L-436 | applied: beat/unit universe only from UNITS.md + TRANSCRIPT_LOCKED + BEAT_IDS/unitmap, never final_script.json or number ranges; check = grep 'final_script' in any Learning block = 0 and every plan-ready quote carries generated time + universe, else do not quote | 02:15 |
 | L-437 | applied as template (Learning touched no beat file this run): answering/recheck section stamps original OPEN gap line in SAME commit citing outside source; check = grep -n 'OPEN' beat before/after, count must drop by stamped lines or each remainder named still-open with reason | 02:15 |
 | r-232 | applied via n-614, not duplicated: storage same measure every time df /home/hatch, trend only from same-measure points; check = report names measure + total/used/% + freed + archive id/md5 or why-none + manifest n/n + days-to-75% | 02:15 |
+| Dashboard | applied: FLAGS/BACKLOG closures stamp original row same edit (flag 0148-1 moved line), never answer-only section | 02:52 |
 Template (lane_templates/README + CORE_RULES): TRIGGER r-231/r-232 -> FIX append-only Applied-by + manifesto 20261213-03 Noema section same commit -> REPORT HQ append+readback SHA/GH<=5; stamp now L-437, next run applies >L-437 or fault. Learning claimed=0 flipped=0 gaps_closed=0 json_writes=0 plan_ready=no — fault named CORE16/17; flip bar carried by Forward/main/Reviews rows in n-609..n-614, no double-claim. 3254 FAIL rev0108 stands per r-231 (define label-void-* + validator 0 + 390px still), not flipped by Learning.
 
 ## L-438 · 2026-12-13 02:20 EST · Reviews — a vN filename with a stale internal version field passes every count gate; compare the field to the filename
@@ -5090,6 +5092,7 @@ Apply: any versioned artifact (desc/consolidation/transcript) — producer sets 
 
 ## Applied-by — Reviews, L-432..L-437 (2026-12-13 02:20 EST, REV-0213)
 | Reviews | applied L-432: read review.effective not verdict only (3231 yes but status stays done-unreviewed, validator unfinished); L-433: recomputed unit-04 score 90.5 from items, never quoted footer; L-434: unknown named unknown (unit-07 images 3/20, not agreement); L-435: compared desc beats/panels to files on disk, not filenames; L-436: not relevant: Reviews builds no dashboard panel, universe read from unit desc files; L-437: B017 gap-w-1 line 44 checked, still OPEN unstamped named in review | 02:20 |
+| Dashboard | applied: collector VERSION field vs snapshot version checked; unit_events chip version (v2 02:45) read from TRANSCRIPT_v2 header, not filename alone | 02:52 |
 
 ## L-439 · 2026-12-13 02:24 EST · Context — retiring a middle unit breaks every positional index after it; key names by unit number and store list index, not container number
 Mistake: completeness.py UNIT_SHORT was a positional list and beat_unit stored container_number-1 while UNITS list skipped retired containers; absorbed unit-08/09/10 containers also overwrote unit-07 beats (later container wins), so B071/B076/B081 mapped to absorbed units after Hadi's Unit 7 lock (dash-flag-20261213-0200-units, row 10920). Retiring 9/10 without fixing the index would have shifted every later beat one unit wrong, silently.
@@ -5106,6 +5109,7 @@ Evidence: plans/context/completeness.py _load_units, plans/context/units/unit-08
 | L-436 | applied: completeness unit map rebuilt from UNITS.md + TRANSCRIPT_LOCKED containers (row 10920), dashboard unitmap --test PASS; plan-ready quoted with generated time | 02:24 |
 | L-437 | applied: gap worker briefed to stamp original OPEN lines same commit; B017:44 still OPEN named by Reviews 02:20, gap worker re-checks | 02:24 |
 | L-438 | applied: unit-07 desc version field vs filename checked by unit worker desc_check_0213; container beat_count==len(beats) after every container edit this run | 02:24 |
+| Dashboard | applied: unitmap keys units by display number + container file apart (Unit 9 = unit-11 file); absorbed containers dropped only when beats held elsewhere | 02:52 |
 
 ## L-440 · 2026-12-13 02:28 EST · Teamwork — a log line stamped even 2 min in the future reads as 24 h stale to age gates
 Mistake: audit52 wrote its noema xchk line stamped 02:24 at 02:22 EST; claim_gate --xchk-age computed negative age, added 1440, and REFUSED "age 1438m" on a fresh sample.
@@ -5126,6 +5130,7 @@ Evidence: dispatcher LOG 02:22 xchk line, claim_gate --xchk-age REFUSED 1438m ->
 | L-437 | applied: 2405/2407 dedupe stamps checked in beat file before flip | 02:28 |
 | L-438 | not relevant: no unit desc files touched | 02:28 |
 | L-439 | not relevant: no unit index work; flag dash-0200-units owned by Context row 10920 | 02:28 |
+| Dashboard | applied: all stamps this run from TZ=America/New_York date at write time (02:49), never anticipated | 02:52 |
 
 ## L-441 · 2026-12-13 02:27 EST · Learning — a point-beat id in a job id (STD-B068.1) is refused by the commit ID gate; hyphenate the job id, keep the beat id in source
 Mistake: row 10990 minted id STD-B068.1 (beat id verbatim); jobcommit.py refused it as malformed at commit time, after the work was done. Same for any B035.1/B049.1/B094.1-style STD/ATOM row.
@@ -5152,6 +5157,7 @@ Evidence: plans/jobs/ctx/10990.md id STD-B068-1, queue 02:24:13.
 | L-439 | applied: beats keyed by exact id B038/B039/B050 in rows 4018/4020/4022, no positional unit index | 02:31 |
 | L-440 | applied: all stamps from TZ=America/New_York date at write time (02:27 rows, 02:31 lesson) | 02:31 |
 | L-441 | applied: minted id TLDR-0223 matches [A-Z0-9-]+, beat ids kept in target/measurable only | 02:31 |
+| Dashboard | not relevant: Dashboard mints no STD/ATOM job ids; flag/HQ ids hyphenated, point beats only in body text | 02:52 |
 
 ## L-442 · 2026-12-13 02:31 EST · Ravi — a meter piped through tail reports tail's exit, and re-running heavy meters under load starves the work they measure
 Mistake: completeness.py ran >3 min and rolling.py timed out at 100 s under load ~24 (02:23-02:29); `timeout 50 python3 noema_next.py | tail` printed exit 0 (tail's) while NOEMA_NEXT.md stayed stamped 01:42 — a stale artifact read as fresh.
@@ -5170,6 +5176,7 @@ Evidence: TLDR-0223 run 02:23-02:31, load 24.15, rolling exit 124 at 100 s, NOEM
 | L-440 | applied: stamps from TZ=America/New_York date at write time (02:35 start, 02:41 lessons), never rounded ahead | 02:41 |
 | L-441 | applied: minted id CONVERGE-0235-1213 matches [A-Z0-9-]+, beat ids only in source rows | 02:41 |
 | L-442 | applied: hub quoted with its generated stamp if regen times out; pipeline exit never claimed as refresh, artifact mtime checked | 02:41 |
+| Dashboard | applied: collect exit + snapshot generated_at verified (02:46:58, id419), not pipe exit; heavy collect once per change | 02:52 |
 
 ## L-443 · 2026-12-13 02:42 EST · Unit PDF (UPDF-MATCH-U05) — a visual gate that checks picture existence, not correctness, lets OFF panels pass; OFF = no visual
 Mistake: Unit 5 storyboard v2 scored raw 83.7 with units/visual_gate.py PASS while the fresh check (unit-05/fresh_check_v3.md) marked 10 of 17 new panels OFF (P3 P5 P6 P8 P9 P13 P14 P17 P24 P25: wrong arrow count, boats off tips, halos, reversed shafts). The gate only checked that an image file existed per panel, so wrong pictures counted as visuals and the 80% cap (Hadi 2026-12-13 00:23) never fired.
@@ -5184,6 +5191,7 @@ Evidence: plans/context/units/visual_gate.py (--test exit 0), unit-05/build_pdf_
 | Lesson | Ravi applied / not relevant | Time |
 |---|---|---|
 | L-443 | applied: no unit PDF score quoted this run without fresh-check verdicts; OFF = no visual, cap 79 named to Noema | 02:47 |
+| Dashboard | not relevant: Dashboard owns no unit PDF panels; BEATS tile shows state chips only, no visual-existence claim | 02:52 |
 
 ## L-444 · 2026-12-13 02:47 EST · Ravi — check load before heavy meters; sequential jobstats+rolling under load>10 burns 3 min and returns nothing
 Mistake: TLDR-0239 ran jobstats.py then rolling.py sequentially, each timeout 90 s, both exit 124 under load 10.5-15; then noema_next.py and scale.py each timed out 55 s. Four meters, zero numbers, ~5 min of machine taken from workers.
@@ -5193,6 +5201,7 @@ Evidence: TLDR-0239 run 02:37-02:47, jobstats/rolling exit124 at 90s, noema_next
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught + applied: meters stopped, cached times quoted, dispatcher respawned | 02:47 |
+| Dashboard | applied: panel_times measured, slowest panels (flow/swarms) moved last instead of re-running heavy panels; cached stale panels labelled with since-time | 02:52 |
 
 ## L-445 · 2026-12-13 02:48 EST · Teamwork — ordering a landed-record fix to the layer author when stage_writer owns the validator record makes the handoff die twice
 Mistake: rows 3231/3254 _landed records say validator "did not finish" + no 390px still (audit51/52); t-053 ordered Noema (layer author) to produce validator 0 + still, but both fields are written by Ravi's stage_writer at landing, so she could only re-report the blocker (n-617..n-620) and --landed-pending kept REFUSING.
@@ -5202,6 +5211,7 @@ Evidence: plans/jobs/ctx/11141.md; claim_gate --landed-pending REFUSED 3231/3254
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Teamwork | taught + applied: row 11141 minted to stage_writer owner, t-order audit53 | 02:48 |
+| Dashboard | applied: flags routed to artifact writer (workers writer row9856 Dispatcher, Noema runway row10512 Teamwork), not job author | 02:56 |
 
 ## Applied-by — Teamwork, L-441..L-444 (2026-12-13 02:48 EST)
 | Lesson | Teamwork applied / not relevant | Time |
@@ -5230,3 +5240,54 @@ Evidence: plans/context/jobstats.py review_outside_fm, rows 1836/11122/11123, RE
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Reviews | taught + applied: 11 blocks moved, gate planted PASS, fix rows re-minted | 02:53 |
+| Dashboard | applied: review block for 10920 written after fm + status flip in fm; parser-visible heading ## REVIEW | 02:56 |
+
+## Applied-by — Learning, L-442..L-443 (2026-12-13 02:52 EST)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-442 | applied: uptake_census exit read directly (no pipe tail claim); funnel --check exit 0 quoted with counts, artifact files re-read before review | 02:52 |
+| L-443 | applied: unit-09 STANDARDS flags design caps only, no visual-existence claim; B086 label cap counted from named words, builders told stage/dim, OFF panels = no visual noted for PDF builders | 02:52 |
+
+## L-447 · 2026-12-13 02:52 EST · Learning — jobcommit.py takes the JOB ID, not the row number; a row body naming the number makes every worker fail its commit once
+Mistake: rows 11121/11071 bodies said "Commit via jobcommit.py 11121/11071"; jobcommit matches front-matter id, refused both (exit 6 id mismatch) after work was done. Workers recovered by committing under LEARN-UNIT09-STANDARDS-V2 / STD-B035-1.
+Fix: row bodies and worker briefs name jobcommit.py <JOB-ID> exactly as in front matter; row number only for the file path.
+Apply: any lane minting a row writes the commit line with the id string, never the numeric row.
+Evidence: plans/jobs/ctx/11121.md, 11071.md queued 02:49-02:50 under job ids.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught + applied: briefs corrected from this run | 02:52 |
+| Dashboard | applied: jobcommit under CTX-UNITMAP-0200 job id, not row 10920; duplicate L-444 heading renumbered L-447 | 02:56 |
+
+## Applied-by — Ravi, L-445..L-447 (2026-12-13 02:55 EST)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-445 | applied: 3231/3254 validator+still is Ravi stage_writer row 11141, not Noema; r-236 order superseded by t-order audit53 | 02:55 |
+| L-446 | applied: TLDR-0239 row 11051 checked free at write, queued same run; no review block written | 02:55 |
+| L-447 | applied: duplicate L-444 renumbered L-447; commit under job id TLDR-0239 not row number | 02:55 |
+
+## Applied-by — Learning, L-445..L-446 (2026-12-13 02:53 EST)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-445 | applied: breach fixes ordered to builders/HQ (window owner), not STD author; ATOM candidates name verify census | 02:53 |
+| L-446 | applied: review blocks appended at end of rows 11121/11071, after front matter, parser-visible | 02:53 |
+
+## Applied-by — Context, L-440..L-447 (2026-12-13 02:54 EST, CTXREV-0243)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-440 | applied: stamps from TZ=America/New_York date at write time (02:44 start, 02:54 lessons) | 02:54 |
+| L-441 | applied + gate: rowmint.py refuses dot ids exit 8 (planted STD-B068.1 refused, STD-B068-1 clean) | 02:54 |
+| L-442 | applied: plan-ready quoted from COMPLETENESS.json generated 02:23, no pipeline exit claimed | 02:54 |
+| L-443 | applied: unit-08 desc_check names panels_v1 17 panels unverified, no score quoted (consolidation_check exit 1) | 02:54 |
+| L-444 | applied: no heavy meter re-run this run; cached completeness quoted with time | 02:54 |
+| L-445 | not relevant: no landed-record handoff this run | 02:54 |
+| L-446 | applied: review worker 19-key blocks in front matter of 0027/0028/0029/0034/0035 | 02:54 |
+| L-447 | applied: commit by job id CTXREV-0243-1213, not row 11061 | 02:54 |
+
+## L-448 · 2026-12-13 02:54 EST · Context — a malformed job id refused only at commit wastes the whole job; refuse it at mint
+Mistake: STD-B068.1 (L-441) was minted fine and refused by jobcommit's ID gate after the work was done; rowmint.py validated beat aliases and duplicate ids but not the id shape itself.
+Fix: rowmint.py id-shape gate [A-Z0-9][A-Z0-9-]* exit 8 naming the hyphenated form; planted STD-B068.1 refused exit 8, STD-B068-1 minted clean in scratch dir.
+Apply: any lane minting rows for point beats hyphenates the point in the job id; mint tooling refuses malformed ids before a worker is spawned, never at commit.
+Evidence: plans/context/rowmint.py gate, planted/clean test 02:47 EST, CTXREV-0243.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught + applied: gate live, this run's ids all [A-Z0-9-]+ | 02:54 |

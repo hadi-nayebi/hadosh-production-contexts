@@ -26,6 +26,7 @@ def fm(path):
             sub = None
     # Reviews-landing 01:30: only staging-writer families own a sz-next landing (stage_writer.py header); an OBSERVE row
     # that merely MENTIONS another row's "landing owed" (RECIPE-AUDIO-B094a -> ALT-ADD-B094a) is not debt itself.
+    out['_review_outside_fm'] = (not t.startswith('---')) and 'review:' in t.split('---')[0]  # REV-0243: 11 rows (mostly Noema) had review block before fm, parser-invisible, counted unreviewed
     out['_target_none'] = 'Target: none' in t
     out['_has_stamp'] = 'STAMP:' in t
     out['_landing_owed'] = str(out.get('family', '')).upper().startswith(('ALT', 'SKEL-FIX', 'ATOM', 'EXEC', 'LAYER', 'TX-EXEC')) and bool(re.search(r'landing owed|ONE writer lands|ONE WRITER lands|ready-to-land', t)) and not re.search(r'^LANDED .*sz-next|Landed commit:.*sz-next', t, re.M|re.I)  # landed rows keep old ready-to-land text; counting them inflates debt (22:57: 5305/5306/5427)
@@ -76,6 +77,8 @@ _REQ19 = {'job','beat','pass','start','end','minutes','new_items','sourced_items
 _short = [j.get('id') for j in jobs if isinstance(j.get('review'), dict) and j['review'].get('effective') and not _REQ19.issubset(j['review'].keys())]  # 7-key blocks (6050/6062 12:44) passed placeholder=0 (Reviews 12:52, L-264)
 res['short_review_blocks'] = len(_short)
 res['short_review_ids'] = _short[:20]
+_outside=[j.get('id') for j in jobs if j.get('_review_outside_fm')]
+res['review_outside_fm']=len(_outside); res['review_outside_fm_ids']=_outside[:20]
 # REV-1413 RETURN: producer-report-missing recurred 5/5 in 3 runs as brief rule (L-253) -> count it in code.
 # done-unreviewed row with no plans/context/reports/<id>.md = named here every run, no reviewer memory needed.
 _rep = os.path.join(os.path.dirname(os.path.dirname(D.rstrip('/'))), 'context', 'reports')  # REV-1713: was plans/jobs/context (nonexistent) -> counted every row missing
