@@ -112,7 +112,7 @@ def main():
         t = open(p, errors='replace').read(4000)
         if not t.startswith('---'): continue
         h = t.split('---', 2)[1]
-        rows.append({k: fm(h, k) for k in ('id', 'row', 'beat', 'family', 'stage', 'status', 'owner', 'tier', 'updated', 'target_file', 'alloc')} | {'p': p})
+        rows.append({k: fm(h, k) for k in ('id', 'row', 'beat', 'family', 'stage', 'status', 'owner', 'tier', 'updated', 'target_file', 'alloc', 'lane', 'waiting_for')} | {'p': p})
     pend = collections.Counter(r['owner'] for r in rows if r['status'] == 'pending')
     owned = [r for r in rows if r['owner'] == 'noema']
     done_h = 0
@@ -143,8 +143,12 @@ def main():
             if os.path.isfile(full) and open(full, errors='replace').read(300).find('moved: true') >= 0:
                 skipped['tombstone'] += 1; return True
         return False
-    cand = [r for r in owned if r['status'] == 'pending' and not os.path.exists(r['p'] + '.claim') and not _dead(r)]
-    cand.sort(key=lambda r: (r['family'] != 'GAPCLOSE', r['tier'] or 'T9', int(r['row'] or 0)))
+    # LANES-1213 (Hadi 2026-12-13 16:11): her runway = lane: noema rows (plans/hq/LANES.md),
+    # owner:noema still counts; held rows (waiting_for JSON-COMPARTMENTS/AUDIO-BASE-100) never listed.
+    cand = [r for r in rows if (r['owner'] == 'noema' or r.get('lane') == 'noema') and r['status'] == 'pending'
+            and 'JSON-COMPARTMENTS' not in (r.get('waiting_for') or '') and 'AUDIO-BASE-100' not in (r.get('waiting_for') or '')
+            and not os.path.exists(r['p'] + '.claim') and not _dead(r)]
+    cand.sort(key=lambda r: (r['family'] != 'GAPCLOSE', r['tier'] or 'T9', int(r['row']) if (r['row'] or '').isdigit() else 999999))
     dry = '--dry-run' in sys.argv
     # ALLOC-1600 (Hadi 2026-12-13 16:00): no JSON-timing row is minted or reserved while the
     # JSON-COMPARTMENTS gate is on (goal hidden_files/dispatcher/JSON_COMPARTMENTS_GATE).

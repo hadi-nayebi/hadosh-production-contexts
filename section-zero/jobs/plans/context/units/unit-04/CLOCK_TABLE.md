@@ -1,23 +1,21 @@
-> STALE 2026-12-13 (row 11572): this table is pre-9551 (B048 311.06–314.52); desc_v5/PDF v5 use post-9551 times (B048 307.36–310.82). Regenerate before use; F6/F7 sentences below are also wrong (see NOEMA_REVIEW_v5_DISPOSITION.md).
+# Unit 4 — CLOCK_TABLE v6 (one clock): live v97 (12f52f4b), mixed mode, + beat-local offsets
+Built by make_desc_v6.py (UPDF-99-U04 v6, 2026-12-13 EST). Sources: live beat windows = work/audio-layer/live/system/scenes/section-zero/b036-040.json + unit-04.json `beats[].start/end`; voice clip = work/u234-99/liveclock.json (mixed-mode default asset, t0) + real file duration; speech = word times (live_words_u04.json, faster-whisper small.en on the live takes, ±0.15 s). Beat-local = time minus the live beat start (stays valid after the JSON re-compartment). voices.ravi.time is NOT read. Cut column = ChatGPT cut clock (CLOCK.md), reference only, never used in the PDF.
 
-# Unit 4 — CLOCK_TABLE (one clock): staging JSON window vs screen speech vs cut
-Built 2026-12-13 ~02:55 EST by UPDF-99-U04 (Ravi). Sources: JSON windows = work/u04-staging/system/scenes/section-zero/b036-040.json, b040-045.json, b046-050.json `beats[].start/end` (copy of muse/sz-next 92fbad7, same as groundtruth/v1/INDEX.csv); screen speech = desc_v4.json beats t0/t1 (faster-whisper word times on the rendered staging mix, groundtruth/words.json); cut = plans/context/CLOCK.md rows B036–B048 (CLK-ALL + CLOCKFIX 2648). The PDF uses the SCREEN clock only.
+| Beat | Panels | live beat start–end | clip t0 (beat-local) | clip end = t0+dur | speech t0–t1 | speech beat-local | gap to next clip | heard = locked | cut speech (ref) |
+|---|---|---|---|---|---|---|---|---|---|
+| B036 | P1,P2 | 264.516–272.003 | 264.614 (+0.098) | 271.803 | 264.61–271.67 | +0.10–7.16 | +0.450 → B037 | NO (pre-lock take) | 238.58–243.16 |
+| B037 | P3,P4 | 272.003–278.086 | 272.254 (+0.250) | 277.887 | 272.25–277.69 | +0.25–5.69 | +0.450 → B038 | yes | 244.31–249.82 |
+| B038 | P5,P6 | 278.086–287.098 | 278.336 (+0.250) | 286.898 | 278.34–286.74 | +0.25–8.65 | +0.450 → B039 | NO (pre-lock take) | 250.81–259.06 |
+| B039 | P7 | 287.098–292.788 | 287.348 (+0.250) | 291.588 | 287.35–291.21 | +0.25–4.11 | +1.450 → B040 | yes | 260.31–263.76 |
+| B040 | P8 | 292.788–296.479 | 293.038 (+0.250) | 295.829 | 293.04–295.76 | +0.25–2.97 | +0.650 → B041 | yes | 264.90–266.50 |
+| B041 | P9 | 296.479–299.272 | 296.479 (+0.000) | 298.951 | 296.48–298.92 | +0.00–2.44 | +0.321 → B042 | yes | 267.66–270.24 |
+| B042 | P10 | 299.272–301.937 | 299.272 (+0.000) | 301.459 | 299.27–301.33 | +0.00–2.06 | +0.478 → B043 | yes | 271.54–273.46 |
+| B043 | P11,P12 | 301.937–308.704 | 301.937 (+0.000) | 308.336 | 301.94–308.30 | +0.00–6.36 | +0.368 → B044 | yes | 274.06–280.26 |
+| B044 | P13 | 308.704–314.000 | 308.704 (+0.000) | 313.350 | 308.70–313.32 | +0.00–4.62 | +0.650 → B045 | yes | 280.74–284.02 |
+| B045 | P14,P15 | 314.000–319.974 | 314.000 (+0.000) | 319.324 | 314.00–319.14 | +0.00–5.14 | +0.650 → B046 | yes | 284.94–290.74 |
+| B046 | P16 | 319.974–323.923 | 319.974 (+0.000) | 323.789 | 319.97–323.69 | +0.00–3.72 | +0.384 → B047 | yes | 291.76–294.62 |
+| B047 | P17 | 323.923–330.355 | 324.173 (+0.250) | 330.232 | 324.17–330.03 | +0.25–6.11 | +0.373 → B048 | yes | 295.46–300.10 |
+| B048 | P18 | 330.355–334.686 | 330.605 (+0.250) | 334.286 | 330.61–334.26 | +0.25–3.91 | +0.650 → B049 | yes | 300.96–303.98 |
 
-| Beat | Panels | JSON start–end | Screen speech t0–t1 | lead-in s | tail s | inside window | Cut speech | screen−cut start |
-|---|---|---|---|---|---|---|---|---|
-| B036 | P1,P2 | 250.17–257.66 | 250.30–257.36 | +0.13 | +0.30 | yes | 238.58–243.16 | +11.72 |
-| B037 | P3,P4 | 257.66–263.74 | 257.96–263.38 | +0.30 | +0.36 | yes | 244.31–249.82 | +13.65 |
-| B038 | P5,P6 | 263.74–272.75 | 264.04–272.44 | +0.30 | +0.31 | yes | 250.81–259.06 | +13.23 |
-| B039 | P7 | 272.75–277.77 | 273.40–276.90 | +0.65 | +0.87 | yes | 260.31–263.76 | +13.09 |
-| B040 | P8 | 277.77–280.71 | 278.00–279.94 | +0.23 | +0.77 | yes | 264.90–266.50 | +13.10 |
-| B041 | P9 | 280.71–283.46 | 280.78–282.88 | +0.07 | +0.58 | yes | 267.66–270.24 | +13.12 |
-| B042 | P10 | 283.46–286.22 | 283.50–285.30 | +0.04 | +0.92 | yes | 271.54–273.46 | +11.96 |
-| B043 | P11,P12 | 286.22–291.69 | 286.16–291.02 | -0.06 | +0.68 | ≈ (onset ≤0.11 s early, inside ASR ±0.15 s) | 274.06–280.26 | +12.10 |
-| B044 | P13 | 291.69–295.74 | 291.74–294.96 | +0.05 | +0.78 | yes | 280.74–284.02 | +11.00 |
-| B045 | P14,P15 | 295.74–301.71 | 295.70–300.20 | -0.04 | +1.51 | ≈ (onset ≤0.11 s early, inside ASR ±0.15 s) | 284.94–290.74 | +10.76 |
-| B046 | P16 | 301.71–305.20 | 301.60–304.92 | -0.11 | +0.28 | ≈ (onset ≤0.11 s early, inside ASR ±0.15 s) | 291.76–294.62 | +9.84 |
-| B047 | P17 | 305.20–310.78 | 305.64–310.30 | +0.44 | +0.48 | yes | 295.46–300.10 | +10.18 |
-| B048 | P18 | 310.78–314.81 | 311.06–314.52 | +0.28 | +0.29 | yes | 300.96–303.98 | +10.10 |
-
-Result: 10/13 spoken spans sit strictly inside their JSON beat window; B043/B045/B046 onsets read 0.04–0.11 s before the window start, inside faster-whisper onset tolerance (±0.15 s, CLOCK.md uses RMS when ASR−RMS >0.25), so 13/13 agree within tolerance — logged, not a film fault; every panel frame time (INDEX.csv) = span end − 0.25 s on this clock. Screen runs +9.8 to +13.7 s after the cut (offset shrinks from B042 on: staging beats B043–B048 are shorter skeleton/placeholder takes than the cut) (staging inserted beats before Unit 4); final_script.json times are a third clock and are not used.
-Audio-owed spans (B036 s2, B038 s2–3, B044, row 9551) are measured on the OLD takes; when 9551 lands these three rows are re-measured with the same script (no other row moves unless the new takes change length).
+Result: 13/13 beats timed on live v97; overlaps (t0+real duration > next t0): none; live takes not saying the locked words: B036, B038.
+Panel moment (every panel, incl. multi-panel beats) = end of that panel's own spoken span − 0.25 s on this clock. Panel art was drawn from staging (muse/sz-next) frames; live v97 shows the older live picture for B036–B039 and no picture for B040–B048 (see desc_v6.json live_check).

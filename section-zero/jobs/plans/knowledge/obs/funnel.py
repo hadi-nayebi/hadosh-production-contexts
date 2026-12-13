@@ -51,7 +51,7 @@ def main():
     # L-328: verified spans statuses (done + blocked 6219 etc.), so ship the
     # breakdown beside the total or verified>done reads as two truths.
     vb = "+".join(f"{k} {v}" for k, v in sorted(verified_status.items()))
-    print(f"pending {c['pending']} · done {c['done']} · blocked {c['blocked']} · "
+    print(f"pending {c['pending']} · parked {c['parked']} · done {c['done']} · blocked {c['blocked']} · "
           f"needs-target {c['needs-target']} · review-failed {c['review-failed']} · "
           f"verified {len(verified)} ({vb}) {sorted(verified, key=int)}")
     if "--check" in sys.argv:

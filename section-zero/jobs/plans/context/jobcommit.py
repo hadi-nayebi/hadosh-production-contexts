@@ -294,6 +294,24 @@ def future_body_stamp(text):
             if (t-now).total_seconds()>300: return ln.strip()[:60]
     return None
 
+def gate_row_missing(text, ctx_dir=None):
+    """REV-1613-1213 RETURN (L-614 repeat): AUDIO-BASE-100 gate named with
+    11 rows waiting, no row; same day JSON-COMPARTMENTS gate parked 380 rows
+    with no row until Noema flagged it (minted 16:18). A parked_reason or
+    waiting_for naming an ALL-CAPS gate id refuses unless
+    plans/jobs/ctx/<GATE>.md exists (gate rows are named files)."""
+    m=re.match(r'---\n(.*?)\n---',text,re.S)
+    if not m: return []
+    fm=m.group(1); out=[]
+    ctx_dir=ctx_dir or os.path.join(L,'jobs/ctx')
+    for key in ('parked_reason','waiting_for'):
+        v=re.search(rf'^{key}:\s*"?([A-Z][A-Z0-9-]{{3,}})(?::|\s|"|$)',fm,re.M)
+        if v and v.group(1) not in ('OPEN','NEEDS-SOURCE'):
+            if not os.path.exists(os.path.join(ctx_dir, v.group(1)+'.md')):
+                out.append(v.group(1))
+    return sorted(set(out))
+
+
 def main(argv):
     if len(argv) < 2 or argv[0].startswith('-'):
         print(__doc__); return 1
@@ -495,6 +513,13 @@ def main(argv):
     _fb = future_body_stamp(jt)
     if _fb:
         print(f'jobcommit: REFUSED {job_id} - body stamp "{_fb}" is in the future (America/New_York now {datetime.datetime.now(ZoneInfo("America/New_York")):%H:%M}); stamp from the clock at write, then commit again'); return 21
+    # GATE-ROW GATE (REV-1613-1213, L-614 repeat): see gate_row_missing.
+    for _f in files:
+        if re.search(r'jobs/ctx/[^/]+\.md$', _f):
+            _gr = gate_row_missing(open(_f, errors='ignore').read())
+            if _gr:
+                print(f'jobcommit: REFUSED {job_id} - {_f} waits on gate(s) {", ".join(_gr)} with no plans/jobs/ctx/<GATE>.md row; mint the gate row first (L-614), then commit again')
+                return 24
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)

@@ -1,0 +1,131 @@
+[
+ {
+  "job_id": "UPDF-FIX-U14V1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13342.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison r-336: land row file 13342 for Noema (n-907 missing at head)",
+  "enqueued_at": 1797196933.6001475
+ },
+ {
+  "job_id": "UPDF-FIX-U12V2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/21888.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison r-336: land row file 21888 for Noema (n-907 missing at head)",
+  "enqueued_at": 1797196941.5280943
+ },
+ {
+  "job_id": "REF-U05-ARROW-COUNTS",
+  "author": "ravi",
+  "files": [
+   "context/B102.md",
+   "context/jobcommit.py",
+   "jobs/ctx/11572.md",
+   "jobs/ctx/21715.md",
+   "jobs/ctx/22009.md",
+   "jobs/ctx/22129.md",
+   "jobs/ctx/GAPCLOSE-LEARN1613-1213.md",
+   "jobs/ctx/MANIFESTO-1600-1213.md"
+  ],
+  "lines_added": 135,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B102.md": [
+    92363,
+    92784
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-1613-1213 7 items + L-616 gate",
+  "enqueued_at": 1797197037.412095
+ },
+ {
+  "job_id": "SYNC-MERGE-1624",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12701.md",
+   "jobs/ctx/12750.md",
+   "jobs/ctx/19640.md",
+   "jobs/ctx/19720.md",
+   "jobs/ctx/19760.md",
+   "jobs/ctx/19800.md",
+   "jobs/ctx/6301.md",
+   "jobs/ctx/8424.md",
+   "jobs/ctx/8434.md",
+   "jobs/ctx/8444.md",
+   "jobs/ctx/8454.md",
+   "jobs/ctx/8464.md",
+   "jobs/ctx/8484.md",
+   "jobs/ctx/8494.md",
+   "jobs/ctx/8695.md",
+   "jobs/ctx/8752.md",
+   "jobs/ctx/8924.md",
+   "jobs/ctx/8971.md",
+   "jobs/ctx/8988.md",
+   "jobs/ctx/9005.md",
+   "jobs/ctx/9022.md",
+   "jobs/ctx/9039.md",
+   "jobs/ctx/9511.md",
+   "jobs/ctx/AUDIO-BASE-100.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 24 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1625",
+  "author": "ravi",
+  "files": [
+   "context/noema_next.py",
+   "context/units/unit-04/CLOCK_TABLE.md",
+   "context/units/unit-04/appendix_v6.json",
+   "context/units/unit-04/consolidation_v5.json",
+   "context/units/unit-04/consolidation_v6.json",
+   "context/units/unit-04/desc_v6.json",
+   "context/units/unit-04/fresh_status.json",
+   "context/units/unit-04/live_visual_u04.json",
+   "context/units/unit-04/live_words_u04.json",
+   "context/units/unit-04/make_desc_v6.py",
+   "context/units/unit-04/recompute_consol_v5.py",
+   "context/units/unit-04/transcript_check_u04.py",
+   "context/units/unit-04/v6_panel_text.json",
+   "context/units/unit-10/panels_v2.json",
+   "hq/NOEMA_NEXT.md",
+   "knowledge/BREACHES.md",
+   "knowledge/obs/funnel.py"
+  ],
+  "lines_added": 4091,
+  "lines_removed": 526,
+  "beat_bytes": {
+   "CLOCK_TABLE.md": [
+    3242,
+    3166
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 17 drifted text files"
+ }
+]

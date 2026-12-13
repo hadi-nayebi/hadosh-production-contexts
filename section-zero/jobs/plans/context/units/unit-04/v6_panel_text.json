@@ -1,0 +1,92 @@
+{
+ "1": {
+  "moves": "Hinge-in from Unit 3: the camera still looks down on the tray from high above \u2014 Size/History axes, speedboat at [6, 2] with its orange-brown arrow, houseboat chip at right, readout card \"[6, 2]\". The camera drop begins right after \"again.\" (moment = end of \"You guessed it again.\").",
+  "film": "picture from staging muse/sz-next (B036 parity build); not in live",
+  "live": "live B036 at the hinge: overhead tray (Unit 3 layout), camera drop starts after the line \u2014 same idea, older build"
+ },
+ "2": {
+  "moves": "One smooth camera drop from overhead to a low view at table height: the tray tilts, the readout grows to \"[6, 2, \u2026]\", the window behind racks out of focus, the written grid lifts off the tray as a floating teal-blue wireframe, and a short vertical axis stands at the tray centre; readout \"[6, 2, 0]\" when the camera settles.",
+  "film": "picture from staging muse/sz-next (B036 parity build); not in live",
+  "live": "live B036: camera drop to the low view, readout \"[6, 2, \u2026]\", no floating grid; the live take still says the pre-lock line (film defect)"
+ },
+ "3": {
+  "moves": "The grid floats high over the tray; the speedboat is lifted above it (readout \"[6, 2, 3]\"), the houseboat hangs just below it; guide lines drop to the vertical axis, handwritten \"SPEED \u2191\" beside it. Nothing moves on \"reference speed\" itself.",
+  "film": "picture from staging muse/sz-next (B037 parity build); not in live",
+  "live": "live B037: SPEED axis + \"[6, 2, 0]\", both boats still on the tray, no floating grid (picture differs from this panel)"
+ },
+ "4": {
+  "moves": "Speedboat above the grid, houseboat below it, both tied to the speed axis. Near the end of the beat the speedboat starts climbing toward the top edge, about 1 s before \"Watch the speedboat rise\" (staging timing).",
+  "film": "picture from staging muse/sz-next (B037 parity build); not in live",
+  "live": "live B037: speedboat not yet above, houseboat not below (differs)"
+ },
+ "5": {
+  "moves": "Speedboat at the very top edge; a dashed orange drop line ties it to a small orange foot ring on the tray floor (its mark); the houseboat stays mid-air at the axis.",
+  "film": "picture from staging muse/sz-next (B038 parity build); not in live",
+  "live": "live B038: speedboat risen up the SPEED axis, \"[6, 2, 3]\" (close to this panel; no foot ring seen)"
+ },
+ "6": {
+  "moves": "Held: the speedboat stays high while the foot ring on the tray stays where it was, then fades. No pulse on \"mark\" or \"stays put\".",
+  "film": "picture from staging muse/sz-next (B038 parity build); not in live",
+  "live": "live B038: speedboat held high, houseboat on the tray; the live take still says the pre-lock lines (film defect)"
+ },
+ "7": {
+  "moves": "The boats and grid clear; a flower of arrows grows ray by ray from one point above the tray, each ray with a cream name tag; the panel moment shows 12 tags (the 13th, \"cutter\", arrives during B040).",
+  "film": "picture from staging muse/sz-next (B039 parity build); not in live",
+  "live": "live B039: 13-ray map grows ray by ray above the tray, houseboat on the tray (close to this panel, older build)"
+ },
+ "8": {
+  "moves": "Camera flash on \"picture\": a cream-bordered snapshot of the 13-ray map fills the frame, then shrinks toward the lower right (the panel shows it mid-shrink) and settles as a small keepsake card. This snapshot is the second of the two photos the computer rebuilds in Unit 5 (also in Noema's independent description, desc_noema_v1.json). The \"houseboat\" tag reads \"houseboa\": the \"cutter\" tag overlaps it (baked into the stamped art and the staging film).",
+  "film": "picture from staging muse/sz-next (EXEC-B040-REPLACE-SKEL); not in live",
+  "live": "no picture (audio-only compartment, film background colour); the shutter sound plays on the live B040 take (layout sfx at +0.52 s)"
+ },
+ "9": {
+  "moves": "Held still: 13-ray flower, fixed camera, keepsake card lower right; a deliberate search silence follows the question.",
+  "film": "picture from staging muse/sz-next (EXEC-B041 hold); not in live",
+  "live": "no picture (audio-only)"
+ },
+ "10": {
+  "moves": "One focus ease after the question: the other 11 rays and tags dim, the houseboat and cutter rays turn dark green with light-green tags, a ring pulses at each tip as its name is spoken; the keepsake card leaves first.",
+  "film": "picture from staging muse/sz-next (EXEC-B042 selection); not in live",
+  "live": "no picture (audio-only)"
+ },
+ "11": {
+  "moves": "The selected-pair flower stays; a small white-and-blue ceramic toy patrol cutter glides along the tray's front rim with a pale wake (patrolling a coast), the ceramic houseboat beside it. (The pale wake is hard to read at page size \u2014 Noema's note; no art change.)",
+  "film": "NEW VISUAL \u2014 staging build row 11151 landed muse/sz-next 5218378 (review effective yes); VERIFY vs P11 by a different worker owed",
+  "live": "no picture (audio-only)"
+ },
+ "12": {
+  "moves": "Houseboat and cutter toys side by side on the tray, almost the same length, dashed lines up to their tags; the two strong arrows nearly parallel, tips glowing where they almost touch = close in size, history and speed.",
+  "film": "NEW VISUAL \u2014 staging build row 11151 landed muse/sz-next 5218378 (review effective yes); VERIFY vs P12 owed",
+  "live": "no picture (audio-only)"
+ },
+ "13": {
+  "moves": "The houseboat shown as a home (warm lit portholes, potted plant, chimney smoke, washing line) beside the plain cutter, while their two arrows stay side by side = the purpose difference is not on the map.",
+  "film": "NEW VISUAL \u2014 staging build row 11161 (its review said not landed; its B044 content landed inside row 11171's commit 961fcc6); VERIFY vs P13 owed",
+  "live": "no picture (audio-only)"
+ },
+ "14": {
+  "moves": "The houseboat at the tray centre; handwritten teal arrows \"Size\" (right) and \"History\" (back) on the tray floor, ghost copies slid along each = moving it this way / that way changes one number.",
+  "film": "NEW VISUAL \u2014 staging build row 11171 landed muse/sz-next 961fcc6 (review effective yes); VERIFY vs P14 owed",
+  "live": "no picture (audio-only)"
+ },
+ "15": {
+  "moves": "The houseboat lifted straight up, dashed drop line to its ring and ghost on the tray, \"SPEED\" with an up arrow = lifting changes speed only.",
+  "film": "NEW VISUAL \u2014 staging build row 11171 landed 961fcc6; VERIFY vs P15 owed",
+  "live": "no picture (audio-only)"
+ },
+ "16": {
+  "moves": "Three teal axes meet at right angles at the houseboat's corner on the tray; the bracket now reads \"[ size, history, speed, ? ]\" with an orange question mark = a fourth number is needed.",
+  "film": "NEW VISUAL \u2014 staging build row 11181 landed muse/sz-next b087cd1 (review effective yes); VERIFY vs P16 owed",
+  "live": "no picture (audio-only)"
+ },
+ "17": {
+  "moves": "Same camera and layout as P16 (tray, 13-arrow flower and tags in place), the bracket back to \"[ size, history, speed ]\". At the houseboat's corner the three teal axes meet with one small right-angle mark; three thin, faint dashed orange lines start at that corner and lie on the tray floor (back-right, front-left, front-right) = trial directions for a fourth arrow, none of them new. These dashes are faint and barely visible at page size (crop evidence_v6/p17_corner_crop_2x.png). PROPOSED, not in this panel: the trials fade on \"perpendicular to all three\" (that fade exists in the staging build, row 11191).",
+  "film": "NEW VISUAL \u2014 staging build row 11191 landed muse/sz-next b087cd1 (REVIEW-11191 row 19960 effective yes, caveats: bracket \"]\" occluded, trial 3 under subtitle); VERIFY vs P17 owed",
+  "live": "no picture (audio-only)"
+ },
+ "18": {
+  "moves": "The camera leaves the tray and the arrow flower (galleon/carrack tags drifting out at upper left) and moves right along the table to the small cream retro computer, its dark screen with one tiny pale dot (hard to read at page size \u2014 Noema's note); it then pushes in until the screen fills the frame = HINGE into Unit 5, whose PDF opens on the same move. Composition from ChatGPT's cut (that cut's own clock is not used here).",
+  "film": "NEW VISUAL \u2014 staging build row 11201 landed muse/sz-next (ledger stage-20261213-151205, review effective yes); VERIFY vs P18 owed",
+  "live": "no picture (audio-only)"
+ }
+}

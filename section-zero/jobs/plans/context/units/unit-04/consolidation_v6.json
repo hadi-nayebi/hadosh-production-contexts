@@ -1,0 +1,94 @@
+{
+ "unit": "unit-04",
+ "version": "v6",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Frames from our own player",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "Panel art from our own player frames (groundtruth/v1, staging muse/sz-next 92fbad7), unchanged since Hadi's v4 stamp. v6 adds 5 LIVE v97 frames (warm_png, evidence_v6/live_v97_frames_263.5-289.5.png) to describe what live shows for B036\u2013B039; B040\u2013B048 have no live picture."
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "Balloons code-lettered from TRANSCRIPT_LOCKED.md (Hadi 21:03); transcript_check_u04.py on the DRAWN balloons (balloons_drawn_v6.json): 13/13 beats + hinge exact; Noema NOEMA_XCHECK_U04.md: 18/18 == locked."
+  },
+  {
+   "id": "fresh_check",
+   "label": "Fresh panel check (v6 balloons + panels)",
+   "weight": 14,
+   "done": 1.0,
+   "evidence": "fresh_check_v6.md (different fresh worker, 2026-12-13 01:06): NEW VISUAL P11-P18 8/8 CONFIRMED, 0 OFF; balloons P1-P18 18/18 clear of drawn content (visual estimate) + code clearance (frame + comic edges, pad>=6 px); v4: P18 CONFIRMED (fresh_check_v7.md, vs cut 303.4 s), P17 OFF in v7 \u2192 redone \u2192 CONFIRMED (fresh_check_v8.md, different fresh workers), balloons clear, reading order as P16; v5: only P17 bracket \"]\" moved 20 px left (diff box 37\u00d729 px at the bracket, by code) \u2014 no picture content changed, checked by pixel diff, not re-sent to a fresh worker"
+  },
+  {
+   "id": "description",
+   "label": "Every line: real spoken time + what moves",
+   "weight": 15,
+   "done": 0.611,
+   "evidence": "desc_v6.json: 18/18 panels, every spoken line on the live v97 (12f52f4b) mixed-mode clock from word times of the live takes + beat-local offset + panel moment (= own span end \u2212 0.25 s, every panel); picture text without cut/staging clock numbers; per panel 'LIVE v97 today' + film status; P17 rewritten to match the picture (Noema 17/18 \u2192 fixed); live film check page: heard vs locked per beat, clip spans, gaps."
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 0.5,
+   "evidence": "CLOCK_TABLE.md v6: 13/13 beats, live beat window, clip t0 + beat-local onset, clip end from real duration, speech span, gap to next clip (0 overlaps), heard = locked; v5 staging table kept as CLOCK_TABLE_v5.md."
+  },
+  {
+   "id": "comic",
+   "label": "Comic-style restyle tested + applied",
+   "weight": 15,
+   "done": 0.95,
+   "evidence": "Visual layer stamped by Hadi (v4 02:46), unchanged. Not full: the 'houseboat' tag reads 'houseboa' on P8\u2013P11 and P13\u2013P17 because the 'cutter' tag overlaps it \u2014 baked into the stamped art AND the staging film (evidence_v6/groundtruth_p10_houseboat_tag_crop.png); an objectively broken label, not repainted here (film tag-layout fix first, then panels re-lettered from the fixed frames)."
+  },
+  {
+   "id": "visuals",
+   "label": "Every panel an actual visual, each image once",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "visual_gate.py PASS: 18/18 panels have a visual, 0 duplicate images (re-run on v6)."
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF (Noema)",
+   "weight": 5,
+   "done": 0.4,
+   "evidence": "NOEMA_CROSSCHECK_v5.md: independent description diffed \u2014 9 agree, 2 partial (B039/B041), 2 differ in motion (B043/B044, she lacked locked text), 0 contradictions (tally corrected 2026-12-13, was 8/3/0). Her F1\u2013F8 flags dispositioned in NOEMA_REVIEW_v5_DISPOSITION.md; she has NOT read the finished v5 PDF, so this item stays 0.4 until her page/panel verdict"
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "Hadi 21:03 EST: TRANSCRIPT_LOCKED.md"
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Hadi's last 1%"
+  }
+ ],
+ "eta_final_est": "after Ravi's fresh check of v6 (~1 cycle) \u00b7 film items separate",
+ "cover_note": "STAMPED 02:46 (v4) \u00b7 clock = live v97 (12f52f4b) mixed mode + beat-local \u00b7 build rows 11151\u201311201 landed staging",
+ "left": [
+  "[fresh] Ravi's fresh panel check of v6 (5 re-placed split balloons + all panels) \u2014 fills fresh_status.json, then re-run the build command",
+  "Hadi's last 1%",
+  "PDF art (not repainted): 'houseboat' tag truncated to 'houseboa' by the cutter tag on P8\u2013P11, P13\u2013P17 \u2014 fix the tag layout in the film, then re-letter those panels from fixed frames",
+  "FILM (not PDF score): live B036 take says \"\u2026and its direction, straight up from the tray, perpendicular to the last two.\" and live B038 says \"Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray.\" \u2014 locked words not live; the live b036-040.json narration is also pre-lock (staging has the locked takes, row 9551)",
+  "FILM: live B036\u2013B039 play the older live picture (no floating grid; B037 boats both on the tray); B040\u2013B048 audio-only. Staging builds P11\u2013P18 landed (11151, 11161 via 11171, 11171, 11181, 11191, 11201) but no different-worker VERIFY vs the stamped panels exists for any of them; asset row 13168 (tray axes) still pending",
+  "FILM: Hadi clone takes for B036\u2013B048 owed (Ravi voice live)"
+ ],
+ "changed": [
+  "One clock = LIVE v97 (12f52f4b), mixed mode (was staging): every line timed from word times of the live takes, with its beat-local offset (survives the JSON re-compartment); CLOCK_TABLE rebuilt; panel moment defined for every panel (own span end \u2212 0.25 s).",
+  "Live film check page: live B036 and B038 still play PRE-LOCK takes (heard vs locked recorded per beat); no narration overlaps (min gap +0.32 s); live B036\u2013B039 picture = older live build (5 live frames), B040\u2013B048 audio-only.",
+  "P17 description now matches the picture: faint dashed orange trial lines on the tray floor (crop evidence), the fade marked PROPOSED (Noema's 17/18 fixed).",
+  "Split balloons on P12/P13/P14/P16/P17 re-placed by code to read left-to-right / top-to-bottom (Unit 1 v9); art unchanged.",
+  "Noema's sheet F1\u2013F8 fixed: B036 s1/s2 timed separately (P1/P2); stale '4:16\u20135:30' and all cut/staging times removed from panel text; 8/3/0 tally restated from the table; frame time defined for P1/P3/P5/P11/P14; skeleton takes no longer claimed.",
+  "Appendix: real status of build rows 11151\u201311201 and asset rows 13148/13158/13168 (landed proof, review verdict, VERIFY owed); Noema credited (NOEMA_XCHECK_U04.md)."
+ ]
+}
