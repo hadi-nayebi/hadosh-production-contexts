@@ -75,3 +75,21 @@ boundary, unit-03/04 cut-range gap) gaps_closed=0 json_writes=0
 plan_ready=no. Exact question for Ravi/Hadi: retire unit-11 into
 unit-09 (B083..B086.4 provisional) or keep both with B082.4 struck
 from unit-11?
+
+## REVIEW-UNITS-DEF rev0308 refresh (2026-12-13 03:30 EST, row 6046 FAIL fix)
+
+Supersedes fwd0233 verdicts for unit-08/09/11/12 only (Hadi unit-09 lock
+03:03 EST landed after fwd0233 03:00 verdicts); other fwd0233 verdicts stand.
+Live scope now 14 units (unit-02..09, unit-12..17). Cite authority still
+Hadi lock/Sources column, not ChatGPT assets-intake/timeline.json/cut frames
+— rescope owed from Ravi, named not invented.
+
+- unit-08 AGREE (refreshed): B079.1..B082.8, B082.4 claimed only here now — cite UNITS.md:24 (transcript LOCKED Hadi 02:18 v10); fwd0233 DISAGREE retired, double-claim resolved by unit-11 absorption UNITS.md:26
+- unit-09 AGREE (refreshed): B083..B086.6, opens "Let's carry one idea out of English: boat" (B083), closes "Back in English..." (B086.6) — cite UNITS.md:25 (transcript LOCKED Hadi 03:03 v3); fwd0233 unstated-boundary DISAGREE retired
+- unit-11 RETIRED: absorbed into unit-09 — cite UNITS.md:26; no verdict owed, fwd0233 DISAGREE retired
+- unit-12 DISAGREE (refreshed, was AGREE no-overlap): B086.5 claimed by unit-09 UNITS.md:25 and opens unit-12 UNITS.md:27, violating exactly-one-unit UNITS.md:3; UNITS.md:26 says B086.5 rewritten in unit-09, token-space line moves to next unit — proposed: unit-12 owns B086.5 token-space line, unit-09 list drops B086.5 (keeps B086.6 close), ruling owed Hadi/Ravi
+- unit-03/04 cut-range gap STANDS: 121.4-193.7 UNITS.md:17 vs ~256-330 UNITS.md:18, contiguous beats, unexplained — OPEN
+
+gaps_opened=1 (B086.5 double-claim) gaps_closed=2 (B082.4 double-claim,
+unit-09 unstated boundary, both by Hadi lock not by this review)
+json_writes=0 plan_ready=no.
