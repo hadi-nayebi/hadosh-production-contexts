@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "11201",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: UPDF-APPLY-U04-B048 P18 one spline camera move tray->computer->push into dark screen, dot to centre, hinge Unit 5",
+  "files": [
+   "system/scenes/section-zero/b046-050.json",
+   "system/scenes/assets/cut-parity/b046-050/computer-table.jpg"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "789b2e0edc50f955df8d67852c390fa22266ae05"
+ }
+]

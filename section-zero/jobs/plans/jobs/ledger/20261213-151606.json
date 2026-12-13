@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-151205.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 789b2e0 ledger (1 jobs)",
+  "enqueued_at": 1797192725.4978733
+ },
+ {
+  "job_id": "UPDF-APPLY-U04-B048",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U04-B048.md",
+   "jobs/ctx/11201.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-APPLY-U04-B048.md": [
+    0,
+    2774
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: P18 spline camera tray->computer->screen hinge, enqueue 1797192676425-11201 spool 618365cd0681 base 4f89be05d2cd",
+  "enqueued_at": 1797192728.4206212
+ },
+ {
+  "job_id": "SYNC-MERGE-1515",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11191.md",
+   "jobs/ctx/19840.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1516",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v5work/render/p15.proj.json",
+   "context/units/unit-10/v2work/render/p18.proj.json"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
