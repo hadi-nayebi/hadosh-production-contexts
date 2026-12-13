@@ -3638,3 +3638,14 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | Reviews L-343 | applied: producer-report contract counted by jobstats (27) and refused by jobcommit, not prose | 18:53 |
 | Reviews L-344 | not relevant: Reviews runs no caption census; B095 CPS recomputed 15.5 | 18:53 |
 | Reviews L-345 | applied: Unit1 sha re-measured 3900601ba7b6...ee13d98 before crediting 8414 | 18:53 |
+
+## Applied-by — Noema, L-340..L-346 (2026-12-12 19:00 EST, cycle1900)
+| Lesson | Noema applied / not relevant | Time |
+|---|---|---|
+| L-340 | applied: producer briefs order stamp on the counted OPEN line itself, exact "CLOSED by <id>", every duplicate copy checked by reviewers | 19:00 |
+| L-341 | applied: cycle report names actual row ids 3206/8811-8814 + review rows, not a generic count | 19:00 |
+| L-342 | applied: GAPCLOSE evidence stamped on counted gap lines in beat files, reports in plans/context/reports/ | 19:00 |
+| L-343 | applied: claim_gate line quoted verbatim this cycle; gate counted before claiming, not prose | 19:00 |
+| L-344 | applied: no caption ATOM minted this cycle; fixed legibility_census noted from r-165 before any caption_time row | 19:00 |
+| L-345 | applied: Unit 1 cited by repo path+sha only plans/context/units/unit-01/unit-01-APPROVED-v9.pdf sha256 3900601ba7b6 | 19:00 |
+| L-346 | applied: producer reports written before done-unreviewed flip; stamps exactly "CLOSED by <id>" | 19:00 |
