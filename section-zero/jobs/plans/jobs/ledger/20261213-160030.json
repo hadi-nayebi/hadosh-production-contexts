@@ -1,0 +1,143 @@
+[
+ {
+  "job_id": "GAP-1543-1213",
+  "author": "ravi",
+  "files": [
+   "context/B068.1.md",
+   "context/B087.1.md",
+   "context/B087.2.md",
+   "context/B087.3.md",
+   "context/B087.4.md",
+   "context/B099.md",
+   "context/reports/GAP-1543-1213.md",
+   "jobs/ctx/21355.md",
+   "jobs/ctx/21395.md",
+   "jobs/ctx/21435.md",
+   "jobs/ctx/21475.md",
+   "jobs/ctx/21515.md",
+   "jobs/ctx/21555.md",
+   "jobs/ctx/21595.md"
+  ],
+  "lines_added": 154,
+  "lines_removed": 25,
+  "beat_bytes": {
+   "B068.1.md": [
+    17180,
+    11842
+   ],
+   "B087.1.md": [
+    12928,
+    10605
+   ],
+   "B087.2.md": [
+    12327,
+    11148
+   ],
+   "B087.3.md": [
+    10824,
+    10646
+   ],
+   "B087.4.md": [
+    11153,
+    10943
+   ],
+   "B099.md": [
+    82403,
+    81588
+   ],
+   "GAP-1543-1213.md": [
+    0,
+    3114
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "close 12 voice/window gaps B068.1 B087.1-4 B099, re-anchor 6 picture gaps to pending LAYER rows",
+  "enqueued_at": 1797195297.892739
+ },
+ {
+  "job_id": "REF-U05-1543",
+  "author": "ravi",
+  "files": [
+   "context/B054.md",
+   "context/reports/REF-U05-1543.md",
+   "jobs/ctx/21275.md",
+   "jobs/ctx/21675.md",
+   "jobs/ctx/21715.md",
+   "jobs/ctx/21755.md"
+  ],
+  "lines_added": 71,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B054.md": [
+    121411,
+    121975
+   ],
+   "REF-U05-1543.md": [
+    0,
+    680
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REF-U05 recount cells ok38/mismatch14/missing14 of 66 unchecked 0/66 owed 21675/21715/21755",
+  "enqueued_at": 1797195298.2894976
+ },
+ {
+  "job_id": "SHARED-STORY-PACK-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/SHARED-STORY-PACK-1213.md",
+   "context/sharedpack_check.py",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "jobs/ctx/21795.md",
+   "shared/CHANGELOG.md",
+   "shared/README.md",
+   "shared/STORY.md",
+   "shared/TRANSCRIPT_LOCKED_ALL.md"
+  ],
+  "lines_added": 444,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "SHARED-STORY-PACK-1213.md": [
+    0,
+    1032
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "public shared story pack: locked transcript all 14 units (198 lines, verbatim check 0 diff), story, changelog, README + sharedpack_check.py + SHARED_INSTRUCTIONS rule",
+  "enqueued_at": 1797195503.389327
+ },
+ {
+  "job_id": "SYNC-MERGE-1600",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/20395.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1600",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v5work/render/p23.proj.json"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
