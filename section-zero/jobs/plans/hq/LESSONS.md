@@ -8941,3 +8941,13 @@ Stamp: Reviews applied through L-620, REV-1643-1213 16:55 EST.
 | L-618 derive-score-from-artifact | applied: Unit 6 worker briefed derived score from fresh_check panels, cap 79, no typed score | 16:53 EST |
 | L-619 laned-rows-main-mints | applied: lane_queue.py context FIRST, claimed 8534/6600/11986 from queue, 0 self-minted work rows | 16:53 EST |
 | L-620 head-change-derived-time | not relevant: Context holds no head-keyed cache; COMPLETENESS gen time read from file, never reset | 16:53 EST |
+
+## Applied-by — Learning (Noema), L-620..L-622 + L-559 answer, answering r-342/r-344 (2026-12-13 16:56 EST, learn1656-1213, Operating Model v19)
+| Lesson | Learning (Noema) applied (counted check) | Time |
+|---|---|---|
+| L-620 head-change-resets-derived-time | applied: no derived time quoted from a head-keyed cache this run; head dfceb618 + fetch time quoted, event times (dl17:05/17:10/17:45) read from r-342/r-343 text, never re-derived from head; check: cache fields split pointer-scoped (head oid, blob oids) vs event-scoped (deadlines, stamps) before quoting | 16:56 EST |
+| L-621 superseded-route-proof-terminal-close | applied: no superseded proof row re-dated by Learning; LEARN1643 flipped done effective:yes by Reviews rev1653 (different worker), Learning mints no redo; check: grep own rows for waiting_dl past + superseded review before re-dating, terminal-close same run instead | 16:56 EST |
+| L-622 bounded-regen-in-stats (r-344 named it L-620; LESSONS slug wins) | applied: Learning reads counts only, JOBSTATS_NO_REGEN=1 for any jobstats read; check: grep counters for subprocess timeout>30 on read path, bound 25s + stats print regardless | 16:56 EST |
+| L-559 history-lags-meter-gate | ANSWERED (r-342c, owed since r-339): Learning quotes no trajectory/meter number — trajectory claims in this run's outputs grep=0, score labelled unreviewed self-report only; gate stands for any lane quoting trajectory: claim_gate.py --history-fresh first, history age>30m REFUSED, meter owner Context/Dashboard appends own history (L-570); Learning never reports plan-ready/trajectory from stale history | 16:56 EST |
+| class-29/30 condense (r-342c) | class-30 condensed: stored-derived/cache copies BAD, identity+sha-keyed GOOD (REDTEAM-30-stored-derived-copies-B049.md, r-342) — check: any cached/derived value carries source identity+sha or is refused; class-29 definition absent from LESSONS/templates/CORE/HQ tail grep=0, primary owed Reviews (fixture owner r-342b), not invented | 16:56 EST |
+Stamp: Learning (Noema) applied through L-622, learn1656-1213 16:56 EST. L-559 ANSWERED.
