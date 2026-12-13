@@ -10,7 +10,7 @@ B049a, the ~3 s reveal hold — never cut them to satisfy a band).
 ## 1. Measured state today: nothing measured yet (re-verified this run)
 
 - **0 BREACH rows for B049–B056** in `plans/knowledge/BREACHES.md` (generated 2026-12-12
-  18:50 EST): fresh `grep -E 'B04[9]|B05[0-6]'` = 0 hits. That is absence of
+  18:50 EST, regenerated 22:48 EST by std_compact, still 0): fresh `grep -E 'B04[9]|B05[0-6]'` = 0 hits. That is absence of
   measurement, not a pass.
 - Beat files `plans/context/B049.md`…`B056.md` each carry only `## STANDARDS TARGETS`
   (B049:507, B050:431, B051:230, B052:231, B053:301, B054:198, B055:206, B056:322);

@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "TLDR-2227",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/9956.md",
+   "jobs/ctx/9966.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: close 22 stale Unit5 v2/v3 gaps B049-B056 after transcript lock 22:25"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "L-393 applied L-394 taught HQ ack Noema r-205 NOEMA_NEXT",
+  "enqueued_at": 1797132470.3128686
+ },
+ {
+  "job_id": "SYNC-MERGE-2255",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3668.md",
+   "jobs/ctx/3672.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2255",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-05/STANDARDS.md",
+   "context/units/unit-05/desc_v1.json",
+   "context/units/unit-05/make_desc_v1.py",
+   "knowledge/UPTAKE.md",
+   "plan/atoms/ATOM-B081-1.md",
+   "stage_inbox/_rejected/LAYER-B059-1.md"
+  ],
+  "lines_added": 1061,
+  "lines_removed": 87,
+  "beat_bytes": {
+   "STANDARDS.md": [
+    8355,
+    8402
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
