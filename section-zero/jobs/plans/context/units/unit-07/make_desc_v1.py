@@ -39,8 +39,8 @@ MOVES = {
       "each with a faint tinted haze: the differences don't vanish. " + FT('485.3-492.0 s') + "void.", K_TIP),
  11: (NV + "B076 s2. Each material leaves a small step off the house tip; copies slide back to the common origin (like the B063 step copy) "
       "and land as short wood / brick / stone directions. " + FT('void') + "", K_O),
- 12: ("Picture BORROWED from B064 (our film, unit-06 p19_film.jpg): the boat bundle nearly flat to the right, the houseboat's dashed step at its "
-      "tip pointing toward house. No re-zoom into boat space (Hadi 00:21 flip). " + FT('462.4-469.2 s') + "void at B073's old slot.", K_O),
+ 12: (NV + "B073 s1-2, composed on our B064 frame (unit-06 p19_film.jpg): the boat bundle stays in view nearly flat to the right; the houseboat's "
+      "small dashed step brightens (soft glow both ends, small arrowhead) pointing up toward house. No re-zoom into boat space (Hadi 00:21 flip). " + FT('462.4-469.2 s') + "void at B073's old slot.", K_O),
  13: (NV + "B073 s3. Three more small dashed steps branch from the bundle's tips: cutter → 'patrol' (blue, up), 'sport' (pink, down), "
       "'transport' (green). " + FT('void') + "", K_O),
  14: (NV + "B075.1. Soft haze gathers each purpose group of tips (patrol / home / sport / transport, purpose_return.py groups): inside one "

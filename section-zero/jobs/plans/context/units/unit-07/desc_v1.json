@@ -328,11 +328,11 @@
    "t1": 472.97,
    "frame_t": 471.4,
    "film_frame_t": null,
-   "status": "borrowed (B064)",
+   "status": "new visual",
    "audio_owed": true,
    "words": 12,
    "note": "",
-   "moves": "Picture BORROWED from B064 (our film, unit-06 p19_film.jpg): the boat bundle nearly flat to the right, the houseboat's dashed step at its tip pointing toward house. No re-zoom into boat space (Hadi 00:21 flip). Film today (462.4-469.2 s): void at B073's old slot.",
+   "moves": "NEW VISUAL (not yet in film; built by code from our own frames/assets + intake geometry, then comic-restyled): B073 s1-2, composed on our B064 frame (unit-06 p19_film.jpg): the boat bundle stays in view nearly flat to the right; the houseboat's small dashed step brightens (soft glow both ends, small arrowhead) pointing up toward house. No re-zoom into boat space (Hadi 00:21 flip). Film today (462.4-469.2 s): void at B073's old slot.",
    "keepout": [
     [
      0.03,
@@ -704,7 +704,7 @@
    "t0": 469.77,
    "t1": 476.57,
    "text": "The boat map left steps too. The houseboat's step pointed toward house. The cutter's points toward patrol, and the others toward sport and transport.",
-   "status": "borrowed (B064)",
+   "status": "new visual",
    "audio_owed": true,
    "proposed": "Stay at the origin framing; the purpose steps draw on their words (house, patrol, sport, transport) without zooming into the boat map.",
    "proposed_src": "Hadi 00:21 flip; assets-intake/computer/purpose_return.py",

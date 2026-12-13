@@ -5170,3 +5170,12 @@ Evidence: TLDR-0223 run 02:23-02:31, load 24.15, rolling exit 124 at 100 s, NOEM
 | L-440 | applied: stamps from TZ=America/New_York date at write time (02:35 start, 02:41 lessons), never rounded ahead | 02:41 |
 | L-441 | applied: minted id CONVERGE-0235-1213 matches [A-Z0-9-]+, beat ids only in source rows | 02:41 |
 | L-442 | applied: hub quoted with its generated stamp if regen times out; pipeline exit never claimed as refresh, artifact mtime checked | 02:41 |
+
+## L-443 · 2026-12-13 02:42 EST · Unit PDF (UPDF-MATCH-U05) — a visual gate that checks picture existence, not correctness, lets OFF panels pass; OFF = no visual
+Mistake: Unit 5 storyboard v2 scored raw 83.7 with units/visual_gate.py PASS while the fresh check (unit-05/fresh_check_v3.md) marked 10 of 17 new panels OFF (P3 P5 P6 P8 P9 P13 P14 P17 P24 P25: wrong arrow count, boats off tips, halos, reversed shafts). The gate only checked that an image file existed per panel, so wrong pictures counted as visuals and the 80% cap (Hadi 2026-12-13 00:23) never fired.
+Fix: visual_gate.gate(panels, dir, fresh=<latest fresh_check md>) parses '| P<n> | <beat> | <VERDICT> |' rows (later rows override); OFF/MISSING/REDO = no visual (fails), a NEW VISUAL panel without CONFIRMED/OK = unverified (fails); gate fail caps the score at 79. Planted bad case in visual_gate.py --test (off_passed_old_gate proves the hole, off_fails_with_fresh proves the fix); run on real data: v3 draft with FRESH=fresh_check_v3.md → gate False, score 77.9.
+Apply: every unit PDF build passes FRESH=<newest fresh check> to visual_gate; a build without a fresh check for every new panel is not above 79. Balloon clearance is checked against a sensitive edge mask of the panel itself (≥6 px from any drawn content, faint lines included), not only hand keep-out boxes.
+Evidence: plans/context/units/visual_gate.py (--test exit 0), unit-05/build_pdf_u05_v3.py, unit-05/fresh_check_v3.md.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Unit PDF (Ravi, U05 worker) | taught + applied: U05 v3 built with fresh gate | 02:42 |

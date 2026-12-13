@@ -65,7 +65,7 @@
    "visual": "frame",
    "sens_thr": 40,
    "keepout_note": "v3: tag keep-out boxes replaced by the sensitive content mask of the panel itself (thr 40 on this photo frame, 6 px clearance); tray rim/table/stem/vase boxes kept",
-   "free_order": true
+   "free_order": false
   },
   {
    "panel": 2,

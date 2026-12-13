@@ -1,0 +1,157 @@
+[
+ {
+  "job_id": "CTXREV-0213-1213",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B018.md",
+   "context/B019.md",
+   "context/B020.md",
+   "context/B022.md",
+   "context/B024.md",
+   "context/B026.md",
+   "context/B027.md",
+   "context/B029.md",
+   "context/B035.md",
+   "context/B059.1.md",
+   "context/B067.md",
+   "context/B068.md",
+   "context/B071.md",
+   "context/B072.md",
+   "context/B075.1.md",
+   "context/B076.md",
+   "context/B078.md",
+   "context/B079.md",
+   "context/B081.md",
+   "context/B082.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/10920.md",
+   "jobs/ctx/10940.md",
+   "jobs/ctx/10950.md",
+   "jobs/ctx/10960.md",
+   "jobs/ctx/10970.md"
+  ],
+  "lines_added": 201,
+  "lines_removed": 43,
+  "beat_bytes": {
+   "B001.md": [
+    40253,
+    40475
+   ],
+   "B018.md": [
+    34420,
+    35092
+   ],
+   "B019.md": [
+    35978,
+    36412
+   ],
+   "B020.md": [
+    35252,
+    35252
+   ],
+   "B022.md": [
+    29768,
+    30030
+   ],
+   "B024.md": [
+    28859,
+    29175
+   ],
+   "B026.md": [
+    32788,
+    33216
+   ],
+   "B027.md": [
+    26326,
+    26617
+   ],
+   "B029.md": [
+    22980,
+    23266
+   ],
+   "B035.md": [
+    38753,
+    38753
+   ],
+   "B059.1.md": [
+    9567,
+    10068
+   ],
+   "B067.md": [
+    137007,
+    137502
+   ],
+   "B068.md": [
+    104464,
+    104953
+   ],
+   "B071.md": [
+    116327,
+    116776
+   ],
+   "B072.md": [
+    145776,
+    146226
+   ],
+   "B075.1.md": [
+    78881,
+    79331
+   ],
+   "B076.md": [
+    120518,
+    121014
+   ],
+   "B078.md": [
+    153304,
+    153754
+   ],
+   "B079.md": [
+    122916,
+    123367
+   ],
+   "B081.md": [
+    127698,
+    129246
+   ],
+   "B082.md": [
+    109787,
+    110238
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "unit07 desc exact+anchors, 12 gaps closed, reviews x5, unit map row10920 L-439",
+  "enqueued_at": 1797147553.3472369
+ },
+ {
+  "job_id": "SWEEP-0245",
+  "author": "ravi",
+  "files": [
+   "context/B075a.md",
+   "context/B079a.md",
+   "context/units/unit-05/desc_v3.json",
+   "context/units/unit-07/appendix_v1.json",
+   "context/units/unit-07/consolidation_v1.json",
+   "context/units/unit-07/desc_v1.json",
+   "context/units/unit-07/make_desc_v1.py"
+  ],
+  "lines_added": 147,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B075a.md": [
+    191,
+    282
+   ],
+   "B079a.md": [
+    191,
+    282
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
