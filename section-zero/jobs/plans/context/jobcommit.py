@@ -236,6 +236,20 @@ def main(argv):
     _dup = dup_review_target(jt)
     if _dup:
         print(f'jobcommit: REFUSED {job_id} - duplicate review: target row {_dup} already carries a review verdict; close this row done/duplicate naming that verdict, never re-review'); return 10
+    # LANDED/VERDICT-PENDING GATE (row 9825, Teamwork audit 43; third repeat):
+    # claim_gate --landed-pending existed since row 9485 yet 3208 _landed 21:30
+    # sat status pending (3206/3207 same fault) because no commit path called it.
+    # The commit path itself now refuses while any _landed row is not done or any
+    # verdict-NO row is still open; flipping that row done (with verdict/redo
+    # cite) in this same commit passes, since the gate reads the file on disk.
+    try:
+        import claim_gate as _cg
+        _pend = _cg.gate_landed_pending() + _cg.gate_verdict_pending() + _cg.gate_dup_review()
+    except Exception as _e:
+        _pend = [f'landed/verdict-pending gate unreadable: {_e}']
+    if _pend:
+        for _p in _pend: print(f'jobcommit: REFUSED {job_id} - {_p}')
+        print('jobcommit: flip the named row done with its verdict (or verdict-NO + redo cite) in this commit, then commit again'); return 11
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)

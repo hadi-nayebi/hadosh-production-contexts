@@ -2,27 +2,31 @@
   "unit_id": "unit-05",
   "title": "Inside the computer: the shared starting point, boatness, concept space",
   "boundary": {
-    "starts": "B049 'Remember this photograph?' (after Unit 4 hinge 'Let's step inside the computer\u2026')",
-    "ends": "B056 '\u2026the pattern from our second workshop photograph comes back into view.'",
+    "starts": "B049 'Remember this photograph?' (after Unit 4 hinge 'Let's step inside the computer…')",
+    "ends": "B056 '…the pattern from our second photograph comes back into view.'",
     "confirmed_by": "Hadi",
     "confirmed_at": "2026-12-12T21:15-05:00",
     "noema": "agreed n-545"
   },
   "beats": [
     "B049",
+    "B049a",
     "B050",
     "B051",
     "B052",
+    "B052a",
     "B053",
+    "B053a",
     "B054",
     "B055",
     "B056"
   ],
-  "beat_count": 8,
-  "transcript_status": "v1 proposed, awaiting Hadi lock",
-  "transcript_file": "TRANSCRIPT_v1.md",
+  "beat_count": 11,
+  "transcript_status": "LOCKED by Hadi 2026-12-12 22:25 EST (v12); default frozen, changes ALT only",
+  "transcript_file": "TRANSCRIPT_LOCKED.md",
   "note": "Hadi 21:15: computer space under construction, stable early / less stable later; short unit between long units.",
-  "supersedes": "unit-05.prev-21unit-map.json (old map B036\u2013B040)",
+  "supersedes": "unit-05.prev-21unit-map.json (old map B036–B040)",
   "plan_ready": false,
-  "json_writes": 0
+  "json_writes": 0,
+  "locked_at": "2026-12-12T22:25-05:00"
 }

@@ -53,8 +53,8 @@ def panel_at(pg, d, p, x, yv):
     pg.paste(im, (x, yv)); d.rectangle([x, yv, x + pw, yv + ph], outline=INK, width=7)
     n = p['note']
     tag = ' · hinge-in (Unit 2)' if n.startswith('hinge-in') else ' · hinge-out (Unit 3 ends)' if n.startswith('hinge-out') else \
-          ' · AUDIO OWED' if n.startswith('AUDIO OWED') else ' · NEW · motion PROPOSED · audio owed' if n.startswith('NEW BEAT') else ''
-    d.text((x + 4, yv + ph + 16), f"P{p['panel']} · {p['beat']} · spoken ~{p['t0']:.1f}–{p['t1']:.1f} s · frame {p['frame_t']:.1f} s{tag}",
+          ' · AUDIO OWED' if n.startswith('AUDIO OWED') else ' · NEW · PROPOSED · no audio' if n.startswith('NEW BEAT') else ''
+    d.text((x + 4, yv + ph + 16), f"P{p['panel']} · {p['beat']} · spoken {p['t0']:.1f}–{p['t1']:.1f} s · frame {p['frame_t']:.1f}{tag}",
            font=fnt(40), fill=RED if 'owed' in tag.lower() else GREY)
 def draw_timeline(d, ty):
     d.text((mar, ty), 'Unit 3 timeline (screen seconds): beats, speech, panel moments', font=fnt(48, True), fill=INK)

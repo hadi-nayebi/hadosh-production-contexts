@@ -1,0 +1,21 @@
+file,panel,beat,time_s,frame,reason,json_path
+p01.jpg,1,B036,250.87,7526,"end of spoken span - 0.25 s (Unit 3 method)",work/u04-staging/system/scenes/section-zero-b001-035.final.json (+fragments b036-040/b040-045/b046-050)
+p02.jpg,2,B036,257.10,7713,"end of spoken span - 0.25 s (Unit 3 method)",work/u04-staging/system/scenes/section-zero-b001-035.final.json (+fragments b036-040/b040-045/b046-050)
+p03.jpg,3,B037,259.53,7786,"end of spoken span - 0.25 s (Unit 3 method)",work/u04-staging/system/scenes/section-zero-b001-035.final.json (+fragments b036-040/b040-045/b046-050)
+p04.jpg,4,B037,263.13,7894,"end of spoken span - 0.25 s (Unit 3 method)",work/u04-staging/system/scenes/section-zero-b001-035.final.json (+fragments b036-040/b040-045/b046-050)
+p05.jpg,5,B038,265.07,7952,"end of spoken span - 0.25 s (Unit 3 method)",work/u04-staging/system/scenes/section-zero-b001-035.final.json (+fragments b036-040/b040-045/b046-050)
+p06.jpg,6,B038,272.20,8166,"end of spoken span - 0.25 s (Unit 3 method)",work/u04-staging/system/scenes/section-zero-b001-035.final.json (+fragments b036-040/b040-045/b046-050)
+p07.jpg,7,B039,276.67,8300,"end of spoken span - 0.25 s (Unit 3 method)",work/u04-staging/system/scenes/section-zero-b001-035.final.json (+fragments b036-040/b040-045/b046-050)
+p08.jpg,8,B040,278.60,8358,"animation peak inside the line: snapshot print at full size (flash at 278.62); end-0.25 frame 8391 = print already shrunk, kept in raw/",work/u04-staging/system/scenes/section-zero-b001-035.final.json (+fragments b036-040/b040-045/b046-050)
+p09.jpg,9,B041,282.63,8479,"end of spoken span - 0.25 s (Unit 3 method)",work/u04-staging/system/scenes/section-zero-b001-035.final.json (+fragments b036-040/b040-045/b046-050)
+p10.jpg,10,B042,285.07,8552,"end of spoken span - 0.25 s (Unit 3 method)",work/u04-staging/system/scenes/section-zero-b001-035.final.json (+fragments b036-040/b040-045/b046-050)
+p11.jpg,11,B043,287.17,8615,"end of spoken span - 0.25 s (Unit 3 method)",work/u04-staging/system/scenes/section-zero-b001-035.final.json (+fragments b036-040/b040-045/b046-050)
+p12.jpg,12,B043,290.77,8723,"end of spoken span - 0.25 s (Unit 3 method)",work/u04-staging/system/scenes/section-zero-b001-035.final.json (+fragments b036-040/b040-045/b046-050)
+p13.jpg,13,B044,294.70,8841,"end of spoken span - 0.25 s (Unit 3 method)",work/u04-staging/system/scenes/section-zero-b001-035.final.json (+fragments b036-040/b040-045/b046-050)
+p14.jpg,14,B045,298.40,8952,"end of spoken span - 0.25 s (Unit 3 method)",work/u04-staging/system/scenes/section-zero-b001-035.final.json (+fragments b036-040/b040-045/b046-050)
+p15.jpg,15,B045,299.93,8998,"end of spoken span - 0.25 s (Unit 3 method)",work/u04-staging/system/scenes/section-zero-b001-035.final.json (+fragments b036-040/b040-045/b046-050)
+p16.jpg,16,B046,304.67,9140,"end of spoken span - 0.25 s (Unit 3 method)",work/u04-staging/system/scenes/section-zero-b001-035.final.json (+fragments b036-040/b040-045/b046-050)
+p17.jpg,17,B047,310.07,9302,"end of spoken span - 0.25 s (Unit 3 method)",work/u04-staging/system/scenes/section-zero-b001-035.final.json (+fragments b036-040/b040-045/b046-050)
+p18.jpg,18,B048,314.27,9428,"end of spoken span - 0.25 s (Unit 3 method)",work/u04-staging/system/scenes/section-zero-b001-035.final.json (+fragments b036-040/b040-045/b046-050)
+raw/08380.png,P8,B040,279.33,8380,print shrinking to keepsake card (panel frame; peak 278.6 kept as p08_peak.jpg),fragments b040-045 B040 snapshot
+raw/08370.png,P8,B040,279.0,8370,mid-shrink reference,fragments b040-045 B040 snapshot

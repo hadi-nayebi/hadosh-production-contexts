@@ -1,0 +1,296 @@
+[
+ {
+  "job_id": "SYNC-MERGE-2230",
+  "author": "ravi",
+  "files": [
+   "context/B049.md",
+   "context/B050.md",
+   "context/B051.md",
+   "context/B052.md",
+   "context/B053.md",
+   "context/B054.md",
+   "context/B055.md",
+   "context/B056.md",
+   "context/B058.md",
+   "jobs/ctx/3208.md",
+   "jobs/ctx/3229.md",
+   "jobs/ctx/3517.md",
+   "jobs/ctx/3523.md",
+   "jobs/ctx/3595.md",
+   "jobs/ctx/3658.md",
+   "jobs/ctx/7170.md",
+   "jobs/ctx/7172.md",
+   "jobs/ctx/7178.md",
+   "jobs/ctx/8494.md",
+   "jobs/ctx/8705.md",
+   "jobs/ctx/9069.md",
+   "jobs/ctx/9089.md",
+   "jobs/ctx/9371.md",
+   "jobs/ctx/9424.md",
+   "jobs/ctx/9425.md",
+   "jobs/ctx/9426.md",
+   "jobs/ctx/9427.md",
+   "jobs/ctx/9428.md",
+   "jobs/ctx/9430.md",
+   "jobs/ctx/9441.md",
+   "jobs/ctx/9443.md",
+   "jobs/ctx/9446.md",
+   "jobs/ctx/9447.md",
+   "jobs/ctx/9449.md",
+   "jobs/ctx/9531.md",
+   "jobs/ctx/9541.md",
+   "jobs/ctx/9561.md",
+   "jobs/ctx/9563.md",
+   "jobs/ctx/9564.md",
+   "jobs/ctx/9565.md",
+   "jobs/ctx/9571.md",
+   "jobs/ctx/9678.md",
+   "jobs/ctx/9688.md",
+   "jobs/ctx/9698.md",
+   "jobs/ctx/9708.md"
+  ],
+  "lines_added": 1083,
+  "lines_removed": 269,
+  "beat_bytes": {
+   "B049.md": [
+    159620,
+    194339
+   ],
+   "B050.md": [
+    102766,
+    108364
+   ],
+   "B051.md": [
+    139691,
+    152700
+   ],
+   "B052.md": [
+    117238,
+    140261
+   ],
+   "B053.md": [
+    146629,
+    165606
+   ],
+   "B054.md": [
+    92949,
+    108964
+   ],
+   "B055.md": [
+    124468,
+    157891
+   ],
+   "B056.md": [
+    119717,
+    133202
+   ],
+   "B058.md": [
+    97721,
+    98769
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 45 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2230",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "context/STATS.csv",
+   "context/UNITS.md",
+   "context/citegate.py",
+   "context/citegate_baseline.txt",
+   "context/claim_gate.py",
+   "context/consolidation_check.py",
+   "context/hub_cache.json",
+   "context/jobcommit.py",
+   "context/transcript_check.py",
+   "context/units/unit-02/STANDARDS.md",
+   "context/units/unit-03/PROMPTS.md",
+   "context/units/unit-03/STANDARDS.md",
+   "context/units/unit-03/STRENGTHS_WEAKNESSES.md",
+   "context/units/unit-03/appendix_v1.json",
+   "context/units/unit-03/appendix_v2.json",
+   "context/units/unit-03/build_pdf_u03.py",
+   "context/units/unit-03/build_pdf_u03_v2.py",
+   "context/units/unit-03/collage_u03.py",
+   "context/units/unit-03/comic_v2/media-generation-last-upload-handles.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p02-v2-1797130459.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p03-v2-1797130458.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p07-v2-1797130457.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p09-v2-1797130528.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p09a-v2-1797130458.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p10-v2-1797130528.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p10a-v2-1797130528.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p11-v2-1797130528.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p12-v2-1797130578.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p13-v2-1797130578.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p14-v2-1797130578.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p15-v2-1797130587.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p16-v2-1797130640.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p17-v2-1797130637.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p18-v2-1797130644.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p19-v2-1797130638.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p21-v2-1797130706.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p22-v2-1797130694.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p27-v2-1797130696.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p29-v2-1797130694.json",
+   "context/units/unit-03/comic_v2/media-generation-u03-p31-v2-1797130730.json",
+   "context/units/unit-03/consolidation_v2.json",
+   "context/units/unit-03/desc_v1.json",
+   "context/units/unit-03/desc_v2.json",
+   "context/units/unit-03/grade_v2_u03.py",
+   "context/units/unit-03/groundtruth/v1/INDEX.csv",
+   "context/units/unit-03/moves_v1.json",
+   "context/units/unit-03/p30_shimmer_v2.py",
+   "context/units/unit-03/patches_v2.json",
+   "context/units/unit-03/prompts_v2.json",
+   "context/units/unit-03/review-v1-reviews.md",
+   "context/units/unit-03/review-v2-reviews.md",
+   "context/units/unit-04/PROMPTS.md",
+   "context/units/unit-04/STANDARDS.md",
+   "context/units/unit-04/STRENGTHS_WEAKNESSES.md",
+   "context/units/unit-04/appendix_v1.json",
+   "context/units/unit-04/build_pdf_u04.py",
+   "context/units/unit-04/comic_v1/media-generation-last-upload-handles.json",
+   "context/units/unit-04/comic_v1/media-generation-u04-p01-v1-1797129577.json",
+   "context/units/unit-04/comic_v1/media-generation-u04-p01-v1b-1797129935.json",
+   "context/units/unit-04/comic_v1/media-generation-u04-p02-v1-1797129585.json",
+   "context/units/unit-04/comic_v1/media-generation-u04-p02-v1b-1797129847.json",
+   "context/units/unit-04/comic_v1/media-generation-u04-p03-v1-1797129579.json",
+   "context/units/unit-04/comic_v1/media-generation-u04-p04-v1-1797129586.json",
+   "context/units/unit-04/comic_v1/media-generation-u04-p04-v1b-1797129666.json",
+   "context/units/unit-04/comic_v1/media-generation-u04-p04-v1c-1797129944.json",
+   "context/units/unit-04/comic_v1/media-generation-u04-p05-v1-1797129662.json",
+   "context/units/unit-04/comic_v1/media-generation-u04-p06-v1-1797129660.json",
+   "context/units/unit-04/comic_v1/media-generation-u04-p07-v1-1797129662.json",
+   "context/units/unit-04/comic_v1/media-generation-u04-p08-v1-1797129715.json",
+   "context/units/unit-04/comic_v1/media-generation-u04-p08-v1b-1797129845.json",
+   "context/units/unit-04/comic_v1/media-generation-u04-p08-v1c-1797131852.json",
+   "context/units/unit-04/comic_v1/media-generation-u04-p09-v1-1797129717.json",
+   "context/units/unit-04/comic_v1/media-generation-u04-p10-v1-1797129716.json",
+   "context/units/unit-04/comic_v1/media-generation-u04-p10-v1b-1797129853.json",
+   "context/units/unit-04/comic_v1/media-generation-u04-p14-v1-1797129723.json",
+   "context/units/unit-04/comic_v1/media-generation-u04-p14-v1b-1797129853.json",
+   "context/units/unit-04/comic_v1/media-generation-u04-p14-v1c-1797129947.json",
+   "context/units/unit-04/consolidation_v1.json",
+   "context/units/unit-04/desc_check_2143.md",
+   "context/units/unit-04/desc_check_2213.md",
+   "context/units/unit-04/desc_v1.json",
+   "context/units/unit-04/grade_v1_u04.py",
+   "context/units/unit-04/groundtruth/v1/INDEX.csv",
+   "context/units/unit-04/make_consol_v1.py",
+   "context/units/unit-04/make_desc_v1.py",
+   "context/units/unit-04/panels_v1.json",
+   "context/units/unit-04/prompts_v1.json",
+   "context/units/unit-05/STANDARDS.md",
+   "context/units/unit-05/TRANSCRIPT_LOCKED.md",
+   "context/units/unit-05/TRANSCRIPT_v10.md",
+   "context/units/unit-05/TRANSCRIPT_v11.md",
+   "context/units/unit-05/TRANSCRIPT_v12.md",
+   "context/units/unit-05/TRANSCRIPT_v4.md",
+   "context/units/unit-05/TRANSCRIPT_v5.md",
+   "context/units/unit-05/TRANSCRIPT_v6.md",
+   "context/units/unit-05/TRANSCRIPT_v7.md",
+   "context/units/unit-05/TRANSCRIPT_v8.md",
+   "context/units/unit-05/TRANSCRIPT_v9.md",
+   "context/units/unit-05/unit-05.json",
+   "hq/HQ.json",
+   "hq/INSTRUCTION_PARITY.md",
+   "hq/LESSONS.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "knowledge/UPTAKE.md",
+   "plan/atoms/ATOM-B072-1.md"
+  ],
+  "lines_added": 5615,
+  "lines_removed": 451,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    10804,
+    12124
+   ],
+   "UNITS.md": [
+    11462,
+    11509
+   ],
+   "STANDARDS.md": [
+    0,
+    6935
+   ],
+   "PROMPTS.md": [
+    0,
+    14786
+   ],
+   "STRENGTHS_WEAKNESSES.md": [
+    0,
+    3492
+   ],
+   "review-v1-reviews.md": [
+    0,
+    804
+   ],
+   "review-v2-reviews.md": [
+    0,
+    883
+   ],
+   "desc_check_2143.md": [
+    0,
+    7833
+   ],
+   "desc_check_2213.md": [
+    0,
+    6595
+   ],
+   "TRANSCRIPT_LOCKED.md": [
+    0,
+    5839
+   ],
+   "TRANSCRIPT_v10.md": [
+    0,
+    5164
+   ],
+   "TRANSCRIPT_v11.md": [
+    0,
+    5381
+   ],
+   "TRANSCRIPT_v12.md": [
+    0,
+    5598
+   ],
+   "TRANSCRIPT_v4.md": [
+    0,
+    2927
+   ],
+   "TRANSCRIPT_v5.md": [
+    0,
+    3319
+   ],
+   "TRANSCRIPT_v6.md": [
+    0,
+    3683
+   ],
+   "TRANSCRIPT_v7.md": [
+    0,
+    4048
+   ],
+   "TRANSCRIPT_v8.md": [
+    0,
+    4447
+   ],
+   "TRANSCRIPT_v9.md": [
+    0,
+    4775
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 109 drifted text files"
+ }
+]

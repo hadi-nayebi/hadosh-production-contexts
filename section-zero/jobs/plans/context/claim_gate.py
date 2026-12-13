@@ -122,6 +122,29 @@ def gate_verdict_pending(plans=None):
     return errs
 
 
+def gate_dup_review(plans=None):
+    """Audit44 repeat of L-349/9159: DUP-REVIEW gate in jobcommit only fires
+    when committing the duplicate row itself, so REVIEW rows minted before
+    their target's verdict (9698->9688, 9738->9718 REV-2143; 9069/9089 since
+    19:30) sat pending untouched. Scan every open REVIEW row; refuse while
+    any target already carries an effective verdict."""
+    import os, glob
+    plans = plans or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    errs=[]
+    for f in sorted(glob.glob(os.path.join(plans,'jobs','ctx','*.md'))):
+        txt=open(f,errors='ignore').read(4000)
+        fm=txt.split('---')[1] if txt.startswith('---') and txt.count('---')>=2 else ''
+        if not re.search(r'^family:\s*REVIEW\b',fm,re.M): continue
+        st=re.search(r'^status:\s*(\S+)',fm,re.M)
+        if not st or st.group(1) not in ('pending','claimed','running'): continue
+        m=re.search(r'(?:Review [^\n]*?row|target row|reviews? row) (\d{4})\b',txt)
+        if not m: continue
+        tp=os.path.join(plans,'jobs','ctx',m.group(1)+'.md')
+        if os.path.exists(tp) and re.search(r'^\s+effective:\s*"?\s*(yes|no)\b',open(tp,errors='ignore').read(4000),re.M):
+            errs.append(f"dup-review REFUSED: row {os.path.basename(f)[:-3]} reviews row {m.group(1)} which already carries a verdict (close done naming it, never re-review)")
+    return errs
+
+
 if __name__=="__main__":
     # n-469 regression: gh7/5 + remint 6974-6978 over existing must FAIL
     e=gate(5,8,0,7,[6974,6975,6976,6977,6978],6978,set(range(6974,6979)),["6974 BUILD-SHARE-1322"],"prev body","this body")
@@ -140,6 +163,8 @@ if __name__=="__main__":
         ee=gate_landed_pending(); print("landed-pending gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--verdict-pending":
         ee=gate_verdict_pending(); print("verdict-pending gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
+    if len(sys.argv)>1 and sys.argv[1]=="--dup-review":
+        ee=gate_dup_review(); print("dup-review gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--status-log":
         ee=gate_status_log(open(sys.argv[2]).read()); print("status-log gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--mint":

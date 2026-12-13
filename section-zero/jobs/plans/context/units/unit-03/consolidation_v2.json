@@ -1,0 +1,88 @@
+{
+ "unit": "unit-03",
+ "version": "v2",
+ "eta_final_est": "~v3, est. 2 h (estimate)",
+ "eta_note": "open: fresh-check fixes, B035 + B035a takes (row 9221), collage pages, Noema cross-check",
+ "cover_note": "Transcript LOCKED 20:28 · our player, staging 6bc68b44 · v2: frame rims, 21 regenerated · B035a motion PROPOSED",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Frames from our own player (staging)",
+   "weight": 15,
+   "done": 0.9,
+   "evidence": "groundtruth/v1 p01–p31 + INDEX.csv, capture2 on u03-measure.json (staging root + b001–b040 blob-exact); asset binaries from local mirrors, sha unproven (−0.1)"
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "letters placed by code from TRANSCRIPT_LOCKED.md (Hadi 20:28)"
+  },
+  {
+   "id": "fresh_check",
+   "label": "Panels vs frames: 0 content, 0 look issues",
+   "weight": 14,
+   "done": 0.0,
+   "evidence": "pending fresh check v2"
+  },
+  {
+   "id": "description",
+   "label": "Every line: real spoken time + what moves",
+   "weight": 15,
+   "done": 0.85,
+   "evidence": "desc_v2.json (33 panels, moves/keepout 33/33, balloons <=2; REV-2213): ASR word times (381 words) per line; moves read from frames (moves_v1.json); B035 times are old-take times, B035a slot proposed (−0.15)"
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 0.8,
+   "evidence": "groundtruth/CLOCK_TABLE.md: clip windows vs ASR first word, leads 0–0.37 s; B035a shift +3 s not yet in the JSON"
+  },
+  {
+   "id": "comic",
+   "label": "Comic-style restyle tested + applied",
+   "weight": 15,
+   "done": 0.85,
+   "evidence": "v2: 21 panels regenerated from their own frame (PROMPTS.md v2), 8 re-graded; grade_v2_u03.py frame rim/felt/wood/teal + frame patches (yacht p03,p07–p19; p21 tags); P30 = P28 + code shimmer (PROPOSED). Pending fresh check."
+  },
+  {
+   "id": "collage",
+   "label": "Final pages as a real comic collage",
+   "weight": 10,
+   "done": 0.9,
+   "evidence": "6 collage pages (collage_u03.py = Unit 2 v2 layout: big key panel + two small + row of three, alternating, uncropped 16:9, tags, max 2 balloons)"
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "not yet sent"
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript independently checked",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "desc_check_v1.md (row 9476): 44 locked sentences, 0 dropped, 0 defects"
+  },
+  {
+   "id": "approval",
+   "label": "Hadi's approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Hadi gives the last 1%"
+  }
+ ],
+ "score": 71.0,
+ "left": [
+  "fresh-check v2 fixes",
+  "B035 locked-wording take + B035a take (row 9221), +3 s shift, re-render P28–P31, re-run ASR",
+  "Hadi's call on B035a PROPOSED motion",
+  "Prove later-fragment/asset shas against staging",
+  "Noema cross-check",
+  "Hadi's last 1%"
+ ]
+}

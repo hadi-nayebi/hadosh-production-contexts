@@ -37,17 +37,39 @@ def load_transcript(unit):
         return None, {}
     per_beat = {}
     for line in open(files[-1]):
-        m = re.match(r"^(B\d{3}[a-z]?)(?:s\d)?\s{2,}(.+)$", line.strip())
+        # CTXREV-2143: unit-05 TRANSCRIPT_v3 is a markdown table
+        # "| B049a NEW | line |" — plain-format regex parsed 0 sentences and
+        # the gate exited 0 clean on an unchecked unit. Parse table rows too.
+        m = re.match(r"^(B\d{3}[a-z]?)(?:\s*s\d)?\s{2,}(.+)$", line.strip()) or \
+            re.match(r"^\|\s*(B\d{3}[a-z]?)(?:\s+[^|]*)?\|\s*(.+?)\s*\|$", line.strip())
         if m:
-            per_beat.setdefault(m.group(1), []).extend(sentences(m.group(2)))
+            # CTXREV-2213: trailing EDIT (...)/hinge parentheticals are meta,
+            # not speech (unit-04 LOCKED: 5/5 defects were annotations, and
+            # "B036 s2" with a space never parsed). Strip them before split.
+            text = re.sub(r"\s+EDIT\s*\(.*$", "", m.group(2))
+            text = re.sub(r"(\s*\([^()]*\))+$", "", text)
+            per_beat.setdefault(m.group(1), []).extend(sentences(text))
     return files[-1], per_beat
 
 
 def load_desc(unit):
+    # CTXREV-2143: unit-04/05 have only desc_noema_v1.json (+ panels_v1.json);
+    # globbing desc_v* alone made the gate check NOTHING there ("missing desc"
+    # on a unit whose desc covers 1/22 sentences). See every desc-shaped file:
+    # canonical desc_v* wins, else newest desc_noema_v*/panels_v* by mtime.
     files = sorted(glob.glob(os.path.join(unit, "desc_v*.json")))
     if not files:
+        files = sorted(glob.glob(os.path.join(unit, "desc_noema_v*.json"))
+                       + glob.glob(os.path.join(unit, "panels_v*.json")),
+                       key=os.path.getmtime)
+    if not files:
         return None, []
-    return files[-1], json.load(open(files[-1])).get("panels", [])
+    data = json.load(open(files[-1]))
+    panels = data if isinstance(data, list) else data.get("panels", [])
+    for pn in panels:  # panels_v*.json carries balloons, no text field
+        if not pn.get("text"):
+            pn["text"] = " ".join(pn.get("balloons") or pn.get("balloon_text") or [])
+    return files[-1], panels
 
 
 def check(unit):
@@ -57,6 +79,8 @@ def check(unit):
         print(f"transcript_check: missing {'TRANSCRIPT' if not tfile else 'desc'} in {unit}")
         return 1
     defects = []
+    if sum(len(v) for v in transcript.values()) == 0:
+        defects.append("transcript parsed 0 sentences (format not recognised) — gate checked nothing")
     panel_text = {}
     for p in panels:
         panel_text.setdefault(p.get("beat", "?"), []).append(p)

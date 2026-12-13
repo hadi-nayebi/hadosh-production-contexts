@@ -14,7 +14,22 @@ import hashlib, json, pathlib, re, sys
 from pathlib import Path
 
 unit = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "units/unit-01"
-data = json.loads((unit / "consolidation.json").read_text())
+# Newest consolidation wins, by INTERNAL version (CTXREV-2143): unit-02
+# consolidation_v2.json (89.3) sat beside v1 consolidation.json, so reading
+# only the unversioned name flagged 2 already-fixed v1 defects; unit-01 is
+# the mirror (unversioned = v9 approved, consolidation_v6.json older), so
+# filename version also lies. Pick max internal "version" among all.
+def _ver_of(q):
+    try:
+        return int(re.search(r"\d+", json.loads(q.read_text()).get("version", "v0")).group())
+    except Exception:
+        return -1
+_cfiles = list(unit.glob("consolidation*.json"))
+if not _cfiles:  # CTXREV-2143: unit-04/05 crashed FileNotFoundError; refuse cleanly, no score exists
+    print(f"consolidation_check: 1 defect(s), no consolidation*.json in {unit} (no score to quote)")
+    sys.exit(1)
+_cfile = max(_cfiles, key=_ver_of)
+data = json.loads(_cfile.read_text())
 ver = int(re.search(r"\d+", data.get("version", "v0")).group())
 existing = {p.name for p in unit.rglob("*") if p.is_file()}
 canonical = {p.name for p in unit.iterdir() if p.is_file()}
