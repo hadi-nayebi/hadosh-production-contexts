@@ -126,14 +126,14 @@
       "why": "skeleton caption card (placeholder, transparent over picture)"
      }
     ],
-    "space_layer": "LAYER-B059-1 done cycle2235: b059-void (computer-void) node 380.490854-387.218333 = film 382.624-389.352 covers B059 exactly; skeleton black is behind void, no second plate added; plans/context/B059.md:471"
+    "space_layer": "LAYER-B059-1 settled: b059-void computer-void plate is first visual layer, node time 380.490854-387.218333 = film 382.624187-389.351666, covering B059 exactly with no black gap at either seam; skeleton black stays behind the void, no second plate added; plans/context/B059.md:358, plans/context/B059.md:471, plans/context/B059.md:735"
    },
    "skeleton": {
     "job": "SKEL-B059",
     "context": "plans/context/B059.md",
     "plan_ready": "no",
     "maturity": "skeleton",
-    "next": "LAYER-B059-3..5 (camera, pulses, pace check); 1 space + 2 main assets landed"
+    "next": "LAYER-B059-1..5 (background/space, main assets, camera, pulses, pace check)"
    }
   },
   {
