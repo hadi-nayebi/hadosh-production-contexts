@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 89  # v89: exact runtime_gap_s (page recomputed 13:17-4:38=8:39 vs exact 518.4s=8:38), origins not-active named, workers-vs-running-rows mismatch, quality pct 1dp (1311/1315=99.7 not 100), beats credited gap; v88: mtime stamps via hmd() not hm() — yesterday 23:43 TIMINGS read as future stale_since today (v39 class, 8 sites); v87: FLAGS status may contain ' | ' (refresh appends) — split first 5 pipes only, parked promotion row was dropped, FLAGS tile false 0/0; cross-panel lag/scope notes
+VERSION = 90  # v90: film_pipeline notes use beats_total, not hardcoded 124 (point beats B035.1 etc. made universe 129, UNIT-ANCHOR-2303); v89: exact runtime_gap_s (page recomputed 13:17-4:38=8:39 vs exact 518.4s=8:38), origins not-active named, workers-vs-running-rows mismatch, quality pct 1dp (1311/1315=99.7 not 100), beats credited gap; v88: mtime stamps via hmd() not hm() — yesterday 23:43 TIMINGS read as future stale_since today (v39 class, 8 sites); v87: FLAGS status may contain ' | ' (refresh appends) — split first 5 pipes only, parked promotion row was dropped, FLAGS tile false 0/0; cross-panel lag/scope notes
 # v85: any-panel last-good fallback (trend_dash SyntaxError blanked TRENDS 20:38); stamp_behind=owed not id-lag; workers corroborated; noema verdict takeover/xchk; film no-build-row note
 # v84: STATUS by file position (max() over history let 23:xx yesterday beat 20:12 today); trend_spawns from spawns.json trend rows
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
@@ -1715,7 +1715,7 @@ def film_pipeline(bt, lv):
             'landed_not_live_known': len([b for b in _all_ids if b in landed and b not in set(_known_live)]),
             'landed_not_live_known_ids': [b for b in _all_ids if b in landed and b not in set(_known_live)][:60],
             'build_done_not_landed_count': len([b for b in _all_ids if b in build_done and b not in landed]),
-            'build_done_not_landed_ids_note': 'ids list includes sub-beat tokens (B082a/B082c = one beat); count is beats of 124 only — list length can exceed count',
+            'build_done_not_landed_ids_note': f'ids list includes sub-beat tokens (B082a/B082c = one beat); count is beats of {total} only — list length can exceed count',
             'landed_not_live_known_ids_shown': min(60, len([b for b in _all_ids if b in landed and b not in set(_known_live)])),
             'landed_not_live_known_ids_note': 'ids list capped at 60; landed_not_live_known is the full count',
             'staging_ahead_note': 'minutes since the first staged batch landed after the live film last changed (not staging head age)',
@@ -1728,7 +1728,7 @@ def film_pipeline(bt, lv):
             'plan_ready_no_build_row_not_live_ids': [b for b in ready_no_build if b not in set(_known_live)], 'build_gap_ids': _real_gap[:40], 'build_gap_count': len(_real_gap),
             'beats_build_done': len([b for b in _all_ids if b in build_done]), 'beats_landed_staging': len([b for b in _all_ids if b in landed]),
             'build_done_tokens_raw': len(build_done), 'landed_tokens_raw': len(staged_beats),
-            'counts_note': 'beats_build_done/landed count only the 124 beat ids; *_tokens_raw include sub-beat tokens (B023b etc.) from job ids',
+            'counts_note': f'beats_build_done/landed count only the {total} beat ids; *_tokens_raw include sub-beat tokens (B023b etc.) from job ids',
             'beats_live': len(live_beats) if live_beats is not None else None,
             'staged_not_live': len(staged_not_live) if staged_not_live is not None else None,
             'staged_not_live_ids': (staged_not_live or [])[:60],
@@ -1774,7 +1774,7 @@ def video_tree():
     # v75: v24 popped groups (142KB with unit_list) — that hid the 21 context
     # units Hadi asked for 14:53 (row 7115); keep slim groups, drop unit_list.
     r['groups'] = [{k: g.get(k) for k in ('id','name','units','first','last','beats','score','plan_ready','synced','rows')} for g in r.get('groups', [])]
-    r['groups_note'] = 'groups = 21 context units U1..U21 (plans/context/UNITS.md via completeness.py); units = 10 live-root film units — two layers'
+    r['groups_note'] = 'groups = context units U1..Un (17 since UNIT-ANCHOR-2303) (plans/context/UNITS.md via completeness.py); units = 10 live-root film units — two layers'
     # v60: tree units are live-root JSON units (10, U09/U10 hold 0 beats)
     # beside plans/context/UNITS.md 21 beat units — same word, two truths.
     _empty = [u.get('id') for u in r.get('units', []) if not u.get('beats')]

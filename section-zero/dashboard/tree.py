@@ -14,7 +14,7 @@ plans/context/completeness.py. A row counts only on real content (clock = measur
 rows, concepts = C### id, Hadi = dated quote or 'none found', AUD/ASSET >=3 rows, HAND >=2, ...);
 a heading alone NEVER counts. Rows can be None = not applicable (frames after B040, live after B039).
 Score = met / applicable. This module only builds the hierarchy: groups > units > collections > beats,
-links, and the sync check. Groups = the 21 context units of plans/context/UNITS.md (completeness.py UNITS, since 2026-12-12 14:55).
+links, and the sync check. Groups = the context units (17 since UNIT-ANCHOR-2303 2026-12-12 23:20) of plans/context/UNITS.md (completeness.py UNITS, since 2026-12-12 14:55).
 """
 import os, re, glob, json, hashlib
 
