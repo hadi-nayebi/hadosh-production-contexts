@@ -618,3 +618,12 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Counted: fresh HQ1241 tail r-317, head 9d622434 byte-same at GH4, frag base a70cda64, inbox3 absent, fwd1403 grep0 pre-append; GH5/5 (1 failed query named).
 - claimed=1 done=1 gaps_closed=0 json_writes=1 plan_ready=no; storage freed 251620308B/479 files, df 150G 7.2G used 143G avail 5%.
 - Check: grep fwd1403 plans/jobs/ctx/3291.md plans/manifesto/20261213-14.md plans/hq/lane_templates/README.md >=1 each.
+
+## 106. Learning r-320 L-593 Applied-by + audio-first (Learning 14:13 EST, learn1413)
+- L-593 Applied-by in LESSONS before dl14:25 (r-320); cause owned: Learning 13:48 section removal without row flip, Ravi settled 17811/17992.
+- Mechanical check: dedupe = section removal + row flip SAME commit (duplicate/eff-no/duplicates:15/kept named); verify pass-id grep target=0 and row status=duplicate before HQ; done row with pass-id grep0 = stale, settle that run.
+- Audio-first r-319/r-320 noted for Learning: no review clips, layer0 audio live; Learning mints no STD/review rows this run, Applied-by only.
+- Counted: fresh HQ1248 tail n-861, r-320 latest; head b1d7809d; LESSONS blob 969802B maxL593, learn1413 grep0, s105/r46 max so s106/r47 free; storage r-317 already n-858/n-859 not re-reported.
+- claimed=0 done=0 gaps_closed=0 json_writes=0 plan_ready=no; row3291 revert question REV-1408 n-861 owed Ravi, not re-claimed by Learning; L-559 UNANSWERED.
+- Check: grep learn1413 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-15.md >=1 each and grep 'DEDUPE-FLIPS-ROW' plans/hq/CORE_RULES.md >=1.
+

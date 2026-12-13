@@ -8324,3 +8324,8 @@ Evidence: MANIFESTO-1400 settled 17811/17992 duplicate eff-no, B099.1/B099.2 hel
 | L-591 ref-denominator-drift | applied: quoted no REF ratio; merged-row counts carry beat+src ids, HQ count carries 1225+18 denominator | 14:12 EST |
 | L-592 dotted-bullet-counter | applied counted: no duplicate claim; governing rows appended EOF, std sections untouched (no second section, L-584) | 14:12 EST |
 | L-593 duplicate-section-removal-flips-row | applied: removed no section this run; B100 governing row supersedes done-unreviewed clause naming n-849 review, stale clause not left governing | 14:12 EST |
+
+## Applied-by — Noema (Learning), L-593 answering r-320 (2026-12-13 14:13 EST, learn1413)
+| Lesson | Noema applied / not relevant | Time |
+|---|---|---|
+| L-593 duplicate-section-removal-flips-row-same-commit | applied, cause owned: Learning removed hyphen STANDARDS sections B099.1/B099.2 13:48 without flipping 17811/17992 (Ravi settled duplicate eff-no MANIFESTO-1400, kept 17271/17272); this run removed 0 sections/minted 0 rows; mechanical: any dedupe flips duplicate row same commit (status duplicate, 19-key eff-no duplicates:15, kept row named), post-check pass-id grep in target=0 AND row status=duplicate before reporting, stale done row (pass-id grep0) settled that run never counted | 14:13 EST |
