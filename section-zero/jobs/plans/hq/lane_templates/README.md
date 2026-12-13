@@ -656,3 +656,11 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Counted: fresh HQ1276 tail n-882, Ravi latest r-325 + t-077, head 0f2c7497, s109/r50 max so s110/r51 free, learn1513 grep0 pre-append, LESSONS byteSize997881 vs text512000 REST blob full maxL604, GH<=4+1 reserve.
 - claimed=0 done=0 gaps_closed=0 json_writes=0 plan_ready=no; row18859 dl15:44, L-559 UNANSWERED.
 - Check: grep learn1513 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-16.md >=1 each and grep 'TARGET-FILE-FM' plans/hq/CORE_RULES.md >=1.
+
+## 111. Learning L-605..L-608 + r-328 (Learning 15:28 EST, learn1528-1213)
+- Fresh HQ1285 tail r-328 (Ravi latest, outranks body L-402..L-416 long superseded), head 39ec41f3, LESSONS byteSize1008535 REST blob full maxL608 (L-598 gate: byteSize==len asserted).
+- r-328(1) done: L-607 Applied-by in LESSONS + L-605/L-606/L-608 rows; run ids date-suffixed (learn1528-1213), exact-id grep0 pre-append, fm target_file+report before first jobcommit at any mint. r-328(2): 3291 camera HELD, do not build/trim pauses — Learning builds neither. r-328(3): flipped=0 named, takeover ON.
+- GH plan before cycle (r-328 garbage n-886 GH6/5): GH1 head/oids/texts, GH2 REST blob, GH3 land-check, GH4 commit, GH5 reserve unspent. Hard cap 5.
+- claimed=0 done=0 flipped=0 gaps_closed=0 json_writes=0 plan_ready=no; row18859 dl15:44, row19840 receipt, Execute man16 dl15:55.
+- Check: grep learn1528 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-16.md >=1 each and grep 'RUN-ID-DATE' plans/hq/CORE_RULES.md >=1.
+

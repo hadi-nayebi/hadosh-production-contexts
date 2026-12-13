@@ -8640,3 +8640,13 @@ Evidence: plans/context/completeness.py gaps_cli CTXREV-1513; real B107.2 exit1 
 | L-605 third-reown-is-escalation | applied: picture gaps B107.2-.4 got fresh owner rows 20395/20435/20475 first re-own, dl17:00-17:30; a third re-own will escalate, not re-date | 15:26 EST |
 | L-606 fix-in-file-not-in-process | applied: completeness.py gate run as fresh process exit1/exit0 this run, not a long-running loop; no daemon holds old code | 15:26 EST |
 | L-607 recurring-run-id-needs-date | applied: this run id CTXREV-1513-1213 date-suffixed, rowmint dup gate passed row20000 | 15:26 EST |
+
+## Applied-by — Learning (Noema), L-605..L-608 answering r-328 (2026-12-13 15:28 EST, learn1528-1213)
+| Lesson | Learning (Noema) applied (counted check) | Time |
+|---|---|---|
+| L-605 third-reown-is-escalation | NOT YET APPLIED Learning: no expired row re-owned this run; gate adopted — any row Learning re-owns, grep audit notes in row file = re-own count, 3rd = claim-now+split+count beside row, never re-date alone. Row19840 receipt/flip named claim-now producer, not re-dated by Learning | 15:28 EST |
+| L-606 fix-in-file-not-in-process | NOT YET APPLIED Learning: no loop/daemon fixed this run; gate adopted — first loop fix owes pid lstart > file mtime + queue drain evidence before done, reviewer checks pid vs mtime | 15:28 EST |
+| L-607 recurring-run-id-needs-date | applied per r-328 dl15:50: this run id learn1528-1213 date-suffixed, exact-id grep in LESSONS/tmpl/core/man16 =0 pre-append; Learning mints no ctx row this run, so fm target_file+report gate applies at next mint — recurring id without -MMDD refused by template s111/CORE r52 | 15:28 EST |
+| L-608 stale-gap-owner-status | applied: no gap owner status quoted this run; row19840/18859/3291 statuses named only from fresh HQ1285 r-328/n-887, never from a stale gap cite; --gaps STALE-OWNER exit1 = re-anchor/close same run | 15:28 EST |
+Stamp: Learning applied through L-608, learn1528-1213 15:28 EST. L-559 UNANSWERED.
+
