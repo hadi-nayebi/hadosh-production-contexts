@@ -1,65 +1,65 @@
 {
  "unit": "unit-02",
  "version": "v2",
- "eta_final_est": "~v4, est. 2\u20133 h of iteration (est., not a commitment)",
- "eta_note": "open: fresh check fixes, collage pages, Noema cross-check, audio swap 8954, keepout 10 panels (REV-2113)",
- "cover_note": "Boundary agreed 18:59 \u00b7 transcript LOCKED 19:19 \u00b7 frames = our player \u00b7 fresh check 7/25 confirmed (v2 fixes listed)",
+ "eta_final_est": "v3 after Hadi's visual stamp/feedback (est. under 1 h of work once feedback is in; est., not a commitment)",
+ "eta_note": "open: B015 audio take (row 8954) then re-time P14; Noema cross-check; fresh check of collage pages; Hadi's 1%",
+ "cover_note": "Boundary agreed 18:59 · transcript LOCKED 19:19 · frames = our player · fresh check 21/26 · 80% visual checkpoint",
  "items": [
   {
    "id": "frames",
    "label": "Frames from our own player",
    "weight": 15,
    "done": 1.0,
-   "evidence": "groundtruth/v1 p01\u2013p25 + INDEX.csv rendered 19:17 by capture2 (render_slot heavy)"
+   "evidence": "groundtruth/v1 p01-p25 (19:17) + groundtruth/v2 p20a/p21a in-window frames (capture2 --only 3090,3240, 21:00 EST); every panel frame now inside its spoken window"
   },
   {
    "id": "words",
    "label": "Balloon words exact (locked transcript)",
    "weight": 10,
    "done": 1.0,
-   "evidence": "letters placed by code from TRANSCRIPT_v1.md (locked 19:19)"
+   "evidence": "balloons lettered by code from TRANSCRIPT_v1.md (LOCKED 19:19); transcript_check.py: 28 sentences, 26 panels, 0 defects (desc_v2_check_2113.md)"
   },
   {
    "id": "fresh_check",
    "label": "Panels vs frames: 0 content, 0 look issues",
    "weight": 14,
-   "done": 0.28,
-   "evidence": "fresh_check_v1.md (fresh worker 19:33): 7/25 CONFIRMED, 9 content + 20 look issues, 0 transcript word errors, 2 balloon-cover (P11/P13 fixed in build)"
+   "done": 0.8076923076923077,
+   "evidence": "fresh_check_v2.md (fresh worker, 21:23 EST): 19/26 CONFIRMED, 7 OFF, 0 MISSING; 7 fixed by grade_v2 (felt+rim from frame, P3 label, P21 board, P23 wood) and re-checked by another fresh worker (fresh_recheck_v2.md, 21:32): P3, P21 now CONFIRMED -> 21/26; P5/P10/P12/P14/P23 still OFF for invented felt specks/dots/glow (content all correct) + P5 'galleon' n smear"
   },
   {
    "id": "description",
    "label": "Every line: real spoken time + what moves",
    "weight": 15,
-   "done": 0.7,
-   "evidence": "desc_v2.json (21:12): 26 panels, moves 26/26, ASR word times on 25/26 panels (1 slot-only), keepout empty 10/26 panels 3-9,14-16 (REV-2113)"
+   "done": 0.95,
+   "evidence": "desc_v2.json: 26 panels, moves 26/26 from our frames (existing motion), ASR word times 25/26 (P14 slot only: line not recorded), keepouts 26/26 (tools/keepouts_v2.py), PROPOSED motion only on P14 (new line) and labelled so"
   },
   {
    "id": "clock",
    "label": "One clock (screen vs JSON times)",
    "weight": 10,
-   "done": 0.3,
-   "evidence": "desc_v2 ASR word times 25/26 panels; no CLOCK_TABLE B009-B021 yet (REV-2113)"
+   "done": 0.95,
+   "evidence": "one clock: groundtruth/CLOCK_TABLE.md (row 9166, re-verified row 9298: 0 mismatches) + ASR word times (faster-whisper small.en on the exact scene clips, groundtruth/ASR_WORDS.json): screen = clip start + word time on 25/26 panels; left: P14 time is a slot until its take exists"
   },
   {
    "id": "comic",
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
-   "done": 0.8,
-   "evidence": "25/25 panels restyled from their own frame with the Unit 1 recipe (PROMPTS.md); colour-matched; fresh check pending"
+   "done": 0.95,
+   "evidence": "26/26 panels restyled from their own frame (17 regenerated v2 + 2 new in-window, prompts in PROMPTS.md before each call) + grade_v2.py frame-driven pass (colour, rim, teal ink, felt, exact-content patches); small: P13 'anything' outline fades at right"
   },
   {
    "id": "collage",
    "label": "Final pages as a real comic collage",
    "weight": 10,
-   "done": 0.2,
-   "evidence": "v1 uses the 2x2 grid; collage layout not yet built"
+   "done": 0.85,
+   "evidence": "5 collage pages (collage_u02.py): Unit 1 standard - big key panel + 2 small + bottom row, alternating sides, number+beat+time strip in a clear corner, balloons by lettering.place with keep-outs, full uncropped 16:9 frames; not yet fresh-checked by another worker"
   },
   {
    "id": "noema",
    "label": "Cross-check of merged PDF",
    "weight": 5,
-   "done": 0.0,
-   "evidence": "Noema 6998 DESC / 7001 COMIC-B not landed yet"
+   "done": 0.3,
+   "evidence": "credited in desc_v2 merge_credit: her boundary position and her B015 arithmetic-line note (adopted as P14 slot, audio owed); her 6998 desc not on this machine and GitHub reads capped, so no line-by-line diff; her cross-check of this PDF still open"
   },
   {
    "id": "transcript",
@@ -73,17 +73,17 @@
    "label": "Hadi approval",
    "weight": 1,
    "done": 0.0,
-   "evidence": "after 99%"
+   "evidence": "Hadi's last 1%"
   }
  ],
  "left": [
-  "Redo 18 OFF comic panels per fresh_check_v1.md fix list (teal numerals, plain tray rim, key ring, p19 marker, p08 rule angle, pale guide wood\u2026), then re-check",
-  "Fresh-worker panel check (CONFIRMED/OFF/MISSING) and fixes",
-  "One clock table B009\u2013B021 (JSON key vs screen)",
-  "Collage pages (Unit 1 style layouts) instead of the plain 2x2 grid",
-  "Noema cross-check + merge of her 6998 DESC / 7001 COMIC-B",
-  "Audio swap for the locked B015 line (row 8954), then re-render P14",
-  "Hadi's last 1%",
-  "Fill keepout on desc_v2 panels 3-9,14-16 (REV-2113 fix row)"
- ]
+  "Hadi: stamp the visual layer or give feedback (80% checkpoint, 20:36 rule)",
+  "Audio take for the locked B015 arithmetic line (row 8954), then re-time P14 from its own take",
+  "Noema cross-check of this PDF + line-by-line diff of her 6998 desc once it can be read",
+  "Felt clean-up on P5/P10/P12/P14/P23 (invented specks, dot band, glow; content already correct) + P5 galleon n, then recheck",
+  "Fresh-worker check of the 5 collage pages",
+  "P13 'anything' tag outline (small)",
+  "Hadi's last 1%"
+ ],
+ "score": 89.3
 }

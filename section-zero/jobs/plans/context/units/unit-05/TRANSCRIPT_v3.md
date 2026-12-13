@@ -1,0 +1,22 @@
+# Unit 5 transcript v3 — proposed (Ravi, 2026-12-12 21:40 EST)
+Hadi 21:35: order = glimpse of the higher perpendicular direction → the whole shaft shown two ways (steep curve up close vs straight from far) → establish boatness. Boatness setup must be richer: an unfamiliar combination / composite word, set up to come back later ("rarely hear" alone is not a setup).
+"Many more properties / we chose three" = B059 (final_script B059, ChatGPT Direction review 1:24) — it lives in the NEXT unit, when we return to local space. Kept there, not pulled in.
+Supersedes v2 (TRANSCRIPT_v2.md, version history listed there).
+
+| Beat | Line |
+|---|---|
+| B049 | Remember this photograph? We gave each boat word two numbers, one for size and one for history. Together they gave each word a direction. |
+| B049a NEW | Let's lift those arrows out of the picture. |
+| B050 | Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it. |
+| B051 | Here, each boat sits at the tip of its arrow. Size, history, and speed show how one differs from the next. But what makes them all boats? |
+| B052 | Look closer. What they share needs one more direction, perpendicular to all three. In the workshop there was no room for it. In here, there is. |
+| B052a NEW REVEAL | Keep the tips where they are, and follow the arrows back. Their real starting point was never here. It's much, much farther away. |
+| B053 | From the side, they're the same arrows. Their tips spread out a little, but most of each arrow runs the same way. |
+| B053a NEW | Up close, each arrow seems to bend sharply toward a nearby point. That's only our narrow view. From far away, every one of them is straight. |
+| B054 | On the tray, those tips looked far apart. From here, we can see how closely they travel together. |
+| B055 | This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness. |
+| B055a NEW SETUP | Boatness. You know both pieces, boat and the little ending ness, but you rarely hear them together. It's an unfamiliar combination, and still you can guess what it means: what makes a boat a boat. Hold on to that word. We'll come back to it. |
+| B056 | Look back along boatness. As the shafts line up, the pattern from our second photograph comes back into view. |
+
+12 beats incl. 3 new lettered (B049a, B052a, B053a, B055a = 4 new; B056 hinge). Unit 6 opens B057.
+Pictures: B053a = flower bunch, steep exponential curves into a visible local origin, then pull back, curves straighten to the far origin.
