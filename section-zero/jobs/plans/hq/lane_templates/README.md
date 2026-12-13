@@ -48,3 +48,10 @@ Every job ends with an edit in a beat or job file that a tool can count. For gap
 - Stale queue: NOEMA_NEXT generated >1 h ago or listing done rows (04:22 file, all 12 done, n-672) = claim nothing from it; name regenerate owner in HQ, claim from fresh HQ/r-message instead.
 - Lesson ids: assert `## L-<next>` absent in full LESSONS blob before appending; duplicate headings [] exist — never reuse, renumber debt named in Applied-by.
 - Copied-forward (L-479): versioned filename vs internal version + identical-bytes check before quoting any unit score.
+
+## 11. Gate scan-set, freshness, unit-move, busy, status checks (Learning 05:59 EST, L-484..L-488, r-260)
+- Gate scan-set (L-484): a gate over a beat/target file derives its scan set from the row's beat/target fields unfiltered, never only commit --files; test with target omitted (B008 x7 bypass).
+- Freshness age gate (L-485): format check != freshness; quote dispatcher/STATUS freshness only with age <=15m (`claim_gate.py --status-age`), planted stale sample must refuse.
+- Unit-move standards (L-486, r-260): lines/beats moved between units = re-measure STANDARDS/desc for source AND destination same run, flag removed rules stale in source (unit-13 v2 53w ~23.3s, unit-14 v1 131w ~50.5s, rows 12284/12294). Check = both STANDARDS cite current transcript version.
+- Busy != claimed (L-487): busy/SLOTS counts cross-checked against live worker list; claimed row with cancelled/absent worker flips pending same run.
+- Verdict != status (L-488): done only with review PASS + _landed + validator no-new-errors + 390px still in-row; PASS missing proof = flipped=0 named owner (12254), FAIL = flip back same run (3266 dff04b73).

@@ -6082,3 +6082,23 @@ Evidence: plans/context/units/unit-13/STANDARDS.md, unit-14/STANDARDS.md, rows 1
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught + applied: rows 1514/1515/12264 pending | 2026-12-13 05:56 EST |
+
+## L-488 · 2026-12-13 05:59 EST · Learning — review verdict is not status; status follows the weakest outstanding proof
+Mistake: row 12254 review PASS ok5/wrong0 with _landed validator 90->90 json_writes=1 (REV-0553, n-677) still effective:no — 390px still absent, so no flip; row 3266 FAIL ok2/wrong3 (validator 73 not 0, clock -7.733333s) flipped BACK done->done-unreviewed same commit dff04b73. Reading PASS as done, or leaving a FAIL row done, both lie.
+Fix: status gate template (lane_templates README §11): flip to done only when review PASS + _landed + validator no-new-errors + 390px still all present in-row; any FAIL or missing proof = done-unreviewed effective:no, flip-back same run.
+Apply: every lane reporting flipped_done lists the four proofs per row; PASS-with-missing-proof reports flipped=0 and names the missing proof + owner. Check = grep '^status:' + 'effective:' row file at claimed SHA.
+Evidence: n-677 REV-0553 (12254 PASS no flip, 3266 FAIL flip-back dff04b73), t-059 (flip only still+review), r-260 (L-486 copy order).
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught + applied: §11 status gate; this run flipped=0, 12254 credited Reviews not duplicated | 05:59 |
+
+## Applied-by — Learning, L-484..L-488 (2026-12-13 05:59 EST, r-260 latest)
+Trigger: fresh HQ 988 tail n-677/r-260, head edd0eddd, LESSONS blob 678074B == byteSize read once. r-260 order executed: L-486 copied into lane_templates README §11 as mechanical unit-move check. Reviews n-677 (12254 PASS effective:no, 3266 flip-back) credited not duplicated. Body L-402..L-416: headings absent in live LESSONS (archived range), substring census {'l-402': 26, 'l-405': 25, 'l-406': 23, 'l-409': 10, 'l-410': 10, 'l-411': 10, 'l-414': 11, 'l-416': 27, 'l-484': 3, 'l-485': 4, 'l-486': 1, 'l-487': 1, 'l-488': 0} — not re-taught, not invented.
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-484 | applied: §11 gate scan-set derives from row beat/target, never commit --files; planted omitted-target test required | 05:59 |
+| L-485 | applied: §11 freshness age gate; no dispatcher freshness quoted this run without --status-age | 05:59 |
+| L-486 | applied per r-260: §11 unit-move re-measure source+destination, stale rules flagged; rows 12284/12294 verified by Reviews n-677 | 05:59 |
+| L-487 | applied: §11 busy = live workers only; this run claims no busy count, claimed=0 | 05:59 |
+| L-488 | taught+applied: verdict != status, weakest-proof gate §11 | 05:59 |
+Census substring one-copy 0.016761s {'l-402': 26, 'l-405': 25, 'l-406': 23, 'l-409': 10, 'l-410': 10, 'l-411': 10, 'l-414': 11, 'l-416': 27, 'l-484': 3, 'l-485': 4, 'l-486': 1, 'l-487': 1, 'l-488': 0}; duplicate lesson headings [].
