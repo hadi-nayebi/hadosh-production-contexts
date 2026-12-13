@@ -186,9 +186,9 @@ def build(shot):
         if key in shot: sentence(shot[key], key)
     if K == 'p3_sums':
         for key, v0, ghost in (('s1', 0.80, True), ('s2', 0.40, False)):
-            ws = [w for w, _ in shot[key]['words']]; cur = S(0.56, v0 - 0.06, 12.0); start = cur
+            ws = [w for w, _ in shot[key]['words']]; cur = S(0.55, v0 - 0.06, 12.0); start = cur
             for i, w in enumerate(ws):
-                ang, L, dd = wdir(w); L *= 0.10 * 0.75   # same arrow per word, turned 90 deg so the chain runs left->right (identity kept)
+                ang, L, dd = wdir(w); L *= 0.10 * 0.55   # same arrow per word, turned 90 deg so the chain runs left->right (identity kept)
                 vec = V2(L * math.cos(ang) * 0.9, L * math.sin(ang) * 0.9, dd * 0.6); col = LILAC if w.startswith('bank') else PAL[i % len(PAL)]
                 arrow([cur, cur + vec], hexrgb(col), r=0.024, strength=3.0 if w.startswith('bank') else 1.8); cur = cur + vec
                 if w.startswith('bank'): pj(key + '_sumbank', cur - vec * 0.5)

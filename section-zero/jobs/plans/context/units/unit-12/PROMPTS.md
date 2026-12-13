@@ -31,3 +31,4 @@ No local space is shown in Unit 12 (13-arrow rule does not trigger). Families = 
 | P17 | B102.3 | the blank pulses; threads from every word lean in as arrows toward it → Unit 13 |
 
 ### v1 render revision (07:27 EST, before re-render): own look-check of the first renders — P3 tip-to-tail chains ran off the bottom of the frame (word arrows point down; chain now turned 90° so it runs left→right, every word keeps its own identical arrow, scale 0.75); P4 'glows as a whole' was not visible (added one gold tube underline beneath the river sentence; cash sentence stays dim). Re-render P3, P4.
+- P3 second revision (07:34 EST): cash chain total ran past the right edge; chain scale 0.75→0.55.

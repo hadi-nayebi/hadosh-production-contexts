@@ -30,6 +30,12 @@ for p in D['panels']:
     if not os.path.exists(s): print('missing', n); continue
     img = Image.open(s).convert('RGB').resize((W, HH), Image.LANCZOS); tags = []
     for t, u, v, sz in LAB.get(n, []): label(img, t, u, v, sz); tags.append(t)
+    pjf = os.path.join(H, 'render', 'p%02d.proj.json' % n)
+    if n == 6 and os.path.exists(pjf):   # sentence words at their projected 3D positions (unit-12 panels recipe)
+        pj = json.load(open(pjf)); SH = {x['panel']: x for x in json.load(open(os.path.join(H, 'shots_u14_v1.json')))['shots']}
+        for i, (w, _) in enumerate(SH[6]['s1']['words']):
+            k = 's1%d' % i
+            if k in pj: label(img, w, pj[k][0], 1 - pj[k][1] - 0.01, 52); tags.append(w)
     try:
         probe = img.copy(); Lt.place(probe, p['balloons'], KEEP.get(n, []), band=BAND.get(n, 0.30))
         bl, boxes = Lt.place(img, p['balloons'], KEEP.get(n, []), band=BAND.get(n, 0.30))

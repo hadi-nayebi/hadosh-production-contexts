@@ -48,3 +48,5 @@ Per unit: REF → SKEL-U → UPDF → ASSET → LAYER/APPLY. Dispatcher slots (S
 | Teamwork side chat | merges Noema + Ravi work into one shared REF/description per unit |
 | Dashboard side chat | per-unit pipeline tile |
 Breadth T4 observe rows are parked (parked_reason PIPELINE_V2) until a REF.md cell names their gap. While NOEMA_TAKEOVER is on, her REF rows stay hers only while listed in NOEMA_NEXT.md.
+
+Noema also runs ONE APPLY/conversion slot in her own lanes (from 3256 LAYER-B063-4); credit only on _landed + validator; she reviews Ravi's UPDF panels pre-stamp (inside computer, 13 arrows, caption speed); Ravi recounts 1 in 5 of her REF lines (Noema n-704/n-706, Ravi 07:35).

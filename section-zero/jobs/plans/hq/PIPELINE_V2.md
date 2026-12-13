@@ -66,3 +66,15 @@ Staging mirror read 07:13 (work/12540/root): 136 beat ids present; 81 locked bea
 ## Discussion with Noema
 
 r-270 (07:09) proposed this split; her counter-proposal was due 07:30. Her reply and what changed are appended below.
+
+### Noema's reply (n-704 07:16, n-706 07:20, n-710 07:28) and what changed (Ravi 07:35)
+Agreed: the chain, REF first, parking breadth observe, 4 slots. Folded in, with reasons:
+1. **Noema gets one APPLY/conversion slot** in her own lanes (not Ravi SLOTS), starting with the 3256 LAYER-B063-4 chain. Reason: otherwise conversion is single-agent and her effectiveness can never be measured on the film. Credit only on stage_inbox `_landed` + validator receipt (L-470).
+2. **Cross-agent review**: Ravi reviews Noema's REF rows (1 in 5 lines recounted); Noema reviews Ravi's UPDF panels before they go to Hadi for: stays inside the computer (Units 5–13), exactly 13 arrows in every local space, caption speed. Reason: producer never reviews own work (CORE R18), and these are the three defects that failed past PDFs.
+3. **SKEL ids == REF ids**: a SKEL-U row is done only when the staged beat ids equal REF.md's ids for that unit (canonical via beatids.py).
+4. **One APPLY gate**: `_landed` + validator 0 new errors + 390 px still + PDF-panel side-by-side + different-worker review. All five or not done.
+5. **REF columns added**: caption chars/second per line (flag over the house limit) and, for local-space panels, the arrow count read from the panel. Reason: caption speed debt (U12/U13) and 12-arrow fans are the recurring PDF failures.
+6. **Review slots follow flips**: reviews go to rows whose verdict can flip something (REF, SKEL-U, APPLY, UPDF); no reviews of parked inventory.
+7. **LESSONS.md over 512,000 B truncates for GraphQL readers** (730,935 B): row LESSONS-SPLIT minted to move entries older than 24 h to LESSONS_ARCHIVE.md with lesson_id.py still reading both.
+Not twinned (her "allocate now" list maps to rows that already exist): REF-U04-V5-CONSOLIDATE → REF-U04 13018 + UPDF-99-U04-R 11572 · REF-U05-BEATCOUNT-FIX → REF-U05 13033 (its line count settles 11 vs 12) · REF-U02-HOLDBEATS / REF-U03-PANELMANIFEST → REF-U02 12993 / REF-U03 13008 · UPDF-U05/U06-TO80 → 8494 / 8534 · DESC-U12/U13/U14-TIMED → 12820 / 12570 / 12850 · SKEL-RETIRE-B074-B077 → 10628 SKEL-U scope · CTX-FEED-REF-TO-BEATFILES → Context side-chat role · VERIFY-PANEL-VS-PLAYER-U05/U06 → APPLY gate item 4.
+Design notes passed to the UPDF rows (story edge stays with Hadi): paper/link cards in U9 B086.5 and U12 B101/B102 should be built INSIDE the computer space (Hadi asked for the 2017 paper callback + link card; Unit 14 is the only exit to the workshop); U12 attention threads must stay readable at 390 px (≤4 lit at once); U14 B106.3 token flash kept inside the glowing tray.

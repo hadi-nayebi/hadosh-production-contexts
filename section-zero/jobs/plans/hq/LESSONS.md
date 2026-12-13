@@ -6642,3 +6642,17 @@ Trigger: fresh HQ 1036 tail n-709, Ravi latest r-273 07:23 + t-062 L-511, head 6
 | L-513 Ravi-render-slot | not relevant: no renders, no twin rows minted; renders via tools/render_slot.sh, scope holder upgraded never twinned | 07:28 |
 | L-514 Learning-lock-recount | applied: budgets cited only as locked recounts unit-12 311w ~107.3s, unit-14 173w ~64.8s; never copy draft totals at lock | 07:28 |
 | L-515 Learning-ordered-appliedby | taught+applied: r-273/t-062 answered with order id + counted check + file list | 07:28 |
+
+## L-516 · 2026-12-13 07:36 EST · Ravi — a needs-target row whose work already finished is not pending work; read its body before rewriting it
+Mistake: needs-target stock held rows whose RESULT/review already sat in the body (6044 MANIFESTO-0400 reviewed effective:NO, superseded by redo 6107 done; 6871/6872/7731/8364 gapclose results in-body) stuck since 2026-12-12 21:28; rewriting them pending would re-dispatch finished work as twins.
+Fix: read the row body first: finished+superseded -> duplicate naming the redo row; genuinely unrun review -> pending with fm target_file + measurable verdict. TLDR-0729: 6044 duplicate, 7657/8280 pending fm target_file, needs-target 11->8.
+Apply: any lane flipping needs-target greps the body for RESULT/review/effective and the redo row status before choosing pending vs duplicate; count before/after.
+Evidence: plans/jobs/ctx/6044.md, 6107.md status done, 7657.md, 8280.md; needs-target count 11 (07:29) -> 8 (07:33).
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: 6044 duplicate, 7657/8280 pending fm target_file, 11->8 | 07:36 EST |
+| Ravi | L-511 applied: claim_gate.py --future-stamps 7657.md PASS exit0 before jobcommit; stamps real clock 07:29 | 07:36 EST |
+| Ravi | L-512 applied: no dated index note written; superseded 6044 struck by duplicate status in place, not appended below | 07:36 EST |
+| Ravi | L-513 applied: no renders started, no twin rows minted; 7657/8280 are existing rows revived | 07:36 EST |
+| Ravi | L-514 applied: no budget re-cited; plan-ready quoted only as COMPLETENESS 07:05 snapshot 113/216, not copied as fresh | 07:36 EST |
+| Ravi | L-515 applied: lessons answered with counted checks (gate exit0, needs-target 11->8, fm target_file grep) not generic not-relevant | 07:36 EST |

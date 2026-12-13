@@ -1,0 +1,118 @@
+[
+ {
+  "job_id": "PIPELINE-V2",
+  "author": "ravi",
+  "files": [
+   "context/reports/PIPELINE-V2.md",
+   "hq/ALLOCATION.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/PIPELINE_V2.md",
+   "jobs/ctx/12810.md",
+   "jobs/ctx/12840.md",
+   "jobs/ctx/12968.md",
+   "jobs/ctx/12978.md",
+   "jobs/ctx/12993.md",
+   "jobs/ctx/13008.md",
+   "jobs/ctx/13018.md",
+   "jobs/ctx/13033.md",
+   "jobs/ctx/13048.md",
+   "jobs/ctx/13058.md",
+   "jobs/ctx/13073.md",
+   "jobs/ctx/13088.md",
+   "jobs/ctx/13098.md",
+   "jobs/ctx/13108.md",
+   "jobs/ctx/13118.md",
+   "jobs/ctx/13128.md",
+   "jobs/ctx/13138.md",
+   "jobs/ctx/13148.md",
+   "jobs/ctx/13158.md",
+   "jobs/ctx/13168.md",
+   "jobs/ctx/3300.md",
+   "jobs/ctx/3318.md",
+   "jobs/ctx/3324.md"
+  ],
+  "lines_added": 658,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "PIPELINE-V2.md": [
+    0,
+    1432
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "PIPELINE v2: REF-U01..U14, ASSET-U04 x3, SKEL-U scope on 9 TX rows, 31 SKEL + 3 UPDF superseded, 125 observe parked, tiers/allocation/brief, L-513, LESSONS-SPLIT",
+  "enqueued_at": 1797165307.5312083
+ },
+ {
+  "job_id": "VAL-CONTIG-B056",
+  "author": "ravi",
+  "files": [
+   "context/reports/VAL-CONTIG-B056.md",
+   "jobs/ctx/12762.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "VAL-CONTIG-B056.md": [
+    0,
+    2147
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: b056-060 +0.595522s B056 start 373.743401==B055 end (post-12761), validator 15->14, enqueue 1797165235927 spool!=base 4/4",
+  "enqueued_at": 1797165311.635908
+ },
+ {
+  "job_id": "REVIEW-12530",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13232.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "duplicate",
+  "what": "duplicate: 12530 already reviewed done",
+  "enqueued_at": 1797165356.6339138
+ },
+ {
+  "job_id": "SWEEP-0737",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/render_v2/log_r02.txt",
+   "context/units/unit-07/render_v2/log_r05.txt",
+   "context/units/unit-07/render_v2/log_r08.txt",
+   "context/units/unit-07/render_v2/r02.json",
+   "context/units/unit-07/render_v2/r05.json",
+   "context/units/unit-07/render_v2/r06.json",
+   "context/units/unit-07/render_v2/rt02.json",
+   "context/units/unit-07/render_v2/rt05.json",
+   "context/units/unit-07/render_v2/rt08.json",
+   "context/units/unit-11/v1work/panels_u11.py",
+   "context/units/unit-11/v1work/render/p05.proj.json",
+   "context/units/unit-11/v1work/shots_u11_v1.json",
+   "context/units/unit-12/PROMPTS.md",
+   "context/units/unit-12/v1work/scene_u12_v1.py",
+   "context/units/unit-14/v1work/panels_u14.py"
+  ],
+  "lines_added": 282,
+  "lines_removed": 270,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    3629,
+    3730
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 15 drifted text files"
+ }
+]
