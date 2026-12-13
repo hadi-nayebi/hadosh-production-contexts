@@ -1,0 +1,193 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT67",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/14270.md",
+   "jobs/ctx/15369.md",
+   "jobs/ctx/15370.md",
+   "jobs/ctx/15371.md"
+  ],
+  "lines_added": 189,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "audit67 mint STD rows 15370/15371 gate_mint_owed xchk6/6",
+  "enqueued_at": 1797173581.0975184
+ },
+ {
+  "job_id": "TX-U07-LOCK",
+  "author": "ravi",
+  "files": [
+   "context/reports/TX-U07-LOCK.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TX-U07-LOCK.md": [
+    0,
+    1555
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row10628 done-unreviewed: Unit7 locked 13 beats enqueued 1797173614492 62 files spool!=base 58+4new validator 1pre-existing",
+  "enqueued_at": 1797173670.4911397
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-095500.json"
+  ],
+  "lines_added": 75,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch abcd1b8 ledger (1 jobs)",
+  "enqueued_at": 1797173700.708975
+ },
+ {
+  "job_id": "CTXREV-0943-1213",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/reports/CTXREV-0943-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/15411.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    25033,
+    25563
+   ],
+   "CTXREV-0943-1213.md": [
+    0,
+    829
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REF-U13 15068, gaps re-anchored 15021, reviews 15155, nonexistent-unit gate L-549",
+  "enqueued_at": 1797173714.0916452
+ },
+ {
+  "job_id": "GAPCLOSE-1213-A",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6902.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "superseded",
+  "what": "superseded row: cite fix (bare scope-dir prefix on review line 49 dropped) so citegate passes; status stays superseded",
+  "enqueued_at": 1797173730.4805248
+ },
+ {
+  "job_id": "LIVE-PROMO-PREP-V2",
+  "author": "ravi",
+  "files": [
+   "context/reports/LIVE-PROMO-PREP-V2.md",
+   "context/reports/live-promo-v2/asr_check_v2.py",
+   "context/reports/live-promo-v2/asr_results_v2.json",
+   "context/reports/live-promo-v2/beat_table.md",
+   "context/reports/live-promo-v2/beat_table.py",
+   "context/reports/live-promo-v2/build_v2.log.json",
+   "context/reports/live-promo-v2/build_v2.py",
+   "context/reports/live-promo-v2/ident_client.py",
+   "context/reports/live-promo-v2/ident_compare.py",
+   "context/reports/live-promo-v2/ident_rows.json",
+   "context/reports/live-promo-v2/music_write.out",
+   "context/reports/live-promo-v2/render_clip.sh",
+   "context/reports/live-promo-v2/result.json",
+   "context/reports/live-promo-v2/run_ident.sh",
+   "context/reports/live-promo-v2/run_v2.sh",
+   "context/reports/live-promo-v2/tools/render_services.sh",
+   "context/reports/live-promo-v2/tools/render_services.sh.vs-mirror-copy.diff",
+   "context/reports/live-promo-v2/tools/render_slot.sh",
+   "context/reports/live-promo-v2/tools/render_slot.sh.vs-mirror-copy.diff",
+   "context/reports/live-promo-v2/tools/review_serve.py",
+   "context/reports/live-promo-v2/tools/warm_png.py",
+   "context/reports/live-promo-v2/val_v2.txt",
+   "jobs/ctx/14270.md"
+  ],
+  "lines_added": 3089,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LIVE-PROMO-PREP-V2.md": [
+    0,
+    14727
+   ],
+   "beat_table.md": [
+    0,
+    2356
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "live candidate v2: live d93aa84 + rows 8954/10092/9221 only, tree 5376f3e9, 292.788 s, identity 115/120 exact (5 rounding), renderer fixed (review_serve.py, fast server, warm lane)",
+  "enqueued_at": 1797173737.8961804
+ },
+ {
+  "job_id": "SYNC-MERGE-0957",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1975.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0957",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/shots_u05_v4.json",
+   "context/units/unit-07/consolidation_v2.json",
+   "context/units/unit-07/fresh_check_v2_final.md",
+   "context/units/unit-07/fresh_check_v2d.md",
+   "context/units/unit-10/v2work/render/p21.proj.json",
+   "context/units/unit-12/unit-12.json",
+   "context/units/unit-12/v2work/render/p05.proj.json",
+   "context/units/unit-14/unit-14.json",
+   "hq/NOEMA_NEXT.md",
+   "knowledge/BREACHES.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 116,
+  "lines_removed": 103,
+  "beat_bytes": {
+   "fresh_check_v2_final.md": [
+    0,
+    8790
+   ],
+   "fresh_check_v2d.md": [
+    0,
+    8790
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]

@@ -20,8 +20,8 @@
    "id": "fresh_check",
    "label": "Panels vs frames/transcript: 0 content, 0 look issues",
    "weight": 14,
-   "done": 0.0,
-   "evidence": "pending v2 fresh check"
+   "done": 1.0,
+   "evidence": "v2 fresh checks by 4 different fresh workers on out/u07_v2.pdf: round 1 1 CONFIRMED/19 OFF (balloons 1-5 px from heads/labels; P1/P2/P4/P8 12 heads) -> balloons kept >=41 px dilation, cottage head turned 30 deg off the cabin, manor prop moved; round 2 11/9 (P1/P2 manor covered a head, P7 head behind head, P14 label/badge, P16-P20 speed head behind age) -> P7 camera from below, speed re-aimed, short badge fallback; round 3 18/2 (P8 head behind shaft, P20 ghost through 'home') -> P8 orbit camera by search, ghosts filtered off labels; round 4 fresh_check_v2d.md: 20 CONFIRMED / 0 OFF / 0 MISSING, min balloon clearance 7.1 px (P17), 13 heads in every local space, cottage = cabin 48 sq m / 75 yr"
   },
   {
    "id": "description",
@@ -73,25 +73,25 @@
    "evidence": "Hadi's last 1%"
   }
  ],
- "raw": 84.5,
- "total": 84.5,
- "gate": "80% gate: 20/20 panels have an actual visual (3 staging frames + 17 NEW VISUALS); units/visual_gate.py passed (fresh_check_v1.md latest verdicts)",
+ "raw": 79.25,
+ "total": 79.25,
+ "gate": "80% gate: units/visual_gate.py PASSED on fresh_check_v2d.md (20/20 NEW VISUAL panels CONFIRMED, no empty or duplicate panel); 3D rule (Hadi 03:47) met on all 20 per the fresh check, so no 79 cap; total is below 80 on its own (frames 0.6: no player frame; clock 0.5; Noema 0)",
  "cap79": false,
- "eta_final_est": "v2 after Hadi's visual stamp + row 10628 takes (est.)",
- "cover_note": "Transcript LOCKED 01:00 \u00b7 film frames only for B066/B068 \u00b7 17 NEW VISUAL panels where staging is black/void",
+ "eta_final_est": "to 99: staging 3D rebuild (LAYER-U07-3D) gives player frames + one clock once row 10628 takes land; Noema description; then Hadi 1% (est.)",
+ "cover_note": "Transcript LOCKED 01:00 · all 20 panels Blender 3D (13 bending arrows per local space) · fresh check 20/20 · not yet in film (LAYER-U07-3D) · audio owed (row 10628)",
  "left": [
   "Hadi: stamp the visual layer, above all the 17 NEW VISUAL panels (B067 pair glow, B068 third axis, B068.1 split/regroup, pull-back, material + purpose steps, families, 13 directions)",
-  "Film: rebuild B066\u2013B068 staging as the 3D homes space shown here (row LAYER-U07-3D) and apply DATA-U07-COTTAGE",
+  "Film: rebuild B066–B068 staging as the 3D homes space shown here (row LAYER-U07-3D) and apply DATA-U07-COTTAGE",
   "Audio: all 13 locked lines (row 10628 TX-U07-LOCK); then re-time every panel from the real takes (clock + description go to 1.0)",
   "Asset: stone-cottage ceramic (PROMPTS.md A0) is a proposal, not in assets/",
   "Film gaps (not PDF gaps): B067-B082 in the locked order are not built (black/void on staging); B068 third axis not built",
   "Noema: desc_noema_v1.json (independent description) for the cross-check",
   "Hadi's last 1%"
  ],
- "changes_title": "v1 \u2192 v2 (what changed)",
+ "changes_title": "v1 → v2 (what changed)",
  "changes": [
   "All 20 panels redrawn as real 3D (Blender Cycles) from seeded data, per Hadi 03:47: no 2D fans, no planes or haze, no axis lines; dark void, glowing arrows, soft origin halo",
-  "Homes local space (P1\u2013P8): the house bundle arrives from the far origin and bends at the local origin into 13 home directions; equation theta = 22\u00b0 + 46\u00b0\u00b7rank(floor area)/12, phi = 360\u00b0\u00b7rank(age)/13 (+ seeded jitter); after B068.1 phi = material sector \u00b1 age rank",
+  "Homes local space (P1–P8): the house bundle arrives from the far origin and bends at the local origin into 13 home directions; equation theta = 22° + 46°·rank(floor area)/12, phi = 360°·rank(age)/13 (+ seeded jitter); after B068.1 phi = material sector ± age rank",
   "Exactly 13 home arrowheads in every local-space panel (v1: P3 11, P4 12, P5 8, P7 12, P8 12); P8 camera orbits so wood / brick / stone separate",
   "Data: stone cottage = timber cabin values (48 sq m, 75 yr), matching locked B067 'same size, same age'; fix for intake + staging is row DATA-U07-COTTAGE",
   "P6 balloon no longer covers 'wood' (colour key top right); P4 doubled 'timber cabin' text gone; balloons placed against the new pictures with wider clearance (occupancy threshold 24, grow 21)",

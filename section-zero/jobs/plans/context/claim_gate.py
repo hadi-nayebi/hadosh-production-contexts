@@ -433,6 +433,31 @@ def gate_stale_claim(plans=None, scope_rows=None, now_str=None, max_age_min=90):
     return errs
 
 
+def gate_mint_owed(plans=None, scope_ids=None):
+    """Audit67 repeat decision debt: STD-B060-1/STD-B102-1 measured in beat
+    files 08:36/08:27 with 'mint owed', repeated n-736/n-760/n-763, no row
+    existed 09:48. Work with no shared row is invisible to counts/reviews.
+    Refuse a beat-file 'mint owed' job id with no ctx row carrying that id."""
+    import glob as _g
+    plans=plans or os.path.expanduser("~/workspace/section-zero/polish/plans")
+    have=set()
+    for jf in _g.glob(os.path.join(plans,"jobs/ctx/[0-9]*.md")):
+        m=re.search(r"^id:\s*(\S+)\s*$",open(jf,errors="ignore").read(2000),re.M)
+        if m: have.add(m.group(1))
+    errs=[]; seen=set()
+    for bf in sorted(_g.glob(os.path.join(plans,"context/B*.md"))):
+        for ln,line in enumerate(open(bf,errors="ignore"),1):
+            if not re.search(r"mint owed|mint for \S+ owed|mints owed",line): continue
+            _head=re.split(r"mint owed|mints owed",line)[0]
+            _ids=re.findall(r"\b(?:STD|LAYER|REF|SKEL|UPDF)-[A-Za-z0-9][A-Za-z0-9.\-]*",_head)+re.findall(r"mint for ((?:STD|LAYER|REF|SKEL|UPDF)-[A-Za-z0-9.\-]+) owed",line)
+            for jid in _ids:
+                if scope_ids is not None and jid not in scope_ids: continue
+                if jid in have or jid in seen: continue
+                seen.add(jid)
+                errs.append(f"mint-owed REFUSED: {jid} measured at {os.path.basename(bf)}:{ln} but no ctx row carries that id (mint it done/pending with claim_path, or strike the mint-owed line with cause)")
+    return errs
+
+
 if __name__=="__main__":
     # n-469 regression: gh7/5 + remint 6974-6978 over existing must FAIL
     e=gate(5,8,0,7,[6974,6975,6976,6977,6978],6978,set(range(6974,6979)),["6974 BUILD-SHARE-1322"],"prev body","this body")
@@ -447,6 +472,9 @@ if __name__=="__main__":
     print("id f-string:", "FAIL as required" if not id_ok('f"GAPCLOSE-B051-1400"') else "PASS BUG",
           "| id clean:", "PASS" if id_ok("GAPCLOSE-B051-1400") else "FAIL")
     import os
+    if len(sys.argv)>1 and sys.argv[1]=="--mint-owed":
+        _scope={x for tok in sys.argv[2:] for x in tok.split(",") if x.strip()} or None
+        ee=gate_mint_owed(scope_ids=_scope); print("mint-owed gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--stale-claim":
         _scope={int(x) for tok in sys.argv[2:] for x in tok.split(",") if x.strip()} or None
         ee=gate_stale_claim(scope_rows=_scope); print("stale-claim gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
@@ -582,4 +610,10 @@ if __name__=="__main__":
     _e=gate_stale_claim(_td2,now_str="2026-12-13 09:24")
     print("stale-claim planted ghost:", "FAIL as required" if len(_e)==1 and "11772" in _e[0] else f"FAIL {_e}", "| fresh+waiting-owner good: PASS" if len(_e)==1 else "")
     print("revived-pending planted stale:", "FAIL as required" if e28 else "PASS BUG", e28, "| claim_path+fresh good:", "PASS" if not e29 else f"FAIL {e29}")
-    sys.exit(0 if e30 and not e31 and e28 and not e29 and e26 and not e27 and e21 and e22 and e23 and _partial and e24 and not e25 and e19 and not e20 and e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)
+    with _tf.TemporaryDirectory() as _td3:
+        os.makedirs(_td3+"/jobs/ctx"); os.makedirs(_td3+"/context")
+        open(_td3+"/context/B060.md","w").write("STD-B060-1 measured, mint owed queue\nSTD-B079-4-1 measured, mint owed queue\n")
+        open(_td3+"/jobs/ctx/14751.md","w").write("---\nid: STD-B079-4-1\nstatus: done\n---\n")
+        e32=gate_mint_owed(_td3); e33=gate_mint_owed(_td3,scope_ids={"STD-B079-4-1"})
+    print("mint-owed planted:", "FAIL as required" if len(e32)==1 and "STD-B060-1" in e32[0] else f"FAIL {e32}", "| minted good:", "PASS" if not e33 else f"FAIL {e33}")
+    sys.exit(0 if len(e32)==1 and not e33 and e30 and not e31 and e28 and not e29 and e26 and not e27 and e21 and e22 and e23 and _partial and e24 and not e25 and e19 and not e20 and e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)

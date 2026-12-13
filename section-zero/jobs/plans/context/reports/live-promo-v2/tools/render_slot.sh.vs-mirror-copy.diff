@@ -1,0 +1,45 @@
+--- work/alt-wt/tools/render_slot.sh	2026-12-11 13:02:58.397839472 +0000
++++ tools/render_slot.sh	2026-12-13 13:43:51.160232589 +0000
+@@ -57,7 +57,17 @@
+ )
+ fi
+ 
+-if [ "$LANE" = fast ]; then
++# LIVE-PROMO-PREP-V2 (2026-12-13): warm-server renders get their own lane. A review.py job (not --cold) or a
++# warm_png / pngt client does its drawing inside the long-lived heavy warm review server (its own process, already
++# serialized there), so it does not need a heavy CPU slot. In the heavy queue it waited behind unchunked Blender holds
++# (08:32-08:44 EST: two Blender holds of 5-12 min each, review/identity tickets 413/414 queued 9+ min). Lane "warm":
++# lock plans/render.warm.lock, 1 slot, FIFO like the others, nice 5, no kill (OVER-HOLD logged past HOLD_MAX).
++if [ "$LANE" = heavy ] && [ -z "${RENDER_NO_WARM_LANE:-}" ]; then
++  case " $* " in *" --cold"*) ;; *review.py*|*warm_png.py*|*ident_client.py*) LANE=warm;; esac
++fi
++if [ "$LANE" = warm ]; then
++  LOCK=$P/render.warm.lock; NICE=5; N=1
++elif [ "$LANE" = fast ]; then
+   LOCK=$P/render.fast.lock; NICE=0
+   if [ -z "$frames" ]; then
+     echo "render_slot[fast]: frame count unknown — set RENDER_FRAMES=N (≤$FAST_MAX_FRAMES) or use the heavy lane" >&2; exit 64
+@@ -66,8 +76,11 @@
+     echo "render_slot[fast]: REFUSED $frames frames > $FAST_MAX_FRAMES — run it on the heavy lane (chunked)" >&2
+     echo "$(est) | fast | $$ | 0 | 0 | 64 | $frames | REFUSED $*" >> "$LOG"; exit 64
+   fi
++  # LIVE-PROMO-PREP-V2: fast-lane review/warm_png commands use the fast lane's OWN warm server, so they never queue
++  # behind heavy-lane renders on one page (that wait was counted in the 120 s cap and killed them).
++  export MUSE_REVIEW_PORTFILE=${MUSE_REVIEW_FAST_PORTFILE:-/tmp/muse-review-fast.json}
+   case " $* " in *review.py*)
+-    PF=${MUSE_REVIEW_PORTFILE:-/tmp/muse-review-server.json}
++    PF=$MUSE_REVIEW_PORTFILE
+     if ! { [ -f "$PF" ] && kill -0 "$(python3 -c "import json;print(json.load(open('$PF'))['pid'])" 2>/dev/null)" 2>/dev/null; }; then
+       echo "render_slot[fast]: warm review server not ready yet — this check renders cold (+~35 s); render_services.sh is starting it" >&2
+     fi;;
+@@ -75,6 +88,10 @@
+   N=1
+ else
+   LANE=heavy; LOCK=$P/render.lock; NICE=19; N=${RENDER_SLOTS:-}
++  # LIVE-PROMO-PREP-V2: a browser render (Chromium: review.py / capture2.py / warm_png.py) at nice 19 got ~1/66 of a CPU
++  # against the nice-0 PDF/panel/grep work on this 1.5-CPU cell: a cold Chromium never finished loading the scene in
++  # 18 min (07:3x EST). Browser renders in the heavy lane run at nice ${BROWSER_NICE:-5}; Blender stays at 19.
++  case " $* " in *review.py*|*capture2.py*|*capture.py*|*warm_png.py*) NICE=${BROWSER_NICE:-5};; esac
+   if [ -z "$N" ]; then   # P100: a 2nd heavy slot only while free memory > 1.5 GB (re-read on each call)
+     avail=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo); N=1; [ "${avail:-0}" -gt 1536 ] && N=2
+   fi

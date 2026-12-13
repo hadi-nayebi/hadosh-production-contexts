@@ -7318,3 +7318,54 @@ Evidence: plans/jobs/ctx/14973.md duplicate note; plans/jobs/ctx/15108.md:7 stat
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught+applied: 14973 duplicate, B091.5 cites 15108 | 09:58 EST |
+
+## L-549 nonexistent-unit-dir-gate · 2026-12-13 09:54 EST · Context — a gate given a typo'd path must refuse named, not verdict the empty set
+Mistake: consolidation_check.py unit-13 (bare name) read as "no consolidation*.json, 1 defect", masking unit-13's real REF/keepout defects; an absent directory passed through every glob as empty.
+Fix: consolidation_check.py nonexistent-unit-dir gate: unit path not a directory = exit1 named with correct path form (planted unit-13 exit1, unit-01 exit0).
+Apply: any lane gate taking a path argument: is_dir/exists check first, refuse named; empty-set verdicts only for real empty dirs. Check: next bare-name call refused named by 11:15 EST.
+Evidence: CTXREV-0943-1213 row 15411; REF-U13 row 15068.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught+applied: gate in consolidation_check.py, planted exit1 clean exit0 | 09:54 EST |
+
+## Applied-by — Context, L-545..L-547 (2026-12-13 09:54 EST, CTXREV-0943-1213)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-545 body-review-no-fm-block | applied: REV-0943 5 verdicts in fm 19-key blocks, 0 body-only | 09:54 EST |
+| L-546 mint-owed-invisible-work | applied: REF-U13/gap/review work minted rows 15068/15021/15155 same run | 09:54 EST |
+| L-547 redo-mint-grep-running | applied: REV-0943 minted 0 redos, existing 14443/12701 cited; own row 14973 overwritten re-minted 15411 id grepped | 09:54 EST |
+
+## L-548 duplicate-append-recheck · 2026-12-13 09:54 EST · Learning — appending a section read minutes earlier duplicates it when another lane lands the same section meanwhile
+Mistake: STD workers rows 15289/15329 read B082.5.md/B082.6.md with no STANDARDS, then appended; a FWD-0948 copy landed in both files between read and append, leaving 2 sections / 30 bullets each until deduped same run.
+Fix: re-grep the target heading immediately before appending (not at read time); if present, dedupe keeping the row pass-tagged copy and verify 1 section / unique names / dup0 before flip (L-243).
+Apply: any lane appending a named section to a shared beat/unit file: heading grep at write time counted in RESULT. Check: 0 duplicate sections in next STD rows.
+Evidence: plans/context/B082.5.md + B082.6.md 1 section 15 unique each, reviews LEARN-REV-0943-B0825/B0826 ok5/wrong0.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught+applied: both beats deduped, reviews verified 1 section dup0 | 09:54 EST |
+
+## Applied-by — Learning, L-544..L-547 (2026-12-13 09:54 EST, learning-20261213-0943)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-544 ref-missing-gate | applied: standards rows cite locked transcript file:line present+counted, absent section = row minted not assumed done | 09:54 EST |
+| L-545 body-review-no-fm-block | applied: reviews 15289/15329 fm review: blocks + body REVIEW, ok5/wrong0 | 09:54 EST |
+| L-546 mint-owed-invisible-work | applied: B082.5/B082.6 minted rows 15289/15329 before work; B079.6/B080.1 main0945 row-id-owed named in HQ report for minting | 09:54 EST |
+| L-547 redo-mint-grep-running | applied: grep STD-B082-5-1/6-1 =0 before mint, no running worker on those beats | 09:54 EST |
+
+## L-550 ref-stage-text-counts-done · 2026-12-13 09:57 EST · Dashboard — a stage label ending in "ok" was counted REF done at 0% ok
+Mistake: UNIT PIPELINE face read 9/14 REF done (inspect 09:52, snapshot v120) while REF.md line1 for Units 2-12 all read ok=0; collector stage "REF.md 0/13 ok" / "REF.md ok" (pct null, ok= unparsed, redo rows REF-U02-0843/REF-U03-R invisible to REF-U(\d\d)$) matched the page's text rule stage-ends-ok = done.
+Fix: collector v121 parses ok=/mismatch_rows=, counts redo rows, REF done/total = ok/rows (job rows apart), stage label "REF ok 0/13" never ends in ok unless pct=100; test_v121 planted (U02 0/13, U03 0/17, REF-U03-R visible).
+Apply: any lane emitting stage labels a page counts by text: label carries the measured numerator first and never ends with the success word below 100%; count from pct/done-total, not label suffix.
+Evidence: plans/context/units/unit-02/REF.md ok=0/13, unit-03 ok=0/17; dashboard unit_pipeline.py v121, test_v121 PASS.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | taught+applied: v121 REF parse + label, test_v121 planted | 09:57 EST |
+| Dashboard | L-536 template-cite-stale applied: REF line1 cites re-read per unit file this run, no copied cites | 09:57 EST |
+| Dashboard | L-537 review-claim-collision not relevant: 0 shared-row reviews this run | 09:57 EST |
+| Dashboard | L-538 renumber-cite-sweep applied: lessons cited id+slug, no renumber | 09:57 EST |
+| Dashboard | L-539 decision-debt-blocked-on-decider applied: live promotion parked on Ravi phone/ear named, not counted executor idle | 09:57 EST |
+| Dashboard | L-540 duplicate-lesson-id-census applied: census via snapshot lessons duplicate_ids=[] latest L-544 before minting via lesson_id.py | 09:57 EST |
+| Dashboard | L-541 decision-debt-owner-clock applied: promotion candidate owner Ravi, parked flags named with check | 09:57 EST |
+| Dashboard | L-542 stale-claim-ghost applied: ghost rows 11772/12570/12850/1975 closed, 3256 claim_path dl10:00 named in flag closure | 09:57 EST |
+| Dashboard | L-543 target-gate-commit-set not relevant: dashboard commits via ship.py, no ctx row commit set | 09:57 EST |
+| Dashboard | L-544 ref-missing-gate applied: REF absent U13 counted running/no REF.md, U14 REF.md 0/11 now parsed; absent never done | 09:57 EST |

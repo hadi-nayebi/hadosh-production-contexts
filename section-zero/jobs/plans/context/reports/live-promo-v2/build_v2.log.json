@@ -1,0 +1,103 @@
+[
+ {
+  "time_insert": {
+   "at": 83.412,
+   "delta": 6.0038,
+   "rc": 0,
+   "flags": [
+    {
+     "kind": "music-edit-spans-T",
+     "where": "music/edit0",
+     "detail": "insert 6.0038 s is not whole bars (3.529739 s): use --snap bars"
+    }
+   ],
+   "warnings": [],
+   "files_changed": [
+    "b016-020.json",
+    "b021-025.json",
+    "b026-030.json",
+    "b031-035.json",
+    "b036-040.json",
+    "section-zero-b001-035.final.json"
+   ],
+   "written": true
+  }
+ },
+ {
+  "take": "assets/voice/lines/placeholder-ravi/B015_anything-twice.wav",
+  "sha256": "a8d3b96ca1209275f0c88f8ecd7a8eb8080f8dea416b500885b30d809b8de1fa"
+ },
+ {
+  "time_insert": {
+   "at": 120.6158,
+   "delta": 2.27735,
+   "rc": 0,
+   "flags": [
+    {
+     "kind": "music-edit-spans-T",
+     "where": "music/edit0",
+     "detail": "insert 2.27735 s is not whole bars (3.529739 s): use --snap bars"
+    }
+   ],
+   "warnings": [],
+   "files_changed": [
+    "b016-020.json",
+    "b021-025.json",
+    "b026-030.json",
+    "b031-035.json",
+    "b036-040.json",
+    "section-zero-b001-035.final.json"
+   ],
+   "written": true
+  }
+ },
+ {
+  "take": "assets/voice/lines/placeholder-ravi/voice-19.wav",
+  "sha256": "efe38b664c2459b0ed44d6ada40c65e9aa9616152055acba997ce26f606d046f"
+ },
+ {
+  "b035_hold_point": 255.97115,
+  "b035_end": 258.91615,
+  "search_flags_left": []
+ },
+ {
+  "time_insert": {
+   "at": 255.97115,
+   "delta": 5.6,
+   "rc": 0,
+   "flags": [
+    {
+     "kind": "audio-spans-T",
+     "where": "audio/voice-035",
+     "detail": "246.099492-258.564492 would play through the insert (use --extend-audio for a bed)"
+    },
+    {
+     "kind": "music-edit-spans-T",
+     "where": "music/edit1",
+     "detail": "insert 5.6 s is not whole bars (3.529739 s): use --snap bars"
+    }
+   ],
+   "warnings": [],
+   "files_changed": [
+    "b031-035.json",
+    "b036-040.json",
+    "section-zero-b001-035.final.json"
+   ],
+   "written": true
+  }
+ },
+ {
+  "take": "assets/audio/voice/placeholder-ravi/B035_ravi.wav",
+  "sha256": "693e86e359dde32bdda5bb828e32a7367d61ca75c5eabf9d539e8ce10063a999"
+ },
+ {
+  "take": "assets/audio/voice/placeholder-ravi/B035.1_ravi.wav",
+  "sha256": "b11500fecf1a8dc9d36c7c5a8fb4d54a6d651088f32c70b277588d6160a4d06b"
+ },
+ {
+  "playUntil": [
+   278.907,
+   292.78815
+  ]
+ }
+]

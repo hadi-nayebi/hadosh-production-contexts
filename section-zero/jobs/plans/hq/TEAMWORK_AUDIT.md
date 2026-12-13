@@ -656,3 +656,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 39193->39283 B (enforced-by stale-claim fold). L-542 stale-claim-ghost taught, applied L-536..L-539, duplicate L-539 renumbered L-541 (decision was Ravi dl10:00 in CORE R28 — done early, slug cites intact), stamp L-542.
 - Fix check (audit65, due 09:30): REF claimed EFFECTIVE (3 local + 2 n-748), 14584 EFFECTIVE.
 - Check: --stale-claim PASS held + 1975/3256 flipped/executed + 14893 claimed by 10:00 EST; 14892 verdict.
+
+## Audit 67 — 2026-12-13 09:52 EST
+🔨 output: row 15369 TEAMWORK-AUDIT67 (STD-B060-1 row15370 + STD-B102-1 row15371 minted done yes; gate_mint_owed real 2 REFUSED->PASS self-test exit0; xchk 6/6; 14270 waiting named).
+- Handoffs closed: mint-or-fold since r-285 repeated n-736/n-760/n-763 (decision debt, repeat -> code gate L-546, BRIEF enforced-by line); dash-flag-0844-1 fresh xchk 6/6 agree 1975/3256/3267/3268/3289/13811 (14357 done audit66). Open: 3267 _landed + 14893 stills + 3256 bake-or-flip dl10:00, dash-flag-0844-2/4 Context past 09:30 check (REF-CHECK/ASSET/SKEL rows, trajectory stale), 14270 dl10:30.
+- Noema (Drive HQ fresh 1110, n-763): local done 5/30m 11/3h 54/today (unconfirmed), json_writes 1 credited 3289/3268, takeover on; r-289 09:43 not duplicated. Credit: STD measurements now counted rows 15370/15371, honest conversion-0 in n-760..763. Garbage: none new; conversion 0 this hour named in t-msg with dl10:00 proofs.
+- BRIEF 39283->39425 B (enforced-by mint-owed fold). L-546 taught, Teamwork applied L-543..L-545, stamp L-546.
+- Fix check (audit66, due 10:00): 1975 flipped done-unreviewed EFFECTIVE early; 3256/14893 not yet, dl stands.
+- Check: --mint-owed PASS held + 3267/14893/3256 proofs by 10:00 EST; 15369 verdict.
