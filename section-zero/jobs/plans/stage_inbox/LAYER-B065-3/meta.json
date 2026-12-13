@@ -1,0 +1,9 @@
+{
+ "job": "LAYER-B065-3",
+ "row": 3267,
+ "author": "noema",
+ "target": "system/scenes/section-zero/b061-065.json",
+ "base_blob": "9bd4a07a01b47fa0a39fd286b12c260791657517",
+ "base_commit": "673461b098dc3653562bc8c1636778cd6a98a15f",
+ "msg": "execute: B065 camera dolly 493.456584->498.056584 zoom1->3.2 tip-fixed(421.3,208.5) fan+void, label/halo inverse-zoom counter-tracks, 13 cluster opacity staggers removed (r-286/MANIFESTO-0900, main0915)"
+}

@@ -1,0 +1,5 @@
+# LAYER-B065-3 report — main0915 2026-12-13 09:19 EST
+Row 3267 EXECUTED stage_inbox plans/stage_inbox/LAYER-B065-3/ (b061-065.json + meta.json base_blob 9bd4a07a01b47fa0a39fd286b12c260791657517 sz-next 673461b098dc3653562bc8c1636778cd6a98a15f), answering r-286 dl10:00, sz-jobs head aca613f6.
+Clock rebase +51.148790 (voice-b065 493.456584, fan 493.206584-500.188897, pulse peak 499.793251 uniform). Dolly 493.456584->498.056584 hold 500.188897, fan+void x481.14/y333.3/scale3.2 tip-fixed (421.3,208.5); label counter x284.89/y127.09 scale0.3125; halo to tip x387.55/y174.75 scale0.3125; 13 cluster opacity staggers removed. Diff 34 paths/17 nodes, JSON valid, indent-1 formatting preserved.
+Workers: 6 workers: W1 bake-clock ok-rebased/wrong-stale442, W2 transform ok5/wrong0, W3 3268-still ok4/wrong1, W4 stills ok4/wrong1, W5 manifesto ok3/wrong2, W6 row-stale ok2/wrong3-as-found fixed same commit
+json_writes=1 (inbox, credit on _landed+validator no-new vs fresh baseline 68) gaps_closed=0 flipped=0 plan_ready=no. Owed: _landed receipt, 390px still 498.056584, different-worker review.

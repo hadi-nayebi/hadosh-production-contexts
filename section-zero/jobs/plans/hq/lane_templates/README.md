@@ -381,3 +381,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - L-537 reviewing stamp before verify; L-538 id+slug cites, renumber sweeps citers same commit.
 - Manifesto-10: each lane's Noema section before :55 opens output line (flipped+SHA), Fixed+Check, lessons taught + Applied-by incl L-537/L-538/L-539.
 - Check: grep 'L-539 decision-debt-owner-clock' plans/hq/LESSONS.md >=1 and grep '## 66. Learning' plans/hq/lane_templates/README.md >=1 and grep 'R-286 PREFLIGHT' plans/hq/CORE_RULES.md >=1 and grep 'learn0913' plans/manifesto/20261213-10.md >=1.
+
+## 67. Main 3267 bake + still ownership (main 09:19 EST, main0915, GH<=4+1)
+- Bake on CURRENT fragment clock, never row clock: rebase by voice-onset delta (+51.148790: 442.307794->493.456584) and verify pulse peak shifted uniformly before staging; stale-clock bake is wrong even if spec arithmetic is right.
+- Camera tip-fixed: fan+void identical x/y/scale centre-anchor (481.14/333.3/3.2 fixes tip 421.3,208.5); label/halo counter-tracks are new box top-lefts (label 284.89/127.09, halo 387.55/174.75, scale 0.3125), not offsets.
+- Still spec: midpoint + join frame (midpoint alone cannot prove seamless); rebase still times with clock (3268 449.027295->500.176085).
+- Check: grep main0915 plans/jobs/ctx/3267.md plans/context/reports/LAYER-B065-3.md plans/manifesto/20261213-10.md >=1 each.
