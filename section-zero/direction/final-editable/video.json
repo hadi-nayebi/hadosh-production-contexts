@@ -5,7 +5,7 @@
   720
  ],
  "fps": 30,
- "frameCount": 25827,
+ "frameCount": 36447,
  "assets": {
   "registered-crt": {
    "src": "assets/recovered/registered-crt.json",
@@ -57,8 +57,7 @@
    "archiveMember": "atlas/assets/atlas/models/kayak.png"
   },
   "workshop-score": {
-   "src": "assets/audio/workshop-underscore.mp3",
-   "archiveMember": "workshop-score.mp3 · continuous crossfaded score"
+   "src": "assets/audio/score/workshop-score.mp3"
   },
   "depth": {
    "src": "assets/optics/depth.svg"
@@ -108,58 +107,84 @@
  },
  "units": [
   {
-   "id": "one-number-workshop",
-   "src": "one-number-workshop.json"
+   "id": "unit-01",
+   "src": "unit-01.json",
+   "title": "The workshop"
   },
   {
-   "id": "two-coordinate-tray",
-   "src": "two-coordinate-tray.json"
+   "id": "unit-02",
+   "src": "unit-02.json",
+   "title": "One number"
   },
   {
-   "id": "third-axis-workshop",
-   "src": "third-axis-workshop.json"
+   "id": "unit-03",
+   "src": "unit-03.json",
+   "title": "Two dimensions"
   },
   {
-   "id": "inside-the-crt",
-   "src": "inside-the-crt.json"
+   "id": "unit-04",
+   "src": "unit-04.json",
+   "title": "Finding speed"
   },
   {
-   "id": "two-photographs",
-   "src": "two-photographs.json"
+   "id": "unit-05",
+   "src": "unit-05.json",
+   "title": "Inside the computer"
   },
   {
-   "id": "purpose-and-house",
-   "src": "purpose-and-house.json"
+   "id": "unit-06",
+   "src": "unit-06.json",
+   "title": "Three at a time"
   },
   {
-   "id": "thirteen-homes",
-   "src": "thirteen-homes.json"
+   "id": "unit-07",
+   "src": "unit-07.json",
+   "title": "Where is home?"
   },
   {
-   "id": "sphere-and-languages",
-   "src": "sphere-and-languages.json"
+   "id": "unit-08",
+   "src": "unit-08.json",
+   "title": "The concept sphere"
   },
   {
-   "id": "definition-and-highway",
-   "src": "definition-and-highway.json"
+   "id": "unit-09",
+   "src": "unit-09.json",
+   "title": "The text calculator"
   },
   {
-   "id": "one-crossing",
-   "src": "one-crossing.json"
+   "id": "unit-10",
+   "src": "unit-10.json",
+   "title": "What does “ness” mean?"
   },
   {
-   "id": "attention-and-prediction",
-   "src": "attention-and-prediction.json"
+   "id": "unit-11",
+   "src": "unit-11.json",
+   "title": "The direction of a prompt"
+  },
+  {
+   "id": "unit-12",
+   "src": "unit-12.json",
+   "title": "Attention"
+  },
+  {
+   "id": "unit-13",
+   "src": "unit-13.json",
+   "title": "Prediction"
+  },
+  {
+   "id": "unit-14",
+   "src": "unit-14.json",
+   "title": "Chapter One"
   }
  ],
- "revision": "Direction · Inside the computer",
+ "revision": "Direction · 14 units",
  "audio": {
   "sampleRate": 24000
  },
  "captions": {
   "default": false,
   "style": {
-   "bottom": "clamp(max(1.25vh, env(safe-area-inset-bottom)), 50vh - 28.125vw - 5px, max(14vh, 88px))",
+   "bottom": "clamp(max(78px, env(safe-area-inset-bottom) + 72px, 14.5vh), 50vh - 28.125vw - 146px, 32vh)",
    "left": "3.5%",
    "right": "3.5%",
    "font": "500 clamp(12px, min(1.69vw, 3vh), 30px)/1.2 system-ui",
@@ -188,5 +213,9 @@
    1.0002,
    0.016
   ]
+ },
+ "story": {
+  "source": "section-zero/jobs/plans/shared/TRANSCRIPT_LOCKED_ALL.md",
+  "revision": "8962da965c0fb640506d6711b596b1cae23b5b7b"
  }
 }
