@@ -49,11 +49,16 @@ s=json.load(open(ST)) if os.path.exists(ST) else {'workers':9,'baseline':None,'l
 s.pop('hold',None); s.pop('hold_real',None)
 if s['baseline'] is None: s['baseline']=speed
 try:
-    la=os.getloadavg()[0]/(os.cpu_count() or 1)
+    # FIX-1957 (Hadi 19:55 "are you making up your capacity stats"): the old line divided load by
+    # 4 CPUs and again by 4 (= load/16) and used whole-VM memory. This cell's real budget is the
+    # shared CPU quota (RAVI_CPUS, runtime cell_shared_cpus=1.5) and its shared memory (6 GiB).
+    cpus=float(os.environ.get('RAVI_CPUS','1.5'))
+    la=os.getloadavg()[1]/cpus           # 5-min load vs the real CPU quota
     mi={l.split(':')[0]:int(l.split()[1]) for l in open('/proc/meminfo')}
-    memused=1-mi['MemAvailable']/mi['MemTotal']
+    memlim=float(os.environ.get('RAVI_MEM_KB',str(6*1024*1024)))
+    memused=(mi['MemTotal']-mi['MemAvailable'])/memlim
 except Exception: la,memused=0,0
-cap=max(la/4.0,memused)   # machine utilisation vs its real limit (load 4x CPUs, all memory)
+cap=max(la,memused)   # utilisation vs the cell's real limits (CPU quota, shared memory)
 w=s['workers']; since=s.get('since_back',99)
 if unmeasured:
     act=f'hold - quality unmeasured ({rev1} reviews last hour, need 10)'
@@ -62,7 +67,7 @@ elif gh<1500 or to>=3:
     act=f'-2 (gh {gh}, timeouts {to})'
 elif cap>0.8:
     s['workers']=max(4,w-2);  # TLDR-1438 floor was 6, never shed load
-    act=f'-2 (machine at {round(cap*100)}% > 80%)'
+    act=f'-2 (machine at {round(cap*100)}% > 80%)' if w>4 else f'at floor 4 (machine {round(cap*100)}%, cpu {round(la*100)}%, mem {round(memused*100)}%; -2 blocked by floor)'
 elif s['last_speed'] and (speed<s['last_speed']*0.9 or (s['rate'] is not None and rate1 is not None and rate1<s['rate']-10)):
     s['ceiling']=w; s['workers']=max(4,w-2);  # TLDR-1438 floor was 6, never shed load
     s['since_back']=0; act=f'-2 (slowed {s["last_speed"]}->{speed}; ceiling {w})'

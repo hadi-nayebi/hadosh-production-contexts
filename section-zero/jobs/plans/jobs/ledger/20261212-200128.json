@@ -1,0 +1,83 @@
+[
+ {
+  "job_id": "SYNC-MERGE-2001",
+  "author": "ravi",
+  "files": [
+   "context/B049.md",
+   "context/B050.md",
+   "context/B051.md",
+   "context/B053.md",
+   "context/B057.md",
+   "context/B058.md",
+   "jobs/ctx/6012.md",
+   "jobs/ctx/6228.md",
+   "jobs/ctx/8057.md",
+   "jobs/ctx/8243.md",
+   "jobs/ctx/8685.md",
+   "jobs/ctx/8739.md",
+   "jobs/ctx/8773.md",
+   "jobs/ctx/8812.md",
+   "jobs/ctx/8814.md",
+   "jobs/ctx/8853.md",
+   "jobs/ctx/8890.md",
+   "jobs/ctx/8907.md",
+   "jobs/ctx/8989.md",
+   "jobs/ctx/9089.md",
+   "jobs/ctx/9129.md",
+   "jobs/ctx/9139.md",
+   "jobs/ctx/9166.md",
+   "jobs/ctx/9183.md",
+   "jobs/ctx/9200.md"
+  ],
+  "lines_added": 82,
+  "lines_removed": 60,
+  "beat_bytes": {
+   "B049.md": [
+    147240,
+    147416
+   ],
+   "B050.md": [
+    95088,
+    95221
+   ],
+   "B051.md": [
+    130190,
+    130350
+   ],
+   "B053.md": [
+    130837,
+    131105
+   ],
+   "B057.md": [
+    90590,
+    91066
+   ],
+   "B058.md": [
+    96468,
+    97075
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 25 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2001",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/STATS.csv",
+   "context/scale.py"
+  ],
+  "lines_added": 73,
+  "lines_removed": 43,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
