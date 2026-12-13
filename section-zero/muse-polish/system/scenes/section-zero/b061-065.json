@@ -1487,56 +1487,60 @@
       "why": "LAYER-B063-B065-1 house cluster resolve"
      },
      {
-      "layer": "b065-cluster-dot01",
-      "why": "LAYER-B063-B065-1 house cluster resolve"
+      "layer": "b065-cluster-shaft01",
+      "why": "LAYER-B065-2 house cluster shaft under average"
      },
      {
-      "layer": "b065-cluster-dot02",
-      "why": "LAYER-B063-B065-1 house cluster resolve"
+      "layer": "b065-cluster-shaft02",
+      "why": "LAYER-B065-2 house cluster shaft under average"
      },
      {
-      "layer": "b065-cluster-dot03",
-      "why": "LAYER-B063-B065-1 house cluster resolve"
+      "layer": "b065-cluster-shaft03",
+      "why": "LAYER-B065-2 house cluster shaft under average"
      },
      {
-      "layer": "b065-cluster-dot04",
-      "why": "LAYER-B063-B065-1 house cluster resolve"
+      "layer": "b065-cluster-shaft04",
+      "why": "LAYER-B065-2 house cluster shaft under average"
      },
      {
-      "layer": "b065-cluster-dot05",
-      "why": "LAYER-B063-B065-1 house cluster resolve"
+      "layer": "b065-cluster-shaft05",
+      "why": "LAYER-B065-2 house cluster shaft under average"
      },
      {
-      "layer": "b065-cluster-dot06",
-      "why": "LAYER-B063-B065-1 house cluster resolve"
+      "layer": "b065-cluster-shaft06",
+      "why": "LAYER-B065-2 house cluster shaft under average"
      },
      {
-      "layer": "b065-cluster-dot07",
-      "why": "LAYER-B063-B065-1 house cluster resolve"
+      "layer": "b065-cluster-shaft07",
+      "why": "LAYER-B065-2 house cluster shaft under average"
      },
      {
-      "layer": "b065-cluster-dot08",
-      "why": "LAYER-B063-B065-1 house cluster resolve"
+      "layer": "b065-cluster-shaft08",
+      "why": "LAYER-B065-2 house cluster shaft under average"
      },
      {
-      "layer": "b065-cluster-dot09",
-      "why": "LAYER-B063-B065-1 house cluster resolve"
+      "layer": "b065-cluster-shaft09",
+      "why": "LAYER-B065-2 house cluster shaft under average"
      },
      {
-      "layer": "b065-cluster-dot10",
-      "why": "LAYER-B063-B065-1 house cluster resolve"
+      "layer": "b065-cluster-shaft10",
+      "why": "LAYER-B065-2 house cluster shaft under average"
      },
      {
-      "layer": "b065-cluster-dot11",
-      "why": "LAYER-B063-B065-1 house cluster resolve"
+      "layer": "b065-cluster-shaft11",
+      "why": "LAYER-B065-2 house cluster shaft under average"
      },
      {
-      "layer": "b065-cluster-dot12",
-      "why": "LAYER-B063-B065-1 house cluster resolve"
+      "layer": "b065-cluster-shaft12",
+      "why": "LAYER-B065-2 house cluster shaft under average"
      },
      {
-      "layer": "b065-cluster-dot13",
-      "why": "LAYER-B063-B065-1 house cluster resolve"
+      "layer": "b065-cluster-shaft13",
+      "why": "LAYER-B065-2 house cluster shaft under average"
+     },
+     {
+      "layer": "b065-house-tipdot",
+      "why": "LAYER-B065-2 house-tip dot at mean tip"
      }
     ]
    },
@@ -9935,15 +9939,21 @@
      426.043311,
      433.025624
     ],
-    "why": "LAYER-B063-B065-1 (Noema, r-219): B065 house arrow resolves into a cluster. Carries exact B064 pose across seam (approach begins inside B064, no reset), bundle rays dim to 0.35 while their tips resolve as cluster dots in sequence and the solid house arrow + house label stay full: 'As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.' Walkthrough step 14 (grow house direction, reveal house, then house vector itself on zoom). Camera push is separate camera layer. No new binary assets: paths + existing computer-void/halo/labels.",
+    "why": "LAYER-B065-2 (row 3266) main assets placed: house cluster = 13 shafts origin->house-tip offsets under the gold house/average arrow + house label + origin halo/dot + house-tip dot; boat bundle held opacity 0 (B065 inherits only origin+house+label, no boat picture in cut). 'As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.' Camera push is the separate camera layer. No new binary assets: JSON paths + existing computer-void/halo/labels.",
     "data": {
-     "pose_src": "clone of b064-fan geometry (purpose_return scene, cut 421.5) carried across seam",
+     "pose_src": "clone of b064-fan geometry (purpose_return scene, cut 421.5) carried across seam; cluster shafts seeded offsets perpendicular to house mean",
      "assets_reused": [
       "computer-void",
       "computer-origin-halo",
-      "label-void-boatness",
-      "label-void-houseboat",
       "label-void-house"
+     ],
+     "main_assets": [
+      "b065-cluster-shaft01..13",
+      "b065-house-shaft/head (average)",
+      "b065-label-house",
+      "b065-house-tipdot",
+      "b065-halo",
+      "b065-origin"
      ]
     },
     "children": [
@@ -10895,17 +10905,12 @@
         "why": "houseboat label (asset void-houseboat.png from row 3248), lit for \"the HOUSEboat\" (film 423.42) and held to the bundle exit; cut dims it 426.0-427.0 right as it is spoken = defect not copied (GAPCLOSE-0843-A). No boat pictures on screen in B064 (B064.md CTX-ASSET-B064 ceramic row: not needed), so the name breaks no rule."
        }
       ],
-      "why": "boat bundle (13 rays, boatness mean + label, original step, houseboat label) exits together film 425.66-426.02: after speech ends (on. 425.58), before B064 ends 426.14, so B065 inherits only origin + house arrow + \"house\" label (B064.md HANDOFF OUT; GAPCLOSE-B064-1055 row 6826: the cut carries it off bottom-right by the camera push = separate camera row; this opacity is the asset side of that exit).",
+      "why": "boat bundle (13 rays, boatness mean + label, original step, houseboat label) exits together film 425.66-426.02: after speech ends (on. 425.58), before B064 ends 426.14, so B065 inherits only origin + house arrow + \"house\" label (B064.md HANDOFF OUT; GAPCLOSE-B064-1055 row 6826: the cut carries it off bottom-right by the camera push = separate camera row; this opacity is the asset side of that exit). LAYER-B065-2 (row 3266): bundle held at opacity 0 for all of B065 \u2014 no boat picture on screen in cut 428.0-434.567, B065 inherits only origin + house arrow + house label (plans/context/B065.md ASSETS boat bundle row); the earlier dim-to-0.35 track resurrected the bundle b064-bundle had already faded out at node 425.93.",
       "tracks": {
        "opacity": [
         [
-         426.640708,
-         1
-        ],
-        [
-         428.240708,
-         0.35,
-         "smooth"
+         426.043311,
+         0
         ]
        ]
       }
@@ -11338,6 +11343,552 @@
       }
      },
      {
+      "id": "b065-cluster",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "children": [
+       {
+        "id": "b065-cluster-shaft01",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 278.0 510.1 L 381.9 207.5",
+         "strokes": [
+          {
+           "color": "#b89a68",
+           "width": 9,
+           "cap": "butt"
+          },
+          {
+           "color": "#d8b986",
+           "width": 4.2,
+           "cap": "butt",
+           "dx": -2.17,
+           "dy": -1.03
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           427.260708,
+           0
+          ],
+          [
+           427.510708,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "LAYER-B065-2 cluster shaft 1/13: origin->house-tip offset -36px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+       },
+       {
+        "id": "b065-cluster-shaft02",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 278.0 510.1 L 394.2 195.6",
+         "strokes": [
+          {
+           "color": "#b89a68",
+           "width": 9,
+           "cap": "butt"
+          },
+          {
+           "color": "#d8b986",
+           "width": 4.2,
+           "cap": "butt",
+           "dx": -2.17,
+           "dy": -1.03
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           427.580708,
+           0
+          ],
+          [
+           427.830708,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "LAYER-B065-2 cluster shaft 2/13: origin->house-tip offset -30px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+       },
+       {
+        "id": "b065-cluster-shaft03",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 278.0 510.1 L 406.5 183.7",
+         "strokes": [
+          {
+           "color": "#b89a68",
+           "width": 9,
+           "cap": "butt"
+          },
+          {
+           "color": "#d8b986",
+           "width": 4.2,
+           "cap": "butt",
+           "dx": -2.17,
+           "dy": -1.03
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           427.900708,
+           0
+          ],
+          [
+           428.150708,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "LAYER-B065-2 cluster shaft 3/13: origin->house-tip offset -24px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+       },
+       {
+        "id": "b065-cluster-shaft04",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 278.0 510.1 L 401.6 208.0",
+         "strokes": [
+          {
+           "color": "#b89a68",
+           "width": 9,
+           "cap": "butt"
+          },
+          {
+           "color": "#d8b986",
+           "width": 4.2,
+           "cap": "butt",
+           "dx": -2.17,
+           "dy": -1.03
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           428.220708,
+           0
+          ],
+          [
+           428.470708,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "LAYER-B065-2 cluster shaft 4/13: origin->house-tip offset -18px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+       },
+       {
+        "id": "b065-cluster-shaft05",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 278.0 510.1 L 413.9 196.1",
+         "strokes": [
+          {
+           "color": "#b89a68",
+           "width": 9,
+           "cap": "butt"
+          },
+          {
+           "color": "#d8b986",
+           "width": 4.2,
+           "cap": "butt",
+           "dx": -2.17,
+           "dy": -1.03
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           428.540708,
+           0
+          ],
+          [
+           428.790708,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "LAYER-B065-2 cluster shaft 5/13: origin->house-tip offset -12px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+       },
+       {
+        "id": "b065-cluster-shaft06",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 278.0 510.1 L 409.0 220.4",
+         "strokes": [
+          {
+           "color": "#b89a68",
+           "width": 9,
+           "cap": "butt"
+          },
+          {
+           "color": "#d8b986",
+           "width": 4.2,
+           "cap": "butt",
+           "dx": -2.17,
+           "dy": -1.03
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           428.860708,
+           0
+          ],
+          [
+           429.110708,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "LAYER-B065-2 cluster shaft 6/13: origin->house-tip offset -6px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+       },
+       {
+        "id": "b065-cluster-shaft07",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 278.0 510.1 L 421.3 208.5",
+         "strokes": [
+          {
+           "color": "#b89a68",
+           "width": 9,
+           "cap": "butt"
+          },
+          {
+           "color": "#d8b986",
+           "width": 4.2,
+           "cap": "butt",
+           "dx": -2.17,
+           "dy": -1.03
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           429.180708,
+           0
+          ],
+          [
+           429.430708,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "LAYER-B065-2 cluster shaft 7/13: origin->house-tip offset +0px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+       },
+       {
+        "id": "b065-cluster-shaft08",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 278.0 510.1 L 433.6 196.6",
+         "strokes": [
+          {
+           "color": "#b89a68",
+           "width": 9,
+           "cap": "butt"
+          },
+          {
+           "color": "#d8b986",
+           "width": 4.2,
+           "cap": "butt",
+           "dx": -2.17,
+           "dy": -1.03
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           429.500708,
+           0
+          ],
+          [
+           429.750708,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "LAYER-B065-2 cluster shaft 8/13: origin->house-tip offset +6px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+       },
+       {
+        "id": "b065-cluster-shaft09",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 278.0 510.1 L 428.7 220.9",
+         "strokes": [
+          {
+           "color": "#b89a68",
+           "width": 9,
+           "cap": "butt"
+          },
+          {
+           "color": "#d8b986",
+           "width": 4.2,
+           "cap": "butt",
+           "dx": -2.17,
+           "dy": -1.03
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           429.820708,
+           0
+          ],
+          [
+           430.070708,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "LAYER-B065-2 cluster shaft 9/13: origin->house-tip offset +12px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+       },
+       {
+        "id": "b065-cluster-shaft10",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 278.0 510.1 L 441.0 209.0",
+         "strokes": [
+          {
+           "color": "#b89a68",
+           "width": 9,
+           "cap": "butt"
+          },
+          {
+           "color": "#d8b986",
+           "width": 4.2,
+           "cap": "butt",
+           "dx": -2.17,
+           "dy": -1.03
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           430.140708,
+           0
+          ],
+          [
+           430.390708,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "LAYER-B065-2 cluster shaft 10/13: origin->house-tip offset +18px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+       },
+       {
+        "id": "b065-cluster-shaft11",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 278.0 510.1 L 436.1 233.3",
+         "strokes": [
+          {
+           "color": "#b89a68",
+           "width": 9,
+           "cap": "butt"
+          },
+          {
+           "color": "#d8b986",
+           "width": 4.2,
+           "cap": "butt",
+           "dx": -2.17,
+           "dy": -1.03
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           430.460708,
+           0
+          ],
+          [
+           430.710708,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "LAYER-B065-2 cluster shaft 11/13: origin->house-tip offset +24px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+       },
+       {
+        "id": "b065-cluster-shaft12",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 278.0 510.1 L 448.4 221.4",
+         "strokes": [
+          {
+           "color": "#b89a68",
+           "width": 9,
+           "cap": "butt"
+          },
+          {
+           "color": "#d8b986",
+           "width": 4.2,
+           "cap": "butt",
+           "dx": -2.17,
+           "dy": -1.03
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           430.780708,
+           0
+          ],
+          [
+           431.030708,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "LAYER-B065-2 cluster shaft 12/13: origin->house-tip offset +30px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+       },
+       {
+        "id": "b065-cluster-shaft13",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 278.0 510.1 L 460.7 209.5",
+         "strokes": [
+          {
+           "color": "#b89a68",
+           "width": 9,
+           "cap": "butt"
+          },
+          {
+           "color": "#d8b986",
+           "width": 4.2,
+           "cap": "butt",
+           "dx": -2.17,
+           "dy": -1.03
+          }
+         ]
+        },
+        "tracks": {
+         "opacity": [
+          [
+           431.100708,
+           0
+          ],
+          [
+           431.350708,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "LAYER-B065-2 cluster shaft 13/13: origin->house-tip offset +36px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+       }
+      ],
+      "why": "LAYER-B065-2 (row 3266) main assets: 13 house cluster shafts origin->tips spread around the house tip, drawn UNDER the gold house/average arrow (mean drawn after shafts, purpose_return.py:191-193); replaces 13 white dots placed at boat-ray tips, which read as a boat cluster. Camera dolly that foreshortens the average is the separate camera layer."
+     },
+     {
       "id": "b065-house",
       "type": "group",
       "box": [
@@ -11436,6 +11987,42 @@
       "why": "house reveal film 420.713-420.963: the copy closes into the solid house-colour arrow and the \"house\" label enters at its tip, completing 0.32 s before spoken HOUSE 421.283 (B064.md ASSETS house arrow row; GAPCLOSE-B064-0740 row 6452 asset list; GAPCLOSE-0843-A timing). Single unsplit arrow to the end; the cut-early strand split is deferred to B065 \"draw closer\" (GAPCLOSE-B064-0940 row 6754)."
      },
      {
+      "id": "b065-house-tipdot",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 421.3 208.5 m -7.7 0 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0 Z",
+       "strokes": [
+        {
+         "color": "#8fa398",
+         "width": 1.5
+        }
+       ],
+       "fill": {
+        "color": "#b0beb6"
+       }
+      },
+      "tracks": {
+       "opacity": [
+        [
+         432.5,
+         0
+        ],
+        [
+         433.0,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "LAYER-B065-2 house-tip dot at the house mean tip, radius 3.4 code x2.27, RGB(176,190,182) (purpose_return.py:201 via plans/context/B065.md ASSETS house-tip dot row); fades in at beat end as camera arrival completes (visit>0.99 in code), camera itself is the separate camera layer."
+     },
+     {
       "id": "b065-origin",
       "type": "path",
       "box": [
@@ -11457,487 +12044,6 @@
        }
       },
       "why": "common origin dot (purpose_return.py:124 r 3.6 ink (171,189,177) BGR, drawn r 4.7 as b062-origin); on top, handed on to B065 (B064.md:181)."
-     },
-     {
-      "id": "b065-cluster",
-      "type": "group",
-      "box": [
-       0,
-       0,
-       1280,
-       720
-      ],
-      "children": [
-       {
-        "id": "b065-cluster-dot01",
-        "type": "path",
-        "box": [
-         0,
-         0,
-         1280,
-         720
-        ],
-        "path": {
-         "d": "M 863.1 469.8 m -6 0 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z",
-         "strokes": [
-          {
-           "color": "#f4f5eb",
-           "width": 1.5
-          }
-         ],
-         "fill": {
-          "color": "#fffff7"
-         }
-        },
-        "tracks": {
-         "opacity": [
-          [
-           427.260708,
-           0
-          ],
-          [
-           427.510708,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "cluster member tip resolving around house average"
-       },
-       {
-        "id": "b065-cluster-dot02",
-        "type": "path",
-        "box": [
-         0,
-         0,
-         1280,
-         720
-        ],
-        "path": {
-         "d": "M 865.1 481.3 m -6 0 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z",
-         "strokes": [
-          {
-           "color": "#f4f5eb",
-           "width": 1.5
-          }
-         ],
-         "fill": {
-          "color": "#fffff7"
-         }
-        },
-        "tracks": {
-         "opacity": [
-          [
-           427.580708,
-           0
-          ],
-          [
-           427.830708,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "cluster member tip resolving around house average"
-       },
-       {
-        "id": "b065-cluster-dot03",
-        "type": "path",
-        "box": [
-         0,
-         0,
-         1280,
-         720
-        ],
-        "path": {
-         "d": "M 970.0 501.8 m -6 0 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z",
-         "strokes": [
-          {
-           "color": "#f4f5eb",
-           "width": 1.5
-          }
-         ],
-         "fill": {
-          "color": "#fffff7"
-         }
-        },
-        "tracks": {
-         "opacity": [
-          [
-           427.900708,
-           0
-          ],
-          [
-           428.150708,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "cluster member tip resolving around house average"
-       },
-       {
-        "id": "b065-cluster-dot04",
-        "type": "path",
-        "box": [
-         0,
-         0,
-         1280,
-         720
-        ],
-        "path": {
-         "d": "M 860.0 463.2 m -6 0 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z",
-         "strokes": [
-          {
-           "color": "#f4f5eb",
-           "width": 1.5
-          }
-         ],
-         "fill": {
-          "color": "#fffff7"
-         }
-        },
-        "tracks": {
-         "opacity": [
-          [
-           428.220708,
-           0
-          ],
-          [
-           428.470708,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "cluster member tip resolving around house average"
-       },
-       {
-        "id": "b065-cluster-dot05",
-        "type": "path",
-        "box": [
-         0,
-         0,
-         1280,
-         720
-        ],
-        "path": {
-         "d": "M 975.9 506.8 m -6 0 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z",
-         "strokes": [
-          {
-           "color": "#f4f5eb",
-           "width": 1.5
-          }
-         ],
-         "fill": {
-          "color": "#fffff7"
-         }
-        },
-        "tracks": {
-         "opacity": [
-          [
-           428.540708,
-           0
-          ],
-          [
-           428.790708,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "cluster member tip resolving around house average"
-       },
-       {
-        "id": "b065-cluster-dot06",
-        "type": "path",
-        "box": [
-         0,
-         0,
-         1280,
-         720
-        ],
-        "path": {
-         "d": "M 860.6 411.0 m -6 0 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z",
-         "strokes": [
-          {
-           "color": "#f4f5eb",
-           "width": 1.5
-          }
-         ],
-         "fill": {
-          "color": "#fffff7"
-         }
-        },
-        "tracks": {
-         "opacity": [
-          [
-           428.860708,
-           0
-          ],
-          [
-           429.110708,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "cluster member tip resolving around house average"
-       },
-       {
-        "id": "b065-cluster-dot07",
-        "type": "path",
-        "box": [
-         0,
-         0,
-         1280,
-         720
-        ],
-        "path": {
-         "d": "M 982.1 512.6 m -6 0 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z",
-         "strokes": [
-          {
-           "color": "#f4f5eb",
-           "width": 1.5
-          }
-         ],
-         "fill": {
-          "color": "#fffff7"
-         }
-        },
-        "tracks": {
-         "opacity": [
-          [
-           429.180708,
-           0
-          ],
-          [
-           429.430708,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "cluster member tip resolving around house average"
-       },
-       {
-        "id": "b065-cluster-dot08",
-        "type": "path",
-        "box": [
-         0,
-         0,
-         1280,
-         720
-        ],
-        "path": {
-         "d": "M 862.6 402.3 m -6 0 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z",
-         "strokes": [
-          {
-           "color": "#f4f5eb",
-           "width": 1.5
-          }
-         ],
-         "fill": {
-          "color": "#fffff7"
-         }
-        },
-        "tracks": {
-         "opacity": [
-          [
-           429.500708,
-           0
-          ],
-          [
-           429.750708,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "cluster member tip resolving around house average"
-       },
-       {
-        "id": "b065-cluster-dot09",
-        "type": "path",
-        "box": [
-         0,
-         0,
-         1280,
-         720
-        ],
-        "path": {
-         "d": "M 862.0 489.5 m -6 0 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z",
-         "strokes": [
-          {
-           "color": "#f4f5eb",
-           "width": 1.5
-          }
-         ],
-         "fill": {
-          "color": "#fffff7"
-         }
-        },
-        "tracks": {
-         "opacity": [
-          [
-           429.820708,
-           0
-          ],
-          [
-           430.070708,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "cluster member tip resolving around house average"
-       },
-       {
-        "id": "b065-cluster-dot10",
-        "type": "path",
-        "box": [
-         0,
-         0,
-         1280,
-         720
-        ],
-        "path": {
-         "d": "M 940.8 389.8 m -6 0 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z",
-         "strokes": [
-          {
-           "color": "#f4f5eb",
-           "width": 1.5
-          }
-         ],
-         "fill": {
-          "color": "#fffff7"
-         }
-        },
-        "tracks": {
-         "opacity": [
-          [
-           430.140708,
-           0
-          ],
-          [
-           430.390708,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "cluster member tip resolving around house average"
-       },
-       {
-        "id": "b065-cluster-dot11",
-        "type": "path",
-        "box": [
-         0,
-         0,
-         1280,
-         720
-        ],
-        "path": {
-         "d": "M 987.3 500.6 m -6 0 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z",
-         "strokes": [
-          {
-           "color": "#f4f5eb",
-           "width": 1.5
-          }
-         ],
-         "fill": {
-          "color": "#fffff7"
-         }
-        },
-        "tracks": {
-         "opacity": [
-          [
-           430.460708,
-           0
-          ],
-          [
-           430.710708,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "cluster member tip resolving around house average"
-       },
-       {
-        "id": "b065-cluster-dot12",
-        "type": "path",
-        "box": [
-         0,
-         0,
-         1280,
-         720
-        ],
-        "path": {
-         "d": "M 854.5 398.7 m -6 0 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z",
-         "strokes": [
-          {
-           "color": "#f4f5eb",
-           "width": 1.5
-          }
-         ],
-         "fill": {
-          "color": "#fffff7"
-         }
-        },
-        "tracks": {
-         "opacity": [
-          [
-           430.780708,
-           0
-          ],
-          [
-           431.030708,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "cluster member tip resolving around house average"
-       },
-       {
-        "id": "b065-cluster-dot13",
-        "type": "path",
-        "box": [
-         0,
-         0,
-         1280,
-         720
-        ],
-        "path": {
-         "d": "M 945.8 396.3 m -6 0 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z",
-         "strokes": [
-          {
-           "color": "#f4f5eb",
-           "width": 1.5
-          }
-         ],
-         "fill": {
-          "color": "#fffff7"
-         }
-        },
-        "tracks": {
-         "opacity": [
-          [
-           431.100708,
-           0
-          ],
-          [
-           431.350708,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "cluster member tip resolving around house average"
-       }
-      ],
-      "why": "house cluster tips resolving; house arrow remains the average"
      }
     ]
    },
