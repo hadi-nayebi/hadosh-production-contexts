@@ -1,0 +1,33 @@
+[
+ {
+  "job_id": "SYNC-MERGE-0356",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5951.md",
+   "jobs/ctx/6136.md",
+   "jobs/ctx/6139.md",
+   "jobs/ctx/8954.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0356",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/out/boxes_v2.json"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
