@@ -1,7 +1,9 @@
 # VOICE_FAL — making Hadi's cloned voice well (read before ANY audio job)
 Knowledge doc · source study `plans/observe/OBS_fal-voice.md` (P038/J0050, 2026-12-11) · edit in place when a delivery teaches something new.
 
-## Rule 0 — fal only for FINAL (Hadi 01:17 EST, firm)
+> **FINAL RUN ONLY (Hadi 2026-12-13 17:32):** no clone takes for ANY line, locked or not, until Hadi calls the final run — transcripts can still change. Ravi TTS everywhere until then. m-muse-015 (Unit 5) cancelled as m-muse-016; row 21755 parked waiting_for FINAL-RUN. No HQ request to Codex for fal takes before the final run.
+## Rule 0
+ — fal only for FINAL (Hadi 01:17 EST, firm)
 - fal (Hadi's cloned voice, made by Codex) is spent **only on exact text Hadi has approved**.
 - Drafts, wording reviews, A/B tests, timing tests, placeholders = **Ravi's own TTS** (`/opt/hatch/bin/tts speak --output <f> --text "<line>"`), as plain audio or a basic captioned clip. Name placeholders exactly like the real take (`<beat>_voice.wav`) so the clone is a one-for-one asset swap.
 - Any clip shown to Hadi for an audio check = the real beat in motion from our player, continuous music, change in context, one version, captions/header, watched and listened to by Ravi first (AGENTS "EAR-CHECKS ARE THE REAL VIDEO").

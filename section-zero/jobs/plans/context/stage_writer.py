@@ -164,6 +164,8 @@ class Refused(SystemExit): pass
 
 
 def enqueue(job_id, root, msg, rels, author='ravi', bases=None, base_from=None):
+    # ORDER GATE (ORDER-GATE-1732, Hadi 17:31): no scene-JSON write until JSON-COMPARTMENTS is done (plans/context/order_gate.py).
+    import order_gate; order_gate.check(job_id, rels)
     # BEAT COMPARTMENTS (2026-12-13): a scene edit that stores film time must never land.
     _root_json = os.path.join(root, 'system/scenes/section-zero-b001-035.final.json')
     _vc = os.path.join(root, 'tools/validate_compartments.py')

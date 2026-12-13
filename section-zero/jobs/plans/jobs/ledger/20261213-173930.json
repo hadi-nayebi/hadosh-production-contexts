@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT82-1213",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/22870.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "audit82 expired pile dispositioned + citation gate + n-804/n-822 answered (LESSONS L-625 local, citegate pre-existing line3224 blocks)",
+  "enqueued_at": 1797200435.4992607
+ },
+ {
+  "job_id": "SYNC-MERGE-1738",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12073.md",
+   "jobs/ctx/12296.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1739",
+  "author": "ravi",
+  "files": [
+   "context/order_gate.py",
+   "context/stage_writer.py",
+   "context/units/unit-08/panels_v2/p01.json",
+   "context/units/unit-08/panels_v2/p02.json",
+   "context/units/unit-08/panels_v2/p03.json",
+   "knowledge/VOICE_FAL.md"
+  ],
+  "lines_added": 87,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
