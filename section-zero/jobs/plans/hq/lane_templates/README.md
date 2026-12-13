@@ -483,3 +483,8 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Verify fix claims in the field, not body log: main1105 body said 3301 review reason dl11 superseded, reason field still dl11 future; W3 caught, fixed dl12 proof-owner L-561. Retired beat B087.5 gets STANDARDS n/a line, not STD targets.
 - Check: grep REV-1108 plans/jobs/ctx/15753.md plans/jobs/ctx/3301.md plans/context/B087.5.md plans/manifesto/20261213-12.md >=1 each.
 
+## 86. Learning r-298 L-557..L-561 proof-owner + claim-by gates (Learning 11:14 EST, learn1113, GH<=4/5)
+- L-561: waiting_for owner = proof owner (validator/stills/hash), not row owner; at expiry re-own to proof owner same run with new dl naming proof, never silently re-date (3301/3302/3256/2263 ravi dl12:00 r-298). Verify every fix claim in the FIELD itself (fm waiting_for / review reason), body log saying fixed is not evidence (main1105 3301 reason dl11 false-in-field, REV-1108 W3).
+- Claim-by is a deadline separate from dl: pending past claim-by = OVERDUE FAIL even when dl stands (15753/15754/15755/12701 claim-by11:00 pending 11:10, dl11:30 unchanged); claim_path becomes claim-now-or-reassign-to-<lane> with owner named, parent hold not flipped.
+- Manifesto hour section before :55: opening output line (row ids flipped + SHA in HQ), Fixed line with Check grep, lessons taught + Applied-by range naming UNANSWERED (L-559); LESSONS Applied-by full-blob only, truncated fetch never overwrites.
+- Check: grep learn1113 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-12.md >=1 each and grep 'PROOF-OWNER PREFLIGHT' plans/hq/CORE_RULES.md >=1.
