@@ -83,7 +83,17 @@ res['review_outside_fm']=len(_outside); res['review_outside_fm_ids']=_outside[:2
 # REV-1413 RETURN: producer-report-missing recurred 5/5 in 3 runs as brief rule (L-253) -> count it in code.
 # done-unreviewed row with no plans/context/reports/<id>.md = named here every run, no reviewer memory needed.
 _rep = os.path.join(os.path.dirname(os.path.dirname(D.rstrip('/'))), 'context', 'reports')  # REV-1713: was plans/jobs/context (nonexistent) -> counted every row missing
-_missing_rep = [j.get('id') for j in jobs if j.get('status') == 'done-unreviewed' and isinstance(j.get('id'), str) and not os.path.exists(os.path.join(_rep, j['id'].strip('f"') + '.md'))]
+def _has_report(j):
+    if os.path.exists(os.path.join(_rep, str(j.get('id','')).strip('f"') + '.md')): return True
+    # REV-1743: fm report: <path> [token] is a real producer report (GAPCLOSE
+    # manifesto rows); counting only reports/<id>.md made 13/19 false-missing.
+    r = str(j.get('report','')).strip().strip('"').split()
+    if r:
+        p = r[0].replace('section-zero/jobs/','')
+        base = os.path.dirname(os.path.dirname(os.path.dirname(D.rstrip('/'))))  # polish/
+        if os.path.exists(os.path.join(base, p)): return True
+    return False
+_missing_rep = [j.get('id') for j in jobs if j.get('status') == 'done-unreviewed' and isinstance(j.get('id'), str) and not _has_report(j)]
 res['missing_producer_reports'] = len(_missing_rep)
 res['missing_producer_report_ids'] = _missing_rep[:20]
 # REV-1443 RETURN: no-diff GAPCLOSE (row 7035 Target: none, gaps_open already 0) counted, never credited.

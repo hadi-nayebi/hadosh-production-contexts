@@ -1,0 +1,101 @@
+[
+ {
+  "job_id": "CONVERGE-1735-1213",
+  "author": "ravi",
+  "files": [
+   "context/B002.md",
+   "context/B003.md",
+   "context/B049.md",
+   "jobs/ctx/23190.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B002.md": [
+    47395,
+    47784
+   ],
+   "B003.md": [
+    47251,
+    47668
+   ],
+   "B049.md": [
+    207708,
+    208957
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge B049 class32/29 B002 pace B003 count-pulse governing rows",
+  "enqueued_at": 1797201540.41673
+ },
+ {
+  "job_id": "CLONE-HOLD-1732",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/23230.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Hadi 17:32: no clone voice until final run; FINAL-RUN gate row; 21755+8988 parked; VOICE_FAL rule; ALLOCATION note",
+  "enqueued_at": 1797201579.4090652
+ },
+ {
+  "job_id": "GAPCLOSE-MAIN1555-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-MAIN1555-1213.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "context",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797202494.4109917
+ },
+ {
+  "job_id": "SYNC-MERGE-1757",
+  "author": "ravi",
+  "files": [
+   "context/B005.md",
+   "jobs/ctx/22783.md",
+   "jobs/ctx/22910.md",
+   "jobs/ctx/22950.md",
+   "jobs/ctx/3290.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B005.md": [
+    37652,
+    37665
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1757",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py",
+   "context/units/unit-13/panels_v1/MANIFEST.json"
+  ],
+  "lines_added": 217,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
