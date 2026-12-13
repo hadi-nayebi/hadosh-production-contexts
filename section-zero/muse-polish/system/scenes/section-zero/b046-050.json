@@ -210,6 +210,9 @@
      323.319343,
      329.916718
     ],
+    "camera_turn": {
+     "turn": {"keys": [{"t": 323.575, "k": 0}, {"t": 326.020, "k": 1}], "yaw_to": "world.right", "tilt_deg": 85, "ease": "smoothstep", "pivot": "junction", "why": "ATOM-B050-1: render.py:91-101,174-177; shot_clock pose 10.0->13.2 = beat+0.256->+2.701 s, node clock (plan keys 320.956->323.401 shifted +2.619 with B050 node window; B035.1 insert +5.6 film leaves node clock unchanged); one eased bundle turn, no dolly, junction fixed; parked under camera_turn.turn because player node camera is a named-camera string and an object throws unknown camera (measured render fail 2026-12-13), generic arrow-bundle layer to read camera_turn"}
+    },
     "why": "ATOM-B050-2: computer void under B050 (render.py:17-19; cut@317.3-320.3 arrows on dark void, B050.md visual.cut_sequence); node clock = film - 2.133333, same window as skel-cap-b050; ARC-5"
    },
    {
