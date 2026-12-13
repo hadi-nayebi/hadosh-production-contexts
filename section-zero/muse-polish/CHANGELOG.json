@@ -4,17 +4,17 @@
  "show": 5,
  "entries": [
   {
-   "version": "v96",
-   "date": "Sun, Dec 13, 3:00 PM EST",
-   "title": "🎧 Audio layer: Units 4 to 12 play to the end of attention",
+   "version": "v97",
+   "date": "Sun, Dec 13, 3:05 PM EST",
+   "title": "🎧 Audio layer complete: Units 13 and 14, whole film plays end to end",
    "bullets": [
-    "The film now runs past B039 as audio: Units 4 (B040–B048) to 12 (attention), every beat its own take of the locked wording",
-    "Pauses between beats are values in each unit's JSON compartment; one music bed runs under the whole film",
-    "No picture yet after B039: plain dark screen, podcast style, until each unit's visual layers arrive",
-    "All new lines in Ravi's voice until Hadi's clone takes arrive"
+    "Unit 13 (prediction) and Unit 14 (the answer + invitation) added as audio compartments; the live link now plays the whole video, B001 to the last line",
+    "Takes are the same Ravi takes staged by TX-U13-LOCK / TX-U14-LOCK; pauses are values in each unit JSON",
+    "No picture yet after B039: plain dark screen until visual layers arrive unit by unit",
+    "All lines after B039 in Ravi's voice until Hadi's clone takes arrive"
    ],
-   "beats": "B040–B102.3",
-   "timecode": "4:52–17:33",
+   "beats": "B103–B107.4",
+   "timecode": "17:33–20:15",
    "tag": "LIVE CHANGE",
    "commit": "see git log"
   },

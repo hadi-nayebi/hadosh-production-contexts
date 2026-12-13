@@ -1,0 +1,546 @@
+{
+ "_readme": [
+  "unit-14 AUDIO LAYER compartment (Hadi 2026-12-13 14:04 EST): Unit 14: the answer, birth of transformers, Chapter One.",
+  "Every beat = its own audio take + values for the pauses around it (layout.beats: lead_s before the voice, tail_s after it, silent_s for a beat with no narration; layout.pause_after_s after the unit). Times in beats/audio_runs/units are GENERATED from those values by tools/audio_layout.py --write (then tools/music_fill.py --write). Change spacing by editing a value, never a time.",
+  "No picture yet: beats carry no layers and no background image (the film background colour shows), so this unit plays as a podcast-style explainer. Visual layers are later atomic jobs from the approved unit PDF, one element at a time.",
+  "Takes: Ravi TTS placeholders of the LOCKED wording (pace 4.8-5.4 syl/s speech-only, never time-stretched, never clone); one-for-one swap when Hadi clone takes exist."
+ ],
+ "units": [
+  {
+   "id": "unit-14",
+   "name": "Unit 14: the answer, birth of transformers, Chapter One",
+   "purpose": "locked transcript unit-14, audio layer",
+   "beats": [
+    "B106",
+    "B107.4"
+   ],
+   "start": 1157.995567,
+   "end": 1214.90588,
+   "theme_rules": {
+    "look": "no picture yet (audio layer)"
+   },
+   "scope": "audio layer first; visuals from the approved unit PDF",
+   "source": "plans/context/units/unit-14/TRANSCRIPT_LOCKED.md"
+  }
+ ],
+ "layout": {
+  "run": "audio-unit-14",
+  "pause_after_s": 0.0,
+  "beats": [
+   {
+    "id": "B106",
+    "clip": "voice-b106",
+    "take": "ravi-b106",
+    "take_s": 6.104521,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B106.1",
+    "clip": "voice-b106.1",
+    "take": "ravi-b106.1",
+    "take_s": 3.371708,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B106.2",
+    "clip": "voice-b106.2",
+    "take": "ravi-b106.2",
+    "take_s": 3.815542,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B106.3",
+    "clip": "voice-b106.3",
+    "take": "ravi-b106.3",
+    "take_s": 7.055417,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B106.4",
+    "clip": "voice-b106.4",
+    "take": "ravi-b106.4",
+    "take_s": 7.753125,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B106.5",
+    "clip": "voice-b106.5",
+    "take": "ravi-b106.5",
+    "take_s": 2.558208,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B107",
+    "clip": "voice-b107",
+    "take": "ravi-b107",
+    "take_s": 4.640083,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B107.1",
+    "clip": "voice-b107.1",
+    "take": "ravi-b107.1",
+    "take_s": 7.55175,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B107.2",
+    "clip": "voice-b107.2",
+    "take": "ravi-b107.2",
+    "take_s": 2.16025,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B107.3",
+    "clip": "voice-b107.3",
+    "take": "ravi-b107.3",
+    "take_s": 4.134167,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B107.4",
+    "clip": "voice-b107.4",
+    "take": "ravi-b107.4",
+    "take_s": 2.815542,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "B106",
+   "unit": "unit-14",
+   "start": 1157.995567,
+   "end": 1164.550088,
+   "written": {
+    "narration": "We started with one question. How does a language model turn words into numbers without losing their meaning?"
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-14/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B106 from the approved unit-14 PDF"
+   }
+  },
+  {
+   "id": "B106.1",
+   "unit": "unit-14",
+   "start": 1164.550088,
+   "end": 1168.371796,
+   "written": {
+    "narration": "One number could name a word, but it couldn't hold what the word means."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-14/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B106.1 from the approved unit-14 PDF"
+   }
+  },
+  {
+   "id": "B106.2",
+   "unit": "unit-14",
+   "start": 1168.371796,
+   "end": 1172.637338,
+   "written": {
+    "narration": "A direction could. Two words can point alike in more than one way."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-14/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B106.2 from the approved unit-14 PDF"
+   }
+  },
+  {
+   "id": "B106.3",
+   "unit": "unit-14",
+   "start": 1172.637338,
+   "end": 1180.142755,
+   "written": {
+    "narration": "And every number we added gave directions more ways to differ, until they could tell apart almost anything we say."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-14/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B106.3 from the approved unit-14 PDF"
+   }
+  },
+  {
+   "id": "B106.4",
+   "unit": "unit-14",
+   "start": 1180.142755,
+   "end": 1188.34588,
+   "written": {
+    "narration": "So a language model doesn't give a word one number. It gives it a direction, and lets the words before it adjust that direction."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-14/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B106.4 from the approved unit-14 PDF"
+   }
+  },
+  {
+   "id": "B106.5",
+   "unit": "unit-14",
+   "start": 1188.34588,
+   "end": 1191.354088,
+   "written": {
+    "narration": "That's how meaning survives the trip into numbers."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-14/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B106.5 from the approved unit-14 PDF"
+   }
+  },
+  {
+   "id": "B107",
+   "unit": "unit-14",
+   "start": 1191.354088,
+   "end": 1196.444171,
+   "written": {
+    "narration": "That design was the birth of transformers, the language models behind today's chatbots."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-14/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B107 from the approved unit-14 PDF"
+   }
+  },
+  {
+   "id": "B107.1",
+   "unit": "unit-14",
+   "start": 1196.444171,
+   "end": 1204.445921,
+   "written": {
+    "narration": "In the next episodes, we'll follow that one paper all the way to ChatGPT, and see how language models grew so far, so fast, in less than ten years."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-14/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B107.1 from the approved unit-14 PDF"
+   }
+  },
+  {
+   "id": "B107.2",
+   "unit": "unit-14",
+   "start": 1204.445921,
+   "end": 1207.056171,
+   "written": {
+    "narration": "What changed along the way, and what stayed the same."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-14/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B107.2 from the approved unit-14 PDF"
+   }
+  },
+  {
+   "id": "B107.3",
+   "unit": "unit-14",
+   "start": 1207.056171,
+   "end": 1211.640338,
+   "written": {
+    "narration": "That journey starts in Chapter One. Subscribe and follow along, so you don't miss it."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-14/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B107.3 from the approved unit-14 PDF"
+   }
+  },
+  {
+   "id": "B107.4",
+   "unit": "unit-14",
+   "start": 1211.640338,
+   "end": 1214.90588,
+   "written": {
+    "narration": "And the picture you developed here comes with us."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-14/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B107.4 from the approved unit-14 PDF"
+   }
+  }
+ ],
+ "assets": {
+  "ravi-b106": {
+   "src": "assets/audio/voice/placeholder-ravi/B106_ravi.wav",
+   "sha256": "c4d2b7e653f3969dfdd91aae54c42c26b73cb2557ca9354546fdda2c0a34cd03",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B106: \"We started with one question. How does a language model turn words into numbers without losing their meaning?\" 6.104521 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 115), not time-stretched, pace 5.197 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists."
+  },
+  "ravi-b106.1": {
+   "src": "assets/audio/voice/placeholder-ravi/B106.1_ravi.wav",
+   "sha256": "0ec11d65294b1549f9c644e7353ca209d4164534f31e7a02139d1c2ecdb62b26",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B106.1: \"One number could name a word, but it couldn't hold what the word means.\" 3.371708 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 140), not time-stretched, pace 5.359 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists."
+  },
+  "ravi-b106.2": {
+   "src": "assets/audio/voice/placeholder-ravi/B106.2_ravi.wav",
+   "sha256": "c87f48cd4c6f269407bd463a65da44c8e3d68da6baf6a80f963c63b24bd3ac1c",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B106.2: \"A direction could. Two words can point alike in more than one way.\" 3.815542 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 108), not time-stretched, pace 4.877 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists."
+  },
+  "ravi-b106.3": {
+   "src": "assets/audio/voice/placeholder-ravi/B106.3_ravi.wav",
+   "sha256": "9ea2cc7bcf314c19a99c7e39da7a56df77492107407514bf7cf0ebaa815f94d1",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B106.3: \"And every number we added gave directions more ways to differ, until they could tell apart almost anything we say.\" 7.055417 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 94), not time-stretched, pace 5.352 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists."
+  },
+  "ravi-b106.4": {
+   "src": "assets/audio/voice/placeholder-ravi/B106.4_ravi.wav",
+   "sha256": "b11af7311153ca63342e185d63117a02e16236be71b3120732445150e19734c8",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B106.4: \"So a language model doesn't give a word one number. It gives it a direction, and lets the words before it adjust that direction.\" 7.753125 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 102), not time-stretched, pace 5.331 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists."
+  },
+  "ravi-b106.5": {
+   "src": "assets/audio/voice/placeholder-ravi/B106.5_ravi.wav",
+   "sha256": "75c2fe5dca88164faace61d881d74d87edcafac1493d5153acd04523e03b982e",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B106.5: \"That's how meaning survives the trip into numbers.\" 2.558208 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 112), not time-stretched, pace 4.972 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists."
+  },
+  "ravi-b107": {
+   "src": "assets/audio/voice/placeholder-ravi/B107_ravi.wav",
+   "sha256": "3201b5d6e0df00a8c3b94aa74bd2e8546a0fdbd78e1375f825f470befe0b795d",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B107: \"That design was the birth of transformers, the language models behind today's chatbots.\" 4.640083 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 115), not time-stretched, pace 5.369 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists."
+  },
+  "ravi-b107.1": {
+   "src": "assets/audio/voice/placeholder-ravi/B107.1_ravi.wav",
+   "sha256": "4f5e328d5b71c5fc11b1a8075dc40e1e3ea47cd472d7d1bccf34c2d873d6f314",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B107.1: \"In the next episodes, we'll follow that one paper all the way to ChatGPT, and see how language models grew so far, so fast, in less than ten years.\" 7.55175 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 128), not time-stretched, pace 5.334 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists."
+  },
+  "ravi-b107.2": {
+   "src": "assets/audio/voice/placeholder-ravi/B107.2_ravi.wav",
+   "sha256": "5aa95de74f8678b8603a94e42fc20aed8849f60043de6127b89d5564391ecd47",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B107.2: \"What changed along the way, and what stayed the same.\" 2.16025 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 135), not time-stretched, pace 5.092 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists."
+  },
+  "ravi-b107.3": {
+   "src": "assets/audio/voice/placeholder-ravi/B107.3_ravi.wav",
+   "sha256": "9a7dd7877b4b45a155efe53d8ab521a37709e6ed4b49994c9d9989195d45ed96",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B107.3: \"That journey starts in Chapter One. Subscribe and follow along, so you don't miss it.\" 4.134167 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 118), not time-stretched, pace 5.341 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists."
+  },
+  "ravi-b107.4": {
+   "src": "assets/audio/voice/placeholder-ravi/B107.4_ravi.wav",
+   "sha256": "8c82baa46233b98be818f00123331232c97ecf61467e4fc6b90937528a365b74",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B107.4: \"And the picture you developed here comes with us.\" 2.815542 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 102), not time-stretched, pace 4.976 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists."
+  }
+ },
+ "audio_runs": {
+  "audio-unit-14": [
+   {
+    "id": "voice-b106",
+    "asset": "ravi-b106",
+    "time": [
+     1158.245567,
+     1164.350088
+    ],
+    "gain": 0.891,
+    "why": "B106 line, Ravi placeholder (audio layer): locked unit-14 wording (plans/context/units/unit-14/TRANSCRIPT_LOCKED.md), pace 5.197 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b106",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b106.1",
+    "asset": "ravi-b106.1",
+    "time": [
+     1164.800088,
+     1168.171796
+    ],
+    "gain": 0.891,
+    "why": "B106.1 line, Ravi placeholder (audio layer): locked unit-14 wording (plans/context/units/unit-14/TRANSCRIPT_LOCKED.md), pace 5.359 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b106.1",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b106.2",
+    "asset": "ravi-b106.2",
+    "time": [
+     1168.621796,
+     1172.437338
+    ],
+    "gain": 0.891,
+    "why": "B106.2 line, Ravi placeholder (audio layer): locked unit-14 wording (plans/context/units/unit-14/TRANSCRIPT_LOCKED.md), pace 4.877 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b106.2",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b106.3",
+    "asset": "ravi-b106.3",
+    "time": [
+     1172.887338,
+     1179.942755
+    ],
+    "gain": 0.891,
+    "why": "B106.3 line, Ravi placeholder (audio layer): locked unit-14 wording (plans/context/units/unit-14/TRANSCRIPT_LOCKED.md), pace 5.352 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b106.3",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b106.4",
+    "asset": "ravi-b106.4",
+    "time": [
+     1180.392755,
+     1188.14588
+    ],
+    "gain": 0.891,
+    "why": "B106.4 line, Ravi placeholder (audio layer): locked unit-14 wording (plans/context/units/unit-14/TRANSCRIPT_LOCKED.md), pace 5.331 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b106.4",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b106.5",
+    "asset": "ravi-b106.5",
+    "time": [
+     1188.59588,
+     1191.154088
+    ],
+    "gain": 0.891,
+    "why": "B106.5 line, Ravi placeholder (audio layer): locked unit-14 wording (plans/context/units/unit-14/TRANSCRIPT_LOCKED.md), pace 4.972 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b106.5",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b107",
+    "asset": "ravi-b107",
+    "time": [
+     1191.604088,
+     1196.244171
+    ],
+    "gain": 0.891,
+    "why": "B107 line, Ravi placeholder (audio layer): locked unit-14 wording (plans/context/units/unit-14/TRANSCRIPT_LOCKED.md), pace 5.369 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b107",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b107.1",
+    "asset": "ravi-b107.1",
+    "time": [
+     1196.694171,
+     1204.245921
+    ],
+    "gain": 0.891,
+    "why": "B107.1 line, Ravi placeholder (audio layer): locked unit-14 wording (plans/context/units/unit-14/TRANSCRIPT_LOCKED.md), pace 5.334 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b107.1",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b107.2",
+    "asset": "ravi-b107.2",
+    "time": [
+     1204.695921,
+     1206.856171
+    ],
+    "gain": 0.891,
+    "why": "B107.2 line, Ravi placeholder (audio layer): locked unit-14 wording (plans/context/units/unit-14/TRANSCRIPT_LOCKED.md), pace 5.092 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b107.2",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b107.3",
+    "asset": "ravi-b107.3",
+    "time": [
+     1207.306171,
+     1211.440338
+    ],
+    "gain": 0.891,
+    "why": "B107.3 line, Ravi placeholder (audio layer): locked unit-14 wording (plans/context/units/unit-14/TRANSCRIPT_LOCKED.md), pace 5.341 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b107.3",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b107.4",
+    "asset": "ravi-b107.4",
+    "time": [
+     1211.890338,
+     1214.70588
+    ],
+    "gain": 0.891,
+    "why": "B107.4 line, Ravi placeholder (audio layer): locked unit-14 wording (plans/context/units/unit-14/TRANSCRIPT_LOCKED.md), pace 4.976 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b107.4",
+     "previous": null
+    }
+   }
+  ]
+ }
+}
