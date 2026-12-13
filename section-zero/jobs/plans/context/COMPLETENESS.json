@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-12 21:20 EST",
+ "generated": "2026-12-12 21:30 EST",
  "beats": 125,
- "overall": 94.5,
+ "overall": 95.0,
  "schema": "v2-11rows",
  "req_keys": [
   "clock",
@@ -16,18 +16,18 @@
   "assets",
   "handoff"
  ],
- "plan_ready": 119,
+ "plan_ready": 122,
  "all_rows_met": 87,
  "req_overall": {
   "clock": 99.0,
-  "cut": 97.6,
-  "frames": 90.0,
-  "live": 92.3,
-  "chatgpt": 96.8,
+  "cut": 98.4,
+  "frames": 97.5,
+  "live": 94.9,
+  "chatgpt": 97.6,
   "hadi": 98.4,
   "style": 99.2,
   "concepts": 99.2,
-  "audio": 97.6,
+  "audio": 98.4,
   "assets": 89.6,
   "handoff": 69.6
  },
@@ -38,23 +38,23 @@
    "na": 26
   },
   "cut": {
-   "met": 122,
-   "not_met": 3,
+   "met": 123,
+   "not_met": 2,
    "na": 0
   },
   "frames": {
-   "met": 36,
-   "not_met": 4,
+   "met": 39,
+   "not_met": 1,
    "na": 85
   },
   "live": {
-   "met": 36,
-   "not_met": 3,
+   "met": 37,
+   "not_met": 2,
    "na": 86
   },
   "chatgpt": {
-   "met": 121,
-   "not_met": 4,
+   "met": 122,
+   "not_met": 3,
    "na": 0
   },
   "hadi": {
@@ -73,8 +73,8 @@
    "na": 0
   },
   "audio": {
-   "met": 122,
-   "not_met": 3,
+   "met": 123,
+   "not_met": 2,
    "na": 0
   },
   "assets": {
@@ -91,7 +91,7 @@
  "weakest": [
   "handoff",
   "assets",
-  "frames"
+  "live"
  ],
  "gaps_open": 18,
  "checked_rows": 3619,
@@ -161,7 +161,7 @@
    "first": "B021",
    "last": "B030",
    "beats": 10,
-   "score": 84.5,
+   "score": 86.3,
    "live_beats": 10,
    "status": "live",
    "gaps_open": 0,
@@ -173,9 +173,9 @@
    "req": {
     "clock": 100,
     "cut": 100,
-    "frames": 90,
+    "frames": 100,
     "live": 100,
-    "chatgpt": 90,
+    "chatgpt": 100,
     "hadi": 100,
     "style": 100,
     "concepts": 100,
@@ -673,7 +673,7 @@
    "first": "B108",
    "last": "B109",
    "beats": 8,
-   "score": 64.8,
+   "score": 70.5,
    "live_beats": 5,
    "status": "part live",
    "gaps_open": 18,
@@ -684,14 +684,14 @@
    ],
    "req": {
     "clock": 83,
-    "cut": 62,
-    "frames": 40,
-    "live": 40,
+    "cut": 75,
+    "frames": 80,
+    "live": 60,
     "chatgpt": 62,
     "hadi": 75,
     "style": 88,
     "concepts": 88,
-    "audio": 62,
+    "audio": 75,
     "assets": 62,
     "handoff": 25
    }
@@ -766,8 +766,8 @@
     "B029",
     "B030"
    ],
-   "score": 0.845,
-   "score_pct": 84.5,
+   "score": 0.863,
+   "score_pct": 86.3,
    "status": "live"
   },
   {
@@ -1112,8 +1112,8 @@
     "B109",
     "B110"
    ],
-   "score": 0.648,
-   "score_pct": 64.8,
+   "score": 0.705,
+   "score_pct": 70.5,
    "status": "part live"
   }
  ],
@@ -1999,14 +1999,14 @@
    "beat": "B029",
    "n": 29,
    "collection": "b026-030",
-   "score": 63.6,
-   "score01": 0.636,
+   "score": 81.8,
+   "score01": 0.818,
    "met": {
     "clock": true,
     "cut": true,
-    "frames": false,
+    "frames": true,
     "live": true,
-    "chatgpt": false,
+    "chatgpt": true,
     "hadi": true,
     "style": true,
     "concepts": true,
@@ -2015,11 +2015,8 @@
     "handoff": false
    },
    "gaps_open": 0,
-   "plan_ready": false,
-   "needed_missing": [
-    "frames",
-    "chatgpt"
-   ],
+   "plan_ready": true,
+   "needed_missing": [],
    "needed_gaps": 0,
    "ceremony_missing": [
     "assets",
@@ -2065,12 +2062,12 @@
    "beat": "B031",
    "n": 31,
    "collection": "b031-035",
-   "score": 72.7,
-   "score01": 0.727,
+   "score": 81.8,
+   "score01": 0.818,
    "met": {
     "clock": true,
     "cut": true,
-    "frames": false,
+    "frames": true,
     "live": true,
     "chatgpt": true,
     "hadi": true,
@@ -2081,10 +2078,8 @@
     "handoff": false
    },
    "gaps_open": 0,
-   "plan_ready": false,
-   "needed_missing": [
-    "frames"
-   ],
+   "plan_ready": true,
+   "needed_missing": [],
    "needed_gaps": 0,
    "ceremony_missing": [
     "assets",
@@ -2099,29 +2094,24 @@
    "beat": "B032",
    "n": 32,
    "collection": "b031-035",
-   "score": 54.5,
-   "score01": 0.545,
+   "score": 90.9,
+   "score01": 0.909,
    "met": {
     "clock": true,
-    "cut": false,
-    "frames": false,
-    "live": false,
+    "cut": true,
+    "frames": true,
+    "live": true,
     "chatgpt": true,
     "hadi": true,
     "style": true,
     "concepts": true,
-    "audio": false,
+    "audio": true,
     "assets": true,
     "handoff": false
    },
    "gaps_open": 0,
-   "plan_ready": false,
-   "needed_missing": [
-    "cut",
-    "frames",
-    "live",
-    "audio"
-   ],
+   "plan_ready": true,
+   "needed_missing": [],
    "needed_gaps": 0,
    "ceremony_missing": [
     "handoff"

@@ -48,7 +48,7 @@ for b, v in D['beats'].items():
 pages.append(pg)
 # storyboard
 def panel_at(pg, d, p, x, yv):
-    im = Image.open(os.path.join(fr, p.get('img', f"p{p['panel']:02d}.jpg"))).convert('RGB').resize((pw, ph))
+    im = Image.open(os.path.join(fr, (p.get('img') or f"p{p['panel']:02d}.jpg"))).convert('RGB').resize((pw, ph))
     log, _ = PU.place(im, p['balloons'], p['keepout'], band=p.get('band', 0.27)); LOG.append(f"P{p['panel']}: " + ' | '.join(log))
     pg.paste(im, (x, yv)); d.rectangle([x, yv, x + pw, yv + ph], outline=INK, width=7)
     n = p['note']

@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "LAYER-B094c-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3511.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797129212.6303926
+ },
+ {
+  "job_id": "UNIT4-DESC-NOEMA",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/9562.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "producer",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797129213.7357988
+ },
+ {
+  "job_id": "LAYER-B094d-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B094d-1.md",
+   "jobs/ctx/3517.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "LAYER-B094d-1.md": [
+    0,
+    1879
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "b094d-void under B094d film 672.997868-678.029264 queued 1797129171151, validator 0 new, identity md5 1d71558c x2, seam luma 4.41 flat",
+  "enqueued_at": 1797129288.0423176
+ },
+ {
+  "job_id": "SWEEP-2135",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-02/fresh_recheck_v2.md",
+   "context/units/unit-03/PROMPTS.md",
+   "context/units/unit-03/build_pdf_u03.py",
+   "context/units/unit-03/comic_v1/media-generation-last-upload-handles.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p09a-v1-1797129140.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p10a-v1-1797129137.json",
+   "context/units/unit-03/desc_v1.json",
+   "context/units/unit-03/grade_v1_u03.py",
+   "context/units/unit-03/moves_v1.json",
+   "context/units/unit-03/prompts_v1.json"
+  ],
+  "lines_added": 234,
+  "lines_removed": 93,
+  "beat_bytes": {
+   "fresh_recheck_v2.md": [
+    0,
+    2151
+   ],
+   "PROMPTS.md": [
+    14967,
+    16215
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]

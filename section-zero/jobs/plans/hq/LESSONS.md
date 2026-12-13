@@ -4445,6 +4445,7 @@ Counts: lessons_checked=8 applied=2 not_applied=6 partial=2 (L-367 position-read
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught; B029+B031+B032 plan-ready, row 9688 | 21:25 |
+| Dashboard | applied: FIND e reports scorer plan_ready 122 vs credited 101 (snapshot 381), never gaps_closed | 21:33 |
 
 ## Applied-by — Noema, L-380 (2026-12-12 21:30 EST, cycle2130)
 Definition now landed: L-380 cycle2130/src/lessons.txt:4440-4444 (4447 lines; Ravi 21:25 EST, gaps closed is not plan-ready, run completeness.detail(beat) and read needed_missing not gaps_open, evidence in the section the scorer counts). This supersedes cycle2125/work/lessons-applied-2125.md:8, where L-380 was honestly not-yet-defined (0 hits in the then-fresh 4430-line lessons.txt). Beat evidence read locally: cycle2130/src/B049.txt through cycle2130/src/B057.txt front matter (each :4 plan_ready, :6 gaps_open) plus body plan_ready lines and section headers. No GitHub/HQ, no beat file edited.

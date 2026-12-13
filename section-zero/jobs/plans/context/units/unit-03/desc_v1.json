@@ -252,9 +252,35 @@
    "frame_t": 153.97,
    "frame": 4619,
    "note": "",
-   "keepout": [],
-   "moves": "",
-   "img": "p09a.jpg"
+   "keepout": [
+    [
+     0.66,
+     0.235,
+     0.82,
+     0.46
+    ],
+    [
+     0.22,
+     0.34,
+     0.45,
+     0.42
+    ],
+    [
+     0.44,
+     0.5,
+     0.62,
+     0.68
+    ],
+    [
+     0.7,
+     0.62,
+     0.86,
+     0.76
+    ]
+   ],
+   "moves": "The runabout glides in over the tray from the centre toward its spot on the modern (lower) side; galleon and yacht hold with their dashed guide.",
+   "img": "p09a.jpg",
+   "band": 0.65
   },
   {
    "panel": 9,
@@ -311,9 +337,35 @@
    "frame_t": 162.87,
    "frame": 4886,
    "note": "",
-   "keepout": [],
-   "moves": "",
-   "img": "p10a.jpg"
+   "keepout": [
+    [
+     0.66,
+     0.235,
+     0.82,
+     0.46
+    ],
+    [
+     0.22,
+     0.34,
+     0.45,
+     0.42
+    ],
+    [
+     0.24,
+     0.56,
+     0.38,
+     0.72
+    ],
+    [
+     0.7,
+     0.62,
+     0.86,
+     0.76
+    ]
+   ],
+   "moves": "The size line (horizontal axis) highlights warm brown: 'on the line' = size only; runabout and yacht sit below it with a dashed guide.",
+   "img": "p10a.jpg",
+   "band": 0.65
   },
   {
    "panel": 10,

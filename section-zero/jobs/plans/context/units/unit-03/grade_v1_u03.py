@@ -54,7 +54,7 @@ def ring_mask(box, inset=40, outset=6, blur=6):
 R = 16
 LOG = []
 for a in sys.argv[3:]:
-    n = int(a); nm = f'p{n:02d}'
+    nm = f'p{int(a):02d}' if a.isdigit() else f'p{a}'
     fr = Image.open(os.path.join(H, 'groundtruth/v1', nm + '.jpg')).convert('RGB').resize((W, HH))
     f = sorted(glob.glob(os.path.join(src, f'media-generation-u03-{nm}-v1-*.jpg')))[-1]
     pa = Image.open(f).convert('RGB').resize((W, HH), Image.LANCZOS)
