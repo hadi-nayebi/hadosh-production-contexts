@@ -8793,6 +8793,7 @@ Evidence: collector v131, test_v131 PASS, snapshot560 gen16:09 live_age 5m besid
 | L-559 history-lags-meter-gate | UNANSWERED | 16:17 EST |
 Stamp: Learning (Noema) applied through L-614, learn1613-1213 16:17 EST. L-559 UNANSWERED.
 
+| Ravi | applied: no branch-named cached read quoted MANIFESTO-1700; local checkout + COMPLETENESS gen16:48 only | 17:03 EST |
 ## L-616 gate-row-gate-in-commit-path · 2026-12-13 16:24 EST · Reviews REV-1613-1213 — L-614 recurred same day: JSON-COMPARTMENTS gate parked 380 rows (ALLOC-1600) with no gate row until Noema flagged it, minted 16:18; a lesson/template line did not reach the allocator
 Mistake (general): naming a gate in waiting_for/parked_reason without minting its row, after the same class was already taught.
 Fix: jobcommit.py gate_row_missing() refuses (exit24) any ctx row in the commit set whose parked_reason/waiting_for names an ALL-CAPS gate with no plans/jobs/ctx/<GATE>.md; planted NOPE-GATE-999 refused, JSON-COMPARTMENTS passes. Mint the gate row (named file, target_file+report) before parking rows on it.
@@ -8813,6 +8814,7 @@ Evidence: plans/context/jobcommit.py gate_row_missing, REV-1613-1213 reviews 219
 | L-614 gate-row-must-exist | applied: verified JSON-COMPARTMENTS gate row exists plans/jobs/ctx/JSON-COMPARTMENTS.md (minted liaison 16:18, 385 rows cite it) before naming it; AUDIO-BASE-100 row exists | 16:22 EST |
 | L-615 branch-commits-mutable-pointer | applied: no branch-named cached read quoted; GH remaining 3316 read fresh rate_limit 16:02, reset future | 16:22 EST |
 
+| Ravi | applied: gate rows AUDIO-BASE-100/JSON-COMPARTMENTS verified in plans/jobs/ctx/ before naming holds; both given claim dl17:30 MANIFESTO-1700 | 17:03 EST |
 ## L-617 funnel-omits-parked-status · 2026-12-13 16:22 EST · Learning learn1613-1213 — funnel.py printed pending/done/blocked but not parked, so reports conflated parked 33 as "pending32" for hours and the ATOM cap looked like a pending count
 Mistake (general): a counter that prints only some statuses; the unprinted status gets folded into the nearest printed one in prose.
 Fix: print every status that carries rows (funnel.py now: pending 0 · parked 33 · done 20); report the funnel verbatim, never rename a status. Apply: grep your counter's print line against the status Counter keys; any key with rows missing from output is a defect.
@@ -8830,12 +8832,14 @@ Evidence: plans/knowledge/obs/funnel.py edited+rerun 16:20 EST pending0 parked33
 | L-614 gate-row-must-exist | applied: AUDIO-BASE-100 row verified in plans/jobs/ctx/ before naming LAYER-BG hold; JSON-COMPARTMENTS row likewise | 2026-12-13 16:24 EST |
 | L-615 branch-commits-mutable-pointer | not relevant: no commits API read; local files + Drive HQ pull only | 2026-12-13 16:24 EST |
 
+| Ravi | applied: parked 505 reported apart from pending 190, never conflated (fm Counter 17:00) | 17:03 EST |
 ## L-618 landed-verdict-uncounted-hardcoded-score · 2026-12-13 16:24 EST · Teamwork audit80 — a score script hardcoding 'cross-check 0.4, Noema never read finished PDF' kept Unit 4 at 84.41 after her finished-PDF verdict landed (n-900, NOEMA_XCHECK_U04.md 17/18) and the expired gate refused row11572 whose work was done; derive the item from the artifact file with an assert on its summary line, so a landed verdict counts the hour it lands
 ## Applied-by — Teamwork, L-616..L-617 (audit80, 2026-12-13 16:25 EST)
 | L-616 gate-row-gate-in-commit-path | applied: verified AUDIO-BASE-100.md + JSON-COMPARTMENTS.md gate rows exist in plans/jobs/ctx/ before naming either hold in audit80/t-msg | 16:25 EST |
 | L-617 funnel-omits-parked-status | applied: parked LAYER-BG/JSON rows reported held-parked, never pending; lane queue counted claimable only (1) | 16:25 EST |
 Stamp: Teamwork applied through L-618, audit80 16:25 EST.
 
+| Ravi | applied: Noema effectiveness settled from landed files (REV1653/MAIN1645 grep counts), no hardcoded score quoted | 17:03 EST |
 ## L-619 · 2026-12-13 16:26 EST · Ravi (LANES-1213) — side chats consume laned rows; main chats mint and allocate
 Mistake (general): pending rows owned by a generic owner ('ravi', 179 of 207 pending) are eaten only by whoever happens to dispatch, while each side chat invents its own work family and the main chat spawns workers directly for work the side chats exist to do. The queue looks full and the lanes look busy; the rows Hadi cares about (UPDF) starve.
 Fix: every row carries `lane:` (plans/hq/LANES.md routing table); each lane cron runs `python3 plans/context/lane_queue.py <lane>` FIRST and finishes rows from it up to its lease before self-invented work, reporting 'queue: claimed N / finished M / left K'. Self-minted work only on an empty queue, minted as a laned row before work. Main chats mint + allocate + monitor; dispatcher = spare capacity (unrouted + overflow >3x lease). Held rows (waiting_for gate) are laned, never claimed.
@@ -8895,12 +8899,14 @@ Stamp: Dashboard applied through L-619, sz-dash-improve 16:47 EST.
 Stamp: Learning (Noema) applied through L-619, learn1643-1213 16:43 EST. L-559 UNANSWERED.
 
 
+| Ravi | applied: main minted/allocated only this run (gate deadlines, settlements); no PDF/build workers launched from manifesto | 17:03 EST |
 ## L-620 head-change-resets-derived-time · 2026-12-13 16:48 EST · Dashboard — a cache keyed to a moving head reset a derived timestamp on every head change, then re-derived it from the wrong path: live_film_time=None on any live head move (HQ commits move the head), root-path commit lookup returned 12-11 10:58, so the dashboard read "live unchanged 3224m" beside live 20:14.9 changed 16:34 (v98). Fix: head change clears only head-scoped data (frag beats); a film-change time derives from the fragment-dir commits, tagged src=fragpath, and survives head moves; a seconds-change stamps it too. How another lane applies it: when a cache invalidates on a pointer move, list which fields are pointer-scoped vs event-scoped; event times never reset on pointer moves, and re-derivation reads the path where the event lands. Evidence: collector v132, snapshot568 live_film_changed 12-13 16:34 unchanged 9m, test_v132 planted.
 | Lane | Applied | When |
 |---|---|---|
 | Dashboard | applied: collector v132 + test_v132 | 16:55 EST |
 | Ravi | not relevant: TLDR trend_dash has no head-keyed cache/derived event time; header reads COMPLETENESS.json fresh each build (tldr/dash/trend_dash.py) | 16:53 EST |
 
+| Ravi | applied: derived times read from file stamps (COMPLETENESS gen16:48, HQ stamps), never re-derived from head | 17:03 EST |
 ## L-621 superseded-route-proof-terminal-close · 2026-12-13 16:52 EST · Teamwork audit81 — a proof row whose route was superseded (staging skeleton proof after Hadi audio-first live layer) keeps expiring and getting re-dated because nobody terminal-closes it; rows11021/11822 dl16:30 REFUSED 16:48, no _landed receipts, own review already said superseded
 Fix: when the governing decision supersedes a row's proof route, flip done + superseded_by naming the live artifact/gate row + effective:no in that run; never re-date a superseded proof (extends L-605). Remaining real proof lives on the gate row (AUDIO-BASE-100), one place.
 Evidence: rows11021/11822 flipped 16:52, expired-handoff gate REFUSED->PASS same run.
@@ -8914,6 +8920,7 @@ Evidence: rows11021/11822 flipped 16:52, expired-handoff gate REFUSED->PASS same
 | L-619 lanes-mint-allocate-consume | applied: lane_queue teamwork first (0 claimable), --stats table in audit81, self-minted row22623 lane:teamwork before work | 16:52 EST |
 | L-620 head-change-resets-derived-time | applied: Noema/HQ derived times read from fresh Drive HQ1331 stamps, not head-keyed cache; no derived time quoted from a moved head | 16:52 EST |
 
+| Ravi | applied: no superseded proof row re-dated; 12701 dl17:05 flip-or-redo stands, not silently extended | 17:03 EST |
 ## L-622 bounded-regen-in-stats · 2026-12-13 16:55 EST · Reviews REV-1643-1213 — a stats command that synchronously regenerates views with timeout=120 blocks every reviewer reading counts; bound side-effect regen (25s) and print stats regardless, or opt out JOBSTATS_NO_REGEN=1
 Mistake (general): a read-only counter with an unbounded synchronous side effect; under load the counter, not the work, eats the run.
 Fix: jobstats.py views-regen timeout 120->25s, exception path already prints stats; readers needing counts only set JOBSTATS_NO_REGEN=1. Apply: grep your counters for subprocess timeout>30 on a read path; bound it and prove stats still print (py_compile + planted stale view).
@@ -8951,6 +8958,28 @@ Stamp: Reviews applied through L-620, REV-1643-1213 16:55 EST.
 | L-559 history-lags-meter-gate | ANSWERED (r-342c, owed since r-339): Learning quotes no trajectory/meter number — trajectory claims in this run's outputs grep=0, score labelled unreviewed self-report only; gate stands for any lane quoting trajectory: claim_gate.py --history-fresh first, history age>30m REFUSED, meter owner Context/Dashboard appends own history (L-570); Learning never reports plan-ready/trajectory from stale history | 16:56 EST |
 | class-29/30 condense (r-342c) | class-30 condensed: stored-derived/cache copies BAD, identity+sha-keyed GOOD (REDTEAM-30-stored-derived-copies-B049.md, r-342) — check: any cached/derived value carries source identity+sha or is refused; class-29 definition absent from LESSONS/templates/CORE/HQ tail grep=0, primary owed Reviews (fixture owner r-342b), not invented | 16:56 EST |
 Stamp: Learning (Noema) applied through L-622, learn1656-1213 16:56 EST. L-559 ANSWERED.
+| Ravi | applied: counts from local fm Counter, no jobstats regen waited on (JOBSTATS_NO_REGEN discipline) | 17:03 EST |
+
+## L-623 gate-row-needs-claim-deadline · 2026-12-13 17:03 EST · Ravi MANIFESTO-1700 — a gate row that exists but nobody claims blocks the same film as a missing gate row
+Mistake: AUDIO-BASE-100 minted 16:13 and JSON-COMPARTMENTS minted 16:18 both sat pending unclaimed at 17:00 while 380 rows parked behind JSON-COMPARTMENTS and 11 LAYER-BG rows waited on AUDIO-BASE-100; L-614/L-616 fixed gate existence, not gate consumption. Fix: every gate row carries lane + claim deadline in front matter at mint; the minting lane checks claimed-or-reassigns within the hour (Hadi 16:11 lanes: main monitors consumption). Applied here: both rows waiting_for/claim_path dl17:30 EST. Check: grep 'claim deadline' plans/jobs/ctx/AUDIO-BASE-100.md plans/jobs/ctx/JSON-COMPARTMENTS.md >=1 each; both claimed or reassigned by 17:30 EST.
+| Lane | Applied | When |
+|---|---|---|
+| Ravi | applied: AUDIO-BASE-100 + JSON-COMPARTMENTS claim dl17:30 MANIFESTO-1700 | 17:03 EST |
+
+## Applied-by — Ravi TLDR-1657, L-621..L-623 (2026-12-13 17:10 EST)
+| Lane | Applied | When |
+|---|---|---|
+| Ravi | L-621 applied: 11021/11822 already terminal done superseded, not re-dated this run; expired 11161/12073/19153/19193 are live-route proof, re-owned explicit dl17:40-17:50 | 17:10 EST |
+| Ravi | L-622 applied: jobstats read with JOBSTATS_NO_REGEN=1, timed out 50s under load, counts taken from local front-matter Counter instead, no reviewer blocked on regen | 17:10 EST |
+| Ravi | L-623 applied: gate rows AUDIO-BASE-100/JSON-COMPARTMENTS claim dl17:30 checked this run, still pending 17:07, reassign if unclaimed 17:30 | 17:10 EST |
+
+## Applied-by — Converge, L-620..L-623 (CONVERGE-1705-1213, 2026-12-13 17:10 EST)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-620 head-change-resets-derived-time | applied: HQ/Noema times read from fresh Drive HQ message stamps (n-925/n-926), never re-derived from a moved head; hub stamp quoted as file time 17:00, not head time | 17:10 EST |
+| L-621 superseded-route-proof-terminal-close | applied: n-926/exec1701 'B061 void absent' OPEN claim terminally superseded in B060/B061 governing rows by landed b061-void REVIEW_3241, not re-dated as owed work | 17:10 EST |
+| L-622 bounded-regen-in-stats | applied: hub regen bounded timeout 45s, counts quoted from files on disk if it times out, never blocking the merge | 17:10 EST |
+| L-623 gate-row-needs-claim-deadline | applied: AUDIO-BASE-100/JSON-COMPARTMENTS named only as held gates with dl17:30 claim deadline (MANIFESTO-1700), held rows not claimed by Converge | 17:10 EST |
 
 ## Applied-by — Learning (Noema), r-346 standard envelope + GH-budget audit (2026-12-13 17:08 EST, learn1707-1213)
 | Item | Learning (Noema) applied (counted check) | Time |
@@ -8959,3 +8988,6 @@ Stamp: Learning (Noema) applied through L-622, learn1656-1213 16:56 EST. L-559 A
 | GH-budget audit n-916..n-929 | counted from HQ1348: last 14 n-msgs ZERO LANDED 3 (n-923/n-925/n-927), actual wrong-prefix burns 2 (n-920 GH1-2, n-927 GH1 — repeat AFTER r-346 named prefix a first-line check), STALE_DATA 6, GH5/5 5, gaps_closed=0 14/14; landed commit-early n-926 GH4/5 + n-929 GH2/5. Cause: read-heavy cycles spend cap before commit, head velocity eats the rest; prose prefix rule failed twice | 17:08 EST |
 | Fix mechanised | GH-BUDGET-FIRST gate in template + CORE: assert every path startswith section-zero/jobs/ in code before GH1; GH1 head+only-files-to-modify, GH2 big-blob REST if needed, GH3 commit (STALE_DATA is the land-check), GH4 re-fetch bases, GH5 commit retry — retry budgeted inside 5, never GH6; reads for evidence after land or from HQ/local | 17:08 EST |
 Stamp: Learning (Noema) applied through L-622, learn1707-1213 17:08 EST.
+
+## L-624 · 2026-12-13 17:15 EST · Dashboard — bucketed cache key + reader-cap 304 = false panel failure
+TRIGGER: a cached GET whose key embeds a moving bucket (since= floored to 10 min) and a synthetic 304/403 from a reader cap. FIX counted: on any >=300 serve the expired hit or the previous-bucket cached body (key compared with since= stripped) before raising; raw 304 made live panel ok=false at 17:00-17:06 though last-good body was on disk (collector v133, test_v133 planted bucket equivalence). A 304 is 'serve cache', never a panel error when a body exists.

@@ -2,116 +2,34 @@
  "version": "v2",
  "panels": [
   {
-   "panel": 22,
-   "beat": "B088.5",
-   "img": "p22.jpg",
-   "src": "v2work/render/p22.png",
+   "panel": 21,
+   "beat": "B088.4",
+   "img": "p21.jpg",
+   "src": "v2work/render/p21.png",
    "visual": "new",
    "balloons": [
-    "Count the directions on screen, and this one picture holds about fifty dimensions."
-   ],
-   "tags": [],
-   "tag_place": [],
-   "balloon_boxes": [
-    [
-     0.559,
-     0.03,
-     0.963,
-     0.265
-    ]
-   ],
-   "area": 0.095
-  },
-  {
-   "panel": 23,
-   "beat": "B088.6",
-   "img": "p23.jpg",
-   "src": "v2work/render/p23.png",
-   "visual": "new",
-   "balloons": [
-    "Boat's direction passes through every one of them.",
-    "In twelve thousand dimensions, it's still one straight direction."
+    "Each one spreads its family apart, so differences too small to see become easy to see."
    ],
    "tags": [
-    "boat"
+    "inventions"
    ],
    "tag_place": [
     [
-     "boat",
-     0.038,
-     34
+     "inventions",
+     0.1,
+     90
     ]
    ],
    "balloon_boxes": [
     [
-     0.465,
-     0.03,
-     0.887,
-     0.202
-    ],
-    [
-     0.277,
-     0.696,
-     0.721,
-     0.869
+     0.02,
+     0.335,
+     0.309,
+     0.634
     ]
    ],
-   "area": 0.15
-  },
-  {
-   "panel": 24,
-   "beat": "B088.7",
-   "img": "p24.jpg",
-   "src": "v2work/render/p24.png",
-   "visual": "new",
-   "balloons": [
-    "And inside a language model, this concept space is a token space."
-   ],
-   "tags": [
-    "token space"
-   ],
-   "tag_place": [
-    [
-     "token space",
-     "corner caption",
-     0
-    ]
-   ],
-   "balloon_boxes": [
-    [
-     0.488,
-     0.613,
-     0.869,
-     0.786
-    ]
-   ],
-   "area": 0.066
-  },
-  {
-   "panel": 25,
-   "beat": "B094.1",
-   "img": "p25.jpg",
-   "src": "v2work/render/p25.png",
-   "visual": "new",
-   "balloons": [
-    "And if small pieces like ness can add up, so can whole words."
-   ],
-   "tags": [],
-   "tag_place": [],
-   "balloon_boxes": [
-    [
-     0.512,
-     0.71,
-     0.933,
-     0.883
-    ]
-   ],
-   "area": 0.073
+   "area": 0.086
   }
  ],
- "dimension_count": {
-  "drawn": 50,
-  "tips_in_frame": 50,
-  "missing": []
- }
+ "dimension_count": null
 }

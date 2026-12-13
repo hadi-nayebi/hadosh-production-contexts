@@ -73,8 +73,10 @@ def sublane_of(d):
     # destroy reviewer != producer (n-915 counter, adopted liaison 16:44).
     # Route to the producing sublane named in the id, else execute.
     if fam == 'GAPCLOSE' or rid.startswith('GAPCLOSE'):
-        if '-FWD' in rid or '-MAIN' in rid:
+        if '-FWD' in rid:
             return 'forward'
+        if '-MAIN' in rid:
+            return 'execute'  # Main is coordinator, not the Forward render holder (n-920, liaison 17:00)
         if '-LEARN' in rid:
             return 'learning'
         if '-REV' in rid:
@@ -102,6 +104,22 @@ def lane_of(d):
     if (d.get('id') or '').upper().startswith('UPDF-APPLY'):
         return 'noema'
     return family_lane(d.get('family'), d.get('id'))
+
+def stale_flag(d, all_rows):
+    # topic110 (n-926/n-930, adopted liaison 17:10): flag, never auto-close.
+    # A pending row whose reviewed target already flipped, or whose target_file
+    # is already the target of a done row, is probably a stale redo/duplicate
+    # mint (6098, REVIEW-12820-1213). Worker verifies from files, then stamps
+    # stale/duplicate-close with no duplicate credit; queue only surfaces it.
+    rr = (d.get('reviews_row') or '').strip()
+    for o in all_rows:
+        if o is d or not str(o.get('status', '')).startswith('done'):
+            continue
+        if rr and rr in (o.get('row', ''), o.get('_path', '').rsplit('/', 1)[-1][:-3]):
+            return f"STALE? reviews_row {rr} already {o.get('status')}"
+        if d.get('target_file') and d['target_file'] == o.get('target_file') and d.get('id') != o.get('id'):
+            return f"STALE? target already done by {o.get('id')}"
+    return ''
 
 def held(d):
     w = (d.get('waiting_for') or '') + ' ' + (d.get('status') or '')
@@ -167,14 +185,21 @@ def test():
     w('10', 'id: GAPCLOSE-FWD9999-1213\nfamily: GAPCLOSE\nlane: noema\nstatus: pending\ntarget_file: "g"')
     w('11', 'id: UPDF-VERIFY-U99\nfamily: UPDF\nlane: noema\nstatus: pending\ntarget_file: "h"')
     w('12', 'id: GAPCLOSE-XYZ-1213\nfamily: GAPCLOSE\nlane: noema\nstatus: pending\ntarget_file: "i"')
+    w('13', 'id: GAPCLOSE-MAIN9999-1213\nfamily: GAPCLOSE\nlane: noema\nstatus: pending\ntarget_file: "j"')
+    w('14', 'id: DONE-1\nrow: 14\nfamily: UPDF\nstatus: done\ntarget_file: "k"')
+    w('15', 'id: REVIEW-14\nfamily: REVIEW\nlane: noema\nstatus: pending\nreviews_row: 14\ntarget_file: "plans/jobs/ctx/14.md"')
+    allr = list(rows())
+    by_id = {d['id']: d for d in allr}
+    ok_stale = 'STALE?' in stale_flag(by_id['REVIEW-14'], allr) and stale_flag(by_id['UPDF-FIX-U99'], allr) == ''
     c = [d['id'] for d in claimable('context')]
     ok = c == ['UPDF-FIX-U99', 'FIX-1'] or sorted(c) == ['FIX-1', 'UPDF-FIX-U99']
-    ok &= sorted(d['id'] for d in claimable('noema')) == ['ASSET-X', 'GAPCLOSE-FWD9999-1213', 'GAPCLOSE-XYZ-1213', 'REDTEAM-30', 'UPDF-APPLY-U04-B048', 'UPDF-FIX-U13', 'UPDF-VERIFY-U99']
+    ok &= sorted(d['id'] for d in claimable('noema')) == ['ASSET-X', 'GAPCLOSE-FWD9999-1213', 'GAPCLOSE-MAIN9999-1213', 'GAPCLOSE-XYZ-1213', 'REDTEAM-30', 'REVIEW-14', 'UPDF-APPLY-U04-B048', 'UPDF-FIX-U13', 'UPDF-VERIFY-U99']
     ok &= sorted(d['id'] for d in claimable('noema-forward')) == ['GAPCLOSE-FWD9999-1213', 'UPDF-FIX-U13']  # lane:noema UPDF; context UPDF-FIX-U99 not stolen
-    ok &= sorted(d['id'] for d in claimable('noema-reviews')) == ['ASSET-X', 'REDTEAM-30', 'UPDF-VERIFY-U99']  # explicit wins; VERIFY subtype beats UPDF family
-    ok &= sorted(d['id'] for d in claimable('noema-execute')) == ['GAPCLOSE-XYZ-1213', 'UPDF-APPLY-U04-B048']  # GAPCLOSE producer, never reviews
+    ok &= sorted(d['id'] for d in claimable('noema-reviews')) == ['ASSET-X', 'REDTEAM-30', 'REVIEW-14', 'UPDF-VERIFY-U99']  # explicit wins; VERIFY subtype beats UPDF family
+    ok &= sorted(d['id'] for d in claimable('noema-execute')) == ['GAPCLOSE-MAIN9999-1213', 'GAPCLOSE-XYZ-1213', 'UPDF-APPLY-U04-B048']  # GAPCLOSE producer, never reviews
     ok &= 'JSON-COMPARTMENTS' in [d['id'] for d in claimable('learning')]  # compound lane, not noema fallback
     CTX = old; shutil.rmtree(tmp)
+    ok &= ok_stale
     print('TEST', 'PASS' if ok else 'FAIL', c); sys.exit(0 if ok else 1)
 
 if __name__ == '__main__':
@@ -194,7 +219,8 @@ if __name__ == '__main__':
     lane = a[0].lower(); n = 10
     if '--n' in a: n = int(a[a.index('--n') + 1])
     if lane not in LANES and not (lane.startswith('noema-') and lane[6:] in SUBLANES): print('unknown lane', lane, LANES, SUBLANES); sys.exit(2)
-    q = claimable(lane)
+    q = claimable(lane); allr = list(rows())
     print(f"# lane {lane}: {len(q)} claimable (showing {min(n, len(q))})")
     for d in q[:n]:
-        print(f"{os.path.basename(d['_path'])[:-3]:>8}  {d.get('tier','T?'):3} {d.get('id','?'):40} → {d.get('target_file','')[:70]}")
+        sf = stale_flag(d, allr)
+        print(f"{os.path.basename(d['_path'])[:-3]:>8}  {d.get('tier','T?'):3} {d.get('id','?'):40} → {d.get('target_file','')[:70]}" + (f"  [{sf}]" if sf else ""))

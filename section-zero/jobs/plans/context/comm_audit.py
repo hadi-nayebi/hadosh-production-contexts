@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""comm_audit.py - find miscommunication between Section Zero teammates (Hadi 2026-12-13 17:00).
+
+Reads both mailboxes (plans/hq/HQ.json = Ravi's lanes; hq/noema/drive_fresh.json = Drive HQ with Noema)
+and reports, from files only:
+  1. OPEN ASKS: a question / proposal / flag / order / escalation addressed to someone, with no later
+     message from another sender that cites its id. Age in minutes. Open > --max-age (30) = fault.
+  2. CHANNEL MAP: each sender -> receiver pair, messages in last 3 h, minutes since last message.
+     A lane silent > 90 min, or a pair where asks flow one way with no answers, is flagged.
+  3. NOISE: share of broadcast ('all') lesson/report traffic vs addressed asks in last 3 h.
+Exit 0 = no open ask older than --max-age; exit 3 = faults listed (the caller must close them).
+Usage: comm_audit.py [--max-age 30] [--json] [--test]
+"""
+import json, re, sys, os, datetime as dt
+from collections import defaultdict
+
+P = os.path.expanduser('~/workspace/section-zero/polish')
+OURS = os.path.join(P, 'plans/hq/HQ.json')
+DRIVE = os.path.join(P, 'hq/noema/drive_fresh.json')
+ASK_KINDS = {'flag', 'request', 'proposal', 'order', 'liaison-escalation', 'alarm', 'discussion',
+             'question', 'manifesto-ask', 'strategy', 'act', 'order+collab', 'order+collaboration', 'collaboration'}
+ASK_WORDS = re.compile(r'\?|\bACTION\b|\bdecide\b|\bdecision\b|\bplease\b|\bneed(s)? (a |an )?(row|answer|ruling|verdict)|\bproposal\b|\bwhich\b', re.I)
+
+
+def lane(name):
+    if isinstance(name, (list, tuple)):
+        name = ' '.join(map(str, name)) if len(name) == 1 else 'all'
+    s = str(name or '').lower()
+    for k in ('noema', 'liaison', 'learning', 'reviews', 'context', 'dashboard', 'teamwork', 'dispatcher', 'storage', 'codex'):
+        if k in s:
+            return k
+    if 'main' in s or s in ('hq', 'hq (main chat)', 'ravi', 'main'):
+        return 'main'
+    if s in ('all', 'all lanes', ''):
+        return 'all'
+    return s.split()[0] if s else '?'
+
+
+def parse_at(s):
+    if not s:
+        return None
+    m = re.match(r'(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})', str(s))
+    return dt.datetime.strptime(m.group(1) + ' ' + m.group(2), '%Y-%m-%d %H:%M') if m else None
+
+
+def load(path, src):
+    try:
+        d = json.load(open(path))
+    except Exception as e:
+        print(f'WARN cannot read {path}: {e}', file=sys.stderr)
+        return []
+    msgs = d if isinstance(d, list) else d.get('messages', [])
+    out = []
+    for i, m in enumerate(msgs):
+        out.append(dict(src=src, i=i, id=m.get('id') or f'{src}#{i}', frm=lane(m.get('from')), to=lane(m.get('to')),
+                        kind=(m.get('kind') or ''), re=str(m.get('re') or ''), body=str(m.get('body') or ''),
+                        at=parse_at(m.get('at'))))
+    return out
+
+
+def is_ask(m):
+    if m['kind'] in ('lesson', 'report', 'ack', 'answer', 'flag-close', 'return', 'manifesto'):
+        return False
+    return m['kind'] in ASK_KINDS or bool(ASK_WORDS.search(m['body'][:600]))
+
+
+RANGE = re.compile(r'\b([nrt])-(\d+)\s*(?:\.\.|–|-|to)\s*(?:[nrt]-)?(\d+)\b')
+
+
+def cited_text(m):
+    # expand ranges like 'n-909..n-913' so a batched answer cites every id in it
+    t = m['re'] + ' ' + m['body']
+    extra = []
+    for p, a, b in RANGE.findall(t):
+        a, b = int(a), int(b)
+        if 0 < b - a <= 40:
+            extra += [f'{p}-{k}' for k in range(a, b + 1)]
+    return t + ' ' + ' '.join(extra)
+
+
+def audit(msgs, now, max_age, window_h=6):
+    by_src = defaultdict(list)
+    for m in msgs:
+        by_src[m['src']].append(m)
+    open_asks = []
+    for src, ms in by_src.items():
+        for k, m in enumerate(ms):
+            if not is_ask(m) or not m['at']:
+                continue
+            idpat = re.compile(r'(?<![\w-])' + re.escape(m['id']) + r'(?![\w])')
+            answered = None
+            for later in ms[k + 1:]:
+                if later['frm'] == m['frm']:
+                    continue
+                if m['to'] not in ('all', '?') and later['frm'] != m['to'] and not (m['to'] == 'main' and later['frm'] in ('main', 'liaison')):
+                    # an answer from a third party still counts if it cites the id
+                    pass
+                if idpat.search(cited_text(later)):
+                    answered = later['id']
+                    break
+            if not answered:
+                age = int((now - m['at']).total_seconds() // 60)
+                open_asks.append(dict(id=m['id'], src=src, frm=m['frm'], to=m['to'], kind=m['kind'], age=age,
+                                      gist=re.sub(r'\s+', ' ', m['body'])[:140]))
+    # channel map, last 3 h
+    since = now - dt.timedelta(hours=3)
+    pairs = defaultdict(lambda: dict(n=0, last=None, asks=0))
+    last_by = {}
+    bcast = addressed = 0
+    for m in msgs:
+        if not m['at']:
+            continue
+        last_by[m['frm']] = max(last_by.get(m['frm'], m['at']), m['at'])
+        if m['at'] < since:
+            continue
+        p = pairs[(m['frm'], m['to'])]
+        p['n'] += 1
+        p['last'] = max(p['last'] or m['at'], m['at'])
+        p['asks'] += is_ask(m)
+        if m['to'] == 'all' and m['kind'] in ('lesson', 'report'):
+            bcast += 1
+        elif is_ask(m):
+            addressed += 1
+    silent = {k: int((now - v).total_seconds() // 60) for k, v in last_by.items() if (now - v) > dt.timedelta(minutes=90)}
+    one_way = [f'{a}->{b}' for (a, b), v in pairs.items() if v['asks'] >= 3 and b not in ('all', '?')
+               and pairs.get((b, a), {}).get('n', 0) == 0]
+    # one ask repeated (same sender->receiver, same opening words) counts once, newest kept
+    seen, dedup = set(), []
+    for o in sorted(open_asks, key=lambda o: o['age']):
+        key = (o['frm'], o['to'], re.sub(r'[^a-z ]', '', o['gist'].lower())[:40])
+        if key in seen:
+            continue
+        seen.add(key)
+        dedup.append(o)
+    recent_open = [o for o in dedup if o['age'] <= window_h * 60]
+    faults = [o for o in recent_open if o['age'] > max_age]
+    return dict(now=now.strftime('%Y-%m-%d %H:%M'), open=recent_open, faults=faults, silent=silent, one_way=one_way,
+                pairs={f'{a}->{b}': dict(n=v['n'], asks=v['asks'], min_since=int((now - v['last']).total_seconds() // 60))
+                       for (a, b), v in sorted(pairs.items(), key=lambda x: -x[1]['n'])},
+                noise=dict(broadcast_lesson_report=bcast, addressed_asks=addressed))
+
+
+def selftest():
+    t0 = dt.datetime(2026, 12, 13, 12, 0)
+    msgs = [dict(src='x', i=0, id='n-1', frm='noema', to='main', kind='discussion', re='', body='Which unit first?', at=t0),
+            dict(src='x', i=1, id='n-2', frm='noema', to='main', kind='discussion', re='', body='Proposal: merge PDFs?', at=t0),
+            dict(src='x', i=2, id='r-1', frm='main', to='noema', kind='order', re='n-1', body='Unit 2 first.', at=t0)]
+    r = audit(msgs, t0 + dt.timedelta(minutes=45), 30)
+    ids = [f['id'] for f in r['faults']]
+    ok = 'n-2' in ids and 'n-1' not in ids
+    print('SELFTEST', 'PASS' if ok else 'FAIL', 'unanswered=', ids)
+    return 0 if ok else 1
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if '--test' in a:
+        sys.exit(selftest())
+    max_age = int(a[a.index('--max-age') + 1]) if '--max-age' in a else 30
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).replace(tzinfo=None)
+    drive = DRIVE if os.path.exists(DRIVE) else os.path.join(P, 'hq/noema/HQ.json')
+    msgs = load(OURS, 'hq') + load(drive, 'drive')
+    r = audit(msgs, now, max_age)
+    if '--json' in a:
+        print(json.dumps(r, indent=1, default=str))
+    else:
+        print(f"COMM AUDIT {r['now']} EST · open asks (6h, deduped) {len(r['open'])} · faults >{max_age}m {len(r['faults'])}")
+        for o in sorted(r['faults'], key=lambda o: -o['age'])[:25]:
+            print(f"  OPEN {o['age']:>4}m {o['src']}:{o['id']} {o['frm']}->{o['to']} [{o['kind']}] {o['gist']}")
+        print('  silent >90m:', r['silent'] or 'none')
+        print('  one-way channels (asks, no reply traffic):', r['one_way'] or 'none')
+        print('  noise last 3h:', r['noise'])
+        print('  channels last 3h:', ', '.join(f"{k} {v['n']}({v['asks']}a,{v['min_since']}m)" for k, v in list(r['pairs'].items())[:14]))
+    sys.exit(3 if r['faults'] else 0)

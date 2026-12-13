@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "hq/ALLOCATION.md",
+   "hq/LANES.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "liaison n-920..n-923 ALLOC-1660: GAPCLOSE-MAIN->execute, PDF-slice-lands",
+  "enqueued_at": 1797199416.0202239
+ },
+ {
+  "job_id": "MANIFESTO-1700-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-1700-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/AUDIO-BASE-100.md",
+   "jobs/ctx/JSON-COMPARTMENTS.md",
+   "jobs/ctx/MANIFESTO-1700-1213.md",
+   "manifesto/20261213-17.md"
+  ],
+  "lines_added": 102,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "MANIFESTO-1700-1213.md": [
+    0,
+    304
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 17:00",
+  "enqueued_at": 1797199594.7949417
+ },
+ {
+  "job_id": "SYNC-MERGE-1713",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19193.md",
+   "jobs/ctx/8534.md",
+   "jobs/ctx/GAPCLOSE-LEARN1656-1213.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1714",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/comm_audit.py",
+   "context/units/unit-05/v5work/CHECKER_TASK_v9.md",
+   "context/units/unit-06/consolidation_v3.json",
+   "context/units/unit-06/gate_v3.txt",
+   "context/units/unit-10/desc_v2.json",
+   "context/units/unit-10/panels_v2.json",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 722,
+  "lines_removed": 518,
+  "beat_bytes": {
+   "CHECKER_TASK_v9.md": [
+    0,
+    5540
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

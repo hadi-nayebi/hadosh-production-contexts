@@ -11,7 +11,7 @@ attempts: 0
 target_file: plans/context/LAYER1_BACKGROUND.md
 report: plans/manifesto/20261213-16.md MANIFESTO-1600
 tier: T0
-waiting_for: "MANIFESTO-1700 claim deadline: lane dispatcher claim by 2026-12-13 17:30 EST or main reassigns same hour; gate row pending unclaimed since mint while parked rows wait behind it"
+waiting_for: "manifesto 17:00 claim deadline: lane dispatcher claim by 2026-12-13 17:30 EST or main reassigns same hour; gate row pending unclaimed since mint while parked rows wait behind it"
 claim_path: "lane_queue.py dispatcher first; gate row is the bottleneck, claim before self-minted work"
 ---
 

@@ -76,13 +76,13 @@
  "raw": 79.85,
  "gate": "FAIL -> capped 79: fresh_check_v3 10 OFF panels (OFF = no visual, visual_gate.py); v2 87.3 was pre-03:47-rules and overstated",
  "cap79": true,
- "eta_final_est": "after 3D re-render of OFF panels + Noema cross-check (est.)",
- "cover_note": "Boundary B057-B065+B059.1 \u00b7 transcript LOCKED \u00b7 v3 honest cap 79 (03:47 3D rules, 10/20 panels OFF)",
+ "eta_final_est": "after 3D re-render + Noema check",
+ "cover_note": "B057-B065+B059.1 \u00b7 transcript LOCKED \u00b7 cap 79 (10/20 OFF)",
  "left": [
   "3D re-render (render_slot, one at a time): P1,2,5,6,7 fan as lit shaded tubes+cone heads, 13 heads, bend near origin",
   "P8/P9 slot strip in real 3D (not flat panels); P18 separate stacked yellow heads; P19/P20 cluster as lit tubes",
   "Audio B059.1+B060 takes (row 10372); Noema cross-check; Hadi stamp + last 1%"
  ],
- "changed": "v2->v3 (row 8534): P14/P15 duplicate merged (20 panels), visual_gate.parse_fresh layout bug fixed, fresh check vs 03:47 3D rules 10 CONFIRMED/10 OFF, score capped 79",
+ "changed": "v2->v3: P14/P15 merged, parse_fresh fixed, 10 CONF/10 OFF",
  "score": 79.0
 }
