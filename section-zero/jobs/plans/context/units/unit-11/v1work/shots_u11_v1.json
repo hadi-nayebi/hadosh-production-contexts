@@ -1,0 +1,803 @@
+[
+ {
+  "eye": [
+   6.0,
+   -24.0,
+   5.0
+  ],
+  "target": [
+   6.0,
+   0.2,
+   0.3
+  ],
+  "lens": 30,
+  "samples": 12,
+  "panel": 1,
+  "beat": "B095",
+  "map": {
+   "dim": 0.85,
+   "dim_alpha": 0.95
+  }
+ },
+ {
+  "eye": [
+   7.6,
+   -22.0,
+   3.2
+  ],
+  "target": [
+   7.6,
+   0.2,
+   0.0
+  ],
+  "lens": 30,
+  "samples": 12,
+  "panel": 2,
+  "beat": "B095.1",
+  "map": {
+   "hi": [
+    "boat"
+   ],
+   "hifam": [
+    "inventions"
+   ],
+   "dim": 0.45,
+   "dim_alpha": 0.6
+  },
+  "right": [
+   {
+    "kind": "add",
+    "u": 0.7,
+    "v": 0.55
+   }
+  ]
+ },
+ {
+  "eye": [
+   7.6,
+   -22.0,
+   3.2
+  ],
+  "target": [
+   7.6,
+   0.2,
+   0.0
+  ],
+  "lens": 30,
+  "samples": 12,
+  "panel": 3,
+  "beat": "B095.1",
+  "map": {
+   "dim": 0.45,
+   "dim_alpha": 0.6
+  },
+  "right": [
+   {
+    "kind": "chain",
+    "id": "c",
+    "words": [
+     "A",
+     "vessel",
+     "made",
+     "to",
+     "travel",
+     "on",
+     "water"
+    ],
+    "u": 0.63,
+    "v": 0.55,
+    "total": false
+   }
+  ]
+ },
+ {
+  "eye": [
+   7.6,
+   -22.0,
+   3.2
+  ],
+  "target": [
+   7.6,
+   0.2,
+   0.0
+  ],
+  "lens": 30,
+  "samples": 12,
+  "panel": 4,
+  "beat": "B095.2",
+  "map": {
+   "hi": [
+    "boat"
+   ],
+   "hifam": [
+    "inventions"
+   ],
+   "dim": 0.4,
+   "dim_alpha": 0.55
+  },
+  "right": [
+   {
+    "kind": "chain",
+    "id": "c",
+    "words": [
+     "A",
+     "vessel",
+     "made",
+     "to",
+     "travel",
+     "on",
+     "water"
+    ],
+    "u": 0.63,
+    "v": 0.55,
+    "link": "boat"
+   }
+  ]
+ },
+ {
+  "eye": [
+   7.6,
+   -22.0,
+   3.2
+  ],
+  "target": [
+   7.6,
+   0.2,
+   0.0
+  ],
+  "lens": 30,
+  "samples": 12,
+  "panel": 5,
+  "beat": "B095.3",
+  "map": {
+   "hi": [
+    "boat",
+    "house",
+    "lantern"
+   ],
+   "hifam": [
+    "inventions"
+   ],
+   "dim": 0.4,
+   "dim_alpha": 0.55
+  },
+  "right": [
+   {
+    "kind": "chain",
+    "id": "d0",
+    "words": [
+     "x1",
+     "x2",
+     "x3",
+     "x4",
+     "x5"
+    ],
+    "seed": 21,
+    "u": 0.64,
+    "v": 0.72,
+    "scale": 0.075,
+    "r": 0.026
+   },
+   {
+    "kind": "chain",
+    "id": "d1",
+    "words": [
+     "x1",
+     "x2",
+     "x3",
+     "x4"
+    ],
+    "seed": 22,
+    "u": 0.64,
+    "v": 0.55,
+    "scale": 0.075,
+    "r": 0.026
+   },
+   {
+    "kind": "chain",
+    "id": "d2",
+    "words": [
+     "x1",
+     "x2",
+     "x3",
+     "x4",
+     "x5",
+     "x6"
+    ],
+    "seed": 23,
+    "u": 0.64,
+    "v": 0.38,
+    "scale": 0.065,
+    "r": 0.026
+   }
+  ]
+ },
+ {
+  "eye": [
+   7.6,
+   -22.0,
+   3.2
+  ],
+  "target": [
+   7.6,
+   0.2,
+   0.0
+  ],
+  "lens": 30,
+  "samples": 12,
+  "panel": 6,
+  "beat": "B095.4",
+  "map": {
+   "hi": [
+    "boat"
+   ],
+   "hifam": [
+    "inventions"
+   ],
+   "dim": 0.4,
+   "dim_alpha": 0.55
+  },
+  "right": [
+   {
+    "kind": "chain",
+    "id": "c",
+    "words": [
+     "A",
+     "vessel",
+     "made",
+     "to",
+     "travel",
+     "on",
+     "water"
+    ],
+    "u": 0.63,
+    "v": 0.55,
+    "link": "boat",
+    "total_strength": 7
+   }
+  ]
+ },
+ {
+  "eye": [
+   7.6,
+   -22.0,
+   3.2
+  ],
+  "target": [
+   7.6,
+   0.2,
+   0.0
+  ],
+  "lens": 30,
+  "samples": 12,
+  "panel": 7,
+  "beat": "B095.5",
+  "map": {
+   "dim": 1.1,
+   "dim_alpha": 1.0
+  },
+  "right": [
+   {
+    "kind": "swarm",
+    "n": 140,
+    "urange": [
+     0.6,
+     0.95
+    ],
+    "vrange": [
+     0.3,
+     0.85
+    ]
+   }
+  ]
+ },
+ {
+  "eye": [
+   7.6,
+   -22.0,
+   3.2
+  ],
+  "target": [
+   7.6,
+   0.2,
+   0.0
+  ],
+  "lens": 30,
+  "samples": 12,
+  "panel": 8,
+  "beat": "B096",
+  "map": {
+   "dim": 0.4,
+   "dim_alpha": 0.55
+  },
+  "right": [
+   {
+    "kind": "chain",
+    "id": "c",
+    "words": [
+     "A",
+     "vessel",
+     "made",
+     "to",
+     "store",
+     "water"
+    ],
+    "u": 0.63,
+    "v": 0.55,
+    "swap": [
+     4
+    ],
+    "ghost": [
+     0.27,
+     0.05
+    ]
+   }
+  ]
+ },
+ {
+  "eye": [
+   7.6,
+   -22.0,
+   3.2
+  ],
+  "target": [
+   7.6,
+   0.2,
+   0.0
+  ],
+  "lens": 30,
+  "samples": 12,
+  "panel": 9,
+  "beat": "B096.1",
+  "map": {
+   "hi": [
+    "container"
+   ],
+   "hifam": [
+    "inventions"
+   ],
+   "dim": 0.4,
+   "dim_alpha": 0.55
+  },
+  "right": [
+   {
+    "kind": "chain",
+    "id": "c",
+    "words": [
+     "A",
+     "vessel",
+     "made",
+     "to",
+     "store",
+     "water"
+    ],
+    "u": 0.63,
+    "v": 0.55,
+    "swap": [
+     4
+    ],
+    "link": "container"
+   }
+  ]
+ },
+ {
+  "eye": [
+   7.6,
+   -22.0,
+   3.2
+  ],
+  "target": [
+   7.6,
+   0.2,
+   0.0
+  ],
+  "lens": 30,
+  "samples": 12,
+  "panel": 10,
+  "beat": "B097",
+  "map": {
+   "hi": [
+    "boat",
+    "lake",
+    "keeper",
+    "dawn"
+   ],
+   "hifam": [
+    "inventions",
+    "places",
+    "people",
+    "time"
+   ],
+   "dim": 0.4,
+   "dim_alpha": 0.55
+  },
+  "right": [
+   {
+    "kind": "chain",
+    "id": "s1",
+    "words": [
+     "The",
+     "boat",
+     "crossed",
+     "the",
+     "lake",
+     "before",
+     "dawn"
+    ],
+    "seed": 31,
+    "u": 0.62,
+    "v": 0.6,
+    "scale": 0.05,
+    "r": 0.024
+   }
+  ]
+ },
+ {
+  "eye": [
+   7.6,
+   -22.0,
+   3.2
+  ],
+  "target": [
+   7.6,
+   0.2,
+   0.0
+  ],
+  "lens": 30,
+  "samples": 12,
+  "panel": 11,
+  "beat": "B097.1",
+  "map": {
+   "hi": [
+    "lantern",
+    "shore"
+   ],
+   "hifam": [
+    "inventions",
+    "places"
+   ],
+   "dim": 0.4,
+   "dim_alpha": 0.55
+  },
+  "right": [
+   {
+    "kind": "chain",
+    "id": "s1",
+    "words": [
+     "The",
+     "boat",
+     "crossed",
+     "the",
+     "lake",
+     "before",
+     "dawn"
+    ],
+    "seed": 31,
+    "u": 0.62,
+    "v": 0.66,
+    "scale": 0.05,
+    "r": 0.022,
+    "total_strength": 2.0
+   },
+   {
+    "kind": "chain",
+    "id": "s2",
+    "words": [
+     "A",
+     "lantern",
+     "waited",
+     "on",
+     "the",
+     "far",
+     "shore"
+    ],
+    "seed": 32,
+    "u": 0.62,
+    "v": 0.45,
+    "scale": 0.05,
+    "r": 0.024
+   }
+  ]
+ },
+ {
+  "eye": [
+   7.6,
+   -22.0,
+   3.2
+  ],
+  "target": [
+   7.6,
+   0.2,
+   0.0
+  ],
+  "lens": 30,
+  "samples": 12,
+  "panel": 12,
+  "beat": "B097.2",
+  "map": {
+   "hi": [
+    "boat",
+    "keeper",
+    "lantern",
+    "story"
+   ],
+   "hifam": [
+    "inventions",
+    "people",
+    "ideas"
+   ],
+   "dim": 0.45,
+   "dim_alpha": 0.6
+  },
+  "right": [
+   {
+    "kind": "chain",
+    "id": "p",
+    "words": [
+     "s0",
+     "s1",
+     "s2",
+     "s3",
+     "s4",
+     "s5"
+    ],
+    "seed": 41,
+    "u": 0.62,
+    "v": 0.55,
+    "scale": 0.055,
+    "r": 0.03,
+    "vamp": 1.6
+   }
+  ]
+ },
+ {
+  "eye": [
+   7.0,
+   -28.0,
+   4.0
+  ],
+  "target": [
+   8.6,
+   0.2,
+   0.0
+  ],
+  "lens": 30,
+  "samples": 12,
+  "panel": 13,
+  "beat": "B097.3",
+  "map": {
+   "dim": 0.8,
+   "dim_alpha": 0.9
+  },
+  "right": [
+   {
+    "kind": "nest",
+    "u": 0.62,
+    "v": 0.5,
+    "chapters": 3,
+    "depth": 14
+   }
+  ]
+ },
+ {
+  "eye": [
+   7.6,
+   -22.0,
+   3.2
+  ],
+  "target": [
+   7.6,
+   0.2,
+   0.0
+  ],
+  "lens": 30,
+  "samples": 12,
+  "panel": 14,
+  "beat": "B098",
+  "map": {
+   "dim": 0.45,
+   "dim_alpha": 0.6
+  },
+  "right": [
+   {
+    "kind": "window",
+    "box": [
+     0.6,
+     0.28,
+     0.96,
+     0.82
+    ],
+    "d": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "kind": "swarm",
+    "n": 45,
+    "urange": [
+     0.62,
+     0.86
+    ],
+    "vrange": [
+     0.34,
+     0.76
+    ],
+    "seed": 14
+   },
+   {
+    "kind": "chain",
+    "id": "pr",
+    "words": [
+     "p1",
+     "p2",
+     "p3"
+    ],
+    "seed": 51,
+    "u": 0.84,
+    "v": 0.4,
+    "scale": 0.03,
+    "cols": [
+     "#5fe0d6"
+    ],
+    "total_col": "#8ff5ec",
+    "r": 0.03
+   }
+  ]
+ },
+ {
+  "eye": [
+   7.6,
+   -22.0,
+   3.2
+  ],
+  "target": [
+   7.6,
+   0.2,
+   0.0
+  ],
+  "lens": 30,
+  "samples": 12,
+  "panel": 15,
+  "beat": "B098.1",
+  "map": {
+   "hi": [
+    "story"
+   ],
+   "hifam": [
+    "ideas"
+   ],
+   "dim": 0.45,
+   "dim_alpha": 0.6
+  },
+  "right": [
+   {
+    "kind": "window",
+    "box": [
+     0.6,
+     0.28,
+     0.96,
+     0.82
+    ],
+    "d": [
+     -1.5,
+     1.5
+    ]
+   },
+   {
+    "kind": "chain",
+    "id": "w",
+    "words": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e"
+    ],
+    "seed": 61,
+    "u": 0.63,
+    "v": 0.42,
+    "scale": 0.055,
+    "r": 0.03,
+    "ghost": [
+     0.24,
+     0.0
+    ]
+   },
+   {
+    "kind": "chain",
+    "id": "pr",
+    "words": [
+     "p1"
+    ],
+    "seed": 52,
+    "u": 0.86,
+    "v": 0.55,
+    "scale": 0.05,
+    "cols": [
+     "#5fe0d6"
+    ],
+    "total": false,
+    "r": 0.035
+   }
+  ]
+ },
+ {
+  "eye": [
+   7.6,
+   -22.0,
+   3.2
+  ],
+  "target": [
+   7.6,
+   0.2,
+   0.0
+  ],
+  "lens": 30,
+  "samples": 12,
+  "panel": 16,
+  "beat": "B098.2",
+  "map": {
+   "dim": 0.3,
+   "dim_alpha": 0.45
+  },
+  "right": [
+   {
+    "kind": "chain",
+    "id": "w",
+    "words": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e"
+    ],
+    "seed": 61,
+    "u": 0.62,
+    "v": 0.45,
+    "scale": 0.055,
+    "r": 0.03,
+    "link": "story"
+   }
+  ]
+ },
+ {
+  "eye": [
+   7.6,
+   -22.0,
+   3.2
+  ],
+  "target": [
+   7.6,
+   0.2,
+   0.0
+  ],
+  "lens": 30,
+  "samples": 12,
+  "panel": 17,
+  "beat": "B098.3",
+  "map": {
+   "dim": 0.35,
+   "dim_alpha": 0.5
+  },
+  "right": [
+   {
+    "kind": "split",
+    "u": 0.68,
+    "v": 0.52,
+    "dirs": [
+     [
+      0.12,
+      0.13,
+      1.0
+     ],
+     [
+      0.13,
+      -0.12,
+      0.45
+     ]
+    ]
+   }
+  ]
+ }
+]

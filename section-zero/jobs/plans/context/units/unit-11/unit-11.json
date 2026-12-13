@@ -1,35 +1,69 @@
 {
   "unit_id": "unit-11",
-  "title": "Thin out: language space and the text calculator",
+  "title": "Words add up: phrases, definitions, sentences, books, the prompt",
   "beats": [
-    "B082.4",
-    "B083",
-    "B084",
-    "B085",
-    "B086",
-    "B086.1",
-    "B086.2",
-    "B086.3",
-    "B086.4"
+    "B095",
+    "B095.1",
+    "B095.2",
+    "B095.3",
+    "B095.4",
+    "B095.5",
+    "B096",
+    "B096.1",
+    "B097",
+    "B097.1",
+    "B097.2",
+    "B097.3",
+    "B098",
+    "B098.1",
+    "B098.2",
+    "B098.3"
   ],
-  "beat_count": 9,
-  "boundary": {
-    "starts": "B082d thin hundreds of thousands of arrows to a handful (B082d)",
-    "ends": "B086d \"keep the meaning, change the language: a text calculator\" (B086d)",
-    "excludes": "B082c and earlier = old unit-14; B086e onward = old unit-16"
-  },
-  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
-  "cut_range_s": "CLK by narration (ChatGPT numbering diverges after B068)",
-  "talking_point": "13-arrow drop, same idea in another language (barco, casa), translation as a step, training text, text calculator named",
-  "arc": "ARC-11, ARC-12",
-  "sources": "HADI_ARC ARC-11/12; Doc 05:27Z/05:32Z/05:34Z; B082d/B083.md camera (2D projection)",
+  "beat_count": 16,
+  "boundary": "Opens after Unit 10 B094.1 'And if small pieces like ness can add up, so can whole words.' with B095 (silent ~4 s zoom out to the full token-space view; map slides left) and B095.1 'Boat and ness added up to boatness…'; ends B098.3 'But adding has a catch. The same word doesn't always point the same way.' → Unit 12 (attention, bank).",
+  "compartment": "JSON object compartment: one unit = variable beat count",
+  "cut_range_s": "CLK by narration (no cut picture for this storyline; ~95 s est.)",
+  "talking_point": "pieces add up: phrase → boat; dictionaries = definitions = equations; training solves millions at once; change one word → container; sentences (keeper, lantern) → paragraphs, chapters, books; a prompt is a direction in the context window, one more piece turns the whole window; later-series plug; catch: same word doesn't always point the same way → attention",
+  "arc": "ARC-12/ARC-15",
+  "sources": "units/unit-11/TRANSCRIPT_LOCKED.md (= TRANSCRIPT_v3.md); TRANSCRIPT_v1–v2; STANDARDS.md; hadi-chat 2026-12-13 03:24/03:59/04:29/04:37",
   "hold_beats": [],
   "low_hadi_words": false,
-  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
-  "maturity": "old 21-unit map boundary, NOT discussed with Hadi (renumbered unit-15→unit-11 by UNIT-ANCHOR-2303)",
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12); boundary set by Hadi 2026-12-13 03:59 EST (Unit 11 brief)",
+  "maturity": "Transcript LOCKED 2026-12-13 04:37 EST. Visual PDF v1 next (all NEW VISUAL; Hadi 03:47 real-3D rules).",
   "plan_ready": false,
   "json_writes": 0,
-  "prev_unit_id_21map": "unit-15",
-  "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-15; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5 | 23:40 EST: Hadi confirmed Unit 6 = B057–B065 + B059.1 (23:29), old unit-07 (B063–B065) absorbed; renumbered unit-12→unit-11.",
-  "beat_ids_note": "BEAT-IDS-2308: ids per plans/context/BEAT_IDS.md (Hadi 23:08; inserted beats = point numbers, letters = versions)"
+  "transcript_status": "LOCKED by Hadi 2026-12-13 04:37 EST ('Okay, this is very good. Let's lock it. Uh this was actually quick and nice. Let's lock this. and go to the next unit.'); default frozen, changes ALT only or in PDF/visual build cycles",
+  "transcript_file": "units/unit-11/TRANSCRIPT_LOCKED.md",
+  "visual_gate": "80% GATE = ACTUAL VISUALS: nothing in Unit 11 is in the film yet → every panel NEW VISUAL (not yet in film); any panel without a confirmed visual caps at 79. Hadi 2026-12-13 03:47 rules: real high-quality 3D geometry (tubes/cones, lit), no 2D fans, no flat planes/shaded areas, local-origin bending by seeded equations, film style of Unit 5 P10–P12; ≤79 until Hadi reviews clear visuals. Layout (Hadi 03:59): token-space map left, words with arrows right, matching families light up.",
+  "retired_beats": {
+    "ids": [
+      "B099",
+      "B102"
+    ],
+    "why": "old unit-15 beats (B095–B102 range) not in locked Unit 11 v3; B097a is alias of B097.1"
+  },
+  "next_units": {
+    "unit-12": "attention (bank; how attention adjusts directions; training types) — open, Hadi briefing 2026-12-13 04:37",
+    "unit-13": "prediction, probably last (order vs Unit 12 under discussion 04:37)"
+  },
+  "rows": {
+    "lock": 11812,
+    "tx": 11822,
+    "pdf": 11832
+  },
+  "prev_retired_tombstone": {
+    "title": "Thin out: language space and the text calculator",
+    "beats": [
+      "B082.4",
+      "B083",
+      "B084",
+      "B085",
+      "B086",
+      "B086.1",
+      "B086.2",
+      "B086.3",
+      "B086.4"
+    ],
+    "note": "old 21-unit-map unit-15→unit-11 (thin out/language space), absorbed into unit-09 by Hadi 03:03"
+  }
 }

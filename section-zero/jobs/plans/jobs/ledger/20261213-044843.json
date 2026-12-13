@@ -1,0 +1,98 @@
+[
+ {
+  "job_id": "REVIEW-5423",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11792.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "effective yes: independent structured review count 1466 (yes1261 no205) == STATS.csv 1466, jobviews --check identical, planted 8/8; verdict in 5423 review block",
+  "enqueued_at": 1797154968.3342602
+ },
+ {
+  "job_id": "REVIEW-5449",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11842.md",
+   "jobs/ctx/5449.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "effective yes: 50361-char synthetic envelope default 20000 truncates/parse fails, --full/--out parse intact, zero GitHub calls",
+  "enqueued_at": 1797155167.8485608
+ },
+ {
+  "job_id": "SYNC-MERGE-0448",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11343.md",
+   "jobs/ctx/11353.md",
+   "jobs/ctx/11521.md",
+   "jobs/ctx/1507.md",
+   "jobs/ctx/1828.md",
+   "jobs/ctx/1829.md",
+   "jobs/ctx/1830.md",
+   "jobs/ctx/3255.md",
+   "jobs/ctx/3266.md",
+   "jobs/ctx/5932.md"
+  ],
+  "lines_added": 118,
+  "lines_removed": 83,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0448",
+  "author": "ravi",
+  "files": [
+   "context/UNITS.md",
+   "context/units/unit-05/v4work/render/p14.proj.json",
+   "context/units/unit-05/v4work/render/p15.proj.json",
+   "context/units/unit-07/spec_u07_v2.py",
+   "context/units/unit-10/appendix_v1.json",
+   "context/units/unit-10/build_pdf_u10.py",
+   "context/units/unit-10/desc_v1.json",
+   "context/units/unit-10/make_desc_v1.py",
+   "context/units/unit-10/panels_u10.py",
+   "context/units/unit-10/v1work/render/p01.proj.json",
+   "context/units/unit-10/v1work/render/p02.proj.json",
+   "context/units/unit-10/v1work/render/p03.proj.json",
+   "context/units/unit-10/v1work/render/p04.proj.json",
+   "context/units/unit-11/PROMPTS.md",
+   "context/units/unit-11/unit-11.json",
+   "context/units/unit-11/v1work/data_u11_v1.json",
+   "context/units/unit-11/v1work/gen_data_u11.py",
+   "context/units/unit-11/v1work/render/p01.proj.json",
+   "context/units/unit-11/v1work/scene_u11_v1.py",
+   "context/units/unit-11/v1work/shots_u11_v1.json"
+  ],
+  "lines_added": 3183,
+  "lines_removed": 83,
+  "beat_bytes": {
+   "UNITS.md": [
+    27911,
+    30057
+   ],
+   "PROMPTS.md": [
+    0,
+    974
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 20 drifted text files"
+ }
+]
