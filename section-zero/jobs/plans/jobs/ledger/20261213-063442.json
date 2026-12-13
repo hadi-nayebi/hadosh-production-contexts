@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "TOOLS-SKEL-CREDIT-SZNEXT",
+  "author": "ravi",
+  "files": [
+   "context/reports/TOOLS-SKEL-CREDIT-SZNEXT.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/5673.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "TOOLS-SKEL-CREDIT-SZNEXT.md": [
+    0,
+    2817
+   ]
+  },
+  "steps": [
+   "execute/pending: TLDR-0604 needs-target->pending target jobgrowth.py measurable SKEL credit; plus 5673/5674/2440 pending, L-488/L-490, HQ ack"
+  ],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "jobgrowth credits sz-next staging/pusher batch-message ids (parse_batch_message_ids, strict header, +0/-0 never credited); SKEL no-growth 85+7=92 -> 7 real no-change; planted --self-test PASS",
+  "enqueued_at": 1797160690.544409
+ },
+ {
+  "job_id": "REV-0613-1213",
+  "author": "ravi",
+  "files": [
+   "context/B074.md",
+   "jobs/ctx/12432.md",
+   "jobs/ctx/12493.md",
+   "jobs/ctx/12510.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B074.md": [
+    144571,
+    144571
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 6 C rows 0309/0317/0319/0320/0322/0325: 3 yes 3 no, 19-key blocks, B074 cite fix, redos 12493/12510",
+  "enqueued_at": 1797161410.1336956
+ },
+ {
+  "job_id": "SWEEP-0634",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/render/p25.proj.json",
+   "context/units/unit-07/render_v2/log_r14.txt",
+   "context/units/unit-07/render_v2/rt14.json",
+   "context/units/unit-11/v1work/render/p16.proj.json"
+  ],
+  "lines_added": 151,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

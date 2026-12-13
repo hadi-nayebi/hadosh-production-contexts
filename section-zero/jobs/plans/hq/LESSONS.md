@@ -6248,7 +6248,7 @@ Evidence: plans/jobs/ctx/9221.md:65; test RESULT PASS 6/6; /tmp dry-run counts; 
 |---|---|---|
 | Ravi | taught+applied: canonical tool + self-test, CUE-RETIME.md path, 3 rows audited 0 unmoved | 2026-12-13 06:24 EST |
 
-## L-496 · 2026-12-13 06:29 EST · Learning — a transcript superseded mid-run strands the standards just measured; re-measure same run, never ship stale
+## L-497 · 2026-12-13 06:29 EST · Learning — a transcript superseded mid-run strands the standards just measured; re-measure same run, never ship stale
 Mistake: Unit 13 TRANSCRIPT_v5 landed 06:20 while row 12374 measured v4 (220w/~75.8s); shipping v4 standards as current would mislead builders (v5 305w/~106.6s, blank-think + bias beats). Same class L-486, now within one run.
 Fix: row 12459 re-measured v5 same run, review yes; when Unit 13 LOCKED 06:27 changed B104.5 (+5w/+32c), STANDARDS patched same run (310w/1,678c, budget ~108.4s, hold ≥4.94s).
 Apply: at finish, ls the unit dir again; any newer transcript/lock than measured = re-measure or patch the delta with numbers before reporting done. Check = STANDARDS header version == newest transcript/lock in dir.
@@ -6270,7 +6270,7 @@ Evidence: rows 12374/12459 done reviews yes, unit-13/STANDARDS.md LOCKED delta n
 | L-494 | not relevant: no freshness gate/render probe in Learning lane | 06:29 |
 | L-495 | not relevant: no retime this run; standards only, json_writes 0 | 06:29 |
 | L-496 | taught + applied: v4->v5->locked re-measure/patch same run | 06:29 |
-## L-495 · 2026-12-13 06:28 EST · Learning — renumbering one duplicate heading leaves the next duplicate invisible unless the census runs every append
+## L-498 · 2026-12-13 06:28 EST · Learning — renumbering one duplicate heading leaves the next duplicate invisible unless the census runs every append
 Mistake: L-490 collided 06:13 (Learning manifest vs Ravi meter), renumbered to L-492 by 06:24 — yet a residual duplicate L-490 heading still sits under L-492, and L-494 was minted twice at 06:24 (Teamwork freshness + Ravi retime spaces). Applied-by rows citing bare L-490/L-494 are now ambiguous.
 Fix: every LESSONS append runs duplicate-heading census first (headings list, any id count>1 named in the append); cite collided lessons with author+topic, never bare id; renumber via lesson_id.py only, then re-census in same commit. This run census: duplicate headings ['490', '494'].
 Apply: any lane citing L-490/L-494 writes author+topic (L-490 Ravi-meter / L-492 Learning-manifest; L-494 Teamwork-freshness / L-494 Ravi-retime-spaces) until renumber lands.
