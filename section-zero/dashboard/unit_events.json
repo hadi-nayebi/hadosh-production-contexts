@@ -43,9 +43,9 @@
   "src": "units/unit-08/TRANSCRIPT_LOCKED.md + main chat 02:18"
  },
  "unit-11": {
-  "proposed": "2026-12-13 03:25",
-  "pdf": "transcript v6 proposed 03:40 (Hadi 03:35 visual walk; ending = direction boat borrowed to form boatness)",
-  "src": "units/unit-10/TRANSCRIPT_v6.md + main chat 03:35-03:36"
+  "locked": "2026-12-13 03:59",
+  "pdf": "transcript v7 LOCKED by Hadi 03:59 (adjustments only in PDF build cycles)",
+  "src": "units/unit-10/TRANSCRIPT_LOCKED.md + main chat 03:59"
  },
  "unit-09": {
   "locked": "2026-12-13 03:03",
@@ -53,9 +53,8 @@
   "src": "units/unit-09/TRANSCRIPT_LOCKED.md + main chat 03:03"
  },
  "unit-12": {
-  "proposed": "2026-12-13 03:25",
-  "pdf": "HELD by Hadi 03:36: don't give Unit 11 yet — stabilize Unit 10 first (transcript v1 exists, not presented)",
-  "src": "main chat 03:36 Hadi + units/unit-11/TRANSCRIPT_v1.md",
-  "held": "2026-12-13 03:36"
+  "proposed": "2026-12-13 04:00",
+  "pdf": "transcript v2 proposed (opened by Hadi 03:59 after Unit 10 lock; held state lifted)",
+  "src": "main chat 03:59 + units/unit-11/TRANSCRIPT_v2.md"
  }
 }

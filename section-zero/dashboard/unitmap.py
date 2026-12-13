@@ -125,7 +125,13 @@ def build():
                 if 'LOCKED by Hadi' in open(f, encoding='utf-8', errors='replace').read(400):
                     lock = True
         newest = _newest_transcript(tdir) if (tdir in slot_dirs or uid in override) and not lock else None
-        if newest:
+        if lock and uid in override:
+            # Locked slot whose json is a different/empty container (Unit 10 lock 03:59:
+            # json unit-11 empty, beats live in units/unit-10/TRANSCRIPT_LOCKED.md).
+            ti = _transcript_ids(lockf)
+            if ti:
+                src_ids, src = ti, os.path.relpath(lockf, CTX)
+        elif newest:
             ti = _transcript_ids(newest)
             if ti:
                 src_ids, src = ti, os.path.relpath(newest, CTX)
@@ -224,6 +230,8 @@ def self_test(um=None, planted=False):
                 errs.append(f"stale transcript version: {u['label']} title/chips name v{named} but source is v{m.group(1)}")
     seen = set(ids)
     for u in um['units']:
+        if not [b for b in u['beats'] if not b.get('hinge')]:
+            errs.append(f"empty unit tile: {u['label']} ({u['file']}, source {u.get('beat_source')})")
         for b in u['beats']:
             if not b.get('hinge') and b['id'] not in seen:
                 errs.append(f"unit-listed beat missing: {b['id']} ({u['label']})")
