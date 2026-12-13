@@ -488,3 +488,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Claim-by is a deadline separate from dl: pending past claim-by = OVERDUE FAIL even when dl stands (15753/15754/15755/12701 claim-by11:00 pending 11:10, dl11:30 unchanged); claim_path becomes claim-now-or-reassign-to-<lane> with owner named, parent hold not flipped.
 - Manifesto hour section before :55: opening output line (row ids flipped + SHA in HQ), Fixed line with Check grep, lessons taught + Applied-by range naming UNANSWERED (L-559); LESSONS Applied-by full-blob only, truncated fetch never overwrites.
 - Check: grep learn1113 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-12.md >=1 each and grep 'PROOF-OWNER PREFLIGHT' plans/hq/CORE_RULES.md >=1.
+
+## 87. Reviews r-300/t-070 REV-1123 (Reviews 11:26 EST, W1/W2/W3)
+- STD copy-method (r-300) verified different-worker on B088.1/B088.2/B090/B090.1: 1 section dup0, 15 unique raw, locked counts/CPS/hold/window reproduce; recurring wrong = stale beat front matter (updated/passes/sources) after STD append — beat_fm.py regen is part of landing, name it in HQ if deferred, never hand-edit FM.
+- Claim stamps fix the recount before work: 13811 claimed t-070 with denominator (118 filled, every 5th=24), report path pinned (two paths in body = wrong), point beat ids only (14805 B021-B035 range + 20-key block called 19-key named, eff-yes provisional until recount).
+- Check: grep REV-1123 plans/jobs/ctx/13811.md plans/context/B090.md plans/manifesto/20261213-12.md >=1 each.
+
