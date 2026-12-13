@@ -162,10 +162,10 @@ for p in P: panel_at(_dummy, _dd, p, 0, 0)   # letters every panel once at story
 # uncropped 16:9 frames; balloons = the same code-placed lettering as the 2x2 pages, scaled with the panel)
 CM, CG, CT = 118, 26, 150; UW = W - 2 * CM
 CB = round((2 * (UW - CG) + CG * 16 / 9) / 3); CBH = round(CB * 9 / 16); CS = UW - CG - CB; CSH = round(CS * 9 / 16)
-CPAGES = [('B057 · our workshop map had a limit', [1, 2, 3], 2), ('B058-B059 · home or patrol, many more properties', [4, 5, 6], 5),
-          ('B059-B060 · choose a different three (slot machine, NEW VISUAL)', [7, 8, 9], 8), ('B060-B061 · similar uses, similar directions', [10, 11, 12], 10),
-          ('B061-B062 · stay aboard, the little step', [13, 14, 15], 14), ('B063-B064 · copy, grow, toward a house', [16, 17, 18], 17),
-          ('B064-B065 · the cluster and its average', [19, 20, 21], 21)]
+CPAGES = [('B057-B059 · the limit, home or patrol, more properties', [1, 2, 3, 4, 5, 6], 2),
+          ('B059-B061 · choose a different three (NEW VISUAL), similar uses', [7, 8, 9, 10, 11], 9),
+          ('B061-B063 · stay aboard, the little step, take a copy (NEW VISUAL)', [12, 13, 14, 15, 16], 14),
+          ('B063-B065 · grow, toward a house, the cluster (NEW VISUAL)', [17, 18, 19, 20, 21], 20)]
 def clayout(ns, big, k):
     rest = [n for n in ns if n != big]; left = k % 2 == 0
     bx = CM if left else CM + CS + CG; sx = CM + CB + CG if left else CM

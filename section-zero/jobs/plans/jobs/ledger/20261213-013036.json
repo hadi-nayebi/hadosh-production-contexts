@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "TLDR-0125",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-0125.md",
+   "jobs/ctx/10721.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-0125.md": [
+    0,
+    253
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "2318/2405/2407 needs-target->pending B060/B105/B078",
+  "enqueued_at": 1797143212.3110569
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-012747.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 0397972 ledger (1 jobs)",
+  "enqueued_at": 1797143267.724066
+ },
+ {
+  "job_id": "CTX-W-B010",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-W-B010.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-CTX-W-B010.md": [
+    0,
+    408
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-W-B010 (REVIEW-CTX-0113)",
+  "enqueued_at": 1797143271.511462
+ },
+ {
+  "job_id": "REVIEW-CTX-0113",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10709.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review batch B008-B013 done",
+  "enqueued_at": 1797143308.8182015
+ },
+ {
+  "job_id": "SWEEP-0130",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/build_pdf_u06.py",
+   "stage_inbox/_landed/LAYER-B063-2.json"
+  ],
+  "lines_added": 19,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
