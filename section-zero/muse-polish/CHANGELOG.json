@@ -5,17 +5,20 @@
  "entries": [
   {
    "version": "v99",
-   "date": "Sun, Dec 13, 2026 EST",
-   "title": "📱 Plays on a phone: sound streams around the playhead",
+   "date": "Sun, Dec 13, 5:15 PM EST",
+   "title": "🧱 Beat compartments: the film can no longer drift out of sync",
    "bullets": [
-    "The player no longer downloads and decodes every sound file before Play (about 163 MB, ~309 MB of decoded sound in memory)",
-    "Now it loads the music plus the next ~10 seconds of voice, starts, and keeps fetching about a minute ahead while it plays; far-away sound is released from memory",
-    "Works from any start point (?t=B060, ?t=B104). Add ?audio=all to load everything first, the old way",
-    "Player code only (generic, for any video); no change to the film's JSON, timing or takes"
+    "You asked for a structure where the 1:24 drift is impossible. This is it: no film time is stored anywhere in the JSON any more",
+    "Each beat is a closed box. Inside it, everything is timed from the beat's own start: its voice, its layers, its pauses",
+    "The film's timing is worked out from the beats in order, like edits on a timeline. Change one pause value and everything after it moves together: voice, picture and music",
+    "Every voice mode now shares one starting point per line: Ravi's first word lands exactly where yours does. There is no second copy of the timing left to go stale",
+    "Music joins are pinned to beats, not seconds. A longer clone take grows its own beat instead of overlapping the next line",
+    "The validator refuses any edit that writes a film second back in, any overlapping narration, and any layer that outlives its beat (36 planted bad cases, all caught)",
+    "Same film: all 195 beats, the music joins and 12 checked frames are identical to v98; only Ravi takes shifted by up to 0.29 s so their first word aligns with yours"
    ],
-   "beats": "all",
-   "timecode": "0:00–end",
-   "tag": "PLAYER",
+   "beats": "B001–B107.4 (whole film)",
+   "timecode": "0:00–20:15",
+   "tag": "LIVE CHANGE",
    "commit": "see git log"
   },
   {

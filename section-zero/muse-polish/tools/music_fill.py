@@ -109,7 +109,10 @@ def fill(first, n, nxt):
 # ---- anchors -> film bar index K (bar K+1 of the film grid starts at d0 + K*bar)
 anchors = [{'beat': None, 'bar': P.get('start_bar', 1), 'K': 0, 't': 0.0, 'why': 'film start'}]
 for x in P['anchors']:
-    if 'at_s' in x: t = float(x['at_s']); x = {'beat': f"t={x['at_s']}", **x}   # anchor by film time (e.g. keep a join that is already live)
+    if 'at_s' in x: sys.exit('music_fill: anchor at_s is film seconds; anchor to a beat: {"at": ["Bxxx", offset], "bar": n}')
+    if isinstance(x.get('at'), list):                                        # beat anchor ["Bxxx", offset]
+        if x['at'][0] not in times: sys.exit(f"music_fill: anchor beat {x['at'][0]} has no time ({src})")
+        t = times[x['at'][0]] + float(x['at'][1]); x = {'beat': x['at'][0], **x}
     elif x['beat'] not in times: sys.exit(f"music_fill: anchor beat {x['beat']} has no time ({src})")
     else: t = times[x['beat']]
     K = round((t - d0) / bar)
@@ -135,7 +138,9 @@ s0 = 0
 for k in range(1, len(seq) + 1):
     if k < len(seq) and seq[k] == seq[k - 1] + 1: continue   # continuous: no edit (an anchor reached by playing on is just met)
     bars = [seq[s0], seq[k - 1]]; at = round(d0 + s0 * bar, 4)
-    e = {'bars': bars, 'at': at}
+    _sb = sorted(times.items(), key=lambda kv: kv[1])                        # edits anchor to beats, never seconds
+    _bid = [b for b, st in _sb if st <= at + 1e-9][-1] if _sb else None
+    e = {'bars': bars, 'at': [_bid, round(at - times[_bid], 6)] if _bid else at}
     if not edits: e['pre_s'] = d0; why = 'score from its first bar on the film grid'
     else:
         sm = seam(bars[0], edits[-1]['bars'][1]); ax = anchorK.get(s0)
@@ -144,12 +149,12 @@ for k in range(1, len(seq) + 1):
         if ax and ax.get('as_fill'): ax = None        # anchor that keeps a fill join: crossfade/why by the fill rule
         xb = xr['beats'][2] if ax else (xr['beats'][0] if sm >= xr['seam_hi'] else xr['beats'][1] if sm >= xr['seam_lo'] else xr['beats'][2])
         e['xfade_beats'] = xb; e['seam'] = round(sm, 3)
-        why = (f"anchor: bar {bars[0]} on {ax['beat']} ({ax['t']:.3f} s, downbeat {at - ax['t']:+.3f} s) - {ax.get('why', '')}" if ax
+        why = (f"anchor: bar {bars[0]} on {ax['beat']} (downbeat {at - ax['t']:+.3f} s from the beat) - {ax.get('why', '')}" if ax
                else f"fill: loop seam {sm:.2f} (bar {edits[-1]['bars'][1]} -> {bars[0]})")
     e['why'] = why
     edits.append(e); s0 = k
-gen = {'edits': edits, 'generated': {'by': 'tools/music_fill.py', 'times': src, 'end_s': round(end, 3),
-       'closing_downbeat_s': round(d0 + Kclose * bar, 3)}}
+gen = {'edits': edits, 'generated': {'by': 'tools/music_fill.py', 'times': src,
+       'note': 'derived: end = last beat end; closing downbeat = last edit anchor + its bars'}}
 
 rep = {'times': src, 'end': end, 'segments': len(edits), 'joins': len(edits) - 1,
        'anchors': [{'beat': x['beat'], 'bar': x['bar'], 'beat_t': round(x['t'], 3), 'downbeat_t': round(d0 + x['K'] * bar, 3),

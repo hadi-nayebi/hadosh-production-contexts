@@ -8,8 +8,6 @@
    "id": "B006",
    "title": "Find the next move",
    "unit": "U01",
-   "start": 20.3,
-   "end": 23.9,
    "purpose": "Find the next move — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M06"
@@ -60,14 +58,19 @@
      "voice-07"
     ]
    },
-   "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)"
+   "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     20.3,
+     23.9
+    ]
+   },
+   "src": "plans/context/units/unit-01/transcript-beats.md#B006"
   },
   {
    "id": "B007",
    "title": "Words, numbers and language models",
    "unit": "U01",
-   "start": 23.9,
-   "end": 33.478,
    "purpose": "Words, numbers and the Transformer — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M03"
@@ -127,14 +130,19 @@
      "voice-07"
     ]
    },
-   "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)"
+   "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     23.9,
+     33.478
+    ]
+   },
+   "src": "plans/context/units/unit-01/transcript-beats.md#B007"
   },
   {
    "id": "B008",
    "title": "A tool for the series",
    "unit": "U01",
-   "start": 33.478,
-   "end": 38.578,
    "purpose": "A tool for the series — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M14"
@@ -191,14 +199,19 @@
      "voice-09"
     ]
    },
-   "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)"
+   "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     33.478,
+     38.578
+    ]
+   },
+   "src": "plans/context/units/unit-01/transcript-beats.md#B008"
   },
   {
    "id": "B009",
    "title": "One number for every word",
    "unit": "U02",
-   "start": 38.578,
-   "end": 46.112,
    "purpose": "One number for every word — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M01",
@@ -246,14 +259,19 @@
      "voice-09"
     ]
    },
-   "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review). Camera push: Hadi-locked even-speed look, JSON track camera-push-pose"
+   "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review). Camera push: Hadi-locked even-speed look, JSON track camera-push-pose",
+   "timing": {
+    "src": [
+     38.578,
+     46.112
+    ]
+   },
+   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B009"
   },
   {
    "id": "B010",
    "title": "Decode four",
    "unit": "U02",
-   "start": 46.112,
-   "end": 50.812,
    "purpose": "Decode four — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -282,7 +300,14 @@
      "voice-10"
     ]
    },
-   "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)"
+   "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     46.112,
+     50.812
+    ]
+   },
+   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B010"
   }
  ],
  "nodes": {
@@ -5328,22 +5353,42 @@
   "ravi-b007": {
    "src": "assets/audio/voice/placeholder-ravi/B007_ravi.wav",
    "sha256": "34a3a55cfc8e5df057444678bc30f2a3bbbee43b858d49789140fe8c1cdfe108",
-   "note": "Ravi TTS take (not Hadi's voice) for B007: \"Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.\" 9.760 s (take 8.340 s, silence-padded to slot). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+   "note": "Ravi TTS take (not Hadi's voice) for B007: \"Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.\" 9.760 s (take 8.340 s, silence-padded to slot). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode.",
+   "dur_s": 9.76,
+   "speech_s": [
+    0.11,
+    8.02
+   ]
   },
   "ravi-b008": {
    "src": "assets/audio/voice/placeholder-ravi/B008_ravi.wav",
    "sha256": "c15de53830a9404a2cb690f4dc48e5b311a901e03f2c157520ffe69f514bc439",
-   "note": "Ravi TTS take (not Hadi's voice) for B008: \"And the picture you develop here will be one of our tools throughout the rest of the series.\" 4.440 s (take 4.440 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+   "note": "Ravi TTS take (not Hadi's voice) for B008: \"And the picture you develop here will be one of our tools throughout the rest of the series.\" 4.440 s (take 4.440 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode.",
+   "dur_s": 4.439583,
+   "speech_s": [
+    0.07,
+    4.39
+   ]
   },
   "ravi-b009": {
    "src": "assets/audio/voice/placeholder-ravi/B009_ravi.wav",
    "sha256": "ffa0e229dfb7ecfa5083beb6f979547c444d800dc53144f558407d2b389d3f49",
-   "note": "Ravi TTS take (not Hadi's voice) for B009: \"Let’s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight.\" 7.392 s (take 7.392 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+   "note": "Ravi TTS take (not Hadi's voice) for B009: \"Let’s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight.\" 7.392 s (take 7.392 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode.",
+   "dur_s": 7.392375,
+   "speech_s": [
+    0.58,
+    7.28
+   ]
   },
   "ravi-b010": {
    "src": "assets/audio/voice/placeholder-ravi/B010_ravi.wav",
    "sha256": "f6562f96d4e9b739ec6ad9c7e5ef8459e9c630e4ff859394b1be6f15578c6370",
-   "note": "Ravi TTS take (not Hadi's voice) for B010: \"Give the computer a four and this list, and it can look up the word yacht.\" 4.880 s (take 4.880 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+   "note": "Ravi TTS take (not Hadi's voice) for B010: \"Give the computer a four and this list, and it can look up the word yacht.\" 4.880 s (take 4.880 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode.",
+   "dur_s": 4.879917,
+   "speech_s": [
+    0.24,
+    4.62
+   ]
   }
  },
  "audio_runs": {
@@ -5351,10 +5396,6 @@
    {
     "id": "voice-07",
     "asset": "ravi-b007",
-    "time": [
-     23.605,
-     33.365
-    ],
     "gain": 0.8509,
     "why": "B007 line (final take). Starts 0.35 s after B006's speech ends. The take is longer than the old one, so every clip after it moves by delta_after_b007 = 2.145 s (see b007_formula). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
@@ -5365,15 +5406,13 @@
      },
      "previous": "voice-07-take"
     },
-    "why_voice": "P110: B007 wording is final (\"…the language model that researchers at Google built.\"); the only Hadi recording says the rejected \"transformers\" line, so both modes play the Ravi take until Hadi's clone of the ticked wording arrives (HQ m-muse-012)."
+    "why_voice": "P110: B007 wording is final (\"…the language model that researchers at Google built.\"); the only Hadi recording says the rejected \"transformers\" line, so both modes play the Ravi take until Hadi's clone of the ticked wording arrives (HQ m-muse-012).",
+    "beat": "B007",
+    "at": -0.185
    },
    {
     "id": "voice-08",
     "asset": "voice-08",
-    "time": [
-     33.5783,
-     38.0033
-    ],
     "gain": 0.8705,
     "why": "B008 line. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "fadeIn": 0.01,
@@ -5383,39 +5422,44 @@
      "hadi": "voice-08",
      "ravi": "ravi-b008",
      "previous": null
-    }
+    },
+    "beat": "B008",
+    "at": 0.1403
    },
    {
     "id": "voice-09",
     "asset": "voice-09",
-    "time": [
-     38.2117,
-     45.605
-    ],
     "gain": 0.8821,
     "why": "B009 line. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": "voice-09",
      "ravi": "ravi-b009",
      "previous": null
-    }
+    },
+    "beat": "B009",
+    "at": 0.2037
    },
    {
     "id": "voice-10",
     "asset": "voice-10-revised",
-    "time": [
-     46.0567,
-     50.8117
-    ],
     "gain": 0.695,
     "why": "B010 line (revised take that is in the cut). Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "fadeIn": 0.01,
     "fadeCurve": "linear",
     "voices": {
-     "hadi": "voice-10-revised",
-     "ravi": "ravi-b010",
+     "hadi": {
+      "asset": "voice-10-revised",
+      "len": 4.755
+     },
+     "ravi": {
+      "asset": "ravi-b010",
+      "len": 4.775
+     },
      "previous": null
-    }
+    },
+    "beat": "B010",
+    "at": 0.1647,
+    "len": 4.755
    }
   ]
  }

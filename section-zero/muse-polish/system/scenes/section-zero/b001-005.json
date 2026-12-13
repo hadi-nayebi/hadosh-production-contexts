@@ -8,8 +8,6 @@
    "id": "B001",
    "title": "The opening question",
    "unit": "U01",
-   "start": 0,
-   "end": 5.267,
    "purpose": "The opening question — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M01",
@@ -75,14 +73,19 @@
      "voice-01"
     ]
    },
-   "status": "built in system (batch 1, section-zero-b001-005.json; awaiting Hadi review). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #4 drop MEAN — done, close after Hadi agrees"
+   "status": "built in system (batch 1, section-zero-b001-005.json; awaiting Hadi review). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #4 drop MEAN — done, close after Hadi agrees",
+   "timing": {
+    "src": [
+     0.0,
+     5.267
+    ]
+   },
+   "src": "plans/context/units/unit-01/transcript-beats.md#B001"
   },
   {
    "id": "B002",
    "title": "Every word in English",
    "unit": "U01",
-   "start": 5.267,
-   "end": 9.367,
    "purpose": "Every word in English — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M02",
@@ -123,14 +126,19 @@
      "voice-02"
     ]
    },
-   "status": "built in system (batch 1, section-zero-b001-005.json; awaiting Hadi review). Doc verdict: Strong. Locked workshop beat."
+   "status": "built in system (batch 1, section-zero-b001-005.json; awaiting Hadi review). Doc verdict: Strong. Locked workshop beat.",
+   "timing": {
+    "src": [
+     5.267,
+     9.367
+    ]
+   },
+   "src": "plans/context/units/unit-01/transcript-beats.md#B002"
   },
   {
    "id": "B003",
    "title": "Turn words into numbers",
    "unit": "U01",
-   "start": 9.367,
-   "end": 14.1,
    "purpose": "Turn words into numbers — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M01",
@@ -175,14 +183,19 @@
      "voice-03"
     ]
    },
-   "status": "built in system (batch 1, section-zero-b001-005.json; awaiting Hadi review). Doc verdict: Mixed. Revised in this cut. Open for review.. Open: Hadi comment #1 \"turn into numbers and back\" — recommend keep (narration change would need new take)"
+   "status": "built in system (batch 1, section-zero-b001-005.json; awaiting Hadi review). Doc verdict: Mixed. Revised in this cut. Open for review.. Open: Hadi comment #1 \"turn into numbers and back\" — recommend keep (narration change would need new take)",
+   "timing": {
+    "src": [
+     9.367,
+     14.1
+    ]
+   },
+   "src": "plans/context/units/unit-01/transcript-beats.md#B003"
   },
   {
    "id": "B004",
    "title": "Where would you begin?",
    "unit": "U01",
-   "start": 14.1,
-   "end": 16.267,
    "purpose": "Where would you begin? — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M06"
@@ -210,14 +223,19 @@
      "voice-04"
     ]
    },
-   "status": "built in system (batch 1, section-zero-b001-005.json; awaiting Hadi review). Doc verdict: Strong. Locked workshop beat."
+   "status": "built in system (batch 1, section-zero-b001-005.json; awaiting Hadi review). Doc verdict: Strong. Locked workshop beat.",
+   "timing": {
+    "src": [
+     14.1,
+     16.267
+    ]
+   },
+   "src": "plans/context/units/unit-01/transcript-beats.md#B004"
   },
   {
    "id": "B005",
    "title": "Where an idea runs into trouble",
    "unit": "U01",
-   "start": 16.267,
-   "end": 20.3,
    "purpose": "Where an idea runs into trouble — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M06"
@@ -245,7 +263,14 @@
      "voice-05"
     ]
    },
-   "status": "built in system (batch 1, section-zero-b001-005.json; awaiting Hadi review). Doc verdict: Mixed. Locked workshop beat."
+   "status": "built in system (batch 1, section-zero-b001-005.json; awaiting Hadi review). Doc verdict: Mixed. Locked workshop beat.",
+   "timing": {
+    "src": [
+     16.267,
+     20.3
+    ]
+   },
+   "src": "plans/context/units/unit-01/transcript-beats.md#B005"
   }
  ],
  "nodes": {
@@ -11910,32 +11935,62 @@
   "ravi-b001": {
    "src": "assets/audio/voice/placeholder-ravi/B001_ravi.wav",
    "sha256": "b3ac9fdd8a8173406dbd912cd1a5252d7c184f9d88353f5b96b641f577dbcf11",
-   "note": "Ravi TTS take (not Hadi's voice) for B001: \"Have you ever wondered how a language model turns words into numbers without losing their meaning?\" 4.908 s (take 4.908 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+   "note": "Ravi TTS take (not Hadi's voice) for B001: \"Have you ever wondered how a language model turns words into numbers without losing their meaning?\" 4.908 s (take 4.908 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode.",
+   "dur_s": 4.907833,
+   "speech_s": [
+    0.06,
+    4.77
+   ]
   },
   "ravi-b002": {
    "src": "assets/audio/voice/placeholder-ravi/B002_ravi.wav",
    "sha256": "7f82045ff8eef996a48843f0c4d34457428929d7c04affa37de7285010bc5dce",
-   "note": "Ravi TTS take (not Hadi's voice) for B002: \"Suppose I gave you every word in English, and asked you to do one thing.\" 3.820 s (take 3.820 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+   "note": "Ravi TTS take (not Hadi's voice) for B002: \"Suppose I gave you every word in English, and asked you to do one thing.\" 3.820 s (take 3.820 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode.",
+   "dur_s": 3.820333,
+   "speech_s": [
+    0.06,
+    3.77
+   ]
   },
   "ravi-b003": {
    "src": "assets/audio/voice/placeholder-ravi/B003_ravi.wav",
    "sha256": "6f61318e83765adf5c5163ad588c9e39a365ae3c023247ccacccc2dea830d37b",
-   "note": "Ravi TTS take (not Hadi's voice) for B003: \"Turn each word into numbers in such a way that a computer could understand what they mean.\" 4.807 s (take 4.807 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+   "note": "Ravi TTS take (not Hadi's voice) for B003: \"Turn each word into numbers in such a way that a computer could understand what they mean.\" 4.807 s (take 4.807 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode.",
+   "dur_s": 4.806792,
+   "speech_s": [
+    0.07,
+    4.65
+   ]
   },
   "ravi-b004": {
    "src": "assets/audio/voice/placeholder-ravi/B004_ravi.wav",
    "sha256": "8bb81dc925101e68c441f1aec31c3fb74fea39c734b8d87c2ac2825e6c2dc4f7",
-   "note": "Ravi TTS take (not Hadi's voice) for B004: \"Where would you begin?\" 1.090 s (take 1.090 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+   "note": "Ravi TTS take (not Hadi's voice) for B004: \"Where would you begin?\" 1.090 s (take 1.090 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode.",
+   "dur_s": 1.089583,
+   "speech_s": [
+    0.06,
+    1.04
+   ]
   },
   "ravi-b005": {
    "src": "assets/audio/voice/placeholder-ravi/B005_ravi.wav",
-   "sha256": "0fb49165a37240edba7f9a5c3bc65b8534aada69deeabeed2626060e61dd2819",
-   "note": "Ravi TTS take (not Hadi's voice) for B005: \"At a few points, we will stop just where that idea runs into trouble.\" 3.176 s (take 3.176 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+   "sha256": "52830ced211a7831bb380af81ec3b5c67a24e45f0cb7252f7d3779fb70b9d79d",
+   "note": "Ravi TTS take (not Hadi's voice) for B005: \"At a few points, we will stop just where that idea runs into trouble.\" 3.176 s (take 3.176 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode.",
+   "dur_s": 3.603125,
+   "speech_s": [
+    0.07,
+    3.55
+   ]
   },
   "ravi-b006": {
    "src": "assets/audio/voice/placeholder-ravi/B006_ravi.wav",
    "sha256": "d30848da6bdbd12780aece81a3c5b9d8b8a91ad4ca5573a850617e66ef713064",
-   "note": "Ravi TTS take (not Hadi's voice) for B006: \"Before the answer appears, try to find the next move.\" 3.680 s (take 3.680 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+   "note": "Ravi TTS take (not Hadi's voice) for B006: \"Before the answer appears, try to find the next move.\" 3.680 s (take 3.680 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode.",
+   "dur_s": 3.680208,
+   "speech_s": [
+    0.22,
+    3.07
+   ]
   }
  },
  "audio_runs": {
@@ -11943,10 +11998,6 @@
    {
     "id": "voice-01",
     "asset": "voice-01",
-    "time": [
-     0,
-     4.895
-    ],
     "gain": 0.8803,
     "fadeIn": 0.01,
     "fadeOut": 0.02,
@@ -11954,34 +12005,36 @@
     "why": "Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": "voice-01",
-     "ravi": "ravi-b001",
+     "ravi": {
+      "asset": "ravi-b001",
+      "sourceStart": 0.03
+     },
      "previous": null
-    }
+    },
+    "beat": "B001",
+    "at": 0.03
    },
    {
     "id": "voice-02",
     "asset": "voice-02",
-    "time": [
-     5.3,
-     9.06
-    ],
     "gain": 0.8776,
     "fadeOut": 0.02,
     "fadeCurve": "linear",
     "why": "Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": "voice-02",
-     "ravi": "ravi-b002",
+     "ravi": {
+      "asset": "ravi-b002",
+      "len": 3.79
+     },
      "previous": null
-    }
+    },
+    "beat": "B002",
+    "at": 0.063
    },
    {
     "id": "voice-03",
     "asset": "voice-03",
-    "time": [
-     9.3666,
-     14.1566
-    ],
     "gain": 0.8723,
     "fadeIn": 0.01,
     "fadeOut": 0.02,
@@ -11991,54 +12044,63 @@
      "hadi": "voice-03",
      "ravi": "ravi-b003",
      "previous": null
-    }
+    },
+    "beat": "B003",
+    "at": 0.0296
    },
    {
     "id": "voice-04",
     "asset": "voice-04",
-    "time": [
-     14.5666,
-     15.6066
-    ],
     "gain": 0.8821,
     "why": "B004 line. Checked 2026-12-10: no hiss; the quiet parts are the voiced tail of 'begin' (centroid ~140 Hz, >4 kHz share -47 dB), so the take is used unprocessed. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "fadeOut": 0.02,
     "fadeCurve": "linear",
     "voices": {
      "hadi": "voice-04",
-     "ravi": "ravi-b004",
+     "ravi": {
+      "asset": "ravi-b004",
+      "len": 1.07
+     },
      "previous": null
-    }
+    },
+    "beat": "B004",
+    "at": 0.4966
    },
    {
     "id": "voice-05",
     "asset": "voice-05",
-    "time": [
-     16.6666,
-     19.8166
-    ],
     "gain": 0.8643,
     "why": "Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": "voice-05",
-     "ravi": "ravi-b005",
+     "ravi": {
+      "asset": "ravi-b005",
+      "len": 3.18
+     },
      "previous": null
-    }
+    },
+    "beat": "B005",
+    "at": 0.4396
    },
    {
     "id": "voice-006",
     "asset": "line-b006",
-    "time": [
-     20.17,
-     23.605
-    ],
     "gain": 0.865,
     "why": "B006 line: clean per-line file placed at clean-dialogue time 20.17 s + offset 0.0 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
-     "hadi": "line-b006",
-     "ravi": "ravi-b006",
+     "hadi": {
+      "asset": "line-b006",
+      "len": 3.165
+     },
+     "ravi": {
+      "asset": "ravi-b006",
+      "len": 3.185
+     },
      "previous": null
-    }
+    },
+    "beat": "B006",
+    "at": 0.07,
+    "len": 3.165
    }
   ]
  }

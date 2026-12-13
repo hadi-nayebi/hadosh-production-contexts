@@ -1358,6 +1358,133 @@
     }
     return out;
   }
+
+  // ---- beat compartments (generic; root "sequence"): film time is never stored below the root.
+  // Beats are an ordered sequence of closed compartments in beat-local seconds; this derives every
+  // film time in memory: beat start = sum of previous durations (src range | hold_s |
+  // lead_s + longest-mode take + tail_s, + pause_after_s); a narration clip {beat, at} places every
+  // voice mode on the one speech onset `at` (derived from lead_s in audio-layer beats); music edits
+  // anchor to beats; beat/unit visual.nodes are compartment-local, ["@B037", 1.2] anchors resolved.
+  // Python twin: system/capture/scene_sequence.py -- both must give identical numbers.
+  function resolveSequence(spec) {
+    if (!spec || !spec.sequence) return spec;
+    const assets = spec.assets || {}, beats = spec.beats || [], clips = spec.audio || [];
+    const R6 = x => Math.round(x * 1e6) / 1e6;
+    const meta = aid => { const a = assets[aid];
+      if (!a) throw Error('audio asset ' + aid + ' is not defined');
+      if (a.dur_s === undefined) throw Error('audio asset ' + aid + ' has no dur_s (run tools/audio_meta.py --write)');
+      return a; };
+    const onset = aid => { const a = meta(aid);
+      if (!a.speech_s) throw Error('narration asset ' + aid + ' has no speech_s (run tools/audio_meta.py --write)');
+      return a.speech_s[0]; };
+    const variants = c => Object.entries(c.voices || {}).filter(([, v]) => v)
+      .map(([k, v]) => [k, typeof v === 'string' ? { asset: v } : v]);
+    const byBeat = {};
+    for (const c of clips) if ('beat' in c) (byBeat[c.beat] = byBeat[c.beat] || []).push(c);
+    let t = 0; const seq = [], index = {};
+    for (const b of beats) {
+      const tm = b.timing;
+      if (!tm) throw Error('beat ' + b.id + ': no timing');
+      let d;
+      if (tm.src) d = tm.src[1] - tm.src[0];
+      else if ('hold_s' in tm) d = tm.hold_s;
+      else if ('lead_s' in tm) {
+        const nar = (byBeat[b.id] || []).filter(c => c.voices !== undefined && c.voices !== null);
+        if (nar.length !== 1) throw Error('beat ' + b.id + ': lead/tail timing needs exactly one narration clip, has ' + nar.length);
+        const c = nar[0], play = (aid, ss, ln) => ln !== undefined && ln !== null ? ln : meta(aid).dur_s - ss;
+        let take = play(c.asset, c.sourceStart || 0, c.len);
+        for (const [, v] of variants(c)) take = Math.max(take, play(v.asset, v.sourceStart !== undefined ? v.sourceStart : (c.sourceStart || 0), v.len));
+        d = tm.lead_s + take + (tm.tail_s || 0);
+      } else throw Error('beat ' + b.id + ': timing needs src, hold_s or lead_s');
+      d += tm.pause_after_s || 0;
+      b.start = R6(t); b.end = R6(t + d); index[b.id] = b;
+      seq.push({ id: b.id, S: b.start, dur: R6(d), src: tm.src || null });
+      t += d;
+    }
+    spec._cached_duration = spec.duration;
+    spec.duration = R6(t);
+    spec.sequence = Object.assign({}, spec.sequence, { _beats: seq });
+    for (const u of spec.units || []) {
+      const bb = u.beats || [];
+      if (bb.length === 2 && index[bb[0]] && index[bb[1]]) { u.start = index[bb[0]].start; u.end = index[bb[1]].end; }
+    }
+    for (const c of clips) {
+      if (!('beat' in c)) throw Error('audio clip ' + c.id + ': no beat (every clip lives in a beat)');
+      const b = index[c.beat];
+      if (!b) throw Error('audio clip ' + c.id + ': beat ' + c.beat + ' does not exist');
+      const S = b.start, tm = b.timing, nar = c.voices !== undefined && c.voices !== null;
+      let at;
+      if (nar && 'lead_s' in tm) {
+        if ('at' in c) throw Error('audio clip ' + c.id + ': stores at, but beat ' + b.id + ' derives it from lead_s');
+        at = tm.lead_s + onset(c.asset) - (c.sourceStart || 0);
+      } else {
+        if (!('at' in c)) throw Error('audio clip ' + c.id + ': no at');
+        at = c.at;
+      }
+      c._at = R6(at);
+      const place = (aid, ss, ln) => {
+        const t0 = S + at - (nar ? onset(aid) - ss : 0);
+        const L = ln !== undefined && ln !== null ? ln : meta(aid).dur_s - ss;
+        return [R6(t0), R6(t0 + L)];
+      };
+      c.time = place(c.asset, c.sourceStart || 0, c.len);
+      if (c.voices) {
+        const nv = {};
+        for (const [k, v] of Object.entries(c.voices)) {
+          if (!v) { nv[k] = v; continue; }
+          const o = Object.assign({}, typeof v === 'string' ? { asset: v } : v);
+          o.time = place(o.asset, o.sourceStart !== undefined ? o.sourceStart : (c.sourceStart || 0), o.len);
+          nv[k] = o;
+        }
+        c.voices = nv;
+      }
+    }
+    const mus = spec.music || {};
+    for (const e of mus.edits || []) if (Array.isArray(e.at)) {
+      e._at_anchor = e.at; e.at = R6(index[e.at[0]].start + e.at[1]);
+    }
+    for (const a of (mus.plan || {}).anchors || []) if (Array.isArray(a.at))
+      a._at_s = R6(index[a.at[0]].start + a.at[1]);
+    const anchors = (v, zero) => {
+      if (Array.isArray(v)) {
+        if (v.length === 2 && typeof v[0] === 'string' && v[0][0] === '@' && typeof v[1] === 'number') {
+          const bb = index[v[0].slice(1)];
+          if (!bb) throw Error('anchor ' + v[0] + ': beat does not exist');
+          return R6(bb.start + v[1] - zero);
+        }
+        return v.map(x => anchors(x, zero));
+      }
+      if (v && typeof v === 'object') { const o = {}; for (const [k, x] of Object.entries(v)) o[k] = anchors(x, zero); return o; }
+      if (typeof v === 'string' && v[0] === '@' && index[v.slice(1)]) return R6(index[v.slice(1)].start - zero);
+      return v;
+    };
+    const layers = [];
+    for (const b of beats) {
+      const ns = b.visual && b.visual.nodes;
+      if (ns && ns.length) layers.push({ beat: b.id, S: b.start, dur: R6(b.end - b.start),
+        nodes: anchors(JSON.parse(JSON.stringify(ns)), b.start) });
+    }
+    for (const u of spec.units || []) {
+      const ns = u.visual && u.visual.nodes;
+      if (ns && ns.length && u.start !== undefined) layers.push({ unit: u.id, S: u.start,
+        dur: R6(u.end - u.start), nodes: anchors(JSON.parse(JSON.stringify(ns)), u.start) });
+    }
+    spec._layers = layers;
+    return spec;
+  }
+  // film time -> legacy picture source time (null: this beat shows no legacy picture)
+  function contentTime(seq, F) {
+    for (let i = 0; i < seq.length; i++) {
+      const e = seq[i];
+      if (F < e.S + e.dur || i === seq.length - 1) {
+        if (F < e.S && i > 0) continue;
+        if (!e.src) return null;
+        return e.src[0] + Math.min(Math.max(F - e.S, 0), e.src[1] - e.src[0]);
+      }
+    }
+    return null;
+  }
+
   async function resolveIncludes(spec, sceneUrl, fetchJson) {
     const base = new URL(sceneUrl, location.href);
     const files = new Map();                                     // absolute url -> parsed JSON
@@ -1396,7 +1523,7 @@
     const get = fetchJson || (async u => { const r = await fetch(u); if (!r.ok) throw Error('include ' + u + ' ' + r.status); return r.json(); });
     for (let round = 0; ; round++) {
       const refs = collectIncludes(spec, new Set());
-      if (!refs.size) return spec;
+      if (!refs.size) return resolveSequence(spec);
       if (round > 16) throw Error('includes nested too deep (a loop?)');
       await Promise.all([...new Set([...refs].map(fileOf))].filter(u => !files.has(u)).map(async u => files.set(u, await get(u))));
       spec = expand(spec);
@@ -1432,15 +1559,38 @@
       gradeCM.setAttribute('values', vals.map(v => v.toFixed(6)).join(' '));
     };
     const draw = await scene.build(spec.root, host);
+    const rootEl = host.lastChild;
+    const seqBeats = spec.sequence && spec.sequence._beats;
+    const layerDraws = [];
+    for (const L of spec._layers || []) {
+      const d = await scene.build({ id: 'layer-' + (L.beat || L.unit), children: L.nodes }, host);
+      layerDraws.push({ draw: d, el: host.lastChild, S: L.S, dur: L.dur });
+    }
     const fps = spec.fps || 30;
     const frames = Math.round(spec.duration * fps);
     return {
       spec, fps, frames,
-      async renderTime(t) { scene.now = t; scene.post = []; scene.geom = {}; grade(t); await draw(t); for (const f of scene.post) f(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); },
+      async renderTime(t) {
+        scene.post = []; scene.geom = {};
+        if (seqBeats) {
+          const C = contentTime(seqBeats, t);
+          scene.now = C === null ? t : C;
+          grade(C === null ? t : C);
+          rootEl.style.display = C === null ? 'none' : '';
+          if (C !== null) await draw(C);
+          for (const L of layerDraws) {
+            const on = t >= L.S && t < L.S + L.dur;
+            L.el.style.display = on ? '' : 'none';
+            if (on) await L.draw(t - L.S);
+          }
+        } else { scene.now = t; grade(t); await draw(t); }
+        for (const f of scene.post) f();
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      },
       async renderFrame(i) { await this.renderTime(i / fps); },
       // read-only debug export (probes): per space3d node its strokes in frame px; per anchored node its box
       async geometry(t) { await this.renderTime(t); const a = {}; for (const [id, f] of scene.anchorFns) a[id] = f(t).map(z => +z.toFixed(2)); return { t, spaces: JSON.parse(JSON.stringify(scene.geom)), anchors: a }; },
     };
   }
-  window.MuseScene = { _space3d: { Space3D, curveSamples, bundleRoads }, load, sample, mapClock, resolveIncludes };
+  window.MuseScene = { _space3d: { Space3D, curveSamples, bundleRoads }, load, sample, mapClock, resolveIncludes, resolveSequence, contentTime };
 })();

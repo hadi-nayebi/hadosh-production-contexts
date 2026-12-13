@@ -8,8 +8,6 @@
    "id": "B021",
    "title": "One more number",
    "unit": "U03",
-   "start": 131.85915,
-   "end": 139.79315,
    "purpose": "One more number — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M01",
@@ -58,14 +56,19 @@
      "voice-021"
     ]
    },
-   "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)"
+   "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     131.85915,
+     139.79315
+    ]
+   },
+   "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B021"
   },
   {
    "id": "B022",
    "title": "A place for galleon",
    "unit": "U03",
-   "start": 139.79315,
-   "end": 147.52615,
    "purpose": "A place for galleon — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M05"
@@ -121,14 +124,19 @@
      "voice-022"
     ]
    },
-   "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)"
+   "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     139.79315,
+     147.52615
+    ]
+   },
+   "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B022"
   },
   {
    "id": "B023",
    "title": "A direction for history",
    "unit": "U03",
-   "start": 147.52615,
-   "end": 155.02615,
    "purpose": "A direction for history — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M05"
@@ -185,14 +193,19 @@
      "voice-023"
     ]
    },
-   "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)"
+   "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     147.52615,
+     155.02615
+    ]
+   },
+   "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B023"
   },
   {
    "id": "B024",
    "title": "Place a modern yacht",
    "unit": "U03",
-   "start": 155.02615,
-   "end": 160.92615,
    "purpose": "Place a modern yacht — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -228,14 +241,19 @@
      "voice-024"
     ]
    },
-   "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)"
+   "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     155.02615,
+     160.92615
+    ]
+   },
+   "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B024"
   },
   {
    "id": "B025",
    "title": "Place the runabout",
    "unit": "U03",
-   "start": 160.92615,
-   "end": 168.39315,
    "purpose": "Place the runabout — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -271,7 +289,14 @@
      "voice-025"
     ]
    },
-   "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)"
+   "status": "built in system (batch 5, section-zero-b001-025.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     160.92615,
+     168.39315
+    ]
+   },
+   "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B025"
   }
  ],
  "nodes": {
@@ -72918,23 +72943,53 @@
   },
   "ravi-b021": {
    "src": "assets/voice/lines/placeholder-ravi/B021_add-one-more-number.wav",
-   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 6.933 s vs 7.005 s); HADI variant = asset 'line-b021' (assets/voice/lines/B021_add-one-more-number.wav), clip window [123.775, 131.365]. P063 voice modes convert this to variants."
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 6.933 s vs 7.005 s); HADI variant = asset 'line-b021' (assets/voice/lines/B021_add-one-more-number.wav), clip window [123.775, 131.365]. P063 voice modes convert this to variants.",
+   "dur_s": 6.932917,
+   "speech_s": [
+    0.05,
+    6.9
+   ],
+   "sha256": "d1cc7a972dd87d990131e42183e2b19f4cbc18058b66fff49b6b6acfb063e815"
   },
   "ravi-b022": {
    "src": "assets/voice/lines/placeholder-ravi/B022_think-about-the-galleon.wav",
-   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 6.361 s vs 6.326 s); HADI variant = asset 'line-b022' (assets/voice/lines/B022_think-about-the-galleon.wav), clip window [131.48, 138.58]. P063 voice modes convert this to variants."
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 6.361 s vs 6.326 s); HADI variant = asset 'line-b022' (assets/voice/lines/B022_think-about-the-galleon.wav), clip window [131.48, 138.58]. P063 voice modes convert this to variants.",
+   "dur_s": 6.361,
+   "speech_s": [
+    0.05,
+    6.32
+   ],
+   "sha256": "f4cc4cd08278c4757cfe974f69eefc95d3dea1718cb7518db0542c82ab8b2a54"
   },
   "ravi-b023": {
    "src": "assets/voice/lines/placeholder-ravi/B023_above-and-below-the-line.wav",
-   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 6.669 s vs 6.55 s); HADI variant = asset 'line-b023' (assets/voice/lines/B023_above-and-below-the-line.wav), clip window [139.18, 146.475]. P063 voice modes convert this to variants."
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 6.669 s vs 6.55 s); HADI variant = asset 'line-b023' (assets/voice/lines/B023_above-and-below-the-line.wav), clip window [139.18, 146.475]. P063 voice modes convert this to variants.",
+   "dur_s": 6.668542,
+   "speech_s": [
+    0.05,
+    6.64
+   ],
+   "sha256": "38bcf11801f66fd3eb866b55aa262a6096aed9bee3f488c7a82d3bf6c704ddfe"
   },
   "ravi-b024": {
    "src": "assets/voice/lines/placeholder-ravi/B024_what-about-a-yacht.wav",
-   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 4.97 s vs 4.859 s); HADI variant = asset 'line-b024' (assets/voice/lines/B024_what-about-a-yacht.wav), clip window [146.83, 152.44]. P063 voice modes convert this to variants."
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 4.97 s vs 4.859 s); HADI variant = asset 'line-b024' (assets/voice/lines/B024_what-about-a-yacht.wav), clip window [146.83, 152.44]. P063 voice modes convert this to variants.",
+   "dur_s": 4.969667,
+   "speech_s": [
+    0.05,
+    4.93
+   ],
+   "sha256": "dd6703459b3ccc1e9ecf9398dcb94628f9cd7901504822bbb9df53653da02d9a"
   },
   "ravi-b025": {
    "src": "assets/voice/lines/placeholder-ravi/B025_where-would-you-put-a-runabout.wav",
-   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 7.207 s vs 7.386 s); HADI variant = asset 'line-b025' (assets/voice/lines/B025_where-would-you-put-a-runabout.wav), clip window [152.74, 160.715]. P063 voice modes convert this to variants."
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 7.207 s vs 7.386 s); HADI variant = asset 'line-b025' (assets/voice/lines/B025_where-would-you-put-a-runabout.wav), clip window [152.74, 160.715]. P063 voice modes convert this to variants.",
+   "dur_s": 7.206542,
+   "speech_s": [
+    0.05,
+    7.18
+   ],
+   "sha256": "5dcf784f31ce6c0dec4c9212a5e104bbd3f9171510b3b490a99b1223a6745b1e"
   }
  },
  "audio_runs": {
@@ -72942,20 +72997,12 @@
    {
     "id": "voice-021",
     "asset": "line-b021",
-    "time": [
-     132.05615,
-     139.64615
-    ],
     "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B021 Ravi placeholder take (tts speed 118, 4.91 syl/s), speech onset 123.980 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8736,
     "voices": {
      "hadi_held": "line-b021",
      "ravi": {
       "asset": "ravi-b021",
-      "time": [
-       132.05615,
-       138.98905
-      ],
       "gain": 0.871,
       "fadeIn": 0.01,
       "fadeOut": 0.02,
@@ -72963,25 +73010,19 @@
      },
      "previous": null
     },
-    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap"
+    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+    "beat": "B021",
+    "at": 0.397
    },
    {
     "id": "voice-022",
     "asset": "line-b022",
-    "time": [
-     139.76115,
-     146.86115
-    ],
     "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B022 Ravi placeholder take (tts speed 117, 5.3 syl/s), speech onset 131.795 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.871,
     "voices": {
      "hadi_held": "line-b022",
      "ravi": {
       "asset": "ravi-b022",
-      "time": [
-       139.76115,
-       146.12215
-      ],
       "gain": 0.871,
       "fadeIn": 0.01,
       "fadeOut": 0.02,
@@ -72989,25 +73030,19 @@
      },
      "previous": null
     },
-    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap"
+    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+    "beat": "B022",
+    "at": 0.288
    },
    {
     "id": "voice-023",
     "asset": "line-b023",
-    "time": [
-     147.46115,
-     154.75615
-    ],
     "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B023 Ravi placeholder take (tts speed 114, 5.03 syl/s), speech onset 139.470 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8765,
     "voices": {
      "hadi_held": "line-b023",
      "ravi": {
       "asset": "ravi-b023",
-      "time": [
-       147.46115,
-       154.12965
-      ],
       "gain": 0.871,
       "fadeIn": 0.01,
       "fadeOut": 0.02,
@@ -73015,25 +73050,19 @@
      },
      "previous": null
     },
-    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap"
+    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+    "beat": "B023",
+    "at": 0.225
    },
    {
     "id": "voice-024",
     "asset": "line-b024",
-    "time": [
-     155.11115,
-     160.72115
-    ],
     "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B024 Ravi placeholder take (tts speed 122, 5.07 syl/s), speech onset 147.126 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.867,
     "voices": {
      "hadi_held": "line-b024",
      "ravi": {
       "asset": "ravi-b024",
-      "time": [
-       155.11115,
-       160.08085
-      ],
       "gain": 0.871,
       "fadeIn": 0.01,
       "fadeOut": 0.02,
@@ -73041,25 +73070,19 @@
      },
      "previous": null
     },
-    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap"
+    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+    "beat": "B024",
+    "at": 0.385
    },
    {
     "id": "voice-025",
     "asset": "line-b025",
-    "time": [
-     161.02115,
-     168.99615
-    ],
     "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B025 Ravi placeholder take (tts speed 113, 5.16 syl/s), speech onset 153.036 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8727,
     "voices": {
      "hadi_held": "line-b025",
      "ravi": {
       "asset": "ravi-b025",
-      "time": [
-       161.02115,
-       168.22765
-      ],
       "gain": 0.871,
       "fadeIn": 0.01,
       "fadeOut": 0.02,
@@ -73067,7 +73090,9 @@
      },
      "previous": null
     },
-    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap"
+    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+    "beat": "B025",
+    "at": 0.385
    }
   ]
  }

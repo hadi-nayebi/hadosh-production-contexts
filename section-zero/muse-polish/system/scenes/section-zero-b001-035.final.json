@@ -837,8 +837,6 @@
     "B001",
     "B008"
    ],
-   "start": 0,
-   "end": 38.578,
    "theme_rules": {
     "motion_style": "bouncy-physical: props drop in on a shallow arc, touch down and rebound once; exit by tipping edge-first away from the camera and withdrawing behind the tipping edge (from ChatGPT cues.json/motion-plan.json direction text)",
     "entrance_ease": "bounce (single rebound)",
@@ -855,7 +853,8 @@
     "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
    },
    "scope": "polish pass (0:00–9:23.833)",
-   "draft": "needs Hadi (purpose/theme wording); entrance_rule is Hadi's instruction of 2026-12-09"
+   "draft": "needs Hadi (purpose/theme wording); entrance_rule is Hadi's instruction of 2026-12-09",
+   "src_complete": true
   },
   {
    "id": "U02",
@@ -866,8 +865,6 @@
     "B009",
     "B020"
    ],
-   "start": 38.578,
-   "end": 131.85915,
    "theme_rules": {
     "motion_style": "tabletop-physical: ceramic vessels, plaques, brass and wooden rulers slide and settle on the tray",
     "entrance_ease": "bounce for tabletop prop entrances; ease-in-out for slides",
@@ -877,7 +874,8 @@
     "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
    },
    "scope": "polish pass (0:00–9:23.833)",
-   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)"
+   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
+   "src_complete": true
   },
   {
    "id": "U03",
@@ -888,8 +886,6 @@
     "B021",
     "B033"
    ],
-   "start": 131.85915,
-   "end": 238.51615,
    "theme_rules": {
     "motion_style": "tabletop-physical; arrows draw from a shared center",
     "entrance_ease": "bounce for prop entrances; plaques arrive one by one (#14)",
@@ -899,7 +895,8 @@
     "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
    },
    "scope": "polish pass (0:00–9:23.833)",
-   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)"
+   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
+   "src_complete": true
   },
   {
    "id": "U04",
@@ -910,8 +907,6 @@
     "B034",
     "B039"
    ],
-   "start": 238.51615,
-   "end": 292.78815,
    "theme_rules": {
     "motion_style": "lift: the speed axis rises out of the tray; arrows become 3D",
     "entrance_ease": "ease-out rise for the speed axis; pulse/ripple on the reference grid (#16)",
@@ -1072,7 +1067,8 @@
      "no doubled labels, no plaques, labels readable at phone size",
      "B048 ends inside the CRT (dark screen, one dot), reached by a continuous camera push"
     ]
-   }
+   },
+   "src_complete": true
   },
   {
    "$include": "section-zero/unit-04.json#/units"
@@ -1106,1059 +1102,6 @@
   },
   {
    "$include": "section-zero/unit-14.json#/units"
-  },
-  {
-   "id": "U05",
-   "name": "Inside the computer: boatness and house",
-   "purpose": "In concept space, recall the workshop maps, find what the boat arrows share (boatness), and read the steps off its tip: house (houseboat) and patrol (cutter), then the house cluster and its own local properties (area, age, materials).",
-   "serves_objective": "Shows that shared meaning is a direction and differences are small steps toward other concepts.",
-   "beats": [],
-   "start": 336.24615,
-   "end": 538.58815,
-   "theme_rules": {
-    "motion_style": "calm, precise vector motion: origin moves back, shafts line up, copies of steps travel to the common origin",
-    "entrance_ease": "smooth ease-in-out (no bounce in concept space)",
-    "camera": "slow orbit/pull-back in dark space; dives toward clusters and pulls back",
-    "look": "dark vector space, coloured line arrows, axis labels, wireframe vessel icons, house sprites, framed workshop photo insets (B049)",
-    "build_class": "3D-simple + photo insets",
-    "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
-   },
-   "scope": "polish pass (0:00–9:23.833)",
-   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
-   "beats_planned": [
-    "B049",
-    "B077"
-   ],
-   "status": "Hadi 09:02: removed for rebuild from ChatGPT's original assets (matched to the cut).",
-   "visual_story": {
-    "objective": "Inside the computer, the workshop properties become glowing directions from one origin; shared meaning = one direction (boatness), differences = small steps (house, patrol) that open their own local maps.",
-    "camera": [
-     {
-      "beats": "B049-B050",
-      "cut_time": "308-325 s",
-      "move": "fixed on floating prints in void",
-      "why": "recall before transform"
-     },
-     {
-      "beats": "B051-B056",
-      "cut_time": "325-363 s",
-      "move": "slow orbit around glowing origin, then slide to side view; bundle lines up",
-      "why": "reveal directions and their shared heading"
-     },
-     {
-      "beats": "B057-B066",
-      "cut_time": "363-435 s",
-      "move": "orbit + regroup; follow step copy to origin; dive into house tip",
-      "why": "steps as directions; zoom opens local map"
-     },
-     {
-      "beats": "B067-B077",
-      "cut_time": "435-513 s",
-      "move": "pull back, re-orbit, fans open",
-      "why": "zoom out to concept-level view, hand-off to U06"
-     }
-    ],
-    "spaces": [
-     "dark void (near-black, faint vignette) = concept space inside the computer",
-     "local house map inside the house cluster (B065-B068)"
-    ],
-    "look": {
-     "background": "near-black void, subtle radial falloff (cut frames 330-480 s)",
-     "arrows": "thin glowing coloured 3D shafts with cone heads, soft additive glow; palette pink, violet, teal, yellow, green, blue by group (identities.py)",
-     "origin": "glowing white-yellow point with halo",
-     "labels": "small light sans labels with thin leader lines; group names coloured to match arrows",
-     "objects": "wireframe vessels (computer/fleet), ceramic house sprites (computer/ceramics)",
-     "no": "no beige stage, no brown arrows, no slates, no plaques"
-    },
-    "motifs": [
-     "photograph/print recall of workshop maps (B049)",
-     "boatness = long bundle of aligned shafts with label above (planted B055)",
-     "step from a tip, copied back to origin (B062-B063, B073-B074)",
-     "zoom into a tip opens a local map (house)",
-     "material progression: inside computer = wireframes/glow"
-    ],
-    "beats": [
-     {
-      "id": "B049",
-      "picture": "workshop 2D radial map shown again as a film-strip print floating in the dark void (recall the photograph)",
-      "camera": "fixed",
-      "assets": [
-       "section-zero/assets-intake/radial/Radial-map-snapshot.png",
-       "section-zero/assets-intake/radial/pins.json",
-       "section-zero/assets-intake/computer/Computer-void-start.png"
-      ],
-      "why": "recall the workshop map before leaving it; same data now inside the computer",
-      "cut_time": "~308-316 s (PLN; frames not on sheet: unverified)"
-     },
-     {
-      "id": "B050",
-      "picture": "second print: the 3D radial snapshot (speed lifted as third axis)",
-      "camera": "fixed",
-      "assets": [
-       "section-zero/assets-intake/computer/Radial-3D-snapshot.png"
-      ],
-      "why": "third number = third axis; bridge from tray to concept space",
-      "cut_time": "~316-325 s (unverified frame)"
-     },
-     {
-      "id": "B051",
-      "picture": "glowing coloured 3D arrows (pink/violet/teal/yellow/green, 13 boats) from one glowing origin in dark void",
-      "camera": "slow orbit around origin",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py"
-      ],
-      "why": "same three properties, now as directions in concept space",
-      "cut_time": "330 s frame c2_330"
-     },
-     {
-      "id": "B052",
-      "picture": "tips stay, origin/shafts move back",
-      "camera": "slow orbit continues",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py",
-       "section-zero/assets-intake/computer/reveal.py"
-      ],
-      "why": "show that moving the origin keeps the tips: directions, not dots",
-      "cut_time": "~333-340 s (unverified)"
-     },
-     {
-      "id": "B053",
-      "picture": "same arrows seen from the side; tips spread",
-      "camera": "slide to side view",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py"
-      ],
-      "why": "side view reveals arrows share one general direction",
-      "cut_time": "unverified"
-     },
-     {
-      "id": "B054",
-      "picture": "from the side the far-apart arrowheads are close",
-      "camera": "side view hold",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py"
-      ],
-      "why": "contrast with workshop tile where they looked far apart",
-      "cut_time": "unverified"
-     },
-     {
-      "id": "B055",
-      "picture": "middle arrow = average, labelled 'boatness'; long bundle of shafts lining up",
-      "camera": "side view, bundle runs left→right",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py"
-      ],
-      "why": "name the shared direction (plant 'boatness, a word you rarely hear')",
-      "cut_time": "360 s frame c2_360"
-     },
-     {
-      "id": "B056",
-      "picture": "shafts line up along boatness; 5 wireframe boats in a row above the bundle",
-      "camera": "hold/slow drift",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py",
-       "section-zero/assets-intake/computer/fleet/canoe.png",
-       "section-zero/assets-intake/computer/fleet/kayak.png",
-       "section-zero/assets-intake/computer/fleet/longship.png",
-       "section-zero/assets-intake/computer/fleet/tugboat.png",
-       "section-zero/assets-intake/computer/fleet/yacht.png"
-      ],
-      "why": "pattern of the boats sits along boatness; wireframe = inside-computer material",
-      "cut_time": "360 s frame c2_360 (which 5 fleet PNGs: unverified)"
-     },
-     {
-      "id": "B057",
-      "picture": "workshop-map limit: houseboat vs cutter called out among the arrows",
-      "camera": "unverified",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py",
-       "section-zero/assets-intake/computer/ceramics/houseboat.png"
-      ],
-      "why": "set up the two boats the map could not separate",
-      "cut_time": "unverified"
-     },
-     {
-      "id": "B058",
-      "picture": "houseboat (home) vs cutter (patrol) contrasted",
-      "camera": "unverified",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py"
-      ],
-      "why": "purpose is a property the map lacked",
-      "cut_time": "unverified"
-     },
-     {
-      "id": "B059",
-      "picture": "more properties possible; arrows keep same look",
-      "camera": "unverified",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py"
-      ],
-      "why": "bridge to choosing a different view",
-      "cut_time": "unverified"
-     },
-     {
-      "id": "B060",
-      "picture": "arrows regrouped by purpose: Patrol (blue: cutter, longship, trireme), Sport (pink: canoe, kayak, runabout, speedboat, yacht), Transport (green: carrack, coracle, galleon, hovercraft), Staying aboard (yellow: houseboat, cruise ship); column lists with leader lines",
-      "camera": "orbit + regroup, names dissolve",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py",
-       "section-zero/assets-intake/computer/purpose_return.py"
-      ],
-      "why": "a different view of the same space: group by purpose",
-      "cut_time": "400 s frame c2_400"
-     },
-     {
-      "id": "B061",
-      "picture": "purpose groups held; some carry goods, others sport/patrol",
-      "camera": "hold",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py"
-      ],
-      "why": "read groups",
-      "cut_time": "unverified"
-     },
-     {
-      "id": "B062",
-      "picture": "small step from tip of boatness to houseboat highlighted",
-      "camera": "zoom toward houseboat tip",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py"
-      ],
-      "why": "differences are small steps",
-      "cut_time": "unverified"
-     },
-     {
-      "id": "B063",
-      "picture": "copy of the step slides back to common origin",
-      "camera": "follow copy to origin",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py",
-       "section-zero/assets-intake/computer/direction_details.py"
-      ],
-      "why": "steps are directions too, comparable from one origin",
-      "cut_time": "unverified"
-     },
-     {
-      "id": "B064",
-      "picture": "step points toward 'house'",
-      "camera": "hold",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py"
-      ],
-      "why": "the step = idea of a house",
-      "cut_time": "unverified"
-     },
-     {
-      "id": "B065",
-      "picture": "house arrow resolves into a cluster of arrows",
-      "camera": "dive toward house tip",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py",
-       "section-zero/assets-intake/computer/home_space.py"
-      ],
-      "why": "zoom into a concept reveals its own local map",
-      "cut_time": "unverified"
-     },
-     {
-      "id": "B066",
-      "picture": "local house map: ceramic timber cabin '48 sq m, 75 yr' left, stone manor '284 sq m, 135 yr' top right, axis 'floor area (sq m)', warm yellow arrows from glowing origin",
-      "camera": "hold inside house cluster",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py",
-       "section-zero/assets-intake/computer/ceramics/timber-cabin.png",
-       "section-zero/assets-intake/computer/ceramics/stone-manor.png",
-       "section-zero/assets-intake/computer/home_space.py"
-      ],
-      "why": "local map again with its own properties",
-      "cut_time": "440 s frame c2_440"
-     },
-     {
-      "id": "B067",
-      "picture": "asks for third house property (after speed for boats)",
-      "camera": "unverified",
-      "assets": [
-       "section-zero/assets-intake/computer/home_space.py"
-      ],
-      "why": "parallel to speed lift",
-      "cut_time": "unverified"
-     },
-     {
-      "id": "B068",
-      "picture": "material dots wood/brick/stone sorted by price/age; age/material-cost axes",
-      "camera": "unverified",
-      "assets": [
-       "section-zero/assets-intake/computer/home_space.py"
-      ],
-      "why": "materials as a local axis",
-      "cut_time": "unverified"
-     },
-     {
-      "id": "B071",
-      "picture": "homes' arrows draw together again",
-      "camera": "pull back",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py"
-      ],
-      "why": "from far, homes merge into 'house'",
-      "cut_time": "unverified"
-     },
-     {
-      "id": "B072",
-      "picture": "individual homes almost overlap",
-      "camera": "pull back hold",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py"
-      ],
-      "why": "one direction = house",
-      "cut_time": "unverified"
-     },
-     {
-      "id": "B073",
-      "picture": "cutter's step points a different way (patrol); multicolour step arrows from origin",
-      "camera": "re-orbit",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py"
-      ],
-      "why": "second example of a step",
-      "cut_time": "480 s frame c2_480 (beat mapping unverified)"
-     },
-     {
-      "id": "B074",
-      "picture": "cutter step at the same origin points toward patrol",
-      "camera": "hold",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py"
-      ],
-      "why": "steps comparable at one origin",
-      "cut_time": "~480 s (unverified)"
-     },
-     {
-      "id": "B075",
-      "picture": "other boats' steps: sport, transport…",
-      "camera": "unverified",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py"
-      ],
-      "why": "generalise steps",
-      "cut_time": "unverified"
-     },
-     {
-      "id": "B075a",
-      "picture": "smaller directions inside one category",
-      "camera": "unverified",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py"
-      ],
-      "why": "categories contain sub-directions",
-      "cut_time": "unverified"
-     },
-     {
-      "id": "B076",
-      "picture": "house map read the same way: timber cabin vs stone manor",
-      "camera": "unverified",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py",
-       "section-zero/assets-intake/computer/ceramics/timber-cabin.png",
-       "section-zero/assets-intake/computer/ceramics/stone-manor.png"
-      ],
-      "why": "same reading on house side",
-      "cut_time": "unverified"
-     },
-     {
-      "id": "B077",
-      "picture": "materials set them apart; pull back toward concept radial with translucent local fans (patrol/sport/transport/house/boatness rays)",
-      "camera": "pull back, fans open",
-      "assets": [
-       "section-zero/assets-intake/computer/world.json",
-       "section-zero/assets-intake/computer/pins.json",
-       "section-zero/assets-intake/computer/projected-pair.json",
-       "section-zero/assets-intake/computer/identities.py",
-       "section-zero/assets-intake/computer/local_surface.py",
-       "section-zero/assets-intake/computer/concept_map.py"
-      ],
-      "why": "hand-off to U06 concept map (cut frame 515 s already shows the radial)",
-      "cut_time": "~505-514 s; 515 s frame c2_515 is next unit"
-     }
-    ],
-    "must_match_cut": [
-     "every U05 frame has dark void background, no workshop room visible after B050",
-     "arrows start from one visible glowing origin",
-     "arrows glow and use the multicolour palette, not single brown/teal flat lines",
-     "camera is never static for a whole beat in B051-B077 (orbit, slide, dive or pull-back present)",
-     "B055-B056 show 'boatness' label above a long aligned bundle; B056 shows a row of 5 wireframe boats from computer/fleet",
-     "B060 shows four purpose groups Patrol/Sport/Transport/Staying aboard with member lists matching c2_400",
-     "B066 shows timber-cabin.png and stone-manor.png with '48 sq m, 75 yr' and '284 sq m, 135 yr' and 'floor area (sq m)' axis",
-     "B077 ends opening translucent fans that continue into U06 radial (c2_515)",
-     "side-by-side ours-vs-cut sheet at frames 330/360/400/440/480 s must show ours >= cut before going live"
-    ]
-   }
-  },
-  {
-   "id": "U06",
-   "name": "The concept map and language space",
-   "purpose": "Name the concept space, say a language model learns these directions from text, group concept families, then show the same idea is found from another language (boat to barco).",
-   "serves_objective": "Connects the hand-built map to what a real language model learns, and separates the idea from the word.",
-   "beats": [],
-   "start": 538.58815,
-   "end": 660.15015,
-   "theme_rules": {
-    "motion_style": "calm vector motion; families regroup; language neighbourhoods grow from a shared origin",
-    "entrance_ease": "smooth ease-in-out",
-    "camera": "pull back to the wide atlas; close-up on English + Spanish; second wide reveal ends the polish scope at 9:23.833",
-    "look": "dark vector space, faceted language atlases (twelve languages in the cut, #29)",
-    "build_class": "3D-simple",
-    "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
-   },
-   "scope": "polish pass (0:00–9:23.833)",
-   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
-   "beats_planned": [
-    "B078",
-    "B086e"
-   ],
-   "status": "Hadi 09:02: removed for rebuild from ChatGPT's original assets (matched to the cut).",
-   "visual_story": {
-    "objective": "Inside the computer, turn the hand-built maps into one concept space of glowing directions, group it into families, then show each language has the same structure so boat and barco reach the same idea.",
-    "camera": [
-     {
-      "beats": "B078-B080",
-      "cut_time": "513-540",
-      "move": "slow turn around the 12-ray radial, then frontal wide for family regroup",
-      "why": "reveal depth of the concept space, then read the groups"
-     },
-     {
-      "beats": "B081-B083",
-      "cut_time": "540-555",
-      "move": "collapse to the English fan, fly out across language fans to English then Spanish",
-      "why": "the radial becomes one language; compare boat/barco up close"
-     },
-     {
-      "beats": "B084",
-      "cut_time": "~560",
-      "move": "pull back to wide 12-language atlas",
-      "why": "second wide reveal"
-     },
-     {
-      "beats": "B085-B086",
-      "cut_time": "567-575",
-      "move": "static two-panel (dictionary left, fan right)",
-      "why": "set up dictionary test"
-     }
-    ],
-    "spaces": [
-     "dark void inside the computer, faint perspective floor glow",
-     "concept radial: 12 concept rays from one origin",
-     "language radial: 12 language fans from one origin"
-    ],
-    "look": {
-     "background": "near-black blue-green void",
-     "rays": "thin glowing lines, family colours made (237,208,155) activity (151,204,237) natural (158,216,131) property (220,159,213) RGB per concept_map.py COLORS",
-     "heads": "translucent faceted cones/fans (local_surface.py)",
-     "labels": "small sans labels in ray colour beside heads; family titles in corners in green/cream/pink",
-     "panels": "dark olive translucent panel with thin rule (dictionary, B085+)",
-     "no": "no beige stage, no wood-tag plaques, no brown arrows"
-    },
-    "motifs": [
-     "one glowing origin with radiating directions",
-     "translucent fan = local neighbourhood",
-     "boat → barco same direction across languages",
-     "families: Found in nature / Things we make / Things we do / Properties"
-    ],
-    "beats": [
-     {
-      "id": "B078",
-      "cut_time": 517.5,
-      "picture": "Dark void. Full 3D concept radial of 12 rays from one glowing origin: wood, brick, house, speed, boatness, size, transport, age, location, sport, stone, patrol. Rays coloured by family (green natural, cream made, blue activity, pink property), translucent cone/fan heads. Small detail tags beside house ('floor area · age · material cost') and boatness ('purpose').",
-      "camera": "slow turn (PLN §2); dark perspective floor glow below",
-      "assets": [
-       "assets-intake/computer/concept_map.py",
-       "assets-intake/computer/local_surface.py",
-       "assets-intake/computer/identities.py",
-       "assets-intake/computer/Radial-3D-snapshot.png",
-       "assets-intake/computer/Radial-map-snapshot.png",
-       "assets-intake/computer/pins.json"
-      ],
-      "why": "Names the concept space: the hand-built maps become one shared space of concept directions."
-     },
-     {
-      "id": "B079",
-      "cut_time": 524.4,
-      "picture": "Same 12-ray radial, labels dimmer; house/boatness tags fading.",
-      "camera": "continues slow turn",
-      "assets": [
-       "assets-intake/computer/concept_map.py",
-       "assets-intake/computer/local_surface.py",
-       "assets-intake/computer/identities.py"
-      ],
-      "why": "Holds the map while narration says the model learns these directions from text (exact narration: unverified)."
-     },
-     {
-      "id": "B080",
-      "cut_time": 532.4,
-      "picture": "Rays regroup into four families with corner titles: 'Found in nature' (wood / stone), 'Things we make' (boatness / house / brick), 'Properties' (size / age / location / speed); activity group (patrol/sport/transport) cream-yellow lower left. Fans/cones gone, thin coloured rays.",
-      "camera": "wide, frontal",
-      "assets": [
-       "assets-intake/computer/language_space.py",
-       "assets-intake/computer/concept_map.py",
-       "assets-intake/computer/identities.py"
-      ],
-      "why": "Concept families: directions of similar ideas sit near each other."
-     },
-     {
-      "id": "B081",
-      "cut_time": 540.4,
-      "picture": "Almost empty void; a single long ray to a small 'English' fan bundle at right.",
-      "camera": "collapse to one language fan (unverified exact move)",
-      "assets": [
-       "assets-intake/computer/language_space.py",
-       "assets-intake/overlay/language_space.py"
-      ],
-      "why": "The whole concept radial is one language's map: English."
-     },
-     {
-      "id": "B082",
-      "cut_time": 547.1,
-      "picture": "Language radial grows: rays to fans labelled Swahili, German, English (+'boat'), Spanish, Portuguese; each fan a translucent wedge with coloured inner rays.",
-      "camera": "close, flying across fans (PLN §2)",
-      "assets": [
-       "assets-intake/computer/language_space.py",
-       "assets-intake/overlay/language_space.py",
-       "assets-intake/computer/local_surface.py"
-      ],
-      "why": "Every language has its own neighbourhood of the same concepts."
-     },
-     {
-      "id": "B083",
-      "cut_time": 553.9,
-      "picture": "Close on English fan 'boat' and Spanish fan 'barco'; German above, others cropped.",
-      "camera": "fly to English fan then Spanish (PLN §2)",
-      "assets": [
-       "assets-intake/computer/language_space.py",
-       "assets-intake/overlay/language_space.py",
-       "assets-intake/computer/local_surface.py"
-      ],
-      "why": "boat and barco land on the same idea: the idea is separate from the word."
-     },
-     {
-      "id": "B084",
-      "cut_time": 560.7,
-      "picture": "Wide 12-language radial, all labelled: Swahili, German, English(boat), Spanish(barco), Portuguese, French, Arabic, Japanese, Mandarin Chinese, Bengali, Hindi, Persian.",
-      "camera": "pull back to wide atlas",
-      "assets": [
-       "assets-intake/computer/language_space.py",
-       "assets-intake/overlay/language_space.py",
-       "assets-intake/computer/local_surface.py"
-      ],
-      "why": "Second wide reveal: the same structure across twelve languages."
-     },
-     {
-      "id": "B085",
-      "cut_time": 567.8,
-      "picture": "Dark olive 'Dictionary' panel left with 'boat'; single fan with glowing cream arrow at right.",
-      "camera": "static, two-panel layout",
-      "assets": [
-       "unverified: dictionary panel asset/recipe not located in this job"
-      ],
-      "why": "Transition to the dictionary test (bridge into U07)."
-     },
-     {
-      "id": "B086",
-      "cut_time": 574.3,
-      "picture": "Dictionary panel 'boat' + definition 'A vessel made to travel on water.'; fan with arrow at right.",
-      "camera": "static",
-      "assets": [
-       "unverified: dictionary panel asset/recipe not located in this job"
-      ],
-      "why": "A phrase can reach the same direction as the word (sets up U07)."
-     },
-     {
-      "id": "B082a",
-      "cut_time": null,
-      "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
-      "camera": "unverified",
-      "assets": [],
-      "why": "unverified"
-     },
-     {
-      "id": "B082b",
-      "cut_time": null,
-      "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
-      "camera": "unverified",
-      "assets": [],
-      "why": "unverified"
-     },
-     {
-      "id": "B082c",
-      "cut_time": null,
-      "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
-      "camera": "unverified",
-      "assets": [],
-      "why": "unverified"
-     },
-     {
-      "id": "B082d",
-      "cut_time": null,
-      "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
-      "camera": "unverified",
-      "assets": [],
-      "why": "unverified"
-     },
-     {
-      "id": "B086a",
-      "cut_time": null,
-      "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
-      "camera": "unverified",
-      "assets": [],
-      "why": "unverified"
-     },
-     {
-      "id": "B086b",
-      "cut_time": null,
-      "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
-      "camera": "unverified",
-      "assets": [],
-      "why": "unverified"
-     },
-     {
-      "id": "B086c",
-      "cut_time": null,
-      "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
-      "camera": "unverified",
-      "assets": [],
-      "why": "unverified"
-     },
-     {
-      "id": "B086d",
-      "cut_time": null,
-      "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
-      "camera": "unverified",
-      "assets": [],
-      "why": "unverified"
-     },
-     {
-      "id": "B086e",
-      "cut_time": null,
-      "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
-      "camera": "unverified",
-      "assets": [],
-      "why": "unverified"
-     }
-    ],
-    "must_match_cut": [
-     "B078-B086 background is dark void, never beige",
-     "B078 shows exactly 12 concept rays with labels wood, brick, house, speed, boatness, size, transport, age, location, sport, stone, patrol",
-     "Rays use the four family colours from concept_map.py COLORS",
-     "B080 shows family titles 'Found in nature', 'Things we make', 'Properties' with member lists",
-     "B082-B084 language fans are translucent wedges at ray tips, labelled with language names",
-     "B084 shows all 12 languages: English, Spanish, Portuguese, French, Arabic, Persian, Hindi, Bengali, Mandarin Chinese, Japanese, German, Swahili",
-     "'boat' labelled at English fan and 'barco' at Spanish fan in B083-B084",
-     "Camera moves continuously B078-B084 (turn, fly, pull back); no static flat 2D framing",
-     "Labels >=27 px cap at 720p and contrast >=4.5:1 against void (cut labels are small; enlarge, do not copy)"
-    ]
-   }
-  },
-  {
-   "id": "U07",
-   "name": "The dictionary and text calculator",
-   "purpose": "Show that a phrase can reach the same direction as a word (dictionary test), introduce tokens (boat + ness), and build up the text calculator from phrase to sentence to paragraph to chapter to book.",
-   "serves_objective": "Generalises word directions to text of any length. Hadi is not yet convinced this concept lands; open for later iteration.",
-   "beats": [],
-   "start": 660.15015,
-   "end": 806.90915,
-   "theme_rules": {
-    "motion_style": "panel-based: word chips combine, arrows fan and sum",
-    "entrance_ease": "unspecified in sources",
-    "camera": "mostly locked on panels",
-    "look": "dictionary and token panels, text-calculator panels with word chips, boatness arrow fan",
-    "build_class": "2D panels + 3D-simple fan (rebuild as-is)",
-    "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
-   },
-   "scope": "rebuild as-is, open for later iteration",
-   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
-   "beats_planned": [
-    "B087",
-    "B099"
-   ],
-   "status": "Hadi 09:02: removed for rebuild from ChatGPT's original assets (matched to the cut).",
-   "visual_story": {
-    "objective": "Show that a definition, tokens and sentences reach a direction near boatness: a fixed 2D dictionary/sentence panel at left, the 3D boatness fan at right, the arrow responding as each text is read (text calculator).",
-    "sources": "plans/jobs/J0240-cmp/cmp_07.jpg (cut right column); PLN-CUTPARITY.md rows 20-23,44-46,61",
-    "camera": [
-     {
-      "beats": "B086-B095",
-      "cut_time": "574.3-645.3 s (cut clock)",
-      "move": "locked: no camera move observed in sampled frames; panel left-centre, fan upper right",
-      "why": "Viewer compares text (left) with its direction (right) without distraction; PLN row 44 'Fixed 2D panel + 3D fan at right'"
-     },
-     {
-      "beats": "B096-B099",
-      "cut_time": "unverified",
-      "move": "unverified (assumed same locked layout, PLN row 46 'Same')",
-      "why": "unverified"
-     }
-    ],
-    "spaces": [
-     "dark void inside the computer (near-black teal-grey background), continuing U06"
-    ],
-    "look": {
-     "background": "near-black dark teal void",
-     "panel": "dark-olive rectangular card with thin lighter border; small grey header 'Dictionary'; headword in cream; words in small cream sans",
-     "glyphs": "small circular wire-sphere icons under each word, each a distinct hue/orientation",
-     "fan": "translucent dark-olive radial fan of thin rays, upper right of frame, yellow-cream boatness arrow from its origin",
-     "secondary_arrows": "pink 'container' arrow (B092 cut frame); lighter green/teal result arrow beside boatness (B087, B094, B095)",
-     "labels": "'boatness' cream above fan from B089; 'container' pink",
-     "text_scale_note": "cut panel word text is small; must meet our >=27 px floor at 720p (cut is floor for look, not for legibility defects)"
-    },
-    "motifs": [
-     "boatness arrow (planted U05) as the constant reference",
-     "word = symbol (glyph) callback to number-as-name",
-     "same visual operation reused: pieces -> one summary arrow near boatness"
-    ],
-    "beats": [
-     {
-      "id": "B086",
-      "picture": "Dictionary panel 'boat / A vessel made to travel on water.' + fan with boatness arrow",
-      "camera": "locked",
-      "assets": [],
-      "why": "definition as a second input aiming at boatness",
-      "cut_time": 574.3
-     },
-     {
-      "id": "B087",
-      "picture": "Same panel, glyph under each word, bracket line under words; second teal arrow appears in fan near boatness",
-      "camera": "locked",
-      "assets": [
-       "section-zero/assets-intake/overlay/text_calculator.py",
-       "section-zero/assets-intake/overlay/language_space.py"
-      ],
-      "why": "definition's summed direction lands close to boatness",
-      "cut_time": 581.2
-     },
-     {
-      "id": "B088",
-      "picture": "Same panel with glyphs, fan single boatness arrow",
-      "camera": "locked",
-      "assets": [],
-      "why": "hold for reading",
-      "cut_time": 588.4
-     },
-     {
-      "id": "B089",
-      "picture": "Panel gone; token glyphs 'boat' and 'ness' centre; label 'boatness' above fan",
-      "camera": "locked",
-      "assets": [
-       "section-zero/assets-intake/overlay/text-calculator-plan.md"
-      ],
-      "why": "tokens: boatness splits into boat|ness pieces each with a symbol",
-      "cut_time": 595.4
-     },
-     {
-      "id": "B090-B091",
-      "picture": "unverified (retired IDs in our script)",
-      "camera": "unverified",
-      "assets": [],
-      "why": "unverified"
-     },
-     {
-      "id": "B092",
-      "picture": "'the concept of boatness' + glyph above; panel 'a vessel made to store water' ('store' highlighted yellow) with glyphs and one pink summary glyph; fan shows boatness plus pink 'container' arrow",
-      "camera": "locked",
-      "assets": [],
-      "why": "changing one word swings the direction away (store -> container)",
-      "cut_time": 620.8
-     },
-     {
-      "id": "B093",
-      "picture": "Panel 'The boat crossed the lake' with glyphs, two group brackets and two summary glyphs below; fan boatness",
-      "camera": "locked",
-      "assets": [],
-      "why": "words combine into phrase units",
-      "cut_time": 629.3
-     },
-     {
-      "id": "B094",
-      "picture": "Same sentence, single summary glyph; fan shows boatness + lighter result arrow beside it",
-      "camera": "locked",
-      "assets": [],
-      "why": "sentence direction lands near but not on boatness (text calculator)",
-      "cut_time": 637.5
-     },
-     {
-      "id": "B095",
-      "picture": "Panel with two sentence rows: 'A lantern was waiting on the far shore.' and highlighted 'The boat crossed the lake before dawn to bring the keeper home.' each with glyph; fan boatness + green result arrow",
-      "camera": "locked",
-      "assets": [],
-      "why": "sentences nest toward paragraph",
-      "cut_time": 645.3
-     },
-     {
-      "id": "B096-B099",
-      "picture": "Per PLN row 23: sentence panels '...before dawn to bring the keeper home', lantern, 'Home along the coast / up the river', next to the fan; frames not inspected in this job",
-      "camera": "unverified",
-      "assets": [],
-      "why": "paragraph/book compression; unverified"
-     }
-    ],
-    "must_match_cut": [
-     "Every U07 frame has the dark void background, never beige/workshop/rough card",
-     "Boatness fan present upper right in every sampled beat B086-B095 with the cream boatness arrow",
-     "Text lives in a dark-olive bordered panel left/centre, not floating chips",
-     "Each word in panel has its own circular glyph beneath it from B087 on",
-     "Camera locked B086-B095 (no drift) unless cut proves otherwise",
-     "B092 shows pink 'container' arrow diverging from boatness when 'store' replaces 'travel'",
-     "Result arrows land near, not on, boatness for definition/sentence",
-     "Panel text >=27 px cap at 720p and contrast >=4.5:1 (fix cut's small text, keep its layout)"
-    ],
-    "unverified": [
-     "B090-B091, B096-B099 frames",
-     "exact cut beat times beyond sampled frame (cut clock drifts up to ~12 s from B083)",
-     "any camera micro-motion between samples"
-    ]
-   }
-  },
-  {
-   "id": "U08",
-   "name": "The concept map, workshop and river (context question)",
-   "purpose": "Return to the concept map (houseboat as boat and home, a wooden boat borrowing two directions), admit there are more directions than we can show (12,288 in the largest GPT-3), then pose the next problem: can context change a word's direction (bank at the computer vs by the river).",
-   "serves_objective": "Closes this section and hands off to the next one with an open question.",
-   "beats": [],
-   "start": 806.90915,
-   "end": 854.08215,
-   "theme_rules": {
-    "motion_style": "unspecified in sources",
-    "entrance_ease": "unspecified in sources",
-    "camera": "pull back from the screen into a low-poly computer room, then a low-poly river with a boat (B106–B107)",
-    "look": "neighbourhood insets; low-poly room and river",
-    "build_class": "2D/3D-simple; 3D low-poly for B106–B107",
-    "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
-   },
-   "scope": "rebuild as-is, open for later iteration",
-   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
-   "beats_planned": [
-    "B102",
-    "B109"
-   ],
-   "status": "Hadi 09:02: removed for rebuild from ChatGPT's original assets (matched to the cut).",
-   "visual_story": {
-    "objective": "Close the section: return to the established concept map in the dark void (houseboat sits between house and boat neighbourhoods, wooden boat borrows directions), admit far more directions exist (12,288, largest GPT-3), then physically pull out of the computer into the low-poly workshop and through the window to a low-poly river with a wooden boat, setting up the context question.",
-    "camera": [
-     {
-      "beats": "B102-B105",
-      "cut_time": "~686-718 s",
-      "move": "Locked/near-static 2D framing on the void concept radial with two inset panels at right; no visible camera move across 688-712 s frames",
-      "why": "Viewer re-reads the established map; change comes from labels/insets/number appearing, not camera"
-     },
-     {
-      "beats": "B106-B107 (planned B108-B109 in new script)",
-      "cut_time": "~720-736 s",
-      "move": "One long eased pull back: from CRT screen out into the low-poly workshop room (CRT on desk showing the radial + '12,288'), toward/through the open window, ending low over the river on the wooden boat",
-      "why": "Leave the computer and ground the next question (bank at computer vs by the river) in a real place; one continuous move per PLN-CUTPARITY ('One long eased pull')"
-     }
-    ],
-    "spaces": [
-     {
-      "id": "void_concept_map",
-      "beats": "B102-B105",
-      "desc": "Near-black teal-tinted void; radial of ~13 thin coloured arrows from one glowing origin, word labels at tips (wood, brick, house, speed, patrol, stone, sport, location, age, transport, boatness, purpose, size); two small 3D wireframe boat/house glyphs on rays"
-     },
-     {
-      "id": "workshop_room",
-      "beats": "B106",
-      "desc": "Low-poly warm workshop: shelves of ceramic pots, open wooden window shutters, cream CRT computer + keyboard on wooden desk, teal-rimmed tray at left; CRT shows the concept radial and '12,288'"
-     },
-     {
-      "id": "river_exterior",
-      "beats": "B106-B107",
-      "desc": "Low-poly green trees, still teal river/pond with soft reflections, wooden rowing boat; potted plants on window sill frame the first view"
-     }
-    ],
-    "look": {
-     "void_bg": "near-black with slight teal",
-     "rays": "thin pastel coloured lines (green, lilac, cyan, peach) with cone heads, faint glow",
-     "labels": "small white/cream sans text at ray tips",
-     "insets": "dark olive panels with thin light border, title 'House neighborhood' / 'Boat neighborhood', each a small 3-axis gizmo (house: floor area, age, material cost -> later location; boat: size, age, speed), thin leader lines from radial to panel",
-     "highlight_tag": "'houseboat' cream/yellow tag between the two panels with leaders to both",
-     "big_number": "'12,288' large cream bold, 'dimensions' below, 'Largest GPT-3' small grey, top-left",
-     "room_and_river": "stylised low-poly 3D, warm wood + teal palette, soft daylight; matches earlier workshop/CRT assets",
-     "fades": "unverified (frames only sampled every 4-8 s)"
-    },
-    "motifs": [
-     "concept radial (payoff of the map built inside the computer)",
-     "houseboat as boat AND home (two neighbourhoods)",
-     "wooden boat borrowing two directions (wood + boat)",
-     "CRT screen as the window between workshop and concept space",
-     "workshop -> window -> river (return to the real world; setup for 'bank' context)"
-    ],
-    "beats": [
-     {
-      "id": "B102",
-      "picture": "Void radial with House neighborhood (floor area/age/material cost) and Boat neighborhood (size/age/speed) insets, leaders from rays",
-      "camera": "static",
-      "assets": [
-       "assets-intake/grounded/assets/established-concept-map.png",
-       "assets-intake/grounded/conceptual_scenes.py",
-       "assets-intake/continuity/rel/assets/wood.wav"
-      ],
-      "why": "Re-establish the map and the two neighbourhoods"
-     },
-     {
-      "id": "B103-B104",
-      "picture": "'houseboat' label appears faint between panels then becomes a highlighted tag with leaders to both insets; 'wooden boat' label on boat ray; house inset axis 'material cost' becomes 'location' by 704 s",
-      "camera": "static",
-      "assets": [
-       "assets-intake/grounded/prior_scenes.py",
-       "assets-intake/grounded/vector_art.py",
-       "assets-intake/grounded/takes/voice90.wav"
-      ],
-      "why": "Houseboat belongs to both neighbourhoods; wooden boat borrows directions. NOTE B103/B104 retired in new locked arc; content to be refit"
-     },
-     {
-      "id": "B105",
-      "picture": "'12,288 dimensions / Largest GPT-3' appears top-left over the same map",
-      "camera": "static",
-      "assets": [
-       "assets-intake/grounded/takes/voice91.wav"
-      ],
-      "why": "More directions than can be drawn"
-     },
-     {
-      "id": "B106",
-      "picture": "Pull out of CRT into low-poly workshop; CRT shows radial + 12,288; open window with river view",
-      "camera": "long eased pull back toward window",
-      "assets": [
-       "assets-intake/grounded/assets/mesh.npz",
-       "assets-intake/grounded/assets/stage.jpg",
-       "assets-intake/grounded/assets/room-extension.jpg",
-       "assets-intake/grounded/assets/world.json",
-       "assets-intake/grounded/grounded_exit.py",
-       "assets-intake/grounded/takes/voice92.wav"
-      ],
-      "why": "Leave the computer, keep its content visible on the screen"
-     },
-     {
-      "id": "B107",
-      "picture": "Through window to low-poly river; ends on wooden rowing boat on the water",
-      "camera": "continues same pull, ends low over the water on the boat",
-      "assets": [
-       "assets-intake/grounded/assets/river-exterior.jpg",
-       "assets-intake/grounded/assets/river-ambience.mp3",
-       "assets-intake/grounded/assets/void_scene.py"
-      ],
-      "why": "Ground the context question (bank by the river); final image of the section"
-     }
-    ],
-    "must_match_cut": [
-     "B102-B105 background is the dark void (never beige/cream stage)",
-     "Concept radial has >=12 coloured rays from one origin with word labels at tips",
-     "Two inset panels titled 'House neighborhood' and 'Boat neighborhood', each with a 3-axis gizmo and leader lines to the radial",
-     "'houseboat' tag sits between the two insets with leaders to both",
-     "'12,288 / dimensions / Largest GPT-3' shown top-left, legible on phone (>=27 px cap at 720p)",
-     "Exit is ONE continuous eased camera pull: CRT screen -> workshop room -> window -> river; no cut, no stop-start",
-     "CRT in the room shows the same radial and 12,288 as the void just left",
-     "Workshop and river are low-poly 3D (not flat cards); final frame holds the wooden boat on the river",
-     "Assets come from assets-intake/grounded (mesh, stage, room-extension, river-exterior, river-ambience); no frames grabbed from the cut MP4",
-     "Inset fade/entrance timing: unverified, must be measured from cut before build"
-    ]
-   }
-  },
-  {
-   "id": "U09",
-   "name": "Not-yet-built section 1",
-   "purpose": "Placeholder for the first of two sections Hadi says are not yet in the video. Content unknown to Muse.",
-   "serves_objective": "unknown",
-   "beats": [],
-   "start": null,
-   "end": null,
-   "theme_rules": {
-    "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
-   },
-   "scope": "not built",
-   "position": "after 12:16.033 or elsewhere; placement not stated in sources",
-   "draft": "needs Hadi — placeholder only"
-  },
-  {
-   "id": "U10",
-   "name": "Not-yet-built section 2",
-   "purpose": "Placeholder for the second of two sections Hadi says are not yet in the video. Content unknown to Muse.",
-   "serves_objective": "unknown",
-   "beats": [],
-   "start": null,
-   "end": null,
-   "theme_rules": {
-    "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
-   },
-   "scope": "not built",
-   "position": "after 12:16.033 or elsewhere; placement not stated in sources",
-   "draft": "needs Hadi — placeholder only"
   }
  ],
  "beats": [
@@ -3234,7 +2177,12 @@
   },
   "closing-voice-20": {
    "src": "assets/opening/assets/closing-question/voice-20.wav",
-   "sha256": "3335fe450d233094be0c684e09128139a0d85de2c1eb4b7c1b7952ca70b4c644"
+   "sha256": "3335fe450d233094be0c684e09128139a0d85de2c1eb4b7c1b7952ca70b4c644",
+   "dur_s": 7.08,
+   "speech_s": [
+    0.18,
+    6.82
+   ]
   },
   "era-folio": {
    "src": "assets/opening/assets/era-question/folio.png",
@@ -3282,7 +2230,12 @@
   },
   "era-voice-17": {
    "src": "assets/opening/assets/era-question/voice-17.wav",
-   "sha256": "a26ff6f7611e0c60f920308ba8582d8529eaae7a38af2e7076b067ddefe6d1a0"
+   "sha256": "a26ff6f7611e0c60f920308ba8582d8529eaae7a38af2e7076b067ddefe6d1a0",
+   "dur_s": 6.12,
+   "speech_s": [
+    0.17,
+    5.76
+   ]
   },
   "fold-brass-leaf": {
    "src": "assets/opening/assets/twice-four/brass-leaf.png",
@@ -3842,7 +2795,12 @@
   },
   "size-voice": {
    "src": "assets/opening/assets/size-order/voice-16.wav",
-   "sha256": "98dbf0a71d5d94e1554b43da2ca9fb869645503b8ba048159285cc79178e61d2"
+   "sha256": "98dbf0a71d5d94e1554b43da2ca9fb869645503b8ba048159285cc79178e61d2",
+   "dur_s": 7.4,
+   "speech_s": [
+    0.09,
+    7.22
+   ]
   },
   "swap-tongue": {
    "src": "assets/opening/assets/trade-labels/tongue.png",
@@ -3934,7 +2892,12 @@
   },
   "fold-voice-13": {
    "src": "assets/opening/assets/twice-four/voice-13.wav",
-   "sha256": "adabe484c7c3000bb898371b28bb99da44dc82510389b2d192150a68774df50c"
+   "sha256": "adabe484c7c3000bb898371b28bb99da44dc82510389b2d192150a68774df50c",
+   "dur_s": 6.23,
+   "speech_s": [
+    0.14,
+    5.91
+   ]
   },
   "lookup-index-trace": {
    "src": "assets/opening/assets/four-to-yacht/index-trace.png",
@@ -3978,11 +2941,21 @@
   },
   "swap-voice-14": {
    "src": "assets/opening/assets/trade-labels/voice-14.wav",
-   "sha256": "b6c292491da45bfabef6bde606859f0da0708e9f802945986bc634bd9c1c7898"
+   "sha256": "b6c292491da45bfabef6bde606859f0da0708e9f802945986bc634bd9c1c7898",
+   "dur_s": 7.13,
+   "speech_s": [
+    0.15,
+    7.02
+   ]
   },
   "voice-12": {
    "src": "assets/opening/assets/numbers-only/voice-12.wav",
-   "sha256": "b4e16d49be37ca526b7b297ab0cccd0e071f14c57e0db709d45c4070158f4487"
+   "sha256": "b4e16d49be37ca526b7b297ab0cccd0e071f14c57e0db709d45c4070158f4487",
+   "dur_s": 5.04,
+   "speech_s": [
+    0.16,
+    4.82
+   ]
   },
   "attempt-mark": {
    "src": "assets/opening/assets/graphite-line.webp",
@@ -4246,11 +3219,21 @@
   },
   "voice-08": {
    "src": "assets/opening/assets/voice-08.wav",
-   "sha256": "e66307d5fa06ca192ad8fa73947de27ebb6d639a39b0b002434412d6e0f00574"
+   "sha256": "e66307d5fa06ca192ad8fa73947de27ebb6d639a39b0b002434412d6e0f00574",
+   "dur_s": 4.425,
+   "speech_s": [
+    0.04,
+    4.37
+   ]
   },
   "voice-09": {
    "src": "assets/opening/assets/one-number/voice-09.wav",
-   "sha256": "f267b943c36e2c60590aa3e279f1e5a5b79c7a3d9ae72aa77b10105cd1dc152d"
+   "sha256": "f267b943c36e2c60590aa3e279f1e5a5b79c7a3d9ae72aa77b10105cd1dc152d",
+   "dur_s": 7.393333,
+   "speech_s": [
+    0.57,
+    7.23
+   ]
   },
   "words20": {
    "src": "assets/opening/assets/tabletop-polish/words20.webp",
@@ -4534,23 +3517,48 @@
   },
   "voice-01": {
    "src": "assets/opening/assets/voice-01.wav",
-   "sha256": "961005c79b82a474bea0324296ecc34a83c11d4527d9c105c4f757fce8c23a10"
+   "sha256": "961005c79b82a474bea0324296ecc34a83c11d4527d9c105c4f757fce8c23a10",
+   "dur_s": 4.895,
+   "speech_s": [
+    0.03,
+    4.85
+   ]
   },
   "voice-02": {
    "src": "assets/opening/assets/voice-02.wav",
-   "sha256": "959d3012d3a8c2801240c9940dcaff9ab983649daed22c20a4645ea4548bde3c"
+   "sha256": "959d3012d3a8c2801240c9940dcaff9ab983649daed22c20a4645ea4548bde3c",
+   "dur_s": 3.76,
+   "speech_s": [
+    0.03,
+    3.71
+   ]
   },
   "voice-03": {
    "src": "assets/opening/assets/voice-03.wav",
-   "sha256": "68d4ea41892f9cbd7b6f558b19a6df14a77afcac0e0c8c1c45aeeb7a904e8c14"
+   "sha256": "68d4ea41892f9cbd7b6f558b19a6df14a77afcac0e0c8c1c45aeeb7a904e8c14",
+   "dur_s": 4.79,
+   "speech_s": [
+    0.03,
+    4.74
+   ]
   },
   "voice-04": {
    "src": "assets/opening/assets/voice-04.wav",
-   "sha256": "ca223d8c73d4f51a8fbfa6c7200d4c1b1a5aabbec67966c3dadd63b0e97d4caa"
+   "sha256": "ca223d8c73d4f51a8fbfa6c7200d4c1b1a5aabbec67966c3dadd63b0e97d4caa",
+   "dur_s": 1.04,
+   "speech_s": [
+    0.03,
+    0.99
+   ]
   },
   "voice-05": {
    "src": "assets/opening/assets/voice-05.wav",
-   "sha256": "6bd1716f0324925a49f1fdfd558d20408922567729b1a295b88051a28d8a1429"
+   "sha256": "6bd1716f0324925a49f1fdfd558d20408922567729b1a295b88051a28d8a1429",
+   "dur_s": 3.15,
+   "speech_s": [
+    0.04,
+    3.1
+   ]
   },
   "words-seed-dark": {
    "src": "assets/opening/assets/words-seed-dark.webp",
@@ -4651,17 +3659,32 @@
   "voice-10-revised": {
    "src": "assets/opening/review-source/voice-10-revised.wav",
    "sha256": "4a1854c5347c8589fd2d9e558b0e677cd96c2309ab9e14217585f7c9c18e9ce1",
-   "note": "ChatGPT Full-Review-Source voice/10.wav (revised B010 line in the cut)."
+   "note": "ChatGPT Full-Review-Source voice/10.wav (revised B010 line in the cut).",
+   "dur_s": 4.88,
+   "speech_s": [
+    0.22,
+    4.58
+   ]
   },
   "voice-11-revised": {
    "src": "assets/opening/review-source/voice-11-revised.wav",
    "sha256": "b5e89a1351bb502e6dcf51717f027f947f0e964daaa79ddac0185a079a384276",
-   "note": "ChatGPT Full-Review-Source voice/11.wav (revised B011 line in the cut: \"So one number can serve as a name tag.\")."
+   "note": "ChatGPT Full-Review-Source voice/11.wav (revised B011 line in the cut: \"So one number can serve as a name tag.\").",
+   "dur_s": 2.28,
+   "speech_s": [
+    0.12,
+    2.16
+   ]
   },
   "voice-18-revised": {
    "src": "assets/opening/review-source/voice-18-revised.wav",
    "sha256": "2a8e58fc476e7bb91da4ac1466bf5b0c4deb2650a0f31b07caad30daf37b30fa",
-   "note": "ChatGPT Full-Review-Source voice/18.wav (revised B018 line in the cut: \"Move it left and the size number gets smaller...\"). Played from 0.175 s to 7.41 s (the same silence crop ChatGPT's audio pass applied), set by sourceStart/time in the JSON."
+   "note": "ChatGPT Full-Review-Source voice/18.wav (revised B018 line in the cut: \"Move it left and the size number gets smaller...\"). Played from 0.175 s to 7.41 s (the same silence crop ChatGPT's audio pass applied), set by sourceStart/time in the JSON.",
+   "dur_s": 7.92,
+   "speech_s": [
+    0.22,
+    7.47
+   ]
   },
   "cer-b21-workshop8": {
    "src": "assets/opening/ceramic-direction/assets/two-numbers/workshop/008.webp",
@@ -7630,37 +6653,72 @@
   "line-b006": {
    "src": "assets/voice/lines/B006_find-the-next-move.wav",
    "sha256": "896c593aecd018b91f5b12c3415743ceb210c5c83475dfbe497f4bdab3d2001f",
-   "note": "Clean voice line B006 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Before the answer appears, try to find the next move.\""
+   "note": "Clean voice line B006 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Before the answer appears, try to find the next move.\"",
+   "dur_s": 3.68,
+   "speech_s": [
+    0.2,
+    3.32
+   ]
   },
   "line-b021": {
    "src": "assets/voice/lines/B021_add-one-more-number.wav",
    "sha256": "30f04c0c37aca06ead53baf76901fb6a46cc105e7bfaee9b1fc10cf28ae51186",
-   "note": "Clean voice line B021 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"You guessed it right. You can add one more number to every word. With two numbers, we can now place every word at a point on a plane.\""
+   "note": "Clean voice line B021 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"You guessed it right. You can add one more number to every word. With two numbers, we can now place every word at a point on a plane.\"",
+   "dur_s": 7.59,
+   "speech_s": [
+    0.2,
+    7.21
+   ]
   },
   "line-b022": {
    "src": "assets/voice/lines/B022_think-about-the-galleon.wav",
    "sha256": "cd33ad90c63d611e0b659fb0752ea4f11a1dc7676f85df1dea3788172143a7ee",
-   "note": "Clean voice line B022 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Think about the galleon. On our line, we had a place for it among the larger boats. Where could we move it to show its history?\""
+   "note": "Clean voice line B022 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Think about the galleon. On our line, we had a place for it among the larger boats. Where could we move it to show its history?\"",
+   "dur_s": 7.1,
+   "speech_s": [
+    0.32,
+    6.65
+   ]
   },
   "line-b023": {
    "src": "assets/voice/lines/B023_above-and-below-the-line.wav",
    "sha256": "bdca7df85f6aaac00700da42087f70fb69140cbfaa04cd8e0bf2d1149703de85",
-   "note": "Clean voice line B023 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Let’s use the space above the line for boats whose designs go back a long way, and the space below for more recent designs.\""
+   "note": "Clean voice line B023 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Let’s use the space above the line for boats whose designs go back a long way, and the space below for more recent designs.\"",
+   "dur_s": 7.295,
+   "speech_s": [
+    0.29,
+    6.84
+   ]
   },
   "line-b024": {
    "src": "assets/voice/lines/B024_what-about-a-yacht.wav",
    "sha256": "df7819986c5e637276ac99641208569a465f84fe6b45894590d7aff2003a7fad",
-   "note": "Clean voice line B024 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"What about a yacht? Picture one with a modern design, about as big as the galleon. Where would it go?\""
+   "note": "Clean voice line B024 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"What about a yacht? Picture one with a modern design, about as big as the galleon. Where would it go?\"",
+   "dur_s": 5.61,
+   "speech_s": [
+    0.3,
+    5.16
+   ]
   },
   "line-b025": {
    "src": "assets/voice/lines/B025_where-would-you-put-a-runabout.wav",
    "sha256": "01faa925fb2566ba75e1c0a8e889b9b8fd4908af6244379655c249d624cf8292",
-   "note": "Clean voice line B025 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"And where would you put a runabout? It’s a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.\""
+   "note": "Clean voice line B025 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"And where would you put a runabout? It’s a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.\"",
+   "dur_s": 7.975,
+   "speech_s": [
+    0.29,
+    7.68
+   ]
   },
   "line-b026": {
    "src": "assets/voice/lines/B026_size-and-history.wav",
    "sha256": "0c17da9f7a9c96b99ef754b724609cf46c0111182514f11760e3e6785a7ba2f1",
-   "note": "Clean voice line B026 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history.\""
+   "note": "Clean voice line B026 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history.\"",
+   "dur_s": 6.965,
+   "speech_s": [
+    0.29,
+    6.51
+   ]
   },
   "line-b027": {
    "src": "assets/voice/lines/B027_draw-an-arrow.wav",
@@ -7670,62 +6728,122 @@
   "line-b028": {
    "src": "assets/voice/lines/B028_canoe-and-kayak.wav",
    "sha256": "2fb1b6fcfaa9a6c3529c57e5223b5dc08fd8fca33f51e804d539412d33244e2d",
-   "note": "Clean voice line B028 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?\""
+   "note": "Clean voice line B028 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?\"",
+   "dur_s": 6.58,
+   "speech_s": [
+    0.33,
+    6.13
+   ]
   },
   "line-b029": {
    "src": "assets/voice/lines/B029_almost-the-same-way.wav",
    "sha256": "24293c7050d6c680f3597128df4e78e09d0b3c392d333d2f9b475052dcfe82e4",
-   "note": "Clean voice line B029 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"They point almost the same way. Now look at the yacht. It’s larger, and its design is more recent. Its arrow points a different way.\""
+   "note": "Clean voice line B029 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"They point almost the same way. Now look at the yacht. It’s larger, and its design is more recent. Its arrow points a different way.\"",
+   "dur_s": 8.83,
+   "speech_s": [
+    0.31,
+    8.39
+   ]
   },
   "line-b031": {
    "src": "assets/voice/lines/B031_add-more-vessel-words.wav",
    "sha256": "030c49824b52940af87958d28f63b19e65fca8a235d360a31c0feb1becca8620",
-   "note": "Clean voice line B031 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Let’s add a few more vessel words.\""
+   "note": "Clean voice line B031 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Let’s add a few more vessel words.\"",
+   "dur_s": 2.1525,
+   "speech_s": [
+    0.29,
+    2.07
+   ]
   },
   "line-b033b": {
    "src": "assets/voice/lines/B033b_back-to-the-tray.wav",
    "sha256": "a34dd703e614f3e01c5297facaa74d5336dd6a579eb6f4426024189a84793b44",
-   "note": "Clean voice line B033b (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Now, back to the tray. Can you spot another pair whose arrows point in similar directions?\""
+   "note": "Clean voice line B033b (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Now, back to the tray. Can you spot another pair whose arrows point in similar directions?\"",
+   "dur_s": 4.185,
+   "speech_s": [
+    0.28,
+    3.73
+   ]
   },
   "line-b034": {
    "src": "assets/voice/lines/B034_houseboat-and-speedboat.wav",
    "sha256": "ac15c811de4c9f79ac06cbce0395e5978c81dbf19b6fd52c6cabdd6d101f9e40",
-   "note": "Clean voice line B034 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster?\""
+   "note": "Clean voice line B034 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster?\"",
+   "dur_s": 7.05,
+   "speech_s": [
+    0.29,
+    6.59
+   ]
   },
   "line-b035": {
    "src": "assets/voice/lines/B035_slide-the-speedboat.wav",
    "sha256": "b70f52c2038e65e4097f0c4286085801192d7fab0145ce8c50d7009ebda749df",
-   "note": "Clean voice line B035 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"They’re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.\""
+   "note": "Clean voice line B035 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"They’re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.\"",
+   "dur_s": 12.465,
+   "speech_s": [
+    0.29,
+    12.01
+   ]
   },
   "voice-07-take": {
    "src": "assets/voice/lines/B007_voice_language-models.wav",
    "sha256": "4821a4a3f222ee6ba4ce8d31c49feaeb70cce1aae78c798dd8d48ab593b143bb",
-   "note": "B007 line, FINAL take (Hadi approved 2026-12-10 12:09 EST): \"Starting with what you already know about words and numbers, you can discover some of the reasoning behind language models, built on the transformer that researchers at Google introduced.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working."
+   "note": "B007 line, FINAL take (Hadi approved 2026-12-10 12:09 EST): \"Starting with what you already know about words and numbers, you can discover some of the reasoning behind language models, built on the transformer that researchers at Google introduced.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working.",
+   "dur_s": 9.76,
+   "speech_s": [
+    0.38,
+    9.41
+   ]
   },
   "line-b032-01": {
    "src": "assets/voice/lines/B032-01_voice.wav",
    "sha256": "3fe1712fa5b99e074df6203be8c6ddf3d0024d575d417faef429de65a66364fe",
-   "note": "\"The canoe and kayak pointed almost the same way.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working."
+   "note": "\"The canoe and kayak pointed almost the same way.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working.",
+   "dur_s": 2.96,
+   "speech_s": [
+    0.55,
+    2.52
+   ]
   },
   "line-b032-02": {
    "src": "assets/voice/lines/B032-02_voice.wav",
    "sha256": "6a31a3199a526a1df1171358bd10d222865bfcfe5a52cfbbfa46dc439204e3db",
-   "note": "\"Their direction gave us a clue to their meaning.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working."
+   "note": "\"Their direction gave us a clue to their meaning.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working.",
+   "dur_s": 2.76,
+   "speech_s": [
+    0.55,
+    2.48
+   ]
   },
   "line-b032-03": {
    "src": "assets/voice/lines/B032-03_voice.wav",
    "sha256": "00aa51236d25c04435e4b7e3d5a644c99ad824ee7c80afc2b368da846ffdfec6",
-   "note": "\"Now look at the canoe and the hovercraft.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working."
+   "note": "\"Now look at the canoe and the hovercraft.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working.",
+   "dur_s": 3.0,
+   "speech_s": [
+    0.52,
+    2.62
+   ]
   },
   "line-b032-04": {
    "src": "assets/voice/lines/B032-04_voice.wav",
    "sha256": "0433dc33956047fda13bbab8af9ec5eaf5fab1dbc3ba2717ab6dd33dad6b0e48",
-   "note": "\"Their arrows point almost opposite ways.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working."
+   "note": "\"Their arrows point almost opposite ways.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working.",
+   "dur_s": 3.16,
+   "speech_s": [
+    0.51,
+    2.61
+   ]
   },
   "line-b032-05": {
    "src": "assets/voice/lines/B032-05_voice.wav",
    "sha256": "70d9ce1c2f9e6c940ec77db21ffb00552ccc71608758c8ac9fc636d0531ad6dc",
-   "note": "\"Yet both are boats.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working."
+   "note": "\"Yet both are boats.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working.",
+   "dur_s": 2.0,
+   "speech_s": [
+    0.35,
+    1.69
+   ]
   },
   "line-b033-01": {
    "src": "assets/voice/lines/B033-01_voice.wav",
@@ -9515,7 +8633,12 @@
   "camera-shutter": {
    "src": "assets/audio/sfx/camera-shutter.wav",
    "sha256": "fda7927e4c50b47c0ef3a500c7bcb40034687333980f4c6a7a6e37d7ccfa5aff",
-   "note": "Camera shutter recording from ChatGPT/Codex workshop package (workshop/camera-shutter.oga, 96 kHz Vorbis; freedesktop sound theme, CC-BY/CC-BY-SA/GPL - credit in camera-shutter.CREDIT.txt). Resampled to 48 kHz 24-bit stereo (soxr), no other processing. Noise floor -91 dBFS, peak -1.1 dBFS, 0.87 s; clicks between 0.062 and 0.37 s."
+   "note": "Camera shutter recording from ChatGPT/Codex workshop package (workshop/camera-shutter.oga, 96 kHz Vorbis; freedesktop sound theme, CC-BY/CC-BY-SA/GPL - credit in camera-shutter.CREDIT.txt). Resampled to 48 kHz 24-bit stereo (soxr), no other processing. Noise floor -91 dBFS, peak -1.1 dBFS, 0.87 s; clicks between 0.062 and 0.37 s.",
+   "dur_s": 0.872229,
+   "speech_s": [
+    0.06,
+    0.37
+   ]
   },
   "$include": [
    "section-zero/b001-005.json#/assets",
@@ -12452,8 +11575,8 @@
     "what": "asset snapshot-6258 -> snapshot-6322; grade = T_print . inv(G_stage)"
    }
   ],
-  "playUntil": 1214.90588,
-  "playUntil_why": "Live plays only the verified CONTIGUOUS prefix (PLN-P062 §5): a beat id = play to that beat's end (follows time-inserts), a number = seconds. The integrator moves it to the last beat of the newest stretch whose earlier stretches are all verified. Builders/previews open the live page with ?full=1.",
+  "playUntil": "B107.4",
+  "playUntil_why": "Live plays to the end of this beat id (derived time; follows pauses/inserts). A beat id, never seconds. ?full=1 ignores it.",
   "playUntil_note_p110": "Hadi 2026-12-11 09:02: everything after B035 removed from the film for rebuild from ChatGPT's original assets; the film ends at 4:00.95 (B035 + score resolution). Slates removed.",
   "timeline": "Hadi 2026-12-11 09:02: everything after B035 removed (B036-B109 pictures, voice and slates) for rebuild from ChatGPT's original assets, matched to the cut. B001-B035 unchanged.",
   "retired_beats": [
@@ -15120,10 +14243,13 @@
    "start_bar": 1,
    "anchors": [
     {
-     "at_s": 208.2846,
      "bar": 35,
      "as_fill": true,
-     "why": "AUDIO LAYER 2026-12-13: keep the live v95 join (bar 59 -> 35 at 3:28, seam 0.60) so the score under B001-B039 is unchanged."
+     "why": "AUDIO LAYER 2026-12-13: keep the live v95 join (bar 59 -> 35 at 3:28, seam 0.60) so the score under B001-B039 is unchanged.",
+     "at": [
+      "B030",
+      4.05845
+     ]
     },
     {
      "beat": "B049",
@@ -15180,7 +14306,7 @@
     "cue_seam_weight": 1.0,
     "why": "J0196 (P051-M2 +10.49 s at B027/B030): with the default 0.5 the fill put the 3 extra bars as a bar 7->1 loop at 0:24.7, re-cutting the music under approved Beats 1-5. 1.0 keeps bars 1-62 straight exactly as before and takes the repeat late (bar 62->56, ~3:39), where the new lines added time."
    },
-   "rule": "Edits are GENERATED: run tools/music_fill.py --write in the same commit whenever a beat time or the duration changes (validator fails on stale edits). Never hand-edit music.edits."
+   "rule": "Edits are GENERATED and anchored to beats: run tools/music_fill.py --write in the same commit whenever a pause/take changes (validator fails on stale edits). Never hand-edit music.edits; never write a film second."
   },
   "duck": {
    "source": "voice",
@@ -15199,7 +14325,10 @@
      1,
      59
     ],
-    "at": 0.03,
+    "at": [
+     "B001",
+     0.03
+    ],
     "pre_s": 0.03,
     "why": "score from its first bar on the film grid"
    },
@@ -15208,7 +14337,10 @@
      35,
      67
     ],
-    "at": 208.2846,
+    "at": [
+     "B030",
+     4.05845
+    ],
     "xfade_beats": 1,
     "seam": 0.599,
     "why": "fill: loop seam 0.60 (bar 59 -> 35)"
@@ -15218,7 +14350,10 @@
      6,
      68
     ],
-    "at": 324.766,
+    "at": [
+     "B047",
+     0.843121
+    ],
     "xfade_beats": 2,
     "seam": 0.264,
     "why": "fill: loop seam 0.26 (bar 67 -> 6)"
@@ -15228,7 +14363,10 @@
      49,
      54
     ],
-    "at": 547.1395,
+    "at": [
+     "B076",
+     3.144393
+    ],
     "xfade_beats": 1,
     "seam": 0.789,
     "why": "fill: loop seam 0.79 (bar 68 -> 49)"
@@ -15238,7 +14376,10 @@
      45,
      60
     ],
-    "at": 568.318,
+    "at": [
+     "B072",
+     2.14381
+    ],
     "xfade_beats": 2,
     "seam": 0.154,
     "why": "anchor: bar 45 on B078 (569.503 s, downbeat -1.185 s) - AUDIO LAYER 2026-12-13: unit opener starts a score section (same section anchors as staging: B049 bar 9, B078 bar 45, B087.1 bar 9, B095.1 bar 45), so the long film repeats the score in whole sections."
@@ -15248,7 +14389,10 @@
      29,
      66
     ],
-    "at": 624.7938,
+    "at": [
+     "B079.5",
+     3.711525
+    ],
     "xfade_beats": 1,
     "seam": 0.637,
     "why": "fill: loop seam 0.64 (bar 60 -> 29)"
@@ -15258,7 +14402,10 @@
      9,
      36
     ],
-    "at": 758.9239,
+    "at": [
+     "B087",
+     3.923418
+    ],
     "xfade_beats": 2,
     "seam": 0.017,
     "why": "anchor: bar 9 on B087.1 (759.000 s, downbeat -0.077 s) - AUDIO LAYER 2026-12-13: unit opener starts a score section (same section anchors as staging: B049 bar 9, B078 bar 45, B087.1 bar 9, B095.1 bar 45), so the long film repeats the score in whole sections."
@@ -15268,7 +14415,10 @@
      41,
      68
     ],
-    "at": 857.7566,
+    "at": [
+     "B088.6",
+     3.886576
+    ],
     "xfade_beats": 1,
     "seam": 0.644,
     "why": "fill: loop seam 0.64 (bar 36 -> 41)"
@@ -15278,7 +14428,10 @@
      25,
      51
     ],
-    "at": 956.5893,
+    "at": [
+     "B099",
+     5.186399
+    ],
     "xfade_beats": 1,
     "seam": 0.648,
     "why": "fill: loop seam 0.65 (bar 68 -> 25)"
@@ -15288,7 +14441,10 @@
      13,
      42
     ],
-    "at": 1051.8922,
+    "at": [
+     "B102.3",
+     4.859591
+    ],
     "xfade_beats": 2,
     "seam": 0.417,
     "why": "anchor: bar 13 on B103 (1052.637 s, downbeat -0.745 s) - AUDIO LAYER 2026-12-13: Unit 13 opener starts a score section; bar 13 chosen so the joins into B103 (seam 0.42) and B106 bar 58 (0.15) are the cleanest available and the outro runs continuous."
@@ -15298,7 +14454,10 @@
      58,
      74
     ],
-    "at": 1157.7844,
+    "at": [
+     "B104.6",
+     6.002916
+    ],
     "xfade_beats": 2,
     "seam": 0.147,
     "why": "anchor: bar 58 on B106 (1157.996 s, downbeat -0.211 s) - AUDIO LAYER 2026-12-13: Unit 14 opener; bar 58 runs 58-68 straight into the score outro 69-74 so the film closes on the score own ending with no join."
@@ -15307,15 +14466,13 @@
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 1214.906,
-   "closing_downbeat_s": 1217.79
+   "note": "derived: end = last beat end; closing downbeat = last edit at + its bars (tools/music_fill.py)"
   }
  },
  "spaces": {
   "$include": "section-zero/b036-040.json#/spaces"
  },
  "audio_layer": {
-  "start": 292.78815,
   "compartments": [
    "section-zero/unit-04.json",
    "section-zero/unit-05.json",
@@ -15329,6 +14486,14 @@
    "section-zero/unit-13.json",
    "section-zero/unit-14.json"
   ],
-  "why": "Hadi 2026-12-13 14:04 EST: audio layer first. Live keeps B001-B039 with pictures; every later unit is a compartment of beats with their own takes and pause values (no picture yet), so the live link plays the whole video at least as audio. tools/audio_layout.py generates the times."
+  "why": "Hadi 2026-12-13 14:04 EST: audio layer first. Every unit after the picture stretch is a compartment of beats with their own takes and pause values (no picture yet), so the live link plays the whole video at least as audio. Beat compartments (2026-12-13): no film time is stored; the sequence is derived from the beats in order (JSON_COMPARTMENTS.md)."
+ },
+ "sequence": {
+  "model": "beat-compartments/1",
+  "why": "Hadi 2026-12-13 15:58: film time is never stored below the root. Beats are an ordered sequence of closed compartments in beat-local seconds; the compiler derives every start by summing durations. One speech onset per beat for every voice mode; cross-beat items anchor to beat ids; pauses are values. Schema: plans/context/JSON_COMPARTMENTS.md. Validator: tools/validate_scene.py.",
+  "legacy_picture": "beats with timing.src show the root picture tree (its own source timecode) at src[0] + beat-local time, held at src[1]; beats without src show no legacy picture (background only, or their own visual.nodes)",
+  "sfx_approved": [
+   "camera-shutter"
+  ]
  }
 }

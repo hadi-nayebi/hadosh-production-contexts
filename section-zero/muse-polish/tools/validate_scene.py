@@ -353,6 +353,12 @@ def main():
         smooth_hits = smooth_check(s)
         for kind, path, ch, f, T, msg in smooth_hits:
             E(f'smoothness {kind} frame {f} ({T:.3f}s) {path} [{ch}]: {msg}')
+    if s.get('sequence'):                # beat compartments: schema + red-team checks (validate_compartments.py)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from validate_compartments import check as _comp_check
+        _ce, _cw, _ci = _comp_check(a.scene)
+        errs += _ce; warns += _cw
+        print('INFO    compartments', _ci)
     for x in errs: print('ERROR  ', x)
     for x in warns: print('WARN   ', x)
     print(f'INFO    {len(info)} fields marked "draft: needs Hadi"')

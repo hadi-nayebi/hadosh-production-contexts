@@ -8,13 +8,17 @@ The player code is video-agnostic. The variant keys, mode names and labels below
 **Per clip**, an optional `voices` map holds one take per voice:
 
 ```json
-{"id": "voice-012", "asset": "voice-12", "time": [54.178, 59.218], "gain": 0.8785,
+{"id": "voice-012", "beat": "B012", "at": 0.1, "asset": "voice-12", "gain": 0.8785,
  "voices": {"hadi": "voice-12", "ravi": "ravi-b012", "previous": null}}
 ```
 
+Beat compartments (2026-12-13): a clip lives in its beat; `at` is the beat-local SPEECH onset, the one
+sync point for every mode. The resolver places each variant file so its first word lands on `at`
+(asset `speech_s` metadata). There is no per-variant `time` field — that copy caused the 1:24 drift.
+
 - A value is an asset id, or `null` if there's no take yet.
 - It can also be an object that overrides clip fields for that take only, e.g.
-  `{"asset": "ravi-b012", "gain": 0.91, "sourceStart": 0.04}`. Any of `asset`, `gain`, `sourceStart`, `time`,
+  `{"asset": "ravi-b012", "gain": 0.91, "sourceStart": 0.04}`. Any of `asset`, `gain`, `sourceStart`, `len`,
   `fadeIn`, `fadeOut`, `fadeCurve` can be overridden.
 - `asset` stays on the clip. It is what an old player, or a scene without `voice_modes`, plays. Keep it equal to the
   default mode's pick so the default mode renders byte-identical to a player that ignores voices.
@@ -48,12 +52,11 @@ Picture, music, pulses and grade are timed once, in the JSON. They don't change 
 - Where a Hadi take exists, the Ravi take is made **length-matched** to it, within ±3 % of the clip window. Use TTS
   speed first, then pad with silence. That way the same `time`, pulses and music duck serve both modes.
 - Where only a Ravi take exists (wording still being iterated), the timeline follows the Ravi take. When Hadi's
-  clone of the final wording arrives, it replaces it one for one. If the clone's length differs, the stretch is
-  retimed once with the time-insert tool.
+  clone of the final wording arrives, it replaces it one for one (asset id only). If the clone's length differs,
+  its beat grows/shrinks by derivation and everything after moves together — no retime tool, no stored seconds.
 - Clone takes are **never** time-stretched (VOICE_FAL.md). Ravi takes aren't stretched either: change the speed
   setting and regenerate.
-- The music duck follows the clip windows. A per-take `time` override would change the duck in that mode only, so
-  avoid it.
+- The music duck follows the resolved clip windows, derived per mode from the one onset.
 - The validator warns when a take is more than 0.15 s longer than its window (its end would be cut), or more than
   3 % shorter (timeline mismatch).
 

@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Planted bad cases for beat compartments (red-team classes 1-32, JSON_COMPARTMENTS_REDTEAM.md).
+Each case copies the migrated tree (hardlinks; edited files are replaced, never written through),
+plants one mistake, and asserts the validator ERRORs. Positive cases assert the structure absorbs
+the change (insert moves voice+picture together; longer take grows its beat; music re-anchors).
+usage: test_compartments.py <tree>   (tree = migrated live tree copy)"""
+import json, os, shutil, subprocess, sys, tempfile
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+import validate_compartments as VC
+
+TREE = os.path.abspath(sys.argv[1])
+ROOT_REL = 'system/scenes/section-zero-b001-035.final.json'
+results = []
+
+
+def fresh():
+    d = tempfile.mkdtemp(prefix='.comp-test-', dir=os.path.dirname(TREE))
+    subprocess.run(['cp', '-rl', '--no-preserve=all', TREE + '/.', d], check=True)
+    return d
+
+
+def edit(tree, rel, fn):
+    p = os.path.join(tree, rel)
+    txt = open(p).read(); d = json.loads(txt)
+    fn(d)
+    tmp = p + '.tmp'
+    open(tmp, 'w').write(json.dumps(d, indent=1, ensure_ascii=False) + '\n')
+    os.replace(tmp, p)
+    return d
+
+
+def beat(d, bid):
+    return next(b for b in d['beats'] if b['id'] == bid)
+
+
+def clip(d, cid):
+    for run in (d.get('audio_runs') or {}).values():
+        for c in run:
+            if c['id'] == cid:
+                return c
+    raise KeyError(cid)
+
+
+def case(name, rel, fn, expect):
+    t = fresh()
+    try:
+        if rel:
+            edit(t, rel, fn)
+        errs, _, _ = VC.check(os.path.join(t, ROOT_REL))
+        ok = any(expect in e for e in errs)
+        results.append((ok, name, '' if ok else f'expected error containing {expect!r}, got {errs[:3]}'))
+    finally:
+        shutil.rmtree(t, ignore_errors=True)
+
+
+U5 = 'system/scenes/section-zero/unit-05.json'
+B16 = 'system/scenes/section-zero/b016-020.json'
+ROOT = ROOT_REL
+
+case('1 tail_s negative', U5, lambda d: beat(d, 'B049')['timing'].update(tail_s=-0.5), 'tail_s negative')
+case('2 stored beat start', B16, lambda d: beat(d, 'B016').update(start=89.4), 'stores "start"')
+case('3 voices.ravi.time', B16, lambda d: clip(d, 'voice-16')['voices']['ravi'].update(time=[83.6, 90.7]), 'one onset')
+case('4 dur_s wrong', U5, lambda d: d['assets']['ravi-b049'].update(dur_s=1.0), 'dur_s')
+case('5 music at_s', ROOT, lambda d: d['music']['plan']['anchors'][0].update(at_s=208.2846), 'at_s is film seconds')
+case('5 music anchor missing beat', ROOT, lambda d: d['music']['edits'][1].update(at=['B999', 0]), 'does not exist')
+case('6 caption outside beat', U5, lambda d: beat(d, 'B049').update(captions=[{'at': 99.0, 'text': 'x'}]), 'caption')
+case('7 layer key outside beat', U5, lambda d: beat(d, 'B049').setdefault('visual', {}).update(
+    nodes=[{'id': 'cam', 'time': [0, 12.0]}]), 'outside its compartment')
+case('7 anchor B999', U5, lambda d: beat(d, 'B049').setdefault('visual', {}).update(
+    nodes=[{'id': 'x', 'time': [['@B999', 0], ['@B050', 0]]}]), 'does not exist')
+case('8/31 variant no end_state, rejoin<fork', ROOT, lambda d: d.update(variants=[
+    {'id': 'v1', 'fork': 'B050', 'rejoin': 'B049', 'default': 'a',
+     'options': {'a': {'beats': [{'id': 'B049x', 'timing': {'hold_s': 1}}]}}}]), 'variant')
+case('9 duplicate beat id', U5, lambda d: beat(d, 'B050').update(id='B049'), 'defined 2 times')
+case('9 anchor to retired B069', U5, lambda d: beat(d, 'B049').setdefault('visual', {}).update(
+    nodes=[{'id': 'x', 'time': [['@B069', 0], ['@B050', 0]]}]), 'does not exist')
+case('10 unit order swapped', ROOT, lambda d: d['units'].__setitem__(slice(5, 7), [d['units'][6], d['units'][5]]),
+     'do not tile')
+case('11 fragment included twice', ROOT, lambda d: d['beats'].append({'$include': 'section-zero/unit-06.json#/beats'}),
+     'included 2 times')
+case('12 asset ref missing', U5, lambda d: clip(d, 'voice-b049').update(asset='ravi-b200'), 'missing')
+case('13 hold_s zero', U5, lambda d: beat(d, 'B049.1')['timing'].update(hold_s=0), 'hold_s must be > 0')
+case('14 sfx not approved', U5, lambda d: list(d['audio_runs'].values())[0].append(
+    {'id': 'sfx-x', 'asset': 'ravi-b049', 'beat': 'B050', 'at': 0.0}), 'not in sequence.sfx_approved')
+case('20 layer no end', U5, lambda d: beat(d, 'B049').setdefault('visual', {}).update(
+    nodes=[{'id': 'map', 'time': [0, 1000000000]}]), 'no end')
+case('21 offset wrapper', U5, lambda d: beat(d, 'B049').setdefault('visual', {}).update(
+    nodes=[{'id': 'wrap', 'offset': 16.0, 'time': [0, 1.0]}]), 'wrapper offset')
+case('22 rate stretch', U5, lambda d: clip(d, 'voice-b049').update(rate=1.05), 'rate != 1')
+case('25 stored duration_s', U5, lambda d: beat(d, 'B049').update(duration_s=6.0), 'stores "duration_s"')
+case('26 word_id missing', U5, lambda d: beat(d, 'B049').update(
+    words=[{'id': 'w1', 'word': 'Remember'}], events=[{'word_id': 'w-deleted', 'do': 'pulse'}]), 'word_id')
+case('29 speech-coupled bare seconds', U5, lambda d: beat(d, 'B049').update(
+    events=[{'at': 1.2, 'speech_coupled': True, 'do': 'reveal'}]), 'bare local seconds')
+case('16 playUntil missing beat', ROOT, lambda d: d['integration'].update(playUntil='B999'), 'playUntil')
+case('27 pause density breach', U5, lambda d: (d['units'][0].update(pause_bounds={'max_density': 0.01}),
+     [beat(d, x)['timing'].update(pause_after_s=2.0) for x in ('B049', 'B050', 'B051')]), 'pause density')
+case('28 music anchor no beat', ROOT, lambda d: d['music']['plan']['anchors'][1].pop('beat'), 'no beat/phase anchor')
+case('30 stored take_s in timing', U5, lambda d: beat(d, 'B049')['timing'].update(take_s=8.44), 'not in the schema')
+case('2 root duration cache stale', ROOT, lambda d: d.update(duration=999.0), 'duration cache')
+case('NS beat src removed (src_complete unit)', U5, lambda d: beat(d, 'B049').pop('src'), 'no src')
+case('NS layer src missing', U5, lambda d: beat(d, 'B049').setdefault('visual', {}).update(
+    nodes=[{'id': 'x', 'time': [0, 1.0]}]), 'layer has no src')
+case('clip at stored in lead beat', U5, lambda d: clip(d, 'voice-b049').update(at=0.25), 'derives it from lead_s')
+case('unit stored start', U5, lambda d: d['units'][0].update(start=334.0), 'stores "start"')
+
+# 12b/30: asset file deleted / changed (break hardlink in the copy only)
+for name, mutate, expect in [
+        ('12 asset file deleted', lambda p: os.unlink(p), 'file missing'),
+        ('30 asset sha mismatch', lambda p: (os.unlink(p), open(p, 'wb').write(b'x')), 'sha256 mismatch')]:
+    t = fresh()
+    try:
+        rel = json.load(open(os.path.join(t, U5)))['assets']['ravi-b049']['src']
+        mutate(os.path.join(t, 'system/scenes', rel))
+        errs, _, _ = VC.check(os.path.join(t, ROOT_REL))
+        ok = any(expect in e for e in errs)
+        results.append((ok, name, '' if ok else str(errs[:3])))
+    finally:
+        shutil.rmtree(t, ignore_errors=True)
+
+
+def resolved(tree):
+    sys.path.insert(0, os.path.join(tree, 'system/capture'))
+    for m in ('scene_include', 'scene_sequence'):
+        sys.modules.pop(m, None)
+    import scene_include
+    s = scene_include.load(os.path.join(tree, ROOT_REL))
+    sys.path.pop(0)
+    return s
+
+
+# POSITIVE 2: +2.0 s pause after B016 moves every later voice AND picture together; validator passes
+t = fresh()
+try:
+    before = resolved(t)
+    b17 = next(b for b in before['beats'] if b['id'] == 'B017')
+    v17 = next(c for c in before['audio'] if c['id'] == 'voice-17')
+    edit(t, ROOT, lambda d: None)
+    edit(t, B16, lambda d: beat(d, 'B016')['timing'].update(pause_after_s=2.0))
+    subprocess.run([sys.executable, os.path.join(t, 'tools/sequence_cache.py'), os.path.join(t, ROOT_REL)],
+                   check=True, capture_output=True)
+    subprocess.run([sys.executable, os.path.join(t, 'tools/music_fill.py'), os.path.join(t, ROOT_REL), '--write'],
+                   check=True, capture_output=True)
+    after = resolved(t)
+    b17a = next(b for b in after['beats'] if b['id'] == 'B017')
+    v17a = next(c for c in after['audio'] if c['id'] == 'voice-17')
+    sys.path.insert(0, os.path.join(t, 'system/capture')); import scene_sequence as sq; sys.path.pop(0)
+    pic = sq.content_time(after['sequence']['_beats'], b17a['start'] + 1.0)
+    errs, _, _ = VC.check(os.path.join(t, ROOT_REL))
+    ok = (abs(b17a['start'] - b17['start'] - 2.0) < 1e-6 and abs(v17a['time'][0] - v17['time'][0] - 2.0) < 1e-6
+          and abs(pic - (b17['start'] + 1.0)) < 1e-6 and not errs)
+    results.append((ok, 'POS insert +2.0 pause: voice+picture move together, validator passes',
+                    f'beat +{b17a["start"]-b17["start"]:.3f} voice +{v17a["time"][0]-v17["time"][0]:.3f} '
+                    f'picture src {pic:.3f} errs {errs[:2]}'))
+    # 32 manifest changes with the pause
+    results.append((VC.manifest_hash(os.path.join(t, ROOT_REL)) != VC.manifest_hash(os.path.join(TREE, ROOT_REL)),
+                    '32 manifest hash changes when a pause changes', ''))
+finally:
+    shutil.rmtree(t, ignore_errors=True)
+
+# POSITIVE 1/4/25: longer take swapped in -> beat grows, no overlap (only the duration cache is stale)
+t = fresh()
+try:
+    before = resolved(t)
+    b49 = next(b for b in before['beats'] if b['id'] == 'B049')
+    def swap(d):
+        c = clip(d, 'voice-b049')
+        c['asset'] = 'ravi-b052.1'                      # longer take, same compartment, nothing else edited
+        c['voices'] = {'hadi': None, 'ravi': 'ravi-b052.1', 'previous': None}
+    edit(t, U5, swap)
+    after = resolved(t)
+    b49a = next(b for b in after['beats'] if b['id'] == 'B049')
+    errs, _, _ = VC.check(os.path.join(t, ROOT_REL))
+    ok = b49a['end'] > b49['end'] and not any('overlap' in e or 'outside beat' in e for e in errs)
+    results.append((ok, 'POS longer take grows its beat, no overlap',
+                    f'B049 end {b49["end"]:.3f} -> {b49a["end"]:.3f}, errs {errs[:2]}'))
+finally:
+    shutil.rmtree(t, ignore_errors=True)
+
+# POSITIVE 28: pause before a music anchor -> after music_fill, bar still anchors to the beat
+t = fresh()
+try:
+    edit(t, ROOT, lambda d: None)
+    edit(t, U5, lambda d: beat(d, 'B049')['timing'].update(pause_after_s=1.0))
+    subprocess.run([sys.executable, os.path.join(t, 'tools/sequence_cache.py'), os.path.join(t, ROOT_REL)],
+                   check=True, capture_output=True)
+    subprocess.run([sys.executable, os.path.join(t, 'tools/music_fill.py'), os.path.join(t, ROOT_REL), '--write'],
+                   check=True, capture_output=True)
+    root = json.load(open(os.path.join(t, ROOT_REL)))
+    anch = [a for a in root['music']['plan']['anchors'] if a.get('beat') == 'B049']
+    errs, _, _ = VC.check(os.path.join(t, ROOT_REL))
+    results.append((bool(anch) and not errs, 'POS music anchor stays on its beat after a pause change',
+                    f'errs {errs[:2]}'))
+finally:
+    shutil.rmtree(t, ignore_errors=True)
+
+for ok, name, note in results:
+    print(('PASS' if ok else 'FAIL'), name, note if not ok else '')
+print(f'{sum(1 for r in results if r[0])}/{len(results)} planted/positive cases pass')
+sys.exit(0 if all(r[0] for r in results) else 1)
