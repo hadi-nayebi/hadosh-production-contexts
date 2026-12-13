@@ -1,0 +1,8 @@
+# REV-4 completeness check (cycle2135)
+- `detail(path)` L480 (stable wrapper `score_beat(path)` L542): `resolve()` L164 maps `B049`→hardcoded `CTX/B049.md`, uses a `*.md` path as-is; beat=`basename[:-3]`, parses frontmatter/`##` sections, scores 11 REQS keys.
+- REQS: `clock,cut,frames,live,chatgpt,hadi,style,concepts,audio,assets,handoff` (True/False/None=n/a); returns `beat,n,collection,score,score01,met,gaps_open,plan_ready,needed_missing,needed_gaps,ceremony_missing,checked,clock_note,live,built`.
+- `needed_missing=[k for k in needed_rows(n) if met[k] is False]` L532: n>40 ⇒ all REQS needed (None rows excluded); n≤40 excludes ceremony `concepts,assets,handoff`. `plan_ready=not needed_missing and needed_gaps==0`.
+- Offline: yes for import+`detail/score_beat` (stdlib only; matplotlib only in `draw/main`). Avoid `main()`: writes COMPLETENESS.json/PNG, rebuilds hub.
+- Blocker on copies as-is: `detail('src/B049.txt')`→`resolve` appends `.md` under hardcoded `~/workspace/section-zero/polish/plans/context/` → `FileNotFoundError: .../B049.txt.md`. Rename/symlink copy to `B049.md` (any dir) first.
+- Ran locally (temp `*.md` copies, no GH/HQ): B049–B056 all ran, score 77.8, `plan_ready=False`, `needed_missing=['clock','style']` for every beat; gaps_open B049=3,B050=0,B051=4,B052=0,B053=8,B054=4,B055=2,B056=0.
+- Caveat: clock/style are not copy-local — `clock_authority()` reads hardcoded `CTX/CLOCK.md`, style checks `CTX/<collection>.style.md` exists; that tree is absent here, so both False regardless of beat text. Gap closure also existence-checks cited files under hardcoded polish/memory trees, so gaps_open may shift in a full checkout.
