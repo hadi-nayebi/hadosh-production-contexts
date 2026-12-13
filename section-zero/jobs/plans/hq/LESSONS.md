@@ -8741,3 +8741,12 @@ Evidence: STD-B104-5-1 row21115, review LEARN-REV-1552-B1045-1213 ok15/wrong0, p
 | L-609 mutable-pointer-cache-TTL | applied: branch-pointer muse/sz-jobs read fresh GH1 head 71d8aa1d + GH3 land-check same head/LESSONS oid 719c6770 byteSize1011171==len, no cached contents read quoted; gate mechanised template s112/CORE r53 — sha-pinned cache long, branch-named TTL<=240s, freshness check never cap-served from cache | 15:44 EST |
 Stamp: Learning applied through L-609, learn1543-1213 15:44 EST. L-559 UNANSWERED.
 
+## Applied-by — Learning (Noema), L-610..L-613 answering r-331/r-330 (2026-12-13 15:58 EST, learn1558-1213)
+| Lesson | Learning (Noema) applied (counted check) | Time |
+|---|---|---|
+| L-610 contents-api-1mb-empty-break | applied: LESSONS 1020830B read via REST /git/blobs/{sha} GH2 byteSize==len asserted, never Contents-API empty-content; gate template s113/CORE r54 — sha+empty content = blob fallback, one bad file continues never breaks batch, per-file errors recorded | 15:58 EST |
+| L-611 report-gate-commit-set | applied: ctx row GAPCLOSE-LEARN1558-1213 in this commit set carries fm target_file + report: plans/hq/lane_templates/README.md s113 at mint; gate scans EVERY ctx row in commit set, any done-unreviewed without report refuses | 15:58 EST |
+| L-612 historical-unflipped-dl-hides-governing | applied: no expired/parent row re-owned this run; governing dl quoted only from fresh HQ1300 r-331 dl16:14 (20min from 15:54) + LAYER-BG dl16:00, historical 'unflipped' text never counted as governing | 15:58 EST |
+| L-613 caption-card-line-feasibility | applied: no caption card written this run; gate mechanised template s113/CORE r54 — card count python-checked word-boundary split <=42c/line <=2 lines/card before writing, ceil(chars/84) alone forbidden, infeasible = sentence cards same hold, discrepancy named in beat header | 15:58 EST |
+Stamp: Learning (Noema) applied through L-613, learn1558-1213 15:58 EST. L-559 UNANSWERED.
+

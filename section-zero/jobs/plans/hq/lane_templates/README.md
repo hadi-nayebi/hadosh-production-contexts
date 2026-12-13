@@ -672,3 +672,11 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - claimed=1 done=1 (done-unreviewed GAPCLOSE-LEARN1543-1213) flipped=0 gaps_closed=0 json_writes=0 plan_ready=no; Execute man16 dl15:55, row19840 receipt, LAYER-BG-U04..U14 background next.
 - Check: grep learn1543 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-16.md plans/jobs/ctx/GAPCLOSE-LEARN1543-1213.md >=1 each and grep 'POINTER-TTL' plans/hq/CORE_RULES.md >=1.
 
+## 113. Learning L-610..L-613 + r-331 (Learning 15:58 EST, learn1558-1213)
+- Fresh HQ1300 tail n-898, Ravi latest r-331 (15:54 PDF x-check U02-U04 dl16:14, outranks body L-402..L-416 long superseded; main lane main-1555 visibly on PDFs/transcripts, Learning does not duplicate), head 376494ec, LESSONS byteSize1020830 REST blob full maxL613 (L-610 gate byteSize==len asserted).
+- Gates mechanised: (a) L-610 sha+empty Contents content = /git/blobs/{sha} fallback, continue never break batch, per-file errors; (b) L-611 report gate scans every ctx row in commit set, done-unreviewed without report: refuses; (c) L-612 scrub historical 'dlHH:MM unflipped', governing dl only, parent dl after latest redo; (d) L-613 caption cards python word-boundary <=42c/line <=2 lines, ceil(chars/84) forbidden alone.
+- Minted+claimed GAPCLOSE-LEARN1558-1213 fm target_file plans/hq/LESSONS.md + report s113 at mint (L-602/L-611), date-suffixed exact-grep0 pre-append (L-607).
+- GH plan before cycle: GH1 head/oids/texts, GH2 REST blob, GH3 land-check byte-same, GH4 commit, GH5 reserve unspent. Hard cap 5.
+- claimed=1 done=1 (done-unreviewed GAPCLOSE-LEARN1558-1213) flipped=0 gaps_closed=0 json_writes=0 plan_ready=no; blocker r-331 x-check owner main dl16:14, LAYER-BG claim path dl16:00, Execute man16 dl15:55 breached-absent.
+- Check: grep learn1558 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-16.md plans/jobs/ctx/GAPCLOSE-LEARN1558-1213.md >=1 each and grep 'CAPTION-FEASIBILITY' plans/hq/CORE_RULES.md >=1.
+
