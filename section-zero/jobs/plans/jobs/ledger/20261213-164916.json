@@ -1,0 +1,79 @@
+[
+ {
+  "job_id": "TLDR-1632-1213",
+  "author": "ravi",
+  "files": [
+   "context/B106.md",
+   "context/reports/TLDR-1632-1213.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/22409.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 23,
+  "beat_bytes": {
+   "B106.md": [
+    99067,
+    99821
+   ],
+   "TLDR-1632-1213.md": [
+    0,
+    350
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B106 voice+staging gaps closed, B102 picture re-anchored, L-616..619 applied",
+  "enqueued_at": 1797198142.319485
+ },
+ {
+  "job_id": "SYNC-MERGE-1648",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11986.md",
+   "jobs/ctx/19233.md",
+   "jobs/ctx/21075.md",
+   "jobs/ctx/5167.md",
+   "jobs/ctx/6600.md",
+   "jobs/ctx/8534.md",
+   "jobs/ctx/GAPCLOSE-REV1638-1213.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1649",
+  "author": "ravi",
+  "files": [
+   "context/JSON_COMPARTMENTS.md",
+   "context/ghbudget.py",
+   "context/lane_queue.py",
+   "context/units/unit-03/appendix_v5.json",
+   "context/units/unit-03/consolidation_v5.json",
+   "context/units/unit-03/desc_v5.json",
+   "context/units/unit-03/make_cons_v5.py",
+   "context/units/unit-05/v5work/render/p27.proj.json",
+   "context/units/unit-07/render_v3/log_r07.txt",
+   "hq/LANES.md"
+  ],
+  "lines_added": 319,
+  "lines_removed": 198,
+  "beat_bytes": {
+   "JSON_COMPARTMENTS.md": [
+    0,
+    6742
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

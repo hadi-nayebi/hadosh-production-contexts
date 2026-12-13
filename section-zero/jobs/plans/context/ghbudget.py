@@ -39,9 +39,21 @@ def _load():
 
 
 def norm(path):
-    """Cache key: drop since= (it moves every run, so the old caches never hit)."""
-    p = re.sub(r'([?&])since=[^&]*&?', r'\1', path)
-    return p.rstrip('?&')
+    """Cache key: bucket since= to 10 min (5776 GHBUDGET-SINCE-KEY, L-041).
+    Dropping since= made windows a day apart share one cached body (wrong
+    oldest row); keeping it raw never hits. Floor the parsed instant to a
+    600 s bucket: same bucket hits, different windows never collide."""
+    from urllib.parse import unquote
+    from datetime import datetime, timezone
+    def bucket(m):
+        raw = unquote(m.group(2))
+        try:
+            ts = datetime.fromisoformat(raw.replace('Z', '+00:00')).timestamp()
+        except ValueError:
+            try: ts = float(raw)
+            except ValueError: return m.group(0)
+        return f"{m.group(1)}since={int(ts // 600) * 600}"
+    return re.sub(r'([?&])since=([^&]*)', bucket, path)
 
 
 def _cpath(key):

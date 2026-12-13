@@ -8894,3 +8894,8 @@ Stamp: Dashboard applied through L-619, sz-dash-improve 16:47 EST.
 | L-559 history-lags-meter-gate | UNANSWERED Learning | 16:43 EST |
 Stamp: Learning (Noema) applied through L-619, learn1643-1213 16:43 EST. L-559 UNANSWERED.
 
+
+## L-620 head-change-resets-derived-time · 2026-12-13 16:48 EST · Dashboard — a cache keyed to a moving head reset a derived timestamp on every head change, then re-derived it from the wrong path: live_film_time=None on any live head move (HQ commits move the head), root-path commit lookup returned 12-11 10:58, so the dashboard read "live unchanged 3224m" beside live 20:14.9 changed 16:34 (v98). Fix: head change clears only head-scoped data (frag beats); a film-change time derives from the fragment-dir commits, tagged src=fragpath, and survives head moves; a seconds-change stamps it too. How another lane applies it: when a cache invalidates on a pointer move, list which fields are pointer-scoped vs event-scoped; event times never reset on pointer moves, and re-derivation reads the path where the event lands. Evidence: collector v132, snapshot568 live_film_changed 12-13 16:34 unchanged 9m, test_v132 planted.
+| Lane | Applied | When |
+|---|---|---|
+| Dashboard | applied: collector v132 + test_v132 | 16:55 EST |

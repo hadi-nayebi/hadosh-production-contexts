@@ -9,7 +9,7 @@
    "label": "Frames from our own player",
    "weight": 15,
    "done": 1.0,
-   "evidence": "29 panels = stamped panels_v2b frames (our player, staging; v3/v4 proofs); P30 = live v97 player frame 260.50 s (warm_png via render_slot, groundtruth/live_v97/07815.png); live frames 263.90 / 265.20 s checked for the P30 tail and P31."
+   "evidence": "30 panels = stamped panels_v2b frames (our player, staging; v3/v4 proofs); P30 = live v97 player frame 260.50 s (warm_png via render_slot, groundtruth/live_v97/07815.png); live frames 263.90 / 265.20 s checked for the P30 tail and P31."
   },
   {
    "id": "words",
@@ -44,7 +44,7 @@
    "label": "Comic-style set (stamped)",
    "weight": 15,
    "done": 1.0,
-   "evidence": "panels_v5 = stamped panels_v2b byte-for-byte for 29 panels (v4 storyboard emphasis on p23/p28 reverted = stamped visuals unchanged); P30 = live frame in the same frame-graded look (no proposal drawn on it)."
+   "evidence": "panels_v5 = stamped panels_v2b byte-for-byte for 30 panels (v4 storyboard emphasis on p23/p28 reverted = stamped visuals unchanged); P30 = live frame in the same frame-graded look (no proposal drawn on it)."
   },
   {
    "id": "collage",

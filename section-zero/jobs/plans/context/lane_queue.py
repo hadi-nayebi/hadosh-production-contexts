@@ -8,7 +8,10 @@
 
 Claimable = status pending, lane == <lane> (front-matter `lane:`; falls back to
 FAMILY_LANE map when absent), not held (waiting_for names JSON-COMPARTMENTS or
-AUDIO-BASE-100, or a hold file is active), target_file present.
+AUDIO-BASE-100, or status parked/waiting), target_file present. That is the
+only denominator --stats prints; NOEMA_NEXT's owner pending split and LANES.md
+snapshots count different sets (owner vs lane, held included) and must not be
+compared to claimable without naming the set (n-915).
 Lanes: context, learning, reviews, noema, teamwork, dispatcher, main. Table: plans/hq/LANES.md.
 Noema sublanes (n-911, adopted liaison 16:30): lane_queue.py noema-execute|noema-forward|
 noema-reviews|noema-learning filters lane:noema rows by explicit `sublane:` or family
@@ -57,16 +60,32 @@ def parse(path):
     return d
 
 def sublane_of(d):
+    # Only ever applied to lane:noema rows (claimable filters lane first), so a
+    # Ravi-context UPDF row can never be stolen into noema-forward (n-915).
     s = (d.get('sublane') or '').strip().lower()
     if s in SUBLANES:
         return s
     fam = (d.get('family') or '').upper(); rid = (d.get('id') or '').upper()
     if rid.startswith('UPDF-APPLY') or fam.startswith('UPDF-APPLY'):
         return 'execute'
+    # GAPCLOSE is producer close-out work (LANES.md: GAP/GAPCLOSE = context
+    # producer), never the independent review: routing it to reviews would
+    # destroy reviewer != producer (n-915 counter, adopted liaison 16:44).
+    # Route to the producing sublane named in the id, else execute.
+    if fam == 'GAPCLOSE' or rid.startswith('GAPCLOSE'):
+        if '-FWD' in rid or '-MAIN' in rid:
+            return 'forward'
+        if '-LEARN' in rid:
+            return 'learning'
+        if '-REV' in rid:
+            return 'reviews'
+        return 'execute'
+    # Review subtype in the id beats the UPDF family (UPDF-VERIFY is a
+    # re-check, not a Forward build; family UPDF hides the subtype, n-915).
+    if fam in ('REVIEW', 'VERIFY', 'REV') or 'VERIFY' in rid or rid.startswith(('REVIEW', 'REDTEAM')) or 'planted' in (d.get('target_file') or ''):
+        return 'reviews'
     if fam.startswith('UPDF') or rid.startswith('UPDF'):
         return 'forward'
-    if fam in ('REVIEW', 'VERIFY', 'REV', 'GAPCLOSE') or rid.startswith(('REVIEW', 'VERIFY', 'REDTEAM', 'GAPCLOSE')) or 'planted' in (d.get('target_file') or ''):
-        return 'reviews'
     if fam in ('OBSERVE', 'TOOLS', 'CODE', 'STD', 'LEARN', 'JSONC') or rid.startswith(('OBSERVE', 'TOOLS', 'JSONC')):
         return 'learning'
     return 'execute'  # ASSET/AUD/AUDIO/TX/SKEL/LAYER/ATOM/APPLY/CTX-ASSET/CTX-AUD and rest
@@ -145,12 +164,15 @@ def test():
     w('7', 'id: ASSET-X\nfamily: ASSET\nlane: noema\nsublane: reviews\nstatus: pending\ntarget_file: "q"')
     w('8', 'id: JSON-COMPARTMENTS\nfamily: JSON\nlane: learning+reviews\nstatus: pending\ntarget_file: "r"')
     w('9', 'id: REDTEAM-30\nfamily: REDTEAM\nlane: noema\nstatus: pending\ntarget_file: "plans/context/planted/x.md"')
+    w('10', 'id: GAPCLOSE-FWD9999-1213\nfamily: GAPCLOSE\nlane: noema\nstatus: pending\ntarget_file: "g"')
+    w('11', 'id: UPDF-VERIFY-U99\nfamily: UPDF\nlane: noema\nstatus: pending\ntarget_file: "h"')
+    w('12', 'id: GAPCLOSE-XYZ-1213\nfamily: GAPCLOSE\nlane: noema\nstatus: pending\ntarget_file: "i"')
     c = [d['id'] for d in claimable('context')]
     ok = c == ['UPDF-FIX-U99', 'FIX-1'] or sorted(c) == ['FIX-1', 'UPDF-FIX-U99']
-    ok &= sorted(d['id'] for d in claimable('noema')) == ['ASSET-X', 'REDTEAM-30', 'UPDF-APPLY-U04-B048', 'UPDF-FIX-U13']
-    ok &= [d['id'] for d in claimable('noema-forward')] == ['UPDF-FIX-U13']  # UPDF not context when lane:noema
-    ok &= sorted(d['id'] for d in claimable('noema-reviews')) == ['ASSET-X', 'REDTEAM-30']  # explicit sublane wins
-    ok &= [d['id'] for d in claimable('noema-execute')] == ['UPDF-APPLY-U04-B048']
+    ok &= sorted(d['id'] for d in claimable('noema')) == ['ASSET-X', 'GAPCLOSE-FWD9999-1213', 'GAPCLOSE-XYZ-1213', 'REDTEAM-30', 'UPDF-APPLY-U04-B048', 'UPDF-FIX-U13', 'UPDF-VERIFY-U99']
+    ok &= sorted(d['id'] for d in claimable('noema-forward')) == ['GAPCLOSE-FWD9999-1213', 'UPDF-FIX-U13']  # lane:noema UPDF; context UPDF-FIX-U99 not stolen
+    ok &= sorted(d['id'] for d in claimable('noema-reviews')) == ['ASSET-X', 'REDTEAM-30', 'UPDF-VERIFY-U99']  # explicit wins; VERIFY subtype beats UPDF family
+    ok &= sorted(d['id'] for d in claimable('noema-execute')) == ['GAPCLOSE-XYZ-1213', 'UPDF-APPLY-U04-B048']  # GAPCLOSE producer, never reviews
     ok &= 'JSON-COMPARTMENTS' in [d['id'] for d in claimable('learning')]  # compound lane, not noema fallback
     CTX = old; shutil.rmtree(tmp)
     print('TEST', 'PASS' if ok else 'FAIL', c); sys.exit(0 if ok else 1)
