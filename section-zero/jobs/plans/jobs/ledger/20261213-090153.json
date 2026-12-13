@@ -1,0 +1,127 @@
+[
+ {
+  "job_id": "CTXREV-0843-1213",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B002.md",
+   "context/B003.md",
+   "context/B004.md",
+   "context/B005.md",
+   "context/B006.md",
+   "context/B007.md",
+   "context/B008.md",
+   "context/B015.md",
+   "context/B017.md",
+   "jobs/ctx/14310.md",
+   "jobs/ctx/14490.md",
+   "jobs/ctx/14537.md",
+   "jobs/ctx/14631.md"
+  ],
+  "lines_added": 81,
+  "lines_removed": 25,
+  "beat_bytes": {
+   "B001.md": [
+    43490,
+    43881
+   ],
+   "B002.md": [
+    42925,
+    43396
+   ],
+   "B003.md": [
+    42412,
+    42883
+   ],
+   "B004.md": [
+    27920,
+    28391
+   ],
+   "B005.md": [
+    32988,
+    33459
+   ],
+   "B006.md": [
+    31664,
+    32135
+   ],
+   "B007.md": [
+    36453,
+    36924
+   ],
+   "B008.md": [
+    35480,
+    35951
+   ],
+   "B015.md": [
+    33253,
+    33916
+   ],
+   "B017.md": [
+    35333,
+    35667
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REF-U02 built, gaps 2 closed 7 re-anchored, reviews 3 yes, L-537",
+  "enqueued_at": 1797170292.7159796
+ },
+ {
+  "job_id": "RENDER-QUEUE-TIMEOUT-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/RENDER-QUEUE-TIMEOUT-R.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "RENDER-QUEUE-TIMEOUT-R.md": [
+    0,
+    1889
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review.py queue-timeout+busy/queue_depth landed staging 673461b, probe exit0 32.3s busy depth1, B063 390px still captured",
+  "enqueued_at": 1797170358.641876
+ },
+ {
+  "job_id": "VAL-CONTIG-B066",
+  "author": "ravi",
+  "files": [
+   "context/reports/VAL-CONTIG-B066.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "VAL-CONTIG-B066.md": [
+    0,
+    649
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed no-op proof: B065 end 500.188897 == B066 start 500.188897 contiguity 0 on staging e2a9bb7, validator 17/36 -> 1/36 no B066 error, 390px stills, NO enqueue json_writes=0",
+  "enqueued_at": 1797170365.6303208
+ },
+ {
+  "job_id": "SYNC-MERGE-0901",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13098.md",
+   "jobs/ctx/13148.md",
+   "jobs/ctx/6064.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]
