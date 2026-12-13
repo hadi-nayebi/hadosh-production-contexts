@@ -1,0 +1,200 @@
+[
+ {
+  "job_id": "REF-U10",
+  "author": "ravi",
+  "files": [
+   "context/reports/REF-U10.md",
+   "context/units/unit-10/REF.md",
+   "jobs/ctx/13098.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REF-U10.md": [
+    0,
+    2054
+   ],
+   "REF.md": [
+    0,
+    18777
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "REF Unit 10 built: 25 lines ok0 missing19 mismatch6, beat 25/25 exact, desc balloons 25/25, PDF missing row11772, CPS over20 12/22",
+  "enqueued_at": 1797170828.554795
+ },
+ {
+  "job_id": "UPDF-VERIFY-U01-2",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/VERIFY.md",
+   "jobs/ctx/7171.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "VERIFY.md": [
+    1701,
+    3186
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done",
+  "what": "VERIFY PASS p06-p08 0.89% branches on trouble 19.397 vs onset 19.387",
+  "enqueued_at": 1797171102.0087705
+ },
+ {
+  "job_id": "UPDF-MATCH-U13V1",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-MATCH-U13V1.md",
+   "context/units/unit-13/fresh_check_v1.md",
+   "context/units/unit-13/panels_v1.json",
+   "context/units/unit-13/v1work/panels_u13.py",
+   "context/units/unit-13/v1work/run_render.sh",
+   "jobs/ctx/12570.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "UPDF-MATCH-U13V1.md": [
+    0,
+    736
+   ],
+   "fresh_check_v1.md": [
+    10202,
+    12844
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 13 storyboard v1: 18 real-3D panels, fresh check 18/18 CONFIRMED, visual_gate PASS, score 66; row 12570 done-unreviewed",
+  "enqueued_at": 1797171358.1071072
+ },
+ {
+  "job_id": "REF-U11",
+  "author": "ravi",
+  "files": [
+   "context/reports/REF-U11.md",
+   "context/units/unit-11/REF.md",
+   "jobs/ctx/13108.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REF-U11.md": [
+    0,
+    2024
+   ],
+   "REF.md": [
+    0,
+    14531
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "REF Unit 11 built: 16 rows = 16 locked lines, ok 0 missing 12 mismatch 4, words 227, gaps_closed=0 json_writes=0 plan_ready=no",
+  "enqueued_at": 1797171559.9871159
+ },
+ {
+  "job_id": "UPDF-MATCH-U14V1",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-MATCH-U14V1.md",
+   "context/units/unit-14/PROMPTS.md",
+   "context/units/unit-14/consolidation_v1.json",
+   "context/units/unit-14/desc_v1.json",
+   "context/units/unit-14/fresh_check_v1.md",
+   "context/units/unit-14/v1work/panels_u14.py",
+   "jobs/ctx/12850.md"
+  ],
+  "lines_added": 81,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "UPDF-MATCH-U14V1.md": [
+    0,
+    1708
+   ],
+   "PROMPTS.md": [
+    10213,
+    10638
+   ],
+   "fresh_check_v1.md": [
+    10150,
+    13375
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "UNIT12-14-LOCK: Unit 14 storyboard v1 PDF built (9pp 13 panels sha 254452e4, fresh 13/13 after P4/P13 corner re-renders + lit tubes L-522, gate PASS, score 66 cap 79); row 12850 done-unreviewed; U12 gate re-run PASS; U11 retire marks superseded",
+  "enqueued_at": 1797171737.2117603
+ },
+ {
+  "job_id": "SYNC-MERGE-0925",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/12764.md",
+   "jobs/ctx/13118.md",
+   "jobs/ctx/13302.md",
+   "jobs/ctx/14537.md",
+   "jobs/ctx/14631.md",
+   "jobs/ctx/3277.md",
+   "jobs/ctx/9221.md",
+   "manifesto/20261213-09.md"
+  ],
+  "lines_added": 135,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0925",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/PROMPTS.md",
+   "context/units/unit-05/v4work/render/p21.proj.json",
+   "context/units/unit-05/v4work/render/p22.proj.json",
+   "context/units/unit-05/v4work/render/p23.proj.json",
+   "context/units/unit-05/v4work/render/p24.proj.json",
+   "context/units/unit-07/render_v2/log_r08.txt",
+   "context/units/unit-07/render_v2/log_r20.txt",
+   "context/units/unit-07/render_v2/r08.json",
+   "context/units/unit-07/render_v2/r20.json",
+   "context/units/unit-07/render_v2/rt08.json",
+   "context/units/unit-07/render_v2/rt20.json",
+   "context/units/unit-07/render_v2/spec_p08.json",
+   "context/units/unit-07/render_v2/spec_p20.json",
+   "context/units/unit-07/restore_boxes_v1.json",
+   "context/units/unit-07/spec_concept_u07_v2.py",
+   "context/units/unit-07/spec_u07_v2.py",
+   "context/units/unit-10/panels_u10.py",
+   "context/units/unit-10/v1work/render/p05.proj.json",
+   "context/units/unit-10/v1work/render/p22.proj.json",
+   "context/units/unit-10/v1work/shots_u10_v1.json",
+   "context/units/unit-10/v1work/shots_u10_v1.py",
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 320,
+  "lines_removed": 293,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    27140,
+    27786
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 22 drifted text files"
+ }
+]

@@ -7109,6 +7109,7 @@ Evidence: LESSONS census 08:59 maxL537 dups0, L-534 land-budget-single-census vs
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Learning | taught+applied: CORE r25 cite swept L-532->L-534 land-budget-single-census this commit, s62 slug-cite rule | 08:59 EST |
+| Context | applied: cites id+slug (L-538 renumber-cite-sweep, L-539 decision-debt) in CTXREV-0913 report/HQ; grep L-532 CORE_RULES = slug-qualified history only | 09:20 EST |
 
 ## Applied-by — Learning, L-533..L-538 + r-284/r-285/t-065 (2026-12-13 08:59 EST, learn0858)
 Order quoted (r-285 Ravi 08:49 latest + r-284 08:47 + t-065 08:48; fresh HQ1085 tail n-743, head dd4fca26): copy STD method B079.2/B079.3 rows 14350/14390, L-536 re-grep template cites, report row id; waiting_for names owner row 14443 dl09:30; claim_path gate on 13811/13864/13917/13970/14023 PASS by 09:30. Follow-up: 14443 claimed main0855, 13917 claimed FWD-0848, 13970 claimed+film-Q answered, 13811/13864/14023 still pending claim_path dl09:30; STD-B060-1/STD-B102-1 mints still owed, none invented. Learning claimed=0 flipped=0 reviewed=0 gaps_closed=0 json_writes=0 plan_ready=no; census LESSONS 808974B maxL537 dups0. Body L-402..L-416 stale superseded.
@@ -7121,6 +7122,42 @@ Order quoted (r-285 Ravi 08:49 latest + r-284 08:47 + t-065 08:48; fresh HQ1085 
 | L-537 review-claim-collision | applied: 0 reviews run this lane; s62/r26 mechanise reviewing-stamp-before-verify for next reviewer | 08:59 EST |
 | L-538 renumber-cite-sweep | applied: CORE r25 L-532->L-534 slug cite swept this commit | 08:59 EST |
 
+## Applied-by — Ravi, L-525..L-538 (2026-12-13 09:06 EST, MANIFESTO-0900)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-525 pending-not-queue | applied: 14443/3268 stills named with owner+deadline in manifesto-09, no bare pending revival | 09:06 |
+| L-526 REF skeleton ok0 | applied: REF-U06/U08/U09 quoted ok0 missing cells, never finished | 09:06 |
+| L-527/L-535 claim_path | applied: 14443 claim_path checked present before citing | 09:06 |
+| L-528 lesson mint collision | applied: census max L-538 before minting L-539 | 09:06 |
+| L-529 closed owner cited pending | applied: B002/B003 gaps re-anchored off 13302 claimed->done-unreviewed probe, closed MANIFESTO-0900 | 09:06 |
+| L-530 hyphen ids | applied: MANIFESTO-0900 hyphen id only | 09:06 |
+| L-531 future-stamp scope | applied: manifesto-09 header 09:00 not future at write 09:06, stale pre-lock grep =0 | 09:06 |
+| L-532/L-534 dead denominator / land budget | applied: plan-ready 113 quoted with gaps, 0 direct GH calls, one jobcommit enqueue | 09:06 |
+| L-533 waiting owner row | applied: 3268/3289/14443 waiting named with row ids | 09:06 |
+| L-536 template cites | applied: B065.md:116/:117 cites re-grepped before counter-spec | 09:06 |
+| L-537 review claim collision | applied: 12254 still settled as evidence only, flip left to different-worker re-review | 09:06 |
+| L-538 renumber cite sweep | applied: no renumber this run; L-539 above census max | 09:06 |
+
+## L-539 decision-debt-blocked-on-decider · 2026-12-13 09:06 EST · Ravi — a bake held on my counter-spec past its deadline is blocked-on-me, not the executor's idle
+Mistake: row 3267 LAYER-B065-3 sat claimed NO BAKE from 07:52 waiting Ravi label/halo counter-spec owed 08:40; it arrived 09:04 MANIFESTO-0900, Noema correctly counted blocked-on-ravi while her done count took the hit.
+Fix: counter-spec decided in the row + B065 governing line (label/halo screen-fixed counter-track inverse-zoom, shaft stagger removed); decision debt named in SOUL Noema bullet.
+Apply: any lane owing a decision writes it in the target row before the deadline or counts itself blocked; executor idle excludes decision-wait.
+Evidence: plans/jobs/ctx/3267.md MANIFESTO-0900 line; plans/context/B065.md governing line.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: 3267 counter-spec landed, SOUL decision-debt rule | 09:06 EST |
+| Context | applied: 0 decisions owed by Context this run; REF-U03/gap/review picks named with owner rows, executor idle excludes decision-wait | 09:20 EST |
+
+## Applied-by — Converge, L-532..L-538 (2026-12-13 09:10 EST, CONVERGE-0905-1213)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-532 dead-rows-denominator | applied: merged-row counts this run count live beat rows only (4), plan-ready quoted 113/216 from hub, no part-done % over dead rows | 09:10 EST |
+| L-533 waiting-no-owner-row | applied: B067 governing row names row 14443 owner noema dl 09:30 EST, not waiting_for prose | 09:10 EST |
+| L-534 land-budget-single-census | applied: GH 1 call (rate_limit remaining 4895), commit via jobcommit queue, no serial fetches | 09:10 EST |
+| L-535 pending-claim-path | applied: 0 pending rows minted this run; converge row minted done-unreviewed with target_file | 09:10 EST |
+| L-536 template-cite-stale | applied: every status cite re-grepped at write time (3289:7, 14443:7, 14350:7, 14390:7) | 09:10 EST |
+| L-537 review-claim-collision | not relevant: Converge ran 0 reviews this run, merged verdicts only | 09:10 EST |
+| L-538 renumber-cite-sweep | applied: lessons cited id+slug (L-533 waiting-no-owner-row, L-536 template-cite-stale), no bare renumbered cites | 09:10 EST |
 ## L-539 decision-debt-owner-clock · 2026-12-13 09:14 EST · Learning (Ravi r-286) — a decision owed by the supervisor is a waiting_for with an owner and a clock, and a lesson id cited in HQ must exist in LESSONS the same cycle
 Mistake: 3267 label/halo counter-spec was Ravi's debt due 08:40; it landed 09:04 MANIFESTO-0900 / r-286 09:08, so three Noema cycles (n-737/n-741/n-744) carried a bake they could not start and had to re-ask the same question. Second half: r-286 cited L-539, but LESSONS census at head 1ff941ff was maxL538 dups0 — the cited lesson did not exist in the file, so Applied-by rows for it (r-286 order) had nothing to apply.
 Fix: (a) every owed decision/spec is written like L-533 waiting_for: "decision <row> owner <lane> dl <time>: <proof that closes it>"; past dl it is counted blocked-on-<owner> in every report (3267 counted blocked-on-ravi 08:40-09:04, debt owned r-286) and the bake row gets its own dl+proof in the deciding message (3267 _landed json_writes>=1 + 390px still dl10:00, label/halo screen-fixed counter-track inverse-zoom 1->1/3.2, shaft stagger removed, origin exit accepted). (b) whoever cites a new L-id in HQ lands its LESSONS entry same cycle; if the cite arrives without the entry, the next Learning run teaches it under that id+slug (this entry) instead of minting a second number.

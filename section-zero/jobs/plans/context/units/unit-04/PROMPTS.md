@@ -118,3 +118,12 @@ P17 now uses the round-1 N17 output (comic_v3/media-generation-u04-n17-v3-0-879e
 - N17v4 generator output (comic_v4/media-generation-u04-n17-v4-0-10e3a799…webp) REJECTED as a whole: a dashed arrow started at the flower hub, stray tick squares near the galleon tag, ghost tags turned opaque.
 - P17 v4 final = BY CODE (no further generator call): base = approved P16 image panels_v3/p16.jpg (same layout as our frames B045–B047, three right-angle axes at the houseboat's corner); bracket strip x285–700/y540–600 pasted from the N17v4 output (reads "[ size, history, speed ]", no ", ?"); three right-angle tick squares at the corner and three fading dashed orange trial arrows from the corner drawn with PIL → comic_v4/N17v4c-p16-composite-by-code.jpg.
 - Balloons: only two clear spots exist (top-right, left gap); B047 as two linked balloons, first half top-right (higher = read first), second half left, the same arrangement as approved P16.
+
+## ASSET-U04-CUTTER (row 13148, 2026-12-13) — NO image-generator call; Blender procedural
+Spec (acceptance panels_v5/p11.jpg + p12.jpg, desc_v5 moves): white-and-blue ceramic toy
+patrol cutter — white glossy hull, one blue stripe along the hull side, grey cabin with
+dark windows, small mast, bow to the right — almost the same length as the ceramic
+houseboat, same 19-frame turntable sprite format/lighting as
+assets/cut-parity/b036-040/houseboatNN.png (420x280 RGBA, transparent, camera-drop
+tilt progression frame 00 high/tilted -> 18 low/side). Built in Blender
+(work/13148/cutter.py), Eevee, warm key light; no generator prompt used.

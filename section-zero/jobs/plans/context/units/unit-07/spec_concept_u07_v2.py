@@ -17,8 +17,21 @@ def spec(n, moved=(), new=(), ghosts=False):
         d, L = d3(name, name in moved); arr.append({'name': name, 'dir': d, 'len': L, 'col': D13[name][0], 'alpha': 1.5 if name in new else 1.0, 'w': 0.03 if name in new else 0.024, 'head': 0.15})
     if ghosts:
         g = np.random.default_rng(79)
-        for i in range(44):
-            v = g.normal(size=3); v /= np.linalg.norm(v); arr.append({'name': f'ghost{i}', 'dir': list(v), 'len': float(g.uniform(0.7, 1.4)), 'col': (120, 140, 160), 'alpha': 0.35, 'w': 0.008, 'head': 0.08})
+        import camfit_u07_v2 as CF   # v2c fresh check: a ghost crossed the 'home' label -> drop ghosts whose screen segment passes within 34 px of a concept label or within 14 px of a concept tip
+        def P2(x): return CF.proj(np.atleast_2d(np.array(x, float)), np.array(CAM['loc']), np.array(CAM['look']), CAM['lens'])[0]
+        O2 = P2([0, 0, 0]); keep = []
+        for a in arr:
+            t = P2(np.array(a['dir']) * a['len']); d = (t - O2) / (np.linalg.norm(t - O2) + 1e-6); keep.append(t + d * np.array([44, 24]) * (1.7 if a['name'] in ('floor area', 'speed') else 1.0)); keep.append(t)
+        def near(a2, b2):
+            for k, q in enumerate(keep):
+                tt = np.clip((q - a2) @ (b2 - a2) / ((b2 - a2) @ (b2 - a2) + 1e-9), 0, 1)
+                if np.linalg.norm(q - (a2 + tt * (b2 - a2))) < (34 if k % 2 == 0 else 14): return True
+            return False
+        i = 0
+        while i < 44:
+            v = g.normal(size=3); v /= np.linalg.norm(v); L = float(g.uniform(0.7, 1.4))
+            if near(O2 + (P2(v * L * 0.25) - O2), P2(v * L)): continue
+            arr.append({'name': f'ghost{i}', 'dir': list(v), 'len': L, 'col': (120, 140, 160), 'alpha': 0.35, 'w': 0.008, 'head': 0.08}); i += 1
     return {'arrows': arr, 'cam': CAM, 'samples': 16, 'straight': True, 'halo_r': 0.08}
 ALL = list(D13)
 S = {16: spec(16, new=('size', 'age', 'speed')), 17: spec(17, moved=('wood', 'stone')),

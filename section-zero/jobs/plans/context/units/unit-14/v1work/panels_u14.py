@@ -24,7 +24,7 @@ LAB = {8: [('transformers', 0.33, 0.85, 74)]}   # moved off the '1, 2, 3...' pro
 # pasted 1:1 so the origin lands on the tray's front-left corner (grounded, px in 2048x1152), nudged 1.5% inward.
 TRAY = {4: ('tray_p04.png', (1210, 485), (-346.6, 50.7), (74.0, 119.5)),   # v3 08:36: origin on the BACK-RIGHT corner (BR 1210,485 BL 807,544 FR 1296,624): the tray's left edge is vertical on screen, so green along it was collinear with blue (re-check 2 OFF); yellow back edge leftward, green right edge toward viewer (diagonal), blue up
           # v2 08:20: origin on the BACK-left corner (grounded BL 807,544 BR 1210,485 FL 805,698): yellow along back edge, green along left edge toward viewer, blue up -> the three no longer overlap on screen (fresh-check P4 OFF)
-        13: ('tray_p13.png', (920, 896), (214.9, 4.0), (-1.8, -54.5))}
+        13: ('tray_p13.png', (917.5, 832.9), (215.0, 4.0), (201.6, 54.4))}   # v3 09:10: origin on the BACK-LEFT corner (grounded BL 917.5,832.9 BR 1167.4,837.5 FR 1169.4,900.9); P13's tray is near-frontal so both side edges are vertical on screen: green runs along the floor diagonal toward the front-right corner instead (re-check 3 OFF: green collinear disc)
 def tray_arrows(img, t):
     f, (ox, oy), xv, yv = t; a = Image.open(os.path.join(H, 'render', f)).convert('RGBA')
     ox += 0.03 * (xv[0] + yv[0]); oy += 0.03 * (xv[1] + yv[1])

@@ -23,8 +23,8 @@
   {
    "label": "Fresh independent panel check",
    "weight": 10,
-   "done": 0.0,
-   "evidence": "pending: different fresh worker, fresh_check_v1.md"
+   "done": 1.0,
+   "evidence": "fresh_check_v1.md: different fresh workers 07:41 first pass, re-checks 08:08/08:30/09:06/re-check 4 (P13); visual_gate decides from the main table."
   },
   {
    "label": "Strengths and weaknesses",
@@ -64,7 +64,8 @@
   }
  ],
  "changes": [
-  "v1 = first version: 13 NEW VISUAL panels: 11 workshop comic panels (image edit of our Unit 1/2 player frames, Unit 1 recipe) + 2 Blender recalls (token space flash, one word with threads)."
+  "v1 = first version: 13 NEW VISUAL panels: 11 workshop comic panels (image edit of our Unit 1/2 player frames, Unit 1 recipe) + 2 Blender recalls (token space flash, one word with threads).",
+  "v1 fixes after fresh checks: P4 three arrows from the tray back-right corner (green along the right edge, diagonal), P13 from the back-left corner (green along the floor diagonal); all arrows in P4/P5/P6/P13 re-rendered as lit Principled tubes + cones with key/rim/fill (L-522), P8 label moved, P13 re-edit darker end card."
  ],
  "left": [
   "Hadi reviews the visuals (cap 79 until then).",

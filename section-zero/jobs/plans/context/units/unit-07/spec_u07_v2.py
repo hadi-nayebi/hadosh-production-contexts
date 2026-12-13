@@ -39,7 +39,8 @@ def spec(n):
         if n in (1, 2, 3, 4, 5) and i in hi: col = (255, 232, 186)
         arr.append({'name': nm, 'dir': D[i], 'len': LEN[i], 'col': col, 'alpha': al, 'w': 0.03 if i in hi else 0.024, 'far_off': [float(JIT[i]) / 9, 0]})
     cam = dict(CAMJ)
-    if n == 8: cam['loc'] = [6.217, -2.954, 1.042]   # camera orbits ~40 deg (az -30, el 10) so the three material sectors separate on screen (centres >=225 px apart, no arrow within 30 deg of the view ray)
+    if n == 8: cam['loc'] = [4.147, -4.962, 0.419]; cam['look'] = [0.8, 0.0, 0.0]   # v2c fresh check: a brick head hid behind a stone shaft (3 px); search over orbit (az -56, el 4): every head >=11 px off every shaft, tips >=26 px apart, material centres >=181 px apart
+    if n == -8: cam['loc'] = [6.217, -2.954, 1.042]   # camera orbits ~40 deg (az -30, el 10) so the three material sectors separate on screen (centres >=225 px apart, no arrow within 30 deg of the view ray)
     if n == 7: cam['loc'] = [2.126, -5.819, -1.042]   # v2b: view from slightly below (az -80, el -10) so no head sits on another shaft (search: tips >=26 px apart, >=15 px off every shaft; was 4 px)
     if n == 2: cam['loc'] = list(np.array(cam['look']) + (np.array(cam['loc']) - np.array(cam['look'])) * 0.9)
     s = {'arrows': arr, 'cam': cam, 'samples': 16, 'bundle': list(F)}

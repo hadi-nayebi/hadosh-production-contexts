@@ -454,20 +454,31 @@
     "But to do it well, a model has to learn how we use every word, and what we write about."
    ],
    "tags": [
-    "The river rose over its bank, and flooded the town"
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank,",
+    "and",
+    "flooded",
+    "the",
+    "town",
+    "before",
+    "dawn"
    ],
    "balloon_boxes": [
     [
-     0.488,
+     0.496,
      0.03,
-     0.906,
+     0.914,
      0.202
     ],
     [
-     0.199,
-     0.641,
-     0.628,
-     0.793
+     0.207,
+     0.655,
+     0.636,
+     0.806
     ]
    ],
    "area": 0.137

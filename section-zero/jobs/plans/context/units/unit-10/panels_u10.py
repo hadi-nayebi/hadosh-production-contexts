@@ -50,11 +50,12 @@ def split(t):
     return [' '.join(s[:best]), ' '.join(s[best:])]
 def place(img, balloons, keep):
     m = mask(img).copy()
-    for k in keep: m[max(0, k[1] - 10):k[3] + 10, max(0, k[0] - 10):k[2] + 10] = True
+    for k in keep:
+        k = [int(v) for v in k]; m[max(0, k[1] - 10):k[3] + 10, max(0, k[0] - 10):k[2] + 10] = True
     iw, ih = img.size; out = []
     for bi, t in enumerate(balloons):
         done = False
-        for B in (Lt.B_MAIN, 48, 46, 44, 42):
+        for B in (Lt.B_MAIN, 48, 46, 44, 42, 40, 38):
             for mw in (0.40, 0.48, 0.34, 0.56, 0.30, 0.64, 0.26):
                 L = Lt.layout(t, mw * iw, B); w, h = int(L['w']), int(L['h'])
                 ys = list(range(int(0.03 * ih), ih - h - 10, 16))

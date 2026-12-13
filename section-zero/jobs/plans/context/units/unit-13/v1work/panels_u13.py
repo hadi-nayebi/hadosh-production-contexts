@@ -24,7 +24,7 @@ LAB = {  # key in proj, text, dx, dy (px at 2048), size, brightness
  11: [('bank', 'bank', -20, -60, 46, 1.0)] + C3(0.5)[1:],
  12: sent(12), 13: sent(13, size=36),
  14: [('real', 'fields', 0, -48, 46, 1.0)] + sent(14, size=22, words='The river rose over its bank, and flooded the'.split()),
- 16: [('__row', 'The river rose over its bank, and flooded the town before dawn', 0, -34, 30, 1.0)],   # tiny row: one sentence label, words would overlap
+ 16: sent(16, size=24),   # each word over its own arrow (re-check 08:24)
  18: sent(18, 'r', 40, [w for w, _ in SH[18]['s_river']]) + sent(18, 'c', 40, [w for w, _ in SH[18]['s_cash']]) +
      [('fam_water', 'water', 0, 0, 44, 1.0), ('fam_money', 'money', 0, 0, 44, 1.0)],
 }
