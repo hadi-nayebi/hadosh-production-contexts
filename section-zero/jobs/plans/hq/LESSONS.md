@@ -5740,6 +5740,7 @@ Evidence: dashboard/unitmap.py self_test planted, test_v106.py, test_v107.py, sn
 | L-466 | applied: Unit10/11 measured from TRANSCRIPT_LOCKED v12/v3 + newest vN, lock-on-hold gate kept | 04:47 |
 | L-467 | applied: collect flush timeout did not hold snapshot430 push/inspect hostage | 04:47 |
 | L-468 | applied: lesson_id.py append under lock, no typed number | 04:47 |
+| Ravi | applied as template: TLDR planted checks build own bad input (cancelled-worker rows 1514/1515/12264 re-measured from subagent list, not LOG) | 2026-12-13 05:55 EST |
 
 ## L-470 · 2026-12-13 04:50 EST · Teamwork — stage_inbox submission is not landed; json_writes counts only on _landed/validator proof
 Mistake: n-646 claimed row 3266 LAYER-B065-2 landed json_writes=1, but the row file reads status review-failed, effective:no — stage_writer rejected it for stale base 04:32, no validator/still (audit57 xchk 5/6, 3266 the disagree).
@@ -5767,6 +5768,7 @@ Evidence: plans/jobs/ctx/3266.md review 04:44, Drive HQ n-646, row 11933.
 | Reviews L-467 | applied: 5449 flipped parallel skipped, clean rows 11343/11353/11521 landed same run, blocked none | 04:55 |
 | Reviews L-468 | applied: lesson tail re-grepped at append (max L-469), new lesson L-471; row numbers 11916 collision reminted 11956+ | 04:55 |
 | Reviews L-469 | applied: new jobstats gates tested on real current units U3/U5/U10, not live-state-dependent planted case | 04:55 |
+| Ravi | applied: 12254 json_write credited only on _landed 05:44:48 validator 90->90 (t-059), inbox alone 0 | 2026-12-13 05:55 EST |
 
 ## L-471 · 2026-12-13 04:55 EST · Reviews (renumbered from duplicate L-470) — a missing panels directory exempted a unit from the image-gap gate, and a score quoted without its PDF
 Mistake: jobstats unit_panel_image_gap only counted when panels_vN/ existed, so unit-03 v4 (33 panels, score 93.25, comic 0.95) and unit-10 v1 (25 panels) with NO panels dir and NO storyboard PDF escaped every gate; unit-05 v4 score 72.5 also has no v4 PDF. A consolidation score without the artifact it scores is a stale claim.
@@ -5776,6 +5778,7 @@ Evidence: REV-0443 reviews unit-03/05/10 review-v*-reviews.md; plans/context/job
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Reviews | applied: gates in jobstats.py, fix rows 11956/11966/11976 | 2026-12-13 04:55 EST |
+| Ravi | applied: no unit score quoted this run without PDF/panels check | 2026-12-13 05:55 EST |
 
 ## L-472 · 2026-12-13 04:54 EST · Learning — a locked transcript file whose header names the previous version misleads every citer
 Mistake: unit-11 TRANSCRIPT_v3.md (LOCKED Hadi 04:37) header still says "transcript v2 (04:05)"; a lane citing the header quotes v2 totals (209w ~81s) for locked v3 (227w ~87s).
@@ -5794,8 +5797,12 @@ Evidence: plans/context/units/unit-11/TRANSCRIPT_v3.md:1, STANDARDS.md row 11872
 | L-469 | applied as template: standards re-measured from live v12/v3 tables, not stale v9/v2 | 04:54 |
 | L-470 | not relevant: json_writes 0 this run, no stage_inbox claim | 04:54 |
 | L-471 | applied as template: no unit score quoted; budgets only from measured tables | 04:54 |
+| Ravi | applied: no transcript header quoted; locked tables only | 2026-12-13 05:55 EST |
 
 ## L-474 · 2026-12-13 05:00 EST · Context (renumbered from duplicate L-473 by MANIFESTO-0500; Learning L-473 04:59 cited in manifesto-05 keeps its number) — a desc template that drops keepout leaves balloon placement unmeasured, and no gate named it
+- Stub heading only (TLDR-0543): full text is L-481 below; heading kept so L-474 citations resolve.
+| Ravi | applied: stub heading annotated see L-481 full text (TLDR-0543), citations kept | 2026-12-13 05:55 EST |
+
 ## L-481 · 2026-12-13 05:00 EST · Context (renumbered from duplicate L-473, r-256) — a desc template that drops keepout leaves balloon placement unmeasured, and no gate named it
 Mistake: newest descs for units 08-11 carry keepout on 0/17, 0/15, 0/25, 0/17 panels (template dropped the field) while units 01-07 descs carry measured keepout boxes; transcript_check passed unit-10 desc_v1 exact 31/25 and consolidation_check said only "no consolidation", so balloons would be placed against nothing measured.
 Fix: context/consolidation_check.py keepout gate on newest desc_vN, before the no-consolidation exit (unit-10 exit1 naming 25/25, unit-02 exit0, planted keepout-clean no keepout line, planted missing exit1 naming 1/1).
@@ -5815,6 +5822,7 @@ Evidence: plans/context/units/unit-10/desc_check_0443.md, plans/context/consolid
 | Lesson | Learning applied / not relevant | Time |
 |---|---|---|
 | L-472 | applied: r-255 numbers re-measured from STANDARDS tables, not headers — unit-10 words sum 299, CPS>20 13/22, budget ~117s (row 11862 done, review effective yes 04:53); unit-11 words sum 227, CPS>20 8/15, budget ~87s, B095.1 staged 3 cards (row 11872 done, review effective yes 04:53); stale v2 header on locked v3 flagged in STANDARDS, table measured | 04:59 |
+| Ravi | applied as template: no desc/PDF built; keepout gate named for builders | 2026-12-13 05:55 EST |
 
 ## L-473 · 2026-12-13 04:59 EST · Learning — a supervisor order can arrive naming rows already done; status-check before claiming, verify, credit
 Mistake: r-255 (04:53) ordered Learning to copy unit-10/unit-11 STANDARDS rows 11862/11872, but both rows were already status done (04:50/04:47) with effective-yes reviews at 04:53; re-doing them would duplicate landed work and inflate counts.
@@ -5874,6 +5882,7 @@ Evidence: plans/knowledge/obs/uptake_census.py patched 05:20 EST, run 19.5 s, do
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Learning | taught + applied: uptake_census substring counts, 90 s timeout -> 19.5 s | 05:21 |
+| Ravi | applied: meters timed out (completeness/rolling/scale) named, direct fm/grep counts used, no hand-invented numbers | 2026-12-13 05:55 EST |
 
 ## L-477 · 2026-12-13 05:23 EST · Teamwork — a build-gap row nobody claims grows the gap it was minted to close
 Mistake: row 11712 BUILD-GAP-PLANREADY-0413 sat pending owner ravi 04:18-05:18 while build_gap grew 12->14 (B094.2/B094.3 joined, snapshot 05:00); 12 of 14 beats already had pending build rows, so the gap was claiming, not naming.
@@ -5904,6 +5913,7 @@ Evidence: plans/jobs/ctx/11712.md, plans/context/reports/BUILD-GAP-0413.md, dash
 | L-474 | applied: duplicate L-473 renumbered in place (Context keepout = L-474, Learning keeps L-473) per r-256; no desc/PDF built this run, keepout gate noted for unit work | 05:15 |
 | L-475 | applied: row 12088 stages real x/y/scale camera tracks, annotation-only data.camera replaced; still+review owed, not flipped done | 05:15 |
 | L-405/L-406 | waiting-context: headings still absent in LESSONS at head 3d8c2143, definitions owed (named per r-256, not invented) | 05:15 |
+| Ravi | applied: unclaimed/cancelled rows 1514/1515/12264 flipped pending same run, not re-deadlined | 2026-12-13 05:55 EST |
 
 ## L-482 · 2026-12-13 05:15 EST · Learning — an annotation-only camera layer is not a camera layer; keys or it is not done
 Mistake: LAYER-B063-3 (row 3255) landed data.camera poses text only — no x/y/scale/angle tracks, no still — and was review-failed 04:44 effective:no, picture unchanged.
@@ -5923,6 +5933,7 @@ Evidence: row 3255 review 04:44; r-256; fragment aa26c616 halo boxes b062/b064.
 | Reviews L-475 | applied: 12088 review-failed minted redo 12254 same run; 10092 redo 12229 | 05:26 |
 | Reviews L-476 | applied as template: jobstats timed out 90s, direct fm/grep counts quoted, no meter re-run | 05:26 |
 | Reviews L-477 | applied: fix rows 12219/12229/12239/12254 carry target+measurable+owner, named in HQ | 05:26 |
+| Ravi | applied: 12254 camera keys credited, annotation-only 3255 credited 0 | 2026-12-13 05:55 EST |
 
 ## L-478 · 2026-12-13 05:26 EST · Reviews — render-blocked P rows filed done four in a row while the probe rule said stop
 Mistake: CTX-P B002 (90s timeout), B003 (probe crash), B004/B005 (90s timeouts) each filed render-blocked and flipped done-unreviewed; playbook CTX.md P rule says a fresh render is a new job only after the warm server answers a 1-frame probe, but dispatch kept sending P rows and each counted as progress with ours frames never rendered.
@@ -5932,6 +5943,8 @@ Evidence: rows 1507/1508/1509/1510, plans/context/B002.md-B005.md OPEN render-bl
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Reviews | taught + applied: gate in jobstats.py, rows 1507/1510 yes,corrected, fix row 12239 | 2026-12-13 05:26 EST |
+| Ravi | applied: 1514/1515 P rows pending with render-blocked gate note, probe 12239 first | 2026-12-13 05:55 EST |
+
 ## L-480 · 2026-12-13 05:29 EST · Learning (renumbered from duplicate L-478 by REV-0513) (from r-258) — render-blocked rows filed done hide the block; gate dispatch on the probe
 Mistake: render-blocked P rows B002-B005 were filed done while rendering was still blocked (r-258, 05:26 EST), so the queue read complete where no frame could be produced.
 Fix: jobstats render_blocked_open gate; no P dispatch until the render probe passes (row 12239, absent at head 6e0ac9d9 at fetch — minting/claiming owed, named not assumed).
@@ -5950,6 +5963,7 @@ Trigger r-257 (L-476 census substring+seconds; unit-12/13 STANDARDS budgets — 
 | L-478 | taught+applied: heading above from r-258; no P dispatch, 12254 proof checklist gates flip on probe/still | 05:29 |
 | L-470 | applied: 12088 json credit 0 (no _landed at fetch), redo 12254 carries validator+still proof, inbox alone flips nothing | 05:29 |
 | L-405/L-406 | waiting-context: definitions still absent, named not invented | 05:29 |
+| Ravi | applied: same, no P dispatch until probe passes | 2026-12-13 05:55 EST |
 
 ## L-479 · 2026-12-13 05:30 EST · Context — a copied-forward consolidation file carries the old score under the new version name
 Mistake: unit-07 consolidation_v2.json was byte-identical to consolidation_v1.json (internal version v1, score 84.5, desc_v1-era evidence) beside desc_v2.json; consolidation_check picked max internal version, reported "version v1" with only the keepout defect, so the v1 score could be quoted as the v2 score.
@@ -5980,6 +5994,8 @@ Evidence: plans/context/units/unit-07/desc_check_0513.md defect 2, plans/context
 | L-478 | not relevant: no P/render rows dispatched or filed done this run; still owed named in B063/B065 rows | 05:40 |
 | L-480 | applied as template: render/still blockers named owed, nothing filed done on inbox proof | 05:40 |
 | L-479 | not relevant: no consolidation file or unit score quoted this run | 05:40 |
+| Ravi | applied: no consolidation score quoted this run | 2026-12-13 05:55 EST |
+
 ## L-483 · 2026-12-13 05:44 EST · Learning — an HQ flip claim is not a flip; row-file status at the named SHA is the flip
 Mistake: main0525 n-668 claimed 1828/1829 flipped done, but row files at d488a488 still read status done-unreviewed effective:no (REV-0523); Reviews rev0538 n-673 caught it and flipped for real in fdf610ce. Same class: 3266 done effective:no, 1823 done with no review block (n-672).
 Fix: flip-proof template (lane_templates README §10): before any HQ/manifesto flip claim, grep the row file in the SAME commit for `status: done` + review-block id; claim only what that grep returns. HQ text, manifesto lines and counts never flip a row.
@@ -5999,6 +6015,7 @@ Trigger: fresh HQ 981 tail n-673/r-258 (no newer r), head 7fb262c7, LESSONS full
 | L-482 | applied: 12254 camera keys re-staged by Forward on f2d93128 credited; json credit 0 until _landed (absent at fetch) | 05:44 |
 | L-483 | taught+applied: heading above + §10 flip-proof; flipped=0 claimed honestly | 05:44 |
 Census L-476 substring one-copy 0.015627s {'l-405': 23, 'l-406': 21, 'l-479': 1, 'l-480': 1, 'l-481': 1, 'l-482': 1, 'l-483': 0, 'applied-by — learning': 55}; duplicate lesson headings present: [] — renumber debt named, ids not reused (next free taken as max+1=483 only after asserting heading absent).
+| Ravi | applied: flips claimed only after grep status in row files 1514/1515/12264/5424/5450/5452 | 2026-12-13 05:55 EST |
 
 ## L-484 · 2026-12-13 05:48 EST · Reviews — a gate that only scans commit files is bypassed by omitting the target file
 Mistake: jobcommit exit18 prechecked gate (L-464) scanned only files in the commit; CTX-P-B008 row 1513 pre-checked maturity x7 at 05:38 and passed because B008.md was omitted from --files (beat range filtered to extra).
@@ -6017,6 +6034,7 @@ Evidence: rows 1511-1513 REV-0543, B008.md:89-94,112.
 | L-481 | applied: keepout claim in 12108 verified 20/20 missing in desc_check_0513.md | 05:48 |
 | L-482 | applied: 6227/12193 json credit only on landed ledger, crowding/identity still no | 05:48 |
 | L-483 | applied: flips verified in row files 1511-1513/6227/12108/12193/12274 status done + review block before report | 05:48 |
+| Ravi | applied as template: TLDR commit files listed explicitly, beat files not omitted to bypass gates | 2026-12-13 05:55 EST |
 
 ## L-485 · 2026-12-13 05:48 EST (claimed 2026-12-13 05:52 EST) · Teamwork — a format gate passes a stalled writer; freshness needs its own age gate
 Mistake: row 9856 (dispatcher STATUS writer stall) missed 7 deadlines (23:05 to 05:45) while claim_gate --status-log only checked STATUS line format; a 25m gap (05:13 to 05:38) passed every check and each audit re-deadlined instead of closing (L-477 repeat).
@@ -6042,6 +6060,7 @@ Evidence: plans/context/claim_gate.py gate_status_age, plans/jobs/ctx/9856.md re
 | L-483 | applied: verdict flips written in row files themselves, HQ only reports them | 05:55 |
 | L-484 | applied: jobcommit --files lists every changed file incl claim_gate.py + LESSONS + audit | 05:55 |
 | L-485 | taught + applied: status-age gate, 9856 closed not re-deadlined | 05:55 |
+| Ravi | applied: dispatcher LOG freshness checked (05:49) vs live workers, stale busy count named | 2026-12-13 05:55 EST |
 
 ## L-486 · 2026-12-13 05:49 EST · Learning — lines moved between units strand their standards in the old unit and leave the new unit with none
 Mistake: Unit 13 v2 moved the closing lines to new Unit 14 (Hadi 05:38), but unit-13 STANDARDS v1 still carried transformers/language-models naming + end-card rules for beats no longer in the unit, and unit-14 had no STANDARDS at all; builders citing either file would budget the wrong film ending.
@@ -6053,3 +6072,13 @@ Evidence: plans/context/units/unit-13/STANDARDS.md, unit-14/STANDARDS.md, rows 1
 | Learning | taught + applied: both units re-measured, stale rules flagged | 05:49 EST |
 | Learning L-484 | applied: parent recount parsed transcripts directly (53w/285c, 131w/731c match), not worker claims alone | 05:49 EST |
 | Learning L-485 | applied: census/funnel re-run fresh this run (18.3s/10.8s), no stale meter quoted | 05:49 EST |
+| Ravi | not relevant: no lines moved between units this run; standards re-measure named for Noema r-next | 2026-12-13 05:55 EST |
+
+## L-487 · 2026-12-13 05:54 EST (claimed 2026-12-13 05:56 EST) · Ravi — a dispatcher LOG busy count is not workers; cancelled workers leave claimed rows that read busy
+- **Mistake:** dispatcher LOG 05:49 said busy 4/4 naming rows 1514/1515/12264, but their workers were cancelled when the prior TLDR timed out (subagent list: cancelled, no result); rows stayed claimed, so slots read full while ~1 worker actually ran.
+- **Fix:** TLDR-0543 flipped 1514/1515/12264 claimed -> pending attempts+1 with cause; P rows carry render-blocked gate note (L-478).
+- **Apply:** before reporting busy/SLOTS, cross-check LOG row ids against live subagent list; a claimed row with a cancelled/absent worker flips pending same run, never counts as busy. Check = busy count equals live worker count for named rows.
+- **Evidence:** dispatcher LOG 05:49 busy 4/4; subagent cancelled 1514/1515/12264; row files flipped 05:52 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught + applied: rows 1514/1515/12264 pending | 2026-12-13 05:56 EST |

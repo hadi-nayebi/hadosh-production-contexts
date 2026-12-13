@@ -1,0 +1,89 @@
+[
+ {
+  "job_id": "CTX-P-B008",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-P-B008.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-CTX-P-B008.md": [
+    0,
+    346
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review REV-0543",
+  "enqueued_at": 1797159072.0279784
+ },
+ {
+  "job_id": "ATOM-B046-LABEL-CAP",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-ATOM-B046-LABEL-CAP.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-ATOM-B046-LABEL-CAP.md": [
+    0,
+    426
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review REV-0543",
+  "enqueued_at": 1797159092.134351
+ },
+ {
+  "job_id": "TX-B019-PROPERTY-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TX-B019-PROPERTY-R.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-TX-B019-PROPERTY-R.md": [
+    0,
+    342
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-0543",
+  "enqueued_at": 1797159115.934925
+ },
+ {
+  "job_id": "SWEEP-0555",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/FRESH_BRIEF_v2.md",
+   "context/units/unit-07/render_v2/log_r18.txt",
+   "context/units/unit-07/render_v2/r19.json",
+   "context/units/unit-07/render_v2/rt18.json",
+   "context/units/unit-11/panels_v1.json",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 199,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FRESH_BRIEF_v2.md": [
+    0,
+    3374
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
