@@ -3,7 +3,8 @@
   "b040-045: B040 held parity transplant (EXEC-B040-REPLACE-SKEL); B041 settled-flower still hold (EXEC-B041, PLN-B041); B042-B045 SKELETON beats (caption card on black, placeholders).",
   "EXEC-B042 (PLN-B042, ARC-4): B042 skeleton caption/black removed; selection state lives on b039-map prims in b036-040.json, end state holds into B043.",
   "SKEL-FIX-B045-PACE (row 5856): B045 slower Ravi take speed 134, pace 5.93 -> 5.08 syl/s -35 dBFS d=0.05 (24 syl); gaps balanced 0.260/0.260 s (0.650 each unreachable, neighbours B044/B046 fixed); built on queued SKEL-FIX-B042-PACE fragment.",
-  "TX-U04-LOCK (row 9551, 2026-12-13): B044 locked wording \"But the houseboat was designed to be a home. Where does that purpose show up?\", new Ravi take 4.3085 s (speed 120, pace 4.962, ASR exact), caption card re-made; B045+ moved -3.699333 s (B044 +0.913333 s, gap to B045 kept 0.650 s). src: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md (Hadi locked Unit 4 transcript 2026-12-12 21:03 EST)"
+  "TX-U04-LOCK (row 9551, 2026-12-13): B044 locked wording \"But the houseboat was designed to be a home. Where does that purpose show up?\", new Ravi take 4.3085 s (speed 120, pace 4.962, ASR exact), caption card re-made; B045+ moved -3.699333 s (B044 +0.913333 s, gap to B045 kept 0.650 s). src: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md (Hadi locked Unit 4 transcript 2026-12-12 21:03 EST)",
+  "UPDF-APPLY-U04-B043 (row 11151, 2026-12-13): B043 black skeleton card replaced by stamped P11/P12 picture - houseboat+cutter toys on tray over held selected-pair flower, cutter glide+wake on 'patrols the coast', dashed tag leaders on 'On our map', both arrow tips light in turn on size/history/speed; local window 287.754-293.230 = screen 295.487-300.963."
  ],
  "beats": [
   {
@@ -104,17 +105,36 @@
    "visual": {
     "layers": [
      {
-      "layer": "skel-cap-b043",
-      "why": "skeleton caption card on black (placeholder)"
+      "layer": "b039-map",
+      "why": "UPDF-APPLY-U04-B043: settled selected-pair 13-arrow flower holds (EXEC-B042 end state), black skeleton card removed"
+     },
+     {
+      "layer": "b043-houseboat",
+      "why": "P11/P12 houseboat toy on tray"
+     },
+     {
+      "layer": "b043-cutter",
+      "why": "P11 cutter glides on 'patrols the coast', settles P12"
+     },
+     {
+      "layer": "b043-wake",
+      "why": "P11 pale wake while patrolling"
+     },
+     {
+      "layer": "b043-leaders",
+      "why": "P12 dashed tag-to-toy lines on 'On our map'"
+     },
+     {
+      "layer": "b043-tip-glow",
+      "why": "P12 both tips light in turn on size/history/speed"
      }
     ]
    },
-   "skeleton": {
-    "job": "SKEL-B043",
-    "context": "plans/context/B043.md",
-    "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B043-1..5 (background/space, main assets, camera, pulses, pace check)"
+   "built": {
+    "job": "UPDF-APPLY-U04-B043 row 11151",
+    "source": "plans/context/units/unit-04 panels_v5 p11/p12 (Hadi stamp 2026-12-13 02:46 v4, art unchanged v5) + desc_v5.json",
+    "maturity": "apply-picture",
+    "next": "VERIFY by a different worker vs P11/P12; B044 home cue row 11161"
    }
   },
   {
@@ -179,36 +199,263 @@
  "nodes": {
   "film": [
    {
-    "id": "skel-black-b043-045",
+    "id": "b043-houseboat",
     "type": "image",
-    "asset": "skel-black",
+    "asset": "b043-houseboat",
     "box": [
-     0,
-     0,
-     1280,
-     720
+     610,
+     505,
+     230,
+     153
     ],
     "time": [
      287.753755,
      293.230151
     ],
-    "why": "skeleton black for B043-B044 only; ends at B045 onset = voice-b045.time[0] 296.205167 so B045 shows the settled selected flower (ATOM-B045-2, B045.md:191, ARC-4; B042 selection state per EXEC-B042 J1, PLN-B042 D5/D6). LAYER-B042-1 (row 3127, ARC-4): start 284.067667 -> 284.085271 = B043 start (film 286.218604, node = film - 2.133333 film clock) so no skeleton black remains inside B042; B042 space = settled b036-world + b039-map in b036-040.json, no new plate (B042.md asset.no_new_plate). LAYER-B044-1 (row 3139, ARC-4): end 293.606834 -> 289.561667 = B044 start (film 291.695 - 2.133333) so this black now covers B043 ONLY (start unchanged); B044 shows the settled shared space already under it = b036-world + b039-map in b036-040.json holding the EXEC-B042 selected-pair end state, one locked camera B043->B044->B045, overlays only, no new plate (B044.md handoff.camera-continuity, NEIGHBOURS B043->B044 'one locked flower/bed base, overlays only', asset.tabletop-plate; cut frames 280.5-284.5 static tabletop). Correction: the earlier note above said the black ended at voice-b045 296.205167; it actually ended at film 295.740167 (node 293.606834) = B045 start."
+    "tracks": {
+     "opacity": [
+      [
+       287.753755,
+       0
+      ],
+      [
+       288.253755,
+       1,
+       "smoothstep"
+      ],
+      [
+       292.850151,
+       1
+      ],
+      [
+       293.230151,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "UPDF-APPLY-U04-B043 row 11151, stamped Unit 4 P11/P12: ceramic houseboat on the tray front-right beside the cutter, almost the same length; selected-pair 13-arrow flower (b039-map) stays behind it. Fades out at B044 start (B044 picture is row 11161)."
    },
    {
-    "id": "skel-cap-b043",
+    "id": "b043-cutter",
     "type": "image",
-    "asset": "skel-cap-b043",
+    "asset": "b043-cutter",
     "box": [
-     0,
-     0,
-     1280,
-     720
+     855,
+     490,
+     260,
+     173
     ],
     "time": [
      287.753755,
      293.230151
     ],
-    "why": "SKEL-B043: caption card = the approved words, on black, until picture layers land."
+    "tracks": {
+     "opacity": [
+      [
+       287.753755,
+       0
+      ],
+      [
+       288.253755,
+       1,
+       "smoothstep"
+      ],
+      [
+       292.850151,
+       1
+      ],
+      [
+       293.230151,
+       0,
+       "smoothstep"
+      ]
+     ],
+     "x": [
+      [
+       287.753755,
+       915
+      ],
+      [
+       288.053755,
+       915
+      ],
+      [
+       289.453755,
+       855,
+       "smoothstep"
+      ],
+      [
+       293.230151,
+       855
+      ]
+     ]
+    },
+    "why": "UPDF-APPLY-U04-B043 row 11151, P11: white-and-blue patrol cutter glides left along the tray front rim on 'patrols the coast' (word onsets estimated from the 5.108 s Ravi take proportions), settling beside the houseboat for P12."
+   },
+   {
+    "id": "b043-wake",
+    "type": "path",
+    "time": [
+     287.753755,
+     293.230151
+    ],
+    "path": {
+     "d": "M 905 628 C 985 612, 1060 614, 1135 632 M 930 642 C 1000 630, 1075 632, 1145 646",
+     "strokes": [
+      {
+       "color": "#bfe3dd",
+       "width": 5,
+       "opacity": 0.75
+      },
+      {
+       "color": "#e8f6f2",
+       "width": 2.2,
+       "opacity": 0.9
+      }
+     ],
+     "fill": null
+    },
+    "tracks": {
+     "opacity": [
+      [
+       287.753755,
+       0
+      ],
+      [
+       288.203755,
+       0
+      ],
+      [
+       288.60375500000004,
+       1,
+       "smoothstep"
+      ],
+      [
+       289.653755,
+       1
+      ],
+      [
+       290.153755,
+       0,
+       "smoothstep"
+      ],
+      [
+       293.230151,
+       0
+      ]
+     ]
+    },
+    "why": "UPDF-APPLY-U04-B043 row 11151, P11: pale wake streaks behind the cutter while it patrols, gone once it settles (P12 still pair)."
+   },
+   {
+    "id": "b043-leaders",
+    "type": "path",
+    "time": [
+     287.753755,
+     293.230151
+    ],
+    "path": {
+     "d": "M 470 472 L 705 548 M 548 472 L 955 522",
+     "strokes": [
+      {
+       "color": "#205f4d",
+       "width": 3,
+       "opacity": 0.8,
+       "dash": "7 6"
+      }
+     ],
+     "fill": null
+    },
+    "tracks": {
+     "opacity": [
+      [
+       287.753755,
+       0
+      ],
+      [
+       289.653755,
+       0
+      ],
+      [
+       290.153755,
+       1,
+       "smoothstep"
+      ],
+      [
+       292.850151,
+       1
+      ],
+      [
+       293.230151,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "UPDF-APPLY-U04-B043 row 11151, P12: dashed lines from the houseboat/cutter tags down to the two toys on 'On our map', tying the pair on the tray to the pair of arrows."
+   },
+   {
+    "id": "b043-tip-glow",
+    "type": "path",
+    "time": [
+     287.753755,
+     293.230151
+    ],
+    "path": {
+     "d": "M 444 455 a 26 26 0 1 0 52 0 a 26 26 0 1 0 -52 0 M 519 455 a 26 26 0 1 0 52 0 a 26 26 0 1 0 -52 0",
+     "strokes": [],
+     "fill": {
+      "color": "rgba(64,220,130,0.55)"
+     }
+    },
+    "tracks": {
+     "opacity": [
+      [
+       287.753755,
+       0
+      ],
+      [
+       291.553755,
+       0
+      ],
+      [
+       291.753755,
+       1,
+       "smoothstep"
+      ],
+      [
+       291.933755,
+       0.25,
+       "smoothstep"
+      ],
+      [
+       292.133755,
+       1,
+       "smoothstep"
+      ],
+      [
+       292.373755,
+       0.25,
+       "smoothstep"
+      ],
+      [
+       292.653755,
+       1,
+       "smoothstep"
+      ],
+      [
+       292.850151,
+       0.65
+      ],
+      [
+       293.230151,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "UPDF-APPLY-U04-B043 row 11151, P12 + desc_v5 proposed: both arrow tips light in turn on 'size' (~+4.0), 'history' (~+4.38) and 'speed' (~+4.9), estimated from take proportions; tips glow where the pair almost touches = close in all three."
    },
    {
     "id": "skel-cap-b044",
@@ -291,11 +538,6 @@
    "sha256": "1f057cd740ed18b9332609a210a175f9099a6e86967e19df26205f4a6c1bf0b2",
    "note": "Ravi TTS placeholder (SKEL-FIX-B043 2026-12-11: new take speed 132, words == final_script B043 exactly, not time-stretched; pace 5.16 syl/s, -20.1 LUFS). One-for-one swap when the Hadi clone take of this wording exists."
   },
-  "skel-cap-b043": {
-   "src": "assets/skeleton/captions/B043.png",
-   "sha256": "d8aabb250e4171298519d612bd138b14895e315a6dfca17d4f2c1d010deef080",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
-  },
   "ravi-b044": {
    "src": "assets/audio/voice/placeholder-ravi/B044_ravi.wav",
    "sha256": "fb93ed81ab0a5d29ffe77a197071543e93528cecdd4d05c5475139923965ea18",
@@ -315,6 +557,16 @@
    "src": "assets/cut-parity/b041-045/coords_ink.png",
    "sha256": "2f9270f9a436197225b2b607a7d4f305ae0feef4f0dce695ff93996c9954f834",
    "note": "handwritten grey tray ink '[ size, history, speed ]', Kalam Bold P048 style (work/5918/tools/make_ink_b045_coords.py, recipe of make_ink_b036.py), words (58,65,57), brackets (68,75,66), transparent, no plate (EXEC-ATOM-B045-3)"
+  },
+  "b043-cutter": {
+   "src": "assets/unit-04/asset-u04-cutter/cutter18.png",
+   "sha256": "67f240dddc7df4cc413452e3aba54b5912b417c7bce449f5b72e890cf1454010",
+   "note": "ASSET-U04-CUTTER row 13148 landed a34343fe; frame 18 = low settled camera side view matching stamped P11/P12"
+  },
+  "b043-houseboat": {
+   "src": "assets/cut-parity/b036-040/houseboat18.png",
+   "sha256": "fc266cfa97ea01dfa146e4141c81ec324fad04b7c2ad57b9d5444ffbc7f895a6",
+   "note": "existing glaze houseboat frame 18, same camera-drop set as cutter; stamped P11/P12 houseboat beside cutter"
   }
  },
  "audio_runs": {
