@@ -520,6 +520,14 @@ class Editor:
             else:
                 na, nb = self.mv(a, True), self.mv(b, False)
                 if [na, nb] != [a, b]: c['time'] = [na, nb]; self.touch(f2, 'audio clips')
+            # AUDIO-BASE-100 (Hadi 2026-12-13 15:52/15:55): a voice-mode variant may carry its own absolute window
+            # (voices.<key>.time). It must move exactly like its clip, or that mode's narration drifts off its picture
+            # (live v95: B016-B031 Ravi variants stayed put while their clips moved +6.0/+8.3 s -> overlap at 1:24).
+            for vk, vv in (c.get('voices') or {}).items():
+                if isinstance(vv, dict) and isinstance(vv.get('time'), list) and len(vv['time']) == 2:
+                    va, vb = vv['time']
+                    nva, nvb = self.mv(va, True), self.mv(vb, False)
+                    if [nva, nvb] != [va, vb]: vv['time'] = [nva, nvb]; self.touch(f2, 'voice variant windows')
             ks = c.get('gainKeys')
             if isinstance(ks, list):
                 for i, k in enumerate(ks):
