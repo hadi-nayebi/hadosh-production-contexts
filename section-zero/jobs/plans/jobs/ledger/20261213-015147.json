@@ -1,0 +1,135 @@
+[
+ {
+  "job_id": "LEARN-VERIFY-6078",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10835.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "LEARN-VERIFY-6078 verdict",
+  "enqueued_at": 1797144537.8307514
+ },
+ {
+  "job_id": "CTX-S-B105-109-END",
+  "author": "ravi",
+  "files": [
+   "context/B105.md",
+   "context/reports/CTX-S-B105-109-END.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B105.md": [
+    60425,
+    62328
+   ],
+   "CTX-S-B105-109-END.md": [
+    0,
+    1889
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B105 +4 S/DOC ending rows citing memory/2026-12-11.md:467-468, takeover from noema",
+  "enqueued_at": 1797144588.646044
+ },
+ {
+  "job_id": "LEARN-UNIT08-STANDARDS-V2",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-08/STANDARDS.md",
+   "jobs/ctx/10845.md"
+  ],
+  "lines_added": 154,
+  "lines_removed": 71,
+  "beat_bytes": {
+   "STANDARDS.md": [
+    9213,
+    13191
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "LEARN-UNIT08-STANDARDS-V2",
+  "enqueued_at": 1797144610.341925
+ },
+ {
+  "job_id": "SYNC-MERGE-0151",
+  "author": "ravi",
+  "files": [
+   "context/B078.md",
+   "jobs/ctx/0014.md",
+   "jobs/ctx/0015.md",
+   "jobs/ctx/0016.md",
+   "jobs/ctx/10383.md",
+   "jobs/ctx/10384.md",
+   "jobs/ctx/10385.md",
+   "jobs/ctx/10386.md",
+   "jobs/ctx/10387.md",
+   "jobs/ctx/10397.md",
+   "jobs/ctx/10527.md",
+   "jobs/ctx/10692.md",
+   "jobs/ctx/10710.md",
+   "jobs/ctx/2318.md",
+   "jobs/ctx/2398.md",
+   "jobs/ctx/2399.md",
+   "jobs/ctx/2401.md",
+   "jobs/ctx/2402.md",
+   "jobs/ctx/5602.md",
+   "jobs/ctx/6097.md",
+   "jobs/ctx/9856.md"
+  ],
+  "lines_added": 180,
+  "lines_removed": 39,
+  "beat_bytes": {
+   "B078.md": [
+    150510,
+    154415
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 21 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0151",
+  "author": "ravi",
+  "files": [
+   "context/consolidation_check.py",
+   "context/units/unit-02/review-v3-reviews.md",
+   "context/units/unit-05/review-v3-reviews.md",
+   "context/units/unit-07/STRENGTHS_WEAKNESSES.md",
+   "context/units/unit-07/build_pdf_u07.py",
+   "context/units/unit-07/make_consol_v1.py",
+   "context/units/unit-08/desc_check_0143.md"
+  ],
+  "lines_added": 356,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "review-v3-reviews.md": [
+    0,
+    477
+   ],
+   "STRENGTHS_WEAKNESSES.md": [
+    0,
+    2179
+   ],
+   "desc_check_0143.md": [
+    0,
+    4822
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

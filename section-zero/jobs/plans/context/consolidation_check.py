@@ -61,6 +61,18 @@ if _uj.exists():
         for _r in _rows:
             if _r not in _beats:
                 _beat_defects.append(f"{unit.name}: TRANSCRIPT_LOCKED beat {_r} not in {_uj.name} beats (container drift)")
+    # Draft-transcript container drift (CTXREV-0143): unit-08 container still
+    # listed old-map B071-B075.1 while TRANSCRIPT_v2 (concept sphere) rows
+    # B079.1-B082.6 share 0 beats with it; the locked-only check above never
+    # fired, so anchor work would pick the wrong beats. Newest TRANSCRIPT_vN
+    # table beats must overlap the container by >=half, else name both sets.
+    _drafts = sorted(unit.glob("TRANSCRIPT_v*.md"),
+                     key=lambda p: int(re.search(r"_v(\d+)", p.name).group(1)) if re.search(r"_v(\d+)", p.name) else -1)
+    if _drafts and _beats and not _locked.exists():
+        _drows = re.findall(r"^\|\s*(B\d{3}(?:\.\d+)?(?:s\d+)?)\s*\|", _drafts[-1].read_text(), re.M)
+        if _drows and len(set(_drows) & set(_beats)) * 2 < len(set(_drows)):
+            _beat_defects.append(f"{unit.name}: {_drafts[-1].name} beats {sorted(set(_drows))} barely overlap "
+                                 f"{_uj.name} beats {_beats} (stale container, re-anchor before desc/PDF)")
 _cfiles = list(unit.glob("consolidation*.json"))
 if not _cfiles:  # CTXREV-2143: unit-04/05 crashed FileNotFoundError; refuse cleanly, no score exists
     for _d in _beat_defects:
