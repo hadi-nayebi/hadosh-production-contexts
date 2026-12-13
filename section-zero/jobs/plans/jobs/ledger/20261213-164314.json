@@ -1,0 +1,94 @@
+[
+ {
+  "job_id": "AUDIO-U06-PAUSE",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-U06-PAUSE.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "AUDIO-U06-PAUSE.md": [
+    0,
+    1438
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 19233 ear-check B057-B065: ASR exact, pace in band, 3 loudness retakes enqueued 1797197489994-19233, pause proposals measured, no old-form timing edit",
+  "enqueued_at": 1797197632.2936668
+ },
+ {
+  "job_id": "AUDIO-U04-PAUSE",
+  "author": "ravi",
+  "files": [
+   "context/B040.md",
+   "jobs/ctx/19153.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B040.md": [
+    68855,
+    68855
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review: effective no",
+  "enqueued_at": 1797198098.2099884
+ },
+ {
+  "job_id": "AUDIO-U05-PAUSE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19193.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review: effective no",
+  "enqueued_at": 1797198129.394365
+ },
+ {
+  "job_id": "SYNC-MERGE-1643",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/22369.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1643",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/fresh_check_v4.md",
+   "context/units/unit-02/fresh_status.json",
+   "context/units/unit-03/run_visual_gate_v5.py",
+   "context/units/unit-05/v5work/render/p26.proj.json"
+  ],
+  "lines_added": 75,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "fresh_check_v4.md": [
+    0,
+    6138
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
