@@ -10037,7 +10037,54 @@
      493.206584,
      500.188897
     ],
-    "why": "LAYER-B065-1: computer void under B065 (context/B065.md:437 ASSETS row 'computer void background': intake Computer-void-start.png inpainted (render.py:17-19) = assets/computer/void.png, MISSING under B065, sat on skel-black-b061-065; B065.md:62 PICTURE composition = dark void, no axes/labels except 'house'; b061-065.style.md:12 background = dark void throughout, inherits b056-060 void). Same asset/box/grade as b061-b064-void (identical grade matrix). Node time = film - 2.133333 (root clock): B065 film 426.135936-433.118249 -> 424.002603-430.984916; abuts b064-void end 424.002603 and b066-void start 430.984916 (b066-071.json), so the void is continuous B061->B066."
+    "why": "LAYER-B065-1: computer void under B065 (context/B065.md:437 ASSETS row 'computer void background': intake Computer-void-start.png inpainted (render.py:17-19) = assets/computer/void.png, MISSING under B065, sat on skel-black-b061-065; B065.md:62 PICTURE composition = dark void, no axes/labels except 'house'; b061-065.style.md:12 background = dark void throughout, inherits b056-060 void). Same asset/box/grade as b061-b064-void (identical grade matrix). Node time = film - 2.133333 (root clock): B065 film 426.135936-433.118249 -> 424.002603-430.984916; abuts b064-void end 424.002603 and b066-void start 430.984916 (b066-071.json), so the void is continuous B061->B066. LAYER-B065-3 main0915 camera bake r-286/MANIFESTO-0900: 4.60s dolly 493.456584->498.056584 then hold to 500.188897, zoom 1->3.2 tip-fixed (421.3,208.5) x481.14/y333.3 centre-anchor, identical fan+void (b063 precedent); origin exits frame accepted.",
+    "tracks": {
+     "x": [
+      [
+       493.456584,
+       0
+      ],
+      [
+       498.056584,
+       481.14,
+       "smooth"
+      ],
+      [
+       500.188897,
+       481.14
+      ]
+     ],
+     "y": [
+      [
+       493.456584,
+       0
+      ],
+      [
+       498.056584,
+       333.3,
+       "smooth"
+      ],
+      [
+       500.188897,
+       333.3
+      ]
+     ],
+     "scale": [
+      [
+       493.456584,
+       1
+      ],
+      [
+       498.056584,
+       3.2,
+       "smooth"
+      ],
+      [
+       500.188897,
+       3.2
+      ]
+     ]
+    }
    },
    {
     "id": "b065-fan",
@@ -10052,7 +10099,7 @@
      493.206584,
      500.188897
     ],
-    "why": "LAYER-B065-2 (row 3266) main assets placed: house cluster = 13 shafts origin->house-tip offsets under the gold house/average arrow + house label + origin halo/dot + house-tip dot; boat bundle held opacity 0 (B065 inherits only origin+house+label, no boat picture in cut). 'As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.' Camera push is the separate camera layer. No new binary assets: JSON paths + existing computer-void/halo/labels.",
+    "why": "LAYER-B065-2 (row 3266) main assets placed: house cluster = 13 shafts origin->house-tip offsets under the gold house/average arrow + house label + origin halo/dot + house-tip dot; boat bundle held opacity 0 (B065 inherits only origin+house+label, no boat picture in cut). 'As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.' Camera push is the separate camera layer. No new binary assets: JSON paths + existing computer-void/halo/labels. LAYER-B065-3 main0915 camera bake r-286/MANIFESTO-0900: 4.60s dolly 493.456584->498.056584 then hold to 500.188897, zoom 1->3.2 tip-fixed (421.3,208.5) x481.14/y333.3 centre-anchor, identical fan+void (b063 precedent); origin exits frame accepted.",
     "data": {
      "pose_src": "clone of b064-fan geometry (purpose_return scene, cut 421.5) carried across seam; cluster shafts seeded offsets perpendicular to house mean",
      "assets_reused": [
@@ -10080,7 +10127,54 @@
        67.5,
        67.5
       ],
-      "why": "soft origin glow at the common origin = inherited dot/halo (B064.md GAPCLOSE-B064-1015 row 6785 PLAN decides: fade up after the house reveal, mid-S2, no label/pulse, no second tip glow); fades 0.55->1 from S2 onset \"It\" (film 422.063); code glow (purpose_return.py:116-117) radius 33 px at cut 424.0; reuses existing computer-origin-halo asset (b052, as b062-halo)."
+      "why": "soft origin glow at the common origin = inherited dot/halo (B064.md GAPCLOSE-B064-1015 row 6785 PLAN decides: fade up after the house reveal, mid-S2, no label/pulse, no second tip glow); fades 0.55->1 from S2 onset \"It\" (film 422.063); code glow (purpose_return.py:116-117) radius 33 px at cut 424.0; reuses existing computer-origin-halo asset (b052, as b062-halo). LAYER-B065-3 main0915: halo travels to house tip screen-fixed radius inverse-zoom 1->1/3.2 (r-286/MANIFESTO-0900).",
+      "tracks": {
+       "x": [
+        [
+         493.456584,
+         244.2
+        ],
+        [
+         498.056584,
+         387.55,
+         "smooth"
+        ],
+        [
+         500.188897,
+         387.55
+        ]
+       ],
+       "y": [
+        [
+         493.456584,
+         476.4
+        ],
+        [
+         498.056584,
+         174.75,
+         "smooth"
+        ],
+        [
+         500.188897,
+         174.75
+        ]
+       ],
+       "scale": [
+        [
+         493.456584,
+         1
+        ],
+        [
+         498.056584,
+         0.3125,
+         "smooth"
+        ],
+        [
+         500.188897,
+         0.3125
+        ]
+       ]
+      }
      },
      {
       "id": "b065-bundle",
@@ -11491,20 +11585,7 @@
           }
          ]
         },
-        "tracks": {
-         "opacity": [
-          [
-           494.423981,
-           0
-          ],
-          [
-           494.673981,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "LAYER-B065-2 cluster shaft 1/13: origin->house-tip offset -36px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+        "why": "LAYER-B065-2 cluster shaft 1/13: origin->house-tip offset -36px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger. LAYER-B065-3 main0915: opacity stagger REMOVED, preloaded coincident full opacity, resolve by camera geometry never pop-in (B065.md:116, r-286)."
        },
        {
         "id": "b065-cluster-shaft02",
@@ -11532,20 +11613,7 @@
           }
          ]
         },
-        "tracks": {
-         "opacity": [
-          [
-           494.743981,
-           0
-          ],
-          [
-           494.993981,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "LAYER-B065-2 cluster shaft 2/13: origin->house-tip offset -30px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+        "why": "LAYER-B065-2 cluster shaft 2/13: origin->house-tip offset -30px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger. LAYER-B065-3 main0915: opacity stagger REMOVED, preloaded coincident full opacity, resolve by camera geometry never pop-in (B065.md:116, r-286)."
        },
        {
         "id": "b065-cluster-shaft03",
@@ -11573,20 +11641,7 @@
           }
          ]
         },
-        "tracks": {
-         "opacity": [
-          [
-           495.063981,
-           0
-          ],
-          [
-           495.313981,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "LAYER-B065-2 cluster shaft 3/13: origin->house-tip offset -24px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+        "why": "LAYER-B065-2 cluster shaft 3/13: origin->house-tip offset -24px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger. LAYER-B065-3 main0915: opacity stagger REMOVED, preloaded coincident full opacity, resolve by camera geometry never pop-in (B065.md:116, r-286)."
        },
        {
         "id": "b065-cluster-shaft04",
@@ -11614,20 +11669,7 @@
           }
          ]
         },
-        "tracks": {
-         "opacity": [
-          [
-           495.383981,
-           0
-          ],
-          [
-           495.633981,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "LAYER-B065-2 cluster shaft 4/13: origin->house-tip offset -18px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+        "why": "LAYER-B065-2 cluster shaft 4/13: origin->house-tip offset -18px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger. LAYER-B065-3 main0915: opacity stagger REMOVED, preloaded coincident full opacity, resolve by camera geometry never pop-in (B065.md:116, r-286)."
        },
        {
         "id": "b065-cluster-shaft05",
@@ -11655,20 +11697,7 @@
           }
          ]
         },
-        "tracks": {
-         "opacity": [
-          [
-           495.703981,
-           0
-          ],
-          [
-           495.953981,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "LAYER-B065-2 cluster shaft 5/13: origin->house-tip offset -12px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+        "why": "LAYER-B065-2 cluster shaft 5/13: origin->house-tip offset -12px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger. LAYER-B065-3 main0915: opacity stagger REMOVED, preloaded coincident full opacity, resolve by camera geometry never pop-in (B065.md:116, r-286)."
        },
        {
         "id": "b065-cluster-shaft06",
@@ -11696,20 +11725,7 @@
           }
          ]
         },
-        "tracks": {
-         "opacity": [
-          [
-           496.023981,
-           0
-          ],
-          [
-           496.273981,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "LAYER-B065-2 cluster shaft 6/13: origin->house-tip offset -6px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+        "why": "LAYER-B065-2 cluster shaft 6/13: origin->house-tip offset -6px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger. LAYER-B065-3 main0915: opacity stagger REMOVED, preloaded coincident full opacity, resolve by camera geometry never pop-in (B065.md:116, r-286)."
        },
        {
         "id": "b065-cluster-shaft07",
@@ -11737,20 +11753,7 @@
           }
          ]
         },
-        "tracks": {
-         "opacity": [
-          [
-           496.343981,
-           0
-          ],
-          [
-           496.593981,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "LAYER-B065-2 cluster shaft 7/13: origin->house-tip offset +0px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+        "why": "LAYER-B065-2 cluster shaft 7/13: origin->house-tip offset +0px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger. LAYER-B065-3 main0915: opacity stagger REMOVED, preloaded coincident full opacity, resolve by camera geometry never pop-in (B065.md:116, r-286)."
        },
        {
         "id": "b065-cluster-shaft08",
@@ -11778,20 +11781,7 @@
           }
          ]
         },
-        "tracks": {
-         "opacity": [
-          [
-           496.663981,
-           0
-          ],
-          [
-           496.913981,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "LAYER-B065-2 cluster shaft 8/13: origin->house-tip offset +6px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+        "why": "LAYER-B065-2 cluster shaft 8/13: origin->house-tip offset +6px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger. LAYER-B065-3 main0915: opacity stagger REMOVED, preloaded coincident full opacity, resolve by camera geometry never pop-in (B065.md:116, r-286)."
        },
        {
         "id": "b065-cluster-shaft09",
@@ -11819,20 +11809,7 @@
           }
          ]
         },
-        "tracks": {
-         "opacity": [
-          [
-           496.983981,
-           0
-          ],
-          [
-           497.233981,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "LAYER-B065-2 cluster shaft 9/13: origin->house-tip offset +12px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+        "why": "LAYER-B065-2 cluster shaft 9/13: origin->house-tip offset +12px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger. LAYER-B065-3 main0915: opacity stagger REMOVED, preloaded coincident full opacity, resolve by camera geometry never pop-in (B065.md:116, r-286)."
        },
        {
         "id": "b065-cluster-shaft10",
@@ -11860,20 +11837,7 @@
           }
          ]
         },
-        "tracks": {
-         "opacity": [
-          [
-           497.303981,
-           0
-          ],
-          [
-           497.553981,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "LAYER-B065-2 cluster shaft 10/13: origin->house-tip offset +18px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+        "why": "LAYER-B065-2 cluster shaft 10/13: origin->house-tip offset +18px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger. LAYER-B065-3 main0915: opacity stagger REMOVED, preloaded coincident full opacity, resolve by camera geometry never pop-in (B065.md:116, r-286)."
        },
        {
         "id": "b065-cluster-shaft11",
@@ -11901,20 +11865,7 @@
           }
          ]
         },
-        "tracks": {
-         "opacity": [
-          [
-           497.623981,
-           0
-          ],
-          [
-           497.873981,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "LAYER-B065-2 cluster shaft 11/13: origin->house-tip offset +24px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+        "why": "LAYER-B065-2 cluster shaft 11/13: origin->house-tip offset +24px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger. LAYER-B065-3 main0915: opacity stagger REMOVED, preloaded coincident full opacity, resolve by camera geometry never pop-in (B065.md:116, r-286)."
        },
        {
         "id": "b065-cluster-shaft12",
@@ -11942,20 +11893,7 @@
           }
          ]
         },
-        "tracks": {
-         "opacity": [
-          [
-           497.943981,
-           0
-          ],
-          [
-           498.193981,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "LAYER-B065-2 cluster shaft 12/13: origin->house-tip offset +30px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+        "why": "LAYER-B065-2 cluster shaft 12/13: origin->house-tip offset +30px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger. LAYER-B065-3 main0915: opacity stagger REMOVED, preloaded coincident full opacity, resolve by camera geometry never pop-in (B065.md:116, r-286)."
        },
        {
         "id": "b065-cluster-shaft13",
@@ -11983,20 +11921,7 @@
           }
          ]
         },
-        "tracks": {
-         "opacity": [
-          [
-           498.263981,
-           0
-          ],
-          [
-           498.513981,
-           1,
-           "smooth"
-          ]
-         ]
-        },
-        "why": "LAYER-B065-2 cluster shaft 13/13: origin->house-tip offset +36px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger."
+        "why": "LAYER-B065-2 cluster shaft 13/13: origin->house-tip offset +36px perpendicular to house mean (seeded 13th home included, Hadi 13-arrow rule; cut ~12 not copied), colour RGB(216,185,134) width 4.0 code x2.27 (purpose_return.py:186-190 via plans/context/B065.md code.cluster-shafts); starts coincident with house arrow, resolves out of it, never pops in. Reveal timing reuses the replaced cluster-dot stagger. LAYER-B065-3 main0915: opacity stagger REMOVED, preloaded coincident full opacity, resolve by camera geometry never pop-in (B065.md:116, r-286)."
        }
       ],
       "why": "LAYER-B065-2 (row 3266) main assets: 13 house cluster shafts origin->tips spread around the house tip, drawn UNDER the gold house/average arrow (mean drawn after shafts, purpose_return.py:191-193); replaces 13 white dots placed at boat-ray tips, which read as a boat cluster. Camera dolly that foreshortens the average is the separate camera layer."
@@ -12130,7 +12055,54 @@
          177,
          95
         ],
-        "why": "\"house\" label, existing void label asset label-void-house (b072-075a, same recipe as boatness/houseboat); enters with the reveal, complete 0.32 s before spoken \"house\" (film 421.283), not 1.6-2.1 s early as the cut (GAPCLOSE-0843-A). The one new word of B064 (DENSITY <=3-4 new things)."
+        "why": "\"house\" label, existing void label asset label-void-house (b072-075a, same recipe as boatness/houseboat); enters with the reveal, complete 0.32 s before spoken \"house\" (film 421.283), not 1.6-2.1 s early as the cut (GAPCLOSE-0843-A). The one new word of B064 (DENSITY <=3-4 new things). LAYER-B065-3 main0915: label counter-tracks mean tip screen-fixed, inverse-zoom 1->1/3.2 (r-286), never a single shaft.",
+        "tracks": {
+         "x": [
+          [
+           493.456584,
+           179.5
+          ],
+          [
+           498.056584,
+           284.89,
+           "smooth"
+          ],
+          [
+           500.188897,
+           284.89
+          ]
+         ],
+         "y": [
+          [
+           493.456584,
+           52.5
+          ],
+          [
+           498.056584,
+           127.09,
+           "smooth"
+          ],
+          [
+           500.188897,
+           127.09
+          ]
+         ],
+         "scale": [
+          [
+           493.456584,
+           1
+          ],
+          [
+           498.056584,
+           0.3125,
+           "smooth"
+          ],
+          [
+           500.188897,
+           0.3125
+          ]
+         ]
+        }
        }
       ],
       "why": "house reveal film 420.713-420.963: the copy closes into the solid house-colour arrow and the \"house\" label enters at its tip, completing 0.32 s before spoken HOUSE 421.283 (B064.md ASSETS house arrow row; GAPCLOSE-B064-0740 row 6452 asset list; GAPCLOSE-0843-A timing). Single unsplit arrow to the end; the cut-early strand split is deferred to B065 \"draw closer\" (GAPCLOSE-B064-0940 row 6754)."
@@ -12194,7 +12166,54 @@
       },
       "why": "common origin dot (purpose_return.py:124 r 3.6 ink (171,189,177) BGR, drawn r 4.7 as b062-origin); on top, handed on to B065 (B064.md:181)."
      }
-    ]
+    ],
+    "tracks": {
+     "x": [
+      [
+       493.456584,
+       0
+      ],
+      [
+       498.056584,
+       481.14,
+       "smooth"
+      ],
+      [
+       500.188897,
+       481.14
+      ]
+     ],
+     "y": [
+      [
+       493.456584,
+       0
+      ],
+      [
+       498.056584,
+       333.3,
+       "smooth"
+      ],
+      [
+       500.188897,
+       333.3
+      ]
+     ],
+     "scale": [
+      [
+       493.456584,
+       1
+      ],
+      [
+       498.056584,
+       3.2,
+       "smooth"
+      ],
+      [
+       500.188897,
+       3.2
+      ]
+     ]
+    }
    },
    {
     "id": "skel-cap-b061",

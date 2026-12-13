@@ -208,6 +208,80 @@
      551.365034,
      557.955034
     ],
+    "tracks": {
+     "x": [
+      [
+       551.365034,
+       0
+      ],
+      [
+       557.955034,
+       0
+      ]
+     ],
+     "y": [
+      [
+       551.365034,
+       0
+      ],
+      [
+       557.955034,
+       0
+      ]
+     ],
+     "scale": [
+      [
+       551.365034,
+       1
+      ],
+      [
+       557.955034,
+       1
+      ]
+     ]
+    },
+    "data": {
+     "camera": {
+      "job": "LAYER-B077-3-R",
+      "row": 6064,
+      "redo_of": "LAYER-B077-3 row 3333 review-failed json_writes=0 beat-bullets only; reapplied on current retimed base (B077 film 559.098367-565.688367, node clock -7.733333)",
+      "move": "0 camera moves: inherited frozen pose held across the whole B077 node window, x/y/scale keyed constant at both ends (no pan, tilt, dolly or zoom); the cut slow zoom-out 497.5-500.5 is drift/defect and is not copied",
+      "keys": {
+       "x": [
+        [
+         551.365034,
+         0
+        ],
+        [
+         557.955034,
+         0
+        ]
+       ],
+       "y": [
+        [
+         551.365034,
+         0
+        ],
+        [
+         557.955034,
+         0
+        ]
+       ],
+       "scale": [
+        [
+         551.365034,
+         1
+        ],
+        [
+         557.955034,
+         1
+        ]
+       ]
+      },
+      "derivation": "GAPCLOSE-B077-0800 decided plan (plans/context/B077.md camera.conflict_and_absent_keys closure): 0 camera moves, inherited frozen pose, cut zoom-out treated as drift/defect, revertible to keying the cut zoom if CUT-FLOOR is ruled to require it. Keys sit on the b077-void node window so a later fragment retime shifts them with the node. Identity by construction: constant x=0,y=0,scale=1.",
+      "src": "plans/context/B077.md:326-331 (camera rows + GAPCLOSE-B077-0800 closure)"
+     }
+    },
     "why": "LAYER-B077-1-R: shared computer void under B077, kept not re-established (context/B077.md space.decision/space.continuity/space.camera rows, row 3331: keep shared b076-080 void, frozen pose, 0 camera moves B076-B078, cut zoom-out is drift/defect; b076-080.style.md void background + camera rows). No void node existed in this fragment (only skel-black + caption cards), so added following b060-void/b061-void precedent: asset computer-void (registered b046-050.json), full-frame box, same grade matrix (inverse of root grade hold), after skel-black and before caption cards. time = beat B077 film [492.027719, 498.617719] - 2.133333 (node clock). No new motion, no camera move; cabin/manor, arrows and labels are later LAYER jobs."
    },
    {
