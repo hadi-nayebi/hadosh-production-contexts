@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "UNIT7-LOCK",
+  "author": "ravi",
+  "files": [
+   "context/B066.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B066.md": [
+    104401,
+    104885
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797146295.4237154
+ },
+ {
+  "job_id": "CTX-H-B019",
+  "author": "ravi",
+  "files": [
+   "context/B019.md",
+   "context/reports/CTX-H-B019.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B019.md": [
+    33518,
+    35978
+   ],
+   "CTX-H-B019.md": [
+    0,
+    835
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B019 HADI verbatim stamp+locked by-one-property, checked-absence, neighbours, 1 OPEN gap",
+  "enqueued_at": 1797146306.113576
+ },
+ {
+  "job_id": "SYNC-MERGE-0221",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0017.md",
+   "jobs/ctx/0018.md",
+   "jobs/ctx/0019.md",
+   "jobs/ctx/0020.md",
+   "jobs/ctx/0144.md",
+   "jobs/ctx/0159.md",
+   "jobs/ctx/0249.md",
+   "jobs/ctx/7184.md"
+  ],
+  "lines_added": 112,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0221",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-02/collage_u02.py",
+   "context/units/unit-02/felt_v3.py",
+   "context/units/unit-07/newvis_u07.py"
+  ],
+  "lines_added": 90,
+  "lines_removed": 83,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

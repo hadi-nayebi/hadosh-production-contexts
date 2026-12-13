@@ -14,7 +14,7 @@ TRAY = (285, 70, 1110, 665)          # felt interior of the fixed tray camera (r
 TRAYS = {'p01': (395, 305, 1035, 640)}   # P1 = wide room view, tray smaller (fresh_recheck_v3: P1 tray specks)
 BAND = {'p03': [], 'p05': [(730, 385, 810, 445)], 'p10': [(600, 495, 625, 515)], 'p12': [], 'p13': [(528, 418, 558, 444)], 'p14': []}
 SHADOW = {'p22'}   # fresh_check_v3: P23 hatched shadow ovals + ghost galleon outline
-LABEL = {'p05': [(900, 345, 1075, 405)], 'p13': [(888, 334, 1082, 404)], 'p12': [(893, 228, 1082, 330)]}   # re-inked labels
+LABEL = {'p05': [(900, 345, 1075, 405)], 'p13': [(888, 334, 1082, 404)], 'p12': [(893, 228, 1082, 330)], 'p22': [(905, 360, 1035, 398)]}   # re-inked labels
 PATCH = {'p03': [(944, 462, 1022, 560)],   # fresh_check_v3 minor: the 8 is still fading in on the frame
          'p05': [(582, 262, 738, 338), (770, 405, 830, 470), (752, 450, 800, 474)],   # fresh_check_v3: yacht portholes (frame), ghost disc by the 4 marker
          'p13': [(972, 424, 997, 460)],   # black diamond dots on the lines under the ruler
@@ -24,6 +24,8 @@ def soft(fr):
 for nm in sys.argv[3:]:
     gt = 'groundtruth/v2' if nm.endswith('a') and os.path.exists(os.path.join(H, 'groundtruth/v2', nm + '.jpg')) else 'groundtruth/v1'   # MAP: p20a/p21a frames live in v2
     fr = Image.open(os.path.join(H, gt, nm + '.jpg')).convert('RGB').resize((W, HH))
+    if nm == 'p01':   # recheck4: wide room view = cel-softened frame whole (v2 wood strokes drew lines off the tray, yellow book pages)
+        soft(fr).save(os.path.join(out, nm + '.jpg'), quality=93); print('p01: cel-softened frame'); continue
     pa = Image.open(os.path.join(src, nm + '.jpg')).convert('RGB').resize((W, HH))
     # object mask: frame pixels that differ from the local felt colour (grain removed by a small blur first);
     # felt grain itself is not detail, so every felt pixel away from an object is restored from the frame

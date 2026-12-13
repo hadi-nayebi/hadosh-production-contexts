@@ -212,6 +212,11 @@ def purpose_steps(pc, labels=True, copies=False):
         LP = {'patrol': (b[0] + 4, b[1] - 22), 'sport': (b[0] - 52, b[1] + 6), 'transport': (b[0] + 70, b[1] + 8)}
         if labels: pc.text(LP[k], k, 26, col=PCOL[k])
     return S
+def p12():   # B073 s1-2 the boat map in view (no re-zoom); the houseboat's existing small step brightens, pointing toward house
+    pc = Pic(b064(), 12); a, b = (936, 452), (963, 393)
+    pc.glow(a, 14, (255, 240, 220), 150); pc.dashed(a, b, (255, 246, 230), 3.2); pc.arrow((a[0] + (b[0] - a[0]) * .7, a[1] + (b[1] - a[1]) * .7), b, (255, 246, 230), 3.2, head=12, rim=False)
+    pc.glow(b, 16, HCOL, 150)
+    return pc.finish()
 def p13():   # B073 s3 cutter's step toward patrol, the others toward sport and transport (no re-zoom into boat space)
     pc = Pic(b064(), 13); purpose_steps(pc); return pc.finish()
 def p14():   # B075.1 inside the boat category, the small steps sort boats into kinds
@@ -268,7 +273,7 @@ def p17(): return concept(17, moved=('wood', 'stone'), fams=('nature',))
 def p18(): return concept(18, moved=('wood', 'stone', 'boat', 'house', 'brick', 'size', 'age', 'speed', 'home'), fams=('nature', 'things people make', 'how we describe'))
 def p19(): return concept(19, moved=ALL, fams=tuple(f[0] for f in FAM))
 def p20(): return concept(20, moved=ALL, ghosts=True)
-MAKE = {3: p03, 4: p04, 5: p05, 7: p07, 8: p08, 9: p09, 10: p10, 11: p11, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20}
+MAKE = {12: p12, 3: p03, 4: p04, 5: p05, 7: p07, 8: p08, 9: p09, 10: p10, 11: p11, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20}
 if __name__ == '__main__':
     import sys
     only = {int(x) for x in sys.argv[1:]}
@@ -278,7 +283,7 @@ if __name__ == '__main__':
     rb_p = os.path.join(H, 'restore_boxes_v1.json'); rb = json.load(open(rb_p)) if os.path.exists(rb_p) else {}
     B064L = [[858.5, 557.5, 253, 95], [954.0, 167.5, 292, 95], [179.5, 52.5, 177, 95]]   # house/houseboat/boatness label boxes of our B064 frame (unit-06 restore_boxes_v1.json)
     for k, v in NEWBOX.items(): rb[k] = v
-    for k in ('9', '11', '13', '14', '15'):
+    for k in ('9', '11', '12', '13', '14', '15'):
         if not only or int(k) in only: rb[k] = rb.get(k, []) + [b for b in B064L if b not in rb.get(k, [])]
     json.dump(rb, open(rb_p, 'w'), indent=0)
     json.dump(sorted(MAKE), open(os.path.join(H, 'newvis_panels_v1.json'), 'w'))

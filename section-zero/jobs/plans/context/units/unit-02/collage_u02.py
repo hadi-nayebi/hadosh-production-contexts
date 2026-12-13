@@ -70,7 +70,7 @@ def place_scaled(im, balloons, keep, band, sc, Lt):
 def short_tag(im, n, fnt, keep, p, avoid):
     """compact full strip (number, beat, spoken a-b, frame) at smaller sizes when the Unit 1 strip finds no clear corner"""
     d = ImageDraw.Draw(im); iw, ih = im.size
-    t = f"P{n} · {p['beat']} · {p['t0']:.2f}–{p['t1']:.2f} s · fr {p['frame_t']:.1f} s"
+    t = f"P{n} · {p['beat']} · spoken {p['t0']:.2f}–{p['t1']:.2f} s · frame {p['frame_t']:.2f} s"   # same wording as every other strip (recheck4)
     ks = [k for k in keep if not (k[0] <= 0 and k[2] >= 1)] + list(avoid)
     for sz in (24, 21, 18, 16):
         f = fnt(sz, True); tw = d.textlength(t, font=f); bh = sz + 12
@@ -79,8 +79,8 @@ def short_tag(im, n, fnt, keep, p, avoid):
             if not any(not (fb[2] <= k[0] or k[2] <= fb[0] or fb[3] <= k[1] or k[3] <= fb[1]) for k in ks):
                 d.rounded_rectangle([x, y, x + tw + 24, y + bh], 8, fill=(255, 255, 255), outline=(25, 25, 25), width=3)
                 d.text((x + 12, y + 5), t, font=f, fill=(25, 25, 25)); return True
-    l1, l2 = f"P{n} · {p['beat']}", f"{p['t0']:.2f}–{p['t1']:.2f} s · fr {p['frame_t']:.1f} s"   # two-line strip
-    for sz in (22, 19, 16):
+    l1, l2 = f"P{n} · {p['beat']}", f"spoken {p['t0']:.2f}–{p['t1']:.2f} s · frame {p['frame_t']:.2f} s"   # two-line strip
+    for sz in (24, 22, 19):
         f = fnt(sz, True); tw = max(d.textlength(l1, font=f), d.textlength(l2, font=f)); bh = 2 * sz + 20
         for (x, y) in [(10, ih - bh - 10), (iw - tw - 34, ih - bh - 10), (10, 10), (iw - tw - 34, 10)]:
             fb = (x / iw, y / ih, (x + tw + 24) / iw, (y + bh) / ih)
