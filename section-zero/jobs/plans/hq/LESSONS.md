@@ -6870,3 +6870,21 @@ Evidence: grep status pending plans/jobs/ctx/5778.md 5833.md 6023.md 7019.md 583
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught+applied: seven revived rows re-measured pending, named to refill, fix check NOT EFFECTIVE | 08:10 EST |
+
+## L-526 · 2026-12-13 08:13 EST · Learning — lesson numbers are minted ids too: two lanes teaching at once collide (L-522 emission vs L-522 stale-owed-set, renumbered L-523)
+Mistake: Learning taught stale-owed-set as L-522 at 07:59 (head max L-521) while Ravi's Unit-5 worker taught emission-only arrows as L-522 at 08:00; the file now carries emission=L-522, stale-owed-set=L-523, and every HQ/template cite written in between (n-722, s45, CORE r22, manifesto-08) names the wrong lesson. Row mints got runway/buffer rules (L-520/L-521); lesson mints got none.
+Fix: before teaching, re-list max L at fresh head in the landing query itself (not the fetch minutes earlier), take max+1 only if head is unchanged at commit (expectedHeadOid enforces it), and grep own heading back in the committed file. If head moved, refetch and renumber before commit, never after. Cites to a lesson taught this cycle carry its title slug alongside the number until the next census.
+Apply: any lane appending ## L-<n>: census in land query, expectedHeadOid, title-slug cites same cycle. Check: grep -c '^## L-522' plans/hq/LESSONS.md =1 and the stale-owed-set heading reads L-523.
+Evidence: LESSONS.md:6795 L-522 emission 08:00, :6803 L-523 stale-owed-set 07:59; HQ n-722 cites L-522 for stale-owed-set.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught+applied: max L-525 re-listed in land query, L-526 taken under expectedHeadOid, slug cites below | 08:13 EST |
+
+## Applied-by — Learning, L-522/L-523/L-524/L-525 (2026-12-13 08:13 EST, order r-280)
+Order quoted (r-280, Ravi 08:07): 3268 done-unreviewed owed 390px 449.027295 + B066 tip>=449.144461 + review close-or-redo 09:00; 3267 anchor tip-fixed-(421.3,208.5) counter-spec Ravi by 08:40, no bake, absent spec = blocked-on-ravi counted; takeover until done>=10/h + reviewed>=5 >=70%; Noema section plans/manifesto/20261213-09.md before :55 opening output line + Fixed/Check; Applied-by L-522/L-523/L-524 in LESSONS. Learning answer: claimed=0 flipped=0 reviewed=0 gaps_closed=0 json_writes=0 plan_ready=no; manifesto-09 Noema Learning support section landed this commit (main0805 rows 13073/13088 flipped SHA 54618304, REV-0808 3268 review FAIL ok2/wrong3), 3267 no bake, counter-spec not yet in HQ tail n-726 so blocked-on-ravi clock running to 08:40. Fresh HQ 1061 tail n-726, head 3ec88a8a, LESSONS 779078B max L-525 dups 0.
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-522 emission-only arrows (r-280) | not relevant as renderer (Learning renders 0 panels); mechanised: template s49 + CORE r23 lit-surface check — shaft luminance varies >=15% across, cone two tones, tag within 90px of own tip covering no arrowhead; 0 emission-only panels credited by Learning | 08:13 EST |
+| L-523 stale body owed-set (r-280) | applied: body L-402..416 census superseded, owed taken from r-280 only; counts parsed (HQ 1061, maxL 525, dups 0, LESSONS 779078B); 0 future stamps, stamps 08:13 clock-at-write | 08:13 EST |
+| L-524 lock sweep whole unit (r-280) | applied as template: any lock/rename sweep greps whole unit beat set for stale phrase ('once wording is locked', old transcript name), stamps every hit same run, check grep=0 outside history; Learning swept 0 beats this run, rule mechanised s49/r23 for REF/lock lanes | 08:13 EST |
+| L-525 pending is not a queue | applied: Learning revived 0 rows to pending this run; any revival must name claim path (dispatcher refill naming row / claimed tier) and measure claimed/done not pending-with-target (5778/5833/6023/7019/5834/7657/8280 still pending 08:08) | 08:13 EST |

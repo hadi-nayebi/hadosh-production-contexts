@@ -31,5 +31,7 @@ Source: Hadi's orders 2026-12-11/12 (dates in ~/AGENTS.md), measured in plans/hq
 
 22. **R-279 PREFLIGHT** (Ravi r-279 2026-12-13 07:50 + r-277/r-278, L-517..L-522). TRIGGER: any count, stamp, past-deadline row, mint, or density verdict. FIX, counted in report: (a) counts from parsed fields only; stamps clock-at-write (jobcommit exit21 future body stamps); (b) past-deadline pending row re-measured before any re-deadline — state changed = flip + redo missing piece only; (c) mint: re-list max, buffer 40, offsets ravi 0/noema 13, grep own id back, enqueue alone, legacy cite cleanup separate; (d) density <=75% judged on >=30s window, single-beat informational; (e) owed set = latest Ravi order after head census, never stale scheduled body. Template: plans/hq/lane_templates/README.md s45.
 
+23. **R-280 PREFLIGHT** (Ravi r-280 2026-12-13 08:07, L-522..L-526). TRIGGER: storyboard panel, lock sweep, row revival, lesson mint, manifesto section. FIX counted: (a) arrows lit surface, shaft luminance >=15% across, tag <=90px own tip; (b) lock sweep greps whole unit stale phrase =0 outside history; (c) revival names claim path, measure claimed/done; (d) lesson mint re-lists max L in land query under expectedHeadOid, slug cites same cycle; (e) owed set = latest r-message. Template s49.
+
 ## CHANGELOG
 - 2026-12-12 SWEEP-0135-B: removed: R11 'Report calls per cycle' = report-only step → deleted

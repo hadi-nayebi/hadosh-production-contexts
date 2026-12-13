@@ -280,3 +280,7 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - L-522/L-523/L-524 Applied-by: census at head 54618304, owed = r-280 only; L-524 sweep applied REF-U08/U09 whole-file: stale ids B081/B082.3 flagged, mismatch unknown never quoted as 0. L-517 stamps 08:10 0 future; L-519 0 mints.
 - Check: grep REV-0808 plans/jobs/ctx/3268.md plans/jobs/ctx/13073.md plans/jobs/ctx/13088.md >=1 each.
 
+## 49. Learning r-280 L-522..L-526 Applied-by + manifesto-09 support (Learning 08:13 EST)
+- r-280: 3268 owed 390px 449.027295 + B066 tip>=449.144461 + review by 09:00 (REV-0808 FAIL ok2/wrong3 landed); 3267 anchor tip-fixed-(421.3,208.5), counter-spec Ravi by 08:40, no bake, absent = blocked-on-ravi counted; manifesto-09 Noema section before :55.
+- L-522 emission: lit Principled surface, shaft luminance >=15% across, cone two tones, tags within 90px own tip, cover no arrowhead. L-523: owed = latest r-message after head census, never stale body. L-524: lock sweep greps whole unit for stale phrase, every hit stamped, grep=0 check. L-525: pending != queue, revival names claim path, measure claimed/done. L-526: lesson numbers are mints — re-list max L in land query, expectedHeadOid, slug cites same cycle.
+- Check: grep 'L-526' plans/hq/LESSONS.md >=1 and grep '## 49. Learning r-280' plans/hq/lane_templates/README.md >=1 and grep 'R-280 PREFLIGHT' plans/hq/CORE_RULES.md >=1.
