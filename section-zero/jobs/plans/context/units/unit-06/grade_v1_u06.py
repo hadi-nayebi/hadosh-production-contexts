@@ -62,9 +62,15 @@ def gen(n, src):
         far = (np.asarray(far, float) / 255)[..., None]
         o = o * far + soft(fr) * (1 - far)
     o = restore(o, fr, n)
+    fa = np.asarray(fr, float)
+    for x0, y0, x1, y1 in PATCH.get(n, []): o[y0:y1, x0:x1] = fa[y0:y1, x0:x1]
     Image.fromarray(o.astype('uint8')).save(os.path.join(OUT, f'p{n:02d}.jpg'), quality=93)
-    return f'p{n:02d} GEN' + (' STRICT' if n in STRICT else '') + f' src={os.path.basename(fs[-1])[:46]} align s={s:.2f} dx={dx} dy={dy} scale={sc} restored {len(RB.get(str(n), []))} boxes'
-STRICT = {1, 4, 9, 10, 11, 12, 13}   # fresh_check_v1.md OFF/MISSING panels (thin-structure restore)
+    return f'p{n:02d} GEN' + (' PATCH' if n in PATCH else '') + (' STRICT' if n in STRICT else '') + f' src={os.path.basename(fs[-1])[:46]} align s={s:.2f} dx={dx} dy={dy} scale={sc} restored {len(RB.get(str(n), []))} boxes'
+STRICT = {1, 4, 9, 10, 11, 12, 13}
+# recheck v1b (fresh_check_v1.md): residual generator ghosts -> these rects copied back pixel-exact from the panel's own frame (x0,y0,x1,y1)
+PATCH = {1: [(546, 500, 606, 536)], 4: [(630, 505, 674, 556), (608, 196, 656, 252), (556, 488, 604, 532)],
+         12: [(655, 262, 745, 335), (770, 172, 836, 215), (835, 122, 881, 161)], 13: [(840, 138, 950, 184), (1185, 182, 1208, 235)],
+         19: [(262, 494, 297, 528)]}   # fresh_check_v1.md OFF/MISSING panels (thin-structure restore)
 PLAN = json.load(open(os.path.join(H, 'panel_plan_v1.json')))   # panel -> 'code' | '<src id>'
 ONLY = {int(x) for x in sys.argv[1:]}; LOG = []
 for k, how in PLAN.items():

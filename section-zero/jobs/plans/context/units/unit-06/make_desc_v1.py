@@ -100,7 +100,7 @@ for b, v in beats.items():
     v['win'] = [v['t0'], v['t1']] if v['t0'] is not None else None
 D = {'unit': 'unit-06', 'version': 'v1', 'panels': P, 'beats': beats}
 # fresh_check_v1 fixes (balloons): extra keep-outs per panel, film px / 1280x720
-XK = {6: [(0.26, 0.08, 0.39, 0.22), (0.59, 0.08, 0.74, 0.22)],          # the four '?' chips (P06 balloon clipped chip 4)
+XK = {6: [(0.26, 0.08, 0.39, 0.22), (0.59, 0.08, 0.74, 0.22), (0.64, 0.44, 0.84, 0.60)],   # + size label and yellow tip (recheck v1b)          # the four '?' chips (P06 balloon clipped chip 4)
       9: [(0.30, 0.08, 0.73, 0.72), (0.16, 0.52, 0.30, 0.60), (0.76, 0.50, 0.84, 0.58)],  # fan incl. yellow tip + time on board / carrying ends
       18: [(0.03, 0.02, 0.37, 0.75)], 19: [(0.03, 0.02, 0.37, 0.75)]}   # house arrow runs to x 0.33 (P19 balloon hit its head)
 for p in D['panels']: p['keepout'] = p['keepout'] + [list(b) for b in XK.get(p['panel'], [])]

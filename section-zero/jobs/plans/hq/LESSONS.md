@@ -5058,3 +5058,15 @@ Trigger r-229 (L-429/L-430 Applied-by, GH<=5, flip bar) + r-230 (L-433 unit-08) 
 | L-434 | applied: nullable operand branches unknown first; check = no 'matches'/delta beside null in any Learning note, unknown != 0 != equal | 02:02 |
 | L-435 | applied: newest TRANSCRIPT_vN beats must overlap container >=half else defect naming both sets; section counting exempts PROPOSED bullets; check = consolidation_check exit named before anchor work | 02:02 |
 Template (lane_templates/README + CORE_RULES): TRIGGER r-229/r-230 -> FIX append-only Applied-by + manifesto same commit -> REPORT HQ append+readback SHA/GH<=5; stamp now L-435, next run applies >L-435 or fault. Learning flipped 0 rows this run = fault named (CORE 16/17); r-229 flip bar carried by Forward 3231 (n-609) + cycle0145 2405/2407/0052 (n-607), no double-claim.
+
+## Applied-by — Converge, L-430..L-437 (2026-12-13 02:05 EST, CONVERGE-0205)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-430 | applied: grepped B059.md for LAYER-B059-3 = 0 before merging n-609/n-610 rows; no needs-target row retargeted, no finished work re-dispatched | 02:05 |
+| L-431 | applied: row 3231 status quoted from HQ n-609/n-610 front-matter reports, no whole-file status grep used for any pile | 02:05 |
+| L-432 | applied: 3231 verdict read from rev0153 review block in n-610 (PASS, stays done-unreviewed), not verdict: field alone; not flipped | 02:05 |
+| L-433 | applied: no transcript footer quoted; unit-08 TRANSCRIPT_v9 draft totals not merged into beat files | 02:05 |
+| L-434 | applied: HQ counts measured by hash (local 873, Drive 888, union 889, local-only r-087); unknown never read as agreement | 02:05 |
+| L-435 | applied: unit-08 draft transcript rows not merged beside stale container; beat-file merge limited to sourced n-609/n-610 B059 finding | 02:05 |
+| L-436 | applied: hub regenerated from cache and plan-ready quoted with its generated time/universe, never a frozen export | 02:05 |
+| L-437 | applied: R3 recheck — B063.md:620 UNRESOLVED line is named superseded by governing B063.md:628 (CONVERGE-0135), B065 governing row stands; no unstamped governing copy | 02:05 |

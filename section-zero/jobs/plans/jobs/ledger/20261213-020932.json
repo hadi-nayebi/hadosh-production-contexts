@@ -1,0 +1,155 @@
+[
+ {
+  "job_id": "MANIFESTO-0200",
+  "author": "ravi",
+  "files": [
+   "context/B017.md",
+   "context/B050.md",
+   "hq/LESSONS.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "manifesto/20261213-02.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B017.md": [
+    30135,
+    30441
+   ],
+   "B050.md": [
+    116105,
+    116376
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797145477.7284327
+ },
+ {
+  "job_id": "CTX-W-B026",
+  "author": "ravi",
+  "files": [
+   "context/B026.md",
+   "context/reports/CTX-W-B026.md",
+   "jobs/ctx/0026.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B026.md": [
+    30366,
+    32788
+   ],
+   "CTX-W-B026.md": [
+    0,
+    811
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B026 workspace PROPOSED rows + gap",
+  "enqueued_at": 1797145616.4245913
+ },
+ {
+  "job_id": "CTX-W-B027",
+  "author": "ravi",
+  "files": [
+   "context/B027.md",
+   "context/reports/CTX-W-B027.md",
+   "jobs/ctx/0027.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B027.md": [
+    24329,
+    26326
+   ],
+   "CTX-W-B027.md": [
+    0,
+    916
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B027 W workspace rows",
+  "enqueued_at": 1797145674.9081018
+ },
+ {
+  "job_id": "CTX-W-B028",
+  "author": "ravi",
+  "files": [
+   "context/B028.md",
+   "context/reports/CTX-W-B028.md",
+   "jobs/ctx/0028.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B028.md": [
+    27894,
+    30505
+   ],
+   "CTX-W-B028.md": [
+    0,
+    1212
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B028 W: 5 PROPOSED ChatGPT-workspace rows + 1 non-blocking GAPS opened",
+  "enqueued_at": 1797145712.308394
+ },
+ {
+  "job_id": "SYNC-MERGE-0209",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0029.md",
+   "jobs/ctx/0034.md",
+   "jobs/ctx/10555.md",
+   "jobs/ctx/10781.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0209",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/comic_v4/media-generation-u04-n17-v4-1797145444.json",
+   "context/units/unit-05/build_pdf_u05_v3.py",
+   "context/units/unit-05/consolidation_v3.json",
+   "context/units/unit-06/desc_v1.json",
+   "context/units/unit-06/grade_v1_u06.py",
+   "context/units/unit-06/make_desc_v1.py",
+   "context/units/unit-08/TRANSCRIPT_v8.md",
+   "context/units/unit-08/TRANSCRIPT_v9.md"
+  ],
+  "lines_added": 428,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "TRANSCRIPT_v8.md": [
+    0,
+    5718
+   ],
+   "TRANSCRIPT_v9.md": [
+    0,
+    6052
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]
