@@ -7707,3 +7707,12 @@ Evidence: plans/jobs/ctx/16437.md, plans/jobs/ctx/16277.md, plans/context/B088.1
 | L-561 proof-owner-deadline | applied: deferred card-hold ATOMs named with proof = legibility census on placed window, owner ravi when pending<30, no deadline on another lane | 11:20 EST |
 | L-562 waiting-dl-past-counter | applied: no waiting_for written by Learning rows 16437/16277; live-push owed named to main chat (proof owner) not silently re-dated | 11:20 EST |
 | L-563 expired-gate-not-wired-import-masked | applied: commits went through jobcommit.py (gate path) exit0 queued, not a side route | 11:20 EST |
+
+## L-565 ref-missing-cells-gate · 2026-12-13 11:24 EST · Context — a REF header with row counts but no missing_cells passes while cell completeness is unmeasured
+Mistake: unit-11/12/14 REF.md line1 ok/missing/mismatch numeric, no missing_cells; consolidation_check named only keepout/copied, skeleton-vs-filled indistinguishable (R24b).
+Fix: consolidation_check.py REF gate requires numeric missing_cells (real u11/u12/u14 exit1 named, u01 exit0, u10 1 keepout defect only, py_compile ok).
+Apply: any stage header carries numerator+denominator cell count machine-readable; gate on the artifact header itself, not sibling files.
+Evidence: plans/context/units/unit-11/REF.md:1, unit-12/REF.md:1, unit-14/REF.md:1; consolidation_check 11:24.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught+applied: gate + REF-U10 header missing_cells 77/150 row16291 | 11:24 EST |

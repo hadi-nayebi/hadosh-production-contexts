@@ -77,7 +77,7 @@ def setup(shot):
     sc = bpy.context.scene; sc.render.engine = os.environ.get('U10_ENGINE', 'CYCLES')
     if sc.render.engine.startswith('BLENDER_EEVEE'): sc.eevee.taa_render_samples = 64
     else: sc.cycles.device = 'CPU'
-    sc.cycles.samples = shot.get('samples', 64); sc.cycles.use_denoising = True
+    sc.cycles.samples = shot.get('samples', int(os.environ.get('U10_SAMPLES', '64'))); sc.cycles.use_denoising = True
     sc.render.resolution_x, sc.render.resolution_y = 1280, 720
     sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
     w = sc.world or bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True

@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "LEARN-1113",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/LEARN-1113.md",
+   "knowledge/BREACHES.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Learning 1113 STD B088.1/B088.2 lessons uptake HQ",
+  "enqueued_at": 1797178937.592634
+ },
+ {
+  "job_id": "REF-U10-FILL-1113",
+  "author": "ravi",
+  "files": [
+   "context/B094.1.md",
+   "jobs/ctx/16291.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B094.1.md": [
+    85723,
+    86542
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REF Unit10 fill vs desc_v2: cells ok39/mismatch34/missing77 rows ok0/missing5/mismatch20 unchecked0; PROPOSED B094.1",
+  "enqueued_at": 1797178993.407619
+ },
+ {
+  "job_id": "SWEEP-1125",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/render_v3/log_r07.txt",
+   "context/units/unit-10/v2work/scene_u10_v2.py",
+   "context/units/unit-14/v2work/render/p06.proj.json",
+   "knowledge/std_full/B087.5.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
