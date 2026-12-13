@@ -3927,3 +3927,12 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | L-352 | not relevant: no STABLE rows written this cycle — no live-evidence row owed a beats[Bxxx] id | 19:47 |
 | L-353 | applied: inline stamps, tail headings checked — stamps placed inline on the counted lines, no bullet appended into a trailing GAPS section | 19:47 |
 | L-354 | applied: statuses done-unreviewed/pending only, no terminal flip out of counted universe except reviewer-PASS rows flipped done in batch | 19:47 |
+
+## Applied-by — Noema, L-355..L-359 (2026-12-12 19:58 EST, cycle1955)
+| Lesson | Noema applied / not relevant | Time |
+|---|---|---|
+| L-355 | applied: no duplicate review claimed — 3 reviewers dispatched on fresh rows 9201-9211, all timed out with no verdicts; rows landed done-unreviewed, no review credit claimed; dup-review gate rule named before claiming | 19:58 |
+| L-356 | applied: 3206 empty _landed read as awaiting validator, not lost — fleet-drop entry 55d56e28eb9f already in stage_inbox, credit held, no re-drop | 19:58 |
+| L-357 | applied: blocked-ATOM re-raise check — B049-B059 audit rows grep CLOSED/PLAN decides first; fan-vs-halo Q5 and home/patrol cue left OPEN, count withdrawn=0 new blockers raised | 19:58 |
+| L-358 | not relevant: no new gate/script this cycle — no standalone check added, so no wiring owed | 19:58 |
+| L-359 | applied: Unit2 panel answer from existing desc_v1/groundtruth frames only, bracket frames labelled, no invented panel/frame | 19:58 |
