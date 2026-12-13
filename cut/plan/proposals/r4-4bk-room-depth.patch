@@ -1,0 +1,138 @@
+diff --git a/cut/plan/build/build_u1.py b/cut/plan/build/build_u1.py
+index 488cc10..4c4a52b 100644
+--- a/cut/plan/build/build_u1.py
++++ b/cut/plan/build/build_u1.py
+@@ -336,11 +336,40 @@ AU = 'units/01-scale/assets/audio/'
+ def fx_to(name, target_dB):  # an effect's loudest short-term level onto target_dB (measured from the file)
+     return R3(target_dB - wav_level(AU + name + '.wav')[1])
+ 
++# Gate 4bk (Gate run 9, P20; assets s-claude-075, delivered s-codex-r3-dec07-delivery, accepted 2026-12-13): the room read as
++# a window frame on a flat dark wall, the left quarter empty from about 7 s. Two image layers on the left (I1, I8), placed by
++# where they should appear at the pull-back's widest frame (CAM_PULL) and unprojected to their depth (lib.depth_unproject, the
++# compiler's own math), so parallax, dolly scale and depth of field follow from d:
++#  - the shelf stands against the left wall beside the window frame (frame outer edge x 395, measured on U1-room). Scale from the
++#    window: the opening is 350 u for about 1.2 m, so 290 u/m; a 1.8 m bookcase body is 522 u tall (body rows 410-2057 of the
++#    2160 px image: 0.317 u/px), its foot on the floor 0.9 m under the sill (y 740, out of frame), its body's right edge (column
++#    1258) 10 u left of the window frame. d 0.97: just in front of the wall (the plan's d 1.1 would put it behind the wall it
++#    occludes, so it would slide the wrong way; I8 occlusion and parallax agree). Its cast shadow falls left on the wall, away
++#    from the window (the room's one light, I8).
++#  - the armchair is near the lens (d 0.6): off frame while the camera is close on the radio (A1-A4: its right edge projects to
++#    -36 u at CAM_START), it slides in from the left as the camera pulls back and fills the lower left of the widest frame
++#    (-60..307 u x 290..620 u, cropped by the left and bottom edges, as requested), then leaves fast to the left in the push
++#    through the window (fully out before the handoff: -453 u at CAM_HAND), so the sky unit's first frame is unchanged.
++#    Graded down (it is nearer the dark room than the lit sill) and blurred by depth of field as the focus racks out.
++SHELF_PX = 522 / (2057 - 410)                             # u per image px
++SHELF_W, SHELF_H = R3(1600 * SHELF_PX), R3(2160 * SHELF_PX)
++SHELF_AT1 = [R3(385 - 1258 * SHELF_PX), R3(740 - 2057 * SHELF_PX)]        # as a d 1 box
++_sa, _ss = depth_project(SHELF_AT1, [SHELF_W, SHELF_H], 1, CAM_PULL)
++SHELF_AT, SHELF_SIZE = depth_unproject(_sa, _ss, 0.97, CAM_PULL)
++room_shelf = {'id': 'room-shelf', 'type': 'image', 'space': 'world', 'time': [0, radio_u.duration], 'z': 6, 'asset': 'U1-room-shelf',
++  'at': SHELF_AT, 'size': SHELF_SIZE, 'depth': {'d': 0.97, '_why': 'gate 4bk: against the left wall, just in front of it (I8 occlusion and parallax agree)'},
++  'grade': {'exposure': -0.35}, 'style': {'filter': 'drop-shadow(-10px 6px 14px rgba(0,0,0,0.75))'},
++  '_why': 'gate 4bk (P20, I1, I8): a lit midground object on the bare left wall, grazed by the window light from the right; graded to the wall it stands against; its shadow falls left, away from the window'}
++CHAIR_AT, CHAIR_SIZE = depth_unproject([-60, 290], [367, 330], 0.6, CAM_PULL)
++room_chair = {'id': 'room-armchair', 'type': 'image', 'space': 'world', 'time': [0, radio_u.duration], 'z': 12, 'asset': 'U1-room-armchair-fg',
++  'at': CHAIR_AT, 'size': CHAIR_SIZE, 'depth': {'d': 0.6, '_why': 'gate 4bk: foreground near the lens; parallax faster than the room in the pull-back and the push'},
++  'grade': {'exposure': -0.6, 'saturation': 0.9},
++  '_why': 'gate 4bk (P20, I1, I8): foreground armchair and side table, cropped by the frame edges; enters in the pull-back, leaves in the push (off frame at CAM_START and CAM_HAND)'}
+ radio_json = {'id': radio_u.id, 'title': 'Unit 1a · the radio room (PLAN 1.0-1.6)', 'duration': radio_u.duration, 'copy': 'assets/copy-radio.json',
+-  'assets': {**ASSETS, 'copy': {'src': 'assets/copy-radio.json', 'kind': 'copy'}},
++  'assets': {**ASSETS, **{i: IMG(i) for i in ['U1-room-shelf', 'U1-room-armchair-fg']}, 'copy': {'src': 'assets/copy-radio.json', 'kind': 'copy'}},
+   'cues': {'A1': radio_u.t(A1s), 'A2': radio_u.t(A2s), 'A3': radio_u.t(A3s), 'A4': radio_u.t(A4s), 'handoff': radio_u.duration},
+   'camera': room_cam, 'audio': radio_audio, 'audioSynth': [radio_synth],
+-  'scenes': [{'id': 'room', 'time': [0, radio_u.duration], 'nodes': outside_room + [radio_set] + words_nodes + [room_birds, hero_room]}]}
++  'scenes': [{'id': 'room', 'time': [0, radio_u.duration], 'nodes': outside_room + [radio_set, room_shelf] + words_nodes + [room_birds, hero_room, room_chair]}]}
+ 
+ # ---------------- the sky (beats 1.7-1.14) ----------------
+ s = sky_u.t
+diff --git a/cut/units/01-scale/radio.json b/cut/units/01-scale/radio.json
+index 35d0d74..0f58583 100644
+--- a/cut/units/01-scale/radio.json
++++ b/cut/units/01-scale/radio.json
+@@ -44,6 +44,14 @@
+    "src": "assets/img/U1-starling-sheet.png",
+    "kind": "image"
+   },
++  "U1-room-shelf": {
++   "src": "assets/img/U1-room-shelf.png",
++   "kind": "image"
++  },
++  "U1-room-armchair-fg": {
++   "src": "assets/img/U1-room-armchair-fg.png",
++   "kind": "image"
++  },
+   "copy": {
+    "src": "assets/copy-radio.json",
+    "kind": "copy"
+@@ -1059,6 +1067,36 @@
+       }
+      ]
+     },
++    {
++     "id": "room-shelf",
++     "type": "image",
++     "space": "world",
++     "time": [
++      0,
++      12.15
++     ],
++     "z": 6,
++     "asset": "U1-room-shelf",
++     "at": [
++      -3.956,
++      91.771
++     ],
++     "size": [
++      501.599,
++      677.159
++     ],
++     "depth": {
++      "d": 0.97,
++      "_why": "gate 4bk: against the left wall, just in front of it (I8 occlusion and parallax agree)"
++     },
++     "grade": {
++      "exposure": -0.35
++     },
++     "style": {
++      "filter": "drop-shadow(-10px 6px 14px rgba(0,0,0,0.75))"
++     },
++     "_why": "gate 4bk (P20, I1, I8): a lit midground object on the bare left wall, grazed by the window light from the right; graded to the wall it stands against; its shadow falls left, away from the window"
++    },
+     {
+      "id": "A1-w0",
+      "type": "text",
+@@ -5212,6 +5250,34 @@
+       ]
+      },
+      "_why": "the hero token leaves the radio with the last channel and heads out of the window (PLAN §1 character)"
++    },
++    {
++     "id": "room-armchair",
++     "type": "image",
++     "space": "world",
++     "time": [
++      0,
++      12.15
++     ],
++     "z": 12,
++     "asset": "U1-room-armchair-fg",
++     "at": [
++      374.493,
++      350.399
++     ],
++     "size": [
++      191.478,
++      172.174
++     ],
++     "depth": {
++      "d": 0.6,
++      "_why": "gate 4bk: foreground near the lens; parallax faster than the room in the pull-back and the push"
++     },
++     "grade": {
++      "exposure": -0.6,
++      "saturation": 0.9
++     },
++     "_why": "gate 4bk (P20, I1, I8): foreground armchair and side table, cropped by the frame edges; enters in the pull-back, leaves in the push (off frame at CAM_START and CAM_HAND)"
+     }
+    ]
+   }
