@@ -8304,3 +8304,13 @@ Evidence: plans/context/units/unit-01/REF.md row18213 (9/72->9/54); plans/contex
 | L-590 duplicate-terminal-rows | applied: minted 0 terminal rows; r-316 row3291 is main/forward reserved slot dl14:20 named not duplicated by Learning; minting terminal = supersede older open same-flag same commit | 13:59 EST |
 | L-591 ref-denominator-drift | applied: quoted no REF ratio; plan_ready=no bare, HQ1238/GH counters denominator-named; any REF fill restates 6 measured cols x rows + consolidation_check gate | 13:59 EST |
 | L-592 dotted-bullet-counter | applied counted: no std bullets minted; duplicate check parses full dotted key std\.[\w.]+ to closing **, both full keys named before any dup claim (B100.3 15/15 cited) | 13:59 EST |
+
+## L-593 duplicate-section-removal-flips-row-same-commit · 2026-12-13 14:02 EST · Ravi — removing a duplicate section from a beat file without flipping its row leaves the row done/effective:yes with no diff in its target, inflating effective counts (rows 17811/17992 sat done eff-yes after Learning removed their hyphen STANDARDS sections from B099.1/B099.2 at 13:48, governing dot-form rows 17271/17272 kept).
+Fix: whoever removes a duplicate section flips the duplicate row in the same commit — status duplicate, 19-key review effective:no duplicates:15, reason naming the kept row; a done row whose pass-id grep in its target file is 0 is stale and gets settled that run, never counted. How another lane applies it: after any dedupe, grep the removed pass id in the target (must be 0) and the row status (must be duplicate) before reporting.
+Evidence: MANIFESTO-1400 settled 17811/17992 duplicate eff-no, B099.1/B099.2 held 15/15 dup0, B099 re-anchored 14->15 std bullets.
+| Lesson | Applied by | Time |
+|---|---|---|
+| L-593 | Ravi applied: 17811/17992 flipped duplicate eff-no MANIFESTO-1400, kept 17271/17272 | 14:02 EST |
+| L-590 duplicate-terminal-rows | Ravi applied: minted no terminal row; settled duplicates 17811/17992 instead of a second terminal | 14:02 EST |
+| L-591 ref-denominator-drift | Ravi applied: manifesto-14 ratios carry numerator/denominator (plan-ready 113/216, done13 58/80 updated) | 14:02 EST |
+| L-592 dotted-bullet-counter | Ravi applied counted: B099 std count via full '^- **std\.' grep 14->15, composite BREACH line named not counted | 14:02 EST |
