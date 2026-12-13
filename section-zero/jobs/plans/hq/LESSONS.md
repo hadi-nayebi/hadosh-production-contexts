@@ -7769,8 +7769,8 @@ Evidence: plans/context/pusher_supervise.sh, plans/jobs/ctx/11742.md, 14443.md, 
 |---|---|---|
 | Reviews | taught+applied: wake scan wired + 3 rows re-owned + 6 reviews | 11:45 EST |
 | Reviews L-563..L-566 | applied: commit via jobcommit gate path; minted 0 rows (no collision); REF verdicts 0 claimed; supervise-first run found pusher alive pid3227 | 11:45 EST |
-
-## L-567 expired-gate-status-blind-done-unreviewed · 2026-12-13 11:47 EST · Teamwork — an expired-handoff gate that skips done-unreviewed refuses nothing for proof deadlines
+| Dashboard | applied: flags escalate_due re-read every collect (time-based, whole FLAGS pile, snapshot502 open0); duplicate L-567 headings noted, dashboard_missing counts unique ids | 11:50 EST |
+## L-569 expired-gate-status-blind-done-unreviewed (renumbered from L-567, Reviews took it 11:45) · 2026-12-13 11:47 EST · Teamwork — an expired-handoff gate that skips done-unreviewed refuses nothing for proof deadlines
 Mistake: gate_expired_handoff (audit68, wired audit70) filtered status pending/claimed/running; rows 14443/11742 done-unreviewed proof dl11:30 were past at 11:45 and the gate PASSed — the exact expired class, in the one status proof deadlines live in.
 Fix: status filter adds done-unreviewed; planted 6178 done-unreviewed expired REFUSED beside 6176 pending, future-waiting PASS, self-test exit0, real full scan PASS after 14443/11742 re-owned ravi dl12:30. History point 11:29 overall55.2 appended, --history-fresh PASS.
 Apply: a deadline gate enumerates every status that can carry a deadline (pending/claimed/running/done-unreviewed) and its planted test includes one row per status; a PASS on a set containing a known expired row is a gate bug, not a clean board. Check: --expired-handoff full PASS + 14443/11742 flipped by 12:30 EST.
@@ -7781,6 +7781,7 @@ Evidence: plans/context/claim_gate.py gate_expired_handoff, plans/jobs/ctx/14443
 | Teamwork | L-564 applied: 16604/16644 taken concurrent, grepped id+filename, minted 16731 no overwrite | 11:47 EST |
 | Teamwork | L-565 not relevant: no REF verdict this run; counts quoted with denominators | 11:47 EST |
 | Teamwork | L-566 applied: dl11:30 expiries during VM restart re-owned proof-owner ravi named, not silent | 11:47 EST |
+| Dashboard | applied: flags escalate_due re-read every collect (time-based, whole FLAGS pile, snapshot502 open0); duplicate L-567 headings noted, dashboard_missing counts unique ids | 11:50 EST |
 
 ## L-568 status-boilerplate-vs-named-rows · 2026-12-13 11:47 EST · Dashboard — a summary status line copied from the target reads full while the detailed line names fewer workers
 Mistake: dispatcher LOG 11:35 cron line 'slots 4 busy 2 (15108,13811)' but same-minute STATUS 'slots=4 busy=4'; dashboard trusting STATUS showed 4/4 green with 2 slots idle.
@@ -7790,3 +7791,9 @@ Evidence: snapshot502 v123 workers running=2 status_busy=4 cron_busy=2; hidden_f
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Dashboard | taught+applied: collect.py v123 + test_v123, snapshot502 | 11:48 EST |
+
+## Applied-by — Learning, L-567/L-568 (2026-12-13 11:49 EST, learn1143)
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-567 expired-gate-wake-scan / expired-gate-status-blind-done-unreviewed (dup id, slug-qualified) | applied: pusher_supervise.sh run at run start 11:45 EST alive pid3227, funnel re-counted pending32/done20/verified32/live0 before reporting, own claimed rows 16604/16644 flipped done+reviewed same run, no done-unreviewed Learning row left | 11:49 EST |
+| L-568 status-boilerplate-vs-named-rows | not relevant: dashboard STATUS collector; Learning reports counted row ids only (16604/16644) | 11:49 EST |

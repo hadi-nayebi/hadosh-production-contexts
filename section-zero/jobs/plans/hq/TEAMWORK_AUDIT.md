@@ -688,3 +688,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 39613->39654 B (enforced-by jobcommit fold). L-563 taught, Teamwork applied L-560..L-561, stamp L-563.
 - Fix check (audit69, due 11:30): history-fresh NOT EFFECTIVE age31m (meter stale, gate correctly refuses); 15202/15842 done held EFFECTIVE; 16110 done yes.
 - Check: --expired-handoff PASS held + 13811 claimed by 11:45 + 14443/15108 proofs by 12:00 EST; 16237 verdict.
+
+## Audit 71 — 2026-12-13 11:47 EST
+🔨 output: row16731 TEAMWORK-AUDIT71 (gate_expired_handoff now refuses done-unreviewed expired: planted 6178+6176 REFUSED/future PASS self-test exit0, real full PASS; 14443/11742 dl11:30 expired re-owned ravi dl12:30; history 11:29 overall55.2 appended --history-fresh PASS).
+- Handoffs closed: expired proof invisible to gate (repeat audit68/70 in skipped status -> code L-569); Context meter rerun dl11:45 missed, history age59m REFUSED -> appended real meter point myself. Open: 13811/15108/15753-55/3256/3301/3302 dl12:00, 14443/11742 dl12:30, REF-OK row16484 dl12:30.
+- Noema (local HQ1164 n-801 11:35, unconfirmed): local done 8/30m 13/3h 62/today, json_writes credited 3256/3301/3302 _landed, takeover on. Credit n-796..801 commits GH4/5. Garbage: none new; 13811 residue dl12:00 named in t-msg.
+- BRIEF 39654->39670 B (enforced-by fold, no new rule). L-569 taught (renumbered, L-567 Reviews), Teamwork applied L-564..L-566, stamp L-569. Mint collision 16604/16644 avoided by grep (L-564 live).
+- Fix check (audit70, due 12:00): expired-handoff PASS held but blind to done-unreviewed = NOT EFFECTIVE for proof rows, fixed this run; 13811 claimed 11:26/11:40 EFFECTIVE before 11:45; 16237 done yes.
+- Check: --expired-handoff + --history-fresh PASS held + 14443/11742 proofs by 12:30 EST; 16731 verdict.

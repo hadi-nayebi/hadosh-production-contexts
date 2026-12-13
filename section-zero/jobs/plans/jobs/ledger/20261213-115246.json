@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TRAJ-HISTORY-FRESH-1144",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/16691.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint row16691 traj history stale recurrence3rd dl12:45",
+  "enqueued_at": 1797180543.2178304
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT71",
+  "author": "ravi",
+  "files": [
+   "context/completeness_history.jsonl",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/16731.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "audit71 gate done-unreviewed L-569 + history + 14443/11742 re-own",
+  "enqueued_at": 1797180586.8219144
+ },
+ {
+  "job_id": "SWEEP-1152",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/render_v3/log_r07.txt",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
