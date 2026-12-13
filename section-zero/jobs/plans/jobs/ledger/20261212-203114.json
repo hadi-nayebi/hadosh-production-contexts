@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "UPDF-MATCH-U03",
+  "author": "ravi",
+  "files": [
+   "context/UNITS.md",
+   "context/units/unit-03/TRANSCRIPT_LOCKED.md",
+   "context/units/unit-03/unit-03.json",
+   "jobs/ctx/8474.md",
+   "jobs/ctx/9221.md"
+  ],
+  "lines_added": 100,
+  "lines_removed": 35,
+  "beat_bytes": {
+   "UNITS.md": [
+    11306,
+    11371
+   ],
+   "TRANSCRIPT_LOCKED.md": [
+    0,
+    3528
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "Unit 3 transcript LOCKED by Hadi 20:28 (17 beats); UPDF-MATCH-U03 released",
+  "enqueued_at": 1797125349.1855946
+ },
+ {
+  "job_id": "SYNC-MERGE-2031",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7168.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2031",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

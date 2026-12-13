@@ -1,33 +1,38 @@
 {
-  "unit_id": "unit-03",
-  "title": "2D: a second number becomes a direction",
-  "beats": [
-    "B021",
-    "B022",
-    "B023",
-    "B024",
-    "B025",
-    "B026",
-    "B027",
-    "B028",
-    "B029",
-    "B030"
-  ],
-  "beat_count": 10,
-  "boundary": {
-    "starts": "B021 camera tilt/lift off the overhead view (B021 camera track b21-pose)",
-    "ends": "B030 canoe+kayak ellipse, arrows from centre on the plane",
-    "excludes": "B020 and earlier = unit-02; B031 onward = unit-04"
-  },
-  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
-  "cut_range_s": "121.4–193.7",
-  "talking_point": "two numbers = point on a plane; position becomes direction; alike in more than one way",
-  "arc": "ARC-3",
-  "sources": "B021.md camera track; VISION §10 Unit 3; B027/B030.md",
-  "hold_beats": [],
-  "low_hadi_words": false,
-  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
-  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
-  "plan_ready": false,
-  "json_writes": 0
+ "unit_id": "unit-03",
+ "title": "2D: a second number becomes a direction",
+ "beats": [
+  "B021",
+  "B022",
+  "B023",
+  "B024",
+  "B025",
+  "B026",
+  "B027",
+  "B028",
+  "B029",
+  "B030"
+ ],
+ "beat_count": 17,
+ "boundary": {
+  "starts": "B021 s2 \"You can add one more number to every word.\" (after Unit 2 hinge \"You guessed it right.\")",
+  "ends": "B036 s1 \"You guessed it again.\" (closing hinge, belongs to Unit 3)",
+  "status": "LOCKED by Hadi 2026-12-12 20:28 EST"
+ },
+ "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+ "cut_range_s": "121.4–193.7",
+ "talking_point": "two numbers = point on a plane; position becomes direction; alike in more than one way",
+ "arc": "ARC-3",
+ "sources": "B021.md camera track; VISION §10 Unit 3; B027/B030.md",
+ "hold_beats": [],
+ "low_hadi_words": false,
+ "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+ "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+ "plan_ready": false,
+ "json_writes": 0,
+ "beats_full": "B021 s2 through B035, + B035a (new bridge), + B036 s1 hinge",
+ "transcript_status": "LOCKED 2026-12-12 20:28 EST; file TRANSCRIPT_LOCKED.md; default frozen, polish only as ALT-ADD (row 9109 contrast line stays ALT)",
+ "default_fixes_pending": [
+  "row 9221 B035 tightened + B035a bridge: staging narration + Ravi take + ASR + pace 4.8-5.4"
+ ]
 }
