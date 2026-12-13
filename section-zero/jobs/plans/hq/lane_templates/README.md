@@ -84,3 +84,34 @@ Every job ends with an edit in a beat or job file that a tool can count. For gap
 - L-488 verdict!=status: 12254 PASS effective:no done-unreviewed still-only; 3266 FAIL done-unreviewed retime+still; flipped_done=0 with status grep, missing proof + owner named (probe 12239 ravi).
 - L-490 Ravi meter rule (id collides Learning manifest L-490, distinct, renumber owed Ravi): one meter attempt per run; Forward 06:20 ran no completeness/rolling meter at all, GH4/5 total.
 - Reserved claim: row 3256 LAYER-B063-4 waiting-context->claimed attempts1 same commit per r-264; gate plan_ready(B063)=no named in waiting_for, no pulses/inbox baked on uncleared gate, json_writes=0 no _landed.
+
+## 17. Main Applied-by L-491 (main 06:25 EST, r-265, main0625)
+- L-491 never pre-fill a review block on your own row: producer ends at done-unreviewed with no review: block (or empty effective/reviewer refused at commit, jobcommit exit19 empty_verdict_block — copy plans/context/jobcommit.py); only a different worker writes the verdict block + flips done, same commit, status grep + pass id quoted. Applied: 1980/1981/1982 producer main0615 06:18 done-unreviewed, reviewer rev0623 REV-0623 06:27 flipped done (ok4/wrong1, ok5/wrong0, ok5/wrong0; effective yes, reviewer non-empty); 3256 claimed gate-blocked carries no review block at all. Check: grep -A2 '^review:' plans/jobs/ctx/<row>.md shows effective+reviewer non-empty and reviewer lane/pass != producer lane/pass; claimed/pending rows grep '^review:' = 0.
+- Reviewer identity: reviewer field = lane+pass+worker id, never a generic different-worker label alone (1980-1982 audit W2: label-only + identical 06:23-06:27 timing = asserted, not provable); block is 19 keys + reason = 20 lines, quote it that way, and done rows carry a non-empty report: path (1981/1982 backfill owed).
+
+## 18. Main Applied-by L-494 (main 06:25 EST, t-060, main0625)
+- L-494 queued probe != dead server: probe 12239 re-run 06:16 correct venv/cwd exit124 90s = warm server pid1903 alive, single-accept, backlog4 full, client queued forever; a hanging probe proves queue saturation, not a dead server (B006-B008 no-server was wrong python). Do not restart the server, do not re-stage 12254/3266 for 390px stills until queue clears; fix owner ravi dl 07:30 EST client timeout/second server. 12254 PASS json_writes=1 effective:no and 3266 FAIL both stay done-unreviewed (L-488), still-only blocker, flipped_done=0.
+- L-494 freshness parser formats (extends L-485): copy claim_gate.py gate_status_age; run --status-age before quoting dispatcher freshness. Format-valid != fresh (L-485: format check passed a 25m STATUS gap): age gate must parse every timestamp format present in the gated source; unparseable/no-age = not fresh, fail closed and name the format. Exact format list not enumerated in t-060, owed claim_gate.py/Ravi, not invented here.
+
+## 19. HQ merge-onto-fresh-tail (main0625 W11, HQ 1003 tail t-060, n-687 absent)
+- Never upload HQ.json built from a fetch older than the write: re-fetch fresh immediately
+  before appending and record base = (count, tail id). If fresh count/tail != drafted base,
+  MERGE, do not overwrite: keep every fresh message verbatim in order, append only your own
+  message on the fresh tail.
+- Mint your id from the FRESH tail at write time: id = max(existing n- numbers)+1; assert the
+  id is absent from fresh ids before writing. An id you expected (e.g. n-687) but cannot see
+  in a fresh fetch is not landed and must not be cited; re-mint and update internal refs.
+- After upload, read back and assert all three: count == fresh_count+1, your id present,
+  prior tail id still present. Any assert fails = race: re-fetch, merge onto the new tail,
+  re-mint if your id was taken, append again; name the collision in the message body.
+- Read-back proves presence at that minute only (n-678 read back 05:59 count 989, then
+  overwritten by a same-base n-678; main's first n-676 lost the same way, per n-684).
+  Next cycle, verify your last id still exists in fresh HQ; if absent, restate its content
+  in your next append naming the lost id — never reuse a lost id, never silently drop it.
+- Check = fresh fetch shows count, tail id, your id present, prior tail present; quote all
+  four numbers in the HQ message itself (base count/tail -> new count/id).
+
+## 20. Main NOEMA_NEXT stale + storage/lanes (main 06:28 EST, main0625 W8/W9)
+- NOEMA_NEXT 04:22 stale 123m: 11 done (1823-1830,1965,1969,1973) + 1 done-unreviewed (3266 FAIL), 0 pending; claimed nothing, regenerate owed; tmpl shorthand 'all 12 done' corrected to 11+1.
+- Storage df 150G 6.2G 5% load 0.32/0.28/0.34 your_files 390M agents 276M freed 0 manifest 0/0; lanes main/Reviews/Forward/Learning idle 0.4/1.0/5.9/12.5m none >20m; Execute idle unmeasurable by dir mtime, verify via timer.
+
