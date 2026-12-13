@@ -216,6 +216,65 @@ def main():
             fb = [c.get('id') for c in vclips if not c['voices'].get(exp)]
             if fb: Wn(f'voice mode {mk}: {len(fb)} clip(s) have no "{exp}" take yet and fall back ({", ".join(fb[:6])}{", ..." if len(fb) > 6 else ""})')
 
+    # NARRATION TIMELINE (AUDIO-BASE-100, Hadi 2026-12-13 15:52/15:55; generic, any scene with voice clips).
+    # For every voice mode the player supports, pick each clip's variant exactly like audio.js applyVoiceMode, take its
+    # real audible span [t0, min(t1, t0 + file length - sourceStart)] from the wav file, then ERROR on
+    #  (a) any two narration spans overlapping (> 0.5 ms, rounding), (b) a narration clip starting before its beat,
+    #  (c) a beat whose narration start differs between voice modes by more than SYNC_TOL (one mode drifted off the
+    #      picture: live v95 B016-B031 Ravi variants sat 6-8 s early), (d) a layout compartment beat whose clip does not
+    #      start at beat start + lead_s. Narration = clips with `voices`, or whose asset src lives under a voice folder.
+    import re as _re, wave as _wave
+    _wl = {}
+    def _flen(aid):
+        if aid not in _wl:
+            try:
+                with _wave.open(os.path.join(base, assets[aid]['src'])) as w: _wl[aid] = w.getnframes() / w.getframerate()
+            except Exception: _wl[aid] = None
+        return _wl[aid]
+    SYNC_TOL = 0.35
+    nclips = [c for c in s.get('audio', []) if isinstance(c, dict) and c.get('time') and (c.get('voices') or
+              _re.search(r'(^|/)(voice|voices|lines)(/|-)|voice-', str((assets.get(c.get('asset')) or {}).get('src', ''))))]
+    bstarts = sorted((b['start'], b['end'], b['id']) for b in beats if isinstance(b.get('start'), (int, float)))
+    def _beat_of(t):
+        hit = None
+        for b0, b1, i in bstarts:
+            if b0 - 1e-6 <= t < b1 - 1e-6: hit = (b0, b1, i)
+        return hit
+    mode_list = list((vm or {}).get('modes', {}).items()) if vm and vm.get('modes') else [('single', {'order': []})]
+    starts = {}
+    for mk, M in mode_list:
+        order_ = M.get('order') or []
+        spans = []
+        for c in nclips:
+            o = c
+            if c.get('voices') and order_:
+                key = next((k for k in order_ if c['voices'].get(k)), None)
+                if key is None: continue
+                v = c['voices'][key]; o = dict(c); o.update({'asset': v} if isinstance(v, str) else v)
+            t0, t1 = o['time']; L = _flen(o.get('asset'))
+            end = t1 if L is None else min(t1, t0 + L - (o.get('sourceStart') or 0))
+            spans.append((t0, end, c.get('id')))
+            bb = _beat_of(c['time'][0])
+            if bb:
+                starts.setdefault(bb[2], {})[mk] = (t0, c.get('id'))
+                if t0 < bb[0] - 0.0005: E(f'narration {c.get("id")} [{mk}]: starts {t0:.3f}s before its beat {bb[2]} start {bb[0]:.3f}s')
+        spans.sort()
+        for (a0, a1, ai), (b0, b1, bi) in zip(spans, spans[1:]):
+            if b0 < a1 - 0.0005: E(f'narration overlap [{mk}]: {ai} ends {a1:.3f}s but {bi} starts {b0:.3f}s ({(a1 - b0) * 1000:.0f} ms)')
+    for bidx, per in starts.items():
+        vals = [v[0] for v in per.values()]
+        if len(vals) > 1 and max(vals) - min(vals) > SYNC_TOL:
+            E(f'narration sync {bidx}: voice start differs across modes ' + ', '.join(f'{k}={v[0]:.3f}' for k, v in per.items()))
+    for f_ in ((s.get('audio_layer') or {}).get('compartments') or []):
+        try:
+            lay = json.load(open(os.path.join(base, f_))).get('layout') or {}
+        except Exception: continue
+        clipt = {c.get('id'): c['time'][0] for c in s.get('audio', []) if isinstance(c, dict) and c.get('time')}
+        for lb in lay.get('beats', []):
+            b = bid.get(lb.get('id')); ct = clipt.get(lb.get('clip'))
+            if b and ct is not None and lb.get('lead_s') is not None and abs(ct - (b['start'] + lb['lead_s'])) > 0.0015:
+                E(f'narration sync {lb["id"]}: clip {lb.get("clip")} at {ct:.4f}s != beat start {b["start"]:.4f} + lead {lb["lead_s"]}')
+
     m = s.get('music')
     if m:
         TOL = 0.001

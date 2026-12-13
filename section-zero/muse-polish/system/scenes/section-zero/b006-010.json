@@ -5352,14 +5352,17 @@
     "id": "voice-07",
     "asset": "ravi-b007",
     "time": [
-     23.565,
-     33.325
+     23.605,
+     33.365
     ],
     "gain": 0.8509,
     "why": "B007 line (final take). Starts 0.35 s after B006's speech ends. The take is longer than the old one, so every clip after it moves by delta_after_b007 = 2.145 s (see b007_formula). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": null,
-     "ravi": "ravi-b007",
+     "ravi": {
+      "asset": "ravi-b007",
+      "sourceStart": 0.04
+     },
      "previous": "voice-07-take"
     },
     "why_voice": "P110: B007 wording is final (\"…the language model that researchers at Google built.\"); the only Hadi recording says the rejected \"transformers\" line, so both modes play the Ravi take until Hadi's clone of the ticked wording arrives (HQ m-muse-012)."

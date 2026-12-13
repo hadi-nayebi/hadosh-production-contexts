@@ -4,6 +4,21 @@
  "show": 5,
  "entries": [
   {
+   "version": "v98",
+   "date": "Sun, Dec 13, 4:20 PM EST",
+   "title": "🔧 Narration back in sync from 1:24: no overlap, voice starts with its picture",
+   "bullets": [
+    "Fixed the double voice at 1:24: in Ravi mode (and mixed, where Ravi plays) B016's line started 6 s early, under B015",
+    "Root cause: the Ravi takes for B013–B031 kept their own stale absolute start times when B015/B019 grew; now every voice mode starts at the beat's one onset",
+    "B007 and B032 lines no longer overlap their neighbours (silence trimmed, no words cut)",
+    "Validator now refuses any push with overlapping narration or a voice off its beat, in every voice mode"
+   ],
+   "beats": "B007, B013–B033",
+   "timecode": "0:23–3:50",
+   "tag": "LIVE CHANGE",
+   "commit": "see git log"
+  },
+  {
    "version": "v97",
    "date": "Sun, Dec 13, 3:05 PM EST",
    "title": "🎧 Audio layer complete: Units 13 and 14, whole film plays end to end",

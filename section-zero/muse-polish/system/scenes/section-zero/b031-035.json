@@ -23534,7 +23534,7 @@
     "asset": "line-b032-01",
     "time": [
      217.43615,
-     220.39615
+     220.14115
     ],
     "gain": 0.9436,
     "why": "B032 sentence: centred so 'canoe'/'kayak' land at 197.15/197.51 (capsule draws 197.07/197.73) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
@@ -23548,61 +23548,77 @@
     "id": "voice-b032-02",
     "asset": "line-b032-02",
     "time": [
-     219.92615,
-     222.68615
+     220.14115,
+     222.56115
     ],
     "gain": 0.9017,
     "why": "B032 sentence: 0.50 s breath after S1 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": "line-b032-02",
-     "ravi": "ravi-b032-02",
+     "ravi": {
+      "asset": "ravi-b032-02",
+      "sourceStart": 0.11
+     },
      "previous": null
-    }
+    },
+    "sourceStart": 0.215
    },
    {
     "id": "voice-b032-03",
     "asset": "line-b032-03",
     "time": [
-     222.52115,
-     225.52115
+     222.56115,
+     225.15615
     ],
     "gain": 0.9115,
     "why": "B032 sentence: centred so 'canoe'/'hovercraft' land at 202.63/203.50 (capsule draws 202.87/203.47) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": "line-b032-03",
-     "ravi": "ravi-b032-03",
+     "ravi": {
+      "asset": "ravi-b032-03",
+      "sourceStart": 0.04
+     },
      "previous": null
-    }
+    },
+    "sourceStart": 0.04
    },
    {
     "id": "voice-b032-04",
     "asset": "line-b032-04",
     "time": [
-     225.04115,
-     228.20115
+     225.15615,
+     227.72615
     ],
     "gain": 0.7582,
     "why": "B032 sentence: 0.40 s breath after S3 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": "line-b032-04",
-     "ravi": "ravi-b032-04",
+     "ravi": {
+      "asset": "ravi-b032-04",
+      "sourceStart": 0.115
+     },
      "previous": null
-    }
+    },
+    "sourceStart": 0.115
    },
    {
     "id": "voice-b032-05",
     "asset": "line-b032-05",
     "time": [
-     227.56115,
-     229.56115
+     227.72615,
+     229.72615
     ],
     "gain": 0.7413,
     "why": "B032 sentence: 0.40 s breath after S4 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": "line-b032-05",
-     "ravi": "ravi-b032-05",
+     "ravi": {
+      "asset": "ravi-b032-05",
+      "sourceStart": 0.165
+     },
      "previous": null
-    }
+    },
+    "sourceStart": 0.165
    },
    {
     "id": "voice-b033-01",
