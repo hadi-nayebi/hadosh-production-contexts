@@ -28,6 +28,9 @@ Knowledge doc · source study `plans/knowledge/obs/OBS_pacing_2026-12-11.md` (le
 4. Tighten with `time_insert.py` (negative insert at the gap, CUE-RETIME): move the following beat's run **and its visuals together**; re-snap pulses; validator 0; listen in player context. Never mid-word or mid-move.
 5. Every gap you leave >1.2 s gets a `why` in JSON (key-idea landing or unit boundary) or it is a defect.
 
+## Documented exceptions
+- **B023 density (2026-12-12, rows 6172/10163):** rule 7 exception for this beat only — 83.7% (6.280 s speech / 7.500 s beat, both modes) stands until/unless the wording or the take changes. It is one continuous sentence with no pause ≥0.15 s, voice pace already inside the 4.8–5.4 syl/s band (rule 9), and the cut itself is 81.7% (6.13/7.5). The minimum hold to reach ≤75% is +0.873 s, which would push the B023→B024 gap from 1.376 s to 2.256 s (over the 1.2 s rule 6 cap and the 2.0 s rule 3 ceiling); the gaps around B023 (1.485 s before, 1.376 s after) already breach rule 6 and are **not** waived by this exception. Moving beat boundaries inside existing silence to change only the density denominator, with zero viewer change, is not a fix. Revisit if the line is reworded or re-taken.
+
 ## Sources
 - Frontiers in Psychology (2022), *How Pause Duration Influences Impressions of English Speech* — https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.778018/full (re-fetched 2026-12-11)
 - Verhagen (1994) citing Dwyer (1978) — ≤140 wpm, ~2/3 density — https://ris.utwente.nl/ws/portalfiles/portal/194533146/Verhagen1994functions.pdf

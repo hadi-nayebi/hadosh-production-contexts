@@ -82,6 +82,7 @@ def draw_timeline(d, ty):
         d.text((X(a) + 6, rows['beats'] + 22), b[1:], font=fnt(30, True), fill=INK)
         d.rectangle([X(a), rows['speech'], X(z if b == 'B021' else v['t1']), rows['speech'] + 60], fill=(120, 150, 110))
     d.rectangle([X(81.0), rows['speech'], X(83.4), rows['speech'] + 60], outline=(200, 40, 40), width=6)
+    d.rectangle([X(109.55), rows['speech'], X(113.87), rows['speech'] + 60], outline=(200, 40, 40), width=6)
     for p in P:
         d.polygon([(X(p['frame_t']), rows['panels']), (X(p['frame_t']) - 14, rows['panels'] + 28), (X(p['frame_t']) + 14, rows['panels'] + 28)], fill=INK)
         d.text((X(p['frame_t']) - 12, rows['panels'] + 34 + (p['panel'] % 2) * 34), str(p['panel']), font=fnt(28, True), fill=INK)
@@ -90,7 +91,15 @@ def draw_timeline(d, ty):
 import collage_u02
 collage_u02.place_any = place_any; collage_u02.PW = pw
 pages += collage_u02.pages(P, fr, newp, header, fnt, LOG, Lt)   # v3: ONE set of comic images (Unit 1 v9 layout), no 2x2 repeat
-pg, d = newp(); header(d, 'timeline'); draw_timeline(d, 300); pages.append(pg)
+pg, d = newp(); header(d, 'timeline'); draw_timeline(d, 160)
+ty = 820; d.text((mar, ty), 'Panels on the timeline (red boxes above = locked words whose take is owed: P14 row 8954, P23 row 10092)', font=fnt(44, True), fill=INK); ty += 90
+for k, p in enumerate(P):
+    cx = mar + (k // 13) * ((W - 2 * mar) // 2); cy = ty + (k % 13) * 104
+    owed = '  · audio owed' if p.get('audio_owed') else ''
+    d.text((cx, cy), f"P{p['panel']:<3} {p['beat']}  spoken {p['t0']:6.2f}–{p['t1']:6.2f} s  frame {p['frame_t']:5.1f} s{owed}", font=fnt(36, True), fill=INK)
+    t = ' '.join(p['balloon_text']); t = t if len(t) < 78 else t[:75] + '…'
+    d.text((cx + 40, cy + 46), '“' + t + '”', font=fnt(32), fill=(70, 70, 70))
+pages.append(pg)
 def textpage(title, items, hw=100, bw=112):
     pg, d = newp(); header(d, title); y = 120; d.text((mar, y), title, font=fnt(54, True), fill=INK); y += 100
     for head, body in items:

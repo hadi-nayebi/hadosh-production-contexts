@@ -24,6 +24,27 @@ def norm(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
+def _aliases():
+    # CTXREV-2313: Hadi 23:08 point-number rename (BEAT_IDS.md) — locked
+    # transcripts key inserted beats B035a/B052a/B053a, desc jsons key them
+    # B035.1/B052.1/B053.1; exact-string matching read 10 false defects on
+    # exact descs (orphan pass 0). Every tool resolves old->new (BEAT_IDS.md:8).
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "BEAT_IDS.md")
+    m = {}
+    if os.path.exists(path):
+        for old, new in re.findall(r"^\|\s*(B\d{3}[a-z])\s*\|\s*(B\d{3}\.\d+)\s*\|",
+                                   open(path).read(), re.M):
+            m[old] = new
+    return m
+
+
+ALIASES = _aliases()
+
+
+def canon(beat):
+    return ALIASES.get(beat, beat)
+
+
 def sentences(text):
     text = re.sub(r"\[[^\]]*\]", " ", text)
     # UPDF-CTX-U05-DESC-2243: parentheticals in transcript/desc lines are
@@ -58,7 +79,7 @@ def load_transcript(unit):
             # "B036 s2" with a space never parsed). Strip them before split.
             text = re.sub(r"\s+EDIT\s*\(.*$", "", m.group(2))
             text = re.sub(r"(\s*\([^()]*\))+$", "", text)
-            per_beat.setdefault(m.group(1), []).extend(sentences(text))
+            per_beat.setdefault(canon(m.group(1)), []).extend(sentences(text))
     return files[-1], per_beat
 
 
@@ -99,7 +120,7 @@ def check(unit):
         defects.append("transcript parsed 0 sentences (format not recognised) — gate checked nothing")
     panel_text = {}
     for p in panels:
-        panel_text.setdefault(p.get("beat", "?"), []).append(p)
+        panel_text.setdefault(canon(p.get("beat", "?")), []).append(p)
     for beat, sents in sorted(transcript.items()):
         covered = " || ".join(norm(p.get("text", "")) for p in panel_text.get(beat, []))
         for s in sents:

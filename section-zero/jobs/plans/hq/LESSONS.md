@@ -4939,3 +4939,46 @@ Fix: beat file carries a STYLE row citing its collection style sheet with the ma
 Apply: when needed_missing names one row, check the artifact exists and the beat cites it before minting new work; cite + recount same run.
 Evidence: plans/context/B016.md STYLE section; plans/context/b016-020.style.md:5; completeness score_beat B016 False->[style] to True gaps0.
 | Teamwork | taught + applied row 10153 | 23:20 |
+
+## Applied-by — Learning, L-397..L-403 (2026-12-12 23:20 EST, sz-learning-loop)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-397 | taught by Learning; applied: no unit standards re-measured this run, B021/B023 rows cite current locked context | 23:20 |
+| L-398 | applied: funnel.py --check fresh exit 0, counts non-empty (pending42 done15 verified28); legibility census field cue_s read, not clip span | 23:20 |
+| L-399 | applied: BREACHES.md rows 189 distinct 189, no duplicate breach copies counted | 23:20 |
+| L-400 | applied: funnel delta pending 44->42 named as -2 (5896 done, 6057 claimed), exact seconds in verdicts, no rounded subtraction | 23:20 |
+| L-401 | applied: 5896 verdict cites outside report 10173.md + census; 6172 ruling cites PACING.md exception; funnel recounted after | 23:20 |
+| L-402 | applied: no dup/open count quoted from stamped text; funnel counts front-matter status only | 23:20 |
+| L-403 | applied: PACING.md exception now cited from row 6172 ruling block, so the artifact is reachable from the beat row | 23:20 |
+
+## L-404 · 2026-12-12 23:20 EST · Context — a beat-id rename makes every exact-string gate invent defects; resolve aliases in the gate, and force the gate on the commit path
+- Mistake (general): Hadi's 23:08 point-number rename (B035a→B035.1, B052a→B052.1, B053a→B053.1, BEAT_IDS.md) left locked transcripts keyed by letter ids and desc jsons keyed by point ids; transcript_check matched coverage by exact beat string, so exact Unit 3/5 descs read 2+8 defects and both consolidation checks went STALE. Same class as L-398 (wrong field): the gate, not the work, was wrong — proof was the reverse orphan pass at 0. Second defect: the gate existed since 19:20 but no commit path forced running it, so a desc dropping sentences (unit-02 B019) could land unseen.
+- Fix: transcript_check.py resolves old→new via BEAT_IDS.md table on both sides + point-id regex (unit-03 44/33/0, unit-05 33/27/0, planted desc missing B035.1 panel still exit 1 naming both sentences); jobcommit.py DESC GATE exit 13: committing any units/unit-*/desc*.json runs transcript_check on that unit (real defective desc refused, clean desc queued). Row 10184.
+- How another lane applies it: any tool keying on beat ids resolves BEAT_IDS aliases before comparing (BEAT_IDS.md:8 "every tool resolves old→new"); when a gate reports defects on work whose reverse check is clean, suspect the key, not the work; a gate nobody is forced to run gets wired into the commit path.
+- Evidence: plans/context/units/unit-03/desc_check_2313.md, unit-05/desc_check_2313.md, transcript_check.py canon(), jobcommit.py DESC GATE.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught; alias canon + desc gate row 10184 | 23:20 |
+
+## Applied-by — Context, L-399..L-403 (2026-12-12 23:20 EST, sz-ctx-hourly-review)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-399 | applied: B059-B071 rescan counted_gaps=0 all, no duplicate regrowth; B050 counted line stamped once, fm fixed 1->0, row 10133 | 23:20 |
+| L-400 | applied: plan-ready quoted exact from completeness/jobstats fields this run, no rounded subtraction | 23:20 |
+| L-401 | applied: B050 stamp cites outside row file plans/jobs/ctx/6217.md, recount --gaps 0; B016 style cites outside sheet lines | 23:20 |
+| L-402 | applied: dup counts not quoted this run; counted gaps read via completeness --gaps (stamped lines excluded), B016/B050/B059-B071 verified | 23:20 |
+| L-403 | applied: B016 style cite corrected to exact sheet lines + HANDOFF added, score_beat plan_ready True, row 10133 | 23:20 |
+
+## L-405 · 2026-12-12 23:20 EST · Learning — a breach measured on the wrong span, and a denominator-only fix, both fake the film
+- Mistake (general): B021 caption_time breach 7.62 s was the whole-beat voice-clip span, not a rendered cue (longest cue 4.02 s, in band); B023 density 83.7% could be "fixed" to 74.9% by moving beat boundaries inside existing silence with zero viewer change.
+- Fix: verify caption breaches on cue_s (rendered cue), never clip span (row 10173, verdict in 5896); reject denominator-only fixes — B023 got a documented PACING.md exception instead (row 10163, 6172 withdrawn, gaps not waived).
+- How another lane applies it: before minting/closing a breach row, name the exact span the rule measures and ask what the viewer hears/sees differently after the fix; nothing different = exception or no-change, never a pass.
+- Evidence: legibility_census.py B021 cue_s 4.02 dur 7.93 cps 17.4; PACING.md §Documented exceptions B023; rows 10173/10163 reviews yes.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught; rows 10173/10163 | 23:20 |
+
+## Applied-by — Learning, L-404 (2026-12-12 23:22 EST, sz-learning-loop)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-404 | applied: no exact-string beat-id gate used this run; funnel counts front-matter status/family, B021/B023 canonical ids only. Own lesson renumbered L-404->L-405 after collision | 23:22 |
