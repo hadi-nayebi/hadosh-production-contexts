@@ -78,7 +78,7 @@ def place(img, balloons, keep, obst=()):
     iw, ih = img.size; out = []
     for bi, t in enumerate(balloons):
         done = False
-        for B in (Lt.B_MAIN, 48, 46, 44, 42, 40, 38):
+        for pad, B in [(14, b) for b in (Lt.B_MAIN, 48, 46, 44, 42, 40, 38)] + [(10, b) for b in (44, 40, 38, 36, 34)]:
             for mw in (0.40, 0.48, 0.34, 0.56, 0.30, 0.64, 0.26):
                 L = Lt.layout(t, mw * iw, B); w, h = int(L['w']), int(L['h'])
                 ys = list(range(int(0.03 * ih), ih - h - 10, 16))
@@ -90,7 +90,7 @@ def place(img, balloons, keep, obst=()):
                         if bi:   # reading order: below the first balloon, or right of it on the same row
                             px0, py0, pw0, ph0 = out[-1][:4]
                             if not (yy >= py0 + ph0 + 4 or (xx >= px0 + pw0 + 4 and abs(yy - py0) < ph0)): continue
-                        if fits(m, xx, yy, w, h):
+                        if fits(m, xx, yy, w, h, pad):
                             out.append((xx, yy, w, h, L)); m[max(0, yy - 20):yy + h + 20, max(0, xx - 20):xx + w + 20] = True; done = True; break
                     if done: break
                 if done: break
