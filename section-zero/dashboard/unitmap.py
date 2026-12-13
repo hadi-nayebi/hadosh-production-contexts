@@ -22,7 +22,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, CTX)
 import beatids  # Context's resolver (aliases from BEAT_IDS.md)
 
-BEAT_RX = re.compile(r'^B\d{3}(?:\.\d+)?$')
+# v114 (06:47 Unit12 v6): B101.0a is an inserted beat (point+letter), not a version;
+# versions are letter directly after Bddd (B094j) or -ALT-a only.
+BEAT_RX = re.compile(r'^B\d{3}(?:\.\d+[a-z]?)?$')
 
 
 def aliases():
@@ -31,13 +33,13 @@ def aliases():
 
 def canon(b):
     b = beatids.canon(b.strip())
-    m = re.match(r'^(B\d{3}(?:\.\d+)?)(?:\(?s(\d)\)?)?$', b)
+    m = re.match(r'^(B\d{3}(?:\.\d+[a-z]?)?)(?:\(?s(\d)\)?)?$', b)
     return (m.group(1), m.group(2)) if m else (b, None)
 
 
 def sort_key(b):
-    m = re.match(r'B(\d{3})(?:\.(\d+))?', b)
-    return (int(m.group(1)), int(m.group(2) or 0)) if m else (9999, 0)
+    m = re.match(r'B(\d{3})(?:\.(\d+)([a-z]?))?', b)
+    return (int(m.group(1)), int(m.group(2) or 0), m.group(3) or '') if m else (9999, 0, '')
 
 
 def _units_md():
@@ -148,7 +150,7 @@ def build():
             chips.append(ev['pdf'])
         bl = []
         for b in src_ids:
-            if re.match(r'^B\d{3}(?:\.\d+)?(?:-ALT-[a-z]|[a-z])$', beatids.canon(b)):
+            if re.match(r'^B\d{3}(?:-ALT-[a-z]|[a-z])$', beatids.canon(b)):
                 continue  # version of a beat (B087-ALT-a): shown under its beat, never a beat
             c, part = canon(b)
             if part == '1' and not b.endswith('s2'):
@@ -208,7 +210,7 @@ def build():
     for f in files:
         if f in al:
             alias_files.append(f); continue
-        m = re.match(r'^(B\d{3}(?:\.\d+)?)(?:-ALT-([a-z])|([a-z]))$', f)
+        m = re.match(r'^(B\d{3})(?:-ALT-([a-z])|([a-z]))$', f)
         if m:
             versions.setdefault(m.group(1), []).append(m.group(2) or m.group(3)); continue
         if BEAT_RX.match(f) and f not in owner and f not in folded:

@@ -1,6 +1,6 @@
 {
  "note": "Display slots whose transcript dir or title differs from the json file; drop = old containers absorbed by a split (beats folded). Maintained by MAIN-CHAT SYNC.",
- "updated": "2026-12-13 06:35 EST",
+ "updated": "2026-12-13 06:48 EST",
  "slots": [
   {
    "json": "unit-11",
@@ -10,7 +10,7 @@
   {
    "json": "unit-16",
    "transcript_dir": "unit-12",
-   "title": "Attention: bank, context, borrowing unequal amounts (Unit 12, transcript v5 proposed, Hadi scored earlier draft 90)"
+   "title": "Attention: bank, context, borrowing unequal amounts (Unit 12, transcript v6 proposed)"
   },
   {
    "json": "unit-17",
@@ -35,7 +35,7 @@
  "extra_slots": [
   {
    "transcript_dir": "unit-14",
-   "title": "The answer + invitation: birth of transformers, Section One (Unit 14, transcript v2 proposed)"
+   "title": "The answer + invitation: birth of transformers, Chapter One (Unit 14, transcript v4 proposed, Hadi: good)"
   }
  ]
 }
