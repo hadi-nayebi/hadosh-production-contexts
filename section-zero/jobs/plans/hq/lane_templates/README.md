@@ -397,3 +397,7 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - 3267 B065 ok4/wrong1 HOLD (report+review block fixed; _landed/validator68/still498.056584 dl10:00), 13864 ok5/wrong0 caption PASS claimed stands missing44/66, 14443 B067 ok3/wrong2 (claim_path+review block fixed; still dl09:30). FAIL metadata fixed same commit, no flip without proof (L-488).
 - Check: grep REV-0923 plans/jobs/ctx/3267.md plans/jobs/ctx/13864.md plans/jobs/ctx/14443.md >=1 each.
 
+
+## 70. Main REF caption-CPS column (main 09:28 EST, main0925, GH<=4+1)
+- Same method as s68 Forward, applied next REF row (13811 U03): 3 workers split beats, chars/window CPS + speech-span, locked-vs-cut text check per beat, mismatch-unmeasured forced values labelled, never measured; missing_cells recomputed.
+- Check: grep main0925 plans/jobs/ctx/13811.md plans/context/units/unit-03/REF.md plans/context/reports/REF-U03-R.md >=1 each.
