@@ -505,3 +505,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF unchanged 38779 B. L-411 taught, Teamwork rows L-404..L-411, stamp L-411. Duplicate L-409 headings noted.
 - Fix check (audit46, due 23:30): plan_ready >=122 two collects EFFECTIVE (124 x3); 10153 verdict EFFECTIVE (done yes); Noema json>=1 NOT EFFECTIVE (3229 _landed absent, json0 cycles2325-2335) -> r-212 deadline 00:05.
 - Check: --xchk-age exit0 + xchk age<45 by 00:20 EST; Noema 6111/3229 file-countable by 00:05 (r-212); 9160 flipped/verified by dispatcher; 10362 landed.
+
+## Audit 48 — 2026-12-13 00:20 EST
+🔨 output: row 10499 TEAMWORK-AUDIT48-0020 (16 tombstone-target rows retargeted, gate --tombstone-target REFUSED 20 -> PASS; verdicts 10311/10328/10345/5033 effective-yes flipped done; xchk 6/6 cycle2345) + jobcommit queued.
+- Handoffs closed: L-404/L-406 repeat — beat: renamed but target_file still tombstone on 1823-1827/1830/1831/1964/1965/1967/1968/1969/1975/5033/6981/6986 (20 parts); oldest done-unreviewed 10311/10328/10345 verdicted from artifacts. Open: 9160 claimed active 00:12 (not stuck), done-unreviewed pile refilling (dispatcher review 0/4), flag 2346-1 done_60m=0 check 00:30.
+- Noema (Drive HQ fresh 827, n-571 00:13): r-212 00:05 missed (6111/3229/5034 pending, 3229 _landed absent, json0, gaps0 cycles2325-2345), r-215 desc_noema_v1.json absent past 00:15, local done 0/30m, takeover on. Credit: 5033 DECIDED space rows real, flipped done here; cycle2345 rev wrong 0/5,0/5,1/5 agree.
+- BRIEF unchanged 38779 B. Gates tombstone-target/xchk-age/dup-review/landed-pending/verdict-pending all PASS.
+- Fix check (audit47, due 00:05/00:20): --xchk-age PASS EFFECTIVE; 10362 done EFFECTIVE; 9160 NOT flipped (claimed, worker active) UNVERIFIABLE; Noema 6111/3229 NOT EFFECTIVE -> t-order + r-216 01:00.
+- Check: --tombstone-target exit0 by 00:50 EST; Noema desc_noema_v1.json + gaps>=1 or json>=1 by 01:00; 10499 verdict.

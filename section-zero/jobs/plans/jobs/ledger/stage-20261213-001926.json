@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "ATOM-B030-DENSITY",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B030 window +0.08s (205.903->205.983, B031 start equally) speech density 75.2->74.6% pinned rule rows 6168/6192 (row 6119)",
+  "files": [
+   "system/scenes/section-zero/b026-030.json",
+   "system/scenes/section-zero/b031-035.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "8e9338e34e72664d4f82280905eb8cc171d9ab9a"
+ }
+]

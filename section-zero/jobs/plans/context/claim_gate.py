@@ -159,6 +159,33 @@ def gate_dup_review(plans=None):
     return errs
 
 
+def gate_tombstone_target(plans=None):
+    """Audit48 repeat of L-404/L-406 (beat-id rename): 13 open rows still
+    target_file'd tombstone aliases (5033->B094a.md alias_of B094.1, 1823-1827,
+    1830/1831, 1964-1969, 1975, 6981, 6986) although beat: fields were renamed.
+    A worker writing there writes into a file tools skip. Scan open rows;
+    refuse while any target_file part is a moved/alias_of tombstone."""
+    import os, glob
+    plans = plans or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    errs=[]
+    for f in sorted(glob.glob(os.path.join(plans,'jobs','ctx','*.md'))):
+        txt=open(f,errors='ignore').read(3000)
+        fm=txt.split('---')[1] if txt.startswith('---') and txt.count('---')>=2 else ''
+        st=re.search(r'^status:\s*(\S+)',fm,re.M)
+        if not st or st.group(1) not in ('pending','claimed','running','done-unreviewed'): continue
+        tf=re.search(r'^target_file:\s*"?([^"\n]+)',fm,re.M)
+        if not tf: continue
+        for part in tf.group(1).split('+'):
+            part=part.strip().strip('"')
+            path=os.path.join(os.path.dirname(plans),part) if part.startswith('plans/') else os.path.join(plans,part)
+            if os.path.isfile(path):
+                h=open(path,errors='ignore').read(300)
+                m=re.search(r'^alias_of:\s*(\S+)',h,re.M)
+                if m or 'moved: true' in h:
+                    errs.append(f"tombstone-target REFUSED: row {os.path.basename(f)[:-3]} target {part} is a tombstone (alias_of {m.group(1) if m else '?'}; retarget target_file to the point-number file)")
+    return errs
+
+
 def gate_xchk_age(log_text, now_hm=None):
     """Audit45 repeat (flags 2044-2, 2145-2, row 9967): Noema xchk went
     stale 103m because writing it was manual prose. Refuse when the last
@@ -199,6 +226,8 @@ if __name__=="__main__":
     if len(sys.argv)>1 and sys.argv[1]=="--xchk-age":
         lp=sys.argv[2] if len(sys.argv)>2 else os.path.expanduser("~/workspace/goals/section-zero-polish-through-language-space/hidden_files/dispatcher/LOG.md")
         ee=gate_xchk_age(open(lp).read(), sys.argv[3] if len(sys.argv)>3 else None); print("xchk-age gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
+    if len(sys.argv)>1 and sys.argv[1]=="--tombstone-target":
+        ee=gate_tombstone_target(); print("tombstone-target gate:", "PASS" if not ee else f"REFUSED {len(ee)}: {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--dup-review":
         ee=gate_dup_review(); print("dup-review gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--status-log":

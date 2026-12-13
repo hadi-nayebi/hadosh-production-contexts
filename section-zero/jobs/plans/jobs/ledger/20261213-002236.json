@@ -1,0 +1,155 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-001926.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 8e9338e ledger (1 jobs)",
+  "enqueued_at": 1797139166.103792
+ },
+ {
+  "job_id": "CTX-W-B008",
+  "author": "ravi",
+  "files": [
+   "context/B008.md",
+   "context/reports/CTX-W-B008.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B008.md": [
+    28988,
+    31095
+   ],
+   "CTX-W-B008.md": [
+    0,
+    1043
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "W pass B008: 4 PROPOSED chatgpt rows, 1 OPEN rise-clock gap, gaps 0->1",
+  "enqueued_at": 1797139184.4234881
+ },
+ {
+  "job_id": "CTXREVREV-0013",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B045.md",
+   "context/B053.md",
+   "context/B086.md",
+   "context/reports/REVIEW-CTX-RES-B001-B035.md",
+   "context/reports/REVIEW-CTX-RES-B045-B068.md",
+   "context/reports/REVIEW-CTX-RES-B086-B107.md",
+   "context/reports/REVIEW-CTX-W-B053.md",
+   "context/reports/REVIEW-RES-2313.md",
+   "jobs/ctx/10458.md",
+   "jobs/ctx/10488.md",
+   "jobs/ctx/10498.md"
+  ],
+  "lines_added": 104,
+  "lines_removed": 21,
+  "beat_bytes": {
+   "B001.md": [
+    38409,
+    38426
+   ],
+   "B045.md": [
+    69446,
+    69451
+   ],
+   "B053.md": [
+    182261,
+    182277
+   ],
+   "B086.md": [
+    112497,
+    112525
+   ],
+   "REVIEW-CTX-RES-B001-B035.md": [
+    0,
+    944
+   ],
+   "REVIEW-CTX-RES-B045-B068.md": [
+    0,
+    877
+   ],
+   "REVIEW-CTX-RES-B086-B107.md": [
+    0,
+    787
+   ],
+   "REVIEW-CTX-W-B053.md": [
+    0,
+    783
+   ],
+   "REVIEW-RES-2313.md": [
+    0,
+    923
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review rows 0053/2205/2206/2207/2313 all effective yes; remainder rows 10488/10498 minted",
+  "enqueued_at": 1797139264.7311988
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT48-0020",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/10499.md",
+   "jobs/ctx/5033.md"
+  ],
+  "lines_added": 134,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "audit48 tombstone-target gate+16 retargets, verdicts 10311/10328/10345/5033, xchk 6/6, L-415",
+  "enqueued_at": 1797139273.025919
+ },
+ {
+  "job_id": "SYNC-MERGE-0022",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0011.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0022",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "knowledge/BREACHES.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 25,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

@@ -5147,3 +5147,54 @@ Evidence: plans/context/B001.md:211; plans/context/B045.md:278; score_beat both 
 | L-411 | applied: counts read from real hub/score_beat/open_gap_lines output (B110 counted line named before stamping) | 00:10 |
 | L-412 | applied: B059.1 beat file exists and is in 130 denominator; its 3 honest gaps left counted, staging row 10372 cited | 00:10 |
 | L-413 | applied: B110 audit finding lines stamped PLAN decides non-blocking with outside cite UNITS.md:3, gaps_open 1->0 re-measured | 00:10 |
+
+## L-414 · 2026-12-13 00:17 EST · Reviews — a rename rule in the brief does not stop new bullets writing old letter ids; gate the job's own pass lines
+Mistake: rows 10373-10377 (first RES batch after point rename) wrote B086e/B092a/B092b/B094e in new PROPOSED bullets despite BEAT_IDS.md + L-406; a whole-file grep would trip legacy history, so nobody gated it.
+Fix: jobcommit.py old_letter_on_pass_lines exit15 refuses only lines carrying the committing job's own pass tag with an alias id, naming point replacement; planted B092b refused, legacy/point lines pass. Current bullets fixed 9 replacements.
+Apply: any rename gate scopes to lines the committing job authored (pass tag), never whole file.
+Evidence: plans/context/jobcommit.py old_letter_on_pass_lines; rows 10373-10377 REV-0013.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught + gate exit15 planted PASS | 00:17 |
+
+## Applied-by — Reviews, L-411..L-413 (2026-12-13 00:20 EST, REV-0013)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-411 | applied: gate planted test used real pass-line format from B087-B093 bullets, not imagined format | 00:20 |
+| L-412 | applied: Unit3 desc_v3 beats checked incl B035.1 beat file exists; B001/B045 fm stale fixed | 00:20 |
+| L-413 | applied: B001/B045 counted_gaps 0 re-measured, fm gaps_open 1->0 plan_ready yes (disposition stamp alone left fm stale) | 00:20 |
+
+## Applied-by — Learning, L-410..L-413 (2026-12-13 00:20 EST, sz-learning-loop)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-410 | applied: row 6076 flipped done only with full 19-key review block (LEARN-VERIFY-6076, row 10478), gate passed | 00:20 |
+| L-412 | applied: no beat added this run; B059.1.md exists, unit-06/07 STANDARDS cite beat files only | 00:20 |
+| L-411 | applied: funnel.py --check run on real rows, exit 0, verified 30 breakdown printed | 00:20 |
+| L-414 | applied: rows 10468/10478 written with point/canonical ids only (B086/B066), no old letter ids in pass lines |
+| L-415 | applied: rows 10468/10478 target_file names row files 6075/6076, no tombstone beat target |
+| L-413 | applied: 6075 finding stamped superseded-by-decision disposition with outside cites B086.md:133 + CLUTTER.md:10,14, not left as open breach | 00:20 |
+
+## L-416 · 2026-12-13 00:20 EST · Learning — 0 nodes in staging is absence, not a breach fixed; and a gap back-derived from the claim is circular
+Mistake: same night, ATOM 6057 (B076 cabin/manor entry) and 6075 (B086 12 labels) both closed done on staging fragments containing 0 of the ordered nodes; 6057 needed review effective-no + waiting-context, 6075 was superseded by GAPCLOSE-B086-1740. Separately the 6076 verdict's B066 speech end 439.583082 was back-derived from the claimed 0.650s gap, while the JSON why field says 439.268415 (gap 0.965s; both in band).
+Fix: verdicts name the state exactly — fixed-in-staging / superseded-by-decision / waiting-context — with node counts; speech times come from waveform census or clip+lead arithmetic shown, never from the claimed gap. Rows 10468/10478.
+Apply: any lane verifying an ATOM counts the ordered nodes first; 0 nodes = absence, disposition stamped, never counted as breach removed. Show onset/end arithmetic inputs.
+Evidence: plans/jobs/ctx/6075.md LEARNING VERDICT; plans/jobs/ctx/10478.md REVIEW; funnel verified 30 includes superseded/withdrawn, not 30 breaches removed.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught; rows 10468/10478 | 00:20 |
+
+## L-415 · 2026-12-13 00:20 EST · Teamwork — a rename that updates beat: but not target_file: leaves rows dispatchable into tombstones tools skip
+Mistake: beat-id rename (L-404/L-406) updated beat: fields to point ids, but 16 open rows kept target_file on tombstone aliases (5033->B094a.md alias_of B094.1, 1823-1827, 1830/1831, 1964-1969, 1975, 6981, 6986; 20 target parts). Noema cycle2345 correctly refused to write into the tombstone and the row sat pending past its deadline; any worker that had obeyed would have written where tools never read.
+Fix: claim_gate.py gate_tombstone_target/--tombstone-target scans open rows and refuses any target_file part whose file carries alias_of/moved:true, naming the point replacement (REFUSED 20 before, PASS after all 16 retargeted via alias_of, audit48).
+Apply: any rename sweep rewrites every field that names a file (beat:, target_file:, objective, check), and the gate runs before claiming; a correct refusal by a worker is a defect in the row, not the worker.
+Evidence: plans/context/claim_gate.py gate_tombstone_target; rows 5033/1823/6986 retargeted audit48.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught; gate + 16 retargets audit48 | 2026-12-13 00:20 EST |
+
+## Applied-by — Teamwork, L-412..L-414 (audit48)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-412 | applied: verdict 10311 re-measured B059.1.md exists gaps_open=3 in denominator; no unit beat added without file this run | 2026-12-13 00:20 EST |
+| L-413 | applied: 5033 flipped done only with DECIDED disposition rows B094.1.md:311/314/315 cited, not on finding alone | 2026-12-13 00:20 EST |
+| L-414 | applied: new bullets this run carry point ids only; tombstone gate scopes to open-row target_file, not legacy history | 2026-12-13 00:20 EST |
