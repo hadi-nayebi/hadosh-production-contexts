@@ -123,7 +123,7 @@
    {
     "id": "skel-black-b072-075a",
     "type": "image",
-    "asset": "skel-black",
+    "asset": "computer-void",
     "box": [
      0,
      0,
@@ -134,7 +134,7 @@
      525.250023,
      550.757564
     ],
-    "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats. TX-U07-LOCK row 10628: window re-pinned to the locked-order beats in this fragment."
+    "why": "LAYER-B073-1 row 3301 main1005: stage-4 inside-computer void (assets/computer/void.png raw ungraded, corner RGB(2,6,8) vs cut B073 corner (0,2,4) B073.md asset.void_background) replaces skeleton black over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats; shared void for B072-B076 fragment, no tray/room/lighting. TX-U07-LOCK row 10628 window unchanged."
    },
    {
     "id": "skel-cap-b076",
@@ -279,6 +279,10 @@
   ]
  },
  "assets": {
+  "computer-void": {
+   "src": "assets/computer/void.png",
+   "note": "LAYER-B073-1 row 3301 main1005: stage-4 computer void background, raw ungraded (no b056 grade offsets), replaces skel-black for B072-B076 fragment"
+  },
   "ravi-b076": {
    "src": "assets/audio/voice/placeholder-ravi/B076_ravi.wav",
    "sha256": "b7aea8abaa6dc1806ff0db38514e875081435c1f1761e0aeb727027a6e4b3153",
