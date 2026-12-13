@@ -1,14 +1,15 @@
 {
  "_readme": [
   "b056-060: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
-  "TX-U06-LOCK (row 10372, 2026-12-13): Unit 6 LOCKED transcript (Hadi 2026-12-12 23:53, plans/context/units/unit-06/TRANSCRIPT_LOCKED.md): new B059.1 \"So let's choose a different three.\" + 2.0 s silent slot-machine roll, B060 new wording (price / carrying / time on board); B057-B059 verbatim unchanged, B061-B065 verbatim (retimed +5.740041 s with everything after B060). Ravi TTS takes B059.1_ravi.wav (speed 142, pace 5.281) + B060_ravi.wav (speed 109, pace 4.935), ASR exact, never clone voice."
+  "TX-U06-LOCK (row 10372, 2026-12-13): Unit 6 LOCKED transcript (Hadi 2026-12-12 23:53, plans/context/units/unit-06/TRANSCRIPT_LOCKED.md): new B059.1 \"So let's choose a different three.\" + 2.0 s silent slot-machine roll, B060 new wording (price / carrying / time on board); B057-B059 verbatim unchanged, B061-B065 verbatim (retimed +5.740041 s with everything after B060). Ravi TTS takes B059.1_ravi.wav (speed 142, pace 5.281) + B060_ravi.wav (speed 109, pace 4.935), ASR exact, never clone voice.",
+  "VAL-CONTIG-B056 (row 12762, 2026-12-13): whole fragment retimed +0.595522s (beats, audio clip windows, node/caption times + track keys) so B056 start 373.743401 == B055 end after row 12761 b051-055 -4.501416s shift; B060 end now 412.574900 (B061 edge is row 12763)."
  ],
  "beats": [
   {
    "id": "B056",
    "unit": "U05",
-   "start": 373.147879,
-   "end": 380.004504,
+   "start": 373.743401,
+   "end": 380.600026,
    "arc": "ARC-8",
    "written": {
     "narration": "Look back along boatness. As the shafts line up, the pattern from our second workshop photograph comes back into view."
@@ -40,8 +41,8 @@
   {
    "id": "B057",
    "unit": "U05",
-   "start": 380.004504,
-   "end": 385.733129,
+   "start": 380.600026,
+   "end": 386.328651,
    "arc": "ARC-8",
    "written": {
     "narration": "Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed."
@@ -73,8 +74,8 @@
   {
    "id": "B058",
    "unit": "U05",
-   "start": 385.733129,
-   "end": 392.806004,
+   "start": 386.328651,
+   "end": 393.401526,
    "arc": "ARC-8",
    "written": {
     "narration": "One was designed to be a home. The other was built to patrol. Where could we put that difference on our three axes?"
@@ -106,8 +107,8 @@
   {
    "id": "B059",
    "unit": "U05",
-   "start": 392.806004,
-   "end": 399.533483,
+   "start": 393.401526,
+   "end": 400.129005,
    "arc": "ARC-8",
    "written": {
     "narration": "We could describe these boats with many more properties. We chose three because we can picture three dimensions at once."
@@ -141,8 +142,8 @@
   {
    "id": "B059.1",
    "unit": "U05",
-   "start": 399.533483,
-   "end": 403.230191,
+   "start": 400.129005,
+   "end": 403.825713,
    "arc": "ARC-8",
    "written": {
     "narration": "So let's choose a different three."
@@ -174,8 +175,8 @@
   {
    "id": "B060",
    "unit": "U05",
-   "start": 403.230191,
-   "end": 411.979378,
+   "start": 403.825713,
+   "end": 412.5749,
    "arc": "ARC-8",
    "written": {
     "narration": "Try price, how much a boat can carry, and the time people spend on board. Together, they turn boats with similar uses toward similar directions."
@@ -218,8 +219,8 @@
      720
     ],
     "time": [
-     365.414546,
-     404.246045
+     366.010068,
+     404.841567
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -256,8 +257,8 @@
      720
     ],
     "time": [
-     372.271171,
-     378.249796
+     372.866693,
+     378.845318
     ],
     "why": "LAYER-B057-PICTURE: computer void under B057, closing the void->black->void seams at B056>B057 and B057>B058 film 375.551312 (B056/B058/B059/B060 already play over the void; B057 was the only skeleton-black beat in b056-060). b056-060.style.md:6 background = near-black void, no tray/room; B057.md PICTURE 13-arrow fan on near-black; ARC-8 back to local space. time = beat start film 369.822687 (abuts b056-void end node 367.689354) to caption-card end node 373.667979 (caption 0.25s overrun), node clock = film - 2.133333. grade identical to b058-void (inverse of root grade hold), box [0,0,1280,720]. Caption card above it is transparent, so the void is the visible background."
    },
@@ -271,8 +272,8 @@
      720
     ],
     "time": [
-     372.271171,
-     377.999796
+     372.866693,
+     378.595318
     ],
     "why": "LAYER-B057-PICTURE: held 13-arrow local fan + houseboat/cutter chips + size/age/speed cues replacing caption-card-only B057 (B057.md PICTURE: 13-arrow fan, tips nearly coincident bottom-centre, axis speed up/size right/age left; b056-060.style.md fan/chips/axes; ARC-8 workshop limit three at a time). Fan present at beat start before speech, locked camera, no re-entry (GAPCLOSE-B057-1010); cues keyed to live Ravi-take word onsets (houseboat 371.947, cutter 372.933, size 374.165, age 374.412, speed 374.905 film; syllable-proportional in sentence 2 anchored by silencedetect -35dB on B057_ravi.wav, 1.0-1.3s earlier than cut), not cut times. Node time = film - 2.133333, beat window to B057>B058 seam film 375.551312; B058 fan continuation still owed by its own layer job.",
     "data": {
@@ -765,11 +766,11 @@
         "tracks": {
          "opacity": [
           [
-           376.313484,
+           376.909006,
            0
           ],
           [
-           376.563484,
+           377.159006,
            1,
            "smooth"
           ]
@@ -790,27 +791,27 @@
         "tracks": {
          "opacity": [
           [
-           376.313484,
+           376.909006,
            0
           ],
           [
-           376.563484,
+           377.159006,
            1,
            "smooth"
           ]
          ],
          "scale": [
           [
-           376.313484,
+           376.909006,
            1
           ],
           [
-           376.593484,
+           377.189006,
            1.15,
            "smooth"
           ],
           [
-           377.013484,
+           377.609006,
            1,
            "smooth"
           ]
@@ -853,11 +854,11 @@
         "tracks": {
          "opacity": [
           [
-           376.560484,
+           377.156006,
            0
           ],
           [
-           376.810484,
+           377.406006,
            1,
            "smooth"
           ]
@@ -878,11 +879,11 @@
         "tracks": {
          "opacity": [
           [
-           376.560484,
+           377.156006,
            0
           ],
           [
-           376.810484,
+           377.406006,
            1,
            "smooth"
           ]
@@ -925,11 +926,11 @@
         "tracks": {
          "opacity": [
           [
-           377.053484,
+           377.649006,
            0
           ],
           [
-           377.303484,
+           377.899006,
            1,
            "smooth"
           ]
@@ -950,27 +951,27 @@
         "tracks": {
          "opacity": [
           [
-           377.053484,
+           377.649006,
            0
           ],
           [
-           377.303484,
+           377.899006,
            1,
            "smooth"
           ]
          ],
          "scale": [
           [
-           377.053484,
+           377.649006,
            1
           ],
           [
-           377.333484,
+           377.929006,
            1.15,
            "smooth"
           ],
           [
-           377.753484,
+           378.349006,
            1,
            "smooth"
           ]
@@ -1002,11 +1003,11 @@
       "tracks": {
        "opacity": [
         [
-         373.995484,
+         374.591006,
          0
         ],
         [
-         374.295484,
+         374.891006,
          1,
          "smooth"
         ]
@@ -1027,27 +1028,27 @@
       "tracks": {
        "opacity": [
         [
-         373.995484,
+         374.591006,
          0
         ],
         [
-         374.295484,
+         374.891006,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         373.995484,
+         374.591006,
          1
         ],
         [
-         374.375484,
+         374.971006,
          1.15,
          "smooth"
         ],
         [
-         374.795484,
+         375.391006,
          1,
          "smooth"
         ]
@@ -1077,11 +1078,11 @@
       "tracks": {
        "opacity": [
         [
-         374.981484,
+         375.577006,
          0
         ],
         [
-         375.281484,
+         375.877006,
          1,
          "smooth"
         ]
@@ -1102,27 +1103,27 @@
       "tracks": {
        "opacity": [
         [
-         374.981484,
+         375.577006,
          0
         ],
         [
-         375.281484,
+         375.877006,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         374.981484,
+         375.577006,
          1
         ],
         [
-         375.361484,
+         375.957006,
          1.15,
          "smooth"
         ],
         [
-         375.781484,
+         376.377006,
          1,
          "smooth"
         ]
@@ -1164,8 +1165,8 @@
      720
     ],
     "time": [
-     365.414546,
-     372.271171
+     366.010068,
+     372.866693
     ],
     "why": "ATOM-B056-1: computer void under B056 (render.py:197-207 shot '51' drawn on void; notes.py shot_notes['51']); ARC-8 back to local space (context/B056.md:31 C056-060-1); node clock = film - 2.133333, same window as skel-cap-b056"
    },
@@ -1179,17 +1180,17 @@
      720
     ],
     "time": [
-     365.414546,
-     372.271171
+     366.010068,
+     372.866693
     ],
     "tracks": {
      "opacity": [
       [
-       365.414546,
+       366.010068,
        0
       ],
       [
-       365.714546,
+       366.310068,
        1,
        "smooth"
       ]
@@ -1267,30 +1268,30 @@
       "tracks": {
        "scale": [
         [
-         367.539546,
+         368.135068,
          1
         ],
         [
-         367.689546,
+         368.285068,
          1.1,
          "smooth"
         ],
         [
-         367.889546,
+         368.485068,
          1,
          "smooth"
         ],
         [
-         368.904546,
+         369.500068,
          1
         ],
         [
-         369.054546,
+         369.650068,
          1.1,
          "smooth"
         ],
         [
-         369.254546,
+         369.850068,
          1,
          "smooth"
         ]
@@ -1334,30 +1335,30 @@
       "tracks": {
        "scale": [
         [
-         367.539546,
+         368.135068,
          1
         ],
         [
-         367.689546,
+         368.285068,
          1.1,
          "smooth"
         ],
         [
-         367.889546,
+         368.485068,
          1,
          "smooth"
         ],
         [
-         368.904546,
+         369.500068,
          1
         ],
         [
-         369.054546,
+         369.650068,
          1.1,
          "smooth"
         ],
         [
-         369.254546,
+         369.850068,
          1,
          "smooth"
         ]
@@ -1401,30 +1402,30 @@
       "tracks": {
        "scale": [
         [
-         367.539546,
+         368.135068,
          1
         ],
         [
-         367.689546,
+         368.285068,
          1.1,
          "smooth"
         ],
         [
-         367.889546,
+         368.485068,
          1,
          "smooth"
         ],
         [
-         368.904546,
+         369.500068,
          1
         ],
         [
-         369.054546,
+         369.650068,
          1.1,
          "smooth"
         ],
         [
-         369.254546,
+         369.850068,
          1,
          "smooth"
         ]
@@ -1468,30 +1469,30 @@
       "tracks": {
        "scale": [
         [
-         367.539546,
+         368.135068,
          1
         ],
         [
-         367.689546,
+         368.285068,
          1.1,
          "smooth"
         ],
         [
-         367.889546,
+         368.485068,
          1,
          "smooth"
         ],
         [
-         368.904546,
+         369.500068,
          1
         ],
         [
-         369.054546,
+         369.650068,
          1.1,
          "smooth"
         ],
         [
-         369.254546,
+         369.850068,
          1,
          "smooth"
         ]
@@ -1535,30 +1536,30 @@
       "tracks": {
        "scale": [
         [
-         367.539546,
+         368.135068,
          1
         ],
         [
-         367.689546,
+         368.285068,
          1.1,
          "smooth"
         ],
         [
-         367.889546,
+         368.485068,
          1,
          "smooth"
         ],
         [
-         368.904546,
+         369.500068,
          1
         ],
         [
-         369.054546,
+         369.650068,
          1.1,
          "smooth"
         ],
         [
-         369.254546,
+         369.850068,
          1,
          "smooth"
         ]
@@ -1602,30 +1603,30 @@
       "tracks": {
        "scale": [
         [
-         367.539546,
+         368.135068,
          1
         ],
         [
-         367.689546,
+         368.285068,
          1.1,
          "smooth"
         ],
         [
-         367.889546,
+         368.485068,
          1,
          "smooth"
         ],
         [
-         368.904546,
+         369.500068,
          1
         ],
         [
-         369.054546,
+         369.650068,
          1.1,
          "smooth"
         ],
         [
-         369.254546,
+         369.850068,
          1,
          "smooth"
         ]
@@ -1669,30 +1670,30 @@
       "tracks": {
        "scale": [
         [
-         367.539546,
+         368.135068,
          1
         ],
         [
-         367.689546,
+         368.285068,
          1.1,
          "smooth"
         ],
         [
-         367.889546,
+         368.485068,
          1,
          "smooth"
         ],
         [
-         368.904546,
+         369.500068,
          1
         ],
         [
-         369.054546,
+         369.650068,
          1.1,
          "smooth"
         ],
         [
-         369.254546,
+         369.850068,
          1,
          "smooth"
         ]
@@ -1736,30 +1737,30 @@
       "tracks": {
        "scale": [
         [
-         367.539546,
+         368.135068,
          1
         ],
         [
-         367.689546,
+         368.285068,
          1.1,
          "smooth"
         ],
         [
-         367.889546,
+         368.485068,
          1,
          "smooth"
         ],
         [
-         368.904546,
+         369.500068,
          1
         ],
         [
-         369.054546,
+         369.650068,
          1.1,
          "smooth"
         ],
         [
-         369.254546,
+         369.850068,
          1,
          "smooth"
         ]
@@ -1803,30 +1804,30 @@
       "tracks": {
        "scale": [
         [
-         367.539546,
+         368.135068,
          1
         ],
         [
-         367.689546,
+         368.285068,
          1.1,
          "smooth"
         ],
         [
-         367.889546,
+         368.485068,
          1,
          "smooth"
         ],
         [
-         368.904546,
+         369.500068,
          1
         ],
         [
-         369.054546,
+         369.650068,
          1.1,
          "smooth"
         ],
         [
-         369.254546,
+         369.850068,
          1,
          "smooth"
         ]
@@ -1870,30 +1871,30 @@
       "tracks": {
        "scale": [
         [
-         367.539546,
+         368.135068,
          1
         ],
         [
-         367.689546,
+         368.285068,
          1.1,
          "smooth"
         ],
         [
-         367.889546,
+         368.485068,
          1,
          "smooth"
         ],
         [
-         368.904546,
+         369.500068,
          1
         ],
         [
-         369.054546,
+         369.650068,
          1.1,
          "smooth"
         ],
         [
-         369.254546,
+         369.850068,
          1,
          "smooth"
         ]
@@ -1937,30 +1938,30 @@
       "tracks": {
        "scale": [
         [
-         367.539546,
+         368.135068,
          1
         ],
         [
-         367.689546,
+         368.285068,
          1.1,
          "smooth"
         ],
         [
-         367.889546,
+         368.485068,
          1,
          "smooth"
         ],
         [
-         368.904546,
+         369.500068,
          1
         ],
         [
-         369.054546,
+         369.650068,
          1.1,
          "smooth"
         ],
         [
-         369.254546,
+         369.850068,
          1,
          "smooth"
         ]
@@ -2004,30 +2005,30 @@
       "tracks": {
        "scale": [
         [
-         367.539546,
+         368.135068,
          1
         ],
         [
-         367.689546,
+         368.285068,
          1.1,
          "smooth"
         ],
         [
-         367.889546,
+         368.485068,
          1,
          "smooth"
         ],
         [
-         368.904546,
+         369.500068,
          1
         ],
         [
-         369.054546,
+         369.650068,
          1.1,
          "smooth"
         ],
         [
-         369.254546,
+         369.850068,
          1,
          "smooth"
         ]
@@ -2071,30 +2072,30 @@
       "tracks": {
        "scale": [
         [
-         367.539546,
+         368.135068,
          1
         ],
         [
-         367.689546,
+         368.285068,
          1.1,
          "smooth"
         ],
         [
-         367.889546,
+         368.485068,
          1,
          "smooth"
         ],
         [
-         368.904546,
+         369.500068,
          1
         ],
         [
-         369.054546,
+         369.650068,
          1.1,
          "smooth"
         ],
         [
-         369.254546,
+         369.850068,
          1,
          "smooth"
         ]
@@ -2114,11 +2115,11 @@
       "tracks": {
        "opacity": [
         [
-         369.848484,
+         370.444006,
          0
         ],
         [
-         371.848484,
+         372.444006,
          1,
          "smooth"
         ]
@@ -2150,16 +2151,16 @@
       "tracks": {
        "scale": [
         [
-         366.439546,
+         367.035068,
          1
         ],
         [
-         366.589546,
+         367.185068,
          1.1,
          "smooth"
         ],
         [
-         366.789546,
+         367.385068,
          1,
          "smooth"
         ]
@@ -2202,8 +2203,8 @@
      720
     ],
     "time": [
-     377.999796,
-     385.072671
+     378.595318,
+     385.668193
     ],
     "why": "LAYER-B058-1: computer void under B058, replacing skeleton black (context/B058.md PICTURE: near-black void, centred 13-arrow fan; b056-060.style.md:6 background = near-black void, no tray/room; ARC-8 back to local space, home vs patrol has no place on three axes). time = beats-table B058 film [375.551312, 382.624187] - 2.133333 (root-group node clock, same rule as b056/b059/b060-void), so it abuts b059-void start 380.490854 with no black gap at the B058>B059 seam. grade = inverse of root grade hold key (active from B056 on), same as b056/b059/b060-void, so the plate is not crushed to black. Caption card above it is transparent, so the void is the visible background."
    },
@@ -2217,8 +2218,8 @@
      720
     ],
     "time": [
-     377.999796,
-     385.072671
+     378.595318,
+     385.668193
     ],
     "why": "LAYER-B058-2 main assets: B057's held 13-arrow fan + size/age/speed axes + houseboat/cutter chips continued unchanged across B057>B058 seam film 375.551312 (no re-entry, B058.md HANDOFF; 13-arrow rule hadi 2026-12-11 16:47), plus sequential home then patrol wire cues (cut 377.133-384.600 EVENTS; ARC-8 home vs patrol has no place on three axes), cues out before question, fan/axes/chips held static through question to B058>B059 seam film 382.624187 handing the same pose to B059 and on to B060 regroup start. Node time = film - 2.133333. Pulses row 3226: home wire+label peak film 377.231 and patrol wire+label peak film 379.051 (20ms before measured onsets, 1.82s apart, SYNC.md rules 1/9); no axis/difference pulse in question (GAPCLOSE-B058-1045 static hold, no axis pulse), camera locked (row 3225), no wording change.",
     "children": [
@@ -2804,24 +2805,24 @@
       "tracks": {
        "opacity": [
         [
-         377.999796,
+         378.595318,
          1
         ],
         [
-         378.998484,
+         379.594006,
          1
         ],
         [
-         379.298484,
+         379.894006,
          0,
          "smooth"
         ],
         [
-         382.098484,
+         382.694006,
          0
         ],
         [
-         382.398484,
+         382.994006,
          1,
          "smooth"
         ]
@@ -2842,24 +2843,24 @@
       "tracks": {
        "opacity": [
         [
-         377.999796,
+         378.595318,
          1
         ],
         [
-         378.998484,
+         379.594006,
          1
         ],
         [
-         379.298484,
+         379.894006,
          0,
          "smooth"
         ],
         [
-         382.098484,
+         382.694006,
          0
         ],
         [
-         382.398484,
+         382.994006,
          1,
          "smooth"
         ]
@@ -2889,24 +2890,24 @@
       "tracks": {
        "opacity": [
         [
-         377.999796,
+         378.595318,
          1
         ],
         [
-         378.998484,
+         379.594006,
          1
         ],
         [
-         379.298484,
+         379.894006,
          0,
          "smooth"
         ],
         [
-         382.098484,
+         382.694006,
          0
         ],
         [
-         382.398484,
+         382.994006,
          1,
          "smooth"
         ]
@@ -2927,24 +2928,24 @@
       "tracks": {
        "opacity": [
         [
-         377.999796,
+         378.595318,
          1
         ],
         [
-         378.998484,
+         379.594006,
          1
         ],
         [
-         379.298484,
+         379.894006,
          0,
          "smooth"
         ],
         [
-         382.098484,
+         382.694006,
          0
         ],
         [
-         382.398484,
+         382.994006,
          1,
          "smooth"
         ]
@@ -2974,24 +2975,24 @@
       "tracks": {
        "opacity": [
         [
-         377.999796,
+         378.595318,
          0
         ],
         [
-         379.298484,
+         379.894006,
          0
         ],
         [
-         379.598484,
+         380.194006,
          1,
          "smooth"
         ],
         [
-         380.748484,
+         381.344006,
          1
         ],
         [
-         380.998484,
+         381.594006,
          0,
          "smooth"
         ]
@@ -3012,40 +3013,40 @@
       "tracks": {
        "opacity": [
         [
-         377.999796,
+         378.595318,
          0
         ],
         [
-         379.298484,
+         379.894006,
          0
         ],
         [
-         379.598484,
+         380.194006,
          1,
          "smooth"
         ],
         [
-         380.748484,
+         381.344006,
          1
         ],
         [
-         380.998484,
+         381.594006,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         379.529796,
+         380.125318,
          1
         ],
         [
-         379.679796,
+         380.275318,
          1.1,
          "smooth"
         ],
         [
-         379.879796,
+         380.475318,
          1,
          "smooth"
         ]
@@ -3066,40 +3067,40 @@
       "tracks": {
        "opacity": [
         [
-         377.999796,
+         378.595318,
          0
         ],
         [
-         379.298484,
+         379.894006,
          0
         ],
         [
-         379.598484,
+         380.194006,
          1,
          "smooth"
         ],
         [
-         380.748484,
+         381.344006,
          1
         ],
         [
-         380.998484,
+         381.594006,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         379.529796,
+         380.125318,
          1
         ],
         [
-         379.679796,
+         380.275318,
          1.1,
          "smooth"
         ],
         [
-         379.879796,
+         380.475318,
          1,
          "smooth"
         ]
@@ -3129,24 +3130,24 @@
       "tracks": {
        "opacity": [
         [
-         377.999796,
+         378.595318,
          0
         ],
         [
-         380.998484,
+         381.594006,
          0
         ],
         [
-         381.298484,
+         381.894006,
          1,
          "smooth"
         ],
         [
-         381.848484,
+         382.444006,
          1
         ],
         [
-         382.098484,
+         382.694006,
          0,
          "smooth"
         ]
@@ -3167,40 +3168,40 @@
       "tracks": {
        "opacity": [
         [
-         377.999796,
+         378.595318,
          0
         ],
         [
-         380.998484,
+         381.594006,
          0
         ],
         [
-         381.298484,
+         381.894006,
          1,
          "smooth"
         ],
         [
-         381.848484,
+         382.444006,
          1
         ],
         [
-         382.098484,
+         382.694006,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         381.349796,
+         381.945318,
          1
         ],
         [
-         381.499796,
+         382.095318,
          1.1,
          "smooth"
         ],
         [
-         381.699796,
+         382.295318,
          1,
          "smooth"
         ]
@@ -3221,40 +3222,40 @@
       "tracks": {
        "opacity": [
         [
-         377.999796,
+         378.595318,
          0
         ],
         [
-         380.998484,
+         381.594006,
          0
         ],
         [
-         381.298484,
+         381.894006,
          1,
          "smooth"
         ],
         [
-         381.848484,
+         382.444006,
          1
         ],
         [
-         382.098484,
+         382.694006,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         381.349796,
+         381.945318,
          1
         ],
         [
-         381.499796,
+         382.095318,
          1.1,
          "smooth"
         ],
         [
-         381.699796,
+         382.295318,
          1,
          "smooth"
         ]
@@ -3296,8 +3297,8 @@
      720
     ],
     "time": [
-     385.072671,
-     395.496858
+     385.668193,
+     396.09238
     ],
     "why": "ATOM-B059-1-X: computer void under B059 (render.py:161-165 shot '53a' -> purpose_return.py:30 void.copy(); cut f_0112 near-black); ARC-8 many properties, three at a time (context/B059.md:32 C056-060-4). time = beats-table B059 window film [383.089187, 389.816666] on node clock (film group clock past 33.466333: node = film - 2.133333, player.js mapClock; same rule as b056-void, row 5973). grade = inverse of root grade key 250.635 (hold, active at B059) so the plate is not crushed to black (row 5973)"
    },
@@ -3311,8 +3312,8 @@
      720
     ],
     "time": [
-     385.072671,
-     395.496858
+     385.668193,
+     396.09238
     ],
     "children": [
      {
@@ -3348,16 +3349,16 @@
       "tracks": {
        "scale": [
         [
-         386.382671,
+         386.978193,
          1
         ],
         [
-         386.532671,
+         387.128193,
          1.1,
          "smooth"
         ],
         [
-         386.732671,
+         387.328193,
          1,
          "smooth"
         ]
@@ -3401,16 +3402,16 @@
       "tracks": {
        "scale": [
         [
-         386.382671,
+         386.978193,
          1
         ],
         [
-         386.532671,
+         387.128193,
          1.1,
          "smooth"
         ],
         [
-         386.732671,
+         387.328193,
          1,
          "smooth"
         ]
@@ -3454,16 +3455,16 @@
       "tracks": {
        "scale": [
         [
-         386.382671,
+         386.978193,
          1
         ],
         [
-         386.532671,
+         387.128193,
          1.1,
          "smooth"
         ],
         [
-         386.732671,
+         387.328193,
          1,
          "smooth"
         ]
@@ -3507,16 +3508,16 @@
       "tracks": {
        "scale": [
         [
-         386.382671,
+         386.978193,
          1
         ],
         [
-         386.532671,
+         387.128193,
          1.1,
          "smooth"
         ],
         [
-         386.732671,
+         387.328193,
          1,
          "smooth"
         ]
@@ -3560,16 +3561,16 @@
       "tracks": {
        "scale": [
         [
-         386.382671,
+         386.978193,
          1
         ],
         [
-         386.532671,
+         387.128193,
          1.1,
          "smooth"
         ],
         [
-         386.732671,
+         387.328193,
          1,
          "smooth"
         ]
@@ -3613,16 +3614,16 @@
       "tracks": {
        "scale": [
         [
-         386.382671,
+         386.978193,
          1
         ],
         [
-         386.532671,
+         387.128193,
          1.1,
          "smooth"
         ],
         [
-         386.732671,
+         387.328193,
          1,
          "smooth"
         ]
@@ -3666,16 +3667,16 @@
       "tracks": {
        "scale": [
         [
-         386.382671,
+         386.978193,
          1
         ],
         [
-         386.532671,
+         387.128193,
          1.1,
          "smooth"
         ],
         [
-         386.732671,
+         387.328193,
          1,
          "smooth"
         ]
@@ -3719,16 +3720,16 @@
       "tracks": {
        "scale": [
         [
-         386.382671,
+         386.978193,
          1
         ],
         [
-         386.532671,
+         387.128193,
          1.1,
          "smooth"
         ],
         [
-         386.732671,
+         387.328193,
          1,
          "smooth"
         ]
@@ -3772,16 +3773,16 @@
       "tracks": {
        "scale": [
         [
-         386.382671,
+         386.978193,
          1
         ],
         [
-         386.532671,
+         387.128193,
          1.1,
          "smooth"
         ],
         [
-         386.732671,
+         387.328193,
          1,
          "smooth"
         ]
@@ -3825,16 +3826,16 @@
       "tracks": {
        "scale": [
         [
-         386.382671,
+         386.978193,
          1
         ],
         [
-         386.532671,
+         387.128193,
          1.1,
          "smooth"
         ],
         [
-         386.732671,
+         387.328193,
          1,
          "smooth"
         ]
@@ -3878,16 +3879,16 @@
       "tracks": {
        "scale": [
         [
-         386.382671,
+         386.978193,
          1
         ],
         [
-         386.532671,
+         387.128193,
          1.1,
          "smooth"
         ],
         [
-         386.732671,
+         387.328193,
          1,
          "smooth"
         ]
@@ -3931,16 +3932,16 @@
       "tracks": {
        "scale": [
         [
-         386.382671,
+         386.978193,
          1
         ],
         [
-         386.532671,
+         387.128193,
          1.1,
          "smooth"
         ],
         [
-         386.732671,
+         387.328193,
          1,
          "smooth"
         ]
@@ -3984,16 +3985,16 @@
       "tracks": {
        "scale": [
         [
-         386.382671,
+         386.978193,
          1
         ],
         [
-         386.532671,
+         387.128193,
          1.1,
          "smooth"
         ],
         [
-         386.732671,
+         387.328193,
          1,
          "smooth"
         ]
@@ -4070,16 +4071,16 @@
       "tracks": {
        "scale": [
         [
-         390.257671,
+         390.853193,
          1
         ],
         [
-         390.407671,
+         391.003193,
          1.1,
          "smooth"
         ],
         [
-         390.607671,
+         391.203193,
          1,
          "smooth"
         ]
@@ -4138,16 +4139,16 @@
       "tracks": {
        "scale": [
         [
-         390.257671,
+         390.853193,
          1
         ],
         [
-         390.407671,
+         391.003193,
          1.1,
          "smooth"
         ],
         [
-         390.607671,
+         391.203193,
          1,
          "smooth"
         ]
@@ -4206,16 +4207,16 @@
       "tracks": {
        "scale": [
         [
-         390.257671,
+         390.853193,
          1
         ],
         [
-         390.407671,
+         391.003193,
          1.1,
          "smooth"
         ],
         [
-         390.607671,
+         391.203193,
          1,
          "smooth"
         ]
@@ -4249,16 +4250,16 @@
       "tracks": {
        "scale": [
         [
-         386.382671,
+         386.978193,
          1
         ],
         [
-         386.532671,
+         387.128193,
          1.1,
          "smooth"
         ],
         [
-         386.732671,
+         387.328193,
          1,
          "smooth"
         ]
@@ -4283,16 +4284,16 @@
       "tracks": {
        "scale": [
         [
-         386.382671,
+         386.978193,
          1
         ],
         [
-         386.532671,
+         387.128193,
          1.1,
          "smooth"
         ],
         [
-         386.732671,
+         387.328193,
          1,
          "smooth"
         ]
@@ -4326,16 +4327,16 @@
       "tracks": {
        "scale": [
         [
-         386.382671,
+         386.978193,
          1
         ],
         [
-         386.532671,
+         387.128193,
          1.1,
          "smooth"
         ],
         [
-         386.732671,
+         387.328193,
          1,
          "smooth"
         ]
@@ -4360,16 +4361,16 @@
       "tracks": {
        "scale": [
         [
-         386.382671,
+         386.978193,
          1
         ],
         [
-         386.532671,
+         387.128193,
          1.1,
          "smooth"
         ],
         [
-         386.732671,
+         387.328193,
          1,
          "smooth"
         ]
@@ -4393,40 +4394,40 @@
       "tracks": {
        "opacity": [
         [
-         385.072671,
+         385.668193,
          0
         ],
         [
-         386.627484,
+         387.223006,
          0
         ],
         [
-         386.852484,
+         387.448006,
          1,
          "smooth"
         ],
         [
-         388.077484,
+         388.673006,
          1
         ],
         [
-         388.277484,
+         388.873006,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         387.382671,
+         387.978193,
          1
         ],
         [
-         387.532671,
+         388.128193,
          1.1,
          "smooth"
         ],
         [
-         387.732671,
+         388.328193,
          1,
          "smooth"
         ]
@@ -4451,40 +4452,40 @@
       "tracks": {
        "opacity": [
         [
-         385.072671,
+         385.668193,
          0
         ],
         [
-         386.694484,
+         387.290006,
          0
         ],
         [
-         386.919484,
+         387.515006,
          1,
          "smooth"
         ],
         [
-         388.077484,
+         388.673006,
          1
         ],
         [
-         388.277484,
+         388.873006,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         387.382671,
+         387.978193,
          1
         ],
         [
-         387.532671,
+         388.128193,
          1.1,
          "smooth"
         ],
         [
-         387.732671,
+         388.328193,
          1,
          "smooth"
         ]
@@ -4509,40 +4510,40 @@
       "tracks": {
        "opacity": [
         [
-         385.072671,
+         385.668193,
          0
         ],
         [
-         386.761484,
+         387.357006,
          0
         ],
         [
-         386.986484,
+         387.582006,
          1,
          "smooth"
         ],
         [
-         388.077484,
+         388.673006,
          1
         ],
         [
-         388.277484,
+         388.873006,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         387.382671,
+         387.978193,
          1
         ],
         [
-         387.532671,
+         388.128193,
          1.1,
          "smooth"
         ],
         [
-         387.732671,
+         388.328193,
          1,
          "smooth"
         ]
@@ -4567,40 +4568,40 @@
       "tracks": {
        "opacity": [
         [
-         385.072671,
+         385.668193,
          0
         ],
         [
-         386.828484,
+         387.424006,
          0
         ],
         [
-         387.053484,
+         387.649006,
          1,
          "smooth"
         ],
         [
-         388.077484,
+         388.673006,
          1
         ],
         [
-         388.277484,
+         388.873006,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         387.382671,
+         387.978193,
          1
         ],
         [
-         387.532671,
+         388.128193,
          1.1,
          "smooth"
         ],
         [
-         387.732671,
+         388.328193,
          1,
          "smooth"
         ]
@@ -4617,21 +4618,21 @@
     "tracks": {
      "scale": [
       [
-       385.072671,
+       385.668193,
        1
       ],
       [
-       395.496858,
+       396.09238,
        1
       ]
      ],
      "angle": [
       [
-       385.072671,
+       385.668193,
        0
       ],
       [
-       395.496858,
+       396.09238,
        0
       ]
      ]
@@ -4670,8 +4671,8 @@
      720
     ],
     "time": [
-     395.496858,
-     404.246045
+     396.09238,
+     404.841567
     ],
     "why": "LAYER-B060-1: computer void under B060 (context/B060.md ASSETS A1 + asset.void_plate: cut@391.5/396.9 near-black void, recipe = b059-void; purpose_return.py:30 im=void.copy(); b056-060.style.md:6 background = near-black void). time = beats-table B060 film [389.351666, 396.05752] - 2.133333 (node clock, same rule as b059-void), so it abuts b059-void end 387.218333 with no black gap and ends where b061-065 skel-black starts 393.924187. grade = inverse of root grade hold key (active from B056 on), same as b056/b059-void."
    },
@@ -4685,8 +4686,8 @@
      720
     ],
     "time": [
-     395.496858,
-     404.246045
+     396.09238,
+     404.841567
     ],
     "origin": [
      0.5,
@@ -4695,16 +4696,16 @@
     "tracks": {
      "scale": [
       [
-       397.796858,
+       398.39238,
        1
       ],
       [
-       397.946858,
+       398.54238,
        1.1,
        "smooth"
       ],
       [
-       398.146858,
+       398.74238,
        1,
        "smooth"
       ]
@@ -4792,68 +4793,68 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -21.0847
         ],
         [
-         397.770525,
+         398.366047,
          -17.4366,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -9.8139,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -2.8905,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.8721
         ],
         [
-         397.770525,
+         398.366047,
          0.8834,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.9203,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.9721,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -4887,79 +4888,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -21.0847
         ],
         [
-         397.770525,
+         398.366047,
          -17.4366,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -9.8139,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -2.8905,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.8721
         ],
         [
-         397.770525,
+         398.366047,
          0.8834,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.9203,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.9721,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -4993,79 +4994,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -21.0847
         ],
         [
-         397.770525,
+         398.366047,
          -17.4366,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -9.8139,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -2.8905,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.8721
         ],
         [
-         397.770525,
+         398.366047,
          0.8834,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.9203,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.9721,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -5096,133 +5097,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          525.7
         ],
         [
-         397.770525,
+         398.366047,
          520.9344,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          510.45,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          499.9656,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          495.2,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          495.2
         ],
         [
-         400.021858,
+         400.61738,
          482.92,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          495.2,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          396.3
         ],
         [
-         397.770525,
+         398.366047,
          390.9875,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          379.3,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          367.6125,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          362.3,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          362.3
         ],
         [
-         400.021858,
+         400.61738,
          364.73,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          362.3,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          0.0
         ],
         [
-         397.770525,
+         398.366047,
          3.2945,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          10.5424,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          17.7902,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          21.0847,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -5253,133 +5254,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          525.7
         ],
         [
-         397.770525,
+         398.366047,
          520.9344,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          510.45,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          499.9656,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          495.2,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          495.2
         ],
         [
-         400.021858,
+         400.61738,
          482.92,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          495.2,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          396.3
         ],
         [
-         397.770525,
+         398.366047,
          390.9875,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          379.3,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          367.6125,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          362.3,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          362.3
         ],
         [
-         400.021858,
+         400.61738,
          364.73,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          362.3,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          0.0
         ],
         [
-         397.770525,
+         398.366047,
          3.2945,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          10.5424,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          17.7902,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          21.0847,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -5415,68 +5416,68 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          20.0174
         ],
         [
-         397.770525,
+         398.366047,
          16.874,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          9.9079,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          3.0386,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.9803
         ],
         [
-         397.770525,
+         398.366047,
          0.9754,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.9751,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.9891,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -5510,79 +5511,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          20.0174
         ],
         [
-         397.770525,
+         398.366047,
          16.874,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          9.9079,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          3.0386,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.9803
         ],
         [
-         397.770525,
+         398.366047,
          0.9754,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.9751,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.9891,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -5616,79 +5617,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          20.0174
         ],
         [
-         397.770525,
+         398.366047,
          16.874,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          9.9079,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          3.0386,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.9803
         ],
         [
-         397.770525,
+         398.366047,
          0.9754,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.9751,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.9891,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -5719,133 +5720,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          497.7
         ],
         [
-         397.770525,
+         398.366047,
          499.5438,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          503.6,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          507.6562,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          509.5,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          509.5
         ],
         [
-         400.021858,
+         400.61738,
          498.65,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          509.5,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          357.5
         ],
         [
-         397.770525,
+         398.366047,
          363.9375,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          378.1,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          392.2625,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          398.7,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          398.7
         ],
         [
-         400.021858,
+         400.61738,
          404.77,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          398.7,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          -0.0
         ],
         [
-         397.770525,
+         398.366047,
          -3.1277,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -10.0087,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -16.8897,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          -20.0174,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -5876,133 +5877,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          497.7
         ],
         [
-         397.770525,
+         398.366047,
          499.5438,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          503.6,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          507.6562,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          509.5,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          509.5
         ],
         [
-         400.021858,
+         400.61738,
          498.65,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          509.5,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          357.5
         ],
         [
-         397.770525,
+         398.366047,
          363.9375,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          378.1,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          392.2625,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          398.7,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          398.7
         ],
         [
-         400.021858,
+         400.61738,
          404.77,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          398.7,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          -0.0
         ],
         [
-         397.770525,
+         398.366047,
          -3.1277,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -10.0087,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -16.8897,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          -20.0174,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -6038,68 +6039,68 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -59.4867
         ],
         [
-         397.770525,
+         398.366047,
          -53.7255,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -36.1304,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -11.7591,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          1.0
         ],
         [
-         397.770525,
+         398.366047,
          0.9016,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.7306,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.6605,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.6724,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -6133,79 +6134,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -59.4867
         ],
         [
-         397.770525,
+         398.366047,
          -53.7255,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -36.1304,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -11.7591,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          1.0
         ],
         [
-         397.770525,
+         398.366047,
          0.9016,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.7306,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.6605,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.6724,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -6239,79 +6240,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -59.4867
         ],
         [
-         397.770525,
+         398.366047,
          -53.7255,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -36.1304,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -11.7591,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          1.0
         ],
         [
-         397.770525,
+         398.366047,
          0.9016,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.7306,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.6605,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.6724,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -6342,133 +6343,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          821.8
         ],
         [
-         397.770525,
+         398.366047,
          798.8,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          748.2,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          697.6,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          674.6,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          674.6
         ],
         [
-         400.021858,
+         400.61738,
          680.26,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          674.6,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          360.4
         ],
         [
-         397.770525,
+         398.366047,
          376.5406,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          412.05,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          447.5594,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          463.7,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          463.7
         ],
         [
-         400.021858,
+         400.61738,
          476.27,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          463.7,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          0.0
         ],
         [
-         397.770525,
+         398.366047,
          9.2948,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          29.7433,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          50.1919,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          59.4867,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -6499,133 +6500,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          821.8
         ],
         [
-         397.770525,
+         398.366047,
          798.8,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          748.2,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          697.6,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          674.6,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          674.6
         ],
         [
-         400.021858,
+         400.61738,
          680.26,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          674.6,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          360.4
         ],
         [
-         397.770525,
+         398.366047,
          376.5406,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          412.05,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          447.5594,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          463.7,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          463.7
         ],
         [
-         400.021858,
+         400.61738,
          476.27,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          463.7,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          0.0
         ],
         [
-         397.770525,
+         398.366047,
          9.2948,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          29.7433,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          50.1919,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          59.4867,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -6661,68 +6662,68 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -213.7406
         ],
         [
-         397.770525,
+         398.366047,
          -231.177,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -335.9628,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -356.9381,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.4815
         ],
         [
-         397.770525,
+         398.366047,
          0.2896,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.3283,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.7823,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -6756,79 +6757,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -213.7406
         ],
         [
-         397.770525,
+         398.366047,
          -231.177,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -335.9628,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -356.9381,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.4815
         ],
         [
-         397.770525,
+         398.366047,
          0.2896,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.3283,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.7823,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -6862,79 +6863,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -213.7406
         ],
         [
-         397.770525,
+         398.366047,
          -231.177,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -335.9628,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -356.9381,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.4815
         ],
         [
-         397.770525,
+         398.366047,
          0.2896,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.3283,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.7823,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -6965,133 +6966,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          675.6
         ],
         [
-         397.770525,
+         398.366047,
          643.7562,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          573.7,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          503.6438,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          471.8,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          471.8
         ],
         [
-         400.021858,
+         400.61738,
          457.18,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          471.8,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          297.5
         ],
         [
-         397.770525,
+         398.366047,
          304.375,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          319.5,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          334.625,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          341.5,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          341.5
         ],
         [
-         400.021858,
+         400.61738,
          341.85,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          341.5,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          -0.0
         ],
         [
-         397.770525,
+         398.366047,
          -22.853,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -73.1297,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -123.4063,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          -146.2594,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -7122,133 +7123,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          675.6
         ],
         [
-         397.770525,
+         398.366047,
          643.7562,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          573.7,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          503.6438,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          471.8,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          471.8
         ],
         [
-         400.021858,
+         400.61738,
          457.18,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          471.8,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          297.5
         ],
         [
-         397.770525,
+         398.366047,
          304.375,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          319.5,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          334.625,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          341.5,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          341.5
         ],
         [
-         400.021858,
+         400.61738,
          341.85,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          341.5,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          -0.0
         ],
         [
-         397.770525,
+         398.366047,
          -22.853,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -73.1297,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -123.4063,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          -146.2594,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -7284,68 +7285,68 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -289.2669
         ],
         [
-         397.770525,
+         398.366047,
          -292.353,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -304.315,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          24.9674,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          1.0
         ],
         [
-         397.770525,
+         398.366047,
          0.8612,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.5715,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.3494,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.3143,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -7379,79 +7380,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -289.2669
         ],
         [
-         397.770525,
+         398.366047,
          -292.353,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -304.315,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          24.9674,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          1.0
         ],
         [
-         397.770525,
+         398.366047,
          0.8612,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.5715,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.3494,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.3143,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -7485,79 +7486,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -289.2669
         ],
         [
-         397.770525,
+         398.366047,
          -292.353,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -304.315,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          24.9674,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          1.0
         ],
         [
-         397.770525,
+         398.366047,
          0.8612,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.5715,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.3494,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.3143,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -7588,133 +7589,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          389.1
         ],
         [
-         397.770525,
+         398.366047,
          415.0219,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          472.05,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          529.0781,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          555.0,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          555.0
         ],
         [
-         400.021858,
+         400.61738,
          548.7,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          555.0,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          205.7
         ],
         [
-         397.770525,
+         398.366047,
          234.8406,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          298.95,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          363.0594,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          392.2,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          392.2
         ],
         [
-         400.021858,
+         400.61738,
          397.62,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          392.2,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          -0.0
         ],
         [
-         397.770525,
+         398.366047,
          -11.052,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -35.3666,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -59.6811,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          -70.7331,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -7745,133 +7746,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          389.1
         ],
         [
-         397.770525,
+         398.366047,
          415.0219,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          472.05,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          529.0781,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          555.0,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          555.0
         ],
         [
-         400.021858,
+         400.61738,
          548.7,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          555.0,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          205.7
         ],
         [
-         397.770525,
+         398.366047,
          234.8406,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          298.95,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          363.0594,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          392.2,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          392.2
         ],
         [
-         400.021858,
+         400.61738,
          397.62,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          392.2,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          -0.0
         ],
         [
-         397.770525,
+         398.366047,
          -11.052,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -35.3666,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -59.6811,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          -70.7331,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -7907,68 +7908,68 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          86.2008
         ],
         [
-         397.770525,
+         398.366047,
          72.4979,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          35.3327,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          7.7736,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.7456
         ],
         [
-         397.770525,
+         398.366047,
          0.6581,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.6432,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.8594,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -8002,79 +8003,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          86.2008
         ],
         [
-         397.770525,
+         398.366047,
          72.4979,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          35.3327,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          7.7736,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.7456
         ],
         [
-         397.770525,
+         398.366047,
          0.6581,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.6432,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.8594,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -8108,79 +8109,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          86.2008
         ],
         [
-         397.770525,
+         398.366047,
          72.4979,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          35.3327,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          7.7736,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.7456
         ],
         [
-         397.770525,
+         398.366047,
          0.6581,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.6432,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.8594,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -8211,133 +8212,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          517.8
         ],
         [
-         397.770525,
+         398.366047,
          549.0031,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          617.65,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          686.2969,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          717.5,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          717.5
         ],
         [
-         400.021858,
+         400.61738,
          727.45,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          717.5,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          419.0
         ],
         [
-         397.770525,
+         398.366047,
          428.4219,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          449.15,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          469.8781,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          479.3,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          479.3
         ],
         [
-         400.021858,
+         400.61738,
          493.43,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          479.3,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          -0.0
         ],
         [
-         397.770525,
+         398.366047,
          -13.4689,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -43.1004,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -72.7319,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          -86.2008,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -8368,133 +8369,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          517.8
         ],
         [
-         397.770525,
+         398.366047,
          549.0031,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          617.65,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          686.2969,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          717.5,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          717.5
         ],
         [
-         400.021858,
+         400.61738,
          727.45,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          717.5,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          419.0
         ],
         [
-         397.770525,
+         398.366047,
          428.4219,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          449.15,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          469.8781,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          479.3,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          479.3
         ],
         [
-         400.021858,
+         400.61738,
          493.43,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          479.3,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          -0.0
         ],
         [
-         397.770525,
+         398.366047,
          -13.4689,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -43.1004,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -72.7319,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          -86.2008,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -8530,68 +8531,68 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          89.2209
         ],
         [
-         397.770525,
+         398.366047,
          72.9216,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          32.0184,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          6.6511,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.6307
         ],
         [
-         397.770525,
+         398.366047,
          0.5567,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.5948,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.8508,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -8625,79 +8626,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          89.2209
         ],
         [
-         397.770525,
+         398.366047,
          72.9216,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          32.0184,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          6.6511,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.6307
         ],
         [
-         397.770525,
+         398.366047,
          0.5567,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.5948,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.8508,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -8731,79 +8732,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          89.2209
         ],
         [
-         397.770525,
+         398.366047,
          72.9216,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          32.0184,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          6.6511,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.6307
         ],
         [
-         397.770525,
+         398.366047,
          0.5567,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.5948,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.8508,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -8834,133 +8835,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          719.5
         ],
         [
-         397.770525,
+         398.366047,
          696.0312,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          644.4,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          592.7688,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          569.3,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          569.3
         ],
         [
-         400.021858,
+         400.61738,
          564.43,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          569.3,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          305.9
         ],
         [
-         397.770525,
+         398.366047,
          285.6656,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          241.15,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          196.6344,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          176.4,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          176.4
         ],
         [
-         400.021858,
+         400.61738,
          160.24,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          176.4,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          -0.0
         ],
         [
-         397.770525,
+         398.366047,
          -13.9408,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -44.6104,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -75.2801,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          -89.2209,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -8991,133 +8992,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          719.5
         ],
         [
-         397.770525,
+         398.366047,
          696.0312,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          644.4,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          592.7688,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          569.3,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          569.3
         ],
         [
-         400.021858,
+         400.61738,
          564.43,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          569.3,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          305.9
         ],
         [
-         397.770525,
+         398.366047,
          285.6656,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          241.15,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          196.6344,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          176.4,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          176.4
         ],
         [
-         400.021858,
+         400.61738,
          160.24,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          176.4,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          -0.0
         ],
         [
-         397.770525,
+         398.366047,
          -13.9408,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -44.6104,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -75.2801,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          -89.2209,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -9153,68 +9154,68 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -33.7074
         ],
         [
-         397.770525,
+         398.366047,
          -29.0761,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -17.7941,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -5.5834,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          1.0
         ],
         [
-         397.770525,
+         398.366047,
          0.9635,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.908,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.8912,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.8972,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -9248,79 +9249,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -33.7074
         ],
         [
-         397.770525,
+         398.366047,
          -29.0761,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -17.7941,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -5.5834,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          1.0
         ],
         [
-         397.770525,
+         398.366047,
          0.9635,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.908,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.8912,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.8972,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -9354,79 +9355,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -33.7074
         ],
         [
-         397.770525,
+         398.366047,
          -29.0761,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -17.7941,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -5.5834,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          1.0
         ],
         [
-         397.770525,
+         398.366047,
          0.9635,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.908,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.8912,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.8972,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -9457,133 +9458,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          851.1
         ],
         [
-         397.770525,
+         398.366047,
          837.3344,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          807.05,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          776.7656,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          763.0,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          763.0
         ],
         [
-         400.021858,
+         400.61738,
          777.5,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          763.0,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          396.2
         ],
         [
-         397.770525,
+         398.366047,
          412.0281,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          446.85,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          481.6719,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          497.5,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          497.5
         ],
         [
-         400.021858,
+         400.61738,
          513.45,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          497.5,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          0.0
         ],
         [
-         397.770525,
+         398.366047,
          5.2668,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          16.8537,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          28.4406,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          33.7074,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -9614,133 +9615,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          851.1
         ],
         [
-         397.770525,
+         398.366047,
          837.3344,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          807.05,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          776.7656,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          763.0,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          763.0
         ],
         [
-         400.021858,
+         400.61738,
          777.5,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          763.0,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          396.2
         ],
         [
-         397.770525,
+         398.366047,
          412.0281,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          446.85,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          481.6719,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          497.5,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          497.5
         ],
         [
-         400.021858,
+         400.61738,
          513.45,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          497.5,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          0.0
         ],
         [
-         397.770525,
+         398.366047,
          5.2668,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          16.8537,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          28.4406,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          33.7074,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -9776,68 +9777,68 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          79.9855
         ],
         [
-         397.770525,
+         398.366047,
          69.2937,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          38.3448,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          9.3861,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.9337
         ],
         [
-         397.770525,
+         398.366047,
          0.8294,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.741,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.8809,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -9871,79 +9872,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          79.9855
         ],
         [
-         397.770525,
+         398.366047,
          69.2937,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          38.3448,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          9.3861,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.9337
         ],
         [
-         397.770525,
+         398.366047,
          0.8294,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.741,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.8809,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -9977,79 +9978,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          79.9855
         ],
         [
-         397.770525,
+         398.366047,
          69.2937,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          38.3448,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          9.3861,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.9337
         ],
         [
-         397.770525,
+         398.366047,
          0.8294,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.741,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.8809,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -10080,133 +10081,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          786.1
         ],
         [
-         397.770525,
+         398.366047,
          754.4594,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          684.85,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          615.2406,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          583.6,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          583.6
         ],
         [
-         400.021858,
+         400.61738,
          580.16,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          583.6,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          275.7
         ],
         [
-         397.770525,
+         398.366047,
          255.9188,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          212.4,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          168.8812,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          149.1,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          149.1
         ],
         [
-         400.021858,
+         400.61738,
          130.21,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          149.1,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          -0.0
         ],
         [
-         397.770525,
+         398.366047,
          -12.4977,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -39.9928,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -67.4878,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          -79.9855,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -10237,133 +10238,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          786.1
         ],
         [
-         397.770525,
+         398.366047,
          754.4594,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          684.85,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          615.2406,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          583.6,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          583.6
         ],
         [
-         400.021858,
+         400.61738,
          580.16,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          583.6,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          275.7
         ],
         [
-         397.770525,
+         398.366047,
          255.9188,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          212.4,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          168.8812,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          149.1,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          149.1
         ],
         [
-         400.021858,
+         400.61738,
          130.21,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          149.1,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          -0.0
         ],
         [
-         397.770525,
+         398.366047,
          -12.4977,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -39.9928,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -67.4878,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          -79.9855,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -10399,68 +10400,68 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -263.3785
         ],
         [
-         397.770525,
+         398.366047,
          -272.8348,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -307.8886,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          11.9797,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          1.0
         ],
         [
-         397.770525,
+         398.366047,
          0.8391,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.6293,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.7478,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.8883,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -10494,79 +10495,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -263.3785
         ],
         [
-         397.770525,
+         398.366047,
          -272.8348,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -307.8886,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          11.9797,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          1.0
         ],
         [
-         397.770525,
+         398.366047,
          0.8391,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.6293,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.7478,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.8883,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -10600,79 +10601,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -263.3785
         ],
         [
-         397.770525,
+         398.366047,
          -272.8348,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -307.8886,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          11.9797,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          1.0
         ],
         [
-         397.770525,
+         398.366047,
          0.8391,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.6293,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.7478,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.8883,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -10703,133 +10704,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          538.0
         ],
         [
-         397.770525,
+         398.366047,
          530.0938,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          512.7,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          495.3062,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          487.4,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          487.4
         ],
         [
-         400.021858,
+         400.61738,
          474.34,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          487.4,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          180.7
         ],
         [
-         397.770525,
+         398.366047,
          218.825,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          302.7,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          386.575,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          424.7,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          424.7
         ],
         [
-         400.021858,
+         400.61738,
          433.37,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          424.7,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          -0.0
         ],
         [
-         397.770525,
+         398.366047,
          -15.0971,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -48.3107,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -81.5244,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          -96.6215,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -10860,133 +10861,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          538.0
         ],
         [
-         397.770525,
+         398.366047,
          530.0938,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          512.7,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          495.3062,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          487.4,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          487.4
         ],
         [
-         400.021858,
+         400.61738,
          474.34,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          487.4,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          180.7
         ],
         [
-         397.770525,
+         398.366047,
          218.825,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          302.7,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          386.575,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          424.7,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          424.7
         ],
         [
-         400.021858,
+         400.61738,
          433.37,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          424.7,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          -0.0
         ],
         [
-         397.770525,
+         398.366047,
          -15.0971,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -48.3107,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -81.5244,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          -96.6215,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -11022,68 +11023,68 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          154.309
         ],
         [
-         397.770525,
+         398.366047,
          140.8139,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          21.6298,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          2.5153,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.5014
         ],
         [
-         397.770525,
+         398.366047,
          0.2903,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.2948,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.7739,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -11117,79 +11118,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          154.309
         ],
         [
-         397.770525,
+         398.366047,
          140.8139,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          21.6298,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          2.5153,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.5014
         ],
         [
-         397.770525,
+         398.366047,
          0.2903,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.2948,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.7739,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -11223,79 +11224,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          154.309
         ],
         [
-         397.770525,
+         398.366047,
          140.8139,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          21.6298,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          2.5153,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.5014
         ],
         [
-         397.770525,
+         398.366047,
          0.2903,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.2948,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.7739,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -11326,133 +11327,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          547.7
         ],
         [
-         397.770525,
+         398.366047,
          600.0281,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          715.15,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          830.2719,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          882.6,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          882.6
         ],
         [
-         400.021858,
+         400.61738,
          909.06,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          882.6,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          497.9
         ],
         [
-         397.770525,
+         398.366047,
          437.5094,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          304.65,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          171.7906,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          111.4,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          111.4
         ],
         [
-         400.021858,
+         400.61738,
          88.74,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          111.4,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          -0.0
         ],
         [
-         397.770525,
+         398.366047,
          -24.1108,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -77.1545,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -130.1982,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          -154.309,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -11483,133 +11484,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          547.7
         ],
         [
-         397.770525,
+         398.366047,
          600.0281,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          715.15,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          830.2719,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          882.6,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          882.6
         ],
         [
-         400.021858,
+         400.61738,
          909.06,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          882.6,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          497.9
         ],
         [
-         397.770525,
+         398.366047,
          437.5094,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          304.65,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          171.7906,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          111.4,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          111.4
         ],
         [
-         400.021858,
+         400.61738,
          88.74,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          111.4,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          -0.0
         ],
         [
-         397.770525,
+         398.366047,
          -24.1108,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -77.1545,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -130.1982,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          -154.309,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -11645,68 +11646,68 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -127.1464
         ],
         [
-         397.770525,
+         398.366047,
          -110.217,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -36.6375,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -5.3921,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.5968
         ],
         [
-         397.770525,
+         398.366047,
          0.4277,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.3986,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.7909,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -11740,79 +11741,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -127.1464
         ],
         [
-         397.770525,
+         398.366047,
          -110.217,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -36.6375,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -5.3921,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.5968
         ],
         [
-         397.770525,
+         398.366047,
          0.4277,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.3986,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.7909,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -11846,79 +11847,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          -127.1464
         ],
         [
-         397.770525,
+         398.366047,
          -110.217,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -36.6375,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -5.3921,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.5968
         ],
         [
-         397.770525,
+         398.366047,
          0.4277,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.3986,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.7909,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -11949,133 +11950,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          610.1
         ],
         [
-         397.770525,
+         398.366047,
          639.8812,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          705.4,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          770.9188,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          800.7,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          800.7
         ],
         [
-         400.021858,
+         400.61738,
          818.97,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          800.7,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          207.2
         ],
         [
-         397.770525,
+         398.366047,
          246.6688,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          333.5,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          420.3312,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          459.8,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          459.8
         ],
         [
-         400.021858,
+         400.61738,
          471.98,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          459.8,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          0.0
         ],
         [
-         397.770525,
+         398.366047,
          19.8666,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          63.5732,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          107.2798,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          127.1464,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -12106,133 +12107,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          610.1
         ],
         [
-         397.770525,
+         398.366047,
          639.8812,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          705.4,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          770.9188,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          800.7,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          800.7
         ],
         [
-         400.021858,
+         400.61738,
          818.97,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          800.7,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          207.2
         ],
         [
-         397.770525,
+         398.366047,
          246.6688,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          333.5,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          420.3312,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          459.8,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          459.8
         ],
         [
-         400.021858,
+         400.61738,
          471.98,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          459.8,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          0.0
         ],
         [
-         397.770525,
+         398.366047,
          19.8666,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          63.5732,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          107.2798,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          127.1464,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -12268,68 +12269,68 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          227.5548
         ],
         [
-         397.770525,
+         398.366047,
          239.6739,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -49.1297,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -6.5593,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.7614
         ],
         [
-         397.770525,
+         398.366047,
          0.5492,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.3715,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.7685,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -12363,79 +12364,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          227.5548
         ],
         [
-         397.770525,
+         398.366047,
          239.6739,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -49.1297,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -6.5593,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.7614
         ],
         [
-         397.770525,
+         398.366047,
          0.5492,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.3715,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.7685,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -12469,79 +12470,79 @@
       "tracks": {
        "angle": [
         [
-         397.345525,
+         397.941047,
          227.5548
         ],
         [
-         397.770525,
+         398.366047,
          239.6739,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          -49.1297,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          -6.5593,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          0.0,
          "smooth"
         ]
        ],
        "draw": [
         [
-         397.345525,
+         397.941047,
          0.7614
         ],
         [
-         397.770525,
+         398.366047,
          0.5492,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          0.3715,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          0.7685,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          1.0,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -12572,133 +12573,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          553.7
         ],
         [
-         397.770525,
+         398.366047,
          549.0281,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          538.75,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          528.4719,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          523.8,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          523.8
         ],
         [
-         400.021858,
+         400.61738,
          514.38,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          523.8,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          494.0
         ],
         [
-         397.770525,
+         398.366047,
          438.2812,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          315.7,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          193.1187,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          137.4,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          137.4
         ],
         [
-         400.021858,
+         400.61738,
          117.34,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          137.4,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          0.0
         ],
         [
-         397.770525,
+         398.366047,
          20.6946,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          66.2226,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          111.7506,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          132.4452,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          1
         ],
         [
-         399.045525,
+         399.641047,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -12729,133 +12730,133 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          553.7
         ],
         [
-         397.770525,
+         398.366047,
          549.0281,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          538.75,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          528.4719,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          523.8,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          523.8
         ],
         [
-         400.021858,
+         400.61738,
          514.38,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          523.8,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          494.0
         ],
         [
-         397.770525,
+         398.366047,
          438.2812,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          315.7,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          193.1187,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          137.4,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          137.4
         ],
         [
-         400.021858,
+         400.61738,
          117.34,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          137.4,
          "smooth"
         ]
        ],
        "angle": [
         [
-         397.345525,
+         397.941047,
          0.0
         ],
         [
-         397.770525,
+         398.366047,
          20.6946,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          66.2226,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          111.7506,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          132.4452,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         397.345525,
+         397.941047,
          0
         ],
         [
-         399.045525,
+         399.641047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -12915,11 +12916,11 @@
         "tracks": {
          "opacity": [
           [
-           396.995525,
+           397.591047,
            1
           ],
           [
-           397.495525,
+           398.091047,
            0,
            "smooth"
           ]
@@ -12940,11 +12941,11 @@
         "tracks": {
          "opacity": [
           [
-           396.995525,
+           397.591047,
            1
           ],
           [
-           397.495525,
+           398.091047,
            0,
            "smooth"
           ]
@@ -12987,11 +12988,11 @@
         "tracks": {
          "opacity": [
           [
-           396.995525,
+           397.591047,
            1
           ],
           [
-           397.495525,
+           398.091047,
            0,
            "smooth"
           ]
@@ -13012,11 +13013,11 @@
         "tracks": {
          "opacity": [
           [
-           396.995525,
+           397.591047,
            1
           ],
           [
-           397.495525,
+           398.091047,
            0,
            "smooth"
           ]
@@ -13059,11 +13060,11 @@
         "tracks": {
          "opacity": [
           [
-           396.995525,
+           397.591047,
            1
           ],
           [
-           397.495525,
+           398.091047,
            0,
            "smooth"
           ]
@@ -13084,11 +13085,11 @@
         "tracks": {
          "opacity": [
           [
-           396.995525,
+           397.591047,
            1
           ],
           [
-           397.495525,
+           398.091047,
            0,
            "smooth"
           ]
@@ -13119,11 +13120,11 @@
       "tracks": {
        "catch": [
         [
-         395.496858,
+         396.09238,
          1
         ],
         [
-         404.246045,
+         404.841567,
          1
         ]
        ]
@@ -13143,96 +13144,96 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          284.7
         ],
         [
-         397.770525,
+         398.366047,
          383.9031,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          602.15,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          820.3969,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          919.6,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          919.6
         ],
         [
-         400.021858,
+         400.61738,
          961.06,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          919.6,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          523.9
         ],
         [
-         397.770525,
+         398.366047,
          480.8821,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          350.65,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          146.4134,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          37.4,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          37.4
         ],
         [
-         400.021858,
+         400.61738,
          8.34,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          37.4,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -13262,11 +13263,11 @@
       "tracks": {
        "catch": [
         [
-         395.496858,
+         396.09238,
          1
         ],
         [
-         404.246045,
+         404.841567,
          1
         ]
        ]
@@ -13286,96 +13287,96 @@
       "tracks": {
        "x": [
         [
-         397.345525,
+         397.941047,
          619.7
         ],
         [
-         397.770525,
+         398.366047,
          568.1531,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          454.75,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          341.3469,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          289.8,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          289.8
         ],
         [
-         400.021858,
+         400.61738,
          263.38,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          289.8,
          "smooth"
         ]
        ],
        "y": [
         [
-         397.345525,
+         397.941047,
          522.0
         ],
         [
-         397.770525,
+         398.366047,
          421.096,
          "smooth"
         ],
         [
-         398.195525,
+         398.791047,
          234.7,
          "smooth"
         ],
         [
-         398.620525,
+         399.216047,
          122.3085,
          "smooth"
         ],
         [
-         399.045525,
+         399.641047,
          87.4,
          "smooth"
         ],
         [
-         399.871858,
+         400.46738,
          87.4
         ],
         [
-         400.021858,
+         400.61738,
          63.34,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          87.4,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -13405,27 +13406,27 @@
       "tracks": {
        "opacity": [
         [
-         399.145525,
+         399.741047,
          0
         ],
         [
-         399.545525,
+         400.141047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -13450,27 +13451,27 @@
       "tracks": {
        "opacity": [
         [
-         399.145525,
+         399.741047,
          0
         ],
         [
-         399.545525,
+         400.141047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         401.286858,
+         401.88238,
          1
         ],
         [
-         401.436858,
+         402.03238,
          1.1,
          "smooth"
         ],
         [
-         401.636858,
+         402.23238,
          1,
          "smooth"
         ]
@@ -13500,27 +13501,27 @@
       "tracks": {
        "opacity": [
         [
-         399.145525,
+         399.741047,
          0
         ],
         [
-         399.545525,
+         400.141047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -13545,27 +13546,27 @@
       "tracks": {
        "opacity": [
         [
-         399.145525,
+         399.741047,
          0
         ],
         [
-         399.545525,
+         400.141047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         401.286858,
+         401.88238,
          1
         ],
         [
-         401.436858,
+         402.03238,
          1.1,
          "smooth"
         ],
         [
-         401.636858,
+         402.23238,
          1,
          "smooth"
         ]
@@ -13595,27 +13596,27 @@
       "tracks": {
        "opacity": [
         [
-         399.145525,
+         399.741047,
          0
         ],
         [
-         399.545525,
+         400.141047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -13640,27 +13641,27 @@
       "tracks": {
        "opacity": [
         [
-         399.145525,
+         399.741047,
          0
         ],
         [
-         399.545525,
+         400.141047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         401.286858,
+         401.88238,
          1
         ],
         [
-         401.436858,
+         402.03238,
          1.1,
          "smooth"
         ],
         [
-         401.636858,
+         402.23238,
          1,
          "smooth"
         ]
@@ -13690,27 +13691,27 @@
       "tracks": {
        "opacity": [
         [
-         399.145525,
+         399.741047,
          0
         ],
         [
-         399.545525,
+         400.141047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         399.871858,
+         400.46738,
          1
         ],
         [
-         400.021858,
+         400.61738,
          1.1,
          "smooth"
         ],
         [
-         400.221858,
+         400.81738,
          1,
          "smooth"
         ]
@@ -13735,27 +13736,27 @@
       "tracks": {
        "opacity": [
         [
-         399.145525,
+         399.741047,
          0
         ],
         [
-         399.545525,
+         400.141047,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         401.286858,
+         401.88238,
          1
         ],
         [
-         401.436858,
+         402.03238,
          1.1,
          "smooth"
         ],
         [
-         401.636858,
+         402.23238,
          1,
          "smooth"
         ]
@@ -13776,8 +13777,8 @@
      720
     ],
     "time": [
-     365.664546,
-     372.521171
+     366.260068,
+     373.116693
     ],
     "why": "SKEL-B056: caption card = the approved words, on black, until picture layers land."
    },
@@ -13792,8 +13793,8 @@
      720
     ],
     "time": [
-     372.521171,
-     378.249796
+     373.116693,
+     378.845318
     ],
     "why": "SKEL-B057: caption card = the approved words, on black, until picture layers land."
    },
@@ -13808,8 +13809,8 @@
      720
     ],
     "time": [
-     378.249796,
-     385.322671
+     378.845318,
+     385.918193
     ],
     "why": "SKEL-B058: caption card = the approved words, on black, until picture layers land."
    },
@@ -13824,8 +13825,8 @@
      720
     ],
     "time": [
-     385.322671,
-     392.05015
+     385.918193,
+     392.645672
     ],
     "why": "SKEL-B059: caption card = the approved words, on black, until picture layers land."
    },
@@ -13840,8 +13841,8 @@
      720
     ],
     "time": [
-     395.746858,
-     404.496045
+     396.34238,
+     405.091567
     ],
     "why": "SKEL-B060: caption card = the approved words, on black, until picture layers land."
    },
@@ -13856,8 +13857,8 @@
      720
     ],
     "time": [
-     392.05015,
-     395.746858
+     392.645672,
+     396.34238
     ],
     "why": "skeleton caption card B059.1 (TX-U06-LOCK row 10372)"
    }
@@ -14001,8 +14002,8 @@
     "id": "voice-b056",
     "asset": "ravi-b056",
     "time": [
-     373.397879,
-     379.744212
+     373.993401,
+     380.339734
     ],
     "gain": 0.891,
     "why": "B056 line, Ravi placeholder SKEL-FIX-B056: onset = B055 speech end 362.251395 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -14016,8 +14017,8 @@
     "id": "voice-b057",
     "asset": "ravi-b057",
     "time": [
-     380.254504,
-     385.654504
+     380.850026,
+     386.250026
     ],
     "gain": 0.891,
     "why": "B057 line, Ravi placeholder SKEL-FIX-B057: onset = B056 speech end 369.247728 + 0.650 gap (clip lead 0.139708 at -35dB, d=0.05; take unchanged, pace 4.86 syl/s in band). Gain = -1 dB rule.",
@@ -14031,8 +14032,8 @@
     "id": "voice-b058",
     "asset": "ravi-b058",
     "time": [
-     385.983129,
-     392.623462
+     386.578651,
+     393.218984
     ],
     "gain": 0.891,
     "why": "B058 line, Ravi placeholder SKEL-FIX-B058: onset = clip start (lead 0) = B057 speech end 374.836645 + 0.650 gap. Gain = -1 dB rule.",
@@ -14046,8 +14047,8 @@
     "id": "voice-b059",
     "asset": "ravi-b059",
     "time": [
-     393.056004,
-     399.435504
+     393.651526,
+     400.031026
     ],
     "gain": 0.891,
     "why": "B059 line, Ravi placeholder SKEL-FIX-B059: onset = B058 speech end 382.126978 + 0.650 gap (clip lead 0.217458 at -35dB, d=0.05; take unchanged, pace 5.37 syl/s in band). Gain = -1 dB rule.",
@@ -14061,8 +14062,8 @@
     "id": "voice-b059.1",
     "asset": "ravi-b059.1",
     "time": [
-     399.783483,
-     401.480191
+     400.379005,
+     402.075713
     ],
     "gain": 0.891,
     "why": "B059.1 line, Ravi placeholder TX-U06-LOCK (row 10372): onset = B059 speech end 385.252333 + 0.650 gap; locked wording speed 142, 8 syl pace 5.281 syl/s, ASR exact; then 2.0 s silent slot-machine roll before B060. Gain = -1 dB rule. src: plans/context/units/unit-06/TRANSCRIPT_LOCKED.md",
@@ -14076,8 +14077,8 @@
     "id": "voice-b060",
     "asset": "ravi-b060",
     "time": [
-     403.480191,
-     411.753399
+     404.075713,
+     412.348921
     ],
     "gain": 0.891,
     "why": "B060 line, Ravi placeholder TX-U06-LOCK (row 10372): onset = B059.1 speech end 387.599041 + 2.0 silent slot-machine roll; locked wording speed 109, 37 syl pace 4.935 syl/s, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-06/TRANSCRIPT_LOCKED.md",
