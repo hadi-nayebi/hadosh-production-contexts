@@ -13,6 +13,10 @@ asks you to. Anything you cannot do as written: stop that row and write why to P
 
 ## Inputs
 Instruction: node id(s), the move (from/to, arc apex, ease, start/end in scene seconds or cues), standards (STANDARDS.md:
+BEAT COMPARTMENTS (2026-12-13): new motion lives in `beat.visual.nodes` (beat-local seconds, explicit end inside the
+beat) or `unit.visual.nodes` anchored to beats (`["@B037", 1.2]`); a camera move crossing beats is a unit-level
+anchored span, never film seconds and never an `offset` wrapper (validator ERRORs). The legacy picture composition
+keeps its own source timecode (beat `timing.src`); keys there are source time, converted as step 2 says.
 easing/arcs/follow-through; one continuous move, no stop-start; everything on a surface shares ONE transform).
 
 ## Steps

@@ -164,6 +164,17 @@ class Refused(SystemExit): pass
 
 
 def enqueue(job_id, root, msg, rels, author='ravi', bases=None, base_from=None):
+    # BEAT COMPARTMENTS (2026-12-13): a scene edit that stores film time must never land.
+    _root_json = os.path.join(root, 'system/scenes/section-zero-b001-035.final.json')
+    _vc = os.path.join(root, 'tools/validate_compartments.py')
+    if os.path.isfile(_root_json) and os.path.isfile(_vc) and any(r.endswith('.json') for r in rels):
+        import importlib.util as _ilu
+        _spec = _ilu.spec_from_file_location('validate_compartments', _vc)
+        _mod = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_mod)
+        _errs, _, _ = _mod.check(_root_json)
+        if _errs:
+            raise SystemExit('REFUSED beat compartments: ' + '; '.join(_errs[:5]) +
+                             ' (plans/context/JSON_COMPARTMENTS.md)')
     bases = dict(bases or {})
     st = load_state(); rem = st.get('rem', {})
     eid = f'{int(time.time() * 1000)}-{job_id}'

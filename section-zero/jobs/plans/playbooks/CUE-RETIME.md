@@ -8,15 +8,18 @@ Load: `plans/knowledge/SYNC.md` — when re-timing a cue, the peak stays −40..
 
 ## Which kind
 - **One cue** (a named cue time several keys hang off): JSON-1 on `cues.<name>`; all keys follow.
-- **Time insert/remove** (a longer/shorter take): `plans/context/time_insert.py` (canonical copy, TIMEINSERT-SPACES-FIX
-  2026-12-13; self-test `plans/context/tests/test_time_insert_spaces.py`) at the gap after the line: shifts later audio, music,
-  signals, grade, beats, and 3D `spaces` camera/lens/point keys;
-  holds clocked nodes with warp points; flags unsafe crossings. Never time-stretch a voice take.
+- **Time insert/remove** (a longer/shorter take): BEAT COMPARTMENTS (2026-12-13) — there is nothing to shift.
+  A longer take grows its own beat (duration derives from the file); a bigger gap is a pause VALUE:
+  `tools/audio_layout.py ROOT --pause <beat> <s>` (or --lead/--tail/--hold), then `tools/sequence_cache.py ROOT`
+  + `tools/music_fill.py ROOT --write`. Voice, picture and music anchors move together by construction.
+  `plans/context/time_insert.py` is RETIRED for compartment films (it refuses roots with `"sequence"`);
+  it remains only for pre-compartment scenes. Never time-stretch a voice take.
 
 ## Steps
-1. Measure the real take (speech start/end); new length − old window = insert (s).
-2. Run time_insert at the chosen point (a pause, never mid-word or mid-move); read its crossing report.
-3. Re-snap pulses in the changed lines (PULSE-ADD step 1–3) — the insert moves onsets.
+1. Measure the real take (`tools/audio_meta.py ROOT --write` stores dur_s/speech_s/sha256 on the asset).
+2. Swap the asset id (clone swap) or set the pause/lead/tail value with `tools/audio_layout.py`; refresh the
+   duration cache + music edits (above). Word-anchored pulses follow the take automatically.
+3. Legacy picture-beat pulses (signals) in changed lines: re-snap (PULSE-ADD step 1–3).
 4. Validator; warm PNG at 2 frames after the insert point vs before (same picture, shifted time); listen to the join.
 
 ## Done when

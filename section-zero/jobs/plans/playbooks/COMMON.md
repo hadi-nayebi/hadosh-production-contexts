@@ -30,6 +30,16 @@ python3 $T/sz_job.py job end $J --status done|pass|fail|blocked --deliverable "<
 - Audio/voice/transcript work: follow `plans/knowledge/VOICE_FAL.md` (fal clone only for Hadi-approved final text; drafts use Ravi's TTS).
 - Never edit `push/section-zero/muse-polish/` (shared read-only mirror) or another job's worktree. Never HQ.json, main,
   section-zero/opening-1d, dashboard. Never force-push. 403/429 rate-limit from GitHub = hard stop, report.
+- **BEAT COMPARTMENTS (2026-12-13, schema `plans/context/JSON_COMPARTMENTS.md`): film time is NEVER stored below the
+  root.** Beats are an ordered sequence of closed compartments in beat-local seconds; the compiler derives every start.
+  A beat stores only `timing` (`src` picture range | `lead_s`+`tail_s` spoken | `hold_s` silent, + `pause_after_s`
+  value); a voice clip stores `beat` + `at` (beat-local speech onset, one onset for all voice modes — variants differ
+  only by asset id, a variant `time` field does not exist); cross-beat items anchor to beat ids (`["@B037", 1.2]`,
+  music `at: ["B049", 0]`). Writing a `start`/`end`/`time`/`duration_s`/`at_s` into a beat/clip/unit/music edit =
+  validator ERROR (validate_scene runs validate_compartments). An insert is a pause VALUE
+  (`tools/audio_layout.py ROOT --pause B016 2.0`), never time_insert. After a pause/take change:
+  `tools/sequence_cache.py ROOT` + `tools/music_fill.py ROOT --write`. New visuals: `beat.visual.nodes` /
+  `unit.visual.nodes` with explicit ends; speech-coupled events anchor to `word_id`.
 - Edit rule (Hadi): a change lives in exactly one of two places: the scene JSON (your stretch fragment) or an asset file.
   Never in the player/compiler for video-specific decisions. Generic player features = their own PLAN + REVIEW.
 - Never copy an objective defect; never apply a story-leading change Hadi has not approved; standard choices come from the plan (DISPATCH §5).

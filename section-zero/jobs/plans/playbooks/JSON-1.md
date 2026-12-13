@@ -11,6 +11,9 @@ asks you to. Anything you cannot do as written: stop that row and write why to P
 
 ## Inputs
 Instruction doc row: node id (or clip / signal id), track/key, old value, new value, why (one line, goes into the JSON `why`).
+Timing values are beat-local (JSON_COMPARTMENTS.md): a pause/lead/tail/hold edit goes through
+`tools/audio_layout.py ROOT --pause/--lead/--tail/--hold <beat> <s>`, then `tools/sequence_cache.py ROOT` +
+`tools/music_fill.py ROOT --write`; never write a film second (`start`/`end`/`time`/`at_s`) — validator ERROR.
 
 ## Steps
 1. `sz_job.py job start --family FIX --cat JSON-1 ...`; pristine copy of the muse/sz-next fragment into ~/workspace/section-zero/jobs/$J.

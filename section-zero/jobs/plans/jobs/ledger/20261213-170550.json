@@ -1,0 +1,79 @@
+[
+ {
+  "job_id": "CTX-ENDING-LINES-RAVI-R",
+  "author": "ravi",
+  "files": [
+   "context/B086.md",
+   "context/reports/CTX-ENDING-LINES-RAVI-R.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B086.md": [
+    112525,
+    115622
+   ],
+   "CTX-ENDING-LINES-RAVI-R.md": [
+    0,
+    867
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B086f ending line checked vs ARC-12 + pace 32 syll 5.9-6.7s; locked U9/U11 supersede, PROPOSED A/B only",
+  "enqueued_at": 1797198819.111336
+ },
+ {
+  "job_id": "SYNC-MERGE-1705",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11161.md",
+   "jobs/ctx/12073.md",
+   "jobs/ctx/19153.md",
+   "jobs/ctx/AUDIO-BASE-100.md",
+   "jobs/ctx/GAPCLOSE-MAIN1645-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1653-1213.md",
+   "jobs/ctx/JSON-COMPARTMENTS.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1705",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/stage_writer.py",
+   "context/time_insert.py",
+   "context/units/unit-10/PROMPTS.md",
+   "context/units/unit-10/v2work/check/routechk.py",
+   "context/units/unit-10/v2work/shots_u10_v2.json",
+   "context/units/unit-10/v2work/shots_u10_v2.py",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "playbooks/COMMON.md",
+   "playbooks/CUE-RETIME.md",
+   "playbooks/JSON-1.md",
+   "playbooks/JSON-M.md",
+   "playbooks/JSON-P.md"
+  ],
+  "lines_added": 110,
+  "lines_removed": 39,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    4487,
+    4758
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 14 drifted text files"
+ }
+]

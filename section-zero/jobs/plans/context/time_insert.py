@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""time_insert.py: insert (or remove) N seconds of scene time at time T in a muse-scene/2 film.
+"""time_insert.py: RETIRED for beat-compartment films (2026-12-13, JSON_COMPARTMENTS.md): film time is
+derived from ordered beat compartments, so an insert is a pause VALUE (tools/audio_layout.py --pause),
+never a shift of stored seconds. This tool refuses any root with "sequence". It remains only for
+pre-compartment scenes. Original: insert (or remove) N seconds of scene time at time T in a muse-scene/2 film.
 Generic and video-agnostic: it knows the muse-scene/2 format (player.js / audio.js headers), nothing about a film.
 Works on a split film (ROOT + $include fragments, any stretch size) IN PLACE: every value is edited in the file
 that owns it, files keep their layout (json indent=1, ensure_ascii=False, trailing newline), untouched files are
@@ -690,6 +693,10 @@ def main(argv=None):
     ap.add_argument('--extend-audio'); ap.add_argument('--force', action='store_true'); ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--report'); ap.add_argument('--undo', help='report of the insert being reverted (restores int spellings)')
     a = ap.parse_args(argv)
+    import json as _json
+    if _json.load(open(a.root)).get('sequence'):
+        raise SystemExit('time_insert: RETIRED for beat-compartment films -- an insert is a pause value: '
+                         'tools/audio_layout.py ROOT --pause <beat> <s> (plans/context/JSON_COMPARTMENTS.md)')
     film = Film(a.root).load_all()
     N = a.delta
     if a.snap != 'none':

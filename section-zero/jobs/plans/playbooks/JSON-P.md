@@ -21,7 +21,10 @@ asks you to. Anything you cannot do as written: stop that row and write why to P
    `b011-015/align.json` (`{clip:{words:[[w,s,e]], env:[...]}}`, hop 5 ms).
 3. Onset: `b011-015/pulses.py` `onset(clip, word, k, stress)` refines the word start to the energy onset (30 % rise above the
    local minimum); stress=2 for second-syllable stress. Scene time = clip time[0] + onset.
-4. Write signals named `pulse-<object>-bNNN` (into YOUR fragment's `signals`), `at` = onset − attack − 0.02, plus
+4. Anchor the pulse to the word, not to seconds (JSON_COMPARTMENTS.md class 26/29): beat `events` entry
+   `{word_id, do: "pulse", object}` with the beat's word table (`words: [{id, word, onset_s}]`, beat-local, from the
+   take's alignment) — a take swap then moves the pulse with the voice. Legacy picture beats still use signals:
+   write signals named `pulse-<object>-bNNN` (into YOUR fragment's `signals`), `at` = onset − attack − 0.02, plus
    `mention` and `sync` fields; add `{"signal":..., "out":"scale","gain":1}` to the object's scale track `add` list.
 5. Check spacing (≥0.5 s, no overlap across objects) with a script; validator; warm PNG frames + listen to the range audio.
 
