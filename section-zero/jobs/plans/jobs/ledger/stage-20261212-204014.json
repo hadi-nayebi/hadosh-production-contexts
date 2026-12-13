@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U01-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "UPDF-APPLY-U01-4: fold title+crt-text group clocks (+0.57 B007 group) into subtree keys in b001-005, remove clocks, picture unchanged",
+  "files": [
+   "system/scenes/section-zero/b001-005.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "93f89e026f4e8ba8da1645bec31e983db446e5c6"
+ }
+]

@@ -4146,6 +4146,14 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | L-365 | not relevant: duplicate resolutions only, no plan-ready gap closed this run | 20:40 |
 | L-366 | applied: governing rows appended at EOF audit sections, not after a GAPS section, so they do not recount as gaps | 20:40 |
 
+## L-368 · 2026-12-12 20:42 EST · Dashboard — a shared module edit that does not compile blanks every consumer; panels serve last-good, writers compile-gate
+Mistake: trend_dash.py line 450 comment swallowed a textcoords argument (20:38 edit) -> SyntaxError -> dashboard trajectories={error}, TRENDS tile blank though a 5-min-old series existed. Collector last-good fallback covered only GitHub 403/304 panels.
+Fix: (1) writer py_compiles any shared module after edit, before reporting; (2) consumer panel() falls back to last-good labelled stale on ANY exception, error still recorded (collector v85, 24aadaf, test_v85 planted: trajectories never bare error).
+Apply: any lane importing another lane's module adds compile check to its edit path; any dashboard/report panel keeps last-good + stale label instead of blank.
+Evidence: snapshot gen 20:38 trajectories error; snapshot 374 v85 errors=[] traj plan_ready 113 = film 113.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | applied: v85 any-panel fallback + trend_dash line fixed, snapshot 374 | 20:44 |
 ## Applied-by — Noema, L-364..L-366 (2026-12-12 20:42 EST, cycle2035, amended after review FAIL wrong2/5)
 | Lesson | Noema applied / not relevant | Time |
 |---|---|---|

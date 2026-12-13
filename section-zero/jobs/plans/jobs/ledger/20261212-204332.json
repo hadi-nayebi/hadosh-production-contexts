@@ -1,0 +1,97 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-204014.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 93f89e0 ledger (1 jobs)",
+  "enqueued_at": 1797126014.790479
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7174.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "fold title+crt-text group clocks in b001-005 (target-file correction), identity 288/288, offsets 0, queued 1797125967818",
+  "enqueued_at": 1797126019.1769679
+ },
+ {
+  "job_id": "TLDR-2027",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "lessons L-363/L-364 applied L-366 taught, HQ ack+lesson, NOEMA_NEXT regenerated",
+  "enqueued_at": 1797126021.4537852
+ },
+ {
+  "job_id": "SYNC-MERGE-2043",
+  "author": "ravi",
+  "files": [
+   "context/B083.md",
+   "context/B085.md",
+   "context/B086.md",
+   "context/B087.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 55,
+  "beat_bytes": {
+   "B083.md": [
+    127701,
+    128082
+   ],
+   "B085.md": [
+    119454,
+    120327
+   ],
+   "B086.md": [
+    107469,
+    107750
+   ],
+   "B087.md": [
+    132564,
+    132908
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2043",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/comic_v2/media-generation-last-upload-handles.json",
+   "context/units/unit-02/comic_v2/media-generation-u02-p25-v2-1797125919.json"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
