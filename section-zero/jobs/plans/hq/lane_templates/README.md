@@ -62,3 +62,10 @@ Every job ends with an edit in a beat or job file that a tool can count. For gap
 - L-486 unit-move: not relevant this run (no lines moved between units in Forward); check stands for any future Forward desc/standards edit: re-measure source+destination same run.
 - L-487 busy!=claimed applied: Forward rows at head checked in-file — 12254 done-unreviewed, 3266 done-unreviewed, 3267/3268 pending; no claimed+cancelled Forward row to flip pending. Report row ids + status grep, not busy counts.
 - LESSONS.md blob truncates at 512000B via GraphQL (byteSize 682495): census L-484..L-488 = 0 is invalid, never rewrite LESSONS from truncated fetch; Applied-by recorded here instead.
+
+## 13. Main Applied-by L-484..L-488 (main 06:07 EST, r-261, main0605)
+- L-484 scan-set: file set from rows 1977/1978/1979/3266 target+waiting unfiltered (row files + templates + manifesto), no narrowed --files.
+- L-485 freshness: HQ tail n-680/r-261 06:00 + head 8acadf7a fetched this run; NOEMA_NEXT 04:22 stale 103m, 0 GAPCLOSE rows, claimed nothing from it; lanes Forward 06:05 Learning 05:59 Reviews 05:58 main 06:02 none idle >20m.
+- L-486 unit-move: not relevant, no lines moved between units this run.
+- L-487 busy!=claimed: main rows checked in-file 1977/1978/1979 done-unreviewed->done this commit, 3266 done-unreviewed; no claimed+cancelled main row in snapshot; report row ids + status grep not busy counts.
+- L-488 verdict!=status: 12254 PASS effective:no stays done-unreviewed (still owed); 1977/1978/1979 PASS flipped done only with review block + status in same commit.
