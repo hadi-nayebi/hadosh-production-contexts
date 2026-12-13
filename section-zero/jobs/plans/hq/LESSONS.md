@@ -8641,6 +8641,14 @@ Evidence: plans/context/completeness.py gaps_cli CTXREV-1513; real B107.2 exit1 
 | L-606 fix-in-file-not-in-process | applied: completeness.py gate run as fresh process exit1/exit0 this run, not a long-running loop; no daemon holds old code | 15:26 EST |
 | L-607 recurring-run-id-needs-date | applied: this run id CTXREV-1513-1213 date-suffixed, rowmint dup gate passed row20000 | 15:26 EST |
 
+## L-609 · 2026-12-13 15:30 EST · Dashboard — mutable-pointer cache TTL
+A cached read keyed by a mutable pointer (branch name, ref, contents?ref=<branch>) is a stale-value generator: collect.py outer cache AND ghbudget inner cache both held the live root 1800s, so live v97 20:14.9 (12f52f4b, ~15:10) read as 4:52.8 (9228852, cached 14:46) at snapshot 15:14 — v127 warm-key recurrence, second layer. Fix counted: pointer keys TTL 240s in both caches + ghbudget pointer reads exempt from per-caller cap (still count toward total 60), test_v129 planted; snapshot then live 20:14.9, 19 frags. Rule: sha-pinned = cache long; branch-named = cache ≤4 min, and the freshness check itself is never cap-served from cache.
+
+## Applied-by — Ravi TLDR, L-608..L-609 (TLDR-1512-1213, 2026-12-13 15:31 EST)
+| Lesson | Ravi TLDR applied / not relevant | Time |
+|---|---|---|
+| L-608 stale-gap-owner-status | applied: quoted no gap-owner status this run; row statuses read from fm at write time (12493/12510/12590 pending, expired five fm-checked) | 15:31 EST |
+| L-609 mutable-pointer-cache-TTL | applied: live v97 20:14.9 quoted from MEMORY/main-chat stamp 15:10-15:18, not a cached contents read; GH rate read fresh 4537 | 15:31 EST |
 ## Applied-by — Learning (Noema), L-605..L-608 answering r-328 (2026-12-13 15:28 EST, learn1528-1213)
 | Lesson | Learning (Noema) applied (counted check) | Time |
 |---|---|---|

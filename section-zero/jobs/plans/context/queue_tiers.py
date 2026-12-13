@@ -28,6 +28,8 @@ def tier_of(fam, jid, stage):
         return 'T0'
     if f.startswith('AUDIO') or i.startswith('AUDIO-U') or i.startswith('AUDIO-B'):  # AUDIO LAYER FIRST (Hadi 2026-12-13 14:04): unit compartments + per-beat takes/pauses, live
         return 'T0'
+    if f == 'LAYER-BG' or i.startswith('LAYER-BG-'):  # LAYER 1 BACKGROUND (Hadi 2026-12-13 15:18): foundational layer right after audio, plans/context/LAYER1_BACKGROUND.md
+        return 'T0'
     if f.startswith('ATOM') or i.startswith('ATOM-') or f.startswith('LAYER') or i.startswith('LAYER-'):
         return 'T1'
     if f == 'TX' or i.startswith('TX-'):  # transcript atoms (Hadi 21:10), plan/execute/verify all T1
@@ -86,7 +88,7 @@ def main():
     byst = collections.Counter((r[0], r[1]) for r in rows)
     byown = collections.Counter((r[0], r[2]) for r in rows)
     now = datetime.datetime.now(ZoneInfo('America/New_York')).strftime('%Y-%m-%d %H:%M')
-    names = {'T0': 'AUDIO-U##/AUDIO-B### + SKEL / SKEL-U — audio layer first: unit compartments, one take per beat, pause values, one music bed, pushed LIVE (Hadi 2026-12-13 14:04)', 'T1': 'ATOM/LAYER/TX/ALT — build from existing context (TX = transcript line atoms, playbooks/TX.md, ≥1 slot; ALT = A/B versions, playbooks/ALT.md)',
+    names = {'T0': 'AUDIO-U##/AUDIO-B### + LAYER-BG-U## (layer 1 background, LAYER1_BACKGROUND.md) + SKEL / SKEL-U — audio layer first: unit compartments, one take per beat, pause values, one music bed, pushed LIVE (Hadi 2026-12-13 14:04)', 'T1': 'ATOM/LAYER/TX/ALT — build from existing context (TX = transcript line atoms, playbooks/TX.md, ≥1 slot; ALT = A/B versions, playbooks/ALT.md)',
              'T2': 'RECIPE — rows closing plan-ready', 'T3': 'vertical PLAN/EXECUTE/VERIFY', 'T4': 'breadth OBSERVE'}
     out = [f'# QUEUE_TIERS — generated {now} EST by context/queue_tiers.py (do not hand-edit; regenerate each run)', '',
            'Slots shared (Hadi 20:07): vertical B036–B040 ≥2 · T0/T1 build ≥2 · TX transcript ≥1 (Hadi 21:10) · T2 recipe ≥1 (incl. UPDF unit-PDF creation, playbooks/UNIT.md) · UPDF-APPLY/VERIFY ≤1 slot (learning share, Hadi 13:46) · UPDF-ALT only in idle slots · T4 OBSERVE fills the rest. Claim the oldest row in a tier first.', '',

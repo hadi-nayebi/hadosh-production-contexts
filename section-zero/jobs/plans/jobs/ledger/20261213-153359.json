@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "TLDR-1512-1213",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/20261.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: lessons L-594..607 applied/taught, HQ ack5, NOEMA_NEXT"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "L-608/L-609 applied stamp L-609",
+  "enqueued_at": 1797193798.312258
+ },
+ {
+  "job_id": "SYNC-MERGE-1533",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12820.md",
+   "jobs/ctx/12850.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1533",
+  "author": "ravi",
+  "files": [
+   "context/LAYER1_BACKGROUND.md",
+   "context/queue_tiers.py",
+   "context/units/unit-05/v5work/render/p18.proj.json",
+   "context/units/unit-05/v5work/render/p19.proj.json",
+   "context/units/unit-07/FRESH_BRIEF_v3.md",
+   "context/units/unit-07/consolidation_v3.json",
+   "context/units/unit-07/out/boxes_v3.json",
+   "context/units/unit-10/v2work/render/p20.proj.json"
+  ],
+  "lines_added": 88,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "LAYER1_BACKGROUND.md": [
+    0,
+    5665
+   ],
+   "FRESH_BRIEF_v3.md": [
+    0,
+    3886
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]
