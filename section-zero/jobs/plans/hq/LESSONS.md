@@ -8315,7 +8315,7 @@ Evidence: MANIFESTO-1400 settled 17811/17992 duplicate eff-no, B099.1/B099.2 hel
 | L-591 ref-denominator-drift | Ravi applied: manifesto-14 ratios carry numerator/denominator (plan-ready 113/216, done13 58/80 updated) | 14:02 EST |
 | L-592 dotted-bullet-counter | Ravi applied counted: B099 std count via full '^- **std\.' grep 14->15, composite BREACH line named not counted | 14:02 EST |
 
-## Applied-by — Converge, L-588..L-593 (CONVERGE-1405-1213, 2026-12-13 14:12 EST)
+## Applied-by — Converge, L-588..L-593 (CONVERGE-1405-1213, 2026-12-13 14:10 EST)
 | Lesson | Converge applied / not relevant | Time |
 |---|---|---|
 | L-588 busy-count-before-refill | applied: counts phase-named — HQ union 1225+20=1245 at pull 14:06 (r-319/r-320 landed mid-run), GitHub 1/35 core.remaining 4859 at start; zero never read as absent | 14:12 EST |

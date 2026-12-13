@@ -20,8 +20,8 @@
    "id": "fresh_check",
    "label": "Panels vs frames: 0 content, 0 look issues",
    "weight": 14,
-   "done": 0.0,
-   "evidence": "PENDING: v4 fresh check with FRESH_CHECK_PROMPT_v4.md (9 named checks) by a different worker"
+   "done": 0.85,
+   "evidence": "three independent fresh checks by different workers (none built panels): fresh_check_v6.md 3/27 (emission-only flat strokes) -> lit-material rebuild; fresh_check_v7.md 19/27 (OFF P3 P8 P9 P13 P16 P17 P19 P24) -> all 8 fixed; fresh_check_v8.md 23/27 (OFF P8 P9 P12 P24); P8 camera + P24 reframe re-rendered and P9 axis labels moved to their own axis heads after v8; P11->P12 layout jump still open (film's held frame and the photograph use different arrangements)"
   },
   {
    "id": "description",
@@ -41,8 +41,8 @@
    "id": "comic",
    "label": "Real 3D visuals (Hadi rules 03:47)",
    "weight": 15,
-   "done": 0.6,
-   "evidence": "v4: 23 panels re-rendered as real 3D (Blender Cycles tube+cone arrows, seeded data_u05_v4.json, scene_u05_v4.py); P2/P3 = the film's B033 photograph; no fans/planes; P17 equation bend. Not yet re-reviewed by Hadi; P1 hinge + P10-P12 film frames unchanged; film-style match of thicker tubes vs film's thin arrows to be judged"
+   "done": 0.7,
+   "evidence": "v4: 23 panels are real 3D (Blender Cycles lit tube+cone arrows, Principled coat material + camera-relative key/rim/fill, measured shaft luminance gradient 23-50% in v7/v8 checks), seeded data_u05_v4.json, scene_u05_v4.py; P2/P3 = the film's B033 photograph; no fans/planes; P17 equation bend with 13 visible arrows; P12 new head-on render. Not re-reviewed by Hadi; P1 hinge + P10/P11 film frames kept; shafts 2-3 px at phone size (checker: still close to neon lines) and end-on heads read as balls on pins"
   },
   {
    "id": "visuals",
@@ -74,10 +74,11 @@
   }
  ],
  "eta_final_est": "v4 after Hadi's stamp of the visual layer (est.)",
- "cover_note": "visuals under rework after Hadi review 03:47, not approved — score capped at 79 until Hadi re-reviews",
+ "cover_note": "visuals under rework after Hadi review 03:47, not approved \u2014 score capped at 79 until Hadi re-reviews",
  "left": [
   "Hadi re-review of the 3D visual layer (score stays <=79 until then)",
-  "fresh check v4 OFF panels fixed",
+  "P11->P12 layout jump: the film's held frame (P10/P11) and the photograph-based renders (P12-P27) use different arrangements; either re-render P12-P27 from the film JSON directions or change the film to the photograph's layout (decision owed)",
+  "shaft thickness another ~1.3-1.5x and end-on head shading (checker v8 suggestions; matches/departs from film's thin arrows = Hadi's call)",
   "audio rows for new lines (unchanged from v3)",
   "Noema cross-check of the merged PDF"
  ],
@@ -86,6 +87,7 @@
   "P2/P3: the actual B033 photograph from our film (J0065-snapshot-6322) replaces the wrong image",
   "P8/P9/P19/P25/P27: cream word tags (photo style) at the 3D tips; P9 in film style (no wireframe boats, no dashed axes)",
   "P13-P16: slow reveal in 4 camera steps from the tips back to the distant origin; P17: bundle bends near the local origin into 3D directions (Hermite tangent blend), no fan",
-  "P19/P20 and P21-P27 also re-rendered in 3D (same issues as P9: thin lines, wireframe boats); score hard-capped at 79"
+  "P19/P20 and P21-P27 also re-rendered in 3D (same issues as P9: thin lines, wireframe boats); score hard-capped at 79",
+  "v4 rounds: v6 check 3/27 -> lit material + camera-relative lights; v7 19/27 -> P3 axes lit tubes, P8 raised, P9 axis halves, P12 new render, P16 low behind origin, P17 13 visible arrows, P19 head-on, P24 lettering, shafts 1.45x; v8 23/27 -> P8 camera, P24 reframe, P9 labels at axis heads"
  ]
 }

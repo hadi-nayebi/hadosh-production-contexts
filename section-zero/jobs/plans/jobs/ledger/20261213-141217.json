@@ -1,0 +1,63 @@
+[
+ {
+  "job_id": "CONVERGE-1405-1213",
+  "author": "ravi",
+  "files": [
+   "context/B071.md",
+   "context/B100.md",
+   "context/B101.2.md",
+   "context/B102.1.md",
+   "context/reports/CONVERGE-1405-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/18548.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B071.md": [
+    119062,
+    119705
+   ],
+   "B100.md": [
+    14152,
+    14503
+   ],
+   "B101.2.md": [
+    9636,
+    9973
+   ],
+   "B102.1.md": [
+    8319,
+    8640
+   ],
+   "CONVERGE-1405-1213.md": [
+    0,
+    961
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge n-852/n-849/n-855 governing rows B071/B100/B101.2/B102.1, lessons L-588..L-593",
+  "enqueued_at": 1797189039.6961324
+ },
+ {
+  "job_id": "SWEEP-1412",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/consolidation_v4.json",
+   "context/units/unit-05/v4work/render/p08.proj.json",
+   "context/units/unit-07/render_v3/log_r02.txt",
+   "context/units/unit-07/render_v3/r09.json",
+   "context/units/unit-07/render_v3/rt02.json",
+   "context/units/unit-10/v2work/render/p09.proj.json"
+  ],
+  "lines_added": 152,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
