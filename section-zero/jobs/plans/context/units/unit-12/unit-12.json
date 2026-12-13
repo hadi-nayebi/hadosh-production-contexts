@@ -4,8 +4,6 @@
   "beats": [
     "B086.5",
     "B087",
-    "B087-ALT-a",
-    "B087-ALT-b",
     "B088",
     "B089",
     "B092",
@@ -14,7 +12,7 @@
     "B093",
     "B094"
   ],
-  "beat_count": 11,
+  "beat_count": 9,
   "boundary": {
     "starts": "B086e \"back in concept space\", token space line (B086e)",
     "ends": "B094 \"that's the calculator again\" (B094)",
@@ -31,11 +29,15 @@
   ],
   "low_hadi_words": true,
   "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
-  "maturity": "old 21-unit map boundary, NOT discussed with Hadi (renumbered unit-16→unit-12 by UNIT-ANCHOR-2303)",
+  "maturity": "old 21-unit map boundary, NOT discussed with Hadi (renumbered unit-16→unit-12 by UNIT-ANCHOR-2303) | CTXREV-0213 row 10920: ALT ids are versions not beats (BEAT_IDS.md), moved to versions",
   "plan_ready": false,
   "json_writes": 0,
   "note": "post-B087 stretch: few dated Hadi words (Doc comments stop at B088); hold beats wait for his exact words; raw ARC material never goes to JSON",
   "prev_unit_id_21map": "unit-16",
   "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-16; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5 | 23:40 EST: Hadi confirmed Unit 6 = B057–B065 + B059.1 (23:29), old unit-07 (B063–B065) absorbed; renumbered unit-13→unit-12.",
-  "beat_ids_note": "BEAT-IDS-2308: ids per plans/context/BEAT_IDS.md (Hadi 23:08; inserted beats = point numbers, letters = versions)"
+  "beat_ids_note": "BEAT-IDS-2308: ids per plans/context/BEAT_IDS.md (Hadi 23:08; inserted beats = point numbers, letters = versions)",
+  "versions": [
+    "B087-ALT-a",
+    "B087-ALT-b"
+  ]
 }

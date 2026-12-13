@@ -6,7 +6,8 @@
    "panel": 1,
    "beat": "B048",
    "balloons": [
-    "Let's step inside the computer and look at our map another way."
+    "Let's step inside the computer\u2026",
+    "\u2026and look at our map another way."
    ],
    "balloon_text": [
     "Let's step inside the computer and look at our map another way."
@@ -46,13 +47,13 @@
     ],
     [
      0.36,
-     0.08,
+     0.18,
      0.62,
      0.58
     ],
     [
      0.84,
-     0.15,
+     0.17,
      1.0,
      0.62
     ]
@@ -63,7 +64,8 @@
    "words": 12,
    "visual": "frame",
    "sens_thr": 40,
-   "keepout_note": "v3: tag keep-out boxes replaced by the sensitive content mask of the panel itself (thr 40 on this photo frame, 6 px clearance); tray rim/table/stem/vase boxes kept"
+   "keepout_note": "v3: tag keep-out boxes replaced by the sensitive content mask of the panel itself (thr 40 on this photo frame, 6 px clearance); tray rim/table/stem/vase boxes kept",
+   "free_order": true
   },
   {
    "panel": 2,

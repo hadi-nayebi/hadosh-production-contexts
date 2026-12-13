@@ -172,6 +172,15 @@ for _u,(_v,_df) in sorted(_desc_by_unit.items()):
         if os.path.isdir(_pd) and _ni<_np: _panelgap.append(_u+':images'+str(_ni)+'/panels'+str(_np))
     except Exception as _e: _panelgap.append(_u+':error:'+str(_e)[:40])
 res['unit_panel_image_gap']=len(_panelgap); res['unit_panel_image_gap_ids']=_panelgap[:20]
+# REV-0213 RETURN: desc/consolidation filename vN but internal version field stale (unit-04 desc_v4+consolidation_v4 both say v3)
+_vstale=[]
+for _u,(_v,_df) in sorted(_desc_by_unit.items()):
+    for _f in [_df, os.path.join(os.path.dirname(_df),'consolidation_v%d.json'%_v)]:
+        try:
+            _ver=str(json.load(open(_f)).get('version',''))
+            if _ver and _ver!='v%d'%_v: _vstale.append(_u+'/'+os.path.basename(_f)+':'+_ver+'!=v%d'%_v)
+        except Exception: pass
+res['unit_version_field_stale']=len(_vstale); res['unit_version_field_stale_ids']=_vstale[:20]
 _stalev=[j.get('id') for j in jobs if j.get('status')=='done-unreviewed' and isinstance(j.get('review'),dict) and j['review'].get('effective')=='no']
 res['stale_verdict_rows']=len(_stalev); res['stale_verdict_ids']=_stalev[:20]
 res['effective'] = sum(1 for r in rev if r['effective'] == 'yes')

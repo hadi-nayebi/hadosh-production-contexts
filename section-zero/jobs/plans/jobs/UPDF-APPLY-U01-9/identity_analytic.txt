@@ -1,0 +1,4 @@
+before 25.0 29.4 samples 17604 mismatches 0 maxdiff 0
+after 32.3 36.0 samples 14804 mismatches 0 maxdiff 0
+inside 29.4 32.3 samples 11604 mismatches 7420 maxdiff 1
+diff scope: 8 key times only (diff.txt); all other JSON bytes equal

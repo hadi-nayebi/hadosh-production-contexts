@@ -1,0 +1,11 @@
+old google opacity [[30.054392694, 0], [30.425381717, 1]] screen [31.7239, 32.2295]
+old google revealDown [[30.215930421, 0], [30.425381717, 1]] screen [31.9441, 32.2295]
+google shift_screen -1.284487
+new google opacity [[29.602557334, 0], [29.701076923, 1]] screen [30.4394, 30.945]
+new google revealDown [[29.645455181, 0], [29.701076923, 1]] screen [30.6596, 30.945]
+old crt-diagram opacity [[29.859950937, 0.95], [30.215930421, 0]] screen [31.459, 31.9441]
+old crt-step opacity tail [[29.859950937, 0.48], [30.215930421, 0]]
+crt shift_screen -1.544059
+new crt-diagram opacity [[29.500338128, 0.95], [29.594871795, 0]] screen [29.9149, 30.4]
+new crt-step opacity tail [[29.500338128, 0.48], [29.594871795, 0]] screen [29.9149, 30.4]
+edited /home/hatch/workspace/section-zero/polish/work/7184-root/system/scenes/section-zero/b001-005.json

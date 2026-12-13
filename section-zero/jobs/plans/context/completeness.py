@@ -41,7 +41,7 @@ SCORING RULES v2 — 11 requirement rows, keys = Dashboard tree.py REQ keys (eve
 API (stable, importable):  from completeness import score_beat
   score_beat(path_or_id) -> {'rows': {key: True|False|None}, 'score': float 0-1, 'plan_ready': bool, 'gaps_open': int,
                              'needed_missing': [keys], 'needed_gaps': int}   ('B036' or a path both work)
-UNITS: the 21 context units of plans/context/UNITS.md (units/unit-NN/unit-NN.json); was 6 merged groups until 2026-12-12 14:55
+UNITS: the 15 live context units of plans/context/UNITS.md (units 1-8 + 11-17; 9/10 absorbed/pending, CTXREV-0213 row 10920) (units/unit-NN/unit-NN.json); was 6 merged groups until 2026-12-12 14:55
   talking-point units: U01+U02, U03, U04, U05, U06, U07+U08 (B108-B109 sit after U08's range -> unit 6).
   Live film = B001-B039 (muse/section-zero-polish cc698c6); B040 built and held.
 """
@@ -56,13 +56,16 @@ OUTDIR = os.path.expanduser('~/workspace/your_files/section-zero/')
 LIVE_LAST = 39
 BUILT_LAST = 40
 
-# UNITS = the 21 context units in plans/context/UNITS.md (units/unit-NN/unit-NN.json, Hadi 2026-12-12 03:54;
+# UNITS = live context units in plans/context/UNITS.md (units/unit-NN/unit-NN.json; absorbed containers retired, CTXREV-0213 row 10920;
 # Hadi 14:53: "why are you still grouping them in six"). Boundaries still to be agreed with Hadi.
 # Tuple shape kept for importers: (short name, unit id, first beat number, last beat number).
-UNIT_SHORT = ['Opening and the task', '1D: one number', '2D: direction to speed', '3D: speed, purpose, step inside',
-              'Inside: distant origin, boatness', 'Three at a time: purpose', 'House local map',
-              'Pull back: purposes', 'Concept space', 'The ball: islands', 'Language space', 'Phrases, definitions',
-              'Ball bursts', 'Reverse ness highway', 'Sentences to book', 'Bank', 'Attention, prediction']
+# Keyed by unit NUMBER, not list position: absorbed units (9/10) leave gaps, and a
+# positional list silently renames every later unit (CTXREV-0213, row 10920, L-436).
+UNIT_SHORT = {1: 'Opening and the task', 2: '1D: one number', 3: '2D: direction to speed',
+              4: '3D: speed, purpose, step inside', 5: 'Inside: distant origin, boatness',
+              6: 'Three at a time: purpose', 7: 'House local map', 8: 'Concept sphere',
+              11: 'Language space', 12: 'Phrases, definitions', 13: 'Ball bursts',
+              14: 'Reverse ness highway', 15: 'Sentences to book', 16: 'Bank', 17: 'Attention, prediction'}
 # UNIT-ANCHOR-2303: 17 units — Hadi locked units 1-5 (old unit-06/07/08 absorbed), confirmed Unit 6 = B057–B065 + B059.1 at 23:29 (old unit-10 absorbed); later old units renumbered -4
 
 
@@ -91,11 +94,13 @@ def _load_units():
                     own.append(m.group(1))
             else:
                 own.append(beatids.canon(b))
-        name = UNIT_SHORT[i - 1] if i <= len(UNIT_SHORT) else d.get('title', 'Unit %d' % i)
+        name = UNIT_SHORT.get(i, d.get('title', 'Unit %d' % i))
         units.append((name, d.get('unit_id', 'unit-%02d' % i), min(nums), max(nums)))
         UNIT_RANGE.append((bs[0], bs[-1]))
         for b in own:
-            beat_unit[b] = i - 1
+            if '-ALT' in b:  # letters/ALT are versions, never beats (BEAT_IDS.md, row 10920)
+                continue
+            beat_unit[b] = len(units) - 1  # index into UNITS list; retired containers leave gaps
     return units, beat_unit
 
 
@@ -663,7 +668,7 @@ def draw(S, beats, now):
     T(600, 175, '%d / %d' % (S['plan_ready'], S['beats']), DISP, 54, ink)
     T(60, 285, 'each beat: how many of 11 kinds of context it has', AIRY, 21, mute)
 
-    T(60, 318, 'units = UNITS.md (21); boundaries still to be agreed with Hadi', SEMI, 19, '#b5651d')
+    T(60, 318, 'units = UNITS.md live containers; boundaries agreed unit by unit with Hadi', SEMI, 19, '#b5651d')
 
     # --- unit bars: one compact row per unit
     y = 365

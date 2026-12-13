@@ -4,11 +4,9 @@
   "beats": [
     "B105",
     "B106",
-    "B107",
-    "B107-ALT-a",
-    "B107-ALT-b"
+    "B107"
   ],
-  "beat_count": 5,
+  "beat_count": 3,
   "boundary": {
     "starts": "B105 stay inside the computer default (B105, TLDR 03:33); cut leaves for the river = defect",
     "ends": "B107-ALT-b bank question; FORK-3 river bank / money bank",
@@ -27,10 +25,14 @@
   ],
   "low_hadi_words": true,
   "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
-  "maturity": "old 21-unit map boundary, NOT discussed with Hadi (renumbered unit-20→unit-16 by UNIT-ANCHOR-2303)",
+  "maturity": "old 21-unit map boundary, NOT discussed with Hadi (renumbered unit-20→unit-16 by UNIT-ANCHOR-2303) | CTXREV-0213 row 10920: ALT ids are versions not beats (BEAT_IDS.md), moved to versions",
   "plan_ready": false,
   "json_writes": 0,
   "note": "post-B087 stretch: few dated Hadi words (Doc comments stop at B088); hold beats wait for his exact words; raw ARC material never goes to JSON",
   "prev_unit_id_21map": "unit-20",
-  "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-20; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5 | 23:40 EST: Hadi confirmed Unit 6 = B057–B065 + B059.1 (23:29), old unit-07 (B063–B065) absorbed; renumbered unit-17→unit-16."
+  "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-20; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5 | 23:40 EST: Hadi confirmed Unit 6 = B057–B065 + B059.1 (23:29), old unit-07 (B063–B065) absorbed; renumbered unit-17→unit-16.",
+  "versions": [
+    "B107-ALT-a",
+    "B107-ALT-b"
+  ]
 }

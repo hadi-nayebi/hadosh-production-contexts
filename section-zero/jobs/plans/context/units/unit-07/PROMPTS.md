@@ -53,3 +53,5 @@ Per-panel PROPS strings are appended below before each call.
 
 ## Retries v1b (written before the calls): s11 (dropped the thin house-tip bundle + houseboat leader), s17 (added an extra green blob at far left), s20 (enlarged the labels = size-lock breach). Same prompts as above + this suffix:
 > " Strict: copy every arrow, every small word and every leader line exactly as in the frame, same small word size; add no clouds or blobs; haze only as faint as in the frame."
+## s12 (P12, B073 s1-2) — written before the call; input groundtruth/v1/nocap_p/p12.jpg (B064 frame of our film + code-brightened houseboat step)
+> PROPS = "a fan of thick arrows from one small glowing point at the lower left: a thick yellow arrow steeply up-right to the word 'house' at the top left; a bundle of long blue, yellow, white-pink, pink and green arrows nearly flat to the right; the word 'houseboat' at the right and 'boatness' at the lower right, each with a thin leader; a short bright white dashed step with a small arrowhead from the white-pink arrow tip up to the yellow arrow tip, with a small soft glow at both ends" + Strict suffix (v1b).

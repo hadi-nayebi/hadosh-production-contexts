@@ -21,7 +21,7 @@
    "label": "Panels vs frames: 0 content, 0 look issues",
    "weight": 14,
    "done": 1.0,
-   "evidence": "fresh_check_v6.md (different fresh worker, 2026-12-13 01:06): NEW VISUAL P11-P18 8/8 CONFIRMED, 0 OFF; balloons P1-P18 18/18 clear of drawn content (visual estimate) + code clearance (frame + comic edges, pad>=6 px)"
+   "evidence": "fresh_check_v6.md (different fresh worker, 2026-12-13 01:06): NEW VISUAL P11-P18 8/8 CONFIRMED, 0 OFF; balloons P1-P18 18/18 clear of drawn content (visual estimate) + code clearance (frame + comic edges, pad>=6 px); v4: P18 CONFIRMED (fresh_check_v7.md, vs cut 303.4 s), P17 OFF in v7 \u2192 redone \u2192 CONFIRMED (fresh_check_v8.md, different fresh workers), balloons clear, reading order as P16"
   },
   {
    "id": "description",

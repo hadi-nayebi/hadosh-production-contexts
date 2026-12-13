@@ -1,0 +1,11 @@
+pristine google opacity screen keys [(31.7239, 0), (32.2295, 1)]
+pristine google revealDown screen keys [(31.9441, 0), (32.2295, 1)]
+pristine crt-diagram opacity screen keys [(31.459, 0.95), (31.9441, 0)]
+pristine crt-step opacity screen tail [(31.459, 0.48), (31.9441, 0)]
+pristine sampled google start 31.724 opacity=1 at 32.230 revealDown=1 at 32.230 crt-diagram off 31.945 crt-step off 31.945
+root google opacity screen keys [(30.4394, 0), (30.945, 1)]
+root google revealDown screen keys [(30.6596, 0), (30.945, 1)]
+root crt-diagram opacity screen keys [(29.9149, 0.95), (30.4, 0)]
+root crt-step opacity screen tail [(29.9149, 0.48), (30.4, 0)]
+root sampled google start 30.440 opacity=1 at 30.945 revealDown=1 at 30.945 crt-diagram off 30.401 crt-step off 30.401
+root CHECK PASS: opacity=1 <=30.95, crt off before google start, gap 0.039 s

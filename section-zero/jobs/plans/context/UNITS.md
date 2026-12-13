@@ -4,7 +4,7 @@ Defined 2026-12-12 by UNITS-DEF (Ravi) on Hadi's 03:54 EST order: a unit is a va
 
 Cut range = review-cut-2e35928 windows from assets-intake/review/final_clock.json (key = beat number, valid to B068; after that ChatGPT numbering diverges, so map by narration in CLK). ⏸ = hold beat (no exact Hadi words yet). ⚠ = post-B087 stretch, few Hadi words.
 
-> TWO UNIT TRUTHS (CTXREV-1143, dash-flag-20261212-1141-2): this file's 21 units = CONTEXT compartments (Hadi 03:54, one movement each); the live root JSON's 10 units (U01–U10, U09/U10 empty placeholders) = FILM structure. They are different layers, not a conflict: dashboard must label 'context units 21' vs 'film units 10' apart, never merge counts.
+> TWO UNIT TRUTHS (CTXREV-1143, dash-flag-20261212-1141-2): this file's live units (1-8 locked/agreed + 11-17 pending, 9/10 absorbed or boundary-pending; CTXREV-0213 row 10920) = CONTEXT compartments (Hadi 03:54, one movement each); the live root JSON's 10 units (U01–U10, U09/U10 empty placeholders) = FILM structure. They are different layers, not a conflict: dashboard must label 'context units' vs 'film units 10' apart, never merge counts.
 
 > ✅ UNIT-01 APPROVED — GOLD STANDARD (Hadi 2026-12-12 18:26 EST, "approved 100% so this becomes our standard"): `units/unit-01/unit-01-APPROVED-v9.pdf` (sha256 3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98). Every other unit PDF matches it (UPDF-MATCH, playbooks/UNIT.md) to 99%, then Hadi's last 1%. Unit-02 boundary B009–B020 = PROPOSED, Hadi discussing (2026-12-12 18:26); units 03+ boundaries wait for Hadi one by one. Unit concept: units/UNIT_CONCEPT.md.
 

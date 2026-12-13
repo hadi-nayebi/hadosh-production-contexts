@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U01-9",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "UPDF-APPLY-U01-9: b8-google reveal completes 30.945s screen (was 32.23), crt-diagram/step fade ends 30.40 before it starts; keys in root-clock local time, b001-005.json",
+  "files": [
+   "system/scenes/section-zero/b001-005.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "8016cc160dadfe5bd7c610a9f458e1b922e18dd2"
+ }
+]
