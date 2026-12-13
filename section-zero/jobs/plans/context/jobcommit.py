@@ -412,9 +412,18 @@ def main(argv):
                   'the locked transcript; add the missing panels (exact locked lines) and commit again')
             return 13
     # SHORT-REVIEW GATE (REV-2343): see short_review_block.
+    # REV-1013 RETURN: rows 15370/15371 flipped done with 9-key blocks via a
+    # parent commit; exit14 saw only the committing job (L-543 class). Scan set.
     _short = short_review_block(jt)
     if _short and status == 'done':
         print(f'jobcommit: REFUSED {job_id} - review block missing keys {", ".join(_short)}; write the full 19-key measured block, then commit again'); return 14
+    for _f in files:
+        if re.search(r'jobs/ctx/\d+\.md$', _f):
+            _st = open(_f, errors='ignore').read()
+            _sm = re.search(r'^status:\s*(\S+)', _st, re.M)
+            _ss = short_review_block(_st)
+            if _ss and _sm and _sm.group(1) == 'done':
+                print(f'jobcommit: REFUSED {job_id} - {_f} review block missing keys {", ".join(_ss)}; write the full 19-key measured block, then commit again'); return 14
     # OLD-LETTER GATE (REV-0013): see old_letter_on_pass_lines.
     for _f in files:
         if _f.endswith('.md'):
@@ -445,6 +454,11 @@ def main(argv):
     _ev = empty_verdict_block(jt)
     if _ev:
         print(f'jobcommit: REFUSED {job_id} - review block has empty {", ".join(_ev)}; producers write no review block, reviewers write the full measured verdict, then commit again'); return 19
+    for _f in files:
+        if re.search(r'jobs/ctx/\d+\.md$', _f):
+            _ev = empty_verdict_block(open(_f, errors='ignore').read())
+            if _ev:
+                print(f'jobcommit: REFUSED {job_id} - {_f} review block has empty {", ".join(_ev)}; producers write no review block, reviewers write the full measured verdict, then commit again'); return 19
     # TARGET-FILE GATE (REV-0643): see missing_target_file.
     if missing_target_file(jt):
         print(f'jobcommit: REFUSED {job_id} - status {status} with no target_file; name the file this row changed (CORE R17), then commit again'); return 20

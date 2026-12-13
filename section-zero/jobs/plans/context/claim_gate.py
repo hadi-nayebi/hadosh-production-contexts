@@ -458,6 +458,43 @@ def gate_mint_owed(plans=None, scope_ids=None):
     return errs
 
 
+def gate_expired_handoff(plans=None, scope_rows=None, now_str=None, grace_min=15):
+    """Audit68 repeat expired handoff: 6176 claim_path check 09:00 pending at
+    10:13, 3268/3289 waiting dl10:00 claimed, 14893 claim check 10:00 pending.
+    pending-claim-path checks presence only; stale-claim fires at 90m age.
+    Refuse pending/claimed/running rows whose claim_path/waiting_for deadline
+    (dl/by/check HH:MM today, or full datetime) is >grace_min past with no
+    future waiting_for dl. Re-own with owner+future dl, flip, or close."""
+    import datetime as _dt, glob as _g
+    plans=plans or os.path.expanduser("~/workspace/section-zero/polish/plans")
+    now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _dt.datetime.now()
+    errs=[]
+    for jf in sorted(_g.glob(os.path.join(plans,"jobs/ctx/[0-9]*.md"))):
+        m=re.match(r"(\d+)\.md$",os.path.basename(jf))
+        if not m: continue
+        rid=int(m.group(1))
+        if scope_rows is not None and rid not in scope_rows: continue
+        txt=open(jf,errors="ignore").read()
+        fm=txt.split("---")[1] if txt.startswith("---") and txt.count("---")>=2 else txt[:2500]
+        if not re.search(r"^status:\s*\"?(pending|claimed|running)\"?\s*$",fm,re.M): continue
+        lines=[l for l in fm.splitlines() if re.match(r"^(claim_path|waiting_for):",l)]
+        if not lines: continue
+        deadlines=[]
+        for l in lines:
+            for dm in re.finditer(r"(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})",l):
+                deadlines.append(_dt.datetime.strptime(dm.group(1)+" "+dm.group(2),"%Y-%m-%d %H:%M"))
+            scrub=re.sub(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}","",l)
+            for dm in re.finditer(r"\b(?:dl|by|check(?:ed)?(?: claimed/done)? by|deadline)\s*(\d{2}:\d{2})",scrub):
+                deadlines.append(_dt.datetime.strptime(now.strftime("%Y-%m-%d ")+dm.group(1),"%Y-%m-%d %H:%M"))
+        if not deadlines: continue
+        if any(d>now for d in deadlines): continue
+        past=[d for d in deadlines if (now-d).total_seconds()/60>grace_min]
+        if past:
+            d=min(past)
+            errs.append(f"expired-handoff REFUSED: row {rid} deadline {d.strftime('%H:%M')} {(now-d).total_seconds()/60:.0f}m past, status unflipped, no future waiting owner (re-own owner+dl, flip, or close; audit68)")
+    return errs
+
+
 if __name__=="__main__":
     # n-469 regression: gh7/5 + remint 6974-6978 over existing must FAIL
     e=gate(5,8,0,7,[6974,6975,6976,6977,6978],6978,set(range(6974,6979)),["6974 BUILD-SHARE-1322"],"prev body","this body")
@@ -472,6 +509,9 @@ if __name__=="__main__":
     print("id f-string:", "FAIL as required" if not id_ok('f"GAPCLOSE-B051-1400"') else "PASS BUG",
           "| id clean:", "PASS" if id_ok("GAPCLOSE-B051-1400") else "FAIL")
     import os
+    if len(sys.argv)>1 and sys.argv[1]=="--expired-handoff":
+        _scope={int(x) for tok in sys.argv[2:] for x in tok.split(",") if x.strip()} or None
+        ee=gate_expired_handoff(scope_rows=_scope); print("expired-handoff gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--mint-owed":
         _scope={x for tok in sys.argv[2:] for x in tok.split(",") if x.strip()} or None
         ee=gate_mint_owed(scope_ids=_scope); print("mint-owed gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
@@ -616,4 +656,10 @@ if __name__=="__main__":
         open(_td3+"/jobs/ctx/14751.md","w").write("---\nid: STD-B079-4-1\nstatus: done\n---\n")
         e32=gate_mint_owed(_td3); e33=gate_mint_owed(_td3,scope_ids={"STD-B079-4-1"})
     print("mint-owed planted:", "FAIL as required" if len(e32)==1 and "STD-B060-1" in e32[0] else f"FAIL {e32}", "| minted good:", "PASS" if not e33 else f"FAIL {e33}")
-    sys.exit(0 if len(e32)==1 and not e33 and e30 and not e31 and e28 and not e29 and e26 and not e27 and e21 and e22 and e23 and _partial and e24 and not e25 and e19 and not e20 and e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)
+    with _tf.TemporaryDirectory() as _td4:
+        os.makedirs(_td4+"/jobs/ctx")
+        open(_td4+"/jobs/ctx/6176.md","w").write('---\nid: X\nstatus: pending\nclaim_path: "dispatcher refill, check claimed/done by 2026-12-13 09:00 EST"\n---\n')
+        open(_td4+"/jobs/ctx/6177.md","w").write('---\nid: Y\nstatus: claimed\nwaiting_for: "row 6177 owner noema dl 11:00: bake"\nclaim_path: "owner flips by 2026-12-13 10:00 EST"\n---\n')
+        e34=gate_expired_handoff(_td4,now_str="2026-12-13 10:13"); e35=gate_expired_handoff(_td4,scope_rows={6177},now_str="2026-12-13 10:13")
+    print("expired-handoff planted:", "FAIL as required" if len(e34)==1 and "6176" in e34[0] else f"FAIL {e34}", "| future-waiting good:", "PASS" if not e35 else f"FAIL {e35}")
+    sys.exit(0 if len(e34)==1 and not e35 and len(e32)==1 and not e33 and e30 and not e31 and e28 and not e29 and e26 and not e27 and e21 and e22 and e23 and _partial and e24 and not e25 and e19 and not e20 and e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)

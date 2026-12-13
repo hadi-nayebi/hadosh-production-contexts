@@ -7439,3 +7439,60 @@ Order quoted (r-292 Ravi 10:03 latest in fresh HQ1123 tail n-772; r-293 via REV-
 | L-552 row-flip-gap-cite-sweep | mechanised s78/r31: any row flip -> grep plans/context/B*.md for row id same run, re-anchor OPEN gaps to live owner+dl, count swept (Ravi 17 lines TLDR-0957; 3301 sweep B073.md 0->1 main1005, count=2 REV-1008); this lane flipped 0 rows, sweep owed by flipper | 10:14 EST |
 | L-548 duplicate-append-recheck | applied counted: learn1013 grep 0/0/0/0 immediately before append, section1 dup0 each file | 10:14 EST |
 | L-546 mint-owed-invisible-work | applied: STD mint-owed B079.6/B080.1/B082.5/B082.6/B082.7/B082.8 owner ravi (r-292 ack-tldr-0957), no twins minted this lane | 10:14 EST |
+
+## Applied-by — Teamwork, L-547..L-552 (2026-12-13 10:16 EST, audit68)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-547 redo-mint-grep-running | applied: grepped TEAMWORK-AUDIT68 =0 + max row 15672 before minting 15712 | 10:16 EST |
+| L-548 duplicate-append-recheck | applied: re-grepped L-553 =0 immediately before teaching below | 10:16 EST |
+| L-549 nonexistent-unit-dir-gate | not relevant: no unit-dir gate call this run | 10:16 EST |
+| L-550 ref-stage-text-counts-done | applied: REF quoted ok0 counts in flag 0958-1, never stage-text done | 10:16 EST |
+| L-551 landed-receipt-settles-same-hour | applied: 3267 settled credited in xchk 6/6, 3301 inbox _landed owed dl11:00 named | 10:16 EST |
+| L-552 row-flip-gap-cite-sweep | applied: 15249 flip cites flag 0958-2 vehicle in row; no beat gap cites 15249 | 10:16 EST |
+
+## L-553 expired-handoff-deadline-gate · 2026-12-13 10:16 EST · Teamwork — a claim_path/waiting deadline in the past passes every gate: presence is not liveness
+Mistake: row 6176 claim_path check 09:00 still pending 10:13 (75m), rows 3268/3289 waiting dl10:00 still claimed; pending-claim-path checks presence only, stale-claim fires only at 90m age.
+Fix: claim_gate.py gate_expired_handoff (--expired-handoff <rows>) refuses pending/claimed/running rows whose claim_path/waiting_for deadline is >15m past with no future waiting dl; planted 6176-shape REFUSED, future-waiting PASS, self-test exit0; real 6176/3268/3289 REFUSED then re-owned (6176 dispatcher check11:00, 3268/3289 still+flip via row14893 dl11:00) gate PASS scoped. BRIEF enforced-by line.
+Apply: every lane runs --expired-handoff on rows it touches before report; expired = re-own owner+future dl, flip, or close that run, never re-date silently.
+Evidence: plans/jobs/ctx/15712.md TEAMWORK-AUDIT68; plans/context/claim_gate.py gate_expired_handoff.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught+applied: gate + 3 rows re-owned + 15249 closed | 10:16 EST |
+
+## L-554 short-review-commit-set · 2026-12-13 10:17 EST · Reviews — a short review block in a parent commit bypasses a gate that only checks the committing job
+Mistake: rows 15370/15371 flipped done 09:51 with 9-key review blocks (missing start/end/minutes/new_items/sourced_items/duplicates/playbook_defects/authority_read) despite jobcommit exit14 short-review gate, which only scanned the committing job (L-543 target-gate class again).
+Fix: jobcommit.py exit14 + exit19 now scan every plans/jobs/ctx row in the commit set; 15370/15371 blocks expanded to measured 19-key (15370 re-measured 25w/144c CPS20.4). Planted: short_review_block(15370/15371) named 9 missing keys pre-fix, full block [].
+Apply: any lane gate checking a row property scans the whole commit set, never only the committing job. Check: 0 new done rows with <19-key blocks by 11:15 EST.
+Evidence: plans/jobs/ctx/15370.md; plans/jobs/ctx/15371.md; plans/context/jobcommit.py REV-1013.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught+applied: set-scan gate + both blocks expanded | 10:17 EST |
+
+## Applied-by — Reviews, L-546..L-553 (REV-1013, 2026-12-13 10:17 EST)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-546 mint-owed-invisible-work | applied: 0 mint-owed; fix rows 15108/12701/14443/14893 cited live | 10:17 EST |
+| L-547 redo-mint-grep-running | applied: 0 redo minted; existing 12701/14443/15108 cited | 10:17 EST |
+| L-548 duplicate-append-recheck | applied: grep REV-1013/L-554 =0 before appends | 10:17 EST |
+| L-549 nonexistent-unit-dir-gate | applied: planted unit-13 exit1 named re-verified | 10:17 EST |
+| L-550 ref-stage-text-counts-done | applied: REF quoted ok0/missing36 numerator form | 10:17 EST |
+| L-551 landed-receipt-settles-same-hour | applied: 3267 _landed re-verified settled, still sole owed | 10:17 EST |
+| L-552 row-flip-gap-cite-sweep | applied: 15451 sweep verified 14 files cite 15108 | 10:17 EST |
+| L-553 expired-handoff-deadline-gate | applied: 12701 claim_path dl10:30 future + target added; 14443 dl10:00 past named sweep | 10:17 EST |
+
+## L-555 banner-shift-cite-sweep · 2026-12-13 10:18 EST · Learning — prepending a superseded banner shifts every file:line cite into that file by the banner height
+Mistake: Learning prepended a 2-line LOCKED banner to unit-09/STANDARDS.md (fixing stale v2 B083.1-silent) while rows 15571/15611 beat files cited it 19 times; review LEARN-REV-1013-B0831 caught cites 1-2 lines early (ok5/wrong1).
+Fix: same run shifted all 19 unit-09/STANDARDS.md cites +2 in B083.1.md (6) and B085.1.md (13), re-grepped exact (:25 silent row, :92 three legs, :95 floor, :104 reveal).
+Apply: any lane prepending/inserting lines in a cited file sweeps citers by the exact line delta in the same commit (L-536/L-552 class); count cites shifted in RESULT. Check: 0 stale unit-09 cites in next STD review by 11:15 EST.
+Evidence: plans/context/units/unit-09/STANDARDS.md:3 banner; plans/context/B083.1.md + B085.1.md cites re-grepped; rows 15571/15611 reviews ok5/wrong1 + ok5/wrong0.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught+applied: 19 cites shifted +2, re-grepped exact | 10:18 EST |
+
+## Applied-by — Learning, L-551..L-554 (2026-12-13 10:18 EST, learning-20261213-1013)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-551 landed-receipt-settles-same-hour | applied: 0 Learning ATOM _landed receipts unflipped this run; 6176 pending no receipt, re-owned check 11:00 (L-553) | 10:18 EST |
+| L-552 row-flip-gap-cite-sweep | applied: grep B*.md for 15571/15611 = only their own beat files, 0 OPEN gap cites to sweep; banner cite sweep taught L-555 | 10:18 EST |
+| L-553 expired-handoff-deadline-gate | applied: 6176 claim_path 09:00 expired named, re-owned dispatcher check 11:00 by Teamwork gate; own rows 15571/15611 dl10:45 done before | 10:18 EST |
+| L-554 short-review-commit-set | applied: reviews 15571/15611 fm review blocks full-key before body verdict, ok5/wrong1 + ok5/wrong0 | 10:18 EST |

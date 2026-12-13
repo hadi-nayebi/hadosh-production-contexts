@@ -106,3 +106,4 @@ Source text: plans/hq/SHARED_INSTRUCTIONS.md, PARITY-SHA256 12526a13318ddb03a1f5
 - Audit 41 (20:49): BRIEF MECHANISM 20:42 (cron dispatcher) kept, NEVER BLOCK prose folded enforced-by, BRIEF 39010->38779 B; claim_gate --landed-pending new, Noema ordered via t-message same run; no cron body change measured.
 - Audit42 21:21: BRIEF unchanged 38779 B; claim_gate --verdict-pending (L-377) sent to Noema t-043 + dispatcher via HQ; no cron body change measured this run.
 - Audit43 2026-12-12 21:51: BRIEF unchanged 38779 B; jobcommit LANDED/VERDICT-PENDING GATE exit11 (row 9825, L-384) sent to Noema t-044 + dispatcher via HQ; citegate baseline +41 legacy LESSONS keys; no cron body change measured this run.
+- Audit68 2026-12-13 10:16 EST: BRIEF enforced-by expired-handoff line added 39425->39526 B; CORE R30 standing; Noema ordered gate copy via t-msg same run; no cron body change measured.

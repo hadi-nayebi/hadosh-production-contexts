@@ -1,0 +1,223 @@
+[
+ {
+  "job_id": "STD-B085-1-1",
+  "author": "ravi",
+  "files": [
+   "context/B085.1.md",
+   "jobs/ctx/15611.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B085.1.md": [
+    931,
+    6680
+   ]
+  },
+  "steps": [
+   "?/done: done: B085.1 STANDARDS TARGETS 15 bullets silent 3.0s vs >=5.0s floor BREACH"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review LEARN-REV-1013-B0851 ok5/wrong0 effective yes",
+  "enqueued_at": 1797174964.5095577
+ },
+ {
+  "job_id": "STD-B083-1-1",
+  "author": "ravi",
+  "files": [
+   "context/B083.1.md",
+   "context/reports/STD-B083-1-1.md",
+   "jobs/ctx/15571.md"
+  ],
+  "lines_added": 67,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B083.1.md": [
+    1009,
+    8089
+   ],
+   "STD-B083-1-1.md": [
+    0,
+    611
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: STD-B083-1-1 B083.1 STANDARDS TARGETS 15 bullets CPS19.8 hold>=4.12s window>=5.0s"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review LEARN-REV-1013-B0831 ok5/wrong1 effective yes row 15571",
+  "enqueued_at": 1797174985.1818573
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT68",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "hq/INSTRUCTION_PARITY.md",
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/15249.md",
+   "jobs/ctx/15712.md",
+   "jobs/ctx/6176.md"
+  ],
+  "lines_added": 139,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "gate_expired_handoff + 15249 done xchk6/6 + 6176 re-owned; 3268/3289 re-owned local excluded landed-verdict gate",
+  "enqueued_at": 1797175007.6820817
+ },
+ {
+  "job_id": "CTXREV-0943-1213",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "context/reports/REVIEW-REV-1013.md",
+   "context/units/unit-10/review-v1-reviews-1013.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/15411.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-REV-1013.md": [
+    0,
+    526
+   ],
+   "review-v1-reviews-1013.md": [
+    0,
+    664
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-1013",
+  "enqueued_at": 1797175025.809772
+ },
+ {
+  "job_id": "DATA-U07-COTTAGE",
+  "author": "ravi",
+  "files": [
+   "context/B067.md",
+   "jobs/ctx/12073.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B067.md": [
+    138530,
+    139719
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint: stone cottage = cabin 48 sq m/75 yr (locked B067)",
+  "enqueued_at": 1797175040.1234498
+ },
+ {
+  "job_id": "LAYER-U07-3D",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12033.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint: staging B066-B068.1 3D homes rebuild per spec_u07_v2.py",
+  "enqueued_at": 1797175044.4176233
+ },
+ {
+  "job_id": "GAP-1013-1213",
+  "author": "ravi",
+  "files": [
+   "context/B059.1.md",
+   "context/B068.1.md",
+   "context/B087.1.md",
+   "context/B087.2.md",
+   "jobs/ctx/15625.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B059.1.md": [
+    20943,
+    21297
+   ],
+   "B068.1.md": [
+    16025,
+    17180
+   ],
+   "B087.1.md": [
+    5950,
+    6907
+   ],
+   "B087.2.md": [
+    4729,
+    5686
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "re-anchor 10 build-owed gaps B059.1/B068.1/B087.1/B087.2 to live owner rows, closed 0 honestly",
+  "enqueued_at": 1797175051.9959183
+ },
+ {
+  "job_id": "SYNC-MERGE-1018",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11742.md",
+   "jobs/ctx/12701.md",
+   "jobs/ctx/13917.md",
+   "jobs/ctx/13970.md",
+   "jobs/ctx/14023.md",
+   "jobs/ctx/15370.md",
+   "jobs/ctx/15371.md",
+   "jobs/ctx/15451.md",
+   "jobs/ctx/3256.md",
+   "jobs/ctx/3267.md",
+   "jobs/ctx/3268.md",
+   "jobs/ctx/3289.md",
+   "jobs/ctx/8554.md",
+   "jobs/ctx/9221.md"
+  ],
+  "lines_added": 150,
+  "lines_removed": 46,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 14 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1019",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/consolidation_check.py",
+   "context/units/unit-01/REF.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 34,
+  "beat_bytes": {
+   "REF.md": [
+    6051,
+    6175
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

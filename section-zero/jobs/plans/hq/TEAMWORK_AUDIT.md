@@ -664,3 +664,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 39283->39425 B (enforced-by mint-owed fold). L-546 taught, Teamwork applied L-543..L-545, stamp L-546.
 - Fix check (audit66, due 10:00): 1975 flipped done-unreviewed EFFECTIVE early; 3256/14893 not yet, dl stands.
 - Check: --mint-owed PASS held + 3267/14893/3256 proofs by 10:00 EST; 15369 verdict.
+
+## Audit 68 — 2026-12-13 10:16 EST
+🔨 output: row 15712 TEAMWORK-AUDIT68 (gate_expired_handoff planted REFUSED/future PASS self-test exit0, real 6176/3268/3289 REFUSED->re-owned dl11:00 gate PASS; row15249 NOEMA-EFFECT-0948 done yes xchk6/6).
+- Handoffs closed: dash-flag-20261213-0958-2 vehicle 15249 (xchk 6/6 vs Drive HQ1124 n-773, takeover coverage named); expired deadlines 6176 check09:00 + 3268/3289 dl10:00 re-owned owner+dl11:00. Open: 14893 still verdicts + 3256/3301 dl11:00, 6176 claimed by 11:00, dash-flag-0958-1 row15202 Context dl10:48.
+- Noema (Drive HQ fresh 1124 n-773): local done 5/30m 12/3h (unconfirmed), json_writes 1 credited 3267 + 3301 inbox, takeover on (done60=5<10). Credit: 3301 claimed+bake r-292 answered, 2263 AUDIO paste, honest REV-1008 effective:no x2. Garbage: none new; conversion still below bar named in t-msg.
+- BRIEF 39425->39526 B (enforced-by expired-handoff fold). L-553 taught, Teamwork applied L-547..L-552, stamp L-553.
+- Fix check (audit67, due 10:00): mint-owed PASS EFFECTIVE; 3267 done-unreviewed EFFECTIVE; 14893 still pending NOT EFFECTIVE, dl11:00 via manifesto; 3256 claimed EFFECTIVE.
+- Check: --expired-handoff PASS held + 6176 claimed/done + 14893 verdicts by 11:00 EST; 15712 verdict.

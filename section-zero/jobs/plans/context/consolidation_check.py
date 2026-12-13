@@ -169,17 +169,20 @@ if _descs:
 # units 12-14 locked with no REF.md and no gate named it (dash-flag-0844-2
 # REF skeleton U03-U09; U12-U14 absent entirely). Locked transcript with no
 # REF.md, or REF line1 without ok/missing/mismatch counts, is a defect.
-if (unit / "TRANSCRIPT_LOCKED.md").exists():
-    _ref = unit / "REF.md"
-    if not _ref.exists():
-        _beat_defects.append(f"REF: {unit.name} TRANSCRIPT_LOCKED.md exists but REF.md missing "
-                             f"(pipeline v2 verification source absent)")
-    else:
-        _l1 = _ref.read_text(errors="ignore").splitlines()[:1]
-        _l1 = _l1[0] if _l1 else ""
-        if not all(k in _l1 for k in ("ok", "missing", "mismatch")):
-            _beat_defects.append(f"REF: {unit.name} REF.md line1 lacks ok/missing/mismatch counts "
-                                 f"(header not machine-readable): {_l1[:80]!r}")
+# CTXREV-1013: gate keyed only on TRANSCRIPT_LOCKED.md, so unit-01/02 REF.md
+# (no locked file) was never checked and unit-01 line1 has no ok count at
+# all; substring "ok" also matched inside words. Check any REF.md that
+# exists, with numeric counts.
+_ref = unit / "REF.md"
+if (unit / "TRANSCRIPT_LOCKED.md").exists() and not _ref.exists():
+    _beat_defects.append(f"REF: {unit.name} TRANSCRIPT_LOCKED.md exists but REF.md missing "
+                         f"(pipeline v2 verification source absent)")
+elif _ref.exists():
+    _l1 = _ref.read_text(errors="ignore").splitlines()[:1]
+    _l1 = _l1[0] if _l1 else ""
+    if not all(re.search(rf"\b{k}(_rows|_cells)?[= ]\d", _l1) for k in ("ok", "missing", "mismatch")):
+        _beat_defects.append(f"REF: {unit.name} REF.md line1 lacks numeric ok/missing/mismatch counts "
+                             f"(header not machine-readable): {_l1[:80]!r}")
 _cfiles = list(unit.glob("consolidation*.json"))
 if not _cfiles:  # CTXREV-2143: unit-04/05 crashed FileNotFoundError; refuse cleanly, no score exists
     for _d in _beat_defects:
