@@ -1,6 +1,6 @@
-# LAYER-B055-2 rejected 2026-12-12 16:58:37 EST
-entry_hash: 7888fc299491
+# LAYER-B055-2 rejected 2026-12-12 19:11:53 EST
+entry_hash: 2029821cb15d
 
-- validator errors 0 -> 6 with the fragment; new: ERROR   beat B051: starts 329.745584 but B050 ends 334.247 (not contiguous) | ERROR   beat B056: starts 368.063 but B055 ends 362.966062 (not contiguous) | ERROR   asset computer-origin-halo: file missing assets/computer/b052/origin-halo.png | ERROR   /film/b052-void: asset computer-void missing | ERROR   /film/b054-void: asset computer-void missing | ERROR   /film/b055-void: asset computer-void missing
+- validator errors 0 -> 12 with the fragment; new: ERROR   asset b054-fleet-canoe: file missing assets/computer/b054/fleet-canoe.png | ERROR   asset b054-fleet-galleon: file missing assets/computer/b054/fleet-galleon.png | ERROR   asset b054-fleet-tugboat: file missing assets/computer/b054/fleet-tugboat.png | ERROR   asset b054-fleet-kayak: file missing assets/computer/b054/fleet-kayak.png | ERROR   asset b054-fleet-houseboat: file missing assets/computer/b054/fleet-houseboat.png | ERROR   asset b054-fleet-trireme: file missing assets/computer/b054/fleet-trireme.png | ERROR   asset b054-fleet-ferry: file missing assets/computer/b054/fleet-ferry.png | ERROR   asset b054-fleet-coracle: file missing assets/computer/b054/fleet-coracle.png | ERROR   asset b054-fleet-yacht: file missing assets/computer/b054/fleet-yacht.png | ERROR   asset b054-fleet-cutter: file missing assets/computer/b054/fleet-cutter.png | ERROR   asset b054-fleet-longship: file missing assets/computer/b054/fleet-longship.png | ERROR   asset b054-fleet-runabout: file missing assets/computer/b054/fleet-runabout.png
 
 Fix: edit the entry in place (new hash) and it is re-read next tick, or rebuild on the current sz-next copy.

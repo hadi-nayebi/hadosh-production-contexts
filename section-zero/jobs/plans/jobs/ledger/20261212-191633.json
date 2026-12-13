@@ -1,0 +1,135 @@
+[
+ {
+  "job_id": "TLDR-1855",
+  "author": "ravi",
+  "files": [
+   "context/B007.md",
+   "context/B008.md",
+   "context/reports/TLDR-1855.md",
+   "jobs/ctx/8763.md",
+   "jobs/ctx/8773.md"
+  ],
+  "lines_added": 86,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B007.md": [
+    23748,
+    26404
+   ],
+   "B008.md": [
+    23666,
+    26268
+   ],
+   "TLDR-1855.md": [
+    0,
+    362
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: B003+B004+B007+B008 plan-ready consolidation"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "lessons L-343-347 + HQ ack + NOEMA_NEXT",
+  "enqueued_at": 1797119854.3418865
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-191515.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch f450a49 ledger (1 jobs)",
+  "enqueued_at": 1797120915.5514183
+ },
+ {
+  "job_id": "CONVERGE-1905",
+  "author": "ravi",
+  "files": [
+   "context/B078.md",
+   "jobs/ctx/8824.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "B078.md": [
+    143303,
+    144706
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B071 contradictory house-label closures resolved MANIFESTO-1000 governs; B078 gap_asset trio x4 counted once; lessons L-341..347 applied",
+  "enqueued_at": 1797120936.8632278
+ },
+ {
+  "job_id": "SYNC-MERGE-1916",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0051.md",
+   "jobs/ctx/3232.md",
+   "jobs/ctx/3244.md",
+   "jobs/ctx/3274.md",
+   "jobs/ctx/3280.md",
+   "jobs/ctx/3451.md",
+   "jobs/ctx/3475.md",
+   "jobs/ctx/3559.md",
+   "jobs/ctx/3571.md",
+   "jobs/ctx/3577.md",
+   "jobs/ctx/5703.md",
+   "jobs/ctx/5969.md",
+   "jobs/ctx/6010.md",
+   "jobs/ctx/7200.md",
+   "jobs/ctx/7201.md",
+   "jobs/ctx/7202.md",
+   "jobs/ctx/7203.md",
+   "jobs/ctx/8054.md",
+   "jobs/ctx/8057.md",
+   "jobs/ctx/8058.md",
+   "jobs/ctx/8059.md",
+   "jobs/ctx/8060.md",
+   "jobs/ctx/8063.md",
+   "jobs/ctx/8064.md",
+   "jobs/ctx/8065.md",
+   "jobs/ctx/8066.md",
+   "jobs/ctx/8067.md",
+   "jobs/ctx/8068.md",
+   "jobs/ctx/8070.md",
+   "jobs/ctx/8071.md",
+   "jobs/ctx/8364.md",
+   "jobs/ctx/8408.md",
+   "jobs/ctx/8685.md",
+   "jobs/ctx/8722.md",
+   "jobs/ctx/8739.md",
+   "jobs/ctx/8751.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 28,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 36 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1916",
+  "author": "ravi",
+  "files": [
+   "stage_inbox/_rejected/LAYER-B055-2.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
