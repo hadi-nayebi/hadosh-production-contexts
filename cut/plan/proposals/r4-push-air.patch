@@ -1,0 +1,89 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index b043884..b5a8afb 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -257,11 +257,26 @@ cam = {'zoomSpace': 'log',
+   '_whip': 'the last 0.2 s: a whip pan right (two frame widths at this zoom), accelerating; the next unit lands it',
+   '_why': 'hold wide while the windows light (calm, Premium); one continuous push into the hero\'s window'}
+ 
++# PLAN §4 push-through air (s-claude-045; sfx-push-air-1/2 delivered s-codex-r3-dec07-delivery, accepted 2026-12-13 at
++# spectral flatness 0.38/0.39, A7; recorded stick swings, CC0, CREDITS.md). A5: each sits in a speech gap at least 0.3 s from
++# the nearest word, its loudest short-term level (lib.wav_level, 400 ms after a 100 Hz high-pass) AIR_DB under the quieter
++# neighbouring line (lib.clip_level, the same measure): -17 dB meets A5 (<= -10) and S7's bus limit (preflight: <= -16).
++AIR_DB = -17
++def air(name, at, lines):
++    g = R3(min(clip_level(c) for c in lines) + AIR_DB - wav_level(f'assets/audio/{name}.wav')[1])
++    return {'id': f'{name}@{R3(at)}', 'asset': f'../../assets/audio/{name}.wav', 'at': R3(at), 'gain_dB': g, 'bus': 'fx',
++            '_rule': f'A5 (gap effect, {AIR_DB} dB re the quieter neighbouring line), A7 (broadband air, measured), S7'}
++# Measured in the mix (hourly run 2026-12-13): over the swell's 300 ms the music is louder in broadband RMS (its lows), but from
++# 500 Hz up, where the air lives, the effect is 6-87 dB over the music in both gaps, so it reads without a music duck.
++# 2.2: the push into the window starts 0.3 s after "work" (t_push0 = L08e + 0.3: A5's gap edge); air-1 swells to its peak 0.2 s
++# in, as the camera gathers speed, and is 45 dB down by L09's first word (53.11 s, 0.77 s in).
++AIR_STREET = air('sfx-push-air-1', s(t_push0), ['L08', 'L09'])
++assert t_push0 - L08e >= 0.3 - 1e-9 and L09s - t_push0 >= 0.75, 'A5: the swell sits in the gap between L08 and L09'
+ street_json = {'id': st.id, 'title': 'Unit 2a · the night street (PLAN 2.1-2.2)', 'duration': st.duration, 'copy': 'assets/copy-street.json',
+   'assets': {**ASSETS, 'copy': {'src': 'assets/copy-street.json', 'kind': 'copy'}},
+   'cues': {'L08': s(L08s), 'L09': s(L09s), 'L10': s(L10s), 'end': st.duration},
+   'camera': cam,
+-  'audio': [clip(st, 'L08', 'voice'), clip(st, 'L09', 'voice'), clip(st, 'L10', 'voice'), music_clip(st, -15)],   # L10 starts here and plays on under the windows unit
++  'audio': [clip(st, 'L08', 'voice'), clip(st, 'L09', 'voice'), clip(st, 'L10', 'voice'), music_clip(st, -15), AIR_STREET],   # L10 starts here and plays on under the windows unit
+   'duck': [{'bus': 'music', 'under': 'voice', 'depth_dB': -9, 'attack': 0.05, 'release': 0.4, 'threshold_dB': -40, '_rule': 'A4'}],
+   'scenes': [{'id': 'street', 'time': [0, st.duration], 'nodes': plates + DUSK_LIFT + [lights, interior, screen, land]}]}
+ 
+@@ -1226,10 +1241,17 @@ power.insert(next(i for i, n in enumerate(power) if n and n['id'] == 'library'),
+ cam_p['focus'] = FOCUS
+ print(f'  library room: depth {D_ROOM} (rate at the cut {_rr:.3f}/s, u3-room {R_U3:.3f}/s), backing {K_BACK}x, lamp hold under 1 u from {T_LET0} s, lit +{ROOM_EV} EV')
+ power = [m for n in power for m in (n if isinstance(n, list) else [n])]
++# 2.11: the push through the library glass accelerates to the cut (zoom 'in', p^3); air-2's peak (0.10 s into the file) lands
++# 0.1 s before the cut into Unit 3, its tail decaying under the room's opening; L17 ended 1.5 s before, L18 starts 0.75 s after.
++T_AIR_LIB = R3(pu.end - 0.2)
++AIR_LIB = air('sfx-push-air-2', q(T_AIR_LIB), ['L17', 'L18'])
++# air-2 is 0.8 s long but 36 dB under its peak from 0.5 s (measured, 50 ms RMS), so its audible part ends 0.45 s before L18 (A5);
++# within 0.3 s of L18 only the tail sounds, far under A3's 20 dB (audioqa measures it).
++assert T_AIR_LIB - L17e >= 0.3 and speech('L18')[0] - 0.3 - (T_AIR_LIB + 0.5) >= 0, 'A5: air-2 sounds in the gap between L17 and L18'
+ write(U / 'assets/copy-power.json', C6)
+ power_json = unit_json(pu, 'Unit 2f · physical power, cognitive power; the library window (PLAN 2.10-2.11)', 'copy-power.json',
+       ['U2-starfield', 'U2-earth-night', 'U2-region-night', 'U2-city-aerial-night', 'U2-industrial', 'U2-towers', 'U2-library-glazed'] + [m[0] for m in MACH] + COG,
+-      cam_p, VOICE(pu, 'L17') + [music_clip(pu, -15)], [n for n in power if n], {'L17': q(L17s), 'physical': q(t_phys), 'era': q(t_era), 'cognitive': q(t_cog)})
++      cam_p, VOICE(pu, 'L17') + [music_clip(pu, -15), AIR_LIB], [n for n in power if n], {'L17': q(L17s), 'physical': q(t_phys), 'era': q(t_era), 'cognitive': q(t_cog)})
+ power_json['assets']['U3-reading-room'] = {'src': '../03-origin/' + img_src('units/03-origin', 'U3-reading-room')['src'], 'kind': 'image'}
+ write(U / 'power.json', power_json)
+ print(f'power {pu.duration} s ({pu.start}-{pu.end}); Earth side {side:.0f} u, fall zoom {CAM_P0[2]:.5f}; lobby path rho {RHO_LOB} (lobby in the middle 80% from {_lob_in:.2f} of the path), library landing zoom {Z_LAND}')
+diff --git a/cut/units/02-work/power.json b/cut/units/02-work/power.json
+index 6b21751..5f0bfbb 100644
+--- a/cut/units/02-work/power.json
++++ b/cut/units/02-work/power.json
+@@ -224,6 +224,14 @@
+    "to": 91.38,
+    "gain_dB": -15,
+    "bus": "music"
++  },
++  {
++   "id": "sfx-push-air-2@8.82",
++   "asset": "../../assets/audio/sfx-push-air-2.wav",
++   "at": 8.82,
++   "gain_dB": -4.761,
++   "bus": "fx",
++   "_rule": "A5 (gap effect, -17 dB re the quieter neighbouring line), A7 (broadband air, measured), S7"
+   }
+  ],
+  "duck": [
+diff --git a/cut/units/02-work/street.json b/cut/units/02-work/street.json
+index 7afcbc1..6d6eb28 100644
+--- a/cut/units/02-work/street.json
++++ b/cut/units/02-work/street.json
+@@ -225,6 +225,14 @@
+    "to": 54.39,
+    "gain_dB": -15,
+    "bus": "music"
++  },
++  {
++   "id": "sfx-push-air-1@5.49",
++   "asset": "../../assets/audio/sfx-push-air-1.wav",
++   "at": 5.49,
++   "gain_dB": -6.909,
++   "bus": "fx",
++   "_rule": "A5 (gap effect, -17 dB re the quieter neighbouring line), A7 (broadband air, measured), S7"
+   }
+  ],
+  "duck": [

@@ -437,7 +437,7 @@ Revised 2026-11-29 (hourly run) against the handwriting time budget. Everything 
 - **Effects:** all recorded or generated (A7), placed in speech gaps where possible (A5), and otherwise ≥ 20 dB under the voice (A3):
   - radio click and valve warm-up (inside the tuner render; the delivered tuning-sweep files are not used, S3)
   - wind whoosh at 45.1
-  - push-through whooshes at 52.1 and 91.9: **none for now.** The delivered `sfx-push-whoosh-1/2` measure as tonal glides (spectral flatness 0.000 at the peak, 420 → 516 Hz), the S3 horn failure, so they are rejected (`plan/rejected.json`, A7); r3's Unit 2 pushes and whips play under the score alone. Recorded air whooshes asked of Codex (s-claude-045), optional; mounted in gaps at A5/S7 if delivered
+  - push-through whooshes at 52.1 and 91.9: **none for now.** The delivered `sfx-push-whoosh-1/2` measure as tonal glides (spectral flatness 0.000 at the peak, 420 → 516 Hz), the S3 horn failure, so they are rejected (`plan/rejected.json`, A7); r3's Unit 2 pushes and whips play under the score alone. Recorded air whooshes asked of Codex (s-claude-045), optional; mounted in gaps at A5/S7 if delivered. **Delivered and accepted 2026-12-13; mounted as proposal `r4-push-air.patch` (step 82):** air-1 at 52.34 s (L08 end + 0.3), air-2 at 93.43 s (peak 0.1 s before the Unit 3 cut), each 17 dB under the quieter neighbouring line by measured level (A5, S7); audioqa PASS; listen pending
   - the "Think about it" hit at 82.50 (2.9, P6; r4-4t)
   - paper unfold, stamp thud, page turn
   - chalk on slate, eraser swipe

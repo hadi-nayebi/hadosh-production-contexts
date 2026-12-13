@@ -1003,3 +1003,12 @@ Gate 4bk (Gate run 9): the radio room read as a window frame on a flat dark wall
 The radio sound (`plan/locked/u1-radio.json`) is untouched: build_u1.py's lock check passes and the audio block of radio.json is unchanged.
 
 Checked (hourly run 2026-12-13): `candidate.sh` 81 steps from a clean worktree, builders reproduce the patched JSON byte for byte, validate 0/0; `audit.mjs --contrast` 0–12.15 s every 0.1 s PASS (I9 radio smallest 301.9 u; no text overlap); `cover.mjs` 0–12.6 s PASS; full-size stills 3.0, 6.0, 7.5, 8.5, 9.5, 10.5, 11.4, 12.1 s read: nothing new at A1–A2, the shelf and chair enter from the left with the pull-back, the room reads as a room (books, clock, plant, chair, cup); 12.1 s (handoff) unchanged. Evidence `reviews/r3-gate-evidence/60-4bk_*`. Open: the plant's sway (PLAN's ambient layer) needs the trailing vine cut out of the shelf image as its own layer.
+
+## r4-push-air.patch (hourly run, 2026-12-13 05:32Z; PLAN §4 push-through whooshes; after r4-4bk-room-depth, step 82)
+
+PLAN §4 left the two push-throughs (52.1 s into the street window, 91.9 s through the library glass) silent after `sfx-push-whoosh-1/2` measured as tonal glides (A7). Codex's recorded air (`sfx-push-air-1/2`, s-claude-045; CC0 stick swings, accepted 2026-12-13 at spectral flatness 0.38/0.39) is mounted by build_u2.py's `air()`: gain from measured levels, the effect's loudest short-term level (`lib.wav_level`) 17 dB under the quieter neighbouring line (`lib.clip_level`), A5 (≤ −10) and S7 (preflight ≤ −16).
+
+- street.json: air-1 at t_push0 (52.34 s = L08's end + 0.3, A5's gap edge), gain −6.909 dB; its swell peaks 0.2 s in as the camera gathers speed and is 45 dB down by L09 (53.11 s).
+- power.json: air-2 at 93.43 s (unit end − 0.2), gain −4.761 dB; its peak (0.10 s into the file) lands 0.1 s before the cut into Unit 3 as the push through the glass accelerates; 36 dB down from 0.5 s, so it sounds only in the L17/L18 gap (asserted).
+
+Measured on the 82-step mix (`mix.py --stems`): `audioqa.py` PASS; gap 52.35–52.85 s loudest effect 26.9 dB under L09, gap 93.35–94.10 s 26.3 dB under L18. Over each swell's 300 ms the music is louder in broadband RMS (its lows), but from 500 Hz up the air is 6–87 dB over the music, so it reads without a music duck (a trial duck was measured and removed). validate 0/0. Pending: `preflight.py --stems` (fx_black renders frames; it outran this run) and a human listen (explainer-audio-mix §2).
