@@ -39,7 +39,8 @@ Checks and reports violations (exit code 1 if any ERROR):
               ALT-SELECT splice before the final render, which plays only inline content).
   runtime     (plans/context/RUNTIME_BUDGET.md, Hadi 2026-12-11 22:01) printed two ways: default-only, and with every
               group marked "sequence": true played in full (all its non-inline options added). Either past 17:00 (reserve
-              line) WARNs, past 20:00 (cap) is an ERROR.
+              line) WARNs, past 20:00 also only WARNs (Hadi 2026-12-13 15:18: 20:00 is not a hard limit;
+              timing is adjusted at the very end, so runtime never blocks a build).
 Anything marked "draft: needs Hadi" is counted and listed as INFO (not an error).
 """
 import json, sys, os, argparse
@@ -387,7 +388,7 @@ def main():
             seq_add += add; seq_g.append(f'{gid} +{add:.3f}s')
     rt_seq = rt_def + seq_add
     for nm, v in (('default-only', rt_def), ('with ALT-SEQUENCE groups in full', rt_seq)):
-        if v > 1200 + 1e-6: E(f'runtime {nm} {mmss(v)} is over the 20:00 cap (RUNTIME_BUDGET.md)')
+        if v > 1200 + 1e-6: Wn(f'runtime {nm} {mmss(v)} is past 20:00 (not a hard limit, Hadi 2026-12-13 15:18; timing adjusted at the end)')
         elif v > 1020 + 1e-6: Wn(f'runtime {nm} {mmss(v)} is past the 17:00 reserve line (keep >=3:00 for serialized A/B, RUNTIME_BUDGET.md)')
 
     # motion smoothness (frame grid): stop-start at in-between keys, axes stopping while the other
