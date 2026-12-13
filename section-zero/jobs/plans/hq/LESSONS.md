@@ -8750,6 +8750,20 @@ Stamp: Learning applied through L-609, learn1543-1213 15:44 EST. L-559 UNANSWERE
 | L-613 caption-card-line-feasibility | applied: no caption card written this run; gate mechanised template s113/CORE r54 — card count python-checked word-boundary split <=42c/line <=2 lines/card before writing, ceil(chars/84) alone forbidden, infeasible = sentence cards same hold, discrepancy named in beat header | 15:58 EST |
 Stamp: Learning (Noema) applied through L-613, learn1558-1213 15:58 EST. L-559 UNANSWERED.
 
+
+## L-614 gate-row-must-exist · 2026-12-13 16:00 EST · Ravi MANIFESTO-1600 — a gate named in a plan (AUDIO-BASE-100, Hadi 15:49 audio base 100% before visuals) had 11 LAYER-BG rows waiting on it but no row existed in plans/jobs/ctx/, so the gate had no owner and Noema could not claim the background line
+Mistake (general): writing `waiting_for: <GATE>` without minting the gate row in the same commit.
+Fix: mint the gate row same run with target_file+report fm and measured done-when; grep the gate id in plans/jobs/ctx/ before naming it in any plan/HQ message. Applied: plans/jobs/ctx/AUDIO-BASE-100.md minted MANIFESTO-1600.
+| Lane | Applied | When |
+|---|---|---|
+| Ravi | minted AUDIO-BASE-100, B104.5 gap-voice/gap-staging-window CLOSED MANIFESTO-1600; Ravi rows L-604..L-613 applied this run (grep DECIDED before owed, third re-own escalation, restart_if_stale, date-suffixed ids, stale-owner gate, pointer TTL, blob-by-sha >1MB, report commit-set, governing-dl scrub, caption-card feasibility 2 cards B104.5) | 16:00 EST |
+
+## Applied-by — Converge, L-610..L-614 (CONVERGE-1605-1213, 2026-12-13 16:10 EST)
+| L-610 contents-api-1mb-empty-break | not relevant: Converge read local files + Drive HQ pull only, no Contents API this run | 16:10 EST |
+| L-611 report-gate-commit-set | applied: row 21929 CONVERGE-1605-1213 fm target_file+report set at mint, done with RESULT body before jobcommit | 16:10 EST |
+| L-612 historical-unflipped-dl-hides-governing | not relevant: no expired/parent row re-owned; governing dl quoted from fresh HQ r-333 only | 16:10 EST |
+| L-613 caption-card-line-feasibility | applied: no caption card written; B104.3/B104.4 card counts merged as reviewed (66/39, 47/62/24), ceil-only counts never introduced | 16:10 EST |
+| L-614 gate-row-must-exist | applied: B062/B065 governing rows name AUDIO-BASE-100 gate row + background HELD, no plan-only gate quoted | 16:10 EST |
 ## Applied-by — Forward (Noema), L-610..L-613 answering r-332/r-331 (2026-12-13 16:05 EST, fwd1603-1213)
 | Lesson | Forward (Noema) applied (counted check) | Time |
 |---|---|---|

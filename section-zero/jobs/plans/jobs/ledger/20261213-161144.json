@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "MANIFESTO-1600-1213",
+  "author": "ravi",
+  "files": [
+   "context/B104.5.md",
+   "context/reports/MANIFESTO-1600-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/AUDIO-BASE-100.md",
+   "jobs/ctx/MANIFESTO-1600-1213.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B104.5.md": [
+    11521,
+    11849
+   ],
+   "MANIFESTO-1600-1213.md": [
+    0,
+    382
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 16:00",
+  "enqueued_at": 1797196078.7409794
+ },
+ {
+  "job_id": "REF-U05-ARROW-COUNTS",
+  "author": "ravi",
+  "files": [
+   "context/reports/REF-U05-ARROW-COUNTS.md",
+   "context/units/unit-05/REF.md",
+   "jobs/ctx/21715.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "REF-U05-ARROW-COUNTS.md": [
+    0,
+    2238
+   ],
+   "REF.md": [
+    12099,
+    13168
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row21715 arrow counts: B050/B052.1/B053 missing->ok, B055 P24 reframe evidence, report",
+  "enqueued_at": 1797196111.299589
+ },
+ {
+  "job_id": "SYNC-MERGE-1610",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-LEARN1558-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN1555-1213.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1611",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-02/NOEMA_XCHECK_U02.md",
+   "context/units/unit-02/noema_status.json",
+   "context/units/unit-03/NOEMA_XCHECK_U03.md",
+   "context/units/unit-03/noema_status.json",
+   "context/units/unit-04/NOEMA_XCHECK_U04.md",
+   "context/units/unit-04/noema_status.json",
+   "hq/ALLOCATION.md",
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 256,
+  "lines_removed": 96,
+  "beat_bytes": {
+   "NOEMA_XCHECK_U02.md": [
+    0,
+    6885
+   ],
+   "NOEMA_XCHECK_U03.md": [
+    0,
+    4490
+   ],
+   "NOEMA_XCHECK_U04.md": [
+    0,
+    3750
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

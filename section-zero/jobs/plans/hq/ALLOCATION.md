@@ -58,3 +58,18 @@ Noema also runs ONE APPLY/conversion slot in her own lanes (from 3256 LAYER-B063
 - The flip is also arithmetically unreachable inside the row's own guardrails: reaching noema >=40% of the 354 pair needs >=120 flips, but only 83 pending ravi rows are B049+ non-Ravi-only (never REVIEW-N/SKEL-FIX/LAYER-pace/STD/REVIEW, never claimed/running/parked) — flipping every one of them yields ravi 249 / noema 105 (29.7%), still outside 40/60, while stripping Ravi's PIPELINE v2 build slots.
 - TRIGGER for a real rebalance (all three, measured, not by clock): (1) NOEMA_TAKEOVER flips off — >=10 file-countable rows done in 60 min AND >=5 reviewed at >=70% effective; (2) PIPELINE v2 unparks breadth rows or widens her REF unit set, so flipped rows are claimable work in her lanes; (3) a fresh count that same hour still shows the pair outside 40/60. Then flip whole-beat bands at band edges only, never claimed/running/parked/NOEMA_NEXT/Ravi-only rows, and record before/after here.
 - AFTER (re-count after this section landed, same counter): pending ravi 332 / noema 22, 0 flips — unchanged by design; row 6023 itself moves claimed -> done-unreviewed, which does not touch the pending split.
+
+## ALLOC-1600 — three lines at once (Hadi 2026-12-13 16:00 EST)
+Hadi 16:00: compartmentalization of the JSON must be "objectively correct in every angle"; the PDF layer keeps growing; build jobs only for what existing context supports, not rushing ahead. Cause measured 15:59: live scene JSON stores absolute film seconds in many copies; Ravi-mode voice times B016–B031 stayed 6–8 s early after inserts → overlap at 1:24 and voice leading picture.
+
+| Line | Owner | Work | Done = |
+|---|---|---|---|
+| A. JSON compartments | Ravi main-chat workers | migration to beat-local time (spec plans/context/JSON_COMPARTMENTS.md), interim live sync fix + overlap/drift validator ERRORs, red team plans/context/JSON_COMPARTMENTS_REDTEAM.md (24 classes) | migration live + all 24 planted cases fail on a copy, live passes |
+| A. red-team review | Noema | review the spec/red team from her angle: what she would structure differently, missing classes | reply in Drive HQ with concrete classes or design changes |
+| A. tests | Ravi · Learning cron | one permanent planted-bad-case test per red-team class, once the validator lands | test file per class, each fails on its plant |
+| B. PDFs 2/3/4→99, 5 v5, 7 v3, 10 v2 | Ravi main-chat workers | running | PDF + honest score + fresh check |
+| B. PDFs 6, 8, 9, 11 | Ravi · Context cron (dispatcher fallback after 30 min idle) | rows 8534 (U06), 21835 (U08), 11642 (U09), 12880 (U11) | PDF vN per row measurable, 03:47 3D rules |
+| B. PDFs 12, 13, 14 | Noema (takeover fallback after 30 min unclaimed) | rows 21888 (U12), 12750 (U13), 13342 (U14) | PDF vN per row measurable |
+| B. cross-checks / REF | Noema | UPDF description cross-checks + REF for Units 2, 3, 5, 6, 8, 9 | cross-check file per unit |
+| C. builds | Ravi dispatcher | ASSET from stamped panels (Units 1–4), AUDIO take/asset fixes, REVIEW/VERIFY, context rows | per BRIEF JSON-COMPARTMENTS GATE |
+| C. held | — | 380 rows parked 16:02 (JSON-1/M/P, UPDF-APPLY, LAYER-*, LAYER-BG, ATOM, SKEL JSON, AUDIO-U##-PAUSE), waiting_for JSON-COMPARTMENTS | unparked by one batch job after migration lands |
