@@ -62,3 +62,9 @@
 15:04 ok=true collect_s=34.6 generated=15:02 stale_panels=1 pushed=544 err=-
 15:13 ok=true collect_s=74.6 generated=15:11 stale_panels=0 pushed=545 err=-
 15:24 ok=true collect_s=257.8 generated=15:19 stale_panels=7 pushed=546 err=-
+15:37 ok=false collect_s=124.8 generated=15:34 stale_panels=2 pushed=549 err=tree:KeyError-id
+15:39 ok=false collect_s=56.3 generated=15:38 stale_panels=2 pushed=551 err=tree:KeyError-id
+15:44 ok=true collect_s=45.1 generated=15:43 stale_panels=1 pushed=553 err=-
+15:52 ok=true collect_s=107.3 generated=15:47 stale_panels=1 pushed=556 err=-
+16:03 ok=true collect_s=151.5 generated=15:59 stale_panels=1 pushed=558 err=-
+16:10 ok=false collect_s=151.5 generated=15:59 stale_panels=1 pushed=none err=push_timeout_space_worker_startup+spawns_query_timeout_collect_reused

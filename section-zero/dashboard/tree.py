@@ -57,7 +57,20 @@ except Exception:
     _sd = None; _DK = []; _DL = {}
 
 def build(ctx_dir, root_json, final_script, remote_tree, now_hm):
-    units = [u for u in root_json.get('units', []) if u.get('start') is not None]
+    # v130: audio compartments in live root have no 'id' (tree KeyError stale since 15:16)
+    _raw_units = root_json.get('units', []) if isinstance(root_json, dict) else []
+    for _i, _u in enumerate(_raw_units):
+        if isinstance(_u, dict) and not _u.get('id'):
+            _u['id'] = _u.get('unit') or _u.get('name') or ('U%02d' % (_i + 1))
+    # v130: root lists U05-U10 twice (visual unit + audio compartment) -> tree 21 units
+    _seen = {}
+    for _u in _raw_units:
+        if not isinstance(_u, dict): continue
+        _k = _u['id']
+        if _k not in _seen or (_u.get('start') is not None and _seen[_k].get('start') is None):
+            _seen[_k] = _u
+    _raw_units = list(_seen.values())
+    units = [u for u in _raw_units if u.get('start') is not None and u.get('end') is not None]
     tree_ok = remote_tree is not None
     beats_out = {}
     order = []
@@ -95,7 +108,7 @@ def build(ctx_dir, root_json, final_script, remote_tree, now_hm):
     for bid in order:
         colls.setdefault((beats_out[bid]['unit'], beats_out[bid]['collection']), []).append(bid)
     unit_rows = []
-    for u in root_json.get('units', []):
+    for u in _raw_units:
         cl = []
         for (uid, cid), ids in colls.items():
             if uid != u['id']: continue
@@ -108,7 +121,7 @@ def build(ctx_dir, root_json, final_script, remote_tree, now_hm):
             cl.append({'id': cid, **agg(ids), 'style': style, 'beat_list': [beats_out[i] for i in ids]})
         ids = [i for c in cl for i in [b['id'] for b in c['beat_list']]]
         unit_rows.append({'id': u['id'], 'name': u.get('name'), 'start': u.get('start'), 'end': u.get('end'),
-                          'built': bool(u.get('beats')), **(agg(ids) if ids else {'beats': 0, 'score': 0, 'plan_ready': 0, 'synced': None, 'rows': {}}),
+                          'built': bool(u.get('beats') or u.get('compartment') or u.get('audio')), **(agg(ids) if ids else {'beats': 0, 'score': 0, 'plan_ready': 0, 'synced': None, 'rows': {}}),
                           'collections': cl})
     allb = list(beats_out)
     groups = []

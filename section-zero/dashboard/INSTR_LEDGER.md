@@ -49,3 +49,5 @@
 | 2026-12-13 13:44 | New: pre-refill busy + zero-is-value + parked-promo dedupe gate test_v126 planted (L-588) | no ?/slots beside named refilled rows, parked promo ==1, next 3 collects | 2026-12-13 14:44 EST |
 | 2026-12-13 14:52 | Verified 13:44 pre-refill gate: kept — workers 4/4 mismatch=false collects 13:46/14:24/14:42, flag1344-1 closed | workers==STATUS next 3 collects | 2026-12-13 15:52 EST |
 | 2026-12-13 14:52 | New: stage-suffix + film-seconds-change gate test_v128 planted (CAPTION-KEYS != SKEL-U, ok= parse, tenths, age>=0) L-598 | no SKEL-U done without audio row; live_film_changed moves when film_seconds moves, next 3 collects | 2026-12-13 15:52 EST |
+| 2026-12-13 15:47 | Verified 14:52 stage-suffix+film-seconds gate: kept — SKEL audio-live 14/14 no caption-key done, live_film_changed 12-13 15:12 snapshot555 | SKEL/live checks next 3 collects | 2026-12-13 16:47 EST |
+| 2026-12-13 15:47 | New: >1MB frag blob+continue gate test_v130 planted (empty content, mmss sign, SKEL U01-03, tree dedupe) L-610 | beats_live_known rises to 19/19 frags, no break-hidden frags next 3 collects | 2026-12-13 16:47 EST |

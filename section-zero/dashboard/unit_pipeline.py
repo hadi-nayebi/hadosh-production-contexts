@@ -65,9 +65,15 @@ def _skel_cell(per_n, n=None, live_frags=None):
     # v129: audio layer live whole film 2026-12-13 15:12 (v97 20:14.9):
     # unit-04..14.json compartments are in the live root includes, so
     # SKEL-U "no row" 13/14 was false for U04-U14. Live frag list decides.
-    if n and live_frags and ("unit-%02d.json" % n) in live_frags:
+    # v130: U01-U03 live in bNNN frags, not unit-NN.json (SKEL read
+    # no-row/pending beside live 20:14.9 whole film).
+    _bfrags = {1: ["b001-005.json", "b006-010.json"],
+               2: ["b006-010.json", "b011-015.json", "b016-020.json"],
+               3: ["b021-025.json", "b026-030.json", "b031-035.json"]}
+    _need = _bfrags.get(n) or (["unit-%02d.json" % n] if n else [])
+    if n and live_frags and _need and all(f in live_frags for f in _need):
         cell["stage"] = "audio live"; cell["stage_label"] = "audio live"
-        cell["pct"] = 100; cell["live_frag"] = "unit-%02d.json" % n
+        cell["pct"] = 100; cell["live_frag"] = "+".join(_need)
     return cell
 
 def build(plans_dir, beats_panel=None, live_frags=None):
