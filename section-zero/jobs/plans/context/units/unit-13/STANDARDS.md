@@ -73,16 +73,16 @@ pauses does. Sentences count `.`/`…`/`?` terminators.
 | B104.5 five thousand years / twelve thousand dimensions (LOCKED 06:27) | 14 | 84 | ~19 | 3.5–4.0 (3.7) | **22.5** | 16.9 | 1 | 2 | 4.97 |
 | B104.6 guessing set every knob; learned from what people wrote | 18 | 108 | ~26 | 4.8–5.4 (5.1) | **21.2** | 15.9 | 2 | 2 | 6.80 |
 
-Totals: **305 words, 1,646 chars, ~396 syl, speech 73.3–82.5 s
-(mid 77.6 s), Σ min beats 103.5 s, 29 caption cards minimum,
+Totals: **310 words, 1,678 chars, ~403 syl, speech 74.6–84.0 s
+(mid 79.0 s), Σ min beats 105.4 s, 29 caption cards minimum,
 17 spoken beats (B103 carries a silent hold inside it, §2),
-30 sentences. CPS speech-only >20 hard cap on 16/17 lines
-(B104.3 20.0 on the line, B103 19.3 the only one under), >17
+31 sentences. CPS speech-only ≥20 hard cap on 16/17 lines
+(>20 on 15/17; B104.3 20.0 on the line, B103 19.3 the only one under), >17
 target on 17/17; over min beat only B103.0a (17.9) and B104.2
 (17.1) stay >17, B104 sits on the line (17.0).**
 
-**Unit budget ≈ 106.6 s at the §2 floors/holds** (assumptions
-stated): Σ min beats 103.5 s (already includes the ≤75% density
+**Unit budget ≈ 108.4 s at the §2 floors/holds** (assumptions
+stated): Σ min beats 105.4 s (already includes the ≤75% density
 pause allowance per beat) + B103 blank-think extension 0.82 s
 (beat floor 5.53 s = mid speech 3.53 + 2.0 s silent hold, vs
 4.71 s min beat) + B103.0a think-gap extension 0.61 s (floor
@@ -91,8 +91,8 @@ min beat; this also covers its ≥1.65 s card hold) + B103.3 zoom
 extension 1.22 s (2.0 s floor vs 0.78 s min beat) + B103.7
 key-idea extension 0.41 s (~1.2 s hold after "bias" named, vs
 0.79 s pause allowance) + B104.2 caption extension 0.05 s (its
-≤17 hold 8.41 s vs 8.37 s min beat) = 106.6 s, density
-77.6/106.6 ≈ 73% — inside the ≤75% cap; the blank-think hold,
+≤17 hold 8.41 s vs 8.37 s min beat) = 108.4 s, density
+79.0/108.4 ≈ 73% — inside the ≤75% cap; the blank-think hold,
 zoom hold, CPS card holds and loop pacing are the binding caps.
 All other card holds fit inside their min beats (§2).
 Assumptions inside that number: B103.1's camera rise, B104.5's
@@ -102,7 +102,7 @@ boundary) sit inside those beats' min-beat pause allowance
 hold on top, add it. B104.1 shows 3 loop cycles (3 × ~2.0 s
 floor = 6.0 s ≈ its 6.01 s min beat, no slack); the visual note
 allows 3–4, and a 4th cycle inside B104.1 raises its floor to
-8.0 s → budget **~108.6 s**, density ≈72%. If the blank hold or
+8.0 s → budget **~110.4 s**, density ≈72%. If the blank hold or
 the B103.3 zoom needs more than its floor to land, the budget
 rises second-for-second — Hadi's think time is not funded by
 compressing neighbouring beats.
@@ -222,7 +222,7 @@ compressing neighbouring beats.
   exactly fill its 6.01 s min beat with no slack: no extra
   labels or pulses in that beat, each new word lit ≥1.1 s before
   dimming for the next cycle; a 4th cycle is the DENSITY
-  ≤3–4 new/beat ceiling and costs the §1 extension to ~108.6 s
+  ≤3–4 new/beat ceiling and costs the §1 extension to ~110.4 s
   — budget it or show 3. "That's how a model writes" is the
   key-idea landing: ~1.2 s hold on the writing sentence inside
   the beat's pause allowance before the chatbot line.
@@ -269,8 +269,8 @@ compressing neighbouring beats.
   real-word point during the loop.
 - Pace/density are placement rules — nothing forces a breach if
   min beats, the seventeen card holds, the blank-think and zoom
-  floors and the loop spacing above are budgeted (~106.6 s
-  unit, ~73% density; ~108.6 s with a 4th B104.1 cycle).
+  floors and the loop spacing above are budgeted (~108.4 s
+  unit, ~73% density; ~110.4 s with a 4th B104.1 cycle).
 
 ## 3. ATOM candidates (named, NOT minted — pending Learning ATOM ≥30)
 
