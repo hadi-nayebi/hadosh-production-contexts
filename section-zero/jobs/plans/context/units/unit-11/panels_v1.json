@@ -336,6 +336,75 @@
     ]
    ],
    "area": 0.095
+  },
+  {
+   "panel": 15,
+   "beat": "B098.1",
+   "img": "p15.jpg",
+   "visual": "new",
+   "balloons": [
+    "Add one more piece, and the whole window points somewhere new.",
+    "That's how a prompt changes what the model does."
+   ],
+   "tags": [
+    "context window",
+    "prompt"
+   ],
+   "balloon_boxes": [
+    [
+     0.332,
+     0.78,
+     0.724,
+     0.952
+    ],
+    [
+     0.02,
+     0.03,
+     0.29,
+     0.255
+    ]
+   ],
+   "area": 0.129
+  },
+  {
+   "panel": 16,
+   "beat": "B098.2",
+   "img": "p16.jpg",
+   "visual": "new",
+   "balloons": [
+    "Later in this series, we'll see how far that steering can go."
+   ],
+   "tags": [],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.818,
+     0.202
+    ]
+   ],
+   "area": 0.073
+  },
+  {
+   "panel": 17,
+   "beat": "B098.3",
+   "img": "p17.jpg",
+   "visual": "new",
+   "balloons": [
+    "But adding has a catch. The same word doesn't always point the same way."
+   ],
+   "tags": [
+    "same word"
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.831,
+     0.202
+    ]
+   ],
+   "area": 0.075
   }
  ]
 }

@@ -1,0 +1,474 @@
+{
+ "version": "v1",
+ "beats": {
+  "B103": {
+   "t0": 0.0,
+   "t1": 5.88,
+   "syl": 18,
+   "text": "Take the river again. The river rose over its bank, and flooded the…",
+   "vis": "river sentence from Unit 12 extended with a blank; hold ~2 s silent",
+   "line": 14
+  },
+  "B103.1": {
+   "t0": 5.88,
+   "t1": 8.41,
+   "syl": 6,
+   "text": "What word came to your mind?",
+   "vis": "the blank pulses once",
+   "line": 15
+  },
+  "B103.2": {
+   "t0": 8.41,
+   "t1": 14.64,
+   "syl": 30,
+   "text": "The model faces the same blank. After all that borrowing, the last word's direction points ahead, toward what should come next.",
+   "vis": "last word's arrow extends past the blank",
+   "line": 16
+  },
+  "B103.3": {
+   "t0": 14.64,
+   "t1": 17.34,
+   "syl": 12,
+   "text": "To see where it lands, let's go back to the surface.",
+   "vis": "camera rises out to the concept sphere (Unit 8 look)",
+   "line": 17
+  },
+  "B103.4": {
+   "t0": 17.34,
+   "t1": 21.81,
+   "syl": 21,
+   "text": "Like every arrow, the guess shows up as a single point, where it reaches the surface.",
+   "vis": "one bright point on the sphere",
+   "line": 18
+  },
+  "B103.5": {
+   "t0": 21.81,
+   "t1": 23.81,
+   "syl": 3,
+   "text": "Look closer.",
+   "vis": "slow zoom; hold",
+   "line": 19
+  },
+  "B103.6": {
+   "t0": 23.81,
+   "t1": 30.43,
+   "syl": 32,
+   "text": "The area around the point keeps shrinking, but it never narrows to just one word. Fields, town, village: a few always sit nearby.",
+   "vis": "zoom continues, area shrinking; candidate words around the point",
+   "line": 20
+  },
+  "B103.7": {
+   "t0": 30.43,
+   "t1": 38.23,
+   "syl": 38,
+   "text": "The closer a word is, the more likely it is to be picked. Usually it's the nearest. Sometimes, the one just beside it. This time, town.",
+   "vis": "candidate glow by closeness; a weighted pick lands on town",
+   "line": 21
+  },
+  "B103.8": {
+   "t0": 38.23,
+   "t1": 48.0,
+   "syl": 48,
+   "text": "Why town, and not village? Bank still carries everything the model has read about it. If bank shows up more often in pages about towns than about villages, that leaning comes along.",
+   "vis": "faint ghost pages behind \"bank\" (town notices, city budgets); a thin pull from bank toward town",
+   "line": 22
+  },
+  "B103.9": {
+   "t0": 48.0,
+   "t1": 50.9,
+   "syl": 13,
+   "text": "It's a bias, baked in from the text it learned from.",
+   "vis": "hold on the pull",
+   "line": 23
+  },
+  "B104": {
+   "t0": 50.9,
+   "t1": 57.72,
+   "syl": 33,
+   "text": "Pick one, and the sentence grows by a word. Then every word looks back again, borrows again, and the next guess points somewhere new.",
+   "vis": "chosen word joins; threads redraw over the longer sentence; new point on the surface",
+   "line": 24
+  },
+  "B104.1": {
+   "t0": 57.72,
+   "t1": 62.97,
+   "syl": 25,
+   "text": "Word by word, that's how a model writes. Every answer you've read from a chatbot was built this way.",
+   "vis": "loop runs 3–4 times, sentence writing itself",
+   "line": 25
+  },
+  "B104.2": {
+   "t0": 62.97,
+   "t1": 70.18,
+   "syl": 35,
+   "text": "During training, the real next word is known. When a guess lands off, every knob gets nudged toward the right answer, and so do the directions.",
+   "vis": "guess point vs real word point on the surface; small flick; threads re-thicken",
+   "line": 26
+  },
+  "B104.3": {
+   "t0": 70.18,
+   "t1": 76.02,
+   "syl": 28,
+   "text": "Do that across more text than anyone could read in many lifetimes, and the guesses land closer and closer.",
+   "vis": "text streams; guess points tighten onto the real words",
+   "line": 27
+  },
+  "B104.4": {
+   "t0": 76.02,
+   "t1": 83.23,
+   "syl": 35,
+   "text": "Guessing the next word sounds like a small job. But to do it well, a model has to learn how we use every word, and what we write about.",
+   "vis": "pull back: sentence shrinks into a sea of text",
+   "line": 28
+  },
+  "B104.5": {
+   "t0": 83.23,
+   "t1": 87.31,
+   "syl": 19,
+   "text": "Five thousand years of writing. Twelve thousand dimensions leave room for all of it.",
+   "vis": "the whole sphere, dense with points",
+   "line": 29
+  },
+  "B104.6": {
+   "t0": 87.31,
+   "t1": 93.15,
+   "syl": 28,
+   "text": "So guessing, again and again, set every knob. Everything the model knows, it learned from what people wrote.",
+   "vis": "the bank sentences from Unit 12, each bank turning cleanly into its own family → Unit 14",
+   "line": 30
+  }
+ },
+ "panels": [
+  {
+   "panel": 1,
+   "beat": "B103",
+   "img": "p01.jpg",
+   "visual": "new",
+   "balloons": [
+    "Take the river again.",
+    "The river rose over its bank, and flooded the…"
+   ],
+   "balloon_text": [
+    "Take the river again.",
+    "The river rose over its bank, and flooded the…"
+   ],
+   "t0": 0.0,
+   "t1": 5.88,
+   "frame_t": 2.94,
+   "moves": "The river sentence from Unit 12 returns, each word with its own short 3D arrow beneath it; a faint teal thread still links bank back to river. The sentence stops on a glowing gold blank. Then ~2 s of silence: nothing new appears, the viewer thinks of a word.",
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:14"
+  },
+  {
+   "panel": 2,
+   "beat": "B103.1",
+   "img": "p02.jpg",
+   "visual": "new",
+   "balloons": [
+    "What word came to your mind?"
+   ],
+   "balloon_text": [
+    "What word came to your mind?"
+   ],
+   "t0": 5.88,
+   "t1": 8.41,
+   "frame_t": 7.14,
+   "moves": "The words dim; only the blank pulses, once, on the question. About 1 s of think gap follows. No candidate words are shown (showing them would answer for the viewer).",
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:15"
+  },
+  {
+   "panel": 3,
+   "beat": "B103.2",
+   "img": "p03.jpg",
+   "visual": "new",
+   "balloons": [
+    "The model faces the same blank.",
+    "After all that borrowing, the last word's direction points ahead, toward what should come next."
+   ],
+   "balloon_text": [
+    "The model faces the same blank.",
+    "After all that borrowing, the last word's direction points ahead, toward what should come next."
+   ],
+   "t0": 8.41,
+   "t1": 14.64,
+   "frame_t": 11.53,
+   "moves": "Gold threads run from the last word back to every earlier word, thick from river, flooded and bank, thin from the and its. The last word's direction then extends as one long gold arrow, past the blank and on out of the row.",
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:16"
+  },
+  {
+   "panel": 4,
+   "beat": "B103.3",
+   "img": "p04.jpg",
+   "visual": "new",
+   "balloons": [
+    "To see where it lands, let's go back to the surface."
+   ],
+   "balloon_text": [
+    "To see where it lands, let's go back to the surface."
+   ],
+   "t0": 14.64,
+   "t1": 17.34,
+   "frame_t": 15.99,
+   "moves": "One continuous camera rise: the sentence shrinks to a small dim row in front, its gold arrow pointing away toward the concept sphere from Unit 8, a ball shown only by thousands of small glowing points on its surface. No labels during the move.",
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:17"
+  },
+  {
+   "panel": 5,
+   "beat": "B103.4",
+   "img": "p05.jpg",
+   "visual": "new",
+   "balloons": [
+    "Like every arrow, the guess shows up as a single point, where it reaches the surface."
+   ],
+   "balloon_text": [
+    "Like every arrow, the guess shows up as a single point, where it reaches the surface."
+   ],
+   "t0": 17.34,
+   "t1": 21.81,
+   "frame_t": 19.57,
+   "moves": "The frame settles on the sphere; as the narration reaches \"single point\", one gold point brightens on the surface where the guess lands. It is the only bright element.",
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:18"
+  },
+  {
+   "panel": 6,
+   "beat": "B103.5",
+   "img": "p06.jpg",
+   "visual": "new",
+   "balloons": [
+    "Look closer."
+   ],
+   "balloon_text": [
+    "Look closer."
+   ],
+   "t0": 21.81,
+   "t1": 23.81,
+   "frame_t": 22.81,
+   "moves": "Slow zoom starts on \"Look\": the camera glides down to the surface, the curved horizon of points sweeping across the frame, the gold point near the middle. A settled zoomed frame holds before the next line. No words yet.",
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:19"
+  },
+  {
+   "panel": 7,
+   "beat": "B103.6",
+   "img": "p07.jpg",
+   "visual": "new",
+   "balloons": [
+    "The area around the point keeps shrinking, but it never narrows to just one word.",
+    "Fields, town, village: a few always sit nearby."
+   ],
+   "balloon_text": [
+    "The area around the point keeps shrinking, but it never narrows to just one word.",
+    "Fields, town, village: a few always sit nearby."
+   ],
+   "t0": 23.81,
+   "t1": 30.43,
+   "frame_t": 27.12,
+   "moves": "A gold ring around the point tightens (its earlier, wider position fading as a faint ghost ring); everything else clears out of it, but several words stay inside. Fields, town and village light as they are named, about 0.5 s apart; two unnamed words stay dimmer.",
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:20"
+  },
+  {
+   "panel": 8,
+   "beat": "B103.7",
+   "img": "p08.jpg",
+   "visual": "new",
+   "balloons": [
+    "The closer a word is, the more likely it is to be picked.",
+    "Usually it's the nearest. Sometimes, the one just beside it. This time, town."
+   ],
+   "balloon_text": [
+    "The closer a word is, the more likely it is to be picked.",
+    "Usually it's the nearest. Sometimes, the one just beside it. This time, town."
+   ],
+   "t0": 30.43,
+   "t1": 38.23,
+   "frame_t": 34.33,
+   "moves": "Each candidate glows by closeness: fields (nearest) brightest, then town, village and the unnamed two dimmer, each linked to the point by a thread as thick as its chance. No numbers. After the glow settles, the pick: a gold arc lands on town, a ring closes around it. Village stays readable.",
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:21"
+  },
+  {
+   "panel": 9,
+   "beat": "B103.8",
+   "img": "p09.jpg",
+   "visual": "new",
+   "balloons": [
+    "Why town, and not village?",
+    "Bank still carries everything the model has read about it."
+   ],
+   "balloon_text": [
+    "Why town, and not village?",
+    "Bank still carries everything the model has read about it."
+   ],
+   "t0": 38.23,
+   "t1": 43.11,
+   "frame_t": 40.67,
+   "moves": "Fields and the unnamed words clear; town and village remain. In front, the word bank with its lilac arrow, surrounded by faint ghost pages (wireframe outlines, unreadable lines of text): what the model read about bank.",
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:22"
+  },
+  {
+   "panel": 10,
+   "beat": "B103.8",
+   "img": "p10.jpg",
+   "visual": "new",
+   "balloons": [
+    "If bank shows up more often in pages about towns than about villages,",
+    "that leaning comes along."
+   ],
+   "balloon_text": [
+    "If bank shows up more often in pages about towns than about villages,",
+    "that leaning comes along."
+   ],
+   "t0": 43.11,
+   "t1": 48.0,
+   "frame_t": 45.56,
+   "moves": "The pages sort: a taller stack leans toward town, only two toward village (the imbalance is the point; no counts or labels). Then, as its own event, a thin gold pull leans from bank toward town.",
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:22"
+  },
+  {
+   "panel": 11,
+   "beat": "B103.9",
+   "img": "p11.jpg",
+   "visual": "new",
+   "balloons": [
+    "It's a bias, baked in from the text it learned from."
+   ],
+   "balloon_text": [
+    "It's a bias, baked in from the text it learned from."
+   ],
+   "t0": 48.0,
+   "t1": 50.9,
+   "frame_t": 49.45,
+   "moves": "Hold on the pull, now brighter; the pages fade to texture and village dims. Nothing new appears; the word bias stays in the narration, never lettered on screen.",
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:23"
+  },
+  {
+   "panel": 12,
+   "beat": "B104",
+   "img": "p12.jpg",
+   "visual": "new",
+   "balloons": [
+    "Pick one, and the sentence grows by a word.",
+    "Then every word looks back again, borrows again, and the next guess points somewhere new."
+   ],
+   "balloon_text": [
+    "Pick one, and the sentence grows by a word.",
+    "Then every word looks back again, borrows again, and the next guess points somewhere new."
+   ],
+   "t0": 50.9,
+   "t1": 57.72,
+   "frame_t": 54.31,
+   "moves": "Town joins the sentence (gold arrow). Labels from the bias beat clear; new threads redraw from town back to every earlier word; a new gold point lights on the sphere behind, linked to the sentence by a faint gold line.",
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:24"
+  },
+  {
+   "panel": 13,
+   "beat": "B104.1",
+   "img": "p13.jpg",
+   "visual": "new",
+   "balloons": [
+    "Word by word, that's how a model writes.",
+    "Every answer you've read from a chatbot was built this way."
+   ],
+   "balloon_text": [
+    "Word by word, that's how a model writes.",
+    "Every answer you've read from a chatbot was built this way."
+   ],
+   "t0": 57.72,
+   "t1": 62.97,
+   "frame_t": 60.34,
+   "moves": "The loop runs three times, each cycle readable (word joins, threads redraw, new point): the sentence writes itself on, \"town before dawn\", and a trail of points on the sphere grows, the newest brightest. A short hold on the writing sentence before the chatbot line.",
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:25"
+  },
+  {
+   "panel": 14,
+   "beat": "B104.2",
+   "img": "p14.jpg",
+   "visual": "new",
+   "balloons": [
+    "During training, the real next word is known.",
+    "When a guess lands off, every knob gets nudged toward the right answer, and so do the directions."
+   ],
+   "balloon_text": [
+    "During training, the real next word is known.",
+    "When a guess lands off, every knob gets nudged toward the right answer, and so do the directions."
+   ],
+   "t0": 62.97,
+   "t1": 70.18,
+   "frame_t": 66.58,
+   "moves": "Back at the surface: the gold guess point, and a little way off the real next word (fields), ringed in white. One amber flick pulls the guess toward the real word (the knobs); then, separately, the small sentence's threads re-thicken (the directions).",
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:26"
+  },
+  {
+   "panel": 15,
+   "beat": "B104.3",
+   "img": "p15.jpg",
+   "visual": "new",
+   "balloons": [
+    "Do that across more text than anyone could read in many lifetimes, and the guesses land closer and closer."
+   ],
+   "balloon_text": [
+    "Do that across more text than anyone could read in many lifetimes, and the guesses land closer and closer."
+   ],
+   "t0": 70.18,
+   "t1": 76.02,
+   "frame_t": 73.1,
+   "moves": "Streams of unreadable text chains pour across the top; on the sphere below, many gold guesses sit beside their white real words, the gaps shrinking from pair to pair.",
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:27"
+  },
+  {
+   "panel": 16,
+   "beat": "B104.4",
+   "img": "p16.jpg",
+   "visual": "new",
+   "balloons": [
+    "Guessing the next word sounds like a small job.",
+    "But to do it well, a model has to learn how we use every word, and what we write about."
+   ],
+   "balloon_text": [
+    "Guessing the next word sounds like a small job.",
+    "But to do it well, a model has to learn how we use every word, and what we write about."
+   ],
+   "t0": 76.02,
+   "t1": 83.23,
+   "frame_t": 79.62,
+   "moves": "One continuous pull-back: the river sentence shrinks to a small bright row in the middle of a sea of text chains in every depth. No labels.",
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:28"
+  },
+  {
+   "panel": 17,
+   "beat": "B104.5",
+   "img": "p17.jpg",
+   "visual": "new",
+   "balloons": [
+    "Five thousand years of writing.",
+    "Twelve thousand dimensions leave room for all of it."
+   ],
+   "balloon_text": [
+    "Five thousand years of writing.",
+    "Twelve thousand dimensions leave room for all of it."
+   ],
+   "t0": 83.23,
+   "t1": 87.31,
+   "frame_t": 85.27,
+   "moves": "The whole sphere, dense with points: room for all of it. Twelve thousand is spoken only (Unit 8 lettered it; this is a recall).",
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:29"
+  },
+  {
+   "panel": 18,
+   "beat": "B104.6",
+   "img": "p18.jpg",
+   "visual": "new",
+   "balloons": [
+    "So guessing, again and again, set every knob.",
+    "Everything the model knows, it learned from what people wrote."
+   ],
+   "balloon_text": [
+    "So guessing, again and again, set every knob.",
+    "Everything the model knows, it learned from what people wrote."
+   ],
+   "t0": 87.31,
+   "t1": 93.15,
+   "frame_t": 90.23,
+   "moves": "The two bank sentences from Unit 12, one above the other; each bank arrow turns cleanly into its own family, the river bank into the water family, then (0.5 s later) the cash bank into the money family. Boundary out to Unit 14, no end card.",
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:30"
+  }
+ ],
+ "total_s": 93.1
+}

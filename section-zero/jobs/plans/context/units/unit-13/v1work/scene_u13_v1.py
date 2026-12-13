@@ -141,7 +141,7 @@ def build(shot):
         words = spec['words']; v = spec.get('v', 0.80); small = spec.get('small'); dim = spec.get('dim', 1.0)
         k = 0.55 if small else 1.0; rng = random.Random(1300); bases = []
         for i, (w, uu) in enumerate(words):
-            pj('w%d' % i, S(uu, v, dep))
+            pj(spec.get('key', 'w') + '%d' % i, S(uu, v, dep))
             if w == '____':
                 if spec.get('blank'):
                     st = 9.0 if spec.get('blank_pulse') else 3.5
@@ -256,7 +256,7 @@ def build(shot):
         fw = fam(0.80, 0.72, TEAL, 'water', 3); fm = fam(0.80, 0.30, AMBER, 'money', 4)
         for key, tgt, col in (('s_river', fw, TEAL), ('s_cash', fm, AMBER)):
             ws = shot[key]; v = 0.80 if key == 's_river' else 0.40
-            sentence(dict(words=ws, v=v, arrows=True))
+            sentence(dict(words=ws, v=v, arrows=True, key='r' if key == 's_river' else 'c'))
             bi = [i for i, (w, _) in enumerate(ws) if w.startswith('bank')][0]
             b = S(ws[bi][1], v - 0.075, 12.0); pj('bank_' + key, b)
             mid = (b + tgt) / 2 + V2(0, 0.04)
