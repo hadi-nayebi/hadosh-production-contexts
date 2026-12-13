@@ -23,7 +23,7 @@ def arrow(v, rgb):
         o.data.materials.append(mat(rgb, 1.3))
 bpy.ops.mesh.primitive_uv_sphere_add(radius=rad * 1.6 / PX, location=(0, 0, 0)); bpy.context.object.data.materials.append(mat((1, 0.95, 0.8), 2))
 arrow((xdx / PX, 0, xdy / PX), (1.0, 0.78, 0.2))                      # front edge of the tray
-arrow((ydx / PX, 2.0 * abs(ydy) / PX, ydy / PX), (0.35, 0.95, 0.5))   # left edge, receding into depth
+arrow((ydx / PX, 2.0 * ydy / PX, ydy / PX), (0.35, 0.95, 0.5))   # left edge: screen-up = away from camera, screen-down = toward it (sign kept, fresh-check P4 v2)
 arrow((0, -0.15 * zl / PX, zl / PX), (0.4, 0.75, 1.0))                 # straight up: the third direction
 bpy.ops.object.light_add(type='SUN', location=(2, -3, 5)); bpy.context.object.data.energy = 3
 cam = bpy.data.cameras.new('c'); cam.type = 'ORTHO'; cam.ortho_scale = 1024 / PX

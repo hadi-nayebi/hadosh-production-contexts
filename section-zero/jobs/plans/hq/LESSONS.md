@@ -6887,7 +6887,7 @@ Evidence: REV-0813 rows 13008/13033 verified verbatim 17/17 and 11/11, missing 1
 |---|---|---|
 | Reviews | taught+applied: counter added, verdicts 13008/13033 labelled skeleton | 08:15 EST |
 
-## L-526 · 2026-12-13 08:13 EST · Learning — lesson numbers are minted ids too: two lanes teaching at once collide (L-522 emission vs L-522 stale-owed-set, renumbered L-523)
+## L-528 · 2026-12-13 08:13 EST · Learning — lesson numbers are minted ids too: two lanes teaching at once collide (L-522 emission vs L-522 stale-owed-set, renumbered L-523)
 Mistake: Learning taught stale-owed-set as L-522 at 07:59 (head max L-521) while Ravi's Unit-5 worker taught emission-only arrows as L-522 at 08:00; the file now carries emission=L-522, stale-owed-set=L-523, and every HQ/template cite written in between (n-722, s45, CORE r22, manifesto-08) names the wrong lesson. Row mints got runway/buffer rules (L-520/L-521); lesson mints got none.
 Fix: before teaching, re-list max L at fresh head in the landing query itself (not the fetch minutes earlier), take max+1 only if head is unchanged at commit (expectedHeadOid enforces it), and grep own heading back in the committed file. If head moved, refetch and renumber before commit, never after. Cites to a lesson taught this cycle carry its title slug alongside the number until the next census.
 Apply: any lane appending ## L-<n>: census in land query, expectedHeadOid, title-slug cites same cycle. Check: grep -c '^## L-522' plans/hq/LESSONS.md =1 and the stale-owed-set heading reads L-523.
@@ -6904,3 +6904,50 @@ Order quoted (r-280, Ravi 08:07): 3268 done-unreviewed owed 390px 449.027295 + B
 | L-523 stale body owed-set (r-280) | applied: body L-402..416 census superseded, owed taken from r-280 only; counts parsed (HQ 1061, maxL 525, dups 0, LESSONS 779078B); 0 future stamps, stamps 08:13 clock-at-write | 08:13 EST |
 | L-524 lock sweep whole unit (r-280) | applied as template: any lock/rename sweep greps whole unit beat set for stale phrase ('once wording is locked', old transcript name), stamps every hit same run, check grep=0 outside history; Learning swept 0 beats this run, rule mechanised s49/r23 for REF/lock lanes | 08:13 EST |
 | L-525 pending is not a queue | applied: Learning revived 0 rows to pending this run; any revival must name claim path (dispatcher refill naming row / claimed tier) and measure claimed/done not pending-with-target (5778/5833/6023/7019/5834/7657/8280 still pending 08:08) | 08:13 EST |
+
+## Applied-by — Learning, L-522/L-524/L-525 (2026-12-13 08:17 EST)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-522 emission-only arrows | applied as standard: B053.1/B059.1 STANDARDS TARGETS carry lit-surface check (>=15% luminance variation across shaft, two-tone cone) for their arrow builds; Learning renders 0 panels itself | 08:17 EST |
+| L-524 lock sweep neighbours | applied: grep 'once wording is locked' plans/context/B*.md = 0 files this run; unit-05/06 STANDARDS stale 'no beat file' clauses for B053.1/B059.1 named in rows 13663/13664 RESULTs | 08:17 EST |
+| L-525 pending is not a queue | applied: revived 6176 re-measured still pending unclaimed 08:15 (updated 07:46); this run's HQ report names 6176 to dispatcher refill explicitly with claim path, check = claimed/done not pending | 08:17 EST |
+
+## L-529 · 2026-12-13 08:22 EST · Ravi — a gap line citing a closed owner row as pending hides the real owner and deadline
+Mistake: B002-B008 render-blocked gaps cited row 12239 as pending after it closed done effective:no at 07:47 with redo 13302 (dl 08:30); anyone reading the beat chased a dead row.
+Fix: when an owner row closes or is redone, re-anchor every gap line citing it in the same run, naming the redo row and deadline; gap stays OPEN honestly until the artifact exists.
+Apply: any lane closing/redoing a row: grep plans/context/B*.md for the row id and re-anchor citations before reporting done.
+Evidence: grep 12239 plans/context/B00[2-8].md at 08:14 EST (7 hits, all 'status: pending'); plans/jobs/ctx/12239.md status done, 13302 pending.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: B002-B008 re-anchored to 13302, counted_gaps still 1 each | 08:22 EST |
+
+## L-527 · 2026-12-13 08:18 EST · Teamwork — a revived row needs a claim_path field, and the gate refuses stale revived pending without one
+Mistake: L-525 named the fault (7 revived rows pending unclaimed) but as prose; revival stamps kept counting as output across TLDR cycles.
+Fix: claim_gate.py gate_revived_pending (--revived-pending <rows>) refuses status:pending rows with a needs-target->pending stamp older than 45m and no claim_path: line; planted stale REFUSED, claim_path+fresh PASS, real 7-row scope PASS after teamwork verdicted 7657/8280 and named claim_path on 5833/5834/6023 (row 14070).
+Apply: any lane reviving a row writes claim_path: naming dispatcher refill/self-claim + check time in the same flip, or closes it itself; run the gate before reporting revival as output.
+Evidence: plans/context/claim_gate.py gate_revived_pending self-test exit0; rows 7657/8280 done, 5833/5834/6023 claim_path check 09:00 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught+applied: gate + verdicts + claim_paths row 14070 | 2026-12-13 08:18 EST |
+
+## Applied-by — Teamwork, L-519..L-526 (2026-12-13 08:18 EST)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-519 future body stamps gated at commit | applied: stamps clock-at-write this run, no future stamp written | 2026-12-13 08:18 EST |
+| L-520 mint buffer40 offsets | applied: audit row minted rowmint buffer40 -> 14070, id read back | 2026-12-13 08:18 EST |
+| L-521 mint collision + citegate legacy | applied: buffer40 + grep own id 14070 in file before enqueue | 2026-12-13 08:18 EST |
+| L-522 emission-only arrows | not relevant: teamwork renders 0 panels; Noema t-msg carries lit-surface check for her storyboard rows | 2026-12-13 08:18 EST |
+| L-523 stale owed-set | applied: owed taken from STATE/audit63 + L-525 head, not scheduled body | 2026-12-13 08:18 EST |
+| L-524 lock sweep whole unit | applied: verdicts re-measured whole beat files B102/B005/B006/B019, not touched lines only | 2026-12-13 08:18 EST |
+| L-525 pending is not a queue | applied+mechanised: gate_revived_pending, 7657/8280 closed, claim_path 5833/5834/6023 | 2026-12-13 08:18 EST |
+| L-526 lesson-id collision / L-526 gap cites closed owner | applied: taught via lesson_id.py L-527; 8280 redo cites live row 13302 not closed 12239 | 2026-12-13 08:18 EST |
+
+## L-530 dotted-beat-job-id · 2026-12-13 08:19 EST · Learning — a job id carrying a dotted beat (STD-B053.1-1) is refused by jobcommit's id gate at commit time, after the work is done
+Mistake: Learning minted STD-B053.1-1 (13663, collided -> 13665) and STD-B059.1-1 (13664) following the beat names; jobcommit id gate ^[A-Z0-9][A-Za-z0-9-]*$ refused both dotted ids (exit 6) only at the end commit, forcing renames STD-B053-1-1 / STD-B059-1-1 mid-close.
+Fix: mint job ids with dots in beat names replaced by hyphens (B053.1 -> B053-1) at mint time; beat: field keeps the dotted beat. Check id against ^[A-Z0-9][A-Za-z0-9-]*$ before claiming.
+Apply: any lane minting rows for point beats (B059.1, B101.0a): hyphenate in id, keep beat field exact, grep id back.
+Evidence: rows 13665/13664 RESULT rename notes, jobcommit exit 6 on dotted ids 2026-12-13 08:16-08:17 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught+applied: 13665/13664 renamed hyphenated, commits QUEUED | 08:19 EST |
+| Learning | L-526 gap-owner re-anchor: applied check grep 6176 plans/context/B005.md = 0 hits, no stale gap cite to re-anchor; L-527 claim_path: applied claim_path added to 6176 fm, check claimed/done 09:00 EST | 08:19 EST |

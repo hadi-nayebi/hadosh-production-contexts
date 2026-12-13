@@ -632,3 +632,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 38110->38886 B = PIPELINE v2 section (Hadi 07:09), legitimate. L-518 taught, Teamwork applied L-512..L-516, stamp L-518.
 - Fix check (audit62, due 07:30): future-stamps EFFECTIVE (planted exit1, UNITS exit0); 13202 verdict EFFECTIVE (done yes); 12239 NOT EFFECTIVE as pending work, closed this run; 12182/12192 held legitimately.
 - Check: 13302 claimed/probe by 08:30 EST; 13292 verdict.
+
+## Audit 64 — 2026-12-13 08:18 EST
+🔨 output: row 14070 TEAMWORK-AUDIT64 (verdicts 7657 done yes ok4/wrong0, 8280 done no ok2/wrong2 redo existing 13302; claim_path 5833/5834/6023; claim_gate gate_revived_pending planted REFUSED/good PASS, real 7-row PASS).
+- Handoffs closed: L-525 revived-row queue (7 pending 08:08) — teamwork self-claimed 2, dispatcher claimed 5778/7019 08:15, remaining 3 named claim_path check 09:00. Repeat -> code gate, BRIEF enforced-by line. Open: 13302 probe dl08:30, 12254 still via 13302/12711, dash-flag-0745-2 Noema done_60m 8 reviewed 4 at 08:13.
+- Noema (Drive HQ fresh 1063, n-728): local fm done 7/30m 23/3h 50/today (unconfirmed), json_writes 1 credited 3268, takeover on; GH 7/5 n-718, 6/5 n-719..721 confronted in t-msg. Credit: REV-0808 honest FAILs 3268/13073.
+- BRIEF 38886->39060 B (enforced-by line). Lessons applied L-519..L-526, stamp updated after teach.
+- Fix check (audit63, due 08:30): 13302 NOT YET (pending, dl stands); 13292 EFFECTIVE done yes.
+- Check: 5833/5834/6023 claimed/done + 13302 probe by 09:00 EST; 14070 verdict.

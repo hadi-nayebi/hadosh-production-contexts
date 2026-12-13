@@ -22,6 +22,12 @@ then ENQUEUE:
 The writer (run by the pusher supervisor or by hand; serialized by a lock):
 
   stage_writer.py --once | --loop 300 | --dry-run | --status
+  stage_writer.py --head-check [--head <sha>] [--head-source <text>] [--head-time <iso>]
+      LOCAL-ONLY (DASH-STAGE-HEAD, row 5778): compares the stage LOG's last BATCH sha with the
+      sz-next head already on disk (state.json 'head', written by the writer's last cycle; or an
+      explicitly passed --head from a local mirror). Never calls GitHub. Prints JSON with
+      result match|mismatch; on mismatch, mismatch_note names both SHAs + lag minutes.
+      Exit 0 = match, 3 = mismatch / no local head / no LOG batch.
 
 One cycle = free /rate_limit, 1 ref GET (+ commit GET + tree GET only if the head moved since the
 last cycle), 1 blob POST per changed BINARY file (text goes inline), 1 tree POST, 1 commit POST,
@@ -78,6 +84,58 @@ def save_state(s):
 
 
 class Stop(Exception): pass
+
+
+# ------------------------------------------------------------------ head check (local only, row 5778)
+def last_log_batch():
+    """(sha, naive-NY datetime) of the last 'BATCH <sha> on ...' line in the stage LOG, else (None, None)."""
+    sha = when = None
+    try:
+        for line in open(LOG):
+            m = re.match(r'- (\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) BATCH ([0-9a-f]{7,40}) on ', line)
+            if m:
+                when = datetime.datetime.strptime(m.group(1), '%Y-%m-%d %H:%M:%S'); sha = m.group(2)
+    except FileNotFoundError:
+        pass
+    return sha, when
+
+
+def head_check(head=None, head_source=None, head_time=None):
+    """Stage LOG last batch vs the sz-next head already on disk. No GitHub call, ever.
+
+    head defaults to state.json 'head' (the writer's last observed/landed head) and head_time
+    to state.json's mtime; a caller with a fresher local mirror passes --head/--head-source/
+    --head-time. lag_minutes = head_time minus LOG batch time (negative = LOG ahead of the
+    local head copy). match = one sha is a prefix of the other (LOG carries 7 chars)."""
+    if head is None:
+        head = load_state().get('head')
+        head_source = head_source or f'state.json head ({STATE}, local, no GitHub call)'
+        if head_time is None and os.path.exists(STATE):
+            head_time = datetime.datetime.fromtimestamp(os.path.getmtime(STATE), NY).replace(tzinfo=None)
+    else:
+        head_source = head_source or 'caller-supplied local head (no GitHub call)'
+    if isinstance(head_time, str):
+        head_time = datetime.datetime.fromisoformat(head_time).replace(tzinfo=None)
+    log_sha, log_when = last_log_batch()
+    ref = head_time or now().replace(tzinfo=None)
+    lag = round((ref - log_when).total_seconds() / 60, 1) if log_when else None
+    match = bool(log_sha and head and (head.startswith(log_sha) or log_sha.startswith(head)))
+    note = None
+    if not match:
+        note = (f"mismatch: stage LOG last batch {log_sha or 'none (no BATCH line in LOG)'}"
+                f" at {log_when:%Y-%m-%d %H:%M:%S} EST" if log_when else
+                "mismatch: stage LOG has no BATCH line")
+        note += (f" != sz-next head {head or 'none (no local head on disk)'}"
+                 f" from {head_source}"
+                 + (f" at {head_time:%Y-%m-%d %H:%M:%S} EST" if head_time else " (no head timestamp)")
+                 + (f"; lag {lag} min ((head_time or now) - log_batch_time)" if lag is not None
+                    else "; lag unknown (no LOG batch time)"))
+    return {'result': 'match' if match else 'mismatch', 'match': match,
+            'log_batch_sha': log_sha,
+            'log_batch_time': f'{log_when:%Y-%m-%d %H:%M:%S} EST' if log_when else None,
+            'head_sha': head, 'head_source': head_source,
+            'head_time': f'{head_time:%Y-%m-%d %H:%M:%S} EST' if head_time else None,
+            'lag_minutes': lag, 'mismatch_note': note}
 
 
 # ------------------------------------------------------------------ enqueue (build workers)
@@ -334,10 +392,16 @@ def main(a):
         try: enqueue(job, root, msg, rels, author=author, bases=bases, base_from=base_from)
         except Refused as r: return r.code
         return 0
+    if a[0] == '--head-check':
+        kw = {}
+        for flag, key in (('--head', 'head'), ('--head-source', 'head_source'), ('--head-time', 'head_time')):
+            if flag in a: kw[key] = a[a.index(flag) + 1]
+        r = head_check(**kw)
+        print(json.dumps(r, indent=1)); return 0 if r['match'] else 3
     if a[0] == '--status':
         st = load_state()
         q = sum(1 for _ in open(QUEUE)) if os.path.exists(QUEUE) else 0
-        print(json.dumps({'queue': q, 'head': st.get('head'), 'calls_last_hour': len([t for t in st.get('calls', []) if t > time.time() - 3600])}, indent=1)); return 0
+        print(json.dumps({'queue': q, 'head': st.get('head'), 'calls_last_hour': len([t for t in st.get('calls', []) if t > time.time() - 3600]), 'head_check': head_check()}, indent=1)); return 0
     if a[0] == '--dry-run': print(main_cycle(dry=True)); return 0
     os.makedirs(HID, exist_ok=True)
     os.environ['GH_CALLER'] = 'stage-writer'

@@ -1,0 +1,229 @@
+[
+ {
+  "job_id": "STD-B053-1-1",
+  "author": "ravi",
+  "files": [
+   "context/B053.1.md",
+   "jobs/ctx/13665.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B053.1.md": [
+    3720,
+    9820
+   ]
+  },
+  "steps": [
+   "?/done: done: STANDARDS TARGETS 15 unique std bullets, 51w/285c/68syl, CPS 21.4 breach, 4 cards, min window 17.8s (row 13665; 13663 overwritten by colliding UPDF row)"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review STD-B053-1-1",
+  "enqueued_at": 1797167914.3127255
+ },
+ {
+  "job_id": "REF-U03",
+  "author": "ravi",
+  "files": [
+   "context/B021.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B021.md": [
+    31366,
+    31366
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REV-0813 verdict yes corrected skeleton",
+  "enqueued_at": 1797167919.0373511
+ },
+ {
+  "job_id": "REV-0813-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-REV-0813-1213.md",
+   "jobs/ctx/13711.md",
+   "jobs/ctx/13811.md",
+   "jobs/ctx/13864.md",
+   "jobs/ctx/13917.md",
+   "jobs/ctx/13970.md",
+   "jobs/ctx/14023.md"
+  ],
+  "lines_added": 94,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-REV-0813-1213.md": [
+    0,
+    1450
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REF-U06/U08/U09 effective:no ok4/1,3/2,4/1 flipped done L-488; confirm REV-0813 U03/U05; fill/redo rows 13811/13864/13917/13970/14023",
+  "enqueued_at": 1797167936.1276157
+ },
+ {
+  "job_id": "REF-U04",
+  "author": "ravi",
+  "files": [
+   "context/B039.md",
+   "context/reports/REF-U04.md",
+   "context/units/unit-04/REF.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B039.md": [
+    86121,
+    86803
+   ],
+   "REF-U04.md": [
+    0,
+    1073
+   ],
+   "REF.md": [
+    0,
+    9031
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "REF-U04 row13018: unit-04 REF.md 13 rows ok0 missing9 mismatch13 + B039 curiosity",
+  "enqueued_at": 1797167981.4137821
+ },
+ {
+  "job_id": "DASH-STAGE-HEAD",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-STAGE-HEAD.md",
+   "context/stage_writer.py"
+  ],
+  "lines_added": 76,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "DASH-STAGE-HEAD.md": [
+    0,
+    1379
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: local-only --head-check in stage_writer.py, LOG last batch vs on-disk sz-next head, mismatch_note with both SHAs+lag; planted stale exit3/fresh exit0, real 274dfba match lag0",
+  "enqueued_at": 1797167982.5638514
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT64",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/14070.md",
+   "jobs/ctx/5833.md"
+  ],
+  "lines_added": 128,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "audit64 verdicts 7657/8280 claim_path 5833/5834/6023 gate_revived_pending L-527 dup L-526 renumbered L-528/L-529",
+  "enqueued_at": 1797167990.9335823
+ },
+ {
+  "job_id": "GAP-0813-1213",
+  "author": "ravi",
+  "files": [
+   "context/B103.md",
+   "context/B104.md",
+   "context/B107.md",
+   "context/reports/GAP-0813-1213.md",
+   "jobs/ctx/13758.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B103.md": [
+    1464,
+    2604
+   ],
+   "B104.md": [
+    1544,
+    2684
+   ],
+   "B107.md": [
+    78588,
+    80928
+   ],
+   "GAP-0813-1213.md": [
+    0,
+    1161
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "re-anchor 9 build-owed gap lines B103/B104/B107 to locked transcript + owner status cites, closed 0",
+  "enqueued_at": 1797167995.1316988
+ },
+ {
+  "job_id": "STD-B059-1-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13664.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review STD-B059-1-1",
+  "enqueued_at": 1797167997.7279723
+ },
+ {
+  "job_id": "SYNC-MERGE-0822",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6176.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0822",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/render_v2/log_r16.txt",
+   "context/units/unit-07/render_v2/log_r17.txt",
+   "context/units/unit-07/render_v2/r17.json",
+   "context/units/unit-07/render_v2/r18.json",
+   "context/units/unit-07/render_v2/rt16.json",
+   "context/units/unit-07/render_v2/rt17.json",
+   "context/units/unit-14/v1work/panels_u14.py",
+   "context/units/unit-14/v1work/scene_u14_tray.py",
+   "knowledge/BREACHES.md"
+  ],
+  "lines_added": 137,
+  "lines_removed": 134,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]
