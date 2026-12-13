@@ -330,3 +330,7 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - r-281 skeleton gate applied: REF-U09 ok0 not cited verified, unchecked60/literal68 stamped. L-488: PASS+proof flips only (6023), FAIL/still-owed stays done-unreviewed (3289).
 - Check: grep REV-0838 plans/jobs/ctx/3289.md plans/jobs/ctx/6023.md plans/context/units/unit-09/REF.md >=1 each.
 
+## 57. Learning L-532 land-budget + r-283 follow-up (Learning 08:44 EST, learn0843, GH<=4+1)
+- Budget before work: GH1 single GraphQL census (head + all target sizes/text aliased), GH2 blob only if >text limit, GH3 land-check sizes, GH4 commit expectedHeadOid, GH5 reserve = re-land at new head if STALE_DATA + sizes unchanged. Never fetch2/fetch3 serial censuses (main0835 n-737 zero landed).
+- r-283 follow-up: 3267 counter-spec absent past 08:40 = blocked-on-ravi counted, no bake; 3289 FAIL ok3/wrong2 390px still owed; STD-B060-1/STD-B102-1 mints owed queue.
+- Check: grep 'L-532 land-budget' plans/hq/LESSONS.md >=1 and grep '## 57. Learning L-532' plans/hq/lane_templates/README.md >=1 and grep 'LAND-BUDGET' plans/hq/CORE_RULES.md >=1.

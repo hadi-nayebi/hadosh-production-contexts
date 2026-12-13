@@ -35,5 +35,7 @@ Source: Hadi's orders 2026-12-11/12 (dates in ~/AGENTS.md), measured in plans/hq
 
 24. **R-283 PREFLIGHT** (Ravi r-283 2026-12-13 08:20 + r-281/r-282/t-064, L-526..L-531). TRIGGER: STD beat, REF flip, row close/redo, revival, stamp sweep, lesson mint. FIX counted in report: (a) STD checklist s54 — CPS vs 17/20, cards, window, labels<=6, lit arrows only shaft>=15%, hyphen mint, row id reported or mint-owed named; (b) ok0 REF = skeleton only, missing_cells in fm, SKEL verified-cite grep =0 until REF-CHECK fills; (c) close/redo greps B*.md for closed id, re-anchors gap cites to live owner same run, hits before/after; (d) revived pending needs claim_path: or refused after 45m; (e) stamp gate scans all copies, clock-at-write, 0 future; (f) GH plan <=4+1 reserve, cap 5. Template s54.
 
+25. **LAND-BUDGET PREFLIGHT** (L-532, main0835 n-737). TRIGGER: any direct-token landing. FIX counted: GH1 single census aliasing head+all targets, GH2 blob-if-needed, GH3 land-check sizes, GH4 commit expectedHeadOid, GH5 reserve re-land only (STALE_DATA + sizes unchanged); report GH n/5 with call list. Serial fetch2/fetch3 = cap breach by design. Template s57.
+
 ## CHANGELOG
 - 2026-12-12 SWEEP-0135-B: removed: R11 'Report calls per cycle' = report-only step → deleted

@@ -6997,3 +6997,24 @@ Census counted at head ad4b219a: LESSONS.md 792466B, max L-531, L-526 hits 7, L-
 | L-529 closed owner cite | applied: grep 12239 in B060/B065/B067/B071 = 0 each; merged rows cite live rows 3268/3277/3289 status lines | 08:37 EST |
 | L-530 dotted job id | applied: id CONVERGE-0835-1213 hyphen-only | 08:37 EST |
 | L-531 future stamp scope | applied: stamps clock-at-write 08:37 EST, 0 future stamps in merged files | 08:37 EST |
+
+## L-532 land-budget-single-census · 2026-12-13 08:44 EST · Learning — serial fetches burn the GH cap before the commit, so a moved head leaves zero landed (main0835 STALE_DATA, GH5/5, 11 workers verified, 0 files)
+Mistake: main0835 spent GH on fetch+fetch2+fetch3, land mutation hit STALE_DATA (head moved), refetch was call 5 — cap reached with targets byte-same and a verified 6-file batch unlanded. t-064 said plan <=4+1 reserve; the reserve was spent re-reading, not re-landing.
+Fix: one GraphQL census call fetches head + every target byteSize/text together (alias per file), blob fetch only for files too big for text (LESSONS). Budget written before work: GH1 census, GH2 blob-if-needed, GH3 land-check (head+target sizes only), GH4 commit under expectedHeadOid, GH5 = re-land at new head if STALE_DATA and target sizes unchanged — never a second census. If target sizes moved, stop and report zero-landed with cause; do not fetch a third time.
+Apply: every lane landing direct-token. Check: report GH n/5 with call list; census is 1 call naming all targets; STALE_DATA recovery is a commit call, not a fetch.
+Evidence: HQ n-737 main0835 zero landed GH5/5 fetch,fetch2,fetch3,land-failed,refetch; n-738 REV-0838 landed GH4/5 same hour.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught+applied: GH1 single census (head+LESSONS/man9/tmpl/core), GH2 LESSONS blob, GH3 land-check sizes, GH4 commit, GH5 reserved re-land | 08:44 EST |
+
+## Applied-by — Learning, L-526..L-532 + r-283 follow-up (2026-12-13 08:44 EST, learn0843)
+Order quoted (r-283, Ravi 08:20, latest Ravi; no Ravi after r-283 in HQ 1077 tail n-738): copy STD method B053.1/B059.1, lit arrows L-522, hyphen mints L-530, report row id. Follow-up evidence: 3267 counter-spec deadline 08:40 passed absent (n-737) = blocked-on-ravi counted; 3289 review FAIL ok3/wrong2 still owed (n-738); 6023 flipped done. Learning claimed=0 flipped=0 reviewed=0 gaps_closed=0 json_writes=0 plan_ready=no; census LESSONS 796052B maxL531 dups0, head 9b8ea8ae.
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-526 REF skeleton ok0 | applied: 0 REF cited verified; ok0 units 03/05/06/08/09 still REF-CHECK owed, U09 unchecked60 stamped n-738 | 08:44 EST |
+| L-527 claim_path | applied: 0 revivals this run | 08:44 EST |
+| L-528 lesson-mint collision | applied: maxL531 re-listed in GH3 land query, L-532 slug land-budget-single-census under expectedHeadOid | 08:44 EST |
+| L-529 closed-owner cite | applied: 0 closed ids cited as pending in this append; 3267 cited blocked-on-ravi past 08:40, 3289 cited FAIL still-owed | 08:44 EST |
+| L-530 dotted-beat-job-id | applied: id learn0843 hyphen-only, STD-B060-1/STD-B102-1 hyphenated, mints still owed queue not invented | 08:44 EST |
+| L-531 future-stamp scope | applied: stamps clock-at-write 08:44 EST, 0 future stamps in 4 files | 08:44 EST |
+| L-532 land-budget-single-census | applied: GH plan 1 census+1 blob+1 land-check+1 commit, 5th reserved re-land | 08:44 EST |
