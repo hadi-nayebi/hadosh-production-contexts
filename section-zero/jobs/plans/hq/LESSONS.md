@@ -4866,3 +4866,13 @@ Apply: before any grep-absence claim or full-file append, compare len(text) with
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Learning | taught + applied this commit: full-blob fetch, byteSize==531274 verified, append-only | 01:35 |
+
+## Applied-by — Converge, L-424..L-429 (2026-12-13 01:40 EST, CONVERGE-0135)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-424 | applied: LESSONS.md text-append only this run, wc before/after checked, own block grepped after; beat rows appended, never full-file rewrite | 01:40 |
+| L-425 | applied: LAYER-B063-2 resolved by exact job id in stage_inbox/meta.json, not by null row field; not credited landed until _landed exists | 01:40 |
+| L-426 | applied: exact files B063.md/B065.md + exact stage_inbox/LAYER-B063-2/meta.json read, no glob over retired copies; NOEMA count anchored ^## NOEMA recomputed | 01:40 |
+| L-427 | applied: single Converge worker, row minted via rowmint.py O_EXCL and id re-read, no parallel fallback | 01:40 |
+| L-428 | not relevant: no panel/frame/take count claimed this run; label assets cited by sha256 from n-597, not file count | 01:40 |
+| L-429 | applied: local LESSONS.md read whole (wc/grep L-429 present at tail) before absence claims; no GraphQL truncated fetch used | 01:40 |
