@@ -1,0 +1,17 @@
+[
+ {
+  "job_id": "ATOM-B050-1-X-R",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: generic space3d camera_turn.turn consumer (player.js applyTurn + SPACE3D.md s7) + b050-arrows 13-arrow node bound to turn keys 325.85235->328.29735 (323.575->326.020 +2.27735 ",
+  "files": [
+   "system/compiler/v2/player.js",
+   "system/compiler/v2/SPACE3D.md",
+   "system/scenes/section-zero/b046-050.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "1dc58fb2e2f9f7e882a58386cf1e26c66b588a74"
+ }
+]
