@@ -1,0 +1,132 @@
+[
+ {
+  "job_id": "CTXREV-0813-1213",
+  "author": "ravi",
+  "files": [
+   "context/B103.1.md",
+   "context/B103.2.md",
+   "context/B103.3.md",
+   "context/B103.4.md",
+   "context/B103.5.md",
+   "context/B103.6.md",
+   "context/B103.7.md",
+   "context/B103.8.md",
+   "context/B103.9.md",
+   "context/B104.1.md",
+   "context/B104.2.md",
+   "context/B104.3.md",
+   "context/B104.4.md",
+   "context/B104.5.md",
+   "context/B104.6.md",
+   "context/reports/CTXREV-0813-1213.md",
+   "jobs/ctx/13583.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 30,
+  "beat_bytes": {
+   "B103.1.md": [
+    1380,
+    1380
+   ],
+   "B103.2.md": [
+    1498,
+    1498
+   ],
+   "B103.3.md": [
+    1435,
+    1435
+   ],
+   "B103.4.md": [
+    1446,
+    1446
+   ],
+   "B103.5.md": [
+    1358,
+    1358
+   ],
+   "B103.6.md": [
+    1524,
+    1524
+   ],
+   "B103.7.md": [
+    1524,
+    1524
+   ],
+   "B103.8.md": [
+    1607,
+    1607
+   ],
+   "B103.9.md": [
+    1399,
+    1399
+   ],
+   "B104.1.md": [
+    1477,
+    1477
+   ],
+   "B104.2.md": [
+    1552,
+    1552
+   ],
+   "B104.3.md": [
+    1491,
+    1491
+   ],
+   "B104.4.md": [
+    1512,
+    1512
+   ],
+   "B104.5.md": [
+    1450,
+    1450
+   ],
+   "B104.6.md": [
+    1529,
+    1529
+   ],
+   "CTXREV-0813-1213.md": [
+    0,
+    458
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REF-U04+gaps9+reviews5, future-stamp gate widened 35 stamps fixed L-531, plan-ready 113/216",
+  "enqueued_at": 1797168316.1316135
+ },
+ {
+  "job_id": "SYNC-MERGE-0831",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13302.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0831",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/CHECKER_TASK_v7.md",
+   "context/units/unit-05/v4work/render/p15.proj.json"
+  ],
+  "lines_added": 28,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "CHECKER_TASK_v7.md": [
+    0,
+    5006
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
