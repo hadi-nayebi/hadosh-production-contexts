@@ -712,3 +712,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 39670->39670 B. L-581 taught, applied L-578..L-580, stamp L-581.
 - Fix check (audit72, due 13:00): 16117 done held EFFECTIVE; dl12:30 batch NOT proofed, re-owned dl13:30 this run.
 - Check: dl13:30 batch flipped/staggered + 16484 decision by 13:45 EST; 17651 verdict.
+
+## Audit 74 — 2026-12-13 13:17 EST
+🔨 output: row17905 TEAMWORK-AUDIT74 (dl13:00 expired 12701/2263/3256/3301/3302 re-owned ravi staggered dl13:50/14:05/14:20/14:35/14:50 gate PASS; dash-flag-1244-2 fresh xchk 6/6 HQ1212 n-837, takeover-continues).
+- Handoffs closed: expired batch + Noema-effect flag (check13:30 met early). Open: dl13:30 batch 11742/14443/14893/3277/16931/16971/16484/15108, staggered batch above.
+- Noema (Drive HQ fresh 1212 n-837): local done-ish 11/30m 17/60m 24/3h (unconfirmed), xchk eff-yes 4/6=67%<70, json_writes credited 3289, takeover on. Credit n-829..837 GH3-5/5 r-310 answered. Garbage: none new.
+- BRIEF 39670->39670 B. L-586 taught, applied L-582..L-584, stamp L-586.
+- Fix check (audit73, due 13:45): dl13:30 batch not yet due; expired gate PASS held 13:17 after audit74 re-own.
+- Check: dl13:30 batch flipped/staggered + 16484 decision by 14:00 EST; 17905 verdict.

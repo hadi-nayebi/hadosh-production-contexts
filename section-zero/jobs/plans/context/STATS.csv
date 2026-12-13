@@ -592,7 +592,7 @@ CONVERGE-0935,B093,CONVERGE,09:35,09:36,1,2,2,4,1,3,2,yes,REVIEW-1243,0,0,0,yes,
 CTX-ASSET-B059,B059,ASSET,09:36,09:38,2,11,10,4,1,4,0,no,REV-0943,0,0,0,no,y
 CTX-ASSET-B060,B060,ASSET,09:38,09:39,1,17,16,4,1,0,0,no,REV-0943,0,0,0,no,y
 CTX-ASSET-B061,B061,ASSET,09:38,09:39,1,10,9,5,0,1,0,yes,REV-0943,0,0,0,no,y
-REF-U03-R,B021,REV-0938,09:38,09:39,2,5,5,4,1,0,0,no,noema-reviews-REV-0938,0,0,0,no,y
+REF-U03-R,B021,REV-1153,09:38,09:39,2,5,5,5,0,0,0,yes,noema-reviews-REV-1153-W1,0,0,0,no,y
 TLDR-0942,B081,GAPCLOSE,09:42,09:50,8,11,11,3,2,0,1,yes,REVIEW-1243,0,0,1,yes,y
 CONVERGE-0935-1213,B065,REV-0943,09:47,09:51,6,3,3,3,1,0,1,yes,ravi-reviews-REV-0943,0,0,0,no,y
 CTXREV-0913-1213,ALL,REV-0943,09:47,09:51,6,4,4,4,1,0,1,yes,ravi-reviews-REV-0943,0,0,0,no,y
@@ -628,14 +628,12 @@ TX-B094d,B094d,TX,10:16,10:21,5,6,6,4,1,0,0,yes,REVIEW-CTXREV-1013,0,0,0,no,y
 TX-B094h,B094h,TX,10:16,10:21,5,5,5,5,0,0,0,yes,REVIEW-CTXREV-1013,0,0,0,yes,y
 REF-U06-R,B057,REF,10:22,10:25,3,48,48,5,0,0,0,yes,REV-1043-1213,0,0,0,no,y
 REF-U08-R,B079.1,REF,10:22,10:24,2,75,75,5,0,0,0,yes,REV-1043-1213,0,0,0,no,y
-LAYER-B073-1,B073,REV-1023,10:23,10:25,3,5,5,4,1,0,1,no,noema-reviews-REV-1023-W3,1,0,0,no,y
 REF-U05-FILL-1013,B056,REV-1023,10:23,10:25,3,5,5,5,0,0,0,yes,noema-reviews-REV-1023-W1,0,0,0,no,y
 STD-B060-1,B060,REV-1023,10:23,10:25,3,5,3,4,1,0,1,yes,noema-reviews-REV-1023-W2,0,0,0,no,y
 STD-B102-1,B102,REV-1023,10:23,10:25,3,5,3,4,1,0,1,yes,noema-reviews-REV-1023-W2,0,0,0,no,y
 ATOM-VOICE-PACE-B005-RAVI,B005,ATOM,10:25,10:32,7,1,1,5,0,0,1,yes,REV-1043-1213,1,0,1,no,y
 REF-U09-R,B083,REF,10:25,10:27,2,60,60,5,0,0,0,yes,REV-1043-1213,0,0,0,no,y
 ASSET-U04-CUTTER,B043,ASSET,10:33,10:35,2,4,4,4,0,0,0,yes,DASH-1027-1213,0,0,0,no,y
-LAYER-B073-2,B073,REV-1038,10:38,10:40,3,5,5,5,0,0,1,no,noema-reviews-REV-1038-W1,1,0,0,no,y
 CTX-ASSET-B082,B082,ASSET,10:46,10:52,6,14,13,5,0,2,1,yes,REV-1043,0,0,0,no,y
 CTX-ASSET-B082a,B082a,ASSET,10:46,10:52,6,12,11,5,0,3,0,yes,REV-1043,0,0,0,no,y
 CTX-ASSET-B082b,B082b,ASSET,10:46,10:52,6,11,10,5,0,2,0,yes,REV-1043,0,0,0,no,y
@@ -654,11 +652,6 @@ CTX-ASSET-B094i,B094i,ASSET,11:13,11:16,3,17,15,5,0,2,0,yes,REV-1113,0,0,1,no,y
 CTX-ASSET-B094j,B094j,ASSET,11:13,11:16,3,12,11,5,0,1,0,yes,REV-1113,0,0,0,no,y
 CTX-ASSET-B095,B095,ASSET,11:13,11:16,3,17,16,5,0,2,0,yes,REV-1113,0,0,0,no,y
 REF-U07-FILL-1043,B066-B082,REV-1113,11:13,11:16,3,5,5,5,0,0,0,yes,REV-1113-1213,0,0,0,no,y
-LAYER-B065-3,B065,LAYER-camera,11:15,11:16,1,5,5,4,1,0,1,no,REV-1113-1213,1,0,0,no,y
-LAYER-B065-4,B065,LAYER-pulses,11:15,11:16,1,5,5,3,2,0,1,no,REV-1113-1213,1,0,0,no,y
-LAYER-B067-1,B067,LAYER-space,11:15,11:16,1,5,5,4,1,0,1,no,REV-1113-1213,1,0,0,no,y
-LAYER-B071-1,B071,LAYER-space,11:15,11:16,1,5,5,2,3,0,1,no,REV-1113-1213,1,0,0,no,y
-TX-B035-BRIDGE,B035,TX,11:15,11:16,1,5,5,3,2,0,0,no,REV-1113-1213,55,0,0,no,y
 REF-U05-R,B049,TEAMWORK-AUDIT70,11:16,11:16,1,5,5,5,0,1,1,no,teamwork-audit70,0,0,0,no,y
 STD-B088-2-1,B088.2,LEARN-REV-1118-B0882,11:18,11:19,1,15,15,5,0,0,0,yes,LEARN-REV-1118-B0882,0,0,0,no,y
 STD-B088-1-1,B088.1,LEARN-REV-1119-B0881,11:19,11:20,1,15,15,5,0,0,0,yes,LEARN-REV-1119-B0881,0,0,0,no,y
@@ -675,13 +668,14 @@ CTX-HAND-B079a>B080,B079a>B080,HAND,11:43,11:46,5,8,8,4,1,1,1,yes,REV-1143,0,0,0
 CTX-HAND-B080>B081,B080>B081,HAND,11:43,11:46,5,8,8,5,0,1,0,yes,REV-1143,0,0,0,no,y
 CTX-HAND-B081>B082,B081>B082,HAND,11:43,11:46,5,14,14,5,0,1,0,yes,REV-1143,0,0,0,no,y
 CTX-HAND-B082>B082a,B082>B082a,HAND,11:43,11:46,5,9,9,5,0,3,0,yes,REV-1143,0,0,0,no,y
-LAYER-B059-1-SLOT,B059.1,REV-1143-1213,11:43,11:45,2,5,5,4,1,0,1,no,REV-1143-1213,0,0,0,no,y
-LAYER-B063-4,B063,REV-1143-1213,11:43,11:45,2,5,5,4,1,0,1,no,REV-1143-1213,0,0,0,no,y
-LAYER-B067-1-R,B067,REV-1143-1213,11:43,11:45,2,5,5,4,1,0,1,no,REV-1143-1213,0,0,0,no,y
 STILL-REREVIEW-0924,B063,REV-1143-1213,11:43,11:45,2,5,5,5,0,0,1,no,REV-1143-1213,0,0,0,no,y
-TX-U08-LOCK,B079.1,REV-1143-1213,11:43,11:45,2,5,5,5,1,0,1,no,REV-1143-1213,0,0,0,no,y
 STD-B091-1-1,B091.1,LEARN-REV-1147-B0911,11:47,11:47,1,15,15,5,0,0,0,yes,LEARN-REV-1147-B0911,0,0,0,no,y
 STD-B091-2-1,B091.2,LEARN-REV-1147-B0912,11:47,11:47,1,15,15,5,0,0,0,yes,LEARN-REV-1147-B0912,0,0,0,no,y
+LAYER-B065-3,B065,LAYER-camera,11:52,11:58,6,5,5,4,1,0,0,no,REV-1143-CTX,1,0,0,yes,y
+LAYER-B065-4,B065,LAYER-pulses,11:52,11:58,6,5,5,3,2,0,1,no,REV-1143-CTX,1,0,0,yes,y
+LAYER-B071-1,B071,LAYER-space,11:52,11:58,6,5,5,2,3,0,1,no,REV-1143-CTX,1,0,0,yes,y
+LAYER-B073-1,B073,LAYER-space,11:52,11:58,6,5,5,4,1,0,0,no,REV-1143-CTX,1,0,0,yes,y
+LAYER-B073-2,B073,LAYER-assets,11:52,11:58,6,5,5,3,2,0,1,no,REV-1143-CTX,1,0,0,yes,y
 CTX-W-B040,B040,W,11:56:57,11:58:32,1.6,9,9,5,0,0,3,yes,rv-a71618af,1,?,?,no,?
 CTX-W-B039,B039,W,11:56:58,11:58:20,1.4,21,21,5,0,0,2,yes,reviewer-b5e883b3,1,?,?,no,?
 CTX-W-B041,B041,W,11:56:59,11:58:18,1.3,17,17,5,0,0,2,yes,rv-156cae9e (cutter chip at 264.5 is a faint ghost fading in; 'no chip yet' ok as fully-formed),1,?,?,no,?
@@ -696,6 +690,8 @@ CTX-W-B049,B049,W,12:04:40,12:06:02,1.2,20,20,4,1,0,2,yes,rv-c827bd79 (claim5 wr
 CTX-L-B037,B037,L,12:04:41,12:06:26,1.8,14,17,5,0,0,2,yes,rv-9658aad8 (all 5 live-JSON claims ok; STABLE replaces TO SYNC = gap closed),0,0,1,no,?
 CTX-W-B050,B050,W,12:04:41,12:05:46,1.1,20,22,5,0,0,2,yes,rv-c827bd79 (claim5 above/below are in entry [2] (beat 46) not [1]; values correct),0,0,0,no,?
 CTX-L-B036,B036,L,12:04:43,12:05:34,0.9,14,13,5,0,0,2,yes,rv-c827bd79 (L pass: 13 cited STABLE lines counted; all 5 checked vs live b036-040.json),0,0,0,no,?
+GAPCLOSE-1143,ALL,DASH-1157,12:05,12:08,3,5,5,4,1,0,0,no,dashboard-1157,0,0,0,no,y
+REF-U11-FILL-1143,B095-B098,DASH-1157,12:05,12:08,3,5,5,5,0,0,0,yes,dashboard-1157,0,0,0,no,y
 STYLE-b036-040,b036-040,STYLE,12:06:49,12:07:56,1.1,16,18,5,0,0,2,yes,rv-9658aad8 (claim4 values ok but line flower.py:18 not :23; 5 parity gaps named),0,0,5,no,?
 CLK-ALL,B036-B050,CLK,12:06:51,12:08:58,2.1,15,14,5,0,0,2,yes,rv-9658aad8 (waveform onsets confirm B036 238.58/B041 267.68 within 0.1 s; 14 beats clock measured; B049 end/B050 open),0,0,14,no,?
 CTX-G1-B036,B036,G1,12:10:40,12:11:38,1.0,20,14,5,0,0,2,yes,rv-c9ef56ab (14 event rows w/ src; 9 ⚠ gaps; authority glaze/ not opened — used cut-keys + live),0,14,3,no,n
@@ -707,9 +703,15 @@ CTX-HAND-B092>B092a,B092>B092a,HAND,12:13,12:20,5,9,9,5,0,4,1,yes,REV-1213,0,0,0
 CTX-HAND-B092a>B092b,B092a>B092b,HAND,12:13,12:20,5,12,12,5,0,6,1,yes,REV-1213,0,0,0,no,y
 CTX-HAND-B092b>B093,B092b>B093,HAND,12:13,12:20,5,11,11,5,0,5,1,yes,REV-1213,0,0,0,no,y
 CTX-HAND-B093>B094,B093>B094,HAND,12:13,12:20,5,11,11,5,0,5,1,yes,REV-1213,0,0,0,no,y
+REV-1143-CTX,ALL,REV-1213,12:13,12:18,5,5,5,5,0,0,0,yes,REV-1213-1213,0,0,0,yes,y
 CTX-L-B038,B038,L,12:13:54,12:15:31,1.6,26,9,5,0,0,2,yes,"rv-11c73bda (5/5 claims ok vs live d36ccde9 + cut-keys; report claimed sourced 24, reviewer-counted 9 per brief rule; NOT IN LIVE bullet unsourced)",0,14,2,no,y
 CTX-L-B039,B039,L,12:13:57,12:15:48,1.9,26,22,5,0,0,2,no,rv-6df1f428 (5/5 claims ok vs B039.md STABLE/EVENTS + 15 cut frames present; live-fragment re-fetch not done in cap — local wt copy is a different format; authority flower/ NOT reopened per report — effective=no),0,16,2,no,n
 REVIEW-rv-c9ef56ab,REVIEW,REVIEW,12:13:58,12:14:45,0.8,0,4,4,0,0,1,yes,"rv-6df1f428 (summary matches STATS.csv rows: CLK-2 5/5, G1-B036 5/5, STYLE 4/1 unverified, SRCMAP 4/1 wrong; authority note on G1 matches row)",0,0,0,no,na
+LAYER-B059-1-SLOT,B059.1,LAYER,12:16,12:18,2,5,5,4,1,0,1,no,REV-1213-CTX,1,0,1,no,y
+LAYER-B067-1,B067,LAYER-space,12:16,12:18,2,5,5,4,1,0,1,no,REV-1213-CTX,1,0,0,no,y
+LAYER-B067-1-R,B067,LAYER,12:16,12:18,2,5,5,4,1,0,1,no,REV-1213-CTX,0,0,0,no,y
+TX-B035-BRIDGE,B035,TX,12:16,12:18,2,5,5,3,2,0,0,no,REV-1213-CTX,55,0,0,no,y
+TX-U08-LOCK,B079.1,TX,12:16,12:18,2,5,5,3,2,0,1,no,REV-1213-CTX,0,0,0,no,y
 GAPCLOSE-0843-B,B061,GAPCLOSE,12:17,12:20,3,3,3,4,1,1,1,yes,REVIEW-1213,0,0,5,no,y
 GAPCLOSE-B082b-DURATION-0720,B082b,GAPCLOSE,12:17,12:20,3,4,4,4,1,2,1,no,REVIEW-1213,0,0,0,no,y
 GAPCLOSE-B094j-0813,B094j,GAPCLOSE,12:17,12:20,3,7,7,5,0,0,1,yes,REVIEW-1213,0,0,4,yes,y
@@ -720,31 +722,61 @@ STYLE-b046-050,b046-050,STYLE,12:17:24,12:19:53,2.5,19,19,5,0,0,0,yes,rv-6df1f42
 FIX-MD,ALL,FIX,12:18:06,12:19:16,1.2,0,653,5,0,1231,3,yes,"rv-6df1f428 (5/5 sample lines verbatim in B039/B055/B045.md; src:MISSING now 0 across B*.md; claim3 src is memory pointers only — H-pass gap, noted)",0,0,88,no,na
 CPT-B006-B010,B006-B010,CPT,12:18:07,12:19:33,1.4,12,5,5,0,0,2,yes,rv-1500,0,0,0,no,y
 CPT-B001-B005,B001-B005,CPT,12:18:08,12:19:17,1.2,13,5,5,0,0,2,yes,rv-1500,0,0,0,no,y
+STD-B095-1-1,B095.1,LEARN-REV-1220-B0951,12:20,12:20,1,15,15,5,0,0,0,yes,LEARN-REV-1220-B0951,0,0,0,no,y
+STD-B095-2-1,B095.2,LEARN-REV-1220-B0952,12:20,12:20,1,15,15,5,0,0,0,yes,LEARN-REV-1220-B0952,0,0,0,no,y
+UNIT-SW-U01,unit-01,DASH-1212,12:21,12:24,3,6,6,6,0,0,0,yes,dashboard-1212,0,0,0,no,y
 CPT-B011-B015,B011-B015,CPT,12:22:25,12:24:55,2.5,10,10,5,0,0,2,no,rv-ctx1228,0,0,0,no,n
 CTX-G2-B036,B036,G2,12:22:34,12:23:30,0.9,0,7,5,0,0,2,yes,rv-ctx1228,0,6,2,no,y
+UPDF-FIX-U07-CONSOL-V2,B066,REV-1223,12:23,12:25,2,5,5,5,0,0,0,yes,noema-reviews-REV-1223,0,0,0,no,y
 CTX-H-B036-040,B036-B040,H,12:29:37,12:31:00,1.4,7,7,5,0,0,1,no,rv-ctx1486 (5/5 ok; Doc quotes verified via doc_comments.py perpendicular; 3 extra pass-tagged gaps bullets carry src none and were not counted as sourced),0,0,0,no,na
 CTX-C-B036,B036,C,12:29:39,12:33:00,3.4,4,4,5,0,0,0,no,rv-ctx1486 (5/5 ok; frames f244.0-245.0 + sheet.jpg present; scene.py:117-139 verified in assets-intake glaze; SOURCE_MAP not cited so authority n),0,3,1,no,n
 CTX-C-B038,B038,C,12:30:06,12:32:31,2.4,15,8,1,4,0,0,no,"rv-1498 (claims 1-3 WRONG: sampled times are not the cut word onsets per CLK-ALL words.json — speed 254.24/axis 256.14/directions 257.9; triplet1 frames differ max delta 194; triplets 2-3 near-identical so no-pulse-at-sampled-time true but mislabeled. Claim 4 ok via cut-keys i23. Claim 5 WRONG src: glaze/spatial.py does not exist, actual glaze/scene/scene.py:180. 10 event rows + 3 gaps verified in B038.md; total event rows 24 not 23 as reported)",0,10,3,no,y
 CPT-B016-B020,B016-B020,CPT,12:30:08,12:31:22,1.2,5,5,5,0,0,3,no,rv-ctx1486 (5/5 ok vs final_script.json:155/165/175/185/195; live fragment 404 not read; Hadi chat unread; no maturity fields on concept bullets to flip),0,0,0,no,n
 CTX-H-B046-050,B046-B050,H,12:34:00,12:38:00,4.0,12,12,5,0,0,0,yes,"rv-ctx1489 (5/5 ok; Doc quotes verified via doc_comments.py 04:07/04:01/03:54; B048 picture to 307.933 vs narration 303.98; B050 spec 3.35s early, dissolve 315.3 in B049 range; authority pkg files not re-opened, na per v13 H-job rule)",0,26,3,no,na
 CTX-H-B041-045,B041-B045,H,12:34:22,12:38:00,3.6,15,49,5,0,0,2,yes,"rv-ctx1489 (5/5 ok; Doc quotes verified via doc_comments.py 04:07/04:57; strip 277.0/278.5 per B043 visual[1]; glow smooth(2.37,2.82) pair/beat41.py:79 math checks; ending.py gestures .52/.52/.43; report claimed sourced 60 counting EVENTS rows, bullets counted 49)",0,45,11,no,na
+STD-B095-3-1,B095.3,main1235,12:35,12:37,2,5,5,5,0,0,0,yes,noema-main-main1235,0,0,0,no,y
+STD-B095-4-1,B095.4,main1235,12:35,12:37,2,5,5,5,0,0,0,yes,noema-main-main1235,0,0,0,no,y
+STD-B095-5-1,B095.5,REV-1238,12:38,12:39,2,15,15,4,1,0,0,yes,noema-reviews-REV-1238,0,0,0,no,y
 CPT-B021-B025,B021-B025,CPT,12:40:38,12:43:00,2.4,25,20,5,0,0,1,yes,"REVIEW-CPT-B021-B025-CPT-B026-B031 (5/5 ok; final_script cites 2 lines above text line, content holds; (8,-5) Doc note verified at source 2026-12-07T03:48:34Z; live fragment unopened, gap; concept bullets lack per-bullet pass tags)",0,0,0,no,na
+REV-1213-CTX,ALL,REVIEW,12:43,12:47,5,5,5,5,5,0,0,yes,REV-1243,0,0,0,no,y
 CLK-R-B044,B044,CLK-R,12:45:46,12:47:42,2.2,0,5,5,0,0,2,yes,"rv-review (5/5 ok; but 280.64/up? 283.92 in words.json; silence ends 280.96 per silencedetect -40dB; silence from 284.06; final_clock 280.933; spec 4:37.567; HANDOFF 4:37.58/4:41.79; CLOCK B044 280.74-284.02, B045 284.94)",0,0,2,no,na
 CPT-B026-B031,B026-B031,CPT,12:46:00,12:49:00,3.0,30,24,5,0,0,0,yes,"REVIEW-CPT-B021-B025-CPT-B026-B031 (5/5 ok; final_script cites 2 lines above text line, content holds; SOURCE_MAP radial/ for B031 verified; arrow symbol-change B014->B027 flagged; live fragment 404, gap)",0,0,0,no,na
 CONVERGE-0905,B055,CONVERGE,12:47,12:52,5,2,2,4,1,0,1,yes,ravi-reviews-1243,0,0,0,no,y
+FIX-9414-HEADER-R,B086,REV-1243-1213,12:47,12:49,2,3,3,5,0,0,0,yes,REV-1243-1213,0,0,0,no,y
+LAYER-B063-4,B063,REV-1243-1213,12:47,12:49,2,5,5,4,1,0,1,no,REV-1243-1213,0,0,0,no,y
 MANIFESTO-0900,B051,MANIFESTO,12:47,12:52,5,4,3,4,1,2,1,yes,ravi-reviews-1243,0,0,3,no,y
+REF-U12-FILL-1213,B099-B102.3,REV-1243-1213,12:47,12:49,2,2,2,5,0,0,3,yes,REV-1243-1213,0,0,0,no,y
 TLDR-0857,B036,GAPCLOSE,12:47,12:52,5,5,5,5,0,0,1,yes,ravi-reviews-1243,0,0,5,no,y
 TLDR-0912,B065,GAPCLOSE,12:47,12:52,5,5,5,5,0,0,1,yes,ravi-reviews-1243,0,0,5,no,y
 TLDR-0927,B093,GAPCLOSE,12:47,12:52,5,3,3,5,0,0,1,yes,ravi-reviews-1243,0,0,3,no,y
+TLDR-1157-1213,ALL,REV-1243-1213,12:47,12:49,2,3,3,4,1,0,1,yes,REV-1243-1213,0,0,0,no,y
+UPDF-FIX-U08-KEEPOUT,B079,REV-1243-1213,12:47,12:49,2,17,17,5,0,0,0,yes,REV-1243-1213,0,0,1,no,y
+STD-B096-1-1,B096.1,LEARN-REV-1250-B0961,12:49,12:51,2,15,15,5,0,0,0,yes,LEARN-REV-1250-B0961,0,0,0,no,y
+STD-B097-2-1,B097.2,LEARN-REV-1250-B0972,12:50,12:50,1,15,15,5,0,0,0,yes,LEARN-REV-1250-B0972,0,0,0,no,y
+UPDF-CTX-0013,B057-B065,DASH-1242,12:50,12:55,5,5,5,5,0,0,0,yes,dashboard sz-dash-refresh,,,,,
+UPDF-CTX-0043,B057-B065,DASH-1242,12:50,12:55,5,5,5,5,0,0,0,yes,dashboard sz-dash-refresh,,,,,
 CTX-C-B037-FRM,B037,C,12:50:22,12:55:40,5.3,15,15,4,1,0,1,yes,rv-2005,0,15,1,no,y
 CLK-R-B050,B050,CLK,12:56:55,12:58:58,2.1,0,5,5,0,0,0,yes,rv-2005,0,0,1,no,na
 CTX-C-B037-CTX,B037,C,12:57:34,13:02:40,5.1,9,9,5,0,0,1,yes,rv-2006,0,0,1,no,y
+STD-B096.1-1,B096.1,MANIFESTO-1300,12:59,13:00,1,15,15,0,1,15,0,no,MANIFESTO-1300,0,0,0,no,y
+STD-B097.2-1,B097.2,MANIFESTO-1300,12:59,13:00,1,15,15,0,1,15,0,no,MANIFESTO-1300,0,0,0,no,y
+TX-B032-CONTRAST,B032,DASH-1257,13:02,13:06,4,0,4,4,0,0,0,yes,dashboard-1257,1,0,0,no,y
+TX-U04-EAR-CHECK,B036,DASH-1257,13:02,13:06,4,0,4,3,1,0,0,no,dashboard-1257,0,0,0,no,y
 CTX-ASSET-B036-R2,B036,ASSET,13:04:25,13:06:00,1.6,6,6,5,0,0,1,yes,rv-2005,0,0,2,no,y
+STD-B097.3-1,B097.3,REV-1308,13:08,13:10,3,15,15,3,2,15,1,no,REV-1308 different-worker,0,0,0,no,y
+STD-B098-1,B098,REV-1308,13:08,13:10,3,15,15,5,0,0,0,yes,REV-1308 different-worker,0,0,0,no,y
+STD-B098.1-1,B098.1,REV-1308,13:08,13:10,3,15,15,5,0,0,0,yes,REV-1308 different-worker,0,0,0,no,y
 CTX-C-B036-R3,B036,C,13:10:27,13:12:00,1.6,9,9,5,0,0,2,yes,REVIEW-C-B036-R3-R2,0,5,1,no,y
+CONVERGE-1305-1213,B097.3,REV-1313-1213,13:13,13:16,3,0,5,5,0,0,0,yes,REV-1313-1213,0,0,0,no,y
 GAPCLOSE-B074-B081-B079a-1013,"B074,B081,B079a",GAPCLOSE,13:13,13:17,4,4,4,5,0,0,1,yes,REV-1313,0,0,4,yes,na
 GAPCLOSE-B077-1013,B077,GAPCLOSE,13:13,13:17,4,3,3,5,0,0,1,yes,REV-1313,0,0,3,yes,na
 GAPCLOSE-B080-B072-1013,"B080,B072",GAPCLOSE,13:13,13:17,4,3,3,4,1,3,1,yes,REV-1313,0,0,3,yes,na
+LAYER-B071-1-R,B071,REV-1313-1213,13:13,13:16,3,0,5,5,0,0,0,yes,REV-1313-1213,1,0,0,no,y
+MANIFESTO-1300-1213,B097.3,REV-1313-1213,13:13,13:16,3,0,5,5,0,0,0,yes,REV-1313-1213,0,0,0,no,y
+REF-U13-FILL-1243,B103,REV-1313-1213,13:13,13:16,3,0,5,5,0,0,0,yes,REV-1313-1213,0,0,0,no,y
 REVIEW-CTXREV-0943,ALL,CTXREV,13:13,13:17,4,5,5,5,0,3,1,yes,REV-1313,0,0,0,no,na
+STD-B098.2-1,B098.2,REV-1313-1213,13:13,13:16,3,0,5,5,0,0,0,yes,REV-1313-1213,0,0,0,no,y
+STD-B098.3-1,B098.3,REV-1313-1213,13:13,13:16,3,0,5,5,0,0,0,yes,REV-1313-1213,0,0,0,no,y
 TLDR-1012,B080,GAPCLOSE,13:13,13:17,4,3,3,4,1,1,1,yes,REV-1313,0,0,3,yes,na
 CTX-P-B036-R3,B036,P,13:17:38,13:20:04,2.4,15,15,5,0,0,0,yes,REVIEW-3-DONE,0,0,1,no,y
 CTX-ASSET-B037-R2,B037,ASSET,13:17:40,13:19,1.5,5,5,5,0,0,0,yes,REVIEW-3-DONE,0,0,2,no,y
@@ -1630,6 +1662,7 @@ TX-B097a,B097a,plan,,,,,,1,3,,,no,sz-dash-refresh,,,,,
 TX-B102,B102,plan,,,,,,1,3,,,no,sz-dash-refresh,,,,,
 TX-B106,B106,plan,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
 TX-B109,B109,plan,,,,,,1,1,,,no,sz-dash-refresh,,,,,
+TX-U09-LOCK,B083,DASH-1227,,,,,,5,2,,,no,dashboard-1227,24,,0,no,
 UNIT-ANCHOR-2303,B001-B056 + B035.1 B049.1 B052.1 B053.1,CTX,,,,,,,,,,yes,,,,,,
 UNIT2-LOCK,unit-02,UNIT,,,,,,,,,,no,sz-dash-refresh,,,,,
 UNIT4-DESC-NOEMA,B036-B048,DESC,,,,,,,,,,no,sz-dash-refresh,,,,,

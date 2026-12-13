@@ -227,6 +227,26 @@ def gate_dup_review(plans=None):
     return errs
 
 
+def gate_review_pick(rows, plans=None):
+    """CTXREV-1313: proof-hold rows (L-488) stay done-unreviewed WITH a
+    review effective block, so oldest-first review picking re-reviews the
+    same 5 rows every cycle once the reviewing stamp ages past 30m
+    (11236/3301/11021/11742/14443 reviewed 13:16, still oldest eligible).
+    Refuse picking any row whose fm already carries review effective."""
+    import os
+    plans = plans or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    errs=[]
+    for r in rows:
+        tp=os.path.join(plans,'jobs','ctx',str(r)+'.md')
+        if not os.path.exists(tp):
+            errs.append(f"review-pick REFUSED: row {r} does not exist"); continue
+        txt=open(tp,errors='ignore').read(6000)
+        fm=txt.split('---')[1] if txt.startswith('---') and txt.count('---')>=2 else ''
+        if re.search(r'^\s+effective:\s*"?\s*(yes|no)\b',fm,re.M):
+            errs.append(f"review-pick REFUSED: row {r} already carries a review verdict (proof-hold or reviewed; pick next oldest without one)")
+    return errs
+
+
 def gate_tombstone_target(plans=None):
     """Audit48 repeat of L-404/L-406 (beat-id rename): 13 open rows still
     target_file'd tombstone aliases (5033->B094a.md alias_of B094.1, 1823-1827,
@@ -576,6 +596,9 @@ if __name__=="__main__":
         ee=gate_xchk_age(open(lp).read(), sys.argv[3] if len(sys.argv)>3 else None); print("xchk-age gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--tombstone-target":
         ee=gate_tombstone_target(); print("tombstone-target gate:", "PASS" if not ee else f"REFUSED {len(ee)}: {ee}"); sys.exit(1 if ee else 0)
+    if len(sys.argv)>1 and sys.argv[1]=="--review-pick":
+        cl=[x for tok in sys.argv[2:] for x in tok.split(",") if x.strip()]
+        ee=gate_review_pick(cl); print("review-pick gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--dup-review":
         ee=gate_dup_review(); print("dup-review gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--status-log":

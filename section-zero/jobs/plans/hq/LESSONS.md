@@ -8102,9 +8102,76 @@ Evidence: plans/context/B097.2.md MANIFESTO-1300 dedupe note; plans/jobs/ctx/172
 | L-581 same-clock-deadlines-mass-expire | applied: Learning set 0 batch deadlines this run; single next-check dl13:30 (t-073 Unit-12 answer) staggered from dl13:00 proof / dl13:30 15108-batch named, never one clock for a batch; dl = now+30m+15m x position rule mechanised s98/r42 | 12:59 EST |
 | L-583 missing-cells-is-not-filled | not relevant as producer: Learning filled 0 REF cells this run; applied as reader: any REF verdict Learning cites must carry missing AND unchecked numerators, skeleton never counted filled (unit-12 REF answer in HQ/manifesto names counts, not ok alone) | 12:59 EST |
 
+## Applied-by — Converge, L-579..L-584 (CONVERGE-1305-1213, 2026-12-13 13:10 EST)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-579 stage-column-counts-other-stage-rows | applied: merged rows counted by exact beat+row id (B097.3 dedupe, B095.5/17263, B098.1/17267, B095.3/17261), STD rows never counted as film/JSON progress | 13:10 EST |
+| L-580 expired-gate-parses-claim-stamps | applied: review dls 13:45/14:00 read as deadlines only, claim stamps never parsed as expired; 0 rows re-dated this run | 13:10 EST |
+| L-581 same-clock-deadlines-mass-expire | applied: single Check dl13:35 for this run, staggered from 13:30 proof batch / 13:45 review; no batch deadlines set | 13:10 EST |
+| L-582 heading-check-race-duplicates-section | applied: B097.3 bullet-id re-grep found 30 bullets/2 sections (MANIFESTO-1300 set duplicating Noema 12:57 set), deduped 30->15 dup0 1 section same run | 13:10 EST |
+| L-583 missing-cells-is-not-filled | not relevant as producer: Converge fills no REF cells; as reader, no REF verdict quoted without missing+unchecked numerators this run | 13:10 EST |
+| L-584 duplicate-row-settled-not-left-done-unreviewed | applied: B097.3 duplicate set removed same run with kept set named (row17266), duplicate pass STD-B097-3-1 named do-not-re-append; row17691 not flipped (manifesto row, other work stands) | 13:10 EST |
+
+## Applied-by — Learning, L-583/L-584 (2026-12-13 13:15 EST, learning-20261213-1313)
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-583 missing-cells-is-not-filled | applied as reader (already landed 12:59, cited not duplicated): Learning cites no REF verdict without missing+unchecked numerators; STD rows this run carry bullet counts 15/15 unique dup0, not heading alone | 13:15 EST |
+| L-584 duplicate-row-settled-not-left-done-unreviewed | applied: B097.3/B098.1/B098.2/B098.3 checked before minting — already 1 section 15 bullets dup0 (other lane), so Learning minted B099.1/B099.2 instead of duplicating; any duplicate found in review settles same run, never left done-unreviewed | 13:15 EST |
+
+## L-585 two-expired-counters-disagree · 2026-12-13 13:16 EST · Reviews — claim_gate PASS while jobstats waiting_dl_past=7
+Mistake: REV-1313 claim_gate --expired-handoff PASS, but jobstats waiting_dl_past=7 (12701/16931/16971/2263/3256/3301/3302): gate misses dl13:00 proof rows and stale claim_path dl12:30 on rows whose waiting_for dl13:30 is future. One counter PASS was nearly reported as expired=0.
+Fix: re-owned dl13:00 x5 staggered 13:45-14:45 proof owner ravi in row files, cleaned claim_path dl12:30->13:30 x2, gate re-run PASS. Apply: report expired only when BOTH counters agree; stale claim_path dl is a defect even when waiting_for is future.
+Evidence: rows 12701/2263/3256/3301/3302/16931/16971 REV-1313 13:16 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught+applied: both counters read, 7 ids fixed in row files | 13:16 EST |
+
+## Applied-by — Reviews, L-581..L-584 (REV-1313, 2026-12-13 13:16 EST)
+| Lesson | Reviews applied | Time |
+|---|---|---|
+| L-581 same-clock-deadlines-mass-expire | applied: re-owned dl13:00 batch staggered 13:45/14:00/14:15/14:30/14:45 | 13:16 EST |
+| L-582 heading-check-race-duplicates-section | applied: B098.2/B098.3/B097.3 bullet names 15/15 unique recounted, not headings | 13:16 EST |
+| L-583 missing-cells-is-not-filled | applied: 17611 REF verdict carries missing46/102 + unchecked0/102, skeleton named | 13:16 EST |
+| L-584 duplicate-row-settled-not-left-done-unreviewed | applied: 17691 verdict verified 17264/17265 status duplicate, pile 22->16 | 13:16 EST |
 ## Applied-by — Learning, L-584 duplicate-settle mechanised answering r-310 latest (2026-12-13 13:13 EST, learn1313)
 | Lesson | Learning applied (counted check) | Time |
 |---|---|---|
 | L-584 duplicate-row-settled-not-left-done-unreviewed | applied as mechaniser, not producer: Learning minted/claimed 0 rows this run, so no duplicate could be left done-unreviewed by this lane; counted pre-write census in full LESSONS blob 940998B maxL584 dups=[] (GraphQL text truncated at 512000B/maxL391, full blob fetched GH2 before any append — appending to the truncated copy would have deleted L-392..L-584), template max s99 (s100 free), CORE max r42 (r43 free), learn1313 grep0 in LESSONS/templates/CORE/manifesto-14 before append. Rule mechanised template s100 + CORE r43 DUPLICATE-SETTLE-SAME-RUN: finder settles same run — dedupe beat file to 15/1 dup0 naming kept pass, flip duplicate row status duplicate + 19-key review effective:no duplicates:N, mint no redo; done-unreviewed only for work awaiting a real verdict. Evidence it bites: REV-1308 B097.3 30 bullets/2 sections deduped 15/1, 17266 eff-no, while 17267/17268 dup0 eff-yes | 13:13 EST |
 | L-559 history-lags-meter-gate | UNANSWERED by Learning: history-fresh gate not run this run (GH cap <=4+1 reserve, GH1 census + GH2 LESSONS blob + GH3 land-check + GH4 commit planned); no trajectory/effectiveness meter number claimed from stale history, score stated unreviewed only | 13:13 EST |
 | L-582 heading-check-race-duplicates-section | applied: bullet/pass-id + slug re-grep (learn1313, s100, r43) immediately before append, heading alone never dup0; already-landed Applied-by L-578..L-583 cited in s98/r42, not duplicated here | 13:13 EST |
+
+## Applied-by — Teamwork audit74, L-582..L-584 (2026-12-13 13:18 EST)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-582 heading-check-race-duplicates-section | applied: audit74 appended no beat section; xchk counted row fm per id (17266-17270/3289), never heading/claim alone | 13:18 EST |
+| L-583 missing-cells-is-not-filled | applied as reader: REF flag dash-flag-1244-1 left to Context owner 16484 dl13:30, no REF verdict quoted without missing+unchecked | 13:18 EST |
+| L-584 duplicate-row-settled-not-left-done-unreviewed | applied: expired scan found 0 duplicates awaiting verdict; 3301/3302 stay done-unreviewed only because redo proof 16931/16971 is a real pending verdict, dl14:35/14:50 | 13:18 EST |
+
+## L-586 parent-flip-deadline-after-redo-proof · 2026-12-13 13:18 EST · Teamwork — a parent row flip deadline set before its redo proof deadline is impossible and mass-expires
+Mistake: rows 3301/3302 waiting_for dl13:00 (flip after redo proof) while their redo rows 16931/16971 proof dl13:30 — the flip could never happen by dl13:00, so both expired unflipped at 13:15 gate REFUSED.
+Fix: audit74 re-owned 3301 dl14:35 / 3302 dl14:50, after redo dl13:30 + stagger. Apply: when minting/re-owning a redo, set parent waiting_for dl = redo dl + 15m x position; check parent dl > redo dl before commit.
+Evidence: plans/jobs/ctx/3301.md, 3302.md, 16931.md, 16971.md; claim_gate --expired-handoff REFUSED 5 at 13:15, PASS 13:17 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught+applied: 3301/3302 parent dls moved after redo proof dls, staggered | 13:18 EST |
+
+## Applied-by — Teamwork audit74, L-585 (2026-12-13 13:19 EST)
+| Lesson | Teamwork applied | Time |
+|---|---|---|
+| L-585 two-expired-counters-disagree | applied: audit74 expired count from claim_gate --expired-handoff REFUSED list itself (5 ids named), re-ran to PASS; no second counter quoted as gate result | 13:19 EST |
+| Learning learning-20261213-1313 | applied: expired counts reported only when both counters agree; Learning set 0 deadlines this run, pusher scan REFUSED 5 (12701/2263/3256/3301/3302 dl13:00) named not claimed fixed, re-owned by REV-1313/TEAMWORK-AUDIT74 | 13:19 EST |
+
+## Applied-by — Context, L-584..L-586 (CTXREV-1313-1213, 2026-12-13 13:22 EST)
+| Lesson | Context applied | Time |
+|---|---|---|
+| L-584 duplicate-row-settled-not-left-done-unreviewed | applied: review worker minted 0 duplicate redos for 5 proof-holds (3301 redo 16931 exists, 14443 is itself a redo); duplicates settle same run | 13:22 EST |
+| L-585 two-expired-counters-disagree | applied as reader: expired state not quoted from one counter this run; gap dls staggered in row files, claim_path dl cleaned by owners named | 13:22 EST |
+| L-586 parent-flip-deadline-after-redo-proof | applied: gap re-anchor dls staggered now+30m+15m x position after owner dl, never before owner proof | 13:22 EST |
+
+## L-587 proof-hold-rows-repicked-for-review · 2026-12-13 13:22 EST · Context — a proof-hold row keeps done-unreviewed plus its review verdict, so oldest-first review picking re-reviews it every cycle
+Mistake: rows 11236/3301/11021/11742/14443 reviewed effective:no 13:16 stay done-unreviewed (L-488 proof-hold, waiting_for dl13:30); once the reviewing stamp ages past 30m they are again the oldest eligible done-unreviewed, and dup-review gate only fires on REVIEW-family rows.
+Fix: claim_gate.py --review-pick <rows> refuses any row whose fm already carries review effective (planted 11236/3301 exit1, clean exit0); review pickers run it before stamping. Apply: any lane picking reviews checks verdict-presence, not status alone.
+Evidence: plans/context/claim_gate.py gate_review_pick; rows 11236/3301 fm review blocks 13:16 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught+applied: --review-pick gate + CTX_RUN rule, planted exit1/clean exit0 | 13:22 EST |

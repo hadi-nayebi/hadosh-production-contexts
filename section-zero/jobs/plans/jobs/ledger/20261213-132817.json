@@ -1,0 +1,117 @@
+[
+ {
+  "job_id": "UPDF-FIX-U08-KEEPOUT",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-FIX-U08-KEEPOUT.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-FIX-U08-KEEPOUT.md": [
+    0,
+    1805
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "row 11313 keepout 0/17->17/17 desc_v1 (keepouts_v1.py from panels_v1 balloon placement, 0 overlaps), PDF rebuilt sha256 3b155a376f72 gate PASS score 78.8, fresh 17/17",
+  "enqueued_at": 1797184049.1973937
+ },
+ {
+  "job_id": "SYNC-MERGE-1328",
+  "author": "ravi",
+  "files": [
+   "context/B097.3.md",
+   "context/B099.1.md",
+   "context/B099.2.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/11021.md",
+   "jobs/ctx/11236.md",
+   "jobs/ctx/11511.md",
+   "jobs/ctx/11742.md",
+   "jobs/ctx/11762.md",
+   "jobs/ctx/11822.md",
+   "jobs/ctx/12701.md",
+   "jobs/ctx/14443.md",
+   "jobs/ctx/15753.md",
+   "jobs/ctx/15754.md",
+   "jobs/ctx/15755.md",
+   "jobs/ctx/16931.md",
+   "jobs/ctx/16971.md",
+   "jobs/ctx/17269.md",
+   "jobs/ctx/17270.md",
+   "jobs/ctx/17571.md",
+   "jobs/ctx/17611.md",
+   "jobs/ctx/2263.md",
+   "jobs/ctx/3256.md",
+   "jobs/ctx/3268.md",
+   "jobs/ctx/3301.md",
+   "jobs/ctx/3302.md",
+   "jobs/ctx/9109.md"
+  ],
+  "lines_added": 448,
+  "lines_removed": 83,
+  "beat_bytes": {
+   "B097.3.md": [
+    11727,
+    12350
+   ],
+   "B099.1.md": [
+    12701,
+    19313
+   ],
+   "B099.2.md": [
+    13116,
+    20151
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 27 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1328",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "context/STATS.csv",
+   "context/claim_gate.py",
+   "context/units/unit-05/v4work/CHECKER_TASK_v8.md",
+   "context/units/unit-05/v4work/render/p16.proj.json",
+   "context/units/unit-05/v4work/render/p17.proj.json",
+   "context/units/unit-07/render_v3/log_r03.txt",
+   "context/units/unit-07/render_v3/log_r07.txt",
+   "context/units/unit-12/panels_v2.json",
+   "context/units/unit-12/v2work/render/p12.proj.json",
+   "context/units/unit-14/REF.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 237,
+  "lines_removed": 70,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    29430,
+    30284
+   ],
+   "CHECKER_TASK_v8.md": [
+    0,
+    4720
+   ],
+   "REF.md": [
+    11955,
+    14039
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 16 drifted text files"
+ }
+]

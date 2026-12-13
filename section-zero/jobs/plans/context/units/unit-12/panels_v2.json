@@ -357,6 +357,39 @@
    "area": 0.122
   },
   {
+   "panel": 11,
+   "beat": "B101.1",
+   "img": "p11.jpg",
+   "visual": "new",
+   "balloons": [
+    "Remember the context window, everything the model is reading right now?",
+    "That's how far a word can look back."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank."
+   ],
+   "balloon_boxes": [
+    [
+     0.402,
+     0.224,
+     0.739,
+     0.459
+    ],
+    [
+     0.395,
+     0.516,
+     0.749,
+     0.688
+    ]
+   ],
+   "area": 0.14
+  },
+  {
    "panel": 17,
    "beat": "B102.3",
    "img": "p17.jpg",
