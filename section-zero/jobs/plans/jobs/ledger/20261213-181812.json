@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "NS-SOURCE-LINK",
+  "author": "ravi",
+  "files": [
+   "context/reports/NS-SOURCE-LINK.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/22783.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 6224,
+  "beat_bytes": {
+   "NS-SOURCE-LINK.md": [
+    0,
+    539
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Source links section + producer report; lessons/HQ/uptake",
+  "enqueued_at": 1797202599.519704
+ },
+ {
+  "job_id": "SYNC-MERGE-1817",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10711.md",
+   "jobs/ctx/11122.md",
+   "jobs/ctx/12750.md",
+   "jobs/ctx/13222.md",
+   "jobs/ctx/13663.md",
+   "jobs/ctx/15108.md",
+   "jobs/ctx/5831.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1818",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
