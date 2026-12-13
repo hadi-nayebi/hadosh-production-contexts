@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "STD-B087-1-1",
+  "author": "ravi",
+  "files": [
+   "context/B087.1.md",
+   "jobs/ctx/15962.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B087.1.md": [
+    6907,
+    12928
+   ]
+  },
+  "steps": [
+   "?/done: STD-B087-1-1 B087.1 STANDARDS TARGETS 15 bullets CPS20.9 breach card hold >=4.82s"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review LEARN-REV-1043-B0871 ok5 wrong0 effective yes",
+  "enqueued_at": 1797176754.99672
+ },
+ {
+  "job_id": "STD-B086-6-1",
+  "author": "ravi",
+  "files": [
+   "context/B086.6.md",
+   "jobs/ctx/15922.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B086.6.md": [
+    1046,
+    8306
+   ]
+  },
+  "steps": [
+   "?/done: STD-B086-6-1 done: B086.6 STANDARDS TARGETS 15 bullets, locked 32w/180c CPS19.5 WATCH card>=10.59s min12.3s"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review row 15922 ok5/wrong0 effective yes",
+  "enqueued_at": 1797176770.7990646
+ },
+ {
+  "job_id": "SYNC-MERGE-1049",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13917.md",
+   "jobs/ctx/13970.md",
+   "jobs/ctx/14023.md",
+   "jobs/ctx/1975.md",
+   "jobs/ctx/3256.md",
+   "jobs/ctx/3301.md",
+   "jobs/ctx/6176.md"
+  ],
+  "lines_added": 127,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1049",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/shots_u05_v4.json",
+   "context/units/unit-07/REF.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "REF.md": [
+    11478,
+    15247
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
