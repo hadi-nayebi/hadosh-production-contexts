@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "CTXREV-0913-1213",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/reports/CTXREV-0913-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/14711.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    24457,
+    25033
+   ],
+   "CTXREV-0913-1213.md": [
+    0,
+    1247
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "CTXREV-0913 REF-U03+GAP5+REV5 REF gate L-544",
+  "enqueued_at": 1797173018.3994281
+ },
+ {
+  "job_id": "SYNC-MERGE-0945",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10628.md",
+   "jobs/ctx/13138.md",
+   "jobs/ctx/13148.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0946",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/units/unit-10/v2work/data_u10_v2.json",
+   "context/units/unit-10/v2work/gen_tree_u10_v2.py",
+   "context/units/unit-12/v2work/render/p02.proj.json",
+   "context/units/unit-14/v2work/gen_shots_u14_v2.py",
+   "context/units/unit-14/v2work/scene_u14_tray_v2.py",
+   "context/units/unit-14/v2work/scene_u14_v2.py",
+   "context/units/unit-14/v2work/shots_u14_v2.json",
+   "context/units/unit-14/v2work/tray_p03.json",
+   "context/units/unit-14/v2work/tray_p04.json",
+   "context/units/unit-14/v2work/tray_p13.json"
+  ],
+  "lines_added": 1965,
+  "lines_removed": 243,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]

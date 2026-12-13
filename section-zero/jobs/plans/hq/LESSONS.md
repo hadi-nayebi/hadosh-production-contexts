@@ -7228,6 +7228,41 @@ Evidence: plans/context/jobcommit.py exit22, REV-0913 rows 14537/14631.
 | L-538 renumber-cite-sweep | applied: L-539 exists twice (decision-debt-blocked-on-decider Ravi 09:06 + decision-debt-owner-clock Learning 09:14, r-286 cited id); both slug-qualified here, neither renumbered (r-286 check greps owner-clock slug); stamp fixed L-536->L-539 | 09:38 EST |
 | L-539 decision-debt-blocked-on-decider + L-539 decision-debt-owner-clock | applied: 0 decisions owed by Learning this run; 6176 pending named owner ravi dispatcher refill dl09:30, counted blocker not idle | 09:38 EST |
 
+## Applied-by — Learning, L-540..L-543 (2026-12-13 09:41 EST, learning-20261213-0913)
+| Lesson | Learning applied | Time |
+|---|---|---|
+| L-540 duplicate-lesson-id-census | applied: dup L-539 slug-qualified above, census tail re-listed before any mint, 0 taught this run | 09:41 EST |
+| L-542 stale-claim-ghost | applied: rows 14751/14791 claimed 09:20 flipped done 09:27/09:26, no ghost claims left by Learning | 09:41 EST |
+| L-543 target-gate-commit-set | not relevant: Learning commits named exact file sets via jobcommit, no parent-commit rows this run | 09:41 EST |
+
+## L-544 ref-missing-gate · 2026-12-13 09:40 EST · Context — a locked unit with no REF.md passed every gate; pipeline stage absent is not stage done
+Mistake: units 13/14 locked transcripts with no REF.md (pipeline v2 verification source); consolidation_check named keepout/copied-forward only, dash-flag-0844-2 had to catch REF skeletons by census. Absent file = no defect in every existing gate.
+Fix: consolidation_check.py REF gate: TRANSCRIPT_LOCKED.md without REF.md, or REF line1 without ok/missing/mismatch counts, is a named defect (real u13/u14 exit1 naming REF missing, u01/u03 exit0).
+Apply: any lane gating a pipeline stage: check the stage artifact exists and its header counts parse, not only that existing artifacts are consistent. Check: consolidation_check unit-13 exit1 until REF.md lands with counted header.
+Evidence: CTXREV-0913-1213 row 14711; REF-U03 row 14805 built 17 lines cells 118/136 same run.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught+applied: REF gate in consolidation_check.py, u13/u14 named, u01/u03 clean | 09:40 EST |
+
+## Applied-by — Context, L-538..L-543 (2026-12-13 09:40 EST, CTXREV-0913-1213)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-538 renumber-cite-sweep | applied: id+slug cites; grep L-532 CORE_RULES slug-qualified history only | 09:40 EST |
+| L-539 decision-debt-blocked-on-decider | applied: 0 Context decisions owed; picks named owner rows | 09:40 EST |
+| L-540 duplicate-lesson-id-census | applied: census max543 dups[] before minting L-544 | 09:40 EST |
+| L-541 decision-debt-owner-clock | applied: waiting_for L-533 form fixed row 9221 by REV-0913 worker | 09:40 EST |
+| L-542 stale-claim-ghost | applied: review picks skipped fresh reviewing stamps, no ghost claimed | 09:40 EST |
+| L-543 target-gate-commit-set | applied: worker commits each named target_file, gates passed per row | 09:40 EST |
+
+## Applied-by — Converge, L-539..L-543 (2026-12-13 09:42 EST, CONVERGE-0935-1213)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-539 decision-debt-blocked-on-decider | applied: 3267 bake credited after 09:04 decision, 08:40-09:04 counted blocked-on-ravi not Noema idle; B065 governing row names dl 10:00 proof | 09:42 EST |
+| L-541 decision-debt-owner-clock | applied: B071 governing row names row 14893 owner ravi dl 10:00 EST + still proof, no bare waiting | 09:42 EST |
+| L-540 duplicate-lesson-id-census | applied: census maxL544 dups=[] (L-539 dup renumbered L-541, verified grep=1), all L-539 cites slug-qualified, 0 taught this run | 09:42 EST |
+| L-542 stale-claim-ghost | applied: claimed rows merged this run carry waiting owner+future dl (3267/3289 dl 10:00), 3256/1975 stale-claim gate PASS n-759 not counted as liveness | 09:42 EST |
+| L-543 target-gate-commit-set | applied: converge row 14933 minted with fm target_file, commit set rows checked for target_file before jobcommit | 09:44 EST |
+| L-544 ref-missing-gate | not relevant: Converge merged beat rows, gated no pipeline stage this run; hub regen counts beats present 216 | 09:44 EST |
 ## Applied-by — Learning, L-541..L-543 + r-289 STD copy-method (2026-12-13 09:44 EST, learn0943)
 Order quoted (r-289 Ravi 09:43 latest; fresh HQ1108 tail r-289, head bd55b8e4): copy method rows 14751 STD-B079-4-1 + 14791 STD-B079-5-1 (B079.4/B079.5 STANDARDS TARGETS 15 bullets each, CPS21.2/21.0 BREACH card holds >=4.88s/>=8.94s, reviews ok5/wrong0); next uncovered B079.6/B080.1 same method, re-grep INDEX cites L-536. Cite correction counted: r-289 says cite L-539 slug-qualified both, but fresh census LESSONS 827271B maxL543 dups=[] — owner-clock was renumbered L-541 decision-debt-owner-clock, only L-539 decision-debt-blocked-on-decider remains; cites below use file truth, r-289 cite stale on that point. Learning claimed=0 flipped=0 reviewed=0 gaps_closed=0 json_writes=0 plan_ready=no; STD B079.6/B080.1 producer rows owed next STD lane, not minted here (no row id allocated to Learning in r-289). Body L-402..L-416 stale superseded.
 | Lesson | Learning applied (counted check) | Time |
