@@ -3,7 +3,8 @@
   "A/B variants for B099 (ALT-ADD-B099 row 5412, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md, matching landed alt-b040. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (zero GitHub from this worker); fork/rejoin read from local skeleton b095-099.json + b102-109.json (B099 749.951-757.986 U08 ARC-15, B102 starts 757.986), writer re-reads head, adds root variants/assets $include for alt-b099.json, validates + identity-checks before landing.",
   "TX-U07-LOCK row 10628: fork/rejoin shifted -16.273427 s with the Unit 7 retime.",
   "TX-U08-LOCK row 11021: fork/rejoin retimed +53.096002 s with everything after locked Unit 8 span.",
-  "TX-U09-LOCK row 11236: fork/rejoin +28.773621 s with the Unit 9 insert."
+  "TX-U09-LOCK row 11236: fork/rejoin +28.773621 s with the Unit 9 insert.",
+  "TX-U10-LOCK row 11762: fork/rejoin +10.147478 s with the Unit 10 retime."
  ],
  "variants": {
   "alt-b099": {
@@ -11,8 +12,8 @@
    "job": "ALT-ADD-B099",
    "fork_beat": "B099",
    "rejoin_beat": "B102",
-   "fork": 877.462754,
-   "rejoin": 885.532712,
+   "fork": 887.610232,
+   "rejoin": 895.68019,
    "default": "a",
    "decided": null,
    "options": [

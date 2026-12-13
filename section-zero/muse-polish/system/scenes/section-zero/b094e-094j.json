@@ -3,161 +3,158 @@
   "b094e-094j: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
   "SKEL-FIX-B094J-GAPS (row 5950, 2026-12-12): gaps (-35 dB d=0.05) B094i->B094j 0.449396 / B094j->B095 0.526146 -> 0.650 each; chain shifts B094j+ +0.200604, B095+ +0.123854 (total +0.324458 on B095 and every later fragment, alt, unit, duration); captions = voice start - 2.133333; takes unchanged, never time-stretched.",
   "SKEL-FIX-B094E-B097A-SUBGAPS (row 6122, 2026-12-12): sub-floor gaps (-35 dB d=0.05) B094e->B094f 0.592792 / B094f->B094g 0.539271 / B094g->B094h 0.632812 / B094h->B094i 0.601229 / B096->B097 0.513855 / B097->B097a 0.513853 -> 0.650 each; chain shifts B094f+ +0.057208, B094g+ +0.110729, B094h+ +0.017188, B094i+ +0.048771, B097+ +0.136145, B097a+ +0.136147 (total +0.506188 on B099 and every later fragment, alt, unit, duration); captions = voice start - 2.133333; takes unchanged, never time-stretched.",
-  "TX-U09-LOCK row 11236: 8 node local times +28.773621 s with the Unit 9 insert (film clock hold removed; local = global - 60.829333)."
+  "TX-U09-LOCK row 11236: 8 node local times +28.773621 s with the Unit 9 insert (film clock hold removed; local = global - 60.829333).",
+  "TX-U10-LOCK (row 11762, 2026-12-13): Unit 10 LOCKED transcript (Hadi 2026-12-13 04:25, plans/context/units/unit-10/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B088.3 B088.4 B088.5 B088.6 B088.7 B094.1 as audio+caption on black (silent beats timed per lock); pre-lock wording removed (retired B089 B092 B092.1 B092.2 B093 B094.4-B094.10 leave the runtime; no road/thirteen/transformer in default narration); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards re-made; picture is later LAYER jobs per Unit 10 PDF (row 11772). B088.5 'about fifty' = locked wording; final number must match the built picture's dimension count."
  ],
  "beats": [
   {
-   "id": "B094.5",
+   "id": "B088.3",
    "unit": "U07",
-   "start": 810.446108,
-   "end": 816.886316,
+   "start": 824.097815,
+   "end": 831.892398,
    "arc": "ARC-14",
    "written": {
-    "narration": "Remember boatness? A rare word. But boat is a token, ness is a token, and their directions simply add."
+    "narration": "Besides the one origin every direction shares, we place phantom origins along the way, like the ones we used for boats and houses."
    },
    "visual": {
     "layers": [
      {
-      "layer": "b094e-void",
-      "why": "shared computer-void space under B094e boatness-token-add beat, replacing skeleton black (LAYER-B094e-1; plans/context/B094e.md:66 void style for the B094e-j ride; plans/context/b091-095.style.md:6 void background, rule 1 :18); grade = b094d-void; starts at beat start with 0.25 s identical overlap over b094d-void tail, covering the cross-fragment seam"
-     },
-     {
-      "layer": "skel-cap-b094e",
-      "why": "skeleton caption card on black (placeholder)"
+      "layer": "skel-cap-b088.3",
+      "why": "skeleton caption card on black (placeholder); locked Unit 10 ness/token-space beat, picture is a later LAYER job (TX-U10-LOCK row 11762)"
      }
     ]
    },
    "skeleton": {
-    "job": "SKEL-B094e",
-    "context": "plans/context/B094e.md",
+    "job": "TX-U10-LOCK",
+    "context": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md",
     "plan_ready": "no",
     "maturity": "skeleton",
-    "next": "LAYER-B094e-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "next": "LAYER B088.3 picture"
    }
   },
   {
-   "id": "B094.6",
+   "id": "B088.4",
    "unit": "U07",
-   "start": 816.886316,
-   "end": 821.835045,
+   "start": 831.892398,
+   "end": 837.892356,
    "arc": "ARC-14",
    "written": {
-    "narration": "Take boat away, and the ness part is left. Move that part to house: houseness."
+    "narration": "Each one spreads its family apart, so differences too small to see become easy to see."
    },
    "visual": {
     "layers": [
      {
-      "layer": "skel-cap-b094f",
-      "why": "skeleton caption card on black (placeholder)"
+      "layer": "skel-cap-b088.4",
+      "why": "skeleton caption card on black (placeholder); locked Unit 10 ness/token-space beat, picture is a later LAYER job (TX-U10-LOCK row 11762)"
      }
     ]
    },
    "skeleton": {
-    "job": "SKEL-B094f",
-    "context": "plans/context/B094f.md",
+    "job": "TX-U10-LOCK",
+    "context": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md",
     "plan_ready": "no",
     "maturity": "skeleton",
-    "next": "LAYER-B094f-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "next": "LAYER B088.4 picture"
    }
   },
   {
-   "id": "B094.7",
+   "id": "B088.5",
    "unit": "U07",
-   "start": 821.835045,
-   "end": 827.559233,
+   "start": 837.892356,
+   "end": 842.858273,
    "arc": "ARC-14",
    "written": {
-    "narration": "In plain words: what makes a boat a boat, or a house a house. Each phrase points the same way."
+    "narration": "Count the directions on screen, and this one picture holds about fifty dimensions."
    },
    "visual": {
     "layers": [
      {
-      "layer": "skel-cap-b094g",
-      "why": "skeleton caption card on black (placeholder)"
+      "layer": "skel-cap-b088.5",
+      "why": "skeleton caption card on black (placeholder); locked Unit 10 ness/token-space beat, picture is a later LAYER job (TX-U10-LOCK row 11762)"
      }
     ]
    },
    "skeleton": {
-    "job": "SKEL-B094g",
-    "context": "plans/context/B094g.md",
+    "job": "TX-U10-LOCK",
+    "context": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md",
     "plan_ready": "no",
     "maturity": "skeleton",
-    "next": "LAYER-B094g-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "next": "LAYER B088.5 picture"
    }
   },
   {
-   "id": "B094.8",
+   "id": "B088.6",
    "unit": "U07",
-   "start": 827.559233,
-   "end": 833.737004,
+   "start": 842.858273,
+   "end": 849.038315,
    "arc": "ARC-14",
    "written": {
-    "narration": "The roads join: things people make. Sort them by how new the idea is, and they lean toward inventions."
+    "narration": "Boat's direction passes through every one of them. In twelve thousand dimensions, it's still one straight direction."
    },
    "visual": {
     "layers": [
      {
-      "layer": "skel-cap-b094h",
-      "why": "skeleton caption card on black (placeholder)"
+      "layer": "skel-cap-b088.6",
+      "why": "skeleton caption card on black (placeholder); locked Unit 10 ness/token-space beat, picture is a later LAYER job (TX-U10-LOCK row 11762)"
      }
     ]
    },
    "skeleton": {
-    "job": "SKEL-B094h",
-    "context": "plans/context/B094h.md",
+    "job": "TX-U10-LOCK",
+    "context": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md",
     "plan_ready": "no",
     "maturity": "skeleton",
-    "next": "LAYER-B094h-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "next": "LAYER B088.6 picture"
    }
   },
   {
-   "id": "B094.9",
+   "id": "B088.7",
    "unit": "U07",
-   "start": 833.737004,
-   "end": 839.565608,
+   "start": 849.038315,
+   "end": 853.220273,
    "arc": "ARC-14",
    "written": {
-    "narration": "An invention is something new. One word carries it, new, and new plus ness is a real word."
+    "narration": "And inside a language model, this concept space is a token space."
    },
    "visual": {
     "layers": [
      {
-      "layer": "skel-cap-b094i",
-      "why": "skeleton caption card on black (placeholder)"
+      "layer": "skel-cap-b088.7",
+      "why": "skeleton caption card on black (placeholder); locked Unit 10 ness/token-space beat, picture is a later LAYER job (TX-U10-LOCK row 11762)"
      }
     ]
    },
    "skeleton": {
-    "job": "SKEL-B094i",
-    "context": "plans/context/B094i.md",
+    "job": "TX-U10-LOCK",
+    "context": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md",
     "plan_ready": "no",
     "maturity": "skeleton",
-    "next": "LAYER-B094i-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "next": "LAYER B088.7 picture"
    }
   },
   {
-   "id": "B094.10",
+   "id": "B094.1",
    "unit": "U07",
-   "start": 839.565608,
-   "end": 846.756462,
+   "start": 853.220273,
+   "end": 856.90394,
    "arc": "ARC-14",
    "written": {
-    "narration": "Small and quick join too. Every ness arrow points one far way: the quality of being. That's where boatness pointed all along."
+    "narration": "And if small pieces like ness can add up, so can whole words."
    },
    "visual": {
     "layers": [
      {
-      "layer": "skel-cap-b094j",
-      "why": "skeleton caption card on black (placeholder)"
+      "layer": "skel-cap-b094.1",
+      "why": "skeleton caption card on black (placeholder); locked Unit 10 ness/token-space beat, picture is a later LAYER job (TX-U10-LOCK row 11762)"
      }
     ]
    },
    "skeleton": {
-    "job": "SKEL-B094j",
-    "context": "plans/context/B094j.md",
+    "job": "TX-U10-LOCK",
+    "context": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md",
     "plan_ready": "no",
     "maturity": "skeleton",
-    "next": "LAYER-B094j-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "next": "LAYER B094.1 picture"
    }
   }
  ],
@@ -174,37 +171,15 @@
      720
     ],
     "time": [
-     749.616773,
-     785.927127
+     763.018482,
+     796.074607
     ],
-    "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
+    "why": "SKEL background: black over everything behind (TX-U10-LOCK row 11762: window re-pinned to the locked Unit 10 beats in this fragment; node local = global - 60.829333)."
    },
    {
-    "id": "b094e-void",
+    "id": "skel-cap-b088.3",
     "type": "image",
-    "asset": "computer-void",
-    "grade": [
-     1.002004,
-     0,
-     0,
-     0,
-     0.046593,
-     0,
-     0.995124,
-     0,
-     0,
-     0.043387,
-     0,
-     0,
-     0.983961,
-     0,
-     0.069664,
-     0,
-     0,
-     0,
-     1,
-     0
-    ],
+    "asset": "skel-cap-b088.3",
     "box": [
      0,
      0,
@@ -212,15 +187,15 @@
      720
     ],
     "time": [
-     749.616773,
-     756.306981
+     763.518482,
+     771.313065
     ],
-    "why": "LAYER-B094e-1 (row 3523): computer void under B094e, replacing skeleton black with the settled inside-computer space. Grade copied exactly from b094d-void. Root time [675.645931, 682.336139] = film [677.779264, 684.469472] - 2.133333 (starts at B094e beat start / skel-black-b094e-094j start, 0.25 s identical overlap with b094d-void tail to film 678.029264 covering the cross-fragment seam and closing the void-to-black exit step left by LAYER-B094d-1, to skel-cap-b094e card end; B094e beat film 677.779264-684.219472, card switches 0.25 s after beat start/end by skeleton design; first-in-fragment precedent b093-void/b088-void). Sources: plans/context/B094e.md:66 (void style for the B094e-j ride: boat road, token chips boat|ness, wagon boatness); plans/context/b091-095.style.md:6 void background row (near-black teal-black, inherits b076-080 void family, no tray/room until B106-B107) + :7 roads+wagons B094e-j wire/line on void + rule 1 at b091-095.style.md:18 (void + coloured line work throughout). Precedent rows 3517 (B094d), 3511 (B094c), 3505 (B094b). B094f (same fragment) has no void yet, so the exit at film 684.469472 is a void-to-black step until LAYER-B094f-1."
+    "why": "skeleton caption card B088.3 = locked Unit 10 words (TX-U10-LOCK row 11762)"
    },
    {
-    "id": "skel-cap-b094e",
+    "id": "skel-cap-b088.4",
     "type": "image",
-    "asset": "skel-cap-b094e",
+    "asset": "skel-cap-b088.4",
     "box": [
      0,
      0,
@@ -228,15 +203,15 @@
      720
     ],
     "time": [
-     749.866773,
-     756.306981
+     771.313065,
+     777.313023
     ],
-    "why": "SKEL-B094e: caption card = the approved words, on black, until picture layers land."
+    "why": "skeleton caption card B088.4 = locked Unit 10 words (TX-U10-LOCK row 11762)"
    },
    {
-    "id": "skel-cap-b094f",
+    "id": "skel-cap-b088.5",
     "type": "image",
-    "asset": "skel-cap-b094f",
+    "asset": "skel-cap-b088.5",
     "box": [
      0,
      0,
@@ -244,15 +219,15 @@
      720
     ],
     "time": [
-     756.306981,
-     761.25571
+     777.313023,
+     782.27894
     ],
-    "why": "SKEL-B094f: caption card = the approved words, on black, until picture layers land."
+    "why": "skeleton caption card B088.5 = locked Unit 10 words (TX-U10-LOCK row 11762)"
    },
    {
-    "id": "skel-cap-b094g",
+    "id": "skel-cap-b088.6",
     "type": "image",
-    "asset": "skel-cap-b094g",
+    "asset": "skel-cap-b088.6",
     "box": [
      0,
      0,
@@ -260,15 +235,15 @@
      720
     ],
     "time": [
-     761.25571,
-     766.979898
+     782.27894,
+     788.458982
     ],
-    "why": "SKEL-B094g: caption card = the approved words, on black, until picture layers land."
+    "why": "skeleton caption card B088.6 = locked Unit 10 words (TX-U10-LOCK row 11762)"
    },
    {
-    "id": "skel-cap-b094h",
+    "id": "skel-cap-b088.7",
     "type": "image",
-    "asset": "skel-cap-b094h",
+    "asset": "skel-cap-b088.7",
     "box": [
      0,
      0,
@@ -276,15 +251,15 @@
      720
     ],
     "time": [
-     766.979898,
-     773.157669
+     788.458982,
+     792.64094
     ],
-    "why": "SKEL-B094h: caption card = the approved words, on black, until picture layers land."
+    "why": "skeleton caption card B088.7 = locked Unit 10 words (TX-U10-LOCK row 11762)"
    },
    {
-    "id": "skel-cap-b094i",
+    "id": "skel-cap-b094.1",
     "type": "image",
-    "asset": "skel-cap-b094i",
+    "asset": "skel-cap-b094.1",
     "box": [
      0,
      0,
@@ -292,180 +267,164 @@
      720
     ],
     "time": [
-     773.157669,
-     778.986273
+     792.64094,
+     796.074607
     ],
-    "why": "SKEL-B094i: caption card = the approved words, on black, until picture layers land."
-   },
-   {
-    "id": "skel-cap-b094j",
-    "type": "image",
-    "asset": "skel-cap-b094j",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     778.986273,
-     786.177127
-    ],
-    "why": "SKEL-B094j: caption card = the approved words, on black, until picture layers land."
+    "why": "skeleton caption card B094.1 = locked Unit 10 words (TX-U10-LOCK row 11762)"
    }
   ]
  },
  "assets": {
-  "ravi-b094e": {
-   "src": "assets/audio/voice/placeholder-ravi/B094e_ravi.wav",
-   "sha256": "44822c3f425c09c2c3607f82c133fd7f929d26b6e9f80b4522234e06f194a0b7",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B094e exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+  "ravi-b088.3": {
+   "src": "assets/audio/voice/placeholder-ravi/B088.3_ravi.wav",
+   "sha256": "4ba3635b436ace8dd6f049e742e8658be295e5caea0d01f5c79cd66376573cd9",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B088.3: \"Besides the one origin every direction shares, we place phantom origins along the way, like the ones we used for boats and houses.\" 7.344583 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 111, not time-stretched, 33 syl pace 5.114 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
   },
-  "skel-cap-b094e": {
-   "src": "assets/skeleton/captions/B094e.png",
-   "sha256": "f7642e50f646f57ace3fc98376be17141968a472a5526182f26a9a3b92621684",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  "skel-cap-b088.3": {
+   "src": "assets/skeleton/captions/B088.3.png",
+   "sha256": "401eb4c644f28ca8e60ad033dcd014fee7acc4d6984968625fe4d08cee824fdc",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U10-LOCK row 11762 locked words"
   },
-  "ravi-b094f": {
-   "src": "assets/audio/voice/placeholder-ravi/B094f_ravi.wav",
-   "sha256": "6636c007bc19574060a2cc1bb043ee9ad081d1f5e081781bf30e0d0df072e460",
-   "note": "Ravi TTS placeholder re-take (SKEL-FIX-B094f-WORDS, words == final_script B094f exactly, comma-pause hint after ness, speed 130, not time-stretched, ASR hears Ness/House Ness). One-for-one swap when the Hadi clone take of this wording exists."
+  "ravi-b088.4": {
+   "src": "assets/audio/voice/placeholder-ravi/B088.4_ravi.wav",
+   "sha256": "0318b5bd2b28a1552002aa014a4755a4322febd1f3fad9483367946a613b48de",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B088.4: \"Each one spreads its family apart, so differences too small to see become easy to see.\" 5.549958 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 100, not time-stretched, 24 syl pace 4.984 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
   },
-  "skel-cap-b094f": {
-   "src": "assets/skeleton/captions/B094f.png",
-   "sha256": "ee665a62d74d1d68aaa9b3063491e9af3aff4f50e0ff00ae8b1aa936af26bc9a",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  "skel-cap-b088.4": {
+   "src": "assets/skeleton/captions/B088.4.png",
+   "sha256": "673abdb63d8f5b5eb3ae2c96145f07d4eff0b0116d0189225dad16a71b67d854",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U10-LOCK row 11762 locked words"
   },
-  "ravi-b094g": {
-   "src": "assets/audio/voice/placeholder-ravi/B094g_ravi.wav",
-   "sha256": "f06e47d4e98a6c4d58aff9c8fa941d2552d185ee4d025c1382693e5014a0e7f0",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B094g exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+  "ravi-b088.5": {
+   "src": "assets/audio/voice/placeholder-ravi/B088.5_ravi.wav",
+   "sha256": "125291af912943253367e2133359c2ff84ef4d34f5ff29f7cefd3a967f0c0dc7",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B088.5: \"Count the directions on screen, and this one picture holds about fifty dimensions.\" 4.515917 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 118, not time-stretched, 20 syl pace 5.116 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
   },
-  "skel-cap-b094g": {
-   "src": "assets/skeleton/captions/B094g.png",
-   "sha256": "e99baf7ec5012e64b1b54c51498a047bdb97ac62b4137b4a8980a78ffc19c1a2",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  "skel-cap-b088.5": {
+   "src": "assets/skeleton/captions/B088.5.png",
+   "sha256": "1a6799276248296669e182a11ec07576856ec2dc770e6d804aa799638343a13b",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U10-LOCK row 11762 locked words"
   },
-  "ravi-b094h": {
-   "src": "assets/audio/voice/placeholder-ravi/B094h_ravi.wav",
-   "sha256": "1d1c43481e7bffa0584762665602f367b0abd0e643aa302e0a3e93b364cbef2d",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B094h exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+  "ravi-b088.6": {
+   "src": "assets/audio/voice/placeholder-ravi/B088.6_ravi.wav",
+   "sha256": "8fd888e7cd2795284517eef0ecbc19d2aaf422c59c663714968504af95450838",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B088.6: \"Boat's direction passes through every one of them. In twelve thousand dimensions, it's still one straight direction.\" 5.730042 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 120, not time-stretched, 26 syl pace 5.208 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
   },
-  "skel-cap-b094h": {
-   "src": "assets/skeleton/captions/B094h.png",
-   "sha256": "8ed6b27f786d4408b769d5abb5dc57a439f0a2307faa762d1c656b8f29795c51",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  "skel-cap-b088.6": {
+   "src": "assets/skeleton/captions/B088.6.png",
+   "sha256": "4b12b987c1117aa895724f5496ddcfa8a347418c89dc6304f68cc83234d8abe4",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U10-LOCK row 11762 locked words"
   },
-  "ravi-b094i": {
-   "src": "assets/audio/voice/placeholder-ravi/B094i_ravi.wav",
-   "sha256": "0fa09355de8b6f076942c4469f1bd734cb8ec3c808ab27d4ad020667bdccff3a",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B094i exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+  "ravi-b088.7": {
+   "src": "assets/audio/voice/placeholder-ravi/B088.7_ravi.wav",
+   "sha256": "412d98b5d1cb8e10414ab2b428b1cbd72e32ccb844e788b33387e3ec93b79446",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B088.7: \"And inside a language model, this concept space is a token space.\" 3.731958 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 126, not time-stretched, 17 syl pace 5.291 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
   },
-  "skel-cap-b094i": {
-   "src": "assets/skeleton/captions/B094i.png",
-   "sha256": "0927beec099ec7a60e5fe88ad2c4eb4b10eaaa4f8aa8b19a311f70da883f9336",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  "skel-cap-b088.7": {
+   "src": "assets/skeleton/captions/B088.7.png",
+   "sha256": "59e6fa20bf44915cb7c5657305aa3df9950ddca4fa0e6d29e88c97563dea95a8",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U10-LOCK row 11762 locked words"
   },
-  "ravi-b094j": {
-   "src": "assets/audio/voice/placeholder-ravi/B094j_ravi.wav",
-   "sha256": "7ccc3e9b1d8aedae01390f44cde3b2c6dc9686127f516bd9c72c5e7b4045b30d",
-   "note": "Ravi TTS placeholder, NEW take SKEL-FIX-B094j-WORDS 2026-12-12 (tts speed 120, same words == final_script B094j exactly, never time-stretched, no clone; trimmed -50dB, loudnorm I=-20.6 TP=-1.5 -> -20.1 LUFS, 48kHz s24 mono, dur 6.81275; pace 30 syl / speech-only 5.30 syl/s at -35dB d=0.05, 5.21 at -40dB; ASR small.en hears \"ness\" and \"far way\" right, WER 0). One-for-one swap when the Hadi clone take of this wording exists."
+  "ravi-b094.1": {
+   "src": "assets/audio/voice/placeholder-ravi/B094.1_ravi.wav",
+   "sha256": "97d85854be51ecb0e3fc08bdb9f2fcecc020362bfecd9fd18d9e0afb24b44571",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B094.1: \"And if small pieces like ness can add up, so can whole words.\" 3.233667 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 131, not time-stretched, 14 syl pace 5.027 syl/s speech-only, ASR exact except 'ness' heard as 'nests' (alternate s124 same; ear check owed) (faster-whisper small.en). One-for-one swap when the final clone take exists."
   },
-  "skel-cap-b094j": {
-   "src": "assets/skeleton/captions/B094j.png",
-   "sha256": "8cb31907617331c2307c0d489f1e48021c58b99b3b2b43dab4db1c7af9f4b1ba",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  "skel-cap-b094.1": {
+   "src": "assets/skeleton/captions/B094.1.png",
+   "sha256": "ec5465e81351d6896a97055863e124ae52121ae8aa79d11ed7ed976d4d4c72a0",
+   "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U10-LOCK row 11762 locked words"
   }
  },
  "audio_runs": {
   "audio-skel-b094e-094j": [
    {
-    "id": "voice-b094e",
-    "asset": "ravi-b094e",
+    "id": "voice-b088.3",
+    "asset": "ravi-b088.3",
     "time": [
-     810.696108,
-     816.6289
+     824.347815,
+     831.692398
     ],
     "gain": 0.891,
-    "why": "B094e line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B088.3 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), tts speed 111, 33 syl pace 5.114 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
-     "ravi": "ravi-b094e",
+     "ravi": "ravi-b088.3",
      "previous": null
     }
    },
    {
-    "id": "voice-b094f",
-    "asset": "ravi-b094f",
+    "id": "voice-b088.4",
+    "asset": "ravi-b088.4",
     "time": [
-     817.136316,
-     821.614274
+     832.142398,
+     837.692356
     ],
     "gain": 0.891,
-    "why": "B094f line, Ravi placeholder re-take (SKEL-FIX-B094f-WORDS: ASR heard ness as nest; comma-pause pronunciation hint, same words, speed 130, pace 5.11 syl/s at -35 dB), back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B088.4 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), tts speed 100, 24 syl pace 4.984 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
-     "ravi": "ravi-b094f",
+     "ravi": "ravi-b088.4",
      "previous": null
     }
    },
    {
-    "id": "voice-b094g",
-    "asset": "ravi-b094g",
+    "id": "voice-b088.5",
+    "asset": "ravi-b088.5",
     "time": [
-     822.085045,
-     827.34192
+     838.142356,
+     842.658273
     ],
     "gain": 0.891,
-    "why": "B094g line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B088.5 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), tts speed 118, 20 syl pace 5.116 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
-     "ravi": "ravi-b094g",
+     "ravi": "ravi-b088.5",
      "previous": null
     }
    },
    {
-    "id": "voice-b094h",
-    "asset": "ravi-b094h",
+    "id": "voice-b088.6",
+    "asset": "ravi-b088.6",
     "time": [
-     827.809233,
-     833.488025
+     843.108273,
+     848.838315
     ],
     "gain": 0.891,
-    "why": "B094h line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B088.6 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), tts speed 120, 26 syl pace 5.208 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
-     "ravi": "ravi-b094h",
+     "ravi": "ravi-b088.6",
      "previous": null
     }
    },
    {
-    "id": "voice-b094i",
-    "asset": "ravi-b094i",
+    "id": "voice-b088.7",
+    "asset": "ravi-b088.7",
     "time": [
-     833.987004,
-     839.232629
+     849.288315,
+     853.020273
     ],
     "gain": 0.891,
-    "why": "B094i line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B088.7 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), tts speed 126, 17 syl pace 5.291 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
-     "ravi": "ravi-b094i",
+     "ravi": "ravi-b088.7",
      "previous": null
     }
    },
    {
-    "id": "voice-b094j",
-    "asset": "ravi-b094j",
+    "id": "voice-b094.1",
+    "asset": "ravi-b094.1",
     "time": [
-     839.815608,
-     846.628358
+     853.470273,
+     856.70394
     ],
     "gain": 0.891,
-    "why": "B094j line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B094.1 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), tts speed 131, 14 syl pace 5.027 syl/s speech-only (-35 dB d=0.05), ASR exact except 'ness' heard as 'nests' (alternate s124 same; ear check owed), never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
-     "ravi": "ravi-b094j",
+     "ravi": "ravi-b094.1",
      "previous": null
     }
    }
