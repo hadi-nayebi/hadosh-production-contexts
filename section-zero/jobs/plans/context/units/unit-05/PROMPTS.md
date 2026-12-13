@@ -124,3 +124,11 @@ Only P3 uses the generator, to clear the old rays off the grown photo; the 13 ra
 Why: Unit 4 v4 P18 (B048) now ends on the real camera move from ChatGPT's cut 300.8–305.8 s (camera leaves the tray, travels along the table to the small cream retro computer, one dot on its dark screen, pushes in, screen fills frame, then dark space). Unit 5 P1 must continue that move into the screen instead of the held flower. Staging still holds the flower at B048 → label NEW VISUAL (not yet in film).
 Canvas: unit-04/groundtruth/v4/cut_304.6.jpg (cut, closest push). Style reference: unit-04/panels_v4/p18.jpg (Unit 4's comic of the start of this move).
 Prompt (media_generate_image): "Redraw the first image (canvas) in the exact comic ink style of the second image (style reference). Continue the camera push-in: the camera is now much closer, the computer's dark screen fills most of the frame, only the cream bezel, the vent slits and the two round knobs visible around the edges, one small glowing dot in the middle of the dark screen, soft motion-blur zoom streaks at the frame edges. No text, no labels, no arrows, no extra objects. 16:9."
+
+## v4 visual rebuild (2026-12-13 ~04:00–05:00 EST, after Hadi rejected v3 at 03:47) — NO image-generator prompts
+All 23 rebuilt panels are true 3D renders, not generated images: Blender 4.2 Cycles (CPU, 24 samples + denoise, Fog Glow),
+script v4work/scene_u05_v4.py, data v4work/data_u05_v4.json (13 boat words: size/history read from the B033 photo's tip dots,
+speed assigned, film b052 palette), cameras + per-panel params v4work/shots_u05_v4.json. Labels/tags composited by
+v4work/overlay_u05_v4.py at projected 3D tip positions (overlay_spec_u05_v4.json). P2/P3 texture = the film's own B033
+asset J0065-snapshot-6322.webp (cream border added). Bend (P17): stem p(s)=O-a·L..O, then Hermite H(t)=h00 O + h10 k0R a + h01 (O+R d_i) + h11 k1R d_i,
+k0=0.35, k1=0.9 — curvature concentrated near the local origin. Kept unchanged from v3: P1 (hinge, generated earlier, prompt above), P10–P12 (film frames, Hadi ✓).
