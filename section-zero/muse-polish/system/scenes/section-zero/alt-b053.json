@@ -1,6 +1,7 @@
 {
  "_readme": [
-  "A/B variants for B053 (ALT-ADD-B053 row 5259, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage-enqueue 2026-12-11: fork/rejoin re-pinned from scene times 341.245/349.812 (plans/B051-055.md:71-72) to staging clock after SKEL chain through B054 (work/skelfix-b054/b051-055-new.json sha256 5b93cf93...: B053 start 340.747541, B054 start 347.42002, slot 6.672479 s; option b length 6.15 s = -0.522479 s only if B picked/sequenced, default A +0); option B beat unit set U05 from skeleton B053 (was omitted locally, the only schema gap vs landed alt-b040)."
+  "A/B variants for B053 (ALT-ADD-B053 row 5259, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage-enqueue 2026-12-11: fork/rejoin re-pinned from scene times 341.245/349.812 (plans/B051-055.md:71-72) to staging clock after SKEL chain through B054 (work/skelfix-b054/b051-055-new.json sha256 5b93cf93...: B053 start 340.747541, B054 start 347.42002, slot 6.672479 s; option b length 6.15 s = -0.522479 s only if B picked/sequenced, default A +0); option B beat unit set U05 from skeleton B053 (was omitted locally, the only schema gap vs landed alt-b040).",
+  "VAL-ALT-REPIN-B051-B064 (row 12765, 2026-12-13): fork/rejoin re-pinned to the combined clock after rows 12761/12762/12763 landed on staging (fork 351.244025 -> 351.446891, rejoin 357.916504 -> 358.238983; slot 6.672479 -> 6.792092s). Option content/lengths unchanged: option beats are 0-based relative and option-b length already differed from the slot, so the slot length change forces no content decision. alt-b060/alt-b062/alt-b064 already valid on this clock, untouched; cascade row 13272 absorbs 0.595522s in b061-065 later and owns re-pinning alt-b060/062/064 then."
  ],
  "assets": {
   "alt-b053-b-cap": {
@@ -18,7 +19,7 @@
   "alt-b053": {
    "decided": null,
    "default": "a",
-   "fork": 351.244025,
+   "fork": 351.446891,
    "fork_beat": "B053",
    "job": "ALT-ADD-B053",
    "options": [
@@ -117,7 +118,7 @@
      "why": "Exactly 1 phrase change, \"most of each arrow runs the same way\" -> \"their long shafts all run side by side\"; same meaning, geometry named as seen. Length 6.15 = 0.25 lead + 5.70 take + 0.2 tail, under the SKEL-B054 staging slot 6.672479 s (fork B053 340.747541, rejoin B054 347.42002), so picking B shifts nothing after the rejoin (-0.522479 s only if selected/sequenced). ALT-ADD runtime cost 0 s of the 20:00 cap until sequenced."
     }
    ],
-   "rejoin": 357.916504,
+   "rejoin": 358.238983,
    "rejoin_beat": "B054",
    "why": "B053 wording: A = current line (\"We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way.\"); B = \"We still have the same arrows. From the side, their tips spread out a little, but their long shafts all run side by side.\" — one phrase removes \"most of each arrow\" ambiguity + same/same repetition; tips-vs-shafts matches the side/orbit view of the 13 arrows continuing together (ARC-6) and hands off to B054 travel-together. Hadi picks in the video."
   }
