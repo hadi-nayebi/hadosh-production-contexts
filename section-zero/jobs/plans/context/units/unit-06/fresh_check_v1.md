@@ -1,0 +1,44 @@
+# Unit 6 storyboard: fresh independent check, v1
+Checker: fresh subagent (did not build the panels), 2026-12-13 ~01:45 EST.
+
+**Method.** I compared each `out/lettered/pNN.jpg` (1606×903, scaled to 1280×720) with `groundtruth/v1/nocap_p/pNN.jpg` side by side. I looked at each pair at normal brightness and at 3.5× brightness, then zoomed into suspect regions at 2–3× (scratch files in /tmp/u6c). I read the balloons against `desc_v1.json` `panels[].balloons`. For the NEW VISUAL panels I judged against the intended content in the task (B059.1 slot machine, B060 dials/axes, B063 step copy at the origin and its growth, B065 cluster of 13 around the average). All coordinates below are in the 1280×720 frame.
+
+**Balloon text.** All 21 panels match desc_v1.json word for word, punctuation included. P13 uses a linked split ("…both…" / "…make room…") of its one sentence, which is allowed. P14 has the 2 balloons listed in the desc. No panel has more than 2 balloons. No balloon is clipped by the panel edge.
+
+| Panel | Verdict | Issues |
+|---|---|---|
+| 01 | OFF (minor) | An invented dark smudge and a white hairline "sparkle" sit at the bottom (houseboat/cutter) arrow tip, ≈x550–600, y510–535. The FRAME tip is clean. Otherwise 13 arrows, colours and positions match. Balloon is clear of the fan. |
+| 02 | CONFIRMED | Fan, the speed/size/age axes, and the houseboat/cutter chips with their leaders all match. Balloon is clear. |
+| 03 | CONFIRMED | Wireframe houseboat (still hollow), wire, and salmon "home" all match. |
+| 04 | OFF | (a) An invented extra yellow-green arrowhead at ≈(652,522), below the fan near the start of the patrol wire. It is not in the FRAME. (b) Geometry drift: the fan is drawn ~5–8% larger, with tips pushed outward (e.g. the white up arrow tip at y≈210 vs 228 in the FRAME). The arrows are doubled with heavy hatching and drop shadows, and the bottom tip is a split "II" (≈560–575, 505–530). The wire cutter and lime "patrol" are correct. |
+| 05 | CONFIRMED | Matches. Balloon sits in the top-right empty area. |
+| 06 | OFF (minor) | The balloon's left scallops clip the right border of the 4th "?" chip (≈x905–912, y90–125). All four chips are otherwise present. Text OK. |
+| 07 | CONFIRMED | Matches. |
+| 08 | CONFIRMED-NEW | The slot strip has 3 blurred spinning windows and the lever, along the top. The axis words are gone, and the faint ghost arrows swinging toward the new pose are kept. Reads clearly. Minor: the houseboat/cutter leader lines have a small gap next to the bottom tip (≈x560–600, y515–525). |
+| 09 | OFF | The intent is right: the dials show price / carrying / time on board, the same words sit at the three axis ends, and purpose is NOT one axis. But the panel lost base content: (a) the "time on board" axis line (≈x410–530, y380–405); (b) the "carrying" axis line (≈x845–940, y382–390); (c) the houseboat/cutter leader segments at the tip (≈x560–600, y515–525). Also, the balloon's top-left scallop touches the long yellow arrowhead (≈x855–875, y412–425). |
+| 10 | OFF | (a) The Patrol, Sport and Transport leaders, and the houseboat/cutter leaders, are drawn as dark/black lines. In the FRAME they are coloured light lines, so in the comic they are almost invisible at normal brightness. (b) An invented ringed origin marker at (640,358); the FRAME has a soft glow with a tiny dot, and the comic's glow is weaker. (c) The yellow "Staying aboard" arrow is notched by the label's dark box (≈x835–850, y185–200). The four bundles, labels and chips are correct. Balloon is clear. |
+| 11 | MISSING | (a) The long pink Sport arrow running down-left to ≈(440,530) is replaced by a blurred pink smear. (b) The two long green stems continuing past the heads (to ≈(722,545) and (800,537)) are cut short and replaced by a teal smear (≈x700–720, y510–540). Also has P10's issues: dark leaders, origin ring, and the yellow arrow notched at the label (≈x835–870, y175–200). |
+| 12 | MISSING | Same as P11: the long pink arrow and the long green stems are lost to smears, the leaders are dark, there is an origin ring, and the yellow arrow is broken in a stair-step at the label box (≈x842–882, y150–175). The faint cruise-ship ghost is present. |
+| 13 | OFF | (a) A large invented opaque disc with a dark ring at the origin (≈x616–664, y328–376); the FRAME has only a soft glow. (b) Both yellow arrows are broken in a stair-step by the label box (≈x835–900, y150–175). (c) The long green stems are lost (teal smear ≈(705,525)). The ceramic cruise ship and houseboat, labels and leaders are fine. The two linked balloons are clear of the arrows. |
+| 14 | CONFIRMED | Purpose fan, boatness arrow, dashed step, labels and origin glow all match. The 2 balloons are left of the fan and clear. |
+| 15 | CONFIRMED | Matches (held frame). |
+| 16 | CONFIRMED-NEW | A dashed copy of the step sits at the common origin, parallel to and the same length as the step (dx≈130, dy≈−113 vs the step's ≈128, −111). Two fainter in-between copies sit along the slide path. Reads well. Look: an olive half-disc artefact at the origin (≈x535–550, y375–415). |
+| 17 | CONFIRMED-NEW | A solid cream arrow from the origin, in the same direction, ≈1.75× the step's length. The step itself stays dashed. Look: a ringed origin disc (≈(550,395)). Note: the "faint dashed copy marking where it started" in the desc is not in the base either, so this is not a comic fault. |
+| 18 | CONFIRMED | Matches (house arrow, labels, bundle, step). The balloon touches the "house" label tightly (≈2 px gap at x≈343) but does not cover it. |
+| 19 | OFF | The balloon's left scallops (≈x418–425, y195–250) overlap the right side of the house arrowhead (≈403–420, 213–240) and the end of the house leader line. |
+| 20 | CONFIRMED-NEW | A cluster of thin house arrows around one thick arrow, with the white tip dot and the "house" label. Reads as "the arrow resolves into a cluster". Look: the thick arrow is saturated yellow (the base is pale cream) and has a posterized dark-navy band around it (≈x590–680, y420–720). The base also has a stray leader stub right of the "house" label (≈x950–975, y235–255). |
+| 21 | CONFIRMED-NEW | The 13 thin arrows spread around the thick one, which sits in their middle. The average idea reads, and the label is correct. Minor: the same saturated yellow on the thick arrow as P20. |
+
+TOTAL: 12 CONFIRMED (incl. NEW confirmed: 7 built + 5 new) / 21
+
+**Look (systemic, not counted).** The comic restyle is light: ink outlines and hatching on the arrows over a mostly photographic void. Wherever arrows are thick (P04, P10–P13) the filter doubles them with drop shadows. The void haze is mildly posterized, as in Unit 5. Wireframe boats stay hollow, which is correct. Text labels are pixel-legible on every panel.
+
+**Fixes needed**
+1. P10–P13: keep the leader lines in their source colours (Patrol blue, Sport pink, Transport green, chip leaders white), not dark. Remove the ringed origin marker, and the big disc on P13; keep the soft glow. Stop the label boxes from cutting the yellow arrow(s): re-composite the arrows over the label box, or restore the box region from the frame.
+2. P11–P12 (and P13 green): bring back the long pink arrow and the long green stems. They are being turned into blurred smears, so restore those strokes from nocap_p (restore_boxes) and do not let the filter treat them as motion blur.
+3. P04: remove the invented arrowhead at ≈(652,522), and re-register the fan to the frame geometry (no scale-up). Tone down the doubled/hatched arrows.
+4. P09: restore the "time on board" and "carrying" axis lines and the chip leaders near the tip. Nudge the balloon down or right a few px so it clears the yellow arrowhead.
+5. P19: move the balloon right by ≥15 px (or shrink it) so it clears the house arrowhead and leader.
+6. P06: shift the balloon right by ~8 px to clear the 4th "?" chip.
+7. P01: remove the smudge and sparkle at the bottom arrow tip (≈x550–600, y510–535).
+8. Optional look: P16/P17 origin disc; P20/P21 saturated thick arrow and the navy band; P08/P09 leader gaps at the bottom tip.

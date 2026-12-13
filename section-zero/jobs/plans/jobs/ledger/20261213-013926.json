@@ -1,0 +1,193 @@
+[
+ {
+  "job_id": "UNIT7-LOCK",
+  "author": "ravi",
+  "files": [
+   "context/B057.md",
+   "context/B058.md",
+   "context/B059.md",
+   "context/B060.md",
+   "context/B061.md",
+   "context/B062.md",
+   "context/B063.md",
+   "context/B064.md",
+   "context/B065.md",
+   "context/B066.md",
+   "context/B067.md",
+   "context/B068.md",
+   "context/B071.md",
+   "context/B072.md",
+   "context/B073.md",
+   "context/B074.md",
+   "context/B075.1.md",
+   "context/B075.md",
+   "context/B077.md",
+   "context/B079.md",
+   "context/B081.md",
+   "context/B082.md",
+   "context/reports/UNIT7-LOCK.md",
+   "jobs/ctx/10628.md",
+   "jobs/ctx/10781.md"
+  ],
+  "lines_added": 193,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B057.md": [
+    101781,
+    102301
+   ],
+   "B058.md": [
+    103410,
+    103951
+   ],
+   "B059.md": [
+    125628,
+    126174
+   ],
+   "B060.md": [
+    103901,
+    104471
+   ],
+   "B061.md": [
+    133444,
+    134003
+   ],
+   "B062.md": [
+    94236,
+    94778
+   ],
+   "B063.md": [
+    108621,
+    109494
+   ],
+   "B064.md": [
+    112404,
+    112937
+   ],
+   "B065.md": [
+    136701,
+    137402
+   ],
+   "B066.md": [
+    103841,
+    104401
+   ],
+   "B067.md": [
+    136461,
+    137007
+   ],
+   "B068.md": [
+    103907,
+    104464
+   ],
+   "B071.md": [
+    115783,
+    116327
+   ],
+   "B072.md": [
+    145281,
+    145776
+   ],
+   "B073.md": [
+    146832,
+    147423
+   ],
+   "B074.md": [
+    143854,
+    144571
+   ],
+   "B075.1.md": [
+    78373,
+    78881
+   ],
+   "B075.md": [
+    113664,
+    114381
+   ],
+   "B077.md": [
+    142857,
+    143564
+   ],
+   "B079.md": [
+    122392,
+    122916
+   ],
+   "B081.md": [
+    127099,
+    127698
+   ],
+   "B082.md": [
+    109279,
+    109787
+   ],
+   "UNIT7-LOCK.md": [
+    0,
+    1419
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 7 locked (Hadi 01:00): unit map, PDF row 8554, staging row 10628, superseded rows, B068.1, Unit 6+7 anchors, citegate rebuild-once fix",
+  "enqueued_at": 1797143649.3182042
+ },
+ {
+  "job_id": "SYNC-MERGE-0139",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5464.md",
+   "jobs/ctx/5602.md",
+   "jobs/ctx/6085.md",
+   "jobs/ctx/6096.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0139",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-05/consolidation_v2.json",
+   "context/units/unit-05/fresh_check_v3.md",
+   "context/units/unit-06/desc_v1.json",
+   "context/units/unit-06/fresh_check_v1.md",
+   "context/units/unit-06/grade_v1_u06.py",
+   "context/units/unit-06/make_desc_v1.py",
+   "context/units/unit-07/PROMPTS.md",
+   "context/units/unit-07/comic_v1/media-generation-u07-s03-v1-1797143740.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-s04-v1-1797143740.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-s05-v1-1797143739.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-s07-v1-1797143744.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-s08-v1-1797143803.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-s09-v1-1797143804.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-s10-v1-1797143808.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-s11-v1-1797143810.json"
+  ],
+  "lines_added": 273,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "fresh_check_v3.md": [
+    0,
+    10401
+   ],
+   "fresh_check_v1.md": [
+    0,
+    8233
+   ],
+   "PROMPTS.md": [
+    2653,
+    9346
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 16 drifted text files"
+ }
+]

@@ -50,9 +50,21 @@ def gen(n, src):
     m = Image.fromarray(((e > 22) * 255).astype('uint8')).filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(4))
     m = (np.asarray(m, float) / 255)[..., None]
     o = o * m + soft(fr) * (1 - m)
+    if n in STRICT:   # fresh_check_v1: generator doubled/smeared thin arrows, darkened leaders, invented origin rings -> thin structure back from the frame
+        lum = np.asarray(fr.convert('L'), float); bg = np.asarray(fr.convert('L').filter(ImageFilter.GaussianBlur(7)), float)
+        sat = np.asarray(fr.convert('HSV'), float)[..., 1]
+        lm = ((lum - bg > 14) | ((sat > 70) & (lum > 45)))
+        lm = Image.fromarray((lm * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.5))
+        lm = (np.asarray(lm, float) / 255)[..., None]
+        o = o * (1 - lm) * 0.0 + o * (1 - lm) + np.asarray(fr, float) * lm
+        # away from frame structure: frame background, so nothing invented survives (rings, discs, sparkles)
+        far = Image.fromarray((((lum - bg) > 6) * 255).astype('uint8')).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(3))
+        far = (np.asarray(far, float) / 255)[..., None]
+        o = o * far + soft(fr) * (1 - far)
     o = restore(o, fr, n)
     Image.fromarray(o.astype('uint8')).save(os.path.join(OUT, f'p{n:02d}.jpg'), quality=93)
-    return f'p{n:02d} GEN src={os.path.basename(fs[-1])[:46]} align s={s:.2f} dx={dx} dy={dy} scale={sc} restored {len(RB.get(str(n), []))} boxes'
+    return f'p{n:02d} GEN' + (' STRICT' if n in STRICT else '') + f' src={os.path.basename(fs[-1])[:46]} align s={s:.2f} dx={dx} dy={dy} scale={sc} restored {len(RB.get(str(n), []))} boxes'
+STRICT = {1, 4, 9, 10, 11, 12, 13}   # fresh_check_v1.md OFF/MISSING panels (thin-structure restore)
 PLAN = json.load(open(os.path.join(H, 'panel_plan_v1.json')))   # panel -> 'code' | '<src id>'
 ONLY = {int(x) for x in sys.argv[1:]}; LOG = []
 for k, how in PLAN.items():
