@@ -71,7 +71,7 @@ for c in C['left']:
 tx = W // 2 + 20; d.text((tx, y + 30), 'Transcript — LOCKED (live v97 mixed s, +beat-local onset)', font=fnt(44, True), fill=INK); yy = y + 100
 for b, v in D['beats'].items():
     txt = v['text'] + {'B015': '  [Ravi take live; Hadi clone owed]', 'B019': '  ["by one property": Ravi take live; Hadi clone owed]'}.get(b, '')
-    s = f"{v['t0']:6.1f} (+{v['onset_local']:.2f})  {b}  {txt}"
+    s = f"{v['t0']:6.1f} ({v['onset_local']:+.2f})  {b}  {txt}"
     for i, l in enumerate(textwrap.wrap(s, 82)): d.text((tx + (0 if i == 0 else 40), yy), l, font=fnt(29), fill=(40, 40, 40)); yy += 36
     yy += 6
 pages.append(pg)
@@ -105,11 +105,12 @@ def draw_timeline(d, ty):
         d.line([X(t), ty + 95, X(t), ty + 470], fill=(200, 40, 40), width=6)
 import collage_u02
 collage_u02.place_any = place_any; collage_u02.PW = pw
-collage_u02.PAGES = [('B009-B011 · one number per word', [1, 2, 3, 4, 5], 3),
-                     ('B012-B014 · what numbers alone say', [6, 8, 9, 10, 11], 8),
-                     ('B015-B016 · twice belongs to the numbers', [12, 13, 14, 15, 16], 14),
+collage_u02.PAGES = [   # big panel placed so reading order stays P-order (big left = first panel, big right = third)
+                     ('B009-B011 · one number per word', [1, 2, 3, 4, 5], 3),
+                     ('B012-B014 · what numbers alone say', [6, 8, 9, 10, 11], 9),
+                     ('B015-B016 · twice belongs to the numbers', [12, 13, 14, 15, 16], 12),
                      ('B017-B018 · the era question, size moves', [17, 18, 19, 20, 21], 19),
-                     ('B019-B021 · one aspect of meaning', [22, 23, 24, 25, 26], 23)]
+                     ('B019-B021 · one aspect of meaning', [22, 23, 24, 25, 26], 22)]
 _tag, _short = collage_u02.C1.tag, collage_u02.short_tag
 _n = lambda n: '6–7' if n == 6 else n
 collage_u02.C1.tag = lambda im, n, *a, **k: _tag(im, _n(n), *a, **k)
@@ -119,7 +120,7 @@ pg, d = newp(); header(d, 'timeline'); draw_timeline(d, 160)
 ty = 820; d.text((mar, ty), 'Panels on the timeline (live v97 mixed clock; blue boxes above = Ravi-voice lines B015/B019, Hadi clone owed)', font=fnt(44, True), fill=INK); ty += 90
 for k, p in enumerate(P):
     cx = mar + (k // 13) * ((W - 2 * mar) // 2); cy = ty + (k % 13) * 104
-    d.text((cx, cy), f"{lab(p):<6} {p['beat']}  spoken {p['t0']:6.2f}–{p['t1']:6.2f} s (beat +{p['t0_local']:.2f})  frame {p['frame_t']:5.1f} s", font=fnt(36, True), fill=INK)
+    d.text((cx, cy), f"{lab(p):<6} {p['beat']}  spoken {p['t0']:6.2f}–{p['t1']:6.2f} s (beat {p['t0_local']:+.2f})  frame {p['frame_t']:5.1f} s", font=fnt(36, True), fill=INK)
     t = ' '.join(p['balloon_text']); t = t if len(t) < 78 else t[:75] + '…'
     d.text((cx + 40, cy + 46), '“' + t + '”', font=fnt(32), fill=(70, 70, 70))
 pages.append(pg)
@@ -133,7 +134,7 @@ def textpage(title, items, hw=100, bw=112):
         y += 30
     pages.append(pg)
 textpage('Written description: what is said, and what moves while it is said',
-         [(f"{lab(p)} · {p['beat']} · spoken {p['t0']:.2f}–{p['t1']:.2f} s, beat-local +{p['t0_local']:.2f}–{p['t1_local']:.2f} s ({p['clock']}) · frame {p['frame_t']:.1f} s (beat +{p['frame_local']:.2f})   “{' '.join(p['balloon_text'])}”",
+         [(f"{lab(p)} · {p['beat']} · spoken {p['t0']:.2f}–{p['t1']:.2f} s, beat-local {p['t0_local']:+.2f}–{p['t1_local']:+.2f} s ({p['clock']}) · frame {p['frame_t']:.1f} s (beat {p['frame_local']:+.2f})   “{' '.join(p['balloon_text'])}”",
            ("AUDIO ≠ LOCKED (film item): " + '; '.join(f"locked '{x}', ASR hears '{y}'" for x, y in p['asr_diff']) + '. ' if p['asr_diff'] else '') + 'On screen / moving (our video): ' + p['moves']) for p in P])
 sw = open(os.path.join(H, 'STRENGTHS_WEAKNESSES.md')).read().split('\n')
 items, sec = [], ''
@@ -149,7 +150,7 @@ app = [("1. Boundary", "Agreed by Hadi 18:59 EST: opens after the Unit 1 hinge \
  ("4. Sources", "Frames: our player (capture2.py, scene work/alt-wt root + fragments b006-010/b011-015/b016-020/b021-025), rendered 2026-12-12 19:10–19:17 EST, groundtruth/v1/INDEX.csv; each frame keeps its beat-local offset (frame time minus its beat start in that player) and is shown at live beat start + that offset. Speech: groundtruth/ASR_WORDS_LIVE.json (asr_live_u02.py, faster-whisper small.en word timestamps) on the exact file each live v97 clip plays in mixed mode (work/u234-99/liveclock.json); screen = clip t0 + word time − sourceStart; unchanged files reuse groundtruth/ASR_WORDS.json word times, B015/B019 transcribed fresh. Comic: Unit 1 recipe, prompts in PROMPTS.md, frame as only input; v2 grade_v2.py, v3 felt_v3.py (unchanged since Hadi's stamp). v4: v3 P6 and P7 were pixel-identical frames, so they are one panel (P6–P7) with both B012 balloons and the P7 image is not shown. Cross-check: Noema, NOEMA_XCHECK_U02.md (r-331 answer, 2026-12-13): balloons 26/26 equal the locked text, descriptions 26/26 match the pictures, 2 citation slips fixed in v4 (weakness 5 → P24–P26, Appendix 1 → P26). Earlier Noema credit: " + D['merge_credit']),
  ("5. Score", '; '.join(f"{mark(i['done'])} {i['label']} {i['weight'] * i['done']:.1f}/{i['weight']} ({i['evidence']})" for i in C['items']) + f". Raw {raw_score:.1f}%; visual_gate {'PASS' if GATE_OK else 'FAIL → capped 79'}; total {score:.1f}%."),
  ("6. Film items (not PDF blockers; the film must come to this PDF)", ' '.join(f"({k + 1}) {t}" for k, t in enumerate(C['film_items']))),
- ("7. One clock", "All seconds = " + C['clock'] + ". Beat-local = seconds after the beat's start in the live JSON (beats[].start), so every line stays valid after the beat-local re-compartment. Live beat starts: " + ', '.join(f"{b} {v['beat_start']:.2f} (voice +{v['onset_local']:.2f})" for b, v in D['beats'].items()) + ". Ravi-mode voice times are not used as the screen clock."),
+ ("7. One clock", "All seconds = " + C['clock'] + ". Beat-local = seconds after the beat's start in the live JSON (beats[].start), so every line stays valid after the beat-local re-compartment. Live beat starts: " + ', '.join(f"{b} {v['beat_start']:.2f} (voice {v['onset_local']:+.2f})" for b, v in D['beats'].items()) + ". Ravi-mode voice times are not used as the screen clock."),
  ("8. visual_gate", ('PASS' if GATE_OK else 'FAIL') + ': ' + '; '.join(f"P{n} {v} std {st['std']} edge {st['edge']}" + (' FAIL ' + ', '.join(w) if w else '') for n, v, st, w in GATE['rows']))]
 textpage('Appendix: boundary, transcript, variants, sources, score, film items, clock, gate', app)
 pages[0].save(out, save_all=True, append_images=pages[1:], resolution=300)

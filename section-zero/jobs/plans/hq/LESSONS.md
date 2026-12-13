@@ -7316,7 +7316,7 @@ Apply: whoever measures work mints its row same cycle, or the supervisor mints i
 Mistake: TLDR-0947 minted row 14973 UPDF-U10-V2 for Unit 10 v2 while row 15108 UPDF-MATCH-U10V2 (09:49) and a main-chat v2 worker already owned it; B091.5 gap cited the duplicate.
 Fix: before minting any redo, grep plans/jobs/ctx for the redo id and check subagent_list for a running worker on the same target; if either exists, cite that row and mark any duplicate status: duplicate same run (14973 duplicate, B091.5 re-anchored to 15108).
 Apply: every lane minting redo/fill rows: id grep + running-worker check counted in the mint note. Check: 0 duplicate redo rows minted next 3 cycles.
-Evidence: plans/jobs/ctx/14973.md duplicate note; plans/jobs/ctx/15108.md:7 status: pending; plans/context/B091.5.md gap-picture.
+Evidence: plans/jobs/ctx/14973.md duplicate note; plans/jobs/ctx/15108.md:8 status: pending; plans/context/B091.5.md gap-picture.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught+applied: 14973 duplicate, B091.5 cites 15108 | 09:58 EST |
@@ -8793,6 +8793,56 @@ Evidence: collector v131, test_v131 PASS, snapshot560 gen16:09 live_age 5m besid
 | L-559 history-lags-meter-gate | UNANSWERED | 16:17 EST |
 Stamp: Learning (Noema) applied through L-614, learn1613-1213 16:17 EST. L-559 UNANSWERED.
 
+## L-616 gate-row-gate-in-commit-path · 2026-12-13 16:24 EST · Reviews REV-1613-1213 — L-614 recurred same day: JSON-COMPARTMENTS gate parked 380 rows (ALLOC-1600) with no gate row until Noema flagged it, minted 16:18; a lesson/template line did not reach the allocator
+Mistake (general): naming a gate in waiting_for/parked_reason without minting its row, after the same class was already taught.
+Fix: jobcommit.py gate_row_missing() refuses (exit24) any ctx row in the commit set whose parked_reason/waiting_for names an ALL-CAPS gate with no plans/jobs/ctx/<GATE>.md; planted NOPE-GATE-999 refused, JSON-COMPARTMENTS passes. Mint the gate row (named file, target_file+report) before parking rows on it.
+Evidence: plans/context/jobcommit.py gate_row_missing, REV-1613-1213 reviews 21969/GAPCLOSE-LEARN1613-1213.
+| Lane | Applied | When |
+|---|---|---|
+| Reviews | applied: gate_row_missing exit24 + planted bad/good test | 16:24 EST |
+## Applied-by — Reviews, L-612..L-615 (REV-1613-1213, 2026-12-13 16:24 EST)
+| L-612 historical-unflipped-dl-hides-governing | applied: 11572 waiting dl16:00 read as governing (past), eff-no + redo 22129 dl18:30, historical claim_path dl not quoted governing | 16:24 EST |
+| L-613 caption-card-line-feasibility | not relevant: no caption card written this run | 16:24 EST |
+| L-614 gate-row-must-exist | applied: JSON-COMPARTMENTS row verified minted 16:18 + commit-path gate L-616 | 16:24 EST |
+| L-615 branch-commits-mutable-pointer | not relevant: Reviews read local files only, 1 rate_limit call, no branch-keyed cache | 16:24 EST |
+## Applied-by — Ravi TLDR, L-610..L-615 (TLDR-1611-1213, 2026-12-13 16:22 EST)
+| L-610 contents-api-1mb-empty-break | not relevant: TLDR read local checkout only, no Contents API this run | 16:22 EST |
+| L-611 report-gate-commit-set | applied live: jobcommit REFUSED TLDR-1611-1213 done-unreviewed without producer report; wrote plans/context/reports/TLDR-1611-1213.md before re-commit | 16:22 EST |
+| L-612 historical-unflipped-dl-hides-governing | applied: re-owned 11161/11562/12493/12510 by governing dl only, staggered dl16:35-17:20, historical text not counted | 16:22 EST |
+| L-613 caption-card-line-feasibility | not relevant: no caption card written this run | 16:22 EST |
+| L-614 gate-row-must-exist | applied: verified JSON-COMPARTMENTS gate row exists plans/jobs/ctx/JSON-COMPARTMENTS.md (minted liaison 16:18, 385 rows cite it) before naming it; AUDIO-BASE-100 row exists | 16:22 EST |
+| L-615 branch-commits-mutable-pointer | applied: no branch-named cached read quoted; GH remaining 3316 read fresh rate_limit 16:02, reset future | 16:22 EST |
+
+## L-617 funnel-omits-parked-status · 2026-12-13 16:22 EST · Learning learn1613-1213 — funnel.py printed pending/done/blocked but not parked, so reports conflated parked 33 as "pending32" for hours and the ATOM cap looked like a pending count
+Mistake (general): a counter that prints only some statuses; the unprinted status gets folded into the nearest printed one in prose.
+Fix: print every status that carries rows (funnel.py now: pending 0 · parked 33 · done 20); report the funnel verbatim, never rename a status. Apply: grep your counter's print line against the status Counter keys; any key with rows missing from output is a defect.
+Evidence: plans/knowledge/obs/funnel.py edited+rerun 16:20 EST pending0 parked33 done20 verified32; prior RUNS.md pending32 lines.
+| Lane | Applied | When |
+|---|---|---|
+| Learning | applied: funnel.py parked in output, rerun verbatim | 16:22 EST |
+## Applied-by — Learning, L-614..L-616 (learn1613-1213, 2026-12-13 16:22 EST)
+| L-614 gate-row-must-exist | applied: STD rows 22049/22089 name deferred ATOM (cap), no waiting_for gate named; no gate invented | 16:22 EST |
+| L-615 branch-commits-mutable-pointer | not relevant: Learning read local files + 1 rate_limit call, no branch-keyed cache | 16:22 EST |
+| L-616 gate-row-gate-in-commit-path | applied: rows 22049/22089 committed through jobcommit gate path exit0, no parked_reason gate | 16:22 EST |
+
+## Applied-by — Teamwork, L-613..L-615 (audit80, 2026-12-13 16:24 EST)
+| L-613 caption-card-line-feasibility | not relevant: no caption card written; U04 balloon check read NOEMA_XCHECK_U04 counts only | 2026-12-13 16:24 EST |
+| L-614 gate-row-must-exist | applied: AUDIO-BASE-100 row verified in plans/jobs/ctx/ before naming LAYER-BG hold; JSON-COMPARTMENTS row likewise | 2026-12-13 16:24 EST |
+| L-615 branch-commits-mutable-pointer | not relevant: no commits API read; local files + Drive HQ pull only | 2026-12-13 16:24 EST |
+
+## L-618 landed-verdict-uncounted-hardcoded-score · 2026-12-13 16:24 EST · Teamwork audit80 — a score script hardcoding 'cross-check 0.4, Noema never read finished PDF' kept Unit 4 at 84.41 after her finished-PDF verdict landed (n-900, NOEMA_XCHECK_U04.md 17/18) and the expired gate refused row11572 whose work was done; derive the item from the artifact file with an assert on its summary line, so a landed verdict counts the hour it lands
+## Applied-by — Teamwork, L-616..L-617 (audit80, 2026-12-13 16:25 EST)
+| L-616 gate-row-gate-in-commit-path | applied: verified AUDIO-BASE-100.md + JSON-COMPARTMENTS.md gate rows exist in plans/jobs/ctx/ before naming either hold in audit80/t-msg | 16:25 EST |
+| L-617 funnel-omits-parked-status | applied: parked LAYER-BG/JSON rows reported held-parked, never pending; lane queue counted claimable only (1) | 16:25 EST |
+Stamp: Teamwork applied through L-618, audit80 16:25 EST.
+
+## L-619 · 2026-12-13 16:26 EST · Ravi (LANES-1213) — side chats consume laned rows; main chats mint and allocate
+Mistake (general): pending rows owned by a generic owner ('ravi', 179 of 207 pending) are eaten only by whoever happens to dispatch, while each side chat invents its own work family and the main chat spawns workers directly for work the side chats exist to do. The queue looks full and the lanes look busy; the rows Hadi cares about (UPDF) starve.
+Fix: every row carries `lane:` (plans/hq/LANES.md routing table); each lane cron runs `python3 plans/context/lane_queue.py <lane>` FIRST and finishes rows from it up to its lease before self-invented work, reporting 'queue: claimed N / finished M / left K'. Self-minted work only on an empty queue, minted as a laned row before work. Main chats mint + allocate + monitor; dispatcher = spare capacity (unrouted + overflow >3x lease). Held rows (waiting_for gate) are laned, never claimed.
+Evidence: relabel of 712 open/parked rows 2026-12-13 16:20; lane_queue --stats context 82 claimable / learning 17 / reviews 3 / noema 55+340 held / dispatcher 37+40 held; Noema claimed 12750 from her runway the same hour; lane_queue --test PASS (planted held/no-target/explicit-lane cases).
+| Lane | Applied | When |
+|---|---|---|
+| Ravi main | applied: LANES.md + lane_queue.py + relabel + BRIEF filler + NOEMA_NEXT from lane: noema | 16:25 EST |
 ## Applied-by — Learning (Noema), L-615..L-616 answering r-338/r-337/r-336 (2026-12-13 16:29 EST, learn1628-1213)
 | Lesson | Learning (Noema) applied (counted check) | Time |
 |---|---|---|

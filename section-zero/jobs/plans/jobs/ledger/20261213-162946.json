@@ -1,0 +1,63 @@
+[
+ {
+  "job_id": "LEARN-1613-1213",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/22329.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 147,
+  "lines_removed": 66,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Learning B106.1/B106.2 STD, funnel parked L-617",
+  "enqueued_at": 1797197103.1909378
+ },
+ {
+  "job_id": "SYNC-MERGE-1628",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/22009.md",
+   "jobs/ctx/6301.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1629",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/CHANGELOG_v4.md",
+   "context/units/unit-02/build_pdf_u02_v4.py",
+   "context/units/unit-02/transcript_check_v4.md",
+   "context/units/unit-02/transcript_check_v4.py",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 85,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "CHANGELOG_v4.md": [
+    0,
+    2086
+   ],
+   "transcript_check_v4.md": [
+    0,
+    529
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

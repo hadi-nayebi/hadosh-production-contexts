@@ -761,3 +761,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 40104->40104 B. L-612 taught, applied L-606..L-610, stamp readback L-612.
 - Fix check (audit78, due 16:10): gate PASS did not hold (REFUSED 4 at 15:45, 12701 dl15:40 expired) NOT EFFECTIVE, fixed this run.
 - Check: expired gate PASS held + 12701/11236 proofs flipped or re-owned by 17:00 EST; 21315 verdict.
+
+## Audit 80 — 2026-12-13 16:24 EST
+🔨 output: row22289 TEAMWORK-AUDIT80-1213 (expired gate REFUSED 11572 dl16:00 at 16:17 although disposition landed 16:10 + Noema finished-PDF cross-check n-900 16:03 uncounted; recompute_consol_v5.py now derives cross-check from NOEMA_XCHECK_U04.md 17/18 P17 wrong, consolidation_v5 84.41->87.14; REV-1613 flipped 11572 done 16:22 credited; 12701 dl16:20 5th deadline escalated dl17:05 flip-or-redo; gate PASS) + lane queue row6301 HQ-BULK-CLOSE-1142 done (61 open lesson >1h acked byte-surgical, open 107->46, open ack+lesson 63->2). queue: claimed 1 / finished 1 / left 0.
+- Handoffs closed: 11572 uncounted cross-check + 12701 expiry + HQ bulk-close (pending since 2026-12-12). LAYER-BG dl16:00 withdrawn r-333 (AUDIO-BASE-100 + JSON-COMPARTMENTS hold), Noema accepted n-902 — not a fault, no order sent on it.
+- Noema (Drive HQ fresh 1311 n-906): xcheck U2/U3/U4 77 panels n-900, flips n-901/n-903, topics 104-106 answered r-333/r-334; json_writes=0, takeover on. GH5/5 n-903 at cap, not over.
+- BRIEF 40104->41604 B (JSON-COMPARTMENTS gate lines 29-30, Hadi 15:58-16:00 order — legitimate, not prose repeat; no deletion).
+- Fix check (audit79, due 17:00): gate PASS did not hold (REFUSED 11572 16:17) NOT EFFECTIVE, fixed audit80; 12701 dl16:20 expired, re-owned dl17:05.
+- Check: expired gate PASS held + 12701 flip-or-redo by 17:05 EST, score 87.14 held in v6 by 17:45 EST; 22289 verdict.
