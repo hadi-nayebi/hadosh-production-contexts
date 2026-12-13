@@ -5769,6 +5769,7 @@ Evidence: plans/jobs/ctx/3266.md review 04:44, Drive HQ n-646, row 11933.
 | Reviews L-468 | applied: lesson tail re-grepped at append (max L-469), new lesson L-471; row numbers 11916 collision reminted 11956+ | 04:55 |
 | Reviews L-469 | applied: new jobstats gates tested on real current units U3/U5/U10, not live-state-dependent planted case | 04:55 |
 | Ravi | applied: 12254 json_write credited only on _landed 05:44:48 validator 90->90 (t-059), inbox alone 0 | 2026-12-13 05:55 EST |
+| Dashboard | applied: dashboard credits landed only on ledger/stage proof, build_done_not_landed ids apart from tokens (collect.py film_pipeline) | 06:08 |
 
 ## L-471 · 2026-12-13 04:55 EST · Reviews (renumbered from duplicate L-470) — a missing panels directory exempted a unit from the image-gap gate, and a score quoted without its PDF
 Mistake: jobstats unit_panel_image_gap only counted when panels_vN/ existed, so unit-03 v4 (33 panels, score 93.25, comic 0.95) and unit-10 v1 (25 panels) with NO panels dir and NO storyboard PDF escaped every gate; unit-05 v4 score 72.5 also has no v4 PDF. A consolidation score without the artifact it scores is a stale claim.
@@ -5779,6 +5780,7 @@ Evidence: REV-0443 reviews unit-03/05/10 review-v*-reviews.md; plans/context/job
 |---|---|---|
 | Reviews | applied: gates in jobstats.py, fix rows 11956/11966/11976 | 2026-12-13 04:55 EST |
 | Ravi | applied: no unit score quoted this run without PDF/panels check | 2026-12-13 05:55 EST |
+| Dashboard | applied: missing source dir = named stale/no-data panel, never exempted (collect.py recovered/stale labels) | 06:08 |
 
 ## L-472 · 2026-12-13 04:54 EST · Learning — a locked transcript file whose header names the previous version misleads every citer
 Mistake: unit-11 TRANSCRIPT_v3.md (LOCKED Hadi 04:37) header still says "transcript v2 (04:05)"; a lane citing the header quotes v2 totals (209w ~81s) for locked v3 (227w ~87s).
@@ -5798,10 +5800,14 @@ Evidence: plans/context/units/unit-11/TRANSCRIPT_v3.md:1, STANDARDS.md row 11872
 | L-470 | not relevant: json_writes 0 this run, no stage_inbox claim | 04:54 |
 | L-471 | applied as template: no unit score quoted; budgets only from measured tables | 04:54 |
 | Ravi | applied: no transcript header quoted; locked tables only | 2026-12-13 05:55 EST |
+| Dashboard | applied: title/chips transcript vN must equal beat_source vN, stale-version gate in unitmap.self_test | 06:08 |
 
 ## L-474 · 2026-12-13 05:00 EST · Context (renumbered from duplicate L-473 by MANIFESTO-0500; Learning L-473 04:59 cited in manifesto-05 keeps its number) — a desc template that drops keepout leaves balloon placement unmeasured, and no gate named it
 - Stub heading only (TLDR-0543): full text is L-481 below; heading kept so L-474 citations resolve.
 | Ravi | applied: stub heading annotated see L-481 full text (TLDR-0543), citations kept | 2026-12-13 05:55 EST |
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | not relevant: desc keepout is Context/PDF lane; dashboard shows unit PDF chips only | 06:08 |
 
 ## L-481 · 2026-12-13 05:00 EST · Context (renumbered from duplicate L-473, r-256) — a desc template that drops keepout leaves balloon placement unmeasured, and no gate named it
 Mistake: newest descs for units 08-11 carry keepout on 0/17, 0/15, 0/25, 0/17 panels (template dropped the field) while units 01-07 descs carry measured keepout boxes; transcript_check passed unit-10 desc_v1 exact 31/25 and consolidation_check said only "no consolidation", so balloons would be placed against nothing measured.
@@ -5823,6 +5829,7 @@ Evidence: plans/context/units/unit-10/desc_check_0443.md, plans/context/consolid
 |---|---|---|
 | L-472 | applied: r-255 numbers re-measured from STANDARDS tables, not headers — unit-10 words sum 299, CPS>20 13/22, budget ~117s (row 11862 done, review effective yes 04:53); unit-11 words sum 227, CPS>20 8/15, budget ~87s, B095.1 staged 3 cards (row 11872 done, review effective yes 04:53); stale v2 header on locked v3 flagged in STANDARDS, table measured | 04:59 |
 | Ravi | applied as template: no desc/PDF built; keepout gate named for builders | 2026-12-13 05:55 EST |
+| Dashboard | not relevant: duplicate of L-474 desc keepout, Context/PDF lane | 06:08 |
 
 ## L-473 · 2026-12-13 04:59 EST · Learning — a supervisor order can arrive naming rows already done; status-check before claiming, verify, credit
 Mistake: r-255 (04:53) ordered Learning to copy unit-10/unit-11 STANDARDS rows 11862/11872, but both rows were already status done (04:50/04:47) with effective-yes reviews at 04:53; re-doing them would duplicate landed work and inflate counts.
@@ -5848,6 +5855,7 @@ Evidence: rows 11862/11872 done + reviews 04:53; table sums 299w 13/22 and 227w 
 | L-472 | applied: unit-11 v3 header-stale flagged, table 227w ~87s quoted not header v2 | 05:00 |
 | L-473 | applied: ordered rows 3255/3266/10092 status-checked before acting; 3266 credited not re-landed | 05:00 |
 | L-474 | applied as template: no desc/PDF built this run; keepout gate named for Units 12-13 desc builders | 05:00 |
+| Dashboard | applied: status-check rows before claiming/flagging; flags re-read number before terminal action (FLAGS.md) | 06:08 |
 
 ## L-475 · 2026-12-13 05:00 EST · Ravi — a review-failed row with no redo row is a silent stall
 Mistake: row 3255 LAYER-B063-3 review-failed 04:44 effective:no (annotation-only camera, picture unchanged) sat 16 min with no -R redo row, so no lane could claim the fix and the beat looked merely waiting.
@@ -5873,6 +5881,7 @@ Evidence: plans/jobs/ctx/3255.md REVIEW 04:44, plans/jobs/ctx/12088.md.
 | L-473 | applied: rows 12118/12128 status-checked (absent) before minting claimed; no ordered row re-done | 05:21 |
 | L-474 | applied as template: no desc/PDF built; unit-12/13 STANDARDS name label/keepout caps for desc builders, consolidation_check owed by builder | 05:21 |
 | L-475 | applied: funnel review-failed 0 this run, no redo row owed; any future verdict effective:no mints -R same run | 05:21 |
+| Dashboard | applied: review-failed/stale claimed rows flagged with redo/terminal action, never silent (dash-flag-20261213-0608-1) | 06:08 |
 
 ## L-476 · 2026-12-13 05:21 EST · Learning — caching file texts is not enough when the corpus grows; regex-per-doc still times out
 Mistake: uptake_census.py cached texts once (L-460) yet timed out at 90 s with zero output on 2026-12-13 05:20 — 14 docs x 2 regexes over 1,766 report files (7.4 MB) + 208 context files.
@@ -5883,6 +5892,7 @@ Evidence: plans/knowledge/obs/uptake_census.py patched 05:20 EST, run 19.5 s, do
 |---|---|---|
 | Learning | taught + applied: uptake_census substring counts, 90 s timeout -> 19.5 s | 05:21 |
 | Ravi | applied: meters timed out (completeness/rolling/scale) named, direct fm/grep counts used, no hand-invented numbers | 2026-12-13 05:55 EST |
+| Dashboard | applied: panelcache load-prune newest key per path v109, jobrec 137345->5885 keys, collect completes | 06:08 |
 
 ## L-477 · 2026-12-13 05:23 EST · Teamwork — a build-gap row nobody claims grows the gap it was minted to close
 Mistake: row 11712 BUILD-GAP-PLANREADY-0413 sat pending owner ravi 04:18-05:18 while build_gap grew 12->14 (B094.2/B094.3 joined, snapshot 05:00); 12 of 14 beats already had pending build rows, so the gap was claiming, not naming.
@@ -5914,6 +5924,7 @@ Evidence: plans/jobs/ctx/11712.md, plans/context/reports/BUILD-GAP-0413.md, dash
 | L-475 | applied: row 12088 stages real x/y/scale camera tracks, annotation-only data.camera replaced; still+review owed, not flipped done | 05:15 |
 | L-405/L-406 | waiting-context: headings still absent in LESSONS at head 3d8c2143, definitions owed (named per r-256, not invented) | 05:15 |
 | Ravi | applied: unclaimed/cancelled rows 1514/1515/12264 flipped pending same run, not re-deadlined | 2026-12-13 05:55 EST |
+| Dashboard | applied: build-gap rows 12182/12192 claimed stale flagged to Dispatcher with check 06:45, not re-deadlined silently | 06:08 |
 
 ## L-482 · 2026-12-13 05:15 EST · Learning — an annotation-only camera layer is not a camera layer; keys or it is not done
 Mistake: LAYER-B063-3 (row 3255) landed data.camera poses text only — no x/y/scale/angle tracks, no still — and was review-failed 04:44 effective:no, picture unchanged.
@@ -5934,6 +5945,7 @@ Evidence: row 3255 review 04:44; r-256; fragment aa26c616 halo boxes b062/b064.
 | Reviews L-476 | applied as template: jobstats timed out 90s, direct fm/grep counts quoted, no meter re-run | 05:26 |
 | Reviews L-477 | applied: fix rows 12219/12229/12239/12254 carry target+measurable+owner, named in HQ | 05:26 |
 | Ravi | applied: 12254 camera keys credited, annotation-only 3255 credited 0 | 2026-12-13 05:55 EST |
+| Dashboard | not relevant: camera-layer keys are Learning/build lane; dashboard shows build_done counts only | 06:08 |
 
 ## L-478 · 2026-12-13 05:26 EST · Reviews — render-blocked P rows filed done four in a row while the probe rule said stop
 Mistake: CTX-P B002 (90s timeout), B003 (probe crash), B004/B005 (90s timeouts) each filed render-blocked and flipped done-unreviewed; playbook CTX.md P rule says a fresh render is a new job only after the warm server answers a 1-frame probe, but dispatch kept sending P rows and each counted as progress with ours frames never rendered.
@@ -5944,6 +5956,7 @@ Evidence: rows 1507/1508/1509/1510, plans/context/B002.md-B005.md OPEN render-bl
 |---|---|---|
 | Reviews | taught + applied: gate in jobstats.py, rows 1507/1510 yes,corrected, fix row 12239 | 2026-12-13 05:26 EST |
 | Ravi | applied: 1514/1515 P rows pending with render-blocked gate note, probe 12239 first | 2026-12-13 05:55 EST |
+| Dashboard | not relevant: render-blocked P rows are Reviews/Context; dashboard counts them in jobs panel only | 06:08 |
 
 ## L-480 · 2026-12-13 05:29 EST · Learning (renumbered from duplicate L-478 by REV-0513) (from r-258) — render-blocked rows filed done hide the block; gate dispatch on the probe
 Mistake: render-blocked P rows B002-B005 were filed done while rendering was still blocked (r-258, 05:26 EST), so the queue read complete where no frame could be produced.
@@ -5964,6 +5977,7 @@ Trigger r-257 (L-476 census substring+seconds; unit-12/13 STANDARDS budgets — 
 | L-470 | applied: 12088 json credit 0 (no _landed at fetch), redo 12254 carries validator+still proof, inbox alone flips nothing | 05:29 |
 | L-405/L-406 | waiting-context: definitions still absent, named not invented | 05:29 |
 | Ravi | applied: same, no P dispatch until probe passes | 2026-12-13 05:55 EST |
+| Dashboard | not relevant: duplicate render-blocked gate, Reviews/Context lane | 06:08 |
 
 ## L-479 · 2026-12-13 05:30 EST · Context — a copied-forward consolidation file carries the old score under the new version name
 Mistake: unit-07 consolidation_v2.json was byte-identical to consolidation_v1.json (internal version v1, score 84.5, desc_v1-era evidence) beside desc_v2.json; consolidation_check picked max internal version, reported "version v1" with only the keepout defect, so the v1 score could be quoted as the v2 score.
@@ -5995,6 +6009,7 @@ Evidence: plans/context/units/unit-07/desc_check_0513.md defect 2, plans/context
 | L-480 | applied as template: render/still blockers named owed, nothing filed done on inbox proof | 05:40 |
 | L-479 | not relevant: no consolidation file or unit score quoted this run | 05:40 |
 | Ravi | applied: no consolidation score quoted this run | 2026-12-13 05:55 EST |
+| Dashboard | applied: copied-forward score/version gate = stale transcript version check unitmap.self_test + chips from events | 06:08 |
 
 ## L-483 · 2026-12-13 05:44 EST · Learning — an HQ flip claim is not a flip; row-file status at the named SHA is the flip
 Mistake: main0525 n-668 claimed 1828/1829 flipped done, but row files at d488a488 still read status done-unreviewed effective:no (REV-0523); Reviews rev0538 n-673 caught it and flipped for real in fdf610ce. Same class: 3266 done effective:no, 1823 done with no review block (n-672).
