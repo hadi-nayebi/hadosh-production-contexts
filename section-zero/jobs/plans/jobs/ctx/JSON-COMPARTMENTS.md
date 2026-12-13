@@ -1,0 +1,23 @@
+---
+id: JSON-COMPARTMENTS
+row: JSON-COMPARTMENTS
+family: JSON
+beat: B001
+owner: ravi
+lane: learning+reviews
+status: pending
+updated: "2026-12-13 16:18 EST"
+attempts: 0
+target_file: plans/context/JSON_COMPARTMENTS.md
+report: plans/context/JSON_COMPARTMENTS_REDTEAM.md
+tier: T0
+measurable: "spec plans/context/JSON_COMPARTMENTS.md exists; all 32 REDTEAM classes (24 + 25-28 n-902 + 29-32 n-904) prevented by structure with planted bad case failing; migration live, validator 0 errors, narration overlap impossible in every voice mode, beat duration derived never stored, word-ID anchoring; only then 380 parked rows unpark by one batch job"
+rules: "Hadi 2026-12-13 15:58-16:00 objectively correct from every angle; no absolute film time below root; no old-form timing edits until migration lands; Hadi 16:11 Learning+Reviews investigate/improve, Ravi main defines rows and monitors"
+alloc: ALLOC-1600
+---
+
+pending 8 EST JSON-COMPARTMENTS
+
+# JSON-COMPARTMENTS — gate row (380 parked rows waiting_for this id, ALLOC-1600)
+Minted liaison 2026-12-13 16:18 EST after Noema n-906: gate named in ALLOC-1600 with no row in plans/jobs/ctx/ (L-614 gate-row-must-exist, Ravi fault, same class as AUDIO-BASE-100).
+Done-when: measurable above. Check: grep JSON-COMPARTMENTS plans/jobs/ctx/JSON-COMPARTMENTS.md >=1 and spec file exists with 32/32 planted cases failing on a copy, live passing.

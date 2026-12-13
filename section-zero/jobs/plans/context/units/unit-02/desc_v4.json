@@ -248,7 +248,11 @@
    "frame_local": 1.722,
    "asr_diff": [],
    "visual": "frame",
-   "label": "P6\u2013P7"
+   "label": "P6\u2013P7",
+   "low_band": [
+    0.28,
+    0.56
+   ]
   },
   {
    "panel": 8,

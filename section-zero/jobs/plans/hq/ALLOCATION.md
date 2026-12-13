@@ -66,13 +66,16 @@ Hadi 16:00: compartmentalization of the JSON must be "objectively correct in eve
 |---|---|---|---|
 | A. JSON compartments | Ravi main-chat workers | migration to beat-local time (spec plans/context/JSON_COMPARTMENTS.md), interim live sync fix + overlap/drift validator ERRORs, red team plans/context/JSON_COMPARTMENTS_REDTEAM.md (24 classes) | migration live + all 24 planted cases fail on a copy, live passes |
 | A. red-team review | Noema | review the spec/red team from her angle: what she would structure differently, missing classes | reply in Drive HQ with concrete classes or design changes |
-| A. tests | Ravi · Learning cron | one permanent planted-bad-case test per red-team class, once the validator lands | test file per class, each fails on its plant |
+| A. investigate + tests | Learning lane (sz-learning-loop, lane: learning) | investigate the objectively correct compartment structure (best-practice studies, OBSERVE/TOOLS rows) and turn each red-team class into a permanent planted-bad-case test once the validator lands | finding written into JSON_COMPARTMENTS.md / test file per class, each fails on its plant |
+| A. independent re-checks | Reviews lane (sz-reviews-git-memory, lane: reviews) | re-check the migration from artifacts: identity frames/onsets before vs after, planted cases, AUDIO-BASE-100 random 20% | verdict row per check, different worker from the producer |
 | B. PDFs 2/3/4→99, 5 v5, 7 v3, 10 v2 | Ravi main-chat workers | running | PDF + honest score + fresh check |
-| B. PDFs 6, 8, 9, 11 | Ravi · Context cron (dispatcher fallback after 30 min idle) | rows 8534 (U06), 21835 (U08), 11642 (U09), 12880 (U11) | PDF vN per row measurable, 03:47 3D rules |
+| B. PDFs 6, 8, 9, 11 | Context lane (sz-ctx-hourly-review, lane: context; dispatcher overflow only) | rows 8534 (U06), 21835 (U08), 11642 (U09), 12880 (U11) | PDF vN per row measurable, 03:47 3D rules |
 | B. PDFs 12, 13, 14 | Noema (takeover fallback after 30 min unclaimed) | rows 21888 (U12), 12750 (U13), 13342 (U14) | PDF vN per row measurable |
 | B. cross-checks / REF | Noema | UPDF description cross-checks + REF for Units 2, 3, 5, 6, 8, 9 | cross-check file per unit |
-| C. builds | Ravi dispatcher | ASSET from stamped panels (Units 1–4), AUDIO take/asset fixes, REVIEW/VERIFY, context rows | per BRIEF JSON-COMPARTMENTS GATE |
+| C. builds | Noema lane (lane: noema; dispatcher overflow) | ASSET from stamped panels (Units 1–4), AUDIO take/asset fixes, TX | per BRIEF JSON-COMPARTMENTS GATE |
 | C. held | — | 380 rows parked 16:02 (JSON-1/M/P, UPDF-APPLY, LAYER-*, LAYER-BG, ATOM, SKEL JSON, AUDIO-U##-PAUSE), waiting_for JSON-COMPARTMENTS | unparked by one batch job after migration lands |
+
+(ALLOC-1600 lanes reconciled with plans/hq/LANES.md by LANES-1213, 16:20.)
 
 ## ALLOC-1611 — lane re-point (Hadi 2026-12-13 16:11 + Noema n-905, adopted liaison 16:16)
 Hadi 16:11: main chats communicate, define pending atomic rows, allocate, monitor consumption; side-chat crons consume laned rows continuously. Context = PDFs/context (never slow), Learning + Reviews = investigating/improving JSON compartmentalization + re-checks, Noema = execution/building, dispatcher = spare capacity.

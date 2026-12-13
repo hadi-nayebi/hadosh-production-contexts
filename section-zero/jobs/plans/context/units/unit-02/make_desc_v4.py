@@ -52,7 +52,8 @@ for p in D4['panels']:
 p6, p7 = D4['panels'][5], D4['panels'][6]; assert (p6['panel'], p7['panel']) == (6, 7)
 p6.update(text=p6['text'] + ' ' + p7['text'], balloons=p6['balloons'] + p7['balloons'], balloon_text=p6['balloon_text'] + p7['balloon_text'],
           words=p6['words'] + p7['words'], t1=p7['t1'], t1_local=p7['t1_local'], keepout=p6['keepout'] + [k for k in p7['keepout'] if k not in p6['keepout']],
-          label='P6–P7', note='P6+P7 merged in v4: one still picture, both B012 lines (v3 showed the same frame twice)',
+          label='P6–P7', low_band=[0.28, 0.56],   # 2nd balloon on the empty felt above the line (top band holds only one)
+ note='P6+P7 merged in v4: one still picture, both B012 lines (v3 showed the same frame twice)',
           clock=p6['clock'] + ' + ' + p7['clock'].split('(')[1].split(',')[0] + ' (second line)',
           moves=p6['moves'] + ' The same still picture holds, unchanged, through "What could they tell you about the meanings of the words?" (v3 P7 frame 58.9 s was pixel-identical, so v4 shows it once).')
 D4['panels'].remove(p7)

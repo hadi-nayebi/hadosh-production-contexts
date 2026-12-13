@@ -89,3 +89,8 @@ opened mostly to one side like a wide fan (Hadi 03:47: no 2D fans, real 3D).
   (bevel res 6) and 32-segment smooth cones. Origin halo stays emissive. Fog-glow bloom unchanged.
 - P9–P20: same v2 geometry (render_v2/rNN.json), re-rendered lit (render_u07_v3.sh). Composite: compose_u07_v3.py (= v2 compositor,
   reads render_v3). Every render through tools/render_slot.sh, one panel per call, timeout 1800 s, one retry, never dropped.
+### v3b (2026-12-13 ~16:15 EST, written BEFORE re-rendering P7/P8) — after fresh_check_v3.md (18/2: P7/P8 one-sided 0.42, brick/stone mixed)
+- After B068.1 only (P7, P8): theta narrows to th0b + th1b·rank(floor area)/12 (fitted) so the material sector decides direction; sector
+  angles, in-material spread and per-home offsets (±10°) and the P7/P8 camera re-fitted by opt1_u07_v3.py (seeded rng 9307) on the exact
+  projected geometry: one-sidedness |mean unit(tip−origin)| 0.142 (was 0.42), each material one screen cluster (spread ≤ 67°), 0 tips
+  nearer another material's centre, heads ≥ 22 px clear, view ≥ 64°, cabin–cottage 477 px apart. P1–P6 unchanged (h=0 parameters untouched).
