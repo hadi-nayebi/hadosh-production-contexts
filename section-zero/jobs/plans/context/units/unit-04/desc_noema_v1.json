@@ -1,0 +1,460 @@
+{
+ "version": "v1",
+ "unit": 4,
+ "author": "noema",
+ "target": "plans/context/units/unit-04/desc_noema_v1.json",
+ "span": "B036s2 through B048 hinge (13 beats)",
+ "transcript_status": "LOCKED per Ravi r-188, but src/u4transcript.md fetched empty (0 bytes, absent at that path) — only B036 s2 text supplied in r-188; other panels use CLOCK quoted first/last-word fragments, never invented full lines",
+ "sources": [
+  "src/CLOCK.md lines 56-68 (B036-B048 cut times)",
+  "src/ARC.md ARC-4 (B034/36-B048), ARC-5, ARC-6, 13-arrow/purpose note",
+  "src/desc03.json format example",
+  "Ravi r-188 (via task): B036 s2 text, snapshot B040, purpose B044, B048 camera onset 301.07"
+ ],
+ "panels": [
+  {
+   "panel": 1,
+   "beat": "B036",
+   "text": "We need a third number, pointing straight up from the tray.",
+   "text_source": "r-188-locked-s2",
+   "balloons": [
+    "We need a third number, pointing straight up from the tray."
+   ],
+   "balloon_text": [
+    "We need a third number, pointing straight up from the tray."
+   ],
+   "words": 11,
+   "t0": 238.58,
+   "t1": 243.16,
+   "frame_t": 242.91,
+   "frame": 7287,
+   "note": "Unit4 hinge-in: B036 s2 only; beat window is whole B036 (CLOCK line56), s2 sub-window not in CLOCK. CLOCK note: cut wording 'You guessed it, we need…' (no 'again'). ARC-4 3D.",
+   "keepout": [
+    "balloon must not cover tray plane / vertical axis foot",
+    "keep third-number label clear of boat arrows"
+   ],
+   "moves": "Camera above tabletop (ARC-4), background begins to blur; a third axis rises straight up from the tray centre and boat points gain height above the tray as the third number is introduced.",
+   "arc": "ARC-4"
+  },
+  {
+   "panel": 2,
+   "beat": "B037",
+   "text": "Let … below.",
+   "text_source": "clock-fragment",
+   "balloons": [
+    "Let … below."
+   ],
+   "balloon_text": [
+    "Let … below."
+   ],
+   "words": 2,
+   "t0": 244.31,
+   "t1": 249.82,
+   "frame_t": 249.57,
+   "frame": 7487,
+   "note": "CLOCK line57 first/last words only; full line unknown locally (u4transcript.md 0 bytes). ARC-4.",
+   "keepout": [
+    "balloon clear of below-tray region being named",
+    "do not occlude tray edge / underside"
+   ],
+   "moves": "Attention moves to space below the tray: points/boats are placed or indicated below the plane to use the new vertical direction in both senses.",
+   "arc": "ARC-4"
+  },
+  {
+   "panel": 3,
+   "beat": "B038",
+   "text": "Watch … tray.",
+   "text_source": "clock-fragment",
+   "balloons": [
+    "Watch … tray."
+   ],
+   "balloon_text": [
+    "Watch … tray."
+   ],
+   "words": 2,
+   "t0": 250.81,
+   "t1": 259.06,
+   "frame_t": 258.81,
+   "frame": 7764,
+   "note": "CLOCK line58. Longest Unit4 beat (8.25s). ARC-4.",
+   "keepout": [
+    "balloon clear of tray centre and rising axis",
+    "keep moving boats unobstructed"
+   ],
+   "moves": "Watch-the-tray demonstration: boats move in the 3D space above/around the tray while camera holds above-table view, showing three numbers placing each boat.",
+   "arc": "ARC-4"
+  },
+  {
+   "panel": 4,
+   "beat": "B039",
+   "text": "What … speed?",
+   "text_source": "clock-fragment",
+   "balloons": [
+    "What … speed?"
+   ],
+   "balloon_text": [
+    "What … speed?"
+   ],
+   "words": 2,
+   "t0": 260.31,
+   "t1": 263.76,
+   "frame_t": 263.51,
+   "frame": 7905,
+   "note": "CLOCK line59; 'speed?' is closing word — a new property (speed) is questioned. ARC-4.",
+   "keepout": [
+    "balloon clear of speed axis/label if shown",
+    "do not cover boat being questioned"
+   ],
+   "moves": "Question beat: focus narrows to one boat/property; speed is posed as a candidate direction the current three numbers may not capture.",
+   "arc": "ARC-4"
+  },
+  {
+   "panel": 5,
+   "beat": "B040",
+   "text": "Let's … too.",
+   "text_source": "clock-fragment",
+   "balloons": [
+    "Let's … too."
+   ],
+   "balloon_text": [
+    "Let's … too."
+   ],
+   "words": 2,
+   "t0": 264.9,
+   "t1": 266.5,
+   "frame_t": 266.25,
+   "frame": 7988,
+   "note": "CLOCK line60: 'picture' 265.34, flash 265.133 (picture-0.21). Snapshot/photo beat; ARC-5 later recreates local space from two photos. ARC-4->5 setup.",
+   "keepout": [
+    "balloon clear of flash frame centre",
+    "snapshot frame border must stay visible"
+   ],
+   "moves": "Snapshot: a picture/flash at ~265.13-265.34 freezes the 3D tray arrangement as a photo — first of the photos later recreated inside the computer (ARC-5).",
+   "arc": "ARC-4"
+  },
+  {
+   "panel": 6,
+   "beat": "B041",
+   "text": "Which … way.",
+   "text_source": "clock-fragment",
+   "balloons": [
+    "Which … way."
+   ],
+   "balloon_text": [
+    "Which … way."
+   ],
+   "words": 2,
+   "t0": 267.66,
+   "t1": 270.24,
+   "frame_t": 269.99,
+   "frame": 8100,
+   "note": "CLOCK line61; cross-check keyword 'search' 267.77. Beat file untouched (frozen). ARC-4.",
+   "keepout": [
+    "balloon clear of search/direction arrows",
+    "keep candidate directions visible"
+   ],
+   "moves": "Search/question: which way — direction candidates are scanned/compared in the 3D tray space, arrows indicating alternative ways.",
+   "arc": "ARC-4"
+  },
+  {
+   "panel": 7,
+   "beat": "B042",
+   "text": "Look … cutter,",
+   "text_source": "clock-fragment",
+   "balloons": [
+    "Look … cutter,"
+   ],
+   "balloon_text": [
+    "Look … cutter,"
+   ],
+   "words": 2,
+   "t0": 271.54,
+   "t1": 273.46,
+   "frame_t": 273.21,
+   "frame": 8196,
+   "note": "CLOCK line62; keyword 'cutter' 274.26 in cross-check (next-beat onset region). Beat file untouched. ARC-4.",
+   "keepout": [
+    "balloon clear of cutter boat/object",
+    "label 'cutter' not occluded"
+   ],
+   "moves": "Look-at-the-cutter: camera/focus picks out the cutter among the boats in 3D space as the worked example.",
+   "arc": "ARC-4"
+  },
+  {
+   "panel": 8,
+   "beat": "B043",
+   "text": "this … speed,",
+   "text_source": "clock-fragment",
+   "balloons": [
+    "this … speed,"
+   ],
+   "balloon_text": [
+    "this … speed,"
+   ],
+   "words": 2,
+   "t0": 274.06,
+   "t1": 280.26,
+   "frame_t": 280.01,
+   "frame": 8400,
+   "note": "CLOCK line63 (starts lowercase 'this'); speed property applied to cutter. Beat file untouched. ARC-4.",
+   "keepout": [
+    "balloon clear of speed direction/axis",
+    "cutter stays unobstructed while it moves"
+   ],
+   "moves": "The cutter is moved/placed by its speed: its position shifts along the speed direction, showing a property the tray axes must accommodate.",
+   "arc": "ARC-4"
+  },
+  {
+   "panel": 9,
+   "beat": "B044",
+   "text": "but … up?",
+   "text_source": "clock-fragment",
+   "balloons": [
+    "but … up?"
+   ],
+   "balloon_text": [
+    "but … up?"
+   ],
+   "words": 2,
+   "t0": 280.74,
+   "t1": 284.02,
+   "frame_t": 283.77,
+   "frame": 8513,
+   "note": "CLOCK line64; purpose beat per task/r-188 (purpose grouping, ARC 13-arrow note: grouping by PURPOSE shown for boats). Beat file untouched. ARC-4, purpose setup for ARC-8.",
+   "keepout": [
+    "balloon clear of purpose grouping",
+    "do not cover 'up' direction indicator"
+   ],
+   "moves": "Purpose question: boats begin to regroup/reorder by purpose rather than size/history/speed alone; 'up?' direction is questioned as purpose defines a different aspect.",
+   "arc": "ARC-4"
+  },
+  {
+   "panel": 10,
+   "beat": "B045",
+   "text": "Move … changes.",
+   "text_source": "clock-fragment",
+   "balloons": [
+    "Move … changes."
+   ],
+   "balloon_text": [
+    "Move … changes."
+   ],
+   "words": 2,
+   "t0": 284.94,
+   "t1": 290.74,
+   "frame_t": 290.49,
+   "frame": 8715,
+   "note": "CLOCK line65; keyword 'moves' 285.32. Beat file untouched. ARC-4.",
+   "keepout": [
+    "balloon clear of moving boats' paths",
+    "axis labels remain readable during move"
+   ],
+   "moves": "Move beat: boats move to new positions as the chosen property changes; arrows/positions update visibly — changing the property changes the arrangement.",
+   "arc": "ARC-4"
+  },
+  {
+   "panel": 11,
+   "beat": "B046",
+   "text": "To … number.",
+   "text_source": "clock-fragment",
+   "balloons": [
+    "To … number."
+   ],
+   "balloon_text": [
+    "To … number."
+   ],
+   "words": 2,
+   "t0": 291.76,
+   "t1": 294.62,
+   "frame_t": 294.37,
+   "frame": 8831,
+   "note": "CLOCK line66; keyword 'fourth' 291.76 exactly at onset — fourth number introduced. Beat file untouched. ARC-4->6 setup (4th dimension).",
+   "keepout": [
+    "balloon clear of fourth-number label",
+    "tray/axes not occluded"
+   ],
+   "moves": "Fourth number introduced: a further direction beyond the tray's three is indicated, preparing the perpendicular/fan reveal (ARC-6) without yet leaving the tray view.",
+   "arc": "ARC-4"
+  },
+  {
+   "panel": 12,
+   "beat": "B047",
+   "text": "Where … three.",
+   "text_source": "clock-fragment",
+   "balloons": [
+    "Where … three."
+   ],
+   "balloon_text": [
+    "Where … three."
+   ],
+   "words": 2,
+   "t0": 295.46,
+   "t1": 300.1,
+   "frame_t": 299.85,
+   "frame": 8996,
+   "note": "CLOCK line67; keyword 'perpendicular' 295.64. Beat file untouched. ARC-4->6.",
+   "keepout": [
+    "balloon clear of perpendicular indicator",
+    "three tray axes stay visible"
+   ],
+   "moves": "Perpendicular beat: the fourth direction is shown perpendicular to the three tray directions — where it points cannot be drawn inside the tray's three.",
+   "arc": "ARC-4"
+  },
+  {
+   "panel": 13,
+   "beat": "B048",
+   "text": "Let's … way.",
+   "text_source": "clock-fragment",
+   "balloons": [
+    "Let's … way."
+   ],
+   "balloon_text": [
+    "Let's … way."
+   ],
+   "words": 2,
+   "t0": 300.96,
+   "t1": 303.98,
+   "frame_t": 303.73,
+   "frame": 9112,
+   "note": "CLOCK line68: camera move onset 301.07 (W-B048); keyword 'entry' 301.27. Unit4 hinge-out to B049 computer/local space (ARC-5). Beat file untouched.",
+   "keepout": [
+    "balloon clear of camera path into computer",
+    "entry/computer frame not occluded"
+   ],
+   "moves": "Step inside the computer: camera move begins 301.07, pushing from tray space toward/into the computer where the local space will be recreated from the photos (ARC-5).",
+   "arc": "ARC-4->5"
+  }
+ ],
+ "beats": {
+  "B036": {
+   "t0": 238.58,
+   "t1": 243.16,
+   "win": [
+    238.58,
+    243.16
+   ],
+   "text": "We need a third number, pointing straight up from the tray.",
+   "text_source": "r-188-locked-s2"
+  },
+  "B037": {
+   "t0": 244.31,
+   "t1": 249.82,
+   "win": [
+    244.31,
+    249.82
+   ],
+   "text": "Let … below.",
+   "text_source": "clock-fragment"
+  },
+  "B038": {
+   "t0": 250.81,
+   "t1": 259.06,
+   "win": [
+    250.81,
+    259.06
+   ],
+   "text": "Watch … tray.",
+   "text_source": "clock-fragment"
+  },
+  "B039": {
+   "t0": 260.31,
+   "t1": 263.76,
+   "win": [
+    260.31,
+    263.76
+   ],
+   "text": "What … speed?",
+   "text_source": "clock-fragment"
+  },
+  "B040": {
+   "t0": 264.9,
+   "t1": 266.5,
+   "win": [
+    264.9,
+    266.5
+   ],
+   "text": "Let's … too.",
+   "text_source": "clock-fragment"
+  },
+  "B041": {
+   "t0": 267.66,
+   "t1": 270.24,
+   "win": [
+    267.66,
+    270.24
+   ],
+   "text": "Which … way.",
+   "text_source": "clock-fragment"
+  },
+  "B042": {
+   "t0": 271.54,
+   "t1": 273.46,
+   "win": [
+    271.54,
+    273.46
+   ],
+   "text": "Look … cutter,",
+   "text_source": "clock-fragment"
+  },
+  "B043": {
+   "t0": 274.06,
+   "t1": 280.26,
+   "win": [
+    274.06,
+    280.26
+   ],
+   "text": "this … speed,",
+   "text_source": "clock-fragment"
+  },
+  "B044": {
+   "t0": 280.74,
+   "t1": 284.02,
+   "win": [
+    280.74,
+    284.02
+   ],
+   "text": "but … up?",
+   "text_source": "clock-fragment"
+  },
+  "B045": {
+   "t0": 284.94,
+   "t1": 290.74,
+   "win": [
+    284.94,
+    290.74
+   ],
+   "text": "Move … changes.",
+   "text_source": "clock-fragment"
+  },
+  "B046": {
+   "t0": 291.76,
+   "t1": 294.62,
+   "win": [
+    291.76,
+    294.62
+   ],
+   "text": "To … number.",
+   "text_source": "clock-fragment"
+  },
+  "B047": {
+   "t0": 295.46,
+   "t1": 300.1,
+   "win": [
+    295.46,
+    300.1
+   ],
+   "text": "Where … three.",
+   "text_source": "clock-fragment"
+  },
+  "B048": {
+   "t0": 300.96,
+   "t1": 303.98,
+   "win": [
+    300.96,
+    303.98
+   ],
+   "text": "Let's … way.",
+   "text_source": "clock-fragment"
+  }
+ }
+}
