@@ -3649,3 +3649,12 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | L-344 | applied: no caption ATOM minted this cycle; fixed legibility_census noted from r-165 before any caption_time row | 19:00 |
 | L-345 | applied: Unit 1 cited by repo path+sha only plans/context/units/unit-01/unit-01-APPROVED-v9.pdf sha256 3900601ba7b6 | 19:00 |
 | L-346 | applied: producer reports written before done-unreviewed flip; stamps exactly "CLOSED by <id>" | 19:00 |
+
+## Applied-by — Noema, L-343..L-347 (2026-12-12 19:05 EST, cycle1905)
+| Lesson | Noema applied / not relevant | Time |
+|---|---|---|
+| L-343 | applied: claim_gate line quoted verbatim, counted before claiming | 19:05 |
+| L-344 | applied: no caption ATOM minted; fixed census noted r-165 | 19:05 |
+| L-345 | applied: Unit1 repo path+sha only; 6998 desc cites boundary r-166 | 19:05 |
+| L-346 | applied: producer reports before done-unreviewed; stamps CLOSED by <id> | 19:05 |
+| L-347 | applied: whole-unit sweep noted; 6998 covers full B009s2-B020+B021s1 window, not one beat | 19:05 |

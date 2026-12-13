@@ -1,0 +1,108 @@
+{
+  "job": "UPDF-DESC-U02",
+  "row": 6998,
+  "cycle": "cycle1905",
+  "version": "desc_v1",
+  "boundary": {
+    "unit": "Unit 2",
+    "opens": "B009 sentence 2: 'One number for every word.' (B009 sentence 1 'Let\\'s try the simplest thing.' closes Unit 1; unit1_anchor screen 38.21-40.09s, Unit 1 ends 40.09, Unit 2 continues the camera push — src/B009.md:113; src/unit02pos.md)",
+    "closes": "Through B020 ('...size and era independently?') plus B021 sentence 1 'You guessed it right.' as closing line; Unit 3 opens on camera move on word 'add' in B021 (src/B021.md:61)",
+    "note": "Beat boundary and unit boundary offset by one line at both ends (straddles in B009 and B021), deliberate hinge."
+  },
+  "arithmetic_line_note": "B015: arithmetic line restored after the 'twice' sentence. Evidenced wording: cut 2nd sentence 'The arithmetic relationship was there before we put a single word on the line.' vs script 'That \"twice\" belongs to the numbers, not to the words.' (src/clock.md B015). Clock times 72.64-80.22 are for cut predecessor wording; restored/new wording must time from its own take — do not re-anchor silently. Full B015 line UNKNOWN in sources given.",
+  "clock_source": "src/clock.md lines 14-26 (B009-B021 cut speech, review-cut-2e35928.mp4 ASR+RMS); speech_start/speech_end are full-beat cut speech times, including for part-beats B009/B021 (part ranges noted in line_summary)",
+  "beats": [
+    {
+      "beat": "B009(part)",
+      "speech_start": 36.62,
+      "speech_end": 43.32,
+      "line_summary": "\"One number for every word. Say canoe is two, yacht is four, and galleon is eight.\" (Unit 2 part only; sentence 1 \"Let's try the simplest thing.\" is Unit 1 close, excluded)",
+      "screen_movement_note": "Camera push wide->overhead tray (rise ~36.5-37.0, overhead settle 38.5 cut); ruled line/ticks draw ~39.1-39.5; canoe print+stone ~40.4, value 2 ~41.0, yacht ~41.6, value 4 ~42.1, galleon far right ~42.7, value 8 ~43.3; book crops upper-left, CRT/keyboard exit right, never cross tray (src/B009.md:22-32,40-43)"
+    },
+    {
+      "beat": "B010",
+      "speech_start": 44.34,
+      "speech_end": 48.32,
+      "line_summary": "UNKNOWN full line; evidenced only: starts \"Give\", ends \"yacht,\" (src/clock.md)",
+      "screen_movement_note": "UNKNOWN"
+    },
+    {
+      "beat": "B011",
+      "speech_start": 48.92,
+      "speech_end": 50.96,
+      "line_summary": "UNKNOWN full line; evidenced only: starts \"so\", ends \"tag.\" (src/clock.md); B009 file sets up \"name tag B011\" (src/B009.md:16)",
+      "screen_movement_note": "UNKNOWN"
+    },
+    {
+      "beat": "B012",
+      "speech_start": 52.2,
+      "speech_end": 56.66,
+      "line_summary": "UNKNOWN full line; evidenced only: starts \"But\", ends \"words?\" (src/clock.md)",
+      "screen_movement_note": "UNKNOWN"
+    },
+    {
+      "beat": "B013",
+      "speech_start": 57.84,
+      "speech_end": 63.84,
+      "line_summary": "UNKNOWN full line; evidenced only: starts \"Look\", ends \"yacht?\" (src/clock.md)",
+      "screen_movement_note": "UNKNOWN"
+    },
+    {
+      "beat": "B014",
+      "speech_start": 64.96,
+      "speech_end": 71.72,
+      "line_summary": "UNKNOWN full line; evidenced only: starts \"Watch\", ends \"canoes?\" (src/clock.md)",
+      "screen_movement_note": "UNKNOWN"
+    },
+    {
+      "beat": "B015",
+      "speech_start": 72.64,
+      "speech_end": 80.22,
+      "line_summary": "UNKNOWN full line; evidenced: starts \"We\", ends \"line.\"; cut 2nd sentence \"The arithmetic relationship was there before we put a single word on the line.\" vs script \"That \\\"twice\\\" belongs to the numbers, not to the words.\" (src/clock.md B015 note) — see arithmetic_line_note",
+      "screen_movement_note": "UNKNOWN"
+    },
+    {
+      "beat": "B016",
+      "speech_start": 81.57,
+      "speech_end": 88.46,
+      "line_summary": "UNKNOWN full line; evidenced only: starts \"Maybe\", ends \"larger.\" (src/clock.md)",
+      "screen_movement_note": "UNKNOWN"
+    },
+    {
+      "beat": "B017",
+      "speech_start": 89.76,
+      "speech_end": 95.46,
+      "line_summary": "UNKNOWN full line; evidenced only: starts \"But\", ends \"that?\" (src/clock.md); B009 sets up galleon era break B017-B020 (src/B009.md:16)",
+      "screen_movement_note": "UNKNOWN"
+    },
+    {
+      "beat": "B018",
+      "speech_start": 96.98,
+      "speech_end": 103.96,
+      "line_summary": "UNKNOWN full line; evidenced only: starts \"Move\", ends \"size.\" (src/clock.md)",
+      "screen_movement_note": "UNKNOWN"
+    },
+    {
+      "beat": "B019",
+      "speech_start": 104.91,
+      "speech_end": 111.78,
+      "line_summary": "UNKNOWN full line; evidenced only: starts \"So\", ends \"meaning.\" (src/clock.md)",
+      "screen_movement_note": "UNKNOWN"
+    },
+    {
+      "beat": "B020",
+      "speech_start": 112.8,
+      "speech_end": 119.38,
+      "line_summary": "\"We want to build a map of meaning for all words. What could we add to represent the galleon's size and era independently?\" (src/B020.md:56; ALT variant adds \"else\" after \"What\" per src/B020.md:105-106 — variant status not resolved in sources given)",
+      "screen_movement_note": "Hold size rail + green marker beneath galleon, on-screen canoe/yacht/galleon/c.1600, question left open; ~2.46s tail hold after speech ends 119.38 before B021 (src/B020.md:51,70,75)"
+    },
+    {
+      "beat": "B021(part)",
+      "speech_start": 121.84,
+      "speech_end": 128.68,
+      "line_summary": "Unit 2 closing part only: sentence 1 \"You guessed it right.\" cut 121.84-122.64 (src/B021.md:41); remainder of B021 (from \"add\" onward) is Unit 3, excluded. Full-beat speech_end 128.68 shown for clock completeness.",
+      "screen_movement_note": "Hold overhead 1D view (galleon size mark + date stay) through \"You guessed it right.\"; camera move starts on word \"add\" = Unit 3 opening (src/B021.md:61)"
+    }
+  ],
+  "unknowns": "B010-B019 full lines and screen/movement UNKNOWN from sources given (only clock first/last words, plus B015 sentences above); B020 'else' ALT unresolved; B009 sentence-2 exact speech onset within 36.62-43.32 not in sources (screen anchor 40.09 is Unit1 close, not speech onset)."
+}
