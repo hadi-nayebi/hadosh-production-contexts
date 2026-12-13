@@ -84,6 +84,7 @@ p27['moves'] = ('Hold on the houseboat/speedboat pair (one held picture) while "
 by[29]['moves'] = old[29]['moves'] + (' LIVE (v97): the root film clock freezes the picture at 255.97 s, inside "Its size or history changes" '
                   '(spoken to 257.72 s), so the slide is cut mid-move and its remainder plays only after the B035.1 hold (see P30).')
 p22['moves'] = old[22]['moves'] + ' The canoe-hovercraft capsules stay lit through "Yet both are boats." and fade as B033 begins (live ~228.9 s).'
+for p in P: p['frame_t_staging'] = p['frame_t']; p['frame_t'] = p['frame_live']; p['frame'] = round(p['frame_t'] * 30)
 # beats: live windows, locked text, ASR per beat
 beats = {}
 for b in ['B021', 'B022', 'B023', 'B024', 'B025', 'B026', 'B027', 'B028', 'B029', 'B030', 'B031', 'B032', 'B033', 'B034', 'B035', 'B035.1', 'B036']:

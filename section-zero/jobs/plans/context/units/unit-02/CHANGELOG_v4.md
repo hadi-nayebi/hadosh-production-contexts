@@ -11,3 +11,4 @@ Clock: live v97 (12f52f4b), mixed mode, plus a beat-local offset for every line 
 7. Weakness 7 is rewritten. The arithmetic line is live in Ravi's voice, and the Hadi clone is still owed.
 8. Film items now get their own section (Appendix 6) instead of being folded into the PDF score: the clones for B015 and B019, ASR mismatches on B010 and B020, and the live visual-cue drift from about 1:24. There are 0 narration overlaps in Unit 2.
 9. The noema and fresh_check items are read from noema_status.json and fresh_status.json, so a single command rebuilds after Ravi fills them.
+10. (16:45 EST, after fresh_check_v4.md P23 OFF) P23 re-lettered by code only: keep-clear [0.15,0.56,0.88,0.78] added over the guide + order register, balloon 2 moved to the felt/rim strip below the guide (low_band 0.79–0.985), tag strip at the panel's bottom edge; register (three teal keys + brass keeper) fully visible. No art change.

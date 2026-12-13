@@ -42,7 +42,7 @@ def homes(n):
         a, b = T['timber cabin'], T['stone cottage']
         up, lo = (a, b) if a[1] < b[1] else (b, a); cab_up = a[1] < b[1]
         side = 1 if a[0] < 900 else -1
-        p1 = prop(pc, CABIN if cab_up else COTT, (up[0], up[1] - (34 if n != 7 else 10)), 70 if n != 4 else 80, side)
+        p1 = prop(pc, CABIN if cab_up else COTT, (up[0], up[1] - (34 if n != 7 else 58)), 70 if n != 4 else 80, side)   # v3b: P7 cabin prop lifted clear of the neighbouring wood heads
         p2 = prop(pc, COTT if cab_up else CABIN, (lo[0], lo[1] + (34 if n != 7 else 10)), 70 if n != 4 else 80, side)
         cap(pc, (p1[0] + p1[2] + 10, p1[1] + p1[3] / 2), 'timber cabin' if cab_up else 'stone cottage', 21, anchor='lm')
         cap(pc, (p2[0] + p2[2] + 10, p2[1] + p2[3] / 2), 'stone cottage' if cab_up else 'timber cabin', 21, anchor='lm')

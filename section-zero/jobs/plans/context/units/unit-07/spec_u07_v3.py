@@ -48,6 +48,7 @@ def spec(n):
     if n == 5:
         md = np.array(P.get('mat_dir', [-0.5, 0.25, 0.83])); md = md / np.linalg.norm(md)
         s['extra'] = [{'name': 'material', 'from': [0, 0, 0], 'to': list(md * 1.75), 'col': (214, 240, 236), 'w': 0.032, 'head': 0.2}]
+    if n == 7 and not P.get('split_marker', False): return s   # v3b: the long split marker crossed the origin and other shafts in the re-fitted space; the cabin/cottage props at opposite ends carry 'pull apart'
     if n == 7:
         A = np.array(D[0]) * LEN[0]; B = np.array(D[8]) * LEN[8]; x = (A + B) / 2 + np.array(P.get('split_off', [0.35, 0, 0]))
         s['extra'] = [{'name': 'split', 'from': list(x + (A - x) * 0.7), 'to': list(x + (B - x) * 0.7), 'col': (240, 240, 246), 'w': 0.014, 'head': 0.13, 'double': True}]

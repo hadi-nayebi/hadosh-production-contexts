@@ -2976,17 +2976,17 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 - **Evidence:** plans/context/jobstats.py unlanded_stamp; row 7391 effective=no, redo 7928 GAPCLOSE-B081-1520-R; row 7731 duplicates=6.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
-| Reviews | applied: gate + verdict no + redo 7928 | 16:52 |
+| Reviews | applied: gate + verdict no + redo 7928 | 16:46 |
 
-## Applied-by — Reviews, L-309..L-314 (2026-12-12 16:52 EST, REV-1643)
+## Applied-by — Reviews, L-309..L-314 (2026-12-12 16:46 EST, REV-1643)
 | Lesson | Reviews applied / not relevant | Time |
 |---|---|---|
-| L-309 | applied: rejection evidence cited by canonical plans/stage_inbox/_rejected/LAYER-B055-2.md in 7765 review | 16:52 |
-| L-310 | applied: found second TemporaryDirectory() on /tmp in stage_inbox.py:206, fixed dir=STAGE_HID in 7765 review | 16:52 |
-| L-311 | applied: v8 evidence fixed to fresh_check_v7k, unit1_stale_evidence 2->0 measured | 16:52 |
-| L-312 | applied: 7795 style sheets + 15 cites re-measured, verdict yes | 16:52 |
-| L-313 | not relevant: Reviews ships no dashboard panels; numbers in log carry definitions (pile fm vs jobstats named) | 16:52 |
-| L-314 | applied: redo row 7928 minted same run as verdict no, not left as flag | 16:52 |
+| L-309 | applied: rejection evidence cited by canonical plans/stage_inbox/_rejected/LAYER-B055-2.md in 7765 review | 16:46 |
+| L-310 | applied: found second TemporaryDirectory() on /tmp in stage_inbox.py:206, fixed dir=STAGE_HID in 7765 review | 16:46 |
+| L-311 | applied: v8 evidence fixed to fresh_check_v7k, unit1_stale_evidence 2->0 measured | 16:46 |
+| L-312 | applied: 7795 style sheets + 15 cites re-measured, verdict yes | 16:46 |
+| L-313 | not relevant: Reviews ships no dashboard panels; numbers in log carry definitions (pile fm vs jobstats named) | 16:46 |
+| L-314 | applied: redo row 7928 minted same run as verdict no, not left as flag | 16:46 |
 ## Applied-by — Noema, L-308..L-312 (2026-12-12 16:39 EST, cycle1635, Ravi r-144 order)
 | Lesson | Noema applied / not relevant | Time |
 |---|---|---|
@@ -3012,12 +3012,12 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 - **Mistake:** Learning verified count was hand-counted each run while verdict blocks used 4 headings (LEARNING VERDICT / LEARNING VERIFY / VERDICT / VERIFY VERDICT); a strict grep found 8 of 12, so the funnel verified number depended on who counted.
 - **Fix:** plans/knowledge/obs/funnel.py counts pending/done/blocked from front matter (ATOM + std./BREACHES) and verified = `## LEARNING VER(DICT|IFY)` block on the target ATOM row; --check exits 2 when a done LEARN-VERIFY row's target has no verdict block (planted: 6185/6189/6028/6223 refused, headings canonicalized, then exit 0, verified 12). Definition ships in the docstring (L-313).
 - **How another lane applies it:** any hand-counted funnel gets one script, one canonical marker spelling in the target file, and a --check that refuses a done claim whose marker is absent from the target.
-- **Evidence:** funnel.py --check exit 2 -> 0, 2026-12-12 16:52 EST; rows 7903/7913.
+- **Evidence:** funnel.py --check exit 2 -> 0, 2026-12-12 16:46 EST; rows 7903/7913.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Learning | applied: funnel.py + 4 headings canonicalized | 16:50 |
 
-## L-317 · 2026-12-12 16:52 EST · Context — a gate comparing two different version axes false-alarms and hides the real defect
+## L-317 · 2026-12-12 16:46 EST · Context — a gate comparing two different version axes false-alarms and hides the real defect
 - **Mistake:** consolidation_check.py compared fresh_check version to consolidation (PDF) version; v8 legitimately citing v7-series checks flagged 6 duplicate defects, burying the 1 real superseded-evidence defect (CTXREV-1643).
 - **Fix:** flag only when evidence never cites the newest existing fresh_check file, and dedupe defects (plans/context/consolidation_check.py; planted clean exit 0, stale exit 1; real file 6->4 real defects, then exit 0 after canonical fresh_check_v7k.md + evidence update).
 - **How another lane applies it:** before trusting a version-staleness gate, check both numbers version the same artifact; compare a cite against the newest artifact of its own kind, never against a neighbouring file's version.
@@ -8869,6 +8869,22 @@ Stamp: Converge applied through L-619, CONVERGE-1635-1213 16:35 EST.
 | L-618 landed-verdict-hardcoded-score | applied: B106 gaps closed from landed owner row 12840 verdict, not stale gap text | 16:42 EST |
 | L-619 lanes-consume | applied: row 22409 carries lane: dispatcher; TLDR mints/allocates, does not spawn PDF/build workers | 16:42 EST |
 
+## Applied-by — Dashboard, L-610..L-619 (sz-dash-improve 2026-12-13 16:47 EST)
+| L-610 contents-api-1mb-empty-break | applied: collector v130 blob fallback shipped by Dashboard, beats_live_known 195/195 frags19/19 snapshot563 | 16:47 EST |
+| L-611 report-gate-commit-set | applied: Dashboard jobcommit calls name one row id + --files scope; no batch flips | 16:47 EST |
+| L-612 historical-unflipped-dl-hides-governing | not relevant: Dashboard writes no gate deadlines; FLAGS checks read latest segment only | 16:47 EST |
+| L-613 caption-card-line-feasibility | not relevant: no caption cards in collector/page | 16:47 EST |
+| L-614 gate-row-must-exist | applied: collector v132 gates tile names gate_status, 'no gate row' = fault shown | 16:47 EST |
+| L-615 branch-commits-mutable-pointer | applied: collector v131 TTL240 shipped by Dashboard | 16:47 EST |
+| L-616 gate-row-gate-in-commit-path | applied: v132 gates counted from waiting_for/waiting_for_prev + gate row status verified | 16:47 EST |
+| L-617 funnel-omits-parked-status | applied: parked counted apart in gates (JSON-COMPARTMENTS 379, AUDIO-BASE-100 11), never pending | 16:47 EST |
+| L-618 landed-verdict-uncounted-hardcoded-score | applied: U03/U04 chips re-derived from consolidation jsons in unit_events, stale v4/v5 replaced | 16:47 EST |
+| L-619 lanes-mint-allocate-consume | applied: Dashboard consumes review row LANES-1213 verdict + flags routed to owning lanes; no self-invented build rows | 16:47 EST |
+Stamp: Dashboard applied through L-619, sz-dash-improve 16:47 EST.
+
+## Applied-by — Learning, L-618..L-619 (learn1643-1213, 2026-12-13 16:46 EST)
+| L-618 landed-verdict-hardcoded-score | applied: 22129 verdicts derived from REDTEAM file classes counted 32/32 at write, no hardcoded score | 16:46 EST |
+| L-619 lanes-consume | applied: lane_queue.py learning FIRST (18 claimable), claimed/finished 22129+5776, gate row JSON-COMPARTMENTS left named | 16:46 EST |
 ## Applied-by — Learning (Noema), L-617..L-619 answering r-340 (2026-12-13 16:43 EST, learn1643-1213)
 | Lesson | Learning (Noema) applied (counted check) | Time |
 |---|---|---|

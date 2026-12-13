@@ -1,0 +1,102 @@
+[
+ {
+  "job_id": "CONVERGE-1635-1213",
+  "author": "ravi",
+  "files": [
+   "context/B035.md",
+   "context/B047.md",
+   "context/B049.md",
+   "context/reports/CONVERGE-1635-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/22449.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "B035.md": [
+    42417,
+    42846
+   ],
+   "B047.md": [
+    49674,
+    50107
+   ],
+   "B049.md": [
+    207102,
+    207708
+   ],
+   "CONVERGE-1635-1213.md": [
+    0,
+    935
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "merge n-910 B049 fixture + n-900 U3P30/U4P17 rows, HQ union 1325, lessons L-615..619",
+  "enqueued_at": 1797198140.806342
+ },
+ {
+  "job_id": "SYNC-MERGE-1646",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11562.md",
+   "jobs/ctx/11762.md",
+   "jobs/ctx/12590.md",
+   "jobs/ctx/22129.md",
+   "jobs/ctx/22369.md",
+   "jobs/ctx/5776.md",
+   "jobs/ctx/5785.md",
+   "jobs/ctx/6216.md",
+   "jobs/ctx/7473.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 23,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1646",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/CHANGELOG_v4.md",
+   "context/units/unit-02/desc_v4.json",
+   "context/units/unit-02/make_desc_v4.py",
+   "context/units/unit-03/CHANGELOG_v5.md",
+   "context/units/unit-03/make_desc_v5.py",
+   "context/units/unit-07/PROMPTS.md",
+   "context/units/unit-07/compose_u07_v3.py",
+   "context/units/unit-07/render_v3/log_r08.txt",
+   "context/units/unit-07/render_v3/progress.txt",
+   "context/units/unit-07/render_v3/r07.json",
+   "context/units/unit-07/render_v3/rt08.json",
+   "context/units/unit-07/render_v3/spec_p07.json",
+   "context/units/unit-07/restore_boxes_v1.json",
+   "context/units/unit-07/spec_u07_v3.py",
+   "context/units/unit-10/v2work/render/p06.proj.json"
+  ],
+  "lines_added": 155,
+  "lines_removed": 127,
+  "beat_bytes": {
+   "CHANGELOG_v4.md": [
+    2086,
+    2426
+   ],
+   "CHANGELOG_v5.md": [
+    0,
+    2354
+   ],
+   "PROMPTS.md": [
+    15587,
+    15692
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 15 drifted text files"
+ }
+]

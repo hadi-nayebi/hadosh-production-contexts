@@ -57,6 +57,11 @@ p6.update(text=p6['text'] + ' ' + p7['text'], balloons=p6['balloons'] + p7['ball
           clock=p6['clock'] + ' + ' + p7['clock'].split('(')[1].split(',')[0] + ' (second line)',
           moves=p6['moves'] + ' The same still picture holds, unchanged, through "What could they tell you about the meanings of the words?" (v3 P7 frame 58.9 s was pixel-identical, so v4 shows it once).')
 D4['panels'].remove(p7)
+# fresh_check_v4.md P23 OFF: balloon 2 + tag strip covered the order register (y 0.58-0.76) B019 is about.
+# Code-only fix: keep-clear the guide/register (fresh check value); balloon 2 goes below the guide (felt/rim strip).
+p23 = next(p for p in D4['panels'] if p['panel'] == 23)
+p23['keepout'] = p23['keepout'] + [[0.15, 0.56, 0.88, 0.78]]
+p23['low_band'] = [0.79, 0.985]
 for b, a in A.items():
     bs = LIVE[b][0]
     D4['beats'][b] = dict(t0=a['t0'], t1=a['t1'], win=[a['t0'], a['t1']], beat_start=bs, beat_end=LIVE[b][1],
