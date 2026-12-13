@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-13 03:13 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-13 03:38 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -2877,7 +2877,7 @@
 | 3226 | B058 | LAYER-pulses | reviewed-effective 18:35 LAYER-B058-4 |
 | 3227 | B058 | LAYER-pace | done 06:22 LAYER-B058-5 |
 | 3228 | B059 | SKEL | done 06:22 SKEL-B059 |
-| 3229 | B059 | LAYER-space | waiting-context 20:22 LAYER-B059-1 |
+| 3229 | B059 | LAYER-space | pending -0500 LAYER-B059-1 |
 | 3230 | B059 | LAYER-assets | redo 05:00 LAYER-B059-2 |
 | 3231 | B059 | LAYER-camera | waiting-context 20:22 LAYER-B059-3 |
 | 3232 | B059 | LAYER-pulses | done 05:00 LAYER-B059-4 |
@@ -3171,7 +3171,7 @@
 | 3520 | B094d | LAYER-pulses | waiting-context 20:22 LAYER-B094d-4 |
 | 3521 | B094d | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094d (pace). Claim only when the gate holds (SKEL-B094d is on muse/sz-next). |
 | 3522 | B094e | SKEL | done 00:44 SKEL-B094e |
-| 3523 | B094e | LAYER-space | claimed 21:36 LAYER-B094e-1 |
+| 3523 | B094e | LAYER-space | done 22:17 LAYER-B094e-1 |
 | 3524 | B094e | LAYER-assets | waiting-context 20:22 LAYER-B094e-2 |
 | 3525 | B094e | LAYER-camera | waiting-context 20:22 LAYER-B094e-3 |
 | 3526 | B094e | LAYER-pulses | waiting-context 20:22 LAYER-B094e-4 |
@@ -3306,7 +3306,7 @@
 | 3655 | B056 | PLAN-ATOM-space | done 02:42 ATOM-B056-1 |
 | 3656 | B059 | PLAN-ATOM-space | done 2026-12-12 03:41 ATOM-B059-1 reviewed effective=yes (R18) |
 | 3657 | B071 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B071-1 |
-| 3658 | B072 | PLAN-ATOM-pulse | pending 20:13 LAYERED Lane C BUILD-NOW (Hadi 20:07): one surgical change to B072's SKELETON unit on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats), from context that is already checked. |
+| 3658 | B072 | PLAN-ATOM-pulse | done 22:25 ATOM-B072-1 |
 | 3659 | B072 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B072-2 |
 | 3660 | B073 | PLAN-ATOM-pulse | pending 20:13 LAYERED Lane C BUILD-NOW (Hadi 20:07): one surgical change to B073's SKELETON unit on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats), from context that is already checked. |
 | 3661 | B073 | PLAN-ATOM-text | waiting-context 20:22 ATOM-B073-2 |
@@ -5187,15 +5187,15 @@
 | 7167 | B001-B008 | UPDF-APPLY | done 15:47 UPDF-APPLY-PREP-U01 |
 | 7168 | B001-B003 | UPDF-APPLY | done 05:00 UPDF-APPLY-U01-1 |
 | 7169 | B001-B003 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
-| 7170 | B004-B005 | UPDF-APPLY | done-partial 22:12 UPDF-APPLY-U01-2 |
+| 7170 | B004-B005 | UPDF-APPLY | done 22:17 UPDF-APPLY-U01-2 |
 | 7171 | B004-B005 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
-| 7172 | B006 | UPDF-APPLY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
+| 7172 | B006 | UPDF-APPLY | claimed 22:22 dispatcher cron sz-dispatch-5min |
 | 7173 | B006 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7174 | B007 | UPDF-APPLY | done 20:52 UPDF-APPLY-U01-4 |
 | 7175 | B007 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7176 | B008 | UPDF-APPLY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7177 | B008 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
-| 7178 | B007-B009 | UPDF-APPLY | claimed 05:00 UPDF-APPLY-U01-6 |
+| 7178 | B007-B009 | UPDF-APPLY | done 22:37 UPDF-APPLY-U01-6 |
 | 7179 | B007-B009 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7180 | B007 | UPDF-APPLY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7181 | B007 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
@@ -5424,7 +5424,7 @@
 | 8464 | B001-B009 | UALT | pending 18:35 UALT-ABUNIT-1 |
 | 8474 | B021s2-B036s1 (incl B035a) | UPDF-MATCH | pending 20:29 UPDF-MATCH-U03 |
 | 8484 | B031-B035 | UPDF-MATCH | pending 18:32 UPDF-MATCH-U04 |
-| 8494 | B036-B040 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U05 |
+| 8494 | B049-B056 | UPDF-MATCH | pending 22:27 UPDF-MATCH-U05 |
 | 8504 | B041-B048 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U06 |
 | 8514 | B049-B051 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U07 |
 | 8524 | B052-B055 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U08 |
@@ -5446,7 +5446,7 @@
 | 8675 | B026 | TLDR | done 18:41 TLDR-1845 |
 | 8685 | B026 | REVIEW | done 19:47 REVIEW-TLDR-1845 |
 | 8695 | none | FIX | pending 18:44 DASH-TREND-SPAWNS-AUTO-1844 |
-| 8705 | ALL | CTXREV | done-partial 18:44 CTXREV-1843 |
+| 8705 | ALL | CTXREV | done 22:17 CTXREV-1843 |
 | 8722 | B016-B017 | GAPCLOSE | done 18:50 GAPCLOSE-1843 |
 | 8739 | ALL | REVIEW | done 18:45 REVIEW-1843 |
 | 8740 | B023 | STD | done 18:49 LEARN-UNBLOCK-5969 |
@@ -5486,9 +5486,9 @@
 | 9039 | B014 | OBSERVE | pending 19:20 NEEDS-B014-SLIPS-1914 |
 | 9049 | unit-02 | UNIT | done 19:21 UNIT2-LOCK |
 | 9059 | B010 | TLDR | done 19:30 TLDR-1924 |
-| 9069 | B010 | REVIEW | pending 19:30 REVIEW-TLDR-1924 |
+| 9069 | B010 | REVIEW | done 22:20 REVIEW-TLDR-1924 |
 | 9079 | B015 | TLDR | done 19:36 TLDR-1935 |
-| 9089 | B015 | REVIEW | pending 19:36 REVIEW-TLDR-1935 |
+| 9089 | B015 | REVIEW | done 22:20 REVIEW-TLDR-1935 |
 | 9099 | B009 | CONVERGE | done 19:38 CONVERGE-1935-1212 |
 | 9109 | B032 | TX | pending 19:40 TX-B032-CONTRAST |
 | 9119 | ALL | CTXREV | done 19:44 CTXREV-1944-1212 |
@@ -5548,7 +5548,7 @@
 | 9421 | B088 | AUDIT | done 20:51 AUDIT-B088-2040 |
 | 9422 | B089 | AUDIT | done 21:19 AUDIT-B089-2040 |
 | 9423 | B092 | AUDIT | done 21:19 AUDIT-B092-2040 |
-| 9424 | B093 | AUDIT | done-partial AUDIT-B093-2040 |
+| 9424 | B093 | AUDIT | done AUDIT-B093-2040 |
 | 9425 | B094 | AUDIT | done 21:46 AUDIT-B094-2040 |
 | 9426 | B095 | AUDIT | done AUDIT-B095-2040 |
 | 9427 | B096 | AUDIT | done AUDIT-B096-2040 |
@@ -5561,10 +5561,10 @@
 | 9443 | - | LESSONS | done 22:05 LESSONS-367-371-2050 |
 | 9444 | B099 | AUDIT | done 21:18 AUDIT-B099-2050 |
 | 9445 | B102 | AUDIT | done 21:18 AUDIT-B102-2050 |
-| 9446 | B098 | AUDIT | done-partial 20:55 ABSENT-B098-B100-2050 |
-| 9447 | B101-B103 | ABSENT | done-partial 20:54 ABSENT-B101-B103-2050 |
+| 9446 | B098 | AUDIT | done 22:17 ABSENT-B098-B100-2050 |
+| 9447 | B101-B103 | ABSENT | done 22:22 ABSENT-B101-B103-2050 |
 | 9448 | B040 |  | done 21:22 UNIT4-PANEL-2050 |
-| 9449 | - | CLAIM-GATE | done-partial 20:54 CLAIM-GATE-LANDED-2050 |
+| 9449 | - | CLAIM-GATE | done 22:22 CLAIM-GATE-LANDED-2050 |
 | 9459 | B025-B028 | GAPCLOSE | done-partial 20:46 GAPCLOSE-2043 |
 | 9476 | B021-B036 | UPDF-CTX | done 21:22 UPDF-CTX-2043 |
 | 9485 | none | FIX | done 21:18 TEAMWORK-LANDED-XCHK-2046 |
@@ -5576,12 +5576,12 @@
 | 9531 | B017 | TLDR | done 21:48 TLDR-2042 |
 | 9541 | B017 | REVIEW | done 21:48 REVIEW-TLDR-2042 |
 | 9551 | B036 | TX | pending 21:04 TX-U04-LOCK |
-| 9561 | B025 | TLDR | done-partial 21:10 TLDR-2102 |
+| 9561 | B025 | TLDR | done 22:20 TLDR-2102 |
 | 9562 | B036-B048 | DESC | done 21:32 UNIT4-DESC-NOEMA |
-| 9563 | - | MANIFESTO | done-partial 21:05 MANIFESTO-LESSONS-2105 |
+| 9563 | - | MANIFESTO | done 22:22 MANIFESTO-LESSONS-2105 |
 | 9564 | B049-B057 | POSITION | done 22:05 UNIT5-POSITION-REPLY |
 | 9565 | B021-B035 | UPDF | done 21:46 UPDF-DESC-U03-MOVES-FILL |
-| 9571 | B025 | REVIEW | pending 21:10 REVIEW-TLDR-2102 |
+| 9571 | B025 | REVIEW | done 22:20 REVIEW-TLDR-2102 |
 | 9581 | B107 | CONVERGE | done 21:09 CONVERGE-2105-1212 |
 | 9591 | ALL | CTXREV | done 21:14 CTXREV-2113 |
 | 9608 | B009-B021 | UPDF-CTX | done 21:14 UPDF-CTX-2113 |
@@ -5593,11 +5593,11 @@
 | 9661 | ALL | CTX | done 21:16 CTXGATE-2113 |
 | 9678 | none | FIX | done 21:48 TEAMWORK-VERDICT-PENDING-2116 |
 | 9688 | B029 | TLDR | done 21:46 TLDR-2122 |
-| 9698 | B029 | REVIEW | pending 21:28 REVIEW-TLDR-2122 |
-| 9708 | ALL | FIX | done-partial 21:28 PILE-2125 |
+| 9698 | B029 | REVIEW | done 22:20 REVIEW-TLDR-2122 |
+| 9708 | ALL | FIX | done 22:22 PILE-2125 |
 | 9718 | B034 | TLDR | done 21:46 TLDR-2133 |
 | 9728 | B052 | CONVERGE | done 21:39 CONVERGE-2135-1212 |
-| 9738 | B034 | REVIEW | pending 21:43 REVIEW-TLDR-2133 |
+| 9738 | B034 | REVIEW | done 22:20 REVIEW-TLDR-2133 |
 | 9748 | ALL | CTXREV | done 21:44 CTXREV-2143 |
 | 9758 | ALL | CTXREV | done 21:47 UPDFCTX-U04-2143 |
 | 9768 | ALL | CTXREV | done 21:45 GAPCLOSE-2143 |
@@ -5606,9 +5606,23 @@
 | 9798 | B021-B035a | STD | done 21:47 LEARN-UNIT03-STANDARDS |
 | 9799 | B021-B035 | UPDF | pending 2026-12-12 21:46 UPDF-U03-V2-RIM (REV-2143 fix row from review-v1-reviews.md; deterministic rim pass like unit-02 grade_v2 step 3, regenerate 15 content-OFF panels per fresh_check_v1.md fix list) |
 | 9808 | B086 | AUDIT | pending 21:46 FIX-9414-HEADER-R |
-| 9825 | none | FIX | done-partial 21:47 TEAMWORK-LANDED-COMMITGATE-2146 |
+| 9825 | none | FIX | done 22:20 TEAMWORK-LANDED-COMMITGATE-2146 |
 | 9835 |  | STD | done 21:53 LEARN-2152 bookkeeping: LESSONS L-376..L-385, HQ report+lesson, UPTAKE 21:52 |
 | 9845 | B053 | TLDR | done 21:59 TLDR-2155 |
-| 9855 | B053 | REVIEW | pending 21:59 REVIEW-TLDR-2155 |
+| 9855 | B053 | REVIEW | done 22:20 REVIEW-TLDR-2155 |
 | 9856 | none | FIX | pending 22:05 DASH-WORKERS-WRITER-STALL-2205 |
 | 9866 | B053 | CONVERGE | done 22:09 CONVERGE-2205-1212 |
+| 9867 | B009-B021 | STD | done 22:17 LEARN-UNIT02-STANDARDS |
+| 9868 | B049-B056 | STD | done 22:17 LEARN-UNIT05-STANDARDS |
+| 9876 | none | FIX | done 22:22 TEAMWORK-DUPREVIEW-SCAN-2213 |
+| 9878 | ALL | CTXREV | done 22:15 CTXREV-2213 |
+| 9895 | B036-B048 | UPDF-CTX | done 22:37 UPDF-CTX-2213 |
+| 9912 | B049-B056 | GAPCLOSE | done-partial 22:25 GAPCLOSE-2213 |
+| 9929 | ALL | REVIEW | done-partial 22:22 REVIEW-2213 |
+| 9935 | B049-B054 | TLDR | done 22:15 TLDR-2215 |
+| 9936 | B072 | EXEC-ATOM | pending 22:25 ATOM-B072-1 (row 3658): EXEC-ATOM for the B072 4-pulse plan. |
+| 9946 | B049 | TX | pending 22:26 TX-U05-LOCK |
+| 9956 | B049-B056 | TLDR | done 22:27 TLDR-2227 |
+| 9966 | B049-B056 | REVIEW | pending 22:27 REVIEW-TLDR-2227 |
+| 9967 | none | FIX | pending 22:37 DASH-XCHK-STALE-2230 |
+| 9977 | B049 | CONVERGE | done 22:37 CONVERGE-2235-1212 |

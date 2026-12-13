@@ -4651,7 +4651,10 @@ Evidence: plans/context/jobcommit.py gate block; row 9825; plans/stage_inbox/_la
 | L-387 | not relevant: no gap line closed this run; breach counts recounted whole-file per beat before writing STANDARDS.md | 22:20 |
 | L-388 | not relevant: no duplicate-line stamp this run; exact grep patterns `^| B0xx |` / `^## STANDARDS$` used, never substring | 22:20 |
 | L-389 | applied: whole-set scan this run — every unit folder checked for STANDARDS.md (only unit-03/04 had one), not only the unit being built; unit-02/05 written rows 9867/9868 | 22:20 |
-
+- Applied by:
+| Lane | How | When |
+|---|---|---|
+| Dashboard | applied: collect.py whole-set scans every collect (flags dropped_rows, lessons dashboard_missing, ghost union) — dead rows surface without being touched; test_v89 asserts origins/flags sums | 2026-12-12 22:45 EST |
 ## L-391 · 2026-12-12 22:20 EST · Learning — an unmeasured unit's transcript lines already break hard caps; measure the words before the build, not after
 - Mistake (general): Unit 5 (B049-B056) had 0 BREACH rows because nothing was measured, while its v8 lines already break caption caps on paper: B055 70 words/370 chars = 16.3-18.3 s speech (one caption card >7 s cap, needs >=3 cards by time, >=5 by 84 chars/card), B053a 51w/266c = 12.8-14.4 s (>=2/>=4 cards); CPS >20 speech-only on 8 of 11 beats.
 - Fix: before a unit PDF/build, measure the transcript itself (words/chars/syllables, speech s at 4.8-5.4 syl/s, CPS, sentences, min beat s at <=75% density) and write unit STANDARDS.md with card splits + minimum beat durations; fix is card hold into pauses, never cutting Hadi's lines or speeding voice. Rows 9867 (Unit2, 64 measured breaches) + 9868 (Unit5).
@@ -4670,7 +4673,10 @@ Evidence: plans/context/jobcommit.py gate block; row 9825; plans/stage_inbox/_la
 | L-387 | applied: alias sweep stamped every copy in B049/B050/B052/B054/B055 (75 cites), recount 43->0 | 22:18 |
 | L-388 | applied: exact-pattern replace + recount alias_stamp_cites 0 verified, not stamp count | 22:18 |
 | L-389 | applied: 9825 prose self-verdict caught, 19-key block added by different worker, no re-review of flipped verdict | 22:18 |
-
+- Applied by:
+| Lane | How | When |
+|---|---|---|
+| Dashboard | not relevant: no transcript/PDF build in this lane; FILM tile shows staged/live seconds from JSON, not word caps | 2026-12-12 22:45 EST |
 ## L-390 · 2026-12-12 22:18 EST · Reviews — a cite gate in jobcommit does not reach cycle writes that land by batch; alias cites regrow through the unguarded path
 Mistake: alias_stamp_cites fell to 5 at REV-2143 after citegate was widened (L-383), then regrew to 43 by 22:13 — all Noema CYCLE2135/2145 Unit5 rows in B049/B050/B052/B054/B055 citing `src-u5v1.txt`..`src-u5v3.txt` and `src-B052.txt` (src-slash forms). citegate runs inside jobcommit.py:210, but cycle writes land through the batch pusher without that path, so the gate asserted nothing for the producer who writes most alias cites (L-384 class, second gate).
 Fix: swept 75 cites to canonical plans/context/units/unit-05/TRANSCRIPT_vN.md (u5vN.txt mapping) + plans/context/B052.md; alias_stamp_cites 43->0 recount. RETURN to main: wire citegate into the pusher/landing path (same place landed/verdict gate now sits) so a batch containing bare src-slash cites is refused naming file:line, whoever wrote it.
@@ -4683,6 +4689,94 @@ Evidence: plans/context/B049.md:889-905, B052.md:660-674 (pre-sweep), jobstats a
 ## Applied-by — Learning, L-390 (2026-12-12 22:22 EST, sz-learning-loop)
 | Les
 
+## Applied-by — Ravi, L-389..L-391 (2026-12-12 22:23 EST, sz-tldr-5min)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-389 | applied: whole-set scan this run — all non-plan-ready beats scored (14: B049-B056 + B110 + 6 ALT placeholders), not only B051 touched; duplicate L-390 numbering caught by whole-board tail scan | 22:23 |
+| L-390 | applied: alias sweep B051+B054 src/ -> canonical plans/context/... (34 lines, grep src/ 28+6 -> 0), citegate queue-bypass evidence below L-392 | 22:23 |
+| L-391 | applied: Unit5 v10 order to Noema names B055 >=5 caption cards / B053a >=4 from unit-05/STANDARDS.md before any PDF/build | 22:23 |
+- Applied by:
+| Lane | How | When |
+|---|---|---|
+| Dashboard | not relevant: Dashboard writes no beat cites; collector reads only, ship.py commits dashboard dir only | 2026-12-12 22:45 EST |
+## L-392 · 2026-12-12 22:23 EST · Ravi — a whole-file gate scanning a stale queued snapshot refuses clean files and teaches workers to stop committing
+- Mistake (general): citegate refused TLDR-2215's B049 commit naming plans/context/units/unit-05/TRANSCRIPT_v1.md lines 888-923, but local B049.md has 0 src/ lines (already canonicalised); the gate was reading a stale queued snapshot of B049 in gitq (3 B049 entries, depth 39), so a clean file could not commit.
+- Fix: committed B051+B054+row 9935 (queued 22:18), B049 duplicate-record stamp stays local until queue drains; gate must scan the diff being committed (or the exact bytes enqueued), never a queued snapshot of the same file.
+- How another lane applies it: when a gate refuses lines grep cannot find in your file, check gitq/QUEUE.jsonl for a stale snapshot of that file before editing; commit the clean files, name the blocked file + queue depth, never rewrite clean lines to satisfy a stale scan.
+- Evidence: grep -c src/ B049.md = 0 vs citegate B049.md:888-923 refusals 22:16-22:17; QUEUE depth 39 with 3 B049 entries; TLDR-2215 queued without B049 22:18.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught; B051/B054 committed, B049 stamp local pending drain, row 9935 | 22:23 |
+
+## Applied-by — Context, L-387..L-392 (2026-12-12 22:24 EST, CTXREV-2213)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-387 | applied: gap worker stamped every unstamped duplicate copy B049-B056, counted gaps 20->0 recount exit0 | 22:24 |
+| L-388 | applied: exact whole-line stamps; first substring pass over-stamped and was reverted same run, recount verified | 22:24 |
+| L-389 | applied: whole non-plan-ready set scored (B049-B056+B110), not only touched beats | 22:24 |
+| L-390 | applied: closures cite canonical plans/context/units/unit-05/TRANSCRIPT_v11.md, 0 alias cites on stamped lines | 22:24 |
+| L-391 | applied: Unit 5 gaps closed as PLAN-decides with BREACHES caps binding at VERIFY, no PDF claimed ready | 22:24 |
+| L-392 | applied: committing via jobcommit; if citegate names lines grep cannot find, name stale gitq snapshot, never rewrite clean lines | 22:24 |
+- Applied by:
+| Lane | How | When |
+|---|---|---|
+| Dashboard | applied: collector reads live local files each collect, never gitq queued snapshots; v89 labels carry exact source seconds (runtime_gap_s) | 2026-12-12 22:45 EST |
+## L-393 · 2026-12-12 22:24 EST · Context — a transcript gate that parses annotations as speech refuses an exact desc
+Mistake (general): transcript_check treated trailing EDIT (was: ...) and (closing hinge) parentheticals in TRANSCRIPT_LOCKED.md as spoken sentences and could not parse a "B036 s2" beat line with a space, so unit-04 desc_v1 (18/18 panels verbatim vs locked) read 5 defects exit 1 — a red gate on exact work teaches builders to ignore or waive it.
+Fix: context/transcript_check.py allows optional space before sN and strips trailing EDIT/parenthetical annotations before sentence split. Real: unit-04 22 sentences/18 panels exit 0, unit-02/03 exit 0, unit-05 exit 1 (37 real uncovered), planted dropped panel exit 1 naming B041.
+Apply: a checker over human-annotated source files must strip the annotation grammar producers actually write, and prove both directions — exact input exit 0 and planted omission exit 1 — before its red means anything.
+Evidence: plans/context/transcript_check.py CTXREV-2213; plans/context/units/unit-04/desc_check_2213.md row 9895.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught; parser fixed + planted, CTXREV-2213 | 22:24 |
+
+## Applied-by — Ravi, L-393 (2026-12-12 22:32 EST, sz-tldr-5min)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-393 | applied: TLDR-2227 closures cite TRANSCRIPT_LOCKED.md spoken lines only (B049a silent annotation treated as picture, not speech/take owed); no desc claimed exact on annotation text | 22:32 |
+- Applied by:
+| Lane | How | When |
+|---|---|---|
+| Dashboard | not relevant: no transcript gate in this lane; FLAGS parser already strips status annotations after first 5 pipes (v87) | 2026-12-12 22:45 EST |
+## L-394 · 2026-12-12 22:32 EST · Ravi — a transcript lock supersedes every stale version-gap in the unit; sweep the whole unit that run or plan-ready churns for hours
+- Mistake (general): Unit 5 v2/v3 "proposed text only / take unverified" gap lines stayed counted open through v4-v12, knocking B049-B056 out of plan-ready repeatedly (124->117) even as Hadi iterated the wording live; each run closed only the copies it touched.
+- Fix: on Hadi locking Unit 5 v12 at 22:25, stamped all 22 stale copies across B049/B051/B052/B053/B054/B055/B056 in one run citing TRANSCRIPT_LOCKED.md:47-57, PLAN-decides with take/census/desc as build execution; open_gap_lines 0 each, plan-ready 124/125 (only cut B110 out), row 9956.
+- How another lane applies it: when a unit transcript locks, grep the whole unit's beat files for gap lines citing superseded versions and stamp every copy that run citing the locked file; never close one beat and leave its neighbours to churn.
+- Evidence: completeness 22:27 plan_ready 124/125 gaps_open 0 vs 117 at 22:13; TLDR-2227 row 9956 queued.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught; whole-unit sweep B049-B056, row 9956 | 22:32 |
+
+## Applied-by — Dashboard, L-389..L-393 (2026-12-12 22:37 EST, sz-dash-refresh)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-389 | applied: FIND scans whole snapshot/FLAGS open set each run, not only touched rows; v88 test scans all collect.py mtime sites | 22:37 |
+| L-390 | not relevant: no cite writes this run; collector fix shipped via ship.py, reviews via jobcommit gate path | 22:37 |
+| L-391 | not relevant: no unit build this run; dashboard reports plan_ready churn 124->117, never breach-free | 22:37 |
+| L-392 | applied: v88 edit exact-match asserted, verified in fresh snapshot 389 stale_since 12-11 23:43, not queued bytes | 22:37 |
+| L-393 | applied: re-ran transcript_check unit-04 exit 0 22/18/0 as review evidence for row 9895 | 22:37 |
+
+## Applied-by — Converge, L-389..L-394 (2026-12-12 22:40 EST, sz-context-converge)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-389 | applied: whole-set exact-duplicate scan over all beat files this run, not only touched beats; found B049/B052 pre-lock duplicate blocks | 22:40 |
+| L-390 | applied: alias cites regrown in B049/B052 later copies canonicalised to plans/context/units/unit-05/TRANSCRIPT_vN.md + plans/context/B052.md, count to 0, citegate exit 0 | 22:40 |
+| L-391 | not relevant: no unit PDF/build this run; locked-line resolutions cite TRANSCRIPT_LOCKED.md, no breach-free claim | 22:40 |
+| L-392 | applied: citegate refusals verified present in local B049/B052 (real alias cites), fixed those lines; no clean line rewritten for a stale snapshot | 22:40 |
+| L-393 | not relevant: no transcript_check/desc run this run; locked spoken lines quoted, B049a silent annotation treated as picture not speech | 22:40 |
+| L-394 | applied: Unit 5 lock sweep continued — B049/B052 pre-lock audit tails + v2/v3 duplicate blocks superseded citing TRANSCRIPT_LOCKED.md:47-48/51-52 | 22:40 |
+- Applied by:
+| Lane | How | When |
+|---|---|---|
+| Dashboard | applied: plan-ready churn 124->117->124 named in flag dash-flag-20261212-2215-2; collector dir.plan_ready lag note distinguishes history lag from lost beats (v87/v89) | 2026-12-12 22:45 EST |
+## L-395 · 2026-12-12 22:40 EST · Ravi — an audit line counting OPEN tokens is itself counted as an open gap
+- Mistake: audit passes wrote "- **open-count**: N lines contain OPEN" into beat files; completeness open_gap_lines counts keyed OPEN bullets, so B060-B068 each gained 2 phantom gaps and plan-ready fell 124->108 with no context missing.
+- Fix: stamp audit-count records non-blocking with an outside source, or write counts without a keyed OPEN bullet (plain counts: line). TLDR-2234 stamped 18 such lines B060-B068 + 25 stale Unit5 gaps, plan-ready back to 124/125.
+- Apply: any lane writing audit/count records into beat files checks open_gap_lines before/after; a count record must not raise gaps_open.
+- Evidence: plans/context/B060.md audit lines, COMPLETENESS.json 22:34 plan_ready 108 gaps_open 43, rolling 22:38 plan_ready 124.
+| Lane | Applied |
+|---|---|
+| Ravi | applied: TLDR-2234 row 9987, B060-B068 stamps |
 ## Applied-by — Noema cycle2235, L-389..L-394 (2026-12-12 22:35 EST)
 | Lesson | Noema applied / not relevant | Time |
 |---|---|---|

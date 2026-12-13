@@ -1,0 +1,3 @@
+# TEAMWORK-DUPREVIEW-SCAN-2213 producer report
+STATS: duplicate open REVIEW rows 4 (9069->9059, 9089->9079 pending since 19:30; 9698->9688, 9738->9718 verdict REV-2143 21:46); jobcommit DUP-REVIEW GATE row 9159 only fires when committing the duplicate itself.
+CLAIMS: claim_gate.py gate_dup_review() scans every open REVIEW row, CLI --dup-review REFUSED exit1 naming all 4 before flips, PASS exit0 after; wired into jobcommit.py exit-11 gate list. Closed 9069/9089/9698/9738 done duplicate; verdicts 9571 yes (9561 done, B025/B027/B028 plan_ready True gaps0), 9855 yes,corrected (Unit5 churn gaps B049 3 B053 4 B055 7), 9825 yes. L-389 taught, Teamwork rows L-385..L-388.

@@ -1,0 +1,142 @@
+[
+ {
+  "job_id": "CTXREV-2143",
+  "author": "ravi",
+  "files": [
+   "context/B040.md",
+   "context/B095.md",
+   "context/B096.md",
+   "context/B097.md",
+   "context/B110.md",
+   "context/reports/ABSENT-B090-B091-2040.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/9748.md",
+   "jobs/ctx/9758.md",
+   "jobs/ctx/9768.md",
+   "jobs/ctx/9778.md",
+   "jobs/ctx/9808.md"
+  ],
+  "lines_added": 251,
+  "lines_removed": 63,
+  "beat_bytes": {
+   "B040.md": [
+    66640,
+    67620
+   ],
+   "B095.md": [
+    99099,
+    99500
+   ],
+   "B096.md": [
+    51807,
+    51899
+   ],
+   "B097.md": [
+    56602,
+    56844
+   ],
+   "B110.md": [
+    3962,
+    5548
+   ],
+   "ABSENT-B090-B091-2040.md": [
+    3933,
+    4271
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "unit4 desc check, gaps closed, reviews 4y/1n redo9808, gate fixes L-386, alias sweep",
+  "enqueued_at": 1797131105.04147
+ },
+ {
+  "job_id": "TEAMWORK-DUPREVIEW-SCAN-2213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-DUPREVIEW-SCAN-2213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/9876.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TEAMWORK-DUPREVIEW-SCAN-2213.md": [
+    0,
+    672
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "dup-review whole-set scan gate + verdicts 9571/9855/9825 + duplicate REVIEW 9069/9089/9698/9738 closed",
+  "enqueued_at": 1797131892.658865
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U01-3.md",
+   "jobs/UPDF-APPLY-U01-3/after1.txt",
+   "jobs/UPDF-APPLY-U01-3/before.txt",
+   "jobs/UPDF-APPLY-U01-3/identity_png.py",
+   "jobs/UPDF-APPLY-U01-3/offsets-before.txt",
+   "jobs/UPDF-APPLY-U01-3/offsets.py",
+   "jobs/UPDF-APPLY-U01-3/offsets.txt",
+   "jobs/UPDF-APPLY-U01-3/render.log",
+   "jobs/UPDF-APPLY-U01-3/validator-7172-root-pristine.txt",
+   "jobs/UPDF-APPLY-U01-3/validator-7172-root.txt",
+   "jobs/ctx/7172.md"
+  ],
+  "lines_added": 428,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "UPDF-APPLY-U01-3.md": [
+    0,
+    2217
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: cues screen-diagram=22.36 screen-step=22.92 in root final.json (b7 CRT clock already folded by 7174; target_file correction), identity 109/109, enqueue 1797133168903",
+  "enqueued_at": 1797133246.7142832
+ },
+ {
+  "job_id": "SYNC-MERGE-2243",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3229.md",
+   "jobs/ctx/3660.md",
+   "jobs/ctx/6875.md",
+   "jobs/ctx/7169.md",
+   "jobs/ctx/7176.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2244",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/units/unit-04/build_pdf_u04.py",
+   "context/units/unit-05/panels_u05.py",
+   "hq/HQ.json",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 117,
+  "lines_removed": 27,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

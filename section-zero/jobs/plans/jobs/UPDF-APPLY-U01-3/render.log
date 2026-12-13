@@ -1,0 +1,7 @@
+/bin/bash: line 3: /home/hatch/workspace/scratch/7172-root/tools/render_slot.sh: Permission denied
+/bin/bash: line 4: /home/hatch/workspace/scratch/7172-root/tools/render_slot.sh: Permission denied
+loaded {'fps': 30, 'frames': 23920, 'size': [1280, 720]} 102.2 s
+done 109 frames 1280 x 720 233.7 s
+render_slot[heavy]: ticket 238 waited 32s for render.lock
+loaded {'fps': 30, 'frames': 23920, 'size': [1280, 720]} 76.9 s
+done 109 frames 1280 x 720 317.2 s

@@ -1,0 +1,8 @@
+cue screen-diagram: 22.36 screen 22.36 offset +0.0000 OK
+cue screen-step: 22.92 screen 22.92 offset +0.0000 OK
+node b7-crt-diagram: key-start 22.356489443 screen 22.36 offset -0.0035 ancestor-clocks none
+node b7-crt-step: key-start 22.916233333 screen 22.92 offset -0.0038 ancestor-clocks none
+b7-crt-* rows with nonzero offset/clock: 0 of 2
+b006-010 cues: {'say-numbers-b007': 26.105, 'say-four-b010': 47.04} | b7-crt nodes in b006-010: False
+cue-name occurrences in final+b001-005+b006-010: 2 (2 = the two definitions, 0 references)
+RESULT PASS
