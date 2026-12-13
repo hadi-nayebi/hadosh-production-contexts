@@ -1,0 +1,486 @@
+[
+ {
+  "job_id": "UNIT-ANCHOR-2303",
+  "author": "ravi",
+  "files": [
+   "context/B004.md",
+   "context/B005.md",
+   "context/B006.md",
+   "context/B007.md",
+   "context/B035.1.md",
+   "context/B036.md",
+   "context/B037.md",
+   "context/B038.md",
+   "context/B039.md",
+   "context/B040.md",
+   "context/B041.md",
+   "context/B042.md",
+   "context/B043.md",
+   "context/B044.md",
+   "context/B045.md",
+   "context/B046.md",
+   "context/B047.md",
+   "context/B048.md",
+   "context/B049.1.md",
+   "context/B049.md",
+   "context/B051.md",
+   "context/B052.1.md",
+   "context/B052.md",
+   "context/B053.1.md",
+   "context/B053.md",
+   "context/B054.md",
+   "context/B055.md",
+   "context/B056.md",
+   "context/B075.1.json",
+   "context/B075.1.md",
+   "context/B075a.json",
+   "context/B075a.md",
+   "context/B079.1.json",
+   "context/B079.1.md",
+   "context/B079a.json",
+   "context/B079a.md",
+   "context/B082.1.json",
+   "context/B082.1.md",
+   "context/B082.2.json",
+   "context/B082.2.md",
+   "context/B082.3.json",
+   "context/B082.3.md",
+   "context/B082.4.json",
+   "context/B082.4.md",
+   "context/B082a.json",
+   "context/B082a.md",
+   "context/B082b.json",
+   "context/B082b.md",
+   "context/B082c.json",
+   "context/B082c.md",
+   "context/B082d.json",
+   "context/B082d.md",
+   "context/B086.1.json",
+   "context/B086.1.md",
+   "context/B086.2.json",
+   "context/B086.2.md",
+   "context/B086.3.json",
+   "context/B086.3.md",
+   "context/B086.4.json",
+   "context/B086.4.md",
+   "context/B086.5.json",
+   "context/B086.5.md",
+   "context/B086a.json",
+   "context/B086a.md",
+   "context/B086b.json",
+   "context/B086b.md",
+   "context/B086c.json",
+   "context/B086c.md",
+   "context/B086d.json",
+   "context/B086d.md",
+   "context/B086e.json",
+   "context/B086e.md",
+   "context/B092.1.json",
+   "context/B092.1.md",
+   "context/B092.2.json",
+   "context/B092.2.md",
+   "context/B092a.json",
+   "context/B092a.md",
+   "context/B092b.json",
+   "context/B092b.md",
+   "context/B094.1.json",
+   "context/B094.1.md",
+   "context/B094.10.json",
+   "context/B094.10.md",
+   "context/B094.2.json",
+   "context/B094.2.md",
+   "context/B094.3.json",
+   "context/B094.3.md",
+   "context/B094.4.json",
+   "context/B094.4.md",
+   "context/B094.5.json",
+   "context/B094.5.md",
+   "context/B094.6.json",
+   "context/B094.6.md",
+   "context/B094.7.json",
+   "context/B094.7.md",
+   "context/B094.8.json",
+   "context/B094.8.md",
+   "context/B094.9.json",
+   "context/B094.9.md",
+   "context/B094a.json",
+   "context/B094a.md",
+   "context/B094b.json",
+   "context/B094b.md",
+   "context/B094c.json",
+   "context/B094c.md",
+   "context/B094d.json",
+   "context/B094d.md",
+   "context/B094e.json",
+   "context/B094e.md",
+   "context/B094f.json",
+   "context/B094f.md",
+   "context/B094g.json",
+   "context/B094g.md",
+   "context/B094h.json",
+   "context/B094h.md",
+   "context/B094i.json",
+   "context/B094i.md",
+   "context/B094j.json",
+   "context/B094j.md",
+   "context/B097.1.md",
+   "context/B097a.json",
+   "context/B097a.md",
+   "context/reports/UNIT-ANCHOR-2303.md",
+   "jobs/ctx/10194.md",
+   "jobs/ctx/10204.md",
+   "jobs/ctx/10234.md"
+  ],
+  "lines_added": 11007,
+  "lines_removed": 10389,
+  "beat_bytes": {
+   "B004.md": [
+    21919,
+    22400
+   ],
+   "B005.md": [
+    28714,
+    29242
+   ],
+   "B006.md": [
+    27138,
+    27651
+   ],
+   "B007.md": [
+    28924,
+    29543
+   ],
+   "B035.1.md": [
+    0,
+    2200
+   ],
+   "B036.md": [
+    85058,
+    85706
+   ],
+   "B037.md": [
+    89424,
+    89959
+   ],
+   "B038.md": [
+    81454,
+    81991
+   ],
+   "B039.md": [
+    83812,
+    84316
+   ],
+   "B040.md": [
+    67620,
+    68094
+   ],
+   "B041.md": [
+    62186,
+    62667
+   ],
+   "B042.md": [
+    66589,
+    67058
+   ],
+   "B043.md": [
+    77352,
+    77887
+   ],
+   "B044.md": [
+    73407,
+    73916
+   ],
+   "B045.md": [
+    66585,
+    67958
+   ],
+   "B046.md": [
+    57186,
+    57684
+   ],
+   "B047.md": [
+    48681,
+    49674
+   ],
+   "B048.md": [
+    45519,
+    46014
+   ],
+   "B049.1.md": [
+    0,
+    2139
+   ],
+   "B049.md": [
+    202556,
+    203125
+   ],
+   "B051.md": [
+    160896,
+    161465
+   ],
+   "B052.1.md": [
+    0,
+    2441
+   ],
+   "B052.md": [
+    149083,
+    149645
+   ],
+   "B053.1.md": [
+    0,
+    2632
+   ],
+   "B053.md": [
+    179829,
+    180309
+   ],
+   "B054.md": [
+    120855,
+    121411
+   ],
+   "B055.md": [
+    171371,
+    172254
+   ],
+   "B056.md": [
+    148513,
+    149084
+   ],
+   "B075.1.md": [
+    0,
+    78373
+   ],
+   "B075a.md": [
+    78232,
+    191
+   ],
+   "B079.1.md": [
+    0,
+    92707
+   ],
+   "B079a.md": [
+    92073,
+    191
+   ],
+   "B082.1.md": [
+    0,
+    90423
+   ],
+   "B082.2.md": [
+    0,
+    99044
+   ],
+   "B082.3.md": [
+    0,
+    85108
+   ],
+   "B082.4.md": [
+    0,
+    111984
+   ],
+   "B082a.md": [
+    90309,
+    191
+   ],
+   "B082b.md": [
+    98855,
+    191
+   ],
+   "B082c.md": [
+    85046,
+    191
+   ],
+   "B082d.md": [
+    111005,
+    191
+   ],
+   "B086.1.md": [
+    0,
+    72181
+   ],
+   "B086.2.md": [
+    0,
+    87667
+   ],
+   "B086.3.md": [
+    0,
+    78153
+   ],
+   "B086.4.md": [
+    0,
+    77062
+   ],
+   "B086.5.md": [
+    0,
+    86011
+   ],
+   "B086a.md": [
+    64724,
+    191
+   ],
+   "B086b.md": [
+    87555,
+    191
+   ],
+   "B086c.md": [
+    78025,
+    191
+   ],
+   "B086d.md": [
+    77033,
+    191
+   ],
+   "B086e.md": [
+    85591,
+    191
+   ],
+   "B092.1.md": [
+    0,
+    98860
+   ],
+   "B092.2.md": [
+    0,
+    142480
+   ],
+   "B092a.md": [
+    98701,
+    191
+   ],
+   "B092b.md": [
+    142331,
+    191
+   ],
+   "B094.1.md": [
+    0,
+    81218
+   ],
+   "B094.10.md": [
+    0,
+    50823
+   ],
+   "B094.2.md": [
+    0,
+    80942
+   ],
+   "B094.3.md": [
+    0,
+    109247
+   ],
+   "B094.4.md": [
+    0,
+    94925
+   ],
+   "B094.5.md": [
+    0,
+    92632
+   ],
+   "B094.6.md": [
+    0,
+    87147
+   ],
+   "B094.7.md": [
+    0,
+    47693
+   ],
+   "B094.8.md": [
+    0,
+    66364
+   ],
+   "B094.9.md": [
+    0,
+    64812
+   ],
+   "B094a.md": [
+    81189,
+    191
+   ],
+   "B094b.md": [
+    80913,
+    191
+   ],
+   "B094c.md": [
+    109125,
+    191
+   ],
+   "B094d.md": [
+    94896,
+    191
+   ],
+   "B094e.md": [
+    92603,
+    191
+   ],
+   "B094f.md": [
+    86890,
+    191
+   ],
+   "B094g.md": [
+    47664,
+    191
+   ],
+   "B094h.md": [
+    66302,
+    191
+   ],
+   "B094i.md": [
+    64769,
+    191
+   ],
+   "B094j.md": [
+    50539,
+    194
+   ],
+   "B097.1.md": [
+    0,
+    52105
+   ],
+   "B097a.md": [
+    51803,
+    191
+   ],
+   "UNIT-ANCHOR-2303.md": [
+    0,
+    2493
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: Units are the anchor + point beat ids (Hadi 23:02/23:08/23:29): 60 beat files carry ## UNIT (anchor) locked lines; new B035.1 B049.1 B052.1 B053.1; 24 letter beats renamed to point ids (alias + tombstones); units 21->17; 10 rows superseded, 4 duplicate, 21 retargeted, 372 beat ids canon; rows 10194/10204 BEAT-ID-RENAME/10234; tools accept B###.N (tests PASS); plan_ready 114/125 -> 124/129 (rename neutral)"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797136601.5154285
+ },
+ {
+  "job_id": "SYNC-MERGE-2340",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10174.md",
+   "jobs/ctx/2203.md",
+   "jobs/ctx/9966.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2340",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/hub_cache.json",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 159,
+  "lines_removed": 201,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

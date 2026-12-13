@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12 23:22 EST",
+ "generated": "2026-12-12 23:35 EST",
  "beats": 129,
  "overall": 92.9,
  "schema": "v2-11rows",
@@ -16,7 +16,7 @@
   "assets",
   "handoff"
  ],
- "plan_ready": 124,
+ "plan_ready": 123,
  "all_rows_met": 90,
  "req_overall": {
   "clock": 95.1,
@@ -93,7 +93,7 @@
   "assets",
   "clock"
  ],
- "gaps_open": 12,
+ "gaps_open": 13,
  "checked_rows": 3674,
  "units": [
   {
@@ -249,13 +249,13 @@
    "name": "Three at a time: purpose",
    "json_units": "unit-06",
    "first": "B057",
-   "last": "B062",
-   "beats": 6,
+   "last": "B065",
+   "beats": 9,
    "score": 100.0,
    "live_beats": 0,
    "status": "not built",
    "gaps_open": 0,
-   "checked": 186,
+   "checked": 269,
    "collections": [
     "b056-060",
     "b061-065"
@@ -275,36 +275,8 @@
    }
   },
   {
-   "name": "Step points to house",
-   "json_units": "unit-07",
-   "first": "B063",
-   "last": "B065",
-   "beats": 3,
-   "score": 100.0,
-   "live_beats": 0,
-   "status": "not built",
-   "gaps_open": 0,
-   "checked": 83,
-   "collections": [
-    "b061-065"
-   ],
-   "req": {
-    "clock": 100,
-    "cut": 100,
-    "frames": null,
-    "live": null,
-    "chatgpt": 100,
-    "hadi": 100,
-    "style": 100,
-    "concepts": 100,
-    "audio": 100,
-    "assets": 100,
-    "handoff": 100
-   }
-  },
-  {
    "name": "House local map",
-   "json_units": "unit-08",
+   "json_units": "unit-07",
    "first": "B066",
    "last": "B068",
    "beats": 3,
@@ -332,7 +304,7 @@
   },
   {
    "name": "Pull back: purposes",
-   "json_units": "unit-09",
+   "json_units": "unit-08",
    "first": "B071",
    "last": "B075.1",
    "beats": 6,
@@ -360,7 +332,7 @@
   },
   {
    "name": "Concept space",
-   "json_units": "unit-10",
+   "json_units": "unit-09",
    "first": "B076",
    "last": "B079",
    "beats": 4,
@@ -388,7 +360,7 @@
   },
   {
    "name": "The ball: islands",
-   "json_units": "unit-11",
+   "json_units": "unit-10",
    "first": "B079.1",
    "last": "B082.3",
    "beats": 7,
@@ -417,7 +389,7 @@
   },
   {
    "name": "Language space",
-   "json_units": "unit-12",
+   "json_units": "unit-11",
    "first": "B082.4",
    "last": "B086.4",
    "beats": 9,
@@ -446,7 +418,7 @@
   },
   {
    "name": "Phrases, definitions",
-   "json_units": "unit-13",
+   "json_units": "unit-12",
    "first": "B086.5",
    "last": "B094",
    "beats": 9,
@@ -475,7 +447,7 @@
   },
   {
    "name": "Ball bursts",
-   "json_units": "unit-14",
+   "json_units": "unit-13",
    "first": "B094.1",
    "last": "B094.4",
    "beats": 4,
@@ -503,7 +475,7 @@
   },
   {
    "name": "Reverse ness highway",
-   "json_units": "unit-15",
+   "json_units": "unit-14",
    "first": "B094.5",
    "last": "B094.10",
    "beats": 6,
@@ -531,14 +503,14 @@
   },
   {
    "name": "Sentences to book",
-   "json_units": "unit-16",
+   "json_units": "unit-15",
    "first": "B095",
    "last": "B102",
    "beats": 6,
    "score": 100.0,
    "live_beats": 0,
    "status": "not built",
-   "gaps_open": 0,
+   "gaps_open": 1,
    "checked": 77,
    "collections": [
     "b091-095",
@@ -561,7 +533,7 @@
   },
   {
    "name": "Bank",
-   "json_units": "unit-17",
+   "json_units": "unit-16",
    "first": "B105",
    "last": "B107-ALT-b",
    "beats": 3,
@@ -590,7 +562,7 @@
   },
   {
    "name": "Attention, prediction",
-   "json_units": "unit-18",
+   "json_units": "unit-17",
    "first": "B108",
    "last": "B109",
    "beats": 3,
@@ -755,28 +727,14 @@
     "unit-06"
    ],
    "first": "B057",
-   "last": "B062",
+   "last": "B065",
    "beats": [
     "B057",
     "B058",
     "B059",
     "B060",
     "B061",
-    "B062"
-   ],
-   "score": 1.0,
-   "score_pct": 100.0,
-   "status": "not built"
-  },
-  {
-   "id": "U7",
-   "name": "Step points to house",
-   "units": [
-    "unit-07"
-   ],
-   "first": "B063",
-   "last": "B065",
-   "beats": [
+    "B062",
     "B063",
     "B064",
     "B065"
@@ -786,10 +744,10 @@
    "status": "not built"
   },
   {
-   "id": "U8",
+   "id": "U7",
    "name": "House local map",
    "units": [
-    "unit-08"
+    "unit-07"
    ],
    "first": "B066",
    "last": "B068",
@@ -803,10 +761,10 @@
    "status": "not built"
   },
   {
-   "id": "U9",
+   "id": "U8",
    "name": "Pull back: purposes",
    "units": [
-    "unit-09"
+    "unit-08"
    ],
    "first": "B071",
    "last": "B075.1",
@@ -823,10 +781,10 @@
    "status": "not built"
   },
   {
-   "id": "U10",
+   "id": "U9",
    "name": "Concept space",
    "units": [
-    "unit-10"
+    "unit-09"
    ],
    "first": "B076",
    "last": "B079",
@@ -841,10 +799,10 @@
    "status": "not built"
   },
   {
-   "id": "U11",
+   "id": "U10",
    "name": "The ball: islands",
    "units": [
-    "unit-11"
+    "unit-10"
    ],
    "first": "B079.1",
    "last": "B082.3",
@@ -862,10 +820,10 @@
    "status": "not built"
   },
   {
-   "id": "U12",
+   "id": "U11",
    "name": "Language space",
    "units": [
-    "unit-12"
+    "unit-11"
    ],
    "first": "B082.4",
    "last": "B086.4",
@@ -885,10 +843,10 @@
    "status": "not built"
   },
   {
-   "id": "U13",
+   "id": "U12",
    "name": "Phrases, definitions",
    "units": [
-    "unit-13"
+    "unit-12"
    ],
    "first": "B086.5",
    "last": "B094",
@@ -908,10 +866,10 @@
    "status": "not built"
   },
   {
-   "id": "U14",
+   "id": "U13",
    "name": "Ball bursts",
    "units": [
-    "unit-14"
+    "unit-13"
    ],
    "first": "B094.1",
    "last": "B094.4",
@@ -926,10 +884,10 @@
    "status": "not built"
   },
   {
-   "id": "U15",
+   "id": "U14",
    "name": "Reverse ness highway",
    "units": [
-    "unit-15"
+    "unit-14"
    ],
    "first": "B094.5",
    "last": "B094.10",
@@ -946,10 +904,10 @@
    "status": "not built"
   },
   {
-   "id": "U16",
+   "id": "U15",
    "name": "Sentences to book",
    "units": [
-    "unit-16"
+    "unit-15"
    ],
    "first": "B095",
    "last": "B102",
@@ -966,10 +924,10 @@
    "status": "not built"
   },
   {
-   "id": "U17",
+   "id": "U16",
    "name": "Bank",
    "units": [
-    "unit-17"
+    "unit-16"
    ],
    "first": "B105",
    "last": "B107-ALT-b",
@@ -983,10 +941,10 @@
    "status": "not built"
   },
   {
-   "id": "U18",
+   "id": "U17",
    "name": "Attention, prediction",
    "units": [
-    "unit-18"
+    "unit-17"
    ],
    "first": "B108",
    "last": "B109",
@@ -4564,10 +4522,10 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 0,
-   "plan_ready": true,
+   "gaps_open": 1,
+   "plan_ready": false,
    "needed_missing": [],
-   "needed_gaps": 0,
+   "needed_gaps": 1,
    "ceremony_missing": [],
    "checked": 11,
    "clock_note": "CLOCK.md measured row",

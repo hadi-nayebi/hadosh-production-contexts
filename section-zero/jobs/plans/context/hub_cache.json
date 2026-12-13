@@ -1,5 +1,5 @@
 {
- "refreshed": "2026-12-12 23:08 EST",
+ "refreshed": "2026-12-12 23:36 EST",
  "branches": [
   "archer-stage3d",
   "archer-video-study",
@@ -180,6 +180,60 @@
  },
  "recent_jobs": [
   {
+   "sha": "7ecf9ad",
+   "date": "2026-12-13T04:34:53Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 23:34:52: 3 jobs (+2012 -963 lines, 79 files)"
+  },
+  {
+   "sha": "ab7d37b",
+   "date": "2026-12-13T04:32:03Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 23:32:00: 4 jobs (+266 -69 lines, 25 files)"
+  },
+  {
+   "sha": "a29bccd",
+   "date": "2026-12-13T04:28:37Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 23:28:35: 2 jobs (+3243 -3052 lines, 9 files)"
+  },
+  {
+   "sha": "79ac83e",
+   "date": "2026-12-13T04:25:50Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 23:25:48: 5 jobs (+206 -41 lines, 23 files)"
+  },
+  {
+   "sha": "f87decd",
+   "date": "2026-12-13T04:22:34Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 23:22:30: 8 jobs (+1385 -310 lines, 179 files)"
+  },
+  {
+   "sha": "3ce761f",
+   "date": "2026-12-13T04:19:52Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 23:19:49: 5 jobs (+1680 -542 lines, 329 files)"
+  },
+  {
+   "sha": "1346c7b",
+   "date": "2026-12-13T04:16:52Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 23:16:38: 3 jobs (+386 -85 lines, 27 files)"
+  },
+  {
+   "sha": "a75ac58",
+   "date": "2026-12-13T04:14:17Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 23:14:14: 4 jobs (+1047 -494 lines, 56 files)"
+  },
+  {
+   "sha": "e716f68",
+   "date": "2026-12-13T04:10:36Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 23:10:34: 4 jobs (+1834 -111 lines, 22 files)"
+  },
+  {
    "sha": "152999a",
    "date": "2026-12-13T04:07:38Z",
    "who": "Muse (Ravi)",
@@ -244,60 +298,6 @@
    "date": "2026-12-13T03:37:40Z",
    "who": "Muse (Ravi)",
    "msg": "batch 22:37:38: 5 jobs (+1028 -116 lines, 11 files)"
-  },
-  {
-   "sha": "a7d1645",
-   "date": "2026-12-13T03:35:18Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 22:35:15: 18 jobs (+3407 -73 lines, 59 files)"
-  },
-  {
-   "sha": "ead9900",
-   "date": "2026-12-13T03:30:25Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 22:30:21: 2 jobs (+6698 -720 lines, 155 files)"
-  },
-  {
-   "sha": "adb9927",
-   "date": "2026-12-13T02:39:13Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 21:39:11: 4 jobs (+540 -315 lines, 227 files)"
-  },
-  {
-   "sha": "b3ee12e",
-   "date": "2026-12-13T02:35:51Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 21:35:34: 4 jobs (+283 -101 lines, 18 files)"
-  },
-  {
-   "sha": "3b79516",
-   "date": "2026-12-13T02:32:33Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 21:32:30: 4 jobs (+2090 -1057 lines, 125 files)"
-  },
-  {
-   "sha": "e22d4f4",
-   "date": "2026-12-13T02:30:00Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 21:29:56: 3 jobs (+1497 -447 lines, 305 files)"
-  },
-  {
-   "sha": "d1d4e4b",
-   "date": "2026-12-13T02:27:05Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 21:27:03: 5 jobs (+455 -233 lines, 42 files)"
-  },
-  {
-   "sha": "5963f27",
-   "date": "2026-12-13T02:23:58Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 21:23:39: 4 jobs (+352 -105 lines, 14 files)"
-  },
-  {
-   "sha": "798bf0f",
-   "date": "2026-12-13T02:20:53Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 21:20:48: 7 jobs (+2279 -116 lines, 47 files)"
   }
  ],
  "merge": {
@@ -453,5 +453,5 @@
   "wordanim/eo-trailer-v2": "d53f790b5edb25d3ed157dfa03221c7b322a8b4d",
   "wordanim/intro-v3": "b6d8eb34f6a77f0aeaf9dac368192517fbe29861"
  },
- "calls": 4
+ "calls": 2
 }
