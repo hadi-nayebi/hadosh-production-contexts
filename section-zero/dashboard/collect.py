@@ -7,7 +7,8 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 85  # v85: any-panel last-good fallback (trend_dash SyntaxError blanked TRENDS 20:38); stamp_behind=owed not id-lag; workers corroborated; noema verdict takeover/xchk; film no-build-row note
+VERSION = 86  # v86: noema future-stamp >2m grace (collect-start NOW; n-545 21:14 in 21:13 collect) — recurrence class, workers v68 precedent
+# v85: any-panel last-good fallback (trend_dash SyntaxError blanked TRENDS 20:38); stamp_behind=owed not id-lag; workers corroborated; noema verdict takeover/xchk; film no-build-row note
 # v84: STATUS by file position (max() over history let 23:xx yesterday beat 20:12 today); trend_spawns from spawns.json trend rows
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
@@ -821,12 +822,19 @@ def noema(jl, sx):
             return datetime.datetime.strptime(s[:16], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
         except Exception: return None
     def ago(at):
+        # v86: NOW is collect START; panels read over ~60s, so a stamp 1-2m
+        # ahead (n-545 21:14 read in collect started 21:13:40) arrived during
+        # the collect, not from the future. Same >2m grace workers got in v68.
+        # Beyond grace: negative = real future stamp (v35).
         t = parse_at(at)
-        return round((NOW - t).total_seconds() / 60) if t else None  # v35: no clamp — negative = future stamp
+        if not t: return None
+        d = round((NOW - t).total_seconds() / 60)
+        return d if d < -2 else max(0, d)
     def future(at):
         # v45: compare minute starts, never rounded ago()<0.
+        # v86: >2m ahead only (collect-start clock, see ago()).
         t = parse_at(at)
-        return bool(t and t.replace(second=0, microsecond=0) > NOW.replace(second=0, microsecond=0))
+        return bool(t and t > NOW + datetime.timedelta(minutes=2))
     def at_hm(at):
         t = parse_at(at)
         return t.strftime('%H:%M') if t else (str(at or '')[11:16] or None)
