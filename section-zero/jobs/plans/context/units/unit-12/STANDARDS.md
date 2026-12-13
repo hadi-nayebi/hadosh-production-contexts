@@ -1,34 +1,26 @@
-> UNIT12-LOCK row 12800 (2026-12-13 07:04 EST): ids renumbered at lock — v6 B101.0a → B101.1, v6 B101.1 → B101.2 (BEAT_IDS.md). Numbers unchanged.
-
 # Unit 12 — STANDARDS for the transcript, PDF and builders
 
-Row 12741 LEARN-UNIT12-STANDARDS-V6 (Learning), 2026-12-13 06:51 EST.
-Source: `TRANSCRIPT_v6.md` (2026-12-13 06:47 EST; Hadi 06:44 link
-attention's context to the LLM context window, new B101.1 recalling
-Unit 11 B098; 16 spoken beats, B099–B102.3: language is tricky / bank
-between money and river families → two sentences → plain adding can't
-tell the banks apart → words read in context → earlier words change
-bank's meaning by direction → bank borrows, river/cash pull → every
-word borrows from every earlier word → unequal amounts → pass after
-pass → attention named + 2017 paper → context window recall, how far
-a word can look back, prompt words borrow → knobs → translations
-limited, need far more equations → hide-the-next-word → every page
-holds answers → guessing needs context, hinge to Unit 13).
-This file REPLACES the v5 standards (row 12364, measured on
-`TRANSCRIPT_v5.md`); the 15 unchanged beats keep their v5 measured
-rows (same narration, same method), B101.1 is newly measured, and
-every total/rule below is v6. **Stale v5 rules REMOVED/CHANGED (do
-not build):** v5 totals (281 words, 1,492 chars, ~369 syl, 15 spoken
-beats, 27 cards, Σ min beats 96.5 s, budget ~96.6 s, ~98–99 s with
-boundary holds); CPS >20 on 9/15 and >17 on 15/15 (now 10/16 and
-16/16); sentences >2 on 4/15 beats (now 5/16); reveal order
-attention → knobs directly (now attention → context window B101.1 →
-knobs); B101.2 as the beat immediately after the paper cards (the
-window pull-back now sits between, so title/link cards must clear
-before B101.1 letters CONTEXT WINDOW — never stacked); any reading
-of "context" in B099.3 as already the context window (B099.3 is the
-plain-English context line; the named window is recalled only at
-B101.1, after attention is named).
+Row 12917 LEARN-UNIT12-STANDARDS-LOCKED (Learning), 2026-12-13 07:18 EST.
+Source: `TRANSCRIPT_LOCKED.md` (locked by Hadi 2026-12-13 06:58 EST;
+16 spoken beats, B099–B102.3: language is tricky / bank between money
+and river families → two sentences → plain adding can't tell the banks
+apart → words read in context → earlier words change bank's meaning by
+direction → bank borrows, river/cash pull → every word borrows from
+every earlier word → unequal amounts → pass after pass → attention
+named + 2017 paper → context window recall (B101.1, Hadi 06:44 link
+to the LLM context window, recalling Unit 11 B098), how far a word can
+look back, prompt words borrow → knobs (B101.2) → translations limited,
+need far more equations → hide-the-next-word → every page holds
+answers → guessing needs context, hinge to Unit 13).
+History only (do not build from these ids): at lock (row 12800,
+2026-12-13 07:04 EST) the pre-lock draft ids were renumbered
+B101.0a → B101.1 and old B101.1 → B101.2 (BEAT_IDS.md); narration and
+visual text are byte-identical in sequence to that draft (recounted
+row 12917), so every id below is the locked id. Earlier superseded
+totals/rules are removed, not restated. Title/link cards must clear
+before B101.1 letters CONTEXT WINDOW — never stacked; "context" in
+B099.3 is plain English, the named window is recalled only at B101.1,
+after attention is named.
 Method: unit-10/STANDARDS.md §1, format mirrored from
 unit-13/STANDARDS.md; caps PACING.md (density ≤75%, pace 4.8–5.4
 syl/s, gaps 0.6–1.2 s, key-idea ~1.2 s, boundary 1.5–2 s),
@@ -37,9 +29,9 @@ LEGIBILITY.md (CPS ≤17 target / 20 hard, ≤7 s/card, ≤42 chars/line,
 DENSITY.md (events ≥0.5 s apart, ≤3–4 new/beat). **Hadi's decisions
 win; builder holds/splits only, no wording cuts; never edits PDF/
 JSON/transcript.** Nothing built yet: flags are design caps on the
-draft, not film breaches.
+locked transcript, not film breaches.
 
-## 1. Measured (script, v6 narration table parsed directly, row 12741)
+## 1. Measured (script, TRANSCRIPT_LOCKED.md narration table parsed directly, row 12917)
 
 Method: syllables vowel-group, silent-e dropped, overrides stated:
 attention 3, direction(s) 3, different 3, sentence(s) 2,
@@ -62,38 +54,38 @@ lower CPS; holding into pauses does.
 | B100.3 unequal amounts / river a lot, "the" ~nothing | 15 | 84 | ~20 | 3.7–4.2 (3.9) | **21.4** | 16.1 | 1 | 3 | 5.2 |
 | B100.4 again and again / meaning deeper | 19 | 103 | ~23 | 4.3–4.8 (4.5) | **22.8** | **17.1** | 2 | 2 | 6.0 |
 | B101 attention named / 2017 paper title | 20 | 112 | ~32 | 5.9–6.7 (6.3) | 17.8 | 13.4 | 2 | 2 | 8.4 |
-| B101.1 context window recall / look-back range / prompt borrows | 30 | 169 | ~43 | 8.0–9.0 (8.4) | **20.0** | 15.0 | 3 | 3 | 11.2 |
+| B101.1 context window recall / look-back range / prompt borrows | 30 | 169 | ~42 | 7.8–8.8 (8.2) | **20.5** | 15.4 | 3 | 3 | 11.0 |
 | B101.2 how much, to which / new knobs | 19 | 89 | ~20 | 3.7–4.2 (3.9) | **22.7** | **17.0** | 2 | 2 | 5.2 |
 | B102 translations limited / far more equations | 25 | 138 | ~35 | 6.5–7.3 (6.9) | **20.1** | 15.1 | 2 | 3 | 9.2 |
-| B102.1 hide the next word, guess it | 18 | 95 | ~23 | 4.3–4.8 (4.5) | **21.1** | 15.8 | 2 | 2 | 6.0 |
+| B102.1 hide the next word, guess it | 18 | 95 | ~22 | 4.1–4.6 (4.3) | **22.0** | 16.5 | 2 | 2 | 5.8 |
 | B102.2 every page holds the answers | 18 | 99 | ~26 | 4.8–5.4 (5.1) | 19.4 | 14.6 | 2 | 2 | 6.8 |
 | B102.3 guessing needs context / hinge | 20 | 97 | ~25 | 4.6–5.2 (4.9) | 19.8 | 14.8 | 2 | 1 | 6.5 |
 
-Totals: **311 words, 1,661 chars, ~412 syl, speech 76.3–85.8 s
-(mid 80.8 s), Σ min beats 107.7 s, 30 caption cards minimum,
+Totals: **311 words, 1,661 chars, ~410 syl, speech 75.9–85.4 s
+(mid 80.4 s), Σ min beats 107.2 s, 30 caption cards minimum,
 16 spoken beats, 0 silent. CPS speech-only >20 hard cap on 10/16
-lines (B101.1 20.0 is the marginal tenth), >17 target on 16/16
+lines (lowest of the ten B102 20.1; B101.1 20.5), >17 target on 16/16
 (best B101 17.8); over min beat 3/16 still marginally >17 (B099
 17.2, B100.4 17.1, B101.2 17.0 — each needs only +0.01–0.07 s
-beyond its min beat; B101.1 is clean at 15.0 over its min beat).
+beyond its min beat; B101.1 is clean at 15.4 over its min beat).
 Sentences >2 on 5/16 beats (B099, B100.1, B100.3, B101.1, B102 —
 3 each).** Cards: 3 on B101.1 (169 chars — the unit's longest
 beat, longest card set), 2 on twelve beats (all >84 chars: B099,
 B099.2, B100, B100.1, B100.2, B100.4, B101, B101.2, B102, B102.1,
 B102.2, B102.3), 1 on B099.1, B099.3, B100.3; no card breaches
-7 s once split. B101.1 alone adds +30 words / +169 chars / ~43 syl
-/ +11.2 s min beat over v5 — it is a full beat, not a tag line, and
+7 s once split. B101.1 alone is 30 words / 169 chars / ~42 syl /
+11.0 s min beat — it is a full beat, not a tag line, and
 must not be compressed into B101's or B101.2's pause time.
 
-**Unit budget ≈ 107.8 s as written**: Σ min beats 107.7 s (already
+**Unit budget ≈ 107.3 s as written**: Σ min beats 107.2 s (already
 includes the ≤75% density pause allowance per beat) + ~0.1 s CPS
 extensions on B099/B100.4/B101.2. Assumptions: no silent beat;
 B101's title + link cards stage sequentially inside its 8.4 s min
 beat (§2 — if the link card needs a separate post-speech hold, the
 floor rises by that hold); B101.1's pull-back, lettering and thread
-reach stage inside its 11.2 s min beat; no other floor beyond min
-beat. Before 1.5–2 s unit-boundary holds (≈109–110 s with them).
-Density at 107.8 s = 80.8/107.8 ≈ 75% — exactly at the ≤75% cap, so
+reach stage inside its 11.0 s min beat; no other floor beyond min
+beat. Before 1.5–2 s unit-boundary holds (≈108.8–109.3 s with them).
+Density at 107.3 s = 80.4/107.3 ≈ 74.9% — just under the ≤75% cap, so
 the min beats are binding: stealing pause time from any beat to fund
 another breaks density and CPS together.
 
@@ -118,7 +110,7 @@ another breaks density and CPS together.
   threads run back first, each bank arrow turns only under its
   pull sentence. B100.3 (3, 5.2 s): one card (84 chars); thickness
   staged per sentence (all threads → river thick → "the" hairline),
-  ≥0.5 s apart. B101.1 (3, 11.2 s): 3 cards at the sentence breaks
+  ≥0.5 s apart. B101.1 (3, 11.0 s): 3 cards at the sentence breaks
   (71 / 36 / 60 chars), events staged per sentence (below). B102
   (3, 9.2 s): card 1 = translations helped + limited, card 2 = far
   more equations; language-space glimpse under sentence 1 only,
@@ -129,7 +121,7 @@ another breaks density and CPS together.
   right now" is B098's exact phrase — keep the wording, do not
   paraphrase it into a second definition). Letter CONTEXT WINDOW
   exactly once in this unit, under sentence 1, held ≥1.1 s readable
-  (LEGIBILITY label floor; the 11.2 s min beat funds it), on the
+  (LEGIBILITY label floor; the 11.0 s min beat funds it), on the
   same window frame Unit 11 used — same shape/placement language, so
   the viewer recognises it rather than re-learning it. Do NOT
   re-teach the window (no size numbers, no token counts, no
@@ -139,7 +131,7 @@ another breaks density and CPS together.
   labelled. ATTENTION (B101) is not re-lettered here either: one
   lettered term per beat, sequential never simultaneous — B101's
   title/link cards clear before CONTEXT WINDOW appears.
-- **B101.1 staging (11.2 s min, ≤3–4 new events, ≥0.5 s apart):**
+- **B101.1 staging (11.0 s min, ≤3–4 new events, ≥0.5 s apart):**
   sentence 1 = pull back, river sentence now sits inside the window
   among many lines, CONTEXT WINDOW lettered once; sentence 2 =
   look-back range shown by thread reach to the window's far edge
@@ -149,7 +141,7 @@ another breaks density and CPS together.
   hold inside the min beat; tag any >1.2 s deliberate gap with a
   `why` in JSON, PACING rule 6). The window frame then dims/exits
   before the knobs line so B101.2 does not inherit its labels.
-- **Leak rule, v6 order — no threads before B100.1, no window before
+- **Leak rule, locked order — no threads before B100.1, no window before
   B101.1.** B099–B100 show bank between families, the two sentences,
   plain tip-to-tail sums failing, and earlier arrows brightening
   with NOTHING connecting yet (B100 visual as written); no thread,
@@ -207,8 +199,8 @@ another breaks density and CPS together.
   decide (look back only); no coefficient/weight/layer; no made-up
   terms; narration never describes the picture. Pace/density are
   placement rules — nothing forces a breach if min beats, CPS holds
-  and the B101/B101.1 card sequences above are budgeted (~107.8 s
-  unit, ~75% density).
+  and the B101/B101.1 card sequences above are budgeted (~107.3 s
+  unit, ~74.9% density).
 
 ## 3. ATOM candidates (named, NOT minted — pending ≥30 cap)
 
@@ -231,6 +223,6 @@ with deliberate-gap `why` tags; (f) B101.1 recall discipline —
 CONTEXT WINDOW lettered once ≥1.1 s on Unit 11's window frame, no
 PROMPT lettering, no re-teach visuals/numbers, window dims before
 B101.2 knobs, events staged per sentence ≥0.5 s apart inside the
-11.2 s min beat. Re-measure on real takes (pace, CPS, gaps) and
+11.0 s min beat. Re-measure on real takes (pace, CPS, gaps) and
 rendered frames (label counts/heights, thread counts) before any
 of these is called a film breach.

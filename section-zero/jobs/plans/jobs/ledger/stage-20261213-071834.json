@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ATOM-B036-PERP-DRAW-ANCHOR",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B036 perp-size/perp-history draw+opacity re-anchored to ASR straight onset film 267.049 (local 259.31616), draw 0.5s then hold",
+  "files": [
+   "system/scenes/section-zero/b036-040.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "6edc9dd3200623119487ad9a28d4b594a8ec50ee"
+ }
+]

@@ -1,0 +1,474 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-071834.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 6edc9dd ledger (1 jobs)",
+  "enqueued_at": 1797164314.5304053
+ },
+ {
+  "job_id": "CONVERGE-0705-1213",
+  "author": "ravi",
+  "files": [
+   "context/B063.md",
+   "context/B065.md",
+   "context/reports/CONVERGE-0705-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/12860.md"
+  ],
+  "lines_added": 92,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B063.md": [
+    119263,
+    121326
+   ],
+   "B065.md": [
+    142541,
+    143409
+   ],
+   "CONVERGE-0705-1213.md": [
+    0,
+    1095
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "merge n-700/n-701/t-061 B063 3256 proof + n-694/n-701 B065 12404 claimed; fix status cites + lesson bullets; lessons L-499..L-508",
+  "enqueued_at": 1797164344.4388454
+ },
+ {
+  "job_id": "CTX-GAP-0713-A",
+  "author": "ravi",
+  "files": [
+   "context/B088.3.md",
+   "context/B088.4.md",
+   "context/B095.1.md",
+   "context/B095.2.md",
+   "jobs/ctx/12924.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B088.3.md": [
+    2391,
+    3186
+   ],
+   "B088.4.md": [
+    1799,
+    2594
+   ],
+   "B095.1.md": [
+    1805,
+    2603
+   ],
+   "B095.2.md": [
+    1767,
+    2565
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "re-anchor 12 stale pre-lock gaps B088.3/B088.4/B095.1/B095.2 to TRANSCRIPT_LOCKED + owner rows 11762/11822; B002-B008/B059.1/B068.1 pointers verified build-owed",
+  "enqueued_at": 1797164370.6429083
+ },
+ {
+  "job_id": "LEARN-UNIT14-STANDARDS-LOCKED",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-UNIT14-STANDARDS-LOCKED.md",
+   "context/units/unit-14/STANDARDS.md",
+   "jobs/ctx/12937.md"
+  ],
+  "lines_added": 114,
+  "lines_removed": 24,
+  "beat_bytes": {
+   "LEARN-UNIT14-STANDARDS-LOCKED.md": [
+    0,
+    3250
+   ],
+   "STANDARDS.md": [
+    15923,
+    16684
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit14 STANDARDS re-measured vs locked v4: narration identical, recount 173w/959c/~236syl caps stand, stale draft cites fixed",
+  "enqueued_at": 1797164381.2469413
+ },
+ {
+  "job_id": "LEARN-UNIT12-STANDARDS-V6",
+  "author": "ravi",
+  "files": [
+   "context/B099.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B099.md": [
+    78721,
+    79541
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-0713 LEARN-UNIT12-STANDARDS-V6",
+  "enqueued_at": 1797164382.6143546
+ },
+ {
+  "job_id": "REVIEW-12766",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12766.md",
+   "jobs/ctx/12887.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "effective yes ok6 wrong0 music_fill check exit0 write byte-identical cb927a8a validator 15/36 stale0",
+  "enqueued_at": 1797164390.6561265
+ },
+ {
+  "job_id": "LEARN-UNIT12-STANDARDS-LOCKED",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-UNIT12-STANDARDS-LOCKED.md",
+   "context/units/unit-12/STANDARDS.md",
+   "jobs/ctx/12917.md"
+  ],
+  "lines_added": 132,
+  "lines_removed": 51,
+  "beat_bytes": {
+   "LEARN-UNIT12-STANDARDS-LOCKED.md": [
+    0,
+    3964
+   ],
+   "STANDARDS.md": [
+    15503,
+    14995
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit12 STANDARDS re-measured on locked transcript: 311w/1661c/~410syl budget107.3s, B101.1/B102.1 syl corrected, stale draft cites swept",
+  "enqueued_at": 1797164398.4523568
+ },
+ {
+  "job_id": "TLDR-0648-1213",
+  "author": "ravi",
+  "files": [
+   "context/B036.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B036.md": [
+    96417,
+    96417
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-0713 TLDR-0648-1213",
+  "enqueued_at": 1797164399.6411042
+ },
+ {
+  "job_id": "UPDF-FIX-U11-FRESH",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12880.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "review REV-0713 UPDF-FIX-U11-FRESH",
+  "enqueued_at": 1797164411.9173026
+ },
+ {
+  "job_id": "UPDFCTX-U14-0713",
+  "author": "ravi",
+  "files": [
+   "context/B107.4.md",
+   "context/B108.md",
+   "context/B109.md",
+   "context/units/unit-14/desc_check_0713.md",
+   "jobs/ctx/12958.md"
+  ],
+  "lines_added": 186,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B107.4.md": [
+    0,
+    2108
+   ],
+   "B108.md": [
+    60074,
+    60387
+   ],
+   "B109.md": [
+    69346,
+    70198
+   ],
+   "desc_check_0713.md": [
+    0,
+    6435
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit14 anchor 11/11 beats 15/15 sentences verbatim; desc_check_0713 gate defects (u14 no desc/consolidation, u11 keepout 17/17 + consolidation version v0); B108/B109 superseded stamps + 8 legacy src cite repairs; B107.4 curiosity PROPOSED",
+  "enqueued_at": 1797164477.2311978
+ },
+ {
+  "job_id": "UPDF-FIX-U13-PANELS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12750.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "REV-0713 panels 14/18 progress",
+  "enqueued_at": 1797164483.3574731
+ },
+ {
+  "job_id": "SYNC-MERGE-0722",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10234.md",
+   "jobs/ctx/10488.md",
+   "jobs/ctx/10498.md",
+   "jobs/ctx/10628.md",
+   "jobs/ctx/10886.md",
+   "jobs/ctx/11021.md",
+   "jobs/ctx/11236.md",
+   "jobs/ctx/11762.md",
+   "jobs/ctx/11822.md",
+   "jobs/ctx/12530.md",
+   "jobs/ctx/12540.md",
+   "jobs/ctx/12560.md",
+   "jobs/ctx/12762.md",
+   "jobs/ctx/12770.md",
+   "jobs/ctx/1514.md",
+   "jobs/ctx/1515.md",
+   "jobs/ctx/1516.md",
+   "jobs/ctx/1517.md",
+   "jobs/ctx/1518.md",
+   "jobs/ctx/1519.md",
+   "jobs/ctx/1520.md",
+   "jobs/ctx/1521.md",
+   "jobs/ctx/1526.md",
+   "jobs/ctx/1528.md",
+   "jobs/ctx/1530.md",
+   "jobs/ctx/1532.md",
+   "jobs/ctx/1534.md",
+   "jobs/ctx/1536.md",
+   "jobs/ctx/1537.md",
+   "jobs/ctx/1538.md",
+   "jobs/ctx/1715.md",
+   "jobs/ctx/1717.md",
+   "jobs/ctx/1718.md",
+   "jobs/ctx/1719.md",
+   "jobs/ctx/1721.md",
+   "jobs/ctx/1722.md",
+   "jobs/ctx/1723.md",
+   "jobs/ctx/1724.md",
+   "jobs/ctx/1725.md",
+   "jobs/ctx/1726.md",
+   "jobs/ctx/1727.md",
+   "jobs/ctx/1728.md",
+   "jobs/ctx/1729.md",
+   "jobs/ctx/1730.md",
+   "jobs/ctx/1731.md",
+   "jobs/ctx/1732.md",
+   "jobs/ctx/1733.md",
+   "jobs/ctx/1734.md",
+   "jobs/ctx/1735.md",
+   "jobs/ctx/1736.md",
+   "jobs/ctx/1737.md",
+   "jobs/ctx/1738.md",
+   "jobs/ctx/1739.md",
+   "jobs/ctx/1740.md",
+   "jobs/ctx/1741.md",
+   "jobs/ctx/1742.md",
+   "jobs/ctx/1743.md",
+   "jobs/ctx/1744.md",
+   "jobs/ctx/1745.md",
+   "jobs/ctx/1746.md",
+   "jobs/ctx/1747.md",
+   "jobs/ctx/1748.md",
+   "jobs/ctx/1749.md",
+   "jobs/ctx/1750.md",
+   "jobs/ctx/1751.md",
+   "jobs/ctx/1752.md",
+   "jobs/ctx/1753.md",
+   "jobs/ctx/1839.md",
+   "jobs/ctx/1840.md",
+   "jobs/ctx/1841.md",
+   "jobs/ctx/1842.md",
+   "jobs/ctx/1843.md",
+   "jobs/ctx/1844.md",
+   "jobs/ctx/1845.md",
+   "jobs/ctx/1846.md",
+   "jobs/ctx/1847.md",
+   "jobs/ctx/1848.md",
+   "jobs/ctx/1849.md",
+   "jobs/ctx/1850.md",
+   "jobs/ctx/1851.md",
+   "jobs/ctx/1852.md",
+   "jobs/ctx/1853.md",
+   "jobs/ctx/1854.md",
+   "jobs/ctx/1855.md",
+   "jobs/ctx/1856.md",
+   "jobs/ctx/1857.md",
+   "jobs/ctx/1858.md",
+   "jobs/ctx/1859.md",
+   "jobs/ctx/1860.md",
+   "jobs/ctx/1861.md",
+   "jobs/ctx/1862.md",
+   "jobs/ctx/1863.md",
+   "jobs/ctx/1864.md",
+   "jobs/ctx/1865.md",
+   "jobs/ctx/1866.md",
+   "jobs/ctx/1867.md",
+   "jobs/ctx/1868.md",
+   "jobs/ctx/1869.md",
+   "jobs/ctx/1870.md",
+   "jobs/ctx/1871.md",
+   "jobs/ctx/1872.md",
+   "jobs/ctx/1983.md",
+   "jobs/ctx/1984.md",
+   "jobs/ctx/1985.md",
+   "jobs/ctx/1986.md",
+   "jobs/ctx/1987.md",
+   "jobs/ctx/1988.md",
+   "jobs/ctx/1989.md",
+   "jobs/ctx/2220.md",
+   "jobs/ctx/2242.md",
+   "jobs/ctx/2253.md",
+   "jobs/ctx/2309.md",
+   "jobs/ctx/2334.md",
+   "jobs/ctx/3256.md",
+   "jobs/ctx/3294.md",
+   "jobs/ctx/3300.md",
+   "jobs/ctx/3318.md",
+   "jobs/ctx/3324.md",
+   "jobs/ctx/3348.md",
+   "jobs/ctx/3354.md",
+   "jobs/ctx/5332.md",
+   "jobs/ctx/5333.md",
+   "jobs/ctx/5334.md",
+   "jobs/ctx/5337.md",
+   "jobs/ctx/5338.md",
+   "jobs/ctx/5339.md",
+   "jobs/ctx/5342.md",
+   "jobs/ctx/5344.md",
+   "jobs/ctx/5345.md",
+   "jobs/ctx/5346.md",
+   "jobs/ctx/5347.md",
+   "jobs/ctx/5348.md",
+   "jobs/ctx/5350.md",
+   "jobs/ctx/5351.md",
+   "jobs/ctx/5352.md",
+   "jobs/ctx/5353.md",
+   "jobs/ctx/5354.md",
+   "jobs/ctx/5355.md",
+   "jobs/ctx/5360.md",
+   "jobs/ctx/5361.md",
+   "jobs/ctx/5362.md",
+   "jobs/ctx/5465.md",
+   "jobs/ctx/5507.md",
+   "jobs/ctx/5509.md",
+   "jobs/ctx/5510.md",
+   "jobs/ctx/5511.md",
+   "jobs/ctx/5512.md",
+   "jobs/ctx/5513.md",
+   "jobs/ctx/5520.md",
+   "jobs/ctx/5521.md",
+   "jobs/ctx/5527.md",
+   "jobs/ctx/5531.md",
+   "jobs/ctx/5532.md",
+   "jobs/ctx/5537.md",
+   "jobs/ctx/5538.md",
+   "jobs/ctx/5913.md",
+   "jobs/ctx/5914.md",
+   "jobs/ctx/6065.md",
+   "jobs/ctx/6066.md",
+   "jobs/ctx/6067.md",
+   "jobs/ctx/6068.md",
+   "jobs/ctx/6193.md",
+   "jobs/ctx/6194.md",
+   "jobs/ctx/6195.md",
+   "jobs/ctx/6196.md",
+   "jobs/ctx/6488.md",
+   "jobs/ctx/8131.md",
+   "jobs/ctx/8584.md",
+   "jobs/ctx/8594.md",
+   "jobs/ctx/8634.md",
+   "jobs/ctx/9946.md"
+  ],
+  "lines_added": 1076,
+  "lines_removed": 339,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 171 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0722",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-11/v1work/render/p05.proj.json",
+   "context/units/unit-11/v1work/render/p10.proj.json",
+   "context/units/unit-12/desc_v1.json",
+   "context/units/unit-12/v1work/make_desc_u12.py",
+   "context/units/unit-12/v1work/render/p05.proj.json",
+   "context/units/unit-12/v1work/render/p07.proj.json",
+   "context/units/unit-12/v1work/render/p08.proj.json",
+   "context/units/unit-13/FRESH_CHECK_BRIEF_v1.md",
+   "context/units/unit-14/desc_v1.json",
+   "context/units/unit-14/v1work/gen_shots_u14.py",
+   "context/units/unit-14/v1work/make_desc_u14.py",
+   "context/units/unit-14/v1work/scene_u14_v1.py",
+   "context/units/unit-14/v1work/shots_u14_v1.json"
+  ],
+  "lines_added": 1218,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "FRESH_CHECK_BRIEF_v1.md": [
+    0,
+    3470
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]

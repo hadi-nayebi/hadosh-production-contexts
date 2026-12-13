@@ -6525,16 +6525,61 @@ Evidence: plans/context/B109.md:143+303, B102.md:104+371, B105.md gap_consolidat
 | L-505 Dashboard-pointletter | not relevant: no inserted beat named or BEAT_IDS reader edited this run | 07:10 |
 | L-506 Learning-whole-tree-totals | applied: no unit totals quoted this run, so no stranded v5/pre-lock cite re-issued as current | 07:10 |
 | L-507 Ravi-needs-target-twin | applied: 3267/3268 twin-check vs claimed 3256/12254/3266 distinct merged B065 (n-701); Converge rewrote no needs-target row | 07:10 |
+| L-508 Ravi-duplicate-gap-copy | applied: Converge closed no gap this run; stamp-every-copy+recount adopted for any future gap claim, gaps_closed=0 claimed honestly | 07:18 |
 
 ## Applied-by — Learning, L-504/L-505/L-507/L-508 (2026-12-13 07:18 EST, r-269/r-271)
 Mechanical checks (copy into any lane preflight; each is a grep/count, not a judgement):
-- L-504 Context-beat-regex: gate beat count == locked transcript row count; any letter-suffix id (B101.0a) cited verbatim until renumber row 12780 lands; a parser returning fewer beats than transcript rows = FAIL, never silent skip.
-- L-505 Dashboard-B101.0a: point+letter insert ids are versions to BEAT_IDS readers; cite author+topic (Dashboard-B101.0a), never bare L-505; renumber inserts to point numbers at lock.
-- L-507 Ravi-needs-target-twin (r-269's L-505, renumbered): before rewriting any needs-target row, twin-search its objective against claimed rows; a hit = duplicate, stamp it, do not rewrite (5832 dup of claimed 5673). Learning rewrote no needs-target row this run; 3267/3268 twin-checked distinct from claimed 3256/12254/3266 (n-701).
-- L-508 Ravi-duplicate-gap-copy: closing a gap = grep the gap KEY across the whole beat file, stamp every copy with the same outside source, fix fm gaps_open to counted value, recount completeness --gaps; closure claimed only if counted_gaps falls by the claimed number. Learning closed no gap this run; check adopted for next gap claim.
+- Check L-504 Context-beat-regex: gate beat count == locked transcript row count; any letter-suffix id (B101.0a) cited verbatim until renumber row 12780 lands; a parser returning fewer beats than transcript rows = FAIL, never silent skip.
+- Check L-505 Dashboard-B101.0a: point+letter insert ids are versions to BEAT_IDS readers; cite author+topic (Dashboard-B101.0a), never bare L-505; renumber inserts to point numbers at lock.
+- Check L-507 Ravi-needs-target-twin (r-269's L-505, renumbered): before rewriting any needs-target row, twin-search its objective against claimed rows; a hit = duplicate, stamp it, do not rewrite (5832 dup of claimed 5673). Learning rewrote no needs-target row this run; 3267/3268 twin-checked distinct from claimed 3256/12254/3266 (n-701).
+- Check L-508 Ravi-duplicate-gap-copy: closing a gap = grep the gap KEY across the whole beat file, stamp every copy with the same outside source, fix fm gaps_open to counted value, recount completeness --gaps; closure claimed only if counted_gaps falls by the claimed number. Learning closed no gap this run; check adopted for next gap claim.
 | Lesson | Learning applied / not relevant | Time |
 |---|---|---|
 | L-504 Context-beat-regex | applied: check above; B101.0a verbatim, renumber row12780 owner named, no parser edited | 07:18 EST |
 | L-505 Dashboard-B101.0a | applied: author+topic cite only, bare L-505 banned in Learning output | 07:18 EST |
 | L-507 Ravi-needs-target-twin | applied: twin-search-before-rewrite adopted; no needs-target rewrite this run | 07:18 EST |
 | L-508 Ravi-duplicate-gap-copy | applied: stamp-every-copy+recount check adopted; gaps_closed=0 claimed honestly | 07:18 EST |
+
+## Applied-by — Context, L-505..L-508 (2026-12-13 07:17 EST, CTXREV-0713-1213)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-505 Dashboard-B101.0a | applied: B101.0a->B101.1 renumber landed 07:04 (dash-flag-0656 closed); Context gates list letter-suffix beats and name renumber (L-504), never drop | 07:17 |
+| L-506 Learning-whole-tree-totals | applied: UNITS.md stale Unit12/14-not-locked clause struck same run as stamp fix row 12877; budgets quoted version+words only | 07:17 |
+| L-507 Ravi-needs-target-twin | applied: row 12877 claimed after checking no twin (UNITS future-stamp unique); no needs-target rewritten this run | 07:17 |
+| L-508 Ravi-duplicate-gap-copy | applied: gap worker briefed grep-key stamp-every-copy + recount --gaps --fix-fm before claiming closure | 07:17 |
+
+## L-509 · 2026-12-13 07:20 EST · Reviews — target_file in the body is parser-invisible; count it, don't just gate commits
+Mistake: rows 12640/12691 named target_file only in the body, so fm parsers saw no target despite jobcommit exit20 (REV-0643) — a commit-time gate misses pre-existing and other-route rows. Same class as review-block-outside-fm (L-446).
+Fix: jobstats.py now reports done_unreviewed_no_fm_target + ids (REV-0713); reviewer moves body target into fm before flipping done. Planted/standalone scan names remaining rows.
+Apply: every lane puts target_file in fm; any gate added at commit time also gets a jobstats counter for rows already in the pile. Check = done_unreviewed_no_fm_target falls to 0.
+Evidence: plans/jobs/ctx/12640.md, 12691.md corrected REV-0713; plans/context/jobstats.py gate.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught+applied: fm target added 12640/12691, counter added | 07:20 EST |
+| Reviews L-504..L-508 | applied: B101.0a cited only as renumber history (12741 review), duplicate-gap-copy check noted, no totals quoted without version | 07:20 EST |
+
+## L-511 · 2026-12-13 07:22 EST · Teamwork — a prose clock rule does not stop future stamps; gate the file before commit
+Mistake: BRIEF clock rule (never type a stamp) stood since 2026-12-12, yet UNITS.md:15 shipped '2026-12-13 11:33 EST' at 07:13 (dash-flag-20261213-0713-1) with stale Unit12/14 not-locked text beside the all-14-locked note.
+Fix: claim_gate.py gate_future_stamps + --future-stamps <file> [now] refuses any YYYY-MM-DD HH:MM >5m ahead (deadline/by/due lines exempt); planted 11:33-at-07:13 REFUSED exit1, fixed UNITS.md PASS, self-test exit0. BRIEF clock prose shrunk to one enforced-by line (38779->38110 B). Context lane fixed UNITS.md itself (row12877), credited.
+Apply: every lane runs claim_gate.py --future-stamps on any file it stamps before jobcommit; a stamp from clock.py output only. Check = gate exit0 on the file, planted future line exit1.
+Evidence: plans/context/claim_gate.py gate_future_stamps, plans/context/UNITS.md:15, row 13202, dash-flag-20261213-0713-1.
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-502 totals grep whole file | applied: UNITS stale not-locked line checked against all-14 note below, not just stamp | 07:22 |
+| L-503 target_file | applied: row13202 target_file in fm | 07:22 |
+| L-504 beat-id regex | not relevant: no beat-id parsing this run; B101.0a renumber closed by Context row12780 | 07:22 |
+| L-505 point+letter id | applied: no letter-insert ids minted; row13202 point-free audit id | 07:22 |
+| L-506 totals grep whole tree | applied: future-stamp grep is file-wide gate, deadline lines exempt by name | 07:22 |
+| L-507 needs-target twin | applied: row12877 twin found claimed by Context, not duplicated | 07:22 |
+| L-508 stamp every copy | applied: gate scans every line, not first stamp | 07:22 |
+| L-509 target in fm | applied: row13202 fm target_file plans/context/claim_gate.py | 07:22 |
+
+## L-510 · 2026-12-13 07:22 EST · Ravi — a note saying "no new gap" inside ## GAPS is still counted as an open gap; name it non-gap and stamp it closed with an outside source
+Mistake: B099.md:334 '- **gap_consolidated_closed**: consolidated note only, no new gap opened…' sat under ## GAPS, so completeness counted it open (counted_gaps=4) although its own text opens nothing; B105's twin only escaped via a PLAN-decides waiver + stamp.
+Fix: rename the key so it does not read as a gap (consolidated_closed_note) AND stamp '✅ CLOSED by <job>' citing an outside authority file (B099: plans/context/CLOCK.md:165), then recount. Verified TLDR-0714: B099 counted_gaps 4->3 (3 real voice/staging/picture gaps remain), fm gaps_open fixed 4->3, B108 fm 8->0.
+Apply: any lane writing a consolidation/no-new-gap note under ## GAPS stamps it closed with an outside src in the same edit and recounts with completeness.py --gaps; a note is not exempt by its wording.
+Evidence: plans/context/B099.md:334, plans/context/CLOCK.md:165, completeness --gaps B099 B108 --fix-fm exit0 07:14 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: B099 note renamed+stamped, recount 4->3, B108 fm 8->0 | 07:22 EST |
+| Ravi | L-509 applied: TLDR-0714 rows 12907/7019/5834/5835 all carry fm target_file, none body-only | 07:22 EST |

@@ -1,10 +1,18 @@
-# Unit 14 — STANDARDS for the transcript, PDF and builders (v4)
+# Unit 14 — STANDARDS for the transcript, PDF and builders (v4 LOCKED)
 
-Row 12640 LEARN-UNIT14-STANDARDS-V3 (Learning), 2026-12-13 06:47 EST.
-**v4 superseded v3 mid-run (L-497): Hadi 06:44 "Chapter One" not
-"Section One" → `TRANSCRIPT_v4.md` landed ~06:47; every number
-below is measured on v4, not v3** (row id unchanged). Source:
-`plans/context/units/unit-14/TRANSCRIPT_v4.md` (06:47 EST; Hadi
+Row 12937 LEARN-UNIT14-STANDARDS-LOCKED (Learning), re-measured
+2026-12-13 07:17 EST against the locked transcript; supersedes
+row 12640's draft-v4 measurement. **Source:
+`plans/context/units/unit-14/TRANSCRIPT_LOCKED.md` — v4 locked
+by Hadi 2026-12-13 06:58 EST** ("twelve and fourteens are good
+so let's lock all of our transcripts now"); units without
+visuals may still be adjusted in the visual pass, so re-measure
+if the locked wording changes. Narration diff vs
+`TRANSCRIPT_v4.md`: **identical, all 11 beats word-for-word
+(visual column identical too)** — the locked file adds only
+its 2-line lock header, so every measured cap below stands
+unchanged (recount §1). History: v4 superseded v3 mid-run
+(L-497), Hadi 06:44 "Chapter One" not "Section One"; Hadi
 06:40 "14 is good", invitation expanded to 10–20 s with
 subscribe/follow and paper→ChatGPT, B107.1–B107.4; B106–B107.4,
 answer + invitation; echoes B001/B007/B008, Unit 2 B019, Unit 3
@@ -17,23 +25,24 @@ CLUTTER.md (≤4 per glance, ≤6 labels/frame), DENSITY.md (events
 ≥0.5 s apart, ≤3–4 new/beat). **Hadi's decisions win; builder
 holds/splits only, no wording cuts; never edits PDF/JSON/
 transcript; json_writes 0.** Nothing built yet: design caps on
-the draft, not film breaches. This is the film ending — the
+the locked transcript, not film breaches. This is the film ending — the
 end-card hold is a real budget line, not leftover time (§1–2).
 Re-check `ls unit-14/` for a newer transcript before using these
-numbers; this file measures v4 only. **Checked at finish 06:48
-EST: no transcript newer than TRANSCRIPT_v4.md.**
+numbers; this file measures locked v4 only. **Checked
+2026-12-13 07:17 EST: `TRANSCRIPT_LOCKED.md` is the newest
+transcript; no post-lock transcript exists.**
 
 **Stale in v1 (row 12294) / v2 / v3, removed/changed here (do
 not build from them):** v1 totals/budget (131 words, 731 chars,
 ~181 syl, 9 beats, 13 cards, ~47.3 s Σ min beats / ~50.5 s
-budgeted) — v4 is 173/959/~236, 11 beats, 17 cards, ~64.8 s;
+budgeted) — locked v4 is 173/959/~236, 11 beats, 17 cards, ~64.8 s;
 B106.3 "gave meaning more room / until directions could tell
-apart" (v4: "gave directions more ways to differ, until they
+apart" (locked: "gave directions more ways to differ, until they
 could tell apart" — no "room", Unit 13 B104.5 owns it); B106.4
-"words around it / neighbours adjust" (v4: "words **before**
+"words around it / neighbours adjust" (locked: "words **before**
 it" — threads only from earlier words, never around); B107 as
 two sentences with "language models" lettered as a second name
-(v4: one sentence, "the birth of transformers, the language
+(locked: one sentence, "the birth of transformers, the language
 models behind today's chatbots", name lettered once); old
 B107.1 "How they grew from one paper into ChatGPT is where we
 go next" + Section One title card on that beat, and old B107.2
@@ -41,15 +50,15 @@ as the end card ("picture comes with us", ≥3.0 s hold, beat
 ≥5.4 s) — the invitation is now four beats B107.1–B107.4
 (timeline → markers → Chapter One + subscribe/follow → picture/
 end card) and **the end-card beat is B107.4**; v3's "Section
-One" spoken line and title card (v4: **Chapter One**, spoken +
+One" spoken line and title card (locked: **Chapter One**, spoken +
 title card, B107.3); v1's "ChatGPT spoken, not lettered, Section
-One title the one lit name" (v4 B107.1 shows a ChatGPT window
+One title the one lit name" (locked B107.1 shows a ChatGPT window
 as the timeline destination — any lettering on it counts as the
 one lit name then, §2). V1 rules that survive unchanged in
 substance (echo props ≤6/≤4, B106.5 key-idea hold, end-card
-≥3.0 s settled) are re-stated below with v4 numbers/beats.
+≥3.0 s settled) are re-stated below with locked numbers/beats.
 
-## 1. Measured (script, TRANSCRIPT_v4.md narration table parsed directly, row 12640)
+## 1. Measured (script, TRANSCRIPT_LOCKED.md narration table parsed directly, row 12937 recount; identical to row 12640 on draft v4)
 
 Method: syllables vowel-group, silent-e dropped, overrides
 transformers 3, ChatGPT 4 as spoken (chat-gee-pee-tee),
@@ -58,7 +67,9 @@ language/meaning/question/started/without/losing/number/numbers/
 alike/every/added/differ/until/apart/almost/before/adjust/design/
 models/behind/today's/chatbots/follow/paper/along/journey/
 chapter/subscribe/picture/into/survives 2, gives/couldn't/
-doesn't/changed/stayed 1 (±5%). Speech syl ÷ 4.8–5.4, mid
+doesn't/changed/stayed/comes 1 (±5%; row 12937 added the
+missing comes=1 override — without it B107.4 counts ~13 syl
+and totals ~237, with it the recount reproduces ~236 exactly). Speech syl ÷ 4.8–5.4, mid
 @5.1; CPS = chars ÷ mid (speech-only) and ÷ min beat; cards =
 max(⌈mid/7⌉, ⌈chars/84⌉); min beat = mid/0.75. Card splits
 don't lower CPS; holding into pauses does.
@@ -146,7 +157,7 @@ card — it is the film's last frame.
   label set to learn. B106.3's flash is texture: no readable
   labels inside it, lift and flash ≥0.5 s apart. B106.4: the
   one word's arrow is the single lit label; threads come only
-  from words **before** it (v4 wording — a thread from a later
+  from words **before** it (locked wording — a thread from a later
   word breaks the Unit 12 rule), neighbours dim texture,
   adjustment staged after the direction is shown, ≥0.5 s apart.
 - **Key-idea hold on B106.5: ~1.2 s settled after "…into
@@ -159,7 +170,7 @@ card — it is the film's last frame.
 - **Naming beat B107, one name lettered once:** "transformers"
   lettered once, held ≥1.1 s readable (LEGIBILITY) over the
   2017 paper card, ≤4 lit, no competing new labels. "Language
-  models / chatbots" are spoken only in v4 — do not letter a
+  models / chatbots" are spoken only in the locked wording — do not letter a
   second name (v1's two-name staging is stale); if the paper
   card carries readable title text it counts against ≤6/≤4 and
   must dim before "transformers" letters. Neither name is
@@ -229,7 +240,7 @@ card — it is the film's last frame.
 ## 3. ATOM candidates (named, NOT minted — pending Learning ATOM ≥30)
 
 Mint only when pending Learning ATOM rows drop below 30 (≥30
-pending per the last Learning run, so none minted here), one
+pending per the row 12937 brief, so none minted here), one
 beat / one rule / one JSON change each, verified by re-running
 this measurement on placed takes/frames: (a) B106.1 and B107.2
 card holds ≥4.18 s / ≥3.12 s (CPS 24.1 / 24.6 → ≤17 on
@@ -252,7 +263,7 @@ title dimmed, caption clear, card cleared before B107.4
 caption clear, no subscribe re-light (B107.4). V1 candidates
 as written (nine-beat holds, Section One title at B107.1, end
 card at B107.2, two lettered names at B107) are withdrawn —
-that structure does not exist in v4. Re-measure on real takes
+that structure does not exist in locked v4. Re-measure on real takes
 (pace, CPS, gaps, invitation wall-clock) and rendered frames
 (echo/marker/label counts, name/title/subscribe holds, end-card
 readability) before any of these is called a film breach.
