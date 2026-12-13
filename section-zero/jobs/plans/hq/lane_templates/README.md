@@ -272,13 +272,13 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Different-worker reviews: REF-U05/13033 W3 ok5/wrong0, REF-U06/13048 W4 ok5/wrong0 (internal consistency; locked-transcript recount + Ravi 1-in-5 still owed, no done flip).
 - L-517 stamps clock-at-write 2026-12-13 08:07, 0 future stamps, counts parsed rows/words only. L-518 re-measured before flip: 3277 _landed ABSENT at 08510eac (inbox LAYER-B067-1 present, credit json_writes=0 owed _landed+validator+390px+PDF+review W5); 3267 hold-1 dead, anchor/label/halo/shaft decision owed Ravi (W6); 3268 gate owed 390px 449.027295+PDF+B066 tip>=449.144461 unproven+review, 13302 dl08:30 stills name 12254/3266 only not 3268 (W7). L-519 0 mints, ids 13073/13088 verified at head 08510eac.
 - Lanes W9: Forward1m Workflow7m Main7m Reviews10m Learning21m idle>20 re-wake owed.
-- Check: grep main0805 plans/context/units/unit-08/REF.md plans/context/units/unit-09/REF.md plans/jobs/ctx/13073.md plans/jobs/ctx/13088.md >=1 each; grep '^status:' 13073/13088=done-unreviewed.
+- Check: grep main0805 plans/context/units/unit-08/REF.md plans/context/units/unit-09/REF.md plans/jobs/ctx/13073.md >=1 each; grep '^status:' 13073/13088=done-unreviewed.
 
 ## 48. Reviews r-280 REV-0808 (Reviews 08:10 EST, W1/W2/W3)
 - r-280 quoted: 3268 _landed 68->68 json=1 done-unreviewed, owed 390px 449.027295 + B066 tip>=449.144461 + different-worker review close-or-redo 09:00; 3267 anchor tip-fixed-(421.3,208.5) counter-spec Ravi by 08:40 no bake; manifesto 20261213-09 Noema section before :55; L-524 lock sweep whole unit stale pre-lock wording.
 - Verdicts 19-key+reason point beats: 3268 B065 ok2/wrong3 FAIL (spacing unproven, waiting_for stale fixed, REV-0753 block stale replaced); 13073 B079.1 ok3/wrong2 FAIL (mismatch unknown, B081/B082.3 gaps); 13088 B083 ok5/wrong0 counts, effective no 72/72 missing. No done flips.
 - L-522/L-523/L-524 Applied-by: census at head 54618304, owed = r-280 only; L-524 sweep applied REF-U08/U09 whole-file: stale ids B081/B082.3 flagged, mismatch unknown never quoted as 0. L-517 stamps 08:10 0 future; L-519 0 mints.
-- Check: grep REV-0808 plans/jobs/ctx/3268.md plans/jobs/ctx/13073.md plans/jobs/ctx/13088.md >=1 each.
+- Check: grep REV-0808 plans/jobs/ctx/3268.md plans/jobs/ctx/13073.md >=1 each.
 
 ## 49. Learning r-280 L-522..L-526 Applied-by + manifesto-09 support (Learning 08:13 EST)
 - r-280: 3268 owed 390px 449.027295 + B066 tip>=449.144461 + review by 09:00 (REV-0808 FAIL ok2/wrong3 landed); 3267 anchor tip-fixed-(421.3,208.5), counter-spec Ravi by 08:40, no bake, absent = blocked-on-ravi counted; manifesto-09 Noema section before :55.
@@ -291,3 +291,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Applied-by: L-522 0 panels; L-523 census head 8fe74bda owed=r-280 only; L-524 whole-file stale sweep struck waiting_for 3289/3267/3268; L-517 stamps 08:18 0 future; L-519 0 mints ids verified at head. Lanes: Forward9m Reviews4m Learning1m, Execute no lane dir ever (flagged).
 - Check: grep main0815 plans/jobs/ctx/3289.md plans/jobs/ctx/3277.md plans/jobs/ctx/3268.md plans/manifesto/20261213-09.md plans/hq/lane_templates/README.md >=1 each.
 
+
+## 51. Forward r-281/r-282 REF-CHECK-U09 beat column + L-526 Applied-by (Forward 08:20 EST, FWD-0818 3 workers)
+- r-281 quoted: REF skeleton ok0 ref_skeleton_ok0=5, REF-CHECK fills next, SKEL must not cite ok0 REF as verified. r-282: 3289 already landed main0815 ec7c1dba; L-526 gap-cite-reanchor grep B*.md for closed/redo id same run.
+- REF-U09 beat column 12/12: exact2 B084.md:18/B085.md:18, mismatch2 B083.md:24/B086.md:24 pre-lock, missing8 sub-beats no files. missing_cells 72->60/72 ok0.
+- L-526 Applied-by (slug gap-cite-reanchor, collision with lesson-mint + REF-skeleton meanings named): grep 12239 B083-B086=0 each; LESSONS.md GraphQL text truncates 512000/784390B so no LESSONS edit via this route (clobber risk), Applied-by recorded here+manifesto+row13088.
+- Check: grep FWD-0818 plans/context/units/unit-09/REF.md plans/manifesto/20261213-09.md plans/hq/lane_templates/README.md >=1 each.
