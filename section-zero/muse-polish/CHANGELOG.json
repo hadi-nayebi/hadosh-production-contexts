@@ -4,6 +4,21 @@
  "show": 5,
  "entries": [
   {
+   "version": "v99",
+   "date": "Sun, Dec 13, 2026 EST",
+   "title": "📱 Plays on a phone: sound streams around the playhead",
+   "bullets": [
+    "The player no longer downloads and decodes every sound file before Play (about 163 MB, ~309 MB of decoded sound in memory)",
+    "Now it loads the music plus the next ~10 seconds of voice, starts, and keeps fetching about a minute ahead while it plays; far-away sound is released from memory",
+    "Works from any start point (?t=B060, ?t=B104). Add ?audio=all to load everything first, the old way",
+    "Player code only (generic, for any video); no change to the film's JSON, timing or takes"
+   ],
+   "beats": "all",
+   "timecode": "0:00–end",
+   "tag": "PLAYER",
+   "commit": "see git log"
+  },
+  {
    "version": "v98",
    "date": "Sun, Dec 13, 4:20 PM EST",
    "title": "🔧 Narration back in sync from 1:24: no overlap, voice starts with its picture",

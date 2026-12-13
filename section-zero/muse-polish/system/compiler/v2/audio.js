@@ -31,7 +31,9 @@
  *    interpolator delay; it is compensated (the whole mix is scheduled that much earlier), so picture and sound
  *    stay in sync in both the live player and the render.
  *
- *   Live:    const eng = MuseAudio.create(spec, sceneUrl, {voice?}); await eng.load(onProgress?); await eng.setVoice(mode);
+ *   Live:    const eng = MuseAudio.create(spec, sceneUrl, {voice?, stream?, startAt?}); await eng.load(onProgress?); await eng.setVoice(mode);
+ *            stream: true | {ahead_s, behind_s, first_s, conc, wait_ms} = keep only a window of decoded files around the
+ *            playhead (see "streaming" below); startAt = scene time the window starts at before the first start().
  *            eng.missing = sound files not loaded; eng.onlate(id) = called when a timed-out file arrives later (next start uses it)
  *            await eng.start(T) (true; false if superseded); eng.time(); eng.stop(); eng.playing
  *   Offline: const buf = await MuseAudio.renderOffline(spec, sceneUrl, {from?, to?, sampleRate?, voice?});  // AudioBuffer
@@ -191,9 +193,10 @@
       }
       return g;
     };
-    for (const a of clips) {
-      const [d0, d1] = a.time; if (d1 <= T || !buffers[a.asset]) continue;
-      const from = Math.max(d0, T), shape = a.fadeCurve === 'linear' ? lin : qsin;
+    // one clip from scene time T0c on (T0c = T while building; later = the moment a streamed file arrives)
+    const addClip = (a, T0c) => {
+      const [d0, d1] = a.time; if (d1 <= T0c || !buffers[a.asset]) return null;
+      const from = Math.max(d0, T0c), shape = a.fadeCurve === 'linear' ? lin : qsin;
       const src = c.createBufferSource(); src.buffer = buffers[a.asset];
       let node = src;
       const g = c.createGain(); g.gain.value = a.gain ?? 1; node = node.connect(g);
@@ -208,7 +211,9 @@
       }
       node.connect(out);
       src.start(at(from), (a.sourceStart || 0) + (from - d0), d1 - from); nodes.push(src);
-    }
+      return src;
+    };
+    for (const a of clips) addClip(a, T);
     if (music && buffers[music.asset]) {
       const rate = (music.duck && music.duck.rate_hz) || RATE, E = musicEnvelope(music, clips);
       const bus = c.createGain(), i0 = Math.floor(T * rate), i1 = Math.ceil(dur * rate);
@@ -226,7 +231,7 @@
         src.start(at(from), s.f0 + (from - s.t0), s.t1 - from); nodes.push(src);
       }
     }
-    return { nodes, latency: lat };
+    return { nodes, latency: lat, addClip };
   }
 
   // ------------------------------------------------------------------ voice modes (variant pick, pure data)
@@ -301,16 +306,83 @@
     return { buffers, missing, timedOut };
   }
 
+  // ------------------------------------------------------------------ streaming (generic, opt.stream)
+  // A long film cannot decode every sound file before Play on a phone (download time + decoded PCM in memory).
+  // With opt.stream the engine keeps only a WINDOW of files decoded around the playhead:
+  //   files of clips overlapping [t - behind_s, t + ahead_s] (+ the music bus file, always) are fetched in time order,
+  //   `conc` at a time; decoded files that fall out of [t - behind_s - 30, t + ahead_s + 30] are dropped.
+  //   load() waits only for the music + the first `first_s` seconds from opt.startAt (0); start(T) waits (at most
+  //   wait_ms) for the files of [T, T + first_s]; a file that arrives while playing is scheduled into the running
+  //   mix if its clip has not begun yet (a clip already under way is never started mid-word).
+  // Defaults: ahead_s 75, behind_s 10, first_s 10, conc 3, wait_ms 1200 (under live.js's 1.5 s sound-start limit). Offline renders never stream.
+  async function loadAsset(c, spec, sceneUrl, id, stallMs = STALL_MS, decodeMs = DECODE_MS) {
+    const a = (spec.assets || {})[id]; if (!a) throw Object.assign(Error('unknown audio asset ' + id), { fatal: true });
+    const base = new URL(sceneUrl, location.href); let err = null;
+    for (let k = 0; k < 2; k++) {
+      try { const bytes = await fetchBytes(new URL(a.src, base).href, stallMs);
+        return await withTimeout(c.decodeAudioData(bytes), decodeMs, 'decode too slow'); }
+      catch (e) { err = e; if (e && e.fatal) break; await new Promise(r => setTimeout(r, 800)); }
+    }
+    throw err;
+  }
+
   function create(spec0, sceneUrl, opt = {}) {
     const dur = spec0.duration;
-    let ctx = null, buffers = {}, live = [], c0 = 0, T0 = 0;
+    let ctx = null, buffers = {}, live = [], c0 = 0, T0 = 0, G = null;
     let gen = 0;                                       // start generation (see eng.start)
     const kill = ns => { for (const n of ns) { try { n.stop && n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} } };
     let R = applyVoiceMode(spec0, opt.voice), spec = R.spec;
+    const ST = opt.stream ? Object.assign({ ahead_s: 75, behind_s: 10, first_s: 10, conc: 3, wait_ms: 1200 },
+      typeof opt.stream === 'object' ? opt.stream : {}) : null;
     const eng = { playing: false, count: assetIds(spec).length, missing: [], voice: R.mode, fallback: R.fallback, silent: R.silent,
-      modes: voiceModes(spec0) };
+      modes: voiceModes(spec0), streaming: !!ST, decoded: () => Object.keys(buffers).length };
     const context = () => ctx || (ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000 }));
+    // ---- streaming window
+    const failed = new Set(), inflight = new Map();
+    const musicId = () => spec.music ? spec.music.asset : null;
+    const idsIn = (a, b) => {                            // asset ids of clips overlapping [a, b], in clip start order
+      const out = [], seen = new Set(), m = musicId(); if (m) { out.push(m); seen.add(m); }
+      for (const c of [...(spec.audio || [])].sort((p, q) => p.time[0] - q.time[0]))
+        if (c.time[1] > a && c.time[0] < b && !seen.has(c.asset)) { seen.add(c.asset); out.push(c.asset); }
+      return out;
+    };
+    const fetchOne = id => {
+      if (buffers[id]) return Promise.resolve(buffers[id]);
+      if (failed.has(id)) return Promise.resolve(null);
+      if (inflight.has(id)) return inflight.get(id);
+      const p = loadAsset(context(), spec, sceneUrl, id).then(b => {
+        inflight.delete(id); buffers[id] = b;
+        if (eng.playing && G) {                          // streamed in while playing: schedule its clips that have not begun
+          const now = eng.time() + 0.12;
+          for (const c of spec.audio || []) if (c.asset === id && c.time[0] >= now) G.addClip(c, now);
+        }
+        return b;
+      }, e => { inflight.delete(id);                     // a time-out is tried again by the next pump; a real failure is not
+        if (!e || !e.timeout) failed.add(id);
+        console.warn('muse audio: sound file not loaded', id, String((e && e.message) || e));
+        eng.missing = [...failed]; return null; });
+      inflight.set(id, p); return p;
+    };
+    let focus = 0, pumping = false, timer = 0;
+    const pump = async () => {                           // keep the window around `focus` (or the playhead) decoded
+      if (!ST || pumping) return; pumping = true;
+      try {
+        const t = eng.playing ? eng.time() : focus, keep0 = t - ST.behind_s - 30, keep1 = t + ST.ahead_s + 30;
+        const keep = new Set(idsIn(keep0, keep1));
+        for (const id of Object.keys(buffers)) if (!keep.has(id)) delete buffers[id];   // drop decoded PCM far from the playhead
+        const want = idsIn(t - ST.behind_s, t + ST.ahead_s).filter(id => !buffers[id] && !failed.has(id));
+        while (want.length) await Promise.all(want.splice(0, ST.conc).map(fetchOne));
+      } finally { pumping = false; }
+    };
+    const startPump = () => { if (ST && !timer) timer = setInterval(pump, 1000); };
+    const waitWindow = async (T, ms, onProgress) => {    // files of [T, T + first_s] (+ music), at most ms
+      const ids = idsIn(T, T + ST.first_s); let n = 0;
+      const all = Promise.all(ids.map(id => fetchOne(id).then(() => { n++; onProgress && onProgress(n, ids.length); })));
+      await (ms ? Promise.race([all, new Promise(r => setTimeout(r, ms))]) : all);
+    };
     const loadMissing = async (onProgress) => {            // only files not decoded yet (a mode switch loads its extra takes)
+      if (ST) { focus = Math.max(0, Math.min(dur, opt.startAt || T0 || 0)); await waitWindow(focus, 0, onProgress);
+        eng.missing = [...failed]; startPump(); pump(); return; }
       const need = assetIds(spec).filter(id => !buffers[id]);
       const r = await loadBuffers(context(), { ...spec, audio: (spec.audio || []).filter(c => need.includes(c.asset)),
         music: spec.music && need.includes(spec.music.asset) ? spec.music : null }, sceneUrl, onProgress,
@@ -323,7 +395,7 @@
       const was = eng.playing, T = eng.time(); if (was) eng.stop();
       R = applyVoiceMode(spec0, mode); spec = R.spec; Object.assign(eng, { voice: R.mode, fallback: R.fallback, silent: R.silent,
         count: assetIds(spec).length });
-      await loadMissing(onProgress);
+      T0 = T; await loadMissing(onProgress);
       if (was) await eng.start(T); else T0 = T;
       return eng.voice;
     };
@@ -335,18 +407,20 @@
       if (c.state !== 'running') await c.resume();
       if (my !== gen) return false;
       T = Math.max(0, Math.min(dur, T)); T0 = T;
+      if (ST) { focus = T; await waitWindow(T, ST.wait_ms); if (my !== gen) return false; pump(); }
       if (spec.master && spec.master.limiter) await addLimiter(c);
       if (my !== gen) return false;
       const cs = c.currentTime + 0.15;                  // lead so every node is scheduled in time (> limiter latency)
-      const nodes = (await buildGraph(c, spec, buffers, T, cs, c.destination)).nodes;
+      const g = await buildGraph(c, spec, buffers, T, cs, c.destination), nodes = g.nodes;
       if (my !== gen) { kill(nodes); return false; }
-      kill(live); live = nodes; c0 = cs; eng.playing = true;
+      kill(live); live = nodes; G = g; c0 = cs; eng.playing = true;
       return true;
     };
     eng.time = () => !ctx || !eng.playing ? T0 : Math.min(dur, T0 + Math.max(0, ctx.currentTime - c0));
     eng.stop = () => {
       if (eng.playing) T0 = eng.time();
-      gen++; kill(live); live = []; eng.playing = false;   // also supersedes any start still in flight
+      gen++; kill(live); live = []; G = null; eng.playing = false;   // also supersedes any start still in flight
+      focus = T0;
     };
     return eng;
   }

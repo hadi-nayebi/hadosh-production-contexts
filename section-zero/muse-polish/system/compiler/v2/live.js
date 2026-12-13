@@ -280,7 +280,13 @@
     })();
     const specPlay = dur < spec.duration ? Object.assign({}, spec, { duration: dur }) : spec;
     // voice mode: ?voice=<mode> or o.voice, else the scene's default (MuseAudio picks one variant per clip)
-    const audio = MuseAudio.create(specPlay, o.sceneUrl || location.href, { voice: new URLSearchParams(location.search).get('voice') || o.voice });
+    // sound streams (generic, MuseAudio opt.stream): only a window of sound files around the playhead is fetched and
+    // decoded, so a long film is Play-ready in seconds and a phone never holds the whole film's PCM. ?audio=all (or
+    // o.stream === false) loads every file first, the old way. The window starts where the film opens (?t=).
+    const q0 = new URLSearchParams(location.search), tq = q0.get('t');
+    const startAt = tq == null ? 0 : (isFinite(+tq) ? +tq : (((spec.beats || []).find(b => b.id === tq) || {}).start || 0));
+    const stream = q0.get('audio') === 'all' || o.stream === false ? false : (o.stream || spec.audio_stream || true);
+    const audio = MuseAudio.create(specPlay, o.sceneUrl || location.href, { voice: q0.get('voice') || o.voice, stream, startAt });
     prog(.9, 1, 0, 'sound');
     await audio.load((d, n) => prog(.9, 1, d / Math.max(1, n), `sound ${d} / ${n}`));
     window.museLive = { loadSeconds: (performance.now() - t0load) / 1000, assets: nAssets, failedFetches: failed, retriedFetches: retried, recovered: again.length - failed, missing, notLoaded };
