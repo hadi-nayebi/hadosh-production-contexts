@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "REVIEW-N-U12-U15-0108",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/14110.md",
+   "jobs/ctx/14150.md",
+   "jobs/ctx/14190.md",
+   "jobs/ctx/5834.md"
+  ],
+  "lines_added": 68,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review U12-U15 closures by shared row: reviewed 59 supported 56 reopened 3, TX-B045/046/047 redo rows 14110/14150/14190 minted, effective yes ok56 wrong3",
+  "enqueued_at": 1797168718.122954
+ },
+ {
+  "job_id": "SYNC-MERGE-0833",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7019.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0834",
+  "author": "ravi",
+  "files": [
+   "context/b101-105.style.md",
+   "context/units/unit-05/v4work/render/p16.proj.json",
+   "context/units/unit-14/fresh_check_v1.md",
+   "context/units/unit-14/v1work/scene_u14_v1.pre_lit.py",
+   "context/units/unit-14/v1work/scene_u14_v1.py"
+  ],
+  "lines_added": 284,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "b101-105.style.md": [
+    6788,
+    6948
+   ],
+   "fresh_check_v1.md": [
+    8797,
+    10150
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

@@ -10,11 +10,18 @@ def hexrgb(h):
     h = h.lstrip('#'); c = [int(h[i:i+2], 16) / 255 for i in (0, 2, 4)]
     return [((x + 0.055) / 1.055) ** 2.4 if x > 0.04045 else x / 12.92 for x in c] + [1]
 MATS = {}
-def emis(col, strength=3.0, alpha=1.0):
-    key = (tuple(col), round(strength, 3), round(alpha, 3))
+def emis(col, strength=3.0, alpha=1.0, lit=False):
+    # lit=True (L-522, 2026-12-13): arrows are a lit Principled surface (highlight + shadow side across every shaft) with a
+    # small emission for the film glow; lit=False = pure emission (threads, origin cores, wireframes)
+    key = (tuple(col), round(strength, 3), round(alpha, 3), lit)
     if key in MATS: return MATS[key]
     m = bpy.data.materials.new('m%d' % len(MATS)); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
-    e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = col; e.inputs[1].default_value = strength
+    if lit:
+        e = nt.nodes.new('ShaderNodeBsdfPrincipled'); e.inputs['Base Color'].default_value = col; e.inputs['Roughness'].default_value = 0.28
+        e.inputs['Emission Color'].default_value = col; e.inputs['Emission Strength'].default_value = 0.22 * strength
+        e.inputs['Coat Weight'].default_value = 0.6; e.inputs['Coat Roughness'].default_value = 0.08
+    else:
+        e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = col; e.inputs[1].default_value = strength
     o = nt.nodes.new('ShaderNodeOutputMaterial')
     if alpha < 1:
         t = nt.nodes.new('ShaderNodeBsdfTransparent'); mx = nt.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value = alpha
@@ -34,7 +41,7 @@ def cone(base, tip, radius, mat):
 def sphere(c, r, mat, seg=24):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=c, segments=seg, ring_count=seg // 2); bpy.context.object.data.materials.append(mat); return bpy.context.object
 def arrow(points, col, r=0.03, strength=1.0, head=None, alpha=1.0):
-    m = emis(col, strength, alpha); pts = [Vector(p) for p in points]
+    m = emis(col, strength, alpha, lit=True); pts = [Vector(p) for p in points]
     hl, hr = head or (r * 8, r * 3.0); end = pts[-1]; dirv = (pts[-1] - pts[-2]).normalized()
     cut = len(pts) - 1
     while cut > 0 and (end - pts[cut - 1]).length < hl: cut -= 1
@@ -65,6 +72,12 @@ def setup(shot):
     x = f.cross(u).normalized(); y = x.cross(f).normalized()
     co.rotation_mode = 'QUATERNION'; co.rotation_quaternion = Matrix((x, y, -f)).transposed().to_quaternion()
     cam.clip_start = 0.01; cam.clip_end = 1000
+    def sun(name, d, e, ang=4.0):   # L-522 camera-relative key + rim + fill so tubes read round
+        ld = bpy.data.lights.new(name, 'SUN'); ld.energy = e; ld.angle = math.radians(ang)
+        ob = bpy.data.objects.new(name, ld); bpy.context.collection.objects.link(ob)
+        ob.rotation_mode = 'QUATERNION'; ob.rotation_quaternion = (-d.normalized()).to_track_quat('-Z', 'Y')
+    k = shot.get('light', 1.0)
+    sun('key', (-x * 0.7 + y * 0.8 + f * 0.6), 3.2 * k); sun('rim', (x * 0.5 + y * 0.3 - f * 1.0), 2.4 * k, 2.0); sun('fill', (x * 0.8 - y * 0.4 + f * 0.5), 0.6 * k, 20.0)
     bpy.context.view_layer.update()   # camera matrix must be current before the first projection (w0 bug)
     return sc, co
 GOLD = '#fff1c2'; AMBER = '#ffc46b'; TEAL = '#5fe0d6'; LILAC = '#c9a8ff'; WHITE = '#f4f7ff'
