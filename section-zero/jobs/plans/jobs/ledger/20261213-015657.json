@@ -1,0 +1,131 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT51-0149",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/10893.md",
+   "jobs/ctx/10900.md"
+  ],
+  "lines_added": 84,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "verdict gate review-block effective:no + done-unreviewed scoped; verdicts 10383-10387/10397/10527/10710; redo 10893",
+  "enqueued_at": 1797144738.1370115
+ },
+ {
+  "job_id": "CTX-S-B078-094-LATTICE",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-S-B078-094-LATTICE.md",
+   "jobs/ctx/2407.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "CTX-S-B078-094-LATTICE.md": [
+    0,
+    1144
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B078 P016 sphere/lattice S/CPT rows + honesty + P023 superseded marking (takeover row 2407)",
+  "enqueued_at": 1797144943.935353
+ },
+ {
+  "job_id": "RES-2318",
+  "author": "ravi",
+  "files": [
+   "context/B060.md",
+   "context/reports/RES-2318.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B060.md": [
+    104471,
+    107091
+   ],
+   "RES-2318.md": [
+    0,
+    1213
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B060 ARC-8+P023 S rows + ALT fork checked (row 2318)",
+  "enqueued_at": 1797144945.2504442
+ },
+ {
+  "job_id": "CTX-W-B017",
+  "author": "ravi",
+  "files": [
+   "context/B017.md",
+   "context/reports/CTX-W-B017.md",
+   "jobs/ctx/0017.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B017.md": [
+    27221,
+    30135
+   ],
+   "CTX-W-B017.md": [
+    0,
+    1309
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B017 ChatGPT era-question workspace: 7 PROPOSED rows + gap-w-1",
+  "enqueued_at": 1797144968.2432072
+ },
+ {
+  "job_id": "SYNC-MERGE-0156",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0018.md",
+   "jobs/ctx/10204.md",
+   "jobs/ctx/6136.md",
+   "jobs/ctx/7184.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0156",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-03/collage_u03_v4.py",
+   "context/units/unit-04/PROMPTS.md",
+   "knowledge/BREACHES.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 86,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    22785,
+    24875
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

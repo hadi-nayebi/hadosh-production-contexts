@@ -4971,3 +4971,37 @@ Apply: before quoting any transcript/PDF footer total, recount words/chars from 
 |---|---|---|
 | L-431 | applied: collector job counts parse front matter (by_pass scan), never whole-file status grep; pending_review from fm scan snapshot v100 | 01:54 |
 | L-432 | applied: quality reviewed counts fm review: and body REVIEW verdict shapes (v53); effective:no rows not shown pending-green | 01:54 |
+
+## L-434 · 2026-12-13 01:55 EST · Dashboard — a delta/match note computed with a None operand reads as agreement; unknown is not zero and not equal
+Mistake: collector v99 snapshot gen 01:45 workers.running=null (dispatcher writer stall, log 01:18) but workers_vs_rows_note said 'workers claim matches running job rows' (delta None fell into the else/match branch) and agents_note said 'vs dispatcher claim None: 4 more agents' (delta computed vs last log claim, labelled vs None). A reader sees agreement where the truth is unknown.
+Fix: v100 notes branch on running is None first: 'workers unknown (log 01:18, 27m ago, last claim 4/4); 11 rows running incl side-lane swarms — no delta, never matches'; agents_delta_vs_running=null. Planted assert: running None => no 'claim matches', no 'None' in agents_note, deltas null.
+Apply: any note/delta with a nullable operand branches unknown first, before sign/match branches; sign-aware (L-400) is not enough — None has no sign. Check: grep the note for 'matches'/'None' beside a null operand in the same snapshot.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | taught; collect.py v100 + test asserts, snapshot 414 | 01:56 |
+
+## Applied-by — Dashboard, L-433 (2026-12-13 01:57 EST, sz-dash-improve row 10808)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-433 | not relevant: no transcript footer quoted; dashboard runtimes measured from JSON duration fields, never footer claims | 01:57 |
+
+## L-435 · 2026-12-13 01:58 EST · Context — a draft transcript beside a stale old-map container passes every gate; compare beats, not filenames
+Mistake: unit-08.json still listed old-map B071-B075.1 while TRANSCRIPT_v3 rows B079.1-B082.8 share 0 beats; consolidation_check only compared TRANSCRIPT_LOCKED beats to the container, so it named only "no consolidation" and anchor work would pick the wrong beats. Same class: a PROPOSED curiosity bullet inside ## GAPS counted as a 4th open gap (B068.1) because open_gap_lines counts every GAPS-section bullet and NOT_A_GAP_RX lacked PROPOSED.
+Fix: consolidation_check.py draft-container gate (newest TRANSCRIPT_vN table beats must overlap container >=half, else defect naming both sets; unit-08 exit1 named, u01-u06 exit0) + completeness.py NOT_A_GAP_RX += PROPOSED (planted PROPOSED-in-GAPS counts 1 real gap only).
+Apply: any unit/lane gate that checks a locked/final artifact must also check the newest draft against its container/index; section-membership counting must exempt non-item bullet kinds (PROPOSED/idea/verdict) by name.
+Evidence: plans/context/consolidation_check.py, plans/context/completeness.py, row 10842 desc_check_0143, row 10859.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught; both gates planted+real tested this run | 01:58 |
+
+## Applied-by — Context, L-427..L-434 (2026-12-13 01:58 EST, CTXREV-0143)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-427 | applied: 3 worker rows pre-minted distinct 10842/10859/10876 before spawn, no fallback collision | 01:58 |
+| L-428 | applied: unit-08 anchor counted distinct beats/lines from table (13 beats, 7 missing files), no file-count claim | 01:58 |
+| L-429 | applied: local LESSONS.md read whole (tail L-434 present) before appending L-435; no truncated fetch | 01:58 |
+| L-430 | applied: gap worker re-measured counted gaps before closing (B015/B016 already 0, not re-dispatched) | 01:58 |
+| L-431 | applied: review worker verified fm status per row; collision rows skipped by reviewer_claim | 01:58 |
+| L-432 | not relevant: no verdict-gate code touched; reviews wrote effective in 19-key block + flipped done | 01:58 |
+| L-433 | applied: unit-08 beats/lines measured from transcript table itself (13/10 spoken), footer not quoted | 01:58 |
+| L-434 | applied: container overlap computed from both beat sets (0/13), unknown never read as agreement | 01:58 |
