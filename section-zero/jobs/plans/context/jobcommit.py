@@ -151,6 +151,25 @@ def dup_review_target(jt):
     return m.group(1) if re.search(r'^\s+effective:\s*"?\s*(yes|no)\b', tt, re.M) else None
 
 
+def dup_gap_copies(text):
+    """DUP-GAP GATE (REV-FIX-2243 row 10080): producer paste re-appended exact copies of
+    already-stamped gap lines (B051/B052/B054/B056 regrew 1/2/2/3 counted gaps), so the
+    commit path refuses a beat file holding an exact duplicate gap line (same text once
+    CLOSED stamps are stripped) where one copy is stamped and another is not. Exact-text
+    only: a broad gap-key match trips 23 beat files with legitimate repeated keys
+    (measured 2026-12-12 22:57 EST); exact match trips only genuine regrowth
+    (B063 code_transfer, B067 std.clutter.frame at install). Returns [(key, [lines])]."""
+    seen = {}
+    for i, ln in enumerate(text.splitlines(), 1):
+        m = re.match(r'^- \*\*([^*]+)\*\*:', ln)
+        if not m:
+            continue
+        norm = re.sub(r'\s+', ' ', re.sub(r'✅ CLOSED.*$', '', ln)).strip().rstrip('—- ')
+        seen.setdefault(norm, []).append((i, 'CLOSED' in ln, m.group(1).strip()))
+    return [(v[0][2], [i for i, _, _ in v]) for v in seen.values()
+            if len(v) > 1 and any(c for _, c, _ in v) and not all(c for _, c, _ in v)]
+
+
 def main(argv):
     if len(argv) < 2 or argv[0].startswith('-'):
         print(__doc__); return 1
@@ -250,6 +269,15 @@ def main(argv):
     if _pend:
         for _p in _pend: print(f'jobcommit: REFUSED {job_id} - {_p}')
         print('jobcommit: flip the named row done with its verdict (or verdict-NO + redo cite) in this commit, then commit again'); return 11
+    # DUP-GAP GATE (REV-FIX-2243): exact duplicate gap copy, one stamped one not, refuses.
+    for _f in files:
+        if re.match(r'B\d{3}[a-z]?\.md$', os.path.basename(_f)):
+            _dups = dup_gap_copies(open(_f, errors='ignore').read())
+            if _dups:
+                print(f'jobcommit: REFUSED {job_id} - duplicate gap copies in '
+                      f'{os.path.basename(_f)}: ' + '; '.join(f'{k} lines {ls}' for k, ls in _dups)
+                      + '; stamp every counted copy on its own line (or drop the copy), then commit again')
+                return 12
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)

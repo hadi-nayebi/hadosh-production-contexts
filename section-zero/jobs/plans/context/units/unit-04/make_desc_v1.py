@@ -17,7 +17,7 @@ TAGS = [(0.225, 0.0, 0.40, 0.10), (0.075, 0.07, 0.235, 0.16), (0.375, 0.07, 0.55
         (0.255, 0.58, 0.385, 0.66), (0.18, 0.65, 0.36, 0.73), (0.33, 0.66, 0.44, 0.74)]   # the 13 tag boxes, measured on our frames (fresh check v1: dim tags were missed)
 TAGS = [(a - 0.02, b - 0.02, c + 0.02, d + 0.02) for a, b, c, d in TAGS]
 FAN = [(0.20, 0.08, 0.62, 0.58)]   # dim arrow fan around the centre point (0.39, 0.33)
-K_FLOWER = TAGS + FAN
+K_FLOWER = TAGS + FAN + [(0.15, 0.62, 0.50, 0.80)]   # fresh_check_v2: houseboat/cutter tag bottoms + stem foot need clearance
 K_BRACKET = K_FLOWER + [(0.20, 0.72, 0.52, 0.84)]   # handwritten [ size, history, speed ] on P14-P17 frames  # bracket text; rest of the 13-tag content found from the frame itself  # 13-tag frames: content found from the frame itself (occupancy mask in build_pdf_u04.place_zones)
 K_PHOTO = TAGS + FAN + [(0.69, 0.48, 0.96, 0.76)]  # snapshot fills the frame: balloon may sit only on its blurred-window background (frame mask)
 Z_FLOWER = [(0.565, 0.0, 0.99, 0.16), (0.82, 0.10, 0.995, 0.62)]
@@ -98,7 +98,7 @@ JOIN = set()  # two short sentences of one beat lettered as one balloon (still <
 for p in P:
     if p['panel'] in JOIN: p['balloons'] = [' '.join(p['balloons'])]
     m, k, z = MOVES[p['panel']]; p['moves'] = m; p['keepout'] = k; p['zones'] = z
-    if p['panel'] >= 7 and p['panel'] not in (11, 12): p['free_below'] = 0.78 if p['panel'] == 8 else 0.76
+    if p['panel'] >= 7 and p['panel'] not in (11, 12): p['free_below'] = 0.80
     if p['panel'] in (14, 15, 16, 17): p['keepout'] = K_BRACKET
     # skeleton placeholder captions are not drawn in the comic: free space is read from the frame the comic was drawn from
     p['occ_frame'] = {13: 10, 18: 10, 17: 14}.get(p['panel'], p['panel'])

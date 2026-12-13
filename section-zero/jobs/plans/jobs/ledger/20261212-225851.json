@@ -1,0 +1,162 @@
+[
+ {
+  "job_id": "CONVERGE-2235-1212",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/9977.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B049/B052 pre-lock duplicate blocks superseded by locked Unit5 lines, alias cites canonicalised, lessons L-389..L-394",
+  "enqueued_at": 1797133274.8003528
+ },
+ {
+  "job_id": "CTXREV-2243",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-REVIEW-2213.md",
+   "jobs/ctx/10028.md",
+   "jobs/ctx/10062.md",
+   "jobs/ctx/10079.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-REVIEW-2213.md": [
+    0,
+    576
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "unit5 desc exact gate fix, gaps 8->0, reviews x5, L-398",
+  "enqueued_at": 1797133939.1398222
+ },
+ {
+  "job_id": "ATOM-B081-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B081-1.md",
+   "jobs/ctx/10000.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B081-1.md": [
+    0,
+    1571
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN B081 tag-sync move + 4 tag pulses; EXEC row 10000 gated on picture/tag nodes",
+  "enqueued_at": 1797134061.6011312
+ },
+ {
+  "job_id": "ATOM-B084-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B084-1.md",
+   "jobs/ctx/10001.md",
+   "jobs/ctx/3672.md",
+   "plan/atoms/ATOM-B084-1.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "ATOM-B084-1.md": [
+    0,
+    1580
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN-ATOM B084 language name labels: plan + EXEC row 10001 gated on chart nodes + producer report, row 3672 done-unreviewed",
+  "enqueued_at": 1797134200.9228458
+ },
+ {
+  "job_id": "REV-FIX-2243",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "context/reports/REV-FIX-2243.md",
+   "jobs/ctx/10080.md",
+   "jobs/ctx/10081.md"
+  ],
+  "lines_added": 77,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REV-FIX-2243.md": [
+    0,
+    2480
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-partial",
+  "what": "part2 gaps verified 0/plan-ready B051 B052 B054 B056, dup-gap gate exit12 planted-tested, panels split row 10081",
+  "enqueued_at": 1797134218.9278202
+ },
+ {
+  "job_id": "SYNC-MERGE-2258",
+  "author": "ravi",
+  "files": [
+   "context/B067.md",
+   "context/B068.md",
+   "context/B071.md",
+   "jobs/ctx/3229.md",
+   "jobs/ctx/3673.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 29,
+  "beat_bytes": {
+   "B067.md": [
+    134576,
+    135212
+   ],
+   "B068.md": [
+    103421,
+    103907
+   ],
+   "B071.md": [
+    115417,
+    115427
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2258",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-03/patches_v2.json",
+   "context/units/unit-04/build_pdf_u04.py",
+   "context/units/unit-04/desc_v1.json",
+   "context/units/unit-04/fix_v2.py",
+   "context/units/unit-04/fresh_check_v2.md",
+   "context/units/unit-04/make_desc_v1.py"
+  ],
+  "lines_added": 127,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "fresh_check_v2.md": [
+    0,
+    7581
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

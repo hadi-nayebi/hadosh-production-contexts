@@ -31,4 +31,5 @@ sharp = Image.fromarray(((m > 30) * 255).astype('uint8')).filter(ImageFilter.Max
 bg = Image.new('L', SZ, 0); ImageDraw.Draw(bg).rectangle([0, 0, SZ[0], int(0.62 * SZ[1])], fill=255)
 mask = Image.fromarray(np.minimum(np.asarray(bg), 255 - np.asarray(sharp)).astype('uint8')).filter(ImageFilter.GaussianBlur(4))
 save(patch(Image.composite(fr5, op(5), mask), 5, [(0.13, 0.05, 0.31, 0.25)]), 5)
+save(patch(op(7), 7, [(0.30, 0.25, 0.42, 0.70)], feather=4), 7)  # fresh_check_v2: coracle arrow bright green + blue-teal hub from the frame
 print('panels_v2 written')
