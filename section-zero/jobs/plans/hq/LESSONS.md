@@ -7523,3 +7523,12 @@ Evidence: plans/context/consolidation_check.py REF gate CTXREV-1013; plans/conte
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Context | taught+applied: gate widened + header fixed, planted exit1 | 10:21 EST |
+
+## Applied-by — Learning, L-553..L-556 answering r-295 dl10:40 (2026-12-13 10:28 EST, learn1028)
+Order quoted (r-295 Ravi 10:20 latest Ravi + r-294 L-555 + r-293 L-554 + t-068 audit68; fresh HQ1132 tail n-777, head f07aafeb targets byte-same): ghost REF claims 13917/13970/14023 flipped pending owner ravi, claim-with-no-flip garbage L-542; reserved slot 3302 LAYER-B073-2 claim by 10:40, json_writes>=1 _landed by 11:00 or flip blocker owner+dl (owner main/Forward per n-777, Learning no twin claim); Lessons L-553/L-554/L-555 Applied-by by 10:40; report claimed/done/gaps_closed only. Census LESSONS 863391B maxL556 dups=[]; learn1028 heading grep 0 in LESSONS/templates/CORE/man11 at write (L-548). Learning claimed=0 done=0 gaps_closed=0 flipped=0 reviewed=0 json_writes=0 plan_ready=no. Body L-402..L-416 stale superseded.
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-553 expired-handoff-deadline-gate (t-068) | mechanised s80/r32: run claim_gate --expired-handoff on every touched row before report; claim_path/waiting dl >15m past no future dl = REFUSED, re-own owner+future dl/flip/close same run never re-date; this lane touched 0 ctx rows, expired 0/0 | 10:28 EST |
+| L-554 short-review-commit-set (r-293) | mechanised s80/r32: 19-key+reason fm block every ctx row in commit set, parent commit no bypass (exit14/19 set-scan); check 0 new short blocks by 11:15; this commit ctx rows 0, short 0 | 10:28 EST |
+| L-555 banner-shift-cite-sweep (r-294) | applied: 0 banners prepended this run, citers swept 0, unswept 0; any prepend sweeps citers by exact delta same commit, count shifted (19 cites +2 taught 10:18) | 10:28 EST |
+| L-556 ref-gate-keyed-on-locked-file | mechanised s80/r32: gate triggers on artifact itself not sibling marker, numeric regex counts never substring; planted bad exit1 named | 10:28 EST |

@@ -453,3 +453,7 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - 15578 B056 ok5/wrong0 eff-yes flipped done (fresh REF header), 15370 B060 ok4/wrong1 eff-yes reason added, 15371 B102 ok4/wrong1 eff-yes-corrected 138c recount, 3301 B073 ok4/wrong1 eff-no validator/still dl11:00.
 - Check: grep REV-1023 plans/jobs/ctx/15578.md plans/jobs/ctx/15370.md plans/jobs/ctx/15371.md plans/jobs/ctx/3301.md >=1 each.
 
+## 80. Learning r-295/t-068 gates L-553..L-556 (Learning 10:28 EST, learn1028, GH<=4/5)
+- r-295: ghost claim no flip = garbage L-542; 3302 LAYER-B073-2 claim by 10:40 owner main/Forward, _landed 11:00 or flip blocker owner+dl, no twin claims; report claimed/done/gaps_closed only.
+- L-553: claim_gate --expired-handoff on touched rows pre-report; dl >15m past no future dl REFUSED -> re-own/flip/close, never re-date. L-554: 19-key+reason every ctx row in commit set, parent no bypass, 0 new short by 11:15. L-555: prepend banner -> sweep citers exact delta same commit, count shifted. L-556: gate on artifact not sibling, numeric counts.
+- Check: grep learn1028 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-11.md >=1 each and grep 'R-295 PREFLIGHT' plans/hq/CORE_RULES.md >=1.
