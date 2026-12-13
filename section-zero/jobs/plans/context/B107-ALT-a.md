@@ -24,3 +24,10 @@ OBSERVE / proposal only; never the scene JSON. Created by CTX-GRAPH-1613 (Hadi 2
 
 ## GAPS
 - No authority package read yet for this path; A job must open the cited sources and neighbour beat files before this direction can be checked.
+
+## CYCLE2340 AUDIT B107-ALT-a (2026-12-12 23:40 EST)
+- **front matter**: beat B107-ALT-a, collection b106-110, alt_of B107, fork_id FORK-3, plan_ready no, updated "2026-12-11 16:13"; no gaps_open field present in front matter (lines 1-8) — plans/context/B107-ALT-a.md:2 — plans/context/B107-ALT-a.md:6 — maturity raw
+- **gaps_open**: absent / not stated, so gaps_open count cannot be read from front matter; GAPS section has 1 bullet: no authority package read yet, cited sources and neighbour beat files must be opened before direction can be checked — plans/context/B107-ALT-a.md:25 — plans/context/B107-ALT-a.md:26 — maturity raw
+- **OPEN count excl CLOSED**: 0 lines labelled OPEN and 0 labelled CLOSED in the 26-line file; the single GAPS bullet is unlabelled, so labelled OPEN excl CLOSED = 0, unlabelled gap bullets = 1 — plans/context/B107-ALT-a.md:26 — maturity raw
+- **ARC**: no numbered ARC step cited; only "arc: attention/prediction ending" on the proposed direction (a) row, with surrounding words pulling the "bank" arrow toward the river bank — plans/context/B107-ALT-a.md:20 — maturity raw
+- **style**: STYLE section present; keep neighbouring beats' look, clean thick arrow style, material progression (inside the computer = wireframe/glow), camera eases, never stops — plans/context/B107-ALT-a.md:22 — plans/context/B107-ALT-a.md:23 — maturity raw
