@@ -18,7 +18,7 @@ TAGS = {1: [('boatness', 'boatness'), ('houseness', 'houseness'), ('wood', 'wood
         2: [('boatness', 'boatness')], 3: [('boatness', 'boatness')],
         4: [('boat', 'boat'), ('ness', 'ness'), ('boatness', 'boatness')], 5: [('boat', 'boat'), ('ness', 'ness')],
         6: [('boat', 'boat'), ('ness', 'ness_boat')], 7: [('boat', 'mark_boat')],
-        8: [('inventions', 'node_inventions'), ('boat', 'boat')], 9: [('house', 'house'), ('houseness', 'ness_house'), ('boatness', 'ness_boat')],
+        8: [('inventions', 'node_inventions'), ('boat', 'mark_boat')], 9: [('house', 'house'), ('houseness', 'ness_house'), ('boatness', 'ness_boat')],
         10: [('boatness', 'ness_boat'), ('houseness', 'ness_house'), ('ness', 'nessnode_inventions')], 11: [('ideas', 'node_ideas')],
         12: [('newness', 'ness_new'), ('usefulness', 'ness_useful'), ('cleverness', 'ness_clever')], 13: [],
         14: [('ness', 'ness_c0')], 15: [('ness', 'nessnode_ideas')], 16: [], 17: [('boat', 'boat')], 18: [('boat', 'boat')],
@@ -79,9 +79,9 @@ def split(t):
 def place(img, balloons, keep, obst=()):
     m0 = mask(img).copy()
     for o in obst:
-        o = [int(v) for v in o]; m0[max(0, o[1] - 12):o[3] + 12, max(0, o[0] - 12):o[2] + 12] = True
+        o = [max(0, int(v)) for v in o]; m0[max(0, o[1] - 12):o[3] + 12, max(0, o[0] - 12):o[2] + 12] = True
     for k in keep:
-        k = [int(v) for v in k]; m0[max(0, k[1] - 10):k[3] + 10, max(0, k[0] - 10):k[2] + 10] = True
+        k = [max(0, int(v)) for v in k]; m0[max(0, k[1] - 10):k[3] + 10, max(0, k[0] - 10):k[2] + 10] = True
     iw, ih = img.size
     def cands(t, m):
         out, seen = [], set()
@@ -94,7 +94,7 @@ def place(img, balloons, keep, obst=()):
                         if key in seen: continue
                         if fits(m, xx, yy, w, h, pad):
                             seen.add(key); out.append((xx, yy, w, h, L))
-                            if len(out) >= 80: return out
+                            if len(out) >= 30: return out
         return out
     def dfs(bi, m, chosen):
         if bi == len(balloons): return chosen
@@ -119,9 +119,9 @@ for p in D['panels']:
     obst = []
     for tp, bp in pr.get('_heads', []):
         for q, r in ((tp, 16), (bp, 14)):
-            if q[2] > 0: X, Y = q[0] * 2048, (1 - q[1]) * 1152; obst.append((X - r, Y - r, X + r, Y + r))
+            if q[2] > 0 and -r < q[0] * 2048 < 2048 + r and -r < (1 - q[1]) * 1152 < 1152 + r: X, Y = q[0] * 2048, (1 - q[1]) * 1152; obst.append((X - r, Y - r, X + r, Y + r))   # off-screen heads skipped (negative slice bug)
     for k, v in pr.items():
-        if k.startswith('node_') and v[2] > 0: X, Y = v[0] * 2048, (1 - v[1]) * 1152; obst.append((X - 26, Y - 26, X + 26, Y + 26))
+        if k.startswith('node_') and v[2] > 0 and 0 < v[0] < 1 and 0 < v[1] < 1: X, Y = v[0] * 2048, (1 - v[1]) * 1152; obst.append((X - 26, Y - 26, X + 26, Y + 26))
     B = bright(img)
     for text, key, *_ in TAGS[n]:
         if key is None:

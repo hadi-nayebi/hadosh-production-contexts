@@ -2,19 +2,31 @@
  "version": "v2",
  "panels": [
   {
-   "panel": 3,
-   "beat": "B087.2",
-   "img": "p03.jpg",
-   "src": "v2work/render/p03.png",
+   "panel": 9,
+   "beat": "B091.1",
+   "img": "p09.jpg",
+   "src": "v2work/render/p09.png",
    "visual": "new",
    "balloons": [
-    "We made that word up.",
-    "We could have simply used boat for what all boats share."
+    "So is a house. And house takes the same ending:",
+    "houseness, what makes a house a house."
    ],
    "tags": [
+    "house",
+    "houseness",
     "boatness"
    ],
    "tag_place": [
+    [
+     "house",
+     0.038,
+     34
+    ],
+    [
+     "houseness",
+     0.038,
+     34
+    ],
     [
      "boatness",
      0.038,
@@ -23,19 +35,96 @@
    ],
    "balloon_boxes": [
     [
-     0.02,
+     0.605,
      0.03,
-     0.291,
+     0.959,
+     0.202
+    ],
+    [
+     0.598,
+     0.78,
+     0.972,
+     0.952
+    ]
+   ],
+   "area": 0.126
+  },
+  {
+   "panel": 10,
+   "beat": "B091.2",
+   "img": "p10.jpg",
+   "src": "v2work/render/p10.png",
+   "visual": "new",
+   "balloons": [
+    "Boatness, houseness:",
+    "different words, the same kind of idea."
+   ],
+   "tags": [
+    "boatness",
+    "houseness",
+    "ness"
+   ],
+   "tag_place": [
+    [
+     "boatness",
+     0.038,
+     34
+    ],
+    [
+     "houseness",
+     0.038,
+     34
+    ],
+    [
+     "ness",
+     0.038,
+     34
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.316,
+     0.03,
+     0.567,
      0.139
     ],
     [
-     0.582,
-     0.516,
-     0.984,
-     0.688
+     0.371,
+     0.168,
+     0.809,
+     0.278
     ]
    ],
-   "area": 0.099
+   "area": 0.075
+  },
+  {
+   "panel": 21,
+   "beat": "B088.4",
+   "img": "p21.jpg",
+   "src": "v2work/render/p21.png",
+   "visual": "new",
+   "balloons": [
+    "Each one spreads its family apart, so differences too small to see become easy to see."
+   ],
+   "tags": [
+    "inventions"
+   ],
+   "tag_place": [
+    [
+     "inventions",
+     0.1,
+     90
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.307,
+     0.309,
+     0.606
+    ]
+   ],
+   "area": 0.086
   }
  ],
  "dimension_count": null

@@ -1,0 +1,63 @@
+[
+ {
+  "job_id": "FIX-B072-VOID-DUP-1424",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: remove duplicate assets[computer-void] from b072-075a (surviving def b046-050 same src); validator crash->SUMMARY no defined-twice; re-enqueue after writer LOOP ERROR dropped ",
+  "files": [
+   "system/scenes/section-zero/b072-075a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "bc74e5dac812c904ada35fcb38af1817773421e2"
+ },
+ {
+  "job_id": "TX-U13-LOCK",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: Unit 13 locked transcript B103-B104.6 audio+caption skeleton, B105 retired, retime B106+ +99.083228s",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/scenes/section-zero/b102-109.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B103_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B103.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B103.1_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B103.1.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B103.2_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B103.2.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B103.3_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B103.3.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B103.4_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B103.4.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B103.5_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B103.5.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B103.6_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B103.6.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B103.7_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B103.7.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B103.8_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B103.8.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B103.9_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B103.9.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B104_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B104.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B104.1_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B104.1.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B104.2_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B104.2.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B104.3_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B104.3.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B104.4_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B104.4.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B104.5_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B104.5.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B104.6_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B104.6.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "bc74e5dac812c904ada35fcb38af1817773421e2"
+ }
+]

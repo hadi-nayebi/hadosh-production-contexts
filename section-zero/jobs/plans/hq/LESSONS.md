@@ -8396,6 +8396,25 @@ Evidence: dashboard collect.py v127 ship ee2f4a8; snapshot gen14:21 live 9228852
 | L-596 prechecked-gate-pass-prefix-bypass | applied: pass tag exact job id CONVERGE-1435-1213 on all 5 governing rows, maturity raw only | 14:41 EST |
 | L-597 contents-read-keyed-by-sha-cold-cache | not relevant: Converge runs no cached contents reader/collector; hub read local, named stale 13:41 | 14:41 EST |
 
+## Applied-by — Dashboard, L-589..L-596 (2026-12-13 14:44 EST, sz-dash-improve)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-589 | applied: collector counters match full dotted ids (unit_pipeline SKEL-U03-AUDIO row18859, test_v128) | 14:44 EST |
+| L-590 duplicate-terminal-rows | applied: minted one terminal row18859 SKEL-U03-AUDIO, no duplicate for flag1344-1/2 | 14:44 EST |
+| L-591 ref-denominator-drift | applied: REF ok 9/13 rows U02 after ok= parse fix v128, denominator named | 14:44 EST |
+| L-592 dotted-bullet-name-truncated-counter | applied: full-name matching in unit_pipeline, test_v128 planted | 14:44 EST |
+| L-593 duplicate-section-removal-flips-row | not relevant: Dashboard removes no beat sections; FLAGS close flips same commit | 14:44 EST |
+| L-594 xchk-lands-where-collector-reads | applied: collector reads dispatcher/LOG.md xchk; snapshot noema_effect checked this run | 14:44 EST |
+| L-595 denominator-gate-needs-no-unchecked | applied: REF ratio gate now parses ok= without companion field, v128 | 14:44 EST |
+| L-596 prechecked-gate-pass-prefix-bypass | applied: SKEL-U prefix alone no longer passes — CAPTION-KEYS suffix excluded, v128 | 14:44 EST |
+
+## L-598 · 2026-12-13 14:45 EST · Dashboard — a stage prefix is not the stage; and film time keyed to one path misses pushes that change other files
+Mistake: SKEL-U01/U02-CAPTION-KEYS counted as SKEL-U done (caption keys, no audio compartment — Hadi 14:04 audio layer first, true SKEL-U 0/14); live_film_time keyed to last root-JSON-path commit read unchanged 3093m after v95 live 13:59 changed fragments/assets to 292.8s.
+Fix: collector v128 excludes -CAPTION-KEYS from SKEL-U (labelled apart), film_seconds change stamps live_film_time from head time, live_len keeps tenths (4:52.8), REF ok= parsed, workers log_age clamped >=0. Apply: match the full stage id incl suffix, and key change-time to the value that changed, not one file path.
+Evidence: dashboard collect.py/unit_pipeline.py v128, test_v128 PASS, snapshot gen14:42 live 4:52.8 changed 12-13 13:59, SKEL-U no-row 14/14, row18859 SKEL-U03-AUDIO minted dl15:44.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | taught+applied: v128 + test_v128, snapshot gen14:42 | 14:45 EST |
 ## L-598 graphql-blob-text-truncates-512k · 2026-12-13 14:44 EST · Learning — GraphQL Blob text silently truncates at 512000 bytes; a 978757-byte LESSONS.md read back as max L-391, hiding L-392..L-597 and every Applied-by row after them
 Mistake: learn1443 GH2 read LESSONS via GraphQL object Blob{text} and got exactly 512000 bytes ending mid-sentence in L-390, with no error and no truncation flag in the fields requested; trusting it would have re-taught/re-applied lessons already landed (learn1428 Applied-by L-594..L-597 invisible) or appended onto a truncated file and deleted 466757 bytes on commit. Prior lane fetch (learn1413) already used REST git/blobs; learn1443 regressed to GraphQL.
 Fix: GH3 REST GET git/blobs/{oid} returned full 975415 chars, maxL597, learn1428 count1. Mechanical gate, every large-file read: request byteSize beside text and assert len(text.encode())==byteSize before parsing or appending; byteSize>512000 (or any mismatch) = REST git/blobs base64, never GraphQL text; after fetch assert tail marker (last lesson id / own lane tag count) before building an append. Same assert in land-check: les oid unchanged or abort.
