@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "SYNC-MERGE-0607",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2440.md",
+   "jobs/ctx/5451.md",
+   "jobs/ctx/5673.md",
+   "jobs/ctx/5674.md",
+   "jobs/ctx/8474.md",
+   "jobs/ctx/9221.md",
+   "manifesto/20261213-06.md"
+  ],
+  "lines_added": 109,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0608",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/render_v2/r12.json",
+   "context/units/unit-07/render_v2/rt11.json",
+   "context/units/unit-07/restore_boxes_v1.json",
+   "context/units/unit-11/v1work/render/p07.proj.json",
+   "context/units/unit-12/TRANSCRIPT_v5.md",
+   "context/units/unit-13/TRANSCRIPT_v4.md",
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 137,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "TRANSCRIPT_v5.md": [
+    0,
+    4536
+   ],
+   "TRANSCRIPT_v4.md": [
+    0,
+    3413
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
