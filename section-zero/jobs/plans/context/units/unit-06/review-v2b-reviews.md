@@ -1,0 +1,2 @@
+# Unit 6 v2 PDF — Reviews REV-0343 (2026-12-13 03:48 EST)
+Verdict yes,corrected stale showability: PDF unit-06-storyboard-v2.pdf now built (8177152B, 03:44) superseding REV-0313 "no v2 PDF"; desc_v2 21 panels balloons <=2 verbatim 0 miss, moves/keepout 21/21, lettered_v2 21/21 distinct (raw panels_v2 p14=p15 held frame, balloons differ), score recomputed 87.35 vs raw 87.3, audio_owed 3 panels. Still owed as stated: Noema cross-check 0, B059.1/B060 takes row 10372, Hadi stamp/1%.

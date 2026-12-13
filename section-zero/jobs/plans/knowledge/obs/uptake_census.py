@@ -16,14 +16,20 @@ def read(p):
     except OSError:
         return ""
 
+_CACHE = {}
+def _texts(files):
+    key = tuple(files)
+    if key not in _CACHE:  # single pass: read each file once for all docs (was 14x re-read, timed out 60s 2026-12-13 03:47)
+        _CACHE[key] = [read(p) for p in files]
+    return _CACHE[key]
+
 def count_citations(files, doc):
     """files citing the doc (by std.<doc> rule id or doc file name)."""
     pat_rule = re.compile(r"std\." + doc.lower() + r"\b", re.I)
     pat_name = re.compile(re.escape(doc) + r"\.md", re.I)
     n = 0
     bullets = 0
-    for p in files:
-        t = read(p)
+    for t in _texts(files):
         if pat_rule.search(t) or pat_name.search(t):
             n += 1
         bullets += len(pat_rule.findall(t))

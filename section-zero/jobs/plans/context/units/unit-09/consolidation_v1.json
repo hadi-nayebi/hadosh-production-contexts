@@ -22,8 +22,8 @@
    "id": "fresh_check",
    "label": "Fresh check: every panel CONFIRMED",
    "weight": 14,
-   "done": 0.0,
-   "evidence": "PENDING"
+   "done": 1.0,
+   "evidence": "fresh_check_v1.md: four fresh workers, none of whom built the panels. Round 1: 11 CONFIRMED, 4 OFF (P3, P5, P12, P15). Round 2: P3, P5, P15 CONFIRMED; P12 OFF (frame read as a screen). Round 3: P12 OFF (balloon 4–5 px from the frame). Round 4: P12 CONFIRMED (≥14 px clear). Final: 15/15 CONFIRMED, 0 OFF, 0 MISSING."
   },
   {
    "id": "description",
@@ -44,7 +44,7 @@
    "label": "Comic style applied, prompts logged",
    "weight": 15,
    "done": 0.9,
-   "evidence": "PROMPTS.md: every prompt written before its call; 3 rounds, 4 images redone (N02 flat cartoon arrow; N09/N10/N11 too full for a clear balloon spot); tags and the paper-card title drawn by code for exact text."
+   "evidence": "PROMPTS.md: every prompt was written before its call. 4 generator rounds redid 5 images (N02, N09, N10, N11, N12); 2 code-only fixes on P12 (calculator display and keys, balloon pad). Each comic image is used once. 0.9 because there is no real-render comparison yet."
   },
   {
    "id": "visuals",

@@ -41,6 +41,9 @@ def parse_fresh(src):
     out = {}
     for line in open(src, encoding='utf-8'):
         m = re.match(r'\s*\|\s*\**P(\d+)\**\s*\|[^|]*\|\s*\**([A-Za-z\- ]+?)\**\s*(\(|\|)', line)
+        # re-check tables that carry the beat inside the panel cell ('| P12 (B086.4) | OFF |', no beat column): the pattern
+        # above skipped them silently, so a later re-check verdict (OFF or CONFIRMED) was ignored (Unit 9, 2026-12-13)
+        m = m or re.match(r'\s*\|\s*\**P(\d+)\**\s*\(B[\d.]+[a-z]?\)\s*\|\s*\**([A-Za-z\- ]+?)\**\s*(\(|\|)', line)
         if m:
             v = m.group(2).strip().upper()
             if v.startswith(('CONFIRMED', 'OFF', 'MISSING', 'REDO', 'OK')): out[int(m.group(1))] = v

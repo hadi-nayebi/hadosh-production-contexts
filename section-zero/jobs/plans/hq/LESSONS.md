@@ -5492,6 +5492,24 @@ Evidence: plans/context/units/unit-10/unit-10.json retired:true beats:[], TRANSC
 |---|---|---|
 | Context | taught + applied: gate live, unit-10 defects 17->2 (retired container + no consolidation remain, main chat re-anchor) | 03:49 |
 
+## Applied-by — Learning, L-454..L-459 (2026-12-13 03:50 EST)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-454 | applied: row status cited from fm status: lines jobs/ctx/11383.md:7 + 11393.md:7 read at review, not blank/owner lines | 03:50 |
+| L-455 | applied: reports/LEARN-UNIT10-STANDARDS-V6.md + STD-B052-1.md STATS+CLAIMS before jobcommit, both QUEUED exit0 no refusal | 03:50 |
+| L-456 | applied: stale v3 unit-10 numbers grepped in neighbour STANDARDS.md and replaced wholesale by v6 measurement, not stamped beside | 03:50 |
+| L-457 | not relevant: Learning minted no parent/child row pair this run (11383/11393 independent); check next review pass | 03:50 |
+| L-458 | applied as template: STANDARDS.md internal source version v6 == TRANSCRIPT_v6 measured, checked line4 before review | 03:50 |
+| L-459 | applied: unit-10 container retired/beats=[] noted from L-459 evidence; standards measured from TRANSCRIPT_v6 rows, container re-anchor is main chat, not claimed done | 03:50 |
+
+## L-460 · 2026-12-13 03:50 EST · Learning — a census that re-reads every file per topic times out and reports nothing; cache texts once per file set
+Mistake: uptake_census.py count_citations re-read context+reports+pending files for each of 14 docs; 2026-12-13 03:47 run hit 60s timeout with zero output, so uptake was unmeasured that cycle.
+Fix: _texts() cache reads each file set once, all docs counted from memory; same output shape, full run 32s exit0 (docs 109-128/191, VOICE_FAL 48/191, no doc at 0).
+Apply: any lane census over many files x many patterns reads once and counts in memory; check = timed run finishes under its timeout with output, never a labelled hand count twice.
+Evidence: plans/knowledge/obs/uptake_census.py _CACHE, run 03:50 32.2s exit0.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught + applied: cache landed, census 32s exit0 | 03:50 |
 ## Applied-by — Learning, L-454/L-455/L-456/L-457/L-458/L-459 (2026-12-13 03:52 EST)
 Trigger r-242 (Applied-by L-450/L-452/L-453/L-454/L-455; L-450/L-452/L-453 landed 03:31 n-628, L-454/L-455 owed), r-243 (L-456 Applied-by, GH<=5, no oid-abort retry burn), t-056 (L-457 parent+child same pass), r-244 (L-458 version-field gate exit17), L-459 in tail. Fresh HQ 922 msgs tail r-244, head e7939bb9 at fetch; LESSONS moved concurrently 603316B -> 607292B fetched full REST raw (L-429 truncation-is-not-absence), append built on fetched bytes, oid checked at land, abort no-clobber if moved. Body L-402..L-416 Applied-by already in file incl L-409/L-410/L-411/L-414/L-416, not duplicated (L-424); L-405/L-406 headings still absent (grep heading count 0), waiting-context unanswered.
 | Lesson | Learning applied / not relevant (mechanical check) | Time |

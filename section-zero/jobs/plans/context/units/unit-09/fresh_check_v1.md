@@ -50,3 +50,11 @@ Checker: fresh independent subagent (had not seen p12 before), 2026-12-13 03:45 
 | Panel | Verdict (CONFIRMED/OFF/MISSING) | Evidence |
 |---|---|---|
 | P12 (B086.4) | OFF | Everything reads except one thing: an English (white-gold) tip and a Spanish (orange) tip, both tagged, with a bead string carried along an arc from English to Spanish; the frame now reads as a calculator (display strip ≈600–1450, 340–372 px, 3×3 key grid bottom-right); a small chat-bubble outline sits apart at bottom-left; 2 balloons, exact text, in order; no other labels. The problem is the gap: balloon 2's dark outline ends at y=307 and the frame's orange line starts glowing at y=312–313 (x=1000–1400), so only ~4–5 px are clear, under the 6 px minimum (the 9 px earlier passes measured to the cream fill, not to the outline). Fix: move the calculator frame top down ≥6 px (e.g. top edge from y≈313 to ≈321, display strip with it), or move balloon 2 up 6 px. Change nothing else. |
+
+
+## Re-check (round 4)
+Checker: fresh independent subagent (had not seen p12 before), 2026-12-13 03:48 EST. Method: viewed p12.jpg (2048×1152) at full size; PIL per-column scan x=975–1660 for balloon 2's lowest dark-outline pixel vs. the first glowing pixel of the frame's top line; balloons read by eye word for word.
+
+| Panel | Verdict (CONFIRMED/OFF/MISSING) | Evidence |
+|---|---|---|
+| P12 (B086.4) | CONFIRMED | English tip (white-gold) and Spanish tip (orange) on two beams from one origin, tagged "English"/"Spanish" beside them; bead string arcs from English to Spanish. Frame reads as a text calculator: display strip ≈600–1450, 340–372 px and 3×3 key grid ≈1600–1770, 950–1100 px. Small chat-bubble outline set apart at bottom-left (≈240–365, 1048–1130). 2 balloons, exact text, left→right in the required order. No labels besides the 2 tags. Clearance: balloon 2's dark outline ends at y≈291–297 depending on column; the frame line's glow starts at y=312 → minimum 14 px clear (tightest at x=1005: outline 297, frame 312), passes ≥6 px. Balloon 1 is far from all content. |

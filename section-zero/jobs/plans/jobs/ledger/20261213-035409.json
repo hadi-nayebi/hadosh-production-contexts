@@ -1,0 +1,269 @@
+[
+ {
+  "job_id": "CONVERGE-0335-1213",
+  "author": "ravi",
+  "files": [
+   "context/B059.md",
+   "context/reports/CONVERGE-0335-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/11363.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B059.md": [
+    128385,
+    128999
+   ],
+   "CONVERGE-0335-1213.md": [
+    0,
+    594
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "merge t-055 closure rows B059 B063",
+  "enqueued_at": 1797151481.251521
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-13",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7192.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797151854.563345
+ },
+ {
+  "job_id": "UPDF-FIX-U07-CONSOL-V2",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/review-v5-reviews.md",
+   "context/units/unit-06/review-v2b-reviews.md",
+   "context/units/unit-07/review-v2-reviews.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/11471.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "review-v5-reviews.md": [
+    0,
+    616
+   ],
+   "review-v2b-reviews.md": [
+    0,
+    486
+   ],
+   "review-v2-reviews.md": [
+    0,
+    687
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "REV-0343 fix row U7 consolidation v2",
+  "enqueued_at": 1797151869.4419518
+ },
+ {
+  "job_id": "DASH-WORKERS-WRITER-STALL-2205",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/9856.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal: deadline reset 04:45 watchdog owed",
+  "enqueued_at": 1797151870.3701532
+ },
+ {
+  "job_id": "UNITS-B0865-OWNER",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11481.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "REV-0343 fix row B086.5 owner",
+  "enqueued_at": 1797151873.7828913
+ },
+ {
+  "job_id": "UPDF-99-U04",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11491.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 4 v5 consolidation, PDF 95.2 gate PASS, build rows 11151-11201",
+  "enqueued_at": 1797151874.840995
+ },
+ {
+  "job_id": "REVIEW-UNITS-DEF",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-REVIEW-UNITS-DEF.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-REVIEW-UNITS-DEF.md": [
+    0,
+    239
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "REV-0343 effective-no stands fix 11481",
+  "enqueued_at": 1797151897.9386966
+ },
+ {
+  "job_id": "TX-U04-LOCK",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/9551.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective no, redo row 11511 ear check",
+  "enqueued_at": 1797151920.4379702
+ },
+ {
+  "job_id": "TX-U04-EAR-CHECK",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11511.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "redo row for 9551 ear check",
+  "enqueued_at": 1797151924.7335484
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-035209.json"
+  ],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch f5600f5 ledger (1 jobs)",
+  "enqueued_at": 1797151929.8659327
+ },
+ {
+  "job_id": "TX-U06-LOCK",
+  "author": "ravi",
+  "files": [
+   "context/reports/TX-U06-LOCK.md",
+   "jobs/ctx/10372.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "TX-U06-LOCK.md": [
+    0,
+    1468
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "TX-U06-LOCK row 10372 done-unreviewed: Unit 6 locked B059.1+B060 enqueued 1797151888557, ASR exact, pace 5.281/4.935, validator 0 new",
+  "enqueued_at": 1797151934.955972
+ },
+ {
+  "job_id": "SYNC-MERGE-0354",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0052.md",
+   "jobs/ctx/11383.md",
+   "jobs/ctx/11393.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0354",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B028.md",
+   "context/B052.md",
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "context/units/unit-03/build_pdf_u03_v4.py",
+   "context/units/unit-09/consolidation_v1.json",
+   "context/units/unit-09/fresh_check_v1.md",
+   "context/units/unit-10/TRANSCRIPT_v7.md",
+   "context/units/visual_gate.py",
+   "knowledge/UPTAKE.md",
+   "knowledge/obs/uptake_census.py"
+  ],
+  "lines_added": 1673,
+  "lines_removed": 904,
+  "beat_bytes": {
+   "B028.md": [
+    30944,
+    30945
+   ],
+   "B052.md": [
+    152430,
+    152430
+   ],
+   "CTX_RUN.md": [
+    17932,
+    18697
+   ],
+   "fresh_check_v1.md": [
+    10246,
+    11365
+   ],
+   "TRANSCRIPT_v7.md": [
+    0,
+    3717
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]
