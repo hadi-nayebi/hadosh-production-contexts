@@ -1,0 +1,7 @@
+## Review rev5 cycle2325 B088 append (different-worker)
+1. PASS frontmatter: beat B088, collection b086-090, plan_ready yes, passes_done 14, gaps_open 0, sources_read 0, updated "2026-12-12 14:19" match audit — plans/context/B088.md:2; plans/context/B088.md:3; plans/context/B088.md:4; plans/context/B088.md:5; plans/context/B088.md:6; plans/context/B088.md:7; plans/context/B088.md:8; plans/context/B088.md:580
+2. PASS narration: "A vessel made to travel on water. Each word brings its own direction." = 13 words, 69 chars incl. spaces/punctuation, recomputed — plans/context/B088.md:24; plans/context/B088.md:581
+3. PASS arc/concept: ARC-12 Language space, phrase points to boatness, definitions define directions; C086-090-8 each word brings its own direction, TEACHES C086-090-8, SETS UP B089 combined direction C086-090-9 — plans/context/B088.md:23; plans/context/B088.md:69; plans/context/B088.md:70; plans/context/B088.md:582
+4. PASS plain `- OPEN` count: grep -c '^- OPEN' = 3, wc -l = 586 (577 pre-append content lines), all 3 CLOSED-stamped same line, 0 unstamped — plans/context/B088.md:96; plans/context/B088.md:354; plans/context/B088.md:538; plans/context/B088.md:583
+5. PASS stale-gap/gaps_closed honesty: no unstamped counted OPEN line exists, all 3 already CLOSED in place, gaps_closed=0 honest, no closure claimed — plans/context/B088.md:96; plans/context/B088.md:354; plans/context/B088.md:538; plans/context/B088.md:584; plans/context/B088.md:586
+wrong=0/5 plan_ready=no
