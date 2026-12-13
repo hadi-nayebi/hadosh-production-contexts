@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 87  # v87: FLAGS status may contain ' | ' (refresh appends) — split first 5 pipes only, parked promotion row was dropped, FLAGS tile false 0/0; cross-panel lag/scope notes
+VERSION = 88  # v88: mtime stamps via hmd() not hm() — yesterday 23:43 TIMINGS read as future stale_since today (v39 class, 8 sites); v87: FLAGS status may contain ' | ' (refresh appends) — split first 5 pipes only, parked promotion row was dropped, FLAGS tile false 0/0; cross-panel lag/scope notes
 # v85: any-panel last-good fallback (trend_dash SyntaxError blanked TRENDS 20:38); stamp_behind=owed not id-lag; workers corroborated; noema verdict takeover/xchk; film no-build-row note
 # v84: STATUS by file position (max() over history let 23:xx yesterday beat 20:12 today); trend_spawns from spawns.json trend rows
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
@@ -274,7 +274,7 @@ def jobfiles():
         except Exception: last_try = 0
         if age < 900 or (NOW.timestamp() - last_try) < 600:  # v65: headline counts come from the live scan now; jobstats only rail/ghost, reuse 15 min (stale-flagged >4) instead of burning the refresh budget
             d = json.load(open(cache)); r = None
-            stale_from = hm(mtime(cache)) if age > 240 else None
+            stale_from = hmd(mtime(cache)) if age > 240 else None
         else: raise FileNotFoundError
     except Exception:
         try:
@@ -283,7 +283,7 @@ def jobfiles():
             if r.returncode != 0: raise RuntimeError('jobstats.py rc=%d: %s' % (r.returncode, r.stderr[-200:]))
             d = json.loads(r.stdout); open(cache, 'w').write(r.stdout)
         except subprocess.TimeoutExpired:
-            d = json.load(open(cache)); stale_from = hm(mtime(cache))
+            d = json.load(open(cache)); stale_from = hmd(mtime(cache))
     st = d.get('status', {})
     # v29: catch-all so counts ALWAYS sum to total. New statuses kept
     # vanishing (waiting-context v25, machine-checked + waiting-hadi
@@ -401,7 +401,7 @@ def stats():
             'noema_file': nfile,
             'latest_line': headline, 'latest_line_age_min': headline_age, 'latest_line_stale': bool(headline_age is not None and headline_age > 30), 'latest_line_note': ('STATS_LATEST.md stale — headline withheld, not current' if headline_age is not None and headline_age > 30 else None),
             '_rows': rows, '_rev': rev,
-            'source': src(f, {'also': 'context/STATS_LATEST.md' + (' ' + hm(mtime(fl)) if os.path.exists(fl) else ' (missing)')})}
+            'source': src(f, {'also': 'context/STATS_LATEST.md' + (' ' + hmd(mtime(fl)) if os.path.exists(fl) else ' (missing)')})}
 
 # ---------------- beats ----------------
 def beats(jl, sx):
@@ -671,7 +671,7 @@ def activity():
             # is set; stale=True made the page pill the fresh numbers amber.
             'stale': log_stale and not log_windows, 'log_stale': log_stale,
             'headline_source': 'spawns.json' if log_windows else 'logs',
-            'stale_since': hm(log_changed) if log_stale else None,
+            'stale_since': hmd(log_changed) if log_stale else None,
             'stale_reason': 'log windows undercount vs agent records — headline windows from spawns.json, log windows in log_windows' if log_stale else None,
             'source': {'file': 'agent records (spawns.json) headline + TIMINGS.md/AGENT_LOG.md log_windows' if log_windows else 'TIMINGS.md + tldr/AGENT_LOG.md', 'read_at': hm(NOW),
                        'file_changed': hmd(log_changed)}}
@@ -1325,8 +1325,8 @@ def swarms():
             'owners': _owners,
             'scan': {k: _jf_meta[k] for k in ('total', 'reviewed', 'effective', 'wrong', 'last_hour', 'reviewed_last_hour', 'effective_last_hour', 'statuses', 'by_owner')},
             'dropped_view_only': dropped_view_only,
-            'speed_source': 'job files front matter (updated + review blocks); STATS.csv changed ' + hm(mtime(sf)) + ' — last_hour sums to origins ctx_h',
-            'source': src(f, {'also': 'STATS.csv ' + hm(mtime(sf)) + ' (mismatch check only) · swarm names from playbooks/CTX.md'})}
+            'speed_source': 'job files front matter (updated + review blocks); STATS.csv changed ' + hmd(mtime(sf)) + ' — last_hour sums to origins ctx_h',
+            'source': src(f, {'also': 'STATS.csv ' + hmd(mtime(sf)) + ' (mismatch check only) · swarm names from playbooks/CTX.md'})}
 
 def flow(bt, lv):
     tally = bt.get('tally', {}) if isinstance(bt, dict) else {}
@@ -1424,7 +1424,7 @@ def lanes():
             'bars_total': _bars_total, 'bars_shown': len(bars),
             'bars_note': 'bar = review window from job-file review block; identical batch stamps collapsed with count (jobs deepest); running bars are claim windows',
             'source': {'file': 'plans/jobs/ctx/*.md review blocks (finish times)', 'read_at': hm(NOW),
-                       'also': 'job-file running rows · STATS.csv frozen ' + hm(mtime(sf))}}
+                       'also': 'job-file running rows · STATS.csv frozen ' + hmd(mtime(sf))}}
 
 # ---------------- origins (per-origin lanes: main / context / learning / reviews / Noema) ----------------
 class _ScanDone(Exception): pass
@@ -1582,7 +1582,7 @@ def origins(jl, sx, nq):
                      'source': src(glog, {'also': 'plans/review/obs/ (stale since 08:53)'})})
     else:
         obs = sorted(glob.glob(P + '/review/obs/OBS_*.md'), key=os.path.getmtime)
-        rev_last = hm(mtime(obs[-1])) if obs else None
+        rev_last = hmd(mtime(obs[-1])) if obs else None
         rev_min = round((NOW - mtime(obs[-1])).total_seconds() / 60) if obs else None
         rows.append({'origin': 'reviews', 'label': 'Reviews side chat', 'last_activity': rev_last,
                      'last_hour_jobs': 0, 'status': 'silent' if (rev_min is None or rev_min > 60) else 'quiet' if rev_min >= 30 else 'active',  # v43
@@ -2182,7 +2182,7 @@ def main():
         # (17:44: files 2317 vs view 2285, lag 32 rows / 14 done; the SWEEP that
         # regenerates the view died with run|793 at ~17:32 and has not rerun).
         try:
-            _vc = hm(mtime(P + '/CTX_JOBLIST.md'))
+            _vc = hmd(mtime(P + '/CTX_JOBLIST.md'))
             _hh, _mm = [int(v) for v in _vc.split(':')]
             _vt = NOW.replace(hour=_hh, minute=_mm, second=0, microsecond=0)
             _age = round((NOW - _vt).total_seconds() / 60)
