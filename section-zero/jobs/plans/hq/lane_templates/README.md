@@ -199,3 +199,7 @@ Every job ends with an edit in a beat or job file that a tool can count. For gap
 - L-508 applied: B097.1 duplicate CLOCK copies (6+6) tombstoned, 7 canonical under ## CLOCK, section-scoped recount =7 under CLOCK +1 GAPS line (whole-file grep banned, tombstone carries no pass string). Row 1975 stays claimed pending different-worker review of post-edit file, no self-flip.
 - NOEMA_NEXT 06:09 stale: W8 census 3/7 status-stale (3256/1975 claimed, 1980 done), 4/7 pending-blocked, 1981/1982 unknown, 0/7 claimable as listed; regenerate before claiming. 12254/3266 waiting_for no regression W7 ok5/wrong0; 3266 fan-end wording fixed W9.
 - Check: grep main0715 plans/context/units/unit-02/REF-CHECK.md plans/manifesto/20261213-08.md >=1 each; grep -c '^## 35\.' plans/hq/lane_templates/README.md =1.
+
+## 35. Forward L-509 target_file-in-fm (Forward 07:19 EST, r-272, FWD-0718)
+- L-509: target_file in body only is parser-invisible; put in fm. Forward census: 3256/3267/3268/12254/3266 fm line7 b061-065.json, 1982 fm B109.md — all pass, worker ok5/wrong0. Fix rows 12870 (U13 panels 14/18) / 12880 (U11 balloon 21) absent at ecb7f861, mint owed Ravi.
+- Check: grep FWD-0718 plans/manifesto/20261213-08.md plans/hq/lane_templates/README.md plans/jobs/ctx/3256.md >=1 each.
