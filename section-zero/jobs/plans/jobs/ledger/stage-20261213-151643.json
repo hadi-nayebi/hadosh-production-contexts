@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "SKEL-U03-CAPTION-KEYS",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: SKEL-U03-CAPTION-KEYS caption keys 17/17 (16 new B022-B036, B021 hinge already present), written.caption == Unit-3 locked wording, hinges full-beat containing locked line",
+  "files": [
+   "system/scenes/section-zero/b021-025.json",
+   "system/scenes/section-zero/b026-030.json",
+   "system/scenes/section-zero/b031-035.json",
+   "system/scenes/section-zero/b036-040.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "3eb143980c48e3c01a142a5e81b872ee3a91f4da"
+ }
+]

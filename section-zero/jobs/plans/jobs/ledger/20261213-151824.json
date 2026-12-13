@@ -1,0 +1,147 @@
+[
+ {
+  "job_id": "REVIEW-11191",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19960.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "effective yes: diff 2.7537, validator 0 new, identity clean, spool!=base, landed b087cd1",
+  "enqueued_at": 1797192900.1321023
+ },
+ {
+  "job_id": "SKEL-U03-CAPTION-KEYS",
+  "author": "ravi",
+  "files": [
+   "context/reports/SKEL-U03-CAPTION-KEYS.md",
+   "context/units/unit-03/REF.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "SKEL-U03-CAPTION-KEYS.md": [
+    0,
+    1417
+   ],
+   "REF.md": [
+    12444,
+    13595
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "SKEL-U03-CAPTION-KEYS done-unreviewed: caption keys 17/17, REF-U03 missing 17->0/102, spool 1797192863721 queued",
+  "enqueued_at": 1797192978.9247646
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-151643.json"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 3eb1439 ledger (1 jobs)",
+  "enqueued_at": 1797193003.0148454
+ },
+ {
+  "job_id": "STD-B103-9-1",
+  "author": "ravi",
+  "files": [
+   "context/B103.9.md",
+   "jobs/ctx/20040.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B103.9.md": [
+    1399,
+    9023
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "done: STD B103.9 standards targets",
+  "enqueued_at": 1797193050.8213658
+ },
+ {
+  "job_id": "STD-B103-8-1",
+  "author": "ravi",
+  "files": [
+   "context/B103.8.md",
+   "jobs/ctx/20080.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B103.8.md": [
+    1607,
+    9924
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "done: STD B103.8 standards targets",
+  "enqueued_at": 1797193073.442566
+ },
+ {
+  "job_id": "SYNC-MERGE-1518",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11181.md",
+   "jobs/ctx/11201.md",
+   "jobs/ctx/11511.md",
+   "jobs/ctx/11742.md",
+   "jobs/ctx/12073.md",
+   "jobs/ctx/12314.md",
+   "jobs/ctx/12493.md",
+   "jobs/ctx/12510.md",
+   "jobs/ctx/12701.md",
+   "jobs/ctx/12840.md",
+   "jobs/ctx/16971.md",
+   "jobs/ctx/18813.md",
+   "jobs/ctx/19066.md",
+   "jobs/ctx/19113.md",
+   "jobs/ctx/19520.md",
+   "jobs/ctx/2263.md",
+   "jobs/ctx/3277.md",
+   "jobs/ctx/3302.md"
+  ],
+  "lines_added": 167,
+  "lines_removed": 33,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 18 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1518",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/STATS.csv"
+  ],
+  "lines_added": 114,
+  "lines_removed": 49,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
