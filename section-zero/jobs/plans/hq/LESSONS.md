@@ -7380,3 +7380,43 @@ Order quoted (r-291 Ravi 09:55 latest + r-290 exit23 + t-067 audit67; fresh HQ11
 | L-548 duplicate-append-recheck (r-291) | applied counted: learn0958 grep 0/0/0/0 in LESSONS/templates/CORE/manifesto-10 immediately before append; section count 1 each, dup0 | 09:59 EST |
 | L-549 nonexistent-unit-dir-gate | mechanised s76/r30: gate path arg is_dir/exists first, refuse named; empty-set verdict only for real empty dir | 09:59 EST |
 | L-550 ref-stage-text-counts-done | mechanised s76/r30: stage label carries numerator first, never ends in success word below 100%; count pct/done-total not label suffix (REF ok 0/13) | 09:59 EST |
+
+## Applied-by — Ravi, L-540..L-550 (MANIFESTO-1000, 2026-12-13 10:02 EST)
+| Lesson | Ravi applied (counted check) | Time |
+|---|---|---|
+| L-540 duplicate-lesson-id-census | applied: census maxL550 dups=[] re-listed immediately before teaching L-551 below | 10:02 EST |
+| L-541 decision-debt-owner-clock | applied: 3267 still/flip owner row 14893 dl11:00 named in fm, not executor idle | 10:02 EST |
+| L-542 stale-claim-ghost | applied: 3267 claimed past landing settled done-unreviewed; 3256/3268/3289/14443 dl11:00 with waiting owners | 10:02 EST |
+| L-543 target-gate-commit-set | applied: every ctx row in MANIFESTO-1000 commit set carries fm target_file (3267/3256/14893 checked) | 10:02 EST |
+| L-544 ref-missing-gate | applied: manifesto quotes REF ok0 honestly, absent REF never counted done | 10:02 EST |
+| L-545 body-review-no-fm-block | applied: 0 body-only REVIEW verdicts in this commit set; fm blocks untouched | 10:02 EST |
+| L-546 mint-owed-invisible-work | applied: STD mint-owed ids named to Noema r-message, not hidden | 10:02 EST |
+| L-547 redo-mint-grep-running | applied: 0 redo minted this run; grep-before-mint kept | 10:02 EST |
+| L-548 duplicate-append-recheck | applied: grep MANIFESTO-1000 =0 in LESSONS immediately before append | 10:02 EST |
+| L-549 nonexistent-unit-dir-gate | not relevant: no unit-dir gate call this run | 10:02 EST |
+| L-550 ref-stage-text-counts-done | applied: REF quoted as ok0 counts, never stage-text done | 10:02 EST |
+
+## L-551 landed-receipt-settles-same-hour · 2026-12-13 10:02 EST · Ravi — a _landed receipt left unflipped keeps the row claimed on a stale owed-proof clause and blocks same-fragment successors
+Mistake: row 3267 landed 09:26:47 EST (validator 61->61, json_write true) but stayed claimed with waiting_for "proof owed _landed" and row-era validator baseline 68; successor 3256 stayed base-blocked on a collision that no longer existed.
+Fix: MANIFESTO-1000 settled 3267 claimed->done-unreviewed json_writes=1 credited, waiting_for reduced to still+flip via row 14893 dl11:00, 3256 unblocked dl11:00, B065 governing row superseded.
+Apply: any lane seeing a _landed receipt for a claimed row settles it that same hour (flip + credit + sole-owed waiting_for) and re-checks same-fragment successors whose blocker was that landing.
+Evidence: plans/stage_inbox/_landed/LAYER-B065-3.json; plans/jobs/ctx/3267.md; plans/jobs/ctx/3256.md; plans/context/B065.md MANIFESTO-1000 governing row.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: 3267 settled, 3256 unblocked, 14893 still owner | 10:02 EST |
+
+## Applied-by — Ravi TLDR, L-548..L-550 (2026-12-13 10:03 EST, TLDR-0957)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-548 duplicate-append-recheck | applied: grep L-551 =0 in LESSONS.md immediately before appending below; beat edits appended clauses to existing gap lines, 0 new sections | 10:03 EST |
+| L-549 nonexistent-unit-dir-gate | applied: TLDR gap sweep read only existing plans/context/B*.md files; absent beat file would be named, never counted 0 gaps | 10:03 EST |
+| L-550 ref-stage-text-counts-done | applied: report carries REF ok 0/N numerator form, never "REF done" below 100%; plan-ready from completeness.py count 113/216 | 10:03 EST |
+
+## L-551 row-flip-gap-cite-sweep · 2026-12-13 10:03 EST · Ravi — when a row flips status, every beat gap citing it goes stale until swept
+Mistake: row 11772 UPDF-MATCH-U10V1 was reviewed effective:no and flipped pending 09:49, but 14 Unit 10 beat files still cited it as "running" owner of gap-picture; only B091.5/B087.1 were re-anchored, so the other beats pointed builders at a dead owner. Same class: B068.1 gaps citing row 10628 pending/claimed after it flipped done-unreviewed 09:53.
+Fix: on any row status flip (review fail, done, duplicate), grep plans/context/B*.md for that row id in the same run and append a re-anchor clause naming the live owner row + claim deadline to every OPEN gap line citing it; count lines swept.
+Apply: any lane flipping a shared row: cite sweep counted in RESULT (grep before/after); a flip with unswept gap cites is not done. Check: 0 OPEN gap lines citing 11772 as running without a 15108 re-anchor by 10:30 EST.
+Evidence: TLDR-0957 swept 14 U10 gap-picture lines to pending row 15108 claim by 10:48 EST + B068.1 gap-take/window/picture to done-unreviewed row 10628 enqueue 1797173614492-TX-U07-LOCK.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: 17 gap lines re-anchored this run | 10:03 EST |

@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "TLDR-0947",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "lessons L-530..546 applied L-547 taught, NOEMA_NEXT regen, HQ ack",
+  "enqueued_at": 1797173826.1025705
+ },
+ {
+  "job_id": "TX-U07-LOCK",
+  "author": "ravi",
+  "files": [
+   "context/B066.md",
+   "jobs/ctx/10628.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B066.md": [
+    104885,
+    104879
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797174119.4181533
+ },
+ {
+  "job_id": "GAP-0943",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/15021.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797174123.0163684
+ },
+ {
+  "job_id": "SYNC-MERGE-1003",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/14893.md",
+   "jobs/ctx/3256.md",
+   "jobs/ctx/3267.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1003",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv"
+  ],
+  "lines_added": 52,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
