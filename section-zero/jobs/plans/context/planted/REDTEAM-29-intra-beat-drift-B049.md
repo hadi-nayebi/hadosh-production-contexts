@@ -1,0 +1,129 @@
+# REDTEAM 29 — Intra-beat drift (planted fixture, rev1623-1213)
+
+Source: `JSON_COMPARTMENTS_REDTEAM.md` class 29 — speech-coupled
+camera/SFX/layer events anchor to `word_id` or `voice_end+offset`;
+bare beat-local seconds only for declared beat-start events.
+Fixture line/words are synthetic; beat id is the point id `B049`.
+No duration stored anywhere below (class 25/30): take length is
+derived from the asset + word table, never a source field.
+
+## Setup: one beat, two takes, same derived duration
+
+Take B inserts a +0.6 s internal pause before `turns`, then recovers
+the 0.6 s in later word spacing/tail, so derived duration is
+unchanged. Beat length, pauses, and every later beat are therefore
+identical — only the inside of the beat moved. This is the case
+classes 1–28 cannot see: no overlap, no duration change, no
+absolute time.
+
+Word-onset table (beat-local seconds, per take, from ASR on that
+file; `word_id` is stable across takes — never a bare index, class 26):
+
+| word_id    | word   | take_a onset | take_b onset | delta |
+|------------|--------|-------------:|-------------:|------:|
+| B049.w01   | watch  |         0.40 |         0.40 |  0.00 |
+| B049.w02   | the    |         0.80 |         0.80 |  0.00 |
+| B049.w03   | arrow  |         1.10 |         1.10 |  0.00 |
+| —          | (internal pause, take_b +0.6 s) | | | |
+| B049.w04   | turns  |         2.40 |         3.00 | +0.60 |
+| B049.w05   | toward |         2.90 |         3.50 | +0.60 |
+| B049.w06   | us     |         3.40 |         3.85 | +0.45 |
+| voice_end  |        |         4.40 |         4.40 |  0.00 |
+
+Intended event in both cases: reveal layer `arrow-highlight`
+exactly on the word "turns" (speech-coupled layer event).
+
+## BAD case — bare beat-local seconds (must ERROR)
+
+```json
+{
+  "beat_id": "B049",
+  "events": [
+    {
+      "id": "ev-arrow-highlight",
+      "kind": "layer",
+      "layer": "arrow-highlight",
+      "coupling": "speech",
+      "anchor": { "type": "beat_local_s", "at_s": 2.40 }
+    }
+  ]
+}
+```
+
+Resolved: take_a 2.40 = on "turns" (coincidentally correct);
+take_b 2.40 = 0.60 s BEFORE "turns" (3.00) — picture leads voice.
+The validator must reject this structurally, on take_a too: a check
+that only compares resolved times against one take would pass it
+until the take swap, which is exactly the drift being planted.
+
+## GOOD case — anchored to word_id (must PASS)
+
+```json
+{
+  "beat_id": "B049",
+  "events": [
+    {
+      "id": "ev-arrow-highlight",
+      "kind": "layer",
+      "layer": "arrow-highlight",
+      "coupling": "speech",
+      "anchor": { "type": "word", "word_id": "B049.w04", "offset_s": 0.0 }
+    },
+    {
+      "id": "ev-bg-fade-in",
+      "kind": "layer",
+      "layer": "bg",
+      "coupling": "beat_start",
+      "anchor": { "type": "beat_start", "at_s": 0.0 }
+    }
+  ]
+}
+```
+
+Resolved: take_a 2.40, take_b 3.00 — follows the voice in both.
+`ev-bg-fade-in` is the control: bare seconds are legal only because
+it is declared `coupling: "beat_start"` (not speech-coupled).
+A `voice_end` anchor, e.g. `{"type":"voice_end","offset_s":-0.20}`,
+is equally legal for speech-coupled events; it resolves to 4.20 in
+both takes here.
+
+## Expected validator verdicts
+
+| Case | Take | Verdict | Reason |
+|------|------|---------|--------|
+| BAD  | a    | ERROR `E29_INTRA_BEAT_DRIFT` | speech-coupled + bare seconds, even though sync is coincidentally right |
+| BAD  | b    | ERROR `E29_INTRA_BEAT_DRIFT` | same; resolved event also leads `B049.w04` by 0.60 s |
+| GOOD | a    | PASS | resolves 2.40 = `B049.w04` onset |
+| GOOD | b    | PASS | resolves 3.00 = `B049.w04` onset; beat_start control unaffected |
+| GOOD with `word_id: "B049.w99"` | either | ERROR `E29_ANCHOR_WORD_MISSING` | word_id not in beat's word table |
+
+## How the validator implements the check
+
+Rule: `anchor` is a discriminated union — exactly one of `word`
+(+`word_id`, `offset_s`), `voice_end` (+`offset_s`), or `beat_start`
+(+`at_s`). There is no bare-seconds anchor type for speech-coupled
+events, so the wrong state is unwritable, not merely flagged after
+the fact.
+
+```python
+for ev in beat.events:                      # kind in camera|sfx|layer|pulse|reveal
+    a = ev.anchor
+    if ev.coupling == "speech" and a.type not in ("word", "voice_end"):
+        error("E29_INTRA_BEAT_DRIFT", beat.id, ev.id,
+              "speech-coupled event anchored in bare beat-local seconds")
+    if a.type == "beat_start" and ev.coupling != "beat_start":
+        error("E29_INTRA_BEAT_DRIFT", beat.id, ev.id,
+              "beat_start anchor on non-beat-start event")
+    if a.type == "word" and a.word_id not in beat.word_table:
+        error("E29_ANCHOR_WORD_MISSING", beat.id, ev.id, a.word_id)
+    t = resolve(a, take)                    # per take, from its word table
+    if not (0 <= t <= beat_length):         # class 26/7 bound, rechecked
+        error("E29_ANCHOR_OUTSIDE_BEAT", beat.id, ev.id, t)
+```
+
+Notes: `coupling` is required on every camera/SFX/layer event
+(absent = schema ERROR, so an author cannot dodge the rule by
+omitting it); resolution is per take, so swapping take_a→take_b
+needs no JSON edit in the GOOD case; the BAD case fails before any
+timing comparison, on either take. Next fixtures per ALLOC-1611:
+class 30 stored derived copies, then class 31 variant rejoin state.
