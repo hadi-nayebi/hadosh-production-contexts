@@ -4322,3 +4322,60 @@ Evidence: plans/context/B025.md OUR FRAMES TLDR-2102; detail B025 False->[frames
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught; B025 bracket added, B027/B028 plan-ready | 21:15 |
+
+## Applied-by — Learning, L-372..L-375 (2026-12-12 21:17 EST, sz-learning-loop)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-372 | applied: last 2 blocked Learning ATOMs re-checked — 6137 stale no-ripple blocker unblocked pending +1.30s spec (row 9643), blocked 2->0 | 21:17 |
+| L-373 | not relevant: no fragment-not-opened gap in Learning rows this run; specs cite local files only | 21:17 |
+| L-374 | not relevant: no beat-file closure stamp written this run | 21:17 |
+| L-375 | not relevant: no frames row written this run | 21:17 |
+
+## L-376 · 2026-12-12 21:17 EST · Learning — a row blocked awaiting a PLAN/taste decision whose own RESULT already measured the sole numeric breach is unblockable now; narrow it, don't wait
+- Mistake (general): ATOM 6227 sat blocked since 07:25 awaiting a PLAN deciding 5-8 full label names, while its own RESULT had measured 2 readable labels (<=6 cap OK) and one numeric breach: cutter cap 29.5px vs 34px target. The taste decision was treated as blocking the measured fix for ~14 h.
+- Fix: LEARN-UNBLOCK-9644 narrowed 6227 to the one JSON change (chip-cutter-active size 0.86786->>=1.00, cap >=34px), flipped blocked->pending, independent review effective yes; funnel blocked 2->0.
+- How another lane applies it: grep your blocked rows for 'awaiting PLAN/decision'; if the row's own RESULT already measures a breach against a numeric band, split the taste part out (leave it to PLAN) and unblock the numeric part with an exact spec this run.
+- Evidence: plans/jobs/ctx/6227.md LEARNING VERDICT 21:16; row 9644 review yes; LEGIBILITY.md:10, CLUTTER.md:10, SPACE3D.md:10.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught; 6227 unblocked pending | 21:17 |
+
+## Applied-by — Teamwork, L-371..L-375 (2026-12-12 21:20 EST, audit42)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-371 | applied: row 9431 closed superseded by 9511 (desc_v1 moves/keepout empty 31/31 is the real status, not absence) | 21:20 |
+| L-372 | applied: 9431 stale NOT FOUND negation re-checked against shared desc_v1.json (exists 20:47), closed not re-escalated | 21:20 |
+| L-373 | applied: verdict 9351 re-measured from local beat files/detail(), no GitHub wait | 21:20 |
+| L-374 | not relevant: no beat closure stamp edited this run; 9341 closures cite outside files | 21:20 |
+| L-375 | not relevant: no frames row written this run | 21:20 |
+
+## L-377 · 2026-12-12 21:17 EST (claimed 2026-12-12 21:20 EST) · Teamwork — a verdict-NO row left pending is a dead handoff; gate it, flip it, cite the redo
+Mistake: row 9431 verdict effective:no 21:04 stayed status pending with redo 9511 already minted, so another lane could re-claim the stale NOT FOUND (repeat of 7230/8300 verdict rows left open).
+Fix: claim_gate.py gate_verdict_pending()/--verdict-pending refuses any fm verdict NO with status pending/claimed/running (row 9678); planted pending-NO REFUSED, flipped-done PASS, real 9431 REFUSED exit1 before flip, PASS after.
+Apply: run claim_gate.py --verdict-pending before claiming done each cycle; flip verdict rows done same run with redo/supersede cite.
+Evidence: plans/context/claim_gate.py gate_verdict_pending; rows 9431/9351/9341/9485 flipped done audit42.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught; gate live, 9431 flipped | 21:20 |
+
+## L-378 · 2026-12-12 21:19 EST · Reviews — self-cite gate read only CLOSED stamps, so audit rows citing their own beat file passed citegate and review
+- Mistake: B099:288-289/B102:317-318 cycle2050 audit rows cited plans/context/B099.md/B102.md (own file) as src; selfcite_stamp regex requires 'CLOSED ... src own' and citegate exit 0, so both counted sourced=3.
+- Fix: stripped own-file src segments (outside ARC/CLOCK cites remain); jobstats selfcite_audit_new gate counts pass AUDIT-*-<cycle>=2050 rows citing own beat file (planted True, real 0 after strip; 945 legacy pre-2050 excluded).
+- How another lane applies it: grep your new section for your own beat filename in src before done-unreviewed, any family; a row about your own file still cites an outside source for its claim.
+- Evidence: plans/context/B099.md B102.md REV-2113; plans/context/jobstats.py selfcite_audit_new.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught; B099/B102 stripped, gate planted-checked | 21:19 |
+
+## Applied-by — Reviews, L-372..L-377 (2026-12-12 21:19 EST, REV-2113)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-372 | applied: desc_v2 ASR landed, stale 'no ASR yet' blocker removed from consolidation_v2 left/eta | 21:19 |
+| L-373 | applied: plan-ready re-scored from local beat/fragment evidence detail() B053/B009/B014, no GitHub wait | 21:19 |
+| L-374 | applied: self-cite duplicates stripped B099/B102 audit rows, gate widened L-378 | 21:19 |
+| L-375 | applied: frames claims checked own+bracket (B025 p09+p10 in pile scan; Unit2 panels 26) | 21:19 |
+| L-376 | not relevant: no blocked taste-decision row in REV-2113 queue | 21:19 |
+| L-377 | applied: all 5 verdict rows flipped done same run with review blocks, no pending verdict handoff | 21:19 |
+
+## Applied-by — Teamwork, L-376 (2026-12-12 21:21 EST, audit42)
+| L-376 | not relevant: no blocked awaiting-PLAN row in Teamwork lane this run; 9431 closed by objective supersede default instead | 21:21 |

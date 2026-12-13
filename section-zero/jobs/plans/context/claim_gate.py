@@ -106,6 +106,22 @@ def gate_landed_pending(plans=None):
         if st!='done': errs.append(f"landed-pending REFUSED: {e.get('job')} row {row} _landed {e.get('entry_hash')} but status={st} (flip done with verdict same run, L-361)")
     return errs
 
+def gate_verdict_pending(plans=None):
+    """Audit42/row9678: verdict effective:no left status pending (9431, 21:04,
+    redo 9511 already minted) = dead handoff another lane re-claims. Refuse any
+    row whose front-matter verdict is NO but status is still open."""
+    import os, glob
+    plans = plans or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    errs=[]
+    for f in sorted(glob.glob(os.path.join(plans,'jobs','ctx','*.md'))):
+        txt=open(f,errors='ignore').read(2500)
+        fm=txt.split('---')[1] if txt.startswith('---') and txt.count('---')>=2 else ''
+        st=re.search(r'^status:\s*(\S+)',fm,re.M); v=re.search(r'^verdict:\s*(.+)',fm,re.M|re.I)
+        if st and v and st.group(1) in ('pending','claimed','running') and re.search(r'effective:\s*no|^\s*NO\b',v.group(1),re.I):
+            errs.append(f"verdict-pending REFUSED: row {os.path.basename(f)[:-3]} verdict NO but status={st.group(1)} (flip done + redo/supersede cite same run)")
+    return errs
+
+
 if __name__=="__main__":
     # n-469 regression: gh7/5 + remint 6974-6978 over existing must FAIL
     e=gate(5,8,0,7,[6974,6975,6976,6977,6978],6978,set(range(6974,6979)),["6974 BUILD-SHARE-1322"],"prev body","this body")
@@ -122,6 +138,8 @@ if __name__=="__main__":
     import os
     if len(sys.argv)>1 and sys.argv[1]=="--landed-pending":
         ee=gate_landed_pending(); print("landed-pending gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
+    if len(sys.argv)>1 and sys.argv[1]=="--verdict-pending":
+        ee=gate_verdict_pending(); print("verdict-pending gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--status-log":
         ee=gate_status_log(open(sys.argv[2]).read()); print("status-log gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--mint":
@@ -162,4 +180,11 @@ if __name__=="__main__":
     print("status-log watchdog planted:", "FAIL as required" if e13 else "PASS BUG", e13)
     e14=gate_status_log("- 20:43 watchdog-replacement dispatcher | busy 4\nSTATUS slots=4 busy=4 at=20:43\n")
     print("status-log watchdog good:", "PASS" if not e14 else f"FAIL {e14}")
-    sys.exit(0 if e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)
+    import tempfile as _tf
+    with _tf.TemporaryDirectory() as _td:
+        os.makedirs(_td+"/jobs/ctx"); open(_td+"/jobs/ctx/9431.md","w").write("---\nstatus: pending\nverdict: NO \u2014 effective: no\n---\n")
+        e15=gate_verdict_pending(_td)
+        open(_td+"/jobs/ctx/9431.md","w").write("---\nstatus: done\nverdict: NO \u2014 effective: no\n---\n")
+        e16=gate_verdict_pending(_td)
+    print("verdict-pending planted:", "FAIL as required" if e15 else "PASS BUG", e15, "| flipped good:", "PASS" if not e16 else f"FAIL {e16}")
+    sys.exit(0 if e15 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)

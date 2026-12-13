@@ -1,0 +1,202 @@
+[
+ {
+  "job_id": "UPDF-MATCH-U05",
+  "author": "ravi",
+  "files": [
+   "context/B036.md",
+   "context/B037.md",
+   "context/B038.md",
+   "context/B039.md",
+   "context/B040.md",
+   "jobs/ctx/8494.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B036.md": [
+    85058,
+    85058
+   ],
+   "B037.md": [
+    89425,
+    89424
+   ],
+   "B038.md": [
+    81454,
+    81454
+   ],
+   "B039.md": [
+    83813,
+    83812
+   ],
+   "B040.md": [
+    66641,
+    66640
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "waiting-boundary",
+  "what": "Unit 5 boundary confirmed by Hadi (B049\u2013B056); transcript v1 proposed",
+  "enqueued_at": 1797128283.1461754
+ },
+ {
+  "job_id": "TEAMWORK-VERDICT-PENDING-2116",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "context/reports/TEAMWORK-VERDICT-PENDING-2116.md",
+   "hq/HQ.json",
+   "hq/INSTRUCTION_PARITY.md",
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/9341.md",
+   "jobs/ctx/9678.md"
+  ],
+  "lines_added": 124,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "TEAMWORK-VERDICT-PENDING-2116.md": [
+    0,
+    547
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "verdict-pending gate + verdicts 9351/9341/9485 + 9431 superseded",
+  "enqueued_at": 1797128368.12435
+ },
+ {
+  "job_id": "TLDR-2012",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/9341.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-2113 review",
+  "enqueued_at": 1797128375.0223093
+ },
+ {
+  "job_id": "LAYER-B094c-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B094c-1.md",
+   "jobs/ctx/3511.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "LAYER-B094c-1.md": [
+    0,
+    1768
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B094c void queued 1797128207070, validator 0 new, identity x2, seam luma flat",
+  "enqueued_at": 1797128414.042599
+ },
+ {
+  "job_id": "LEARN-UNBLOCK-6137",
+  "author": "ravi",
+  "files": [
+   "context/reports/9643.md",
+   "jobs/ctx/6137.md",
+   "jobs/ctx/9643.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "9643.md": [
+    0,
+    1958
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "6137 B032 density blocked->pending +1.30s spec, review corrected yes",
+  "enqueued_at": 1797128418.267688
+ },
+ {
+  "job_id": "SYNC-MERGE-2120",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/9241.md",
+   "jobs/ctx/9313.md",
+   "jobs/ctx/9314.md",
+   "jobs/ctx/9332.md",
+   "jobs/ctx/9422.md",
+   "jobs/ctx/9423.md",
+   "jobs/ctx/9444.md",
+   "jobs/ctx/9445.md",
+   "jobs/ctx/9510.md"
+  ],
+  "lines_added": 124,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2120",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/UNITS.md",
+   "context/units/unit-02/build_pdf_u02_v2.py",
+   "context/units/unit-02/collage_u02.py",
+   "context/units/unit-02/consolidation_v2.json",
+   "context/units/unit-02/desc_v2_check_2113.md",
+   "context/units/unit-02/review-v2-reviews.md",
+   "context/units/unit-03/PROMPTS.md",
+   "context/units/unit-03/comic_v1/media-generation-last-upload-handles.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p31-v1-1797128265.json",
+   "context/units/unit-03/prompts_v1.json",
+   "context/units/unit-04/groundtruth/words.json",
+   "context/units/unit-04/panels_u04.py",
+   "context/units/unit-04/panels_v1.json",
+   "context/units/unit-05/TRANSCRIPT_v1.md",
+   "context/units/unit-05/unit-05.json",
+   "context/units/unit-05/unit-05.prev-21unit-map.json"
+  ],
+  "lines_added": 1952,
+  "lines_removed": 83,
+  "beat_bytes": {
+   "UNITS.md": [
+    11415,
+    11462
+   ],
+   "desc_v2_check_2113.md": [
+    0,
+    8221
+   ],
+   "review-v2-reviews.md": [
+    0,
+    723
+   ],
+   "PROMPTS.md": [
+    11921,
+    14967
+   ],
+   "TRANSCRIPT_v1.md": [
+    0,
+    2169
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 18 drifted text files"
+ }
+]

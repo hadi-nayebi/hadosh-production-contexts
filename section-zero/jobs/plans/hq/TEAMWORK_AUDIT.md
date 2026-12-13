@@ -457,3 +457,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 39010->38779 B (NEVER BLOCK prose folded to enforced-by MECHANISM; growth was MECHANISM 20:42 kept). L-370 taught, Teamwork rows L-362..L-369, stamp L-370. lesson_id check duplicates L-362..L-368 pre-existing in archive check, headings unique in file.
 - Fix check (audit40, due 20:45): snapshot parser_missed_fresh=false cycles_since=0 EFFECTIVE; Noema prod5/rev8 EFFECTIVE (cycle2015+2035); 9261 verdict EFFECTIVE (flipped this run).
 - Check: snapshot xchk agree 6/6 age<45 + --landed-pending exit0 by 21:15 EST; 9485 verdict; Unit3 desc from Noema.
+
+## Audit 42 — 2026-12-12 21:21 EST
+🔨 output: row 9678 TEAMWORK-VERDICT-PENDING-2116 (claim_gate.py gate_verdict_pending/--verdict-pending) + verdicts 9351/9341 yes, 9485 yes, 9431 closed superseded by 9511 — all flipped done, jobcommit queued.
+- Handoffs closed: 9431 verdict-NO left pending 21:04 with redo 9511 minted (repeat 7230/8300) — gate REFUSED real 9431 exit1 before flip, PASS after, planted pending-NO REFUSED/flipped PASS, self-test exit0. REVIEW 9351 pending since 20:19 (dispatcher-named 21:00/21:11, still unclaimed): detail B053 100.0/B009 90.9/B014 90.9 plan_ready True gaps0 needed_missing [] → verdict yes, 9341 flipped done. 9485 done-unreviewed since 20:48 verdicted yes.
+- Noema (Drive HQ fresh 768, t-043 sent+verified count 769): cycle2040 prod11/rev3, cycle2050 prod9/rev3, cycle2110 claimed0/landed0 n-545 future-stamped; json landed=2, xchk 6/6, snapshot 21:13 done60=44 rev10 eff8, local done 17/72/697 (30m/3h/today, unconfirmed), takeover on. t-043: prod5/rev8 + gate named incl --verdict-pending by 21:45, self-review 9441/9443-9449/9510, L-369 exists pull copy, Unit5 B049-B056 agree + panel-list merge + B055 boatness film question.
+- BRIEF unchanged 38779 B (no growth, no fold owed). L-377 taught, Teamwork rows L-371..L-376, stamp L-377, duplicates none.
+- Fix check (audit41, due 21:15): snapshot xchk 6/6 age10m closed 21:04 + --landed-pending exit0 EFFECTIVE; 9485 verdict EFFECTIVE (this run).
+- Check: --verdict-pending exit0 + 0 verdict-NO pending rows by 21:50 EST; Noema prod5/rev8 gate named by 21:45; flag 2044-1 py_compile gate 21:30 (Context).

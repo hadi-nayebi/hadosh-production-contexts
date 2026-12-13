@@ -2,7 +2,7 @@
  "unit": "unit-02",
  "version": "v2",
  "eta_final_est": "~v4, est. 2\u20133 h of iteration (est., not a commitment)",
- "eta_note": "open: fresh check fixes, ASR word times, collage pages, Noema cross-check, audio swap 8954",
+ "eta_note": "open: fresh check fixes, collage pages, Noema cross-check, audio swap 8954, keepout 10 panels (REV-2113)",
  "cover_note": "Boundary agreed 18:59 \u00b7 transcript LOCKED 19:19 \u00b7 frames = our player \u00b7 fresh check 7/25 confirmed (v2 fixes listed)",
  "items": [
   {
@@ -31,14 +31,14 @@
    "label": "Every line: real spoken time + what moves",
    "weight": 15,
    "done": 0.7,
-   "evidence": "desc_v1.json: clip windows exact from audio[]; in-clip splits word-proportional (APPROX, no ASR yet); moves read from frames; 5 moves corrected from fresh check (P5,P10,P19,P22,P23)"
+   "evidence": "desc_v2.json (21:12): 26 panels, moves 26/26, ASR word times on 25/26 panels (1 slot-only), keepout empty 10/26 panels 3-9,14-16 (REV-2113)"
   },
   {
    "id": "clock",
    "label": "One clock (screen vs JSON times)",
    "weight": 10,
    "done": 0.3,
-   "evidence": "all times screen clock; no CLOCK_TABLE for B009\u2013B021 yet"
+   "evidence": "desc_v2 ASR word times 25/26 panels; no CLOCK_TABLE B009-B021 yet (REV-2113)"
   },
   {
    "id": "comic",
@@ -79,11 +79,11 @@
  "left": [
   "Redo 18 OFF comic panels per fresh_check_v1.md fix list (teal numerals, plain tray rim, key ring, p19 marker, p08 rule angle, pale guide wood\u2026), then re-check",
   "Fresh-worker panel check (CONFIRMED/OFF/MISSING) and fixes",
-  "ASR word timings for every line (replace word-proportional splits)",
   "One clock table B009\u2013B021 (JSON key vs screen)",
   "Collage pages (Unit 1 style layouts) instead of the plain 2x2 grid",
   "Noema cross-check + merge of her 6998 DESC / 7001 COMIC-B",
   "Audio swap for the locked B015 line (row 8954), then re-render P14",
-  "Hadi's last 1%"
+  "Hadi's last 1%",
+  "Fill keepout on desc_v2 panels 3-9,14-16 (REV-2113 fix row)"
  ]
 }

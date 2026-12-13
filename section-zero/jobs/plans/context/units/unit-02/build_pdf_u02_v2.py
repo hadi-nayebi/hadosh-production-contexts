@@ -7,6 +7,20 @@ import lettering as Lt
 from PIL import Image, ImageDraw, ImageFont
 fr, out, ver = sys.argv[1:4]
 D = json.load(open(os.path.join(H, 'desc_v2.json'))); C = json.load(open(os.path.join(H, 'consolidation_v2.json'))); P = D['panels']
+def place_any(im, p, band, maxfrac=0.74):
+    """Unit 1 lettering.place in the still top band; if the top band is blocked (P23: tag, counter, galleon and boats),
+    fall back to the still empty felt band named in the panel's 'low_band' (y0, y1 panel fractions), same placer."""
+    try:
+        return Lt.place(im, p['balloons'], p['keepout'], band=band, maxfrac=maxfrac)
+    except SystemExit:
+        if 'low_band' not in p: raise
+        w, h = im.size; y0, y1 = p['low_band']
+        log0, b0 = Lt.place(im, p['balloons'][:1], p['keepout'], band=band, maxfrac=maxfrac)   # first balloon: top band
+        sub = im.crop((0, int(y0 * h), w, int(y1 * h)))
+        log, boxes = Lt.place(sub, p['balloons'][1:], [], band=1.0, maxfrac=maxfrac, area_max=0.20 / (y1 - y0))  # second: low still band
+        im.paste(sub, (0, int(y0 * h)))
+        boxes = list(b0) + [(a, b + int(y0 * h), c, e + int(y0 * h)) for (a, b, c, e) in boxes]; log = log0 + log
+        return ['balloon 2 in low still band'] + log, boxes
 W, HH = 3508, 2480; MM = W / 297
 F = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; FB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 fnt = lambda s, b=False: ImageFont.truetype(FB if b else F, s)
@@ -45,7 +59,7 @@ pages.append(pg)
 # storyboard
 def panel_at(pg, d, p, x, yv):
     im = Image.open(os.path.join(fr, p.get('img', f"p{p['panel']:02d}.jpg"))).convert('RGB').resize((pw, ph))
-    log, _ = Lt.place(im, p['balloons'], p['keepout'], band=p.get('band', 0.27)); LOG.append(f"P{p['panel']}: " + ' | '.join(log))
+    log, _ = place_any(im, p, p.get('band', 0.27)); LOG.append(f"P{p['panel']}: " + ' | '.join(log))
     pg.paste(im, (x, yv)); d.rectangle([x, yv, x + pw, yv + ph], outline=INK, width=7)
     owed = ' · AUDIO OWED (row 8954)' if p.get('audio_owed') else ''
     tag = {'hinge-in (Unit 1 last line)': ' · hinge-in (Unit 1)', 'hinge-out (last line of Unit 2)': ' · hinge-out (Unit 2 ends)'}.get(p['note'], ' · LOCKED line, audio swap 8954' if 'LOCKED' in p['note'] else '')
@@ -76,6 +90,7 @@ for s in range(0, len(P), 4):
     if len(chunk) <= 2: draw_timeline(d, top + ph + strip + gut + 60)
     pages.append(pg)
 import collage_u02
+collage_u02.place_any = place_any; collage_u02.PW = pw
 pages += collage_u02.pages(P, fr, newp, header, fnt, LOG, Lt)
 def textpage(title, items, hw=100, bw=112):
     pg, d = newp(); header(d, title); y = 120; d.text((mar, y), title, font=fnt(54, True), fill=INK); y += 100

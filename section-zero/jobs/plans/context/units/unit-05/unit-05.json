@@ -1,28 +1,28 @@
 {
   "unit_id": "unit-05",
-  "title": "3D: the third number lifts into space",
-  "beats": [
-    "B036",
-    "B037",
-    "B038",
-    "B039",
-    "B040"
-  ],
-  "beat_count": 5,
+  "title": "Inside the computer: the shared starting point, boatness, concept space",
   "boundary": {
-    "starts": "B036 one camera drop; grid lifts into neon grid above tabletop, window blurs (WALK §1)",
-    "ends": "B040 camera fixed; 13-arrow flower; second photo with shutter (B040)",
-    "excludes": "B035 and earlier = unit-04; B041 onward = unit-06"
+    "starts": "B049 'Remember this photograph?' (after Unit 4 hinge 'Let's step inside the computer\u2026')",
+    "ends": "B056 '\u2026the pattern from our second workshop photograph comes back into view.'",
+    "confirmed_by": "Hadi",
+    "confirmed_at": "2026-12-12T21:15-05:00",
+    "noema": "agreed n-545"
   },
-  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
-  "cut_range_s": "238.0–267.7",
-  "talking_point": "speed axis perpendicular; marks stay put while speed changes; every vessel gets speed; keep the picture",
-  "arc": "ARC-4",
-  "sources": "HADI_WALKTHROUGH §1-4; B036.md CAMERA; B040.md",
-  "hold_beats": [],
-  "low_hadi_words": false,
-  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
-  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "beats": [
+    "B049",
+    "B050",
+    "B051",
+    "B052",
+    "B053",
+    "B054",
+    "B055",
+    "B056"
+  ],
+  "beat_count": 8,
+  "transcript_status": "v1 proposed, awaiting Hadi lock",
+  "transcript_file": "TRANSCRIPT_v1.md",
+  "note": "Hadi 21:15: computer space under construction, stable early / less stable later; short unit between long units.",
+  "supersedes": "unit-05.prev-21unit-map.json (old map B036\u2013B040)",
   "plan_ready": false,
   "json_writes": 0
 }

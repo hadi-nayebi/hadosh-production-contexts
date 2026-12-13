@@ -32,7 +32,9 @@ def pages(P, fr, newp, header, fnt, LOG, Lt):
         for (n, x, y, w, h) in layout(ns, big, k):
             p = byn[n]
             im, keep, bx = render(p, fr, w, h, Lt, LOG)
-            C1.tag(im, n, fnt, keep, p, [(a / w, b / h, c / w, e / h) for (a, b, c, e) in bx])
+            av = [(a / w, b / h, c / w, e / h) for (a, b, c, e) in bx]
+            try: C1.tag(im, n, fnt, keep, p, av)
+            except SystemExit: C1.tag(im, n, fnt, keep, None, av); LOG.append(f'collage P{n}: short tag (number only, times on 2x2 page)')
             if p.get('audio_owed'):
                 dd = ImageDraw.Draw(im); f = fnt(30 if w > 2000 else 24, True); t = 'line LOCKED · audio owed (row 8954)'
                 tw = dd.textlength(t, font=f); dd.rounded_rectangle([w - tw - 50, h - 70, w - 14, h - 18], 10, fill=(255, 236, 200), outline=(190, 60, 30), width=4)
@@ -45,8 +47,8 @@ def render(p, fr, w, h, Lt, LOG):
     im = Image.open(os.path.join(fr, p['img'])).convert('RGB').resize((w, h), Image.LANCZOS)
     global CUR; CUR = p
     keep = [tuple(k) for k in p['keepout']]
-    sc = min(1.0, w / 1600)
-    for bnd in (0.30, 0.38, 0.46, 0.54):
+    sc = w / PW  # letter at the 2x2-page panel scale (same balloon layout as the storyboard pages), then scale
+    for bnd in (p.get('band', 0.27), 0.30, 0.38, 0.46):
         try:
             log, boxes = place_scaled(im, p['balloons'], keep, bnd, sc, Lt); break
         except SystemExit:
@@ -60,7 +62,7 @@ def place_scaled(im, balloons, keep, band, sc, Lt):
     """lettering.place sizes balloons for a ~1600 px panel; for smaller collage panels letter at 1600 px scale on an
     upscaled copy, then scale back, so the letter size stays proportional to the panel (same look as the 2x2 pages)."""
     p = dict(CUR, balloons=balloons, keepout=keep)
-    if sc >= 1.0: return place_any(im, p, band, 0.80)
+    if abs(sc - 1) < 0.01: return place_any(im, p, band, 0.80)
     w, h = im.size; big = im.resize((round(w / sc), round(h / sc)), Image.LANCZOS)
     log, boxes = place_any(big, p, band, 0.80)
     im.paste(big.resize((w, h), Image.LANCZOS))
