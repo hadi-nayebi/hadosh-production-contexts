@@ -577,3 +577,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Literal pass grep: escape dots (STD-B097\.3-1) or STD-B097-3-1 false-matches; count headings+bullets+raw file-wide.
 - PASS flips: 17267 B098.1 + 17268 B098 ok5/wrong0 eff-yes 19-key+reason point beats.
 - Check: grep REV-1308 plans/jobs/ctx/17266.md plans/jobs/ctx/17267.md plans/jobs/ctx/17268.md plans/context/B097.3.md >=1 each and grep -c '^- \*\*std\.' plans/context/B097.3.md =15.
+
+## 100. Learning r-310 L-584 duplicate-settle-same-run preflight (Learning 13:13 EST, learn1313)
+- Finder settles, same run: duplicate row found => (1) dedupe beat file to 15 bullets/1 section dup0, kept pass named, literal escaped pass-id grep (STD-B097\.3-1, never unescaped dot); (2) flip duplicate row status duplicate + 19-key review effective:no duplicates:N; (3) mint NO redo — work already exists (17264/17265 dup of 17451/17531, B097.2/B097.3 30->15). Done-unreviewed is only for work awaiting a real verdict; leaving a known duplicate there inflates the review queue and hides existing work.
+- Truncation guard: LESSONS GraphQL text caps at 512000B (maxL391 seen) vs full blob 940998B maxL584 — fetch full blob before appending any file >512KB, or the append deletes the tail. Counted this run: s99/r42 max so s100/r43 free, learn1313 grep0 pre-append, GH<=4+1 reserve.
+- claimed=0 done=0 gaps_closed=0 json_writes=0 plan_ready=no; L-559 UNANSWERED history-fresh GH cap; L-584 UNANSWERED beyond this guard (no mechanical duplicate-row gate in commit path yet).
+- Check: grep learn1313 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-14.md >=1 each and grep 'DUPLICATE-SETTLE-SAME-RUN' plans/hq/CORE_RULES.md >=1.
