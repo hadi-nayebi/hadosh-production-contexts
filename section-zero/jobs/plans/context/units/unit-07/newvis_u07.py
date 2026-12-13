@@ -205,7 +205,8 @@ def purpose_steps(pc, labels=True, copies=False):
     S = {'patrol': (30, -62), 'sport': (40, 58), 'transport': (52, 52)}
     for k, (dx, dy) in S.items():
         a = BT[k]; b = (a[0] + dx, a[1] + dy); pc.dashed(a, b, PCOL[k], 3); pc.arrow((b[0] - dx * .2, b[1] - dy * .2), b, PCOL[k], 3, head=11, rim=False)
-        if labels: pc.text((b[0] + dx * .55 + (8 if k != 'patrol' else 0), b[1] + dy * .45), k, 26, col=PCOL[k])
+        LP = {'patrol': (b[0] + 4, b[1] - 22), 'sport': (b[0] - 52, b[1] + 6), 'transport': (b[0] + 70, b[1] + 8)}
+        if labels: pc.text(LP[k], k, 26, col=PCOL[k])
     return S
 def p13():   # B073 s3 cutter's step toward patrol, the others toward sport and transport (no re-zoom into boat space)
     pc = Pic(b064(), 13); purpose_steps(pc); return pc.finish()
@@ -213,7 +214,7 @@ def p14():   # B075.1 inside the boat category, the small steps sort boats into 
     pc = Pic(b064(), 14)
     for k, c in BT.items(): pc.halo([c], PCOL[k], 54, 30)
     purpose_steps(pc)
-    pc.text((962 + 6, 330), 'home', 26, col=PCOL['home'])
+    pc.text((1004, 352), 'home', 26, col=PCOL['home'])
     return pc.finish()
 def p15():   # B072 boats and houses trace back to one origin
     pc = Pic(b064(), 15); house_cluster(pc, 10, 170, mats=True)
@@ -225,13 +226,13 @@ def p15():   # B072 boats and houses trace back to one origin
 # ---------------- concept space: 13 directions (B078, B081, B082, B079) ----------------
 OC = (640, 392)
 D13 = {  # name: (colour, angle L0 deg, angle L1 deg, length)
- 'boat': ((244, 214, 236), 12, 22, 245), 'house': (HCOL, 64, 44, 215), 'brick': (INK['brick'], 132, 66, 175),
- 'wood': (INK['wood'], 104, 150, 190), 'stone': (INK['stone'], 158, 170, 200),
+ 'boat': ((244, 214, 236), 12, 18, 245), 'house': (HCOL, 64, 40, 215), 'brick': (INK['brick'], 132, 62, 175),
+ 'wood': (INK['wood'], 104, 140, 190), 'stone': (INK['stone'], 158, 162, 200),
  'patrol': (PCOL['patrol'], 32, -18, 200), 'sport': (PCOL['sport'], -14, -38, 185), 'transport': (PCOL['transport'], -40, -58, 210),
- 'home': (PCOL['home'], 48, 104, 165),
+ 'home': (PCOL['home'], 48, 96, 165),
  'floor area': ((190, 204, 170), 196, 196, 180), 'size': ((200, 188, 242), 222, 222, 200), 'age': ((140, 214, 204), 244, 242, 185), 'speed': ((222, 224, 230), 268, 262, 175)}
-FAM = [('nature', ['wood', 'stone'], (150, 200, 120)), ('things people make', ['boat', 'house', 'brick'], (240, 200, 120)),
-       ('how we describe', ['size', 'age', 'speed'], (180, 170, 240)), ('things people do', ['patrol', 'sport', 'transport'], (110, 190, 230))]
+FAM = [('nature', ['wood', 'stone'], (150, 200, 120), (360, 268)), ('things people make', ['boat', 'house', 'brick'], (240, 200, 120), (930, 178)),
+       ('how we describe', ['size', 'age', 'speed'], (180, 170, 240), (400, 640)), ('things people do', ['patrol', 'sport', 'transport'], (110, 190, 230), (930, 640))]
 def tip(name, lay, k=1.0):
     c, a0, a1, L = D13[name]; a = math.radians(a1 if lay else a0); return (OC[0] + math.cos(a) * L * k, OC[1] - math.sin(a) * L * k)
 def concept(n, moved=(), fams=(), new=(), ghosts=False, labels=True):
@@ -241,7 +242,7 @@ def concept(n, moved=(), fams=(), new=(), ghosts=False, labels=True):
         for i in range(46):
             a = rng.uniform(0, 2 * math.pi); L = rng.uniform(90, 230); t = (OC[0] + math.cos(a) * L, OC[1] - math.sin(a) * L * .8)
             pc.arrow(OC, t, (120, 140, 160), 1.3, head=7, alpha=70, rim=False)
-    for fname, mem, col in FAM:
+    for fname, mem, col, _ in FAM:
         if fname in fams: pc.halo([tip(m, True, .8) for m in mem], col, 34, 34)
     for name, (c, a0, a1, L) in D13.items():
         lay = name in moved
@@ -254,10 +255,8 @@ def concept(n, moved=(), fams=(), new=(), ghosts=False, labels=True):
         for name in D13:
             t = tip(name, name in moved); a = math.atan2(-(t[1] - OC[1]), t[0] - OC[0])
             pc.text((t[0] + math.cos(a) * 46, t[1] - math.sin(a) * 26), name, 24, col=D13[name][0])
-    for fname, mem, col in FAM:
-        if fname in fams:
-            pts = [tip(m, True, 1.0) for m in mem]; cx = sum(p[0] for p in pts) / len(pts); cy = sum(p[1] for p in pts) / len(pts)
-            a = math.atan2(-(cy - OC[1]), cx - OC[0]); pc.text((cx + math.cos(a) * 118, cy - math.sin(a) * 74), fname, 30, col=col, font=F_B)
+    for fname, mem, col, at in FAM:
+        if fname in fams: pc.text(at, fname, 30, col=col, font=F_B)
     return pc.finish()
 ALL = list(D13)
 def p16(): return concept(16, new=('size', 'age', 'speed'))

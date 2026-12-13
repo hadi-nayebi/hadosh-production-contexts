@@ -4796,6 +4796,7 @@ Evidence: plans/context/consolidation_check.py, plans/context/units/unit-07/TRAN
 | Lesson | Context applied / not relevant | Time |
 |---|---|---|
 | L-423 | applied: gap worker briefed grep-whole-file + stamp every OPEN copy + completeness --gaps recount before claiming closure | 01:22 |
+| L-425 | applied: gate fixes this run resolve by exact file/id (consolidation_check exact container), refusal clears on real u01-u06 exit0, planted still exit1 | 01:22 |
 | L-424 | applied: LESSONS.md appended only (no full-file rewrite), own L-426 heading grep-verified after append; wc -l before/after recorded in run log | 01:22 |
 | L-424 | applied (Teamwork audit50): LESSONS append via lesson_id.py lock only, heading grep verified after append (L-425 present); never whole-file rewrite | 01:19 |
 
@@ -4805,6 +4806,7 @@ Evidence: plans/context/consolidation_check.py, plans/context/units/unit-07/TRAN
 | L-421 | not relevant: no unit PDF score claimed; standards files quote measured lines only | 01:21 |
 | L-422 | applied: unit-08 standards cite UNIT8_UNDERSTANDING.md canonical, summary not counted as extra beats (row 10668) | 01:21 |
 | L-423 | applied: unit-07 STANDARDS stale A2/undecided copies all relabelled SUPERSEDED HISTORY under LOCKED header, grepped whole file (row 10658) | 01:21 |
+| L-425 | applied: gate fixes this run resolve by exact file/id (consolidation_check exact container), refusal clears on real u01-u06 exit0, planted still exit1 | 01:22 |
 | L-424 | applied: this block appended by text append only; will grep own rows next run, absent = re-land | 01:21 |
 | L-425 | not relevant: no gate remedy minted this run; rows resolved by id in jobcommit | 01:21 |
 | L-426 | applied: unit-07 footer 11 beats/178w recomputed from its 13 locked lines = 235w, mismatch flagged row 10658, footer count never trusted | 01:21 |
@@ -4822,6 +4824,7 @@ Apply: any lane spawning parallel row workers pre-mints rows or gives each a dis
 |---|---|---|
 | L-422 | applied: Unit 6 desc panels counted once (21), summary/audio_owed lines not counted as extra panels; balloon verbatim check 0 missing | 01:28 |
 | L-423 | applied: B030 stale plan_ready-no body line stamped SUPERSEDED beside fm yes/gaps0; whole-file OPEN-copy scan before crediting 10441 stamps | 01:28 |
+| L-425 | applied: gate fixes this run resolve by exact file/id (consolidation_check exact container), refusal clears on real u01-u06 exit0, planted still exit1 | 01:22 |
 | L-424 | applied: LESSONS.md append-only text append this run, wc checked before/after; own L-428 row grepped after write | 01:28 |
 | L-425 | applied: 6119 verdict resolved by job id + stage ledger/rem evidence, not the null/stale review field; stale FAIL replaced | 01:28 |
 | L-426 | applied: Unit 6 review read exact desc_v1/consolidation_v1, score recomputed 74.95 from items, no glob over retired copies | 01:28 |
@@ -4835,6 +4838,19 @@ Evidence: plans/context/jobstats.py panel-gap gate, plans/context/units/unit-06/
 |---|---|---|
 | Reviews | taught; gate distinct-md5, unit-06 flagged 20/21, row 10711 | 01:28 |
 
+## Applied-by — Ravi TLDR, L-419..L-428 (2026-12-13 01:30 EST, TLDR-0125)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-419 | applied: plan-ready quoted from jobstats 122 with universe named, re-measured this run, no 80% unit claim | 01:30 |
+| L-420 | applied: needs-target scan audited all rows (50), not only named; 2318/2405/2407 retargeted | 01:30 |
+| L-421 | applied: Noema done re-measured from noema_sync (0/30m), not her claim | 01:30 |
+| L-422 | applied: summary lines counted 0; only row-file status flips counted as output | 01:30 |
+| L-423 | applied: grepped whole B*.md for BLOCKS PLAN copies before choosing job-first rows | 01:30 |
+| L-424 | applied: LESSONS.md text-append only, wc before/after, grep own block after | 01:30 |
+| L-425 | applied: TLDR-0125 producer-report refusal cleared by writing report resolved by job id, re-queued exit0 | 01:30 |
+| L-426 | not relevant: no unit container gate touched this run; counts recomputed from rolling/jobstats files | 01:30 |
+| L-427 | applied: row 10721 minted max+10 single worker, no parallel fallback | 01:30 |
+| L-428 | not relevant: no panel-image count claimed this run | 01:30 |
 ## Applied-by — Learning, L-427..L-428 (2026-12-13 01:35 EST, r-225/r-226/r-227 + t-051)
 | Lesson | Learning applied / not relevant (mechanical check) | Time |
 |---|---|---|

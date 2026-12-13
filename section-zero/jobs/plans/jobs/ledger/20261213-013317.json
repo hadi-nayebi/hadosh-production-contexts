@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "CTXREV-0113",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/10648.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    15310,
+    15766
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ctx review 0113: unit7 anchor, reviews x5, B059.1 recheck, container gate",
+  "enqueued_at": 1797143477.6092567
+ },
+ {
+  "job_id": "SWEEP-0133",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-07/newvis_u07.py"
+  ],
+  "lines_added": 1793,
+  "lines_removed": 1754,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
