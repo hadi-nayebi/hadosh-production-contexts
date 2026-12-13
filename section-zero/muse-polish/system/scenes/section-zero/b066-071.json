@@ -6,8 +6,8 @@
   {
    "id": "B066",
    "unit": "U05",
-   "start": 429.418916,
-   "end": 436.090416,
+   "start": 435.158957,
+   "end": 441.830457,
    "arc": "ARC-9",
    "written": {
     "narration": "At the tip of the house arrow, we have a local map again. We can compare homes by floor area and age."
@@ -44,8 +44,8 @@
   {
    "id": "B067",
    "unit": "U05",
-   "start": 436.090416,
-   "end": 441.26502,
+   "start": 441.830457,
+   "end": 447.005061,
    "arc": "ARC-9",
    "written": {
     "narration": "Speed helped us tell boats apart. What third property would help us tell homes apart?"
@@ -81,8 +81,8 @@
   {
    "id": "B068",
    "unit": "U05",
-   "start": 441.26502,
-   "end": 445.013291,
+   "start": 447.005061,
+   "end": 450.753332,
    "arc": "ARC-9",
    "written": {
     "narration": "Wood, brick, and stone can be sorted by price or by how long they last."
@@ -113,8 +113,8 @@
   {
    "id": "B071",
    "unit": "U05",
-   "start": 445.013291,
-   "end": 450.992334,
+   "start": 450.753332,
+   "end": 456.732375,
    "arc": "ARC-9",
    "written": {
     "narration": "Pull back from the homes. Their arrows draw together again, and the direction they share comes back into view."
@@ -149,8 +149,8 @@
      720
     ],
     "time": [
-     427.285583,
-     448.859001
+     433.025624,
+     454.599042
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -187,8 +187,8 @@
      720
     ],
     "time": [
-     427.285583,
-     433.957083
+     433.025624,
+     439.697124
     ],
     "why": "LAYER-B066-1: computer void under B066 (plans/context/b066-070.style.md background row: dark void, inherits b061-065 void; plans/context/B066.md ASSETS void background row: vignetted blue-black, cut 440.5 px (500,640)=(4,14,19), asset computer-void PRESENT as a file but NOT used in B066, b066-071 paints skel-black). Reuses asset computer-void (registered b046-050.json), same recipe as b061/b062/b063-void. time = beat B066 film [433.118249, 439.789749] - 2.133333 (node clock), starting where skel-black-b066-071 starts 430.984916 and ending at the B066/B067 boundary; B067/B068 background is their own LAYER-1 rows, B068 fan nodes untouched. grade = inverse of root grade hold key 250.17 (still active), same as b061/b062/b063-void."
    },
@@ -225,8 +225,8 @@
      720
     ],
     "time": [
-     433.957083,
-     443.129958
+     439.697124,
+     448.869999
     ],
     "why": "LAYER-B068-1: computer void under B068 (plans/context/b066-070.style.md:12 background row: dark void, inherit b061-065 void; :25 copy the cut look (void), never its defects; plans/context/B068.md:427 ASSETS void row: cut near-black px corner RGB(2,8,14) at cut 452.5, staging assets/computer/void.png, B068 was on skel-black). Reuses asset computer-void (registered b046-050.json), same recipe and grade as b061-b066-void. time: starts at b066-void's end 437.656416 so the void runs seamless through B067 (no void->black->void flash; B067.md:60 PLAN decides one continuous scene, no vanish to black at the B066/B067 splice; B067.md:555 void MISSING for B067) and ends at B068 beat end + 0.25 s = film 448.962624 - 2.133333 = 446.829291 (end of b068-house-fan / caption slot); B071 keeps skel-black until its own LAYER row. If LAYER-B067-1 (row 3277) later needs its own node, split this one at 442.83102 (B068 start), grade unchanged."
    },
@@ -241,8 +241,8 @@
      720
     ],
     "time": [
-     427.535583,
-     434.207083
+     433.275624,
+     439.947124
     ],
     "why": "SKEL-B066: caption card = the approved words, on black, until picture layers land."
    },
@@ -256,8 +256,8 @@
      720
     ],
     "time": [
-     427.285583,
-     433.957083
+     433.025624,
+     439.697124
     ],
     "why": "LAYER-B066-2 main assets: homes local map at house arrow tip - 13 cream rays (12 intake HOMES + seeded 13th, same data/geometry as b068-house-fan so ray identity persists), glowing centre, house label fading, timber-cabin/stone-manor ceramic props + example labels, floor-area/age axis lines+labels arriving on their words. Flat 2D plane, no materials yet (B068). Node time = film - 2.133333; event times = cut - 3.482 (beat-boundary mapping, cut beat 434.467 = film 433.118249). Carry into B067 (no splice-A vanish) is B067 layer row; group ends at B066/B067 boundary like b068 fan ends at its boundary. LAYER-B066-4 pulses: tip centre 431.795, map rays+centre 433.615, homes rays 435.165, floor-area axis+label 435.815, age axis+label 437.035 (node peaks, each onset-20 ms on placed Ravi take, gaps 1.82/1.55/0.65/1.22 s and 6.46 s to B068 brick peak 443.491; SYNC.md rules 1, 9). House skipped (spacing + label gone).",
     "data": {
@@ -367,27 +367,27 @@
       "tracks": {
        "opacity": [
         [
-         431.890667,
+         437.630708,
          0
         ],
         [
-         432.820667,
+         438.560708,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         431.965667,
+         437.705708,
          1
         ],
         [
-         432.115667,
+         437.855708,
          1.1,
          "smooth"
         ],
         [
-         432.315667,
+         438.055708,
          1,
          "smooth"
         ]
@@ -421,27 +421,27 @@
       "tracks": {
        "opacity": [
         [
-         432.920667,
+         438.660708,
          0
         ],
         [
-         433.120667,
+         438.860708,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         433.185667,
+         438.925708,
          1
         ],
         [
-         433.335667,
+         439.075708,
          1.1,
          "smooth"
         ],
         [
-         433.535667,
+         439.275708,
          1,
          "smooth"
         ]
@@ -489,30 +489,30 @@
       "tracks": {
        "scale": [
         [
-         429.765667,
+         435.505708,
          1
         ],
         [
-         429.915667,
+         435.655708,
          1.1,
          "smooth"
         ],
         [
-         430.115667,
+         435.855708,
          1,
          "smooth"
         ],
         [
-         431.315667,
+         437.055708,
          1
         ],
         [
-         431.465667,
+         437.205708,
          1.1,
          "smooth"
         ],
         [
-         431.665667,
+         437.405708,
          1,
          "smooth"
         ]
@@ -556,30 +556,30 @@
       "tracks": {
        "scale": [
         [
-         429.765667,
+         435.505708,
          1
         ],
         [
-         429.915667,
+         435.655708,
          1.1,
          "smooth"
         ],
         [
-         430.115667,
+         435.855708,
          1,
          "smooth"
         ],
         [
-         431.315667,
+         437.055708,
          1
         ],
         [
-         431.465667,
+         437.205708,
          1.1,
          "smooth"
         ],
         [
-         431.665667,
+         437.405708,
          1,
          "smooth"
         ]
@@ -623,30 +623,30 @@
       "tracks": {
        "scale": [
         [
-         429.765667,
+         435.505708,
          1
         ],
         [
-         429.915667,
+         435.655708,
          1.1,
          "smooth"
         ],
         [
-         430.115667,
+         435.855708,
          1,
          "smooth"
         ],
         [
-         431.315667,
+         437.055708,
          1
         ],
         [
-         431.465667,
+         437.205708,
          1.1,
          "smooth"
         ],
         [
-         431.665667,
+         437.405708,
          1,
          "smooth"
         ]
@@ -690,30 +690,30 @@
       "tracks": {
        "scale": [
         [
-         429.765667,
+         435.505708,
          1
         ],
         [
-         429.915667,
+         435.655708,
          1.1,
          "smooth"
         ],
         [
-         430.115667,
+         435.855708,
          1,
          "smooth"
         ],
         [
-         431.315667,
+         437.055708,
          1
         ],
         [
-         431.465667,
+         437.205708,
          1.1,
          "smooth"
         ],
         [
-         431.665667,
+         437.405708,
          1,
          "smooth"
         ]
@@ -757,30 +757,30 @@
       "tracks": {
        "scale": [
         [
-         429.765667,
+         435.505708,
          1
         ],
         [
-         429.915667,
+         435.655708,
          1.1,
          "smooth"
         ],
         [
-         430.115667,
+         435.855708,
          1,
          "smooth"
         ],
         [
-         431.315667,
+         437.055708,
          1
         ],
         [
-         431.465667,
+         437.205708,
          1.1,
          "smooth"
         ],
         [
-         431.665667,
+         437.405708,
          1,
          "smooth"
         ]
@@ -824,30 +824,30 @@
       "tracks": {
        "scale": [
         [
-         429.765667,
+         435.505708,
          1
         ],
         [
-         429.915667,
+         435.655708,
          1.1,
          "smooth"
         ],
         [
-         430.115667,
+         435.855708,
          1,
          "smooth"
         ],
         [
-         431.315667,
+         437.055708,
          1
         ],
         [
-         431.465667,
+         437.205708,
          1.1,
          "smooth"
         ],
         [
-         431.665667,
+         437.405708,
          1,
          "smooth"
         ]
@@ -891,30 +891,30 @@
       "tracks": {
        "scale": [
         [
-         429.765667,
+         435.505708,
          1
         ],
         [
-         429.915667,
+         435.655708,
          1.1,
          "smooth"
         ],
         [
-         430.115667,
+         435.855708,
          1,
          "smooth"
         ],
         [
-         431.315667,
+         437.055708,
          1
         ],
         [
-         431.465667,
+         437.205708,
          1.1,
          "smooth"
         ],
         [
-         431.665667,
+         437.405708,
          1,
          "smooth"
         ]
@@ -958,30 +958,30 @@
       "tracks": {
        "scale": [
         [
-         429.765667,
+         435.505708,
          1
         ],
         [
-         429.915667,
+         435.655708,
          1.1,
          "smooth"
         ],
         [
-         430.115667,
+         435.855708,
          1,
          "smooth"
         ],
         [
-         431.315667,
+         437.055708,
          1
         ],
         [
-         431.465667,
+         437.205708,
          1.1,
          "smooth"
         ],
         [
-         431.665667,
+         437.405708,
          1,
          "smooth"
         ]
@@ -1025,30 +1025,30 @@
       "tracks": {
        "scale": [
         [
-         429.765667,
+         435.505708,
          1
         ],
         [
-         429.915667,
+         435.655708,
          1.1,
          "smooth"
         ],
         [
-         430.115667,
+         435.855708,
          1,
          "smooth"
         ],
         [
-         431.315667,
+         437.055708,
          1
         ],
         [
-         431.465667,
+         437.205708,
          1.1,
          "smooth"
         ],
         [
-         431.665667,
+         437.405708,
          1,
          "smooth"
         ]
@@ -1092,30 +1092,30 @@
       "tracks": {
        "scale": [
         [
-         429.765667,
+         435.505708,
          1
         ],
         [
-         429.915667,
+         435.655708,
          1.1,
          "smooth"
         ],
         [
-         430.115667,
+         435.855708,
          1,
          "smooth"
         ],
         [
-         431.315667,
+         437.055708,
          1
         ],
         [
-         431.465667,
+         437.205708,
          1.1,
          "smooth"
         ],
         [
-         431.665667,
+         437.405708,
          1,
          "smooth"
         ]
@@ -1159,30 +1159,30 @@
       "tracks": {
        "scale": [
         [
-         429.765667,
+         435.505708,
          1
         ],
         [
-         429.915667,
+         435.655708,
          1.1,
          "smooth"
         ],
         [
-         430.115667,
+         435.855708,
          1,
          "smooth"
         ],
         [
-         431.315667,
+         437.055708,
          1
         ],
         [
-         431.465667,
+         437.205708,
          1.1,
          "smooth"
         ],
         [
-         431.665667,
+         437.405708,
          1,
          "smooth"
         ]
@@ -1226,30 +1226,30 @@
       "tracks": {
        "scale": [
         [
-         429.765667,
+         435.505708,
          1
         ],
         [
-         429.915667,
+         435.655708,
          1.1,
          "smooth"
         ],
         [
-         430.115667,
+         435.855708,
          1,
          "smooth"
         ],
         [
-         431.315667,
+         437.055708,
          1
         ],
         [
-         431.465667,
+         437.205708,
          1.1,
          "smooth"
         ],
         [
-         431.665667,
+         437.405708,
          1,
          "smooth"
         ]
@@ -1293,30 +1293,30 @@
       "tracks": {
        "scale": [
         [
-         429.765667,
+         435.505708,
          1
         ],
         [
-         429.915667,
+         435.655708,
          1.1,
          "smooth"
         ],
         [
-         430.115667,
+         435.855708,
          1,
          "smooth"
         ],
         [
-         431.315667,
+         437.055708,
          1
         ],
         [
-         431.465667,
+         437.205708,
          1.1,
          "smooth"
         ],
         [
-         431.665667,
+         437.405708,
          1,
          "smooth"
         ]
@@ -1355,30 +1355,30 @@
       "tracks": {
        "scale": [
         [
-         427.945667,
+         433.685708,
          1
         ],
         [
-         428.095667,
+         433.835708,
          1.1,
          "smooth"
         ],
         [
-         428.295667,
+         434.035708,
          1,
          "smooth"
         ],
         [
-         429.765667,
+         435.505708,
          1
         ],
         [
-         429.915667,
+         435.655708,
          1.1,
          "smooth"
         ],
         [
-         430.115667,
+         435.855708,
          1,
          "smooth"
         ]
@@ -1399,15 +1399,15 @@
       "tracks": {
        "opacity": [
         [
-         427.285667,
+         433.025708,
          1
         ],
         [
-         427.420667,
+         433.160708,
          1
         ],
         [
-         428.420667,
+         434.160708,
          0,
          "smooth"
         ]
@@ -1428,11 +1428,11 @@
       "tracks": {
        "opacity": [
         [
-         428.020667,
+         433.760708,
          0
         ],
         [
-         428.350667,
+         434.090708,
          0.96,
          "smooth"
         ]
@@ -1453,11 +1453,11 @@
       "tracks": {
        "opacity": [
         [
-         428.450667,
+         434.190708,
          0
         ],
         [
-         428.900667,
+         434.640708,
          0.96,
          "smooth"
         ]
@@ -1478,11 +1478,11 @@
       "tracks": {
        "opacity": [
         [
-         428.800667,
+         434.540708,
          0
         ],
         [
-         429.830667,
+         435.570708,
          1,
          "smooth"
         ]
@@ -1503,11 +1503,11 @@
       "tracks": {
        "opacity": [
         [
-         428.800667,
+         434.540708,
          0
         ],
         [
-         429.830667,
+         435.570708,
          1,
          "smooth"
         ]
@@ -1528,27 +1528,27 @@
       "tracks": {
        "opacity": [
         [
-         431.890667,
+         437.630708,
          0
         ],
         [
-         432.820667,
+         438.560708,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         431.965667,
+         437.705708,
          1
         ],
         [
-         432.115667,
+         437.855708,
          1.1,
          "smooth"
         ],
         [
-         432.315667,
+         438.055708,
          1,
          "smooth"
         ]
@@ -1573,27 +1573,27 @@
       "tracks": {
        "opacity": [
         [
-         432.920667,
+         438.660708,
          0
         ],
         [
-         433.120667,
+         438.860708,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         433.185667,
+         438.925708,
          1
         ],
         [
-         433.335667,
+         439.075708,
          1.1,
          "smooth"
         ],
         [
-         433.535667,
+         439.275708,
          1,
          "smooth"
         ]
@@ -1617,8 +1617,8 @@
      720
     ],
     "time": [
-     434.207083,
-     439.381687
+     439.947124,
+     445.121728
     ],
     "why": "SKEL-B067: caption card = the approved words, on black, until picture layers land."
    },
@@ -1632,8 +1632,8 @@
      720
     ],
     "time": [
-     433.957083,
-     439.381687
+     439.697124,
+     445.121728
     ],
     "why": "LAYER-B067-2 main assets: the B066 homes local map carried unchanged into B067 (one continuous scene, no splice-A vanish/teal-to-black/label restyle: B067.md:60 GAPCLOSE-B067-1435, B067.md:61 GAPCLOSE-B067-1100; b066-070.style.md rule 1 one held homes map, defects row) - 13 cream rays (12 home_space.py:7-13 + seeded 13th, 13-arrow rule HADI_ARC_20261211-1635.md:49, B067.md:85), floor-area/age axes + plaques, centre glow, timber-cabin/stone-manor props. Geometry/strokes/heads copied byte-exact from b066-house-map end pose (all B066 scale pulses resolved to 1, opacities at their final values; ray shadow stroke + head live in the same path so they cannot separate). No reaction on 'boats' (B067.md:63 GAPCLOSE-B067-1015), no Speed plaque/boat inset, no materials (B068). Clutter cap: example labels dim 1->0.45 before 'Speed' (B067.md:207 GAPCLOSE-B067-0840). Hand-off: B068's fan (b068-house-fan, starts 443.08102) holds only rays/axes/axis plaques, so props, example labels and centre glow ease out in the question hold after 'apart?' (node 442.58-443.08102, speech ends node 442.116) and the seam frame equals b068's first frame (rays identical paths, axes/plaques identical box/asset). '?' slot = separate node b067-question-slot. Node time = B067 film [439.789749,444.964353] - 2.133333. Camera tilt row LAYER-B067-3, pulses LAYER-B067-4, voids row 3277/3283 untouched. LAYER-B067-4 pulses: cabin+manor props one grouped 1.10x pulse on 'homes' (node peak 441.756); rays/axes/labels/glow not pulsed in B067 (axes/labels not named; rays already pulsed on 'homes' in B066, props are the house pictures; example labels are dimmed 0.45 context, not named).",
     "data": {
@@ -2257,15 +2257,15 @@
       "tracks": {
        "opacity": [
         [
-         433.957083,
+         439.697124,
          1
         ],
         [
-         438.880667,
+         444.620708,
          1
         ],
         [
-         439.381687,
+         445.121728,
          0,
          "smooth"
         ]
@@ -2286,31 +2286,31 @@
       "tracks": {
        "opacity": [
         [
-         433.957083,
+         439.697124,
          0.96
         ],
         [
-         438.880667,
+         444.620708,
          0.96
         ],
         [
-         439.381687,
+         445.121728,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         437.906667,
+         443.646708,
          1
         ],
         [
-         438.056667,
+         443.796708,
          1.1,
          "smooth"
         ],
         [
-         438.256667,
+         443.996708,
          1,
          "smooth"
         ]
@@ -2335,31 +2335,31 @@
       "tracks": {
        "opacity": [
         [
-         433.957083,
+         439.697124,
          0.96
         ],
         [
-         438.880667,
+         444.620708,
          0.96
         ],
         [
-         439.381687,
+         445.121728,
          0,
          "smooth"
         ]
        ],
        "scale": [
         [
-         437.906667,
+         443.646708,
          1
         ],
         [
-         438.056667,
+         443.796708,
          1.1,
          "smooth"
         ],
         [
-         438.256667,
+         443.996708,
          1,
          "smooth"
         ]
@@ -2384,24 +2384,24 @@
       "tracks": {
        "opacity": [
         [
-         433.957083,
+         439.697124,
          1
         ],
         [
-         434.050667,
+         439.790708,
          1
         ],
         [
-         434.350667,
+         440.090708,
          0.45,
          "smooth"
         ],
         [
-         438.880667,
+         444.620708,
          0.45
         ],
         [
-         439.381687,
+         445.121728,
          0,
          "smooth"
         ]
@@ -2422,24 +2422,24 @@
       "tracks": {
        "opacity": [
         [
-         433.957083,
+         439.697124,
          1
         ],
         [
-         434.050667,
+         439.790708,
          1
         ],
         [
-         434.350667,
+         440.090708,
          0.45,
          "smooth"
         ],
         [
-         438.880667,
+         444.620708,
          0.45
         ],
         [
-         439.381687,
+         445.121728,
          0,
          "smooth"
         ]
@@ -2490,8 +2490,8 @@
      720
     ],
     "time": [
-     439.381687,
-     443.129958
+     445.121728,
+     448.869999
     ],
     "why": "LAYER-B068-2 main assets: homes local map, 13 rays (12 intake homes + 1 seeded, 13-arrow rule, cut's 12 is the defect), material recolour per group on its word, labels floor area/age/wood/brick/stone (5 of max 6; Price joins with the 3D tilt). Flat pre-tilt plane; tilt + price axis + tip lift need a 3D space (camera layer). Node time = film - 2.133333. LAYER-B068-4: one pulse, brick group (rays 05-08,13 cream+mat) peak node 443.491; wood/stone/price/how-long suppressed (see ray whys).",
     "data": {
@@ -2684,11 +2684,11 @@
       "tracks": {
        "opacity": [
         [
-         439.391667,
+         445.131708,
          0
         ],
         [
-         439.691667,
+         445.431708,
          1,
          "smooth"
         ]
@@ -2759,11 +2759,11 @@
       "tracks": {
        "opacity": [
         [
-         439.391667,
+         445.131708,
          0
         ],
         [
-         439.691667,
+         445.431708,
          1,
          "smooth"
         ]
@@ -2834,11 +2834,11 @@
       "tracks": {
        "opacity": [
         [
-         439.391667,
+         445.131708,
          0
         ],
         [
-         439.691667,
+         445.431708,
          1,
          "smooth"
         ]
@@ -2909,11 +2909,11 @@
       "tracks": {
        "opacity": [
         [
-         439.391667,
+         445.131708,
          0
         ],
         [
-         439.691667,
+         445.431708,
          1,
          "smooth"
         ]
@@ -2957,16 +2957,16 @@
       "tracks": {
        "scale": [
         [
-         439.641667,
+         445.381708,
          1
         ],
         [
-         439.791667,
+         445.531708,
          1.1,
          "smooth"
         ],
         [
-         439.991667,
+         445.731708,
          1,
          "smooth"
         ]
@@ -3006,27 +3006,27 @@
       "tracks": {
        "opacity": [
         [
-         439.821667,
+         445.561708,
          0
         ],
         [
-         440.121667,
+         445.861708,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         439.641667,
+         445.381708,
          1
         ],
         [
-         439.791667,
+         445.531708,
          1.1,
          "smooth"
         ],
         [
-         439.991667,
+         445.731708,
          1,
          "smooth"
         ]
@@ -3074,16 +3074,16 @@
       "tracks": {
        "scale": [
         [
-         439.641667,
+         445.381708,
          1
         ],
         [
-         439.791667,
+         445.531708,
          1.1,
          "smooth"
         ],
         [
-         439.991667,
+         445.731708,
          1,
          "smooth"
         ]
@@ -3123,27 +3123,27 @@
       "tracks": {
        "opacity": [
         [
-         439.821667,
+         445.561708,
          0
         ],
         [
-         440.121667,
+         445.861708,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         439.641667,
+         445.381708,
          1
         ],
         [
-         439.791667,
+         445.531708,
          1.1,
          "smooth"
         ],
         [
-         439.991667,
+         445.731708,
          1,
          "smooth"
         ]
@@ -3191,16 +3191,16 @@
       "tracks": {
        "scale": [
         [
-         439.641667,
+         445.381708,
          1
         ],
         [
-         439.791667,
+         445.531708,
          1.1,
          "smooth"
         ],
         [
-         439.991667,
+         445.731708,
          1,
          "smooth"
         ]
@@ -3240,27 +3240,27 @@
       "tracks": {
        "opacity": [
         [
-         439.821667,
+         445.561708,
          0
         ],
         [
-         440.121667,
+         445.861708,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         439.641667,
+         445.381708,
          1
         ],
         [
-         439.791667,
+         445.531708,
          1.1,
          "smooth"
         ],
         [
-         439.991667,
+         445.731708,
          1,
          "smooth"
         ]
@@ -3308,16 +3308,16 @@
       "tracks": {
        "scale": [
         [
-         439.641667,
+         445.381708,
          1
         ],
         [
-         439.791667,
+         445.531708,
          1.1,
          "smooth"
         ],
         [
-         439.991667,
+         445.731708,
          1,
          "smooth"
         ]
@@ -3357,27 +3357,27 @@
       "tracks": {
        "opacity": [
         [
-         439.821667,
+         445.561708,
          0
         ],
         [
-         440.121667,
+         445.861708,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         439.641667,
+         445.381708,
          1
         ],
         [
-         439.791667,
+         445.531708,
          1.1,
          "smooth"
         ],
         [
-         439.991667,
+         445.731708,
          1,
          "smooth"
         ]
@@ -3425,16 +3425,16 @@
       "tracks": {
        "scale": [
         [
-         439.641667,
+         445.381708,
          1
         ],
         [
-         439.791667,
+         445.531708,
          1.1,
          "smooth"
         ],
         [
-         439.991667,
+         445.731708,
          1,
          "smooth"
         ]
@@ -3474,27 +3474,27 @@
       "tracks": {
        "opacity": [
         [
-         439.821667,
+         445.561708,
          0
         ],
         [
-         440.121667,
+         445.861708,
          1,
          "smooth"
         ]
        ],
        "scale": [
         [
-         439.641667,
+         445.381708,
          1
         ],
         [
-         439.791667,
+         445.531708,
          1.1,
          "smooth"
         ],
         [
-         439.991667,
+         445.731708,
          1,
          "smooth"
         ]
@@ -3569,11 +3569,11 @@
       "tracks": {
        "opacity": [
         [
-         440.241667,
+         445.981708,
          0
         ],
         [
-         440.541667,
+         446.281708,
          1,
          "smooth"
         ]
@@ -3644,11 +3644,11 @@
       "tracks": {
        "opacity": [
         [
-         440.241667,
+         445.981708,
          0
         ],
         [
-         440.541667,
+         446.281708,
          1,
          "smooth"
         ]
@@ -3719,11 +3719,11 @@
       "tracks": {
        "opacity": [
         [
-         440.241667,
+         445.981708,
          0
         ],
         [
-         440.541667,
+         446.281708,
          1,
          "smooth"
         ]
@@ -3794,11 +3794,11 @@
       "tracks": {
        "opacity": [
         [
-         440.241667,
+         445.981708,
          0
         ],
         [
-         440.541667,
+         446.281708,
          1,
          "smooth"
         ]
@@ -3843,11 +3843,11 @@
       "tracks": {
        "opacity": [
         [
-         439.391667,
+         445.131708,
          0
         ],
         [
-         439.691667,
+         445.431708,
          1,
          "smooth"
         ]
@@ -3868,11 +3868,11 @@
       "tracks": {
        "opacity": [
         [
-         439.821667,
+         445.561708,
          0
         ],
         [
-         440.121667,
+         445.861708,
          1,
          "smooth"
         ]
@@ -3893,11 +3893,11 @@
       "tracks": {
        "opacity": [
         [
-         440.241667,
+         445.981708,
          0
         ],
         [
-         440.541667,
+         446.281708,
          1,
          "smooth"
         ]
@@ -3916,8 +3916,8 @@
      720
     ],
     "time": [
-     436.340667,
-     443.129958
+     442.080708,
+     448.869999
     ],
     "why": "LAYER-B067-2 '?' slot for the unnamed third property (B067.md:65 GAPCLOSE-B067-1735, B067.md:228 asset.question-slot; plans/B066-070.md:257-258): reused b059-slot-question chip (the film's one picture for 'another property', same as B059; asset registered b056-060.json), entering node 440.04-440.265 (225 ms decelerate) = 0.23 s before 'third' (RMS onset 10 ms/-35 dB on placed B067_ravi.wav clip 2.59 s = film 442.630 = node 440.496; whisper word 2.60 s agrees), held unchanged through 'third property' and the question hold. B068 inherits the same chip (B067.md:65 'B068 inherits that same stub'; B067.md HANDOFF), so the node runs to b068-house-fan's end 446.829291 - no pop at the B067>B068 seam; its exit/price conversion is B068's later row (plans/B066-070.md:271). DASHED STUB DEFERRED to the camera row LAYER-B067-3: on the untilted 2D plane a vertical stub lies on the age axis and an oblique one would teach a non-perpendicular extra direction (the reason B059 replaced ghost-axis stubs with chips, plans/B056-060.md:51-55); the stub lands with the tilt (plans/B066-070.md:253 yaw 18/pitch 61). Placed left of the Age plaque, clear of rays (nearest tip ray09 496,253) and labels. Node time = film - 2.133333. LAYER-B067-4: chip pulses on 'property' node peak 440.716 (see child).",
     "children": [
@@ -3939,36 +3939,36 @@
       "tracks": {
        "opacity": [
         [
-         436.340667,
+         442.080708,
          0
         ],
         [
-         436.565667,
+         442.305708,
          1,
          "decelerate"
         ]
        ],
        "scale": [
         [
-         436.340667,
+         442.080708,
          0.85
         ],
         [
-         436.565667,
+         442.305708,
          1,
          "decelerate"
         ],
         [
-         436.866667,
+         442.606708,
          1
         ],
         [
-         437.016667,
+         442.756708,
          1.1,
          "smooth"
         ],
         [
-         437.216667,
+         442.956708,
          1,
          "smooth"
         ]
@@ -3988,8 +3988,8 @@
      720
     ],
     "time": [
-     443.129958,
-     449.109001
+     448.869999,
+     454.849042
     ],
     "why": "SKEL-B071: caption card = the approved words, on black, until picture layers land."
    }
@@ -4088,8 +4088,8 @@
     "id": "voice-b066",
     "asset": "ravi-b066",
     "time": [
-     429.668916,
-     435.948791
+     435.408957,
+     441.688832
     ],
     "gain": 0.891,
     "why": "B066 line, Ravi placeholder SKEL-FIX-B066: onset = B065 speech end 432.564394 + 0.650 gap (clip lead 0.160812 at -35dB, d=0.05; take unchanged, pace 5.17 syl/s speech-only in band, 4.85 at -40dB). Clip start = beat start + 0.25. Gain = -1 dB rule.",
@@ -4103,8 +4103,8 @@
     "id": "voice-b067",
     "asset": "ravi-b067",
     "time": [
-     436.340416,
-     441.220749
+     442.080457,
+     446.96079
     ],
     "gain": 0.891,
     "why": "B067 line, Ravi placeholder SKEL-FIX-B067: onset = B066 speech end 439.268415 + 0.650 gap (clip lead 0.193333 at -35dB, d=0.05; take unchanged, pace 5.37 syl/s speech-only in band, 5.12 at -40dB). Clip start = beat start + 0.25. Gain = -1 dB rule.",
@@ -4118,8 +4118,8 @@
     "id": "voice-b068",
     "asset": "ravi-b068",
     "time": [
-     441.51502,
-     444.785437
+     447.255061,
+     450.525478
     ],
     "gain": 0.891,
     "why": "B068 line, Ravi placeholder SKEL-FIX-B068: onset = B067 speech end 444.249686 + 0.650 gap (new take lead 0 at -35dB, d=0.05; pace 4.97 syl/s speech-only in band, 4.89 at -40dB). Clip start = beat start + 0.25. Gain = -1 dB rule.",
@@ -4133,8 +4133,8 @@
     "id": "voice-b071",
     "asset": "ravi-b071",
     "time": [
-     445.263291,
-     450.953916
+     451.003332,
+     456.693957
     ],
     "gain": 0.891,
     "why": "B071 line, Ravi placeholder SKEL-FIX-B071: onset = B068 speech end 448.170103 + 0.650 gap (clip lead 0.172146 at -35dB, d=0.05; take unchanged, pace 5.29 syl/s speech-only in band, 5.21 at -40dB). Clip start = beat start + 0.25. Gain = -1 dB rule.",
