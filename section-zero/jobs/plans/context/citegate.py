@@ -43,6 +43,8 @@ def names():
         open(CACHE, 'w').write('\n'.join(sorted(_names)))
     return _names
 
+_rebuilt = False
+
 def check_text(text):
     bad = []
     for n, line in enumerate(text.splitlines(), 1):
@@ -54,9 +56,11 @@ def check_text(text):
         src = m.group(1)
         toks = [os.path.basename(t) for t in FILETOK.findall(src)]
         missing = [t for t in toks if t not in names()]
-        if missing and os.path.exists(CACHE):  # a source written after the cache: rebuild once, re-check
-            global _names
-            os.remove(CACHE); _names = None
+        global _names, _rebuilt
+        if missing and not _rebuilt:  # a source written after the cache: rebuild ONCE per process (UNIT7-LOCK 2026-12-13: per-line rebuild = one full os.walk per missing cite, >10 min under load)
+            _rebuilt = True
+            if os.path.exists(CACHE): os.remove(CACHE)
+            _names = None
             missing = [t for t in toks if t not in names()]
         if missing:
             bad.append((n, 'cited file does not exist: ' + ', '.join(missing), line))

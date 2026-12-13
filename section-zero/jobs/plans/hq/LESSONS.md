@@ -4816,3 +4816,21 @@ Apply: any lane spawning parallel row workers pre-mints rows or gives each a dis
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Learning | applied: next parallel spawn pre-mints / distinct strides | 01:21 |
+
+## Applied-by — Reviews, L-422..L-426 (2026-12-13 01:28 EST, REV-0113)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-422 | applied: Unit 6 desc panels counted once (21), summary/audio_owed lines not counted as extra panels; balloon verbatim check 0 missing | 01:28 |
+| L-423 | applied: B030 stale plan_ready-no body line stamped SUPERSEDED beside fm yes/gaps0; whole-file OPEN-copy scan before crediting 10441 stamps | 01:28 |
+| L-424 | applied: LESSONS.md append-only text append this run, wc checked before/after; own L-428 row grepped after write | 01:28 |
+| L-425 | applied: 6119 verdict resolved by job id + stage ledger/rem evidence, not the null/stale review field; stale FAIL replaced | 01:28 |
+| L-426 | applied: Unit 6 review read exact desc_v1/consolidation_v1, score recomputed 74.95 from items, no glob over retired copies | 01:28 |
+
+## L-428 · 2026-12-13 01:28 EST · Reviews (renumbered from duplicate L-427) — a panel-image count that counts files passes duplicate copies; count distinct images
+Mistake: unit_panel_image_gap counted image files, so unit-06 panels_v1 read 21/21 while p14.jpg = p15.jpg (20 distinct md5) — duplicate panel images now seen in units 2, 3, 4 and 6, each time caught by a reviewer, never by the gate.
+Fix: jobstats gate counts distinct md5 hashes; unit-06 now flags images20/panels21 (planted/real test REV-0113); fix row 10711 replaces p15.
+Apply: any completeness count over generated artifacts (panels, frames, takes) counts distinct content hashes, never filenames; a copied file is a missing artifact wearing a name.
+Evidence: plans/context/jobstats.py panel-gap gate, plans/context/units/unit-06/review-v1b-reviews.md, row 10711.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught; gate distinct-md5, unit-06 flagged 20/21, row 10711 | 01:28 |

@@ -340,10 +340,10 @@
    "moves": "Film (built): the tips regroup and recolour 391.20-392.90 s into four bundles (blue up-left, pink left, green down-right, one long yellow up-right); chips ride their tips apart ('cutter' top left, 'houseboat' top right); four category words with leaders enter 393.00-393.40 s: Patrol, Staying aboard, Sport, Transport. Whole fan pulses on \"boats\", rays on \"directions\" (old take).",
    "keepout": [
     [
-     0.04,
-     0.22,
-     0.98,
-     0.9
+     0.02,
+     0.18,
+     0.97,
+     0.77
     ],
     [
      0.4,
@@ -374,10 +374,10 @@
    "moves": "B061: Transport word pulses on \"goods\" (397.21 s). Same purpose fan, chips still riding their tips.",
    "keepout": [
     [
-     0.04,
-     0.22,
-     0.98,
-     0.9
+     0.02,
+     0.18,
+     0.97,
+     0.77
     ],
     [
      0.4,
@@ -408,10 +408,10 @@
    "moves": "Chips exit; Sport pulses on \"sport\" (398.71), Patrol on \"patrol\" (399.42); the cruise ship swaps into the 13 for the runabout and a ceramic cruise ship starts to fade in at the top right.",
    "keepout": [
     [
-     0.04,
-     0.22,
-     0.98,
-     0.9
+     0.02,
+     0.18,
+     0.97,
+     0.77
     ],
     [
      0.5,
@@ -442,16 +442,22 @@
    "moves": "Ceramic cruise ship and ceramic houseboat side by side at the top right, each pulsing on its name (400.26 / 401.04 s); 'Staying aboard' pulses on \"stay\" (402.93 s); then words and ceramics dissolve and the fan morphs into the B062 fan.",
    "keepout": [
     [
-     0.04,
-     0.22,
-     0.98,
-     0.9
+     0.02,
+     0.18,
+     0.97,
+     0.66
     ],
     [
-     0.2,
+     0.36,
+     0.6,
+     0.97,
+     0.78
+    ],
+    [
+     0.55,
      0.0,
-     0.62,
-     0.22
+     1.0,
+     0.2
     ]
    ],
    "img": "p13.jpg"
@@ -596,10 +602,28 @@
    "moves": "B064 (built): the camera framing changes (origin lower left, bundle nearly flat to the right); the grown copy at the common origin becomes the solid yellow house arrow, label 'house' top left; boatness / houseboat labels and the small step at the bundle's end. It fades in because B063 has no fan.",
    "keepout": [
     [
-     0.1,
-     0.05,
+     0.03,
+     0.02,
+     0.24,
+     0.75
+    ],
+    [
+     0.08,
+     0.48,
      0.99,
-     0.95
+     0.76
+    ],
+    [
+     0.62,
+     0.22,
+     0.99,
+     0.38
+    ],
+    [
+     0.55,
+     0.74,
+     0.92,
+     0.93
     ]
    ],
    "img": "p18.jpg"
@@ -624,10 +648,28 @@
    "moves": "Held to the end of B064; the bundle fades out at 425.66-426.02 s.",
    "keepout": [
     [
-     0.1,
-     0.05,
+     0.03,
+     0.02,
+     0.24,
+     0.75
+    ],
+    [
+     0.08,
+     0.48,
      0.99,
-     0.95
+     0.76
+    ],
+    [
+     0.62,
+     0.22,
+     0.99,
+     0.38
+    ],
+    [
+     0.55,
+     0.74,
+     0.92,
+     0.93
     ]
    ],
    "img": "p19.jpg"

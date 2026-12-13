@@ -1,0 +1,132 @@
+[
+ {
+  "job_id": "GAPCLOSE-0113",
+  "author": "ravi",
+  "files": [
+   "context/B059.1.md",
+   "context/reports/GAPCLOSE-0113.md",
+   "jobs/ctx/10675.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B059.1.md": [
+    6161,
+    8971
+   ],
+   "GAPCLOSE-0113.md": [
+    0,
+    1314
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B059.1 gaps rechecked 3->3 build-owed row 10372, stale gaps[2] pointer fixed to consolidation_v1/desc panel 8, since-lock rows + curiosity",
+  "enqueued_at": 1797142946.0102403
+ },
+ {
+  "job_id": "ATOM-B030-DENSITY",
+  "author": "ravi",
+  "files": [
+   "context/B030.md",
+   "jobs/ctx/6119.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B030.md": [
+    26304,
+    26363
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review REV-0113 ATOM-B030-DENSITY",
+  "enqueued_at": 1797142999.2218933
+ },
+ {
+  "job_id": "CTX-W-B011",
+  "author": "ravi",
+  "files": [
+   "context/B011.md",
+   "context/reports/REVIEW-CTX-W-B011.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B011.md": [
+    30917,
+    30950
+   ],
+   "REVIEW-CTX-W-B011.md": [
+    0,
+    379
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-W-B011 (REVIEW-CTX-0113)",
+  "enqueued_at": 1797143010.822435
+ },
+ {
+  "job_id": "LEARN-0121",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/10678.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "Learning 01:21 lessons/uptake/HQ for 10658/10668",
+  "enqueued_at": 1797143013.4213145
+ },
+ {
+  "job_id": "SYNC-MERGE-0124",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0012.md",
+   "jobs/ctx/10545.md",
+   "jobs/ctx/6078.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0124",
+  "author": "ravi",
+  "files": [
+   "context/citegate.py",
+   "context/jobstats.py",
+   "context/units/unit-06/desc_v1.json",
+   "context/units/unit-06/make_desc_v1.py",
+   "context/units/unit-06/review-v1b-reviews.md",
+   "context/units/unit-07/newvis_u07.py"
+  ],
+  "lines_added": 366,
+  "lines_removed": 34,
+  "beat_bytes": {
+   "review-v1b-reviews.md": [
+    0,
+    1083
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

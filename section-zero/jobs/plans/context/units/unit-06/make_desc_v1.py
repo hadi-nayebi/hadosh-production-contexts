@@ -11,9 +11,9 @@ NEWV = set(json.load(open(os.path.join(H, 'newvis_panels_v1.json'))))
 K_FAN = [(0.36, 0.08, 0.66, 0.72)]            # head-on 13-arrow fan round the centre (B057-B059), axis labels inside
 K_CHIPS = [(0.20, 0.70, 0.64, 0.84)]          # houseboat / cutter name chips under the fan
 K_SLOT = [(0.12, 0.02, 0.92, 0.20)]           # slot-machine strip (NEW VISUAL P8/P9)
-K_PUR = [(0.04, 0.22, 0.98, 0.90)]            # purpose fan + four category words (B060/B061)
+K_PUR = [(0.02, 0.18, 0.97, 0.77)]            # purpose fan + four category words (B060/B061)
 K_B062 = [(0.40, 0.18, 0.99, 0.95)]           # B062 fan, step, houseboat/boatness labels
-K_B064 = [(0.10, 0.05, 0.99, 0.95)]
+K_B064 = [(0.03, 0.02, 0.24, 0.75), (0.08, 0.48, 0.99, 0.76), (0.62, 0.22, 0.99, 0.38), (0.55, 0.74, 0.92, 0.93)]   # house arrow+label, fan, houseboat label, boatness label
 K_CLU = [(0.30, 0.10, 0.85, 1.0)]
 NV = 'NEW VISUAL (not yet in film; built from our own frames + staging JSON geometry): '
 MOVES = {
@@ -43,7 +43,8 @@ MOVES = {
  12: ("Chips exit; Sport pulses on \"sport\" (398.71), Patrol on \"patrol\" (399.42); the cruise ship swaps into the 13 for the runabout and "
       "a ceramic cruise ship starts to fade in at the top right.", K_PUR + [(0.50, 0.0, 0.86, 0.20)]),
  13: ("Ceramic cruise ship and ceramic houseboat side by side at the top right, each pulsing on its name (400.26 / 401.04 s); "
-      "'Staying aboard' pulses on \"stay\" (402.93 s); then words and ceramics dissolve and the fan morphs into the B062 fan.", K_PUR + [(0.20, 0.0, 0.62, 0.22)]),
+      "'Staying aboard' pulses on \"stay\" (402.93 s); then words and ceramics dissolve and the fan morphs into the B062 fan.", [(0.02, 0.18, 0.97, 0.66), (0.36, 0.6, 0.97, 0.78), (0.55, 0.0, 1.0, 0.2)]),   # P13: Sport/Patrol words + fan, Transport tips, ceramics top right; free = lower left + bottom
+
  14: ("B062: thicker purpose fan from a glowing origin left of centre; the white-pink boatness arrow (their average) with label "
       "'boatness'; a white dashed step from the boatness tip to the houseboat tip, label 'houseboat'. Held still.", K_B062),
  15: ("Held: nothing moves on the question.", K_B062),

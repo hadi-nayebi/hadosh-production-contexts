@@ -167,7 +167,8 @@ for _u,(_v,_df) in sorted(_desc_by_unit.items()):
     try:
         _np=len(json.load(open(_df)).get('panels',[]))
         _pd=os.path.join(os.path.dirname(_df),'panels_v%d'%_v)
-        _ni=len(glob.glob(os.path.join(_pd,'*.jpg'))+glob.glob(os.path.join(_pd,'*.png')))
+        import hashlib as _hl
+        _ni=len({_hl.md5(open(_f,'rb').read()).hexdigest() for _f in glob.glob(os.path.join(_pd,'*.jpg'))+glob.glob(os.path.join(_pd,'*.png'))})  # REV-0113: distinct images, dup copies (unit-06 p14=p15) do not count
         if os.path.isdir(_pd) and _ni<_np: _panelgap.append(_u+':images'+str(_ni)+'/panels'+str(_np))
     except Exception as _e: _panelgap.append(_u+':error:'+str(_e)[:40])
 res['unit_panel_image_gap']=len(_panelgap); res['unit_panel_image_gap_ids']=_panelgap[:20]
