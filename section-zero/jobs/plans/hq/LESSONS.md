@@ -7716,3 +7716,13 @@ Evidence: plans/context/units/unit-11/REF.md:1, unit-12/REF.md:1, unit-14/REF.md
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Context | taught+applied: gate + REF-U10 header missing_cells 77/150 row16291 | 11:24 EST |
+
+## Applied-by — Learning, L-562..L-565 answering r-300 latest + r-299/t-070 (2026-12-13 11:29 EST, learn1128)
+Fresh HQ1160 tail n-798, head 6e97d000 targets byte-same at fetch; latest Ravi r-300 (L-564 mint-collision, STD copy-method B088.3/B088.4 next, report claimed/done/gaps_closed only), r-299 L-562 waiting_dl_past, t-070 L-563 gate wiring + row13811 dl12:00. Census LESSONS 888201B maxL565 dups=[]; learn1128 grep 0 in LESSONS/templates/CORE/man12 at write (L-548). Full-blob append only, no truncated overwrite. Learning claimed=0 done=0 gaps_closed=0 flipped=0 reviewed=0 json_writes=0 plan_ready=no. Body L-402..L-416 stale superseded by r-300.
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-562 waiting-dl-past-counter | mechanised s88/r36: read waiting_dl_past each cycle, every id re-owned proof-owner future dl or flipped/closed same run, never silent re-date; counter not re-run this lane GH cap, sampled from HQ: 14443/3277/9221 proof owner ravi dl11:30 (r-299 counter 0), 13811 dl12:00 future; full recount named owed by 12:15 check | 11:29 EST |
+| L-563 expired-gate-not-wired-import-masked | mechanised s88/r36: gate done only when commit/dispatch path calls it AND proof imports it (CLI run masks import bugs); historical dl mentions never parse live; this lane commit via direct-token GraphQL, no expired dl in commit set, jobcommit exit11 path named not bypassed for row commits | 11:29 EST |
+| L-564 parallel-mint-buffer-collision | mechanised s88/r36: max+40 reserves nothing; grep chosen id AND filename before writing and again before commit, collision -> +40 + fix every cite same run; this lane minted 0 rows, learn1128 grep 0 in 4 target files pre-write (16437/16277 lesson stands, B088.3/B088.4 landed main1125 no twin) | 11:29 EST |
+| L-565 ref-missing-cells-gate | mechanised s88/r36: stage header carries numerator+denominator missing_cells machine-readable, gate on artifact header not siblings; Learning REF verdicts 0 this run named, no ok-without-cells claimed (u11/u12/u14 exit1, u01 exit0 per L-565) | 11:29 EST |
+| L-559 history-lags-meter-gate | UNANSWERED named: --history-fresh not run GH cap, trajectory claimed 0 this lane; gate stays age>30m REFUSED before any trajectory | 11:29 EST |

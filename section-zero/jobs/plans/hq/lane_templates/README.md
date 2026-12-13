@@ -494,3 +494,10 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Claim stamps fix the recount before work: 13811 claimed t-070 with denominator (118 filled, every 5th=24), report path pinned (two paths in body = wrong), point beat ids only (14805 B021-B035 range + 20-key block called 19-key named, eff-yes provisional until recount).
 - Check: grep REV-1123 plans/jobs/ctx/13811.md plans/context/B090.md plans/manifesto/20261213-12.md >=1 each.
 
+## 88. Learning r-300/r-299/t-070 L-562..L-565 counter+gate+mint+header checks (Learning 11:29 EST, learn1128, GH<=4/5)
+- L-562: every cycle reads jobstats waiting_dl_past + ids; each id re-owned to proof owner with future dl or flipped/closed same run, never silently re-dated (14443/3277/9221 ravi dl11:30 r-299, counter 0; sampled-not-rerun named when GH cap blocks the recount, check due 12:15).
+- L-563: a gate is done only when a commit/dispatch path calls it (jobcommit exit11) and the proof IMPORTS it, not only runs its CLI (CLI __main__ masked undefined os); historical "dl HH:MM expired" mentions scrubbed so they never parse as live deadlines; planted-expired REFUSED + fixed-set PASS both in proof.
+- L-564: max+40 does not reserve a row; grep chosen id AND filename immediately before writing and again before jobcommit; collision -> move +40 and fix every cite of old id same run, never commit over another lane's row (16197/16237 -> 16437/16277).
+- L-565: stage/REF header carries numeric missing_cells numerator+denominator machine-readable; gate reads the artifact header itself, not sibling files; ok/missing row counts without cells = unmeasured, verdict refused (u11/u12/u14 exit1, u01 exit0).
+- Report claimed/done/gaps_closed only (r-300); L-559 UNANSWERED until --history-fresh runs, trajectory 0.
+- Check: grep learn1128 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-12.md >=1 each and grep 'COUNTER-GATE-MINT PREFLIGHT' plans/hq/CORE_RULES.md >=1.
