@@ -67,3 +67,20 @@ Fra:1 Mem:14.78M (Peak 15.70M) | Time:00:00.87 | Mem:2.38M, Peak:2.38M | Scene, 
 Fra:1 Mem:14.78M (Peak 15.70M) | Time:00:00.87 | Mem:2.38M, Peak:2.38M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
 Fra:1 Mem:14.78M (Peak 15.70M) | Time:00:00.87 | Mem:2.38M, Peak:2.38M | Scene, ViewLayer | Sample 0/16
 Fra:1 Mem:81.59M (Peak 81.59M) | Time:00:04.36 | Remaining:00:52.41 | Mem:69.18M, Peak:69.18M | Scene, ViewLayer | Sample 1/16
+Fra:1 Mem:109.72M (Peak 151.91M) | Time:03:39.83 | Mem:69.18M, Peak:69.18M | Scene, ViewLayer | Sample 16/16
+Fra:1 Mem:109.72M (Peak 151.91M) | Time:03:39.83 | Mem:69.18M, Peak:69.18M | Scene, ViewLayer | Finished
+Fra:1 Mem:40.61M (Peak 151.91M) | Time:03:39.83 | Compositing
+Fra:1 Mem:40.61M (Peak 151.91M) | Time:03:39.84 | Compositing | Initializing execution
+Fra:1 Mem:54.74M (Peak 151.91M) | Time:03:39.90 | Compositing | Operation 2-7
+Fra:1 Mem:68.80M (Peak 151.91M) | Time:03:39.98 | Compositing | Operation 3-7
+Fra:1 Mem:68.80M (Peak 151.91M) | Time:03:44.37 | Compositing | Operation 4-7
+Fra:1 Mem:68.80M (Peak 151.91M) | Time:03:44.37 | Compositing | Operation 5-7
+Fra:1 Mem:68.80M (Peak 151.91M) | Time:03:44.37 | Compositing | Operation 6-7
+Fra:1 Mem:54.74M (Peak 151.91M) | Time:03:44.58 | Compositing | Operation 7-7
+Fra:1 Mem:54.74M (Peak 151.91M) | Time:03:44.67 | Compositing | Operation 8-7
+Saved: 'r07.png'
+Time: 03:47.60 (Saving: 00:02.91)
+
+RENDERED r07.png [3.2893564701080322, -6.015207767486572, 1.1287131309509277] r07.png
+
+Blender quit

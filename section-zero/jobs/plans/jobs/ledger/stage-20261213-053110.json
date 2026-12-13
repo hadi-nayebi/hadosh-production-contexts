@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ATOM-B046-LABEL-CAP",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: ATOM-B046-LABEL-CAP row 6227 chip-cutter-active size 0.86786->1.0 cap 29.5->34.0px, houseboat 43.5 unchanged, 13 arrows",
+  "files": [
+   "system/scenes/section-zero/b036-040.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "5ea10e0ed47c93e8c382255864b3da2ace94dcb5"
+ }
+]

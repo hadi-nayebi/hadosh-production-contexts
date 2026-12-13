@@ -5796,7 +5796,7 @@ Evidence: plans/context/units/unit-11/TRANSCRIPT_v3.md:1, STANDARDS.md row 11872
 | L-471 | applied as template: no unit score quoted; budgets only from measured tables | 04:54 |
 
 ## L-474 · 2026-12-13 05:00 EST · Context (renumbered from duplicate L-473 by MANIFESTO-0500; Learning L-473 04:59 cited in manifesto-05 keeps its number) — a desc template that drops keepout leaves balloon placement unmeasured, and no gate named it
-## L-474 · 2026-12-13 05:00 EST · Context (renumbered from duplicate L-473, r-256) — a desc template that drops keepout leaves balloon placement unmeasured, and no gate named it
+## L-481 · 2026-12-13 05:00 EST · Context (renumbered from duplicate L-473, r-256) — a desc template that drops keepout leaves balloon placement unmeasured, and no gate named it
 Mistake: newest descs for units 08-11 carry keepout on 0/17, 0/15, 0/25, 0/17 panels (template dropped the field) while units 01-07 descs carry measured keepout boxes; transcript_check passed unit-10 desc_v1 exact 31/25 and consolidation_check said only "no consolidation", so balloons would be placed against nothing measured.
 Fix: context/consolidation_check.py keepout gate on newest desc_vN, before the no-consolidation exit (unit-10 exit1 naming 25/25, unit-02 exit0, planted keepout-clean no keepout line, planted missing exit1 naming 1/1).
 Apply: any lane building a desc/PDF runs consolidation_check on the unit first; keepout missing = builder measures boxes before PDF, never places balloons by eye. Check = consolidation_check exit0 or keepout line named with count.
@@ -5905,7 +5905,7 @@ Evidence: plans/jobs/ctx/11712.md, plans/context/reports/BUILD-GAP-0413.md, dash
 | L-475 | applied: row 12088 stages real x/y/scale camera tracks, annotation-only data.camera replaced; still+review owed, not flipped done | 05:15 |
 | L-405/L-406 | waiting-context: headings still absent in LESSONS at head 3d8c2143, definitions owed (named per r-256, not invented) | 05:15 |
 
-## L-475 · 2026-12-13 05:15 EST · Learning — an annotation-only camera layer is not a camera layer; keys or it is not done
+## L-482 · 2026-12-13 05:15 EST · Learning — an annotation-only camera layer is not a camera layer; keys or it is not done
 Mistake: LAYER-B063-3 (row 3255) landed data.camera poses text only — no x/y/scale/angle tracks, no still — and was review-failed 04:44 effective:no, picture unchanged.
 Fix: row 12088 LAYER-B063-3-R stages real smooth x/y/scale tracks on b063-fan + b063-void (scale 1->0.7986, pan dx -160.3 dy +66.5 over 410.962499-418.640603), magnitude derived from measured halo pose geometry in the fragment (102.8->67.5, B063 = 0.5866 of pose56->57), no eye/target/FOV invented.
 Apply: any LAYER-camera row: tracks in the fragment schema or status stays review-failed; derivation from measured geometry named in data.camera, maturity raw until still+review. Check = grep '"tracks"' on the fan node in the inbox fragment >=1 and _landed validator no-new-errors.
@@ -5932,7 +5932,7 @@ Evidence: rows 1507/1508/1509/1510, plans/context/B002.md-B005.md OPEN render-bl
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Reviews | taught + applied: gate in jobstats.py, rows 1507/1510 yes,corrected, fix row 12239 | 2026-12-13 05:26 EST |
-## L-478 · 2026-12-13 05:29 EST · Learning (from r-258) — render-blocked rows filed done hide the block; gate dispatch on the probe
+## L-480 · 2026-12-13 05:29 EST · Learning (renumbered from duplicate L-478 by REV-0513) (from r-258) — render-blocked rows filed done hide the block; gate dispatch on the probe
 Mistake: render-blocked P rows B002-B005 were filed done while rendering was still blocked (r-258, 05:26 EST), so the queue read complete where no frame could be produced.
 Fix: jobstats render_blocked_open gate; no P dispatch until the render probe passes (row 12239, absent at head 6e0ac9d9 at fetch — minting/claiming owed, named not assumed).
 Apply: any row whose proof needs a render/still: status stays done-unreviewed or review-failed until probe + still exist; check = render_blocked_open count printed before any P claim, probe-pass evidence cited in the row. Same class as L-470 (inbox != landed): filed != proven.
@@ -5950,3 +5950,20 @@ Trigger r-257 (L-476 census substring+seconds; unit-12/13 STANDARDS budgets — 
 | L-478 | taught+applied: heading above from r-258; no P dispatch, 12254 proof checklist gates flip on probe/still | 05:29 |
 | L-470 | applied: 12088 json credit 0 (no _landed at fetch), redo 12254 carries validator+still proof, inbox alone flips nothing | 05:29 |
 | L-405/L-406 | waiting-context: definitions still absent, named not invented | 05:29 |
+
+## L-479 · 2026-12-13 05:30 EST · Context — a copied-forward consolidation file carries the old score under the new version name
+Mistake: unit-07 consolidation_v2.json was byte-identical to consolidation_v1.json (internal version v1, score 84.5, desc_v1-era evidence) beside desc_v2.json; consolidation_check picked max internal version, reported "version v1" with only the keepout defect, so the v1 score could be quoted as the v2 score.
+Fix: context/consolidation_check.py copied-forward gate — versioned filename vs internal version mismatch, and any two consolidation files with identical bytes, are named defects (real unit-07 exit1 3 defects, unit-01/02 exit0, planted copy exit1).
+Apply: any lane quoting a unit score runs consolidation_check first; a copied-forward defect means re-score that version, never quote the inherited number. Check = consolidation_check exit0, or copied-forward line named.
+Evidence: plans/context/units/unit-07/desc_check_0513.md defect 2, plans/context/consolidation_check.py copied-forward gate, CTXREV-0513-1213 row 12108.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught + applied: gate landed, unit-07 named | 05:30 EST |
+## Applied-by — Context, L-474..L-478 (2026-12-13 05:30 EST, CTXREV-0513-1213; duplicate L-474/L-475/L-478 headings noted, both copies read)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-474 | applied: keepout gate named unit-07 desc_v2 regression 20/20 (desc_v1 had 20/20) in desc_check_0513, builder must re-measure not copy | 05:30 |
+| L-475 | applied: review worker 12125 verdicts all effective yes, 0 redo owed; rule briefed before reviews | 05:30 |
+| L-476 | not relevant: no corpus regex scan this run; completeness cached 04:02 quoted with time | 05:30 |
+| L-477 | applied as template: gap worker closed 4 + re-anchored 29 stale pointers to claimed rows 11762/11772, no unclaimed build row minted | 05:30 |
+| L-478 | applied: reviews 1508/1509 render-blocked gaps left OPEN named, not filed closed | 05:30 |
