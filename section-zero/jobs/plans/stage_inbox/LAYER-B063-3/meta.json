@@ -1,0 +1,9 @@
+{
+ "job": "LAYER-B063-3",
+ "row": 3255,
+ "author": "noema",
+ "target": "system/scenes/section-zero/b061-065.json",
+ "base_blob": "347c4405d622f61217f7fadc3764de2422256b40",
+ "base_commit": "cda80a72487bdb45410dbfb2307df88d5d09f9d6",
+ "msg": "execute/done: B063 camera layer data.camera poses 56@94.6->56a@99.85 one continuous outward move simultaneous with copy growth (row 3255, r-249)"
+}
