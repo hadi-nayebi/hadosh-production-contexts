@@ -1,0 +1,298 @@
+diff --git a/cut/plan/build/build_u3.py b/cut/plan/build/build_u3.py
+index 11512a6..0033c11 100644
+--- a/cut/plan/build/build_u3.py
++++ b/cut/plan/build/build_u3.py
+@@ -390,6 +390,10 @@ def wood_bar(id_, x0, cy, length):
+             {'id': f'{id_}-m', 'type': 'image', 'asset': 'U3-tile', 'crop': sl(CROP_X0 + CAP, CROP_X1 - CAP), 'at': [R3(x + cap - 0.3), R3(top)], 'size': [R3(mid + 0.6), R3(hh)]},
+             {'id': f'{id_}-r', 'type': 'image', 'asset': 'U3-tile', 'crop': sl(CROP_X1 - CAP, CROP_X1), 'at': [R3(x + cap + mid), R3(top)], 'size': [R3(cap), R3(hh)]}]
+ CANDS = [('oven', 62), ('bag', 17), ('fridge', 12), ('box', 9)]
++# gate 4bx (b): one column, set left SHARE_PAD (8 u, CAND_GAP's clearance) in from the bars' start (right-set at the widest
++# share, "62%" 71.3 u, would overhang box's 67.5 u bar), each share clear of its own bar's end by >= 8 u
++SHARE_PAD = CAND_GAP
++assert all(BAR_U * p >= SHARE_PAD + text_width('display', 34, f'{p}%') + 8 for _, p in CANDS), 'a share is wider than its bar less the column pad'
+ assert CAND_BAR + BAR_U * CANDS[0][1] <= 945, 'the longest bar leaves title-safe (T5)'
+ for k, (w, p) in enumerate(CANDS):
+     y = R3(ROW_Y - 80 - CAND_PITCH * k); t0 = R3(t_next20 + 0.08 * k); t1 = R3(t21 - 0.35)
+@@ -405,10 +409,29 @@ for k, (w, p) in enumerate(CANDS):
+                   'children': wood_bar(f'c-bar-{w}', CAND_BAR, y, BAR_U * p),
+                   '_why': 'gates 4bp/4bu: the share as a wooden bar of the tiles\' maple (I1), three-sliced so its bevelled ends keep their shape, 7.5 u per percent',
+                   'tracks': {'scaleX': [[R3(t0 + 0.1), 0], [R3(t0 + 0.6), 1, 'enter']], 'opacity': [[t0, 0], [R3(t0 + 0.1), 0], [R3(t0 + 0.3), 1], [R3(t1 - 0.3), 1], [t1, 0, 'exit']]}})
+-    nodes.append({'id': f'c-p-{w}', 'type': 'text', 'copy': f'cand.p.{w}', 'font': 'display', 'size': 34, 'color': 'dark1', 'align': 'right', 'tier': 'T1', 'space': 'world',
+-                  'time': [R3(t0 + 0.45), t1], 'z': LABEL_Z + 0.5, 'depth': {'d': 1}, 'at': [R3(CAND_BAR + BAR_U * p - 10), R3(y - 2)],
++    nodes.append({'id': f'c-p-{w}', 'type': 'text', 'copy': f'cand.p.{w}', 'font': 'display', 'size': 34, 'color': 'dark1', 'align': 'left', 'tier': 'T1', 'space': 'world',
++                  'time': [R3(t0 + 0.45), t1], 'z': LABEL_Z + 0.5, 'depth': {'d': 1}, 'at': [R3(CAND_BAR + SHARE_PAD), R3(y - 2)],
+                   'tracks': {'opacity': [[R3(t0 + 0.45), 0], [R3(t0 + 0.75), 1, 'enter'], [R3(t1 - 0.3), 1], [t1, 0, 'exit']]},
+-                  '_why': 'gates 4ac/4ad/4bu: the share is what this beat shows, so T1 34 u; printed at the bar\'s end in the tiles\' ink once the bar has grown to it'})
++                  '_why': 'gates 4ac/4ad/4bu/4bx: the share is what this beat shows, so T1 34 u, in the tiles\' ink; set left in one column at the bars\' start (gate 4bx: set at each bar\'s end, 9% and 12% filled their short bars and read as centred beside an end-set 17% and 62%), so the four shares compare as a column and each bar\'s length runs on past its number'})
++
++# gate 4bx (a): after the bars build (about 110.9 s) the chart held still until the candidates leave (112.4 s): only the dust
++# moved. Secondary layer (skill §2, three motion layers): the lamp's light breathes on the winning candidate and on the blank
++# it will fill, in one phase, so the eye is drawn from "oven" to the blank that the next beat flips to "oven" (3.5). Additive
++# warm pools on the desk under the oven bar and over the empty blank (no text on either in this window, so T6 is untouched:
++# the oven pool sits under the bar, z below LABEL_Z). Loop eased as a sine (skill §4, loops), period 1.6 s (between the
++# duration palette's slow move and a resting breath), level 0.15-0.75 (a 0.30-0.60 trial moved the blank's mean by 2%, at the eye's threshold).
++_ov_y = R3(ROW_Y - 80); _ov_len = BAR_U * CANDS[0][1]
++_br0 = R3(t_next20 + 0.75); _br1 = R3(t21 - 0.35); BREATH = 1.6
++def _breath(lo, hi):
++    k = [[R3(_br0 - 0.3), 0], [_br0, hi, 'enter']]; tt, up = _br0, False
++    while tt + BREATH / 2 < _br1 - 0.3: tt = R3(tt + BREATH / 2); k.append([tt, hi if up else lo]); up = not up
++    k.append([_br1, 0, 'exit']); return k
++for gid, cx, cy, rx, ry, z in [('oven-breath', CAND_BAR + _ov_len / 2, _ov_y + 6, _ov_len / 2 + 40, 34, LABEL_Z - 0.5), ('blank-breath', BX, ROW_Y, R3(ws[-1] / 2 + 36), 46, 13)]:
++    nodes.append({'id': gid, 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'time': [R3(_br0 - 0.3), _br1], 'z': z, 'depth': {'d': 1}, 'blend': 'add',
++                  'center': [R3(cx), R3(cy)], 'radius': [R3(rx), ry],
++                  'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#FFB45A80'], [0.55, '#FFB45A38'], [1, '#FFB45A00']]}},
++                  'tracks': {'opacity': _breath(0.15, 0.75)},
++                  '_why': 'gate 4bx (a): the lamp light breathes on the winning candidate and the blank it will fill, in one phase (secondary motion layer, skill §2; sine loop, skill §4)'})
+ 
+ # ---- the stamp and the blocks (3.4) ----
+ # The impression sits wholly on the small paper, tilted with it (its lower edge measures -9.9 deg; -8 leaves a hand-pressed
+diff --git a/cut/units/03-origin/desk.json b/cut/units/03-origin/desk.json
+index 466b284..604f659 100644
+--- a/cut/units/03-origin/desk.json
++++ b/cut/units/03-origin/desk.json
+@@ -3119,7 +3119,7 @@
+      "font": "display",
+      "size": 34,
+      "color": "dark1",
+-     "align": "right",
++     "align": "left",
+      "tier": "T1",
+      "space": "world",
+      "time": [
+@@ -3131,7 +3131,7 @@
+       "d": 1
+      },
+      "at": [
+-      934.0,
++      487,
+       370
+      ],
+      "tracks": {
+@@ -3156,7 +3156,7 @@
+        ]
+       ]
+      },
+-     "_why": "gates 4ac/4ad/4bu: the share is what this beat shows, so T1 34 u; printed at the bar's end in the tiles' ink once the bar has grown to it"
++     "_why": "gates 4ac/4ad/4bu/4bx: the share is what this beat shows, so T1 34 u, in the tiles' ink; set left in one column at the bars' start (gate 4bx: set at each bar's end, 9% and 12% filled their short bars and read as centred beside an end-set 17% and 62%), so the four shares compare as a column and each bar's length runs on past its number"
+     },
+     {
+      "id": "c-bag",
+@@ -3358,7 +3358,7 @@
+      "font": "display",
+      "size": 34,
+      "color": "dark1",
+-     "align": "right",
++     "align": "left",
+      "tier": "T1",
+      "space": "world",
+      "time": [
+@@ -3370,7 +3370,7 @@
+       "d": 1
+      },
+      "at": [
+-      596.5,
++      487,
+       318
+      ],
+      "tracks": {
+@@ -3395,7 +3395,7 @@
+        ]
+       ]
+      },
+-     "_why": "gates 4ac/4ad/4bu: the share is what this beat shows, so T1 34 u; printed at the bar's end in the tiles' ink once the bar has grown to it"
++     "_why": "gates 4ac/4ad/4bu/4bx: the share is what this beat shows, so T1 34 u, in the tiles' ink; set left in one column at the bars' start (gate 4bx: set at each bar's end, 9% and 12% filled their short bars and read as centred beside an end-set 17% and 62%), so the four shares compare as a column and each bar's length runs on past its number"
+     },
+     {
+      "id": "c-fridge",
+@@ -3597,7 +3597,7 @@
+      "font": "display",
+      "size": 34,
+      "color": "dark1",
+-     "align": "right",
++     "align": "left",
+      "tier": "T1",
+      "space": "world",
+      "time": [
+@@ -3609,7 +3609,7 @@
+       "d": 1
+      },
+      "at": [
+-      559.0,
++      487,
+       266
+      ],
+      "tracks": {
+@@ -3634,7 +3634,7 @@
+        ]
+       ]
+      },
+-     "_why": "gates 4ac/4ad/4bu: the share is what this beat shows, so T1 34 u; printed at the bar's end in the tiles' ink once the bar has grown to it"
++     "_why": "gates 4ac/4ad/4bu/4bx: the share is what this beat shows, so T1 34 u, in the tiles' ink; set left in one column at the bars' start (gate 4bx: set at each bar's end, 9% and 12% filled their short bars and read as centred beside an end-set 17% and 62%), so the four shares compare as a column and each bar's length runs on past its number"
+     },
+     {
+      "id": "c-box",
+@@ -3836,7 +3836,7 @@
+      "font": "display",
+      "size": 34,
+      "color": "dark1",
+-     "align": "right",
++     "align": "left",
+      "tier": "T1",
+      "space": "world",
+      "time": [
+@@ -3848,7 +3848,7 @@
+       "d": 1
+      },
+      "at": [
+-      536.5,
++      487,
+       214
+      ],
+      "tracks": {
+@@ -3873,7 +3873,145 @@
+        ]
+       ]
+      },
+-     "_why": "gates 4ac/4ad/4bu: the share is what this beat shows, so T1 34 u; printed at the bar's end in the tiles' ink once the bar has grown to it"
++     "_why": "gates 4ac/4ad/4bu/4bx: the share is what this beat shows, so T1 34 u, in the tiles' ink; set left in one column at the bars' start (gate 4bx: set at each bar's end, 9% and 12% filled their short bars and read as centred beside an end-set 17% and 62%), so the four shares compare as a column and each bar's length runs on past its number"
++    },
++    {
++     "id": "oven-breath",
++     "type": "shape",
++     "shape": "ellipse",
++     "space": "world",
++     "time": [
++      13.18,
++      15.7
++     ],
++     "z": 20.5,
++     "depth": {
++      "d": 1
++     },
++     "blend": "add",
++     "center": [
++      711.5,
++      378
++     ],
++     "radius": [
++      272.5,
++      34
++     ],
++     "fill": {
++      "radial": {
++       "fit": "ellipse",
++       "stops": [
++        [
++         0,
++         "#FFB45A80"
++        ],
++        [
++         0.55,
++         "#FFB45A38"
++        ],
++        [
++         1,
++         "#FFB45A00"
++        ]
++       ]
++      }
++     },
++     "tracks": {
++      "opacity": [
++       [
++        13.18,
++        0
++       ],
++       [
++        13.48,
++        0.75,
++        "enter"
++       ],
++       [
++        14.28,
++        0.15
++       ],
++       [
++        15.08,
++        0.75
++       ],
++       [
++        15.7,
++        0,
++        "exit"
++       ]
++      ]
++     },
++     "_why": "gate 4bx (a): the lamp light breathes on the winning candidate and the blank it will fill, in one phase (secondary motion layer, skill §2; sine loop, skill §4)"
++    },
++    {
++     "id": "blank-breath",
++     "type": "shape",
++     "shape": "ellipse",
++     "space": "world",
++     "time": [
++      13.18,
++      15.7
++     ],
++     "z": 13,
++     "depth": {
++      "d": 1
++     },
++     "blend": "add",
++     "center": [
++      875.793,
++      452
++     ],
++     "radius": [
++      96.0,
++      46
++     ],
++     "fill": {
++      "radial": {
++       "fit": "ellipse",
++       "stops": [
++        [
++         0,
++         "#FFB45A80"
++        ],
++        [
++         0.55,
++         "#FFB45A38"
++        ],
++        [
++         1,
++         "#FFB45A00"
++        ]
++       ]
++      }
++     },
++     "tracks": {
++      "opacity": [
++       [
++        13.18,
++        0
++       ],
++       [
++        13.48,
++        0.75,
++        "enter"
++       ],
++       [
++        14.28,
++        0.15
++       ],
++       [
++        15.08,
++        0.75
++       ],
++       [
++        15.7,
++        0,
++        "exit"
++       ]
++      ]
++     },
++     "_why": "gate 4bx (a): the lamp light breathes on the winning candidate and the blank it will fill, in one phase (secondary motion layer, skill §2; sine loop, skill §4)"
+     },
+     {
+      "id": "stamp",
