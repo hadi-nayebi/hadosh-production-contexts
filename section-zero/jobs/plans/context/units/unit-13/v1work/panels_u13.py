@@ -24,7 +24,7 @@ LAB = {  # key in proj, text, dx, dy (px at 2048), size, brightness
  11: [('bank', 'bank', -20, -60, 46, 1.0)] + C3(0.5)[1:],
  12: sent(12), 13: sent(13, size=36),
  14: [('real', 'fields', 0, -48, 46, 1.0)] + sent(14, size=22, words='The river rose over its bank, and flooded the'.split()),
- 16: [('__row', 'The river rose over its bank, and flooded the town', 0, -34, 30, 1.0)],   # tiny row: one sentence label, words would overlap
+ 16: [('__row', 'The river rose over its bank, and flooded the town before dawn', 0, -34, 30, 1.0)],   # tiny row: one sentence label, words would overlap
  18: sent(18, 'r', 40, [w for w, _ in SH[18]['s_river']]) + sent(18, 'c', 40, [w for w, _ in SH[18]['s_cash']]) +
      [('fam_water', 'water', 0, 0, 44, 1.0), ('fam_money', 'money', 0, 0, 44, 1.0)],
 }
@@ -40,7 +40,7 @@ def mask(img, n=0):
     m0 = (((a > 60) | (e > 50)) if n not in BG_TEXTURE else (a > 225)).astype('uint8') * 255
     d = np.asarray(Image.fromarray(m0).filter(ImageFilter.BoxBlur(4)), float) / 255
     return d > 0.06
-def fits(m, x, y, w, h, pad=10):
+def fits(m, x, y, w, h, pad=22):
     H_, W_ = m.shape; x0, y0, x1, y1 = int(x - pad), int(y - pad), int(x + w + pad), int(y + h + pad)
     if x0 < 0 or y0 < 0 or x1 > W_ or y1 > H_: return False
     return not m[y0:y1, x0:x1].any()

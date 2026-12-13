@@ -1,0 +1,107 @@
+[
+ {
+  "job_id": "STD-B053-1-1",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "learning 0813 lessons uptake hq 6176 claim_path",
+  "enqueued_at": 1797168102.7437682
+ },
+ {
+  "job_id": "ALLOC-REBAL-0345",
+  "author": "ravi",
+  "files": [
+   "context/reports/ALLOC-REBAL-0345.md",
+   "hq/ALLOCATION.md",
+   "jobs/ctx/6023.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "ALLOC-REBAL-0345.md": [
+    0,
+    1743
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "re-measured pending split ravi 332/noema 22 at 08:24 EST, 0 flips (takeover=on + PIPELINE v2; 40/60 unreachable in guardrails: need >=120 flips, 83 eligible), decision+trigger recorded in ALLOCATION.md, after split verified 332/22",
+  "enqueued_at": 1797168315.9340205
+ },
+ {
+  "job_id": "DASH-STAGE-HEAD",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5778.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797168431.7463937
+ },
+ {
+  "job_id": "SYNC-MERGE-0828",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3277.md",
+   "jobs/ctx/5834.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0828",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "context/units/unit-05/v4work/render/p14.proj.json",
+   "context/units/unit-05/v4work/shots_u05_v4.json",
+   "context/units/unit-07/render_v2/log_r20.txt",
+   "context/units/unit-07/render_v2/rt20.json",
+   "context/units/unit-07/restore_boxes_v1.json",
+   "context/units/unit-13/PROMPTS.md",
+   "context/units/unit-13/desc_v1.json",
+   "context/units/unit-13/v1work/gen_shots_u13.py",
+   "context/units/unit-13/v1work/make_desc_u13.py",
+   "context/units/unit-13/v1work/panels_u13.py",
+   "context/units/unit-13/v1work/scene_u13_v1.py",
+   "context/units/unit-13/v1work/shots_u13_v1.json",
+   "context/units/unit-14/v1work/scene_u14_tray.py"
+  ],
+  "lines_added": 281,
+  "lines_removed": 269,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    23226,
+    23816
+   ],
+   "PROMPTS.md": [
+    5228,
+    5665
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 15 drifted text files"
+ }
+]

@@ -44,3 +44,7 @@ From 07:37 EST every render goes through tools/render_slot.sh (heavy lane, one p
 - P12/P13: sequence points larger (0.10, newest 0.16) and spread, newest brightest.
 - P15: 14 guess/real pairs, guesses amber vs real words white (as P14), ordered left→right from wide gap to touching; streams kept in a band above the sphere (camera target lowered).
 - P10/P11 (07:58): village pages moved to 38% and 58% of the bank→village line so the two-page lean toward village reads separately from the town stack.
+### v1 fixes after re-check (2026-12-13 08:25 EST), before re-render
+- P8: closeness threads run the full great-circle path to each point (no thread stops short).
+- P15: 7 guess/real pairs on one visible arc across the sphere front, gap strictly wide → touching left to right; no scattered pairs. Balloon pad raised to 22 px.
+- P16: sentence = "…flooded the town before dawn" as built in P13, one arrow per word, row not compressed.

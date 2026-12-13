@@ -133,7 +133,7 @@ def build(shot):
             if name == 'village' and cd.get('village_dim'): st, sz = 0.45, sz * 0.8
             sphere(p, sz, emis(hexrgb(WHITE if name != cd.get('pick') else GOLD), st)); pj('c_' + name, p)
             if cd['glow'] == 'closeness' and name != cd.get('pick'):
-                dd = sdir(a, az); tube([C + (G * (1 - t) + dd * t).normalized() * R * 1.004 for t in (k / 24 for k in range(2, 23))], 0.002 + 0.0011 * order[name], emis(hexrgb(GOLD), LV[name] * 0.6, 0.8))
+                dd = sdir(a, az); tube([C + (G * (1 - t) + dd * t).normalized() * R * 1.004 for t in (k / 24 for k in range(1, 25))], 0.002 + 0.0011 * order[name], emis(hexrgb(GOLD), LV[name] * 0.6, 0.8))
             if name == cd.get('pick'):
                 ring = [p + sdir(a, az) * 0.02 + (T1 * math.cos(math.radians(k)) + T2 * math.sin(math.radians(k))) * 0.22 for k in range(0, 361, 8)]
                 tube(ring, 0.016, emis(hexrgb(AMBER), 4.0))
@@ -233,14 +233,15 @@ def build(shot):
     # ---------------- pairs + streams (training at scale) ----------------
     if shot.get('pairs'):
         pr = shot['pairs']; rng = random.Random(pr['seed']); camdir = (eye - C).normalized()
-        ds = []
-        while len(ds) < pr['n']:
-            d = Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))).normalized()
-            if d.dot(camdir) > 0.45 and all(d.dot(e) < math.cos(0.22) for e in ds): ds.append(d)
-        ds.sort(key=lambda d: world_to_camera_view(sc, cam, SP(d))[0])
-        for i, d in enumerate(ds):
-            off = 0.16 * (1 - i / (pr['n'] - 1)) + 0.012
-            t1 = d.cross(Vector((0, 0, 1))).normalized(); d2 = (d * math.cos(off) + t1 * math.sin(off)).normalized()
+        # one visible arc across the front of the sphere, left -> right, gap strictly wide -> touching
+        ax = camdir.cross(Vector((0, 0, 1))).normalized(); upx = ax.cross(camdir).normalized()
+        d0 = (camdir * math.cos(0.18) - upx * math.sin(0.18)).normalized()
+        for i in range(pr['n']):
+            th = -0.62 + 1.24 * i / (pr['n'] - 1)
+            d = (d0 * math.cos(th) - ax * math.sin(th)).normalized()
+            if world_to_camera_view(sc, cam, SP(d))[0] > world_to_camera_view(sc, cam, SP((d0 * math.cos(-th) - ax * math.sin(-th)).normalized()))[0] and i == 0: ax = -ax; d = (d0 * math.cos(th) - ax * math.sin(th)).normalized()
+            off = 0.20 * (1 - i / (pr['n'] - 1)) ** 1.2 + 0.016
+            t1 = d.cross(ax).normalized(); d2 = (d * math.cos(off) + t1 * math.sin(off)).normalized()
             sphere(SP(d), 0.075, emis(hexrgb(WHITE), 4)); sphere(SP(d2), 0.075, emis(hexrgb(AMBER), 2.2))
             if off > 0.02: tube([C + (d * (1 - t) + d2 * t).normalized() * R * 1.004 for t in (0.15, 0.5, 0.85)], 0.008, emis(hexrgb(AMBER), 1.2, 0.8))
     def swarm(n, seed, urange, vrange, depth, sc_=1.0, al=0.8, stg=(0.6, 2.0), dz=(-3, 3)):

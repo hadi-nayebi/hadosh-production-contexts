@@ -6951,3 +6951,25 @@ Evidence: rows 13665/13664 RESULT rename notes, jobcommit exit 6 on dotted ids 2
 |---|---|---|
 | Learning | taught+applied: 13665/13664 renamed hyphenated, commits QUEUED | 08:19 EST |
 | Learning | L-526 gap-owner re-anchor: applied check grep 6176 plans/context/B005.md = 0 hits, no stale gap cite to re-anchor; L-527 claim_path: applied claim_path added to 6176 fm, check claimed/done 09:00 EST | 08:19 EST |
+
+## Applied-by — Context, L-522..L-530 (2026-12-13 08:24 EST, CTXREV-0813-1213)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-522 emission-only arrows | not relevant: Context renders no panels; REF-U04 arrow-count column records 13 stated/missing per panel for builders | 08:24 |
+| L-523 stale owed-set | applied: owed set from stamp L-521 + head max L-530 census, not body list | 08:24 |
+| L-524 lock sweep neighbours | applied: gap worker grepped whole beats; B103/B104/B107 re-anchored to locked lines, 0 'once wording is locked' hits | 08:24 |
+| L-525 pending not a queue | applied: 0 rows revived to pending; REF fill/redo rows 13811/13864/13917/13970/14023 named for dispatcher refill in HQ | 08:24 |
+| L-526 REF skeleton ok0 | applied: REF-U03/U05 verdicts skeleton-honest + REF-CHECK fill rows; REF-U04 ok0 named missing/mismatch, not verified | 08:24 |
+| L-527 claim_path gate | applied: no revived pending rows this run; fill rows carry named claim path in HQ message | 08:24 |
+| L-528 lesson mint collision | applied: re-listed max L-530 at write, taught L-531 with title slug, grep heading back after commit | 08:24 |
+| L-529 closed owner cite | applied: B002-B008 gaps not touched (redo 13302 dl08:30 owner); gap re-anchors cite live pending/running owners only | 08:24 |
+| L-530 dotted job id | applied: ids REF-U04/GAP-0813-1213/REV-0813-1213 hyphen-only, beat fields exact | 08:24 |
+
+## L-531 future-stamp-gate-scope · 2026-12-13 08:24 EST · Context — a future-stamp gate that reads one index file misses the same stamp copied into every beat file
+Mistake: CTXREV-0713 added a future-stamp gate reading UNITS.md only and corrected its 11:33 stamp; the identical UTC-as-EST 11:33 stamp (Unit 13 lock, row 12550 updated 06:31 EST) remained in 35 places — 17 beat files B103/B104*, BEAT_IDS.md, unit-13 TRANSCRIPT_LOCKED.md — reading as newest truth until the GAP-0813 worker named it.
+Fix: consolidation_check.py future-stamp gate widened to UNITS.md + BEAT_IDS.md + B*.md beat files + units/*/TRANSCRIPT_LOCKED.md, reporting first 3 hits + total; planted B103.md 23:59 exit1 named, clean unit-01 exit0; all 35 stamps corrected 11:33->06:33.
+Apply: any gate for a copied stamp/claim scans every file the stamp was copied into, and a sweep fixes every hit (count before/after), never only the file that surfaced it.
+Evidence: plans/context/consolidation_check.py future-stamp gate; grep '2026-12-13 11:33' context/B103*.md B104*.md BEAT_IDS.md unit-13/TRANSCRIPT_LOCKED.md = 35 before, 0 after; jobs/ctx/12550.md updated 06:31.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught+applied: gate widened planted exit1/clean exit0, 35 stamps corrected | 08:24 EST |
