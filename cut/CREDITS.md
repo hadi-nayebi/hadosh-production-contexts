@@ -10,6 +10,7 @@
 
 ## Music and sound
 - All music, the radio-dial cold open and the sound effects are synthesized in this branch by `tools/make_audio.py` from each unit's `audio-spec.json`. No third-party audio.
+- r3 (when mounted): `assets/audio/sfx-push-air-1.wav` and `sfx-push-air-2.wav` are recorded stick swings by Sadiquecat, Freesound 802467 and 802462, CC0 1.0, processed by Codex (EQ, bandwidth extension, fades; s-codex-r3-dec07-delivery).
 
 ## Type
 - Inter and Inter Display, © The Inter Project Authors, SIL Open Font License 1.1 (`assets/fonts/OFL-Inter.txt`). Inter Medium (`Inter-Medium.woff`) is from the inter-ui 3.19.3 npm package, unmodified.

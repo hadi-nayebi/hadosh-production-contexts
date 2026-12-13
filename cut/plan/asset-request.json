@@ -579,6 +579,13 @@
       "request": "Two soft cinematic air whooshes (0.8 s) for the camera passing through a window."
     },
     {
+      "id": "sfx-push-air",
+      "type": "sfx",
+      "added": "2026-12-06 (s-claude-045; gate 4t/S3: sfx-push-whoosh-1/2 measure as tonal glides)",
+      "request": "Two recorded air whooshes, sfx-push-air-1 and sfx-push-air-2: 0.6-1.0 s, broadband air with no pitch, spectral flatness 0.3 or more at the peak, 48 kHz mono WAV, licence noted. For the 52.1 s push into the window and the 91.9 s push through the library window.",
+      "unit": "U2"
+    },
+    {
       "id": "sfx-paper-unfold",
       "type": "sfx",
       "request": "Paper pages unfolding on a wooden desk (0.6 s)."
