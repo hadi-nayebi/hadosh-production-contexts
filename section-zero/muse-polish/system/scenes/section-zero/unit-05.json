@@ -1,0 +1,533 @@
+{
+ "_readme": [
+  "unit-05 AUDIO LAYER compartment (Hadi 2026-12-13 14:04 EST): Unit 5: inside the computer, shared starting point, boatness, concept space.",
+  "Every beat = its own audio take + values for the pauses around it (layout.beats: lead_s before the voice, tail_s after it, silent_s for a beat with no narration; layout.pause_after_s after the unit). Times in beats/audio_runs/units are GENERATED from those values by tools/audio_layout.py --write (then tools/music_fill.py --write). Change spacing by editing a value, never a time.",
+  "No picture yet: beats carry no layers and no background image (the film background colour shows), so this unit plays as a podcast-style explainer. Visual layers are later atomic jobs from the approved unit PDF, one element at a time.",
+  "Takes: Ravi TTS placeholders of the LOCKED wording (pace 4.8-5.4 syl/s speech-only, never time-stretched, never clone); one-for-one swap when Hadi clone takes exist."
+ ],
+ "units": [
+  {
+   "id": "unit-05",
+   "name": "Unit 5: inside the computer, shared starting point, boatness, concept space",
+   "purpose": "locked transcript unit-05, audio layer",
+   "beats": [
+    "B049",
+    "B056"
+   ],
+   "start": 334.685879,
+   "end": 441.338107,
+   "theme_rules": {
+    "look": "no picture yet (audio layer)"
+   },
+   "scope": "audio layer first; visuals from the approved unit PDF",
+   "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md"
+  }
+ ],
+ "layout": {
+  "run": "audio-unit-05",
+  "pause_after_s": 0.0,
+  "beats": [
+   {
+    "id": "B049",
+    "clip": "voice-b049",
+    "take": "ravi-b049",
+    "take_s": 8.444833,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B049.1",
+    "silent_s": 2.0
+   },
+   {
+    "id": "B050",
+    "clip": "voice-b050",
+    "take": "ravi-b050",
+    "take_s": 6.188833,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B051",
+    "clip": "voice-b051",
+    "take": "ravi-b051",
+    "take_s": 8.260708,
+    "lead_s": 0.25,
+    "tail_s": 0.4
+   },
+   {
+    "id": "B052",
+    "clip": "voice-b052",
+    "take": "ravi-b052",
+    "take_s": 7.8895,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B052.1",
+    "clip": "voice-b052.1",
+    "take": "ravi-b052.1",
+    "take_s": 9.965833,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B053",
+    "clip": "voice-b053",
+    "take": "ravi-b053",
+    "take_s": 2.630958,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B053.1",
+    "clip": "voice-b053.1",
+    "take": "ravi-b053.1",
+    "take_s": 16.871896,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B054",
+    "clip": "voice-b054",
+    "take": "ravi-b054",
+    "take_s": 7.574917,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B055",
+    "clip": "voice-b055",
+    "take": "ravi-b055",
+    "take_s": 23.940208,
+    "lead_s": 0.25,
+    "tail_s": 0.2
+   },
+   {
+    "id": "B056",
+    "clip": "voice-b056",
+    "take": "ravi-b056",
+    "take_s": 7.984542,
+    "lead_s": 0.25,
+    "tail_s": 0.4
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "B049",
+   "unit": "unit-05",
+   "start": 334.685879,
+   "end": 343.580712,
+   "arc": "ARC-5",
+   "written": {
+    "narration": "Remember this photograph? We gave each boat word two numbers, one for size and one for history. Together they gave each word a direction."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B049 from the approved unit-05 PDF"
+   }
+  },
+  {
+   "id": "B049.1",
+   "unit": "unit-05",
+   "start": 343.580712,
+   "end": 345.580712,
+   "arc": "ARC-5",
+   "written": {
+    "narration": "(no narration: the arrows lift out of the photo in the picture only)"
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B049.1 from the approved unit-05 PDF"
+   }
+  },
+  {
+   "id": "B050",
+   "unit": "unit-05",
+   "start": 345.580712,
+   "end": 352.219545,
+   "arc": "ARC-5",
+   "written": {
+    "narration": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B050 from the approved unit-05 PDF"
+   }
+  },
+  {
+   "id": "B051",
+   "unit": "unit-05",
+   "start": 352.219545,
+   "end": 361.130253,
+   "arc": "ARC-5",
+   "written": {
+    "narration": "Here, each boat sits at the tip of its arrow. Size, history, and speed show how one differs from the next. But what makes them all boats?"
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B051 from the approved unit-05 PDF"
+   }
+  },
+  {
+   "id": "B052",
+   "unit": "unit-05",
+   "start": 361.130253,
+   "end": 369.469753,
+   "arc": "ARC-6",
+   "written": {
+    "narration": "What they share needs one more direction, perpendicular to all three. In the workshop there was no room for it. In here, there is."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B052 from the approved unit-05 PDF"
+   }
+  },
+  {
+   "id": "B052.1",
+   "unit": "unit-05",
+   "start": 369.469753,
+   "end": 379.885586,
+   "arc": "ARC-6",
+   "written": {
+    "narration": "Look closer. Keep the tips where they are, and follow the arrows back. They don't start here. Their origin is much, much farther away."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B052.1 from the approved unit-05 PDF"
+   }
+  },
+  {
+   "id": "B053",
+   "unit": "unit-05",
+   "start": 379.885586,
+   "end": 382.966544,
+   "arc": "ARC-6",
+   "written": {
+    "narration": "From the side, most of each arrow runs together."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B053 from the approved unit-05 PDF"
+   }
+  },
+  {
+   "id": "B053.1",
+   "unit": "unit-05",
+   "start": 382.966544,
+   "end": 400.28844,
+   "arc": "ARC-6",
+   "written": {
+    "narration": "There are two ways to draw these arrows. As straight lines from the distant origin. Or curving in toward a local origin, the one every three-dimensional view needs, where they differ only at their tips. We'll stay with the straight lines, and bring the local view back when we need it."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B053.1 from the approved unit-05 PDF"
+   }
+  },
+  {
+   "id": "B054",
+   "unit": "unit-05",
+   "start": 400.28844,
+   "end": 408.313357,
+   "arc": "ARC-6",
+   "written": {
+    "narration": "On the tray, those tips looked far apart, as if each boat pointed its own way. They've been pointing the same way all along."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B054 from the approved unit-05 PDF"
+   }
+  },
+  {
+   "id": "B055",
+   "unit": "unit-05",
+   "start": 408.313357,
+   "end": 432.703565,
+   "arc": "ARC-7",
+   "written": {
+    "narration": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness. You won't find it in a typical dictionary. We made it up. Ness usually goes on qualities, like kindness or darkness, not on things like boats. Still, you can guess what it means: what makes a boat a boat. Hold on to that word. We'll come back to it."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B055 from the approved unit-05 PDF"
+   }
+  },
+  {
+   "id": "B056",
+   "unit": "unit-05",
+   "start": 432.703565,
+   "end": 441.338107,
+   "arc": "ARC-8",
+   "written": {
+    "narration": "Now look back down that arrow, toward the local origin. As the shafts line up, the pattern from our second photograph comes back into view."
+   },
+   "visual": {
+    "layers": [],
+    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+   },
+   "layer": {
+    "maturity": "audio",
+    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "next": "VISUAL-B056 from the approved unit-05 PDF"
+   }
+  }
+ ],
+ "assets": {
+  "ravi-b049": {
+   "src": "assets/audio/voice/placeholder-ravi/B049_ravi.wav",
+   "sha256": "0c9a8ebde6931aa2fcd8d65f1a3b7724de696909d6361991e56f54dc1049156a",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B049: \"Remember this photograph? We gave each boat word two numbers, one for size and one for history. Together they gave each word a direction.\" 8.444833 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 98, not time-stretched, 35 syl pace 5.218 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "ravi-b050": {
+   "src": "assets/audio/voice/placeholder-ravi/B050_ravi.wav",
+   "sha256": "cffba5000b0309ab4165b6c4d905385938edab8634eacdf6bb3d3617006cd3c4",
+   "note": "Ravi TTS placeholder (SKEL-FIX-B050 2026-12-11: new take speed 112, words == final_script B050 exactly, not time-stretched; pace 5.30 syl/s manual 28 syl speech-only -35dB, 5.07 at -40dB, -21.0 LUFS). One-for-one swap when the Hadi clone take of this wording exists."
+  },
+  "ravi-b051": {
+   "src": "assets/audio/voice/placeholder-ravi/B051_ravi.wav",
+   "sha256": "e245fc7f6be2ed61c518a3cd74f503534cca64145c0195640ca27b31c3c2f4f3",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B051: \"Here, each boat sits at the tip of its arrow. Size, history, and speed show how one differs from the next. But what makes them all boats?\" 8.260708 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 115, not time-stretched, 31 syl pace 4.85 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "ravi-b052": {
+   "src": "assets/audio/voice/placeholder-ravi/B052_ravi.wav",
+   "sha256": "4059f03b0952d4b33f70983b0b5ace0a43f743d2a2963213378639f0ea7bddd2",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B052: \"What they share needs one more direction, perpendicular to all three. In the workshop there was no room for it. In here, there is.\" 7.8895 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 107, not time-stretched, 31 syl pace 5.265 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "ravi-b052.1": {
+   "src": "assets/audio/voice/placeholder-ravi/B052.1_ravi.wav",
+   "sha256": "6514b5a3cd2ef8610bdfb30ec5322bb6a2b74041251165122aaee73cf325b5bb",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B052.1: \"Look closer. Keep the tips where they are, and follow the arrows back. They don't start here. Their origin is much, much farther away.\" 9.965833 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 145 \"Look closer.\" + 3.0 s silent hold + speed 115 rest, spliced (no time-stretch), not time-stretched, 31 syl pace 5.109 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "ravi-b053": {
+   "src": "assets/audio/voice/placeholder-ravi/B053_ravi.wav",
+   "sha256": "1af1f3950a942bffaf6ad33dd462b8db627a0748452598eb0cf50ef1570a2685",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B053: \"From the side, most of each arrow runs together.\" 2.630958 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 115, not time-stretched, 12 syl pace 4.819 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "ravi-b053.1": {
+   "src": "assets/audio/voice/placeholder-ravi/B053.1_ravi.wav",
+   "sha256": "bd30c1ff92ff280b8d7f12fead6a1e3b32b415278a59850f2486a8d3637979a6",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B053.1: \"There are two ways to draw these arrows. As straight lines from the distant origin. Or curving in toward a local origin, the one every three-dimensional view needs, where they differ only at their tips. We'll stay with the straight lines, and bring the local view back when we need it.\" 16.871896 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 100, not time-stretched, 68 syl pace 4.989 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "ravi-b054": {
+   "src": "assets/audio/voice/placeholder-ravi/B054_ravi.wav",
+   "sha256": "39ee15b48c55293929880d98270d3b6df1b93656983c2b0a41833e8362a2a2ba",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B054: \"On the tray, those tips looked far apart, as if each boat pointed its own way. They've been pointing the same way all along.\" 7.574917 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 105, not time-stretched, 28 syl pace 4.814 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "ravi-b055": {
+   "src": "assets/audio/voice/placeholder-ravi/B055_ravi.wav",
+   "sha256": "7ef544154c881e4d591b541a1c6c925e306e4d266947477cd48d93a18606e99a",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B055: \"This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness. You won't find it in a typical dictionary. We made it up. Ness usually goes on qualities, like kindness or darkness, not on things like boats. Still, you can guess what it means: what makes a boat a boat. Hold on to that word. We'll come back to it.\" 23.940208 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 97, not time-stretched, 88 syl pace 5.026 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  },
+  "ravi-b056": {
+   "src": "assets/audio/voice/placeholder-ravi/B056_ravi.wav",
+   "sha256": "1c3f987a044366c5c0d30f7c92e3a13144b291fe9519c617130fc77acaf22167",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B056: \"Now look back down that arrow, toward the local origin. As the shafts line up, the pattern from our second photograph comes back into view.\" 7.984542 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 104, not time-stretched, 34 syl pace 5.272 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+  }
+ },
+ "audio_runs": {
+  "audio-unit-05": [
+   {
+    "id": "voice-b049",
+    "asset": "ravi-b049",
+    "time": [
+     334.935879,
+     343.380712
+    ],
+    "gain": 0.891,
+    "why": "B049 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 98, 35 syl pace 5.218 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b049",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b050",
+    "asset": "ravi-b050",
+    "time": [
+     345.830712,
+     352.019545
+    ],
+    "gain": 0.891,
+    "why": "B050 line, Ravi placeholder, SKEL-FIX-B050: new Ravi TTS take (speed 112, same final_script words, not time-stretched), clip shifted earlier so onset (clip start, lead 0) = 323.083542, gap after B049 speech = 0.65 s. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b050",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b051",
+    "asset": "ravi-b051",
+    "time": [
+     352.469545,
+     360.730253
+    ],
+    "gain": 0.891,
+    "why": "B051 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 115, 31 syl pace 4.85 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b051",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b052",
+    "asset": "ravi-b052",
+    "time": [
+     361.380253,
+     369.269753
+    ],
+    "gain": 0.891,
+    "why": "B052 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 107, 31 syl pace 5.265 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b052",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b052.1",
+    "asset": "ravi-b052.1",
+    "time": [
+     369.719753,
+     379.685586
+    ],
+    "gain": 0.891,
+    "why": "B052.1 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 145 \"Look closer.\" + 3.0 s silent hold + speed 115 rest, spliced (no time-stretch), 31 syl pace 5.109 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b052.1",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b053",
+    "asset": "ravi-b053",
+    "time": [
+     380.135586,
+     382.766544
+    ],
+    "gain": 0.891,
+    "why": "B053 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 115, 12 syl pace 4.819 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b053",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b053.1",
+    "asset": "ravi-b053.1",
+    "time": [
+     383.216544,
+     400.08844
+    ],
+    "gain": 0.891,
+    "why": "B053.1 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 100, 68 syl pace 4.989 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b053.1",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b054",
+    "asset": "ravi-b054",
+    "time": [
+     400.53844,
+     408.113357
+    ],
+    "gain": 0.891,
+    "why": "B054 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 105, 28 syl pace 4.814 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b054",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b055",
+    "asset": "ravi-b055",
+    "time": [
+     408.563357,
+     432.503565
+    ],
+    "gain": 0.891,
+    "why": "B055 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 97, 88 syl pace 5.026 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b055",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b056",
+    "asset": "ravi-b056",
+    "time": [
+     432.953565,
+     440.938107
+    ],
+    "gain": 0.891,
+    "why": "B056 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 104, 34 syl pace 5.272 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b056",
+     "previous": null
+    }
+   }
+  ]
+ }
+}
