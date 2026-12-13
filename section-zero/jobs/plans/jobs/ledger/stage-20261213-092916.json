@@ -1,0 +1,28 @@
+[
+ {
+  "job_id": "LAYER-B065-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute: B065 camera dolly 493.456584->498.056584 zoom1->3.2 tip-fixed(421.3,208.5) fan+void, label/halo inverse-zoom counter-tracks, 13 cluster opacity staggers removed (r-286/MANIFESTO-0900, main091",
+  "files": [
+   "system/scenes/section-zero/b061-065.json"
+  ],
+  "lines_added": null,
+  "author": "noema",
+  "branch": "muse/sz-next",
+  "commit": "43058c89a3ca54aec01b67c8f96bc60de427a39d"
+ },
+ {
+  "job_id": "LAYER-B077-3-R",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B077-3-R key B077 camera 0 moves inherited frozen pose (x/y/scale constant on b077-void 551.365034-557.955034 node clock), validator 1->1 no new, identity frame 16872 ex",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "43058c89a3ca54aec01b67c8f96bc60de427a39d"
+ }
+]

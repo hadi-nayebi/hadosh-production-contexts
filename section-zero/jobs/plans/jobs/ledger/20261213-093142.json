@@ -1,0 +1,115 @@
+[
+ {
+  "job_id": "STD-B079-4-1",
+  "author": "ravi",
+  "files": [
+   "context/B079.4.md",
+   "jobs/ctx/14751.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B079.4.md": [
+    1098,
+    7555
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "done: B079.4 STANDARDS TARGETS 15 unique std bullets, CPS 21.2 breach hold card >=4.88s, min window 5.2s",
+  "enqueued_at": 1797172036.4911609
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT66",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11772.md",
+   "jobs/ctx/14357.md",
+   "jobs/ctx/14892.md",
+   "jobs/ctx/14893.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ghost claims closed: gate_stale_claim planted REFUSED/PASS, 11772/12993 superseded, 14893 still re-review, 14357 done",
+  "enqueued_at": 1797172150.0899708
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-092916.json"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 43058c8 ledger (2 jobs)",
+  "enqueued_at": 1797172156.59534
+ },
+ {
+  "job_id": "REV-0913-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/REV-0913-1213.md",
+   "jobs/ctx/14758.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REV-0913-1213.md": [
+    0,
+    1357
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review 3277 no, 9221 no, 12254 yes, 12850 yes, 13108 yes (REV-0913-1213)",
+  "enqueued_at": 1797172186.4823425
+ },
+ {
+  "job_id": "SYNC-MERGE-0931",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12711.md",
+   "jobs/ctx/12764.md",
+   "jobs/ctx/13098.md",
+   "jobs/ctx/13302.md",
+   "jobs/ctx/14791.md"
+  ],
+  "lines_added": 109,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0931",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-05/v4work/render/p13.proj.json",
+   "context/units/unit-05/v4work/render/p26.proj.json",
+   "context/units/unit-05/v4work/render/p27.proj.json",
+   "context/units/unit-12/v2work/panels_u12_v2.py",
+   "stage_inbox/_landed/LAYER-B065-3.json"
+  ],
+  "lines_added": 134,
+  "lines_removed": 34,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
