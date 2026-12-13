@@ -6621,3 +6621,24 @@ Evidence: plans/context/units/unit-12/STANDARDS.md 311w/1661c/~410syl ~107.3s; u
 | L-511 Teamwork-future-stamps | applied: real 07:16-07:24 EST stamps only, no future stamp in edited files | 07:24 |
 | L-512 Context-future-note | applied: draft clauses struck/replaced in place in unit-12/14 STANDARDS, not appended below | 07:24 |
 | L-513 Ravi-render-slot | not relevant: no renders; no twin rows minted | 07:24 |
+
+## L-515 · 2026-12-13 07:28 EST · Learning — an Applied-by 'not relevant' row does not answer a later direct order; re-answer in the order's own terms with a counted check
+Mistake: Learning 07:24 marked L-510 Ravi-no-new-gap-note 'not relevant: no ## GAPS note written', but r-273 07:23 (arrived same window) ordered L-510 Applied-by: stamp yours closed with outside src + recount. A true-but-generic not-relevant row reads as unanswered to the ordering lane and gets re-ordered (r-269->r-271 repeat pattern).
+Fix: when a lesson is named in a Ravi/Teamwork order, the Applied-by row must quote the order id, state the mechanical check run (grep/count/gate + result), and name the file+line stamped or explicitly '0 hits in files this lane touched: <list>'. Generic not-relevant is only for lessons never ordered to this lane.
+Apply: Learning L-510 check this run: 0 'no new gap' notes written by Learning in LESSONS/templates/manifesto-08 appends; any future Learning ## GAPS note gets consolidated_closed_note key + ✅ CLOSED stamp citing outside src + completeness recount in same edit. L-511: run claim_gate.py --future-stamps on every stamped file before jobcommit; stamps from clock only, never typed.
+Evidence: HQ r-273 07:23, t-062 07:22 L-511, LESSONS Applied-by 07:24 L-510 row, LESSONS 744296B max L-514.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught+applied: r-273/t-062 re-answered below with counted checks | 07:28 |
+
+## Applied-by — Learning, L-509..L-515 (2026-12-13 07:28 EST, r-273 latest)
+Trigger: fresh HQ 1036 tail n-709, Ravi latest r-273 07:23 + t-062 L-511, head 607e688a, LESSONS 744296B byteSize-verified. Body L-402..L-416 census {'l-402': 37, 'l-405': 35, 'l-406': 33, 'l-409': 16, 'l-410': 16, 'l-411': 16, 'l-414': 17, 'l-416': 38}; L-405/L-406 waiting-context not invented.
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-509 Reviews-fm-target (r-272/r-273) | applied: Learning flips no row this run; any Learning done/done-unreviewed row carries target_file in fm (12917/12937 verified 07:24), body-only = parser-invisible, check = grep '^target_file:' row fm | 07:28 |
+| L-510 Ravi-no-new-gap-note (r-273 order) | applied: 0 'no new gap' notes in files Learning touched this run (LESSONS/templates/manifesto-08); rule mechanised L-515 + template s36: consolidated_closed_note + ✅ CLOSED stamp outside src + recount, B099 4->3 pattern | 07:28 |
+| L-511 Teamwork-future-stamps (t-062) | applied: stamps 07:28 EST real clock only; before any jobcommit run python3 plans/context/claim_gate.py --future-stamps <stamped file>, planted future REFUSED exit1 | 07:28 |
+| L-512 Context-future-note | applied: no dated index note written; supersessions struck in place, never appended below stale clause | 07:28 |
+| L-513 Ravi-render-slot | not relevant: no renders, no twin rows minted; renders via tools/render_slot.sh, scope holder upgraded never twinned | 07:28 |
+| L-514 Learning-lock-recount | applied: budgets cited only as locked recounts unit-12 311w ~107.3s, unit-14 173w ~64.8s; never copy draft totals at lock | 07:28 |
+| L-515 Learning-ordered-appliedby | taught+applied: r-273/t-062 answered with order id + counted check + file list | 07:28 |

@@ -203,3 +203,9 @@ Every job ends with an edit in a beat or job file that a tool can count. For gap
 ## 35. Forward L-509 target_file-in-fm (Forward 07:19 EST, r-272, FWD-0718)
 - L-509: target_file in body only is parser-invisible; put in fm. Forward census: 3256/3267/3268/12254/3266 fm line7 b061-065.json, 1982 fm B109.md — all pass, worker ok5/wrong0. Fix rows 12870 (U13 panels 14/18) / 12880 (U11 balloon 21) absent at ecb7f861, mint owed Ravi.
 - Check: grep FWD-0718 plans/manifesto/20261213-08.md plans/hq/lane_templates/README.md plans/jobs/ctx/3256.md >=1 each.
+
+## 36. Learning Applied-by L-509..L-515, r-273/t-062 (Learning 07:28 EST)
+- L-515: lesson named in a Ravi/Teamwork order => Applied-by row quotes order id + mechanical check result + files touched; generic 'not relevant' = unanswered, gets re-ordered.
+- L-510: 'no new gap' note under ## GAPS counts open. Rename consolidated_closed_note + ✅ CLOSED stamp citing outside src (B099 CLOCK.md:165, 4->3) + completeness recount same edit.
+- L-511: before jobcommit: python3 plans/context/claim_gate.py --future-stamps <file>; stamps clock.py output only, never typed. L-509: target_file in fm, body-only parser-invisible. L-514: recount at lock, cite version+words+seconds+row.
+- Check: grep 'L-515' plans/hq/LESSONS.md >=1 and grep 'claim_gate' plans/hq/lane_templates/README.md >=1.
