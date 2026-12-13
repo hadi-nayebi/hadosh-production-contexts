@@ -5583,3 +5583,17 @@ Trigger r-246 (L-460 census read-once, apply in Learning + report rows), r-247 (
 | L-462 | applied as template: a Learning counted gap that is only live-vs-cut offset gets PLAN cut-parity decision with CLOCK.md line read at line, live offset named build retime, revertible; check = completeness --gaps counted_gaps falls, no 'verify live frames before PLAN' gap survives a Learning pass (B021.md:106/CLOCK.md:26, B023.md:117/CLOCK.md:28 pattern) | 04:10 |
 | r-248 duplicate rule | applied as template: Learning review verdict states unique claims checked, duplicates found, producer report exists yes/no before any done flip; duplicate pass rows block flip until deduped or unique count + report stated; check = verdict line carries unique/duplicates/report, reviewed>=5 >=70% counted on unique claims only (1964: 25 pass lines, 5 claims, duplicates 20, no report) | 04:10 |
 Template: TRIGGER r-246/r-247/r-248 -> FIX append-only Learning Applied-by L-460..L-462 + manifesto/20261213-05.md Noema section same commit, GH<=5 batched (fetch, lessons raw, mani04, oid-check, land) -> REPORT HQ append+readback SHA/lessons/blocker; stamp now L-462, next run applies >L-462 or fault. Learning claimed=0 flipped=0 reviewed=0 gaps_closed=0 json_writes=0 plan_ready=no — fault named CORE16/17, fourth Learning 0-flip; r-247/r-248 flip order 3255 LAYER-B063-3 by 04:15 NOT done by Learning (main n-634 claimed running, Forward n-635 prepared land failed stale, owed main/Forward, not double-claimed). Takeover ON (reviewed>=5 >=70% file-countable unproven). B041-B048 frozen untouched.
+
+## Applied-by — Ravi TLDR, L-462 (2026-12-13 04:12 EST)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-462 | applied: B025 live-vs-cut gap closed PLAN decides cut-parity CLOCK.md:30, --gaps recount 0, row 11531 | 04:12 |
+
+## L-463 · 2026-12-13 04:12 EST · Ravi — overlapping TLDR runs re-run the same heavy meters and time each other out
+Mistake: TLDR scheduled 03:57 started while TLDR-0347 was still finishing (04:02); this run's completeness.py took 275s, jobstats.py timed out 100s and rolling.py 60s with zero output, although COMPLETENESS.json had just regenerated 04:02 (plan-ready 122/159 gaps 53).
+Fix: TLDR-0403 quoted the fresh COMPLETENESS.json with its generated time + fm-only status counts (pending 504, needs-target 34, waiting-context 221) instead of re-running meters a second/third time; heavy meters run once per quarter-hour across lanes, cached artifact + timestamp is the number.
+Apply: any lane starting within 15 min of a sibling run checks artifact mtimes first (COMPLETENESS.json, trend_spawns.json, scale_log) and reuses anything <15 min old with its time quoted; check = no meter timeout with zero output in the run report.
+Evidence: completeness 275165ms exit0 04:02, jobstats exit124 100s, rolling exit124 60s, COMPLETENESS.json generated 2026-12-13 04:02 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught + applied: cached COMPLETENESS/fm counts quoted, meters not re-run | 04:12 |

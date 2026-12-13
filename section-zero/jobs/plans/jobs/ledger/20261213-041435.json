@@ -1,0 +1,92 @@
+[
+ {
+  "job_id": "CONVERGE-0405-1213",
+  "author": "ravi",
+  "files": [
+   "context/B062.md",
+   "context/B063.md",
+   "context/reports/CONVERGE-0405-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/11551.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B062.md": [
+    96164,
+    96997
+   ],
+   "B063.md": [
+    113504,
+    114369
+   ],
+   "CONVERGE-0405-1213.md": [
+    0,
+    584
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "merge n-629 B062 plant answered + n-634/n-635 B063 3255 governing status",
+  "enqueued_at": 1797153052.654019
+ },
+ {
+  "job_id": "TX-B015-ARITH",
+  "author": "ravi",
+  "files": [
+   "context/reports/TX-B015-ARITH.md",
+   "jobs/ctx/8954.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "TX-B015-ARITH.md": [
+    0,
+    1093
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "TX-B015-ARITH done-unreviewed: B015 locked wording + arithmetic sentence, new Ravi take pace 5.253, ASR exact, staging queued 1797153136878 (69 files, spool!=base), validator 9 pre-existing errors 0 new",
+  "enqueued_at": 1797153206.458948
+ },
+ {
+  "job_id": "SYNC-MERGE-0414",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10372.md",
+   "jobs/ctx/11491.md",
+   "jobs/ctx/5951.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0414",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/render/p05.proj.json",
+   "context/units/unit-05/v4work/render/p06.proj.json",
+   "context/units/unit-10/TRANSCRIPT_v9.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TRANSCRIPT_v9.md": [
+    0,
+    3694
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
