@@ -5,6 +5,7 @@ limit is never hit). Nobody else commits to this branch: jobcommit.py only enque
   pusher.py --once        one cycle, then exit
   pusher.py --loop [60]   cycle forever every N seconds (run under the supervisor)
   pusher.py --status      queue depth, budget, last cycle
+  pusher.py --selftest-noema-pull   planted-fixture test of the Noema row pull (no GitHub)
 
 Each cycle:
   1. GET /rate_limit (free). core.remaining < 800 -> pause until reset. Own spend capped at
@@ -48,6 +49,8 @@ STOP = HID + 'STOP'             # touch to pause the pusher (saved stop state)
 HOUR_CAP = 160                  # FIX-2235: one commit per cycle, budget pusher <=150/h
 REGIME_START = 1797047310       # 22:48:30 EST reset: calls before the batch regime do not count against the new cap
 FLOOR = 800
+NOEMA_PULL_FLOOR = 1500         # NOEMA-ROW-SYNC-0108: extra row/beat pull-down only above this
+NOEMA_PULL_MAX_BLOBS = 40       # cache-miss blob GETs per cycle for that pull (never contents GETs)
 MAX_COMMITS = 8                 # FIX-2220: was 40; a 19-commit chain took ~40 s to build while
                                 # the other writer moved the head, then merge failed 3x: 76 calls,
                                 # 0 landed (22:27). 8 builds in ~16 s; failure waste is capped.
@@ -101,6 +104,148 @@ def cache_get(api, sha):
     code, b = api('GET', R + '/git/blobs/' + sha)
     if code != 200: return None
     d = base64.b64decode(b['content']); cache_put(d); return d
+
+
+NOEMA_PULL_RE = re.compile(r'^(jobs/ctx/[^/]+\.md|context/B0(?:4[1-9]|5\d|6\d|7[0-6])\.md)$')
+
+
+def pull_noema_rows(rem, remaining, get_blob, skip=(), root=None, max_blobs=NOEMA_PULL_MAX_BLOBS):
+    """NOEMA-ROW-SYNC-0108: pull teammate (author-noema) flips into local plans/ so
+    noema_sync / NOEMA_NEXT / completeness see them. `rem` is the ONE recursive tree GET
+    read_branch already made this cycle (no extra tree call, never a contents GET);
+    contents come from the blob cache via get_blob (cache hit = 0 calls, miss = 1 blob GET,
+    capped at max_blobs/cycle). The tree carries no author, so scope is the filter:
+    jobs/ctx/*.md + context/B041-B076.md only -- a superset of Noema's flips.
+    Budget guard: refuses outright at core.remaining <= 1500 (0 blob calls).
+    Never overwrites: a skip-set path (queued / branchsync push-or-conflict), a locally
+    claimed/running row (first claim wins), or a newer local file (jobguard newest-wins
+    for rows; beat files pull only when the remote `updated` is strictly newer, or the
+    local file is missing -- both-changed beats stay with branchsync's merge)."""
+    res = dict(refused=0, considered=0, pulled=0, created=0, unchanged=0, kept_claimed=0,
+               kept_newer=0, kept_skip=0, deferred=0, blob_calls=0, pulled_rels=[])
+    if remaining is None or remaining <= NOEMA_PULL_FLOOR:
+        res['refused'] = 1
+        return res
+    import jobguard
+    root = root or L
+    skip = set(skip)
+    for rp in sorted(rem):
+        if not rp.startswith(PRE):
+            continue
+        rel = rp[len(PRE):]
+        if not NOEMA_PULL_RE.match(rel):
+            continue
+        res['considered'] += 1
+        if rel in skip:
+            res['kept_skip'] += 1
+            continue
+        p = os.path.join(root, rel)
+        local = open(p, 'rb').read() if os.path.isfile(p) else None
+        if local is not None and blob_sha(local) == rem[rp]:
+            res['unchanged'] += 1
+            continue
+        lt = local.decode(errors='replace') if local is not None else None
+        if lt is not None and rel.startswith('jobs/ctx/') and fmval(lt, 'status') in ('claimed', 'running', 'RUNNING'):
+            res['kept_claimed'] += 1
+            continue
+        if res['blob_calls'] >= max_blobs:
+            res['deferred'] += 1
+            continue
+        res['blob_calls'] += 1
+        theirs = get_blob(rem[rp])
+        if theirs is None:
+            res['deferred'] += 1
+            continue
+        tt = theirs.decode(errors='replace')
+        if lt is not None:
+            if rel.startswith('jobs/ctx/'):
+                if not jobguard.incoming_wins(lt, tt):
+                    res['kept_newer'] += 1
+                    continue
+            else:
+                tl, ti = jobguard.ts(lt), jobguard.ts(tt)
+                if ti is None or (tl is not None and ti <= tl):
+                    res['kept_newer'] += 1
+                    continue
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        tmp = p + '.noema-pull.tmp'
+        open(tmp, 'wb').write(theirs)
+        os.replace(tmp, p)
+        res['created' if local is None else 'pulled'] += 1
+        res['pulled_rels'].append(rel)
+    return res
+
+
+def selftest_noema_pull():
+    """Planted fixture (no GitHub): a noema-flipped row lands locally, a ravi-claimed row
+    and a newer local row are NOT overwritten, B041-B076 scope holds, budget guard refuses
+    at remaining<=1500 with 0 blob calls. Prints counts; 0 = pass, 1 = fail."""
+    def row(status, owner, updated, body):
+        return (f'---\nid: T\nstatus: {status}\nowner: {owner}\nupdated: "{updated}"\n---\n\n'
+                f'## OBJECTIVE\n{body}\n').encode()
+    local_files = {
+        'jobs/ctx/9001.md': row('pending', 'noema', '2026-12-13 06:00', 'flip me'),
+        'jobs/ctx/9002.md': row('claimed', 'ravi', '2026-12-13 08:00', 'mine, running'),
+        'jobs/ctx/9003.md': row('done-unreviewed', 'ravi', '2026-12-13 09:00', 'newer local'),
+        'jobs/ctx/9004.md': row('done', 'noema', '2026-12-13 07:00', 'already in sync'),
+        'context/B051.md': b'---\nbeat: B051\nupdated: "2026-12-13 06:00"\n---\nold beat\n',
+        'context/B099.md': b'---\nbeat: B099\nupdated: "2026-12-13 06:00"\n---\nout of scope\n',
+    }
+    remote_files = {
+        'jobs/ctx/9001.md': row('done-unreviewed', 'noema', '2026-12-13 07:30', 'flip me'),
+        'jobs/ctx/9002.md': row('done-unreviewed', 'noema', '2026-12-13 08:30', 'theirs must not land'),
+        'jobs/ctx/9003.md': row('pending', 'noema', '2026-12-13 08:00', 'stale remote'),
+        'jobs/ctx/9004.md': local_files['jobs/ctx/9004.md'],
+        'context/B050.md': b'---\nbeat: B050\nupdated: "2026-12-13 07:30"\n---\nnoema beat, missing locally\n',
+        'context/B051.md': b'---\nbeat: B051\nupdated: "2026-12-13 07:30"\n---\nnewer beat\n',
+        'context/B099.md': b'---\nbeat: B099\nupdated: "2026-12-13 07:30"\n---\nout of scope remote\n',
+    }
+    with tempfile.TemporaryDirectory() as root:
+        for rel, data in local_files.items():
+            p = os.path.join(root, rel)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            open(p, 'wb').write(data)
+        rem = {PRE + rel: blob_sha(data) for rel, data in remote_files.items()}
+        blobs = {blob_sha(data): data for data in remote_files.values()}
+        calls = [0]
+
+        def fake_get_blob(sha):
+            calls[0] += 1
+            return blobs.get(sha)
+
+        low = pull_noema_rows(rem, NOEMA_PULL_FLOOR, fake_get_blob, root=root)
+        ok_low = (low['refused'] == 1 and low['pulled'] == 0 and low['created'] == 0
+                  and low['blob_calls'] == 0 and calls[0] == 0
+                  and open(os.path.join(root, 'jobs/ctx/9001.md'), 'rb').read() == local_files['jobs/ctx/9001.md'])
+        print(f"budget remaining={NOEMA_PULL_FLOOR}: refused={low['refused']} pulled={low['pulled']} "
+              f"created={low['created']} blob_calls={low['blob_calls']} file_unchanged={int(ok_low)}")
+        r = pull_noema_rows(rem, NOEMA_PULL_FLOOR + 1, fake_get_blob, root=root)
+        after = {rel: open(os.path.join(root, rel), 'rb').read() for rel in remote_files}
+        checks = {
+            'considered=6': r['considered'] == 6,
+            'pulled=2': r['pulled'] == 2,
+            'created=1': r['created'] == 1,
+            'kept_claimed=1': r['kept_claimed'] == 1,
+            'kept_newer=1': r['kept_newer'] == 1,
+            'unchanged=1': r['unchanged'] == 1,
+            'blob_calls=4': r['blob_calls'] == 4 and calls[0] == 4,
+            '9001 flipped locally': after['jobs/ctx/9001.md'] == remote_files['jobs/ctx/9001.md'],
+            '9002 claimed kept': after['jobs/ctx/9002.md'] == local_files['jobs/ctx/9002.md'],
+            '9003 newer kept': after['jobs/ctx/9003.md'] == local_files['jobs/ctx/9003.md'],
+            'B050 created': after['context/B050.md'] == remote_files['context/B050.md'],
+            'B051 pulled': after['context/B051.md'] == remote_files['context/B051.md'],
+            'B099 out of scope kept': after['context/B099.md'] == local_files['context/B099.md'],
+        }
+        print(f"budget remaining={NOEMA_PULL_FLOOR + 1}: " +
+              ' '.join(f'{k}={r[k]}' for k in ('considered', 'pulled', 'created', 'unchanged',
+                                               'kept_claimed', 'kept_newer', 'kept_skip',
+                                               'deferred', 'blob_calls')) +
+              f" pulled_rels={','.join(r['pulled_rels'])}")
+        for name, ok in checks.items():
+            print(f"  {'ok' if ok else 'FAIL'} {name}")
+        passed = ok_low and all(checks.values())
+        print(f"NOEMA-PULL-SELFTEST {'PASS' if passed else 'FAIL'} checks={sum(checks.values()) + int(ok_low)}/{len(checks) + 1}")
+        return 0 if passed else 1
 
 
 def counts(old, new):
@@ -410,6 +555,19 @@ def cycle(dry=False):
                                                              'author': 'ravi', 'entries': []}, extra))
             notes.append(f"sync snap {nsnap} pulled {sy['pulled']} created {sy['created']} merged {sy['merged']} "
                          f"localwins {sy['local_wins']} conflicts {sy['conflicts']} skipped {len(sy['skip'])} blobGET {gets[0]}")
+            # NOEMA-ROW-SYNC-0108: branchsync's blob fallback caps at 20 GETs/cycle, so a burst of
+            # Noema flips can stay invisible locally for cycles. When budget is healthy
+            # (core.remaining > 1500, guard inside pull_noema_rows) pull the remaining
+            # jobs/ctx/*.md + context/B041-B076.md flips from the SAME tree map + blob cache.
+            # Skip = queued + branchsync push/conflict paths, so merges are never overwritten.
+            npull = pull_noema_rows(rem, remaining, lambda s: cache_get(api, s),
+                                    skip=queued_rels | sy['push'] | sy['skip'])
+            if npull['refused']:
+                notes.append(f"noema-pull refused remaining {remaining} <= {NOEMA_PULL_FLOOR}")
+            elif npull['pulled'] or npull['created'] or npull['deferred']:
+                notes.append(f"noema-pull pulled {npull['pulled']} created {npull['created']} "
+                             f"kept_claimed {npull['kept_claimed']} kept_newer {npull['kept_newer']} "
+                             f"deferred {npull['deferred']} blob_calls {npull['blob_calls']}")
             # STAGE-INBOX (2026-12-12 15:25): teammates' JSON lands via plans/stage_inbox/ (pulled down just
             # above). Detached + flock'd so the validator (~1 min) never delays this cycle; 0 GitHub calls.
             try:
@@ -524,6 +682,7 @@ def main(a):
             wait = max(5, every - (time.time() - t0))
             if pu and pu > time.time(): wait = max(wait, min(pu - time.time() + 5, 900))
             time.sleep(wait)
+    if '--selftest-noema-pull' in a: return selftest_noema_pull()
     if '--dry-run' in a: print(cycle(dry=True)); return 0
     print(cycle()); return 0
 

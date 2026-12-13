@@ -1,7 +1,7 @@
 # Unit 13 — Prediction — TRANSCRIPT LOCKED (v5 + B104.5 edit), locked by Hadi 2026-12-13 06:27 EST
 Hadi 06:27: "Okay, this is a very good version for unit 13 and one decision make and you can lock it — is it good to say 12,000 years of human history and 12,000 dimensions have rooms for all of it". Ravi's decision: writing is about 5,000 years old (Sumer, ~3200 BCE); 12,000 years is the farming era, before any text a model could read, so the 12,000/12,000 match would be false. B104.5 = "Five thousand years of writing. Twelve thousand dimensions leave room for all of it."
 
-## BEAT IDS RECONCILED at lock (UNIT13-LOCK row 12550, 2026-12-13 11:33 EST)
+## BEAT IDS RECONCILED at lock (UNIT13-LOCK row 12550, 2026-12-13 06:33 EST)
 Narration unchanged (asserted by units/unit-13/lock_u13.py). v5 draft letters B103.0a/B103.0b broke BEAT_IDS.md (letters = versions), so the inserts after original B103 are renumbered as point numbers in order: B103.0a→B103.1, B103.0b→B103.2, B103.1→B103.3, B103.2→B103.4, B103.3→B103.5, B103.4→B103.6, B103.5→B103.7, B103.6→B103.8, B103.7→B103.9. Draft files v2–v5 keep their old ids (history only). B103/B104 are original ids (cut in the 2026-12-11 arc lock, no beat files) reused as anchors, like Unit 11 reused B095–B098. No collision with Unit 14 drafts (B106–B107.2) or B105.
 
 (v5 header follows)

@@ -1,0 +1,28 @@
+[
+ {
+  "job_id": "LAYER-B071-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute: B071 computer void b071-void node[457.151149,463.130192] seamless from b068-void, same grade/asset, B071 visual.layers[0]=b071-void [inbox, author noema]",
+  "files": [
+   "system/scenes/section-zero/b066-071.json"
+  ],
+  "lines_added": null,
+  "author": "noema",
+  "branch": "muse/sz-next",
+  "commit": "34453cab20934af24412c11120b4c218ff27ebc8"
+ },
+ {
+  "job_id": "RENDER-QUEUE-TIMEOUT-R",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "FIX/done-unreviewed: review.py client queue-timeout + server busy/queue_depth reply, threaded accept",
+  "files": [
+   "system/capture/review.py"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "34453cab20934af24412c11120b4c218ff27ebc8"
+ }
+]

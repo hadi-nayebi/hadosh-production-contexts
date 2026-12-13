@@ -36,21 +36,31 @@ if _beat_ids.exists():
     _alias = dict(re.findall(r"^\|\s*(B\d{3}[a-z])\s*\|\s*(B\d{3}\.\d+)\s*\|",
                              _beat_ids.read_text(), re.M))
 _beat_defects = []
-# Future-stamp gate (CTXREV-0713): UNITS.md:15 carried "2026-12-13 11:33"
-# at 07:13 with stale Unit12/14-not-locked text beside all-14-locked 07:04;
-# a future-dated note reads as newest truth. Any timestamp > now+5min in
-# UNITS.md (the unit index every lane quotes) is a defect until corrected.
+# Future-stamp gate (CTXREV-0713, widened CTXREV-0813): UNITS.md:15 carried
+# "2026-12-13 11:33" at 07:13; the same UTC-as-EST stamp sat in 35 places
+# (17 Unit-13 beat files, BEAT_IDS.md, TRANSCRIPT_LOCKED.md) unseen because
+# the gate only read UNITS.md. Scan UNITS.md + BEAT_IDS.md + beat files +
+# locked transcripts; report first 3 hits + total count.
 try:
     import datetime as _dt
     _now = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=-5))).replace(tzinfo=None)
-    _units_md = _ctx / "UNITS.md"
-    if _units_md.exists():
-        for _ln, _line in enumerate(_units_md.read_text().splitlines(), 1):
+    _hits = []
+    _scan = [_ctx / "UNITS.md", _ctx / "BEAT_IDS.md"]
+    _scan += sorted(_ctx.glob("B[0-9]*.md"))
+    _scan += sorted(_ctx.glob("units/*/TRANSCRIPT_LOCKED.md"))
+    for _p in _scan:
+        if not _p.exists():
+            continue
+        for _ln, _line in enumerate(_p.read_text(errors="ignore").splitlines(), 1):
             for _ts in re.findall(r"2026-\d{2}-\d{2} \d{2}:\d{2}", _line):
                 if _dt.datetime.strptime(_ts, "%Y-%m-%d %H:%M") > _now + _dt.timedelta(minutes=5):
-                    _beat_defects.append(f"UNITS.md:{_ln} future stamp {_ts} (now {_now:%Y-%m-%d %H:%M} EST); correct or strike the stale note")
+                    _hits.append(f"{_p.relative_to(_ctx)}:{_ln} future stamp {_ts}")
+    for _h in _hits[:3]:
+        _beat_defects.append(f"{_h} (now {_now:%Y-%m-%d %H:%M} EST); correct or strike the stale note")
+    if len(_hits) > 3:
+        _beat_defects.append(f"future stamps total {len(_hits)} (first 3 above); sweep every hit, not only the named file")
 except Exception as _e:
-    _beat_defects.append(f"future-stamp gate unparseable ({type(_e).__name__}); UNITS.md stamps unmeasured")
+    _beat_defects.append(f"future-stamp gate unparseable ({type(_e).__name__}); stamps unmeasured")
 # Exact container only (CTXREV-0113): globbing unit-*.json also read stale
 # *.prev-*-map.json containers (unit-06/unit-07.prev-18unit-map.json), so a
 # retired boundary could invent or hide beat defects. The live container is

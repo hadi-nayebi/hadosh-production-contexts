@@ -1,0 +1,147 @@
+[
+ {
+  "job_id": "TLDR-0811",
+  "author": "ravi",
+  "files": [
+   "context/B002.md",
+   "context/B003.md",
+   "context/B004.md",
+   "context/B005.md",
+   "context/B006.md",
+   "context/B007.md",
+   "context/B008.md",
+   "context/reports/TLDR-0811.md",
+   "jobs/ctx/13623.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "B002.md": [
+    42874,
+    42925
+   ],
+   "B003.md": [
+    42361,
+    42412
+   ],
+   "B004.md": [
+    27869,
+    27920
+   ],
+   "B005.md": [
+    32937,
+    32988
+   ],
+   "B006.md": [
+    31613,
+    31664
+   ],
+   "B007.md": [
+    36402,
+    36453
+   ],
+   "B008.md": [
+    35429,
+    35480
+   ],
+   "TLDR-0811.md": [
+    0,
+    804
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B002-B008 gaps re-anchored to 13302, L-529, dispatcher respawned",
+  "enqueued_at": 1797168014.2481258
+ },
+ {
+  "job_id": "NOEMA-ROW-SYNC-0108",
+  "author": "ravi",
+  "files": [
+   "context/pusher.py",
+   "context/reports/NOEMA-ROW-SYNC-0108.md",
+   "jobs/ctx/5833.md"
+  ],
+  "lines_added": 191,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "NOEMA-ROW-SYNC-0108.md": [
+    0,
+    1890
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: pull_noema_rows in pusher.py (one tree GET + blob cache, jobs/ctx + B041-B076, remaining>1500 guard, claimed/newer never overwritten); selftest PASS 14/14 exit 0",
+  "enqueued_at": 1797168187.3282535
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-082333.json"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 34453ca ledger (2 jobs)",
+  "enqueued_at": 1797168213.2133563
+ },
+ {
+  "job_id": "SYNC-MERGE-0824",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6023.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0824",
+  "author": "ravi",
+  "files": [
+   "context/BEAT_IDS.md",
+   "context/consolidation_check.py",
+   "context/units/unit-07/render_v2/log_r18.txt",
+   "context/units/unit-07/render_v2/log_r19.txt",
+   "context/units/unit-07/render_v2/r19.json",
+   "context/units/unit-07/render_v2/r20.json",
+   "context/units/unit-07/render_v2/rt18.json",
+   "context/units/unit-07/render_v2/rt19.json",
+   "context/units/unit-13/TRANSCRIPT_LOCKED.md",
+   "context/units/unit-13/fresh_check_v1.md",
+   "knowledge/UPTAKE.md",
+   "stage_inbox/_landed/LAYER-B071-1.json"
+  ],
+  "lines_added": 206,
+  "lines_removed": 163,
+  "beat_bytes": {
+   "BEAT_IDS.md": [
+    2606,
+    2606
+   ],
+   "TRANSCRIPT_LOCKED.md": [
+    6068,
+    6068
+   ],
+   "fresh_check_v1.md": [
+    5369,
+    10202
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]
