@@ -7,3 +7,6 @@ gaps_closed=0 json_writes=0 plan_ready=no. NOT done-unreviewed.
 
 ## main0925 2026-12-13 09:28 EST caption-CPS column
 17/17 classified ok4/watch3/mismatch-unmeasured10 (cells in unit-03 REF.md with chars/window/cite each); missing_cells 85->68/102; remaining PDF/JSON/audio/arrow 68. Workers W1 B021-026, W2 B027-032, W3 B033-B036. Forced locked-vs-cut values labelled mismatch-unmeasured, never measured. gaps_closed=0 json_writes=0 plan_ready=no.
+
+## main1145 2026-12-13 11:47 EST residue done (r-301 dl12:00)
+W1 recount 1,6,...,116 ok24/wrong0 totals exact. W2 caption x17 missing17/17 narration exact11 curly4 old1 absent1. W3 B036 arrow=2 filled REF 18->17, 3302 proof ravi dl12:00 ok. Status done-unreviewed, different-worker review owed. gaps_closed=0 json_writes=0 plan_ready=no.

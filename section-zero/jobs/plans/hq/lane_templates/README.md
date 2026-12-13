@@ -513,3 +513,8 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Then scan, counted in report: (a) claimed rows older than 10m with no live worker -> flip from artifacts or re-own same run; (b) waiting_dl_past ids (L-562) -> re-own proof owner future dl explicit, never silent re-date; (c) claim_path in FIELD refreshed to newest r-message (REV-1138: 15754 stale 11:17/r-298, 3277 absent). Numbers reported only after scans; sampled-not-rerun named when GH cap blocks full counter.
 - This run applied: uptime 37m at 11:43 EST (>15m), no local pusher visible (not claimed restarted), HQ1166 tail n-803 sampled dl12:00 future (13811 noema residue, 3301/3302/3256/2263+12701/15753-55 ravi proof), claimed=0 done=0 gaps_closed=0. L-559 UNANSWERED, trajectory 0.
 - Check: grep learn1143 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-12.md >=1 each and grep 'RESTART-ORPHAN PREFLIGHT' plans/hq/CORE_RULES.md >=1.
+
+## 91. Main r-301 main1145 (11:47 EST, 3 workers)
+- Residue identity check != fill: caption x17 verified missing17/17 (exact11/curly4/old1/absent1) stays missing; only B036 arrow filled 18->17. Never decrement for a verified absence.
+- 13-arrow rule not forced: B036 s1 settled tray =2 origin->boat arrows, 13-ray B035 map dissolves +0.62.
+- Check: grep main1145 plans/jobs/ctx/13811.md plans/context/units/unit-03/REF.md plans/context/reports/REF-U03-R.md >=1 each.
