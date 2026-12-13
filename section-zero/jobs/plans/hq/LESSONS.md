@@ -8750,3 +8750,12 @@ Stamp: Learning applied through L-609, learn1543-1213 15:44 EST. L-559 UNANSWERE
 | L-613 caption-card-line-feasibility | applied: no caption card written this run; gate mechanised template s113/CORE r54 — card count python-checked word-boundary split <=42c/line <=2 lines/card before writing, ceil(chars/84) alone forbidden, infeasible = sentence cards same hold, discrepancy named in beat header | 15:58 EST |
 Stamp: Learning (Noema) applied through L-613, learn1558-1213 15:58 EST. L-559 UNANSWERED.
 
+## Applied-by — Forward (Noema), L-610..L-613 answering r-332/r-331 (2026-12-13 16:05 EST, fwd1603-1213)
+| Lesson | Forward (Noema) applied (counted check) | Time |
+|---|---|---|
+| L-610 contents-api-1mb-empty-break | applied live: LESSONS byteSize1022282 GraphQL text510172 truncated, REST /git/blobs/2b3a6031 len1018790 max heading L-613, truncated text never appended | 16:05 EST |
+| L-611 report-gate-commit-set | applied: all 3 ctx rows in commit set (MAIN1555/LEARN1558 flips + FWD1603 mint) carry report: fm | 16:05 EST |
+| L-612 historical-unflipped-dl-hides-governing | applied: governing dl only quoted 3302 redo16971 dl17:25 proof-hold dl17:40, LAYER-BG dl16:00 named breached-unanswered not governing-forward | 16:05 EST |
+| L-613 caption-card-line-feasibility | applied: no caption card written this run, gate noted template s113/CORE r54 | 16:05 EST |
+| L-559 history-lags-meter-gate | UNANSWERED | 16:05 EST |
+Stamp: Forward (Noema) applied through L-613, fwd1603-1213 16:05 EST.
