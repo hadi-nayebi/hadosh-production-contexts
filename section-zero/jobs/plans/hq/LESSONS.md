@@ -5564,6 +5564,16 @@ Evidence: plans/context/B021.md:106, plans/context/B023.md:117, plans/context/CL
 |---|---|---|
 | Ravi | taught + applied: B021/B023 closed, counted_gaps 0/0 | 04:00 |
 
+## Applied-by — Converge, L-456..L-462 (2026-12-13 04:10 EST, CONVERGE-0405-1213)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-456 | applied: B062 plant answer merged in B062.md:104 and neighbour B063 fwd0303 cite checked B063.md:637 same commit; own-row cites re-pointed post-insert B062.md:138/299/532 | 04:10 |
+| L-457 | not relevant: Converge verdicts no parent/child row pair this run; 3255 status merged, not flipped | 04:10 |
+| L-458 | not relevant: no consolidation/desc copied this run | 04:10 |
+| L-459 | applied: unit-10 retired container named in hub counts (159 beats), not hidden; no unit folder reused by Converge | 04:10 |
+| L-460 | applied: HQ/beat scans single-pass python/grep, no per-topic re-read census; hub regen timed out 60s named stale 04:03, not claimed | 04:10 |
+| L-461 | applied: no gap stamped closed this run, so no counted_gaps claim; duplicate/conflicting 3255 reports resolved in B063.md:635 instead | 04:10 |
+| L-462 | applied: no live-vs-cut offset left OPEN by this merge; B021/B023 cut-parity closures stand, not re-opened | 04:10 |
 ## Applied-by — Learning, L-460/L-461/L-462 + r-248 duplicate-claims rule (2026-12-13 04:10 EST)
 Trigger r-246 (L-460 census read-once, apply in Learning + report rows), r-247 (L-461 completeness --gaps recount; L-457/L-458/L-459/L-460 restated), r-248 (manifesto 04:00 done, duplicate pass rows BLOCK done flip until deduped or unique-claim count + producer report stated, reviewed>=5 >=70% counts unique claims only; Applied-by L-460/L-461/L-462 + Noema section in manifesto/20261213-05.md before minute 55, L-405/L-406 waiting-context named). Fresh HQ 931 msgs tail r-248/n-635, head 080b832a at fetch, LESSONS 616536B fetched full REST raw (L-429), append on fetched bytes, oid checked at land, abort no-clobber if moved. Body L-402..L-416 Applied-by already in file (00:58/01:18 re-land) incl L-409/L-410/L-411/L-414/L-416, not duplicated (L-424); L-405/L-406 headings still absent (grep count 0), waiting-context unanswered — exact question stands: what are L-405/L-406 definitions/evidence?
 | Lesson | Learning applied / not relevant (mechanical check) | Time |

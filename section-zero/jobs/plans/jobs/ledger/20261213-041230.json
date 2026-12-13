@@ -1,0 +1,95 @@
+[
+ {
+  "job_id": "UPDF-MATCH-U09",
+  "author": "ravi",
+  "files": [
+   "context/B083.1.md",
+   "context/B084.md",
+   "context/B085.1.md",
+   "context/B085.md",
+   "context/B086.1.md",
+   "context/B086.2.md",
+   "context/B086.4.md",
+   "context/B086.5.md",
+   "context/B086.6.md",
+   "jobs/ctx/11236.md",
+   "jobs/ctx/11246.md",
+   "jobs/ctx/11541.md"
+  ],
+  "lines_added": 175,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B083.1.md": [
+    0,
+    1009
+   ],
+   "B084.md": [
+    115855,
+    116388
+   ],
+   "B085.1.md": [
+    0,
+    931
+   ],
+   "B085.md": [
+    123984,
+    124475
+   ],
+   "B086.1.md": [
+    72181,
+    72651
+   ],
+   "B086.2.md": [
+    87667,
+    88296
+   ],
+   "B086.4.md": [
+    77062,
+    77666
+   ],
+   "B086.5.md": [
+    86959,
+    87505
+   ],
+   "B086.6.md": [
+    0,
+    1046
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit 9 lock paperwork + PDF v1 (15 NEW VISUAL panels, fresh 15/15 CONFIRMED, gate PASS, honest 78) + visual_gate re-check parse fix",
+  "enqueued_at": 1797152981.255582
+ },
+ {
+  "job_id": "SYNC-MERGE-0412",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0412",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/overlay_u05_v4.py",
+   "context/units/unit-05/v4work/render/p03.proj.json",
+   "context/units/unit-05/v4work/render/p04.proj.json"
+  ],
+  "lines_added": 53,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
