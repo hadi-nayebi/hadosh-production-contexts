@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "SYNC-MERGE-0907",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12254.md",
+   "jobs/ctx/13098.md",
+   "jobs/ctx/3267.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0907",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/render/p20.proj.json",
+   "context/units/unit-07/fresh_check_v2c.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "fresh_check_v2c.md": [
+    0,
+    6891
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
