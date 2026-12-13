@@ -413,3 +413,8 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Run claim_gate --stale-claim <rows> before next claim, report PASS/REFUSED with ages; PASS via waiting_for dl-future is pattern-only, still execute or flip by dl (1975 flipped done-unreviewed, 3256 no-bake cause named).
 - Same-fragment stage_inbox collision: never bake row B on base_blob while row A inbox unlanded on same fragment; name base_blob + owner + dl, flip with cause at dl.
 - Check: grep FWD-0933 plans/jobs/ctx/1975.md plans/jobs/ctx/3256.md plans/hq/lane_templates/README.md >=1 each.
+
+## 73. Reviews r-288 REV-0938 (Reviews 09:39 EST, 3 workers)
+- r-288 quoted: L-543 target-gate-commit-set (L-541 decision-debt-owner-clock, L-542 stale-claim-ghost); audit66 dl10:00 execute/flip 1975+3256, claim_gate stale-claim PASS reported FWD-0933.
+- Verdicts 19-key+reason point beats: 3256 LAYER-B063-4 B063 ok5/wrong0 HOLD effective no (no-bake, base9bd4a07a+onsets); 13811 REF-U03-R B021 ok4/wrong1 FAIL-as-found (REV-0908 PASS no block, fixed); 12254 PASS done yes + 14893 ok4/wrong1 FAIL-as-found (waiting_for+stale449.027295 fixed to 500.176085).
+- Check: grep REV-0938 plans/jobs/ctx/3256.md plans/jobs/ctx/13811.md plans/jobs/ctx/14893.md >=1 each.
