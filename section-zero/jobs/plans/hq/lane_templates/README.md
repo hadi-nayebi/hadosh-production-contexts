@@ -209,3 +209,9 @@ Every job ends with an edit in a beat or job file that a tool can count. For gap
 - L-510: 'no new gap' note under ## GAPS counts open. Rename consolidated_closed_note + ✅ CLOSED stamp citing outside src (B099 CLOCK.md:165, 4->3) + completeness recount same edit.
 - L-511: before jobcommit: python3 plans/context/claim_gate.py --future-stamps <file>; stamps clock.py output only, never typed. L-509: target_file in fm, body-only parser-invisible. L-514: recount at lock, cite version+words+seconds+row.
 - Check: grep 'L-515' plans/hq/LESSONS.md >=1 and grep 'claim_gate' plans/hq/lane_templates/README.md >=1.
+
+## 37. Main r-273 + L-509/L-510 Applied-by (main 2026-12-13 07:28 EST, main0725)
+- r-273(1): row 1975 flip REFUSED after Reviews REV-0723 FAIL ok3/wrong2 landed at af87ecd3 (W1 PASS ok5 contradicted, FAIL governs); review block moved into fm; owed beat_fm regen + re-review. Row 6597 pending->duplicate retire no credit W9. NOEMA_NEXT census W11 done3 claimed2 pending4 stale5/9 0/9 claimable, regenerate owed.
+- L-509: W3 census 8/8 fm target_file 0 body-only. L-510: W2 B099:334 stamped CLOSED TLDR-0714 src CLOCK.md:165 recount 4->3 gaps_open:3, no credit main0725, CLOCK stale-end caveat B099:197.
+- t-062: B101.1 weakest Unit-12 visual + split-variable change plans/context/B101.1.md PROPOSED main0725, lock discrepancy flagged.
+- Check: grep main0725 plans/jobs/ctx/1975.md plans/context/B101.1.md plans/hq/lane_templates/README.md >=1 each; grep '^status:' plans/jobs/ctx/6597.md = duplicate.
