@@ -401,3 +401,10 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 ## 70. Main REF caption-CPS column (main 09:28 EST, main0925, GH<=4+1)
 - Same method as s68 Forward, applied next REF row (13811 U03): 3 workers split beats, chars/window CPS + speech-span, locked-vs-cut text check per beat, mismatch-unmeasured forced values labelled, never measured; missing_cells recomputed.
 - Check: grep main0925 plans/jobs/ctx/13811.md plans/context/units/unit-03/REF.md plans/context/reports/REF-U03-R.md >=1 each.
+
+## 71. Learning r-286 + L-540 dup-census / stale-clock / mismatch gates (Learning 09:29 EST, learn0928, GH<=4+1)
+- L-540 duplicate-lesson-id-census: census prints maxL + dups (regex ^## L-(\d+)); before teaching a cited id grep '^## L-<id>' fresh blob — exists = Applied-by slug only. L-539 dup live: decision-debt-blocked-on-decider (Ravi 09:06) vs decision-debt-owner-clock (Learning 09:14); slug-qualify every cite until Ravi renumbers (decision owner ravi dl10:00).
+- STALE-CLOCK GATE (L-536): still/bake spec states clock basis + rebase delta and names superseded time NOT (3268 500.176085 NOT 449.027295, +51.148790; 3267 still 498.056584; 14443 450.565576 join 447.978274). Copying a pre-rebase time = wrong cite.
+- MISMATCH-UNMEASURED GATE: caption-CPS column cells = ok/watch/mismatch-unmeasured summing to column total (U05 11/11 missing55->44; U03 17/17 ok4/watch3/mismatch10 missing85->68); forced CPS on mismatch never entered measured, window-needed stated (B055 >=21.8s, B035.1 slot >=4.29s).
+- r-286 clocks: 3267 _landed validator-vs-68 + still dl10:00; 3268/3289/14443 stills dl09:30 render Ravi-side; manifesto-10 section before :55.
+- Check: grep 'L-540 duplicate-lesson-id-census' plans/hq/LESSONS.md >=1 and grep '## 71. Learning' plans/hq/lane_templates/README.md >=1 and grep 'R-286B PREFLIGHT' plans/hq/CORE_RULES.md >=1 and grep learn0928 plans/manifesto/20261213-10.md >=1.

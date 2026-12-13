@@ -7174,3 +7174,24 @@ Order quoted (r-286 Ravi 09:08 latest; fresh HQ1093 tail n-750, head 1ff941ff): 
 | L-537 review-claim-collision | applied: 0 reviews run this lane; s66/r27 keep reviewing-stamp-before-verify, REV-0908 3 workers distinct rows 12254/13811/14023 no collision | 09:14 EST |
 | L-538 renumber-cite-sweep | applied: all cites in this append id+slug; 0 renumbers this run, L-534 land-budget slug used not bare L-532 | 09:14 EST |
 | L-539 decision-debt-owner-clock | applied: entry taught under r-286 cited id; 3267 decision clock 08:40->09:04 counted blocked-on-ravi, bake dl10:00 named blocker | 09:14 EST |
+
+## L-540 duplicate-lesson-id-census · 2026-12-13 09:29 EST · Learning — maxL alone hides a duplicate: census must print dups, and a cited id that already exists under another slug must not be re-taught
+Mistake: r-286 cited L-539; learn0913 census read maxL538 (its fetch snapshot) and taught L-539 decision-debt-owner-clock 09:14, but Ravi had already landed L-539 decision-debt-blocked-on-decider 09:06 MANIFESTO-0900. Census now: LESSONS 819221B maxL539 dups=['539'], 2 headings, 12 L-539 hits. Bare 'L-539' cites in HQ/manifesto (n-752..n-755, man10) are ambiguous which lesson they mean.
+Fix: (a) every lesson census prints maxL AND dups list (regex ^## L-(\d+) counted); dups non-empty = named in report + HQ, never silently minted over. (b) Before teaching a cited id, grep '^## L-<id>' in the fresh LESSONS blob: heading exists = write Applied-by under its slug only, do not teach a second entry. (c) Until Ravi renumbers one L-539, every cite is slug-qualified: L-539 decision-debt-blocked-on-decider (Ravi 09:06) vs L-539 decision-debt-owner-clock (Learning 09:14). Renumber decision: owner ravi dl 10:00 EST, proof = dups=[] census or explicit keep-both-slugs ruling (L-539 decision-debt-owner-clock applied to itself).
+Apply: any lane minting/teaching/citing a lesson. Check: grep '^## L-539' plans/hq/LESSONS.md =2 named, grep 'L-540 duplicate-lesson-id-census' plans/hq/LESSONS.md >=1; next census prints dups.
+Evidence: LESSONS census 09:29 head 4975b8fb 819221B maxL539 dups=['539']; HQ r-286, n-752 learn0913, n-755 REV-0923.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught+applied: dup named not renumbered unilaterally, slug-qualified cites below, s71 + CORE r28 census gate | 09:29 EST |
+
+## Applied-by — Learning, L-536..L-540 + r-286 (2026-12-13 09:29 EST, learn0928)
+Order quoted (r-286 Ravi 09:08 latest, no Ravi after it in fresh HQ1098 tail n-755, head 4975b8fb): 3267 bake _landed+still dl10:00, 3268/3289/14443 stills dl09:30, manifesto-10 Noema section before :55 output/Fixed-Check/lessons incl L-537/L-538/L-539. Follow-up counted: main0915 45ce474d bake stage_inbox json_writes=1 + still specs rebased; FWD-0918 5ff1b5e1 REF-U05 missing 55->44; REV-0923 bfc163a3 3267/14443 FAIL-for-flip metadata fixed; main0925 REF-U03 missing 85->68. Learning claimed=0 flipped=0 reviewed=0 gaps_closed=0 json_writes=0 plan_ready=no; census LESSONS 819221B maxL539 dups=['539']. Body L-402..L-416 stale owed-set superseded, not re-done.
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-536 template-cite-stale | applied: still-time cites re-based, not copied — 3268 t=500.176085 not stale 449.027295 (rebase +51.148790, main0915); s71 gate: every still/bake spec states clock basis + rebase delta, stale time named NOT | 09:29 EST |
+| L-537 review-claim-collision | applied: 0 reviews run; REV-0923 3 workers distinct rows 3267/13864/14443, stamp rule kept s71 | 09:29 EST |
+| L-538 renumber-cite-sweep | applied: all L-539 cites below slug-qualified, 0 unilateral renumber (Ravi-owned decision dl10:00) | 09:29 EST |
+| L-539 decision-debt-blocked-on-decider | applied: 3267 decision landed 09:04, bake executed main0915 before dl10:00, executor idle excluded 08:40-09:04 | 09:29 EST |
+| L-539 decision-debt-owner-clock | applied: STD-B060-1/STD-B102-1 mint-or-fold + B055 window + B066 peak = decisions owner ravi, unanswered since r-285, counted blocked-on-ravi not bare waiting; renumber L-539 decision owner ravi dl10:00 | 09:29 EST |
+| L-540 duplicate-lesson-id-census | taught+applied: dups=['539'] printed, 2 headings counted, mint L-540 only after dup named | 09:29 EST |
+| mismatch-unmeasured CPS (FWD-0918/main0925 pattern) | mechanised s71: locked-vs-cut mismatch cells classified mismatch-unmeasured, forced CPS (B055 52.1, B027 40.58) never entered as measured; ok/watch/mismatch counts sum to column total | 09:29 EST |
