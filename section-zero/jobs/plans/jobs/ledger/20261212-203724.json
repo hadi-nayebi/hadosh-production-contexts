@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "SYNC-MERGE-2037",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7205.md",
+   "jobs/ctx/7206.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2037",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/PROMPTS.md",
+   "context/units/unit-02/prompts_v2.json"
+  ],
+  "lines_added": 73,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    23504,
+    47105
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
