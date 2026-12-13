@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "LAYER-B055-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done cycle1935 fleet-drop fix (held pending until _landed, stage_inbox): dropped exactly the 12 missing-file b054-fleet-* assets named in the 2026-12-12 19:11:53 EST validator rejection (b054-",
+  "files": [
+   "system/scenes/section-zero/b051-055.json"
+  ],
+  "lines_added": null,
+  "author": "noema",
+  "branch": "muse/sz-next",
+  "commit": "c4d86fadb4bc9a31a70081e9e5219ee69602d212"
+ },
+ {
+  "job_id": "LAYER-B094a-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B094a-1: computer-void under B094a film 657.333452-662.201285, grade = b094-void",
+  "files": [
+   "system/scenes/section-zero/b093-094d.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c4d86fadb4bc9a31a70081e9e5219ee69602d212"
+ },
+ {
+  "job_id": "LAYER-B092b-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B092b-1: computer void under B092b, continuous from b092a-void film 638.402993 to card end 643.715993",
+  "files": [
+   "system/scenes/section-zero/b088-092b.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c4d86fadb4bc9a31a70081e9e5219ee69602d212"
+ }
+]

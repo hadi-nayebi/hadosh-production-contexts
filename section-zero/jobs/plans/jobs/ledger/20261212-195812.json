@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-195513.json"
+  ],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch c4d86fa ledger (3 jobs)",
+  "enqueued_at": 1797123313.9491322
+ },
+ {
+  "job_id": "LAYER-B092b-1",
+  "author": "ravi",
+  "files": [
+   "context/B092b.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "B092b.md": [
+    141803,
+    142331
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B092b-1: computer void under B092b film 638.402993-643.715993, queued 1797123240974",
+  "enqueued_at": 1797123319.4388072
+ },
+ {
+  "job_id": "FIX-1957",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/9210.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "scale.py real quota",
+  "enqueued_at": 1797123411.7753
+ },
+ {
+  "job_id": "SWEEP-1958",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
