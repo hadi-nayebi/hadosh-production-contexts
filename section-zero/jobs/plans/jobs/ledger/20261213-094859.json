@@ -1,0 +1,62 @@
+[
+ {
+  "job_id": "STD-B079-5-1",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "learning 0913 uptake lessons hq",
+  "enqueued_at": 1797173126.6929352
+ },
+ {
+  "job_id": "SYNC-MERGE-0948",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11742.md",
+   "jobs/ctx/11772.md",
+   "jobs/ctx/13118.md",
+   "jobs/ctx/14805.md",
+   "jobs/ctx/14852.md",
+   "jobs/ctx/6064.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0948",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-10/PROMPTS.md",
+   "context/units/unit-10/v2work/scene_u10_v2.py",
+   "context/units/unit-10/v2work/shots_u10_v2.json",
+   "context/units/unit-10/v2work/shots_u10_v2.py",
+   "context/units/unit-12/v2work/render/p03.proj.json",
+   "context/units/unit-14/v2work/panels_u14_v2.py"
+  ],
+  "lines_added": 1076,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    1279,
+    3376
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

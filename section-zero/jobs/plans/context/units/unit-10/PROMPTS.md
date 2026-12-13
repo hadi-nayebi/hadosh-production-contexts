@@ -11,3 +11,12 @@ v1 uses **no image-generation calls**. Hadi's 2026-12-13 03:47 rules (real high-
 - lettering: balloons and name tags placed by code (units/unit-01/lettering.py), never drawn by a generator
 
 If a later version adds generated images (e.g. comic restyle), each prompt is logged here before the call.
+
+## v2 render specs (written before any v2 render, UPDF-MATCH-U10V1 row 11772, 2026-12-13 09:55 EST)
+
+Still **no image-generation calls**. v2 = Blender 4.2 Cycles CPU re-render of all 25 panels from `v2work/`:
+- data `v2work/gen_tree_u10_v2.py` → `data_u10_v2.json`: identical to v1 (seed 1010, 50 leaves, same nodes, same concept13) except the 5 non-route inventions siblings (car, wheel, bridge, phone, lamp) now sit on a 3D BALL around the inventions phantom origin (azimuths 72° apart, polar 62–105° from the incoming stem) — fresh check v1 P21 OFF (wedge = fan).
+- `v2work/scene_u10_v2.py`: (1) arrows, stems, rings and the plus sign are LIT Principled tubes + cones (base = film colour, roughness 0.28, coat 0.6, emission 0.22×strength) under a camera-relative key/rim/fill sun rig (L-522); origin cores stay pure emission. (2) stems leaving a non-centre origin are cubic Hermite fillets tangent to the incoming stem (k0 0.35, k1 0.9) → no V corners (P6/P7/P11/P16–P18/P23). (3) halo = glowing emissive core sphere r 0.11 + one thin lit ring tube r≈0.42 perpendicular to the incoming stem; the v1 emission volume ball (read as a flat filled disc) is gone (P7/P8/P9/P11/P12). (4) per-arrowhead projections `_heads` for tag placement. (5) 64 samples + denoise (v1: 20).
+- `v2work/shots_u10_v2.py` camera changes: P6 rides 1.5 behind/0.25 above the boat tip looking home (lens 24); P7 adds a boat-line mark for its tag; P10 side view with boat, house, both ness tips and the combined ness arrow in frame; P12 pulled back so new/useful/clever and all three ness arrows are in frame; P21 view from above-behind the inventions origin so the 7 directions read as a ball with bends. Other cameras unchanged; B088.5 still draws exactly 50 leaves.
+- Overlays `panels_u10_v2.py`: tags placed just past their own target (≤90 px, leader line when moved), never over an arrowhead or origin; balloon content pad 14 px; second balloon must follow the first in reading order (below it, or right of it on the same row).
+- Every render goes through `tools/render_slot.sh`, one panel per call.
