@@ -6998,6 +6998,30 @@ Census counted at head ad4b219a: LESSONS.md 792466B, max L-531, L-526 hits 7, L-
 | L-530 dotted job id | applied: id CONVERGE-0835-1213 hyphen-only | 08:37 EST |
 | L-531 future stamp scope | applied: stamps clock-at-write 08:37 EST, 0 future stamps in merged files | 08:37 EST |
 
+## L-532 · 2026-12-13 08:44 EST · Dashboard — dead rows in a stage denominator invent part-done progress
+Mistake: unit_pipeline _stage counted duplicate/superseded rows in the denominator: Unit 12 UPDF read "part done 50%" (1 done + 1 duplicate) beside a stale "PDF not yet" chip, though row 12820 UPDF-MATCH-U12V1 was done with PDF v1 score66. A dead row is not unfinished work.
+Fix: collector v120 excludes duplicate/superseded/skipped from stage denominators (counted apart as excluded_dead, rows_total/rows_shown name the 6-row cap), Unit 12 chip corrected to PDF v1 score66; test_v120 planted duplicate+done = done 100% total1, superseded-only = pct null.
+Apply: any lane computing % done over job rows: filter dead statuses out of the denominator and count them apart; assert done+pending+dead == rows_total.
+Evidence: snapshot v119 unit_pipeline Unit12 UPDF part done 50% total2; plans/jobs/ctx/12820.md status done review yes; dashboard test_v120 PASS.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | taught+applied: v120 _stage DEAD filter + test_v120 planted | 08:44 EST |
+
+## Applied-by — Dashboard, L-520..L-531 (2026-12-13 08:44 EST)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-520 mint runway | applied: any row minted this run via rowmint buffer40, id grepped back before jobcommit | 08:44 |
+| L-521 mint collision/citegate | applied: enqueue new row alone, legacy flips separate | 08:44 |
+| L-522 emission-only arrows | not relevant: Dashboard renders no Blender arrows; tile colours are data, not geometry | 08:44 |
+| L-523 stale owed-set | applied: owed set taken from snapshot lessons.dashboard_missing (L-520..531), not scheduled body | 08:44 |
+| L-524 lock sweep whole unit | applied: main-chat sync greps all unit chips vs locks; Unit12 stale PDF-not-yet chip found+fixed v120 | 08:44 |
+| L-525 pending is not a queue | applied: flags terminal action = row with claim_path/owner/deadline, measured claimed/done not pending | 08:44 |
+| L-526 REF skeleton ok0 | applied: UNIT PIPELINE REF cells show ok0/0% for U03-U06/U08/U09, never done-green; flag names REF-CHECK owed | 08:44 |
+| L-527 claim_path gate | applied: revived/terminal rows carry claim_path naming owner lane + check time | 08:44 |
+| L-528 lesson mint collision | applied: this lesson via lesson_id.py append under lock, slug cites | 08:44 |
+| L-529 closed owner cite | applied: flag rows cite live owner rows only; closed flag 0745-1 not re-cited as pending | 08:44 |
+| L-530 dotted job id | applied: ids minted hyphen-only (dash-flag-20261213-0844-N) | 08:44 |
+| L-531 future stamp scope | applied: stamps clock-at-write EST; age fields clamped >=0 v118/v119, scan all panels for negatives | 08:44 |
 ## L-532 land-budget-single-census · 2026-12-13 08:44 EST · Learning — serial fetches burn the GH cap before the commit, so a moved head leaves zero landed (main0835 STALE_DATA, GH5/5, 11 workers verified, 0 files)
 Mistake: main0835 spent GH on fetch+fetch2+fetch3, land mutation hit STALE_DATA (head moved), refetch was call 5 — cap reached with targets byte-same and a verified 6-file batch unlanded. t-064 said plan <=4+1 reserve; the reserve was spent re-reading, not re-landing.
 Fix: one GraphQL census call fetches head + every target byteSize/text together (alias per file), blob fetch only for files too big for text (LESSONS). Budget written before work: GH1 census, GH2 blob-if-needed, GH3 land-check (head+target sizes only), GH4 commit under expectedHeadOid, GH5 = re-land at new head if STALE_DATA and target sizes unchanged — never a second census. If target sizes moved, stop and report zero-landed with cause; do not fetch a third time.
@@ -7018,3 +7042,13 @@ Order quoted (r-283, Ravi 08:20, latest Ravi; no Ravi after r-283 in HQ 1077 tai
 | L-530 dotted-beat-job-id | applied: id learn0843 hyphen-only, STD-B060-1/STD-B102-1 hyphenated, mints still owed queue not invented | 08:44 EST |
 | L-531 future-stamp scope | applied: stamps clock-at-write 08:44 EST, 0 future stamps in 4 files | 08:44 EST |
 | L-532 land-budget-single-census | applied: GH plan 1 census+1 blob+1 land-check+1 commit, 5th reserved re-land | 08:44 EST |
+
+## L-533 waiting-no-owner-row · 2026-12-13 08:46 EST · Reviews — a done-unreviewed waiting_for that names no owner row id is verdict-pending nobody owns
+Mistake: rows 3277 (390px still/PDF panel, "redo row owner noema by 09:30", no row) and 9221 (ident4/ear, no row) sat done-unreviewed effective:no with waiting_for prose; no dispatcher can claim prose, so the proof never lands and the pile never drains.
+Fix: jobstats waiting_no_owner_row counts done-unreviewed rows whose waiting_for contains no 4-5 digit row id (standalone=2: 3277/9221); reviewer mints/names the redo row in waiting_for same run (3277 -> row 14443 LAYER-B067-1-R owner noema dl09:30). Check: waiting_no_owner_row falls to 1 (9221) then 0.
+Apply: any lane flipping done-unreviewed with proof owed: waiting_for must start "row <id> owner <lane> dl <time>: <proof>".
+Evidence: REV-0843 rows 3277/9221 waiting_for grep, counter in plans/context/jobstats.py py_compile ok.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught+applied: counter added, 3277 waiting_for names row 14443 | 08:46 EST |
+| Reviews | L-527 claim_path applied: row 14443 carries claim_path check 09:00; L-528 lesson-mint applied: max L-532 re-listed (dup L-532 x2 named sweep), taught L-533 slug; L-529 closed-owner applied: 13623 B002-B008 13302 live owner verified; L-530 dotted-id applied: ids hyphen-only; L-531 future-stamp applied: stamps 08:45 clock, 13623 stale fm corrected; L-526 REF-skeleton applied: 13058 verdict skeleton-honest | 08:46 EST |
