@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "UPDF-MATCH-U04",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/build_v4.log"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "Unit 4 PDF v4: Hadi 01:48 fixes \u2014 P17 map back in place (P16 base + ticks/trial arrows, bracket), P18 void portal removed \u2192 cut's camera move toward the computer (hinge into Unit 5); fresh checks v7/v8 CONFIRMED; gate PASS; score 90.5",
+  "enqueued_at": 1797147791.518757
+ },
+ {
+  "job_id": "SYNC-MERGE-0247",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0249.md",
+   "jobs/ctx/4021.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0248",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/PROMPTS.md",
+   "context/units/unit-08/panels_u08.py",
+   "context/units/unit-09/TRANSCRIPT_v3.md"
+  ],
+  "lines_added": 109,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    23756,
+    25510
+   ],
+   "TRANSCRIPT_v3.md": [
+    0,
+    2667
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

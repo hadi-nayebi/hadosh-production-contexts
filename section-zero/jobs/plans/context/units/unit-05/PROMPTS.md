@@ -115,3 +115,12 @@ Only P3 uses the generator, to clear the old rays off the grown photo; the 13 ra
 
 ## M03v3 (P3 B049) canvas panels_v2/p03.jpg — called after this line is written
 > "Edit this comic-book panel, keeping its exact look, framing and tray: remove every coloured arrow and line drawn on the tray, and remove the two small toy boats, leaving the empty pale tray with its faint grid, its cream and green rim, and the handwritten words \"Size\" and \"History\" exactly where they are. Add two thin plain dark pencil axis lines, one along the bottom toward \"Size\" and one up the left side toward \"History\", meeting at a corner, with no arrowheads. Nothing else; no new text."
+
+### v3 outcome note (2026-12-13 02:42 EST)
+- M03v3 generator prompt above was NOT called: P3 was finished fully by code (panels_v3/make_v3.py: old rays erased by their own geometry, inpainted, plain pencil size/history axes, the same 13 rays as P4, photo boats placed at ray tips). No image-generator call was made for any v3 panel; all 10 redone panels (P3 P5 P6 P8 P9 P13 P14 P17 P24 P25) + P7/P22/P23 touch-ups are code-drawn from our own film elements (p26 fan + void, p16/p20 wireframe boats).
+- Verdicts: see fresh_check_v4.md (different fresh worker).
+
+## P1v3 hinge (B048 "Let's step inside the computer and look at our map another way.") — logged 2026-12-13 02:45 EST BEFORE the call
+Why: Unit 4 v4 P18 (B048) now ends on the real camera move from ChatGPT's cut 300.8–305.8 s (camera leaves the tray, travels along the table to the small cream retro computer, one dot on its dark screen, pushes in, screen fills frame, then dark space). Unit 5 P1 must continue that move into the screen instead of the held flower. Staging still holds the flower at B048 → label NEW VISUAL (not yet in film).
+Canvas: unit-04/groundtruth/v4/cut_304.6.jpg (cut, closest push). Style reference: unit-04/panels_v4/p18.jpg (Unit 4's comic of the start of this move).
+Prompt (media_generate_image): "Redraw the first image (canvas) in the exact comic ink style of the second image (style reference). Continue the camera push-in: the camera is now much closer, the computer's dark screen fills most of the frame, only the cream bezel, the vent slits and the two round knobs visible around the edges, one small glowing dot in the middle of the dark screen, soft motion-blur zoom streaks at the frame edges. No text, no labels, no arrows, no extra objects. 16:9."

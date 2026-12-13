@@ -1,0 +1,20 @@
+P1: B 50px, words 4, box (0.24, 0.01, 0.56, 0.15) | area 5%, keep-outs + frame content clear
+P2: B 50px, words 11, box (0.0, 0.01, 0.64, 0.23) | area 14%, keep-outs + frame content clear
+P3: B 50px, words 7, box (0.0, 0.01, 0.55, 0.15) | area 8%, keep-outs + frame content clear
+P4: variant 1: ['The speedboat points above it. The slower houseboat points below.'] | B 50px, words 10, box (0.42, 0.01, 0.92, 0.23) | area 11%, keep-outs + frame content clear
+P5: B 50px, words 4, box (0.42, 0.01, 0.81, 0.15) | area 5%, keep-outs + frame content clear
+P6: variant 1: ['Its mark on the tray stays put. Speed changes without touching size or history.'] | B 48px, words 14, box (0.42, 0.01, 0.99, 0.22) | area 12%, keep-outs + frame content clear
+P7: B 44px, words 15, box (0.0, 0.84, 0.9, 0.96) | area 11%, keep-outs + frame content clear
+P8: B 50px, words 8, box (0.0, 0.84, 0.59, 0.98) | area 8%, keep-outs + frame content clear
+P9: B 50px, words 9, box (0.0, 0.84, 0.71, 0.98) | area 10%, keep-outs + frame content clear
+P10: B 50px, words 7, box (0.79, 0.01, 0.99, 0.39) | area 8%, keep-outs + frame content clear
+P11: B 50px, words 5, box (0.77, 0.01, 0.97, 0.31) | area 6%, keep-outs + frame content clear
+P12: variant 1: ['On our map, it comes close to…', '…the houseboat in size, history, and speed.'] | B 50px, words 7, box (0.77, 0.01, 0.98, 0.31) | B 44px, words 7, box (0.0, 0.18, 0.2, 0.51) | area 13%, keep-outs + frame content clear
+P13: B 46px, words 9, box (0.79, 0.01, 0.99, 0.43) | B 50px, words 6, box (0.0, 0.18, 0.2, 0.56) | area 16%, keep-outs + frame content clear
+P14: B 50px, words 8, box (0.77, 0.01, 0.99, 0.31) | B 50px, words 5, box (0.0, 0.18, 0.17, 0.56) | area 13%, keep-outs + frame content clear
+P15: B 50px, words 6, box (0.77, 0.01, 0.96, 0.31) | area 6%, keep-outs + frame content clear
+P16: variant 1: ['To give purpose a direction of…', "…its own, we'd need a fourth number."] | B 50px, words 6, box (0.77, 0.01, 0.99, 0.31) | B 50px, words 7, box (0.0, 0.18, 0.18, 0.56) | area 13%, keep-outs + frame content clear
+P17: B 46px, words 8, box (0.79, 0.01, 0.98, 0.43) | B 44px, words 9, box (0.0, 0.18, 0.2, 0.51) | area 15%, keep-outs + frame content clear
+P18: B 44px, words 12, box (0.36, 0.01, 0.65, 0.27) | area 8%, keep-outs + frame content clear
+gate True []
+15 pages raw 90.5 score 90.5
