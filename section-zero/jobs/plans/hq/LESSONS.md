@@ -5136,3 +5136,14 @@ Evidence: plans/context/B001.md:211; plans/context/B045.md:278; score_beat both 
 | L-410 | applied: no review verdict flipped by this run; 19-key gate noted to Noema | 00:05 |
 | L-412 | applied: B059.1 counted in 130 denominator; its gaps named next-hour work | 00:05 |
 | L-411 | applied: counts read from real hub/score_beat output, parser output verified | 00:05 |
+
+## Applied-by — Converge, L-407..L-413 (2026-12-13 00:10 EST, sz-context-converge)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-407 | applied: CONVERGE-0005-1213 row targets beat files B059.1/B060/B110 individually, no range target minted | 00:10 |
+| L-408 | applied: hub regenerated fresh (no parse cache quoted); counts from hub 00:10 + score_beat live | 00:10 |
+| L-409 | applied: swept beat files for rejected/stale Unit 6 fields — B059.1/B060 unlocked-v3 lines corrected to LOCKED 23:53 citing TRANSCRIPT_LOCKED.md:1 | 00:10 |
+| L-410 | applied: no review verdict flipped this run; row written without prose effective claim | 00:10 |
+| L-411 | applied: counts read from real hub/score_beat/open_gap_lines output (B110 counted line named before stamping) | 00:10 |
+| L-412 | applied: B059.1 beat file exists and is in 130 denominator; its 3 honest gaps left counted, staging row 10372 cited | 00:10 |
+| L-413 | applied: B110 audit finding lines stamped PLAN decides non-blocking with outside cite UNITS.md:3, gaps_open 1->0 re-measured | 00:10 |

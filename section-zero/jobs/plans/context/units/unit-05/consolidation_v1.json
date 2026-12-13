@@ -20,8 +20,8 @@
    "id": "fresh_check",
    "label": "Panels vs frames: 0 content, 0 look issues",
    "weight": 14,
-   "done": 0.0,
-   "evidence": "fresh_check (different fresh worker): not run yet"
+   "done": 0.815,
+   "evidence": "fresh_check (different fresh worker): fresh_check_v1.md 19/27 (P01 balloon, P10-P14 invented disc/band/rectangle, P26/P27 rectangle) -> fixes -> fresh_check_v2.md 22/27 (balloon 0, look 0; P10-P14 faint disc crescent) -> crescent box fixed from own frame, verified by Ravi at 4x brightness (work/u05-pdf/crescent.jpg), not yet by a third fresh worker, so scored at 22/27"
   },
   {
    "id": "description",
@@ -48,8 +48,8 @@
    "id": "collage",
    "label": "Final pages as a real comic collage",
    "weight": 10,
-   "done": 0.7,
-   "evidence": "4 collage pages (big key panel + 2 small, big side alternates, full uncropped 16:9, tag in clearest corner, same code-placed balloons), each panel used once; not yet fresh-checked"
+   "done": 0.8,
+   "evidence": "4 collage pages (big key panel + 2 small, big side alternates, full uncropped 16:9, tag in clearest corner, same code-placed balloons), each panel used once; collage panels = the fresh-checked lettered panels (v2: 0 balloon, 0 look issues); collage layout itself not separately fresh-checked"
   },
   {
    "id": "noema",
@@ -79,7 +79,7 @@
   "Hadi: stamp the visual layer or give feedback (80% checkpoint, 20:36 rule)",
   "Audio: locked takes for 9 beats (row 9946), incl. the two new B055 sentences; then re-time every panel from the new takes",
   "Film gaps (not PDF gaps): B049/B051/B053 black cards, B050/B055 empty void, B049.1/B052.1/B053.1 no slot, local-origin curves not built, no pull-back reveal or side turn, placeholder captions everywhere",
-  "Comic: B054 side view still code-styled (generator fills wireframe boats); try a line-art-only template",
+  "Third fresh check of P10-P14 after the crescent fix (self-verified only); P1 balloon hides a short stretch of the tray back rim",
   "Noema cross-check of this PDF",
   "Re-render with LAYER-B055-4 (e27f304) in the measurement copy",
   "Hadi's last 1%"

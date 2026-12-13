@@ -27,7 +27,7 @@ C = dict(unit='unit-05', version='v1', items=items,
  left=['Hadi: stamp the visual layer or give feedback (80% checkpoint, 20:36 rule)',
   'Audio: locked takes for 9 beats (row 9946), incl. the two new B055 sentences; then re-time every panel from the new takes',
   'Film gaps (not PDF gaps): B049/B051/B053 black cards, B050/B055 empty void, B049.1/B052.1/B053.1 no slot, local-origin curves not built, no pull-back reveal or side turn, placeholder captions everywhere',
-  'Comic: B054 side view still code-styled (generator fills wireframe boats); try a line-art-only template',
+  'Third fresh check of P10-P14 after the crescent fix (self-verified only); P1 balloon hides a short stretch of the tray back rim',
   'Noema cross-check of this PDF',
   'Re-render with LAYER-B055-4 (e27f304) in the measurement copy',
   "Hadi's last 1%"])

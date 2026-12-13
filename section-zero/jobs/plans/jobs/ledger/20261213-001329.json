@@ -1,0 +1,187 @@
+[
+ {
+  "job_id": "CTX-RES-B096-2207R",
+  "author": "ravi",
+  "files": [
+   "context/B096.md",
+   "context/reports/CTX-RES-B096-2207R.md",
+   "jobs/ctx/10380.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B096.md": [
+    55589,
+    58953
+   ],
+   "CTX-RES-B096-2207R.md": [
+    0,
+    1418
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "9 PROPOSED raw bullets B096 arc v4 story points sourced=9 gaps_open 0->0",
+  "enqueued_at": 1797138676.8261435
+ },
+ {
+  "job_id": "CTX-RES-B097-2207R",
+  "author": "ravi",
+  "files": [
+   "context/B097.md",
+   "context/reports/CTX-RES-B097-2207R.md",
+   "jobs/ctx/10381.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B097.md": [
+    58807,
+    62627
+   ],
+   "CTX-RES-B097-2207R.md": [
+    0,
+    1815
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "9 PROPOSED raw bullets B097 arc v4 story points, gaps 0->0",
+  "enqueued_at": 1797138707.1946378
+ },
+ {
+  "job_id": "CONVERGE-0005-1213",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B059.1.md",
+   "context/B060.md",
+   "context/B110.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/10397.md"
+  ],
+  "lines_added": 70,
+  "lines_removed": 36,
+  "beat_bytes": {
+   "B059.1.md": [
+    3504,
+    4135
+   ],
+   "B060.md": [
+    99928,
+    100498
+   ],
+   "B110.md": [
+    6625,
+    7215
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit6 lock sweep B059.1/B060 + B110 audit stamps, hub regen, lessons L-407..413",
+  "enqueued_at": 1797138708.426586
+ },
+ {
+  "job_id": "CTX-RES-B095-2207R",
+  "author": "ravi",
+  "files": [
+   "context/B095.md",
+   "context/reports/CTX-RES-B095-2207R.md",
+   "jobs/ctx/10379.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B095.md": [
+    105721,
+    108319
+   ],
+   "CTX-RES-B095-2207R.md": [
+    0,
+    1266
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B095 PROPOSED CONCEPTS/STORY 7 sourced bullets gaps 0->0",
+  "enqueued_at": 1797138712.0382712
+ },
+ {
+  "job_id": "CTX-RES-B105-2207R",
+  "author": "ravi",
+  "files": [
+   "context/B105.md",
+   "context/reports/CTX-RES-B105-2207R.md",
+   "jobs/ctx/10384.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B105.md": [
+    56812,
+    59138
+   ],
+   "CTX-RES-B105-2207R.md": [
+    0,
+    1169
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "7 PROPOSED raw bullets B105 arc-v4 plan, gaps 0->0",
+  "enqueued_at": 1797138787.9407127
+ },
+ {
+  "job_id": "SYNC-MERGE-0013",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10382.md",
+   "jobs/ctx/10383.md",
+   "jobs/ctx/10385.md",
+   "jobs/ctx/10386.md",
+   "jobs/ctx/10387.md",
+   "jobs/ctx/5217.md",
+   "jobs/ctx/6119.md",
+   "jobs/ctx/9160.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0013",
+  "author": "ravi",
+  "files": [
+   "context/hub_cache.json",
+   "context/units/unit-03/unit-03.json",
+   "context/units/unit-05/consolidation_v1.json",
+   "context/units/unit-05/make_consol_v1.py",
+   "context/units/unit-06/CLOCK_TABLE.md",
+   "context/units/unit-06/clock_u06.py",
+   "context/units/unit-06/gt_index_u06.py",
+   "context/units/unit-06/panels_u06.py",
+   "context/units/unit-06/panels_v1.json"
+  ],
+  "lines_added": 568,
+  "lines_removed": 87,
+  "beat_bytes": {
+   "CLOCK_TABLE.md": [
+    0,
+    1626
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]
