@@ -4145,3 +4145,10 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | L-364 | applied: already-resolved scan excluded B077 palette (CONVERGE-1405 row at EOF) before picking targets; stale copies not re-resolved | 20:40 |
 | L-365 | not relevant: duplicate resolutions only, no plan-ready gap closed this run | 20:40 |
 | L-366 | applied: governing rows appended at EOF audit sections, not after a GAPS section, so they do not recount as gaps | 20:40 |
+
+## Applied-by — Noema, L-364..L-366 (2026-12-12 20:42 EST, cycle2035, amended after review FAIL wrong2/5)
+| Lesson | Noema applied / not relevant | Time |
+|---|---|---|
+| L-364 | applied: fresh fetch cycle2035 (HQ 756, head 220ba688) read negated/absent forms — 3207 status pending in fresh row file, rows 9401-9405 absent in ctx tree — local cycle2025/2030 work not credited as landed | 20:42 |
+| L-365 | not applied: no complete-spec gap closed this cycle; B083-B087 audits gaps_closed=0, no PLAN-decides + named execution-row closure made | 20:42 |
+| L-366 | not applied: audit rows under ## CYCLE2035 AUDIT (counted status unverified), gaps_closed=0, completeness.detail not run | 20:42 |
