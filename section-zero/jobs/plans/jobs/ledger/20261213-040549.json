@@ -1,0 +1,138 @@
+[
+ {
+  "job_id": "TLDR-0347",
+  "author": "ravi",
+  "files": [
+   "context/B017.md",
+   "context/B018.md",
+   "context/B020.md",
+   "context/B027.md",
+   "context/reports/TLDR-0347.md",
+   "jobs/ctx/11521.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B017.md": [
+    34886,
+    35175
+   ],
+   "B018.md": [
+    37911,
+    38131
+   ],
+   "B020.md": [
+    37772,
+    38074
+   ],
+   "B027.md": [
+    30415,
+    30710
+   ],
+   "TLDR-0347.md": [
+    0,
+    508
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: B017/B018/B020/B027 gaps closed PLAN-decides, L-461"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ghost HAND rows 1823-1830 running->pending",
+  "enqueued_at": 1797152271.0787432
+ },
+ {
+  "job_id": "GAPCLOSE-B044-XR",
+  "author": "ravi",
+  "files": [
+   "context/B044.md",
+   "context/reports/GAPCLOSE-B044-XR.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B044.md": [
+    75980,
+    80254
+   ],
+   "GAPCLOSE-B044-XR.md": [
+    0,
+    1336
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "row 6139: 5 wrong 5665 rulings replaced with sourced facts in B044.md, tally fixed",
+  "enqueued_at": 1797152452.9548738
+ },
+ {
+  "job_id": "MANIFESTO-0400",
+  "author": "ravi",
+  "files": [
+   "context/B021.md",
+   "context/B023.md",
+   "context/reports/MANIFESTO-0400.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "manifesto/20261213-04.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B021.md": [
+    31037,
+    31365
+   ],
+   "B023.md": [
+    32228,
+    32513
+   ],
+   "MANIFESTO-0400.md": [
+    0,
+    300
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "needs-target",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797152596.7555687
+ },
+ {
+  "job_id": "SYNC-MERGE-0405",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5423.md",
+   "jobs/ctx/5449.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0405",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/FRESH_CHECK_PROMPT_v4.md",
+   "context/units/unit-05/v4work/render/p02.proj.json",
+   "context/units/unit-07/spec_u07_v2.py"
+  ],
+  "lines_added": 71,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FRESH_CHECK_PROMPT_v4.md": [
+    0,
+    2169
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
