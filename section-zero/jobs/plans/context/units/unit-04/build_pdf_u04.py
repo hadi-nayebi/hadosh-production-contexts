@@ -175,7 +175,7 @@ for k, (title, ns, big) in enumerate(CPAGES):
         sc = w / im0.size[0]; f = fnt(max(22, round(34 * w / 2000)), True)
         t = f"{n} · {p['beat']} · {p['t0']:.1f} s" + (' · audio owed' if p.get('audio_owed') else '') + (' · skeleton' if n in (11, 12, 13, 17, 18) else '')
         tw = dd.textlength(t, font=f); th = f.size + 16
-        S0 = occupancy(GT(p), w, h, free_below=p.get('free_below'), pad=p.get('pad', 5))
+        S0 = occupancy(GT(p), w, h, free_below=p.get('free_below'))
         cands = [(10, h - th - 10), (w - tw - 34, h - th - 10), (10, 10), (w - tw - 34, 10)]
         def cost(c):
             x0, y0 = int(c[0]), int(c[1]); x1, y1 = int(x0 + tw + 24), int(y0 + th)

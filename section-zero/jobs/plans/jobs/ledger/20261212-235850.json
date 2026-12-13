@@ -1,0 +1,98 @@
+[
+ {
+  "job_id": "CTX-W-B053",
+  "author": "ravi",
+  "files": [
+   "context/B053.md",
+   "context/reports/CTX-W-B053.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B053.md": [
+    180309,
+    182261
+   ],
+   "CTX-W-B053.md": [
+    0,
+    995
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "PICTURE x4 W rows reveal.py stream/pose/tips/glow; chatgpt True->True gaps 0->0",
+  "enqueued_at": 1797137745.2380738
+ },
+ {
+  "job_id": "ATOM-B086-LABEL-CAP",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6075.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797137751.4163043
+ },
+ {
+  "job_id": "CTX-RES-B045-B068",
+  "author": "ravi",
+  "files": [
+   "context/B045.md",
+   "context/reports/CTX-RES-B045-B068.md",
+   "jobs/ctx/2206.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B045.md": [
+    67958,
+    69195
+   ],
+   "CTX-RES-B045-B068.md": [
+    0,
+    955
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "0/132 edits match B045 (file Beat45=our B049, +4); GAPS line in B045.md; remainder B049-B073 listed in row",
+  "enqueued_at": 1797137766.333802
+ },
+ {
+  "job_id": "SYNC-MERGE-2358",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2207.md",
+   "jobs/ctx/2313.md",
+   "jobs/ctx/7180.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2358",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/build_pdf_u04.py"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
