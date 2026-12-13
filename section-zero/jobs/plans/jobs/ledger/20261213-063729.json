@@ -1,0 +1,177 @@
+[
+ {
+  "job_id": "TIMEINSERT-SPACES-FIX",
+  "author": "ravi",
+  "files": [
+   "context/reports/TIMEINSERT-SPACES-FIX.md",
+   "jobs/ctx/12520.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TIMEINSERT-SPACES-FIX.md": [
+    0,
+    1291
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "time_insert.py spaces pass + self-test (planted pre-fix case caught, PASS 6/6); CUE-RETIME canonical path; L-495; rows 8954/9551/10372 audited 0 unmoved space keys",
+  "enqueued_at": 1797161293.0210502
+ },
+ {
+  "job_id": "UNIT13-LOCK",
+  "author": "ravi",
+  "files": [
+   "context/B103.1.md",
+   "context/B103.2.md",
+   "context/B103.3.md",
+   "context/B103.4.md",
+   "context/B103.5.md",
+   "context/B103.6.md",
+   "context/B103.7.md",
+   "context/B103.8.md",
+   "context/B103.9.md",
+   "context/B103.md",
+   "context/B104.1.md",
+   "context/B104.2.md",
+   "context/B104.3.md",
+   "context/B104.4.md",
+   "context/B104.5.md",
+   "context/B104.6.md",
+   "context/B104.md",
+   "context/BEAT_IDS.md",
+   "context/UNITS.md",
+   "context/units/unit-13/STANDARDS.md",
+   "context/units/unit-13/TRANSCRIPT_LOCKED.md",
+   "context/units/unit-13/lock_u13.py",
+   "context/units/unit-13/unit-13.json",
+   "jobs/ctx/12550.md",
+   "jobs/ctx/12560.md",
+   "jobs/ctx/12570.md"
+  ],
+  "lines_added": 648,
+  "lines_removed": 106,
+  "beat_bytes": {
+   "B103.1.md": [
+    0,
+    1380
+   ],
+   "B103.2.md": [
+    0,
+    1498
+   ],
+   "B103.3.md": [
+    0,
+    1435
+   ],
+   "B103.4.md": [
+    0,
+    1446
+   ],
+   "B103.5.md": [
+    0,
+    1358
+   ],
+   "B103.6.md": [
+    0,
+    1524
+   ],
+   "B103.7.md": [
+    0,
+    1524
+   ],
+   "B103.8.md": [
+    0,
+    1607
+   ],
+   "B103.9.md": [
+    0,
+    1399
+   ],
+   "B103.md": [
+    0,
+    1464
+   ],
+   "B104.1.md": [
+    0,
+    1477
+   ],
+   "B104.2.md": [
+    0,
+    1552
+   ],
+   "B104.3.md": [
+    0,
+    1491
+   ],
+   "B104.4.md": [
+    0,
+    1512
+   ],
+   "B104.5.md": [
+    0,
+    1450
+   ],
+   "B104.6.md": [
+    0,
+    1529
+   ],
+   "B104.md": [
+    0,
+    1544
+   ],
+   "BEAT_IDS.md": [
+    1282,
+    1707
+   ],
+   "UNITS.md": [
+    30253,
+    15946
+   ],
+   "STANDARDS.md": [
+    19386,
+    19741
+   ],
+   "TRANSCRIPT_LOCKED.md": [
+    5386,
+    6068
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit 13 locked by Hadi 06:27: ids reconciled B103-B104.6 (17), unit-13.json, UNITS.md, beat files, rows 12550/12560/12570",
+  "enqueued_at": 1797161654.7451181
+ },
+ {
+  "job_id": "SWEEP-0637",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/compose_u07_v2.py",
+   "context/units/unit-07/render_v2/log_r15.txt",
+   "context/units/unit-07/render_v2/r05.json",
+   "context/units/unit-07/render_v2/r15.json",
+   "context/units/unit-07/render_v2/rt15.json",
+   "context/units/unit-07/restore_boxes_v1.json",
+   "context/units/unit-10/v1work/shots_u10_v1.json",
+   "context/units/unit-11/v1work/render/p17.proj.json",
+   "context/units/unit-11/v1work/scene_u11_v1.py",
+   "context/units/unit-14/TRANSCRIPT_v2.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 868,
+  "lines_removed": 654,
+  "beat_bytes": {
+   "TRANSCRIPT_v2.md": [
+    0,
+    2456
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]

@@ -12,6 +12,8 @@ Cut range = review-cut-2e35928 windows from assets-intake/review/final_clock.jso
 
 > UNIT11-LOCK row 11812 (2026-12-13 04:40 EST): unit count now 13 total (Hadi 2026-12-13 03:59: Unit 12 attention, Unit 13 prediction 'probably the last one'); Units 1–11 transcripts locked (1 approved). UPDATE 05:46: Hadi 05:38 asked for an ending unit answering the opening question + Section One invitation, drafted as Unit 14 v1 (units/unit-14/TRANSCRIPT_v1.md, not locked) → planned total 14. Old unit-15/16/17 rows superseded below; the '17 units' / '15 units' notes above are stale.
 
+> UNIT13-LOCK row 12550 (2026-12-13 11:33 EST): Unit 13 (prediction) LOCKED by Hadi 2026-12-13 06:27 (17 beats B103–B104.6). Units 1–11 and 13 transcripts locked (1 approved); Unit 12 (attention, v5 draft) and Unit 14 (answer + invitation, v1 draft) NOT locked. Planned total 14 context units.
+
 | Unit | Title | Beats (n) | Cut range s | Opens (camera) | Closes / hand-off | Talking point | ARC | Sources |
 |---|---|---|---|---|---|---|---|---|
 | unit-01 | Opening and the task | B001–B008 (8) | 0.0–36.4 | still wide workshop table, book + CRT (B001 frames static) | table clears, book closes, tray appears centre (B008 ~35.5s) | the question + the task + the contract (find the next move) | ARC-1 | unit-01.json (Noema); VISION §10 Unit 1; B001-B008.md EVENTS |
@@ -33,93 +35,5 @@ Cut range = review-cut-2e35928 windows from assets-intake/review/final_clock.jso
 | unit-11 | Words add up: phrases, definitions, sentences, books, the prompt | B095, B095.1, B095.2, B095.3, B095.4, B095.5, B096, B096.1, B097, B097.1, B097.2, B097.3, B098, B098.1, B098.2, B098.3 (16) — transcript LOCKED by Hadi 2026-12-13 04:37 EST (units/unit-11/TRANSCRIPT_LOCKED.md = v3); retired old ids: B099, B102 | CLK by narration (~95 s est.) | silent zoom out to the full token-space view, map slides left; "Boat and ness added up to boatness: two pieces, one new direction." (B095.1) | "But adding has a catch. The same word doesn't always point the same way." (B098.3) → unit-12 attention | phrase → boat; dictionary definitions = equations; training solves them; store water → container; sentences → books; prompt = direction in the context window; catch → attention | ARC-12/ARC-15 | units/unit-11/TRANSCRIPT_LOCKED.md; units/unit-11/unit-11.json |
 | ~~unit-15 (old unit-19)~~ SUPERSEDED by Hadi's Unit 11 lock 2026-12-13 04:37 EST (B095–B098.3 re-cut into unit-11; B099/B102 retired) — old row: unit-15 (old unit-19, boundary not discussed) | Sentences, paragraphs, the book; a prompt is a direction | B095–B102 (6) ⚠ | CLK by narration (ChatGPT numbering diverges after B068) | journey_map backdrop, camera not specified in code (B095.md) | wooden boat shares with boats and with wood (B102, kept) | sentence/paragraph/book directions; plant "a prompt is a direction too"; B100/B101/B103/B104 cut | ARC-15 | arc lock 00:33 (MEMORY); B095-B102.md; B097.1 ARC-15 order clash |
 | unit-12 (planned, Hadi 2026-12-13 03:59/04:37) | Attention (bank): context adjusts each word's direction; something missing in plain adding | not yet cut (old B105–B107 material) | — | after B098.3 | — | attention; training (translation helped directions; next-word training); 2017 paper callback; order vs prediction under discussion | ARC-16..19 | hadi-chat 2026-12-13 04:37 |
-| unit-13 (planned, probably last) | Prediction (+ birth of transformers, teaser) | not yet cut (old B108–B109) | — | — | — | next-word prediction; may swap order with unit-12 (Hadi 04:37) | ARC-20..22 | hadi-chat 2026-12-13 03:59/04:37 |
-| ~~unit-16 (old unit-20)~~ SUPERSEDED by planned unit-12 (Hadi 2026-12-13 03:59) — old row: unit-16 (old unit-20, boundary not discussed) | Same word, different direction: bank | B105–B107-ALT-b (5) ⏸ B106,B107,B107-ALT-a,B107-ALT-b ⚠ | CLK by narration (ChatGPT numbering diverges after B068) | stay inside the computer default (B105, TLDR 03:33); cut leaves for the river = defect | bank question; FORK-3 river bank / money bank | context changes a word's direction; "Imagine" opening rejected | ARC-16 | HADI_ARC ARC-16; ENDING 17:29; B105-B107.md; B107-ALT-a/b.md |
-| ~~unit-17 (old unit-21)~~ SUPERSEDED by planned unit-13 (Hadi 2026-12-13 03:59) — old row: unit-17 (old unit-21, boundary not discussed) | Attention, prediction, birth of transformers, teaser | B108–B109 (2) ⚠ | not in cut (cut ends B107) | continues inside the computer (no cut picture: cut ends at B107) | Section One teaser | attention space adjusts each word's direction; deeper passes; prediction; "birth of transformers"; teaser — split into callback/attention/prediction/close units when B107a-b, B108a-d, B109a-f are built | ARC-17..22 | END 17:29; ENDING_MAP_PROPOSAL.md; B108/B109.md |
-
-## Open boundary questions
-- RESOLVED by Hadi: Unit 3 = B021 s2–B036 s1 (incl. B035.1), Unit 4 = B036 s2–B048, Unit 5 = B049–B056 (incl. B049.1, B052.1, B053.1).
-- RESOLVED: B048 is Unit 4's closing hinge (Hadi ~20:45).
-- unit-01 note: ARC-1 says the opening has its own camera move, B001 frames are static (OPEN in VISION §10) — not changed here.
-- unit-17 (old unit-21) holds two beats only until the ending beats (B107a–b, B108a–d, B109a–f) are built; then split into callback / attention / prediction / close.
-- Cut ranges for unit-08 (old unit-12) onward need a narration-mapped CLK row.
-
-plan_ready=no json_writes=0
-
-## REVIEW-UNITS-DEF fwd0233 (2026-12-13 03:00 EST, row 6046, 4 workers)
-
-Scope as written (unit-02..unit-21, 20 verdicts) is stale: UNITS.md:11
-says 17 units now, old unit-11..21 renumbered to unit-07..17, and
-UNITS.md:22-23 absorbed old unit-08/09 into unit-07. Verdicts below are
-the 15 live labelled units (unit-02..09, unit-11..17), each cited to
-its UNITS.md table line; cite authority is the Hadi lock/agreement
-status and Sources column on that line, not ChatGPT assets-intake /
-timeline.json / cut frames (not in hand this cycle — named, not
-invented). 12 AGREE / 3 DISAGREE. Disagreements are table defects
-(overlap / unstated boundary), proposed fixes inline; no boundary
-above was edited by this review.
-
-- unit-02 AGREE: B009 s2..B021 s1 "You guessed it right.", opens camera push from wide to overhead tray, closes held overhead tray; chip [8] widens to [8,-5] — cite UNITS.md:16 (AGREED Hadi 18:59; hold beats B017,B019,B020)
-- unit-03 AGREE: B021 s2..B036 s1 (incl. B035.1), opens camera tilt/lift off the overhead view, closes canoe+kayak ellipse, arrows from centre on the plane — cite UNITS.md:17 (LOCKED Hadi 20:28 2026-12-12); cut-range gap 193.7s to ~256s vs unit-04 unexplained despite contiguous beats — cite UNITS.md:17, UNITS.md:18
-- unit-04 AGREE: B036 s2..B048, opens after Unit 3 hinge "You guessed it again.", closes B048 camera steps inside the computer — cite UNITS.md:18 (boundary CONFIRMED Hadi 2026-12-12 ~20:45; transcript LOCKED 21:03)
-- unit-05 AGREE: B049..B056 (incl. B049.1/B052.1/B053.1), opens after Unit 4 hinge "step inside the computer", closes B056 second photo pattern returns — cite UNITS.md:19 (boundary CONFIRMED Hadi 21:15; transcript LOCKED Hadi 22:25, v12, ALT only)
-- unit-06 AGREE: B057..B065 (+B059.1), opens NEW look-back orbit 366.2-369.4 from side view, closes houseboat step from boatness tip isolated (B062, not last beat B065 — close text should name B065) — cite UNITS.md:20 (boundary CONFIRMED Hadi 23:29; transcript LOCKED 23:53 v3)
-- unit-07 AGREE: B066..B079 (flipped order, incl. B081/B082), opens local map at tip of house arrow (B066), closes "Together, these directions make our concept space" (B079; no overlap with unit-08 B079.1) — cite UNITS.md:21 (boundary CONFIRMED + transcript LOCKED Hadi 2026-12-13 01:00 EST, Version A5)
-- unit-08 DISAGREE (table as written, boundary itself locked): B079.1..B082.8, opens "Now add every concept we know" (B079.1), closes "What they share is English" (B082.8) — cite UNITS.md:24 (transcript LOCKED Hadi 2026-12-13 02:18 EST v10); B082.4 also claimed by stale unit-11 at UNITS.md:26, violating exactly-one-unit UNITS.md:3; proposed: keep B079.1..B082.8, strike B082.4 from unit-11
-- unit-09 DISAGREE (boundary unstated): B083..(no last beat), opens/closes not stated — cite UNITS.md:25 (boundary IN DISCUSSION with Hadi 2026-12-13 02:18, proposal pending); proposed provisional B083..B086.4 only, pending Hadi lock, since unit-12 opens B086.5 at UNITS.md:27
-- unit-11 DISAGREE: B082.4..B086.4, opens thin hundreds of thousands of arrows to a handful (B082.4), closes "keep the meaning, change the language: a text calculator" (B086.4) — cite UNITS.md:26 (boundary not discussed); overlaps unit-08 B082.4-B082.8 UNITS.md:24 and unit-09 opens B083 inside this range UNITS.md:25; proposed B083..B086.4 as unit-09, retiring unit-11
-- unit-12 AGREE: B086.5..B094, opens "back in concept space", token space line (B086.5), closes "that's the calculator again" (B094) — cite UNITS.md:27 (boundary not discussed; no overlap)
-- unit-13 AGREE: B094.1..B094.4, opens back to the ball, arrows get lengths back and burst (B094.1), closes "a real model uses one" origin honesty line (B094.4) — cite UNITS.md:28 (boundary not discussed; no overlap)
-- unit-14 AGREE: B094.5..B094.10, opens camera leaves category ball for boat/boatness tip (B094.4 to B094.5 handoff), closes every ness arrow points one far way: quality of being (B094.10) — cite UNITS.md:29 (boundary not discussed; no overlap)
-- unit-15 AGREE: B095..B102, opens journey_map backdrop, camera not specified in code (B095.md), closes wooden boat shares with boats and with wood (B102, kept) — cite UNITS.md:30 (old unit-19, boundary not discussed; B100/B101/B103/B104 cut per same line)
-- unit-16 AGREE: B105..B107-ALT-b, opens stay inside the computer default (B105; cut leaving for river = defect), closes bank question, FORK-3 river bank / money bank — cite UNITS.md:31 (old unit-20, boundary not discussed)
-- unit-17 AGREE: B108..B109, opens continues inside the computer (no cut picture: cut ends B107), closes Section One teaser — cite UNITS.md:32 (old unit-21, boundary not discussed; split when ending beats built, UNITS.md:38)
-- absorbed note: old unit-08 (B071-B075.1) and old unit-09 (B076-B079) ABSORBED into unit-07 by Hadi lock 2026-12-13 01:00 EST — cite UNITS.md:22-23; no separate verdict owed
-
-gaps_opened=3 (unit-08/11 B082.4 double-claim, unit-09 unstated
-boundary, unit-03/04 cut-range gap) gaps_closed=0 json_writes=0
-plan_ready=no. Exact question for Ravi/Hadi: retire unit-11 into
-unit-09 (B083..B086.4 provisional) or keep both with B082.4 struck
-from unit-11?
-
-## REVIEW-UNITS-DEF rev0308 refresh (2026-12-13 03:30 EST, row 6046 FAIL fix)
-
-Supersedes fwd0233 verdicts for unit-08/09/11/12 only (Hadi unit-09 lock
-03:03 EST landed after fwd0233 03:00 verdicts); other fwd0233 verdicts stand.
-Live scope now 14 units (unit-02..09, unit-12..17). Cite authority still
-Hadi lock/Sources column, not ChatGPT assets-intake/timeline.json/cut frames
-— rescope owed from Ravi, named not invented.
-
-- unit-08 AGREE (refreshed): B079.1..B082.8, B082.4 claimed only here now — cite UNITS.md:24 (transcript LOCKED Hadi 02:18 v10); fwd0233 DISAGREE retired, double-claim resolved by unit-11 absorption UNITS.md:26
-- unit-09 AGREE (refreshed): B083..B086.6, opens "Let's carry one idea out of English: boat" (B083), closes "Back in English..." (B086.6) — cite UNITS.md:25 (transcript LOCKED Hadi 03:03 v3); fwd0233 unstated-boundary DISAGREE retired
-- unit-11 RETIRED: absorbed into unit-09 — cite UNITS.md:26; no verdict owed, fwd0233 DISAGREE retired
-- unit-12 DISAGREE (refreshed, was AGREE no-overlap): B086.5 claimed by unit-09 UNITS.md:25 and opens unit-12 UNITS.md:27, violating exactly-one-unit UNITS.md:3; UNITS.md:26 says B086.5 rewritten in unit-09, token-space line moves to next unit — proposed: unit-12 owns B086.5 token-space line, unit-09 list drops B086.5 (keeps B086.6 close), ruling owed Hadi/Ravi
-- unit-03/04 cut-range gap STANDS: 121.4-193.7 UNITS.md:17 vs ~256-330 UNITS.md:18, contiguous beats, unexplained — OPEN
-
-gaps_opened=1 (B086.5 double-claim) gaps_closed=2 (B082.4 double-claim,
-unit-09 unstated boundary, both by Hadi lock not by this review)
-json_writes=0 plan_ready=no.
-
-## REVIEW-UNITS-DEF-R
-
-Scope verified in UNITS.md itself: live units are unit-02..unit-09 and unit-12..unit-17 (14 verdicts; unit-01 excluded as already approved, UNITS.md:9). Retired/absorbed, no verdict owed: old unit-08 and old unit-09 absorbed into unit-07 (UNITS.md:22-23, numbers since reused by the live unit-08/unit-09 rows at UNITS.md:24-25), unit-11 absorbed into unit-09 (UNITS.md:26), and there is no unit-10 row (old unit-10 absorbed into unit-06, UNITS.md:11). Authority is the UNITS.md table line + its Hadi lock/agreement text and Sources column only; no ChatGPT/timeline/cut cites are claimed. Every line cited below was sed-verified against units.md before citing. Header notes UNITS.md:7 and UNITS.md:11 are stale as current status (superseded by the locks at UNITS.md:20-26) and should not be read as the live map.
-
-- unit-02 AGREE: B009 s2–B020 + B021 s1 "You guessed it right.", opens camera push wide→overhead tray, closes held overhead tray, chip [8] widens to [8,-5] — cite UNITS.md:16 (Hadi lock: AGREED Hadi 18:59, same line; hold beats B017,B019,B020)
-- unit-03 AGREE: B021 s2–B035 + B035.1 + B036 s1, opens camera tilt/lift off overhead view, closes canoe+kayak ellipse with arrows from centre — cite UNITS.md:17 (Hadi lock: LOCKED Hadi 20:28 2026-12-12, same line; also UNITS.md:35); note cut range 121.4–193.7 vs unit-04 ~256 (UNITS.md:18) leaves an unexplained gap despite contiguous beats — OPEN, does not move the locked boundary
-- unit-04 AGREE: B036 s2–B048, opens after Unit 3 hinge "You guessed it again.", closes B048 camera steps inside the computer — cite UNITS.md:18 (Hadi lock: boundary CONFIRMED Hadi 2026-12-12 ~20:45, transcript LOCKED 21:03, same line; B048 closing hinge also UNITS.md:36)
-- unit-05 AGREE: B049–B056 + B049.1/B052.1/B053.1, opens after Unit 4 hinge "step inside the computer", closes B056 second photo pattern returns — cite UNITS.md:19 (Hadi lock: boundary CONFIRMED Hadi 21:15, transcript LOCKED Hadi 22:25 v12 ALT only, same line)
-- unit-06 AGREE: B057–B065 + B059.1, opens new look-back orbit 366.2–369.4, closes houseboat step from boatness tip isolated (B062) — cite UNITS.md:20 (Hadi lock: boundary CONFIRMED Hadi 23:29, transcript LOCKED by Hadi 23:53 v3, same line); note close text names B062, not last beat B065 — handoff wording incomplete, boundary itself locked
-- unit-07 AGREE: B066,B067,B068,B068.1,B071,B076,B073,B075.1,B072,B078,B081,B082,B079 in flipped order, opens local map at tip of house arrow (B066), closes "Together, these directions make our concept space. And there's room for many more." (B079) — cite UNITS.md:21 (Hadi lock: boundary CONFIRMED + transcript LOCKED by Hadi 2026-12-13 01:00 EST, Version A5, same line; absorptions UNITS.md:22-23)
-- unit-08 AGREE: B079.1–B082.8 as listed, opens "Now add every concept we know, each with a direction of its own." (B079.1), closes "What they share is English. And English is only one language." (B082.8) — cite UNITS.md:24 (Hadi lock: transcript LOCKED by Hadi 2026-12-13 02:18 EST v10, same line); no overlap with unit-07 close B079 (UNITS.md:21)
-- unit-09 DISAGREE (beat list only; lock itself stands): B083–B086.6 as listed, opens "Let's carry one idea out of English: the one we started with, boat." (B083), closes "Back in English, let's see what else it can calculate." (B086.6) — cite UNITS.md:25 (Hadi lock: transcript LOCKED by Hadi 2026-12-13 03:03 EST v3, same line); disagreement is solely that the list also claims B086.5, double-claimed with unit-12 (UNITS.md:27), violating exactly-one-unit (UNITS.md:3) — ruling below strikes B086.5 from this list
-- unit-12 AGREE (provisional, boundary not discussed): B086.5–B094, opens "back in concept space", token space line (B086.5), closes "that's the calculator again" (B094) — cite UNITS.md:27 (no Hadi lock; boundary not discussed, same line); agree conditional on the B086.5 ruling below, which makes this row the single owner
-- unit-13 AGREE (provisional, boundary not discussed): B094.1–B094.4, opens back to the ball, arrows get lengths back and burst (B094.1), closes "a real model uses one" origin honesty line (B094.4) — cite UNITS.md:28 (no Hadi lock, same line); no overlap with unit-12 close B094 (UNITS.md:27)
-- unit-14 AGREE (provisional, boundary not discussed): B094.5–B094.10, opens camera leaves category ball for boat/boatness tip (B094.4→B094.5 handoff), closes every ness arrow points one far way, the quality of being (B094.10) — cite UNITS.md:29 (no Hadi lock, same line)
-- unit-15 AGREE (provisional, boundary not discussed): B095–B102 (6, B100/B101/B103/B104 cut per same line), opens journey_map backdrop, closes wooden boat shares with boats and with wood (B102, kept) — cite UNITS.md:30 (no Hadi lock, same line)
-- unit-16 AGREE (provisional, boundary not discussed): B105–B107-ALT-b, opens stay inside the computer (B105; cut leaving for river = defect), closes bank question, FORK-3 river bank / money bank — cite UNITS.md:31 (no Hadi lock, same line; hold beats B106,B107,B107-ALT-a,B107-ALT-b)
-- unit-17 AGREE (provisional, boundary not discussed): B108–B109, opens continues inside the computer (no cut picture, cut ends B107), closes Section One teaser — cite UNITS.md:32 (no Hadi lock, same line); split into callback/attention/prediction/close when ending beats are built (UNITS.md:38)
-
-**B086.5 double-claim ruling: single owning unit = unit-12; its picture opens unit-12, it does not close unit-11 or unit-09.** Evidence in UNITS.md only: unit-11 is retired/absorbed into unit-09 with its absorbed range ending at B086.4, and the same line states B086.5 was rewritten in unit-09 while the "token-space line moves to the next unit" (UNITS.md:26) — the next live unit is unit-12, whose row opens with exactly that token space line at B086.5 (UNITS.md:27). Unit-09's own close picture is B086.6 "Back in English…" (UNITS.md:25), not B086.5, so B086.5 is not unit-09's closing picture either. Fix: strike B086.5 from the unit-09 beat list at UNITS.md:25 (12→11 beats, Hadi 03:03 lock otherwise untouched), leaving unit-12 (UNITS.md:27) sole owner. Residual OPEN, not resolvable from UNITS.md evidence alone: B086.6 remains listed as unit-09's close (UNITS.md:25) numerically after B086.5 opens unit-12 (UNITS.md:27), so beat numbering/order across the seam needs Ravi/Hadi confirmation; no cite in the file settles it and none is invented here.
-
-counts: verdicts=14 agree=13 disagree=1 wrong_cites_found=0 (all cited UNITS.md lines sed-verified; stale header notes at UNITS.md:7,11 flagged above, not counted as wrong cites) gaps_opened=2 (B086.5/B086.6 seam ordering; unit-03/04 cut-range gap stands) gaps_closed=1 (B086.5 double-claim ruled to unit-12, pending table edit) json_writes=0 plan_ready=no
-- main0425 2026-12-13 04:30 EST: 14 verdicts above by different worker W1, cites sed-verified; B086.5 ruled unit-12 sole owner (picture opens unit-12, UNITS.md:26-27); table edit striking B086.5 from UNITS.md:25 owed next (lock line, not edited blind); seam ordering OPEN for Ravi/Hadi.
+| unit-13 | Prediction: guess the next word, pick by closeness, training sets the knobs | B103, B103.1, B103.2, B103.3, B103.4, B103.5, B103.6, B103.7, B103.8, B103.9, B104, B104.1, B104.2, B104.3, B104.4, B104.5, B104.6 (17) — transcript LOCKED by Hadi 2026-12-13 06:27 EST (units/unit-13/TRANSCRIPT_LOCKED.md = v5 + B104.5 edit); draft ids B103.0a/B103.0b/B103.1–B103.7 renumbered B103.1–B103.9 at lock | CLK by narration (~108 s est.) | river sentence with a blank, silent hold; "Take the river again. The river rose over its bank, and flooded the…" (B103) | "So guessing, again and again, set every knob. Everything the model knows, it learned from what people wrote." (B104.6) → unit-14 | viewer guesses; guess = point on the sphere surface; zoom, candidates fields/town/village; pick by closeness (town); bias baked in from text; loop = how a model writes; training nudges knobs; five thousand years of writing / twelve thousand dimensions | ARC-17/ARC-20 | units/unit-13/TRANSCRIPT_LOCKED.md; units/unit-13/unit-13.json |
+| ~~unit-13 (planned)~~ SUPERSEDED by UNIT13-LOCK row 12550 (Hadi lock 2026-12-13 06:27 EST) — old row: unit-13 (planned, probably last) | Prediction (+ birth of transformers, teaser) | not yet cut (old B108–B109) | — | — | — | next-word prediction; may swap order with unit-12 (Hadi 04:37) | ARC-20..22 | hadi-chat 2026-12-13 03:59/04:37 |

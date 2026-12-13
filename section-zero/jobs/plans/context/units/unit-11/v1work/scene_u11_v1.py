@@ -133,7 +133,7 @@ def build(shot):
                 du = sc_ * (0.55 + 0.35 * abs(raw[0])); dv = sc_ * 0.55 * raw[1] * it.get('vamp', 1.0); dd = 0.6 * raw[2]
                 vec = V2(du, dv, dd, dep)
                 sw = i in it.get('swap', [])
-                col = it.get('swap_col', '#ff8a5c') if sw else it.get('cols', ['#9dc0ff', '#ffc46b', '#8fe39a', '#c9a8ff', '#7fe6e0', '#ffa78a', '#ffd27a'])[i % 7]
+                col = it.get('swap_col', '#ff8a5c') if sw else it.get('cols', ['#9dc0ff', '#ffc46b', '#8fe39a', '#c9a8ff', '#7fe6e0', '#ffa78a', '#ffd27a'])[i % len(it.get('cols', [0]*7))]
                 arrow([cur, cur + vec], hexrgb(col), r=it.get('r', 0.035), strength=it.get('strength', 2.0) * (1.6 if sw else 1.0), alpha=it.get('alpha', 1.0))
                 pj('%s_w%d' % (it.get('id', 'c'), i), cur + vec * 0.5)
                 cur = cur + vec

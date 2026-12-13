@@ -1,17 +1,77 @@
 {
+ "unit_id": "unit-13",
+ "title": "Prediction: guess the next word, pick by closeness, training sets the knobs",
+ "beats": [
+  "B103",
+  "B103.1",
+  "B103.2",
+  "B103.3",
+  "B103.4",
+  "B103.5",
+  "B103.6",
+  "B103.7",
+  "B103.8",
+  "B103.9",
+  "B104",
+  "B104.1",
+  "B104.2",
+  "B104.3",
+  "B104.4",
+  "B104.5",
+  "B104.6"
+ ],
+ "beat_count": 17,
+ "boundary": "Opens after Unit 12 (attention; hinge B102.3 draft 'to guess the next word well…', Unit 12 NOT locked) with B103 'Take the river again. The river rose over its bank, and flooded the…' (~2 s silent blank hold); ends B104.6 'So guessing, again and again, set every knob. Everything the model knows, it learned from what people wrote.' → Unit 14 (answer + invitation, draft v1, not locked).",
+ "compartment": "JSON object compartment: one unit = variable beat count",
+ "cut_range_s": "CLK by narration (no cut picture: ChatGPT's cut ends at B107; ~108 s est. per STANDARDS.md)",
+ "talking_point": "viewer guesses the blank; the last word's direction points ahead; back to the sphere surface, the guess is a point; zoom — the area shrinks but never to one word (fields, town, village); pick by closeness, this time town; bias: bank carries what the model read (town pages) — baked in from the text; loop writes word by word (every chatbot answer); training nudges knobs toward the right answer; small job needs all of language; five thousand years of writing, twelve thousand dimensions; everything learned from what people wrote",
+ "arc": "ARC-17/ARC-20",
+ "sources": "units/unit-13/TRANSCRIPT_LOCKED.md (v5 + B104.5 edit); TRANSCRIPT_v2–v5; STANDARDS.md (row 12459); hadi-chat 2026-12-13 05:55/06:03/06:16/06:27",
+ "hold_beats": [],
+ "low_hadi_words": false,
+ "defined_by": "Hadi 2026-12-13 05:55 lens (prediction mainly in Unit 13) + 06:16 notes; boundary = locked transcript",
+ "maturity": "Transcript LOCKED 2026-12-13 06:27 EST. Visual PDF v1 next (all NEW VISUAL; Hadi 03:47 real-3D rules).",
+ "plan_ready": false,
+ "json_writes": 0,
+ "transcript_status": "LOCKED by Hadi 2026-12-13 06:27 EST ('Okay, this is a very good version for unit 13 and one decision make and you can lock it'); his 12,000-years idea declined as false (writing ~5,000 years) → B104.5 'Five thousand years of writing. Twelve thousand dimensions leave room for all of it.'; default frozen, changes ALT only or in PDF/visual build cycles",
+ "transcript_file": "units/unit-13/TRANSCRIPT_LOCKED.md",
+ "beat_id_map": {
+  "B103.0a": "B103.1",
+  "B103.0b": "B103.2",
+  "B103.1": "B103.3",
+  "B103.2": "B103.4",
+  "B103.3": "B103.5",
+  "B103.4": "B103.6",
+  "B103.5": "B103.7",
+  "B103.6": "B103.8",
+  "B103.7": "B103.9"
+ },
+ "visual_gate": "80% GATE = ACTUAL VISUALS: nothing in Unit 13 is in the film yet → every panel NEW VISUAL (not yet in film); any panel without a confirmed visual caps at 79. Hadi 2026-12-13 03:47 rules: real lit 3D tubes/cones, no 2D fans, no flat planes/shaded areas, film style of Unit 5 P10–P12; Unit 8 sphere-surface look for the point/zoom; ≤79 until Hadi reviews clear visuals.",
+ "recalls": {
+  "unit-08 B079.3": "about twelve thousand",
+  "unit-08 B079.4": "each arrow shows up as a single point, where it reaches the surface",
+  "unit-12 B099.1 (draft)": "The river rose over its bank.",
+  "unit-09": "chatbots"
+ },
+ "rows": {
+  "lock": 12550,
+  "tx": 12560,
+  "pdf": 12570
+ },
+ "prev_retired_tombstone": {
   "unit_id": "unit-13",
   "title": "The ball bursts: semi-origins",
   "beats": [
-    "B094.1",
-    "B094.2",
-    "B094.3",
-    "B094.4"
+   "B094.1",
+   "B094.2",
+   "B094.3",
+   "B094.4"
   ],
   "beat_count": 4,
   "boundary": {
-    "starts": "B094a back to the ball; arrows get their lengths back and burst (B094a)",
-    "ends": "B094d \"a real model uses one\" origin honesty line (B094d)",
-    "excludes": "B094 and earlier = old unit-16; B094e onward = old unit-18"
+   "starts": "B094a back to the ball; arrows get their lengths back and burst (B094a)",
+   "ends": "B094d \"a real model uses one\" origin honesty line (B094d)",
+   "excludes": "B094 and earlier = old unit-16; B094e onward = old unit-18"
   },
   "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
   "cut_range_s": "CLK by narration (ChatGPT numbering diverges after B068)",
@@ -29,4 +89,5 @@
   "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-17; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5 | 23:40 EST: Hadi confirmed Unit 6 = B057–B065 + B059.1 (23:29), old unit-07 (B063–B065) absorbed; renumbered unit-14→unit-13.",
   "beat_ids_note": "BEAT-IDS-2308: ids per plans/context/BEAT_IDS.md (Hadi 23:08; inserted beats = point numbers, letters = versions)",
   "retired": true
+ }
 }

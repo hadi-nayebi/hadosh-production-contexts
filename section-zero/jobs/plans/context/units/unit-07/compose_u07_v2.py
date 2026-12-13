@@ -63,13 +63,14 @@ def b064(n):   # P9-P15: shared-origin 3D view; labels only (no haze, no planes)
     for w, col in GLOB.items():
         t = np.array(T[w])
         if w == 'house': t = O + (t - O) * 0.62; off = (-80, 0)   # beside the shaft, clear of the material steps at the tip
-        else: off = {'houseboat': (110, -10), 'boatness': (110, 22)}[w]
+        else: off = {'houseboat': (110, -10), 'boatness': (40, 58)}[w]
         cap(pc, (min(max(t[0] + off[0], 80), 1200), min(max(t[1] + off[1], 30), 690)), w, 30, col=(236, 236, 240), font=F_B)
     for st, col in STEPC.items():
         if st in T:
             t = np.array(T[st]); src = np.array(T['house'] if st in ('wood', 'brick', 'stone') else T[{'home': 'houseboat', 'patrol': 'cutter', 'sport': 'sport boat', 'transport': 'boatness'}[st]])
             d = t - src; d = d / (np.linalg.norm(d) + 1e-6); p = t + d * 34
-            cap(pc, (min(max(p[0], 60), 1220), min(max(p[1], 24), 700)), 'toward house' if st == 'home' else st, 22, col=col)   # B073: 'the houseboat's step pointed toward house'
+            p = p + {'patrol': np.array([-40, 8]), 'home': np.array([48, 0]), 'transport': np.array([30, 6])}.get(st, 0)
+            cap(pc, (min(max(p[0], 60), 1220), min(max(p[1], 24), 700)), 'toward house' if st == 'home' else st, 22, col=col, anchor={'patrol': 'rm', 'home': 'lm', 'transport': 'lm'}.get(st, 'mm'))   # B073: 'the houseboat's step pointed toward house'
     if n == 9: cap(pc, (O[0] + 30, O[1] + 46), 'the shared origin', 22, col=(255, 226, 150), anchor='lm')
     if n == 11:
         for m in ('wood', 'brick', 'stone'):

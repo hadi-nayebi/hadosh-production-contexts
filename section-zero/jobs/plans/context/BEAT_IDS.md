@@ -36,3 +36,7 @@
 | B094i | B094.9 |
 | B094j | B094.10 |
 | B097a | B097.1 |
+| B103.0a | B103.1 |
+| B103.0b | B103.2 |
+
+> Unit 13 lock (UNIT13-LOCK row 12550, 2026-12-13 11:33 EST): draft ids B103.1–B103.7 in units/unit-13/TRANSCRIPT_v2–v5.md were shifted +2 (B103.3–B103.9) when the letter ids above became point numbers; they are NOT aliases (they collide with the new ids). The locked map lives in units/unit-13/TRANSCRIPT_LOCKED.md and unit-13.json beat_id_map. Draft files are history only.

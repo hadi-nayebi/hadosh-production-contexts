@@ -13,7 +13,7 @@
    0,
    0.1
   ],
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 2,
@@ -31,7 +31,7 @@
   ],
   "strength": 0.8,
   "alpha": 0.75,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 3,
@@ -50,7 +50,7 @@
   "strength": 0.55,
   "alpha": 0.6,
   "hi_strength": 5,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 4,
@@ -72,7 +72,7 @@
    -0.13,
    0.065
   ],
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 5,
@@ -89,7 +89,7 @@
    0
   ],
   "lens": 40,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 6,
@@ -121,7 +121,7 @@
   "ness_r": 0.014,
   "dim": 0.5,
   "lens": 28,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 7,
@@ -157,7 +157,7 @@
   "dim": 0.5,
   "lens": 28,
   "boatpath": true,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 8,
@@ -189,7 +189,7 @@
   ],
   "ness_len": 0.35,
   "ness_r": 0.016,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 9,
@@ -220,7 +220,7 @@
   ],
   "halo_r": 0.6,
   "dim": 0.45,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 10,
@@ -256,7 +256,7 @@
    "inventions"
   ],
   "dim": 0.4,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 11,
@@ -285,7 +285,7 @@
   ],
   "dim": 0.45,
   "lens": 26,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 12,
@@ -318,7 +318,7 @@
   ],
   "halo_r": 0.7,
   "dim": 0.45,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 13,
@@ -356,7 +356,7 @@
   ],
   "boatpath": true,
   "dim": 0.4,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 14,
@@ -408,7 +408,7 @@
    "hl": 0.4,
    "hr": 0.13
   },
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 15,
@@ -450,7 +450,7 @@
    "G"
   ],
   "lens": 32,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 16,
@@ -476,7 +476,7 @@
    "places"
   ],
   "lens": 32,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 17,
@@ -495,7 +495,7 @@
   "dim": 0.35,
   "boatpath": true,
   "lens": 32,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 18,
@@ -516,7 +516,7 @@
   "boatpath": true,
   "hi_strength": 6,
   "lens": 30,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 19,
@@ -540,7 +540,7 @@
    0.62
   ],
   "lens": 30,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 20,
@@ -569,7 +569,7 @@
   ],
   "ph_r": 0.13,
   "lens": 32,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 21,
@@ -602,7 +602,7 @@
    "inventions"
   ],
   "ph_r": 0.12,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 22,
@@ -632,7 +632,7 @@
   ],
   "ph_r": 0.11,
   "lens": 32,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 23,
@@ -658,7 +658,7 @@
   ],
   "hi_strength": 6,
   "lens": 32,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 24,
@@ -696,7 +696,7 @@
    "feelings"
   ],
   "lens": 30,
-  "samples": 14
+  "samples": 10
  },
  {
   "panel": 25,
@@ -725,6 +725,6 @@
    "feelings"
   ],
   "lens": 30,
-  "samples": 14
+  "samples": 10
  }
 ]

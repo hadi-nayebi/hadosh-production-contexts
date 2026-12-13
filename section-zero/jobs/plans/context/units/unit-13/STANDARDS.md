@@ -1,4 +1,5 @@
 # Unit 13 — STANDARDS for the transcript, PDF and builders
+> BEAT IDS reconciled at lock (UNIT13-LOCK row 12550, 2026-12-13 06:35 EST): ids below are v5 draft ids. Final: B103.0a→B103.1, B103.0b→B103.2, B103.1→B103.3, B103.2→B103.4, B103.3→B103.5, B103.4→B103.6, B103.5→B103.7, B103.6→B103.8, B103.7→B103.9; B103 and B104–B104.6 unchanged. Map: TRANSCRIPT_LOCKED.md / unit-13.json beat_id_map.
 > LOCKED delta 2026-12-13 06:27 EST (TRANSCRIPT_LOCKED.md, Hadi lock): B104.5 +5w/+32c/~7syl as tabled; totals become 310w/1,678c, budget ~108.4s (was ~106.6s v5). All other v5 numbers unchanged.
 
 Row 12459 LEARN-UNIT13-STANDARDS-V5 (Learning), 2026-12-13 06:23 EST.
