@@ -132,6 +132,23 @@ if not _cfiles:  # CTXREV-2143: unit-04/05 crashed FileNotFoundError; refuse cle
     print(f"consolidation_check: {1 + len(_beat_defects)} defect(s), no consolidation*.json in {unit} (no score to quote)")
     sys.exit(1)
 _cfile = max(_cfiles, key=_ver_of)
+# Copied-forward consolidation gate (CTXREV-0513): unit-07 consolidation_v2.json
+# was byte-identical to v1 (internal "version": "v1", score 84.5, desc_v1-era
+# evidence) beside desc_v2; max-internal-version selection read it as v1 and
+# only the keepout defect showed, so the v1 score could be quoted as v2.
+# A versioned filename whose internal version differs, or two consolidation
+# files with identical bytes, is a defect named until re-scored.
+for _q in _cfiles:
+    _m = re.search(r"consolidation_v(\d+)\.json$", _q.name)
+    if _m and _ver_of(_q) != int(_m.group(1)):
+        _beat_defects.append(f"{_q.name}: internal version v{_ver_of(_q)} != filename v{_m.group(1)} "
+                             f"(copied-forward consolidation, score is not this version's)")
+_hashes = {}
+for _q in _cfiles:
+    _h = hashlib.sha256(_q.read_bytes()).hexdigest()
+    if _h in _hashes:
+        _beat_defects.append(f"{_q.name}: byte-identical to {_hashes[_h]} (copied-forward consolidation)")
+    _hashes[_h] = _q.name
 data = json.loads(_cfile.read_text())
 ver = int(re.search(r"\d+", data.get("version", "v0")).group())
 existing = {p.name for p in unit.rglob("*") if p.is_file()}

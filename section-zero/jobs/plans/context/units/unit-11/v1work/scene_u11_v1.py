@@ -54,7 +54,7 @@ def setup(shot):
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
     for c in list(bpy.data.curves): bpy.data.curves.remove(c)
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'
-    sc.cycles.samples = shot.get('samples', 20); sc.cycles.use_denoising = True
+    sc.cycles.samples = shot.get('samples', 20); sc.cycles.use_denoising = False; sc.cycles.max_bounces = 0; sc.cycles.use_adaptive_sampling = True  # emission-only scene: no bounces, no OIDN (machine is CPU-starved)
     sc.render.resolution_x, sc.render.resolution_y = 1280, 720
     sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
     w = sc.world or bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
@@ -134,11 +134,11 @@ def build(shot):
                 vec = V2(du, dv, dd, dep)
                 sw = i in it.get('swap', [])
                 col = it.get('swap_col', '#ff8a5c') if sw else it.get('cols', ['#9dc0ff', '#ffc46b', '#8fe39a', '#c9a8ff', '#7fe6e0', '#ffa78a', '#ffd27a'])[i % 7]
-                arrow([cur, cur + vec], hexrgb(col), r=it.get('r', 0.035), strength=it.get('strength', 2.4) * (1.6 if sw else 1.0), alpha=it.get('alpha', 1.0))
+                arrow([cur, cur + vec], hexrgb(col), r=it.get('r', 0.035), strength=it.get('strength', 2.0) * (1.6 if sw else 1.0), alpha=it.get('alpha', 1.0))
                 pj('%s_w%d' % (it.get('id', 'c'), i), cur + vec * 0.5)
                 cur = cur + vec
             if it.get('total', True):
-                arrow([o, cur], hexrgb(it.get('total_col', GOLD)), r=it.get('r', 0.035) * 1.7, strength=it.get('total_strength', 5.0))
+                arrow([o, cur], hexrgb(it.get('total_col', GOLD)), r=it.get('r', 0.035) * 1.35, strength=it.get('total_strength', 2.6))
                 pj('%s_total' % it.get('id', 'c'), cur); pj('%s_start' % it.get('id', 'c'), o)
             if it.get('ghost'):
                 g = Vector(it['ghost']); arrow([o, o + V2(g[0], g[1], 0, dep)], hexrgb(GOLD), r=0.03, strength=1.2, alpha=0.35)
@@ -150,7 +150,7 @@ def build(shot):
             o = S(it['u'], it['v'], dep); a = V2(0.16, 0.02, 0, dep); b = V2(0.05, 0.12, 0.4, dep)
             arrow([o, o + a], hexrgb('#ffc46b'), r=0.04, strength=2.6); pj('add_boat', o + a * 0.5)
             arrow([o + a, o + a + b], hexrgb('#5fe0d6'), r=0.035, strength=3.2); pj('add_ness', o + a + b * 0.5)
-            arrow([o, o + a + b], hexrgb(GOLD), r=0.055, strength=5.5); pj('add_boatness', o + a + b)
+            arrow([o, o + a + b], hexrgb(GOLD), r=0.05, strength=3.4); pj('add_boatness', o + a + b)
             sphere(o, 0.06, emis(hexrgb('#fff3c4'), 12))
         if k == 'swarm':
             rng = random.Random(it.get('seed', 11))

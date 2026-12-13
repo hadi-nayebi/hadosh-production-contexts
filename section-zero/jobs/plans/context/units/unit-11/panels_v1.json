@@ -95,6 +95,29 @@
     ]
    ],
    "area": 0.075
+  },
+  {
+   "panel": 5,
+   "beat": "B095.3",
+   "img": "p05.jpg",
+   "visual": "new",
+   "balloons": [
+    "That's how a dictionary works. Every word is explained with other words."
+   ],
+   "tags": [
+    "boat =",
+    "house =",
+    "lantern ="
+   ],
+   "balloon_boxes": [
+    [
+     0.332,
+     0.724,
+     0.743,
+     0.897
+    ]
+   ],
+   "area": 0.071
   }
  ]
 }

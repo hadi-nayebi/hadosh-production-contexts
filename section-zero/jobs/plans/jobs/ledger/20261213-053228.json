@@ -1,0 +1,164 @@
+[
+ {
+  "job_id": "CTX-P-B002",
+  "author": "ravi",
+  "files": [
+   "context/B002.md",
+   "context/reports/REVIEW-CTX-P-B002.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B002.md": [
+    42455,
+    42479
+   ],
+   "REVIEW-CTX-P-B002.md": [
+    0,
+    236
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-P-B002 REV-0513 yes,corrected render-blocked",
+  "enqueued_at": 1797157652.9473498
+ },
+ {
+  "job_id": "CTX-P-B005",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-P-B005.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-CTX-P-B005.md": [
+    0,
+    194
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-P-B005 REV-0513",
+  "enqueued_at": 1797157712.324278
+ },
+ {
+  "job_id": "UPDF-CTX-U07-0513",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-UPDF-CTX-U07-0513.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-UPDF-CTX-U07-0513.md": [
+    0,
+    221
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review UPDF-CTX-U07-0513 REV-0513",
+  "enqueued_at": 1797157733.621202
+ },
+ {
+  "job_id": "CTX-GAP-U10-0513",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-GAP-U10-0513.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-CTX-GAP-U10-0513.md": [
+    0,
+    126
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review CTX-GAP-U10-0513 REV-0513",
+  "enqueued_at": 1797157753.6582713
+ },
+ {
+  "job_id": "LAYER-B055-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-LAYER-B055-4.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-LAYER-B055-4.md": [
+    0,
+    227
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review LAYER-B055-4 REV-0513",
+  "enqueued_at": 1797157774.9530814
+ },
+ {
+  "job_id": "LAYER-B063-3-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-LAYER-B063-3-R.md",
+   "jobs/ctx/12088.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-LAYER-B063-3-R.md": [
+    0,
+    215
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "review-failed",
+  "what": "review LAYER-B063-3-R REV-0513",
+  "enqueued_at": 1797157795.5371392
+ },
+ {
+  "job_id": "SYNC-MERGE-0531",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10092.md",
+   "jobs/ctx/12193.md",
+   "jobs/ctx/1511.md",
+   "jobs/ctx/1828.md",
+   "jobs/ctx/1829.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 30,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0532",
+  "author": "ravi",
+  "files": [
+   "context/consolidation_check.py",
+   "context/units/unit-11/panels_v1.json",
+   "context/units/unit-11/v1work/render/p06.proj.json",
+   "context/units/unit-11/v1work/scene_u11_v1.py",
+   "context/units/unit-11/v1work/shots_u11_v1.json"
+  ],
+  "lines_added": 298,
+  "lines_removed": 241,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
