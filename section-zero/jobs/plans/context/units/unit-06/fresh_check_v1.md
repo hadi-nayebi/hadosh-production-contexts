@@ -42,3 +42,27 @@ TOTAL: 12 CONFIRMED (incl. NEW confirmed: 7 built + 5 new) / 21
 6. P06: shift the balloon right by ~8 px to clear the 4th "?" chip.
 7. P01: remove the smudge and sparkle at the bottom arrow tip (≈x550–600, y510–535).
 8. Optional look: P16/P17 origin disc; P20/P21 saturated thick arrow and the navy band; P08/P09 leader gaps at the bottom tip.
+
+## Recheck v1b (2026-12-13 ~02:10 EST)
+Checker: a second fresh subagent (did not build or fix the panels). **Method:** I put each `out/lettered/pNN.jpg` (scaled to 1280×720) next to `groundtruth/v1/nocap_p/pNN.jpg`, at normal brightness and at 3–3.5×. I zoomed 2–5× into every region the v1 report flagged and into any new suspect area. Scratch files are in /tmp/u6r. Coordinates are in the 1280×720 frame. Balloon text was checked against desc_v1.json.
+
+| Panel | Verdict | Issues |
+|---|---|---|
+| 01 | OFF (minor) | **Not fixed.** The white hairline "sparkle" arcs and the dark smudge are still at the bottom arrow tip (≈x558–592, y514–524). The frame tip is clean. Everything else matches. |
+| 04 | OFF | (a) **Not fixed.** The invented yellow-green arrowhead is still on the patrol wire (≈x642–662, y519–545). (b) **New/remaining:** a doubled white ghost arrowhead and smear sits beside the speed (up) arrow tip (≈x620–645, y209–242). There is also a pink/green offset doubling at the bottom tip (≈x560–590, y505–535). The fan scale now matches the frame (up tip y≈228 in both). |
+| 06 | OFF | The 4th "?" chip is now clear. **New:** the balloon moved down-right and its top scallops now cover the bottom of the "size" label (≈x950–1030, y397–405). Its left edge clips the yellow arrowhead tip (≈x857–873, y403–422). Text OK. |
+| 09 | CONFIRMED-NEW | All three axis lines are back: time on board, carrying, and price. The houseboat/cutter leaders at the tip are intact. The dials and axis words are correct. The balloon is now a linked split ("Try price, how much a boat can carry…" / "…and the time people spend on board."), which is allowed; the comma before "and" becomes the ellipsis. Both balloons are clear of the arrows, labels and chips. |
+| 10 | CONFIRMED | The leaders are back in their source colours, the origin ring is gone (soft glow only), and the yellow arrow is intact at the label. The balloon (y≈545–655) is clear of the Transport tips (y≤525). Look only: the systemic dark drop-shadow and hatching along the yellow arrow, plus a faint dark doubled shard at its head (≈x895–905, y125–140). |
+| 11 | CONFIRMED | The long pink Sport arrow (to ≈440,530) and the two long green stems (to ≈722,545 and ≈800,537) are restored. The leaders are coloured, there is no ring, and the yellow arrow is intact. The balloon is clear. Look only: the systemic hatched drop-shadows on the pink/green arrows, and the same faint dark shard at the yellow head as P10. |
+| 12 | OFF | The long pink and green strokes are restored, the leaders are coloured, and the ring is gone. **New:** invented detached yellow "ghost" stripes run parallel to the Staying-aboard arrow, offset to its upper-left, and they show at normal brightness: ≈x665–737, y270–327; ≈x780–828, y180–207; ≈x843–873, y130–153. The frame has a single clean arrow. |
+| 13 | OFF | The origin disc is gone, the green stems are restored, and the label box no longer cuts the arrows. **New:** (a) invented ghost shards and a doubled offset arrowhead around the two yellow tips under the cruise ship: ≈x850–870, y150–172; x882–893, y152–168; x905–940, y147–175. (b) An invented yellow vertical bar at the right end of "Staying aboard" (≈x1192–1200, y189–228). Both balloons have the exact text and are clear. |
+| 19 | OFF (minor) | The balloon moved to the bottom-left and is clear of the house arrowhead and leader (fixed). **New:** an invented black ring with a white centre at the common origin (≈x273–286, y505–517), with an enlarged bright halo. The frame has only a soft glow there. This is the same class as the old P10 ring. |
+
+RECHECK TOTAL: 3/9 CONFIRMED (P09, P10, P11)
+
+**Fixes still needed**
+1. P01: clean the bottom tip (x558–592, y514–524), for example by restoring that box from nocap_p.
+2. P04: remove the arrowhead at x642–662, y519–545 and the ghost at the speed tip (x620–645, y209–242), using a restore box from the frame.
+3. P06: place the balloon so it clears both the 4th chip (x≤912, y≤142) and "size" plus the yellow tip (y≥425 or x≥1040). The lower-right empty area below y≈430, right of x≈880, works.
+4. P12/P13: restore the yellow Staying-aboard arrow region from nocap_p: P12 x660–880, y125–330; P13 x780–945, y120–230 (keep the ship). Remove the bar at x1192–1200 on P13.
+5. P19: remove the origin ring and restore the soft glow (x260–300, y490–530 from nocap_p).

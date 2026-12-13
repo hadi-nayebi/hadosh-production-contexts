@@ -127,7 +127,8 @@ def map3d(n, h, mat, hilite=False, axis_rise=None, tiers=False, labels=True):
     pc.poly(fl, (90, 120, 130), 22); [pc.line(fl[i], fl[(i + 1) % 4], (70, 92, 98), 1.2) for i in range(4)]
     fa = proj((240, 0), 0); ag = proj((0, -155), 0)
     pc.line(C, fa, (102, 120, 116), 1.6); pc.line(C, ag, (102, 120, 116), 1.6)
-    pc.text((fa[0] + 44, fa[1] + 16), 'floor area', 24, col=(203, 215, 207)); pc.text((ag[0] - 4, ag[1] - 22), 'age', 24, col=(203, 215, 207))
+    pc.text((fa[0] + 44, fa[1] + 16), 'floor area', 24, col=(203, 215, 207))
+    if not tiers: pc.text((ag[0] - 4, ag[1] - 22), 'age', 24, col=(203, 215, 207))   # fresh check v1 P8: 'age' half-hidden under the wood plane -> not drawn with tiers
     if tiers:
         for k, m in enumerate(INK):
             q = [proj(c, lv[m]) for c in [(-220, -110), (220, -110), (220, 110), (-220, 110)]]
@@ -171,8 +172,11 @@ def house_cluster(pc, spread, alpha=200, mats=False):
 def p09():   # B071 pull back: the 13 home shafts draw together into the house arrow
     pc = Pic(b064(), 9)
     rng = np.random.default_rng(13); off = rng.normal(0, 1, (13, 2)); off -= off.mean(0)
-    for dx, dy in off * 55: pc.dashed((HT[0] + dx * 1.0, HT[1] + dy * 1.0), (HT[0] + dx * .25, HT[1] + dy * .25), (246, 207, 117), 1.6, dash=5, gap=5, alpha=110)
-    house_cluster(pc, 14, 230)
+    # fresh check v1 P9: radiating dashes read as a burst -> the 13 home tips (where they were up close, faint) each send a small arrow INTO the house tip
+    for dx, dy in np.clip(off, -1.6, 1.6) * 48:
+        a = (HT[0] + dx, HT[1] + dy); pc.glow(a, 4, (246, 207, 117), 120)
+        pc.arrow(a, (HT[0] + dx * .32, HT[1] + dy * .32), (246, 207, 117), 1.4, head=8, alpha=150, rim=False)
+    house_cluster(pc, 6, 230)
     pc.glow(HT, 22, (255, 230, 160), 90)
     return pc.finish()
 MSTEP = {'wood': (-0.86, -0.51), 'brick': (-0.42, -0.91), 'stone': (-0.99, 0.12)}
@@ -226,12 +230,12 @@ def p15():   # B072 boats and houses trace back to one origin
 # ---------------- concept space: 13 directions (B078, B081, B082, B079) ----------------
 OC = (640, 392)
 D13 = {  # name: (colour, angle L0 deg, angle L1 deg, length)
- 'boat': ((244, 214, 236), 12, 18, 245), 'house': (HCOL, 64, 40, 215), 'brick': (INK['brick'], 132, 62, 175),
- 'wood': (INK['wood'], 104, 140, 190), 'stone': (INK['stone'], 158, 162, 200),
- 'patrol': (PCOL['patrol'], 32, -18, 200), 'sport': (PCOL['sport'], -14, -38, 185), 'transport': (PCOL['transport'], -40, -58, 210),
+ 'boat': ((244, 214, 236), 12, 18, 245), 'house': (HCOL, 64, 40, 215), 'brick': (INK['brick'], 88, 62, 175),
+ 'wood': (INK['wood'], 114, 142, 190), 'stone': (INK['stone'], 158, 164, 200),
+ 'patrol': (PCOL['patrol'], -2, -18, 200), 'sport': (PCOL['sport'], -22, -38, 185), 'transport': (PCOL['transport'], -48, -58, 210),
  'home': (PCOL['home'], 48, 96, 165),
  'floor area': ((190, 204, 170), 196, 196, 180), 'size': ((200, 188, 242), 222, 222, 200), 'age': ((140, 214, 204), 244, 242, 185), 'speed': ((222, 224, 230), 268, 262, 175)}
-FAM = [('nature', ['wood', 'stone'], (150, 200, 120), (360, 268)), ('things people make', ['boat', 'house', 'brick'], (240, 200, 120), (930, 178)),
+FAM = [('nature', ['wood', 'stone'], (150, 200, 120), (262, 262)), ('things people make', ['boat', 'house', 'brick'], (240, 200, 120), (930, 178)),
        ('how we describe', ['size', 'age', 'speed'], (180, 170, 240), (400, 640)), ('things people do', ['patrol', 'sport', 'transport'], (110, 190, 230), (930, 640))]
 def tip(name, lay, k=1.0):
     c, a0, a1, L = D13[name]; a = math.radians(a1 if lay else a0); return (OC[0] + math.cos(a) * L * k, OC[1] - math.sin(a) * L * k)

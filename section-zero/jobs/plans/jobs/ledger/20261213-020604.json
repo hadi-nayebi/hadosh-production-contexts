@@ -1,0 +1,177 @@
+[
+ {
+  "job_id": "DASH-IMPROVE-0142",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-IMPROVE-0142.md",
+   "hq/HQ.json",
+   "jobs/ctx/10808.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "DASH-IMPROVE-0142.md": [
+    0,
+    466
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "v100 dashboard fixes snapshot414 HQ alarms lesson L-434",
+  "enqueued_at": 1797145259.6082907
+ },
+ {
+  "job_id": "CTX-W-B023",
+  "author": "ravi",
+  "files": [
+   "context/B023.md",
+   "context/reports/CTX-W-B023.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B023.md": [
+    25759,
+    28351
+   ],
+   "CTX-W-B023.md": [
+    0,
+    956
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B023 workspace PROPOSED x6 + GAPS opened, grep 0->7",
+  "enqueued_at": 1797145388.7480853
+ },
+ {
+  "job_id": "LAYER-B063-B065-1-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10893.md",
+   "stage_inbox/_landed/LAYER-B063-B065-1.json"
+  ],
+  "lines_added": 38,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "row10893 done: reviewer-openable merged proof in _landed entry (commit 1804e05, blob c59f263e 356168B == inbox, validator 9->9, halo credit 0 row10616, head supersession named); gates do not name 10527/10893",
+  "enqueued_at": 1797145437.5307457
+ },
+ {
+  "job_id": "CTX-W-B025",
+  "author": "ravi",
+  "files": [
+   "context/B025.md",
+   "context/reports/CTX-W-B025.md",
+   "jobs/ctx/0025.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B025.md": [
+    22454,
+    25220
+   ],
+   "CTX-W-B025.md": [
+    0,
+    1010
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B025 W workspace PROPOSED rows + gap",
+  "enqueued_at": 1797145455.344111
+ },
+ {
+  "job_id": "CTX-W-B024",
+  "author": "ravi",
+  "files": [
+   "context/B024.md",
+   "context/reports/CTX-W-B024.md",
+   "jobs/ctx/0024.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B024.md": [
+    26849,
+    28859
+   ],
+   "CTX-W-B024.md": [
+    0,
+    620
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B024 ChatGPT workspace PROPOSED rows + coordinate gap",
+  "enqueued_at": 1797145508.4094954
+ },
+ {
+  "job_id": "SYNC-MERGE-0205",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0026.md",
+   "jobs/ctx/0027.md",
+   "jobs/ctx/0028.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0206",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/PROMPTS.md",
+   "context/units/unit-04/comic_v4/media-generation-last-upload-handles.json",
+   "context/units/unit-04/fresh_check_v7.md",
+   "context/units/unit-05/desc_v3.json",
+   "context/units/unit-05/panels_v3/make_v3.py",
+   "context/units/unit-06/fresh_check_v1.md",
+   "context/units/unit-07/newvis_u07.py",
+   "context/units/unit-07/restore_boxes_v1.json",
+   "context/units/unit-08/TRANSCRIPT_v6.md",
+   "context/units/unit-08/TRANSCRIPT_v7.md"
+  ],
+  "lines_added": 1260,
+  "lines_removed": 71,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    24875,
+    26155
+   ],
+   "fresh_check_v7.md": [
+    0,
+    4052
+   ],
+   "fresh_check_v1.md": [
+    8233,
+    12742
+   ],
+   "TRANSCRIPT_v6.md": [
+    0,
+    4491
+   ],
+   "TRANSCRIPT_v7.md": [
+    0,
+    5043
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

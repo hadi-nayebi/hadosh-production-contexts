@@ -115,6 +115,17 @@ def project(p, center, el=90, az=0, scale=1.0, F=2200):
 def save(img, n): img.save(os.path.join(H, f'p{n:02d}.jpg'), quality=93); print('wrote', f'p{n:02d}.jpg')
 
 # ---------------- panels ----------------
+def _inpaint(a, mask, iters=60):
+    fill = a.copy(); known = ~mask
+    for _ in range(iters):
+        if known.all(): break
+        acc = np.zeros_like(fill); cnt = np.zeros(known.shape)
+        for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            k = np.roll(np.roll(known, dy, 0), dx, 1); v = np.roll(np.roll(fill, dy, 0), dx, 1)
+            acc += v * k[..., None]; cnt += k
+        new = (~known) & (cnt > 0); fill[new] = acc[new] / cnt[new][:, None]; known |= new
+    return fill
+
 def p03():
     """B049: grown photo; the old rays/axis-arrows removed; the same 13 flat arrows as P4 drawn on the tray from the axes'
     crossing; Size/History are plain pencil axes; the two boats sit at the teal-green and yellow tips"""
@@ -125,11 +136,16 @@ def p03():
     tray = (yy > 236) & (yy < 632) & (xx > 232) & (xx < 1200)
     boat1 = ((xx - 595) / 84.) ** 2 + ((yy - 551) / 30.) ** 2 < 1; boat2 = ((xx - 938) / 76.) ** 2 + ((yy - 545) / 52.) ** 2 < 1
     boats = boat1 | boat2
-    ray = tray & (((sat > 45) & (diff > 18)) | ((a.min(2) > 200) & (diff > 25) & (sat > 25)))
-    ray = np.asarray(Image.fromarray((ray * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5))) > 0
+    # the v2 rays/axis-arrows, by their own geometry (origin 685,490 -> each old tip), 8 px corridor incl. their soft glow
+    ray = np.zeros((HH, W), bool); o = np.array([685., 490.])
+    for e in ((415, 295), (695, 250), (940, 298), (258, 478), (1188, 510), (932, 614)):
+        e = np.array(e, float); dv = e - o; Lq = (dv ** 2).sum()
+        t = np.clip(((xx - o[0]) * dv[0] + (yy - o[1]) * dv[1]) / Lq, 0, 1.02)
+        dist = np.hypot(xx - (o[0] + t * dv[0]), yy - (o[1] + t * dv[1]))
+        ray |= dist < 8.5
     words = (np.abs(xx - 765) < 52) & (np.abs(yy - 279) < 18) | (np.abs(xx - 1127) < 36) & (np.abs(yy - 541) < 22)
     mask = ray & ~boats & ~words
-    big = np.asarray(src.filter(ImageFilter.MedianFilter(21))).astype(float)
+    big = _inpaint(a, ray)
     fill = np.where(mask[..., None], big, a)
     base = Image.fromarray(fill.clip(0, 255).astype('uint8'))
     d = ImageDraw.Draw(base); O = (685, 490)
@@ -157,12 +173,16 @@ def p03():
 def p05():
     """B049.1 silent: the whole fan (13, one origin) lifts off the photo as one body while the camera tips toward 3D"""
     bg = void_bg(); c = new_canvas(bg)
-    C, el, h = (640, 300), 48, 120
-    floor = [np.array(p) for p in ((-330, -230, -h), (330, -230, -h), (330, 230, -h), (-330, 230, -h))]
+    C, el, h = (640, 260), 40, 210
+    floor = [np.array(p) for p in ((-280, -200, -h), (280, -200, -h), (280, 200, -h), (-280, 200, -h))]
     fq = [c.P(project(p, C, el, scale=1.3)) for p in floor]
-    c.ud.polygon(fq, fill=(238, 228, 200, 70), outline=(245, 236, 206, 150))
+    c.ud.polygon(fq, fill=(240, 228, 196, 92), outline=(248, 238, 208, 170))
     inner = [c.P(project(np.array([p[0] * 0.88, p[1] * 0.84, p[2]]), C, el, scale=1.3)) for p in floor]
-    c.ud.polygon(inner, fill=(214, 220, 196, 60), outline=(150, 185, 160, 110))
+    c.ud.polygon(inner, fill=(226, 218, 196, 70), outline=(120, 170, 140, 130))
+    for gx in np.linspace(-0.88, 0.88, 11):   # the photo's faint tray grid, fading with it
+        c.ud.line([c.P(project(np.array([280 * gx, -200 * 0.84, -h]), C, el, scale=1.3)), c.P(project(np.array([280 * gx, 200 * 0.84, -h]), C, el, scale=1.3))], fill=(130, 175, 150, 70), width=SS)
+    for gy in np.linspace(-0.84, 0.84, 7):
+        c.ud.line([c.P(project(np.array([-280 * 0.88, 200 * gy, -h]), C, el, scale=1.3)), c.P(project(np.array([280 * 0.88, 200 * gy, -h]), C, el, scale=1.3))], fill=(130, 175, 150, 70), width=SS)
     V = fan3d(flat=True)
     o_top, o_bot = project(np.array([0, 0, 0]), C, el, scale=1.3), project(np.array([0, 0, -h]), C, el, scale=1.3)
     for k in range(10):   # one faint dotted lift line under the shared origin
@@ -266,8 +286,9 @@ def p17():
     """B053.1 'Or curving in toward a local origin…': straight shafts arrive nearly parallel from the far left, curve steeply
     into ONE local origin, and the 13 arrows open to the right from it like a bunch, differing only at their tips"""
     src = Image.open(os.path.join(V2, 'p16.jpg')).convert('RGB')
-    s = void_bg('p16.jpg', (0, 60), (1220, 1280))
-    m = Image.new('L', (W, HH), 0); ImageDraw.Draw(m).rectangle([0, 0, W, 182], fill=255); m = m.filter(ImageFilter.GaussianBlur(6))
+    s = void_bg('p26.jpg')
+    mm = np.zeros((HH, W)); mm[:178] = 1; r = np.arange(178, 222); mm[178:222] = (1 - (r - 178) / 44.)[:, None]
+    m = Image.fromarray((mm * 255).astype('uint8'))
     s.paste(src, (0, 0), m)                                 # keep our frame's wireframe boat row along the top
     c = new_canvas(s)
     L = (790, 468); xs = L[0] - 300
@@ -277,7 +298,7 @@ def p17():
         pts = [(x, y0) for x in np.linspace(-10, xs, 12)]
         for t in np.linspace(0, 1, 40)[1:]:
             pts.append((xs + (L[0] - xs) * t, y0 + (L[1] - y0) * t ** 4))
-        c.poly(pts, col, 1.1, 0.26)
+        c.poly(pts, col, 1.3, 0.45)
         r = math.radians(a); tip = (L[0] + ln * math.cos(r), L[1] + ln * math.sin(r))
         c.arrow(L, tip, col, 2.2, 12)
     c.dot(L, 3.6, (250, 245, 225))

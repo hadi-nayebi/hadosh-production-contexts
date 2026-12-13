@@ -1,0 +1,36 @@
+# Unit 8 — concept sphere — transcript v6 (Ravi, 2026-12-13 02:12 EST)
+Hadi 02:00–02:01 on v5: the local-maps → man/woman stretch doesn't connect; don't repeat boats/houses there; we fly the hypersphere surface, recognize familiar local maps, and see their steps all point toward the idea of gender — the picture carries the pairs, the transcript adds only what the picture can't; plural step = 'toward plurality', not 'more than one'. v6 changes only B080–B082.3.
+
+# v5
+Hadi 01:59 on v4: 'we'll come back for it' is rushed; set up properly that we return later to see more of the dimensions. v5 changes ONLY that: B079.4 split into B079.4–B079.6 (what we see / what stays hidden / why we'll return, then hand into the surface fly-over). Rest = v4.
+
+(v4 header below)
+# v4
+Hadi 01:55 on v3: add "the model behind ChatGPT" after GPT (memory hook); hypersphere concept was dropped — bring it back early; fly-over should reveal other LOCAL MAPS as we get closer, and the gender pairs sit in different parts of the sphere yet point the same way; decide whether boat→boats / sail→sailed earn a visual; never say "thirteen" (13 is only for visual ease) — "looking back at a few of these concepts"; the reveal = in a higher dimension they all point one way, and that direction is English; drop the training-text line (belongs to Unit 9 language space/equations). Plus 01:43 no visual notes in narration, 01:44 thoughtful surprise pullback. Not final.
+
+## Decisions
+- **Gender trio kept, spread over the sphere** (man→woman, brother→sister, king→queen each in its own local map, far apart, same step direction) — the visual proves "different places, same direction".
+- **boat→boats kept, sail→sailed dropped.** boat→boats lands in the boat local map the viewer already knows, paired with house→houses in the house map: two known maps, one shared step, no new region to explain. sail→sailed would need a new verb region with no setup.
+- **Training line removed** (Unit 9 B086b already carries it).
+- **No "13"**: ending says "a few of these concepts".
+- **Ending reveal reframed** as a direction, like boatness: up close they point every which way → from far enough away they lean one way → silent pullback → that shared direction is English → English is only one language (hands to Unit 9 B083 untouched).
+
+| beat | narration | visual (picture only) |
+|---|---|---|
+| B079.1 | Now add every concept we know, each with a direction of its own. | arrows multiply from the regrouped set |
+| B079.2 | Together, they shape a ball. Not an ordinary ball: a hypersphere. | ends of arrows form the sphere |
+| B079.3 | Language models like GPT, the model behind ChatGPT, work in about twelve thousand dimensions. | sphere turns; counter ~12,000 |
+| B079.4 | From out here, each arrow shows up as a single point, where it reaches the surface. | stems shrink to points on the surface |
+| B079.5 | But every arrow is a whole path through those twelve thousand dimensions. Where it begins, and what it passes on the way, stays hidden. | one stem glows faintly into the dark interior, then fades (tease only, no multi-origin) |
+| B079.6 | Seeing inside takes a new way of looking, and we'll build it later. For now, let's stay on the surface. | hold, then camera turns toward the surface |
+| B080 | The surface is covered in local maps, and some look familiar. | descend toward the surface; maps resolve |
+| B080.1 | (silent) | fly-over: man/woman map, then far away brother/sister, then king/queen; each pair's step lights as we pass |
+| B082.1 | Each pair sits far from the others. Yet the step inside every one points the same way: toward the idea of gender. | the three steps lift off their maps and line up parallel |
+| B082.2 | Other steps repeat too. Boat to boats, house to houses: one direction, toward plurality. | glide to the boat map, then the house map; same arrow in both |
+| B082.4 | (silent) | rise off the surface |
+| B082.5 | Look back at a few of these concepts. Up close, they point every which way. | a handful of familiar arrows, scattered |
+| B082.6 | But from far enough away, they all lean one way. | stillness, then begin |
+| B082.7 | (silent, ~3 s) | slow pullback into a higher view: the scattered arrows reveal one shared direction (surprise) |
+| B082.8 | That shared direction is English. And English is only one language. | hold; unit ends → Unit 9 B083 boat → barco |
+
+~140 words spoken, ~75 s with three silent beats (estimate).

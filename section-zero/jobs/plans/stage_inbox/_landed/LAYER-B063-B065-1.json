@@ -1,6 +1,6 @@
 {
  "job": "LAYER-B063-B065-1",
- "row": null,
+ "row": 10527,
  "author": "noema",
  "targets": [
   "system/scenes/section-zero/b061-065.json"
@@ -9,7 +9,34 @@
  "queued": "1797140156333-LAYER-B063-B065-1",
  "validator": "validator errors 9 -> 9",
  "json_write": true,
- "note": "queued on muse/sz-next via stage_writer; lands in its next batch",
+ "note": "landed on muse/sz-next commit 1804e05f6ec1d691f2a101e4e447e0dc212bffe8; see merged_proof (blob c59f263ec2d8b9f07ccb71a2f7412e18c17864b7, 356168 B, validator 9 -> 9)",
  "entry_hash": "c3cb50aace77",
- "at": "2026-12-13 00:35:56 EST"
+ "at": "2026-12-13 00:35:56 EST",
+ "merged_proof": {
+  "branch": "muse/sz-next",
+  "commit": "1804e05f6ec1d691f2a101e4e447e0dc212bffe8",
+  "commit_at": "2026-12-13 00:39:25 EST",
+  "ledger": "plans/jobs/ledger/stage-20261213-003925.json",
+  "ledger_entry": "job_id LAYER-B063-B065-1, status landed-staging, files [system/scenes/section-zero/b061-065.json], author noema, commit 1804e05f6ec1d691f2a101e4e447e0dc212bffe8",
+  "target": "system/scenes/section-zero/b061-065.json",
+  "blob_oid_at_commit": "c59f263ec2d8b9f07ccb71a2f7412e18c17864b7",
+  "byte_size": 356168,
+  "inbox_copy": "plans/stage_inbox/LAYER-B063-B065-1/b061-065.json",
+  "inbox_blob_oid": "c59f263ec2d8b9f07ccb71a2f7412e18c17864b7",
+  "inbox_byte_size": 356168,
+  "inbox_sha256": "912aaabd9e8357f51b80ace409bde4fbdc2c5eda0ffabd86cd779085368ea8bb",
+  "validator": "validator errors 9 -> 9 (named, not hidden; json_write true)",
+  "entry_hash_recomputed": "c3cb50aace77",
+  "halo_gap_credit": 0,
+  "halo_credit_note": "halo duplicate of row 10616; gaps_closed credited 0 for this entry (rev0138)",
+  "superseded_at_head": {
+   "head": "c021b2933acdbfb68ec8c96efc7106f657c60b3f",
+   "blob_oid": "55469e3c42ec5683be7483570414545bcc0a024f",
+   "mirror_path": "work/inbox-val/system/scenes/section-zero/b061-065.json",
+   "mirror_byte_size": 356979,
+   "note": "c59f263e is the blob at commit 1804e05, not at current head; later layers moved b061-065.json. Reviewer: open ledger + inbox copy above, or blob c59f263ec2d8b9f07ccb71a2f7412e18c17864b7 at commit 1804e05f6ec1d691f2a101e4e447e0dc212bffe8."
+  },
+  "proof_added_by": "row 10893 LAYER-B063-B065-1-R (redo of 10527, rev0138 effective:no)",
+  "proof_added_at": "2026-12-13 02:02 EST"
+ }
 }
