@@ -1,0 +1,530 @@
+{
+ "1": {
+  "moves": "Top-down tray (Unit 2 end): canoe, yacht, galleon on the wooden size guide; readout [8] under the galleon. Hinge-in from Unit 2.",
+  "keepout": [
+   [
+    0.5,
+    0.12,
+    0.84,
+    0.48
+   ]
+  ]
+ },
+ "2": {
+  "moves": "Readout box grows from [8] to [8, \u22125]: the second number is added (B021 s2). Camera still top-down.",
+  "keepout": [
+   [
+    0.5,
+    0.12,
+    0.84,
+    0.48
+   ]
+  ]
+ },
+ "3": {
+  "moves": "Camera tilts down from top-down to the low tray view; the guide dissolves into a teal number line on a faint grid; the three boats stand on the line, [8, \u22125] under the galleon.",
+  "keepout": [
+   [
+    0.2,
+    0.42,
+    0.9,
+    0.85
+   ]
+  ]
+ },
+ "4": {
+  "moves": "Canoe and yacht fade; the galleon stays on the line near \"Size\" and a brown hand-drawn loop circles its base (B022 'think about the galleon').",
+  "keepout": [
+   [
+    0.64,
+    0.38,
+    0.92,
+    0.7
+   ]
+  ]
+ },
+ "5": {
+  "moves": "A dashed teal vertical guide appears through the galleon: the question 'where could we move it' shows the up/down freedom.",
+  "keepout": [
+   [
+    0.64,
+    0.3,
+    0.92,
+    0.72
+   ]
+  ]
+ },
+ "6": {
+  "moves": "The galleon lifts up the guide to the top of the tray; history axis draws through the centre; handwritten \"Longer history\" (top) and \"More recent designs\" (bottom) write on.",
+  "keepout": [
+   [
+    0.66,
+    0.235,
+    0.82,
+    0.46
+   ],
+   [
+    0.22,
+    0.34,
+    0.45,
+    0.42
+   ]
+  ],
+  "band": 0.6
+ },
+ "7": {
+  "moves": "The yacht arrives on the axis at right below the galleon, dashed line between them (same size, modern design).",
+  "keepout": [
+   [
+    0.66,
+    0.235,
+    0.82,
+    0.46
+   ],
+   [
+    0.22,
+    0.34,
+    0.45,
+    0.42
+   ]
+  ],
+  "band": 0.65
+ },
+ "8": {
+  "moves": "Hold on the same picture while 'Where would it go?' is asked (no motion; frame-identical to P7).",
+  "keepout": [
+   [
+    0.66,
+    0.235,
+    0.82,
+    0.46
+   ],
+   [
+    0.22,
+    0.34,
+    0.45,
+    0.42
+   ]
+  ],
+  "band": 0.65
+ },
+ "9": {
+  "moves": "Yacht settles just below the axis; the small cream runabout lands lower-left, dashed guide to the yacht (small, modern side).",
+  "keepout": [
+   [
+    0.66,
+    0.235,
+    0.82,
+    0.46
+   ],
+   [
+    0.22,
+    0.34,
+    0.45,
+    0.42
+   ],
+   [
+    0.24,
+    0.56,
+    0.38,
+    0.72
+   ]
+  ],
+  "band": 0.65
+ },
+ "10": {
+  "moves": "Dashed guides turn solid: galleon-to-yacht (history) and runabout-to-yacht (size) are compared on the plane.",
+  "keepout": [
+   [
+    0.66,
+    0.235,
+    0.82,
+    0.46
+   ],
+   [
+    0.22,
+    0.34,
+    0.45,
+    0.42
+   ],
+   [
+    0.24,
+    0.56,
+    0.38,
+    0.72
+   ]
+  ],
+  "band": 0.65
+ },
+ "11": {
+  "moves": "Guides return to dashed; the centre dot appears where the axes cross, ready for arrows (B027 'draw an arrow').",
+  "keepout": [
+   [
+    0.66,
+    0.235,
+    0.82,
+    0.46
+   ],
+   [
+    0.22,
+    0.34,
+    0.45,
+    0.42
+   ],
+   [
+    0.24,
+    0.56,
+    0.38,
+    0.72
+   ]
+  ],
+  "band": 0.65
+ },
+ "12": {
+  "moves": "Three brown arrows draw from the centre to galleon, yacht and runabout, with dashed projections to the axes.",
+  "keepout": [
+   [
+    0.66,
+    0.235,
+    0.82,
+    0.46
+   ],
+   [
+    0.22,
+    0.34,
+    0.45,
+    0.42
+   ],
+   [
+    0.24,
+    0.56,
+    0.38,
+    0.72
+   ]
+  ],
+  "band": 0.65
+ },
+ "13": {
+  "moves": "Arrows hold; projections fade (direction now the subject).",
+  "keepout": [
+   [
+    0.66,
+    0.235,
+    0.82,
+    0.46
+   ],
+   [
+    0.22,
+    0.34,
+    0.45,
+    0.42
+   ],
+   [
+    0.24,
+    0.56,
+    0.38,
+    0.72
+   ]
+  ],
+  "band": 0.65
+ },
+ "14": {
+  "moves": "Teal kayak and red-brown canoe drop into the upper-left quarter (small, long histories).",
+  "keepout": [
+   [
+    0.66,
+    0.235,
+    0.82,
+    0.46
+   ],
+   [
+    0.22,
+    0.34,
+    0.45,
+    0.42
+   ],
+   [
+    0.22,
+    0.44,
+    0.46,
+    0.58
+   ]
+  ],
+  "band": 0.6
+ },
+ "15": {
+  "moves": "Hold while 'Which way would their arrows point?' is asked (frame-identical to P14).",
+  "keepout": [
+   [
+    0.66,
+    0.235,
+    0.82,
+    0.46
+   ],
+   [
+    0.22,
+    0.34,
+    0.45,
+    0.42
+   ],
+   [
+    0.22,
+    0.44,
+    0.46,
+    0.58
+   ]
+  ],
+  "band": 0.6
+ },
+ "16": {
+  "moves": "Two arrows draw to kayak and canoe, almost the same way; the older three arrows dim.",
+  "keepout": [
+   [
+    0.66,
+    0.235,
+    0.82,
+    0.46
+   ],
+   [
+    0.22,
+    0.34,
+    0.45,
+    0.42
+   ],
+   [
+    0.22,
+    0.44,
+    0.46,
+    0.58
+   ]
+  ],
+  "band": 0.6
+ },
+ "17": {
+  "moves": "The yacht's arrow darkens and points a clearly different way (larger, more recent).",
+  "keepout": [
+   [
+    0.66,
+    0.235,
+    0.82,
+    0.46
+   ],
+   [
+    0.22,
+    0.34,
+    0.45,
+    0.42
+   ],
+   [
+    0.22,
+    0.44,
+    0.46,
+    0.58
+   ]
+  ],
+  "band": 0.6
+ },
+ "18": {
+  "moves": "Everything dims except dashed drops from kayak and canoe to the size axis with a small double chevron: one number only says bigger/smaller.",
+  "keepout": [
+   [
+    0.66,
+    0.235,
+    0.82,
+    0.46
+   ],
+   [
+    0.22,
+    0.34,
+    0.45,
+    0.42
+   ],
+   [
+    0.22,
+    0.44,
+    0.46,
+    0.58
+   ]
+  ],
+  "band": 0.6
+ },
+ "19": {
+  "moves": "A brown loop circles kayak+canoe; dashed drops to size and a dotted line across to history show 'alike in more than one way'.",
+  "keepout": [
+   [
+    0.66,
+    0.235,
+    0.82,
+    0.46
+   ],
+   [
+    0.22,
+    0.34,
+    0.45,
+    0.42
+   ],
+   [
+    0.22,
+    0.44,
+    0.46,
+    0.58
+   ]
+  ],
+  "band": 0.6
+ },
+ "20": {
+  "moves": "Boats clear; arrows become thin lines to paper word tags: coracle, kayak, canoe, longship, galleon, runabout, yacht.",
+  "keepout": [
+   [
+    0.21,
+    0.35,
+    0.88,
+    0.47
+   ]
+  ],
+  "band": 0.34
+ },
+ "21": {
+  "moves": "More tags join (trireme, carrack, speedboat, houseboat, hovercraft); kayak+canoe lines glow green (same way); a green line runs to hovercraft.",
+  "keepout": [
+   [
+    0.21,
+    0.35,
+    0.88,
+    0.47
+   ]
+  ],
+  "band": 0.34
+ },
+ "22": {
+  "moves": "Canoe and hovercraft lines highlighted pointing almost opposite ways (on screen frame \u2248 P21; the canoe\u2013hovercraft emphasis is weak).",
+  "keepout": [
+   [
+    0.21,
+    0.35,
+    0.88,
+    0.47
+   ]
+  ],
+  "band": 0.34
+ },
+ "23": {
+  "moves": "Hold on 'Yet both are boats.' (frame-identical to P22).",
+  "keepout": [
+   [
+    0.21,
+    0.35,
+    0.88,
+    0.47
+   ]
+  ],
+  "band": 0.34
+ },
+ "24": {
+  "moves": "Shutter sound (220.7 s): the picture is snapped and a small photo thumbnail pins at top-left 'for later'.",
+  "keepout": [
+   [
+    0.21,
+    0.35,
+    0.88,
+    0.47
+   ],
+   [
+    0.0,
+    0.0,
+    0.2,
+    0.18
+   ]
+  ],
+  "band": 0.34
+ },
+ "25": {
+  "moves": "Thumbnail stays; back to the tray, full fan of tags, viewer invited to spot another similar pair.",
+  "keepout": [
+   [
+    0.21,
+    0.35,
+    0.88,
+    0.47
+   ],
+   [
+    0.0,
+    0.0,
+    0.2,
+    0.18
+   ]
+  ],
+  "band": 0.34
+ },
+ "26": {
+  "moves": "Speedboat tag tints orange, houseboat tag mint; their two short arrows draw red-orange and teal, almost side by side.",
+  "keepout": [
+   [
+    0.21,
+    0.35,
+    0.88,
+    0.47
+   ]
+  ],
+  "band": 0.34
+ },
+ "27": {
+  "moves": "Hold on the pair while 'Which one would you expect to move faster?' is asked.",
+  "keepout": [
+   [
+    0.21,
+    0.35,
+    0.88,
+    0.47
+   ]
+  ],
+  "band": 0.34
+ },
+ "28": {
+  "moves": "Hold on the pair (audio owed: old take plays a longer sentence here).",
+  "keepout": [
+   [
+    0.21,
+    0.35,
+    0.88,
+    0.47
+   ]
+  ],
+  "band": 0.34
+ },
+ "29": {
+  "moves": "The speedboat tag slides up-right toward the centre; its arrow swings away from the houseboat's, showing size/history would change \u2014 then snaps back.",
+  "keepout": [
+   [
+    0.21,
+    0.35,
+    0.88,
+    0.47
+   ]
+  ],
+  "band": 0.34
+ },
+ "30": {
+  "moves": "Today: the B035 end frame simply holds (no motion, no audio). PROPOSED (not built): a faint warm shimmer lifts straight up off the speedboat tag on 'its own direction', axis labels glint on 'perpendicular to both', then a ~1 s still hold on 'Can you find it?'.",
+  "keepout": [
+   [
+    0.21,
+    0.35,
+    0.88,
+    0.47
+   ]
+  ],
+  "band": 0.34
+ },
+ "31": {
+  "moves": "B036 camera drop under way: low angle across a new speedboat/houseboat tray with Size and History axes and readout [6, 2]; 'You guessed it again.' lands as the drop begins.",
+  "keepout": [
+   [
+    0.38,
+    0.33,
+    0.95,
+    0.95
+   ]
+  ]
+ }
+}
