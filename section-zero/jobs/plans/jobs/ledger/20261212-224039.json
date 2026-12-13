@@ -1,0 +1,138 @@
+[
+ {
+  "job_id": "TLDR-2155",
+  "author": "ravi",
+  "files": [
+   "context/B049.md",
+   "context/B052.md",
+   "context/B053.md",
+   "context/B055.md",
+   "context/B056.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/9845.md",
+   "jobs/ctx/9855.md"
+  ],
+  "lines_added": 161,
+  "lines_removed": 111,
+  "beat_bytes": {
+   "B049.md": [
+    196477,
+    199975
+   ],
+   "B052.md": [
+    142950,
+    145949
+   ],
+   "B053.md": [
+    168660,
+    175761
+   ],
+   "B055.md": [
+    160650,
+    167488
+   ],
+   "B056.md": [
+    136113,
+    141110
+   ]
+  },
+  "steps": [
+   "?/done: B049+B052+B053+B055+B056 Unit5 v5 churn gaps closed plan-ready, src alias sweep"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "lessons L-382..388 applied/taught",
+  "enqueued_at": 1797130956.2635975
+ },
+ {
+  "job_id": "CONVERGE-2205-1212",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B053.md",
+   "context/B056.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/9866.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B053/B056 duplicate gap copies stamped citing TRANSCRIPT_v8, hub 22:08, lessons L-381..L-388",
+  "enqueued_at": 1797131380.5418506
+ },
+ {
+  "job_id": "UPDF-CTX-2213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/9895.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797133040.2145424
+ },
+ {
+  "job_id": "DASH-XCHK-STALE-2230",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/9967.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal row for flag 2145-2 xchk stale, owner teamwork deadline 23:37",
+  "enqueued_at": 1797133042.898753
+ },
+ {
+  "job_id": "SYNC-MERGE-2240",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3229.md",
+   "jobs/ctx/7172.md",
+   "jobs/ctx/8494.md",
+   "jobs/ctx/9069.md",
+   "jobs/ctx/9089.md",
+   "jobs/ctx/9447.md",
+   "jobs/ctx/9449.md",
+   "jobs/ctx/9561.md",
+   "jobs/ctx/9563.md",
+   "jobs/ctx/9571.md",
+   "jobs/ctx/9698.md",
+   "jobs/ctx/9708.md",
+   "jobs/ctx/9738.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 13 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2240",
+  "author": "ravi",
+  "files": [
+   "context/hub_cache.json",
+   "context/units/unit-04/build_pdf_u04.py",
+   "context/units/unit-05/groundtruth/words.json"
+  ],
+  "lines_added": 977,
+  "lines_removed": 33,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

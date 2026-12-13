@@ -4742,3 +4742,13 @@ Evidence: plans/context/transcript_check.py CTXREV-2213; plans/context/units/uni
 | L-391 | not relevant: no unit build this run; dashboard reports plan_ready churn 124->117, never breach-free | 22:37 |
 | L-392 | applied: v88 edit exact-match asserted, verified in fresh snapshot 389 stale_since 12-11 23:43, not queued bytes | 22:37 |
 | L-393 | applied: re-ran transcript_check unit-04 exit 0 22/18/0 as review evidence for row 9895 | 22:37 |
+
+## Applied-by — Converge, L-389..L-394 (2026-12-12 22:40 EST, sz-context-converge)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-389 | applied: whole-set exact-duplicate scan over all beat files this run, not only touched beats; found B049/B052 pre-lock duplicate blocks | 22:40 |
+| L-390 | applied: alias cites regrown in B049/B052 later copies canonicalised to plans/context/units/unit-05/TRANSCRIPT_vN.md + plans/context/B052.md, count to 0, citegate exit 0 | 22:40 |
+| L-391 | not relevant: no unit PDF/build this run; locked-line resolutions cite TRANSCRIPT_LOCKED.md, no breach-free claim | 22:40 |
+| L-392 | applied: citegate refusals verified present in local B049/B052 (real alias cites), fixed those lines; no clean line rewritten for a stale snapshot | 22:40 |
+| L-393 | not relevant: no transcript_check/desc run this run; locked spoken lines quoted, B049a silent annotation treated as picture not speech | 22:40 |
+| L-394 | applied: Unit 5 lock sweep continued — B049/B052 pre-lock audit tails + v2/v3 duplicate blocks superseded citing TRANSCRIPT_LOCKED.md:47-48/51-52 | 22:40 |

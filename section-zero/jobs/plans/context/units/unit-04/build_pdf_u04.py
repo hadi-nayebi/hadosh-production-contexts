@@ -57,12 +57,7 @@ def occupancy(frame_path, iw, ih, thr=34, grow=9, free_below=None):
     o = (np.asarray(occ) > 0).astype('int64')
     if free_below: o[int(free_below * ih):, :] = 0   # tray front rim + table wood below the content: still setting, never content
     return np.pad(o.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
-def place_zones(img, balloons, keepout, frame_path, area_max=0.20, free_below=None):
-    """Unit 1 lettering (Lt.layout/Lt.draw, LETTERING_STANDARD sizes) placed by code where OUR frame is still, empty background:
-    a balloon may not touch any sharp content in the frame (occupancy mask) nor a keep-out box, nor the other balloon.
-    Top-most then left-most spot wins (reading order: balloon 2 right of / below balloon 1). Raises if impossible."""
-    assert len(balloons) <= 2
-    iw, ih = img.size; S = occupancy(frame_path, iw, ih, free_below=free_below); placed, log = [], []
+def _place_all(img, balloons, keepout, S, iw, ih, placed, ban):
     free = lambda x0, y0, x1, y1: S[y1, x1] - S[y0, x1] - S[y1, x0] + S[y0, x0] == 0
     for bi, text in enumerate(balloons):
         best = None
@@ -76,6 +71,7 @@ def place_zones(img, balloons, keepout, frame_path, area_max=0.20, free_below=No
                         if not free(xx, yy, xx + w, yy + h): continue
                         fb = (xx / iw, yy / ih, (xx + w) / iw, (yy + h) / ih)
                         if any(Lt.overlap(fb, k) for k in keepout): continue
+                        if bi == 0 and any(Lt.overlap((xx, yy, xx + w, yy + h), k) for k in ban): continue
                         if any(Lt.overlap((xx - 14, yy - 14, xx + w + 14, yy + h + 14), q[2]) for q in placed): continue
                         if bi and placed and not (xx >= placed[0][0] or yy >= placed[0][2][3]): continue
                         best = (xx, yy, (xx, yy, xx + w, yy + h), L); break
@@ -83,6 +79,23 @@ def place_zones(img, balloons, keepout, frame_path, area_max=0.20, free_below=No
             if best: break
         if not best: raise SystemExit(f'no clear balloon spot for: {text}')
         placed.append(best)
+
+def place_zones(img, balloons, keepout, frame_path, area_max=0.20, free_below=None):
+    """Unit 1 lettering (Lt.layout/Lt.draw, LETTERING_STANDARD sizes) placed by code where OUR frame is still, empty background:
+    a balloon may not touch any sharp content in the frame (occupancy mask) nor a keep-out box, nor the other balloon.
+    Top-most then left-most spot wins (reading order: balloon 2 right of / below balloon 1). Raises if impossible."""
+    assert len(balloons) <= 2
+    iw, ih = img.size; S = occupancy(frame_path, iw, ih, free_below=free_below); log = []
+    ban = []
+    for attempt in range(8):  # backtrack: if balloon 2 finds no spot, balloon 1 may not reuse that spot
+      placed = []
+      try:
+        _place_all(img, balloons, keepout, S, iw, ih, placed, ban); break
+      except SystemExit:
+        if len(placed) == 1 and len(balloons) == 2: ban.append(placed[0][2]); continue
+        raise
+    else: raise SystemExit(f'no clear balloon spot for: {balloons[-1]}')
+
     area = sum(q[3]['w'] * q[3]['h'] for q in placed) / (iw * ih)
     assert area <= area_max, f'balloon area {area:.0%} > {area_max:.0%}'
     BOXES['_last'] = [q[2] for q in placed]
@@ -92,7 +105,7 @@ def place_zones(img, balloons, keepout, frame_path, area_max=0.20, free_below=No
     log.append(f'area {area:.0%}, keep-outs + frame content clear')
     return log
 LETTERED, BOXES = {}, {}
-GT = lambda p: os.path.join(H, 'groundtruth', 'v1', f"p{p['panel']:02d}.jpg")
+GT = lambda p: os.path.join(H, 'groundtruth', 'v1', f"p{p.get('occ_frame', p['panel']):02d}.jpg")
 def panel_at(pg, d, p, x, yv):
     im = Image.open(os.path.join(fr, p['img'])).convert('RGB').resize((pw, ph))
     base = im.copy(); tries = [p['balloons']]
