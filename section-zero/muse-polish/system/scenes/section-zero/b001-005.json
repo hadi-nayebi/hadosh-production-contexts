@@ -384,7 +384,7 @@
           "children": [
            {
             "type": "image",
-            "id": "b8-transformer",
+            "id": "b007-sign-language-models",
             "box": [
              2.768,
              31,
@@ -459,7 +459,7 @@
           "children": [
            {
             "type": "image",
-            "id": "transformer-warm",
+            "id": "b007-sign-warm",
             "box": [
              2.768,
              31,
@@ -599,7 +599,7 @@
           "children": [
            {
             "type": "image",
-            "id": "handoff-transformer",
+            "id": "b007-sign-handoff",
             "box": [
              2.768,
              31,
@@ -1396,7 +1396,7 @@
       ]
      },
      {
-      "id": "crt-screen-the-transformer",
+      "id": "crt-screen-language-models",
       "type": "group",
       "time": [
        23.9,
