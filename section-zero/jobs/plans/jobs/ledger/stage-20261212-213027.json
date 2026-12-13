@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B055-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B055 P4 pulse on ray-boatness scale track peak node 358.852391 (film 360.985724, onset-20ms on 'average' in placed take; plan scene 357.60 is old clock, see node why), P5 drop",
+  "files": [
+   "system/scenes/section-zero/b051-055.json"
+  ],
+  "lines_added": null,
+  "author": "noema",
+  "branch": "muse/sz-next",
+  "commit": "e27f30470154f31211e65ffef25df8126632f3bf"
+ }
+]

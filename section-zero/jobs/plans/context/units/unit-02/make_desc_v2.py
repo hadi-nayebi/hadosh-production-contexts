@@ -78,5 +78,6 @@ D['merge_credit'] = ("Noema: boundary position (noema_boundary_position.md, r-16
 D['asr_log'] = asr_log
 for p in D["panels"]:
     if p["panel"] == 23 and True: p["low_band"] = [0.77, 0.985]; p["keepout"].append([0.36, 0.05, 0.48, 0.19])  # recap counter; top band blocked
+import sys; sys.path.insert(0, os.path.join(H, 'tools')); import keepouts_v2; keepouts_v2.apply(D['panels'])
 json.dump(D, open(os.path.join(H, 'desc_v2.json'), 'w'), indent=1, ensure_ascii=False)
 print('\n'.join(asr_log)); print(len(P), 'panels')

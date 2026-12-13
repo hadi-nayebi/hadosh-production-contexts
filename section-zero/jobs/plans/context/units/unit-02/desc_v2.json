@@ -86,7 +86,20 @@
    "frame_t": 45.3,
    "frame": 1359,
    "note": "",
-   "keepout": [],
+   "keepout": [
+    [
+     0.31,
+     0.36,
+     0.85,
+     0.58
+    ],
+    [
+     0.72,
+     0.62,
+     0.8,
+     0.8
+    ]
+   ],
    "moves": "Yacht and galleon stickers have landed with labels; numerals 2 and 4 printed under the line, 8 still fading in (45.3 s).",
    "balloon_text": [
     "Say canoe is two, yacht is four, and galleon is eight."
@@ -109,7 +122,20 @@
    "frame_t": 49.5,
    "frame": 1485,
    "note": "",
-   "keepout": [],
+   "keepout": [
+    [
+     0.31,
+     0.36,
+     0.85,
+     0.58
+    ],
+    [
+     0.48,
+     0.58,
+     0.55,
+     0.95
+    ]
+   ],
    "moves": "A small dark-green counter '4' arrives under the 4; a thin stroke runs up from the 4 toward the yacht label (lookup).",
    "balloon_text": [
     "Give the computer a four and this list, and it can look up the word yacht."
@@ -132,7 +158,20 @@
    "frame_t": 52.8,
    "frame": 1584,
    "note": "",
-   "keepout": [],
+   "keepout": [
+    [
+     0.31,
+     0.36,
+     0.85,
+     0.58
+    ],
+    [
+     0.57,
+     0.53,
+     0.65,
+     0.66
+    ]
+   ],
    "moves": "The yacht label turns dark green with cream letters; the small '4' counter sits on the line just right of the 4 (between the 5th and 6th ticks), tied to the yacht label — a name tag.",
    "balloon_text": [
     "So one number can serve as a name tag."
@@ -155,7 +194,14 @@
    "frame_t": 56.0,
    "frame": 1680,
    "note": "",
-   "keepout": [],
+   "keepout": [
+    [
+     0.24,
+     0.58,
+     0.86,
+     0.8
+    ]
+   ],
    "moves": "Boats and labels have lifted away; only the bare line and numerals 2, 4, 8 remain and hold through the question.",
    "balloon_text": [
     "But suppose you only had the numbers."
@@ -178,7 +224,14 @@
    "frame_t": 58.9,
    "frame": 1767,
    "note": "",
-   "keepout": [],
+   "keepout": [
+    [
+     0.24,
+     0.58,
+     0.86,
+     0.8
+    ]
+   ],
    "moves": "Same still picture as P6 (frame 58.9 s pixel-identical to 56.0 s): the bare 2, 4, 8 hold. (Same comic panel reused.)",
    "balloon_text": [
     "What could they tell you about the meanings of the words?"
@@ -201,7 +254,20 @@
    "frame_t": 62.8,
    "frame": 1884,
    "note": "",
-   "keepout": [],
+   "keepout": [
+    [
+     0.24,
+     0.42,
+     0.8,
+     0.68
+    ],
+    [
+     0.24,
+     0.58,
+     0.86,
+     0.8
+    ]
+   ],
    "moves": "A folding brass rule lies 0→4 along the line, hinge at 4; its second arm swings up toward 8 (twice four).",
    "balloon_text": [
     "Look at four and eight. Eight is twice four."
@@ -224,7 +290,20 @@
    "frame_t": 66.0,
    "frame": 1980,
    "note": "",
-   "keepout": [],
+   "keepout": [
+    [
+     0.44,
+     0.27,
+     0.85,
+     0.58
+    ],
+    [
+     0.24,
+     0.58,
+     0.86,
+     0.8
+    ]
+   ],
    "moves": "Rule now straight 0→8, hinge at 4; yacht card back above 4, galleon card above 8.",
    "balloon_text": [
     "Was there anything in the word galleon that meant twice a yacht?"
@@ -381,7 +460,14 @@
    "frame_t": 82.6,
    "frame": 2478,
    "note": "LOCKED (Hadi 19:19); audio swap row 8954",
-   "keepout": [],
+   "keepout": [
+    [
+     0.24,
+     0.55,
+     0.8,
+     0.8
+    ]
+   ],
    "moves": "On screen now (existing video, frame 82.6 s): the cards have cleared; only the brass rule and the teal numerals 2, 4, 8 remain on the line. PROPOSED motion for this new line (not in the video yet): hold the bare line; on 'arithmetic relationship' the rule's hinge at 4 gives one soft pulse and a faint 'x2' arc draws from 4 to 8; on 'a single word' the ghost outlines of the three word tags flash once above the line and vanish.",
    "balloon_text": [
     "The arithmetic relationship was there before we put a single word on the line."
@@ -403,7 +489,14 @@
    "frame_t": 86.0,
    "frame": 2580,
    "note": "",
-   "keepout": [],
+   "keepout": [
+    [
+     0.22,
+     0.32,
+     0.88,
+     0.94
+    ]
+   ],
    "moves": "Rule and line cleared: empty tray (86.0 s). The size guide has not arrived yet while the first sentence is spoken.",
    "balloon_text": [
     "Maybe we could choose the numbers more carefully.",
@@ -427,7 +520,20 @@
    "frame_t": 90.5,
    "frame": 2715,
    "note": "",
-   "keepout": [],
+   "keepout": [
+    [
+     0.28,
+     0.3,
+     0.85,
+     0.58
+    ],
+    [
+     0.66,
+     0.58,
+     0.8,
+     0.72
+    ]
+   ],
    "moves": "Wooden size guide slid in; canoe (small), yacht (medium), galleon (large) stand on its stops; brass index arrow travels right as 'farther right means larger'.",
    "balloon_text": [
     "Now farther right means larger."

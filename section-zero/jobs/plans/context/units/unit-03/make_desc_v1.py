@@ -56,6 +56,25 @@ for i, (b, pcs, note, anchor) in enumerate(P, 1):
     if i == 1: ft = round(t1 - 0.2, 2)
     out.append(dict(panel=i, beat=b, text=' '.join(pcs), balloons=pcs, balloon_text=pcs, words=len(' '.join(pcs).split()),
                     t0=round(t0, 2), t1=round(t1, 2), frame_t=ft, frame=round(ft * 30), note=note, keepout=[], moves=''))
+
+# v1 split (balloon space): P9 and P10 carry 27/23 words and the screen changes between their sentences, so each becomes
+# two panels at the real moments: 9a/10a = first sentence (own frame), 9/10 = second sentence (existing frame).
+spl = []
+for p in out:
+    if p['panel'] in (9, 10):
+        q = [norm(x) for x in p['balloons'][0].split()]
+        pos = 0
+        a0, a1 = find(p['balloons'][0]) if False else (None, None)
+        # first-sentence span from ASR
+        for k in range(len(toks) - len(q) + 1):
+            if toks[k:k + len(q)] == q and W[k]['t0'] >= p['t0'] - 0.05: a0, a1 = W[k]['t0'], W[k + len(q) - 1]['t1']; break
+        fa = round(a1 - 0.25, 2)
+        spl.append(dict(p, panel=f"{p['panel']}a", img=f"p{p['panel']:02d}a.jpg", text=p['balloons'][0], balloons=[p['balloons'][0]],
+                        balloon_text=[p['balloons'][0]], words=len(q), t0=round(a0, 2), t1=round(a1, 2), frame_t=fa, frame=round(fa * 30)))
+        b = p['balloons'][1]
+        spl.append(dict(p, text=b, balloons=[b], balloon_text=[b], words=len(b.split()), t0=round(next(w['t0'] for w in W if w['t0'] > a1), 2)))
+    else: spl.append(p)
+out = spl
 assert all(len(x.split()) <= 20 for p in out for x in p['balloons']) and all(len(p['balloons']) <= 2 for p in out)
 assert all(p['words'] <= 30 for p in out)
 clips = {'B021':(123.31,130.9),'B022':(131.015,138.115),'B023':(138.715,146.01),'B024':(146.365,151.975),'B025':(152.275,160.25),

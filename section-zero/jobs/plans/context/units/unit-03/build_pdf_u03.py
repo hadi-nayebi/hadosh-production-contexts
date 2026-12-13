@@ -4,6 +4,7 @@ written description, strengths/weaknesses, appendices). usage: build_pdf_u03.py 
 import json, sys, os, math, textwrap
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'unit-01'))
 import lettering as Lt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import place_u03 as PU
 from PIL import Image, ImageDraw, ImageFont
 fr, out, ver = sys.argv[1:4]
 D = json.load(open(os.path.join(H, 'desc_v1.json'))); C = json.load(open(os.path.join(H, 'consolidation.json'))); P = D['panels']
@@ -48,7 +49,7 @@ pages.append(pg)
 # storyboard
 def panel_at(pg, d, p, x, yv):
     im = Image.open(os.path.join(fr, p.get('img', f"p{p['panel']:02d}.jpg"))).convert('RGB').resize((pw, ph))
-    log, _ = Lt.place(im, p['balloons'], p['keepout'], band=p.get('band', 0.27)); LOG.append(f"P{p['panel']}: " + ' | '.join(log))
+    log, _ = PU.place(im, p['balloons'], p['keepout'], band=p.get('band', 0.27)); LOG.append(f"P{p['panel']}: " + ' | '.join(log))
     pg.paste(im, (x, yv)); d.rectangle([x, yv, x + pw, yv + ph], outline=INK, width=7)
     n = p['note']
     tag = ' · hinge-in (Unit 2)' if n.startswith('hinge-in') else ' · hinge-out (Unit 3 ends)' if n.startswith('hinge-out') else \
@@ -71,7 +72,7 @@ def draw_timeline(d, ty):
         else: d.rectangle([X(a), rows['speech'], X(z), rows['speech'] + 60], outline=RED, width=6)
     for p in P:
         d.polygon([(X(p['frame_t']), rows['panels']), (X(p['frame_t']) - 12, rows['panels'] + 26), (X(p['frame_t']) + 12, rows['panels'] + 26)], fill=INK)
-        d.text((X(p['frame_t']) - 12, rows['panels'] + 32 + (p['panel'] % 2) * 34), str(p['panel']), font=fnt(26, True), fill=INK)
+        d.text((X(p['frame_t']) - 12, rows['panels'] + 32 + (int(str(p['panel']).rstrip('a')) % 2) * 34), str(p['panel']), font=fnt(26, True), fill=INK)
     for t in (124.26, 251.08):
         d.line([X(t), ty + 95, X(t), ty + 470], fill=RED, width=6)
     d.text((x0, ty + 540), 'Red lines: unit starts 124.3 s (after "You guessed it right.") · ends ~251.1 s today; once the B035a take lands everything after B035 shifts ~+3 s. Pink box = B035a slot (proposed).', font=fnt(32), fill=GREY)
