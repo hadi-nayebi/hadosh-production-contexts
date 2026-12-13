@@ -1,0 +1,147 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-005925.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch fc7667a ledger (1 jobs)",
+  "enqueued_at": 1797141565.793969
+ },
+ {
+  "job_id": "ATOM-B012-EASE-KIND",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B012-EASE-KIND.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B012-EASE-KIND.md": [
+    0,
+    1890
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: 59.35->80.2s opacity ease linear->standard queued 1797141500713, census linear>0.3 149->148 target 1->0",
+  "enqueued_at": 1797141590.9070187
+ },
+ {
+  "job_id": "TX-B048-R",
+  "author": "ravi",
+  "files": [
+   "context/B048.md",
+   "context/reports/TX-B048-R.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B048.md": [
+    46014,
+    47295
+   ],
+   "TX-B048-R.md": [
+    0,
+    785
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "keep: TX verdict in B048.md ## TX, script 5.0 syl/s in band corrected to 17 syl staging 5.14, on-screen CRT entry, Unit4 locked no ALT",
+  "enqueued_at": 1797141753.3070006
+ },
+ {
+  "job_id": "CTX-SC-B016-020",
+  "author": "ravi",
+  "files": [
+   "context/B016.md",
+   "context/reports/CTX-SC-B016-020.md",
+   "jobs/ctx/2401.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B016.md": [
+    27646,
+    30017
+   ],
+   "CTX-SC-B016-020.md": [
+    0,
+    1383
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B016 only: 4 S/C rows from b016-020 PLAN upstream + PLN fixes, neighbours checked, no new gaps",
+  "enqueued_at": 1797141789.9206858
+ },
+ {
+  "job_id": "REVIEW-TLDR-1639",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7948.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "effective yes 3/3 closures verified score_beat B002 0.909 plan_ready gaps_open 0",
+  "enqueued_at": 1797141808.5301287
+ },
+ {
+  "job_id": "SYNC-MERGE-0104",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2403.md",
+   "jobs/ctx/8514.md",
+   "jobs/ctx/8554.md",
+   "jobs/ctx/8564.md",
+   "jobs/ctx/8574.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0104",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/units/unit-07/TRANSCRIPT_LOCKED.md",
+   "context/units/unit-08/UNIT8_UNDERSTANDING.md"
+  ],
+  "lines_added": 109,
+  "lines_removed": 40,
+  "beat_bytes": {
+   "TRANSCRIPT_LOCKED.md": [
+    0,
+    4760
+   ],
+   "UNIT8_UNDERSTANDING.md": [
+    0,
+    1168
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

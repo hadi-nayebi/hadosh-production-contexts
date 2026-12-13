@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ATOM-B012-EASE-KIND",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: ATOM-B012-EASE-KIND 59.35->80.2s opacity ease linear->standard, endpoints unchanged",
+  "files": [
+   "system/scenes/section-zero/b011-015.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "fc7667ab073bb9ee4db8719af1dd4ca274e5026d"
+ }
+]
