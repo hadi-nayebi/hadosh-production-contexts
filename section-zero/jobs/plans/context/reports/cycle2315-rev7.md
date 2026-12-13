@@ -1,0 +1,7 @@
+## Review rev7 cycle2315 B078 append (different-worker)
+1. PASS frontmatter beat B078, collection b076-080, plan_ready yes, passes_done 17, gaps_open 0, sources_read 0, updated 2026-12-12 15:57, wc -l 785 — sed -n '2,8p' matches each field exactly and wc recount is 785 — plans/context/B078.md:2
+2. PASS narration "Size and age can have directions too. So can location, or speed, the third number we gave each boat." is 19 words and 100 chars incl. spaces/punctuation — sed -n '24p' shows the line verbatim; manual recount 19 words / 100 chars — plans/context/B078.md:24
+3. PASS ARC-10 (Sphere), size/age/location (and speed) get directions, naming concept space, room for many more, B078 opens ARC-10 accumulation toward the sphere — sed -n '23p' gives ARC-10 (Sphere) with size, age, location directions and naming concept space; speed is in the narration line and the opens-ARC-10 statement is corroborated in-file — plans/context/B078.md:23
+4. PASS plain OPEN count 32, non-blocking — grep recount: 63 lines containing OPEN minus 31 also containing CLOSED = 32; sed -n '88p', '138p', '403p' each show a plain-OPEN mention with no CLOSED on the line — plans/context/B078.md:88
+5. PASS stale-gap check, no honest new closure, gaps_closed=0, gaps_open 0 stands — grep recount: 22 counted gap bullets carrying OPEN, all 22 also carrying CLOSED, 0 unstamped; sed -n '396,397p' and '666,668p' confirm CLOSED stamps on the same lines, with 666 carrying the second GAPCLOSE-B078-1735 stamp — plans/context/B078.md:666
+wrong=0/5 plan_ready=no
