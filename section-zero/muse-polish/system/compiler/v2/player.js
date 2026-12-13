@@ -941,8 +941,50 @@
       return out;
     }
 
+    // camera_turn (generic, video-agnostic): node.camera_turn.turn {keys:[{t,k}], yaw_to, tilt_deg, ease, pivot}
+    // rotates the space camera about a fixed pivot so the bundle swings about that point (the pivot projects to
+    // the same screen point at every k). k=1 is the space camera as authored; k=0 is tilted tilt_deg away from
+    // it about the yaw_to axis ("world.right"=[1,0,0], "world.forward"=[0,1,0], "world.up"=[0,0,1], z-up spaces;
+    // or axis:[x,y,z]). pivot: [x,y,z], a space point name, or "junction" = the space point "junction" if it
+    // exists, else the world origin (the common arrow origin). Keys are read on the node clock t; ease
+    // "smoothstep" = the player's smooth ease. Never put this in node.camera (a named-camera string).
+    const turn = n.camera_turn && n.camera_turn.turn;
+    function turnK(t) {
+      const keys = turn.keys || [];
+      if (!keys.length) return 1;
+      if (t <= keys[0].t) return keys[0].k;
+      for (let i = 1; i < keys.length; i++) {
+        if (t <= keys[i].t) {
+          const u = clamp01((t - keys[i - 1].t) / (keys[i].t - keys[i - 1].t));
+          const e = easeFn(turn.ease === 'smoothstep' ? 'smooth' : turn.ease)(u);
+          return keys[i - 1].k + (keys[i].k - keys[i - 1].k) * e;
+        }
+      }
+      return keys[keys.length - 1].k;
+    }
+    function applyTurn(C, t, G) {
+      if (!turn || C.affine) return C;
+      const k = clamp01(turnK(t)), ang = (turn.tilt_deg || 0) * (1 - k) * D2R;
+      if (!ang) return C;
+      const AXES = { 'world.right': [1, 0, 0], 'world.forward': [0, 1, 0], 'world.up': [0, 0, 1] };
+      const axis = V3.norm(turn.axis || AXES[turn.yaw_to] || [1, 0, 0]);
+      let pivot = turn.pivot;
+      if (pivot === 'junction') pivot = space.pts.junction !== undefined ? space.point('junction', G) : [0, 0, 0];
+      else if (typeof pivot === 'string') pivot = space.point(pivot, G);
+      else if (!Array.isArray(pivot)) pivot = [0, 0, 0];
+      // rotate the camera by -ang about (pivot, axis): equivalent to rotating the bundle by +ang about the
+      // fixed pivot, so the pivot's screen position never moves. Rodrigues' formula.
+      const rot = v => {
+        const c = Math.cos(ang), s = Math.sin(ang);
+        return V3.add(V3.add(V3.mul(v, c), V3.mul(V3.cross(axis, v), -s)), V3.mul(axis, V3.dot(axis, v) * (1 - c)));
+      };
+      return Object.assign({}, C, {
+        eye: V3.add(pivot, rot(V3.sub(C.eye, pivot))),
+        right: rot(C.right), up: rot(C.up), view: rot(C.view),
+      });
+    }
     function drawAt(G, t) {
-      const C = space.camera(G, scene.spec.size); let all = [];
+      const C = applyTurn(space.camera(G, scene.spec.size), t, G); let all = [];
       // T10: prims with layer:"ground" (e.g. a table/floor plane) draw first, in declaration order, under every depth-sorted prim
       for (const q of prims) { const gr = q.p.layer === 'ground' ? 1 : 0; all = all.concat(items(q, C, t, G).map((it, j) => Object.assign(it, { o: q.k * 1e6 + j, gr }))); }
       if (n.depthSort !== false && !C.affine) all.sort((a, b) => (b.gr - a.gr) || (a.gr ? a.o - b.o : 0) || (b.depth - a.depth) || (a.o - b.o));   // painter's order, stable
@@ -966,7 +1008,8 @@
         }
         mainCtx.setTransform(dpr, 0, 0, dpr, -bx * dpr, -by * dpr);
       }
-      scene.geom[n.id || ('space3d#' + scene.geomCount)] = { space: n.space, box: [bx, by, w, h], strokes: geomOut.slice() };
+      scene.geom[n.id || ('space3d#' + scene.geomCount)] = { space: n.space, box: [bx, by, w, h], strokes: geomOut.slice(),
+        ...(turn ? { cameraTurnK: +clamp01(turnK(t)).toFixed(6) } : {}) };
     };
   }
 

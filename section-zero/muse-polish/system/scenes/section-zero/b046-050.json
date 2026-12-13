@@ -165,6 +165,10 @@
      {
       "layer": "b050-void",
       "why": "computer void background (ATOM-B050-2)"
+     },
+     {
+      "layer": "b050-arrows",
+      "why": "13-arrow bundle turning about the fixed junction, names hidden (ATOM-B050-1-X-R row 12023, camera_turn.turn consumed by generic player space3d layer)"
      }
     ]
    },
@@ -211,9 +215,461 @@
      332.194068
     ],
     "camera_turn": {
-     "turn": {"keys": [{"t": 323.575, "k": 0}, {"t": 326.020, "k": 1}], "yaw_to": "world.right", "tilt_deg": 85, "ease": "smoothstep", "pivot": "junction", "why": "ATOM-B050-1: render.py:91-101,174-177; shot_clock pose 10.0->13.2 = beat+0.256->+2.701 s, node clock (plan keys 320.956->323.401 shifted +2.619 with B050 node window; B035.1 insert +5.6 film leaves node clock unchanged); one eased bundle turn, no dolly, junction fixed; parked under camera_turn.turn because player node camera is a named-camera string and an object throws unknown camera (measured render fail 2026-12-13), generic arrow-bundle layer to read camera_turn"}
+     "turn": {"keys": [{"t": 325.85235, "k": 0}, {"t": 328.29735, "k": 1}], "yaw_to": "world.right", "tilt_deg": 85, "ease": "smoothstep", "pivot": "junction", "why": "ATOM-B050-1: render.py:91-101,174-177; shot_clock pose 10.0->13.2 = beat+0.256->+2.701 s, node clock (plan keys 320.956->323.401 shifted +2.619 with B050 node window; B035.1 insert +5.6 film leaves node clock unchanged); one eased bundle turn, no dolly, junction fixed; parked under camera_turn.turn because player node camera is a named-camera string and an object throws unknown camera (measured render fail 2026-12-13), generic arrow-bundle layer to read camera_turn; keys shifted +2.27735 by ATOM-B050-1-X-R row 12023 with the TX-B019-PROPERTY retime (node window 325.596693-332.194068) so beat-relative +0.256->+2.701 is preserved, unshifted keys would end before the node starts"}
     },
     "why": "ATOM-B050-2: computer void under B050 (render.py:17-19; cut@317.3-320.3 arrows on dark void, B050.md visual.cut_sequence); node clock = film - 2.133333, same window as skel-cap-b050; ARC-5"
+   },
+   {
+    "id": "b050-arrows",
+    "type": "space3d",
+    "space": "b052",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     325.596693,
+     332.194068
+    ],
+    "camera_turn": {
+     "turn": {
+      "keys": [
+       {
+        "t": 325.85235,
+        "k": 0
+       },
+       {
+        "t": 328.29735,
+        "k": 1
+       }
+      ],
+      "yaw_to": "world.right",
+      "tilt_deg": 85,
+      "ease": "smoothstep",
+      "pivot": "junction",
+      "why": "ATOM-B050-1-X-R row 12023: same turn keys as b050-void.camera_turn.turn (323.575->326.020 shifted +2.27735 with TX-B019-PROPERTY retime, beat-relative +0.256->+2.701 preserved), now consumed by the generic player space3d camera_turn layer (player.js applyTurn, SPACE3D.md s7); k=0 tilted 85deg about world.right from the authored b052 camera, k=1 authored camera, junction (o052 at origin before its B052 recede keys) fixed on screen, no dolly, names hidden"
+     }
+    },
+    "tracks": {
+     "opacity": [
+      [
+       325.596693,
+       0
+      ],
+      [
+       325.85235,
+       1,
+       "smooth"
+      ]
+     ]
+    },
+    "prims": [
+     {
+      "id": "b050-ray-canoe",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-canoe",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#62ae8f",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#84ebc1",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#7ddfb7",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "b050-ray-kayak",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-kayak",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#9586cf",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#cab6ff",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#bfacff",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "b050-ray-galleon",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-galleon",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#c49257",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#ffc676",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#fbbb6f",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "b050-ray-yacht",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-yacht",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#5ca9c4",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#7ce5ff",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#76d8fb",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "b050-ray-runabout",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-runabout",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#c67389",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#ff9bb9",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#fe93af",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "b050-ray-coracle",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-coracle",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#a1b26a",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#daf18f",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#cee487",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "b050-ray-longship",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-longship",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#748dc9",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#9dbfff",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#94b5ff",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "b050-ray-carrack",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-carrack",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#bfaf6c",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#ffec93",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#f5e08b",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "b050-ray-trireme",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-trireme",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#a686ae",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#e1b6eb",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#d5acdf",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "b050-ray-speedboat",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-speedboat",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#63b8b4",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#86f9f4",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#7febe7",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "b050-ray-houseboat",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-houseboat",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#c48467",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#ffb38c",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#fba984",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "b050-ray-hovercraft",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-hovercraft",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#a5a6ac",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#dfe0e9",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#d3d4dc",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "b050-ray-cutter",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-cutter",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#99ab69",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#d0e88e",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#c4db86",
+       "size": "depth",
+       "refDepth": 1000
+      },
+      "tracks": {
+       "opacity": [
+        [
+         325.85235,
+         0
+        ],
+        [
+         326.10235,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "_why": "13th arrow: withheld at k=0, revealed as the turn starts (render.py:114-117 cutter at progress==0 skipped; B050.md concept.13-arrow-completion); 12 arrows at k=0, 13 after"
+     },
+     {
+      "id": "b050-junction",
+      "kind": "dots",
+      "names": [
+       "o052"
+      ],
+      "dotPx": 5.6,
+      "fill": "#b1bdab",
+      "widthMode": "depth",
+      "refDepth": 1000
+     }
+    ],
+    "why": "ATOM-B050-1-X-R row 12023: B050 arrow bundle on the void (B050.md visual.cut_sequence cut@317.3-320.3: 13 coloured arrows from one glowing junction, NO name tags, bundle turns about fixed junction, arrows swing up/down; render.py:91-101,174-177). Reuses space b052 (same 13 tip points + o052 junction + identity colours as b052-fan prims, copied without its B052 pulse tracks) so the fan is continuous into B051/B052; o052 samples its first key [0,0,0] until the B052 recede, so the junction is fixed through B050. Node window retimed +2.27735 with TX-B019-PROPERTY (325.596693-332.194068, same window as b050-void); ARC-5"
    },
    {
     "id": "b047-corner",
