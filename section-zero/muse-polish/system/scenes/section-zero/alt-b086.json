@@ -4,7 +4,8 @@
   "SKEL-FIX-B086 (row 5751): fork/rejoin re-pinned to B086 start/end after the gap-in fix (584.675->584.481521, 589.015->588.821521).",
   "SKEL-FIX-B086a-B086b-SMALL (row 6020, 2026-12-12): rejoin re-pinned to B086a start 587.973177.",
   "TX-U07-LOCK row 10628: fork/rejoin shifted -16.273427 s with the Unit 7 retime.",
-  "TX-U08-LOCK row 11021: fork/rejoin retimed +53.096002 s with everything after locked Unit 8 span."
+  "TX-U08-LOCK row 11021: fork/rejoin retimed +53.096002 s with everything after locked Unit 8 span.",
+  "TX-U09-LOCK row 11236: fork/rejoin re-pinned to locked B086 [682.964857, 690.20869]; option A is now the locked wording, option B is a pre-lock alternate (stale, ALT rework later)."
  ],
  "variants": {
   "alt-b086": {
@@ -12,8 +13,8 @@
    "job": "ALT-ADD-B086",
    "fork_beat": "B086",
    "rejoin_beat": "B086.1",
-   "fork": 683.374483,
-   "rejoin": 687.7374,
+   "fork": 682.964857,
+   "rejoin": 690.20869,
    "default": "a",
    "decided": null,
    "options": [
