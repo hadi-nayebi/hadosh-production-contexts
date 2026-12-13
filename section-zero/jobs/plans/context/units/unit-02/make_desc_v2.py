@@ -33,6 +33,8 @@ fix = {5: "The yacht label turns dark green with cream letters; the small '4' co
        10: "Labels trade mid-move: the canoe (just left of 4, about 3) overlaps the yacht at 4 while the galleon lifts off the 8.",
        22: "Recap: the dark-green '4' counter sits at the top of the tray immediately left of the 'c. 1600' tag, its cord and key pointing toward that tag; the guide below keeps its marker at right."}
 for n, t in fix.items(): P[n - 1]['moves'] = t
+P[19].update(img='p20a.jpg', frame_t=103.0, frame=3090, moves="The galleon slides back to the right on its carriage; the brass marker runs right along the guide with a short teal arrow pointing right (size gets larger). New in-window frame 103.0 s (v1 frame 105.8 s was after the line).")
+P[21].update(img='p21a.jpg', frame_t=108.0, frame=3240, moves="Recap: the yacht's tag turns dark green and the small '4' counter sits tied beside it: the number identifies the word (frame 108.0 s). By 110 s the counter moves up beside the 'c. 1600' tag. Guide below keeps its marker at right.")
 # 3 ASR times
 norm = lambda w: re.sub(r"[^a-z0-9']", '', w.lower().replace('’', "'"))
 num = {'two': '2', 'four': '4', 'eight': '8'}
