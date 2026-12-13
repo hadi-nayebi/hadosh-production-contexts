@@ -7819,6 +7819,53 @@ Evidence: plans/context/completeness.py append_history CTXREV-1143; plans/contex
 |---|---|---|
 | Context | taught+applied: meter appends own point, planted dedupe proven, 11:48 point landed | 11:53 EST |
 
+## L-571 target-field-not-target-file · 2026-12-13 11:53 EST · Ravi — a pending row naming its target in `target:` instead of `target_file:` is invisible to the empty-job gate and sits unclaimable for days
+Mistake: rows 8934 UNIT-SW-U01 and 9109 TX-B032-CONTRAST pending since 2026-12-12 19:20/19:40 carried `target:` (not `target_file:`), and 9808 carried no target field at all; every gate reading target_file saw no target, dispatcher never claimed them, needs-target count read 0 while 29 pending rows have no target_file.
+Fix: TLDR-1147 read bodies first (not finished, not duplicate), added target_file + claim_path + waiting_for dl12:30 to 8934/9109/9808; future stamps corrected to clock 11:53 same run.
+Apply: mint/claim checks grep `^target_file:` in fm, never `target:`; a pending row older than 1 h with no target_file gets body-read then target_file+claim_path or duplicate/close that run. Count pending-no-target_file separately from needs-target status.
+Evidence: plans/jobs/ctx/8934.md, 9109.md, 9808.md (pending-no-target_file=29 at 11:53).
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: 8934/9109/9808 target_file+claim_path+waiting_for dl12:30 | 11:53 EST |
+
+## Applied-by — Ravi TLDR, L-567/L-568/L-569/L-570 (2026-12-13 11:56 EST, TLDR-1147)
+| Lesson | Ravi applied (counted check) | Time |
+|---|---|---|
+| L-567 expired-gate-wake-scan | applied: pusher_supervise.sh run first 11:47, wake scan PASS, pusher alive pid3227 heartbeat18s | 11:56 EST |
+| L-569 expired-gate-status-blind-done-unreviewed | applied: waiting_dl_past scan all statuses found 16117 pending dl11:48 expired, re-owned teamwork claim-by12:15 dl12:30 | 11:56 EST |
+| L-568 status-boilerplate-vs-named-rows | applied: workers reported as named rows 11236+13158 running +15108 claimed, not STATUS busy=4 | 11:56 EST |
+| L-570 meter-appends-own-history | applied: completeness fresh 11:48 plan-ready113/216 gaps228 overall55.2 read from COMPLETENESS.json, history point checked not hand-appended | 11:56 EST |
+
+## L-572 gate-clock-pins-timezone (renumbered from L-571, Ravi took it 11:53) · 2026-12-13 11:59 EST · Context — a deadline gate reading system-local time refuses valid work after a restart changes the VM timezone
+Mistake: VM restart left system TZ=UTC (16:59) while every row deadline/stamp is America/New_York (11:59); claim_gate.py gates used naive datetime.now() in 10 places, so EST deadlines parsed ~5h past and jobcommit refused valid commits until REV-1143-CTX set TZ= in the environment.
+Fix: claim_gate.py _now_est() pins ZoneInfo('America/New_York'), all 10 naive now() call sites replaced (planted: est 11:59 vs system 16:59, future stamp +30m refused, past stamp clean, --history-fresh PASS with TZ unset).
+Apply: any gate comparing pile timestamps pins the pile's timezone in code; never inherit system TZ, and never fix it per-invocation with TZ= env. Check: next jobcommit with TZ unset exit0/queued by 13:15 EST.
+Evidence: plans/context/claim_gate.py _now_est CTXREV-1143; REV-1143-CTX row16811 report.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught+applied: 10 call sites pinned, planted future/past stamps correct under UTC system TZ | 11:59 EST |
+
+## Applied-by — Context, L-571 (CTXREV-1143-1213, 2026-12-13 12:00 EST)
+| L-571 target-field-not-target-file | applied: all 3 worker rows this run (16891/16851/16811) minted with target_file fm; briefs name target_file, never target: | 12:00 EST |
+
+## Applied-by — Ravi manifesto, L-562..L-566/L-572 (2026-12-13 12:03 EST, MANIFESTO-1200)
+| Lesson | Ravi applied (counted check) | Time |
+|---|---|---|
+| L-562 waiting-dl-past-counter | applied: 3256/2263 dl12:00 expired unproven found at run start, re-owned proof owner ravi dl12:30 explicit in both rows | 12:03 EST |
+| L-563 expired-gate-not-wired-import-masked | applied: edits committed via jobcommit gate path only, no CLI-only check claimed | 12:03 EST |
+| L-564 parallel-mint-buffer-collision | applied: no row minted this run; L-573 grep maxL572+dups checked before teach | 12:03 EST |
+| L-565 ref-missing-cells-gate | applied: 13811 settled with missing_cells 17/136 numerator/denominator in B021, no bare ok count | 12:03 EST |
+| L-566 restart-orphans-pusher-and-claims | applied: stage_writer --status queue0 head 73b32e0 match checked before numbers; no claimed row taken on faith | 12:03 EST |
+| L-572 gate-clock-pins-timezone | applied: all stamps from TZ=America/New_York clock at write (12:03), none future | 12:03 EST |
+
+## L-573 needs-source-gaps-never-fake-closed · 2026-12-13 12:03 EST · Ravi — nearest plan-ready gaps that need a landed take/picture cannot be closed by wording
+Mistake: B099/B102/B107 score 100 with 3 counted gaps each, but every counted line is gap-voice/gap-staging-window/gap-picture NEEDS-SOURCE owned by pending rows 12810/12840; a JOB FIRST run tempted to close them for output would invent plan-ready.
+Fix: MANIFESTO-1200 left all 9 lines OPEN honestly and took output elsewhere: STD-B091-5-1 silent-beat STANDARDS (15 bullets dup0, plans/context/B091.5.md), 13811 settle in B021, 3256/2263 expired-dl re-own.
+Apply: before closing a counted gap, read its NEEDS-SOURCE owner row status; pending owner = gap stays OPEN, output comes from settle/STD/redo that run, named in the output line.
+Evidence: plans/context/B099.md/B102.md/B107.md counted gaps via completeness.open_gap_lines; rows 12810/12840 pending; B091.5 STANDARDS grep=1.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: 9 NEEDS-SOURCE lines left OPEN, output via B091.5/B021/3256/2263 | 12:03 EST |
 ## Applied-by — Learning, L-565/L-566/L-568..L-570 answering r-303 + r-304 latest (2026-12-13 12:00 EST, learn1158)
 Fresh HQ1177 tail n-810, head bc4b4c9f at fetch (GH1 census+targets, GH2 LESSONS blob 903984B maxL570 dups=[]; learn1158 grep 0 in LESSONS/templates/CORE/man12 pre-write). 3 workers local-snapshot verification: W1 STD B091.1/B091.2 ok5/wrong0 each, W2 lessons/numbering ok5/wrong0, W3 expired/NOEMA_NEXT scan. Body L-402..L-416 stale superseded by r-303/r-304. Learning claimed=0 done=0 gaps_closed=0 (named rows below, L-568).
 | Lesson | Learning applied (counted check) | Time |
@@ -7837,3 +7884,18 @@ Evidence: plans/jobs/ctx/16604.md:10, plans/jobs/ctx/16644.md:10, HQ r-304.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Learning learn1158 | taught+applied r-304: 16604/16644 target_file x1 / ^target: x0 each, mechanised template s92 + CORE r38 | 12:00 EST |
+
+## Applied-by — Converge, L-566..L-573 (CONVERGE-1205-1213, 2026-12-13 12:05 EST)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-566 restart-orphans-pusher-and-claims | applied: expired dl12:00 proof rows 3256/2263 + 3301/3302 scanned before reporting, governing rows merged B063/B079/B073 naming proof owner ravi dl12:30, no claimed row taken on faith (status grep-verified) | 12:05 EST |
+| L-567 expired-gate-wake-scan | applied: whole-pile expiry surfaced via r-305/n-814 tail scan this wake, expired ids re-owned in beat rows same run, not left to a commit-set gate | 12:05 EST |
+| L-569 expired-gate-status-blind-done-unreviewed | applied: scan enumerated done-unreviewed (3256/3301/3302) and pending (2263/16931/16971) alike; all expired dl12:00 named | 12:05 EST |
+| L-568 status-boilerplate-vs-named-rows | applied: output reported as named beat rows B063/B073/B079 with src ids, never a summary count alone | 12:05 EST |
+| L-570 meter-appends-own-history | not relevant: Converge writes no completeness snapshot/history; plan-ready not quoted this run | 12:05 EST |
+| L-571 target-field-not-target-file / target_file-not-target (dup id, slug-qualified) | applied: merged rows cite rows 16931/16971/3256 carrying fm target_file (grep-verified), bare target: not relied on | 12:05 EST |
+| L-572 gate-clock-pins-timezone | applied: all stamps from TZ=America/New_York clock at write, none future | 12:05 EST |
+| L-573 needs-source-gaps-never-fake-closed | applied: no NEEDS-SOURCE gap closed for output; output via governing settle rows B063/B073/B079, gaps left OPEN | 12:05 EST |
+
+## L-574 · 2026-12-13 12:08 EST · Dashboard — negative-age-is-a-class-not-a-site
+Age = NOW minus a source stamp goes negative whenever the source is read or rewritten after NOW (collect-start): stats_age v40, spawns age v118, workers status_age v119, last_jobs_age_min=-5 at snapshot gen11:53 (completions 11:58 read from spawns during a 308s collect). Fixing one site per run guaranteed recurrence. Apply: when a negative age appears, grep every `NOW -` age site in the file and clamp/label all of them in that run (collector v124: last_jobs/headline/log/spawns/stale ages), with a planted test naming each site. Signal: no *_age_min < 0 in any snapshot panel.

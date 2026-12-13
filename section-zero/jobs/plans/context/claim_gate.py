@@ -3,6 +3,16 @@
 prod==5 rev==8 refetch==0 planned gh<=4, minted rows > max existing and
 absent from ctx rows + last-20 HQ bodies, canonical dup-hash prev!=this."""
 import hashlib, os, re, sys
+def _now_est():
+    """CTXREV-1143: VM system TZ is UTC after restart; every deadline/stamp in
+    the pile is America/New_York. Naive datetime.now() parsed EST deadlines
+    ~5h past and refused valid commits (REV-1143-CTX). Pin EST here."""
+    import datetime as _dt
+    try:
+        from zoneinfo import ZoneInfo
+        return _dt.datetime.now(ZoneInfo('America/New_York')).replace(tzinfo=None)
+    except Exception:
+        return _dt.datetime.now()
 def canon(body):
     return hashlib.sha256(re.sub(r'this [0-9a-f]{8}','this 00000000',body).encode()).hexdigest()[:8]
 def gate(prod,rev,refetch,gh_planned,minted,maxrow,existing_rows,hq_bodies,prev_body,this_body):
@@ -117,7 +127,7 @@ def gate_status_age(log_text, now_hm=None, max_age=15):
     if now_hm:
         nh,nm=[int(x) for x in now_hm.split(':')]
     else:
-        import datetime; d=datetime.datetime.now(); nh,nm=d.hour,d.minute
+        import datetime; d=_now_est(); nh,nm=d.hour,d.minute
     sh,sm=[int(x) for x in ms[-1]]
     age=(nh*60+nm)-(sh*60+sm)
     if age<0: age+=1440
@@ -287,7 +297,7 @@ def gate_claim(rows,lane,plans=None,now=None,recent_claims=None,cap=CLAIM_CAP,wi
                 from zoneinfo import ZoneInfo
                 now=datetime.datetime.now(ZoneInfo('America/New_York')).replace(tzinfo=None)
             except Exception:
-                now=datetime.datetime.now()
+                now=_now_est()
         elif isinstance(now,str):
             now=datetime.datetime.strptime(now,'%Y-%m-%d %H:%M')
         recent_claims=0
@@ -319,7 +329,7 @@ def gate_xchk_age(log_text, now_hm=None):
     n=re.search(r'noema xchk:?\s*(\d+)',last)
     if not m: return [f"xchk-age REFUSED: unparseable xchk line {last[:80]}"]
     if not n or int(n.group(1))<5: return [f"xchk-age REFUSED: xchk sample n={n.group(1) if n else '?'} <5"]
-    now=_dt.datetime.now() if not now_hm else _dt.datetime.strptime(now_hm,'%H:%M')
+    now=_now_est() if not now_hm else _dt.datetime.strptime(now_hm,'%H:%M')
     then=now.replace(hour=int(m.group(1)),minute=int(m.group(2)),second=0,microsecond=0)
     age=(now-then).total_seconds()/60
     if age<0: age+=1440
@@ -331,7 +341,7 @@ def gate_future_stamps(text, now_str=None):
     11:33 at 07:13, dash-flag-0713-1): refuse YYYY-MM-DD HH:MM >5m ahead of
     now; lines naming a deadline/by/due are exempt."""
     import datetime as _dt
-    now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _dt.datetime.now()
+    now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _now_est()
     errs=[]
     for i,line in enumerate((text or "").splitlines(),1):
         if re.search(r"deadline|\bby\b|due",line,re.I): continue
@@ -350,7 +360,7 @@ def gate_revived_pending(plans=None, scope_rows=None, now_str=None, max_age_min=
     max_age_min with no claim_path: line; fresh or claim_path rows pass."""
     import datetime as _dt, glob as _g, os  # audit70: os was undefined on import (CLI __main__ masked it); jobcommit import would refuse all
     plans=plans or os.path.expanduser("~/workspace/section-zero/polish/plans")
-    now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _dt.datetime.now()
+    now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _now_est()
     errs=[]
     for jf in sorted(_g.glob(os.path.join(plans,"jobs/ctx/[0-9]*.md"))):
         m=re.match(r"(\d+)\.md$",os.path.basename(jf))
@@ -378,7 +388,7 @@ def gate_pending_claim_path(plans=None, scope_rows=None, now_str=None, max_age_m
     Refuse pending fill/redo rows older than max_age_min with no claim_path."""
     import datetime as _dt, glob as _g, os  # audit70: os was undefined on import (CLI __main__ masked it); jobcommit import would refuse all
     plans=plans or os.path.expanduser("~/workspace/section-zero/polish/plans")
-    now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _dt.datetime.now()
+    now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _now_est()
     errs=[]
     for jf in sorted(_g.glob(os.path.join(plans,"jobs/ctx/[0-9]*.md"))):
         m=re.match(r"(\d+)\.md$",os.path.basename(jf))
@@ -406,7 +416,7 @@ def gate_stale_claim(plans=None, scope_rows=None, now_str=None, max_age_min=90):
     in the future (L-533). Flip, execute, or name the owner row."""
     import datetime as _dt, glob as _g, os  # audit70: os was undefined on import (CLI __main__ masked it); jobcommit import would refuse all
     plans=plans or os.path.expanduser("~/workspace/section-zero/polish/plans")
-    now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _dt.datetime.now()
+    now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _now_est()
     errs=[]
     for jf in sorted(_g.glob(os.path.join(plans,"jobs/ctx/[0-9]*.md"))):
         m=re.match(r"(\d+)\.md$",os.path.basename(jf))
@@ -467,7 +477,7 @@ def gate_expired_handoff(plans=None, scope_rows=None, now_str=None, grace_min=15
     future waiting_for dl. Re-own with owner+future dl, flip, or close."""
     import datetime as _dt, glob as _g, os  # audit70: os was undefined on import (CLI __main__ masked it); jobcommit import would refuse all
     plans=plans or os.path.expanduser("~/workspace/section-zero/polish/plans")
-    now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _dt.datetime.now()
+    now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _now_est()
     errs=[]
     for jf in sorted(_g.glob(os.path.join(plans,"jobs/ctx/[0-9]*.md"))):
         m=re.match(r"(\d+)\.md$",os.path.basename(jf))
@@ -503,7 +513,7 @@ def gate_history_fresh(plans=None, now_str=None, max_age_min=30):
     append meter point same run (row15842), never report stale trajectory."""
     import datetime as _dt, json as _j, os  # audit70 same import fix
     plans=plans or os.path.expanduser("~/workspace/section-zero/polish/plans")
-    now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _dt.datetime.now()
+    now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _now_est()
     try:
         meter=_j.load(open(os.path.join(plans,"context/COMPLETENESS.json")))
         hist=[_j.loads(l) for l in open(os.path.join(plans,"context/completeness_history.jsonl")) if l.strip()]

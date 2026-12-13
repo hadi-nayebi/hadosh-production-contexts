@@ -1,0 +1,145 @@
+[
+ {
+  "job_id": "REF-U11-FILL-1143",
+  "author": "ravi",
+  "files": [
+   "context/B098.3.md",
+   "context/reports/REF-U11-FILL-1143.md",
+   "context/units/unit-11/REF.md",
+   "jobs/ctx/16891.md"
+  ],
+  "lines_added": 77,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "B098.3.md": [
+    2513,
+    3669
+   ],
+   "REF-U11-FILL-1143.md": [
+    0,
+    903
+   ],
+   "REF.md": [
+    14531,
+    16247
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REF Unit 11 filled cells ok46/mismatch10/missing40 of 96 missing_cells 40/96 unchecked 0/96 + B098.3 PROPOSED curiosity",
+  "enqueued_at": 1797181030.5250986
+ },
+ {
+  "job_id": "REV-1143-CTX",
+  "author": "ravi",
+  "files": [
+   "context/reports/REV-1143-CTX.md",
+   "jobs/ctx/16811.md",
+   "jobs/ctx/16931.md",
+   "jobs/ctx/16971.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REV-1143-CTX.md": [
+    0,
+    1302
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review 5 oldest done-unreviewed eff-no HOLD L-488, redos 16931/16971, dl12:30 re-owned",
+  "enqueued_at": 1797181083.9082773
+ },
+ {
+  "job_id": "CTXREV-1143-1213",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/claim_gate.py",
+   "context/completeness_history.jsonl",
+   "context/reports/CTXREV-1143-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/16771.md"
+  ],
+  "lines_added": 120,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    27998,
+    28196
+   ],
+   "CTXREV-1143-1213.md": [
+    0,
+    1523
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "CTXREV-1143 REF-U11+gaps+reviews, meter history self-append L-570, claim_gate EST pin L-572",
+  "enqueued_at": 1797181253.6107714
+ },
+ {
+  "job_id": "TLDR-1147-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/17011.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "8934/9109/9808 target_file+claim_path dl12:30, 16117 re-owned dl12:30, L-571 taught",
+  "enqueued_at": 1797181347.1300519
+ },
+ {
+  "job_id": "SYNC-MERGE-1210",
+  "author": "ravi",
+  "files": [
+   "context/B091.4.md",
+   "context/B091.5.md",
+   "jobs/ctx/11471.md",
+   "jobs/ctx/11511.md",
+   "jobs/ctx/12701.md",
+   "jobs/ctx/16851.md",
+   "manifesto/20261213-12.md"
+  ],
+  "lines_added": 117,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B091.4.md": [
+    12170,
+    12300
+   ],
+   "B091.5.md": [
+    9791,
+    15135
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1211",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/render_v3/log_r07.txt",
+   "context/units/unit-12/v2work/render/p10.proj.json",
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

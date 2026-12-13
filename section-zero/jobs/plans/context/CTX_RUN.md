@@ -22,6 +22,8 @@ This file is the part of the Context run's instructions that every run edits. Th
 - Review claim: stamp `reviewing: <id> <HH:MM>` in target row fm before verifying; skip fresh (<30 min) reviewing stamps (CTXREV-0843 collision, L-537).
 - Before a unit PDF build, run context/transcript_check.py <unit-dir>: desc panels must cover the consolidated transcript sentence-for-sentence (hinge panels exempt); exit 1 names the dropped sentence (CTXREV-1914). Beat ids resolve BEAT_IDS aliases both sides; committing a desc*.json runs this gate in jobcommit (exit 13, CTXREV-2313).
 
+- Worker briefs name the producer report up front: context/reports/<JOB>.md (STATS+CLAIMS) is required before jobcommit, exit 9 without it (CTXREV-1143: REF+GAP workers both refused first commit).
+
 ## IMPROVEMENT LEDGER
 | time | wrong (evidence) | change (file) | signal | Check by | verdict |
 |---|---|---|---|---|---|
