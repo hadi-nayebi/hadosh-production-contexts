@@ -10,8 +10,8 @@
   {
    "id": "B086.2",
    "unit": "U06",
-   "start": 602.676164,
-   "end": 607.865165,
+   "start": 604.953514,
+   "end": 610.142515,
    "arc": "ARC-12",
    "written": {
     "narration": "How does a model learn steps like this? Its training text holds millions of translated sentences."
@@ -35,8 +35,8 @@
   {
    "id": "B086.3",
    "unit": "U06",
-   "start": 607.865165,
-   "end": 613.606207,
+   "start": 610.142515,
+   "end": 615.883557,
    "arc": "ARC-12",
    "written": {
     "narration": "Directions are so alike across languages that each translated pair helps line up many at once."
@@ -60,8 +60,8 @@
   {
    "id": "B086.4",
    "unit": "U06",
-   "start": 613.606207,
-   "end": 619.034395,
+   "start": 615.883557,
+   "end": 621.311745,
    "arc": "ARC-12",
    "written": {
     "narration": "Keep the meaning, change the language. That's a text calculator, and translation is its first job."
@@ -85,8 +85,8 @@
   {
    "id": "B086.5",
    "unit": "U06",
-   "start": 619.034395,
-   "end": 624.966395,
+   "start": 621.311745,
+   "end": 627.243745,
    "arc": "ARC-12",
    "written": {
     "narration": "Back in concept space. A model reads pieces of text called tokens, so let's call this token space."
@@ -110,8 +110,8 @@
   {
    "id": "B087",
    "unit": "U07",
-   "start": 624.966395,
-   "end": 629.400437,
+   "start": 627.243745,
+   "end": 631.677787,
    "arc": "ARC-12",
    "written": {
     "narration": "The word boat points us toward boatness. Can a phrase take us there too?"
@@ -150,8 +150,8 @@
      720
     ],
     "time": [
-     594.942831,
-     621.667104
+     597.220181,
+     623.944454
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -188,8 +188,8 @@
      720
     ],
     "time": [
-     617.233062,
-     621.917104
+     619.510412,
+     624.194454
     ],
     "why": "LAYER-B087-1 (row 3451, taken from Noema): computer void under B087, replacing skeleton black with the settled inside-computer space. Sources: plans/context/b086-090.style.md:6 void background row (near-black teal-black constant, corners (0,4,6) at cut 555/562/575/583, no grade change across B086-B089) + rule 1 at b086-090.style.md:17 (void (0,4,6) + coloured line work throughout, Dictionary card enters at B087); plans/context/B087.md:63-65 (cut 565.4-571.4: map dims, Dictionary/boat card + dark fan/sector + bright NE arrow held on the dark void, no phrase text/second arrow); asset computer-void defined b046-050.json (assets/computer/void.png). No void existed in this fragment (B086b-B087 all on skel-black-b086b-087), so grade copied exactly from neighbouring b086-void in b083-086a.json (LAYER-B086-1 row 3415, reviewed yes; all b081-b086 voids share this grade), full-frame box [0,0,1280,720], inserted after skel-black-b086b-087 and before caption cards. time = film [611.321887, 616.005929] - 2.133333 (root picture clock) = [609.188554, 613.872596]: beat B087 start to skel-cap-b087 card end (beat end 615.755929 + 0.25 s card overrun), so the card does not step void->black under itself; entry steps black->void at beat start because B086a-B086e still sit on skeleton black (B086 void ends film 584.094177, void->black step there remains until their LAYER jobs); at B087>B088 the void ends exactly as skel-cap-b088 starts, stepping to B088's still-black skeleton until LAYER-B088-1. Dictionary card/fan/arrow/glow/labels are later LAYER jobs; no camera, wording, timing or audio change."
    },
@@ -204,8 +204,8 @@
      720
     ],
     "time": [
-     595.133769,
-     600.381832
+     597.411119,
+     602.659182
     ],
     "why": "SKEL-B086b: caption card = the approved words, on black, until picture layers land."
    },
@@ -220,8 +220,8 @@
      720
     ],
     "time": [
-     600.381832,
-     606.122874
+     602.659182,
+     608.400224
     ],
     "why": "SKEL-B086c: caption card = the approved words, on black, until picture layers land."
    },
@@ -236,8 +236,8 @@
      720
     ],
     "time": [
-     606.122874,
-     611.551062
+     608.400224,
+     613.828412
     ],
     "why": "SKEL-B086d: caption card = the approved words, on black, until picture layers land."
    },
@@ -252,8 +252,8 @@
      720
     ],
     "time": [
-     611.551062,
-     617.483062
+     613.828412,
+     619.760412
     ],
     "why": "SKEL-B086e: caption card = the approved words, on black, until picture layers land."
    },
@@ -268,8 +268,8 @@
      720
     ],
     "time": [
-     617.483062,
-     621.917104
+     619.760412,
+     624.194454
     ],
     "why": "SKEL-B087: caption card = the approved words, on black, until picture layers land."
    }
@@ -333,8 +333,8 @@
     "id": "voice-b086b",
     "asset": "ravi-b086b",
     "time": [
-     602.867102,
-     607.539644
+     605.144452,
+     609.816994
     ],
     "gain": 0.891,
     "why": "B086b line, Ravi placeholder (SKEL-FIX-B086b row 5343: new same-words take tts --speed 128, 5.26 syl/s speech-only at -35 dB, lead/trail 0); clip start = B086a speech end 594.329605 + 0.650 s gap; clip end leaves 0.645 s to the unchanged B086c onset 600.297146. Beat, caption and B086c+ unchanged. Gain = -1 dB rule.",
@@ -348,8 +348,8 @@
     "id": "voice-b086c",
     "asset": "ravi-b086c",
     "time": [
-     608.115165,
-     613.348415
+     610.392515,
+     615.625765
     ],
     "gain": 0.891,
     "why": "B086c line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -363,8 +363,8 @@
     "id": "voice-b086d",
     "asset": "ravi-b086d",
     "time": [
-     613.856207,
-     618.773832
+     616.133557,
+     621.051182
     ],
     "gain": 0.891,
     "why": "B086d line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -378,8 +378,8 @@
     "id": "voice-b086e",
     "asset": "ravi-b086e",
     "time": [
-     619.284395,
-     624.766728
+     621.561745,
+     627.044078
     ],
     "gain": 0.891,
     "why": "B086e line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -393,8 +393,8 @@
     "id": "voice-b087",
     "asset": "ravi-b087",
     "time": [
-     625.216395,
-     629.456478
+     627.493745,
+     631.733828
     ],
     "gain": 0.891,
     "why": "B087 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",

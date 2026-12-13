@@ -11,8 +11,8 @@
   {
    "id": "B072",
    "unit": "U05",
-   "start": 468.336175,
-   "end": 476.071362,
+   "start": 470.613525,
+   "end": 478.348712,
    "arc": "ARC-9",
    "written": {
     "narration": "From this distance, the individual homes almost overlap. We can trace their shared direction back to the same origin as the boats."
@@ -44,8 +44,8 @@
   {
    "id": "B073",
    "unit": "U05",
-   "start": 476.071362,
-   "end": 482.828862,
+   "start": 478.348712,
+   "end": 485.106212,
    "arc": "ARC-9",
    "written": {
     "narration": "The houseboat pointed us toward homes. The cutter has a different purpose. Where does the cutter's step point?"
@@ -69,8 +69,8 @@
   {
    "id": "B074",
    "unit": "U05",
-   "start": 482.828862,
-   "end": 488.45581,
+   "start": 485.106212,
+   "end": 490.73316,
    "arc": "ARC-9",
    "written": {
     "narration": "At the same starting point, the cutter's step points toward patrol. Its job explains the difference."
@@ -94,8 +94,8 @@
   {
    "id": "B075",
    "unit": "U05",
-   "start": 488.45581,
-   "end": 493.420727,
+   "start": 490.73316,
+   "end": 495.698077,
    "arc": "ARC-9",
    "written": {
     "narration": "The other boats give us steps of their own. Some point toward sport, others toward transport."
@@ -123,8 +123,8 @@
   {
    "id": "B075.1",
    "unit": "U05",
-   "start": 493.420727,
-   "end": 498.953227,
+   "start": 495.698077,
+   "end": 501.230577,
    "arc": "ARC-9",
    "written": {
     "narration": "So even inside one category, like boats, smaller directions sort them into kinds."
@@ -159,8 +159,8 @@
      720
     ],
     "time": [
-     460.602842,
-     491.219894
+     462.880192,
+     493.497244
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -175,8 +175,8 @@
      720
     ],
     "time": [
-     460.852842,
-     468.588029
+     463.130192,
+     470.865379
     ],
     "why": "SKEL-B072: caption card = the approved words, on black, until picture layers land."
    },
@@ -191,26 +191,26 @@
      95
     ],
     "time": [
-     461.511175,
-     470.828029
+     463.788525,
+     473.105379
     ],
     "tracks": {
      "opacity": [
       [
-       461.511175,
+       463.788525,
        0
       ],
       [
-       461.811175,
+       464.088525,
        1,
        "ease"
       ],
       [
-       470.428029,
+       472.705379,
        1
       ],
       [
-       470.828029,
+       473.105379,
        0,
        "ease"
       ]
@@ -229,26 +229,26 @@
      95
     ],
     "time": [
-     467.552842,
-     470.828029
+     469.830192,
+     473.105379
     ],
     "tracks": {
      "opacity": [
       [
-       467.552842,
+       469.830192,
        0
       ],
       [
-       467.852842,
+       470.130192,
        1,
        "ease"
       ],
       [
-       470.428029,
+       472.705379,
        1
       ],
       [
-       470.828029,
+       473.105379,
        0,
        "ease"
       ]
@@ -267,8 +267,8 @@
      720
     ],
     "time": [
-     468.588029,
-     475.345529
+     470.865379,
+     477.622879
     ],
     "why": "SKEL-B073: caption card = the approved words, on black, until picture layers land."
    },
@@ -283,8 +283,8 @@
      720
     ],
     "time": [
-     475.345529,
-     480.972477
+     477.622879,
+     483.249827
     ],
     "why": "SKEL-B074: caption card = the approved words, on black, until picture layers land."
    },
@@ -300,8 +300,8 @@
      720
     ],
     "time": [
-     480.722477,
-     485.687394
+     482.999827,
+     487.964744
     ],
     "why": "LAYER-B075-1 (row 3313, taken from Noema): computer void under B075 - replaces skeleton black with the shared inside-the-computer space. Sources: plans/context/B075.md EVENTS 481.0-481.5 (cut: coloured arrow bundles from one glowing origin on black void, inherited from B074) + ASSETS void background row (cut corner px (0,2,4) @484.5/486.5 = near-black teal void; staging had only skel-black (2,4,9)); plans/context/b071-075.style.md row 6 (void background near-black teal-black, corner (0,4,4) @487.4) + rule 1 (void + 2 px line work throughout); MATERIAL_PROGRESSION stage 4 inside the computer. Reuses asset computer-void (registered b046-050.json), same recipe as b061-void/b062-void/b077-void: full-frame box, same grade matrix (inverse of root grade hold key 250.17, still active), drawn over skel-black and under the B075 caption card. time = beat B075 film [474.811302, 479.776219] - 2.133333 (node clock). No motion, no camera move, no labels, no arrows (purpose bundles/labels/pulses are later LAYER-B075-2..4 jobs); wording/timing/audio/captions untouched. B074 and B075a have no void yet (their own LAYER-1 rows), so both joins step black (2,4,9) -> void (mean 4,10,13), a dim step, not a flash."
    },
@@ -316,8 +316,8 @@
      720
     ],
     "time": [
-     480.972477,
-     485.937394
+     483.249827,
+     488.214744
     ],
     "why": "SKEL-B075: caption card = the approved words, on black, until picture layers land."
    },
@@ -332,8 +332,8 @@
      720
     ],
     "time": [
-     485.937394,
-     491.469894
+     488.214744,
+     493.747244
     ],
     "why": "SKEL-B075a: caption card = the approved words, on black, until picture layers land."
    }
@@ -407,8 +407,8 @@
     "id": "voice-b072",
     "asset": "ravi-b072",
     "time": [
-     468.586175,
-     475.986467
+     470.863525,
+     478.263817
     ],
     "gain": 0.891,
     "why": "B072 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -422,8 +422,8 @@
     "id": "voice-b073",
     "asset": "ravi-b073",
     "time": [
-     476.321362,
-     482.428862
+     478.598712,
+     484.706212
     ],
     "gain": 0.891,
     "why": "B073 line, Ravi placeholder (SKEL-FIX-B073 row 5326: new same-words take, 5.31 syl/s speech-only at -35 dB), clip start = B072 speech end + 0.650 s gap, take lead 0; beat start = clip - 0.25. Gain = -1 dB rule.",
@@ -437,8 +437,8 @@
     "id": "voice-b074",
     "asset": "ravi-b074",
     "time": [
-     483.078862,
-     488.14057
+     485.356212,
+     490.41792
     ],
     "gain": 0.891,
     "why": "B074 line, Ravi placeholder (SKEL-FIX-B074 row 5327: new same-words take tts --speed 112, 5.15 syl/s speech-only at -35 dB, lead/trail 0), clip start = B073 speech end 472.913354 + 0.650 s gap; beat start = clip - 0.25; clip end leaves 0.640053 s to the unchanged B075 onset 479.265115. Gain = -1 dB rule.",
@@ -452,8 +452,8 @@
     "id": "voice-b075",
     "asset": "ravi-b075",
     "time": [
-     488.70581,
-     493.435393
+     490.98316,
+     495.712743
     ],
     "gain": 0.891,
     "why": "B075 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule. SKEL-FIX-B073: re-timed +0.449635 s, speech gap before = 0.596297 s (B073 re-take absorbed inside b072-075a; B076 onset unchanged).",
@@ -467,8 +467,8 @@
     "id": "voice-b075a",
     "asset": "ravi-b075a",
     "time": [
-     493.670727,
-     498.733727
+     495.948077,
+     501.011077
     ],
     "gain": 0.891,
     "why": "B075a line, Ravi placeholder (SKEL-FIX-B075a row 5328: new same-words take tts --speed 116, 5.13 syl/s speech-only at -35 dB, lead/trail 0), clip centred between fixed neighbours B075 speech end 483.505219 and B076 onset 489.147167: speech gaps 0.289474 s in/out (0.650 each unreachable in-fragment, needs B076+ shift +0.721 s, separate job); beat start = clip - 0.25. Gain = -1 dB rule. SKEL-FIX-B075a-R (row 6001, 2026-12-12): clip moved +0.360526 s to [484.155219, 489.218219] so gaps B075->B075a and B075a->B076 are 0.650/0.650 s (-35 dBFS d=0.05); B076+ shifted +0.721052 s across later fragments, alts, units, duration. No re-take, no stretch.",

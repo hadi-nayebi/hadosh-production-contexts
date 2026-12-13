@@ -8,8 +8,8 @@
   {
    "id": "B081",
    "unit": "U06",
-   "start": 538.747227,
-   "end": 544.51506,
+   "start": 541.024577,
+   "end": 546.79241,
    "arc": "ARC-10",
    "written": {
     "narration": "Wood and stone come from nature. We make houses and bricks. Size and speed give us ways to describe things."
@@ -37,8 +37,8 @@
   {
    "id": "B082",
    "unit": "U06",
-   "start": 544.51506,
-   "end": 550.138894,
+   "start": 546.79241,
+   "end": 552.416244,
    "arc": "ARC-10",
    "written": {
     "narration": "Patrol, sport, and transport cluster together, too. Each describes something people do."
@@ -66,8 +66,8 @@
   {
    "id": "B082.1",
    "unit": "U06",
-   "start": 550.138894,
-   "end": 557.862269,
+   "start": 552.416244,
+   "end": 560.139619,
    "arc": "ARC-10",
    "written": {
     "narration": "Some steps work all across the ball. Among people, the step from man to woman also takes brother to sister, and even king to queen."
@@ -91,8 +91,8 @@
   {
    "id": "B082.2",
    "unit": "U06",
-   "start": 557.862269,
-   "end": 564.714685,
+   "start": 560.139619,
+   "end": 566.992035,
    "arc": "ARC-10",
    "written": {
     "narration": "Other steps do the same: among things people make, boat to boats; among things people do, sail becomes sailed."
@@ -116,8 +116,8 @@
   {
    "id": "B082.3",
    "unit": "U06",
-   "start": 564.714685,
-   "end": 569.312893,
+   "start": 566.992035,
+   "end": 571.590243,
    "arc": "ARC-10",
    "written": {
     "narration": "Each step is one direction, shared by many pairs of words, all over the ball."
@@ -141,8 +141,8 @@
   {
    "id": "B082.4",
    "unit": "U06",
-   "start": 569.312893,
-   "end": 574.742643,
+   "start": 571.590243,
+   "end": 577.019993,
    "arc": "ARC-11",
    "written": {
     "narration": "Let's thin it out. Hundreds of thousands of arrows, then just a handful: boat, houseboat, house."
@@ -177,8 +177,8 @@
      720
     ],
     "time": [
-     531.013894,
-     567.00931
+     533.291244,
+     569.28666
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -194,8 +194,8 @@
      720
     ],
     "time": [
-     531.013894,
-     537.031727
+     533.291244,
+     539.309077
     ],
     "why": "LAYER-B081-1: computer void under B081, replacing skeleton black (context/B081.md STYLE GAPS closed: B081-B082c stage = black computer void continuous with neighbours, beige retired; default void/wireframe-structure with clean thick arrows, no D-glass; b081-085.style.md void plate rule; ARC-10 sphere category examples on the ball, no new local space). No void node existed in this fragment (only skel-black + caption cards), so added following b056-void/b059-void/b077-void precedent: asset computer-void (registered b046-050.json), full-frame box, same grade matrix (inverse of root grade hold), after skel-black and before caption cards. time = film [525.102719, 531.120552] - 2.133333 (node clock): beat B081 start to skel-cap-b081 card end, so the 0.25 s caption overrun past beat end does not step void->black under the same card, and the pre-voice gap (already blank black: later-fragment skel-black covers skel-cap-b080 tail) shows void instead of black. Fan arrows, family tags and labels are later LAYER jobs; no camera move, no wording/timing/audio change."
    },
@@ -211,8 +211,8 @@
      720
     ],
     "time": [
-     537.031727,
-     542.655561
+     539.309077,
+     544.932911
     ],
     "why": "LAYER-B082-1: computer void under B082, replacing skeleton black so B081>B082 no longer steps void->black. Sources: B082.md:278 (void_background assets/computer/void.png, MISSING for B082: 0 void refs in this fragment), B082.md:502 (cut carries the black void, fixed camera, unchanged across the B081>B082 edge), b081-085.style.md:6 + rule 1 (:20) inside-computer void plate, not beige; B081.md:247 GAPCLOSE-B081-STAGE-0725 B081-B082c stage = black computer void continuous with neighbours. Copies b081-void exactly: asset computer-void, full-frame box, identical grade matrix, after skel-black and before caption cards. time = film [531.120552, 536.744386] - 2.133333 (node clock): starts exactly where b081-void ends (= skel-cap-b082 start / voice-b082 clip start) and runs to skel-cap-b082 end (beat end 536.494386 + 0.25 s card overrun), so the void never steps to black under the same card. B082a stays skeleton black (its LAYER-B082a-1 moves the remaining step). Fan rays, family tags and the tan 'Things we do' trio are later LAYER jobs; no camera, wording, timing or audio change."
    },
@@ -227,8 +227,8 @@
      720
     ],
     "time": [
-     531.39629,
-     537.031727
+     533.67364,
+     539.309077
     ],
     "why": "SKEL-B081: caption card = the approved words, on black, until picture layers land."
    },
@@ -243,8 +243,8 @@
      720
     ],
     "time": [
-     537.031727,
-     542.655561
+     539.309077,
+     544.932911
     ],
     "why": "SKEL-B082: caption card = the approved words, on black, until picture layers land."
    },
@@ -259,8 +259,8 @@
      720
     ],
     "time": [
-     542.655561,
-     550.378936
+     544.932911,
+     552.656286
     ],
     "why": "SKEL-B082a: caption card = the approved words, on black, until picture layers land."
    },
@@ -275,8 +275,8 @@
      720
     ],
     "time": [
-     550.378936,
-     557.231352
+     552.656286,
+     559.508702
     ],
     "why": "SKEL-B082b: caption card = the approved words, on black, until picture layers land."
    },
@@ -291,8 +291,8 @@
      720
     ],
     "time": [
-     557.231352,
-     561.82956
+     559.508702,
+     564.10691
     ],
     "why": "SKEL-B082c: caption card = the approved words, on black, until picture layers land."
    },
@@ -307,8 +307,8 @@
      720
     ],
     "time": [
-     561.82956,
-     567.25931
+     564.10691,
+     569.53666
     ],
     "why": "SKEL-B082d: caption card = the approved words, on black, until picture layers land."
    }
@@ -382,8 +382,8 @@
     "id": "voice-b081",
     "asset": "ravi-b081",
     "time": [
-     539.129623,
-     544.286581
+     541.406973,
+     546.563931
     ],
     "gain": 0.891,
     "why": "B081 line, Ravi placeholder re-take (SKEL-FIX-B081 row 5335, pace 4.19->4.95 syl/s), onset = B080 speech end + 0.650 s gap. Gain = -1 dB rule.",
@@ -397,8 +397,8 @@
     "id": "voice-b082",
     "asset": "ravi-b082",
     "time": [
-     544.76506,
-     550.265935
+     547.04241,
+     552.543285
     ],
     "gain": 0.891,
     "why": "B082 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -412,8 +412,8 @@
     "id": "voice-b082a",
     "asset": "ravi-b082a",
     "time": [
-     550.388894,
-     557.598686
+     552.666244,
+     559.876036
     ],
     "gain": 0.891,
     "why": "B082a line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -427,8 +427,8 @@
     "id": "voice-b082b",
     "asset": "ravi-b082b",
     "time": [
-     558.112269,
-     564.465144
+     560.389619,
+     566.742494
     ],
     "gain": 0.891,
     "why": "B082b line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -442,8 +442,8 @@
     "id": "voice-b082c",
     "asset": "ravi-b082c",
     "time": [
-     564.964685,
-     569.09531
+     567.242035,
+     571.37266
     ],
     "gain": 0.891,
     "why": "B082c line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -457,8 +457,8 @@
     "id": "voice-b082d",
     "asset": "ravi-b082d",
     "time": [
-     569.562893,
-     574.411935
+     571.840243,
+     576.689285
     ],
     "gain": 0.891,
     "why": "B082d line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
