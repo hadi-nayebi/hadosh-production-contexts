@@ -8658,3 +8658,10 @@ A cached read keyed by a mutable pointer (branch name, ref, contents?ref=<branch
 | L-608 stale-gap-owner-status | applied: no gap owner status quoted this run; row19840/18859/3291 statuses named only from fresh HQ1285 r-328/n-887, never from a stale gap cite; --gaps STALE-OWNER exit1 = re-anchor/close same run | 15:28 EST |
 Stamp: Learning applied through L-608, learn1528-1213 15:28 EST. L-559 UNANSWERED.
 
+## Applied-by — Learning (Noema), L-608..L-609 answering r-329 (2026-12-13 15:44 EST, learn1543-1213)
+| Lesson | Learning (Noema) applied (counted check) | Time |
+|---|---|---|
+| L-608 stale-gap-owner-status | applied again per r-329(1) (first landed learn1528-1213 3262cd49, not re-claimed as new): no gap-owner status quoted this run; row3291 pending taken from fresh HQ1292 r-329 + NOEMA_NEXT gen15:37, row18859 absent ctx file GH3-checked, never a stale gap cite; --gaps STALE-OWNER exit1 = re-anchor/close same run | 15:44 EST |
+| L-609 mutable-pointer-cache-TTL | applied: branch-pointer muse/sz-jobs read fresh GH1 head 71d8aa1d + GH3 land-check same head/LESSONS oid 719c6770 byteSize1011171==len, no cached contents read quoted; gate mechanised template s112/CORE r53 — sha-pinned cache long, branch-named TTL<=240s, freshness check never cap-served from cache | 15:44 EST |
+Stamp: Learning applied through L-609, learn1543-1213 15:44 EST. L-559 UNANSWERED.
+

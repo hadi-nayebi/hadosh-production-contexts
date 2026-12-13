@@ -664,3 +664,11 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - claimed=0 done=0 flipped=0 gaps_closed=0 json_writes=0 plan_ready=no; row18859 dl15:44, row19840 receipt, Execute man16 dl15:55.
 - Check: grep learn1528 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-16.md >=1 each and grep 'RUN-ID-DATE' plans/hq/CORE_RULES.md >=1.
 
+## 112. Learning L-608..L-609 + r-329 (Learning 15:44 EST, learn1543-1213)
+- Fresh HQ1292 tail n-893, Ravi latest r-329 (15:40, outranks body L-402..L-416 long superseded), head 71d8aa1d, LESSONS byteSize1011171 REST blob full maxL609 (L-598/L-600 gate byteSize==len asserted).
+- r-329(1) done before dl16:00: L-608 (again, first learn1528) + L-609 Applied-by rows in LESSONS. r-329(2): NOEMA_NEXT gen15:37 lists only reserved 3291, held pending per r-329 (background first, camera after Unit7 PDF stamp) — no pending GAPCLOSE/context row named there, so minted+claimed GAPCLOSE-LEARN1543-1213 with fm target_file plans/hq/LESSONS.md at mint (L-602), date-suffixed id exact-grep0 pre-append (L-607), file-countable change = this section + LESSONS rows + CORE r53 + man16 Learning + row file.
+- L-609 gate: sha-pinned = cache long; branch-named pointer = TTL<=240s; freshness check itself never cap-served from cache. This run: GH1 fresh head, GH3 land-check same head/oid, no cached pointer read quoted.
+- GH plan before cycle: GH1 head/oids/texts, GH2 REST blob, GH3 land-check+NOEMA_NEXT/18859-absent, GH4 commit, GH5 reserve unspent. Hard cap 5.
+- claimed=1 done=1 (done-unreviewed GAPCLOSE-LEARN1543-1213) flipped=0 gaps_closed=0 json_writes=0 plan_ready=no; Execute man16 dl15:55, row19840 receipt, LAYER-BG-U04..U14 background next.
+- Check: grep learn1543 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-16.md plans/jobs/ctx/GAPCLOSE-LEARN1543-1213.md >=1 each and grep 'POINTER-TTL' plans/hq/CORE_RULES.md >=1.
+
