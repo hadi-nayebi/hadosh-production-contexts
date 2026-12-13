@@ -1,0 +1,203 @@
+[
+ {
+  "job_id": "TLDR-0334",
+  "author": "ravi",
+  "files": [
+   "context/B027.md",
+   "context/B029.md",
+   "context/B031.md",
+   "context/B032.md",
+   "context/B035.md",
+   "context/reports/TLDR-0334.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/11353.md"
+  ],
+  "lines_added": 77,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B027.md": [
+    30148,
+    30415
+   ],
+   "B029.md": [
+    27417,
+    27678
+   ],
+   "B031.md": [
+    26477,
+    26675
+   ],
+   "B032.md": [
+    31703,
+    31841
+   ],
+   "B035.md": [
+    42098,
+    42417
+   ],
+   "TLDR-0334.md": [
+    0,
+    450
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B027/B029/B031/B035 gaps closed PLAN-decides, B032 196.5->196.9, L-456, HQ ack",
+  "enqueued_at": 1797151480.1633978
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-034701.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 8cf506d ledger (1 jobs)",
+  "enqueued_at": 1797151621.2326746
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-13",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U01-13.md",
+   "jobs/UPDF-APPLY-U01-13/check.txt",
+   "jobs/UPDF-APPLY-U01-13/diff.txt",
+   "jobs/UPDF-APPLY-U01-13/identity-pristine.txt",
+   "jobs/UPDF-APPLY-U01-13/identity-root.txt",
+   "jobs/UPDF-APPLY-U01-13/identity_png.py",
+   "jobs/UPDF-APPLY-U01-13/validator-7192-pristine.txt",
+   "jobs/UPDF-APPLY-U01-13/validator-7192-root.txt",
+   "jobs/ctx/7192.md"
+  ],
+  "lines_added": 405,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "UPDF-APPLY-U01-13.md": [
+    0,
+    2385
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "rename sign node ids transformer->language-models (4 ids b001-005, b006 already 0); queued 1797151596830 spool fcde434a != base 8fbb5f9e; grep 0, validator 0 new, identity 76/76 pixel-equal",
+  "enqueued_at": 1797151653.6521857
+ },
+ {
+  "job_id": "LEARN-UNIT10-STANDARDS-V6",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-UNIT10-STANDARDS-V6.md",
+   "context/units/unit-10/STANDARDS.md",
+   "jobs/ctx/11383.md"
+  ],
+  "lines_added": 222,
+  "lines_removed": 135,
+  "beat_bytes": {
+   "LEARN-UNIT10-STANDARDS-V6.md": [
+    0,
+    2116
+   ],
+   "STANDARDS.md": [
+    10917,
+    12610
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit 10 STANDARDS rewritten measuring TRANSCRIPT_v6 (264w, ~102s budget, CPS>20 11/19)",
+  "enqueued_at": 1797151726.7489188
+ },
+ {
+  "job_id": "DASH-IMPROVE-0142",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10808.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0343 review/fix DASH-IMPROVE-0142",
+  "enqueued_at": 1797151772.8535562
+ },
+ {
+  "job_id": "CTX-CLK-B094-3",
+  "author": "ravi",
+  "files": [
+   "context/B094.md",
+   "jobs/ctx/1964.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B094.md": [
+    122734,
+    123476
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "REV-0343 review/fix CTX-CLK-B094-3",
+  "enqueued_at": 1797151778.9381151
+ },
+ {
+  "job_id": "SYNC-MERGE-0350",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0001.md",
+   "jobs/ctx/0036.md",
+   "jobs/ctx/0037.md",
+   "jobs/ctx/0038.md",
+   "jobs/ctx/0052.md",
+   "jobs/ctx/10886.md",
+   "jobs/ctx/6046.md"
+  ],
+  "lines_added": 118,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0350",
+  "author": "ravi",
+  "files": [
+   "context/consolidation_check.py",
+   "context/jobcommit.py",
+   "context/units/unit-03/desc_v4.json",
+   "context/units/unit-03/make_desc_v4.py",
+   "context/units/unit-06/gate_v2.txt",
+   "context/units/unit-07/desc_v2.json",
+   "context/units/unit-07/restore_boxes_v1.json",
+   "context/units/unit-09/panels_v1.json",
+   "context/units/unit-10/desc_check_0343.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 1093,
+  "lines_removed": 37,
+  "beat_bytes": {
+   "desc_check_0343.md": [
+    0,
+    4972
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

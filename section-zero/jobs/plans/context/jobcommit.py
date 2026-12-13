@@ -28,7 +28,7 @@ files, so helper rewrites land in the job's own commit (no local-only drift).
 Exit 0 = committed (prints sha), 2 = nothing changed, 3 = lost to first-commit-wins, 1 = failed,
 4 = refused: two or more job files share this id.
 """
-import sys, os, re, glob, base64, hashlib, difflib, subprocess, tempfile, datetime
+import sys, os, re, glob, json, base64, hashlib, difflib, subprocess, tempfile, datetime
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import gitq
 from zoneinfo import ZoneInfo
@@ -214,6 +214,16 @@ def future_updated_gate(text, now=None):
     return m.group(1) if (stamp - now).total_seconds() > 120 else None
 
 
+def stale_version_field(path, text):
+    """REV-0343 RETURN: consolidation_v2.json copied from v1 still said version v1
+    (unit-07 03:42; unit-04 v4 said v3 REV-0213) - jobstats counted it after the
+    fact, nothing refused the commit. Filename vN must equal internal version."""
+    m = re.search(r'/units/unit-\d+/(?:desc|consolidation)_v(\d+)\.json$', path)
+    if not m: return None
+    try: ver = str(json.loads(text).get('version', ''))
+    except Exception: return None
+    return ver if ver and ver != 'v' + m.group(1) else None
+
 def main(argv):
     if len(argv) < 2 or argv[0].startswith('-'):
         print(__doc__); return 1
@@ -353,6 +363,13 @@ def main(argv):
     _fut = future_updated_gate(jt)
     if _fut:
         print(f'jobcommit: REFUSED {job_id} - updated "{_fut}" is in the future (America/New_York now {datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M}); stamp from the clock at write, never an estimated end, then commit again'); return 16
+    # VERSION-FIELD GATE (REV-0343): see stale_version_field.
+    for _f in files:
+        _sv = stale_version_field(_f, open(_f, errors='ignore').read())
+        if _sv:
+            print(f'jobcommit: REFUSED {job_id} - {_f} internal version {_sv} != filename version; '
+                  'recompute the file for this version (never copy the previous version), then commit again')
+            return 17
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)

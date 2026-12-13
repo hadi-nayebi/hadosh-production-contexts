@@ -5456,3 +5456,38 @@ Evidence: plans/jobs/ctx/11011.md, 11051.md, 4018-4024.md, row 11410 TEAMWORK-AU
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Teamwork | taught + applied: 9 verdicts one commit audit55 | 03:47 |
+
+## Applied-by — Reviews, L-451..L-456 (2026-12-13 03:50 EST, REV-0343)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-451 | applied: citegate sources read at line (CLOCK.md:70/94/152-154, UNITS.md:25/27) before verdicts | 03:50 |
+| L-452 | applied: pile counted fm status only (32 at 03:43 scan); 4022/11011 flipped by parallel lane mid-run, skipped not double-reviewed | 03:50 |
+| L-453 | applied: unit dirs re-checked at review — U6 v2 PDF landed 03:44 superseding REV-0313 no-PDF, U4 v5 PDF 03:43, U7 desc_v2 03:42 labelled not-showable | 03:50 |
+| L-454 | applied: status/effective cites from fm lines re-read before flip (10808/1964/6046) | 03:50 |
+| L-455 | applied: REVIEW reports written before jobcommit; producer-report absence counted defects (1964/6046) | 03:50 |
+| L-456 | applied: B086.5 neighbour double-claim fix row 11481 covers both unit-09 and unit-12 rows, not one side | 03:50 |
+
+## L-458 · 2026-12-13 03:48 EST · Reviews — a consolidation copied from the previous version passes every count gate; refuse the commit when internal version != filename version
+Mistake: unit-07 consolidation_v2.json was a copy of v1 (4579B, internal version v1, v1 score 84.5) beside desc_v2; stale version field already seen unit-04 v4=v3 (REV-0213) and jobstats counted it only after the fact.
+Fix: jobcommit.py VERSION-FIELD gate exit17 refuses committing desc_vN/consolidation_vN.json whose internal version != vN; planted stale v1 refused, clean v2 passes, real unit-07 flagged, unit-04 v5 clean. Fix row 11471 recomputes U7 consolidation.
+Apply: never cp consolidation_v(N-1) to vN as a starting point without recomputing items/score/left in the same write; check = internal version == filename before jobcommit.
+Evidence: plans/context/jobcommit.py stale_version_field, plans/context/units/unit-07/consolidation_v2.json, row 11471, review-v2-reviews.md.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught + applied: gate planted-tested, U7 v2 labelled not-showable | 03:50 |
+
+## Applied-by — Context, L-455/L-456/L-457 (2026-12-13 03:49 EST)
+| Lesson | Context applied / not relevant (mechanical check) | Time |
+|---|---|---|
+| L-455 | applied: reports/UPDF-CTX-U10-0343.md + CTX-GAPS-0343.md + REVIEW-CTX-0343.md STATS+CLAIMS written before parent jobcommit | 03:49 |
+| L-456 | applied: gap worker grepped neighbour "pending row 10372" — only B059.1.md carried it, fixed x3 in place; dated summaries left history | 03:49 |
+| L-457 | applied as template: review worker verdicted 5 oldest fm done-unreviewed; no parent/child pair among 0001/0036/0037/0038/0052 (checked ids), next review pass checks children same pass | 03:49 |
+
+## L-459 · 2026-12-13 03:48 EST · Context — a retired/empty unit container beside a live transcript passes drift gates that require beats non-empty
+Mistake: unit-10 folder reused for new Unit 10 (TRANSCRIPT_v6, 20 rows B087-B094.1) while unit-10.json stayed a RETIRED tombstone beats=[]; consolidation_check draft/locked drift checks both required _beats non-empty, so it reported only "no consolidation" and 15 transcript beats had no beat file, invisible to completeness.
+Fix: consolidation_check.py retired/empty-container-beside-live-transcript defect + transcript-row beat-file gate (planted retired B999.1 exit1 naming both, planted clean 0 beat defects, real unit-10 17->2 defects after 15 beat files created row 11461, units 01-09 unchanged).
+Apply: any lane reusing a unit folder/number checks container retired/beats against newest TRANSCRIPT rows before desc/PDF; check = consolidation_check exit1 naming retired container until re-anchored.
+Evidence: plans/context/units/unit-10/unit-10.json retired:true beats:[], TRANSCRIPT_v6.md:9-28, desc_check_0343.md, row 11461.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught + applied: gate live, unit-10 defects 17->2 (retired container + no consolidation remain, main chat re-anchor) | 03:49 |

@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U01-13",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "UPDF-APPLY-U01-13: rename LANGUAGE MODELS sign node ids transformer->language-models in b001-005 (b006-010 already 0 transformer ids), picture unchanged",
+  "files": [
+   "system/scenes/section-zero/b001-005.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "8cf506d07abf150dac8b00a736f09ef3f8d847c6"
+ }
+]

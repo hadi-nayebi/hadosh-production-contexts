@@ -1,0 +1,13 @@
+7192-pristine b001-005.json transformer-ids 4 ['b8-transformer', 'transformer-warm', 'handoff-transformer', 'crt-screen-the-transformer']
+7192-pristine b006-010.json transformer-ids 0 []
+7192-root b001-005.json transformer-ids 0 []
+7192-root b006-010.json transformer-ids 0 []
+joined-count b8-transformer 0
+joined-count transformer-warm 3
+joined-count handoff-transformer 0
+joined-count crt-screen-the-transformer 0
+joined-count b007-sign-language-models 1
+joined-count b007-sign-warm 1
+joined-count b007-sign-handoff 1
+joined-count crt-screen-language-models 1
+b001 ids 239 unique 239 new-present [True, True, True, True]

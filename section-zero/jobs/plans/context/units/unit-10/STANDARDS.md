@@ -1,166 +1,194 @@
 # Unit 10 — STANDARDS for the transcript, PDF and builders
 
-Row 11256 LEARN-UNIT10-STANDARDS-V3 (Learning), 2026-12-13 03:17 EST.
-Source: `TRANSCRIPT_v3.md` (03:20 EST stamp in file, lines 7–26 read
-at line; 18 spoken + 2 silent beats; boatness recall → boat + ness →
-tokens / token space → burst to local origins → bent roads → reverse
-ness highway → definitions as equations → phrases…books → ness itself
-→ prompt). Method: `unit-09/STANDARDS.md` §1; caps PACING.md:14,16
-(density ≤75%, pace 4.8–5.4 syl/s), LEGIBILITY.md:12–15 (CPS ≤17
-target / 20 hard, ≤7 s/card, ≤42 chars/line, ≤2 lines),
-CLUTTER.md:8,10 (≤4 per glance, ≤6 labels/frame), DENSITY.md:9
-(events ≥0.5 s apart). **Hadi's decisions win; holds/splits only, no
-wording cuts; never edits PDF/JSON/transcript.** Nothing built yet:
-flags are design caps on the draft, not film breaches.
+Row 11383 LEARN-UNIT10-STANDARDS-V6 (Learning), 2026-12-13 03:47 EST.
+Source: `TRANSCRIPT_v6.md` (03:40 EST stamp in file, table read at
+line; 19 spoken + 1 silent beats; boatness recall → boat + ness →
+tokens / token space → burst to local origins → bent arrows → ride
+boat's direction back → inventions halo (house joins, steps combine)
+→ ideas halo (new/useful/clever join, steps combine) → ness itself →
+"direction boat borrowed", hand-off to Unit 11). Supersedes the v3
+measurement (row 11256, 265 words, ~105 s): v6 is the split unit —
+it ends at ness, B092–B093 definitions/phrases/books and the prompt
+moved to Unit 11; new beats B090.1, B091.1–B091.5, B094.1 changed.
+Method: `unit-09/STANDARDS.md` §1; caps PACING.md:14,16 (density
+≤75%, pace 4.8–5.4 syl/s), LEGIBILITY.md:12–15 (CPS ≤17 target /
+20 hard, ≤7 s/card, ≤42 chars/line, ≤2 lines, ≤3 words/≤20 chars
+per label), CLUTTER.md:8,10 (≤4 per glance, ≤6 labels/frame),
+DENSITY.md:9 (events ≥0.5 s apart). **Hadi's decisions win;
+holds/splits only, no wording cuts; never edits PDF/JSON/transcript.**
+Nothing built yet: flags are design caps on the draft, not film
+breaches. Re-check `ls unit-10/` for a newer TRANSCRIPT_vN before
+using these numbers (L-453); this file measures v6 only.
 
-## 1. Measured (script, table parsed directly, row 11256)
+## 1. Measured (script, table parsed directly, row 11383)
 
-Method (unit-09 §1): syllables vowel-group, silent-e dropped, idea 3,
-video 3, AI 2, boatness/houseness/newness 2, quadrillions 3,
-twelve thousand 3 (±5%). Speech syl ÷ 4.8–5.4, mid @5.1;
-CPS = chars ÷ mid (and ÷ min beat); cards = max(⌈mid/7⌉, ⌈chars/84⌉);
-min beat = mid/0.75. Card splits don't lower CPS; holding into pauses does.
+Method (unit-09 §1): syllables vowel-group, silent-e dropped, idea/
+ideas 3, video 3, AI 2, boatness/houseness/newness/cleverness 2,
+usefulness 3, quadrillions 3, twelve thousand 3 (±5%). Speech
+syl ÷ 4.8–5.4, mid @5.1; CPS = chars ÷ mid (and ÷ min beat);
+cards = max(⌈mid/7⌉, ⌈chars/84⌉); min beat = mid/0.75. Card splits
+don't lower CPS; holding into pauses does.
 
 | Beat | words | chars | syl | speech s @4.8–5.4 (mid) | CPS speech-only | CPS over min beat | cards | sentences | min beat s |
 |---|---|---|---|---|---|---|---|---|---|
 | B087 (silent, ~5 s) sphere rebuilds | — | — | — | silent | — | — | 0 | — | floor §2 |
 | B087.1 started concept space / boatness | 14 | 82 | ~20 | 3.7–4.2 (3.9) | **20.9** | 15.7 | 1 | 1 | 5.2 |
-| B087.2 made that word up / used boat | 16 | 78 | ~17 | 3.3–3.5 (3.3) | **23.4** | **17.6** | 1 | 2 | 4.4 |
-| B087.3 join any two pieces / boat + ness | 12 | 63 | ~17 | 3.2–3.5 (3.3) | 18.9 | 14.2 | 1 | 2 | 4.4 |
+| B087.2 made that word up / used boat | 16 | 78 | ~17 | 3.1–3.5 (3.3) | **23.4** | **17.6** | 1 | 2 | 4.4 |
+| B087.3 join any two pieces / boat + ness | 12 | 63 | ~17 | 3.1–3.5 (3.3) | 18.9 | 14.2 | 1 | 2 | 4.4 |
 | B087.4 called tokens / token space | 18 | 102 | ~25 | 4.6–5.2 (4.9) | **20.8** | 15.6 | 2 | 1 | 6.5 |
 | B087.5 same tokens / quadrillions | 10 | 59 | ~16 | 3.0–3.3 (3.1) | 18.8 | 14.1 | 1 | 1 | 4.2 |
-| B088 only see the tips / new way of looking | 19 | 94 | ~23 | 4.3–4.8 (4.5) | **20.8** | 15.6 | 2 | 2 | 6.0 |
+| B088 only see the tips / new way of looking | 19 | 94 | ~24 | 4.4–5.0 (4.7) | 20.0 | 15.0 | 2 | 2 | 6.3 |
 | B088.1 here it is / every neighborhood an origin | 9 | 51 | ~14 | 2.6–2.9 (2.7) | 18.6 | 13.9 | 1 | 2 | 3.7 |
 | B088.2 straight in 12,000 dims / it bends | 16 | 100 | ~23 | 4.3–4.8 (4.5) | **22.2** | 16.6 | 2 | 2 | 6.0 |
-| B089 families inside families / road passes | 15 | 88 | ~23 | 4.3–4.8 (4.5) | 19.5 | 14.6 | 2 | 1 | 6.0 |
-| B090 step boat→boatness is ness / follow back | 12 | 61 | ~14 | 2.6–2.9 (2.7) | **22.2** | 16.7 | 1 | 2 | 3.7 |
-| B091 other words / houseness / what makes | 20 | 102 | ~22 | 4.1–4.6 (4.3) | **23.6** | **17.7** | 2 | **3** | 5.7 |
-| B091.1 (silent, ~3 s) roads merge | — | — | — | silent | — | — | 0 | — | floor §2 |
-| B092 tokens→words / dictionary definition sum | 24 | 134 | ~36 | 6.7–7.5 (7.1) | 19.0 | 14.2 | 2 | 2 | 9.4 |
-| B092.1 every definition one more equation | 13 | 81 | ~23 | 4.3–4.8 (4.5) | 18.0 | 13.5 | 1 | 1 | 6.0 |
-| B093 words→phrases…whole books | 10 | 70 | ~15 | 2.8–3.1 (2.9) | **23.8** | **17.8** | 1 | 1 | 3.9 |
-| B093.1 every piece of language a direction | 14 | 80 | ~21 | 3.9–4.4 (4.1) | 19.4 | 14.6 | 1 | 1 | 5.5 |
-| B094 roads meet / ness itself, quality of being | 13 | 71 | ~17 | 3.1–3.5 (3.3) | **21.3** | 16.0 | 1 | 1 | 4.4 |
-| B094.1 that's where boatness pointed | 6 | 40 | ~9 | 1.7–1.9 (1.8) | **22.7** | 17.0 | 1 | 1 | 2.4 |
-| B094.2 prompt is a direction / one more arrow | 24 | 130 | ~36 | 6.7–7.5 (7.1) | 18.4 | 13.8 | 2 | 2 | 9.4 |
+| B089 families inside families / direction passes | 15 | 93 | ~25 | 4.6–5.2 (4.9) | 19.0 | 14.2 | 2 | 1 | 6.5 |
+| B090 step boat→boatness small / follow back | 21 | 120 | ~27 | 5.0–5.6 (5.3) | **22.7** | 17.0 | 2 | 2 | 7.1 |
+| B090.1 farther back / bigger families (ride ~4 s) | 10 | 52 | ~14 | 2.6–2.9 (2.7) | 18.9 | 14.2 | 1 | 1 | 3.7, floor §2 |
+| B091 first family ahead: inventions | 5 | 35 | ~10 | 1.9–2.1 (2.0) | 17.8 | 13.4 | 1 | 1 | 2.6 |
+| B091.1 house belongs / houseness | 18 | 98 | ~21 | 3.9–4.4 (4.1) | **23.8** | **17.8** | 2 | 1 | 5.5 |
+| B091.2 where the two meet / steps join | 10 | 52 | ~11 | 2.0–2.3 (2.2) | **24.1** | **18.1** | 1 | 1 | 2.9 |
+| B091.3 ride inventions / bigger family: ideas | 13 | 80 | ~24 | 4.4–5.0 (4.7) | 17.0 | 12.8 | 1 | 1 | 6.3 |
+| B091.4 new, useful, clever / their small steps | 13 | 90 | ~19 | 3.5–4.0 (3.7) | **24.2** | **18.1** | 2 | 2 | 5.0 |
+| B091.5 again, the small steps join | 6 | 32 | ~7 | 1.3–1.5 (1.4) | **23.3** | **17.5** | 1 | 1 | 1.8 |
+| B094 near center / ness itself, quality of being | 18 | 97 | ~23 | 4.3–4.8 (4.5) | **21.5** | 16.1 | 2 | 1 | 6.0 |
+| B094.1 direction boat borrowed / whole words | 21 | 114 | ~26 | 4.8–5.4 (5.1) | **22.4** | 16.8 | 2 | 2 | 6.8 |
 
-Totals: **265 words, 1,486 chars, ~371 syl, speech 68.7–77.3 s
-(mid 72.7 s), Σ min beats 97.0 s, 25 caption cards minimum,
-18 spoken + 2 silent beats.**
+Totals: **264 words, 1,492 chars, ~363 syl, speech 67.2–75.6 s
+(mid 71.2 s), Σ min beats 94.9 s, 28 caption cards minimum,
+19 spoken + 1 silent beats.**
 
-**Unit budget ≈ 105 s as written, ≈108 s at the §2 silent floors**:
-Σ min beats 97.0 s (already includes the ≤75% density pause
-allowance per beat) + silent beats as written (5 + 3 s) = 105.0 s;
-at floors (~6 + ~5 s) = **~108 s**, +~0.6 s for the three CPS card
-holds below, before 1.5–2 s unit-boundary holds. Whole-unit density
-alone (speech mid + silent-as-written + 19 transitions @0.9 s =
-97.8 s, 74.3%) would pass, but per-beat CPS holds and the silent
-floors are the binding caps — ~108 s is the honest budget.
+**Unit budget ≈ 100 s as written, ≈102 s at the §2 floors/holds**:
+Σ min beats 94.9 s (already includes the ≤75% density pause
+allowance per beat) + silent B087 as written (~5 s) = 99.9 s. At
+the B087 floor (~6 s), the B090.1 ride floor (4.0 s vs 3.7 min
+beat) and the five CPS card holds below (+~1.0 s total) it is
+**~102 s**, before 1.5–2 s unit-boundary holds. Density at 102 s =
+71.2/102 ≈ 70% — inside the ≤75% cap (PACING.md:14); per-beat CPS
+holds and the silent/ride floors are the binding caps, not density.
 
 ## 2. Breaches / flags (caps: CPS ≤17 target / 20 hard, ≤7 s/card, ≤42 chars/line, ≤2 lines, ≤2 sentences/beat, ≤6 readable labels, ≤4 per glance, events ≥0.5 s apart)
 
-- **CPS speech-only >20 hard cap on 10/18 lines** (B087.1 20.9,
-  B087.2 23.4, B087.4 20.8, B088 20.8, B088.2 22.2, B090 22.2,
-  B091 23.6, B093 23.8, B094 21.3, B094.1 22.7) and >17 target on
-  **18/18**. Builder rule: **cards stay up through the following
-  gap, never cut at speech end** — then 15/18 pass ≤17 over min
-  beat and B094.1 sits exactly at 17.0. **Three exceptions need
-  card holds beyond min beat**: B087.2 ≥4.6 s on screen (78 ÷ 17,
-  min beat 4.4), B091 ≥6.0 s (102 ÷ 17, min 5.7), B093 ≥4.1 s
-  (70 ÷ 17, min 3.9). Budget those holds; do not steal them from
-  the silent beats either side.
-- **Sentences >2 on 1/18: B091 (3 sentences, 20 words, 5.7 s min
-  beat)** — other words share the step → house + ness = houseness →
-  what makes a boat/house. Hold/split only: cue as three sub-beats
-  ≥0.5 s apart at the sentence breaks, houseness on-ramp in the
-  second, junction local map in the third, not one continuous move.
-  All other lines ≤2 sentences; the two longest, **B092 and
-  B094.2 (24 words / ~36 syl / 7.1 s speech / 9.4 s min beat each,
-  2 cards, 2 sentences)**, cue at their sentence breaks — B092's
-  definition-arrow staging lives in its long second sentence,
-  B094.2's prompt-arrow tilt in its second.
-- **Cards: 25 minimum** — 2 on B087.4, B088, B088.2, B089, B091,
-  B092, B094.2 (all >84 chars, split at sentence/clause breaks),
-  1 on the other eleven. No card breaches 7 s once split; B092 /
-  B094.2 unsplit (7.1 s, 134/130 chars) breach both caps.
-- **Labels — roads, families, definition arrows breach if built
-  naively (≤6 readable, ≤4 lit per glance):**
-  (a) B087 silent rebuild + B087.4 "a few tokens light": concept /
-  token labels stay texture except ≤6 readable, ≤4 lit; if boat /
-  ness / boatness persist readable while 4 tokens light, that is
-  7 — dim the earlier three before the tokens light. B087.2–B087.3
-  themselves are clean (boat + boatness; boat + ness → boatness
-  = 3, staged ≥0.5 s apart).
-  (b) B088.1 burst: many local origins are unlabelled texture;
-  never label neighborhoods one by one. B089 families-inside-
-  families: category names along boat's road light one at a time
-  as the road passes (≥0.5 s apart, each ≥1.1 s), prior names dim
-  — a held frame with >6 readable family labels breaches.
-  (c) B091 junction: house + ness + houseness + boat + boatness
-  already make 5 readable; the opening local map may add **at
-  most 1 more readable label** (≤4 lit) before it fades, or the
-  earlier five dim first. B091.1 merge names (things people make
-  = 3 words / 18 chars, inventions, newness) light one at a time;
-  with houseness + boatness persisting that is 5 readable = pass,
-  all three merge names lit together = glance breach.
-  (d) B092 definition arrows: each definition word is an arrow —
-  if every arrow carries a readable label at once, >6 breaches
-  for any definition longer than ~5 words plus the target word.
-  Stage arrows one at a time ≥0.5 s apart, label readable while
-  it adds, then dim to texture; target word stays the one
-  persistent label. B092.1 tightening adds no new labels.
-  (e) B093 list: words + phrases + sentences + paragraphs +
-  chapters + books = 6 readable if all persist = at cap, and the
-  visual's smallness + quickness joining makes 8 — breach. Stage
-  the list one item at a time (5 additions in 2.9 s speech needs
-  the 3.9 s min beat + card hold to keep ≥0.5 s spacing), prior
-  items dim, smallness/quickness enter only after list items dim.
-  (f) B094 arrival: converging road names dim before arrival so
-  ness is the one readable label (boatness joins it at B094.1 = 2);
-  B094.2 prompt is one label, ness/boatness dimmed.
-- **Silent-beat floors (budget these, they are not free):**
-  B087 "~5 s" carries ≥4 events (English tip → familiar concepts
-  appear → local space rotates, more join → sphere rebuilds):
-  **floor ~6 s** (rotation/rebuild move + staged arrivals ≥0.5 s
-  apart + ≥1 s settled sphere before B087.1 names boatness); at
-  5 s the settle, the recall's landing, is crammed. B091.1 "~3 s"
-  carries two merges (things people make → inventions → newness)
-  with three road names to read (≥1.1 s each for a 3-word label):
-  **floor ~5 s**; at 3 s the names are unreadable and the merges
-  blur into one move. Write total vs hold explicitly in the
+- **CPS speech-only >20 hard cap on 11/19 lines** (B087.1 20.9,
+  B087.2 23.4, B087.4 20.8, B088.2 22.2, B090 22.7, B091.1 23.8,
+  B091.2 24.1, B091.4 24.2, B091.5 23.3, B094 21.5, B094.1 22.4),
+  B088 exactly at 20.0, and >17 target on **18/19** (only B091.3
+  sits at 17.0). Builder rule: **cards stay up through the
+  following gap, never cut at speech end** — then 14/19 pass ≤17
+  over min beat and B090 sits exactly at 17.0. **Five exceptions
+  need card holds beyond min beat**: B087.2 ≥4.6 s on screen
+  (78 ÷ 17, min beat 4.4), B091.1 ≥5.8 s (98 ÷ 17, min 5.5),
+  B091.2 ≥3.1 s (52 ÷ 17, min 2.9), B091.4 ≥5.3 s (90 ÷ 17,
+  min 5.0), B091.5 ≥1.9 s (32 ÷ 17, min 1.8). Budget those holds
+  (~+1.0 s total); do not steal them from the ride/combine beats
+  either side — B091.2 and B091.5 are the combine beats and their
+  holds are also the combine's settle time.
+- **Sentences: PASS, 0/19 over 2** (the v3 B091 3-sentence breach
+  is gone in the split). Longest beats B090 and B094.1 (21 words,
+  5.3/5.1 s speech, 7.1/6.8 s min beat, 2 cards, 2 sentences):
+  cue at the sentence break — B090's camera walk starts in its
+  second sentence, B094.1's zoom-out belongs to its second, not
+  under the "borrowed" hold.
+- **Cards: 28 minimum** — 2 on B087.4, B088, B088.2, B089, B090,
+  B091.1, B091.4, B094, B094.1 (all >84 chars, split at sentence/
+  clause breaks), 1 on the other ten. No card breaches 7 s once
+  split; B090 unsplit (120 chars) breaches the 84-char card cap.
+- **Labels — halos, joining lines and ness arrows breach if built
+  naively (≤6 readable, ≤4 lit per glance, CLUTTER.md:8,10):**
+  (a) B087 silent rebuild + B087.4 tokens light: concept/token
+  labels stay texture except ≤6 readable, ≤4 lit; if boat/ness/
+  boatness persist readable while tokens light, dim the earlier
+  three first. B087.2–B087.3 are clean (boat + boatness;
+  boat + ness → boatness = 3, staged ≥0.5 s apart).
+  (b) B088.1 burst: local origins are unlabelled texture, never
+  labelled one by one. B089 families-inside-families: category
+  names along boat's direction light one at a time as it passes
+  (≥0.5 s apart, each ≥1.1 s), prior names dim — a held frame
+  with >6 readable family labels breaches.
+  (c) B090–B091 inventions halo: boat line + tiny perpendicular
+  ness arrow + (from B091) "inventions" = ≤3 readable, pass —
+  but the B090.1 far halo stays **unlabelled** until B091 names
+  it (reveal-before-name below). B091.1 house joins: boat +
+  house + inventions + a transient "houseness" step label = 4
+  readable; if boatness also persists that is 5, still pass, but
+  house arrival + ness arrow + houseness label are 3 new items —
+  stage them ≥0.5 s apart across the 5.5 s min beat, houseness
+  label only as the word is spoken, then dim it: **the line
+  label stays "house", never "houseness"** (lines = base words).
+  (d) B091.3 ideas halo: inventions + ideas + boat + house = 4
+  readable at the name; the second halo grows unlabelled through
+  the ride and is named only at "ideas", the last word.
+  (e) B091.4 is the label breach risk: new + useful + clever
+  lines, each with a perpendicular ness arrow, plus inventions +
+  ideas halos, plus boat/house if they persist readable = 7
+  labels — over the ≤6 cap, and 3 lines + 3 arrows arriving
+  together breaks the ≤4 glance cap and the ≥0.5 s event spacing
+  (DENSITY.md:9): the list sentence is only ~1.0 s of speech.
+  Rule: dim boat/house and the inventions label to texture
+  before B091.4; ideas stays the one halo label; the three word
+  lines join **one at a time ≥0.5 s apart**, spread into the
+  second sentence as each -ness word is spoken (newness →
+  usefulness → cleverness), each ness arrow appearing with its
+  word, arrows unlabelled (a "newness/usefulness/cleverness"
+  label per arrow adds 3 more labels and relabels the line
+  word+ness, which Hadi ruled out 03:35). Held frame then reads
+  new + useful + clever + ideas = 4, pass.
+  (f) B091.2/B091.5 combines: two tiny arrows combine at a bent
+  origin — word/halo labels dim during the zoom so the combine
+  is the one event; zoom and combine ≥0.5 s apart inside the
+  2.9/1.8 s min beats (+ card holds above).
+  (g) B094 skyscraper: all lines swing up as one grouped
+  formation (counts as one chunk, CLUTTER rule 7), labels dim
+  before arrival so "ness" is the one readable label; B094.1
+  adds boat/boatness back = ≤3.
+- **Silent/ride floors (budget these, they are not free):**
+  B087 "~5 s" carries ≥4 events (English tip → concepts appear →
+  local space rotates, more join → sphere rebuilds): **floor
+  ~6 s** (rotation/rebuild move + staged arrivals ≥0.5 s apart +
+  ≥1 s settled sphere before B087.1 names boatness); at 5 s the
+  settle, the recall's landing, is crammed. B090.1 ride "~4 s"
+  is a **total-beat floor of 4.0 s** (speech mid 2.7 s, min beat
+  3.7 s): the far halo appears ahead ≥0.5 s before B091 names
+  inventions, and the ride must not be compressed to fund the
+  B091.1 card hold. B091 itself (2.0 s speech, 2.6 s min beat)
+  holds the inventions label ≥1.1 s (LEGIBILITY.md:15) before
+  house starts joining. Write total vs hold explicitly in the
   PDF/JSON.
 - **Reveal-before-name: PASS in the wording, builders must keep
   it.** Pieces join (B087.3) before "tokens" names them and
   "token space" renames the space (B087.4) — do not pre-label
-  token/token space on the B087 sphere, and inside B087.4 light
+  token/token space on the B087 sphere; inside B087.4 light
   tokens at "tokens", the token-space reveal only at "token
-  space". Ness is shown as a piece at B087.3 but its meaning
-  ("the quality of being") is withheld to B094 — no definition
-  label before then. Boatness is a recall (named in Unit 5): glow
-  it as B087.1 names it, not during the silent rebuild. B088.2
-  arrows stay straight through the first sentence and bend on
-  "it bends"; B088.1 origins stay unlabelled until "origin" is
-  spoken. Houseness on-ramp appears unnamed or at "House plus
-  ness", not during "Other words share this step". Definition
-  arrows (B092) carry no "equation" label before B092.1. The
-  prompt arrow does not appear during the B094.1 hold; it joins
-  as B094.2 names it.
+  space". Ness is shown as a piece at B087.3 and rides as the
+  tiny perpendicular arrow from B090, but its meaning ("the
+  quality of being") is withheld to B094 — no definition label
+  before then. Boatness is a recall: glow it as B087.1 names it,
+  not during the silent rebuild. B088.2 arrows stay straight
+  through the first sentence and bend on "it bends"; B088.1
+  origins stay unlabelled until "origin" is spoken. The
+  inventions halo is seen far ahead in B090.1 and named in B091;
+  the ideas halo grows through B091.3 and is named at its last
+  word — neither halo carries a readable label before its name.
+  Lines are base words throughout (house/new/useful/clever),
+  never word+ness, even while houseness/newness/usefulness/
+  cleverness are spoken; the -ness step is the perpendicular
+  arrow only.
 - Pace/density are placement rules — nothing forces a breach if
-  min beats, the three card holds and silent floors above are
-  budgeted (~108 s unit).
+  min beats, the five card holds and the silent/ride floors above
+  are budgeted (~102 s unit, ~70% density).
 
 ## 3. ATOM candidates (named, NOT minted — pending ≥30 cap)
 
 Mint only when pending Learning ATOM rows drop below 30, one
 beat / one rule / one JSON change each, verified by re-running
-this measurement on placed takes/frames: (a) B087.2 / B091 /
-B093 card holds ≥4.6 / 6.0 / 4.1 s (CPS 23.4 / 23.6 / 23.8 →
-≤17 on screen); (b) B091 three sub-beat cues at sentence breaks;
-(c) B092 definition-arrow staging ≤6 readable / ≤4 lit, prior
-labels dim; (d) B089 family-label staging and B091 junction
-label cap (≤6 readable incl. local map); (e) B093 list staging
-with smallness/quickness after dimming; (f) B087 ≥6 s and
-B091.1 ≥5 s silent floors written into JSON; (g) B087.4
-tokens-then-token-space reveal order. Re-measure on real takes
+this measurement on placed takes/frames: (a) B087.2 / B091.1 /
+B091.2 / B091.4 / B091.5 card holds ≥4.6 / 5.8 / 3.1 / 5.3 /
+1.9 s (CPS 23.4 / 23.8 / 24.1 / 24.2 / 23.3 → ≤17 on screen);
+(b) B091.4 three-line staging ≥0.5 s apart into the second
+sentence, boat/house/inventions dimmed, ≤4 readable, ness arrows
+unlabelled; (c) B090.1/B091.3 halo labels withheld until named
+(inventions/ideas reveal order); (d) B089 family-label staging
+≤6 readable / ≤4 lit; (e) B087 ≥6 s silent floor and B090.1
+≥4.0 s ride floor written into JSON; (f) B087.4 tokens-then-
+token-space reveal order; (g) B091.2/B091.5 combine zoom+merge
+spacing ≥0.5 s with labels dimmed. Re-measure on real takes
 (pace, CPS, gaps) and rendered frames (label counts/heights)
 before any of these is called a film breach.

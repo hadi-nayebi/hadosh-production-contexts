@@ -73,6 +73,25 @@ if _uj.exists():
         if _drows and len(set(_drows) & set(_beats)) * 2 < len(set(_drows)):
             _beat_defects.append(f"{unit.name}: {_drafts[-1].name} beats {sorted(set(_drows))} barely overlap "
                                  f"{_uj.name} beats {_beats} (stale container, re-anchor before desc/PDF)")
+    # Retired/empty container beside a live transcript (CTXREV-0343): unit-10
+    # folder was reused for the new Unit 10 (TRANSCRIPT_v6, 20 rows B087-
+    # B094.1) while unit-10.json stayed a RETIRED tombstone with beats=[];
+    # both drift checks above require _beats non-empty, so the gate reported
+    # only "no consolidation" and the dead container read as current. A
+    # retired or empty container with transcript rows is a defect, and every
+    # transcript row beat needs a beat file whether or not the container
+    # lists it (12 point beats had none, invisible to completeness).
+    _tfile = _locked if _locked.exists() else (_drafts[-1] if _drafts else None)
+    if _tfile is not None:
+        _trows = re.findall(r"^\|\s*(B\d{3}(?:\.\d+)?(?:s\d+)?)\s*\|", _tfile.read_text(), re.M)
+        if _trows and (_ud.get("retired") or not _beats):
+            _beat_defects.append(f"{unit.name}: {_uj.name} is {'retired' if _ud.get('retired') else 'empty'} "
+                                 f"(beats={_beats}) beside live {_tfile.name} rows {sorted(set(_trows))} "
+                                 f"(re-anchor container before desc/PDF)")
+        for _r in sorted(set(_trows)):
+            _canon = _alias.get(_r, re.sub(r"s\d+$", "", _r))
+            if not (_ctx / f"{_canon}.md").exists():
+                _beat_defects.append(f"{unit.name}: {_tfile.name} beat {_r} has no beat file context/{_canon}.md")
 _cfiles = list(unit.glob("consolidation*.json"))
 if not _cfiles:  # CTXREV-2143: unit-04/05 crashed FileNotFoundError; refuse cleanly, no score exists
     for _d in _beat_defects:

@@ -1110,7 +1110,7 @@
    "moves": "Hold on the houseboat/speedboat pair while the locked line plays; the JSON pulse cue on “speedboat” follows the new take (say-speedboat-b035, 239.97 s).",
    "band": 0.34,
    "img": "p28.jpg",
-   "clock": "ASR word times of the row-9221 Ravi takes placed at their audio[] start (voice-035 237.353, voice-035-1 250.37); B036 = v3 ASR +5.6 s insert",
+   "clock": "ASR word times of the row-9221 Ravi takes placed at their audio[] start (voice-035 237.353, voice-035-1 250.37); B036 s1 = ASR of the staged Ravi take B036_ravi.wav (row 9551 TX-U04-LOCK) at 255.868 (frame 256.43 s, within the ±0.1 s ASR tolerance of t1-0.25)",
    "badge": null
   },
   {
@@ -1142,7 +1142,7 @@
    "moves": "The speedboat tag slides up-right toward the centre; its arrow swings away from the houseboat's, showing size/history would change — then snaps back.",
    "band": 0.34,
    "img": "p29.jpg",
-   "clock": "ASR word times of the row-9221 Ravi takes placed at their audio[] start (voice-035 237.353, voice-035-1 250.37); B036 = v3 ASR +5.6 s insert",
+   "clock": "ASR word times of the row-9221 Ravi takes placed at their audio[] start (voice-035 237.353, voice-035-1 250.37); B036 s1 = ASR of the staged Ravi take B036_ravi.wav (row 9551 TX-U04-LOCK) at 255.868 (frame 256.43 s, within the ±0.1 s ASR tolerance of t1-0.25)",
    "badge": null
   },
   {
@@ -1174,7 +1174,7 @@
    "moves": "In the film now (staging, row 9221): the B035 end frame holds for the 5.6 s slot 250.17–255.77 s while the line plays. PROPOSED (not built, Hadi’s taste call): a faint warm shimmer lifts straight up off the speedboat tag on ‘its own direction’, axis labels glint on ‘perpendicular to both’, then a ~1 s still hold on ‘Can you find it?’.",
    "band": 0.34,
    "img": "p30.jpg",
-   "clock": "ASR word times of the row-9221 Ravi takes placed at their audio[] start (voice-035 237.353, voice-035-1 250.37); B036 = v3 ASR +5.6 s insert",
+   "clock": "ASR word times of the row-9221 Ravi takes placed at their audio[] start (voice-035 237.353, voice-035-1 250.37); B036 s1 = ASR of the staged Ravi take B036_ravi.wav (row 9551 TX-U04-LOCK) at 255.868 (frame 256.43 s, within the ±0.1 s ASR tolerance of t1-0.25)",
    "new_visual": "NEW VISUAL (not yet in film): P28 frame (B035 last frame, held today) + code-drawn speed shimmer perpendicular to the tray; the film holds B035's last frame until row 9221 lands",
    "badge": "NEW MOTION PROPOSED · film holds B035 end frame"
   },
@@ -1189,8 +1189,8 @@
     "You guessed it again."
    ],
    "words": 4,
-   "t0": 255.82,
-   "t1": 256.68,
+   "t0": 255.87,
+   "t1": 256.71,
    "frame_t": 256.43,
    "frame": 7693,
    "note": "hinge-out (last line of Unit 3); +5.6 s after the B035.1 insert",
@@ -1204,7 +1204,7 @@
    ],
    "moves": "B036 camera drop under way: low angle across a new speedboat/houseboat tray with Size and History axes and readout [6, 2]; 'You guessed it again.' lands as the drop begins.",
    "img": "p31.jpg",
-   "clock": "ASR word times of the row-9221 Ravi takes placed at their audio[] start (voice-035 237.353, voice-035-1 250.37); B036 = v3 ASR +5.6 s insert",
+   "clock": "ASR word times of the row-9221 Ravi takes placed at their audio[] start (voice-035 237.353, voice-035-1 250.37); B036 s1 = ASR of the staged Ravi take B036_ravi.wav (row 9551 TX-U04-LOCK) at 255.868 (frame 256.43 s, within the ±0.1 s ASR tolerance of t1-0.25)",
    "badge": null
   }
  ],
@@ -1355,10 +1355,10 @@
   },
   "B036": {
    "t0": 255.868,
-   "t1": 256.8,
+   "t1": 256.71,
    "win": [
     255.868,
-    256.8
+    256.71
    ],
    "text": "You guessed it again."
   }

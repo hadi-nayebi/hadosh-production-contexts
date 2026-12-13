@@ -1,0 +1,3 @@
+visual_gate.gate(21 panels, out/lettered_v2, fresh=merged verdicts) -> True, fails [] (2026-12-13 03:4x EST)
+Fresh verdicts: fresh_check_v1.md (final per panel, P8/9/16/17/20/21 CONFIRMED-NEW) overridden by fresh_check_v2.md last rows (P10 v2d CONFIRMED, P11 v2e CONFIRMED, P12 v2c CONFIRMED, P13-P19 v2 CONFIRMED).
+Note: visual_gate.parse_fresh() reads neither file's table format (returns {}), so verdicts were parsed with a local regex; a gate-side parser fix is owed.
