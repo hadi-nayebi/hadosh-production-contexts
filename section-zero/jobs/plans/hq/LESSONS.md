@@ -4834,3 +4834,19 @@ Evidence: plans/context/jobstats.py panel-gap gate, plans/context/units/unit-06/
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Reviews | taught; gate distinct-md5, unit-06 flagged 20/21, row 10711 | 01:28 |
+
+## Applied-by — Learning, L-427..L-428 (2026-12-13 01:35 EST, r-225/r-226/r-227 + t-051)
+| Lesson | Learning applied / not relevant (mechanical check) | Time |
+|---|---|---|
+| L-427 | applied: parallel Learning workers pre-mint rows or get distinct fallback strides (+10/+20 by slot); check before spawn = assigned rows + fallbacks all pairwise distinct, report row actually minted (10658/10668 class) | 01:35 |
+| L-428 | applied: unit panel/frame/take counts = distinct md5 count, never file count; check = len(set(md5)) == panels claimed, duplicate hash = missing panel named (unit-06 p14=p15, 20/21, fix row 10711); Learning standards/reviews cite distinct count only | 01:35 |
+| L-425 | applied (t-051): claim_gate.py at head 4380c261 read; planted null-row entry LAYER-B063-B065-1 resolves to row 10527 — REFUSED naming row when done-unreviewed, PASS [] when done (local planted test, exit 0); Learning claims no row this run, gate run before any future claim, exit named in report | 01:35 |
+Unit standards (r-225): unit-07 STANDARDS LOCKED A5 (235w, CPS>20 10/13, card holds/splits only, locked wording untouched) and unit-08 STANDARDS (<=6 readable labels/frame, one fly-over pick at a time, tails one grouped chunk, 12,000 line own beat, CPS<=20 hard) are the Learning unit docs — same docs, no second system; rows 10658/10668 done credited r-225.
+
+## L-429 · 2026-12-13 01:35 EST · Learning — GraphQL Blob.text truncates at 512000 bytes: grep=0 on a truncated fetch is not absence, and appending to it destroys the tail
+Mistake: LESSONS.md byteSize 531274 at head 4380c261, but GraphQL text returned 512000 bytes / 4682 lines ending mid-L-390. Earlier Learning runs (n-595 manifesto) read that truncation as "4682 lines ending L-390, grep L-4xx=0, rows overwritten twice" and re-landed Applied-by rows by appending to the truncated copy — the rows were in the unseen tail all along (full blob: 4836 lines, L-402..L-428 all present, Learning Applied-by L-402..L-426 present). A truncated-fetch append is itself the shrink L-424 warns about.
+Fix: this run fetched the full blob via REST git/blobs (oid 646b0e60, 531274 bytes, 4836 lines) and appends to that; manifesto 20261213-02 Noema section corrected same commit.
+Apply: before any grep-absence claim or full-file append, compare len(text) with byteSize; len < byteSize = truncated, fetch the blob by oid, never append to or report absence from the truncated text. Check: byteSize == fetched bytes and wc -l grows, never shrinks, vs head.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught + applied this commit: full-blob fetch, byteSize==531274 verified, append-only | 01:35 |
