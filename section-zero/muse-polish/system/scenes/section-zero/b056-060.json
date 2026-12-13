@@ -124,9 +124,14 @@
      {
       "layer": "skel-cap-b059",
       "why": "skeleton caption card (placeholder, transparent over picture)"
+     },
+     {
+      "layer": "b059-camera",
+      "why": "LAYER-B059-3 locked camera hold row 3231: scale=1 angle=0 constant keys on b059-fan group across film 382.624187-389.351666, no move (cut static, B059.md:364)"
      }
     ],
-    "space_layer": "LAYER-B059-1 settled: b059-void computer-void plate is first visual layer, node time 380.490854-387.218333 = film 382.624187-389.351666, covering B059 exactly with no black gap at either seam; skeleton black stays behind the void, no second plate added; plans/context/B059.md:358, plans/context/B059.md:471, plans/context/B059.md:735"
+    "space_layer": "LAYER-B059-1 settled: b059-void computer-void plate is first visual layer, node time 380.490854-387.218333 = film 382.624187-389.351666, covering B059 exactly with no black gap at either seam; skeleton black stays behind the void, no second plate added; plans/context/B059.md:358, plans/context/B059.md:471, plans/context/B059.md:735",
+    "camera_layer": "LAYER-B059-3 settled: locked camera, one unbroken hold film 382.624187-389.351666, scale 1 / angle 0 keys at both ends only, no intermediate keys; cut 384.600-391.267 static CONFIRMED B059.md:364, ARC-8"
    },
    "skeleton": {
     "job": "SKEL-B059",
@@ -4578,7 +4583,29 @@
       ]
      }
     ],
-    "why": "LAYER-B059-2 main assets: B058's held 13-arrow fan + size/age/speed axes + houseboat/cutter chips/leaders continued unchanged across B058>B059 seam film 382.624187, static through B059 (many properties, three at a time, ARC-8) to B059>B060 seam film 389.351666 handing the identical pose to b060-fan's regroup start (B059.md:357, GAPCLOSE-B059-1045 static 13-arrow fan hold; 13-arrow rule hadi 2026-12-11 16:47; b056-060.style.md rule 1). Geometry/assets copied exactly from b058-fan end pose (row 3224), which b060-fan start pose (row 3236) also matches, closing the fan pop at both B059 seams. Only added motion: 4 '?' slot chips on 'many more properties' (B059.md visual-fix, plans/B056-060.md:51-55). Home/patrol wire cues stay out (gone before B058 question hold). No boat pictures, so houseboat/cutter name chips may stay. Node time = B059 film [382.624187,389.351666] - 2.133333. Camera row 3231, pulses row 3232, no wording change. LAYER-B059-4 pulses (row 3232): 'boats' film 384.084 (13 rays + houseboat/cutter leaders/chips), 'properties' film 385.084 (4 '?' slot chips), 'dimensions' film 387.959 (3 axes). Gaps 1.000 s / 2.875 s; cross-beat B058 last pulse film 379.051 (row 3226) is 5.03 s before, B060 first pulse film 391.802 (row 3238) 3.84 s after (>=0.5 s, SYNC.md rule 9). Skipped: 'We chose three' (numeral, names no object; the same axes get their cue on 'dimensions' 1.7 s later, avoiding a double cue), 'picture' (no picture object on screen), 'these'/'we'/'once' (no object). Fan group itself unscaled so the slot chips do not ride the boats pulse during their entry."
+    "why": "LAYER-B059-2 main assets: B058's held 13-arrow fan + size/age/speed axes + houseboat/cutter chips/leaders continued unchanged across B058>B059 seam film 382.624187, static through B059 (many properties, three at a time, ARC-8) to B059>B060 seam film 389.351666 handing the identical pose to b060-fan's regroup start (B059.md:357, GAPCLOSE-B059-1045 static 13-arrow fan hold; 13-arrow rule hadi 2026-12-11 16:47; b056-060.style.md rule 1). Geometry/assets copied exactly from b058-fan end pose (row 3224), which b060-fan start pose (row 3236) also matches, closing the fan pop at both B059 seams. Only added motion: 4 '?' slot chips on 'many more properties' (B059.md visual-fix, plans/B056-060.md:51-55). Home/patrol wire cues stay out (gone before B058 question hold). No boat pictures, so houseboat/cutter name chips may stay. Node time = B059 film [382.624187,389.351666] - 2.133333. Camera row 3231, pulses row 3232, no wording change. LAYER-B059-4 pulses (row 3232): 'boats' film 384.084 (13 rays + houseboat/cutter leaders/chips), 'properties' film 385.084 (4 '?' slot chips), 'dimensions' film 387.959 (3 axes). Gaps 1.000 s / 2.875 s; cross-beat B058 last pulse film 379.051 (row 3226) is 5.03 s before, B060 first pulse film 391.802 (row 3238) 3.84 s after (>=0.5 s, SYNC.md rule 9). Skipped: 'We chose three' (numeral, names no object; the same axes get their cue on 'dimensions' 1.7 s later, avoiding a double cue), 'picture' (no picture object on screen), 'these'/'we'/'once' (no object). Fan group itself unscaled so the slot chips do not ride the boats pulse during their entry. LAYER-B059-3 camera (row 3231): locked camera, one unbroken hold, no pan/zoom/dolly keys — cut static fan hold cut 384.600-391.267 (scene 386.745-393.412), 14 frames 0.5s grid diff<=0.005 cut CONFIRMED (B059.md:364), seamless in/out seams, camera=cut moves only (B059.md:31) and cut has no move; group scale=1 angle=0 keyed only at node start/end film 382.624187/389.351666 (=node 380.490854/387.218333), identical pose inherited from B058 and handed to B060 regroup. No numeric transform invented (none in beat file).",
+    "tracks": {
+     "scale": [
+      [
+       380.490854,
+       1
+      ],
+      [
+       387.218333,
+       1
+      ]
+     ],
+     "angle": [
+      [
+       380.490854,
+       0
+      ],
+      [
+       387.218333,
+       0
+      ]
+     ]
+    }
    },
    {
     "id": "b060-void",
