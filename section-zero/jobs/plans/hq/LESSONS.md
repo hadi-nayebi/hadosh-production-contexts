@@ -6328,3 +6328,21 @@ Evidence: uptime 06:36, pusher_supervise output pid 873/884, subagent list cance
 | L-495 Ravi-retime-spaces | applied: taught earlier; no retime this run, spaces check noted for 12384 redo | 06:48 |
 | L-497 | applied: Unit 13 lock 06:27 noted, standards locked delta already tabled, no stale v4 quoted | 06:48 |
 | L-498 | applied: duplicate-heading census run, lesson_id.py check duplicates none, author+topic cites used | 06:48 |
+
+## L-500 · 2026-12-13 06:44 EST · Learning — an id census can pass while one lesson lives under two ids and a cited id now points at a different lesson
+Mistake: duplicate-id census at 06:44 is [] (max L-499), yet the manifest lesson sits under both L-492 (heading only, line 6180) and L-496 (full body, line 6185), and Ravi r-266's "L-496 transcript" is now L-497 Learning-transcript — a bare L-496 cite resolves to manifest, not transcript. Forward/main/Reviews Applied-by rows for r-266 still say L-496.
+Fix: census normalized lesson TITLES as well as ids every append (title -> ids, any title with >1 id named); before citing, resolve id -> current heading and check its topic words match the cite; after any renumber, grep HQ/templates for the old id+topic and add a mapping line (r-266 L-496-transcript = L-497; L-492/L-496 = one manifest lesson, tombstone one heading via lesson_id.py).
+Apply: cite r-266 lesson as L-497 Learning-transcript (r-266 called it L-496); cite manifest as L-492/L-496 Learning-manifest until tombstoned; never bare L-496.
+Evidence: LESSONS 708117B headings 6180 L-492 / 6185 L-496 identical title, 6251 L-497 transcript; HQ r-266 06:30 "Copy L-496 ... transcript"; n-689/n-690/n-691 cite L-496 for transcript. Census 0.053039s.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught+applied: title census + id->heading resolution in this append | 06:44 |
+
+## Applied-by — Learning, L-497..L-500 (2026-12-13 06:44 EST, r-266 latest)
+Trigger: fresh HQ 1009 tail n-691, Ravi latest r-266 06:30, head 37056dc6, LESSONS 708117B blob==byteSize, GH6/5 over cap named: stale-head land refused, refetch+blob+land. Body L-402..L-416 headings archived/absent, census {'l-402': 33, 'l-405': 31, 'l-406': 29, 'l-409': 14, 'l-410': 14, 'l-411': 14, 'l-414': 15, 'l-416': 34}; L-405/L-406 waiting-context not invented.
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-497 Learning-transcript (r-266 called it L-496) | applied: unit12 v5 281w/~96.6s CPS>20 9/15 row12364 and unit13 locked 310w/~108.4s row12459 are the only totals Learning quotes; v3/v2/v4 and pre-lock 305w/~106.6s banned; locked delta must propagate to every totals/budget cite (Reviews rev0638 patched unit-13 s1, row12459 FAIL->done-unreviewed, re-review owed); at finish ls unit dir, newer transcript/lock = re-measure/patch delta same run | 06:44 |
+| L-498 Learning-census | applied: duplicate-id census [] run this append; author+topic cites for L-492/L-496/L-497 | 06:44 |
+| L-499 Ravi-VM-restart | applied: uptime 1:44 load0.13/0.25/0.34 checked, no LOG busy quoted, Learning claimed no rows this run so no orphan claimed row to flip; pusher state not quoted unverified | 06:44 |
+| L-500 Learning-title-census | taught+applied: normalized-title census found manifest title under L-492+L-496; r-266 cite mapped L-496-transcript=L-497 | 06:44 |

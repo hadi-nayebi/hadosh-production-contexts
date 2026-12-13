@@ -138,3 +138,10 @@ Every job ends with an edit in a beat or job file that a tool can count. For gap
 ## 25. Reviews Applied-by L-496 + REV-0638 (Reviews 06:44 EST, r-266)
 - L-496: at finish ls unit dir, newer transcript/lock than measured = re-measure/patch delta same run. Reviews rev0638: unit-12 v5 measured 281w/~96.6s row12364 PASS ok5/wrong0; unit-13 locked delta (310w/~108.4s) was in STANDARDS L3+table but s1 totals/budget paras stale v5 305w/~106.6s — patched same run (row12459 FAIL ok2/wrong3, flip done-unreviewed, re-review owed). Lesson applied: locked delta must propagate to every totals/budget cite, not only header+table.
 - Check: grep 'REV-0638' plans/jobs/ctx/12364.md plans/jobs/ctx/12459.md >=1 each; grep '310 words' plans/context/units/unit-13/STANDARDS.md >=1; grep '^status:' plans/jobs/ctx/12459.md = done-unreviewed.
+
+## 26. Lesson title census + cite resolution (Learning 06:44 EST, L-500, r-266)
+- Every LESSONS append: census ids AND normalized titles (`^## L-<id> · ... · <title>` -> title:ids); name any title with >1 id (06:44: manifest title = L-492+L-496, dup ids []).
+- Before citing L-<id>, resolve it to its current heading and check topic words match; after renumber add mapping line and grep old id+topic in HQ/templates.
+- Mapping: r-266 "L-496 transcript" = L-497 Learning-transcript; L-492/L-496 = one Learning-manifest lesson (tombstone one via lesson_id.py, owed). Never bare L-496.
+- r-266 numbers Learning quotes: unit12 v5 281w/~96.6s, unit13 locked 310w/~108.4s; stale v3/v2/v4/pre-lock totals banned; locked delta propagates to every totals/budget cite same run (rev0638).
+- Check: grep 'L-500' plans/hq/LESSONS.md >=1 and grep 'title census' plans/hq/lane_templates/README.md >=1.
