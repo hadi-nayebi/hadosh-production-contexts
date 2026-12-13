@@ -48,9 +48,10 @@ class Pic:
         hw2 = head * .42; tri2 = [s.P((b[0] - ux * 1.2, b[1] - uy * 1.2)), s.P((sx + px * hw2, sy + py * hw2)), s.P((sx - px * hw2, sy - py * hw2))]
         s.d.polygon(tri2, fill=col + (alpha,))
     def glow(s, p, r, col, a=150):
-        g = Image.new('RGBA', s.ov.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(g); R = r * SS
-        gd.ellipse([p[0] * SS - R, p[1] * SS - R, p[0] * SS + R, p[1] * SS + R], fill=tuple(col) + (a,))
-        g = g.filter(ImageFilter.GaussianBlur(R * .55)); s.ov = Image.alpha_composite(s.ov, g); s.d = ImageDraw.Draw(s.ov)
+        R = r * SS; B = int(R * 3); g = Image.new('RGBA', (2 * B, 2 * B), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+        gd.ellipse([B - R, B - R, B + R, B + R], fill=tuple(col) + (a,))
+        g = g.filter(ImageFilter.GaussianBlur(R * .55)); x0, y0 = int(p[0] * SS - B), int(p[1] * SS - B)
+        full = Image.new('RGBA', s.ov.size, (0, 0, 0, 0)); full.paste(g, (x0, y0)); s.ov = Image.alpha_composite(s.ov, full); s.d = ImageDraw.Draw(s.ov)
     def halo(s, pts, col, a=46, r=46):
         g = Image.new('RGBA', s.ov.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
         for p in pts: gd.ellipse([(p[0] - r) * SS, (p[1] - r) * SS, (p[0] + r) * SS, (p[1] + r) * SS], fill=tuple(col) + (a,))
@@ -60,8 +61,9 @@ class Pic:
     def text(s, xy, t, size, col=LAB, font=F_SB, anchor='mm', alpha=255):
         f = ImageFont.truetype(font, size * SS); X = (xy[0] * SS, xy[1] * SS)
         bb = s.d.textbbox(X, t, font=f, anchor=anchor)
-        sh = Image.new('RGBA', s.ov.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).text(X, t, font=f, anchor=anchor, fill=(0, 0, 0, 170))
-        s.ov = Image.alpha_composite(s.ov, sh.filter(ImageFilter.GaussianBlur(4 * SS))); s.d = ImageDraw.Draw(s.ov)
+        pad = 24 * SS; x0, y0 = max(0, int(bb[0] - pad)), max(0, int(bb[1] - pad)); x1, y1 = min(s.ov.size[0], int(bb[2] + pad)), min(s.ov.size[1], int(bb[3] + pad))
+        sh = Image.new('RGBA', (x1 - x0, y1 - y0), (0, 0, 0, 0)); ImageDraw.Draw(sh).text((X[0] - x0, X[1] - y0), t, font=f, anchor=anchor, fill=(0, 0, 0, 170))
+        s.ov.alpha_composite(sh.filter(ImageFilter.GaussianBlur(4 * SS)), (x0, y0)); s.d = ImageDraw.Draw(s.ov)
         s.d.text(X, t, font=f, anchor=anchor, fill=tuple(col) + (alpha,))
         box = [bb[0] / SS, bb[1] / SS, (bb[2] - bb[0]) / SS, (bb[3] - bb[1]) / SS]; NEWBOX.setdefault(str(s.n), []).append([round(v, 1) for v in box])
         return box
