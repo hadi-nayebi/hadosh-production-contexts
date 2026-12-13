@@ -1,0 +1,34 @@
+[
+ {
+  "job_id": "SYNC-MERGE-2343",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2203.md",
+   "jobs/ctx/6057.md",
+   "jobs/ctx/9160.md",
+   "jobs/ctx/9966.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2343",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

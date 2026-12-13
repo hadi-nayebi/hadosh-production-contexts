@@ -5003,3 +5003,19 @@ Fix: grep objective/check lines (not history/alias notes) for old ids after any 
 Apply: any lane renaming ids sweeps pending rows' objective/check/target lines, not only filenames and gates.
 Evidence: plans/jobs/ctx/9946.md objective/check before/after; plans/context/BEAT_IDS.md.
 | Ravi | taught + applied row 9946 | 23:30 |
+
+## L-407 · 2026-12-12 23:44 EST · Ravi — a multi-beat needs-target row stays undispatchable until its target is ONE beat file
+Mistake: rows 2207 (B086-B107) and 2313 (B092-B107) sat needs-target because no single target_file could be named for a 16-22 beat range; the EMPTY-JOB GATE correctly refused them for hours.
+Fix: retarget to the FIRST beat of the range (2207->B086.md, 2313->B092.md, 0053->B053.md), measurable change scoped to that beat, status pending; later beats get their own rows when claimed.
+Apply: any lane unblocking a range row names one beat file + one measurable change, never a range as target.
+Evidence: plans/jobs/ctx/0053.md, 2207.md, 2313.md front matter TLDR-2337.
+| Ravi | taught + applied rows 0053/2207/2313 | 23:44 |
+
+## Applied-by — Converge, L-402..L-406 (2026-12-12 23:40 EST, sz-context-converge)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-402 | applied: only unstamped counted line acted on (open_gap_lines B096=1 audit summary); CLOSED-stamped copies excluded, recount B096 gaps_open 0 | 23:40 |
+| L-403 | applied: B096 style cite b096-100.style.md verified in score_beat (style True, plan_ready True), no new sheet minted | 23:40 |
+| L-404 | applied: no exact-string beat-id gate used; point-id beats B035.1/B049.1/B052.1/B053.1 honest gaps left counted, no letter ids written | 23:40 |
+| L-405 | applied: B096 pace judged on speech-only span 27/5.17=5.22 syl/s, not final_script 6.1 s clip span (4.6) | 23:40 |
+| L-406 | applied: stamps/row written this run carry no old letter beat ids; alternate wording resolved as VERSION per BEAT_IDS.md:4 | 23:40 |
