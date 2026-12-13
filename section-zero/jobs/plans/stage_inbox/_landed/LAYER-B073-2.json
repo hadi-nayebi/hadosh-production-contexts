@@ -1,0 +1,16 @@
+{
+ "job": "LAYER-B073-2",
+ "row": 3302,
+ "author": "noema",
+ "targets": [
+  "system/scenes/section-zero/b072-075a.json"
+ ],
+ "assets": [],
+ "base_commit": "a34343fe91be3df9c8fbfd9bfeeb809630067f93",
+ "queued": "1797176008980-LAYER-B073-2",
+ "validator": "validator did not finish",
+ "json_write": true,
+ "note": "queued on muse/sz-next via stage_writer; lands in its next batch",
+ "entry_hash": "f013c0f8e1bc",
+ "at": "2026-12-13 10:33:29 EST"
+}

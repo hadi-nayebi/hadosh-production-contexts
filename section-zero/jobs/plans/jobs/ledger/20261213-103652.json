@@ -1,0 +1,134 @@
+[
+ {
+  "job_id": "ATOM-VOICE-PACE-B005-RAVI",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-VOICE-PACE-B005-RAVI.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-VOICE-PACE-B005-RAVI.md": [
+    0,
+    1256
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B005 ravi s120 take landed, pace 5.11/5.26, spool 1797175943876-6176",
+  "enqueued_at": 1797176017.2156672
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-103418.json"
+  ],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 9b6d474 ledger (3 jobs)",
+  "enqueued_at": 1797176058.395723
+ },
+ {
+  "job_id": "ASSET-U04-CUTTER",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13148.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797176134.1858878
+ },
+ {
+  "job_id": "LAYER-B059-1-SLOT",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11742.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review: effective no",
+  "enqueued_at": 1797176136.813019
+ },
+ {
+  "job_id": "STILL-REREVIEW-0924",
+  "author": "ravi",
+  "files": [
+   "context/reports/STILL-REREVIEW-0924.md",
+   "jobs/ctx/14893.md",
+   "jobs/ctx/15753.md",
+   "jobs/ctx/15754.md",
+   "jobs/ctx/15755.md",
+   "jobs/ctx/3267.md",
+   "jobs/ctx/3268.md",
+   "jobs/ctx/3289.md",
+   "jobs/ctx/9221.md"
+  ],
+  "lines_added": 116,
+  "lines_removed": 43,
+  "beat_bytes": {
+   "STILL-REREVIEW-0924.md": [
+    0,
+    1519
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "verdicts 3267/3268/3289/9221 effective:no, redos 15753/15754/15755, 9221 redo12701 stands",
+  "enqueued_at": 1797176161.7960863
+ },
+ {
+  "job_id": "SYNC-MERGE-1036",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11021.md",
+   "jobs/ctx/13128.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1036",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/chk_u07_v3.json",
+   "context/units/unit-07/groundtruth/v2_backup/restore_boxes_v1.json",
+   "context/units/unit-10/PROMPTS.md",
+   "context/units/unit-10/v2work/render/p04.proj.json",
+   "stage_inbox/_landed/LAYER-B063-4.json",
+   "stage_inbox/_landed/LAYER-B073-2.json"
+  ],
+  "lines_added": 1125,
+  "lines_removed": 51,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    3376,
+    3707
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

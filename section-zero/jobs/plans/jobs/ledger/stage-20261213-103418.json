@@ -1,0 +1,42 @@
+[
+ {
+  "job_id": "6176",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/ready: B005 ravi re-take s120 pace 5.11/5.26 syl/s (was 5.81/6.10), ravi-only time override [16.18,19.783] gaps 0.733/0.730, mixed unchanged",
+  "files": [
+   "system/scenes/assets/audio/voice/placeholder-ravi/B005_ravi.wav",
+   "system/scenes/section-zero/b001-005.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "9b6d474dbcc404b254980b80a766457ad031ec69"
+ },
+ {
+  "job_id": "LAYER-B063-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done: B063 pulses origin480.765772 halo+origin, same483.955772 copy group (inferred peaks labelled, FWD-1018) [inbox, author noema]",
+  "files": [
+   "system/scenes/section-zero/b061-065.json"
+  ],
+  "lines_added": null,
+  "author": "noema",
+  "branch": "muse/sz-next",
+  "commit": "9b6d474dbcc404b254980b80a766457ad031ec69"
+ },
+ {
+  "job_id": "LAYER-B073-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done: B073 boatness+house label plaques cap36 (main1025, cutter plaque owed) [inbox, author noema]",
+  "files": [
+   "system/scenes/section-zero/b072-075a.json"
+  ],
+  "lines_added": null,
+  "author": "noema",
+  "branch": "muse/sz-next",
+  "commit": "9b6d474dbcc404b254980b80a766457ad031ec69"
+ }
+]
