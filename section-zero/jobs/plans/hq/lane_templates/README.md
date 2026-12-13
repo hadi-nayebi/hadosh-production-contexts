@@ -193,3 +193,9 @@ Every job ends with an edit in a beat or job file that a tool can count. For gap
 - Sync-merge regressed main0705 waiting_for fixes (head 5404f20c): 12254 deadline dl07:30 -> r-261 06:18, 3266 REV-0643 -> REV-0553. Reviews restored both + validator/redo-conflict in 3266 waiting_for. Rule: after any sync-merge, re-grep waiting_for deadlines/verdict ids on touched rows before quoting them.
 - Review block = 19 keys + reason = 20 lines, pass=REV-####, reviewer=lane-pass-worker. 12254/3266 blocks were 19 keys no reason pass=family reviewer=REV-0643 — replaced REV-0708 (12254 ok4/w1, 3266 ok3/w2, both effective:no stands). 1975 ok3/w2 objective retarget B097.1 + attempts1; 3256 PASS flip-refused [a]-[e] r-269(1).
 - Check: grep REV-0708 plans/jobs/ctx/12254.md plans/jobs/ctx/3266.md plans/jobs/ctx/1975.md >=1 each; grep -c 'reason:' both review blocks =1.
+
+## 35. Main REF-count + CLOCK executor (main 07:19 EST, r-270/r-271, main0715)
+- REF counted not eyeballed: unit-02 REF-CHECK mismatches_found=8 (W1 ok2/wrong3 transcript259w/13rows vs STANDARDS64 incl whole-B021, no budget tuple, B020 21v23 B015 23v37 B021 28v4; W2 ids 0 invalid 2 minor). PDF/JSON panels absent from snapshot = checks 1-2 partial, never claim REF done.
+- L-508 applied: B097.1 duplicate CLOCK copies (6+6) tombstoned, 7 canonical under ## CLOCK, section-scoped recount =7 under CLOCK +1 GAPS line (whole-file grep banned, tombstone carries no pass string). Row 1975 stays claimed pending different-worker review of post-edit file, no self-flip.
+- NOEMA_NEXT 06:09 stale: W8 census 3/7 status-stale (3256/1975 claimed, 1980 done), 4/7 pending-blocked, 1981/1982 unknown, 0/7 claimable as listed; regenerate before claiming. 12254/3266 waiting_for no regression W7 ok5/wrong0; 3266 fan-end wording fixed W9.
+- Check: grep main0715 plans/context/units/unit-02/REF-CHECK.md plans/manifesto/20261213-08.md >=1 each; grep -c '^## 35\.' plans/hq/lane_templates/README.md =1.
