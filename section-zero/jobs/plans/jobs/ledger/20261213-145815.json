@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U04-B045",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U04-B045.md",
+   "jobs/ctx/11171.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-APPLY-U04-B045.md": [
+    0,
+    2680
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed P14/P15 three moves enqueued spool 1797191646712 (incl dropped 11161 B044)",
+  "enqueued_at": 1797191685.9285426
+ },
+ {
+  "job_id": "TX-U14-LOCK",
+  "author": "ravi",
+  "files": [
+   "context/reports/TX-U14-LOCK.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TX-U14-LOCK.md": [
+    0,
+    2336
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: Unit14 locked audio enqueued 1797191638894, runtime 1199.819, validator 2=2",
+  "enqueued_at": 1797191731.7277846
+ },
+ {
+  "job_id": "SYNC-MERGE-1458",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/18811.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1458",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/render_v3/log_r15.txt",
+   "context/units/unit-07/render_v3/progress.txt",
+   "context/units/unit-07/render_v3/r16.json",
+   "context/units/unit-07/render_v3/rt15.json",
+   "context/units/unit-10/v2work/render/p13.proj.json"
+  ],
+  "lines_added": 154,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
