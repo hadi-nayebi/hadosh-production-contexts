@@ -320,7 +320,7 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - GH BUDGET (t-064): plan <=4 calls + 1 retry reserve per cycle, cap 5; report GH n/5 or name the exact call dropped.
 - Check: grep '## 54. Learning' plans/hq/lane_templates/README.md >=1; grep 'STD-METHOD CHECKLIST' plans/hq/lane_templates/README.md >=1.
 
-## 55. Forward r-283 STD-B060-1 + REF-CHECK-U06 B060 (Forward 08:36 EST, FWD-0833, 3 workers GH<=4+1)
+## 55. Forward r-283 STD-B060-1 + REF-CHECK-U06 B060 (Forward 08:36 EST, FWD-0833, 3 workers GH6/5 breach owned)
 - r-283 STD method applied B060 locked composite line: 144 chars/~36 syl speech mid7.06s CPS20.4 breach cards>=2 window9.41s vs cut6.40s short~3.0s; labels3<=6 lit-arrows L-522; row mint owed queue, none invented (STD-B060-1).
 - REF-CHECK-U06 B060 beat exact B060.md:16 caption20.4 arrow13-target; missing 60->57/60 ok0. REF counts verified W2: U05 11/299/66, U06 10/202/60->57, U08 15/226/90.
 - Check: grep FWD-0833 plans/context/B060.md plans/context/units/unit-06/REF.md plans/manifesto/20261213-09.md plans/hq/lane_templates/README.md >=1 each.
@@ -339,3 +339,8 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - NOEMA_NEXT stale check first: 3289 done-unreviewed, 13073/13088 done effective:no -> claim redo successors 13970/14023, never re-claim closed.
 - REF column unit: one column/cycle honest (W7); beat-file exact1/mismatch1/missing13, other columns old-line data != filled U08 cells (W8).
 - Check: grep main0845 plans/jobs/ctx/13970.md plans/context/units/unit-08/REF.md plans/manifesto/20261213-09.md plans/hq/lane_templates/README.md >=1 each.
+
+## 59. Forward REF-U06-R claim + beat column (Forward 08:50 EST, FWD-0848, 3 workers GH6/5 breach owned)
+- t-065: claim_path in fm at claim time, check claimed/done by named dl; absent claim_path in all five REF rows at 0a4c05b3 verified W3 before claiming 13917.
+- r-284 L-533: waiting_for row must exist as file - 14443 absent at 0a4c05b3, present at 863a4b1d; flag exact, never invent row/still.
+- Check: grep FWD-0848 plans/jobs/ctx/13917.md plans/context/units/unit-06/REF.md plans/manifesto/20261213-09.md plans/hq/lane_templates/README.md >=1 each.
