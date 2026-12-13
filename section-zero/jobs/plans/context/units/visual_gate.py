@@ -34,19 +34,23 @@ def pixhash(path):
 
 import re
 def parse_fresh(src):
-    """fresh_check_*.md -> {panel: 'CONFIRMED'|'OFF'|'MISSING'|...}. Reads table rows '| P3 | B049 | OFF ... |'.
-    Later rows for the same panel (re-check sections) override earlier ones."""
+    """fresh_check_*.md -> {panel: 'CONFIRMED'|'OFF'|'MISSING'|...}. Layouts read (later rows override earlier):
+    '| P3 | B049 | OFF ... |' (verdict 3rd cell), '| P12 (B086.4) | OFF |' (no beat cell),
+    '| 01 | OFF (minor) | ... |' (Unit 6 v1: bare number, verdict 2nd cell),
+    '| P10 | 2 | ... | CONFIRMED |' (Unit 6 v2: verdict LAST cell). The old regex read only the first two
+    layouts, so Unit 6 v1+v2 returned {} and gate_v2.txt needed a local regex (row 8534)."""
     if src is None: return None
     if isinstance(src, dict): return {int(k): str(v).upper() for k, v in src.items()}
     out = {}
     for line in open(src, encoding='utf-8'):
-        m = re.match(r'\s*\|\s*\**P(\d+)\**\s*\|[^|]*\|\s*\**([A-Za-z\- ]+?)\**\s*(\(|\|)', line)
-        # re-check tables that carry the beat inside the panel cell ('| P12 (B086.4) | OFF |', no beat column): the pattern
-        # above skipped them silently, so a later re-check verdict (OFF or CONFIRMED) was ignored (Unit 9, 2026-12-13)
-        m = m or re.match(r'\s*\|\s*\**P(\d+)\**\s*\(B[\d.]+[a-z]?\)\s*\|\s*\**([A-Za-z\- ]+?)\**\s*(\(|\|)', line)
-        if m:
-            v = m.group(2).strip().upper()
-            if v.startswith(('CONFIRMED', 'OFF', 'MISSING', 'REDO', 'OK')): out[int(m.group(1))] = v
+        cells = [c.strip().strip('*').strip() for c in line.strip().strip('|').split('|')]
+        if len(cells) < 2: continue
+        m = re.match(r'P?(\d+)(?:\s*\([^)]*\))?$', cells[0])
+        if not m: continue
+        for c in cells[1:]:  # verdict = first cell that IS a verdict (counts/prose cells never start with one)
+            v = c.upper()
+            if re.match(r'(CONFIRMED|OFF|MISSING|REDO|OK)(\b|\s|\()', v):
+                out[int(m.group(1))] = re.match(r'(CONFIRMED|OFF|MISSING|REDO|OK)', v).group(1); break
     return out
 BAD = ('OFF', 'MISSING', 'REDO')
 
@@ -108,9 +112,12 @@ if __name__ == '__main__' and '--test' in sys.argv:
     ok8, _ = gate([{'panel': 1, 'img': 'good.jpg', 'visual': 'new'}], t, fresh=fc)        # CONFIRMED passes
     ok9, _ = gate([{'panel': 4, 'img': 'g4.jpg', 'visual': 'new'}], t, fresh=fc)          # new panel never checked fails
     ok10, _ = gate([{'panel': 4, 'img': 'g4.jpg', 'visual': 'frame'}], t, fresh=fc)       # frame panel w/o verdict passes
+    _u6 = os.path.join(t, 'u6.md')
+    open(_u6, 'w').write('| 01 | OFF (minor) | smudge |\n| P10 | 2 | arrows | CONFIRMED |\n| P11 | 2 | haze | OFF — stub |\n| Panel | Verdict |\n')
     res = dict(off_passed_old_gate=ok6, off_fails_with_fresh=(not ok7 and sorted(n for n, _ in r7['fails']) == [2, 3]),
                confirmed_passes=ok8, unchecked_new_fails=not ok9, unverdicted_frame_passes=ok10,
-               parse=parse_fresh(fc) == {1: 'CONFIRMED', 2: 'OFF', 3: 'OFF'})
+               parse=parse_fresh(fc) == {1: 'CONFIRMED', 2: 'OFF', 3: 'OFF'},
+               parse_u6_layouts=parse_fresh(_u6) == {1: 'OFF', 10: 'CONFIRMED', 11: 'OFF'})
     res.update(good_passes=ok1, black_card_fails=not ok2, empty_void_fails=not ok3, proposal_only_fails=not ok4, duplicate_fails=not ok5,
                cap=capped(87.3, False) == 79.0)
     print(res); sys.exit(0 if all(res.values()) else 1)

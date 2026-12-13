@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "REVIEW-UNITS-DEF-R2",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-UNITS-DEF-R2.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-UNITS-DEF-R2.md": [
+    0,
+    708
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 11986: 14/14 units AGREE (197 beats, 0 dup), B086.5 owner unit-09 confirmed, 4 stale UNITS.md header claims superseded",
+  "enqueued_at": 1797198699.2193232
+ },
+ {
+  "job_id": "SWEEP-1658",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/units/unit-06/build_pdf_u06_v3.py",
+   "context/units/unit-06/consolidation_v3.json",
+   "context/units/unit-06/fresh_check_v3.md",
+   "context/units/unit-10/v2work/render/p07.proj.json",
+   "context/units/visual_gate.py"
+  ],
+  "lines_added": 362,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    33139,
+    33573
+   ],
+   "fresh_check_v3.md": [
+    0,
+    3366
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
