@@ -101,7 +101,7 @@ def place(img, balloons, keep, obst=()):
         for c in cands(balloons[bi], integral(m)):
             if bi:  # reading order: below the first balloon, or right of it on the same row
                 px0, py0, pw0, ph0 = chosen[-1][:4]
-                if not (c[1] >= py0 + ph0 + 4 or (c[0] >= px0 + pw0 + 4 and abs(c[1] - py0) < ph0)): continue
+                if not ((c[1] >= py0 + ph0 + 4 and c[0] >= px0 - 40) or (c[0] >= px0 + pw0 + 4 and abs(c[1] - py0) < ph0)): continue   # below must not start left of the first (v1 P4 OFF)
             m2 = m.copy(); m2[max(0, c[1] - 20):c[1] + c[3] + 20, max(0, c[0] - 20):c[0] + c[2] + 20] = True
             r = dfs(bi + 1, m2, chosen + [c])
             if r: return r

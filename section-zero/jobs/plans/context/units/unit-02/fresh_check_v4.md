@@ -56,3 +56,18 @@ On collage 5/5, re-lay P23 so that the guide and register (panel y ≈ 0.58–0.
 - (b) Swap P23 into a large slot (for example with P22) so the two balloons fit above the c. 1600 tag row.
 
 Also extend P23's keepout to cover the register, e.g. [0.15,0.56,0.88,0.78], so visual_gate catches this. Then re-check P23 only.
+
+## Re-check P23 (v4 rebuild e4ff2490)
+Independent fresh worker, 2026-12-13 ~17:55 EST. File sha256 e4ff24905fa841f59dc24a5fa1510c01b4c3697b0bf7653818e9dca04f48c562 (16 pages). Page 6 (collage 5/5) rendered with `pdftoppm -r 250`, P23 cropped and looked at full size. All 16 pages also rendered at 60 dpi and checked by eye.
+
+**P23 B019: CONFIRMED.**
+- Register fully visible: the wooden guide, its line and three stops, the three teal keys and the brass keeper on the galleon's key can all be seen. Nothing covers the guide. The c. 1600 tag, canoe, yacht and galleon with their labels are clear too.
+- 2 balloons. Balloon 1 is at top-left on the wood and tray rim, above the canoe: "And if we assign the numbers by one property,". Balloon 2 is on the felt/rim strip below the guide: "their order can express one aspect of meaning." The words are exact to TRANSCRIPT_v1.md B019 sentence 2 (including "by one property"). Reading order is top→bottom.
+- Clearance: balloon 2's top is about 12 px (250 dpi) below the bottom edge of the guide, so it passes ≥6 px. Balloon 1's bottom is well above the canoe. The tag strip "P23 · B019 · spoken 115.77-121.71 s · frame 120.00 s" sits at the panel's bottom-left edge, below the art.
+- Description: desc_v4.json P23 `moves` reads "order register with three teal keys set into the wooden guide (guide, line, stops stay); brass keeper latches on the galleon's key". That matches the picture. Keepout [0.15,0.56,0.88,0.78] is present.
+
+**Other panels: unchanged.** P1–P22 and P24–P26 on pages 2–6 match the table above: same content, same balloons and positions, one copy each, reading order intact. Pages 7–16 (timeline, description, S/W, appendices) are present and in order.
+
+**Note (not a panel defect):** the status text on page 1 ("Consolidated 98%", Panels vs frames 13/14) and in Appendix 5 Score still cites the old "24/25, OFF: P23" evidence. The builder should refresh those lines from this re-check on the next build. That changes text only; no panel changes are needed.
+
+**Result: 25/25 CONFIRMED.**

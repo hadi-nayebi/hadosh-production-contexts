@@ -1,0 +1,97 @@
+[
+ {
+  "job_id": "TLDR-1728",
+  "author": "ravi",
+  "files": [
+   "context/B088.3.md",
+   "context/B088.4.md",
+   "context/B088.5.md",
+   "context/reports/TLDR-1728.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/TLDR-1728.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B088.3.md": [
+    9693,
+    10337
+   ],
+   "B088.4.md": [
+    9022,
+    9666
+   ],
+   "B088.5.md": [
+    9033,
+    9816
+   ],
+   "TLDR-1728.md": [
+    0,
+    546
+   ]
+  },
+  "steps": [],
+  "stage": "context",
+  "status": "done-unreviewed",
+  "what": "B088.3/.4/.5 voice+staging gaps closed (6), L-624..626 applied, HQ ack3",
+  "enqueued_at": 1797201485.3185773
+ },
+ {
+  "job_id": "TX-U05-CLONE-SWAP",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/FINAL-RUN.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "parked",
+  "what": "parked FINAL-RUN (Hadi 17:32) + FINAL-RUN gate row; 12701/13272 parked JSON-COMPARTMENTS; 4 orphan claims \u2192 pending lane context",
+  "enqueued_at": 1797201583.6015341
+ },
+ {
+  "job_id": "SYNC-MERGE-1753",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11236.md",
+   "jobs/ctx/12590.md",
+   "jobs/ctx/22743.md",
+   "jobs/ctx/22910.md",
+   "jobs/ctx/GAPCLOSE-LEARN1558-1213.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1754",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "context/units/unit-02/fresh_check_v4.md",
+   "context/units/unit-02/fresh_status.json",
+   "context/units/unit-10/panels_u10_v2.py",
+   "context/units/unit-10/panels_v2.json",
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 115,
+  "lines_removed": 84,
+  "beat_bytes": {
+   "fresh_check_v4.md": [
+    6138,
+    8204
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

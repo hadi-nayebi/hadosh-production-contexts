@@ -2,97 +2,52 @@
  "version": "v2",
  "panels": [
   {
-   "panel": 7,
-   "beat": "B090.1",
-   "img": "p07.jpg",
-   "src": "v2work/render/p07.png",
+   "panel": 4,
+   "beat": "B087.3",
+   "img": "p04.jpg",
+   "src": "v2work/render/p04.png",
    "visual": "new",
    "balloons": [
-    "Every word belongs to bigger and bigger families, all the way back to the center."
+    "But a text calculator can join any two pieces.",
+    "Boat, plus ness."
    ],
    "tags": [
-    "boat"
+    "boat",
+    "ness",
+    "boatness"
    ],
    "tag_place": [
     [
      "boat",
-     0.066,
-     52
-    ]
-   ],
-   "balloon_boxes": [
-    [
-     0.02,
-     0.03,
-     0.423,
-     0.265
-    ]
-   ],
-   "area": 0.095
-  },
-  {
-   "panel": 8,
-   "beat": "B091",
-   "img": "p08.jpg",
-   "src": "v2work/render/p08.png",
-   "visual": "new",
-   "balloons": [
-    "A boat is an invention."
-   ],
-   "tags": [
-    "inventions",
-    "boat"
-   ],
-   "tag_place": [
-    [
-     "inventions",
-     0.198,
-     90
+     0.051,
+     34
     ],
     [
-     "boat",
-     0.038,
+     "ness",
+     0.097,
+     72
+    ],
+    [
+     "boatness",
+     0.048,
      34
     ]
    ],
    "balloon_boxes": [
     [
-     0.348,
+     0.293,
      0.03,
-     0.621,
-     0.139
-    ]
-   ],
-   "area": 0.03
-  },
-  {
-   "panel": 11,
-   "beat": "B091.3",
-   "img": "p11.jpg",
-   "src": "v2work/render/p11.png",
-   "visual": "new",
-   "balloons": [
-    "And every invention starts as an idea."
-   ],
-   "tags": [
-    "ideas"
-   ],
-   "tag_place": [
-    [
-     "ideas",
-     0.246,
-     90
-    ]
-   ],
-   "balloon_boxes": [
+     0.58,
+     0.195
+    ],
     [
      0.02,
-     0.113,
-     0.333,
-     0.286
+     0.252,
+     0.223,
+     0.361
     ]
    ],
-   "area": 0.054
+   "area": 0.07
   }
  ],
  "dimension_count": null

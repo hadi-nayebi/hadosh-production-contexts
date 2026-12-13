@@ -105,6 +105,56 @@ def lane_of(d):
         return 'noema'
     return family_lane(d.get('family'), d.get('id'))
 
+# NS-FAMILY-LAYER (row 22910, NORTH_STAR 2026-12-13 17:09): every open family
+# maps to exactly one North Star layer; process-only families are retire candidates.
+LAYERS = ['conversation','context','transcript','pdf','json-audio','json-background',
+          'json-elements','json-animation','render','engine','scrutiny','process']
+FAMILY_LAYER = {
+ 'CONVERGE':'conversation',
+ 'GAP':'context','GAPCLOSE':'context','REF':'context','CTX':'context','CTXREV':'context',
+ 'DOC':'context','DATA':'context','W':'context','C':'context','P':'context','HAND':'context',
+ 'L':'context','H':'context','RES':'context','CPT':'context','STYLE':'context',
+ 'RECIPE-style':'context','RECIPE':'context',
+ 'TX':'transcript',
+ 'UPDF':'pdf','UPDF-VERIFY':'pdf','UPDF-MATCH':'pdf','UPDF-COMIC':'pdf','UPDF-FRAMES':'pdf',
+ 'UPDF-PANELS':'pdf','UPDF-DESC':'pdf','UALT':'pdf',
+ 'AUD':'json-audio','AUDIO':'json-audio','AUD-STEM':'json-audio','SKEL':'json-audio','CLK':'json-audio',
+ 'LAYER-BG':'json-background','LAYER-space':'json-background',
+ 'ASSET':'json-elements','LAYER-assets':'json-elements','LAYER':'json-elements','ATOM':'json-elements',
+ 'EXEC-ATOM':'json-elements','PLAN-ATOM-space':'json-elements','PLAN-ATOM-text':'json-elements',
+ 'BUILD':'json-elements','UPDF-APPLY':'json-elements','EXEC':'json-elements','(none)':'json-elements',
+ 'LAYER-camera':'json-animation','LAYER-pulses':'json-animation','LAYER-pace':'json-animation',
+ 'PLAN-ATOM-camera':'json-animation','PLAN-ATOM-pulse':'json-animation','ALT':'json-elements',
+ 'TOOLS':'engine','CODE':'engine','JSON':'engine','JSONC':'engine',
+ 'OBSERVE':'scrutiny','REVIEW':'scrutiny','VERIFY':'scrutiny','VERIFY-ATOM':'scrutiny','REDTEAM':'scrutiny',
+ 'FIX':'process','MANIFESTO':'process','TLDR':'process','DASH':'process','TEAMWORK':'process',
+ 'GATE':'process','HQ':'process','ALLOC':'process',
+}
+OPEN_STATUSES = ('pending','claimed','running','parked','waiting','waiting-context','done-unreviewed')
+def layer_of(d):
+    fam = (d.get('family') or '(none)').strip()
+    if fam in FAMILY_LAYER: return FAMILY_LAYER[fam]
+    f = fam.upper(); i = (d.get('id') or '').upper()
+    if f.startswith('UPDF-APPLY'): return 'json-elements'
+    if f.startswith('UPDF') or i.startswith('UPDF'): return 'pdf'
+    if 'BG' in f: return 'json-background'
+    if any(k in f for k in ('CAMERA','PULSE','PACE','ANIM')): return 'json-animation'
+    if f.startswith('LAYER') or f.startswith('ATOM') or 'ASSET' in f: return 'json-elements'
+    if any(k in f for k in ('AUD','SKEL','CLK')): return 'json-audio'
+    if f.startswith('TX'): return 'transcript'
+    if any(k in f for k in ('REVIEW','VERIFY','OBSERVE','REDTEAM')): return 'scrutiny'
+    if any(k in f for k in ('TOOL','CODE','JSON')): return 'engine'
+    if any(k in f for k in ('GAP','CTX','REF','DOC','DATA','STYLE','RECIPE')): return 'context'
+    return 'process'
+def layer_counts():
+    from collections import Counter
+    fam = Counter(); lay = Counter()
+    for d in rows():
+        if d.get('status') in OPEN_STATUSES:
+            fam[(d.get('family') or '(none)').strip()] += 1
+            lay[layer_of(d)] += 1
+    return fam, lay
+
 def stale_flag(d, all_rows):
     # topic110 (n-926/n-930, adopted liaison 17:10): flag, never auto-close.
     # A pending row whose reviewed target already flipped, or whose target_file
@@ -125,11 +175,11 @@ def held(d):
     w = (d.get('waiting_for') or '') + ' ' + (d.get('status') or '')
     return any(k in w for k in HOLD_KEYS) or d.get('status') in ('parked', 'waiting', 'waiting-context')
 
+_ROWS_CACHE = {}
 def rows():
-    for p in glob.glob(os.path.join(CTX, '*.md')):
-        d = parse(p)
-        if d:
-            yield d
+    if CTX not in _ROWS_CACHE:
+        _ROWS_CACHE[CTX] = [d for d in (parse(p) for p in glob.glob(os.path.join(CTX, '*.md'))) if d]
+    return list(_ROWS_CACHE[CTX])
 
 def claimable(lane):
     sub = None
@@ -200,6 +250,10 @@ def test():
     ok &= 'JSON-COMPARTMENTS' in [d['id'] for d in claimable('learning')]  # compound lane, not noema fallback
     CTX = old; shutil.rmtree(tmp)
     ok &= ok_stale
+    ok &= layer_of({'family':'UPDF-VERIFY','id':'x'})=='pdf'
+    ok &= layer_of({'family':'LAYER-BG','id':'x'})=='json-background'
+    ok &= layer_of({'family':'FIX','id':'x'})=='process'
+    ok &= layer_of({'family':'NEWTHING-CAMERA','id':'x'})=='json-animation'
     print('TEST', 'PASS' if ok else 'FAIL', c); sys.exit(0 if ok else 1)
 
 if __name__ == '__main__':
@@ -213,6 +267,10 @@ if __name__ == '__main__':
             print(f"{l:11}{s['pending']:>8}{s['claimable']:>10}{s['held']:>6}{s['claimed']:>8}{s['done_1h']:>7}")
         for sub in SUBLANES:
             print(f"{'noema-'+sub:16}claimable {len(claimable('noema-'+sub))}")
+        fam, lay = layer_counts()
+        print(f"layer: open families {len(fam)} open rows {sum(fam.values())} (statuses {','.join(OPEN_STATUSES)})")
+        for l in LAYERS:
+            print(f"layer: {l:16} {lay.get(l,0)}")
         sys.exit(0)
     if a[0] == '--lane-of':
         print(lane_of(parse(a[1]))); sys.exit(0)

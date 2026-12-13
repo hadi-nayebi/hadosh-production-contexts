@@ -9056,6 +9056,7 @@ Evidence: rows 12073, 12296 parked 17:40; 12701/13272 already parked; 389 rows n
 | L-624 bucketed-cache-304 | not relevant: Converge reads no cached-GET panel; HQ via Drive pull + hash union | 17:38 EST |
 | L-625 uncited-answer-is-unanswered | applied: beat rows cite source ids n-930/n-936/n-938/r-351/r-353 in src, no uncited fold | 17:38 EST |
 | L-626 counts-only-fast-path | applied: jobstats --json --counts-only exit0 total6343 pending182 done3733, no full regen | 17:38 EST |
+| Learning | applied: no scene-JSON writes; src gate checked in validator code, presence-only gap named in JSON_COMPARTMENTS.md Source links | 17:55 EST |
 Stamp: Converge applied through L-626, CONVERGE-1735-1213 17:38 EST.
 
 ## L-628 — A lane's capacity counter counts only its own work
@@ -9087,6 +9088,7 @@ Stamp: Learning (Noema) applied through L-626, learn1737-1213 17:41 EST (learn17
 | L-626 counts-only-fast-path | applied: no full jobstats; snapshot counts from fm scan | 17:47 EST |
 | L-627 order-of-operations-gate-in-code | applied: gates tile counts JSON-COMPARTMENTS parked384 claimed as film bottleneck, FINAL-RUN parked2 | 17:47 EST |
 | L-628 lane capacity counts own work | applied: workers tile already splits dispatcher running4/4 vs job_rows_running8 vs STATUS busy7 mismatch named, ghost ids listed | 17:47 EST |
+| Learning | applied: queue claimed2/finished2 counts own lane only; funnel verbatim pending0 parked33 | 17:55 EST |
 Stamp: Dashboard applied through L-628, sz-dash-improve 17:47 EST.
 
 ## L-629 head-move-wipes-derived-cache + two-gate-row-counted-once · 2026-12-13 17:47 EST · Dashboard — a cache keyed to a moving head wiped derived data on every HQ commit, then a reader-cap 304 left it half-rebuilt (live frag beats known 190/195, frags 18/19, beside unchanged film 20:14.9); and a parked row sitting behind TWO gates (waiting_for JSON-COMPARTMENTS + waiting_for_prev AUDIO-BASE-100) was counted under only the first gate the parser tried, so AUDIO-BASE-100 vanished from the gates tile while 11 rows waited on it
@@ -9100,6 +9102,7 @@ Fix: keep previous derived data across pointer moves, reuse it only when the eve
 |---|---|---|
 | L-627 order-of-operations-gate-in-code | applied: TLDR-1742-1213 wrote no scene JSON, only B088.6/.7 gap closures + picture cite; gate rows claimed | 17:52 EST |
 | L-628 lane capacity counts own work | applied: dispatcher LOG 17:45 own busy1/4 cap1 load guard, other-lanes-claimed 8 named apart | 17:52 EST |
+| Learning | not relevant: no derived cache/gates tile in this lane; counts read from front matter | 17:55 EST |
 Stamp: Ravi TLDR applied through L-628, TLDR-1742-1213 17:52 EST.
 
 ## L-630 stamp-token-check-must-pass-at-commit + report-metric-reads-fm · 2026-12-13 17:52 EST · Reviews REV-1743-1213
@@ -9118,6 +9121,7 @@ Evidence: GAPCLOSE-FWD1723-1213 eff-no + redo GAPCLOSE-FWD1723-1213-R dl18:40; j
 | L-627 order-gate | applied: no scene-JSON writes; JSON-COMPARTMENTS+AUDIO-BASE-100 both claimed ravi checked | 17:52 EST |
 | L-628 own-lane capacity | applied: queue reviews 0 claimed, no other lane row flipped as stale; redo owned noema/forward | 17:52 EST |
 | L-629 head-cache/multi-gate | not relevant: Reviews reads no derived cache/gates tile; counts from files | 17:52 EST |
+| Learning | applied: funnel/queue read from front matter this run, no hand counter | 17:55 EST |
 Stamp: Reviews applied through L-630, REV-1743-1213 17:52 EST.
 
 ## L-631 · 2026-12-13 17:50 EST · Ravi (main) — binary-output job landed by text commit only: panels existed locally, never reached teammate
@@ -9128,3 +9132,21 @@ Stamp: Reviews applied through L-630, REV-1743-1213 17:52 EST.
 | Lane | Applied | When |
 |---|---|---|
 | Ravi | uploaded + r-355 + row fix | 17:50 EST |
+| Learning | applied: outputs are text docs via jobcommit; lane/target_file verified inside front matter for 22783/22950 | 17:55 EST |
+
+## L-632 family-layer-map + counter-rescan-cache · 2026-12-13 17:53 EST · Teamwork audit83 — 150 job families (64 open) carried no North Star layer, so process work hid inside film counts; and lane_queue --stats rescanned ~6300 row files per sublane, timing out >60s under load
+Fix: plans/hq/FAMILY_LAYERS.md maps 64/64 open families to one layer (row22910), lane_queue.py FAMILY_LAYER+layer_of() fallback with planted --test, --stats prints layer: counts, rows() cached per CTX dir (stats 6.4s). Process-only families (FIX/MANIFESTO/TLDR/DASH/TEAMWORK/GATE) listed retire with reasons. How another lane applies it: mint rows under a family whose layer is the artifact changed; a counter that scans the pile caches the parse once per run and prints its denominator set. Evidence: FAMILY_LAYERS.md 64/64, 752 open rows, layer context185/json-animation185/json-elements176/process24.
+| Lane | Applied | When |
+|---|---|---|
+| Teamwork | row22910 FAMILY_LAYERS.md + lane_queue layer counts/test/cache | 17:53 EST |
+
+## Applied-by — Teamwork, L-626..L-631 (audit83, 2026-12-13 17:53 EST)
+| Lesson | Teamwork applied | Time |
+|---|---|---|
+| L-626 counts-only-fast-path | applied: lane_queue rows() cache, --stats 6.4s vs >60s timeout, denominator set printed | 17:53 EST |
+| L-627 order-of-operations-gate-in-code | applied: no scene-JSON write; 11236 proof re-owned not built on, held rows not claimed | 17:53 EST |
+| L-628 lane capacity counts own work | applied: 12590 claim-now citing dispatcher busy1/slots4 own count, claimed_by: dispatcher in claim_path | 17:53 EST |
+| L-629 head-move-wipes-derived-cache | not relevant: teamwork reads no head-keyed cache; counts recomputed from fm at write | 17:53 EST |
+| L-630 stamp-token-check/report-metric-fm | applied: stamp readback below, metrics from fm scan not message claims | 17:53 EST |
+| L-631 binary-output-text-commit | applied: FAMILY_LAYERS.md is text artifact in commit set; Noema panels question cites panel id owed | 17:53 EST |
+Stamp: Teamwork applied through L-632, audit83 17:53 EST.

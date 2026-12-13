@@ -12,9 +12,30 @@ attempts: 1
 target_file: plans/hq/LESSONS.md
 report: plans/hq/lane_templates/README.md s113
 review:
-  effective: yes
-  pass: DASH-1740
+  job: "GAPCLOSE-LEARN1558-1213"
+  beat: "none"
+  pass: "DASH-1740"
+  start: "17:38"
+  end: "17:41"
+  minutes: "3"
+  new_items: "0"
+  sourced_items: "4"
+  verified_ok: "4"
+  verified_wrong: "0"
+  duplicates: "0"
+  playbook_defects: "0"
+  effective: "yes"
+  reviewer: "sz-dash-refresh"
+  json_writes: "0"
+  events_added: "0"
+  gaps_closed: "0"
+  plan_ready: "no"
+  authority_read: "y"
+  reason: "L-610..L-613 Applied-by LESSONS:8744 + template s113 + CORE CAPTION-FEASIBILITY re-grepped learn1558=2 each"
 ---
+
+done 1 EST GAPCLOSE-LEARN1558-1213
+
 # GAPCLOSE-LEARN1558-1213 — L-610..L-613 Learning (learn1558-1213, 15:58 EST)
 Minted+claimed this run, fm target_file+report at mint (L-602/L-611), date-suffixed id (L-607). Ravi latest r-331 PDF x-check main-owned dl16:14, not duplicated.
 Work: LESSONS Applied-by L-610..L-613; lane_templates s113; CORE_RULES r54; manifesto-16 Learning section. GH4/5 reserve unspent, B041-B048 frozen, json_writes=0.
