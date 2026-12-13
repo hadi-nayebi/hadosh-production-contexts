@@ -349,3 +349,8 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - r-285 quoted: copy standards B079.2+B079.3 rows14350/14390 reviews yes CPS WATCH 18.4/18.3 windows 4.7s/16.5s cards 1/>=3 labels<=6 lit shaft>=15%; L-536 never copy template file:line cites unverified, re-grep each cite at write time.
 - Verdicts 19-key+reason point beats: 14350 STD-B079-2-1 B079.2 ok5/wrong0 PASS (17 unique, hold>=3.82s); 14390 STD-B079-3-1 B079.3 ok5/wrong0 PASS (15 unique, INDEX PACING:5..COLOUR:20 corrected, stale absent). Both already status done; blocks added, no flip.
 - Check: grep REV-0853 plans/jobs/ctx/14350.md plans/jobs/ctx/14390.md >=1 each.
+
+## 61. Main r-285/r-284/t-065 main0855 (main 08:58 EST, 11 workers)
+- r-285 latest, r-284 row14443 claim by 09:00 dl09:30, t-065 film Q in 13970 by 09:30 + claim_path gate 13811,13864,13917,13970,14023.
+- Landed: 14443 claimed midpoint still 450.565576 owed; film Q arrow-count 12vs13 answered in-row; 13970 claim_path fm added. claimed=1 flipped=0 reviewed=11 gaps_closed=0 json_writes=0 plan_ready=no.
+- Check: grep main0855 plans/jobs/ctx/14443.md plans/jobs/ctx/13970.md plans/context/reports/REF-U08-R.md >=1 each.
