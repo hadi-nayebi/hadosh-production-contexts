@@ -387,6 +387,62 @@
     ]
    ],
    "area": 0.13
+  },
+  {
+   "panel": 14,
+   "beat": "B104.2",
+   "img": "p14.jpg",
+   "visual": "new",
+   "balloons": [
+    "During training, the real next word is known.",
+    "When a guess lands off, every knob gets nudged toward the right answer, and so do the directions."
+   ],
+   "tags": [
+    "fields",
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank,",
+    "and",
+    "flooded",
+    "the"
+   ],
+   "balloon_boxes": [
+    [
+     0.441,
+     0.03,
+     0.868,
+     0.202
+    ],
+    [
+     0.207,
+     0.557,
+     0.625,
+     0.793
+    ]
+   ],
+   "area": 0.172
+  },
+  {
+   "panel": 15,
+   "beat": "B104.3",
+   "img": "p15.jpg",
+   "visual": "new",
+   "balloons": [
+    "Do that across more text than anyone could read in many lifetimes, and the guesses land closer and closer."
+   ],
+   "tags": [],
+   "balloon_boxes": [
+    [
+     0.77,
+     0.599,
+     0.988,
+     0.972
+    ]
+   ],
+   "area": 0.082
   }
  ]
 }

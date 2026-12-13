@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "ATOM-B036-PERP-DRAW-ANCHOR",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B036-PERP-DRAW-ANCHOR.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B036-PERP-DRAW-ANCHOR.md": [
+    0,
+    1207
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: perp draw re-anchored to ASR straight onset film 267.049, enqueued staging d25ce5fd",
+  "enqueued_at": 1797164144.83517
+ },
+ {
+  "job_id": "SYNC-MERGE-0719",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12640.md",
+   "jobs/ctx/12691.md",
+   "jobs/ctx/12741.md",
+   "jobs/ctx/12760.md",
+   "jobs/ctx/12764.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0719",
+  "author": "ravi",
+  "files": [
+   "context/UNITS.md",
+   "context/consolidation_check.py",
+   "context/jobstats.py",
+   "context/units/unit-11/review-v1-reviews.md",
+   "context/units/unit-11/v1work/panels_u11.py",
+   "context/units/unit-11/v1work/render/p12.proj.json",
+   "context/units/unit-11/v1work/scene_u11_v1.py",
+   "context/units/unit-11/v1work/shots_u11_v1.json",
+   "context/units/unit-12/v1work/render/p03.proj.json",
+   "context/units/unit-12/v1work/render/p04.proj.json",
+   "context/units/unit-13/panels_v1.json",
+   "context/units/unit-13/review-v1-reviews.md",
+   "context/units/unit-13/v1work/panels_u13.py",
+   "context/units/unit-14/v1work/gen/media-generation-last-upload-handles.json",
+   "context/units/unit-14/v1work/gen/media-generation-u14-p01-1797164076.json",
+   "context/units/unit-14/v1work/gen/media-generation-u14-p02-1797164082.json",
+   "context/units/unit-14/v1work/gen/media-generation-u14-p03-1797164083.json",
+   "context/units/unit-14/v1work/gen/media-generation-u14-p04-1797164085.json",
+   "context/units/unit-14/v1work/gen/media-generation-u14-p07-1797164139.json",
+   "context/units/unit-14/v1work/gen/media-generation-u14-p08-1797164139.json",
+   "context/units/unit-14/v1work/gen/media-generation-u14-p09-1797164148.json",
+   "context/units/unit-14/v1work/gen/media-generation-u14-p10-1797164142.json",
+   "context/units/unit-14/v1work/gen/media-generation-u14-p11-1797164183.json",
+   "context/units/unit-14/v1work/gen/media-generation-u14-p12-1797164183.json",
+   "knowledge/BREACHES.md"
+  ],
+  "lines_added": 226,
+  "lines_removed": 49,
+  "beat_bytes": {
+   "UNITS.md": [
+    18343,
+    18333
+   ],
+   "review-v1-reviews.md": [
+    1111,
+    1532
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 25 drifted text files"
+ }
+]

@@ -12,7 +12,7 @@ Cut range = review-cut-2e35928 windows from assets-intake/review/final_clock.jso
 
 > UNIT11-LOCK row 11812 (2026-12-13 04:40 EST): unit count now 13 total (Hadi 2026-12-13 03:59: Unit 12 attention, Unit 13 prediction 'probably the last one'); Units 1–11 transcripts locked (1 approved). UPDATE 05:46: Hadi 05:38 asked for an ending unit answering the opening question + Section One invitation, drafted as Unit 14 v1 (units/unit-14/TRANSCRIPT_v1.md, not locked) → planned total 14. Old unit-15/16/17 rows superseded below; the '17 units' / '15 units' notes above are stale.
 
-> UNIT13-LOCK row 12550 (2026-12-13 11:33 EST): Unit 13 (prediction) LOCKED by Hadi 2026-12-13 06:27 (17 beats B103–B104.6). Units 1–11 and 13 transcripts locked (1 approved); Unit 12 (attention, v5 draft) and Unit 14 (answer + invitation, v1 draft) NOT locked. Planned total 14 context units.
+> UNIT13-LOCK row 12550 (2026-12-13 06:31 EST; stamp corrected CTXREV-0713-1213, was future-dated 11:33): Unit 13 (prediction) LOCKED by Hadi 2026-12-13 06:27 (17 beats B103–B104.6). ~~Unit 12/14 NOT locked~~ superseded 07:04: all 14 locked (next note). Planned total 14 context units.
 
 > UNIT12-LOCK row 12800 + UNIT14-LOCK row 12830 (2026-12-13 07:04 EST): ALL 14 unit transcripts LOCKED (Hadi 2026-12-13 06:58: Unit 12 v6, Unit 14 v4; Unit 1 approved 100%). Total 14 context units, 197 beats (U1 8, U2 13, U3 17, U4 13, U5 11, U6 10, U7 13, U8 15, U9 12, U10 25, U11 16, U12 16, U13 17, U14 11 — counted from unit-NN.json beats). Hadi 06:58: transcripts of units without visuals may still be adjusted to fit the visual in the visual pass (PDF/build cycles); new beats may be created then. Every older note above about 13/15/17 units or Unit 12/14 drafts is stale.
 

@@ -215,6 +215,9 @@ for _bf in glob.glob(os.path.join(os.path.dirname(__file__),'B*.md')):
                 _m=re.search(r'pass:\s*(\S+)',_ln); _rb.append(_m.group(1) if _m else os.path.basename(_bf))
     except Exception: pass
 res['render_blocked_open']=len(_rb); res['render_blocked_open_ids']=_rb[:20]
+# REV-0713 RETURN: target_file in body only (12640/12691) is parser-invisible; exit20 commit gate missed pre-existing/other-route rows
+_notf=[str(j.get('row') or j.get('id')) for j in jobs if j.get('status')=='done-unreviewed' and not j.get('target_file')]
+res['done_unreviewed_no_fm_target']=len(_notf); res['done_unreviewed_no_fm_target_ids']=_notf[:20]
 res['effective'] = sum(1 for r in rev if r['effective'] == 'yes')
 res['wrong'] = sum(num(r.get('wrong') or r.get('verified_wrong')) for r in rev)
 res['checked'] = res['wrong'] + sum(num(r.get('ok') or r.get('verified_ok')) for r in rev)

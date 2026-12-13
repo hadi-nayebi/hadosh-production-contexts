@@ -134,11 +134,11 @@ def build(shot):
                 vec = V2(du, dv, dd, dep)
                 sw = i in it.get('swap', [])
                 col = it.get('swap_col', '#ff8a5c') if sw else it.get('cols', ['#9dc0ff', '#ffc46b', '#8fe39a', '#c9a8ff', '#7fe6e0', '#ffa78a', '#ffd27a'])[i % len(it.get('cols', [0]*7))]
-                arrow([cur, cur + vec], hexrgb(col), r=it.get('r', 0.035), strength=it.get('strength', 2.0) * (1.6 if sw else 1.0), alpha=it.get('alpha', 1.0))
+                arrow([cur, cur + vec], hexrgb(col), r=it.get('r', 0.035), strength=it.get('strength', 2.0) * (2.6 if sw else 1.0), alpha=it.get('alpha', 1.0))
                 pj('%s_w%d' % (it.get('id', 'c'), i), cur + vec * 0.5)
                 cur = cur + vec
             if it.get('total', True):
-                arrow([o, cur], hexrgb(it.get('total_col', GOLD)), r=it.get('r', 0.035) * 1.35, strength=it.get('total_strength', 2.6))
+                arrow([o, cur], hexrgb(it.get('total_col', GOLD)), r=it.get('r', 0.035) * 1.35, strength=it.get('total_strength', 2.6), alpha=it.get('alpha', 1.0))
                 pj('%s_total' % it.get('id', 'c'), cur); pj('%s_start' % it.get('id', 'c'), o)
             if it.get('ghost'):
                 g = Vector(it['ghost']); arrow([o, o + V2(g[0], g[1], 0, dep)], hexrgb(GOLD), r=0.03, strength=1.2, alpha=0.35)
@@ -155,7 +155,7 @@ def build(shot):
         if k == 'swarm':
             rng = random.Random(it.get('seed', 11))
             for j in range(it.get('n', 120)):
-                o = S(rng.uniform(*it['urange']), rng.uniform(*it['vrange']), dep, rng.uniform(-3, 3)); cur = o
+                o = S(rng.uniform(*it['urange']), rng.uniform(*it['vrange']), dep, rng.uniform(-it.get('dspread', 3), it.get('dspread', 3))); cur = o
                 for i in range(rng.randint(2, 4)):
                     vec = V2(rng.uniform(0.01, 0.035), rng.uniform(-0.02, 0.02), rng.uniform(-0.3, 0.3), dep)
                     arrow([cur, cur + vec], hexrgb(rng.choice(['#9dc0ff', '#ffc46b', '#8fe39a', '#c9a8ff', '#7fe6e0'])), r=0.012, strength=rng.uniform(0.8, 2.4), alpha=0.85)
@@ -168,11 +168,11 @@ def build(shot):
                 for p in range(3):
                     po = cur
                     for s in range(3):
-                        vec = V2(rng.uniform(0.006, 0.011), [0.022, -0.026, 0.018][c % 3] + rng.uniform(-0.02, 0.02), rng.uniform(-0.2, 0.2), dep)
+                        vec = V2(rng.uniform(0.006, 0.011), [0.022, -0.026, 0.018][c % 3] + [0.03, -0.035, 0.03][p] + rng.uniform(-0.01, 0.01), rng.uniform(-0.2, 0.2), dep)
                         arrow([cur, cur + vec], hexrgb('#9dc0ff'), r=0.012, strength=1.6, alpha=0.9); cur = cur + vec
-                    arrow([po, cur], hexrgb('#8fe39a'), r=0.022, strength=2.4)
+                    arrow([po, cur], hexrgb('#8fe39a'), r=0.026, strength=3.0); pj('nest_p%d_%d' % (c, p), po.lerp(cur, 0.5))
                 arrow([co, cur], hexrgb('#ffc46b'), r=0.034, strength=3.2); pj('nest_ch%d' % c, cur)
-            arrow([o, cur], hexrgb(GOLD), r=0.06, strength=6); pj('nest_book', cur); pj('nest_start', o)
+            arrow([o, cur], hexrgb('#ffb43a'), r=0.06, strength=2.8); pj('nest_book', cur); pj('nest_start', o)
         if k == 'window':  # wireframe box from tubes (no plane)
             u0, v0, u1, v1 = it['box']; d0, d1 = it.get('d', (-1.2, 1.2)); m = emis(hexrgb(it.get('col', '#9dc0ff')), it.get('strength', 1.8), 0.9)
             C = [S(uu, vv, dep, dd) for dd in (d0, d1) for vv in (v0, v1) for uu in (u0, u1)]
@@ -182,7 +182,7 @@ def build(shot):
             o = S(it['u'], it['v'], dep); a = V2(0.09, 0.0, 0, dep)
             arrow([o, o + a], hexrgb('#c9a8ff'), r=0.04, strength=3.0); pj('split_word', o + a * 0.5)
             for j, (du, dv, al) in enumerate(it['dirs']):
-                arrow([o + a, o + a + V2(du, dv, 0.5 * (j - 0.5), dep)], hexrgb(GOLD), r=0.04, strength=4.0 if al > 0.6 else 1.6, alpha=al)
+                arrow([o + a, o + a + V2(du, dv, 0.5 * (j - 0.5), dep)], hexrgb(GOLD), r=0.04 if al > 0.6 else 0.022, strength=4.0 if al > 0.6 else 0.45, alpha=al)
                 pj('split_%d' % j, o + a + V2(du, dv, 0, dep))
     sc.render.filepath = os.path.join(OUT, 'p%02d.png' % shot['panel'])
     bpy.ops.render.render(write_still=True)

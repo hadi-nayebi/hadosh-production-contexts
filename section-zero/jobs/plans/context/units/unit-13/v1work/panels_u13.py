@@ -48,7 +48,7 @@ def place(img, balloons):
     for bi, t in enumerate(balloons):
         done = False
         for Bz in (Lt.B_MAIN, 48, 46, 44, 42, 40, 38):
-            for mw in (0.40, 0.48, 0.56, 0.34, 0.64, 0.30, 0.26, 0.72):
+            for mw in (0.40, 0.48, 0.56, 0.34, 0.64, 0.30, 0.26, 0.72, 0.22, 0.20):
                 L = Lt.layout(t, mw * W, Bz); w, h = int(L['w']), int(L['h'])
                 ys = list(range(int(0.03 * HH), HH - h - 10, 16))
                 if bi: ys = [yy for yy in ys if yy >= out[-1][1]] + [yy for yy in ys if yy < out[-1][1]]

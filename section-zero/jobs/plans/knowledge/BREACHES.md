@@ -1,4 +1,4 @@
-# BREACHES — open standards breaches in the live film (generated 2026-12-13 02:25 EST by plans/knowledge/obs/std_compact.py)
+# BREACHES — open standards breaches in the live film (generated 2026-12-13 07:16 EST by plans/knowledge/obs/std_compact.py)
 
 One row per BREACH an STD job measured. Learning turns top breaches into ATOM rows itself (Stage 1b, next free numeric row, never waits for HQ ack); a fixed breach disappears on the STD re-run. WATCH lines stay in the beat files only.
 
@@ -156,6 +156,7 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B034 | std.legibility.caption_time | 7.05 s voice/caption span | >=0.83 / <=7 s | legibility_census.py B034 on b031-035.json |
 | B034 | std.narration.speech_wpm | 234 wpm (20 words / 5.12 s speech-only cut segments) | 140-170 wpm | B034.md ## CLOCK segments (-35 dB) + attention_census.py words=20 on b |
 | B034 | std.narration.new_term | houseboat/speedboat are new words (no 1D number) introduced at 164 wpm running / 234 wpm speech, no >=0.6 s pa | new term <=140 wpm + >=0.6 s pause | B034.md ## CONCEPTS FLAG + ## CLOCK segments |
+| B035.1 | std.pacing.density | 124% at 3.0 s slot → BREACH; beat ≥5.0 s floor, ~5.5 s with question hold (≤75%) |  |  |
 | B035 | std.pacing.gap_max | max internal pause 2.38 s (file 5.88-8.26, film 243.70-246.08 mixed; cut 2.37 s 231.07-233.44, untagged, stati | <=1.2 s between lines / <=2.0 s unit boundary | work/6167/scan.py -35 dB on line-b035 + B035.md ## AUDIO pauses |
 | B035 | std.clutter.chunks | 12 word chips + 12 rays + 3 axis labels visible in frame (census metadata counts only 1 layer/0 text, inherite | <=8 chunks, >12 defect | B035.md ## OUR FRAMES cut-picture (12 chips) vs frame_elements_census. |
 | B035 | std.clutter.labels | 12 word labels + 3 axis labels | <=6 labels | B035.md ## OUR FRAMES cut-picture on b031-035.json@B035 |

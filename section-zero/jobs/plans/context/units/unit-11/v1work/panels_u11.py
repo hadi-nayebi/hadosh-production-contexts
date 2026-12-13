@@ -12,20 +12,20 @@ D = json.load(open(os.path.join(U, 'desc_v1.json')))
 W, HH = 2048, 1152
 HAND = os.path.join(U, '..', 'unit-01', 'fonts', 'Kalam-Bold.ttf')
 ph = ['A', 'vessel', 'made', 'to', 'travel', 'on', 'water']; ph2 = ['A', 'vessel', 'made', 'to', 'store', 'water']
-s1 = ['The', 'boat', 'crossed', 'the', 'lake', 'before', 'dawn']; s2 = ['A', 'lantern', 'waited', 'on', 'the', 'far', 'shore']
-def words(pref, ws, dy=-46): return [(f'{pref}_w{i}', w, 0, dy if i % 2 == 0 else -dy) for i, w in enumerate(ws)]
+s1 = ['The', 'boat', 'crossed', 'the', 'lake', 'before', 'dawn', 'to', 'bring', 'the', 'keeper', 'home']; s2 = ['A', 'lantern', 'waited', 'on', 'the', 'far', 'shore']
+def words(pref, ws, dy=-62): return [(f'{pref}_w{i}', w, 0, dy if i % 2 == 0 else -dy) for i, w in enumerate(ws)]
 LAB = {  # key in proj, text, dx, dy (px at 2048)
  2: [('add_boat', 'boat', -10, 44), ('add_ness', 'ness', 40, 0), ('add_boatness', 'boatness', 30, -40)],
- 3: words('c', ph), 4: words('c', ph) + [('leaf_boat', 'boat', 30, -30)],
+ 3: words('c', ph), 4: words('c', ph)[:-1] + [('c_w6', 'water', -10, 70), ('leaf_boat', 'boat', 30, -40)],
  5: [('d0_start', 'boat =', -110, 0), ('d1_start', 'house =', -130, 0), ('d2_start', 'lantern =', -150, 0)],
- 6: words('c', ph) + [('leaf_boat', 'boat', 30, -30), ('leaf_lantern', 'lantern', 30, -40), ('leaf_shore', 'shore', 20, 30)],
- 8: words('c', ph2), 9: words('c', ph2) + [('leaf_container', 'container', 30, 30)],
- 10: words('s1', s1, -40) + [('leaf_lake', 'lake', 20, 30), ('leaf_keeper', 'keeper', -40, 30), ('leaf_dawn', 'dawn', -40, -30)],
- 11: words('s2', s2, -40) + [('leaf_lantern', 'lantern', 30, -40), ('leaf_shore', 'shore', 20, 30)],
- 12: [('leaf_story', 'story', 20, -30)],
- 13: [('nest_ch0', 'chapter', -20, -60), ('nest_ch1', 'chapter', 10, 60), ('nest_ch2', 'chapter', 10, -60), ('nest_book', 'book', 80, 40)],
- 14: [('window_top', 'context window', -120, -50), ('pr_total', 'prompt', 20, 30)],
- 15: [('window_top', 'context window', -120, -50), ('pr_w0', 'prompt', 20, -40)],
+ 6: words('c', ph)[:-1] + [('c_w6', 'water', -10, 70), ('leaf_boat', 'boat', 40, -45), ('leaf_lantern', 'lantern', 60, -60), ('leaf_shore', 'shore', -60, 40)],
+ 8: words('c', ph2)[:-1] + [('c_w5', 'water', 40, 70)], 9: words('c', ph2)[:-1] + [('c_w5', 'water', 40, 70), ('leaf_container', 'container', 40, 55)],
+ 10: words('s1', s1, -58) + [('leaf_lake', 'lake', 30, 45), ('leaf_keeper', 'keeper', -60, 40), ('leaf_dawn', 'dawn', -60, -40)],
+ 11: words('s2', s2, -58) + [('leaf_lantern', 'lantern', 55, -50), ('leaf_shore', 'shore', 30, 45)],
+ 12: [('leaf_story', 'story', 40, -55)],
+ 13: [('nest_p0_1', 'paragraph', 0, 60), ('nest_ch0', 'chapter', -20, -60), ('nest_ch1', 'chapter', 10, 60), ('nest_ch2', 'chapter', 10, -60), ('nest_book', 'book', 80, 40)],
+ 14: [('window_top', 'context window', -120, -50), ('pr_total', 'prompt', 60, 60)],
+ 15: [('window_top', 'context window', -120, -50), ('pr_w0', 'prompt', -40, 60)],
  17: [('split_word', 'same word', -60, 50)],
 }
 F = lambda s: ImageFont.truetype(HAND, s)
@@ -51,10 +51,11 @@ def place(img, balloons):
             for mw in (0.40, 0.48, 0.56, 0.34, 0.64, 0.30, 0.26, 0.72):
                 L = Lt.layout(t, mw * W, Bz); w, h = int(L['w']), int(L['h'])
                 ys = list(range(int(0.03 * HH), HH - h - 10, 16))
-                if bi: ys = [yy for yy in ys if yy >= out[-1][1]] + [yy for yy in ys if yy < out[-1][1]]
+                if bi: ys = [yy for yy in ys if yy >= out[-1][1] + out[-1][3] or abs(yy - out[-1][1]) < out[-1][3]]  # reading order: below, or same row to the right
+                elif len(balloons) > 1: ys = [yy for yy in ys if yy < HH * 0.45]  # first of two starts in the top part
                 for yy in ys:
                     xs = range(int(0.02 * W), W - w - 10, 16)
-                    if bi and abs(yy - out[-1][1]) < out[-1][3]: xs = [xx for xx in xs if xx > out[-1][0]] or list(xs)
+                    if bi and abs(yy - out[-1][1]) < out[-1][3]: xs = [xx for xx in xs if xx > out[-1][0] + out[-1][2]]
                     for xx in xs:
                         if fits(m, xx, yy, w, h):
                             out.append((xx, yy, w, h, L)); m[max(0, yy - 24):yy + h + 24, max(0, xx - 24):xx + w + 24] = True; done = True; break

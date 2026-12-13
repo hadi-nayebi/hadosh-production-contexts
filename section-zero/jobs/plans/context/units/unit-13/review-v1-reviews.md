@@ -6,3 +6,7 @@ Verdict: yes,corrected — desc faithful, panels/PDF/score owed (fix row UPDF-FI
 - Clock discrepancy: desc 93.15s vs STANDARDS budget ~108.4s (card holds/loop pacing not in desc clock) — reconcile in consolidation, do not quote either as runtime.
 - Syllable counter differs: desc 424 vs STANDARDS ~403 — name counter in consolidation.
 - Curiosity/PROPOSED: B103 blank hold is the unit's hook; panel p01 must show the blank itself (not river art alone) so viewer thinks before B103.1 asks. ARC: prediction loop.
+
+## REV-0713 2026-12-13 07:18 EST panels_v1 (07:12)
+- yes, corrected: panels 14/18 desc (B103-B104.2; last 4 desc panels missing), imgs 14 distinct md5 14/14, balloons<=2, 23/23 verbatim vs TRANSCRIPT_LOCKED, max balloon area 0.172. No storyboard PDF yet: not showable to Hadi, score cap <80 stands. Fix row 12870.
+- PROPOSED curiosity: p01 blank must read as blank (hook) before river art fills it; ARC prediction loop.
