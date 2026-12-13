@@ -1,0 +1,153 @@
+[
+ {
+  "job_id": "CTXREV-1313-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTXREV-1313-1213.md",
+   "jobs/ctx/17771.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTXREV-1313-1213.md": [
+    0,
+    371
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: REF-U14 fill, gaps B101-B103 re-anchor, 5 proof-hold reviews, review-pick gate L-587"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797186168.2235348
+ },
+ {
+  "job_id": "LAYER-B065-3-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B065-3-R.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B065-3-R.md": [
+    0,
+    1660
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "row15753 retry blocked: 390px still 498.056584 decode error x5 deterministic, 3267 not flipped, pending",
+  "enqueued_at": 1797186362.3095083
+ },
+ {
+  "job_id": "CONVERGE-1335-1213",
+  "author": "ravi",
+  "files": [
+   "context/B099.2.md",
+   "context/B100.1.md",
+   "context/reports/CONVERGE-1335-1213.md",
+   "jobs/ctx/18126.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B099.2.md": [
+    20151,
+    20593
+   ],
+   "B100.1.md": [
+    13582,
+    13918
+   ],
+   "CONVERGE-1335-1213.md": [
+    0,
+    957
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge n-839 B098 proposal, n-842 B099.2, n-843 B100/B100.1 governing rows; HQ union 1225; lessons L-585..L-587",
+  "enqueued_at": 1797187145.5090523
+ },
+ {
+  "job_id": "LAYER-U07-3D",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12033.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-1344 claimable target_file dl14:30",
+  "enqueued_at": 1797187402.352345
+ },
+ {
+  "job_id": "DATA-U07-COTTAGE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12073.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-1344 claimable target_file dl14:45",
+  "enqueued_at": 1797187404.497243
+ },
+ {
+  "job_id": "ATOM-B050-1-X-R2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12013.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-1344 claimable target_file dl14:15, dup id renamed from row12023",
+  "enqueued_at": 1797187429.013109
+ },
+ {
+  "job_id": "SYNC-MERGE-1346",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11822.md",
+   "jobs/ctx/15754.md",
+   "jobs/ctx/17277.md",
+   "jobs/ctx/17818.md",
+   "jobs/ctx/17865.md"
+  ],
+  "lines_added": 115,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1346",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

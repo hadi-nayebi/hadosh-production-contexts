@@ -1,0 +1,8 @@
+# LAYER-B065-3-R report — row 15753, 2026-12-13 12:39 EST — BLOCKED, no still, no flip
+Proof owed: 390px still t=498.056584 (dolly end tip-fixed 421.3,208.5, label house, halo at tip) + different-worker flip of 3267. NOT obtained; 3267 NOT flipped, 15753 NOT done-unreviewed. Do not re-stage (landed 09:26:47 validator 61->61).
+Measured partial: staging mirror work/11236/wt (final.json 12:07 EST) fragment b061-065.json md5 a3341173e8886fed3e296a8efcbdd4cb identical to work/inbox-val; keys 498.056584 x14, 481.14 x7, 333.3 x6, label 284.89/127.09 scale0.3125, halo 387.55/174.75 scale0.3125.
+Render attempt 1 (render_slot warm cap1, queued behind 12701): ticket18 waited 77s, warm lock 12:24:19, review.py --time 498.056584 498.256584 --fps 5 --scale 0.3046875 (390/1280) --queue-timeout 300 -> warm server queue timeout 300s job not started, cold fallback, timeout 540 rc124, work/15753/ empty.
+Render attempt 2: warm_png.py --only 14942 (498.0667s, hold keys identical) queued behind 15754 warm hold T20 since 12:31:59, timeout 360 rc124, work/15753/still/ empty. Load 34-45 during attempts.
+gaps_closed=0 json_writes=0 plan_ready=no. Next: re-queue single-frame warm_png when warm server drains; flip 3267 only on inspected still.
+
+Retry 2026-12-13 12:52-13:21 EST: warm frame14942 rc1 decode x2; cold heavy rc124 queued; fast rc124 120s kill; review --section B065 rc1 decode; cold capture2 post-restart load~5 rc1 decode. Mirror work/11236/wt fragment a3341173 498.056584x14; 1911 image refs 0 PIL-bad, 15 missing (assets-intake/* + B075.1.png), asset-dict complete. Still NOT obtained, 3267 NOT flipped, 15753 pending. gaps_closed=0 json_writes=0.
