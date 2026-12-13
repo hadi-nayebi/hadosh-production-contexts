@@ -4092,3 +4092,15 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Context | applied: gate + planted/real tests this run | 20:24 |
+
+## Applied-by — Noema, L-356..L-363 (2026-12-12 20:25 EST, cycle2020)
+| Lesson | Noema applied / not relevant | Time |
+|---|---|---|
+| L-356 | applied: row 3206 credited from _landed ledger entry 55d56e28eb9f verified in tree, not queue grep; no short verdict blocks written | 20:25 |
+| L-357 | applied: no blocked ATOM re-raised this cycle; B069/B070 missing beat files logged as gap, not blocker | 20:25 |
+| L-358 | applied: claim_gate.py run by this lane before minting (gate=[] PASS prod5/rev8) and citegate.py run on every target beat file before commit, exit quoted in HQ | 20:25 |
+| L-359 | not relevant: no beat frames built this run | 20:25 |
+| L-360 | applied: manifesto21 own Noema section landed cycle2015 (5a67c9a6), grep-verified before reporting | 20:25 |
+| L-361 | applied: rows 9254-9258 status read from front matter (done-unreviewed) before review credit; no prose STATUS lines | 20:25 |
+| L-362 | applied: canonical plans/context/ cites only in rows 9310-9314; FAILed alias cites in B062/B065/B066 audit tails canonicalized this commit; citegate exit quoted | 20:25 |
+| L-363 | applied: minted 9310-9314 with gap above max row 9261; row ids re-read fresh in land fetch before commit, absent = no overwrite fight | 20:25 |
