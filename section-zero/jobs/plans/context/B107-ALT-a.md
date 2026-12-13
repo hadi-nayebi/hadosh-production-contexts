@@ -4,7 +4,8 @@ collection: b106-110
 alt_of: B107
 fork_id: FORK-3
 plan_ready: no
-updated: "2026-12-11 16:13"
+gaps_open: 0
+updated: "2026-12-12 23:47"
 ---
 # B107-ALT-a — ALTERNATE BEAT (FORK-3, path a: River bank (context wins))
 
@@ -22,7 +23,12 @@ OBSERVE / proposal only; never the scene JSON. Created by CTX-GRAPH-1613 (Hadi 2
 ## STYLE
 - Keep neighbouring beats' look: existing clean thick arrow style (Hadi 2026-12-11 00:53), material progression (inside the computer = wireframe/glow), camera eases, never stops. — src: MEMORY.md (LOOK, material progression) — pass: CTX-GRAPH-1613 — maturity: raw
 
+## AUTHORITY READ (GAPCLOSE-POINT-2343)
+- **authority_read (GAPCLOSE-POINT-2343)**: LIVE in sense, superseded in staging — neighbour B107 records PLAN decides stay inside the computer (bank direction shifts with in-space river context, no exterior river shot), so ALT-a's river-bank answer plays in-space, not as a river scene — src: plans/context/B107.md:39 — maturity: checked
+- **authority_read.arc16**: ARC-16: same word, context changes its direction; attention makes clear which bank — src: plans/context/HADI_ARC_20261211-1635.md:39 — maturity: checked
+
 ## GAPS
+- No authority package read yet for this path; A job must open the cited sources and neighbour beat files before this direction can be checked. ✅ CLOSED by GAPCLOSE-POINT-2343 (plans/context/HADI_ARC_20261211-1635.md:39)
 - No authority package read yet for this path; A job must open the cited sources and neighbour beat files before this direction can be checked.
 
 ## CYCLE2340 AUDIT B107-ALT-a (2026-12-12 23:40 EST)

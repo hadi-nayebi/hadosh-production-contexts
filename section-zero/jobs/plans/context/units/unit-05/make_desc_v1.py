@@ -90,7 +90,7 @@ for p in P:
     p['img'] = f"p{p['panel']:02d}.jpg"
     if p['panel'] == 1:  # hinge: same moment as Unit 4 P18 -> reuse its tag keep-outs, free_below and occupancy frame
         u4 = json.load(open(os.path.join(H, '..', 'unit-04', 'desc_v1.json')))['panels'][-1]
-        p['keepout'], p['free_below'], p['occ_path'] = u4['keepout'] + [[0.0, 0.58, 1.0, 1.0]], None, os.path.join(H, '..', 'unit-04', 'groundtruth', 'v1', 'p10.jpg')
+        p['keepout'], p['free_below'], p['occ_path'] = u4['keepout'] + [[0.30, 0.30, 0.47, 0.86], [0.0, 0.86, 1.0, 1.0], [0.0, 0.55, 0.30, 0.86], [0.84, 0.15, 1.0, 0.62]], None, os.path.expanduser('~/workspace/section-zero/polish/work/u05-pdf/flat_occ.png')  # fresh check: balloon only on the empty tray surface right of the stem; keep-outs = 13 tags, flower, stem + foot, tray front rim, book, vase
     p['words'] = sum(len(b.split()) for b in p['balloons'])
     b = beats.setdefault(p['beat'], {'t0': p['t0'], 't1': p['t1'], 'text': [], 'status': p['status']})
     if p['t0'] is not None:

@@ -16,6 +16,8 @@ TAGS = [(0.225, 0.0, 0.40, 0.10), (0.075, 0.07, 0.235, 0.16), (0.375, 0.07, 0.55
         (0.55, 0.27, 0.70, 0.35), (0.645, 0.36, 0.78, 0.44), (0.675, 0.45, 0.81, 0.53), (0.215, 0.38, 0.33, 0.46), (0.28, 0.47, 0.39, 0.55),
         (0.255, 0.58, 0.385, 0.66), (0.18, 0.65, 0.36, 0.73), (0.33, 0.66, 0.44, 0.74)]   # the 13 tag boxes, measured on our frames (fresh check v1: dim tags were missed)
 TAGS = [(a - 0.012, b - 0.015, c + 0.012, d + 0.015) for a, b, c, d in TAGS]
+TAGS0 = list(TAGS)
+TAGS = [t if t[0] < 0.66 else (t[0], t[1], t[2], t[3] + 0.01) for t in TAGS]   # fresh check v4: carrack/galleon bottoms need more clearance
 FAN = [(0.20, 0.08, 0.62, 0.58)]   # dim arrow fan around the centre point (0.39, 0.33)
 K_FLOWER = TAGS + FAN + [(0.15, 0.62, 0.50, 0.825)]   # fresh_check_v2/v3: houseboat/cutter tag bottoms + stem foot need clearance
 K_BRACKET = K_FLOWER + [(0.20, 0.72, 0.52, 0.84)]   # handwritten [ size, history, speed ] on P14-P17 frames  # bracket text; rest of the 13-tag content found from the frame itself  # 13-tag frames: content found from the frame itself (occupancy mask in build_pdf_u04.place_zones)
@@ -100,6 +102,8 @@ for p in P:
     m, k, z = MOVES[p['panel']]; p['moves'] = m; p['keepout'] = k; p['zones'] = z
     if p['panel'] >= 7 and p['panel'] not in (11, 12): p['free_below'] = 0.825 if p['panel'] in (7, 8, 9, 10, 13, 18) else 0.76
     if p['panel'] in (14, 15, 16, 17): p['keepout'] = K_BRACKET
+    if p['panel'] == 13:  # tight frame: right balloon sits just under carrack; clearance = 0.015 margin + 6 px pad
+        p['keepout'] = [k for k in p['keepout'] if k not in TAGS] + TAGS0 + [(0.675, 0.45, 0.81, 0.548)]; p['pad'] = 6
     # skeleton placeholder captions are not drawn in the comic: free space is read from the frame the comic was drawn from
     p['occ_frame'] = {13: 10, 18: 10, 17: 14}.get(p['panel'], p['panel'])
     if p['panel'] == 17: p['keepout'] = p['keepout'] + [(0.36, 0.18, 0.43, 0.35)]   # right-angle test line

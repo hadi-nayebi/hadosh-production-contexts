@@ -1,0 +1,4 @@
+# Unit 4 storyboard v2 rebuild — Reviews REV-2343 (2026-12-12 23:52 EST)
+Verdict: yes, corrected. Fresh check v4 (23:44) re-measured: panels_v2 18 files, 13 distinct md5, declared reuse p10=p13=p18 p11=p12 p14=p15=p16 (not 18 distinct — groundtruth duplicates, split row 10081); fresh_check_v4 CONFIRMED=18 OFF=0, balloons verbatim locked transcript, max 2/panel, reading order fixed.
+Remaining defect: 8 balloon-touch spots (P8 stem ~1px, P13/P14/P17 carrack tag 0-1px, storyboard+collage) — fix row REV-FIX-2343 nudges P8/P13/P14/P17 balloons down 3-4px at 100dpi and re-issues PDF; collage reuses placements.
+PROPOSED (curiosity): hold P8 one extra beat on the snapshot card before P9 thumbnail — the pattern-picture moment is the unit hinge (ARC purpose grouping); source fresh_check_v4 P8/P9 confirmed frames.

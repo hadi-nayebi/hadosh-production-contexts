@@ -1,0 +1,155 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT47-2349",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "jobs/ctx/10093.md",
+   "jobs/ctx/10362.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: close row10093 plan_ready124 x3 collects 12/12 beats True + xchk 6/6 refresh + 7176 verdict agree"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "xchk-age parser accepts - HH:MM LOG format, planted stale refused/fresh pass",
+  "enqueued_at": 1797137395.9053996
+ },
+ {
+  "job_id": "LEARN-UNIT06-STANDARDS",
+  "author": "ravi",
+  "files": [
+   "context/reports/10274.md",
+   "context/units/unit-06/STANDARDS.md",
+   "context/units/unit-06/unit-06.json",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/10274.md",
+   "knowledge/BREACHES.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 307,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "10274.md": [
+    0,
+    2106
+   ],
+   "STANDARDS.md": [
+    0,
+    9822
+   ]
+  },
+  "steps": [
+   "?/done: unit-06 STANDARDS.md v3 measured + unit-06.json talking_point fix"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "uptake/lessons/HQ/BREACHES for 23:43 learning run",
+  "enqueued_at": 1797137458.7916524
+ },
+ {
+  "job_id": "LEARN-UNIT07-STANDARDS",
+  "author": "ravi",
+  "files": [
+   "context/reports/10284.md",
+   "jobs/ctx/10284.md"
+  ],
+  "lines_added": 95,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "10284.md": [
+    0,
+    3026
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "unit-07 STANDARDS.md provisional B066-B068 measured",
+  "enqueued_at": 1797137462.3068275
+ },
+ {
+  "job_id": "ATOM-B086-LABEL-CAP",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B086-LABEL-CAP.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B086-LABEL-CAP.md": [
+    0,
+    1635
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B086 label cap already-fixed in staging (0 readable label nodes at cut-560.4 equivalent, <=6; GAPCLOSE-B086-1740 established-set decision governs future map), no JSON diff",
+  "enqueued_at": 1797137472.226577
+ },
+ {
+  "job_id": "SYNC-MERGE-2352",
+  "author": "ravi",
+  "files": [
+   "context/B107-ALT-a.md",
+   "jobs/ctx/9449.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B107-ALT-a.md": [
+    3064,
+    3871
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2352",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/consolidation_check.py",
+   "context/jobcommit.py",
+   "context/units/unit-04/desc_v1.json",
+   "context/units/unit-04/make_desc_v1.py",
+   "context/units/unit-04/review-v2-rebuild-reviews.md",
+   "context/units/unit-05/desc_v1.json",
+   "context/units/unit-05/make_desc_v1.py",
+   "context/units/unit-05/review-v1-reviews.md",
+   "context/units/unit-06/desc_check_2343.md"
+  ],
+  "lines_added": 139,
+  "lines_removed": 27,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    13630,
+    14282
+   ],
+   "review-v2-rebuild-reviews.md": [
+    0,
+    823
+   ],
+   "review-v1-reviews.md": [
+    0,
+    621
+   ],
+   "desc_check_2343.md": [
+    0,
+    4023
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

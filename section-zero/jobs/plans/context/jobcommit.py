@@ -169,6 +169,21 @@ def dup_gap_copies(text):
     return [(v[0][2], [i for i, _, _ in v]) for v in seen.values()
             if len(v) > 1 and any(c for _, c, _ in v) and not all(c for _, c, _ in v)]
 
+_REQ19 = {'job','beat','pass','start','end','minutes','new_items','sourced_items','verified_ok','verified_wrong','duplicates','playbook_defects','effective','reviewer','json_writes','events_added','gaps_closed','plan_ready','authority_read'}
+def short_review_block(text):
+    """SHORT-REVIEW GATE (REV-2343 RETURN): 3/7-key prose verdicts flipped rows done
+    again (10045/10153/10174/10194, short_review_blocks 155->161) despite the 19-key
+    brief rule (L-264). A front-matter review: block claiming effective with <19 keys
+    refuses the commit; expand it from measured counts, never flip on prose."""
+    m = re.match(r'---\n(.*?)\n---', text, re.S)
+    if not m: return []
+    fm = m.group(1)
+    rm = re.search(r'^review:\n((?:  .*\n?)+)', fm, re.M)
+    if not rm: return []
+    keys = set(re.findall(r'^  (\w+):', rm.group(1), re.M))
+    if 'effective' in keys and not _REQ19.issubset(keys):
+        return sorted(_REQ19 - keys)
+    return []
 
 def main(argv):
     if len(argv) < 2 or argv[0].startswith('-'):
@@ -291,6 +306,10 @@ def main(argv):
             print(f'jobcommit: REFUSED {job_id} - desc in {os.path.basename(_unit)} does not cover '
                   'the locked transcript; add the missing panels (exact locked lines) and commit again')
             return 13
+    # SHORT-REVIEW GATE (REV-2343): see short_review_block.
+    _short = short_review_block(jt)
+    if _short and status == 'done':
+        print(f'jobcommit: REFUSED {job_id} - review block missing keys {", ".join(_short)}; write the full 19-key measured block, then commit again'); return 14
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)

@@ -1,0 +1,3 @@
+# Unit 5 consolidation v1 — Reviews REV-2343 (2026-12-12 23:52 EST)
+Verdict: yes, corrected. Score recomputed 74.9/100 from consolidation_v1.json weights. desc_v1: 27 panels, moves 27/27 non-empty, balloons max 2, comic_v1 25/25 distinct md5, fresh_check done=0.0 honest (not run).
+Corrected: keepout empty on 14/27 panels (jobstats unit_desc_empty_moves unit-05/desc_v1.json:14/27) — description evidence "keep-outs 11/11" is beat-level, not panel-level; PDF build must fill panel keepouts or the balloon placer has nothing to avoid on those panels. No PDF file in unit-05 yet, so no panel fidelity verdict claimed.

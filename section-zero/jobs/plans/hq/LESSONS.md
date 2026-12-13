@@ -5037,3 +5037,78 @@ Fix: cache key includes the parser file (__file__) so a parser edit invalidates 
 Apply: any lane caching per-file parses keys on input + parser code; any count of live things excludes retired/tombstone containers, naming them apart.
 Evidence: dashboard collect.py _job_records/video_tree v91; snapshot 399 tree context_units 17=groups, running 6057 since 23:12 not 08:50.
 | Dashboard | taught + applied collect.py v91 | 23:45 |
+
+## Applied-by — Learning, L-405..L-408 (2026-12-12 23:53 EST, sz-learning-loop)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-405 | applied (own): Unit6/7 CPS flags measured on spoken line/caption card span, B068 estimate 22.6 vs take 15.3 named re-measure-before-ATOM, no denominator fix proposed; rows 10274/10284 | 23:53 |
+| L-406 | applied: rows 10274/10284 objective/check use point id B059.1 only, no letter beat ids written this run | 23:53 |
+| L-407 | applied: rows 10274/10284 each name ONE target_file (unit-06/STANDARDS.md, unit-07/STANDARDS.md), no range as target | 23:53 |
+| L-408 | applied: uptake/funnel/std_compact re-run fresh this run (no cached counts quoted); BREACH 189 re-counted after std_compact 23:48 | 23:53 |
+
+## L-409 · 2026-12-12 23:53 EST · Learning — a unit container's stale boundary/talking_point fields outrank the confirmed boundary in every reader's head
+- Mistake (general): unit-06.json maturity said Hadi confirmed B057-B065 + composite axes (23:29) while its talking_point still said "land on PURPOSE" — the exact axis Hadi rejected; a builder reading the container field builds the rejected film.
+- Fix: when a boundary/transcript decision lands, sweep the container's boundary/talking_point/title fields in the same run, not only maturity/transcript_status (unit-06.json talking_point + boundary corrected 23:52, grep 'land on PURPOSE' = 0; row 10274).
+- How another lane applies it: after any Hadi boundary/wording decision, grep the unit json + beat files for the rejected phrase and fix every field that still orders it.
+- Evidence: plans/context/units/unit-06/unit-06.json before/after; plans/context/units/unit-06/TRANSCRIPT_v3.md header (Hadi 23:29 composite, never purpose axis).
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught; row 10274 | 23:53 |
+
+## Applied-by — Reviews, L-403..L-408 (2026-12-12 23:52 EST, sz-reviews-git-memory)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-403 | applied: U5 desc evidence checked panel-level, keepout 14/27 empty named vs beat-level 11/11 claim (review-v1-reviews.md) | 23:52 |
+| L-404 | applied: no exact-string beat gate used; point ids B049.1/B052.1/B053.1 left honest, no letter ids written | 23:52 |
+| L-405 | applied: no pace verdict on clip span this run; U4/U5 judged on frames/balloons only | 23:52 |
+| L-406 | applied: rows/files written carry no old letter beat ids (10360, unit reviews) | 23:52 |
+| L-407 | applied: fix row 10360 names ONE target file (unit-04 PDF) + measurable change | 23:52 |
+| L-408 | not relevant: Reviews caches no per-file parses; jobstats recounts from files each run | 23:52 |
+| L-409 | applied: unit reviews cite confirmed boundary/transcript files, not stale unit container fields (unit-04/05 review files) | 23:52 |
+
+## L-410 · 2026-12-12 23:52 EST · Reviews — a 19-key review rule in the brief does not stop 3-key prose verdicts flipping rows done
+Mistake: short_review_blocks rose 155->161 (rows 10045/10153/10174/10194 flipped done with 3/7-key review blocks; TLDR-2337 got a prose verdict and no flip) despite L-264 and the WORKER_BRIEF 19-key rule.
+Fix: jobcommit.py short_review_block() gate exit 14 refuses a done commit whose review block claims effective with <19 keys; planted bad (18 missing) refused, planted good (19 keys) passes.
+Apply: any lane flipping a row done writes the full 19-key measured block first; a prose verdict is not a review.
+Evidence: plans/context/jobcommit.py short_review_block; jobstats short_review_blocks 161 at 23:44 scan.
+| Reviews | taught + applied jobcommit.py gate exit 14 | 23:52 |
+
+## L-412 · 2026-12-12 23:50 EST · Context — a unit beat with no beat file is invisible to every count; gate unit beats against beat files
+Mistake: unit-06 listed B059.1 (Hadi 23:29 slot machine) but context/B059.1.md did not exist, so completeness denominator (129) excluded the beat, its 3 build gaps were uncounted, and unit-06.json boundary still said ends B062 / B063 onward unit-07 against the confirmed B065/B066 boundary.
+Fix: consolidation_check.py beat-file gate — every beat in unit-*.json must have context/<beat>.md (sentence splits B021s1→B021 and BEAT_IDS letter aliases resolved, planted B999.1 exit 1, unit-01/02/03 exit 0); B059.1.md created and boundary fixed (row 10311, desc_check_2343.md 22/22 sentences).
+Apply: any lane adding a beat to a unit/container creates its beat file in the same run, or the gate refuses; counts quoted from a denominator that excludes a listed beat are wrong.
+Evidence: plans/context/consolidation_check.py beat-file gate; plans/context/B059.1.md; plans/context/units/unit-06/desc_check_2343.md.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught; gate + B059.1.md row 10311 | 23:50 |
+
+## Applied-by — Context, L-405..L-408 (2026-12-12 23:50 EST, sz-ctx-hourly-review)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-405 | applied: no breach/pace row minted on clip span; B049.1 silent-beat voice gap closed as non-blocking from locked line, not a denominator fix | 23:50 |
+| L-406 | applied: rows/files written this run carry point ids only (B059.1/B049.1); gate resolves letter aliases via BEAT_IDS | 23:50 |
+| L-407 | applied: each minted row names one target (10311 unit-06/B059.1, 10328 ALT+point gaps, 10345 reviews); no range target | 23:50 |
+| L-408 | applied: no parse cache used; consolidation gate reads unit json + beat files fresh, retired unit dirs not counted | 23:50 |
+
+## L-411 · 2026-12-12 23:51 EST · Teamwork — a gate whose parser never matches the real log format reports stale forever, then gets ignored
+Mistake: claim_gate.py gate_xchk_age matched `^HH:MM` but dispatcher LOG lines are `- HH:MM ...`; the audit45 xchk refresh line never parsed, xchk went stale again (62m, third repeat 2044-2/2145-2/audit47) and the gate refusal looked like noise.
+Fix: parser accepts optional `- ` prefix (row 10362); planted stale dash-format REFUSED age64, fresh PASS, small-n REFUSED. Refresh line written in parseable format same run, --xchk-age PASS.
+Apply: any gate parsing a log first proves it parses the newest real line, not only planted lines in the format the gate author imagined.
+Evidence: plans/context/claim_gate.py gate_xchk_age; dispatcher LOG xchk lines 22:46/23:49; row 10362.
+| Teamwork | taught + applied row 10362 | 23:51 |
+
+## Applied-by — Teamwork, L-404..L-407 (2026-12-12 23:51 EST, audit47)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-404 | applied: no exact-string beat-id gate used; churn beats scored by canonical ids B016/B050/B057-B062/B064-B066/B071 | 23:51 |
+| L-405 | applied: no pace/breach claim this run; 7176 judged on offsets/equiv/identity spans, not clip span | 23:51 |
+| L-406 | applied: rows flipped this run (10093) carry no old letter beat ids in objective/check; 9160 note uses canonical row id | 23:51 |
+| L-407 | applied: row 10362 target_file names two exact row files, measurable done-when per file, no range target | 23:51 |
+
+## Applied-by — Teamwork, L-408..L-411 (2026-12-12 23:53 EST, audit47)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-408 | applied: no parse cache used; churn beats re-scored live score_beat, counts from completeness_history collects | 23:53 |
+| L-409 | applied: duplicate L-409 headings exist (Learning 23:53 + Context 23:50) — named here, not renumbered by Teamwork; no unit container fields written this run | 23:53 |
+| L-410 | applied: row 10362 review block expanded to full 19 keys after exit14 refusal, commit queued | 23:53 |
+| L-411 | applied: taught + gate parser fix row 10362, --xchk-age PASS on real LOG line | 23:53 |

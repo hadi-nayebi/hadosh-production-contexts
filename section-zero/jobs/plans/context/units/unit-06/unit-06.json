@@ -16,12 +16,12 @@
   "beat_count": 10,
   "boundary": {
     "starts": "B057 'Our workshop map had a limit.' (after Unit 5 hinge B056)",
-    "ends": "B062 houseboat step from the boatness tip isolated",
-    "excludes": "B056 and earlier = unit-05 (LOCKED); B063 onward = unit-07"
+    "ends": "B065 'As we draw closer, the house arrow resolves into a cluster.' (house arrow resolves; Unit 7 opens B066)",
+    "excludes": "B056 and earlier = unit-05 (LOCKED); B066 onward = unit-07 (opens B066, Hadi 2026-12-12 23:29)"
   },
   "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
   "cut_range_s": "362.9–414.2",
-  "talking_point": "workshop limit of three; many properties, choose three (slot machine) → land on PURPOSE; FORK-1 purpose/motion view",
+  "talking_point": "workshop limit of three; many properties, choose a different three (slot machine B059.1) -> price / how much a boat can carry / time on board, a composite that sorts boats by purpose (purpose is never one axis, Hadi 2026-12-12 23:29)",
   "arc": "ARC-8",
   "sources": "HADI_WALKTHROUGH §12-13; B056.md; B060-ALT-a/b.md",
   "hold_beats": [

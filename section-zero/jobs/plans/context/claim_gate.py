@@ -167,7 +167,7 @@ def gate_xchk_age(log_text, now_hm=None):
     import datetime as _dt
     lines=[l for l in log_text.splitlines() if 'noema xchk' in l]
     if not lines: return ["xchk-age REFUSED: no 'noema xchk' line in dispatcher LOG"]
-    last=lines[-1]; m=re.match(r'^(\d{2}):(\d{2})',last)
+    last=lines[-1]; m=re.match(r'^-?\s*(\d{2}):(\d{2})',last)  # audit47: LOG lines are '- HH:MM ...'; ^HH:MM never parsed them
     n=re.search(r'noema xchk:?\s*(\d+)',last)
     if not m: return [f"xchk-age REFUSED: unparseable xchk line {last[:80]}"]
     if not n or int(n.group(1))<5: return [f"xchk-age REFUSED: xchk sample n={n.group(1) if n else '?'} <5"]

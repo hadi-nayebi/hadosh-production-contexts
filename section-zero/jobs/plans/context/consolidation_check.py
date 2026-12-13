@@ -24,9 +24,32 @@ def _ver_of(q):
         return int(re.search(r"\d+", json.loads(q.read_text()).get("version", "v0")).group())
     except Exception:
         return -1
+# Beat-file gate (CTXREV-2343): unit-06 listed B059.1 (Hadi 23:29 slot
+# machine) but no context/B059.1.md existed, so completeness never counted
+# the beat and no gate named it — a unit beat with no beat file is invisible
+# work. Sentence splits (B021s1) resolve to their beat file; letter aliases
+# resolve via BEAT_IDS.md (L-404).
+_ctx = Path(__file__).parent
+_alias = {}
+_beat_ids = _ctx / "BEAT_IDS.md"
+if _beat_ids.exists():
+    _alias = dict(re.findall(r"^\|\s*(B\d{3}[a-z])\s*\|\s*(B\d{3}\.\d+)\s*\|",
+                             _beat_ids.read_text(), re.M))
+_beat_defects = []
+for _uj in sorted(unit.glob("unit-*.json")):
+    try:
+        _beats = json.loads(_uj.read_text()).get("beats") or []
+    except Exception:
+        continue
+    for _b in _beats:
+        _canon = _alias.get(_b, re.sub(r"s\d+$", "", _b))
+        if not (_ctx / f"{_canon}.md").exists():
+            _beat_defects.append(f"{unit.name}: beat {_b} in {_uj.name} has no beat file context/{_canon}.md")
 _cfiles = list(unit.glob("consolidation*.json"))
 if not _cfiles:  # CTXREV-2143: unit-04/05 crashed FileNotFoundError; refuse cleanly, no score exists
-    print(f"consolidation_check: 1 defect(s), no consolidation*.json in {unit} (no score to quote)")
+    for _d in _beat_defects:
+        print("STALE:", _d)
+    print(f"consolidation_check: {1 + len(_beat_defects)} defect(s), no consolidation*.json in {unit} (no score to quote)")
     sys.exit(1)
 _cfile = max(_cfiles, key=_ver_of)
 data = json.loads(_cfile.read_text())
@@ -38,7 +61,7 @@ def _check_key(name):
     return (int(m.group(1)), m.group(2)) if m else (-1, "")
 _checks = [n for n in existing if _check_key(n)[0] >= 0]
 newest_check = max(_checks, key=_check_key) if _checks else None
-defects = []
+defects = list(_beat_defects)
 for item in data.get("items", []):
     ev = item.get("evidence", "")
     for name in re.findall(r"([\w.-]+\.(?:md|json|pdf|txt))\s+(?:pending|running)", ev):
