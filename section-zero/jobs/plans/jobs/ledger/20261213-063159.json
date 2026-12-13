@@ -1,0 +1,211 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT59",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "L-491 empty-verdict gate + lessons",
+  "enqueued_at": 1797161060.5160336
+ },
+ {
+  "job_id": "CONVERGE-0605-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CONVERGE-0605-1213.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-CONVERGE-0605-1213.md": [
+    0,
+    195
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review CONVERGE-0605-1213 REV-0613",
+  "enqueued_at": 1797161123.5147972
+ },
+ {
+  "job_id": "LEARN-UNIT13-STANDARDS-V5",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-UNIT13-STANDARDS-V5.md",
+   "context/units/unit-13/STANDARDS.md",
+   "jobs/ctx/12459.md"
+  ],
+  "lines_added": 93,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "LEARN-UNIT13-STANDARDS-V5.md": [
+    0,
+    2061
+   ],
+   "STANDARDS.md": [
+    19163,
+    19386
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: Unit 13 STANDARDS v5 measured: 305w ~396syl budget ~106.6s, blank-think+bias rules, v4 stale flagged"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review effective yes ok6 wrong0, flip done",
+  "enqueued_at": 1797161150.1218495
+ },
+ {
+  "job_id": "UPDFCTX-U07-0613",
+  "author": "ravi",
+  "files": [
+   "context/B072.md",
+   "jobs/ctx/12449.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B072.md": [
+    146226,
+    147378
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit-07 desc_v2/consolidation_v2 fresh check: transcript exact, score recomputes 65.25 not 84.5, keepout empty 20/20",
+  "enqueued_at": 1797161168.1295123
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT60",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-AUDIT60.md",
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/12476.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TEAMWORK-AUDIT60.md": [
+    0,
+    496
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "gate_status_age prefix parse + verdict5450 + probe diagnosis12239 + renumber dup L-490->L-496",
+  "enqueued_at": 1797161308.530983
+ },
+ {
+  "job_id": "GAP-0613-1213",
+  "author": "ravi",
+  "files": [
+   "context/B002.md",
+   "context/B003.md",
+   "context/B004.md",
+   "context/B005.md",
+   "context/B006.md",
+   "context/B007.md",
+   "context/B008.md",
+   "context/B013.md",
+   "context/B014.md",
+   "jobs/ctx/12431.md"
+  ],
+  "lines_added": 65,
+  "lines_removed": 29,
+  "beat_bytes": {
+   "B002.md": [
+    42479,
+    42874
+   ],
+   "B003.md": [
+    41949,
+    42361
+   ],
+   "B004.md": [
+    27473,
+    27869
+   ],
+   "B005.md": [
+    32541,
+    32937
+   ],
+   "B006.md": [
+    31189,
+    31613
+   ],
+   "B007.md": [
+    35948,
+    36402
+   ],
+   "B008.md": [
+    31449,
+    35429
+   ],
+   "B013.md": [
+    28405,
+    28568
+   ],
+   "B014.md": [
+    28374,
+    31212
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B002-B008 render gaps re-anchored to probe row 12239 OPEN honest; B013/B014 non-blocking CLOSED PLAN decides; B019 counted 0",
+  "enqueued_at": 1797161406.7403562
+ },
+ {
+  "job_id": "SYNC-MERGE-0631",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2440.md",
+   "jobs/ctx/5451.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0631",
+  "author": "ravi",
+  "files": [
+   "context/consolidation_check.py",
+   "context/units/unit-07/render_v2/log_r13.txt",
+   "context/units/unit-07/render_v2/r14.json",
+   "context/units/unit-07/render_v2/rt13.json",
+   "context/units/unit-11/v1work/render/p15.proj.json",
+   "context/units/unit-13/TRANSCRIPT_LOCKED.md",
+   "hq/NOEMA_NEXT.md",
+   "playbooks/CUE-RETIME.md"
+  ],
+  "lines_added": 214,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "TRANSCRIPT_LOCKED.md": [
+    0,
+    5386
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

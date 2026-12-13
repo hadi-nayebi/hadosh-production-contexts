@@ -154,6 +154,17 @@ for _q in _cfiles:
         _beat_defects.append(f"{_q.name}: byte-identical to {_hashes[_h]} (copied-forward consolidation)")
     _hashes[_h] = _q.name
 data = json.loads(_cfile.read_text())
+# Score-arithmetic gate (CTXREV-0613): unit-07 consolidation_v2 updated items
+# (frames 0.9->0.6, fresh_check 1.0->0.0) but raw/total stayed v1's 84.5;
+# weights x done recomputes 65.25, below the 80 gate, and no gate compared
+# them. A stated raw/total that disagrees with its own items is not quotable.
+_items = data.get("items") or []
+_calc = sum(float(i.get("weight", 0)) * float(i.get("done", 0)) for i in _items)
+for _k in ("raw", "total"):
+    _v = data.get(_k)
+    if isinstance(_v, (int, float)) and _items and abs(_v - _calc) > 0.6 and not (_k == "total" and data.get("cap79") and abs(_v - min(_calc, 79)) <= 0.6):
+        _beat_defects.append(f"score: {_cfile.name} {_k}={_v} but weights x done = {_calc:.2f} "
+                             f"(stale copied score, do not quote)")
 ver = int(re.search(r"\d+", data.get("version", "v0")).group())
 existing = {p.name for p in unit.rglob("*") if p.is_file()}
 canonical = {p.name for p in unit.iterdir() if p.is_file()}

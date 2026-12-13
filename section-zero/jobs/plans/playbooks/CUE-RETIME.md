@@ -8,8 +8,9 @@ Load: `plans/knowledge/SYNC.md` — when re-timing a cue, the peak stays −40..
 
 ## Which kind
 - **One cue** (a named cue time several keys hang off): JSON-1 on `cues.<name>`; all keys follow.
-- **Time insert/remove** (a longer/shorter take): `time_insert.py` (P014; until P021 merges, copy from
-  `plans/jobs/J0069-values/time_insert.py`) at the gap after the line: shifts later audio, music, signals, grade, beats;
+- **Time insert/remove** (a longer/shorter take): `plans/context/time_insert.py` (canonical copy, TIMEINSERT-SPACES-FIX
+  2026-12-13; self-test `plans/context/tests/test_time_insert_spaces.py`) at the gap after the line: shifts later audio, music,
+  signals, grade, beats, and 3D `spaces` camera/lens/point keys;
   holds clocked nodes with warp points; flags unsafe crossings. Never time-stretch a voice take.
 
 ## Steps
@@ -27,6 +28,8 @@ J0069 03:21:02–03:21:36 (0:34): 19 Ravi clips placed, inserts B027 +7.7 s at 1
 
 ## Lessons (edited in place, newest wins)
 - Run time inserts on the newest live head only; inserting on an old base shifts stale fragments (J0055 lesson).
+- A custom retime script must shift every time domain the player reads, incl. top-level `spaces` (camera tracks, lens, keyed points);
+  older time_insert copies skipped `spaces` and the B036 camera drop ran 5.6 s early (row 9221, L-495). Use plans/context/time_insert.py.
 
 ## Last step
 `sz_job.py job end $J --status done --effective "..." --lesson "CUE-RETIME: ..."` (COMMON §5).

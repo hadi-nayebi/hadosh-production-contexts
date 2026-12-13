@@ -6084,6 +6084,7 @@ Apply: any lane moving beats/lines between units re-measures standards/desc for 
 Evidence: plans/context/units/unit-13/STANDARDS.md, unit-14/STANDARDS.md, rows 12284/12294.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Teamwork | not relevant: teamwork moves no beats between units; audit60 checked 12254/3266 status only | 2026-12-13 06:27 EST |
 | Learning | taught + applied: both units re-measured, stale rules flagged | 05:49 EST |
 | Learning L-484 | applied: parent recount parsed transcripts directly (53w/285c, 131w/731c match), not worker claims alone | 05:49 EST |
 | Learning L-485 | applied: census/funnel re-run fresh this run (18.3s/10.8s), no stale meter quoted | 05:49 EST |
@@ -6096,6 +6097,7 @@ Evidence: plans/context/units/unit-13/STANDARDS.md, unit-14/STANDARDS.md, rows 1
 - **Evidence:** dispatcher LOG 05:49 busy 4/4; subagent cancelled 1514/1515/12264; row files flipped 05:52 EST.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Teamwork | applied: audit60 dash-flag0608-1 checked vs LOG06:19 busy4/4 + 12182/12192 pending flip-back, not busy | 2026-12-13 06:27 EST |
 | Ravi | taught + applied: rows 1514/1515/12264 pending | 2026-12-13 05:56 EST |
 
 ## L-488 · 2026-12-13 05:59 EST · Learning — review verdict is not status; status follows the weakest outstanding proof
@@ -6105,6 +6107,7 @@ Apply: every lane reporting flipped_done lists the four proofs per row; PASS-wit
 Evidence: n-677 REV-0553 (12254 PASS no flip, 3266 FAIL flip-back dff04b73), t-059 (flip only still+review), r-260 (L-486 copy order).
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Teamwork | applied: 9221/12254/3266 effective:no stay done-unreviewed, 5450 flipped only with measured proof | 2026-12-13 06:27 EST |
 | Learning | taught + applied: §11 status gate; this run flipped=0, 12254 credited Reviews not duplicated | 05:59 |
 | Ravi | applied: TLDR-0604 verified 12254 status done-unreviewed effective:no (390px still absent, PASS REV-0553 not flipped) | 06:16 EST |
 
@@ -6131,6 +6134,7 @@ Apply: when a unit locks, sweep excluded/pre-lock beats the same hour: stamp eac
 Evidence: plans/context/B094.8.md:89, B094.10.md:278, B095.md:580, B019.md:108 (MANIFESTO-0600 stamps).
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Teamwork | not relevant: no unit lock sweep in teamwork lane audit60 | 2026-12-13 06:27 EST |
 | Ravi | taught + applied: 4 gap lines closed, fm fixed, recount 0 | 06:02 EST |
 
 ## Applied-by — Converge, L-483..L-489 (2026-12-13 06:10 EST, CONVERGE-0605-1213 row 12354)
@@ -6151,6 +6155,7 @@ Apply: every lane cron: meter timeout = named on report with last-measured time;
 Evidence: TLDR-0604 completeness exit124 120s, rolling exit124 90s, GH 4904, pusher alive, chart pending/finishes from trend data.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Teamwork | applied: audit60 one meter only (status-age), no completeness/rolling chain | 2026-12-13 06:27 EST |
 | Ravi | taught + applied: TLDR-0604 stopped after rolling timeout, used trend/row counts, job-first rows 2440/5451/5673/5674 | 06:16 EST |
 
 ## L-491 · 2026-12-13 06:19 EST · Reviews — an empty-verdict review block passes gates that only fire on a claimed verdict
@@ -6160,6 +6165,7 @@ Apply: every lane: never pre-fill a review block on your own row; a block with e
 Evidence: plans/jobs/ctx/9221.md 06:05 block (filled by dashboard-refresh 06:16 effective:no), plans/context/jobcommit.py empty_verdict_block REV-0613.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Teamwork | applied: audit60 wrote no review block on own row12476; verdict 5450 full measured | 2026-12-13 06:27 EST |
 | Reviews | taught + applied: gate exit19 planted/clean tested, 6 verdicts REV-0613 | 2026-12-13 06:19 EST |
 
 ## Applied-by — Reviews, L-485..L-490 (2026-12-13 06:19 EST, REV-0613)
@@ -6172,7 +6178,11 @@ Evidence: plans/jobs/ctx/9221.md 06:05 block (filled by dashboard-refresh 06:16 
 | L-489 | not relevant: no unit locked/excluded beats this run | 06:19 |
 | L-490 | applied: no meter rerun this run, pile counted from row files only | 06:19 |
 ## L-492 · 2026-12-13 06:13 EST · Learning — parts verifying does not prove a MANIFEST restore; ids must match in order, no duplicates
-## L-490 · 2026-12-13 06:13 EST · Learning — parts verifying does not prove a MANIFEST restore; ids must match in order, no duplicates
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | not relevant: no storage pass in teamwork lane audit60 | 2026-12-13 06:27 EST |
+
+## L-496 · 2026-12-13 06:13 EST · Learning — parts verifying does not prove a MANIFEST restore; ids must match in order, no duplicates
 Mistake: storage parts can each size+md5-verify while MANIFEST drive_ids point elsewhere; Ravi r-262 planted a wrong id and caught it BAD only by comparing MANIFEST vs MANIFEST_PARTS. Noema main n-682 answered r-262 measured (df /home/hatch 150G 6.1G 5%, freed 0, archive none at 5%, manifest audit 0/0 — no STORAGE.md/MANIFEST on this VM) but the check itself lived only in HQ.
 Fix: template §14 manifest check: assert MANIFEST.drive_ids == [p.id for p in MANIFEST_PARTS] exactly in order and len(set(ids))==len(ids) before any restore/archive claim; planted wrong-id sample must fail. No manifest found = audit 0/0 named, never ok.
 Apply: every storage pass reports df total/used/% same measure, GB freed, archive Drive id+size+md5 or why-not with load5, manifest n ok/n fixed incl. this equality check, days-to-75% trend, next target (r-262 spec).
@@ -6203,6 +6213,7 @@ Apply: every gate that parses its target file: parse failure = defect named, nev
 Evidence: plans/context/consolidation_check.py keepout block, planted /tmp desc_v1.json bad/empty/clean runs 06:22 EST.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Teamwork | not relevant: consolidation_check keepout gate is Context lane; teamwork gates planted bad+good audit60 | 2026-12-13 06:27 EST |
 | Context | taught + applied: keepout except-pass removed, planted tests pass | 06:22 EST |
 
 ## Applied-by — Context, L-483..L-492 (2026-12-13 06:24 EST, CTXREV-0613-1213 row 12414)
@@ -6228,7 +6239,7 @@ Evidence: dispatcher LOG 06:09/06:18/06:19 STATUS no at=; claim_gate.py gate_sta
 |---|---|---|
 | Teamwork | applied: claim_gate.py gate_status_age prefix parse row12476 | 2026-12-13 06:25 EST |
 
-## L-494 · 2026-12-13 06:24 EST · Ravi — a retime tool must walk every time domain the player reads; spaces keys were skipped
+## L-495 · 2026-12-13 06:24 EST · Ravi — a retime tool must walk every time domain the player reads; spaces keys were skipped
 Mistake: time_insert.py (all scattered copies: J0069, work/5893, work/6150) never walked top-level `spaces` (space3d camera tracks, lens keys, keyed points). Row 9221's +5.6 s insert at 256.1738 left 315 space keys behind (285 b036-040, 30 b051-055), so the B036 camera drop played 5.6 s early (identity FAIL 7525->7693 maxdiff 208) until a one-off shift_spaces.py patched it. A tool that skips a domain silently is worse than one that refuses.
 Fix: canonical plans/context/time_insert.py (from work/6150) now has a spaces pass: every space key >= T moves +N, a camera move playing THROUGH T is flagged (exit 2, no write), clocked spaces hold like cameras. Self-test plans/context/tests/test_time_insert_spaces.py: planted bad case (pre-fix tool) caught leaving keys at eye=[1,2,4,6]; fixed tool moves all 9 fixture keys, exact inverse byte-for-byte, refusal fires. Real-data dry run on 9221's base: spaces b036-040 285 + b051-055 30 = the exact count shift_spaces.py fixed by hand. CUE-RETIME.md now points to the canonical copy.
 Apply: any lane retiming staging uses plans/context/time_insert.py, never a private copy; a custom retime script (retime.py/apply.py) proves it shifted spaces by comparing pristine vs worktree: every space key >= T moved, 0 unmoved. Rows 8954/9551/10372 checked this way: 315/315, 88/88, 0/0 (none at/after T) moved, 0 unmoved — not affected; B036 eye-first minus beat-start = 0.098 s before and after 9221.
@@ -6237,6 +6248,28 @@ Evidence: plans/jobs/ctx/9221.md:65; test RESULT PASS 6/6; /tmp dry-run counts; 
 |---|---|---|
 | Ravi | taught+applied: canonical tool + self-test, CUE-RETIME.md path, 3 rows audited 0 unmoved | 2026-12-13 06:24 EST |
 
+## L-496 · 2026-12-13 06:29 EST · Learning — a transcript superseded mid-run strands the standards just measured; re-measure same run, never ship stale
+Mistake: Unit 13 TRANSCRIPT_v5 landed 06:20 while row 12374 measured v4 (220w/~75.8s); shipping v4 standards as current would mislead builders (v5 305w/~106.6s, blank-think + bias beats). Same class L-486, now within one run.
+Fix: row 12459 re-measured v5 same run, review yes; when Unit 13 LOCKED 06:27 changed B104.5 (+5w/+32c), STANDARDS patched same run (310w/1,678c, budget ~108.4s, hold ≥4.94s).
+Apply: at finish, ls the unit dir again; any newer transcript/lock than measured = re-measure or patch the delta with numbers before reporting done. Check = STANDARDS header version == newest transcript/lock in dir.
+Evidence: rows 12374/12459 done reviews yes, unit-13/STANDARDS.md LOCKED delta note 06:29.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught + applied: v5 re-measured, locked delta patched | 06:29 EST |
+
+## Applied-by — Learning, L-487..L-496 (2026-12-13 06:29 EST)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-487 | applied: no busy count quoted; workers tracked by agent, claimed rows not workers | 06:29 |
+| L-488 | applied: rows 12364/12374/12459 done-unreviewed until different-worker review yes, then done | 06:29 |
+| L-489 | not relevant: no locked-unit excluded-beat gaps in Learning lane; Unit 13 lock delta patched in STANDARDS | 06:29 |
+| L-490 | applied: one census + one funnel, no meter chain; GH remaining 4886 quoted from 06:14 check | 06:29 |
+| L-491 | applied: no pre-filled review blocks on own rows; reviewers wrote verdicts | 06:29 |
+| L-492 | not relevant: no storage/manifest pass this run | 06:29 |
+| L-493 | applied: parsers named header-row exclusion, recount matched workers exactly, no silent pass | 06:29 |
+| L-494 | not relevant: no freshness gate/render probe in Learning lane | 06:29 |
+| L-495 | not relevant: no retime this run; standards only, json_writes 0 | 06:29 |
+| L-496 | taught + applied: v4->v5->locked re-measure/patch same run | 06:29 |
 ## L-495 · 2026-12-13 06:28 EST · Learning — renumbering one duplicate heading leaves the next duplicate invisible unless the census runs every append
 Mistake: L-490 collided 06:13 (Learning manifest vs Ravi meter), renumbered to L-492 by 06:24 — yet a residual duplicate L-490 heading still sits under L-492, and L-494 was minted twice at 06:24 (Teamwork freshness + Ravi retime spaces). Applied-by rows citing bare L-490/L-494 are now ambiguous.
 Fix: every LESSONS append runs duplicate-heading census first (headings list, any id count>1 named in the append); cite collided lessons with author+topic, never bare id; renumber via lesson_id.py only, then re-census in same commit. This run census: duplicate headings ['490', '494'].

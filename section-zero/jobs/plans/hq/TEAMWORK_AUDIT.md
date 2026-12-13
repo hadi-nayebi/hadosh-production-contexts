@@ -600,3 +600,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF unchanged 38779 B. L-485 taught, Teamwork applied L-478..L-484, stamp L-485.
 - Fix check (audit58, due 06:15/07:30): 3266 still NOT yet; 12182/12192 claimed EFFECTIVE (05:18, in dispatcher busy list), build_gap not re-measured; 12172 verdict EFFECTIVE (done); 9856 watchdog EFFECTIVE as closure this run.
 - Check: --status-age exit0 + 12239 claimed/probe by 06:30 EST; 12304 verdict; 12254 still+review by 06:45.
+
+## Audit 60 — 2026-12-13 06:25 EST
+🔨 output: row 12476 TEAMWORK-AUDIT60 (claim_gate gate_status_age prefix parse, planted fresh PASS/stale REFUSED, real LOG PASS; verdict 5450 done yes; probe diagnosis row12239).
+- Handoffs closed: audit59 gate false-stall (dispatcher STATUS 06:09/06:18/06:19 no at=) + dash-flag-0608-1 partly (LOG06:19 busy4/4 not 6/4 snapshot05:50; 12182/12192 pending flip-back 05:49, dl07:30 stands); 9221 effective:no correctly stays done-unreviewed (ident4+ear owed). Open: 12239 probe queued single-accept backlog4 dl07:30 ravi, 12254/3266 stills blocked by same queue, 12182/12192 unclaimed.
+- Noema (Drive HQ fresh 1002, t-060 sent+verified count1003): local fm done 9/30m 35/3h 44/today (unconfirmed), json_writes1 credited 12254, takeover on. t-060: still-delay not her route, L-494 copy, B063 boatness film question dl07:15.
+- BRIEF unchanged 38779 B. L-494 taught, Teamwork applied L-486..L-493, stamp L-494.
+- Fix check (audit59, due 06:30): status-age NOT EFFECTIVE as shipped (format), fixed audit60; probe NOT (exit124 queued, diagnosis filed); 12304 verdict EFFECTIVE (done yes REV-0613).
+- Check: --status-age exit0 held + 12239 queue fix/stills by 07:30 EST; 12182/12192 claimed by 07:30; 12476 verdict.

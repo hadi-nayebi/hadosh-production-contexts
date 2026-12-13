@@ -1,4 +1,5 @@
 # Unit 13 — STANDARDS for the transcript, PDF and builders
+> LOCKED delta 2026-12-13 06:27 EST (TRANSCRIPT_LOCKED.md, Hadi lock): B104.5 +5w/+32c/~7syl as tabled; totals become 310w/1,678c, budget ~108.4s (was ~106.6s v5). All other v5 numbers unchanged.
 
 Row 12459 LEARN-UNIT13-STANDARDS-V5 (Learning), 2026-12-13 06:23 EST.
 Source: `plans/context/units/unit-13/TRANSCRIPT_v5.md` (06:20 EST;
@@ -68,7 +69,7 @@ pauses does. Sentences count `.`/`…`/`?` terminators.
 | B104.2 training: guess off, knobs nudged | 26 | 143 | ~32 | 5.9–6.7 (6.3) | **22.8** | **17.1** | 2 | 2 | 8.37 |
 | B104.3 lifetimes of text, guesses land closer | 19 | 106 | ~27 | 5.0–5.6 (5.3) | 20.0 | 15.0 | 2 | 1 | 7.06 |
 | B104.4 small job; learn how we use every word | 29 | 135 | ~33 | 6.1–6.9 (6.5) | **20.9** | 15.6 | 2 | 2 | 8.63 |
-| B104.5 twelve thousand dimensions leave room | 9 | 52 | ~12 | 2.2–2.5 (2.4) | **22.1** | 16.6 | 1 | 1 | 3.14 |
+| B104.5 five thousand years / twelve thousand dimensions (LOCKED 06:27) | 14 | 84 | ~19 | 3.5–4.0 (3.7) | **22.5** | 16.9 | 1 | 2 | 4.97 |
 | B104.6 guessing set every knob; learned from what people wrote | 18 | 108 | ~26 | 4.8–5.4 (5.1) | **21.2** | 15.9 | 2 | 2 | 6.80 |
 
 Totals: **305 words, 1,646 chars, ~396 syl, speech 73.3–82.5 s
@@ -115,7 +116,7 @@ compressing neighbouring beats.
   ≥5.00 s, B103.3 ≥0.71 s (inside its 2.0 s zoom floor), B103.4
   ≥7.59 s, B103.5 ≥7.94 s, B103.6 ≥10.65 s, B103.7 ≥3.06 s,
   B104 ≥7.82 s, B104.1 ≥5.88 s, B104.2 ≥8.41 s, B104.3 ≥6.24 s,
-  B104.4 ≥7.94 s, B104.5 ≥3.06 s, B104.6 ≥6.35 s. Every hold
+  B104.4 ≥7.94 s, B104.5 ≥4.94 s, B104.6 ≥6.35 s. Every hold
   fits inside its min beat except B103.0a (+0.08 s, inside its
   §2 think floor) and B104.2 (+0.05 s past min beat; hold into
   the B104.3 gap or extend the beat; both budgeted in §1). Ten
