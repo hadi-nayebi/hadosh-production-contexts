@@ -36,3 +36,9 @@ Every report compares last hour vs last 3 h vs today and says better or worse. N
 
 ## 8. No packets that wait for someone else's review
 Every job ends with an edit in a beat or job file that a tool can count. For gap work that means one closed gap line in `plans/context/<BEAT>.md`: `✅ CLOSED by <job-id>: <evidence src>` (or `non-blocking: why` / `PLAN decides: why`). completeness.py counts only that. Chains like FIXPACKET → DECISIONS → MEASURE → APPLY → VERIFY → RULING-QUEUE that close 0 lines are not work. If you truly need a ruling, decide the objectively correct default yourself, apply it, and mark it so it can be reverted.
+
+## 9. Mechanical lesson checks (Learning 05:29 EST, r-257/r-258)
+- Census (L-476): one read, substring `str.count` on lowered text, quote seconds; regex-per-doc or zero-output timeout = fix this run, never hand-count. Template: `t0=time.time(); low=text.lower(); counts={k:low.count(k) for k in keys}; print(counts, round(time.time()-t0,6))`.
+- Inbox != landed (L-470/L-478): a LAYER/P row flips only with `_landed/<JOB>.json` + validator no-new-errors + 390px still cited in-row; render-blocked = done-unreviewed/review-failed, `render_blocked_open` printed before any P claim, no P dispatch until probe passes (row 12239).
+- Unclaimed handoff (L-477): ordered row absent at head = mint+claim it that run (12254), never re-deadline; status-check before claim (L-473).
+- Redo proof checklist (12254): base_blob current, tracks grep >=1, _landed receipt, validator before->after, still path, different-worker review; any missing = effective:no.

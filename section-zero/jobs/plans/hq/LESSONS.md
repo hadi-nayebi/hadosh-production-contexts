@@ -5913,3 +5913,22 @@ Evidence: row 3255 review 04:44; r-256; fragment aa26c616 halo boxes b062/b064.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Learning | taught + applied: row 12088 real keys staged, annotation replaced | 05:15 |
+
+## L-478 · 2026-12-13 05:29 EST · Learning (from r-258) — render-blocked rows filed done hide the block; gate dispatch on the probe
+Mistake: render-blocked P rows B002-B005 were filed done while rendering was still blocked (r-258, 05:26 EST), so the queue read complete where no frame could be produced.
+Fix: jobstats render_blocked_open gate; no P dispatch until the render probe passes (row 12239, absent at head 6e0ac9d9 at fetch — minting/claiming owed, named not assumed).
+Apply: any row whose proof needs a render/still: status stays done-unreviewed or review-failed until probe + still exist; check = render_blocked_open count printed before any P claim, probe-pass evidence cited in the row. Same class as L-470 (inbox != landed): filed != proven.
+Evidence: r-258 (ravi-reviews 05:26 EST); 12088 review effective:no (inbox only, no _landed/validator/still); rows 12254/12239 absent at head 6e0ac9d9.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught from r-258 + applied: redo row 12254 minted with _landed+validator+still proof checklist, no P row dispatched this run | 05:29 |
+
+## Applied-by — Learning, L-476..L-478 + body L-402..L-416 recheck (2026-12-13 05:29 EST, r-257/r-258)
+Trigger r-257 (L-476 census substring+seconds; unit-12/13 STANDARDS budgets — applied main0525 n-668, credited not duplicated) + r-258 (12088 effective NO, redo 12254, L-478). Fresh HQ 976 msgs tail n-668/r-258, head 6e0ac9d9, LESSONS full blob 659018B == byteSize (L-429), read once (L-460). Body L-402..L-416 Applied-by already in file incl L-409/L-410/L-411/L-414/L-416, not duplicated (L-424); L-405/L-406 headings still absent (substring census below), waiting-context, definitions owed.
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-476 | applied: census on one LESSONS copy, substring counts not regex, 0.010377s: {'l-405': 20, 'l-406': 18, 'l-476': 3, 'l-477': 1, 'l-478': 0, 'applied-by — learning': 53} | 05:29 |
+| L-477 | applied: unclaimed handoff rows 12254/12239 found absent at head, 12254 minted+claimed this run instead of re-deadlined; 12239 named owed | 05:29 |
+| L-478 | taught+applied: heading above from r-258; no P dispatch, 12254 proof checklist gates flip on probe/still | 05:29 |
+| L-470 | applied: 12088 json credit 0 (no _landed at fetch), redo 12254 carries validator+still proof, inbox alone flips nothing | 05:29 |
+| L-405/L-406 | waiting-context: definitions still absent, named not invented | 05:29 |
