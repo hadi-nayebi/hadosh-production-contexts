@@ -7532,3 +7532,11 @@ Order quoted (r-295 Ravi 10:20 latest Ravi + r-294 L-555 + r-293 L-554 + t-068 a
 | L-554 short-review-commit-set (r-293) | mechanised s80/r32: 19-key+reason fm block every ctx row in commit set, parent commit no bypass (exit14/19 set-scan); check 0 new short blocks by 11:15; this commit ctx rows 0, short 0 | 10:28 EST |
 | L-555 banner-shift-cite-sweep (r-294) | applied: 0 banners prepended this run, citers swept 0, unswept 0; any prepend sweeps citers by exact delta same commit, count shifted (19 cites +2 taught 10:18) | 10:28 EST |
 | L-556 ref-gate-keyed-on-locked-file | mechanised s80/r32: gate triggers on artifact itself not sibling marker, numeric regex counts never substring; planted bad exit1 named | 10:28 EST |
+
+## Applied-by — Converge, L-553..L-556 (CONVERGE-1035-1213, 2026-12-13 10:38 EST)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-553 expired-handoff-deadline-gate | applied: touched rows 3301/3302/3256/2263 all waiting dl 11:00 EST future at 10:38, expired 0/4; no re-dating | 10:38 EST |
+| L-554 short-review-commit-set | applied: this commit ctx rows = own CONVERGE row only, no review block flipped, short 0; gate scans commit set | 10:38 EST |
+| L-555 banner-shift-cite-sweep | applied: 0 banners prepended, beat rows appended at EOF so cited lines unshifted, citers swept 0 unswept 0 | 10:38 EST |
+| L-556 ref-gate-keyed-on-locked-file | applied: counts parsed numeric (HQ union by hash 1121+15=1136, grep counts n-775 per beat), never substring presence | 10:38 EST |

@@ -23,9 +23,10 @@ def emis(col, strength=3.0, alpha=1.0, lit=False):
     m = bpy.data.materials.new('m%d' % len(MATS)); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
     if lit:   # L-522: shaded surface (highlight side + shadow side) + small emission for the film glow
         e = nt.nodes.new('ShaderNodeBsdfPrincipled')
-        e.inputs['Base Color'].default_value = col; e.inputs['Roughness'].default_value = 0.28; e.inputs['Metallic'].default_value = 0.0
+        kd = min(1.0, strength / 1.2)   # v2: dimmed/background arrows stay faint under the lights (base + coat scale with strength)
+        e.inputs['Base Color'].default_value = (col[0] * kd, col[1] * kd, col[2] * kd, 1); e.inputs['Roughness'].default_value = 0.28; e.inputs['Metallic'].default_value = 0.0
         e.inputs['Emission Color'].default_value = col; e.inputs['Emission Strength'].default_value = 0.22 * strength
-        e.inputs['Coat Weight'].default_value = 0.6; e.inputs['Coat Roughness'].default_value = 0.08
+        e.inputs['Coat Weight'].default_value = 0.6 * kd; e.inputs['Coat Roughness'].default_value = 0.08
     else:
         e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = col; e.inputs[1].default_value = strength
     o = nt.nodes.new('ShaderNodeOutputMaterial')
@@ -73,7 +74,9 @@ def setup(shot):
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
     HEADS.clear()
     for c in list(bpy.data.curves): bpy.data.curves.remove(c)
-    sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'
+    sc = bpy.context.scene; sc.render.engine = os.environ.get('U10_ENGINE', 'CYCLES')
+    if sc.render.engine.startswith('BLENDER_EEVEE'): sc.eevee.taa_render_samples = 64; sc.eevee.use_shadow = True
+    else: sc.cycles.device = 'CPU'
     sc.cycles.samples = shot.get('samples', 64); sc.cycles.use_denoising = True
     sc.render.resolution_x, sc.render.resolution_y = 1280, 720
     sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'

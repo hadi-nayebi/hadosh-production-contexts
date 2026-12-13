@@ -1,0 +1,47 @@
+[
+ {
+  "job_id": "REF-U13",
+  "author": "ravi",
+  "files": [
+   "context/reports/REF-U13.md",
+   "context/units/unit-13/REF.md",
+   "jobs/ctx/13128.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 23,
+  "beat_bytes": {
+   "REF-U13.md": [
+    0,
+    2017
+   ],
+   "REF.md": [
+    11383,
+    15404
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "REF-U13 row13128 unit-13 REF.md lines17 ok0 missing17 mismatch0",
+  "enqueued_at": 1797176266.0092816
+ },
+ {
+  "job_id": "SWEEP-1040",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/compose_u07_v3.py",
+   "context/units/unit-10/appendix_v2.json",
+   "context/units/unit-10/consolidation_v2.json",
+   "context/units/unit-10/v2work/scene_u10_v2.py",
+   "context/units/unit-12/v2work/render/p08.proj.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 245,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
