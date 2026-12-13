@@ -1,0 +1,54 @@
+{
+ "version": "v2",
+ "panels": [
+  {
+   "panel": 4,
+   "beat": "B087.3",
+   "img": "p04.jpg",
+   "src": "v2work/render/p04.png",
+   "visual": "new",
+   "balloons": [
+    "But a text calculator can join any two pieces.",
+    "Boat, plus ness."
+   ],
+   "tags": [
+    "boat",
+    "ness",
+    "boatness"
+   ],
+   "tag_place": [
+    [
+     "boat",
+     0.051,
+     34
+    ],
+    [
+     "ness",
+     0.097,
+     72
+    ],
+    [
+     "boatness",
+     0.048,
+     34
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.293,
+     0.03,
+     0.678,
+     0.112
+    ],
+    [
+     0.02,
+     0.266,
+     0.223,
+     0.375
+    ]
+   ],
+   "area": 0.054
+  }
+ ],
+ "dimension_count": null
+}

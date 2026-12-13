@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "SYNC-MERGE-1046",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/13917.md",
+   "jobs/ctx/13970.md",
+   "jobs/ctx/14023.md",
+   "jobs/ctx/15202.md",
+   "jobs/ctx/1975.md",
+   "jobs/ctx/6176.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1046",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/render/p17.proj.json",
+   "context/units/unit-07/PROMPTS.md",
+   "context/units/unit-07/build_pdf_u07.py",
+   "context/units/unit-07/chk_u07_v3.json",
+   "context/units/unit-07/desc_v3.json",
+   "context/units/unit-07/render_v3/log_r01.txt",
+   "context/units/unit-07/render_v3/r01.json",
+   "context/units/unit-07/render_v3/spec_p01.json",
+   "context/units/unit-07/render_v3/spec_p02.json",
+   "context/units/unit-07/render_v3/spec_p03.json",
+   "context/units/unit-07/render_v3/spec_p04.json",
+   "context/units/unit-07/render_v3/spec_p05.json",
+   "context/units/unit-07/render_v3/spec_p06.json",
+   "context/units/unit-07/render_v3/spec_p07.json",
+   "context/units/unit-07/render_v3/spec_p08.json",
+   "context/units/unit-10/panels_u10_v2.py",
+   "context/units/unit-10/panels_v2.json"
+  ],
+  "lines_added": 869,
+  "lines_removed": 46,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    12844,
+    14878
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 17 drifted text files"
+ }
+]

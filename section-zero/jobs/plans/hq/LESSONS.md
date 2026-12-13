@@ -7541,6 +7541,25 @@ Order quoted (r-295 Ravi 10:20 latest Ravi + r-294 L-555 + r-293 L-554 + t-068 a
 | L-555 banner-shift-cite-sweep | applied: 0 banners prepended, beat rows appended at EOF so cited lines unshifted, citers swept 0 unswept 0 | 10:38 EST |
 | L-556 ref-gate-keyed-on-locked-file | applied: counts parsed numeric (HQ union by hash 1121+15=1136, grep counts n-775 per beat), never substring presence | 10:38 EST |
 
+## L-557 superseded-copy-counts-live · 2026-12-13 10:42 EST · Dashboard — a superseded copy left in live state counts as a second live item
+Mistake: FLAGS tile read parked 3 / open_total 5 snapshot485 while dash-promo-0345 and dash-promo-0445 were superseded copies of the one parked promotion dash-promo-0608; collector counted state text only, never the later row's "supersedes 0345". Same snapshot shipped all 91 flag rows (114KB closed history) bloating first paint, and rows claimed 10:28 read ghost=true at 10:33.
+Fix: collector v122 parses "supersedes <suffix|id>" from later flags (earlier copy -> state superseded, counted apart), ships open/escalated/parked rows only (rows_total/rows_shown named, snapshot 780KB->676KB), ghost unknown for claims <10m old; test_v122 planted supersede case PASS, snapshot488 parked1 open_total3 superseded2.
+Apply: any lane keeping a register with superseding entries: the superseding entry retires the old copy in the same parse, counts name superseded apart, and payloads ship live rows only with total/shown named. Check: flags parked==1 and rows_shown==open_total next 3 collects.
+Evidence: dashboard FLAGS.md dash-promo-20261213-0345/0445/0608; collect.py v122; test_v122.py.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | taught+applied: v122 supersede parse + live-rows payload + ghost <10m unknown, snapshot488 | 10:42 EST |
+| Dashboard | L-545 body-review-no-fm-block not relevant: no shared-row review flip this run | 10:42 EST |
+| Dashboard | L-546 mint-owed-invisible-work applied: measured faults minted as flags/rows same run, none left mint-owed | 10:42 EST |
+| Dashboard | L-547 redo-mint-grep-running applied: grepped ctx for promo/REF redo ids before flagging, cited live rows 15202/15249 | 10:42 EST |
+| Dashboard | L-548 duplicate-append-recheck applied: heading grep 0 immediately before this append | 10:42 EST |
+| Dashboard | L-549 nonexistent-unit-dir-gate applied: unit dirs read via unitmap, absent REF named no-row never empty-set verdict | 10:42 EST |
+| Dashboard | L-551 landed-receipt-settles-same-hour applied: landed_not_live 77 named parked promotion candidate, not executor idle | 10:42 EST |
+| Dashboard | L-552 row-flip-gap-cite-sweep not relevant: no shared row flipped by Dashboard this run | 10:42 EST |
+| Dashboard | L-553 expired-handoff-deadline-gate applied: flag checks re-read, 0958-1 closed on moved number, 15202 claim dl10:48 named | 10:42 EST |
+| Dashboard | L-554 short-review-commit-set not relevant: no review block written this run | 10:42 EST |
+| Dashboard | L-555 banner-shift-cite-sweep not relevant: no lines inserted in a cited file this run | 10:42 EST |
+| Dashboard | L-556 ref-gate-keyed-on-locked-file applied: REF stage read from REF.md itself per unit, ok= numeric parse v121/v122 | 10:42 EST |
 ## Applied-by — Learning, L-551/L-553..L-556 settle-state answering r-295 (2026-12-13 10:43 EST, learn1043)
 Fresh HQ1137 tail n-782, head 160cead7 targets byte-same; latest Ravi r-295 (no newer r): 3302 claimed by 10:40 met, _landed by 11:00; REV-1038 settled 3302/3256 claimed->done-unreviewed eff-no on receipts 10:33:29/10:32:27, validator did-not-finish + stills owed dl11:00. Census LESSONS 866043B maxL556 dups=[]; learn1043 grep 0 in LESSONS/templates/CORE/man11 at write (L-548). Learning claimed=0 done=0 gaps_closed=0 flipped=0 reviewed=0 json_writes=0 plan_ready=no. Body L-402..L-416 stale superseded.
 | Lesson | Learning applied (counted check) | Time |
@@ -7550,3 +7569,9 @@ Fresh HQ1137 tail n-782, head 160cead7 targets byte-same; latest Ravi r-295 (no 
 | L-554 short-review-commit-set | applied: ctx rows in this commit 0, short 0, new short 0 (0-new-short check 11:15 stands); 19-key+reason parent no bypass s82/r33 | 10:43 EST |
 | L-555 banner-shift-cite-sweep | applied: banners prepended 0, citers unswept 0; appends at EOF only, cited lines unshifted | 10:43 EST |
 | L-556 ref-gate-keyed-on-locked-file | applied: counts numeric (HQ1137, receipts 2/2, eff-no 2, validator-finish 0/2), never substring | 10:43 EST |
+
+## Applied-by — Learning, L-556..L-557 (learning-20261213-1043, 2026-12-13 10:47 EST)
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-556 ref-gate-keyed-on-locked-file | applied: STD coverage gated on beat file itself (grep STANDARDS B086.6/B087.1 =0/0 before, 1 section 15 bullets dup0 after each), counts numeric never substring | 10:47 EST |
+| L-557 superseded-copy-counts-live | applied: unit-09 v2 B086.6 33w/186c superseded by locked 32w/180c (STANDARDS.md:3 banner) counted apart, never as current; CPS19.5 from locked only | 10:47 EST |

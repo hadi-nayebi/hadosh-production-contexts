@@ -72,3 +72,20 @@ All v2 redraws (P1–P8, P16–P20) are real 3D Cycles renders from seeded data 
 composited with our own film props/labels (compose_u07_v2.py). No prompts were sent to any image generator in v2. The A0 stone-cottage prop
 from v1 is reused as-is (generated, not a film asset — flagged).
 P9–P15 also redrawn as Blender 3D renders (spec_b064_u07_v2.py), no generator calls.
+
+## v3 (2026-12-13 ~10:20–10:55 EST, written BEFORE the v3 renders) — no image-generator calls
+Why: fresh_check_v2d.md risks 1–2: P1–P6 one head ~50% hidden under a bright shaft; arrows emission-only (L-522) read flat; homes bundle
+opened mostly to one side like a wide fan (Hadi 03:47: no 2D fans, real 3D).
+- Homes local space P1–P8: spec_u07_v3.py (same data, cottage = cabin 48 m² / 75 yr, same equation family):
+  d_i = cos θ_i F + sin θ_i (cos φ_i U + sin φ_i V) — V no longer squashed (v2 0.75) so the space opens a full circle round F;
+  θ_i = 30° + 80°·rank(floor area)/12 (v2 22°+46°): big homes lean past side-on, the space opens round the origin, not one way;
+  φ_i = 360°·rank(age)/13 + offset_i (h=0, |offset| ≤ 24°) · φ_i = material sector + 30°·(age rank in material − centre) + offset_i (h=1, ≤ 14°).
+  Offsets, lengths (1.35–2.0) and camera orbits fitted by opt_u07_v3.py (seeded rng 7307/11/12) on the exact projected Blender geometry
+  (geom_u07_v3.py): every head ≥ 25 px (P1–P6) / ≥ 15.8 px (P7–P8) clear of every foreign shaft edge and head, all heads in frame, no
+  arrow within 40° of the view ray, max angular gap of tips round the origin 82° (all-round; v2 was one-sided). Saved in chk_u07_v3.json.
+  Bundle still arrives along F from the shared far origin and bends near the local origin (cubic Bezier, tangent-continuous).
+- Material: blender_u07_v3.py = v2 geometry code + Principled BSDF in the arrow colour (roughness 0.32, coat 0.35) + weak same-colour
+  emission (0.15× v2) for the film glow; warm key area light upper-left-front, cool rim behind, faint fill (camera-relative); smooth tubes
+  (bevel res 6) and 32-segment smooth cones. Origin halo stays emissive. Fog-glow bloom unchanged.
+- P9–P20: same v2 geometry (render_v2/rNN.json), re-rendered lit (render_u07_v3.sh). Composite: compose_u07_v3.py (= v2 compositor,
+  reads render_v3). Every render through tools/render_slot.sh, one panel per call, timeout 1800 s, one retry, never dropped.

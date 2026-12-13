@@ -9,7 +9,8 @@ import lettering as Lt
 Lt.SWITCH_MAX = 0   # v2: no Kalam-Regular hand switches — they read as an italic/odd glyph on 'th'/'n' (independent check v1); LETTERING_STANDARD: no italics, switching optional (<=10%)
 from PIL import Image, ImageDraw, ImageFont
 fr, out, ver = sys.argv[1:4]
-D = json.load(open(os.path.join(H, 'desc_v2.json'))); C = json.load(open(os.path.join(H, 'consolidation_v2.json'))); P = D['panels']
+DV = os.environ.get('U07_DV', 'v2')   # v3: version of desc/consolidation files
+D = json.load(open(os.path.join(H, f'desc_{DV}.json'))); C = json.load(open(os.path.join(H, f'consolidation_{DV}.json'))); P = D['panels']
 W, HH = 3508, 2480; MM = W / 297
 F = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; FB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 fnt = lambda s, b=False: ImageFont.truetype(FB if b else F, s)

@@ -59,9 +59,16 @@ def mask(img):
     d = np.asarray(Image.fromarray(m0).filter(ImageFilter.BoxBlur(4)), float) / 255
     return d > 0.08
 def fits(m, x, y, w, h, pad=14):
+    # m may be an integral image (float64, shape H+1 x W+1) for O(1) emptiness tests
+    if m.dtype == np.float64:
+        H_, W_ = m.shape[0] - 1, m.shape[1] - 1
+        x0, y0, x1, y1 = int(x - pad), int(y - pad), int(x + w + pad), int(y + h + pad)
+        if x0 < 0 or y0 < 0 or x1 > W_ or y1 > H_: return False
+        return m[y1, x1] - m[y0, x1] - m[y1, x0] + m[y0, x0] == 0
     H_, W_ = m.shape; x0, y0, x1, y1 = int(x - pad), int(y - pad), int(x + w + pad), int(y + h + pad)
     if x0 < 0 or y0 < 0 or x1 > W_ or y1 > H_: return False
     return not m[y0:y1, x0:x1].any()
+def integral(m): return np.pad(m.astype(np.float64), ((1, 0), (1, 0))).cumsum(0).cumsum(1)
 def split(t):
     import re
     s = re.split(r'(?<=[.?!:])\s+', t)
@@ -70,32 +77,37 @@ def split(t):
     best = min(range(1, len(s)), key=lambda k: abs(len(' '.join(s[:k])) - len(' '.join(s[k:]))))
     return [' '.join(s[:best]), ' '.join(s[best:])]
 def place(img, balloons, keep, obst=()):
-    m = mask(img).copy()
+    m0 = mask(img).copy()
     for o in obst:
-        o = [int(v) for v in o]; m[max(0, o[1] - 12):o[3] + 12, max(0, o[0] - 12):o[2] + 12] = True
+        o = [int(v) for v in o]; m0[max(0, o[1] - 12):o[3] + 12, max(0, o[0] - 12):o[2] + 12] = True
     for k in keep:
-        k = [int(v) for v in k]; m[max(0, k[1] - 10):k[3] + 10, max(0, k[0] - 10):k[2] + 10] = True
-    iw, ih = img.size; out = []
-    for bi, t in enumerate(balloons):
-        done = False
-        for pad, B in [(14, b) for b in (Lt.B_MAIN, 48, 46, 44, 42, 40, 38)] + [(10, b) for b in (44, 40, 38, 36, 34)]:
+        k = [int(v) for v in k]; m0[max(0, k[1] - 10):k[3] + 10, max(0, k[0] - 10):k[2] + 10] = True
+    iw, ih = img.size
+    def cands(t, m):
+        out, seen = [], set()
+        for pad, B in [(14, b) for b in (Lt.B_MAIN, 48, 46, 44, 42, 40, 38)] + [(10, b) for b in (44, 40, 38, 36, 34)] + [(8, b) for b in (38, 36, 34, 32)]:
             for mw in (0.40, 0.48, 0.34, 0.56, 0.30, 0.64, 0.26):
                 L = Lt.layout(t, mw * iw, B); w, h = int(L['w']), int(L['h'])
-                ys = list(range(int(0.03 * ih), ih - h - 10, 16))
-                if bi: ys = [yy for yy in ys if yy >= out[-1][1]] + [yy for yy in ys if yy < out[-1][1]]
-                xs = list(range(int(0.02 * iw), iw - w - 10, 16))
-                if bi: xs = [xx for xx in xs if xx >= out[-1][0]] + [xx for xx in xs if xx < out[-1][0]]
-                for yy in ys:
-                    for xx in xs:
-                        if bi:   # reading order: below the first balloon, or right of it on the same row
-                            px0, py0, pw0, ph0 = out[-1][:4]
-                            if not (yy >= py0 + ph0 + 4 or (xx >= px0 + pw0 + 4 and abs(yy - py0) < ph0)): continue
+                for yy in range(int(0.03 * ih), ih - h - 10, 16):
+                    for xx in range(int(0.02 * iw), iw - w - 10, 16):
+                        key = (xx // 96, yy // 96, pad)
+                        if key in seen: continue
                         if fits(m, xx, yy, w, h, pad):
-                            out.append((xx, yy, w, h, L)); m[max(0, yy - 20):yy + h + 20, max(0, xx - 20):xx + w + 20] = True; done = True; break
-                    if done: break
-                if done: break
-            if done: break
-        if not done: raise SystemExit(f'no clear balloon spot: {t}')
+                            seen.add(key); out.append((xx, yy, w, h, L))
+                            if len(out) >= 80: return out
+        return out
+    def dfs(bi, m, chosen):
+        if bi == len(balloons): return chosen
+        for c in cands(balloons[bi], integral(m)):
+            if bi:  # reading order: below the first balloon, or right of it on the same row
+                px0, py0, pw0, ph0 = chosen[-1][:4]
+                if not (c[1] >= py0 + ph0 + 4 or (c[0] >= px0 + pw0 + 4 and abs(c[1] - py0) < ph0)): continue
+            m2 = m.copy(); m2[max(0, c[1] - 20):c[1] + c[3] + 20, max(0, c[0] - 20):c[0] + c[2] + 20] = True
+            r = dfs(bi + 1, m2, chosen + [c])
+            if r: return r
+        return None
+    out = dfs(0, m0, [])
+    if not out: raise SystemExit(f'no clear balloon spot: {balloons}')
     area = sum(o[2] * o[3] for o in out) / (iw * ih); assert area <= 0.20, area
     for xx, yy, w, h, L in out: Lt.draw(img, L, xx, yy)
     return [[round(xx / iw, 3), round(yy / ih, 3), round((xx + w) / iw, 3), round((yy + h) / ih, 3)] for xx, yy, w, h, L in out], area
