@@ -2007,6 +2007,11 @@
    "src": "assets/skeleton/captions/B055.png",
    "sha256": "718bab1d5c1658957105bcd5136eb3a9276ef727582c0df6218119219d47270a",
    "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "computer-origin-halo": {
+   "src": "assets/computer/b052/origin-halo.png",
+   "sha256": "2f82b51cc651d682634a7d273f64fa7578eae3ab59970d03031955e27a342da7",
+   "note": "NOEMA-ROUTE-0030-1 (Ravi 2026-12-13 00:40 EST): restored. Defined here by row 3188 (387x387 RGBA origin halo), dropped by row 3206 because the stage-inbox validator mirror (work/alt-wt, frozen 2026-12-11 21:15) had no assets/ and reported the PNG missing; the PNG is on muse/sz-next. Used by b056/b060/b061/b062/b064 halo nodes (6 validator errors) and Noema's LAYER-B063-B065-1."
   }
  },
  "audio_runs": {
