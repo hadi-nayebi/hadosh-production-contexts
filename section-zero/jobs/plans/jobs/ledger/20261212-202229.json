@@ -1,0 +1,124 @@
+[
+ {
+  "job_id": "LEARN-UNBLOCK-5893",
+  "author": "ravi",
+  "files": [
+   "context/reports/9301.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/9301.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 63,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "9301.md": [
+    0,
+    3466
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "5893 withdrawn redo 6150 done gap in band, review yes",
+  "enqueued_at": 1797124872.2553923
+ },
+ {
+  "job_id": "LEARN-UNBLOCK-6219",
+  "author": "ravi",
+  "files": [
+   "context/reports/9271.md",
+   "jobs/ctx/9271.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "9271.md": [
+    0,
+    2253
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "6219 withdrawn covered by 7027, review yes",
+  "enqueued_at": 1797124873.567061
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-17",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7200.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797124893.7802892
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-18",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7201.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797124895.2728312
+ },
+ {
+  "job_id": "SYNC-MERGE-2022",
+  "author": "ravi",
+  "files": [
+   "context/B063.md",
+   "jobs/ctx/9149.md",
+   "jobs/ctx/9159.md",
+   "jobs/ctx/9183.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B063.md": [
+    95469,
+    95605
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2022",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/clock_anchor_check_2014.md",
+   "context/units/unit-03/TRANSCRIPT_v3.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 136,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "clock_anchor_check_2014.md": [
+    0,
+    7016
+   ],
+   "TRANSCRIPT_v3.md": [
+    0,
+    3256
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

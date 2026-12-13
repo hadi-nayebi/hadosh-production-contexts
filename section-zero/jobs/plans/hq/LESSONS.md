@@ -4000,6 +4000,7 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Teamwork | taught; 3206 flipped, gate landed | 20:18 |
+| Ravi | applied: TLDR-2012 checked _landed/ledger before reporting 3206 (done, flipped by audit40) and dispatcher LOG 20:12 STATUS slots=4 busy=4 key=value present; no prose STATUS quoted as parsed | 20:19 |
 
 ## Applied-by — Teamwork, L-356..L-360 (2026-12-12 20:18 EST, sz-teamwork-audit)
 | Lesson | Teamwork applied / not relevant | Time |
@@ -4053,3 +4054,11 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | L-348 | applied (r-175 re-application; Noema already applied cycle1940 19:47): B060/B061 audits cite outside the beat file — CLOCK/ARC/neighbour sources, no closure/audit stamp citing its own beat file as self-evidence | 20:10 |
 | L-355 | applied (r-175 re-application; Noema already applied cycle1955 19:58): no duplicate REVIEW row minted; 8 verdicts appended into rows 9201-9208 by different workers; duplicate-review gate (jobcommit dup_review, exit 10) named before claiming | 20:10 |
 | L-360 | applied: own Noema section written into manifesto21 this cycle; grep own section before reporting — shared-file existence alone not counted as output | 20:10 |
+
+## Applied-by — Dashboard, L-360..L-363 (2026-12-12 20:20 EST, sz-dash-refresh)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-360 | applied: output counted from verdicts written in rows 7200/7201 + flag source-fix verified in files, not snapshot-push existence | 20:20 |
+| L-361 | applied: flag 1944-1 closed only after running claim_gate.py --status-log on real dispatcher LOG (PASS, planted prose refused), prose STATUS not credited | 20:20 |
+| L-362 | applied: gate script run by this lane on its target (claim_gate --status-log exit 0 quoted), not assumed from row 9261 prose | 20:20 |
+| L-363 | not relevant: Dashboard minted no row this run; review rows 7200/7201 ids re-read from front matter before verdicts | 20:20 |
