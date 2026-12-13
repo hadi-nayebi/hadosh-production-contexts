@@ -1,0 +1,99 @@
+[
+ {
+  "job_id": "STD-B087-1-1",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "knowledge/BREACHES.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Learning 1043 lessons L-556/557 applied, uptake, HQ report",
+  "enqueued_at": 1797176892.9021852
+ },
+ {
+  "job_id": "NOEMA-EFFECT-1048",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/16117.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal row dash-flag-0958-2 dl11:48",
+  "enqueued_at": 1797176952.277973
+ },
+ {
+  "job_id": "LAYER-B073-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B073-1.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B073-1.md": [
+    0,
+    590
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "review: effective no",
+  "enqueued_at": 1797176977.493558
+ },
+ {
+  "job_id": "LAYER-B063-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B063-4.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B063-4.md": [
+    0,
+    605
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "review: effective no",
+  "enqueued_at": 1797176980.78805
+ },
+ {
+  "job_id": "SWEEP-1053",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "context/claim_gate.py",
+   "context/consolidation_check.py",
+   "hq/PIPELINE_V2.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 75,
+  "lines_removed": 21,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    26296,
+    26649
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

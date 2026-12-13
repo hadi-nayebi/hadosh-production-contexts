@@ -183,6 +183,17 @@ elif _ref.exists():
     if not all(re.search(rf"\b{k}(_rows|_cells)?[= ]\d", _l1) for k in ("ok", "missing", "mismatch")):
         _beat_defects.append(f"REF: {unit.name} REF.md line1 lacks numeric ok/missing/mismatch counts "
                              f"(header not machine-readable): {_l1[:80]!r}")
+    # CTXREV-1043: REF citing a superseded storyboard/desc version read clean
+    # (unit-07 REF sat on v1 OFF verdicts after v2 landed 20/20; unit-06 same
+    # class, filled 10:24). Newest landed version in the unit dir wins.
+    for _pat, _glob in ((r"storyboard-v(\d+)", "unit-*-storyboard-v*.pdf"),
+                        (r"desc_v(\d+)", "desc_v*.json")):
+        _cited = [int(x) for x in re.findall(_pat, _l1)]
+        _landed = [int(re.search(r"v(\d+)", f.name).group(1)) for f in unit.glob(_glob)
+                   if re.search(r"v(\d+)", f.name)]
+        if _cited and _landed and max(_cited) < max(_landed):
+            _beat_defects.append(f"REF: {unit.name} REF.md cites {_glob.split("*")[0].rstrip("v")}v{max(_cited)} "
+                                 f"but v{max(_landed)} landed (REF superseded, re-fill owed)")
 _cfiles = list(unit.glob("consolidation*.json"))
 if not _cfiles:  # CTXREV-2143: unit-04/05 crashed FileNotFoundError; refuse cleanly, no score exists
     for _d in _beat_defects:

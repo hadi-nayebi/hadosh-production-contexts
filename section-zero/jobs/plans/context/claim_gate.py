@@ -495,6 +495,27 @@ def gate_expired_handoff(plans=None, scope_rows=None, now_str=None, grace_min=15
     return errs
 
 
+def gate_history_fresh(plans=None, now_str=None, max_age_min=30):
+    """Audit69 repeat (dash 0844-4 closed 09:49, 1042-1 stale again 40.1m):
+    meter COMPLETENESS.json ran 10:13 overall55.2, history last 10:00/49.5.
+    Refuse when history last point lags meter generated/overall or age>30m;
+    append meter point same run (row15842), never report stale trajectory."""
+    import datetime as _dt, json as _j
+    plans=plans or os.path.expanduser("~/workspace/section-zero/polish/plans")
+    now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _dt.datetime.now()
+    try:
+        meter=_j.load(open(os.path.join(plans,"context/COMPLETENESS.json")))
+        hist=[_j.loads(l) for l in open(os.path.join(plans,"context/completeness_history.jsonl")) if l.strip()]
+    except Exception as e: return [f"history-fresh REFUSED: unreadable meter/history {e} (audit69)"]
+    if not hist: return ["history-fresh REFUSED: history empty (audit69)"]
+    last=hist[-1]; lt=_dt.datetime.strptime(last["t"],"%Y-%m-%d %H:%M")
+    gen=_dt.datetime.strptime(meter["generated"][:16],"%Y-%m-%d %H:%M")
+    errs=[]
+    if lt<gen: errs.append(f"history-fresh REFUSED: history {last['t']} overall{last.get('overall')} lags meter {meter['generated']} overall{meter.get('overall')} (append meter point; audit69)")
+    if (now-lt).total_seconds()/60>max_age_min: errs.append(f"history-fresh REFUSED: history age {(now-lt).total_seconds()/60:.0f}m >{max_age_min} (audit69)")
+    return errs
+
+
 if __name__=="__main__":
     # n-469 regression: gh7/5 + remint 6974-6978 over existing must FAIL
     e=gate(5,8,0,7,[6974,6975,6976,6977,6978],6978,set(range(6974,6979)),["6974 BUILD-SHARE-1322"],"prev body","this body")
@@ -509,6 +530,8 @@ if __name__=="__main__":
     print("id f-string:", "FAIL as required" if not id_ok('f"GAPCLOSE-B051-1400"') else "PASS BUG",
           "| id clean:", "PASS" if id_ok("GAPCLOSE-B051-1400") else "FAIL")
     import os
+    if len(sys.argv)>1 and sys.argv[1]=="--history-fresh":
+        ee=gate_history_fresh(); print("history-fresh gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--expired-handoff":
         _scope={int(x) for tok in sys.argv[2:] for x in tok.split(",") if x.strip()} or None
         ee=gate_expired_handoff(scope_rows=_scope); print("expired-handoff gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
@@ -662,4 +685,12 @@ if __name__=="__main__":
         open(_td4+"/jobs/ctx/6177.md","w").write('---\nid: Y\nstatus: claimed\nwaiting_for: "row 6177 owner noema dl 11:00: bake"\nclaim_path: "owner flips by 2026-12-13 10:00 EST"\n---\n')
         e34=gate_expired_handoff(_td4,now_str="2026-12-13 10:13"); e35=gate_expired_handoff(_td4,scope_rows={6177},now_str="2026-12-13 10:13")
     print("expired-handoff planted:", "FAIL as required" if len(e34)==1 and "6176" in e34[0] else f"FAIL {e34}", "| future-waiting good:", "PASS" if not e35 else f"FAIL {e35}")
-    sys.exit(0 if len(e34)==1 and not e35 and len(e32)==1 and not e33 and e30 and not e31 and e28 and not e29 and e26 and not e27 and e21 and e22 and e23 and _partial and e24 and not e25 and e19 and not e20 and e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)
+    with _tf.TemporaryDirectory() as _td5:
+        os.makedirs(_td5+"/context")
+        open(_td5+"/context/COMPLETENESS.json","w").write('{"generated":"2026-12-13 10:13 EST","overall":55.2}')
+        open(_td5+"/context/completeness_history.jsonl","w").write('{"t":"2026-12-13 10:00","overall":49.5}\n')
+        e36=gate_history_fresh(_td5,now_str="2026-12-13 10:42")
+        open(_td5+"/context/completeness_history.jsonl","a").write('{"t":"2026-12-13 10:13","overall":55.2}\n')
+        e37=gate_history_fresh(_td5,now_str="2026-12-13 10:42")
+    print("history-fresh planted stale:", "FAIL as required" if e36 else "PASS BUG", e36, "| appended good:", "PASS" if not e37 else f"FAIL {e37}")
+    sys.exit(0 if e36 and not e37 and len(e34)==1 and not e35 and len(e32)==1 and not e33 and e30 and not e31 and e28 and not e29 and e26 and not e27 and e21 and e22 and e23 and _partial and e24 and not e25 and e19 and not e20 and e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)

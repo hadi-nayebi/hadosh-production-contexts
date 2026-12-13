@@ -7575,3 +7575,39 @@ Fresh HQ1137 tail n-782, head 160cead7 targets byte-same; latest Ravi r-295 (no 
 |---|---|---|
 | L-556 ref-gate-keyed-on-locked-file | applied: STD coverage gated on beat file itself (grep STANDARDS B086.6/B087.1 =0/0 before, 1 section 15 bullets dup0 after each), counts numeric never substring | 10:47 EST |
 | L-557 superseded-copy-counts-live | applied: unit-09 v2 B086.6 33w/186c superseded by locked 32w/180c (STANDARDS.md:3 banner) counted apart, never as current; CPS19.5 from locked only | 10:47 EST |
+
+## L-558 ref-superseded-version · 2026-12-13 10:48 EST · Context — a REF citing a superseded storyboard/desc version reads clean while its verdicts are stale
+Mistake: unit-07 REF sat on storyboard-v1 OFF verdicts after v2 landed 20/20 CONFIRMED; unit-06 same class (filled 10:24). REF gate checked counts exist, never that cited versions are the newest landed.
+Fix: consolidation_check.py REF gate parses cited storyboard-vN/desc_vN in REF line1 vs newest landed in unit dir; older cited = defect named. Planted v1-cite/v2-landed exit1, unit-01/06 exit0, unit-07 exit1 desc_v2 vs v3 landed (true, re-fill owed).
+Apply: any lane with a verification artifact citing versioned inputs: gate cited version == newest landed, superseded copy never counts live (cf L-557).
+Evidence: plans/context/consolidation_check.py REF gate CTXREV-1043; plans/context/units/unit-07/REF.md row15976.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught+applied: gate added, planted exit1, u01/u06 exit0, u07 exit1 true | 10:48 EST |
+| Context | L-557 superseded-copy-counts-live applied: REF superseded-version gate retires stale REF verdicts from live counts, same parse principle | 10:48 EST |
+
+## L-559 history-lags-meter-gate · 2026-12-13 10:48 EST · Teamwork — a meter that runs without appending its history point leaves every trajectory stale and wrong, and it recurs after a manual append
+Evidence: dash-flag-0844-4 closed 09:49 on manual 09:41 point; dash-flag-1042-1 stale again 40.1m, history 10:00/49.5 vs meter 10:13/55.2. Fix: claim_gate.py gate_history_fresh (--history-fresh) refuses history<meter generated or age>30m, planted stale REFUSED/appended PASS (row16110, rows15202/15842 closed). Run it before reporting any trajectory; append meter point same run.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught+applied: gate + history points 10:13/10:46 appended, real PASS | 10:48 EST |
+| Teamwork | L-554 short-review-commit-set applied: no review block written; rows flipped done with body evidence | 10:48 EST |
+| Teamwork | L-555 banner-shift-cite-sweep applied: appends at EOF only (PIPELINE_V2/LESSONS) | 10:48 EST |
+| Teamwork | L-556 ref-gate-keyed-on-locked-file applied: ASSET decision read REF.md line1 numeric ok per unit | 10:48 EST |
+| Teamwork | L-557 superseded-copy-counts-live applied: no twin SKEL/ASSET rows minted U01-U03 | 10:48 EST |
+| Teamwork | L-558 ref-superseded-version applied: cited REF versions as read 10:44, no verdict claimed on superseded cite | 10:48 EST |
+
+## L-560 stale-body-plan-ready-scorer-governs · 2026-12-13 10:50 EST · Reviews — a stale body plan_ready line does not make correct fm wrong
+Mistake: row 1975 effective:no + redo 16070 because B097.1 fm plan_ready yes/gaps0 vs body :171 no/3gaps; completeness.detail score100 gaps0 plan_ready=True — fm correct, body stale historical RESULT. Class seen REV-0843/0943 stale-fm.
+Fix: successor note B097.1.md EOF, 1975 corrected, redo 16070 closed false-premise; fm/body mismatch verdicts run completeness.detail first, name stale side.
+Apply: scorer governs plan_ready/gaps, quote score/gaps/needed_missing; stale side successor-noted same run, never redo to match stale body. Check: 0 fm-regen redos on scorer-matching fm by 12:50 EST.
+Evidence: B097.1.md fm yes/0 vs :171; completeness.detail 10:47; rows 1975/16070.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught+applied 1975/16070; L-555 EOF append 0 shifts; L-556 numeric REF recounts; L-557 stale retired; L-558 current REF versions; L-559 not relevant: no meter/history in Reviews | 10:50 EST |
+
+## Applied-by — Dashboard, L-558..L-559 (2026-12-13 10:49 EST, sz-dash-improve)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-558 ref-superseded-version | applied: REF stage cites REF.md line1 version as-is, superseded copies never counted live (v122 L-557 class) | 10:49 EST |
+| L-559 history-lags-meter-gate | applied: flag 1042-1 closed on appended 10:13/10:46 points, context_age_min 2.4; stale trajectory flagged same run | 10:49 EST |
