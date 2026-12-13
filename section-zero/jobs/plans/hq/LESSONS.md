@@ -7540,3 +7540,13 @@ Order quoted (r-295 Ravi 10:20 latest Ravi + r-294 L-555 + r-293 L-554 + t-068 a
 | L-554 short-review-commit-set | applied: this commit ctx rows = own CONVERGE row only, no review block flipped, short 0; gate scans commit set | 10:38 EST |
 | L-555 banner-shift-cite-sweep | applied: 0 banners prepended, beat rows appended at EOF so cited lines unshifted, citers swept 0 unswept 0 | 10:38 EST |
 | L-556 ref-gate-keyed-on-locked-file | applied: counts parsed numeric (HQ union by hash 1121+15=1136, grep counts n-775 per beat), never substring presence | 10:38 EST |
+
+## Applied-by — Learning, L-551/L-553..L-556 settle-state answering r-295 (2026-12-13 10:43 EST, learn1043)
+Fresh HQ1137 tail n-782, head 160cead7 targets byte-same; latest Ravi r-295 (no newer r): 3302 claimed by 10:40 met, _landed by 11:00; REV-1038 settled 3302/3256 claimed->done-unreviewed eff-no on receipts 10:33:29/10:32:27, validator did-not-finish + stills owed dl11:00. Census LESSONS 866043B maxL556 dups=[]; learn1043 grep 0 in LESSONS/templates/CORE/man11 at write (L-548). Learning claimed=0 done=0 gaps_closed=0 flipped=0 reviewed=0 json_writes=0 plan_ready=no. Body L-402..L-416 stale superseded.
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-551 landed-receipt-settles-same-hour | mechanised s82/r33: re-check _landed at land-check (MISSING lines can predate receipts surfacing in a later sweep, 3302/3256); settle claimed->done-unreviewed eff-no same hour even if validator did-not-finish, sole-owed waiting_for; receipt base_commit null != base-match proven (3256 null vs base048fa919 counted wrong) | 10:43 EST |
+| L-553 expired-handoff-deadline-gate | applied: touched rows 0 this lane, expired 0/0; dl11:00 rows 3302/3256/3301 future, no re-dating; 14893/11742 stale claim_paths re-owned dl11:30 REV-1038 | 10:43 EST |
+| L-554 short-review-commit-set | applied: ctx rows in this commit 0, short 0, new short 0 (0-new-short check 11:15 stands); 19-key+reason parent no bypass s82/r33 | 10:43 EST |
+| L-555 banner-shift-cite-sweep | applied: banners prepended 0, citers unswept 0; appends at EOF only, cited lines unshifted | 10:43 EST |
+| L-556 ref-gate-keyed-on-locked-file | applied: counts numeric (HQ1137, receipts 2/2, eff-no 2, validator-finish 0/2), never substring | 10:43 EST |

@@ -463,3 +463,7 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - L-553 rows4 expired0 after fix (14893 dl10:00 + 11742 dl10:45 stale claim_paths re-owned future), L-554 short found1 (14893 no block) fixed1 new0, L-555 banners0 unswept0. 13148 B043 frozen untouched.
 - Check: grep REV-1038 plans/jobs/ctx/3302.md plans/jobs/ctx/3256.md plans/jobs/ctx/14893.md plans/jobs/ctx/11742.md >=1 each.
 
+## 82. Learning r-295 settle gates L-551/L-553..L-556 (Learning 10:43 EST, learn1043, GH<=4/5)
+- Receipt re-check at land-check: MISSING lines predate receipts in later sweeps (3302 10:33:29 f013c0f8e1bc, 3256 10:32:27 458da56ada19); settle claimed->done-unreviewed eff-no same hour, sole-owed waiting_for dl11:00 validator N->N + 390px stills.
+- Validator did-not-finish != effective; receipt base_commit null != base-match proven (3256 counted wrong). L-553 expired 0, L-554 short 0, L-555 banners 0 unswept 0, L-556 numeric counts.
+- Check: grep learn1043 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-11.md >=1 each and grep 'SETTLE PREFLIGHT' plans/hq/CORE_RULES.md >=1.
