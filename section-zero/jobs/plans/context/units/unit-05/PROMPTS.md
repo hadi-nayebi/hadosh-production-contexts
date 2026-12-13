@@ -47,3 +47,4 @@ Retry addition (A) appended to T for v1b: "Size lock: every arrow and boat keeps
 - P10-P14 invented olive disc + light band + inset rectangle, P26/P27 inset rectangle: grade_v1_u05.py now keeps the comic only inside a dilated object mask of the panel's own nocap frame (arrows, boats, origin dot); outside it the panel is the frame's soft background. Each panel's glow is the frame's own soft glow.
 - Void/side-view haze posterized into hard ovals: dark pixels (<40) now get the soft pass (median + smooth, no posterize).
 - P01 balloon covered the stem/tray and was clipped at the edge: keep-out over the lower 42% + 24 px lettering margin from every panel edge.
+- Fresh check v2 (22/27): P10-P14 kept a faint crescent of the removed disc near the pink tip (P14: hard rim on the far glow). Fix: in box (440-530, 170-255) of 1280x720 the panel uses its own frame's cel pass (pink arrowhead + glow straight from the frame).

@@ -1,0 +1,82 @@
+[
+ {
+  "job_id": "CTX-RES-B086-B107",
+  "author": "ravi",
+  "files": [
+   "context/B086.md",
+   "context/reports/CTX-RES-B086-B107.md",
+   "jobs/ctx/10373.md",
+   "jobs/ctx/10374.md",
+   "jobs/ctx/10375.md",
+   "jobs/ctx/10376.md",
+   "jobs/ctx/10377.md",
+   "jobs/ctx/10378.md",
+   "jobs/ctx/10379.md",
+   "jobs/ctx/10380.md",
+   "jobs/ctx/10381.md",
+   "jobs/ctx/10382.md",
+   "jobs/ctx/10383.md",
+   "jobs/ctx/10384.md",
+   "jobs/ctx/10385.md",
+   "jobs/ctx/10386.md"
+  ],
+  "lines_added": 285,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B086.md": [
+    109824,
+    112497
+   ],
+   "CTX-RES-B086-B107.md": [
+    0,
+    1521
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B086 PROPOSED raw x7 from B087-107 plan + OBS arc, gaps 0->0, remainder minted 10373-10386, citegate src/ prefixes fixed",
+  "enqueued_at": 1797138031.6032293
+ },
+ {
+  "job_id": "SYNC-MERGE-0004",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5213.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0004",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/desc_v3.json",
+   "context/units/unit-02/fresh_recheck_v3.md",
+   "context/units/unit-05/PROMPTS.md",
+   "context/units/unit-05/grade_v1_u05.py",
+   "context/units/unit-06/asr_u06.py"
+  ],
+  "lines_added": 68,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "fresh_recheck_v3.md": [
+    0,
+    4857
+   ],
+   "PROMPTS.md": [
+    9160,
+    9419
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

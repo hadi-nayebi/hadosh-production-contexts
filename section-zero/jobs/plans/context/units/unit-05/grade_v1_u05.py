@@ -44,6 +44,9 @@ def gen(n, src):
     m = Image.fromarray(((e > 22) * 255).astype('uint8')).filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(4))
     m = (np.asarray(m, float) / 255)[..., None]
     o = o * m + soft(fr) * (1 - m)
+    if src == 'p14-v1b':  # fresh check v2: disc remnant of the shared fan comic near the pink tip / P14 far-glow rim -> own frame there
+        x0, y0, x1, y1 = 440, 170, 530, 255
+        o[y0:y1, x0:x1] = np.asarray(styled(fr), float)[y0:y1, x0:x1]
     Image.fromarray(o.astype('uint8')).save(os.path.join(OUT, f'p{n:02d}.jpg'), quality=93)
     return f'p{n:02d} GEN src={os.path.basename(f)[:44]} align s={s:.2f} dx={dx} dy={dy} scale={sc}'
 PLAN = {1: 'hinge', **{n: 'code' for n in (2, 3, 4, 5, 6, 7, 8, 9, 15, 21, 22, 23, 24, 25)},
