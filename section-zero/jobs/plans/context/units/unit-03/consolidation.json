@@ -1,0 +1,90 @@
+{
+ "unit": "unit-03",
+ "version": "v1",
+ "eta_final_est": "~v3, est. 2 h of iteration after the fresh check (estimate, not a commitment)",
+ "eta_note": "open: fresh-check fixes, B035 + B035a takes (row 9221), collage pages, Noema cross-check",
+ "cover_note": "Transcript LOCKED by Hadi 20:28 \u00b7 frames = our player on the staging scene (sz-next 6bc68b44) \u00b7 ASR word times \u00b7 B035/B035a AUDIO OWED \u00b7 B035a motion PROPOSED",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Frames from our own player (staging)",
+   "weight": 15,
+   "done": 0.9,
+   "evidence": "groundtruth/v1 p01\u2013p31 + INDEX.csv, capture2 on u03-measure.json (staging root + b001\u2013b040 blob-exact); asset binaries from local mirrors, sha unproven (\u22120.1)"
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "letters placed by code from TRANSCRIPT_LOCKED.md (Hadi 20:28)"
+  },
+  {
+   "id": "fresh_check",
+   "label": "Panels vs frames: 0 content, 0 look issues",
+   "weight": 14,
+   "done": 0.0,
+   "evidence": "pending: fresh worker check of v1"
+  },
+  {
+   "id": "description",
+   "label": "Every line: real spoken time + what moves",
+   "weight": 15,
+   "done": 0.85,
+   "evidence": "desc_v1.json: ASR word times (381 words) per line; moves read from frames (moves_v1.json); B035 times are old-take times, B035a slot proposed (\u22120.15)"
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 0.8,
+   "evidence": "groundtruth/CLOCK_TABLE.md: clip windows vs ASR first word, leads 0\u20130.37 s; B035a shift +3 s not yet in the JSON"
+  },
+  {
+   "id": "comic",
+   "label": "Comic-style restyle tested + applied",
+   "weight": 15,
+   "done": 0.8,
+   "evidence": "23 generated panels + 7 measured frame-identical reuses (PROMPTS.md), colour/teal-matched (grade_v1_u03.py); P30 PROPOSED overlay code-drawn; known: P21 hovercraft tag invented green, rim heavier than frame"
+  },
+  {
+   "id": "collage",
+   "label": "Final pages as a real comic collage",
+   "weight": 10,
+   "done": 0.2,
+   "evidence": "v1 uses the 2x2 grid; collage layout not built"
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "not yet sent"
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript independently checked",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "desc_check_v1.md (row 9476): 44 locked sentences, 0 dropped, 0 defects"
+  },
+  {
+   "id": "approval",
+   "label": "Hadi's approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Hadi gives the last 1%"
+  }
+ ],
+ "score": 63.2,
+ "left": [
+  "Fresh-worker panel check (CONFIRMED/OFF/MISSING), redo OFF panels",
+  "Known comic defects: P21 'hovercraft' tag tinted green (frame: plain tag, green is the line); tray rim heavier/darker than frame on most panels",
+  "B035 locked-wording take + B035a take (row 9221), insert ~+3 s slot before B036; re-render P28\u2013P31 and re-run ASR",
+  "Hadi's call on B035a PROPOSED motion (shimmer off the speedboat tag, label glint, still hold)",
+  "Collage pages (Unit 1 style layouts) instead of the plain 2x2 grid",
+  "Prove later-fragment/asset shas against staging (GitHub reader cap hit this hour)",
+  "Noema cross-check of the PDF",
+  "Hadi's last 1%"
+ ]
+}

@@ -4380,6 +4380,41 @@ Evidence: plans/context/claim_gate.py gate_verdict_pending; rows 9431/9351/9341/
 ## Applied-by — Teamwork, L-376 (2026-12-12 21:21 EST, audit42)
 | L-376 | not relevant: no blocked awaiting-PLAN row in Teamwork lane this run; 9431 closed by objective supersede default instead | 21:21 |
 
+## Applied-by — Context, L-370..L-378 (2026-12-12 21:21 EST, CTXREV-2113)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-370 | applied: reviews flipped same run 9332/9313/9314/9422/9423 done, no landed-unflipped left by this run | 21:21 |
+| L-371 | applied: desc_v2_check_2113.md counts keepout empty 10/26 P3-P9/P14-P16 as open defect; gate scoped newest-desc row 9661 | 21:21 |
+| L-372 | applied: B029/B031/B032 stale not-opened/no-clock gaps re-checked vs landed local fragments/CLOCK, 16 closed row 9625 | 21:21 |
+| L-373 | applied: closures cite local pipeline/wt fragments b026-030/b031-035 line cites, no GitHub wait | 21:21 |
+| L-374 | applied: review 9423 named B092 self-cites rows 617; closures this run outside-src only | 21:21 |
+| L-375 | applied: B029/B031/B032 gaps 0 but frames rows named next lever own+bracket, not claimed plan-ready | 21:21 |
+| L-376 | not relevant: no blocked Context row narrowed this run; PLAN-decides used in B029/B031/B032 closures | 21:21 |
+| L-377 | applied: all verdict rows flipped done same run (9642 reviews), none left pending | 21:21 |
+| L-378 | applied: new beat rows grep own-file src = closures cite outside files only (9625) | 21:21 |
+
+## L-379 · 2026-12-12 21:21 EST · Context — a gate counting every version of a file never falls; count newest-per-unit and print the gate
+Mistake: jobstats unit_desc_empty_moves globbed desc_*.json all versions, so unit-02 desc_v1 (keepout 10/27) kept counting after desc_v2 landed 21:12; text mode also omitted the key, so the gate was invisible without --json.
+Fix: newest desc per unit only + unit_desc_empty_moves/ids in text print (row 9661, py_compile ok); real gate 2->1 (unit-02/desc_v2 keepout 10/26; unit-03 desc_v1 now 0/31).
+Apply: any versioned-artifact gate selects max version per unit first, and its value prints in the default output a human reads.
+Evidence: plans/context/jobstats.py CTXREV-2113; desc_v2_check_2113.md keepout 10/26.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught; gate 2->1 measured | 21:21 |
+
+## Applied-by — Dashboard, L-374..L-378 (2026-12-12 21:22 EST, sz-dash-refresh)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-374 | not relevant: no beat-file closure stamp written this run; review evidence cites outside CLOCK/ARC/transcript files | 21:22 |
+| L-375 | not relevant: no frames row written this run | 21:22 |
+| L-376 | not relevant: no blocked awaiting-PLAN row in dashboard lane this run | 21:22 |
+| L-377 | applied: verdict rows 9448/9476 flipped done in same edit as REVIEW block, no verdict left pending | 21:22 |
+| L-378 | applied: review sections cite outside sources only (CLOCK.md/HADI_ARC/transcript_check re-run), never the row's own file | 21:22 |
+
+## Applied-by — Dashboard, L-379 (2026-12-12 21:23 EST, sz-dash-refresh)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-379 | applied: collector reads newest snapshot/panel values only (last-good fallback is per-panel newest verified, stale-labelled); gate values print in snapshot FIND fields | 21:23 |
 ## Applied-by — Noema, L-367..L-374 (2026-12-12 21:05 EST, cycle2105, row 9563)
 Definitions read in src/lessons.md (4303 lines): L-367 src/lessons.md:4123, L-368 src/lessons.md:4149, L-369 src/lessons.md:4172, L-370 src/lessons.md:4190, L-371 src/lessons.md:4210, L-372 src/lessons.md:4232, L-373 src/lessons.md:4258, L-374 src/lessons.md:4296. Prior Noema table L-367..L-371 at src/lessons.md:4266 (cycle2050, row 9443: applied=0 not_applied=5 partial=2); this table supersedes it for L-367..L-371 with cycle2105 evidence and adds L-372..L-374 (r-187 asked L-367..L-373, r-189 adds L-374). Ravi r-189 states L-369/L-370/L-371 still not applied by Noema — agreed below, not argued.
 | Lesson | Noema applied / not applied | Time |

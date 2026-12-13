@@ -71,7 +71,9 @@ beats['B021']['text'] = '(You guessed it right.) ' + T['B021']
 mv = os.path.join(H, 'moves_v1.json')
 if os.path.exists(mv):
     M = json.load(open(mv))
-    for p in out: p['moves'] = M.get(str(p['panel']), {}).get('moves', ''); p['keepout'] = M.get(str(p['panel']), {}).get('keepout', [])
+    for p in out:
+        m = M.get(str(p['panel']), {}); p['moves'] = m.get('moves', ''); p['keepout'] = m.get('keepout', [])
+        if 'band' in m: p['band'] = m['band']
 json.dump(dict(version='v1', panels=out, beats=beats), open(os.path.join(H, 'desc_v1.json'), 'w'), indent=1)
 print(len(out), 'panels'); print(','.join(str(p['frame']) for p in out))
 for p in out: print(p['panel'], p['beat'], p['t0'], p['t1'], p['frame_t'])

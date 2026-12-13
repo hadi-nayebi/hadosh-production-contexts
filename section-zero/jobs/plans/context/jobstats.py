@@ -109,6 +109,14 @@ for _bf in sorted(glob.glob(os.path.join(os.path.dirname(os.path.dirname(D.rstri
     for _i,_l in enumerate(open(_bf,errors='ignore'),1):
         if re.search(r'CLOSED (by )?\S+.*?src[: ]+plans/context/'+_bn+r'\.md',_l): _selfcite.append(os.path.basename(_bf)+':'+str(_i))
 res['selfcite_stamp']=len(_selfcite); res['selfcite_stamp_ids']=_selfcite[:20]
+# REV-2113 RETURN: audit-row self-cites evaded selfcite_stamp (CLOSED-only regex; B099/B102 cycle2050 rows cited own file, citegate exit0). Count new audit passes (>=2050) citing own beat file; legacy 945 pre-2050 rows excluded.
+_sca=[]
+for _bf in sorted(glob.glob(os.path.join(os.path.dirname(os.path.dirname(D.rstrip('/'))),'context','B*.md'))):
+    _bn=os.path.basename(_bf)[:-3]
+    for _i,_l in enumerate(open(_bf,errors='ignore'),1):
+        _m=re.search(r'pass: AUDIT-\S+-(\d{4})\b',_l)
+        if _m and int(_m.group(1))>=2050 and re.search(r'src[: ].*plans/context/'+_bn+r'\.md',_l): _sca.append(os.path.basename(_bf)+':'+str(_i))
+res['selfcite_audit_new']=len(_sca); res['selfcite_audit_new_ids']=_sca[:20]
 # REV-1613 RETURN: stale-evidence in Unit1 consolidation recurred 4 runs (L-286/L-295/L-299/L-304 class):
 # evidence saying a check is "running" when its file already exists, or citing a superseded fresh_check.
 import glob as _glob
@@ -125,7 +133,14 @@ except Exception as _e: _stale=['error:'+str(_e)[:60]]
 res['unit1_stale_evidence']=len(_stale); res['unit1_stale_evidence_ids']=_stale[:20]
 # REV-2043 RETURN: unit desc moves/keepout empty 2nd unit (unit-02 desc_v1 REV-1913, unit-03 desc_v1 31/31) -> count in code, PDF build must read 0.
 _descempty=[]
+# CTXREV-2113: only the NEWEST desc per unit counts; a superseded desc_v1 with empty
+# keepout kept unit_desc_empty_moves >0 forever after desc_v2 landed (unit-02 21:12).
+_desc_by_unit={}
 for _df in sorted(glob.glob(os.path.join(os.path.dirname(os.path.dirname(D.rstrip('/'))),'context','units','unit-*','desc_*.json'))):
+    _m=re.search(r'desc_v(\d+)\.json$',_df)
+    _u=os.path.basename(os.path.dirname(_df)); _v=int(_m.group(1)) if _m else 0
+    if _u not in _desc_by_unit or _v>_desc_by_unit[_u][0]: _desc_by_unit[_u]=(_v,_df)
+for _df in sorted(v[1] for v in _desc_by_unit.values()):
     try:
         _panels=json.load(open(_df)).get('panels',[])
         _e=sum(1 for _pn in _panels if not _pn.get('moves') or not _pn.get('keepout'))
@@ -184,5 +199,5 @@ if not os.environ.get('JOBSTATS_NO_REGEN'):
         print(f'views regen failed: {_e}', file=sys.stderr)
 if '--json' in sys.argv: print(json.dumps(res, indent=1, default=list))
 else:
-    for k in ('total','status','stage','owner','reviewed','effective','wrong','checked','median_min','ghost_running','plan_ready'):
+    for k in ('total','status','stage','owner','reviewed','effective','wrong','checked','median_min','ghost_running','unit_desc_empty_moves','unit_desc_empty_move_ids','plan_ready'):
         print(f'{k}: {res[k]}')
