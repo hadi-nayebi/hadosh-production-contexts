@@ -24,7 +24,7 @@ LAB = {  # key in proj, text, dx, dy (px at 2048), size, brightness
  11: [('bank', 'bank', -20, -60, 46, 1.0)] + C3(0.5)[1:],
  12: sent(12), 13: sent(13, size=36),
  14: [('real', 'fields', 0, -48, 46, 1.0)] + sent(14, size=22, words='The river rose over its bank, and flooded the'.split()),
- 16: sent(16, size=20),
+ 16: [('__row', 'The river rose over its bank, and flooded the town', 0, -34, 30, 1.0)],   # tiny row: one sentence label, words would overlap
  18: sent(18, 'r', 40, [w for w, _ in SH[18]['s_river']]) + sent(18, 'c', 40, [w for w, _ in SH[18]['s_cash']]) +
      [('fam_water', 'water', 0, 0, 44, 1.0), ('fam_money', 'money', 0, 0, 44, 1.0)],
 }
@@ -34,17 +34,18 @@ def label(img, xy, text, size=44, b=1.0):
     x = min(max(xy[0] - tw / 2, 12), W - tw - 12); y = min(max(xy[1] - size / 2, 12), HH - size * 1.4 - 12)
     for o in range(3, 0, -1): d.text((x, y), text, font=f, fill=(0, 0, 0), stroke_width=max(1, o * size // 22), stroke_fill=(5, 6, 8))
     d.text((x, y), text, font=f, fill=tuple(int(c * b + 40 * (1 - b)) for c in (245, 238, 214))); return (x, y, x + tw, y + size * 1.3)
-def mask(img):
+BG_TEXTURE = {16}   # P16 sea of text is unlabelled background texture over the whole frame (STANDARDS: texture); balloons may sit on it, never on the bright sentence
+def mask(img, n=0):
     L = img.convert('L'); a = np.asarray(L, float); e = np.asarray(L.filter(ImageFilter.FIND_EDGES), float)
-    m0 = ((a > 60) | (e > 50)).astype('uint8') * 255
+    m0 = (((a > 60) | (e > 50)) if n not in BG_TEXTURE else (a > 225)).astype('uint8') * 255
     d = np.asarray(Image.fromarray(m0).filter(ImageFilter.BoxBlur(4)), float) / 255
     return d > 0.06
 def fits(m, x, y, w, h, pad=10):
     H_, W_ = m.shape; x0, y0, x1, y1 = int(x - pad), int(y - pad), int(x + w + pad), int(y + h + pad)
     if x0 < 0 or y0 < 0 or x1 > W_ or y1 > H_: return False
     return not m[y0:y1, x0:x1].any()
-def place(img, balloons):
-    m = mask(img).copy(); out = []
+def place(img, balloons, n=0):
+    m = mask(img, n).copy(); out = []
     for bi, t in enumerate(balloons):
         done = False
         for Bz in (Lt.B_MAIN, 48, 46, 44, 42, 40, 38):
@@ -76,9 +77,13 @@ for p in D['panels']:
     pj = json.load(open(os.path.join(R, 'p%02d.proj.json' % n)))
     tags = []
     for k, text, dx, dy, size, b in LAB.get(n, []):
-        if k not in pj: print('  no proj key', n, k); continue
-        x, y = pj[k][0] * W, (1 - pj[k][1]) * HH; tags.append(text); label(img, (x + dx, y + dy), text, size, b)
-    bx, area = place(img, p['balloons']) if p['balloons'] else ([], 0)
+        if k == '__row':
+            ws_ = [v for kk, v in pj.items() if kk[0] == 'w' and kk[1:].isdigit()]
+            x, y = sum(v[0] for v in ws_) / len(ws_) * W, (1 - ws_[0][1]) * HH
+        elif k not in pj: print('  no proj key', n, k); continue
+        else: x, y = pj[k][0] * W, (1 - pj[k][1]) * HH
+        tags.append(text); label(img, (x + dx, y + dy), text, size, b)
+    bx, area = place(img, p['balloons'], n) if p['balloons'] else ([], 0)
     img.save(os.path.join(O, p['img']), quality=92)
     log.append(dict(panel=n, beat=p['beat'], img=p['img'], visual='new', balloons=p['balloons'], tags=tags, balloon_boxes=bx, area=round(area, 3)))
     print(n, p['beat'], len(p['balloons']), 'balloons area', round(area, 3), 'tags', len(tags))

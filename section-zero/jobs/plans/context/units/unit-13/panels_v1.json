@@ -443,6 +443,102 @@
     ]
    ],
    "area": 0.082
+  },
+  {
+   "panel": 16,
+   "beat": "B104.4",
+   "img": "p16.jpg",
+   "visual": "new",
+   "balloons": [
+    "Guessing the next word sounds like a small job.",
+    "But to do it well, a model has to learn how we use every word, and what we write about."
+   ],
+   "tags": [
+    "The river rose over its bank, and flooded the town"
+   ],
+   "balloon_boxes": [
+    [
+     0.488,
+     0.03,
+     0.906,
+     0.202
+    ],
+    [
+     0.199,
+     0.641,
+     0.628,
+     0.793
+    ]
+   ],
+   "area": 0.137
+  },
+  {
+   "panel": 17,
+   "beat": "B104.5",
+   "img": "p17.jpg",
+   "visual": "new",
+   "balloons": [
+    "Five thousand years of writing.",
+    "Twelve thousand dimensions leave room for all of it."
+   ],
+   "tags": [],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.26,
+     0.202
+    ],
+    [
+     0.762,
+     0.03,
+     0.993,
+     0.265
+    ]
+   ],
+   "area": 0.096
+  },
+  {
+   "panel": 18,
+   "beat": "B104.6",
+   "img": "p18.jpg",
+   "visual": "new",
+   "balloons": [
+    "So guessing, again and again, set every knob.",
+    "Everything the model knows, it learned from what people wrote."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank.",
+    "She",
+    "paid",
+    "the",
+    "cash",
+    "into",
+    "the",
+    "bank.",
+    "water",
+    "money"
+   ],
+   "balloon_boxes": [
+    [
+     0.277,
+     0.349,
+     0.719,
+     0.522
+    ],
+    [
+     0.285,
+     0.738,
+     0.723,
+     0.911
+    ]
+   ],
+   "area": 0.152
   }
  ]
 }

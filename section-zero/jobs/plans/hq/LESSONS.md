@@ -6800,7 +6800,7 @@ Evidence: unit-05/fresh_check_v6.md (3 OK / 24 OFF); v4work/scene_u05_v4.pre_v6c
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Unit 5 storyboard | applied: all 21 rebuilt arrow panels re-rendered lit, tags from data, P27 unmirrored, P17 mean-centred bend | 2026-12-13 08:00 EST |
-## L-522 · 2026-12-13 07:59 EST · Learning — a stale scheduled-body owed-set is not the owed set; census at head + latest Ravi order defines owed
+## L-523 · 2026-12-13 07:59 EST · Learning — a stale scheduled-body owed-set is not the owed set; census at head + latest Ravi order defines owed
 Mistake: this lane's scheduled body still orders Applied-by L-402..L-416, but at head 86a629eb LESSONS is 765453B, max L-521, census {'L-402': 40, 'L-403': 4, 'L-404': 2, 'L-405': 38, 'L-406': 36, 'L-407': 2, 'L-408': 2, 'L-409': 18, 'L-410': 18, 'L-411': 18, 'L-412': 2, 'L-413': 3, 'L-414': 19, 'L-415': 3, 'L-416': 41} — that set landed days of cycles ago (L-405/L-406 waiting-context, never invented). Working the body set would re-answer closed lessons and miss r-279's actual order (L-517/L-518/L-519 by 08:10).
 Fix: at cycle start, census LESSONS at fresh head (byteSize, max L, dup headings, owed-set hit counts) and take the owed set from the latest Ravi r-message, which outranks the scheduled body. Body set with hits>0 and maxL beyond it = already answered; name the census in the report instead of re-landing rows.
 Apply: every lane with a templated body: fresh HQ + head first, census, then work only the newest order's set. Two empty/stale-body runs = rewrite the lane instructions.
