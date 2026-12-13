@@ -1,26 +1,35 @@
 {
  "note": "Display slots whose transcript dir or title differs from the json file; drop = old containers absorbed by a split (beats folded). Maintained by MAIN-CHAT SYNC.",
- "updated": "2026-12-13 04:19 EST",
+ "updated": "2026-12-13 04:42 EST",
  "slots": [
   {
    "json": "unit-11",
-   "transcript_dir": "unit-10",
-   "title": "Boatness, follow boat home, ness, token space revealed (Unit 10, transcript v11 proposed; v7 lock ON HOLD Hadi 04:04)"
+   "transcript_dir": "unit-11",
+   "title": "Words add up: definitions, training, sentences, books, prompt (Unit 11, transcript v3 LOCKED 04:37)"
   },
   {
-   "json": "unit-12",
-   "transcript_dir": "unit-11",
-   "title": "Pieces add up: words, sentences, books, prompt in context window (Unit 11, transcript v2 proposed; held pending Unit 10)"
+   "json": "unit-16",
+   "transcript_dir": "unit-16",
+   "title": "Same word, different direction: bank / attention (Unit 12, not discussed)"
+  },
+  {
+   "json": "unit-17",
+   "transcript_dir": "unit-17",
+   "title": "Attention, prediction, birth of transformers, teaser (Unit 13, not discussed)"
   }
  ],
  "drop": [
   {
    "json": "unit-13",
-   "why": "old burst container; beats renumbered into Unit 10 v5 (B088.1/B091.x/B094) Hadi 03:23 split"
+   "why": "old burst container; beats renumbered into Unit 10 v12 locked 04:25"
   },
   {
    "json": "unit-14",
-   "why": "old reverse-highway container; junction beats renumbered B091.1-.4/B094/B094.1 in Unit 10 v5"
+   "why": "old reverse-highway container; beats renumbered into Unit 10 v12 locked 04:25"
+  },
+  {
+   "json": "unit-15",
+   "why": "old sentences/book container absorbed into Unit 11 v3 (B095-B098.3); B099/B102 not in locked/proposed transcript, folded"
   }
  ]
 }

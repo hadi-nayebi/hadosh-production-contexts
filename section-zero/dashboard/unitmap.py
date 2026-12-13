@@ -105,6 +105,7 @@ def build():
                 break
             continue
         if d.get('retired'):
+            folded_pool += [canon(b)[0] for b in d.get('beats', []) if re.match(r'B\d', b)]  # retired container beats = folded, not orphans (Unit10 v12 lock 04:25)
             continue
         listed = [b for b in d.get('beats', []) if re.match(r'B\d', b)]
         if uid in drop:
@@ -214,9 +215,8 @@ def self_test(um=None, planted=False):
         ids = ids + ['B094j', 'B060-ALT-a']
         import copy
         um = copy.deepcopy(um)
-        for u in um['units']:
-            if 'TRANSCRIPT_v' in (u.get('beat_source') or ''):
-                u['title'] = u['title'] + ' transcript v1 proposed'; break
+        u0 = um['units'][0]  # planted stale version: source v9, title names v1 (works even when all units locked)
+        u0['beat_source'] = 'units/unit-01/TRANSCRIPT_v9.md'; u0['title'] += ' transcript v1 proposed'
         for u in um['units']:  # planted on-hold shown locked (Unit 10 v7 class)
             lf = f"{CTX}/units/{u.get('transcript_dir')}/TRANSCRIPT_LOCKED.md"
             if os.path.exists(lf) and 'LOCK ON HOLD' in open(lf, encoding='utf-8', errors='replace').read(400):
