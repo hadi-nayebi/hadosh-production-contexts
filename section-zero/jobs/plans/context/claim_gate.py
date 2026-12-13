@@ -370,6 +370,34 @@ def gate_revived_pending(plans=None, scope_rows=None, now_str=None, max_age_min=
     return errs
 
 
+def gate_pending_claim_path(plans=None, scope_rows=None, now_str=None, max_age_min=20):
+    """Audit65 repeat L-525/L-527: REF-CHECK fill/redo rows 13811/13864/13917/
+    13970/14023 minted pending owner noema 08:16 with no claim_path (HQ
+    ctx-review-0813 said NEED dispatcher claim_path); revived-pending gate
+    only reads needs-target->pending bodies, so fill rows stranded silently.
+    Refuse pending fill/redo rows older than max_age_min with no claim_path."""
+    import datetime as _dt, glob as _g
+    plans=plans or os.path.expanduser("~/workspace/section-zero/polish/plans")
+    now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _dt.datetime.now()
+    errs=[]
+    for jf in sorted(_g.glob(os.path.join(plans,"jobs/ctx/[0-9]*.md"))):
+        m=re.match(r"(\d+)\.md$",os.path.basename(jf))
+        if not m: continue
+        rid=int(m.group(1))
+        if scope_rows is not None and rid not in scope_rows: continue
+        txt=open(jf,errors="ignore").read()
+        fm=txt.split("---")[1] if txt.startswith("---") and txt.count("---")>=2 else txt[:2000]
+        if not re.search(r"^status:\s*pending\s*$",fm,re.M): continue
+        if not re.search(r"REF-CHECK fill|fill row|Fill every check cell|NEED dispatcher claim_path",txt): continue
+        if re.search(r"^claim_path:",txt,re.M): continue
+        um=re.search(r'^updated:\s*"?([0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2})',fm,re.M)
+        if not um: continue
+        age=(now-_dt.datetime.strptime(um.group(1),"%Y-%m-%d %H:%M")).total_seconds()/60
+        if age>max_age_min:
+            errs.append(f"pending-claim-path REFUSED: row {rid} fill/redo pending {age:.0f}m, no claim_path (L-525/L-527: name Noema self-claim/dispatcher refill or close it)")
+    return errs
+
+
 if __name__=="__main__":
     # n-469 regression: gh7/5 + remint 6974-6978 over existing must FAIL
     e=gate(5,8,0,7,[6974,6975,6976,6977,6978],6978,set(range(6974,6979)),["6974 BUILD-SHARE-1322"],"prev body","this body")
@@ -387,6 +415,9 @@ if __name__=="__main__":
     if len(sys.argv)>1 and sys.argv[1]=="--revived-pending":
         _scope={int(x) for tok in sys.argv[2:] for x in tok.split(",") if x.strip()} or None
         ee=gate_revived_pending(scope_rows=_scope); print("revived-pending gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
+    if len(sys.argv)>1 and sys.argv[1]=="--pending-claim-path":
+        _scope={int(x) for tok in sys.argv[2:] for x in tok.split(",") if x.strip()} or None
+        ee=gate_pending_claim_path(scope_rows=_scope); print("pending-claim-path gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--future-stamps":
         ee=gate_future_stamps(open(sys.argv[2]).read(), sys.argv[3] if len(sys.argv)>3 else None); print("future-stamps gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--landed-pending":
@@ -499,5 +530,11 @@ if __name__=="__main__":
         open(_td+"/jobs/ctx/5779.md","w").write('---\nid: Y\nstatus: pending\nupdated: "2026-12-13 06:55"\nclaim_path: "dispatcher refill next cycle"\n---\nneeds-target -> pending.\n')
         open(_td+"/jobs/ctx/5780.md","w").write('---\nid: Z\nstatus: pending\nupdated: "2026-12-13 08:00"\n---\nneeds-target -> pending.\n')
         e28=gate_revived_pending(_td,now_str="2026-12-13 08:15"); e29=gate_revived_pending(_td,scope_rows={5779,5780},now_str="2026-12-13 08:15")
+    with _tf.TemporaryDirectory() as _td:
+        os.makedirs(_td+"/jobs/ctx")
+        open(_td+"/jobs/ctx/13811.md","w").write('---\nid: X\nstatus: pending\nupdated: "2026-12-13 08:16"\n---\nREF-CHECK fill row.\n')
+        open(_td+"/jobs/ctx/13812.md","w").write('---\nid: Y\nstatus: pending\nupdated: "2026-12-13 08:16"\nclaim_path: "noema self-claim check 09:30"\n---\nREF-CHECK fill row.\n')
+        e30=gate_pending_claim_path(_td,now_str="2026-12-13 08:46"); e31=gate_pending_claim_path(_td,scope_rows={13812},now_str="2026-12-13 08:46")
+    print("pending-claim-path planted:", "FAIL as required" if e30 else "PASS BUG", e30, "| claim_path good:", "PASS" if not e31 else f"FAIL {e31}")
     print("revived-pending planted stale:", "FAIL as required" if e28 else "PASS BUG", e28, "| claim_path+fresh good:", "PASS" if not e29 else f"FAIL {e29}")
-    sys.exit(0 if e28 and not e29 and e26 and not e27 and e21 and e22 and e23 and _partial and e24 and not e25 and e19 and not e20 and e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)
+    sys.exit(0 if e30 and not e31 and e28 and not e29 and e26 and not e27 and e21 and e22 and e23 and _partial and e24 and not e25 and e19 and not e20 and e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)

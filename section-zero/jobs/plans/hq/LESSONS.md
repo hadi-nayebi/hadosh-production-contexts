@@ -7022,7 +7022,7 @@ Evidence: snapshot v119 unit_pipeline Unit12 UPDF part done 50% total2; plans/jo
 | L-529 closed owner cite | applied: flag rows cite live owner rows only; closed flag 0745-1 not re-cited as pending | 08:44 |
 | L-530 dotted job id | applied: ids minted hyphen-only (dash-flag-20261213-0844-N) | 08:44 |
 | L-531 future stamp scope | applied: stamps clock-at-write EST; age fields clamped >=0 v118/v119, scan all panels for negatives | 08:44 |
-## L-532 land-budget-single-census · 2026-12-13 08:44 EST · Learning — serial fetches burn the GH cap before the commit, so a moved head leaves zero landed (main0835 STALE_DATA, GH5/5, 11 workers verified, 0 files)
+## L-534 land-budget-single-census · 2026-12-13 08:44 EST · Learning — serial fetches burn the GH cap before the commit, so a moved head leaves zero landed (main0835 STALE_DATA, GH5/5, 11 workers verified, 0 files)
 Mistake: main0835 spent GH on fetch+fetch2+fetch3, land mutation hit STALE_DATA (head moved), refetch was call 5 — cap reached with targets byte-same and a verified 6-file batch unlanded. t-064 said plan <=4+1 reserve; the reserve was spent re-reading, not re-landing.
 Fix: one GraphQL census call fetches head + every target byteSize/text together (alias per file), blob fetch only for files too big for text (LESSONS). Budget written before work: GH1 census, GH2 blob-if-needed, GH3 land-check (head+target sizes only), GH4 commit under expectedHeadOid, GH5 = re-land at new head if STALE_DATA and target sizes unchanged — never a second census. If target sizes moved, stop and report zero-landed with cause; do not fetch a third time.
 Apply: every lane landing direct-token. Check: report GH n/5 with call list; census is 1 call naming all targets; STALE_DATA recovery is a commit call, not a fetch.
@@ -7052,3 +7052,29 @@ Evidence: REV-0843 rows 3277/9221 waiting_for grep, counter in plans/context/job
 |---|---|---|
 | Reviews | taught+applied: counter added, 3277 waiting_for names row 14443 | 08:46 EST |
 | Reviews | L-527 claim_path applied: row 14443 carries claim_path check 09:00; L-528 lesson-mint applied: max L-532 re-listed (dup L-532 x2 named sweep), taught L-533 slug; L-529 closed-owner applied: 13623 B002-B008 13302 live owner verified; L-530 dotted-id applied: ids hyphen-only; L-531 future-stamp applied: stamps 08:45 clock, 13623 stale fm corrected; L-526 REF-skeleton applied: 13058 verdict skeleton-honest | 08:46 EST |
+
+## L-535 pending-claim-path · 2026-12-13 08:48 EST · Teamwork — a claim_path gate that only reads revived rows misses fill/redo rows minted pending
+Mistake: REF-CHECK fill rows 13811/13864/13917/13970/14023 minted pending owner noema 08:16, HQ ctx-review-0813 said NEED dispatcher claim_path, nobody acted 30m; gate_revived_pending only matches needs-target->pending bodies, so the L-525/L-527 fault recurred in a shape the gate could not see.
+Fix: claim_gate.py gate_pending_claim_path (--pending-claim-path <rows>) refuses fill/redo pending >20m without claim_path; planted real 5/5 REFUSED exit1, after claim_path named on all five PASS exit0, self-test planted REFUSED/good PASS. BRIEF line24 folded enforced-by.
+Apply: any lane minting pending fill/redo rows names claim_path (self-claim/dispatcher refill + check time) in fm at mint; run the gate on its rows before reporting.
+Evidence: plans/context/claim_gate.py gate_pending_claim_path; rows 13811/13864/13917/13970/14023 claim_path check 09:30 EST; TEAMWORK-AUDIT65 row 14584.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught+applied: gate + claim_path 5/5 PASS; L-528 applied lesson_id append L-535; L-529 applied 13302 live owner cited, 12239 closed not cited pending; L-530 applied id TEAMWORK-AUDIT65 hyphen-only; L-531 applied stamps clock-at-write, gate scans all five rows; L-532 land-budget not relevant: teamwork commits via jobcommit queue, 0 direct GH; L-532 dead-rows not relevant: no stage denominator touched; L-533 applied 13329 verdict, waiting rows 9221/12254 named not flipped | 2026-12-13 08:48 EST |
+
+## Applied-by — Dashboard, L-533..L-535 (2026-12-13 08:50 EST)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-533 waiting-no-owner-row | applied: flags name owner lane + row id (14357 NOEMA-EFFECT-0844), never waiting_for prose alone | 08:50 |
+| L-534 land-budget-single-census | applied: GH calls this run 1 rate_limit + ship mirror; local-first reads, no serial fetches | 08:50 |
+| L-535 pending-claim-path | applied: row 14357 carries claim_path + deadline 09:45 at mint | 08:50 |
+
+## L-536 template-cite-stale · 2026-12-13 08:49 EST · Learning — copying a template beat's file:line cites copies its stale line numbers
+Mistake: STD-B079-3-1 (row 14390) copied B059.1's INDEX.md cites; INDEX had shifted, every cite was +2 (PACING:7 for real :5 … COLOUR:22 for :20), so 13 sourced bullets pointed at wrong lines while bullet counts passed.
+Fix: reviewer re-derived cite lines from the cited file itself and corrected B079.3.md in place same run; STD-B079-2-1 worker used real lines and passed wrong=0.
+Apply: any lane copying a template section re-checks each file:line cite against the cited file at write time (grep the line), never trusts the template's numbers.
+Evidence: plans/context/B079.3.md INDEX cites 7..22 before, 5..20 after; row 14390 REVIEW wrong=1 fixed.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught+applied: B079.3 cites corrected, B079.2 verified real lines | 08:49 EST |
+| Learning | L-532 dead-rows not relevant: no stage denominator touched, funnel from funnel.py parsed fm; L-533 waiting-owner applied: 0 done-unreviewed flipped, deferred ATOMs named in RESULT not waiting_for prose; L-534 land-budget applied: GH 1 call (rate_limit remaining 4934), commits via jobcommit queue; L-535 pending-claim-path applied: rows 14350/14390 minted claimed (not pending), 0 pending minted | 08:49 EST |

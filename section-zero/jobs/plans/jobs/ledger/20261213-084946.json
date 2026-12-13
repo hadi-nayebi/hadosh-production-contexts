@@ -1,0 +1,266 @@
+[
+ {
+  "job_id": "NOEMA-EFFECT-0844",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/14357.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal row for dash-flag-0745-2 past check",
+  "enqueued_at": 1797169552.434107
+ },
+ {
+  "job_id": "REF-U07",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-REF-U07.md",
+   "jobs/ctx/13058.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-REF-U07.md": [
+    0,
+    747
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review REF-U07 (REV-0843)",
+  "enqueued_at": 1797169613.0359976
+ },
+ {
+  "job_id": "TLDR-0754",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TLDR-0754.md",
+   "jobs/ctx/13456.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-TLDR-0754.md": [
+    0,
+    466
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review TLDR-0754 (REV-0843)",
+  "enqueued_at": 1797169621.6682556
+ },
+ {
+  "job_id": "STD-B079-3-1",
+  "author": "ravi",
+  "files": [
+   "context/B079.3.md",
+   "jobs/ctx/14390.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B079.3.md": [
+    1267,
+    8408
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "done: B079.3 STANDARDS TARGETS 15 std bullets, 38w/226c/~63syl speech 12.4s mid CPS 18.3 watch cards>=3 min16.5s",
+  "enqueued_at": 1797169626.943543
+ },
+ {
+  "job_id": "CONVERGE-0805-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CONVERGE-0805-1213.md",
+   "jobs/ctx/13496.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-CONVERGE-0805-1213.md": [
+    0,
+    517
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review CONVERGE-0805-1213 (REV-0843)",
+  "enqueued_at": 1797169629.2157447
+ },
+ {
+  "job_id": "GAP-0813-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-GAP-0813-1213.md",
+   "jobs/ctx/13758.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-GAP-0813-1213.md": [
+    0,
+    450
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review GAP-0813-1213 (REV-0843)",
+  "enqueued_at": 1797169635.3796499
+ },
+ {
+  "job_id": "TLDR-0811",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TLDR-0811.md",
+   "jobs/ctx/13623.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-TLDR-0811.md": [
+    0,
+    557
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review TLDR-0811 (REV-0843)",
+  "enqueued_at": 1797169643.1577353
+ },
+ {
+  "job_id": "CONVERGE-0835-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CONVERGE-0835-1213.md",
+   "jobs/ctx/14230.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-CONVERGE-0835-1213.md": [
+    0,
+    504
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review CONVERGE-0835-1213 (REV-0843)",
+  "enqueued_at": 1797169651.634715
+ },
+ {
+  "job_id": "STD-B079-2-1",
+  "author": "ravi",
+  "files": [
+   "context/B079.2.md",
+   "jobs/ctx/14350.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B079.2.md": [
+    1073,
+    9374
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "done: STANDARDS TARGETS 17 bullets B079.2 CPS 18.4 watch card-hold, json_writes 0",
+  "enqueued_at": 1797169668.04882
+ },
+ {
+  "job_id": "LAYER-B067-1",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py",
+   "hq/LESSONS.md",
+   "jobs/ctx/14443.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "recheck 3277 effective-no stands redo14443 REV-0843 L-533",
+  "enqueued_at": 1797169683.654578
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT65",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "hq/LESSONS.md",
+   "jobs/ctx/13329.md",
+   "jobs/ctx/13811.md",
+   "jobs/ctx/13864.md",
+   "jobs/ctx/13917.md",
+   "jobs/ctx/14023.md",
+   "jobs/ctx/14070.md",
+   "jobs/ctx/14584.md"
+  ],
+  "lines_added": 81,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "claim_path REF fill rows 13811/13864/13917/13970/14023 + gate_pending_claim_path + verdicts 13329/14070",
+  "enqueued_at": 1797169706.1322613
+ },
+ {
+  "job_id": "SYNC-MERGE-0849",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5833.md",
+   "jobs/ctx/7019.md",
+   "jobs/ctx/9946.md"
+  ],
+  "lines_added": 63,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0849",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4_progress.md",
+   "context/units/unit-07/out/boxes_v2.json",
+   "context/units/unit-14/PROMPTS.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "v4_progress.md": [
+    825,
+    1704
+   ],
+   "PROMPTS.md": [
+    9661,
+    10213
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
