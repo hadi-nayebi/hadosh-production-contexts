@@ -1,0 +1,43 @@
+[
+ {
+  "job_id": "TLDR-0543",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-0543.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/12264.md",
+   "jobs/ctx/12344.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "TLDR-0543.md": [
+    0,
+    435
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "5424/5450/5452 pending targets; 1514/1515/12264 cancelled-worker unclaim; L-487",
+  "enqueued_at": 1797159775.3329356
+ },
+ {
+  "job_id": "SWEEP-0605",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/render_v2/log_r10.txt",
+   "context/units/unit-07/render_v2/log_r11.txt",
+   "context/units/unit-07/render_v2/r11.json",
+   "context/units/unit-07/render_v2/rt10.json"
+  ],
+  "lines_added": 231,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

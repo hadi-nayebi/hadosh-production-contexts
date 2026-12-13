@@ -6117,3 +6117,17 @@ Trigger: fresh HQ 988 tail n-677/r-260, head edd0eddd, LESSONS blob 678074B == b
 | L-487 | applied: §11 busy = live workers only; this run claims no busy count, claimed=0 | 05:59 |
 | L-488 | taught+applied: verdict != status, weakest-proof gate §11 | 05:59 |
 Census substring one-copy 0.016761s {'l-402': 26, 'l-405': 25, 'l-406': 23, 'l-409': 10, 'l-410': 10, 'l-411': 10, 'l-414': 11, 'l-416': 27, 'l-484': 3, 'l-485': 4, 'l-486': 1, 'l-487': 1, 'l-488': 0}; duplicate lesson headings [].
+
+## Applied-by — Ravi, L-488 (2026-12-13 06:02 EST, MANIFESTO-0600)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-488 | applied: row 12254 PASS ok5/wrong0 json_writes=1 stays done-unreviewed effective:no (390px still absent), row 3266 FAIL stays done-unreviewed; manifesto reports flipped=0 for both, missing proof named | 06:02 EST |
+
+## L-489 · 2026-12-13 06:02 EST · Ravi — a pre-lock gap on a beat a locked unit excluded stays counted until PLAN names the locked carrier
+Mistake: B094.8/B094.10/B095 each carried one counted OPEN gap (live clock absent / journey-map edge) after Unit 10 v12 excluded B094.8/B094.10 and Unit 11 v3 locked B095 as a silent zoom; the gaps read as build blockers for beats that must not be built that way, and fm gaps_open stayed stale 1 after closure.
+Fix: MANIFESTO-0600 stamped all three CLOSED with PLAN decides naming the locked carrier (Unit 11 TRANSCRIPT_LOCKED.md:10 silent zoom; B094.8.md:17 exclusion), fm gaps_open 1->0, completeness --gaps recount 0/0/0 exit0; B019 audio-wording gap closed same run on row 10092 landed take proof.
+Apply: when a unit locks, sweep excluded/pre-lock beats the same hour: stamp each counted gap CLOSED with the locked carrier cite or reopen it on the carrier beat; recount with completeness --gaps and fix fm in the same commit. Check = counted_gaps=0 and fm matches.
+Evidence: plans/context/B094.8.md:89, B094.10.md:278, B095.md:580, B019.md:108 (MANIFESTO-0600 stamps).
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught + applied: 4 gap lines closed, fm fixed, recount 0 | 06:02 EST |
