@@ -1,0 +1,1044 @@
+{
+ "version": "v2",
+ "panels": [
+  {
+   "panel": 1,
+   "beat": "B009",
+   "text": "Let's try the simplest thing.",
+   "balloons": [
+    "Let's try the **simplest** thing."
+   ],
+   "words": 5,
+   "t0": 38.212,
+   "t1": 40.092,
+   "frame_t": 40.0,
+   "frame": 1200,
+   "note": "hinge-in (Unit 1 last line)",
+   "keepout": [
+    [
+     0,
+     0.08,
+     0.26,
+     0.6
+    ],
+    [
+     0.84,
+     0,
+     1,
+     0.45
+    ],
+    [
+     0.28,
+     0.36,
+     0.86,
+     0.94
+    ]
+   ],
+   "moves": "Hinge-in from Unit 1. Camera push (38.74–41.10) has nearly landed: overhead wood table, closed red book top-left, keyboard corner top-right, empty pale-green tray centred.",
+   "balloon_text": [
+    "Let's try the simplest thing."
+   ],
+   "img": "p01.jpg",
+   "t0_wordprop": 38.21,
+   "t1_wordprop": 39.97,
+   "clock": "ASR word times (5/5 words matched, clip voice-09)"
+  },
+  {
+   "panel": 2,
+   "beat": "B009",
+   "text": "One number for every word.",
+   "balloons": [
+    "One **number** for every word."
+   ],
+   "words": 5,
+   "t0": 40.752,
+   "t1": 41.932,
+   "frame_t": 42.5,
+   "frame": 1275,
+   "note": "",
+   "keepout": [
+    [
+     0.28,
+     0.3,
+     0.48,
+     0.6
+    ]
+   ],
+   "moves": "Push settled on the tray from directly above. A thin green number line with ticks spans the tray; the canoe sticker has landed with its cream label 'canoe' over the left part of the line. No numerals yet.",
+   "balloon_text": [
+    "One number for every word."
+   ],
+   "img": "p02.jpg",
+   "t0_wordprop": 39.97,
+   "t1_wordprop": 41.73,
+   "clock": "ASR word times (5/5 words matched, clip voice-09)"
+  },
+  {
+   "panel": 3,
+   "beat": "B009",
+   "text": "Say canoe is two, yacht is four, and galleon is eight.",
+   "balloons": [
+    "Say **canoe** is two, **yacht** is **four,** and **galleon** is **eight.**"
+   ],
+   "words": 11,
+   "t0": 42.232,
+   "t1": 45.412,
+   "frame_t": 45.3,
+   "frame": 1359,
+   "note": "",
+   "keepout": [],
+   "moves": "Yacht and galleon stickers have landed with labels; numerals 2 and 4 printed under the line, 8 still fading in (45.3 s).",
+   "balloon_text": [
+    "Say canoe is two, yacht is four, and galleon is eight."
+   ],
+   "img": "p03.jpg",
+   "t0_wordprop": 41.73,
+   "t1_wordprop": 45.6,
+   "clock": "ASR word times (11/11 words matched, clip voice-09)"
+  },
+  {
+   "panel": 4,
+   "beat": "B010",
+   "text": "Give the computer a four and this list, and it can look up the word yacht.",
+   "balloons": [
+    "Give the computer a **four** and this list, and it can look up the word **yacht.**"
+   ],
+   "words": 16,
+   "t0": 46.057,
+   "t1": 50.557,
+   "frame_t": 49.5,
+   "frame": 1485,
+   "note": "",
+   "keepout": [],
+   "moves": "A small dark-green counter '4' arrives under the 4; a thin stroke runs up from the 4 toward the yacht label (lookup).",
+   "balloon_text": [
+    "Give the computer a four and this list, and it can look up the word yacht."
+   ],
+   "img": "p04.jpg",
+   "t0_wordprop": 46.06,
+   "t1_wordprop": 50.81,
+   "clock": "ASR word times (15/16 words matched, clip voice-10-revised)"
+  },
+  {
+   "panel": 5,
+   "beat": "B011",
+   "text": "So one number can serve as a name tag.",
+   "balloons": [
+    "So one **number** can serve as a **name** **tag.**"
+   ],
+   "words": 9,
+   "t0": 50.987,
+   "t1": 53.067,
+   "frame_t": 52.8,
+   "frame": 1584,
+   "note": "",
+   "keepout": [],
+   "moves": "The yacht label turns dark green with cream letters; the small '4' counter sits on the line just right of the 4 (between the 5th and 6th ticks), tied to the yacht label — a name tag.",
+   "balloon_text": [
+    "So one number can serve as a name tag."
+   ],
+   "img": "p05.jpg",
+   "t0_wordprop": 50.99,
+   "t1_wordprop": 53.27,
+   "clock": "ASR word times (9/9 words matched, clip voice-11-revised)"
+  },
+  {
+   "panel": 6,
+   "beat": "B012",
+   "text": "But suppose you only had the numbers.",
+   "balloons": [
+    "But suppose you only had the **numbers.**"
+   ],
+   "words": 7,
+   "t0": 54.178,
+   "t1": 55.898,
+   "frame_t": 56.0,
+   "frame": 1680,
+   "note": "",
+   "keepout": [],
+   "moves": "Boats and labels have lifted away; only the bare line and numerals 2, 4, 8 remain and hold through the question.",
+   "balloon_text": [
+    "But suppose you only had the numbers."
+   ],
+   "img": "p06.jpg",
+   "t0_wordprop": 54.18,
+   "t1_wordprop": 56.14,
+   "clock": "ASR word times (7/7 words matched, clip voice-12)"
+  },
+  {
+   "panel": 7,
+   "beat": "B012",
+   "text": "What could they tell you about the meanings of the words?",
+   "balloons": [
+    "What could they tell you about the meanings of the words?"
+   ],
+   "words": 11,
+   "t0": 56.698,
+   "t1": 58.758,
+   "frame_t": 58.9,
+   "frame": 1767,
+   "note": "",
+   "keepout": [],
+   "moves": "Same still picture as P6 (frame 58.9 s pixel-identical to 56.0 s): the bare 2, 4, 8 hold. (Same comic panel reused.)",
+   "balloon_text": [
+    "What could they tell you about the meanings of the words?"
+   ],
+   "img": "p07.jpg",
+   "t0_wordprop": 56.14,
+   "t1_wordprop": 59.22,
+   "clock": "ASR word times (11/11 words matched, clip voice-12)"
+  },
+  {
+   "panel": 8,
+   "beat": "B013",
+   "text": "Look at four and eight. Eight is twice four.",
+   "balloons": [
+    "Look at **four** and **eight.** **Eight** is **twice** **four.**"
+   ],
+   "words": 9,
+   "t0": 60.078,
+   "t1": 62.818,
+   "frame_t": 62.8,
+   "frame": 1884,
+   "note": "",
+   "keepout": [],
+   "moves": "A folding brass rule lies 0→4 along the line, hinge at 4; its second arm swings up toward 8 (twice four).",
+   "balloon_text": [
+    "Look at four and eight. Eight is twice four."
+   ],
+   "img": "p08.jpg",
+   "t0_wordprop": 60.08,
+   "t1_wordprop": 62.75,
+   "clock": "ASR word times (9/9 words matched, clip fold-voice-13)"
+  },
+  {
+   "panel": 9,
+   "beat": "B013",
+   "text": "Was there anything in the word galleon that meant twice a yacht?",
+   "balloons": [
+    "Was there anything in the word **galleon** that meant **twice** a **yacht?**"
+   ],
+   "words": 12,
+   "t0": 63.398,
+   "t1": 65.918,
+   "frame_t": 66.0,
+   "frame": 1980,
+   "note": "",
+   "keepout": [],
+   "moves": "Rule now straight 0→8, hinge at 4; yacht card back above 4, galleon card above 8.",
+   "balloon_text": [
+    "Was there anything in the word galleon that meant twice a yacht?"
+   ],
+   "img": "p09.jpg",
+   "t0_wordprop": 62.75,
+   "t1_wordprop": 66.31,
+   "clock": "ASR word times (12/12 words matched, clip fold-voice-13)"
+  },
+  {
+   "panel": 10,
+   "beat": "B014",
+   "text": "Watch what happens if we trade two labels.",
+   "balloons": [
+    "Watch what happens if we trade two labels."
+   ],
+   "words": 8,
+   "t0": 66.945,
+   "t1": 68.785,
+   "frame_t": 69.0,
+   "frame": 2070,
+   "note": "",
+   "keepout": [
+    [
+     0.56,
+     0.0,
+     0.82,
+     0.34
+    ]
+   ],
+   "moves": "Labels trade mid-move: the canoe (just left of 4, about 3) overlaps the yacht at 4 while the galleon lifts off the 8.",
+   "balloon_text": [
+    "Watch what happens if we trade two labels."
+   ],
+   "img": "p10.jpg",
+   "t0_wordprop": 66.94,
+   "t1_wordprop": 69.54,
+   "clock": "ASR word times (8/8 words matched, clip swap-voice-14)"
+  },
+  {
+   "panel": 11,
+   "beat": "B014",
+   "text": "Now a canoe is twice a yacht. Did we just discover something about canoes?",
+   "balloons": [
+    "Now a **canoe** is **twice** a **yacht.** Did we just discover something about canoes?"
+   ],
+   "words": 14,
+   "t0": 70.385,
+   "t1": 73.825,
+   "frame_t": 73.5,
+   "frame": 2205,
+   "note": "",
+   "keepout": [
+    [
+     0.17,
+     0.14,
+     0.36,
+     0.52
+    ]
+   ],
+   "moves": "Trade done: galleon over 2, yacht over 4, canoe over 8. The numbers never moved. (Picture is still while 'Now a canoe is twice a yacht' is spoken.)",
+   "balloon_text": [
+    "Now a canoe is twice a yacht.",
+    "Did we just discover something about canoes?"
+   ],
+   "img": "p11.jpg",
+   "t0_wordprop": 69.54,
+   "t1_wordprop": 74.08,
+   "clock": "ASR word times (14/14 words matched, clip swap-voice-14)"
+  },
+  {
+   "panel": 12,
+   "beat": "B015",
+   "text": "We could give anything twice yacht's number by putting its name over eight.",
+   "balloons": [
+    "We could give anything **twice** yacht's **number** by putting its **name** over **eight.**"
+   ],
+   "words": 13,
+   "t0": 75.037,
+   "t1": 78.217,
+   "frame_t": 77.5,
+   "frame": 2325,
+   "note": "",
+   "keepout": [
+    [
+     0.69,
+     0.05,
+     0.86,
+     0.44
+    ],
+    [
+     0.3,
+     0.26,
+     0.42,
+     0.48
+    ],
+    [
+     0.45,
+     0.36,
+     0.57,
+     0.52
+    ]
+   ],
+   "moves": "A small brass setting tool lowers a cream 'anything' label over 8.",
+   "balloon_text": [
+    "We could give anything twice yacht's number by putting its name over eight."
+   ],
+   "band": 0.27,
+   "img": "p12.jpg",
+   "t0_wordprop": 75.04,
+   "t1_wordprop": 78.4,
+   "clock": "ASR word times (12/13 words matched, clip ravi-b015)"
+  },
+  {
+   "panel": 13,
+   "beat": "B015",
+   "text": "That \"twice\" belongs to the numbers, not to the words.",
+   "balloons": [
+    "That **\"twice\"** belongs to the **numbers,** not to the words."
+   ],
+   "words": 10,
+   "t0": 78.557,
+   "t1": 80.757,
+   "frame_t": 80.7,
+   "frame": 2421,
+   "note": "",
+   "keepout": [
+    [
+     0.17,
+     0.14,
+     0.36,
+     0.52
+    ]
+   ],
+   "moves": "'anything' sits over 8; galleon over 2, yacht over 4; rule and numbers unchanged.",
+   "balloon_text": [
+    "That \"twice\" belongs to the numbers, not to the words."
+   ],
+   "img": "p13.jpg",
+   "t0_wordprop": 78.4,
+   "t1_wordprop": 80.99,
+   "clock": "ASR word times (10/10 words matched, clip ravi-b015)"
+  },
+  {
+   "panel": 14,
+   "beat": "B015",
+   "text": "The arithmetic relationship was there before we put a single word on the line.",
+   "balloons": [
+    "The **arithmetic** relationship was there before we put a single word on the line."
+   ],
+   "words": 14,
+   "t0": 81.0,
+   "t1": 83.4,
+   "frame_t": 82.6,
+   "frame": 2478,
+   "note": "LOCKED (Hadi 19:19); audio swap row 8954",
+   "keepout": [],
+   "moves": "On screen now (existing video, frame 82.6 s): the cards have cleared; only the brass rule and the teal numerals 2, 4, 8 remain on the line. PROPOSED motion for this new line (not in the video yet): hold the bare line; on 'arithmetic relationship' the rule's hinge at 4 gives one soft pulse and a faint 'x2' arc draws from 4 to 8; on 'a single word' the ghost outlines of the three word tags flash once above the line and vanish.",
+   "balloon_text": [
+    "The arithmetic relationship was there before we put a single word on the line."
+   ],
+   "img": "p14.jpg",
+   "audio_owed": "NOT IN CURRENT AUDIO (ASR of ravi-b015 hears: \"We could give anything twice a yachts number by putting its name over 8. That twice belongs to the numbers, not to the words.\"); audio swap = row 8954; slot 81.0-83.4 s kept",
+   "clock": "slot only (line not yet recorded)"
+  },
+  {
+   "panel": 15,
+   "beat": "B016",
+   "text": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size.",
+   "balloons": [
+    "Maybe we could choose the **numbers** more carefully. Suppose we put these three vessels in order by **size.**"
+   ],
+   "words": 18,
+   "t0": 83.612,
+   "t1": 88.372,
+   "frame_t": 86.0,
+   "frame": 2580,
+   "note": "",
+   "keepout": [],
+   "moves": "Rule and line cleared: empty tray (86.0 s). The size guide has not arrived yet while the first sentence is spoken.",
+   "balloon_text": [
+    "Maybe we could choose the numbers more carefully.",
+    "Suppose we put these three vessels in order by size."
+   ],
+   "img": "p15.jpg",
+   "t0_wordprop": 83.61,
+   "t1_wordprop": 89.4,
+   "clock": "ASR word times (18/18 words matched, clip size-voice)"
+  },
+  {
+   "panel": 16,
+   "beat": "B016",
+   "text": "Now farther right means larger.",
+   "balloons": [
+    "Now farther **right** means **larger.**"
+   ],
+   "words": 5,
+   "t0": 89.072,
+   "t1": 90.672,
+   "frame_t": 90.5,
+   "frame": 2715,
+   "note": "",
+   "keepout": [],
+   "moves": "Wooden size guide slid in; canoe (small), yacht (medium), galleon (large) stand on its stops; brass index arrow travels right as 'farther right means larger'.",
+   "balloon_text": [
+    "Now farther right means larger."
+   ],
+   "img": "p16.jpg",
+   "t0_wordprop": 89.4,
+   "t1_wordprop": 91.01,
+   "clock": "ASR word times (5/5 words matched, clip size-voice)"
+  },
+  {
+   "panel": 17,
+   "beat": "B017",
+   "text": "But a galleon also brings to mind an earlier era.",
+   "balloons": [
+    "But a **galleon** also brings to mind an earlier **era.**"
+   ],
+   "words": 10,
+   "t0": 91.812,
+   "t1": 94.472,
+   "frame_t": 94.0,
+   "frame": 2820,
+   "note": "",
+   "keepout": [
+    [
+     0.49,
+     0.11,
+     0.7,
+     0.24
+    ],
+    [
+     0.64,
+     0.18,
+     0.86,
+     0.45
+    ],
+    [
+     0.1,
+     0.36,
+     0.9,
+     0.62
+    ]
+   ],
+   "moves": "A cream tag on a brass clip, 'c. 1600', has dropped above the galleon; arrow still at right.",
+   "balloon_text": [
+    "But a galleon also brings to mind an earlier era."
+   ],
+   "band": 0.36,
+   "img": "p17.jpg",
+   "t0_wordprop": 91.81,
+   "t1_wordprop": 94.59,
+   "clock": "ASR word times (10/10 words matched, clip era-voice-17)"
+  },
+  {
+   "panel": 18,
+   "beat": "B017",
+   "text": "Where on this size line could you move it to show that?",
+   "balloons": [
+    "Where on this **size** line could you move it to show that?"
+   ],
+   "words": 12,
+   "t0": 95.152,
+   "t1": 97.552,
+   "frame_t": 97.5,
+   "frame": 2925,
+   "note": "",
+   "keepout": [
+    [
+     0.49,
+     0.11,
+     0.7,
+     0.24
+    ],
+    [
+     0.64,
+     0.18,
+     0.86,
+     0.45
+    ],
+    [
+     0.1,
+     0.36,
+     0.9,
+     0.62
+    ]
+   ],
+   "moves": "A carriage marker with left/right arrows sits under the galleon on the guide.",
+   "balloon_text": [
+    "Where on this size line could you move it to show that?"
+   ],
+   "band": 0.36,
+   "img": "p18.jpg",
+   "t0_wordprop": 94.59,
+   "t1_wordprop": 97.93,
+   "clock": "ASR word times (12/12 words matched, clip era-voice-17)"
+  },
+  {
+   "panel": 19,
+   "beat": "B018",
+   "text": "Move it left and the size number gets smaller.",
+   "balloons": [
+    "Move it **left** and the **size** **number** gets smaller."
+   ],
+   "words": 9,
+   "t0": 99.078,
+   "t1": 101.478,
+   "frame_t": 102.0,
+   "frame": 3060,
+   "note": "",
+   "keepout": [
+    [
+     0.49,
+     0.11,
+     0.7,
+     0.24
+    ],
+    [
+     0.64,
+     0.18,
+     0.86,
+     0.45
+    ],
+    [
+     0.1,
+     0.36,
+     0.9,
+     0.62
+    ]
+   ],
+   "moves": "The galleon's label slides left on its carriage (impression stamped) toward the yacht; the galleon sticker itself stays at the right end; the marker sits between the yacht and galleon stops.",
+   "balloon_text": [
+    "Move it left and the size number gets smaller."
+   ],
+   "band": 0.36,
+   "img": "p19.jpg",
+   "t0_wordprop": 99.08,
+   "t1_wordprop": 102.04,
+   "clock": "ASR word times (9/9 words matched, clip voice-18-revised)"
+  },
+  {
+   "panel": 20,
+   "beat": "B018",
+   "text": "Move it right and it gets larger.",
+   "balloons": [
+    "Move it **right** and it gets **larger.**"
+   ],
+   "words": 7,
+   "t0": 102.178,
+   "t1": 103.698,
+   "frame_t": 105.8,
+   "frame": 3174,
+   "note": "",
+   "keepout": [
+    [
+     0.49,
+     0.11,
+     0.7,
+     0.24
+    ],
+    [
+     0.64,
+     0.18,
+     0.86,
+     0.45
+    ],
+    [
+     0.1,
+     0.36,
+     0.9,
+     0.62
+    ]
+   ],
+   "moves": "The galleon slides back to the right end on its carriage (size gets larger); same frame as the next panel (105.8 s, galleon already back at right).",
+   "balloon_text": [
+    "Move it right and it gets larger."
+   ],
+   "band": 0.36,
+   "img": "p20.jpg",
+   "t0_wordprop": 102.04,
+   "t1_wordprop": 104.34,
+   "clock": "ASR word times (7/7 words matched, clip voice-18-revised)"
+  },
+  {
+   "panel": 21,
+   "beat": "B018",
+   "text": "Both moves change what we're saying about size.",
+   "balloons": [
+    "Both moves change what we're saying about **size.**"
+   ],
+   "words": 8,
+   "t0": 104.338,
+   "t1": 106.338,
+   "frame_t": 105.8,
+   "frame": 3174,
+   "note": "",
+   "keepout": [
+    [
+     0.49,
+     0.11,
+     0.7,
+     0.24
+    ],
+    [
+     0.64,
+     0.18,
+     0.86,
+     0.45
+    ],
+    [
+     0.1,
+     0.36,
+     0.9,
+     0.62
+    ]
+   ],
+   "moves": "Galleon back at the right end; marker at right; tag stays.",
+   "balloon_text": [
+    "Both moves change what we're saying about size."
+   ],
+   "band": 0.36,
+   "img": "p20.jpg",
+   "t0_wordprop": 104.34,
+   "t1_wordprop": 106.31,
+   "clock": "ASR word times (8/8 words matched, clip voice-18-revised)"
+  },
+  {
+   "panel": 22,
+   "beat": "B019",
+   "text": "So one number can identify a word.",
+   "balloons": [
+    "So one **number** can identify a word."
+   ],
+   "words": 7,
+   "t0": 106.812,
+   "t1": 108.812,
+   "frame_t": 110.0,
+   "frame": 3300,
+   "note": "",
+   "keepout": [
+    [
+     0.49,
+     0.11,
+     0.7,
+     0.24
+    ],
+    [
+     0.64,
+     0.18,
+     0.86,
+     0.45
+    ],
+    [
+     0.1,
+     0.36,
+     0.9,
+     0.62
+    ],
+    [
+     0.38,
+     0.03,
+     0.5,
+     0.2
+    ]
+   ],
+   "moves": "Recap: the dark-green '4' counter sits at the top of the tray immediately left of the 'c. 1600' tag, its cord and key pointing toward that tag; the guide below keeps its marker at right.",
+   "balloon_text": [
+    "So one number can identify a word."
+   ],
+   "band": 0.36,
+   "img": "p21.jpg",
+   "t0_wordprop": 106.81,
+   "t1_wordprop": 109.09,
+   "clock": "ASR word times (7/7 words matched, clip recap-voice-19)"
+  },
+  {
+   "panel": 23,
+   "beat": "B019",
+   "text": "And if we assign the numbers by size, their order can express one aspect of meaning.",
+   "balloons": [
+    "And if we assign the **numbers** by **size,**",
+    "their order can express one aspect of **meaning.**"
+   ],
+   "words": 16,
+   "t0": 109.552,
+   "t1": 113.872,
+   "frame_t": 114.0,
+   "frame": 3420,
+   "note": "",
+   "keepout": [
+    [
+     0.49,
+     0.11,
+     0.7,
+     0.24
+    ],
+    [
+     0.64,
+     0.18,
+     0.86,
+     0.45
+    ],
+    [
+     0.1,
+     0.36,
+     0.9,
+     0.62
+    ]
+   ],
+   "moves": "An order register with three teal keys is set into the wooden guide (the guide, its line and stops stay); a brass keeper latches on the galleon's key; the three keys hold through 'one aspect of meaning' (frame 114.0 s).",
+   "balloon_text": [
+    "And if we assign the numbers by size,",
+    "their order can express one aspect of meaning."
+   ],
+   "band": 0.36,
+   "img": "p22.jpg",
+   "t0_wordprop": 109.09,
+   "t1_wordprop": 114.31,
+   "clock": "ASR word times (16/16 words matched, clip recap-voice-19)"
+  },
+  {
+   "panel": 24,
+   "beat": "B020",
+   "text": "We want to build a map of meaning for all words.",
+   "balloons": [
+    "We want to build a map of **meaning** for all words."
+   ],
+   "words": 11,
+   "t0": 114.745,
+   "t1": 117.185,
+   "frame_t": 117.0,
+   "frame": 3510,
+   "note": "",
+   "keepout": [
+    [
+     0.49,
+     0.11,
+     0.7,
+     0.24
+    ],
+    [
+     0.64,
+     0.18,
+     0.86,
+     0.45
+    ],
+    [
+     0.1,
+     0.36,
+     0.9,
+     0.62
+    ],
+    [
+     0,
+     0.4,
+     0.22,
+     0.92
+    ]
+   ],
+   "moves": "A leaf card and a key card fold open on the table at left (meaning, key); register and tag hold.",
+   "balloon_text": [
+    "We want to build a map of meaning for all words."
+   ],
+   "band": 0.36,
+   "img": "p23.jpg",
+   "t0_wordprop": 114.75,
+   "t1_wordprop": 118.13,
+   "clock": "ASR word times (11/11 words matched, clip closing-voice-20)"
+  },
+  {
+   "panel": 25,
+   "beat": "B020",
+   "text": "What could we add to represent the galleon's size and era independently?",
+   "balloons": [
+    "What could we add to represent the galleon's **size** and **era** **independently?**"
+   ],
+   "words": 12,
+   "t0": 117.925,
+   "t1": 121.225,
+   "frame_t": 121.5,
+   "frame": 3645,
+   "note": "",
+   "keepout": [
+    [
+     0.49,
+     0.11,
+     0.7,
+     0.24
+    ],
+    [
+     0.64,
+     0.18,
+     0.86,
+     0.45
+    ],
+    [
+     0.1,
+     0.36,
+     0.9,
+     0.62
+    ],
+    [
+     0,
+     0.4,
+     0.22,
+     0.92
+    ]
+   ],
+   "moves": "A small red ribbon drops from the 'c. 1600' tag; everything holds through the question.",
+   "balloon_text": [
+    "What could we add to represent the galleon's size and era independently?"
+   ],
+   "band": 0.36,
+   "img": "p24.jpg",
+   "t0_wordprop": 118.13,
+   "t1_wordprop": 121.83,
+   "clock": "ASR word times (11/12 words matched, clip closing-voice-20)"
+  },
+  {
+   "panel": 26,
+   "beat": "B021",
+   "text": "You guessed it right.",
+   "balloons": [
+    "You guessed it **right.**"
+   ],
+   "words": 4,
+   "t0": 123.775,
+   "t1": 124.775,
+   "frame_t": 125.0,
+   "frame": 3750,
+   "note": "hinge-out (last line of Unit 2)",
+   "keepout": [
+    [
+     0.49,
+     0.11,
+     0.7,
+     0.24
+    ],
+    [
+     0.64,
+     0.18,
+     0.86,
+     0.45
+    ],
+    [
+     0.1,
+     0.36,
+     0.9,
+     0.62
+    ],
+    [
+     0,
+     0.4,
+     0.22,
+     0.92
+    ]
+   ],
+   "moves": "Hinge-out. Galleon tag '[8]' begins to appear under the register (B021 start). Unit 3 opens next with 'You can add one more number…' and the camera lift — excluded.",
+   "balloon_text": [
+    "You guessed it right."
+   ],
+   "band": 0.36,
+   "img": "p25.jpg",
+   "t0_wordprop": 123.78,
+   "t1_wordprop": 124.86,
+   "clock": "ASR word times (4/4 words matched, clip line-b021)"
+  }
+ ],
+ "beats": {
+  "B009": {
+   "t0": 38.2117,
+   "t1": 45.605,
+   "text": "(Let's try the simplest thing.) One number for every word. Say canoe is two, yacht is four, and galleon is eight.",
+   "win": [
+    38.2117,
+    45.605
+   ]
+  },
+  "B010": {
+   "t0": 46.0567,
+   "t1": 50.8117,
+   "text": "Give the computer a four and this list, and it can look up the word yacht.",
+   "win": [
+    46.0567,
+    50.8117
+   ]
+  },
+  "B011": {
+   "t0": 50.986667,
+   "t1": 53.266667,
+   "text": "So one number can serve as a name tag.",
+   "win": [
+    50.986667,
+    53.266667
+   ]
+  },
+  "B012": {
+   "t0": 54.178333,
+   "t1": 59.218333,
+   "text": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
+   "win": [
+    54.178333,
+    59.218333
+   ]
+  },
+  "B013": {
+   "t0": 60.078333,
+   "t1": 66.308333,
+   "text": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?",
+   "win": [
+    60.078333,
+    66.308333
+   ]
+  },
+  "B014": {
+   "t0": 66.945,
+   "t1": 74.075,
+   "text": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?",
+   "win": [
+    66.945,
+    74.075
+   ]
+  },
+  "B015": {
+   "t0": 75.0371,
+   "t1": 80.9858,
+   "text": "We could give anything twice yacht's number by putting its name over eight. That \"twice\" belongs to the numbers, not to the words. The arithmetic relationship was there before we put a single word on the line.",
+   "win": [
+    75.0371,
+    80.9858
+   ]
+  },
+  "B016": {
+   "t0": 83.611667,
+   "t1": 91.011667,
+   "text": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger.",
+   "win": [
+    83.611667,
+    91.011667
+   ]
+  },
+  "B017": {
+   "t0": 91.811667,
+   "t1": 97.931667,
+   "text": "But a galleon also brings to mind an earlier era. Where on this size line could you move it to show that?",
+   "win": [
+    91.811667,
+    97.931667
+   ]
+  },
+  "B018": {
+   "t0": 99.078333,
+   "t1": 106.313333,
+   "text": "Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we're saying about size.",
+   "win": [
+    99.078333,
+    106.313333
+   ]
+  },
+  "B019": {
+   "t0": 106.811667,
+   "t1": 114.311667,
+   "text": "So one number can identify a word. And if we assign the numbers by size, their order can express one aspect of meaning.",
+   "win": [
+    106.811667,
+    114.311667
+   ]
+  },
+  "B020": {
+   "t0": 114.745,
+   "t1": 121.825,
+   "text": "We want to build a map of meaning for all words. What could we add to represent the galleon's size and era independently?",
+   "win": [
+    114.745,
+    121.825
+   ]
+  },
+  "B021": {
+   "t0": 123.775,
+   "t1": 131.365,
+   "text": "You guessed it right.",
+   "win": [
+    123.775,
+    131.365
+   ]
+  }
+ },
+ "merge_credit": "Noema: boundary position (noema_boundary_position.md, r-162 answer: B009-B020 + straddle named, question-first opening), and the B015 arithmetic_line_note in her UPDF-DESC-U02 (row 6998) that both wordings are evidenced and the restored line must be timed from its own take — adopted here (P14 slot, audio owed). Her 6193-byte desc (sha 73554dfa) is not on this machine and the GitHub reader budget was capped at 20:31, so a line-by-line diff was not possible; REVIEW-1914 recorded it as UNKNOWN for B010-B019 moves, so frames settle every move here.",
+ "asr_log": [
+  "P1 B009 1.00 38.21-40.09 frame 40.0 IN",
+  "P2 B009 1.00 40.75-41.93 frame 42.5 IN",
+  "P3 B009 1.00 42.23-45.41 frame 45.3 IN",
+  "P4 B010 0.94 46.06-50.56 frame 49.5 IN",
+  "P5 B011 1.00 50.99-53.07 frame 52.8 IN",
+  "P6 B012 1.00 54.18-55.90 frame 56.0 IN",
+  "P7 B012 1.00 56.70-58.76 frame 58.9 IN",
+  "P8 B013 1.00 60.08-62.82 frame 62.8 IN",
+  "P9 B013 1.00 63.40-65.92 frame 66.0 IN",
+  "P10 B014 1.00 66.94-68.78 frame 69.0 IN",
+  "P11 B014 1.00 70.39-73.83 frame 73.5 IN",
+  "P12 B015 0.92 75.04-78.22 frame 77.5 IN",
+  "P13 B015 1.00 78.56-80.76 frame 80.7 IN",
+  "P15 B016 1.00 83.61-88.37 frame 86.0 IN",
+  "P16 B016 1.00 89.07-90.67 frame 90.5 IN",
+  "P17 B017 1.00 91.81-94.47 frame 94.0 IN",
+  "P18 B017 1.00 95.15-97.55 frame 97.5 IN",
+  "P19 B018 1.00 99.08-101.48 frame 102.0 IN",
+  "P20 B018 1.00 102.18-103.70 frame 105.8 OUT",
+  "P21 B018 1.00 104.34-106.34 frame 105.8 IN",
+  "P22 B019 1.00 106.81-108.81 frame 110.0 OUT",
+  "P23 B019 1.00 109.55-113.87 frame 114.0 IN",
+  "P24 B020 1.00 114.75-117.19 frame 117.0 IN",
+  "P25 B020 0.92 117.92-121.22 frame 121.5 IN",
+  "P26 B021 1.00 123.78-124.78 frame 125.0 IN"
+ ]
+}

@@ -103,3 +103,4 @@ Source text: plans/hq/SHARED_INSTRUCTIONS.md, PARITY-SHA256 12526a13318ddb03a1f5
 - Audit 36 (18:26 EST): BRIEF writer contract STATUS-per-cycle added (row 8331), duplicate enforced-by 22-24 folded, 37486->37493 B; Noema R6/R16 ❌ 3206 _landed missed 18:00+18:10, no cycle since n-523 17:58 -> t-037 verified Drive HQ 711.
 - Audit 38 (19:18 EST): no cron/BRIEF change measured; BRIEF 38192 B unchanged, parity held. Noema gate-input fault (gh fed 4, spent 5) -> t-039 + L-349.
 - Audit 39 (19:47 EST): no cron/BRIEF change measured; BRIEF 38192 B unchanged, parity held. Noema honest n-532/n-533, 3206 still rejected/unlanded -> t-040 + L-355 gate taught.
+- Audit 41 (20:49): BRIEF MECHANISM 20:42 (cron dispatcher) kept, NEVER BLOCK prose folded enforced-by, BRIEF 39010->38779 B; claim_gate --landed-pending new, Noema ordered via t-message same run; no cron body change measured.

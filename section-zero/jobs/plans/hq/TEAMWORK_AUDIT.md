@@ -449,3 +449,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - L-361 taught, Teamwork rows L-356..L-360, stamp L-361, duplicates none.
 - Fix check (audit39): dup-REVIEW EFFECTIVE, 3206 _landed EFFECTIVE (late, flipped this run), STATUS gate NOT->fixed row 9261.
 - Check: snapshot parser_missed_fresh=false status_cycles_since=0 by 20:45 EST; Noema prod5/rev8 next cycle; 9261 verdict.
+
+## Audit 41 — 2026-12-12 20:49 EST
+🔨 output: row 9485 TEAMWORK-LANDED-XCHK-2046 (claim_gate.py gate_landed_pending/--landed-pending + watchdog status-log) + verdicts 3207/9261/8774 effective-yes flipped done + fresh Noema xchk 6/6 in dispatcher LOG; jobcommit queued.
+- Handoffs closed: 3207 LAYER-B055-3 _landed 20:44 7a2e49250932 validator 0->0 left done-unreviewed (L-361 repeat of 3206) — gate REFUSED it exit1 before flip, PASS after; flag dash-flag-20261212-2044-2 xchk stale 1/6 15:39 -> fresh 6/6 agree 9411-9415+3207; 9261/8774 done-unreviewed since 20:18 verdicted (snapshot 20:43 workers 4/4 parser_missed_fresh=false cycles_since=0). Open: flag 2044-1 trend py_compile gate Context by 21:30; 1944-3 promotion parked Ravi phone/ear check 20:44 passed, staging ahead, live 4:38.
+- Noema (Drive HQ fresh 758, n-540/n-541): cycle2035 prod5/rev8 revPASS7/8 gh4/4, 9411-9415 PASS, 3207 landed json_writes landed=2, Unit4 hinge agreed, Unit3 desc owed 20:50; local done 25/61/679 (30m/3h/today, unconfirmed), snapshot done60=33 reviewed8 effective7 effective=true, takeover on (flip Ravi call, xchk now fresh 6/6). 9414 stale PENDING header named.
+- BRIEF 39010->38779 B (NEVER BLOCK prose folded to enforced-by MECHANISM; growth was MECHANISM 20:42 kept). L-370 taught, Teamwork rows L-362..L-369, stamp L-370. lesson_id check duplicates L-362..L-368 pre-existing in archive check, headings unique in file.
+- Fix check (audit40, due 20:45): snapshot parser_missed_fresh=false cycles_since=0 EFFECTIVE; Noema prod5/rev8 EFFECTIVE (cycle2015+2035); 9261 verdict EFFECTIVE (flipped this run).
+- Check: snapshot xchk agree 6/6 age<45 + --landed-pending exit0 by 21:15 EST; 9485 verdict; Unit3 desc from Noema.

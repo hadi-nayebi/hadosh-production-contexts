@@ -123,6 +123,15 @@ try:
         elif _newest and 'fresh_check' in _ev and _newest not in _ev: _stale.append(_it.get('id')+':cites-old-check,newest='+_newest)
 except Exception as _e: _stale=['error:'+str(_e)[:60]]
 res['unit1_stale_evidence']=len(_stale); res['unit1_stale_evidence_ids']=_stale[:20]
+# REV-2043 RETURN: unit desc moves/keepout empty 2nd unit (unit-02 desc_v1 REV-1913, unit-03 desc_v1 31/31) -> count in code, PDF build must read 0.
+_descempty=[]
+for _df in sorted(glob.glob(os.path.join(os.path.dirname(os.path.dirname(D.rstrip('/'))),'context','units','unit-*','desc_*.json'))):
+    try:
+        _panels=json.load(open(_df)).get('panels',[])
+        _e=sum(1 for _pn in _panels if not _pn.get('moves') or not _pn.get('keepout'))
+        if _e: _descempty.append(os.path.basename(os.path.dirname(_df))+'/'+os.path.basename(_df)+':'+str(_e)+'/'+str(len(_panels)))
+    except Exception as _e: _descempty.append(os.path.basename(_df)+':error:'+str(_e)[:40])
+res['unit_desc_empty_moves']=len(_descempty); res['unit_desc_empty_move_ids']=_descempty[:20]
 res['effective'] = sum(1 for r in rev if r['effective'] == 'yes')
 res['wrong'] = sum(num(r.get('wrong') or r.get('verified_wrong')) for r in rev)
 res['checked'] = res['wrong'] + sum(num(r.get('ok') or r.get('verified_ok')) for r in rev)

@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B055-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done: B055 camera held static, explicit spline keys f/center 359.611242-368.063, continuity from B054 settle [inbox, author noema]",
+  "files": [
+   "system/scenes/section-zero/b051-055.json"
+  ],
+  "lines_added": null,
+  "author": "noema",
+  "branch": "muse/sz-next",
+  "commit": "92fbad76bb9b4851cc7363f639cd77e48c192dd4"
+ }
+]

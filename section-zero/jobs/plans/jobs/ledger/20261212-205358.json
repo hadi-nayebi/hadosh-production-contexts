@@ -1,0 +1,224 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-205030.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 92fbad7 ledger (1 jobs)",
+  "enqueued_at": 1797126630.7284257
+ },
+ {
+  "job_id": "TEAMWORK-LANDED-XCHK-2046",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-LANDED-XCHK-2046.md",
+   "hq/INSTRUCTION_PARITY.md",
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/3207.md",
+   "jobs/ctx/9485.md"
+  ],
+  "lines_added": 110,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TEAMWORK-LANDED-XCHK-2046.md": [
+    0,
+    543
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit41 landed-pending gate + verdicts 3207/9261/8774 + xchk 6/6",
+  "enqueued_at": 1797126678.1286597
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-UPDF-APPLY-U01-4.md",
+   "jobs/ctx/7174.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-UPDF-APPLY-U01-4.md": [
+    0,
+    216
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done",
+  "what": "review REV-2043",
+  "enqueued_at": 1797126685.2604535
+ },
+ {
+  "job_id": "LAYER-B055-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-LAYER-B055-3.md",
+   "jobs/ctx/3207.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-LAYER-B055-3.md": [
+    0,
+    454
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review REV-2043",
+  "enqueued_at": 1797126687.240309
+ },
+ {
+  "job_id": "AUDIT-B071-2020",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-AUDIT-B071-2020.md",
+   "jobs/ctx/9312.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-AUDIT-B071-2020.md": [
+    0,
+    389
+   ]
+  },
+  "steps": [],
+  "stage": "producer",
+  "status": "done",
+  "what": "review REV-2043",
+  "enqueued_at": 1797126688.9237027
+ },
+ {
+  "job_id": "TLDR-2027",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TLDR-2027.md",
+   "jobs/ctx/9361.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-TLDR-2027.md": [
+    0,
+    266
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-2043",
+  "enqueued_at": 1797126690.0443382
+ },
+ {
+  "job_id": "GAPCLOSE-2014",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-GAPCLOSE-2014.md",
+   "jobs/ctx/9315.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-GAPCLOSE-2014.md": [
+    0,
+    322
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-2043",
+  "enqueued_at": 1797126691.2621276
+ },
+ {
+  "job_id": "UPDF-DESC-U03-MOVES",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py",
+   "context/units/unit-03/review-desc_v1-reviews.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/9511.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "review-desc_v1-reviews.md": [
+    0,
+    359
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "fix row REV-2043",
+  "enqueued_at": 1797126737.5599053
+ },
+ {
+  "job_id": "SYNC-MERGE-2053",
+  "author": "ravi",
+  "files": [
+   "context/B088.md",
+   "context/B089.md",
+   "context/B097.md",
+   "jobs/ctx/8870.md",
+   "jobs/ctx/9166.md",
+   "jobs/ctx/9200.md",
+   "jobs/ctx/9231.md"
+  ],
+  "lines_added": 108,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B088.md": [
+    122381,
+    122875
+   ],
+   "B089.md": [
+    155747,
+    156065
+   ],
+   "B097.md": [
+    56287,
+    56602
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2053",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/build_pdf_u02_v2.py",
+   "context/units/unit-02/collage_u02.py",
+   "context/units/unit-02/consolidation_v2.json",
+   "context/units/unit-02/desc_v2.json",
+   "context/units/unit-02/grade_v2.py",
+   "context/units/unit-02/groundtruth/ASR_WORDS.json",
+   "context/units/unit-02/tools/sbs.py",
+   "context/units/unit-03/build_pdf_u03.py"
+  ],
+  "lines_added": 2981,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

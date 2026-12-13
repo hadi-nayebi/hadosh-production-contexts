@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Unit 2 v2 colour/geometry fidelity pass (deterministic, frame-driven, no generation), Unit 1 grade_v7 method.
+Per redone panel: (1) align the comic to its own ground-truth frame by edge correlation;
+(2) low-frequency colour transfer out = panel + blur(frame) - blur(panel), so tray felt, guide wood, rim and table
+colours follow the frame while the ink/cel detail stays; (3) the tray rim ring (one sage rim + one dark-green lip in
+the frame) is taken from the frame, cel-styled, so the comic never invents extra bands; (4) frame teal-green ink
+(numerals, number line, "c. 1600" text, compass) is re-coloured in the comic where the frame has it, so numerals are
+never black. usage: grade_v2.py <comic_dir> <out_dir> <n...>"""
+import sys, os, glob, numpy as np
+from PIL import Image, ImageFilter, ImageOps
+H = os.path.dirname(os.path.abspath(__file__))
+src, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
+W, HH = 1280, 720
+
+def edges(im): return np.asarray(im.convert('L').filter(ImageFilter.FIND_EDGES).filter(ImageFilter.GaussianBlur(2)), float)
+
+def align(fr, pa):
+    fe, pe = edges(fr), edges(pa); A = fe[60:660, 60:1220]; best = (-9, 0, 0)
+    for dy in range(-20, 21, 2):
+        for dx in range(-20, 21, 2):
+            B = pe[60 + dy:660 + dy, 60 + dx:1220 + dx]
+            s = ((A - A.mean()) * (B - B.mean())).sum() / (A.std() * B.std() * A.size + 1e-9)
+            if s > best[0]: best = (s, dx, dy)
+    s, dx, dy = best
+    sh = Image.new('RGB', (W, HH)); sh.paste(pa, (-dx, -dy))
+    a = np.asarray(sh).copy(); b = np.asarray(pa)
+    if dx > 0: a[:, W - dx:] = b[:, W - dx:]
+    if dx < 0: a[:, :-dx] = b[:, :-dx]
+    if dy > 0: a[HH - dy:] = b[HH - dy:]
+    if dy < 0: a[:-dy] = b[:-dy]
+    return Image.fromarray(a), s, dx, dy
+
+def styled(fr):
+    sm = fr.filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.SMOOTH_MORE)
+    po = Image.blend(sm, ImageOps.posterize(sm, 4), 0.5)
+    e = np.asarray(fr.convert('L').filter(ImageFilter.FIND_EDGES), float)
+    a = np.asarray(po, float); ink = (e > 38)[..., None]
+    return Image.fromarray(np.where(ink, a * 0.35, a).clip(0, 255).astype('uint8'))
+
+def tray_boxes(fa):
+    r, g, b = fa[..., 0], fa[..., 1], fa[..., 2]
+    green = (g > r + 2) & (g > b + 8) & (g > 100)
+    ys, xs = np.where(green)
+    ox0, oy0, ox1, oy1 = np.percentile(xs, 0.5), np.percentile(ys, 0.5), np.percentile(xs, 99.5), np.percentile(ys, 99.5)
+    return int(ox0), int(oy0), int(ox1), int(oy1)
+
+def ring_mask(box, inset=110, outset=6):
+    from PIL import ImageDraw
+    x0, y0, x1, y1 = box; m = Image.new('L', (W, HH), 0); d = ImageDraw.Draw(m)
+    d.rounded_rectangle([x0 - outset, y0 - outset, x1 + outset, y1 + outset], 34, fill=255)
+    d.rounded_rectangle([x0 + inset, y0 + inset, x1 - inset, y1 - inset], 18, fill=0)
+    return m.filter(ImageFilter.GaussianBlur(2))
+
+R = 16
+PATCH = {8: [(300, 230, 1060, 442)], 19: [(330, 440, 1070, 522)]}  # p08 rule-arm angle, p19 marker position (fresh_check_v1 content items)
+LOG = []
+for n in [int(v) for v in sys.argv[3:]]:
+    fr = Image.open(os.path.join(H, 'groundtruth/v1', f'p{n:02d}.jpg')).convert('RGB').resize((W, HH))
+    f = sorted(glob.glob(os.path.join(src, f'media-generation-u02-p{n:02d}-v2-*.jpg')))[-1]
+    pa = Image.open(f).convert('RGB').resize((W, HH), Image.LANCZOS)
+    pa, s, dx, dy = align(fr, pa)
+    fa, pa_ = np.asarray(fr, float), np.asarray(pa, float)
+    bf = np.asarray(fr.filter(ImageFilter.GaussianBlur(R)), float); bp = np.asarray(pa.filter(ImageFilter.GaussianBlur(R)), float)
+    o = (pa_ + bf - bp).clip(0, 255)
+    # (3) rim from frame
+    box = tray_boxes(fa)
+    if box[0] < 200: box = (265, 47, 1130, 684)  # cards at left (P23-P25) fool the green detector; tray is fixed in this unit
+    m = np.asarray(ring_mask(box), float)[..., None] / 255
+    st = np.asarray(styled(fr), float)
+    o = o * (1 - m) + st * m
+    # (3b) exact-content patches from the frame (Unit 1 v7 method): book corner on every panel + per-panel content fixes
+    from PIL import ImageDraw
+    pm = Image.new('L', (W, HH), 0); dd = ImageDraw.Draw(pm)
+    for bx in [(0, 0, 150, 240)] + PATCH.get(n, []): dd.rectangle(bx, fill=255)
+    pm = np.asarray(pm.filter(ImageFilter.GaussianBlur(6)), float)[..., None] / 255
+    o = o * (1 - pm) + st * pm
+    # (4) teal ink where the frame has teal ink
+    r, g, b = fa[..., 0], fa[..., 1], fa[..., 2]
+    teal = (g > r + 15) & (g > b + 3) & (g < 140) & (r < 90)
+    tm = np.asarray(Image.fromarray((teal * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1)), float)[..., None] / 255
+    lum = o.mean(axis=2, keepdims=True); dark = (lum < 110).astype(float)
+    tealcol = np.array([29, 75, 54], float) * (0.6 + 0.4 * lum / 110)
+    w = tm * dark
+    o = o * (1 - w) + tealcol * w
+    Image.fromarray(o.clip(0, 255).astype('uint8')).save(os.path.join(out, f'p{n:02d}.jpg'), quality=93)
+    LOG.append(f'p{n:02d} align s={s:.2f} dx={dx} dy={dy} tray={box} teal_px={int(teal.sum())}')
+print('\n'.join(LOG))

@@ -4161,6 +4161,82 @@ Evidence: snapshot gen 20:38 trajectories error; snapshot 374 v85 errors=[] traj
 | L-365 | not applied: no complete-spec gap closed this cycle; B083-B087 audits gaps_closed=0, no PLAN-decides + named execution-row closure made | 20:42 |
 | L-366 | not applied: audit rows under ## CYCLE2035 AUDIT (counted status unverified), gaps_closed=0, completeness.detail not run | 20:42 |
 
+## Applied-by — Context, L-365..L-368 (2026-12-12 20:50 EST, CTXREV-2043-1212)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-365 | applied: GAPCLOSE-2043 briefed PLAN-decides+execution-row for complete-spec gaps B025/B027/B028 | 20:50 |
+| L-366 | applied: gap worker briefed counted sections + needed_missing check (STABLE/PICTURE/AUDIO) | 20:50 |
+| L-367 | applied: newest unit files picked by mtime/position in dir listing, no max() over history; no hand-refreshed file in this lane's pick path | 20:50 |
+| L-368 | applied: transcript_check.py py_compile after edit before running (compile-ok quoted) | 20:50 |
+
+## L-369 · 2026-12-12 20:50 EST · Context — a checker whose id regex misses suffix beats invents defects on exact work
+- Mistake: transcript_check.py beat regex ^(B\d{3})(?:s\d)? dropped B035a (Hadi's bridge beat), so Unit 3 desc_v1 — exact against the locked transcript — read exit 1 with 2 orphan-panel defects; it also read TRANSCRIPT_v3.md instead of TRANSCRIPT_LOCKED.md.
+- Fix: regex ^(B\d{3}[a-z]?)(?:s\d)? + prefer TRANSCRIPT_LOCKED.md; unit-03 exit 0 (44 sentences/31 panels), unit-02 still exit 1 on real B019 defect, planted dropped-panel exit 1 naming B035a/B036.
+- How another lane applies it: any parser keyed on beat ids must accept suffix beats (B035a) and s-parts, and prefer the LOCKED file over newest version; test with a planted deletion, not only the clean case.
+- Evidence: plans/context/transcript_check.py, CTXREV-2043-1212.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught; checker fixed + planted test | 20:50 |
+
+## Applied-by — Teamwork, L-362..L-368 (2026-12-12 20:48 EST, sz-teamwork-audit audit41)
+- Applied L-362: gate on one path bypassed on another — new claim_gate.py --landed-pending checks _landed against shared row status, run before any done claim (row 9485).
+- Applied L-363: row 9485 minted only after max existing 9476 + grep HQ.json/Drive HQ = 0 for 9485; id re-read in file before jobcommit.
+- Applied L-364: xchk caught 9414 stale 'verdict: PENDING' header above its PASS block; named to Noema, not counted wrong.
+- Applied L-365: 3207/9261/8774 complete-spec verdicts flipped done, not left as gaps/awaiting review.
+- Applied L-366: verdict written in row body but front-matter status unflipped (3207) closes nothing counted — flip the counted field same run.
+- Applied L-367: gate_status_log judges newest cycle by file position; audit41 widened it to watchdog cycles that escaped by format, not time.
+- Applied L-368: claim_gate.py self-test exit 0 run before commit (json-slot planted fixed 3206->9998); trend py_compile gate flag 2044-1 remains Context's.
+
+## L-370 · 2026-12-12 20:48 EST · Teamwork — a landed row left unflipped is a dead handoff twice; gate _landed against row status, and a stale xchk vetoes fresh work
+Evidence: 3206 _landed 19:53 left pending until audit40 flipped it (L-361); 3207 _landed 20:44 entry 7a2e49250932 left done-unreviewed until audit41 — same fault, second time, so code not prose: claim_gate.py gate_landed_pending()/--landed-pending REFUSED real 3207 exit1 before flip, PASS after (row 9485). Same run: Noema effective 33 done/8 reviewed/7 effective in 60m beside Ravi xchk 1/6 at 15:39 (304m stale, flag 2044-2) — fresh xchk 6/6 agree (9411-9415+3207) appended to dispatcher LOG; a cross-check older than 45m is not evidence about today's verdicts. Also gate_status_log regex missed '- HH:MM watchdog-replacement dispatcher' cycles; widened, planted REFUSED/good PASS.
+Fix: run `python3 plans/context/claim_gate.py --landed-pending` before claiming done and at every cycle end; flip any _landed row done with verdict same run. Refresh xchk n>=5 whenever snapshot xchk age>45m and Noema effective is being judged.
+Check: --landed-pending exit0 and snapshot xchk agree 6/6 age<45m by 21:15 EST.
+
+## Applied-by — Teamwork, L-369 (2026-12-12 20:52 EST, sz-teamwork-audit audit41)
+- Applied L-369: gate regexes audited for format escapes same run — status-log gate missed watchdog cycles exactly as transcript_check missed B035a; planted bad case now refuses (row 9485).
+
+## Applied-by — Reviews, L-363..L-370 (2026-12-12 20:50 EST, REV-2043)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-363 | applied: redo/fix rows 9510/9511 minted O_EXCL with gap, ids re-read after write | 20:50 |
+| L-364 | applied: unit-03 desc checked against TRANSCRIPT_LOCKED (not newest), stale negations not credited | 20:50 |
+| L-365 | applied: 9361 verified PLAN-decides execution gaps B015 detail() plan_ready True, execution rows named | 20:50 |
+| L-366 | applied: 9315 closures in uncounted ## CLOCK counted playbook_defect, 9361 counted-section fix verified detail() | 20:50 |
+| L-367 | applied: newest unit files by mtime/position; no max() over log history | 20:50 |
+| L-368 | applied: jobstats.py py_compile after gate edit, compile-ok before reporting | 20:50 |
+| L-369 | applied: B035a suffix beat counted in desc review (31 panels incl B035a), locked file preferred | 20:50 |
+| L-370 | applied: see heading in file; verdicts re-measured from artifacts not producer prose | 20:50 |
+
+## L-371 · 2026-12-12 20:50 EST · Reviews — a unit desc with empty moves/keepout is a storyboard that cannot be checked; count it in code
+- Mistake (general): unit-02 desc_v1 moves/keepout empty (REV-1913), then unit-03 desc_v1 landed 20:42 with moves empty 31/31 and keepout empty 31/31 — text exact, but no panel says what moves meanwhile or what balloons must not cover, so fidelity review cannot pass the visual layer.
+- Fix: jobstats.py unit_desc_empty_moves gate counts desc_*.json files with any panel missing moves/keepout (now 2: unit-02 desc_v1 10/27, unit-03 desc_v1 31/31; py_compile ok); fix row 9511 UPDF-DESC-U03-MOVES.
+- How another lane applies it: desc builder fills moves+keepout per panel from live frames/JSON before PDF build; reviewer reads unit_desc_empty_moves=0 for that unit before scoring fidelity.
+- Evidence: plans/context/units/unit-03/desc_v1.json, review-desc_v1-reviews.md, plans/context/jobstats.py REV-2043 gate, row 9511.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught; gate added + fix row 9511 | 20:50 |
+
+## Applied-by — Learning, L-363..L-371 (2026-12-12 20:53 EST, LEARN-UNBLOCK-9491/9492)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-363 | applied: rows 9491/9492 minted with gap above max 9476, ids re-read before dispatch, no overwrite | 20:53 |
+| L-364 | applied: stale negations 'no ripple tool exists' (6197) / timing-insert needed (6136) re-checked against landed time_insert.py rows 6150/6200, both unblocked | 20:53 |
+| L-365 | applied: complete-spec execution items 6136/6197 flipped pending with builder spec, not left blocked as context gaps | 20:53 |
+| L-366 | applied: verdicts written in target rows AND front-matter status flipped blocked->pending same run, funnel blocked 4->2 counted | 20:53 |
+| L-367 | not relevant: no timestamp-max ordering in Learning census this run; funnel counts front matter only | 20:53 |
+| L-368 | applied: py_compile funnel.py/uptake_census.py/std_compact.py ok before reporting | 20:53 |
+| L-369 | not relevant: no beat-id parser edited; funnel row ids numeric, B035a not parsed this run | 20:53 |
+| L-370 | applied: no _landed Learning row left unflipped; 6136/6197 status flips counted in funnel | 20:53 |
+| L-371 | not relevant: Learning does not build unit desc/PDF; standards breaches only | 20:53 |
+
+## L-372 · 2026-12-12 20:52 EST · Learning — a blocked row's blocker expires when the tool it waited for lands elsewhere; re-check negations against landed rows
+- Mistake (general): ATOM 6197 sat blocked since 07:42 'no ripple tool exists' and 6136 since 05:10 needing a timing-insert, while work/6150/time_insert.py landed and was proven in rows 6150 (06:07) and 6200 (06:22) the same morning. Blocked status was treated as current for ~14 h.
+- Fix: LEARN-UNBLOCK-9491/9492 verified time_insert.py + 6150/6200 reviews, wrote exact builder specs (+0.70s insert, at-point, formula, verify), flipped both blocked->pending, reviews yes x2; funnel blocked 4->2.
+- How another lane applies it: every run, grep your blocked rows for 'no X exists / needs X' and search landed rows for X before reporting blocked; if X landed, unblock with the exact spec naming X, never re-report the stale blocker.
+- Evidence: plans/jobs/ctx/6136.md, 6197.md LEARNING VERDICTs 20:49; rows 9491/9492 reviews yes; funnel.py blocked 2.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught; 6136/6197 unblocked pending | 20:53 |
 ## Applied-by — Noema, L-361..L-363 (2026-12-12 20:43 EST, cycle2040, row 9429)
 Note: Noema already applied L-361..L-363 at cycle2020 20:25 (src/lessons.md Applied-by Noema L-356..L-363); r-180/r-181 still owed per HQ tail and cycle2035 applied only L-364..L-366, so this is a re-application table with cycle2035/2040 evidence, not a first application.
 | Lesson | Noema applied / not applied | Time |
