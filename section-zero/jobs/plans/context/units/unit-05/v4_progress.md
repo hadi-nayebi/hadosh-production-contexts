@@ -14,3 +14,9 @@ Next: P6–P9 (speed, ghosts, tags), P13–P18 slow reveal + 3D bend, P21–P25 
 - P17 bend: end directions = word − shared mean → curls back / down / up / forward around the origin.
 - P7 ghosts only on 3 fastest + 3 slowest, speed label back; P11/P12 desc = held film frames; desc "12 printed tags + unlabelled cutter dot".
 - Re-rendered lit (render_slot, one at a time): P4, P5, P6, P7, P8, P9, P15, P17, P18 done; P19–P27 + redo P3/P13/P14/P16 queued.
+
+## v8 (2026-12-13 ~13:55 EST)
+- Fresh check v7 (agent 4df88919): 19/27 CONFIRMED; OFF P3 P8 P9 P13 P16 P17 P19 P24.
+- Fixes: shafts 1.45x thicker, 32 samples (noise); P3 axes lit grey tubes, history axis shortened under the tag; P8 camera raised 13 deg; P9 axes positive halves only, thin grey lit, "history" label at its head; P12 NEW 3D head-on render (same layout P13 continues; P11 stays the held film frame); P16 low view from behind/below the far origin; P17 trireme given its own direction (dir_override), camera higher for depth, label moved off shafts; P19 head-on from the other side; P24 lettering moved off shafts.
+- All 23 render panels re-rendered through render_slot.sh (one hold per batch, queue waits ~20-35 min; two runtime restarts killed the chain, relaunched from the last RENDERED panel).
+- Pre-check PDF v4work/test_v8.pdf (21 pages, raw 72.5). Fresh check v8 by a different worker running -> fresh_check_v8.md.

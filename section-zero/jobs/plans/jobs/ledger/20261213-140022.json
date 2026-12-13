@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "CTXREV-1343-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/18166.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REF-U01 fill, pipeline rows, denominator gate L-591",
+  "enqueued_at": 1797188088.9056497
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-135759.json"
+  ],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 003fb5c ledger (2 jobs)",
+  "enqueued_at": 1797188279.5176888
+ },
+ {
+  "job_id": "SYNC-MERGE-1400",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/17811.md",
+   "jobs/ctx/17992.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1400",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4_progress.md",
+   "context/units/unit-07/render_v3/log_r07.txt",
+   "context/units/unit-07/render_v3/rt07.json",
+   "context/units/unit-12/v2work/render/p16.proj.json"
+  ],
+  "lines_added": 154,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "v4_progress.md": [
+    1704,
+    2640
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
