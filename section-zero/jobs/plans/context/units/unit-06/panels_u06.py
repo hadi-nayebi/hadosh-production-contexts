@@ -20,7 +20,8 @@ NEW = 'NEW (no take, no slot on staging): {}'
 P = [
  ('B057', ["Our workshop map had a limit."], '', None, 371.4, 'built'),
  ('B057', ["The houseboat and the cutter came close on size, age, and speed."], '', None, 375.1, 'built'),
- ('B058', ["One was designed to be a home.", "The other was built to patrol."], '', None, 379.1, 'built'),
+ ('B058', ["One was designed to be a home."], '', None, 377.4, 'built'),
+ ('B058', ["The other was built to patrol."], '', None, 379.1, 'built'),
  ('B058', ["Where could we put that difference on our three axes?"], '', None, 382.0, 'built'),
  ('B059', ["We could describe these boats with many more properties."], '', None, 385.4, 'built'),
  ('B059', ["We chose three because we can picture three dimensions at once."], '', None, 388.8, 'built'),

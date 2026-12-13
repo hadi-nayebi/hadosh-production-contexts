@@ -39,24 +39,40 @@
   "panel": 3,
   "beat": "B058",
   "balloons": [
-   "One was designed to be a home.",
-   "The other was built to patrol."
+   "One was designed to be a home."
   ],
   "balloon_text": [
-   "One was designed to be a home.",
-   "The other was built to patrol."
+   "One was designed to be a home."
   ],
   "note": "",
   "t0": 375.8,
+  "t1": 377.3,
+  "status": "built",
+  "frame_t": 377.4,
+  "frame": 11322,
+  "audio_owed": false,
+  "words": 7
+ },
+ {
+  "panel": 4,
+  "beat": "B058",
+  "balloons": [
+   "The other was built to patrol."
+  ],
+  "balloon_text": [
+   "The other was built to patrol."
+  ],
+  "note": "",
+  "t0": 377.62,
   "t1": 379.18,
   "status": "built",
   "frame_t": 379.1,
   "frame": 11373,
   "audio_owed": false,
-  "words": 13
+  "words": 6
  },
  {
-  "panel": 4,
+  "panel": 5,
   "beat": "B058",
   "balloons": [
    "Where could we put that difference on our three axes?"
@@ -74,7 +90,7 @@
   "words": 10
  },
  {
-  "panel": 5,
+  "panel": 6,
   "beat": "B059",
   "balloons": [
    "We could describe these boats with many more properties."
@@ -92,7 +108,7 @@
   "words": 9
  },
  {
-  "panel": 6,
+  "panel": 7,
   "beat": "B059",
   "balloons": [
    "We chose three because we can picture three dimensions at once."
@@ -110,7 +126,7 @@
   "words": 11
  },
  {
-  "panel": 7,
+  "panel": 8,
   "beat": "B059.1",
   "balloons": [
    "So let's choose a different three."
@@ -128,7 +144,7 @@
   "words": 6
  },
  {
-  "panel": 8,
+  "panel": 9,
   "beat": "B060",
   "balloons": [
    "Try price, how much a boat can carry, and the time people spend on board."
@@ -146,7 +162,7 @@
   "words": 15
  },
  {
-  "panel": 9,
+  "panel": 10,
   "beat": "B060",
   "balloons": [
    "Together, they turn boats with similar uses toward similar directions."
@@ -164,7 +180,7 @@
   "words": 10
  },
  {
-  "panel": 10,
+  "panel": 11,
   "beat": "B061",
   "balloons": [
    "Some boats carry goods."
@@ -182,7 +198,7 @@
   "words": 4
  },
  {
-  "panel": 11,
+  "panel": 12,
   "beat": "B061",
   "balloons": [
    "Others are built for sport or patrol."
@@ -200,7 +216,7 @@
   "words": 7
  },
  {
-  "panel": 12,
+  "panel": 13,
   "beat": "B061",
   "balloons": [
    "A cruise ship and a houseboat both make room for people to stay aboard."
@@ -218,7 +234,7 @@
   "words": 14
  },
  {
-  "panel": 13,
+  "panel": 14,
   "beat": "B062",
   "balloons": [
    "Look at the houseboat.",
@@ -238,7 +254,7 @@
   "words": 15
  },
  {
-  "panel": 14,
+  "panel": 15,
   "beat": "B062",
   "balloons": [
    "Where does that direction come from?"
@@ -256,7 +272,7 @@
   "words": 6
  },
  {
-  "panel": 15,
+  "panel": 16,
   "beat": "B063",
   "balloons": [
    "Let's take a copy of that little step back to the common origin."
@@ -274,7 +290,7 @@
   "words": 13
  },
  {
-  "panel": 16,
+  "panel": 17,
   "beat": "B063",
   "balloons": [
    "As the copy grows, it still points the same way."
@@ -292,7 +308,7 @@
   "words": 10
  },
  {
-  "panel": 17,
+  "panel": 18,
   "beat": "B064",
   "balloons": [
    "That step points toward the idea of a house."
@@ -310,7 +326,7 @@
   "words": 9
  },
  {
-  "panel": 18,
+  "panel": 19,
   "beat": "B064",
   "balloons": [
    "It is part of what makes the houseboat a boat you can live on."
@@ -328,7 +344,7 @@
   "words": 14
  },
  {
-  "panel": 19,
+  "panel": 20,
   "beat": "B065",
   "balloons": [
    "As we draw closer, the house arrow resolves into a cluster."
@@ -346,7 +362,7 @@
   "words": 11
  },
  {
-  "panel": 20,
+  "panel": 21,
   "beat": "B065",
   "balloons": [
    "The direction we followed was its average."

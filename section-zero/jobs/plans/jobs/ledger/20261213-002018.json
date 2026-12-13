@@ -1,0 +1,303 @@
+[
+ {
+  "job_id": "LEARN-VERIFY-6075",
+  "author": "ravi",
+  "files": [
+   "context/reports/10468.md",
+   "jobs/ctx/10468.md",
+   "jobs/ctx/6075.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "10468.md": [
+    0,
+    1178
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "verdict superseded-by-decision NOT fixed-in-film: 12 labels cut 560.4 -> 0 label nodes staging e064cfa0, GAPCLOSE-B086-1740 established set governs LAYER",
+  "enqueued_at": 1797139000.918844
+ },
+ {
+  "job_id": "ATOM-B030-DENSITY",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B030-DENSITY.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B030-DENSITY.md": [
+    0,
+    1209
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B030 window +0.08s, speech density 75.2->74.6%, spool 1797138963201 enqueued",
+  "enqueued_at": 1797139014.430638
+ },
+ {
+  "job_id": "CTX-RES-B087-2207R",
+  "author": "ravi",
+  "files": [
+   "context/B087.md",
+   "jobs/ctx/10373.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B087.md": [
+    138430,
+    138431
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review REV-0013 yes,corrected",
+  "enqueued_at": 1797139044.4017417
+ },
+ {
+  "job_id": "CTX-RES-B088-2207R",
+  "author": "ravi",
+  "files": [
+   "context/B088.md",
+   "jobs/ctx/10374.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B088.md": [
+    128155,
+    128156
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review REV-0013 yes,corrected",
+  "enqueued_at": 1797139052.2979517
+ },
+ {
+  "job_id": "CTX-RES-B089-2207R",
+  "author": "ravi",
+  "files": [
+   "context/B089.md",
+   "jobs/ctx/10375.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B089.md": [
+    160161,
+    160162
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review REV-0013 yes,corrected",
+  "enqueued_at": 1797139058.4246266
+ },
+ {
+  "job_id": "CTX-RES-B092-2207R",
+  "author": "ravi",
+  "files": [
+   "context/B092.md",
+   "jobs/ctx/10376.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B092.md": [
+    141392,
+    141422
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review REV-0013 yes,corrected",
+  "enqueued_at": 1797139066.0109985
+ },
+ {
+  "job_id": "CTX-RES-B093-2207R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10377.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review REV-0013 yes,corrected",
+  "enqueued_at": 1797139077.3018389
+ },
+ {
+  "job_id": "LEARN-VERIFY-6076",
+  "author": "ravi",
+  "files": [
+   "context/reports/10478.md",
+   "jobs/ctx/10478.md",
+   "jobs/ctx/6076.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "10478.md": [
+    0,
+    955
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "verify 6076 B066 pacing gap 1.45s cut -> 0.650s staged in band, effective yes",
+  "enqueued_at": 1797139094.6967378
+ },
+ {
+  "job_id": "SYNC-MERGE-0020",
+  "author": "ravi",
+  "files": [
+   "context/B057.md",
+   "context/B058.md",
+   "context/B059.md",
+   "context/B061.md",
+   "context/B062.md",
+   "context/B063.md",
+   "context/B064.md",
+   "context/B065.md",
+   "jobs/ctx/0004.md",
+   "jobs/ctx/0007.md",
+   "jobs/ctx/0008.md",
+   "jobs/ctx/0010.md",
+   "jobs/ctx/0011.md",
+   "jobs/ctx/0053.md",
+   "jobs/ctx/10311.md",
+   "jobs/ctx/10328.md",
+   "jobs/ctx/10345.md",
+   "jobs/ctx/1823.md",
+   "jobs/ctx/1824.md",
+   "jobs/ctx/1825.md",
+   "jobs/ctx/1826.md",
+   "jobs/ctx/1827.md",
+   "jobs/ctx/1830.md",
+   "jobs/ctx/1831.md",
+   "jobs/ctx/1964.md",
+   "jobs/ctx/1965.md",
+   "jobs/ctx/1967.md",
+   "jobs/ctx/1968.md",
+   "jobs/ctx/1969.md",
+   "jobs/ctx/1975.md",
+   "jobs/ctx/2205.md",
+   "jobs/ctx/2206.md",
+   "jobs/ctx/2207.md",
+   "jobs/ctx/2313.md",
+   "jobs/ctx/5033.md",
+   "jobs/ctx/6981.md",
+   "jobs/ctx/6986.md"
+  ],
+  "lines_added": 330,
+  "lines_removed": 67,
+  "beat_bytes": {
+   "B057.md": [
+    101363,
+    101781
+   ],
+   "B058.md": [
+    102992,
+    103410
+   ],
+   "B059.md": [
+    122471,
+    122889
+   ],
+   "B061.md": [
+    132353,
+    133444
+   ],
+   "B062.md": [
+    93403,
+    93821
+   ],
+   "B063.md": [
+    103413,
+    103831
+   ],
+   "B064.md": [
+    111986,
+    112404
+   ],
+   "B065.md": [
+    131526,
+    131944
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 37 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0020",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/B107-ALT-a.md",
+   "context/INTAKE_MAP.md",
+   "context/STATS.csv",
+   "context/jobcommit.py",
+   "context/transcript_check.py",
+   "context/units/unit-03/appendix_v3.json",
+   "context/units/unit-03/build_pdf_u03_v3.py",
+   "context/units/unit-03/consolidation_v3.json",
+   "context/units/unit-03/review-desc_v3-reviews.md",
+   "context/units/unit-04/build_pdf_u04.py",
+   "context/units/unit-04/consolidation_v2.json",
+   "context/units/unit-04/fresh_check_v5.md",
+   "context/units/unit-04/make_consol_v1.py",
+   "context/units/unit-06/desc_check_0013.md",
+   "context/units/unit-06/grade_v1_u06.py",
+   "context/units/unit-06/panels_u06.py",
+   "context/units/unit-06/panels_v1.json",
+   "context/units/unit-06/restore_boxes_u06.py",
+   "context/units/unit-06/restore_boxes_v1.json",
+   "hq/HQ.json"
+  ],
+  "lines_added": 1192,
+  "lines_removed": 54,
+  "beat_bytes": {
+   "B107-ALT-a.md": [
+    3871,
+    3871
+   ],
+   "INTAKE_MAP.md": [
+    7682,
+    8250
+   ],
+   "review-desc_v3-reviews.md": [
+    0,
+    463
+   ],
+   "fresh_check_v5.md": [
+    0,
+    7407
+   ],
+   "desc_check_0013.md": [
+    0,
+    7693
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 21 drifted text files"
+ }
+]

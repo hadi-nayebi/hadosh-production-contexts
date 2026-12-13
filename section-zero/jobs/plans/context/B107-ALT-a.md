@@ -4,7 +4,7 @@ collection: b106-110
 alt_of: B107
 fork_id: FORK-3
 plan_ready: no
-gaps_open: 0
+gaps_open: 1
 updated: "2026-12-12 23:47"
 ---
 # B107-ALT-a — ALTERNATE BEAT (FORK-3, path a: River bank (context wins))

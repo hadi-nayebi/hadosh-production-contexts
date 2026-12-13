@@ -8,7 +8,7 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(
 import lettering as Lt
 from PIL import Image, ImageDraw, ImageFont
 fr, out, ver = sys.argv[1:4]
-D = json.load(open(os.path.join(H, 'desc_v1.json'))); C = json.load(open(os.path.join(H, 'consolidation_v1.json'))); P = D['panels']
+D = json.load(open(os.path.join(H, 'desc_v1.json'))); C = json.load(open(os.path.join(H, 'consolidation_v2.json'))); P = D['panels']
 W, HH = 3508, 2480; MM = W / 297
 F = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; FB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 fnt = lambda s, b=False: ImageFont.truetype(FB if b else F, s)

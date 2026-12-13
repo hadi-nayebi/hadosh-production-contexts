@@ -185,6 +185,20 @@ def short_review_block(text):
         return sorted(_REQ19 - keys)
     return []
 
+_OLD_LETTER = {'B035a':'B035.1','B049a':'B049.1','B052a':'B052.1','B053a':'B053.1','B075a':'B075.1','B079a':'B079.1','B082a':'B082.1','B082b':'B082.2','B082c':'B082.3','B082d':'B082.4','B086a':'B086.1','B086b':'B086.2','B086c':'B086.3','B086d':'B086.4','B086e':'B086.5','B092a':'B092.1','B092b':'B092.2','B094a':'B094.1','B094b':'B094.2','B094c':'B094.3','B094d':'B094.4','B094e':'B094.5','B094f':'B094.6','B094g':'B094.7','B094h':'B094.8','B094i':'B094.9','B094j':'B094.10','B097a':'B097.1'}
+def old_letter_on_pass_lines(text, job_id):
+    """OLD-LETTER GATE (REV-0013 RETURN, L-406 repeat): new bullets in rows
+    10373-10377 wrote B086e/B092a/B092b/B094e after the point rename.
+    Only lines carrying this job's own pass tag are judged, so legacy
+    history in the same beat file never trips it. Returns [(old,new)]."""
+    out=[]
+    for ln in text.splitlines():
+        if f'pass: {job_id}' not in ln: continue
+        for old,new in _OLD_LETTER.items():
+            if re.search(rf'\b{old}\b', ln): out.append((old,new))
+    return sorted(set(out))
+
+
 def main(argv):
     if len(argv) < 2 or argv[0].startswith('-'):
         print(__doc__); return 1
@@ -310,6 +324,13 @@ def main(argv):
     _short = short_review_block(jt)
     if _short and status == 'done':
         print(f'jobcommit: REFUSED {job_id} - review block missing keys {", ".join(_short)}; write the full 19-key measured block, then commit again'); return 14
+    # OLD-LETTER GATE (REV-0013): see old_letter_on_pass_lines.
+    for _f in files:
+        if _f.endswith('.md'):
+            _ol = old_letter_on_pass_lines(open(_f, errors='ignore').read(), job_id)
+            if _ol:
+                print(f'jobcommit: REFUSED {job_id} - old letter ids on own pass lines in {os.path.basename(_f)}: ' + ', '.join(f'{a}->{b}' for a,b in _ol) + '; rewrite to point ids (BEAT_IDS.md), then commit again')
+                return 15
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)
