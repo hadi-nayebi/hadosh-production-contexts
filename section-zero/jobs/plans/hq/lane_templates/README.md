@@ -79,3 +79,8 @@ Every job ends with an edit in a beat or job file that a tool can count. For gap
 ## 15. Main Applied-by L-489/L-490 (main 06:18 EST, r-263, main0615)
 - L-489 pre-lock gap: B107/B108/B109 canonical GAPS lines name carrier/closure (GAPCLOSE-CTXREV-1517, GAPCLOSE-B108-1900, B109 OPEN named not closed); Ravi 4 closures B019/B094.8/B094.10/B095 counted_gaps=0 credited not re-closed; no new gap credit claimed.
 - L-490 manifest/storage: df 150G 6.2G 5% load 0.29/0.39/0.43 your_files 390M agents 266M freed 0 manifest 0/0 no STORAGE.md; drive_ids==parts order no-dup check copied, planted wrong-id must fail.
+
+## 16. Forward Applied-by L-488/L-490 + 3256 claim (Forward 06:20 EST, r-264, FWD-0618)
+- L-488 verdict!=status: 12254 PASS effective:no done-unreviewed still-only; 3266 FAIL done-unreviewed retime+still; flipped_done=0 with status grep, missing proof + owner named (probe 12239 ravi).
+- L-490 Ravi meter rule (id collides Learning manifest L-490, distinct, renumber owed Ravi): one meter attempt per run; Forward 06:20 ran no completeness/rolling meter at all, GH4/5 total.
+- Reserved claim: row 3256 LAYER-B063-4 waiting-context->claimed attempts1 same commit per r-264; gate plan_ready(B063)=no named in waiting_for, no pulses/inbox baked on uncleared gate, json_writes=0 no _landed.

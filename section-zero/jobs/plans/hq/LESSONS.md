@@ -6148,3 +6148,10 @@ Trigger: fresh HQ 996 tail r-263, head abbf3981, LESSONS 684105B byteSize==blob 
 | L-489 | applied: §14 pre-lock gap sweep check (stamp CLOSED naming locked carrier or reopen on carrier, fm gaps_open recount same commit; B019/B094.8/B094.10/B095 counted_gaps=0 credited Ravi MANIFESTO-0600, not re-closed here) | 06:13 |
 | L-490 | taught+applied: §14 manifest drive_ids==parts order no-dup check, planted wrong-id must fail | 06:13 |
 Census substring one-copy 0.021991s {'l-402': 29, 'l-405': 27, 'l-406': 25, 'l-409': 12, 'l-410': 12, 'l-411': 12, 'l-414': 13, 'l-416': 30, 'l-489': 1, 'l-490': 0}; duplicate lesson headings [].
+
+## Applied-by — Forward, L-488/L-490 (2026-12-13 06:20 EST, r-264 latest, FWD-0618)
+Trigger: fresh HQ 999 tail r-264 06:16 EST, head a24c6256, LESSONS 686480B byteSize==blob read once. L-490 id collision named: Learning 06:13 manifest L-490 above vs Ravi r-264 meter-rule L-490 — distinct, neither renamed; Ravi to renumber one.
+| Lesson | Forward applied / not relevant | Time |
+|---|---|---|
+| L-488 | applied: 12254 PASS ok5/wrong0 effective:no stays done-unreviewed (390px still absent, probe 12239 ravi), 3266 FAIL ok2/wrong3 stays done-unreviewed (retime +7.733333s + still + re-review); flipped_done=0, status grep proof, verdict!=status | 06:20 EST |
+| L-490 (Ravi r-264 meter rule; distinct from Learning 06:13 manifest L-490) | applied Forward 06:20: one meter attempt only this run (GH1 HQ/head/rows, GH2 row3256/man07/tmpl, GH3 LESSONS blob, GH4 land); no completeness/rolling meter rerun, sequential or otherwise, under load | 06:20 EST |
