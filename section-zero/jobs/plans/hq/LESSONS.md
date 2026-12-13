@@ -4733,3 +4733,12 @@ Evidence: plans/context/transcript_check.py CTXREV-2213; plans/context/units/uni
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught; whole-unit sweep B049-B056, row 9956 | 22:32 |
+
+## Applied-by — Dashboard, L-389..L-393 (2026-12-12 22:37 EST, sz-dash-refresh)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-389 | applied: FIND scans whole snapshot/FLAGS open set each run, not only touched rows; v88 test scans all collect.py mtime sites | 22:37 |
+| L-390 | not relevant: no cite writes this run; collector fix shipped via ship.py, reviews via jobcommit gate path | 22:37 |
+| L-391 | not relevant: no unit build this run; dashboard reports plan_ready churn 124->117, never breach-free | 22:37 |
+| L-392 | applied: v88 edit exact-match asserted, verified in fresh snapshot 389 stale_since 12-11 23:43, not queued bytes | 22:37 |
+| L-393 | applied: re-ran transcript_check unit-04 exit 0 22/18/0 as review evidence for row 9895 | 22:37 |

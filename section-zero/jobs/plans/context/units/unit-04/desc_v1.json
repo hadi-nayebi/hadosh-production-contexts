@@ -39,6 +39,7 @@
      0.24
     ]
    ],
+   "occ_frame": 1,
    "img": "p01.jpg",
    "words": 4,
    "proposed": "Keep the drop, but land it as Hadi's 'grid lift': the written grid peels up off the tray as a neon floating sheet while the window racks out of focus, so the eye locks on the tabletop (walkthrough step 1; ARC-4 'above the tabletop, background blurs')."
@@ -75,6 +76,7 @@
      0.24
     ]
    ],
+   "occ_frame": 2,
    "img": "p02.jpg",
    "words": 11,
    "proposed": "Keep the drop, but land it as Hadi's 'grid lift': the written grid peels up off the tray as a neon floating sheet while the window racks out of focus, so the eye locks on the tabletop (walkthrough step 1; ARC-4 'above the tabletop, background blurs')."
@@ -141,6 +143,7 @@
      0.6
     ]
    ],
+   "occ_frame": 3,
    "img": "p03.jpg",
    "words": 7,
    "proposed": "On \"reference speed\" pulse the floating grid once (one brightness breath) so the viewer knows THAT sheet is the zero; then the two similar arrows split, one up, one down, on their own words (walkthrough step 2)."
@@ -209,6 +212,7 @@
      0.6
     ]
    ],
+   "occ_frame": 4,
    "img": "p04.jpg",
    "words": 10,
    "proposed": "On \"reference speed\" pulse the floating grid once (one brightness breath) so the viewer knows THAT sheet is the zero; then the two similar arrows split, one up, one down, on their own words (walkthrough step 2)."
@@ -275,6 +279,7 @@
      0.6
     ]
    ],
+   "occ_frame": 5,
    "img": "p05.jpg",
    "words": 4,
    "proposed": "Hold the speedboat still until \"Watch\"; rise only on \"rise\" (today it starts ~1 s early), and pulse the foot ring once on \"tray\" while it stays put, so 'speed changes without touching size or history' is seen, not told."
@@ -343,6 +348,7 @@
      0.6
     ]
    ],
+   "occ_frame": 6,
    "img": "p06.jpg",
    "words": 14,
    "proposed": "Hold the speedboat still until \"Watch\"; rise only on \"rise\" (today it starts ~1 s early), and pulse the foot ring once on \"tray\" while it stays put, so 'speed changes without touching size or history' is seen, not told."
@@ -365,10 +371,88 @@
    "moves": "The boats and grid clear; a flower of arrows grows ray by ray from one point above the tray, each with a cream name tag (12 tags at 276.65 s; the 13th, \"cutter\", is in by 278.6 s).",
    "keepout": [
     [
-     0.2,
+     0.20500000000000002,
+     -0.02,
+     0.42000000000000004,
+     0.12000000000000001
+    ],
+    [
+     0.05499999999999999,
+     0.05,
+     0.255,
+     0.18
+    ],
+    [
+     0.355,
+     0.05,
+     0.5750000000000001,
+     0.18
+    ],
+    [
+     0.485,
+     0.15000000000000002,
+     0.635,
+     0.27
+    ],
+    [
+     0.595,
+     0.14,
+     0.775,
+     0.26
+    ],
+    [
+     0.53,
+     0.25,
      0.72,
-     0.52,
-     0.84
+     0.37
+    ],
+    [
+     0.625,
+     0.33999999999999997,
+     0.8,
+     0.46
+    ],
+    [
+     0.655,
+     0.43,
+     0.8300000000000001,
+     0.55
+    ],
+    [
+     0.195,
+     0.36,
+     0.35000000000000003,
+     0.48000000000000004
+    ],
+    [
+     0.26,
+     0.44999999999999996,
+     0.41000000000000003,
+     0.5700000000000001
+    ],
+    [
+     0.23500000000000001,
+     0.5599999999999999,
+     0.405,
+     0.68
+    ],
+    [
+     0.16,
+     0.63,
+     0.38,
+     0.75
+    ],
+    [
+     0.31,
+     0.64,
+     0.46,
+     0.76
+    ],
+    [
+     0.2,
+     0.08,
+     0.62,
+     0.58
     ]
    ],
    "zones": [
@@ -386,6 +470,7 @@
     ]
    ],
    "free_below": 0.76,
+   "occ_frame": 7,
    "img": "p07.jpg",
    "words": 15,
    "proposed": "Grow exactly 13 rays one after another with a soft tick per ray and land on 13 labelled tags, the first full 13-arrow local view."
@@ -406,7 +491,98 @@
    "frame": 8380,
    "audio_owed": false,
    "moves": "Camera-flash on \"picture\" (278.62 s); a cream-bordered snapshot of the 13-ray map fills the frame (278.6 s, groundtruth/v1/p08_peak.jpg), then shrinks toward the lower right; the panel shows it mid-shrink at 279.33 s, settled as a small keepsake card by 279.7 s.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.20500000000000002,
+     -0.02,
+     0.42000000000000004,
+     0.12000000000000001
+    ],
+    [
+     0.05499999999999999,
+     0.05,
+     0.255,
+     0.18
+    ],
+    [
+     0.355,
+     0.05,
+     0.5750000000000001,
+     0.18
+    ],
+    [
+     0.485,
+     0.15000000000000002,
+     0.635,
+     0.27
+    ],
+    [
+     0.595,
+     0.14,
+     0.775,
+     0.26
+    ],
+    [
+     0.53,
+     0.25,
+     0.72,
+     0.37
+    ],
+    [
+     0.625,
+     0.33999999999999997,
+     0.8,
+     0.46
+    ],
+    [
+     0.655,
+     0.43,
+     0.8300000000000001,
+     0.55
+    ],
+    [
+     0.195,
+     0.36,
+     0.35000000000000003,
+     0.48000000000000004
+    ],
+    [
+     0.26,
+     0.44999999999999996,
+     0.41000000000000003,
+     0.5700000000000001
+    ],
+    [
+     0.23500000000000001,
+     0.5599999999999999,
+     0.405,
+     0.68
+    ],
+    [
+     0.16,
+     0.63,
+     0.38,
+     0.75
+    ],
+    [
+     0.31,
+     0.64,
+     0.46,
+     0.76
+    ],
+    [
+     0.2,
+     0.08,
+     0.62,
+     0.58
+    ],
+    [
+     0.69,
+     0.48,
+     0.96,
+     0.76
+    ]
+   ],
    "zones": [
     [
      0.66,
@@ -415,6 +591,8 @@
      0.94
     ]
    ],
+   "free_below": 0.78,
+   "occ_frame": 8,
    "img": "p08.jpg",
    "words": 8,
    "proposed": "Shutter click + flash, the snapshot develops (warm fade-in) and slides next to the first photo from Unit 3 as a pair of cards, the two photos the computer will rebuild in Unit 5."
@@ -437,10 +615,88 @@
    "moves": "Held still: 13-ray flower, fixed camera, keepsake card lower right; a deliberate search silence follows the question.",
    "keepout": [
     [
-     0.2,
+     0.20500000000000002,
+     -0.02,
+     0.42000000000000004,
+     0.12000000000000001
+    ],
+    [
+     0.05499999999999999,
+     0.05,
+     0.255,
+     0.18
+    ],
+    [
+     0.355,
+     0.05,
+     0.5750000000000001,
+     0.18
+    ],
+    [
+     0.485,
+     0.15000000000000002,
+     0.635,
+     0.27
+    ],
+    [
+     0.595,
+     0.14,
+     0.775,
+     0.26
+    ],
+    [
+     0.53,
+     0.25,
      0.72,
-     0.52,
-     0.84
+     0.37
+    ],
+    [
+     0.625,
+     0.33999999999999997,
+     0.8,
+     0.46
+    ],
+    [
+     0.655,
+     0.43,
+     0.8300000000000001,
+     0.55
+    ],
+    [
+     0.195,
+     0.36,
+     0.35000000000000003,
+     0.48000000000000004
+    ],
+    [
+     0.26,
+     0.44999999999999996,
+     0.41000000000000003,
+     0.5700000000000001
+    ],
+    [
+     0.23500000000000001,
+     0.5599999999999999,
+     0.405,
+     0.68
+    ],
+    [
+     0.16,
+     0.63,
+     0.38,
+     0.75
+    ],
+    [
+     0.31,
+     0.64,
+     0.46,
+     0.76
+    ],
+    [
+     0.2,
+     0.08,
+     0.62,
+     0.58
     ]
    ],
    "zones": [
@@ -458,6 +714,7 @@
     ]
    ],
    "free_below": 0.76,
+   "occ_frame": 9,
    "img": "p09.jpg",
    "words": 9,
    "proposed": "Search hold: the camera breathes in ~3% toward the flower and the 13 tags shimmer once in turn, inviting the viewer to find the pair before B042 names it."
@@ -480,10 +737,88 @@
    "moves": "One focus ease 284.07-284.75 s: the other 11 rays and tags dim, houseboat + cutter rays turn dark green with light-green tags (tip rings peak 284.44 / 285.62 per JSON); the keepsake card departs 283.41-283.94 s.",
    "keepout": [
     [
-     0.2,
+     0.20500000000000002,
+     -0.02,
+     0.42000000000000004,
+     0.12000000000000001
+    ],
+    [
+     0.05499999999999999,
+     0.05,
+     0.255,
+     0.18
+    ],
+    [
+     0.355,
+     0.05,
+     0.5750000000000001,
+     0.18
+    ],
+    [
+     0.485,
+     0.15000000000000002,
+     0.635,
+     0.27
+    ],
+    [
+     0.595,
+     0.14,
+     0.775,
+     0.26
+    ],
+    [
+     0.53,
+     0.25,
      0.72,
-     0.52,
-     0.84
+     0.37
+    ],
+    [
+     0.625,
+     0.33999999999999997,
+     0.8,
+     0.46
+    ],
+    [
+     0.655,
+     0.43,
+     0.8300000000000001,
+     0.55
+    ],
+    [
+     0.195,
+     0.36,
+     0.35000000000000003,
+     0.48000000000000004
+    ],
+    [
+     0.26,
+     0.44999999999999996,
+     0.41000000000000003,
+     0.5700000000000001
+    ],
+    [
+     0.23500000000000001,
+     0.5599999999999999,
+     0.405,
+     0.68
+    ],
+    [
+     0.16,
+     0.63,
+     0.38,
+     0.75
+    ],
+    [
+     0.31,
+     0.64,
+     0.46,
+     0.76
+    ],
+    [
+     0.2,
+     0.08,
+     0.62,
+     0.58
     ]
    ],
    "zones": [
@@ -501,6 +836,7 @@
     ]
    ],
    "free_below": 0.76,
+   "occ_frame": 10,
    "img": "p10.jpg",
    "words": 7,
    "proposed": "Dim the other 11 and let the houseboat and cutter tags slide a few px toward each other as their rays go green (closeness made visible)."
@@ -530,6 +866,7 @@
      0.97
     ]
    ],
+   "occ_frame": 11,
    "img": "p11.jpg",
    "words": 5,
    "proposed": "Build the picture (today black): on \"patrols the coast\" a tiny cutter wake streaks under its tag; on \"size, history, and speed\" the three numbers light in turn on both arrows."
@@ -559,6 +896,7 @@
      0.97
     ]
    ],
+   "occ_frame": 12,
    "img": "p12.jpg",
    "words": 14,
    "proposed": "Build the picture (today black): on \"patrols the coast\" a tiny cutter wake streaks under its tag; on \"size, history, and speed\" the three numbers light in turn on both arrows."
@@ -583,10 +921,88 @@
    "moves": "The flower returns in the selected-pair state (pair green, others dim), camera fixed; a white SKELETON placeholder caption with the beat's words sits over the middle of the picture. No hull/cabin light yet. AUDIO OWED: take says \"Where does that show up?\"",
    "keepout": [
     [
-     0.2,
+     0.20500000000000002,
+     -0.02,
+     0.42000000000000004,
+     0.12000000000000001
+    ],
+    [
+     0.05499999999999999,
+     0.05,
+     0.255,
+     0.18
+    ],
+    [
+     0.355,
+     0.05,
+     0.5750000000000001,
+     0.18
+    ],
+    [
+     0.485,
+     0.15000000000000002,
+     0.635,
+     0.27
+    ],
+    [
+     0.595,
+     0.14,
+     0.775,
+     0.26
+    ],
+    [
+     0.53,
+     0.25,
      0.72,
-     0.52,
-     0.84
+     0.37
+    ],
+    [
+     0.625,
+     0.33999999999999997,
+     0.8,
+     0.46
+    ],
+    [
+     0.655,
+     0.43,
+     0.8300000000000001,
+     0.55
+    ],
+    [
+     0.195,
+     0.36,
+     0.35000000000000003,
+     0.48000000000000004
+    ],
+    [
+     0.26,
+     0.44999999999999996,
+     0.41000000000000003,
+     0.5700000000000001
+    ],
+    [
+     0.23500000000000001,
+     0.5599999999999999,
+     0.405,
+     0.68
+    ],
+    [
+     0.16,
+     0.63,
+     0.38,
+     0.75
+    ],
+    [
+     0.31,
+     0.64,
+     0.46,
+     0.76
+    ],
+    [
+     0.2,
+     0.08,
+     0.62,
+     0.58
     ]
    ],
    "zones": [
@@ -604,6 +1020,7 @@
     ]
    ],
    "free_below": 0.76,
+   "occ_frame": 10,
    "img": "p13.jpg",
    "words": 15,
    "proposed": "On \"designed to be a home\" a warm cabin light glows in the houseboat; on \"Where does that purpose show up?\" the camera orbits slowly around the pair, looking for a direction that is not there."
@@ -628,6 +1045,90 @@
    "moves": "Handwritten dark-green \"[ size, history, speed ]\" appears on the tray under the pair (present by 298.4 s). No arrow moves on \"this way\" / \"lift it\": the picture is held.",
    "keepout": [
     [
+     0.20500000000000002,
+     -0.02,
+     0.42000000000000004,
+     0.12000000000000001
+    ],
+    [
+     0.05499999999999999,
+     0.05,
+     0.255,
+     0.18
+    ],
+    [
+     0.355,
+     0.05,
+     0.5750000000000001,
+     0.18
+    ],
+    [
+     0.485,
+     0.15000000000000002,
+     0.635,
+     0.27
+    ],
+    [
+     0.595,
+     0.14,
+     0.775,
+     0.26
+    ],
+    [
+     0.53,
+     0.25,
+     0.72,
+     0.37
+    ],
+    [
+     0.625,
+     0.33999999999999997,
+     0.8,
+     0.46
+    ],
+    [
+     0.655,
+     0.43,
+     0.8300000000000001,
+     0.55
+    ],
+    [
+     0.195,
+     0.36,
+     0.35000000000000003,
+     0.48000000000000004
+    ],
+    [
+     0.26,
+     0.44999999999999996,
+     0.41000000000000003,
+     0.5700000000000001
+    ],
+    [
+     0.23500000000000001,
+     0.5599999999999999,
+     0.405,
+     0.68
+    ],
+    [
+     0.16,
+     0.63,
+     0.38,
+     0.75
+    ],
+    [
+     0.31,
+     0.64,
+     0.46,
+     0.76
+    ],
+    [
+     0.2,
+     0.08,
+     0.62,
+     0.58
+    ],
+    [
      0.2,
      0.72,
      0.52,
@@ -649,6 +1150,7 @@
     ]
    ],
    "free_below": 0.76,
+   "occ_frame": 14,
    "img": "p14.jpg",
    "words": 13,
    "proposed": "Act the three moves: the houseboat chip slides along size, then along history, then lifts on speed, each axis lighting as it moves, and returns; purpose has nowhere to go."
@@ -671,6 +1173,90 @@
    "moves": "Held, pixel-identical to the previous panel: no lift gesture on \"Lift it\".",
    "keepout": [
     [
+     0.20500000000000002,
+     -0.02,
+     0.42000000000000004,
+     0.12000000000000001
+    ],
+    [
+     0.05499999999999999,
+     0.05,
+     0.255,
+     0.18
+    ],
+    [
+     0.355,
+     0.05,
+     0.5750000000000001,
+     0.18
+    ],
+    [
+     0.485,
+     0.15000000000000002,
+     0.635,
+     0.27
+    ],
+    [
+     0.595,
+     0.14,
+     0.775,
+     0.26
+    ],
+    [
+     0.53,
+     0.25,
+     0.72,
+     0.37
+    ],
+    [
+     0.625,
+     0.33999999999999997,
+     0.8,
+     0.46
+    ],
+    [
+     0.655,
+     0.43,
+     0.8300000000000001,
+     0.55
+    ],
+    [
+     0.195,
+     0.36,
+     0.35000000000000003,
+     0.48000000000000004
+    ],
+    [
+     0.26,
+     0.44999999999999996,
+     0.41000000000000003,
+     0.5700000000000001
+    ],
+    [
+     0.23500000000000001,
+     0.5599999999999999,
+     0.405,
+     0.68
+    ],
+    [
+     0.16,
+     0.63,
+     0.38,
+     0.75
+    ],
+    [
+     0.31,
+     0.64,
+     0.46,
+     0.76
+    ],
+    [
+     0.2,
+     0.08,
+     0.62,
+     0.58
+    ],
+    [
      0.2,
      0.72,
      0.52,
@@ -692,6 +1278,7 @@
     ]
    ],
    "free_below": 0.76,
+   "occ_frame": 15,
    "img": "p15.jpg",
    "words": 6,
    "proposed": "Act the three moves: the houseboat chip slides along size, then along history, then lifts on speed, each axis lighting as it moves, and returns; purpose has nowhere to go."
@@ -714,6 +1301,90 @@
    "moves": "Held, pixel-identical: no slot opens for a fourth number.",
    "keepout": [
     [
+     0.20500000000000002,
+     -0.02,
+     0.42000000000000004,
+     0.12000000000000001
+    ],
+    [
+     0.05499999999999999,
+     0.05,
+     0.255,
+     0.18
+    ],
+    [
+     0.355,
+     0.05,
+     0.5750000000000001,
+     0.18
+    ],
+    [
+     0.485,
+     0.15000000000000002,
+     0.635,
+     0.27
+    ],
+    [
+     0.595,
+     0.14,
+     0.775,
+     0.26
+    ],
+    [
+     0.53,
+     0.25,
+     0.72,
+     0.37
+    ],
+    [
+     0.625,
+     0.33999999999999997,
+     0.8,
+     0.46
+    ],
+    [
+     0.655,
+     0.43,
+     0.8300000000000001,
+     0.55
+    ],
+    [
+     0.195,
+     0.36,
+     0.35000000000000003,
+     0.48000000000000004
+    ],
+    [
+     0.26,
+     0.44999999999999996,
+     0.41000000000000003,
+     0.5700000000000001
+    ],
+    [
+     0.23500000000000001,
+     0.5599999999999999,
+     0.405,
+     0.68
+    ],
+    [
+     0.16,
+     0.63,
+     0.38,
+     0.75
+    ],
+    [
+     0.31,
+     0.64,
+     0.46,
+     0.76
+    ],
+    [
+     0.2,
+     0.08,
+     0.62,
+     0.58
+    ],
+    [
      0.2,
      0.72,
      0.52,
@@ -735,6 +1406,7 @@
     ]
    ],
    "free_below": 0.76,
+   "occ_frame": 16,
    "img": "p16.jpg",
    "words": 13,
    "proposed": "A fourth empty slot opens in the bracket: [ size, history, speed, _ ], blinking on \"fourth number\"."
@@ -759,10 +1431,100 @@
    "moves": "Held + white SKELETON placeholder caption over the middle; nothing searches for a fourth direction.",
    "keepout": [
     [
+     0.20500000000000002,
+     -0.02,
+     0.42000000000000004,
+     0.12000000000000001
+    ],
+    [
+     0.05499999999999999,
+     0.05,
+     0.255,
+     0.18
+    ],
+    [
+     0.355,
+     0.05,
+     0.5750000000000001,
+     0.18
+    ],
+    [
+     0.485,
+     0.15000000000000002,
+     0.635,
+     0.27
+    ],
+    [
+     0.595,
+     0.14,
+     0.775,
+     0.26
+    ],
+    [
+     0.53,
+     0.25,
+     0.72,
+     0.37
+    ],
+    [
+     0.625,
+     0.33999999999999997,
+     0.8,
+     0.46
+    ],
+    [
+     0.655,
+     0.43,
+     0.8300000000000001,
+     0.55
+    ],
+    [
+     0.195,
+     0.36,
+     0.35000000000000003,
+     0.48000000000000004
+    ],
+    [
+     0.26,
+     0.44999999999999996,
+     0.41000000000000003,
+     0.5700000000000001
+    ],
+    [
+     0.23500000000000001,
+     0.5599999999999999,
+     0.405,
+     0.68
+    ],
+    [
+     0.16,
+     0.63,
+     0.38,
+     0.75
+    ],
+    [
+     0.31,
+     0.64,
+     0.46,
+     0.76
+    ],
+    [
+     0.2,
+     0.08,
+     0.62,
+     0.58
+    ],
+    [
      0.2,
      0.72,
      0.52,
      0.84
+    ],
+    [
+     0.36,
+     0.18,
+     0.43,
+     0.35
     ]
    ],
    "zones": [
@@ -780,6 +1542,7 @@
     ]
    ],
    "free_below": 0.76,
+   "occ_frame": 14,
    "img": "p17.jpg",
    "words": 17,
    "proposed": "A ghost fourth arrow tries three directions and is pushed back each time by the three lit axes (perpendicular test fails), ending on \"all three\"."
@@ -802,10 +1565,88 @@
    "moves": "Held flower + SKELETON caption; the bracket is gone. No camera move into the computer: frames 312.5 and 314.27 s are the same still; at 316.0 s B049 opens on a black skeleton caption card (\"Remember this photograph?...\").",
    "keepout": [
     [
-     0.2,
+     0.20500000000000002,
+     -0.02,
+     0.42000000000000004,
+     0.12000000000000001
+    ],
+    [
+     0.05499999999999999,
+     0.05,
+     0.255,
+     0.18
+    ],
+    [
+     0.355,
+     0.05,
+     0.5750000000000001,
+     0.18
+    ],
+    [
+     0.485,
+     0.15000000000000002,
+     0.635,
+     0.27
+    ],
+    [
+     0.595,
+     0.14,
+     0.775,
+     0.26
+    ],
+    [
+     0.53,
+     0.25,
      0.72,
-     0.52,
-     0.84
+     0.37
+    ],
+    [
+     0.625,
+     0.33999999999999997,
+     0.8,
+     0.46
+    ],
+    [
+     0.655,
+     0.43,
+     0.8300000000000001,
+     0.55
+    ],
+    [
+     0.195,
+     0.36,
+     0.35000000000000003,
+     0.48000000000000004
+    ],
+    [
+     0.26,
+     0.44999999999999996,
+     0.41000000000000003,
+     0.5700000000000001
+    ],
+    [
+     0.23500000000000001,
+     0.5599999999999999,
+     0.405,
+     0.68
+    ],
+    [
+     0.16,
+     0.63,
+     0.38,
+     0.75
+    ],
+    [
+     0.31,
+     0.64,
+     0.46,
+     0.76
+    ],
+    [
+     0.2,
+     0.08,
+     0.62,
+     0.58
     ]
    ],
    "zones": [
@@ -823,6 +1664,7 @@
     ]
    ],
    "free_below": 0.76,
+   "occ_frame": 10,
    "img": "p18.jpg",
    "words": 12,
    "proposed": "The cut's move: the camera pushes into the computer screen on the table; the warm room falls away to the dark void where the first photo starts to grow (hand-off to Unit 5)."

@@ -1,0 +1,91 @@
+[
+ {
+  "job_id": "LEARN-2152",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/9835.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "learning 21:43 run bookkeeping L-385 uptake HQ",
+  "enqueued_at": 1797130304.7447882
+ },
+ {
+  "job_id": "LESSONS-367-371-2050",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "producer",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797131168.3602548
+ },
+ {
+  "job_id": "TLDR-2215",
+  "author": "ravi",
+  "files": [
+   "context/B051.md",
+   "context/B054.md",
+   "jobs/ctx/9935.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B051.md": [
+    154382,
+    155960
+   ],
+   "B054.md": [
+    111063,
+    113430
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "close B051 B054 canonical-absent gaps + alias sweep src/ to canonical; B049 dup stamp local pending queue drain",
+  "enqueued_at": 1797131914.2354805
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-6",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7178.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797133037.5966928
+ },
+ {
+  "job_id": "SWEEP-2237",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-04/desc_v1.json",
+   "context/units/unit-04/make_desc_v1.py",
+   "context/units/unit-05/asr_u05.py"
+  ],
+  "lines_added": 965,
+  "lines_removed": 98,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

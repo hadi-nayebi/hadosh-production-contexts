@@ -12,8 +12,14 @@ K_TRAY_HI = [(0.05, 0.22, 0.99, 0.96), (0.0, 0.2, 0.09, 0.52)]
 K_LIFT = [(0.0, 0.46, 1.0, 1.0)]
 K_P03 = [(0.0, 0.18, 0.45, 0.44), (0.0, 0.26, 1.0, 0.44), (0.18, 0.44, 0.75, 1.0), (0.0, 0.6, 1.0, 1.0)]
 K_RISE = [(0.0, 0.0, 0.42, 0.12), (0.0, 0.26, 1.0, 0.44), (0.18, 0.44, 0.75, 1.0), (0.0, 0.6, 1.0, 1.0)]
-K_FLOWER = [(0.20, 0.72, 0.52, 0.84)]  # bracket text; rest of the 13-tag content found from the frame itself  # 13-tag frames: content found from the frame itself (occupancy mask in build_pdf_u04.place_zones)
-K_PHOTO = []  # snapshot fills the frame: balloon may sit only on its blurred-window background (frame mask)
+TAGS = [(0.225, 0.0, 0.40, 0.10), (0.075, 0.07, 0.235, 0.16), (0.375, 0.07, 0.555, 0.16), (0.505, 0.17, 0.615, 0.25), (0.615, 0.16, 0.755, 0.24),
+        (0.55, 0.27, 0.70, 0.35), (0.645, 0.36, 0.78, 0.44), (0.675, 0.45, 0.81, 0.53), (0.215, 0.38, 0.33, 0.46), (0.28, 0.47, 0.39, 0.55),
+        (0.255, 0.58, 0.385, 0.66), (0.18, 0.65, 0.36, 0.73), (0.33, 0.66, 0.44, 0.74)]   # the 13 tag boxes, measured on our frames (fresh check v1: dim tags were missed)
+TAGS = [(a - 0.02, b - 0.02, c + 0.02, d + 0.02) for a, b, c, d in TAGS]
+FAN = [(0.20, 0.08, 0.62, 0.58)]   # dim arrow fan around the centre point (0.39, 0.33)
+K_FLOWER = TAGS + FAN
+K_BRACKET = K_FLOWER + [(0.20, 0.72, 0.52, 0.84)]   # handwritten [ size, history, speed ] on P14-P17 frames  # bracket text; rest of the 13-tag content found from the frame itself  # 13-tag frames: content found from the frame itself (occupancy mask in build_pdf_u04.place_zones)
+K_PHOTO = TAGS + FAN + [(0.69, 0.48, 0.96, 0.76)]  # snapshot fills the frame: balloon may sit only on its blurred-window background (frame mask)
 Z_FLOWER = [(0.565, 0.0, 0.99, 0.16), (0.82, 0.10, 0.995, 0.62)]
 Z_PHOTO = [(0.66, 0.52, 0.97, 0.94)]
 Z_RISE = [(0.42, 0.0, 1.0, 0.26), (0.0, 0.12, 0.42, 0.26), (0.75, 0.44, 0.995, 0.6)]
@@ -92,7 +98,11 @@ JOIN = set()  # two short sentences of one beat lettered as one balloon (still <
 for p in P:
     if p['panel'] in JOIN: p['balloons'] = [' '.join(p['balloons'])]
     m, k, z = MOVES[p['panel']]; p['moves'] = m; p['keepout'] = k; p['zones'] = z
-    if p['panel'] >= 7 and p['panel'] not in (8, 11, 12): p['free_below'] = 0.76
+    if p['panel'] >= 7 and p['panel'] not in (11, 12): p['free_below'] = 0.78 if p['panel'] == 8 else 0.76
+    if p['panel'] in (14, 15, 16, 17): p['keepout'] = K_BRACKET
+    # skeleton placeholder captions are not drawn in the comic: free space is read from the frame the comic was drawn from
+    p['occ_frame'] = {13: 10, 18: 10, 17: 14}.get(p['panel'], p['panel'])
+    if p['panel'] == 17: p['keepout'] = p['keepout'] + [(0.36, 0.18, 0.43, 0.35)]   # right-angle test line
     p['img'] = f"p{p['panel']:02d}.jpg"; p['words'] = sum(len(x.split()) for x in p['balloons'])
     p['proposed'] = PROPOSED[p['beat']][0]
 json.dump({'version': 'v1', 'panels': P, 'beats': beats}, open(os.path.join(H, 'desc_v1.json'), 'w'), indent=1)
