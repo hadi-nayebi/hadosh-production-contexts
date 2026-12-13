@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-13 06:00 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-13 06:16 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -13,10 +13,10 @@
 | 0009 | B009 | W | done 23:22 CTX-W-B009 |
 | 0010 | B010 | W | done-partial 00:20 CTX-W-B010 |
 | 0011 | B011 | W | done-partial 00:20 CTX-W-B011 |
-| 0012 | B012 | W | pending |
-| 0013 | B013 | W | pending |
-| 0014 | B014 | W | pending |
-| 0015 | B015 | W | pending |
+| 0012 | B012 | W | done-partial 01:13 CTX-W-B012 |
+| 0013 | B013 | W | done-partial 01:13 CTX-W-B013 |
+| 0014 | B014 | W | claimed 01:15 CTX-W-B014 |
+| 0015 | B015 | W | claimed 01:15 CTX-W-B015 |
 | 0016 | B016 | W | pending |
 | 0017 | B017 | W | pending |
 | 0018 | B018 | W | pending |
@@ -1821,12 +1821,12 @@
 | 1821 | B094d>B094e | HAND | review-failed 05:00 CTX-HAND-B094d>B094e |
 | 1822 | B094e>B094f | HAND | review-failed 05:00 CTX-HAND-B094e>B094f |
 | 1823 | B094.6>B094.7 | HAND | RUNNING 00:50 CTX-HAND-B094f>B094g |
-| 1824 | B094.7>B094.8 | HAND | pending (12:51 HQ order) |
-| 1825 | B094.8>B094.9 | HAND | pending (12:51 HQ order) |
-| 1826 | B094.9>B094.10 | HAND | pending (12:51 HQ order) |
-| 1827 | B094.10>B095 | HAND | pending (12:51 HQ order) |
-| 1828 | B095>B096 | HAND | pending (12:51 HQ order) |
-| 1829 | B096>B097 | HAND | pending (12:51 HQ order) |
+| 1824 | B094.7>B094.8 | HAND | RUNNING 01:00 CTX-HAND-B094g>B094h |
+| 1825 | B094.8>B094.9 | HAND | RUNNING 01:00 CTX-HAND-B094h>B094i |
+| 1826 | B094.9>B094.10 | HAND | RUNNING 01:00 CTX-HAND-B094i>B094j |
+| 1827 | B094.10>B095 | HAND | RUNNING 01:00 CTX-HAND-B094j>B095 |
+| 1828 | B095>B096 | HAND | RUNNING 01:00 CTX-HAND-B095>B096 |
+| 1829 | B096>B097 | HAND | RUNNING 01:00 CTX-HAND-B096>B097 |
 | 1830 | B097>B097.1 | HAND | pending (12:51 HQ order) |
 | 1831 | B097.1>B099 | HAND | pending (12:51 HQ order) |
 | 1832 | B099>B102 | HAND | pending (12:51 HQ order) |
@@ -2392,9 +2392,9 @@
 | 2398 | B049-B058 | CODE | done-partial 00:52 CTX-CODE-B049-058-VOID |
 | 2399 | B036-B049 | C | done-partial 00:55 CTX-CS-B036-049-EDIT |
 | 2400 | B041 | C | pending 18:35 CTX-C-B041-TILT |
-| 2401 | B016-B020 | S | claimed 00:59 CTX-SC-B016-020 |
+| 2401 | B016-B020 | S | done-partial 01:02 CTX-SC-B016-020 |
 | 2402 | B087-B094.10 | S | done-partial 00:51 CTX-S-B087-094J-MERGE |
-| 2403 | B036-B109 | AUD | pending 21:28 CTX-AUD-B036-SCORE |
+| 2403 | B036-B109 | AUD | done-partial 01:05 CTX-AUD-B036-SCORE |
 | 2404 | B041-B045 | STYLE | done-partial 00:51 CTX-STYLE-B041-045 |
 | 2405 | B105-B109 | S | needs-target 21:28 CTX-S-B105-109-END |
 | 2406 | ALL | DOC | pending 18:35 CTX-DOC-ALL-AGENTS |
@@ -2954,13 +2954,13 @@
 | 3303 | B073 | LAYER-camera | waiting-context 20:22 LAYER-B073-3 |
 | 3304 | B073 | LAYER-pulses | waiting-context 20:22 LAYER-B073-4 |
 | 3305 | B073 | LAYER-pace | done 06:48 LAYER-B073-5 |
-| 3306 | B074 | SKEL | pending 06:53 SKEL-B074 |
+| 3306 | B074 | SKEL | done-skip 01:15 SKEL-B074 |
 | 3307 | B074 | LAYER-space | waiting-context 20:22 LAYER-B074-1 |
 | 3308 | B074 | LAYER-assets | waiting-context 20:22 LAYER-B074-2 |
 | 3309 | B074 | LAYER-camera | waiting-context 20:22 LAYER-B074-3 |
 | 3310 | B074 | LAYER-pulses | waiting-context 20:22 LAYER-B074-4 |
 | 3311 | B074 | LAYER-pace | done 06:53 LAYER-B074-5 |
-| 3312 | B075 | SKEL | pending 07:00 SKEL-B075 |
+| 3312 | B075 | SKEL | done-skip 01:15 SKEL-B075 |
 | 3313 | B075 | LAYER-space | done 14:39 LAYER-B075-1 |
 | 3314 | B075 | LAYER-assets | waiting-context 20:22 LAYER-B075-2 |
 | 3315 | B075 | LAYER-camera | waiting-context 20:22 LAYER-B075-3 |
@@ -2978,7 +2978,7 @@
 | 3327 | B076 | LAYER-camera | done 06:53 LAYER-B076-3 |
 | 3328 | B076 | LAYER-pulses | done 06:53 LAYER-B076-4 |
 | 3329 | B076 | LAYER-pace | done 06:53 LAYER-B076-5 |
-| 3330 | B077 | SKEL | pending 07:00 SKEL-B077 |
+| 3330 | B077 | SKEL | done-skip 01:15 SKEL-B077 |
 | 3331 | B077 | LAYER-space | done 08:48 LAYER-B077-1 |
 | 3332 | B077 | LAYER-assets | done 08:48 LAYER-B077-2 |
 | 3333 | B077 | LAYER-camera | done 06:27 LAYER-B077-3 |
@@ -3640,7 +3640,7 @@
 | 5333 | B079.1 | SKEL-FIX | pending 22:05 SKEL-FIX-B079a |
 | 5334 | B080 | SKEL-FIX | pending 22:05 SKEL-FIX-B080 |
 | 5335 | B081 | SKEL-FIX | done 02:31 SKEL-FIX-B081 |
-| 5336 | B082 | SKEL-FIX | pending 22:05 SKEL-FIX-B082 |
+| 5336 | B082 | SKEL-FIX | done-skip 01:15 SKEL-FIX-B082 |
 | 5337 | B082.1 | SKEL-FIX | pending 22:05 SKEL-FIX-B082a |
 | 5338 | B082.2 | SKEL-FIX | pending 22:05 SKEL-FIX-B082b |
 | 5339 | B082.3 | SKEL-FIX | pending 22:05 SKEL-FIX-B082c |
@@ -3932,10 +3932,10 @@
 | 5625 | B065 | REVIEW | done 00:20 REVIEW-SKEL-FIX-B065 |
 | 5627 | B076 | REVIEW | done 00:18 REVIEW-CTX-AUD-B076-R-R |
 | 5628 | B066 | REVIEW | done 00:19 REVIEW-SKEL-FIX-B066 |
-| 5629 | B074 | ALT | waiting-hadi 2026-12-12 00:17 EST ALT-SELECT-B074 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "At the same starting point, the cutter's step points toward patrol. Its job explains the difference.") or B (NEW "At the same starting point, the cutter's step points toward patrol. Its purpose is the difference.") in the video (player circles, ?pick=alt-b074:<a|b>). Group alt-b074 fork B074 471.701 / rejoin B075 477.711, default A, option b length 6.18 s vs slot 6.01 s (+0.17 s rejoin shift if B picked), landed via stage-enqueue 1797052651029-ALT-ADD-B074 (row 5382). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B074&alt=alt-b074:b&full=1 |
+| 5629 | B074 | ALT | done-skip 01:15 ALT-SELECT-B074 |
 | 5630 | B094j | REVIEW | done-skip 00:22 REVIEW-SKEL-FIX-B094j-WORDS-DUP5630 |
 | 5631 | ALL | REVIEW | done 00:20 REVIEW-TLDR-0013-LESSONS |
-| 5632 | B077 | ALT | waiting-hadi 2026-12-12 00:19 EST ALT-SELECT-B077 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "The materials set them apart. Follow those small differences and we find directions for wood, brick, and stone.") or B (NEW "The materials set them apart. Follow those small differences to find directions for wood, brick, and stone.") in the video (small A/B countdown circles in corner/control row, no pop-up cards, ?pick=alt-b077:<a|b>). Group alt-b077 fork B077 494.656 / rejoin B078 501.246, default A, option b length 6.89 s vs slot 6.59 s (+0.30 s rejoin shift if B picked), landed via stage-enqueue 1797052741186-ALT-ADD-B077 (row 5383). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B077&alt=alt-b077:b&full=1 |
+| 5632 | B077 | ALT | done-skip 01:15 ALT-SELECT-B077 |
 | 5633 | B039 | REVIEW | done 00:21 REVIEW-CTX-CODE-B039-R-R |
 | 5634 | B041-045 | REVIEW | done 00:21 REVIEW-CTX-DOC-B041-045-R2 |
 | 5635 | B074 | REVIEW | done 00:22 REVIEW-ALT-ADD-B074-LANDING |
@@ -3948,7 +3948,7 @@
 | 5642 | B079 | ALT | waiting-hadi 2026-12-12 00:24 EST ALT-SELECT-B079 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "This is our concept space. We chose three directions for this view of the houses. The concept space has room for many more.") or B (NEW "This is our concept space. We chose three directions for this view of the houses. But this space has room for many, many more than three.") in the video (small A/B countdown circles in corner/control row, no pop-up cards, ?pick=alt-b079:<a|b>). Group alt-b079 fork B079 507.516 / rejoin B079a 514.846, default A, option b length 8.5 s vs slot 7.33 s (+1.17 s rejoin shift if B picked), landed via stage-enqueue 1797053077670-ALT-ADD-B079 (row 5384). Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B079&alt=alt-b079:b&full=1 |
 | 5643 | B078 | REVIEW | done 00:25 REVIEW-CTX-H-later-R0201-R |
 | 5644 | B082 | ALT | done 00:33 ALT-ADD-B082 |
-| 5645 | B082 | ALT | waiting-hadi 2026-12-12 00:25 EST ALT-SELECT-B082 PARKED (A/B picks never block, Hadi 23:02; never wait on this): Hadi picks A (OLD "Patrol, sport, and transport cluster together, too. Each describes something people do.") or B (NEW "Patrol, sport, and transport cluster together on the ball, too. Each describes something people do.") in the video (small A/B countdown circles in corner/control row, no pop-up cards, ?pick=alt-b082:<a|b>). Default A plays until he picks in bulk. Then follow plans/playbooks/ALT.md ALT-SELECT: set decided, splice if B, clone take only after his approval. Staging link after landing: https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=B082&alt=alt-b082:b&full=1 |
+| 5645 | B082 | ALT | done-skip 01:15 ALT-SELECT-B082 |
 | 5646 | B037 | S | done 00:33 CTX-S-B037-R2 |
 | 5647 | B036 | REVIEW | done 00:25 REVIEW-CTX-H-B036-R |
 | 5648 | B037 | REVIEW | done 00:25 REVIEW-CTX-H-B037-R |
@@ -4372,7 +4372,7 @@
 | 6082 | B040+B081 | CTXREV | done 09:22 GAPCLOSE-B040-B081-0920 |
 | 6083 | B080+B081+B086e+B092a | CTXREV | done 09:22 GAPCLOSE-STALE-STAMPS-0920 |
 | 6084 | ALL | CTXREV | done 09:22 REVIEW-CTXREV-0920 |
-| 6085 | B048 | TX | claimed 00:59 TX-B048-R |
+| 6085 | B048 | TX | done-partial 01:01 TX-B048-R |
 | 6086 | B065 | GAPCLOSE | done 12:52 TLDR-0912 |
 | 6087 | B093 | GAPCLOSE | done 12:52 TLDR-0927 |
 | 6088 | B093 | REVIEW | done 22:49 REVIEW-TLDR-0927 |
@@ -4383,8 +4383,8 @@
 | 6093 | ALL | CTXREV | done 13:17 REVIEW-CTXREV-0943 |
 | 6094 | B081 | GAPCLOSE | done 09:50 TLDR-0942 |
 | 6095 | B081 | REVIEW | done-skip 21:28 REVIEW-TLDR-0942 |
-| 6096 | B076 | TX | pending 09:47 TX-B076-R |
-| 6097 | B078 | TX | pending 09:47 TX-B078-R |
+| 6096 | B076 | TX | done-partial 01:08 TX-B076-R |
+| 6097 | B078 | TX | done-partial 01:07 TX-B078-R |
 | 6098 | B060 | ASSET | pending 09:47 CTX-ASSET-B060-R |
 | 6099 | B062 | GAPCLOSE | done 10:03 TLDR-1000 |
 | 6100 | B062 | REVIEW | done-skip 21:28 REVIEW-TLDR-1000 |
@@ -4465,7 +4465,7 @@
 | 6175 |  | STD | done 05:52 STD-STALE-PULSE-SWEEP |
 | 6176 |  | ATOM | blocked 05:48 ATOM-VOICE-PACE-B005-RAVI |
 | 6177 | B038,B044 | GAPCLOSE | done 10:31 TLDR-0542 |
-| 6178 | B074 | CLK | pending 05:46 CTX-CLK-B074-R |
+| 6178 | B074 | CLK | done-skip 01:15 CTX-CLK-B074-R |
 | 6179 | B049 | GAPCLOSE | done 05:47 GAPCLOSE-B049-B051-CTXREV0543 |
 | 6180 | B056 | GAPCLOSE | done 05:47 GAPCLOSE-B056-B058-CTXREV0543 |
 | 6181 | ALL | REVIEW | done 05:47 REVIEW-CTXREV0543 |
@@ -4553,7 +4553,7 @@
 | 6264 | B066-B072 | REVIEW-REDO | done 07:51 CTX-STYLE-B066-B072-R |
 | 6265 | B075a | STD | done 07:18 STD-B075a |
 | 6266 | B079a | STD | done 07:18 STD-B079a |
-| 6267 | B075.1 | ATOM | pending 07:18 ATOM-B075A-PACE |
+| 6267 | B075.1 | ATOM | done-skip 01:15 ATOM-B075A-PACE |
 | 6268 | B079.1 | ATOM | pending 07:18 ATOM-B079A-PACE |
 | 6269 | B053 | GAPCLOSE | done 11:20 TLDR-0712 |
 | 6270 | B086b | GAPCLOSE | done 07:50 GAPCLOSE-B086b-NEWKIND-0715 |
@@ -4975,7 +4975,7 @@
 | 6896 | B067 | GAPCLOSE | done 12:19 GAPCLOSE-B067-1212 |
 | 6897 | B081 | STD | done 12:26 STD-CANON-B081 |
 | 6898 | B082 | STD | done 12:26 STD-CANON-B082 |
-| 6899 | B081 | ATOM | pending 12:24 ATOM-B081-GAP |
+| 6899 | B081 | ATOM | done-skip 01:15 ATOM-B081-GAP |
 | 6900 | B005 | ATOM | pending 12:24 ATOM-B005-CAPTION-CPS |
 | 6901 | ALL | CTXREV | done 1 EST CTXREV-1213 |
 | 6902 | B093+B094f | GAPCLOSE | needs-target 21:28 GAPCLOSE-1213-A |
@@ -5054,7 +5054,7 @@
 | 6977 | B054 | GAPCLOSE | done 14:22 GAPCLOSE-B054-1320 |
 | 6978 | B059 | GAPCLOSE | done 14:22 GAPCLOSE-B059-1320 |
 | 6980 | B094i | GAPCLOSE | done 14:10 TLDR-1313 |
-| 6981 | B094.9 | REVIEW | pending 13:26 REVIEW-6980 |
+| 6981 | B094.9 | REVIEW | duplicate-done 01:15 REVIEW-6980 |
 | 6982 | B052 | CONVERGE | pending 14:10 CONVERGE-1335 |
 | 6983 | B094 | GAPCLOSE | done 14:10 TLDR-1340 |
 | 6984 | B094 | REVIEW | duplicate-done 00:48 REVIEW-6983 |
@@ -5317,10 +5317,10 @@
 | 7913 | B034 | STD | done 16:47 LEARN-VERIFY-6161 |
 | 7928 | B081 | GAPCLOSE | done 17:11 GAPCLOSE-B081-1520-R |
 | 7938 | B002 | GAPCLOSE | done 16:47 TLDR-1639 |
-| 7948 | B002 | REVIEW | claimed 00:59 REVIEW-TLDR-1639 |
+| 7948 | B002 | REVIEW | done 01:02 REVIEW-TLDR-1639 |
 | 7958 | B012-B034 | STD | done 16:52 LEARN-1650 |
 | 7968 | B001 | GAPCLOSE | done 16:59 TLDR-1657 |
-| 7978 | B001 | REVIEW | pending 16:59 REVIEW-TLDR-1657 |
+| 7978 | B001 | REVIEW | done 01:07 REVIEW-TLDR-1657 effective=yes |
 | 7988 | B001 | UPDF-ITER | done 17:16 UPDF-ITER-U01-V9 |
 | 7998 | B004-B007 | MANIFESTO | done 17:05 MANIFESTO-1700 |
 | 7999 | B049 | GAPCLOSE | done 17:20 GAPCLOSE-B049-1705 |
@@ -5384,7 +5384,7 @@
 | 8121 | B080 | GAPCLOSE | duplicate-done 17:15 GAPCLOSE-B080-1520-R |
 | 8131 | B061 | C | pending 17:15 CTX-C-B061-R |
 | 8141 | B026-B030 | GAPCLOSE | done 17:12 TLDR-1712 |
-| 8151 | B026-B030 | REVIEW | pending 17:12 REVIEW-TLDR-1712 |
+| 8151 | B026-B030 | REVIEW | done 01:10 REVIEW-TLDR-1712 |
 | 8161 | B061 | REVIEW | done-skip 21:28 REVIEW-0309 |
 | 8162 | B023-B029 | STD | done 17:20 LEARN-1719 |
 | 8172 | B005-B013 | GAPCLOSE | done 17:47 TLDR-1727 |
@@ -5430,9 +5430,9 @@
 | 8524 | B052-B055 | UPDF-MATCH | duplicate-done 23:16 UPDF-MATCH-U08 |
 | 8534 | B057-B065 (incl B059.1) | UPDF-MATCH | pending 23:54 UPDF-MATCH-U06 |
 | 8544 | B063-B065 | UPDF-MATCH | duplicate-done 23:16 UPDF-MATCH-U10 |
-| 8554 | B066-B068 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U11 |
-| 8564 | B071-B075.1 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U12 |
-| 8574 | B076-B079 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U13 |
+| 8554 | B066-B082 | UPDF-MATCH | pending 01:12 UPDF-MATCH-U07 |
+| 8564 | B071-B075.1 | UPDF-MATCH | duplicate-done 23:16 UPDF-MATCH-U12 |
+| 8574 | B076-B079 | UPDF-MATCH | duplicate-done 23:16 UPDF-MATCH-U13 |
 | 8584 | B079.1-B082.3 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U14 |
 | 8594 | B082.4-B086.4 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U15 |
 | 8604 | B086.5-B094 | UPDF-MATCH | waiting-boundary 18:35 UPDF-MATCH-U16 |
@@ -5630,7 +5630,7 @@
 | 9997 | B049-B068 | REVIEW | done 22:52 REVIEW-TLDR-2234 |
 | 9998 | B073 | EXEC-ATOM | pending 22:43 ATOM-B073-1 (row 3660): EXEC-ATOM for the B073 4-pulse plan. |
 | 9999 | B074 | EXEC-ATOM | pending 22:49 ATOM-B074-1 (row 3662): EXEC-ATOM for the B074 2-pulse plan. |
-| 10000 | B081 | EXEC-ATOM | pending 22:53 ATOM-B081-1 (row 3668): EXEC-ATOM for the B081 tag-sync + 4-pulse plan. |
+| 10000 | B081 | EXEC-ATOM | done-skip 01:15 ATOM-B081-1-X |
 | 10001 | B084 | EXEC-ATOM | pending 22:55 ATOM-B084-1 (row 3672): EXEC-ATOM for the B084 language name-label plan. |
 | 10002 | B085 | EXEC-ATOM | pending 22:58 ATOM-B085-1 (row 3673): EXEC-ATOM for the B085 callout-pulse plan. |
 | 10003 | B086 | EXEC-ATOM | pending 23:00 ATOM-B086-1 (row 3675): EXEC-ATOM for the B086 on-screen-text plan. |
@@ -5660,7 +5660,7 @@
 | 10194 | B001-B056 + B035.1 B049.1 B052.1 B053.1 | CTX | done 23:36 UNIT-ANCHOR-2303 |
 | 10204 | B035.1-B097.1 | APPLY | pending 23:19 BEAT-ID-RENAME |
 | 10214 | B049-B056 | TLDR | done 23:32 TLDR-2324 |
-| 10224 | B049-B056 | REVIEW | pending 23:32 REVIEW-TLDR-2324 |
+| 10224 | B049-B056 | REVIEW | done 01:14 REVIEW-TLDR-2324 |
 | 10234 | B075.1-B097.1 | CTX | pending 23:30 CITE-SWEEP-RENAMED |
 | 10244 |  |  | done 23:44 TLDR-2337 |
 | 10254 |  |  | done 23:42 REVIEW-TLDR-2337 |
@@ -5719,3 +5719,6 @@
 | 10616 | B059.1 | GAPCLOSE | done 00:50 GAPCLOSE-0043-1213 |
 | 10617 |  | STD | done 00:50 LEARN-0049 |
 | 10618 |  | FIX | pending 00:51 DASH-FUTURE-BYPASS-0051 |
+| 10628 | B066 | TX | pending 01:04 TX-U07-LOCK |
+| 10638 | B080 | CONVERGE | done 01:11 CONVERGE-0105-1213 |
+| 10648 | ALL | CTXREV | RUNNING 01:16 CTXREV-0113 |

@@ -28,3 +28,5 @@ Shape mirrors the boats (Units 3–4): 2D spread → two look alike → third ax
 11 beats, ~178 words, ~75 s at 5.0 syl/s (A1 ~87 s). 13 directions shown: boat, house, floor area, age, size, speed, wood, brick, stone, patrol, sport, transport, home.
 
 Hadi 00:49: keep the ending "room for many more"; next unit (after Unit 7) opens from it into the sphere / ~12,000 dimensions of GPT — discuss later.
+
+Correction 2026-12-13 01:20 EST (CTXREV-0113): footer above says 11 beats; table has 13 beat rows and unit-07.json beat_count 13 — 13 governs. Narration unchanged.

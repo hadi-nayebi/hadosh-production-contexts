@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.join(H, '..')); import visual_gate as VG
 from PIL import Image, ImageDraw, ImageFont
 fr, out, ver = sys.argv[1:4]
 D = json.load(open(os.path.join(H, 'desc_v2.json'))); C = json.load(open(os.path.join(H, 'consolidation_v2.json'))); P = D['panels']
+if os.environ.get('ONLY'): P = [p for p in P if str(p['panel']) in os.environ['ONLY'].split(',')]
 W, HH = 3508, 2480; MM = W / 297
 F = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; FB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 fnt = lambda s, b=False: ImageFont.truetype(FB if b else F, s)
@@ -87,7 +88,7 @@ def _place_all(img, balloons, keepout, S, iw, ih, placed, ban):
                         if any(Lt.overlap(fb, k) for k in keepout): continue
                         if bi == 0 and any(Lt.overlap((xx, yy, xx + w, yy + h), k) for k in ban): continue
                         if any(Lt.overlap((xx - 14, yy - 14, xx + w + 14, yy + h + 14), q[2]) for q in placed): continue
-                        if bi and placed and not (yy >= placed[0][1] - 0.02 * ih and (xx >= placed[0][2][2] + 20 or yy >= placed[0][2][3])): continue  # reading order (fresh check v2): 2nd never higher than the 1st; right of it or below it  # reading order: 2nd right of (not above) or below the 1st
+                        if bi and placed and not COMIC.get('free_order') and not (yy >= placed[0][1] - 0.02 * ih and (xx >= placed[0][2][2] + 20 or yy >= placed[0][2][3])): continue  # reading order (fresh check v2): 2nd never higher than the 1st; right of it or below it  # reading order: 2nd right of (not above) or below the 1st
                         best = (xx, yy, (xx, yy, xx + w, yy + h), L); break
                     if best and best[1] == yy: break
             if best: break
@@ -128,7 +129,8 @@ SIZES = (Lt.B_MAIN, 48, 46)
 GT = lambda p: p.get('occ_path') or os.path.join(H, 'groundtruth', 'v1', 'nocap_p', f"p{p.get('occ_frame', p['panel']):02d}.jpg")  # occupancy = picture without the placeholder caption (the comic does not draw it)
 def panel_at(pg, d, p, x, yv):
     im = Image.open(os.path.join(fr, p['img'])).convert('RGB').resize((pw, ph))
-    COMIC['path'] = os.path.join(fr, p['img'])
+    COMIC['path'] = os.path.join(fr, p['img']) if p.get('visual') == 'new' else None
+    COMIC['free_order'] = p.get('free_order', False)  # frame panels keep their fresh-checked v1 placement
     base = im.copy(); tries = [p['balloons']]
     if len(p['balloons']) == 2 and p['words'] <= 20: tries.append([' '.join(p['balloons'])])
     if len(p['balloons']) == 1:  # LETTERING_STANDARD linked balloons: split one long sentence at a comma / middle, joined by "…"

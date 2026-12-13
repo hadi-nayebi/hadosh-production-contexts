@@ -114,12 +114,21 @@ def gate_landed_pending(plans=None, scope_rows=None, scope_jobs=None):
     audits still see every dead handoff."""
     import os, json, glob
     plans = plans or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    errs=[]
+    errs=[]; _id2row={}
+    def resolve(job):
+        # Audit50: entry minted row=null (LAYER-B063-B065-1); row 10527 was
+        # minted later under that id and flipped done, but gate read only
+        # e.row, so the refusal could never clear. Resolve null row by id.
+        if not _id2row:
+            for jf2 in glob.glob(os.path.join(plans,'jobs','ctx','*.md')):
+                m2=re.search(r'^id:\s*(\S+)',open(jf2,errors='ignore').read(2000),re.M)
+                if m2: _id2row[m2.group(1).strip('"')]=os.path.basename(jf2)[:-3]
+        return _id2row.get(job)
     for f in sorted(glob.glob(os.path.join(plans,'stage_inbox','_landed','*.json'))):
         try: e=json.load(open(f))
         except Exception: continue
-        row=e.get('row')
-        if scope_rows is not None and row not in scope_rows and e.get('job') not in (scope_jobs or set()): continue
+        row=e.get('row') or resolve(e.get('job'))
+        if scope_rows is not None and str(row) not in {str(r) for r in scope_rows} and e.get('job') not in (scope_jobs or set()): continue
         jf=os.path.join(plans,'jobs','ctx',f'{row}.md')
         if not os.path.exists(jf): errs.append(f"landed-pending REFUSED: {e.get('job')} row {row} has no job file"); continue
         m=re.search(r'^status:\s*(\S+)',open(jf,errors='ignore').read(2000),re.M)

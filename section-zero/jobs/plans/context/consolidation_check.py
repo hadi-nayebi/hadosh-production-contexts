@@ -36,15 +36,31 @@ if _beat_ids.exists():
     _alias = dict(re.findall(r"^\|\s*(B\d{3}[a-z])\s*\|\s*(B\d{3}\.\d+)\s*\|",
                              _beat_ids.read_text(), re.M))
 _beat_defects = []
-for _uj in sorted(unit.glob("unit-*.json")):
+# Exact container only (CTXREV-0113): globbing unit-*.json also read stale
+# *.prev-*-map.json containers (unit-06/unit-07.prev-18unit-map.json), so a
+# retired boundary could invent or hide beat defects. The live container is
+# <unit>/<unit>.json; its beat_count must equal len(beats), and every beat
+# row in a table-format TRANSCRIPT_LOCKED must be in its beats (unit-07
+# footer said "11 beats" beside 13 table rows / beat_count 13 at lock).
+_uj = unit / f"{unit.name}.json"
+if _uj.exists():
     try:
-        _beats = json.loads(_uj.read_text()).get("beats") or []
+        _ud = json.loads(_uj.read_text())
     except Exception:
-        continue
+        _ud = {}
+    _beats = _ud.get("beats") or []
+    if _ud.get("beat_count") is not None and _ud["beat_count"] != len(_beats):
+        _beat_defects.append(f"{unit.name}: beat_count {_ud['beat_count']} != {len(_beats)} beats in {_uj.name}")
     for _b in _beats:
         _canon = _alias.get(_b, re.sub(r"s\d+$", "", _b))
         if not (_ctx / f"{_canon}.md").exists():
             _beat_defects.append(f"{unit.name}: beat {_b} in {_uj.name} has no beat file context/{_canon}.md")
+    _locked = unit / "TRANSCRIPT_LOCKED.md"
+    if _locked.exists() and _beats:
+        _rows = re.findall(r"^\|\s*(B\d{3}(?:\.\d+)?(?:s\d+)?)\s*\|", _locked.read_text(), re.M)
+        for _r in _rows:
+            if _r not in _beats:
+                _beat_defects.append(f"{unit.name}: TRANSCRIPT_LOCKED beat {_r} not in {_uj.name} beats (container drift)")
 _cfiles = list(unit.glob("consolidation*.json"))
 if not _cfiles:  # CTXREV-2143: unit-04/05 crashed FileNotFoundError; refuse cleanly, no score exists
     for _d in _beat_defects:

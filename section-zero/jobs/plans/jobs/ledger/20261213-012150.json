@@ -1,0 +1,180 @@
+[
+ {
+  "job_id": "TX-B078-R",
+  "author": "ravi",
+  "files": [
+   "context/B078.md",
+   "context/reports/TX-B078-R.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B078.md": [
+    146682,
+    149268
+   ],
+   "TX-B078-R.md": [
+    0,
+    823
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "TX-B078 keep superseded by Unit7 lock, re-cited outside sources, 0 self-cites in REDO",
+  "enqueued_at": 1797142719.3085592
+ },
+ {
+  "job_id": "LEARN-UNIT07-STANDARDS-LOCKED",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/STANDARDS.md",
+   "jobs/ctx/10658.md"
+  ],
+  "lines_added": 137,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "STANDARDS.md": [
+    15031,
+    21075
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "row 10658: LOCKED A5 measured 13 beats 235w, breaches-only section replaces stale A2 header in unit-07 STANDARDS.md",
+  "enqueued_at": 1797142729.580633
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT50-0118",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/10512.md",
+   "jobs/ctx/10526.md",
+   "jobs/ctx/10710.md"
+  ],
+  "lines_added": 99,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "landed gate resolves null row by job id; xchk refreshed; 10526 verdict; L-425",
+  "enqueued_at": 1797142785.731822
+ },
+ {
+  "job_id": "LEARN-UNIT08-STANDARDS",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-08/STANDARDS.md",
+   "jobs/ctx/10668.md"
+  ],
+  "lines_added": 207,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "STANDARDS.md": [
+    0,
+    9213
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "unit-08 STANDARDS.md, 6 reusable lines measured 112w/30.4s, CPS+label caps for draft",
+  "enqueued_at": 1797142825.1243548
+ },
+ {
+  "job_id": "UPDFCTX-U07-0113",
+  "author": "ravi",
+  "files": [
+   "context/B068.1.md",
+   "context/reports/UPDFCTX-U07-0113.md",
+   "context/units/unit-07/desc_check_0113.md",
+   "jobs/ctx/10692.md"
+  ],
+  "lines_added": 111,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B068.1.md": [
+    0,
+    2140
+   ],
+   "UPDFCTX-U07-0113.md": [
+    0,
+    1038
+   ],
+   "desc_check_0113.md": [
+    0,
+    6636
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit7 anchor check: 13/13 exact, merged folded, home orphan, desc_check",
+  "enqueued_at": 1797142835.2314656
+ },
+ {
+  "job_id": "SYNC-MERGE-0121",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0008.md",
+   "jobs/ctx/0010.md",
+   "jobs/ctx/0011.md",
+   "jobs/ctx/0012.md",
+   "jobs/ctx/0013.md",
+   "jobs/ctx/0014.md",
+   "jobs/ctx/0015.md",
+   "jobs/ctx/0016.md",
+   "jobs/ctx/10441.md",
+   "jobs/ctx/10545.md",
+   "jobs/ctx/3254.md",
+   "jobs/ctx/6078.md",
+   "jobs/ctx/6119.md"
+  ],
+  "lines_added": 197,
+  "lines_removed": 44,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 13 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0121",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/consolidation_check.py",
+   "context/units/unit-05/PROMPTS.md",
+   "context/units/unit-05/build_pdf_u05_v2.py",
+   "context/units/unit-05/comic_v2/media-generation-u05-m09c-v2-1797142659.json",
+   "context/units/unit-05/desc_v2.json",
+   "context/units/unit-07/PROMPTS.md",
+   "context/units/unit-07/TRANSCRIPT_LOCKED.md",
+   "context/units/unit-07/comic_v1/media-generation-last-upload-handles.json",
+   "context/units/unit-07/comic_v1/media-generation-u07-a0-stone-cottage-v1-1797142655.json",
+   "knowledge/BREACHES.md"
+  ],
+  "lines_added": 111,
+  "lines_removed": 45,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    0,
+    2653
+   ],
+   "TRANSCRIPT_LOCKED.md": [
+    4760,
+    4927
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]

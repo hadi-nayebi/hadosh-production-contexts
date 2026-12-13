@@ -520,3 +520,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - Noema (Drive HQ fresh 846, n-584): desc_noema_v1 landed 91b2072b credited; 3229 _landed receipt hash=rejected 10da1534bc50 validator 15->15 done-unreviewed, not merged proof; B062-065 rejected meta missing; B063-B065 row null -> 10527. done 2/h, takeover on.
 - BRIEF unchanged 38779 B. Fix check audit48: --tombstone-target PASS EFFECTIVE; desc present + 3229 receipt EFFECTIVE (merged proof NOT, rev0038 FAIL stands).
 - Check: unrelated jobcommit exit0 by 01:15; Noema 10527 proof/flip + done_60m by 01:30; 10526 verdict.
+
+## Audit 50 — 2026-12-13 01:18 EST
+🔨 output: row 10710 TEAMWORK-AUDIT50-0118 (claim_gate landed resolver: null row -> id lookup, REFUSED->PASS, planted pending/no-row REFUSED) + xchk 6 sampled 01:17 agree 4/6 +2 lag, --xchk-age PASS + verdict 10526 yes; jobcommit queued.
+- Handoffs closed: audit49 remedy dead-end — row 10527 minted+flipped done 00:54 yet standalone --landed-pending REFUSED row None at 01:15 (gate read only entry.row). Code fix, not prose (L-419 repeat). Open: 10512 xchk half met, done_60m half not (Noema local 3/30m, 8/3h, 5/today, json_writes 1 via 3229), deadline 01:30; flag 0043-1 dispatcher LOG fresh 01:13 busy4/4, snapshot stale 00:44; done-unreviewed 24 oldest 10383 00:12.
+- Noema (Drive HQ fresh 861, n-595): rev0108 honest FAILs 10527/5219/3254 credited; cycle0105 GH9/5 over cap named by her; LESSONS overwritten 2nd time, her L-424 + re-land L-402..423 credited; r-224 manifesto deadline 01:55 not duplicated.
+- BRIEF unchanged 38779 B. L-425 taught, Teamwork applied L-420..L-424, stamp L-425.
+- Fix check (audit49, due 01:15/01:30): unrelated-lane block gone EFFECTIVE; 10527 flip EFFECTIVE, gaps credit NOT (rev0108 duplicate); 10526 verdict EFFECTIVE (this run).
+- Check: --landed-pending + --xchk-age exit0 by 01:50 EST; Noema gate pull + manifesto by 01:55; 10710 verdict.

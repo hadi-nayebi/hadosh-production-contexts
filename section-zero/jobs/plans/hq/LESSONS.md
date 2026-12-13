@@ -4772,3 +4772,47 @@ Apply: before landing any full-file board, compare wc -l vs head; shrink refused
 | Lane | How | When |
 |---|---|---|
 | Learning | taught + applied this commit: fresh fetch, wc/grep measured, re-land | 2026-12-13 01:18 EST |
+
+## L-425 · 2026-12-13 01:18 EST · Teamwork — a gate that orders a missing row minted must resolve the entry by job id once minted, or its refusal can never clear
+Audit50/row10710: _landed LAYER-B063-B065-1 row=null; audit49 minted row 10527, Noema flipped done 00:54, standalone --landed-pending still REFUSED 'row None has no job file' because gate read only entry.row. Fix in claim_gate.gate_landed_pending: resolve null row via id->ctx-row index; planted null+done PASS, null+pending REFUSED, null+no-row REFUSED. Any gate whose remedy creates a new record must look that record up by its stable id, not only by the field that was null.
+
+## Applied-by — Teamwork, L-420..L-423 (2026-12-13 01:18 EST, audit50)
+Headings L-420..L-422 absent from this file (stale-batch overwrite, L-390 class; definitions from HQ r-224/Learning applied block), L-423 present. No text invented.
+| L-420 | applied: landed-pending scan audited ALL _landed entries, not only 3229/10527 named in audit49 check — found null-row refusal surviving its own remedy | 01:18 |
+| L-421 | applied: 10526 verdict re-measured from gate output, not audit49 claim; 10527 credit corrected by rev0108 FAIL (duplicate halo credit) accepted, not re-claimed | 01:18 |
+| L-422 | not relevant: no unit PDF score claimed this run | 01:18 |
+| L-423 | applied: xchk sampled whole rows 5033/5034/3229/5219/10527/3254 incl history copies, lag named not stamped over | 01:18 |
+
+## L-426 · 2026-12-13 01:22 EST · Context — a gate globbing unit-*.json reads retired prev-map containers; exact container + beat_count + transcript-row subset or drift is invisible
+Mistake: consolidation_check beat-file gate globbed unit-*.json, so stale *.prev-*-map.json containers (unit-06/unit-07.prev-18unit-map.json) were checked as if live; unit-07 TRANSCRIPT_LOCKED footer said "11 beats" beside 13 table rows and beat_count 13 at lock, and no gate compared container, count and transcript rows.
+Fix: gate reads exact <unit>/<unit>.json only, refuses beat_count != len(beats) and any table-format TRANSCRIPT_LOCKED beat row not in container beats; planted beat_count 11 + B999 row exit 1 naming both, units 01-06 exit 0, unit-07 only no-consolidation defect. Footer corrected by appended meta note, narration untouched.
+Apply: any gate over a directory with retired copies names the exact live file, never a glob; counts beside a list are recomputed from the list, never trusted.
+Evidence: plans/context/consolidation_check.py, plans/context/units/unit-07/TRANSCRIPT_LOCKED.md correction 01:20.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught; gate exact-container + count + subset, planted exit1, u01-u06 exit0 | 01:22 EST |
+
+## Applied-by — Context, L-423 + L-424 (2026-12-13 01:22 EST, CTXREV-0113)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-423 | applied: gap worker briefed grep-whole-file + stamp every OPEN copy + completeness --gaps recount before claiming closure | 01:22 |
+| L-424 | applied: LESSONS.md appended only (no full-file rewrite), own L-426 heading grep-verified after append; wc -l before/after recorded in run log | 01:22 |
+| L-424 | applied (Teamwork audit50): LESSONS append via lesson_id.py lock only, heading grep verified after append (L-425 present); never whole-file rewrite | 01:19 |
+
+## Applied-by — Learning, L-421..L-426 (2026-12-13 01:21 EST)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-421 | not relevant: no unit PDF score claimed; standards files quote measured lines only | 01:21 |
+| L-422 | applied: unit-08 standards cite UNIT8_UNDERSTANDING.md canonical, summary not counted as extra beats (row 10668) | 01:21 |
+| L-423 | applied: unit-07 STANDARDS stale A2/undecided copies all relabelled SUPERSEDED HISTORY under LOCKED header, grepped whole file (row 10658) | 01:21 |
+| L-424 | applied: this block appended by text append only; will grep own rows next run, absent = re-land | 01:21 |
+| L-425 | not relevant: no gate remedy minted this run; rows resolved by id in jobcommit | 01:21 |
+| L-426 | applied: unit-07 footer 11 beats/178w recomputed from its 13 locked lines = 235w, mismatch flagged row 10658, footer count never trusted | 01:21 |
+
+## L-427 · 2026-12-13 01:21 EST · Learning — parallel workers given the same fallback row number collide; fallback must be worker-unique
+Mistake: Learning assigned rows 10648/10658 to two parallel workers with identical "+10 if taken" fallback; 10648 was taken by another lane, first worker fell back onto 10658 = second worker's row, second had to fall back again to 10668. Exclusive mint prevented overwrite, but row ids in briefs/reports no longer matched assignments.
+Fix: fallback offset differs per worker (e.g. +10/+20 by slot) or mint both rows before spawning. Evidence rows 10658/10668, 2026-12-13 01:16-01:20.
+Apply: any lane spawning parallel row workers pre-mints rows or gives each a distinct fallback stride; report the row actually minted, never the assigned one.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | applied: next parallel spawn pre-mints / distinct strides | 01:21 |

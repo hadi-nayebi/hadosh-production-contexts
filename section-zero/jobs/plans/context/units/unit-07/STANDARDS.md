@@ -1,12 +1,105 @@
 # Unit 7 — STANDARDS for the PDF/builders
 
-**CORRECTION (row 10525, 2026-12-13 00:46 EST):** the "B066–B068 only /
-no transcript file exists" claim below is **stale**. `TRANSCRIPT_vA2.md`
-(2026-12-13 00:50 EST, flipped order, 11 beats B066–B079 incl. B068.1 /
-B075.1) supersedes it; the A2 measurement is the last section of this
-file and is the current one. **Boundary still undecided** (A vs B, and
-where Unit 7 ends / the sphere unit begins) — nothing here locks it.
-§§1–3 below are kept only as the superseded provisional record.
+**LOCKED (row 10658, 2026-12-13 01:16 EST):** Unit 7 LOCKED by Hadi
+2026-12-13 01:00 as **A5** (`TRANSCRIPT_LOCKED.md`, flipped order
+B066→B079 incl. new B067/B068.1 and B081/B082 moved in; Version B
+dropped; Unit 8 = concept sphere). The boundary-undecided / A2 text
+below is **superseded history** — this section is current. Wording is
+frozen (ALT only); no cuts proposed; every flag is absorbed by caption
+cards, pauses/holds, label counts and stagger. Re-measure on placed
+takes before any ATOM row.
+
+## LOCKED A5 measurement (row 10658 LEARN-UNIT07-STANDARDS-LOCKED)
+
+Method (script, this run, spoken lines only): words/chars exact;
+syllables = vowel-group count, silent-e dropped (estimate ±5%, same
+method as A2 row 10525 for comparability); speech s = syl ÷ 4.8–5.4
+syl/s (PACING rule 9 / NARRATION rule 3), mid @5.1; CPS speech-only =
+chars ÷ mid speech; CPS over min beat = chars ÷ (mid/0.75); cards =
+max(⌈mid/7⌉, ⌈chars/84⌉) (LEGIBILITY L4/L5); min beat = mid/0.75
+(density ≤75%, PACING rule 7); wpm = words ÷ min beat (PACING rule 8 /
+NARRATION rule 1: ≤140 target, flag >170). Splitting cards does not
+lower CPS — holding cards into pauses does. `BREACHES.md` (gen.
+2026-12-13 00:18) has **0 rows** for B066–B082: absence of live
+measurement, not a pass.
+
+| Beat | words | chars | syl est. | speech s @4.8–5.4 (mid @5.1) | CPS speech-only | CPS over min beat | cards (7 s/84 ch) | sentences | min beat s | wpm @min beat |
+|---|---|---|---|---|---|---|---|---|---|---|
+| B066 | 25 | 118 | 30 | 5.6–6.2 (5.9) | 20.1 | 15.0 | 2 (1/2) | 2 | 7.8 | 191 |
+| B067 | 19 | 104 | 25 | 4.6–5.2 (4.9) | 21.2 | 15.9 | 2 (1/2) | 3 | 6.5 | 174 |
+| B068 | 22 | 115 | 24 | 4.4–5.0 (4.7) | 24.4 | 18.3 | 2 (1/2) | 2 | 6.3 | 210 |
+| B068.1 | 19 | 105 | 27 | 5.0–5.6 (5.3) | 19.8 | 14.9 | 2 (1/2) | 2 | 7.1 | 162 |
+| B071 | 17 | 102 | 26 | 4.8–5.4 (5.1) | 20.0 | 15.0 | 2 (1/2) | 1 | 6.8 | 150 |
+| B076 | 26 | 139 | 35 | 6.5–7.3 (6.9) | 20.3 | 15.2 | 2 (1/2) | 2 | 9.2 | 170 |
+| B073 | 24 | 149 | 34 | 6.3–7.1 (6.7) | 22.3 | 16.8 | 2 (1/2) | 3 | 8.9 | 162 |
+| B075.1 | 10 | 66 | 18 | 3.3–3.8 (3.5) | 18.7 | 14.0 | 1 (1/1) | 1 | 4.7 | 128 |
+| B072 | 10 | 53 | 13 | 2.4–2.7 (2.5) | 20.8 | 15.6 | 1 (1/1) | 1 | 3.4 | 177 |
+| B078 | 13 | 65 | 15 | 2.8–3.1 (2.9) | 22.1 | 16.6 | 1 (1/1) | 1 | 3.9 | 199 |
+| B081 | 27 | 157 | 34 | 6.3–7.1 (6.7) | 23.6 | 17.7 | 2 (1/2) | 4 | 8.9 | 182 |
+| B082 | 10 | 66 | 14 | 2.6–2.9 (2.7) | 24.0 | 18.0 | 1 (1/1) | 2 | 3.7 | 164 |
+| B079 | 13 | 82 | 20 | 3.7–4.2 (3.9) | 20.9 | 15.7 | 1 (1/1) | 2 | 5.2 | 149 |
+
+**Totals: 13 beats, 235 words, 1,321 chars, ~315 syl est., speech
+58.3–65.6 s (mid 61.8 s), Σ min beats 82.4 s, 21 caption cards
+minimum.** Vs A2 (205 words / 11 beats / 71.4 s min beats): **+30
+words, +2 beats (B081/B082), +11.0 s min beats.** ⚠️ The locked
+file's footer ("11 beats, ~178 words, ~75 s") does not match its own
+13 lines: 82.4 s min beats + 12 gaps (0.6–1.2 s, PACING rule 1) =
+**89.6–96.8 s film** before key-idea holds. Never squeeze voice/gaps
+toward 75 s; runtime is Hadi's call, not a timing fix.
+
+### HARD-CAP breaches/flags (caps: CPS ≤20 hard / ≤17 target LEGIBILITY L3; card ≤7 s & ≤84 ch L4/L5; density ≤75%; gaps 0.6–1.2 s; ≤6 labels readable CLUTTER rule 3 / SPACE3D std.space3d.arrows)
+
+- **CPS >20 hard cap if cards ride speech only: 10 of 13 beats** —
+  B068 24.4, B082 24.0, B081 23.6, B073 22.3, B078 22.1, B067 21.2,
+  B079 20.9, B072 20.8, B076 20.3, B066 20.1; B071 20.0 at cap;
+  B068.1 19.8 / B075.1 18.7 warn band. **Every card held into the
+  pauses**; at min-beat length 10 of 13 fall to ≤16.8 CPS.
+- **Still over ≤17 CPS target even at min beat: B068 18.3, B082 18.0,
+  B081 17.7.** Extra card hold needed: B068 ≥6.8 s total (115/17) vs
+  6.3 s min beat (+0.5 s), B082 ≥3.9 s (66/17) vs 3.7 s (+0.2 s),
+  B081 ≥9.2 s (157/17) vs 8.9 s (+0.3 s). Fix = hold/beat length,
+  never faster voice or cut words.
+- **Cards: 8 beats need ≥2 cards by chars** (B066, B067, B068, B068.1,
+  B071, B076, B073, B081 — 102–157 chars; split at sentence breaks);
+  1 card: B075.1/B072/B078/B082/B079. No beat breaches 7 s/card at mid
+  pace, but **B076 7.3 s, B073 7.1 s, B081 7.1 s breach the 7 s cap at
+  the slow 4.8 syl/s end if unsplit** — their 2-card split is mandatory.
+- **Density/running rate:** beat durations ≥ min-beat column
+  (B066 ≥7.8 s … B072 ≥3.4 s). Wpm at min beat **>170 flag on 6 beats**
+  (B068 210, B078 199, B066 191, B081 182, B072 177, B067 174; B076
+  170 at flag) and whole-unit running rate at min beats is **171 wpm**
+  vs ≤140 target (NARRATION rule 1, ≥30 s window) — builders add visual
+  hold time beyond the density floor (family regroup B081, concept-space
+  reveal B079, material regroup B068.1); never compress gaps <0.6 s.
+- **Sentences: B081 = 4 (hard flag ≥4)**; B067/B073 = 3 (over 1–2 band).
+  B081's four family sentences each get their own card/stagger (below);
+  B067's question earns the ~1.2 s key-idea hold (PACING rule 2).
+- **Labels/clutter:** B079 visual note "all 13 labelled anchor
+  directions" = **13 simultaneous labels, breach** (5–8 later-unit band,
+  ≤6 readable at once): build 13 arrows, label ≤6 at a time, stagger/
+  fade rest. B081 names 8 items (wood, stone, boats, houses, bricks,
+  size, age, speed) + 3 family names — stagger by family, ≤6 labels
+  readable, arrivals ≥0.5 s apart (DENSITY), each entering ≥0.2 s before
+  its spoken name. B073's 4 purpose steps (house/patrol/sport/transport)
+  and B076's 3 materials likewise staggered, never simultaneous reveal;
+  B082's 3 (patrol/sport/transport) inside cap if alone. Labels ≤3
+  words/≤20 chars, ≥0.83 s persistence (LEGIBILITY L6/L7); "floor area"
+  is the longest axis label (2 words, ok).
+- **New terms/pauses (≥0.6 s after, NARRATION rule 5):** "local map"
+  B066, material set B068, regroup B068.1, thesis B075.1, family names
+  B081/B082, "concept space" B079 (+ ~1.2 s key-idea hold, then
+  unit-boundary gap 1.5–2 s tagged in JSON `why`, PACING rule 3).
+  B066 entry likewise 1.5–2 s tagged boundary settle. All other gaps
+  0.6–1.2 s (target 0.8–1.0); untagged >1.2 s = defect.
+- **New-things budget (≤3–4/beat):** B068 (third number + wood/brick/
+  stone + price + lifespan) and B081 (regroup + 3 families) break it if
+  every item is labelled at once — materials/families arrive as grouped
+  sets, price/lifespan spoken-only unlabelled.
+
+---
+
+## SUPERSEDED HISTORY (pre-lock; do not build from this)
 
 Row 10284 LEARN-UNIT07-STANDARDS (Learning), 2026-12-12 23:47 EST.
 **Boundary status:** Hadi confirmed only that Unit 7 **opens at B066**
@@ -146,7 +239,7 @@ above proposes cutting or rewording a line.
 
 ---
 
-## A2 measurement (row 10525 LEARN-UNIT07-STANDARDS-A2, 2026-12-13 00:46 EST) — CURRENT
+## A2 measurement (row 10525, 2026-12-13 00:46 EST) — SUPERSEDED by LOCKED A5 above
 
 Source: `TRANSCRIPT_vA2.md` spoken lines only (11 beats). Boundary
 **undecided** (flipped A2 vs original B; sphere = next unit per A2, not
