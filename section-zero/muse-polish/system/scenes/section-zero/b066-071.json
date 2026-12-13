@@ -4118,10 +4118,10 @@
      720
     ],
     "time": [
-     519.620856,
-     525.599899
+     519.370856,
+     525.349899
     ],
-    "why": "LAYER-B071-1 main0815: computer void under B071 pull-back, seamless from b068-void end 457.151149 to skel-cap-b071 end 463.130192 (node clock), same asset computer-void grade/box as b066/b067/b068-void; B071.md:451 keep void.png through beat never copy cut splice drop 457.23-457.40, :465 void missing in staging caption-on-black. ARC-9 re-basing not new local space B071.md:161."
+    "why": "LAYER-B071-1-R row 15755 clock fix: node [519.370856,525.349899] + root film clock offset 7.733333 = film [527.104189,533.083232], covering B071 beat [527.104189,532.983356] from beat start (was node start at caption/voice onset, film beat+0.25, first 0.25 s on skel-black); tail +0.099876 past beat end kept. LAYER-B071-1 main0815: computer void under B071 pull-back, seamless from b068-void end 457.151149 to skel-cap-b071 end 463.130192 (node clock), same asset computer-void grade/box as b066/b067/b068-void; B071.md:451 keep void.png through beat never copy cut splice drop 457.23-457.40, :465 void missing in staging caption-on-black. ARC-9 re-basing not new local space B071.md:161."
    },
    {
     "id": "skel-cap-b071",
