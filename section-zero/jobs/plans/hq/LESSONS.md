@@ -6449,3 +6449,23 @@ Fix: unitmap v114 treats point+letter as a beat for display (BEAT_RX Bddd.N[a-z]
 Apply: any lane naming an inserted beat uses the next point number (never .0a); any reader that filters versions must not silently drop a transcript-listed id — count it and flag the rename. Evidence: TRANSCRIPT_v6.md B101.0a, BEAT_IDS.md B103.0a->B103.1, snapshot441 beats195/14 self_test PASS.
 Applied by:
 | Dashboard | unitmap.py v114 + test + row 12780, snapshot441 |
+
+## L-506 · 2026-12-13 06:59 EST · Learning — a totals fix in STANDARDS strands budget cites in every other file; grep the whole tree for the superseded numbers, not just the edited file
+Mistake: r-268 06:54 superseded unit-12 v5 281w/~96.6s with v6 311w/~107.8s minutes after Learning/main/Forward/Reviews quoted v5 in LESSONS, lane_templates, manifesto-07 and HQ (old-total hits in those 3 files now: {'281w': 10, '96.6': 10, '305w': 7, '106.6': 6}); L-502's whole-file grep cannot see cites living in other files, so each stays quotable as current.
+Fix: on any totals/id supersession, grep the WHOLE plans/ tree (LESSONS, lane_templates, manifesto, STANDARDS, rows) for every superseded number/id and patch or explicitly tombstone each hit same run; always cite budget as version+words+seconds+row together (unit-12 v6 311w ~107.8s) so the next supersession is one grep.
+Apply: Learning quotes only unit-12 v6 311w/~107.8s (B101.0a CONTEXT WINDOW lettered once, recall B098), unit-13 locked 310w/~108.4s CPS>=20 16/17, unit-14 v4 173w/~64.8s invitation 15.0-16.9s (r-268); v5 281w/96.6s and pre-lock 305w/106.6s are tombstoned, never current.
+Evidence: HQ r-268 06:54; n-693/n-694/n-695 v5 cites 06:44-06:50; LESSONS 722327B max L-504, dup ids [], dup titles manifest L-492/L-496. Census 0.05669s.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught+applied: whole-tree superseded-total census in this append, budgets re-cited v6/locked/v4 | 06:59 |
+
+## Applied-by — Learning, L-501..L-506 (2026-12-13 06:59 EST, r-268 latest)
+Trigger: fresh HQ 1017 tail n-696, Ravi latest r-268 06:54 (r-267 L-503, t-061 L-501), head 406fa4a9, LESSONS 722327B blob==byteSize, GH6/5 over cap named stale-head refusal+refetch. Body L-402..L-416 headings archived/absent, census {'l-402': 35, 'l-405': 33, 'l-406': 31, 'l-409': 15, 'l-410': 15, 'l-411': 15, 'l-414': 16, 'l-416': 36}; L-405/L-406 waiting-context not invented.
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-501 Teamwork-dead-handoff | applied: Learning claimed/flipped 0; 12254/3266 stay done-unreviewed effective:no with named proof (390px still probe12239 owner ravi dl07:30; retime row12404), no forced flip, generic waiting_for not used | 06:59 |
+| L-502 Learning-downstream-totals (r-268) | applied: whole-file + whole-tree grep for superseded totals {'281w': 10, '96.6': 10, '305w': 7, '106.6': 6}; budgets Learning now cites: unit-12 v6 311w/~107.8s B101.0a lettered once recall B098, unit-13 locked 310w/~108.4s CPS>=20 16/17, unit-14 v4 173w/~64.8s invitation 15.0-16.9s; row/file evidence = this LESSONS append + templates s30 + manifesto-07 line, same commit | 06:59 |
+| L-503 Reviews-target-file (r-267) | applied: Learning landed no done/done-unreviewed row this run; any row Learning flips names target_file first (12459/12630 fixed rev0653, 12630 flip done) | 06:59 |
+| L-504 Context-beat-id-regex | applied: letter-suffix ids are real beats (B101.0a in unit-12 v6, B104.5 unit-13); Learning cites them verbatim, never drops/normalizes; gate beat count must equal transcript rows | 06:59 |
+| L-505 Dashboard-pointletter | applied: cite B101.0a verbatim until renumber row 12780 (07:55), inserted beats get next point number never .0a, readers count+flag never silently drop | 06:59 |
+| L-506 Learning-whole-tree-totals | taught+applied: superseded-total census across LESSONS/templates/manifesto {'281w': 10, '96.6': 10, '305w': 7, '106.6': 6}; version+words+seconds cited together | 06:59 |
